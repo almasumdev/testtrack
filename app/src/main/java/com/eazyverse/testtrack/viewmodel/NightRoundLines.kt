@@ -82,6 +82,9 @@ internal const val USAGE_OFF_LINE = "Usage access is off. Turn it on, then tap O
 /** Said when apps in a row do not open from the timer. */
 internal const val NOT_OPENING_LINE = "Apps aren't opening from the timer. Tap Open all to try again."
 
+/** Said when apps in a row cannot be saved, which means the phone is offline. */
+internal const val OFFLINE_ROUND_LINE = "Couldn't reach TestTrack, so the round stopped. Tap Open all when you're online."
+
 /** A crew app's visit is dated by its night, so a round that has crossed midnight must not go on. */
 internal fun newNightFor(
     stop: RoundStore.Stop,

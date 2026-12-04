@@ -409,6 +409,19 @@ class VisitDockWindow(
         view?.let { runCatching { windows.updateViewLayout(it, params) } }
     }
 
+    /** Keeps the screen on while the round runs; off while an app is held, so the phone can sleep. */
+    fun keepScreenOn(on: Boolean) {
+        val flags =
+            if (on) {
+                params.flags or WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+            } else {
+                params.flags and WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON.inv()
+            }
+        if (flags == params.flags) return
+        params.flags = flags
+        update()
+    }
+
     /** The card's old built-in gap to its window counts toward its gap to the screen edge. */
     private fun screen(): DockScreen {
         val base = overlayScreen(host)

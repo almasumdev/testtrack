@@ -127,6 +127,14 @@ class RoundMachineTest {
     }
 
     @Test
+    fun `two apps in a row that were not saved end the round`() {
+        assertFalse(RoundMachine.endsAfterNotSaved(0))
+        assertFalse(RoundMachine.endsAfterNotSaved(1))
+        assertTrue(RoundMachine.endsAfterNotSaved(2))
+        assertTrue(RoundMachine.endsAfterNotSaved(3))
+    }
+
+    @Test
     fun `the pause before a retry grows and stays at the last`() {
         assertEquals(2_000L, RoundMachine.backoffMs(1))
         assertEquals(5_000L, RoundMachine.backoffMs(2))

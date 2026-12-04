@@ -82,6 +82,9 @@ object RoundMachine {
     /** Apps in a row that did not open before the round ends: something is wrong with the timer. */
     const val NOT_OPENED_STREAK = 2
 
+    /** Apps in a row that could not be saved before the round ends: the phone is probably offline. */
+    const val NOT_SAVED_STREAK = 2
+
     /** A picture comes at the latest this long before the visit's end. */
     private const val PICTURE_TAIL_MS = 500L
 
@@ -153,6 +156,9 @@ object RoundMachine {
 
     /** Whether the round ends because [streak] apps in a row did not open. */
     fun endsAfterNotOpened(streak: Int): Boolean = streak >= NOT_OPENED_STREAK
+
+    /** Whether the round ends because [streak] apps in a row could not be saved. */
+    fun endsAfterNotSaved(streak: Int): Boolean = streak >= NOT_SAVED_STREAK
 
     /** The pause before the try after [attempt] tries have failed; the last backoff for any later one. */
     fun backoffMs(attempt: Int): Long = RECORD_BACKOFF_MS[(attempt - 1).coerceIn(0, RECORD_BACKOFF_MS.size - 1)]

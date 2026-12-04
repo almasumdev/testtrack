@@ -119,7 +119,7 @@ object NightRound {
         val app = context.applicationContext
         // A restore still recording the last round's app must not run beside this one.
         restoring?.cancel()
-        end(app, camera = false)
+        end(app, camera = !pictures)
         home = app
         this.pictures = pictures
         val at = System.currentTimeMillis()
@@ -139,6 +139,7 @@ object NightRound {
         driver =
             scope.launch {
                 var streak = 0
+                var notSaved = 0
                 // What the last app's result says if the round is cancelled before the next one opens.
                 var between: Snack? = null
                 while (true) {
@@ -168,44 +169,18 @@ object NightRound {
                         } finally {
                             run.shooting?.cancel()
                         }
+                    if (result.end != StopEnd.COUNTED) run.shot?.delete()
                     val after = (round ?: return@launch).let { it.copy(ended = it.ended + RoundStore.Ended.of(result, it.index)) }
                     round = after
                     RoundStore.save(context, after)
                     if (holds(run) && result.end in HELD && run.endLine == null) hold(context, run)
                     streak = if (result.end == StopEnd.NOT_OPENED) streak + 1 else 0
-                    endAfter(run, result, after, streak)?.let { return@launch finish(context, it.line, it.back) }
+                    notSaved = if (result.end == StopEnd.NOT_SAVED) notSaved + 1 else 0
+                    endAfter(run, result, after, streak, notSaved, stopAfter)?.let { return@launch finish(context, it.line, it.back) }
                     between = cutLine(stop, result, after, after.stops.size - after.index - 1)
                     moveOn(context, after)
                 }
             }
-    }
-
-    private class End(
-        val line: Snack?,
-        val back: Boolean,
-    )
-
-    /** Whether the round ends after [run], and with what; null when it goes on. */
-    private fun endAfter(
-        run: StopRun,
-        result: StopResult,
-        after: RoundStore.Round,
-        streak: Int,
-    ): End? {
-        val left = after.stops.size - after.index - 1
-        run.endLine?.let { return End(it, back = !run.cut) }
-        if (run.cut) {
-            // Without the control, coming back is how the round moves on; with it, the round stops here.
-            val goesOn = window == null && left > 0 && result.end in GOES_ON_AFTER_RETURN && !stopAfter
-            if (!goesOn) return End(cutLine(run.stop, result, after, left), back = false)
-            // Past midnight: the next app is another night's, so it is not opened.
-            return if (newNightFor(after.stops[after.index + 1], after.startedAt)) End(Snack(NEW_NIGHT_LINE), back = false) else null
-        }
-        if (run.leftAlone) return End(if (left > 0) Snack(stoppedAtLine(run.stop.label)) else lastLine(after), back = false)
-        if (RoundMachine.endsAfterNotOpened(streak)) return End(Snack(NOT_OPENING_LINE, SnackTone.ERROR), back = true)
-        if (left == 0) return End(lastLine(after), back = true)
-        if (pictures && !VisitCameraService.on.value) return End(Snack(SCREEN_SHARING_STOPPED_LINE, SnackTone.ERROR), back = true)
-        return null
     }
 
     /** On to the next app. A page TestTrack came back to hears nothing, and reloads. */
@@ -260,7 +235,11 @@ object NightRound {
             held = run.holding,
             takesPicture = takesPicture,
         )
-        if (window == null) home?.let(::keepAwake)
+        window?.keepScreenOn(!run.holding)
+        if (window == null) {
+            // Held with no window to keep the screen on: let go, so the phone can sleep.
+            if (run.holding) awake?.takeIf { it.isHeld }?.release() else home?.let(::keepAwake)
+        }
     }
 
     internal fun poke() {
@@ -292,6 +271,7 @@ object NightRound {
                 if (run.holding || !run.pictureOnly) bringBack(context)
                 return
             }
+            run.holding && !single -> run.paused = false
             else -> run.paused = !run.paused
         }
         publish()
@@ -484,7 +464,4 @@ object NightRound {
 
     /** Results that may be held on screen once recorded. */
     private val HELD = setOf(StopEnd.COUNTED, StopEnd.COUNTED_NO_PICTURE, StopEnd.REFUSED)
-
-    /** Results after which a round without the control goes on when TestTrack comes back. */
-    private val GOES_ON_AFTER_RETURN = setOf(StopEnd.COUNTED, StopEnd.COUNTED_NO_PICTURE, StopEnd.REFUSED, StopEnd.NOT_SAVED)
 }
