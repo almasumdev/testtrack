@@ -18,6 +18,31 @@ object RoundRules {
     ) = status in 400..499 && !auth && status != 401 && status != 429
 
     /**
+     * Whether sending the visit is tried again after [attempt] tries have failed (1 after the
+     * first). [status] is the server's answer, null when it could not be reached. Offline, a 5xx
+     * and, once, a 429 are tried again, up to [RoundMachine.RECORD_TRIES] tries in all. A lost
+     * session or any other answer is not: it would only fail the same way.
+     */
+    fun retryRecord(
+        status: Int?,
+        auth: Boolean,
+        attempt: Int,
+    ): Boolean {
+        if (auth || status == 401 || attempt >= RoundMachine.RECORD_TRIES) return false
+        return when {
+            status == null -> true
+            status == 429 -> attempt == 1
+            else -> status in 500..599
+        }
+    }
+
+    /** Whether this failure ends the whole round: the session is gone, so no later app could be recorded either. */
+    fun endsRound(
+        status: Int?,
+        auth: Boolean,
+    ) = auth || status == 401
+
+    /**
      * Whether a round found on disk after Android closed TestTrack carries on to its next app: only
      * one without pictures, or whose camera is somehow still on, and only on the day it started.
      * Otherwise it records what is in hand and ends, rather than opening the next app without its
