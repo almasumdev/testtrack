@@ -218,9 +218,10 @@ private suspend fun NightRound.opening(
 ): Left {
     run.phase = DockPhase.OPENING
     publish()
-    if (!launch(context, run)) return Left.NOT_INSTALLED
     var tries = 1
-    var offSince = 0L
+    // Screen off at the start: it is not opened onto a locked phone; the loop below waits, then opens it.
+    var offSince = if (screenOn(context)) 0L else SystemClock.elapsedRealtime().also { run.openedAt = System.currentTimeMillis() }
+    if (offSince == 0L && !launch(context, run)) return Left.NOT_INSTALLED
     while (true) {
         if (run.cut) return Left.CUT
         if (run.skipAsked) return Left.SKIP

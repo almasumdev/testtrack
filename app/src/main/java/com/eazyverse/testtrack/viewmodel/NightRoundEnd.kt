@@ -43,6 +43,8 @@ internal fun NightRound.endAfter(
             val line = if (!run.seen && result.end == StopEnd.SHORT) stoppedHere() else cutLine(run.stop, result, after, left)
             return RoundEnd(line, back = false)
         }
+        // Two apps in a row not saved ends the round even when coming back would have moved it on.
+        if (RoundMachine.endsAfterNotSaved(notSaved)) return RoundEnd(Snack(OFFLINE_ROUND_LINE, SnackTone.ERROR), back = false)
         // Past midnight: the next app is another night's, so it is not opened.
         return if (newNightFor(after.stops[after.index + 1], after.startedAt)) RoundEnd(Snack(NEW_NIGHT_LINE), back = false) else null
     }
