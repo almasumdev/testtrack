@@ -9,6 +9,7 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
@@ -36,6 +37,7 @@ import com.eazyverse.testtrack.domain.stickTo
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.io.File
+import kotlin.math.max
 
 /**
  * The review's one screenshot: a camera button that floats over Play, and one frame when it is
@@ -134,16 +136,10 @@ class ReviewCaptureService : Service() {
      * testing control: dragged anywhere, stuck to the nearest edge when let go, and found where it
      * was left the next time. A tap without a drag takes the screenshot.
      */
-    @SuppressLint("ClickableViewAccessibility")
+    @SuppressLint("ClickableViewAccessibility", "RtlHardcoded")
     private fun showButton() {
-        val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        val wm = windowManager()
         val size = dp(64)
-        val view =
-            ImageView(this).apply {
-                setImageResource(R.drawable.review_capture_button)
-                contentDescription = "Take the review screenshot. Drag to move it."
-                setOnClickListener { capture() }
-            }
         val params =
             WindowManager
                 .LayoutParams(
@@ -153,22 +149,62 @@ class ReviewCaptureService : Service() {
                     WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                         WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
                     PixelFormat.TRANSLUCENT,
-                ).apply { gravity = Gravity.TOP or Gravity.START }
-        val (x, y) = dockCorner(spot(), size.toFloat(), size.toFloat(), overlayScreen(this))
+                ).apply {
+                    // Left, not start: the coordinates are the screen's own.
+                    gravity = Gravity.TOP or Gravity.LEFT
+                    // The bars and the cutout are kept clear of by overlayScreen, not by the system.
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        fitInsetsTypes = 0
+                        fitInsetsSides = 0
+                        layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                    }
+                }
+        val (x, y) = dockCorner(spot(), size.toFloat(), size.toFloat(), overlayScreen(host))
         params.x = x.toInt()
         params.y = y.toInt()
 
         val slop = ViewConfiguration.get(this).scaledTouchSlop
         var downX = 0f
         var downY = 0f
+        var lastX = 0f
+        var lastY = 0f
         var fromX = 0
         var fromY = 0
         var dragged = false
+        val view =
+            ScreenAwareButton(host) {
+                // The screen turned (or folded): back onto the button's edge of the new screen, at once.
+                val v = button ?: return@ScreenAwareButton
+                slide?.cancel()
+                if (dragged) {
+                    // Under a finger: keep dragging, on the new screen. It sticks when let go.
+                    val s = overlayScreen(host)
+                    params.x = params.x.coerceIn(0, max(0, s.width.toInt() - size))
+                    params.y = params.y.coerceIn(0, max(0, s.height.toInt() - size))
+                    fromX = params.x
+                    fromY = params.y
+                    downX = lastX
+                    downY = lastY
+                } else {
+                    val (nx, ny) = dockCorner(spot(), size.toFloat(), size.toFloat(), overlayScreen(host))
+                    params.x = nx.toInt()
+                    params.y = ny.toInt()
+                }
+                runCatching { wm.updateViewLayout(v, params) }
+            }.apply {
+                setImageResource(R.drawable.review_capture_button)
+                contentDescription = "Take the review screenshot. Drag to move it."
+                setOnClickListener { capture() }
+            }
         view.setOnTouchListener { v, e ->
             when (e.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     downX = e.rawX
                     downY = e.rawY
+                    lastX = downX
+                    lastY = downY
                     fromX = params.x
                     fromY = params.y
                     dragged = false
@@ -176,6 +212,8 @@ class ReviewCaptureService : Service() {
                     true
                 }
                 MotionEvent.ACTION_MOVE -> {
+                    lastX = e.rawX
+                    lastY = e.rawY
                     val dx = e.rawX - downX
                     val dy = e.rawY - downY
                     if (!dragged && dx * dx + dy * dy > slop * slop) dragged = true
@@ -188,18 +226,37 @@ class ReviewCaptureService : Service() {
                 }
                 MotionEvent.ACTION_UP -> {
                     if (dragged) stick(wm, v, params, size) else v.performClick()
+                    dragged = false
                     true
                 }
                 MotionEvent.ACTION_CANCEL -> {
                     if (dragged) stick(wm, v, params, size)
+                    dragged = false
                     true
                 }
                 else -> false
             }
         }
+        // A refused window leaves nothing behind: the caller ends the capture.
         wm.addView(view, params)
         button = view
     }
+
+    /** The button; tells the service when the screen it floats on changed. */
+    private class ScreenAwareButton(
+        context: Context,
+        private val onScreenChanged: () -> Unit,
+    ) : ImageView(context) {
+        override fun onConfigurationChanged(newConfig: Configuration) {
+            super.onConfigurationChanged(newConfig)
+            post { onScreenChanged() }
+        }
+    }
+
+    /** One window context for the button, so its manager and the screen numbers follow the turn. */
+    private val host: Context by lazy { overlayContext(this) }
+
+    private fun windowManager() = host.getSystemService(Context.WINDOW_SERVICE) as WindowManager
 
     private var slide: ValueAnimator? = null
 
@@ -210,7 +267,7 @@ class ReviewCaptureService : Service() {
         params: WindowManager.LayoutParams,
         size: Int,
     ) {
-        val screen = overlayScreen(this)
+        val screen = overlayScreen(host)
         val spot = stickTo(params.x + size / 2f, params.y + size / 2f, screen)
         keepSpot(spot)
         val (toX, toY) = dockCorner(spot, size.toFloat(), size.toFloat(), screen)
@@ -252,7 +309,7 @@ class ReviewCaptureService : Service() {
         slide?.cancel()
         val view = button ?: return
         button = null
-        runCatching { (getSystemService(Context.WINDOW_SERVICE) as WindowManager).removeView(view) }
+        runCatching { windowManager().removeView(view) }
     }
 
     /** Press: hide the button so it is not in the picture, give the screen a moment, take it. */

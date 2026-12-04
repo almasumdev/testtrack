@@ -3,9 +3,12 @@ package com.eazyverse.testtrack.viewmodel
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.ClipData
+import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.PixelFormat
+import android.os.Build
+import android.os.PersistableBundle
 import android.os.SystemClock
 import android.view.Gravity
 import android.view.View
@@ -15,14 +18,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleRegistry
 import androidx.lifecycle.setViewTreeLifecycleOwner
-import androidx.savedstate.SavedStateRegistry
-import androidx.savedstate.SavedStateRegistryController
-import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.eazyverse.testtrack.data.RoundStore
+import com.eazyverse.testtrack.data.Telemetry
+import com.eazyverse.testtrack.data.overlayContext
 import com.eazyverse.testtrack.data.overlayScreen
 import com.eazyverse.testtrack.domain.DockScreen
 import com.eazyverse.testtrack.domain.dockAnchor
@@ -59,8 +59,13 @@ class VisitDockWindow(
     private val onSkip: () -> Unit = {},
     private val onPlayPause: () -> Unit,
 ) {
-    private val windows = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
-    private var view: ComposeView? = null
+    /**
+     * One window context for this window, so its manager, its views and the screen numbers all
+     * follow the display's size and turn. Made on first use, on the main thread.
+     */
+    private val host: Context by lazy { overlayContext(context) }
+    private val windows: WindowManager by lazy { host.getSystemService(Context.WINDOW_SERVICE) as WindowManager }
+    private var view: DockFrame? = null
     private var owner: DockOwner? = null
     private var animator: ValueAnimator? = null
     private var dragging = false
@@ -77,6 +82,7 @@ class VisitDockWindow(
     private var spot by mutableStateOf(RoundStore.spot(context))
     private var open by mutableStateOf(false)
 
+    @SuppressLint("RtlHardcoded")
     private val params =
         WindowManager
             .LayoutParams(
@@ -85,14 +91,25 @@ class VisitDockWindow(
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 // Screen coordinates, status bar included, so the edges are the screen's own. No
                 // limits: the shadow room around the card may reach past the screen edge. The
-                // screen stays on while the control's clock shows.
+                // screen stays on while the control's clock shows. Insets and the cutout are not
+                // applied by the system here; [screen] keeps the control clear of them.
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
                     WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
                     WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
                     WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or
                     WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON,
                 PixelFormat.TRANSLUCENT,
-            ).apply { gravity = Gravity.TOP or Gravity.START }
+            ).apply {
+                // Left, not start: the coordinates are the screen's, whichever way the text runs.
+                gravity = Gravity.TOP or Gravity.LEFT
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    fitInsetsTypes = 0
+                    fitInsetsSides = 0
+                    layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                }
+            }
 
     /** What the control shows for the app on screen now. */
     fun state(
@@ -158,9 +175,7 @@ class VisitDockWindow(
         val lifecycle = DockOwner().also { it.start() }
         owner = lifecycle
         val compose =
-            ComposeView(context).apply {
-                setViewTreeLifecycleOwner(lifecycle)
-                setViewTreeSavedStateRegistryOwner(lifecycle)
+            ComposeView(host).apply {
                 setContent {
                     TestTrackTheme {
                         ui?.let { shown ->
@@ -173,6 +188,7 @@ class VisitDockWindow(
                                 onPlayPause = onPlayPause,
                                 onSkip = onSkip,
                                 onCopy = ::copy,
+                                onFill = ::fill,
                                 onSizes = ::measured,
                                 onSettled = ::settle,
                                 onDrag = { delta ->
@@ -190,16 +206,29 @@ class VisitDockWindow(
                     }
                 }
             }
+        val frame =
+            DockFrame(host, ::onScreenChanged).apply {
+                setViewTreeLifecycleOwner(lifecycle)
+                setViewTreeSavedStateRegistryOwner(lifecycle)
+                addView(compose)
+            }
         // A new size (the text changed, turned on a side) is placed back on its edge. Not while
         // opening or closing: the window then holds one size and its place, and [settle] ends it.
-        compose.addOnLayoutChangeListener { v, l, t, r, b, ol, ot, or, ob ->
+        frame.addOnLayoutChangeListener { v, l, t, r, b, ol, ot, or, ob ->
             if (!dragging && !morphing && (r - l != or - ol || b - t != ob - ot)) place(v, animate = false)
         }
-        view = compose
-        val (x, y) = corner(compose)
+        view = frame
+        val (x, y) = corner(frame)
         params.x = x
         params.y = y
-        runCatching { windows.addView(compose, params) }
+        // A refused window (permission taken away, no display) must leave nothing behind: no view
+        // kept as if it were up, no lifecycle left running.
+        runCatching { windows.addView(frame, params) }.onFailure {
+            Telemetry.broke("dock_add_view", it)
+            view = null
+            lifecycle.stop()
+            owner = null
+        }
     }
 
     fun hide() {
@@ -214,6 +243,33 @@ class VisitDockWindow(
         sizes = null
         params.width = WindowManager.LayoutParams.WRAP_CONTENT
         params.height = WindowManager.LayoutParams.WRAP_CONTENT
+    }
+
+    /**
+     * The screen changed under the window: turned, folded or unfolded, or its bars moved. The window
+     * keeps its old coordinates through that, so it is put back on its edge of the new screen, with
+     * no animation: a turn is not a move the person made.
+     */
+    private fun onScreenChanged() {
+        val v = view ?: return
+        animator?.cancel()
+        if (dragging) {
+            // Under a finger: stay in the drag, but on the new screen. It sticks when let go.
+            keepOnScreen(v)
+            return
+        }
+        // Mid-morph: end it now, at the size it was heading for.
+        if (morphing) settle()
+        place(v, animate = false)
+    }
+
+    /** Pull a window that lies outside the screen back in, as it is dragged. */
+    private fun keepOnScreen(v: View) {
+        val s = overlayScreen(host)
+        val r = room.toInt()
+        params.x = params.x.coerceIn(-r, max(-r, s.width.toInt() - v.width + r))
+        params.y = params.y.coerceIn(-r, max(-r, s.height.toInt() - v.height + r))
+        update()
     }
 
     /** Let go: stick to the edge nearest the control's centre, and remember it. */
@@ -353,29 +409,25 @@ class VisitDockWindow(
 
     /** The card's old built-in gap to its window counts toward its gap to the screen edge. */
     private fun screen(): DockScreen {
-        val base = overlayScreen(context)
+        val base = overlayScreen(host)
         return base.copy(margin = base.margin + DockCardGap.value * context.resources.displayMetrics.density)
     }
 
     private fun copy(text: String) {
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        clipboard.setPrimaryClip(ClipData.newPlainText("Sign-in", text))
+        val clip = ClipData.newPlainText("Sign-in", text)
+        // Marked sensitive, so the keyboard and the clipboard preview do not show a password.
+        val key =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                ClipDescription.EXTRA_IS_SENSITIVE
+            } else {
+                "android.content.extra.IS_SENSITIVE"
+            }
+        clip.description.extras = PersistableBundle().apply { putBoolean(key, true) }
+        clipboard.setPrimaryClip(clip)
     }
 
-    /** What a Compose view needs to run outside an activity: a lifecycle and a saved-state home. */
-    private class DockOwner : SavedStateRegistryOwner {
-        private val registry = LifecycleRegistry(this)
-        private val saved = SavedStateRegistryController.create(this)
-        override val lifecycle: Lifecycle get() = registry
-        override val savedStateRegistry: SavedStateRegistry get() = saved.savedStateRegistry
-
-        fun start() {
-            saved.performRestore(null)
-            registry.currentState = Lifecycle.State.RESUMED
-        }
-
-        fun stop() {
-            registry.currentState = Lifecycle.State.DESTROYED
-        }
-    }
+    /** Put [text] into the field the person is in. Not built yet: always false, so a tap copies. */
+    @Suppress("UNUSED_PARAMETER")
+    private fun fill(text: String): Boolean = false
 }

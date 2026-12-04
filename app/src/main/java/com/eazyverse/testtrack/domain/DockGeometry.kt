@@ -20,13 +20,18 @@ enum class DockEdge {
     val upright: Boolean get() = this == LEFT || this == RIGHT
 }
 
-/** The usable screen: its size, and the bars at the top and bottom the control stays clear of. */
+/**
+ * The usable screen: its size, and the bars and cutout on each side the control stays clear of.
+ * [left] and [right] are 0 in portrait; in landscape the navigation bar or a cutout is there.
+ */
 data class DockScreen(
     val width: Float,
     val height: Float,
     val top: Float,
     val bottom: Float,
     val margin: Float,
+    val left: Float = 0f,
+    val right: Float = 0f,
 )
 
 /** An edge and how far along it, from 0 (top or left) to 1 (bottom or right). */
@@ -43,8 +48,8 @@ fun stickTo(
 ): DockSpot {
     val distances =
         mapOf(
-            DockEdge.LEFT to centreX,
-            DockEdge.RIGHT to screen.width - centreX,
+            DockEdge.LEFT to centreX - screen.left,
+            DockEdge.RIGHT to screen.width - screen.right - centreX,
             DockEdge.TOP to centreY - screen.top,
             DockEdge.BOTTOM to screen.height - screen.bottom - centreY,
         )
@@ -53,7 +58,7 @@ fun stickTo(
         if (edge.upright) {
             (centreY - screen.top) / (screen.height - screen.top - screen.bottom)
         } else {
-            centreX / screen.width
+            (centreX - screen.left) / (screen.width - screen.left - screen.right)
         }
     return DockSpot(edge, along.coerceIn(0f, 1f))
 }
@@ -100,13 +105,13 @@ private fun controlCorner(
     screen: DockScreen,
 ): Pair<Float, Float> {
     val m = screen.margin
-    val freeX = (screen.width - 2 * m - width).coerceAtLeast(0f)
+    val freeX = (screen.width - screen.left - screen.right - 2 * m - width).coerceAtLeast(0f)
     val freeY = (screen.height - screen.top - screen.bottom - 2 * m - height).coerceAtLeast(0f)
     val x =
         when (spot.edge) {
-            DockEdge.LEFT -> m
-            DockEdge.RIGHT -> screen.width - m - width
-            else -> m + spot.along * freeX
+            DockEdge.LEFT -> screen.left + m
+            DockEdge.RIGHT -> screen.width - screen.right - m - width
+            else -> screen.left + m + spot.along * freeX
         }
     val y =
         when (spot.edge) {
