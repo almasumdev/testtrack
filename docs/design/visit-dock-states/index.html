@@ -8,14 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   /* Colours copied from ui/theme/Tokens.kt (OceanDark, OceanLight). */
-  body.dark {
+  .dark {
     --bg:#0F1011; --text:#ECEEF0; --text2:#BCC1C6; --text4:#757C82; --glass:#1C1E20; --glass2:#292C2F; --border:#383C41; --borderStrong:#666D74;
     --accent:#4A7290; --accentInk:#93B3CA; --onAccent:#FFFFFF; --ok:#83D8C4; --okBg:rgba(131,216,196,.12); --onOk:#0F1011;
     --warn:#D8B774; --warnBg:rgba(216,183,116,.14);
     --app:#16181a; --appLine:#202326; --appBlock:#1d2023; --pageText:#BCC1C6; --pageDim:#757C82; --hair:#2B2E32;
     --shadow: 0 3px 6px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.35);
   }
-  body.light {
+  .light {
     --bg:#F7FCFF; --text:#142F43; --text2:#203A4E; --text4:#59758A; --glass:#F2F9FD; --glass2:#DFEDF6; --border:#B7D1E2; --borderStrong:#789AAF;
     --accent:#3A5B73; --accentInk:#22394B; --onAccent:#FFFFFF; --ok:#246B59; --okBg:rgba(36,107,89,.12); --onOk:#FFFFFF;
     --warn:#8A611C; --warnBg:rgba(154,110,36,.12);
@@ -129,6 +129,15 @@
   .phone .gbar { position:absolute; left:50%; bottom:8px; width:110px; height:5px; margin-left:-55px; border-radius:3px; background:var(--pageDim); opacity:.6; }
   .phone .nbar { position:absolute; top:0; bottom:0; right:0; width:48px; background:rgba(0,0,0,.25); }
   .phone .dockpos { position:absolute; }
+  .opts { display:grid; grid-template-columns: 60px repeat(2, auto); gap:10px 14px; align-items:center; justify-content:start; }
+  .opts .ol { font:700 22px Barlow; color:var(--text); }
+  .opts .th { font-size:12px; font-weight:600; color:var(--pageDim); }
+  .opanel { display:flex; align-items:center; gap:14px; padding:12px 16px; border-radius:14px; background:var(--glass); box-shadow: inset 0 0 0 1px var(--border); zoom:var(--z); }
+  .opanel .pp { flex:none; }
+  .opanel .bslot { width:124px; flex:none; }
+  .cd { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; }
+  .cd .step { display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .cd .step b { font-size:13px; color:var(--text); }
   .notin { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
   .notin span { font-size:12.5px; font-weight:600; border-radius:999px; padding:4px 10px; background:var(--glass2); color:var(--text4); }
 </style>
@@ -164,7 +173,7 @@ const ink = (u) => u.counted ? 'var(--onOk)' : 'var(--onAccent)';
 // Shared by both: the ring (seconds, or a check once the time is in).
 function ring(u) {
   const C = 2 * Math.PI * 15;
-  const frac = u.counted ? 1 : Math.max(0, Math.min(20, 20 - u.s)) / 20;
+  const frac = u.counted ? 1 : (u.frac != null ? u.frac : Math.max(0, Math.min(20, 20 - u.s)) / 20);
   const arc = frac > 0
     ? `<circle cx="17" cy="17" r="15" fill="none" style="stroke:${fill(u)}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${frac * C} ${C}" transform="rotate(-90 17 17)"/>`
     : '';
@@ -249,6 +258,9 @@ const NOW = (() => {
 /* =====================  NEW: proposed  ===================== */
 const NEW = (() => {
   const count = (u) => u.single ? '' : `${u.index + 1}/${u.total}`;
+  // Play and Pause are option A; the back arrow and the check stay as built.
+  const icA = (n, size, color) => (n === 'play' || n === 'pause')
+    ? `<span class="ic" style="width:${size}px;height:${size}px">${OPT.A[n](color)}</span>` : ic(n, size, color);
   // What the one main button is now.
   function kind(u) {
     if (u.phase === 'OPENING' || u.phase === 'SAVING') return 'wait';
@@ -269,7 +281,7 @@ const NEW = (() => {
     const bg = green(k) ? 'var(--ok)' : 'var(--accent)';
     const fg = green(k) ? 'var(--onOk)' : 'var(--onAccent)';
     const g = k === 'back' ? 'back' : k === 'pause' ? 'pause' : 'play';
-    return `<div class="slot48"><div class="pp" style="background:${bg}">${ic(g, 15, fg)}</div></div>`;
+    return `<div class="slot48"><div class="pp" style="background:${bg}">${icA(g, 15, fg)}</div></div>`;
   }
   function mainButton(u) {
     const k = kind(u);
@@ -278,7 +290,7 @@ const NEW = (() => {
     const fg = green(k) ? 'var(--onOk)' : 'var(--onAccent)';
     const map = { pause: ['pause', 'Pause'], play: ['play', 'Play'], open: ['play', 'Open it'], next: ['play', 'Next app'], finish: ['check', 'Finish'], back: ['back', 'Back to TestTrack'] };
     const [g, label] = map[k];
-    return `<div class="bslot"><div class="btn" style="background:${bg};color:${fg}">${ic(g, 16, fg)}<span>${label}</span></div></div>`;
+    return `<div class="bslot"><div class="btn" style="background:${bg};color:${fg}">${icA(g, 16, fg)}<span>${label}</span></div></div>`;
   }
   function buttons(u, upright) {
     const cancel = kind(u) === 'back' ? '' : `<div class="bslot"><div class="btn cancel">Cancel run</div></div>`;
@@ -388,9 +400,62 @@ function rightDock(screenH, top, bottom, right, card) {
 }
 
 let mode = 'new';
+
+// ---- Icon options for the one play/pause button (24 grid, as the app's icons) ----
+const OPT = {
+  'Now': {
+    play: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`,
+    pause: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>`,
+  },
+  A: {
+    play: (c) => `<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="${c}" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+    pause: (c) => `<svg viewBox="0 0 24 24"><path fill="${c}" d="M7.5 5h1A1.5 1.5 0 0 1 10 6.5v11A1.5 1.5 0 0 1 8.5 19h-1A1.5 1.5 0 0 1 6 17.5v-11A1.5 1.5 0 0 1 7.5 5zM15.5 5h1A1.5 1.5 0 0 1 18 6.5v11A1.5 1.5 0 0 1 16.5 19h-1A1.5 1.5 0 0 1 14 17.5v-11A1.5 1.5 0 0 1 15.5 5z"/></svg>`,
+  },
+  B: {
+    play: (c) => `<svg viewBox="0 0 24 24"><path fill="${c}" d="M8 17.175V6.825q0-.425.3-.713t.7-.287q.125 0 .263.037t.262.113l8.15 5.175q.225.15.338.375t.112.475t-.112.475t-.338.375l-8.15 5.175q-.125.075-.262.113T9 18.175q-.4 0-.7-.288t-.3-.712"/></svg>`,
+    pause: (c) => `<svg viewBox="0 0 24 24"><path fill="${c}" d="M16 19q-.825 0-1.412-.587T14 17V7q0-.825.588-1.412T16 5t1.413.588T18 7v10q0 .825-.587 1.413T16 19m-8 0q-.825 0-1.412-.587T6 17V7q0-.825.588-1.412T8 5t1.413.588T10 7v10q0 .825-.587 1.413T8 19"/></svg>`,
+  },
+  C: {
+    play: (c) => `<svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/></svg>`,
+    pause: (c) => `<svg viewBox="0 0 24 24" fill="${c}"><rect x="4.75" y="5" width="3.5" height="14" rx="1.75"/><rect x="15.75" y="5" width="3.5" height="14" rx="1.75"/></svg>`,
+  },
+  D: {
+    play: (c) => `<svg viewBox="0 0 24 24"><path d="M8.6 5.6v12.8l10.2-6.4z" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/></svg>`,
+    pause: (c) => `<svg viewBox="0 0 24 24" fill="${c}"><rect x="5.5" y="4.5" width="4.5" height="15" rx="2.25"/><rect x="14" y="4.5" width="4.5" height="15" rx="2.25"/></svg>`,
+  },
+};
+const glyphBox = (svg, size) => `<span class="ic" style="width:${size}px;height:${size}px">${svg}</span>`;
+function optPanel(o, theme) {
+  const set = OPT[o];
+  const small = (k) => `<div class="slot48"><div class="pp" style="background:var(--accent)">${glyphBox(set[k]('var(--onAccent)'), 15)}</div></div>`;
+  const big = (k, label) => `<div class="bslot"><div class="btn" style="background:var(--accent);color:var(--onAccent)">${glyphBox(set[k]('var(--onAccent)'), 16)}<span>${label}</span></div></div>`;
+  return `<div class="${theme}"><div class="opanel">${small('play')}${small('pause')}${big('play', 'Play')}${big('pause', 'Pause')}</div></div>`;
+}
+function iconSection() {
+  let h = `<h2>Icon options (small button 34, large button 40)</h2><div class="opts"><div></div><div class="th">Dark</div><div class="th">Light</div>`;
+  for (const o of ['Now', 'A', 'B', 'C', 'D']) {
+    h += `<div class="ol" style="${o === 'Now' ? 'font-size:15px;color:var(--pageDim)' : ''}">${o}</div>${optPanel(o, 'dark')}${optPanel(o, 'light')}`;
+  }
+  return h + `</div>`;
+}
+// The 5s before the picture, for an app that already has its 20s (picture-only, or a full day carried).
+function countdownSection() {
+  const steps = [
+    ['5', { s: 5 }], ['4', { s: 4 }], ['3', { s: 3 }], ['2', { s: 2 }], ['1', { s: 1 }],
+    ['Picture', { s: 1, frac: 0.9999 }],
+    ['Check', { s: 0, counted: true, picture: true }],
+  ];
+  let h = `<h2>5s before the picture (app already has 20s)</h2><div class="cd" style="zoom:var(--z)">`;
+  for (const [label, ui] of steps) {
+    const u = Object.assign({}, BASE, ui);
+    h += `<div class="step"><div class="patch flat" style="--w:auto;padding:12px">${NEW.closedFlat(u)}</div><b>${label}</b></div>`;
+  }
+  return h + `</div>`;
+}
+
 function render() {
   const D = mode === 'new' ? NEW : NOW;
-  let h = '';
+  let h = mode === 'new' ? countdownSection() : '';
   for (const r of ROWS) {
     if (r.sec) { h += `<h2>${r.sec}</h2>${heads()}`; continue; }
     const u = Object.assign({}, BASE, r.ui);
