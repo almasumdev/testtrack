@@ -15,11 +15,14 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,6 +35,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
@@ -68,6 +72,9 @@ val DockCardShadow = 6.dp
  */
 val DockCardGap = 8.dp
 
+/** Where the app being tested is in its visit: being opened, counting, off screen, or being saved. */
+enum class DockPhase { OPENING, RUNNING, AWAY, SAVING }
+
 /** Everything the control shows. */
 data class DockUi(
     val app: String,
@@ -94,6 +101,18 @@ data class DockUi(
      */
     val anchorX: Float = 0f,
     val anchorY: Float = 0f,
+    /**
+     * The app's time on the clock at [clockAt] (SystemClock.elapsedRealtime), so the ring can fill
+     * smoothly between the whole-second pushes. A [clockAt] of zero means no start point: the ring
+     * then fills by the whole second.
+     */
+    val clockMs: Long = 0,
+    val clockAt: Long = 0,
+    /** The clock is running now, so the ring keeps filling from [clockAt]. */
+    val running: Boolean = false,
+    val phase: DockPhase = DockPhase.RUNNING,
+    /** The app can be skipped: the open card shows a quiet skip button. */
+    val skippable: Boolean = false,
 )
 
 /** The card's sizes in pixels, closed and open, for the window to size itself by before a morph. */
@@ -139,6 +158,9 @@ fun VisitDockContent(
     onDragEnd: () -> Unit,
     onSizes: (DockSizes) -> Unit = {},
     onSettled: () -> Unit = {},
+    onSkip: () -> Unit = {},
+    /** Types a sign-in part into the app on screen; false when it could not, and the tap copies it instead. */
+    onFill: (String) -> Boolean = { false },
 ) {
     val drag =
         Modifier.pointerInput(Unit) {
@@ -161,9 +183,9 @@ fun VisitDockContent(
                 Box(Modifier.clip(ClosedShape)) { ClosedBody(ui, onToggleOpen, onPlayPause) }
                 Box(Modifier.clip(OpenShape)) {
                     if (ui.upright) {
-                        OpenUpright(ui, onToggleOpen, onPlayPause, onCopy)
+                        OpenUpright(ui, onToggleOpen, onPlayPause, onCopy, onFill, onSkip)
                     } else {
-                        OpenFlat(ui, onToggleOpen, onPlayPause, onCopy)
+                        OpenFlat(ui, onToggleOpen, onPlayPause, onCopy, onFill, onSkip)
                     }
                     MinimiseButton(onToggleOpen, Modifier.align(Alignment.TopEnd))
                 }
@@ -291,8 +313,10 @@ private fun OpenFlat(
     onToggleOpen: () -> Unit,
     onPlayPause: () -> Unit,
     onCopy: (String) -> Unit,
+    onFill: (String) -> Boolean,
+    onSkip: () -> Unit,
 ) {
-    Column(Modifier.width(276.dp).padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(Modifier.width(276.dp).fitScreen().padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth().clickable(onClick = onToggleOpen), verticalAlignment = Alignment.CenterVertically) {
             Ring(ui)
             Spacer(Modifier.width(8.dp))
@@ -309,8 +333,9 @@ private fun OpenFlat(
             }
         }
         RoundDots(ui)
-        ui.signIn.forEach { (label, value) -> SignInLine(label, value, upright = false, onCopy = onCopy) }
+        ui.signIn.forEach { (label, value) -> SignInLine(label, value, upright = false, onCopy = onCopy, onFill = onFill) }
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { BigPlayPause(ui, onPlayPause) }
+        if (ui.skippable) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { SkipButton(onSkip) }
     }
 }
 
@@ -320,9 +345,11 @@ private fun OpenUpright(
     onToggleOpen: () -> Unit,
     onPlayPause: () -> Unit,
     onCopy: (String) -> Unit,
+    onFill: (String) -> Boolean,
+    onSkip: () -> Unit,
 ) {
     Column(
-        Modifier.width(232.dp).padding(12.dp),
+        Modifier.width(232.dp).fitScreen().padding(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -339,9 +366,22 @@ private fun OpenUpright(
             Text(status(ui), style = TextStyles.DeveloperStyle, color = Tt.colors.text4)
         }
         RoundDots(ui)
-        ui.signIn.forEach { (label, value) -> SignInLine(label, value, upright = true, onCopy = onCopy) }
+        ui.signIn.forEach { (label, value) -> SignInLine(label, value, upright = true, onCopy = onCopy, onFill = onFill) }
         BigPlayPause(ui, onPlayPause)
+        if (ui.skippable) SkipButton(onSkip)
     }
+}
+
+/**
+ * Keeps an open card inside a short screen (a phone on its side): never taller than the screen less
+ * 48dp, and it scrolls when its content is taller than that. The scroll is only on when there is
+ * something to scroll, so it does not take the drag that moves the control.
+ */
+@Composable
+private fun Modifier.fitScreen(): Modifier {
+    val scroll = rememberScrollState()
+    val max = (LocalConfiguration.current.screenHeightDp - 48).coerceAtLeast(120)
+    return heightIn(max = max.dp).verticalScroll(scroll, enabled = scroll.maxValue > 0)
 }
 
 /** Quiet corner icon that closes the open card: 16 to look at, 48 to touch, no fill. */
@@ -359,10 +399,19 @@ private fun MinimiseButton(
 }
 
 /** The short line under the app's name: a lone app has no "of", so once it counts it just says done. */
-private fun counter(ui: DockUi) = if (ui.single) (if (ui.counted) "Done" else "Testing") else "${ui.index + 1} of ${ui.total}"
+private fun counter(ui: DockUi) =
+    when (ui.phase) {
+        DockPhase.OPENING -> "Opening"
+        DockPhase.AWAY -> "Not on screen"
+        DockPhase.SAVING -> "Saving"
+        DockPhase.RUNNING -> if (ui.single) (if (ui.counted) "Done" else "Testing") else "${ui.index + 1} of ${ui.total}"
+    }
 
 private fun status(ui: DockUi) =
     when {
+        ui.phase == DockPhase.OPENING -> "Opening ${ui.app}, app ${ui.index + 1} of ${ui.total}"
+        ui.phase == DockPhase.AWAY -> "${ui.app} isn't on screen, app ${ui.index + 1} of ${ui.total}"
+        ui.phase == DockPhase.SAVING -> "Saving, app ${ui.index + 1} of ${ui.total}"
         ui.single && ui.counted -> "Counted. Go back to TestTrack when you are done"
         ui.counted && ui.picture == true -> "Counted with its picture, app ${ui.index + 1} of ${ui.total}"
         ui.counted && ui.picture == false -> "No picture yet, app ${ui.index + 1} of ${ui.total}"

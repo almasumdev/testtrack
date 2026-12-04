@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import android.os.SystemClock
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -22,10 +23,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -53,7 +57,14 @@ import kotlinx.coroutines.delay
  * lines and the two play buttons. Beside [VisitDockContent], which lays them out and morphs the card.
  */
 
-/** The app's twenty seconds as a ring: filling while it is open, full and green once it counts. */
+/**
+ * The app's twenty seconds as a ring: filling while it is open, full and green once it counts.
+ *
+ * With a start point ([DockUi.clockAt]) the fill follows a frame clock while the timer runs, so it
+ * moves smoothly between the control's once-a-second pushes. The clock is read only in the draw
+ * lambda, so a frame redraws the arc and nothing else. Without a start point it fills by the whole
+ * second, as it always did.
+ */
 @Composable
 internal fun Ring(
     ui: DockUi,
@@ -63,9 +74,39 @@ internal fun Ring(
     val done = Status.posted
     val track = Tt.colors.glass2
     val total = ui.totalSeconds.coerceAtLeast(1)
-    val fraction = if (ui.counted) 1f else (total - ui.secondsLeft).coerceIn(0, total) / total.toFloat()
+    val totalMs = total * 1000L
+    val smooth = ui.clockAt != 0L
+    val now = remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    LaunchedEffect(ui.running, ui.clockAt, ui.clockMs) {
+        if (!smooth) return@LaunchedEffect
+        now.longValue = SystemClock.elapsedRealtime()
+        if (!ui.running) return@LaunchedEffect
+        while (ui.clockMs + (now.longValue - ui.clockAt) < totalMs) {
+            withFrameMillis { now.longValue = SystemClock.elapsedRealtime() }
+        }
+    }
+    // Recomposes the text only when the whole second changes.
+    val seconds by remember(ui.running, ui.clockAt, ui.clockMs, ui.secondsLeft, totalMs) {
+        derivedStateOf {
+            if (smooth && ui.running) {
+                val ms = ui.clockMs + (now.longValue - ui.clockAt).coerceAtLeast(0L)
+                ((totalMs - ms + 999) / 1000).toInt().coerceIn(0, total)
+            } else {
+                ui.secondsLeft
+            }
+        }
+    }
     Box(Modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(size)) {
+            val fraction =
+                when {
+                    ui.counted -> 1f
+                    smooth -> {
+                        val run = if (ui.running) (now.longValue - ui.clockAt).coerceAtLeast(0L) else 0L
+                        ((ui.clockMs + run) / totalMs.toFloat()).coerceIn(0f, 1f)
+                    }
+                    else -> (total - ui.secondsLeft).coerceIn(0, total) / total.toFloat()
+                }
             val stroke = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round)
             drawArc(track, 0f, 360f, useCenter = false, style = stroke)
             drawArc(if (ui.counted) done else accent, -90f, 360f * fraction, useCenter = false, style = stroke)
@@ -74,7 +115,7 @@ internal fun Ring(
             Icon(Lucide.Check, "Counted", Modifier.size(15.dp), tint = done)
         } else {
             Text(
-                "${ui.secondsLeft}",
+                "$seconds",
                 style = MaterialTheme.typography.labelMedium.tabular(),
                 fontWeight = FontWeight.Bold,
                 color = Tt.colors.text,
@@ -105,21 +146,27 @@ internal fun RoundDots(ui: DockUi) {
     }
 }
 
-/** One part of the sign-in. A tap copies it, and the line turns green for a moment. */
+/**
+ * One part of the sign-in. A tap fills it into the app on screen when that can be done, otherwise
+ * copies it, and the line turns green for a moment and says which.
+ */
 @Composable
 internal fun SignInLine(
     label: String,
     value: String,
     upright: Boolean,
     onCopy: (String) -> Unit,
+    onFill: (String) -> Boolean = { false },
 ) {
-    var copied by remember { mutableStateOf(false) }
-    LaunchedEffect(copied) {
-        if (copied) {
+    var done by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(done) {
+        if (done != null) {
             delay(1_200)
-            copied = false
+            done = null
         }
     }
+    val copied = done != null
+    val shown = done ?: label
     val bg by animateColorAsState(if (copied) Status.postedSoft else Tt.colors.glass2, label = "copied")
     val ink = if (copied) Status.posted else Tt.colors.text
     val tap =
@@ -130,13 +177,17 @@ internal fun SignInLine(
             .background(bg)
             .semantics { contentDescription = "Copy $label" }
             .clickable {
-                onCopy(value)
-                copied = true
+                if (onFill(value)) {
+                    done = "Filled"
+                } else {
+                    onCopy(value)
+                    done = "Copied"
+                }
             }.padding(horizontal = 9.dp, vertical = 7.dp)
     if (upright) {
         Row(tap, verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(label, style = TextStyles.DialogNote, color = Tt.colors.text4)
+                Text(shown, style = TextStyles.DialogNote, color = if (copied) Status.posted else Tt.colors.text4)
                 Text(
                     value,
                     style = TextStyles.PageLine,
@@ -150,7 +201,13 @@ internal fun SignInLine(
         }
     } else {
         Row(tap, verticalAlignment = Alignment.CenterVertically) {
-            Text(label, Modifier.width(60.dp), style = TextStyles.DialogNote, color = Tt.colors.text4)
+            Text(
+                shown,
+                Modifier.width(60.dp),
+                style = TextStyles.DialogNote,
+                color = if (copied) Status.posted else Tt.colors.text4,
+                maxLines = 1,
+            )
             Text(
                 value,
                 Modifier.weight(1f),
@@ -171,8 +228,9 @@ internal fun PlayPause(
     ui: DockUi,
     onClick: () -> Unit,
 ) {
-    val back = ui.single && ui.counted
-    val play = ui.counted || ui.paused
+    val away = ui.phase == DockPhase.AWAY
+    val back = ui.single && ui.counted && !away
+    val play = ui.counted || ui.paused || away
     // 34 to look at, 48 to touch.
     Box(
         Modifier
@@ -191,6 +249,7 @@ internal fun PlayPause(
             Icon(
                 if (play) Lucide.Play else Lucide.Pause,
                 when {
+                    away -> "Open it"
                     ui.counted -> "Next app"
                     ui.paused -> "Play"
                     else -> "Pause"
@@ -207,8 +266,10 @@ internal fun BigPlayPause(
     ui: DockUi,
     onClick: () -> Unit,
 ) {
+    val away = ui.phase == DockPhase.AWAY
     val label =
         when {
+            away -> "Open it"
             ui.single && ui.counted -> "Back to TestTrack"
             ui.counted -> if (ui.index + 1 < ui.total) "Next app" else "Finish"
             ui.paused -> "Play"
@@ -224,12 +285,27 @@ internal fun BigPlayPause(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val ink = Tt.colors.inkOn(if (ui.counted) Status.posted else Tt.colors.accent)
-        if (ui.single && ui.counted) {
+        if (ui.single && ui.counted && !away) {
             Icon(painterResource(R.drawable.ic_arrow_back_ios_new), null, Modifier.size(16.dp), tint = ink)
         } else {
-            Icon(if (ui.counted || ui.paused) Lucide.Play else Lucide.Pause, null, Modifier.size(16.dp), tint = ink)
+            Icon(if (ui.counted || ui.paused || away) Lucide.Play else Lucide.Pause, null, Modifier.size(16.dp), tint = ink)
         }
         Spacer(Modifier.width(6.dp))
         Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = ink)
     }
+}
+
+/** A quiet text button under the main one: leaves this app out of tonight's round. */
+@Composable
+internal fun SkipButton(onClick: () -> Unit) {
+    Text(
+        "Skip this app",
+        Modifier
+            .minimumInteractiveComponentSize()
+            .clip(RoundedCornerShape(percent = 50))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        style = MaterialTheme.typography.labelLarge,
+        color = Tt.colors.text4,
+    )
 }

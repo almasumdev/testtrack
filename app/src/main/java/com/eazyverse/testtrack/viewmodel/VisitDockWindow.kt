@@ -6,6 +6,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.PixelFormat
+import android.os.SystemClock
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
@@ -29,14 +30,19 @@ import com.eazyverse.testtrack.domain.dockCorner
 import com.eazyverse.testtrack.domain.stickTo
 import com.eazyverse.testtrack.ui.DOCK_MORPH_MS
 import com.eazyverse.testtrack.ui.DockCardGap
+import com.eazyverse.testtrack.ui.DockPhase
 import com.eazyverse.testtrack.ui.DockShadowRoom
 import com.eazyverse.testtrack.ui.DockSizes
 import com.eazyverse.testtrack.ui.DockUi
 import com.eazyverse.testtrack.ui.VisitDockContent
 import com.eazyverse.testtrack.ui.signInParts
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
+
+/** The most the ring's clock may be off the pushed time before it starts over from it. */
+private const val START_KEEP_MS = 300L
 
 /**
  * The window the testing control floats in, over whatever app is being tested.
@@ -50,6 +56,7 @@ import kotlin.math.roundToInt
  */
 class VisitDockWindow(
     private val context: Context,
+    private val onSkip: () -> Unit = {},
     private val onPlayPause: () -> Unit,
 ) {
     private val windows = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
@@ -96,7 +103,19 @@ class VisitDockWindow(
         paused: Boolean,
         picture: Boolean? = null,
         single: Boolean = false,
+        running: Boolean = false,
+        phase: DockPhase = DockPhase.RUNNING,
+        skippable: Boolean = false,
     ) {
+        // The ring's start point: kept while the clock keeps up with it, so the ring does not jump
+        // each time the round pushes the second. A new one when it is a new app or the clock moved.
+        val now = SystemClock.elapsedRealtime()
+        val kept =
+            ui?.takeIf {
+                val sameClock = it.clockAt != 0L && it.running == running && it.app == stop.label
+                val projected = it.clockMs + if (running) now - it.clockAt else 0L
+                sameClock && abs(projected - ranMs) <= START_KEEP_MS
+            }
         ui =
             DockUi(
                 app = stop.label,
@@ -111,6 +130,11 @@ class VisitDockWindow(
                 upright = spot.edge.upright,
                 open = open,
                 single = single,
+                clockMs = kept?.clockMs ?: ranMs,
+                clockAt = kept?.clockAt ?: now,
+                running = running,
+                phase = phase,
+                skippable = skippable,
             )
     }
 
@@ -147,6 +171,7 @@ class VisitDockWindow(
                                     },
                                 onToggleOpen = ::toggle,
                                 onPlayPause = onPlayPause,
+                                onSkip = onSkip,
                                 onCopy = ::copy,
                                 onSizes = ::measured,
                                 onSettled = ::settle,
