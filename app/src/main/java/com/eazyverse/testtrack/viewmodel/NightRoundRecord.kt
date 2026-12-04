@@ -6,15 +6,19 @@ import com.eazyverse.testtrack.data.RoundStore
 import com.eazyverse.testtrack.data.UsageRepo
 import com.eazyverse.testtrack.data.VisitPictures
 import com.eazyverse.testtrack.domain.AppNight
+import com.eazyverse.testtrack.domain.RoundMachine
 import com.eazyverse.testtrack.domain.RoundRules
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.PrivateVisitIn
 import com.eazyverse.testtrack.net.privateVisit
 import com.eazyverse.testtrack.ui.Snacks
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 
 /*
@@ -29,8 +33,10 @@ internal sealed interface Outcome {
         val ms: Long,
     ) : Outcome
 
+    /** Not sent, after the retries. [endsRound] when no later app could be sent either (the session is gone, a new night). */
     data class Failed(
         val message: String,
+        val endsRound: Boolean = false,
     ) : Outcome
 
     /** The server will not count this app's open as it is: skipped, and the round goes on. */
@@ -39,67 +45,91 @@ internal sealed interface Outcome {
     ) : Outcome
 }
 
-/** [now] with what the recording changed on the live round: the missing-picture count and the held mark. */
-internal fun NightRound.fresh(now: RoundStore.Round): RoundStore.Round =
-    round?.let { now.copy(noPicture = it.noPicture, recordedIndex = it.recordedIndex) } ?: now
-
 private val recordingNow = MutableStateFlow<AppNight?>(null)
 
 /** The app being recorded right now, with its picture on the way: its row says "Uploading screenshot" meanwhile. */
 internal val NightRound.recording: StateFlow<AppNight?> get() = recordingNow
 
+/**
+ * Measures [stop] from [since] and sends the visit, trying again per [RoundRules.retryRecord], each
+ * try held to [RoundMachine.RECORD_TIMEOUT_MS]. Never throws but for cancellation.
+ */
 internal suspend fun NightRound.record(
     context: Context,
     stop: RoundStore.Stop,
     since: Long,
-    taken: File? = null,
+    startedAt: Long,
 ): Outcome {
     // The visit is dated by the night it is recorded on, and the stop's picture by the night
     // the round began: across midnight the two differ, so nothing is recorded.
-    if (newNightFor(stop, round?.startedAt ?: 0L)) return Outcome.Failed(NEW_NIGHT_LINE)
+    if (newNightFor(stop, startedAt)) return Outcome.Failed(NEW_NIGHT_LINE, endsRound = true)
     // A private test takes no picture, so its row never says one is uploading.
     val night = AppNight(stop.seatId, stop.day).takeIf { stop.privateTestId.isBlank() }
     if (night != null) recordingNow.value = night
     try {
-        return recordVisit(context, stop, since, taken)
+        val used = UsageRepo.measure(context, stop.packageName, since, needMs = COUNT_MS, source = "crew")
+        if (used < COUNT_MS) return Outcome.Short(used)
+        var attempt = 0
+        while (true) {
+            attempt++
+            // A try that hangs is a try that failed, as if offline.
+            val tried =
+                withTimeoutOrNull(RoundMachine.RECORD_TIMEOUT_MS) { send(context, stop, used) }
+                    ?: Sent.Failed(null, false, Snacks.OFFLINE_LINE)
+            when (tried) {
+                Sent.Counted -> return Outcome.Counted
+                is Sent.Refused -> return Outcome.Refused(tried.message)
+                is Sent.Failed -> {
+                    if (RoundRules.endsRound(tried.status, tried.auth)) return Outcome.Failed(tried.message, endsRound = true)
+                    if (!RoundRules.retryRecord(tried.status, tried.auth, attempt)) return Outcome.Failed(tried.message)
+                    delay(RoundMachine.backoffMs(attempt))
+                }
+            }
+        }
     } finally {
         if (night != null) recordingNow.compareAndSet(night, null)
     }
 }
 
-private suspend fun NightRound.recordVisit(
+/** One try at sending the visit. */
+private sealed interface Sent {
+    data object Counted : Sent
+
+    data class Refused(
+        val message: String,
+    ) : Sent
+
+    /** [status] null when the server could not be reached. */
+    data class Failed(
+        val status: Int?,
+        val auth: Boolean,
+        val message: String,
+    ) : Sent
+}
+
+private suspend fun send(
     context: Context,
     stop: RoundStore.Stop,
-    since: Long,
-    taken: File?,
-): Outcome {
-    val used = UsageRepo.measure(context, stop.packageName, since, needMs = COUNT_MS, source = "crew")
-    if (used < COUNT_MS) return Outcome.Short(used)
-    return try {
+    used: Long,
+): Sent =
+    try {
         // Which copy was opened: a copy Play did not put here, or one older than the owner's
         // newest past its 24 hours, is refused with what to do.
         val copy = InstalledApps.info(context, stop.packageName)
         // A private test counts on its own ask, from the seconds and the copy, and nothing else.
         if (stop.privateTestId.isNotBlank()) {
             Api.privateVisit(stop.privateTestId, PrivateVisitIn(used, copy.installer.orEmpty()))
-            return Outcome.Counted
+        } else {
+            Api.visit(stop.seatId, used, versionCode = copy.versionCode.takeIf { copy.installed }, installer = copy.installer.orEmpty())
         }
-        Api.visit(stop.seatId, used, versionCode = copy.versionCode.takeIf { copy.installed }, installer = copy.installer.orEmpty())
-        // The visit first, then its picture, in the background: the next app does not wait.
-        if (taken != null) {
-            queuePicture(context, stop, taken)
-        } else if (pictures) {
-            // Counted without a picture: said plainly in the round's last line. A picture that
-            // still comes while the app is held ([queueLate]) takes it off again.
-            changeMissing(context, 1)
-        }
-        Outcome.Counted
+        Sent.Counted
+    } catch (e: CancellationException) {
+        throw e
     } catch (e: ApiError) {
-        if (RoundRules.refusedOpen(e.status, e.isAuth)) Outcome.Refused(e.message) else Outcome.Failed(e.message)
+        if (RoundRules.refusedOpen(e.status, e.isAuth)) Sent.Refused(e.message) else Sent.Failed(e.status, e.isAuth, e.message)
     } catch (_: Exception) {
-        Outcome.Failed(Snacks.OFFLINE_LINE)
+        Sent.Failed(null, false, Snacks.OFFLINE_LINE)
     }
-}
 
 /** Puts a picture on the send queue for [stop]; one crew visit, one picture. */
 internal fun NightRound.queuePicture(
@@ -107,31 +137,6 @@ internal fun NightRound.queuePicture(
     stop: RoundStore.Stop,
     file: File,
 ) {
-    if (pictureQueued) return
-    pictureQueued = true
     VisitPictures.add(context, VisitPictures.Waiting(stop.seatId, stop.label, file.path, day = stop.day))
     scope.launch { VisitPictures.send(context) }
-}
-
-/**
- * A counted app whose picture came after its recording. Counted apps with no picture were
- * noted as missing when they were recorded, so this one is taken off that count.
- */
-internal fun NightRound.queueLate(
-    context: Context,
-    stop: RoundStore.Stop,
-) {
-    val file = shot ?: return
-    if (pictureQueued || recorded != Outcome.Counted || stop.privateTestId.isNotBlank()) return
-    queuePicture(context, stop, file)
-    changeMissing(context, -1)
-}
-
-internal fun NightRound.changeMissing(
-    context: Context,
-    by: Int,
-) {
-    val now = round ?: return
-    round = now.copy(noPicture = (now.noPicture + by).coerceAtLeast(0))
-    RoundStore.save(context, round)
 }

@@ -74,6 +74,34 @@ class NightRoundWordsTest {
         assertEquals(0, old.noPicture)
     }
 
+    @Test
+    fun a_stored_round_keeps_how_each_app_ended() {
+        val stop = RoundStore.Stop("s1", "com.a", "A", pictureOnly = true)
+        val ended = RoundStore.Ended.of(StopResult("A", StopEnd.NOT_SAVED, "Offline", 12_000L))
+        val round = RoundStore.Round(listOf(stop), 0, 5L, ended = listOf(ended))
+        val json = Json { ignoreUnknownKeys = true }
+        val back = json.decodeFromString(RoundStore.Round.serializer(), json.encodeToString(RoundStore.Round.serializer(), round))
+        assertTrue(back.stops.single().pictureOnly)
+        assertEquals(StopResult("A", StopEnd.NOT_SAVED, "Offline", 12_000L), back.ended.single().result())
+    }
+
+    @Test
+    fun a_round_from_an_older_build_loads_with_no_results_and_full_visits() {
+        val json = Json { ignoreUnknownKeys = true }
+        val old =
+            json.decodeFromString(
+                RoundStore.Round.serializer(),
+                """{"stops":[{"seatId":"s1","packageName":"com.a","label":"A"}],"index":0,"since":1}""",
+            )
+        assertTrue(old.ended.isEmpty())
+        assertFalse(old.stops.single().pictureOnly)
+    }
+
+    @Test
+    fun an_end_this_build_does_not_know_reads_as_broke() {
+        assertEquals(StopEnd.BROKE, RoundStore.Ended("A", "SOMETHING_NEW").result().end)
+    }
+
     private fun result(
         end: StopEnd,
         reason: String = "",

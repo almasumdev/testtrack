@@ -356,7 +356,15 @@ class CrewViewModel : ViewModel() {
         val stops =
             apps.map { app ->
                 val notes = crews.firstNotNullOfOrNull { c -> c.seats.firstOrNull { it.id == app.id } }?.notes ?: app.notes
-                RoundStore.Stop(app.id, app.packageName, app.label, notes, day = app.day, privateTestId = app.privateTestId)
+                RoundStore.Stop(
+                    app.id,
+                    app.packageName,
+                    app.label,
+                    notes,
+                    day = app.day,
+                    privateTestId = app.privateTestId,
+                    pictureOnly = app.pictureDue,
+                )
             }
         if (!NightRound.canFloat(context) && !overlayAsked) {
             overlayAsked = true
