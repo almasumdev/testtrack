@@ -1,4 +1,4 @@
 A cleaner testing timer with a Cancel run button and even spacing.
 Time you spent in a crew app earlier today now counts toward its 20 seconds.
 Each app stays on screen at least 5 seconds before its picture, so pictures are never blank.
-Closing TestTrack now ends the round.
+Rounds now handle a locked screen, no internet, permission prompts and midnight properly.
