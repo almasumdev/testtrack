@@ -77,12 +77,25 @@ class NightRoundWordsTest {
     @Test
     fun a_stored_round_keeps_how_each_app_ended() {
         val stop = RoundStore.Stop("s1", "com.a", "A", pictureOnly = true)
-        val ended = RoundStore.Ended.of(StopResult("A", StopEnd.NOT_SAVED, "Offline", 12_000L))
+        val ended = RoundStore.Ended.of(StopResult("A", StopEnd.NOT_SAVED, "Offline", 12_000L), 0)
         val round = RoundStore.Round(listOf(stop), 0, 5L, ended = listOf(ended))
         val json = Json { ignoreUnknownKeys = true }
         val back = json.decodeFromString(RoundStore.Round.serializer(), json.encodeToString(RoundStore.Round.serializer(), round))
         assertTrue(back.stops.single().pictureOnly)
         assertEquals(StopResult("A", StopEnd.NOT_SAVED, "Offline", 12_000L), back.ended.single().result())
+    }
+
+    @Test
+    fun an_app_result_from_an_older_build_has_no_stop_index() {
+        val json = Json { ignoreUnknownKeys = true }
+        val old =
+            json.decodeFromString(
+                RoundStore.Round.serializer(),
+                """{"stops":[],"index":2,"since":1,"ended":[{"label":"A","end":"COUNTED"}]}""",
+            )
+        val ended = old.ended.single()
+        assertEquals(-1, ended.index)
+        assertEquals(StopEnd.COUNTED, ended.result().end)
     }
 
     @Test

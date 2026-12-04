@@ -25,6 +25,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import java.time.LocalDate
 
 /**
  * Tonight's round: the apps to open, the one on screen now, and how each ended.
@@ -114,6 +115,8 @@ object NightRound {
     ) {
         if (stops.isEmpty()) return
         val app = context.applicationContext
+        // A restore still recording the last round's app must not run beside this one.
+        restoring?.cancel()
         end(app, camera = false)
         home = app
         this.pictures = pictures
@@ -153,7 +156,7 @@ object NightRound {
                         } finally {
                             run.shooting?.cancel()
                         }
-                    val after = (round ?: return@launch).let { it.copy(ended = it.ended + RoundStore.Ended.of(result)) }
+                    val after = (round ?: return@launch).let { it.copy(ended = it.ended + RoundStore.Ended.of(result, it.index)) }
                     round = after
                     RoundStore.save(context, after)
                     if (holds(run) && result.end in HELD && run.endLine == null) hold(context, run)
@@ -357,9 +360,14 @@ object NightRound {
         restoring =
             scope.launch {
                 // Its result was kept before the process went (it was held on screen): not recorded twice.
-                val done = saved.ended.size > saved.index
-                val (result, endLine) = if (done) saved.ended[saved.index].result() to null else restoredResult(app, stop, saved, today)
-                val after = if (done) saved else saved.copy(ended = saved.ended + RoundStore.Ended.of(result))
+                val kept = saved.ended.lastOrNull { it.index == saved.index }
+                val (result, endLine) =
+                    if (kept != null) {
+                        kept.result() to null
+                    } else {
+                        restoredResult(app, stop, saved, today) ?: return@launch
+                    }
+                val after = if (kept != null) saved else saved.copy(ended = saved.ended + RoundStore.Ended.of(result, saved.index))
                 val current = round
                 if (current == null || current.startedAt != saved.startedAt) return@launch
                 round = after
@@ -393,14 +401,15 @@ object NightRound {
 
     /**
      * The app found on screen after a restart, recorded from tonight's first open of it, and the
-     * line the round ends with when no later app could be recorded either.
+     * line the round ends with when no later app could be recorded either. Null when another round
+     * took over meanwhile, so nothing is sent for this one.
      */
     private suspend fun restoredResult(
         app: Context,
         stop: RoundStore.Stop,
         saved: RoundStore.Round,
         today: Long,
-    ): Pair<StopResult, Snack?> {
+    ): Pair<StopResult, Snack?>? {
         val entry = VisitProgress.get(app, progressKey(stop))
         // Its picture went with the process, so a counted crew app of a picture round has none.
         val counted = if (stop.privateTestId.isBlank() && saved.pictures) StopEnd.COUNTED_NO_PICTURE else StopEnd.COUNTED
@@ -408,10 +417,14 @@ object NightRound {
         val already = entry?.recorded == true || stop.pictureOnly || saved.recordedIndex == saved.index
         if (already) return StopResult(stop.label, counted, ms = entry?.ranMs ?: 0L) to null
         val since = RoundRules.measureFrom(entry?.firstSince ?: saved.since, today)
+        // Looked at again just before sending: a round started since then owns the apps now.
+        if (round?.startedAt != saved.startedAt) return null
         return try {
             when (val out = record(app, stop, since, saved.startedAt)) {
                 Outcome.Counted -> {
-                    entry?.let { VisitProgress.put(app, it.copy(recorded = true)) }
+                    // Kept as recorded, with an entry made for a round from an older build, so it is never sent twice.
+                    val sent = entry ?: VisitProgress.Entry(progressKey(stop), LocalDate.now().toString(), since)
+                    VisitProgress.put(app, sent.copy(recorded = true))
                     StopResult(stop.label, counted) to null
                 }
                 is Outcome.Refused -> StopResult(stop.label, StopEnd.REFUSED, out.message) to null
@@ -433,6 +446,8 @@ object NightRound {
     ) {
         driver?.cancel()
         driver = null
+        restoring?.cancel()
+        restoring = null
         live?.shooting?.cancel()
         live = null
         window?.hide()

@@ -49,11 +49,16 @@ object RoundStore {
         val end: String,
         val reason: String = "",
         val ms: Long = 0L,
+        /** Which stop of the round it was; -1 from a build before it was kept. */
+        val index: Int = -1,
     ) {
         fun result() = StopResult(label, runCatching { StopEnd.valueOf(end) }.getOrDefault(StopEnd.BROKE), reason, ms)
 
         companion object {
-            fun of(result: StopResult) = Ended(result.label, result.end.name, result.reason, result.ms)
+            fun of(
+                result: StopResult,
+                index: Int,
+            ) = Ended(result.label, result.end.name, result.reason, result.ms, index)
         }
     }
 
