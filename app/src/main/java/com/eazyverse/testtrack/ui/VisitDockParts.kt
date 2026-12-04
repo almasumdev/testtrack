@@ -53,8 +53,6 @@ import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Copy
 import com.composables.icons.lucide.KeyRound
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.Pause
-import com.composables.icons.lucide.Play
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
@@ -303,9 +301,9 @@ private fun DockGlyph(
     val modifier = Modifier.size(size)
     when (kind) {
         DockKind.BACK -> Icon(painterResource(R.drawable.ic_arrow_back_ios_new), description, modifier, tint = tint)
-        DockKind.PAUSE -> Icon(Lucide.Pause, description, modifier, tint = tint)
+        DockKind.PAUSE -> Icon(DockIcons.Pause, description, modifier, tint = tint)
         DockKind.FINISH -> Icon(Lucide.Check, description, modifier, tint = tint)
-        else -> Icon(Lucide.Play, description, modifier, tint = tint)
+        else -> Icon(DockIcons.Play, description, modifier, tint = tint)
     }
 }
 
