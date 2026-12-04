@@ -165,7 +165,8 @@ internal suspend fun NightRound.restoredResult(
     // Counted already tonight (an older build kept that as the held mark): the visit is not sent again.
     val already = entry?.recorded == true || stop.pictureOnly || saved.recordedIndex == saved.index
     if (already) return StopResult(stop.label, counted, ms = entry?.ranMs ?: 0L) to null
-    val since = RoundRules.measureFrom(entry?.firstSince ?: saved.since, today)
+    // The whole day's use of the app counts, the tester's own included.
+    val since = today
     // Looked at again just before sending: a round started since then owns the apps now.
     if (round?.startedAt != saved.startedAt) return null
     return try {

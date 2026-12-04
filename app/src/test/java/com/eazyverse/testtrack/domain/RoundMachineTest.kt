@@ -29,34 +29,78 @@ class RoundMachineTest {
         assertEquals(visit, RoundMachine.startMs(3_000, pictureOnly = true, visitMs = visit))
     }
 
+    private val minFront = RoundMachine.PICTURE_MIN_FRONT_MS
+
     @Test
     fun `the picture of a fresh visit comes between the count and half a second before the end`() {
         repeat(200) { seed ->
-            val at = RoundMachine.pictureAtMs(0, count, visit, Random(seed))
+            val at = RoundMachine.pictureAtMs(0, count, visit, minFront, Random(seed))
             assertTrue("$at", at in count..(visit - 500))
         }
     }
 
     @Test
-    fun `the picture waits at least a second and a half after a later start`() {
+    fun `the picture waits at least five seconds after a later start`() {
         repeat(200) { seed ->
-            val at = RoundMachine.pictureAtMs(12_000, count, visit, Random(seed))
-            assertTrue("$at", at in 13_500L..(visit - 500))
+            val at = RoundMachine.pictureAtMs(12_000, count, visit, minFront, Random(seed))
+            assertTrue("$at", at in 17_000L..(visit - 500))
         }
     }
 
     @Test
-    fun `with too little left the picture comes at the end, or at once when that has passed`() {
-        assertEquals(19_500L, RoundMachine.pictureAtMs(19_000, count, visit, Random(1)))
-        assertEquals(19_800L, RoundMachine.pictureAtMs(19_800, count, visit, Random(1)))
+    fun `with under five seconds left the picture comes five seconds after the start`() {
+        assertEquals(20_000L, RoundMachine.pictureAtMs(15_000, count, visit, minFront, Random(1)))
+        assertEquals(22_500L, RoundMachine.pictureAtMs(17_500, count, visit, minFront, Random(1)))
     }
 
     @Test
-    fun `a picture only start gets its picture a moment later`() {
-        repeat(200) { seed ->
-            val at = RoundMachine.pictureAtMs(visit, count, visit, Random(seed))
-            assertTrue("$at", at in (visit + 1_500)..(visit + 4_000))
+    fun `a picture only start gets its picture five seconds on`() {
+        repeat(50) { seed ->
+            assertEquals(visit + minFront, RoundMachine.pictureAtMs(visit, count, visit, minFront, Random(seed)))
         }
+    }
+
+    @Test
+    fun `the picture is never sooner than five seconds after the start and never after the end`() {
+        for (start in 0L..25_000L step 500L) {
+            repeat(20) { seed ->
+                val at = RoundMachine.pictureAtMs(start, count, visit, minFront, Random(seed))
+                val end = RoundMachine.endMs(start, visit, minFront)
+                assertTrue("$start $at", at >= start + minFront)
+                assertTrue("$start $at $end", at <= end)
+            }
+        }
+    }
+
+    @Test
+    fun `an app with a picture stays the larger of what is left and five seconds`() {
+        assertEquals(20_000L, RoundMachine.endMs(0, visit, minFront))
+        assertEquals(20_000L, RoundMachine.endMs(12_000, visit, minFront))
+        assertEquals(20_000L, RoundMachine.endMs(15_000, visit, minFront))
+        assertEquals(22_000L, RoundMachine.endMs(17_000, visit, minFront))
+        assertEquals(25_000L, RoundMachine.endMs(visit, visit, minFront))
+    }
+
+    @Test
+    fun `an app with no picture stays only what is left`() {
+        assertEquals(visit, RoundMachine.endMs(12_000, visit, 0))
+        assertEquals(visit, RoundMachine.endMs(visit, visit, 0))
+    }
+
+    @Test
+    fun `twelve seconds of own use leaves eight to run`() {
+        val start = RoundMachine.startMs(DayUsage.doneMs(0, 12_000), pictureOnly = false, visitMs = visit)
+        assertEquals(8_000L, RoundMachine.endMs(start, visit, minFront) - start)
+    }
+
+    @Test
+    fun `the control counts down to the end and holds short of it while a picture is owed`() {
+        // A picture only redo: five seconds to run.
+        assertEquals(15_000L, RoundMachine.shownMs(visit, visit + minFront, visit, pictureOwed = true))
+        assertEquals(visit - 1, RoundMachine.shownMs(visit + minFront, visit + minFront, visit, pictureOwed = true))
+        assertEquals(visit, RoundMachine.shownMs(visit + minFront, visit + minFront, visit, pictureOwed = false))
+        // The usual visit shows its clock as it is.
+        assertEquals(7_000L, RoundMachine.shownMs(7_000, visit, visit, pictureOwed = true))
     }
 
     @Test

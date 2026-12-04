@@ -70,9 +70,11 @@ object RoundMachine {
     /** How many times a short visit goes back to running before it ends as SHORT. */
     const val SHORT_TRIES = 2
 
-    /** When an app already counted has only its picture taken, it waits this long first, at least and at most. */
-    const val PICTURE_ONLY_DELAY_MIN_MS = 1_500L
-    const val PICTURE_ONLY_DELAY_MAX_MS = 4_000L
+    /**
+     * The least an app with a picture to take stays in front, from the moment it is seen there,
+     * before the picture. A screenshot right after the app opens comes out white or black.
+     */
+    const val PICTURE_MIN_FRONT_MS = 5_000L
 
     /** How long after launch a return to TestTrack is the tester's, even if the app was never seen in front. */
     const val RETURN_GRACE_MS = 5_000L
@@ -80,13 +82,13 @@ object RoundMachine {
     /** Apps in a row that did not open before the round ends: something is wrong with the timer. */
     const val NOT_OPENED_STREAK = 2
 
-    /** The picture of a running visit comes at least this long after its start, and this long before its end. */
-    private const val PICTURE_LEAD_MS = 1_500L
+    /** A picture comes at the latest this long before the visit's end. */
     private const val PICTURE_TAIL_MS = 500L
 
     /**
-     * Where the clock starts for an app: what tonight already ran ([carried]), capped at [visitMs].
-     * An app already counted, with only its picture to take ([pictureOnly]), starts at [visitMs].
+     * Where the clock starts for an app: what the app already has today ([carried], see [DayUsage.doneMs]),
+     * capped at [visitMs]. An app already counted, with only its picture to take ([pictureOnly]),
+     * starts at [visitMs].
      */
     fun startMs(
         carried: Long,
@@ -95,21 +97,47 @@ object RoundMachine {
     ): Long = if (pictureOnly) visitMs else carried.coerceIn(0L, visitMs)
 
     /**
-     * When on the clock the picture is taken. From a start at or past [visitMs] (a picture-only
-     * redo) it comes right away, a moment after the start. Otherwise at random between the later of
-     * [startMs] plus 1.5s and [countMs], and half a second before [visitMs].
+     * When on the clock the app's time is in: [visitMs], or [minFrontMs] after [startMs] when that is
+     * later. So an app with 8s left and a picture to take still stays 8s, and one with 2s left
+     * or with its twenty seconds done already stays [minFrontMs]. [minFrontMs] is 0 for an app that
+     * takes no picture.
+     */
+    fun endMs(
+        startMs: Long,
+        visitMs: Long,
+        minFrontMs: Long,
+    ): Long = maxOf(visitMs, startMs + minFrontMs)
+
+    /**
+     * When on the clock the picture is taken: at random between the later of [countMs] and
+     * [minFrontMs] after [startMs], and half a second before [visitMs]; never sooner than
+     * [minFrontMs] after the start, and never later than [endMs].
      */
     fun pictureAtMs(
         startMs: Long,
         countMs: Long,
         visitMs: Long,
+        minFrontMs: Long = PICTURE_MIN_FRONT_MS,
         random: Random = Random.Default,
     ): Long {
-        if (startMs >= visitMs) return startMs + random.nextLong(PICTURE_ONLY_DELAY_MIN_MS, PICTURE_ONLY_DELAY_MAX_MS + 1)
-        val low = maxOf(startMs + PICTURE_LEAD_MS, countMs)
+        val low = maxOf(startMs + minFrontMs, countMs)
         val high = visitMs - PICTURE_TAIL_MS
-        // Too little left for the lead: take it at the end, or at once when even that has passed.
-        return if (low >= high) maxOf(startMs, high) else random.nextLong(low, high + 1)
+        return if (low >= high) low else random.nextLong(low, high + 1)
+    }
+
+    /**
+     * The time the control shows, so that the visit's [visitMs] minus it is what is left on the
+     * clock before [endMs]. While a picture is still owed ([pictureOwed]) it stops one millisecond
+     * short, so the control counts down and does not show a check before the picture is taken.
+     */
+    fun shownMs(
+        clockMs: Long,
+        endMs: Long,
+        visitMs: Long,
+        pictureOwed: Boolean,
+    ): Long {
+        val shown = (clockMs - (endMs - visitMs)).coerceAtLeast(0L)
+        return if (pictureOwed) shown.coerceAtMost(visitMs - 1) else shown.coerceAtMost(visitMs)
     }
 
     /**

@@ -8,8 +8,8 @@ import com.eazyverse.testtrack.data.Telemetry
 import com.eazyverse.testtrack.data.UsageRepo
 import com.eazyverse.testtrack.data.VisitCameraService
 import com.eazyverse.testtrack.data.VisitProgress
+import com.eazyverse.testtrack.domain.DayUsage
 import com.eazyverse.testtrack.domain.RoundMachine
-import com.eazyverse.testtrack.domain.RoundRules
 import com.eazyverse.testtrack.domain.StopEnd
 import com.eazyverse.testtrack.domain.StopResult
 import com.eazyverse.testtrack.ui.DockPhase
@@ -26,7 +26,7 @@ import java.time.ZoneId
 /*
  * One app of the round, from its opening to its result: OPENING, RUNNING, AWAY and SAVING, each
  * with a time limit, so every app ends with exactly one [StopResult]. The rules behind each choice
- * are in [RoundMachine] and [RoundRules]; [NightRound] runs one of these after another.
+ * are in [RoundMachine] and RoundRules; [NightRound] runs one of these after another.
  */
 
 /** One app of the round while it runs: its clock, its phase, its picture, and what the tester asked of it. */
@@ -37,14 +37,32 @@ internal class StopRun(
     /** Counted already tonight: only its picture is owed, and the visit is never sent again. */
     var pictureOnly: Boolean,
     startMs: Long,
-    /** Where on the clock its picture is taken. */
+    /** Where on the clock its picture is taken, never sooner than 5s after the start. */
     val pictureAt: Long,
+    /** Where on the clock its time is in: twenty seconds, or 5s after the start when it takes a picture and that is later. */
+    val endMs: Long,
 ) {
     var phase = DockPhase.OPENING
 
     /** The clock, not capped, so a picture-only redo can wait its moment past the visit's time. */
     var clockMs = startMs
     val ranMs get() = clockMs.coerceAtMost(NightRound.VISIT_MS)
+
+    /** Its time is in: the clock reached [endMs]. */
+    val timeUp get() = clockMs >= endMs
+
+    /** What the control shows as time run, so its countdown ends at [endMs] and holds short of it while a picture is owed. */
+    val shownMs
+        get() =
+            RoundMachine.shownMs(
+                clockMs,
+                endMs,
+                NightRound.VISIT_MS,
+                pictureOwed = pictures && stop.privateTestId.isBlank() && shot == null && !shotFailed,
+            )
+
+    /** Whether this round takes pictures, set by the round as the run is made. */
+    var pictures = false
 
     /** The clock is moving: the app is in front and its time is not in yet. */
     var running = false
@@ -94,19 +112,21 @@ private const val PICTURE_AWAY_MS = 15_000L
 private const val PICTURE_TRIES = 4
 private const val PICTURE_POLL_MS = 500L
 
-internal fun startOfToday(): Long =
-    LocalDate
-        .now()
-        .atStartOfDay(ZoneId.systemDefault())
-        .toInstant()
-        .toEpochMilli()
+/** The start of the phone's local day: the day [VisitProgress] keys its entries on, and a visit is dated by. */
+internal fun startOfToday(): Long = DayUsage.startOfDay(System.currentTimeMillis(), ZoneId.systemDefault())
 
 internal fun progressKey(stop: RoundStore.Stop) = VisitProgress.keyOf(stop.seatId, stop.day, stop.privateTestId)
 
-/** The run for [stop], its clock starting where tonight's earlier goes left it. */
-internal fun newRun(
+/**
+ * The run for [stop], its clock starting at what the app already has today: the larger of
+ * tonight's earlier goes ([VisitProgress]) and the phone's usage record for the day, so time the
+ * tester spent in the app on their own counts. The round's own time is in that record too, so the
+ * two are never added.
+ */
+internal suspend fun newRun(
     context: Context,
     stop: RoundStore.Stop,
+    pictures: Boolean,
 ): StopRun {
     val key = progressKey(stop)
     val entry =
@@ -115,8 +135,13 @@ internal fun newRun(
                 VisitProgress.put(context, it)
             }
     val pictureOnly = stop.pictureOnly || entry.recorded
-    val start = RoundMachine.startMs(entry.ranMs, pictureOnly, NightRound.VISIT_MS)
-    return StopRun(stop, entry, pictureOnly, start, RoundMachine.pictureAtMs(start, NightRound.COUNT_MS, NightRound.VISIT_MS))
+    val usedToday = UsageRepo.usedToday(context, stop.packageName, startOfToday())
+    val start = RoundMachine.startMs(DayUsage.doneMs(entry.ranMs, usedToday), pictureOnly, NightRound.VISIT_MS)
+    // An app with a picture to take stays in front at least 5s before it: a picture right after opening is blank.
+    val minFront = if (pictures && stop.privateTestId.isBlank()) RoundMachine.PICTURE_MIN_FRONT_MS else 0L
+    val pictureAt = RoundMachine.pictureAtMs(start, NightRound.COUNT_MS, NightRound.VISIT_MS, minFront)
+    val endMs = RoundMachine.endMs(start, NightRound.VISIT_MS, minFront)
+    return StopRun(stop, entry, pictureOnly, start, pictureAt, endMs).also { it.pictures = pictures }
 }
 
 private fun StopRun.result(
@@ -234,7 +259,7 @@ private suspend fun NightRound.clock(
         }
         wasFront = front
         last = now
-        run.running = front && run.ranMs < NightRound.VISIT_MS
+        run.running = front && !run.timeUp
         run.entry = run.entry.copy(ranMs = run.ranMs)
         VisitProgress.put(context, run.entry)
         if (misses >= RoundMachine.AWAY_MISSES) {
@@ -248,7 +273,7 @@ private suspend fun NightRound.clock(
             continue
         }
         publish()
-        if (run.ranMs >= NightRound.VISIT_MS) {
+        if (run.timeUp) {
             if (pictureSettled(run)) return Left.TIME_IN
             if (timeInAt == 0L) {
                 timeInAt = now
@@ -312,7 +337,8 @@ private suspend fun NightRound.save(
     val stop = run.stop
     val crew = stop.privateTestId.isBlank()
     if (run.pictureOnly) return pictureResult(context, run, crew)
-    val since = RoundRules.measureFrom(run.entry.firstSince, startOfToday())
+    // The whole day's use of the app, the tester's own included, as the visit's seconds.
+    val since = startOfToday()
     return when (val out = record(context, stop, since, round?.startedAt ?: 0L)) {
         Outcome.Counted -> {
             run.entry = run.entry.copy(ranMs = run.ranMs, recorded = true)

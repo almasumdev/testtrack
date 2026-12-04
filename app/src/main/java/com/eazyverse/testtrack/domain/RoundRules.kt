@@ -55,12 +55,6 @@ object RoundRules {
         startOfToday: Long,
     ) = (!pictures || cameraOn) && startedAt >= startOfToday
 
-    /** Where a restored round's visit is measured from: never before today began. */
-    fun measureFrom(
-        since: Long,
-        startOfToday: Long,
-    ) = maxOf(since, startOfToday)
-
     /**
      * How soon after Android's screen-share yes the resume that follows it is still TestTrack's own.
      * Android hands over the yes just before TestTrack resumes.

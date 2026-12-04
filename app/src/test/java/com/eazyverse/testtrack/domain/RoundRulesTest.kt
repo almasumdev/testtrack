@@ -37,12 +37,6 @@ class RoundRulesTest {
     }
 
     @Test
-    fun `a restored visit is measured from today at the earliest`() {
-        assertEquals(today, RoundRules.measureFrom(today - 3_600_000, today))
-        assertEquals(today + 60_000, RoundRules.measureFrom(today + 60_000, today))
-    }
-
-    @Test
     fun `the first resume just after the screen-share yes is TestTrack's own`() {
         val resume = ConsentResume().apply { yes(50_000) }
         assertTrue(resume.swallows(50_000 + RoundRules.OWN_RESUME_MS - 1))

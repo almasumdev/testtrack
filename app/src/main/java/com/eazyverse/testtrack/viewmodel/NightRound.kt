@@ -143,7 +143,7 @@ object NightRound {
                     // Past midnight the round's nights are the old one's: stop here, and open the round again.
                     if (newNightFor(stop, now.startedAt)) return@launch finish(context, Snack(NEW_NIGHT_LINE), back = true)
                     if (!UsageRepo.hasAccess(context)) return@launch finish(context, Snack(USAGE_OFF_LINE, SnackTone.ERROR), back = true)
-                    val run = newRun(context, stop)
+                    val run = newRun(context, stop, pictures)
                     live = run
                     round = now.copy(since = run.entry.firstSince)
                     RoundStore.save(context, round)
@@ -242,7 +242,7 @@ object NightRound {
             run.stop,
             now.index,
             now.stops.size,
-            run.ranMs,
+            run.shownMs,
             run.paused,
             picture,
             single,
@@ -278,7 +278,7 @@ object NightRound {
         val run = live ?: return
         when {
             run.phase == DockPhase.AWAY -> run.openAsked = true
-            single && run.ranMs >= VISIT_MS -> {
+            single && run.timeUp -> {
                 // A picture-only redo waits for its picture before it can be left.
                 if (run.holding || !run.pictureOnly) bringBack(context)
                 return

@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.Process
 import android.os.SystemClock
 import android.provider.Settings
+import com.eazyverse.testtrack.domain.DayUsage
 import com.eazyverse.testtrack.domain.UsageSessions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -218,6 +219,43 @@ object UsageRepo {
                 UsageSessions.inFront(events, pkg, since, now, browsers(context) - pkg)
             }.getOrDefault(true)
         }
+
+    /**
+     * How long [pkg] was in front today, from [dayStart] (the local midnight) to now, tester's own
+     * use included. 0 when usage access is off or the phone returns nothing, so the round falls back
+     * to its own clock. Read once per app as it starts, off the main thread, and kept for
+     * [TODAY_TTL_MS] so a relaunch of the same app does not walk the day's events again.
+     */
+    suspend fun usedToday(
+        context: Context,
+        pkg: String,
+        dayStart: Long,
+    ): Long =
+        withContext(Dispatchers.Default) {
+            if (!hasAccess(context)) return@withContext 0L
+            val tick = SystemClock.elapsedRealtime()
+            synchronized(todayCache) {
+                todayCache[pkg]?.let { if (it.dayStart == dayStart && tick - it.at < TODAY_TTL_MS) return@withContext it.ms }
+            }
+            val manager = context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
+            val now = System.currentTimeMillis()
+            runCatching {
+                val events = events(manager, dayStart - LOOK_BACK, now)
+                DayUsage.foregroundMs(events, pkg, dayStart, now, browsers(context) - pkg)
+            }.getOrDefault(0L).also { ms ->
+                synchronized(todayCache) { todayCache[pkg] = Today(dayStart, tick, ms) }
+            }
+        }
+
+    private class Today(
+        val dayStart: Long,
+        val at: Long,
+        val ms: Long,
+    )
+
+    private val todayCache = HashMap<String, Today>()
+
+    private const val TODAY_TTL_MS = 30_000L
 
     /** The phone's usage events between [from] and [to], in the terms [UsageSessions] works in. */
     private fun events(
