@@ -200,4 +200,37 @@ object InstalledApps {
         context.startActivity(intent)
         return true
     }
+
+    /** How a round's attempt to open an app went. */
+    sealed interface Opened {
+        data object Yes : Opened
+
+        data object NotInstalled : Opened
+
+        /** Installed, but with no launcher entry to open. */
+        data object NoLauncher : Opened
+
+        data class Failed(
+            val why: String,
+        ) : Opened
+    }
+
+    /**
+     * Opens the app for a round, kept out of the recents list so the tested apps do not pile up
+     * behind the round. Never throws: a launch that fails comes back as [Opened.Failed].
+     */
+    fun openForRound(
+        context: Context,
+        pkg: String,
+    ): Opened {
+        if (!info(context, pkg).installed) return Opened.NotInstalled
+        val intent = context.packageManager.getLaunchIntentForPackage(pkg) ?: return Opened.NoLauncher
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
+        return try {
+            context.startActivity(intent)
+            Opened.Yes
+        } catch (e: Exception) {
+            Opened.Failed(e.javaClass.simpleName)
+        }
+    }
 }
