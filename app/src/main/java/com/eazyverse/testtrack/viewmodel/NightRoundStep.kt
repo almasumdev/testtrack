@@ -1,6 +1,8 @@
 package com.eazyverse.testtrack.viewmodel
 
+import android.app.KeyguardManager
 import android.content.Context
+import android.os.PowerManager
 import android.os.SystemClock
 import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.RoundStore
@@ -24,9 +26,8 @@ import java.time.LocalDate
 import java.time.ZoneId
 
 /*
- * One app of the round, from its opening to its result: OPENING, RUNNING, AWAY and SAVING, each
- * with a time limit, so every app ends with exactly one [StopResult]. The rules behind each choice
- * are in [RoundMachine] and RoundRules; [NightRound] runs one of these after another.
+ * One app of the round, from opening to result: OPENING, RUNNING, AWAY and SAVING, each time-limited,
+ * so every app ends with one [StopResult]. Rules are in [RoundMachine] and RoundRules.
  */
 
 /** One app of the round while it runs: its clock, its phase, its picture, and what the tester asked of it. */
@@ -44,7 +45,7 @@ internal class StopRun(
 ) {
     var phase = DockPhase.OPENING
 
-    /** The clock, not capped, so a picture-only redo can wait its moment past the visit's time. */
+    /** The clock, not capped, so a picture-only redo can wait past the visit's time. */
     var clockMs = startMs
     val ranMs get() = clockMs.coerceAtMost(NightRound.VISIT_MS)
 
@@ -68,11 +69,14 @@ internal class StopRun(
     var running = false
     var paused = false
 
+    /** How far back the usage record is read for "in front": longer when the same app ran just before. */
+    var lookBackMs = FRONT_LOOK_BACK_MS
+
     /** The latest launch, on the wall clock (usage records) and on the clock since boot. */
     var openedAt = 0L
     var launchedAt = 0L
 
-    /** The app has been seen in front this go, so TestTrack coming back is the tester leaving it. */
+    /** Seen in front this go, so TestTrack coming back is the tester leaving it. */
     var seen = false
     var shot: File? = null
     var shotFailed = false
@@ -84,13 +88,11 @@ internal class StopRun(
     var openAsked = false
     var cut = false
 
-    /** Its time came in (rather than a skip, a cut or giving up), so it may be held on screen. */
+    /** Its time came in (not a skip, cut or giving up), so it may be held; [holding] once recorded and held until the tester moves on. */
     var timeIn = false
-
-    /** Recorded and held on screen until the tester moves on. */
     var holding = false
 
-    /** Left alone too long while held: the round ends quietly. */
+    /** Left alone too long (held, away or opening with the screen off): the round ends quietly. */
     var leftAlone = false
 
     /** The round ends after this app, with this line: usage access went off, the session went, or a new night. */
@@ -103,6 +105,10 @@ private enum class Left { OPENED, TIME_IN, CUT, SKIP, GAVE_UP, USAGE_OFF, NOT_OP
 private const val TICK_MS = 1_000L
 private const val OPEN_POLL_MS = 700L
 private const val FRONT_LOOK_BACK_MS = 60_000L
+
+/** The same app twice in a row (two crews) is looked for further back; a tick adds at most [MAX_TICK_GAP_MS] (deep sleep is no time). */
+private const val SAME_APP_LOOK_BACK_MS = 30 * 60_000L
+private const val MAX_TICK_GAP_MS = 3_000L
 
 /** How long past its time an app waits for its picture before it is saved without one. */
 private const val PICTURE_WAIT_MS = 20_000L
@@ -118,10 +124,8 @@ internal fun startOfToday(): Long = DayUsage.startOfDay(System.currentTimeMillis
 internal fun progressKey(stop: RoundStore.Stop) = VisitProgress.keyOf(stop.seatId, stop.day, stop.privateTestId)
 
 /**
- * The run for [stop], its clock starting at what the app already has today: the larger of
- * tonight's earlier goes ([VisitProgress]) and the phone's usage record for the day, so time the
- * tester spent in the app on their own counts. The round's own time is in that record too, so the
- * two are never added.
+ * The run for [stop], its clock starting at what the app already has today: the larger of tonight's
+ * earlier goes ([VisitProgress]) and the phone's usage record (the round's own time is in it too).
  */
 internal suspend fun newRun(
     context: Context,
@@ -141,7 +145,11 @@ internal suspend fun newRun(
     val minFront = if (pictures && stop.privateTestId.isBlank()) RoundMachine.PICTURE_MIN_FRONT_MS else 0L
     val pictureAt = RoundMachine.pictureAtMs(start, NightRound.COUNT_MS, NightRound.VISIT_MS, minFront)
     val endMs = RoundMachine.endMs(start, NightRound.VISIT_MS, minFront)
-    return StopRun(stop, entry, pictureOnly, start, pictureAt, endMs).also { it.pictures = pictures }
+    val r = NightRound.round
+    return StopRun(stop, entry, pictureOnly, start, pictureAt, endMs).also {
+        it.pictures = pictures
+        if (r?.stops?.getOrNull(r.index - 1)?.packageName == stop.packageName) it.lookBackMs = SAME_APP_LOOK_BACK_MS
+    }
 }
 
 private fun StopRun.result(
@@ -196,7 +204,12 @@ private fun NightRound.launch(
 private suspend fun NightRound.inFront(
     context: Context,
     run: StopRun,
-) = UsageRepo.inFront(context, run.stop.packageName, run.openedAt, FRONT_LOOK_BACK_MS)
+) = UsageRepo.inFront(context, run.stop.packageName, run.openedAt, run.lookBackMs)
+
+/** The screen is on and unlocked: an app is never opened for the round otherwise. */
+private fun screenOn(context: Context) =
+    (context.getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive &&
+        !(context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).isKeyguardLocked
 
 /** OPENING: asked to open, then watched until it is in front; asked once more after the wait, then given up. */
 private suspend fun NightRound.opening(
@@ -207,6 +220,7 @@ private suspend fun NightRound.opening(
     publish()
     if (!launch(context, run)) return Left.NOT_INSTALLED
     var tries = 1
+    var offSince = 0L
     while (true) {
         if (run.cut) return Left.CUT
         if (run.skipAsked) return Left.SKIP
@@ -219,6 +233,21 @@ private suspend fun NightRound.opening(
         if (inFront(context, run)) {
             run.seen = true
             return Left.OPENED
+        }
+        if (!screenOn(context)) {
+            val off = SystemClock.elapsedRealtime()
+            if (offSince == 0L) offSince = off
+            if (off - offSince >= RoundMachine.AWAY_GIVE_UP_MS) {
+                run.leftAlone = true
+                return Left.NOT_OPENED
+            }
+            nap(OPEN_POLL_MS)
+            continue
+        }
+        if (offSince != 0L) {
+            offSince = 0L
+            tries = 1
+            if (!launch(context, run)) return Left.NOT_INSTALLED
         }
         if (SystemClock.elapsedRealtime() - run.launchedAt >= RoundMachine.OPEN_WAIT_MS) {
             if (tries >= RoundMachine.OPEN_TRIES) return Left.NOT_OPENED
@@ -252,7 +281,7 @@ private suspend fun NightRound.clock(
         val now = SystemClock.elapsedRealtime()
         if (front) {
             // Only a second with the app in front at both ends counts.
-            if (wasFront) run.clockMs += now - last
+            if (wasFront) run.clockMs += (now - last).coerceAtMost(MAX_TICK_GAP_MS)
             misses = 0
         } else {
             misses++
@@ -288,9 +317,9 @@ private suspend fun NightRound.clock(
 }
 
 /**
- * AWAY: the clock stops and the control says so; its button opens the app again. Left alone, the
- * app is opened once more after [RoundMachine.AWAY_GIVE_UP_MS], and if it still is not back the
- * round saves what it has. Null when the app is back in front.
+ * AWAY: the clock stops; its button opens the app again. Left alone, it is opened once more after
+ * [RoundMachine.AWAY_GIVE_UP_MS], then the round saves what it has. Never reopened with the screen
+ * off. Null when the app is back in front.
  */
 private suspend fun NightRound.away(
     context: Context,
@@ -315,6 +344,14 @@ private suspend fun NightRound.away(
         }
         if (inFront(context, run)) return null
         val now = SystemClock.elapsedRealtime()
+        if (!screenOn(context)) {
+            if (now - awayAt >= RoundMachine.AWAY_GIVE_UP_MS) {
+                run.leftAlone = true
+                return Left.GAVE_UP
+            }
+            relaunchedAt = 0L
+            continue
+        }
         if (relaunchedAt == 0L && now - awayAt >= RoundMachine.AWAY_GIVE_UP_MS) {
             launch(context, run)
             relaunchedAt = now
@@ -428,10 +465,7 @@ private fun NightRound.shoot(
 /** Whether an app whose time came in is held on screen once recorded: paused, a lone app, or a round without the control. */
 internal fun NightRound.holds(run: StopRun) = run.timeIn && (window == null || single || run.paused)
 
-/**
- * Held: recorded, and on screen until the tester moves on. Play moves on, and so do Skip and
- * TestTrack coming back. An app left alone for [RoundMachine.AWAY_GIVE_UP_MS] ends the round.
- */
+/** Held: recorded and on screen until Play, Skip or TestTrack coming back moves on; left alone for [RoundMachine.AWAY_GIVE_UP_MS] ends the round. */
 internal suspend fun NightRound.hold(
     context: Context,
     run: StopRun,

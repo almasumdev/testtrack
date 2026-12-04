@@ -79,6 +79,8 @@ internal suspend fun NightRound.record(
         var attempt = 0
         while (true) {
             attempt++
+            // A retry can cross midnight: sent then, the visit would land on the wrong night with its picture thrown away.
+            if (newNightFor(stop, startedAt)) return Outcome.Failed(NEW_NIGHT_LINE, endsRound = true)
             // A try that hangs is a try that failed, as if offline.
             val tried =
                 withTimeoutOrNull(RoundMachine.RECORD_TIMEOUT_MS) { send(context, stop, used) }
