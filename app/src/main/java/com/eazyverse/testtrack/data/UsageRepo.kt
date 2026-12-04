@@ -10,6 +10,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Process
+import android.os.SystemClock
 import android.provider.Settings
 import com.eazyverse.testtrack.domain.UsageSessions
 import kotlinx.coroutines.Dispatchers
@@ -206,13 +207,14 @@ object UsageRepo {
         context: Context,
         pkg: String,
         since: Long,
+        lookBackMs: Long = LOOK_BACK,
     ): Boolean =
         withContext(Dispatchers.Default) {
             if (!hasAccess(context)) return@withContext true
             val manager = context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
             val now = System.currentTimeMillis()
             runCatching {
-                val events = events(manager, since - LOOK_BACK, now)
+                val events = events(manager, since - lookBackMs, now)
                 UsageSessions.inFront(events, pkg, since, now, browsers(context) - pkg)
             }.getOrDefault(true)
         }
@@ -247,6 +249,18 @@ object UsageRepo {
      * counted through these (see [UsageSessions]).
      */
     private fun browsers(context: Context): Set<String> {
+        val now = SystemClock.elapsedRealtime()
+        browsersCache?.let { (at, set) -> if (now - at < BROWSERS_TTL_MS) return set }
+        val fresh = readBrowsers(context)
+        browsersCache = now to fresh
+        return fresh
+    }
+
+    /** The last answer of [browsers] and when it was read, since a round asks every second. */
+    @Volatile
+    private var browsersCache: Pair<Long, Set<String>>? = null
+
+    private fun readBrowsers(context: Context): Set<String> {
         val pm = context.packageManager
         val web =
             Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com"))
@@ -256,6 +270,8 @@ object UsageRepo {
         return (links.mapNotNull { it.activityInfo?.packageName } + tabs.mapNotNull { it.serviceInfo?.packageName })
             .toSet() - context.packageName
     }
+
+    private const val BROWSERS_TTL_MS = 60_000L
 
     private const val CUSTOM_TABS = "android.support.customtabs.action.CustomTabsService"
 
