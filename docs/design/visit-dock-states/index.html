@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TestTrack testing control: New and Now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Colours copied from ui/theme/Tokens.kt (OceanDark, OceanLight). */
+  body.dark {
+    --bg:#0F1011; --text:#ECEEF0; --text2:#BCC1C6; --text4:#757C82; --glass:#1C1E20; --glass2:#292C2F; --border:#383C41; --borderStrong:#666D74;
+    --accent:#4A7290; --accentInk:#93B3CA; --onAccent:#FFFFFF; --ok:#83D8C4; --okBg:rgba(131,216,196,.12); --onOk:#0F1011;
+    --warn:#D8B774; --warnBg:rgba(216,183,116,.14);
+    --app:#16181a; --appLine:#202326; --appBlock:#1d2023; --pageText:#BCC1C6; --pageDim:#757C82; --hair:#2B2E32;
+    --shadow: 0 3px 6px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.35);
+  }
+  body.light {
+    --bg:#F7FCFF; --text:#142F43; --text2:#203A4E; --text4:#59758A; --glass:#F2F9FD; --glass2:#DFEDF6; --border:#B7D1E2; --borderStrong:#789AAF;
+    --accent:#3A5B73; --accentInk:#22394B; --onAccent:#FFFFFF; --ok:#246B59; --okBg:rgba(36,107,89,.12); --onOk:#FFFFFF;
+    --warn:#8A611C; --warnBg:rgba(154,110,36,.12);
+    --app:#eef0f2; --appLine:#e2e5e8; --appBlock:#e6e9ec; --pageText:#203A4E; --pageDim:#59758A; --hair:#B7D1E2;
+    --shadow: 0 3px 6px rgba(16,47,70,.20), 0 1px 2px rgba(16,47,70,.14);
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--pageText); font-family:Barlow, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--hair);
+    display:flex; gap:18px; align-items:center; padding:10px 20px; flex-wrap:wrap; }
+  header h1 { font-size:18px; font-weight:700; margin:0; color:var(--text); }
+  .seg { display:flex; gap:4px; background:var(--glass2); border-radius:999px; padding:3px; }
+  .seg button { font:600 13px Barlow; border:0; border-radius:999px; padding:5px 12px; background:transparent; color:var(--text4); cursor:pointer; }
+  .seg button.on { background:var(--accent); color:#fff; }
+  #mode button { font-size:15px; padding:6px 18px; }
+  main { padding:8px 20px 60px; }
+  h2 { font-size:15px; font-weight:700; color:var(--text); margin:26px 0 8px; }
+  .row { display:flex; align-items:stretch; gap:10px; margin-bottom:10px; }
+  .lab { width:190px; flex:none; padding-top:6px; }
+  .lab b { display:block; font-size:14px; color:var(--text); font-weight:700; }
+  .lab span { display:block; font-size:12.5px; color:var(--pageDim); margin-top:2px; line-height:16px; }
+  .lab .odd, .lab .chg { display:inline-block; margin-top:6px; font-size:12px; font-weight:600; border-radius:8px; padding:3px 7px; line-height:15px; font-style:normal; }
+  .lab .odd { color:var(--warn); background:var(--warnBg); }
+  .lab .chg { color:var(--ok); background:var(--okBg); }
+  .cells { display:flex; gap:10px; zoom:var(--z); align-items:stretch; }
+  .colh { font-size:12px; font-weight:600; color:var(--pageDim); }
+  .heads .cells { zoom:1; gap:calc(10px * var(--z)); }
+  .heads .colh { width:calc(var(--w) * var(--z)); }
+  .patch { width:var(--w); border-radius:10px; padding:16px 12px; display:flex;
+    background-color:var(--app);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 14px, var(--appLine) 14px 24px, transparent 24px 40px);
+    background-size: calc(100% - 40px) 100%; background-repeat:no-repeat; background-position:20px 0; }
+  .patch.side { justify-content:flex-end; align-items:center; }
+  .patch.flat { justify-content:center; align-items:flex-end; }
+
+  /* The control, at 1dp = 1px. */
+  .card { position:relative; background:var(--glass); box-shadow: inset 0 0 0 1px var(--border), var(--shadow); overflow:hidden; flex:none; }
+  .ic { display:inline-flex; flex:none; }
+  .ic svg { width:100%; height:100%; }
+  .ring { position:relative; width:34px; height:34px; flex:none; display:flex; align-items:center; justify-content:center; }
+  .ring svg.r { position:absolute; inset:0; overflow:visible; }
+  .ring .n { font:700 12px/16px "IBM Plex Mono", monospace; letter-spacing:.5px; color:var(--text); position:relative; font-variant-numeric:tabular-nums; }
+  .t-title { font:600 14px/20px Barlow; letter-spacing:.1px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .t-dev { font:500 12.5px/14px Barlow; color:var(--text4); }
+  .t-count { font:500 12px/14px "IBM Plex Mono", monospace; color:var(--text4); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .nowrap { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .slot48 { width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; }
+  .pp { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  .cflat { height:48px; border-radius:24px; display:flex; align-items:center; gap:8px; padding-left:6px; }
+  .cflat .txt { min-width:0; max-width:150px; flex:0 1 auto; display:flex; flex-direction:column; }
+  .cup { border-radius:24px; display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 0 1px; }
+  .cup .t-dev { white-space:nowrap; }
+  .cup.fixed { width:48px; }
+  .oflat { width:276px; border-radius:22px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+  .oflat .hdr { display:flex; align-items:center; }
+  .oflat .hdr .col { flex:1; min-width:0; padding-right:24px; margin-left:8px; }
+  .oup { width:232px; border-radius:22px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .oup .hdr { display:flex; flex-direction:column; align-items:center; max-width:208px; }
+  .oup .hdr .t-title { max-width:208px; margin-top:6px; }
+  .dots { display:flex; gap:3px; width:100%; }
+  .dots i { flex:1; height:4px; border-radius:2px; }
+  .sislot { width:100%; min-height:48px; display:flex; align-items:center; }
+  .si { width:100%; border-radius:12px; padding:7px 9px; display:flex; align-items:center; }
+  .si .l { font:400 12.5px/17px Barlow; }
+  .si .v { font:600 13px/18px Barlow; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bigslot { min-height:48px; display:flex; align-items:center; justify-content:center; width:100%; }
+  .big { border-radius:999px; padding:9px 18px; display:flex; align-items:center; gap:6px; font:700 14px/20px Barlow; letter-spacing:.1px; }
+  .skip { padding:6px 12px; font:600 14px/20px Barlow; letter-spacing:.1px; color:var(--text4); }
+  .mini { position:absolute; top:0; right:0; width:48px; height:48px; display:flex; align-items:center; justify-content:center; }
+
+  /* New: one open card for both edges */
+  .open2 { border-radius:22px; padding:12px; display:flex; flex-direction:column; gap:10px; }
+  .open2 .hdr { display:flex; align-items:center; gap:10px; padding-right:28px; }
+  .open2 .hdr .col { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .open2 .line1 { display:flex; align-items:baseline; gap:8px; min-width:0; }
+  .open2 .line1 .t-title { flex:1; min-width:0; }
+  .open2 .rows { display:flex; flex-direction:column; gap:0; margin:-4px 0; }
+  .btns { display:flex; gap:8px; }
+  .btns.stack { flex-direction:column; }
+  .btns.stack .btn { flex:none; }
+  .btn { height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; gap:6px;
+    font:700 14px/20px Barlow; letter-spacing:.1px; flex:1; white-space:nowrap; }
+  .btn.cancel { background:transparent; box-shadow: inset 0 0 0 1px var(--borderStrong); color:var(--text2); font-weight:600; }
+  .spin { width:16px; height:16px; border-radius:50%; border:2px solid transparent; border-top-color:var(--accent); border-right-color:var(--accent);
+    animation: sp .9s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+
+  /* Whole phones */
+  .phones { display:flex; gap:22px; flex-wrap:wrap; align-items:flex-start; }
+  .phone-wrap .colh { margin-bottom:6px; font-size:13px; }
+  .phone { position:relative; zoom:.6; border-radius:28px; overflow:hidden; outline:6px solid #2a2d30; outline-offset:-1px;
+    background-color:var(--app); }
+  .phone .appbody { position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--appBlock),var(--appBlock)),
+      repeating-linear-gradient(to bottom, transparent 0 22px, var(--appLine) 22px 34px, transparent 34px 62px);
+    background-size: calc(100% - 48px) 56px, calc(100% - 48px) 100%;
+    background-position: 24px 48px, 24px 120px; background-repeat:no-repeat; }
+  .phone .sbar { position:absolute; left:0; right:0; top:0; height:24px; background:rgba(0,0,0,.18); }
+  .phone .gbar { position:absolute; left:50%; bottom:8px; width:110px; height:5px; margin-left:-55px; border-radius:3px; background:var(--pageDim); opacity:.6; }
+  .phone .nbar { position:absolute; top:0; bottom:0; right:0; width:48px; background:rgba(0,0,0,.25); }
+  .phone .dockpos { position:absolute; }
+  .notin { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+  .notin span { font-size:12.5px; font-weight:600; border-radius:999px; padding:4px 10px; background:var(--glass2); color:var(--text4); }
+</style>
+</head>
+<body class="dark">
+<header>
+  <h1>Testing control</h1>
+  <div class="seg" id="mode"><button data-v="new" class="on">New</button><button data-v="now">Now</button></div>
+  <div class="seg" id="theme"><button data-v="dark" class="on">Dark</button><button data-v="light">Light</button></div>
+  <div class="seg" id="zoom"><button data-v="1">1x</button><button data-v="1.25" class="on">1.25x</button><button data-v="1.5">1.5x</button></div>
+</header>
+<main id="main"></main>
+
+<script>
+// ---- Icons (Lucide, as the app uses; back arrow is the app's own ic_arrow_back_ios_new) ----
+const L = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const ICON = {
+  play: L('<polygon points="6 3 20 12 6 21 6 3"/>'),
+  pause: L('<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>'),
+  check: L('<path d="M20 6 9 17l-5-5"/>'),
+  copy: L('<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'),
+  min: L('<polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" x2="21" y1="10" y2="3"/><line x1="3" x2="10" y1="21" y2="14"/>'),
+  key: L('<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>'),
+  back: '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.77,3.77L16,2L6,12l10,10l1.77,-1.77L9.54,12z"/></svg>',
+};
+const ic = (n, size, color) => `<span class="ic" style="width:${size}px;height:${size}px;color:${color}">${ICON[n]}</span>`;
+
+const BASE = { app:'Fitly', index:1, total:5, s:20, paused:false, counted:false, picture:null, single:false,
+               phase:'RUNNING', skippable:true, signIn:[], copied:-1, held:false, takesPicture:true };
+const fill = (u) => u.counted ? 'var(--ok)' : 'var(--accent)';
+const ink = (u) => u.counted ? 'var(--onOk)' : 'var(--onAccent)';
+
+// Shared by both: the ring (seconds, or a check once the time is in).
+function ring(u) {
+  const C = 2 * Math.PI * 17;
+  const frac = u.counted ? 1 : Math.max(0, Math.min(20, 20 - u.s)) / 20;
+  const arc = frac > 0
+    ? `<circle cx="17" cy="17" r="17" fill="none" style="stroke:${fill(u)}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${frac * C} ${C}" transform="rotate(-90 17 17)"/>`
+    : '';
+  const mid = u.counted ? ic('check', 15, 'var(--ok)') : `<span class="n">${u.s}</span>`;
+  return `<div class="ring"><svg class="r" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="none" style="stroke:var(--glass2)" stroke-width="4"/>${arc}</svg>${mid}</div>`;
+}
+const keyIcon = (u) => u.signIn.length ? ic('key', 15, 'var(--accentInk)') : '';
+const mini = `<div class="mini">${ic('min', 16, 'var(--text4)')}</div>`;
+
+/* =====================  NOW: as the code draws it today  ===================== */
+const NOW = (() => {
+  function counter(u) {
+    if (u.phase === 'OPENING') return 'Opening';
+    if (u.phase === 'AWAY') return 'Not on screen';
+    if (u.phase === 'SAVING') return 'Saving';
+    return u.single ? (u.counted ? 'Done' : 'Testing') : `${u.index + 1} of ${u.total}`;
+  }
+  function status(u) {
+    const of = `app ${u.index + 1} of ${u.total}`;
+    if (u.phase === 'OPENING') return `Opening ${u.app}, ${of}`;
+    if (u.phase === 'AWAY') return `${u.app} isn't on screen, ${of}`;
+    if (u.phase === 'SAVING') return `Saving, ${of}`;
+    if (u.single && u.counted) return 'Counted. Go back to TestTrack when you are done';
+    if (u.counted && u.picture === true) return `Counted with its picture, ${of}`;
+    if (u.counted && u.picture === false) return `No picture yet, ${of}`;
+    if (u.counted) return `Taking its picture, ${of}`;
+    if (u.paused) return `Held, ${u.s}s to go, ${of}`;
+    return `${u.s}s to go, ${of}`;
+  }
+  function playPause(u) {
+    const away = u.phase === 'AWAY';
+    const back = u.single && u.counted && !away;
+    const play = u.counted || u.paused || away;
+    const glyph = back ? ic('back', 15, ink(u)) : ic(play ? 'play' : 'pause', 15, ink(u));
+    return `<div class="slot48"><div class="pp" style="background:${fill(u)}">${glyph}</div></div>`;
+  }
+  function bigPlayPause(u) {
+    const away = u.phase === 'AWAY';
+    let label;
+    if (away) label = 'Open it';
+    else if (u.single && u.counted) label = 'Back to TestTrack';
+    else if (u.counted) label = (u.index + 1 < u.total) ? 'Next app' : 'Finish';
+    else if (u.paused) label = 'Play';
+    else label = 'Pause';
+    const glyph = (u.single && u.counted && !away) ? ic('back', 16, ink(u))
+      : ic((u.counted || u.paused || away) ? 'play' : 'pause', 16, ink(u));
+    return `<div class="bigslot"><div class="big" style="background:${fill(u)};color:${ink(u)}">${glyph}<span>${label}</span></div></div>`;
+  }
+  function dots(u) {
+    let h = '';
+    for (let i = 0; i < Math.min(u.total, 14); i++) {
+      const c = i < u.index ? 'var(--ok)' : i === u.index ? 'var(--accent)' : 'var(--glass2)';
+      h += `<i style="background:${c}"></i>`;
+    }
+    return `<div class="dots">${h}</div>`;
+  }
+  function signInLine([label, value], i, u, upright) {
+    const done = u.copied === i;
+    const shown = done ? 'Copied' : label;
+    const bg = done ? 'var(--okBg)' : 'var(--glass2)';
+    const lc = done ? 'var(--ok)' : 'var(--text4)';
+    const vc = done ? 'var(--ok)' : 'var(--text)';
+    const icc = done ? 'var(--ok)' : 'var(--accent)';
+    if (upright) {
+      return `<div class="sislot"><div class="si" style="background:${bg}"><div style="flex:1;min-width:0"><div class="l" style="color:${lc}">${shown}</div><div class="v" style="color:${vc}">${value}</div></div>${ic('copy', 13, icc)}</div></div>`;
+    }
+    return `<div class="sislot"><div class="si" style="background:${bg}"><div class="l nowrap" style="width:60px;flex:none;color:${lc}">${shown}</div><div class="v" style="flex:1;min-width:0;color:${vc}">${value}</div>${ic('copy', 13, icc)}</div></div>`;
+  }
+  const skip = (u) => u.skippable ? `<div class="bigslot"><div class="skip">Skip this app</div></div>` : '';
+  return {
+    closedFlat: (u) => `<div class="card cflat">${ring(u)}<div class="txt"><div class="t-title">${u.app}</div><div class="t-dev nowrap">${counter(u)}</div></div>${keyIcon(u)}${playPause(u)}</div>`,
+    closedUpright: (u) => `<div class="card cup">${ring(u)}<div class="t-dev">${counter(u)}</div>${keyIcon(u)}${playPause(u)}</div>`,
+    openFlat: (u) => `<div class="card oflat">
+      <div class="hdr">${ring(u)}<div class="col"><div class="t-title">${u.app}</div><div class="t-dev">${status(u)}</div></div></div>
+      ${dots(u)}${u.signIn.map((p, i) => signInLine(p, i, u, false)).join('')}${bigPlayPause(u)}${skip(u)}${mini}</div>`,
+    openUpright: (u, maxH) => `<div class="card oup" style="${maxH ? `max-height:${maxH}px;` : ''}">
+      <div class="hdr">${ring(u)}<div class="t-title">${u.app}</div><div class="t-dev" style="text-align:left">${status(u)}</div></div>
+      ${dots(u)}${u.signIn.map((p, i) => signInLine(p, i, u, true)).join('')}${bigPlayPause(u)}${skip(u)}${mini}</div>`,
+  };
+})();
+
+/* =====================  NEW: proposed  ===================== */
+const NEW = (() => {
+  const count = (u) => u.single ? '' : `${u.index + 1}/${u.total}`;
+  // What the one main button is now.
+  function kind(u) {
+    if (u.phase === 'OPENING' || u.phase === 'SAVING') return 'wait';
+    if (u.phase === 'AWAY') return 'open';
+    if (u.counted && !u.held) return 'wait';
+    if (u.held) return u.single ? 'back' : (u.index + 1 < u.total ? 'next' : 'finish');
+    return u.paused ? 'play' : 'pause';
+  }
+  // Text only where the tester has to do something. Everything else is in the ring, the count or the button.
+  function status(u) {
+    if (u.phase === 'AWAY') return `Come back to ${u.app}`;
+    return '';
+  }
+  const green = (k) => k === 'next' || k === 'finish' || k === 'back';
+  function smallButton(u) {
+    const k = kind(u);
+    if (k === 'wait') return `<div class="slot48"><div class="pp" style="background:var(--glass2)"><div class="spin"></div></div></div>`;
+    const bg = green(k) ? 'var(--ok)' : 'var(--accent)';
+    const fg = green(k) ? 'var(--onOk)' : 'var(--onAccent)';
+    const g = k === 'back' ? 'back' : k === 'pause' ? 'pause' : 'play';
+    return `<div class="slot48"><div class="pp" style="background:${bg}">${ic(g, 15, fg)}</div></div>`;
+  }
+  function mainButton(u) {
+    const k = kind(u);
+    if (k === 'wait') return `<div class="btn" style="background:var(--glass2)"><div class="spin"></div></div>`;
+    const bg = green(k) ? 'var(--ok)' : 'var(--accent)';
+    const fg = green(k) ? 'var(--onOk)' : 'var(--onAccent)';
+    const map = { pause: ['pause', 'Pause'], play: ['play', 'Play'], open: ['play', 'Open it'], next: ['play', 'Next app'], finish: ['check', 'Finish'], back: ['back', 'Back to TestTrack'] };
+    const [g, label] = map[k];
+    return `<div class="btn" style="background:${bg};color:${fg}">${ic(g, 16, fg)}<span>${label}</span></div>`;
+  }
+  function buttons(u, upright) {
+    const cancel = kind(u) === 'back' ? '' : `<div class="btn cancel">Cancel run</div>`;
+    // Side card: main on top, Cancel run under it. Top or bottom: side by side.
+    return upright ? `<div class="btns stack">${mainButton(u)}${cancel}</div>` : `<div class="btns">${cancel}${mainButton(u)}</div>`;
+  }
+  const mask = (label, value) => label === 'Password' ? '•'.repeat(Math.min(10, value.length)) : value;
+  function signInLine([label, value], i, u, upright) {
+    const done = u.copied === i;
+    const shown = done ? 'Copied' : label;
+    const bg = done ? 'var(--okBg)' : 'var(--glass2)';
+    const lc = done ? 'var(--ok)' : 'var(--text4)';
+    const vc = done ? 'var(--ok)' : 'var(--text)';
+    const icc = done ? 'var(--ok)' : 'var(--accent)';
+    const v = mask(label, value);
+    if (upright) {
+      return `<div class="sislot"><div class="si" style="background:${bg}"><div style="flex:1;min-width:0"><div class="l" style="color:${lc}">${shown}</div><div class="v" style="color:${vc}">${v}</div></div>${ic('copy', 13, icc)}</div></div>`;
+    }
+    return `<div class="sislot"><div class="si" style="background:${bg}"><div class="l nowrap" style="width:60px;flex:none;color:${lc}">${shown}</div><div class="v" style="flex:1;min-width:0;color:${vc}">${v}</div>${ic('copy', 13, icc)}</div></div>`;
+  }
+  function open(u, upright, maxH) {
+    const w = upright ? 232 : 276;
+    const c = count(u);
+    return `<div class="card open2" style="width:${w}px;${maxH ? `max-height:${maxH}px;` : ''}">
+      <div class="hdr">${ring(u)}<div class="col">
+        <div class="line1"><div class="t-title">${u.app}</div>${c ? `<span class="t-count">${c}</span>` : ''}</div>
+        ${status(u) ? `<div class="t-dev nowrap">${status(u)}</div>` : ''}</div></div>
+      ${u.signIn.length ? `<div class="rows">${u.signIn.map((p, i) => signInLine(p, i, u, upright)).join('')}</div>` : ''}
+      ${buttons(u, upright)}${mini}</div>`;
+  }
+  function second(u, upright) {
+    if (u.phase === 'AWAY') return `<div class="t-dev nowrap">${upright ? 'Away' : 'Come back'}</div>`;
+    const c = count(u);
+    return c ? `<div class="t-count">${c}</div>` : '';
+  }
+  return {
+    closedFlat: (u) => `<div class="card cflat">${ring(u)}<div class="txt"><div class="t-title">${u.app}</div>${second(u, false)}</div>${keyIcon(u)}${smallButton(u)}</div>`,
+    closedUpright: (u) => `<div class="card cup fixed">${ring(u)}${second(u, true)}${keyIcon(u)}${smallButton(u)}</div>`,
+    openFlat: (u) => open(u, false),
+    openUpright: (u, maxH) => open(u, true, maxH),
+  };
+})();
+
+// ---- The states the code can reach. note/odd = Now; chg = New. ----
+const LOGIN = [['Username', 'tester@fitly.app'], ['Password', 'Fitly2024!'], ['Also', 'Tap Skip on the welcome screen']];
+const ROWS = [
+  { sec: 'A normal round (Open all, app 2 of 5)' },
+  { name: 'Opening', note: 'The app is being opened', ui: { phase: 'OPENING' }, odd: 'Pause button while nothing runs yet', chg: 'Name and 2/5 only. Spinner, not Pause' },
+  { name: 'Running, 18s left', note: 'Clock moves while the app is in front', ui: { s: 18 }, chg: 'No text line, seconds only in the ring' },
+  { name: 'Running, 10s left', note: 'Halfway', ui: { s: 10 }, chg: 'No dots, count as 2/5' },
+  { name: 'Running, 2s left', note: 'Almost done', ui: { s: 2 }, chg: 'Ring turns to a check, never 0' },
+  { name: 'Paused', note: 'Pause tapped. The clock keeps going, the round waits at the end', ui: { s: 12, paused: true }, chg: 'No text line, Play button says it' },
+  { name: 'Away', note: 'The tester left the app', ui: { phase: 'AWAY', s: 11 }, chg: 'Only text line: Come back to Fitly' },
+  { name: 'Taking its picture', note: '20s are in, picture not taken yet', ui: { s: 0, counted: true }, chg: 'No text line. Spinner, no tappable Next app' },
+  { name: 'Counted with its picture', note: 'Picture taken, saving comes next', ui: { s: 0, counted: true, picture: true }, chg: 'No text line, spinner' },
+  { name: 'Saving', note: 'Sending the visit', ui: { phase: 'SAVING', s: 0, counted: true, picture: true, skippable: false }, chg: 'No text line, spinner not tappable' },
+  { name: 'Saving before 20s', note: 'Skipped after 10s, or gave up while away', ui: { phase: 'SAVING', s: 6, skippable: false }, odd: 'Pause button while saving', chg: 'No text line. Spinner, no Pause' },
+
+  { sec: 'Held after saving (Pause was on)' },
+  { name: 'Held, picture in', note: 'Waits for Next app', ui: { s: 0, counted: true, picture: true, paused: true, held: true, skippable: false }, chg: 'The only place Next app shows' },
+  { name: 'Held, no picture', note: 'The picture failed', ui: { s: 0, counted: true, picture: false, paused: true, held: true, skippable: false }, odd: 'Says "yet", but it is final', chg: 'No text line, Next app' },
+  { name: 'Held on the last app', note: 'Button says Finish', ui: { index: 4, s: 0, counted: true, picture: true, paused: true, held: true, skippable: false }, chg: '5/5 and Finish' },
+  { name: 'Held, no pictures taken', note: 'Round without pictures, or a private test', ui: { s: 0, counted: true, picture: null, paused: true, held: true, takesPicture: false, skippable: false }, odd: 'Says "Taking its picture", none comes', chg: 'No stuck Taking its picture' },
+
+  { sec: 'Carry-over (second go tonight)' },
+  { name: 'Opening, 7s done earlier', note: 'Ring starts part full', ui: { phase: 'OPENING', s: 13 }, chg: 'Ring part full, spinner' },
+  { name: 'Running, carried on', note: 'Clock picks up from 7s', ui: { s: 11 }, chg: 'Same as running' },
+
+  { sec: 'One app opened on its own' },
+  { name: 'Opening', note: 'Opened from its row', ui: { single: true, index: 0, total: 1, phase: 'OPENING' }, chg: 'No count, spinner' },
+  { name: 'Running', note: 'Small says Testing', ui: { single: true, index: 0, total: 1, s: 14 }, odd: 'Large still says "app 1 of 1"', chg: 'No count anywhere' },
+  { name: 'Time in', note: 'Waiting for the picture', ui: { single: true, index: 0, total: 1, s: 0, counted: true }, chg: 'Spinner till the picture is in' },
+  { name: 'Done', note: 'Held until the tester goes back', ui: { single: true, index: 0, total: 1, s: 0, counted: true, picture: true, held: true, skippable: false }, chg: 'No text line, Back to TestTrack only' },
+
+  { sec: 'Picture-only redo (counted earlier tonight)' },
+  { name: 'Opening', note: 'Only the picture is owed', ui: { phase: 'OPENING', s: 0, counted: true }, odd: 'Green check and Next app while opening', chg: 'Spinner, no green Next app' },
+  { name: 'One app, waiting for picture', note: 'Opened from its row', ui: { single: true, index: 0, total: 1, s: 0, counted: true }, odd: 'Back button does nothing till the picture is in', chg: 'Spinner, no dead button' },
+
+  { sec: 'Sign-in for testers' },
+  { name: 'Labelled sign-in', note: 'Username, password, extra line. Key shows on the small one', ui: { s: 15, signIn: LOGIN }, odd: 'Password shows in full', chg: 'Password hidden, still copies' },
+  { name: 'Note without labels', note: 'The whole note in one row', ui: { s: 15, signIn: [['Sign-in', 'Use any Google account, no code needed']] }, chg: 'Same row' },
+  { name: 'Row just tapped', note: 'Copied, green for about a second', ui: { s: 15, signIn: LOGIN, copied: 1 }, odd: '"Filled" never shows (fill not built)', chg: 'Copied, still hidden' },
+
+  { sec: 'Edge cases' },
+  { name: 'Long app name', note: 'Ends in dots', ui: { app: 'Super Long Habit Tracker Pro Max', s: 16 }, chg: 'Count stays in view' },
+  { name: 'Big round, app 16 of 18', note: 'Dots stop at 14', ui: { index: 15, total: 18, s: 9 }, odd: 'No blue dot for this app', chg: '16/18, no dots' },
+];
+
+const COLS = [
+  { h: 'Small, on a side (default)', w: 110, cls: 'side', f: 'closedUpright' },
+  { h: 'Large, on a side', w: 262, cls: 'side', f: 'openUpright' },
+  { h: 'Small, top or bottom', w: 310, cls: 'flat', f: 'closedFlat' },
+  { h: 'Large, top or bottom', w: 306, cls: 'flat', f: 'openFlat' },
+];
+const heads = () => `<div class="row heads"><div class="lab"></div><div class="cells">${COLS.map(c => `<div class="colh" style="--w:${c.w}px">${c.h}</div>`).join('')}</div></div>`;
+
+function phone(w, h, inner, landscape) {
+  const bars = landscape ? `<div class="sbar"></div><div class="nbar"></div>` : `<div class="sbar"></div><div class="gbar"></div>`;
+  return `<div class="phone" style="width:${w}px;height:${h}px"><div class="appbody"></div>${bars}${inner}</div>`;
+}
+// dockCorner() for the RIGHT edge at along 0.6 (RoundStore default). Margin = 4dp + 8dp card gap.
+function rightDock(screenH, top, bottom, right, card) {
+  const m = 12, along = 0.6;
+  const y = top + m + along * (screenH - top - bottom - 2 * m);
+  return `<div class="dockpos" style="right:${right + m}px;top:${y}px;transform:translateY(-${along * 100}%)">${card}</div>`;
+}
+
+let mode = 'new';
+function render() {
+  const D = mode === 'new' ? NEW : NOW;
+  let h = '';
+  for (const r of ROWS) {
+    if (r.sec) { h += `<h2>${r.sec}</h2>${heads()}`; continue; }
+    const u = Object.assign({}, BASE, r.ui);
+    const tag = mode === 'new'
+      ? `<span>${r.note || ''}</span>${r.chg ? `<em class="chg">${r.chg}</em>` : ''}`
+      : `<span>${r.note || ''}</span>${r.odd ? `<em class="odd">${r.odd}</em>` : ''}`;
+    h += `<div class="row"><div class="lab"><b>${r.name}</b>${tag}</div><div class="cells">`;
+    for (const c of COLS) h += `<div class="patch ${c.cls}" style="--w:${c.w}px">${D[c.f](u)}</div>`;
+    h += `</div></div>`;
+  }
+  h += `<h2>Not shown in the control</h2>
+    <div class="notin"><span>Skipped</span><span>Not saved</span><span>Didn't open</span><span>Not on this phone</span><span>Something went wrong</span><span>Round ended</span></div>
+    <div class="lab" style="width:auto"><span>The control moves to the next app or closes. The Crew page says it.</span></div>`;
+
+  const run = Object.assign({}, BASE, { s: 12 });
+  const login = Object.assign({}, BASE, { s: 12, signIn: LOGIN });
+  h += `<h2>Where it sits on the phone (411 x 891, right edge, 60% down, 12 from the edge)</h2><div class="phones">
+    <div class="phone-wrap"><div class="colh">Portrait, small</div>${phone(411, 891, rightDock(891, 24, 24, 0, D.closedUpright(run)), false)}</div>
+    <div class="phone-wrap"><div class="colh">Portrait, large</div>${phone(411, 891, rightDock(891, 24, 24, 0, D.openUpright(run)), false)}</div>
+    <div class="phone-wrap"><div class="colh">Landscape, small (nav bar on the right)</div>${phone(891, 411, rightDock(411, 24, 0, 48, D.closedUpright(login)), true)}</div>
+    <div class="phone-wrap"><div class="colh">Landscape, large with sign-in (capped, scrolls)</div>${phone(891, 411, rightDock(411, 24, 0, 48, D.openUpright(login, 363)), true)}</div>
+  </div>`;
+  document.getElementById('main').innerHTML = h;
+}
+
+function seg(id, fn) {
+  const el = document.getElementById(id);
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    el.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    fn(b.dataset.v);
+  });
+}
+seg('mode', (v) => { mode = v; render(); });
+seg('theme', (v) => { document.body.className = v; });
+seg('zoom', (v) => { document.documentElement.style.setProperty('--z', v); });
+document.documentElement.style.setProperty('--z', '1.25');
+render();
+</script>
+</body>
+</html>

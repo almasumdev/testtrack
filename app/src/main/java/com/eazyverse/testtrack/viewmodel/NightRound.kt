@@ -25,7 +25,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import java.time.LocalDate
 
 /**
  * Tonight's round: the apps to open, the one on screen now, and how each ended.
@@ -89,6 +88,9 @@ object NightRound {
     /** TestTrack came back during an app: where the line goes once that app is done. */
     private var cutSay: ((Snack?) -> Unit)? = null
 
+    /** The round stops after the app in hand, even without the control: Cancel run, or TestTrack closed. */
+    private var stopAfter = false
+
     /** Wakes the driver at once when the tester asks something, rather than at its next tick. */
     private val wake = Channel<Unit>(Channel.CONFLATED)
 
@@ -123,7 +125,9 @@ object NightRound {
         val at = System.currentTimeMillis()
         round = RoundStore.Round(stops, 0, at, pictures = pictures, startedAt = at)
         RoundStore.save(app, round)
-        if (float && canFloat(app)) window = VisitDockWindow(app, onSkip = ::skip, onPlayPause = { playPause(app) })
+        if (float && canFloat(app)) window = VisitDockWindow(app, onCancelRun = { cancelRun(app) }, onPlayPause = { playPause(app) })
+        // Told when TestTrack is closed (swiped away), so the round does not outlive it.
+        RoundGuardService.start(app)
         drive(app)
     }
 
@@ -183,7 +187,7 @@ object NightRound {
         run.endLine?.let { return End(it, back = !run.cut) }
         if (run.cut) {
             // Without the control, coming back is how the round moves on; with it, the round stops here.
-            val goesOn = window == null && left > 0 && result.end in GOES_ON_AFTER_RETURN
+            val goesOn = window == null && left > 0 && result.end in GOES_ON_AFTER_RETURN && !stopAfter
             if (!goesOn) return End(cutLine(run.stop, result, after, left), back = false)
             // Past midnight: the next app is another night's, so it is not opened.
             return if (newNightFor(after.stops[after.index + 1], after.startedAt)) End(Snack(NEW_NIGHT_LINE), back = false) else null
@@ -207,27 +211,6 @@ object NightRound {
         round = after.copy(index = after.index + 1)
         RoundStore.save(context, round)
     }
-
-    /** The line for a round that stops because TestTrack came back during [stop]. */
-    private fun cutLine(
-        stop: RoundStore.Stop,
-        result: StopResult,
-        after: RoundStore.Round,
-        left: Int,
-    ): Snack? {
-        if (result.end == StopEnd.SHORT) return shortLine(stop, Outcome.Short(result.ms))
-        if (left == 0) return lastLine(after)
-        val first = if (result.end == StopEnd.REFUSED) result.reason else stopLine(result)
-        return Snack(listOfNotNull(first?.takeIf { it.isNotBlank() }, stoppedAtLine(stop.label)).joinToString(" "))
-    }
-
-    /** The round's last word, from how each app ended; a round saved by an older build adds what it kept. */
-    private fun lastLine(round: RoundStore.Round): Snack? =
-        lastSnack(
-            round.ended.map { it.result() } +
-                round.skipped.map { StopResult("", StopEnd.REFUSED, it) } +
-                List(round.noPicture) { StopResult("", StopEnd.COUNTED_NO_PICTURE) },
-        )
 
     /** Ends the round and says [line]: to the page TestTrack came back to, or the next time it is in front. */
     private fun finish(
@@ -254,8 +237,20 @@ object NightRound {
                 run.shotFailed -> false
                 else -> null
             }
-        val skippable = run.phase != DockPhase.SAVING && !run.holding
-        window?.state(run.stop, now.index, now.stops.size, run.ranMs, run.paused, picture, single, run.running, run.phase, skippable)
+        val takesPicture = pictures && run.stop.privateTestId.isBlank()
+        window?.state(
+            run.stop,
+            now.index,
+            now.stops.size,
+            run.ranMs,
+            run.paused,
+            picture,
+            single,
+            run.running,
+            run.phase,
+            held = run.holding,
+            takesPicture = takesPicture,
+        )
         if (window == null) home?.let(::keepAwake)
     }
 
@@ -302,6 +297,37 @@ object NightRound {
     }
 
     /**
+     * The control's Cancel run: the same as coming back to TestTrack. A visit past ten seconds is
+     * saved, tonight's progress is kept, the control goes and the round ends there; the closing
+     * line reaches the Crew page as soon as TestTrack is in front.
+     */
+    private fun cancelRun(context: Context) {
+        val run = live
+        if (driver?.isActive != true || run == null) return finish(context, null, back = true)
+        stopAfter = true
+        run.cut = true
+        window?.hide()
+        poke()
+        bringBack(context)
+    }
+
+    /**
+     * TestTrack was closed (swiped from recents, its task removed). The round stops by itself: the
+     * control and the camera go now, a visit past ten seconds is saved as in [cancelRun], and the
+     * round's service stops once that is done. TestTrack is not brought forward.
+     */
+    fun onAppClosed(context: Context) {
+        val app = context.applicationContext
+        val run = live
+        if (driver?.isActive != true || run == null) return end(app)
+        stopAfter = true
+        run.cut = true
+        window?.hide()
+        if (pictures) VisitCameraService.stop(app)
+        poke()
+    }
+
+    /**
      * TestTrack is in front again. A running app is cut where it is: what is in hand is recorded and
      * [say] gets the line for the page. A floating round ends there, since its control is not over
      * an app any more; the old round carries on to the next app by itself.
@@ -323,7 +349,11 @@ object NightRound {
         if (driver?.isActive == true) {
             // A second call for the same resume (two pages listening): the first already cut it.
             val run = live ?: return
-            if (run.cut) return
+            if (run.cut) {
+                // Cancel run (or a first call): the line goes to this page as soon as the app is saved.
+                if (cutSay == null) cutSay = say
+                return
+            }
             // TestTrack settling while the app starts is not the tester coming back.
             if (!RoundMachine.resumeIsReturn(run.seen, SystemClock.elapsedRealtime() - run.launchedAt)) return
             cutSay = say
@@ -340,8 +370,8 @@ object NightRound {
 
     /**
      * A round with no driver: the process was closed mid-visit, so it is only on disk now. The app
-     * that was on screen is recorded (unless it already was) and the round goes on, without its
-     * control. Without its camera, or from an earlier day, it ends there instead.
+     * that was on screen is recorded (unless it already was) and the round ends there, saying how
+     * it went. Only a round whose driver was lost with the control still up is carried on.
      */
     private fun restore(
         app: Context,
@@ -355,7 +385,8 @@ object NightRound {
         val stop = saved.current ?: return end(app)
         val today = startOfToday()
         val stale = restored && !RoundRules.resumes(saved.pictures, VisitCameraService.on.value, saved.startedAt, today)
-        val endsHere = window != null || stale
+        // A round found after the process went is over: what was on screen is recorded, nothing is opened after it.
+        val endsHere = window != null || stale || restored
         window?.hide()
         restoring =
             scope.launch {
@@ -399,47 +430,6 @@ object NightRound {
         say(line)
     }
 
-    /**
-     * The app found on screen after a restart, recorded from tonight's first open of it, and the
-     * line the round ends with when no later app could be recorded either. Null when another round
-     * took over meanwhile, so nothing is sent for this one.
-     */
-    private suspend fun restoredResult(
-        app: Context,
-        stop: RoundStore.Stop,
-        saved: RoundStore.Round,
-        today: Long,
-    ): Pair<StopResult, Snack?>? {
-        val entry = VisitProgress.get(app, progressKey(stop))
-        // Its picture went with the process, so a counted crew app of a picture round has none.
-        val counted = if (stop.privateTestId.isBlank() && saved.pictures) StopEnd.COUNTED_NO_PICTURE else StopEnd.COUNTED
-        // Counted already tonight (an older build kept that as the held mark): the visit is not sent again.
-        val already = entry?.recorded == true || stop.pictureOnly || saved.recordedIndex == saved.index
-        if (already) return StopResult(stop.label, counted, ms = entry?.ranMs ?: 0L) to null
-        val since = RoundRules.measureFrom(entry?.firstSince ?: saved.since, today)
-        // Looked at again just before sending: a round started since then owns the apps now.
-        if (round?.startedAt != saved.startedAt) return null
-        return try {
-            when (val out = record(app, stop, since, saved.startedAt)) {
-                Outcome.Counted -> {
-                    // Kept as recorded, with an entry made for a round from an older build, so it is never sent twice.
-                    val sent = entry ?: VisitProgress.Entry(progressKey(stop), LocalDate.now().toString(), since)
-                    VisitProgress.put(app, sent.copy(recorded = true))
-                    StopResult(stop.label, counted) to null
-                }
-                is Outcome.Refused -> StopResult(stop.label, StopEnd.REFUSED, out.message) to null
-                is Outcome.Failed ->
-                    StopResult(stop.label, StopEnd.NOT_SAVED, out.message) to Snack(out.message, SnackTone.ERROR).takeIf { out.endsRound }
-                is Outcome.Short -> StopResult(stop.label, StopEnd.SHORT, ms = out.ms) to null
-            }
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            Telemetry.broke("night_round_restore", e)
-            StopResult(stop.label, StopEnd.BROKE) to null
-        }
-    }
-
     private fun end(
         context: Context,
         camera: Boolean = true,
@@ -453,6 +443,8 @@ object NightRound {
         window?.hide()
         window = null
         cutSay = null
+        stopAfter = false
+        RoundGuardService.stop(context)
         awake?.takeIf { it.isHeld }?.release()
         round = null
         RoundStore.save(context, null)

@@ -679,6 +679,7 @@ class CrewVideoFramesTest {
                 secondsLeft = left,
                 paused = false,
                 counted = left == 0,
+                held = left == 0,
                 signIn = emptyList(),
                 upright = true,
                 open = true,

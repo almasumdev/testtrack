@@ -247,6 +247,7 @@ class CrewPictureFramesTest {
                 secondsLeft = 0,
                 paused = false,
                 counted = true,
+                held = true,
                 picture = picture,
                 signIn = emptyList(),
                 upright = true,

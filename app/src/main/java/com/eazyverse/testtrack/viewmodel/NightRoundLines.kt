@@ -121,3 +121,24 @@ internal fun roundLastWord(
         }
     return if (skipped.isEmpty()) "Counted, but $missing" else "${RoundRules.lastWord(skipped)} $missing"
 }
+
+/** The line for a round that stops because TestTrack came back during [stop]. */
+internal fun cutLine(
+    stop: RoundStore.Stop,
+    result: StopResult,
+    after: RoundStore.Round,
+    left: Int,
+): Snack? {
+    if (result.end == StopEnd.SHORT) return shortLine(stop, Outcome.Short(result.ms))
+    if (left == 0) return lastLine(after)
+    val first = if (result.end == StopEnd.REFUSED) result.reason else stopLine(result)
+    return Snack(listOfNotNull(first?.takeIf { it.isNotBlank() }, stoppedAtLine(stop.label)).joinToString(" "))
+}
+
+/** The round's last word, from how each app ended; a round saved by an older build adds what it kept. */
+internal fun lastLine(round: RoundStore.Round): Snack? =
+    lastSnack(
+        round.ended.map { it.result() } +
+            round.skipped.map { StopResult("", StopEnd.REFUSED, it) } +
+            List(round.noPicture) { StopResult("", StopEnd.COUNTED_NO_PICTURE) },
+    )

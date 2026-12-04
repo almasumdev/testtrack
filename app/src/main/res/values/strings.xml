@@ -1,3 +1,18 @@
 <resources>
     <string name="app_name">TestTrack</string>
+    <!-- The testing control over the app being tested. -->
+    <string name="dock_wait">Please wait</string>
+    <string name="dock_open_it">Open it</string>
+    <string name="dock_next">Next app</string>
+    <string name="dock_finish">Finish</string>
+    <string name="dock_back">Back to TestTrack</string>
+    <string name="dock_play">Play</string>
+    <string name="dock_pause">Pause</string>
+    <string name="dock_cancel_run">Cancel run</string>
+    <string name="dock_counted">Counted</string>
+    <string name="dock_has_sign_in">Has a sign-in</string>
+    <string name="dock_make_smaller">Make smaller</string>
+    <string name="dock_away">Away</string>
+    <string name="dock_come_back">Come back</string>
+    <string name="dock_come_back_to">Come back to %1$s</string>
 </resources>

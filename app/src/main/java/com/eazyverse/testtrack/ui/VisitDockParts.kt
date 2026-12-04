@@ -4,6 +4,7 @@ import android.os.SystemClock
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -33,9 +35,11 @@ import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -44,6 +48,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Copy
+import com.composables.icons.lucide.KeyRound
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pause
 import com.composables.icons.lucide.Play
@@ -53,8 +58,9 @@ import com.eazyverse.testtrack.ui.theme.tabular
 import kotlinx.coroutines.delay
 
 /*
- * The pieces of the testing control the card is made of: the ring, the round's dots, the sign-in
- * lines and the two play buttons. Beside [VisitDockContent], which lays them out and morphs the card.
+ * The pieces of the testing control the card is made of: the ring, the sign-in lines, the key
+ * chip and the main and cancel buttons. Beside [VisitDockContent], which lays them out and morphs
+ * the card.
  */
 
 /**
@@ -111,8 +117,9 @@ internal fun Ring(
             drawArc(track, 0f, 360f, useCenter = false, style = stroke)
             drawArc(if (ui.counted) done else accent, -90f, 360f * fraction, useCenter = false, style = stroke)
         }
-        if (ui.counted) {
-            Icon(Lucide.Check, "Counted", Modifier.size(15.dp), tint = done)
+        // Never a zero: the check is there from the last second on.
+        if (ui.counted || seconds == 0) {
+            Icon(Lucide.Check, stringResource(R.string.dock_counted), Modifier.size(15.dp), tint = done)
         } else {
             Text(
                 "$seconds",
@@ -124,27 +131,10 @@ internal fun Ring(
     }
 }
 
-/** Where tonight's round is: done green, this one blue, the rest empty. */
-@Composable
-internal fun RoundDots(ui: DockUi) {
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-        repeat(ui.total.coerceAtMost(14)) { i ->
-            val color =
-                when {
-                    i < ui.index -> Status.posted
-                    i == ui.index -> Tt.colors.accent
-                    else -> Tt.colors.glass2
-                }
-            Box(
-                Modifier
-                    .weight(1f)
-                    .height(4.dp)
-                    .clip(RoundedCornerShape(2.dp))
-                    .background(color),
-            )
-        }
-    }
-}
+/** The label of the sign-in part that is hidden on screen. */
+internal const val PASSWORD_LABEL = "Password"
+
+private const val PASSWORD_DOTS = 10
 
 /**
  * One part of the sign-in. A tap fills it into the app on screen when that can be done, otherwise
@@ -167,6 +157,8 @@ internal fun SignInLine(
     }
     val copied = done != null
     val shown = done ?: label
+    // A password is not shown on top of the app; a tap still takes the real one.
+    val masked = if (label == PASSWORD_LABEL) "•".repeat(value.length.coerceAtMost(PASSWORD_DOTS)) else value
     val bg by animateColorAsState(if (copied) Status.postedSoft else Tt.colors.glass2, label = "copied")
     val ink = if (copied) Status.posted else Tt.colors.text
     val tap =
@@ -189,7 +181,7 @@ internal fun SignInLine(
             Column(Modifier.weight(1f)) {
                 Text(shown, style = TextStyles.DialogNote, color = if (copied) Status.posted else Tt.colors.text4)
                 Text(
-                    value,
+                    masked,
                     style = TextStyles.PageLine,
                     fontWeight = FontWeight.SemiBold,
                     color = ink,
@@ -209,7 +201,7 @@ internal fun SignInLine(
                 maxLines = 1,
             )
             Text(
-                value,
+                masked,
                 Modifier.weight(1f),
                 style = TextStyles.PageLine,
                 fontWeight = FontWeight.SemiBold,
@@ -222,90 +214,173 @@ internal fun SignInLine(
     }
 }
 
-/** The one button: pause while the clock runs, play to carry on, play for the next app once it counts, back for a lone app. */
+/** What the one main button is for now. */
+internal enum class DockKind { WAIT, OPEN, NEXT, FINISH, BACK, PLAY, PAUSE }
+
+/**
+ * The main button, from where the app is in its visit: nothing to press while it opens, saves or
+ * waits for its picture, then Open it when away, Next, Finish or Back once held, else play or pause.
+ */
+internal fun DockUi.kind(): DockKind =
+    when {
+        phase == DockPhase.OPENING || phase == DockPhase.SAVING -> DockKind.WAIT
+        phase == DockPhase.AWAY -> DockKind.OPEN
+        counted && !held -> DockKind.WAIT
+        held && single -> DockKind.BACK
+        held -> if (index + 1 < total) DockKind.NEXT else DockKind.FINISH
+        paused -> DockKind.PLAY
+        else -> DockKind.PAUSE
+    }
+
+@Composable
+private fun DockKind.label(): String =
+    when (this) {
+        DockKind.WAIT -> stringResource(R.string.dock_wait)
+        DockKind.OPEN -> stringResource(R.string.dock_open_it)
+        DockKind.NEXT -> stringResource(R.string.dock_next)
+        DockKind.FINISH -> stringResource(R.string.dock_finish)
+        DockKind.BACK -> stringResource(R.string.dock_back)
+        DockKind.PLAY -> stringResource(R.string.dock_play)
+        DockKind.PAUSE -> stringResource(R.string.dock_pause)
+    }
+
+/** The fill behind the main button: done green when it moves on or goes back, else the accent. */
+@Composable
+private fun DockKind.fill(): Color =
+    when (this) {
+        DockKind.NEXT, DockKind.FINISH, DockKind.BACK -> Status.posted
+        else -> Tt.colors.accent
+    }
+
+@Composable
+private fun DockGlyph(
+    kind: DockKind,
+    size: Dp,
+    tint: Color,
+    description: String?,
+) {
+    val modifier = Modifier.size(size)
+    when (kind) {
+        DockKind.BACK -> Icon(painterResource(R.drawable.ic_arrow_back_ios_new), description, modifier, tint = tint)
+        DockKind.PAUSE -> Icon(Lucide.Pause, description, modifier, tint = tint)
+        DockKind.FINISH -> Icon(Lucide.Check, description, modifier, tint = tint)
+        else -> Icon(Lucide.Play, description, modifier, tint = tint)
+    }
+}
+
+/** The spinner that stands in for the main button while there is nothing to press. */
+@Composable
+private fun WaitSpinner() {
+    CircularProgressIndicator(Modifier.size(16.dp), color = Tt.colors.accent, strokeWidth = 2.dp)
+}
+
+/** The small control's one button: 34 to look at, 48 to touch; a spinner and no tap while waiting. */
 @Composable
 internal fun PlayPause(
     ui: DockUi,
     onClick: () -> Unit,
 ) {
-    val away = ui.phase == DockPhase.AWAY
-    val back = ui.single && ui.counted && !away
-    val play = ui.counted || ui.paused || away
-    // 34 to look at, 48 to touch.
+    val kind = ui.kind()
+    val label = kind.label()
+    if (kind == DockKind.WAIT) {
+        Box(
+            Modifier
+                .minimumInteractiveComponentSize()
+                .size(34.dp)
+                .clip(CircleShape)
+                .background(Tt.colors.glass2)
+                .semantics { contentDescription = label },
+            contentAlignment = Alignment.Center,
+        ) { WaitSpinner() }
+        return
+    }
+    val fill = kind.fill()
     Box(
         Modifier
             .minimumInteractiveComponentSize()
             .size(34.dp)
             .clip(CircleShape)
-            .background(if (ui.counted) Status.posted else Tt.colors.accent)
+            .background(fill)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        val tint = Tt.colors.inkOn(if (ui.counted) Status.posted else Tt.colors.accent)
-        if (back) {
-            // A lone app has no next one: the same round button, with the page back arrow, and no words.
-            Icon(painterResource(R.drawable.ic_arrow_back_ios_new), "Back to TestTrack", Modifier.size(15.dp), tint = tint)
-        } else {
-            Icon(
-                if (play) Lucide.Play else Lucide.Pause,
-                when {
-                    away -> "Open it"
-                    ui.counted -> "Next app"
-                    ui.paused -> "Play"
-                    else -> "Pause"
-                },
-                Modifier.size(15.dp),
-                tint = tint,
-            )
-        }
+        DockGlyph(kind, 15.dp, Tt.colors.inkOn(fill), label)
     }
 }
 
+/** The small control's sign-in mark: the key on a quiet round chip, so it reads as something to tap. */
 @Composable
-internal fun BigPlayPause(
+internal fun SignInKey() {
+    Box(
+        Modifier.size(24.dp).clip(CircleShape).background(Tt.colors.glass2),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(Lucide.KeyRound, stringResource(R.string.dock_has_sign_in), Modifier.size(14.dp), tint = Tt.colors.accentInk)
+    }
+}
+
+/** The open card's main button: the same kind as the small one, with its words. */
+@Composable
+internal fun MainButton(
     ui: DockUi,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    val away = ui.phase == DockPhase.AWAY
-    val label =
-        when {
-            away -> "Open it"
-            ui.single && ui.counted -> "Back to TestTrack"
-            ui.counted -> if (ui.index + 1 < ui.total) "Next app" else "Finish"
-            ui.paused -> "Play"
-            else -> "Pause"
-        }
+    val kind = ui.kind()
+    val label = kind.label()
+    val pill = RoundedCornerShape(percent = 50)
+    if (kind == DockKind.WAIT) {
+        Box(
+            modifier
+                .minimumInteractiveComponentSize()
+                .height(40.dp)
+                .clip(pill)
+                .background(Tt.colors.glass2)
+                .semantics { contentDescription = label },
+            contentAlignment = Alignment.Center,
+        ) { WaitSpinner() }
+        return
+    }
+    val fill = kind.fill()
+    val ink = Tt.colors.inkOn(fill)
     Row(
-        Modifier
+        modifier
             .minimumInteractiveComponentSize()
-            .clip(RoundedCornerShape(percent = 50))
-            .background(if (ui.counted) Status.posted else Tt.colors.accent)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 9.dp),
+            .height(40.dp)
+            .clip(pill)
+            .background(fill)
+            .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
     ) {
-        val ink = Tt.colors.inkOn(if (ui.counted) Status.posted else Tt.colors.accent)
-        if (ui.single && ui.counted && !away) {
-            Icon(painterResource(R.drawable.ic_arrow_back_ios_new), null, Modifier.size(16.dp), tint = ink)
-        } else {
-            Icon(if (ui.counted || ui.paused || away) Lucide.Play else Lucide.Pause, null, Modifier.size(16.dp), tint = ink)
-        }
+        DockGlyph(kind, 16.dp, ink, null)
         Spacer(Modifier.width(6.dp))
-        Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = ink)
+        Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = ink, maxLines = 1)
     }
 }
 
-/** A quiet text button under the main one: leaves this app out of tonight's round. */
+/** The open card's quiet second button: ends tonight's round and goes back to TestTrack. */
 @Composable
-internal fun SkipButton(onClick: () -> Unit) {
-    Text(
-        "Skip this app",
-        Modifier
+internal fun CancelRunButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val pill = RoundedCornerShape(percent = 50)
+    Box(
+        modifier
             .minimumInteractiveComponentSize()
-            .clip(RoundedCornerShape(percent = 50))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-        style = MaterialTheme.typography.labelLarge,
-        color = Tt.colors.text4,
-    )
+            .height(40.dp)
+            .clip(pill)
+            .border(1.dp, Tt.colors.glassBorderStrong, pill)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            stringResource(R.string.dock_cancel_run),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = Tt.colors.text2,
+            maxLines = 1,
+        )
+    }
 }

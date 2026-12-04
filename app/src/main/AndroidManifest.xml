@@ -118,6 +118,14 @@
         </activity>
 
 
+        <!--
+          Hears that TestTrack was swiped away, so a crew round ends with it. Leave stopWithTask at
+          its default (false): that is what makes the system call onTaskRemoved.
+        -->
+        <service
+            android:name=".viewmodel.RoundGuardService"
+            android:exported="false" />
+
         <!-- The night's camera: one picture of each crew app, taken the moment its visit counts. -->
         <service
             android:name=".data.VisitCameraService"

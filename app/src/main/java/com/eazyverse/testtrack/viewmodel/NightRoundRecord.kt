@@ -3,15 +3,21 @@ package com.eazyverse.testtrack.viewmodel
 import android.content.Context
 import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.RoundStore
+import com.eazyverse.testtrack.data.Telemetry
 import com.eazyverse.testtrack.data.UsageRepo
 import com.eazyverse.testtrack.data.VisitPictures
+import com.eazyverse.testtrack.data.VisitProgress
 import com.eazyverse.testtrack.domain.AppNight
 import com.eazyverse.testtrack.domain.RoundMachine
 import com.eazyverse.testtrack.domain.RoundRules
+import com.eazyverse.testtrack.domain.StopEnd
+import com.eazyverse.testtrack.domain.StopResult
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.PrivateVisitIn
 import com.eazyverse.testtrack.net.privateVisit
+import com.eazyverse.testtrack.ui.Snack
+import com.eazyverse.testtrack.ui.SnackTone
 import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -20,6 +26,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
+import java.time.LocalDate
 
 /*
  * Recording one app of the round with the server, how that went, and queuing its picture. Beside
@@ -139,4 +146,45 @@ internal fun NightRound.queuePicture(
 ) {
     VisitPictures.add(context, VisitPictures.Waiting(stop.seatId, stop.label, file.path, day = stop.day))
     scope.launch { VisitPictures.send(context) }
+}
+
+/**
+ * The app found on screen after a restart, recorded from tonight's first open of it, and the
+ * line the round ends with when no later app could be recorded either. Null when another round
+ * took over meanwhile, so nothing is sent for this one.
+ */
+internal suspend fun NightRound.restoredResult(
+    app: Context,
+    stop: RoundStore.Stop,
+    saved: RoundStore.Round,
+    today: Long,
+): Pair<StopResult, Snack?>? {
+    val entry = VisitProgress.get(app, progressKey(stop))
+    // Its picture went with the process, so a counted crew app of a picture round has none.
+    val counted = if (stop.privateTestId.isBlank() && saved.pictures) StopEnd.COUNTED_NO_PICTURE else StopEnd.COUNTED
+    // Counted already tonight (an older build kept that as the held mark): the visit is not sent again.
+    val already = entry?.recorded == true || stop.pictureOnly || saved.recordedIndex == saved.index
+    if (already) return StopResult(stop.label, counted, ms = entry?.ranMs ?: 0L) to null
+    val since = RoundRules.measureFrom(entry?.firstSince ?: saved.since, today)
+    // Looked at again just before sending: a round started since then owns the apps now.
+    if (round?.startedAt != saved.startedAt) return null
+    return try {
+        when (val out = record(app, stop, since, saved.startedAt)) {
+            Outcome.Counted -> {
+                // Kept as recorded, with an entry made for a round from an older build, so it is never sent twice.
+                val sent = entry ?: VisitProgress.Entry(progressKey(stop), LocalDate.now().toString(), since)
+                VisitProgress.put(app, sent.copy(recorded = true))
+                StopResult(stop.label, counted) to null
+            }
+            is Outcome.Refused -> StopResult(stop.label, StopEnd.REFUSED, out.message) to null
+            is Outcome.Failed ->
+                StopResult(stop.label, StopEnd.NOT_SAVED, out.message) to Snack(out.message, SnackTone.ERROR).takeIf { out.endsRound }
+            is Outcome.Short -> StopResult(stop.label, StopEnd.SHORT, ms = out.ms) to null
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Telemetry.broke("night_round_restore", e)
+        StopResult(stop.label, StopEnd.BROKE) to null
+    }
 }

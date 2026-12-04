@@ -297,6 +297,12 @@ class VisitCameraService : Service() {
         return created
     }
 
+    /** TestTrack was swiped away: the night's camera goes with it, and so does the sharing chip. */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        finish()
+        super.onTaskRemoved(rootIntent)
+    }
+
     override fun onDestroy() {
         release()
         if (current === this) current = null

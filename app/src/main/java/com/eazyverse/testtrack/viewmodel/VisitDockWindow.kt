@@ -56,7 +56,7 @@ private const val START_KEEP_MS = 300L
  */
 class VisitDockWindow(
     private val context: Context,
-    private val onSkip: () -> Unit = {},
+    private val onCancelRun: () -> Unit = {},
     private val onPlayPause: () -> Unit,
 ) {
     /**
@@ -122,7 +122,8 @@ class VisitDockWindow(
         single: Boolean = false,
         running: Boolean = false,
         phase: DockPhase = DockPhase.RUNNING,
-        skippable: Boolean = false,
+        held: Boolean = false,
+        takesPicture: Boolean = false,
     ) {
         // The ring's start point: kept while the clock keeps up with it, so the ring does not jump
         // each time the round pushes the second. A new one when it is a new app or the clock moved.
@@ -151,7 +152,8 @@ class VisitDockWindow(
                 clockAt = kept?.clockAt ?: now,
                 running = running,
                 phase = phase,
-                skippable = skippable,
+                held = held,
+                takesPicture = takesPicture,
             )
     }
 
@@ -186,7 +188,7 @@ class VisitDockWindow(
                                     },
                                 onToggleOpen = ::toggle,
                                 onPlayPause = onPlayPause,
-                                onSkip = onSkip,
+                                onCancelRun = onCancelRun,
                                 onCopy = ::copy,
                                 onFill = ::fill,
                                 onSizes = ::measured,

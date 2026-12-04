@@ -12,9 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -35,16 +33,20 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import androidx.compose.ui.util.lerp
-import com.composables.icons.lucide.KeyRound
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Minimize2
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.ui.theme.Tt
+import com.eazyverse.testtrack.ui.theme.tabular
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -111,8 +113,10 @@ data class DockUi(
     /** The clock is running now, so the ring keeps filling from [clockAt]. */
     val running: Boolean = false,
     val phase: DockPhase = DockPhase.RUNNING,
-    /** The app can be skipped: the open card shows a quiet skip button. */
-    val skippable: Boolean = false,
+    /** Recorded and held on screen: the button moves on (or goes back) instead of waiting. */
+    val held: Boolean = false,
+    /** This visit gets a picture (a crew app of a round with the camera on), so it waits for it. */
+    val takesPicture: Boolean = false,
 )
 
 /** The card's sizes in pixels, closed and open, for the window to size itself by before a morph. */
@@ -158,7 +162,7 @@ fun VisitDockContent(
     onDragEnd: () -> Unit,
     onSizes: (DockSizes) -> Unit = {},
     onSettled: () -> Unit = {},
-    onSkip: () -> Unit = {},
+    onCancelRun: () -> Unit = {},
     /** Types a sign-in part into the app on screen; false when it could not, and the tap copies it instead. */
     onFill: (String) -> Boolean = { false },
 ) {
@@ -182,11 +186,16 @@ fun VisitDockContent(
                 DockChrome(morph)
                 Box(Modifier.clip(ClosedShape)) { ClosedBody(ui, onToggleOpen, onPlayPause) }
                 Box(Modifier.clip(OpenShape)) {
-                    if (ui.upright) {
-                        OpenUpright(ui, onToggleOpen, onPlayPause, onCopy, onFill, onSkip)
-                    } else {
-                        OpenFlat(ui, onToggleOpen, onPlayPause, onCopy, onFill, onSkip)
-                    }
+                    OpenCard(
+                        ui,
+                        if (ui.upright) OPEN_SIDE_WIDTH else OPEN_FLAT_WIDTH,
+                        ui.upright,
+                        onToggleOpen,
+                        onPlayPause,
+                        onCancelRun,
+                        onCopy,
+                        onFill,
+                    )
                     MinimiseButton(onToggleOpen, Modifier.align(Alignment.TopEnd))
                 }
             },
@@ -255,7 +264,10 @@ private fun DockChrome(morph: State<Float>) {
     )
 }
 
-/** The small control: the ring, the app and the play button, flat on the top or bottom, upright on a side. */
+/**
+ * The small control: the ring, the app and the one button, flat on the top or bottom, upright on a
+ * side. Its second line is only a count, or what to do when the app is not on screen.
+ */
 @Composable
 private fun ClosedBody(
     ui: DockUi,
@@ -263,16 +275,21 @@ private fun ClosedBody(
     onPlayPause: () -> Unit,
 ) {
     val t = Tt.colors
+    val away = ui.phase == DockPhase.AWAY
     if (ui.upright) {
-        // No side or bottom padding: the play button's own 48 touch area is that margin.
+        // No side or bottom padding: the button's own 48 touch area is that margin.
         Column(
-            Modifier.clickable(onClick = onToggleOpen).padding(top = 8.dp, bottom = 1.dp),
+            Modifier.width(48.dp).clickable(onClick = onToggleOpen).padding(top = 8.dp, bottom = 1.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Ring(ui)
-            Text(counter(ui), style = TextStyles.DeveloperStyle, color = t.text4)
-            if (ui.signIn.isNotEmpty()) Icon(Lucide.KeyRound, "Has a sign-in", Modifier.size(15.dp), tint = t.accentInk)
+            if (away) {
+                Text(stringResource(R.string.dock_away), style = TextStyles.DeveloperStyle, color = t.text4, maxLines = 1)
+            } else if (!ui.single) {
+                Text(count(ui), style = TextStyles.DeveloperStyle.tabular(), color = t.text4, maxLines = 1)
+            }
+            if (ui.signIn.isNotEmpty()) SignInKey()
             PlayPause(ui, onPlayPause)
         }
     } else {
@@ -293,84 +310,114 @@ private fun ClosedBody(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Text(
-                    counter(ui),
-                    style = TextStyles.DeveloperStyle,
-                    color = t.text4,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                if (away) {
+                    Text(
+                        stringResource(R.string.dock_come_back),
+                        style = TextStyles.DeveloperStyle,
+                        color = t.text4,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                } else if (!ui.single) {
+                    Text(count(ui), style = TextStyles.DeveloperStyle.tabular(), color = t.text4, maxLines = 1)
+                }
             }
-            if (ui.signIn.isNotEmpty()) Icon(Lucide.KeyRound, "Has a sign-in", Modifier.size(15.dp), tint = t.accentInk)
+            if (ui.signIn.isNotEmpty()) SignInKey()
             PlayPause(ui, onPlayPause)
         }
     }
 }
 
+/** Where the app is in tonight's round, as the card writes it: 2/5. */
+private fun count(ui: DockUi) = "${ui.index + 1}/${ui.total}"
+
+private val OPEN_FLAT_WIDTH = 276.dp
+private val OPEN_SIDE_WIDTH = 232.dp
+
+/**
+ * The open card, one for both edges. [stacked] (on a side) puts the two buttons one under the
+ * other; on the top or bottom they sit side by side. Text only where the tester has to act: the
+ * ring, the count and the button say the rest.
+ */
 @Composable
-private fun OpenFlat(
+private fun OpenCard(
     ui: DockUi,
+    width: Dp,
+    stacked: Boolean,
     onToggleOpen: () -> Unit,
     onPlayPause: () -> Unit,
+    onCancelRun: () -> Unit,
     onCopy: (String) -> Unit,
     onFill: (String) -> Boolean,
-    onSkip: () -> Unit,
 ) {
-    Column(Modifier.width(276.dp).fitScreen().padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.fillMaxWidth().clickable(onClick = onToggleOpen), verticalAlignment = Alignment.CenterVertically) {
+    val t = Tt.colors
+    Column(Modifier.width(width).fitScreen().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(
+            Modifier.fillMaxWidth().clickable(onClick = onToggleOpen),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
             Ring(ui)
-            Spacer(Modifier.width(8.dp))
             // End room so a long name stops before the minimise icon in the corner.
-            Column(Modifier.weight(1f).padding(end = 24.dp)) {
-                Text(
-                    ui.app,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = Tt.colors.text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(status(ui), style = TextStyles.DeveloperStyle, color = Tt.colors.text4)
+            Column(Modifier.weight(1f).padding(end = 28.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        ui.app,
+                        Modifier.weight(1f).alignByBaseline(),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = t.text,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (!ui.single) {
+                        Text(
+                            count(ui),
+                            Modifier.alignByBaseline(),
+                            style = TextStyles.DeveloperStyle.tabular(),
+                            color = t.text4,
+                            maxLines = 1,
+                        )
+                    }
+                }
+                if (ui.phase == DockPhase.AWAY) {
+                    Text(
+                        stringResource(R.string.dock_come_back_to, ui.app),
+                        style = TextStyles.DeveloperStyle,
+                        color = t.text4,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
-        RoundDots(ui)
-        ui.signIn.forEach { (label, value) -> SignInLine(label, value, upright = false, onCopy = onCopy, onFill = onFill) }
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { BigPlayPause(ui, onPlayPause) }
-        if (ui.skippable) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { SkipButton(onSkip) }
+        if (ui.signIn.isNotEmpty()) {
+            // The rows each have a 48 touch area; the column is drawn a little tighter than the sum.
+            Column(Modifier.tighten(4.dp)) {
+                ui.signIn.forEach { (label, value) -> SignInLine(label, value, upright = stacked, onCopy = onCopy, onFill = onFill) }
+            }
+        }
+        val cancel = ui.kind() != DockKind.BACK
+        if (stacked) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                MainButton(ui, onPlayPause, Modifier.fillMaxWidth())
+                if (cancel) CancelRunButton(onCancelRun, Modifier.fillMaxWidth())
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (cancel) CancelRunButton(onCancelRun, Modifier.weight(1f))
+                MainButton(ui, onPlayPause, Modifier.weight(1f))
+            }
+        }
     }
 }
 
-@Composable
-private fun OpenUpright(
-    ui: DockUi,
-    onToggleOpen: () -> Unit,
-    onPlayPause: () -> Unit,
-    onCopy: (String) -> Unit,
-    onFill: (String) -> Boolean,
-    onSkip: () -> Unit,
-) {
-    Column(
-        Modifier.width(232.dp).fitScreen().padding(12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Column(Modifier.clickable(onClick = onToggleOpen), horizontalAlignment = Alignment.CenterHorizontally) {
-            Ring(ui)
-            Spacer(Modifier.height(6.dp))
-            Text(
-                ui.app,
-                style = MaterialTheme.typography.titleSmall,
-                color = Tt.colors.text,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(status(ui), style = TextStyles.DeveloperStyle, color = Tt.colors.text4)
-        }
-        RoundDots(ui)
-        ui.signIn.forEach { (label, value) -> SignInLine(label, value, upright = true, onCopy = onCopy, onFill = onFill) }
-        BigPlayPause(ui, onPlayPause)
-        if (ui.skippable) SkipButton(onSkip)
+/** Draws a column [by] shorter at the top and at the bottom than it measures. */
+private fun Modifier.tighten(by: Dp): Modifier =
+    layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints)
+        val cut = by.roundToPx()
+        layout(placeable.width, (placeable.height - 2 * cut).coerceAtLeast(0)) { placeable.place(0, -cut) }
     }
-}
 
 /**
  * Keeps an open card inside a short screen (a phone on its side): never taller than the screen less
@@ -394,31 +441,9 @@ private fun MinimiseButton(
         modifier.size(48.dp).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(Lucide.Minimize2, "Make smaller", Modifier.size(16.dp), tint = Tt.colors.text4)
+        Icon(Lucide.Minimize2, stringResource(R.string.dock_make_smaller), Modifier.size(16.dp), tint = Tt.colors.text4)
     }
 }
-
-/** The short line under the app's name: a lone app has no "of", so once it counts it just says done. */
-private fun counter(ui: DockUi) =
-    when (ui.phase) {
-        DockPhase.OPENING -> "Opening"
-        DockPhase.AWAY -> "Not on screen"
-        DockPhase.SAVING -> "Saving"
-        DockPhase.RUNNING -> if (ui.single) (if (ui.counted) "Done" else "Testing") else "${ui.index + 1} of ${ui.total}"
-    }
-
-private fun status(ui: DockUi) =
-    when {
-        ui.phase == DockPhase.OPENING -> "Opening ${ui.app}, app ${ui.index + 1} of ${ui.total}"
-        ui.phase == DockPhase.AWAY -> "${ui.app} isn't on screen, app ${ui.index + 1} of ${ui.total}"
-        ui.phase == DockPhase.SAVING -> "Saving, app ${ui.index + 1} of ${ui.total}"
-        ui.single && ui.counted -> "Counted. Go back to TestTrack when you are done"
-        ui.counted && ui.picture == true -> "Counted with its picture, app ${ui.index + 1} of ${ui.total}"
-        ui.counted && ui.picture == false -> "No picture yet, app ${ui.index + 1} of ${ui.total}"
-        ui.counted -> "Taking its picture, app ${ui.index + 1} of ${ui.total}"
-        ui.paused -> "Held, ${ui.secondsLeft}s to go, app ${ui.index + 1} of ${ui.total}"
-        else -> "${ui.secondsLeft}s to go, app ${ui.index + 1} of ${ui.total}"
-    }
 
 /** The labelled parts of an app's sign-in note, or the whole note when it has none. */
 fun signInParts(notes: String): List<Pair<String, String>> {
@@ -426,7 +451,7 @@ fun signInParts(notes: String): List<Pair<String, String>> {
     val read = readSignIn(notes) ?: return listOf("Sign-in" to notes.trim())
     return listOfNotNull(
         read.username.takeIf { it.isNotBlank() }?.let { "Username" to it },
-        read.password.takeIf { it.isNotBlank() }?.let { "Password" to it },
+        read.password.takeIf { it.isNotBlank() }?.let { PASSWORD_LABEL to it },
         read.also.takeIf { it.isNotBlank() }?.let { "Also" to it },
     )
 }
