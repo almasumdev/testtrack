@@ -54,6 +54,8 @@ internal fun NightRound.endAfter(
     if (RoundMachine.endsAfterNotOpened(notOpened)) return RoundEnd(Snack(NOT_OPENING_LINE, SnackTone.ERROR), back = true)
     if (RoundMachine.endsAfterNotSaved(notSaved)) return RoundEnd(Snack(OFFLINE_ROUND_LINE, SnackTone.ERROR), back = true)
     if (left == 0) return RoundEnd(lastLine(after), back = true)
-    if (pictures && !VisitCameraService.on.value) return RoundEnd(Snack(SCREEN_SHARING_STOPPED_LINE, SnackTone.ERROR), back = true)
+    // The member's own app, if it is next, takes no picture, so it does not need the screen share.
+    val needsShare = pictures && !after.stops[after.index + 1].own
+    if (needsShare && !VisitCameraService.on.value) return RoundEnd(Snack(SCREEN_SHARING_STOPPED_LINE, SnackTone.ERROR), back = true)
     return null
 }

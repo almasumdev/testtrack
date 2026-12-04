@@ -140,6 +140,23 @@ private suspend fun send(
         Sent.Failed(null, false, Snacks.OFFLINE_LINE)
     }
 
+/**
+ * The member's own app, done: it counts on this phone only, kept in [VisitProgress] so a second
+ * Open all does not time it again today. No visit is sent and no picture is taken. [entry] is
+ * tonight's progress, null for a round from before it was kept.
+ */
+internal fun keepOwn(
+    context: Context,
+    stop: RoundStore.Stop,
+    entry: VisitProgress.Entry?,
+    ranMs: Long,
+): StopResult {
+    val base = entry ?: VisitProgress.Entry(progressKey(stop), LocalDate.now().toString(), System.currentTimeMillis())
+    val end = if (base.recorded) StopEnd.COUNTED else RoundRules.ownEnd(ranMs, NightRound.COUNT_MS)
+    if (end == StopEnd.COUNTED && !base.recorded) VisitProgress.put(context, base.copy(ranMs = ranMs, recorded = true))
+    return StopResult(stop.label, end, ms = ranMs)
+}
+
 /** Puts a picture on the send queue for [stop]; one crew visit, one picture. */
 internal fun NightRound.queuePicture(
     context: Context,
@@ -162,8 +179,9 @@ internal suspend fun NightRound.restoredResult(
     today: Long,
 ): Pair<StopResult, Snack?>? {
     val entry = VisitProgress.get(app, progressKey(stop))
+    if (stop.own) return keepOwn(app, stop, entry, entry?.ranMs ?: 0L) to null
     // Its picture went with the process, so a counted crew app of a picture round has none.
-    val counted = if (stop.privateTestId.isBlank() && saved.pictures) StopEnd.COUNTED_NO_PICTURE else StopEnd.COUNTED
+    val counted = if (stop.pictured && saved.pictures) StopEnd.COUNTED_NO_PICTURE else StopEnd.COUNTED
     // Counted already tonight (an older build kept that as the held mark): the visit is not sent again.
     val already = entry?.recorded == true || stop.pictureOnly || saved.recordedIndex == saved.index
     if (already) return StopResult(stop.label, counted, ms = entry?.ranMs ?: 0L) to null

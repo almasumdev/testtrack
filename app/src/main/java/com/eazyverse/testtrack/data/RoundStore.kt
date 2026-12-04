@@ -39,7 +39,15 @@ object RoundStore {
         val privateTestId: String = "",
         /** Already counted tonight and only its picture is owed: the picture is taken and queued, the visit is not sent again. */
         val pictureOnly: Boolean = false,
-    )
+        /**
+         * The member's own app, last in the round as a reminder to open it: timed like the rest, but
+         * no picture is taken and no visit is sent. It counts on the phone only.
+         */
+        val own: Boolean = false,
+    ) {
+        /** Whether a round with pictures takes this app's picture: a crew's visit, never a private test's or the member's own app. */
+        val pictured: Boolean get() = privateTestId.isBlank() && !own
+    }
 
     /** How one app of the round ended, kept with the round so its last line survives a restart. */
     @Serializable

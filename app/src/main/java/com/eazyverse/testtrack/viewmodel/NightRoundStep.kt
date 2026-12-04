@@ -59,7 +59,7 @@ internal class StopRun(
                 clockMs,
                 endMs,
                 NightRound.VISIT_MS,
-                pictureOwed = pictures && stop.privateTestId.isBlank() && shot == null && !shotFailed,
+                pictureOwed = pictures && stop.pictured && shot == null && !shotFailed,
             )
 
     /** Whether this round takes pictures, set by the round as the run is made. */
@@ -142,7 +142,7 @@ internal suspend fun newRun(
     val usedToday = UsageRepo.usedToday(context, stop.packageName, startOfToday())
     val start = RoundMachine.startMs(DayUsage.doneMs(entry.ranMs, usedToday), pictureOnly, NightRound.VISIT_MS)
     // An app with a picture to take stays in front at least 5s before it: a picture right after opening is blank.
-    val minFront = if (pictures && stop.privateTestId.isBlank()) RoundMachine.PICTURE_MIN_FRONT_MS else 0L
+    val minFront = if (pictures && stop.pictured) RoundMachine.PICTURE_MIN_FRONT_MS else 0L
     val pictureAt = RoundMachine.pictureAtMs(start, NightRound.COUNT_MS, NightRound.VISIT_MS, minFront)
     val endMs = RoundMachine.endMs(start, NightRound.VISIT_MS, minFront)
     val r = NightRound.round
@@ -373,8 +373,8 @@ private suspend fun NightRound.save(
     run: StopRun,
 ): StopResult? {
     val stop = run.stop
-    val crew = stop.privateTestId.isBlank()
-    if (run.pictureOnly) return pictureResult(context, run, crew)
+    if (stop.own) return keepOwn(context, stop, run.entry, run.ranMs)
+    if (run.pictureOnly) return pictureResult(context, run)
     // The whole day's use of the app, the tester's own included, as the visit's seconds.
     val since = startOfToday()
     return when (val out = record(context, stop, since, round?.startedAt ?: 0L)) {
@@ -382,7 +382,7 @@ private suspend fun NightRound.save(
             run.entry = run.entry.copy(ranMs = run.ranMs, recorded = true)
             VisitProgress.put(context, run.entry)
             run.pictureOnly = true
-            pictureResult(context, run, crew)
+            pictureResult(context, run)
         }
         is Outcome.Refused -> run.result(StopEnd.REFUSED, out.message)
         is Outcome.Failed -> {
@@ -405,16 +405,15 @@ private suspend fun NightRound.save(
 private fun NightRound.pictureResult(
     context: Context,
     run: StopRun,
-    crew: Boolean,
 ): StopResult {
     val file = run.shot
-    if (!crew || !pictures) return run.result(StopEnd.COUNTED)
+    if (!run.stop.pictured || !pictures) return run.result(StopEnd.COUNTED)
     if (file == null) return run.result(StopEnd.COUNTED_NO_PICTURE)
     queuePicture(context, run.stop, file)
     return run.result(StopEnd.COUNTED)
 }
 
-private fun NightRound.pictureSettled(run: StopRun) = !pictures || run.stop.privateTestId.isNotBlank() || run.shot != null || run.shotFailed
+private fun NightRound.pictureSettled(run: StopRun) = !pictures || !run.stop.pictured || run.shot != null || run.shotFailed
 
 /**
  * The app's picture, at its moment on the clock and while it is in front. The phone's usage record
@@ -426,7 +425,7 @@ private fun NightRound.shoot(
     context: Context,
     run: StopRun,
 ) {
-    if (!pictures || run.stop.privateTestId.isNotBlank() || run.shot != null || run.shooting?.isActive == true) return
+    if (!pictures || !run.stop.pictured || run.shot != null || run.shooting?.isActive == true) return
     run.shotFailed = false
     run.shooting =
         scope.launch {

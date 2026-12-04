@@ -186,4 +186,39 @@ class NightRoundWordsTest {
     fun `a short visit is said when it happens and not again in the last line`() {
         assertNull(lastSnack(listOf(result(StopEnd.SHORT))))
     }
+
+    private fun ended(vararg ends: StopEnd) = ends.mapIndexed { i, e -> RoundStore.Ended("App $i", e.name, index = i) }
+
+    @Test
+    fun `the own app adds nothing to the round's last word`() {
+        val stops = listOf(RoundStore.Stop("s1", "com.a", "A"), RoundStore.Stop("me", "com.me", "Mine", own = true))
+        val ownGone = RoundStore.Round(stops, 1, 5L, ended = ended(StopEnd.COUNTED, StopEnd.NOT_INSTALLED))
+        assertNull(lastLine(ownGone))
+        val ownNoPicture = RoundStore.Round(stops, 1, 5L, ended = ended(StopEnd.COUNTED, StopEnd.COUNTED_NO_PICTURE))
+        assertNull(lastLine(ownNoPicture))
+        // A crew app's own missing picture is still said.
+        val theirs = RoundStore.Round(stops, 1, 5L, ended = ended(StopEnd.COUNTED_NO_PICTURE, StopEnd.COUNTED))
+        assertEquals("Counted, but 1 picture is missing. Add it from its row.", lastLine(theirs)?.text)
+    }
+
+    @Test
+    fun `nothing is said of how the own app went when a round is cut there`() {
+        val me = RoundStore.Stop("me", "com.me", "Mine", own = true)
+        val stops = listOf(RoundStore.Stop("s1", "com.a", "A"), me)
+        val round = RoundStore.Round(stops, 1, 5L, ended = ended(StopEnd.COUNTED, StopEnd.SKIPPED))
+        assertNull(cutLine(me, StopResult("Mine", StopEnd.SKIPPED), round, 0))
+        assertNull(cutLine(me, StopResult("Mine", StopEnd.SHORT, ms = 3_000L), round, 0))
+        val mid = cutLine(me, StopResult("Mine", StopEnd.SKIPPED), round, 1)
+        assertEquals("Stopped at Mine. Tap Open all to go on.", mid?.text)
+    }
+
+    @Test
+    fun `a saved round from before the own mark still loads, with no own app`() {
+        val old = """{"stops":[{"seatId":"s1","packageName":"com.a","label":"A"}],"index":0,"since":1}"""
+        val round = Json { ignoreUnknownKeys = true }.decodeFromString(RoundStore.Round.serializer(), old)
+        assertFalse(round.stops.single().own)
+        assertTrue(round.stops.single().pictured)
+        assertFalse(RoundStore.Stop("me", "com.me", "Mine", own = true).pictured)
+        assertFalse(RoundStore.Stop("s", "com.a", "A", privateTestId = "p1").pictured)
+    }
 }

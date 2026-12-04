@@ -117,4 +117,12 @@ class RoundRulesTest {
         assertFalse(RoundRules.refusedOpen(429))
         assertFalse(RoundRules.refusedOpen(500))
     }
+
+    @Test
+    fun `the own app counts on the phone once its timer ran ten seconds, never sooner`() {
+        assertEquals(StopEnd.COUNTED, RoundRules.ownEnd(10_000L, 10_000L))
+        assertEquals(StopEnd.COUNTED, RoundRules.ownEnd(20_000L, 10_000L))
+        assertEquals(StopEnd.SHORT, RoundRules.ownEnd(9_999L, 10_000L))
+        assertEquals(StopEnd.SHORT, RoundRules.ownEnd(0L, 10_000L))
+    }
 }

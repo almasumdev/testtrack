@@ -99,4 +99,61 @@ class OpenAllTest {
         assertEquals("1 app skipped. Update Steps first.", RoundRules.lastWord(listOf("Update Steps first.")))
         assertEquals("2 apps skipped. Update Steps first.", RoundRules.lastWord(listOf("Update Steps first.", "Other.")))
     }
+
+    private fun seat(
+        id: String = "mine",
+        pkg: String = "com.example.mine",
+        state: SeatState = SeatState.CONFIRMED,
+        mine: Boolean = true,
+    ) = CrewSeat(id, "My app", "Me", pkg, state = state, mine = mine)
+
+    private fun crew(
+        apps: List<CrewApp>,
+        seats: List<CrewSeat> = listOf(seat()),
+        id: String = "c1",
+        phase: CrewPhase = CrewPhase.RUN,
+    ) = Crew(id, "Crew $id", phase, apps = apps, seats = seats, day = 4)
+
+    private val here = mapOf("com.example.mine" to HereCopy(true), "com.example.ok" to HereCopy(true, versionCode = 5))
+
+    private fun hereCopy(pkg: String) = here[pkg] ?: copy(pkg)
+
+    @Test
+    fun `the own app is the last stop of the round, marked as own`() {
+        val round = openAllRoundOf(listOf(crew(listOf(app("ok"), app("old")))), ::hereCopy)
+        val own = round.last()
+        assertTrue(own.own)
+        assertEquals("mine", own.id)
+        assertEquals("com.example.mine", own.packageName)
+        assertEquals(4, own.day)
+        assertEquals(1, round.count { it.own })
+    }
+
+    @Test
+    fun `an own app that is not on this phone is left out without a word`() {
+        val round = openAllRoundOf(listOf(crew(listOf(app("ok")), seats = listOf(seat(pkg = "com.example.gone")))), ::hereCopy)
+        assertEquals(listOf("ok"), round.map { it.id })
+    }
+
+    @Test
+    fun `no own app without a seat in the run, a volunteer, or a seat out of it`() {
+        val apps = listOf(app("ok"))
+        assertFalse(openAllRoundOf(listOf(crew(apps, seats = emptyList())), ::hereCopy).any { it.own })
+        assertFalse(openAllRoundOf(listOf(crew(apps, seats = listOf(seat(mine = false)))), ::hereCopy).any { it.own })
+        assertFalse(openAllRoundOf(listOf(crew(apps, seats = listOf(seat(state = SeatState.REMOVED)))), ::hereCopy).any { it.own })
+        assertFalse(openAllRoundOf(listOf(crew(apps, phase = CrewPhase.LOBBY)), ::hereCopy).any { it.own })
+    }
+
+    @Test
+    fun `the own app alone never starts a round`() {
+        assertTrue(openAllRoundOf(listOf(crew(emptyList())), ::hereCopy).isEmpty())
+        assertTrue(openAllRoundOf(listOf(crew(listOf(app("ok", done = true)))), ::hereCopy).isEmpty())
+    }
+
+    @Test
+    fun `two crews put each own app after every other app`() {
+        val a = crew(listOf(app("ok")), seats = listOf(seat(id = "mineA")), id = "a")
+        val b = crew(listOf(app("old")), seats = listOf(seat(id = "mineB")), id = "b")
+        assertEquals(listOf("ok", "old", "mineA", "mineB"), openAllRoundOf(listOf(a, b), ::hereCopy).map { it.id })
+    }
 }

@@ -21,6 +21,7 @@ import com.eazyverse.testtrack.viewmodel.NightPictures
 import com.eazyverse.testtrack.viewmodel.NightRound
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.UninstallRun
+import com.eazyverse.testtrack.viewmodel.toStop
 import kotlinx.coroutines.launch
 
 /**
@@ -313,8 +314,8 @@ class CrewViewModel : ViewModel() {
         crewId: String? = null,
     ) = round(
         context,
-        openAllOf(
-            crews.filter { crewId == null || it.id == crewId }.flatMap { it.apps },
+        openAllRoundOf(
+            crews.filter { crewId == null || it.id == crewId },
             copy = { pkg -> copyOf(context, pkg) },
             sendingTonight = { pictures.sending(it.id, it.day) },
         ),
@@ -356,15 +357,7 @@ class CrewViewModel : ViewModel() {
         val stops =
             apps.map { app ->
                 val notes = crews.firstNotNullOfOrNull { c -> c.seats.firstOrNull { it.id == app.id } }?.notes ?: app.notes
-                RoundStore.Stop(
-                    app.id,
-                    app.packageName,
-                    app.label,
-                    notes,
-                    day = app.day,
-                    privateTestId = app.privateTestId,
-                    pictureOnly = app.pictureDue,
-                )
+                app.toStop(notes)
             }
         if (!NightRound.canFloat(context) && !overlayAsked) {
             overlayAsked = true

@@ -132,16 +132,25 @@ internal fun cutLine(
     after: RoundStore.Round,
     left: Int,
 ): Snack? {
-    if (result.end == StopEnd.SHORT) return shortLine(stop, Outcome.Short(result.ms))
+    if (result.end == StopEnd.SHORT && !stop.own) return shortLine(stop, Outcome.Short(result.ms))
     if (left == 0) return lastLine(after)
-    val first = if (result.end == StopEnd.REFUSED) result.reason else stopLine(result)
+    // The member's own app is no test: nothing is said of how it went.
+    val first =
+        when {
+            stop.own -> null
+            result.end == StopEnd.REFUSED -> result.reason
+            else -> stopLine(result)
+        }
     return Snack(listOfNotNull(first?.takeIf { it.isNotBlank() }, stoppedAtLine(stop.label)).joinToString(" "))
 }
 
-/** The round's last word, from how each app ended; a round saved by an older build adds what it kept. */
+/**
+ * The round's last word, from how each app ended; a round saved by an older build adds what it kept.
+ * The member's own app is left out: it is not a tested app, so it adds no count and no line.
+ */
 internal fun lastLine(round: RoundStore.Round): Snack? =
     lastSnack(
-        round.ended.map { it.result() } +
+        round.ended.filterNot { round.stops.getOrNull(it.index)?.own == true }.map { it.result() } +
             round.skipped.map { StopResult("", StopEnd.REFUSED, it) } +
             List(round.noPicture) { StopResult("", StopEnd.COUNTED_NO_PICTURE) },
     )

@@ -320,6 +320,8 @@ data class CrewApp(
     val privateTestId: String = "",
     /** Its sign-in, for an app with no seat in the reader's crews to read it from. */
     val notes: String = "",
+    /** The reader's own app, added last to Open all as a reminder: nothing is sent for it. */
+    val own: Boolean = false,
 )
 
 /**

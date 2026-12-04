@@ -174,8 +174,11 @@ object NightRound {
                     round = after
                     RoundStore.save(context, after)
                     if (holds(run) && result.end in HELD && run.endLine == null) hold(context, run)
-                    streak = if (result.end == StopEnd.NOT_OPENED) streak + 1 else 0
-                    notSaved = if (result.end == StopEnd.NOT_SAVED) notSaved + 1 else 0
+                    // The member's own app is no test: it never feeds a streak.
+                    if (!stop.own) {
+                        streak = if (result.end == StopEnd.NOT_OPENED) streak + 1 else 0
+                        notSaved = if (result.end == StopEnd.NOT_SAVED) notSaved + 1 else 0
+                    }
                     endAfter(run, result, after, streak, notSaved, stopAfter)?.let { return@launch finish(context, it.line, it.back) }
                     between = cutLine(stop, result, after, after.stops.size - after.index - 1)
                     moveOn(context, after)
@@ -221,7 +224,7 @@ object NightRound {
                 run.shotFailed -> false
                 else -> null
             }
-        val takesPicture = pictures && run.stop.privateTestId.isBlank()
+        val takesPicture = pictures && run.stop.pictured
         window?.state(
             run.stop,
             now.index,

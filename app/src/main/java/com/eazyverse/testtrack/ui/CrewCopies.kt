@@ -90,6 +90,28 @@ fun openAllOf(
     }
 
 /**
+ * What a round of Open all opens: [openAllOf] per crew, then the reader's own app of each crew that
+ * has something to open, last, so they do not forget to open it. Only an app of theirs that is in
+ * the run, in a running crew and on this phone; one that is not here is left out without a word.
+ * It is marked [CrewApp.own]: timed like the others, but nothing is sent for it.
+ */
+fun openAllRoundOf(
+    crews: List<Crew>,
+    copy: (String) -> HereCopy,
+    sendingTonight: (CrewApp) -> Boolean = { false },
+): List<CrewApp> {
+    val theirs = crews.map { it to openAllOf(it.apps, copy, sendingTonight) }.filter { it.second.isNotEmpty() }
+    val own =
+        theirs.mapNotNull { (crew, _) ->
+            val seat = crew.mine ?: return@mapNotNull null
+            val runs = crew.phase == CrewPhase.RUN && !crew.out && seat.state == SeatState.CONFIRMED
+            if (!runs || seat.packageName.isBlank() || !copy(seat.packageName).installed) return@mapNotNull null
+            CrewApp(seat.id, seat.appName, seat.packageName, seat.owner, crew.name, day = crew.day, notes = seat.notes, own = true)
+        }
+    return theirs.flatMap { it.second } + own.distinctBy { it.id }
+}
+
+/**
  * [crews] with every app whose picture has reached the server since the answer was read marked
  * opened: its visit was counted already, and the picture was the only thing it waited for. The
  * next read says the same, so this only closes the gap before it.
