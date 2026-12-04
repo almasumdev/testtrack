@@ -1,6 +1,8 @@
 package com.eazyverse.testtrack.viewmodel
 
 import com.eazyverse.testtrack.data.RoundStore
+import com.eazyverse.testtrack.domain.StopEnd
+import com.eazyverse.testtrack.domain.StopResult
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -70,5 +72,77 @@ class NightRoundWordsTest {
         val old = json.decodeFromString(RoundStore.Round.serializer(), """{"stops":[],"index":0,"since":1}""")
         assertEquals(-1, old.recordedIndex)
         assertEquals(0, old.noPicture)
+    }
+
+    private fun result(
+        end: StopEnd,
+        reason: String = "",
+    ) = StopResult("Steps", end, reason)
+
+    @Test
+    fun `each app that did not count has its own line`() {
+        assertEquals("Steps isn't on this phone.", stopLine(result(StopEnd.NOT_INSTALLED)))
+        assertEquals("Steps didn't open.", stopLine(result(StopEnd.NOT_OPENED)))
+        assertEquals("Steps wasn't saved. Open it again when you're online.", stopLine(result(StopEnd.NOT_SAVED)))
+        assertEquals("You skipped Steps.", stopLine(result(StopEnd.SKIPPED)))
+        assertEquals("Something went wrong with Steps. It was skipped.", stopLine(result(StopEnd.BROKE)))
+    }
+
+    @Test
+    fun `a counted, refused or short app has no line of its own`() {
+        listOf(StopEnd.COUNTED, StopEnd.COUNTED_NO_PICTURE, StopEnd.REFUSED, StopEnd.SHORT).forEach {
+            assertNull("$it", stopLine(result(it)))
+        }
+    }
+
+    @Test
+    fun `the round-level lines are the plan's words`() {
+        assertEquals("Stopped at Steps. Tap Open all to go on.", stoppedAtLine("Steps"))
+        assertEquals("Screen sharing stopped. Tap Open all to go on.", SCREEN_SHARING_STOPPED_LINE)
+        assertEquals("Usage access is off. Turn it on, then tap Open all.", USAGE_OFF_LINE)
+        assertEquals("Apps aren't opening from the timer. Tap Open all to try again.", NOT_OPENING_LINE)
+    }
+
+    @Test
+    fun `results that all counted say nothing`() {
+        assertNull(lastSnack(emptyList<StopResult>()))
+        assertNull(lastSnack(listOf(result(StopEnd.COUNTED), result(StopEnd.COUNTED))))
+    }
+
+    @Test
+    fun `results keep today's refused and missing picture lines`() {
+        assertEquals(
+            "1 app skipped. Update Steps first.",
+            lastSnack(listOf(result(StopEnd.COUNTED), result(StopEnd.REFUSED, "Update Steps first.")))?.text,
+        )
+        assertEquals(
+            "Counted, but 2 pictures are missing. Add them from their rows.",
+            lastSnack(listOf(result(StopEnd.COUNTED_NO_PICTURE), result(StopEnd.COUNTED_NO_PICTURE)))?.text,
+        )
+        assertEquals(
+            "1 app skipped. Update Steps first. 1 picture is missing. Add it from its row.",
+            lastSnack(listOf(result(StopEnd.REFUSED, "Update Steps first."), result(StopEnd.COUNTED_NO_PICTURE)))?.text,
+        )
+    }
+
+    @Test
+    fun `a problem app is said before the refused and missing lines`() {
+        assertEquals("Steps didn't open.", lastSnack(listOf(result(StopEnd.NOT_OPENED)))?.text)
+        assertEquals(
+            "You skipped Steps. Counted, but 1 picture is missing. Add it from its row.",
+            lastSnack(listOf(result(StopEnd.COUNTED_NO_PICTURE), result(StopEnd.SKIPPED)))?.text,
+        )
+    }
+
+    @Test
+    fun `only the first problem app is said`() {
+        val first = StopResult("A", StopEnd.NOT_INSTALLED)
+        val second = StopResult("B", StopEnd.BROKE)
+        assertEquals("A isn't on this phone.", lastSnack(listOf(first, second))?.text)
+    }
+
+    @Test
+    fun `a short visit is said when it happens and not again in the last line`() {
+        assertNull(lastSnack(listOf(result(StopEnd.SHORT))))
     }
 }

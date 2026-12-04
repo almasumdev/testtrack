@@ -4,6 +4,8 @@ import android.content.Context
 import com.eazyverse.testtrack.MainActivity
 import com.eazyverse.testtrack.data.RoundStore
 import com.eazyverse.testtrack.domain.RoundRules
+import com.eazyverse.testtrack.domain.StopEnd
+import com.eazyverse.testtrack.domain.StopResult
 import com.eazyverse.testtrack.ui.Snack
 import com.eazyverse.testtrack.ui.SnackTone
 import java.time.Instant
@@ -42,6 +44,43 @@ internal fun lastSnack(round: RoundStore.Round): Snack? {
     if (round.skipped.isEmpty() && round.noPicture == 0) return null
     return Snack(roundLastWord(round.skipped, round.noPicture), SnackTone.INFO)
 }
+
+/**
+ * The round's last word from how each app ended. What the server refused and the pictures that are
+ * missing are said as they always were; the first app that did not open, was not saved, was
+ * skipped or broke is said before them. Nothing when every app counted with its picture.
+ */
+internal fun lastSnack(results: List<StopResult>): Snack? {
+    val refused = results.filter { it.end == StopEnd.REFUSED }.map { it.reason }
+    val noPicture = results.count { it.end == StopEnd.COUNTED_NO_PICTURE }
+    val problem = results.firstNotNullOfOrNull(::stopLine)
+    val word = if (refused.isEmpty() && noPicture == 0) null else roundLastWord(refused, noPicture)
+    val text = listOfNotNull(problem, word).joinToString(" ").ifEmpty { return null }
+    return Snack(text, SnackTone.INFO)
+}
+
+/** What is said about one app that did not count, or null when it needs no line of its own (counted, refused, short). */
+internal fun stopLine(result: StopResult): String? =
+    when (result.end) {
+        StopEnd.NOT_INSTALLED -> "${result.label} isn't on this phone."
+        StopEnd.NOT_OPENED -> "${result.label} didn't open."
+        StopEnd.NOT_SAVED -> "${result.label} wasn't saved. Open it again when you're online."
+        StopEnd.SKIPPED -> "You skipped ${result.label}."
+        StopEnd.BROKE -> "Something went wrong with ${result.label}. It was skipped."
+        StopEnd.COUNTED, StopEnd.COUNTED_NO_PICTURE, StopEnd.REFUSED, StopEnd.SHORT -> null
+    }
+
+/** Said when the tester leaves an app that has more apps after it. */
+internal fun stoppedAtLine(label: String) = "Stopped at $label. Tap Open all to go on."
+
+/** Said when screen sharing ends mid-round, after the app in hand was finished. */
+internal const val SCREEN_SHARING_STOPPED_LINE = "Screen sharing stopped. Tap Open all to go on."
+
+/** Said when Android's usage access is turned off mid-round, so nothing can be measured. */
+internal const val USAGE_OFF_LINE = "Usage access is off. Turn it on, then tap Open all."
+
+/** Said when apps in a row do not open from the timer. */
+internal const val NOT_OPENING_LINE = "Apps aren't opening from the timer. Tap Open all to try again."
 
 /** A crew app's visit is dated by its night, so a round that has crossed midnight must not go on. */
 internal fun newNightFor(
