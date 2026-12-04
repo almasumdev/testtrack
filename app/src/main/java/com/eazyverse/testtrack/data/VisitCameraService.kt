@@ -299,6 +299,8 @@ class VisitCameraService : Service() {
 
     /** TestTrack was swiped away: the night's camera goes with it, and so does the sharing chip. */
     override fun onTaskRemoved(rootIntent: Intent?) {
+        // The round's own guard service may already be gone (Android stops idle ones); this one is foreground.
+        runCatching { onTaskRemovedHook?.invoke(this) }.onFailure { Telemetry.broke("visit_camera_closed", it) }
         finish()
         super.onTaskRemoved(rootIntent)
     }
@@ -326,6 +328,12 @@ class VisitCameraService : Service() {
 
         /** Whether tonight's camera is on, ready for a picture. */
         val on: StateFlow<Boolean> = ready
+
+        /**
+         * Called when TestTrack is swiped away while the camera is up, set by the round (data does
+         * not call up into the view model). The round ends only once however many services say it.
+         */
+        @Volatile var onTaskRemovedHook: ((Context) -> Unit)? = null
 
         /** Turn the camera on for a round, with the consent [code] and [data] the page collected. */
         fun start(

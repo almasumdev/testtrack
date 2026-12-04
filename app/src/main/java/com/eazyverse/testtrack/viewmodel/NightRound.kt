@@ -128,6 +128,8 @@ object NightRound {
         if (float && canFloat(app)) window = VisitDockWindow(app, onCancelRun = { cancelRun(app) }, onPlayPause = { playPause(app) })
         // Told when TestTrack is closed (swiped away), so the round does not outlive it.
         RoundGuardService.start(app)
+        // The guard service may be stopped by Android while TestTrack idles; the camera one is foreground.
+        VisitCameraService.onTaskRemovedHook = { onAppClosed(it) }
         drive(app)
     }
 
@@ -137,13 +139,19 @@ object NightRound {
         driver =
             scope.launch {
                 var streak = 0
+                // What the last app's result says if the round is cancelled before the next one opens.
+                var between: Snack? = null
                 while (true) {
                     val now = round ?: return@launch
+                    // Cancel run or a closed TestTrack between two apps: nothing more is opened.
+                    if (stopAfter) return@launch finish(context, between, back = false)
                     val stop = now.current ?: return@launch finish(context, lastLine(now), back = true)
                     // Past midnight the round's nights are the old one's: stop here, and open the round again.
                     if (newNightFor(stop, now.startedAt)) return@launch finish(context, Snack(NEW_NIGHT_LINE), back = true)
                     if (!UsageRepo.hasAccess(context)) return@launch finish(context, Snack(USAGE_OFF_LINE, SnackTone.ERROR), back = true)
                     val run = newRun(context, stop, pictures)
+                    // Asked to stop while the usage was read: `live` was still the last app, which was already recorded.
+                    if (stopAfter) return@launch finish(context, between, back = false)
                     live = run
                     round = now.copy(since = run.entry.firstSince)
                     RoundStore.save(context, round)
@@ -166,6 +174,7 @@ object NightRound {
                     if (holds(run) && result.end in HELD && run.endLine == null) hold(context, run)
                     streak = if (result.end == StopEnd.NOT_OPENED) streak + 1 else 0
                     endAfter(run, result, after, streak)?.let { return@launch finish(context, it.line, it.back) }
+                    between = cutLine(stop, result, after, after.stops.size - after.index - 1)
                     moveOn(context, after)
                 }
             }
@@ -318,6 +327,8 @@ object NightRound {
      */
     fun onAppClosed(context: Context) {
         val app = context.applicationContext
+        // Both the guard and the camera service report a swipe: the round ends once.
+        if (stopAfter || (round == null && driver == null && restoring == null)) return
         val run = live
         if (driver?.isActive != true || run == null) return end(app)
         stopAfter = true
@@ -444,6 +455,7 @@ object NightRound {
         window = null
         cutSay = null
         stopAfter = false
+        VisitCameraService.onTaskRemovedHook = null
         RoundGuardService.stop(context)
         awake?.takeIf { it.isHeld }?.release()
         round = null
