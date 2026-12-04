@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -35,6 +36,8 @@ import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -63,6 +66,31 @@ import kotlinx.coroutines.delay
  * the card.
  */
 
+/** The one visible gap between the dock's items, and the open card's section gap. */
+internal val DockItemGap = 8.dp
+
+/** The size a touch target has: the small button, the open card's buttons and the sign-in rows sit in it. */
+internal val DockTouch = 48.dp
+
+/** The small round button as drawn. */
+private val DockRound = 34.dp
+
+/** The room around the small button inside its touch slot, which nothing is drawn in. */
+internal val DockTouchInset = (DockTouch - DockRound) / 2
+
+/** [DockItemGap] less that room: the gap to put in front of the small button so the drawn gap is [DockItemGap]. */
+internal val DockSlotGap = DockItemGap - DockTouchInset
+
+private val MainButtonHeight = 40.dp
+
+/** The room above and below an open-card button inside its touch slot. */
+internal val MainButtonSpare = (DockTouch - MainButtonHeight) / 2
+
+private val SignInMinHeight = 40.dp
+
+/** The room above and below a sign-in row inside its touch slot: none when the two lines already fill it. */
+internal fun signInSpare(upright: Boolean): Dp = if (upright) 0.dp else (DockTouch - SignInMinHeight) / 2
+
 /**
  * The app's twenty seconds as a ring: filling while it is open, full and green once it counts.
  *
@@ -74,7 +102,7 @@ import kotlinx.coroutines.delay
 @Composable
 internal fun Ring(
     ui: DockUi,
-    size: Dp = 34.dp,
+    size: Dp = DockRound,
 ) {
     val accent = Tt.colors.accent
     val done = Status.posted
@@ -114,8 +142,20 @@ internal fun Ring(
                     else -> (total - ui.secondsLeft).coerceIn(0, total) / total.toFloat()
                 }
             val stroke = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round)
-            drawArc(track, 0f, 360f, useCenter = false, style = stroke)
-            drawArc(if (ui.counted) done else accent, -90f, 360f * fraction, useCenter = false, style = stroke)
+            // The stroke is drawn inside the box, so the ring is exactly its size and no wider.
+            val edge = stroke.width / 2
+            val corner = Offset(edge, edge)
+            val inner = Size(this.size.width - stroke.width, this.size.height - stroke.width)
+            drawArc(track, 0f, 360f, useCenter = false, topLeft = corner, size = inner, style = stroke)
+            drawArc(
+                if (ui.counted) done else accent,
+                -90f,
+                360f * fraction,
+                useCenter = false,
+                topLeft = corner,
+                size = inner,
+                style = stroke,
+            )
         }
         // Never a zero: the check is there from the last second on.
         if (ui.counted || seconds == 0) {
@@ -165,6 +205,7 @@ internal fun SignInLine(
         Modifier
             .fillMaxWidth()
             .minimumInteractiveComponentSize()
+            .heightIn(min = SignInMinHeight)
             .clip(RoundedCornerShape(12.dp))
             .background(bg)
             .semantics { contentDescription = "Copy $label" }
@@ -286,7 +327,7 @@ internal fun PlayPause(
         Box(
             Modifier
                 .minimumInteractiveComponentSize()
-                .size(34.dp)
+                .size(DockRound)
                 .clip(CircleShape)
                 .background(Tt.colors.glass2)
                 .semantics { contentDescription = label },
@@ -298,7 +339,7 @@ internal fun PlayPause(
     Box(
         Modifier
             .minimumInteractiveComponentSize()
-            .size(34.dp)
+            .size(DockRound)
             .clip(CircleShape)
             .background(fill)
             .clickable(onClick = onClick),
@@ -333,7 +374,7 @@ internal fun MainButton(
         Box(
             modifier
                 .minimumInteractiveComponentSize()
-                .height(40.dp)
+                .height(MainButtonHeight)
                 .clip(pill)
                 .background(Tt.colors.glass2)
                 .semantics { contentDescription = label },
@@ -346,7 +387,7 @@ internal fun MainButton(
     Row(
         modifier
             .minimumInteractiveComponentSize()
-            .height(40.dp)
+            .height(MainButtonHeight)
             .clip(pill)
             .background(fill)
             .clickable(onClick = onClick),
@@ -369,7 +410,7 @@ internal fun CancelRunButton(
     Box(
         modifier
             .minimumInteractiveComponentSize()
-            .height(40.dp)
+            .height(MainButtonHeight)
             .clip(pill)
             .border(1.dp, Tt.colors.glassBorderStrong, pill)
             .clickable(onClick = onClick),

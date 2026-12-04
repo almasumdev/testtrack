@@ -196,7 +196,7 @@ fun VisitDockContent(
                         onCopy,
                         onFill,
                     )
-                    MinimiseButton(onToggleOpen, Modifier.align(Alignment.TopEnd))
+                    MinimiseButton(onToggleOpen, Modifier.align(Alignment.TopEnd).padding(top = MinimiseDrop))
                 }
             },
         ) { measurables, constraints ->
@@ -277,42 +277,19 @@ private fun ClosedBody(
     val t = Tt.colors
     val away = ui.phase == DockPhase.AWAY
     if (ui.upright) {
-        // No side or bottom padding: the button's own 48 touch area is that margin.
+        // One visible gap between every item (and top and bottom). The button's 48 touch slot has
+        // a few dp of nothing around its 34 circle, so that part counts toward the gap above and below it.
         Column(
-            Modifier.width(48.dp).clickable(onClick = onToggleOpen).padding(top = 8.dp, bottom = 1.dp),
+            Modifier.width(DockTouch).clickable(onClick = onToggleOpen).padding(top = DockItemGap, bottom = DockSlotGap),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(DockSlotGap),
         ) {
-            Ring(ui)
-            if (away) {
-                Text(stringResource(R.string.dock_away), style = TextStyles.DeveloperStyle, color = t.text4, maxLines = 1)
-            } else if (!ui.single) {
-                Text(count(ui), style = TextStyles.DeveloperStyle.tabular(), color = t.text4, maxLines = 1)
-            }
-            if (ui.signIn.isNotEmpty()) SignInKey()
-            PlayPause(ui, onPlayPause)
-        }
-    } else {
-        // No end padding, for the same reason.
-        Row(
-            Modifier.clickable(onClick = onToggleOpen).padding(start = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Ring(ui)
-            // The text gives way: the buttons are measured first and keep their size, and a long
-            // name (or a large font) ends in dots instead of pushing the button out of the pill.
-            Column(Modifier.weight(1f, fill = false).widthIn(max = 150.dp)) {
-                Text(
-                    ui.app,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = t.text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(DockItemGap)) {
+                Ring(ui)
                 if (away) {
                     Text(
-                        stringResource(R.string.dock_come_back),
+                        stringResource(R.string.dock_away),
+                        Modifier.padding(horizontal = 4.dp),
                         style = TextStyles.DeveloperStyle,
                         color = t.text4,
                         maxLines = 1,
@@ -321,8 +298,48 @@ private fun ClosedBody(
                 } else if (!ui.single) {
                     Text(count(ui), style = TextStyles.DeveloperStyle.tabular(), color = t.text4, maxLines = 1)
                 }
+                if (ui.signIn.isNotEmpty()) SignInKey()
             }
-            if (ui.signIn.isNotEmpty()) SignInKey()
+            PlayPause(ui, onPlayPause)
+        }
+    } else {
+        // The start margin is the button slot's own spare room, so the ring has the same margin
+        // on the left as above and below it; the button's slot is the margin on the right.
+        Row(
+            Modifier.clickable(onClick = onToggleOpen).padding(start = DockTouchInset),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(DockSlotGap),
+        ) {
+            // The text gives way: the button is measured first and keeps its size, and a long
+            // name (or a large font) ends in dots instead of pushing the button out of the pill.
+            Row(
+                Modifier.weight(1f, fill = false),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(DockItemGap),
+            ) {
+                Ring(ui)
+                Column(Modifier.weight(1f, fill = false).widthIn(max = 150.dp)) {
+                    Text(
+                        ui.app,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = t.text,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (away) {
+                        Text(
+                            stringResource(R.string.dock_come_back),
+                            style = TextStyles.DeveloperStyle,
+                            color = t.text4,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    } else if (!ui.single) {
+                        Text(count(ui), style = TextStyles.DeveloperStyle.tabular(), color = t.text4, maxLines = 1)
+                    }
+                }
+                if (ui.signIn.isNotEmpty()) SignInKey()
+            }
             PlayPause(ui, onPlayPause)
         }
     }
@@ -333,6 +350,18 @@ private fun count(ui: DockUi) = "${ui.index + 1}/${ui.total}"
 
 private val OPEN_FLAT_WIDTH = 276.dp
 private val OPEN_SIDE_WIDTH = 232.dp
+
+/** The open card's padding on every side. */
+private val DockPad = 12.dp
+
+/**
+ * The room a long name leaves at its end for the minimise icon: the icon is drawn 32 from the card's
+ * edge, so this ends the name one [DockItemGap] short of it.
+ */
+private val MinimiseRoom = 32.dp - DockPad + DockItemGap
+
+/** Moves the minimise slot down so its icon is level with the ring's centre, not the card's top. */
+private val MinimiseDrop = DockPad + 17.dp - 24.dp
 
 /**
  * The open card, one for both edges. [stacked] (on a side) puts the two buttons one under the
@@ -351,16 +380,16 @@ private fun OpenCard(
     onFill: (String) -> Boolean,
 ) {
     val t = Tt.colors
-    Column(Modifier.width(width).fitScreen().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.width(width).fitScreen().padding(DockPad), verticalArrangement = Arrangement.spacedBy(DockItemGap)) {
         Row(
             Modifier.fillMaxWidth().clickable(onClick = onToggleOpen),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(DockItemGap),
         ) {
             Ring(ui)
             // End room so a long name stops before the minimise icon in the corner.
-            Column(Modifier.weight(1f).padding(end = 28.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.weight(1f).padding(end = MinimiseRoom)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(DockItemGap)) {
                     Text(
                         ui.app,
                         Modifier.weight(1f).alignByBaseline(),
@@ -391,21 +420,26 @@ private fun OpenCard(
             }
         }
         if (ui.signIn.isNotEmpty()) {
-            // The rows each have a 48 touch area; the column is drawn a little tighter than the sum.
-            Column(Modifier.tighten(4.dp)) {
+            // Each row has a 48 touch slot around a shorter drawing; the slot's spare room is taken
+            // off the gaps so the rows are DockItemGap apart as drawn, and off the ends of the block.
+            val spare = signInSpare(stacked)
+            Column(Modifier.tighten(spare), verticalArrangement = Arrangement.spacedBy(DockItemGap - spare * 2)) {
                 ui.signIn.forEach { (label, value) -> SignInLine(label, value, upright = stacked, onCopy = onCopy, onFill = onFill) }
             }
         }
         val cancel = ui.kind() != DockKind.BACK
-        if (stacked) {
-            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                MainButton(ui, onPlayPause, Modifier.fillMaxWidth())
-                if (cancel) CancelRunButton(onCancelRun, Modifier.fillMaxWidth())
-            }
-        } else {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (cancel) CancelRunButton(onCancelRun, Modifier.weight(1f))
-                MainButton(ui, onPlayPause, Modifier.weight(1f))
+        // The same for the buttons: 40 drawn in a 48 slot.
+        Column(Modifier.tighten(MainButtonSpare)) {
+            if (stacked) {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(DockItemGap - MainButtonSpare * 2)) {
+                    MainButton(ui, onPlayPause, Modifier.fillMaxWidth())
+                    if (cancel) CancelRunButton(onCancelRun, Modifier.fillMaxWidth())
+                }
+            } else {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(DockItemGap)) {
+                    if (cancel) CancelRunButton(onCancelRun, Modifier.weight(1f))
+                    MainButton(ui, onPlayPause, Modifier.weight(1f))
+                }
             }
         }
     }
@@ -438,7 +472,7 @@ private fun MinimiseButton(
     modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier.size(48.dp).clickable(onClick = onClick),
+        modifier.size(DockTouch).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(Lucide.Minimize2, stringResource(R.string.dock_make_smaller), Modifier.size(16.dp), tint = Tt.colors.text4)

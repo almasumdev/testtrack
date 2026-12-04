@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>TestTrack testing control: New and Now</title>
+<title>TestTrack testing control: Final and Now</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
@@ -60,13 +60,18 @@
   .ring .n { font:700 12px/16px "IBM Plex Mono", monospace; letter-spacing:.5px; color:var(--text); position:relative; font-variant-numeric:tabular-nums; }
   .t-title { font:600 14px/20px Barlow; letter-spacing:.1px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .t-dev { font:500 12.5px/14px Barlow; color:var(--text4); }
-  .t-count { font:500 12px/14px "IBM Plex Mono", monospace; color:var(--text4); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .t-count { font:500 12.5px/14px "IBM Plex Mono", monospace; color:var(--text4); white-space:nowrap; font-variant-numeric:tabular-nums; }
   .nowrap { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .slot48 { width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; }
   .pp { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+  /* One drawn gap of 8 between items. The 48 button slot has 7 of nothing around its 34 circle, so it is pulled in by 7. */
   .cflat { height:48px; border-radius:24px; display:flex; align-items:center; gap:8px; padding-left:6px; }
+  .cflat.fin { padding-left:7px; }
+  .cflat.fin > .slot48 { margin-left:-7px; }
   .cflat .txt { min-width:0; max-width:150px; flex:0 1 auto; display:flex; flex-direction:column; }
   .cup { border-radius:24px; display:flex; flex-direction:column; align-items:center; gap:6px; padding:8px 0 1px; }
+  .cup.fin { gap:8px; }
+  .cup.fin > .slot48 { margin-top:-7px; }
   .cup .t-dev { white-space:nowrap; }
   .cup.fixed { width:48px; }
   .oflat { width:276px; border-radius:22px; padding:10px; display:flex; flex-direction:column; gap:8px; }
@@ -78,6 +83,8 @@
   .dots { display:flex; gap:3px; width:100%; }
   .dots i { flex:1; height:4px; border-radius:2px; }
   .sislot { width:100%; min-height:48px; display:flex; align-items:center; }
+  .open2 .mini { top:5px; }
+  .open2 .si { min-height:40px; box-sizing:border-box; }
   .si { width:100%; border-radius:12px; padding:7px 9px; display:flex; align-items:center; }
   .si .l { font:400 12.5px/17px Barlow; }
   .si .v { font:600 13px/18px Barlow; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -87,15 +94,19 @@
   .mini { position:absolute; top:0; right:0; width:48px; height:48px; display:flex; align-items:center; justify-content:center; }
 
   /* New: one open card for both edges */
-  .open2 { border-radius:22px; padding:12px; display:flex; flex-direction:column; gap:10px; }
-  .open2 .hdr { display:flex; align-items:center; gap:10px; padding-right:28px; }
+  .open2 { border-radius:22px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .open2 .hdr { display:flex; align-items:center; gap:8px; padding-right:28px; }
   .open2 .hdr .col { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
   .open2 .line1 { display:flex; align-items:baseline; gap:8px; min-width:0; }
   .open2 .line1 .t-title { flex:1; min-width:0; }
   .open2 .rows { display:flex; flex-direction:column; gap:0; margin:-4px 0; }
-  .btns { display:flex; gap:8px; }
-  .btns.stack { flex-direction:column; }
-  .btns.stack .btn { flex:none; }
+  .open2 .rows.up { gap:8px; margin:0; }
+  .btns { display:flex; gap:8px; margin:-4px 0; }
+  .btns.stack { flex-direction:column; gap:0; }
+  .bslot { height:48px; display:flex; align-items:center; flex:1; min-width:0; }
+  .btns.stack .bslot { flex:none; }
+  .bslot .btn { flex:none; width:100%; }
+  .keychip { width:24px; height:24px; border-radius:50%; background:var(--glass2); display:flex; align-items:center; justify-content:center; flex:none; }
   .btn { height:40px; border-radius:999px; display:flex; align-items:center; justify-content:center; gap:6px;
     font:700 14px/20px Barlow; letter-spacing:.1px; flex:1; white-space:nowrap; }
   .btn.cancel { background:transparent; box-shadow: inset 0 0 0 1px var(--borderStrong); color:var(--text2); font-weight:600; }
@@ -125,7 +136,7 @@
 <body class="dark">
 <header>
   <h1>Testing control</h1>
-  <div class="seg" id="mode"><button data-v="new" class="on">New</button><button data-v="now">Now</button></div>
+  <div class="seg" id="mode"><button data-v="new" class="on">Final</button><button data-v="now">Now</button></div>
   <div class="seg" id="theme"><button data-v="dark" class="on">Dark</button><button data-v="light">Light</button></div>
   <div class="seg" id="zoom"><button data-v="1">1x</button><button data-v="1.25" class="on">1.25x</button><button data-v="1.5">1.5x</button></div>
 </header>
@@ -152,13 +163,13 @@ const ink = (u) => u.counted ? 'var(--onOk)' : 'var(--onAccent)';
 
 // Shared by both: the ring (seconds, or a check once the time is in).
 function ring(u) {
-  const C = 2 * Math.PI * 17;
+  const C = 2 * Math.PI * 15;
   const frac = u.counted ? 1 : Math.max(0, Math.min(20, 20 - u.s)) / 20;
   const arc = frac > 0
-    ? `<circle cx="17" cy="17" r="17" fill="none" style="stroke:${fill(u)}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${frac * C} ${C}" transform="rotate(-90 17 17)"/>`
+    ? `<circle cx="17" cy="17" r="15" fill="none" style="stroke:${fill(u)}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${frac * C} ${C}" transform="rotate(-90 17 17)"/>`
     : '';
   const mid = u.counted ? ic('check', 15, 'var(--ok)') : `<span class="n">${u.s}</span>`;
-  return `<div class="ring"><svg class="r" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="none" style="stroke:var(--glass2)" stroke-width="4"/>${arc}</svg>${mid}</div>`;
+  return `<div class="ring"><svg class="r" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" style="stroke:var(--glass2)" stroke-width="4"/>${arc}</svg>${mid}</div>`;
 }
 const keyIcon = (u) => u.signIn.length ? ic('key', 15, 'var(--accentInk)') : '';
 const mini = `<div class="mini">${ic('min', 16, 'var(--text4)')}</div>`;
@@ -262,15 +273,15 @@ const NEW = (() => {
   }
   function mainButton(u) {
     const k = kind(u);
-    if (k === 'wait') return `<div class="btn" style="background:var(--glass2)"><div class="spin"></div></div>`;
+    if (k === 'wait') return `<div class="bslot"><div class="btn" style="background:var(--glass2)"><div class="spin"></div></div></div>`;
     const bg = green(k) ? 'var(--ok)' : 'var(--accent)';
     const fg = green(k) ? 'var(--onOk)' : 'var(--onAccent)';
     const map = { pause: ['pause', 'Pause'], play: ['play', 'Play'], open: ['play', 'Open it'], next: ['play', 'Next app'], finish: ['check', 'Finish'], back: ['back', 'Back to TestTrack'] };
     const [g, label] = map[k];
-    return `<div class="btn" style="background:${bg};color:${fg}">${ic(g, 16, fg)}<span>${label}</span></div>`;
+    return `<div class="bslot"><div class="btn" style="background:${bg};color:${fg}">${ic(g, 16, fg)}<span>${label}</span></div></div>`;
   }
   function buttons(u, upright) {
-    const cancel = kind(u) === 'back' ? '' : `<div class="btn cancel">Cancel run</div>`;
+    const cancel = kind(u) === 'back' ? '' : `<div class="bslot"><div class="btn cancel">Cancel run</div></div>`;
     // Side card: main on top, Cancel run under it. Top or bottom: side by side.
     return upright ? `<div class="btns stack">${mainButton(u)}${cancel}</div>` : `<div class="btns">${cancel}${mainButton(u)}</div>`;
   }
@@ -288,6 +299,7 @@ const NEW = (() => {
     }
     return `<div class="sislot"><div class="si" style="background:${bg}"><div class="l nowrap" style="width:60px;flex:none;color:${lc}">${shown}</div><div class="v" style="flex:1;min-width:0;color:${vc}">${v}</div>${ic('copy', 13, icc)}</div></div>`;
   }
+  const keyChip = (u) => u.signIn.length ? `<span class="keychip">${ic('key', 14, 'var(--accentInk)')}</span>` : '';
   function open(u, upright, maxH) {
     const w = upright ? 232 : 276;
     const c = count(u);
@@ -295,7 +307,7 @@ const NEW = (() => {
       <div class="hdr">${ring(u)}<div class="col">
         <div class="line1"><div class="t-title">${u.app}</div>${c ? `<span class="t-count">${c}</span>` : ''}</div>
         ${status(u) ? `<div class="t-dev nowrap">${status(u)}</div>` : ''}</div></div>
-      ${u.signIn.length ? `<div class="rows">${u.signIn.map((p, i) => signInLine(p, i, u, upright)).join('')}</div>` : ''}
+      ${u.signIn.length ? `<div class="rows${upright ? ' up' : ''}">${u.signIn.map((p, i) => signInLine(p, i, u, upright)).join('')}</div>` : ''}
       ${buttons(u, upright)}${mini}</div>`;
   }
   function second(u, upright) {
@@ -304,8 +316,8 @@ const NEW = (() => {
     return c ? `<div class="t-count">${c}</div>` : '';
   }
   return {
-    closedFlat: (u) => `<div class="card cflat">${ring(u)}<div class="txt"><div class="t-title">${u.app}</div>${second(u, false)}</div>${keyIcon(u)}${smallButton(u)}</div>`,
-    closedUpright: (u) => `<div class="card cup fixed">${ring(u)}${second(u, true)}${keyIcon(u)}${smallButton(u)}</div>`,
+    closedFlat: (u) => `<div class="card cflat fin">${ring(u)}<div class="txt"><div class="t-title">${u.app}</div>${second(u, false)}</div>${keyChip(u)}${smallButton(u)}</div>`,
+    closedUpright: (u) => `<div class="card cup fixed fin">${ring(u)}${second(u, true)}${keyChip(u)}${smallButton(u)}</div>`,
     openFlat: (u) => open(u, false),
     openUpright: (u, maxH) => open(u, true, maxH),
   };
@@ -347,7 +359,7 @@ const ROWS = [
   { name: 'One app, waiting for picture', note: 'Opened from its row', ui: { single: true, index: 0, total: 1, s: 0, counted: true }, odd: 'Back button does nothing till the picture is in', chg: 'Spinner, no dead button' },
 
   { sec: 'Sign-in for testers' },
-  { name: 'Labelled sign-in', note: 'Username, password, extra line. Key shows on the small one', ui: { s: 15, signIn: LOGIN }, odd: 'Password shows in full', chg: 'Password hidden, still copies' },
+  { name: 'Labelled sign-in', note: 'Username, password, extra line. Key shows on the small one', ui: { s: 15, signIn: LOGIN }, odd: 'Password shows in full', chg: 'Password hidden, still copies. Key on a chip' },
   { name: 'Note without labels', note: 'The whole note in one row', ui: { s: 15, signIn: [['Sign-in', 'Use any Google account, no code needed']] }, chg: 'Same row' },
   { name: 'Row just tapped', note: 'Copied, green for about a second', ui: { s: 15, signIn: LOGIN, copied: 1 }, odd: '"Filled" never shows (fill not built)', chg: 'Copied, still hidden' },
 
