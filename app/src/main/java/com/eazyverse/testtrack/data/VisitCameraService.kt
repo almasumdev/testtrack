@@ -11,6 +11,7 @@ import android.graphics.Bitmap
 import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
+import android.media.Image
 import android.media.ImageReader
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
@@ -19,11 +20,16 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.util.DisplayMetrics
+import android.view.Display
 import android.view.WindowManager
+import androidx.annotation.RequiresApi
 import com.eazyverse.testtrack.R
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import kotlin.math.abs
@@ -40,11 +46,20 @@ import kotlin.math.abs
  * Two things the August app learned are kept. A screen that is not changing sends no new frames,
  * so the last frame in hand is used rather than waiting for one; and an app still on its splash is
  * a near-blank frame, which is retried rather than filed as proof.
+ *
+ * Capture, the blank check and the encode all run off the main thread. [lock] guards the reader,
+ * the last frame and the size together, so a grab, a rotation and the status-bar chip stopping the
+ * share can land in any order and still see one consistent camera. The mirror is remade when the
+ * screen size changes, so a rotated screen is not filed as a stretched portrait frame.
  */
 class VisitCameraService : Service() {
     private val handler = Handler(Looper.getMainLooper())
     private var projection: MediaProjection? = null
     private var display: VirtualDisplay? = null
+    private var windowContext: Context? = null
+
+    /** Guards [reader], [lastFrame], [width] and [height]; they only change together. */
+    private val lock = Any()
     private var reader: ImageReader? = null
     private var width = 0
     private var height = 0
@@ -98,10 +113,12 @@ class VisitCameraService : Service() {
             handler,
         )
         val (w, h, dpi) = screen()
-        width = w
-        height = h
-        val ir = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 2)
-        reader = ir
+        val ir = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, READER_IMAGES)
+        synchronized(lock) {
+            width = w
+            height = h
+            reader = ir
+        }
         display =
             mp.createVirtualDisplay(
                 "TestTrackNight",
@@ -117,36 +134,115 @@ class VisitCameraService : Service() {
         ready.value = true
     }
 
-    /** The newest frame, or the last one kept when the screen has not changed since. */
-    private fun grab(): Bitmap? {
-        val image = reader?.acquireLatestImage()
-        if (image == null) return lastFrame?.copy(Bitmap.Config.ARGB_8888, false)
-        return try {
-            val plane = image.planes[0]
-            val padding = plane.rowStride - plane.pixelStride * width
-            val padded = Bitmap.createBitmap(width + padding / plane.pixelStride, height, Bitmap.Config.ARGB_8888)
-            padded.copyPixelsFromBuffer(plane.buffer)
-            val frame = Bitmap.createBitmap(padded, 0, 0, width, height).also { padded.recycle() }
-            lastFrame?.recycle()
-            lastFrame = frame.copy(Bitmap.Config.ARGB_8888, false)
-            frame
-        } catch (_: Exception) {
-            null
-        } finally {
-            image.close()
+    /**
+     * The newest frame, or the last one kept when the screen has not changed since. Safe off the
+     * main thread. The frame returned is the caller's own copy.
+     */
+    private fun grab(): Bitmap? =
+        synchronized(lock) {
+            val source = reader ?: return@synchronized null
+            var image: Image? = null
+            try {
+                image = source.acquireLatestImage()
+                if (image == null) {
+                    lastFrame?.copy(Bitmap.Config.ARGB_8888, false)
+                } else {
+                    val plane = image.planes[0]
+                    val padding = plane.rowStride - plane.pixelStride * width
+                    val padded = Bitmap.createBitmap(width + padding / plane.pixelStride, height, Bitmap.Config.ARGB_8888)
+                    padded.copyPixelsFromBuffer(plane.buffer)
+                    val frame = Bitmap.createBitmap(padded, 0, 0, width, height).also { padded.recycle() }
+                    lastFrame?.recycle()
+                    lastFrame = frame.copy(Bitmap.Config.ARGB_8888, false)
+                    frame
+                }
+            } catch (_: Exception) {
+                null
+            } finally {
+                image?.close()
+            }
         }
+
+    /**
+     * Remake the mirror at the screen's size now, if it has turned or changed since the last look.
+     * Runs on the service handler. A new reader takes the display over before the old one goes, and
+     * the kept frame is dropped, since it is the old shape.
+     */
+    private fun resizeIfNeeded() {
+        val mirror = display ?: return
+        val (w, h, dpi) = screen()
+        val same = synchronized(lock) { w == width && h == height }
+        if (same) return
+        val next = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, READER_IMAGES)
+        try {
+            mirror.resize(w, h, dpi)
+            mirror.surface = next.surface
+        } catch (e: Exception) {
+            next.close()
+            throw e
+        }
+        val old =
+            synchronized(lock) {
+                val previous = reader
+                reader = next
+                width = w
+                height = h
+                lastFrame?.recycle()
+                lastFrame = null
+                previous
+            }
+        old?.close()
+    }
+
+    /** Ask the handler to [resizeIfNeeded] and wait for it, bounded so a stopped camera cannot hang a grab. */
+    private suspend fun syncSize() {
+        val done = CompletableDeferred<Unit>()
+        val queued =
+            handler.post {
+                try {
+                    resizeIfNeeded()
+                } catch (e: Exception) {
+                    Telemetry.broke("visit_camera_resize", e)
+                } finally {
+                    done.complete(Unit)
+                }
+            }
+        if (queued) withTimeoutOrNull(RESIZE_WAIT_MS) { done.await() }
+    }
+
+    /** One try: null when there was no usable frame, otherwise the outcome of saving it. */
+    private fun snap(
+        context: Context,
+        name: String,
+    ): Taken? {
+        val frame = grab() ?: return null
+        if (blank(frame)) {
+            frame.recycle()
+            return null
+        }
+        return Taken(save(context, frame, name))
+    }
+
+    private class Taken(
+        val file: File?,
+    )
+
+    private fun release() {
+        display?.release()
+        display = null
+        synchronized(lock) {
+            reader?.close()
+            reader = null
+            lastFrame?.recycle()
+            lastFrame = null
+        }
+        projection?.stop()
+        projection = null
     }
 
     private fun finish() {
         handler.removeCallbacksAndMessages(null)
-        display?.release()
-        display = null
-        reader?.close()
-        reader = null
-        projection?.stop()
-        projection = null
-        lastFrame?.recycle()
-        lastFrame = null
+        release()
         if (current === this) current = null
         ready.value = false
         stopForeground(STOP_FOREGROUND_REMOVE)
@@ -170,23 +266,39 @@ class VisitCameraService : Service() {
         }
     }
 
+    /** Width, height and density of the screen as it is now, turned or not. Main thread. */
     private fun screen(): Triple<Int, Int, Int> {
-        val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val bounds = wm.currentWindowMetrics.bounds
-            Triple(bounds.width(), bounds.height(), resources.configuration.densityDpi)
-        } else {
-            @Suppress("DEPRECATION")
-            val dm = DisplayMetrics().also { wm.defaultDisplay.getRealMetrics(it) }
-            Triple(dm.widthPixels, dm.heightPixels, dm.densityDpi)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val ctx = windowContext()
+            val wm = ctx.getSystemService(WindowManager::class.java)
+            val bounds = wm.maximumWindowMetrics.bounds
+            return Triple(bounds.width(), bounds.height(), ctx.resources.configuration.densityDpi)
         }
+        val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+
+        @Suppress("DEPRECATION")
+        val dm = DisplayMetrics().also { wm.defaultDisplay.getRealMetrics(it) }
+        return Triple(dm.widthPixels, dm.heightPixels, dm.densityDpi)
+    }
+
+    /** A service has no screen of its own; a window context follows the display's size and turn. */
+    @RequiresApi(Build.VERSION_CODES.R)
+    private fun windowContext(): Context {
+        windowContext?.let { return it }
+        val created =
+            runCatching {
+                val display = (getSystemService(Context.DISPLAY_SERVICE) as DisplayManager).getDisplay(Display.DEFAULT_DISPLAY)
+                createDisplayContext(display).createWindowContext(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, null)
+            }.getOrElse {
+                Telemetry.broke("visit_camera_window_context", it)
+                this
+            }
+        windowContext = created
+        return created
     }
 
     override fun onDestroy() {
-        display?.release()
-        reader?.close()
-        projection?.stop()
-        lastFrame?.recycle()
+        release()
         if (current === this) current = null
         ready.value = false
         super.onDestroy()
@@ -200,6 +312,8 @@ class VisitCameraService : Service() {
         private const val NOTIF_ID = 4218
         private const val TRIES = 8
         private const val RETRY_MS = 400L
+        private const val READER_IMAGES = 2
+        private const val RESIZE_WAIT_MS = 1_500L
 
         @Volatile private var current: VisitCameraService? = null
         private val ready = MutableStateFlow(false)
@@ -238,9 +352,10 @@ class VisitCameraService : Service() {
             withTimeoutOrNull(3_000) { while (current == null) delay(100) } ?: return null
             repeat(TRIES) { attempt ->
                 val camera = current ?: return null
-                val frame = camera.grab()
-                if (frame != null && !blank(frame)) return save(context, frame, name)
-                frame?.recycle()
+                // Looked at again before every try, so a turn between two retries is followed.
+                camera.syncSize()
+                val taken = withContext(Dispatchers.Default) { camera.snap(context, name) }
+                if (taken != null) return taken.file
                 if (attempt < TRIES - 1) delay(RETRY_MS)
             }
             return null
@@ -274,16 +389,26 @@ class VisitCameraService : Service() {
                 abs((a shr 8 and 0xff) - (b shr 8 and 0xff)) < 12 &&
                 abs((a and 0xff) - (b and 0xff)) < 12
 
+        /** Encode and write the picture. Never throws: a full disk or a failed encode is a null. */
         private fun save(
             context: Context,
             bitmap: Bitmap,
             name: String,
-        ): File {
-            val dir = File(context.filesDir, VisitPictures.DIR).apply { mkdirs() }
-            val file = File(dir, "$name.webp")
-            file.outputStream().use { ProofImages.visitWebp(bitmap, it) }
-            bitmap.recycle()
-            return file
+        ): File? {
+            var file: File? = null
+            return try {
+                val dir = File(context.filesDir, VisitPictures.DIR).apply { mkdirs() }
+                val target = File(dir, "$name.webp")
+                file = target
+                target.outputStream().use { ProofImages.visitWebp(bitmap, it) }
+                target
+            } catch (e: Throwable) {
+                Telemetry.broke("visit_camera_save", e)
+                runCatching { file?.delete() }
+                null
+            } finally {
+                runCatching { bitmap.recycle() }
+            }
         }
     }
 }
