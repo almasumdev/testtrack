@@ -2,105 +2,103 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.content.Context
 import android.os.PowerManager
+import android.os.SystemClock
 import android.provider.Settings
-import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.RoundStore
+import com.eazyverse.testtrack.data.Telemetry
 import com.eazyverse.testtrack.data.UsageRepo
 import com.eazyverse.testtrack.data.VisitCameraService
-import com.eazyverse.testtrack.data.VisitPictures
+import com.eazyverse.testtrack.data.VisitProgress
+import com.eazyverse.testtrack.domain.RoundMachine
 import com.eazyverse.testtrack.domain.RoundRules
+import com.eazyverse.testtrack.domain.StopEnd
+import com.eazyverse.testtrack.domain.StopResult
+import com.eazyverse.testtrack.ui.DockPhase
 import com.eazyverse.testtrack.ui.Snack
 import com.eazyverse.testtrack.ui.SnackTone
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import java.io.File
-import java.time.LocalDate
-import java.time.ZoneId
 
 /**
- * Tonight's round: the apps to open, the one on screen now, and whether it has counted.
+ * Tonight's round: the apps to open, the one on screen now, and how each ended.
  *
  * App-wide rather than the Crew screen's, because most of a round happens with TestTrack behind
  * somebody else's app. With "display over other apps" allowed, the testing control floats over
- * each app with its ten seconds, its sign-in and one button; a counted app is recorded and the next
- * opens by itself once its twenty seconds are up, or sooner with the button, without a trip back
- * to TestTrack. One app opened on its own does not leave by itself: its button goes back to
- * TestTrack. Without the control, a round is the old one: open, come back, and the next opens on
- * its own.
+ * each app with its twenty seconds, its sign-in and one button; a counted app is recorded and the
+ * next opens by itself, without a trip back to TestTrack. One app opened on its own does not leave
+ * by itself: its button goes back to TestTrack. Without the control, a round is the old one: open,
+ * come back, and the next opens on its own.
+ *
+ * One driver runs the apps one after another ([runStop]), each through phases with time limits,
+ * so every app ends with a [StopResult] and the round always moves on. Something that breaks in
+ * one app ends that app, not the round. Each app's time is kept for tonight ([VisitProgress]), so
+ * a second go carries on where the first stopped.
  *
  * Every step is written to [RoundStore], so Android closing TestTrack mid-visit loses nothing: the
- * next time TestTrack comes to the front, the app that was on screen is measured and recorded. The
- * camera does not outlive the process, so a round found that way ends there, as does one from an
- * earlier day, which only ever measures today's use.
+ * next time TestTrack comes to the front, the app that was on screen is measured and recorded.
  *
- * The proof is two things, as it was in the August app. The phone's own usage record of the app in
- * front for ten seconds, read when the visit is recorded, which the server holds to its floor; and
- * a picture of the app, taken by [VisitCameraService] the moment those ten seconds are in, while
- * the app is still on screen with the control over it. The visit is recorded first and the picture
- * follows through [VisitPictures], and only once it is in does the server count the visit.
+ * The proof is two things. The phone's own usage record of the app in front for ten seconds, which
+ * the server holds to its floor; and a picture of the app taken by [VisitCameraService] while it is
+ * on screen. The visit is recorded first and the picture follows through the picture queue.
  */
 object NightRound {
     /**
      * Each app is open for twenty seconds. It counts with ten of them really in front, the
-     * server's floor, and its picture is taken at a moment picked at random between the two: past
-     * the app's opening logo, and not a moment anybody could time a screen for.
+     * server's floor, and its picture is taken at a moment picked at random between the two.
      */
     const val VISIT_MS = 20_000L
     const val COUNT_MS = 10_000L
 
-    internal val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    /** What started the round, kept so a failure the driver did not catch can still end it. */
+    private var home: Context? = null
+
+    private val broke =
+        CoroutineExceptionHandler { _, e ->
+            Telemetry.broke("night_round", e)
+            val app = home ?: return@CoroutineExceptionHandler
+            val label = live?.stop?.label
+            finish(app, label?.let { Snack(stopLine(StopResult(it, StopEnd.BROKE)).orEmpty(), SnackTone.ERROR) }, back = true)
+        }
+
+    internal val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + broke)
     internal var round: RoundStore.Round? = null
-    private var window: VisitDockWindow? = null
-    private var ticker: Job? = null
+    internal var window: VisitDockWindow? = null
+        private set
 
-    /**
-     * Time the control has been up and running for this app, and whether it is paused. Pause only
-     * holds the move to the next app: the clock, the picture and the recording go on without it.
-     */
-    private var ranMs = 0L
-    private var paused = false
+    /** The app running now. */
+    internal var live: StopRun? = null
+        private set
+    private var driver: Job? = null
+    private var restoring: Job? = null
 
-    /** This app's recording once it is made (counted or refused), so a held app is never recorded twice. */
-    internal var recorded: Outcome? = null
-
-    /** The move to the next app is under way, so the clock and the button do not start another. */
-    private var advancing = false
-
-    /** One app opened on its own (not Open all): once it counts it stays up till the tester goes back. */
-    private val single get() = round?.stops?.size == 1
-
-    /**
-     * Set when TestTrack came back to the front during the move: the round ends once the app on
-     * screen is recorded, with this as where its line goes, and the next app is not opened.
-     */
-    private var stopSay: ((Snack?) -> Unit)? = null
-
-    /** This stop's picture is already waiting to be sent, so a late one is not queued twice. */
-    internal var pictureQueued = false
-
-    /** Whether this round takes pictures, and this app's: taken, failed, or not yet. */
+    /** Whether this round takes pictures. */
     internal var pictures = false
-    internal var shot: File? = null
-    private var shotFailed = false
-    private var shooting: Job? = null
+        private set
 
     /** Said on the Crew page the next time it is in front: the round's last word. */
     private var pendingSay: Snack? = null
 
-    /** The recording that TestTrack coming to the front started, so a second resume call waits for it. */
-    private var settling: Job? = null
+    /** TestTrack came back during an app: where the line goes once that app is done. */
+    private var cutSay: ((Snack?) -> Unit)? = null
+
+    /** Wakes the driver at once when the tester asks something, rather than at its next tick. */
+    private val wake = Channel<Unit>(Channel.CONFLATED)
 
     /**
      * Without the control there is no window over the app to keep the screen on, so the round holds
-     * the screen itself, a visit at a time, and lets go when it ends.
+     * the screen itself while it runs, and lets go when it ends.
      */
     private var awake: PowerManager.WakeLock? = null
+
+    /** One app opened on its own (not Open all): once it counts it stays up till the tester goes back. */
+    internal val single get() = round?.stops?.size == 1
 
     fun canFloat(context: Context): Boolean = Settings.canDrawOverlays(context)
 
@@ -117,257 +115,192 @@ object NightRound {
         if (stops.isEmpty()) return
         val app = context.applicationContext
         end(app, camera = false)
+        home = app
         this.pictures = pictures
-        stopSay = null
         val at = System.currentTimeMillis()
         round = RoundStore.Round(stops, 0, at, pictures = pictures, startedAt = at)
-        if (float && canFloat(app)) window = VisitDockWindow(app, onPlayPause = { playPause(app) })
-        begin(app)
+        RoundStore.save(app, round)
+        if (float && canFloat(app)) window = VisitDockWindow(app, onSkip = ::skip, onPlayPause = { playPause(app) })
+        drive(app)
     }
 
-    private fun begin(context: Context) {
-        val now = round ?: return
-        val stop = now.current ?: return
-        // Past midnight the round's nights are the old one's: stop here, and open the round again.
-        if (newNightFor(stop, now.startedAt)) {
-            pendingSay = Snack(NEW_NIGHT_LINE)
-            end(context)
-            bringBack(context)
+    /** The driver: each app to its result, one after another, until the round ends. */
+    private fun drive(context: Context) {
+        driver?.cancel()
+        driver =
+            scope.launch {
+                var streak = 0
+                while (true) {
+                    val now = round ?: return@launch
+                    val stop = now.current ?: return@launch finish(context, lastLine(now), back = true)
+                    // Past midnight the round's nights are the old one's: stop here, and open the round again.
+                    if (newNightFor(stop, now.startedAt)) return@launch finish(context, Snack(NEW_NIGHT_LINE), back = true)
+                    if (!UsageRepo.hasAccess(context)) return@launch finish(context, Snack(USAGE_OFF_LINE, SnackTone.ERROR), back = true)
+                    val run = newRun(context, stop)
+                    live = run
+                    round = now.copy(since = run.entry.firstSince)
+                    RoundStore.save(context, round)
+                    dropWindowIfDenied(context)
+                    window?.show()
+                    val result =
+                        try {
+                            runStop(context, run)
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            Telemetry.broke("night_round_stop", e)
+                            StopResult(stop.label, StopEnd.BROKE, ms = run.ranMs)
+                        } finally {
+                            run.shooting?.cancel()
+                        }
+                    val after = (round ?: return@launch).let { it.copy(ended = it.ended + RoundStore.Ended.of(result)) }
+                    round = after
+                    RoundStore.save(context, after)
+                    if (holds(run) && result.end in HELD && run.endLine == null) hold(context, run)
+                    streak = if (result.end == StopEnd.NOT_OPENED) streak + 1 else 0
+                    endAfter(run, result, after, streak)?.let { return@launch finish(context, it.line, it.back) }
+                    moveOn(context, after)
+                }
+            }
+    }
+
+    private class End(
+        val line: Snack?,
+        val back: Boolean,
+    )
+
+    /** Whether the round ends after [run], and with what; null when it goes on. */
+    private fun endAfter(
+        run: StopRun,
+        result: StopResult,
+        after: RoundStore.Round,
+        streak: Int,
+    ): End? {
+        val left = after.stops.size - after.index - 1
+        run.endLine?.let { return End(it, back = !run.cut) }
+        if (run.cut) {
+            // Without the control, coming back is how the round moves on; with it, the round stops here.
+            val goesOn = window == null && left > 0 && result.end in GOES_ON_AFTER_RETURN
+            if (!goesOn) return End(cutLine(run.stop, result, after, left), back = false)
+            // Past midnight: the next app is another night's, so it is not opened.
+            return if (newNightFor(after.stops[after.index + 1], after.startedAt)) End(Snack(NEW_NIGHT_LINE), back = false) else null
+        }
+        if (run.leftAlone) return End(if (left > 0) Snack(stoppedAtLine(run.stop.label)) else lastLine(after), back = false)
+        if (RoundMachine.endsAfterNotOpened(streak)) return End(Snack(NOT_OPENING_LINE, SnackTone.ERROR), back = true)
+        if (left == 0) return End(lastLine(after), back = true)
+        if (pictures && !VisitCameraService.on.value) return End(Snack(SCREEN_SHARING_STOPPED_LINE, SnackTone.ERROR), back = true)
+        return null
+    }
+
+    /** On to the next app. A page TestTrack came back to hears nothing, and reloads. */
+    private fun moveOn(
+        context: Context,
+        after: RoundStore.Round,
+    ) {
+        cutSay?.let {
+            cutSay = null
+            it(null)
+        }
+        round = after.copy(index = after.index + 1)
+        RoundStore.save(context, round)
+    }
+
+    /** The line for a round that stops because TestTrack came back during [stop]. */
+    private fun cutLine(
+        stop: RoundStore.Stop,
+        result: StopResult,
+        after: RoundStore.Round,
+        left: Int,
+    ): Snack? {
+        if (result.end == StopEnd.SHORT) return shortLine(stop, Outcome.Short(result.ms))
+        if (left == 0) return lastLine(after)
+        val first = if (result.end == StopEnd.REFUSED) result.reason else stopLine(result)
+        return Snack(listOfNotNull(first?.takeIf { it.isNotBlank() }, stoppedAtLine(stop.label)).joinToString(" "))
+    }
+
+    /** The round's last word, from how each app ended; a round saved by an older build adds what it kept. */
+    private fun lastLine(round: RoundStore.Round): Snack? =
+        lastSnack(
+            round.ended.map { it.result() } +
+                round.skipped.map { StopResult("", StopEnd.REFUSED, it) } +
+                List(round.noPicture) { StopResult("", StopEnd.COUNTED_NO_PICTURE) },
+        )
+
+    /** Ends the round and says [line]: to the page TestTrack came back to, or the next time it is in front. */
+    private fun finish(
+        context: Context,
+        line: Snack?,
+        back: Boolean,
+    ) {
+        val say = cutSay
+        end(context)
+        if (say != null) {
+            say(line)
             return
         }
-        round = now.copy(since = System.currentTimeMillis(), recordedIndex = -1)
-        RoundStore.save(context, round)
-        ranMs = 0
-        paused = false
-        recorded = null
-        pictureQueued = false
-        advancing = false
-        shot = null
-        shotFailed = false
-        window?.show()
-        if (window == null) keepAwake(context)
-        publish()
-        // The clock runs without the control too: it is what says when the picture is due.
-        tick(context)
-        if (pictures) shoot(context, stop, round?.since ?: return)
-        if (!InstalledApps.launch(context, stop.packageName)) {
-            pendingSay = Snack("${stop.label} is not on this phone. Install it from its row first.", SnackTone.ERROR)
-            end(context)
-            bringBack(context)
-        }
+        pendingSay = line
+        if (back) bringBack(context)
     }
 
-    /**
-     * The control's clock. Once an app has had its twenty seconds, a floating round records it and
-     * opens the next by itself, as the August app did. Pause does not stop the clock: it only holds
-     * the move, so the app is still recorded, with its picture, the moment its time is in, and the
-     * next app opens when the tester plays. Without the control there is nothing over the app to
-     * move on from, and the round goes on when TestTrack is back in front.
-     */
-    private fun tick(context: Context) {
-        ticker?.cancel()
-        ticker =
-            scope.launch {
-                var last = System.currentTimeMillis()
-                while (isActive) {
-                    delay(250)
-                    val now = System.currentTimeMillis()
-                    if (ranMs < VISIT_MS) {
-                        ranMs = (ranMs + now - last).coerceAtMost(VISIT_MS)
-                        publish()
-                    }
-                    // A lone app never moves on by itself: it waits, with its picture, for the tester's Back,
-                    // which records it. A held app that is already recorded waits for play without asking again.
-                    if (ranMs >= VISIT_MS && window != null && !single && !(paused && recorded != null)) next(context)
-                    last = now
-                }
-            }
-    }
-
-    private fun publish() {
+    internal fun publish() {
         val now = round ?: return
-        val stop = now.current ?: return
+        val run = live ?: return
         val picture =
-            if (shot != null) {
-                true
-            } else if (shotFailed) {
-                false
-            } else {
-                null
+            when {
+                run.shot != null -> true
+                run.shotFailed -> false
+                else -> null
             }
-        window?.state(stop, now.index, now.stops.size, ranMs, paused, picture, single)
+        val skippable = run.phase != DockPhase.SAVING && !run.holding
+        window?.state(run.stop, now.index, now.stops.size, run.ranMs, run.paused, picture, single, run.running, run.phase, skippable)
+        if (window == null) home?.let(::keepAwake)
+    }
+
+    internal fun poke() {
+        wake.trySend(Unit)
+    }
+
+    /** Waits [ms], or less when the tester asks something. */
+    internal suspend fun nap(ms: Long) {
+        withTimeoutOrNull(ms) { wake.receive() }
+    }
+
+    /** Display over other apps was turned off mid-round: the control goes, and the round goes on without it. */
+    internal fun dropWindowIfDenied(context: Context) {
+        if (window == null || canFloat(context)) return
+        window?.hide()
+        window = null
     }
 
     /**
-     * The app's picture, once its ten seconds are in and while it is still on screen. A press of
-     * Next before it is taken waits for it ([picture]) rather than leaving the app without one.
-     *
-     * The phone's usage record is asked whether the app is in front just before the picture and
-     * just after it. The clock runs from the moment the app was asked to open, so an app slow to
-     * open, one that closed itself, or a tester back in TestTrack would otherwise be a picture of
-     * TestTrack. Not in front, it waits and asks again; left while the picture was taken, the
-     * picture is thrown away and taken again.
-     */
-    private fun shoot(
-        context: Context,
-        stop: RoundStore.Stop,
-        since: Long,
-    ) {
-        shooting?.cancel()
-        shooting =
-            scope.launch {
-                val at = COUNT_MS + kotlin.random.Random.nextLong(VISIT_MS - COUNT_MS)
-                while (isActive && ranMs < at) delay(200)
-                val name = "${stop.seatId.take(8)}_${System.currentTimeMillis()}"
-                var file: File? = null
-                while (isActive) {
-                    if (UsageRepo.inFront(context, stop.packageName, since)) {
-                        file = VisitCameraService.take(context, name) ?: break
-                        if (UsageRepo.inFront(context, stop.packageName, since)) break
-                        file.delete()
-                        file = null
-                    }
-                    delay(500)
-                }
-                if (round?.current?.seatId != stop.seatId) {
-                    file?.delete()
-                    return@launch
-                }
-                shot = file
-                shotFailed = file == null
-                // Taken after the app was already counted (a held app, or a slow camera): it was
-                // recorded without it, so it is queued now rather than never.
-                queueLate(context, stop)
-                publish()
-            }
-    }
-
-    /** A picture still being taken is waited for, briefly, before the app is left. */
-    private suspend fun picture(): File? {
-        if (!pictures) return null
-        shooting?.let { job -> withTimeoutOrNull(4_000) { job.join() } }
-        return shot
-    }
-
-    /**
-     * The control's one button. While the clock runs it holds or releases the move to the next app;
-     * once the time is in, play moves on at once, and play before that waits only the time left.
+     * The control's one button. Away, it opens the app again. A lone app that has counted goes back
+     * to TestTrack. Otherwise it holds or releases the move to the next app; the clock goes on.
      */
     private fun playPause(context: Context) {
-        // A lone app that has counted: the button goes back to TestTrack, which ends the round there.
-        if (single && ranMs >= VISIT_MS) {
-            bringBack(context)
-            return
-        }
-        if (advancing) {
-            // The recording is under way: a play now is the go-ahead for the move after it.
-            if (paused) {
-                paused = false
-                publish()
-            }
-            return
-        }
+        val run = live ?: return
         when {
-            paused -> {
-                paused = false
-                publish()
-                if (ranMs >= VISIT_MS) next(context)
+            run.phase == DockPhase.AWAY -> run.openAsked = true
+            single && run.ranMs >= VISIT_MS -> {
+                // A picture-only redo waits for its picture before it can be left.
+                if (run.holding || !run.pictureOnly) bringBack(context)
+                return
             }
-            ranMs >= VISIT_MS -> next(context)
-            else -> {
-                paused = true
-                publish()
-            }
+            else -> run.paused = !run.paused
         }
+        publish()
+        poke()
+    }
+
+    private fun skip() {
+        val run = live ?: return
+        if (run.phase == DockPhase.SAVING || run.holding) return
+        run.skipAsked = true
+        poke()
     }
 
     /**
-     * Records the app on screen, with its picture, once its time is in, held or not, and then moves
-     * on unless the tester has it paused. A held app that is already recorded moves on at once when
-     * played. If TestTrack came to the front during the move ([stopSay]), the round ends here
-     * instead, without opening the next app.
-     */
-    private fun next(context: Context) {
-        if (advancing) return
-        val now = round ?: return
-        val stop = now.current ?: return
-        advancing = true
-        scope.launch {
-            val result =
-                recorded ?: run {
-                    val taken = picture()
-                    record(context, stop, now.since, taken)
-                }
-            // Ended or restarted by something else while it was recorded: nothing left to move.
-            val live = round
-            if (live == null || live.startedAt != now.startedAt) {
-                advancing = false
-                return@launch
-            }
-            // TestTrack came back in front during the move: this app is recorded once, the round
-            // ends, and the page says so. The next app is not opened under it.
-            val stopHere = stopSay
-            if (stopHere != null) {
-                stopSay = null
-                val base = fresh(now)
-                val moved = if (result is Outcome.Refused) base.copy(skipped = base.skipped + result.message) else base
-                end(context)
-                stopHere(
-                    when (result) {
-                        is Outcome.Short -> shortLine(stop, result)
-                        is Outcome.Failed -> Snack(result.message, SnackTone.ERROR)
-                        is Outcome.Refused, Outcome.Counted -> endedLine(stop, moved, result)
-                    },
-                )
-                return@launch
-            }
-            when (result) {
-                is Outcome.Short -> {
-                    // Left the app part way, by the phone's own count: the clock goes back to that.
-                    ranMs = result.ms
-                    advancing = false
-                    publish()
-                }
-                is Outcome.Failed -> {
-                    pendingSay = Snack(result.message, SnackTone.ERROR)
-                    end(context)
-                    bringBack(context)
-                }
-                // Refused anyway (an update past its 24 hours, a copy not from Play): skipped, and
-                // on to the rest. Its row keeps its button, and the page says what is left.
-                is Outcome.Refused, Outcome.Counted -> {
-                    recorded = result
-                    if (result == Outcome.Counted) {
-                        // Kept on disk too, so a restart while it is held never records it again.
-                        round = fresh(now).copy(recordedIndex = now.index)
-                        RoundStore.save(context, round)
-                        // Its picture may have come while the visit was being recorded.
-                        queueLate(context, stop)
-                    }
-                    // Held: it is recorded and stays on screen until the tester plays (or, for a lone app, goes back).
-                    if (paused || single) {
-                        advancing = false
-                        publish()
-                        return@launch
-                    }
-                    val base = fresh(now)
-                    val moved = if (result is Outcome.Refused) base.copy(skipped = base.skipped + result.message) else base
-                    if (moved.index + 1 < moved.stops.size) {
-                        round = moved.copy(index = moved.index + 1, recordedIndex = -1)
-                        begin(context)
-                    } else {
-                        pendingSay = lastSnack(moved)
-                        end(context)
-                        bringBack(context)
-                    }
-                }
-            }
-        }
-    }
-
-    /**
-     * TestTrack is in front again. Whatever app was being visited is measured and recorded, and
-     * [say] gets the line for the page. A floating round ends here, since its control is not over
+     * TestTrack is in front again. A running app is cut where it is: what is in hand is recorded and
+     * [say] gets the line for the page. A floating round ends there, since its control is not over
      * an app any more; the old round carries on to the next app by itself.
      */
     fun onTestTrackInFront(
@@ -382,95 +315,129 @@ object NightRound {
             say(it)
             return
         }
-        // Back in TestTrack while the move to the next app is under way: that move records the app
-        // once, so this does not, and the round ends when it is done.
-        if (advancing) {
+        // TestTrack's own resume just after the screen-share yes: nobody came back from the app.
+        if (own) return
+        if (driver?.isActive == true) {
+            // A second call for the same resume (two pages listening): the first already cut it.
+            val run = live ?: return
+            if (run.cut) return
+            // TestTrack settling while the app starts is not the tester coming back.
+            if (!RoundMachine.resumeIsReturn(run.seen, SystemClock.elapsedRealtime() - run.launchedAt)) return
+            cutSay = say
+            run.cut = true
             window?.hide()
-            ticker?.cancel()
-            shooting?.cancel()
-            stopSay = say
+            poke()
             return
         }
-        // TestTrack's own resume just after the screen-share yes: nobody came back from the app, so
-        // the round goes on. Any later resume is a real way back, however soon it comes.
-        if (own) return
-        // A second call for the same resume (two pages listening): the first is recording already.
-        if (settling?.isActive == true) return
-        // The process was closed mid-visit: the round is only on disk now.
+        if (restoring?.isActive == true) return
         val restored = round == null
-        val now =
-            round ?: RoundStore.load(app)?.also {
-                round = it
-                pictures = it.pictures
-                // A held app was counted before the process went: not recorded a second time.
-                recorded = if (it.recordedIndex == it.index) Outcome.Counted else null
-                pictureQueued = false
-                stopSay = null
-            } ?: return
-        val stop = now.current ?: return end(app)
-        // Found after Android closed TestTrack: without its camera, or from an earlier day, it
-        // records the app that was on screen and ends rather than opening the next one.
-        val today =
-            LocalDate
-                .now()
-                .atStartOfDay(ZoneId.systemDefault())
-                .toInstant()
-                .toEpochMilli()
-        val stale = restored && !RoundRules.resumes(now.pictures, VisitCameraService.on.value, now.startedAt, today)
-        // Only today's use counts as tonight's: a round from yesterday never records yesterday's.
-        val since = if (restored) RoundRules.measureFrom(now.since, today) else now.since
-        // A floating round ends here, its control no longer over an app, and so does a stale one.
+        val saved = round ?: RoundStore.load(app) ?: return
+        restore(app, saved, restored, say)
+    }
+
+    /**
+     * A round with no driver: the process was closed mid-visit, so it is only on disk now. The app
+     * that was on screen is recorded (unless it already was) and the round goes on, without its
+     * control. Without its camera, or from an earlier day, it ends there instead.
+     */
+    private fun restore(
+        app: Context,
+        saved: RoundStore.Round,
+        restored: Boolean,
+        say: (Snack?) -> Unit,
+    ) {
+        home = app
+        round = saved
+        pictures = saved.pictures
+        val stop = saved.current ?: return end(app)
+        val today = startOfToday()
+        val stale = restored && !RoundRules.resumes(saved.pictures, VisitCameraService.on.value, saved.startedAt, today)
         val endsHere = window != null || stale
         window?.hide()
-        ticker?.cancel()
-        settling =
+        restoring =
             scope.launch {
-                // Back in TestTrack, so a picture not taken yet can no longer be: what is in hand goes.
-                shooting?.cancel()
-                // A held app was already recorded when its time came in: not recorded a second time.
-                when (val result = recorded ?: record(app, stop, since, shot)) {
-                    is Outcome.Short -> {
-                        end(app)
-                        say(shortLine(stop, result))
-                    }
-                    is Outcome.Failed -> {
-                        end(app)
-                        say(Snack(result.message, SnackTone.ERROR))
-                    }
-                    is Outcome.Refused, Outcome.Counted -> {
-                        val base = fresh(now)
-                        val moved = if (result is Outcome.Refused) base.copy(skipped = base.skipped + result.message) else base
-                        val left = moved.stops.size - moved.index - 1
-                        when {
-                            left == 0 || endsHere -> {
-                                end(app)
-                                say(endedLine(stop, moved, result))
-                            }
-                            // Past midnight: the next app is another night's, so it is not opened.
-                            newNightFor(moved.stops[moved.index + 1], moved.startedAt) -> {
-                                end(app)
-                                say(Snack(NEW_NIGHT_LINE))
-                            }
-                            else -> {
-                                round = moved.copy(index = moved.index + 1, recordedIndex = -1)
-                                say(null)
-                                begin(app)
-                            }
-                        }
+                // Its result was kept before the process went (it was held on screen): not recorded twice.
+                val done = saved.ended.size > saved.index
+                val (result, endLine) = if (done) saved.ended[saved.index].result() to null else restoredResult(app, stop, saved, today)
+                val after = if (done) saved else saved.copy(ended = saved.ended + RoundStore.Ended.of(result))
+                val current = round
+                if (current == null || current.startedAt != saved.startedAt) return@launch
+                round = after
+                RoundStore.save(app, after)
+                val left = after.stops.size - after.index - 1
+                val next = after.stops.getOrNull(after.index + 1)
+                when {
+                    endLine != null -> finishRestore(app, say, endLine)
+                    result.end == StopEnd.SHORT -> finishRestore(app, say, shortLine(stop, Outcome.Short(result.ms)))
+                    left == 0 -> finishRestore(app, say, lastLine(after))
+                    endsHere -> finishRestore(app, say, cutLine(stop, result, after, left))
+                    next != null && newNightFor(next, after.startedAt) -> finishRestore(app, say, Snack(NEW_NIGHT_LINE))
+                    else -> {
+                        round = after.copy(index = after.index + 1)
+                        RoundStore.save(app, round)
+                        say(null)
+                        drive(app)
                     }
                 }
             }
+    }
+
+    private fun finishRestore(
+        app: Context,
+        say: (Snack?) -> Unit,
+        line: Snack?,
+    ) {
+        end(app)
+        say(line)
+    }
+
+    /**
+     * The app found on screen after a restart, recorded from tonight's first open of it, and the
+     * line the round ends with when no later app could be recorded either.
+     */
+    private suspend fun restoredResult(
+        app: Context,
+        stop: RoundStore.Stop,
+        saved: RoundStore.Round,
+        today: Long,
+    ): Pair<StopResult, Snack?> {
+        val entry = VisitProgress.get(app, progressKey(stop))
+        // Its picture went with the process, so a counted crew app of a picture round has none.
+        val counted = if (stop.privateTestId.isBlank() && saved.pictures) StopEnd.COUNTED_NO_PICTURE else StopEnd.COUNTED
+        // Counted already tonight (an older build kept that as the held mark): the visit is not sent again.
+        val already = entry?.recorded == true || stop.pictureOnly || saved.recordedIndex == saved.index
+        if (already) return StopResult(stop.label, counted, ms = entry?.ranMs ?: 0L) to null
+        val since = RoundRules.measureFrom(entry?.firstSince ?: saved.since, today)
+        return try {
+            when (val out = record(app, stop, since, saved.startedAt)) {
+                Outcome.Counted -> {
+                    entry?.let { VisitProgress.put(app, it.copy(recorded = true)) }
+                    StopResult(stop.label, counted) to null
+                }
+                is Outcome.Refused -> StopResult(stop.label, StopEnd.REFUSED, out.message) to null
+                is Outcome.Failed ->
+                    StopResult(stop.label, StopEnd.NOT_SAVED, out.message) to Snack(out.message, SnackTone.ERROR).takeIf { out.endsRound }
+                is Outcome.Short -> StopResult(stop.label, StopEnd.SHORT, ms = out.ms) to null
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Telemetry.broke("night_round_restore", e)
+            StopResult(stop.label, StopEnd.BROKE) to null
+        }
     }
 
     private fun end(
         context: Context,
         camera: Boolean = true,
     ) {
-        ticker?.cancel()
-        shooting?.cancel()
+        driver?.cancel()
+        driver = null
+        live?.shooting?.cancel()
+        live = null
         window?.hide()
         window = null
-        stopSay = null
+        cutSay = null
         awake?.takeIf { it.isHeld }?.release()
         round = null
         RoundStore.save(context, null)
@@ -480,8 +447,8 @@ object NightRound {
     }
 
     /**
-     * Holds the screen on for one visit and a little over, timed, so a round that never ends
-     * properly cannot keep it on for good. Each visit takes it again.
+     * Holds the screen on for a visit and a little over, timed, so a round that never ends properly
+     * cannot keep it on for good. Taken again each time the round publishes.
      */
     @Suppress("DEPRECATION") // The screen-on locks are deprecated for windows, and this round has none.
     private fun keepAwake(context: Context) {
@@ -495,4 +462,10 @@ object NightRound {
 
     /** Past a visit's twenty seconds: the recording and the next app's opening. */
     private const val AWAKE_SLACK_MS = 15_000L
+
+    /** Results that may be held on screen once recorded. */
+    private val HELD = setOf(StopEnd.COUNTED, StopEnd.COUNTED_NO_PICTURE, StopEnd.REFUSED)
+
+    /** Results after which a round without the control goes on when TestTrack comes back. */
+    private val GOES_ON_AFTER_RETURN = setOf(StopEnd.COUNTED, StopEnd.COUNTED_NO_PICTURE, StopEnd.REFUSED, StopEnd.NOT_SAVED)
 }

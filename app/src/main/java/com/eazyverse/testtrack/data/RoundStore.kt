@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.core.content.edit
 import com.eazyverse.testtrack.domain.DockEdge
 import com.eazyverse.testtrack.domain.DockSpot
+import com.eazyverse.testtrack.domain.StopEnd
+import com.eazyverse.testtrack.domain.StopResult
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -35,7 +37,25 @@ object RoundStore {
         val day: Int = 0,
         /** A private test's open rather than a crew's: recorded on that ask, with no picture. */
         val privateTestId: String = "",
+        /** Already counted tonight and only its picture is owed: the picture is taken and queued, the visit is not sent again. */
+        val pictureOnly: Boolean = false,
     )
+
+    /** How one app of the round ended, kept with the round so its last line survives a restart. */
+    @Serializable
+    data class Ended(
+        val label: String,
+        /** A [StopEnd] name, kept as text so a round saved by another build still loads. */
+        val end: String,
+        val reason: String = "",
+        val ms: Long = 0L,
+    ) {
+        fun result() = StopResult(label, runCatching { StopEnd.valueOf(end) }.getOrDefault(StopEnd.BROKE), reason, ms)
+
+        companion object {
+            fun of(result: StopResult) = Ended(result.label, result.end.name, result.reason, result.ms)
+        }
+    }
 
     /** The apps of the round, which one is on screen, and since when. */
     @Serializable
@@ -56,6 +76,8 @@ object RoundStore {
         val recordedIndex: Int = -1,
         /** How many counted apps have no picture, which the round's last line says plainly. */
         val noPicture: Int = 0,
+        /** How each app so far ended, in order; empty from a build before it was kept. */
+        val ended: List<Ended> = emptyList(),
     ) {
         val current: Stop? get() = stops.getOrNull(index)
     }
