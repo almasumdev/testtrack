@@ -99,6 +99,8 @@ class VisitCameraService : Service() {
                     intent.getParcelableExtra(EXTRA_DATA)
                 }
             ) ?: error("no consent token")
+        // A round that starts while an old camera still runs lets the old projection go first.
+        release()
         val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         val mp = manager.getMediaProjection(code, data) ?: error("consent token already used")
         projection = mp
@@ -107,7 +109,7 @@ class VisitCameraService : Service() {
         mp.registerCallback(
             object : MediaProjection.Callback() {
                 override fun onStop() {
-                    handler.post { finish() }
+                    handler.post { if (projection === mp) finish() }
                 }
             },
             handler,

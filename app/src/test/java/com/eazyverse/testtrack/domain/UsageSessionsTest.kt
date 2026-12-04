@@ -186,4 +186,15 @@ class UsageSessionsTest {
         assertEquals(false, front(listOf(on(10), off(30))))
         assertEquals(false, front(listOf(on(10), dark(20))))
     }
+
+    @Test
+    fun a_permission_prompt_opened_from_the_app_keeps_its_time_running() {
+        val prompt = "com.google.android.permissioncontroller"
+        val events = listOf(on(10), off(20), on(21, "Grant", prompt), off(25, "Grant", prompt), on(25), off(40))
+        val helpers = setOf(browser, prompt)
+        assertEquals(30, UsageSessions.foregroundMs(events, app, 0, 1_000_000L, helpers) / 1000)
+        val front = { list: List<Event> -> UsageSessions.inFront(list, app, 0, 50_000L, helpers) }
+        assertEquals(true, front(events.take(3)))
+        assertEquals(true, front(events.take(5)))
+    }
 }

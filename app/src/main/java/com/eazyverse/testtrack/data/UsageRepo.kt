@@ -124,6 +124,8 @@ object UsageRepo {
             retried = true
         }
         Telemetry.usageRead(source, reading.ms, reading.events, reading.access, retried)
+        // A fresh reading means the app's time moved on, so a cached "used today" for it is stale.
+        synchronized(todayCache) { todayCache.remove(pkg) }
         return reading
     }
 
@@ -176,7 +178,7 @@ object UsageRepo {
         if (since <= 0L || since >= now) return Reading(0L, 0, access = true)
 
         return runCatching {
-            val helpers = browsers(context) - pkg
+            val helpers = helpers(context, pkg)
             val events = events(manager, since - LOOK_BACK, now)
             val mine = events.count { it.pkg == pkg }
             val zone = java.time.ZoneId.systemDefault()
@@ -216,7 +218,7 @@ object UsageRepo {
             val now = System.currentTimeMillis()
             runCatching {
                 val events = events(manager, since - lookBackMs, now)
-                UsageSessions.inFront(events, pkg, since, now, browsers(context) - pkg)
+                UsageSessions.inFront(events, pkg, since, now, helpers(context, pkg))
             }.getOrDefault(true)
         }
 
@@ -241,7 +243,7 @@ object UsageRepo {
             val now = System.currentTimeMillis()
             runCatching {
                 val events = events(manager, dayStart - LOOK_BACK, now)
-                DayUsage.foregroundMs(events, pkg, dayStart, now, browsers(context) - pkg)
+                DayUsage.foregroundMs(events, pkg, dayStart, now, helpers(context, pkg))
             }.getOrDefault(0L).also { ms ->
                 synchronized(todayCache) { todayCache[pkg] = Today(dayStart, tick, ms) }
             }
@@ -310,6 +312,25 @@ object UsageRepo {
     }
 
     private const val BROWSERS_TTL_MS = 60_000L
+
+    /**
+     * Screens the system opens on top of an app that asked for them: a permission prompt, Google
+     * sign-in, the share or open-with chooser. Like a browser, they are the app's own time when
+     * they open straight from it.
+     */
+    private val SYSTEM_HELPERS =
+        setOf(
+            "com.google.android.permissioncontroller",
+            "com.android.permissioncontroller",
+            "com.google.android.gms",
+            "com.android.intentresolver",
+        )
+
+    /** Every package the app may hand over to and still be in front: browsers and system helpers. */
+    private fun helpers(
+        context: Context,
+        pkg: String,
+    ) = browsers(context) + SYSTEM_HELPERS - pkg
 
     private const val CUSTOM_TABS = "android.support.customtabs.action.CustomTabsService"
 
