@@ -12,6 +12,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * What we can learn about another tester's app, and how to open it.
@@ -54,7 +57,7 @@ object InstalledApps {
      * background the whole time the tester is in Play, so it comes back to the same process
      * holding the same answer it cached before they left: not installed. Hence [refresh].
      */
-    private val infoCache = mutableMapOf<String, Info>()
+    private val infoCache = ConcurrentHashMap<String, Info>()
     private val iconCache = mutableMapOf<String, Drawable?>()
 
     /**
@@ -122,6 +125,27 @@ object InstalledApps {
         @Suppress("UNUSED_EXPRESSION")
         generation
         return infoCache.getOrPut(pkg) { info(context, pkg) }
+    }
+
+    /**
+     * Reads what [pkgs] are into the cache off the main thread, so the rows that ask for them
+     * next find an answer instead of calling PackageManager while the list is being laid out.
+     *
+     * Only the ones not cached yet are read, and the generation moves once at the end, on the
+     * main thread, so a screen redraws once for the whole batch rather than once per package.
+     * [cachedInfo] still answers synchronously for anything this has not reached.
+     */
+    suspend fun warm(
+        context: Context,
+        pkgs: Collection<String>,
+    ) {
+        val missing = pkgs.filter { it.isNotBlank() && !infoCache.containsKey(it) }.distinct()
+        if (missing.isEmpty()) return
+        val app = context.applicationContext
+        withContext(Dispatchers.IO) {
+            for (pkg in missing) infoCache.putIfAbsent(pkg, info(app, pkg))
+        }
+        withContext(Dispatchers.Main) { generation++ }
     }
 
     /**

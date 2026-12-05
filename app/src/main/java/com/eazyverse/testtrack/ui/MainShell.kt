@@ -211,6 +211,11 @@ fun MainShell(
     val counts: TabCountsViewModel = viewModel()
     LaunchedEffect(tab, hudVm.signedOut) { counts.refresh() }
     WhileShown(onShow = counts::start, onHide = counts::stop)
+    // Every crew's channel stays joined on every tab, so a crew's news reaches the bar and the
+    // tab being looked at, not only the Crew tab. The names come from the Crew model, which holds
+    // the list the Crew tab last read.
+    val crewChannels = crews.channelSet
+    LaunchedEffect(crewChannels) { counts.watchCrews(crewChannels) }
     var ratingAsk by remember { mutableStateOf(DebugLooks.showRatingAsk) }
     if (ratingAsk) RatingAsk(onClose = { ratingAsk = false })
 
@@ -230,11 +235,18 @@ fun MainShell(
     WhileShown(onShow = { hudVm.startLive(context) }, onHide = hudVm::stopLive)
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
+        // The first resume after the shell appears is the one the effects above already answered
+        // for the arrival: asking again would read /me and /me/actions twice on a cold start.
+        var arrived = true
         val watcher =
             LifecycleEventObserver { _, event ->
                 if (event == Lifecycle.Event.ON_RESUME) {
-                    hudVm.load(context)
-                    counts.refresh()
+                    if (arrived) {
+                        arrived = false
+                    } else {
+                        hudVm.load(context)
+                        counts.refresh()
+                    }
                 }
             }
         owner.lifecycle.addObserver(watcher)

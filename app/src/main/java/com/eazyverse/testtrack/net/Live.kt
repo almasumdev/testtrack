@@ -58,11 +58,19 @@ object Live {
     private var pinging: Job? = null
     private val sequences = mutableMapOf<String, Long>()
 
+    // Told apart so that a drop we did not ask for is the only thing that makes screens read again.
+    // Closing our own socket to change channels or sign out is not a loss: nothing was missed.
+    @Volatile private var closingOnPurpose = false
+
+    @Volatile private var lostUnexpectedly = false
+
     @Synchronized
     fun reset() {
         running?.cancel()
         running = null
         pinging?.cancel()
+        closingOnPurpose = true
+        lostUnexpectedly = false
         socket?.close(1000, null)
         socket = null
         sequences.clear()
@@ -91,6 +99,7 @@ object Live {
         running?.cancel()
         running = null
         pinging?.cancel()
+        closingOnPurpose = true
         socket?.close(1000, null)
         socket = null
     }
@@ -101,6 +110,7 @@ object Live {
         if (all == wanted && running?.isActive == true) return
         wanted = all
         running?.cancel()
+        closingOnPurpose = true
         socket?.close(1000, null)
         running = scope.launch { stay() }
     }
@@ -141,7 +151,11 @@ object Live {
                         val type = event.text("type") ?: return
                         if (type == "subscribed") {
                             synchronized(this@Live) { sequences.clear() }
-                            flow.tryEmit(Event("", "live.reconnected", reconcile = true))
+                            // Only a socket that came back from a drop has missed anything.
+                            if (lostUnexpectedly) {
+                                lostUnexpectedly = false
+                                flow.tryEmit(Event("", "live.reconnected", reconcile = true))
+                            }
                             return
                         }
                         val channel = event.text("ch").orEmpty()
@@ -164,6 +178,7 @@ object Live {
                         code: Int,
                         reason: String,
                     ) {
+                        if (!closingOnPurpose) lostUnexpectedly = true
                         webSocket.close(1000, null)
                         closed.complete()
                     }
@@ -181,9 +196,12 @@ object Live {
                         t: Throwable,
                         response: Response?,
                     ) {
+                        if (!closingOnPurpose) lostUnexpectedly = true
                         closed.complete()
                     }
                 }
+            // From here the socket is ours to lose: a close before this was ours on purpose.
+            closingOnPurpose = false
             val opened = Api.http.newWebSocket(request, listener)
             socket = opened
             pinging?.cancel()

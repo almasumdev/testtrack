@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.viewmodel
 
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,8 +11,10 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiActions
 import com.eazyverse.testtrack.net.ApiSession
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * The numbers on the bottom bar: what waits on this account, one sum a tab.
@@ -38,28 +41,57 @@ class TabCountsViewModel : ViewModel() {
     // A chat push also says the count moved, for when the live socket is not up.
     private var chat: Job? = null
 
-    fun refresh() {
-        val mine = ++asks
-        if (!ApiSession.signedIn) {
-            actions = null
-            return
-        }
+    // The ask on its way, and when the last one was answered, for [refresh] to not repeat itself.
+    private var asking: Job? = null
+    private var answeredAt = 0L
+
+    init {
+        // The same-day kept answer, so the numbers are there before the server's arrives.
         viewModelScope.launch {
-            try {
-                val answer = Api.actions()
-                if (mine == asks) actions = answer
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                // Kept as it was: a number a minute old beats a bar that flickers empty.
-            }
+            val kept = withContext(Dispatchers.IO) { Api.recentActions() }
+            if (kept != null && actions == null && ApiSession.signedIn) actions = kept
         }
     }
 
+    /**
+     * [force] asks even when an ask is on its way or was answered under five seconds ago. News
+     * from the server forces it; tab changes and resumes that land together do not.
+     */
+    fun refresh(force: Boolean = false) {
+        if (!ApiSession.signedIn) {
+            asks++
+            answeredAt = 0L
+            actions = null
+            return
+        }
+        if (!force && (asking?.isActive == true || SystemClock.elapsedRealtime() - answeredAt < FRESH_MS)) return
+        val mine = ++asks
+        asking =
+            viewModelScope.launch {
+                try {
+                    val answer = Api.actions()
+                    if (mine == asks) {
+                        actions = answer
+                        answeredAt = SystemClock.elapsedRealtime()
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    // Kept as it was: a number a minute old beats a bar that flickers empty.
+                }
+            }
+    }
+
+    /**
+     * Which crews' channels to keep joined while the shell shows, whatever tab it is on, so a
+     * crew's news moves the bar's numbers (and the screens listening) without opening Crew first.
+     */
+    fun watchCrews(channels: Set<String>) = live.channels(channels)
+
     fun start() {
-        live.start { refresh() }
+        live.start { refresh(force = true) }
         chat?.cancel()
-        chat = viewModelScope.launch { ChatSignals.news.collect { refresh() } }
+        chat = viewModelScope.launch { ChatSignals.news.collect { refresh(force = true) } }
     }
 
     fun stop() {
@@ -68,3 +100,5 @@ class TabCountsViewModel : ViewModel() {
         chat = null
     }
 }
+
+private const val FRESH_MS = 5_000L

@@ -2,12 +2,12 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.app.Application
 import android.content.Context
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.eazyverse.testtrack.data.Connectivity
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
@@ -37,11 +37,12 @@ class HudViewModel(
     private val restored =
         run {
             ApiSession.load(application)
-            // Only without a connection; online the header shimmers until the server answers.
-            ApiSession.cachedHeader(account()).takeIf { !Connectivity.isOnline(application) }
+            // Drawn online too: the kept header is what the server last said, and the answer that
+            // follows replaces it. Display only, nothing here is trusted as the balance.
+            ApiSession.cachedHeader(account())
         }
 
-    /** Restored synchronously before the first frame when offline, else filled by the server. */
+    /** Restored synchronously before the first frame from the kept header, then replaced by the server. */
     var level by mutableStateOf<Int?>(restored?.level)
         private set
 
@@ -85,12 +86,17 @@ class HudViewModel(
      */
     private var loadJob: Job? = null
 
+    // When the last read finished well, so a tab change a moment after another read is not a third.
+    private var lastLoadedAt = 0L
+
     init {
         viewModelScope.launch {
             ApiSession.signedInState.collect { signedIn ->
                 signedOut = !signedIn && FirebaseAuth.getInstance().currentUser == null
+                // Signing in or out is a new account to read for: never answered by the old one's dedupe.
+                loadJob?.cancel()
+                lastLoadedAt = 0L
                 if (!signedIn) {
-                    loadJob?.cancel()
                     level = null
                     intoLevel = 0
                     forNext = 0
@@ -111,12 +117,20 @@ class HudViewModel(
 
     /** While the app is in front: the header is on every screen, so it listens on every screen. */
     fun startLive(context: Context) {
-        if (!signedOut) live.start { load(context) }
+        if (!signedOut) live.start { load(context, force = true) }
     }
 
     fun stopLive() = live.stop()
 
-    fun load(context: Context) {
+    /**
+     * [force] reads even when a read is in flight or one finished under five seconds ago. Live
+     * events force it; the arrivals and resumes that fire together on a cold start do not.
+     */
+    fun load(
+        context: Context,
+        force: Boolean = false,
+    ) {
+        if (!force && (loadJob?.isActive == true || SystemClock.elapsedRealtime() - lastLoadedAt < FRESH_MS)) return
         loadJob?.cancel()
         loadJob =
             viewModelScope.launch {
@@ -127,6 +141,7 @@ class HudViewModel(
                         openCrew = open?.name
                         openTaken = open?.taken ?: 0
                         openSeats = open?.seats ?: 0
+                        lastLoadedAt = SystemClock.elapsedRealtime()
                         return@launch
                     }
                     signedOut = false
@@ -144,6 +159,7 @@ class HudViewModel(
                     intoLevel = me.expIntoLevel
                     forNext = me.expForNext
                     tix = me.tix
+                    lastLoadedAt = SystemClock.elapsedRealtime()
                 } catch (error: CancellationException) {
                     throw error
                 } catch (e: IOException) {
@@ -169,6 +185,9 @@ class HudViewModel(
      */
     private fun account(): String? = FirebaseAuth.getInstance().currentUser?.uid ?: Session.email
 }
+
+/** How long a finished read stands in for a new one, unless something forces it. */
+private const val FRESH_MS = 5_000L
 
 /** The server's events that change what the header shows. */
 private val MOVES = setOf("tix.changed", "visit.recorded", "review.approved")

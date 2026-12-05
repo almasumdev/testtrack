@@ -132,10 +132,7 @@ class CrewViewModel : ViewModel() {
         needsUsageFor = null
     }
 
-    /**
-     * Open the usage switch here so the screen does not have to reach into data for it. This
-     * file already talks to UsageRepo to take the measurement, so the pair of it lives together.
-     */
+    /** Open the usage switch here so the screen need not reach into data; this file already uses UsageRepo. */
     fun openUsageSettings(activity: Activity) {
         needsUsageFor = null
         UsageRepo.openSettings(activity)
@@ -245,6 +242,7 @@ class CrewViewModel : ViewModel() {
                 // the one that is filling and its seat count, which is the only evidence anywhere
                 // in the app that there are real people waiting to test each other's work.
                 signedOut = !ApiAuth.ensure(context)
+                warmer.context = context.applicationContext
                 records.load(signedOut)
                 val session = chatSession()
                 val answer = Api.crews()
@@ -293,7 +291,8 @@ class CrewViewModel : ViewModel() {
         open = answer.open?.toCrew(member = false)
         blocked = answer.blocked
         blockedCrew = answer.blockedCrew
-        live.channels(crews.map { "crew:${it.id}" }.toSet())
+        live.channels(crews.channelIds())
+        warmer.warm(crews.packageNames())
         if (session != null && !signedOut) keepChatsOf(crews, session)
 
         // Only the first answer after arriving may move the tab, and only from Open to Run.
@@ -438,6 +437,8 @@ class CrewViewModel : ViewModel() {
             }
         }
     }
+
+    private val warmer = InstalledWarmer(viewModelScope)
 
     // Your crews' own channels, and the two events about your seats that come on yours.
     private val live =
