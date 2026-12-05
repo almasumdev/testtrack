@@ -131,7 +131,7 @@ fun CheckScreen(
                     proof = { ref -> ProofImage(ref, whole = true) },
                     onBack = closeOnce,
                     onClose = { feed.closeRequest(context, request.id) },
-                    onRelist = { feed.relistRequest(context, request.id) },
+                    onRelist = { feed.fixRequest(context, request.id, request.unlisted) },
                     onOpenWaiting = onOpen,
                     onAcceptLater = { reviewId ->
                         val name = request.reviews.firstOrNull { it.id == reviewId }?.let { settledCheck(request, it)?.first?.firstName }

@@ -50,7 +50,12 @@ data class MyReview(
     val secondVisitDone: Boolean = false,
     val useAgainFrom: String? = null,
     val reviewFrom: String? = null,
-)
+    /** Claimed but paused: the tester said it won't install and the developer has not fixed it. */
+    val held: Boolean = false,
+) {
+    /** Still the reader's own next step. A held one waits on the developer, so it adds nothing to a badge. */
+    val owesAction: Boolean get() = state in InProgressStates && !held
+}
 
 /**
  * States a review is still being worked on in. Tapping any row opens its review page. Checking is
@@ -127,7 +132,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.section(
     counted: Boolean = false,
 ) {
     if (rows.isEmpty()) return
-    item(key = "h-$title") { CrewHeading(title, if (counted) "${rows.size}" else null, top = if (first) 0.dp else 20.dp) }
+    val count = if (counted) "${rows.count { it.owesAction }}" else null
+    item(key = "h-$title") { CrewHeading(title, count, top = if (first) 0.dp else 20.dp) }
     items(rows, key = { it.id }) { review ->
         // Fades in, fades out and glides to its new place when the list changes.
         Box(Modifier.animateItem()) {

@@ -20,6 +20,7 @@ import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.acceptLater
 import com.eazyverse.testtrack.net.check
+import com.eazyverse.testtrack.net.fixPost
 import com.eazyverse.testtrack.viewmodel.LiveReload
 import com.eazyverse.testtrack.viewmodel.PhoneChecks
 import com.eazyverse.testtrack.viewmodel.caseOf
@@ -322,21 +323,23 @@ class FeedViewModel : ViewModel() {
         }
     }
 
-    /** Put a request two testers could not install back in the feed, once it is fixed. */
-    fun relistRequest(
+    /** The app testers could not install is fixed: tell them, and put a paused request back on the feed. */
+    fun fixRequest(
         context: Context,
         id: String,
+        unlisted: Boolean,
     ) {
         if (busy) return
         busy = true
         viewModelScope.launch {
             try {
-                Api.relistPost(id)
+                Api.fixPost(id, unlisted)
+                Snacks.done("Done. The testers were told.")
                 load(context)
             } catch (e: ApiError) {
                 Snacks.error(e.message)
             } catch (_: Exception) {
-                Snacks.offline { relistRequest(context, id) }
+                Snacks.offline { fixRequest(context, id, unlisted) }
             } finally {
                 busy = false
             }
@@ -380,6 +383,7 @@ class FeedViewModel : ViewModel() {
             secondVisitDone = it.step2NeededMs > 0 && it.step2Ms >= it.step2NeededMs,
             useAgainFrom = it.useAgainFrom,
             reviewFrom = it.reviewFrom,
+            held = it.state == "claimed" && it.installBlockedAt != null,
         )
 
     // Mapped here, not drawn raw: a post id means nothing on a card. An older server leaves blanks the feed's post fills.

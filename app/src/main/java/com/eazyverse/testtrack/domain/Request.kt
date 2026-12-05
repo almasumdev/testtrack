@@ -22,10 +22,14 @@ data class Request(
     val reviews: List<RequestReview> = emptyList(),
     /** The app's icon as its owner's My apps has it; empty where it has none, or from an older server. */
     val icon: String = "",
-    /** Off the feed because two testers could not install it, until it is relisted. */
+    /** Paused: off the feed because enough testers could not install it, until the developer says it is fixed. */
     val unlisted: Boolean = false,
-    /** Why testers could not install it, newest first, without who said so. */
+    /** Why testers could not install it, newest first, without who said so. Fixed ones stay on the list, marked not open. */
     val reports: List<InstallReport> = emptyList(),
+    /** Reports the developer has not fixed yet. From an older server, all of them. */
+    val openReports: Int = reports.count { it.open },
+    /** How many open reports pause it. An older server pauses at two. */
+    val reportsToPause: Int = 2,
     /** What it asks of each reviewer (stars, written or detailed), and the characters that takes. */
     val feedback: String = "stars",
     val needsChars: Int = 0,
@@ -37,7 +41,13 @@ data class Request(
     val closedAt: Long? = null,
     /** The tix that came back when it closed; null when not known. */
     val refunded: Int? = null,
-)
+) {
+    /** The developer can tap Fixed: it is paused, or testers have told them it will not install. */
+    val canFix: Boolean get() = !closed && (unlisted || openReports > 0)
+
+    /** The reports still waiting on a fix, in the order they came. */
+    val openReportList: List<InstallReport> get() = reports.filter { it.open }
+}
 
 /** One review a request has had. */
 data class RequestReview(
@@ -100,8 +110,14 @@ fun requestReviewStatus(review: RequestReview): String =
         else -> review.state
     }
 
-/** One tester who could not install the app, in the fixed reason's words and their own note. */
+/**
+ * One tester who could not install the app, in the fixed reason's words and their own note.
+ *
+ * [shortLabel] is the same reason in a few words for a chip; [open] is false once the developer fixed it.
+ */
 data class InstallReport(
     val label: String,
     val note: String = "",
+    val shortLabel: String = label,
+    val open: Boolean = true,
 )

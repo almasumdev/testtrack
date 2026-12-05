@@ -22,6 +22,7 @@ class MineCopyTest {
                 mineNext(row.copy(state = "used"), now),
                 mineNext(row.copy(state = "used", isLive = true), now),
                 mineNext(row.copy(state = "checking"), now),
+                mineNext(row.copy(held = true), now),
             ) +
                 listOf(
                     live.copy(state = "installed"),
@@ -42,6 +43,15 @@ class MineCopyTest {
         assertEquals("Send feedback on Play", mineNext(row.copy(state = "used"), now))
         assertEquals("Review it on Play", mineNext(row.copy(state = "used", isLive = true), now))
         assertEquals("Retake your screenshot", mineNext(row.copy(state = "checking"), now))
+    }
+
+    @Test
+    fun a_held_review_says_it_is_paused_and_adds_nothing_to_the_badge() {
+        val held = row.copy(held = true)
+        assertEquals("Paused: can't install", mineNext(held, now))
+        assertTrue(row.owesAction)
+        assertTrue(!held.owesAction)
+        assertTrue(!row.copy(state = "approved").owesAction)
     }
 
     @Test

@@ -100,8 +100,27 @@ data class ReviewJob(
     /** By when that new screenshot has to come. */
     val checkBy: java.time.Instant? get() = instantOf(review.checkBy)
 
-    /** A claimed request came back from Play without a verified install. A fresh preview cannot report. */
-    val canReportInstall: Boolean get() = review.id.isNotEmpty() && review.state == "claimed" && requiresPlayInstall
+    /** The tester said it won't install and the developer has not fixed it: the review waits, its clock stopped. */
+    val held: Boolean get() = review.state == "claimed" && review.installBlockedAt != null
+
+    /** This review's tester has told the developer it won't install, now or before a fix. */
+    val reported: Boolean get() = review.installReportedAt != null
+
+    /**
+     * The developer fixed what the tester reported: the hold is gone, the report time stays. This is
+     * how a cleared report is told, since the server sends no flag for it.
+     */
+    val firstReportCleared: Boolean get() = reported && !held
+
+    /**
+     * Still claimed, the tester may say it won't install: before any report, and once more after a fix.
+     * The server holds the line at two reports a tester and refuses a third. A preview cannot report.
+     */
+    val canReportInstall: Boolean
+        get() = review.id.isNotEmpty() && review.state == "claimed" && !held && (!reported || firstReportCleared)
+
+    /** Claimed and reported, held or fixed: the tester may let it go with nothing against them. */
+    val canDrop: Boolean get() = review.id.isNotEmpty() && review.state == "claimed" && reported
 
     /** An installed review holds a slot until submitted; rechecks are already the developer's turn. */
     val canGiveUp: Boolean get() = review.id.isNotEmpty() && review.state in setOf("installed", "used")

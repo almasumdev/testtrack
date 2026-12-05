@@ -20,7 +20,12 @@ fun ReviewViewModel.reply(
     }
 }
 
-/** It would not install: the developer is told why, the slot goes back, nothing counts against you. */
+/**
+ * It would not install: the developer is told why and nothing counts against you.
+ *
+ * Told to hold (a new server), the review stays claimed with its clock stopped, so the page stays
+ * and what was kept for it is not dropped. Otherwise the slot goes back, as it always did.
+ */
 fun ReviewViewModel.report(
     reason: String,
     note: String,
@@ -28,9 +33,14 @@ fun ReviewViewModel.report(
 ) {
     val current = job ?: return
     run(waits = true, onOffline = { Snacks.offline { report(reason, note, onDone) } }) {
-        keep(current.copy(review = Api.reportPost(current.review.postId, reason, note)))
-        dropProof(current.review.id)
-        onDone()
+        val next = current.copy(review = Api.reportPost(current.review.postId, reason, note))
+        keep(next)
+        if (next.held) {
+            Snacks.done("Sent. We'll tell you when it's fixed.")
+        } else {
+            dropProof(current.review.id)
+            onDone()
+        }
     }
 }
 

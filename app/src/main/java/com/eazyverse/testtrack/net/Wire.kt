@@ -172,46 +172,6 @@ data class ApiOwnerReview(
     @SerialName("update_note") val updateNote: String = "",
 )
 
-/** One of the reader's own requests, with every review it has had. */
-@Serializable
-data class ApiMyPost(
-    val id: String,
-    @SerialName("app_name") val appName: String,
-    @SerialName("package_name") val packageName: String = "",
-    /** The app's icon as its owner's My apps has it; empty where it has none, or from an older server. */
-    val icon: String = "",
-    @SerialName("is_live") val isLive: Boolean = true,
-    val reward: Int = 0,
-    @SerialName("reviews_bought") val reviewsBought: Int = 0,
-    @SerialName("reviews_done") val reviewsDone: Int = 0,
-    @SerialName("slots_open") val slotsOpen: Int = 0,
-    val closed: Boolean = false,
-    val refundable: Int = 0,
-    val reviews: List<ApiOwnerReview> = emptyList(),
-    /** Set while it is off the feed because two testers could not install it. */
-    @SerialName("unlisted_at") val unlistedAt: String? = null,
-    /** Why testers could not install it, newest first, without who said so. */
-    val reports: List<ApiPostReport> = emptyList(),
-    /** What the request asks for (stars, written or detailed) and the characters of text that takes. */
-    val feedback: String = "stars",
-    @SerialName("needs_chars") val needsChars: Int = 0,
-    @SerialName("ready_texts") val readyTexts: List<String> = emptyList(),
-    /** When it was asked for. */
-    @SerialName("created_at") val createdAt: String? = null,
-    /** When it was closed or filled; null while open, or from an older server. */
-    @SerialName("closed_at") val closedAt: String? = null,
-    /** The tix that came back when it closed; null while open, or from an older server. */
-    val refunded: Int? = null,
-)
-
-@Serializable
-data class ApiPostReport(
-    val reason: String,
-    val label: String,
-    val note: String = "",
-    val at: String = "",
-)
-
 /** A tester who could not install an app: one of the fixed reasons, and a note for "other". */
 @Serializable
 data class PostReportIn(
@@ -357,6 +317,10 @@ data class ApiReview(
     @SerialName("review_from") val reviewFrom: String? = null,
     @SerialName("step2_ms") val step2Ms: Long = 0,
     @SerialName("step2_needed_ms") val step2NeededMs: Long = 0,
+    /** A claimed review put on hold because its tester could not install the app; null otherwise, and from an older server. */
+    @SerialName("install_blocked_at") val installBlockedAt: String? = null,
+    /** When this review's tester told the developer it would not install; stays after the developer fixes it. */
+    @SerialName("install_reported_at") val installReportedAt: String? = null,
 )
 
 @Serializable

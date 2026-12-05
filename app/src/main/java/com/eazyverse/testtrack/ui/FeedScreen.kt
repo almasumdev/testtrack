@@ -174,7 +174,7 @@ fun FeedScreen(
                                 when (it) {
                                     FeedTab.WAITING -> owed
                                     // Taken on and not yet sent, claimed included: each one is the reader's own next step.
-                                    FeedTab.MINE -> vm.mine.count { r -> r.state in InProgressStates }
+                                    FeedTab.MINE -> vm.mine.count { r -> r.owesAction }
                                     else -> 0
                                 }
                             },

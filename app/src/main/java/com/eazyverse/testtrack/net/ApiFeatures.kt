@@ -17,8 +17,9 @@ object ApiFeatures {
     /**
      * `multi-crew`: volunteering in several crews at once, and spots that are over left off the list.
      * `chat`: the crew chat with its reports, blocks and rules; the server shows no chat without it.
+     * `install-hold`: a "can't install" report keeps the review on hold instead of ending it.
      */
-    val LIST = listOf("multi-crew", "chat")
+    val LIST = listOf("multi-crew", "chat", "install-hold")
 
     val VALUE: String = LIST.joinToString(",")
 
