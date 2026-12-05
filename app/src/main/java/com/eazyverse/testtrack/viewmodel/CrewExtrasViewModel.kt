@@ -111,8 +111,8 @@ class CrewExtrasViewModel : ViewModel() {
 
     /**
      * Why the owner's Update cannot be sent yet, or null when it can: their own copy must have
-     * come from Play, and be newer than the version the crew already has. With no version the
-     * server has told us the crew has, there is nothing to compare to, so it is not offered.
+     * come from Play, and be newer than the version the crew already has. With none told yet,
+     * any Play copy is allowed, as the server judges it; the first tap sets the version.
      */
     fun updateBlocked(
         context: Context,
@@ -125,9 +125,7 @@ class CrewExtrasViewModel : ViewModel() {
                 "Install your app from Google Play on this phone first. You're in its closed test, so Play has it for you."
             !mine.fromPlay ->
                 "Install the new version from Google Play on this phone first. A copy from Android Studio or a file doesn't count."
-            crewHas == null ->
-                "The crew's version isn't known yet, so there is nothing to compare this copy to."
-            mine.versionCode <= crewHas ->
+            crewHas != null && mine.versionCode <= crewHas ->
                 "The crew already has this version. Publish a newer one on Play, install it from Play on this phone, then tap Update."
             else -> null
         }

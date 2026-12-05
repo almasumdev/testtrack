@@ -29,7 +29,8 @@ import com.eazyverse.testtrack.ui.theme.Tt
  * is out, which only works from a copy Play put on their phone, and mark the app down tonight.
  *
  * Each part is its own row and shows only when it can be used. Update appears once this phone has
- * a Play copy newer than what the crew has; Down tonight stays, and says when it is already on.
+ * a Play copy newer than what the crew has (or the crew has none told yet); Down tonight stays,
+ * and says when it is already on.
  */
 
 /**
@@ -45,9 +46,9 @@ internal fun OwnerToolsCard(
     actions: CrewActions,
     canMarkDown: Boolean = true,
 ) {
-    // The crew's own version must be known to compare against; with none, Update stays away.
+    // With no version told to the crew yet any Play copy is allowed: the first tap sets it.
     val crewHas = mine.versionCode
-    val canUpdate = crewHas != null && actions.updateBlocked(mine) == null
+    val canUpdate = actions.updateBlocked(mine) == null
     if (!canUpdate && !canMarkDown) return
     val left = "${mine.downsLeft}/${CrewRules.DOWN_NIGHTS} left"
     Box(Modifier.padding(top = 8.dp)) {
@@ -59,8 +60,9 @@ internal fun OwnerToolsCard(
             if (canUpdate) {
                 val phone =
                     actions.localVersionName(mine.packageName).ifBlank { actions.localVersion(mine.packageName)?.toString().orEmpty() }
-                val crew = mine.versionName.ifBlank { crewHas.toString() }
-                ToolRow(Lucide.RefreshCw, "Update", "Crew has $crew", Modifier.padding(top = 10.dp)) {
+                val line =
+                    if (crewHas == null) "Tell them the version on Play" else "Crew has ${mine.versionName.ifBlank { crewHas.toString() }}"
+                ToolRow(Lucide.RefreshCw, "Update", line, Modifier.padding(top = 10.dp)) {
                     RowPill(
                         if (phone.isBlank()) "Tell them" else "Tell them $phone",
                         PillKind.SOLID,
