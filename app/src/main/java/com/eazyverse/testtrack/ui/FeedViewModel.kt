@@ -16,7 +16,6 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiPost
-import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.acceptLater
 import com.eazyverse.testtrack.net.check
@@ -25,10 +24,10 @@ import com.eazyverse.testtrack.viewmodel.LiveReload
 import com.eazyverse.testtrack.viewmodel.PhoneChecks
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.caseOf
-import com.eazyverse.testtrack.viewmodel.millis
+import com.eazyverse.testtrack.viewmodel.myReviewOf
 import com.eazyverse.testtrack.viewmodel.rejectWithPicture
 import com.eazyverse.testtrack.viewmodel.requestOf
-import com.eazyverse.testtrack.viewmodel.withUpdate
+import com.eazyverse.testtrack.viewmodel.waitingOf
 import kotlinx.coroutines.launch
 
 /** Circle's server-backed lists and actions. Reviews, verdicts and tix stay server-authoritative. */
@@ -165,8 +164,8 @@ class FeedViewModel : ViewModel() {
             }
         }
         if (!ApiSession.signedIn) return
-        if (mine.isEmpty()) Api.lastMyReviews(afterFailure)?.let { mine = it.map(::myReview) }
-        if (waiting.isEmpty()) Api.lastWaiting(afterFailure)?.let { waiting = it.map(::waitingOf) }
+        if (mine.isEmpty()) Api.lastMyReviews(afterFailure)?.let { mine = it.map { r -> myReviewOf(r, ::appNameFor) } }
+        if (waiting.isEmpty()) Api.lastWaiting(afterFailure)?.let { waiting = it.map { r -> waitingOf(r, posts, ::appNameFor) } }
         if (disputes.isEmpty()) Api.lastDisputes(afterFailure)?.let { disputes = it.map(::caseOf) }
         if (requests.isEmpty()) Api.lastMyPosts(afterFailure)?.let { requests = it.map(::requestOf) }
     }
@@ -214,14 +213,14 @@ class FeedViewModel : ViewModel() {
                 // whole tab into an offline page when the rest came back fine.
                 part {
                     val reviews = Api.myReviews()
-                    mine = reviews.map(::myReview)
+                    mine = reviews.map { r -> myReviewOf(r, ::appNameFor) }
                     PhoneChecks.report(context.applicationContext, reviews)
                     // A review of yours the developer accepted is a value moment; only fresh answers count.
                     ReviewMoment.noteAccepted(context, reviews.filter { it.state == "approved" }.map { it.id }.toSet())
                 }
                 // Both duties, fetched with the feed rather than when the tab is opened: the
                 // badge has to be right before anybody looks at it.
-                part { waiting = Api.waiting().map(::waitingOf) }
+                part { waiting = Api.waiting().map { r -> waitingOf(r, posts, ::appNameFor) } }
                 part { disputes = Api.disputes().map(::caseOf) }
                 part { requests = Api.myPosts().map(::requestOf) }
                 offline = false
@@ -363,58 +362,6 @@ class FeedViewModel : ViewModel() {
         }
     }
 
-    private fun myReview(it: ApiReview) =
-        MyReview(
-            id = it.id,
-            postId = it.postId,
-            appName = it.appName.ifBlank { appNameFor(it.postId) },
-            state = it.state,
-            reward = it.reward,
-            reason = it.reason,
-            packageName = it.packageName,
-            isLive = it.isLive,
-            icon = it.icon,
-            daysUsed = it.daysUsed,
-            usedEnough = it.usedMs >= it.neededMs,
-            opensAt = it.returnsAt,
-            noBox = it.noBox,
-            checkBy = it.checkBy,
-            decidedAt = it.decidedAt,
-            submittedAt = it.submittedAt,
-            timing = it.timing,
-            firstVisitDone = it.step1DoneAt != null,
-            secondVisitDone = it.step2NeededMs > 0 && it.step2Ms >= it.step2NeededMs,
-            useAgainFrom = it.useAgainFrom,
-            reviewFrom = it.reviewFrom,
-            held = it.state == "claimed" && it.installBlockedAt != null,
-        )
-
-    // Mapped here, not drawn raw: a post id means nothing on a card. An older server leaves blanks the feed's post fills.
-    private fun waitingOf(it: ApiReview): Waiting {
-        val post = posts.firstOrNull { p -> p.id == it.postId }
-        return Waiting(
-            id = it.id,
-            appName = it.appName.ifBlank { appNameFor(it.postId) },
-            written = it.written,
-            proofRef = it.proofRef,
-            reviewerName = it.reviewerName,
-            reward = it.reward.takeIf { r -> r > 0 } ?: post?.reward ?: 0,
-            isLive = if (it.appName.isBlank()) post?.isLive ?: it.isLive else it.isLive,
-            decideBy = millis(it.decideBy) ?: millis(it.submittedAt)?.plus(ONE_DAY),
-            packageName = it.packageName.ifBlank { post?.packageName.orEmpty() },
-            kept = it.kept,
-            icon = it.icon,
-            feedback = it.feedback,
-            needsChars = it.needsChars,
-            textUse = it.textUse,
-            noBox = it.noBox,
-            recheckedRef = it.recheckedRef,
-            checked = it.checkedAt != null,
-            sentAt = millis(it.submittedAt),
-            askedAt = millis(it.checkedAt),
-        ).withUpdate(it)
-    }
-
     /** Accept a review of your app. The reviewer is paid and the post is one closer to done. */
     fun approve(
         context: Context,
@@ -490,9 +437,6 @@ class FeedViewModel : ViewModel() {
         }
     }
 }
-
-/** How long an owner has to answer, as the server's rule; only used when it did not say. */
-private const val ONE_DAY = 24 * 3_600_000L
 
 private fun newFeedSeed(): String =
     java.util.UUID
