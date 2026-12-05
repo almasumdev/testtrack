@@ -276,3 +276,10 @@ The full description stays the same everywhere this round.
 ## Log
 
 <!-- Append one dated entry per change or check: what changed, the numbers, what is next. -->
+
+### 2026-12-05
+- Production was 2.6.0 until today; 2.7.17 then 2.7.18 sent to production (forced update to 100).
+- `aso impact --since 2026-11-24` (Play data to 11-29): visitors/day 8.1 -> 4.3, conversion 42% -> 50%. Too early; US Thanksgiving week.
+- Rank 12-05: US testtrack #1, "12 testers 14 days" #10 (was #11), "12 testers" #15 (new), "testers for app" lost (was #22). BD: #1 / #14. IN: #2 / #13. GB: #1 / #10.
+- Added BD, IN, GB markets to console/aso/keywords.toml.
+- Rating ask: refund and accepted Circle review now count as value moments; threshold default 2 -> 1 (no Remote Config template exists, so the code default applies).
