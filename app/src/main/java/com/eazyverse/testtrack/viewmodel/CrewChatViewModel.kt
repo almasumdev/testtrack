@@ -30,7 +30,6 @@ import com.eazyverse.testtrack.net.ApiChatPage
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.chat
 import com.eazyverse.testtrack.net.muteChat
-import com.eazyverse.testtrack.net.readChat
 import com.eazyverse.testtrack.ui.Snack
 import com.eazyverse.testtrack.ui.SnackTone
 import com.eazyverse.testtrack.ui.Snacks
@@ -161,6 +160,9 @@ class CrewChatViewModel : ViewModel() {
     /** Ids with a send in flight, so one line never has two posts at once. */
     internal val posting = mutableSetOf<String>()
 
+    /** Where the read mark stands and should go: see ChatReadMark.kt. */
+    internal val read = ChatReadMark()
+
     private var cursor = 0L
     private var loaded = false
     private var emptyPolls = 0
@@ -176,6 +178,7 @@ class CrewChatViewModel : ViewModel() {
     fun bind(id: String) {
         if (id == crewId) return
         stop()
+        read.bind(id)
         crewId = id
         loading = true
         failed = false
@@ -258,12 +261,13 @@ class CrewChatViewModel : ViewModel() {
     /** The newest page. False when it failed and the loop should stop. */
     private suspend fun first(): Boolean =
         try {
+            val before = read.changes
             val page = Api.chat(crewId)
             apply(page, fresh = true)
             loaded = true
             loading = false
             failed = false
-            markRead(page)
+            read.page(page.readRev, before, earned = page.rev > page.readRev, cursor, lines)
             loadBlocked()
             true
         } catch (e: CancellationException) {
@@ -276,6 +280,7 @@ class CrewChatViewModel : ViewModel() {
 
     private suspend fun poll() {
         try {
+            val before = read.changes
             val page = Api.chat(crewId, since = cursor)
             val brought = page.messages.isNotEmpty() || page.reset
             apply(page, fresh = page.reset)
@@ -286,7 +291,9 @@ class CrewChatViewModel : ViewModel() {
             rereadPendingChat()
             emptyPolls = if (brought || page.moreAfter) 0 else emptyPolls + 1
             if (page.moreAfter) wake.trySend(Unit)
-            if (page.messages.any { !it.mine && it.kind != "bot" }) markRead(page)
+            // Team posts count too, and so does an empty poll: the mark is sent again while it is behind.
+            val earned = page.messages.any { !it.mine && (it.kind != "bot" || it.event.isBlank()) }
+            read.page(page.readRev, before, earned, cursor, lines)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -331,19 +338,11 @@ class CrewChatViewModel : ViewModel() {
         picturesLeft = if (left.pictures < 0) limits.picturesPerDay else left.pictures
     }
 
-    /** Everything up to the page's `rev` is read. Quiet: a failure is tried with the next poll. */
-    private fun markRead(page: ApiChatPage) {
-        if (page.rev <= page.readRev) return
-        val rev = page.rev
-        viewModelScope.launch {
-            try {
-                Api.readChat(crewId, rev)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-            }
-        }
-    }
+    /** The reader scrolled: [upTo] is the newest message in view, or null at the bottom. */
+    fun seen(upTo: Long?) = read.see(upTo, cursor, lines)
+
+    /** The read mark the reader has earned, for [leave] to send. */
+    internal fun owedRead(): Long = read.owed(cursor, lines)
 
     /** The page before the oldest held, when the list is scrolled up to it. */
     fun loadOlder() {

@@ -177,12 +177,16 @@ object ChatThread {
 
     /**
      * Others' messages added after [readRev]: what the "new" line counts. A message's seq is the rev
-     * it was added at, so it is what the read mark is compared with. Bot lines are news, not messages.
+     * it was added at, so it is what the read mark is compared with. Bot lines are news, not messages,
+     * and a blocked or held stub has no words to read.
      */
     fun unread(
         lines: List<ChatLine>,
         readRev: Long,
-    ): List<ChatLine> = lines.filter { it.seq > readRev && !it.mine && !it.deleted && it.kind != ChatKind.BOT && it.send == SendState.SENT }
+    ): List<ChatLine> =
+        lines.filter {
+            it.seq > readRev && !it.mine && !it.deleted && !it.blocked && !it.held && it.kind != ChatKind.BOT && it.send == SendState.SENT
+        }
 
     /** The pause after which the same author writing again gets a new time line. */
     val GAP: Duration = Duration.ofMinutes(15)

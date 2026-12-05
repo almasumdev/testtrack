@@ -140,4 +140,6 @@ internal class ChatActions(
     /** A reply's quote tapped: go to the message it quotes. */
     val onQuote: (ChatQuote) -> Unit = {},
     val onLoadOlder: () -> Unit = {},
+    /** The list scrolled: the seq of the newest message in view, or null at the bottom. The read mark goes no further. */
+    val onSeen: (Long?) -> Unit = {},
 )

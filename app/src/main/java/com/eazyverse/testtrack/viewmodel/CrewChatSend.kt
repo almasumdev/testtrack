@@ -162,39 +162,41 @@ internal fun CrewChatViewModel.post(
     // Not the view model's own scope: leaving the chat must not cancel a send under way. The id is
     // reused on a retry, so it finishing on its own is safe. The state it writes goes to this view
     // model, which nobody reads once it is cleared; its poll wake-up is a plain channel send.
-    AppScope.main.launch {
-        try {
-            var pictureId = job.pictureId
-            if (pictureId != null && !job.pictureSent) {
-                val uri = Uri.parse(requireNotNull(job.pictureUri))
-                val app = requireNotNull(context)
-                // A volunteer's "seat" in the chat is their volunteer id, which is no seat: the crew goes instead.
-                val seat = people.values.firstOrNull { it.mine && !it.volunteer }?.seatId
-                pictureId =
-                    ServerUpload.send(
-                        pictureId,
-                        ServerUpload.CHAT,
-                        "image/jpeg",
-                        seatId = seat,
-                        crewId = if (seat == null) crewId else null,
-                        remint = { fresh -> pending[id] = job.copy(pictureId = fresh) },
-                    ) { pictureBytes(app, uri) }
-                pending[id] = (pending[id] ?: job).copy(pictureId = pictureId, pictureSent = true)
+    val sending =
+        AppScope.main.launch {
+            try {
+                var pictureId = job.pictureId
+                if (pictureId != null && !job.pictureSent) {
+                    val uri = Uri.parse(requireNotNull(job.pictureUri))
+                    val app = requireNotNull(context)
+                    // A volunteer's "seat" in the chat is their volunteer id, which is no seat: the crew goes instead.
+                    val seat = people.values.firstOrNull { it.mine && !it.volunteer }?.seatId
+                    pictureId =
+                        ServerUpload.send(
+                            pictureId,
+                            ServerUpload.CHAT,
+                            "image/jpeg",
+                            seatId = seat,
+                            crewId = if (seat == null) crewId else null,
+                            remint = { fresh -> pending[id] = job.copy(pictureId = fresh) },
+                        ) { pictureBytes(app, uri) }
+                    pending[id] = (pending[id] ?: job).copy(pictureId = pictureId, pictureSent = true)
+                }
+                val sent = Api.sendChat(crewId, ChatPostIn(id, job.text, job.replyTo, pictureId))
+                pending.remove(id)
+                limits = sent.limits.toLimits()
+                left(sent.left)
+                lines = ChatThread.merge(lines, listOf(sent.message.toLine(limits.pictureHours)))
+                pollSoon()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                failed(id, e, context)
+            } finally {
+                posting.remove(id)
             }
-            val sent = Api.sendChat(crewId, ChatPostIn(id, job.text, job.replyTo, pictureId))
-            pending.remove(id)
-            limits = sent.limits.toLimits()
-            left(sent.left)
-            lines = ChatThread.merge(lines, listOf(sent.message.toLine(limits.pictureHours)))
-            pollSoon()
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            failed(id, e, context)
-        } finally {
-            posting.remove(id)
         }
-    }
+    read.track(sending)
 }
 
 /**

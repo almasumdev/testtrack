@@ -42,12 +42,13 @@ class CrewViewModel : ViewModel() {
         private set
 
     /** What the server last said, before any picture that has landed since is marked on it. */
-    private var served: List<Crew> = emptyList()
+    internal var served: List<Crew> = emptyList()
+        private set
 
     /** The nights whose picture has reached the server, as last seen: marked opened on [crews]. */
     private var landed: Set<AppNight> = emptySet()
 
-    private fun showCrews(list: List<Crew>) {
+    internal fun showCrews(list: List<Crew>) {
         served = list
         crews = withLandedPictures(list, landed)
     }
@@ -174,11 +175,11 @@ class CrewViewModel : ViewModel() {
     }
 
     /** Which load is the latest: an older answer arriving after a newer one is dropped. */
-    private var loads = 0
+    internal var loads = 0
 
     /** A load is on its way, first or not. A crew's page waits for it before calling a crew gone. */
     var reloading by mutableStateOf(false)
-        private set
+        internal set
 
     /** Set by [preview]: the crews were put in by hand, and asking the server would replace them. */
     private var previewing = false
@@ -441,7 +442,7 @@ class CrewViewModel : ViewModel() {
     // Your crews' own channels, and the two events about your seats that come on yours.
     private val live =
         LiveReload("crew", viewModelScope) {
-            it.channel.startsWith("crew:") || it.type in setOf("seat.mine", "visit.recorded", "volunteer.changed", "private.changed")
+            it.channel.startsWith("crew:") || it.type in CREW_LIVE_TYPES
         }
 
     // The kept crews, only without a connection; online the tabs shimmer until the server answers.

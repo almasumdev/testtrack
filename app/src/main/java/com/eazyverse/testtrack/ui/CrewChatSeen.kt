@@ -1,0 +1,15 @@
+package com.eazyverse.testtrack.ui
+
+/**
+ * The reader has been in a crew's chat: its tile shows nothing unread at once, ahead of the reload
+ * that confirms it. A load already on its way was asked before and may still say unread, so it no
+ * longer counts.
+ */
+fun CrewViewModel.chatSeen(crewId: String) {
+    loads++
+    reloading = false
+    showCrews(served.map { if (it.id == crewId) it.copy(chatUnread = 0) else it })
+}
+
+/** The events on the reader's own channel that change their crews: a seat, a visit, a volunteer spot, a private run, a chat read. */
+internal val CREW_LIVE_TYPES = setOf("seat.mine", "visit.recorded", "volunteer.changed", "private.changed", "chat.read")

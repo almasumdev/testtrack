@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -44,13 +45,16 @@ import com.eazyverse.testtrack.domain.ChatLine
 import com.eazyverse.testtrack.domain.ChatPerson
 import com.eazyverse.testtrack.domain.ChatRow
 import com.eazyverse.testtrack.domain.ChatSelect
+import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.domain.ChatState
 import com.eazyverse.testtrack.domain.ChatThread
+import com.eazyverse.testtrack.domain.SendState
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.CrewChatViewModel
 import com.eazyverse.testtrack.viewmodel.delete
+import com.eazyverse.testtrack.viewmodel.leave
 import com.eazyverse.testtrack.viewmodel.retry
 import com.eazyverse.testtrack.viewmodel.send
 import com.eazyverse.testtrack.viewmodel.unblock
@@ -71,7 +75,17 @@ fun CrewChatScreen(
     val clipboard = LocalClipboardManager.current
     LaunchedEffect(id) { if (crews.crews.none { it.id == id }) crews.load(context) }
     WhileShown(onShow = { vm.start(context, id) }, onHide = vm::stop)
-    DisposableEffect(Unit) { onDispose { crews.load(context) } }
+    DisposableEffect(Unit) {
+        onDispose {
+            // The tile drops its count now; the chat's last read mark goes out, and only then are the crews and tab counts read.
+            crews.chatSeen(id)
+            val app = context.applicationContext
+            vm.leave {
+                crews.load(app)
+                ChatSignals.tick(id)
+            }
+        }
+    }
 
     val crew = crews.crews.firstOrNull { it.id == id }
     var field by remember { mutableStateOf(TextFieldValue("")) }
@@ -185,6 +199,7 @@ fun CrewChatScreen(
             onTime = { timeShown = if (timeShown == it.id) null else it.id },
             onQuote = { quote -> vm.seek(quote) { jump = ChatJump(it, (jump?.n ?: 0) + 1) } },
             onLoadOlder = vm::loadOlder,
+            onSeen = vm::seen,
         )
     CrewChatBody(view, actions, field)
 
@@ -346,6 +361,9 @@ private fun ChatThreadList(
         val own = (newest as? ChatRow.Line)?.line?.mine == true
         if (own || state.firstVisibleItemIndex <= 1) state.animateScrollToItem(0)
     }
+    // How far down the reader has read: the newest message in view, or null at the bottom.
+    val seen by remember(rows) { derivedStateOf { newestInView(state, rows) } }
+    LaunchedEffect(seen) { actions.onSeen(seen) }
     // A tapped quote: the original moves to the middle, then lights up.
     var flash by remember { mutableStateOf<ChatJump?>(null) }
     JumpWhenAsked(state, rows, view.jump) { flash = it }
@@ -360,6 +378,25 @@ private fun ChatThreadList(
         items(rows, key = { it.key }) { row -> ChatRowView(row, shown, actions) }
         if (view.loadingOlder) item(key = "older") { ChatOlderSkeleton() }
     }
+}
+
+/**
+ * The seq of the newest message in view while the list is scrolled up, so the read mark goes no
+ * further than the reader has seen. Null at the bottom (the list is reversed, so row 0 is the newest).
+ */
+private fun newestInView(
+    state: LazyListState,
+    rows: List<ChatRow>,
+): Long? {
+    val infos = state.layoutInfo.visibleItemsInfo
+    val shown = infos.map { it.index }.sorted()
+    if (shown.isEmpty() || shown.first() == 0) return null
+    val seq =
+        shown.firstNotNullOfOrNull { i ->
+            val line = (rows.getOrNull(i) as? ChatRow.Line)?.line
+            line?.seq?.takeIf { line.seq > 0 && line.send == SendState.SENT }
+        }
+    return seq ?: 0L
 }
 
 /** Why the composer is not there, in words. */

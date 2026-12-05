@@ -32,17 +32,22 @@ class TabCountsViewModel : ViewModel() {
     private val live =
         LiveReload("tabs", viewModelScope) { it.channel.startsWith("user:") || it.channel.startsWith("crew:") }
 
+    // Which ask is the latest: an older answer arriving after a newer one is dropped.
+    private var asks = 0
+
     // A chat push also says the count moved, for when the live socket is not up.
     private var chat: Job? = null
 
     fun refresh() {
+        val mine = ++asks
         if (!ApiSession.signedIn) {
             actions = null
             return
         }
         viewModelScope.launch {
             try {
-                actions = Api.actions()
+                val answer = Api.actions()
+                if (mine == asks) actions = answer
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
