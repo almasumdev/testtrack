@@ -249,10 +249,10 @@ private val AddressLabelStyle = TextStyles.DeveloperStyle
 
 /**
  * The group address on one line, shrinking to fit a narrow phone, over what it is, with copy at the
- * end. The whole row copies it.
+ * end. The whole row copies it. With [info] the label carries an (i) that says more.
  */
 @Composable
-internal fun SeatAddressRow() {
+internal fun SeatAddressRow(info: String? = null) {
     val t = Tt.colors
     val clipboard = LocalClipboardManager.current
     var copied by remember { mutableStateOf(false) }
@@ -281,13 +281,19 @@ internal fun SeatAddressRow() {
                 autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 15.sp, stepSize = 0.5.sp),
             )
             Spacer(Modifier.height(2.dp))
-            Text(
-                "Testers group address",
-                style = AddressLabelStyle,
-                color = t.text3,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "Testers group address",
+                    Modifier.weight(1f, fill = false),
+                    style = AddressLabelStyle,
+                    color = t.text3,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (info != null) {
+                    InfoDot("Testers group address", t.text3, Modifier.padding(start = 2.dp)) { CalloutLine(AnnotatedString(info)) }
+                }
+            }
         }
         Spacer(Modifier.width(4.dp))
         IconButton(onClick = { copy() }, modifier = Modifier.size(40.dp)) {

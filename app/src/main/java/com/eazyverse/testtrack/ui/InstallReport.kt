@@ -8,24 +8,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.TriangleAlert
-import com.eazyverse.testtrack.Config
-import com.eazyverse.testtrack.domain.Request
-import com.eazyverse.testtrack.domain.pluralOf
 
 /*
  * An app a tester cannot install, said once and in a form the developer can act on.
  *
  * The reasons are the server's own codes, so they are the same list in the app, the admin panel
- * and the developer's message. "Something else" asks for a sentence instead. Two reports from
- * different testers take the request off the feed until its owner fixes it and relists it.
+ * and the developer's message. "Something else" asks for a sentence instead; any other reason may
+ * carry an optional note. The developer's side of this is in InstallReportBlock.kt.
  */
 
 /**
@@ -50,7 +41,10 @@ val installReasons: List<Pair<String, String>> =
 private const val NOTE_MIN = 10
 private const val NOTE_MAX = 280
 
-/** Pick why it would not install; "Something else" asks for what happened in the tester's words. */
+/**
+ * Pick why it would not install, and add a note if it helps. "Something else" needs the note, in the
+ * tester's words. The server's own message, such as the one for a third report, comes back as a snack.
+ */
 @Composable
 fun InstallReportDialog(
     appName: String,
@@ -63,57 +57,25 @@ fun InstallReportDialog(
     val ready = reason != null && (!other || note.trim().length >= NOTE_MIN)
     Ask(
         title = "Can't install $appName?",
-        body = "The developer sees why, not your name. Nothing counts against you.",
+        body = "The developer sees why, not your name. Your time stops until they fix it, and nothing counts against you.",
         confirm = "Send",
         confirmEnabled = ready,
-        onConfirm = { reason?.let { onSend(it, if (other) note.trim() else "") } },
+        onConfirm = { reason?.let { onSend(it, note.trim()) } },
         onDismiss = onDismiss,
     ) {
         DropdownField("Why", installReasons, reason, onPick = { reason = it })
-        if (other) {
-            Spacer(Modifier.height(14.dp))
-            OutlinedField(
-                value = note,
-                onValueChange = { note = it.take(NOTE_MAX) },
-                label = "What happened",
-                placeholder = "Play shows the page, but Install is greyed out",
-                singleLine = false,
-                minLines = 3,
-                maxLines = 6,
-                maxLength = NOTE_MAX,
-                imeAction = ImeAction.Default,
-            )
-        }
+        Spacer(Modifier.height(14.dp))
+        OutlinedField(
+            value = note,
+            onValueChange = { note = it.take(NOTE_MAX) },
+            label = "Note to the developer",
+            placeholder = "Pending for 20 minutes, then it stops",
+            singleLine = false,
+            minLines = 3,
+            maxLines = 6,
+            maxLength = NOTE_MAX,
+            hint = if (other) "Say what happened" else "Optional",
+            imeAction = ImeAction.Default,
+        )
     }
-}
-
-/** On the owner's request: why testers could not install it, and what that did. */
-@Composable
-internal fun InstallReports(request: Request) {
-    val count = request.reports.size
-    val text =
-        buildAnnotatedString {
-            withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
-                append(
-                    if (request.unlisted) {
-                        "Off Circle: $count testers couldn't install it"
-                    } else {
-                        "$count ${pluralOf(count, "tester")} couldn't install it"
-                    },
-                )
-            }
-            request.reports.forEach { r ->
-                append("\n")
-                append(if (r.note.isBlank()) r.label else "${r.label}: ${r.note}")
-            }
-            append("\n")
-            append(
-                if (request.unlisted) {
-                    "Check that ${Config.GROUP_EMAIL} is on your closed track's testers and a release is rolled out, then relist it."
-                } else {
-                    "Two reports take it off Circle until you fix it and relist it."
-                },
-            )
-        }
-    InfoLine(text, tone = if (request.unlisted) Tone.BAD else Tone.WARN, icon = Lucide.TriangleAlert)
 }

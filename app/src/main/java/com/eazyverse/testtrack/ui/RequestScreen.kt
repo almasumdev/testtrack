@@ -58,12 +58,14 @@ fun RequestCheck(
     onBack: () -> Unit = {},
     onClose: () -> Unit = {},
     onOpenWaiting: (String) -> Unit = {},
-    onRelist: () -> Unit = {},
+    /** The developer says it is fixed, after the page confirmed it: clears the reports and unpauses it. */
+    onFixed: () -> Unit = {},
     /** Accept a review the owner refused, while its case is still open. */
     onAcceptLater: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
     var closing by remember { mutableStateOf(false) }
+    var fixing by remember { mutableStateOf(false) }
     var accepting by remember { mutableStateOf<RequestReview?>(null) }
     CheckFrame(
         title = "Your request",
@@ -74,7 +76,7 @@ fun RequestCheck(
             } else {
                 {
                     if (request.unlisted) {
-                        Primary("I fixed it, relist it", enabled = !busy, onClick = onRelist)
+                        Primary("I fixed it", enabled = !busy) { fixing = true }
                         Spacer(Modifier.height(8.dp))
                     }
                     Secondary(
@@ -103,9 +105,9 @@ fun RequestCheck(
             )
             StatusChip("Pays ${request.reward} tix", Tone.QUIET)
         }
-        if (request.reports.isNotEmpty()) {
+        if (request.unlisted || request.openReports > 0) {
             Spacer(Modifier.height(14.dp))
-            InstallReports(request)
+            InstallReports(request, busy) { fixing = true }
         }
         askedLine(request.feedback, request.needsChars, owner = true)?.let { (line, figure) ->
             Spacer(Modifier.height(14.dp))
@@ -153,6 +155,19 @@ fun RequestCheck(
                 onClose()
             },
             onDismiss = { closing = false },
+        )
+    }
+    if (fixing) {
+        Ask(
+            title = "Fixed it?",
+            body = "We'll tell the testers who couldn't install it to try again.",
+            confirm = "Yes, it's fixed",
+            dismiss = "Not yet",
+            onConfirm = {
+                fixing = false
+                onFixed()
+            },
+            onDismiss = { fixing = false },
         )
     }
     accepting?.let { review ->
