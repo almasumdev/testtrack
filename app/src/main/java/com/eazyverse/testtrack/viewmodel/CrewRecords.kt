@@ -13,6 +13,7 @@ import com.eazyverse.testtrack.net.claimPerfect
 import com.eazyverse.testtrack.net.crewRecord
 import com.eazyverse.testtrack.net.crewRecords
 import com.eazyverse.testtrack.net.lastCrewRecords
+import com.eazyverse.testtrack.net.recentCrewRecords
 import com.eazyverse.testtrack.ui.CrewRecord
 import com.eazyverse.testtrack.ui.NightMark
 import com.eazyverse.testtrack.ui.RecordApp
@@ -22,7 +23,9 @@ import com.eazyverse.testtrack.ui.Snacks
 import com.eazyverse.testtrack.ui.VolunteerStint
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * The Record tab's list: one kept record per finished crew, read from GET /me/crew-records.
@@ -84,10 +87,17 @@ class CrewRecords(
         }
     }
 
+    /** A read of the server (or the sign-out clearing) has landed: a kept list read late must not replace it. */
+    private var fresh = false
+
     init {
-        Api.lastCrewRecords()?.let { kept ->
-            items = kept.items.map { it.toRecord() }
-            stints = kept.volunteering.map { it.toStint() }
+        // Drawn from what is kept, read off the main thread, as soon as it is in; the server's answer replaces it.
+        scope.launch {
+            val kept = withContext(Dispatchers.IO) { Api.recentCrewRecords() }
+            if (kept != null && !fresh && !previewing && items == null) {
+                items = kept.items.map { it.toRecord() }
+                stints = kept.volunteering.map { it.toStint() }
+            }
         }
     }
 
@@ -97,6 +107,7 @@ class CrewRecords(
         // Before the clearing: a read still on its way from before sign-out must not fill it again.
         val mine = ++loads
         if (signedOut) {
+            fresh = true
             items = emptyList()
             stints = emptyList()
             failed = false
@@ -110,6 +121,7 @@ class CrewRecords(
             try {
                 val answer = Api.crewRecords()
                 if (stale()) return@launch
+                fresh = true
                 items = answer.items.map { it.toRecord() }
                 stints = answer.volunteering.map { it.toStint() }
                 failed = false
@@ -118,7 +130,8 @@ class CrewRecords(
             } catch (_: Exception) {
                 if (stale()) return@launch
                 if (items == null) {
-                    val kept = Api.lastCrewRecords(afterFailure = true)
+                    val kept = withContext(Dispatchers.IO) { Api.lastCrewRecords(afterFailure = true) }
+                    if (stale()) return@launch
                     items = kept?.items?.map { it.toRecord() }
                     kept?.let { stints = it.volunteering.map { s -> s.toStint() } }
                 }

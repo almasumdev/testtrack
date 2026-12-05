@@ -93,8 +93,8 @@ fun CrewScreen(
     CrewLifecycle(vm)
     val actions = crewActions(vm, dialogs, onSignIn, onAddToCrew)
     val volunteers = rememberVolunteerSection(vm, onSignIn, onOpenCrew)
-    // The asks made of the reader, read again after every crew load: a private.changed event is one.
-    LaunchedEffect(vm.reloading, vm.signedOut) { if (!vm.reloading && !vm.signedOut) privates.loadMine() }
+    // The asks made of the reader, read as each crew load starts rather than after it: a private.changed event is one.
+    LaunchedEffect(vm.reloading, vm.signedOut) { if (vm.reloading && !vm.signedOut) privates.loadMine() }
     val privateRun = rememberPrivateRun(vm, privates, onOpenPrivate)
     val invites = if (vm.signedOut) emptyList() else privates.mine.orEmpty().filter { it.state == PrivateState.INVITED }
 
@@ -213,7 +213,13 @@ private fun rememberVolunteerSection(
     volunteers: VolunteerViewModel = viewModel(),
 ): VolunteerSection {
     val membership = rememberMembership()
-    LaunchedEffect(vm.tab, vm.reloading) { if (vm.tab == CrewPhase.OPEN && !vm.reloading) volunteers.load() }
+    // Read as a crew load starts, or when the tab is opened between loads, not after a load ends.
+    var shownTab by remember { mutableStateOf<CrewPhase?>(null) }
+    LaunchedEffect(vm.tab, vm.reloading) {
+        val opened = shownTab != vm.tab
+        shownTab = vm.tab
+        if (vm.tab == CrewPhase.OPEN && (vm.reloading || opened)) volunteers.load()
+    }
     return VolunteerSection(
         spots = volunteers.spots,
         failed = volunteers.failed,

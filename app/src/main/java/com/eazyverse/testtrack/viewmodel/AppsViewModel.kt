@@ -13,6 +13,7 @@ import com.eazyverse.testtrack.net.ApiApp
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.AppEditIn
+import com.eazyverse.testtrack.net.AppsOut
 import com.eazyverse.testtrack.net.IconIn
 import com.eazyverse.testtrack.net.deleteApp
 import com.eazyverse.testtrack.net.editApp
@@ -174,18 +175,26 @@ class AppsViewModel : ViewModel() {
     /** Loads overlap (news, a return to the tab, an action); only the latest started may land. */
     private var loads = 0
 
-    // Your kept apps, only without a connection; online the list shimmers until the server answers.
-    // None kept waits for the server rather than say so.
+    // Your kept apps, for a failed load: the offline copy, whatever its age. None kept waits for the
+    // server rather than say so.
     private fun seedFromPhone(afterFailure: Boolean = false) {
-        Api.lastApps(afterFailure)?.takeIf { it.apps.isNotEmpty() }?.let {
-            apps = it.apps.map(ApiApp::toEntry)
-            facts = it.apps.associate { app -> app.id to app.toSeatFacts() }
-            loading = false
-        }
+        Api.lastApps(afterFailure)?.let(::showKept)
+    }
+
+    private fun showKept(kept: AppsOut) {
+        if (kept.apps.isEmpty()) return
+        apps = kept.apps.map(ApiApp::toEntry)
+        facts = kept.apps.associate { app -> app.id to app.toSeatFacts() }
+        loading = false
     }
 
     init {
-        seedFromPhone()
+        // The kept list is read off the main thread and drawn at once, online too, unless the server
+        // has already answered (or an app was just put in): the fresh answer always wins.
+        viewModelScope.launch {
+            val kept = withContext(Dispatchers.IO) { Api.recentApps() }
+            if (kept != null && !answered && apps.isEmpty()) showKept(kept)
+        }
         // An app added, put in a crew or up for feedback on another screen: read again.
         viewModelScope.launch { MyAppsChanged.events.collect { context?.let(::load) } }
     }
