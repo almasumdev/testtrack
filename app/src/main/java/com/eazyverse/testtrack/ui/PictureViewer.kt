@@ -191,7 +191,7 @@ private fun ViewerPage(
                 .aspectRatio(ratio, matchHeightConstraintsFirst = !wide),
         ) {
             when (state) {
-                is AsyncImagePainter.State.Error -> ViewerMissing()
+                is AsyncImagePainter.State.Error -> ViewerMissing(expired = state.result.throwable.isRefused())
                 is AsyncImagePainter.State.Success ->
                     ZoomableImage(painter, if (title.isNotBlank()) "Picture from $title" else "The picture", Modifier.fillMaxSize())
                 else -> BoxWithConstraints(Modifier.fillMaxSize()) { Skeleton(maxWidth, maxHeight, 0.dp) }
@@ -271,11 +271,12 @@ private fun ViewerFoot(
 }
 
 @Composable
-private fun ViewerMissing() {
+private fun ViewerMissing(expired: Boolean) {
     val t = Tt.colors
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(Lucide.ImageOff, null, Modifier.size(28.dp), tint = t.onPhoto.copy(alpha = 0.75f))
         Spacer(Modifier.height(8.dp))
-        Text("Couldn't load the picture", style = chatStyle(14f, 19f), color = t.onPhoto.copy(alpha = 0.75f))
+        val words = if (expired) "Picture expired" else "Couldn't load the picture"
+        Text(words, style = chatStyle(14f, 19f), color = t.onPhoto.copy(alpha = 0.75f))
     }
 }

@@ -82,9 +82,6 @@ internal fun CrewChatViewModel.persistQueue() {
 internal fun CrewChatViewModel.dropQueue() {
     pending.clear()
     persistQueue()
-    val crew = crewId
-    val session = ApiSession.generation
-    AppScope.main.launch { outboxWrites.withLock { withContext(Dispatchers.IO) { ChatOutbox.write(crew, emptyList(), session) } } }
 }
 
 private fun ChatLine.toQueued(job: ChatPending) =

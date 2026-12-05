@@ -27,6 +27,10 @@ internal data class ChatView(
     val ready: Boolean = true,
     /** Reads are failing: the strip under the bar says the chat shown is the saved one. */
     val offline: Boolean = false,
+    /** The reader is out of this crew: a closed state in place of the thread and the composer. */
+    val removed: Boolean = false,
+    /** The accounts the reader blocked: only a stub from one of these says "You blocked this member". */
+    val blockedIds: Set<String> = emptySet(),
     /** The chat did not load and nothing kept stands in: the robot, with no composer. */
     val failed: Boolean = false,
     val state: ChatState = ChatState.OPEN,
@@ -63,6 +67,9 @@ internal data class ChatView(
 
     /** The reader can post here, so a message can be answered. */
     val writable: Boolean get() = canPost && state == ChatState.OPEN
+
+    /** The stub is from someone the reader blocked (not from someone who blocked them, which says nothing of why). */
+    fun blockedBy(line: ChatLine): Boolean = line.authorId?.let { it in blockedIds } == true
 
     fun name(seatId: String?): String = seatId?.let { people[it]?.name }?.ifBlank { null } ?: "Someone"
 

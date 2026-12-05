@@ -19,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -31,6 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
+import coil.network.HttpException
 import coil.request.ImageRequest
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.ImageOff
@@ -76,13 +78,16 @@ internal fun ChatPictureBubble(
     val width = bubbleMax(PICTURE_SHARE).coerceAtMost(320.dp)
     // What the picture turned out to be, once it has loaded.
     var loaded by remember(picture.id, picture.local) { mutableFloatStateOf(0f) }
+    // The server refusing the file (403) says the picture is past its day, whatever the clock says.
+    var refused by remember(picture.id) { mutableStateOf(false) }
+    val expired = picture.expiredAt() || refused
     val ratio =
         when {
             loaded > 0f -> loaded
             picture.width > 0 && picture.height > 0 -> picture.width.toFloat() / picture.height
             else -> GUESS_RATIO
         }
-    val height = if (picture.expired) 140.dp else (width / ratio).coerceIn(width * FLATTEST, width * TALLEST)
+    val height = if (expired) 140.dp else (width / ratio).coerceIn(width * FLATTEST, width * TALLEST)
     Column(
         Modifier
             .width(width)
@@ -102,10 +107,10 @@ internal fun ChatPictureBubble(
             )
         }
         Box(Modifier.width(width).height(height)) {
-            if (picture.expired) {
+            if (expired) {
                 ExpiredPicture()
             } else {
-                PictureImage(picture, line.mine) { loaded = it }
+                PictureImage(picture, line.mine, onRefused = { refused = true }) { loaded = it }
                 when (line.send) {
                     SendState.SENDING ->
                         OverMark {
@@ -133,6 +138,7 @@ internal fun ChatPictureBubble(
 private fun PictureImage(
     picture: ChatPicture,
     mine: Boolean,
+    onRefused: () -> Unit,
     onShape: (Float) -> Unit,
 ) {
     val context = LocalContext.current
@@ -165,6 +171,7 @@ private fun PictureImage(
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,
             loading = { PictureLoading() },
+            onError = { if (it.result.throwable.isRefused()) onRefused() },
             error = { PictureMissing("Couldn't load") },
             onSuccess = { shown(it.painter.intrinsicSize) },
         )
@@ -204,3 +211,6 @@ internal fun PictureMissing(label: String) {
         Text(label, style = chatStyle(13f, 17f), fontWeight = FontWeight.SemiBold, color = t.text3)
     }
 }
+
+/** The server answered 403 for the file: a picture past its day is refused, so it reads as expired. */
+internal fun Throwable.isRefused(): Boolean = (this as? HttpException)?.response?.code == 403

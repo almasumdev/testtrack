@@ -63,6 +63,9 @@ internal class ChatKeep {
     /** Reads are failing (a few in a row, or the first with a kept chat showing): the offline strip shows. */
     var offline by mutableStateOf(false)
 
+    /** The server says the reader is no longer in this crew (403): the chat shows its closed state, with nothing kept or held. */
+    var removed by mutableStateOf(false)
+
     /** The messages the server confirmed, as it sent them: what is written back. */
     var wire: List<ApiChatMessage> = emptyList()
 
@@ -79,6 +82,7 @@ internal class ChatKeep {
         saving = null
         checked = false
         fromCache = false
+        removed = false
         offline = false
         ready = false
         wire = emptyList()
@@ -286,11 +290,23 @@ internal fun CrewChatViewModel.firstFailed(e: Exception): Boolean {
 
 /**
  * The server says this reader may not read the chat (403, or 404 for a crew that is gone): the kept
- * copy and what is held are dropped, and the page shows the robot rather than messages they may no longer see.
+ * copy and what is held are dropped, and the page shows its closed state (or the robot) rather than messages they may no longer see.
  */
-private fun CrewChatViewModel.denied(e: Exception): Boolean {
+internal fun CrewChatViewModel.denied(e: Exception): Boolean {
     val status = (e as? ApiError)?.status
     if (status != 403 && status != 404) return false
+    closeChat(removed = status == 403)
+    return true
+}
+
+/** The server said (on a send) that the reader is not in this crew any more. */
+internal fun CrewChatViewModel.removedFromCrew() = closeChat(removed = true)
+
+/**
+ * The chat is closed to the reader: the kept copy, what is held and what waited to be sent go. A reader
+ * who is out of the crew (403) sees the closed state; a crew that is gone (404) the robot.
+ */
+private fun CrewChatViewModel.closeChat(removed: Boolean) {
     keep.forget(this)
     keep.fromCache = false
     keep.ready = false
@@ -300,13 +316,14 @@ private fun CrewChatViewModel.denied(e: Exception): Boolean {
     loaded = false
     cursor = 0
     loading = false
-    failed = true
-    return true
+    failed = !removed
+    keep.removed = removed
+    dropQueue()
 }
 
 /** Until the server answers, what the crew list says of the chat: open to write in, or closed with its reason. */
 fun CrewChatViewModel.seed(crew: Crew?) {
-    if (crew == null || crew.id != crewId || keep.ready || keep.fromCache) return
+    if (crew == null || crew.id != crewId || keep.ready || keep.fromCache || keep.removed) return
     state = crew.chatState.takeIf { it != ChatState.OFF } ?: ChatState.OPEN
     canPost = state == ChatState.OPEN
     whyNot = ""
@@ -353,3 +370,22 @@ private fun ChatPerson.toWire() =
         mine = mine,
         volunteer = volunteer,
     )
+
+/** The event the server sends on the reader's own channel when the whole chat must be read again. */
+internal const val CHAT_REFRESH = "chat.refresh"
+
+/**
+ * The server says what this chat shows may have changed without a message moving (a block, a place
+ * ended, a pause or a ban): the kept copy is dropped and the chat is read in full again. A chat that
+ * was closed to the reader is tried again, since the access may be back.
+ */
+internal fun CrewChatViewModel.refreshAll() {
+    keep.outdated(this)
+    if (keep.removed || failed) {
+        keep.removed = false
+        retry()
+    } else {
+        rereadPending = true
+        pollSoon()
+    }
+}

@@ -65,7 +65,9 @@ internal suspend fun CrewChatViewModel.rereadPendingChat() {
         rereadPending = false
     } catch (e: CancellationException) {
         throw e
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        // Out of the crew: nothing to read again.
+        if (denied(e)) rereadPending = false
     }
 }
 
@@ -80,7 +82,8 @@ private suspend fun CrewChatViewModel.reloaded(changed: Boolean) {
         reload()
     } catch (e: CancellationException) {
         throw e
-    } catch (_: Exception) {
+    } catch (e: Exception) {
+        if (denied(e)) return
         if (changed) Snacks.offline { viewModelScope.launch { reloaded(true) } }
     }
 }

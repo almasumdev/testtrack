@@ -111,10 +111,12 @@ fun CrewChatScreen(
             loading = vm.cacheChecked && !vm.ready && vm.lines.isEmpty() && !vm.failed,
             ready = vm.canSendNow,
             offline = vm.offline,
+            removed = vm.removed,
+            blockedIds = vm.blocked,
             failed = vm.failed && !vm.fromCache,
             state = vm.state,
             canPost = vm.canPost,
-            closedLine = closedLine(vm.state, vm.whyNot, name, crew?.detailsUntil),
+            closedLine = if (vm.removed) REMOVED_LINE else closedLine(vm.state, vm.whyNot, name, crew?.detailsUntil),
             rows =
                 remember(vm.lines, vm.newFromRev, vm.newToRev, hour24) {
                     ChatThread.rows(vm.lines, vm.newFromRev, vm.newToRev, hour24 = hour24)
@@ -288,7 +290,7 @@ internal fun CrewChatBody(
                             } else {
                                 null
                             },
-                    ) { if (!view.failed) ChatMenu(view, actions) }
+                    ) { if (!view.failed && !view.removed) ChatMenu(view, actions) }
                 }
                 if (view.offline && !view.failed) OfflineStrip()
             }
@@ -298,6 +300,7 @@ internal fun CrewChatBody(
             Box(Modifier.snackFloor()) {
                 when {
                     view.failed || !view.checked -> Unit
+                    view.removed -> ChatClosedBar(view.closedLine)
                     !view.canPost || view.state != ChatState.OPEN -> ChatClosedBar(view.closedLine)
                     else -> ChatComposer(view, actions, field)
                 }
@@ -307,6 +310,7 @@ internal fun CrewChatBody(
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 !view.checked -> Unit
+                view.removed -> RobotState(Prop.Chat, "You're no longer in this crew", "Its chat is closed to you.")
                 view.failed -> RobotOffline("Chat didn't load", onRetry = actions.onRetry)
                 view.loading -> ChatSkeleton()
                 !view.talk -> ChatEmpty(view, actions)
@@ -338,6 +342,9 @@ private fun ChatEmpty(
         }
     }
 }
+
+/** Said in place of the composer for a reader who is out of the crew. */
+private const val REMOVED_LINE = "This chat is closed to you."
 
 /** Why the composer is not there, in words. */
 internal fun closedLine(

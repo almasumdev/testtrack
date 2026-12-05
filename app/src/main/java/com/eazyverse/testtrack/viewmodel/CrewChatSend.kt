@@ -270,6 +270,10 @@ internal fun CrewChatViewModel.failed(
                 if (kind == "pictures") "No pictures left today." else "No messages left today."
             }
             error?.code == "link_not_allowed" -> "Links can't be sent here."
+            error?.code == "not_allowed" -> {
+                removedFromCrew()
+                "You're no longer in this crew."
+            }
             error?.code in CLOSED_CODES -> {
                 pollSoon()
                 error?.message.orEmpty()

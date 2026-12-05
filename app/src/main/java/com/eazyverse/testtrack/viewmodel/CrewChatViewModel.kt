@@ -22,6 +22,7 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiChatLeft
 import com.eazyverse.testtrack.net.ApiChatPage
 import com.eazyverse.testtrack.net.ApiError
+import com.eazyverse.testtrack.net.Live
 import com.eazyverse.testtrack.net.chat
 import com.eazyverse.testtrack.net.muteChat
 import com.eazyverse.testtrack.ui.Snacks
@@ -167,6 +168,9 @@ class CrewChatViewModel : ViewModel() {
     /** Reads are failing: the strip says so, and what is written waits in the queue. */
     val offline: Boolean get() = keep.offline
 
+    /** The reader is no longer in this crew: the chat shows a closed state, not the robot. */
+    val removed: Boolean get() = keep.removed
+
     /** The server has answered this time: until then what shows may be old, so nothing can be sent. */
     val ready: Boolean get() = keep.ready
 
@@ -233,7 +237,12 @@ class CrewChatViewModel : ViewModel() {
         }
         // Its own job, not under the poller: the poller ends when the first read fails, and start must retry then.
         pushWake?.cancel()
-        pushWake = viewModelScope.launch { ChatSignals.news.filter { it == crewId }.collect { pollSoon() } }
+        pushWake =
+            viewModelScope.launch {
+                launch { ChatSignals.news.filter { it == crewId }.collect { pollSoon() } }
+                // "chat.refresh" on the reader's own channel: a block, a place ended, a pause or a ban changed what this chat shows.
+                launch { Live.events.filter { it.type == CHAT_REFRESH && it.channel.startsWith("user:") }.collect { refreshAll() } }
+            }
         live.channels(setOf("crew:$crewId"))
         live.start { pollSoon() }
         poller = viewModelScope.launch { loop() }

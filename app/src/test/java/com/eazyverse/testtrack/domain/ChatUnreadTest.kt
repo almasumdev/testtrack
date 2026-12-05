@@ -60,3 +60,22 @@ class ChatJumpCountTest {
         assertEquals(listOf("b", "d"), ChatThread.unread(lines, left).map { it.id })
     }
 }
+
+/** A picture is past its day by the phone's clock too, and a picture still being sent never is. */
+class ChatPictureExpiryTest {
+    private val now = java.time.Instant.parse("2026-12-05T12:00:00Z")
+
+    @Test
+    fun `expired by the server or by the clock`() {
+        assertEquals(true, ChatPicture("p", expired = true).expiredAt(now))
+        assertEquals(true, ChatPicture("p", expiresAt = now.minusSeconds(1)).expiredAt(now))
+        assertEquals(true, ChatPicture("p", expiresAt = now).expiredAt(now))
+        assertEquals(false, ChatPicture("p", expiresAt = now.plusSeconds(60)).expiredAt(now))
+        assertEquals(false, ChatPicture("p").expiredAt(now))
+    }
+
+    @Test
+    fun `a picture on its way is not expired`() {
+        assertEquals(false, ChatPicture("p", expiresAt = now.minusSeconds(60), local = "file:///x.jpg").expiredAt(now))
+    }
+}

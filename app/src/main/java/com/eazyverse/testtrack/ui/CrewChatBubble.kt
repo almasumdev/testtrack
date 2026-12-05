@@ -177,7 +177,7 @@ internal fun ChatMessage(
     val swipe = remember { ReplySwipe() }
     val swipeable = !picking && line.kind != ChatKind.BOT && ChatSelect.canReply(line, view.writable)
     val picture = line.picture
-    val opens = picture != null && !line.deleted && !ChatSelect.isStub(line) && !picture.expired && line.send == SendState.SENT
+    val opens = picture != null && !line.deleted && !ChatSelect.isStub(line) && !picture.expiredAt() && line.send == SendState.SENT
     Box(
         Modifier
             .fillMaxWidth()
@@ -242,7 +242,10 @@ internal fun ChatMessage(
                 ) {
                     when {
                         line.deleted -> NoteStub(line, first, last, Lucide.Ban, "Message deleted")
-                        line.blocked -> NoteStub(line, first, last, Lucide.UserX, "You blocked this member.")
+                        line.blocked -> {
+                            val note = if (view.blockedBy(line)) "You blocked this member." else "Message hidden."
+                            NoteStub(line, first, last, Lucide.UserX, note)
+                        }
                         // Its author still reads their own words; everyone else gets the stub.
                         line.held && !line.mine -> NoteStub(line, first, last, Lucide.Clock, "Held for the team to check.")
                         picture != null -> ChatPictureBubble(line, picture, first, last, view, quoteTap)

@@ -86,7 +86,10 @@ data class ChatPicture(
     val expired: Boolean = false,
     val expiresAt: Instant? = null,
     val local: String = "",
-)
+) {
+    /** Past its day: the server said so, or its time is up by the phone's clock (a kept copy does not hear it go). */
+    fun expiredAt(now: Instant = Instant.now()): Boolean = expired || (local.isBlank() && expiresAt != null && !expiresAt.isAfter(now))
+}
 
 /**
  * SENDING is a try in flight; QUEUED waits for the connection and goes by itself once it is back;

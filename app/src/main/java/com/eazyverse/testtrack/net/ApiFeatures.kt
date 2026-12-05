@@ -18,8 +18,9 @@ object ApiFeatures {
      * `multi-crew`: volunteering in several crews at once, and spots that are over left off the list.
      * `chat`: the crew chat with its reports, blocks and rules; the server shows no chat without it.
      * `install-hold`: a "can't install" report keeps the review on hold instead of ending it.
+     * `chat-read2`: this build sets the chat read mark itself, so a send does not move it on the server.
      */
-    val LIST = listOf("multi-crew", "chat", "install-hold")
+    val LIST = listOf("multi-crew", "chat", "install-hold", "chat-read2")
 
     val VALUE: String = LIST.joinToString(",")
 
