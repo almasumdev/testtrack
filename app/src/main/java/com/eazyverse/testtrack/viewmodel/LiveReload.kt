@@ -24,18 +24,29 @@ class LiveReload(
     private var job: Job? = null
     private var channels: Set<String> = emptySet()
 
-    fun start(reload: () -> Unit) {
+    fun start(reload: () -> Unit) = startBatched { reload() }
+
+    /**
+     * Like [start], but hands over the events of the window that ended in this reload, so the
+     * screen can fetch only what they touched. The timer's reload comes with no events, which
+     * means "anything may have changed".
+     */
+    fun startBatched(reload: (List<Live.Event>) -> Unit) {
         job?.cancel()
         job =
             scope.launch {
                 var pending: Job? = null
+                val window = mutableListOf<Live.Event>()
                 launch {
-                    Live.events.filter { it.reconcile || matters(it) }.collect {
+                    Live.events.filter { it.reconcile || matters(it) }.collect { event ->
+                        window += event
                         pending?.cancel()
                         pending =
                             launch {
                                 delay(700)
-                                reload()
+                                val batch = window.toList()
+                                window.clear()
+                                reload(batch)
                             }
                     }
                 }
@@ -43,7 +54,7 @@ class LiveReload(
                     launch {
                         while (true) {
                             delay(it)
-                            reload()
+                            reload(emptyList())
                         }
                     }
                 }

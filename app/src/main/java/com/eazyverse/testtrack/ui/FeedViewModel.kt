@@ -18,6 +18,7 @@ import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.net.ApiSession
+import com.eazyverse.testtrack.net.Live
 import com.eazyverse.testtrack.net.PostPage
 import com.eazyverse.testtrack.net.acceptLater
 import com.eazyverse.testtrack.net.check
@@ -28,6 +29,7 @@ import com.eazyverse.testtrack.viewmodel.LiveReload
 import com.eazyverse.testtrack.viewmodel.PhoneChecks
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.caseOf
+import com.eazyverse.testtrack.viewmodel.feedPartsFor
 import com.eazyverse.testtrack.viewmodel.myReviewOf
 import com.eazyverse.testtrack.viewmodel.postOf
 import com.eazyverse.testtrack.viewmodel.rejectWithPicture
@@ -299,7 +301,7 @@ class FeedViewModel : ViewModel() {
         LiveReload("check", viewModelScope) { it.channel == "feed" || it.channel.startsWith("user:") }
 
     fun startPageLive(context: Context) {
-        if (!signedOut) pageLive.start { load(context) }
+        if (!signedOut) pageLive.startBatched { onLive(context, it, quietPosts = false) }
     }
 
     fun stopPageLive() = pageLive.stop()
@@ -313,10 +315,18 @@ class FeedViewModel : ViewModel() {
     /** Somebody scrolled past the first page; a live refetch would cut the list back under them. */
     private var pagedPast = false
 
-    fun startLive(context: Context) =
-        live.start {
-            if (!pagedPast) load(context)
-        }
+    fun startLive(context: Context) = live.startBatched { onLive(context, it, quietPosts = true) }
+
+    /** Refetches only the lists the news touched. A reader scrolled past the first page keeps their posts. */
+    private fun onLive(
+        context: Context,
+        events: List<Live.Event>,
+        quietPosts: Boolean,
+    ) {
+        var parts = feedPartsFor(events, requests.map { it.id }.toSet())
+        if (quietPosts && pagedPast) parts = parts - FeedPart.POSTS
+        if (parts.isNotEmpty()) reload(context, parts)
+    }
 
     fun stopLive() = live.stop()
 
