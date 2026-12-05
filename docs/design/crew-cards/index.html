@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crew cards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  @font-face { font-family: "BarlowApp"; font-weight: 400; src: url("../../../app/src/main/res/font/barlow_regular.ttf"); }
+  @font-face { font-family: "BarlowApp"; font-weight: 500; src: url("../../../app/src/main/res/font/barlow_medium.ttf"); }
+  @font-face { font-family: "BarlowApp"; font-weight: 600; src: url("../../../app/src/main/res/font/barlow_semibold.ttf"); }
+  @font-face { font-family: "BarlowApp"; font-weight: 700; src: url("../../../app/src/main/res/font/barlow_bold.ttf"); }
+  @font-face { font-family: "PlexApp"; font-weight: 500; src: url("../../../app/src/main/res/font/plexmono_medium.ttf"); }
+  @font-face { font-family: "PlexApp"; font-weight: 600; src: url("../../../app/src/main/res/font/plexmono_semibold.ttf"); }
+  @font-face { font-family: "PlexApp"; font-weight: 700; src: url("../../../app/src/main/res/font/plexmono_bold.ttf"); }
+
+  /* OceanLight / OceanDark from ui/theme/Tokens.kt. No new tokens. */
+  .light {
+    --bg:#F7FCFF; --text:#142F43; --text2:#203A4E; --text3:#223D50; --text4:#59758A;
+    --glass:#F2F9FD; --glass2:#DFEDF6; --glassBorder:#B7D1E2; --glassBorderStrong:#789AAF;
+    --accent:#3A5B73; --onAccent:#FFFFFF; --accentInk:#22394B;
+    --tile:#DCE6EE; --tileInk:#3A5B73;
+    --ok:#246B59; --okBg:rgba(36,107,89,.12); --warn:#8A611C; --warnBg:rgba(154,110,36,.12); --warnBorder:rgba(154,110,36,.24);
+    --bad:#9E3B2E; --badBg:rgba(158,59,46,.12);
+    --cardLine:#E1ECF3; --sheet:#FFFFFF; --sheetLine:#DCE8F0; --track:#E4EEF4;
+    --primary:#3A5B73; --onPrimary:#FFFFFF; --inkOnOk:#FFFFFF; --scrim:rgba(20,34,48,.46);
+    --faceS:45%; --faceL:89%; --faceInkS:50%; --faceInkL:32%;
+    --artA:#F6B04B; --artB:#E2683C;
+  }
+  .dark {
+    --bg:#0F1011; --text:#ECEEF0; --text2:#BCC1C6; --text3:#9DA3A9; --text4:#757C82;
+    --glass:#1C1E20; --glass2:#292C2F; --glassBorder:#383C41; --glassBorderStrong:#666D74;
+    --accent:#4A7290; --onAccent:#FFFFFF; --accentInk:#93B3CA;
+    --tile:#2A2D31; --tileInk:#A2BED2;
+    --ok:#83D8C4; --okBg:rgba(131,216,196,.12); --warn:#D8B774; --warnBg:rgba(216,183,116,.14); --warnBorder:rgba(216,183,116,.26);
+    --bad:#E4938A; --badBg:rgba(228,147,138,.15);
+    --cardLine:#2D3034; --sheet:#1C1E20; --sheetLine:#2D3034; --track:#2D3034;
+    --primary:#93B3CA; --onPrimary:#0F1011; --inkOnOk:#0F1011; --scrim:rgba(0,0,0,.6);
+    --faceS:30%; --faceL:18%; --faceInkS:55%; --faceInkL:76%;
+    --artA:#F6B04B; --artB:#E2683C;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #D9E0E5; font-family: "BarlowApp", "Barlow", system-ui, sans-serif; color: #1B2B36; }
+  .top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 28px; background: #D9E0E5; border-bottom: 1px solid #C3CDD4; }
+  .top h1 { margin: 0 14px 0 0; font-size: 20px; font-weight: 700; }
+  .top a { font: 600 15px/20px "BarlowApp", "Barlow", sans-serif; padding: 8px 18px; border-radius: 20px; border: 1px solid #B3C0C9; background: #F4F7F9; color: #2D4A5F; text-decoration: none; }
+  .doc { padding: 6px 28px 120px; }
+  .part { font-size: 30px; font-weight: 700; margin: 44px 0 6px 4px; }
+  .opt { margin: 26px 0 0; padding: 18px 18px 20px; background: #E6ECF0; border-radius: 22px; width: fit-content; }
+  .opt.chosen { background: #DDE9E3; outline: 2.5px solid #2F7A62; }
+  .lbl { font-size: 17px; font-weight: 700; display: flex; gap: 10px; align-items: center; margin: 0 0 12px 2px; }
+  .lbl .k { display: inline-grid; place-items: center; min-width: 34px; height: 26px; padding: 0 8px; border-radius: 8px; background: #2D4A5F; color: #fff; font-size: 14px; }
+  .lbl .now { background: #6B7A86; }
+  .lbl .pick { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; padding: 3px 10px 3px 8px; border-radius: 99px; background: #2F7A62; color: #fff; }
+  .lbl .pick svg { width: 14px; height: 14px; }
+  .lines { display: flex; flex-direction: column; gap: 14px; }
+  .line { display: flex; gap: 18px; align-items: flex-start; }
+  .cell { display: flex; flex-direction: column; gap: 6px; }
+  .cap { font-size: 13px; font-weight: 700; color: #4F5C66; margin-left: 4px; display: flex; gap: 6px; align-items: center; }
+  .cap .dk { font-size: 11.5px; padding: 1px 8px; border-radius: 99px; background: #1A1D20; color: #DDE3E8; }
+  .cap .lt { font-size: 11.5px; padding: 1px 8px; border-radius: 99px; background: #FFFFFF; color: #2D4A5F; }
+
+  /* a 360dp phone width, the Crew page's ground, 16dp gutter */
+  .frame { width: 360px; background: var(--bg); color: var(--text); border-radius: 20px; padding: 14px 16px 16px; border: 1px solid #B9C5CE; }
+  .dark.frame { border-color: #3A4046; }
+  .hd { font-size: 16px; line-height: 19px; font-weight: 700; margin: 0 0 10px; display: flex; align-items: center; gap: 5px; }
+  .gap8 { height: 8px; }
+
+  .ic { display: inline-grid; place-items: center; flex: none; width: var(--s); height: var(--s); }
+  .ic svg { width: 100%; height: 100%; }
+
+  /* CrewCard: tileFrame, page ground inside a 1dp card line */
+  .card { background: var(--bg); border: 1px solid var(--cardLine); border-radius: 18px; padding: 14px 16px; }
+  .card.hero { padding: 16px; }
+  .card.tap { cursor: pointer; }
+  .row { display: flex; align-items: center; }
+  .grow { flex: 1; min-width: 0; }
+  .col { display: flex; flex-direction: column; }
+
+  /* StatusChip MEDIUM */
+  .chip { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 12.5px; line-height: 16px; font-weight: 700; white-space: nowrap; flex: none; }
+  .chip.wi { padding-left: 8px; }
+  .t-accent { background: var(--tile); color: var(--accentInk); }
+  .t-ok { background: var(--okBg); color: var(--ok); }
+  .t-warn { background: var(--warnBg); color: var(--warn); }
+  .t-quiet { background: var(--glass2); color: var(--text2); }
+
+  /* SegmentMeter */
+  .meter { display: flex; gap: 4px; position: relative; }
+  .seg { flex: 1; height: 7px; border-radius: 4px; background: var(--track); }
+  .seg.a { background: var(--accent); }
+  .seg.ok { background: var(--ok); }
+  .seg.now { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .meter .tick { position: absolute; top: -4px; width: 2px; height: 15px; border-radius: 1px; background: var(--text3); left: calc((100% - 52px) * 12 / 14 + 45px); }
+  .mlab { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 12.5px; line-height: 16px; color: var(--text4); }
+  .mlab .idot { margin: -4px -6px -4px -2px; }
+
+  /* type */
+  .seatname { font-size: 16px; line-height: 19px; font-weight: 600; letter-spacing: .3px; }
+  .one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .small { font-size: 12px; line-height: 16px; letter-spacing: .3px; color: var(--text3); }
+  .rowline { font-size: 12.5px; line-height: 16px; color: var(--text3); }
+  .title-l { font-size: 22px; line-height: 28px; font-weight: 700; }
+  .title-m { font-size: 16px; line-height: 20px; font-weight: 700; }
+  .body-m { font-size: 14px; line-height: 20px; letter-spacing: .2px; color: var(--text2); }
+  .quiet { font-size: 12px; line-height: 16px; color: var(--text4); text-align: center; letter-spacing: .3px; }
+  .fig { font-family: "PlexApp", "IBM Plex Mono", monospace; font-feature-settings: "tnum"; }
+  .settitle { font-size: 15px; line-height: 19px; font-weight: 600; }
+
+  /* Primary / Secondary, 52 pills */
+  .btn { height: 52px; border-radius: 99px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; width: 100%; white-space: nowrap; }
+  .btn-p { background: var(--primary); color: var(--onPrimary); font-size: 15px; }
+  .btn-s { background: var(--glass2); color: var(--text); font-size: 14.5px; }
+  .btn-s.off { background: color-mix(in srgb, var(--glass2) 45%, transparent); color: color-mix(in srgb, var(--text) 45%, transparent); }
+  .btn-ok { background: var(--okBg); color: var(--ok); font-size: 14.5px; }
+  .cbadge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--bg); color: var(--text2); font: 700 11.5px/20px "PlexApp", monospace; text-align: center; }
+
+  /* RowPill ROW, 34 */
+  .pill { height: 34px; border-radius: 99px; padding: 0 14px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 18px; font-weight: 700; white-space: nowrap; flex: none; }
+  .pill.wi { padding-left: 12px; }
+  .p-solid { background: var(--accent); color: var(--onAccent); }
+  .p-soft { background: var(--tile); color: var(--accentInk); }
+  .p-ghost { background: var(--bg); color: var(--accentInk); box-shadow: inset 0 0 0 1.5px var(--glassBorderStrong); }
+
+  /* InfoDot STILL, 24 slot */
+  .idot { width: 24px; height: 24px; display: inline-grid; place-items: center; color: var(--text3); flex: none; }
+
+  /* StatusLine band */
+  .band { display: flex; align-items: center; min-height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--text) 5%, var(--bg)); padding: 4px 4px 4px 10px; gap: 6px; }
+  .band .bt { font-size: 13px; line-height: 18px; color: var(--text3); }
+  .band.okb .bt, .band.okb > .ic { color: var(--ok); }
+  .sline { display: flex; align-items: center; min-height: 32px; gap: 6px; }
+  .sline .st { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text); }
+  .sline .st em { font-style: normal; color: var(--text3); font-weight: 400; }
+
+  /* IconTile */
+  .itile { display: grid; place-items: center; background: var(--tile); color: var(--tileInk); flex: none; }
+  .itile.ok { color: var(--ok); }
+
+  /* app artwork: a stand-in launcher icon */
+  .appic { display: grid; place-items: center; flex: none; background: linear-gradient(135deg, var(--artA), var(--artB)); color: #FFFFFF; }
+
+  /* faces */
+  .faces { display: flex; align-items: center; }
+  .face { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; box-shadow: 0 0 0 2px var(--bg); flex: none; }
+  .face + .face { margin-left: -5px; }
+  .face.dim { opacity: .32; }
+
+  /* stat cells */
+  .cells { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .scell { border-radius: 12px; background: var(--glass2); padding: 9px 12px 10px; display: flex; flex-direction: column; gap: 2px; min-height: 58px; justify-content: center; }
+  .scell .v { font: 700 19px/22px "PlexApp", monospace; font-feature-settings: "tnum"; color: var(--text); }
+  .scell .v small { font-size: 13px; color: var(--text3); font-weight: 600; }
+  .scell .l { font-size: 12px; line-height: 14px; font-weight: 500; color: var(--text3); }
+  .scell.tapc { background: var(--bg); border: 1px solid var(--cardLine); }
+  .scell.tapc .v { display: flex; align-items: center; justify-content: space-between; color: var(--accentInk); }
+
+  /* day grid */
+  .dgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .dsq { height: 30px; border-radius: 8px; display: grid; place-items: center; font: 600 12.5px/1 "PlexApp", monospace; background: var(--track); color: var(--text4); }
+  .dsq.p { background: var(--okBg); color: var(--ok); }
+  .dsq.t { background: var(--ok); color: var(--inkOnOk); }
+
+  /* sheet frame */
+  .sheetwrap { background: var(--scrim); border-radius: 20px; padding-top: 120px; width: 360px; overflow: hidden; border: 1px solid #B9C5CE; }
+  .dark.sheetwrap { border-color: #3A4046; }
+  .sheet { background: var(--sheet); border-radius: 22px 22px 0 0; padding: 10px 16px 22px; color: var(--text); border-top: 1px solid var(--sheetLine); }
+  .handle { width: 38px; height: 4px; border-radius: 2px; background: var(--glassBorderStrong); margin: 0 auto 14px; }
+
+  /* ---------- logic diagram ---------- */
+  .logic { padding: 22px 24px 30px; border-radius: 22px; width: fit-content; margin-top: 18px; }
+  .logic.light { background: #EEF3F6; }
+  .logic.dark { background: #16181A; color: #ECEEF0; }
+  .ltitle { font-size: 20px; font-weight: 700; margin: 6px 0 14px; display: flex; align-items: center; gap: 10px; color: var(--text); }
+  .ltitle .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent); color: var(--onAccent); font-size: 15px; }
+  .ladder { display: flex; align-items: flex-start; margin-bottom: 34px; }
+  .step { display: flex; flex-direction: column; align-items: center; width: 232px; flex: none; }
+  .node { width: 232px; height: 118px; border: 1.5px solid var(--glassBorderStrong); background: var(--bg); color: var(--text); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; position: relative; }
+  .node .q { font-size: 15px; line-height: 19px; font-weight: 700; }
+  .node .code { font: 600 11.5px/15px "PlexApp", monospace; color: var(--accentInk); word-break: break-word; }
+  .ref { font: 500 10.5px/14px "PlexApp", monospace; color: #8A97A1; margin-top: auto; }
+  .node.start { border-style: dashed; }
+  .node.end { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--bg)); }
+  .yes { width: 54px; height: 118px; flex: none; position: relative; }
+  .yes::before { content: ""; position: absolute; left: 4px; right: 8px; top: 58px; height: 2px; background: var(--ok); }
+  .yes::after { content: ""; position: absolute; right: 2px; top: 53px; border: 6px solid transparent; border-left: 8px solid var(--ok); border-right: 0; }
+  .yes span, .no span { position: absolute; font-size: 12px; font-weight: 700; }
+  .yes span { color: var(--ok); top: 38px; left: 12px; }
+  .no { width: 2px; height: 46px; background: var(--bad); position: relative; }
+  .no::after { content: ""; position: absolute; left: -5px; bottom: -2px; border: 6px solid transparent; border-top: 8px solid var(--bad); border-bottom: 0; }
+  .no span { color: var(--bad); left: 8px; top: 12px; }
+  .out { width: 232px; display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+  .otag { align-self: flex-start; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+  .otag.hide { background: var(--glass2); color: var(--text2); }
+  .otag.on { background: var(--okBg); color: var(--ok); }
+  .otag.off { background: var(--warnBg); color: var(--warn); }
+  .instead { font-size: 12.5px; line-height: 16px; color: var(--text3); }
+  .mini { width: 232px; }
+  .mini .card { padding: 10px 11px; border-radius: 14px; }
+  .mini .title-m { font-size: 13px; line-height: 16px; }
+  .mini .small { font-size: 10px; line-height: 13px; letter-spacing: 0; }
+  .mini .btn { height: 34px; font-size: 11.5px; }
+  .mini .quiet { font-size: 10px; line-height: 13px; letter-spacing: 0; }
+  .mini .hint { font-size: 10px; line-height: 13px; color: var(--text4); margin-top: 6px; }
+  .flag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; line-height: 15px; font-weight: 700; color: var(--warn); background: var(--warnBg); border: 1px solid var(--warnBorder); border-radius: 10px; padding: 5px 8px; }
+  .flag b { display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: var(--warn); color: var(--bg); font-size: 11px; flex: none; }
+  .srv { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; margin: 0 0 34px; }
+  .sbox { width: 232px; border: 1.5px dashed var(--glassBorderStrong); border-radius: 14px; padding: 10px 12px; background: var(--bg); color: var(--text); display: flex; flex-direction: column; gap: 4px; }
+  .sbox .q { font-size: 14px; line-height: 18px; font-weight: 700; }
+  .sbox .r { font-size: 12.5px; line-height: 16px; color: var(--text3); }
+  .sbox.bad { border-color: var(--bad); }
+  .sbox.good { border-color: var(--ok); }
+  .srvhd { font-size: 14px; font-weight: 700; color: var(--text3); margin: -12px 0 10px; display: flex; gap: 6px; align-items: center; }
+  .flags { display: grid; grid-template-columns: repeat(3, 360px); gap: 10px; }
+  .fcard { background: var(--bg); color: var(--text); border: 1px solid var(--warnBorder); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .fcard .q { font-size: 14.5px; line-height: 19px; font-weight: 700; display: flex; gap: 8px; align-items: flex-start; }
+  .fcard .q b { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 10px; background: var(--warn); color: var(--bg); font-size: 12px; margin-top: -1px; }
+  .fcard .r { font-size: 12.5px; line-height: 16px; color: var(--text3); }
+  .toggle { font: 700 14px "BarlowApp", sans-serif; padding: 7px 16px; border-radius: 99px; border: 1px solid #B3C0C9; background: #F4F7F9; color: #2D4A5F; cursor: pointer; margin-left: 8px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Crew cards</h1>
+  <a href="#a">A Your app</a>
+  <a href="#b">B Tell your crew</a>
+  <a href="#c">C Tonight is done</a>
+  <a href="#logic">Tell your crew logic</a>
+</div>
+<div class="doc">
+  <div class="part" id="a">A. Your app</div>
+  <div id="secA"></div>
+  <div class="part" id="b">B. Tell your crew</div>
+  <div id="secB"></div>
+  <div class="part" id="c">C. Tonight is done</div>
+  <div id="secC"></div>
+  <div class="part" id="logic">When Tell your crew shows <button class="toggle" onclick="flipLogic()">Light / Dark</button></div>
+  <div id="secL"></div>
+</div>
+
+<script>
+/* ---------------- shared parts, one per job, as in the app ---------------- */
+const ic = (n, s, cls = "") => `<span class="ic ${cls}" style="--s:${s}px"><i data-lucide="${n}"></i></span>`;
+const chip = (t, tone, icon) => `<span class="chip t-${tone} ${icon ? "wi" : ""}">${icon ? ic(icon, 13) : ""}${t}</span>`;
+const info = () => `<span class="idot">${ic("info", 14)}</span>`;
+const tile = (n, s, ok) => `<span class="itile ${ok ? "ok" : ""}" style="width:${s}px;height:${s}px;border-radius:${Math.round(s * 0.3)}px">${ic(n, Math.round(s * 0.52))}</span>`;
+const app = (s) => `<span class="appic" style="width:${s}px;height:${s}px;border-radius:${Math.round(s * 0.3)}px">${ic("notebook-pen", Math.round(s * 0.5))}</span>`;
+const meter = (n, cls, tick) => `<div class="meter">${Array.from({ length: n }, (_, i) => `<span class="seg ${cls(i)}"></span>`).join("")}${tick ? '<span class="tick"></span>' : ""}</div>`;
+const labels = (a, b) => `<div class="mlab"><span>${a}</span><span>${b}</span></div>`;
+const btnP = (t) => `<div class="btn btn-p">${t}</div>`;
+const btnS = (t, cls = "") => `<div class="btn btn-s ${cls}">${t}</div>`;
+const pill = (t, kind, icon) => `<span class="pill p-${kind} ${icon ? "wi" : ""}">${icon ? ic(icon, 13) : ""}${t}</span>`;
+const band = (icon, text, actions = "", ok = false) => `<div class="band ${ok ? "okb" : ""}">${ic(icon, 15)}<span class="bt grow">${text}</span>${actions}</div>`;
+const sp = (h) => `<div style="height:${h}px"></div>`;
+const card = (inner, cls = "") => `<div class="card ${cls}">${inner}</div>`;
+
+const OPENED = 8, TESTERS = 14;
+const openMeter = (tick) => meter(TESTERS, (i) => (i < OPENED ? "a" : ""), tick);
+const dayMeter = (day) => meter(14, (i) => (i < day ? "ok" : ""));
+const notHere = () => band("smartphone", "Not on this phone", pill("Install", "soft"));
+const faceNames = ["Ari", "Bea", "Cy", "Dev", "Eli", "Fay", "Gus", "Hal", "Ivy", "Jo", "Kai", "Lu", "Max", "Nia"];
+const face = (n, i, dim) => {
+  const h = (i * 47 + 20) % 360;
+  return `<span class="face ${dim ? "dim" : ""}" style="background:hsl(${h} var(--faceS) var(--faceL));color:hsl(${h} var(--faceInkS) var(--faceInkL))">${n[0]}</span>`;
+};
+
+/* ---------------- A. Your app ---------------- */
+const A = {
+  now: (s) => card(`
+    <div class="row">${app(52)}<span style="width:12px"></span>
+      <div class="col grow"><span class="seatname">Lumen Notes</span>${sp(2)}<span class="small">Opened by ${OPENED} of ${TESTERS} testers so far tonight.</span></div>
+      <span style="width:10px"></span>${chip(`${OPENED} of ${TESTERS}`, "accent")}</div>
+    ${s.here ? "" : `${sp(12)}<div class="row"><span class="small grow">Not on this phone</span>${pill("Install", "soft")}</div>`}
+    ${sp(14)}${openMeter()}${labels("Their day 3", "12 keep it counting")}
+    ${sp(12)}${btnS("See who tested it")}`),
+
+  a1: (s) => card(`
+    <div class="row">${app(52)}<span style="width:12px"></span>
+      <div class="col grow tt"><span class="seatname one">Lumen Notes</span>${sp(5)}<span>${chip(`${OPENED} of ${TESTERS} tonight`, "accent", "users")}</span></div>
+      <span style="color:var(--text4)">${ic("chevron-right", 20)}</span></div>
+    ${s.here ? "" : sp(12) + notHere()}
+    ${sp(14)}${openMeter(true)}<div class="mlab"><span>Day 3</span><span class="row">12 keep it counting${info()}</span></div>`, "tap"),
+
+  a2: (s) => card(`
+    <div class="row">${app(44)}<span style="width:12px"></span>
+      <div class="col grow tt"><span class="seatname one">Lumen Notes</span>${sp(2)}<span class="rowline">Day 3 of 14</span></div></div>
+    ${s.here ? "" : sp(12) + notHere()}
+    ${sp(12)}<div class="cells">
+      <div class="scell"><span class="v">${OPENED}<small>/${TESTERS}</small></span><span class="l">Tonight</span></div>
+      <div class="scell"><span class="v">12</span><span class="l">To count</span></div>
+      <div class="scell tapc"><span class="v">${ic("users", 18)}<span style="color:var(--text4)">${ic("chevron-right", 16)}</span></span><span class="l">Who tested</span></div>
+    </div>`),
+
+  a3: (s) => card(`
+    <div class="row">${app(52)}<span style="width:12px"></span>
+      <div class="col grow tt"><span class="seatname one">Lumen Notes</span>${sp(3)}<span class="row rowline">${OPENED} of ${TESTERS} opened tonight</span></div></div>
+    ${s.here ? "" : sp(12) + notHere()}
+    ${sp(12)}<div class="band" style="padding:6px 6px 6px 10px"><span class="faces grow">${faceNames.map((n, i) => face(n, i, i >= OPENED)).join("")}</span><span style="color:var(--text4)">${ic("chevron-right", 18)}</span></div>
+    <div class="mlab"><span>Day 3</span><span class="row">12 keep it counting${info()}</span></div>`),
+
+  a4: (s) => card(`
+    <div class="row">${app(52)}<span style="width:12px"></span>
+      <div class="col grow tt"><span class="seatname one">Lumen Notes</span>${sp(6)}${openMeter()}${sp(5)}
+        <div class="row" style="font-size:12.5px;line-height:15px"><span class="grow" style="font-weight:600;color:var(--text2)">${OPENED} of ${TESTERS} tonight</span><span style="color:var(--text4)">12 to count</span></div></div></div>
+    ${s.here ? "" : sp(12) + notHere()}
+    ${sp(12)}<div class="row"><span class="rowline grow" style="color:var(--text4)">Day 3</span>${pill("Who tested", "soft", "users")}</div>`),
+
+  a5: (s) => card(`
+    <div class="row">${app(24)}<span style="width:8px"></span><span class="grow one" style="font-size:13.5px;line-height:17px;font-weight:600;color:var(--text2)">Lumen Notes</span></div>
+    ${sp(8)}<div class="title-l">${OPENED} of ${TESTERS} tonight</div>
+    ${s.here ? "" : sp(10) + notHere()}
+    ${sp(12)}${openMeter(true)}<div class="mlab"><span>Day 3</span><span class="row">12 keep it counting${info()}</span></div>
+    ${sp(12)}${btnS("See who tested it")}`, "hero"),
+};
+const aStates = [{ key: "installed", cap: "Installed", here: true }, { key: "missing", cap: "Not on phone", here: false }];
+const aOpts = [
+  ["now", "Now", "Today in the app"],
+  ["a1", "A1", "Tap-through tile", true],
+  ["a2", "A2", "Three stat cells"],
+  ["a3", "A3", "Tester faces strip"],
+  ["a4", "A4", "Meter under name"],
+  ["a5", "A5", "Count as headline"],
+];
+
+/* ---------------- B. Tell your crew ---------------- */
+const B = {
+  now: (s) => card(`
+    <div class="title-m">Tell your crew</div>
+    <div class="small" style="margin-top:4px">They have version 1.4.2. After you tap Update they get 24 hours to install the new one.</div>
+    <div class="row" style="margin-top:10px;gap:8px"><div class="grow">${s.ready ? btnP("Update") : btnS("Update")}</div><div class="grow">${btnS("Down tonight", s.left ? "" : "off")}</div></div>
+    ${s.ready ? "" : `<div class="small" style="margin-top:8px;color:var(--text4)">Install the new version from Google Play on this phone to tell them.</div>`}
+    <div class="quiet" style="margin-top:10px">Down tonight: ${s.left} of 2 left this run.</div>`),
+
+  b1: (s) => card(`
+    <div class="row"><span class="title-m">Tell your crew</span>${info()}</div>
+    ${sp(10)}<div class="row">${tile("refresh-cw", 36)}<span style="width:12px"></span>
+      <div class="col grow tt"><span class="settitle">Update</span><span class="rowline">Crew has 1.4.2</span></div>
+      ${s.ready ? pill("Tell them 1.4.3", "solid") : `${chip("Up to date", "quiet")}${info()}`}</div>
+    ${sp(12)}<div class="row">${tile("moon", 36)}<span style="width:12px"></span>
+      <div class="col grow tt"><span class="settitle">Down tonight</span><span class="rowline">${s.down ? "1 left this run" : `${s.left} of 2 left`}</span></div>
+      ${s.down ? chip("On tonight", "ok", "check") : pill("Mark", "soft")}</div>`),
+
+  b2: (s) => card(`
+    <div class="row"><span class="title-m">Tell your crew</span>${info()}<span class="grow"></span>${chip("Crew 1.4.2", "quiet")}</div>
+    <div class="row" style="margin-top:12px;gap:8px">
+      <div class="grow">${s.ready ? btnP("Update to 1.4.3") : btnS("Update", "off")}</div>
+      <div class="grow">${s.down ? `<div class="btn btn-ok">${ic("check", 16)}Down tonight</div>` : `<div class="btn btn-s">Down tonight<span class="cbadge">${s.left}</span></div>`}</div></div>`),
+
+  b3: (s) => `${A.a1({ here: true })}${sp(8)}${band("megaphone", `<span class="row" style="color:var(--text)">Tell crew${info()}</span>`,
+      s.down ? chip("Down tonight", "ok", "check") : `${s.ready ? pill("Update", "solid") : ""}${pill("Down", "ghost")}`)}`,
+
+  b4: (s) => card(`
+    <div class="row" style="gap:6px">${chip("Crew 1.4.2", "quiet")}${s.ready ? chip("Phone 1.4.3", "accent", "smartphone") : chip("Phone 1.4.2", "quiet", "smartphone")}</div>
+    <div style="font-size:18px;line-height:23px;font-weight:700;margin-top:10px">${s.ready ? "1.4.3 is ready to tell" : "Crew is up to date"}</div>
+    ${s.ready ? sp(12) + btnP("Tell the crew") : ""}
+    ${sp(10)}<div class="sline">${s.down ? `<span style="color:var(--ok)">${ic("circle-check", 15)}</span><span class="st grow" style="color:var(--ok)">Down tonight is on</span>`
+      : `<span style="color:var(--text3)">${ic("moon", 15)}</span><span class="st grow row">Down tonight&nbsp;<em>${s.left} left</em>${info()}</span>${pill("Mark", "soft")}`}</div>`, "hero"),
+
+  b5: (s) => card(`
+    <div class="row">${tile("megaphone", 36)}<span style="width:12px"></span>
+      <div class="col grow tt"><span class="settitle">Tell your crew</span>
+        ${s.ready ? `<span class="rowline" style="color:var(--accentInk);font-weight:600">1.4.3 ready to tell</span>` : s.down ? `<span class="rowline" style="color:var(--ok);font-weight:600">Down tonight is on</span>` : `<span class="rowline">Update or down tonight</span>`}</div>
+      <span style="color:var(--text4)">${ic("chevron-right", 20)}</span></div>`, "tap"),
+};
+const b5Sheet = () => `<div class="sheet"><div class="handle"></div>
+  <div style="font-size:17px;line-height:22px;font-weight:700;margin-bottom:14px">Tell your crew</div>
+  <div class="row">${tile("refresh-cw", 36)}<span style="width:12px"></span><div class="col grow tt"><span class="settitle">Update</span><span class="rowline">Crew has 1.4.2</span></div>${pill("Tell them 1.4.3", "solid")}</div>
+  ${sp(14)}<div class="row">${tile("moon", 36)}<span style="width:12px"></span><div class="col grow tt"><span class="settitle">Down tonight</span><span class="rowline">2 of 2 left</span></div>${pill("Mark", "soft")}</div>
+  <div class="quiet" style="margin-top:16px">They get 24 hours to install it.</div></div>`;
+const bStates = [
+  { key: "ready", cap: "Newer on Play", ready: true, left: 2 },
+  { key: "notyet", cap: "Crew has it", ready: false, left: 1 },
+  { key: "down", cap: "Down tonight used", ready: false, left: 1, down: true },
+];
+const bOpts = [
+  ["now", "Now", "Today in the app"],
+  ["b1", "B1", "Two action rows", true],
+  ["b2", "B2", "Pill pair, counted"],
+  ["b3", "B3", "One-line band"],
+  ["b4", "B4", "Version leads it"],
+  ["b5", "B5", "Row opens sheet"],
+];
+
+/* ---------------- C. Tonight is done ---------------- */
+const C = {
+  now: (s) => card(`
+    ${chip(`Day ${s.day} of 14`, "ok", "circle-check")}${sp(10)}
+    <div class="title-l">Tonight is done</div>${sp(4)}
+    <div class="body-m">All 14 opened. ${s.last ? "That was the last night." : `Day ${s.day + 1} begins at midnight, your time.`}</div>
+    ${sp(14)}${dayMeter(s.day)}${labels(`${s.day} days done`, `${14 - s.day} to go`)}`, "hero"),
+
+  c1: (s) => card(`
+    <div class="row">${tile("circle-check", 44, true)}<span style="width:12px"></span>
+      <div class="col grow tt"><span class="title-m" style="line-height:19px">Tonight is done</span>${sp(2)}<span style="font-size:13px;line-height:18px;color:var(--text2)">${s.last ? "That was the last night" : `Day ${s.day + 1} at midnight`}</span></div>
+      <span style="width:10px"></span>${chip(`${s.day} of 14`, "ok")}</div>
+    ${sp(14)}${dayMeter(s.day)}${labels(`${s.day} days done`, `${14 - s.day} to go`)}`),
+
+  c2: (s) => card(`
+    <div class="row"><span style="color:var(--ok)">${ic("circle-check", 18)}</span><span style="width:7px"></span><span class="grow" style="font-size:18px;line-height:22px;font-weight:700">Tonight is done</span>${chip(`Day ${s.day} of 14`, "ok")}</div>
+    ${sp(12)}<div class="dgrid">${Array.from({ length: 14 }, (_, i) => `<span class="dsq ${i < s.day - 1 ? "p" : i === s.day - 1 ? "t" : ""}">${i + 1}</span>`).join("")}</div>
+    <div class="rowline" style="margin-top:10px">${s.last ? "That was the last night." : `Day ${s.day + 1} begins at midnight, your time.`}</div>`, "hero"),
+
+  c3: (s) => card(`
+    ${chip("Tonight is done", "ok", "circle-check")}
+    <div class="row" style="align-items:baseline;margin-top:8px;gap:2px"><span class="fig" style="font-size:34px;line-height:38px;font-weight:700">${s.day}</span><span class="fig" style="font-size:17px;color:var(--text3);font-weight:600">/14</span><span style="font-size:14px;color:var(--text2);margin-left:8px">days done</span></div>
+    ${sp(10)}${dayMeter(s.day)}${labels(s.last ? "That was the last night" : `Day ${s.day + 1} at midnight`, `${14 - s.day} to go`)}`, "hero"),
+
+  c4: (s) => card(`
+    <div class="row" style="min-height:24px"><span style="color:var(--ok)">${ic("circle-check", 15)}</span><span style="width:6px"></span>
+      <span style="font-size:15px;line-height:19px;font-weight:600">${s.last ? "Last night done" : "Tonight is done"}</span>${info()}<span class="grow"></span>${chip(`${s.day} of 14`, "ok")}</div>
+    ${sp(10)}${dayMeter(s.day)}`, ""),
+
+  c5: (s) => card(`
+    ${chip("Tonight is done", "ok", "circle-check")}${sp(10)}
+    <div class="title-l">${s.last ? "That was the last night" : `Day ${s.day + 1} in <span style="font-variant-numeric:tabular-nums">5h 12m</span>`}</div>
+    ${sp(14)}${dayMeter(s.day)}${labels(`${s.day} days done`, `${14 - s.day} to go`)}`, "hero"),
+};
+const cStates = [{ key: "day3", cap: "Day 3", day: 3 }, { key: "last", cap: "Last night", day: 14, last: true }];
+const cOpts = [
+  ["now", "Now", "Today in the app"],
+  ["c1", "C1", "Icon tile row"],
+  ["c2", "C2", "Fortnight day grid"],
+  ["c3", "C3", "Big day count"],
+  ["c4", "C4", "One-line done", true],
+  ["c5", "C5", "Countdown to midnight"],
+];
+
+/* ---------------- section render ---------------- */
+function frame(theme, letter, opt, st, body, heading) {
+  return `<div class="cell"><div class="cap">${st.cap}<span class="${theme === "dark" ? "dk" : "lt"}">${theme === "dark" ? "Dark" : "Light"}</span></div>
+    <div class="frame ${theme}" data-shot="${letter}-${opt}-${st.key}-${theme}">${heading ? `<div class="hd">${heading}</div>` : ""}${body}</div></div>`;
+}
+function section(id, letter, opts, states, R, heading, extra) {
+  document.getElementById(id).innerHTML = opts.map(([key, k, name, pick]) => `
+    <div class="opt ${pick ? "chosen" : ""}">
+      <div class="lbl"><span class="k ${key === "now" ? "now" : ""}">${k}</span>${name}${pick ? `<span class="pick">${ic("star", 14)}Pick</span>` : ""}</div>
+      <div class="lines">${["light", "dark"].map((th) => `<div class="line">${states.map((st) => frame(th, letter, key, st, R[key](st), heading)).join("")}${extra ? extra(key, th) : ""}</div>`).join("")}</div>
+    </div>`).join("");
+}
+section("secA", "A", aOpts, aStates, A, "Your app");
+section("secB", "B", bOpts, bStates, B, null, (key, th) => key === "b5"
+  ? `<div class="cell"><div class="cap">Sheet<span class="${th === "dark" ? "dk" : "lt"}">${th === "dark" ? "Dark" : "Light"}</span></div><div class="sheetwrap ${th}" data-shot="B-b5-sheet-${th}">${b5Sheet()}</div></div>` : "");
+section("secC", "C", cOpts, cStates, C, null);
+
+/* ---------------- logic ---------------- */
+const ref = (t) => `<span class="ref">${t}</span>`;
+const node = (q, code, r, cls = "") => `<div class="node ${cls}"><span class="q">${q}</span><span class="code">${code}</span>${ref(r)}</div>`;
+const yes = () => `<div class="yes"><span>Yes</span></div>`;
+const no = () => `<div class="no"><span>No</span></div>`;
+const step = (n, outcome) => `<div class="step">${n}${outcome ? no() + `<div class="out">${outcome}</div>` : ""}</div>`;
+const hidden = (instead) => `<span class="otag hide">Hidden</span><span class="instead">${instead}</span>`;
+const flag = (n, t) => `<span class="flag"><b>${n}</b>${t}</span>`;
+
+const miniCard = (o) => `<div class="mini"><div class="card">
+  <div class="title-m">Tell your crew</div>
+  <div class="small" style="margin-top:3px">${o.told ? "They have version 1.4.2. After you tap Update they get 24 hours to install the new one." : "After you tap Update they get 24 hours to install the new version."}</div>
+  <div class="row" style="margin-top:8px;gap:6px"><div class="grow">${o.up ? btnP("Update") : btnS("Update")}</div><div class="grow">${btnS("Down tonight", o.left === 0 ? "off" : "")}</div></div>
+  ${o.up ? "" : `<div class="hint">Install the new version from Google Play on this phone to tell them.</div>`}
+  <div class="quiet" style="margin-top:7px">Down tonight: ${o.left} of 2 left this run.</div></div></div>`;
+const dlg = (t) => `<span class="instead">Tap shows: “${t}”</span>`;
+
+function logic(theme) {
+  return `<div class="logic ${theme}" data-shot="L-flow-${theme}">
+  <div class="ltitle"><span class="n">1</span>Does the card show?</div>
+  <div class="ladder">
+    ${step(node("Crew is running", 'crew.state not "done" or "filling", crew.day ≥ 1, so phase == RUN', "CrewWire.kt:31-41  CrewPage.kt:177-178", "start"), hidden("Lobby or record page"))}${yes()}
+    ${step(node("Not a volunteer whose spot ended", "crew.volunteer?.ended != true", "CrewPhases.kt:294"), hidden("Volunteer ended card"))}${yes()}
+    ${step(node("Your app still in the run", "!crew.out  (mine.state not REJECTED or REMOVED)", "CrewPhases.kt:298  CrewModels.kt:414"), hidden("Owner out card"))}${yes()}
+    ${step(node("Your nights not over", "!crew.nightsDone  (day ≤ runDays)", "CrewPhases.kt:303  CrewModels.kt:399"), hidden("Finished for you. Your app card stays, no tools.") + flag(7, "No Update for the others' last night"))}${yes()}
+    ${step(node("You have an app here", "crew.mine != null  (volunteers have none)", "CrewPhases.kt:319"), hidden("Volunteers never see it"))}${yes()}
+    ${step(node("Shown", "OwnerToolsCard(mine, actions)", "CrewPhases.kt:323  CrewRunCards.kt:30", "end"))}
+  </div>
+
+  <div class="ltitle"><span class="n">2</span>Update button</div>
+  <div class="ladder">
+    ${step(node("Your app on this phone", "copy.installed", "CrewExtrasViewModel.kt:117"), `<span class="otag off">Update looks off</span>${miniCard({ told: true, up: false, left: 2 })}${dlg("Install your app from Google Play on this phone first.")}`)}${yes()}
+    ${step(node("Installed by Google Play", 'installer == "com.android.vending"', "CrewExtrasViewModel.kt:119"), `<span class="otag off">Update looks off</span>${miniCard({ told: true, up: false, left: 2 })}${dlg("A copy from Android Studio or a file doesn't count.")}`)}${yes()}
+    ${step(node("Crew told about a version before", "seat.versionCode != null  (version_code)", "CrewExtrasViewModel.kt:121  CrewRunCards.kt:39"), `<span class="otag on">Update filled</span>${miniCard({ told: false, up: true, left: 2 })}${flag(1, "Even when it's the same build")}`)}${yes()}
+    ${step(node("Phone copy newer than the crew's", "copy.versionCode > seat.versionCode", "CrewExtrasViewModel.kt:121"), `<span class="otag off">Update looks off</span>${miniCard({ told: true, up: false, left: 2 })}${dlg("The crew already has this version.")}${flag(4, "Same grey line for 3 reasons")}`)}${yes()}
+    ${step(node("Update filled", "updateBlocked == null  so Primary(\"Update\")", "CrewRunCards.kt:34, 53-57", "end"), "")}
+    <div class="step" style="margin-left:14px">${miniCard({ told: true, up: true, left: 2 })}<div style="height:8px"></div>${flag(5, "No spinner while it sends")}<div style="height:6px"></div>${flag(6, "No “sent, 18h left” state after")}</div>
+  </div>
+  <div class="srvhd">${ic("server", 15)}On tap: POST /crews/seats/{id}/version</div>
+  <div class="srv">
+    <div class="sbox"><span class="q">Owner, seat CONFIRMED</span><span class="r">else refused</span>${ref("crew_rules.py:64-67")}</div>
+    <div class="sbox"><span class="q">Crew not DONE</span><span class="r">else “That crew's run is over.”</span>${ref("crew_rules.py:70")}</div>
+    <div class="sbox"><span class="q">installer is Play</span><span class="r">else not_from_play</span>${ref("crew_rules.py:72  rules.py PLAY_INSTALLER")}</div>
+    <div class="sbox"><span class="q">version_code newer</span><span class="r">null counts as newer</span>${ref("crew_rules.py:78")}</div>
+    <div class="sbox good"><span class="q">Saved, crew notified</span><span class="r">version_at = now. After UPDATE_GRACE_HOURS (24) old copies stop counting.</span>${ref("crew_rules.py:41-46, 81-93  rules.py:325")}</div>
+  </div>
+
+  <div class="ltitle"><span class="n">3</span>Down tonight button</div>
+  <div class="ladder">
+    ${step(node("Down nights left", "seat.downsLeft > 0", "CrewRunCards.kt:61, 72"), `<span class="otag off">Down tonight off</span>${miniCard({ told: true, up: false, left: 0 })}`)}${yes()}
+    ${step(node("Down tonight enabled", "Secondary(enabled = true)", "CrewRunCards.kt:61", "end"), "")}
+    <div class="step" style="margin-left:14px">${miniCard({ told: true, up: false, left: 1 })}<div style="height:8px"></div>${flag(2, "Still on after tonight is marked")}</div>
+    <div class="step" style="margin-left:14px;width:250px">
+      <div class="sbox" style="width:250px"><span class="q">downs_left</span><span class="r">max(0, DOWN_NIGHTS − owner's own marks). DOWN_NIGHTS = 2. The team's let-offs don't count.</span>${ref("views.py:481-482  crew_extra.py:130-135  rules.py:343")}</div>
+      <div style="height:8px"></div>
+      <div class="sbox" style="width:250px"><span class="q">Tap asks first</span><span class="r">“Mark your app down tonight?” Mark it down / Keep it</span>${ref("CrewExtrasAsks.kt:209-218")}</div>
+    </div>
+  </div>
+  <div class="srvhd">${ic("server", 15)}On tap: POST /crews/seats/{id}/down</div>
+  <div class="srv">
+    <div class="sbox"><span class="q">Crew FULL, seat CONFIRMED</span><span class="r">else “That app is not in a run.”</span>${ref("crew_rules.py:194")}</div>
+    <div class="sbox"><span class="q">1 ≤ your day ≤ run_days</span><span class="r">else refused</span>${ref("crew_rules.py:196-198")}</div>
+    <div class="sbox bad"><span class="q">Tonight already marked</span><span class="r">returns quietly, nothing changes</span>${ref("crew_rules.py:200-201")}${flag(2, "App still asks again")}</div>
+    <div class="sbox"><span class="q">2 used</span><span class="r">“An app can be down 2 nights a run”</span>${ref("crew_rules.py:202-203")}</div>
+    <div class="sbox good"><span class="q">NightExcuse(day = your day)</span><span class="r">members notified; off_tonight when it matches their own day</span>${ref("crew_rules.py:204-219  views.py:478")}${flag(3, "Your day, their day")}</div>
+  </div>
+
+  <div class="ltitle"><span class="n">!</span>Looks wrong</div>
+  <div class="flags">
+    <div class="fcard"><span class="q"><b>1</b>Update is live with nothing new</span><span class="r">Never told yet, so any Play copy passes. Tapping tells 13 people about the same build.</span>${ref("CrewExtrasViewModel.kt:121  crew_rules.py:78")}</div>
+    <div class="fcard"><span class="q"><b>2</b>Down tonight never shows it's on</span><span class="r">off_tonight isn't sent for your own seat. Button stays on, asks again, server does nothing.</span>${ref("CrewWire.kt:44-73  crew_rules.py:200")}</div>
+    <div class="fcard"><span class="q"><b>3</b>“Tonight” is your day number</span><span class="r">Members match it to their own day, so another time zone can get a different night.</span>${ref("crew_rules.py:196  views.py:478")}</div>
+    <div class="fcard"><span class="q"><b>4</b>One hint for three reasons</span><span class="r">“Install the new version from Play” shows even when the crew already has it.</span>${ref("CrewRunCards.kt:64-71")}</div>
+    <div class="fcard"><span class="q"><b>5</b>Update spinner never shows</span><span class="r">Button reads busySeat (vm.acting), the send sets extras.busy.</span>${ref("CrewRunCards.kt:54  CrewExtrasViewModel.kt:278")}</div>
+    <div class="fcard"><span class="q"><b>6</b>“They have version” is not true</span><span class="r">It means you told them, not that they installed it. No time left is shown.</span>${ref("CrewRunCards.kt:39-43")}</div>
+    <div class="fcard"><span class="q"><b>7</b>Ahead in time zone, no tools</span><span class="r">Your nights end first and the card goes, while the crew still runs its last night.</span>${ref("CrewPhases.kt:303-316")}</div>
+  </div>
+</div>`;
+}
+let logicTheme = "light";
+function renderLogic() { document.getElementById("secL").innerHTML = logic(logicTheme); lucide.createIcons(); }
+function flipLogic() { logicTheme = logicTheme === "light" ? "dark" : "light"; renderLogic(); }
+renderLogic();
+lucide.createIcons();
+</script>
+</body>
+</html>
