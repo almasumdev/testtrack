@@ -180,6 +180,8 @@ data class CrewSeat(
     val versionCode: Long? = null,
     val versionName: String = "",
     val versionAt: String = "",
+    /** Nobody owes this app the reader's tonight: marked down by its owner, or let off. */
+    val offTonight: Boolean = false,
     /** Nights its owner can still mark it down this run; on the reader's own seat only. */
     val downsLeft: Int = 0,
     /** Its owner's appeal to get it back into the run, on the reader's own seat only. */

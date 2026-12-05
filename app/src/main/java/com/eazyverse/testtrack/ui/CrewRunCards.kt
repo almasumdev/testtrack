@@ -6,70 +6,123 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.Check
+import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Moon
+import com.composables.icons.lucide.RefreshCw
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
- * Two cards on a running crew's page, from docs/crew.md.
+ * The owner's own card on a running crew's page, from docs/crew.md: tell the crew a newer version
+ * is out, which only works from a copy Play put on their phone, and mark the app down tonight.
  *
- * The owner's own: tell the crew a newer version is out, which only works from a copy Play put on
- * their phone, and mark the app down tonight. A member's: the apps still waiting on their private
- * feedback on Play, each with the night it is due by, since from the night after an app's opens
- * count only once it is in.
+ * Each part is its own row and shows only when it can be used. Update appears once this phone has
+ * a Play copy newer than what the crew has; Down tonight stays, and says when it is already on.
  */
 
-/** The owner's Update and Down tonight, under their Your app card. */
+/**
+ * The owner's Update and Down tonight, under their Your app card.
+ *
+ * [canMarkDown] is false once the owner's own nights are over (the crew is still on its last
+ * night): the server only takes a down night between day 1 and the last day. With neither part
+ * to show, the card is not drawn at all.
+ */
 @Composable
 internal fun OwnerToolsCard(
     mine: CrewSeat,
     actions: CrewActions,
+    canMarkDown: Boolean = true,
 ) {
-    val blocked = actions.updateBlocked(mine)
+    // The crew's own version must be known to compare against; with none, Update stays away.
+    val crewHas = mine.versionCode
+    val canUpdate = crewHas != null && actions.updateBlocked(mine) == null
+    if (!canUpdate && !canMarkDown) return
+    val left = "${mine.downsLeft}/${CrewRules.DOWN_NIGHTS} left"
     Box(Modifier.padding(top = 8.dp)) {
         CrewCard {
-            Text("Tell your crew", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text(
-                if (mine.versionCode != null) {
-                    "They have version ${mine.versionName.ifBlank {
-                        mine.versionCode.toString()
-                    }}. After you tap Update they get 24 hours to install the new one."
-                } else {
-                    "After you tap Update they get 24 hours to install the new version."
-                },
-                Modifier.padding(top = 4.dp),
-                style = MaterialTheme.typography.bodySmall,
-                color = Tt.colors.text3,
-            )
-            Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    // Looks off until the new version from Play is on this phone; a tap says why.
-                    if (blocked == null) {
-                        Primary("Update", Modifier.fillMaxWidth(), busy = actions.busySeat == mine.id) { actions.onTellUpdate(mine) }
-                    } else {
-                        Secondary("Update", Modifier.fillMaxWidth()) { actions.onTellUpdate(mine) }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Tell your crew", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                ToolsInfo(canUpdate)
+            }
+            if (canUpdate) {
+                val phone =
+                    actions.localVersionName(mine.packageName).ifBlank { actions.localVersion(mine.packageName)?.toString().orEmpty() }
+                val crew = mine.versionName.ifBlank { crewHas.toString() }
+                ToolRow(Lucide.RefreshCw, "Update", "Crew has $crew", Modifier.padding(top = 10.dp)) {
+                    RowPill(
+                        if (phone.isBlank()) "Tell them" else "Tell them $phone",
+                        PillKind.SOLID,
+                        busy = actions.telling,
+                    ) { actions.onTellUpdate(mine) }
+                }
+            }
+            if (canMarkDown) {
+                ToolRow(Lucide.Moon, "Down tonight", left, Modifier.padding(top = if (canUpdate) 12.dp else 10.dp)) {
+                    when {
+                        mine.offTonight -> StatusChip("On tonight", Tone.OK, Lucide.Check)
+                        mine.downsLeft <= 0 -> StatusChip("None left", Tone.QUIET)
+                        else -> RowPill("Mark", PillKind.SOFT, busy = actions.marking) { actions.onMarkDown(mine) }
                     }
                 }
-                Spacer(Modifier.width(8.dp))
-                Column(Modifier.weight(1f)) {
-                    Secondary("Down tonight", Modifier.fillMaxWidth(), enabled = mine.downsLeft > 0) { actions.onMarkDown(mine) }
-                }
             }
-            if (blocked != null) {
-                Text(
-                    "Install the new version from Google Play on this phone to tell them.",
-                    Modifier.padding(top = 8.dp),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Tt.colors.text4,
-                )
+        }
+    }
+}
+
+/** One action of the card: its tile, its name over one quiet line, and what to tap or read at the end. */
+@Composable
+private fun ToolRow(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    line: String,
+    modifier: Modifier = Modifier,
+    end: @Composable () -> Unit,
+) {
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        IconTile(icon, 36.dp)
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, style = TextStyles.SettingTitle, color = Tt.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(line, style = TextStyles.RowLine, color = Tt.colors.text3, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Spacer(Modifier.width(8.dp))
+        end()
+    }
+}
+
+/** The (i) after the card's title: what the two parts do. */
+@Composable
+private fun ToolsInfo(update: Boolean) {
+    // A 24dp slot in a 16dp box, so the (i) is no taller than the title it follows.
+    Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+        InfoDot(
+            "Tell your crew",
+            Tt.colors.text3,
+            Modifier.wrapContentSize(unbounded = true),
+            iconInset = 5.dp,
+            look = InfoDotLook.STILL,
+            slot = 24.dp,
+        ) {
+            if (update) {
+                CalloutLine(AnnotatedString("Update tells your crew a newer version is on Google Play. They get 24 hours to install it."))
             }
-            QuietNote("Down tonight: ${mine.downsLeft} of ${CrewRules.DOWN_NIGHTS} left this run.", Modifier.padding(top = 10.dp))
+            CalloutLine(
+                AnnotatedString(
+                    "Down tonight means nobody has to open your app tonight. You get ${CrewRules.DOWN_NIGHTS} a run.",
+                ),
+            )
         }
     }
 }

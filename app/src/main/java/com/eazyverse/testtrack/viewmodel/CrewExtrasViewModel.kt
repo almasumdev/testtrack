@@ -36,6 +36,12 @@ class CrewExtrasViewModel : ViewModel() {
     var busy by mutableStateOf(false)
         private set
 
+    /** Which of the owner's two sends is under way, so its own button shows the spinner. */
+    var working by mutableStateOf<Work?>(null)
+        private set
+
+    enum class Work { UPDATE, DOWN }
+
     /** Why the owner's Update cannot be tapped yet, said when they tap it anyway. */
     var explain by mutableStateOf<String?>(null)
 
@@ -104,8 +110,9 @@ class CrewExtrasViewModel : ViewModel() {
     }
 
     /**
-     * Why the owner's Update cannot be tapped yet, or null when it can: their own copy must have
-     * come from Play, and be newer than the version the crew already has.
+     * Why the owner's Update cannot be sent yet, or null when it can: their own copy must have
+     * come from Play, and be newer than the version the crew already has. With no version the
+     * server has told us the crew has, there is nothing to compare to, so it is not offered.
      */
     fun updateBlocked(
         context: Context,
@@ -118,7 +125,9 @@ class CrewExtrasViewModel : ViewModel() {
                 "Install your app from Google Play on this phone first. You're in its closed test, so Play has it for you."
             !mine.fromPlay ->
                 "Install the new version from Google Play on this phone first. A copy from Android Studio or a file doesn't count."
-            crewHas != null && mine.versionCode <= crewHas ->
+            crewHas == null ->
+                "The crew's version isn't known yet, so there is nothing to compare this copy to."
+            mine.versionCode <= crewHas ->
                 "The crew already has this version. Publish a newer one on Play, install it from Play on this phone, then tap Update."
             else -> null
         }
@@ -129,7 +138,7 @@ class CrewExtrasViewModel : ViewModel() {
         seatId: String,
         packageName: String,
         reload: () -> Unit,
-    ) = act(reload) {
+    ) = act(reload, work = Work.UPDATE) {
         val mine = copy(activity, packageName)
         Api.tellUpdate(seatId, VersionIn(mine.versionCode, mine.versionName, if (mine.fromPlay) PLAY else ""))
         "The crew was told. They have 24 hours to update."
@@ -138,7 +147,7 @@ class CrewExtrasViewModel : ViewModel() {
     fun markDown(
         seatId: String,
         reload: () -> Unit,
-    ) = act(reload) {
+    ) = act(reload, work = Work.DOWN) {
         Api.markDown(seatId)
         null
     }
@@ -273,10 +282,12 @@ class CrewExtrasViewModel : ViewModel() {
         reload: () -> Unit,
         /** Where a failure is said instead of a snack, such as inside the sheet that asked. */
         failed: ((String) -> Unit)? = null,
+        work: Work? = null,
         block: suspend () -> String?,
     ) {
         if (busy) return
         busy = true
+        working = work
         viewModelScope.launch {
             try {
                 block()?.let { Snacks.done(it) }
@@ -289,10 +300,11 @@ class CrewExtrasViewModel : ViewModel() {
                 if (failed != null) {
                     failed(Snacks.OFFLINE_LINE)
                 } else {
-                    Snacks.offline { act(reload, null, block) }
+                    Snacks.offline { act(reload, null, work, block) }
                 }
             } finally {
                 busy = false
+                working = null
             }
         }
     }

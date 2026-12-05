@@ -270,8 +270,13 @@ class CrewActions(
     /** The owner's own seat: tell the crew about an update, or mark it down tonight. */
     val onTellUpdate: (CrewSeat) -> Unit = {},
     val onMarkDown: (CrewSeat) -> Unit = {},
-    /** Why Update cannot be tapped yet for this seat, or null when it can. */
+    /** Why Update cannot be sent yet for this seat, or null when it can. The card hides it until then. */
     val updateBlocked: (CrewSeat) -> String? = { null },
+    /** The version name of the copy on this phone, blank when it is not here or has none. */
+    val localVersionName: (String) -> String = { "" },
+    /** The owner's Update, or their Down tonight, is being sent. */
+    val telling: Boolean = false,
+    val marking: Boolean = false,
     /** The owner of an app taken out asks to get it back. */
     val onAppeal: (CrewSeat) -> Unit = {},
     /** Android's own uninstall prompt for an app that left the run. */

@@ -26,6 +26,11 @@ internal fun RunHero(
     val next = if (last) "That was the last night." else "Day ${crew.ownDay + 1} begins at midnight, your time."
     // Put back tonight: nothing is owed, and the list below is there for whoever wants it.
     val optional = crew.apps.isEmpty() && crew.optional.isNotEmpty()
+    // Done with nothing else to say: the night as a grid of its days. A volunteer's keeps the hero, for its paid nights.
+    if (done && !optional && crew.volunteer == null) {
+        TonightDoneCard(crew, if (crew.apps.isEmpty()) "Nothing to open tonight. $next" else next)
+        return
+    }
     val clean = if (crew.myMisses == 0) "No missed days. " else ""
     val line =
         when {

@@ -3,7 +3,6 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +18,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Clock
@@ -310,6 +308,8 @@ fun CrewRunPhase(
                 item { CrewHeading("Your app") }
                 block { TestersCard(crew, mine, actions) }
                 privateRow(mine, actions)
+                // The crew is still on its last night: Update can still go, but a down night cannot.
+                block { OwnerToolsCard(mine, actions, canMarkDown = false) }
             }
             return@CrewList
         }
@@ -347,69 +347,6 @@ private fun LazyListScope.privateRow(
     mine: CrewSeat,
     actions: CrewActions,
 ) = actions.privateLine(mine)?.let { line -> block { PrivateTestersRow(line) { actions.onPrivateTesters(mine) } } }
-
-/** Your app during a run, or after one: how many of the others opened it, and who. */
-@Composable
-private fun TestersCard(
-    crew: Crew,
-    mine: CrewSeat,
-    actions: CrewActions,
-) {
-    val testers = crew.testers.size
-    val finished = crew.phase == CrewPhase.RECORD
-    val opened = if (finished) crew.testedEveryDay else crew.openedMineTonight
-    val enough = opened >= CrewRules.FLOOR
-    val status =
-        if (finished) {
-            "Tested by $opened people on all ${crew.finishedDays} days. " +
-                if (enough) "Enough for Google." else "Google asks for ${CrewRules.FLOOR}."
-        } else {
-            "Opened by $opened of $testers testers so far tonight."
-        }
-    YourAppCard(
-        mine.copy(notes = ""),
-        "$opened of $testers",
-        if (!finished) {
-            Tone.ACCENT
-        } else if (enough) {
-            Tone.OK
-        } else {
-            Tone.WARN
-        },
-        status,
-        extra = {
-            if (!finished && mine.packageName.isNotBlank() && !actions.isInstalled(mine.packageName)) {
-                Spacer(Modifier.height(12.dp))
-                NotHereRow { actions.onInstall(mine) }
-            }
-            Spacer(Modifier.height(14.dp))
-            val fill =
-                if (!finished) {
-                    Tt.colors.accent
-                } else if (enough) {
-                    Status.posted
-                } else {
-                    Status.short
-                }
-            SegmentMeter(testers.coerceAtLeast(1)) { i -> if (i < opened) fill else Tt.colors.track }
-            MeterLabels(if (finished) "${crew.finishedDays} days done" else "Their day ${crew.day}", "${CrewRules.FLOOR} keep it counting")
-            SeatReports(mine, "What members wrote, newest first. Who wrote it isn't shown.", title = true)
-        },
-        action = {
-            Spacer(Modifier.height(12.dp))
-            Secondary("See who tested it", Modifier.fillMaxWidth(), onClick = actions.onMembers)
-        },
-    )
-}
-
-/** Your own app is not on this phone: the way to Play, so Open all can include it. */
-@Composable
-private fun NotHereRow(onInstall: () -> Unit) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text("Not on this phone", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Tt.colors.text3)
-        RowPill("Install", PillKind.SOFT, onClick = onInstall)
-    }
-}
 
 /**
  * It is over, and this is what it was: what came of the run and what it still asks, the reader's

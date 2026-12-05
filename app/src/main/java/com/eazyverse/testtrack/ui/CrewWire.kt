@@ -65,6 +65,7 @@ fun ApiSeat.toSeat(crewName: String = "") =
         versionCode = versionCode,
         versionName = versionName,
         versionAt = versionAt.orEmpty(),
+        offTonight = offTonight,
         downsLeft = downsLeft,
         appeal = appeal?.let { SeatAppeal(it.state, it.text, it.answer) },
         canAppeal = canAppeal,
