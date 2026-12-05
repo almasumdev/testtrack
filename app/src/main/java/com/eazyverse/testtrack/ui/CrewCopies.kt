@@ -93,7 +93,7 @@ fun openAllOf(
  * What a round of Open all opens: [openAllOf] per crew, then the reader's own app of each crew that
  * has something to open, last, so they do not forget to open it. Only an app of theirs that is in
  * the run, in a running crew and on this phone; one that is not here is left out without a word.
- * It is marked [CrewApp.own]: timed like the others, but nothing is sent for it.
+ * It is marked [CrewApp.own]: only opened, with no timer and nothing sent for it.
  */
 fun openAllRoundOf(
     crews: List<Crew>,

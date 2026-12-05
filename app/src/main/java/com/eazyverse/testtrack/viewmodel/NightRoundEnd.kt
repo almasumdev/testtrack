@@ -31,16 +31,19 @@ internal fun NightRound.endAfter(
     notSaved: Int,
     stopAfter: Boolean,
 ): RoundEnd? {
+    // Stops still to run, the member's own app included (it is opened last, by the round itself).
     val left = after.stops.size - after.index - 1
+    // Crew apps still to test: the own app is no test, so the words and the round's last word leave it out.
+    val crewLeft = after.crewLeft
     // The round stops at this app: said as such, or as the round's last word when none is left.
-    val stoppedHere = { if (left > 0) Snack(stoppedAtLine(run.stop.label)) else lastLine(after) }
+    val stoppedHere = { if (crewLeft > 0) Snack(stoppedAtLine(run.stop.label)) else lastLine(after) }
     run.endLine?.let { return RoundEnd(it, back = !run.cut) }
     if (run.cut) {
         // Without the control, coming back is how the round moves on; with it, the round stops here.
         val goesOn = window == null && left > 0 && result.end in GOES_ON_AFTER_RETURN && !stopAfter
         if (!goesOn) {
             // Cancelled or backed out before the app opened: nothing was timed, so no "open 0s" line.
-            val line = if (!run.seen && result.end == StopEnd.SHORT) stoppedHere() else cutLine(run.stop, result, after, left)
+            val line = if (!run.seen && result.end == StopEnd.SHORT) stoppedHere() else cutLine(run.stop, result, after, crewLeft)
             return RoundEnd(line, back = false)
         }
         // Two apps in a row not saved ends the round even when coming back would have moved it on.

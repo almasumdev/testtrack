@@ -202,14 +202,33 @@ class NightRoundWordsTest {
     }
 
     @Test
-    fun `nothing is said of how the own app went when a round is cut there`() {
-        val me = RoundStore.Stop("me", "com.me", "Mine", own = true)
-        val stops = listOf(RoundStore.Stop("s1", "com.a", "A"), me)
-        val round = RoundStore.Round(stops, 1, 5L, ended = ended(StopEnd.COUNTED, StopEnd.SKIPPED))
-        assertNull(cutLine(me, StopResult("Mine", StopEnd.SKIPPED), round, 0))
-        assertNull(cutLine(me, StopResult("Mine", StopEnd.SHORT, ms = 3_000L), round, 0))
-        val mid = cutLine(me, StopResult("Mine", StopEnd.SKIPPED), round, 1)
-        assertEquals("Stopped at Mine. Tap Open all to go on.", mid?.text)
+    fun `the control counts the crew apps only, the own app left out`() {
+        val stops =
+            listOf(
+                RoundStore.Stop("s1", "com.a", "A"),
+                RoundStore.Stop("s2", "com.b", "B"),
+                RoundStore.Stop("me", "com.me", "Mine", own = true),
+            )
+        val first = RoundStore.Round(stops, 0, 5L)
+        assertEquals(2, first.crewTotal)
+        assertEquals(0, first.crewIndex)
+        assertEquals(1, first.crewLeft)
+        // The last crew app is 2/2 with nothing left to test, though the own app still follows it.
+        val last = first.copy(index = 1)
+        assertEquals(2, last.crewTotal)
+        assertEquals(1, last.crewIndex)
+        assertEquals(0, last.crewLeft)
+        // With no own app the counts are the round's own.
+        val plain = RoundStore.Round(stops.take(2), 1, 5L)
+        assertEquals(2, plain.crewTotal)
+        assertEquals(0, plain.crewLeft)
+    }
+
+    @Test
+    fun `cutting the last crew app says the round's last word, not a stop`() {
+        val stops = listOf(RoundStore.Stop("s1", "com.a", "A"), RoundStore.Stop("me", "com.me", "Mine", own = true))
+        val round = RoundStore.Round(stops, 0, 5L, ended = ended(StopEnd.COUNTED))
+        assertNull(cutLine(stops[0], StopResult("A", StopEnd.COUNTED), round, round.crewLeft))
     }
 
     @Test

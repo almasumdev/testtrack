@@ -3,6 +3,7 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Clock
@@ -376,6 +378,10 @@ private fun TestersCard(
         },
         status,
         extra = {
+            if (!finished && mine.packageName.isNotBlank() && !actions.isInstalled(mine.packageName)) {
+                Spacer(Modifier.height(12.dp))
+                NotHereRow { actions.onInstall(mine) }
+            }
             Spacer(Modifier.height(14.dp))
             val fill =
                 if (!finished) {
@@ -394,6 +400,15 @@ private fun TestersCard(
             Secondary("See who tested it", Modifier.fillMaxWidth(), onClick = actions.onMembers)
         },
     )
+}
+
+/** Your own app is not on this phone: the way to Play, so Open all can include it. */
+@Composable
+private fun NotHereRow(onInstall: () -> Unit) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text("Not on this phone", Modifier.weight(1f), style = MaterialTheme.typography.bodySmall, color = Tt.colors.text3)
+        RowPill("Install", PillKind.SOFT, onClick = onInstall)
+    }
 }
 
 /**

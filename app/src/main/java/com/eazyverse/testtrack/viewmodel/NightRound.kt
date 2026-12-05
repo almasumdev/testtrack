@@ -149,6 +149,7 @@ object NightRound {
                     val stop = now.current ?: return@launch finish(context, lastLine(now), back = true)
                     // Past midnight the round's nights are the old one's: stop here, and open the round again.
                     if (newNightFor(stop, now.startedAt)) return@launch finish(context, Snack(NEW_NIGHT_LINE), back = true)
+                    if (stop.own) return@launch finishWithOwn(context, now, stop)
                     if (!UsageRepo.hasAccess(context)) return@launch finish(context, Snack(USAGE_OFF_LINE, SnackTone.ERROR), back = true)
                     val run = newRun(context, stop, pictures)
                     // Asked to stop while the usage was read: `live` was still the last app, which was already recorded.
@@ -174,16 +175,31 @@ object NightRound {
                     round = after
                     RoundStore.save(context, after)
                     if (holds(run) && result.end in HELD && run.endLine == null) hold(context, run)
-                    // The member's own app is no test: it never feeds a streak.
-                    if (!stop.own) {
-                        streak = if (result.end == StopEnd.NOT_OPENED) streak + 1 else 0
-                        notSaved = if (result.end == StopEnd.NOT_SAVED) notSaved + 1 else 0
-                    }
+                    streak = if (result.end == StopEnd.NOT_OPENED) streak + 1 else 0
+                    notSaved = if (result.end == StopEnd.NOT_SAVED) notSaved + 1 else 0
                     endAfter(run, result, after, streak, notSaved, stopAfter)?.let { return@launch finish(context, it.line, it.back) }
-                    between = cutLine(stop, result, after, after.stops.size - after.index - 1)
+                    between = cutLine(stop, result, after, after.crewLeft)
                     moveOn(context, after)
                 }
             }
+    }
+
+    /**
+     * The round's last stop is the member's own app: the control goes, TestTrack only opens the app
+     * (counted on the phone, nothing sent) and the round ends with its closing line. TestTrack is
+     * not brought forward, so the app stays up for the member to come back from on their own.
+     */
+    private fun finishWithOwn(
+        context: Context,
+        now: RoundStore.Round,
+        stop: RoundStore.Stop,
+    ) {
+        window?.hide()
+        val result = openOwn(context, stop)
+        val after = now.copy(ended = now.ended + RoundStore.Ended.of(result, now.index))
+        round = after
+        RoundStore.save(context, after)
+        finish(context, lastLine(after), back = false)
     }
 
     /** On to the next app. A page TestTrack came back to hears nothing, and reloads. */
@@ -227,8 +243,8 @@ object NightRound {
         val takesPicture = pictures && run.stop.pictured
         window?.state(
             run.stop,
-            now.index,
-            now.stops.size,
+            now.crewIndex,
+            now.crewTotal,
             run.shownMs,
             run.paused,
             picture,
@@ -397,7 +413,7 @@ object NightRound {
                 if (current == null || current.startedAt != saved.startedAt) return@launch
                 round = after
                 RoundStore.save(app, after)
-                val left = after.stops.size - after.index - 1
+                val left = after.crewLeft
                 val next = after.stops.getOrNull(after.index + 1)
                 when {
                     endLine != null -> finishRestore(app, say, endLine)

@@ -61,15 +61,6 @@ object RoundRules {
      */
     const val OWN_RESUME_MS = 1_000L
 
-    /**
-     * How the member's own app, the round's reminder, ends once it is done: counted on the phone
-     * when its timer ran [countMs], otherwise short. Nothing of it goes to the server.
-     */
-    fun ownEnd(
-        ranMs: Long,
-        countMs: Long,
-    ) = if (ranMs >= countMs) StopEnd.COUNTED else StopEnd.SHORT
-
     /** How many apps a round left out. */
     fun skippedLead(count: Int) = if (count == 1) "1 app skipped." else "$count apps skipped."
 

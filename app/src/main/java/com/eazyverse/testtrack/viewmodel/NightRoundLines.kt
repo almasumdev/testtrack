@@ -132,15 +132,9 @@ internal fun cutLine(
     after: RoundStore.Round,
     left: Int,
 ): Snack? {
-    if (result.end == StopEnd.SHORT && !stop.own) return shortLine(stop, Outcome.Short(result.ms))
+    if (result.end == StopEnd.SHORT) return shortLine(stop, Outcome.Short(result.ms))
     if (left == 0) return lastLine(after)
-    // The member's own app is no test: nothing is said of how it went.
-    val first =
-        when {
-            stop.own -> null
-            result.end == StopEnd.REFUSED -> result.reason
-            else -> stopLine(result)
-        }
+    val first = if (result.end == StopEnd.REFUSED) result.reason else stopLine(result)
     return Snack(listOfNotNull(first?.takeIf { it.isNotBlank() }, stoppedAtLine(stop.label)).joinToString(" "))
 }
 

@@ -141,20 +141,32 @@ private suspend fun send(
     }
 
 /**
- * The member's own app, done: it counts on this phone only, kept in [VisitProgress] so a second
- * Open all does not time it again today. No visit is sent and no picture is taken. [entry] is
- * tonight's progress, null for a round from before it was kept.
+ * The member's own app, done: it counts on this phone only, kept in [VisitProgress]. No visit is
+ * sent and no picture is taken. [entry] is tonight's progress, null when none was kept.
  */
 internal fun keepOwn(
     context: Context,
     stop: RoundStore.Stop,
     entry: VisitProgress.Entry?,
-    ranMs: Long,
 ): StopResult {
     val base = entry ?: VisitProgress.Entry(progressKey(stop), LocalDate.now().toString(), System.currentTimeMillis())
-    val end = if (base.recorded) StopEnd.COUNTED else RoundRules.ownEnd(ranMs, NightRound.COUNT_MS)
-    if (end == StopEnd.COUNTED && !base.recorded) VisitProgress.put(context, base.copy(ranMs = ranMs, recorded = true))
-    return StopResult(stop.label, end, ms = ranMs)
+    if (!base.recorded) VisitProgress.put(context, base.copy(recorded = true))
+    return StopResult(stop.label, StopEnd.COUNTED, ms = base.ranMs)
+}
+
+/**
+ * Opens the member's own app, last in the round, and counts it on the phone. No timer and no
+ * control over it. One that cannot be opened counts for nothing and is not told of.
+ */
+internal fun openOwn(
+    context: Context,
+    stop: RoundStore.Stop,
+): StopResult {
+    val entry = VisitProgress.get(context, progressKey(stop))
+    return when (InstalledApps.openForRound(context, stop.packageName)) {
+        InstalledApps.Opened.Yes -> keepOwn(context, stop, entry)
+        else -> StopResult(stop.label, StopEnd.NOT_INSTALLED)
+    }
 }
 
 /** Puts a picture on the send queue for [stop]; one crew visit, one picture. */
@@ -179,7 +191,7 @@ internal suspend fun NightRound.restoredResult(
     today: Long,
 ): Pair<StopResult, Snack?>? {
     val entry = VisitProgress.get(app, progressKey(stop))
-    if (stop.own) return keepOwn(app, stop, entry, entry?.ranMs ?: 0L) to null
+    if (stop.own) return keepOwn(app, stop, entry) to null
     // Its picture went with the process, so a counted crew app of a picture round has none.
     val counted = if (stop.pictured && saved.pictures) StopEnd.COUNTED_NO_PICTURE else StopEnd.COUNTED
     // Counted already tonight (an older build kept that as the held mark): the visit is not sent again.

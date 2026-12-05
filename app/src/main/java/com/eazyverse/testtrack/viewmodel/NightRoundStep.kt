@@ -373,7 +373,6 @@ private suspend fun NightRound.save(
     run: StopRun,
 ): StopResult? {
     val stop = run.stop
-    if (stop.own) return keepOwn(context, stop, run.entry, run.ranMs)
     if (run.pictureOnly) return pictureResult(context, run)
     // The whole day's use of the app, the tester's own included, as the visit's seconds.
     val since = startOfToday()
