@@ -35,9 +35,6 @@ import kotlinx.coroutines.withTimeoutOrNull
 /** Said when a tapped quote's message was deleted, or is no longer kept. */
 private const val GONE_LINE = "That message is gone."
 
-/** The offline snack's key: it stays until the chat is back, or the page is gone. */
-internal const val OFFLINE = "chat-offline"
-
 /**
  * One crew's chat: what is held of it, the poll that keeps it current while it is on screen, and
  * what is being written.
@@ -153,6 +150,12 @@ class CrewChatViewModel : ViewModel() {
     /** Ids with a send in flight, so one line never has two posts at once. */
     internal val posting = mutableSetOf<String>()
 
+    /** The queue is being sent, oldest first: see CrewChatQueue.kt. */
+    internal var draining = false
+
+    /** The app, for a queued picture sent after a restart. Set when the chat comes on screen. */
+    internal var app: Context? = null
+
     /** Where the read mark stands and should go: see ChatReadMark.kt. */
     internal val read = ChatReadMark()
 
@@ -161,8 +164,14 @@ class CrewChatViewModel : ViewModel() {
     val cacheChecked: Boolean get() = keep.checked
     val fromCache: Boolean get() = keep.fromCache
 
+    /** Reads are failing: the strip says so, and what is written waits in the queue. */
+    val offline: Boolean get() = keep.offline
+
     /** The server has answered this time: until then what shows may be old, so nothing can be sent. */
     val ready: Boolean get() = keep.ready
+
+    /** Sending is on: the server answered, or a kept chat stands in and a send waits in the queue if it cannot go. */
+    val canSendNow: Boolean get() = keep.ready || keep.fromCache
 
     internal var cursor = 0L
     internal var loaded = false
@@ -211,6 +220,7 @@ class CrewChatViewModel : ViewModel() {
     ) {
         bind(id)
         if (crewId.isBlank()) return
+        app = context.applicationContext
         ChatSignals.openCrew = crewId
         ChatNotifications.cancel(context.applicationContext, crewId)
         if (poller?.isActive == true) return
@@ -322,6 +332,7 @@ class CrewChatViewModel : ViewModel() {
         cached: Boolean = false,
     ) {
         if (page.people.isNotEmpty()) people = page.people.associate { it.seatId to it.toPerson() }
+        adoptSeat()
         state = ChatState.of(page.state).takeIf { it != ChatState.OFF } ?: ChatState.OPEN
         canPost = page.canPost
         whyNot = page.whyNot
@@ -456,8 +467,6 @@ class CrewChatViewModel : ViewModel() {
 
     override fun onCleared() {
         stop()
-        // Offline is about this chat: it goes with the page.
-        Snacks.dismiss(OFFLINE)
         super.onCleared()
     }
 }

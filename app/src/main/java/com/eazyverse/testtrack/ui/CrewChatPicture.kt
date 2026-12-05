@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import coil.request.ImageRequest
+import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.ImageOff
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RotateCcw
@@ -115,6 +116,7 @@ internal fun ChatPictureBubble(
                                 trackColor = Color.Transparent,
                             )
                         }
+                    SendState.QUEUED -> OverMark { Icon(Lucide.Clock, "Waiting to send", Modifier.size(22.dp), tint = t.onPhoto) }
                     SendState.FAILED -> OverMark { Icon(Lucide.RotateCcw, "Try again", Modifier.size(22.dp), tint = t.onPhoto) }
                     SendState.SENT -> Unit
                 }

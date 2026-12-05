@@ -224,16 +224,25 @@ internal fun FailedRow(
     }
 }
 
-/** Under your own message: "Sending" with a small clock while it goes, "Sent" on your newest once it has. */
+/** Under your own message: "Sending" with a small clock while it goes, "Sends when you are back online" while it waits in the queue, "Sent" on your newest once it has. */
 @Composable
-internal fun SendNote(sending: Boolean) {
+internal fun SendNote(
+    sending: Boolean,
+    queued: Boolean = false,
+) {
     val t = Tt.colors
     Row(Modifier.padding(top = 3.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         if (sending) {
             Icon(Lucide.Clock, null, Modifier.size(12.dp), tint = t.text3)
             Spacer(Modifier.width(4.dp))
         }
-        Text(if (sending) "Sending" else "Sent", style = chatStyle(11.5f, 15f), fontWeight = FontWeight.Medium, color = t.text3)
+        val words =
+            when {
+                queued -> "Sends when you're back online"
+                sending -> "Sending"
+                else -> "Sent"
+            }
+        Text(words, style = chatStyle(11.5f, 15f), fontWeight = FontWeight.Medium, color = t.text3)
     }
 }
 

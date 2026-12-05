@@ -29,3 +29,34 @@ class ChatUnreadTest {
         assertEquals(listOf("f"), ChatThread.unread(lines, 1).map { it.id })
     }
 }
+
+/** The jump pill counts what others wrote after the newest message held when the reader left the bottom. */
+class ChatJumpCountTest {
+    private fun line(
+        id: String,
+        seq: Long,
+        mine: Boolean = false,
+        send: SendState = SendState.SENT,
+    ) = ChatLine(id = id, seq = seq, mine = mine, send = send)
+
+    @Test
+    fun `newest seq ignores lines the server does not have`() {
+        val lines = listOf(line("a", 4), line("b", 7), line("q", 0, mine = true, send = SendState.QUEUED))
+        assertEquals(7L, ChatThread.newestSeq(lines))
+        assertEquals(0L, ChatThread.newestSeq(emptyList()))
+    }
+
+    @Test
+    fun `only others' new messages count, not own or queued ones`() {
+        val left = 7L
+        val lines =
+            listOf(
+                line("a", 7),
+                line("b", 8),
+                line("c", 9, mine = true),
+                line("d", 10),
+                line("q", 0, mine = true, send = SendState.QUEUED),
+            )
+        assertEquals(listOf("b", "d"), ChatThread.unread(lines, left).map { it.id })
+    }
+}

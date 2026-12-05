@@ -80,7 +80,7 @@ object ChatSelect {
             reply = picked.size == 1 && canReply(picked[0], writable),
             copy = picked.any { canCopy(it) },
             delete = delete,
-            removeOnly = delete && picked.all { it.send == SendState.FAILED },
+            removeOnly = delete && picked.all { it.send == SendState.FAILED || it.send == SendState.QUEUED },
             ask = delete && picked.any { it.send == SendState.SENT },
             report = picked.size == 1 && canReport(picked[0]),
         )

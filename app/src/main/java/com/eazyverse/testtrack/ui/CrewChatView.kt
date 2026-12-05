@@ -23,8 +23,10 @@ internal data class ChatView(
     val checked: Boolean = true,
     /** Nothing to show yet and the server has not answered: the skeleton. */
     val loading: Boolean = false,
-    /** The server has answered: until then sending and pictures are off, though the field takes typing. */
+    /** Sending is on: the server has answered, or a saved chat shows and what is written waits for the connection. Until then the field takes typing only. */
     val ready: Boolean = true,
+    /** Reads are failing: the strip under the bar says the chat shown is the saved one. */
+    val offline: Boolean = false,
     /** The chat did not load and nothing kept stands in: the robot, with no composer. */
     val failed: Boolean = false,
     val state: ChatState = ChatState.OPEN,

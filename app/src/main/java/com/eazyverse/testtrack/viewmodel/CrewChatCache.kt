@@ -3,8 +3,6 @@ package com.eazyverse.testtrack.viewmodel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.Wifi
 import com.eazyverse.testtrack.data.AppScope
 import com.eazyverse.testtrack.domain.ChatLimits
 import com.eazyverse.testtrack.domain.ChatLine
@@ -25,13 +23,11 @@ import com.eazyverse.testtrack.net.ApiChatPerson
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.ChatCache
+import com.eazyverse.testtrack.net.ChatOutbox
 import com.eazyverse.testtrack.net.ChatSnapshot
 import com.eazyverse.testtrack.net.chat
 import com.eazyverse.testtrack.ui.Crew
 import com.eazyverse.testtrack.ui.CrewPhase
-import com.eazyverse.testtrack.ui.Snack
-import com.eazyverse.testtrack.ui.SnackTone
-import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -64,6 +60,9 @@ internal class ChatKeep {
     /** The server has answered since the chat opened: before that, nothing can be sent. */
     var ready by mutableStateOf(false)
 
+    /** Reads are failing (a few in a row, or the first with a kept chat showing): the offline strip shows. */
+    var offline by mutableStateOf(false)
+
     /** The messages the server confirmed, as it sent them: what is written back. */
     var wire: List<ApiChatMessage> = emptyList()
 
@@ -80,6 +79,7 @@ internal class ChatKeep {
         saving = null
         checked = false
         fromCache = false
+        offline = false
         ready = false
         wire = emptyList()
         resets = null
@@ -192,14 +192,18 @@ private fun ChatSnapshot.toPage(): ApiChatPage {
 internal suspend fun CrewChatViewModel.restoreCache() {
     val id = crewId
     if (id.isBlank()) return
-    val snapshot = if (keep.sameSession()) withContext(Dispatchers.IO) { ChatCache.read(id) } else null
+    val (snapshot, queued) =
+        if (keep.sameSession()) withContext(Dispatchers.IO) { ChatCache.read(id) to ChatOutbox.read(id) } else null to emptyList()
     if (id != crewId) return
     keep.checked = true
-    if (snapshot == null) return
-    keep.fromCache = true
-    blocked = snapshot.blocked.toSet()
-    apply(snapshot.toPage(), fresh = true, cached = true)
-    loading = false
+    if (snapshot != null) {
+        keep.fromCache = true
+        blocked = snapshot.blocked.toSet()
+        apply(snapshot.toPage(), fresh = true, cached = true)
+        loading = false
+    }
+    // What was written but not sent before the app closed: back on the screen, waiting its turn.
+    restoreQueue(queued)
 }
 
 /**
@@ -223,6 +227,11 @@ internal fun CrewChatViewModel.take(
 ) {
     keep.wire = ChatCache.mergeWire(keep.wire, incoming, reset)
     lines = ChatThread.merge(lines, incoming.map { it.toLine(limits.pictureHours) }, reset).quotedFrom(keep.wire)
+    // A message of ours the server now has (it timed out before the answer came): no second post.
+    if (pending.isNotEmpty() && incoming.any { it.id in pending && it.id !in posting }) {
+        incoming.forEach { if (it.id !in posting) pending.remove(it.id) }
+        persistQueue()
+    }
     if (confirmed) keep.changed(this, fresh = reset, worth = incoming.isNotEmpty() || reset)
 }
 
@@ -244,21 +253,19 @@ private fun ChatQuote.from(source: ApiChatMessage) =
         copy(authorSeatId = source.authorSeatId, excerpt = source.text, picture = source.picture != null, deleted = false)
     }
 
-/** A read answered: back online if it had been said to be offline. */
+/** A read answered: back online if it had been said to be offline, and what waits in the queue goes. */
 internal fun CrewChatViewModel.pollOk() {
-    if (failures >= ChatPolling.OFFLINE_AFTER) {
-        Snacks.show(Snack("Back online.", SnackTone.DONE, key = OFFLINE, icon = Lucide.Wifi))
-    }
     failures = 0
+    keep.offline = false
+    drainQueue()
 }
 
-/** A poll failed: the chat is closed to the reader, or it counts toward the offline note. */
+/** A poll failed: the chat is closed to the reader, or it counts toward the offline strip. */
 internal fun CrewChatViewModel.pollFailed(e: Exception) {
     if (denied(e)) return
     failures++
-    if (failures == ChatPolling.OFFLINE_AFTER) {
-        Snacks.show(Snack("You're offline. The chat catches up once you're back.", SnackTone.OFFLINE, sticky = true, key = OFFLINE))
-    }
+    // With a kept chat showing, the first failed read says so at once; otherwise it takes a few in a row.
+    if (failures >= ChatPolling.OFFLINE_AFTER || (keep.fromCache && !keep.ready)) keep.offline = true
 }
 
 /**
@@ -287,6 +294,7 @@ private fun CrewChatViewModel.denied(e: Exception): Boolean {
     keep.forget(this)
     keep.fromCache = false
     keep.ready = false
+    keep.offline = false
     keep.wire = emptyList()
     lines = emptyList()
     loaded = false

@@ -5,7 +5,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,10 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -25,7 +20,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,12 +37,10 @@ import com.composables.icons.lucide.BellOff
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.domain.ChatLine
 import com.eazyverse.testtrack.domain.ChatPerson
-import com.eazyverse.testtrack.domain.ChatRow
 import com.eazyverse.testtrack.domain.ChatSelect
 import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.domain.ChatState
 import com.eazyverse.testtrack.domain.ChatThread
-import com.eazyverse.testtrack.domain.SendState
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -117,7 +109,8 @@ fun CrewChatScreen(
             crewName = name,
             checked = vm.cacheChecked,
             loading = vm.cacheChecked && !vm.ready && vm.lines.isEmpty() && !vm.failed,
-            ready = vm.ready,
+            ready = vm.canSendNow,
+            offline = vm.offline,
             failed = vm.failed && !vm.fromCache,
             state = vm.state,
             canPost = vm.canPost,
@@ -297,6 +290,7 @@ internal fun CrewChatBody(
                             },
                     ) { if (!view.failed) ChatMenu(view, actions) }
                 }
+                if (view.offline && !view.failed) OfflineStrip()
             }
         },
         bottomBar = {
@@ -343,66 +337,6 @@ private fun ChatEmpty(
             Spacer(Modifier.weight(1f))
         }
     }
-}
-
-/** The thread, newest at the bottom, reading older pages as it is scrolled up. */
-@Composable
-private fun ChatThreadList(
-    view: ChatView,
-    actions: ChatActions,
-) {
-    val state = rememberLazyListState()
-    val rows = view.rows.asReversed()
-    val nearTop by remember {
-        derivedStateOf {
-            val info = state.layoutInfo
-            val last = info.visibleItemsInfo.lastOrNull()?.index ?: 0
-            info.totalItemsCount > 0 && last >= info.totalItemsCount - 3
-        }
-    }
-    LaunchedEffect(nearTop, rows.size) { if (nearTop) actions.onLoadOlder() }
-    // Something new at the bottom: follow it when the reader was there, or when it is their own.
-    val newest = view.rows.lastOrNull()
-    LaunchedEffect(newest?.key) {
-        val own = (newest as? ChatRow.Line)?.line?.mine == true
-        if (own || state.firstVisibleItemIndex <= 1) state.animateScrollToItem(0)
-    }
-    // How far down the reader has read: the newest message in view, or null at the bottom.
-    val seen by remember(rows) { derivedStateOf { newestInView(state, rows) } }
-    LaunchedEffect(seen) { actions.onSeen(seen) }
-    // A tapped quote: the original moves to the middle, then lights up.
-    var flash by remember { mutableStateOf<ChatJump?>(null) }
-    JumpWhenAsked(state, rows, view.jump) { flash = it }
-    val shown = if (flash == null) view else view.copy(flash = flash)
-    LazyColumn(
-        Modifier.fillMaxSize(),
-        state = state,
-        reverseLayout = true,
-        // Offline stays over the thread, so the newest message ends above it.
-        contentPadding = PaddingValues(start = ChatGutter, end = ChatGutter, top = 4.dp, bottom = 10.dp + snackRoom()),
-    ) {
-        items(rows, key = { it.key }) { row -> ChatRowView(row, shown, actions) }
-        if (view.loadingOlder) item(key = "older") { ChatOlderSkeleton() }
-    }
-}
-
-/**
- * The seq of the newest message in view while the list is scrolled up, so the read mark goes no
- * further than the reader has seen. Null at the bottom (the list is reversed, so row 0 is the newest).
- */
-private fun newestInView(
-    state: LazyListState,
-    rows: List<ChatRow>,
-): Long? {
-    val infos = state.layoutInfo.visibleItemsInfo
-    val shown = infos.map { it.index }.sorted()
-    if (shown.isEmpty() || shown.first() == 0) return null
-    val seq =
-        shown.firstNotNullOfOrNull { i ->
-            val line = (rows.getOrNull(i) as? ChatRow.Line)?.line
-            line?.seq?.takeIf { line.seq > 0 && line.send == SendState.SENT }
-        }
-    return seq ?: 0L
 }
 
 /** Why the composer is not there, in words. */

@@ -252,6 +252,7 @@ internal fun ChatMessage(
                 when {
                     line.send == SendState.FAILED -> FailedRow(line, actions)
                     line.send == SendState.SENDING -> SendNote(sending = true)
+                    line.send == SendState.QUEUED -> SendNote(sending = true, queued = true)
                     row.newestMine && line.mine && !line.deleted -> SendNote(sending = false)
                 }
             }

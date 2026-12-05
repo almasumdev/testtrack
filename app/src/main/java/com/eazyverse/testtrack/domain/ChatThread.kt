@@ -88,7 +88,11 @@ data class ChatPicture(
     val local: String = "",
 )
 
-enum class SendState { SENT, SENDING, FAILED }
+/**
+ * SENDING is a try in flight; QUEUED waits for the connection and goes by itself once it is back;
+ * FAILED was refused for good (or could not go) and waits for the person to try again or remove it.
+ */
+enum class SendState { SENT, SENDING, QUEUED, FAILED }
 
 /** One line of the chat as the phone holds it. */
 data class ChatLine(
@@ -171,6 +175,9 @@ object ChatThread {
         val waiting = current.filter { it.send != SendState.SENT && it.id !in byId }
         return sent + waiting
     }
+
+    /** The newest seq held of what the server has; 0 with nothing held. */
+    fun newestSeq(lines: List<ChatLine>): Long = lines.filter { it.send == SendState.SENT }.maxOfOrNull { it.seq } ?: 0L
 
     /** The oldest seq held, for asking for the page before it; null with nothing held. */
     fun oldest(lines: List<ChatLine>): Long? = lines.filter { it.send == SendState.SENT && it.seq > 0 }.minOfOrNull { it.seq }

@@ -17,9 +17,7 @@ import com.eazyverse.testtrack.domain.SendState
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiChatLeft
 import com.eazyverse.testtrack.net.ApiError
-import com.eazyverse.testtrack.net.ChatPostIn
 import com.eazyverse.testtrack.net.deleteChat
-import com.eazyverse.testtrack.net.sendChat
 import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -28,7 +26,10 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.Instant
 
-/** What a line still unsent needs to go again: the same id, so a repeated try is the same message. */
+/**
+ * What a line still unsent needs to go again: the same id and words, so a repeated try is the same
+ * message. It is also what the outbox file keeps (see CrewChatQueue.kt).
+ */
 internal data class ChatPending(
     val text: String,
     val replyTo: String?,
@@ -36,6 +37,10 @@ internal data class ChatPending(
     val pictureId: String? = null,
     val pictureUri: String? = null,
     val pictureSent: Boolean = false,
+    /** What the line shows of its mentions and its quote, to draw it again after a restart. */
+    val mentions: List<ChatMention> = emptyList(),
+    val quote: ChatQuote? = null,
+    val at: Instant = Instant.now(),
 )
 
 /** A line written here before the server has it. */
@@ -67,9 +72,25 @@ internal fun CrewChatViewModel.local(
     send = SendState.SENDING,
 )
 
-/** The words written, sent: shown at once as sending, then as the server keeps them. */
+/** [line] as a retry needs it: its words, mentions and quote as the line shows them. */
+private fun CrewChatViewModel.pendingOf(
+    line: ChatLine,
+    text: String,
+    picture: ChatPicture? = null,
+    pictureUri: String? = null,
+) = ChatPending(
+    text = text,
+    replyTo = replyTo?.id,
+    pictureId = picture?.id,
+    pictureUri = pictureUri,
+    mentions = line.mentions,
+    quote = line.quote,
+    at = line.at ?: Instant.now(),
+)
+
+/** The words written, sent: shown at once as sending (or waiting for the connection), then as the server keeps them. */
 fun CrewChatViewModel.send() {
-    if (!ChatAllowance.canSend(draft, problem, messagesLeft, canPost, ready)) return
+    if (!ChatAllowance.canSend(draft, problem, messagesLeft, canPost, canSendNow)) return
     if (rulesNeeded) {
         // Agree to the rules first; the words stay in the field until then.
         askRules(then = { send() })
@@ -78,16 +99,17 @@ fun CrewChatViewModel.send() {
     val id = ServerUpload.newId()
     val text = draft.toWire()
     val line = local(id, text)
-    pending[id] = ChatPending(text, replyTo?.id)
+    pending[id] = pendingOf(line, text)
     lines = lines + line
     clearDraft()
-    post(id)
+    submit(id)
 }
 
 /**
  * An edited picture and its caption, sent as one message. The JPEG is kept in the cache under the
- * picture's id, so the line shows it at once and a failed send can go again. It goes through the
- * same picture pipeline as the night's pictures, then as a message. False when it cannot go now.
+ * picture's id, so the line shows it at once and a try later (or after a restart) can go again: the
+ * server takes the same picture id twice as one picture. It goes through the same picture pipeline
+ * as the night's pictures, then as a message. False when it cannot go now.
  */
 suspend fun CrewChatViewModel.sendPicture(
     context: Context,
@@ -95,9 +117,9 @@ suspend fun CrewChatViewModel.sendPicture(
     caption: ChatDraft,
 ): Boolean {
     val captionProblem = ChatAllowance.problem(caption, limits, packages)
-    if (!ChatAllowance.canPickPicture(captionProblem, messagesLeft, picturesLeft, canPost, ready)) {
+    if (!ChatAllowance.canPickPicture(captionProblem, messagesLeft, picturesLeft, canPost, canSendNow)) {
         when {
-            !ready -> Snacks.info("Still loading the chat. Try again in a moment.")
+            !canSendNow -> Snacks.info("Still loading the chat. Try again in a moment.")
             !canPost ->
                 Snacks.info(
                     when (whyNot) {
@@ -120,11 +142,12 @@ suspend fun CrewChatViewModel.sendPicture(
     // The caption becomes the draft for a moment, so the line carries its mentions.
     edit(caption)
     val text = draft.toWire()
-    val line = local(id, text, ChatPicture(pictureId, local = uri))
-    pending[id] = ChatPending(text, replyTo?.id, pictureId, uri)
+    val picture = ChatPicture(pictureId, local = uri)
+    val line = local(id, text, picture)
+    pending[id] = pendingOf(line, text, picture, uri)
     lines = lines + line
     clearDraft()
-    post(id, app)
+    submit(id, app)
     return true
 }
 
@@ -144,7 +167,7 @@ private fun keepPicture(
  * The bytes of a picture waiting to go: an edited one as it was kept, anything else made ready
  * again. A kept file over the server's cap is drawn again under it, since a 413 is final.
  */
-private fun pictureBytes(
+internal fun pictureBytes(
     context: Context,
     uri: Uri,
 ): ByteArray {
@@ -159,8 +182,8 @@ fun CrewChatViewModel.retry(
     context: Context,
 ) {
     if (line.send != SendState.FAILED || pending[line.id] == null) return
-    lines = lines.map { if (it.id == line.id) it.copy(send = SendState.SENDING, error = "") else it }
-    post(line.id, context.applicationContext)
+    mark(line.id, SendState.SENDING)
+    submit(line.id, context.applicationContext)
 }
 
 /** One of your own messages, gone for everyone. Its row stays as a deleted line. */
@@ -170,6 +193,7 @@ fun CrewChatViewModel.delete(line: ChatLine) {
         // Never reached the server: it only has to go from here.
         pending.remove(line.id)
         lines = lines.filterNot { it.id == line.id }
+        persistQueue()
         return
     }
     viewModelScope.launch {
@@ -190,41 +214,16 @@ internal fun CrewChatViewModel.post(
     id: String,
     context: Context? = null,
 ) {
-    val job = pending[id] ?: return
+    if (pending[id] == null) return
     if (!posting.add(id)) return
+    val crew = crewId
     // Not the view model's own scope: leaving the chat must not cancel a send under way. The id is
     // reused on a retry, so it finishing on its own is safe. The state it writes goes to this view
     // model, which nobody reads once it is cleared; its poll wake-up is a plain channel send.
     val sending =
         AppScope.main.launch {
             try {
-                var pictureId = job.pictureId
-                if (pictureId != null && !job.pictureSent) {
-                    val uri = Uri.parse(requireNotNull(job.pictureUri))
-                    val app = requireNotNull(context)
-                    // A volunteer's "seat" in the chat is their volunteer id, which is no seat: the crew goes instead.
-                    val seat = people.values.firstOrNull { it.mine && !it.volunteer }?.seatId
-                    pictureId =
-                        ServerUpload.send(
-                            pictureId,
-                            ServerUpload.CHAT,
-                            "image/jpeg",
-                            seatId = seat,
-                            crewId = if (seat == null) crewId else null,
-                            remint = { fresh -> pending[id] = job.copy(pictureId = fresh) },
-                        ) { pictureBytes(app, uri) }
-                    pending[id] = (pending[id] ?: job).copy(pictureId = pictureId, pictureSent = true)
-                }
-                val sent = Api.sendChat(crewId, ChatPostIn(id, job.text, job.replyTo, pictureId))
-                pending.remove(id)
-                limits = sent.limits.toLimits()
-                left(sent.left)
-                take(listOf(sent.message))
-                pollSoon()
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                failed(id, e, context)
+                attempt(id, crew, context)
             } finally {
                 posting.remove(id)
             }
@@ -236,45 +235,55 @@ internal fun CrewChatViewModel.post(
  * The rules are agreed to: the line that was waiting goes, moved back to sending. A line that was
  * removed, already sent or already on its way is left alone, so nothing is posted twice or back.
  */
-private fun CrewChatViewModel.resumeAfterRules(
-    id: String,
-    context: Context?,
-) {
+private fun CrewChatViewModel.resumeAfterRules(id: String) {
     if (pending[id] == null || id in posting) return
     if (lines.none { it.id == id && it.send != SendState.SENT }) return
-    lines = lines.map { if (it.id == id) it.copy(send = SendState.SENDING, error = "") else it }
-    post(id, context)
+    mark(id, SendState.SENDING)
+    post(id)
 }
 
-/** The line stays, marked not sent, with what the server said when it is worth saying. */
-private fun CrewChatViewModel.failed(
+/**
+ * A try that did not go. A failure a later try can cure puts the line in the queue; a refusal
+ * stays on the bubble, with what the server said when it is worth saying, for the person to act on.
+ */
+internal fun CrewChatViewModel.failed(
     id: String,
     e: Exception,
-    context: Context?,
-) {
+): SendOutcome {
+    if (pending[id] == null) return SendOutcome.REFUSED
     val error = e as? ApiError
     if (error?.code == "chat_rules_needed") {
-        rulesRefused(id, error, context)
-        return
+        rulesRefused(id, error)
+        return SendOutcome.RULES
+    }
+    if (e.sendIsTransient()) {
+        mark(id, SendState.QUEUED)
+        persistQueue()
+        return SendOutcome.QUEUED
     }
     val why =
-        when (error?.code) {
-            "chat_limit" -> {
+        when {
+            error?.code == "chat_limit" -> {
                 val kind = error.details["kind"]
                 val left = ApiChatLeft(messages = messagesLeft, pictures = picturesLeft)
                 left(if (kind == "pictures") left.copy(pictures = 0) else left.copy(messages = 0))
                 if (kind == "pictures") "No pictures left today." else "No messages left today."
             }
-            "link_not_allowed" -> "Links can't be sent here."
-            "chat_closed", "chat_gone", "chat_paused", "chat_off" -> {
+            error?.code == "link_not_allowed" -> "Links can't be sent here."
+            error?.code in CLOSED_CODES -> {
                 pollSoon()
-                error.message
+                error?.message.orEmpty()
             }
-            null -> ""
-            else -> error.message
+            error != null -> error.message
+            e is PictureLost -> e.message.orEmpty()
+            else -> ""
         }
-    lines = lines.map { if (it.id == id) it.copy(send = SendState.FAILED, error = why) else it }
+    mark(id, SendState.FAILED, why)
+    persistQueue()
+    return SendOutcome.REFUSED
 }
+
+private val CLOSED_CODES = setOf("chat_closed", "chat_gone", "chat_paused", "chat_off")
 
 /**
  * The server wants the rules agreed to first. The line stays as sending while they are asked, goes
@@ -283,16 +292,16 @@ private fun CrewChatViewModel.failed(
 private fun CrewChatViewModel.rulesRefused(
     id: String,
     error: ApiError,
-    context: Context?,
 ) {
     error.details["rules_version"]?.toIntOrNull()?.let { rulesVersion = it }
     rulesNeeded = true
     askRules(
-        then = { resumeAfterRules(id, context) },
+        then = { resumeAfterRules(id) },
         declined = {
             // A line that has since been tried again on its own is on its way: leave it be.
             if (id !in posting && pending[id] != null) {
-                lines = lines.map { if (it.id == id) it.copy(send = SendState.FAILED, error = RULES_DECLINED_LINE) else it }
+                mark(id, SendState.FAILED, RULES_DECLINED_LINE)
+                persistQueue()
             }
         },
     )
