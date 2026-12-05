@@ -69,7 +69,7 @@ internal fun ReviewStartRules(job: ReviewJob) {
         }
         if (job.paced) {
             val days = "${FeedRules.LIVE_FINISH_HOURS / 24} days"
-            ReviewStep(++step, "Send a screenshot within $days.", listOf(days))
+            ReviewStep(++step, "Send a screenshot within $days of your first use.", listOf(days))
         } else {
             ReviewStep(++step, "Send a screenshot within $within hours of installation.", listOf("$within hours"))
         }
