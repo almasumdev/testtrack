@@ -36,6 +36,18 @@ internal object ApiRefresh {
     ): Boolean = expiresAt != null && nowMs > expiresAt - MARGIN_MS
 
     /**
+     * Whether the socket should swap the pair before it opens. Unlike [due], an unknown expiry
+     * counts: a session saved before expiry was tracked could hold a lapsed token that nothing
+     * else would swap, since the socket only learns of it from a refusal. [refused] is a refusal
+     * the last socket just got. Once a swap has run the expiry is known, so this is a one-off.
+     */
+    internal fun socketDue(
+        expiresAt: Long?,
+        nowMs: Long,
+        refused: Boolean,
+    ): Boolean = refused || expiresAt == null || due(expiresAt, nowMs)
+
+    /**
      * Swap the pair before the access token lapses, so the first request after a pause is not
      * refused and sent twice. Does nothing when the expiry is not known or the token is not near
      * it; the 401 path in [Api] still covers those. Blocking: call it from the IO dispatcher, as

@@ -88,4 +88,20 @@ class ApiSessionTest {
         assertTrue(ApiRefresh.ensureFresh())
         assertEquals("a", ApiSession.access)
     }
+
+    @Test fun theSocketSwapsWhenTheExpiryIsUnknownDueOrRefused() {
+        assertTrue(ApiRefresh.socketDue(null, 5_000_000L, refused = false))
+        assertFalse(ApiRefresh.socketDue(1_000_000L, 900_000L, refused = false))
+        assertTrue(ApiRefresh.socketDue(1_000_000L, 970_001L, refused = false))
+        assertTrue(ApiRefresh.socketDue(1_000_000L, 900_000L, refused = true))
+    }
+
+    @Test fun aRefusedSocketTokenIsTheAuthCloseOrARefusedUpgrade() {
+        assertTrue(Live.refusedToken(4401, null))
+        assertTrue(Live.refusedToken(null, 401))
+        assertTrue(Live.refusedToken(null, 403))
+        assertFalse(Live.refusedToken(1000, null))
+        assertFalse(Live.refusedToken(null, 502))
+        assertFalse(Live.refusedToken(null, null))
+    }
 }

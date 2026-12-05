@@ -64,6 +64,19 @@ object Live {
 
     @Volatile private var lostUnexpectedly = false
 
+    // The server refused the token the last socket opened with (close 4401, or a refused upgrade):
+    // the next one swaps the pair first, however long the token should still have had.
+    @Volatile private var authRefused = false
+
+    /** The close code the server uses for a token it will not take. */
+    internal const val AUTH_CLOSE = 4401
+
+    /** Whether the socket ended because the token was refused: that close code, or a refused upgrade. */
+    internal fun refusedToken(
+        code: Int?,
+        httpStatus: Int?,
+    ): Boolean = code == AUTH_CLOSE || httpStatus == 401 || httpStatus == 403
+
     @Synchronized
     fun reset() {
         running?.cancel()
@@ -120,7 +133,9 @@ object Live {
         var pause = 2_000L
         // Ends by cancellation: [stop] and [watch] cancel this job, and every wait below is one.
         while (true) {
-            val token = freshToken() ?: return
+            val refused = authRefused
+            authRefused = false
+            val token = freshToken(refused) ?: return
             val closed = Job()
             // The token in a header, not the address: an address is written into every access log.
             val request =
@@ -179,6 +194,7 @@ object Live {
                         reason: String,
                     ) {
                         if (!closingOnPurpose) lostUnexpectedly = true
+                        if (refusedToken(code, null)) authRefused = true
                         webSocket.close(1000, null)
                         closed.complete()
                     }
@@ -197,6 +213,7 @@ object Live {
                         response: Response?,
                     ) {
                         if (!closingOnPurpose) lostUnexpectedly = true
+                        if (refusedToken(null, response?.code)) authRefused = true
                         closed.complete()
                     }
                 }
@@ -220,11 +237,14 @@ object Live {
     }
 
     /** The current access token, refreshed first if it has lapsed. Null when nobody is signed in. */
-    private suspend fun freshToken(): String? =
+    private suspend fun freshToken(refused: Boolean): String? =
         withContext(Dispatchers.IO) {
-            // Swap the pair if the access token is about to lapse; the socket itself cannot, since
-            // it only learns that from a refusal.
-            ApiRefresh.ensureFresh()
+            val used = ApiSession.access ?: return@withContext null
+            // Swap the pair if the access token is about to lapse, or its lifetime is not known
+            // (an older install), or the server just refused it; the socket itself cannot tell, since
+            // it only learns that from a refusal. Only the token that was used is swapped, so a
+            // request that refreshed meanwhile is not followed by a second swap.
+            if (ApiRefresh.socketDue(ApiSession.expiresAt, System.currentTimeMillis(), refused)) ApiRefresh.quietly(used)
             ApiSession.access
         }
 
