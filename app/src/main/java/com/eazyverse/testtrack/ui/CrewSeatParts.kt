@@ -295,15 +295,46 @@ internal fun IconLine(
     maxLines: Int = Int.MAX_VALUE,
     trailing: (@Composable () -> Unit)? = null,
     trailingWidth: Dp = 24.dp,
+) = MarkedLine(
+    lead = { Icon(icon, null, Modifier.size(iconSize), tint = tint) },
+    leadWidth = iconSize + gap,
+    leadHeight = iconSize,
+    text = text,
+    style = style,
+    color = color,
+    modifier = modifier,
+    textAlign = textAlign,
+    maxLines = maxLines,
+    trailing = trailing,
+    trailingWidth = trailingWidth,
+)
+
+/**
+ * A line whose first glyph is any [lead] mark, in a slot [leadWidth] by [leadHeight], so a wrapped
+ * line runs back to the left edge. [IconLine] is this with an icon.
+ */
+@Composable
+internal fun MarkedLine(
+    lead: @Composable () -> Unit,
+    leadWidth: Dp,
+    leadHeight: Dp,
+    text: AnnotatedString,
+    style: TextStyle,
+    color: Color,
+    modifier: Modifier = Modifier,
+    textAlign: TextAlign? = null,
+    maxLines: Int = Int.MAX_VALUE,
+    trailing: (@Composable () -> Unit)? = null,
+    trailingWidth: Dp = 24.dp,
 ) {
     val density = LocalDensity.current
-    val slot = with(density) { (iconSize + gap).toSp() }
-    val high = with(density) { iconSize.toSp() }
-    val lead =
+    val slot = with(density) { leadWidth.toSp() }
+    val high = with(density) { leadHeight.toSp() }
+    val head =
         LEAD to
             InlineTextContent(Placeholder(slot, high, PlaceholderVerticalAlign.TextCenter)) {
                 Box(Modifier.fillMaxSize()) {
-                    Icon(icon, null, Modifier.size(iconSize).align(Alignment.CenterStart), tint = tint)
+                    Box(Modifier.align(Alignment.CenterStart)) { lead() }
                 }
             }
     val tail =
@@ -315,7 +346,7 @@ internal fun IconLine(
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { mark() }
                 }
         }
-    val inline = listOfNotNull(lead, tail).toMap()
+    val inline = listOfNotNull(head, tail).toMap()
     Text(
         buildAnnotatedString {
             appendInlineContent(LEAD, " ")

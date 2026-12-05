@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
@@ -20,67 +22,72 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.ShieldCheck
+import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.ui.theme.Tt
 
-/** Shared rules; the request-specific requirements and agreement follow separately. */
+/**
+ * Shared rules: the steps that apply to this review, numbered, then what it pays and what a lost
+ * dispute costs. The request-specific requirements and agreement follow separately.
+ */
 @Composable
 internal fun ReviewStartRules(job: ReviewJob) {
     val within = if (job.live) FeedRules.LIVE_CLAIM_HOURS else FeedRules.CLAIM_HOURS
     val useMinutes = ((job.review.neededMs + 59_999L) / 60_000L).coerceAtLeast(1)
     val duration = "$useMinutes " + if (useMinutes == 1L) "minute" else "minutes"
+    var step = 0
     Column(
         Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(ReviewLineGap),
     ) {
         ReviewSectionTitle(Lucide.ShieldCheck, "Before you start")
-        ReviewBullet(
-            body = "Use the app for at least $duration.",
-            highlights = listOf(duration),
-        )
+        ReviewStep(++step, "Use the app for at least $duration.", listOf(duration))
         if (job.paced) {
             val again = "${FeedRules.LIVE_AGAIN_HOURS} hours"
-            ReviewBullet(
-                body = "Come back after $again and use it for $duration more.",
-                highlights = listOf(again, "$duration more"),
-            )
-            val opens = "${FeedRules.LIVE_OPEN_HOURS} hours"
-            ReviewBullet(body = "The review opens $opens after your first $duration.", highlights = listOf(opens))
+            ReviewStep(++step, "Come back after $again and use it for $duration more.", listOf(again, "$duration more"))
         } else if (job.live) {
-            ReviewBullet(
-                body = "Return on another day, at least ${FeedRules.LIVE_RETURN_HOURS} hours later.",
-                highlights = listOf("another day", "${FeedRules.LIVE_RETURN_HOURS} hours"),
+            ReviewStep(
+                ++step,
+                "Return on another day, at least ${FeedRules.LIVE_RETURN_HOURS} hours later.",
+                listOf("another day", "${FeedRules.LIVE_RETURN_HOURS} hours"),
             )
         }
-        ReviewBullet(
-            body = if (job.live) "Give a 5-star review on Play." else "Send useful private feedback to the developer on Play.",
-            highlights = if (job.live) listOf("5-star review") else listOf("private feedback", "developer"),
-        )
+        if (job.live) {
+            val half = strong("No Play review box? Feedback sent here pays half the reward.", "half the reward")
+            val review = "5-star review"
+            val opens = "${FeedRules.LIVE_OPEN_HOURS} hours"
+            val body = if (job.paced) "At $opens, give a $review on Play." else "Give a $review on Play."
+            ReviewStep(++step, body, listOf(opens, review), half, "No Play review box")
+        } else {
+            ReviewStep(
+                ++step,
+                "Send useful private feedback to the developer on Play.",
+                listOf("private feedback", "developer"),
+            )
+        }
         if (job.paced) {
             val days = "${FeedRules.LIVE_FINISH_HOURS / 24} days"
-            ReviewBullet(body = "Send a screenshot within $days of your first $duration.", highlights = listOf(days))
+            ReviewStep(++step, "Send a screenshot within $days.", listOf(days))
         } else {
-            ReviewBullet(
-                body = "Send a screenshot within $within hours of installation.",
-                highlights = listOf("$within hours"),
-            )
+            ReviewStep(++step, "Send a screenshot within $within hours of installation.", listOf("$within hours"))
         }
-        ReviewBullet(
-            body = "Earn ${job.post.reward} tix after approval.",
-            highlights = listOf("${job.post.reward} tix", "after approval"),
-        )
         if (job.live) {
-            ReviewBullet(body = "Keep the app installed until the follow-up check.", highlights = listOf("Keep the app installed"))
-            ReviewBullet(
-                body = "No Play review box? Feedback sent here pays half the reward.",
-                highlights = listOf("half the reward"),
-            )
+            ReviewStep(++step, "Keep the app installed until the follow-up check.")
         }
-        ReviewBullet(
-            lead = "Lost dispute:",
-            body = "No reward; up to ${FeedRules.STAKE} tix deducted.",
-            highlights = listOf("No reward", "${FeedRules.STAKE} tix"),
+        Spacer(Modifier.height(4.dp))
+        ReviewIconLine(
+            Lucide.CircleCheck,
+            Tone.OK,
+            "Earn ${job.post.reward} tix after approval.",
+            listOf("${job.post.reward} tix"),
+        )
+        ReviewIconLine(
+            Lucide.TriangleAlert,
+            Tone.BAD,
+            "Lost dispute: no reward, up to ${FeedRules.STAKE} tix off.",
+            listOf("no reward", "${FeedRules.STAKE} tix"),
         )
     }
 }

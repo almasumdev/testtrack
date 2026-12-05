@@ -22,8 +22,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageCircleQuestion
+import com.composables.icons.lucide.MessageSquareText
+import com.composables.icons.lucide.Pencil
+import com.composables.icons.lucide.Star
+import com.composables.icons.lucide.Type
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** The same star/written/detailed contract the developer selects on Ask for feedback. */
@@ -41,15 +46,17 @@ internal fun DeveloperAsks(job: ReviewJob) {
     val asked = job.post.ask.trim()
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
         ReviewSectionTitle(Lucide.MessageCircleQuestion, "Developer asks")
-        ReviewBullet(body = "$type.", highlights = listOf(type))
+        ReviewIconLine(if (job.live) Lucide.Star else Lucide.Lock, Tone.QUIET, "$type.", listOf(type))
         if (!job.live) {
-            ReviewBullet(
-                body = "Describe what worked and what needs improving.",
-                highlights = listOf("what worked", "what needs improving"),
+            ReviewIconLine(
+                Lucide.Pencil,
+                Tone.QUIET,
+                "Describe what worked and what needs improving.",
+                listOf("what worked", "what needs improving"),
             )
         }
-        if (chars > 0) ReviewBullet(body = "At least $chars characters.", highlights = listOf("$chars characters"))
-        if (asked.isNotEmpty() && asked != GENERAL_ASK) ReviewBullet(lead = "Focus:", body = asked)
+        if (chars > 0) ReviewIconLine(Lucide.Type, Tone.QUIET, "At least $chars characters.", listOf("$chars characters"))
+        if (asked.isNotEmpty() && asked != GENERAL_ASK) ReviewIconLine(Lucide.MessageSquareText, Tone.QUIET, asked, lead = "Focus:")
     }
 }
 
