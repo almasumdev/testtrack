@@ -20,6 +20,10 @@ data class SeatIn(
     @SerialName("app_id") val appId: String? = null,
     /** The owner has ticked the app's two boxes in Play Console; the server enforces them only when this is sent. */
     @SerialName("confirm_boxes") val confirmBoxes: Boolean = false,
+    /** The owner's installed copy, if any. The server keeps the version as the crew's baseline only for a Play install. */
+    @SerialName("version_code") val versionCode: Long? = null,
+    @SerialName("version_name") val versionName: String? = null,
+    val installer: String? = null,
 )
 
 @Serializable

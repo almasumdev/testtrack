@@ -7,6 +7,7 @@ import android.net.Uri
 import android.provider.Settings
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.data.Device
+import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.UsageRepo
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
@@ -47,6 +48,7 @@ fun CrewViewModel.takeSeat(
     if (seating) return
     seating = true
     seatError = null
+    val own = InstalledApps.info(context, packageName).takeIf { it.installed }
     viewModelScope.launch {
         try {
             Api.takeSeat(
@@ -58,6 +60,9 @@ fun CrewViewModel.takeSeat(
                     timezone = TimeZone.getDefault().id,
                     appId = appId,
                     confirmBoxes = true,
+                    versionCode = own?.versionCode,
+                    versionName = own?.versionName,
+                    installer = own?.installer,
                 ),
             )
             // The lobby row shows In or Checking, so nothing is said here.
