@@ -72,3 +72,30 @@ fun waitingOf(
         askedAt = millis(it.checkedAt),
     ).withUpdate(it)
 }
+
+/**
+ * The post to open one of my reviews through. The live one when it is still on the feed;
+ * otherwise rebuilt from the review itself, since a post that has had all its reviews is gone
+ * from the feed but its reviews still need opening. Either way it names the review, so the
+ * page opens that one rather than claiming a new one.
+ */
+fun postOf(
+    posts: List<ApiPost>,
+    review: MyReview,
+): ApiPost =
+    posts.firstOrNull { it.id == review.postId }?.copy(myReviewId = review.id, myState = review.state)
+        ?: ApiPost(
+            id = review.postId,
+            appName = review.appName,
+            packageName = review.packageName,
+            ask = "",
+            isLive = review.isLive,
+            reward = review.reward,
+            reviewsBought = 0,
+            reviewsDone = 0,
+            ownerName = "",
+            mine = false,
+            myReviewId = review.id,
+            myState = review.state,
+            createdAt = "",
+        )

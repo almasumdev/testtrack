@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.video
 
 import android.content.Context
+import android.os.Looper
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -43,6 +44,7 @@ import com.eazyverse.testtrack.ui.TopHud
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.robolectric.Shadows.shadowOf
 
 /**
  * The Circle tab as [com.eazyverse.testtrack.ui.MainShell] lays it out: the header over the page,
@@ -109,7 +111,16 @@ internal fun feedWith(
     ApiCache.onlineForTest = false
     ApiCache.write("/feed/posts", Json.encodeToString(PostPage(posts = posts)), ApiSession.generation)
     assertEquals("kept posts", posts, Api.lastPosts()?.posts)
-    return FeedViewModel()
+    val feed = FeedViewModel()
+    // The kept copy is read off the main thread, so let it land before the first frame.
+    val main = shadowOf(Looper.getMainLooper())
+    val until = System.currentTimeMillis() + 5_000
+    while (feed.posts.isEmpty() && System.currentTimeMillis() < until) {
+        main.idle()
+        Thread.sleep(10)
+    }
+    assertEquals("kept posts drawn", posts, feed.posts)
+    return feed
 }
 
 /**

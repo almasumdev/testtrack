@@ -16,19 +16,29 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiPost
+import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.net.ApiSession
+import com.eazyverse.testtrack.net.PostPage
 import com.eazyverse.testtrack.net.acceptLater
 import com.eazyverse.testtrack.net.check
 import com.eazyverse.testtrack.net.fixPost
+import com.eazyverse.testtrack.viewmodel.FeedKept
+import com.eazyverse.testtrack.viewmodel.FeedPart
 import com.eazyverse.testtrack.viewmodel.LiveReload
 import com.eazyverse.testtrack.viewmodel.PhoneChecks
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.caseOf
 import com.eazyverse.testtrack.viewmodel.myReviewOf
+import com.eazyverse.testtrack.viewmodel.postOf
 import com.eazyverse.testtrack.viewmodel.rejectWithPicture
 import com.eazyverse.testtrack.viewmodel.requestOf
 import com.eazyverse.testtrack.viewmodel.waitingOf
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** Circle's server-backed lists and actions. Reviews, verdicts and tix stay server-authoritative. */
 class FeedViewModel : ViewModel() {
@@ -48,29 +58,8 @@ class FeedViewModel : ViewModel() {
 
     private val notStarted = setOf("claimed", "abandoned", "expired")
 
-    /**
-     * The post to open one of my reviews through. The live one when it is still on the feed;
-     * otherwise rebuilt from the review itself, since a post that has had all its reviews is gone
-     * from the feed but its reviews still need opening. Either way it names the review, so the
-     * page opens that one rather than claiming a new one.
-     */
-    fun postFor(review: MyReview): ApiPost =
-        posts.firstOrNull { it.id == review.postId }?.copy(myReviewId = review.id, myState = review.state)
-            ?: ApiPost(
-                id = review.postId,
-                appName = review.appName,
-                packageName = review.packageName,
-                ask = "",
-                isLive = review.isLive,
-                reward = review.reward,
-                reviewsBought = 0,
-                reviewsDone = 0,
-                ownerName = "",
-                mine = false,
-                myReviewId = review.id,
-                myState = review.state,
-                createdAt = "",
-            )
+    /** The post to open one of my reviews through; see [postOf]. */
+    fun postFor(review: MyReview): ApiPost = postOf(posts, review)
 
     /**
      * This account's own reviews, for the Mine tab, every one taken on, claimed included: a review
@@ -78,9 +67,6 @@ class FeedViewModel : ViewModel() {
      * there as well as being offered on Feedback.
      */
     var mine by mutableStateOf<List<MyReview>>(emptyList())
-        private set
-
-    var tix by mutableStateOf(0)
         private set
 
     var loading by mutableStateOf(true)
@@ -152,31 +138,51 @@ class FeedViewModel : ViewModel() {
     private var cursor: String? = null
     private var paging = false
 
-    /** Offline fallback only; fills empty lists without replacing a server answer. */
-    private fun seedFromPhone(afterFailure: Boolean = false) {
+    /** Lists a server answer has filled, which a kept copy arriving late must never replace. */
+    private val fresh = mutableSetOf<FeedPart>()
+
+    /** The newest load that asked for each list; an older one's answer for it is dropped. */
+    private val newest = mutableMapOf<FeedPart, Int>()
+
+    /**
+     * Fills lists that are still empty from what the phone kept; never replaces a server answer.
+     * The disk is read off the main thread, so the first frame does not wait for it.
+     */
+    private suspend fun seedFromPhone(afterFailure: Boolean = false) {
+        val signedIn = ApiSession.signedIn
+        val kept = withContext(Dispatchers.IO) { FeedKept.read(afterFailure, signedIn) }
         // Kept requests show at once. None kept means the tab waits for the server, so it never
         // says "nobody's asking" from memory and then has a card arrive under the words.
-        if (posts.isEmpty()) {
-            Api.lastPosts(afterFailure)?.takeIf { it.posts.isNotEmpty() }?.let {
+        if (FeedPart.POSTS !in fresh && posts.isEmpty()) {
+            kept.posts?.takeIf { it.posts.isNotEmpty() }?.let {
                 posts = it.posts
                 cursor = it.nextCursor
                 loading = false
             }
         }
-        if (!ApiSession.signedIn) return
-        if (mine.isEmpty()) Api.lastMyReviews(afterFailure)?.let { mine = it.map { r -> myReviewOf(r, ::appNameFor) } }
-        if (waiting.isEmpty()) Api.lastWaiting(afterFailure)?.let { waiting = it.map { r -> waitingOf(r, posts, ::appNameFor) } }
-        if (disputes.isEmpty()) Api.lastDisputes(afterFailure)?.let { disputes = it.map(::caseOf) }
-        if (requests.isEmpty()) Api.lastMyPosts(afterFailure)?.let { requests = it.map(::requestOf) }
+        if (!signedIn) return
+        if (FeedPart.MINE !in fresh && mine.isEmpty()) kept.mine?.let { mine = it.map { r -> myReviewOf(r, ::appNameFor) } }
+        if (FeedPart.WAITING !in fresh && waiting.isEmpty()) {
+            kept.waiting?.let { waiting = it.map { r -> waitingOf(r, posts, ::appNameFor) } }
+        }
+        if (FeedPart.DISPUTES !in fresh && disputes.isEmpty()) kept.disputes?.let { disputes = it.map(::caseOf) }
+        if (FeedPart.REQUESTS !in fresh && requests.isEmpty()) kept.requests?.let { requests = it.map(::requestOf) }
     }
 
     init {
-        seedFromPhone()
+        viewModelScope.launch { seedFromPhone() }
     }
 
     /** Everything the tab shows, fetched together. Safe to call on every resume. */
     fun load(
         context: Context,
+        fromPull: Boolean = false,
+    ) = reload(context, FeedPart.entries.toSet(), fromPull)
+
+    /** Just [parts]: a live update only refetches the lists it touched. */
+    private fun reload(
+        context: Context,
+        parts: Set<FeedPart>,
         fromPull: Boolean = false,
     ) {
         if (fromPull && pulling) return
@@ -185,6 +191,7 @@ class FeedViewModel : ViewModel() {
             seed = newFeedSeed()
         }
         val load = ++loadsStarted
+        parts.forEach { newest[it] = load }
         viewModelScope.launch {
             val startedAt = System.currentTimeMillis()
             try {
@@ -193,36 +200,7 @@ class FeedViewModel : ViewModel() {
                 // content the server was perfectly willing to hand over.
                 val named = ApiAuth.ensure(context)
                 signedOut = !named
-                val page = Api.posts(seed)
-                if (load != loadsStarted) return@launch
-                posts = page.posts
-                cursor = page.next ?: page.nextCursor
-                shuffled = page.next != null || page.nextCursor == null
-                pagedPast = false
-                if (!named) {
-                    tix = 0
-                    mine = emptyList()
-                    waiting = emptyList()
-                    disputes = emptyList()
-                    requests = emptyList()
-                    offline = false
-                    return@launch
-                }
-                tix = Api.me().tix
-                // Each part on its own: one that fails keeps what it had, rather than turning the
-                // whole tab into an offline page when the rest came back fine.
-                part {
-                    val reviews = Api.myReviews()
-                    mine = reviews.map { r -> myReviewOf(r, ::appNameFor) }
-                    PhoneChecks.report(context.applicationContext, reviews)
-                    // A review of yours the developer accepted is a value moment; only fresh answers count.
-                    ReviewMoment.noteAccepted(context, reviews.filter { it.state == "approved" }.map { it.id }.toSet())
-                }
-                // Both duties, fetched with the feed rather than when the tab is opened: the
-                // badge has to be right before anybody looks at it.
-                part { waiting = Api.waiting().map { r -> waitingOf(r, posts, ::appNameFor) } }
-                part { disputes = Api.disputes().map(::caseOf) }
-                part { requests = Api.myPosts().map(::requestOf) }
+                coroutineScope { fetch(context, parts, named, load) }
                 offline = false
             } catch (e: ApiError) {
                 // Only a pull to refresh answers back; a reload on open, resume or live update stays quiet.
@@ -243,6 +221,69 @@ class FeedViewModel : ViewModel() {
                 }
             }
         }
+    }
+
+    /** All the asked-for lists in flight together; the posts are applied first, as the rest name apps from them. */
+    private suspend fun CoroutineScope.fetch(
+        context: Context,
+        parts: Set<FeedPart>,
+        named: Boolean,
+        load: Int,
+    ) {
+        val page = if (FeedPart.POSTS in parts) async { Api.posts(seed) } else null
+        // Each personal part on its own: one that fails keeps what it had, rather than turning the
+        // whole tab into an offline page when the rest came back fine.
+        val reviews = if (named && FeedPart.MINE in parts) async { part { Api.myReviews() } } else null
+        // Both duties, fetched with the feed rather than when the tab is opened: the
+        // badge has to be right before anybody looks at it.
+        val owed = if (named && FeedPart.WAITING in parts) async { part { Api.waiting() } } else null
+        val cases = if (named && FeedPart.DISPUTES in parts) async { part { Api.disputes() } } else null
+        val mineOwn = if (named && FeedPart.REQUESTS in parts) async { part { Api.myPosts() } } else null
+        page?.await()?.let { applyPosts(it, load) }
+        if (!named) {
+            mine = emptyList()
+            waiting = emptyList()
+            disputes = emptyList()
+            requests = emptyList()
+            return
+        }
+        reviews?.await()?.let { applyMine(context, it, load) }
+        owed?.await()?.let { if (took(FeedPart.WAITING, load)) waiting = it.map { r -> waitingOf(r, posts, ::appNameFor) } }
+        cases?.await()?.let { if (took(FeedPart.DISPUTES, load)) disputes = it.map(::caseOf) }
+        mineOwn?.await()?.let { if (took(FeedPart.REQUESTS, load)) requests = it.map(::requestOf) }
+    }
+
+    /** Whether [load] is still the newest to ask for [part]; if so its answer is the server's word on it. */
+    private fun took(
+        part: FeedPart,
+        load: Int,
+    ): Boolean {
+        if (newest[part] != load) return false
+        fresh += part
+        return true
+    }
+
+    private fun applyPosts(
+        page: PostPage,
+        load: Int,
+    ) {
+        if (!took(FeedPart.POSTS, load)) return
+        posts = page.posts
+        cursor = page.next ?: page.nextCursor
+        shuffled = page.next != null || page.nextCursor == null
+        pagedPast = false
+    }
+
+    private suspend fun applyMine(
+        context: Context,
+        reviews: List<ApiReview>,
+        load: Int,
+    ) {
+        if (!took(FeedPart.MINE, load)) return
+        mine = reviews.map { r -> myReviewOf(r, ::appNameFor) }
+        PhoneChecks.report(context.applicationContext, reviews)
+        // A review of yours the developer accepted is a value moment; only fresh answers count.
+        ReviewMoment.noteAccepted(context, reviews.filter { it.state == "approved" }.map { it.id }.toSet())
     }
 
     // The feed's own events, and yours: reviews of your posts, verdicts on yours, tix.
@@ -284,12 +325,12 @@ class FeedViewModel : ViewModel() {
         val from = cursor ?: return
         if (paging || pulling) return
         pagedPast = true
-        val generation = loadsStarted
+        val generation = newest[FeedPart.POSTS]
         paging = true
         viewModelScope.launch {
             try {
                 val page = if (shuffled) Api.posts(seed, after = from) else Api.posts(seed, before = from)
-                if (generation != loadsStarted) return@launch
+                if (generation != newest[FeedPart.POSTS]) return@launch
                 val seen = posts.map { it.id }.toSet()
                 posts = posts + page.posts.filter { it.id !in seen }
                 cursor = if (shuffled) page.next else page.nextCursor
@@ -348,19 +389,20 @@ class FeedViewModel : ViewModel() {
         }
     }
 
-    /** One personal part of the load. An auth refusal still ends the whole load. */
-    private suspend fun part(block: suspend () -> Unit) {
+    /** One personal part: null when it failed and the list keeps what it had. An auth refusal ends the load. */
+    private suspend fun <T> part(block: suspend () -> T): T? =
         try {
             block()
         } catch (e: ApiError) {
             if (e.isAuth) throw e
+            null
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (e: Exception) {
             // Kept as it was; the next load tries again. With no connection on the first load, the kept copy.
             if (e is java.io.IOException && !answered) seedFromPhone(afterFailure = true)
+            null
         }
-    }
 
     /** Accept a review of your app. The reviewer is paid and the post is one closer to done. */
     fun approve(
