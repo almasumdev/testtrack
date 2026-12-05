@@ -172,6 +172,8 @@ class CrewViewModel : ViewModel() {
     var reloading by mutableStateOf(false)
         internal set
 
+    val starts = CrewLoadStarts()
+
     /** Set by [preview]: the crews were put in by hand, and asking the server would replace them. */
     private var previewing = false
 
@@ -235,6 +237,7 @@ class CrewViewModel : ViewModel() {
             return
         }
         val mine = ++loads
+        starts.next()
         reloading = true
         viewModelScope.launch {
             try {

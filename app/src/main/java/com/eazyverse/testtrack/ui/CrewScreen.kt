@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -94,7 +95,7 @@ fun CrewScreen(
     val actions = crewActions(vm, dialogs, onSignIn, onAddToCrew)
     val volunteers = rememberVolunteerSection(vm, onSignIn, onOpenCrew)
     // The asks made of the reader, read as each crew load starts rather than after it: a private.changed event is one.
-    LaunchedEffect(vm.reloading, vm.signedOut) { if (vm.reloading && !vm.signedOut) privates.loadMine() }
+    LaunchedEffect(vm.starts.count, vm.signedOut) { if (vm.starts.count > 0 && !vm.signedOut) privates.loadMine() }
     val privateRun = rememberPrivateRun(vm, privates, onOpenPrivate)
     val invites = if (vm.signedOut) emptyList() else privates.mine.orEmpty().filter { it.state == PrivateState.INVITED }
 
@@ -215,10 +216,13 @@ private fun rememberVolunteerSection(
     val membership = rememberMembership()
     // Read as a crew load starts, or when the tab is opened between loads, not after a load ends.
     var shownTab by remember { mutableStateOf<CrewPhase?>(null) }
-    LaunchedEffect(vm.tab, vm.reloading) {
+    var shownStarts by remember { mutableIntStateOf(vm.starts.count) }
+    LaunchedEffect(vm.tab, vm.starts.count) {
         val opened = shownTab != vm.tab
+        val started = shownStarts != vm.starts.count
         shownTab = vm.tab
-        if (vm.tab == CrewPhase.OPEN && (vm.reloading || opened)) volunteers.load()
+        shownStarts = vm.starts.count
+        if (vm.tab == CrewPhase.OPEN && (started || opened)) volunteers.load()
     }
     return VolunteerSection(
         spots = volunteers.spots,
