@@ -25,12 +25,16 @@ import com.eazyverse.testtrack.net.check
 import com.eazyverse.testtrack.net.fixPost
 import com.eazyverse.testtrack.viewmodel.FeedKept
 import com.eazyverse.testtrack.viewmodel.FeedPart
+import com.eazyverse.testtrack.viewmodel.KeptStamp
 import com.eazyverse.testtrack.viewmodel.LiveReload
 import com.eazyverse.testtrack.viewmodel.PhoneChecks
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
+import com.eazyverse.testtrack.viewmodel.attempt
 import com.eazyverse.testtrack.viewmodel.caseOf
 import com.eazyverse.testtrack.viewmodel.feedPartsFor
+import com.eazyverse.testtrack.viewmodel.firstFailure
 import com.eazyverse.testtrack.viewmodel.myReviewOf
+import com.eazyverse.testtrack.viewmodel.newFeedSeed
 import com.eazyverse.testtrack.viewmodel.postOf
 import com.eazyverse.testtrack.viewmodel.rejectWithPicture
 import com.eazyverse.testtrack.viewmodel.requestOf
@@ -148,11 +152,13 @@ class FeedViewModel : ViewModel() {
 
     /**
      * Fills lists that are still empty from what the phone kept; never replaces a server answer.
-     * The disk is read off the main thread, so the first frame does not wait for it.
+     * Read off the main thread; dropped if the session changed meanwhile, as it is then another account's.
      */
     private suspend fun seedFromPhone(afterFailure: Boolean = false) {
+        val stamp = KeptStamp.take()
         val signedIn = ApiSession.signedIn
         val kept = withContext(Dispatchers.IO) { FeedKept.read(afterFailure, signedIn) }
+        if (!stamp.holds()) return
         // Kept requests show at once. None kept means the tab waits for the server, so it never
         // says "nobody's asking" from memory and then has a card arrive under the words.
         if (FeedPart.POSTS !in fresh && posts.isEmpty()) {
@@ -232,27 +238,29 @@ class FeedViewModel : ViewModel() {
         named: Boolean,
         load: Int,
     ) {
-        val page = if (FeedPart.POSTS in parts) async { Api.posts(seed) } else null
-        // Each personal part on its own: one that fails keeps what it had, rather than turning the
-        // whole tab into an offline page when the rest came back fine.
-        val reviews = if (named && FeedPart.MINE in parts) async { part { Api.myReviews() } } else null
-        // Both duties, fetched with the feed rather than when the tab is opened: the
-        // badge has to be right before anybody looks at it.
-        val owed = if (named && FeedPart.WAITING in parts) async { part { Api.waiting() } } else null
-        val cases = if (named && FeedPart.DISPUTES in parts) async { part { Api.disputes() } } else null
-        val mineOwn = if (named && FeedPart.REQUESTS in parts) async { part { Api.myPosts() } } else null
-        page?.await()?.let { applyPosts(it, load) }
+        // Each is caught where it fails, so one failing cannot cancel the rest; the first failure is raised last.
+        val page = if (FeedPart.POSTS in parts) async { attempt { Api.posts(seed) } } else null
+        val reviews = if (named && FeedPart.MINE in parts) async { attempt { part { Api.myReviews() } } } else null
+        val owed = if (named && FeedPart.WAITING in parts) async { attempt { part { Api.waiting() } } } else null
+        val cases = if (named && FeedPart.DISPUTES in parts) async { attempt { part { Api.disputes() } } } else null
+        val mineOwn = if (named && FeedPart.REQUESTS in parts) async { attempt { part { Api.myPosts() } } } else null
+        val pageResult = page?.await()
+        pageResult?.getOrNull()?.let { applyPosts(it, load) }
         if (!named) {
             mine = emptyList()
             waiting = emptyList()
             disputes = emptyList()
             requests = emptyList()
-            return
         }
-        reviews?.await()?.let { applyMine(context, it, load) }
-        owed?.await()?.let { if (took(FeedPart.WAITING, load)) waiting = it.map { r -> waitingOf(r, posts, ::appNameFor) } }
-        cases?.await()?.let { if (took(FeedPart.DISPUTES, load)) disputes = it.map(::caseOf) }
-        mineOwn?.await()?.let { if (took(FeedPart.REQUESTS, load)) requests = it.map(::requestOf) }
+        val reviewsResult = reviews?.await()
+        val owedResult = owed?.await()
+        val casesResult = cases?.await()
+        val mineOwnResult = mineOwn?.await()
+        reviewsResult?.getOrNull()?.let { applyMine(context, it, load) }
+        owedResult?.getOrNull()?.let { if (took(FeedPart.WAITING, load)) waiting = it.map { r -> waitingOf(r, posts, ::appNameFor) } }
+        casesResult?.getOrNull()?.let { if (took(FeedPart.DISPUTES, load)) disputes = it.map(::caseOf) }
+        mineOwnResult?.getOrNull()?.let { if (took(FeedPart.REQUESTS, load)) requests = it.map(::requestOf) }
+        firstFailure(pageResult, reviewsResult, owedResult, casesResult, mineOwnResult)?.let { throw it }
     }
 
     /** Whether [load] is still the newest to ask for [part]; if so its answer is the server's word on it. */
@@ -489,10 +497,3 @@ class FeedViewModel : ViewModel() {
         }
     }
 }
-
-private fun newFeedSeed(): String =
-    java.util.UUID
-        .randomUUID()
-        .toString()
-        .replace("-", "")
-        .take(16)

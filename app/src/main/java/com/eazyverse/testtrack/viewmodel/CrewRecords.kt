@@ -93,8 +93,9 @@ class CrewRecords(
     init {
         // Drawn from what is kept, read off the main thread, as soon as it is in; the server's answer replaces it.
         scope.launch {
+            val stamp = KeptStamp.take()
             val kept = withContext(Dispatchers.IO) { Api.recentCrewRecords() }
-            if (kept != null && !fresh && !previewing && items == null) {
+            if (kept != null && stamp.holds() && !fresh && !previewing && items == null) {
                 items = kept.items.map { it.toRecord() }
                 stints = kept.volunteering.map { it.toStint() }
             }
@@ -130,8 +131,9 @@ class CrewRecords(
             } catch (_: Exception) {
                 if (stale()) return@launch
                 if (items == null) {
+                    val stamp = KeptStamp.take()
                     val kept = withContext(Dispatchers.IO) { Api.lastCrewRecords(afterFailure = true) }
-                    if (stale()) return@launch
+                    if (stale() || !stamp.holds()) return@launch
                     items = kept?.items?.map { it.toRecord() }
                     kept?.let { stints = it.volunteering.map { s -> s.toStint() } }
                 }

@@ -6,6 +6,7 @@ import com.eazyverse.testtrack.net.ApiMyPost
 import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.net.Live
 import com.eazyverse.testtrack.net.PostPage
+import kotlinx.coroutines.CancellationException
 
 /*
  * The pieces Circle fetches and which news touches which.
@@ -21,7 +22,8 @@ enum class FeedPart { POSTS, MINE, WAITING, REQUESTS, DISPUTES }
  *
  * A gap in the stream, a reconnect or the safety timer (no events at all) could have changed
  * anything, so they refetch everything. A post changing is the feed, and also the requests when it
- * is one of yours. A review changing is Mine, the reviews waiting on you and your requests' counts.
+ * is one of yours. A review changing is Mine, the reviews waiting on you and your requests' counts,
+ * and the feed too: a post's myState, which decides the Feedback list, follows the reader's review.
  * A case changing is the cases. Tix moving is not a list here, and anything unknown is ignored.
  */
 fun feedPartsFor(
@@ -37,7 +39,7 @@ fun feedPartsFor(
                 if (event.ref == null || event.ref in requestIds) parts += FeedPart.REQUESTS
             }
             event.channel.startsWith("user:") && event.type.startsWith("review.") ->
-                parts += setOf(FeedPart.MINE, FeedPart.WAITING, FeedPart.REQUESTS)
+                parts += setOf(FeedPart.POSTS, FeedPart.MINE, FeedPart.WAITING, FeedPart.REQUESTS)
             event.channel.startsWith("user:") && event.type.startsWith("dispute.") -> parts += FeedPart.DISPUTES
         }
     }
@@ -77,3 +79,23 @@ class FeedKept(
             }
     }
 }
+
+/** [block]'s answer or its failure, so a failing request does not cancel its siblings in a parallel load. */
+internal suspend fun <T> attempt(block: suspend () -> T): Result<T> =
+    try {
+        Result.success(block())
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
+
+/** The first failure among [results], if any, to raise once the answers that did come have been applied. */
+internal fun firstFailure(vararg results: Any?): Throwable? = results.firstNotNullOfOrNull { (it as? Result<*>)?.exceptionOrNull() }
+
+internal fun newFeedSeed(): String =
+    java.util.UUID
+        .randomUUID()
+        .toString()
+        .replace("-", "")
+        .take(16)

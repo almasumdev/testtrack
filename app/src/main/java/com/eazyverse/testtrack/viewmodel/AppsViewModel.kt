@@ -177,8 +177,14 @@ class AppsViewModel : ViewModel() {
 
     // Your kept apps, for a failed load: the offline copy, whatever its age. None kept waits for the
     // server rather than say so.
-    private fun seedFromPhone(afterFailure: Boolean = false) {
-        Api.lastApps(afterFailure)?.let(::showKept)
+    // Read off the main thread; [load] is the load that failed, and a newer one or a sign-out since wins.
+    private suspend fun seedFromPhone(
+        load: Int,
+        afterFailure: Boolean = false,
+    ) {
+        val stamp = KeptStamp.take()
+        val kept = withContext(Dispatchers.IO) { Api.lastApps(afterFailure) }
+        if (kept != null && load == loads && stamp.holds() && !answered && apps.isEmpty()) showKept(kept)
     }
 
     private fun showKept(kept: AppsOut) {
@@ -192,8 +198,9 @@ class AppsViewModel : ViewModel() {
         // The kept list is read off the main thread and drawn at once, online too, unless the server
         // has already answered (or an app was just put in): the fresh answer always wins.
         viewModelScope.launch {
+            val stamp = KeptStamp.take()
             val kept = withContext(Dispatchers.IO) { Api.recentApps() }
-            if (kept != null && !answered && apps.isEmpty()) showKept(kept)
+            if (kept != null && stamp.holds() && !answered && apps.isEmpty()) showKept(kept)
         }
         // An app added, put in a crew or up for feedback on another screen: read again.
         viewModelScope.launch { MyAppsChanged.events.collect { context?.let(::load) } }
@@ -227,7 +234,7 @@ class AppsViewModel : ViewModel() {
             } catch (e: Exception) {
                 offline = true
                 // No connection and nothing shown yet: the kept apps stand in. Not for a server fault.
-                if (e is java.io.IOException && !answered && apps.isEmpty()) seedFromPhone(afterFailure = true)
+                if (e is java.io.IOException && !answered && apps.isEmpty()) seedFromPhone(load, afterFailure = true)
             } finally {
                 loading = false
                 if (load == loads) reading = false

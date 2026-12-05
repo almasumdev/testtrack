@@ -20,9 +20,9 @@ class FeedLivePartsTest {
     }
 
     @Test
-    fun aReviewIsMineWaitingAndRequests() {
+    fun aReviewIsFeedMineWaitingAndRequests() {
         assertEquals(
-            setOf(FeedPart.MINE, FeedPart.WAITING, FeedPart.REQUESTS),
+            setOf(FeedPart.POSTS, FeedPart.MINE, FeedPart.WAITING, FeedPart.REQUESTS),
             parts(Live.Event("user:u1", "review.changed", "r1")),
         )
     }
