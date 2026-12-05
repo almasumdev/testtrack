@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TestTrack crew chat, after fixes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens.kt, OceanLight and OceanDark */
+body.light{
+  --bg:#F7FCFF;--text:#142F43;--text2:#203A4E;--text3:#223D50;--text4:#59758A;
+  --glass:#F2F9FD;--glass2:#DFEDF6;--glassBorder:#B7D1E2;--glassBorderStrong:#789AAF;
+  --accent:#3A5B73;--onAccent:#FFFFFF;--accentInk:#22394B;--badgeFill:#3A5B73;
+  --tile:#DCE6EE;--tileInk:#3A5B73;--field:#F7FCFF;
+  --primary:#3A5B73;--onPrimary:#FFFFFF;
+  --ok:#246B59;--okBg:rgba(36,107,89,.12);--warn:#8A611C;--bad:#9E3B2E;--badBorder:rgba(158,59,46,.24);--badBg:rgba(158,59,46,.12);
+  --track:#E4EEF4;--mention:rgba(74,114,144,.12);
+  --boneHi:rgba(242,249,253,.8);--boneTint:rgba(34,57,75,.07);
+  --page:#E3EAF0;--pageInk:#142F43;--phoneEdge:#C6D6E2;--gest:#9AA7B1;
+  --robot:url(../crew-chat/device/empty_light.png);
+}
+body.dark{
+  --bg:#0F1011;--text:#ECEEF0;--text2:#BCC1C6;--text3:#9DA3A9;--text4:#757C82;
+  --glass:#1C1E20;--glass2:#292C2F;--glassBorder:#383C41;--glassBorderStrong:#666D74;
+  --accent:#4A7290;--onAccent:#FFFFFF;--accentInk:#93B3CA;--badgeFill:#4A7290;
+  --tile:#2A2D31;--tileInk:#A2BED2;--field:#141618;
+  --primary:#93B3CA;--onPrimary:#0F1011;
+  --ok:#83D8C4;--okBg:rgba(131,216,196,.12);--warn:#D8B774;--bad:#E4938A;--badBorder:rgba(228,147,138,.3);--badBg:rgba(228,147,138,.15);
+  --track:#2D3034;--mention:rgba(147,179,202,.10);
+  --boneHi:rgba(28,30,32,.8);--boneTint:rgba(147,179,202,.07);
+  --page:#1B1D20;--pageInk:#ECEEF0;--phoneEdge:#33373B;--gest:#6B7176;
+  --robot:url(../crew-chat/device/empty_dark.png);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Barlow,sans-serif;background:var(--page);color:var(--pageInk);padding:28px 32px 60px}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.top h1{font-size:22px;font-weight:700}
+.toggle{display:flex;border:1px solid var(--glassBorderStrong);border-radius:20px;overflow:hidden}
+.toggle button{font:600 14px Barlow;padding:7px 16px;border:0;background:transparent;color:var(--pageInk);cursor:pointer}
+.toggle button.on{background:var(--accent);color:#fff}
+
+.frame{margin:0 0 40px}
+.fhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.fnum{width:30px;height:30px;border-radius:15px;background:var(--accent);color:#fff;font:700 15px 'IBM Plex Mono';display:flex;align-items:center;justify-content:center}
+.fcap{font-size:20px;font-weight:700}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+.opt{display:flex;flex-direction:column;gap:8px}
+.olabel{font-size:15px;font-weight:700;display:flex;align-items:center;gap:7px;height:22px}
+.mark{width:20px;height:20px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.mark.bad{background:#C0392B}.mark.ok{background:#2E8B6E}
+.mark svg{width:13px;height:13px;stroke-width:3}
+
+/* phone */
+.phone{width:360px;height:740px;background:var(--bg);border-radius:26px;overflow:hidden;position:relative;display:flex;flex-direction:column;
+  box-shadow:0 0 0 1px var(--phoneEdge),0 10px 30px rgba(0,0,0,.18);color:var(--text)}
+.status{height:28px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 22px;font:500 14px Barlow;color:var(--text)}
+.status .ic{display:flex;gap:5px;align-items:center}
+.status svg{width:15px;height:15px}
+.gest{height:20px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.gest i{width:108px;height:4px;border-radius:2px;background:var(--gest)}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+svg.fillsvg{fill:currentColor;stroke:none}
+
+/* PageBar: 64dp, back glyph 22dp in, title at 52dp, titleLarge 22/28 bold */
+.bar{height:64px;flex:none;display:flex;align-items:center;position:relative}
+.bar .back{width:48px;height:48px;margin-left:4px;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.bar .back svg{width:24px;height:24px}
+.bar .title{font-size:22px;line-height:28px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.bar .menu{width:20px;height:20px;margin-right:22px;color:var(--text2)}
+.bar .members{margin-right:22px;height:32px;padding:0 12px;border:1px solid var(--glassBorder);border-radius:16px;display:flex;align-items:center;gap:7px;color:var(--accentInk);font:700 15px 'IBM Plex Mono'}
+.bar .members svg{width:19px;height:19px}
+
+/* thread */
+.thread{flex:1;position:relative;overflow:hidden}
+.scroll{position:absolute;left:0;right:0;bottom:0;padding:4px 12px 10px}
+.tl{font-size:11.5px;line-height:15px;font-weight:500;color:var(--text3);text-align:center;padding-top:16px;letter-spacing:.25px}
+.msg{display:flex;align-items:flex-end;padding-top:12px}
+.msg.cont{padding-top:4px}
+.msg.mine{justify-content:flex-end}
+.face{width:28px;height:28px;border-radius:14px;flex:none;background:var(--tile);color:var(--tileInk);font:600 13px/28px Barlow;text-align:center;margin-right:8px}
+.face.blank{background:transparent}
+.col{display:flex;flex-direction:column;align-items:flex-start;max-width:270px}
+.mine .col{align-items:flex-end}
+.name{font-size:12px;line-height:16px;font-weight:600;color:var(--text3);padding:0 0 2px 12px;letter-spacing:.25px}
+.bub{padding:7px 12px;font-size:15px;line-height:20px;letter-spacing:.25px;background:var(--glass2);color:var(--text);border-radius:18px}
+.mine .bub{background:var(--accent);color:var(--onAccent)}
+.bub.fail{box-shadow:inset 0 0 0 1.5px var(--badBorder)}
+.mn{font-weight:600;color:var(--accentInk)}
+.mine .mn{color:var(--onAccent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.note{font-size:11.5px;line-height:15px;font-weight:500;color:var(--text3);padding:3px 4px 0 0;display:flex;align-items:center;gap:4px;letter-spacing:.25px}
+.note svg{width:12px;height:12px}
+.failrow{display:flex;flex-direction:column;align-items:flex-end;padding-top:3px}
+.failrow .a{display:flex;align-items:center;gap:5px;padding:2px 4px;font-size:12px;line-height:16px;font-weight:500;color:var(--bad)}
+.failrow .a svg{width:14px;height:14px}
+.arrive{animation:arrive 3.2s ease-out infinite}
+@keyframes arrive{0%{transform:translateY(22px);opacity:0}12%{transform:none;opacity:1}100%{transform:none;opacity:1}}
+
+/* the quiet top hint: a 2dp line under the bar */
+.upd{position:absolute;top:0;left:0;right:0;height:2px;background:var(--track);overflow:hidden;z-index:3}
+.upd i{position:absolute;top:0;bottom:0;width:34%;background:var(--accentInk);border-radius:1px;animation:upd 1.4s ease-in-out infinite}
+@keyframes upd{0%{left:-34%}100%{left:100%}}
+.upd.still i{animation:none;left:22%}
+
+/* offline line, the SeekingNote pill */
+.offstrip{flex:none;height:28px;display:flex;align-items:center;justify-content:center;gap:7px;background:var(--glass2);
+  font-size:12.5px;line-height:17px;font-weight:500;color:var(--text2);letter-spacing:.25px}
+.offstrip svg{width:14px;height:14px;color:var(--warn)}
+
+/* jump pill */
+.jump{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;height:36px;padding:0 15px 0 12px;
+  border-radius:18px;background:var(--primary);color:var(--onPrimary);font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.jump svg{width:17px;height:17px;stroke-width:2.4}
+
+/* composer, ComposerFrame + ChatField */
+.composer{flex:none;background:var(--bg);padding:14px 10px 12px}
+.field{min-height:48px;border-radius:24px;background:var(--field);box-shadow:inset 0 0 0 1.2px var(--glassBorderStrong);display:flex;align-items:flex-end}
+.pic{width:48px;height:48px;flex:none;position:relative;display:flex;align-items:center;justify-content:center;color:var(--tileInk)}
+.pic svg{width:21px;height:21px}
+.cb{position:absolute;top:6px;right:3px;min-width:18px;height:18px;border-radius:9px;padding:0 4px;background:var(--badgeFill);color:var(--onAccent);
+  box-shadow:0 0 0 1.5px var(--field);font:700 10.5px/18px 'IBM Plex Mono';text-align:center}
+.ph{flex:1;padding:14px 0;font-size:15px;line-height:20px;color:var(--text4);letter-spacing:.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.at{width:44px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;color:var(--text3)}
+.at svg{width:20px;height:20px}
+
+/* skeleton: one diagonal band across the window */
+.bone{background-color:var(--glass2);background-image:linear-gradient(var(--boneTint),var(--boneTint));position:relative;overflow:hidden}
+.bone::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,var(--boneHi) 50%,transparent 65%);
+  background-size:1400px 100%;background-attachment:fixed;animation:sweep 1.6s linear infinite}
+@keyframes sweep{0%{background-position:-700px 0}100%{background-position:700px 0}}
+.brow{display:flex;align-items:flex-end}
+.brow.mine{justify-content:flex-end}
+.bface{width:28px;height:28px;border-radius:14px;flex:none;margin-right:8px}
+.bface.blank{background:none}
+.bface.blank::after{display:none}
+.bname{width:72px;height:9px;border-radius:4.5px;margin:0 0 5px 12px}
+.btime{width:64px;height:10px;border-radius:5px;margin:18px auto 2px}
+
+/* empty */
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 32px}
+.robot{width:140px;height:176px;background-image:var(--robot);background-size:360px auto;background-position:-110px -273px}
+.empty h3{font-size:17px;line-height:22px;font-weight:600;color:var(--text);margin-top:4px}
+.empty p{font-size:14px;line-height:20px;color:var(--text3);margin-top:4px;letter-spacing:.25px}
+
+/* crew page */
+.pg{padding:8px 16px 0}
+.card{border:1px solid var(--glassBorder);border-radius:14px;background:var(--glass);padding:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;background:var(--tile);color:var(--tileInk);font-size:13px;font-weight:600}
+.chip svg{width:14px;height:14px}
+.card h2{font-size:22px;line-height:28px;font-weight:700;margin-top:10px}
+.card .line{font-size:15px;line-height:21px;color:var(--text2);margin-top:4px}
+.meter{display:flex;gap:4px;margin-top:14px}
+.meter i{flex:1;height:6px;border-radius:3px;background:var(--glass2)}
+.meter i.on{background:var(--accentInk)}
+.mlab{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:var(--text3)}
+.mlab b{font:600 13px 'IBM Plex Mono';color:var(--text2)}
+.sec{font-size:19px;font-weight:700;margin:20px 0 10px}
+.app{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px}
+.lt{width:44px;height:44px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:19px}
+.app .t{flex:1}
+.app .t b{display:block;font-size:16px;font-weight:600}
+.app .t span{font-size:13.5px;color:var(--text2)}
+.app .go{font-size:14px;font-weight:700;color:var(--accentInk);background:var(--glass2);border-radius:18px;padding:8px 14px}
+.fab{position:absolute;right:16px;bottom:42px;height:52px;min-width:52px;border-radius:26px;background:var(--primary);color:var(--onPrimary);display:flex;align-items:center;
+  padding:0 16px 0 18px;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:4}
+.fab.n{padding-right:12px}
+.fab svg{width:20px;height:20px}
+.fab .w{font-size:15.5px;font-weight:700;margin-left:8px}
+.fab .c{margin-left:8px;min-width:24px;height:24px;border-radius:12px;background:var(--onPrimary);color:var(--primary);font:700 12.5px/24px 'IBM Plex Mono';text-align:center;padding:0 6px}
+.dim{position:absolute;inset:0;pointer-events:none}
+
+/* crew tile under each crew-page phone */
+.tilecard{width:360px;margin-top:6px;border:1px solid var(--glassBorder);border-radius:14px;background:var(--glass);padding:14px 16px;color:var(--text)}
+.tilecard .h{display:flex;justify-content:space-between;align-items:baseline}
+.tilecard .h b{font-size:20px;font-weight:700}
+.tilecard .h span{font:500 14px Barlow;color:var(--text2)}
+.icons{display:flex;gap:5px;margin:10px 0 12px}
+.icons i{width:20px;height:20px;border-radius:5px;font:700 10px/20px Barlow;text-align:center;font-style:normal}
+.yours{display:flex;align-items:center;gap:10px}
+.yours .lt{width:28px;height:28px;border-radius:8px;font-size:13px}
+.yours span{flex:1;font-size:15.5px}
+.cm{width:28px;height:28px;position:relative;color:var(--text2);display:flex;align-items:center;justify-content:center}
+.cm svg{width:24px;height:24px}
+.cm .b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--badgeFill);color:var(--onAccent);
+  box-shadow:0 0 0 1.5px var(--glass);font:700 10px/18px 'IBM Plex Mono';text-align:center;padding:0 3.5px}
+</style>
+</head>
+<body class="light">
+
+<div class="top">
+  <h1>Crew chat, after fixes</h1>
+  <div class="toggle"><button id="bl" class="on">Light</button><button id="bd">Dark</button></div>
+</div>
+
+<div id="frames"></div>
+
+<script>
+const I = {
+  back:'<svg class="fillsvg" viewBox="0 0 24 24"><path d="M17.77,3.77L16,2L6,12l10,10l1.77,-1.77L9.54,12z"/></svg>',
+  menu:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/></svg>',
+  img:'<svg viewBox="0 0 24 24"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></svg>',
+  at:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>',
+  wifiOff:'<svg viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg>',
+  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  alert:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>',
+  down:'<svg viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>',
+  msg:'<svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+  users:'<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  moon:'<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  x:'<svg viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+  wifi:'<svg viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg>',
+  sig:'<svg class="fillsvg" viewBox="0 0 24 24"><rect x="3" y="15" width="3" height="6" rx="1"/><rect x="8.5" y="11" width="3" height="10" rx="1"/><rect x="14" y="7" width="3" height="14" rx="1"/><rect x="19.5" y="3" width="3" height="18" rx="1" opacity=".35"/></svg>',
+  bat:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2.5"/><path d="M22 11v2"/><rect x="4.5" y="9.5" width="11" height="5" rx="1" fill="currentColor" stroke="none"/></svg>',
+};
+
+const P = {
+  kenji:{n:'Kenji Sato',l:'K'},
+  hana:{n:'Hana Sato',l:'H',c:'#E8457A'},
+  diego:{n:'Diego Alvarez',l:'D',c:'#F06A2A'},
+  raj:{n:'Raj Patel',l:'R'},
+  sofia:{n:'Sofia Rossi',l:'S',c:'#7E57C2'},
+};
+
+function face(p){ return p.c ? `<div class="face" style="background:${p.c};color:#fff">${p.l}</div>` : `<div class="face">${p.l}</div>`; }
+function rad(mine, first, last){
+  const t = first ? 18 : 4, b = last ? 18 : 4;
+  return mine ? `border-radius:18px ${t}px ${b}px 18px` : `border-radius:${t}px 18px 18px ${b}px`;
+}
+// others: o(person, [lines], cls)  mine: m([lines], note, cls)
+function o(who, lines, cls=''){
+  const p = P[who];
+  return lines.map((tx,i)=>{
+    const first=i===0,last=i===lines.length-1;
+    return `<div class="msg ${first?'':'cont'} ${cls}">${last?face(p):'<div class="face blank"></div>'}<div class="col">${first?`<div class="name">${p.n}</div>`:''}<div class="bub" style="${rad(false,first,last)}">${tx}</div></div></div>`;
+  }).join('');
+}
+function m(lines, note='', cls=''){
+  return lines.map((tx,i)=>{
+    const first=i===0,last=i===lines.length-1;
+    let under='';
+    if(last && note==='sent') under='<div class="note">Sent</div>';
+    if(last && note==='sending') under=`<div class="note">${I.clock}Sending</div>`;
+    if(last && note==='queued') under=`<div class="note">${I.clock}Sends when you're back online</div>`;
+    if(last && note==='fail') under=`<div class="failrow"><div class="a">${I.alert}Not sent. Tap to retry</div></div>`;
+    return `<div class="msg mine ${first?'':'cont'} ${cls}"><div class="col"><div class="bub ${last&&note==='fail'?'fail':''}" style="${rad(true,first,last)}">${tx}</div>${under}</div></div>`;
+  }).join('');
+}
+const t = s => `<div class="tl">${s}</div>`;
+
+/* one thread used across frames */
+const earlier =
+  t('8:31 PM') +
+  o('raj',['Mine is on night 8 too.','Anyone else see the login screen twice?']) +
+  m(['Yes, once. It went away after a restart.'],'');
+const older =
+  t('8:52 PM') +
+  o('sofia',['Is everyone on the new build today?']) +
+  m(['Yes, updated an hour ago.'],'') +
+  t('9:04 PM') +
+  o('kenji',['Opened yours, all good tonight.','The new build starts much faster.']);
+const middle =
+  m(['Thanks! Yours opened fine too.'],'') +
+  t('9:30 PM') +
+  o('diego',['<span class="mn">@Budget Buddy</span> crashed once when I rotated the phone.']) +
+  m(['Got it, I will look at it tomorrow.'],'');
+const recent =
+  t('9:41 PM') +
+  o('hana',['Done for the night.']);
+const thread = older + middle + recent;
+
+function status(){ return `<div class="status"><span>9:41</span><span class="ic">${I.wifi}${I.sig}${I.bat}</span></div>`; }
+function bar(title, end='menu'){
+  const right = end==='menu' ? `<div class="menu">${I.menu}</div>` : end==='members' ? `<div class="members">${I.users}15</div>` : '';
+  return `<div class="bar"><div class="back">${I.back}</div><div class="title">${title}</div>${right}</div>`;
+}
+function composer(){
+  return `<div class="composer"><div class="field"><div class="pic">${I.img}<span class="cb">3</span></div><div class="ph">Message Crew 05</div><div class="at">${I.at}</div></div></div>`;
+}
+function chatPhone({body, over='', scrollStyle='', comp='real', menu=true, strip=''}){
+  const c = comp==='real' ? composer() : comp==='bone' ? '<div class="composer"><div class="bone" style="height:48px;border-radius:24px"></div></div>' : '';
+  return `<div class="phone">${status()}${bar('Crew 05 chat', menu?'menu':'')}${strip}<div class="thread">${over}<div class="scroll" style="${scrollStyle}">${body}</div></div>${c}<div class="gest"><i></i></div></div>`;
+}
+
+/* skeleton: CrewChatSkeleton.kt Thread, top to bottom */
+const bones = [
+  ['b',0,.56,1,0],['b',0,.38,0,1],['b',1,.48,1,1],['t'],
+  ['b',0,.62,1,0,2],['b',0,.42,0,1],['b',1,.54,1,0],['b',1,.32,0,1],['b',0,.46,1,1],['t'],
+  ['b',1,.66,1,1,2],['b',0,.5,1,0],['b',0,.7,0,0,2],['b',0,.36,0,1],['b',1,.42,1,1],['t'],
+  ['b',0,.58,1,0],['b',0,.4,0,1],['p'],['b',1,.5,1,0],['b',1,.3,0,1],['b',0,.64,1,1,2],
+];
+function skeleton(){
+  return bones.map(b=>{
+    if(b[0]==='t') return '<div class="bone btime"></div>';
+    if(b[0]==='p') return `<div class="brow" style="padding-top:12px"><div class="bone bface"></div><div class="bone" style="width:196px;height:148px;${rad(false,1,1)}"></div></div>`;
+    const [_,mine,share,first,last,lines=1]=b;
+    const w = mine ? 336*share : 300*share;
+    const h = lines>1 ? 52 : 34;
+    const faceEl = mine ? '' : (last ? '<div class="bone bface"></div>' : '<div class="bface blank"></div>');
+    const nameEl = (!mine && first) ? '<div class="bone bname"></div>' : '';
+    return `<div class="brow ${mine?'mine':''}" style="padding-top:${first?12:4}px">${faceEl}<div style="width:${w}px">${nameEl}<div class="bone" style="height:${h}px;${rad(!!mine,first,last)}"></div></div></div>`;
+  }).join('');
+}
+
+/* crew page */
+function nameTile(h, l){
+  const dark = document.body.classList.contains('dark');
+  const bg = dark ? `hsl(${h},30%,18%)` : `hsl(${h},45%,89%)`;
+  const fg = dark ? `hsl(${h},55%,76%)` : `hsl(${h},50%,32%)`;
+  return {bg, fg};
+}
+function crewPhone(count){
+  const apps=[['Budget Mate','Sofia Rossi',24],['Daily Habits','Raj Patel',200],['Tide Pool','Emma Wilson',160]];
+  const rows = apps.map(([a,by,h])=>{const c=nameTile(h);return `<div class="card app"><div class="lt" style="background:${c.bg};color:${c.fg}">${a[0]}</div><div class="t"><b>${a}</b><span>by ${by}</span></div><div class="go">Open</div></div>`;}).join('');
+  const meter = Array.from({length:14},(_,i)=>`<i class="${i<10?'on':''}"></i>`).join('');
+  const fab = `<div class="fab ${count?'n':''}">${I.msg}<span class="w">Chat</span>${count?`<span class="c">${count}</span>`:''}</div>`;
+  return `<div class="phone">${status()}${bar('Crew 05','members')}
+    <div class="pg">
+      <div class="card"><span class="chip">${I.moon}Night 8</span><h2>4 apps left tonight</h2><div class="line">Open each one for 20 seconds.</div>
+        <div class="meter">${meter}</div><div class="mlab"><span>Opened</span><b>10/14</b></div></div>
+      <div class="sec">Open these</div>${rows}
+    </div>${fab}<div style="flex:1"></div><div class="gest"><i></i></div></div>`;
+}
+function crewTile(count){
+  const ic=[[24,'B'],[200,'D'],[160,'T'],[280,'Q'],[120,'S'],[330,'F'],[50,'L'],[220,'M']].map(([h,l])=>{const c=nameTile(h);return `<i style="background:${c.bg};color:${c.fg}">${l}</i>`;}).join('');
+  const y=nameTile(190);
+  return `<div class="tilecard"><div class="h"><b>Crew 05</b><span>Night 8/14</span></div><div class="icons">${ic}</div>
+    <div class="yours"><div class="lt" style="background:${y.bg};color:${y.fg}">B</div><span>Budget Buddy</span><div class="cm">${I.msg}${count?`<span class="b">${count}</span>`:''}</div></div></div>`;
+}
+
+function opt(label, html, mark=''){
+  const mk = mark==='bad' ? `<span class="mark bad">${I.x}</span>` : mark==='ok' ? `<span class="mark ok">${I.check}</span>` : '';
+  return `<div class="opt"><div class="olabel">${mk}${label}</div>${html}</div>`;
+}
+function frame(n, cap, opts){ return `<section class="frame" id="f${n}"><div class="fhead"><span class="fnum">${n}</span><span class="fcap">${cap}</span></div><div class="row">${opts.join('')}</div></section>`; }
+
+function render(){
+  const f = [];
+  f.push(frame(1,'Opens from saved',[
+    opt('Before: shimmer', chatPhone({body: skeleton(), comp:'bone', menu:false}), 'bad'),
+    opt('1A No hint', chatPhone({body:thread}), 'ok'),
+    opt('1B Thin line', chatPhone({body:thread, over:'<div class="upd"><i></i></div>'}), 'ok'),
+  ]));
+  const fresh = o('raj',['Same here, all opened.','See you tomorrow.'],'arrive');
+  f.push(frame(2,'New messages arrive',[
+    opt('2A At the bottom', chatPhone({body: older + middle + recent + fresh})),
+    opt('2B Scrolled up', chatPhone({body: earlier + older + middle + recent, scrollStyle:'bottom:-196px', over:`<div class="jump">${I.down}2 new</div>`})),
+  ]));
+  f.push(frame(3,'First open',[
+    opt('Before: all shimmers', chatPhone({body: skeleton(), comp:'bone', menu:false}), 'bad'),
+    opt('After: list only', chatPhone({body: skeleton()}), 'ok'),
+  ]));
+  f.push(frame(4,'No messages yet',[
+    opt('4 Empty chat', chatPhone({body:'', over:'<div class="empty"><div class="robot"></div><h3>No messages yet</h3><p>Say hi to your crew.</p></div>'})),
+  ]));
+  f.push(frame(5,'Unread badge',[
+    opt('Before: own message', crewPhone(1) + crewTile(1), 'bad'),
+    opt('After: own message', crewPhone(0) + crewTile(0), 'ok'),
+    opt('After: 3 from others', crewPhone(3) + crewTile(3), 'ok'),
+  ]));
+  const offStrip = `<div class="offstrip">${I.wifiOff}Offline, showing saved messages</div>`;
+  f.push(frame(6,'Offline with saved',[
+    opt('6A Today: tap to retry', chatPhone({body: thread + m(['Did everyone get the update?'],'fail'), strip: offStrip})),
+    opt('6B Queued', chatPhone({body: thread + m(['Did everyone get the update?'],'queued'), strip: offStrip})),
+  ]));
+  document.getElementById('frames').innerHTML = f.join('');
+}
+function setTheme(dark){
+  document.body.className = dark ? 'dark' : 'light';
+  bl.classList.toggle('on', !dark); bd.classList.toggle('on', dark);
+  render();
+}
+const bl = document.getElementById('bl'), bd = document.getElementById('bd');
+bl.onclick = ()=>setTheme(false); bd.onclick = ()=>setTheme(true);
+setTheme(location.hash === '#dark');
+</script>
+</body>
+</html>
