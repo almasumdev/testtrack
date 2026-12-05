@@ -61,13 +61,13 @@ internal fun OwnerToolsCard(
                 val phone =
                     actions.localVersionName(mine.packageName).ifBlank { actions.localVersion(mine.packageName)?.toString().orEmpty() }
                 val line =
-                    if (crewHas == null) "Tell them the version on Play" else "Crew has ${mine.versionName.ifBlank { crewHas.toString() }}"
+                    when {
+                        phone.isBlank() -> "New version on Play"
+                        crewHas == null -> "Play has $phone"
+                        else -> "Play has $phone, crew has ${mine.versionName.ifBlank { crewHas.toString() }}"
+                    }
                 ToolRow(Lucide.RefreshCw, "Update", line, Modifier.padding(top = 10.dp)) {
-                    RowPill(
-                        if (phone.isBlank()) "Tell them" else "Tell them $phone",
-                        PillKind.SOLID,
-                        busy = actions.telling,
-                    ) { actions.onTellUpdate(mine) }
+                    RowPill("Tell them", PillKind.SOLID, busy = actions.telling) { actions.onTellUpdate(mine) }
                 }
             }
             if (canMarkDown) {
@@ -83,7 +83,7 @@ internal fun OwnerToolsCard(
     }
 }
 
-/** One action of the card: its tile, its name over one quiet line, and what to tap or read at the end. */
+/** One action of the card: its tile, its name over a quiet line (up to two), and what to tap or read at the end. */
 @Composable
 private fun ToolRow(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
@@ -97,7 +97,7 @@ private fun ToolRow(
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = TextStyles.SettingTitle, color = Tt.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(line, style = TextStyles.RowLine, color = Tt.colors.text3, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(line, style = TextStyles.RowLine, color = Tt.colors.text3, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.width(8.dp))
         end()
