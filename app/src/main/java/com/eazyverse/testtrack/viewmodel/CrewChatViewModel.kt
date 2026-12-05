@@ -37,6 +37,7 @@ import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.time.Instant
@@ -51,10 +52,10 @@ private const val OFFLINE = "chat-offline"
  * One crew's chat: what is held of it, the poll that keeps it current while it is on screen, and
  * what is being written.
  *
- * Polled by a cursor, never over the live socket: the first read takes the newest page, and each
- * poll after asks only for what changed since the last `rev`. The poll runs only while the chat is
- * on screen ([start] on resume, [stop] on pause), one request at a time, and slows down while
- * nothing changes. Sending, deleting and pictures are in CrewChatSend.kt.
+ * Polled by a cursor: the first read takes the newest page, and each poll after asks only for what
+ * changed since the last `rev`. The poll runs only while the chat is on screen ([start] on resume,
+ * [stop] on pause), one request at a time, and slows down while nothing changes. A push for this
+ * crew, or the live socket saying the chat changed, wakes it at once. Sending, deleting and pictures are in CrewChatSend.kt.
  */
 class CrewChatViewModel : ViewModel() {
     var crewId by mutableStateOf("")
@@ -165,7 +166,11 @@ class CrewChatViewModel : ViewModel() {
     private var emptyPolls = 0
     private var failures = 0
     private var poller: Job? = null
+    private var pushWake: Job? = null
     private val wake = Channel<Unit>(Channel.CONFLATED)
+
+    // The server says "chat.changed" on the crew's channel: that wakes the poll, which still backs it up.
+    private val live = LiveReload("chat", viewModelScope, every = null) { it.channel == "crew:$crewId" }
 
     /** Which crew. Changing it starts over. */
     fun bind(id: String) {
@@ -201,7 +206,17 @@ class CrewChatViewModel : ViewModel() {
         ChatNotifications.cancel(context.applicationContext, crewId)
         if (poller?.isActive == true) return
         // Back on screen: Settings may have unblocked someone since. The first read does its own.
-        if (loaded) loadBlocked(rereadIfChanged = true)
+        if (loaded) {
+            loadBlocked(rereadIfChanged = true)
+            // Back on screen: poll at once rather than after a wait grown long while it was away.
+            emptyPolls = 0
+            wake.trySend(Unit)
+        }
+        // Its own job, not under the poller: the poller ends when the first read fails, and start must retry then.
+        pushWake?.cancel()
+        pushWake = viewModelScope.launch { ChatSignals.news.filter { it == crewId }.collect { pollSoon() } }
+        live.channels(setOf("crew:$crewId"))
+        live.start { pollSoon() }
         poller = viewModelScope.launch { loop() }
     }
 
@@ -209,6 +224,9 @@ class CrewChatViewModel : ViewModel() {
     fun stop() {
         poller?.cancel()
         poller = null
+        pushWake?.cancel()
+        pushWake = null
+        live.stop()
         if (ChatSignals.openCrew == crewId) ChatSignals.openCrew = null
     }
 

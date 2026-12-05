@@ -32,7 +32,7 @@ class TabCountsViewModel : ViewModel() {
     private val live =
         LiveReload("tabs", viewModelScope) { it.channel.startsWith("user:") || it.channel.startsWith("crew:") }
 
-    // Chat is not on the live socket: a chat push is what says the count moved.
+    // A chat push also says the count moved, for when the live socket is not up.
     private var chat: Job? = null
 
     fun refresh() {

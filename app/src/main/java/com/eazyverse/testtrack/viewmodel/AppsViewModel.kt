@@ -151,7 +151,8 @@ class AppsViewModel : ViewModel() {
     // The crews your apps are in and your own channel: seats, reviews, tix and apps all say so there.
     private val live =
         LiveReload("apps", viewModelScope) { event ->
-            event.channel.startsWith("crew:") || event.channel.startsWith("user:")
+            // Chat messages do not change the list: only the other crew and user news does.
+            !event.type.startsWith("chat.") && (event.channel.startsWith("crew:") || event.channel.startsWith("user:"))
         }
 
     fun startLive(context: Context) {

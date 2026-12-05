@@ -4,8 +4,8 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 
 /*
- * A crew's chat. Read by polling while the chat is on screen, never over the live socket: the
- * server keeps no connection open for it.
+ * A crew's chat. Read by polling while the chat is on screen. The live socket only says that the
+ * chat changed (on the crew's channel); the messages themselves always come from these reads.
  */
 
 /**
