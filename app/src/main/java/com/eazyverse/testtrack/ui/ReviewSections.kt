@@ -5,15 +5,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -21,7 +22,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** Open sections on the page ground, with one shared icon and type treatment. */
@@ -31,8 +31,8 @@ internal fun ReviewSectionTitle(
     title: String,
 ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        IconTile(icon, 28.dp, corner = 9.dp, glyph = 14.dp, tint = Tone.ACCENT.ink())
-        Spacer(Modifier.width(10.dp))
+        IconTile(icon, RuleMarkSlot, corner = 9.dp, glyph = 14.dp, tint = Tone.ACCENT.ink())
+        Spacer(Modifier.width(RuleMarkGap))
         Text(title, style = ReviewHeadingStyle, color = Tt.colors.text)
     }
 }
@@ -77,7 +77,10 @@ internal fun ReviewBullet(
     )
 }
 
-/** A review line led by an inline [icon] in the [tone]'s ink; wrapped lines run back to the edge. */
+/**
+ * A review line led by an inline [icon] in the [tone]'s ink; wrapped lines run back to the edge.
+ * The icon is centred in the shared [RuleMarkSlot], so it sits under the heading icon's centre.
+ */
 @Composable
 internal fun ReviewIconLine(
     icon: ImageVector,
@@ -86,15 +89,12 @@ internal fun ReviewIconLine(
     highlights: List<String> = emptyList(),
     lead: String = "",
 ) {
-    IconLine(
-        icon,
-        if (tone == Tone.QUIET) Tt.colors.text3 else tone.ink(),
-        reviewText(lead, body, highlights),
-        TextStyles.PageLine,
-        Tt.colors.text2,
-        Modifier.fillMaxWidth(),
-        iconSize = 14.dp,
-        gap = 6.dp,
+    val tint = if (tone == Tone.QUIET) Tt.colors.text3 else tone.ink()
+    RuleMarkedLine(
+        mark = { Icon(icon, null, Modifier.size(RuleMarkSize), tint = tint) },
+        text = reviewText(lead, body, highlights),
+        info = null,
+        infoTitle = "",
     )
 }
 
@@ -111,17 +111,32 @@ internal fun ReviewStep(
     infoTitle: String = "More about this",
 ) {
     val t = Tt.colors
-    // As tall as one 18sp line, so the circle grows with the font size.
-    val size = with(LocalDensity.current) { 18.sp.toDp() }
-    MarkedLine(
-        lead = {
-            Box(Modifier.size(size).background(t.tile, CircleShape), contentAlignment = Alignment.Center) {
+    RuleMarkedLine(
+        mark = {
+            Box(Modifier.size(RuleMarkSize).background(t.tile, CircleShape), contentAlignment = Alignment.Center) {
                 Text("$number", style = StepNumber, color = t.tileInk, textAlign = TextAlign.Center)
             }
         },
-        leadWidth = size + 8.dp,
-        leadHeight = size,
         text = reviewText("", body, highlights),
+        info = info,
+        infoTitle = infoTitle,
+    )
+}
+
+/** One line of the rule blocks: [mark] centred in the shared slot, then the same gap, then the words. */
+@Composable
+private fun RuleMarkedLine(
+    mark: @Composable () -> Unit,
+    text: AnnotatedString,
+    info: AnnotatedString?,
+    infoTitle: String,
+) {
+    val t = Tt.colors
+    MarkedLine(
+        lead = { Box(Modifier.width(RuleMarkSlot).height(RuleMarkSize), contentAlignment = Alignment.Center) { mark() } },
+        leadWidth = RuleMarkSlot + RuleMarkGap,
+        leadHeight = RuleMarkSize,
+        text = text,
         style = TextStyles.PageLine,
         color = t.text2,
         modifier = Modifier.fillMaxWidth(),
@@ -129,6 +144,15 @@ internal fun ReviewStep(
         trailingWidth = 26.dp,
     )
 }
+
+/** Width of the one mark column in the rule blocks: the heading icon tile, so every mark centres under it. */
+internal val RuleMarkSlot = 28.dp
+
+/** Space between the mark column and the text, on the heading and on every line. */
+internal val RuleMarkGap = 10.dp
+
+/** Visual size of every number circle and icon in the mark column. */
+internal val RuleMarkSize = 16.dp
 
 private val StepNumber = tileStyle(11.5f, 14f, FontWeight.Bold).copy(fontFeatureSettings = "tnum")
 
