@@ -114,6 +114,16 @@ class CrewTabState(
             }
     }
 
+    /**
+     * The kept crews are on screen ahead of the server. Slides to Run the same way [answered] does
+     * when they owe tonight an app, and then counts as the one slide. When they do not, the fresh
+     * answer is still asked: a stale "nothing owed" must not stop a slide that is due.
+     */
+    fun seeded(crews: List<Crew>) {
+        if (!slideAsked || tab != CrewPhase.OPEN || !slidesToRun(crews)) return
+        answered(crews)
+    }
+
     /** The newest load is over, answered or not: it has had its say on the tab. */
     fun loaded() {
         slideAsked = false

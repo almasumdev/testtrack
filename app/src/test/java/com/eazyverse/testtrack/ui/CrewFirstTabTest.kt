@@ -1,7 +1,12 @@
 package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.net.CrewList
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.serialization.json.Json
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -71,4 +76,38 @@ class CrewFirstTabTest {
         val left = crew("v", "full", day = 6, extra = ",\"volunteer\":{\"id\":\"s1\",\"state\":\"left\"}", members = listOf(seat("a")))
         assertFalse(slides("{\"volunteering\":[$left]}"))
     }
+
+    private fun owed() =
+        crewsOf(
+            json.decodeFromString<CrewList>(
+                "{\"mine\":[${crew("c", "full", day = 3, members = listOf(seat("me", mine = true), seat("a")))}]}",
+            ),
+        )
+
+    private fun withTabs(block: (CrewTabState) -> Unit) {
+        val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+        try {
+            block(CrewTabState(scope).also { it.arrive("visit") })
+        } finally {
+            scope.cancel()
+        }
+    }
+
+    @Test
+    fun `kept crews that owe tonight slide to Run before the server answers`() =
+        withTabs { tabs ->
+            tabs.seeded(owed())
+            Thread.sleep(900)
+            assertEquals(CrewPhase.RUN, tabs.tab)
+        }
+
+    @Test
+    fun `kept crews that owe nothing leave the slide to the fresh answer`() =
+        withTabs { tabs ->
+            tabs.seeded(emptyList())
+            assertEquals(CrewPhase.OPEN, tabs.tab)
+            tabs.answered(owed())
+            Thread.sleep(900)
+            assertEquals(CrewPhase.RUN, tabs.tab)
+        }
 }

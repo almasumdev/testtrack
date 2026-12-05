@@ -267,7 +267,9 @@ class CrewViewModel : ViewModel() {
                 if (mine != loads) return@launch
                 offline = true
                 // No connection and nothing shown yet: the kept crews stand in. Not for a server fault.
-                if (e is java.io.IOException && crews.isEmpty() && open == null) seedFromPhone(afterFailure = true)
+                if (e is java.io.IOException && crews.isEmpty() && open == null) {
+                    keptCrews(afterFailure = true)?.let { if (mine == loads) apply(it, fromCache = true) }
+                }
             } finally {
                 if (mine == loads) {
                     // Answered or not, the first load after arriving has had its say on the tab.
@@ -280,10 +282,11 @@ class CrewViewModel : ViewModel() {
         }
     }
 
-    /** [session] is the sign-in the answer was asked in; null for kept crews, which say nothing of what the server has. */
+    /** [session] is the sign-in a fresh answer was asked in. [fromCache]: kept crews drawn first, which say nothing of what the server has now. */
     private fun apply(
         answer: com.eazyverse.testtrack.net.CrewList,
         session: Long? = null,
+        fromCache: Boolean = false,
     ) {
         // A volunteer spot the reader left is over by their own choice: it lives in the Record tab's
         // volunteering list, not here. A newer server leaves it out already; an older one sends it.
@@ -293,11 +296,16 @@ class CrewViewModel : ViewModel() {
         blockedCrew = answer.blockedCrew
         live.channels(crews.channelIds())
         warmer.warm(crews.packageNames())
+        if (fromCache) return tabs.seeded(crews)
+        freshSeen = true
         if (session != null && !signedOut) keepChatsOf(crews, session)
 
         // Only the first answer after arriving may move the tab, and only from Open to Run.
         tabs.answered(crews)
     }
+
+    /** A server answer has been applied, so the kept crews drawn first must not replace it. */
+    private var freshSeen = false
 
     /**
      * Tonight's open: go to the app, stay a moment, come back.
@@ -446,17 +454,11 @@ class CrewViewModel : ViewModel() {
             it.channel.startsWith("crew:") || it.type in CREW_LIVE_TYPES
         }
 
-    // The kept crews, only without a connection; online the tabs shimmer until the server answers.
-    // With none kept the tabs wait for the server rather than say "nothing running" from memory.
-    private fun seedFromPhone(afterFailure: Boolean = false) {
-        Api.lastCrews(afterFailure)?.takeIf { it.mine.isNotEmpty() }?.let {
-            apply(it)
-            loading = false
-        }
-    }
-
     init {
-        seedFromPhone()
+        // The kept crews draw at once, ahead of the server, unless an answer has already come.
+        viewModelScope.launch {
+            keptCrews()?.let { if (!freshSeen && !previewing) apply(it, fromCache = true) }
+        }
         // A picture reaching the server settles its row at once, and a quiet read follows to confirm it.
         viewModelScope.launch {
             pictures.landed.collect { now ->
@@ -492,8 +494,3 @@ class CrewViewModel : ViewModel() {
         }
     }
 }
-
-/** Your crews out of an answer, without any volunteer spot the reader left. */
-internal fun crewsOf(answer: com.eazyverse.testtrack.net.CrewList): List<Crew> =
-    answer.mine.map { it.toCrew() } +
-        answer.volunteering.map { it.toVolunteerCrew() }.filter { it.volunteer?.state != "left" }

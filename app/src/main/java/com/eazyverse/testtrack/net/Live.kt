@@ -222,9 +222,9 @@ object Live {
     /** The current access token, refreshed first if it has lapsed. Null when nobody is signed in. */
     private suspend fun freshToken(): String? =
         withContext(Dispatchers.IO) {
-            // A cheap authenticated call refreshes the pair if the access token has expired; the
-            // socket itself cannot, since it only learns that from a refusal.
-            runCatching { Api.me() }
+            // Swap the pair if the access token is about to lapse; the socket itself cannot, since
+            // it only learns that from a refusal.
+            ApiRefresh.ensureFresh()
             ApiSession.access
         }
 
