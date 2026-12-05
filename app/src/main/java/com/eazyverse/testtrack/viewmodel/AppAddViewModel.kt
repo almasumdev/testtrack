@@ -13,6 +13,8 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.AppIn
 import com.eazyverse.testtrack.net.Listing
+import com.eazyverse.testtrack.net.addApp
+import com.eazyverse.testtrack.net.lookupApp
 import com.eazyverse.testtrack.ui.AppEntry
 import com.eazyverse.testtrack.ui.FeedRules
 import com.eazyverse.testtrack.ui.MyAppsChanged

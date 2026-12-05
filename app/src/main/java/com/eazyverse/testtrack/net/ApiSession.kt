@@ -26,6 +26,7 @@ object ApiSession {
     private const val FILE = "testtrack.api"
     private const val ACCESS = "access"
     private const val REFRESH = "refresh"
+    private const val EXPIRES_AT = "expires_at"
     private const val HEADER = "header"
     private const val REVOCATIONS = "pending_revocations"
     private var app: Context? = null
@@ -36,6 +37,9 @@ object ApiSession {
     @Volatile private var cachedAccess: String? = null
 
     @Volatile private var cachedRefresh: String? = null
+
+    /** When the access token lapses, on this phone's clock in epoch milliseconds. Null when not known. */
+    @Volatile private var cachedExpiresAt: Long? = null
 
     private val ready = MutableStateFlow(false)
     val signedInState = ready.asStateFlow()
@@ -52,6 +56,7 @@ object ApiSession {
         ApiCache.load(context)
         cachedAccess = store.getString(ACCESS, null)
         cachedRefresh = store.getString(REFRESH, null)
+        cachedExpiresAt = store.getLong(EXPIRES_AT, 0L).takeIf { it > 0 && cachedAccess != null }
         header = store.getString(HEADER, null)?.let { runCatching { Json.decodeFromString<HeaderSnapshot>(it) }.getOrNull() }
         ready.value = cachedAccess != null
         if (pendingRevocations().isNotEmpty()) SessionLogout.enqueue(context)
@@ -62,13 +67,17 @@ object ApiSession {
     fun remember(
         tokens: Tokens,
         expectedGeneration: Long = generation,
+        nowMs: Long = System.currentTimeMillis(),
     ): Boolean {
         if (expectedGeneration != generation) return false
+        val expiresAt = if (tokens.expiresIn > 0) nowMs + tokens.expiresIn * 1000L else null
         cachedAccess = tokens.accessToken
         cachedRefresh = tokens.refreshToken
+        cachedExpiresAt = expiresAt
         prefs?.edit {
             putString(ACCESS, tokens.accessToken)
             putString(REFRESH, tokens.refreshToken)
+            if (expiresAt != null) putLong(EXPIRES_AT, expiresAt) else remove(EXPIRES_AT)
         }
         ready.value = true
         return true
@@ -93,10 +102,12 @@ object ApiSession {
         generation++
         cachedAccess = null
         cachedRefresh = null
+        cachedExpiresAt = null
         header = null
         prefs?.edit {
             remove(ACCESS)
             remove(REFRESH)
+            remove(EXPIRES_AT)
             remove(HEADER)
         }
         ApiCache.clear()
@@ -113,15 +124,20 @@ object ApiSession {
         if (expectedGeneration != generation) return
         cachedAccess = null
         cachedRefresh = null
+        cachedExpiresAt = null
         prefs?.edit {
             remove(ACCESS)
             remove(REFRESH)
+            remove(EXPIRES_AT)
         }
         ready.value = false
     }
 
     val access: String? get() = cachedAccess
     val refresh: String? get() = cachedRefresh
+
+    /** When [access] lapses, epoch milliseconds on this phone; null when unknown (an older install). */
+    val expiresAt: Long? get() = cachedExpiresAt
     val signedIn: Boolean get() = cachedAccess != null
 
     @Synchronized

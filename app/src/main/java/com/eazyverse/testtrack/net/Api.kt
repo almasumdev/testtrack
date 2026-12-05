@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.net
 
 import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.data.EmulatorGate
+import com.eazyverse.testtrack.domain.cacheUsable
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -121,19 +122,6 @@ object Api {
 
     // ---------------------------------------------------------------- apps
 
-    /**
-     * What Play shows for a pasted package name or link.
-     *
-     * The server does the looking, through a browser signed in as an account that is on the
-     * tester group, because a closed testing listing is invisible to everybody else. Whatever
-     * the owner pasted goes up whole: picking the package out of a Play Console URL is work a
-     * regular expression does perfectly and a person should not be asked to do.
-     */
-    suspend fun lookupApp(
-        query: String,
-        closed: Boolean,
-    ): Listing = post("/apps/lookup", LookupIn(query = query, closed = closed))
-
     // ---------------------------------------------------------------- group
 
     /**
@@ -170,7 +158,7 @@ object Api {
         }
 
     /** One number a tab for what waits on this account. Refused signed out. */
-    suspend fun actions(): ApiActions = get("/me/actions")
+    suspend fun actions(): ApiActions = kept(ACTIONS)
 
     suspend fun feedbackOptions(): FeedbackOptions = get("/feed/options")
 
@@ -290,26 +278,6 @@ object Api {
 
     suspend fun withdraw(seatId: String): ApiSeat = delete("/crews/seats/$seatId")
 
-    // ---------------------------------------------------------------- push
-
-    /** This phone can be reached at this token, by whoever is signed in on it now. */
-    suspend fun keepPushToken(token: String) =
-        sendEmpty(
-            Request
-                .Builder()
-                .url(url("/me/push-token"))
-                .put(json.encodeToString(PushTokenIn(token, chat = true)).toRequestBody(JSON)),
-        )
-
-    /** Stop sending to this phone. Called on sign-out, before the session goes. */
-    suspend fun dropPushToken(token: String) =
-        sendEmpty(
-            Request
-                .Builder()
-                .url(url("/me/push-token?token=" + java.net.URLEncoder.encode(token, "UTF-8")))
-                .delete(),
-        )
-
     // ------------------------------------------- standing, apps and the profile
 
     suspend fun board(): ApiBoard = kept(BOARD)
@@ -323,30 +291,17 @@ object Api {
     /** Every app added to My apps, and where each is with crews and feedback. */
     suspend fun apps(): AppsOut = kept(APPS)
 
-    suspend fun addApp(body: AppIn): AppAdded = post("/apps", body)
-
-    suspend fun goLive(appId: String): ApiApp = post("/apps/$appId/live", Empty())
-
-    suspend fun verifyApp(appId: String): ApiApp = post("/apps/$appId/verify", Empty())
-
-    /** Give an app the icon on this phone, or a picture its owner chose. */
-    suspend fun setAppIcon(
-        appId: String,
-        body: IconIn,
-    ): ApiApp = put("/apps/$appId/icon", body)
-
-    suspend fun deleteApp(appId: String) = sendEmpty(Request.Builder().url(url("/apps/$appId")).delete())
-
     /** Where a piece of proof lives. Needs the token, so it is fetched, never linked. */
     fun proofUrl(ref: String): String = url("/uploads/$ref")
 
     // ---------------------------------------------------------------- kept on the phone
 
-    // What each screen's main question returned last time, or null when nothing is kept. Only while
-    // offline: online a screen shimmers until the server answers. [afterFailure] reads it anyway,
-    // for a request that has just failed for want of a connection. See [ApiCache]. Plain reads, not
-    // suspending, so a view model's first frame can already hold it; the files are a few kilobytes.
-    // The profile is the exception, shown online too: see [ProfileCache].
+    // What each screen's main question returned last time, or null when nothing is kept. [last] is
+    // for offline: online it returns null, and [afterFailure] reads it anyway, for a request that
+    // has just failed for want of a connection. [recent] is for drawing a first frame while online:
+    // it also hands back a kept answer that is young enough, so a screen is never blank while the
+    // server thinks. See [ApiCache]. Plain reads, not suspending, but they do touch the disk (a few
+    // kilobytes): call them from Dispatchers.IO, not from the main thread.
     fun lastPosts(afterFailure: Boolean = false): PostPage? = last(POSTS, afterFailure)
 
     fun lastMyPosts(afterFailure: Boolean = false): List<ApiMyPost>? = last(MY_POSTS, afterFailure)
@@ -363,6 +318,28 @@ object Api {
 
     fun lastApps(afterFailure: Boolean = false): AppsOut? = last(APPS, afterFailure)
 
+    /** How old a kept feed, review or dispute list may be and still be drawn first, online. */
+    private const val SIX_HOURS_MS = 6 * 60 * 60 * 1000L
+
+    /** Today's crews only: a crew list from yesterday names last night's nights as tonight's. */
+    fun recentCrews(): CrewList? = recent(CREWS, Long.MAX_VALUE, sameDay = true)
+
+    /** The kept apps list, at any age. */
+    fun recentApps(): AppsOut? = recent(APPS, Long.MAX_VALUE, sameDay = false)
+
+    fun recentPosts(): PostPage? = recent(POSTS, SIX_HOURS_MS, sameDay = false)
+
+    fun recentMyReviews(): List<ApiReview>? = recent(MY_REVIEWS, SIX_HOURS_MS, sameDay = false)
+
+    fun recentWaiting(): List<ApiReview>? = recent(WAITING, SIX_HOURS_MS, sameDay = false)
+
+    fun recentDisputes(): List<ApiDispute>? = recent(DISPUTES, SIX_HOURS_MS, sameDay = false)
+
+    fun recentMyPosts(): List<ApiMyPost>? = recent(MY_POSTS, SIX_HOURS_MS, sameDay = false)
+
+    /** The tab counts of today; a count from yesterday would badge work that is already done. */
+    fun recentActions(): ApiActions? = recent(ACTIONS, Long.MAX_VALUE, sameDay = true)
+
     private const val POSTS = "/feed/posts"
     private const val MY_POSTS = "/feed/posts/mine"
     private const val MY_REVIEWS = "/reviews/mine"
@@ -372,6 +349,7 @@ object Api {
     private const val BOARD = "/board"
     internal const val PROFILE = "/me/profile"
     private const val APPS = "/apps"
+    private const val ACTIONS = "/me/actions"
 
     /** A GET whose answer is also kept on the phone, for [last] to hand back next time. */
     @PublishedApi
@@ -392,6 +370,23 @@ object Api {
         afterFailure: Boolean,
     ): T? {
         if (!afterFailure && ApiCache.online()) return null
+        return ApiCache.read(path)?.let { runCatching { json.decodeFromString<T>(it) }.getOrNull() }
+    }
+
+    /**
+     * What [kept] stored for [path], to draw before the server answers: the offline copy when the
+     * phone is offline, else the kept answer only if [cacheUsable] says it is young enough
+     * ([maxAgeMs]) and, with [sameDay], from today. Null when missing, unreadable, too old, from
+     * the future or another day. A disk read: call it from Dispatchers.IO.
+     */
+    @PublishedApi
+    internal inline fun <reified T> recent(
+        path: String,
+        maxAgeMs: Long,
+        sameDay: Boolean,
+    ): T? {
+        if (!ApiCache.online()) return last(path, afterFailure = true)
+        if (!cacheUsable(ApiCache.writtenAt(path), System.currentTimeMillis(), maxAgeMs, sameDay)) return null
         return ApiCache.read(path)?.let { runCatching { json.decodeFromString<T>(it) }.getOrNull() }
     }
 
@@ -445,6 +440,7 @@ object Api {
         authed: Boolean = true,
     ): String =
         withContext(Dispatchers.IO) {
+            if (authed) ApiRefresh.ensureFresh()
             val used = if (authed) ApiSession.access else null
             var attempt = call(builder, used)
             if (attempt.first == 401 && authed && ApiRefresh.quietly(used)) {
@@ -458,6 +454,7 @@ object Api {
     /** A request answered with 204 and no body. Refreshed once on a 401, like [send]. */
     suspend fun sendEmpty(builder: Request.Builder) =
         withContext(Dispatchers.IO) {
+            ApiRefresh.ensureFresh()
             val used = ApiSession.access
             var attempt = call(builder, used)
             if (attempt.first == 401 && ApiRefresh.quietly(used)) attempt = call(builder, ApiSession.access)

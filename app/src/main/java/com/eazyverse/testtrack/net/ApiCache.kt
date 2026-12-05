@@ -7,10 +7,11 @@ import java.io.File
 /**
  * The last answer to each of the screens' main questions, kept on the phone.
  *
- * It is the offline backup. While the phone has a connection a screen shimmers
- * until the server answers, so it never shows an old list as if it were current. Without a
- * connection, or when the request fails for want of one, the screen falls back to what it showed
- * last time. See [online]. The profile is the one exception, shown online too: see [ProfileCache].
+ * It is both the offline backup and a first frame. Without a connection, or when a request fails
+ * for want of one, a screen falls back to what it showed last time (see [online]). With one, a
+ * screen may draw a kept answer first while the server answers, but only through [Api.recent],
+ * which refuses one that is too old or from another day where that matters (see [writtenAt]). The
+ * server's answer then replaces it. The profile is shown the same way: see [ProfileCache].
  *
  * Kept as the server's own JSON, one file per path, so there is no second format to keep in step:
  * an answer this build cannot read any more is simply not used. Written only by requests that
@@ -54,6 +55,13 @@ object ApiCache {
 
     /** The text last kept for [path], or null. A disk read: call it off the main thread. */
     fun read(path: String): String? = runCatching { file(path)?.takeIf { it.exists() }?.readText() }.getOrNull()
+
+    /**
+     * When the answer for [path] was last kept, in epoch milliseconds, or 0 when nothing is. The
+     * file's own time, so there is no second record to keep in step. A disk read: call it off the
+     * main thread.
+     */
+    fun writtenAt(path: String): Long = runCatching { file(path)?.lastModified() ?: 0L }.getOrDefault(0L)
 
     /** Keep [text] for [path], unless the session changed while it was being fetched. */
     fun write(

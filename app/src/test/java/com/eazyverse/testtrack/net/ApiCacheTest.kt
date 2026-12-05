@@ -35,6 +35,13 @@ class ApiCacheTest {
         assertEquals("{}", ApiCache.read("/crews"))
     }
 
+    @Test fun writtenAtIsZeroUntilKeptThenTheWriteTime() {
+        assertEquals(0L, ApiCache.writtenAt("/crews"))
+        val before = System.currentTimeMillis() - 2_000
+        ApiCache.write("/crews", "{}", ApiSession.generation)
+        assertTrue(ApiCache.writtenAt("/crews") >= before)
+    }
+
     @Test fun aWritePastItsCheckCannotOutliveSignOut() {
         val checked = CountDownLatch(1)
         val go = CountDownLatch(1)

@@ -57,4 +57,35 @@ class ApiSessionTest {
         assertFalse(ApiSession.remember(Tokens("old", "old", 900), oldGeneration))
         assertEquals("new", ApiSession.access)
     }
+
+    @Test fun expiryIsStoredOnRememberAndClearedWithTheSession() {
+        ApiSession.remember(Tokens("a", "r", 900), nowMs = 1_000_000L)
+        assertEquals(1_900_000L, ApiSession.expiresAt)
+        ApiSession.clear()
+        assertEquals(null, ApiSession.expiresAt)
+        ApiSession.remember(Tokens("a", "r", 900), nowMs = 1_000_000L)
+        ApiSession.dropTokens(ApiSession.generation)
+        assertEquals(null, ApiSession.expiresAt)
+    }
+
+    @Test fun anUnknownLifetimeLeavesNoExpiry() {
+        ApiSession.remember(Tokens("a", "r", 900), nowMs = 1_000_000L)
+        ApiSession.remember(Tokens("b", "r2", 0), nowMs = 1_000_000L)
+        assertEquals(null, ApiSession.expiresAt)
+    }
+
+    @Test fun aSwapIsDueThirtySecondsBeforeTheTokenLapses() {
+        assertFalse(ApiRefresh.due(null, 5_000_000L))
+        assertFalse(ApiRefresh.due(1_000_000L, 970_000L))
+        assertTrue(ApiRefresh.due(1_000_000L, 970_001L))
+        assertTrue(ApiRefresh.due(1_000_000L, 2_000_000L))
+    }
+
+    @Test fun ensureFreshDoesNothingWhenTheExpiryIsUnknownOrFar() {
+        ApiSession.remember(Tokens("a", "r", 0))
+        assertTrue(ApiRefresh.ensureFresh())
+        ApiSession.remember(Tokens("a", "r", 900))
+        assertTrue(ApiRefresh.ensureFresh())
+        assertEquals("a", ApiSession.access)
+    }
 }

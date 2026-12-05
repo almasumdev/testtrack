@@ -26,6 +26,31 @@ internal object ApiRefresh {
             now()
         }
 
+    /** How long before it lapses a token already counts as due for a swap. */
+    internal const val MARGIN_MS = 30_000L
+
+    /** Whether a token that lapses at [expiresAt] is due for a swap at [nowMs]. Unknown expiry is never due. */
+    internal fun due(
+        expiresAt: Long?,
+        nowMs: Long,
+    ): Boolean = expiresAt != null && nowMs > expiresAt - MARGIN_MS
+
+    /**
+     * Swap the pair before the access token lapses, so the first request after a pause is not
+     * refused and sent twice. Does nothing when the expiry is not known or the token is not near
+     * it; the 401 path in [Api] still covers those. Blocking: call it from the IO dispatcher, as
+     * [Api.sendText] and the socket's token fetch do. False when a swap was needed and failed.
+     *
+     * Checked again inside the lock, so requests that all found the token due at once make one
+     * swap between them: the server retires a refresh token the moment it is used.
+     */
+    fun ensureFresh(nowMs: Long = System.currentTimeMillis()): Boolean {
+        if (!due(ApiSession.expiresAt, nowMs)) return true
+        return synchronized(this) {
+            if (!due(ApiSession.expiresAt, nowMs)) true else now()
+        }
+    }
+
     private fun now(): Boolean {
         val generation = ApiSession.generation
         val token = ApiSession.refresh ?: return false

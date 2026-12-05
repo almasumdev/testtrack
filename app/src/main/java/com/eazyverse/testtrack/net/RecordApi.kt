@@ -110,6 +110,9 @@ suspend fun Api.crewRecords(): CrewRecordList = kept(CREW_RECORDS)
 /** What [crewRecords] last kept, or null; see [Api.last]. */
 fun Api.lastCrewRecords(afterFailure: Boolean = false): CrewRecordList? = last(CREW_RECORDS, afterFailure)
 
+/** The kept record to draw first, at any age: a finished crew's record does not change. Call from IO. */
+fun Api.recentCrewRecords(): CrewRecordList? = recent(CREW_RECORDS, Long.MAX_VALUE, sameDay = false)
+
 /** One crew's record on its own, with its testers while they are kept. 404 for a crew never run in. */
 suspend fun Api.crewRecord(crewId: String): ApiCrewRecord = get("/crews/$crewId/record")
 

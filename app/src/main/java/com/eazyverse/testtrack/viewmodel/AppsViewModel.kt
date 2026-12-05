@@ -14,7 +14,11 @@ import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.AppEditIn
 import com.eazyverse.testtrack.net.IconIn
+import com.eazyverse.testtrack.net.deleteApp
 import com.eazyverse.testtrack.net.editApp
+import com.eazyverse.testtrack.net.goLive
+import com.eazyverse.testtrack.net.setAppIcon
+import com.eazyverse.testtrack.net.verifyApp
 import com.eazyverse.testtrack.ui.AppCrewStatus
 import com.eazyverse.testtrack.ui.AppEntry
 import com.eazyverse.testtrack.ui.AppFeedbackStatus
