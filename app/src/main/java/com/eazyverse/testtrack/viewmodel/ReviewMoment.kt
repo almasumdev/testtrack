@@ -17,10 +17,11 @@ import kotlinx.coroutines.tasks.await
  * only when every limit allows it. Play decides whether a card is shown and whether it counts; this
  * decides only when it is worth spending the one chance we get.
  *
- * TestTrack's value moment is a test cycle completed: a crew of yours reaching the end of its
- * fourteen nights. The crew list is the only place that is known, so [noteFinished] is fed from it
- * and remembers which finished crews it has already counted; the first list it ever sees is taken
- * as the starting point, so an update does not count every crew somebody finished before it.
+ * TestTrack's value moments are a test cycle completed (a crew of yours reaching the end of its
+ * fourteen nights, [noteFinished]), a full tix refund ([noteRefunded]) and a Circle review of yours
+ * accepted ([noteAccepted]). Each is fed from the list that shows it and remembers the ids it has
+ * already counted; the first list it ever sees is taken as the starting point, so an update does
+ * not count everything that happened before it.
  *
  * The limits are Remote Config values with the doc's defaults compiled in, so a cold start with no
  * network behaves correctly and a limit can be changed without a release.
@@ -34,6 +35,8 @@ object ReviewMoment {
     private const val ASKED = "review_asked"
     private const val OPTED_OUT = "review_opted_out"
     private const val SEEN = "review_seen_finished"
+    private const val SEEN_REFUNDED = "review_seen_refunded"
+    private const val SEEN_ACCEPTED = "review_seen_accepted"
 
     private const val DAY = 24L * 60 * 60 * 1000
 
@@ -42,7 +45,9 @@ object ReviewMoment {
             "review_enabled" to true,
             "review_min_sessions" to 5L,
             "review_min_days_installed" to 3L,
-            "review_min_value_events" to 2L,
+            // One is enough: every value moment (a finished crew, a full refund, an accepted review) is
+            // a real one, and there is no Remote Config template, so this default is what users get.
+            "review_min_value_events" to 1L,
             "review_cooldown_days" to 120L,
             "review_max_per_year" to 2L,
         )
@@ -84,21 +89,45 @@ object ReviewMoment {
     fun noteFinished(
         context: Context,
         finished: Set<String>,
+    ) = count(context, SEEN, finished, ask = true)
+
+    /**
+     * The seat ids of this account's crew seats that got every tix back, in the latest crew list.
+     * Counted as a value moment, but never asks on the spot: the refund came because the app left a
+     * crew, which is no moment for a card. It stays counted for the next good one.
+     */
+    fun noteRefunded(
+        context: Context,
+        refunded: Set<String>,
+    ) = count(context, SEEN_REFUNDED, refunded, ask = false)
+
+    /** The ids of this account's Circle reviews a developer accepted, in the latest list. */
+    fun noteAccepted(
+        context: Context,
+        accepted: Set<String>,
+    ) = count(context, SEEN_ACCEPTED, accepted, ask = true)
+
+    /** Each id is counted once, ever, however often a list names it again. */
+    private fun count(
+        context: Context,
+        key: String,
+        ids: Set<String>,
+        ask: Boolean,
     ) {
         val store = prefs(context)
-        val seen = store.getStringSet(SEEN, null)
+        val seen = store.getStringSet(key, null)
         if (seen == null) {
             // The first list is the starting point, not a burst of moments.
-            store.edit { putStringSet(SEEN, finished) }
+            store.edit { putStringSet(key, ids) }
             return
         }
-        val fresh = finished - seen
+        val fresh = ids - seen
         if (fresh.isEmpty()) return
         store.edit {
-            putStringSet(SEEN, seen + fresh)
+            putStringSet(key, seen + fresh)
             putInt(VALUE_EVENTS, store.getInt(VALUE_EVENTS, 0) + fresh.size)
         }
-        if (allowed(context)) due.value = true
+        if (ask && allowed(context)) due.value = true
     }
 
     /** Every condition in the doc's "never ask when" list, and every threshold. */

@@ -23,6 +23,7 @@ import com.eazyverse.testtrack.net.check
 import com.eazyverse.testtrack.net.fixPost
 import com.eazyverse.testtrack.viewmodel.LiveReload
 import com.eazyverse.testtrack.viewmodel.PhoneChecks
+import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.caseOf
 import com.eazyverse.testtrack.viewmodel.millis
 import com.eazyverse.testtrack.viewmodel.rejectWithPicture
@@ -215,6 +216,8 @@ class FeedViewModel : ViewModel() {
                     val reviews = Api.myReviews()
                     mine = reviews.map(::myReview)
                     PhoneChecks.report(context.applicationContext, reviews)
+                    // A review of yours the developer accepted is a value moment; only fresh answers count.
+                    ReviewMoment.noteAccepted(context, reviews.filter { it.state == "approved" }.map { it.id }.toSet())
                 }
                 // Both duties, fetched with the feed rather than when the tab is opened: the
                 // badge has to be right before anybody looks at it.

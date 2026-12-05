@@ -259,6 +259,11 @@ class CrewViewModel : ViewModel() {
                 then()
                 // A test cycle completed is TestTrack's value moment; only fresh answers count.
                 ReviewMoment.noteFinished(context, crews.filter { it.phase == CrewPhase.RECORD && !it.out }.map { it.id }.toSet())
+                // So is a seat that got every tix back. Unknown amounts (-1, older server) never count.
+                if (!signedOut) {
+                    val refunded = crews.mapNotNull { it.mine }.filter { it.charged > 0 && it.refunded >= it.charged }
+                    ReviewMoment.noteRefunded(context, refunded.map { it.id }.toSet())
+                }
                 offline = false
             } catch (e: ApiError) {
                 // An older load's failure says nothing about the newer one's answer.
