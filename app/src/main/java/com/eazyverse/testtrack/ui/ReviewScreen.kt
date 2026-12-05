@@ -87,6 +87,7 @@ fun ReviewScreen(
 
     var givingUp by remember { mutableStateOf(false) }
     var reporting by remember { mutableStateOf(false) }
+    var dropping by remember { mutableStateOf(false) }
     val capture = rememberReviewCapture(vm, post.packageName, post.isLive)
     val dismissKeyboard = rememberDismissKeyboard()
 
@@ -144,6 +145,7 @@ fun ReviewScreen(
         // Availability comes from the current review state.
         onGiveUp = { givingUp = true },
         onReport = { reporting = true },
+        onDrop = { dropping = true },
         onNoBox = {
             if (vm.markNoBox()) {
                 dismissKeyboard()
@@ -169,6 +171,16 @@ fun ReviewScreen(
                 vm.report(reason, note, onClose)
             },
             onDismiss = { reporting = false },
+        )
+    }
+
+    if (dropping && vm.job?.canDrop == true) {
+        DropDialog(
+            onDrop = {
+                dropping = false
+                vm.abandon(onClose)
+            },
+            onDismiss = { dropping = false },
         )
     }
 
@@ -221,6 +233,8 @@ fun ReviewBody(
     onNote: (String) -> Unit = {},
     onGiveUp: (() -> Unit)? = null,
     onReport: (() -> Unit)? = null,
+    /** Lets a reported review go, with nothing against the tester. */
+    onDrop: (() -> Unit)? = null,
     onNoBox: () -> Unit = {},
     onReply: (String, Uri?) -> Unit = { _, _ -> },
     /** "Send an update": the reviewer's one swapped screenshot for a review already sent. */
@@ -293,6 +307,7 @@ fun ReviewBody(
                             needsAgreement && job.onPhone -> "Start review"
                             needsAgreement -> "Start and open Google Play"
                             asking -> "Allow usage access"
+                            job.held -> "Try Google Play again"
                             // Timing 2 waits first for the second visit, then for the review.
                             notYet ->
                                 (if (job.paced && !job.secondVisitDone) "Back " else "Opens ") +
@@ -319,7 +334,13 @@ fun ReviewBody(
                         }
                     }
                 }
-                if (job != null) ReviewRecoveryHelp(job, busy, onReport, onGiveUp, onOpenUpdate, onCancelUpdate)
+                if (job != null) {
+                    if (job.step == ReviewStep.INSTALL && job.canReportInstall && !job.onPhone && onReport != null) {
+                        Spacer(Modifier.height(8.dp))
+                        CantInstallButton(enabled = !busy, onClick = onReport)
+                    }
+                    ReviewRecoveryHelp(job, busy, onDrop, onGiveUp, onOpenUpdate, onCancelUpdate)
+                }
             }
         },
     ) { padding ->
@@ -424,7 +445,7 @@ fun ReviewBody(
                         }
                         WrittenAsk(job, onNoBox)
                         // What losing a dispute costs, said on the first step, before any work is done.
-                        if (!job.settled && job.step == ReviewStep.INSTALL && !needsAgreement) {
+                        if (!job.settled && !job.held && job.step == ReviewStep.INSTALL && !needsAgreement) {
                             DisputeNote()
                         }
                     }

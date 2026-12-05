@@ -25,8 +25,11 @@ internal fun ReviewStepGuide(
 ) {
     // The send step says what it needs in the box, the thread and the lines under them instead.
     val sending = job.step == ReviewStep.PROVE
+    // A claimed review the tester reported: held while the developer fixes it, then a note to try again.
+    val claimed = job.step == ReviewStep.INSTALL && job.review.state == "claimed"
     val showTask =
         !sending &&
+            !job.held &&
             (
                 job.step != ReviewStep.INSTALL ||
                     job.onPhone ||
@@ -34,6 +37,10 @@ internal fun ReviewStepGuide(
             )
     Column(Modifier.fillMaxWidth()) {
         ReviewProgress(job)
+        if (claimed && (job.held || job.firstReportCleared)) {
+            Spacer(Modifier.height(ReviewSectionGap))
+            if (job.held) InstallHoldPanel() else FixedNote()
+        }
         if (showTask) {
             Spacer(Modifier.height(ReviewSectionGap))
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {

@@ -1,10 +1,8 @@
 package com.eazyverse.testtrack.ui
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,7 +29,7 @@ internal fun ReviewSectionTitle(
     }
 }
 
-/** Reuses the crew guide's bullet so wrapped lines and text share the same app treatment. */
+/** One plain line of the review page, on the page gutter like every other line; wrapped lines run back to the edge. */
 @Composable
 internal fun ReviewBullet(
     lead: String = "",
@@ -39,29 +37,28 @@ internal fun ReviewBullet(
     highlights: List<String> = emptyList(),
 ) {
     val strong = SpanStyle(fontWeight = FontWeight.SemiBold, color = Tt.colors.text)
-    Box(Modifier.padding(start = ReviewBulletInset)) {
-        RuleLine(
-            buildAnnotatedString {
-                if (lead.isNotBlank()) {
-                    withStyle(strong) { append(lead) }
-                    append(" ")
+    Text(
+        buildAnnotatedString {
+            if (lead.isNotBlank()) {
+                withStyle(strong) { append(lead) }
+                append(" ")
+            }
+            val bodyStart = length
+            append(body)
+            highlights.filter { it.isNotBlank() }.distinct().forEach { phrase ->
+                var at = body.indexOf(phrase)
+                while (at >= 0) {
+                    addStyle(strong, bodyStart + at, bodyStart + at + phrase.length)
+                    at = body.indexOf(phrase, at + phrase.length)
                 }
-                val bodyStart = length
-                append(body)
-                highlights.filter { it.isNotBlank() }.distinct().forEach { phrase ->
-                    var at = body.indexOf(phrase)
-                    while (at >= 0) {
-                        addStyle(strong, bodyStart + at, bodyStart + at + phrase.length)
-                        at = body.indexOf(phrase, at + phrase.length)
-                    }
-                }
-            },
-        )
-    }
+            }
+        },
+        Modifier.fillMaxWidth(),
+        style = TextStyles.PageLine,
+        color = Tt.colors.text2,
+    )
 }
 
-// A 4dp bullet centred under the section heading's 28dp icon.
-internal val ReviewBulletInset = 12.dp
 internal val ReviewSectionGap = 24.dp
 internal val ReviewLineGap = 8.dp
 

@@ -118,13 +118,10 @@ internal fun ReviewLoading() {
                 Skeleton(width = 150.dp, height = 16.dp)
             }
             Spacer(Modifier.height(8.dp))
-            Row(Modifier.padding(start = ReviewBulletInset), horizontalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
-                Skeleton(width = 4.dp, height = 4.dp, corner = 2.dp)
-                Column(Modifier.weight(1f)) {
-                    Skeleton(height = 12.dp)
-                    Spacer(Modifier.height(6.dp))
-                    Skeleton(width = 170.dp, height = 12.dp)
-                }
+            Column(Modifier.fillMaxWidth()) {
+                Skeleton(height = 12.dp)
+                Spacer(Modifier.height(6.dp))
+                Skeleton(width = 170.dp, height = 12.dp)
             }
         }
     }

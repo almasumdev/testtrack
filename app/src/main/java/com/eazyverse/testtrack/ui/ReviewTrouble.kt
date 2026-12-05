@@ -22,7 +22,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
 internal fun ReviewRecoveryHelp(
     job: ReviewJob,
     busy: Boolean,
-    onReport: (() -> Unit)?,
+    onDrop: (() -> Unit)?,
     onGiveUp: (() -> Unit)?,
     onUpdate: (() -> Unit)? = null,
     onCancelUpdate: (() -> Unit)? = null,
@@ -32,7 +32,8 @@ internal fun ReviewRecoveryHelp(
             job.updating && onCancelUpdate != null -> Triple("Changed your mind?", "Keep what I sent", onCancelUpdate)
             job.canUpdate && onUpdate != null ->
                 Triple(if (job.live && !job.noBox) "Review not showing yet?" else "Wrong screenshot?", "Send an update", onUpdate)
-            job.canReportInstall && onReport != null -> Triple("Can't install?", "Report a problem", onReport)
+            job.canDrop && onDrop != null ->
+                Triple(if (job.held) "Don't want to wait?" else "Still can't install?", "Drop it", onDrop)
             job.canGiveUp && onGiveUp != null -> Triple("Can't finish?", "Give up review", onGiveUp)
             else -> return
         }
