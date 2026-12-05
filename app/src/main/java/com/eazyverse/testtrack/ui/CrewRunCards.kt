@@ -67,7 +67,7 @@ internal fun OwnerToolsCard(
                         else -> "Play has $phone, crew has ${mine.versionName.ifBlank { crewHas.toString() }}"
                     }
                 ToolRow(Lucide.RefreshCw, "Update", line, Modifier.padding(top = 10.dp)) {
-                    RowPill("Tell them", PillKind.SOLID, busy = actions.telling) { actions.onTellUpdate(mine) }
+                    RowPill("Notify", PillKind.SOLID, busy = actions.telling) { actions.onTellUpdate(mine) }
                 }
             }
             if (canMarkDown) {
@@ -75,7 +75,7 @@ internal fun OwnerToolsCard(
                     when {
                         mine.offTonight -> StatusChip("On tonight", Tone.OK, Lucide.Check)
                         mine.downsLeft <= 0 -> StatusChip("None left", Tone.QUIET)
-                        else -> RowPill("Mark", PillKind.SOFT, busy = actions.marking) { actions.onMarkDown(mine) }
+                        else -> RowPill("Turn on", PillKind.SOFT, busy = actions.marking) { actions.onMarkDown(mine) }
                     }
                 }
             }
