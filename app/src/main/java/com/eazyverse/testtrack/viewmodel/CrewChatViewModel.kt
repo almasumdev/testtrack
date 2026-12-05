@@ -154,6 +154,9 @@ class CrewChatViewModel : ViewModel() {
     /** The queue is being sent, oldest first: see CrewChatQueue.kt. */
     internal var draining = false
 
+    /** Counts binds: a send or a queue drain started under an earlier one stops where it is. */
+    internal var binding = 0
+
     /** The app, for a queued picture sent after a restart. Set when the chat comes on screen. */
     internal var app: Context? = null
 
@@ -195,6 +198,11 @@ class CrewChatViewModel : ViewModel() {
         read.bind(id)
         keep.bind()
         crewId = id
+        // Nothing of the last crew's sends is carried over: what waits for this one comes back from its outbox.
+        binding++
+        pending.clear()
+        posting.clear()
+        draining = false
         loading = true
         failed = false
         state = ChatState.OPEN

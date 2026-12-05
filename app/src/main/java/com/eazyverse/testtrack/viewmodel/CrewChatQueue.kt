@@ -1,6 +1,5 @@
 package com.eazyverse.testtrack.viewmodel
 
-import android.content.Context
 import android.net.Uri
 import com.eazyverse.testtrack.data.AppScope
 import com.eazyverse.testtrack.data.ServerUpload
@@ -17,6 +16,7 @@ import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.ChatOutbox
 import com.eazyverse.testtrack.net.ChatPostIn
+import com.eazyverse.testtrack.net.ChatSendFiles
 import com.eazyverse.testtrack.net.QueuedChat
 import com.eazyverse.testtrack.net.sendChat
 import kotlinx.coroutines.CancellationException
@@ -43,7 +43,7 @@ import java.time.Instant
 private val outboxWrites = Mutex()
 
 /** How a try at sending ended. */
-internal enum class SendOutcome { SENT, QUEUED, REFUSED, RULES }
+internal enum class SendOutcome { SENT, QUEUED, REFUSED, RULES, STALE }
 
 /** A picture kept for sending that is no longer on the phone (the system cleared it). */
 internal class PictureLost : Exception("That picture is no longer on this phone. Send it again.")
@@ -78,10 +78,29 @@ internal fun CrewChatViewModel.persistQueue() {
     AppScope.main.launch { outboxWrites.withLock { withContext(Dispatchers.IO) { ChatOutbox.write(crew, items, session) } } }
 }
 
-/** Forgets every unsent message of this chat: it is closed to the reader, so nothing may go. */
+/** Forgets every unsent message of this chat, and the pictures kept for them: it is closed to the reader, so nothing may go. */
 internal fun CrewChatViewModel.dropQueue() {
+    pending.values.forEach { ChatSendFiles.delete(it.pictureUri) }
     pending.clear()
     persistQueue()
+}
+
+/** The message [id] of [crew] is settled (sent, or given up) outside this binding: leaves that crew's outbox file. */
+private fun removeQueued(
+    crew: String,
+    id: String,
+    session: Long,
+) {
+    AppScope.main.launch {
+        outboxWrites.withLock {
+            withContext(Dispatchers.IO) { ChatOutbox.write(crew, ChatOutbox.read(crew).filter { it.id != id }, session) }
+        }
+    }
+}
+
+/** A message of this chat is settled: its picture, kept for a retry, is no longer needed. */
+internal fun CrewChatViewModel.settled(id: String) {
+    pending.remove(id)?.let { ChatSendFiles.delete(it.pictureUri) }
 }
 
 private fun ChatLine.toQueued(job: ChatPending) =
@@ -142,73 +161,91 @@ internal fun CrewChatViewModel.adoptSeat() {
 }
 
 /**
- * A written message goes now, or waits its turn: the phone is known to be offline, or others are
- * queued before it, so it joins the queue and goes in order.
+ * What a send was started under: the crew, the sign-in and the binding of the view model. Every
+ * network step and every change of state checks it first, so a send that outlives a sign-out or a
+ * switch to another crew stops and touches nothing of the new one.
  */
-internal fun CrewChatViewModel.submit(
-    id: String,
-    context: Context? = null,
-) {
-    val behind = draining || lines.any { it.send == SendState.QUEUED && it.id != id }
-    val wait = keep.offline || behind
-    if (wait) mark(id, SendState.QUEUED)
-    persistQueue()
-    when {
-        !wait -> post(id, context)
-        !keep.offline -> drainQueue()
-    }
-}
+internal class SendScope(
+    val crew: String,
+    val session: Long,
+    val bound: Int,
+)
+
+internal fun CrewChatViewModel.scopeNow() = SendScope(crewId, ApiSession.generation, binding)
+
+internal fun CrewChatViewModel.stillIn(scope: SendScope) =
+    scope.crew == crewId && scope.bound == binding && scope.session == ApiSession.generation && ApiSession.signedIn
+
+/** Thrown inside a send when its scope is gone: it stops where it is, with nothing changed. */
+private class StaleSend : Exception()
 
 /**
- * Sends what waits, the oldest first and one at a time, each as soon as the one before is done.
- * Stops when a try fails for want of a connection (the next answered read tries again) or the
- * rules are asked. A refused message is marked and the rest go on. Runs on [AppScope], like any send.
+ * A written message joins the queue, which is the only way anything is sent: one message at a
+ * time, in the order written, so two quick sends never overtake each other. Known to be offline,
+ * it waits as queued; otherwise it goes as soon as those before it are done.
+ */
+internal fun CrewChatViewModel.submit(id: String) {
+    if (keep.offline) mark(id, SendState.QUEUED)
+    persistQueue()
+    if (!keep.offline) drainQueue()
+}
+
+/** The next message to go: queued, or sending but not on its way yet (it waited behind another, or for the rules). */
+internal fun CrewChatViewModel.nextWaiting(): String? =
+    lines.firstOrNull { it.mine && (it.send == SendState.QUEUED || (it.send == SendState.SENDING && it.id !in posting)) }?.id
+
+/**
+ * Sends what waits, the oldest first and one at a time. Stops when a try fails for want of a
+ * connection (the next answered read tries again), the rules are asked, or the scope is gone. A
+ * refused message is marked and the rest go on. Runs on [AppScope], like any send, and is
+ * tracked so leaving the chat waits for it.
  */
 internal fun CrewChatViewModel.drainQueue() {
-    if (draining || rulesAsk) return
-    if (lines.none { it.send == SendState.QUEUED }) return
+    if (draining || rulesAsk || nextWaiting() == null) return
     draining = true
-    val crew = crewId
-    AppScope.main.launch {
-        try {
-            while (crew == crewId) {
-                val next = lines.firstOrNull { it.send == SendState.QUEUED }?.id ?: break
-                if (pending[next] == null) {
-                    mark(next, SendState.FAILED)
-                    continue
-                }
-                if (!posting.add(next)) break
-                mark(next, SendState.SENDING)
-                val outcome =
-                    try {
-                        attempt(next, crew, null)
-                    } finally {
-                        posting.remove(next)
+    val scope = scopeNow()
+    val job =
+        AppScope.main.launch {
+            try {
+                while (stillIn(scope)) {
+                    val next = nextWaiting() ?: break
+                    if (pending[next] == null) {
+                        mark(next, SendState.FAILED)
+                        continue
                     }
-                if (outcome == SendOutcome.QUEUED || outcome == SendOutcome.RULES) break
+                    posting.add(next)
+                    mark(next, SendState.SENDING)
+                    val outcome =
+                        try {
+                            attempt(next, scope)
+                        } finally {
+                            if (scope.bound == binding) posting.remove(next)
+                        }
+                    if (outcome != SendOutcome.SENT && outcome != SendOutcome.REFUSED) break
+                }
+            } finally {
+                if (scope.bound == binding) draining = false
             }
-        } finally {
-            draining = false
         }
-    }
+    read.track(job)
 }
 
 /**
  * One try at sending [id]: the picture first when there is one (under its own id, which the server
  * takes again as the same picture), then the message. It ends as sent, waiting for a connection,
- * refused, or waiting on the rules.
+ * refused, waiting on the rules, or stale (the sign-in or the crew changed under it).
  */
 internal suspend fun CrewChatViewModel.attempt(
     id: String,
-    crew: String,
-    context: Context?,
+    scope: SendScope,
 ): SendOutcome {
+    if (!stillIn(scope)) return SendOutcome.STALE
     val job = pending[id] ?: return SendOutcome.REFUSED
     return try {
         var pictureId = job.pictureId
         if (pictureId != null && !job.pictureSent) {
             val uri = Uri.parse(requireNotNull(job.pictureUri))
-            val app = requireNotNull(context ?: this.app)
+            val app = requireNotNull(this.app)
             if (uri.scheme == "file" && !File(requireNotNull(uri.path)).exists()) throw PictureLost()
             // A volunteer's "seat" in the chat is their volunteer id, which is no seat: the crew goes instead.
             val seat = people.values.firstOrNull { it.mine && !it.volunteer }?.seatId
@@ -218,18 +255,29 @@ internal suspend fun CrewChatViewModel.attempt(
                     ServerUpload.CHAT,
                     "image/jpeg",
                     seatId = seat,
-                    crewId = if (seat == null) crew else null,
+                    crewId = if (seat == null) scope.crew else null,
                     remint = { fresh ->
-                        pending[id]?.let { pending[id] = it.copy(pictureId = fresh) }
-                        persistQueue()
+                        if (stillIn(scope)) {
+                            pending[id]?.let { pending[id] = it.copy(pictureId = fresh) }
+                            persistQueue()
+                        }
                     },
+                    ready = { if (!stillIn(scope)) throw StaleSend() },
                 ) { pictureBytes(app, uri) }
+            if (!stillIn(scope)) return SendOutcome.STALE
             val now = pending[id] ?: return SendOutcome.REFUSED
             pending[id] = now.copy(pictureId = pictureId, pictureSent = true)
             persistQueue()
         }
-        val sent = Api.sendChat(crew, ChatPostIn(id, job.text, job.replyTo, pictureId))
-        pending.remove(id)
+        if (!stillIn(scope)) return SendOutcome.STALE
+        val sent = Api.sendChat(scope.crew, ChatPostIn(id, job.text, job.replyTo, pictureId))
+        if (!stillIn(scope)) {
+            // Sent for a crew this view model has left: only that crew's outbox needs to forget it.
+            if (scope.session == ApiSession.generation) removeQueued(scope.crew, id, scope.session)
+            ChatSendFiles.delete(job.pictureUri)
+            return SendOutcome.STALE
+        }
+        settled(id)
         limits = sent.limits.toLimits()
         left(sent.left)
         take(listOf(sent.message))
@@ -239,6 +287,6 @@ internal suspend fun CrewChatViewModel.attempt(
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
-        failed(id, e)
+        if (e is StaleSend || !stillIn(scope)) SendOutcome.STALE else failed(id, e)
     }
 }

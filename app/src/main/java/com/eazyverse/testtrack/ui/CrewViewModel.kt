@@ -15,7 +15,6 @@ import com.eazyverse.testtrack.domain.AppNight
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
-import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.viewmodel.*
 import kotlinx.coroutines.launch
 
@@ -247,7 +246,7 @@ class CrewViewModel : ViewModel() {
                 // in the app that there are real people waiting to test each other's work.
                 signedOut = !ApiAuth.ensure(context)
                 records.load(signedOut)
-                val session = ApiSession.generation
+                val session = chatSession()
                 val answer = Api.crews()
                 // Asked before a seat was taken and answered after: it would take the new crew
                 // away again, and a crew's page reads that as the crew being gone.

@@ -200,6 +200,8 @@ internal suspend fun CrewChatViewModel.restoreCache() {
         if (keep.sameSession()) withContext(Dispatchers.IO) { ChatCache.read(id) to ChatOutbox.read(id) } else null to emptyList()
     if (id != crewId) return
     keep.checked = true
+    // The sign-in may have ended while the file was read: what it held is another account's then.
+    if (!keep.sameSession()) return
     if (snapshot != null) {
         keep.fromCache = true
         blocked = snapshot.blocked.toSet()
@@ -233,7 +235,7 @@ internal fun CrewChatViewModel.take(
     lines = ChatThread.merge(lines, incoming.map { it.toLine(limits.pictureHours) }, reset).quotedFrom(keep.wire)
     // A message of ours the server now has (it timed out before the answer came): no second post.
     if (pending.isNotEmpty() && incoming.any { it.id in pending && it.id !in posting }) {
-        incoming.forEach { if (it.id !in posting) pending.remove(it.id) }
+        incoming.forEach { if (it.id !in posting) settled(it.id) }
         persistQueue()
     }
     if (confirmed) keep.changed(this, fresh = reset, worth = incoming.isNotEmpty() || reset)
@@ -389,3 +391,6 @@ internal fun CrewChatViewModel.refreshAll() {
         pollSoon()
     }
 }
+
+/** The sign-in as it is now, for a screen to note before it asks for the crews and hand to [keepChatsOf] with the answer. */
+internal fun chatSession(): Long = ApiSession.generation

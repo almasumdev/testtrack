@@ -43,6 +43,7 @@ object ApiCache {
 
     fun load(context: Context) {
         app = context.applicationContext
+        ChatSendFiles.load(context)
         if (dir != null) return
         dir = File(context.applicationContext.filesDir, "api-last").apply { mkdirs() }
     }
@@ -100,5 +101,6 @@ object ApiCache {
     /** Forget every answer, for a sign-out. Waits for a write already past its check. */
     fun clear() {
         synchronized(lock) { dir?.listFiles()?.forEach { it.delete() } }
+        ChatSendFiles.clear()
     }
 }

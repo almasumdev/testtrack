@@ -3,7 +3,6 @@ package com.eazyverse.testtrack.viewmodel
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.viewModelScope
-import com.eazyverse.testtrack.data.AppScope
 import com.eazyverse.testtrack.data.ProofImages
 import com.eazyverse.testtrack.data.ServerUpload
 import com.eazyverse.testtrack.domain.ChatAllowance
@@ -17,6 +16,7 @@ import com.eazyverse.testtrack.domain.SendState
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiChatLeft
 import com.eazyverse.testtrack.net.ApiError
+import com.eazyverse.testtrack.net.ChatSendFiles
 import com.eazyverse.testtrack.net.deleteChat
 import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CancellationException
@@ -137,7 +137,8 @@ suspend fun CrewChatViewModel.sendPicture(
     val app = context.applicationContext
     val id = ServerUpload.newId()
     val pictureId = ServerUpload.newId()
-    val file = withContext(Dispatchers.IO) { keepPicture(app, pictureId, jpeg) }
+    this.app = app
+    val file = withContext(Dispatchers.IO) { ChatSendFiles.keep(app, pictureId, jpeg) }
     val uri = Uri.fromFile(file).toString()
     // The caption becomes the draft for a moment, so the line carries its mentions.
     edit(caption)
@@ -147,20 +148,8 @@ suspend fun CrewChatViewModel.sendPicture(
     pending[id] = pendingOf(line, text, picture, uri)
     lines = lines + line
     clearDraft()
-    submit(id, app)
+    submit(id)
     return true
-}
-
-/** The picture as it goes, in the cache. Ones left from two days back are cleared on the way. */
-private fun keepPicture(
-    context: Context,
-    pictureId: String,
-    jpeg: ByteArray,
-): File {
-    val dir = File(context.cacheDir, "chat-send").apply { mkdirs() }
-    val old = System.currentTimeMillis() - 2 * 24 * 60 * 60 * 1000L
-    dir.listFiles()?.filter { it.lastModified() < old }?.forEach { it.delete() }
-    return File(dir, "$pictureId.jpg").apply { writeBytes(jpeg) }
 }
 
 /**
@@ -183,7 +172,8 @@ fun CrewChatViewModel.retry(
 ) {
     if (line.send != SendState.FAILED || pending[line.id] == null) return
     mark(line.id, SendState.SENDING)
-    submit(line.id, context.applicationContext)
+    app = context.applicationContext
+    submit(line.id)
 }
 
 /** One of your own messages, gone for everyone. Its row stays as a deleted line. */
@@ -191,7 +181,7 @@ fun CrewChatViewModel.delete(line: ChatLine) {
     if (!line.mine || line.deleted) return
     if (line.send != SendState.SENT) {
         // Never reached the server: it only has to go from here.
-        pending.remove(line.id)
+        settled(line.id)
         lines = lines.filterNot { it.id == line.id }
         persistQueue()
         return
@@ -210,27 +200,6 @@ fun CrewChatViewModel.delete(line: ChatLine) {
     }
 }
 
-internal fun CrewChatViewModel.post(
-    id: String,
-    context: Context? = null,
-) {
-    if (pending[id] == null) return
-    if (!posting.add(id)) return
-    val crew = crewId
-    // Not the view model's own scope: leaving the chat must not cancel a send under way. The id is
-    // reused on a retry, so it finishing on its own is safe. The state it writes goes to this view
-    // model, which nobody reads once it is cleared; its poll wake-up is a plain channel send.
-    val sending =
-        AppScope.main.launch {
-            try {
-                attempt(id, crew, context)
-            } finally {
-                posting.remove(id)
-            }
-        }
-    read.track(sending)
-}
-
 /**
  * The rules are agreed to: the line that was waiting goes, moved back to sending. A line that was
  * removed, already sent or already on its way is left alone, so nothing is posted twice or back.
@@ -239,7 +208,7 @@ private fun CrewChatViewModel.resumeAfterRules(id: String) {
     if (pending[id] == null || id in posting) return
     if (lines.none { it.id == id && it.send != SendState.SENT }) return
     mark(id, SendState.SENDING)
-    post(id)
+    drainQueue()
 }
 
 /**

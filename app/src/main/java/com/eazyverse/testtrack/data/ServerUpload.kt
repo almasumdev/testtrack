@@ -61,16 +61,20 @@ object ServerUpload {
         /** A chat picture's crew, for a sender with no seat in it. */
         crewId: String? = null,
         remint: (String) -> Unit = {},
+        /** Called right before each upload: throws to stop the send, such as when the sign-in changed meanwhile. */
+        ready: () -> Unit = {},
         bytes: () -> ByteArray,
     ): String {
         val data = withContext(Dispatchers.IO) { bytes() }
         try {
+            ready()
             return Api.upload(id, kind, data, mime, seatId, crewId).id.ifBlank { id }
         } catch (e: ApiError) {
             if (!taken(e)) throw e.readable()
         }
         val fresh = newId().also(remint)
         try {
+            ready()
             return Api.upload(fresh, kind, data, mime, seatId, crewId).id.ifBlank { fresh }
         } catch (e: ApiError) {
             // Taken twice cannot be the id's fault. Never read as a final no: it is tried again.
