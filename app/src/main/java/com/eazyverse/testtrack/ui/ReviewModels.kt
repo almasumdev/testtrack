@@ -117,7 +117,10 @@ data class ReviewJob(
      * The server holds the line at two reports a tester and refuses a third. A preview cannot report.
      */
     val canReportInstall: Boolean
-        get() = review.id.isNotEmpty() && review.state == "claimed" && !held && (!reported || firstReportCleared)
+        get() = review.id.isNotEmpty() && review.state == "claimed" && !held && (!reported || firstReportCleared) && reportsLeft > 0
+
+    /** Reports this tester may still file here; one when an older server does not say. */
+    private val reportsLeft: Int get() = review.installReportsLeft ?: 1
 
     /** Claimed and reported, held or fixed: the tester may let it go with nothing against them. */
     val canDrop: Boolean get() = review.id.isNotEmpty() && review.state == "claimed" && reported

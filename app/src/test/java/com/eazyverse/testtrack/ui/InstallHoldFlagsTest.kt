@@ -87,6 +87,25 @@ class InstallHoldFlagsTest {
         assertFalse(job(state = "abandoned", reported = at).canDrop)
     }
 
+    private fun withLeft(
+        job: ReviewJob,
+        left: Int?,
+    ) = job.copy(review = job.review.copy(installReportsLeft = left))
+
+    @Test fun `no reports left hides the button, even on a review never reported`() {
+        assertFalse(withLeft(job(), 0).canReportInstall)
+        assertFalse(withLeft(job(reported = at), 0).canReportInstall)
+    }
+
+    @Test fun `an unknown count from an older server shows the button as before`() {
+        assertTrue(withLeft(job(), null).canReportInstall)
+        assertTrue(withLeft(job(reported = at), null).canReportInstall)
+    }
+
+    @Test fun `one report left after Fixed shows the button`() {
+        assertTrue(withLeft(job(reported = at), 1).canReportInstall)
+    }
+
     @Test fun `a preview that is not taken yet cannot report or drop`() {
         val preview = job(id = "", reported = at)
         assertFalse(preview.canReportInstall)

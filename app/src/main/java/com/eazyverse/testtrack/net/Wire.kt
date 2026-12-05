@@ -321,6 +321,8 @@ data class ApiReview(
     @SerialName("install_blocked_at") val installBlockedAt: String? = null,
     /** When this review's tester told the developer it would not install; stays after the developer fixes it. */
     @SerialName("install_reported_at") val installReportedAt: String? = null,
+    /** How many more "can't install" reports this tester may file here (two in all); null when not claimed, and from an older server. */
+    @SerialName("install_reports_left") val installReportsLeft: Int? = null,
 )
 
 @Serializable
