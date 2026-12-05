@@ -16,16 +16,26 @@ import android.net.NetworkCapabilities
  * the fact, never for refusing to try.
  */
 object Connectivity {
+    // Some phones throw a RuntimeException (SecurityException etc.) from ConnectivityManager, so treat that as online.
     fun hasNetwork(context: Context): Boolean {
-        val manager = context.getSystemService(ConnectivityManager::class.java) ?: return true
-        val caps = manager.getNetworkCapabilities(manager.activeNetwork ?: return false) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        try {
+            val manager = context.getSystemService(ConnectivityManager::class.java) ?: return true
+            val caps = manager.getNetworkCapabilities(manager.activeNetwork ?: return false) ?: return false
+            return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        } catch (_: RuntimeException) {
+            return true
+        }
     }
 
+    // Same guard as hasNetwork: a throwing ConnectivityManager must never block or crash, so it counts as online.
     fun isOnline(context: Context): Boolean {
-        val manager = context.getSystemService(ConnectivityManager::class.java) ?: return true
-        val caps = manager.getNetworkCapabilities(manager.activeNetwork ?: return false) ?: return false
-        return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        try {
+            val manager = context.getSystemService(ConnectivityManager::class.java) ?: return true
+            val caps = manager.getNetworkCapabilities(manager.activeNetwork ?: return false) ?: return false
+            return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
+                caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        } catch (_: RuntimeException) {
+            return true
+        }
     }
 }
