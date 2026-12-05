@@ -88,7 +88,7 @@ internal fun ChatComposer(
     field: TextFieldValue,
 ) {
     val t = Tt.colors
-    val canSend = ChatAllowance.canSend(view.draft, view.problem, view.messagesLeft, view.canPost)
+    val canSend = ChatAllowance.canSend(view.draft, view.problem, view.messagesLeft, view.canPost, view.ready)
     val showSend = field.text.isNotBlank() && view.messagesLeft > 0
     val typing = rememberMentionTyping(view, field)
     val focus = remember { FocusRequester() }
@@ -390,12 +390,6 @@ private fun ComposerFrame(content: @Composable () -> Unit) {
             .background(t.bg)
             .padding(start = 10.dp, end = 10.dp, top = 14.dp, bottom = 12.dp),
     ) { content() }
-}
-
-/** The composer while the chat loads: a pill that shimmers. */
-@Composable
-internal fun ChatComposerLoading() {
-    ComposerFrame { Skeleton(height = 48.dp, corner = 24.dp) }
 }
 
 /** In place of the composer when the chat can be read but not written in. */

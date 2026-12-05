@@ -39,7 +39,6 @@ import com.eazyverse.testtrack.fixture.GallerySamples.Companion.yesterday
 import com.eazyverse.testtrack.ui.ChatActions
 import com.eazyverse.testtrack.ui.ChatClosedBar
 import com.eazyverse.testtrack.ui.ChatComposer
-import com.eazyverse.testtrack.ui.ChatComposerLoading
 import com.eazyverse.testtrack.ui.ChatRowView
 import com.eazyverse.testtrack.ui.ChatView
 import com.eazyverse.testtrack.ui.CrewChatBody
@@ -400,7 +399,7 @@ internal fun composerSection(
             comp("No badge: as many pictures as messages") {
                 it.copy(picturesLeft = 10, limits = ChatLimits(messagesPerDay = 10, picturesPerDay = 10))
             },
-            Shot("While the chat loads") { ChatComposerLoading() },
+            comp("Before the server answers (send and picture off)") { it.copy(ready = false) },
             Shot("Closed: crew ended") { ChatClosedBar(closedLine(ChatState.READ_ONLY, "ended", name, null)) },
             Shot("Closed: your app is out") { ChatClosedBar(closedLine(ChatState.READ_ONLY, "out", name, null)) },
             Shot("Closed: messages paused") { ChatClosedBar(closedLine(ChatState.READ_ONLY, "paused", name, null)) },

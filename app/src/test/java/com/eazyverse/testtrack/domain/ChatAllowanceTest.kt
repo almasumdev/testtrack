@@ -28,6 +28,15 @@ class ChatAllowanceTest {
     }
 
     @Test
+    fun `nothing is sent or picked before the server has answered`() {
+        assertFalse(ChatAllowance.canSend(ChatDraft("Hi all"), DraftProblem.NONE, 5, canPost = true, ready = false))
+        assertFalse(ChatAllowance.canPickPicture(DraftProblem.NONE, 4, 2, canPost = true, ready = false))
+        assertFalse(ChatAllowance.canAttach(4, 2, canPost = true, ready = false))
+        val day = ChatLimits(messagesPerDay = 10, picturesPerDay = 3)
+        assertEquals(null, ChatAllowance.pictureBadge(4, 2, day, canPost = true, ready = false))
+    }
+
+    @Test
     fun `the field counts only the last three messages`() {
         assertEquals(null, ChatAllowance.fieldCount(4))
         assertEquals(3, ChatAllowance.fieldCount(3))

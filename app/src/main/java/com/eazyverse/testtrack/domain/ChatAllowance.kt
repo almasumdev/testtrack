@@ -29,13 +29,17 @@ object ChatAllowance {
             else -> DraftProblem.NONE
         }
 
-    /** Send is on: something written, nothing wrong with it, and a message left today. */
+    /**
+     * Send is on: something written, nothing wrong with it, and a message left today. Not before the
+     * server has answered ([ready] false): what shows may be a kept copy, and typing is allowed meanwhile.
+     */
     fun canSend(
         draft: ChatDraft,
         problem: DraftProblem,
         messagesLeft: Int,
         canPost: Boolean,
-    ): Boolean = canPost && !draft.empty && problem == DraftProblem.NONE && messagesLeft > 0
+        ready: Boolean = true,
+    ): Boolean = ready && canPost && !draft.empty && problem == DraftProblem.NONE && messagesLeft > 0
 
     /** At this many messages left or fewer, the field says how many. */
     const val FIELD_COUNT = 3
@@ -53,9 +57,10 @@ object ChatAllowance {
         picturesLeft: Int,
         limits: ChatLimits,
         canPost: Boolean,
+        ready: Boolean = true,
     ): String? =
         when {
-            !canAttach(messagesLeft, picturesLeft, canPost) -> null
+            !canAttach(messagesLeft, picturesLeft, canPost, ready) -> null
             limits.picturesPerDay >= limits.messagesPerDay -> null
             picturesLeft > 9 -> "9+"
             else -> picturesLeft.toString()
@@ -66,7 +71,8 @@ object ChatAllowance {
         messagesLeft: Int,
         picturesLeft: Int,
         canPost: Boolean,
-    ): Boolean = canPost && messagesLeft > 0 && picturesLeft > 0
+        ready: Boolean = true,
+    ): Boolean = ready && canPost && messagesLeft > 0 && picturesLeft > 0
 
     /** A picture can be picked: a message and a picture left, and nothing wrong with the words with it. */
     fun canPickPicture(
@@ -74,7 +80,8 @@ object ChatAllowance {
         messagesLeft: Int,
         picturesLeft: Int,
         canPost: Boolean,
-    ): Boolean = canPost && problem == DraftProblem.NONE && messagesLeft > 0 && picturesLeft > 0
+        ready: Boolean = true,
+    ): Boolean = ready && canPost && problem == DraftProblem.NONE && messagesLeft > 0 && picturesLeft > 0
 }
 
 /** How long to wait before the next poll, slowing down while nothing changes or the network fails. */

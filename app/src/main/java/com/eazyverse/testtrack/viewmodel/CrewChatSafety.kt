@@ -154,7 +154,7 @@ fun CrewChatViewModel.block(userId: String) {
             return@launch
         }
         blocked = blocked + userId
-        blockedChanges++
+        blocksChanged()
         reloaded(changed = true)
     }
 }
@@ -172,7 +172,7 @@ fun CrewChatViewModel.unblock(userId: String) {
             return@launch
         }
         blocked = blocked - userId
-        blockedChanges++
+        blocksChanged()
         reloaded(changed = true)
     }
 }
@@ -182,7 +182,7 @@ private suspend fun CrewChatViewModel.tryBlock(userId: String): Boolean =
     try {
         Api.block(userId)
         blocked = blocked + userId
-        blockedChanges++
+        blocksChanged()
         true
     } catch (e: CancellationException) {
         throw e

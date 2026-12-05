@@ -6,32 +6,24 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.Wifi
 import com.eazyverse.testtrack.data.ChatNotifications
 import com.eazyverse.testtrack.domain.ChatAllowance
 import com.eazyverse.testtrack.domain.ChatDraft
-import com.eazyverse.testtrack.domain.ChatKind
 import com.eazyverse.testtrack.domain.ChatLimits
 import com.eazyverse.testtrack.domain.ChatLine
-import com.eazyverse.testtrack.domain.ChatMention
 import com.eazyverse.testtrack.domain.ChatPerson
-import com.eazyverse.testtrack.domain.ChatPicture
 import com.eazyverse.testtrack.domain.ChatPolling
 import com.eazyverse.testtrack.domain.ChatQuote
 import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.domain.ChatState
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.DraftProblem
-import com.eazyverse.testtrack.domain.SendState
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiChatLeft
 import com.eazyverse.testtrack.net.ApiChatPage
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.chat
 import com.eazyverse.testtrack.net.muteChat
-import com.eazyverse.testtrack.ui.Snack
-import com.eazyverse.testtrack.ui.SnackTone
 import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -39,13 +31,12 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-import java.time.Instant
 
 /** Said when a tapped quote's message was deleted, or is no longer kept. */
 private const val GONE_LINE = "That message is gone."
 
 /** The offline snack's key: it stays until the chat is back, or the page is gone. */
-private const val OFFLINE = "chat-offline"
+internal const val OFFLINE = "chat-offline"
 
 /**
  * One crew's chat: what is held of it, the poll that keeps it current while it is on screen, and
@@ -62,29 +53,31 @@ class CrewChatViewModel : ViewModel() {
 
     /** The first read has not answered yet. */
     var loading by mutableStateOf(true)
-        private set
+        internal set
 
-    /** The first read failed: the chat shows the robot and Try again, with no composer. */
+    /** The first read failed with nothing kept to show: the chat shows the robot and Try again. */
     var failed by mutableStateOf(false)
-        private set
+        internal set
 
     var state by mutableStateOf(ChatState.OPEN)
-        private set
-    var canPost by mutableStateOf(false)
-        private set
+        internal set
+
+    /** True until the server says otherwise: the field is open to type in, and sending waits on [ready]. */
+    var canPost by mutableStateOf(true)
+        internal set
 
     /** Why posting is closed: blank, ended, out or paused. */
     var whyNot by mutableStateOf("")
-        private set
+        internal set
     var lines by mutableStateOf<List<ChatLine>>(emptyList())
         internal set
     var people by mutableStateOf<Map<String, ChatPerson>>(emptyMap())
         private set
     var muted by mutableStateOf(false)
         private set
-    var messagesLeft by mutableStateOf(0)
+    var messagesLeft by mutableStateOf(ChatLimits().messagesPerDay)
         internal set
-    var picturesLeft by mutableStateOf(0)
+    var picturesLeft by mutableStateOf(ChatLimits().picturesPerDay)
         internal set
     var limits by mutableStateOf(ChatLimits())
         internal set
@@ -163,10 +156,18 @@ class CrewChatViewModel : ViewModel() {
     /** Where the read mark stands and should go: see ChatReadMark.kt. */
     internal val read = ChatReadMark()
 
-    private var cursor = 0L
-    private var loaded = false
+    /** What is kept on the phone of this chat, and whether the server has answered: see CrewChatCache.kt. */
+    internal val keep = ChatKeep()
+    val cacheChecked: Boolean get() = keep.checked
+    val fromCache: Boolean get() = keep.fromCache
+
+    /** The server has answered this time: until then what shows may be old, so nothing can be sent. */
+    val ready: Boolean get() = keep.ready
+
+    internal var cursor = 0L
+    internal var loaded = false
     private var emptyPolls = 0
-    private var failures = 0
+    internal var failures = 0
     private var poller: Job? = null
     private var pushWake: Job? = null
     private val wake = Channel<Unit>(Channel.CONFLATED)
@@ -179,9 +180,14 @@ class CrewChatViewModel : ViewModel() {
         if (id == crewId) return
         stop()
         read.bind(id)
+        keep.bind()
         crewId = id
         loading = true
         failed = false
+        state = ChatState.OPEN
+        canPost = true
+        whyNot = ""
+        left(ApiChatLeft())
         lines = emptyList()
         people = emptyMap()
         draft = ChatDraft()
@@ -225,6 +231,7 @@ class CrewChatViewModel : ViewModel() {
 
     /** Off screen: no polls, and pushes for this crew are drawn again. */
     fun stop() {
+        keep.flush(this)
         poller?.cancel()
         poller = null
         pushWake?.cancel()
@@ -248,34 +255,39 @@ class CrewChatViewModel : ViewModel() {
     }
 
     private suspend fun loop() {
-        if (!loaded) {
-            if (!first()) return
-        }
-        while (state != ChatState.GONE) {
+        // What was kept shows first; the server's answer then brings what changed since.
+        if (!keep.checked) restoreCache()
+        if (!loaded && !first()) return
+        while (state != ChatState.GONE && !failed) {
             val wait = ChatPolling.nextDelayMs(limits.pollSeconds, limits.pollMaxSeconds, emptyPolls, failures)
             withTimeoutOrNull(wait) { wake.receive() }
-            poll()
+            // Offline with a kept chat showing: the first read is tried again, not a poll.
+            if (loaded) {
+                poll()
+            } else if (!first()) {
+                return
+            }
         }
     }
 
-    /** The newest page. False when it failed and the loop should stop. */
+    /** The first read. False when it failed and the loop should stop; true too when a kept chat shows and the phone is offline. */
     private suspend fun first(): Boolean =
         try {
             val before = read.changes
-            val page = Api.chat(crewId)
-            apply(page, fresh = true)
+            val (page, merge) = fetchFirst()
+            apply(page, fresh = true, merge = merge)
             loaded = true
             loading = false
             failed = false
+            keep.ready = true
+            pollOk()
             read.page(page.readRev, before, earned = page.rev > page.readRev, cursor, lines)
-            loadBlocked()
+            loadBlocked(rereadIfChanged = keep.fromCache)
             true
         } catch (e: CancellationException) {
             throw e
-        } catch (_: Exception) {
-            loading = false
-            failed = true
-            false
+        } catch (e: Exception) {
+            firstFailed(e)
         }
 
     private suspend fun poll() {
@@ -284,10 +296,7 @@ class CrewChatViewModel : ViewModel() {
             val page = Api.chat(crewId, since = cursor)
             val brought = page.messages.isNotEmpty() || page.reset
             apply(page, fresh = page.reset)
-            if (failures >= ChatPolling.OFFLINE_AFTER) {
-                Snacks.show(Snack("Back online.", SnackTone.DONE, key = OFFLINE, icon = Lucide.Wifi))
-            }
-            failures = 0
+            pollOk()
             rereadPendingChat()
             emptyPolls = if (brought || page.moreAfter) 0 else emptyPolls + 1
             if (page.moreAfter) wake.trySend(Unit)
@@ -296,17 +305,21 @@ class CrewChatViewModel : ViewModel() {
             read.page(page.readRev, before, earned, cursor, lines)
         } catch (e: CancellationException) {
             throw e
-        } catch (_: Exception) {
-            failures++
-            if (failures == ChatPolling.OFFLINE_AFTER) {
-                Snacks.show(Snack("You're offline. The chat catches up once you're back.", SnackTone.OFFLINE, sticky = true, key = OFFLINE))
-            }
+        } catch (e: Exception) {
+            pollFailed(e)
         }
     }
 
+    /**
+     * Takes [page] in. [fresh] is the whole chat (the allowance and the rules as the server says them);
+     * with [merge] its messages are laid over what is held, as the first read after a kept chat does.
+     * [cached] is a kept chat, not an answer: it is not written back, and the "new" line waits for the server.
+     */
     internal fun apply(
         page: ApiChatPage,
         fresh: Boolean,
+        merge: Boolean = false,
+        cached: Boolean = false,
     ) {
         if (page.people.isNotEmpty()) people = page.people.associate { it.seatId to it.toPerson() }
         state = ChatState.of(page.state).takeIf { it != ChatState.OFF } ?: ChatState.OPEN
@@ -320,20 +333,18 @@ class CrewChatViewModel : ViewModel() {
         // A short poll may leave the rules out: it can ask for them, never take the ask back.
         if (fresh || page.rulesNeeded) rulesNeeded = page.rulesNeeded
         if (page.rulesVersion > 0) rulesVersion = page.rulesVersion
-        val incoming = page.messages.map { it.toLine(limits.pictureHours) }
-        lines = ChatThread.merge(lines, incoming, reset = fresh)
+        take(page.messages, reset = fresh && !merge, confirmed = !cached)
         if (page.rev > 0) cursor = page.rev
-        if (fresh) {
-            moreBefore = page.moreBefore
-            if (newFromRev == null) {
-                newFromRev = page.readRev
-                newToRev = page.rev
-            }
+        if (fresh && !merge) moreBefore = page.moreBefore
+        if (fresh && !cached && newFromRev == null) {
+            newFromRev = page.readRev
+            newToRev = page.rev
         }
     }
 
     /** What is left today; a server that does not say leaves the whole day's allowance. */
     internal fun left(left: ApiChatLeft) {
+        left.resetsAt?.let { keep.resets = it }
         messagesLeft = if (left.messages < 0) limits.messagesPerDay else left.messages
         picturesLeft = if (left.pictures < 0) limits.picturesPerDay else left.pictures
     }
@@ -366,7 +377,7 @@ class CrewChatViewModel : ViewModel() {
         val before = ChatThread.oldest(lines) ?: return false
         val page = Api.chat(crewId, before = before)
         if (page.people.isNotEmpty()) people = people + page.people.associate { it.seatId to it.toPerson() }
-        lines = ChatThread.merge(lines, page.messages.map { it.toLine(limits.pictureHours) })
+        take(page.messages)
         moreBefore = page.moreBefore
         return true
     }
@@ -442,35 +453,6 @@ class CrewChatViewModel : ViewModel() {
         draft = ChatDraft()
         replyTo = null
     }
-
-    /** A line written here before the server has it. */
-    internal fun local(
-        id: String,
-        text: String,
-        picture: ChatPicture? = null,
-    ) = ChatLine(
-        id = id,
-        kind = ChatKind.USER,
-        authorSeatId = mySeat,
-        mine = true,
-        text = text,
-        mentions =
-            draft.spans.map { span ->
-                val who = people[span.seatId]
-                ChatMention(
-                    app = span.app,
-                    seatId = span.seatId,
-                    label = if (span.app) who?.appName.orEmpty() else who?.name.orEmpty(),
-                )
-            },
-        quote =
-            replyTo?.let {
-                ChatQuote(it.id, it.authorSeatId, it.text, picture = it.picture != null)
-            },
-        picture = picture,
-        at = Instant.now(),
-        send = SendState.SENDING,
-    )
 
     override fun onCleared() {
         stop()

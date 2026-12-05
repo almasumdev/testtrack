@@ -56,6 +56,7 @@ import com.eazyverse.testtrack.viewmodel.CrewChatViewModel
 import com.eazyverse.testtrack.viewmodel.delete
 import com.eazyverse.testtrack.viewmodel.leave
 import com.eazyverse.testtrack.viewmodel.retry
+import com.eazyverse.testtrack.viewmodel.seed
 import com.eazyverse.testtrack.viewmodel.send
 import com.eazyverse.testtrack.viewmodel.unblock
 
@@ -75,6 +76,9 @@ fun CrewChatScreen(
     val clipboard = LocalClipboardManager.current
     LaunchedEffect(id) { if (crews.crews.none { it.id == id }) crews.load(context) }
     WhileShown(onShow = { vm.start(context, id) }, onHide = vm::stop)
+    // Until the server answers (and with nothing kept), the crew list says whether the chat is open.
+    val listed = crews.crews.firstOrNull { it.id == id }
+    LaunchedEffect(vm.crewId, listed?.chatState, vm.ready, vm.fromCache) { vm.seed(listed) }
     DisposableEffect(Unit) {
         onDispose {
             // The tile drops its count now; the chat's last read mark goes out, and only then are the crews and tab counts read.
@@ -111,8 +115,10 @@ fun CrewChatScreen(
     val view =
         ChatView(
             crewName = name,
-            loading = vm.loading,
-            failed = vm.failed,
+            checked = vm.cacheChecked,
+            loading = vm.cacheChecked && !vm.ready && vm.lines.isEmpty() && !vm.failed,
+            ready = vm.ready,
+            failed = vm.failed && !vm.fromCache,
             state = vm.state,
             canPost = vm.canPost,
             closedLine = closedLine(vm.state, vm.whyNot, name, crew?.detailsUntil),
@@ -289,7 +295,7 @@ internal fun CrewChatBody(
                             } else {
                                 null
                             },
-                    ) { if (!view.failed && !view.loading) ChatMenu(view, actions) }
+                    ) { if (!view.failed) ChatMenu(view, actions) }
                 }
             }
         },
@@ -297,8 +303,7 @@ internal fun CrewChatBody(
             // The chat box is the page's floor: snacks sit just above it.
             Box(Modifier.snackFloor()) {
                 when {
-                    view.failed -> Unit
-                    view.loading -> ChatComposerLoading()
+                    view.failed || !view.checked -> Unit
                     !view.canPost || view.state != ChatState.OPEN -> ChatClosedBar(view.closedLine)
                     else -> ChatComposer(view, actions, field)
                 }
@@ -307,6 +312,7 @@ internal fun CrewChatBody(
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
+                !view.checked -> Unit
                 view.failed -> RobotOffline("Chat didn't load", onRetry = actions.onRetry)
                 view.loading -> ChatSkeleton()
                 !view.talk -> ChatEmpty(view, actions)

@@ -19,7 +19,13 @@ import com.eazyverse.testtrack.domain.DraftProblem
 /** Everything the chat page draws, as plain values. */
 internal data class ChatView(
     val crewName: String,
+    /** A kept chat has been looked for. Until then the page draws nothing, so a kept one does not flash a skeleton. */
+    val checked: Boolean = true,
+    /** Nothing to show yet and the server has not answered: the skeleton. */
     val loading: Boolean = false,
+    /** The server has answered: until then sending and pictures are off, though the field takes typing. */
+    val ready: Boolean = true,
+    /** The chat did not load and nothing kept stands in: the robot, with no composer. */
     val failed: Boolean = false,
     val state: ChatState = ChatState.OPEN,
     val canPost: Boolean = true,

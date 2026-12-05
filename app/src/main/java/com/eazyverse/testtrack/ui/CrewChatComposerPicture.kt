@@ -49,19 +49,19 @@ internal fun PictureButton(
         Spacer(Modifier.width(16.dp))
         return
     }
-    val canAttach = ChatAllowance.canAttach(view.messagesLeft, view.picturesLeft, view.canPost)
+    val canAttach = ChatAllowance.canAttach(view.messagesLeft, view.picturesLeft, view.canPost, view.ready)
     var tip by remember { mutableStateOf(false) }
     Box {
         FieldButton(
             Lucide.ImagePlus,
-            if (canAttach) "Send a picture" else "No pictures left today",
+            if (canAttach || !view.ready) "Send a picture" else "No pictures left today",
             48.dp,
             48.dp,
             21.dp,
             if (canAttach) t.tileInk else t.text4,
             onClick = { if (canAttach) actions.onPickPicture() else tip = true },
         )
-        ChatAllowance.pictureBadge(view.messagesLeft, view.picturesLeft, view.limits, view.canPost)?.let {
+        ChatAllowance.pictureBadge(view.messagesLeft, view.picturesLeft, view.limits, view.canPost, view.ready)?.let {
             CountBadge(it, PartSize.SMALL, ring, Modifier.align(Alignment.TopEnd).offset(x = (-3).dp, y = 6.dp))
         }
         if (tip) PictureTip(pictureTip(view)) { tip = false }
@@ -71,6 +71,7 @@ internal fun PictureButton(
 /** Why the picture button is grey, said briefly when it is tapped. */
 private fun pictureTip(view: ChatView): String =
     when {
+        !view.ready -> "Still loading the chat. Try again in a moment."
         view.messagesLeft <= 0 -> "No messages left today. More after midnight."
         else -> "No pictures left today. You get ${view.limits.picturesPerDay} more after midnight."
     }

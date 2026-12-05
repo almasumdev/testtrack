@@ -15,13 +15,8 @@ import com.eazyverse.testtrack.domain.AppNight
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
-import com.eazyverse.testtrack.viewmodel.CrewRecords
-import com.eazyverse.testtrack.viewmodel.LiveReload
-import com.eazyverse.testtrack.viewmodel.NightPictures
-import com.eazyverse.testtrack.viewmodel.NightRound
-import com.eazyverse.testtrack.viewmodel.ReviewMoment
-import com.eazyverse.testtrack.viewmodel.UninstallRun
-import com.eazyverse.testtrack.viewmodel.toStop
+import com.eazyverse.testtrack.net.ApiSession
+import com.eazyverse.testtrack.viewmodel.*
 import kotlinx.coroutines.launch
 
 /**
@@ -252,11 +247,12 @@ class CrewViewModel : ViewModel() {
                 // in the app that there are real people waiting to test each other's work.
                 signedOut = !ApiAuth.ensure(context)
                 records.load(signedOut)
+                val session = ApiSession.generation
                 val answer = Api.crews()
                 // Asked before a seat was taken and answered after: it would take the new crew
                 // away again, and a crew's page reads that as the crew being gone.
                 if (mine != loads) return@launch
-                apply(answer)
+                apply(answer, session)
                 then()
                 // A test cycle completed is TestTrack's value moment; only fresh answers count.
                 ReviewMoment.noteFinished(context, crews.filter { it.phase == CrewPhase.RECORD && !it.out }.map { it.id }.toSet())
@@ -287,7 +283,11 @@ class CrewViewModel : ViewModel() {
         }
     }
 
-    private fun apply(answer: com.eazyverse.testtrack.net.CrewList) {
+    /** [session] is the sign-in the answer was asked in; null for kept crews, which say nothing of what the server has. */
+    private fun apply(
+        answer: com.eazyverse.testtrack.net.CrewList,
+        session: Long? = null,
+    ) {
         // A volunteer spot the reader left is over by their own choice: it lives in the Record tab's
         // volunteering list, not here. A newer server leaves it out already; an older one sends it.
         showCrews(crewsOf(answer))
@@ -295,6 +295,7 @@ class CrewViewModel : ViewModel() {
         blocked = answer.blocked
         blockedCrew = answer.blockedCrew
         live.channels(crews.map { "crew:${it.id}" }.toSet())
+        if (session != null && !signedOut) keepChatsOf(crews, session)
 
         // Only the first answer after arriving may move the tab, and only from Open to Run.
         tabs.answered(crews)

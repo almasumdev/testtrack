@@ -8,9 +8,11 @@ import com.eazyverse.testtrack.data.ProofImages
 import com.eazyverse.testtrack.data.ServerUpload
 import com.eazyverse.testtrack.domain.ChatAllowance
 import com.eazyverse.testtrack.domain.ChatDraft
+import com.eazyverse.testtrack.domain.ChatKind
 import com.eazyverse.testtrack.domain.ChatLine
+import com.eazyverse.testtrack.domain.ChatMention
 import com.eazyverse.testtrack.domain.ChatPicture
-import com.eazyverse.testtrack.domain.ChatThread
+import com.eazyverse.testtrack.domain.ChatQuote
 import com.eazyverse.testtrack.domain.SendState
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiChatLeft
@@ -24,6 +26,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.time.Instant
 
 /** What a line still unsent needs to go again: the same id, so a repeated try is the same message. */
 internal data class ChatPending(
@@ -35,9 +38,38 @@ internal data class ChatPending(
     val pictureSent: Boolean = false,
 )
 
+/** A line written here before the server has it. */
+internal fun CrewChatViewModel.local(
+    id: String,
+    text: String,
+    picture: ChatPicture? = null,
+) = ChatLine(
+    id = id,
+    kind = ChatKind.USER,
+    authorSeatId = mySeat,
+    mine = true,
+    text = text,
+    mentions =
+        draft.spans.map { span ->
+            val who = people[span.seatId]
+            ChatMention(
+                app = span.app,
+                seatId = span.seatId,
+                label = if (span.app) who?.appName.orEmpty() else who?.name.orEmpty(),
+            )
+        },
+    quote =
+        replyTo?.let {
+            ChatQuote(it.id, it.authorSeatId, it.text, picture = it.picture != null)
+        },
+    picture = picture,
+    at = Instant.now(),
+    send = SendState.SENDING,
+)
+
 /** The words written, sent: shown at once as sending, then as the server keeps them. */
 fun CrewChatViewModel.send() {
-    if (!ChatAllowance.canSend(draft, problem, messagesLeft, canPost)) return
+    if (!ChatAllowance.canSend(draft, problem, messagesLeft, canPost, ready)) return
     if (rulesNeeded) {
         // Agree to the rules first; the words stay in the field until then.
         askRules(then = { send() })
@@ -63,8 +95,9 @@ suspend fun CrewChatViewModel.sendPicture(
     caption: ChatDraft,
 ): Boolean {
     val captionProblem = ChatAllowance.problem(caption, limits, packages)
-    if (!ChatAllowance.canPickPicture(captionProblem, messagesLeft, picturesLeft, canPost)) {
+    if (!ChatAllowance.canPickPicture(captionProblem, messagesLeft, picturesLeft, canPost, ready)) {
         when {
+            !ready -> Snacks.info("Still loading the chat. Try again in a moment.")
             !canPost ->
                 Snacks.info(
                     when (whyNot) {
@@ -144,7 +177,7 @@ fun CrewChatViewModel.delete(line: ChatLine) {
             val gone = Api.deleteChat(crewId, line.id)
             limits = gone.limits.toLimits()
             left(gone.left)
-            lines = ChatThread.merge(lines, listOf(gone.message.toLine(limits.pictureHours)))
+            take(listOf(gone.message))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -186,7 +219,7 @@ internal fun CrewChatViewModel.post(
                 pending.remove(id)
                 limits = sent.limits.toLimits()
                 left(sent.left)
-                lines = ChatThread.merge(lines, listOf(sent.message.toLine(limits.pictureHours)))
+                take(listOf(sent.message))
                 pollSoon()
             } catch (e: CancellationException) {
                 throw e
