@@ -47,7 +47,9 @@ object ApiCache {
         dir = File(context.applicationContext.filesDir, "api-last").apply { mkdirs() }
     }
 
-    private fun file(path: String) = dir?.let { File(it, path.trim('/').replace(Regex("[^A-Za-z0-9]+"), "_") + ".json") }
+    private fun fileName(path: String) = path.trim('/').replace(Regex("[^A-Za-z0-9]+"), "_") + ".json"
+
+    private fun file(path: String) = dir?.let { File(it, fileName(path)) }
 
     /** The text last kept for [path], or null. A disk read: call it off the main thread. */
     fun read(path: String): String? = runCatching { file(path)?.takeIf { it.exists() }?.readText() }.getOrNull()
@@ -62,6 +64,36 @@ object ApiCache {
             if (generation != ApiSession.generation) return
             afterCheckForTest?.invoke()
             runCatching { file(path)?.apply { parentFile?.mkdirs() }?.writeText(text) }
+        }
+    }
+
+    /** Forget what is kept for [path], unless the session changed since [generation] was read. */
+    fun drop(
+        path: String,
+        generation: Long,
+    ) {
+        synchronized(lock) {
+            if (generation != ApiSession.generation) return
+            runCatching { file(path)?.delete() }
+        }
+    }
+
+    /**
+     * Forget every kept answer whose path starts with [prefix] except those in [keep] (full paths),
+     * unless the session changed since [generation] was read.
+     */
+    fun keepOnly(
+        prefix: String,
+        keep: Set<String>,
+        generation: Long,
+    ) {
+        synchronized(lock) {
+            if (generation != ApiSession.generation) return
+            val head = fileName(prefix).removeSuffix(".json")
+            val keepNames = keep.map(::fileName).toSet()
+            runCatching {
+                dir?.listFiles()?.forEach { if (it.name.startsWith(head) && it.name !in keepNames) it.delete() }
+            }
         }
     }
 
