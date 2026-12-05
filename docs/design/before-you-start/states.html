@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before you start: every state</title>
+<style>
+  /* The app's own Barlow files, with the metrics Android reads (hhea 1000 / -200 / 0). */
+  @font-face { font-family: "BarlowApp"; font-weight: 400; src: url("../../../app/src/main/res/font/barlow_regular.ttf"); ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
+  @font-face { font-family: "BarlowApp"; font-weight: 500; src: url("../../../app/src/main/res/font/barlow_medium.ttf"); ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
+  @font-face { font-family: "BarlowApp"; font-weight: 600; src: url("../../../app/src/main/res/font/barlow_semibold.ttf"); ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
+  @font-face { font-family: "BarlowApp"; font-weight: 700; src: url("../../../app/src/main/res/font/barlow_bold.ttf"); ascent-override: 100%; descent-override: 20%; line-gap-override: 0%; }
+
+  /* OceanLight / OceanDark from ui/theme/Tokens.kt. */
+  .light { --bg:#F7FCFF; --text:#142F43; --text2:#203A4E; --text3:#223D50; --text4:#59758A; --accent:#3A5B73; --onAccent:#FFFFFF; --accentInk:#22394B; --tile:#DCE6EE; --tileInk:#3A5B73; --ok:#246B59; --bad:#9E3B2E; --sheet:#FFFFFF; --glassBorder:#B7D1E2; --dot:rgba(34,61,80,.16); }
+  .dark  { --bg:#0F1011; --text:#ECEEF0; --text2:#BCC1C6; --text3:#9DA3A9; --text4:#757C82; --accent:#4A7290; --onAccent:#FFFFFF; --accentInk:#93B3CA; --tile:#2A2D31; --tileInk:#A2BED2; --ok:#83D8C4; --bad:#E4938A; --sheet:#1C1E20; --glassBorder:#383C41; --dot:rgba(157,163,169,.16); }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #D5DCE1; font-family: "BarlowApp", sans-serif; color: #1B2B36; }
+  .top { position: sticky; top: 0; z-index: 50; display: flex; gap: 8px; align-items: center; padding: 10px 24px; background: #D5DCE1; border-bottom: 1px solid #BFC9D0; }
+  .top h1 { margin: 0 12px 0 0; font-size: 19px; font-weight: 700; }
+  .top button { font: 600 14px/18px "BarlowApp", sans-serif; padding: 7px 16px; border-radius: 18px; border: 1px solid #AFBCC5; background: #F4F7F9; color: #2D4A5F; cursor: pointer; }
+  .top button.on { background: #2D4A5F; border-color: #2D4A5F; color: #fff; }
+  body.only-light .phone.dark, body.only-light .tag.dark { display: none; }
+  body.only-dark .phone.light, body.only-dark .tag.light { display: none; }
+
+  .grid { display: flex; flex-wrap: wrap; gap: 36px 44px; padding: 22px 24px 80px; align-items: flex-start; }
+  .pair { display: flex; flex-direction: column; gap: 8px; }
+  .cap { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .cap .n { display: inline-grid; place-items: center; min-width: 30px; height: 26px; padding: 0 8px; border-radius: 8px; background: #2D4A5F; color: #fff; font-size: 14px; }
+  .phones { display: flex; gap: 14px; align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: 5px; }
+  .tag { font-size: 12px; font-weight: 600; color: #5A6B78; margin-left: 4px; }
+
+  /* 360dp screen inside a 1px frame, 16dp gutter (Gutter in Common.kt). Blocks 24dp apart (ReviewSectionGap). */
+  .phone { --fs: 1; position: relative; width: 362px; background: var(--bg); color: var(--text); border-radius: 22px; border: 1px solid #B6C2CB; padding: 22px 16px 26px; display: flex; flex-direction: column; gap: 24px; }
+  .phone.dark { border-color: #3A4046; }
+  .phone.big { --fs: 1.3; }
+
+  /* ReviewSectionTitle: 28dp tile, 9dp corner, 14dp glyph in accentInk, 10dp gap, 16/19 bold */
+  .sec { display: flex; flex-direction: column; gap: 8px; }
+  .stitle { display: flex; align-items: center; }
+  .tile { width: 28px; height: 28px; border-radius: 9px; background: var(--tile); color: var(--accentInk); display: grid; place-items: center; flex: none; }
+  .stitle .gap { width: 10px; flex: none; }
+  .stitle b { font-size: calc(16px * var(--fs)); line-height: calc(19px * var(--fs)); font-weight: 700; color: var(--text); }
+
+  /* RuleMarkedLine: a Row with a hanging indent. PageLine 13/18 in text2; the mark slot (28dp) is centred on the first
+     line (18dp high), then a 10dp gap, then the words, which wrap under themselves (text start at 38dp). */
+  .ln { font-size: calc(13px * var(--fs)); line-height: calc(18px * var(--fs)); color: var(--text2); }
+  .ln b { font-weight: 600; color: var(--text); }
+  .row { display: flex; align-items: flex-start; }
+  .row .txt { flex: 1; min-width: 0; }
+  .nw { white-space: nowrap; }
+  .mk { width: 28px; margin-right: 10px; height: calc(18px * var(--fs)); flex: none; display: grid; place-items: center; }
+  /* the number circle grows with the font, capped at 1.3x: 16dp at 1.0x */
+  .num { --g: max(1, min(var(--fs), 1.3)); width: calc(16px * var(--g)); height: calc(16px * var(--g)); border-radius: 50%; background: var(--tile); color: var(--tileInk); display: grid; place-items: center; }
+  .num span { font-size: calc(12.5px * var(--g)); line-height: calc(14px * var(--g)); font-weight: 700; }
+  .ic { width: 16px; height: 16px; display: block; }
+  .ic.ok { color: var(--ok); } .ic.bad { color: var(--bad); } .ic.quiet { color: var(--text3); }
+  svg { display: block; }
+  /* the (i): a 26dp by 18dp tail slot, a 20dp round, a 14dp glyph in text3 at 75% until open */
+  .dot { display: inline-block; position: relative; width: 26px; height: 18px; vertical-align: calc(0.4em - 9px); }
+  .dot .round { position: absolute; left: 3px; top: -1px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; color: var(--text3); }
+  .dot .round svg { opacity: .75; }
+  .dot.open .round { background: var(--dot); }
+  .dot.open .round svg { opacity: 1; }
+  .sp4 { height: 4px; flex: none; margin: 0; }
+
+  /* ReviewRulesAgreement: 48dp row lifted 15dp into the gap above (the target's empty top), so the box sits 24dp under
+     the block above; the checkbox sits on the label's first line, wrapped lines hang under the text */
+  .agree { display: flex; align-items: flex-start; min-height: 48px; margin-top: -15px; }
+  .agree .box { width: 28px; height: 48px; flex: none; display: grid; place-items: center; }
+  .cb { width: 20px; height: 20px; border-radius: 2px; border: 2px solid var(--text4); }
+  .cb.on { border-color: var(--accent); background: var(--accent); }
+  .agree .lab { flex: 1; min-width: 0; padding-left: 10px; padding-top: calc(24px - 10px * var(--fs)); font-size: calc(14px * var(--fs)); line-height: calc(20px * var(--fs)); letter-spacing: calc(.25px * var(--fs)); font-weight: 500; color: var(--text); }
+
+  /* Callout: 260dp, sheet colour, 1dp glassBorder, 14dp corner, 16x8 caret, 14/12 padding */
+  .callout { position: absolute; width: 260px; z-index: 5; }
+  .callout svg.bg { position: absolute; inset: 0; overflow: visible; }
+  .callout .in { position: relative; padding: 20px 14px 12px; }
+  .callout .ln { margin: calc(-1.2px * var(--fs)) 0; }
+  .shade { position: absolute; inset: 0; border-radius: 22px; }
+
+  /* the shared column guide */
+  .guide { position: absolute; width: 0; border-left: 1px dashed #FF2D95; z-index: 4; pointer-events: none; }
+  .guide i { position: absolute; top: -17px; left: -10px; width: 20px; text-align: center; font: 600 10px/14px "BarlowApp", sans-serif; font-style: normal; color: #FF2D95; }
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Before you start</h1>
+  <button class="on" data-m="">Both</button>
+  <button data-m="only-light">Light</button>
+  <button data-m="only-dark">Dark</button>
+</div>
+<div class="grid" id="grid"></div>
+
+<script>
+// Lucide 24px paths, as in com.composables:icons-lucide 1.1.0 (stroke 2, round ends).
+const ICONS = {
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  circleCheck: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  triangle: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  question: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
+  type: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>',
+  msgText: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+};
+const svg = (n, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+// reviewText(): optional bold lead, then the body with every highlight (each occurrence) in SemiBold text.
+function rich(body, hl = [], lead = "", tail = null) {
+  const mask = new Array(body.length).fill(false);
+  [...new Set(hl.filter(p => p.trim()))].forEach(p => {
+    let at = body.indexOf(p);
+    while (at >= 0) { for (let i = at; i < at + p.length; i++) mask[i] = true; at = body.indexOf(p, at + p.length); }
+  });
+  let out = lead.trim() ? `<b>${esc(lead)}</b> ` : "";
+  const glue = tail ? body.lastIndexOf(" ") + 1 : -1; // the word joiner keeps the (i) on the last word
+  let bold = false;
+  for (let i = 0; i < body.length; i++) {
+    if (i === glue) { if (bold) out += "</b>"; out += '<span class="nw">'; if (bold) out += "<b>"; }
+    if (mask[i] !== bold) { out += mask[i] ? "<b>" : "</b>"; bold = mask[i]; }
+    out += esc(body[i]);
+  }
+  if (bold) out += "</b>";
+  if (tail) out += "⁠" + tail + (glue >= 0 ? "</span>" : "");
+  return out;
+}
+const line = (mark, text) => `<div class="ln row"><span class="mk">${mark}</span><span class="txt">${text}</span></div>`;
+const dot = open => `<span class="dot${open ? " open" : ""}"><span class="round">${svg("info", 14)}</span></span>`;
+const step = (n, body, hl = [], info = false, open = false) =>
+  line(`<span class="num"><span>${n}</span></span>`, rich(body, hl, "", info ? dot(open) : null));
+const iconLine = (icon, tone, body, hl = [], lead = "") =>
+  line(`<span class="ic ${tone}">${svg(icon, 16)}</span>`, rich(body, hl, lead));
+const title = (icon, text) => `<div class="stitle"><span class="tile">${svg(icon, 14)}</span><span class="gap"></span><b>${text}</b></div>`;
+
+// FeedRules
+const R = { LIVE_RETURN_HOURS: 20, LIVE_AGAIN_HOURS: 24, LIVE_OPEN_HOURS: 48, LIVE_FINISH_HOURS: 96, CLAIM_HOURS: 24, LIVE_CLAIM_HOURS: 72, STAKE: 15 };
+
+// ReviewStartRules(job)
+function startRules(j) {
+  const within = j.live ? R.LIVE_CLAIM_HOURS : R.CLAIM_HOURS;
+  const mins = j.live ? 3 : 2; // LIVE_USE_SECONDS 180 / CLOSED_USE_SECONDS 120, rounded up
+  const duration = `${mins} ${mins === 1 ? "minute" : "minutes"}`;
+  let n = 0, h = title("shield", "Before you start");
+  h += step(++n, `Use the app for at least ${duration}.`, [duration]);
+  if (j.paced) {
+    const again = `${R.LIVE_AGAIN_HOURS} hours`;
+    h += step(++n, `Come back after ${again} for ${duration} more.`, [again, `${duration} more`]);
+  } else if (j.live) {
+    h += step(++n, `Return on another day, at least ${R.LIVE_RETURN_HOURS} hours later.`, ["another day", `${R.LIVE_RETURN_HOURS} hours`]);
+  }
+  if (j.live) {
+    const review = "5-star review", opens = `${R.LIVE_OPEN_HOURS} hours`;
+    const body = j.paced ? `After ${opens}, give a ${review} on Play.` : `Give a ${review} on Play.`;
+    h += step(++n, body, [opens, review], true, !!j.open);
+  } else {
+    h += step(++n, "Send useful private feedback to the developer.", ["private feedback", "developer"]);
+  }
+  if (j.paced) {
+    const days = `${R.LIVE_FINISH_HOURS / 24} days`;
+    h += step(++n, `Send a screenshot within ${days} of your first use.`, [days]);
+  } else {
+    h += step(++n, `Send a screenshot within ${within} hours of installation.`, [`${within} hours`]);
+  }
+  if (j.live) h += step(++n, "Keep the app installed until the follow-up check.");
+  h += '<div class="sp4"></div>';
+  h += iconLine("circleCheck", "ok", `Earn ${j.reward} tix after approval.`, [`${j.reward} tix`]);
+  h += iconLine("triangle", "bad", `Lost dispute: no reward, up to ${R.STAKE} tix off.`, ["no reward", `${R.STAKE} tix`]);
+  return `<div class="sec rules">${h}</div>`;
+}
+
+// DeveloperAsks(job)
+const GENERAL_ASK = "General feedback on the app experience.";
+function developerAsks(a) {
+  const chars = a.chars || 0;
+  const type = !a.live ? "Private feedback to the developer"
+    : chars >= 250 ? "Star rating + detailed feedback"
+    : chars > 0 ? "Star rating + written feedback" : "Star rating only";
+  let h = title("question", "Developer asks");
+  h += iconLine(a.live ? "star" : "lock", "quiet", `${type}.`, [type]);
+  if (!a.live) h += iconLine("pencil", "quiet", "Describe what worked and what needs improving.", ["what worked", "what needs improving"]);
+  if (chars > 0) h += iconLine("type", "quiet", `At least ${chars} characters.`, [`${chars} characters`]);
+  const asked = (a.ask || "").trim();
+  if (asked && asked !== GENERAL_ASK) h += iconLine("msgText", "quiet", asked, [], "Focus:");
+  return `<div class="sec asks">${h}</div>`;
+}
+
+const agreement = on => `<div class="agree"><span class="box"><span class="cb${on ? " on" : ""}">${on
+  ? '<svg width="16" height="16" viewBox="0 0 20 20" style="margin:0"><path d="M4 10 L8 14 L16 6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="square"/></svg>' : ""}</span></span><span class="lab">I agree to the rules and this request.</span></div>`;
+
+const PACED = { live: true, paced: true, reward: 40 };
+const LIVE = { live: true, paced: false, reward: 40 };
+const PRIV = { live: false, paced: false, reward: 30 };
+const SHORT_FOCUS = "Is the sign-up quick and clear?";
+const LONG_FOCUS = "Please try the photo editor on a slow phone. Tell me if the crop and rotate buttons are easy to find, and if saving a big picture feels too slow.";
+
+const FRAMES = [
+  { n: "1", cap: "Paced live", guide: true,
+    body: [startRules(PACED), developerAsks({ live: true, ask: SHORT_FOCUS }), agreement(false)] },
+  { n: "2", cap: "Live",
+    body: [startRules(LIVE), developerAsks({ live: true, chars: 100 }), agreement(false)] },
+  { n: "3", cap: "Private feedback",
+    body: [startRules(PRIV), developerAsks({ live: false, chars: 100 }), agreement(false)] },
+  { n: "4a", cap: "Asks: minimal",
+    body: [developerAsks({ live: true, ask: GENERAL_ASK }), agreement(false)] },
+  { n: "4b", cap: "Asks: long focus",
+    body: [developerAsks({ live: true, chars: 250, ask: LONG_FOCUS }), agreement(false)] },
+  { n: "5", cap: "(i) open", callout: true,
+    body: [startRules({ ...PACED, open: true }), developerAsks({ live: true, ask: SHORT_FOCUS })] },
+  { n: "6a", cap: "Not ticked",
+    body: [developerAsks({ live: true, ask: SHORT_FOCUS }), agreement(false)] },
+  { n: "6b", cap: "Ticked",
+    body: [developerAsks({ live: true, ask: SHORT_FOCUS }), agreement(true)] },
+  { n: "7", cap: "Font 1.3x", big: true,
+    body: [startRules(PACED), developerAsks({ live: true, chars: 100, ask: SHORT_FOCUS }), agreement(true)] },
+];
+
+const grid = document.getElementById("grid");
+grid.innerHTML = FRAMES.map(f => `
+  <section class="pair" id="f${f.n}">
+    <div class="cap"><span class="n">${f.n}</span>${esc(f.cap)}</div>
+    <div class="phones">${["light", "dark"].map(t => `
+      <div class="col"><span class="tag ${t}">${t === "light" ? "Light" : "Dark"}</span>
+        <div class="phone ${t}${f.big ? " big" : ""}" data-frame="${f.n}-${t}" ${f.guide && t === "light" ? "data-guide" : ""} ${f.callout ? "data-callout" : ""}>${f.body.join("")}</div>
+      </div>`).join("")}
+    </div>
+  </section>`).join("");
+
+// The callout: right edge 16dp in, top 1dp under the (i)'s anchor (anchor bottom - 3dp inset + 4dp gap), caret at the dot.
+function calloutPath(w, h, cx) {
+  const r = 14, half = 8, ch = 8, tip = 1.5, top = ch, b = h;
+  const keep = r + half; cx = w <= 2 * keep ? w / 2 : Math.min(Math.max(cx, keep), w - keep);
+  return `M${r} ${top} L${cx - half} ${top} L${cx - tip} ${tip} Q${cx} 0 ${cx + tip} ${tip} L${cx + half} ${top} L${w - r} ${top}
+    A${r} ${r} 0 0 1 ${w} ${top + r} L${w} ${b - r} A${r} ${r} 0 0 1 ${w - r} ${b} L${r} ${b} A${r} ${r} 0 0 1 0 ${b - r} L0 ${top + r} A${r} ${r} 0 0 1 ${r} ${top} Z`;
+}
+function layout() {
+  document.querySelectorAll(".phone[data-callout]").forEach(p => {
+    p.querySelectorAll(".callout").forEach(c => c.remove());
+    const d = p.querySelector(".dot.open"); if (!d) return;
+    const pr = p.getBoundingClientRect(), dr = d.getBoundingClientRect();
+    const x = 360 - 16 - 260;
+    const ox = pr.left + p.clientLeft, oy = pr.top + p.clientTop; // the screen's own origin, inside the frame line
+    const anchorCx = dr.left - ox + dr.width / 2;
+    const y = dr.bottom - oy - 3 + 4;
+    const c = document.createElement("div");
+    c.className = "callout";
+    c.style.left = x + "px";
+    c.style.top = y + "px";
+    c.innerHTML = `<svg class="bg"></svg><div class="in"><div class="ln">${rich("No Play review box? Feedback sent here pays half the reward.", ["half the reward"])}</div></div>`;
+    p.appendChild(c);
+    const h = c.offsetHeight;
+    c.querySelector("svg.bg").setAttribute("viewBox", `0 0 260 ${h}`);
+    c.querySelector("svg.bg").setAttribute("width", 260);
+    c.querySelector("svg.bg").setAttribute("height", h);
+    c.querySelector("svg.bg").innerHTML = `<path d="${calloutPath(260, h, anchorCx - x)}" fill="var(--sheet)" stroke="var(--glassBorder)" stroke-width="1"/>`;
+  });
+  document.querySelectorAll(".phone[data-guide]").forEach(p => {
+    p.querySelectorAll(".guide").forEach(g => g.remove());
+    const pr = p.getBoundingClientRect();
+    const first = p.querySelector(".sec").getBoundingClientRect();
+    const last = p.querySelector(".agree").getBoundingClientRect();
+    [[16 + 14, "14"], [16 + 38, "38"]].forEach(([gx, lab]) => {
+      const g = document.createElement("div");
+      g.className = "guide";
+      g.style.left = (gx - 1) + "px"; // 1px line just left of the column edge
+      g.style.top = (first.top - pr.top - p.clientTop) + "px";
+      g.style.height = (last.bottom - first.top) + "px";
+      g.innerHTML = `<i>${lab}</i>`;
+      p.appendChild(g);
+    });
+  });
+}
+document.fonts.ready.then(layout);
+window.addEventListener("load", layout);
+
+document.querySelectorAll(".top button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".top button").forEach(x => x.classList.toggle("on", x === b));
+  document.body.className = b.dataset.m;
+});
+</script>
+</body>
+</html>

@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +18,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -46,7 +48,7 @@ internal fun ReviewStartRules(job: ReviewJob) {
         ReviewStep(++step, "Use the app for at least $duration.", listOf(duration))
         if (job.paced) {
             val again = "${FeedRules.LIVE_AGAIN_HOURS} hours"
-            ReviewStep(++step, "Come back after $again and use it for $duration more.", listOf(again, "$duration more"))
+            ReviewStep(++step, "Come back after $again for $duration more.", listOf(again, "$duration more"))
         } else if (job.live) {
             ReviewStep(
                 ++step,
@@ -58,12 +60,12 @@ internal fun ReviewStartRules(job: ReviewJob) {
             val half = strong("No Play review box? Feedback sent here pays half the reward.", "half the reward")
             val review = "5-star review"
             val opens = "${FeedRules.LIVE_OPEN_HOURS} hours"
-            val body = if (job.paced) "At $opens, give a $review on Play." else "Give a $review on Play."
+            val body = if (job.paced) "After $opens, give a $review on Play." else "Give a $review on Play."
             ReviewStep(++step, body, listOf(opens, review), half, "No Play review box")
         } else {
             ReviewStep(
                 ++step,
-                "Send useful private feedback to the developer on Play.",
+                "Send useful private feedback to the developer.",
                 listOf("private feedback", "developer"),
             )
         }
@@ -92,7 +94,11 @@ internal fun ReviewStartRules(job: ReviewJob) {
     }
 }
 
-/** Only the checkbox's own 48dp target toggles agreement; the label and row do not. */
+/**
+ * Only the checkbox's own 48dp target toggles agreement; the label and row do not. The checkbox sits
+ * on the label's first line, and wrapped label lines hang under the text. The row's first 15dp (the
+ * touch target's empty top) overlap the gap above, so the visible gap to the box is the section gap.
+ */
 @Composable
 internal fun ReviewRulesAgreement(
     accepted: Boolean,
@@ -100,21 +106,40 @@ internal fun ReviewRulesAgreement(
 ) {
     val t = Tt.colors
     val label = "I agree to the rules and this request."
-    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) {
+    val style = MaterialTheme.typography.bodyMedium
+    // The first line's centre sits at the checkbox's centre (24dp down in the 48dp target).
+    val firstLine = with(LocalDensity.current) { style.lineHeight.toDp() }
+    val top = (AgreeTarget / 2 - firstLine / 2).coerceAtLeast(0.dp)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = AgreeTarget)
+            .layout { measurable, constraints ->
+                val placeable = measurable.measure(constraints)
+                val lift = AgreeLift.roundToPx()
+                layout(placeable.width, placeable.height - lift) { placeable.place(0, -lift) }
+            },
+        verticalAlignment = Alignment.Top,
+    ) {
+        Box(Modifier.width(RuleMarkSlot).height(AgreeTarget), contentAlignment = Alignment.Center) {
             Checkbox(
                 checked = accepted,
                 onCheckedChange = onAccepted,
-                modifier = Modifier.requiredSize(48.dp).semantics { contentDescription = label },
+                modifier = Modifier.requiredSize(AgreeTarget).semantics { contentDescription = label },
                 colors = CheckboxDefaults.colors(checkedColor = t.accent, checkmarkColor = t.onAccent, uncheckedColor = t.text4),
             )
         }
         Text(
             label,
-            Modifier.padding(start = 10.dp),
-            style = MaterialTheme.typography.bodyMedium,
+            Modifier.weight(1f).padding(start = RuleMarkGap, top = top),
+            style = style,
             fontWeight = FontWeight.Medium,
             color = t.text,
         )
     }
 }
+
+private val AgreeTarget = 48.dp
+
+/** The empty top of the 48dp target above the 18dp box: (48 - 18) / 2. */
+private val AgreeLift = 15.dp
