@@ -1,4 +1,4 @@
-A cleaner testing timer with a Cancel run button and even spacing.
-Time you spent in a crew app earlier today now counts toward its 20 seconds.
-Each app stays on screen at least 5 seconds before its picture, so pictures are never blank.
-Rounds now handle a locked screen, no internet, permission prompts and midnight properly.
+Open all now opens your own app at the end, and you can install it from the Your app card.
+A clear Can't install button on Circle reviews, with a note to the developer.
+Developers see what testers report and can tap Fixed to tell them to try again.
+Cleaner review steps with better alignment.
