@@ -5,6 +5,27 @@ Owner decisions, 2026-12-05:
 - A request pauses at **3** open reports. That is the new `CIRCLE_REPORTS_TO_PAUSE`. Crews keep `REPORTS_TO_RETURN = 2`.
 - After the developer taps Fixed, a tester may report **one more time** if it still won't install. At most 2 reports per tester per request, and the second only after a Fixed cleared the first. Today the unique constraint `uq_post_reports_post_reporter` blocks a second report, so B1 must replace it.
 
+## Final UI decisions (mockup docs/design/circle-install-hold/index.html, frames 1-15)
+
+The mockup wins wherever it differs from the sections below.
+
+- **Developer report block:** option A, "Status row expands". A collapsed status row opens to show:
+  - reason chips;
+  - tester notes;
+  - the group email as a copy row (SeatAddressRow-style, closed tests only);
+  - a "Fixed it" RowPill (hidden when paused; the foot then has "I fixed it").
+- **Tester rows on the developer page** show NO "can't install" marker. They read "In progress", keeping the report anonymous.
+- **Reason chips** use short labels, e.g. "Stuck on pending". The server sends a `short_label` per reason; the app falls back to a local map.
+- **Report dialog** keeps an optional note: "Note to the developer", 3-6 lines. There is no developer reply.
+- **Tester side:**
+  - The held panel is one line with an (i).
+  - The My reviews ticket reads "Paused: can't install".
+  - The My reviews badge excludes held reviews, both in the app and on the server.
+  - The "fixed" note uses InfoLine, with the icon inline.
+- **Alignment fixes in the same work:**
+  - DisputeNote/ReviewBullet: no indented dot. Lines sit on the gutter.
+  - ReviewProgress: the first step starts on the gutter, not centred.
+
 ## What already exists (live since 27 Oct, in prod app 2.6.0)
 - **Reporting:** `POST /feed/posts/{id}/report` (`app/services/post_reports.py:30`) takes 10 reasons.
   - Only takers can report: claimed, installed or used review (`post_reports.py:61`).

@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Circle: Can't install, paused review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "BarlowApp"; font-weight: 400; src: url("../../../app/src/main/res/font/barlow_regular.ttf"); }
+  @font-face { font-family: "BarlowApp"; font-weight: 500; src: url("../../../app/src/main/res/font/barlow_medium.ttf"); }
+  @font-face { font-family: "BarlowApp"; font-weight: 600; src: url("../../../app/src/main/res/font/barlow_semibold.ttf"); }
+  @font-face { font-family: "BarlowApp"; font-weight: 700; src: url("../../../app/src/main/res/font/barlow_bold.ttf"); }
+
+  @font-face { font-family: "PlexApp"; font-weight: 500; src: url("../../../app/src/main/res/font/plexmono_medium.ttf"); }
+  @font-face { font-family: "PlexApp"; font-weight: 600; src: url("../../../app/src/main/res/font/plexmono_semibold.ttf"); }
+  @font-face { font-family: "PlexApp"; font-weight: 700; src: url("../../../app/src/main/res/font/plexmono_bold.ttf"); }
+
+  /* OceanLight / OceanDark, ui/theme/Tokens.kt. No new tokens. */
+  .light {
+    --bg:#F7FCFF; --text:#142F43; --text2:#203A4E; --text3:#223D50; --text4:#59758A;
+    --glass:#F2F9FD; --glass2:#DFEDF6; --glassBorder:#B7D1E2; --glassBorderStrong:#789AAF; --hair:#B7D1E2;
+    --accent:#3A5B73; --onAccent:#FFFFFF; --accentInk:#22394B; --tile:#DCE6EE; --tileInk:#3A5B73;
+    --leafAccent:#3A5B73; --leafAccentSoft:rgba(74,114,144,.16); --tabSelected:#2E4E66; --badgeFill:#3A5B73;
+    --ok:#246B59; --okBg:rgba(36,107,89,.12); --warn:#8A611C; --warnBg:rgba(154,110,36,.12); --warnBorder:rgba(154,110,36,.24);
+    --bad:#9E3B2E; --badBg:rgba(158,59,46,.12); --onBad:#FFFFFF;
+    --cardLine:#E1ECF3; --card:#F3F8FB; --sheet:#FFFFFF; --ring:rgba(20,47,67,.14); --dock:#E8F3FA; --dockInk:#304C60;
+    --primary:#3A5B73; --onPrimary:#FFFFFF; --scrim:rgba(20,34,48,.46);
+    --inverse:#172F42; --onInverse:#EFF7FC; --snackOk:#83D8C4; --sk:#E3EDF4;
+    --flaskLiquid:#9279D6; --track:#E4EEF4; --flaskGlass:#4A3B86; --tixBottom:#2B4A60;
+  }
+  .dark {
+    --bg:#0F1011; --text:#ECEEF0; --text2:#BCC1C6; --text3:#9DA3A9; --text4:#757C82;
+    --glass:#1C1E20; --glass2:#292C2F; --glassBorder:#383C41; --glassBorderStrong:#666D74; --hair:#2B2E32;
+    --accent:#4A7290; --onAccent:#FFFFFF; --accentInk:#93B3CA; --tile:#2A2D31; --tileInk:#A2BED2;
+    --leafAccent:#93B3CA; --leafAccentSoft:#2A2D31; --tabSelected:#B6CCDC; --badgeFill:#4A7290;
+    --ok:#83D8C4; --okBg:rgba(131,216,196,.12); --warn:#D8B774; --warnBg:rgba(216,183,116,.14); --warnBorder:rgba(216,183,116,.26);
+    --bad:#E4938A; --badBg:rgba(228,147,138,.15); --onBad:#3F0D06;
+    --cardLine:#2D3034; --card:#1C1E20; --sheet:#1C1E20; --ring:rgba(255,255,255,.16); --dock:#1C1E20; --dockInk:#BCC1C6;
+    --primary:#93B3CA; --onPrimary:#0F1011; --scrim:rgba(0,0,0,.6);
+    --inverse:#E8EBEE; --onInverse:#15181A; --snackOk:#246B59; --sk:#212427;
+    --flaskLiquid:#8C70D4; --track:#2D3034; --flaskGlass:#CDBEF0; --tixBottom:#355A75;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #D9E0E5; font-family: "BarlowApp", "Barlow", system-ui, sans-serif; color: #1B2B36; }
+  .top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 28px; background: #D9E0E5; border-bottom: 1px solid #C3CDD4; }
+  .top h1 { margin: 0 14px 0 0; font-size: 20px; font-weight: 700; }
+  .top button { font: 600 15px/20px "BarlowApp", "Barlow", sans-serif; padding: 8px 18px; border-radius: 20px; border: 1px solid #B3C0C9; background: #F4F7F9; color: #2D4A5F; cursor: pointer; }
+  .top button.on { background: #2D4A5F; color: #fff; border-color: #2D4A5F; }
+  .doc { padding: 6px 28px 80px; }
+  .who-row { display: inline-block; font-size: 17px; font-weight: 700; color: #fff; background: #2D4A5F; padding: 6px 16px; border-radius: 99px; margin: 30px 0 14px 4px; }
+  .row { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; padding-bottom: 10px; }
+  .state { display: flex; flex-direction: column; gap: 8px; flex: none; }
+  .lbl { font-size: 15px; font-weight: 700; margin-left: 4px; display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+  .lbl .k { display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 7px; border-radius: 8px; background: #2D4A5F; color: #fff; font-size: 13px; }
+  .lbl .n { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: #F3E3BF; color: #6B4C10; }
+
+  /* phone, 360 x 800 */
+  .phone { width: 360px; height: 800px; background: var(--bg); color: var(--text); border-radius: 26px; overflow: hidden; border: 1px solid #B9C5CE; position: relative; display: flex; flex-direction: column; }
+  .dark.phone { border-color: #3A4046; }
+  .sbar { height: 24px; flex: none; }
+  .pbar { height: 64px; flex: none; display: flex; align-items: center; }
+  .pbar .back { width: 48px; height: 48px; display: grid; place-items: center; margin-left: 4px; color: var(--text); flex: none; }
+  .pbar .ttl { margin-left: 4px; font-size: 22px; line-height: 28px; font-weight: 700; flex: 1; white-space: nowrap; }
+  .pbar .tixp { margin-right: 16px; height: 32px; padding: 0 13px; border-radius: 16px; background: var(--tile); color: var(--tileInk); display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .scroll { flex: 1; min-height: 0; overflow: hidden; padding: 4px 16px 12px; position: relative; }
+  .foot { flex: none; padding: 12px 16px 8px; }
+  .gest { height: 22px; flex: none; display: grid; place-items: center; }
+  .gest i { width: 108px; height: 4px; border-radius: 2px; background: var(--text4); opacity: .55; }
+  svg.ic { display: block; flex: none; }
+  .ai { display: grid; place-items: center; flex: none; overflow: hidden; box-shadow: inset 0 0 0 1px var(--ring); }
+
+  /* AppHead */
+  .ah { display: flex; align-items: center; gap: 12px; padding-top: 4px; }
+  .aic { position: relative; width: 52px; height: 52px; flex: none; }
+  .src { position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 50%; background: var(--sheet); box-shadow: 0 0 0 2px var(--bg); display: grid; place-items: center; }
+  .ah .col { flex: 1; min-width: 0; }
+  .an { font-size: 16px; line-height: 19px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ad { font-size: 12.5px; line-height: 14px; font-weight: 500; color: var(--text3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ReviewProgress */
+  .route { position: relative; display: flex; }
+  .route .line { position: absolute; top: 22.5px; height: 3px; border-radius: 2px; background: var(--hair); }
+  .route .st { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; }
+  .route .slot { width: 48px; height: 48px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; }
+  .route .cur { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--accentInk); display: grid; place-items: center; }
+  .route .cur i { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--onAccent); display: grid; place-items: center; }
+  .route .todo { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--hair); color: var(--text4); display: grid; place-items: center; }
+  .route .lab { margin-top: 8px; font-size: 12px; line-height: 16px; letter-spacing: .5px; font-weight: 500; color: var(--text4); }
+  .route .lab.on { font-weight: 600; color: var(--text); }
+
+  /* ReviewSectionTitle + ReviewBullet */
+  .stitle { display: flex; align-items: center; gap: 10px; }
+  .itile { width: 28px; height: 28px; border-radius: 9px; background: var(--tile); color: var(--tileInk); display: grid; place-items: center; flex: none; }
+  .stitle b { font-size: 16px; line-height: 19px; font-weight: 700; }
+  .bul { display: flex; padding-left: 12px; font-size: 13px; line-height: 17px; color: var(--text2); }
+  .bul::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--text4); flex: none; margin: 6.5px 8px 0 0; }
+  .bul b { font-weight: 600; color: var(--text); }
+  .lines { display: flex; flex-direction: column; gap: 8px; }
+
+  /* TintedNote */
+  .tnote { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: 10px; background: var(--glass2); font-size: 13px; line-height: 18px; color: var(--text2); }
+  .tnote .ic { margin-top: 1px; color: var(--accentInk); }
+
+  /* Notice (the banner) */
+  .notice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 13px; border-radius: 12px; font-size: 13px; line-height: 18px; color: var(--text); }
+  .notice.warn { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 42%, transparent); }
+  .notice.bad { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 42%, transparent); }
+  .notice > .ic { margin-top: 1px; }
+  .notice.warn > .ic { color: var(--warn); } .notice.bad > .ic { color: var(--bad); }
+  .notice .nc { flex: 1; min-width: 0; }
+  .notice .nh { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 18px; }
+  .notice .nh b { font-weight: 700; }
+  .notice .rs { margin-top: 4px; display: flex; flex-direction: column; gap: 2px; }
+  .notice .rs span { display: flex; gap: 6px; }
+  .notice .rs span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--text4); flex: none; margin-top: 7px; }
+  .notice .hn { margin-top: 6px; color: var(--text2); }
+  .notice .hn em { font-style: normal; font-weight: 600; color: var(--text); }
+  .notice .ia { margin: -8px -8px -8px 0; }
+
+  /* buttons */
+  .pbtn { height: 52px; border-radius: 26px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 700; }
+  .sbtn { height: 52px; border-radius: 26px; background: var(--glass2); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 14.5px; font-weight: 700; }
+  .gap8 { height: 8px; }
+  .ia { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 8px; font-size: 14px; font-weight: 700; color: var(--accentInk); border-radius: 16px; white-space: nowrap; }
+  .ta { display: flex; justify-content: center; align-items: center; gap: 4px; min-height: 44px; font-size: 13.5px; color: var(--text3); }
+  .ta .ia { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* chips, headings, cards */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; background: var(--glass2); color: var(--text2); font-size: 12.5px; line-height: 16px; font-weight: 500; white-space: nowrap; }
+  .chip.acc { background: var(--tile); color: var(--accentInk); }
+  .chip.q { color: var(--text2); }
+  .hd { display: flex; align-items: baseline; gap: 8px; font-size: 16px; line-height: 19px; font-weight: 700; margin: 22px 0 10px; }
+  .hd span { font-size: 12px; font-weight: 500; color: var(--text3); }
+  .rcard { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 14px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--cardLine); }
+  .rcard b { flex: 1; font-size: 15px; line-height: 19px; font-weight: 700; }
+  .rcard .chev { color: var(--text3); }
+  .rcards { display: flex; flex-direction: column; gap: 10px; }
+
+  /* dialog over the page */
+  .ovl { position: absolute; inset: 0; z-index: 10; background: var(--scrim); display: flex; align-items: center; }
+  .dw { position: relative; margin: 0 22px; width: 316px; }
+  .nd { background: var(--sheet); border-radius: 12px; padding: 16px 16px 12px; position: relative; z-index: 1; }
+  .nd .tt { font-size: 16px; line-height: 20px; font-weight: 700; color: var(--text); }
+  .nd .b { margin-top: 6px; font-size: 13.5px; line-height: 19px; color: var(--text2); }
+  .nd .c { margin-top: 12px; }
+  .br { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 12px; }
+  .tb { min-height: 40px; padding: 0 10px; display: inline-flex; align-items: center; font-size: 14.5px; font-weight: 700; color: var(--accentInk); border-radius: 10px; white-space: nowrap; }
+  .pl { min-height: 40px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; font-size: 14.5px; font-weight: 700; border-radius: 10px; background: var(--primary); color: var(--onPrimary); white-space: nowrap; margin-left: 4px; }
+  .fld { position: relative; min-height: 48px; border: 1px solid var(--glassBorderStrong); border-radius: 10px; padding: 0 8px 0 14px; display: flex; align-items: center; font-size: 15px; font-weight: 500; color: var(--text); }
+  .fld .lab { position: absolute; top: -9px; left: 10px; padding: 0 4px; background: var(--sheet); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text3); }
+  .fld .v { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fld .ch { width: 32px; height: 32px; display: grid; place-items: center; color: var(--text3); flex: none; }
+
+  /* snackbar */
+  .snack { position: absolute; left: 16px; right: 16px; z-index: 8; display: flex; align-items: flex-start; gap: 10px; min-height: 48px; padding: 14px 16px 14px 14px; border-radius: 14px; background: var(--inverse); color: var(--onInverse); box-shadow: 0 6px 18px rgba(16,47,70,.28); font-size: 14px; line-height: 19px; font-weight: 500; }
+  .snack .si { color: var(--snackOk); margin-top: 1px; }
+
+  /* Circle tab: hud, tabs, tickets */
+  .hud { height: 56px; flex: none; display: flex; align-items: center; padding: 0 16px; gap: 10px; }
+  .hud .me { width: 36px; height: 36px; border-radius: 50%; background: var(--tile); color: var(--tileInk); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+  .hud .lv { flex: 1; }
+  .hud .lv b { font-size: 13px; font-weight: 700; display: block; line-height: 16px; }
+  .hud .bar { margin-top: 4px; width: 110px; height: 5px; border-radius: 3px; background: var(--glass2); overflow: hidden; }
+  .hud .bar i { display: block; width: 62%; height: 100%; background: var(--accentInk); }
+  .hud .tix { height: 32px; padding: 0 12px; border-radius: 16px; background: var(--tile); color: var(--tileInk); display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; }
+  .tabs { margin: 6px 16px 0; height: 44px; border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--cardLine); display: flex; padding: 4px; gap: 2px; }
+  .tabs span { flex: 1; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; font-weight: 500; color: var(--text2); }
+  .tabs span.on { background: var(--leafAccentSoft); color: var(--tabSelected); font-weight: 600; }
+  .tabs sup { min-width: 16px; height: 16px; border-radius: 8px; background: var(--badgeFill); color: #fff; font-size: 10.5px; font-weight: 600; display: inline-grid; place-items: center; padding: 0 4px; top: -6px; position: relative; }
+  .ch2 { display: flex; align-items: baseline; gap: 8px; font-size: 16px; line-height: 19px; font-weight: 700; margin: 11.5px 0 10px; }
+  .ch2.later { margin-top: 20px; }
+  .ch2 span { font-size: 12px; font-weight: 500; color: var(--text3); }
+  .tk { position: relative; min-height: 76px; display: flex; margin-bottom: 10px; }
+  .tk > svg.shape { position: absolute; left: 0; top: 0; z-index: 0; overflow: visible; }
+  .tk .tm { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 10px 12px 12px; }
+  .tk .tc { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .tk .t1 { font-size: 16px; line-height: 19px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tk .t2 { margin-top: 2px; display: flex; align-items: center; gap: 5px; font-size: 12.5px; line-height: 15px; font-weight: 500; color: var(--text2); white-space: nowrap; }
+  .tk .t2.acc { color: var(--accentInk); }
+  .tk .t3 { margin-top: 2px; display: flex; align-items: center; gap: 7px; font-size: 11.5px; line-height: 14px; font-weight: 500; color: var(--text3); white-space: nowrap; }
+  .tk .t3.q { font-weight: 400; }
+  .pd { display: flex; gap: 3px; }
+  .pd i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+  .pd i.d { background: var(--leafAccent); }
+  .pd i.n { box-shadow: inset 0 0 0 1.5px var(--leafAccent); }
+  .pd i.t { border: 1px dashed var(--glassBorder); }
+  .tk .stub { position: relative; z-index: 1; width: 58px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .tk .fig { font-size: 18px; line-height: 20px; font-weight: 600; color: var(--tabSelected); font-feature-settings: "tnum"; margin-top: 3px; }
+  .tk .word { font-size: 10.5px; line-height: 12px; font-weight: 500; color: var(--text3); margin-top: 1px; }
+  .dockf { position: absolute; left: 16px; right: 16px; bottom: 30px; height: 60px; border-radius: 30px; background: var(--dock); box-shadow: 0 4px 14px rgba(16,47,70,.16), inset 0 0 0 1px var(--cardLine); display: flex; align-items: center; justify-content: space-around; color: var(--dockInk); }
+  .dockf span { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; opacity: .8; }
+  .dockf span.on { background: var(--leafAccentSoft); color: var(--tabSelected); opacity: 1; }
+  .dockf span { position: relative; }
+  .dockf span sup { position: absolute; top: 3px; right: 2px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--badgeFill); color: #fff; font-size: 10.5px; font-weight: 600; display: grid; place-items: center; padding: 0 4px; line-height: 16px; }
+  .chip.warn { background: var(--warnBg); color: var(--warn); }
+  .opt-row { display: inline-block; font-size: 17px; font-weight: 700; color: #6B4C10; background: #F3E3BF; padding: 6px 16px; border-radius: 99px; margin: 30px 0 14px 4px; }
+  .lbl .k.p { background: #8A611C; }
+  .lbl .k.f { background: #246B59; }
+
+  /* multi-line field, reports with notes and replies */
+  .fld.ml { align-items: flex-start; padding: 13px 14px; min-height: 84px; color: var(--text4); font-weight: 400; line-height: 20px; }
+  .fe { display: flex; justify-content: space-between; margin: 4px 4px 0; font-size: 11.5px; color: var(--text4); font-feature-settings: "tnum"; }
+  .rep { border-radius: 14px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--cardLine); padding: 12px 14px; }
+  .rep + .rep { margin-top: 10px; }
+  .rep .rr { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text); }
+  .rep .rn { margin-top: 4px; font-size: 13px; line-height: 18px; color: var(--text2); }
+  .rf { margin-top: 10px; height: 48px; border: 1px solid var(--glassBorderStrong); border-radius: 10px; display: flex; align-items: center; padding: 0 4px 0 14px; font-size: 14.5px; color: var(--text4); background: var(--bg); }
+  .rf span { flex: 1; }
+  .rf .snd { width: 40px; height: 40px; display: grid; place-items: center; color: var(--accentInk); opacity: .5; }
+  .yr { margin-top: 10px; display: flex; }
+  .yr .bb { background: var(--accent); color: var(--onAccent); border-radius: 18px; border-top-right-radius: 4px; padding: 7px 12px; font-size: 14px; line-height: 19px; margin-left: auto; max-width: 85%; }
+  .yt { text-align: right; font-size: 11.5px; color: var(--text3); margin-top: 3px; }
+  .dreply { margin-top: 16px; }
+  .dreply .dl { font-size: 12px; font-weight: 600; color: var(--text3); margin: 0 0 3px 36px; }
+  .dreply .dm { display: flex; gap: 8px; align-items: flex-end; }
+  .dreply .bb { background: var(--glass2); color: var(--text); border-radius: 18px; border-bottom-left-radius: 4px; padding: 7px 12px; font-size: 14px; line-height: 19px; }
+  .dreply .tm { font-size: 11.5px; color: var(--text3); margin: 3px 0 0 36px; }
+
+  /* Crew page */
+  .ccard { border-radius: 14px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--cardLine); padding: 16px; }
+  .ccard .chip { gap: 4px; padding-left: 8px; }
+  .chip.ok { background: var(--okBg); color: var(--ok); }
+  .ccard h3 { margin: 10px 0 0; font-size: 22px; line-height: 28px; font-weight: 700; }
+  .ccard .cl { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--text2); }
+  .segm { display: flex; gap: 3px; margin-top: 14px; }
+  .segm i { flex: 1; height: 8px; border-radius: 4px; background: var(--track); }
+  .ml2 { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12.5px; color: var(--text4); }
+  .crow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--cardLine); margin-top: 8px; }
+  .crow b { flex: 1; font-size: 15px; font-weight: 600; }
+  .crewbar { height: 44px; flex: none; display: flex; align-items: center; padding: 0 16px; font-size: 20px; font-weight: 700; }
+
+  /* the testing control, as built (VisitDockContent.kt, VisitDockParts.kt) */
+  .dk { --border: var(--glassBorder); --borderStrong: var(--glassBorderStrong); --shadow: 0 3px 6px rgba(16,47,70,.20), 0 1px 2px rgba(16,47,70,.14); --onOk: #FFFFFF; }
+  .dark.dk, .dark .dk { --shadow: 0 3px 6px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.35); --onOk: #0F1011; }
+  .card2 { position: relative; background: var(--glass); box-shadow: inset 0 0 0 1px var(--border), var(--shadow); overflow: hidden; flex: none; }
+  .ic2 { display: inline-flex; flex: none; }
+  .ic2 svg { width: 100%; height: 100%; display: block; }
+  .ring2 { position: relative; width: 34px; height: 34px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .ring2 svg.r { position: absolute; inset: 0; overflow: visible; }
+  .ring2 .n { font: 700 12px/16px "PlexApp", "IBM Plex Mono", monospace; letter-spacing: .5px; color: var(--text); position: relative; font-variant-numeric: tabular-nums; }
+  .t-title { font: 600 14px/20px "BarlowApp", Barlow, sans-serif; letter-spacing: .1px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .t-dev { font: 500 12.5px/14px "BarlowApp", Barlow, sans-serif; color: var(--text4); }
+  .t-count { font: 500 12.5px/14px "PlexApp", "IBM Plex Mono", monospace; color: var(--text4); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .slot48 { width: 48px; height: 48px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .pp { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .cflat { height: 48px; border-radius: 24px; display: flex; align-items: center; gap: 8px; padding-left: 7px; }
+  .cflat > .slot48 { margin-left: -7px; }
+  .cflat .txt { min-width: 0; max-width: 150px; flex: 0 1 auto; display: flex; flex-direction: column; align-items: flex-start; }
+  .cup { width: 48px; border-radius: 24px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 0 1px; }
+  .cup > .slot48 { margin-top: -7px; }
+  .open2 { border-radius: 22px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .open2 .hdr { display: flex; align-items: center; gap: 8px; padding-right: 28px; }
+  .open2 .hdr .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .open2 .line1 { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .open2 .line1 .t-title { flex: 1; min-width: 0; }
+  .btns { display: flex; gap: 8px; margin: -4px 0; }
+  .btns.stack { flex-direction: column; gap: 0; }
+  .bslot { height: 48px; display: flex; align-items: center; flex: 1; min-width: 0; }
+  .btns.stack .bslot { flex: none; }
+  .btn2 { height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 6px; font: 700 14px/20px "BarlowApp", Barlow, sans-serif; letter-spacing: .1px; flex: 1; white-space: nowrap; width: 100%; }
+  .btn2.cancel { background: transparent; box-shadow: inset 0 0 0 1px var(--borderStrong); color: var(--text2); font-weight: 600; }
+  .mini { position: absolute; top: 5px; right: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; }
+  .spin2 { width: 16px; height: 16px; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--accent); border-right-color: var(--accent); animation: sp2 .9s linear infinite; }
+  @keyframes sp2 { to { transform: rotate(360deg); } }
+  .yours { display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 9px; background: var(--tile); color: var(--tileInk); font: 600 11.5px/14px "BarlowApp", Barlow, sans-serif; white-space: nowrap; flex: none; }
+  .youchip { width: 24px; height: 24px; border-radius: 50%; background: var(--tile); color: var(--tileInk); display: grid; place-items: center; }
+  .dockpos { position: absolute; z-index: 5; }
+  .appscr { position: absolute; left: 0; right: 0; top: 24px; bottom: 0; background: linear-gradient(180deg, #5B6CF0 0, #7C8BFF 300px, #EEF1FF 300px); }
+  .dark .appscr { background: linear-gradient(180deg, #2F3A9E 0, #4351C9 300px, #15172A 300px); }
+  .appscr .tp { color: #fff; padding: 40px 24px 0; font-family: Roboto, "Segoe UI", sans-serif; }
+  .appscr .tp .c { font-size: 15px; opacity: .9; }
+  .appscr .tp .t { font-size: 76px; font-weight: 300; line-height: 90px; }
+  .appscr .tp .s { font-size: 15px; opacity: .9; }
+  .appscr .rowx { margin: 14px 18px 0; height: 64px; border-radius: 16px; background: #fff; }
+  .dark .appscr .rowx { background: rgba(255,255,255,.07); }
+  .appscr .first { margin-top: 88px; }
+  .patchx { color: var(--text); width: 360px; border-radius: 26px; background: #E9EEF2; border: 1px solid #B9C5CE; padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .dark.patchx { background: #16181a; border-color: #3A4046; }
+  .patchx .pl2 { font-size: 12.5px; font-weight: 700; color: #6A7781; margin-top: 8px; }
+  .patchx .pr { display: flex; gap: 18px; align-items: flex-start; }
+  .yc { padding: 14px 16px; }
+  .yc .yh { display: flex; align-items: center; gap: 12px; }
+  .yc .yt2 { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .yc .yt2 b { font-size: 16px; line-height: 19px; font-weight: 600; }
+  .yc .yt2 span { font-size: 12px; line-height: 16px; color: var(--text3); }
+  .yrow { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--cardLine); font-size: 13px; color: var(--text2); }
+  .pill { min-height: 34px; padding: 7px 14px; border-radius: 17px; background: var(--tile); color: var(--accentInk); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; }
+  .appscr.scan { background: linear-gradient(180deg, #7A44D9 0, #9C6AF0 300px, #F3EEFF 300px); }
+  .dark .appscr.scan { background: linear-gradient(180deg, #4B2A8A 0, #6A44B8 300px, #1A1526 300px); }
+  /* the report card: CrewCard + StatusChip, as PicturesDueCard; the address is SeatAddressRow */
+  .kcard { border-radius: 14px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--cardLine); padding: 16px; }
+  .kcard .chip svg { margin-right: 4px; }
+  .chip.bad { background: var(--badBg); color: var(--bad); }
+  .chip.ic1 { padding-left: 8px; }
+  .chip.ic1 svg { margin-right: 4px; }
+  .kt { margin-top: 8px; font-size: 16px; line-height: 24px; font-weight: 700; }
+  .ks { margin-top: 2px; font-size: 12px; line-height: 16px; color: var(--text3); }
+  .chips.sm { margin-top: 8px; }
+  .chips.sm .chip { font-size: 11.5px; padding: 4px 10px; }
+  .addr2 { display: flex; align-items: center; min-height: 40px; margin-top: 8px; }
+  .addr2 .ac { flex: 1; min-width: 0; }
+  .addr2 .ae { font-size: 15px; line-height: 18px; font-weight: 600; color: var(--accentInk); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .addr2 .al { margin-top: 2px; font-size: 12.5px; line-height: 14px; font-weight: 500; color: var(--text3); display: flex; align-items: center; }
+  .addr2 .cp { width: 40px; height: 40px; display: grid; place-items: center; color: var(--accentInk); flex: none; }
+  .idot { display: inline-grid; place-items: center; width: 22px; height: 16px; color: var(--text3); vertical-align: -3px; }
+  .kf { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .rpill { min-height: 34px; padding: 7px 14px; border-radius: 17px; background: var(--accent); color: var(--onAccent); font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; }
+  .iline { font-size: 13px; line-height: 18px; color: var(--text); }
+  .iline .ii2 { display: inline-block; vertical-align: -2px; margin-right: 6px; }
+  .iline.acc .ii2 { color: var(--accentInk); }
+  .pline { font-size: 13px; line-height: 18px; color: var(--text2); }
+  .pline b { font-weight: 600; color: var(--text); }
+  .cmp { display: flex; flex-direction: column; gap: 6px; }
+  .cmp .pl2 { margin-top: 4px; }
+  .route.ev { height: 72px; }
+  .route.ev .st { position: absolute; top: 0; }
+  .route.al { justify-content: space-between; }
+  .route.al .st { flex: none; }
+  .route.al .st:first-of-type { align-items: flex-start; }
+  .route.al .st:last-child { align-items: flex-end; }
+  /* report block options */
+  .otl { font-size: 12.5px; font-weight: 700; color: #6A7781; margin-left: 4px; }
+  .optile { width: 360px; padding: 16px; border-radius: 22px; background: var(--bg); color: var(--text); border: 1px solid #B9C5CE; }
+  .dark.optile { border-color: #3A4046; }
+  .oc { border-radius: 18px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--cardLine); padding: 16px; }
+  .oi { display: inline-flex; vertical-align: -2px; margin-right: 6px; }
+  .oi.warn { color: var(--warn); } .oi.bad { color: var(--bad); }
+  .oc-a { padding: 0 16px; }
+  .oa-h { display: flex; align-items: center; min-height: 56px; }
+  .oa-h b { flex: 1; font-size: 15px; line-height: 20px; font-weight: 700; }
+  .oa-h .chev { color: var(--text3); }
+  .oa-b { border-top: 1px solid var(--cardLine); padding: 12px 0 16px; }
+  .oa-r { display: flex; align-items: center; min-height: 32px; font-size: 13.5px; font-weight: 600; }
+  .oa-r span { flex: 1; }
+  .oa-r em { font-style: normal; font: 600 12.5px/16px "PlexApp", monospace; color: var(--text3); }
+  .oa-n { font-size: 13px; line-height: 18px; color: var(--text3); font-style: italic; margin: 0 0 4px; }
+  .ob-s { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13.5px; line-height: 19px; font-weight: 600; }
+  .ob-s .num { width: 22px; height: 22px; border-radius: 50%; background: var(--tile); color: var(--tileInk); display: grid; place-items: center; font-size: 12.5px; font-weight: 700; flex: none; }
+  .ob-said { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--cardLine); }
+  .ob-l { font-size: 12.5px; font-weight: 600; color: var(--text3); display: flex; align-items: center; }
+  .oc-c { padding: 0; overflow: hidden; }
+  .oh-band { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .oh-band.warn { background: var(--warnBg); } .oh-band.bad { background: var(--badBg); }
+  .oh-n { font: 700 40px/44px "PlexApp", monospace; }
+  .oh-band.warn .oh-n { color: var(--warn); } .oh-band.bad .oh-n { color: var(--bad); }
+  .oh-t { display: flex; flex-direction: column; gap: 2px; }
+  .oh-t b { font-size: 17px; line-height: 22px; font-weight: 700; }
+  .oh-t span { font-size: 12.5px; line-height: 16px; color: var(--text2); }
+  .oc-in { padding: 14px 16px 16px; }
+  .od-h { display: flex; align-items: center; gap: 8px; }
+  .od-h .oi { margin-right: 0; }
+  .od-h b { font-size: 16px; line-height: 20px; font-weight: 700; }
+  .od-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .od-r { border-radius: 12px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--cardLine); padding: 10px 12px; }
+  .od-1 { display: flex; align-items: baseline; gap: 8px; }
+  .od-w { font-size: 11.5px; font-weight: 600; color: var(--text3); flex: none; }
+  .od-1 b { flex: 1; min-width: 0; font-size: 13.5px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .od-1 time { font-size: 11.5px; color: var(--text4); flex: none; }
+  .od-addr { margin-top: 8px; }
+  .od-addr .addr2 { margin-top: 0; }
+  .oe-1 { display: flex; align-items: baseline; gap: 8px; }
+  .oe-1 b { flex: 1; font-size: 16px; line-height: 20px; font-weight: 700; }
+  .oe-c { font: 600 12.5px/16px "PlexApp", monospace; }
+  .oe-c.warn { color: var(--warn); } .oe-c.bad { color: var(--bad); }
+  .oe-m { display: flex; gap: 3px; margin-top: 10px; }
+  .oe-m i { flex: 1; height: 8px; border-radius: 4px; background: var(--track); }
+  .oe-m i.warn { background: var(--warn); } .oe-m i.bad { background: var(--bad); }
+  .oe-chip { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 8px 0 12px; border-radius: 17px; background: var(--glass2); color: var(--accentInk); font-size: 13px; font-weight: 600; max-width: 100%; }
+  .oe-chip span { display: grid; place-items: center; width: 24px; height: 24px; }
+  .oe-f { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 12.5px; color: var(--text3); }
+  .oe-f > span:first-child { display: flex; align-items: center; }
+  .hd .cb2 { min-width: 22px; height: 22px; border-radius: 11px; background: var(--badgeFill); color: var(--onAccent); font: 500 12px/22px "PlexApp", monospace; display: inline-grid; place-items: center; padding: 0 7px; margin-left: -3px; }
+  .hd { align-items: center; }
+  /* FootFade: the list fades out above a page's foot, as CheckFrame draws it */
+  .phone .scroll { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 24px), transparent); }
+  .patchx .addr2 .ae { font-size: 13.5px; }
+  .oa-b { padding-top: 8px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg1" gradientUnits="userSpaceOnUse" x1="230" y1="436" x2="1000" y2="985"><stop offset="0" stop-color="#245F84" stop-opacity="1.0"/><stop offset="1" stop-color="#174866" stop-opacity="1.0"/></linearGradient><linearGradient id="rg2" gradientUnits="userSpaceOnUse" x1="230" y1="436" x2="1000" y2="985"><stop offset="0" stop-color="#245F84" stop-opacity="1.0"/><stop offset="1" stop-color="#174866" stop-opacity="1.0"/></linearGradient><linearGradient id="rg3" gradientUnits="userSpaceOnUse" x1="230" y1="436" x2="1000" y2="985"><stop offset="0" stop-color="#245F84" stop-opacity="1.0"/><stop offset="1" stop-color="#174866" stop-opacity="1.0"/></linearGradient><linearGradient id="rg4" gradientUnits="userSpaceOnUse" x1="350" y1="277" x2="910" y2="744"><stop offset="0" stop-color="#32729B" stop-opacity="1.0"/><stop offset="1" stop-color="#1D5C82" stop-opacity="1.0"/></linearGradient><linearGradient id="rg5" gradientUnits="userSpaceOnUse" x1="310" y1="765" x2="568" y2="1056"><stop offset="0" stop-color="#F99B80" stop-opacity="1.0"/><stop offset="1" stop-color="#EF806B" stop-opacity="1.0"/></linearGradient><linearGradient id="rg6" gradientUnits="userSpaceOnUse" x1="230" y1="436" x2="1000" y2="985"><stop offset="0" stop-color="#245F84" stop-opacity="1.0"/><stop offset="1" stop-color="#174866" stop-opacity="1.0"/></linearGradient><linearGradient id="rg7" gradientUnits="userSpaceOnUse" x1="270" y1="846" x2="960" y2="966"><stop offset="0" stop-color="#80BCDE" stop-opacity="1.0"/><stop offset="1" stop-color="#5E9DC5" stop-opacity="1.0"/></linearGradient><linearGradient id="rg8" gradientUnits="userSpaceOnUse" x1="230" y1="436" x2="1000" y2="985"><stop offset="0" stop-color="#245F84" stop-opacity="1.0"/><stop offset="1" stop-color="#174866" stop-opacity="1.0"/></linearGradient><linearGradient id="rg9" gradientUnits="userSpaceOnUse" x1="270" y1="846" x2="960" y2="966"><stop offset="0" stop-color="#80BCDE" stop-opacity="1.0"/><stop offset="1" stop-color="#5E9DC5" stop-opacity="1.0"/></linearGradient><linearGradient id="rg10" gradientUnits="userSpaceOnUse" x1="486" y1="860" x2="584" y2="952"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1.0"/><stop offset="1" stop-color="#E3ECF3" stop-opacity="1.0"/></linearGradient><linearGradient id="rg11" gradientUnits="userSpaceOnUse" x1="584" y1="876" x2="636" y2="892"><stop offset="0" stop-color="#E6EDF3" stop-opacity="1.0"/><stop offset="1" stop-color="#AFC0CE" stop-opacity="1.0"/></linearGradient><linearGradient id="rg12" gradientUnits="userSpaceOnUse" x1="584" y1="920" x2="636" y2="936"><stop offset="0" stop-color="#E6EDF3" stop-opacity="1.0"/><stop offset="1" stop-color="#AFC0CE" stop-opacity="1.0"/></linearGradient><linearGradient id="rg13" gradientUnits="userSpaceOnUse" x1="668" y1="852" x2="766" y2="960"><stop offset="0" stop-color="#F99B80" stop-opacity="1.0"/><stop offset="1" stop-color="#EF806B" stop-opacity="1.0"/></linearGradient></defs></svg>
+<div class="top"><h1>Circle: Can't install</h1><button id="bl" class="on" onclick="setTheme('light')">Light</button><button id="bd" onclick="setTheme('dark')">Dark</button></div>
+<div class="doc" id="doc"></div>
+<script>
+const R = {"level_robot_body": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><path d=\"M384 784 C426 730 471 713 520 710 L728 710 C778 715 824 736 866 784 L888 946 C824 1005 735 1031 627 1031 C518 1031 428 1005 363 946 Z\" fill=\"url(#rg1)\"/></g>", "level_robot_head": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><g transform=\"translate(627.0 530.0) rotate(0.0) scale(1 1) translate(-627.0 -530.0)\"><g transform=\"translate(0.0 0.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><path d=\"M309 436 C250 430 215 483 215 546 C215 609 249 659 309 654 L330 624 V465 Z\" fill=\"url(#rg2)\"/><path d=\"M944 436 C1003 430 1039 483 1039 546 C1039 609 1004 659 944 654 L923 624 V465 Z\" fill=\"url(#rg3)\"/><path d=\"M267 546 A25 59 0 1 1 217 546 A25 59 0 1 1 267 546 Z\" fill=\"#6CA9CF\"/><path d=\"M1037 546 A25 59 0 1 1 987 546 A25 59 0 1 1 1037 546 Z\" fill=\"#6CA9CF\"/></g><path d=\"M627 277 C428 277 332 328 302 452 C286 514 283 608 307 656 C332 718 409 743 627 743 C845 743 922 718 947 656 C971 608 968 514 952 452 C922 328 826 277 627 277 Z\" fill=\"url(#rg4)\"/><path d=\"M627 372 C481 372 399 387 366 455 C346 492 341 550 350 590 C363 656 397 677 627 677 C857 677 891 656 904 590 C913 550 908 492 888 455 C855 387 773 372 627 372 Z\" fill=\"#FFFCF1\"/><path d=\"M576 594 C602 620 651 620 677 594\" fill-opacity=\"0.000\" fill=\"#000000\" stroke=\"#17253B\" stroke-width=\"31\" stroke-linecap=\"round\"/></g></g>", "level_robot_eyes": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><g transform=\"translate(627.0 529.0) rotate(0.0) scale(1 1) translate(-627.0 -529.0)\"><g transform=\"translate(627.0 529.0) rotate(0.0) scale(1 1) translate(-627.0 -529.0)\"><path d=\"M542 529 A61 61 0 1 1 420 529 A61 61 0 1 1 542 529 Z\" fill=\"#17253B\"/><path d=\"M833 529 A61 61 0 1 1 711 529 A61 61 0 1 1 833 529 Z\" fill=\"#17253B\"/><path d=\"M515 504 A19 19 0 1 1 477 504 A19 19 0 1 1 515 504 Z\" fill=\"#FFFFFF\"/><path d=\"M805 504 A19 19 0 1 1 767 504 A19 19 0 1 1 805 504 Z\" fill=\"#FFFFFF\"/></g></g></g>", "level_robot_antenna": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><g transform=\"translate(627.0 278.0) rotate(0.0) scale(1 1) translate(-627.0 -278.0)\"><path d=\"M603 227 H650 V295 H603 Z\" fill=\"#1D5C82\"/><path d=\"M687 187 A60 60 0 1 1 567 187 A60 60 0 1 1 687 187 Z\" fill=\"url(#rg5)\"/><path d=\"M618 164 A14 14 0 1 1 590 164 A14 14 0 1 1 618 164 Z\" fill=\"#FFFFFF\"/></g></g>", "level_robot_hands": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><path d=\"M302 829 C263 834 230 870 229 912 C226 957 252 992 294 996 C335 1000 366 969 371 925 C375 878 345 835 302 829 Z\" fill=\"url(#rg6)\"/><path d=\"M307 847 C276 841 253 873 254 910 C254 943 275 966 307 966 C340 966 368 947 371 923 C374 894 348 852 307 847 Z\" fill=\"url(#rg7)\"/><path d=\"M951 829 C990 834 1023 870 1024 912 C1027 957 1001 992 959 996 C918 1000 887 969 882 925 C878 878 908 835 951 829 Z\" fill=\"url(#rg8)\"/><path d=\"M946 847 C977 841 1000 873 999 910 C999 943 978 966 946 966 C913 966 885 947 882 923 C879 894 905 852 946 847 Z\" fill=\"url(#rg9)\"/></g>"};
+const L = {
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  tri: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  phone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  msq: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+  pause: '<rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  chevR: '<path d="m9 18 6-6-6-6"/>',
+  chevD: '<path d="m6 9 6 6 6-6"/>',
+  hourglass: '<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/>',
+  checkC: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+  trophy: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+};
+const ic = (n, s = 16, w = 2) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${L[n]}</svg>`;
+const BACK = `<svg width="22" height="22" viewBox="0 0 24 24" style="fill:currentColor"><path d="M17.77 3.77 16 2 6 12l10 10 1.77-1.77L9.54 12z"/></svg>`;
+const FLASK = `<svg width="12" height="12" viewBox="0 0 24 24"><path d="M9.2 13 4.6 20.6A1 1 0 0 0 5.4 22h13.2a1 1 0 0 0 .8-1.4L14.8 13Z" style="fill:var(--flaskLiquid)"/><path d="M10 2v6.5L4.4 19.8A1.5 1.5 0 0 0 5.7 22h12.6a1.5 1.5 0 0 0 1.3-2.2L14 8.5V2M8.5 2h7" fill="none" style="stroke:var(--flaskGlass)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const TIXMARK = (s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="transform:rotate(-12deg)"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6Z" fill="none" style="stroke:var(--tabSelected)" stroke-width="2" stroke-linejoin="round"/><path d="M15 6.5v11" style="stroke:var(--tabSelected)" stroke-width="1.6" stroke-dasharray="2 2"/></svg>`;
+const sp = (h) => `<div style="height:${h}px;flex:none"></div>`;
+
+/* the app (placeholder), a closed test */
+const APP = { n: 'Wave Weather', p: 'com.seedstudio.waveweather' };
+const TIX = 35;
+const GROUP = 'testtrack-testers@googlegroups.com';
+function art(s, a = '#6A7BFF', b = '#4B55E0', glyph = 'bolt') {
+  const g = Math.round(s * 0.6);
+  const path = glyph === 'bolt' ? '<path d="M13 2 5 14h6l-1 8 8-12h-6z" style="fill:#fff"/>'
+    : glyph === 'leaf' ? '<path d="M5 21c0-9 5-15 15-16-1 10-7 15-15 16Zm0 0 8-8" style="fill:#fff;stroke:#fff" stroke-width="1.5" stroke-linecap="round"/>'
+    : '<rect x="4" y="6" width="16" height="12" rx="3" style="fill:#fff"/><circle cx="12" cy="12" r="3" fill="' + b + '"/>';
+  return `<span class="ai" style="width:${s}px;height:${s}px;border-radius:${Math.round(s * 0.3)}px;background:linear-gradient(150deg,${a},${b})"><svg width="${g}" height="${g}" viewBox="0 0 24 24">${path}</svg></span>`;
+}
+const appRow = (sub) => `<div class="ah"><span class="aic">${art(52)}<span class="src">${FLASK}</span></span><div class="col"><div class="an">${APP.n}</div><div class="ad">${sub}</div></div></div>`;
+
+/* ReviewProgress: step 1 is current */
+function route() {
+  const steps = [['Install', 'download'], ['Use app', 'phone'], ['Feedback', 'msq'], ['Send proof', 'camera']];
+  // First circle and label on the gutter; the last label ends on the right edge with its circle centred over it.
+  const lastC = 328 - 38;
+  let h = `<div class="route ev"><span class="line" style="left:24px;right:${328 - lastC}px"></span>`;
+  steps.forEach(([w, i], n) => {
+    const mark = n === 0 ? `<span class="cur"><i>${ic(i, 19, 2)}</i></span>` : `<span class="todo">${ic(i, 17, 2)}</span>`;
+    const c = 24 + n * ((lastC - 24) / 3);
+    const pos = n === 0 ? 'left:0;align-items:flex-start' : n === 3 ? 'right:0;align-items:center' : `left:${c}px;transform:translateX(-50%)`;
+    const slot = n === 0 || n === 3 ? '' : '';
+    h += `<div class="st" style="${pos}"><span class="slot">${mark}</span><span class="lab${n === 0 ? ' on' : ''}">${n + 1}. ${w}</span></div>`;
+  });
+  return h + `</div>`;
+}
+const bul = (html) => `<div class="bul"><span>${html}</span></div>`;
+const disputeNote = () => `<div class="pline"><b>Lost dispute:</b> <b>No reward</b>; up to <b>15 tix</b> deducted.</div>`;
+const ia = (t, icon) => `<span class="ia">${icon ? ic(icon, 16, 2.3) : ''}${t}</span>`;
+const ta = (q, a) => `<div class="ta">${q}${ia(a)}</div>`;
+const pbtn = (t) => `<div class="pbtn">${t}</div>`;
+const sbtn = (t) => `<div class="sbtn">${t}</div>`;
+
+/* phone frame */
+function phone(o) {
+  const right = o.tix ? `<span class="tixp">${o.tix}</span>` : '';
+  return `<div class="phone ${TH}"><div class="sbar"></div><div class="pbar"><span class="back">${BACK}</span><span class="ttl">${o.title}</span>${right}</div>
+    <div class="scroll">${o.body}</div>${o.foot ? `<div class="foot">${o.foot}</div>` : ''}<div class="gest"><i></i></div>${o.over || ''}</div>`;
+}
+const reviewPage = (body, foot, over) => phone({ title: 'Feedback', tix: `+${TIX} tix`, body, foot, over });
+
+/* the one dialog, robot over its top right corner (CommonDialogs.kt Ask) */
+function robotWrap(card) {
+  const w = 96, f = 96 * 980 / 880, lift = 96 * 262 / 880, rise = 96 * 540 / 880;
+  return `<div class="dw"><div style="position:relative;padding-top:${rise}px">
+    <svg width="${w}" height="${f}" viewBox="0 0 880 980" style="position:absolute;right:10px;top:0;z-index:0">${R.level_robot_antenna}${R.level_robot_head}${R.level_robot_eyes}</svg>
+    ${card}
+    <svg width="${w}" height="${f}" viewBox="0 0 880 980" style="position:absolute;right:10px;top:${-lift}px;z-index:2;pointer-events:none">${R.level_robot_hands}</svg></div></div>`;
+}
+function ask(o) {
+  let h = `<div class="tt">${o.t}</div>`;
+  if (o.b) h += `<div class="b">${o.b}</div>`;
+  if (o.c) h += `<div class="c">${o.c}</div>`;
+  h += `<div class="br"><span class="tb">${o.dis}</span><span class="pl">${o.con}</span></div>`;
+  return `<div class="ovl">${robotWrap(`<div class="nd">${h}</div>`)}</div>`;
+}
+
+/* ===== Reviewer ===== */
+
+// 1. Install step: Open Google Play, then Can't install under it
+function installPage(over) {
+  const body = appRow(APP.p) + sp(24) + route() + sp(24) + disputeNote();
+  const foot = pbtn('Open Google Play') + `<div class="gap8"></div>` + sbtn("Can't install");
+  return reviewPage(body, foot, over);
+}
+
+// 2. The reason dialog, new words
+function reportDialog() {
+  const field = `<div class="fld"><span class="lab">Why</span><span class="v">Install is greyed out or stuck on pending</span><span class="ch">${ic('chevD', 18, 2)}</span></div>`;
+  return installPage(ask({
+    t: `Can't install ${APP.n}?`,
+    b: 'The developer sees why, not your name. Your time stops until they fix it, and nothing counts against you.',
+    c: field, dis: 'Cancel', con: 'Send',
+  }));
+}
+
+// 3. Held
+function heldPage(over) {
+  const panel = `<div class="stitle"><span class="itile">${ic('pause', 14, 2.4)}</span><b>Waiting for the developer</b></div>`
+    + sp(8) + `<div class="pline">Your time is <b>paused</b> and nothing counts against you.${infoDot}</div>`;
+  const body = appRow(APP.p) + sp(24) + route() + sp(24) + panel;
+  const foot = pbtn('Try Google Play again') + ta("Don't want to wait?", 'Drop it');
+  return reviewPage(body, foot, over);
+}
+const sentSnack = `<div class="snack" style="bottom:148px"><span class="si">${ic('checkC', 18, 2.2)}</span><span>Sent. We'll tell you when it's fixed.</span></div>`;
+
+// 4. Drop dialog
+function dropDialog() {
+  return heldPage(ask({
+    t: 'Drop this review?',
+    b: "Nothing counts against you, and you can take it again once it's fixed.",
+    dis: 'Keep waiting', con: 'Drop it',
+  }));
+}
+
+// 5. After Fixed
+function fixedPage() {
+  const note = iline('wrench', 'acc', "The developer says it's fixed. Try installing it again.");
+  const body = appRow(APP.p) + sp(24) + route() + sp(24) + note + sp(24) + disputeNote();
+  const foot = pbtn('Open Google Play') + `<div class="gap8"></div>` + sbtn("Can't install") + ta("Still can't install?", 'Drop it');
+  return reviewPage(body, foot);
+}
+
+// 6. My reviews ticket
+function ticketShape(w, h, fill) {
+  const R2 = 14, N = 7, xb = w - 58;
+  const id = 'tc' + Math.random().toString(36).slice(2, 8);
+  const d = `M${R2} 0 H${xb - N} A${N} ${N} 0 0 0 ${xb + N} 0 H${w - R2} A${R2} ${R2} 0 0 1 ${w} ${R2} V${h - R2} A${R2} ${R2} 0 0 1 ${w - R2} ${h} H${xb + N} A${N} ${N} 0 0 0 ${xb - N} ${h} H${R2} A${R2} ${R2} 0 0 1 0 ${h - R2} V${R2} A${R2} ${R2} 0 0 1 ${R2} 0 Z`;
+  return `<svg class="shape" width="${w}" height="${h}"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>
+    <path d="${d}" style="fill:var(--bg)"/><rect x="${xb}" y="0" width="58" height="${h}" style="fill:${fill}" clip-path="url(#${id})"/>
+    <line x1="${xb + 0.75}" y1="${N}" x2="${xb + 0.75}" y2="${h - N}" style="stroke:var(--cardLine)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="${d}" fill="none" style="stroke:var(--cardLine)" stroke-width="1"/></svg>`;
+}
+const dots = (a) => `<span class="pd">${a.map((k) => `<i class="${k}"></i>`).join('')}</span>`;
+function ticket(o) {
+  const l2 = `<div class="t2${o.acc ? ' acc' : ''}">${o.icon ? ic(o.icon, 12, 2.4) : ''}<span>${o.line}</span></div>`;
+  const l3 = `<div class="t3${o.quiet ? ' q' : ''}">${dots(o.dots)}<span>${o.meta}</span></div>`;
+  const stub = `<div class="stub">${TIXMARK(16)}<div class="fig">+${o.pay}</div>${o.word ? `<div class="word">${o.word}</div>` : ''}</div>`;
+  return `<div class="tk">${ticketShape(328, 76, 'var(--leafAccentSoft)')}<div class="tm">${o.mark}<div class="tc"><div class="t1">${o.n}</div>${l2}${l3}</div></div>${stub}</div>`;
+}
+Object.assign(L, {
+  send: '<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+});
+const PLAYB = `<svg width="12" height="12" viewBox="0 0 24 24"><path d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1Z" fill="#00A0FF"/><path d="M16.8 8.6 13.4 12 3.6 1.8c.3-.2.8-.2 1.2 0Z" fill="#00F076"/><path d="M16.8 15.4 4.8 22.2c-.4.2-.9.2-1.2 0L13.4 12Z" fill="#FF3A44"/><path d="m16.8 8.6 3.6 2a1.6 1.6 0 0 1 0 2.8l-3.6 2L13.4 12Z" fill="#FFCE00"/></svg>`;
+
+/* ===== My reviews (gaps 2 and 3 fixed) ===== */
+function minePage() {
+  let b = '';
+  b += `<div class="ch2">In progress <span>1</span></div>`;
+  b += ticket({ n: APP.n, mark: art(52), line: "Paused: can't install", icon: 'pause', acc: true, dots: ['n', 't', 't', 't'], meta: 'Step 1 of 4', pay: TIX, word: 'to earn' });
+  b += ticket({ n: 'Pocket Budget', mark: art(52, '#36B39A', '#1F8A75', 'card'), line: 'Install from Play', dots: ['n', 't', 't', 't'], meta: 'Step 1 of 4', pay: 30, word: 'to earn' });
+  b += `<div class="ch2 later">Waiting for the developer</div>`;
+  b += ticket({ n: 'Habit Garden', mark: art(52, '#8BC34A', '#5E9A2C', 'leaf'), line: 'With the developer', icon: 'hourglass', acc: true, dots: ['d', 'd', 'd', 'd'], meta: 'Sent on Dec 3', quiet: true, pay: 40 });
+  const hud = `<div class="hud"><span class="me">T</span><div class="lv"><b>Level 4</b><div class="bar"><i></i></div></div><span class="tix">${TIXMARK(16)}412</span></div>`;
+  const tabs = `<div class="tabs"><span>Feedback</span><span class="on">My reviews<sup>1</sup></span><span>To check</span></div>`;
+  const dock = `<div class="dockf"><span>${ic('home', 22)}</span><span>${ic('grid', 22)}</span><span class="on">${ic('msq', 22)}<sup>1</sup></span><span>${ic('users', 22)}</span><span>${ic('trophy', 22)}</span></div>`;
+  return `<div class="phone ${TH}"><div class="sbar"></div>${hud}${tabs}<div class="scroll" style="padding-top:16px">${b}</div><div class="gest"><i></i></div>${dock}</div>`;
+}
+
+/* ===== Developer (gaps 1 and 4 fixed) ===== */
+const REASONS2 = ['Install is greyed out or stuck on pending', "The testers link doesn't let me in"];
+const REASONS3 = [...REASONS2, "Something else: Play says I'm not a tester"];
+function reqBody(o) {
+  const live = o.live;
+  let b = `<div class="ah"><span class="aic">${art(52)}<span class="src">${live ? PLAYB : FLASK}</span></span><div class="col"><div class="an">${APP.n}</div><div class="ad" style="margin-top:2px">${live ? 'Live app' : 'Closed test'}</div></div></div>`;
+  b += sp(8) + `<div class="chips"><span class="chip">0 of 5 done</span><span class="chip">${o.open} open slots</span><span class="chip">Pays ${TIX} tix</span></div>`;
+  b += sp(14) + o.banner + (o.after || '');
+  if (o.names) {
+    b += `<div class="hd">Reviews <span class="cb2">${o.names.length}</span></div><div class="rcards">`;
+    o.names.forEach(([n, held]) => { b += `<div class="rcard"><b>${n}</b><span class="chip acc">In progress</span></div>`; });
+    b += `</div>`;
+  }
+  return b;
+}
+const hint = `<div class="hn">Check <em>${GROUP}</em> is on your closed test's testers and a release is rolled out.</div>`;
+const reasons = (a) => `<div class="rs">${a.map((r) => `<span>${r}</span>`).join('')}</div>`;
+
+Object.assign(L, {
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+});
+const infoDot = `<span class="idot">${ic('info', 14, 2)}</span>`;
+const iline = (icon, tone, html) => `<div class="iline ${tone}"><span class="ii2">${ic(icon, 14, 2.2)}</span>${html}</div>`;
+const addressRow = () => `<div class="addr2"><div class="ac"><div class="ae">${GROUP}</div><div class="al">Testers group address${infoDot}</div></div><span class="cp">${ic('copy', 18, 2)}</span></div>`;
+// The new block: one card, chip on top, count, reasons as chips, address to copy, Fixed it pill.
+function reportCard(o) {
+  const chip = o.paused ? `<span class="chip bad ic1">${ic('tri', 14, 2.2)}Paused</span>` : `<span class="chip warn ic1">${ic('tri', 14, 2.2)}Can't install</span>`;
+  let h = `<div class="kcard">${chip}<div class="kt">${o.n} testers can't install it</div>`;
+  if (o.paused) h += `<div class="ks">New testers can't take it until you fix it.</div>`;
+  if (o.reasons && o.reasons.length) h += `<div class="chips sm">${o.reasons.map((r) => `<span class="chip">${r}</span>`).join('')}</div>`;
+  if (!o.live) h += addressRow();
+  if (!o.paused) h += `<div class="kf"><span class="rpill">Fixed it</span></div>`;
+  return h + `</div>`;
+}
+const SHORT2 = ['Stuck on pending', "Testers link doesn't let me in"];
+const SHORT3 = [...SHORT2, "Play says I'm not a tester"];
+
+// 7. Open reports, amber, inline Fixed
+function openPage() {
+  const banner = blockA(false, { open: true });
+  const body = reqBody({ open: 2, banner, names: [['Rafi', true], ['Mina', true], ['Ana', false]] });
+  return phone({ title: 'Your request', body, foot: sbtn(`Close and get ${2 * TIX} tix back`) });
+}
+// 7b. A live app: no testers-list hint
+function livePage() {
+  const banner = blockA(false, { open: true, live: true, notes: [], reasons: [['Not in my country', 1], ['Not for my phone', 1]] });
+  const body = reqBody({ live: true, open: 2, banner, names: [['Rafi', true], ['Mina', true], ['Ana', false]] });
+  return phone({ title: 'Your request', body, foot: sbtn(`Close and get ${2 * TIX} tix back`) });
+}
+// 8. Paused, red, I fixed it in the foot
+function pausedPage(over) {
+  const banner = blockA(true, { open: true });
+  const body = reqBody({ open: 2, banner, names: [['Rafi', true], ['Mina', true], ['Jon', true]] });
+  return phone({ title: 'Your request', body, foot: pbtn('I fixed it') + `<div class="gap8"></div>` + sbtn(`Close and get ${2 * TIX} tix back`), over });
+}
+// 9. Fixed confirm
+function fixedDialog() {
+  return pausedPage(ask({
+    t: 'Fixed it?',
+    b: "We'll tell the testers who couldn't install it to try again.",
+    dis: 'Not yet', con: "Yes, it's fixed",
+  }));
+}
+
+/* ===== Option: note + reply ===== */
+function noteDialog() {
+  const why = `<div class="fld"><span class="lab">Why</span><span class="v">Install is greyed out or stuck on pending</span><span class="ch">${ic('chevD', 18, 2)}</span></div>`;
+  const note = `<div style="height:14px"></div><div class="fld ml"><span class="lab">Tell the developer what you see</span>Pending for 20 minutes, then it stops</div><div class="fe"><span>Optional</span><span>0/280</span></div>`;
+  return installPage(ask({
+    t: `Can't install ${APP.n}?`,
+    b: 'The developer sees why, not your name. Your time stops until they fix it, and nothing counts against you.',
+    c: why + note, dis: 'Cancel', con: 'Send',
+  }));
+}
+function notesPage() {
+  const banner = blockA(false, { open: true, notes: ['"Pending for 20 minutes, then it stops. Pixel 7."', '"It says I need to join a group first."'] });
+  const body = reqBody({ open: 2, banner, names: [['Rafi'], ['Mina'], ['Ana']] });
+  return phone({ title: 'Your request', body, foot: sbtn(`Close and get ${2 * TIX} tix back`) });
+}
+function heldReplyPage() {
+  const panel = `<div class="stitle"><span class="itile">${ic('pause', 14, 2.4)}</span><b>Waiting for the developer</b></div>`
+    + sp(8) + `<div class="lines">${bul("You told them it won't install.")}${bul('Your time is <b>paused</b> and <b>nothing counts against you</b>.')}${bul("We'll tell you when it's fixed.")}</div>`
+    + `<div class="dreply"><div class="dl">Developer</div><div class="dm">${art(28)}<div class="bb">Try again now. I rolled out a new release.</div></div><div class="tm">9:40</div></div>`;
+  const body = appRow(APP.p) + sp(24) + route() + sp(24) + panel;
+  const foot = pbtn('Try Google Play again') + ta("Don't want to wait?", 'Drop it');
+  return reviewPage(body, foot);
+}
+
+/* ===== Crew: your app last in Open all (issue #2, owner's call) ===== */
+const DI = {
+  play: (c) => `<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="${c}" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+  pause: (c) => `<svg viewBox="0 0 24 24"><path fill="${c}" d="M7.5 5h1A1.5 1.5 0 0 1 10 6.5v11A1.5 1.5 0 0 1 8.5 19h-1A1.5 1.5 0 0 1 6 17.5v-11A1.5 1.5 0 0 1 7.5 5zM15.5 5h1A1.5 1.5 0 0 1 18 6.5v11A1.5 1.5 0 0 1 16.5 19h-1A1.5 1.5 0 0 1 14 17.5v-11A1.5 1.5 0 0 1 15.5 5z"/></svg>`,
+  check: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+  min: (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" x2="21" y1="10" y2="3"/><line x1="3" x2="10" y1="21" y2="14"/></svg>`,
+};
+const dg = (svg, s) => `<span class="ic2" style="width:${s}px;height:${s}px">${svg}</span>`;
+function ring2(u) {
+  const C = 2 * Math.PI * 15;
+  const frac = u.counted ? 1 : (20 - u.s) / 20;
+  const col = u.counted ? 'var(--ok)' : 'var(--accent)';
+  const arc = `<circle cx="17" cy="17" r="15" fill="none" style="stroke:${col}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${frac * C} ${C}" transform="rotate(-90 17 17)"/>`;
+  const mid = u.counted ? dg(DI.check('var(--ok)'), 15) : `<span class="n">${u.s}</span>`;
+  return `<div class="ring2"><svg class="r" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" style="stroke:var(--glass2)" stroke-width="4"/>${arc}</svg>${mid}</div>`;
+}
+// The last crew app, held with Finish (green check).
+function dockFinish(app) {
+  const btn = `<div class="bslot"><div class="btn2" style="background:var(--ok);color:var(--onOk)">${dg(DI.check('var(--onOk)'), 16)}<span>Finish</span></div></div>`;
+  return `<div class="card2 open2" style="width:232px"><div class="hdr">${ring2({ s: 0, counted: true })}<div class="col"><div class="line1"><div class="t-title">${app}</div><span class="t-count">14/14</span></div></div></div>
+    <div class="btns stack">${btn}<div class="bslot"><div class="btn2 cancel">Cancel run</div></div></div><div class="mini">${dg(DI.min('var(--text4)'), 16)}</div></div>`;
+}
+// RoundStore default: right edge, 60% down, 12 from the edge.
+function onApp(card, scr) {
+  const y = 24 + 12 + 0.6 * (800 - 24 - 22 - 24);
+  const dock = card ? `<div class="dockpos" style="right:12px;top:${y}px;transform:translateY(-60%)">${card}</div>` : '';
+  return `<div class="phone ${TH} dk">${scr}${dock}<div class="gest" style="position:absolute;bottom:0;left:0;right:0"><i></i></div></div>`;
+}
+const weatherScr = `<div class="appscr"><div class="tp"><div class="c">Dhaka</div><div class="t">24°</div><div class="s">Light rain at 6 PM</div></div><div class="rowx first"></div><div class="rowx"></div><div class="rowx"></div><div class="rowx"></div></div>`;
+const scanScr = `<div class="appscr scan"><div class="tp"><div class="c">Quick Scan</div><div class="t" style="font-size:40px;line-height:60px;font-weight:500">Scan a page</div><div class="s">Point the camera at a document</div></div><div class="rowx first"></div><div class="rowx"></div><div class="rowx"></div><div class="rowx"></div></div>`;
+
+const CREWAPPS = [['Fit Steps', '#F0884A', '#D9622A'], ['Note Nest', '#4AA3F0', '#2A7FD9'], ['Quick Scan', '#9C6AF0', '#7A44D9']];
+function crewPage(o) {
+  const done = o.done, here = o.here !== false;
+  const hud = `<div class="hud"><span class="me">T</span><div class="lv"><b>Level 4</b><div class="bar"><i></i></div></div><span class="tix">${TIXMARK(16)}412</span></div>`;
+  const segs = Array.from({ length: 14 }, (_, i) => {
+    const c = done ? (i < 5 ? 'var(--ok)' : '') : (i < 4 ? 'var(--accent)' : i === 4 ? 'color-mix(in srgb, var(--accent) 45%, transparent)' : '');
+    return `<i${c ? ` style="background:${c}"` : ''}></i>`;
+  }).join('');
+  const chip = done ? `<span class="chip ok">${ic('checkC', 14, 2.2)}Day 5 of 14</span>` : `<span class="chip acc">${ic('clock', 14, 2.2)}Day 5 of 14</span>`;
+  const head = done ? 'Tonight is done' : '14 left tonight';
+  const line = done ? 'All 14 opened. Day 6 begins at midnight, your time.' : 'No missed days. Day 6 begins at midnight, your time.';
+  const labels = done ? ['5 days done', '9 to go'] : ['4 days done', '10 to go'];
+  const under = !done && !here ? `<div class="ta" style="min-height:36px;margin-bottom:-8px">Your app isn't on this phone.${ia('Install')}</div>` : '';
+  const hero = `<div class="ccard">${chip}<h3>${head}</h3><div class="cl">${line}</div><div class="segm">${segs}</div><div class="ml2"><span>${labels[0]}</span><span>${labels[1]}</span></div>${done ? '' : `<div style="height:14px"></div>${pbtn('Open all 14')}`}</div>`;
+  // Your app (YourAppCard): opened count chip, and the crew rows' Install pill when it isn't here.
+  const opened = done ? '9 of 14' : '6 of 14';
+  const installRow = here ? '' : `<div class="yrow"><span>Not on this phone</span><span class="pill">${'Install'}</span></div>`;
+  const yours = `<div class="ch2 later" style="margin-top:20px">Your app</div><div class="ccard yc"><div class="yh">${art(52)}<div class="yt2"><b>${APP.n}</b><span>Opened by ${opened.replace(' of ', ' of ')} testers so far tonight.</span></div><span class="chip acc">${opened}</span></div>${installRow}</div>`;
+  let rows = `<div class="ch2 later" style="margin-top:20px">Apps <span>14</span></div>`;
+  CREWAPPS.slice(0, here ? 2 : 1).forEach(([n, a, b2]) => {
+    rows += `<div class="crow">${art(36, a, b2, 'card')}<b>${n}</b>${done ? `<span class="chip ok">Opened</span>` : `<span class="chip acc">To open</span>`}</div>`;
+  });
+  const dock = `<div class="dockf"><span>${ic('home', 22)}</span><span class="on">${ic('grid', 22)}</span><span>${ic('msq', 22)}</span><span>${ic('users', 22)}</span><span>${ic('trophy', 22)}</span></div>`;
+  return `<div class="phone ${TH}"><div class="sbar"></div>${hud}<div class="crewbar">Night crew 12</div><div class="scroll" style="padding-top:6px">${hero}${yours}${rows}</div><div class="gest"><i></i></div>${dock}</div>`;
+}
+
+function compare() {
+  const old = `<div class="notice warn">${ic('tri', 16, 2.2)}<div class="nc"><div class="nh"><b>2 testers can't install it</b>${ia('Fixed', 'check')}</div>${reasons(REASONS2)}${hint}</div></div>`;
+  return `<div class="patchx ${TH}" style="background:var(--bg)"><div class="cmp"><div class="pl2">Old</div>${old}<div class="pl2" style="margin-top:14px">New, folded</div>${blockA(false)}<div class="pl2" style="margin-top:14px">New, open</div>${blockA(false, { open: true })}</div></div>`;
+}
+
+/* ===== Report block: five options ===== */
+Object.assign(L, { chevU: '<path d="m18 15-6-6-6 6"/>' });
+const ONOTE = '"Pending for 20 minutes, then it stops."';
+const OR2 = [['Stuck on pending', 1, true], ["Testers link doesn't let me in", 1, false]];
+const OR3 = [['Stuck on pending', 1, true], ["Testers link doesn't let me in", 1, false], ["Play says I'm not a tester", 1, false]];
+const tri = (s = 15) => ic('tri', s, 2.2);
+const toneOf = (p) => (p ? 'bad' : 'warn');
+
+// Option A as one card on the page: folded, or open; paused leaves Fixed it to the page's foot.
+function blockA(p, o = {}) {
+  const n = p ? 3 : 2, tn = toneOf(p);
+  const notes = o.notes || [ONOTE];
+  const head = `<div class="oa-h"><span class="oi ${tn}">${tri()}</span><b>${p ? `Paused: ${n} testers can't install it` : `${n} testers can't install it`}</b><span class="chev">${ic(o.open ? 'chevU' : 'chevD', 18, 2)}</span></div>`;
+  if (!o.open) return `<div class="oc oc-a">${head}</div>`;
+  const list = o.reasons || (p ? OR3 : OR2);
+  const rows = list.map(([r, c], i) => `<div class="oa-r"><span>${r}</span><em>${c}</em></div>${notes[i] ? `<div class="oa-n">${notes[i]}</div>` : ''}`).join('');
+  const body = `<div class="oa-b">${p ? `<div class="ks" style="margin:0 0 6px">New testers can't take it until you fix it.</div>` : ''}${rows}${o.live ? '' : addressRow()}${p ? '' : `<div class="kf"><span class="rpill">Fixed it</span></div>`}</div>`;
+  return `<div class="oc oc-a">${head}${body}</div>`;
+}
+// A. Status row expands: folded row, and the same row opened.
+function optA(p) {
+  const n = p ? 3 : 2, tn = toneOf(p);
+  const head = (open) => `<div class="oa-h"><span class="oi ${tn}">${tri()}</span><b>${p ? `Paused: ${n} can't install it` : `${n} testers can't install it`}</b><span class="chev">${ic(open ? 'chevU' : 'chevD', 18, 2)}</span></div>`;
+  const rows = (p ? OR3 : OR2).map(([r, c, note]) => `<div class="oa-r"><span>${r}</span><em>${c}</em></div>${note ? `<div class="oa-n">${ONOTE}</div>` : ''}`).join('');
+  const body = `<div class="oa-b">${p ? `<div class="ks" style="margin:0 0 6px">New testers can't take it until you fix it.</div>` : ''}${rows}${addressRow()}${p ? '' : `<div class="kf"><span class="rpill">Fixed it</span></div>`}</div>`;
+  return `<div class="oc oc-a">${head(false)}</div><div style="height:10px"></div><div class="oc oc-a">${head(true)}${body}</div>`;
+}
+
+// B. Two-step checklist: what to do first, what testers said under it.
+function optB(p) {
+  const n = p ? 3 : 2;
+  const chip = p ? `<span class="chip bad ic1">${tri(14)}Paused</span>` : `<span class="chip warn ic1">${tri(14)}${n} can't install</span>`;
+  const step = (k, t) => `<div class="ob-s"><span class="num">${k}</span><span>${t}</span></div>`;
+  const said = (p ? OR3 : OR2).map(([r]) => `<span class="chip">${r}</span>`).join('');
+  const act = p ? `<div style="height:12px"></div>${pbtn('I fixed it')}` : `<div class="kf"><span class="rpill">Fixed it</span></div>`;
+  return `<div class="oc">${chip}<div class="kt">Check these 2 things</div>${p ? `<div class="ks">New testers can't take it until you fix it.</div>` : ''}
+    ${step(1, 'Add this address to your testers')}${addressRow()}${step(2, 'Roll out a release to closed testing')}
+    <div class="ob-said"><div class="ob-l">${n} testers said${infoDot}</div><div class="chips sm">${said}</div><div class="oa-n" style="margin-top:8px">${ONOTE}</div></div>${act}</div>`;
+}
+
+// C. Hero alert: the count big, one big action.
+function optC(p) {
+  const n = p ? 3 : 2, tn = toneOf(p);
+  const band = `<div class="oh-band ${tn}"><span class="oh-n">${n}</span><div class="oh-t"><b>testers can't install it</b><span>${p ? 'Paused. New testers can\'t take it.' : '1 more report pauses it'}</span></div></div>`;
+  const said = (p ? OR3 : OR2).map(([r]) => `<span class="chip">${r}</span>`).join('');
+  return `<div class="oc oc-c">${band}<div class="oc-in"><div class="chips sm" style="margin-top:0">${said}</div><div class="oa-n" style="margin-top:8px">${ONOTE}</div>${addressRow()}<div style="height:12px"></div>${pbtn('I fixed it')}</div></div>`;
+}
+
+// D. Per tester list: one row per report, the address as the last row.
+function optD(p) {
+  const n = p ? 3 : 2;
+  const when = ['2h', '5h', '1d'];
+  const rows = (p ? OR3 : OR2).map(([r, , note], i) => `<div class="od-r"><div class="od-1"><span class="od-w">Tester ${i + 1}</span><b>${r}</b><time>${when[i]}</time></div>${note ? `<div class="oa-n" style="margin:2px 0 0">${ONOTE}</div>` : ''}</div>`).join('');
+  const head = `<div class="od-h">${p ? `<span class="chip bad ic1">${tri(14)}Paused</span>` : `<span class="oi warn">${tri()}</span>`}<b>${n} testers can't install it</b></div>`;
+  return `<div class="oc">${head}${p ? `<div class="ks" style="margin:4px 0 0">New testers can't take it until you fix it.</div>` : ''}<div class="od-list">${rows}</div>
+    <div class="od-addr">${addressRow()}</div><div class="kf"><span class="rpill">Fixed it</span></div></div>`;
+}
+
+// E. Pause meter card: how close it is to pausing, the address as a copy chip.
+function optE(p) {
+  const n = p ? 3 : 2, tn = toneOf(p);
+  const segs = [0, 1, 2].map((i) => `<i class="${i < n ? tn : ''}"></i>`).join('');
+  const said = (p ? OR3 : OR2).map(([r]) => `<span class="chip">${r}</span>`).join('');
+  return `<div class="oc"><div class="oe-1"><b>${p ? 'Paused' : `${n} testers can't install it`}</b><span class="oe-c ${tn}">${n} of 3</span></div>
+    <div class="oe-m">${segs}</div><div class="ml2"><span>${p ? `${n} testers can't install it` : 'Reports'}</span><span>${p ? 'New testers wait' : '3 pauses it'}</span></div>
+    <div class="chips sm" style="margin-top:12px">${said}</div><div class="oa-n" style="margin-top:8px">${ONOTE}</div>
+    <div class="oe-chip">${GROUP}<span>${ic('copy', 15, 2)}</span></div>
+    <div class="oe-f"><span>Fixed? We tell the testers.${infoDot}</span><span class="rpill">Fixed it</span></div></div>`;
+}
+
+function optionsSection() {
+  const OPTS = [['A', 'Status row expands', optA]];
+  let h = `<div class="who-row">Report block: option A (picked)</div>`;
+  for (const [k, name, f] of OPTS) {
+    h += `<!--S--><div class="lbl" style="margin:22px 0 8px 4px"><span class="k">${k}</span>${name}</div><div class="row">`;
+    for (const [th, cap] of [['light', 'Open'], ['light', 'Paused'], ['dark', 'Open'], ['dark', 'Paused']]) {
+      h += `<div class="state"><div class="otl">${cap}${th === 'dark' ? ', dark' : ''}</div><div class="optile ${th}">${f(cap === 'Paused')}</div></div>`;
+    }
+    h += `</div>`;
+  }
+  return h;
+}
+
+function requestPages() {
+  const keep = TH;
+  const pages = [
+    ['P1', 'Open, folded', () => phone({ title: 'Your request', body: reqBody({ open: 2, banner: blockA(false), names: [['Rafi'], ['Mina'], ['Ana']] }), foot: sbtn(`Close and get ${2 * TIX} tix back`) })],
+    ['P2', 'Open, opened', () => phone({ title: 'Your request', body: reqBody({ open: 2, banner: blockA(false, { open: true }), names: [['Rafi'], ['Mina'], ['Ana']] }), foot: sbtn(`Close and get ${2 * TIX} tix back`) })],
+    ['P3', 'Paused', () => phone({ title: 'Your request', body: reqBody({ open: 2, banner: blockA(true, { open: true }), names: [['Rafi'], ['Mina'], ['Jon']] }), foot: pbtn('I fixed it') + `<div class="gap8"></div>` + sbtn(`Close and get ${2 * TIX} tix back`) })],
+  ];
+  let h = `<!--S--><div class="who-row">Request page with A</div><div class="row">`;
+  for (const [k, name, f] of pages) {
+    for (const th of ['light', 'dark']) {
+      TH = th;
+      h += F(k, name + (th === 'dark' ? ', dark' : ''), f());
+    }
+  }
+  TH = keep;
+  return h + `</div>`;
+}
+
+/* ===== page ===== */
+const HASH = new URLSearchParams(location.hash.slice(1));
+let TH = HASH.get('t') === 'dark' ? 'dark' : 'light';
+const F = (k, label, html, note, cls = '') => `<div class="state"><div class="lbl"><span class="k ${cls}">${k}</span>${label}${note ? `<span class="n">${note}</span>` : ''}</div>${html}</div>`;
+function show() {
+  const reviews = [['Rafi'], ['Mina'], ['Ana']];
+  const close = sbtn(`Close and get ${2 * TIX} tix back`);
+  let h = `<div class="who-row">Tester</div><div class="row">`;
+  h += F('1', 'Install step', installPage());
+  h += F('2', 'Report', noteDialog());
+  h += F('3', 'Waiting', heldPage());
+  h += F('4', 'Drop', dropDialog());
+  h += F('5', 'After Fixed', fixedPage());
+  h += F('6', 'My reviews', minePage());
+  h += `</div><!--S--><div class="who-row">Developer</div><div class="row">`;
+  h += F('7', 'Reports, folded', phone({ title: 'Your request', body: reqBody({ open: 2, banner: blockA(false), names: reviews }), foot: close }));
+  h += F('8', 'Reports, open', phone({ title: 'Your request', body: reqBody({ open: 2, banner: blockA(false, { open: true, notes: ['"Pending for 20 minutes, then it stops. Pixel 7."', '"It says I need to join a group first."'] }), names: reviews }), foot: close }));
+  h += F('9', 'Paused', pausedPage());
+  h += F('10', 'Fixed?', fixedDialog());
+  h += `</div><!--S--><div class="who-row">Crew: your own app</div><div class="row">`;
+  h += F('11', 'App installed', crewPage({}));
+  h += F('12', 'Not installed', crewPage({ here: false }));
+  h += F('13', 'Last app, 14/14', onApp(dockFinish('Quick Scan'), scanScr));
+  h += F('14', 'Your app', onApp('', weatherScr));
+  h += F('15', 'Back on Crew', crewPage({ done: true }));
+  h += `</div>`;
+  const s = HASH.get('s');
+  if (s !== null) h = h.split('<!--S-->')[+s] || h;
+  document.getElementById('doc').innerHTML = h;
+}
+function setTheme(t) {
+  TH = t;
+  document.getElementById('bl').classList.toggle('on', t === 'light');
+  document.getElementById('bd').classList.toggle('on', t === 'dark');
+  show();
+}
+setTheme(TH);
+if (document.fonts) document.fonts.ready.then(show);
+</script>
+</body>
+</html>
