@@ -79,3 +79,37 @@ class ChatPictureExpiryTest {
         assertEquals(false, ChatPicture("p", expiresAt = now.minusSeconds(60), local = "file:///x.jpg").expiredAt(now))
     }
 }
+
+/** The read mark reaches only what is whole in view: a newest message cut off at the bottom is not read yet. */
+class ChatSeenUpToTest {
+    // Newest first, as the list is: rows 0 and 1 are messages 9 and 8, row 2 a time line's neighbour 7.
+    private val rows: List<ChatRow> =
+        listOf(
+            ChatRow.Line(ChatLine("m9", seq = 9), first = true),
+            ChatRow.Line(ChatLine("m8", seq = 8), first = true),
+            ChatRow.Line(ChatLine("m7", seq = 7), first = true),
+        )
+
+    @Test
+    fun `at the bottom the mark is the whole chat`() {
+        assertEquals(null, ChatThread.seenUpTo(rows, listOf(0, 1), firstIndex = 0, firstOffset = 0, slack = 10))
+        assertEquals(null, ChatThread.seenUpTo(rows, listOf(0, 1), firstIndex = 0, firstOffset = 10, slack = 10))
+    }
+
+    @Test
+    fun `a newest message cut off at the bottom is not read`() {
+        assertEquals(8L, ChatThread.seenUpTo(rows, listOf(0, 1, 2), firstIndex = 0, firstOffset = 200, slack = 10))
+    }
+
+    @Test
+    fun `scrolled up the mark is the newest whole message`() {
+        assertEquals(8L, ChatThread.seenUpTo(rows, listOf(1, 2), firstIndex = 1, firstOffset = 0, slack = 10))
+        assertEquals(7L, ChatThread.seenUpTo(rows, listOf(1, 2), firstIndex = 1, firstOffset = 300, slack = 10))
+    }
+
+    @Test
+    fun `nothing whole in view reads nothing`() {
+        assertEquals(0L, ChatThread.seenUpTo(rows, listOf(1), firstIndex = 1, firstOffset = 300, slack = 10))
+        assertEquals(0L, ChatThread.seenUpTo(rows, emptyList(), firstIndex = 0, firstOffset = 0, slack = 10))
+    }
+}

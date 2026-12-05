@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
@@ -23,7 +22,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.domain.ChatRow
 import com.eazyverse.testtrack.domain.ChatThread
-import com.eazyverse.testtrack.domain.SendState
 import kotlinx.coroutines.launch
 
 /** How far from the very bottom still counts as at the bottom. */
@@ -72,7 +70,12 @@ internal fun ChatThreadList(
     LaunchedEffect(atBottom) { leftAt = if (atBottom) null else ChatThread.newestSeq(held.mapNotNull { (it as? ChatRow.Line)?.line }) }
     val fresh = leftAt?.let { at -> ChatThread.unread(view.rows.mapNotNull { (it as? ChatRow.Line)?.line }, at).size } ?: 0
     // How far down the reader has read: the newest message in view, or null at the bottom.
-    val seen by remember(rows) { derivedStateOf { newestInView(state, rows) } }
+    val seen by remember(rows) {
+        derivedStateOf {
+            val visible = state.layoutInfo.visibleItemsInfo.map { it.index }
+            ChatThread.seenUpTo(rows, visible, state.firstVisibleItemIndex, state.firstVisibleItemScrollOffset, slack.toInt())
+        }
+    }
     LaunchedEffect(seen) { actions.onSeen(seen) }
     // A tapped quote: the original moves to the middle, then lights up.
     var flash by remember { mutableStateOf<ChatJump?>(null) }
@@ -97,23 +100,4 @@ internal fun ChatThreadList(
             )
         }
     }
-}
-
-/**
- * The seq of the newest message in view while the list is scrolled up, so the read mark goes no
- * further than the reader has seen. Null at the bottom (the list is reversed, so row 0 is the newest).
- */
-private fun newestInView(
-    state: LazyListState,
-    rows: List<ChatRow>,
-): Long? {
-    val infos = state.layoutInfo.visibleItemsInfo
-    val shown = infos.map { it.index }.sorted()
-    if (shown.isEmpty() || shown.first() == 0) return null
-    val seq =
-        shown.firstNotNullOfOrNull { i ->
-            val line = (rows.getOrNull(i) as? ChatRow.Line)?.line
-            line?.seq?.takeIf { line.seq > 0 && line.send == SendState.SENT }
-        }
-    return seq ?: 0L
 }

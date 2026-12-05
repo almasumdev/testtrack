@@ -182,6 +182,32 @@ object ChatThread {
     /** The newest seq held of what the server has; 0 with nothing held. */
     fun newestSeq(lines: List<ChatLine>): Long = lines.filter { it.send == SendState.SENT }.maxOfOrNull { it.seq } ?: 0L
 
+    /**
+     * How far down the reader has read, from what the list shows. [rows] are newest first (the list is
+     * reversed); [visible] are the indexes of the rows on screen, [firstIndex] and [firstOffset] the first
+     * of them and how much of its bottom edge is cut off by the window, [slack] how much counts as none.
+     * Null when the list is at its bottom: row 0 is whole in view. Otherwise the seq of the newest message
+     * whole in view, 0 when there is none: a row cut off at the bottom is not read yet, so a long newest
+     * message is not marked read while mostly unseen.
+     */
+    fun seenUpTo(
+        rows: List<ChatRow>,
+        visible: List<Int>,
+        firstIndex: Int,
+        firstOffset: Int,
+        slack: Int,
+    ): Long? {
+        val whole = visible.sorted().filterNot { it == firstIndex && firstOffset > slack }
+        if (whole.isEmpty()) return 0L
+        if (whole.first() == 0) return null
+        val seq =
+            whole.firstNotNullOfOrNull { i ->
+                val line = (rows.getOrNull(i) as? ChatRow.Line)?.line
+                line?.seq?.takeIf { it > 0 && line.send == SendState.SENT }
+            }
+        return seq ?: 0L
+    }
+
     /** The oldest seq held, for asking for the page before it; null with nothing held. */
     fun oldest(lines: List<ChatLine>): Long? = lines.filter { it.send == SendState.SENT && it.seq > 0 }.minOfOrNull { it.seq }
 
