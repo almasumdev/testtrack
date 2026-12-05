@@ -86,7 +86,7 @@ class TabCountsViewModel : ViewModel() {
      * Which crews' channels to keep joined while the shell shows, whatever tab it is on, so a
      * crew's news moves the bar's numbers (and the screens listening) without opening Crew first.
      */
-    fun watchCrews(channels: Set<String>) = live.channels(channels)
+    fun watchCrews(channels: Set<String>) = live.channels(channels + FEED_CHANNEL)
 
     fun start() {
         live.start { refresh(force = true) }
@@ -102,3 +102,6 @@ class TabCountsViewModel : ViewModel() {
 }
 
 private const val FRESH_MS = 5_000L
+
+// The feed's channel: the server joins it anyway, named so the open crew's count news is never dropped.
+private const val FEED_CHANNEL = "feed"

@@ -11,5 +11,9 @@ fun CrewViewModel.chatSeen(crewId: String) {
     showCrews(served.map { if (it.id == crewId) it.copy(chatUnread = 0) else it })
 }
 
-/** The events on the reader's own channel that change their crews: a seat, a visit, a volunteer spot, a private run, a chat read, a chat that must be read again. */
-internal val CREW_LIVE_TYPES = setOf("seat.mine", "visit.recorded", "volunteer.changed", "private.changed", "chat.read", "chat.refresh")
+/**
+ * The events that change the reader's crews: a seat, a visit, a volunteer spot, a private run, a chat
+ * read, a chat that must be read again, and a counted visit on a crew.
+ */
+internal val CREW_LIVE_TYPES =
+    setOf("seat.mine", "visit.recorded", "volunteer.changed", "private.changed", "chat.read", "chat.refresh", "crew.visit")

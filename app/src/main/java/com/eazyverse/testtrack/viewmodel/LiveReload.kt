@@ -11,16 +11,21 @@ import kotlinx.coroutines.launch
  * A screen fetching again while it shows, when the server says something on it changed.
  *
  * [matters] picks the events that concern this screen out of everything on the shared socket, and
- * a burst of them is one fetch. [every] adds a plain refresh on a timer, for a screen whose
- * changes the server does not announce one by one. Start on resume, stop on pause: a screen
+ * a burst of them is one fetch. [every] adds a plain refresh on a timer, a safety net for a
+ * screen whose changes the server may not announce (none by default). Start on resume, stop on pause: a screen
  * nobody is looking at has no reason to hold a socket open.
  */
 class LiveReload(
     private val who: String,
     private val scope: CoroutineScope,
-    private val every: Long? = 60_000L,
+    private val every: Long? = null,
     private val matters: (Live.Event) -> Boolean,
 ) {
+    companion object {
+        /** How often a screen reads again with no news, for a server that does not announce everything. */
+        const val SAFETY_NET_MS = 5 * 60_000L
+    }
+
     private var job: Job? = null
     private var channels: Set<String> = emptySet()
 

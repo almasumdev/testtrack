@@ -453,9 +453,7 @@ class CrewViewModel : ViewModel() {
 
     // Your crews' own channels, and the two events about your seats that come on yours.
     private val live =
-        LiveReload("crew", viewModelScope) {
-            it.channel.startsWith("crew:") || it.type in CREW_LIVE_TYPES
-        }
+        CrewLiveWatch(viewModelScope) { crews }
 
     init {
         // The kept crews draw at once, ahead of the server, unless an answer has already come.

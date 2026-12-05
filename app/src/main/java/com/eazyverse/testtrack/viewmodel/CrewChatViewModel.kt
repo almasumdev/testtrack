@@ -189,7 +189,7 @@ class CrewChatViewModel : ViewModel() {
     private val wake = Channel<Unit>(Channel.CONFLATED)
 
     // The server says "chat.changed" on the crew's channel: that wakes the poll, which still backs it up.
-    private val live = LiveReload("chat", viewModelScope, every = null) { it.channel == "crew:$crewId" }
+    private val live = LiveReload("chat", viewModelScope, every = null) { it.channel == "crew:$crewId" && it.type != "crew.visit" }
 
     /** Which crew. Changing it starts over. */
     fun bind(id: String) {

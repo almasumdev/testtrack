@@ -298,7 +298,7 @@ class FeedViewModel : ViewModel() {
 
     // The feed's own events, and yours: reviews of your posts, verdicts on yours, tix.
     private val live =
-        LiveReload("circle", viewModelScope) { it.channel == "feed" || it.channel.startsWith("user:") }
+        LiveReload("circle", viewModelScope, every = LiveReload.SAFETY_NET_MS) { it.channel == "feed" || it.channel.startsWith("user:") }
 
     /**
      * The same news for a review, case or request opened on its own page, which borrows this
@@ -306,7 +306,7 @@ class FeedViewModel : ViewModel() {
      * cannot stop the one that has just started.
      */
     private val pageLive =
-        LiveReload("check", viewModelScope) { it.channel == "feed" || it.channel.startsWith("user:") }
+        LiveReload("check", viewModelScope, every = LiveReload.SAFETY_NET_MS) { it.channel == "feed" || it.channel.startsWith("user:") }
 
     fun startPageLive(context: Context) {
         if (!signedOut) pageLive.startBatched { onLive(context, it, quietPosts = false) }
