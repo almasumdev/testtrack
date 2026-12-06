@@ -36,6 +36,7 @@ import com.eazyverse.testtrack.viewmodel.postOf
 import com.eazyverse.testtrack.viewmodel.requestOf
 import com.eazyverse.testtrack.viewmodel.waitingOf
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -231,7 +232,7 @@ class FeedViewModel : ViewModel() {
                 // No connection on the very first fetch: the kept copy stands in. Not for a server fault.
                 if (e is java.io.IOException && !answered) seedFromPhone(afterFailure = true)
             } finally {
-                postsLoading = false
+                if (answers.newestFor(FeedPart.POSTS) == load) postsLoading = false
                 answered = true
                 if (load > loadsFinished) loadsFinished = load
                 if (fromPull) {
@@ -250,37 +251,63 @@ class FeedViewModel : ViewModel() {
         load: Int,
     ) {
         // Each is caught where it fails, so one failing cannot cancel the rest; the first failure is raised last.
+        // A personal list is applied the moment its own answer lands, so no tab waits on a slower sibling.
         val page = if (FeedPart.POSTS in parts) async { attempt { Api.posts(seed) } } else null
-        val reviews = if (named && FeedPart.MINE in parts) async { attempt { part { Api.myReviews() } } } else null
-        val owed = if (named && FeedPart.WAITING in parts) async { attempt { part { Api.waiting() } } } else null
-        val cases = if (named && FeedPart.DISPUTES in parts) async { attempt { part { Api.disputes() } } } else null
-        val mineOwn = if (named && FeedPart.REQUESTS in parts) async { attempt { part { Api.myPosts() } } } else null
+        val reviews =
+            personal(named && FeedPart.MINE in parts, { Api.myReviews() }) {
+                namesReady(it, page)
+                applyMine(context, it, load)
+            }
+        val owed =
+            personal(named && FeedPart.WAITING in parts, { Api.waiting() }) {
+                namesReady(it, page)
+                if (answers.took(FeedPart.WAITING, load)) waiting = it.map { w -> waitingOf(w, known, ::appNameFor) }
+            }
+        val cases =
+            personal(named && FeedPart.DISPUTES in parts, { Api.disputes() }) {
+                if (answers.took(FeedPart.DISPUTES, load)) disputes = it.map(::caseOf)
+            }
+        val mineOwn =
+            personal(named && FeedPart.REQUESTS in parts, { Api.myPosts() }) {
+                if (answers.took(FeedPart.REQUESTS, load)) requests = it.map(::requestOf)
+            }
         val pageResult = page?.await()
         pageResult?.getOrNull()?.let { applyPosts(it, load) }
         // The Feedback list stops shimmering the moment its own answer is in, whichever way it went.
-        pageResult?.exceptionOrNull()?.let { e ->
-            if (!(e is ApiError && e.isAuth)) offline = true
-            if (e is java.io.IOException && !answered) seedFromPhone(afterFailure = true)
+        // Only the newest load that asked for the posts speaks for them: a partial or superseded one stays out of it.
+        if (answers.newestFor(FeedPart.POSTS) == load) {
+            pageResult?.exceptionOrNull()?.let { e ->
+                if (!(e is ApiError && e.isAuth)) offline = true
+                if (e is java.io.IOException && !answered) seedFromPhone(afterFailure = true)
+            }
+            postsLoading = false
         }
-        postsLoading = false
         if (!named) {
             mine = emptyList()
             waiting = emptyList()
             disputes = emptyList()
             requests = emptyList()
         }
-        // Each list is applied as its own answer arrives, so a tab never waits on a slower sibling.
         val reviewsResult = reviews?.await()
-        reviewsResult?.getOrNull()?.let { applyMine(context, it, load) }
         val owedResult = owed?.await()
-        owedResult?.getOrNull()?.let {
-            if (answers.took(FeedPart.WAITING, load)) waiting = it.map { r -> waitingOf(r, known, ::appNameFor) }
-        }
         val casesResult = cases?.await()
-        casesResult?.getOrNull()?.let { if (answers.took(FeedPart.DISPUTES, load)) disputes = it.map(::caseOf) }
         val mineOwnResult = mineOwn?.await()
-        mineOwnResult?.getOrNull()?.let { if (answers.took(FeedPart.REQUESTS, load)) requests = it.map(::requestOf) }
         firstFailure(pageResult, reviewsResult, owedResult, casesResult, mineOwnResult)?.let { throw it }
+    }
+
+    /** One personal list, fetched and applied on its own the moment its answer lands; null when not asked for. */
+    private fun <T> CoroutineScope.personal(
+        asked: Boolean,
+        call: suspend () -> T,
+        apply: suspend (T) -> Unit,
+    ): Deferred<Result<T?>>? = if (asked) async { attempt { part(call) }.also { r -> r.getOrNull()?.let { apply(it) } } } else null
+
+    /** A review that does not name its app is named from the posts, so wait for them; otherwise no need. */
+    private suspend fun namesReady(
+        rows: List<ApiReview>,
+        page: Deferred<*>?,
+    ) {
+        if (rows.any { it.appName.isBlank() }) page?.await()
     }
 
     private fun applyPosts(
