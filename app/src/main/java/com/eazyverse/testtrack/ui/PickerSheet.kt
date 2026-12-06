@@ -35,6 +35,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -315,6 +316,7 @@ internal fun SearchField(
                     Spacer(Modifier.width(8.dp))
                     Box(
                         Modifier
+                            .minimumInteractiveComponentSize()
                             .size(26.dp)
                             .clip(CircleShape)
                             .background(t.glass2)

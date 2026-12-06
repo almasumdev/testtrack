@@ -209,8 +209,14 @@ internal fun AskPrice(
             when {
                 tix == null -> Skeleton(width = 110.dp, height = 12.dp)
                 short ->
-                    Text("You have $tix tix, ${cost - tix} short", style = PriceLineBold, color = t.warn, maxLines = 1)
-                else -> Text("You have $tix tix", style = PriceLine, color = t.text3, maxLines = 1)
+                    Text(
+                        "You have $tix tix, ${cost - tix} short",
+                        style = PriceLineBold,
+                        color = t.warn,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                else -> Text("You have $tix tix", style = PriceLine, color = t.text3, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
         if (short) {

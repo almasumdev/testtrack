@@ -51,6 +51,8 @@ object VisitPictures {
         val fileId: String? = null,
         /** The member's own night it was taken on; 0 from a build before nights were kept. */
         val day: Int = 0,
+        /** The account it was taken under: nobody else sends it. Null from a build before this was kept. */
+        val account: String? = null,
     ) {
         /** Waited longer than [LATE_MS]: its row and the Crew page say so in red until it goes. */
         fun late(now: Long = System.currentTimeMillis()) = now - takenAt > LATE_MS
@@ -94,13 +96,14 @@ object VisitPictures {
     ) {
         load(context)
         var replaced = emptyList<Waiting>()
+        val mine = item.copy(account = Session.emailOn(context))
         save(context) { current ->
-            PictureQueue.adding(current, item).let { (kept, gone) ->
+            PictureQueue.adding(current, mine).let { (kept, gone) ->
                 replaced = gone
                 kept
             }
         }
-        replaced.filter { it.path != item.path }.forEach { File(it.path).delete() }
+        replaced.filter { it.path != mine.path }.forEach { File(it.path).delete() }
         // Sent from here as soon as there is a connection, with TestTrack open or not.
         VisitPicturesWork.enqueue(context)
     }
@@ -136,13 +139,25 @@ object VisitPictures {
         lock.withLock {
             load(context)
             if (queue.value.isEmpty()) return null.also { failure.value = null }
-            val why = sendAll(context)
+            // Signed out: there is nobody to send for. Sign-out clears the queue; this is the backstop.
+            val account = Session.emailOn(context) ?: return null.also { failure.value = null }
+            val why = sendAll(context, account)
             failure.value = why
             why
         }
 
-    private suspend fun sendAll(context: Context): String? =
-        PictureQueue.pass(queue.value.toList()) { waiting ->
+    private suspend fun sendAll(
+        context: Context,
+        account: String,
+    ): String? =
+        PictureQueue.pass(queue.value.toList()) { queued ->
+            // Another account's picture is never sent under this one. One from a build before the
+            // account was kept belongs to whoever is signed in now.
+            if (queued.account != null && queued.account != account) {
+                drop(context, queued)
+                return@pass PictureQueue.Step.Gone
+            }
+            val waiting = if (queued.account == null) withAccount(context, queued, account) else queued
             val file = File(waiting.path)
             if (!file.exists()) {
                 drop(context, waiting)
@@ -196,6 +211,25 @@ object VisitPictures {
         item.copy(fileId = id).also { updated ->
             save(context) { current -> current.map { old -> if (old.path == item.path) updated else old } }
         }
+
+    private fun withAccount(
+        context: Context,
+        item: Waiting,
+        account: String,
+    ): Waiting =
+        item.copy(account = account).also { updated ->
+            save(context) { current -> current.map { old -> if (old.path == item.path) updated else old } }
+        }
+
+    /** On sign-out: every waiting picture and its file go, so the next account never sends them. */
+    fun clear(context: Context) {
+        load(context)
+        val gone = queue.value
+        save(context) { emptyList() }
+        gone.forEach { File(it.path).delete() }
+        went.value = emptySet()
+        failure.value = null
+    }
 
     private fun drop(
         context: Context,

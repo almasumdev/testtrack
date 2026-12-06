@@ -214,7 +214,7 @@ private fun DeleteAction(
     onClick: () -> Unit,
 ) {
     val t = Tt.colors
-    val tint = if (canDelete) t.text2 else t.text4.copy(alpha = 0.55f)
+    val tint = if (canDelete) t.text2 else t.text4.copy(alpha = 0.8f)
     PageBarIcon(Lucide.Trash2, "Delete app", onClick, tint = tint, enabled = !deleting) {
         if (deleting) {
             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = t.text2)

@@ -157,6 +157,9 @@ object Photo {
         return bitmap
     }
 
+    /** The face already decoded, if any: a memory lookup that is safe on the main thread. */
+    fun cached(encoded: String): Bitmap? = if (encoded.isBlank()) null else decoded[encoded]
+
     /** Signing out must not leave the next account looking at the last one's face. */
     fun clear() = decoded.evictAll()
 }

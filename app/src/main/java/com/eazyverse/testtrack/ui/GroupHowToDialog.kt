@@ -4,7 +4,6 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,9 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -27,16 +23,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -44,7 +35,6 @@ import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
-import com.composables.icons.lucide.X
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.ui.TextStyles.HintStyle
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -90,33 +80,7 @@ internal fun GroupHowToDialog(
         DialogSystemBars(t.isDark)
         val scroll = rememberScrollState()
         Column(Modifier.fillMaxSize().background(t.bg).safeDrawingPadding()) {
-            val hair = t.hair
-            val lined = scroll.value > 0
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .height(64.dp)
-                    .drawBehind {
-                        if (lined) {
-                            val y = size.height - 0.5.dp.toPx()
-                            drawLine(hair, Offset(0f, y), Offset(size.width, y), 1.dp.toPx())
-                        }
-                    }.padding(start = Gutter, end = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    "Add the testers group",
-                    Modifier.weight(1f),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
-                    color = t.text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                IconButton(onClick = onDismiss, modifier = Modifier.size(48.dp)) {
-                    Icon(Lucide.X, "Close", Modifier.size(24.dp), tint = t.text)
-                }
-            }
+            PageBar("Add the testers group", onDismiss, close = true)
             Column(
                 Modifier
                     .weight(1f)

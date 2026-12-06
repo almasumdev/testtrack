@@ -28,6 +28,8 @@ class VisitPicturesWork(
         val context = applicationContext
         VisitPictures.load(context)
         if (VisitPictures.waiting.value.isEmpty()) return Result.success()
+        // Signed out: nothing here is anybody's to send, and retrying would never end.
+        if (Session.emailOn(context) == null) return Result.success()
         if (!runCatching { ApiAuth.ensure(context) }.getOrDefault(false)) return Result.retry()
         return if (VisitPictures.send(context) == null) Result.success() else Result.retry()
     }

@@ -24,6 +24,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -298,7 +299,10 @@ internal fun OutlinedField(
                             trailingIcon =
                                 if (password) {
                                     {
-                                        IconButton(onClick = { shown = !shown }, modifier = Modifier.size(40.dp)) {
+                                        IconButton(
+                                            onClick = { shown = !shown },
+                                            modifier = Modifier.minimumInteractiveComponentSize().size(40.dp),
+                                        ) {
                                             Icon(
                                                 if (shown) Lucide.EyeOff else Lucide.Eye,
                                                 contentDescription = if (shown) "Hide password" else "Show password",

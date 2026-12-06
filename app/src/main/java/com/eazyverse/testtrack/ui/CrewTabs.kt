@@ -201,6 +201,8 @@ fun CrewRecordTab(
             Prop.Calendar,
             "Nothing finished yet",
             "A crew lands here the day its last night is over, and stays.",
+            action = "See open crews",
+            onAction = { vm.showTab(CrewPhase.OPEN) },
         )
         return
     }

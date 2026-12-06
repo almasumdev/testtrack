@@ -23,6 +23,7 @@ import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -221,7 +222,7 @@ internal fun SeatAppHead(
         }
         Spacer(Modifier.width(4.dp))
         if (open) {
-            IconButton(onClick = done, modifier = Modifier.size(40.dp)) {
+            IconButton(onClick = done, modifier = Modifier.minimumInteractiveComponentSize().size(40.dp)) {
                 Icon(Lucide.Check, "Save the name", Modifier.size(20.dp), tint = t.accentInk)
             }
         } else {

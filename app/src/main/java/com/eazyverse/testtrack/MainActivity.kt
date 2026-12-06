@@ -50,6 +50,7 @@ import com.eazyverse.testtrack.data.OldDriveGrant
 import com.eazyverse.testtrack.data.PushRepo
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.UpdateTier
+import com.eazyverse.testtrack.data.VisitPictures
 import com.eazyverse.testtrack.domain.LaunchDestination
 import com.eazyverse.testtrack.domain.launchDestination
 import com.eazyverse.testtrack.net.AccountGone
@@ -105,6 +106,7 @@ class MainActivity : ComponentActivity() {
             AuthRepo.signOut()
             Session.signOut()
             CrewFeedbackUploads.clear()
+            VisitPictures.clear(this)
         }
         // The last update decision proven online, until Play answers in onStart. Here rather than in
         // App because it reads Session, which is only loaded now.
@@ -357,6 +359,7 @@ fun AppNav(
                         AuthRepo.signOut()
                         Session.signOut()
                         CrewFeedbackUploads.clear()
+                        VisitPictures.clear(nav.context)
                         // Back to the app rather than out of it. There is something worth looking at
                         // signed out now, so sending somebody to a sign-in screen for choosing to
                         // sign out would be taking the app away as a punishment.

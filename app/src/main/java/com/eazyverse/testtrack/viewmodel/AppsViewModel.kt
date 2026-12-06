@@ -216,7 +216,7 @@ class AppsViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 if (!ApiAuth.ensure(context)) {
-                    signedOut = true
+                    forgetAccount()
                     return@launch
                 }
                 signedOut = false
@@ -230,7 +230,7 @@ class AppsViewModel : ViewModel() {
                 live.channels(apps.mapNotNull { it.crew?.crewId }.map { "crew:$it" }.toSet())
                 offline = false
             } catch (e: ApiError) {
-                if (e.isAuth) signedOut = true else offline = true
+                if (e.isAuth) forgetAccount() else offline = true
             } catch (e: Exception) {
                 offline = true
                 // No connection and nothing shown yet: the kept apps stand in. Not for a server fault.
@@ -240,6 +240,15 @@ class AppsViewModel : ViewModel() {
                 if (load == loads) reading = false
             }
         }
+    }
+
+    /** Nobody is signed in: the last account's apps, facts and ticked boxes go, so the next never sees them. */
+    private fun forgetAccount() {
+        signedOut = true
+        apps = emptyList()
+        facts = emptyMap()
+        ticked = emptyMap()
+        live.channels(emptySet())
     }
 
     /** Mark an app live once Play's public page shows it. From then on: feedback, never a crew. */

@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -290,7 +291,8 @@ private fun SnackView(
             Box(
                 Modifier
                     .align(Alignment.CenterVertically)
-                    .padding(vertical = 4.dp)
+                    // 40 to look at, 48 to touch: the 4 each side the padding gave is now touchable.
+                    .minimumInteractiveComponentSize()
                     .height(40.dp)
                     .clip(RoundedCornerShape(percent = 50))
                     .clickable(role = Role.Button, onClick = onAction)

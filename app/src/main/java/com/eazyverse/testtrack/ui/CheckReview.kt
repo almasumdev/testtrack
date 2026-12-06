@@ -1,6 +1,8 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -163,6 +165,7 @@ private fun AcceptHint(
  * "Refused by mistake? Accept after all", for a refused review whose case is still open: centred
  * under a page, or from the left inside a card when not [center].
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun RefusedByMistake(
     onAccept: () -> Unit,
@@ -170,13 +173,14 @@ internal fun RefusedByMistake(
     enabled: Boolean = true,
     center: Boolean = true,
 ) {
-    Row(
+    // A flow, so the link drops under the question at a large font instead of running off the side.
+    FlowRow(
         modifier.fillMaxWidth().heightIn(min = 44.dp),
-        horizontalArrangement = if (center) Arrangement.Center else Arrangement.Start,
-        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp, if (center) Alignment.CenterHorizontally else Alignment.Start),
+        verticalArrangement = Arrangement.Center,
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         Text("Refused by mistake?", style = tileStyle(13.5f, 18f, FontWeight.Normal), color = Tt.colors.text3)
-        Spacer(Modifier.width(4.dp))
         InlineAction("Accept after all", enabled = enabled, underline = true, onClick = onAccept)
     }
 }

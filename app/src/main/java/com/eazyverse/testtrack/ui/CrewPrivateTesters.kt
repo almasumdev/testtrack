@@ -155,8 +155,8 @@ fun PrivateTestersBody(
                                 Prop.Notes,
                                 "Private testers didn't load",
                                 fault.message,
-                                action = "Back",
-                                onAction = onBack,
+                                action = "Try again",
+                                onAction = onRetry,
                                 failed = true,
                             )
                         }

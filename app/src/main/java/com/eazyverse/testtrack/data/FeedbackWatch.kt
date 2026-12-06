@@ -27,12 +27,12 @@ import java.util.concurrent.TimeUnit
  * Feedback news, as a backstop for push.
  *
  * The server pushes each of these the moment it happens (see [fromPush]); this catches anything a
- * push missed. Every half hour, with a connection, it asks the server what the To check and My reviews tabs
+ * push missed. Every two hours, with a connection, it asks the server what the To check and My reviews tabs
  * would show and compares that with what it saw last time. Anything new becomes a notification:
  * a review of your app to check, one about to accept itself, your own review accepted, refused,
  * settled or run out, and cases waiting on a juror. The server sends nothing; the phone notices.
  *
- * The first pass after signing in only takes a reading, so somebody does not open the app to a
+ * The first pass after signing in (or into another account) only takes a reading, so somebody does not open the app to a
  * stack of notifications about things that happened before they had it.
  */
 class FeedbackWatch(
@@ -48,13 +48,17 @@ class FeedbackWatch(
     }
 
     private suspend fun pass(context: Context) {
+        val account = Session.emailOn(context) ?: return
         val waiting = Api.waiting()
         val mine = Api.myReviews()
         // Installed for or kept, as this phone sees it, said even while TestTrack stays closed.
         ReviewChecks.report(context, mine)
         val cases = Api.disputes()
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val first = !prefs.getBoolean(KEY_STARTED, false)
+        // A reading kept for another account is no reading of this one: the pass is a first one.
+        val first = prefs.getString(KEY_STARTED, null) != account
+        // Signed out, or into another account, while the server was asked: nothing is said or kept.
+        if (Session.emailOn(context) != account) return
 
         val seenWaiting = prefs.getStringSet(KEY_WAITING, emptySet()).orEmpty()
         val warned = prefs.getStringSet(KEY_WARNED, emptySet()).orEmpty()
@@ -139,8 +143,9 @@ class FeedbackWatch(
             }
         }
 
+        if (Session.emailOn(context) != account) return
         prefs.edit {
-            putBoolean(KEY_STARTED, true)
+            putString(KEY_STARTED, account)
             putStringSet(KEY_WAITING, waiting.map { it.id }.toSet())
             putStringSet(KEY_WARNED, nowWarned.intersect(waiting.map { it.id }.toSet()))
             putStringSet(KEY_CASES, cases.map { it.id }.toSet())
@@ -162,18 +167,18 @@ class FeedbackWatch(
         /** How close to accepting itself a review has to be before its owner is warned. */
         private const val SOON = 12 * HOUR
 
-        /** Every half hour with a connection. KEEP, so calling it on every launch does not reset it. */
+        /** Every two hours with a connection. UPDATE, so a phone still on the old period moves over and calling it on every launch keeps the next run time. */
         fun schedule(context: Context) {
             val work =
-                PeriodicWorkRequestBuilder<FeedbackWatch>(30, TimeUnit.MINUTES)
+                PeriodicWorkRequestBuilder<FeedbackWatch>(2, TimeUnit.HOURS)
                     .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
                     .build()
-            WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.KEEP, work)
+            WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK_NAME, ExistingPeriodicWorkPolicy.UPDATE, work)
         }
 
         /**
          * A push about feedback arrived from the server: draw it on this channel, and remember it
-         * was said, so the next half-hourly pass does not say it again.
+         * was said, so the next periodic pass does not say it again.
          */
         fun fromPush(
             context: Context,

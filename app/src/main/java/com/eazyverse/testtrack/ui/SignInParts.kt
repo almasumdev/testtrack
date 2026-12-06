@@ -31,7 +31,7 @@ import com.eazyverse.testtrack.viewmodel.SignInUi
 
 /** What a failure says when nothing more specific than "it did not work" is known. */
 internal const val DEFAULT_FAILURE =
-    "Something went wrong between Google and TestTrack. Your account is fine. Try again in a moment."
+    "Couldn't sign you in. Your account is fine. Try again in a moment."
 
 /** What a failure says when the phone is online but TestTrack's own server could not be reached. */
 internal const val UNREACHABLE_FAILURE = "Can't reach TestTrack right now. Try again in a moment."

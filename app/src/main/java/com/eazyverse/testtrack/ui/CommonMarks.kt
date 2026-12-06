@@ -9,15 +9,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -26,9 +26,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.SubcomposeAsyncImage
-import com.eazyverse.testtrack.data.InstalledApps
-import com.eazyverse.testtrack.data.Photo
 import com.eazyverse.testtrack.ui.theme.Tt
+import com.eazyverse.testtrack.viewmodel.IconLoader
 import androidx.compose.foundation.Image as ComposeImage
 
 // ---- marks -------------------------------------------------------------------------------
@@ -55,28 +54,27 @@ fun AppIcon(
     fallback: (@Composable () -> Unit)? = null,
 ) {
     val context = LocalContext.current
-    // The revision is a key here too. An app that was absent cached a null icon, and without this
-    // the row stays a grey placeholder for the rest of the session after it is installed.
-    val bitmap: ImageBitmap? =
-        remember(pkg, InstalledApps.revision) {
-            InstalledApps.iconBitmap(context, pkg)
-        }
+    // The revision is a key here too. An app that was absent has no icon, and without this the row
+    // stays a grey placeholder for the rest of the session after it is installed.
+    val revision = IconLoader.revision
+    // Decoded and measured off the main thread: the lettered square stands in until it is ready,
+    // and one seen before comes straight from memory.
+    var icon by remember(pkg, revision) { mutableStateOf(IconLoader.cachedIcon(pkg, revision)) }
+    LaunchedEffect(pkg, revision) {
+        if (icon == null) icon = IconLoader.icon(context, pkg, revision)
+    }
     val shape = RoundedCornerShape(size * 0.3f)
 
-    if (bitmap != null) {
+    val loaded = icon
+    if (loaded != null) {
         // A launcher icon that is already round or shaped keeps its own edge; a full square gets ours.
-        val fit = remember(bitmap) { installedIconFit(bitmap.asAndroidBitmap()) }
-        // One with a wide transparent border is cut down to its artwork so it fills the slot.
-        val shown =
-            remember(bitmap, fit) {
-                fit.crop?.let { cropIcon(bitmap.asAndroidBitmap(), it).asImageBitmap() } ?: bitmap
-            }
-        val square = fit.fullSquare
+        // One with a wide transparent border was cut down to its artwork so it fills the slot.
+        val fit = loaded.fit
         ComposeImage(
-            bitmap = shown,
+            bitmap = loaded.image,
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = modifier.appIconOutline(outline, fit.contour).then(if (square) Modifier.clip(shape) else Modifier),
+            modifier = modifier.appIconOutline(outline, fit.contour).then(if (fit.fullSquare) Modifier.clip(shape) else Modifier),
         )
     } else if (fallback != null) {
         fallback()
@@ -162,12 +160,17 @@ fun Avatar(
         )
         return
     }
-    val bitmap = remember(photo) { Photo.decode(photo)?.asImageBitmap() }
-    if (bitmap == null) {
+    // A base64 face is decoded off the main thread: the letter stands in until it is ready.
+    var bitmap by remember(photo) { mutableStateOf(IconLoader.cachedFace(photo)) }
+    LaunchedEffect(photo) {
+        if (bitmap == null) bitmap = IconLoader.face(photo)
+    }
+    val face = bitmap
+    if (face == null) {
         Initial(letter, size, letterStyle)
     } else {
         ComposeImage(
-            bitmap = bitmap,
+            bitmap = face,
             contentDescription = null,
             modifier = Modifier.size(size).clip(CircleShape),
             contentScale = ContentScale.Crop,

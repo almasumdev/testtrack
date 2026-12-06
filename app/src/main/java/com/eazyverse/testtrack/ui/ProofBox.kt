@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,6 +26,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -152,7 +154,7 @@ private fun EmptyProofBox(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .height(44.dp)
+                    .heightIn(min = 48.dp)
                     .clickable(role = Role.Button, onClick = onGallery),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically,
@@ -210,7 +212,8 @@ private fun FilledProofBox(
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
-                    .padding(8.dp)
+                    // 28 to look at, 48 to touch: the extra 10 each side stands in for the old 8 of padding.
+                    .minimumInteractiveComponentSize()
                     .size(28.dp)
                     .clip(CircleShape)
                     .background(t.photoScrim)

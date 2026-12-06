@@ -456,7 +456,7 @@ class ReviewViewModel : ViewModel() {
             } catch (e: Exception) {
                 // Reached us, but something on this side could not be read: not a lost connection.
                 Log.w("Review", "step failed", e)
-                val said = "Something went wrong. Try again in a moment."
+                val said = "Couldn't save your review. Try again in a moment."
                 when {
                     job == null -> failure = said
                     quiet -> notice = "Couldn't refresh this review. Open it again to try once more."

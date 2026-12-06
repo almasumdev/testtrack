@@ -60,6 +60,13 @@ object Session {
     var email by mutableStateOf<String?>(null)
         private set
 
+    /**
+     * The signed-in account's email, read from the phone when [init] has not run in this process
+     * (a background worker started without the activity). Null when signed out.
+     */
+    fun emailOn(context: Context): String? =
+        email ?: context.applicationContext.getSharedPreferences("testtrack", Context.MODE_PRIVATE).getString(KEY_EMAIL, null)
+
     private var memberCached by mutableStateOf(false)
 
     /** The remembered yes, except while the debug switch pretends to be outside the group. */

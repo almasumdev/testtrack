@@ -157,14 +157,7 @@ fun CheckScreen(
                 )
             feed.offline -> {
                 PageBar("", closeOnce)
-                RobotState(
-                    Prop.Notes,
-                    "Couldn't load this",
-                    "Check your connection, then try again.",
-                    action = "Try again",
-                    onAction = { feed.load(context) },
-                    soft = true,
-                )
+                RobotOffline("Couldn't load this", onRetry = { feed.load(context) })
             }
             else -> CheckSkeleton(closeOnce)
         }
