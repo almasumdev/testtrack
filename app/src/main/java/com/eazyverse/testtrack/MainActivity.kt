@@ -103,10 +103,12 @@ class MainActivity : ComponentActivity() {
         // An account the team deleted is signed out on its first refusal: Google and local state
         // here, the tokens and the socket in the network layer. See [AccountGone].
         AccountGone.onGone = {
+            // Read before the sign-out forgets who it was: only this account's waiting pictures go.
+            val deleted = Session.emailOn(this)
             AuthRepo.signOut()
             Session.signOut()
             CrewFeedbackUploads.clear()
-            VisitPictures.clear(this)
+            VisitPictures.forget(this, deleted)
         }
         // The last update decision proven online, until Play answers in onStart. Here rather than in
         // App because it reads Session, which is only loaded now.

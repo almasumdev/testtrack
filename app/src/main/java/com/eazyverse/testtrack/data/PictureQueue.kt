@@ -21,22 +21,40 @@ object PictureQueue {
     }
 
     /** What a pass does with a waiting picture for the account signed in now. */
-    enum class Turn { Send, Claim, Skip }
+    enum class Turn { Send, Skip }
 
     /**
      * Another account's picture is never sent under this one, and never deleted by it: it is
-     * [Turn.Skip]ped and waits for the account that took it. One from a build before the account
-     * was kept ([VisitPictures.Waiting.account] null) is [Turn.Claim]ed by whoever is signed in.
+     * [Turn.Skip]ped and waits for the account that took it. One with no account at all is never
+     * sent either ([attributing] settles those when the queue is read).
      */
     fun turnOf(
         queued: VisitPictures.Waiting,
         account: String,
-    ): Turn =
-        when (queued.account) {
-            null -> Turn.Claim
-            account -> Turn.Send
-            else -> Turn.Skip
-        }
+    ): Turn = if (queued.account == account) Turn.Send else Turn.Skip
+
+    /**
+     * The queue with its untagged pictures (from a build before accounts were kept) stamped with
+     * [current], the account signed in as it is read; with nobody signed in they cannot be
+     * attributed and come back as the second list, to be deleted. Pictures already tagged are untouched.
+     */
+    fun attributing(
+        queue: List<VisitPictures.Waiting>,
+        current: String?,
+    ): Pair<List<VisitPictures.Waiting>, List<VisitPictures.Waiting>> {
+        val (untagged, tagged) = queue.partition { it.account == null }
+        if (current == null) return tagged to untagged
+        return queue.map { if (it.account == null) it.copy(account = current) else it } to emptyList()
+    }
+
+    /** The queue without [account]'s pictures, and those pictures: for an account that was deleted. */
+    fun without(
+        queue: List<VisitPictures.Waiting>,
+        account: String,
+    ): Pair<List<VisitPictures.Waiting>, List<VisitPictures.Waiting>> {
+        val (gone, kept) = queue.partition { it.account == account }
+        return kept to gone
+    }
 
     /** The queue with [item] in it, and the pictures it replaces: the same app on the same night. */
     fun adding(

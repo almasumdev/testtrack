@@ -92,6 +92,19 @@ object VisitPictures {
         loaded = true
         val text = prefs(context).getString(KEY, null) ?: return
         queue.value = runCatching { json.decodeFromString<List<Waiting>>(text) }.getOrDefault(emptyList())
+        attribute(context)
+    }
+
+    /**
+     * Once per start: a picture from a build before accounts were kept is stamped with the account
+     * signed in now, or deleted with its file when nobody is. It is never left for whoever signs in
+     * next, so one account's proof cannot go out under another's.
+     */
+    private fun attribute(context: Context) {
+        if (queue.value.none { it.account == null }) return
+        val (kept, dropped) = PictureQueue.attributing(queue.value, Session.emailOn(context))
+        save(context) { kept }
+        dropped.forEach { File(it.path).delete() }
     }
 
     /** A picture TestTrack took, waiting for its upload. A newer one of the same app and night replaces it. */
@@ -178,12 +191,11 @@ object VisitPictures {
         account: String,
         generation: Long,
     ): String? =
-        PictureQueue.pass(queue.value.toList()) { queued ->
+        PictureQueue.pass(queue.value.toList()) { waiting ->
             if (!sameSession(context, account, generation)) return@pass PictureQueue.Step.Stop(CHANGED)
             // Another account's picture is skipped, not deleted: it waits for the account that took it.
-            val turn = PictureQueue.turnOf(queued, account)
+            val turn = PictureQueue.turnOf(waiting, account)
             if (turn == PictureQueue.Turn.Skip) return@pass PictureQueue.Step.Gone
-            val waiting = if (turn == PictureQueue.Turn.Claim) withAccount(context, queued, account) else queued
             val file = File(waiting.path)
             if (!file.exists()) {
                 drop(context, waiting)
@@ -245,20 +257,19 @@ object VisitPictures {
             save(context) { current -> current.map { old -> if (old.path == item.path) updated else old } }
         }
 
-    private fun withAccount(
+    /**
+     * Only when the team deleted [account]: its waiting pictures and their files go, nobody else's.
+     * A normal sign-out keeps the queue. An unknown account removes nothing.
+     */
+    fun forget(
         context: Context,
-        item: Waiting,
-        account: String,
-    ): Waiting =
-        item.copy(account = account).also { updated ->
-            save(context) { current -> current.map { old -> if (old.path == item.path) updated else old } }
-        }
-
-    /** Only when the account was deleted by the team: nothing waiting can ever be sent. A normal sign-out keeps the queue. */
-    fun clear(context: Context) {
+        account: String?,
+    ) {
         load(context)
-        val gone = queue.value
-        save(context) { emptyList() }
+        if (account == null) return
+        val (_, gone) = PictureQueue.without(queue.value, account)
+        if (gone.isEmpty()) return
+        save(context) { current -> PictureQueue.without(current, account).first }
         gone.forEach { File(it.path).delete() }
         went.value = emptySet()
         failure.value = null
