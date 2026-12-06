@@ -75,7 +75,7 @@ object Api {
                         .build()
                 val used = ApiSession.access
                 val first = chain.proceed(withToken(used))
-                if (first.code != 401 || !ApiRefresh.quietly(used)) return@addInterceptor first
+                if (first.code != 401 || ApiRefresh.quietly(used) != ApiRefresh.Swap.Ok) return@addInterceptor first
                 first.close()
                 chain.proceed(withToken(ApiSession.access))
             }.build()
@@ -443,7 +443,7 @@ object Api {
             if (authed) ApiRefresh.ensureFresh()
             val used = if (authed) ApiSession.access else null
             var attempt = call(builder, used)
-            if (attempt.first == 401 && authed && ApiRefresh.quietly(used)) {
+            if (attempt.first == 401 && authed && ApiRefresh.retryAfter401(used)) {
                 attempt = call(builder, ApiSession.access)
             }
             val (status, text) = attempt
@@ -457,7 +457,7 @@ object Api {
             ApiRefresh.ensureFresh()
             val used = ApiSession.access
             var attempt = call(builder, used)
-            if (attempt.first == 401 && ApiRefresh.quietly(used)) attempt = call(builder, ApiSession.access)
+            if (attempt.first == 401 && ApiRefresh.retryAfter401(used)) attempt = call(builder, ApiSession.access)
             val (status, text) = attempt
             if (status !in 200..299) throw failure(status, text)
         }

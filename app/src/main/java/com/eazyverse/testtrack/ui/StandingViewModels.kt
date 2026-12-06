@@ -17,7 +17,9 @@ import com.eazyverse.testtrack.net.MeIn
 import com.eazyverse.testtrack.net.ProfileCache
 import com.eazyverse.testtrack.viewmodel.LiveReload
 import com.eazyverse.testtrack.viewmodel.ProfileUpload
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /*
  * The three read-only tabs.
@@ -83,8 +85,11 @@ class RanksViewModel : ViewModel() {
     // The kept board, only without a connection; online it shimmers until the server answers. Only
     // one with people on it: an empty one waits for the server, since "nobody yet" is a claim about
     // now and could be wrong by the next frame.
-    private fun seedFromPhone(afterFailure: Boolean = false) {
-        Api.lastBoard(afterFailure)?.takeIf { it.rows.isNotEmpty() }?.let {
+    // Read off the main thread, and dropped if the server has answered in the meantime.
+    private suspend fun seedFromPhone(afterFailure: Boolean = false) {
+        val kept = withContext(Dispatchers.IO) { Api.lastBoard(afterFailure) }
+        if (answered) return
+        kept?.takeIf { it.rows.isNotEmpty() }?.let {
             rows = it.rows
             mine = it.mine
             loading = false
@@ -92,8 +97,12 @@ class RanksViewModel : ViewModel() {
     }
 
     init {
-        seedFromPhone()
+        viewModelScope.launch { seedFromPhone() }
     }
+
+    /** The newest load, so an older answer or failure arriving late cannot overwrite the board or the flag. */
+    private var loads = 0
+    private var answered = false
 
     /**
      * The board, signed in or not.
@@ -106,19 +115,24 @@ class RanksViewModel : ViewModel() {
         context: Context,
         fromPull: Boolean = false,
     ) {
+        val thisLoad = ++loads
         viewModelScope.launch {
             val startedAt = System.currentTimeMillis()
             if (fromPull) pulling = true
             try {
-                ApiAuth.ensure(context)
+                // The board is public: a session that cannot be made must not stop it.
+                ApiAuth.ensureIfPossible(context)
                 val answer = Api.board()
+                if (thisLoad != loads) return@launch
+                answered = true
                 rows = answer.rows
                 mine = answer.mine
                 offline = false
             } catch (_: ApiError) {
                 // A 401 here is no longer the ordinary signed-out case, so it is a real fault.
-                offline = true
+                if (thisLoad == loads) offline = true
             } catch (e: Exception) {
+                if (thisLoad != loads) return@launch
                 offline = true
                 // No connection and nothing shown yet: the kept board stands in. Not for a server fault.
                 if (e is java.io.IOException && rows.isEmpty()) seedFromPhone(afterFailure = true)
@@ -211,15 +225,19 @@ class MeViewModel : ViewModel() {
 
     // The kept profile, shown at once whether online or not, and replaced quietly when the server
     // answers. Only with nothing kept (the first sign-in) does the page shimmer. See [ProfileCache].
-    private fun seedFromPhone() {
-        ProfileCache.read()?.let {
+    // Read off the main thread; dropped if a load or save came meanwhile, as it is then older than the page.
+    private suspend fun seedFromPhone() {
+        val at = loads
+        val kept = withContext(Dispatchers.IO) { ProfileCache.read() }
+        if (at != loads || profile != null) return
+        kept?.let {
             profile = it
             loading = false
         }
     }
 
     init {
-        seedFromPhone()
+        viewModelScope.launch { seedFromPhone() }
     }
 
     /** Which load is the latest: an older answer, or one from before a save, is dropped. */
@@ -240,6 +258,7 @@ class MeViewModel : ViewModel() {
                 signedOut = false
                 // Signed in on this page just now: whatever is kept for the account shows first.
                 if (profile == null) seedFromPhone()
+                if (mine != loads) return@launch
                 val generation = ApiSession.generation
                 val fresh = Api.profile()
                 // Signed out or switched while it was on its way: it is not this account's. Or a

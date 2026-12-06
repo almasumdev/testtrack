@@ -9,8 +9,12 @@ import okhttp3.RequestBody.Companion.toRequestBody
  * Its own object because the rule is subtle and has bitten before: see [quietly].
  */
 internal object ApiRefresh {
+    /** What a swap came to: a new pair, a pair the server will never take, or no answer worth signing out for. */
+    internal enum class Swap { Ok, Dead, Transient }
+
     /**
-     * Try the refresh token once. False means the session is really gone.
+     * Try the refresh token once. [Swap.Dead] means the session is really gone; a server that
+     * is busy or unreachable is [Swap.Transient] and must not read as signed out.
      *
      * One at a time, and only for the token that was refused. The server retires a refresh token
      * the moment it is used, so when a launch after the access token has lapsed sends five
@@ -19,11 +23,24 @@ internal object ApiRefresh {
      * launch, holding the winner's pair, worked. Now the first refreshes, and the rest find the
      * token they were refused with has already been replaced and simply retry with the new one.
      */
-    fun quietly(refused: String?): Boolean =
+    fun quietly(refused: String?): Swap =
         synchronized(this) {
             val current = ApiSession.access
-            if (current != null && current != refused) return true
+            if (current != null && current != refused) return Swap.Ok
             now()
+        }
+
+    /**
+     * For a request that came back 401: true to send it again with the new pair, false when the
+     * session is gone (the 401 stands and the screen says sign in). A swap that only failed to
+     * reach the server throws an error that is not an auth one, so the screen shows offline and
+     * retry instead of "Sign in".
+     */
+    fun retryAfter401(used: String?): Boolean =
+        when (quietly(used)) {
+            Swap.Ok -> true
+            Swap.Dead -> false
+            Swap.Transient -> throw ApiError(503, "refresh_failed", "Could not reach the server. Try again in a moment.")
         }
 
     /** How long before it lapses a token already counts as due for a swap. */
@@ -51,7 +68,7 @@ internal object ApiRefresh {
      * Swap the pair before the access token lapses, so the first request after a pause is not
      * refused and sent twice. Does nothing when the expiry is not known or the token is not near
      * it; the 401 path in [Api] still covers those. Blocking: call it from the IO dispatcher, as
-     * [Api.sendText] and the socket's token fetch do. False when a swap was needed and failed.
+     * [Api.sendText] and the socket's token fetch do. False when a swap was needed and did not go through.
      *
      * Checked again inside the lock, so requests that all found the token due at once make one
      * swap between them: the server retires a refresh token the moment it is used.
@@ -59,13 +76,13 @@ internal object ApiRefresh {
     fun ensureFresh(nowMs: Long = System.currentTimeMillis()): Boolean {
         if (!due(ApiSession.expiresAt, nowMs)) return true
         return synchronized(this) {
-            if (!due(ApiSession.expiresAt, nowMs)) true else now()
+            if (!due(ApiSession.expiresAt, nowMs)) true else now() == Swap.Ok
         }
     }
 
-    private fun now(): Boolean {
+    private fun now(): Swap {
         val generation = ApiSession.generation
-        val token = ApiSession.refresh ?: return false
+        val token = ApiSession.refresh ?: return Swap.Dead
         return try {
             val (status, text) =
                 Api.call(
@@ -75,15 +92,21 @@ internal object ApiRefresh {
                         .post(Api.json.encodeToString(RefreshIn(token)).toRequestBody(Api.JSON)),
                     null,
                 )
-            if (status !in 200..299) {
-                if (status == 401) ApiSession.dropTokens(generation) // Refused, not unreachable: the pair is dead.
-                if (status == 403) Api.failure(status, text) // A deleted account ends here too.
-                false
-            } else {
-                ApiSession.remember(Api.json.decodeFromString<Tokens>(text), generation)
+            when {
+                status in 200..299 ->
+                    if (ApiSession.remember(Api.json.decodeFromString<Tokens>(text), generation)) Swap.Ok else Swap.Dead
+                status == 401 -> {
+                    ApiSession.dropTokens(generation) // Refused, not unreachable: the pair is dead.
+                    Swap.Dead
+                }
+                status == 403 -> {
+                    Api.failure(status, text) // A deleted account ends here too.
+                    Swap.Dead
+                }
+                else -> Swap.Transient // 429, 5xx and the rest: the server did not say the pair is dead.
             }
         } catch (_: Exception) {
-            false
+            Swap.Transient
         }
     }
 }

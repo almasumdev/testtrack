@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.net
 
+import android.os.SystemClock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -59,9 +60,9 @@ object Live {
     private val sequences = mutableMapOf<String, Long>()
 
     // Told apart so that a drop we did not ask for is the only thing that makes screens read again.
-    // Closing our own socket to change channels or sign out is not a loss: nothing was missed.
-    @Volatile private var closingOnPurpose = false
-
+    // Closing our own socket to change channels or sign out is not a loss: nothing was missed. That
+    // is kept by [socket] alone: a callback from any socket but the current one is ignored, so the
+    // server's late answer to a close of ours can never count as a drop of the new socket.
     @Volatile private var lostUnexpectedly = false
 
     // The server refused the token the last socket opened with (close 4401, or a refused upgrade):
@@ -70,6 +71,34 @@ object Live {
 
     /** The close code the server uses for a token it will not take. */
     internal const val AUTH_CLOSE = 4401
+
+    /** Close code: what this account may see changed. The token is fine, so reconnect with it as it is. */
+    internal const val ACCESS_CHANGED_CLOSE = 4403
+
+    /** Close code: too many sockets for this account. Opening another at once only repeats it. */
+    internal const val TOO_MANY_CLOSE = 4429
+
+    /** The shortest pause before a reconnect, and the longest a growing one reaches. */
+    internal const val MIN_PAUSE_MS = 2_000L
+    internal const val MAX_PAUSE_MS = 60_000L
+
+    /** A socket that stayed subscribed this long was healthy, so the pause after it starts over. */
+    internal const val HEALTHY_MS = 30_000L
+
+    /**
+     * How long to wait before the next socket. [pause] is the growing one; it starts over only when
+     * the socket that just ended had been subscribed for [HEALTHY_MS] or more ([subscribedForMs],
+     * null if it never was), so a server that accepts and then closes at once is not hammered. A
+     * "too many sockets" close waits the longest pause whatever came before.
+     */
+    internal fun pauseAfter(
+        pause: Long,
+        subscribedForMs: Long?,
+        code: Int?,
+    ): Long {
+        val base = if (subscribedForMs != null && subscribedForMs >= HEALTHY_MS) MIN_PAUSE_MS else pause
+        return if (code == TOO_MANY_CLOSE) maxOf(base, MAX_PAUSE_MS) else base
+    }
 
     /** Whether the socket ended because the token was refused: that close code, or a refused upgrade. */
     internal fun refusedToken(
@@ -82,7 +111,6 @@ object Live {
         running?.cancel()
         running = null
         pinging?.cancel()
-        closingOnPurpose = true
         lostUnexpectedly = false
         socket?.close(1000, null)
         socket = null
@@ -112,7 +140,6 @@ object Live {
         running?.cancel()
         running = null
         pinging?.cancel()
-        closingOnPurpose = true
         socket?.close(1000, null)
         socket = null
     }
@@ -123,20 +150,33 @@ object Live {
         if (all == wanted && running?.isActive == true) return
         wanted = all
         running?.cancel()
-        closingOnPurpose = true
         socket?.close(1000, null)
+        socket = null
         running = scope.launch { stay() }
+    }
+
+    // A sign-in after the socket gave up for want of a token: the screens already watching are
+    // not asked again, so the socket opens here, on the moment a session appears.
+    init {
+        scope.launch {
+            ApiSession.signedInState.collect { signedIn ->
+                if (signedIn) synchronized(this@Live) { if (wants.isNotEmpty() && running?.isActive != true) connect() }
+            }
+        }
     }
 
     /** Connect, and connect again after a drop, for as long as somebody is watching. */
     private suspend fun stay() {
-        var pause = 2_000L
+        var pause = MIN_PAUSE_MS
         // Ends by cancellation: [stop] and [watch] cancel this job, and every wait below is one.
         while (true) {
             val refused = authRefused
             authRefused = false
             val token = freshToken(refused) ?: return
             val closed = Job()
+            // Per socket: when the server confirmed the subscription, and the code it closed with.
+            var subscribedAt = 0L
+            var closeCode: Int? = null
             // The token in a header, not the address: an address is written into every access log.
             val request =
                 Request
@@ -150,21 +190,23 @@ object Live {
                         webSocket: WebSocket,
                         response: Response,
                     ) {
+                        if (!isCurrent(webSocket)) return
                         val hello =
                             buildJsonObject {
                                 putJsonArray("channels") { wanted.forEach { add(JsonPrimitive(it)) } }
                             }
                         webSocket.send(hello.toString())
-                        pause = 2_000L
                     }
 
                     override fun onMessage(
                         webSocket: WebSocket,
                         text: String,
                     ) {
+                        if (!isCurrent(webSocket)) return
                         val event = runCatching { Api.json.parseToJsonElement(text).jsonObject }.getOrNull() ?: return
                         val type = event.text("type") ?: return
                         if (type == "subscribed") {
+                            subscribedAt = SystemClock.elapsedRealtime()
                             synchronized(this@Live) { sequences.clear() }
                             // Only a socket that came back from a drop has missed anything.
                             if (lostUnexpectedly) {
@@ -193,9 +235,11 @@ object Live {
                         code: Int,
                         reason: String,
                     ) {
-                        if (!closingOnPurpose) lostUnexpectedly = true
-                        if (refusedToken(code, null)) authRefused = true
                         webSocket.close(1000, null)
+                        if (!isCurrent(webSocket)) return
+                        lostUnexpectedly = true
+                        closeCode = code
+                        if (refusedToken(code, null)) authRefused = true
                         closed.complete()
                     }
 
@@ -204,6 +248,8 @@ object Live {
                         code: Int,
                         reason: String,
                     ) {
+                        if (!isCurrent(webSocket)) return
+                        if (closeCode == null) closeCode = code
                         closed.complete()
                     }
 
@@ -212,15 +258,17 @@ object Live {
                         t: Throwable,
                         response: Response?,
                     ) {
-                        if (!closingOnPurpose) lostUnexpectedly = true
+                        if (!isCurrent(webSocket)) return
+                        lostUnexpectedly = true
                         if (refusedToken(null, response?.code)) authRefused = true
                         closed.complete()
                     }
                 }
-            // From here the socket is ours to lose: a close before this was ours on purpose.
-            closingOnPurpose = false
-            val opened = Api.http.newWebSocket(request, listener)
-            socket = opened
+            // Set under the lock the callbacks take, so none can run before it is the current one.
+            val opened =
+                synchronized(this@Live) {
+                    Api.http.newWebSocket(request, listener).also { socket = it }
+                }
             pinging?.cancel()
             pinging =
                 scope.launch {
@@ -231,8 +279,10 @@ object Live {
                 }
             closed.join()
             pinging?.cancel()
-            delay(pause)
-            pause = (pause * 2).coerceAtMost(60_000L)
+            val stayed = if (subscribedAt > 0) SystemClock.elapsedRealtime() - subscribedAt else null
+            val wait = pauseAfter(pause, stayed, closeCode)
+            delay(wait)
+            pause = (wait * 2).coerceAtMost(MAX_PAUSE_MS)
         }
     }
 
@@ -247,6 +297,9 @@ object Live {
             if (ApiRefresh.socketDue(ApiSession.expiresAt, System.currentTimeMillis(), refused)) ApiRefresh.quietly(used)
             ApiSession.access
         }
+
+    /** Whether [webSocket] is the one we are listening to; a socket we closed or replaced is not. */
+    private fun isCurrent(webSocket: WebSocket): Boolean = synchronized(this) { webSocket === socket }
 
     private fun JsonObject.text(key: String) = this[key]?.jsonPrimitive?.contentOrNull
 }

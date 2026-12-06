@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiCache
 import com.eazyverse.testtrack.net.ApiDispute
+import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiMyPost
 import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.net.Live
@@ -28,7 +29,7 @@ enum class FeedPart { POSTS, MINE, WAITING, REQUESTS, DISPUTES }
  * anything, so they refetch everything. A post changing is the feed, and also the requests when it
  * is one of yours. A review changing is Mine, the reviews waiting on you and your requests' counts,
  * and the feed too: a post's myState, which decides the Feedback list, follows the reader's review.
- * A case changing is the cases. Tix moving is not a list here, and anything unknown is ignored.
+ * A case changing is the cases, whether the server says so on the feed or on your own channel. Tix moving is not a list here, and anything unknown is ignored.
  */
 fun feedPartsFor(
     events: List<Live.Event>,
@@ -44,7 +45,8 @@ fun feedPartsFor(
             }
             event.channel.startsWith("user:") && event.type.startsWith("review.") ->
                 parts += setOf(FeedPart.POSTS, FeedPart.MINE, FeedPart.WAITING, FeedPart.REQUESTS)
-            event.channel.startsWith("user:") && event.type.startsWith("dispute.") -> parts += FeedPart.DISPUTES
+            (event.channel == "feed" || event.channel.startsWith("user:")) && event.type.startsWith("dispute.") ->
+                parts += FeedPart.DISPUTES
         }
     }
     return parts
@@ -127,6 +129,26 @@ internal suspend fun <T> attempt(block: suspend () -> T): Result<T> =
         throw e
     } catch (e: Exception) {
         Result.failure(e)
+    }
+
+/**
+ * One personal part: null when it failed, so its list keeps what it had; an auth refusal is raised and ends the load.
+ * With no connection ([java.io.IOException]) [offline] runs first, to put the kept copy up.
+ */
+internal suspend fun <T> keepOnFailure(
+    block: suspend () -> T,
+    offline: suspend () -> Unit,
+): T? =
+    try {
+        block()
+    } catch (e: ApiError) {
+        if (e.isAuth) throw e
+        null
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        if (e is java.io.IOException) offline()
+        null
     }
 
 /** The first failure among [results], if any, to raise once the answers that did come have been applied. */

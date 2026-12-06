@@ -33,6 +33,11 @@ class FeedLivePartsTest {
     }
 
     @Test
+    fun aDisputeOnTheFeedIsOnlyTheCases() {
+        assertEquals(setOf(FeedPart.DISPUTES), parts(Live.Event("feed", "dispute.changed", "d1")))
+    }
+
+    @Test
     fun tixMovingIsNoList() {
         assertEquals(emptySet<FeedPart>(), parts(Live.Event("user:u1", "tix.changed")))
     }

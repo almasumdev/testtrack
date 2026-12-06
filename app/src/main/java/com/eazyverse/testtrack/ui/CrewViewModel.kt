@@ -244,7 +244,8 @@ class CrewViewModel : ViewModel() {
                 // No guard. The crew list reads without an account and answers a stranger with
                 // the one that is filling and its seat count, which is the only evidence anywhere
                 // in the app that there are real people waiting to test each other's work.
-                signedOut = !ApiAuth.ensure(context)
+                val login = attempt { ApiAuth.ensure(context) } // failing to sign in is raised after the crews, not read as signed out
+                if (login.isSuccess) signedOut = !login.getOrThrow()
                 warmer.context = context.applicationContext
                 records.load(signedOut)
                 val session = chatSession()
@@ -253,6 +254,7 @@ class CrewViewModel : ViewModel() {
                 // away again, and a crew's page reads that as the crew being gone.
                 if (mine != loads) return@launch
                 apply(answer, session)
+                login.exceptionOrNull()?.let { throw it }
                 then()
                 // A test cycle completed is TestTrack's value moment; only fresh answers count.
                 ReviewMoment.noteFinished(context, crews.filter { it.phase == CrewPhase.RECORD && !it.out }.map { it.id }.toSet())

@@ -47,6 +47,20 @@ object ApiAuth {
             }
         }
 
+    /**
+     * [ensure] for a screen that reads something public first: a session that could not be made
+     * (no connection, a refused exchange) is just "no session" here, so the public read still goes
+     * and only the personal parts fail. A cancelled caller stays cancelled.
+     */
+    suspend fun ensureIfPossible(context: Context): Boolean =
+        try {
+            ensure(context)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            false
+        }
+
     /** Interactive login must finish this exchange before announcing success. */
     suspend fun authenticate(context: Context) =
         exchange.withLock {
