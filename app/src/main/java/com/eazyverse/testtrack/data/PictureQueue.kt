@@ -20,6 +20,24 @@ object PictureQueue {
         ) : Step
     }
 
+    /** What a pass does with a waiting picture for the account signed in now. */
+    enum class Turn { Send, Claim, Skip }
+
+    /**
+     * Another account's picture is never sent under this one, and never deleted by it: it is
+     * [Turn.Skip]ped and waits for the account that took it. One from a build before the account
+     * was kept ([VisitPictures.Waiting.account] null) is [Turn.Claim]ed by whoever is signed in.
+     */
+    fun turnOf(
+        queued: VisitPictures.Waiting,
+        account: String,
+    ): Turn =
+        when (queued.account) {
+            null -> Turn.Claim
+            account -> Turn.Send
+            else -> Turn.Skip
+        }
+
     /** The queue with [item] in it, and the pictures it replaces: the same app on the same night. */
     fun adding(
         queue: List<VisitPictures.Waiting>,

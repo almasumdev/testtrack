@@ -223,11 +223,9 @@ class FeedViewModel : ViewModel() {
                 // content the server was perfectly willing to hand over. A session that could not
                 // be made (no connection, a refused exchange) is not a stranger: it is raised before any
                 // request, since posts fetched without a token would replace what the member has.
-                val session = attempt { ApiAuth.ensure(context) }
-                session.exceptionOrNull()?.let { throw it }
-                val named = session.getOrThrow()
+                val named = ApiAuth.ensure(context)
                 if (newest()) signedOut = !named
-                coroutineScope { fetch(context, parts, named, load, session) }
+                coroutineScope { fetch(context, parts, named, load) }
                 if (newest()) offline = false
             } catch (e: ApiError) {
                 // Only a pull to refresh answers back; a reload on open, resume or live update stays quiet.
@@ -258,7 +256,6 @@ class FeedViewModel : ViewModel() {
         parts: Set<FeedPart>,
         named: Boolean,
         load: Int,
-        session: Result<Boolean>,
     ) {
         // Each is caught where it fails, so one failing cannot cancel the rest; the first failure is raised last.
         // A personal list is applied the moment its own answer lands, so no tab waits on a slower sibling.
@@ -292,7 +289,7 @@ class FeedViewModel : ViewModel() {
             }
             postsLoading = false
         }
-        if (!named && session.isSuccess) {
+        if (!named) {
             mine = emptyList()
             waiting = emptyList()
             disputes = emptyList()
@@ -302,7 +299,7 @@ class FeedViewModel : ViewModel() {
         val owedResult = owed?.await()
         val casesResult = cases?.await()
         val mineOwnResult = mineOwn?.await()
-        firstFailure(pageResult, reviewsResult, owedResult, casesResult, mineOwnResult, session)?.let { throw it }
+        firstFailure(pageResult, reviewsResult, owedResult, casesResult, mineOwnResult)?.let { throw it }
     }
 
     /** One personal list, fetched and applied on its own the moment its answer lands; null when not asked for. */

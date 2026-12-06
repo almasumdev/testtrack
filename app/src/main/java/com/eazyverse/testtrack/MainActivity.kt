@@ -151,6 +151,8 @@ class MainActivity : ComponentActivity() {
                         LaunchedEffect(Session.signedIn) {
                             // Feedback news while the app is closed. See [FeedbackWatch].
                             if (Session.signedIn) FeedbackWatch.schedule(this@MainActivity)
+                            // Pictures left waiting by this account, such as from before a sign-out, go now.
+                            if (Session.signedIn) VisitPictures.resume(this@MainActivity)
                             // Where our server can reach this phone. See [PushRepo.toServer].
                             if (Session.signedIn) PushRepo.toServer()
                             if (Session.signedIn) membership.quietly() else membership.signedOut()
@@ -359,7 +361,7 @@ fun AppNav(
                         AuthRepo.signOut()
                         Session.signOut()
                         CrewFeedbackUploads.clear()
-                        VisitPictures.clear(nav.context)
+                        // The pictures still waiting stay: they are that account's proof, and go when it signs back in.
                         // Back to the app rather than out of it. There is something worth looking at
                         // signed out now, so sending somebody to a sign-in screen for choosing to
                         // sign out would be taking the app away as a punishment.

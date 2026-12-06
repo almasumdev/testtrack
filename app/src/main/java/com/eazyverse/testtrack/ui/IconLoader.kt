@@ -26,12 +26,21 @@ internal class InstalledIcon(
  * share of the app's memory rather than a few icons' worth, so a long list does not thrash it.
  */
 internal object IconLoader {
+    /** What was found for a key: an icon, or none (the app is not on the phone), as of [at]. */
+    private class Slot(
+        val icon: InstalledIcon?,
+        val at: Long = System.currentTimeMillis(),
+    ) {
+        /** An icon stays; "none" is only believed for a minute, in case the app arrived without anything noticing. */
+        fun fresh() = icon != null || System.currentTimeMillis() - at < MISSING_MS
+    }
+
     private val icons =
-        object : LruCache<String, InstalledIcon>((Runtime.getRuntime().maxMemory() / CACHE_SHARE).toInt().coerceAtLeast(MIN_CACHE)) {
+        object : LruCache<String, Slot>((Runtime.getRuntime().maxMemory() / CACHE_SHARE).toInt().coerceAtLeast(MIN_CACHE)) {
             override fun sizeOf(
                 key: String,
-                value: InstalledIcon,
-            ) = value.image.width * value.image.height * 4
+                value: Slot,
+            ) = value.icon?.let { it.image.width * it.image.height * 4 } ?: MISSING_COST
         }
 
     /** Read as a `remember` key: moves when the phone's installed apps change. */
@@ -41,7 +50,7 @@ internal object IconLoader {
     fun cachedIcon(
         pkg: String,
         px: Int,
-    ): InstalledIcon? = icons.get(key(pkg, px))
+    ): InstalledIcon? = icons.get(key(pkg, px))?.takeIf { it.fresh() }?.icon
 
     /** Null when the app is not on the phone or its icon cannot be drawn. */
     suspend fun icon(
@@ -52,11 +61,12 @@ internal object IconLoader {
         withContext(Dispatchers.IO) {
             // The key is read before the pixels: an app that changes meanwhile lands under its old stamp and is not found again.
             val key = key(pkg, px)
-            icons.get(key)?.let { return@withContext it }
-            val bitmap = InstalledIcons.bitmap(context, pkg, px) ?: return@withContext null
+            icons.get(key)?.takeIf { it.fresh() }?.let { return@withContext it.icon }
+            // Not on the phone is kept under the same key, so a row of an absent app does not ask the system on every draw.
+            val bitmap = InstalledIcons.bitmap(context, pkg, px) ?: return@withContext null.also { icons.put(key, Slot(null)) }
             val fit = iconFit(bitmap)
             val shown = fit.crop?.let { cropIcon(bitmap, it) } ?: bitmap
-            InstalledIcon(shown.asImageBitmap(), fit).also { icons.put(key, it) }
+            InstalledIcon(shown.asImageBitmap(), fit).also { icons.put(key, Slot(it)) }
         }
 
     /** The face if it was decoded before, else null. */
@@ -73,4 +83,6 @@ internal object IconLoader {
     /** The cache takes this fraction of the app's memory limit, never less than [MIN_CACHE] bytes. */
     private const val CACHE_SHARE = 16
     private const val MIN_CACHE = 4 * 1024 * 1024
+    private const val MISSING_MS = 60_000L
+    private const val MISSING_COST = 64
 }

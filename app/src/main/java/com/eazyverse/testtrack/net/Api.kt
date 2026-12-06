@@ -440,11 +440,10 @@ object Api {
         authed: Boolean = true,
     ): String =
         withContext(Dispatchers.IO) {
-            if (authed) ApiRefresh.ensureFresh()
-            val used = if (authed) ApiSession.access else null
+            val used = if (authed) ApiRefresh.tokenForRequest(coroutineContext) else null
             var attempt = call(builder, used)
             if (attempt.first == 401 && authed && ApiRefresh.retryAfter401(used)) {
-                attempt = call(builder, ApiSession.access)
+                attempt = call(builder, ApiRefresh.tokenAfterRetry(coroutineContext))
             }
             val (status, text) = attempt
             if (status !in 200..299) throw failure(status, text)
@@ -454,10 +453,11 @@ object Api {
     /** A request answered with 204 and no body. Refreshed once on a 401, like [send]. */
     suspend fun sendEmpty(builder: Request.Builder) =
         withContext(Dispatchers.IO) {
-            ApiRefresh.ensureFresh()
-            val used = ApiSession.access
+            val used = ApiRefresh.tokenForRequest(coroutineContext)
             var attempt = call(builder, used)
-            if (attempt.first == 401 && ApiRefresh.retryAfter401(used)) attempt = call(builder, ApiSession.access)
+            if (attempt.first == 401 && ApiRefresh.retryAfter401(used)) {
+                attempt = call(builder, ApiRefresh.tokenAfterRetry(coroutineContext))
+            }
             val (status, text) = attempt
             if (status !in 200..299) throw failure(status, text)
         }

@@ -8,6 +8,8 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.PictureIn
+import com.eazyverse.testtrack.net.SessionBound
+import com.eazyverse.testtrack.net.SessionMoved
 import com.eazyverse.testtrack.net.visitPicture
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -59,7 +61,7 @@ object VisitPictures {
         fun late(now: Long = System.currentTimeMillis()) = now - takenAt > LATE_MS
     }
 
-    private const val CHANGED = "The account changed. The pictures will go under the account that took them."
+    private const val CHANGED = "The account changed. These pictures wait for the account that took them."
 
     /** How long a picture may wait before the page shows it in red. */
     const val LATE_MS = 3 * 60 * 60 * 1000L
@@ -142,15 +144,20 @@ object VisitPictures {
         lock.withLock {
             load(context)
             if (queue.value.isEmpty()) return null.also { failure.value = null }
-            // Signed out: there is nobody to send for. Sign-out clears the queue; this is the backstop.
+            // Signed out: nobody to send for. The pictures stay, each tagged with its account, and go when that account signs back in.
             val account = Session.emailOn(context) ?: return null.also { failure.value = null }
-            val why = sendAll(context, account, ApiSession.generation)
-            failure.value = why
+            val generation = ApiSession.generation
+            val why = sendAll(context, account, generation)
+            // A line about a pass for a session that has since changed says nothing about the queue now.
+            failure.value = why.takeIf { sameSession(context, account, generation) }
             why
         }
 
-    /** The pass was started for one sign-in; every request checks it is still that one. */
-    private class SessionChanged : Exception("The account changed while pictures were sending")
+    /** Waiting pictures at launch or sign-in: sent by the background worker, which runs when there is a connection. */
+    fun resume(context: Context) {
+        load(context)
+        if (queue.value.isNotEmpty()) VisitPicturesWork.enqueue(context)
+    }
 
     private fun sameSession(
         context: Context,
@@ -163,7 +170,7 @@ object VisitPictures {
         account: String,
         generation: Long,
     ) {
-        if (!sameSession(context, account, generation)) throw SessionChanged()
+        if (!sameSession(context, account, generation)) throw SessionMoved()
     }
 
     private suspend fun sendAll(
@@ -173,13 +180,10 @@ object VisitPictures {
     ): String? =
         PictureQueue.pass(queue.value.toList()) { queued ->
             if (!sameSession(context, account, generation)) return@pass PictureQueue.Step.Stop(CHANGED)
-            // Another account's picture is never sent under this one. One from a build before the
-            // account was kept belongs to whoever is signed in now.
-            if (queued.account != null && queued.account != account) {
-                drop(context, queued)
-                return@pass PictureQueue.Step.Gone
-            }
-            val waiting = if (queued.account == null) withAccount(context, queued, account) else queued
+            // Another account's picture is skipped, not deleted: it waits for the account that took it.
+            val turn = PictureQueue.turnOf(queued, account)
+            if (turn == PictureQueue.Turn.Skip) return@pass PictureQueue.Step.Gone
+            val waiting = if (turn == PictureQueue.Turn.Claim) withAccount(context, queued, account) else queued
             val file = File(waiting.path)
             if (!file.exists()) {
                 drop(context, waiting)
@@ -196,21 +200,24 @@ object VisitPictures {
                     null
                 }
             try {
-                val id =
-                    ServerUpload.send(
-                        id = item.fileId.orEmpty(),
-                        kind = ServerUpload.VISIT,
-                        mime = if (redrawn != null) "image/webp" else mime(file),
-                        seatId = item.seatId,
-                        remint = { fresh -> item = withId(context, item, fresh) },
-                        ready = { stillSameSession(context, account, generation) },
-                    ) { redrawn ?: file.readBytes() }
-                val night = item.day.takeIf { it > 0 }
-                stillSameSession(context, account, generation)
-                Api.visitPicture(item.seatId, PictureIn(id, item.byHand, day = night))
-                // Marked before it leaves the queue, so a row never falls between "uploading" and "needed".
-                if (item.day > 0) went.update { it + AppNight(item.seatId, item.day) }
-                drop(context, item)
+                // Every request of this picture is bound to the sign-in the pass started in, retries included.
+                withContext(SessionBound(generation)) {
+                    val id =
+                        ServerUpload.send(
+                            id = item.fileId.orEmpty(),
+                            kind = ServerUpload.VISIT,
+                            mime = if (redrawn != null) "image/webp" else mime(file),
+                            seatId = item.seatId,
+                            remint = { fresh -> item = withId(context, item, fresh) },
+                            ready = { stillSameSession(context, account, generation) },
+                        ) { redrawn ?: file.readBytes() }
+                    val night = item.day.takeIf { it > 0 }
+                    stillSameSession(context, account, generation)
+                    Api.visitPicture(item.seatId, PictureIn(id, item.byHand, day = night))
+                    // Marked before it leaves the queue, so a row never falls between "uploading" and "needed".
+                    if (item.day > 0) went.update { it + AppNight(item.seatId, item.day) }
+                    drop(context, item)
+                }
                 PictureQueue.Step.Gone
             } catch (e: ApiError) {
                 // Refused for good (the visit was never kept, the app left the run): dropped, and on
@@ -218,7 +225,7 @@ object VisitPictures {
                 if (!PictureQueue.refusedForGood(e.status)) return@pass PictureQueue.Step.Stop(ServerUpload.queuedLine(e))
                 drop(context, item)
                 PictureQueue.Step.Gone
-            } catch (_: SessionChanged) {
+            } catch (_: SessionMoved) {
                 PictureQueue.Step.Stop(CHANGED)
             } catch (_: Exception) {
                 PictureQueue.Step.Stop("We could not reach TestTrack. The pictures will go by themselves when you are back online.")
@@ -247,7 +254,7 @@ object VisitPictures {
             save(context) { current -> current.map { old -> if (old.path == item.path) updated else old } }
         }
 
-    /** On sign-out: every waiting picture and its file go, so the next account never sends them. */
+    /** Only when the account was deleted by the team: nothing waiting can ever be sent. A normal sign-out keeps the queue. */
     fun clear(context: Context) {
         load(context)
         val gone = queue.value

@@ -56,7 +56,9 @@ class FeedbackWatch(
         val cases = Api.disputes()
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         // A reading kept for another account is no reading of this one: the pass is a first one.
-        val first = prefs.getString(KEY_STARTED, null) != account
+        // A phone that held the old Boolean "started" has already taken its first reading: not a silent first pass.
+        val started = prefs.getString(KEY_STARTED, null)
+        val first = if (started != null) started != account else prefs.all[LEGACY_STARTED] != true
         // Signed out, or into another account, while the server was asked: nothing is said or kept.
         if (Session.emailOn(context) != account) return
 

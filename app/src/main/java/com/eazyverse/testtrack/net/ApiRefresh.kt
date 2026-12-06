@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.net
 
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import kotlin.coroutines.CoroutineContext
 
 /**
  * Swapping a refused access token for a new pair, for [Api] and its image client.
@@ -43,7 +44,30 @@ internal object ApiRefresh {
             Swap.Transient -> throw (pausedWith ?: ApiError(503, "refresh_failed", "Could not reach the server. Try again in a moment."))
         }
 
-    /** How long after a swap that came to nothing no other is tried: each request would otherwise cost the server two more. */
+    /**
+     * The token an authenticated request goes out with, after a swap if one is due, for a request
+     * made in [context] (which may be [SessionBound]). A session this request had that is gone
+     * after the swap is the auth error, not a tokenless send: the server would answer a stranger,
+     * and a screen would show that over what the member has. A phone with no session at all still
+     * sends tokenless on purpose, for the lists a stranger may read.
+     */
+    internal fun tokenForRequest(context: CoroutineContext): String? {
+        context.checkBound()
+        val had = ApiSession.access != null
+        ensureFresh()
+        val token = ApiSession.access
+        if (had && token == null) throw ApiError(401, "unauthenticated", "Your session ended. Sign in again.")
+        context.checkBound()
+        return token
+    }
+
+    /** The token to send again with after a 401 was swapped, still for the sign-in [context] is bound to. */
+    internal fun tokenAfterRetry(context: CoroutineContext): String? {
+        context.checkBound()
+        return ApiSession.access
+    }
+
+    /** How long after a refused swap (429, 5xx or any answer that is not ours) no other is tried: each request would otherwise cost the server two more. */
     internal const val COOLDOWN_MS = 30_000L
 
     // Guarded by the lock every swap runs under (the error is read outside it).
@@ -53,14 +77,19 @@ internal object ApiRefresh {
     @Volatile private var pausedWith: ApiError? = null
 
     /**
-     * What a refresh answered with [status] means. The server saying the pair is not good (401, 403,
-     * or any other refusal that repeating cannot change) is [Swap.Dead]; a request timeout, a limit
-     * (429), a server fault or anything unexpected is [Swap.Transient]. Pure, so it is tested on a desk.
+     * What a refresh answered with [status] means. Only our own server can say the pair is dead:
+     * a 401, or a 403 or 422 whose body is one of our errors ([code] is its code, "unknown" or null
+     * when the body was not ours, such as a proxy's or a captive portal's page). Everything else,
+     * including other 4xx, 429 and 5xx, is [Swap.Transient]: tokens are never deleted on a guess.
+     * Pure, so it is tested on a desk.
      */
-    internal fun outcomeOf(status: Int): Swap =
+    internal fun outcomeOf(
+        status: Int,
+        code: String? = null,
+    ): Swap =
         when {
-            status == 408 || status == 429 -> Swap.Transient
-            status in 400..499 -> Swap.Dead
+            status == 401 -> Swap.Dead
+            (status == 403 || status == 422) && code != null && code != "unknown" -> Swap.Dead
             else -> Swap.Transient
         }
 
@@ -118,20 +147,23 @@ internal object ApiRefresh {
                 status in 200..299 ->
                     if (ApiSession.remember(Api.json.decodeFromString<Tokens>(text), generation)) Swap.Ok else Swap.Dead
                 else -> {
-                    val swap = outcomeOf(status)
                     // A deleted account ends here too: failure() hands that on as a side effect.
                     val error = Api.failure(status, text)
+                    val swap = outcomeOf(status, error.code)
                     if (swap == Swap.Dead) {
                         ApiSession.dropTokens(generation) // Refused, not unreachable: the pair is dead.
-                    } else {
-                        // 429 says why, in its own words; the rest is just "could not reach".
+                    } else if (status != 408) {
+                        // The server answered but not with a new pair: leave it alone for a while. 429
+                        // says why, in its own words; the rest is just "could not reach".
                         pause(generation, error.takeIf { status == 429 })
                     }
                     swap
                 }
             }
         } catch (_: Exception) {
-            pause(generation, null)
+            // No answer at all (offline, a timeout, a page that is not ours): no pause, so the
+            // first request after the network is back is not told to wait.
+            pausedWith = null
             Swap.Transient
         }
     }
