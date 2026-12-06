@@ -188,7 +188,7 @@ fun FeedScreen(
                 FeedTab.FEEDBACK -> {
                     // Not a sign in prompt. The posts come back for anybody, so nothing here and
                     // offline means the server could not be got at.
-                    val waiting = DebugLooks.holdLoading || vm.pulling || (vm.loading && vm.posts.isEmpty())
+                    val waiting = DebugLooks.holdLoading || vm.pulling || (vm.postsLoading && vm.posts.isEmpty())
                     RefreshBox(
                         isRefreshing = vm.pulling,
                         onRefresh = {
@@ -204,7 +204,7 @@ fun FeedScreen(
                         key(feedbackRefresh) {
                             LoadSwap(waiting) { hold ->
                                 val unreached = !hold && vm.offline && vm.posts.isEmpty()
-                                val none = !hold && !vm.loading && !unreached && vm.openPosts.isEmpty()
+                                val none = !hold && !vm.postsLoading && !unreached && vm.openPosts.isEmpty()
                                 if (unreached) {
                                     RobotOffline("Circle didn't load", onRetry = { vm.load(context) })
                                 } else if (none) {
@@ -267,14 +267,14 @@ fun FeedScreen(
                 }
 
                 FeedTab.MINE ->
-                    LoadSwap(DebugLooks.holdLoading || (!vm.answered && vm.mine.isEmpty() && !vm.signedOut)) { waiting ->
+                    LoadSwap(DebugLooks.holdLoading || vm.mineLoading) { waiting ->
                         if (waiting) {
                             TicketLoadingList()
                             return@LoadSwap
                         }
                         MineBody(
                             reviews = vm.mine,
-                            loading = vm.loading,
+                            loading = vm.mineLoading,
                             signedOut = vm.signedOut,
                             onSignIn = onSignIn,
                             offline = vm.offline,
@@ -285,10 +285,7 @@ fun FeedScreen(
                     }
 
                 FeedTab.WAITING ->
-                    LoadSwap(
-                        DebugLooks.holdLoading ||
-                            (!vm.answered && vm.waiting.isEmpty() && vm.disputes.isEmpty() && !vm.signedOut),
-                    ) { waiting ->
+                    LoadSwap(DebugLooks.holdLoading || vm.waitingLoading) { waiting ->
                         if (waiting) {
                             TicketLoadingList()
                             return@LoadSwap
@@ -296,7 +293,8 @@ fun FeedScreen(
                         WaitingBody(
                             reviews = vm.waiting,
                             disputes = vm.disputes,
-                            loading = vm.loading,
+                            loading = vm.waitingLoading,
+                            onAsk = onAsk,
                             offline = vm.offline,
                             onRetry = { vm.load(context) },
                             signedOut = vm.signedOut,

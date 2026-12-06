@@ -1,6 +1,10 @@
 package com.eazyverse.testtrack.viewmodel
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.eazyverse.testtrack.net.Api
+import com.eazyverse.testtrack.net.ApiCache
 import com.eazyverse.testtrack.net.ApiDispute
 import com.eazyverse.testtrack.net.ApiMyPost
 import com.eazyverse.testtrack.net.ApiReview
@@ -46,37 +50,72 @@ fun feedPartsFor(
     return parts
 }
 
-/** What the phone kept of each list, read in one go so the disk is touched off the main thread. */
+/**
+ * Which lists a server answer has filled, and the newest load that asked for each.
+ *
+ * A kept copy arriving late never replaces a filled list, and an older load's answer is dropped.
+ * The set is state, so a tab that waits for its own list reacts the moment that list answers.
+ */
+class FeedAnswers {
+    var fresh by mutableStateOf(emptySet<FeedPart>())
+        private set
+    private val newest = mutableMapOf<FeedPart, Int>()
+
+    fun asked(
+        parts: Set<FeedPart>,
+        load: Int,
+    ) {
+        parts.forEach { newest[it] = load }
+    }
+
+    fun newestFor(part: FeedPart): Int? = newest[part]
+
+    operator fun contains(part: FeedPart): Boolean = part in fresh
+
+    /** Whether [load] is still the newest to ask for [part]; if so its answer is the server's word on it. */
+    fun took(
+        part: FeedPart,
+        load: Int,
+    ): Boolean {
+        if (newest[part] != load) return false
+        fresh += part
+        return true
+    }
+}
+
+/**
+ * What the phone kept of each list, read in one go so the disk is touched off the main thread.
+ *
+ * [posts] is any age and is always read, but only drawn when [showPosts]: online the Feedback list
+ * waits for the server, and the kept posts are just a lookup for app names. The personal lists
+ * are kept at any age and drawn at once, so those tabs open on the last copy.
+ */
 class FeedKept(
     val posts: PostPage?,
+    val showPosts: Boolean,
     val mine: List<ApiReview>?,
     val waiting: List<ApiReview>?,
     val disputes: List<ApiDispute>?,
     val requests: List<ApiMyPost>?,
 ) {
     companion object {
-        /** From IO only. Online only young enough answers count; [afterFailure] takes any kept one. */
+        /** From IO only. [afterFailure] means a fetch just failed for want of a connection. */
         fun read(
             afterFailure: Boolean,
             signedIn: Boolean,
         ): FeedKept =
-            if (afterFailure) {
-                FeedKept(
-                    Api.lastPosts(true),
-                    if (signedIn) Api.lastMyReviews(true) else null,
-                    if (signedIn) Api.lastWaiting(true) else null,
-                    if (signedIn) Api.lastDisputes(true) else null,
-                    if (signedIn) Api.lastMyPosts(true) else null,
-                )
-            } else {
-                FeedKept(
-                    Api.recentPosts(),
-                    if (signedIn) Api.recentMyReviews() else null,
-                    if (signedIn) Api.recentWaiting() else null,
-                    if (signedIn) Api.recentDisputes() else null,
-                    if (signedIn) Api.recentMyPosts() else null,
-                )
-            }
+            FeedKept(
+                Api.lastPosts(true),
+                afterFailure || !ApiCache.online(),
+                if (signedIn) Api.lastMyReviews(true) else null,
+                if (signedIn) Api.lastWaiting(true) else null,
+                if (signedIn) Api.lastDisputes(true) else null,
+                when {
+                    !signedIn -> null
+                    afterFailure -> Api.lastMyPosts(true)
+                    else -> Api.recentMyPosts()
+                },
+            )
     }
 }
 

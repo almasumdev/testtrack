@@ -14,6 +14,11 @@ import androidx.compose.ui.platform.LocalContext
 import com.eazyverse.testtrack.domain.Case
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.firstName
+import com.eazyverse.testtrack.viewmodel.acceptLater
+import com.eazyverse.testtrack.viewmodel.approve
+import com.eazyverse.testtrack.viewmodel.askAgain
+import com.eazyverse.testtrack.viewmodel.reject
+import com.eazyverse.testtrack.viewmodel.vote
 
 /*
  * The To check tab's rows, and the page each one opens: a review of your app to accept or refuse,

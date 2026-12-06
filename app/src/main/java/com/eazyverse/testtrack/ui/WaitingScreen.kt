@@ -44,6 +44,7 @@ fun WaitingBody(
     onOpenCase: (Case) -> Unit = {},
     onSignIn: () -> Unit = {},
     onRetry: () -> Unit = {},
+    onAsk: () -> Unit = {},
 ) {
     // Asked before the network is blamed. This branch used to be the offline one and it was
     // titled "Sign in to see what is waiting", so a dropped connection told the reader they were
@@ -70,7 +71,9 @@ fun WaitingBody(
         RobotState(
             Prop.IceCream,
             "Nothing to check",
-            "New reviews of your apps show up here. Your own requests are on each app's page in My apps.",
+            "Reviews of your apps show up here.",
+            action = "Ask for feedback",
+            onAction = onAsk,
         )
         return
     }
