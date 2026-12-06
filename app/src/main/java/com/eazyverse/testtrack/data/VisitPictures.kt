@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import com.eazyverse.testtrack.domain.AppNight
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
+import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.PictureIn
 import com.eazyverse.testtrack.net.visitPicture
 import kotlinx.coroutines.Dispatchers
@@ -57,6 +58,8 @@ object VisitPictures {
         /** Waited longer than [LATE_MS]: its row and the Crew page say so in red until it goes. */
         fun late(now: Long = System.currentTimeMillis()) = now - takenAt > LATE_MS
     }
+
+    private const val CHANGED = "The account changed. The pictures will go under the account that took them."
 
     /** How long a picture may wait before the page shows it in red. */
     const val LATE_MS = 3 * 60 * 60 * 1000L
@@ -141,16 +144,35 @@ object VisitPictures {
             if (queue.value.isEmpty()) return null.also { failure.value = null }
             // Signed out: there is nobody to send for. Sign-out clears the queue; this is the backstop.
             val account = Session.emailOn(context) ?: return null.also { failure.value = null }
-            val why = sendAll(context, account)
+            val why = sendAll(context, account, ApiSession.generation)
             failure.value = why
             why
         }
 
+    /** The pass was started for one sign-in; every request checks it is still that one. */
+    private class SessionChanged : Exception("The account changed while pictures were sending")
+
+    private fun sameSession(
+        context: Context,
+        account: String,
+        generation: Long,
+    ) = ApiSession.generation == generation && Session.emailOn(context) == account
+
+    private fun stillSameSession(
+        context: Context,
+        account: String,
+        generation: Long,
+    ) {
+        if (!sameSession(context, account, generation)) throw SessionChanged()
+    }
+
     private suspend fun sendAll(
         context: Context,
         account: String,
+        generation: Long,
     ): String? =
         PictureQueue.pass(queue.value.toList()) { queued ->
+            if (!sameSession(context, account, generation)) return@pass PictureQueue.Step.Stop(CHANGED)
             // Another account's picture is never sent under this one. One from a build before the
             // account was kept belongs to whoever is signed in now.
             if (queued.account != null && queued.account != account) {
@@ -181,8 +203,10 @@ object VisitPictures {
                         mime = if (redrawn != null) "image/webp" else mime(file),
                         seatId = item.seatId,
                         remint = { fresh -> item = withId(context, item, fresh) },
+                        ready = { stillSameSession(context, account, generation) },
                     ) { redrawn ?: file.readBytes() }
                 val night = item.day.takeIf { it > 0 }
+                stillSameSession(context, account, generation)
                 Api.visitPicture(item.seatId, PictureIn(id, item.byHand, day = night))
                 // Marked before it leaves the queue, so a row never falls between "uploading" and "needed".
                 if (item.day > 0) went.update { it + AppNight(item.seatId, item.day) }
@@ -194,6 +218,8 @@ object VisitPictures {
                 if (!PictureQueue.refusedForGood(e.status)) return@pass PictureQueue.Step.Stop(ServerUpload.queuedLine(e))
                 drop(context, item)
                 PictureQueue.Step.Gone
+            } catch (_: SessionChanged) {
+                PictureQueue.Step.Stop(CHANGED)
             } catch (_: Exception) {
                 PictureQueue.Step.Stop("We could not reach TestTrack. The pictures will go by themselves when you are back online.")
             }

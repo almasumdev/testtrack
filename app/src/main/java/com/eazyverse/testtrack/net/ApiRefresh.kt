@@ -40,7 +40,28 @@ internal object ApiRefresh {
         when (quietly(used)) {
             Swap.Ok -> true
             Swap.Dead -> false
-            Swap.Transient -> throw ApiError(503, "refresh_failed", "Could not reach the server. Try again in a moment.")
+            Swap.Transient -> throw (pausedWith ?: ApiError(503, "refresh_failed", "Could not reach the server. Try again in a moment."))
+        }
+
+    /** How long after a swap that came to nothing no other is tried: each request would otherwise cost the server two more. */
+    internal const val COOLDOWN_MS = 30_000L
+
+    // Guarded by the lock every swap runs under (the error is read outside it).
+    private var pausedGeneration = -1L
+    private var pausedUntil = 0L
+
+    @Volatile private var pausedWith: ApiError? = null
+
+    /**
+     * What a refresh answered with [status] means. The server saying the pair is not good (401, 403,
+     * or any other refusal that repeating cannot change) is [Swap.Dead]; a request timeout, a limit
+     * (429), a server fault or anything unexpected is [Swap.Transient]. Pure, so it is tested on a desk.
+     */
+    internal fun outcomeOf(status: Int): Swap =
+        when {
+            status == 408 || status == 429 -> Swap.Transient
+            status in 400..499 -> Swap.Dead
+            else -> Swap.Transient
         }
 
     /** How long before it lapses a token already counts as due for a swap. */
@@ -83,6 +104,7 @@ internal object ApiRefresh {
     private fun now(): Swap {
         val generation = ApiSession.generation
         val token = ApiSession.refresh ?: return Swap.Dead
+        if (generation == pausedGeneration && System.currentTimeMillis() < pausedUntil) return Swap.Transient
         return try {
             val (status, text) =
                 Api.call(
@@ -95,18 +117,31 @@ internal object ApiRefresh {
             when {
                 status in 200..299 ->
                     if (ApiSession.remember(Api.json.decodeFromString<Tokens>(text), generation)) Swap.Ok else Swap.Dead
-                status == 401 -> {
-                    ApiSession.dropTokens(generation) // Refused, not unreachable: the pair is dead.
-                    Swap.Dead
+                else -> {
+                    val swap = outcomeOf(status)
+                    // A deleted account ends here too: failure() hands that on as a side effect.
+                    val error = Api.failure(status, text)
+                    if (swap == Swap.Dead) {
+                        ApiSession.dropTokens(generation) // Refused, not unreachable: the pair is dead.
+                    } else {
+                        // 429 says why, in its own words; the rest is just "could not reach".
+                        pause(generation, error.takeIf { status == 429 })
+                    }
+                    swap
                 }
-                status == 403 -> {
-                    Api.failure(status, text) // A deleted account ends here too.
-                    Swap.Dead
-                }
-                else -> Swap.Transient // 429, 5xx and the rest: the server did not say the pair is dead.
             }
         } catch (_: Exception) {
+            pause(generation, null)
             Swap.Transient
         }
+    }
+
+    private fun pause(
+        generation: Long,
+        because: ApiError?,
+    ) {
+        pausedGeneration = generation
+        pausedUntil = System.currentTimeMillis() + COOLDOWN_MS
+        pausedWith = because
     }
 }

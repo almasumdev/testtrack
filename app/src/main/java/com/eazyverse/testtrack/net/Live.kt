@@ -5,11 +5,14 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
@@ -23,6 +26,7 @@ import okhttp3.Request
 import okhttp3.Response
 import okhttp3.WebSocket
 import okhttp3.WebSocketListener
+import kotlin.random.Random
 
 /**
  * The server's live events, for whichever screen is showing.
@@ -56,7 +60,6 @@ object Live {
     private val wants = mutableMapOf<String, Set<String>>()
     private var wanted: Set<String> = emptySet()
     private var running: Job? = null
-    private var pinging: Job? = null
     private val sequences = mutableMapOf<String, Long>()
 
     // Told apart so that a drop we did not ask for is the only thing that makes screens read again.
@@ -81,6 +84,9 @@ object Live {
     /** The shortest pause before a reconnect, and the longest a growing one reaches. */
     internal const val MIN_PAUSE_MS = 2_000L
     internal const val MAX_PAUSE_MS = 60_000L
+
+    /** Up to this much is added to every reconnect pause, so a server restart does not bring every phone back at once. */
+    internal const val JITTER_MS = 1_000L
 
     /** A socket that stayed subscribed this long was healthy, so the pause after it starts over. */
     internal const val HEALTHY_MS = 30_000L
@@ -110,7 +116,6 @@ object Live {
     fun reset() {
         running?.cancel()
         running = null
-        pinging?.cancel()
         lostUnexpectedly = false
         socket?.close(1000, null)
         socket = null
@@ -139,7 +144,6 @@ object Live {
         wanted = emptySet()
         running?.cancel()
         running = null
-        pinging?.cancel()
         socket?.close(1000, null)
         socket = null
     }
@@ -168,11 +172,21 @@ object Live {
     /** Connect, and connect again after a drop, for as long as somebody is watching. */
     private suspend fun stay() {
         var pause = MIN_PAUSE_MS
+        val me = currentCoroutineContext().job
         // Ends by cancellation: [stop] and [watch] cancel this job, and every wait below is one.
         while (true) {
             val refused = authRefused
             authRefused = false
-            val token = freshToken(refused) ?: return
+            val token = freshToken(refused)
+            if (token == null) {
+                // No session. The slot is freed under the lock the sign-in observer takes, and the session
+                // is looked at again there: a sign-in that landed while the token was being read is not lost.
+                synchronized(this@Live) {
+                    if (running === me) running = null
+                    if (me.isActive && ApiSession.signedIn && wants.isNotEmpty()) connect()
+                }
+                return
+            }
             val closed = Job()
             // Per socket: when the server confirmed the subscription, and the code it closed with.
             var subscribedAt = 0L
@@ -264,24 +278,31 @@ object Live {
                         closed.complete()
                     }
                 }
-            // Set under the lock the callbacks take, so none can run before it is the current one.
+            // Set under the lock the callbacks take, so none can run before it is the current one. A
+            // cancelled stay (stop or a changed set ran meanwhile) must not open a socket nobody owns.
             val opened =
                 synchronized(this@Live) {
+                    me.ensureActive()
                     Api.http.newWebSocket(request, listener).also { socket = it }
                 }
-            pinging?.cancel()
-            pinging =
+            val pinger =
                 scope.launch {
                     while (isActive) {
                         delay(30_000)
                         opened.send("ping")
                     }
                 }
-            closed.join()
-            pinging?.cancel()
+            try {
+                closed.join()
+            } finally {
+                // Cancelled or ended: nothing of this socket outlives its stay.
+                pinger.cancel()
+                synchronized(this@Live) { if (socket === opened) socket = null }
+                opened.cancel()
+            }
             val stayed = if (subscribedAt > 0) SystemClock.elapsedRealtime() - subscribedAt else null
             val wait = pauseAfter(pause, stayed, closeCode)
-            delay(wait)
+            delay(wait + Random.nextLong(JITTER_MS))
             pause = (wait * 2).coerceAtMost(MAX_PAUSE_MS)
         }
     }

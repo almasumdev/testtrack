@@ -145,6 +145,7 @@ class FeedbackWatch(
 
         if (Session.emailOn(context) != account) return
         prefs.edit {
+            remove(LEGACY_STARTED)
             putString(KEY_STARTED, account)
             putStringSet(KEY_WAITING, waiting.map { it.id }.toSet())
             putStringSet(KEY_WARNED, nowWarned.intersect(waiting.map { it.id }.toSet()))
@@ -156,7 +157,10 @@ class FeedbackWatch(
     companion object {
         private const val WORK_NAME = "feedback_watch"
         private const val PREFS = "feedback_watch"
-        private const val KEY_STARTED = "started"
+        private const val KEY_STARTED = "started_account"
+
+        /** Older builds kept a Boolean under this key; reading it as a string threw. Never read now, removed on the first pass. */
+        private const val LEGACY_STARTED = "started"
         private const val KEY_WAITING = "waiting"
         private const val KEY_WARNED = "warned"
         private const val KEY_CASES = "cases"

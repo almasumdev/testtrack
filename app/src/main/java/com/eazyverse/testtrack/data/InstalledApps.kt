@@ -3,14 +3,11 @@ package com.eazyverse.testtrack.data
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.graphics.drawable.Drawable
+import android.graphics.Bitmap
 import android.os.Build
-import android.util.LruCache
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -58,7 +55,6 @@ object InstalledApps {
      * holding the same answer it cached before they left: not installed. Hence [refresh].
      */
     private val infoCache = ConcurrentHashMap<String, Info>()
-    private val iconCache = mutableMapOf<String, Drawable?>()
 
     /**
      * Bumped whenever a cached answer actually changes.
@@ -72,49 +68,28 @@ object InstalledApps {
     /** Read this as a `remember` key to be re-run when the answers move. */
     val revision: Int get() = generation
 
-    /** The launcher icon, which is what makes a row recognisable at a glance. */
-    fun icon(
-        context: Context,
-        pkg: String,
-    ): Drawable? =
-        iconCache.getOrPut(pkg) {
-            runCatching { context.packageManager.getApplicationIcon(pkg) }.getOrNull()
-        }
+    /**
+     * Moves for one package when its answer really changed (installed, removed, updated). The
+     * icon cache above this layer keys on it, so one app changing drops that app's pictures and
+     * no other's.
+     */
+    private val iconStamps = ConcurrentHashMap<String, Int>()
+
+    fun iconStamp(pkg: String): Int = iconStamps[pkg] ?: 0
 
     /**
-     * The same icon as a bitmap, rasterised once.
+     * The launcher icon drawn into a [px] square, or null when the app is not on the phone or its
+     * icon cannot be drawn. Blocking: call it off the main thread.
      *
-     * [icon] caches the drawable, which is the cheap half. The expensive half is turning an
-     * adaptive icon into pixels, and that was happening per row per screen because the only thing
-     * holding the result was a `remember` inside one composable. A list that recycles its rows
-     * throws those away exactly when a tester is scrolling.
-     *
-     * Bounded, unlike the drawable cache above it, because these are pixels. Four megabytes is
-     * comfortably more icons than a phone has apps under test.
+     * A drawable is asked for afresh each time rather than kept: a shared one is mutated by
+     * drawing (its bounds), and rows are rasterised on several threads at once. The pixels are
+     * kept by the one cache that draws them, sized to what is drawn, not here.
      */
     fun iconBitmap(
         context: Context,
         pkg: String,
-    ): ImageBitmap? {
-        bitmapCache[pkg]?.let { return it }
-        val drawable = icon(context, pkg) ?: return null
-        val bitmap =
-            runCatching {
-                val w = drawable.intrinsicWidth.takeIf { it > 0 } ?: 108
-                val h = drawable.intrinsicHeight.takeIf { it > 0 } ?: 108
-                drawable.toBitmap(w, h).asImageBitmap()
-            }.getOrNull() ?: return null
-        bitmapCache.put(pkg, bitmap)
-        return bitmap
-    }
-
-    private val bitmapCache =
-        object : LruCache<String, ImageBitmap>(4 * 1024 * 1024) {
-            override fun sizeOf(
-                key: String,
-                value: ImageBitmap,
-            ) = value.width * value.height * 4
-        }
+        px: Int,
+    ): Bitmap? = runCatching { context.packageManager.getApplicationIcon(pkg).toBitmap(px, px) }.getOrNull()
 
     fun cachedInfo(
         context: Context,
@@ -166,11 +141,9 @@ object InstalledApps {
             val fresh = info(context, pkg)
             if (fresh != infoCache[pkg]) {
                 infoCache[pkg] = fresh
-                // The icon could not be read while the app was absent, so a null was cached for
-                // it. Dropping that is what lets the row stop being a grey placeholder. The
-                // rasterised copy goes with it, or the row keeps drawing the old app's icon.
-                iconCache.remove(pkg)
-                bitmapCache.remove(pkg)
+                // Its icon may be new, or has appeared where there was none: only this package's
+                // pictures are dropped, and the rows redraw from the moved generation below.
+                iconStamps.merge(pkg, 1, Int::plus)
                 moved = true
             }
         }

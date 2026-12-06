@@ -18,7 +18,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -115,7 +114,6 @@ private fun StepButton(
     val t = Tt.colors
     Box(
         Modifier
-            .minimumInteractiveComponentSize()
             .size(36.dp)
             .clip(CircleShape)
             .background(t.tile)

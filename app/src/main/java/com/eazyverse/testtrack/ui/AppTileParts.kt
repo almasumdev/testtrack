@@ -19,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -220,7 +219,6 @@ internal fun ProblemMark(
     val soft = if (warnOnly) t.warnBg else t.badBg
     Box(
         modifier
-            .minimumInteractiveComponentSize()
             .size(32.dp)
             .clip(CircleShape)
             .background(if (open) soft else Color.Transparent)

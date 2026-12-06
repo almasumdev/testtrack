@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -27,7 +28,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.SubcomposeAsyncImage
 import com.eazyverse.testtrack.ui.theme.Tt
-import com.eazyverse.testtrack.viewmodel.IconLoader
 import androidx.compose.foundation.Image as ComposeImage
 
 // ---- marks -------------------------------------------------------------------------------
@@ -57,11 +57,15 @@ fun AppIcon(
     // The revision is a key here too. An app that was absent has no icon, and without this the row
     // stays a grey placeholder for the rest of the session after it is installed.
     val revision = IconLoader.revision
+    // Drawn at the size it is shown, so a list of rows holds small pictures rather than the
+    // launcher's full-size ones.
+    val px = with(LocalDensity.current) { size.roundToPx() }.coerceAtLeast(1)
     // Decoded and measured off the main thread: the lettered square stands in until it is ready,
-    // and one seen before comes straight from memory.
-    var icon by remember(pkg, revision) { mutableStateOf(IconLoader.cachedIcon(pkg, revision)) }
-    LaunchedEffect(pkg, revision) {
-        if (icon == null) icon = IconLoader.icon(context, pkg, revision)
+    // and one seen before comes straight from memory. What is showing stays until the new answer
+    // is in, so a redraw of the list never flashes every icon back to its letter.
+    var icon by remember(pkg) { mutableStateOf(IconLoader.cachedIcon(pkg, px)) }
+    LaunchedEffect(pkg, revision, px) {
+        icon = IconLoader.cachedIcon(pkg, px) ?: IconLoader.icon(context, pkg, px)
     }
     val shape = RoundedCornerShape(size * 0.3f)
 

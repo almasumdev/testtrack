@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.ui
 
 import android.content.Context
+import com.eazyverse.testtrack.viewmodel.ReviewMoment
 
 /*
  * What the Crew tab reads off its view model: counts and lists worked out from the crews it holds.
@@ -49,6 +50,17 @@ val CrewViewModel.sentBack: List<CrewSeat>
 /** How many runs are going, which is what the nightly figure is made of. */
 val CrewViewModel.running: Int
     get() = crews.count { it.phase == CrewPhase.RUN }
+
+/** The value moments a fresh answer can show: only fresh answers count. */
+internal fun CrewViewModel.noteMoments(context: Context) {
+    // A test cycle completed is TestTrack's value moment.
+    ReviewMoment.noteFinished(context, crews.filter { it.phase == CrewPhase.RECORD && !it.out }.map { it.id }.toSet())
+    // So is a seat that got every tix back. Unknown amounts (-1, older server) never count.
+    if (!signedOut) {
+        val refunded = crews.mapNotNull { it.mine }.filter { it.charged > 0 && it.refunded >= it.charged }
+        ReviewMoment.noteRefunded(context, refunded.map { it.id }.toSet())
+    }
+}
 
 /** Rows and rounds share the same install state, including gallery and dev demo overrides. */
 fun CrewViewModel.isInstalled(

@@ -20,7 +20,6 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import coil.size.Size
 import coil.transform.Transformation
-import java.util.WeakHashMap
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
 import android.graphics.Color as AndroidColor
@@ -157,14 +156,6 @@ internal fun iconFit(bitmap: Bitmap): IconFit {
         if (readable !== bitmap) readable.recycle()
     }
 }
-
-private val installedFits = WeakHashMap<Bitmap, IconFit>()
-
-/** Installed icon bitmaps are immutable to the UI and shared across crew rows. */
-internal fun installedIconFit(bitmap: Bitmap): IconFit =
-    synchronized(installedFits) {
-        installedFits.getOrPut(bitmap) { iconFit(bitmap) }
-    }
 
 /** [bitmap] cut down to [box]. */
 internal fun cropIcon(

@@ -221,10 +221,12 @@ class FeedViewModel : ViewModel() {
                 // The posts come either way. Everything after them is about one account, so a
                 // stranger gets the feed and nothing else, rather than an error page in front of
                 // content the server was perfectly willing to hand over. A session that could not
-                // be made (no connection) is not a stranger: only the personal parts skip, and it is raised last.
+                // be made (no connection, a refused exchange) is not a stranger: it is raised before any
+                // request, since posts fetched without a token would replace what the member has.
                 val session = attempt { ApiAuth.ensure(context) }
-                val named = session.getOrDefault(false)
-                if (newest() && session.isSuccess) signedOut = !named
+                session.exceptionOrNull()?.let { throw it }
+                val named = session.getOrThrow()
+                if (newest()) signedOut = !named
                 coroutineScope { fetch(context, parts, named, load, session) }
                 if (newest()) offline = false
             } catch (e: ApiError) {
