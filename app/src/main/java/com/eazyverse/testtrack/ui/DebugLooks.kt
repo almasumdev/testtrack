@@ -24,6 +24,14 @@ object DebugLooks {
 
     val showRatingAsk: Boolean get() = BuildConfig.DEBUG && SHOW_RATING_ASK
 
+    /**
+     * Show the how-to welcome popup on every start, skipping the new-user, snooze and never checks,
+     * so it can be looked at with any account. Set back to false when done.
+     */
+    private const val SHOW_HOWTO_WELCOME = true
+
+    val showHowToWelcome: Boolean get() = BuildConfig.DEBUG && SHOW_HOWTO_WELCOME
+
     /** Temporary Crew UI preview: only seeded member apps, only a debug build on dev. */
     private const val CREW_DEMO_INSTALLED = true
 

@@ -234,7 +234,7 @@ fun MainShell(
     // A crew seat on the account: the header's open crew, or any crew this account has a seat in.
     val seated = hudVm.openCrew != null || crews.crews.any { it.mine != null }
     LaunchedEffect(feedAnswered, feedInvolved, seated) {
-        if (feedAnswered) HowToCards.retirePopup(context, System.currentTimeMillis(), feedInvolved, seated)
+        if (feedAnswered && !DebugLooks.showHowToWelcome) HowToCards.retirePopup(context, System.currentTimeMillis(), feedInvolved, seated)
     }
     LaunchedEffect(feedAnswered, hudVm.signedOut) {
         if (!feedAnswered || hudVm.signedOut || HowToCards.handledThisStart) return@LaunchedEffect
@@ -243,6 +243,11 @@ fun MainShell(
         if (!feedAnswered || hudVm.signedOut || HowToCards.handledThisStart) return@LaunchedEffect
         // Decided for this start from here, shown or not: it is never tried again until the next one.
         HowToCards.handledThisStart = true
+        // Debug preview: no checks and no prefs written, so any account sees it on every start.
+        if (DebugLooks.showHowToWelcome) {
+            welcome = true
+            return@LaunchedEffect
+        }
         val now = System.currentTimeMillis()
         val somethingUp =
             ratingAsk || asking != null || restartAsking || adding || seating || pickingFeedback || feedNotifyOffer
