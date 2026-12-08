@@ -36,7 +36,7 @@ data class Tokens(
     val starter: String = "none",
     /** Sign-in only: linked (this new account came in through an invite) or none. */
     val invite: String = "none",
-    /** The tix the invite pays this account once its first crew starts. Only with linked. */
+    /** The tix the invite pays this account once its first crew finishes. Only with linked. */
     @SerialName("invite_tix") val inviteTix: Int = 0,
 )
 

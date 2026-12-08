@@ -69,7 +69,11 @@ fun BlockedMembersBody(
         val page = Modifier.fillMaxSize().padding(padding)
         when {
             members == null && failed != null -> Box(page) { RobotOffline("Blocked members didn't load", onRetry = onRetry) }
-            members == null -> Box(page) { BlockedLoading() }
+            members == null ->
+                PeopleRowsLoading(
+                    "Loading blocked members",
+                    page.padding(start = Gutter, end = Gutter, top = 8.dp),
+                )
             members.isEmpty() ->
                 Box(page) {
                     RobotState(
@@ -114,16 +118,15 @@ private fun BlockedRow(
     )
 }
 
-/** Four rows on their way: a face, a name and the line under it, and the button's place. */
+/** Rows on their way: a face, a name and the line under it, and the button's place. */
 @Composable
-private fun BlockedLoading() {
-    Column(
-        Modifier
-            .fillMaxSize()
-            .padding(start = Gutter, end = Gutter, top = 8.dp)
-            .semantics(mergeDescendants = true) { contentDescription = "Loading blocked members" },
-    ) {
-        repeat(4) { i ->
+internal fun PeopleRowsLoading(
+    description: String,
+    modifier: Modifier = Modifier,
+    rows: Int = 4,
+) {
+    Column(modifier.semantics(mergeDescendants = true) { contentDescription = description }) {
+        repeat(rows) { i ->
             if (i > 0) Spacer(Modifier.height(8.dp))
             CrewCard(padding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

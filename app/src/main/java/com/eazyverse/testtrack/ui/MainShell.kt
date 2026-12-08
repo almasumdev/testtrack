@@ -92,6 +92,7 @@ fun MainShell(
     onCheck: (String) -> Unit = {},
     onOpenAbout: () -> Unit = {},
     onOpenBlocked: () -> Unit = {},
+    onOpenInvites: () -> Unit = {},
     /** A crew's own page, its chat from the chat mark on its tile, and a private test's page. */
     onOpenCrew: (String) -> Unit = {},
     onOpenChat: (String) -> Unit = {},
@@ -374,6 +375,7 @@ fun MainShell(
                                             notifications = Session.notificationsGranted,
                                             onAbout = onOpenAbout,
                                             onBlocked = onOpenBlocked,
+                                            onInvites = onOpenInvites,
                                             onSignIn = {
                                                 asking = RecordReason
                                             },

@@ -173,7 +173,7 @@ internal fun InvitedCard(tix: Int) {
         icon = Lucide.Ticket,
         tone = Tone.OK,
         title = "You were invited",
-        body = "You get $tix tix when your first crew starts.",
+        body = "You get $tix tix when your first crew finishes.",
     )
 }
 

@@ -65,6 +65,7 @@ fun MeScreen(
     notifications: Boolean = false,
     onAbout: () -> Unit = {},
     onBlocked: () -> Unit = {},
+    onInvites: () -> Unit = {},
     vm: MeViewModel = viewModel(),
     invite: InviteViewModel = viewModel(),
 ) {
@@ -97,16 +98,8 @@ fun MeScreen(
         onAbout = onAbout,
         onBlocked = onBlocked,
         invite = invite.row,
-        onInvite = {
-            scope.launch {
-                val text = invite.shareText(context, signedIn = !vm.signedOut)
-                if (text == null) {
-                    Snacks.show(Snack("Your invite link didn't load. Try again.", SnackTone.ERROR))
-                } else {
-                    shareText(context, "Invite a developer", text)
-                }
-            }
-        },
+        onInvite = { scope.launch { shareInviteLink(context, invite, signedIn = !vm.signedOut) } },
+        onInvites = onInvites,
         onRetry = { vm.load(context) },
         group = membership.member,
         // Joined, it opens the group itself; otherwise the check, and the way to join.
@@ -167,6 +160,7 @@ fun MeBody(
     onGroup: () -> Unit = {},
     invite: InviteRow? = null,
     onInvite: () -> Unit = {},
+    onInvites: () -> Unit = {},
     onRetry: () -> Unit = {},
     /** Under the settings, for the debug section; nothing in a release build. */
     debug: @Composable () -> Unit = {},
@@ -237,6 +231,7 @@ fun MeBody(
                 onBlocked = onBlocked,
                 invite = invite,
                 onInvite = onInvite,
+                onInvites = onInvites,
             )
         }
         item { debug() }

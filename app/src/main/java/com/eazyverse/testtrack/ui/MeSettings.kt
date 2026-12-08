@@ -59,6 +59,7 @@ internal fun MeSettings(
     onBlocked: () -> Unit,
     invite: InviteRow? = null,
     onInvite: () -> Unit = {},
+    onInvites: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val links = LocalUriHandler.current
@@ -100,7 +101,7 @@ internal fun MeSettings(
 
         AppearanceGroup()
 
-        SupportGroup(onAbout, invite, onInvite)
+        SupportGroup(onAbout, invite, onInvite, onInvites)
 
         SectionHeading("Account", top = MeHeadingTop, bottom = MeHeadingBottom)
         TileGroup(count = 3) { index ->
@@ -148,16 +149,17 @@ private fun stateLine(
 @Composable
 internal fun SupportGroup(
     onAbout: () -> Unit,
-    /** The invite row's line and terms; null signed out or before the server answers, when the row shares plainly. */
+    /** The invite row's line; null signed out or before the server answers, when the row shows its plain line. */
     invite: InviteRow? = null,
+    /** The plain share, which needs no account. */
     onInvite: () -> Unit = {},
+    /** Opens the Invite a developer page; null signed out, when the row shares plainly instead. */
+    onInvites: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val gold = Tt.colors.gold
     var videos by remember { mutableStateOf(false) }
     if (videos) HowToSheet(onDismiss = { videos = false })
-    var terms by remember { mutableStateOf(false) }
-    if (terms && invite != null) InviteSheet(invite, onDismiss = { terms = false }, onShare = onInvite)
     Column {
         SectionHeading("Support", top = MeHeadingTop, bottom = MeHeadingBottom)
         // Left out on a phone with no mail app, where it could only open a dead end.
@@ -202,14 +204,14 @@ internal fun SupportGroup(
                         openPlayListing(context)
                     }
                 SupportRow.INVITE ->
-                    // With the terms known, they are read first; without them there is nothing
-                    // to promise, so it goes straight to the plain share.
+                    // Signed in it opens the page, whether or not the server has answered yet; signed
+                    // out there is no page, so it goes straight to the plain share.
                     TileRow(
                         Lucide.UserPlus,
                         "Invite a developer",
-                        subtitle = invite?.line ?: "Send TestTrack to a developer friend",
-                        end = RowEnd.OUT,
-                    ) { if (invite != null) terms = true else onInvite() }
+                        subtitle = invite?.line ?: "Share TestTrack with other developers",
+                        end = if (onInvites != null) RowEnd.PAGE else RowEnd.OUT,
+                    ) { onInvites?.invoke() ?: onInvite() }
                 SupportRow.FEEDBACK ->
                     TileRow(
                         Lucide.MessageSquare,

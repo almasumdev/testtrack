@@ -70,7 +70,7 @@ fun inviteShareText(
 ): String {
     val intro = "I use TestTrack to run Google Play closed tests with other developers."
     return if (rewardNew != null) {
-        "$intro Join with my link and you get $rewardNew tix when your first crew starts: $link"
+        "$intro Join with my link and you get $rewardNew tix when your first crew finishes: $link"
     } else {
         "$intro Get it here: $link"
     }

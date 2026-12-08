@@ -76,7 +76,7 @@ class InviteLinkTest {
     fun shareTextWithRewardNamesTheTixAndTheLink() {
         val link = inviteLink(pkg, "ABCD2345")
         val text = inviteShareText(link, 50)
-        assertTrue(text.contains("you get 50 tix when your first crew starts"))
+        assertTrue(text.contains("you get 50 tix when your first crew finishes"))
         assertFalse(text.contains("we both"))
         assertTrue(text.endsWith(link))
     }

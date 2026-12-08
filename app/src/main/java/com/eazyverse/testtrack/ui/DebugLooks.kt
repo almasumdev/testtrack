@@ -1,6 +1,9 @@
 package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.BuildConfig
+import com.eazyverse.testtrack.domain.InviteStatus
+import com.eazyverse.testtrack.domain.InvitedPerson
+import java.time.Instant
 
 /**
  * Debug-only switches for looking at states that are normally gone too fast to see.
@@ -33,8 +36,9 @@ object DebugLooks {
     val showHowToWelcome: Boolean get() = BuildConfig.DEBUG && SHOW_HOWTO_WELCOME
 
     /**
-     * Show the invite row, terms sheet and share text with sample numbers, and the "You were invited"
-     * card on the sign-in sheet, without a Google sign-in. Set back to false when done.
+     * Show the invite row, the Invite a developer page with a sample list (one person per status)
+     * and share text with sample numbers, and the "You were invited" card on the sign-in sheet,
+     * without a Google sign-in. Set back to false when done.
      */
     private const val SHOW_INVITE_PREVIEW = false
 
@@ -52,4 +56,38 @@ object DebugLooks {
         } else {
             null
         }
+}
+
+/** Sample people for the debug-only invite preview, one per status, newest first. */
+internal fun invitePreviewPeople(now: Instant): List<InvitedPerson> {
+    val day = 86_400L
+
+    fun person(
+        name: String,
+        status: InviteStatus,
+        joinedDaysAgo: Long,
+        deadlineInDays: Long = 30,
+        crewDay: Int? = null,
+        youGot: Int = 0,
+    ) = InvitedPerson(
+        id = name,
+        name = name,
+        photo = "",
+        joinedAt = now.minusSeconds(joinedDaysAgo * day),
+        deadline = now.plusSeconds(deadlineInDays * day),
+        status = status,
+        youGot = youGot,
+        theyGot = if (status == InviteStatus.PAID || status == InviteStatus.THEM_ONLY) 50 else 0,
+        crewDay = crewDay,
+    )
+    return listOf(
+        person("Rafi Ahmed", InviteStatus.WAITING, 3, deadlineInDays = 57),
+        person("Nadia Karim", InviteStatus.IN_CREW, 9, crewDay = 4),
+        person("Maya Lin", InviteStatus.PAID, 18, youGot = 50),
+        person("Jon Berg", InviteStatus.THEM_ONLY, 25),
+        person("Sam Ortiz", InviteStatus.NOT_FINISHED, 31),
+        person("Lee Chan", InviteStatus.EXPIRED, 70),
+        person("Ana Silva", InviteStatus.NOT_COUNTED, 90),
+        person("Deleted account", InviteStatus.GONE, 50),
+    )
 }

@@ -38,6 +38,9 @@ object Routes {
     /** The members you blocked, from Settings. */
     const val BLOCKED = "blocked-members"
 
+    /** Invite a developer, from the You page: the invite figures, the people invited and how invites pay. */
+    const val INVITES = "invites"
+
     /** Asking for feedback on an app from My apps. */
     const val ASK_APP = "ask/{app}"
 

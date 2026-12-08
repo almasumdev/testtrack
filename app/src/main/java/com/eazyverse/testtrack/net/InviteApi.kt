@@ -8,22 +8,24 @@ import kotlinx.serialization.Serializable
  * change there needs no app build. See the backend's app/schemas/invite.py.
  */
 
-/** Their code, the tix each side gets, the sender's cap, and how many rewards the cap has used. */
+/** Their code, the tix each side gets, and how their invites stand. Old cap fields are ignored. */
 @Serializable
 data class InviteInfo(
     val code: String = "",
     @SerialName("reward_new") val rewardNew: Int = 0,
     @SerialName("reward_inviter") val rewardInviter: Int = 0,
-    @SerialName("monthly_cap") val monthlyCap: Int = 0,
-    @SerialName("paid_recent") val paidRecent: Int = 0,
-    /** Invites that joined and have not started a crew yet. */
-    val waiting: Int = 0,
-    /** The rolling days the cap counts over; the server's default until it sends it. */
-    @SerialName("cap_days") val capDays: Int = 30,
-    /** Days a new member has to start a crew; the server's default until it sends it. */
+    /** Days a new member has to start a first crew; the server's default until it sends it. */
     @SerialName("start_days") val startDays: Int = 60,
+    /** How long a crew runs; the server's default until it sends it. */
+    @SerialName("crew_days") val crewDays: Int = 14,
     /** Everyone who joined from this member's link. */
     val invited: Int = 0,
+    /** Invites that joined and have no crew running yet. */
+    val waiting: Int = 0,
+    /** Invites whose first crew is running now. */
+    @SerialName("in_crew") val inCrew: Int = 0,
+    /** The tix this member has been paid for invites. */
+    val earned: Int = 0,
 )
 
 /** One person who joined from the member's link, and where their invite stands. */
@@ -35,6 +37,9 @@ data class InvitedWire(
     @SerialName("joined_at") val joinedAt: String = "",
     val deadline: String = "",
     val status: String = "",
+    /** The day of their crew, 1 to [crewDays], while the status is in_crew; otherwise null. */
+    @SerialName("crew_day") val crewDay: Int? = null,
+    @SerialName("crew_days") val crewDays: Int = 14,
     @SerialName("you_got") val youGot: Int = 0,
     @SerialName("they_got") val theyGot: Int = 0,
     @SerialName("closed_at") val closedAt: String? = null,

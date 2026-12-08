@@ -31,10 +31,12 @@ private val PREVIEW_INFO =
         code = "D2KYDAES",
         rewardNew = 50,
         rewardInviter = 50,
-        monthlyCap = 5,
-        paidRecent = 0,
-        capDays = 30,
         startDays = 60,
+        crewDays = 14,
+        invited = 7,
+        waiting = 1,
+        inCrew = 1,
+        earned = 150,
     )
 
 /**
@@ -54,12 +56,10 @@ class InviteViewModel : ViewModel() {
     val info: InviteInfo?
         get() = if (DebugLooks.showInvitePreview) PREVIEW_INFO else cached?.takeIf { it.uid == AuthRepo.uid }?.info
 
-    /** The row's line and terms, or null while signed out or before the server has answered. */
+    /** The row's line and the page's terms, or null while signed out or before the server has answered. */
     val row: InviteRow?
         get() =
-            info?.let {
-                inviteRow(it.rewardNew, it.rewardInviter, it.monthlyCap, it.paidRecent, it.capDays, it.startDays)
-            }
+            info?.let { inviteRow(it.rewardNew, it.startDays) }
 
     fun load(context: Context) {
         val uid = AuthRepo.uid

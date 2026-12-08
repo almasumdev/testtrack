@@ -1,9 +1,8 @@
 package com.eazyverse.testtrack.domain
 
-import com.eazyverse.testtrack.net.InvitedWire
-import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 
 /*
  * The "People you invited" list: where each invite stands, in one plain line. Pure, so the desk
@@ -11,15 +10,16 @@ import java.time.ZoneId
  */
 
 /** Where an invite stands. The server sends it as a lowercase word. */
-enum class InviteStatus { WAITING, PAID, LIMIT, THEM_ONLY, EXPIRED, NOT_COUNTED, GONE, OTHER }
+enum class InviteStatus { WAITING, IN_CREW, PAID, THEM_ONLY, NOT_FINISHED, EXPIRED, NOT_COUNTED, GONE, OTHER }
 
-/** The status for the server's word; anything new the server adds reads as [InviteStatus.OTHER]. */
+/** The status for the server's word; anything new or old the server sends reads as [InviteStatus.OTHER]. */
 fun inviteStatusOf(wire: String): InviteStatus =
     when (wire) {
         "waiting" -> InviteStatus.WAITING
+        "in_crew" -> InviteStatus.IN_CREW
         "paid" -> InviteStatus.PAID
-        "limit" -> InviteStatus.LIMIT
         "them_only" -> InviteStatus.THEM_ONLY
+        "not_finished" -> InviteStatus.NOT_FINISHED
         "expired" -> InviteStatus.EXPIRED
         "not_counted" -> InviteStatus.NOT_COUNTED
         "gone" -> InviteStatus.GONE
@@ -35,53 +35,58 @@ data class InvitedPerson(
     val status: InviteStatus,
     val youGot: Int,
     val theyGot: Int,
+    /** The day of their crew while [status] is in crew; null otherwise. */
+    val crewDay: Int? = null,
+    val crewDays: Int = 14,
 )
 
-fun InvitedWire.toPerson(): InvitedPerson =
-    InvitedPerson(
-        id = id,
-        name = name,
-        photo = photo,
-        joinedAt = instantOf(joinedAt),
-        deadline = instantOf(deadline),
-        status = inviteStatusOf(status),
-        youGot = youGot,
-        theyGot = theyGot,
-    )
-
-private const val DAY_SECONDS = 24 * 60 * 60L
-
-/** Whole days until [deadline], rounded up so the last hours still read as a day; never below 0. */
+/**
+ * Whole calendar days from today to the day of [deadline], in [zone]; never below 0. 0 is the last
+ * day, so a deadline that has just passed but is not yet closed reads the same.
+ */
 fun daysLeft(
     deadline: Instant,
     now: Instant,
+    zone: ZoneId = ZoneId.systemDefault(),
 ): Int {
-    val seconds = Duration.between(now, deadline).seconds
-    if (seconds <= 0) return 0
-    return ((seconds + DAY_SECONDS - 1) / DAY_SECONDS).toInt()
+    val days = ChronoUnit.DAYS.between(now.atZone(zone).toLocalDate(), deadline.atZone(zone).toLocalDate())
+    return days.coerceAtLeast(0).toInt()
 }
 
-/** The one line under a person's name. */
+/**
+ * The one line under a person's name. [startDays] is the days a new member has to start a first
+ * crew, for the expired line.
+ */
 fun invitedLine(
     p: InvitedPerson,
     now: Instant,
     zone: ZoneId = ZoneId.systemDefault(),
+    startDays: Int = 60,
 ): String =
     when (p.status) {
-        InviteStatus.WAITING -> {
-            val days = p.deadline?.let { daysLeft(it, now) } ?: 0
-            when {
-                days <= 0 -> "Waiting for a first crew"
-                days == 1 -> "Waiting for a first crew, 1 day left"
-                else -> "Waiting for a first crew, $days days left"
+        InviteStatus.WAITING ->
+            when (val days = p.deadline?.let { daysLeft(it, now, zone) }) {
+                null -> "Waiting for a crew"
+                0 -> "Waiting for a crew, last day"
+                1 -> "Waiting for a crew, 1 day left"
+                else -> "Waiting for a crew, $days days left"
             }
-        }
-        InviteStatus.PAID -> "Crew started, you got ${p.youGot} tix"
-        InviteStatus.LIMIT -> "Crew started. You were at your invite limit"
-        InviteStatus.THEM_ONLY -> "Crew started. Only they got tix"
-        InviteStatus.EXPIRED ->
-            p.deadline?.let { "No crew started by ${shortDate(it, zone)}" } ?: "No crew was started"
-        InviteStatus.NOT_COUNTED -> "This invite didn't qualify"
-        InviteStatus.GONE -> "Account closed"
+        InviteStatus.IN_CREW ->
+            p.crewDay?.let { "In a crew, day $it of ${p.crewDays}" } ?: "In a crew"
+        InviteStatus.PAID -> "Paid. You got ${p.youGot} tix"
+        InviteStatus.THEM_ONLY -> "Crew finished. Only they got tix"
+        InviteStatus.NOT_FINISHED -> "Crew didn't finish"
+        InviteStatus.EXPIRED -> "Expired. No crew in $startDays days"
+        InviteStatus.NOT_COUNTED -> "Didn't count. No tix were paid"
+        InviteStatus.GONE -> "Left TestTrack"
         InviteStatus.OTHER -> "Joined from your link"
     }
+
+/**
+ * How many characters of a [line] are its state word, to draw in the state's colour: up to the
+ * first comma or full stop ("Paid", "Waiting for a crew"), or all of it when it has neither.
+ */
+fun invitedLead(line: String): Int {
+    val at = line.indexOfFirst { it == ',' || it == '.' }
+    return if (at < 0) line.length else at
+}

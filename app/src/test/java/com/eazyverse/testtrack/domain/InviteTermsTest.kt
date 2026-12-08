@@ -1,104 +1,65 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.net.InviteInfo
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class InviteTermsTest {
-    private fun row(
-        paidRecent: Int = 0,
-        rewardInviter: Int = 50,
-        invited: Int = 0,
-        waiting: Int = 0,
-    ) = inviteRow(
-        rewardNew = 50,
-        rewardInviter = rewardInviter,
-        monthlyCap = 5,
-        paidRecent = paidRecent,
-        capDays = 30,
-        startDays = 60,
-        invited = invited,
-        waiting = waiting,
-    )
+    private val row = inviteRow(rewardNew = 50, startDays = 60)
 
     @Test
-    fun equalRewardsSayTheyGetTixAndSoCanYou() {
-        assertEquals("They get 50 tix when their first crew starts, and so can you", row().line)
+    fun rowSaysYouBothGetTixWhenTheirFirstCrewFinishes() {
+        assertEquals("You both get 50 tix when their first crew finishes", row.line)
     }
 
     @Test
-    fun differentRewardsNameBothAmounts() {
-        val r = row(rewardInviter = 30)
-        assertEquals("They get 50 tix when their first crew starts, and you can get 30", r.line)
-        assertTrue(
-            r.terms.any {
-                it.startsWith(
-                    "When their first crew starts, they get 50 tix, and you get 30 tix if you are under your invite limit.",
-                )
-            },
-        )
-    }
-
-    @Test
-    fun cappedRowOnlyPromisesTheFriend() {
-        assertEquals("Friends still get 50 tix when their first crew starts", row(paidRecent = 5).line)
-        assertEquals("They get 50 tix when their first crew starts, and so can you", row(paidRecent = 4).line)
-    }
-
-    @Test
-    fun termsStateEveryRulePlainly() {
-        val text = row().terms.joinToString("\n")
-        assertTrue(
-            text.contains(
-                "When their first crew starts, they get 50 tix, and so do you if you are under your invite limit.",
+    fun termsAreTheThreeLines() {
+        assertEquals(
+            listOf(
+                "Share your link with a developer who is new to TestTrack.",
+                "They sign up on a new phone and join their first crew within 60 days.",
+                "When that crew finishes with their app still in it, you both get 50 tix.",
             ),
+            row.terms,
         )
-        assertFalse(text.contains("You both get"))
-        assertTrue(text.contains("Installing or signing up earns nothing."))
-        assertTrue(text.contains("60 days"))
-        assertTrue(text.contains("at most 5 invites in any 30 days"))
-        assertTrue(text.contains("Each phone can be invited once."))
     }
 
     @Test
-    fun cappedTermsDoNotPromiseTheInviter() {
-        val text = row(paidRecent = 5).terms.joinToString("\n")
-        assertTrue(text.contains("When their first crew starts, they get 50 tix."))
-        assertFalse(text.contains("and so do you"))
+    fun numbersComeFromTheServer() {
+        val r = inviteRow(rewardNew = 30, startDays = 45)
+        assertTrue(r.line.contains("30 tix"))
+        assertTrue(r.terms[1].contains("within 45 days"))
+        assertTrue(r.terms[2].contains("you both get 30 tix"))
     }
 
     @Test
-    fun cappedTermsSayOnlyTheyGetTix() {
-        assertTrue(row(paidRecent = 5).terms.joinToString("\n").contains("only they get tix this time"))
-        assertFalse(row().terms.joinToString("\n").contains("only they get tix"))
+    fun nothingMentionsALimit() {
+        val text = (row.terms + row.line).joinToString("\n").lowercase()
+        assertFalse(text.contains("limit"))
+        assertFalse(text.contains("at most"))
+        assertFalse(text.contains("30 days"))
     }
 
     @Test
     fun copyHasNoDashesOrDots() {
-        val r = row()
-        for (text in r.terms + r.line) {
+        for (text in row.terms + row.line) {
             assertFalse(text.contains(0x2014.toChar()))
             assertFalse(text.contains(0xB7.toChar()))
         }
     }
 
     @Test
-    fun peopleIsNullWhenNobodyJoined() {
-        assertEquals(null, row().people)
-        assertEquals(null, row(invited = 0, waiting = 2).people)
-    }
-
-    @Test
-    fun peopleCountsJoinedAndWaiting() {
-        assertEquals("3 joined, 1 waiting for a first crew", row(invited = 3, waiting = 1).people)
-        assertEquals("2 joined", row(invited = 2, waiting = 0).people)
-    }
-
-    @Test
-    fun peopleLineHasNoDashesOrDots() {
-        val text = row(invited = 3, waiting = 1).people.orEmpty()
-        assertFalse(text.contains(0x2014.toChar()))
-        assertFalse(text.contains(0xB7.toChar()))
+    fun oldServerFieldsAreIgnoredAndNewOnesDefault() {
+        val json = Json { ignoreUnknownKeys = true }
+        val old = json.decodeFromString<InviteInfo>("""{"code":"ABCD2345","reward_new":50,"monthly_cap":5,"paid_recent":2,"cap_days":30}""")
+        assertEquals(50, old.rewardNew)
+        assertEquals(14, old.crewDays)
+        assertEquals(0, old.earned)
+        val now = json.decodeFromString<InviteInfo>("""{"crew_days":14,"in_crew":2,"earned":100,"invited":4}""")
+        assertEquals(2, now.inCrew)
+        assertEquals(100, now.earned)
     }
 }

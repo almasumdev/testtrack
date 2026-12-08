@@ -14,7 +14,9 @@ import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.ui.BlockedMembersScreen
 import com.eazyverse.testtrack.ui.CrewChatScreen
 import com.eazyverse.testtrack.ui.CrewViewModel
+import com.eazyverse.testtrack.ui.InvitesScreen
 import com.eazyverse.testtrack.viewmodel.CrewChatViewModel
+import com.eazyverse.testtrack.viewmodel.InviteViewModel
 
 /**
  * A crew's chat, on its own page over the crew's. It borrows the Crew tab's model from the home
@@ -40,6 +42,13 @@ internal fun NavGraphBuilder.chatRoutes(nav: NavHostController) {
 
     composable(Routes.BLOCKED) {
         Inset { BlockedMembersScreen(onBack = { nav.popBackStack() }) }
+    }
+
+    composable(Routes.INVITES) { entry ->
+        // The You page's invite model, borrowed so the figures and terms are already loaded.
+        val home = remember(entry) { runCatching { nav.getBackStackEntry(Routes.HOME) }.getOrNull() ?: entry }
+        val invite: InviteViewModel = viewModel(home)
+        Inset { InvitesScreen(onBack = { nav.popBackStack() }, invite = invite) }
     }
 }
 
