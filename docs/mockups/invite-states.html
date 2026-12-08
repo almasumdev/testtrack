@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>TestTrack: Invite a developer, every state</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+/* ---- page around the frames (not the app) ---- */
+body{margin:0;background:#0b0d10;color:#e6e9ee;font:15px/1.45 system-ui,Segoe UI,sans-serif;padding:28px 20px 80px}
+h1{font-size:26px;margin:0 0 6px;text-align:center}
+.lede{text-align:center;color:#9aa4b2;margin:0 auto 24px;max-width:760px}
+h2{font-size:19px;margin:42px 0 4px;padding-top:18px;border-top:1px solid #20262e}
+h2 small{color:#8d96a3;font-weight:400;font-size:14px;margin-left:8px}
+.row{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start;margin-top:10px}
+figure{margin:0;width:330px}
+.lab{font-weight:700;font-size:15px;margin-bottom:2px}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.c-real{background:#1d2a36;color:#9cc0dc}.c-new{background:#18332c;color:#8fdcc4}.c-today{background:#2b2a1f;color:#d9c27f}.c-sys{background:#272a30;color:#b5bcc5}
+.cap{color:#9aa4b2;font-size:13.5px;margin:3px 0 10px;min-height:38px}
+.ph{zoom:.8;border-radius:32px;outline:7px solid #23282f;overflow:hidden;position:relative;width:411px;height:891px}
+.strip{zoom:.8;border-radius:18px;outline:5px solid #23282f;overflow:hidden;position:relative;width:411px}
+.ph img.shot{width:411px;display:block}
+details{max-width:980px;margin:40px auto 0;color:#c4ccd6}
+details table{border-collapse:collapse;width:100%;font-size:13.5px}
+details td{border-top:1px solid #252b33;padding:6px 8px;vertical-align:top}
+details td:first-child{color:#8d96a3;width:220px}
+
+/* ---- app tokens (ui/theme/Tokens.kt, OceanDark / OceanLight) ---- */
+.dk{--bg:#0F1011;--text:#ECEEF0;--text2:#BCC1C6;--text3:#9DA3A9;--text4:#80878D;--glass:#1C1E20;--glass2:#292C2F;--hair:#2B2E32;--accent:#4A7290;--accentInk:#93B3CA;--tile:#2A2D31;--tileInk:#A2BED2;--ok:#83D8C4;--warn:#D8B774;--bad:#E4938A;--inverse:#E8EBEE;--onInverse:#15181A;--snackBad:#9E3B2E;--sheet:#1C1E20;--sheetLine:#2D3034;--ring:rgba(255,255,255,.16);--track:#2D3034;--cardLine:#2D3034;--primary:#93B3CA;--onPrimary:#0F1011;--badge:#4A7290;--scrim:rgba(0,0,0,.6);--skTint:rgba(147,179,202,.07);--gest:#e8e8e8}
+.lt{--bg:#F7FCFF;--text:#142F43;--text2:#203A4E;--text3:#223D50;--text4:#59758A;--glass:#F2F9FD;--glass2:#DFEDF6;--hair:#B7D1E2;--accent:#3A5B73;--accentInk:#22394B;--tile:#DCE6EE;--tileInk:#3A5B73;--ok:#246B59;--warn:#8A611C;--bad:#9E3B2E;--inverse:#172F42;--onInverse:#EFF7FC;--snackBad:#E4938A;--sheet:#FFFFFF;--sheetLine:#DCE8F0;--ring:rgba(20,47,67,.14);--track:#E4EEF4;--cardLine:#E1ECF3;--primary:#3A5B73;--onPrimary:#fff;--badge:#3A5B73;--scrim:rgba(20,34,48,.46);--skTint:rgba(34,57,75,.07);--gest:#1f1f1f}
+.scr{position:absolute;inset:0;background:var(--bg);color:var(--text);font-family:Barlow,sans-serif;overflow:hidden}
+.ms{font-family:'Material Symbols Outlined';line-height:1;display:inline-block}
+.sb{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 30px;font:400 15.5px Roboto,sans-serif;color:var(--text)}
+.sbr{display:flex;gap:5px;align-items:center}
+/* page bar (PageBar.kt): 48dp back button, arrow_back_ios_new, title 22/28 bold */
+.pb{height:64px;display:flex;align-items:center}
+.pb .bk{width:48px;height:48px;margin-left:4px;display:grid;place-items:center;color:var(--text)}
+.pb .t{font:700 22px/28px Barlow;color:var(--text);margin-left:4px}
+.clip{position:absolute;top:104px;left:0;right:0;bottom:0;overflow:hidden}
+.body{padding:0 16px 40px}
+/* tile row (TileRow.kt) */
+.tr{display:flex;align-items:center;min-height:60px;box-sizing:border-box;padding:12px 14px;border:1px solid var(--cardLine);border-radius:14px;background:var(--bg)}
+.it{width:36px;height:36px;border-radius:11px;background:var(--tile);color:var(--tileInk);display:grid;place-items:center;flex:none}
+.trc{flex:1;min-width:0;margin-left:14px}
+.trt{font:600 15px/19px Barlow;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trs{font:400 12.5px/17px Barlow;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trs b{font-weight:600}
+.tre{margin-left:10px;display:flex;color:var(--text4)}
+.dt{margin-left:12px;font:500 12.5px/16px Barlow;color:var(--text4);white-space:nowrap}
+.av{width:36px;height:36px;border-radius:50%;background:var(--tile);color:var(--tileInk);display:grid;place-items:center;font:600 16px Barlow;flex:none;box-sizing:border-box}
+.gap8>*+*{margin-top:8px}
+/* headings (SectionHeading) */
+.sh{display:flex;align-items:center;padding:22px 0 8px;font:700 16px/19px Barlow;color:var(--text)}
+.sh .sp{flex:1}
+.cb{margin-left:5px;min-width:20px;height:20px;box-sizing:border-box;padding:0 6px;border-radius:10px;background:var(--badge);color:#fff;font:600 12px/20px 'IBM Plex Mono',monospace;text-align:center}
+.tag{font:500 12.5px Barlow;color:var(--text3);padding-right:15px}
+.bul{font:400 13px/18px Barlow;color:var(--text2)}
+.bul+.bul{margin-top:8px}
+.btn{height:52px;border-radius:26px;background:var(--primary);color:var(--onPrimary);font:600 15px Barlow;display:flex;align-items:center;justify-content:center}
+.card{border:1px solid var(--cardLine);border-radius:14px;background:var(--bg);padding:14px 16px}
+.figs{display:flex}
+.fig{flex:1}
+.fig+.fig{border-left:1px solid var(--cardLine);padding-left:16px}
+.fv{font:700 19px/22px Barlow;font-feature-settings:'tnum';color:var(--text)}
+.fv small{font:600 13px Barlow;color:var(--text3);margin-left:3px}
+.fl{font:500 12px/14px Barlow;color:var(--text3);margin-top:4px}
+.lim{margin-top:12px;padding-top:11px;border-top:1px solid var(--cardLine);font:400 13px/18px Barlow;color:var(--text2)}
+.lim b{color:var(--warn);font-weight:600}
+.sk{background:linear-gradient(var(--skTint),var(--skTint)),var(--glass2);border-radius:6px}
+/* sheet (PickerSheet.kt) */
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--sheet);border-radius:22px 22px 0 0;box-shadow:0 -1px 0 var(--sheetLine);overflow:hidden;font-family:Barlow}
+.hdl{width:38px;height:4px;border-radius:2px;background:var(--text4);opacity:.5;margin:10px auto 16px}
+.shh{display:flex;align-items:center;gap:12px;padding:0 16px;margin-bottom:12px}
+.sht{font:700 17px/22px Barlow;color:var(--text)}
+.shb{padding:0 16px 44px}
+.gbar{position:absolute;bottom:12px;left:50%;margin-left:-54px;width:108px;height:4px;border-radius:2px;background:var(--gest);z-index:3}
+/* snack */
+.snack{position:absolute;left:16px;right:16px;background:var(--inverse);border-radius:14px;display:flex;align-items:flex-start;padding:0 16px 0 14px;color:var(--onInverse);font:500 15px/20px Barlow}
+.snack .m{margin-top:15px;color:var(--snackBad);display:flex}
+.snack .w{padding:15px 0 15px 12px}
+/* notice card (SignInParts.kt) */
+.nc{border:1px solid var(--cardLine);border-radius:14px;background:var(--bg);padding:14px}
+.nc .h{display:flex;align-items:center;gap:10px;font:600 15px/20px Barlow;color:var(--text)}
+.nc .tl{width:30px;height:30px;border-radius:9px;background:var(--tile);display:grid;place-items:center}
+.nc p{margin:9px 0 0;font:400 14px/20px Barlow;color:var(--text2)}
+.acct{height:63px;box-sizing:border-box;border:1px solid var(--cardLine);border-radius:14px;background:var(--sheet);display:flex;align-items:center;padding:0 14px}
+.acct .av{box-shadow:0 0 0 1px var(--ring);background:transparent;color:var(--text2)}
+.thin{height:4px;border-radius:2px;background:var(--track);position:relative;overflow:hidden}
+.thin:after{content:"";position:absolute;left:18%;width:38%;top:0;bottom:0;background:var(--primary);border-radius:2px}
+.rs{text-align:center;padding:0 24px}
+.rs .t{font:700 20px/25px Barlow;color:var(--text);margin-top:14px}
+.rs .l{font:400 14px/20px Barlow;color:var(--text2);margin:6px auto 0;max-width:300px}
+.empty{text-align:center;padding:16px 16px 14px}
+.empty .t{font:700 16px/19px Barlow;color:var(--text);margin-top:10px}
+.empty .l{font:400 13px/18px Barlow;color:var(--text2);margin:5px auto 0;max-width:300px;text-wrap:balance}
+/* android system bits (not app tokens) */
+.shade{position:absolute;inset:0;background:#141518;color:#e3e3e3;font-family:Roboto,sans-serif}
+.nt{margin:0 12px 6px;background:#2a2c30;border-radius:22px;padding:14px 16px 16px;display:flex;gap:12px}
+.nt .ai{width:30px;height:30px;border-radius:50%;background:#4A7290;display:grid;place-items:center;flex:none;color:#fff}
+.nt .ap{font-size:12.5px;color:#c4c7c5}
+.nt .tt{font-size:15px;font-weight:500;color:#e8e8e8;margin-top:2px}
+.nt .bb{font-size:14px;line-height:19px;color:#c4c7c5;margin-top:2px}
+</style></head><body>
+
+<h1>Invite a developer: every state</h1>
+<p class="lede">The You page row opens the Invite a developer page: totals, Share my link, the people you invited, then how invites pay. Dark theme unless it says Light. "Real screen" frames are debug build screenshots. The rest is drawn with the app's own tokens, type and components.</p>
+
+<div id="out"></div>
+
+<details><summary><b>New and changed words</b> (for the coder)</summary>
+<table id="words"></table>
+</details>
+
+<script>
+const S='invite-shots/', A='invite-states-assets/';
+const ic=(n,s=18,c)=>`<i data-lucide="${n}" style="width:${s}px;height:${s}px;${c?`color:${c};`:''}flex:none;display:block"></i>`;
+const ms=(n,s=24,fill=1)=>`<span class="ms" style="font-size:${s}px;font-variation-settings:'FILL' ${fill}">${n}</span>`;
+const sb=(t='11:34')=>`<div class="sb"><span>${t}</span><span class="sbr">${ms('wifi',18)}${ms('signal_cellular_4_bar',17)}${ms('battery_full',18)}</span></div>`;
+const pb=t=>`<div class="pb"><div class="bk">${ms('arrow_back_ios_new',22,0)}</div><div class="t">${t}</div></div>`;
+const it=(n,tone)=>`<div class="it" style="${tone?`color:${tone}`:''}">${ic(n,19)}</div>`;
+function row(o){
+  const lead=o.lead??it(o.icon);
+  const end=o.trail??(o.end==='out'?`<div class="tre">${ic('arrow-up-right',18)}</div>`:o.end==='page'?`<div class="tre">${ic('chevron-right',18)}</div>`:'');
+  return `<div class="tr">${lead}<div class="trc"><div class="trt">${o.title}</div>${o.sub!=null?`<div class="trs">${o.sub}</div>`:''}</div>${end}</div>`;
+}
+const st=(word,color,rest)=>`<b style="color:${color}">${word}</b>${rest}`;
+/* final status strings, one per server status */
+const STATUS={
+  waiting:d=>st('Waiting for a crew','var(--accentInk)',`, ${d} days left`),
+  paid:()=>st('Paid','var(--ok)','. You got 50 tix'),
+  limit:()=>st('At your limit','var(--warn)','. Only they got tix'),
+  expired:()=>st('Expired','var(--text2)','. No crew in 60 days'),
+  notCounted:()=>st("Didn't count",'var(--text2)','. No tix were paid'),
+  gone:()=>st('Left TestTrack','var(--text2)',' before their first crew'),
+};
+const person=(name,date,sub)=>row({lead:name==='Deleted account'?`<div class="av" style="color:var(--text4)">${ic('user-x',18)}</div>`:`<div class="av">${name[0]}</div>`,title:name,sub,trail:`<span class="dt">${date}</span>`});
+const heading=(t,count,tag)=>`<div class="sh"><span>${t}</span>${count!=null?`<span class="cb">${count}</span>`:''}<span class="sp"></span>${tag?`<span class="tag">${tag}</span>`:''}</div>`;
+const TERMS=[
+ 'Send your link to a developer friend.',
+ 'When their first crew starts, they get 50 tix, and so do you if you are under your invite limit. Installing or signing up earns nothing.',
+ 'They have 60 days after joining to start a crew.',
+ 'You can be paid for at most 5 invites in any 30 days. They still get their tix.',
+ 'Each phone can be invited once.'];
+const TERMS_CAP=[
+ 'Send your link to a developer friend.',
+ 'When their first crew starts, they get 50 tix. Installing or signing up earns nothing.',
+ 'They have 60 days after joining to start a crew.',
+ 'You can be paid for at most 5 invites in any 30 days. You have reached that for now, so only they get tix this time.',
+ 'Each phone can be invited once.'];
+const skBar=(w,h=11)=>`<div class="sk" style="width:${w};height:${h}px"></div>`;
+const shotBg=f=>`background:url(${S}${f}) top left/411px auto no-repeat`;
+const LINE={plain:'Share TestTrack with other developers',server:'You can both get 50 tix from their first crew',cap:'At your limit. Friends still get 50 tix'};
+const youRow=(f,sub,end)=>`<div class="scr dk" style="${shotBg(f)}"><div style="position:absolute;top:680px;left:16px;width:379px">${row({icon:'user-plus',title:'Invite a developer',sub,end})}</div></div>`;
+
+/* Today is 9 Dec. One inviter, one set of people.
+   Paid in the last 30 days (since 9 Nov): Jon (paid 12 Nov), Priya (paid 23 Nov), Maya (paid 30 Nov) = 3 of 5, 150 tix. */
+const LIST=[
+ ['Rafi Ahmed','6 Dec',STATUS.waiting(57)],
+ ['Maya Lin','21 Nov',STATUS.paid()],
+ ['Priya Nair','14 Nov',STATUS.paid()],
+ ['Jon Berg','3 Nov',STATUS.paid()],
+ ['Deleted account','20 Oct',STATUS.gone()],
+ ['Lee Chan','2 Sep',STATUS.expired()],
+ ['Ana Silva','15 Aug',STATUS.notCounted()],
+];
+/* Same member a week on: Ken and Omar also paid, so 5 of 5 (250 tix); Lena's crew then started at the cap.
+   First slot frees when Jon's reward (12 Nov) is 30 days old: 12 Dec. */
+const LIST_CAP=[
+ ['Rafi Ahmed','6 Dec',STATUS.waiting(57)],
+ ['Lena Park','1 Dec',STATUS.limit()],
+ ['Omar Haque','28 Nov',STATUS.paid()],
+ ['Ken Ito','26 Nov',STATUS.paid()],
+ ['Maya Lin','21 Nov',STATUS.paid()],
+ ['Priya Nair','14 Nov',STATUS.paid()],
+ ['Jon Berg','3 Nov',STATUS.paid()],
+ ['Deleted account','20 Oct',STATUS.gone()],
+ ['Lee Chan','2 Sep',STATUS.expired()],
+ ['Ana Silva','15 Aug',STATUS.notCounted()],
+];
+const summary=(earned,paid,cap)=>`<div class="card"><div class="figs">
+ <div class="fig"><div class="fv">${earned}<small>tix</small></div><div class="fl">Earned from invites</div></div>
+ <div class="fig"><div class="fv" ${cap?'style="color:var(--warn)"':''}>${paid} of 5</div><div class="fl">Paid in the last 30 days</div></div></div>
+ ${cap?`<div class="lim"><b>You're at your limit.</b> Friends you invite now still get 50 tix. You can be paid again from 12 Dec.</div>`:''}</div>`;
+const termsBlock=t=>heading('How invites pay')+t.map(x=>`<div class="bul">${x}</div>`).join('');
+const share=`<div style="height:12px"></div><div class="btn">Share my link</div>`;
+function invitesPage(o){
+  let c='';
+  if(o.state==='list'){
+    const L=o.cap?LIST_CAP:LIST;
+    c=summary(o.cap?250:150,o.cap?5:3,o.cap)+share+heading('People you invited',L.length,'Joined')
+      +`<div class="gap8">${L.map(p=>person(...p)).join('')}</div>`+termsBlock(o.cap?TERMS_CAP:TERMS);
+  } else if(o.state==='empty'){
+    c=`<div class="btn">Share my link</div>`+heading('People you invited')
+      +`<div class="card empty"><img src="${A}robot-empty.png" style="height:64px;display:block;margin:0 auto" alt=""><div class="t">No one yet</div><div class="l">When a friend signs up with your link, they show up here.</div></div>`
+      +termsBlock(TERMS);
+  } else if(o.state==='loading'){
+    c=`<div class="card"><div class="figs"><div class="fig">${skBar('46px',19)}<div style="height:6px"></div>${skBar('70%')}</div><div class="fig">${skBar('52px',19)}<div style="height:6px"></div>${skBar('80%')}</div></div></div>`
+      +share+heading('People you invited')
+      +`<div class="gap8">${[0,1,2,3,4].map(()=>`<div class="card" style="padding:12px 14px;display:flex;align-items:center"><div class="sk" style="width:36px;height:36px;border-radius:18px;flex:none"></div><div style="flex:1;margin-left:14px">${skBar('50%',15)}<div style="height:6px"></div>${skBar('72%',12)}</div><div style="margin-left:12px">${skBar('40px',12)}</div></div>`).join('')}</div>`;
+  } else if(o.state==='error'){
+    c=`<div class="rs" style="padding-top:170px"><img src="${A}robot-empty.png" style="height:120px;display:block;margin:0 auto" alt=""><div class="t">Your invites didn't load</div><div class="l">Check your connection, then try again.</div><div class="btn" style="margin:20px auto 0;width:200px">Try again</div></div>`;
+  }
+  const snack=o.snack?`<div class="snack" style="bottom:40px;z-index:2"><span class="m">${ic('circle-alert',18)}</span><span class="w">Your invite link didn't load. Try again.</span></div>`:'';
+  return `<div class="scr ${o.light?'lt':'dk'}">${sb()}${pb('Invite a developer')}<div class="clip"><div class="body" ${o.anchor!=null?`data-anchor="${o.anchor}"`:''}>${c}</div></div>${snack}${o.over||''}<div class="gbar"></div></div>`;
+}
+
+/* system share sheet, real crop from shot 10, over the page */
+const sharing=invitesPage({state:'list',over:`<div class="scrim" style="background:rgba(0,0,0,.55);z-index:4"></div><img src="${A}share-sheet-invite.png" style="position:absolute;left:0;bottom:0;width:411px;z-index:5" alt="">`});
+
+/* sign-in sheet after Google, drawn to the metrics of shot 11 */
+function signedIn(kind){
+  const card = kind==='starter' ? `<div style="height:14px"></div><div class="nc"><div class="h"><div class="tl" style="color:var(--warn)">${ic('ticket',16)}</div>Starter tix already used</div><p>Each phone gets 120 starter tix once, and this one already has. You start at 0 and earn tix by reviewing other apps.</p></div><div style="height:20px"></div><div class="btn">OK</div>`
+   : `<div style="height:14px"></div><div class="thin"></div>`;
+  const body=`<div style="height:8px"></div><div class="acct"><div class="av">N</div><div style="margin-left:12px;min-width:0"><div style="font:600 15px/20px Barlow;color:var(--text)">Nadia Karim</div><div style="font:400 13px/17px Barlow;color:var(--text4);letter-spacing:.3px">nadia.k.dev@gmail.com</div></div></div>${card}`;
+  return `<div class="scr dk" style="background:#060707"><div style="height:520px;${shotBg('05-signin-sheet.png')}"></div>${`<div class="sheet"><div class="hdl"></div><div class="shh">${it('check','var(--ok)')}<div class="sht">You're signed in</div></div><div class="shb">${body}</div><div class="gbar"></div></div>`}</div>`;
+}
+/* shot 11 with the account row showing the same new member as the inviter's list */
+const invitedReal=`<div class="scr dk" style="${shotBg('11-signin-invited-card.png')}"><div class="acct" style="position:absolute;top:611.5px;left:16px;width:379px"><div class="av">R</div><div style="margin-left:12px;min-width:0"><div style="font:600 15px/20px Barlow;color:var(--text)">Rafi Ahmed</div><div style="font:400 13px/17px Barlow;color:var(--text4);letter-spacing:.3px">rafi.builds@gmail.com</div></div></div></div>`;
+
+const note=(t,b,when)=>`<div class="nt"><div class="ai">${ic('ticket',16)}</div><div><div class="ap">TestTrack&nbsp;&nbsp;${when}</div><div class="tt">${t}</div><div class="bb">${b}</div></div></div>`;
+const shade=(cards,day='Wed, 9 Dec')=>`<div class="shade"><div style="padding:22px 26px 6px;font-size:44px">11:40</div><div style="padding:0 28px 22px;font-size:15px;color:#c4c7c5">${day}</div><div style="padding:0 28px 10px;font-size:14px;color:#c4c7c5;font-weight:500">Notifications</div>${cards}</div>`;
+
+const hud=`<div class="scr dk" style="position:relative;height:118px">
+ <img src="${A}robot-level.png" style="position:absolute;left:15px;top:9px;width:46.5px" alt="">
+ <div style="position:absolute;left:71px;top:18px"><div style="font:600 18px/22px Barlow">Level 4</div><div style="font:500 14px/18px Barlow;letter-spacing:.6px;color:var(--text2);margin-top:5px">20 exp to level 5</div></div>
+ <img src="${A}ticket.png" style="position:absolute;left:326px;top:26px;width:29px" alt="">
+ <div style="position:absolute;left:361px;top:28px;font:600 18px/24px Barlow;font-feature-settings:'tnum'">50</div>
+ <div style="position:absolute;right:14px;top:4px;font:800 14px/18px Barlow;color:var(--ok)">+50</div>
+ <div style="position:absolute;left:16px;right:16px;bottom:10px;font:400 12.5px Barlow;color:var(--text4)">The count rolls from 0 to 50 and +50 floats up in green. Already built.</div></div>`;
+const plus=`<span style="margin-left:12px;font:700 15px Barlow;color:var(--ok);font-feature-settings:'tnum'">+50</span>`;
+const ledger=`<div class="scr dk" style="position:relative;padding:14px 16px 16px">
+ <div class="gap8">${row({lead:it('ticket','var(--ok)'),title:'Joined by invite, first crew started',sub:'New member',trail:plus})}${row({lead:it('ticket','var(--ok)'),title:'Invited a developer who started a crew',sub:'Inviter',trail:plus})}</div>
+ <div style="font:400 12.5px/17px Barlow;color:var(--text4);margin-top:10px">Server ledger labels. The app has no tix history page, so members see these through the push and the +50. At the limit the inviter gets no line.</div></div>`;
+const lineStrip=`<div class="scr dk" style="position:relative;padding:14px 16px 16px">
+ <div style="font:500 12.5px Barlow;color:var(--text3);margin-bottom:6px">Before the server answers, and signed out</div>
+ ${row({icon:'user-plus',title:'Invite a developer',sub:LINE.plain,end:'page'})}
+ <div style="font:500 12.5px Barlow;color:var(--text3);margin:12px 0 6px">The server's line</div>
+ ${row({icon:'user-plus',title:'Invite a developer',sub:LINE.server,end:'page'})}
+ <div style="font:500 12.5px Barlow;color:var(--text3);margin:12px 0 6px">The server's line at the limit</div>
+ ${row({icon:'user-plus',title:'Invite a developer',sub:LINE.cap,end:'page'})}</div>`;
+
+const F=(lab,chip,cap,inner,strip)=>`<figure><div class="lab">${lab}${chip}</div><div class="cap">${cap}</div><div class="${strip?'strip':'ph'}">${inner}</div></figure>`;
+const C={real:'<span class="chip c-real">Real screen</span>',new:'<span class="chip c-new">New</span>',today:'<span class="chip c-today">Today</span>',sys:'<span class="chip c-sys">Android</span>'};
+const img=f=>`<img class="shot" src="${S}${f}" alt="">`;
+const sec=(h,sub,...f)=>`<h2>${h}<small>${sub}</small></h2><div class="row">${f.join('')}</div>`;
+
+let html='';
+html+=sec('1. The You page row','Inviter',
+ F('1a. Signed out',C.new,'Same default line. Tapping shares the plain link, no code.',`<div class="scr dk" style="${shotBg('03-you-signed-out.png')}"><div style="position:absolute;top:609px;left:16px;width:379px">${row({icon:'user-plus',title:'Invite a developer',sub:LINE.plain,end:'out'})}</div></div>`),
+ F('1b. Before the server answers',C.new,'The default line shows at once. Tapping opens the page.',youRow('01-you-invite-row.png',LINE.plain,'page')),
+ F('1c. Server line arrived',C.new,'The words simply swap. Short enough for one line.',youRow('01-you-invite-row.png',LINE.server,'page')),
+ F("1d. Today's line",C.real,'Cut short on a real phone. The new lines fit.',img('07-you-invite-row-sample.png')),
+ F('1e. The three lines',C.new,'All fit the row without cutting.',lineStrip,true)
+);
+html+=sec('2. The Invite a developer page','Inviter, opened from the row',
+ F('2a. With people',C.new,'Totals, Share my link, then each person and where they stand.',invitesPage({state:'list'})),
+ F('2b. Scrolled down',C.new,'The oldest invites, then how invites pay.',invitesPage({state:'list',anchor:3})),
+ F('2c. Light',C.new,'Same page in the light theme.',invitesPage({state:'list',light:true})),
+ F('2d. No one yet',C.new,'First visit. The terms are on screen before the first share.',invitesPage({state:'empty'})),
+ F('2e. Loading',C.new,'Skeleton rows while the list loads. Share works already.',invitesPage({state:'loading'})),
+ F("2f. Didn't load",C.new,'The robot and Try again, as on other pages.',invitesPage({state:'error'}))
+);
+html+=sec('3. Sharing the link','Inviter',
+ F('3a. What gets shared',C.sys,'Real share text. It names only what the friend gets.',sharing),
+ F("3b. Link didn't load",C.new,'Share tapped before the link came. The existing red message.',invitesPage({state:'loading',snack:true}))
+);
+html+=sec('4. Monthly limit reached','5 paid in 30 days',
+ F('4a. The row',C.new,'Says the limit before anything is tapped.',youRow('01-you-invite-row.png',LINE.cap,'page')),
+ F('4b. The page',C.new,'5 of 5 turns amber, with the day the next reward opens.',invitesPage({state:'list',cap:true})),
+ F('4c. Push at the limit',C.sys,'From the server when Lena Park\'s crew starts.',shade(note('Invite limit reached',"Lena Park started their first crew. You've had 5 invite rewards in the last 30 days, so only they got tix this time.",'now'),'Tue, 8 Dec'))
+);
+html+=sec('5. Sign-in from the link','New member',
+ F('5a. Before signing in',C.real,'Nothing about the invite yet.',img('05-signin-sheet.png')),
+ F('5b. Signed in from an invite',C.real,'Says only what they get, and when. (Name swapped to match the list.)',invitedReal)
+);
+html+=sec('6. Paid at day 1 of their first crew','Both',
+ F("6a. Inviter's tix count",C.today,'The count goes up on the You page.',hud,true),
+ F('6b. New member is told',C.sys,'Push from the server.',shade(note('Invite reward: 50 tix','Your first crew started, so your invite tix are here.','now'))),
+ F('6c. Inviter is told',C.sys,'When they join, and when they are paid.',shade(
+   note('Rafi Ahmed joined from your invite',"When their first crew starts, they get 50 tix, and so do you if you're under your invite limit then.",'3 d')
+  +note('Invite reward: 50 tix','Maya Lin started their first crew. Thanks for inviting them.','9 d'))),
+ F('6d. Ledger lines',C.today,'Server labels for the two payments.',ledger,true)
+);
+html+=sec("7. The invite didn't count",'New member',
+ F('7a. Had an account before',C.today,'Plain sign-in. No card, the sheet closes on its own.',signedIn('plain')),
+ F('7b. Phone already used',C.today,'The starter card shows instead. Nothing about the invite.',signedIn('starter'))
+);
+document.getElementById('out').innerHTML=html;
+
+const W=[
+ ['You row, default (signed out, and signed in before the server answers)','Share TestTrack with other developers'],
+ ['You row, server line','You can both get {new} tix from their first crew'],
+ ['You row, server line at the limit','At your limit. Friends still get {new} tix'],
+ ['You row, rewards differ','They get {new} tix, you can get {inviter}'],
+ ['Page title','Invite a developer'],
+ ['Figures','{n} tix / Earned from invites; {paid} of {cap} / Paid in the last 30 days'],
+ ['Limit line in the card',"You're at your limit. Friends you invite now still get {new} tix. You can be paid again from {date}."],
+ ['Button','Share my link (existing)'],
+ ['List heading and tag','People you invited; Joined'],
+ ['waiting','Waiting for a crew, {n} days left (1 day left; on the final day: Waiting for a crew, last day)'],
+ ['paid','Paid. You got {you_got} tix'],
+ ['limit','At your limit. Only they got tix'],
+ ['them_only','Only they got tix'],
+ ['expired','Expired. No crew in {start_days} days'],
+ ['not_counted',"Didn't count. No tix were paid"],
+ ['gone','Left TestTrack before their first crew (server name: Deleted account)'],
+ ['Empty','No one yet / When a friend signs up with your link, they show up here.'],
+ ['Load failed',"Your invites didn't load / Check your connection, then try again. / Try again"],
+ ['More than 50','Showing your newest 50.'],
+ ['Terms heading','How invites pay (lines are InviteRow.terms, unchanged)'],
+];
+document.getElementById('words').innerHTML=W.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('');
+lucide.createIcons();
+
+/* A scrolling page is cut by the screen edge: hide any block the edge would slice, so no text is half shown. */
+function tidy(){
+  document.querySelectorAll('.clip').forEach(clip=>{
+    const body=clip.querySelector('.body');
+    if(body.dataset.anchor!=null){ // scrolled frame: start on a whole person row
+      const row=body.querySelectorAll('.gap8 > *')[+body.dataset.anchor];
+      body.style.transform=`translateY(-${row.offsetTop-8}px)`;
+    }
+    const r=clip.getBoundingClientRect(), z=r.height/clip.offsetHeight, limit=r.bottom-32*z; // clear of the gesture bar
+    clip.querySelectorAll('.body > *:not(.gap8), .gap8 > *').forEach(el=>{
+      const e=el.getBoundingClientRect();
+      const cutBottom=e.bottom>limit&&e.top<r.bottom, cutTop=e.top<r.top-1&&e.bottom>r.top+1;
+      el.style.visibility=(cutBottom||cutTop)?'hidden':'';
+    });
+  });
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(tidy,50));
+window.addEventListener('load',()=>setTimeout(tidy,300));
+</script>
+</body></html>

@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Invite a developer: as built</title>
+<style>
+body{background:#0b0d10;color:#e6e9ee;font:15px/1.5 system-ui,sans-serif;margin:0;padding:32px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:17px;margin:36px 0 12px;color:#9fb6c9}
+p.n{color:#8b95a1;margin:0 0 8px;max-width:900px}
+.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+figure{margin:0;width:300px}
+figure img{width:300px;border:6px solid #23272e;border-radius:26px;display:block;background:#000}
+figcaption{margin-top:8px;font-size:13px;color:#b8c0ca}
+figcaption b{color:#fff}
+.bad{color:#f0a36b}
+ul{max-width:900px;color:#c9d0d8}li{margin:4px 0}
+</style></head><body>
+<h1>Invite a developer: as built</h1>
+<p class="n">Debug build on a separate emulator with the invite preview on (sample people, one per status). Compare with invite-states.html.</p>
+
+<h2>1. Row on the You tab (signed in)</h2>
+<div class="row">
+<figure><img src="invite-built/02-you-scrolled-dark.png"><figcaption><b>Dark.</b> Support list, row with chevron.</figcaption></figure>
+<figure><img src="invite-built/07-you-row-light.png"><figcaption><b>Light.</b> Same row.</figcaption></figure>
+<figure><img src="invite-built/14-signedout-row-dark.png"><figcaption><b>Signed out, dark.</b> Shows the diagonal "out" arrow. The fallback text "Share TestTrack with other developers" is not visible here because the preview supplies the server line.</figcaption></figure>
+</div>
+
+<h2>2. The Invite a developer page</h2>
+<div class="row">
+<figure><img src="invite-built/03-invite-top-dark.png"><figcaption><b>Dark, top.</b> Figures card, Share my link, list. No bottom nav.</figcaption></figure>
+<figure><img src="invite-built/04-invite-bottom-dark.png"><figcaption><b>Dark, scrolled to the end.</b> Rest of the list and "How invites pay".</figcaption></figure>
+<figure><img src="invite-built/08-invite-top-light.png"><figcaption><b>Light, top.</b></figcaption></figure>
+<figure><img src="invite-built/09-invite-bottom-light.png"><figcaption><b>Light, scrolled to the end.</b></figcaption></figure>
+<figure><img src="invite-built/06-after-back-dark.png"><figcaption><b>Back arrow.</b> Returns to the You tab.</figcaption></figure>
+</div>
+
+<h2>3. Share my link</h2>
+<div class="row">
+<figure><img src="invite-built/05-share-sheet.png"><figcaption><b>System share sheet.</b> Text: "I use TestTrack to run Google Play closed tests with other developers. Join with my link and you get 50 tix when your first crew finishes:" plus the Play link.</figcaption></figure>
+</div>
+
+<h2>4. Sign-in sheet</h2>
+<div class="row">
+<figure><img src="invite-built/11-signin-sheet-dark.png"><figcaption><b>"You were invited" card</b> under the account card, OK button below.</figcaption></figure>
+</div>
+
+<h2>Findings</h2>
+<ul>
+<li class="bad">Header says 8 people but the figures card says 7 Invited (the deleted account is probably left out of the count). Reads as a mismatch.</li>
+<li class="bad">Light theme: "Waiting for a crew" and "In a crew" are plain dark text, while dark theme shows them in the blue accent. The two themes do not carry the same tone.</li>
+<li class="bad">The "Joined" chip at the right of the list header looks like a button but is a label for the date column.</li>
+<li class="bad">The preview has no "last day" sample, so that wording was not seen on screen.</li>
+<li class="bad">"How invites pay" sits close to the gesture bar at the end of the scroll.</li>
+<li>Everything else matches the mockup wording. No cut-off text, overlap or em dashes seen. No bottom nav on the page.</li>
+</ul>
+</body></html>

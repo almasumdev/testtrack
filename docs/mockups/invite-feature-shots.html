@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TestTrack: Invite a developer, screens</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;background:#0b0d10;color:#e6e9ee;font:16px/1.45 system-ui,Segoe UI,sans-serif;padding:32px 20px 60px}
+h1{font-size:24px;margin:0 0 6px;text-align:center}
+h2{font-size:15px;font-weight:600;color:#9aa4b2;text-transform:uppercase;letter-spacing:.06em;text-align:center;margin:56px 0 24px}
+.sub{text-align:center;color:#8d96a3;margin:0 0 36px}
+.row{display:flex;flex-wrap:wrap;gap:36px;justify-content:center}
+figure{margin:0;width:300px}
+.label{font-weight:600;margin-bottom:4px}
+.when{color:#9aa4b2;font-size:14px;margin-bottom:12px;min-height:62px}
+.frame{border:3px solid #2a2f37;border-radius:26px;overflow:hidden;background:#000}
+.frame img{display:block;width:100%}
+.note{max-width:640px;margin:48px auto 0;color:#9aa4b2;font-size:14px}
+.note b{color:#e6e9ee}
+</style></head><body>
+<h1>Invite a developer</h1>
+<p class="sub">Real screens from the debug build on the dev server (emulator, dark theme unless noted). Frames marked "sample numbers" use the debug-only preview switch: the numbers are fixed samples, not a real sign-in.</p>
+<div class="row">
+<figure><div class="label">1. The You page, row (sample numbers)</div>
+<div class="when">In the Support list, between Rate us and Send feedback. The sample line under the title.</div>
+<div class="frame"><img src="invite-shots/07-you-invite-row-sample.png" alt="You page with the Invite a developer row and its sample line"></div></figure>
+
+<figure><div class="label">2. The terms sheet, dark (sample numbers)</div>
+<div class="when">Tap the row. 50 tix each, at most 5 paid invites in 30 days, 60 days to start a crew.</div>
+<div class="frame"><img src="invite-shots/08-terms-sheet-dark.png" alt="Invite a developer terms sheet, dark"></div></figure>
+
+<figure><div class="label">2b. The terms sheet, light (sample numbers)</div>
+<div class="when">The same sheet in the light theme.</div>
+<div class="frame"><img src="invite-shots/09-terms-sheet-light.png" alt="Invite a developer terms sheet, light"></div></figure>
+
+<figure><div class="label">3. Share my link: the text (sample numbers)</div>
+<div class="when">The Android share sheet with the shared text and the invite link, code D2KYDAES.</div>
+<div class="frame"><img src="invite-shots/10-share-text-sample.png" alt="Android share sheet with the invite text and link"></div></figure>
+
+<figure><div class="label">4. The "You were invited" card (sample numbers)</div>
+<div class="when">What a new member sees on the sign-in sheet after signing in from an invite: 50 tix, then OK.</div>
+<div class="frame"><img src="invite-shots/11-signin-invited-card.png" alt="Sign in sheet with the You were invited card"></div></figure>
+
+<figure><div class="label">5. The You page, light theme</div>
+<div class="when">Same row in the light theme (earlier capture, before the sample line).</div>
+<div class="frame"><img src="invite-shots/06-you-light.png" alt="You page light theme"></div></figure>
+</div>
+
+<h2>Signed out</h2>
+<div class="row">
+<figure><div class="label">S1. The You page, signed out</div>
+<div class="when">A guest sees the same row with the plain subtitle, "Send TestTrack to a developer friend".</div>
+<div class="frame"><img src="invite-shots/03-you-signed-out.png" alt="You page signed out"></div></figure>
+
+<figure><div class="label">S2. The share sheet, signed out</div>
+<div class="when">Tapping the row opens the Android share sheet. A guest shares the plain Play Store link, with no invite code.</div>
+<div class="frame"><img src="invite-shots/04-share-sheet.png" alt="Android share sheet with the shared text"></div></figure>
+
+<figure><div class="label">S3. The sign-in sheet, before signing in</div>
+<div class="when">What a new member sees after an invite install, before Google sign-in. The invited card is added only after sign-in succeeds (frame 4).</div>
+<div class="frame"><img src="invite-shots/05-signin-sheet.png" alt="Sign in sheet"></div></figure>
+</div>
+<div class="note"><b>Sample numbers.</b> The dev server answers the invite call with code D2KYDAES, 50 tix for the new member, 50 tix for the inviter, up to 5 paid invites per 30 days, and 60 days for the new member to start a crew.</div>
+</body></html>
