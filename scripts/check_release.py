@@ -19,6 +19,12 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+# The tool output we echo below is UTF-8 (release notes in many scripts). A cp1252 console
+# or pipe would raise UnicodeEncodeError on it, so never let our own streams be that strict.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 ROOT = Path(__file__).resolve().parent.parent
 VERSION_URL = "https://testtrack.eazyverse.com/api/v1/version"
 SKIP_FLAG = "--skip-server-check"
@@ -92,7 +98,11 @@ def self_test() -> None:
 def run(argv: list[str], *, capture: bool = False,
         accepted: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess[str]:
     print("Checking: " + " ".join(argv), flush=True)
-    result = subprocess.run(argv, cwd=ROOT, text=True, capture_output=capture, check=False)
+    # Release notes hold Arabic, Bangla, Japanese and more. Without an explicit encoding Windows
+    # reads the output as cp1252 and the reader thread dies, leaving stdout as None.
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+    result = subprocess.run(argv, cwd=ROOT, text=True, encoding="utf-8", errors="replace",
+                            env=env, capture_output=capture, check=False)
     if capture:
         if result.stderr:
             print(result.stderr, file=sys.stderr, end="", flush=True)
