@@ -24,6 +24,10 @@ backup_dir = "store/backups"
 
 [store.locales]
 en = ["en-US"]
+# Week 5 text round (docs/aso-plan-2026-11.md). Uncomment only when the owner says go: a
+# `mkit listing apply` or deploy that includes listings would then push the en-GB and en-IN title.
+# Stage it with: mkit listing plan --text-only --locales en-GB,en-IN
+# en-gb-in = ["en-GB", "en-IN"]
 
 [store.details]
 defaultLanguage = "en-US"

@@ -289,3 +289,13 @@ The full description stays the same everywhere this round.
 - Rank 12-08: US testtrack #1, "12 testers 14 days" #11 (was #10), "12 testers" dropped (was #15). BD: #1, "testers for app" #14 (new), "12 testers 14 days" #16. IN: #2 / #15. GB: #1 / #11.
 - No stop rule hit. No listing change in week 3. 2.7.23 (how-to video) on internal.
 - Next: invite link build, draft the week 5 text round (en-IN, en-GB, BD custom listing).
+
+### 2026-12-08 (week 5 drafts ready)
+- Drafted, not applied, nothing created in Play Console:
+  - store/listing/en-gb-in.md: en-GB and en-IN, title "Get 12 Testers: TestTrack" (25 chars), short and full same as en-US. The mkit.toml line `en-gb-in = ["en-GB", "en-IN"]` is there but commented out; uncomment only on the owner's go.
+  - store/listing/custom-bd.md: Bangladesh custom listing, short "Closed testing community for developers. Get 12 testers who open your app daily." (80 chars), rest as en, with the Play Console steps.
+  - store/listing/custom-shared.md: custom listing for links we share ourselves (same text as en), steps and URL form.
+  - store/listing/experiment-first-shot.md: first-screenshot experiment (proof slide first instead of the landscape hero), 50/50, 4 weeks minimum, stop rule.
+- `aso research --market US` (12-08, console/aso/research-US-20261208.json) against 11-22: the plan phrases still hold. "12 testers 14 days" demand 0.29 to 0.71 (score 6.9 to 16.9, we are #11). "get 12 testers" still has a 100-install app on page one, but 2 of 5 page-one titles now carry it (was 1), score 16.9 to 14.6. "closed testing community" demand fell 0.57 to 0.29 (score 15.4 to 7.2): not a title or short word any more, keep it in the full text only. "12 testers" is now a competitor name search (a top 5 title is the phrase itself), skip it. "testers for app" demand 0.
+- New phrase worth a mention in a later full description pass: "12 testers for 14 days" (we are #14; the full text already says "Need 12 testers for 14 days?" once). Also "closed testing pro" (score 12.5, weakest top 5 only 10 installs) is a candidate for the next round; "app hive closed testing hub" is another app's name, skip.
+- Next: checkpoint 2 on 12-22. Apply the drafts only if it passes.
