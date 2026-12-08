@@ -66,7 +66,7 @@ class InvitedPeopleTest {
 
     @Test
     fun themOnlyAndNotFinished() {
-        assertEquals("Crew finished. Only they got tix", line(person(InviteStatus.THEM_ONLY)))
+        assertEquals("Only they got tix", line(person(InviteStatus.THEM_ONLY)))
         assertEquals("Crew didn't finish", line(person(InviteStatus.NOT_FINISHED)))
     }
 

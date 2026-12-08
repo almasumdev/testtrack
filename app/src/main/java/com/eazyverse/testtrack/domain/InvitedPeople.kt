@@ -74,7 +74,7 @@ fun invitedLine(
         InviteStatus.IN_CREW ->
             p.crewDay?.let { "In a crew, day $it of ${p.crewDays}" } ?: "In a crew"
         InviteStatus.PAID -> "Paid. You got ${p.youGot} tix"
-        InviteStatus.THEM_ONLY -> "Crew finished. Only they got tix"
+        InviteStatus.THEM_ONLY -> "Only they got tix"
         InviteStatus.NOT_FINISHED -> "Crew didn't finish"
         InviteStatus.EXPIRED -> "Expired. No crew in $startDays days"
         InviteStatus.NOT_COUNTED -> "Didn't count. No tix were paid"

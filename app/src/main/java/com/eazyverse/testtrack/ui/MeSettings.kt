@@ -210,7 +210,7 @@ internal fun SupportGroup(
                         Lucide.UserPlus,
                         "Invite a developer",
                         // Signed out the row never promises tix, even if the info is still in memory.
-                        subtitle = (if (onInvites != null) invite?.line else null) ?: "Share TestTrack with other developers",
+                        subtitle = (if (onInvites != null) invite?.line else null) ?: "Share with other developers",
                         end = if (onInvites != null) RowEnd.PAGE else RowEnd.OUT,
                     ) { onInvites?.invoke() ?: onInvite() }
                 SupportRow.FEEDBACK ->
