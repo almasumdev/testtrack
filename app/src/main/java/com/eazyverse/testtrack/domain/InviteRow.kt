@@ -18,7 +18,7 @@ fun inviteRow(
     startDays: Int,
 ): InviteRow =
     InviteRow(
-        line = "You both get $rewardNew tix when their first crew finishes",
+        line = "You both get $rewardNew tix",
         terms =
             listOf(
                 "Share your link with a developer who is new to TestTrack.",

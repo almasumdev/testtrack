@@ -12,7 +12,7 @@ class InviteTermsTest {
 
     @Test
     fun rowSaysYouBothGetTixWhenTheirFirstCrewFinishes() {
-        assertEquals("You both get 50 tix when their first crew finishes", row.line)
+        assertEquals("You both get 50 tix", row.line)
     }
 
     @Test
