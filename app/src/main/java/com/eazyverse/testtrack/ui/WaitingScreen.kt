@@ -90,9 +90,13 @@ fun WaitingBody(
         // The how-to video's tile: first in the list, its own card at the gutter, gone for good once closed.
         if (!videoGone) {
             item(key = "howto-to-check") {
-                Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = 4.dp, bottom = 12.dp)) {
-                    HowToSpot(Chapter.TO_CHECK, "How to check a review")
-                }
+                HowToSpot(
+                    Chapter.TO_CHECK,
+                    "How to check a review",
+                    Modifier.padding(horizontal = Gutter),
+                    topGap = 4.dp,
+                    bottomGap = 12.dp,
+                )
             }
         }
         if (reviews.isNotEmpty()) {
@@ -102,7 +106,7 @@ fun WaitingBody(
                 val who = review.reviewerName.ifBlank { "A reviewer" }
                 val kind = if (review.isLive) "live app" else "closed test"
                 CheckCard(
-                    Modifier.animateItem(),
+                    animateItemSteady(),
                     review.appName,
                     if (until != null) "$who, $kind, ${timeLeft(until, now, " left")}" else "$who, $kind",
                     onClick = { onOpenReview(review) },
@@ -126,7 +130,7 @@ fun WaitingBody(
             }
             items(disputes, key = { "case-${it.id}" }) { case ->
                 CheckCard(
-                    Modifier.animateItem(),
+                    animateItemSteady(),
                     case.appName,
                     "Disputed, ${case.votesCast} of ${case.votesNeeded} votes in",
                     onClick = { onOpenCase(case) },

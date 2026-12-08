@@ -74,7 +74,6 @@ fun CrewOpenTab(
     volunteers: VolunteerSection? = null,
 ) {
     val notificationsOff = rememberNotificationsOff()
-    val seatVideoGone = rememberSpotGone(Chapter.SEAT)
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
@@ -99,21 +98,17 @@ fun CrewOpenTab(
         }
         // The guide below is the app's own words and needs nothing from the server; only the box waits.
         item {
-            LoadSwap(vm.firstLoad) { waiting ->
-                if (waiting) {
-                    CrewOpenCardLoading()
-                    return@LoadSwap
+            Column {
+                LoadSwap(vm.firstLoad) { waiting ->
+                    if (waiting) {
+                        CrewOpenCardLoading()
+                        return@LoadSwap
+                    }
+                    Box(Modifier.padding(horizontal = Gutter)) { OpenCrewCard(vm, actions, guide) }
                 }
-                Box(Modifier.padding(horizontal = Gutter)) { OpenCrewCard(vm, actions, guide) }
-            }
-        }
-
-        // The how-to video's tile: its own card right under the crew box, gone for good once closed.
-        if (!seatVideoGone) {
-            item(key = "howto-seat") {
-                Box(Modifier.animateItem().padding(horizontal = Gutter)) {
-                    HowToSpot(Chapter.SEAT, "How taking a seat works")
-                }
+                // The how-to video's tile: its own card right under the crew box, gone for good once closed.
+                // It shares the box's list item, so the list's 8dp spacing never outlives it.
+                HowToSpot(Chapter.SEAT, "How taking a seat works", Modifier.padding(horizontal = Gutter), topGap = 8.dp)
             }
         }
 

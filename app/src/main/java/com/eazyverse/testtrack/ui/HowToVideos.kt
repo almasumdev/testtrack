@@ -26,8 +26,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.runtime.snapshots.SnapshotStateMap
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -299,8 +300,8 @@ private fun PartRow(
  *  - Each tile: spot_gone_<chapter id>, set when its close mark is tapped. Gone for good.
  *  - circle_gone: what the old Circle card wrote. Only read, once, to carry over as [NEVER].
  *
- * Tiles are held in one observable map, so a tile closed on a screen is gone from every list that
- * reads it in the same frame, not at the next visit.
+ * Tiles are held in one observable set (SpotGoneSet): one entry per chapter id, so closing one
+ * tile never touches another, and a list that reads that chapter drops it in the same frame.
  */
 internal object HowToCards {
     private const val PREFS = "testtrack.howto"
@@ -325,17 +326,35 @@ internal object HowToCards {
     @Volatile
     var handledThisStart = false
 
-    private var spots: SnapshotStateMap<String, Boolean>? = null
+    private var spots: SpotGoneSet? = null
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    private fun spots(context: Context): SnapshotStateMap<String, Boolean> =
-        spots ?: mutableStateMapOf<String, Boolean>()
-            .also { map ->
-                val p = prefs(context)
-                Chapter.entries.forEach { if (p.getBoolean(SPOT + it.id, false)) map[it.id] = true }
-                spots = map
-            }
+    private fun spots(context: Context): SpotGoneSet =
+        spots ?: SpotGoneSet(
+            object : SpotStore {
+                private val p = prefs(context)
+
+                override fun isGone(id: String) = p.getBoolean(SPOT + id, false)
+
+                override fun markGone(id: String) = p.edit { putBoolean(SPOT + id, true) }
+            },
+            Chapter.entries.map { it.id },
+        ).also { spots = it }
+
+    /** How many tiles are collapsing right now; the items under them stop animating their own placement. */
+    private var closingCount by mutableIntStateOf(0)
+
+    /** True while any tile is collapsing. Observable. */
+    val closing: Boolean get() = closingCount > 0
+
+    fun closingStarted() {
+        closingCount++
+    }
+
+    fun closingEnded() {
+        closingCount = (closingCount - 1).coerceAtLeast(0)
+    }
 
     // ---------------------------------------------------------------- the popup
 
@@ -402,15 +421,14 @@ internal object HowToCards {
     fun spotGone(
         context: Context,
         chapter: Chapter,
-    ): Boolean = spots(context)[chapter.id] == true
+    ): Boolean = spots(context).isGone(chapter.id)
 
     /** Closes [chapter]'s tile for good. */
     fun closeSpot(
         context: Context,
         chapter: Chapter,
     ) {
-        prefs(context).edit { putBoolean(SPOT + chapter.id, true) }
-        spots(context)[chapter.id] = true
+        spots(context).close(chapter.id)
     }
 }
 

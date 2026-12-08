@@ -223,18 +223,21 @@ fun CrewRecordTab(
         }
         if (records.isNotEmpty() && !crewEndsVideoGone) {
             item(key = "howto-crew-ends") {
-                Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = 8.dp)) {
-                    HowToSpot(Chapter.CREW_ENDS, "When a crew ends")
-                }
+                HowToSpot(
+                    Chapter.CREW_ENDS,
+                    "When a crew ends",
+                    Modifier.padding(horizontal = Gutter),
+                    topGap = 8.dp,
+                )
             }
         }
         items(rest, key = { record -> record.crewId }) { record ->
-            RecordItem(record, crews[record.crewId], vm, 8.dp, onOpenCrew, Modifier.animateItem())
+            RecordItem(record, crews[record.crewId], vm, 8.dp, onOpenCrew, animateItemSteady())
         }
         if (stints.isNotEmpty()) {
             item("volunteering-head") { CrewHeading("Volunteering", "${stints.size}", top = if (records.isEmpty()) 4.dp else 20.dp) }
             itemsIndexed(stints, key = { _, stint -> "stint-${stint.id}" }) { index, stint ->
-                Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) {
+                Box(animateItemSteady().padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) {
                     VolunteerStintTile(stint)
                 }
             }
