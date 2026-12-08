@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.net
 
 import android.content.Context
 import com.eazyverse.testtrack.data.Device
+import com.eazyverse.testtrack.data.InstallInvite
 import com.eazyverse.testtrack.data.StarterNotice
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.CancellationException
@@ -79,8 +80,13 @@ object ApiAuth {
         if (generation != ApiSession.generation || FirebaseAuth.getInstance().currentUser?.uid != user.uid) {
             throw CancellationException("Account changed during sign-in")
         }
-        val tokens = Api.signIn(idToken, Device.fingerprint(context).orEmpty(), generation)
+        // Never waits long and never throws: no code simply means no invite.
+        val invite = InstallInvite.pending(context).orEmpty()
+        val tokens = Api.signIn(idToken, Device.fingerprint(context).orEmpty(), invite, generation)
+        // Spent for any account: the server only links a brand-new one, so a second try cannot help.
+        InstallInvite.markSent(context)
         StarterNotice.heard(context, user.uid, tokens.starter)
+        StarterNotice.heardInvite(context, user.uid, tokens.invite, tokens.inviteTix)
     }
 
     fun signOut() = Api.signOut()

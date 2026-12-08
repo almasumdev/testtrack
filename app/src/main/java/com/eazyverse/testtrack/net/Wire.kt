@@ -18,6 +18,8 @@ data class SessionIn(
     @SerialName("id_token") val idToken: String,
     @SerialName("device_fp") val deviceFp: String = "",
     val timezone: String = "UTC",
+    /** The invite code a friend's link left on this phone. Blank is not sent. */
+    @SerialName("invite_code") val inviteCode: String = "",
 )
 
 @Serializable
@@ -32,6 +34,10 @@ data class Tokens(
     @SerialName("expires_in") val expiresIn: Int,
     /** Sign-in only: given, phone_used (this phone gave the starter tix to another account) or none. */
     val starter: String = "none",
+    /** Sign-in only: linked (this new account came in through an invite) or none. */
+    val invite: String = "none",
+    /** The tix the invite pays this account once its first crew starts. Only with linked. */
+    @SerialName("invite_tix") val inviteTix: Int = 0,
 )
 
 @Serializable

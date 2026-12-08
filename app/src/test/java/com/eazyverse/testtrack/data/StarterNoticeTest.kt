@@ -40,4 +40,17 @@ class StarterNoticeTest {
         assertFalse(StarterNotice.isFor(null, "a"))
         assertFalse(StarterNotice.isFor("a", null))
     }
+
+    @Test
+    fun `a linked invite is told once per account with its tix`() {
+        assertEquals("a" to 50, StarterNotice.inviteAfter("a", "linked", 50, shown = false))
+        assertNull(StarterNotice.inviteAfter("a", "linked", 50, shown = true))
+    }
+
+    @Test
+    fun `no invite, or one with no tix, says nothing`() {
+        assertNull(StarterNotice.inviteAfter("a", "none", 0, shown = false))
+        assertNull(StarterNotice.inviteAfter("a", "none", 50, shown = false))
+        assertNull(StarterNotice.inviteAfter("a", "linked", 0, shown = false))
+    }
 }

@@ -46,6 +46,7 @@ import com.eazyverse.testtrack.data.AppUpdateService
 import com.eazyverse.testtrack.data.AuthRepo
 import com.eazyverse.testtrack.data.EmulatorGate
 import com.eazyverse.testtrack.data.FeedbackWatch
+import com.eazyverse.testtrack.data.InstallInvite
 import com.eazyverse.testtrack.data.OldDriveGrant
 import com.eazyverse.testtrack.data.PushRepo
 import com.eazyverse.testtrack.data.Session
@@ -114,6 +115,9 @@ class MainActivity : ComponentActivity() {
         // App because it reads Session, which is only loaded now.
         AppUpdateService.applyCachedDecision()
         openCrew.value = intent?.getBooleanExtra(EXTRA_OPEN_CREW, false) == true
+        // Debug builds only: `--es debug_invite ABCD2345` stands in for an install from that invite.
+        val debugInvite = if (BuildConfig.DEBUG && savedInstanceState == null) intent?.getStringExtra("debug_invite") else null
+        if (debugInvite != null) InstallInvite.debugSet(this, debugInvite)
         // Only on a fresh start: a rotation or restore must not reopen the chat that was tapped before.
         if (savedInstanceState == null) openChat.value = intent?.getStringExtra(EXTRA_OPEN_CHAT)
         intent?.removeExtra(EXTRA_OPEN_CHAT)

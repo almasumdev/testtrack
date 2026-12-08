@@ -88,12 +88,13 @@ object Api {
     suspend fun signIn(
         idToken: String,
         deviceFp: String,
+        inviteCode: String = "",
         generation: Long = ApiSession.generation,
     ): Tokens {
         val tokens =
             post<SessionIn, Tokens>(
                 "/auth/session",
-                SessionIn(idToken = idToken, deviceFp = deviceFp, timezone = TimeZone.getDefault().id),
+                SessionIn(idToken = idToken, deviceFp = deviceFp, timezone = TimeZone.getDefault().id, inviteCode = inviteCode),
                 authed = false,
             )
         if (!ApiSession.remember(tokens, generation)) throw kotlinx.coroutines.CancellationException("Session changed")

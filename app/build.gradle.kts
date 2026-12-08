@@ -279,6 +279,8 @@ dependencies {
     implementation(libs.play.app.update)
     // Play's own rating card, asked for after a value moment.
     implementation(libs.play.review)
+    // Play's install referrer, read once so a friend's invite code reaches the first sign-in.
+    implementation(libs.install.referrer)
     // Task.await(), which the update service is written against. The rest of this app hand-rolls
     // it with suspendCancellableCoroutine; this one file is kept identical to the original.
     implementation(libs.coroutines.play.services)
