@@ -56,6 +56,8 @@ fun WaitingBody(
             "Reviews of your apps, and cases you are asked to decide, arrive here.",
             action = "Sign in",
             onAction = onSignIn,
+            footer = howToFooter(Chapter.TO_CHECK, "How to check a review"),
+            footerGap = 0.dp,
         )
         return
     }
@@ -74,6 +76,8 @@ fun WaitingBody(
             "Reviews of your apps show up here.",
             action = "Ask for feedback",
             onAction = onAsk,
+            footer = howToFooter(Chapter.TO_CHECK, "How to check a review"),
+            footerGap = 0.dp,
         )
         return
     }

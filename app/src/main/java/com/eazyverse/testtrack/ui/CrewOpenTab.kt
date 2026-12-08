@@ -108,7 +108,10 @@ fun CrewOpenTab(
                 }
                 // The how-to video's tile: its own card right under the crew box, gone for good once closed.
                 // It shares the box's list item, so the list's 8dp spacing never outlives it.
-                HowToSpot(Chapter.SEAT, "How taking a seat works", Modifier.padding(horizontal = Gutter), topGap = 8.dp)
+                // Not while the box is still on its skeleton.
+                if (!vm.firstLoad) {
+                    HowToSpot(Chapter.SEAT, "How taking a seat works", Modifier.padding(horizontal = Gutter), topGap = 8.dp)
+                }
             }
         }
 

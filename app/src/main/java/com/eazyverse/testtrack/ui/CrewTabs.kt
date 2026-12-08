@@ -60,6 +60,8 @@ fun CrewRunTab(
             "Hold a seat and fourteen nights of testing start here, one night at a time.",
             action = "Sign in",
             onAction = onSignIn,
+            footer = howToFooter(Chapter.RUN, "How the nightly run works"),
+            footerGap = 0.dp,
         )
         return
     }
@@ -72,6 +74,8 @@ fun CrewRunTab(
             Prop.Kite,
             "Nothing running",
             "When a crew of yours fills up it starts that night, and what you owe shows up here.",
+            footer = howToFooter(Chapter.RUN, "How the nightly run works"),
+            footerGap = 0.dp,
         )
         return
     }
@@ -125,6 +129,8 @@ fun CrewLobbyTab(
             "A crew you have joined waits here until all fifteen apps are in.",
             action = "Sign in",
             onAction = onSignIn,
+            footer = howToFooter(Chapter.SEAT, "How taking a seat works"),
+            footerGap = 0.dp,
         )
         return
     }
@@ -137,6 +143,8 @@ fun CrewLobbyTab(
             Prop.Blocks,
             "No crew waiting to start",
             "Put an app in the open crew and it waits here until the crew is full.",
+            footer = howToFooter(Chapter.SEAT, "How taking a seat works"),
+            footerGap = 0.dp,
         )
         return
     }
@@ -187,6 +195,8 @@ fun CrewRecordTab(
             "A crew lands here the day its last night is over, and stays for good.",
             action = "Sign in",
             onAction = onSignIn,
+            footer = howToFooter(Chapter.CREW_ENDS, "When a crew ends"),
+            footerGap = 0.dp,
         )
         return
     }
@@ -205,6 +215,8 @@ fun CrewRecordTab(
             "A crew lands here the day its last night is over, and stays.",
             action = "See open crews",
             onAction = { vm.showTab(CrewPhase.OPEN) },
+            footer = howToFooter(Chapter.CREW_ENDS, "When a crew ends"),
+            footerGap = 0.dp,
         )
         return
     }

@@ -236,11 +236,11 @@ fun MainShell(
     LaunchedEffect(feedAnswered, feedInvolved, seated) {
         if (feedAnswered && !DebugLooks.showHowToWelcome) HowToCards.retirePopup(context, System.currentTimeMillis(), feedInvolved, seated)
     }
-    LaunchedEffect(feedAnswered, hudVm.signedOut) {
-        if (!feedAnswered || hudVm.signedOut || HowToCards.handledThisStart) return@LaunchedEffect
+    LaunchedEffect(feedAnswered) {
+        if (!feedAnswered || HowToCards.handledThisStart) return@LaunchedEffect
         delay(600)
         // Everything read again after the pause, because the screen has had time to put something up.
-        if (!feedAnswered || hudVm.signedOut || HowToCards.handledThisStart) return@LaunchedEffect
+        if (!feedAnswered || HowToCards.handledThisStart) return@LaunchedEffect
         // Decided for this start from here, shown or not: it is never tried again until the next one.
         HowToCards.handledThisStart = true
         // Debug preview: no checks and no prefs written, so any account sees it on every start.

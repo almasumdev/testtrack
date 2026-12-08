@@ -219,3 +219,19 @@ private fun CloseMark(
         }
     }
 }
+
+/**
+ * The tile as the footer of an empty or signed-out [RobotState]: its own card at the page gutter
+ * under the message and its button. Null once the chapter's tile is closed, so no gap is left behind.
+ * Pass `footerGap = 0.dp` with it: the tile owns its gap, so the gap collapses with it.
+ */
+@Composable
+internal fun howToFooter(
+    chapter: Chapter,
+    title: String,
+): (@Composable () -> Unit)? =
+    if (rememberSpotGone(chapter)) {
+        null
+    } else {
+        { HowToSpot(chapter, title, Modifier.fillMaxWidth(), topGap = 22.dp) }
+    }
