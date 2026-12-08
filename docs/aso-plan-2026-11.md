@@ -316,3 +316,8 @@ The full description stays the same everywhere this round.
 - Global research in 21 markets (docs/aso-global-2026-12.md): English search is the same everywhere; the gap is local-language search.
 - Applied text listings for ar, pt-BR, ko-KR, ja-JP, tr-TR, fr-FR, ru-RU, es-419 (titles per the global doc), sent to review. Screenshots stay English. en-US unchanged, so the 12-22 checkpoint still holds.
 - Next: rank scan of the local phrases about 12-22; native-speaker check of Arabic and Korean; localized screenshots later if these markets convert.
+
+### 2026-12-08 (Bangladesh custom listing)
+- Created custom store listing "Bangladesh" in Play Console as a duplicate of the default: country Bangladesh only, 100% rollout, no end date, all default languages copied. Only the en-US short description differs: "Closed testing community for developers. Get 12 testers who open your app daily." Title, full description and graphics are the default's.
+- Sent for review 12-08 on the owner's go, ahead of checkpoint 2. Sending restarted the en-GB/en-IN review that was already running. Listing order: Shared links first, Bangladesh second, so the invite link wins for people who arrive by that URL.
+- Later 12-08: Bangla (bn-BD) added to the default listing (API) and to the Bangladesh custom listing (title "12 টেস্টার, 14 Days: TestTrack", short and full description from store/listing/bn.md, English graphics). Sent for review, which restarted the running review again.

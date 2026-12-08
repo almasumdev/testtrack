@@ -32,6 +32,7 @@ tr = ["tr-TR"]
 fr = ["fr-FR"]
 ru = ["ru-RU"]
 es-419 = ["es-419"]
+bn = ["bn-BD"]
 # UK and India English listing (title "Get 12 Testers: TestTrack"), live on the owner's go 2026-12-08.
 en-gb-in = ["en-GB", "en-IN"]
 
