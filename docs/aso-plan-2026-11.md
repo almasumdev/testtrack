@@ -311,3 +311,8 @@ The full description stays the same everywhere this round.
 - `aso rank` 12-08 evening (493 keywords, 21 markets): US "12 testers 14 days" #10, "app testers" #14 (new), "20 testers" #15 (new), "12 testers" dropped. BD #17, IN #15, GB #11 ("android testers" #16, new). MX "12 testers 14 dias" #5.
 - Written docs/aso-global-2026-12.md: findings by market, languages in order (ar, pt-BR, ko-KR, ja-JP, tr-TR, fr-FR, ru-RU, es-419), titles and shorts, phrases per full description, non-listing levers. Every local text must say the app is in English. Nothing applied; the en-US listing stays untouched until checkpoint 2.
 - Next: owner picks the first three languages (suggested ar, pt-BR, ko-KR); translator writes the full descriptions; staged with `listing plan --locales` on the owner's go.
+
+### 2026-12-08 (8 new store languages)
+- Global research in 21 markets (docs/aso-global-2026-12.md): English search is the same everywhere; the gap is local-language search.
+- Applied text listings for ar, pt-BR, ko-KR, ja-JP, tr-TR, fr-FR, ru-RU, es-419 (titles per the global doc), sent to review. Screenshots stay English. en-US unchanged, so the 12-22 checkpoint still holds.
+- Next: rank scan of the local phrases about 12-22; native-speaker check of Arabic and Korean; localized screenshots later if these markets convert.
