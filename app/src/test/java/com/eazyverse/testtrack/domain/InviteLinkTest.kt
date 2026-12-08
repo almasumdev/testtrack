@@ -92,8 +92,8 @@ class InviteLinkTest {
     fun shareTextHasNoDashesDotsOrInstall() {
         val link = inviteLink(pkg, "ABCD2345")
         for (text in listOf(inviteShareText(link, 50), inviteShareText(link, null))) {
-            assertFalse(text.contains('—'))
-            assertFalse(text.contains('·'))
+            assertFalse(text.contains(0x2014.toChar()))
+            assertFalse(text.contains(0xB7.toChar()))
             assertFalse(text.lowercase().contains("install"))
         }
     }
