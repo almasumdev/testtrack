@@ -75,8 +75,8 @@ object Telemetry {
     )
 
     /**
-     * A how-to video opened. [video] is a fixed id ("apps", "crew", "circle"); [bangla] the language
-     * chosen; [fromList] whether it came from the list under You rather than the screen it explains,
+     * A how-to video opened. [video] is a fixed id ("apps", "crew", "circle", "full", or
+     * "chapter_<seconds>" for a chapter row); [bangla] the language chosen; [fromList] whether it came from the list under You rather than the screen it explains,
      * which says whether the cards on those screens are doing their job.
      */
     fun howToOpened(

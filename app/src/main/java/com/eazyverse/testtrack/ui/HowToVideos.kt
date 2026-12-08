@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.ui
 
 import android.content.Context
+import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -31,6 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -40,60 +43,105 @@ import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.X
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.ui.theme.Tt
+import com.eazyverse.testtrack.ui.theme.tabular
 import com.eazyverse.testtrack.viewmodel.HowToWatch
 
 /*
- * The how-to videos, each shown where it explains something: My apps while it is empty, the top of
- * Crew's guide, and Circle's Feedback until somebody has taken part. All three are listed under
- * You, Support, for when the card that brought one up has gone.
+ * The how-to video: one video on YouTube that covers the whole app, with English and Bangla audio
+ * tracks and English and Bangla subtitles. Each place that explains something opens its own part of
+ * it with a time link: My apps while it is empty (adding an app), the top of Crew's guide (taking a
+ * seat to the finish), and Circle's Feedback until somebody has taken part (reviews and requests).
+ * Under You, Support, the sheet offers the whole video and every chapter, for when the card that
+ * brought one up has gone.
  *
- * Every video is on YouTube in English and Bangla, and a tap opens it there: nothing is played in
- * the app and nothing is bundled but the thumbnails. Both languages are always offered, side by
- * side, because the app itself is English and its Bangla readers are the reason the second exists.
+ * A tap opens it in YouTube: nothing is played in the app and nothing is bundled but the
+ * thumbnails. YouTube has no link that picks an audio track, so the Bangla button opens the same
+ * link and tells the viewer to choose Bangla in the player's settings. Both buttons are always
+ * offered side by side, because the app itself is English and its Bangla readers are the reason
+ * the second track exists.
  */
+
+private const val VIDEO_URL = "https://youtu.be/P4-3w76M7b4"
 
 internal enum class HowTo(
     /** The fixed id the analytics event carries. */
     val id: String,
     val title: String,
     val line: String,
-    /** The English video's length, the one the thumbnail is of. */
+    /** How long the part is, as the thumbnail shows it. */
     val length: String,
     @DrawableRes val thumb: Int,
-    val english: String,
-    val bangla: String,
+    /** Where the part starts in the video, in seconds. */
+    val start: Int,
 ) {
     APPS(
         "apps",
         "How to add your app",
         "From your phone, or by its Play link",
-        "1:43",
+        "1:28",
         R.drawable.howto_apps,
-        "https://youtu.be/9vUQ_V2vsbE",
-        "https://youtu.be/cfB18sYCrmc",
+        88,
     ),
     CREW(
         "crew",
         "How Crew works",
         "Taking a seat, the nightly round, and the finish",
-        "3:31",
+        "5:45",
         R.drawable.howto_crew,
-        "https://youtu.be/xw8X9rgKfJ8",
-        "https://youtu.be/VUX1XmD64uo",
+        176,
     ),
     CIRCLE(
         "circle",
         "How Circle works",
         "Review apps for tix, then ask for feedback on yours",
-        "5:21",
+        "5:32",
         R.drawable.howto_circle,
-        "https://youtu.be/J8oyi1F6Lp4",
-        "https://youtu.be/sbWoK4Z7f6E",
+        521,
+    ),
+    FULL(
+        "full",
+        "Full walkthrough",
+        "Every part of TestTrack, step by step",
+        "14:59",
+        R.drawable.howto_full,
+        0,
     ),
 }
 
+/** One chapter of the video: where it starts, as the player shows it, and what it is called. */
+private class Chapter(
+    val start: Int,
+    val time: String,
+    val title: String,
+)
+
+private val CHAPTERS =
+    listOf(
+        Chapter(0, "0:00", "Meet TestTrack"),
+        Chapter(40, "0:40", "Your account"),
+        Chapter(88, "1:28", "Add your app for closed testing"),
+        Chapter(176, "2:56", "Take a seat in a crew"),
+        Chapter(286, "4:46", "The nightly run"),
+        Chapter(373, "6:13", "Crew chat"),
+        Chapter(434, "7:14", "When a crew ends and production access"),
+        Chapter(470, "7:50", "Volunteer"),
+        Chapter(521, "8:41", "Review an app"),
+        Chapter(649, "10:49", "Ask for feedback"),
+        Chapter(712, "11:52", "To check"),
+        Chapter(772, "12:52", "Disputes"),
+        Chapter(853, "14:13", "Settings and help"),
+    )
+
 /** What the Bangla button says, in Bangla: it is for the people who read it. */
 private const val IN_BANGLA = "বাংলায় দেখুন"
+
+/** Tells a Bangla viewer where the audio track is, since a link cannot choose it: Settings, Audio track, pick Bangla. */
+private const val BANGLA_HINT = "সেটিংস > অডিও ট্র্যাক > বাংলা বেছে নিন"
+
+private fun openAt(
+    context: Context,
+    start: Int,
+) = openUrl(context, "$VIDEO_URL?t=$start")
 
 /** Opens [video] in YouTube, or the browser on a phone without it. [fromList] is the Support sheet. */
 internal fun watch(
@@ -103,7 +151,8 @@ internal fun watch(
     fromList: Boolean,
 ) {
     HowToWatch.opened(video.id, bangla, fromList)
-    openUrl(context, if (bangla) video.bangla else video.english)
+    if (bangla) Toast.makeText(context, BANGLA_HINT, Toast.LENGTH_LONG).show()
+    openAt(context, video.start)
 }
 
 /**
@@ -290,24 +339,60 @@ internal fun HowToLinks(video: HowTo) {
     }
 }
 
-/** All three videos, in the order somebody needs them, for the Support row under You. */
+/** The whole video and its chapters, for the Support row under You. */
 @Composable
 internal fun HowToSheet(onDismiss: () -> Unit) {
+    val context = LocalContext.current
     PickerSheet(
-        title = "How-to videos",
-        subtitle = "Every tap, step by step. They open in YouTube.",
+        title = "How-to video",
+        subtitle = "Every tap, step by step. It opens in YouTube.",
         onDismiss = onDismiss,
         skipHalf = true,
     ) {
-        HowTo.entries.forEachIndexed { index, video ->
-            if (index > 0) {
-                Spacer(Modifier.height(14.dp))
-                CardRule()
-                Spacer(Modifier.height(14.dp))
+        HowToBody(HowTo.FULL, fromList = true)
+        Spacer(Modifier.height(14.dp))
+        CardRule()
+        Spacer(Modifier.height(14.dp))
+        SectionHeading("Chapters", bottom = 4.dp)
+        CHAPTERS.forEach { chapter ->
+            ChapterRow(chapter) {
+                HowToWatch.opened("chapter_${chapter.start}", bangla = false, fromList = true)
+                openAt(context, chapter.start)
             }
-            HowToBody(video, fromList = true)
         }
         Spacer(Modifier.height(20.dp))
+    }
+}
+
+/** One chapter: its time on the left, its name beside it, the whole row the tap. */
+@Composable
+private fun ChapterRow(
+    chapter: Chapter,
+    onClick: () -> Unit,
+) {
+    val t = Tt.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClickLabel = "Watch", role = Role.Button, onClick = onClick)
+            .padding(horizontal = 4.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            chapter.time,
+            Modifier.width(52.dp),
+            style = TextStyles.RowLine.tabular(),
+            fontWeight = FontWeight.SemiBold,
+            color = t.accentInk,
+        )
+        Text(
+            chapter.title,
+            Modifier.weight(1f),
+            style = TextStyles.RowTitle,
+            color = t.text,
+        )
     }
 }
 
