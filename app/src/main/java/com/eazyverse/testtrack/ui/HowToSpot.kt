@@ -57,9 +57,10 @@ import com.eazyverse.testtrack.ui.theme.tabular
 /*
  * The how-to video's tile for one screen: a card of its own with the chapter's picture on the left,
  * what it shows, where in the video it starts, and a close mark. A tap opens the video at that
- * chapter. The close mark puts the tile away for good (HowToCards.closeSpot): the tile collapses
- * to nothing (its height shrinks toward the top with a light fade) and only then is it marked
- * closed, so the content below slides up in the same motion and nothing jumps at the end.
+ * chapter. The close mark puts the tile away for good: the close is saved on the tap
+ * (HowToCards.persistSpotClosed), the tile collapses to nothing (its height shrinks toward the top
+ * with a light fade) and only then do the screens read it as closed (HowToCards.closeSpot), so the
+ * content below slides up in the same motion and nothing jumps at the end.
  *
  * Put it in its own list item, never inside another card, and skip the item while
  * rememberSpotGone(chapter) is true. Do not use a spacer or list spacing for the gap around the
@@ -98,6 +99,12 @@ internal fun HowToSpot(
     }
     LaunchedEffect(visible.currentState, visible.isIdle) {
         if (!visible.targetState && visible.isIdle) HowToCards.closeSpot(context, chapter)
+    }
+    // The tile leaves before its collapse ends (the screen changes, the list drops the item): the
+    // close was already saved on the tap, and this makes the screens read it as closed too, so a
+    // tile made again in this run does not come back.
+    DisposableEffect(chapter) {
+        onDispose { if (!visible.targetState) HowToCards.closeSpot(context, chapter) }
     }
     AnimatedVisibility(
         visibleState = visible,
@@ -145,7 +152,11 @@ internal fun HowToSpot(
                 }
                 CloseMark(
                     Modifier.align(Alignment.TopEnd),
-                    onClick = { visible.targetState = false },
+                    onClick = {
+                        // Saved on the tap, not when the collapse ends: a kill or a screen change in between loses nothing.
+                        HowToCards.persistSpotClosed(context, chapter)
+                        visible.targetState = false
+                    },
                 )
             }
             if (bottomGap > 0.dp) Spacer(Modifier.height(bottomGap))

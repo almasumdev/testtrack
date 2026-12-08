@@ -337,7 +337,7 @@ internal object HowToCards {
 
                 override fun isGone(id: String) = p.getBoolean(SPOT + id, false)
 
-                override fun markGone(id: String) = p.edit { putBoolean(SPOT + id, true) }
+                override fun markGone(id: String) = p.edit(commit = true) { putBoolean(SPOT + id, true) }
             },
             Chapter.entries.map { it.id },
         ).also { spots = it }
@@ -380,10 +380,10 @@ internal object HowToCards {
     fun snoozePopup(
         context: Context,
         now: Long = System.currentTimeMillis(),
-    ) = prefs(context).edit { putLong(SNOOZE, now + SNOOZE_DAYS * DAY_MS) }
+    ) = prefs(context).edit(commit = true) { putLong(SNOOZE, now + SNOOZE_DAYS * DAY_MS) }
 
-    /** "Don't show again", or the video having done its job. */
-    fun neverPopup(context: Context) = prefs(context).edit { putBoolean(NEVER, true) }
+    /** "Don't show again", or the video having done its job. Committed at once so a quick app kill cannot lose it. */
+    fun neverPopup(context: Context) = prefs(context).edit(commit = true) { putBoolean(NEVER, true) }
 
     /** Notes when the popup first showed, once. */
     fun markFirstSeen(
@@ -423,7 +423,18 @@ internal object HowToCards {
         chapter: Chapter,
     ): Boolean = spots(context).isGone(chapter.id)
 
-    /** Closes [chapter]'s tile for good. */
+    /**
+     * Saves [chapter]'s close the moment its X is tapped, before the collapse plays. The screen
+     * still shows the tile (the observable set is unchanged) until [closeSpot].
+     */
+    fun persistSpotClosed(
+        context: Context,
+        chapter: Chapter,
+    ) {
+        spots(context).persist(chapter.id)
+    }
+
+    /** Closes [chapter]'s tile for good: saved, and gone from the screens. */
     fun closeSpot(
         context: Context,
         chapter: Chapter,

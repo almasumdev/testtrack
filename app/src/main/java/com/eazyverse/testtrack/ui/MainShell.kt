@@ -243,17 +243,15 @@ fun MainShell(
         if (!feedAnswered || HowToCards.handledThisStart) return@LaunchedEffect
         // Decided for this start from here, shown or not: it is never tried again until the next one.
         HowToCards.handledThisStart = true
-        // Debug preview: no checks and no prefs written, so any account sees it on every start.
-        if (DebugLooks.showHowToWelcome) {
-            welcome = true
-            return@LaunchedEffect
-        }
+        // Debug preview: skips the new-user retire checks (involved, seated, 21 days) so any account
+        // sees it, but still honours the viewer's own choices: "Don't show again" and the 3-day snooze.
+        val preview = DebugLooks.showHowToWelcome
         val now = System.currentTimeMillis()
         val somethingUp =
             ratingAsk || asking != null || restartAsking || adding || seating || pickingFeedback || feedNotifyOffer
-        if (HowToCards.retirePopup(context, now, feedInvolved, seated)) return@LaunchedEffect
+        if (!preview && HowToCards.retirePopup(context, now, feedInvolved, seated)) return@LaunchedEffect
         if (somethingUp || !HowToCards.popupDue(context, now)) return@LaunchedEffect
-        HowToCards.markFirstSeen(context, now)
+        if (!preview) HowToCards.markFirstSeen(context, now)
         welcome = true
     }
     if (welcome) HowToWelcome(onClose = { welcome = false })

@@ -72,6 +72,34 @@ class SpotGoneSetTest {
     }
 
     @Test
+    fun `persist saves at once while the screen still shows the tile`() {
+        val store = FakeStore()
+        val set = fresh(store)
+        set.persist(Chapter.SEAT.id)
+        assertEquals(setOf(Chapter.SEAT.id), store.saved)
+        assertFalse("the collapse still needs the tile", set.isGone(Chapter.SEAT.id))
+    }
+
+    @Test
+    fun `a tile persisted but never finished stays closed on the next start`() {
+        val store = FakeStore()
+        fresh(store).persist(Chapter.ASK.id)
+        val next = fresh(store)
+        assertTrue(next.isGone(Chapter.ASK.id))
+        assertEquals(1, ids.count(next::isGone))
+    }
+
+    @Test
+    fun `closing after persist ends in gone and writes once more without harm`() {
+        val store = FakeStore()
+        val set = fresh(store)
+        set.persist(Chapter.CHAT.id)
+        set.close(Chapter.CHAT.id)
+        assertTrue(set.isGone(Chapter.CHAT.id))
+        assertEquals(setOf(Chapter.CHAT.id), store.saved)
+    }
+
+    @Test
     fun `closing twice changes nothing else`() {
         val set = fresh()
         set.close(Chapter.ADD_APP.id)
