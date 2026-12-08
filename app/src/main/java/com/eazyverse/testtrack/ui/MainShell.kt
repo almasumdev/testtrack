@@ -175,13 +175,7 @@ fun MainShell(
             pick()
         } else {
             afterSignIn = pick
-            asking =
-                SignInReason(
-                    title = "Sign in to ask for feedback",
-                    why =
-                        "You ask for feedback on one of your own apps and pay for " +
-                            "it in tix, so you need to sign in first.",
-                )
+            asking = AskFeedbackReason
         }
     }
 
@@ -223,38 +217,15 @@ fun MainShell(
     var ratingAsk by remember { mutableStateOf(DebugLooks.showRatingAsk) }
     if (ratingAsk) RatingAsk(onClose = { ratingAsk = false })
 
-    // The how-to popup (HowToWelcome.kt). Circle reports when its list has answered and whether this
-    // account has something of its own in it; the popup waits for the first and is retired by the
-    // second. The rest are the other things that can be up, which it never opens over.
-    var welcome by remember { mutableStateOf(false) }
-    var feedAnswered by remember { mutableStateOf(false) }
-    var feedInvolved by remember { mutableStateOf(false) }
-    var feedNotifyOffer by remember { mutableStateOf(false) }
+    // The how-to popup (HowToWelcomeHost.kt). Circle fills in its state; the rest are the other
+    // things that can be up, which it never opens over.
+    val howTo = remember { HowToWelcomeState() }
     var restartAsking by remember { mutableStateOf(false) }
     // A crew seat on the account: the header's open crew, or any crew this account has a seat in.
     val seated = hudVm.openCrew != null || crews.crews.any { it.mine != null }
-    LaunchedEffect(feedAnswered, feedInvolved, seated) {
-        if (feedAnswered && !DebugLooks.showHowToWelcome) HowToCards.retirePopup(context, System.currentTimeMillis(), feedInvolved, seated)
+    HowToWelcomeHost(howTo, seated) {
+        ratingAsk || asking != null || restartAsking || adding || seating || pickingFeedback
     }
-    LaunchedEffect(feedAnswered) {
-        if (!feedAnswered || HowToCards.handledThisStart) return@LaunchedEffect
-        delay(600)
-        // Everything read again after the pause, because the screen has had time to put something up.
-        if (!feedAnswered || HowToCards.handledThisStart) return@LaunchedEffect
-        // Decided for this start from here, shown or not: it is never tried again until the next one.
-        HowToCards.handledThisStart = true
-        // Debug preview: skips the new-user retire checks (involved, seated, 21 days) so any account
-        // sees it, but still honours the viewer's own choices: "Don't show again" and the 3-day snooze.
-        val preview = DebugLooks.showHowToWelcome
-        val now = System.currentTimeMillis()
-        val somethingUp =
-            ratingAsk || asking != null || restartAsking || adding || seating || pickingFeedback || feedNotifyOffer
-        if (!preview && HowToCards.retirePopup(context, now, feedInvolved, seated)) return@LaunchedEffect
-        if (somethingUp || !HowToCards.popupDue(context, now)) return@LaunchedEffect
-        if (!preview) HowToCards.markFirstSeen(context, now)
-        welcome = true
-    }
-    if (welcome) HowToWelcome(onClose = { welcome = false })
 
     // A value moment earned an ask: a beat for the screen to settle,
     // then Play's own card, and only if Play has none to show, the app's own dialog.
@@ -266,7 +237,7 @@ fun MainShell(
             if (!due) return@collect
             delay(1_500)
             // Held while the how-to popup is up, and asked as soon as it is closed.
-            snapshotFlow { welcome }.first { !it }
+            snapshotFlow { howTo.showing }.first { !it }
             if (!ReviewMoment.askWithCard(activity)) ratingAsk = true
         }
     }
@@ -350,32 +321,19 @@ fun MainShell(
                                             onReview = onReview,
                                             onCheck = onCheck,
                                             onLoaded = { answered, involved ->
-                                                feedAnswered = answered
-                                                feedInvolved = involved
+                                                howTo.feedAnswered = answered
+                                                howTo.feedInvolved = involved
                                             },
-                                            onNotifyOffer = { feedNotifyOffer = it },
+                                            onNotifyOffer = { howTo.feedNotifyOffer = it },
                                             // Which app, from My apps. Signed out, sign in first and then
                                             // the same: a request is always for an app on My apps, which
                                             // always has its icon.
                                             onAsk = askForFeedback,
                                             onSignInToReview = {
-                                                asking =
-                                                    SignInReason(
-                                                        title = "Sign in to review apps",
-                                                        why =
-                                                            "Each review you finish pays you tix, kept on your account. " +
-                                                                "You can browse Circle without signing in.",
-                                                    )
+                                                asking = ReviewAppsReason
                                             },
                                             onSignIn = {
-                                                asking =
-                                                    SignInReason(
-                                                        title = "Sign in to see what is waiting",
-                                                        why =
-                                                            "Here you see reviews of your apps and cases you are asked " +
-                                                                "to decide. You can browse the rest of Circle " +
-                                                                "without signing in.",
-                                                    )
+                                                asking = WaitingReason
                                             },
                                         )
 
@@ -396,14 +354,7 @@ fun MainShell(
                                                 seating = true
                                             },
                                             onSignIn = {
-                                                asking =
-                                                    SignInReason(
-                                                        title = "Sign in to join a crew",
-                                                        why =
-                                                            "A seat, the apps to open each night and the crews you " +
-                                                                "have finished all belong to your account. You can " +
-                                                                "look at the Open tab without signing in.",
-                                                    )
+                                                asking = JoinCrewReason
                                             },
                                         )
                                     }
@@ -413,14 +364,7 @@ fun MainShell(
                                             onAddApp = onAddApp,
                                             vm = apps,
                                             onSignIn = {
-                                                asking =
-                                                    SignInReason(
-                                                        title = "Sign in to see your apps",
-                                                        why =
-                                                            "Here you see the apps you have added and how their tests " +
-                                                                "are going. You can browse the rest of TestTrack " +
-                                                                "without signing in.",
-                                                    )
+                                                asking = MyAppsReason
                                             },
                                         )
 
@@ -431,14 +375,7 @@ fun MainShell(
                                             onAbout = onOpenAbout,
                                             onBlocked = onOpenBlocked,
                                             onSignIn = {
-                                                asking =
-                                                    SignInReason(
-                                                        title = "Sign in to see your record",
-                                                        why =
-                                                            "Here you see your level, your tix and what you have done. " +
-                                                                "You can browse the rest of TestTrack without " +
-                                                                "signing in.",
-                                                    )
+                                                asking = RecordReason
                                             },
                                         )
                                 }
@@ -456,11 +393,7 @@ fun MainShell(
                         onAddApp()
                     } else {
                         afterSignIn = onAddApp
-                        asking =
-                            SignInReason(
-                                title = "Sign in to add an app",
-                                why = "The apps you add belong to your account, so you need to sign in first.",
-                            )
+                        asking = AddAppReason
                     }
                 },
                 onAsk = askForFeedback,
