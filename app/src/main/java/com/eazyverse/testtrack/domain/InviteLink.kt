@@ -10,10 +10,10 @@ const val PLAY_PACKAGE = "com.eazyverse.testtrack"
 const val INVITE_PARAM = "tt_invite"
 
 /**
- * The URL name of the custom store listing for invite links, once it exists. Blank means the link
- * has no listing parameter.
+ * The URL name of the Play custom store listing for invite links ("shared-links" in Play Console).
+ * Blank would mean the link has no listing parameter.
  */
-const val INVITE_LISTING = ""
+const val INVITE_LISTING = "shared-links"
 
 private val CODE_SHAPE = Regex("^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$")
 

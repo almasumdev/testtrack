@@ -66,7 +66,7 @@ class InviteLinkTest {
 
     @Test
     fun listingParamAppearsOnlyWhenSet() {
-        assertFalse(inviteLink(pkg, "ABCD2345").contains("listing="))
+        assertTrue(inviteLink(pkg, "ABCD2345").endsWith("&listing=shared-links"))
         assertFalse(inviteLink(pkg, "ABCD2345", listing = " ").contains("listing="))
         assertTrue(inviteLink(pkg, "ABCD2345", listing = "friends").endsWith("&listing=friends"))
         assertFalse(inviteLink(pkg, null, listing = "friends").contains("listing="))
