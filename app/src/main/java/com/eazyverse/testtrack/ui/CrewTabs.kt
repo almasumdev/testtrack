@@ -60,7 +60,7 @@ fun CrewRunTab(
             "Hold a seat and fourteen nights of testing start here, one night at a time.",
             action = "Sign in",
             onAction = onSignIn,
-            footer = howToFooter(Chapter.RUN, "How the nightly run works"),
+            footer = howToFooter(HowToPlace.RUN_SIGNED_OUT),
             footerGap = 0.dp,
         )
         return
@@ -74,7 +74,7 @@ fun CrewRunTab(
             Prop.Kite,
             "Nothing running",
             "When a crew of yours fills up it starts that night, and what you owe shows up here.",
-            footer = howToFooter(Chapter.RUN, "How the nightly run works"),
+            footer = howToFooter(HowToPlace.RUN_EMPTY),
             footerGap = 0.dp,
         )
         return
@@ -129,7 +129,7 @@ fun CrewLobbyTab(
             "A crew you have joined waits here until all fifteen apps are in.",
             action = "Sign in",
             onAction = onSignIn,
-            footer = howToFooter(Chapter.SEAT, "How taking a seat works"),
+            footer = howToFooter(HowToPlace.LOBBY_SIGNED_OUT),
             footerGap = 0.dp,
         )
         return
@@ -143,7 +143,7 @@ fun CrewLobbyTab(
             Prop.Blocks,
             "No crew waiting to start",
             "Put an app in the open crew and it waits here until the crew is full.",
-            footer = howToFooter(Chapter.SEAT, "How taking a seat works"),
+            footer = howToFooter(HowToPlace.LOBBY_EMPTY),
             footerGap = 0.dp,
         )
         return
@@ -195,7 +195,7 @@ fun CrewRecordTab(
             "A crew lands here the day its last night is over, and stays for good.",
             action = "Sign in",
             onAction = onSignIn,
-            footer = howToFooter(Chapter.CREW_ENDS, "When a crew ends"),
+            footer = howToFooter(HowToPlace.RECORD_SIGNED_OUT),
             footerGap = 0.dp,
         )
         return
@@ -215,7 +215,7 @@ fun CrewRecordTab(
             "A crew lands here the day its last night is over, and stays.",
             action = "See open crews",
             onAction = { vm.showTab(CrewPhase.OPEN) },
-            footer = howToFooter(Chapter.CREW_ENDS, "When a crew ends"),
+            footer = howToFooter(HowToPlace.RECORD_EMPTY),
             footerGap = 0.dp,
         )
         return
@@ -223,7 +223,7 @@ fun CrewRecordTab(
 
     // Only a crew still in the crew list can be opened; the others answer 403 now.
     val crews = vm.crews.filter { it.phase == CrewPhase.RECORD }.associateBy { it.id }
-    val crewEndsVideoGone = rememberSpotGone(Chapter.CREW_ENDS)
+    val crewEndsVideoGone = rememberSpotGone(HowToPlace.RECORD_LIST)
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
@@ -236,8 +236,7 @@ fun CrewRecordTab(
         if (records.isNotEmpty() && !crewEndsVideoGone) {
             item(key = "howto-crew-ends") {
                 HowToSpot(
-                    Chapter.CREW_ENDS,
-                    "When a crew ends",
+                    HowToPlace.RECORD_LIST,
                     Modifier.padding(horizontal = Gutter),
                     topGap = 8.dp,
                 )

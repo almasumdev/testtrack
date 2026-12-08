@@ -56,7 +56,7 @@ fun WaitingBody(
             "Reviews of your apps, and cases you are asked to decide, arrive here.",
             action = "Sign in",
             onAction = onSignIn,
-            footer = howToFooter(Chapter.TO_CHECK, "How to check a review"),
+            footer = howToFooter(HowToPlace.TO_CHECK_SIGNED_OUT),
             footerGap = 0.dp,
         )
         return
@@ -76,7 +76,7 @@ fun WaitingBody(
             "Reviews of your apps show up here.",
             action = "Ask for feedback",
             onAction = onAsk,
-            footer = howToFooter(Chapter.TO_CHECK, "How to check a review"),
+            footer = howToFooter(HowToPlace.TO_CHECK_EMPTY),
             footerGap = 0.dp,
         )
         return
@@ -85,7 +85,7 @@ fun WaitingBody(
     // A list like Mine: one ticket each, and the deciding is done on the ticket's own page, where the
     // screenshot can be seen at full size. Cards with the screenshot and both buttons inline took
     // most of a screen each.
-    val videoGone = rememberSpotGone(Chapter.TO_CHECK)
+    val videoGone = rememberSpotGone(HowToPlace.TO_CHECK_LIST)
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = HeadedListTop, bottom = Gutter + dockRoom()),
@@ -95,8 +95,7 @@ fun WaitingBody(
         if (!videoGone) {
             item(key = "howto-to-check") {
                 HowToSpot(
-                    Chapter.TO_CHECK,
-                    "How to check a review",
+                    HowToPlace.TO_CHECK_LIST,
                     Modifier.padding(horizontal = Gutter),
                     topGap = 4.dp,
                     bottomGap = 12.dp,

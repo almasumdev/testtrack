@@ -71,7 +71,7 @@ internal object HowToVideo {
 
 /** The video's parts, in order. [start] is in seconds; [thumb] is the picture shown for it. */
 internal enum class Chapter(
-    /** The fixed id the analytics event and the "closed tile" key carry. */
+    /** The fixed id the analytics event carries. */
     val id: String,
     val title: String,
     val start: Int,
@@ -101,6 +101,35 @@ internal enum class Chapter(
 
     /** How long it runs ("2:50"). */
     val lengthText: String get() = clock(seconds)
+}
+
+/**
+ * Every place a how-to tile can sit. [id] is the fixed key of the place's own close (prefs
+ * "spot_gone_<id>"), so closing one place never closes another, even one that shows the same
+ * [chapter]. [title] is what the tile says there. Add a line here for every new placement.
+ */
+internal enum class HowToPlace(
+    val id: String,
+    val chapter: Chapter,
+    val title: String,
+) {
+    ADD_APP_SCREEN("add_app_screen", Chapter.ADD_APP, "How to add your app"),
+    MY_APPS_EMPTY("my_apps_empty", Chapter.ADD_APP, "How to add your app"),
+    MY_APPS_SIGNED_OUT("my_apps_signed_out", Chapter.ADD_APP, "How to add your app"),
+    CREW_OPEN("crew_open", Chapter.SEAT, "How taking a seat works"),
+    LOBBY_EMPTY("lobby_empty", Chapter.SEAT, "How taking a seat works"),
+    LOBBY_SIGNED_OUT("lobby_signed_out", Chapter.SEAT, "How taking a seat works"),
+    RUN_EMPTY("run_empty", Chapter.RUN, "How the nightly run works"),
+    RUN_SIGNED_OUT("run_signed_out", Chapter.RUN, "How the nightly run works"),
+    RECORD_LIST("record_list", Chapter.CREW_ENDS, "When a crew ends"),
+    RECORD_EMPTY("record_empty", Chapter.CREW_ENDS, "When a crew ends"),
+    RECORD_SIGNED_OUT("record_signed_out", Chapter.CREW_ENDS, "When a crew ends"),
+    REVIEW_SCREEN("review_screen", Chapter.REVIEW, "How to review an app"),
+    FEED_EMPTY("feed_empty", Chapter.REVIEW, "How to review an app"),
+    TO_CHECK_LIST("to_check_list", Chapter.TO_CHECK, "How to check a review"),
+    TO_CHECK_EMPTY("to_check_empty", Chapter.TO_CHECK, "How to check a review"),
+    TO_CHECK_SIGNED_OUT("to_check_signed_out", Chapter.TO_CHECK, "How to check a review"),
+    DISPUTES("dispute_case", Chapter.DISPUTES, "How disputes work"),
 }
 
 private fun clock(seconds: Int): String = "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
@@ -297,11 +326,12 @@ private fun PartRow(
  *
  *  - The popup: [NEVER] (never again), [SNOOZE] (not before this time) and [FIRST_SEEN] (when it
  *    first showed, for the 21 days after which it stops on its own).
- *  - Each tile: spot_gone_<chapter id>, set when its close mark is tapped. Gone for good.
+ *  - Each tile: spot_gone_<place id> (HowToPlace), set when its close mark is tapped. Gone for good.
  *  - circle_gone: what the old Circle card wrote. Only read, once, to carry over as [NEVER].
  *
- * Tiles are held in one observable set (SpotGoneSet): one entry per chapter id, so closing one
- * tile never touches another, and a list that reads that chapter drops it in the same frame.
+ * Tiles are held in one observable set (SpotGoneSet): one entry per place id, so closing one
+ * tile never touches another (not even one of the same chapter), and a list that reads that place
+ * drops it in the same frame.
  */
 internal object HowToCards {
     private const val PREFS = "testtrack.howto"
@@ -339,7 +369,7 @@ internal object HowToCards {
 
                 override fun markGone(id: String) = p.edit(commit = true) { putBoolean(SPOT + id, true) }
             },
-            Chapter.entries.map { it.id },
+            HowToPlace.entries.map { it.id },
         ).also { spots = it }
 
     /** How many tiles are collapsing right now; the items under them stop animating their own placement. */
@@ -417,32 +447,32 @@ internal object HowToCards {
 
     // ---------------------------------------------------------------- the tiles
 
-    /** Whether [chapter]'s tile has been closed. Reads observable state, so a composable re-reads when it changes. */
+    /** Whether the tile at [place] has been closed. Reads observable state, so a composable re-reads when it changes. */
     fun spotGone(
         context: Context,
-        chapter: Chapter,
-    ): Boolean = spots(context).isGone(chapter.id)
+        place: HowToPlace,
+    ): Boolean = spots(context).isGone(place.id)
 
     /**
-     * Saves [chapter]'s close the moment its X is tapped, before the collapse plays. The screen
+     * Saves [place]'s close the moment its X is tapped, before the collapse plays. The screen
      * still shows the tile (the observable set is unchanged) until [closeSpot].
      */
     fun persistSpotClosed(
         context: Context,
-        chapter: Chapter,
+        place: HowToPlace,
     ) {
-        spots(context).persist(chapter.id)
+        spots(context).persist(place.id)
     }
 
-    /** Closes [chapter]'s tile for good: saved, and gone from the screens. */
+    /** Closes the tile at [place] for good: saved, and gone from the screens. */
     fun closeSpot(
         context: Context,
-        chapter: Chapter,
+        place: HowToPlace,
     ) {
-        spots(context).close(chapter.id)
+        spots(context).close(place.id)
     }
 }
 
-/** Whether [chapter]'s tile is gone, for a composable: a list skips its item while this is true. */
+/** Whether the tile at [place] is gone, for a composable: a list skips its item while this is true. */
 @Composable
-internal fun rememberSpotGone(chapter: Chapter): Boolean = HowToCards.spotGone(LocalContext.current, chapter)
+internal fun rememberSpotGone(place: HowToPlace): Boolean = HowToCards.spotGone(LocalContext.current, place)

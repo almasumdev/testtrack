@@ -216,7 +216,7 @@ fun FeedScreen(
                                         "When someone wants feedback on their app, it shows up here. You can ask for some yourself.",
                                         action = "Ask for feedback",
                                         onAction = onAsk,
-                                        footer = howToFooter(Chapter.REVIEW, "How to review an app"),
+                                        footer = howToFooter(HowToPlace.FEED_EMPTY),
                                         footerGap = 0.dp,
                                     )
                                 } else {

@@ -55,7 +55,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 
 /*
- * The how-to video's tile for one screen: a card of its own with the chapter's picture on the left,
+ * The how-to video's tile for one place (HowToPlace): a card of its own with the chapter's picture on the left,
  * what it shows, where in the video it starts, and a close mark. A tap opens the video at that
  * chapter. The close mark puts the tile away for good: the close is saved on the tap
  * (HowToCards.persistSpotClosed), the tile collapses to nothing (its height shrinks toward the top
@@ -63,7 +63,7 @@ import com.eazyverse.testtrack.ui.theme.tabular
  * content below slides up in the same motion and nothing jumps at the end.
  *
  * Put it in its own list item, never inside another card, and skip the item while
- * rememberSpotGone(chapter) is true. Do not use a spacer or list spacing for the gap around the
+ * rememberSpotGone(place) is true. Do not use a spacer or list spacing for the gap around the
  * tile: pass it as [topGap] and [bottomGap] so it collapses with the tile. Items under it in a
  * LazyColumn use animateItemSteady() so they follow the collapse instead of lagging behind it.
  */
@@ -75,36 +75,38 @@ private const val COLLAPSE_MS = 250
 private const val FADE_MS = 160
 
 /**
- * [title] is what the tile says, such as "How to add your app". [topGap] and [bottomGap] are the
- * space the tile owns above and below it. Draws nothing once its chapter's tile is closed.
+ * The tile at [place]; what it says and which chapter it opens come from the place. [topGap] and
+ * [bottomGap] are the space the tile owns above and below it. Draws nothing once this place's tile
+ * is closed. Closing is per place: another place on the same chapter stays open.
  */
 @Composable
 internal fun HowToSpot(
-    chapter: Chapter,
-    title: String,
+    place: HowToPlace,
     modifier: Modifier = Modifier,
     topGap: Dp = 0.dp,
     bottomGap: Dp = 0.dp,
 ) {
     val context = LocalContext.current
-    if (HowToCards.spotGone(context, chapter)) return
+    if (HowToCards.spotGone(context, place)) return
+    val chapter = place.chapter
+    val title = place.title
     val t = Tt.colors
     // Open at first; the close mark turns the target off, and the tile is marked closed once the exit is over.
-    val visible = remember(chapter) { MutableTransitionState(true) }
+    val visible = remember(place) { MutableTransitionState(true) }
     if (!visible.targetState) {
-        DisposableEffect(chapter) {
+        DisposableEffect(place) {
             HowToCards.closingStarted()
             onDispose { HowToCards.closingEnded() }
         }
     }
     LaunchedEffect(visible.currentState, visible.isIdle) {
-        if (!visible.targetState && visible.isIdle) HowToCards.closeSpot(context, chapter)
+        if (!visible.targetState && visible.isIdle) HowToCards.closeSpot(context, place)
     }
     // The tile leaves before its collapse ends (the screen changes, the list drops the item): the
     // close was already saved on the tap, and this makes the screens read it as closed too, so a
     // tile made again in this run does not come back.
-    DisposableEffect(chapter) {
-        onDispose { if (!visible.targetState) HowToCards.closeSpot(context, chapter) }
+    DisposableEffect(place) {
+        onDispose { if (!visible.targetState) HowToCards.closeSpot(context, place) }
     }
     AnimatedVisibility(
         visibleState = visible,
@@ -154,7 +156,7 @@ internal fun HowToSpot(
                     Modifier.align(Alignment.TopEnd),
                     onClick = {
                         // Saved on the tap, not when the collapse ends: a kill or a screen change in between loses nothing.
-                        HowToCards.persistSpotClosed(context, chapter)
+                        HowToCards.persistSpotClosed(context, place)
                         visible.targetState = false
                     },
                 )
@@ -233,16 +235,13 @@ private fun CloseMark(
 
 /**
  * The tile as the footer of an empty or signed-out [RobotState]: its own card at the page gutter
- * under the message and its button. Null once the chapter's tile is closed, so no gap is left behind.
+ * under the message and its button. Null once the tile at [place] is closed, so no gap is left behind.
  * Pass `footerGap = 0.dp` with it: the tile owns its gap, so the gap collapses with it.
  */
 @Composable
-internal fun howToFooter(
-    chapter: Chapter,
-    title: String,
-): (@Composable () -> Unit)? =
-    if (rememberSpotGone(chapter)) {
+internal fun howToFooter(place: HowToPlace): (@Composable () -> Unit)? =
+    if (rememberSpotGone(place)) {
         null
     } else {
-        { HowToSpot(chapter, title, Modifier.fillMaxWidth(), topGap = 22.dp) }
+        { HowToSpot(place, Modifier.fillMaxWidth(), topGap = 22.dp) }
     }

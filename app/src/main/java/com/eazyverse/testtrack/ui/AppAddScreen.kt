@@ -159,7 +159,7 @@ private fun AddStart(vm: AppAddViewModel) {
     val context = LocalContext.current
     var how by rememberSaveable { mutableStateOf(false) }
     // Its own card at the page gutter, above the first question.
-    HowToSpot(Chapter.ADD_APP, "How to add your app", bottomGap = 16.dp)
+    HowToSpot(HowToPlace.ADD_APP_SCREEN, bottomGap = 16.dp)
     AskAvailability(vm.isLive, vm::choose)
     if (!vm.isLive) {
         SectionHeading("First, add our testers group", top = 24.dp)

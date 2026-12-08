@@ -106,7 +106,7 @@ fun AppsBody(
             "Your apps, and how each one is getting on, belong to your account.",
             action = "Sign in",
             onAction = onSignIn,
-            footer = howToFooter(Chapter.ADD_APP, "How to add your app"),
+            footer = howToFooter(HowToPlace.MY_APPS_SIGNED_OUT),
             footerGap = 0.dp,
         )
         return
@@ -127,7 +127,7 @@ fun AppsBody(
                 "developers for feedback, from its page.",
             action = if (onAdd != null) "Add an app" else "",
             onAction = { onAdd?.invoke() },
-            footer = howToFooter(Chapter.ADD_APP, "How to add your app"),
+            footer = howToFooter(HowToPlace.MY_APPS_EMPTY),
             footerGap = 0.dp,
         )
         return

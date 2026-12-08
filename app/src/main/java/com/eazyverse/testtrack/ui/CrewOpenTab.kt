@@ -110,7 +110,7 @@ fun CrewOpenTab(
                 // It shares the box's list item, so the list's 8dp spacing never outlives it.
                 // Not while the box is still on its skeleton.
                 if (!vm.firstLoad) {
-                    HowToSpot(Chapter.SEAT, "How taking a seat works", Modifier.padding(horizontal = Gutter), topGap = 8.dp)
+                    HowToSpot(HowToPlace.CREW_OPEN, Modifier.padding(horizontal = Gutter), topGap = 8.dp)
                 }
             }
         }

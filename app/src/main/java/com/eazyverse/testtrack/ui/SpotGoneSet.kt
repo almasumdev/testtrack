@@ -2,7 +2,7 @@ package com.eazyverse.testtrack.ui
 
 import androidx.compose.runtime.mutableStateMapOf
 
-/** Where the closed tiles are kept between starts: one yes or no per chapter id. */
+/** Where the closed tiles are kept between starts: one yes or no per place id (HowToPlace). */
 internal interface SpotStore {
     fun isGone(id: String): Boolean
 
@@ -11,7 +11,7 @@ internal interface SpotStore {
 }
 
 /**
- * Which how-to tiles are closed. One entry per chapter id: closing one id writes that id and no
+ * Which how-to tiles are closed. One entry per place id: closing one id writes that id and no
  * other, so the other tiles stay open. [gone] is observable in the app (a composable that reads
  * [isGone] re-reads when [close] changes it); a plain map does for a test.
  */

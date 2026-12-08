@@ -437,7 +437,7 @@ fun ReviewBody(
                         if (needsAgreement) {
                             // The how-to video's tile sits above the rules, its own card; closed, the rules stand alone.
                             Column {
-                                HowToSpot(Chapter.REVIEW, "How to review an app", bottomGap = 16.dp)
+                                HowToSpot(HowToPlace.REVIEW_SCREEN, bottomGap = 16.dp)
                                 ReviewStartRules(job)
                             }
                         }
