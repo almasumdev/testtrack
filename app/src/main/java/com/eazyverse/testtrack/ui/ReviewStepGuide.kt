@@ -83,8 +83,8 @@ internal fun ReviewStepGuide(
                         val feedback =
                             when {
                                 !job.live -> "private feedback"
-                                job.needsChars > 0 -> "5-star rating and review"
-                                else -> "5-star rating"
+                                job.needsChars > 0 -> "an honest rating and review"
+                                else -> "an honest rating"
                             }
                         ReviewBullet(body = "Leave $feedback on Google Play.", highlights = listOf(feedback, "Google Play"))
                         ReviewBullet(

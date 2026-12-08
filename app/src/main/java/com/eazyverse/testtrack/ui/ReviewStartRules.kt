@@ -58,9 +58,9 @@ internal fun ReviewStartRules(job: ReviewJob) {
         }
         if (job.live) {
             val half = strong("No Play review box? Feedback sent here pays half the reward.", "half the reward")
-            val review = "5-star review"
+            val review = "honest review"
             val opens = "${FeedRules.LIVE_OPEN_HOURS} hours"
-            val body = if (job.paced) "After $opens, give a $review on Play." else "Give a $review on Play."
+            val body = if (job.paced) "After $opens, give an $review on Play." else "Give an $review on Play."
             ReviewStep(++step, body, listOf(opens, review), half, "No Play review box")
         } else {
             ReviewStep(

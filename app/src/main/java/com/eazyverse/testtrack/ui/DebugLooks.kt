@@ -28,7 +28,7 @@ object DebugLooks {
      * Show the how-to welcome popup on every start, skipping the new-user, snooze and never checks,
      * so it can be looked at with any account. Set back to false when done.
      */
-    private const val SHOW_HOWTO_WELCOME = true
+    private const val SHOW_HOWTO_WELCOME = false
 
     val showHowToWelcome: Boolean get() = BuildConfig.DEBUG && SHOW_HOWTO_WELCOME
 
