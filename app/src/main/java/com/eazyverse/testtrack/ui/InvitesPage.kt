@@ -8,9 +8,11 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -108,13 +110,14 @@ fun InvitesBody(
         topBar = { PageBar("Invite a developer", onBack) },
     ) { padding ->
         val page = Modifier.fillMaxSize().padding(padding)
+        val navBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         if (people == null && failed != null) {
             Box(page) { RobotOffline("Your invites didn't load", onRetry = onRetry) }
             return@Scaffold
         }
         LazyColumn(
             page,
-            contentPadding = PaddingValues(start = Gutter, end = Gutter, top = 8.dp, bottom = Gutter + dockRoom()),
+            contentPadding = PaddingValues(start = Gutter, end = Gutter, top = 8.dp, bottom = Gutter * 2 + navBar + dockRoom()),
         ) {
             // Without the figures after the list came, the card would only shimmer for good.
             if (earned != null || people == null) item { Figures(earned, invited) }
@@ -125,8 +128,8 @@ fun InvitesBody(
             item {
                 SectionHeading(
                     "People you invited",
-                    count = people?.size?.takeIf { it > 0 },
-                    tag = "Joined".takeIf { !people.isNullOrEmpty() },
+                    // The server's total, not the list's size: the list is cut at the newest 50.
+                    count = if (people.isNullOrEmpty()) null else invited ?: people.size,
                     top = MeHeadingTop,
                     bottom = MeHeadingBottom,
                 )
@@ -231,7 +234,8 @@ private fun PersonRow(
     val name = p.name.ifBlank { if (gone) "Deleted account" else "A developer" }
     val ink =
         when (p.status) {
-            InviteStatus.WAITING, InviteStatus.IN_CREW -> Tone.ACCENT.ink()
+            // The accent as ink in both themes: accentInk is near the text colour in light.
+            InviteStatus.WAITING, InviteStatus.IN_CREW -> t.primary
             InviteStatus.PAID -> Tone.OK.ink()
             else -> t.text2
         }

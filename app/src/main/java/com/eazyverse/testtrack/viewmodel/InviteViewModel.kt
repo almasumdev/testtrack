@@ -33,7 +33,8 @@ private val PREVIEW_INFO =
         rewardInviter = 50,
         startDays = 60,
         crewDays = 14,
-        invited = 7,
+        // The sample list in DebugLooks has eight people.
+        invited = 8,
         waiting = 1,
         inCrew = 1,
         earned = 150,
