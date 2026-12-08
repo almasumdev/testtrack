@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,6 +48,7 @@ import com.eazyverse.testtrack.viewmodel.HudViewModel
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.TabCountsViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 
 /**
  * The shell pages. Ranks is hidden for now and has no tab (see RanksScreen.kt).
@@ -145,6 +147,8 @@ fun MainShell(
     }
 
     LaunchedEffect(openCrew.value, openCircle.value) {
+        // Opened from a notification (or sent to Circle): the how-to popup sits this start out.
+        if (openCrew.value || openCircle.value) HowToCards.handledThisStart = true
         if (openCrew.value) show(MainTab.GROUPS)
         if (openCircle.value) show(MainTab.CIRCLE)
         openCrew.value = false
@@ -219,6 +223,36 @@ fun MainShell(
     var ratingAsk by remember { mutableStateOf(DebugLooks.showRatingAsk) }
     if (ratingAsk) RatingAsk(onClose = { ratingAsk = false })
 
+    // The how-to popup (HowToWelcome.kt). Circle reports when its list has answered and whether this
+    // account has something of its own in it; the popup waits for the first and is retired by the
+    // second. The rest are the other things that can be up, which it never opens over.
+    var welcome by remember { mutableStateOf(false) }
+    var feedAnswered by remember { mutableStateOf(false) }
+    var feedInvolved by remember { mutableStateOf(false) }
+    var feedNotifyOffer by remember { mutableStateOf(false) }
+    var restartAsking by remember { mutableStateOf(false) }
+    // A crew seat on the account: the header's open crew, or any crew this account has a seat in.
+    val seated = hudVm.openCrew != null || crews.crews.any { it.mine != null }
+    LaunchedEffect(feedAnswered, feedInvolved, seated) {
+        if (feedAnswered) HowToCards.retirePopup(context, System.currentTimeMillis(), feedInvolved, seated)
+    }
+    LaunchedEffect(feedAnswered, hudVm.signedOut) {
+        if (!feedAnswered || hudVm.signedOut || HowToCards.handledThisStart) return@LaunchedEffect
+        delay(600)
+        // Everything read again after the pause, because the screen has had time to put something up.
+        if (!feedAnswered || hudVm.signedOut || HowToCards.handledThisStart) return@LaunchedEffect
+        // Decided for this start from here, shown or not: it is never tried again until the next one.
+        HowToCards.handledThisStart = true
+        val now = System.currentTimeMillis()
+        val somethingUp =
+            ratingAsk || asking != null || restartAsking || adding || seating || pickingFeedback || feedNotifyOffer
+        if (HowToCards.retirePopup(context, now, feedInvolved, seated)) return@LaunchedEffect
+        if (somethingUp || !HowToCards.popupDue(context, now)) return@LaunchedEffect
+        HowToCards.markFirstSeen(context, now)
+        welcome = true
+    }
+    if (welcome) HowToWelcome(onClose = { welcome = false })
+
     // A value moment earned an ask: a beat for the screen to settle,
     // then Play's own card, and only if Play has none to show, the app's own dialog.
     // Collected rather than keyed on: asking clears the flag, and a key change would cancel the very
@@ -228,6 +262,8 @@ fun MainShell(
         ReviewMoment.askDue.collect { due ->
             if (!due) return@collect
             delay(1_500)
+            // Held while the how-to popup is up, and asked as soon as it is closed.
+            snapshotFlow { welcome }.first { !it }
             if (!ReviewMoment.askWithCard(activity)) ratingAsk = true
         }
     }
@@ -256,7 +292,7 @@ fun MainShell(
     val density = LocalDensity.current
     var dockHeight by remember { mutableStateOf(0.dp) }
     // The update's offer for the header and the You page, and the restart dialog behind both.
-    ProvideUpdateOffer(update) {
+    ProvideUpdateOffer(update, onAsking = { restartAsking = it }) {
         Backdrop {
             Scaffold(
                 // The status bar and the sides only. The bottom is left to the dock, which lifts itself
@@ -310,6 +346,11 @@ fun MainShell(
                                         FeedScreen(
                                             onReview = onReview,
                                             onCheck = onCheck,
+                                            onLoaded = { answered, involved ->
+                                                feedAnswered = answered
+                                                feedInvolved = involved
+                                            },
+                                            onNotifyOffer = { feedNotifyOffer = it },
                                             // Which app, from My apps. Signed out, sign in first and then
                                             // the same: a request is always for an app on My apps, which
                                             // always has its icon.

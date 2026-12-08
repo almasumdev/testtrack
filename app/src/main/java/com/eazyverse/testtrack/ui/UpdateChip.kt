@@ -76,9 +76,12 @@ val LocalUpdateOffer = compositionLocalOf<UpdateOffer?> { null }
 @Composable
 fun ProvideUpdateOffer(
     offer: UpdateOffer?,
+    /** Told whether the restart dialog is up, so the shell does not open another dialog over it. */
+    onAsking: (Boolean) -> Unit = {},
     content: @Composable () -> Unit,
 ) {
     var asking by remember { mutableStateOf(false) }
+    LaunchedEffect(asking) { onAsking(asking) }
     val auto = offer?.state == UpdateOffer.State.READY && offer.autoAsk
     LaunchedEffect(auto) { if (auto) asking = true }
     val shown = if (offer?.state == UpdateOffer.State.READY) offer.withTap { asking = true } else offer

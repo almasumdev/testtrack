@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -79,6 +80,14 @@ fun FeedScreen(
     onSignInToReview: () -> Unit = onSignIn,
     /** Open a review of your app, or a case, on a page of its own, by id. */
     onCheck: (String) -> Unit = {},
+    /**
+     * What the shell needs from this list: whether the server has answered ([FeedViewModel.answered])
+     * and whether this account has a review or a request of its own. The welcome popup waits for the
+     * first and is retired by the second.
+     */
+    onLoaded: (answered: Boolean, involved: Boolean) -> Unit = { _, _ -> },
+    /** Whether the notification question is up, so the shell never opens another dialog over it. */
+    onNotifyOffer: (Boolean) -> Unit = {},
     vm: FeedViewModel = viewModel(),
 ) {
     val membership = rememberMembership()
@@ -110,6 +119,9 @@ fun FeedScreen(
     val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     val involved = vm.requests.isNotEmpty() || vm.mine.isNotEmpty()
     var offeringNotify by remember { mutableStateOf(false) }
+    LaunchedEffect(vm.answered, involved) { onLoaded(vm.answered, involved) }
+    LaunchedEffect(offeringNotify) { onNotifyOffer(offeringNotify) }
+    DisposableEffect(Unit) { onDispose { onNotifyOffer(false) } }
     LaunchedEffect(involved) {
         if (!involved || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return@LaunchedEffect
         val prefs = context.getSharedPreferences("feedback_notify", Context.MODE_PRIVATE)
