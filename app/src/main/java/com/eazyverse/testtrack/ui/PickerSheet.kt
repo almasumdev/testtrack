@@ -12,16 +12,19 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
@@ -77,12 +80,13 @@ internal val PickerTitleLineHeight = 22.sp
  * The one frame every picker sheet in the app is drawn in: the sheet surface with top corners of
  * 22, a 38 by 4 handle, the title, and the body under it, never wider than 560.
  *
+ * Every sheet stops 10dp under the status bar, with the keyboard up too, and never goes higher.
  * [tall] is for a long list with search: the sheet takes 82% of the screen at once, rather than
  * growing and shrinking as the search narrows the list. [full] is the same for the longest lists:
- * the sheet opens at the whole height under the status bar, less a 10dp gap. [skipHalf] opens a short sheet fully,
+ * the sheet opens at that whole height. [skipHalf] opens a short sheet fully,
  * with no half-open stop. [fitMax] is for a sheet that sizes itself to what it holds: the column
- * is as tall as its content up to that share of the window, and scrolls inside past it; ignored
- * when [tall] is set. [leading] sits before the title, such as the app a sheet is about.
+ * is as tall as its content up to that share of the window (and never past the line under the
+ * status bar), and scrolls inside past it; ignored when [tall] is set. [leading] sits before the title, such as the app a sheet is about.
  * [content] gets `close`, which hides the sheet first and then runs what it is given, since a
  * sheet removed while open vanishes on one frame.
  *
@@ -147,13 +151,6 @@ internal fun PickerSheet(
             LocalWindowInfo.current.containerSize.height
                 .toDp()
         }
-    // A full sheet: the window less the status bar, the gap over the sheet, the handle's room and
-    // the navigation bar the sheet pads its content above.
-    val fullHeight =
-        with(density) {
-            windowHeight - WindowInsets.statusBars.getTop(this).toDp() - WindowInsets.navigationBars.getBottom(this).toDp() -
-                FullSheetGap - (HandleRoom + handleGap)
-        }
     ModalBottomSheet(
         // The scrim tap and a swipe past the bottom both end up here.
         onDismissRequest = { if (canDismiss) onDismiss() },
@@ -175,6 +172,9 @@ internal fun PickerSheet(
                 }
             },
         sheetState = state,
+        // Bottom only. A top inset pads the sheet by however much of it is under the status bar, so its
+        // height would follow its own position and a drag would make it jump.
+        contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },
         shape = shape,
         containerColor = containerColor,
         properties = ModalBottomSheetProperties(shouldDismissOnBackPress = dismissible),
@@ -198,6 +198,15 @@ internal fun PickerSheet(
             SnackPlace.overlays++
             onDispose { SnackPlace.overlays-- }
         }
+        // The most a sheet's column can be: the window less the status bar, the gap over the sheet,
+        // the handle's room and the bar or keyboard the column pads its content above. Read here, as
+        // the keyboard's insets are only real in the sheet's own window.
+        val roof =
+            with(density) {
+                windowHeight - WindowInsets.safeDrawing.getTop(this).toDp() -
+                    maxOf(WindowInsets.navigationBars.getBottom(this), WindowInsets.ime.getBottom(this)).toDp() -
+                    FullSheetGap - (HandleRoom + handleGap)
+            }.coerceAtLeast(0.dp)
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             Column(
                 Modifier
@@ -205,10 +214,10 @@ internal fun PickerSheet(
                     .fillMaxWidth()
                     .then(
                         when {
-                            full -> Modifier.height(fullHeight)
-                            tall -> Modifier.fillMaxHeight(0.82f)
-                            fitMax != null -> Modifier.heightIn(max = windowHeight * fitMax)
-                            else -> Modifier
+                            full -> Modifier.height(roof)
+                            tall -> Modifier.heightIn(max = roof).fillMaxHeight(0.82f)
+                            fitMax != null -> Modifier.heightIn(max = minOf(windowHeight * fitMax, roof))
+                            else -> Modifier.heightIn(max = roof)
                         },
                     ).padding(horizontal = Gutter)
                     .navigationBarsPadding()
