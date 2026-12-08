@@ -9,11 +9,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -21,12 +19,15 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,12 +36,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.edit
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Play
-import com.composables.icons.lucide.X
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
@@ -48,11 +49,10 @@ import com.eazyverse.testtrack.viewmodel.HowToWatch
 
 /*
  * The how-to video: one video on YouTube that covers the whole app, with English and Bangla audio
- * tracks and English and Bangla subtitles. Each place that explains something opens its own part of
- * it with a time link: My apps while it is empty (adding an app), the top of Crew's guide (taking a
- * seat to the finish), and Circle's Feedback until somebody has taken part (reviews and requests).
- * Under You, Support, the sheet offers the whole video and every chapter, for when the card that
- * brought one up has gone.
+ * tracks and English and Bangla subtitles, cut into 13 chapters. Three places bring it up: the
+ * welcome popup when the app opens (HowToWelcome.kt), a small tile on the six screens whose steps a
+ * chapter explains (HowToSpot.kt), and the sheet under You, Settings, which offers the whole video
+ * and every chapter for when both have gone.
  *
  * A tap opens it in YouTube: nothing is played in the app and nothing is bundled but the
  * thumbnails. YouTube has no link that picks an audio track, so the Bangla button opens the same
@@ -61,76 +61,48 @@ import com.eazyverse.testtrack.viewmodel.HowToWatch
  * the second track exists.
  */
 
-private const val VIDEO_URL = "https://youtu.be/P4-3w76M7b4"
-
-internal enum class HowTo(
-    /** The fixed id the analytics event carries. */
-    val id: String,
-    val title: String,
-    val line: String,
-    /** How long the part is, as the thumbnail shows it. */
-    val length: String,
-    @DrawableRes val thumb: Int,
-    /** Where the part starts in the video, in seconds. */
-    val start: Int,
-) {
-    APPS(
-        "apps",
-        "How to add your app",
-        "From your phone, or by its Play link",
-        "1:28",
-        R.drawable.howto_apps,
-        88,
-    ),
-    CREW(
-        "crew",
-        "How Crew works",
-        "Taking a seat, the nightly round, and the finish",
-        "5:45",
-        R.drawable.howto_crew,
-        176,
-    ),
-    CIRCLE(
-        "circle",
-        "How Circle works",
-        "Review apps for tix, then ask for feedback on yours",
-        "5:32",
-        R.drawable.howto_circle,
-        521,
-    ),
-    FULL(
-        "full",
-        "Full walkthrough",
-        "Every part of TestTrack, step by step",
-        "14:59",
-        R.drawable.howto_full,
-        0,
-    ),
+/** The one video, where it lives, how long it is and where its last chapter ends. */
+internal object HowToVideo {
+    const val URL = "https://youtu.be/P4-3w76M7b4"
+    const val LENGTH = "14:59"
+    const val END_SECONDS = 899
 }
 
-/** One chapter of the video: where it starts, as the player shows it, and what it is called. */
-private class Chapter(
-    val start: Int,
-    val time: String,
+/** The video's parts, in order. [start] is in seconds; [thumb] is the picture shown for it. */
+internal enum class Chapter(
+    /** The fixed id the analytics event and the "closed tile" key carry. */
+    val id: String,
     val title: String,
-)
+    val start: Int,
+    @DrawableRes val thumb: Int,
+) {
+    MEET("meet", "Meet TestTrack", 0, R.drawable.howto_ch_01),
+    ACCOUNT("account", "Your account", 40, R.drawable.howto_ch_02),
+    ADD_APP("add_app", "Add your app", 88, R.drawable.howto_ch_03),
+    SEAT("seat", "Take a seat in a crew", 176, R.drawable.howto_ch_04),
+    RUN("run", "The nightly run", 286, R.drawable.howto_ch_05),
+    CHAT("chat", "Crew chat", 373, R.drawable.howto_ch_06),
+    CREW_ENDS("crew_ends", "When a crew ends", 434, R.drawable.howto_ch_07),
+    VOLUNTEER("volunteer", "Volunteer", 470, R.drawable.howto_ch_08),
+    REVIEW("review", "Review an app", 521, R.drawable.howto_ch_09),
+    ASK("ask", "Ask for feedback", 649, R.drawable.howto_ch_10),
+    TO_CHECK("to_check", "To check", 712, R.drawable.howto_ch_11),
+    DISPUTES("disputes", "Disputes", 772, R.drawable.howto_ch_12),
+    SETTINGS("settings", "Settings and help", 853, R.drawable.howto_ch_13),
+    ;
 
-private val CHAPTERS =
-    listOf(
-        Chapter(0, "0:00", "Meet TestTrack"),
-        Chapter(40, "0:40", "Your account"),
-        Chapter(88, "1:28", "Add your app for closed testing"),
-        Chapter(176, "2:56", "Take a seat in a crew"),
-        Chapter(286, "4:46", "The nightly run"),
-        Chapter(373, "6:13", "Crew chat"),
-        Chapter(434, "7:14", "When a crew ends and production access"),
-        Chapter(470, "7:50", "Volunteer"),
-        Chapter(521, "8:41", "Review an app"),
-        Chapter(649, "10:49", "Ask for feedback"),
-        Chapter(712, "11:52", "To check"),
-        Chapter(772, "12:52", "Disputes"),
-        Chapter(853, "14:13", "Settings and help"),
-    )
+    /** How long the part runs: up to the next one, or to the end of the video for the last. */
+    val seconds: Int
+        get() = (entries.getOrNull(ordinal + 1)?.start ?: HowToVideo.END_SECONDS) - start
+
+    /** Where it starts, as the player shows it ("1:28"). */
+    val startText: String get() = clock(start)
+
+    /** How long it runs ("2:50"). */
+    val lengthText: String get() = clock(seconds)
+}
+
+private fun clock(seconds: Int): String = "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
 
 /** What the Bangla button says, in Bangla: it is for the people who read it. */
 private const val IN_BANGLA = "বাংলায় দেখুন"
@@ -138,235 +110,156 @@ private const val IN_BANGLA = "বাংলায় দেখুন"
 /** Tells a Bangla viewer where the audio track is, since a link cannot choose it: Settings, Audio track, pick Bangla. */
 private const val BANGLA_HINT = "সেটিংস > অডিও ট্র্যাক > বাংলা বেছে নিন"
 
-private fun openAt(
-    context: Context,
-    start: Int,
-) = openUrl(context, "$VIDEO_URL?t=$start")
-
-/** Opens [video] in YouTube, or the browser on a phone without it. [fromList] is the Support sheet. */
+/**
+ * Opens the video in YouTube, or the browser on a phone without it: at [chapter]'s start, or from
+ * the beginning when null. [from] is where the tap was, "popup", "spot" or "settings".
+ */
 internal fun watch(
     context: Context,
-    video: HowTo,
+    chapter: Chapter?,
     bangla: Boolean,
-    fromList: Boolean,
+    from: String,
 ) {
-    HowToWatch.opened(video.id, bangla, fromList)
+    HowToWatch.opened(chapter?.id ?: "full", bangla, from)
     if (bangla) Toast.makeText(context, BANGLA_HINT, Toast.LENGTH_LONG).show()
-    openAt(context, video.start)
+    openUrl(context, if (chapter == null) HowToVideo.URL else "${HowToVideo.URL}?t=${chapter.start}")
 }
 
-/**
- * One video, as a card's body: its thumbnail, what it shows, and a button for each language. The
- * caller gives it the surface it sits on, so it is the same glass as the cards around it. [onHide]
- * puts a close mark in the corner, for a card that can be put away.
- */
-@OptIn(ExperimentalLayoutApi::class)
+/** The length chip over a picture's bottom right corner, as YouTube draws one. */
 @Composable
-internal fun HowToBody(
-    video: HowTo,
-    fromList: Boolean = false,
-    onHide: (() -> Unit)? = null,
-) {
-    val context = LocalContext.current
-    val t = Tt.colors
-    Box(Modifier.fillMaxWidth()) {
-        Row {
-            Thumb(video) { watch(context, video, bangla = false, fromList) }
-            Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    video.title,
-                    // Clear of the close mark in the corner, when there is one.
-                    Modifier.padding(end = if (onHide != null) 24.dp else 0.dp),
-                    style = TextStyles.RowTitle,
-                    fontWeight = FontWeight.SemiBold,
-                    color = t.text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    video.line,
-                    style = TextStyles.RowLine,
-                    color = t.text3,
-                )
-                Spacer(Modifier.height(8.dp))
-                // A row while both fit, two lines at a large font size rather than a cut label. Both
-                // pills are the one height: Bangla script stands taller than the Latin beside it.
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    RowPill("Watch", PillKind.SOFT) { watch(context, video, bangla = false, fromList) }
-                    RowPill(IN_BANGLA, PillKind.GHOST) { watch(context, video, bangla = true, fromList) }
-                }
-            }
-        }
-        if (onHide != null) {
-            // Drawn small and touched large: the 40 dp target reaches out over the card's padding.
-            Box(
-                Modifier
-                    .align(Alignment.TopEnd)
-                    .offset(x = 12.dp, y = (-12).dp)
-                    .size(40.dp)
-                    .clip(CircleShape)
-                    .clickable(onClickLabel = "Hide", onClick = onHide),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Lucide.X, "Hide", Modifier.size(16.dp), tint = t.text4)
-            }
-        }
-    }
-}
-
-/**
- * One video as a card of its own, for the Open tab's guide: thumbnail and what it shows on top, a
- * Watch button and a Bangla one side by side under them. Less round than the row pills, to read
- * as buttons rather than chips.
- */
-@Composable
-internal fun HowToCard(video: HowTo) {
-    val context = LocalContext.current
-    val t = Tt.colors
-    val corner = RoundedCornerShape(10.dp)
-    CrewCard(padding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 9.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Thumb(video) { watch(context, video, bangla = false, fromList = false) }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    video.title,
-                    style = TextStyles.RowTitle,
-                    fontWeight = FontWeight.SemiBold,
-                    color = t.text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    video.line,
-                    style = TextStyles.RowLine,
-                    color = t.text3,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-        Spacer(Modifier.height(5.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            RowPill(
-                "Watch",
-                PillKind.SOFT,
-                modifier = Modifier.weight(1f),
-                leading = Lucide.Play,
-                shape = corner,
-            ) { watch(context, video, bangla = false, fromList = false) }
-            RowPill(
-                IN_BANGLA,
-                PillKind.GHOST,
-                modifier = Modifier.weight(1f),
-                leading = Lucide.Play,
-                shape = corner,
-            ) { watch(context, video, bangla = true, fromList = false) }
-        }
-    }
-}
-
-/** The video's own thumbnail, with a play mark and its length, as YouTube shows one. */
-@Composable
-private fun Thumb(
-    video: HowTo,
-    onClick: () -> Unit,
+internal fun VideoLengthChip(
+    text: String,
+    modifier: Modifier = Modifier,
 ) {
     val t = Tt.colors
-    val shape = RoundedCornerShape(10.dp)
+    Text(
+        text,
+        modifier
+            .clip(RoundedCornerShape(4.dp))
+            .background(t.scrim)
+            .padding(horizontal = 4.dp),
+        style = TextStyles.VideoLength,
+        fontWeight = FontWeight.SemiBold,
+        color = t.onAccent,
+    )
+}
+
+/** A round play mark of [size] over a picture, its triangle nudged right: a triangle's weight sits left of its box. */
+@Composable
+internal fun PlayMark(
+    size: Dp,
+    icon: Dp,
+    modifier: Modifier = Modifier,
+) {
+    val t = Tt.colors
     Box(
-        Modifier
-            .size(width = 112.dp, height = 63.dp)
-            .clip(shape)
-            .clickable(onClickLabel = "Watch", onClick = onClick),
+        modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(t.scrim),
         contentAlignment = Alignment.Center,
     ) {
-        Image(painterResource(video.thumb), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
-        Box(
-            Modifier
-                .size(30.dp)
-                .clip(CircleShape)
-                .background(t.scrim),
-            contentAlignment = Alignment.Center,
-        ) {
-            // Nudged right: a triangle's weight sits left of its box.
-            Icon(Lucide.Play, null, Modifier.size(14.dp).offset(x = 1.dp), tint = t.onAccent)
-        }
-        Text(
-            video.length,
-            Modifier
-                .align(Alignment.BottomEnd)
-                .padding(4.dp)
-                .clip(RoundedCornerShape(4.dp))
-                .background(t.scrim)
-                .padding(horizontal = 4.dp),
-            style = TextStyles.VideoLength,
-            fontWeight = FontWeight.SemiBold,
-            color = t.onAccent,
-        )
+        Icon(Lucide.Play, null, Modifier.size(icon).offset(x = 1.dp), tint = t.onAccent)
     }
 }
 
 /**
- * The video for an empty screen, as two equal pills under the one button: the button stays the
- * thing to do, and the video is there for whoever wants to see how first.
+ * The whole video's picture, full width at 16 to 9, for the welcome popup and the Settings sheet:
+ * a play mark in the middle and the video's length at the bottom right. The tap is the picture's.
  */
 @Composable
-internal fun HowToLinks(video: HowTo) {
-    val context = LocalContext.current
-    val corner = RoundedCornerShape(10.dp)
-    Row(
-        Modifier.widthIn(max = 240.dp).fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+internal fun HowToPicture(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .aspectRatio(16f / 9f)
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClickLabel = "Watch", role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
     ) {
+        Image(painterResource(R.drawable.howto_main), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop)
+        PlayMark(52.dp, 22.dp)
+        VideoLengthChip(HowToVideo.LENGTH, Modifier.align(Alignment.BottomEnd).padding(6.dp))
+    }
+}
+
+/**
+ * Watch and the Bangla button, side by side and the same height: Bangla script stands taller than
+ * the Latin beside it. [onWatch] gets whether the Bangla one was tapped.
+ */
+@Composable
+internal fun HowToPills(
+    modifier: Modifier = Modifier,
+    onWatch: (bangla: Boolean) -> Unit,
+) {
+    val corner = RoundedCornerShape(10.dp)
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         RowPill(
-            "Watch how",
+            "Watch",
             PillKind.SOFT,
             modifier = Modifier.weight(1f),
             leading = Lucide.Play,
             shape = corner,
-        ) { watch(context, video, bangla = false, fromList = false) }
+            minHeight = 40.dp,
+        ) { onWatch(false) }
         RowPill(
             IN_BANGLA,
             PillKind.GHOST,
             modifier = Modifier.weight(1f),
             leading = Lucide.Play,
             shape = corner,
-        ) { watch(context, video, bangla = true, fromList = false) }
+            minHeight = 40.dp,
+        ) { onWatch(true) }
     }
 }
 
-/** The whole video and its chapters, for the Support row under You. */
+/** The whole video and its 13 parts, for the Support row under You. */
 @Composable
 internal fun HowToSheet(onDismiss: () -> Unit) {
     val context = LocalContext.current
+    val t = Tt.colors
     PickerSheet(
-        title = "How-to video",
-        subtitle = "Every tap, step by step. It opens in YouTube.",
+        title = "How to use",
+        subtitle = "They open in YouTube.",
         onDismiss = onDismiss,
         skipHalf = true,
+        fitMax = 0.92f,
     ) {
-        HowToBody(HowTo.FULL, fromList = true)
-        Spacer(Modifier.height(14.dp))
-        CardRule()
-        Spacer(Modifier.height(14.dp))
-        SectionHeading("Chapters", bottom = 4.dp)
-        CHAPTERS.forEach { chapter ->
-            ChapterRow(chapter) {
-                HowToWatch.opened("chapter_${chapter.start}", bangla = false, fromList = true)
-                openAt(context, chapter.start)
+        Column(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState())) {
+            HowToPicture { watch(context, null, bangla = false, from = "settings") }
+            Spacer(Modifier.height(12.dp))
+            Text(
+                "How to use TestTrack",
+                style = TextStyles.RowTitle,
+                fontWeight = FontWeight.SemiBold,
+                color = t.text,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                "The whole thing, or tap a part below.",
+                style = TextStyles.RowLine,
+                color = t.text3,
+            )
+            Spacer(Modifier.height(10.dp))
+            HowToPills { bangla -> watch(context, null, bangla, from = "settings") }
+            SectionHeading("Parts", count = Chapter.entries.size, top = 22.dp, bottom = 6.dp)
+            Chapter.entries.forEachIndexed { index, chapter ->
+                if (index > 0) {
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(t.cardLine))
+                }
+                PartRow(chapter) { watch(context, chapter, bangla = false, from = "settings") }
             }
+            Spacer(Modifier.height(16.dp))
         }
-        Spacer(Modifier.height(20.dp))
     }
 }
 
-/** One chapter: its time on the left, its name beside it, the whole row the tap. */
+/** One part: its start time on the left, its name beside it, a small play mark at the end, the whole row the tap. */
 @Composable
-private fun ChapterRow(
+private fun PartRow(
     chapter: Chapter,
     onClick: () -> Unit,
 ) {
@@ -377,36 +270,150 @@ private fun ChapterRow(
             .heightIn(min = 48.dp)
             .clip(RoundedCornerShape(10.dp))
             .clickable(onClickLabel = "Watch", role = Role.Button, onClick = onClick)
-            .padding(horizontal = 4.dp, vertical = 8.dp),
+            .padding(start = 4.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            chapter.time,
-            Modifier.width(52.dp),
-            style = TextStyles.RowLine.tabular(),
+            chapter.startText,
+            Modifier.width(44.dp),
+            style = TextStyles.RowLine.tabular().copy(fontSize = 13.5.sp),
             fontWeight = FontWeight.SemiBold,
             color = t.accentInk,
         )
+        Spacer(Modifier.width(12.dp))
         Text(
             chapter.title,
-            Modifier.weight(1f),
-            style = TextStyles.RowTitle,
+            Modifier.weight(1f).padding(vertical = 8.dp),
+            style = TextStyles.ListName,
             color = t.text,
         )
+        Icon(Lucide.Play, null, Modifier.size(12.dp), tint = t.text4)
     }
 }
 
 /**
- * Whether Circle's card has been put away: by its close mark, or for good once this phone's account
- * has a review or a request of its own, by when the video has done its job.
+ * What the video's popup and tiles remember, in the file "testtrack.howto".
+ *
+ *  - The popup: [NEVER] (never again), [SNOOZE] (not before this time) and [FIRST_SEEN] (when it
+ *    first showed, for the 21 days after which it stops on its own).
+ *  - Each tile: spot_gone_<chapter id>, set when its close mark is tapped. Gone for good.
+ *  - circle_gone: what the old Circle card wrote. Only read, once, to carry over as [NEVER].
+ *
+ * Tiles are held in one observable map, so a tile closed on a screen is gone from every list that
+ * reads it in the same frame, not at the next visit.
  */
 internal object HowToCards {
     private const val PREFS = "testtrack.howto"
+    private const val NEVER = "home_never"
+    private const val SNOOZE = "home_snooze_until"
+    private const val FIRST_SEEN = "home_first_seen"
     private const val CIRCLE_GONE = "circle_gone"
+    private const val SPOT = "spot_gone_"
+
+    private const val DAY_MS = 24L * 60 * 60 * 1000
+
+    /** How long "Close" leaves the popup alone. */
+    const val SNOOZE_DAYS = 3
+
+    /** How long after the first showing the popup stops on its own. */
+    const val LIFETIME_DAYS = 21
+
+    /**
+     * Whether this app start has already been through the popup's checks, shown or skipped: it
+     * comes at most once per start, whichever screen is up. Not saved.
+     */
+    @Volatile
+    var handledThisStart = false
+
+    private var spots: SnapshotStateMap<String, Boolean>? = null
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    fun circleGone(context: Context): Boolean = prefs(context).getBoolean(CIRCLE_GONE, false)
+    private fun spots(context: Context): SnapshotStateMap<String, Boolean> =
+        spots ?: mutableStateMapOf<String, Boolean>()
+            .also { map ->
+                val p = prefs(context)
+                Chapter.entries.forEach { if (p.getBoolean(SPOT + it.id, false)) map[it.id] = true }
+                spots = map
+            }
 
-    fun hideCircle(context: Context) = prefs(context).edit { putBoolean(CIRCLE_GONE, true) }
+    // ---------------------------------------------------------------- the popup
+
+    /** Carries the old Circle card's "gone" over to the popup's "never", once. */
+    private fun migrate(context: Context) {
+        val p = prefs(context)
+        if (p.getBoolean(CIRCLE_GONE, false) && !p.getBoolean(NEVER, false)) p.edit { putBoolean(NEVER, true) }
+    }
+
+    /** True once the popup is off for good. */
+    fun popupNever(context: Context): Boolean {
+        migrate(context)
+        return prefs(context).getBoolean(NEVER, false)
+    }
+
+    /** Whether the popup may show at [now]: not turned off, and not snoozed. */
+    fun popupDue(
+        context: Context,
+        now: Long,
+    ): Boolean = !popupNever(context) && now >= prefs(context).getLong(SNOOZE, 0L)
+
+    /** Close, Back or a tap outside: leave it alone for [SNOOZE_DAYS] days. */
+    fun snoozePopup(
+        context: Context,
+        now: Long = System.currentTimeMillis(),
+    ) = prefs(context).edit { putLong(SNOOZE, now + SNOOZE_DAYS * DAY_MS) }
+
+    /** "Don't show again", or the video having done its job. */
+    fun neverPopup(context: Context) = prefs(context).edit { putBoolean(NEVER, true) }
+
+    /** Notes when the popup first showed, once. */
+    fun markFirstSeen(
+        context: Context,
+        now: Long,
+    ) {
+        val p = prefs(context)
+        if (p.getLong(FIRST_SEEN, 0L) == 0L) p.edit { putLong(FIRST_SEEN, now) }
+    }
+
+    /**
+     * Turns the popup off for good when the video has done its job: this account has a review or a
+     * request of its own ([involved]), holds a crew seat ([seated]), or [LIFETIME_DAYS] days have
+     * passed since it first showed. True when it is now off, whichever reason it was.
+     */
+    fun retirePopup(
+        context: Context,
+        now: Long,
+        involved: Boolean,
+        seated: Boolean,
+    ): Boolean {
+        if (popupNever(context)) return true
+        val first = prefs(context).getLong(FIRST_SEEN, 0L)
+        val old = first != 0L && now - first >= LIFETIME_DAYS * DAY_MS
+        if (involved || seated || old) {
+            neverPopup(context)
+            return true
+        }
+        return false
+    }
+
+    // ---------------------------------------------------------------- the tiles
+
+    /** Whether [chapter]'s tile has been closed. Reads observable state, so a composable re-reads when it changes. */
+    fun spotGone(
+        context: Context,
+        chapter: Chapter,
+    ): Boolean = spots(context)[chapter.id] == true
+
+    /** Closes [chapter]'s tile for good. */
+    fun closeSpot(
+        context: Context,
+        chapter: Chapter,
+    ) {
+        prefs(context).edit { putBoolean(SPOT + chapter.id, true) }
+        spots(context)[chapter.id] = true
+    }
 }
+
+/** Whether [chapter]'s tile is gone, for a composable: a list skips its item while this is true. */
+@Composable
+internal fun rememberSpotGone(chapter: Chapter): Boolean = HowToCards.spotGone(LocalContext.current, chapter)

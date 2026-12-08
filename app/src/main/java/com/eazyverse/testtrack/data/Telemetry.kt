@@ -75,19 +75,27 @@ object Telemetry {
     )
 
     /**
-     * A how-to video opened. [video] is a fixed id ("apps", "crew", "circle", "full", or
-     * "chapter_<seconds>" for a chapter row); [bangla] the language chosen; [fromList] whether it came from the list under You rather than the screen it explains,
-     * which says whether the cards on those screens are doing their job.
+     * A how-to video opened. [video] is a fixed id ("full", or a chapter's id such as "add_app");
+     * [bangla] the language chosen; [from] where the tap was: "popup" (the welcome on opening),
+     * "spot" (the tile on the screen the part explains) or "settings" (the sheet under You). That
+     * says whether the popup and the tiles are doing their job.
      */
     fun howToOpened(
         video: String,
         bangla: Boolean,
-        fromList: Boolean,
-    ) = log(
-        "howto_open_$video",
-        "bangla" to if (bangla) 1L else 0L,
-        "from_list" to if (fromList) 1L else 0L,
-    )
+        from: String,
+    ) {
+        val sink = analytics ?: return
+        runCatching {
+            sink.logEvent(
+                "howto_open_$video",
+                Bundle().apply {
+                    putLong("bangla", if (bangla) 1L else 0L)
+                    putString("from", from)
+                },
+            )
+        }
+    }
 
     /**
      * Something went wrong that the tester was told about in their own words and nobody else would

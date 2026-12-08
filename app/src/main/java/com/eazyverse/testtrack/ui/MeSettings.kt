@@ -159,8 +159,8 @@ internal fun SupportGroup(onAbout: () -> Unit) {
                 SupportRow.VIDEOS ->
                     TileRow(
                         Lucide.CirclePlay,
-                        "How-to videos",
-                        subtitle = "Step by step, in English and Bangla",
+                        "How to use",
+                        subtitle = "Video guide, in English and Bangla",
                         end = RowEnd.PAGE,
                         onClick = { videos = true },
                     )
