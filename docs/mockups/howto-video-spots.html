@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TestTrack: how-to video, final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "BarlowApp"; font-weight: 400; src: url("../../app/src/main/res/font/barlow_regular.ttf"); }
+  @font-face { font-family: "BarlowApp"; font-weight: 500; src: url("../../app/src/main/res/font/barlow_medium.ttf"); }
+  @font-face { font-family: "BarlowApp"; font-weight: 600; src: url("../../app/src/main/res/font/barlow_semibold.ttf"); }
+  @font-face { font-family: "BarlowApp"; font-weight: 700; src: url("../../app/src/main/res/font/barlow_bold.ttf"); }
+  @font-face { font-family: "PlexApp"; font-weight: 500; src: url("../../app/src/main/res/font/plexmono_medium.ttf"); }
+  @font-face { font-family: "PlexApp"; font-weight: 600; src: url("../../app/src/main/res/font/plexmono_semibold.ttf"); }
+  @font-face { font-family: "PlexApp"; font-weight: 700; src: url("../../app/src/main/res/font/plexmono_bold.ttf"); }
+
+  /* ui/theme/Tokens.kt, OceanLight and OceanDark. No new tokens. */
+  .light {
+    --bg:#F7FCFF; --text:#142F43; --text2:#203A4E; --text3:#223D50; --text4:#59758A;
+    --glass:#F2F9FD; --glass2:#DFEDF6; --glassBorder:#B7D1E2; --glassBorderStrong:#789AAF; --hair:#B7D1E2;
+    --accent:#3A5B73; --onAccent:#FFFFFF; --accentInk:#22394B; --tile:#DCE6EE; --tileInk:#3A5B73;
+    --leafAccent:#3A5B73; --leafAccentSoft:rgba(74,114,144,.16); --tabSelected:#2E4E66; --tabUnselected:#526B7D; --badgeFill:#3A5B73;
+    --ok:#246B59; --okBg:rgba(36,107,89,.12); --warn:#8A611C; --warnBg:rgba(154,110,36,.12);
+    --bad:#9E3B2E; --badBg:rgba(158,59,46,.12);
+    --cardLine:#E1ECF3; --card:#F3F8FB; --sheet:#FFFFFF; --ring:rgba(20,47,67,.14); --dock:#E8F3FA; --dockInk:#304C60;
+    --primary:#3A5B73; --onPrimary:#FFFFFF; --scrim:rgba(20,34,48,.46); --photoScrim:rgba(0,0,0,.5);
+    --inverse:#172F42; --onInverse:#EFF7FC; --snackOk:#83D8C4; --surface2:#EAF4FB; --track:#E4EEF4;
+    --flaskLiquid:#9279D6; --flaskGlass:#4A3B86; --field:#F7FCFF;
+  }
+  .dark {
+    --bg:#0F1011; --text:#ECEEF0; --text2:#BCC1C6; --text3:#9DA3A9; --text4:#80878D;
+    --glass:#1C1E20; --glass2:#292C2F; --glassBorder:#383C41; --glassBorderStrong:#666D74; --hair:#2B2E32;
+    --accent:#4A7290; --onAccent:#FFFFFF; --accentInk:#93B3CA; --tile:#2A2D31; --tileInk:#A2BED2;
+    --leafAccent:#93B3CA; --leafAccentSoft:#2A2D31; --tabSelected:#B6CCDC; --tabUnselected:#989EA4; --badgeFill:#4A7290;
+    --ok:#83D8C4; --okBg:rgba(131,216,196,.12); --warn:#D8B774; --warnBg:rgba(216,183,116,.14);
+    --bad:#E4938A; --badBg:rgba(228,147,138,.15);
+    --cardLine:#2D3034; --card:#1C1E20; --sheet:#1C1E20; --ring:rgba(255,255,255,.16); --dock:#1C1E20; --dockInk:#BCC1C6;
+    --primary:#93B3CA; --onPrimary:#0F1011; --scrim:rgba(0,0,0,.6); --photoScrim:rgba(0,0,0,.5);
+    --inverse:#E8EBEE; --onInverse:#15181A; --snackOk:#246B59; --surface2:#222528; --track:#2D3034;
+    --flaskLiquid:#8C70D4; --flaskGlass:#CDBEF0; --field:#0F1011;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #D9E0E5; font-family: "BarlowApp", "Barlow", system-ui, sans-serif; color: #1B2B36; }
+  .top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 12px 28px; background: #D9E0E5; border-bottom: 1px solid #C3CDD4; }
+  .top h1 { margin: 0 14px 0 0; font-size: 20px; font-weight: 700; }
+  .top button { font: 600 15px/20px "BarlowApp", "Barlow", sans-serif; padding: 8px 18px; border-radius: 20px; border: 1px solid #B3C0C9; background: #F4F7F9; color: #2D4A5F; cursor: pointer; }
+  .top button.on { background: #2D4A5F; color: #fff; border-color: #2D4A5F; }
+  .doc { padding: 6px 28px 80px; }
+  .sec { display: inline-block; font-size: 18px; font-weight: 700; color: #fff; background: #2D4A5F; padding: 7px 18px; border-radius: 99px; margin: 34px 0 6px 4px; }
+  .opt { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; margin: 22px 0 12px 6px; }
+  .opt .k { display: inline-grid; place-items: center; min-width: 30px; height: 28px; padding: 0 8px; border-radius: 8px; background: #2D4A5F; color: #fff; font-size: 15px; }
+  .rec { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: #CFE8DE; color: #1D5A4A; }
+  .row { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; padding-bottom: 8px; }
+  .state { display: flex; flex-direction: column; gap: 8px; flex: none; }
+  .lbl { font-size: 15px; font-weight: 700; margin-left: 4px; display: flex; gap: 8px; align-items: center; white-space: nowrap; height: 24px; }
+  .lbl .k { display: inline-grid; place-items: center; min-width: 30px; height: 24px; padding: 0 7px; border-radius: 8px; background: #2D4A5F; color: #fff; font-size: 13px; }
+  .lbl .t { font: 600 12px "PlexApp", "IBM Plex Mono", monospace; padding: 2px 8px; border-radius: 99px; background: #F4F7F9; color: #2D4A5F; border: 1px solid #B3C0C9; }
+
+  /* phone, 360 x 760 dp */
+  .phone { width: 360px; height: 760px; background: var(--bg); color: var(--text); border-radius: 26px; overflow: hidden; border: 1px solid #B9C5CE; position: relative; display: flex; flex-direction: column; }
+  .dark.phone { border-color: #3A4046; }
+  .sbar { height: 24px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 18px 0 22px; font: 500 12.5px "BarlowApp", Barlow; color: var(--text); }
+  .sbar i { display: flex; gap: 4px; align-items: center; font-style: normal; }
+  .body { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+  .gest { height: 20px; flex: none; display: grid; place-items: center; background: var(--bg); }
+  .gest i { width: 108px; height: 4px; border-radius: 2px; background: var(--text4); opacity: .55; }
+  svg.ic { display: block; flex: none; }
+
+  /* TopHud */
+  .hud { height: 60px; flex: none; display: flex; align-items: center; padding: 0 16px; gap: 11px; }
+  .hud .rb { position: relative; width: 38px; height: 42px; flex: none; }
+  .hud .rb .lvn { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); font: 700 9px "BarlowApp"; color: #fff; }
+  .hud .lv { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+  .hud .lv b { font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: .1px; }
+  .hud .lv span { font-size: 11px; line-height: 16px; font-weight: 500; color: var(--text2); letter-spacing: .5px; }
+  .hud .tix { display: flex; align-items: center; gap: 9px; font: 600 16px "BarlowApp"; font-feature-settings: "tnum"; }
+  /* SegmentedTabs */
+  .tabs { margin: 6px 16px 0; height: 44px; border-radius: 22px; background: var(--card); box-shadow: inset 0 0 0 1px var(--cardLine); display: flex; padding: 4px; gap: 2px; flex: none; }
+  .tabs span { flex: 1; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--tabUnselected); white-space: nowrap; }
+  .tabs span.on { background: var(--leafAccentSoft); color: var(--tabSelected); font-weight: 600; }
+  .tabs sup { min-width: 18px; height: 16px; border-radius: 8px; background: var(--tile); color: var(--tileInk); font: 600 10.5px/16px "BarlowApp"; text-align: center; padding: 0 5px; top: 0; }
+  .list { padding: 12px 16px 0; display: flex; flex-direction: column; gap: 8px; }
+
+  /* MainBar */
+  .dock { flex: none; height: 64px; border-top: 1px solid var(--cardLine); background: var(--bg); display: flex; align-items: center; }
+  .dock .tb { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--tabUnselected); font-size: 12px; font-weight: 500; }
+  .dock .tb .pl { width: 52px; height: 32px; border-radius: 8px; display: grid; place-items: center; position: relative; }
+  .dock .tb.on { color: var(--tabSelected); font-weight: 600; }
+  .dock .tb.on .pl { background: var(--leafAccentSoft); }
+  .dock .tb .pl sup { position: absolute; top: -3px; left: 30px; min-width: 16px; height: 15px; border-radius: 8px; background: var(--badgeFill); color: #fff; font: 600 10px/15px "BarlowApp"; text-align: center; padding: 0 4px; box-shadow: 0 0 0 1.5px var(--bg); }
+  .dock .add { flex: 1; display: grid; place-items: center; }
+  .dock .add i { width: 48px; height: 36px; border-radius: 11px; background: var(--accent); color: var(--onAccent); display: grid; place-items: center; }
+
+  /* PageBar: 64dp, arrow_back_ios_new on the gutter */
+  .pbar { height: 64px; flex: none; display: flex; align-items: center; }
+  .pbar .back { width: 48px; height: 48px; display: grid; place-items: center; margin-left: 4px; color: var(--text); flex: none; }
+  .pbar .ttl { margin-left: 4px; font-size: 22px; line-height: 28px; font-weight: 700; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pbar .chipr { margin-right: 16px; height: 32px; padding: 0 12px; border-radius: 16px; background: var(--tile); color: var(--tileInk); display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; }
+  .pbar .act { width: 48px; height: 48px; display: grid; place-items: center; color: var(--text2); margin-right: 4px; }
+  .page { padding: 0 16px; }
+
+  /* tiles */
+  .tile { background: var(--bg); box-shadow: inset 0 0 0 1px var(--cardLine); border-radius: 14px; }
+  .ai { display: grid; place-items: center; flex: none; overflow: hidden; box-shadow: inset 0 0 0 1px var(--ring); color: #fff; }
+  .itile { width: 36px; height: 36px; border-radius: 11px; background: var(--tile); color: var(--tileInk); display: grid; place-items: center; flex: none; }
+  .h16 { font-size: 16px; line-height: 19px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .cnt { min-width: 20px; height: 20px; border-radius: 10px; background: var(--badgeFill); color: #fff; font: 600 11.5px/20px "BarlowApp"; text-align: center; padding: 0 6px; }
+  .rp { min-height: 34px; padding: 7px 14px; border-radius: 17px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; line-height: 20px; font-weight: 700; white-space: nowrap; }
+  .rp.soft { background: var(--tile); color: var(--accentInk); }
+  .rp.ghost { background: var(--bg); color: var(--accentInk); box-shadow: inset 0 0 0 1.5px var(--glassBorderStrong); }
+  .rp.solid { background: var(--accent); color: var(--onAccent); }
+  .rp.sq { border-radius: 10px; }
+  .bn { font-family: "Hind Siliguri", "BarlowApp", sans-serif; font-weight: 600; }
+  .pbtn { height: 52px; border-radius: 26px; background: var(--primary); color: var(--onPrimary); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 700; }
+  .pbtn.off { background: var(--glass2); color: var(--text4); }
+  .foot { flex: none; padding: 10px 16px 10px; }
+  .muted { color: var(--text3); }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 99px; background: var(--glass2); color: var(--text2); font-size: 12.5px; line-height: 16px; font-weight: 500; white-space: nowrap; }
+  .chip.ok { background: var(--okBg); color: var(--ok); }
+  .chip.warn { background: var(--warnBg); color: var(--warn); }
+  .ia { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--accentInk); white-space: nowrap; }
+
+  /* the ticket (FeedRequestCard) */
+  .tk { position: relative; height: 76px; display: flex; flex: none; }
+  .tk > svg.shape { position: absolute; left: 0; top: 0; z-index: 0; }
+  .tk .tm { position: relative; z-index: 1; flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 12px 10px 12px 12px; }
+  .tk .tc { flex: 1; min-width: 0; }
+  .tk .t1 { font-size: 16px; line-height: 19px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tk .t2 { margin-top: 2px; font-size: 12.5px; line-height: 15px; font-weight: 500; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: 5px; align-items: center; }
+  .tk .stub { position: relative; z-index: 1; width: 58px; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+  .tk .fig { font-size: 18px; line-height: 20px; font-weight: 600; color: var(--tabSelected); font-feature-settings: "tnum"; }
+
+  /* ===== the home block ===== */
+  .vb { padding: 12px; position: relative; flex: none; }
+  .vb .th { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: center / cover no-repeat; }
+  .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; background: var(--scrim); color: #fff; display: grid; place-items: center; }
+  .len { position: absolute; right: 6px; bottom: 6px; padding: 1px 5px; border-radius: 4px; background: var(--photoScrim); color: #fff; font: 600 11.5px/15px "PlexApp", "IBM Plex Mono", monospace; }
+  .vx { position: absolute; top: 18px; right: 18px; width: 28px; height: 28px; border-radius: 50%; background: var(--photoScrim); color: #fff; display: grid; place-items: center; }
+  .vx.hot { box-shadow: 0 0 0 10px rgba(255,255,255,.18); }
+  .vb .vt { margin-top: 12px; font-size: 16px; line-height: 20px; font-weight: 600; }
+  .vb .vl { margin-top: 2px; font-size: 12.5px; line-height: 16px; color: var(--text3); }
+  .vb .btns { display: flex; gap: 8px; margin-top: 10px; }
+  .vb .btns .rp { flex: 1; }
+  .dsa { display: flex; justify-content: center; align-items: center; min-height: 36px; margin: 4px 0 -6px; font-size: 13.5px; font-weight: 600; color: var(--text3); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Option B: the X's small menu */
+  .menu { position: absolute; z-index: 6; right: 20px; top: 172px; width: 196px; padding: 8px 0; border-radius: 12px; background: var(--surface2); box-shadow: 0 6px 20px rgba(16,47,70,.24), 0 1px 3px rgba(16,47,70,.16); }
+  .menu div { height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 15px; font-weight: 500; color: var(--text); }
+  .menu div svg { color: var(--text2); }
+
+  /* Option C: the strip it folds to */
+  .strip { display: flex; align-items: center; gap: 12px; padding: 8px 0 8px 8px; min-height: 56px; flex: none; }
+  .mthumb { position: relative; width: 64px; height: 36px; border-radius: 8px; overflow: hidden; background: center / cover no-repeat; flex: none; box-shadow: inset 0 0 0 1px var(--ring); }
+  .mthumb .play { width: 20px; height: 20px; }
+  .s1 { font-size: 14.5px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .s2 { font-size: 12.5px; line-height: 16px; color: var(--text3); margin-top: 1px; white-space: nowrap; }
+  .s2 b { font: 600 12px "PlexApp", "IBM Plex Mono", monospace; color: var(--accentInk); }
+  .sx { width: 44px; height: 48px; display: grid; place-items: center; color: var(--text4); flex: none; }
+
+  /* ===== the spot: one row, everywhere ===== */
+  .spot { display: flex; align-items: center; gap: 12px; padding: 8px 4px 8px 8px; min-height: 56px; flex: none; }
+  .spot .tx { flex: 1; min-width: 0; }
+  .spot .go { width: 40px; height: 40px; display: grid; place-items: center; color: var(--text4); flex: none; }
+  .spot.press { background: var(--leafAccentSoft); }
+  .spot.flat { box-shadow: none; background: transparent; padding-left: 0; }
+
+  /* snackbar */
+  .snack { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 8; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 13px 16px 13px 14px; border-radius: 14px; background: var(--inverse); color: var(--onInverse); box-shadow: 0 6px 18px rgba(16,47,70,.28); font-size: 14px; line-height: 19px; font-weight: 500; }
+  .snack .si { color: var(--snackOk); }
+
+  /* add an app */
+  .q { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text2); margin: 16px 0 8px; }
+  .two { display: flex; gap: 8px; }
+  .two span { flex: 1; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 14.5px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--glassBorderStrong); color: var(--text); }
+  .two span.on { background: var(--leafAccentSoft); box-shadow: inset 0 0 0 1.5px var(--accentInk); color: var(--tabSelected); }
+  .fld { min-height: 48px; border: 1px solid var(--glassBorderStrong); border-radius: 10px; padding: 0 14px; display: flex; align-items: center; font-size: 15px; color: var(--text4); background: var(--field); }
+  .or { text-align: center; font-size: 12.5px; color: var(--text4); margin: 6px 0; }
+
+  /* crew bits */
+  .icons { display: flex; flex-wrap: wrap; gap: 6px; }
+  .icons i { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; box-shadow: inset 0 0 0 1px var(--ring); }
+  .icons i.e { box-shadow: none; border: 1.5px dashed var(--glassBorder); }
+  .strip13 { display: flex; gap: 3px; }
+  .strip13 i { width: 20px; height: 20px; border-radius: 6px; display: grid; place-items: center; color: #fff; }
+  .step { display: flex; gap: 12px; align-items: flex-start; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font: 700 12px "BarlowApp"; flex: none; margin-top: -1px; }
+  .dot.cur { background: var(--accent); color: var(--onAccent); }
+  .dot.nxt { box-shadow: inset 0 0 0 1.5px var(--cardLine); color: var(--text4); }
+  .bul { display: flex; gap: 10px; font-size: 13px; line-height: 17px; color: var(--text2); align-items: flex-start; }
+  .bul b { color: var(--text); font-weight: 600; }
+  .num { width: 18px; height: 18px; border-radius: 50%; background: var(--glass2); color: var(--text3); font: 700 11px/18px "BarlowApp"; text-align: center; flex: none; }
+  .bigfig { font: 600 40px/44px "BarlowApp"; letter-spacing: -.5px; }
+  .meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text3); }
+  .meta span { display: flex; gap: 5px; align-items: center; }
+
+  /* chat */
+  .tl { font-size: 11.5px; line-height: 15px; font-weight: 500; color: var(--text3); text-align: center; padding-top: 12px; }
+  .msg { display: flex; align-items: flex-end; padding-top: 8px; }
+  .face { width: 28px; height: 28px; border-radius: 14px; flex: none; margin-right: 8px; display: grid; place-items: center; font: 600 13px "BarlowApp"; color: #fff; }
+  .col2 { display: flex; flex-direction: column; align-items: flex-start; max-width: 260px; }
+  .nm { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text3); padding: 0 0 2px 12px; }
+  .bub { padding: 7px 12px; font-size: 15px; line-height: 20px; background: var(--glass2); color: var(--text); border-radius: 18px; }
+  .composer { flex: none; padding: 10px 10px 10px; }
+  .cfield { min-height: 48px; border-radius: 24px; background: var(--field); box-shadow: inset 0 0 0 1.2px var(--glassBorderStrong); display: flex; align-items: center; padding: 0 12px; gap: 10px; color: var(--text4); font-size: 15px; }
+
+  /* sheet */
+  .scrimall { position: absolute; inset: 0; background: var(--scrim); z-index: 9; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; padding-bottom: 20px; background: var(--glass); border-radius: 22px 22px 0 0; display: flex; flex-direction: column; overflow: hidden; }
+  .handle { width: 32px; height: 4px; border-radius: 2px; background: var(--glassBorderStrong); margin: 14px auto 14px; flex: none; opacity: .7; }
+  .shead { padding: 0 20px 14px; flex: none; }
+  .shead b { display: block; font-size: 20px; line-height: 26px; font-weight: 700; }
+  .shead span { display: block; margin-top: 2px; font-size: 13px; line-height: 18px; color: var(--text3); }
+  .sbody { flex: 1; min-height: 0; overflow: hidden; padding: 0 20px; position: relative; }
+  .chap { display: flex; align-items: center; height: 48px; gap: 12px; border-radius: 10px; margin: 0 -8px; padding: 0 4px 0 8px; }
+  .chap .tm { width: 44px; font: 600 13.5px "PlexApp", "IBM Plex Mono", monospace; color: var(--accentInk); font-feature-settings: "tnum"; flex: none; }
+  .chap .nmx { flex: 1; font-size: 15px; line-height: 19px; color: var(--text); }
+  .chap .go { width: 36px; display: grid; place-items: center; color: var(--text4); }
+  .chap.press { background: var(--leafAccentSoft); }
+  .chap + .chap { box-shadow: 0 -1px 0 var(--cardLine); }
+  .chap.press + .chap, .chap + .chap.press { box-shadow: none; }
+
+  /* component sheet (B0) */
+  .panel { width: 360px; padding: 18px 16px; border-radius: 22px; background: var(--bg); color: var(--text); border: 1px solid #B9C5CE; display: flex; flex-direction: column; gap: 10px; }
+  .dark.panel { border-color: #3A4046; }
+  .pl2 { font-size: 12.5px; font-weight: 700; color: #6A7781; margin: 6px 0 -2px 2px; }
+  .touch { position: relative; }
+  .touch::after { content: ""; position: absolute; inset: -4px; border: 1.5px dashed #E07A5F; border-radius: 16px; pointer-events: none; }
+
+  /* ===== launch dialog (Ask's frame: Dialog, 22dp side room, t.sheet, 12dp corners) ===== */
+  .dscrim { position: absolute; inset: 0; z-index: 9; background: rgba(0,0,0,.52); }
+  .dlg { position: absolute; z-index: 10; left: 22px; right: 22px; top: 50%; transform: translateY(-50%); background: var(--sheet); border-radius: 12px; padding: 16px 16px 6px; color: var(--text); }
+  .dlg .th, .pcard .th { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: center / cover no-repeat; }
+  .dlg .th { border-radius: 10px; }
+  .dlg .vx { top: 6px; right: 6px; }
+  .dt { font-size: 16px; line-height: 20px; font-weight: 700; }
+  .db { margin-top: 6px; font-size: 13.5px; line-height: 19px; color: var(--text2); }
+  .dbtns { display: flex; gap: 8px; margin-top: 14px; }
+  .dbtns .rp { flex: 1; min-height: 40px; }
+  .dlg .dsa { margin: 2px 0 0; min-height: 44px; }
+  .promo { position: absolute; z-index: 10; left: 26px; right: 26px; top: 50%; transform: translateY(-54%); }
+  .pcard { background: var(--sheet); border-radius: 12px; overflow: hidden; color: var(--text); }
+  .dark .pcard { box-shadow: 0 0 0 1px var(--glassBorder); }
+  .pcard .in { padding: 14px 16px 16px; }
+  .pclose { display: flex; flex-direction: column; align-items: center; margin-top: 14px; }
+  .pclose .xb { width: 48px; height: 48px; display: grid; place-items: center; }
+  .pclose .xb i { width: 40px; height: 40px; border-radius: 50%; background: var(--sheet); color: var(--text); display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px var(--glassBorder); }
+  .pclose .nv { min-height: 40px; display: flex; align-items: center; padding: 0 12px; font-size: 14px; font-weight: 600; color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+  .rec2 { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: #CFE8DE; color: #1D5A4A; }
+
+  /* ===== E: ways to say Don't show again ===== */
+  .dlg.ft { padding-bottom: 0; overflow: hidden; }
+  .dfoot { display: flex; margin: 14px -16px 0; border-top: 1px solid var(--cardLine); }
+  .dfoot span { flex: 1; height: 48px; display: grid; place-items: center; font-size: 14.5px; font-weight: 600; color: var(--text3); }
+  .dfoot span + span { border-left: 1px solid var(--cardLine); color: var(--accentInk); font-weight: 700; }
+  .dfoot span.press { background: var(--leafAccentSoft); }
+  .chk { display: flex; align-items: center; gap: 10px; min-height: 48px; margin: 4px 0 2px -4px; padding-left: 4px; font-size: 13.5px; line-height: 19px; color: var(--text2); }
+  .chk i { width: 18px; height: 18px; border-radius: 3px; box-shadow: inset 0 0 0 2px var(--text4); display: grid; place-items: center; flex: none; margin: 0 3px; }
+  .chk.on i { background: var(--accent); box-shadow: none; color: var(--onAccent); }
+  .dlg .menu { right: 2px; top: 44px; left: auto; }
+  .apair { display: flex; justify-content: space-between; align-items: center; margin: 6px -8px 0; }
+  .apair span { height: 44px; line-height: 20px; padding: 0 10px; border-radius: 10px; display: flex; align-items: center; font-size: 14.5px; font-weight: 700; color: var(--accentInk); }
+  .apair span.quiet { color: var(--text3); font-weight: 600; }
+  .mini { width: 360px; padding: 70px 0 30px; border-radius: 22px; background: #8E9AA3; position: relative; height: 300px; overflow: hidden; }
+  .mini .dlg { top: 18px; transform: none; }
+
+  /* ===== spot v2: its own card, HowToBody's 112x63 Thumb ===== */
+  .spot { display: flex; align-items: center; gap: 14px; padding: 12px; min-height: 87px; flex: none; position: relative; }
+  .spot .sth { position: relative; width: 112px; height: 63px; border-radius: 10px; overflow: hidden; background: center / cover no-repeat; flex: none; }
+  .spot .sth .play { width: 28px; height: 28px; left: 77%; top: 44%; }
+  .spot .sth .len { right: 4px; bottom: 4px; font-size: 10.5px; line-height: 14px; padding: 0 4px; }
+  .spot .tx { flex: 1; min-width: 0; }
+  .spot .s1 { font-size: 16px; line-height: 20px; font-weight: 600; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .spot.hasx .tx { padding-right: 22px; }
+  .spot .s2 { font-size: 12.5px; line-height: 16px; color: var(--text3); margin-top: 2px; }
+  .spx { position: absolute; top: 0; right: 0; width: 40px; height: 40px; display: grid; place-items: center; color: var(--text4); }
+  .pick { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: #2D4A5F; color: #fff; }
+  .chap.wt { height: 56px; }
+  .chap .cth { width: 64px; height: 36px; border-radius: 6px; background: center / cover no-repeat; flex: none; }
+  .chap .cc { flex: 1; min-width: 0; }
+  .chap .cc .nmx { display: block; font-size: 15px; line-height: 19px; }
+  .chap .cc .tm2 { display: block; font: 600 12px/15px "PlexApp", "IBM Plex Mono", monospace; color: var(--accentInk); margin-top: 1px; }
+</style>
+</head>
+<body class="light">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg1" gradientUnits="userSpaceOnUse" x1="230" y1="436" x2="1000" y2="985"><stop offset="0" stop-color="#245F84" stop-opacity="1.0"/><stop offset="1" stop-color="#174866" stop-opacity="1.0"/></linearGradient><linearGradient id="rg2" gradientUnits="userSpaceOnUse" x1="230" y1="436" x2="1000" y2="985"><stop offset="0" stop-color="#245F84" stop-opacity="1.0"/><stop offset="1" stop-color="#174866" stop-opacity="1.0"/></linearGradient><linearGradient id="rg3" gradientUnits="userSpaceOnUse" x1="230" y1="436" x2="1000" y2="985"><stop offset="0" stop-color="#245F84" stop-opacity="1.0"/><stop offset="1" stop-color="#174866" stop-opacity="1.0"/></linearGradient><linearGradient id="rg4" gradientUnits="userSpaceOnUse" x1="350" y1="277" x2="910" y2="744"><stop offset="0" stop-color="#32729B" stop-opacity="1.0"/><stop offset="1" stop-color="#1D5C82" stop-opacity="1.0"/></linearGradient><linearGradient id="rg5" gradientUnits="userSpaceOnUse" x1="310" y1="765" x2="568" y2="1056"><stop offset="0" stop-color="#F99B80" stop-opacity="1.0"/><stop offset="1" stop-color="#EF806B" stop-opacity="1.0"/></linearGradient><linearGradient id="rg6" gradientUnits="userSpaceOnUse" x1="230" y1="436" x2="1000" y2="985"><stop offset="0" stop-color="#245F84" stop-opacity="1.0"/><stop offset="1" stop-color="#174866" stop-opacity="1.0"/></linearGradient><linearGradient id="rg7" gradientUnits="userSpaceOnUse" x1="270" y1="846" x2="960" y2="966"><stop offset="0" stop-color="#80BCDE" stop-opacity="1.0"/><stop offset="1" stop-color="#5E9DC5" stop-opacity="1.0"/></linearGradient><linearGradient id="rg8" gradientUnits="userSpaceOnUse" x1="230" y1="436" x2="1000" y2="985"><stop offset="0" stop-color="#245F84" stop-opacity="1.0"/><stop offset="1" stop-color="#174866" stop-opacity="1.0"/></linearGradient><linearGradient id="rg9" gradientUnits="userSpaceOnUse" x1="270" y1="846" x2="960" y2="966"><stop offset="0" stop-color="#80BCDE" stop-opacity="1.0"/><stop offset="1" stop-color="#5E9DC5" stop-opacity="1.0"/></linearGradient><linearGradient id="rg10" gradientUnits="userSpaceOnUse" x1="486" y1="860" x2="584" y2="952"><stop offset="0" stop-color="#FFFFFF" stop-opacity="1.0"/><stop offset="1" stop-color="#E3ECF3" stop-opacity="1.0"/></linearGradient><linearGradient id="rg11" gradientUnits="userSpaceOnUse" x1="584" y1="876" x2="636" y2="892"><stop offset="0" stop-color="#E6EDF3" stop-opacity="1.0"/><stop offset="1" stop-color="#AFC0CE" stop-opacity="1.0"/></linearGradient><linearGradient id="rg12" gradientUnits="userSpaceOnUse" x1="584" y1="920" x2="636" y2="936"><stop offset="0" stop-color="#E6EDF3" stop-opacity="1.0"/><stop offset="1" stop-color="#AFC0CE" stop-opacity="1.0"/></linearGradient><linearGradient id="rg13" gradientUnits="userSpaceOnUse" x1="668" y1="852" x2="766" y2="960"><stop offset="0" stop-color="#F99B80" stop-opacity="1.0"/><stop offset="1" stop-color="#EF806B" stop-opacity="1.0"/></linearGradient></defs></svg>
+<div class="top">
+  <h1>How-to video in the app</h1>
+</div>
+<div class="doc" id="doc"></div>
+
+<script>
+const R = {"level_robot_body": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><path d=\"M384 784 C426 730 471 713 520 710 L728 710 C778 715 824 736 866 784 L888 946 C824 1005 735 1031 627 1031 C518 1031 428 1005 363 946 Z\" fill=\"url(#rg1)\"/></g>", "level_robot_head": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><g transform=\"translate(627.0 530.0) rotate(0.0) scale(1 1) translate(-627.0 -530.0)\"><g transform=\"translate(0.0 0.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><path d=\"M309 436 C250 430 215 483 215 546 C215 609 249 659 309 654 L330 624 V465 Z\" fill=\"url(#rg2)\"/><path d=\"M944 436 C1003 430 1039 483 1039 546 C1039 609 1004 659 944 654 L923 624 V465 Z\" fill=\"url(#rg3)\"/><path d=\"M267 546 A25 59 0 1 1 217 546 A25 59 0 1 1 267 546 Z\" fill=\"#6CA9CF\"/><path d=\"M1037 546 A25 59 0 1 1 987 546 A25 59 0 1 1 1037 546 Z\" fill=\"#6CA9CF\"/></g><path d=\"M627 277 C428 277 332 328 302 452 C286 514 283 608 307 656 C332 718 409 743 627 743 C845 743 922 718 947 656 C971 608 968 514 952 452 C922 328 826 277 627 277 Z\" fill=\"url(#rg4)\"/><path d=\"M627 372 C481 372 399 387 366 455 C346 492 341 550 350 590 C363 656 397 677 627 677 C857 677 891 656 904 590 C913 550 908 492 888 455 C855 387 773 372 627 372 Z\" fill=\"#FFFCF1\"/><path d=\"M576 594 C602 620 651 620 677 594\" fill-opacity=\"0.000\" fill=\"#000000\" stroke=\"#17253B\" stroke-width=\"31\" stroke-linecap=\"round\"/></g></g>", "level_robot_eyes": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><g transform=\"translate(627.0 529.0) rotate(0.0) scale(1 1) translate(-627.0 -529.0)\"><g transform=\"translate(627.0 529.0) rotate(0.0) scale(1 1) translate(-627.0 -529.0)\"><path d=\"M542 529 A61 61 0 1 1 420 529 A61 61 0 1 1 542 529 Z\" fill=\"#17253B\"/><path d=\"M833 529 A61 61 0 1 1 711 529 A61 61 0 1 1 833 529 Z\" fill=\"#17253B\"/><path d=\"M515 504 A19 19 0 1 1 477 504 A19 19 0 1 1 515 504 Z\" fill=\"#FFFFFF\"/><path d=\"M805 504 A19 19 0 1 1 767 504 A19 19 0 1 1 805 504 Z\" fill=\"#FFFFFF\"/></g></g></g>", "level_robot_antenna": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><g transform=\"translate(627.0 278.0) rotate(0.0) scale(1 1) translate(-627.0 -278.0)\"><path d=\"M603 227 H650 V295 H603 Z\" fill=\"#1D5C82\"/><path d=\"M687 187 A60 60 0 1 1 567 187 A60 60 0 1 1 687 187 Z\" fill=\"url(#rg5)\"/><path d=\"M618 164 A14 14 0 1 1 590 164 A14 14 0 1 1 618 164 Z\" fill=\"#FFFFFF\"/></g></g>", "level_robot_hands": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1 1) translate(-0.0 -0.0)\"><path d=\"M302 829 C263 834 230 870 229 912 C226 957 252 992 294 996 C335 1000 366 969 371 925 C375 878 345 835 302 829 Z\" fill=\"url(#rg6)\"/><path d=\"M307 847 C276 841 253 873 254 910 C254 943 275 966 307 966 C340 966 368 947 371 923 C374 894 348 852 307 847 Z\" fill=\"url(#rg7)\"/><path d=\"M951 829 C990 834 1023 870 1024 912 C1027 957 1001 992 959 996 C918 1000 887 969 882 925 C878 878 908 835 951 829 Z\" fill=\"url(#rg8)\"/><path d=\"M946 847 C977 841 1000 873 999 910 C999 943 978 966 946 966 C913 966 885 947 882 923 C879 894 905 852 946 847 Z\" fill=\"url(#rg9)\"/></g>"};
+const L = {
+  play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  eyeoff: '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  chevR: '<path d="m9 18 6-6-6-6"/>',
+  msq: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  grid: '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  minus: '<path d="M5 12h14"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  phone: '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  arrowR: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  out: '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+  at: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+  img: '<path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/>',
+  dots: '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>',
+  rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+  tri: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  checkC: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  pencil: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+  hand: '<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+  type: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  quote: '<path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>',
+  mountain: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+  dumbbell: '<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
+  orbit: '<circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M10.4 21.9a10 10 0 0 0 9.941-15.416"/><path d="M13.5 2.1a10 10 0 0 0-9.841 15.416"/>',
+  hex: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>',
+  wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+  timer: '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+  drop: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  zap: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+  paw: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>',
+  gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  circlePlay: '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+  trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  userX: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="17" x2="22" y1="8" y2="13"/><line x1="22" x2="17" y1="8" y2="13"/>',
+};
+const ic = (n, s = 16, w = 2) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${L[n]}</svg>`;
+const fic = (n, s) => `<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" stroke="none">${L[n]}</svg>`;
+const BACK = `<svg width="22" height="22" viewBox="0 0 24 24" style="fill:currentColor"><path d="M17.77 3.77 16 2 6 12l10 10 1.77-1.77L9.54 12z"/></svg>`;
+const TIXMARK = (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="transform:rotate(-12deg);flex:none"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6Z" fill="none" style="stroke:var(--tabSelected)" stroke-width="2" stroke-linejoin="round"/><path d="M15 6.5v11" style="stroke:var(--tabSelected)" stroke-width="1.6" stroke-dasharray="2 2"/></svg>`;
+const FLASK = `<svg width="11" height="11" viewBox="0 0 24 24"><path d="M9.2 13 4.6 20.6A1 1 0 0 0 5.4 22h13.2a1 1 0 0 0 .8-1.4L14.8 13Z" style="fill:var(--flaskLiquid)"/><path d="M10 2v6.5L4.4 19.8A1.5 1.5 0 0 0 5.7 22h12.6a1.5 1.5 0 0 0 1.3-2.2L14 8.5V2M8.5 2h7" fill="none" style="stroke:var(--flaskGlass)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const sp = (h) => `<div style="height:${h}px;flex:none"></div>`;
+const IMG = 'howto-video-spots/';
+const V = '?v=5';
+const BN = 'বাংলায় দেখুন';
+
+function art(s, a, b, glyph) {
+  return `<span class="ai" style="width:${s}px;height:${s}px;border-radius:${Math.round(s * 0.28)}px;background:linear-gradient(150deg,${a},${b})">${ic(glyph, Math.round(s * 0.52), 2.2)}</span>`;
+}
+const APPS = {
+  trail: ['#3FA58A', '#23735F', 'mountain'], sketch: ['#9A5BD6', '#6B35A8', 'pencil'], pixel: ['#2FA38F', '#1C6F63', 'grid'],
+  orbit: ['#D1714F', '#9B4A31', 'orbit'], pocket: ['#4F8DF0', '#2D62C9', 'dumbbell'], hive: ['#8A6A55', '#5E4535', 'hex'],
+  quotes: ['#F0B43C', '#C98A1A', 'quote'], garden: ['#4CAF50', '#2E7D32', 'leaf'], budget: ['#3F8FD8', '#215F9E', 'wallet'],
+};
+const appIcon = (k, s) => art(s, ...APPS[k]);
+const ICONSET = [['#F0B43C','quote'],['#5C6BC0','timer'],['#E0566B','moon'],['#2E8B6E','file'],['#7E57C2','paw'],['#43A047','gear'],['#607D8B','zap'],['#E57373','msq'],['#43A047','drop'],['#3F8FD8','wallet'],['#D1714F','orbit'],['#9A5BD6','pencil'],['#2FA38F','grid']];
+const iconRow = (n, s = 20) => `<div class="strip13">${ICONSET.slice(0, n).map(([c, g]) => `<i style="width:${s}px;height:${s}px;background:${c}">${ic(g, Math.round(s * .55), 2.2)}</i>`).join('')}</div>`;
+
+const robot = () => `<span class="rb"><svg width="38" height="42" viewBox="0 0 880 980">${R.level_robot_body}${R.level_robot_head}${R.level_robot_eyes}${R.level_robot_antenna}${R.level_robot_hands}</svg><span class="lvn">1</span></span>`;
+const hud = (tix = 120) => `<div class="hud">${robot()}<div class="lv"><b>Level 1</b><span>40 exp to level 2</span></div><div class="tix">${TIXMARK(20)}${tix}</div></div>`;
+const tabs = (labels, on, counts = {}) => `<div class="tabs">${labels.map((l, i) => `<span class="${i === on ? 'on' : ''}">${l}${counts[l] ? `<sup>${counts[l]}</sup>` : ''}</span>`).join('')}</div>`;
+const dock = (on, badges = {}) => {
+  const t = (k, label, icon) => `<div class="tb ${on === k ? 'on' : ''}"><span class="pl">${ic(icon, 22)}${badges[k] ? `<sup>${badges[k]}</sup>` : ''}</span>${label}</div>`;
+  return `<div class="dock">${t('circle', 'Circle', 'msq')}${t('crew', 'Crew', 'users')}<div class="add"><i>${ic('plus', 22, 2.2)}</i></div>${t('apps', 'My apps', 'grid')}${t('you', 'You', 'user')}</div>`;
+};
+const SBAR = `<div class="sbar"><span>12:00</span><i><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h20V2z" opacity=".9"/></svg><svg width="8" height="13" viewBox="0 0 8 14" fill="currentColor"><rect x="0" y="1" width="8" height="13" rx="1.5"/></svg></i></div>`;
+function phone(o) {
+  return `<div class="phone ${o.theme || TH}">${SBAR}${o.head || ''}<div class="body">${o.body}${o.over || ''}</div>${o.foot ? `<div class="foot">${o.foot}</div>` : ''}${o.dock || ''}<div class="gest"><i></i></div>${o.top || ''}</div>`;
+}
+const pageBar = (title, end = '') => `<div class="pbar"><span class="back">${BACK}</span><span class="ttl">${title}</span>${end}</div>`;
+
+function ticketShape(w, h) {
+  const R2 = 14, N = 7, xb = w - 58;
+  const id = 'tc' + Math.random().toString(36).slice(2, 8);
+  const d = `M${R2} 0 H${xb - N} A${N} ${N} 0 0 0 ${xb + N} 0 H${w - R2} A${R2} ${R2} 0 0 1 ${w} ${R2} V${h - R2} A${R2} ${R2} 0 0 1 ${w - R2} ${h} H${xb + N} A${N} ${N} 0 0 0 ${xb - N} ${h} H${R2} A${R2} ${R2} 0 0 1 0 ${h - R2} V${R2} A${R2} ${R2} 0 0 1 ${R2} 0 Z`;
+  return `<svg class="shape" width="${w}" height="${h}"><defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>
+    <path d="${d}" style="fill:var(--bg)"/><rect x="${xb}" y="0" width="58" height="${h}" style="fill:var(--leafAccentSoft)" clip-path="url(#${id})"/>
+    <line x1="${xb + .75}" y1="${N}" x2="${xb + .75}" y2="${h - N}" style="stroke:var(--cardLine)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="${d}" fill="none" style="stroke:var(--cardLine)" stroke-width="1"/></svg>`;
+}
+const ticket = (k, name, line, pay, lineIcon) => `<div class="tk">${ticketShape(328, 76)}<div class="tm">${appIcon(k, 52)}<div class="tc"><div class="t1">${name}</div><div class="t2">${lineIcon ? ic(lineIcon, 12, 2.4) : ''}<span>${line}</span></div></div></div><div class="stub">${TIXMARK(16)}<div class="fig">${pay}</div></div></div>`;
+const FEED = [
+  ['trail', 'Trail Maps', 'Closed test, written review', 45],
+  ['sketch', 'Sketch Studio', 'Live app, written review', 40],
+  ['pixel', 'Pixel Frames', 'Closed test', 40],
+  ['orbit', 'Orbit Planner', 'Live app', 30],
+  ['pocket', 'Pocket Coach', 'Closed test', 25],
+  ['hive', 'Habit Hive Pro', 'Closed test, detailed review', 60],
+];
+const feed = (n) => FEED.slice(0, n).map((f) => ticket(...f)).join('');
+
+/* ====================== B. the spot ====================== */
+const CH = [
+  ['0:00', 'Meet TestTrack'], ['0:40', 'Your account'], ['1:28', 'Add your app'], ['2:56', 'Take a seat in a crew'],
+  ['4:46', 'The nightly run'], ['6:13', 'Crew chat'], ['7:14', 'When a crew ends'], ['7:50', 'Volunteer'],
+  ['8:41', 'Review an app'], ['10:49', 'Ask for feedback'], ['11:52', 'To check'], ['12:52', 'Disputes'], ['14:13', 'Settings and help'],
+];
+const STARTS = [0, 40, 88, 176, 286, 373, 434, 470, 521, 649, 712, 772, 853, 899];
+const mmss = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
+const partLen = (c) => mmss(STARTS[c] - STARTS[c - 1]);
+const chap = (c) => `${IMG}chap_${String(c).padStart(2, '0')}.png${V}`;
+function spot(chapter, title, o = {}) {
+  const x = o.close ? `<span class="spx"><i>${ic('x', 16, 2.2)}</i></span>` : '';
+  return `<div class="tile spot${o.press ? ' press' : ''}${o.close ? ' hasx' : ''}"><span class="sth" style="background-image:url(${chap(chapter)})"><span class="play">${fic('play', 14)}</span><span class="len">${partLen(chapter)}</span></span><div class="tx"><div class="s1">${title}</div><div class="s2">Starts at <b>${CH[chapter - 1][0]}</b></div></div>${x}</div>`;
+}
+
+/* 1. Add an app */
+function addApp() {
+  let b = `<div class="page">${spot(3, 'How to add your app', { close: true })}`;
+  b += `<div class="q">Where can people try your app?</div><div class="two"><span>Live on Play</span><span class="on">Closed testing</span></div>`;
+  b += `${sp(22)}<div class="h16">First, add our testers group</div>${sp(10)}
+    <div class="tile" style="padding:12px 8px 6px 16px"><div style="display:flex;align-items:center"><div style="flex:1;min-width:0"><div style="font-size:15px;line-height:18px;font-weight:600;color:var(--accentInk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">googleclosetesting@googlegroups.com</div><div style="font-size:12.5px;color:var(--text3);margin-top:2px">Testers group address</div></div><span style="width:40px;height:40px;display:grid;place-items:center;color:var(--accentInk)">${ic('copy', 18)}</span></div><div style="height:40px;display:flex;align-items:center"><span class="ia">How to add it</span></div></div>`;
+  b += `${sp(22)}<div class="h16">Your app</div>${sp(10)}
+    <div class="tile" style="display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px"><span class="itile">${ic('phone', 18)}</span><div style="flex:1"><div style="font-size:15px;font-weight:600">Pick from this phone</div><div style="font-size:12.5px;color:var(--text3)">Works before Play is ready</div></div><span class="rp soft">Pick</span></div>
+    <div class="or">or</div><div class="fld">Play link or package name</div></div>`;
+  return phone({ head: pageBar('Add an app'), body: b, foot: `<div class="pbtn off">Find my app</div>` });
+}
+
+/* 2. Crew, Open tab, join steps */
+function crewOpen() {
+  const icons = ICONSET.slice(0, 9).map(([c, g]) => `<i style="background:${c}">${ic(g, 18, 2.2)}</i>`).join('') + Array(6).fill('<i class="e"></i>').join('');
+  let b = `<div class="tile" style="padding:14px 16px 16px">
+    <div style="display:flex;gap:12px;align-items:center"><span class="itile">${ic('users', 18)}</span><div><div style="font-size:16px;font-weight:600">Crew 69, 6 of 15 seats left</div><div style="font-size:12.5px;color:var(--accentInk);display:flex;gap:5px;align-items:center;margin-top:2px">${ic('clock', 12, 2.4)}Likely starts tomorrow night</div></div></div>
+    ${sp(12)}<div class="icons">${icons}</div>${sp(14)}
+    <div style="height:1px;background:var(--cardLine)"></div>${sp(14)}
+    <div class="h16">2 steps before you can join</div>${sp(12)}
+    <div class="step"><span class="dot cur">1</span><div><div style="font-size:14.5px;font-weight:600">Join the testers group</div><div style="font-size:13px;line-height:17px;color:var(--text2);margin-top:2px">Your account joins it, so you can install the other apps in your crew from Play.</div></div></div>${sp(10)}
+    <div class="step"><span class="dot nxt">2</span><div style="font-size:14.5px;font-weight:500;color:var(--text2)">Add an app in a closed test</div></div>${sp(14)}
+    <div class="pbtn" style="height:48px;border-radius:24px;font-size:14.5px">Next: Join the testers group ${ic('arrowR', 18, 2.2)}</div>
+  </div>${spot(4, 'How taking a seat works', { close: true })}`;
+  return phone({ head: hud() + tabs(['Open', 'Lobby', 'Run', 'Record'], 0), body: `<div class="list">${b}</div>`, dock: dock('crew') });
+}
+
+/* 3. Crew, Run tab */
+function crewRun() {
+  let b = `<div class="tile" style="padding:14px 16px 16px">
+    <div style="display:flex;align-items:center;gap:10px"><span class="itile" style="width:32px;height:32px;border-radius:10px">${ic('moon', 16)}</span><span style="flex:1;font-size:15px;font-weight:600">Tonight</span><span class="ia">${ic('book', 16)}Nightly guide</span></div>${sp(10)}
+    <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="bigfig">12</div><div style="font-size:13px;color:var(--text2)">apps left tonight</div></div><div style="text-align:right"><div style="font:600 22px 'BarlowApp'">0<span style="font-size:14px;color:var(--text3)"> / 12</span></div><div style="font-size:13px;color:var(--text2)">opened</div></div></div>${sp(10)}
+    <div class="meta"><span>${ic('clock', 12)}20s per app</span><span>${ic('users', 12)}1 crew</span><span>${ic('moon', 12)}14 nights left</span></div>${sp(12)}
+    <div class="pbtn" style="height:48px">${ic('play', 16)}Run all</div></div>`;
+  b += spot(5, 'How the nightly run works');
+  b += `<div class="h16" style="margin-top:12px">Updates</div><div class="tile" style="display:flex;align-items:center;padding:12px 14px"><div style="flex:1"><div style="font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center">${ic('download', 14)}12 apps to install</div><div style="font-size:12px;color:var(--text3)">Get the Google Play copies</div></div><span class="ia">View</span></div>`;
+  b += `<div class="h16" style="margin-top:12px">Your runs</div><div class="tile" style="padding:12px 14px"><div style="display:flex;justify-content:space-between"><b style="font-size:16px;font-weight:600">Crew 70</b><span style="font-size:12px;color:var(--text3)">Night 1 of 14</span></div>${sp(8)}${iconRow(13, 20)}</div>`;
+  return phone({ head: hud() + tabs(['Open', 'Lobby', 'Run', 'Record'], 2, { Run: 12 }), body: `<div class="list">${b}</div>`, dock: dock('crew', { crew: 12 }) });
+}
+
+/* 4. Crew chat, first open */
+function chat() {
+  const m = (name, c, text, first) => `<div class="msg"><span class="face" style="background:${c}">${name[0]}</span><div class="col2">${first ? `<span class="nm">${name}</span>` : ''}<span class="bub">${text}</span></div></div>`;
+  let b = `<div style="padding:4px 16px 4px">${spot(6, 'How crew chat works', { close: true })}</div><div style="padding:0 12px">`;
+  b += `<div class="tl">5:47 PM</div>${m('Elif Kaya', '#C77D5A', 'Tip: wait a few seconds on each app before you close it, so the picture is taken.', 1)}`;
+  b += `<div class="tl">5:48 PM</div>${m('Farid Karimi', '#5C7FA6', 'Good to know, I was closing them too fast.', 1)}`;
+  b += `<div class="tl">5:49 PM</div>${m('Gina Moretti', '#D9A23A', 'Night 3 on my side and it is going smoothly so far.', 1)}`;
+  b += `<div class="tl">5:51 PM</div>${m('Hugo Lindberg', '#6E6AB8', 'Does anyone else\'s phone ask for a picture on every open?', 1)}</div>`;
+  const comp = `<div class="cfield">${ic('img', 21)}<span style="flex:1">Message Crew 70</span>${ic('at', 20)}</div>`;
+  return phone({ head: pageBar('Crew 70 chat', `<span class="act">${ic('dots', 20)}</span>`), body: b, foot: comp });
+}
+
+/* 5. Crew ends, Record tab */
+function record() {
+  let b = `<div class="tile" style="padding:14px 16px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:18px;font-weight:600">Crew 66</b><span style="font-size:12.5px;color:var(--text3)">Nov 24 to Dec 7</span></div>
+    <div style="font-size:14px;font-weight:600;color:var(--ok);margin-top:4px">Finished with 14 testers</div>${sp(10)}
+    <div style="display:flex;align-items:center;gap:10px">${appIcon('garden', 26)}<span style="font-size:14px;color:var(--text2)">Garden Log</span></div>${sp(10)}
+    <span class="chip">${ic('clock', 13)}Details clear in 3 days</span>${sp(14)}
+    <div style="display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600">${ic('star', 16)}Perfect run</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:13px;color:var(--text3)">You kept every night.</span><span class="ia">Claim 100 tix</span></div>${sp(14)}
+    <div style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:600">${ic('rocket', 16)}Got production access?</span><span style="font-size:13px;color:var(--text2);font-weight:600">+10 tix</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span style="font-size:12.5px;color:var(--text3)">Answer once Google replies to your apply.</span><span style="display:flex;gap:18px"><span class="ia">Yes</span><span class="ia">No</span></span></div>
+  </div>`;
+  b += spot(7, 'When a crew ends', { close: true });
+  return phone({ head: hud(220) + tabs(['Open', 'Lobby', 'Run', 'Record'], 3), body: `<div class="list">${b}</div>`, dock: dock('crew') });
+}
+
+/* 6. Volunteer, Open tab */
+function volunteer() {
+  let b = `<div class="h16" style="margin-top:6px">Volunteer in a running crew <span class="cnt">1</span></div>
+    <div style="display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--glass2);font-size:13px;color:var(--text2)">${ic('file', 14)}No app needed. Earn <b style="color:var(--text)">5 tix</b> a night</div>`;
+  b += spot(8, 'How volunteering works');
+  b += `<div class="tile" style="padding:14px 16px"><div style="display:flex;justify-content:space-between"><b style="font-size:16px;font-weight:600">Crew 71</b><span style="font-size:12px;color:var(--text3)">Night 5 of 14</span></div>${sp(10)}${iconRow(13, 20)}${sp(10)}
+    <div style="display:flex;align-items:center;gap:10px"><span class="chip ok">${ic('users', 13)}2 spots</span><span style="flex:1;text-align:right;font-size:12.5px;color:var(--text3)">Up to 45 tix</span><span class="rp soft">${ic('hand', 14)}Volunteer</span></div></div>`;
+  b += `<div class="tile" style="padding:14px 16px"><div style="display:flex;justify-content:space-between"><b style="font-size:16px;font-weight:600">Crew 70</b><span style="font-size:12px;color:var(--text3)">Night 3 of 14</span></div>${sp(10)}${iconRow(13, 20)}${sp(10)}
+    <div style="display:flex;align-items:center;justify-content:space-between"><span class="chip" style="font-weight:600">Your app is in it</span><span style="font-size:12.5px;color:var(--text3)">Members can't volunteer</span></div></div>`;
+  return phone({ head: hud(20) + tabs(['Open', 'Lobby', 'Run', 'Record'], 0, { Run: 12 }), body: `<div class="list">${b}</div>`, dock: dock('crew', { crew: 12 }) });
+}
+
+/* 7. Review an app */
+function appHead(k, name, sub) {
+  return `<div style="display:flex;align-items:center;gap:12px"><span style="position:relative">${appIcon(k, 48)}<span style="position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:var(--sheet);box-shadow:0 0 0 2px var(--bg);display:grid;place-items:center">${FLASK}</span></span><div><div style="font-size:16px;line-height:19px;font-weight:600">${name}</div><div style="font-size:12.5px;color:var(--text3);font-weight:500">${sub}</div></div></div>`;
+}
+function route() {
+  const st = [['download', '1. Install'], ['phone', '2. Use app'], ['star', '3. Review'], ['camera', '4. Send proof']];
+  return `<div style="position:relative;display:flex;justify-content:space-between;margin-top:14px"><span style="position:absolute;left:24px;right:24px;top:22px;height:3px;border-radius:2px;background:var(--hair)"></span>${st.map(([i, w], n) => `<div style="position:relative;display:flex;flex-direction:column;align-items:center;width:72px">${n === 0 ? `<span style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--accentInk);display:grid;place-items:center;background:var(--bg)"><i style="width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center">${ic(i, 18)}</i></span>` : `<span style="width:44px;height:44px;display:grid;place-items:center"><span style="width:36px;height:36px;border-radius:50%;border:1px solid var(--hair);background:var(--bg);color:var(--text4);display:grid;place-items:center">${ic(i, 16)}</span></span>`}<span style="margin-top:6px;font-size:12px;font-weight:${n === 0 ? 600 : 500};color:${n === 0 ? 'var(--text)' : 'var(--text4)'}">${w}</span></div>`).join('')}</div>`;
+}
+function review() {
+  let b = `<div class="page">${appHead('sketch', 'Sketch Studio', 'com.duboisapps.sketchstudio')}${route()}${sp(14)}${spot(9, 'How to review an app', { close: true })}${sp(16)}
+    <div class="h16">${ic('shield', 18)}Before you start</div>${sp(10)}
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <div class="bul"><span class="num">1</span><span>Use the app for at least <b>3 minutes</b>.</span></div>
+      <div class="bul"><span class="num">2</span><span>Come back after <b>24 hours</b> for <b>3 minutes more</b>.</span></div>
+      <div class="bul"><span class="num">3</span><span>After <b>48 hours</b>, give a <b>5-star review</b> on Play.</span></div>
+      <div class="bul"><span class="num">4</span><span>Send a screenshot within <b>4 days</b> of your first use.</span></div>
+    </div>${sp(12)}
+    <div class="bul" style="color:var(--ok)">${ic('checkC', 16)}<span style="color:var(--text2)">Earn <b>40 tix</b> after approval.</span></div>${sp(6)}
+    <div class="bul" style="color:var(--bad)">${ic('tri', 16)}<span style="color:var(--text2)">Lost dispute: <b>no reward</b>, up to <b>15 tix</b> off.</span></div>${sp(16)}
+    <div class="h16">${ic('msq', 18)}Developer asks</div>${sp(8)}
+    <div class="bul">${ic('star', 15)}<span><b>Star rating and written feedback.</b></span></div>
+  </div>`;
+  return phone({ head: pageBar('Review', `<span class="chipr">+40 tix</span>`), body: b, foot: `<div class="pbtn off">Read and agree to start</div>` });
+}
+
+/* 8. Ask for feedback */
+function ask() {
+  const chips = [3, 5, 10, 20, 50].map((n, i) => `<span style="flex:1;height:36px;border-radius:18px;display:grid;place-items:center;font:600 14px 'BarlowApp';${i === 0 ? 'background:var(--leafAccentSoft);color:var(--tabSelected)' : 'box-shadow:inset 0 0 0 1px var(--cardLine);color:var(--text2)'}">${n}</span>`).join('');
+  const kinds = [['star', 'Stars', 'From 20 tix', 1], ['type', 'Written', 'From 35 tix'], ['file', 'Detailed', 'From 50 tix']].map(([i, t, s, on]) => `<div style="flex:1;border-radius:14px;padding:10px;${on ? 'background:var(--leafAccentSoft)' : 'box-shadow:inset 0 0 0 1px var(--cardLine)'}">${ic(i, 16)}<div style="font-size:14px;font-weight:600;margin-top:6px">${t}</div><div style="font-size:11.5px;color:var(--text3)">${s}</div></div>`).join('');
+  let b = `<div class="page">${appHead('quotes', 'Daily Quotes', 'Noah Bennett')}${sp(10)}
+    <div class="bul">${ic('msq', 14)}<span>Testers use it for 2 minutes, then send private feedback on Google Play. You get a picture of it here.</span></div>${sp(12)}
+    ${spot(10, 'How to ask for feedback')}${sp(18)}
+    <div style="display:flex;align-items:center"><span class="h16" style="flex:1">Reviews</span><span style="display:flex;align-items:center;gap:14px"><span style="width:30px;height:30px;border-radius:50%;background:var(--glass2);display:grid;place-items:center">${ic('minus', 16)}</span><b style="font:600 16px 'PlexApp'">3</b><span style="width:30px;height:30px;border-radius:50%;background:var(--glass2);display:grid;place-items:center">${ic('plus', 16)}</span></span></div>${sp(10)}
+    <div style="display:flex;gap:6px">${chips}</div>${sp(20)}
+    <div class="h16">Each review has</div>${sp(10)}<div style="display:flex;gap:8px">${kinds}</div>${sp(20)}
+    <div style="display:flex;align-items:center"><span class="h16" style="flex:1">Each review pays</span><span style="display:flex;gap:6px;align-items:center;font-weight:600">${TIXMARK(16)}20 tix</span></div>${sp(14)}
+    <div style="position:relative;height:4px;border-radius:2px;background:var(--track)"><span style="position:absolute;left:0;top:-8px;width:20px;height:20px;border-radius:50%;background:var(--accent)"></span></div>
+  </div>`;
+  return phone({ head: pageBar('Ask for feedback'), body: b, foot: `<div class="pbtn">Ask for feedback</div>` });
+}
+
+/* 9a. To check tab */
+function toCheck() {
+  let b = spot(11, 'How to check a review', { close: true });
+  b += `<div class="h16" style="margin-top:10px">Reviews of your apps <span class="cnt">1</span></div>`;
+  b += ticket('garden', 'Garden Log', 'Maya Singh, closed test, 20h left', 30, 'clock');
+  b += `<div class="h16" style="margin-top:12px">Cases to decide <span class="cnt">1</span></div>`;
+  b += ticket('pixel', 'Pixel Frames', 'Disputed, 1 of 3 votes in', 15);
+  return phone({ head: hud(0) + tabs(['Feedback', 'My reviews', 'To check'], 2, { 'To check': 2 }), body: `<div class="list">${b}</div>`, dock: dock('circle', { circle: 2 }) });
+}
+
+/* 9b. Decide a case */
+function shot() {
+  return `<div style="width:118px;height:196px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--cardLine);padding:8px;font-size:7px;color:#333;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:4px;align-items:center"><b style="font-size:8px">Ratings and reviews</b></div>
+    <div style="display:flex;gap:5px;align-items:center"><span style="width:16px;height:16px;border-radius:4px;background:#2D62C9"></span><b>Pixel Frames</b></div>
+    <div style="font-size:16px;font-weight:700">4.3</div><div style="color:#1E8E3E">★★★★★</div>
+    <div style="height:3px;background:#eee;border-radius:2px"></div><div style="height:3px;background:#eee;border-radius:2px;width:70%"></div>
+    <div style="display:flex;gap:4px;align-items:center;margin-top:4px"><span style="width:10px;height:10px;border-radius:50%;background:#5C7FA6"></span>Omar Haddad</div>
+    <div style="color:#1E8E3E">★★★★★</div><div>Simple and quick.</div></div>`;
+}
+function decide() {
+  let b = `<div class="page">${appHead('pixel', 'Pixel Frames', 'Closed test')}${sp(10)}
+    <div style="display:flex;gap:6px"><span class="chip">1 of 3 votes in</span><span class="chip">5 tix to you</span></div>${sp(12)}
+    ${spot(12, 'How disputes work', { close: true })}${sp(12)}
+    <div style="font-size:12px;font-weight:600;color:var(--text3);margin-bottom:4px">Reviewer</div>${shot()}${sp(10)}
+    <div style="text-align:center"><span class="chip warn">${ic('scale', 13)}The developer refused it</span></div>${sp(8)}
+    <div style="display:flex;justify-content:flex-end"><span class="bub" style="max-width:250px">The screenshot is cropped so I cannot see the review date or the star rating.</span></div>
+  </div>`;
+  return phone({ head: pageBar('Decide a case'), body: b, foot: `<div class="pbtn off">Send my vote</div>` });
+}
+
+/* ====================== C. You, Support sheet ====================== */
+function youBehind(hot) {
+  const row = (i, t, s, end = 'chevR', on) => `<div class="tile" style="display:flex;align-items:center;gap:12px;padding:10px 12px${on ? ';background:var(--leafAccentSoft)' : ''}"><span class="itile">${ic(i, 18)}</span><div style="flex:1"><div style="font-size:15px;font-weight:600">${t}</div><div style="font-size:12.5px;color:var(--text3)">${s}</div></div><span style="color:var(--text4)">${ic(end, 18)}</span></div>`;
+  return `<div class="list"><div class="h16">Support</div>${row('circlePlay', 'How to use', 'Video guide, in English and Bangla', 'chevR', hot)}${row('info', 'About TestTrack', 'Who made it, and more apps')}${row('star', 'Enjoying TestTrack?', 'Rate us on Google Play', 'out')}${row('msq', 'Send feedback', 'Something broken, or missing', 'out')}<div class="h16" style="margin-top:12px">Account</div>${row('pencil', 'Edit profile', 'Your name and picture')}${row('userX', 'Blocked members', 'Members you hid in crew chats')}${row('trash', 'Request account deletion', 'What is removed, and what is kept', 'out')}</div>`;
+}
+function sheetPage(scrolled, pressIdx, thumbs) {
+  const rows = CH.map(([t, n], i) => thumbs
+    ? `<div class="chap wt${i === pressIdx ? ' press' : ''}"><span class="cth" style="background-image:url(${chap(i + 1)})"></span><span class="cc"><span class="nmx">${n}</span><span class="tm2">${t}</span></span><span class="go">${fic('play', 12)}</span></div>`
+    : `<div class="chap${i === pressIdx ? ' press' : ''}"><span class="tm">${t}</span><span class="nmx">${n}</span><span class="go">${fic('play', 12)}</span></div>`).join('');
+  const top = `<div class="th" style="position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:url(${IMG}main.jpg${V}) center/cover"><span class="play" style="width:52px;height:52px">${fic('play', 22)}</span><span class="len">14:59</span></div>
+    <div style="margin-top:12px;font-size:16px;line-height:20px;font-weight:600">How to use TestTrack</div>
+    <div style="margin-top:2px;font-size:12.5px;color:var(--text3)">The whole thing, or tap a part below.</div>
+    <div style="display:flex;gap:8px;margin-top:10px"><span class="rp soft sq" style="flex:1">${fic('play', 13)}Watch</span><span class="rp ghost sq" style="flex:1">${fic('play', 13)}<span class="bn">${BN}</span></span></div>
+    <div class="h16" style="margin:22px 0 6px">Parts <span class="cnt">13</span></div>`;
+  const inner = `<div style="${scrolled ? 'position:absolute;left:20px;right:20px;bottom:6px' : ''}">${top}${rows}<div style="height:16px"></div></div>`;
+  const over = `<div class="scrimall"></div><div class="sheet" style="top:58px"><div class="handle"></div><div class="shead"><b>How to use</b><span>They open in YouTube.</span></div><div class="sbody">${inner}</div></div>`;
+  return phone({ head: hud(120), body: youBehind(), top: over, dock: dock('you') });
+}
+
+
+/* ====================== A. the launch dialog ====================== */
+const thumbBig = (x) => `<div class="th" style="background-image:url(${IMG}main.jpg${V})"><span class="play" style="width:52px;height:52px">${fic('play', 22)}</span><span class="len">14:59</span>${x ? `<span class="vx">${ic('x', 16, 2.4)}</span>` : ''}</div>`;
+const words = () => `<div class="dt">New here? See how TestTrack works</div><div class="db">Every step, from adding your app to getting reviews.</div>
+  <div class="dbtns"><span class="rp soft sq">${fic('play', 13)}Watch</span><span class="rp ghost sq">${fic('play', 13)}<span class="bn">${BN}</span></span></div>`;
+const dialogInCard = () => `<div class="dscrim"></div><div class="dlg">${thumbBig(true)}<div style="margin-top:14px">${words()}</div><div class="dsa">Don't show again</div></div>`;
+const dialogPromo = () => `<div class="dscrim"></div><div class="promo"><div class="pcard">${thumbBig(false)}<div class="in">${words()}</div></div>
+  <div class="pclose"><span class="xb"><i>${ic('x', 20, 2.4)}</i></span><span class="nv">Don't show again</span></div></div>`;
+const circleLaunch = (top, theme) => phone({
+  theme, head: hud() + tabs(['Feedback', 'My reviews', 'To check'], 0),
+  body: `<div class="list">${feed(6)}</div>`, top, dock: dock('circle'),
+});
+
+
+/* ====================== E. Don't show again, four ways ====================== */
+const menuE = () => `<div class="menu"><div>${ic('clock', 20)}Hide for now</div><div>${ic('eyeoff', 20)}Don't show again</div></div>`;
+const chkRow = (on) => `<div class="chk${on ? ' on' : ''}"><i>${on ? ic('check', 14, 3) : ''}</i>Don't show this again</div>`;
+const e1 = () => `<div class="dscrim"></div><div class="dlg ft">${thumbBig(false)}<div style="margin-top:14px">${words()}</div><div class="dfoot"><span>Don't show again</span><span>Close</span></div></div>`;
+const e2 = (on) => `<div class="dscrim"></div><div class="dlg">${thumbBig(true)}<div style="margin-top:14px">${words()}</div>${chkRow(on)}</div>`;
+const e3 = () => `<div class="dscrim"></div><div class="dlg">${thumbBig(true).replace('class="vx"', 'class="vx hot"')}<div style="margin-top:14px">${words()}</div>${menuE()}</div>`;
+const e4 = () => `<div class="dscrim"></div><div class="dlg">${thumbBig(false)}<div style="margin-top:14px">${words()}</div><div class="apair"><span class="quiet">Don't show again</span><span>Not now</span></div></div>`;
+const e2tick = () => `<div class="mini light"><div class="dlg" style="padding-top:12px"><div class="dt" style="font-size:14px;color:var(--text3);font-weight:600">The bottom of E2, ticked</div>${chkRow(true)}<div class="db" style="margin:0 0 8px">Now the X on the picture means never.</div></div></div>`;
+
+/* ====================== the page ====================== */
+let TH = 'light';
+const lab = (k, t, time) => `<div class="lbl"><span class="k">${k}</span>${t}${time ? `<span class="t">${time}</span>` : ''}</div>`;
+const st = (k, t, html, time) => `<div class="state">${lab(k, t, time)}${html}</div>`;
+const optHead = (k, t, rec) => `<div class="opt"><span class="k">${k}</span>${t}${rec ? '<span class="rec">Recommended</span>' : ''}</div>`;
+
+function render() {
+  let h = '';
+  h += `<div class="sec">1. When the app opens</div>`;
+  h += `<div class="row" style="margin-top:14px">
+    ${st('1', 'Popup', circleLaunch(e1(), 'light'))}
+    ${st('1D', 'Popup, dark', circleLaunch(e1(), 'dark'))}
+  </div>`;
+  h += `<div class="sec">2. Video tile on screens</div>`;
+  h += `<div class="row" style="margin-top:14px">
+    ${st('2A', 'Add app', addApp(), '1:28')}
+    ${st('2B', 'Join steps', crewOpen(), '2:56')}
+    ${st('2C', 'Crew ends', record(), '7:14')}
+    ${st('2D', 'Review an app', review(), '8:41')}
+    ${st('2E', 'To check', toCheck(), '11:52')}
+    ${st('2F', 'Disputes', decide(), '12:52')}
+  </div>`;
+  h += `<div class="sec">3. Watch again in Settings</div>`;
+  h += `<div class="row" style="margin-top:14px">
+    ${st('3A', 'You, Support', phone({ head: hud(120), body: youBehind(true), dock: dock('you') }))}
+    ${st('3B', 'How to use sheet', sheetPage(false))}
+  </div>`;
+  document.getElementById('doc').innerHTML = h;
+}
+function setTheme(t) {
+  TH = t; document.body.className = t;
+  document.getElementById('bl').className = t === 'light' ? 'on' : '';
+  document.getElementById('bd').className = t === 'dark' ? 'on' : '';
+  render();
+}
+render();
+</script>
+</body>
+</html>
