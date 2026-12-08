@@ -27,6 +27,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,9 +45,12 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
 import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.Config
+import com.eazyverse.testtrack.domain.InviteRow
 import com.eazyverse.testtrack.net.ApiProfile
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.DebugSwitches
+import com.eazyverse.testtrack.viewmodel.InviteViewModel
+import kotlinx.coroutines.launch
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 
@@ -62,11 +66,14 @@ fun MeScreen(
     onAbout: () -> Unit = {},
     onBlocked: () -> Unit = {},
     vm: MeViewModel = viewModel(),
+    invite: InviteViewModel = viewModel(),
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var editing by remember { mutableStateOf(false) }
     var signingOut by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { vm.load(context) }
+    LaunchedEffect(vm.signedOut) { if (!vm.signedOut) invite.load(context) }
     WhileShown(onShow = { vm.startLive(context) }, onHide = vm::stopLive)
 
     val membership = rememberMembership()
@@ -89,6 +96,17 @@ fun MeScreen(
         notifications = notifications,
         onAbout = onAbout,
         onBlocked = onBlocked,
+        invite = invite.row,
+        onInvite = {
+            scope.launch {
+                val text = invite.shareText(context, signedIn = !vm.signedOut)
+                if (text == null) {
+                    Snacks.show(Snack("Your invite link didn't load. Try again.", SnackTone.ERROR))
+                } else {
+                    shareText(context, "Invite a developer", text)
+                }
+            }
+        },
         onRetry = { vm.load(context) },
         group = membership.member,
         // Joined, it opens the group itself; otherwise the check, and the way to join.
@@ -147,6 +165,8 @@ fun MeBody(
     onBlocked: () -> Unit = {},
     group: Boolean = false,
     onGroup: () -> Unit = {},
+    invite: InviteRow? = null,
+    onInvite: () -> Unit = {},
     onRetry: () -> Unit = {},
     /** Under the settings, for the debug section; nothing in a release build. */
     debug: @Composable () -> Unit = {},
@@ -172,7 +192,7 @@ fun MeBody(
                 )
             }
             item { AppearanceGroup() }
-            item { SupportGroup(onAbout) }
+            item { SupportGroup(onAbout, invite, onInvite) }
             item { VersionLine() }
         }
         return
@@ -215,6 +235,8 @@ fun MeBody(
                 notifications = notifications,
                 onAbout = onAbout,
                 onBlocked = onBlocked,
+                invite = invite,
+                onInvite = onInvite,
             )
         }
         item { debug() }

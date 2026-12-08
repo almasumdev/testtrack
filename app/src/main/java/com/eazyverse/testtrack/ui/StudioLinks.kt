@@ -6,13 +6,13 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import com.eazyverse.testtrack.BuildConfig
+import com.eazyverse.testtrack.domain.PLAY_PACKAGE
 
 /*
  * Where the About page and the Support rows send people: Play, the studio, the source, and a mail.
  * Every one hands the reader to an app this one does not own, so every one fails in silence.
  */
 
-private const val PACKAGE = "com.eazyverse.testtrack"
 private const val DEVELOPER_ID = "5795337481821127926"
 private const val STUDIO_MAIL = "hello@eazyverse.com"
 internal const val STUDIO_SITE = "https://eazyverse.com"
@@ -75,7 +75,7 @@ internal fun openPlayListingOf(
 
 /** The app's own listing: Play first, the web second, nothing if the phone has neither. */
 internal fun openPlayListing(context: Context) {
-    openPlayListingOf(context, PACKAGE)
+    openPlayListingOf(context, PLAY_PACKAGE)
 }
 
 internal fun openDeveloperPage(context: Context) {
@@ -123,6 +123,25 @@ internal fun mail(
         }
     runCatching {
         context.startActivity(Intent.createChooser(write, "Send with").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+}
+
+/**
+ * The system share sheet with [text], through the chooser every time. Fails in silence like the
+ * other doors out of the app: a phone with nothing to share to just does nothing.
+ */
+internal fun shareText(
+    context: Context,
+    chooserTitle: String,
+    text: String,
+) {
+    val send =
+        Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, text)
+        }
+    runCatching {
+        context.startActivity(Intent.createChooser(send, chooserTitle).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 }
 

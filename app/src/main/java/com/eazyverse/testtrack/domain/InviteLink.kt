@@ -3,6 +3,9 @@ package com.eazyverse.testtrack.domain
 import java.net.URLDecoder
 import java.net.URLEncoder
 
+/** TestTrack's own package on Google Play. The release one, also in a debug build. */
+const val PLAY_PACKAGE = "com.eazyverse.testtrack"
+
 /** The Play referrer key that carries the inviter's code. */
 const val INVITE_PARAM = "tt_invite"
 
@@ -57,16 +60,17 @@ private fun decodeOnce(text: String): String? =
     }
 
 /**
- * The words that go with the link in the share sheet. With a reward it says what both people get
- * and when; it never mentions installing and never promises production access.
+ * The words that go with the link in the share sheet. They speak only about what the new person
+ * gets, never what the sender gets, never mention installing, and never promise production access.
+ * [rewardNew] is the new member's tix, or null when it is not known.
  */
 fun inviteShareText(
     link: String,
-    rewardEach: Int?,
+    rewardNew: Int?,
 ): String {
     val intro = "I use TestTrack to run Google Play closed tests with other developers."
-    return if (rewardEach != null) {
-        "$intro Join with my link, and when your first crew starts we both get $rewardEach tix: $link"
+    return if (rewardNew != null) {
+        "$intro Join with my link and you get $rewardNew tix when your first crew starts: $link"
     } else {
         "$intro Get it here: $link"
     }

@@ -30,8 +30,10 @@ import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.Star
 import com.composables.icons.lucide.Trash2
+import com.composables.icons.lucide.UserPlus
 import com.composables.icons.lucide.UserX
 import com.composables.icons.lucide.Users
+import com.eazyverse.testtrack.domain.InviteRow
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 
@@ -55,6 +57,8 @@ internal fun MeSettings(
     notifications: Boolean,
     onAbout: () -> Unit,
     onBlocked: () -> Unit,
+    invite: InviteRow? = null,
+    onInvite: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val links = LocalUriHandler.current
@@ -96,7 +100,7 @@ internal fun MeSettings(
 
         AppearanceGroup()
 
-        SupportGroup(onAbout)
+        SupportGroup(onAbout, invite, onInvite)
 
         SectionHeading("Account", top = MeHeadingTop, bottom = MeHeadingBottom)
         TileGroup(count = 3) { index ->
@@ -142,11 +146,18 @@ private fun stateLine(
  * whether or not anybody is signed in.
  */
 @Composable
-internal fun SupportGroup(onAbout: () -> Unit) {
+internal fun SupportGroup(
+    onAbout: () -> Unit,
+    /** The invite row's line and terms; null signed out or before the server answers, when the row shares plainly. */
+    invite: InviteRow? = null,
+    onInvite: () -> Unit = {},
+) {
     val context = LocalContext.current
     val gold = Tt.colors.gold
     var videos by remember { mutableStateOf(false) }
     if (videos) HowToSheet(onDismiss = { videos = false })
+    var terms by remember { mutableStateOf(false) }
+    if (terms && invite != null) InviteSheet(invite, onDismiss = { terms = false }, onShare = onInvite)
     Column {
         SectionHeading("Support", top = MeHeadingTop, bottom = MeHeadingBottom)
         // Left out on a phone with no mail app, where it could only open a dead end.
@@ -190,6 +201,15 @@ internal fun SupportGroup(onAbout: () -> Unit) {
                         ReviewMoment.markRated(context)
                         openPlayListing(context)
                     }
+                SupportRow.INVITE ->
+                    // With the terms known, they are read first; without them there is nothing
+                    // to promise, so it goes straight to the plain share.
+                    TileRow(
+                        Lucide.UserPlus,
+                        "Invite a developer",
+                        subtitle = invite?.line ?: "Send TestTrack to a developer friend",
+                        end = RowEnd.OUT,
+                    ) { if (invite != null) terms = true else onInvite() }
                 SupportRow.FEEDBACK ->
                     TileRow(
                         Lucide.MessageSquare,
@@ -207,7 +227,7 @@ internal val MeHeadingTop = 22.dp
 internal val MeHeadingBottom = 8.dp
 
 // No privacy row: the About page carries the policy, in its footer.
-private enum class SupportRow { VIDEOS, ABOUT, UPDATE, RATE, FEEDBACK }
+private enum class SupportRow { VIDEOS, ABOUT, UPDATE, RATE, INVITE, FEEDBACK }
 
 private val SUPPORT = SupportRow.entries.toList()
 
