@@ -289,3 +289,30 @@ The full description stays the same everywhere this round.
 - Rank 12-08: US testtrack #1, "12 testers 14 days" #11 (was #10), "12 testers" dropped (was #15). BD: #1, "testers for app" #14 (new), "12 testers 14 days" #16. IN: #2 / #15. GB: #1 / #11.
 - No stop rule hit. No listing change in week 3. 2.7.23 (how-to video) on internal.
 - Next: invite link build, draft the week 5 text round (en-IN, en-GB, BD custom listing).
+
+### 2026-12-08 (week 5 drafts ready)
+- Drafted, not applied, nothing created in Play Console:
+  - store/listing/en-gb-in.md: en-GB and en-IN, title "Get 12 Testers: TestTrack" (25 chars), short and full same as en-US. The mkit.toml line `en-gb-in = ["en-GB", "en-IN"]` is there but commented out; uncomment only on the owner's go.
+  - store/listing/custom-bd.md: Bangladesh custom listing, short "Closed testing community for developers. Get 12 testers who open your app daily." (80 chars), rest as en, with the Play Console steps.
+  - store/listing/custom-shared.md: custom listing for links we share ourselves (same text as en), steps and URL form.
+  - store/listing/experiment-first-shot.md: first-screenshot experiment (proof slide first instead of the landscape hero), 50/50, 4 weeks minimum, stop rule.
+- `aso research --market US` (12-08, console/aso/research-US-20261208.json) against 11-22: the plan phrases still hold. "12 testers 14 days" demand 0.29 to 0.71 (score 6.9 to 16.9, we are #11). "get 12 testers" still has a 100-install app on page one, but 2 of 5 page-one titles now carry it (was 1), score 16.9 to 14.6. "closed testing community" demand fell 0.57 to 0.29 (score 15.4 to 7.2): not a title or short word any more, keep it in the full text only. "12 testers" is now a competitor name search (a top 5 title is the phrase itself), skip it. "testers for app" demand 0.
+- New phrase worth a mention in a later full description pass: "12 testers for 14 days" (we are #14; the full text already says "Need 12 testers for 14 days?" once). Also "closed testing pro" (score 12.5, weakest top 5 only 10 installs) is a candidate for the next round; "app hive closed testing hub" is another app's name, skip.
+- Next: checkpoint 2 on 12-22. Apply the drafts only if it passes.
+
+### 2026-12-08 (Shared links custom listing)
+- Created custom store listing "Shared links" in Play Console (duplicate of the default, same text and graphics, URL audience only, no country, 100%). Feature graphic and the 8 phone screenshots labelled as AI-generated (owner's call); icon and video not labelled. Sent for review 12-08 (Publishing overview: Changes in review, only this change).
+- URL as Play gives it: https://play.google.com/store/apps/details?id=com.eazyverse.testtrack&listing=shared-links
+- Search terms 12-08: Play shows only "Other" (no single term). 28 days: 67 visitors, 32 install clicks, 47.8%. 90 days: 129 visitors, 51 install clicks, 39.5%. Traffic 28 days: ads and referrals 134 visitors / 76 clicks, Play explore 97 / 35.
+### 2026-12-08 (global keyword research)
+- Added 17 markets to console/aso/keywords.toml: English PK, SA, AE, MY, EG, NG, PH, ID; local pt-BR (BR), tr (TR), vi (VN), id (ID), es-419 (MX), fr (FR), ar (SA, EG), de (DE), ru (RU), ja (JP), ko (KR), each with local and English seeds. `aso research` run for all of them, plus BD, IN, GB from the earlier run.
+- English page one is the same six apps in every country; we are #7 to #17 for "12 testers 14 days" everywhere. More English markets add nothing new.
+- Local-language demand we miss: "12 مختبر" (0.86, SA/EG), "12 testadores" (0.86, BR, we are #43), Korean "비공개 테스트", "앱 테스터", "테스터 품앗이" (0.86 each), "クローズドテスト" (0.86, JP), "12 testeurs" (0.86, FR), "12 тестировщиков" (0.86, RU, #28), "kapalı test" (0.57, TR). MX, DE, ID and VN developers search in English.
+- `aso rank` 12-08 evening (493 keywords, 21 markets): US "12 testers 14 days" #10, "app testers" #14 (new), "20 testers" #15 (new), "12 testers" dropped. BD #17, IN #15, GB #11 ("android testers" #16, new). MX "12 testers 14 dias" #5.
+- Written docs/aso-global-2026-12.md: findings by market, languages in order (ar, pt-BR, ko-KR, ja-JP, tr-TR, fr-FR, ru-RU, es-419), titles and shorts, phrases per full description, non-listing levers. Every local text must say the app is in English. Nothing applied; the en-US listing stays untouched until checkpoint 2.
+- Next: owner picks the first three languages (suggested ar, pt-BR, ko-KR); translator writes the full descriptions; staged with `listing plan --locales` on the owner's go.
+
+### 2026-12-08 (8 new store languages)
+- Global research in 21 markets (docs/aso-global-2026-12.md): English search is the same everywhere; the gap is local-language search.
+- Applied text listings for ar, pt-BR, ko-KR, ja-JP, tr-TR, fr-FR, ru-RU, es-419 (titles per the global doc), sent to review. Screenshots stay English. en-US unchanged, so the 12-22 checkpoint still holds.
+- Next: rank scan of the local phrases about 12-22; native-speaker check of Arabic and Korean; localized screenshots later if these markets convert.

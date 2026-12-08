@@ -24,6 +24,16 @@ backup_dir = "store/backups"
 
 [store.locales]
 en = ["en-US"]
+ar = ["ar"]
+pt-br = ["pt-BR"]
+ko = ["ko-KR"]
+ja = ["ja-JP"]
+tr = ["tr-TR"]
+fr = ["fr-FR"]
+ru = ["ru-RU"]
+es-419 = ["es-419"]
+# UK and India English listing (title "Get 12 Testers: TestTrack"), live on the owner's go 2026-12-08.
+en-gb-in = ["en-GB", "en-IN"]
 
 [store.details]
 defaultLanguage = "en-US"
