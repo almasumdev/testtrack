@@ -81,10 +81,11 @@ object ApiAuth {
             throw CancellationException("Account changed during sign-in")
         }
         // Never waits long and never throws: no code simply means no invite.
-        val invite = InstallInvite.pending(context).orEmpty()
-        val tokens = Api.signIn(idToken, Device.fingerprint(context).orEmpty(), invite, generation)
-        // Spent for any account: the server only links a brand-new one, so a second try cannot help.
-        InstallInvite.markSent(context)
+        val invite = InstallInvite.pending(context)
+        val tokens = Api.signIn(idToken, Device.fingerprint(context).orEmpty(), invite.code.orEmpty(), generation)
+        // Spent for any account once Play really answered: the server only links a brand-new one, so
+        // a second try cannot help. An unanswered read stays open for the next launch.
+        if (invite.known) InstallInvite.markSent(context)
         StarterNotice.heard(context, user.uid, tokens.starter)
         StarterNotice.heardInvite(context, user.uid, tokens.invite, tokens.inviteTix)
     }

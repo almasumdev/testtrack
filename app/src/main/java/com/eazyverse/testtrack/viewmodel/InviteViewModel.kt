@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.data.AuthRepo
 import com.eazyverse.testtrack.domain.InviteRow
 import com.eazyverse.testtrack.domain.PLAY_PACKAGE
 import com.eazyverse.testtrack.domain.inviteLink
@@ -13,6 +14,7 @@ import com.eazyverse.testtrack.domain.inviteRow
 import com.eazyverse.testtrack.domain.inviteShareText
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
+import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.InviteInfo
 import com.eazyverse.testtrack.net.invite
 import kotlinx.coroutines.CancellationException
@@ -27,8 +29,17 @@ private const val LINK_WAIT_MS = 5_000L
  * quiet: the row falls back to the plain share, which needs no account.
  */
 class InviteViewModel : ViewModel() {
-    var info by mutableStateOf<InviteInfo?>(null)
-        private set
+    /** What the server said, and whose it is: a link must never outlive the account it was made for. */
+    private class Cached(
+        val uid: String,
+        val info: InviteInfo,
+    )
+
+    private var cached by mutableStateOf<Cached?>(null)
+
+    /** The signed-in account's invite info, or null for anybody else's or before the server answered. */
+    val info: InviteInfo?
+        get() = cached?.takeIf { it.uid == AuthRepo.uid }?.info
 
     /** The row's line and terms, or null while signed out or before the server has answered. */
     val row: InviteRow?
@@ -38,10 +49,10 @@ class InviteViewModel : ViewModel() {
             }
 
     fun load(context: Context) {
-        viewModelScope.launch {
-            if (!ApiAuth.ensureIfPossible(context)) return@launch
-            info = fetch() ?: info
-        }
+        val uid = AuthRepo.uid
+        if (cached?.uid != uid) cached = null
+        if (uid == null) return
+        viewModelScope.launch { fetchFor(context, uid) }
     }
 
     /**
@@ -52,14 +63,28 @@ class InviteViewModel : ViewModel() {
         context: Context,
         signedIn: Boolean,
     ): String? {
-        if (!signedIn) return inviteShareText(inviteLink(PLAY_PACKAGE, null), null)
-        val mine =
-            info ?: withTimeoutOrNull(LINK_WAIT_MS) {
-                if (ApiAuth.ensureIfPossible(context)) fetch() else null
-            }?.also { info = it }
+        if (!signedIn) {
+            cached = null
+            return inviteShareText(inviteLink(PLAY_PACKAGE, null), null)
+        }
+        val uid = AuthRepo.uid ?: return null
+        val mine = info ?: withTimeoutOrNull(LINK_WAIT_MS) { fetchFor(context, uid) }
         if (mine == null || mine.code.isBlank()) return null
         // The release package, never the debug one, so a test build shares a link that works.
         return inviteShareText(inviteLink(PLAY_PACKAGE, mine.code), mine.rewardNew.takeIf { it > 0 })
+    }
+
+    /** Fetch for [uid] and keep it, unless the account or its session changed while the call was out. */
+    private suspend fun fetchFor(
+        context: Context,
+        uid: String,
+    ): InviteInfo? {
+        if (!ApiAuth.ensureIfPossible(context)) return null
+        val generation = ApiSession.generation
+        val fresh = fetch() ?: return null
+        if (AuthRepo.uid != uid || ApiSession.generation != generation) return null
+        cached = Cached(uid, fresh)
+        return fresh
     }
 
     private suspend fun fetch(): InviteInfo? =

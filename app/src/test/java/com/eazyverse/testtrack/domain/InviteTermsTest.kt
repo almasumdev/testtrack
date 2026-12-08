@@ -19,31 +19,49 @@ class InviteTermsTest {
     )
 
     @Test
-    fun equalRewardsReadAsEach() {
-        assertEquals("50 tix each when their first crew starts", row().line)
+    fun equalRewardsSayTheyGetTixAndSoCanYou() {
+        assertEquals("They get 50 tix when their first crew starts, and so can you", row().line)
     }
 
     @Test
     fun differentRewardsNameBothAmounts() {
         val r = row(rewardInviter = 30)
-        assertEquals("You get 30 tix and they get 50 when their first crew starts", r.line)
-        assertTrue(r.terms.any { it.startsWith("You get 30 tix and they get 50 tix when their first crew starts.") })
+        assertEquals("They get 50 tix when their first crew starts, and you can get 30", r.line)
+        assertTrue(
+            r.terms.any {
+                it.startsWith(
+                    "When their first crew starts, they get 50 tix, and you get 30 tix if you are under your invite limit.",
+                )
+            },
+        )
     }
 
     @Test
     fun cappedRowOnlyPromisesTheFriend() {
         assertEquals("Friends still get 50 tix when their first crew starts", row(paidRecent = 5).line)
-        assertEquals("50 tix each when their first crew starts", row(paidRecent = 4).line)
+        assertEquals("They get 50 tix when their first crew starts, and so can you", row(paidRecent = 4).line)
     }
 
     @Test
     fun termsStateEveryRulePlainly() {
         val text = row().terms.joinToString("\n")
-        assertTrue(text.contains("You both get 50 tix when their first crew starts."))
+        assertTrue(
+            text.contains(
+                "When their first crew starts, they get 50 tix, and so do you if you are under your invite limit.",
+            ),
+        )
+        assertFalse(text.contains("You both get"))
         assertTrue(text.contains("Installing or signing up earns nothing."))
         assertTrue(text.contains("60 days"))
         assertTrue(text.contains("at most 5 invites in any 30 days"))
         assertTrue(text.contains("Each phone can be invited once."))
+    }
+
+    @Test
+    fun cappedTermsDoNotPromiseTheInviter() {
+        val text = row(paidRecent = 5).terms.joinToString("\n")
+        assertTrue(text.contains("When their first crew starts, they get 50 tix."))
+        assertFalse(text.contains("and so do you"))
     }
 
     @Test

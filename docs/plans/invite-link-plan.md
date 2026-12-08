@@ -223,7 +223,7 @@ Edge: a phone with no Play Store, or a sideloaded install, gives `FEATURE_NOT_SU
 - `ui/MeSettings.kt` `SupportGroup`:
   - Add `SupportRow.INVITE` right after `RATE`.
   - The row is `TileRow(Lucide.UserPlus, "Invite a developer", subtitle = ..., end = RowEnd.OUT, onClick = onInvite)`.
-  - Subtitles: signed in with info `"$rewardNew tix each when their first crew starts"`; signed in and capped (`paidRecent >= monthlyCap`) `"Friends still get $rewardNew tix when their first crew starts"`; signed out, or info missing, `"Send TestTrack to a developer friend"`.
+  - Subtitles: signed in with info `"They get $rewardNew tix when their first crew starts, and so can you"` (different amounts: `"They get $rewardNew tix when their first crew starts, and you can get $rewardInviter"`); signed in and capped (`paidRecent >= monthlyCap`) `"Friends still get $rewardNew tix when their first crew starts"`; signed out, or info missing, `"Send TestTrack to a developer friend"`.
   - New params: `inviteLine: String?` and `onInvite: () -> Unit`, passed down from `MeSettings` and from the signed-out branch of `MeBody`. `MeBody` stays stateless.
 - `ui/MeScreen.kt`:
   - Own `val invite: InviteViewModel = viewModel()`, and `LaunchedEffect(vm.signedOut) { if (!vm.signedOut) invite.load(context) }`.

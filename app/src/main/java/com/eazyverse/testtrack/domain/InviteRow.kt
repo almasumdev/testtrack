@@ -25,14 +25,16 @@ fun inviteRow(
     val line =
         when {
             capped -> "Friends still get $rewardNew tix when their first crew starts"
-            rewardNew == rewardInviter -> "$rewardNew tix each when their first crew starts"
-            else -> "You get $rewardInviter tix and they get $rewardNew when their first crew starts"
+            rewardNew == rewardInviter -> "They get $rewardNew tix when their first crew starts, and so can you"
+            else -> "They get $rewardNew tix when their first crew starts, and you can get $rewardInviter"
         }
     val pay =
-        if (rewardNew == rewardInviter) {
-            "You both get $rewardNew tix when their first crew starts."
-        } else {
-            "You get $rewardInviter tix and they get $rewardNew tix when their first crew starts."
+        when {
+            capped -> "When their first crew starts, they get $rewardNew tix."
+            rewardNew == rewardInviter ->
+                "When their first crew starts, they get $rewardNew tix, and so do you if you are under your invite limit."
+            else ->
+                "When their first crew starts, they get $rewardNew tix, and you get $rewardInviter tix if you are under your invite limit."
         }
     val limit =
         if (capped) {

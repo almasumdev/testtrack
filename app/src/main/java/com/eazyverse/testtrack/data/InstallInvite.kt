@@ -8,6 +8,7 @@ import com.android.installreferrer.api.InstallReferrerStateListener
 import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.domain.INVITE_PARAM
 import com.eazyverse.testtrack.domain.inviteCodeFrom
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
@@ -21,7 +22,8 @@ import kotlin.coroutines.resume
  * Play keeps the referrer of an install for about 90 days, and a guest may sign in much later, so
  * [warm] reads it at launch and keeps it here. [pending] hands it to the sign-in and goes quiet
  * once [markSent] has run. Nothing in here may throw into sign-in or hold it up for more than a few
- * seconds: no code, no Play Store, or a slow Play service all simply mean "no invite".
+ * seconds: no code, no Play Store, or a slow Play service all simply mean "no invite" for now, and
+ * only a real answer from Play lets the sign-in spend it.
  */
 object InstallInvite {
     private const val PREFS = "install_invite"
@@ -29,6 +31,8 @@ object InstallInvite {
     private const val CODE = "code"
     private const val SENT = "sent"
     private const val WAIT_MS = 3_000L
+    private const val ATTEMPTS = 2
+    private const val RETRY_MS = 250L
 
     /** One read at a time: launch and sign-in can both ask. */
     private val reading = Mutex()
@@ -44,24 +48,40 @@ object InstallInvite {
         data object Retry : Reading
     }
 
-    /** The code to send with the next sign-in, or null when there is none or it was already sent. */
-    suspend fun pending(context: Context): String? =
+    /**
+     * What a sign-in learns about the invite. [known] is false when Play could not answer in time,
+     * and then the sign-in must not mark the invite as sent: nobody knows yet whether there was one.
+     */
+    data class Pending(
+        val code: String?,
+        val known: Boolean,
+    )
+
+    /**
+     * The code to send with the next sign-in, or null code when there is none or it was already sent.
+     * The whole call, waiting for a read already under way included, is held to [WAIT_MS].
+     */
+    suspend fun pending(context: Context): Pending =
         try {
-            reading.withLock {
-                val prefs = prefs(context)
-                if (prefs.getBoolean(SENT, false)) return null
-                if (!prefs.getBoolean(READ, false)) {
-                    when (val result = withTimeoutOrNull(WAIT_MS) { query(context) }) {
-                        is Reading.Done -> prefs.edit { putBoolean(READ, true).putString(CODE, result.code) }
-                        else -> Unit
+            withTimeoutOrNull(WAIT_MS) {
+                reading.withLock {
+                    val prefs = prefs(context)
+                    if (prefs.getBoolean(SENT, false)) return@withLock Pending(null, true)
+                    repeat(ATTEMPTS) { attempt ->
+                        if (prefs.getBoolean(READ, false)) return@repeat
+                        when (val result = query(context)) {
+                            is Reading.Done -> prefs.edit { putBoolean(READ, true).putString(CODE, result.code) }
+                            Reading.Retry -> if (attempt < ATTEMPTS - 1) delay(RETRY_MS)
+                        }
                     }
+                    val known = prefs.getBoolean(READ, false)
+                    Pending(prefs.getString(CODE, null).takeIf { known }, known)
                 }
-                prefs.getString(CODE, null)?.takeIf { prefs.getBoolean(READ, false) }
-            }
+            } ?: Pending(null, false)
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
         } catch (_: Exception) {
-            null
+            Pending(null, false)
         }
 
     /** Read the referrer in the background at launch, so a late sign-in still finds it. */
