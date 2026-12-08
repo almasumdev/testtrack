@@ -19,6 +19,43 @@ and everyone can be one. So you test other people's apps, and they test yours.
   </a>
 </p>
 
+## Watch how it works
+
+<p align="center">
+  <a href="https://youtu.be/P4-3w76M7b4"><img src="docs/readme/howto-video.jpg" alt="Watch the TestTrack how-to video on YouTube" width="100%"></a>
+</p>
+
+A 15-minute walkthrough of the whole app, with English and Bangla audio and English and Bangla subtitles.
+
+<details>
+<summary>Chapters</summary>
+
+- [0:00 Meet TestTrack](https://youtu.be/P4-3w76M7b4?t=0)
+- [0:40 Your account](https://youtu.be/P4-3w76M7b4?t=40)
+- [1:28 Add your app for closed testing](https://youtu.be/P4-3w76M7b4?t=88)
+- [2:56 Take a seat in a crew](https://youtu.be/P4-3w76M7b4?t=176)
+- [4:46 The nightly run](https://youtu.be/P4-3w76M7b4?t=286)
+- [6:13 Crew chat](https://youtu.be/P4-3w76M7b4?t=373)
+- [7:14 When a crew ends and production access](https://youtu.be/P4-3w76M7b4?t=434)
+- [7:50 Volunteer](https://youtu.be/P4-3w76M7b4?t=470)
+- [8:41 Review an app](https://youtu.be/P4-3w76M7b4?t=521)
+- [10:49 Ask for feedback](https://youtu.be/P4-3w76M7b4?t=649)
+- [11:52 To check](https://youtu.be/P4-3w76M7b4?t=712)
+- [12:52 Disputes](https://youtu.be/P4-3w76M7b4?t=772)
+- [14:13 Settings and help](https://youtu.be/P4-3w76M7b4?t=853)
+
+</details>
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/readme/screen-crew.jpg" alt="Taking a seat in a crew of 15" width="19%">
+  <img src="docs/readme/screen-tonight.jpg" alt="Crew screen showing how many apps are left to open tonight" width="19%">
+  <img src="docs/readme/screen-timer.jpg" alt="A timer running while you use another member's app" width="19%">
+  <img src="docs/readme/screen-circle.jpg" alt="The Circle with feedback waiting on your apps" width="19%">
+  <img src="docs/readme/screen-review.jpg" alt="Reviewing an app step by step to earn tix" width="19%">
+</p>
+
 ## How it works
 
 **Crews.** A crew is fifteen developers, each bringing one app that is in closed testing. While the
