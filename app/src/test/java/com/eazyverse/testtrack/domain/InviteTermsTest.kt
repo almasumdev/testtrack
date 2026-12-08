@@ -9,6 +9,8 @@ class InviteTermsTest {
     private fun row(
         paidRecent: Int = 0,
         rewardInviter: Int = 50,
+        invited: Int = 0,
+        waiting: Int = 0,
     ) = inviteRow(
         rewardNew = 50,
         rewardInviter = rewardInviter,
@@ -16,6 +18,8 @@ class InviteTermsTest {
         paidRecent = paidRecent,
         capDays = 30,
         startDays = 60,
+        invited = invited,
+        waiting = waiting,
     )
 
     @Test
@@ -77,5 +81,24 @@ class InviteTermsTest {
             assertFalse(text.contains(0x2014.toChar()))
             assertFalse(text.contains(0xB7.toChar()))
         }
+    }
+
+    @Test
+    fun peopleIsNullWhenNobodyJoined() {
+        assertEquals(null, row().people)
+        assertEquals(null, row(invited = 0, waiting = 2).people)
+    }
+
+    @Test
+    fun peopleCountsJoinedAndWaiting() {
+        assertEquals("3 joined, 1 waiting for a first crew", row(invited = 3, waiting = 1).people)
+        assertEquals("2 joined", row(invited = 2, waiting = 0).people)
+    }
+
+    @Test
+    fun peopleLineHasNoDashesOrDots() {
+        val text = row(invited = 3, waiting = 1).people.orEmpty()
+        assertFalse(text.contains(0x2014.toChar()))
+        assertFalse(text.contains(0xB7.toChar()))
     }
 }

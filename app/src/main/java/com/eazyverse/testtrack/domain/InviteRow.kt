@@ -7,6 +7,8 @@ package com.eazyverse.testtrack.domain
 data class InviteRow(
     val line: String,
     val terms: List<String>,
+    /** "3 joined, 1 waiting for a first crew" for the list row; null when nobody has joined. */
+    val people: String? = null,
 )
 
 /**
@@ -20,6 +22,8 @@ fun inviteRow(
     paidRecent: Int,
     capDays: Int,
     startDays: Int,
+    invited: Int = 0,
+    waiting: Int = 0,
 ): InviteRow {
     val capped = monthlyCap > 0 && paidRecent >= monthlyCap
     val line =
@@ -42,6 +46,12 @@ fun inviteRow(
         } else {
             "You can be paid for at most $monthlyCap invites in any $capDays days. They still get their tix."
         }
+    val people =
+        when {
+            invited <= 0 -> null
+            waiting <= 0 -> "$invited joined"
+            else -> "$invited joined, $waiting waiting for a first crew"
+        }
     return InviteRow(
         line,
         listOf(
@@ -51,5 +61,6 @@ fun inviteRow(
             limit,
             "Each phone can be invited once.",
         ),
+        people,
     )
 }

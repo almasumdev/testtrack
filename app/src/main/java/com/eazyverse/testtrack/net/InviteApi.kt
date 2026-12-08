@@ -22,7 +22,33 @@ data class InviteInfo(
     @SerialName("cap_days") val capDays: Int = 30,
     /** Days a new member has to start a crew; the server's default until it sends it. */
     @SerialName("start_days") val startDays: Int = 60,
+    /** Everyone who joined from this member's link. */
+    val invited: Int = 0,
+)
+
+/** One person who joined from the member's link, and where their invite stands. */
+@Serializable
+data class InvitedWire(
+    val id: String = "",
+    val name: String = "",
+    val photo: String = "",
+    @SerialName("joined_at") val joinedAt: String = "",
+    val deadline: String = "",
+    val status: String = "",
+    @SerialName("you_got") val youGot: Int = 0,
+    @SerialName("they_got") val theyGot: Int = 0,
+    @SerialName("closed_at") val closedAt: String? = null,
+)
+
+/** The people the member invited, newest first; [more] is true when the server cut the list short. */
+@Serializable
+data class InvitedList(
+    val people: List<InvitedWire> = emptyList(),
+    val more: Boolean = false,
 )
 
 /** The signed-in member's invite code and terms. The server makes the code on first use. */
 suspend fun Api.invite(): InviteInfo = get("/me/invite")
+
+/** The people who joined from the signed-in member's link. */
+suspend fun Api.invited(): InvitedList = get("/me/invites")
