@@ -17,12 +17,25 @@ import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.InviteInfo
 import com.eazyverse.testtrack.net.invite
+import com.eazyverse.testtrack.ui.DebugLooks
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 /** How long a tap on the invite row waits for the link before it says it did not load. */
 private const val LINK_WAIT_MS = 5_000L
+
+/** Sample numbers for the debug-only invite preview ([DebugLooks.showInvitePreview]). */
+private val PREVIEW_INFO =
+    InviteInfo(
+        code = "D2KYDAES",
+        rewardNew = 50,
+        rewardInviter = 50,
+        monthlyCap = 5,
+        paidRecent = 0,
+        capDays = 30,
+        startDays = 60,
+    )
 
 /**
  * The You page's invite row. The link and its terms come from the server, and a failure here is
@@ -39,7 +52,7 @@ class InviteViewModel : ViewModel() {
 
     /** The signed-in account's invite info, or null for anybody else's or before the server answered. */
     val info: InviteInfo?
-        get() = cached?.takeIf { it.uid == AuthRepo.uid }?.info
+        get() = if (DebugLooks.showInvitePreview) PREVIEW_INFO else cached?.takeIf { it.uid == AuthRepo.uid }?.info
 
     /** The row's line and terms, or null while signed out or before the server has answered. */
     val row: InviteRow?
@@ -63,11 +76,11 @@ class InviteViewModel : ViewModel() {
         context: Context,
         signedIn: Boolean,
     ): String? {
-        if (!signedIn) {
+        if (!signedIn && !DebugLooks.showInvitePreview) {
             cached = null
             return inviteShareText(inviteLink(PLAY_PACKAGE, null), null)
         }
-        val uid = AuthRepo.uid ?: return null
+        val uid = AuthRepo.uid ?: if (DebugLooks.showInvitePreview) "" else return null
         val mine = info ?: withTimeoutOrNull(LINK_WAIT_MS) { fetchFor(context, uid) }
         if (mine == null || mine.code.isBlank()) return null
         // The release package, never the debug one, so a test build shares a link that works.

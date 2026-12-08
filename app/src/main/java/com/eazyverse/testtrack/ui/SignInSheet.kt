@@ -97,7 +97,13 @@ fun SignInSheet(
     // Set just before the sheet closes itself, so the frame's close ends in onSignedIn rather than
     // onDismiss, which would forget whatever was waiting on the sign in.
     var done by remember { mutableStateOf(false) }
-    val ui = vm.ui
+    // Debug preview only: the card a new member sees after signing in from an invite.
+    val ui =
+        if (DebugLooks.showInvitePreview) {
+            SignInUi.SignedIn("sample@example.com", "Sample Dev", null, starterUsed = false, invitedTix = 50)
+        } else {
+            vm.ui
+        }
 
     PickerSheet(
         title = signInTitle(reason, ui),

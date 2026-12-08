@@ -32,6 +32,14 @@ object DebugLooks {
 
     val showHowToWelcome: Boolean get() = BuildConfig.DEBUG && SHOW_HOWTO_WELCOME
 
+    /**
+     * Show the invite row, terms sheet and share text with sample numbers, and the "You were invited"
+     * card on the sign-in sheet, without a Google sign-in. Set back to false when done.
+     */
+    private const val SHOW_INVITE_PREVIEW = false
+
+    val showInvitePreview: Boolean get() = BuildConfig.DEBUG && SHOW_INVITE_PREVIEW
+
     /** Temporary Crew UI preview: only seeded member apps, only a debug build on dev. */
     private const val CREW_DEMO_INSTALLED = true
 
