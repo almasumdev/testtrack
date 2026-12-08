@@ -32,11 +32,8 @@ tr = ["tr-TR"]
 fr = ["fr-FR"]
 ru = ["ru-RU"]
 es-419 = ["es-419"]
-# Languages from docs/aso-global-2026-12.md: written, not applied. Apply only on the owner's go.
-# Week 5 text round (docs/aso-plan-2026-11.md). Uncomment only when the owner says go: a
-# `mkit listing apply` or deploy that includes listings would then push the en-GB and en-IN title.
-# Stage it with: mkit listing plan --text-only --locales en-GB,en-IN
-# en-gb-in = ["en-GB", "en-IN"]
+# UK and India English listing (title "Get 12 Testers: TestTrack"), live on the owner's go 2026-12-08.
+en-gb-in = ["en-GB", "en-IN"]
 
 [store.details]
 defaultLanguage = "en-US"
