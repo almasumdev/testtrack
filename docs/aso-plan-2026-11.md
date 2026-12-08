@@ -283,3 +283,9 @@ The full description stays the same everywhere this round.
 - Rank 12-05: US testtrack #1, "12 testers 14 days" #10 (was #11), "12 testers" #15 (new), "testers for app" lost (was #22). BD: #1 / #14. IN: #2 / #13. GB: #1 / #10.
 - Added BD, IN, GB markets to console/aso/keywords.toml.
 - Rating ask: refund and accepted Circle review now count as value moments; threshold default 2 -> 1 (no Remote Config template exists, so the code default applies).
+
+### 2026-12-08 (checkpoint 1)
+- `aso impact --since 2026-11-24` (Play data to 12-02): visitors/day 8.1 -> 5.2, conversion 42.1% -> 42.6%. Flat; still too little data.
+- Rank 12-08: US testtrack #1, "12 testers 14 days" #11 (was #10), "12 testers" dropped (was #15). BD: #1, "testers for app" #14 (new), "12 testers 14 days" #16. IN: #2 / #15. GB: #1 / #11.
+- No stop rule hit. No listing change in week 3. 2.7.23 (how-to video) on internal.
+- Next: invite link build, draft the week 5 text round (en-IN, en-GB, BD custom listing).
