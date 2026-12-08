@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -140,9 +141,10 @@ internal fun SignedIn(
     // The title row gives 12; the account row sits 16 under it.
     Spacer(Modifier.height(4.dp))
     AccountRow(state.name, state.email, state.photo)
-    if (state.starterUsed) {
+    if (state.starterUsed || state.invitedTix > 0) {
         Spacer(Modifier.height(12.dp))
-        StarterCard()
+        // An invite needs the starter claim, so the two never both apply.
+        if (state.starterUsed) StarterCard() else InvitedCard(state.invitedTix)
         Spacer(Modifier.height(20.dp))
         Primary("OK", onClick = onOk)
     } else {
@@ -154,6 +156,35 @@ internal fun SignedIn(
 /** Shown once per account, when this phone gave its starter tix to another one. */
 @Composable
 internal fun StarterCard() {
+    NoticeCard(
+        icon = Lucide.Ticket,
+        tone = Tone.WARN,
+        title = "Starter tix already used",
+        body =
+            "Each phone gets ${FeedRules.STARTER_TIX} starter tix once, and this one already has. " +
+                "You start at 0 and earn tix by reviewing other apps.",
+    )
+}
+
+/** Shown once per account, when a friend's invite brought it here. Says only what this account gets, and when. */
+@Composable
+internal fun InvitedCard(tix: Int) {
+    NoticeCard(
+        icon = Lucide.Ticket,
+        tone = Tone.OK,
+        title = "You were invited",
+        body = "When your first crew starts, you and the friend who invited you both get $tix tix.",
+    )
+}
+
+/** The one frame the sign-in sheet's notices share: a tinted icon and a title, then the words. */
+@Composable
+private fun NoticeCard(
+    icon: ImageVector,
+    tone: Tone,
+    title: String,
+    body: String,
+) {
     val t = Tt.colors
     Column(
         Modifier
@@ -162,10 +193,10 @@ internal fun StarterCard() {
             .padding(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconTile(Lucide.Ticket, size = 30.dp, tone = Tone.WARN)
+            IconTile(icon, size = 30.dp, tone = tone)
             Spacer(Modifier.width(10.dp))
             Text(
-                "Starter tix already used",
+                title,
                 style = TextStyles.BodyLine,
                 fontWeight = FontWeight.SemiBold,
                 color = t.text,
@@ -173,8 +204,7 @@ internal fun StarterCard() {
         }
         Spacer(Modifier.height(9.dp))
         Text(
-            "Each phone gets ${FeedRules.STARTER_TIX} starter tix once, and this one already has. " +
-                "You start at 0 and earn tix by reviewing other apps.",
+            body,
             style = MaterialTheme.typography.bodyMedium,
             color = t.text2,
             modifier = Modifier.fillMaxWidth(),

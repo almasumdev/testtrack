@@ -116,7 +116,7 @@ fun SignInSheet(
         // still open vanishes on one frame.
         // Not when there is something to read first: then it waits for OK.
         LaunchedEffect(ui) {
-            if (ui is SignInUi.SignedIn && !ui.starterUsed) {
+            if (ui is SignInUi.SignedIn && !ui.starterUsed && ui.invitedTix == 0) {
                 delay(1_100)
                 done = true
                 close {}

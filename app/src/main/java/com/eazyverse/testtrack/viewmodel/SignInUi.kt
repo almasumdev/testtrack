@@ -41,6 +41,8 @@ sealed interface SignInUi {
         val photo: String?,
         /** This phone gave its starter tix to another account; said once, so the sheet waits for OK. */
         val starterUsed: Boolean,
+        /** Tix a friend's invite will pay this new account when its first crew starts; 0 when none. Said once. */
+        val invitedTix: Int = 0,
     ) : SignInUi
 }
 

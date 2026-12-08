@@ -64,6 +64,7 @@ class AuthViewModel : ViewModel() {
                                     name = account.name,
                                     photo = account.photo,
                                     starterUsed = StarterNotice.take(context, AuthRepo.uid),
+                                    invitedTix = StarterNotice.takeInvite(context, AuthRepo.uid),
                                 )
                         },
                     )
