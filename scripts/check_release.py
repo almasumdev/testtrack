@@ -156,9 +156,13 @@ def main() -> int:
     mkit(executable, "datasafety", "build")
     mkit(executable, "datasafety", "check")
     art = mkit(executable, "art", "check")
+    # Decided for now: only English has store art. Play shows the default language's graphics for
+    # a listing language that has none, so a language without captions is a warning, not a stop.
+    # Anything else art check reports (a language that does not fit, a bad file) still fails
+    # inside mkit() through its exit code.
     if art["no_captions"]:
-        print("Every listing language needs artwork captions.", file=sys.stderr)
-        return 1
+        print("WARNING: no artwork captions for " + ", ".join(art["no_captions"])
+              + ". These languages use the English screenshots.", file=sys.stderr, flush=True)
     # Building proves the raw captures, fonts and design are available too.
     # Outputs are local and ignored by git; nothing here uploads them to Play.
     mkit(executable, "art", "build")
