@@ -435,7 +435,11 @@ fun ReviewBody(
                             if (job.step == ReviewStep.LEAVE) SelfShotLink { onLeave(ReviewStep.LEAVE) }
                         }
                         if (needsAgreement) {
-                            ReviewStartRules(job)
+                            // The how-to video's tile sits above the rules, its own card; closed, the rules stand alone.
+                            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                if (!rememberSpotGone(Chapter.REVIEW)) HowToSpot(Chapter.REVIEW, "How to review an app")
+                                ReviewStartRules(job)
+                            }
                         }
                         if (sideloaded) SideloadNotice()
                         // On the send step the developer's ask and ready review are their messages, under the box.

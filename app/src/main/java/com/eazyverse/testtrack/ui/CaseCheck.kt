@@ -83,6 +83,11 @@ fun CaseCheck(
             Spacer(Modifier.height(14.dp))
             InfoLine("Play showed them no review box, so they sent it in TestTrack for half pay.")
         }
+        // The how-to video's tile: its own card under the chips and what was asked, above the thread.
+        if (!rememberSpotGone(Chapter.DISPUTES)) {
+            Spacer(Modifier.height(14.dp))
+            HowToSpot(Chapter.DISPUTES, "How disputes work")
+        }
         val thread: @Composable () -> Unit = { CaseThread(case, proof) }
         val vote: @Composable () -> Unit = {
             SectionHeading("Your vote", top = 22.dp, style = TextStyles.BlockHeadingStyle)

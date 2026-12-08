@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 /*
@@ -209,23 +211,25 @@ fun CrewRecordTab(
 
     // Only a crew still in the crew list can be opened; the others answer 403 now.
     val crews = vm.crews.filter { it.phase == CrewPhase.RECORD }.associateBy { it.id }
+    val crewEndsVideoGone = rememberSpotGone(Chapter.CREW_ENDS)
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
     ) {
-        itemsIndexed(records, key = { _, record -> record.crewId }) { index, record ->
-            val crew = crews[record.crewId]
-            // Fades in, fades out and glides to its new place when the list changes.
-            Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) {
-                RecordTile(
-                    record = record,
-                    crew = crew,
-                    busy = vm.records.busy[record.crewId],
-                    onOpen = crew?.let { { onOpenCrew(it.id) } },
-                    onAnswer = { vm.records.answerProdAccess(record.crewId, it) },
-                    onClaim = { vm.records.claimPerfect(record.crewId) },
-                )
+        // The first finished crew, then the how-to video's tile as an item of its own (once), then the rest.
+        val rest = records.drop(1)
+        items(records.take(1), key = { record -> record.crewId }) { record ->
+            RecordItem(record, crews[record.crewId], vm, 0.dp, onOpenCrew, Modifier.animateItem())
+        }
+        if (records.isNotEmpty() && !crewEndsVideoGone) {
+            item(key = "howto-crew-ends") {
+                Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = 8.dp)) {
+                    HowToSpot(Chapter.CREW_ENDS, "When a crew ends")
+                }
             }
+        }
+        items(rest, key = { record -> record.crewId }) { record ->
+            RecordItem(record, crews[record.crewId], vm, 8.dp, onOpenCrew, Modifier.animateItem())
         }
         if (stints.isNotEmpty()) {
             item("volunteering-head") { CrewHeading("Volunteering", "${stints.size}", top = if (records.isEmpty()) 4.dp else 20.dp) }
@@ -235,5 +239,27 @@ fun CrewRecordTab(
                 }
             }
         }
+    }
+}
+
+/** One finished crew's tile at the page gutter; [modifier] carries the list's item animation. */
+@Composable
+private fun RecordItem(
+    record: CrewRecord,
+    crew: Crew?,
+    vm: CrewViewModel,
+    top: Dp,
+    onOpenCrew: (String) -> Unit,
+    modifier: Modifier,
+) {
+    Box(modifier.padding(start = Gutter, end = Gutter, top = top)) {
+        RecordTile(
+            record = record,
+            crew = crew,
+            busy = vm.records.busy[record.crewId],
+            onOpen = crew?.let { { onOpenCrew(it.id) } },
+            onAnswer = { vm.records.answerProdAccess(record.crewId, it) },
+            onClaim = { vm.records.claimPerfect(record.crewId) },
+        )
     }
 }

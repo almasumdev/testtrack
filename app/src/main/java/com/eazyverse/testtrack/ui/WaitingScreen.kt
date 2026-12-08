@@ -81,11 +81,20 @@ fun WaitingBody(
     // A list like Mine: one ticket each, and the deciding is done on the ticket's own page, where the
     // screenshot can be seen at full size. Cards with the screenshot and both buttons inline took
     // most of a screen each.
+    val videoGone = rememberSpotGone(Chapter.TO_CHECK)
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = HeadedListTop, bottom = Gutter + dockRoom()),
     ) {
         val now = System.currentTimeMillis()
+        // The how-to video's tile: first in the list, its own card at the gutter, gone for good once closed.
+        if (!videoGone) {
+            item(key = "howto-to-check") {
+                Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = 4.dp, bottom = 12.dp)) {
+                    HowToSpot(Chapter.TO_CHECK, "How to check a review")
+                }
+            }
+        }
         if (reviews.isNotEmpty()) {
             item(key = "h-reviews") { CrewHeading("Reviews of your apps", "${reviews.size}", top = 0.dp) }
             items(reviews, key = { "review-${it.id}" }) { review ->

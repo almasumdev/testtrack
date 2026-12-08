@@ -74,6 +74,7 @@ fun CrewOpenTab(
     volunteers: VolunteerSection? = null,
 ) {
     val notificationsOff = rememberNotificationsOff()
+    val seatVideoGone = rememberSpotGone(Chapter.SEAT)
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
@@ -104,6 +105,15 @@ fun CrewOpenTab(
                     return@LoadSwap
                 }
                 Box(Modifier.padding(horizontal = Gutter)) { OpenCrewCard(vm, actions, guide) }
+            }
+        }
+
+        // The how-to video's tile: its own card right under the crew box, gone for good once closed.
+        if (!seatVideoGone) {
+            item(key = "howto-seat") {
+                Box(Modifier.animateItem().padding(horizontal = Gutter)) {
+                    HowToSpot(Chapter.SEAT, "How taking a seat works")
+                }
             }
         }
 
