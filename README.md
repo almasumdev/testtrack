@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" alt="TestTrack: closed testing, done together" width="100%">
+  <img src="docs/banner.png" alt="TestTrack: get 12 testers for 14 days" width="100%">
 </p>
 
 # TestTrack
@@ -49,11 +49,11 @@ A 15-minute walkthrough of the whole app, with English and Bangla audio and Engl
 ## Screenshots
 
 <p align="center">
-  <img src="docs/readme/screen-crew.jpg" alt="Taking a seat in a crew of 15" width="19%">
-  <img src="docs/readme/screen-tonight.jpg" alt="Crew screen showing how many apps are left to open tonight" width="19%">
-  <img src="docs/readme/screen-timer.jpg" alt="A timer running while you use another member's app" width="19%">
-  <img src="docs/readme/screen-circle.jpg" alt="The Circle with feedback waiting on your apps" width="19%">
-  <img src="docs/readme/screen-review.jpg" alt="Reviewing an app step by step to earn tix" width="19%">
+  <img src="docs/readme/screen-crew-seat.jpg" alt="Crew tab, Open: a crew with 6 of 15 seats left and a Take a seat button" width="19%">
+  <img src="docs/readme/screen-run-tonight.jpg" alt="Crew tab, Run: 12 apps left to open tonight" width="19%">
+  <img src="docs/readme/screen-crew-chat.jpg" alt="Crew chat: members of Crew 70 talking about the nightly run" width="19%">
+  <img src="docs/readme/screen-circle-feedback.jpg" alt="Circle, Feedback: apps asking for reviews and the tix each one pays" width="19%">
+  <img src="docs/readme/screen-ask-feedback.jpg" alt="Asking for feedback on your own app: number of reviews, kind and pay" width="19%">
 </p>
 
 ## How it works
