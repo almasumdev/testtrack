@@ -64,8 +64,8 @@ import com.eazyverse.testtrack.viewmodel.HowToWatch
 
 /** The one video, where it lives, how long it is and where its last chapter ends. */
 internal object HowToVideo {
-    /** The YouTube video id. Swap the placeholder for the real id before release. */
-    const val ID = "NEW_VIDEO_ID"
+    /** The YouTube video id. */
+    const val ID = "BSmBx1EicRE"
     const val URL = "https://youtu.be/$ID"
     const val LENGTH = "16:08"
     const val END_SECONDS = 968

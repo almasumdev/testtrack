@@ -22,27 +22,28 @@ and everyone can be one. So you test other people's apps, and they test yours.
 ## Watch how it works
 
 <p align="center">
-  <a href="https://youtu.be/P4-3w76M7b4"><img src="docs/readme/howto-video.jpg" alt="Watch the TestTrack how-to video on YouTube" width="100%"></a>
+  <a href="https://youtu.be/BSmBx1EicRE"><img src="docs/readme/howto-video.jpg" alt="Watch the TestTrack how-to video on YouTube" width="100%"></a>
 </p>
 
-A 15-minute walkthrough of the whole app, with English and Bangla audio and English and Bangla subtitles.
+A 16-minute walkthrough of the whole app, with English and Bangla audio and English and Bangla subtitles.
 
 <details>
 <summary>Chapters</summary>
 
-- [0:00 Meet TestTrack](https://youtu.be/P4-3w76M7b4?t=0)
-- [0:40 Your account](https://youtu.be/P4-3w76M7b4?t=40)
-- [1:28 Add your app for closed testing](https://youtu.be/P4-3w76M7b4?t=88)
-- [2:56 Take a seat in a crew](https://youtu.be/P4-3w76M7b4?t=176)
-- [4:46 The nightly run](https://youtu.be/P4-3w76M7b4?t=286)
-- [6:13 Crew chat](https://youtu.be/P4-3w76M7b4?t=373)
-- [7:14 When a crew ends and production access](https://youtu.be/P4-3w76M7b4?t=434)
-- [7:50 Volunteer](https://youtu.be/P4-3w76M7b4?t=470)
-- [8:41 Review an app](https://youtu.be/P4-3w76M7b4?t=521)
-- [10:49 Ask for feedback](https://youtu.be/P4-3w76M7b4?t=649)
-- [11:52 To check](https://youtu.be/P4-3w76M7b4?t=712)
-- [12:52 Disputes](https://youtu.be/P4-3w76M7b4?t=772)
-- [14:13 Settings and help](https://youtu.be/P4-3w76M7b4?t=853)
+- [0:00 Meet TestTrack](https://youtu.be/BSmBx1EicRE?t=0)
+- [0:40 Your account](https://youtu.be/BSmBx1EicRE?t=40)
+- [1:28 Add your app for closed testing](https://youtu.be/BSmBx1EicRE?t=88)
+- [2:56 Take a seat in a crew](https://youtu.be/BSmBx1EicRE?t=176)
+- [4:46 The nightly run](https://youtu.be/BSmBx1EicRE?t=286)
+- [6:13 Crew chat](https://youtu.be/BSmBx1EicRE?t=373)
+- [7:14 When a crew ends and production access](https://youtu.be/BSmBx1EicRE?t=434)
+- [7:50 Volunteer](https://youtu.be/BSmBx1EicRE?t=470)
+- [8:41 Review an app](https://youtu.be/BSmBx1EicRE?t=521)
+- [10:49 Ask for feedback](https://youtu.be/BSmBx1EicRE?t=649)
+- [11:52 To check](https://youtu.be/BSmBx1EicRE?t=712)
+- [12:52 Disputes](https://youtu.be/BSmBx1EicRE?t=772)
+- [14:13 Invite a developer](https://youtu.be/BSmBx1EicRE?t=853)
+- [15:22 Settings and help](https://youtu.be/BSmBx1EicRE?t=922)
 
 </details>
 
