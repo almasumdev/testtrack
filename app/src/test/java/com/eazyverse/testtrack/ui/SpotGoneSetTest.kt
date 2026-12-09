@@ -24,7 +24,7 @@ class SpotGoneSetTest {
     @Test
     fun `place ids are all different`() {
         assertEquals(ids.size, ids.toSet().size)
-        assertEquals(17, ids.size)
+        assertEquals(18, ids.size)
     }
 
     @Test
@@ -58,7 +58,7 @@ class SpotGoneSetTest {
         set.close(HowToPlace.ADD_APP_SCREEN.id)
         assertTrue(set.isGone(HowToPlace.ADD_APP_SCREEN.id))
         val others = HowToPlace.entries.filter { it != HowToPlace.ADD_APP_SCREEN }
-        assertEquals(16, others.size)
+        assertEquals(17, others.size)
         others.forEach { assertFalse("${it.id} must stay open", set.isGone(it.id)) }
     }
 

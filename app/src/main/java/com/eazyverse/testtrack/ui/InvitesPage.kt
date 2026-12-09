@@ -104,6 +104,7 @@ fun InvitesBody(
     val t = Tt.colors
     // Read once, so the days left do not shift while the page is open.
     val now = remember { Instant.now() }
+    val videoGone = rememberSpotGone(HowToPlace.INVITES_SCREEN)
     Scaffold(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
@@ -124,6 +125,12 @@ fun InvitesBody(
             item {
                 Spacer(Modifier.height(12.dp))
                 Primary("Share my link", onClick = onShare)
+            }
+            // The how-to video's tile: its own card after Share my link, gone for good once closed.
+            if (!videoGone) {
+                item(key = "howto-invites") {
+                    HowToSpot(HowToPlace.INVITES_SCREEN, topGap = 12.dp)
+                }
             }
             item {
                 SectionHeading(

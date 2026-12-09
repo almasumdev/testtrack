@@ -50,7 +50,7 @@ import com.eazyverse.testtrack.viewmodel.HowToWatch
 
 /*
  * The how-to video: one video on YouTube that covers the whole app, with English and Bangla audio
- * tracks and English and Bangla subtitles, cut into 13 chapters. Three places bring it up: the
+ * tracks and English and Bangla subtitles, cut into 14 chapters. Three places bring it up: the
  * welcome popup when the app opens (HowToWelcome.kt), a small tile on the six screens whose steps a
  * chapter explains (HowToSpot.kt), and the sheet under You, Settings, which offers the whole video
  * and every chapter for when both have gone.
@@ -64,9 +64,11 @@ import com.eazyverse.testtrack.viewmodel.HowToWatch
 
 /** The one video, where it lives, how long it is and where its last chapter ends. */
 internal object HowToVideo {
-    const val URL = "https://youtu.be/P4-3w76M7b4"
-    const val LENGTH = "14:59"
-    const val END_SECONDS = 899
+    /** The YouTube video id. Swap the placeholder for the real id before release. */
+    const val ID = "NEW_VIDEO_ID"
+    const val URL = "https://youtu.be/$ID"
+    const val LENGTH = "16:08"
+    const val END_SECONDS = 968
 }
 
 /** The video's parts, in order. [start] is in seconds; [thumb] is the picture shown for it. */
@@ -89,7 +91,8 @@ internal enum class Chapter(
     ASK("ask", "Ask for feedback", 649, R.drawable.howto_ch_10),
     TO_CHECK("to_check", "To check", 712, R.drawable.howto_ch_11),
     DISPUTES("disputes", "Disputes", 772, R.drawable.howto_ch_12),
-    SETTINGS("settings", "Settings and help", 853, R.drawable.howto_ch_13),
+    INVITE("invite", "Invite a developer", 853, R.drawable.howto_ch_13),
+    SETTINGS("settings", "Settings and help", 922, R.drawable.howto_ch_14),
     ;
 
     /** How long the part runs: up to the next one, or to the end of the video for the last. */
@@ -130,6 +133,7 @@ internal enum class HowToPlace(
     TO_CHECK_EMPTY("to_check_empty", Chapter.TO_CHECK, "How to check a review"),
     TO_CHECK_SIGNED_OUT("to_check_signed_out", Chapter.TO_CHECK, "How to check a review"),
     DISPUTES("dispute_case", Chapter.DISPUTES, "How disputes work"),
+    INVITES_SCREEN("invites_screen", Chapter.INVITE, "How invites work"),
 }
 
 private fun clock(seconds: Int): String = "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
@@ -246,7 +250,7 @@ internal fun HowToPills(
     }
 }
 
-/** The whole video and its 13 parts, for the Support row under You. */
+/** The whole video and its 14 parts, for the Support row under You. */
 @Composable
 internal fun HowToSheet(onDismiss: () -> Unit) {
     val context = LocalContext.current
