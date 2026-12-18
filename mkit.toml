@@ -1,9 +1,10 @@
+company = "eazyverse"
 # Release settings for mkit, the maintainer's release tool. Building or running the app does not
 # need it; this file only says what TestTrack is and which release features it uses.
 # Secrets stay out of the repository, in .env files that are gitignored.
 #
 # The pre-deploy hook (scripts/check_release.py) checks code and store files before a release.
-requires = ">=0.3.1"
+requires = ">=0.11.0"
 
 [app]
 name    = "TestTrack"
