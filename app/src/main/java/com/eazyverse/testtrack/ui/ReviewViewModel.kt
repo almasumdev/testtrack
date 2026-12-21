@@ -22,6 +22,7 @@ import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.claimTimed
 import com.eazyverse.testtrack.viewmodel.LiveReload
 import com.eazyverse.testtrack.viewmodel.ProofGate
+import com.eazyverse.testtrack.viewmodel.isNoSlot
 import com.eazyverse.testtrack.viewmodel.keepEdited
 import com.eazyverse.testtrack.viewmodel.leaveUpdateIfDone
 import com.eazyverse.testtrack.viewmodel.look
@@ -245,7 +246,8 @@ class ReviewViewModel : ViewModel() {
                     look(context, first, settle = false).also { notice = null }
                 } catch (e: ApiError) {
                     notice = e.message
-                    first
+                    val here = review.state == "claimed" && InstalledApps.read(context, post.packageName).fromPlay
+                    first.copy(onPhone = here, slotRefused = e.isNoSlot)
                 }
             keep(looked)
             restore(context, review.id)
@@ -267,18 +269,25 @@ class ReviewViewModel : ViewModel() {
             return
         }
         run(waits = true, onOffline = { Snacks.offline { take(context, then) } }) {
+            // A second tap queued behind the first: by now it is taken, and is not claimed again.
+            val now = job?.takeIf { it.review.id.isEmpty() } ?: return@run
             val fingerprint = Device.fingerprint(context)
             if (fingerprint == null) {
                 failure = "This phone will not identify itself, so a review from it cannot count."
                 return@run
             }
-            val review = Api.claimTimed(current.post.id, fingerprint, FeedRules.LIVE_TIMING)
+            val review = Api.claimTimed(now.post.id, fingerprint, FeedRules.LIVE_TIMING)
             // Taken again after it was given up: same id, so its clock starts again.
             ReviewClock.restart(context, review.id)
-            keep(ReviewJob(current.post, review, leftReview = leftFor(context, review.id)))
+            keep(ReviewJob(now.post, review, leftReview = leftFor(context, review.id), onPhone = now.onPhone))
             restore(context, review.id)
             then()
         }
+    }
+
+    /** installed() refused for good: the page offers to give this review up (ReviewJob.canGiveUp). */
+    internal fun noSlot(id: String) {
+        job = job?.let { if (it.review.id == id) it.copy(slotRefused = true) else it }
     }
 
     /** Step four's own saved work for this review: the screenshot and the note. */
