@@ -90,10 +90,7 @@ class VolunteerGalleryTest {
         listOf(
             VolunteerSpot("c58", "Crew 58", 6, 14, 2, List(13) { "" }, 7, 40, SpotState.OPEN),
             VolunteerSpot("c61", "Crew 61", 11, 14, 1, List(12) { "" }, 12, 15, SpotState.OPEN),
-            VolunteerSpot("c55", "Crew 55", 3, 14, 0, List(13) { "" }, 4, 55, SpotState.FULL),
             VolunteerSpot("c57", "Crew 57", 9, 14, 0, List(13) { "" }, 10, 25, SpotState.VOLUNTEERING),
-            VolunteerSpot("c60", "Crew 60", 11, 14, 0, List(12) { "" }, 12, 15, SpotState.MEMBER),
-            VolunteerSpot("c49", "Crew 49", 8, 14, 0, List(13) { "" }, 9, 30, SpotState.OUT),
         )
 
     private var screen by mutableStateOf<(@Composable () -> Unit)?>(null)
@@ -126,13 +123,16 @@ class VolunteerGalleryTest {
         shot("v1-open-empty") {
             CrewOpenTab(vm, CrewActions({}, {}, {}, {}, {}, {}, { _, _ -> }), volunteers = VolunteerSection(emptyList()))
         }
+        shot("v1-open-failed") {
+            CrewOpenTab(vm, CrewActions({}, {}, {}, {}, {}, {}, { _, _ -> }), volunteers = VolunteerSection(null, failed = true))
+        }
         shot("v1-open-loading") {
             CrewOpenTab(vm, CrewActions({}, {}, {}, {}, {}, {}, { _, _ -> }), volunteers = VolunteerSection(null))
         }
         shot("v2-join-sheet") { VolunteerJoinSheet(spots[0], busy = false, onJoin = {}, onDismiss = {}) }
         shot("v3-rows") {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                spots.drop(2).forEach { VolunteerSpotRow(it, {}, {}) }
+                spots.forEach { VolunteerSpotRow(it, {}, {}) }
             }
         }
         shot("v4-before-first-night") { CrewPage(vm, waiting.id, onBack = {}, onSignIn = {}) }

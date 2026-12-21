@@ -203,7 +203,8 @@ private fun PrivateInviteHost(privates: PrivateTestsViewModel) {
 }
 
 /**
- * The Open tab's volunteer list, read whenever the tab shows and after each crew load. Volunteer
+ * The Open tab's volunteer list, read whenever the tab shows, when the app is back in front, and
+ * after each crew load. Volunteer
  * asks a stranger to sign in, and a member to be on the testers group, before the sheet opens.
  */
 @Composable
@@ -214,19 +215,20 @@ private fun rememberVolunteerSection(
     volunteers: VolunteerViewModel = viewModel(),
 ): VolunteerSection {
     val membership = rememberMembership()
-    // Read as a crew load starts, or when the tab is opened between loads, not after a load ends.
-    var shownTab by remember { mutableStateOf<CrewPhase?>(null) }
+    // Each time the Open tab comes on screen, and each time the app is back in front of it.
+    if (vm.tab == CrewPhase.OPEN) WhileShown(onShow = volunteers::load, onHide = {})
+    // And as a crew load starts, not after it ends.
     var shownStarts by remember { mutableIntStateOf(vm.starts.count) }
-    LaunchedEffect(vm.tab, vm.starts.count) {
-        val opened = shownTab != vm.tab
+    LaunchedEffect(vm.starts.count) {
         val started = shownStarts != vm.starts.count
-        shownTab = vm.tab
         shownStarts = vm.starts.count
-        if (vm.tab == CrewPhase.OPEN && (started || opened)) volunteers.load()
+        if (started && vm.tab == CrewPhase.OPEN) volunteers.load()
     }
     return VolunteerSection(
         spots = volunteers.spots,
         failed = volunteers.failed,
+        signedOut = vm.signedOut,
+        onRetry = volunteers::load,
         onVolunteer = { spot ->
             val blocked = volunteers.blocked
             when {

@@ -23,4 +23,9 @@
     <string name="crew_install">Install</string>
     <string name="crew_show_all">Show all %1$d</string>
     <string name="crew_show_fewer">Show fewer</string>
+    <!-- The Open tab's volunteer list: while it loads, when it can't, and when no crew is open. -->
+    <string name="volunteer_loading">Looking for free spots…</string>
+    <string name="volunteer_load_failed">The crews with free spots didn\'t load.</string>
+    <string name="volunteer_retry">Retry</string>
+    <string name="volunteer_none_body">No crew has a free spot right now. Check back later.</string>
 </resources>

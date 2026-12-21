@@ -190,8 +190,7 @@ class CrewVolunteerWireTest {
                     "{\"crew_id\":\"c\",\"state\":\"open\"}]}",
             )
         val spots = got.spots.map { it.toSpot() }.inListOrder()
-        assertEquals(listOf("c", "a", "b"), spots.map { it.crewId })
-        assertEquals(listOf(SpotState.OPEN, SpotState.TOO_LATE, SpotState.UNAVAILABLE), spots.map { it.state })
+        assertEquals(listOf("c"), spots.map { it.crewId })
     }
 
     @Test
@@ -202,7 +201,7 @@ class CrewVolunteerWireTest {
     }
 
     @Test
-    fun `open spots stay on top while the reader volunteers in other crews`() {
+    fun `only open spots and the reader's own are listed, open ones first`() {
         val got =
             json.decodeFromString<ApiVolunteerSpots>(
                 "{\"spots\":[{\"crew_id\":\"a\",\"state\":\"volunteering\"},{\"crew_id\":\"b\",\"state\":\"left\"}," +
@@ -214,7 +213,7 @@ class CrewVolunteerWireTest {
                 .map { it.toSpot() }
                 .inListOrder()
                 .map { it.crewId }
-        assertEquals(listOf("d", "f", "a", "c", "e", "b"), order)
+        assertEquals(listOf("d", "f", "a"), order)
     }
 
     @Test

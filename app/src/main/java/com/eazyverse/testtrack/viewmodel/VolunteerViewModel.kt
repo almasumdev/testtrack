@@ -19,6 +19,7 @@ import com.eazyverse.testtrack.ui.CrewRules
 import com.eazyverse.testtrack.ui.CrewViewModel
 import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import java.util.TimeZone
 
@@ -72,12 +73,15 @@ enum class SpotState {
 internal val ApiError.isAlreadyVolunteering: Boolean
     get() = status == 409 && (code == "already_volunteering" || details["reason"] == "already_volunteering")
 
-/** The order the list shows: spots to take first, then the reader's own, then the rest. */
-private val SPOT_ORDER = listOf(SpotState.OPEN, SpotState.VOLUNTEERING, SpotState.FULL, SpotState.MEMBER)
+/**
+ * The only states the list shows, in its order: spots to take, then the ones the reader is in. A
+ * state not named here, a new one from the server too, stays off the list.
+ */
+private val LISTED = listOf(SpotState.OPEN, SpotState.VOLUNTEERING)
 
-/** Open spots first, so the ones the reader can take stay on top however many they are in already. */
+/** The crews the reader can act on, open spots first. */
 internal fun List<VolunteerSpot>.inListOrder(): List<VolunteerSpot> =
-    sortedBy { spot -> SPOT_ORDER.indexOf(spot.state).let { if (it < 0) SPOT_ORDER.size else it } }
+    filter { it.state in LISTED }.sortedBy { LISTED.indexOf(it.state) }
 
 /** A running crew with volunteer spots, as the Open tab lists it: icons only, never names of apps. */
 data class VolunteerSpot(
@@ -125,7 +129,7 @@ class VolunteerViewModel : ViewModel() {
     var loading by mutableStateOf(true)
         private set
 
-    /** The list could not be read: the section stays away rather than showing a fault of its own. */
+    /** The last read of the list failed. With no list from before, the section offers Retry. */
     var failed by mutableStateOf(false)
         private set
 
@@ -140,8 +144,14 @@ class VolunteerViewModel : ViewModel() {
     var joining by mutableStateOf(false)
         private set
 
+    private var reading: Job? = null
+
+    /** Read the list again. The one on screen stays until the new one is in. */
     fun load() {
-        viewModelScope.launch {
+        // Only the newest read counts: an older answer must not land over it.
+        reading?.cancel()
+        if (spots == null) failed = false
+        reading = viewModelScope.launch {
             try {
                 val got = Api.volunteerSpots()
                 spots = got.spots.map { it.toSpot() }.inListOrder()
@@ -190,6 +200,8 @@ class VolunteerViewModel : ViewModel() {
                 } else {
                     Snacks.error(e.message)
                 }
+                // The crew can't be joined any more: close its sheet, so the reason is read over the new list.
+                if (e.details["reason"] in listOf("no_room", "too_late")) picked = null
                 load()
             } catch (_: Exception) {
                 Snacks.offline { join(app, spot, onDone) }
