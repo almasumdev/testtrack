@@ -297,6 +297,7 @@ fun CrewRunPhase(
     // The same apps as seats, for the warning card; the reader's own never counts.
     val notHere = runMissing(crew, owed, actions.isInstalled)
     val refused = owed.filter { refusedHere(it, actions.copyOf(it.packageName)) }
+    val blockers = openAllBlockers(crew, { actions.copyOf(it) }, actions.sendingPicture).map { it.id }.toSet()
 
     CrewList(crew, actions) { onSheet ->
         if (crew.volunteer?.ended == true) {
@@ -323,9 +324,21 @@ fun CrewRunPhase(
             }
             return@CrewList
         }
-        block { RunHero(crew, owed, here, missing, refused, actions) }
+        block { RunHero(crew, owed, here, missing, refused, blockers.size, actions) }
         // Its own card, so at risk or the night's line never hides an app that isn't here.
-        if (notHere.isNotEmpty()) block { MissingInstallsCard(notHere, actions.onInstall, Modifier.padding(top = 8.dp)) }
+        if (notHere.isNotEmpty()) {
+            block {
+                MissingInstallsCard(
+                    // The ones holding Open all first.
+                    notHere.sortedBy { it.id !in blockers },
+                    actions.onInstall,
+                    Modifier.padding(top = 8.dp),
+                    locking = blockers.size,
+                    volunteer = crew.volunteer != null,
+                    onApp = { seat -> onSheet(RowSheet(seat, SheetKind.TONIGHT, crew.apps.firstOrNull { it.id == seat.id })) },
+                )
+            }
+        }
         // Tonight's pictures missing or sending, and any older night's still on the phone.
         block { PicturesDueCard(crew.apps + crew.optional, actions) }
         crew.mine?.let { mine ->

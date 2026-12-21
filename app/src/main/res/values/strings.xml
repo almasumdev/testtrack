@@ -23,6 +23,16 @@
     <string name="crew_install">Install</string>
     <string name="crew_show_all">Show all %1$d</string>
     <string name="crew_show_fewer">Show fewer</string>
+    <!-- A crew's Open all is locked while an owed app is not installed. -->
+    <string name="crew_install_to_open_all">Install %1$d to open all</string>
+    <plurals name="crew_open_all_locked">
+        <item quantity="one">Install it to use Open all. Can\'t install it? Report it.</item>
+        <item quantity="other">Install them to use Open all. Can\'t install one? Report it.</item>
+    </plurals>
+    <plurals name="crew_open_all_locked_volunteer">
+        <item quantity="one">Install it to use Open all. Other apps still open one at a time.</item>
+        <item quantity="other">Install them to use Open all. Other apps still open one at a time.</item>
+    </plurals>
     <!-- The lobby's list to install, and beside it how many are left: none here yet, or some here from elsewhere. -->
     <string name="crew_install_these">Install these</string>
     <string name="crew_not_installed">%1$d not installed yet</string>

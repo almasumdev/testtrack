@@ -193,6 +193,18 @@ Decided October 2026, to make the crew fair both ways. Each night a member leave
 - **No skipping back.** A skip used is not a miss, so it never earns them a skip of yours.
 - **Only real misses earn one:** not a night their app was down or let off for everybody, not an app reported as not installing, and not a night that is not over yet in their calendar. A night the team let them off still earns one, because you still weren't tested.
 
+## Open all waits for installs
+
+Open all is for a member who has every owed app. A crew's Open all is locked while one of tonight's
+owed apps is not on the phone, has not been opened or reported, and no skip of its owner covers it.
+Optional, let off and taken-out apps and the reader's own never lock it. Rows still open one at a
+time. The other crews still run from the Run tab. It unlocks by itself once each such app is
+installed or reported.
+
+A volunteer is under the same rule, but has no report and earns no skip. One whose app will not
+install opens the others one at a time, until the owner marks it down, the team lets it off or it
+leaves the crew.
+
 ## A clean run pays the seat back
 
 Decided October 2026. When a crew closes, every member still in it who opened everything they

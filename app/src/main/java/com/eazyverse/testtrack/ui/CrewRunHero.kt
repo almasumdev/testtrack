@@ -1,10 +1,12 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.pluralOf
 
 /*
@@ -19,6 +21,8 @@ internal fun RunHero(
     missing: List<CrewApp>,
     /** On this phone, but its open would be refused: an update past its 24 hours, or not from Play. */
     refused: List<CrewApp>,
+    /** How many apps still to install lock Open all, see [openAllBlockers]. */
+    locking: Int,
     actions: CrewActions,
 ) {
     val done = owed.isEmpty()
@@ -88,12 +92,14 @@ internal fun RunHero(
         },
         action =
             when {
+                locking > 0 -> stringResource(R.string.crew_install_to_open_all, locking)
                 here.isEmpty() -> null
                 here.size == 1 -> "Open ${here.first().label}"
                 missing.isEmpty() && refused.isEmpty() -> "Open all ${here.size}"
                 missing.isEmpty() -> "Open the other ${here.size}"
                 else -> "Open the ${here.size} on your phone"
             },
+        actionEnabled = locking == 0,
         onAction = { actions.onOpenAll(crew.id) },
     )
 }

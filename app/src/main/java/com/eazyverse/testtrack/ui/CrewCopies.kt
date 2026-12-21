@@ -95,7 +95,32 @@ fun openAllOf(
     }
 
 /**
- * What a round of Open all opens: [openAllOf] per crew, then the reader's own app of each crew that
+ * The apps that lock a crew's Open all: owed tonight and not on this phone. Opening everybody
+ * else's while one was never installed is not fair to its owner. Reporting it lifts it, and so does
+ * a skip its owner earned by leaving the reader's own app unopened. One already opened never
+ * locks, and nor do the reader's own app or one that is optional, let off or out tonight.
+ * A volunteer is under the same rule.
+ */
+fun openAllBlockers(
+    crew: Crew,
+    copy: (String) -> HereCopy,
+    sendingTonight: (CrewApp) -> Boolean = { false },
+): List<CrewApp> =
+    crew.apps.filter { app ->
+        !app.done && !app.reported && !app.pictureDue && !sendingTonight(app) && !app.own && app.skips == 0 &&
+            app.packageName.isNotBlank() && !copy(app.packageName).installed
+    }
+
+/** What Open all takes from one crew: [openAllOf], or nothing while the crew is locked. */
+fun openAllIn(
+    crew: Crew,
+    copy: (String) -> HereCopy,
+    sendingTonight: (CrewApp) -> Boolean = { false },
+): List<CrewApp> =
+    if (openAllBlockers(crew, copy, sendingTonight).isEmpty()) openAllOf(crew.apps, copy, sendingTonight) else emptyList()
+
+/**
+ * What a round of Open all opens: [openAllIn] per crew, then the reader's own app of each crew that
  * has something to open, last, so they do not forget to open it. Only an app of theirs that is in
  * the run, in a running crew and on this phone; one that is not here is left out without a word.
  * It is marked [CrewApp.own]: only opened, with no timer and nothing sent for it.
@@ -108,7 +133,7 @@ fun openAllRoundOf(
 ): List<CrewApp> {
     val theirs =
         crews
-            .map { crew -> crew to openAllOf(crew.apps, copy, sendingTonight).filter { copy(it.packageName).fromPlay } }
+            .map { crew -> crew to openAllIn(crew, copy, sendingTonight).filter { copy(it.packageName).fromPlay } }
             .filter { it.second.isNotEmpty() }
     val own =
         theirs.mapNotNull { (crew, _) ->

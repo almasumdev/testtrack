@@ -137,11 +137,22 @@ object InstalledApps {
     suspend fun warm(
         context: Context,
         pkgs: Collection<String>,
+    ) = readInto(context, pkgs.filter { infoCache[it]?.sourceKnown != true })
+
+    /** [warm] for an action that must not trust the cache: every one of [pkgs] is read again. */
+    suspend fun reread(
+        context: Context,
+        pkgs: Collection<String>,
+    ) = readInto(context, pkgs)
+
+    private suspend fun readInto(
+        context: Context,
+        pkgs: Collection<String>,
     ) {
-        val missing = pkgs.filter { it.isNotBlank() && infoCache[it]?.sourceKnown != true }.distinct()
-        if (missing.isEmpty()) return
+        val wanted = pkgs.filter { it.isNotBlank() }.distinct()
+        if (wanted.isEmpty()) return
         val app = context.applicationContext
-        val moved = withContext(reader) { missing.count { store(it, info(app, it)) } > 0 }
+        val moved = withContext(reader) { wanted.count { store(it, info(app, it)) } > 0 }
         if (moved) publish()
     }
 

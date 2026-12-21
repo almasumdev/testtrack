@@ -46,7 +46,8 @@ internal fun CrewRunSummary(
     val going = runs.filter { !it.out && !it.nightsDone }
     val left = tonight.size
     val total = left + done
-    val ready = openAllOf(tonight, { actions.copyOf(it) }, actions.sendingPicture).size
+    // A locked crew's apps are not in the count: the others still run.
+    val ready = runs.sumOf { openAllIn(it, { pkg -> actions.copyOf(pkg) }, actions.sendingPicture).size }
     val finished = going.isEmpty() && runs.any { it.nightsDone }
     val out = going.isEmpty() && !finished
     val nights = going.maxOfOrNull { (it.runDays - it.day + if (left > 0) 1 else 0).coerceAtLeast(0) } ?: 0

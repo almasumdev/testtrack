@@ -31,7 +31,8 @@ fun CrewViewModel.openApp(
 
 /**
  * Walk the whole night, one app at a time: only what is on this phone and will count, since
- * the rest is installed, updated or installed from Play first, from its own row.
+ * the rest is installed, updated or installed from Play first, from its own row. A crew with an
+ * owed app still to install adds nothing (openAllBlockers).
  */
 fun CrewViewModel.openAll(
     context: Context,
@@ -42,8 +43,8 @@ fun CrewViewModel.openAll(
     opening =
         viewModelScope.launch {
             val asked = crews.filter { crewId == null || it.id == crewId }
-            // Only a copy known to be Play's goes in, so any source still unread is read first.
-            InstalledApps.warm(context, asked.packageNames())
+            // The phone is read again here: the lock and the Play check must not rest on an old answer.
+            InstalledApps.reread(context, asked.packageNames())
             round(
                 context,
                 openAllRoundOf(
