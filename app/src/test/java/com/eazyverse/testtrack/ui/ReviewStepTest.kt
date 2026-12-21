@@ -47,12 +47,19 @@ class ReviewStepTest {
         )
 
     @Test
-    fun a_claimed_review_can_be_given_up_only_once_its_slot_is_refused() {
-        val claimed = ReviewJob(post, review("claimed"))
-        assertFalse(claimed.canGiveUp)
-        assertTrue(claimed.copy(slotRefused = true).canGiveUp)
-        assertFalse(claimed.copy(review = review("claimed").copy(id = ""), slotRefused = true).canGiveUp)
-        assertFalse(claimed.copy(review = review("submitted"), slotRefused = true).canGiveUp)
+    fun a_review_can_be_given_up_any_time_before_it_is_sent() {
+        for (state in listOf("claimed", "installed", "used")) {
+            assertTrue(state, ReviewJob(post, review(state)).canGiveUp)
+        }
+        for (state in listOf("checking", "submitted", "approved", "rejected", "disputed", "abandoned", "expired")) {
+            assertFalse(state, ReviewJob(post, review(state)).canGiveUp)
+        }
+        // Not taken yet: there is nothing to give up.
+        assertFalse(ReviewJob(post, review("claimed").copy(id = "")).canGiveUp)
+        // Reported: "Drop it" is the way out, held or fixed.
+        val reported = ReviewJob(post, review("claimed").copy(installReportedAt = "2026-09-12T01:00:00+00:00"))
+        assertFalse(reported.canGiveUp)
+        assertTrue(reported.canDrop)
     }
 
     @Test

@@ -47,6 +47,7 @@ import com.eazyverse.testtrack.data.AppUpdateService
 import com.eazyverse.testtrack.data.AuthRepo
 import com.eazyverse.testtrack.data.EmulatorGate
 import com.eazyverse.testtrack.data.FeedbackWatch
+import com.eazyverse.testtrack.data.HoldCheck
 import com.eazyverse.testtrack.data.InstallInvite
 import com.eazyverse.testtrack.data.OldDriveGrant
 import com.eazyverse.testtrack.data.PushRepo
@@ -165,7 +166,10 @@ class MainActivity : ComponentActivity() {
                             if (Session.signedIn) membership.quietly() else membership.signedOut()
                             // Signed out: stop, and forget what was seen, or the next account on
                             // this phone is told about everything it has that the last one had not.
-                            if (!Session.signedIn && wasSignedIn) FeedbackWatch.cancel(this@MainActivity)
+                            if (!Session.signedIn && wasSignedIn) {
+                                FeedbackWatch.cancel(this@MainActivity)
+                                HoldCheck.cancelAll(this@MainActivity)
+                            }
                             wasSignedIn = Session.signedIn
                         }
                         GroupSheet(membership)
@@ -402,8 +406,18 @@ private fun AppPages(
         composable(Routes.REVIEW, arguments = listOf(navArgument("post") { type = NavType.StringType })) { entry ->
             // The small post snapshot is saved in the back stack, including across process recreation.
             val post = remember(entry) { Json.decodeFromString<ApiPost>(requireNotNull(entry.arguments?.getString("post"))) }
+            val home = remember(entry) { nav.getBackStackEntry(Routes.HOME) }
+            val feed: FeedViewModel = viewModel(home)
             Inset {
-                ReviewScreen(post = post, onClose = { nav.popBackStack() })
+                ReviewScreen(
+                    post = post,
+                    onClose = { nav.popBackStack() },
+                    onFindApp = {
+                        feed.show(FeedTab.FEEDBACK)
+                        nav.popBackStack()
+                    },
+                    onOpenReview = { nav.swap(Routes.review(Json.encodeToString(it))) },
+                )
             }
         }
 

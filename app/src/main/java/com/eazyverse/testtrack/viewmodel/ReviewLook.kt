@@ -26,23 +26,27 @@ private const val USED = "used"
 /** The most the server takes in one report: a day. A lost pause event can read more. */
 private const val MAX_USED_MS = 86_400_000L
 
-/** installed() refused with no slot left to take: the request filled or was closed first. */
-internal val ApiError.isNoSlot: Boolean get() = details["reason"] == "full" || details["reason"] == "closed"
-
 /**
  * installed(), or where the server already is. A conflict can mean it is past claimed (ReviewChecks
  * said it first, or the first answer was lost), and then its word is taken. Still claimed there, or
- * not readable, the refusal is the real one and is thrown as it came.
+ * not readable, the refusal is the real one and is thrown as it came; where it could be read,
+ * [stillClaimed] has it first, since a refused hold reads differently now.
  */
 internal suspend fun reportInstall(
     report: suspend () -> ApiReview,
     read: suspend () -> ApiReview?,
+    stillClaimed: (ApiReview) -> Unit = {},
 ): ApiReview =
     try {
         report()
     } catch (e: ApiError) {
         if (e.status != 409) throw e
-        read()?.takeIf { it.state != CLAIMED } ?: throw e
+        val there = read() ?: throw e
+        if (there.state == CLAIMED) {
+            stillClaimed(there)
+            throw e
+        }
+        there
     }
 
 /** Report fresh phone observations. [settle] waits for Android to finish writing usage events. */
@@ -62,13 +66,7 @@ internal suspend fun ReviewViewModel.look(
     var review = current.review
     if (review.state == CLAIMED) {
         val id = review.id
-        review =
-            try {
-                reportInstall({ Api.installed(id) }, { fetchReview(id) })
-            } catch (e: ApiError) {
-                if (e.isNoSlot) noSlot(id)
-                throw e
-            }
+        review = reportInstall({ Api.installed(id) }, { fetchReview(id) }) { keep(current.copy(review = it, onPhone = true)) }
         offline = false
     }
     if (review.state == INSTALLED || review.state == USED) {

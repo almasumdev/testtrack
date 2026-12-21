@@ -1,6 +1,8 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.slotHoldOf
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
 
@@ -72,9 +74,24 @@ data class ReviewJob(
     val requiresPlayInstall: Boolean = false,
     /** A new screenshot is being sent for a review already sent. */
     val updating: Boolean = false,
-    /** The install was refused: every slot is taken, or the request closed first. */
-    val slotRefused: Boolean = false,
 ) {
+    /**
+     * The hour's hold on a review taken and not yet installed, at [now] by this phone's clock.
+     * None while a "can't install" report has it on hold, which has its own panel.
+     */
+    fun slotHold(now: java.time.Instant = java.time.Instant.now()): SlotHold =
+        if (review.id.isEmpty() || review.state != "claimed" || held) {
+            SlotHold.None
+        } else {
+            slotHoldOf(review.slotHold, review.installBy, review.canRestart, review.restartAt, onPhone, now)
+        }
+
+    /** Not taken yet, and no slot to take right now: it may open within the hour. */
+    val fullNow: Boolean get() = review.id.isEmpty() && post.fullNow == true
+
+    /** The server holds a slot for an hour once a review is taken. False for an older one. */
+    val holdsSlot: Boolean get() = post.fullNow != null
+
     /** The first day of use: the phone's own record where it has one, else what the server heard. */
     private val firstUse: java.time.Instant?
         get() = firstUsedHere?.let { java.time.Instant.ofEpochMilli(it) } ?: instantOf(review.firstUsedAt)
@@ -128,13 +145,13 @@ data class ReviewJob(
     val canDrop: Boolean get() = review.id.isNotEmpty() && review.state == "claimed" && reported
 
     /**
-     * An installed review holds a slot until submitted; rechecks are already the developer's turn.
-     * A claimed one that was refused its slot can be let go too, or it would wait for good.
+     * Any time before it is sent; rechecks are already the developer's turn. A claimed one the
+     * tester reported has "Drop it" instead (see [canDrop]).
      */
     val canGiveUp: Boolean
         get() =
             review.id.isNotEmpty() &&
-                (review.state in setOf("installed", "used") || (slotRefused && review.state == "claimed"))
+                (review.state in setOf("installed", "used") || (review.state == "claimed" && !reported))
 
     /** The text typed so far is long enough to send. */
     fun textEnough(note: String): Boolean = plainLength(note) >= needsChars

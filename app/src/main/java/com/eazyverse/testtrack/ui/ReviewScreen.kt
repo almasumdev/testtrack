@@ -51,6 +51,7 @@ import com.eazyverse.testtrack.viewmodel.reply
 import com.eazyverse.testtrack.viewmodel.report
 import com.eazyverse.testtrack.viewmodel.requirePlayInstall
 import com.eazyverse.testtrack.viewmodel.sendUpdate
+import com.eazyverse.testtrack.viewmodel.startReview
 import kotlinx.coroutines.delay
 
 /**
@@ -61,6 +62,10 @@ import kotlinx.coroutines.delay
 fun ReviewScreen(
     post: ApiPost,
     onClose: () -> Unit,
+    /** "Find another app": back to the list of requests. */
+    onFindApp: () -> Unit = onClose,
+    /** Another of the reader's reviews, picked from those waiting to be installed. */
+    onOpenReview: (ApiPost) -> Unit = {},
     vm: ReviewViewModel = viewModel(),
 ) {
     val context = LocalContext.current
@@ -126,7 +131,7 @@ fun ReviewScreen(
         onLeave = { step ->
             requireMembership {
                 when (step) {
-                    ReviewStep.INSTALL -> vm.install(context) { openPlay(context, post.packageName) }
+                    ReviewStep.INSTALL -> vm.startReview(context) { openPlay(context, post.packageName) }
                     ReviewStep.USE -> {
                         if (vm.requirePlayInstall(context)) {
                             val current = vm.job
@@ -186,7 +191,7 @@ fun ReviewScreen(
 
     if (givingUp && vm.job?.canGiveUp == true) {
         GiveUpDialog(
-            noSlot = vm.job?.review?.state == "claimed",
+            claimed = vm.job?.review?.state == "claimed",
             onGiveUp = {
                 givingUp = false
                 vm.abandon(onClose)

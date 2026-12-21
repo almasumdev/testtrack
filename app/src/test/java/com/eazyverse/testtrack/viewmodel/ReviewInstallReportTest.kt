@@ -4,10 +4,8 @@ import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiReview
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ReviewInstallReportTest {
@@ -44,9 +42,11 @@ class ReviewInstallReportTest {
         assertThrows(ApiError::class.java) { runBlocking { reportInstall({ throw down }, { error("read") }) } }
     }
 
-    @Test fun onlyFullAndClosedMeanNoSlot() {
-        assertTrue(ApiError(409, "conflict", "", mapOf("reason" to "full")).isNoSlot)
-        assertTrue(ApiError(409, "conflict", "", mapOf("reason" to "closed")).isNoSlot)
-        assertFalse(behind.isNoSlot)
+    @Test fun aRefusalStillClaimedHandsOverWhatTheServerSaysNow() {
+        val full = ApiError(409, "conflict", "Someone else took the last slot.", mapOf("reason" to "full"))
+        val ended = review("claimed").copy(slotHold = "ended", canRestart = "full")
+        var told: ApiReview? = null
+        assertThrows(ApiError::class.java) { runBlocking { reportInstall({ throw full }, { ended }) { told = it } } }
+        assertSame(ended, told)
     }
 }
