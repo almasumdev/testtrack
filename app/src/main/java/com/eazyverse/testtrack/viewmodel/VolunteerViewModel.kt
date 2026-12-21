@@ -181,8 +181,8 @@ class VolunteerViewModel(
         // Only the newest read counts: an older answer must not land over it.
         val mine = ++reads
         reading?.cancel()
-        if (spots == null) failed = false
-        // The loading line is only for having no list, so a list on screen stays as it is.
+        // A failure stays on screen while it is read again, with Retry busy.
+        // The loading rows are only for having no list, so a list on screen stays as it is.
         loading = true
         reading = viewModelScope.launch {
             try {

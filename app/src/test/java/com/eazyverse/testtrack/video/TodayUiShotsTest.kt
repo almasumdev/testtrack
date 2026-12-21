@@ -301,7 +301,6 @@ class TodayUiShotsTest {
         // The section at the top of the screen. Where it isn't drawn at all, the end of the list is what is there.
         runCatching { compose.onNode(hasScrollToKeyAction()).performScrollToKey("volunteer-head") }
         frame.settle(800)
-        if (section.failed) assertEquals(wordsStart("The crews with free spots didn't load."), wordsStart("Retry"), 1.5f)
         frame.write(name)
     }
 

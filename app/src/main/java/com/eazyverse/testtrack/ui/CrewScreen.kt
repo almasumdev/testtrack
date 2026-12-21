@@ -227,6 +227,7 @@ private fun rememberVolunteerSection(
     return VolunteerSection(
         spots = volunteers.spots,
         failed = volunteers.failed,
+        loading = volunteers.loading,
         signedOut = vm.signedOut,
         onRetry = volunteers::load,
         onVolunteer = { spot ->
