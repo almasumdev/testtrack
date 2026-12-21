@@ -160,7 +160,7 @@ private fun MineProgress(
                 else -> Punch.Todo
             }
         }
-    val until = mineDeadline(review)?.toEpochMilli()
+    val until = mineDeadline(review, java.time.Instant.ofEpochMilli(now))?.toEpochMilli()
     Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         PunchDots(states)
         Spacer(Modifier.width(7.dp))

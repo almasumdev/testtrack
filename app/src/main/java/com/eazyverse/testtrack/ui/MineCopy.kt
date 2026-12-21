@@ -1,11 +1,14 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.closeTo
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.domain.timeLeft
 import java.time.Instant
 import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 /*
  * The words on a My reviews ticket. Each line has to fit beside the app's mark without wrapping,
@@ -25,14 +28,31 @@ internal fun mineStep(review: MyReview): Int =
 internal fun mineNext(
     review: MyReview,
     now: Instant = Instant.now(),
+    zone: ZoneId = ZoneId.systemDefault(),
 ): String =
     when (review.state) {
-        "claimed" -> if (review.held) "Paused: can't install" else "Install from Play"
+        "claimed" -> claimedLine(review, now, zone)
         "installed" -> if (review.isLive) liveUseLine(review, now) else "Use it for ${FeedRules.CLOSED_USE_SECONDS / 60} minutes"
         "used" -> if (review.isLive) "Review it on Play" else "Send feedback on Play"
         "checking" -> "Retake your screenshot"
         else -> ""
     }
+
+/** A review not installed yet: paused by a report, or where its hold on the slot stands. */
+private fun claimedLine(
+    review: MyReview,
+    now: Instant,
+    zone: ZoneId,
+): String {
+    if (review.held) return "Paused: can't install"
+    return when (val hold = review.slotHold(now)) {
+        is SlotHold.Held -> "Install by " + DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).format(hold.until.atZone(zone))
+        SlotHold.Over -> "Start again for a slot"
+        SlotHold.NoSlots -> "No slots left"
+        is SlotHold.WaitUntil -> "Try again tomorrow"
+        SlotHold.None -> "Install from Play"
+    }
+}
 
 /** Who has the review now, for one that is sent. */
 internal fun mineWaitingWith(review: MyReview): String = if (review.state == "disputed") "Members are deciding" else "With the developer"
@@ -69,8 +89,11 @@ internal fun mineDate(
     zone: ZoneId = ZoneId.systemDefault(),
 ): String? = instantOf(iso)?.let { shortDate(it, zone) }
 
-/** When a review in progress runs out. Only checking has a deadline the server sends so far. */
-internal fun mineDeadline(review: MyReview): Instant? = if (review.state == "checking") instantOf(review.checkBy) else null
+/** When a review in progress runs out: the new screenshot's due time, or the end of a running hold. */
+internal fun mineDeadline(
+    review: MyReview,
+    now: Instant = Instant.now(),
+): Instant? = if (review.state == "checking") instantOf(review.checkBy) else (review.slotHold(now) as? SlotHold.Held)?.until
 
 /** "2d left", "23h left", "40m left"; "Due now" once it has come. */
 internal fun shortLeft(
