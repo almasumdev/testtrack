@@ -111,7 +111,7 @@ private fun TtTokens.scheme(): ColorScheme {
  *
  * It was always dark, which suited a tool opened at the same hour every evening and nobody else.
  * The palette it follows now was built and checked in both: the phone's own setting decides,
- * unless Light or Dark was chosen on the You page (see ThemeChoice).
+ * unless Light or Dark was chosen in Settings (see ThemeChoice).
  */
 @Composable
 fun TestTrackTheme(
@@ -139,6 +139,9 @@ fun TestTrackTheme(
         LocalTokens provides tokens,
         LocalStatusColors provides tokens.status(),
     ) {
-        MaterialTheme(colorScheme = tokens.scheme(), typography = TtTypography, content = content)
+        // The shared kit's colours and type outside, the app's own Material theme inside.
+        TestTrackKitTheme(darkTheme) {
+            MaterialTheme(colorScheme = tokens.scheme(), typography = TtTypography, content = content)
+        }
     }
 }

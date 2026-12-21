@@ -22,20 +22,53 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eazyverse.testtrack.ui.theme.Tt
+
+/**
+ * The Edit profile dialog on [vm], for the You page's face and the row in Settings. [onClose] is told
+ * once a save went through, also when the phone was turned while it was on its way.
+ */
+@Composable
+internal fun EditProfile(
+    vm: MeViewModel,
+    onClose: () -> Unit,
+) {
+    val context = LocalContext.current
+    var saving by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(vm.busy) {
+        if (saving && !vm.busy) {
+            saving = false
+            if (vm.message == null) onClose()
+        }
+    }
+    MeEditDialog(
+        name = vm.profile?.displayName.orEmpty(),
+        photo = vm.profile?.photoUrl.orEmpty(),
+        busy = vm.busy,
+        error = vm.message,
+        onSave = { name, photo ->
+            saving = true
+            vm.save(context, name, photo, onDone = onClose)
+        },
+        onDismiss = onClose,
+    )
+}
 
 /**
  * Changing how you appear to everybody else.
@@ -59,7 +92,7 @@ fun MeEditDialog(
     onSave: (String, Bitmap?) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var typed by remember { mutableStateOf(name) }
+    var typed by rememberSaveable { mutableStateOf(name) }
     // Picked, then framed: the photo goes to the crop first and only the square comes back here.
     var framing by remember { mutableStateOf<Uri?>(null) }
     var picked by remember { mutableStateOf<Bitmap?>(null) }

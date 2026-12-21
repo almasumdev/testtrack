@@ -38,6 +38,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.composables.icons.lucide.Lucide
@@ -122,7 +123,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) openChat.value = intent?.getStringExtra(EXTRA_OPEN_CHAT)
         intent?.removeExtra(EXTRA_OPEN_CHAT)
         setContent {
-            // The theme chosen on the You page, or the phone's own. See [ThemeChoice].
+            // The theme chosen in Settings, or the phone's own. See [ThemeChoice].
             TestTrackTheme(darkTheme = ThemeChoice.isDark(isSystemInDarkTheme())) {
                 Surface(Modifier.fillMaxSize(), color = Tt.colors.bg) {
                     // Edge-to-edge is mandatory from Android 15. Every pushed screen takes the safe
@@ -302,7 +303,7 @@ private fun NotConfigured() {
 @Composable
 fun AppNav(
     openCrew: MutableState<Boolean> = remember { mutableStateOf(false) },
-    /** An optional update for the header's button; null when Play has none. */
+    /** An optional update, for the header's button and Settings; null when Play has none. */
     update: UpdateOffer? = null,
     /** The crew whose chat a tapped notification asked for. */
     openChat: MutableState<String?> = remember { mutableStateOf(null) },
@@ -331,6 +332,45 @@ fun AppNav(
             }
         }
 
+    // `replace` pops everything above the graph root, so neither Settings nor the shell survives
+    // underneath a signed-out app for Back to land on.
+    val signOut: () -> Unit = {
+        scope.launch {
+            // Before the session goes: the request needs it.
+            PushRepo.forgetOnServer()
+            AuthRepo.signOut()
+            Session.signOut()
+            CrewFeedbackUploads.clear()
+            // The pictures still waiting stay: they are that account's proof, and go when it signs back in.
+            // Back to the app rather than out of it: there is something worth looking at signed out,
+            // and a sign-in screen would be taking the app away as a punishment.
+            nav.replace(Routes.HOME)
+        }
+    }
+
+    // One restart dialog for the header and Settings, whichever is showing.
+    val here by nav.currentBackStackEntryAsState()
+    var restartAsking by remember { mutableStateOf(false) }
+    ProvideUpdateOffer(
+        update,
+        onAsking = { restartAsking = it },
+        mayAsk = here?.destination?.route.let { it == Routes.HOME || it == Routes.SETTINGS },
+    ) {
+        AppPages(nav, start, openCrew, openCircle, restartAsking = { restartAsking }, onSignOut = signOut)
+    }
+    OpenChatOnTap(nav, openChat)
+}
+
+/** Every page, each handed what it needs from [AppNav]. */
+@Composable
+private fun AppPages(
+    nav: NavHostController,
+    start: String,
+    openCrew: MutableState<Boolean>,
+    openCircle: MutableState<Boolean>,
+    restartAsking: () -> Boolean,
+    onSignOut: () -> Unit,
+) {
     NavHost(navController = nav, startDestination = start) {
         composable(Routes.ONBOARDING) {
             Inset {
@@ -343,12 +383,10 @@ fun AppNav(
 
         composable(Routes.HOME) {
             MainShell(
-                update = update,
+                restartAsking = restartAsking,
                 onReview = { nav.push(Routes.review(it)) },
                 onCheck = { nav.push(Routes.check(it)) },
-                onOpenAbout = { nav.push(Routes.ABOUT) },
-                onOpenBlocked = { nav.push(Routes.BLOCKED) },
-                onOpenInvites = { nav.push(Routes.INVITES) },
+                onOpenSettings = { nav.push(Routes.SETTINGS) },
                 onOpenCrew = { nav.push(Routes.crew(it)) },
                 onOpenChat = { nav.push(Routes.crewChat(it)) },
                 onOpenPrivate = { nav.push(PrivateRoutes.test(it)) },
@@ -358,25 +396,6 @@ fun AppNav(
                 onSeat = { nav.push(Routes.crewSeat(it)) },
                 openCrew = openCrew,
                 openCircle = openCircle,
-                // The same teardown the other two do, and for the same reason: `replace` pops
-                // everything above the graph root, so the shell does not survive underneath a
-                // signed-out profile for Back to land on.
-                onSignOut = {
-                    scope.launch {
-                        // Before the session goes: the request needs it.
-                        PushRepo.forgetOnServer()
-                        AuthRepo.signOut()
-                        Session.signOut()
-                        CrewFeedbackUploads.clear()
-                        // The pictures still waiting stay: they are that account's proof, and go when it signs back in.
-                        // Back to the app rather than out of it. There is something worth looking at
-                        // signed out now, so sending somebody to a sign-in screen for choosing to
-                        // sign out would be taking the app away as a punishment.
-                        nav.replace(Routes.HOME)
-                    }
-                },
-                // Pushed, not replaced: whoever asked was standing on a tab and wants to end up
-                // back on it with the thing they wanted finally on it.
             )
         }
 
@@ -449,36 +468,12 @@ fun AppNav(
         appRoutes(nav, openCrew, openCircle)
         chatRoutes(nav)
         privateRoutes(nav)
+        settingsRoute(nav, openCrew, onSignOut)
 
         composable(Routes.ABOUT) {
             Inset { AboutScreen(onBack = { nav.popBackStack() }) }
         }
     }
-    OpenChatOnTap(nav, openChat)
-}
-
-/**
- * Navigate forward and drop everything behind, so Back never re-enters a finished step.
- *
- * Pops up to the graph, **exclusive**: every destination above the root goes, the root graph
- * entry stays. Both halves matter, and both were wrong before:
- *
- *  - Popping up to the *start destination* only works once. The first replace removes it, and
- *    every later `popUpTo` then names a destination no longer on the stack, matches nothing, and
- *    pops nothing, so finishing setup left `[SETUP, HOME]` and Back went back to setup.
- *  - Popping the graph *inclusive* takes the controller's own entry with it, leaving nothing to
- *    return to, and the activity finishes.
- */
-private fun NavHostController.replace(route: String) {
-    navigate(route) {
-        popUpTo(graph.id) { inclusive = false }
-        launchSingleTop = true
-    }
-}
-
-/** Forward, keeping what is behind. Single-top so a double tap cannot stack the same screen. */
-internal fun NavHostController.push(route: String) {
-    navigate(route) { launchSingleTop = true }
 }
 
 /** The safe drawing inset, for every screen that is not the tab shell. */

@@ -22,13 +22,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.composables.icons.lucide.ArrowUpRight
 import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
- * Settings rows and the groups they stand in. Split from Garden.kt, which holds the other shared
+ * Rows and the groups they stand in, on the pages that do not use the kit's (SettingsScreen.kt does). Split from Garden.kt, which holds the other shared
  * pieces the screens are built from.
  */
 
@@ -68,12 +67,6 @@ enum class RowEnd {
     /** A chevron whenever the row can be tapped. */
     AUTO,
 
-    /** Opens a page or a sheet in the app: a chevron. */
-    PAGE,
-
-    /** Leaves the app, for the browser, Play, the phone's settings or mail: an arrow up and out. */
-    OUT,
-
     /** Does its job right here: no mark. */
     NONE,
 }
@@ -84,8 +77,7 @@ enum class RowEnd {
  * A hairline tile ([tileFrame]), the same as the record cards on the You page: the page colour
  * inside a 1dp card line, 14 corners, and the tile's own ripple when pressed. 60 points at the
  * least. [end] says where a tap goes ([RowEnd]). A row with a state says it in its [subtitle].
- * [danger] turns the title and the tile red and drops the end mark; [trailing] replaces the end
- * mark with anything else, such as a switch. [chosen] is a picker's chosen row, marked the one way
+ * [trailing] replaces the end mark with anything else, such as a switch. [chosen] is a picker's chosen row, marked the one way
  * every picker marks it: the soft accent wash and a bolder title, with the check as its [trailing].
  */
 @Composable
@@ -95,7 +87,6 @@ fun TileRow(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     end: RowEnd = RowEnd.AUTO,
-    danger: Boolean = false,
     trailing: (@Composable () -> Unit)? = null,
     /** A subtitle with styling in it, such as the gold stars in the rating row. Wins over [subtitle]. */
     subtitleRich: AnnotatedString? = null,
@@ -110,9 +101,8 @@ fun TileRow(
     val t = Tt.colors
     val mark =
         when {
-            danger || trailing != null -> null
-            end == RowEnd.PAGE || (end == RowEnd.AUTO && onClick != null) -> Lucide.ChevronRight
-            end == RowEnd.OUT -> Lucide.ArrowUpRight
+            trailing != null -> null
+            end == RowEnd.AUTO && onClick != null -> Lucide.ChevronRight
             else -> null
         }
     Row(
@@ -124,7 +114,7 @@ fun TileRow(
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (leading != null) leading() else IconTile(icon, size = 36.dp, danger = danger, corner = 11.dp, glyph = 19.dp)
+        if (leading != null) leading() else IconTile(icon, size = 36.dp, corner = 11.dp, glyph = 19.dp)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             // One line each, so every row is the same height and a long line is cut, not wrapped.
@@ -132,7 +122,7 @@ fun TileRow(
                 title,
                 style = TextStyles.SettingTitle,
                 fontWeight = if (chosen) FontWeight.Bold else FontWeight.SemiBold,
-                color = if (danger) t.bad else t.text,
+                color = t.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

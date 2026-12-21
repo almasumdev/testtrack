@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -26,16 +25,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -43,42 +39,31 @@ import com.composables.icons.lucide.CalendarDays
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
-import com.eazyverse.testtrack.BuildConfig
-import com.eazyverse.testtrack.Config
-import com.eazyverse.testtrack.domain.InviteRow
+import com.composables.icons.lucide.Settings
 import com.eazyverse.testtrack.net.ApiProfile
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.DebugSwitches
-import com.eazyverse.testtrack.viewmodel.InviteViewModel
-import kotlinx.coroutines.launch
+import mkit.ui.Kit
+import mkit.ui.KitRow
+import mkit.ui.RowTrailing
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 
 /**
- * Current account identity, activity figures and settings, backed by the API.
+ * The You page: who this account is, what it has done, and the way to [SettingsScreen].
  */
 @Composable
 fun MeScreen(
-    onSignOut: () -> Unit,
+    onSettings: () -> Unit,
     onSignIn: () -> Unit = {},
-    /** Whether notifications are allowed, read live by the shell; shown on the Notifications row. */
-    notifications: Boolean = false,
-    onAbout: () -> Unit = {},
-    onBlocked: () -> Unit = {},
-    onInvites: () -> Unit = {},
     vm: MeViewModel = viewModel(),
-    invite: InviteViewModel = viewModel(),
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var editing by remember { mutableStateOf(false) }
-    var signingOut by remember { mutableStateOf(false) }
+    var editing by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) { vm.load(context) }
-    LaunchedEffect(vm.signedOut) { if (!vm.signedOut) invite.load(context) }
     WhileShown(onShow = { vm.startLive(context) }, onHide = vm::stopLive)
 
     val membership = rememberMembership()
-    val links = LocalUriHandler.current
 
     MeBody(
         profile = vm.profile,
@@ -91,19 +76,9 @@ fun MeScreen(
                 editing = true
             }
         },
-        // Asked first: one tap on the last row of the page should not end the session.
-        onSignOut = { signingOut = true },
+        onSettings = onSettings,
         onSignIn = onSignIn,
-        notifications = notifications,
-        onAbout = onAbout,
-        onBlocked = onBlocked,
-        invite = invite.row,
-        onInvite = { scope.launch { shareInviteLink(context, invite, signedIn = !vm.signedOut) } },
-        onInvites = onInvites,
         onRetry = { vm.load(context) },
-        group = membership.member,
-        // Joined, it opens the group itself; otherwise the check, and the way to join.
-        onGroup = { if (membership.member) links.openUri(Config.GROUP_URL) else membership.startJoin() },
         debug = {
             if (DebugSwitches.visible) {
                 MeDebug(
@@ -118,30 +93,7 @@ fun MeScreen(
         },
     )
 
-    if (editing) {
-        MeEditDialog(
-            name = vm.profile?.displayName.orEmpty(),
-            photo = vm.profile?.photoUrl.orEmpty(),
-            busy = vm.busy,
-            error = vm.message,
-            onSave = { name, photo -> vm.save(context, name, photo) { editing = false } },
-            onDismiss = { editing = false },
-        )
-    }
-
-    if (signingOut) {
-        Ask(
-            title = "Sign out?",
-            body = "Your crews, reviews and tix stay on your account.",
-            confirm = "Sign out",
-            destructive = true,
-            onConfirm = {
-                signingOut = false
-                onSignOut()
-            },
-            onDismiss = { signingOut = false },
-        )
-    }
+    if (editing) EditProfile(vm, onClose = { editing = false })
 }
 
 /** The profile, drawn. Handed its values, so a signed-out or empty account is testable too. */
@@ -151,22 +103,14 @@ fun MeBody(
     offline: Boolean = false,
     signedOut: Boolean = false,
     onEdit: () -> Unit = {},
-    onSignOut: () -> Unit = {},
+    onSettings: () -> Unit = {},
     onSignIn: () -> Unit = {},
-    notifications: Boolean = false,
-    onAbout: () -> Unit = {},
-    onBlocked: () -> Unit = {},
-    group: Boolean = false,
-    onGroup: () -> Unit = {},
-    invite: InviteRow? = null,
-    onInvite: () -> Unit = {},
-    onInvites: () -> Unit = {},
     onRetry: () -> Unit = {},
-    /** Under the settings, for the debug section; nothing in a release build. */
+    /** Under the Settings row, for the debug section; nothing in a release build. */
     debug: @Composable () -> Unit = {},
 ) {
     if (signedOut) {
-        // The sign-in ask, then what needs no account: About, rating and feedback, and the version.
+        // The sign-in ask, then Settings, which holds what needs no account.
         val list = rememberLazyListState()
         LazyColumn(
             Modifier.fillMaxSize().scrollEdgeFade(list),
@@ -175,7 +119,7 @@ fun MeBody(
         ) {
             item {
                 // At its own height rather than a share of the screen, which cut the button in
-                // half on a short phone; the settings follow straight after.
+                // half on a short phone; the Settings row follows straight after.
                 RobotState(
                     Prop.Lock,
                     "Sign in to see your profile",
@@ -185,9 +129,7 @@ fun MeBody(
                     fill = false,
                 )
             }
-            item { AppearanceGroup() }
-            item { SupportGroup(onAbout, invite, onInvite) }
-            item { VersionLine() }
+            item { SettingsRow("Theme, help and feedback", onSettings) }
         }
         return
     }
@@ -196,7 +138,7 @@ fun MeBody(
         RobotOffline("Your record didn't load", onRetry = onRetry)
         return
     }
-    // Until it arrives the account rows are already there; only the person and figures shimmer.
+    // Until it arrives the Settings row is already there; only the person and figures shimmer.
     val shown = profile.takeUnless { DebugLooks.holdLoading }
 
     val list = rememberLazyListState()
@@ -220,23 +162,25 @@ fun MeBody(
                 )
             }
         }
-        item {
-            MeSettings(
-                onEdit = onEdit,
-                onSignOut = onSignOut,
-                group = group,
-                onGroup = onGroup,
-                notifications = notifications,
-                onAbout = onAbout,
-                onBlocked = onBlocked,
-                invite = invite,
-                onInvite = onInvite,
-                onInvites = onInvites,
-            )
-        }
+        item { SettingsRow("Theme, notifications, help, account", onSettings) }
         item { debug() }
-        item { VersionLine() }
     }
+}
+
+/** The one way to [SettingsScreen], a step under what is above it. [holds] says what is in there. */
+@Composable
+private fun SettingsRow(
+    holds: String,
+    onClick: () -> Unit,
+) {
+    KitRow(
+        title = "Settings",
+        modifier = Modifier.padding(top = Kit.space.sectionTop),
+        subtitle = holds,
+        icon = Lucide.Settings,
+        trailing = RowTrailing.Chevron,
+        onClick = onClick,
+    )
 }
 
 /**
@@ -293,15 +237,15 @@ private fun Who(
                 profile.displayName.ifBlank { profile.email.substringBefore('@') },
                 style = TextStyles.ProfileName,
                 fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                maxLines = 1, // mkit-ui: data
+                overflow = TextOverflow.Ellipsis, // mkit-ui: data
             )
             Text(
                 profile.email,
                 style = TextStyles.ProfileEmail,
                 color = t.text3,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                maxLines = 1, // mkit-ui: data
+                overflow = TextOverflow.Ellipsis, // mkit-ui: data
             )
             Spacer(Modifier.height(8.dp))
             FlowRow(
@@ -334,20 +278,9 @@ private fun localTime(zone: String): String? =
         .takeIf { it.isNotBlank() && zone.contains('/') }
         ?.let { "$it time" }
 
-/** Under the version at the foot of the page: twice the gutter, so it does not sit on the dock. */
+/** The space over and under each heading on the You page. */
+internal val MeHeadingTop = 22.dp
+internal val MeHeadingBottom = 8.dp
+
+/** At the foot of the page: twice the gutter, so the last row does not sit on the dock. */
 private val FootRoom = Gutter * 2
-
-/** The version line's words: 12 on 16, medium. */
-private val VersionStyle = tileStyle(12f, 16f, FontWeight.Medium)
-
-/** The running version, quietly, at the foot: the short form only. */
-@Composable
-private fun VersionLine() {
-    Text(
-        "v${BuildConfig.VERSION_NAME}",
-        Modifier.fillMaxWidth().padding(top = 18.dp),
-        style = VersionStyle,
-        color = Tt.colors.text4,
-        textAlign = TextAlign.Center,
-    )
-}

@@ -41,7 +41,7 @@ private val PREVIEW_INFO =
     )
 
 /**
- * The You page's invite row. The link and its terms come from the server, and a failure here is
+ * The invite row in Settings. The link and its terms come from the server, and a failure here is
  * quiet: the row falls back to the plain share, which needs no account.
  */
 class InviteViewModel : ViewModel() {

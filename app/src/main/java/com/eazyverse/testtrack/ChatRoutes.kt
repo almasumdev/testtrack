@@ -45,7 +45,7 @@ internal fun NavGraphBuilder.chatRoutes(nav: NavHostController) {
     }
 
     composable(Routes.INVITES) { entry ->
-        // The You page's invite model, borrowed so the figures and terms are already loaded.
+        // The invite model Settings uses, kept on the home entry, so the figures and terms are already loaded.
         val home = remember(entry) { runCatching { nav.getBackStackEntry(Routes.HOME) }.getOrNull() ?: entry }
         val invite: InviteViewModel = viewModel(home)
         Inset { InvitesScreen(onBack = { nav.popBackStack() }, invite = invite) }

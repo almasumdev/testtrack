@@ -85,14 +85,9 @@ enum class MainTab(
  */
 @Composable
 fun MainShell(
-    /** An optional update for the header's button; null when Play has none. */
-    update: UpdateOffer? = null,
     onReview: (String) -> Unit,
-    onSignOut: () -> Unit,
     onCheck: (String) -> Unit = {},
-    onOpenAbout: () -> Unit = {},
-    onOpenBlocked: () -> Unit = {},
-    onOpenInvites: () -> Unit = {},
+    onOpenSettings: () -> Unit = {},
     /** A crew's own page, its chat from the chat mark on its tile, and a private test's page. */
     onOpenCrew: (String) -> Unit = {},
     onOpenChat: (String) -> Unit = {},
@@ -109,6 +104,8 @@ fun MainShell(
     openCrew: MutableState<Boolean> = remember { mutableStateOf(false) },
     /** Set by the seat screen's Open Circle. */
     openCircle: MutableState<Boolean> = remember { mutableStateOf(false) },
+    /** Whether the restart dialog is up, so no other opens over it. See [ProvideUpdateOffer]. */
+    restartAsking: () -> Boolean = { false },
     hudVm: HudViewModel = viewModel(),
 ) {
     val context = LocalContext.current
@@ -154,17 +151,6 @@ fun MainShell(
         if (openCircle.value) show(MainTab.CIRCLE)
         openCrew.value = false
         openCircle.value = false
-    }
-
-    // Whether notifications are allowed can change in Settings while the app is away.
-    val lifecycleOwner = LocalLifecycleOwner.current
-    DisposableEffect(lifecycleOwner) {
-        val observer =
-            LifecycleEventObserver { _, event ->
-                if (event == Lifecycle.Event.ON_RESUME) Session.refreshNotifications(context)
-            }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     val askForFeedback: () -> Unit = {
@@ -221,11 +207,10 @@ fun MainShell(
     // The how-to popup (HowToWelcomeHost.kt). Circle fills in its state; the rest are the other
     // things that can be up, which it never opens over.
     val howTo = remember { HowToWelcomeState() }
-    var restartAsking by remember { mutableStateOf(false) }
     // A crew seat on the account: the header's open crew, or any crew this account has a seat in.
     val seated = hudVm.openCrew != null || crews.crews.any { it.mine != null }
     HowToWelcomeHost(howTo, seated) {
-        ratingAsk || asking != null || restartAsking || adding || seating || pickingFeedback
+        ratingAsk || asking != null || restartAsking() || adding || seating || pickingFeedback
     }
 
     // A value moment earned an ask: a beat for the screen to settle,
@@ -266,164 +251,157 @@ fun MainShell(
 
     val density = LocalDensity.current
     var dockHeight by remember { mutableStateOf(0.dp) }
-    // The update's offer for the header and the You page, and the restart dialog behind both.
-    ProvideUpdateOffer(update, onAsking = { restartAsking = it }) {
-        Backdrop {
-            Scaffold(
-                // The status bar and the sides only. The bottom is left to the dock, which lifts itself
-                // over the navigation bar, so the page can run under both.
-                modifier =
-                    Modifier.windowInsetsPadding(
-                        WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
-                    ),
-                // Clear, so the exchange-pattern ground under the whole shell shows through; see [Backdrop].
-                containerColor = Color.Transparent,
-                // Above all five tabs rather than inside any of them, because it belongs to the account
-                // and not to a screen. The two tabbed screens keep their own controls and now sit under
-                // this rather than beside it.
-                topBar = {
-                    TopHud(
-                        signedIn = !hudVm.signedOut,
-                        level = hudVm.level,
-                        intoLevel = hudVm.intoLevel,
-                        forNext = hudVm.forNext,
-                        tix = hudVm.tix,
-                        openCrew = hudVm.openCrew,
-                        openTaken = hudVm.openTaken,
-                        openSeats = hudVm.openSeats,
-                        onSignIn = { asking = StartReason },
-                        onOpenYou = { show(MainTab.PROFILE) },
-                        update = LocalUpdateOffer.current,
-                    )
-                },
-                // No bottom bar slot: the dock floats over the page below, and the page runs to the
-                // bottom edge under it and under the system bar. Lists make room with [dockRoom].
-                contentWindowInsets = WindowInsets(0, 0, 0, 0),
-            ) { padding ->
-                Box(
-                    Modifier
-                        .fillMaxSize()
-                        .padding(top = padding.calculateTopPadding()),
-                ) {
-                    CompositionLocalProvider(LocalDockRoom provides dockHeight) {
-                        // Fade through rather than cut or cross-fade: the old page goes first, then the new
-                        // one comes in, so two pages' tabs and headings never sit on top of each other.
-                        AnimatedContent(
-                            tab,
-                            transitionSpec = fadeThrough(),
-                            label = "page",
-                        ) { page ->
-                            // Drawn again when the account changes, so a tab signed in to from its
-                            // own sheet reads itself again instead of still offering Sign in.
-                            key(Session.signedIn) {
-                                when (page) {
-                                    MainTab.CIRCLE ->
-                                        FeedScreen(
-                                            onReview = onReview,
-                                            onCheck = onCheck,
-                                            onLoaded = { answered, involved ->
-                                                howTo.feedAnswered = answered
-                                                howTo.feedInvolved = involved
-                                            },
-                                            onNotifyOffer = { howTo.feedNotifyOffer = it },
-                                            // Which app, from My apps. Signed out, sign in first and then
-                                            // the same: a request is always for an app on My apps, which
-                                            // always has its icon.
-                                            onAsk = askForFeedback,
-                                            onSignInToReview = {
-                                                asking = ReviewAppsReason
-                                            },
-                                            onSignIn = {
-                                                asking = WaitingReason
-                                            },
-                                        )
+    Backdrop {
+        Scaffold(
+            // The status bar and the sides only. The bottom is left to the dock, which lifts itself
+            // over the navigation bar, so the page can run under both.
+            modifier =
+                Modifier.windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
+                ),
+            // Clear, so the exchange-pattern ground under the whole shell shows through; see [Backdrop].
+            containerColor = Color.Transparent,
+            // Above all five tabs rather than inside any of them, because it belongs to the account
+            // and not to a screen. The two tabbed screens keep their own controls and now sit under
+            // this rather than beside it.
+            topBar = {
+                TopHud(
+                    signedIn = !hudVm.signedOut,
+                    level = hudVm.level,
+                    intoLevel = hudVm.intoLevel,
+                    forNext = hudVm.forNext,
+                    tix = hudVm.tix,
+                    openCrew = hudVm.openCrew,
+                    openTaken = hudVm.openTaken,
+                    openSeats = hudVm.openSeats,
+                    onSignIn = { asking = StartReason },
+                    onOpenYou = { show(MainTab.PROFILE) },
+                    update = LocalUpdateOffer.current,
+                )
+            },
+            // No bottom bar slot: the dock floats over the page below, and the page runs to the
+            // bottom edge under it and under the system bar. Lists make room with [dockRoom].
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        ) { padding ->
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .padding(top = padding.calculateTopPadding()),
+            ) {
+                CompositionLocalProvider(LocalDockRoom provides dockHeight) {
+                    // Fade through rather than cut or cross-fade: the old page goes first, then the new
+                    // one comes in, so two pages' tabs and headings never sit on top of each other.
+                    AnimatedContent(
+                        tab,
+                        transitionSpec = fadeThrough(),
+                        label = "page",
+                    ) { page ->
+                        // Drawn again when the account changes, so a tab signed in to from its
+                        // own sheet reads itself again instead of still offering Sign in.
+                        key(Session.signedIn) {
+                            when (page) {
+                                MainTab.CIRCLE ->
+                                    FeedScreen(
+                                        onReview = onReview,
+                                        onCheck = onCheck,
+                                        onLoaded = { answered, involved ->
+                                            howTo.feedAnswered = answered
+                                            howTo.feedInvolved = involved
+                                        },
+                                        onNotifyOffer = { howTo.feedNotifyOffer = it },
+                                        // Which app, from My apps. Signed out, sign in first and then
+                                        // the same: a request is always for an app on My apps, which
+                                        // always has its icon.
+                                        onAsk = askForFeedback,
+                                        onSignInToReview = {
+                                            asking = ReviewAppsReason
+                                        },
+                                        onSignIn = {
+                                            asking = WaitingReason
+                                        },
+                                    )
 
-                                    MainTab.GROUPS -> {
-                                        // The Open tab's join steps ask whether there is a closed app, so My apps is read here too.
-                                        LaunchedEffect(Unit) { apps.load(context) }
-                                        CrewScreen(
-                                            vm = crews,
-                                            onOpenCrew = onOpenCrew,
-                                            onOpenChat = onOpenChat,
-                                            onOpenPrivate = onOpenPrivate,
-                                            myApps = apps.apps.takeIf { it.isNotEmpty() || !apps.loading },
-                                            onAddApp = onAddApp,
-                                            onOpenCircle = { show(MainTab.CIRCLE) },
-                                            // Signed in and on the testers group already: which app goes in.
-                                            onAddToCrew = {
-                                                apps.load(context)
-                                                seating = true
-                                            },
-                                            onSignIn = {
-                                                asking = JoinCrewReason
-                                            },
-                                        )
-                                    }
-                                    MainTab.APPS ->
-                                        AppsScreen(
-                                            onOpenApp = onOpenApp,
-                                            onAddApp = onAddApp,
-                                            vm = apps,
-                                            onSignIn = {
-                                                asking = MyAppsReason
-                                            },
-                                        )
-
-                                    MainTab.PROFILE ->
-                                        MeScreen(
-                                            onSignOut = onSignOut,
-                                            notifications = Session.notificationsGranted,
-                                            onAbout = onOpenAbout,
-                                            onBlocked = onOpenBlocked,
-                                            onInvites = onOpenInvites,
-                                            onSignIn = {
-                                                asking = RecordReason
-                                            },
-                                        )
+                                MainTab.GROUPS -> {
+                                    // The Open tab's join steps ask whether there is a closed app, so My apps is read here too.
+                                    LaunchedEffect(Unit) { apps.load(context) }
+                                    CrewScreen(
+                                        vm = crews,
+                                        onOpenCrew = onOpenCrew,
+                                        onOpenChat = onOpenChat,
+                                        onOpenPrivate = onOpenPrivate,
+                                        myApps = apps.apps.takeIf { it.isNotEmpty() || !apps.loading },
+                                        onAddApp = onAddApp,
+                                        onOpenCircle = { show(MainTab.CIRCLE) },
+                                        // Signed in and on the testers group already: which app goes in.
+                                        onAddToCrew = {
+                                            apps.load(context)
+                                            seating = true
+                                        },
+                                        onSignIn = {
+                                            asking = JoinCrewReason
+                                        },
+                                    )
                                 }
+                                MainTab.APPS ->
+                                    AppsScreen(
+                                        onOpenApp = onOpenApp,
+                                        onAddApp = onAddApp,
+                                        vm = apps,
+                                        onSignIn = {
+                                            asking = MyAppsReason
+                                        },
+                                    )
+
+                                MainTab.PROFILE ->
+                                    MeScreen(
+                                        onSettings = onOpenSettings,
+                                        onSignIn = {
+                                            asking = RecordReason
+                                        },
+                                    )
                             }
                         }
                     }
                 }
             }
-
-            MainAddMenu(
-                visible = adding,
-                bottom = dockHeight,
-                onAddApp = {
-                    if (Session.signedIn) {
-                        onAddApp()
-                    } else {
-                        afterSignIn = onAddApp
-                        asking = AddAppReason
-                    }
-                },
-                onAsk = askForFeedback,
-                onTakeSeat = {
-                    crews.showTab(CrewPhase.OPEN)
-                    show(MainTab.GROUPS)
-                },
-                onDismiss = { adding = false },
-            )
-            MainBar(
-                tab,
-                { next ->
-                    adding = false
-                    show(next)
-                },
-                Modifier
-                    .align(Alignment.BottomCenter)
-                    .onSizeChanged { dockHeight = with(density) { it.height.toDp() } - DockTop }
-                    .snackFloor(),
-                onAdd = { adding = !adding },
-                addExpanded = adding,
-                counts =
-                    counts.actions?.let {
-                        mapOf(MainTab.CIRCLE to it.circle, MainTab.GROUPS to it.crew, MainTab.APPS to it.apps)
-                    } ?: emptyMap(),
-                dots = if (counts.crewChat > 0) setOf(MainTab.GROUPS) else emptySet(),
-            )
         }
+
+        MainAddMenu(
+            visible = adding,
+            bottom = dockHeight,
+            onAddApp = {
+                if (Session.signedIn) {
+                    onAddApp()
+                } else {
+                    afterSignIn = onAddApp
+                    asking = AddAppReason
+                }
+            },
+            onAsk = askForFeedback,
+            onTakeSeat = {
+                crews.showTab(CrewPhase.OPEN)
+                show(MainTab.GROUPS)
+            },
+            onDismiss = { adding = false },
+        )
+        MainBar(
+            tab,
+            { next ->
+                adding = false
+                show(next)
+            },
+            Modifier
+                .align(Alignment.BottomCenter)
+                .onSizeChanged { dockHeight = with(density) { it.height.toDp() } - DockTop }
+                .snackFloor(),
+            onAdd = { adding = !adding },
+            addExpanded = adding,
+            counts =
+                counts.actions?.let {
+                    mapOf(MainTab.CIRCLE to it.circle, MainTab.GROUPS to it.crew, MainTab.APPS to it.apps)
+                } ?: emptyMap(),
+            dots = if (counts.crewChat > 0) setOf(MainTab.GROUPS) else emptySet(),
+        )
     }
 
     if (pickingFeedback) {
