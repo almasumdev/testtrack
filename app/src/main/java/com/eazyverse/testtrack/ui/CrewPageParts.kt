@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -212,14 +213,17 @@ internal fun DayMeter(
     }
 }
 
-/** What the two ends of a meter say, small and quiet. */
+/**
+ * What the two ends of a meter say, small and quiet. When both don't fit on one line, at large
+ * text, the right one goes under the left, so neither is squeezed until its words break.
+ */
 @Composable
 internal fun MeterLabels(
     start: String,
     end: String,
 ) {
-    Row(Modifier.fillMaxWidth().padding(top = 6.dp)) {
-        Text(start, Modifier.weight(1f), style = TextStyles.SmallLine, color = Tt.colors.text4)
+    FlowRow(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+        Text(start, style = TextStyles.SmallLine, color = Tt.colors.text4)
         Text(end, style = TextStyles.SmallLine, color = Tt.colors.text4)
     }
 }
