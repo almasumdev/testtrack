@@ -4,19 +4,18 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,10 +24,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.vector.VectorGroup
 import androidx.compose.ui.graphics.vector.VectorPath
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.MultiContentMeasurePolicy
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
@@ -36,17 +38,19 @@ import com.composables.icons.lucide.X
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.ui.theme.Tt
 
-/** Material's own padding at each end of its top bar, before the 48dp buttons. */
+/** The padding at each end of the bar, before the 48dp buttons. */
 private val BarPadding = 4.dp
 
 /**
- * The bar's own height, Material's small top bar. A subtitle never adds to it: with one, the title
- * drops from 22/28 to 20/24 and the subtitle takes 12.5/16 under it, 40dp of type in the same 64dp.
+ * The bar's least height, the UI standard's 48. One line of the 20/24 title stands in it with 12 over
+ * and under, and a title with a 12.5/16 subtitle with 4. Longer or larger text makes the bar taller.
  */
-private val BarHeight = TopAppBarDefaults.TopAppBarExpandedHeight
+private val BarHeight = 48.dp
+private val TitleRoom = 12.dp
+private val SubtitledRoom = 4.dp
 
-/** The title over a subtitle, and the subtitle: single lines, tight, so both sit inside [BarHeight]. */
-private val TitleOver = tileStyle(20f, 24f, FontWeight.Bold)
+/** The title, 20/24 bold on every page, and the line under it. Both wrap, never cut. */
+private val TitleStyle = tileStyle(20f, 24f, FontWeight.Bold)
 private val SubtitleQuiet = tileStyle(12.5f, 16f, FontWeight.Medium)
 private val SubtitleLoud = TextStyles.HintStyle
 
@@ -66,16 +70,14 @@ internal val BarEdge = 22.dp
 /**
  * The bar across the top of every page you go back from.
  *
- * Material's own top app bar, set up the way the review page's always was: transparent, no window
- * insets of its own (every page is already inset where it is routed, and the stock bar adding the
- * status bar again is what sat some arrows lower than others), a bold title, and anything extra
- * in the actions slot. Whatever ends the actions sits [BarEdge] from the right edge, the same as
- * the back arrow's glyph from the left: a pill by its own edge, an icon through [PageBarIcon],
- * which also moves out the empty room inside its button and glyph. The back mark is always
- * Material's arrow_back_ios_new, or Lucide's X in the same slot when [close] is set (a selection
- * to let go of).
+ * Clear, 48dp at the least, with no window insets of its own (every page is already inset where it is
+ * routed), a bold title that wraps in full, and anything extra in the actions slot. Large text makes
+ * it taller; when the title's longest word has no room beside the actions, they move under it.
+ * Whatever ends the actions sits [BarEdge] from the right edge, the same as the back arrow's glyph
+ * from the left: a pill by its own edge, an icon through [PageBarIcon], which also moves out the
+ * empty room inside its button and glyph. The back mark is always Material's arrow_back_ios_new, or
+ * Lucide's X in the same slot when [close] is set (a selection to let go of).
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PageBar(
     title: String,
@@ -85,7 +87,7 @@ fun PageBar(
     titleEnd: (@Composable () -> Unit)? = null,
     /** An X in place of the back arrow: the bar closes something on the page rather than leaving it. */
     close: Boolean = false,
-    /** One quiet line under the title, such as how long is left; the bar stays the same height. */
+    /** One quiet line under the title, such as how long is left; at normal text the bar stays 48. */
     subtitle: String? = null,
     subtitleTone: BarTone = BarTone.NORMAL,
     /** A figure at the bar's end, before [actions], such as "1 of 3" in a run of pages. */
@@ -94,55 +96,73 @@ fun PageBar(
     loading: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
-    TopAppBar(
-        modifier = modifier,
-        windowInsets = WindowInsets(0, 0, 0, 0),
-        expandedHeight = BarHeight,
-        title = {
-            when {
-                loading -> BarSkeleton()
-                subtitle != null ->
-                    Column {
-                        BarTitle(title, TitleOver, titleEnd)
-                        BarSubtitle(subtitle, subtitleTone)
+    val t = Tt.colors
+    Layout(
+        contents =
+            listOf(
+                {
+                    IconButton(onClick = onBack) {
+                        if (close) {
+                            Icon(Lucide.X, "Close", Modifier.size(24.dp), tint = t.text)
+                        } else {
+                            Icon(painterResource(R.drawable.ic_arrow_back_ios_new), "Back", tint = t.text)
+                        }
                     }
-                // Alone, the title keeps the bar's own titleLarge (22/28), as every page had it.
-                else -> BarTitle(title, null, titleEnd)
-            }
-        },
-        navigationIcon = {
-            IconButton(onClick = onBack) {
-                if (close) {
-                    Icon(Lucide.X, "Close", Modifier.size(24.dp))
-                } else {
-                    Icon(painterResource(R.drawable.ic_arrow_back_ios_new), "Back")
-                }
-            }
-        },
-        actions = {
-            Row(Modifier.padding(end = BarEdge - BarPadding), verticalAlignment = Alignment.CenterVertically) {
-                if (count != null) PageBarCount(count)
-                actions()
-            }
-        },
-        colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
+                },
+                {
+                    val room = if (loading || subtitle != null) SubtitledRoom else TitleRoom
+                    Column(Modifier.padding(start = 4.dp, top = room, bottom = room)) {
+                        if (loading) {
+                            BarSkeleton()
+                        } else {
+                            BarTitle(title, titleEnd)
+                            if (subtitle != null) BarSubtitle(subtitle, subtitleTone)
+                        }
+                    }
+                },
+                {
+                    Row(Modifier.padding(end = BarEdge - BarPadding), verticalAlignment = Alignment.CenterVertically) {
+                        CompositionLocalProvider(LocalContentColor provides t.text2) {
+                            if (count != null) PageBarCount(count)
+                            actions()
+                        }
+                    }
+                },
+            ),
+        modifier = modifier.fillMaxWidth().heightIn(min = BarHeight).padding(horizontal = BarPadding),
+        measurePolicy = BarPolicy,
     )
 }
+
+/** The back button, the title in the room left, and the actions at the end or, with no room, under the title. */
+private val BarPolicy =
+    MultiContentMeasurePolicy { (backs, titles, ends), constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val back = backs.first().measure(loose)
+        val end = ends.first().measure(loose)
+        val room = (constraints.maxWidth - back.width).coerceAtLeast(0)
+        // The least a text can be is its longest word, so a word is never broken to fit the actions.
+        val under = titles.first().minIntrinsicWidth(Constraints.Infinity) > room - end.width
+        val title = titles.first().measure(loose.copy(maxWidth = if (under) room else room - end.width))
+        val line = maxOf(constraints.minHeight, back.height, maxOf(title.height, if (under) 0 else end.height))
+        layout(constraints.maxWidth, line + if (under) end.height else 0) {
+            back.placeRelative(0, (line - back.height) / 2)
+            title.placeRelative(back.width, (line - title.height) / 2)
+            end.placeRelative(constraints.maxWidth - end.width, if (under) line else (line - end.height) / 2)
+        }
+    }
 
 @Composable
 private fun BarTitle(
     title: String,
-    style: TextStyle?,
     end: (@Composable () -> Unit)?,
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             title,
-            Modifier.weight(1f, fill = false),
-            style = style ?: LocalTextStyle.current,
-            fontWeight = FontWeight.Bold,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            Modifier.weight(1f, fill = false).semantics { heading() },
+            style = TitleStyle,
+            color = Tt.colors.text,
         )
         end?.invoke()
     }
@@ -164,8 +184,6 @@ private fun BarSubtitle(
                 BarTone.OK -> t.ok
                 BarTone.BAD -> t.bad
             },
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
     )
 }
 
@@ -186,7 +204,6 @@ fun PageBarCount(text: String) {
         text,
         style = tileStyle(14f, 18f, FontWeight.Bold).copy(fontFeatureSettings = "tnum"),
         color = Tt.colors.text2,
-        maxLines = 1,
     )
 }
 
