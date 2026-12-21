@@ -15,18 +15,18 @@
     <string name="dock_away">Away</string>
     <string name="dock_come_back">Come back</string>
     <string name="dock_come_back_to">Come back to %1$s</string>
-    <!-- A crew page's warning: the crew's apps still needed that are not on this phone. -->
+    <!-- A running crew's warning card: the apps still needed that are not on this phone. -->
     <plurals name="crew_missing_installs">
         <item quantity="one">%1$d app isn\'t on your phone yet</item>
         <item quantity="other">%1$d apps aren\'t on your phone yet</item>
     </plurals>
-    <plurals name="crew_missing_play_installs">
-        <item quantity="one">%1$d app still needs installing from Google Play</item>
-        <item quantity="other">%1$d apps still need installing from Google Play</item>
-    </plurals>
     <string name="crew_install">Install</string>
     <string name="crew_show_all">Show all %1$d</string>
     <string name="crew_show_fewer">Show fewer</string>
+    <!-- The lobby's list to install, and beside it how many are left: none here yet, or some here from elsewhere. -->
+    <string name="crew_install_these">Install these</string>
+    <string name="crew_not_installed">%1$d not installed yet</string>
+    <string name="crew_install_from_play">%1$d to install from Play</string>
     <!-- The Open tab's volunteer list: while it loads, when it can't, and when no crew is open. -->
     <string name="volunteer_loading">Looking for free spots…</string>
     <string name="volunteer_load_failed">The crews with free spots didn\'t load.</string>

@@ -90,16 +90,6 @@ fun CrewLobbyPhase(
             return@CrewList
         }
         block { LobbyHero(crew) }
-        if (missing.isNotEmpty()) {
-            block {
-                MissingInstallsCard(
-                    missing,
-                    actions.onInstall,
-                    Modifier.padding(top = 8.dp),
-                    sideloaded = missing.any { actions.sideloaded(it.packageName) },
-                )
-            }
-        }
         // Not in the first drawing: the way out before the first night, so a spot taken by mistake can be given back.
         if (crew.volunteer != null) {
             item { CrewHeading("Your part") }
@@ -115,8 +105,14 @@ fun CrewLobbyPhase(
             rows("ask", asked, { it.id }) { seat -> AskedRow(seat, actions, onSheet) }
         }
         if (install.isNotEmpty()) {
-            item { CrewHeading("Install these", if (crew.volunteer != null) "${install.size}" else null) }
-            rows("in", install, { it.id }) { seat -> InstallRow(seat, actions, onSheet) }
+            item {
+                InstallHeading(
+                    missing.size,
+                    sideloaded = missing.any { actions.sideloaded(it.packageName) },
+                    count = if (crew.volunteer != null) install.size else null,
+                )
+            }
+            rows("in", missingFirst(install, missing), { it.id }) { seat -> InstallRow(seat, actions, onSheet) }
         }
     }
 }

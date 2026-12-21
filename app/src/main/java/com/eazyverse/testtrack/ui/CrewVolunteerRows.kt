@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -173,7 +174,8 @@ private fun NoSpotsCard() {
 private fun SpotsFailed(onRetry: () -> Unit) {
     Notice(Tt.colors.warn, Lucide.TriangleAlert) {
         Text(stringResource(R.string.volunteer_load_failed), style = TextStyles.PageLine, color = Tt.colors.text)
-        // Pulled back by the button's own 8dp, so its word lines up with the line above.
-        InlineAction(stringResource(R.string.volunteer_retry), Modifier.offset(x = (-8).dp), onClick = onRetry)
+        // Pulled back by the button's own 8dp, so its word starts under the line above. The width set
+        // here stands in for Material's 58dp least, which would centre so short a word.
+        InlineAction(stringResource(R.string.volunteer_retry), Modifier.offset(x = (-8).dp).widthIn(min = 48.dp), onClick = onRetry)
     }
 }

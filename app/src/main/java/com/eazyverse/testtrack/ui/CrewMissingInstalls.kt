@@ -1,11 +1,16 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
@@ -34,13 +39,16 @@ import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
- * The crew's apps this account still needs that are not on this phone, each by name with Install.
- * The lobby counts a copy from somewhere other than Google Play too. A run does not: that app's
- * tile, the hero and the Run tab's updates already say it.
+ * The crew's apps this account still needs that are not on this phone.
  *
- * One card for the lobby and the run, right under the hero, so a missed install is never hidden
- * behind the night's own line (at risk, or all opened). Rows read the phone afresh on every
- * redraw, so the card goes by itself once the installs land.
+ * A lobby lists every app to install already, so there the count sits on that list's heading and
+ * the ones still needed come first. It counts a copy from somewhere other than Google Play too.
+ *
+ * A run has one card right under the hero, each app by name with Install, so a missed install is
+ * never hidden behind the night's own line (at risk, or all opened). A copy from elsewhere is not
+ * in it: that app's tile, the hero and the Run tab's updates already say it.
+ *
+ * Both read the phone afresh on every redraw, so the warning goes by itself once the installs land.
  */
 
 /** How many apps show before Show all. */
@@ -79,6 +87,51 @@ internal fun runMissing(
         .filter { !it.own && it.packageName.isNotBlank() && !isInstalled(it.packageName) }
         .mapNotNull { app -> crew.seats.firstOrNull { it.id == app.id && !it.mine } }
 
+/** The lobby's list to install: [missing] first, then the rest, each in the crew's own order. */
+internal fun missingFirst(
+    install: List<CrewSeat>,
+    missing: List<CrewSeat>,
+): List<CrewSeat> = missing + (install - missing.toSet())
+
+/**
+ * The heading over a lobby's list to install: how many are still [missing] in the warn ink at the
+ * far end, or under the words where the two do not fit on one line. Plain once nothing is missing.
+ */
+@Composable
+internal fun InstallHeading(
+    missing: Int,
+    /** Some of them are on the phone, but not from Google Play, so it can't say they aren't installed. */
+    sideloaded: Boolean,
+    count: Int? = null,
+) {
+    val warn = Tone.WARN.ink()
+    FlowRow(
+        Modifier.fillMaxWidth().padding(start = Gutter, end = Gutter, top = 20.dp, bottom = 10.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        SectionHeading(
+            stringResource(R.string.crew_install_these),
+            // As wide as its words, so the status can stand beside it.
+            Modifier.width(IntrinsicSize.Max).padding(end = 8.dp),
+            count = count,
+            bottom = 0.dp,
+        )
+        if (missing > 0) {
+            IconLine(
+                Lucide.TriangleAlert,
+                warn,
+                AnnotatedString(
+                    stringResource(if (sideloaded) R.string.crew_install_from_play else R.string.crew_not_installed, missing),
+                ),
+                MissingHead,
+                warn,
+            )
+        }
+    }
+}
+
 /**
  * The warning card: "N apps aren't on your phone yet", then each app with its icon, name and
  * Install. Over [FOLDED] apps the rest fold behind Show all. Draws nothing when [seats] is empty.
@@ -88,8 +141,6 @@ internal fun MissingInstallsCard(
     seats: List<CrewSeat>,
     onInstall: (CrewSeat) -> Unit,
     modifier: Modifier = Modifier,
-    /** Some of them are on the phone, but not from Google Play, so the heading can't say they aren't there. */
-    sideloaded: Boolean = false,
 ) {
     if (seats.isEmpty()) return
     var open by rememberSaveable { mutableStateOf(false) }
@@ -97,17 +148,13 @@ internal fun MissingInstallsCard(
     val shown = if (folds && !open) seats.take(FOLDED) else seats
     val warn = Tone.WARN.ink()
     val install = stringResource(R.string.crew_install)
-    CrewCard(modifier.animateContentSize(), padding = CrewUpdatePadding) {
+    // Show all's 48dp touch area brings its own room under the words, so the card adds none there.
+    val padding = if (folds) PaddingValues(start = 14.dp, end = 14.dp, top = 12.dp) else CrewUpdatePadding
+    CrewCard(modifier.animateContentSize(), padding = padding) {
         IconLine(
             Lucide.TriangleAlert,
             warn,
-            AnnotatedString(
-                pluralStringResource(
-                    if (sideloaded) R.plurals.crew_missing_play_installs else R.plurals.crew_missing_installs,
-                    seats.size,
-                    seats.size,
-                ),
-            ),
+            AnnotatedString(pluralStringResource(R.plurals.crew_missing_installs, seats.size, seats.size)),
             MissingHead,
             warn,
             Modifier.semantics { heading() },
@@ -120,7 +167,8 @@ internal fun MissingInstallsCard(
         if (folds) {
             InlineAction(
                 if (open) stringResource(R.string.crew_show_fewer) else stringResource(R.string.crew_show_all, seats.size),
-                Modifier.padding(top = 2.dp),
+                // Pulled back by the button's own 8dp, so its words line up with the icons above.
+                Modifier.offset(x = (-8).dp),
                 trailing = if (open) Lucide.ChevronUp else Lucide.ChevronDown,
             ) { open = !open }
         }
@@ -171,6 +219,18 @@ private fun MissingInstallsPreview() {
 private fun MissingInstallsLargePreview() {
     TestTrackTheme(darkTheme = false) {
         MissingInstallsCard(previewSeats, {}, Modifier.padding(Gutter))
+    }
+}
+
+@Preview(name = "Lobby heading", widthDp = 360)
+@Preview(name = "Lobby heading, font 2", widthDp = 360, fontScale = 2f)
+@Composable
+private fun InstallHeadingPreview() {
+    TestTrackTheme(darkTheme = false) {
+        Column {
+            InstallHeading(2, sideloaded = false)
+            InstallHeading(2, sideloaded = true, count = 13)
+        }
     }
 }
 
