@@ -92,7 +92,7 @@ internal fun stepAction(
                 else -> "Get it on Play"
             }
         ReviewStep.USE -> "Open the app"
-        ReviewStep.LEAVE -> "Open Google Play"
+        ReviewStep.LEAVE -> if (job.live) "Review it on Play" else "Send feedback on Play"
         ReviewStep.PROVE ->
             when {
                 job.rechecking -> "Send the new screenshot"
