@@ -12,3 +12,7 @@ ktlint_standard_function-naming = disabled
 # without a per-function import. Enforcing explicit imports here would be a large, unrelated
 # style reversal, not a fix.
 ktlint_standard_no-wildcard-imports = disabled
+
+# The shared UI kit, written by `mkit ui sync` and never edited here, so it is not ours to format.
+[app/src/main/java/mkit/ui/**.kt]
+ktlint = disabled
