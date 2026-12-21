@@ -38,8 +38,7 @@ internal fun RunHero(
             done && crew.apps.isEmpty() -> "Nothing to open tonight. $next"
             done -> "All ${crew.apps.size} opened. $next"
             crew.atRisk -> "Miss tonight too and your app leaves this crew."
-            missing.size == 1 -> "${missing.first().label} isn't on your phone yet, so install it first."
-            missing.isNotEmpty() -> "${missing.size} apps aren't on your phone yet, so install them first."
+            // Apps not on this phone have their own card under the hero, so the line never says it.
             refused.size == 1 && !actions.fromPlay(refused.first().packageName) ->
                 "${refused.first().label} wasn't installed from Google Play, so install it from Play first."
             refused.size == 1 -> "${refused.first().label} needs its update before it counts."

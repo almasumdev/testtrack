@@ -77,6 +77,8 @@ fun CrewLobbyPhase(
         }
     val asked = if (crew.mayVote) others.filter { it.state == SeatState.CHECKING } else emptyList()
     val install = others - asked.toSet()
+    // Read on every redraw, so the warning goes by itself once the installs land.
+    val missing = lobbyMissing(install, actions.isInstalled)
 
     CrewList(crew, actions) { onSheet ->
         // Sent back by members, or taken out by the team before the run: either way it is not
@@ -88,6 +90,7 @@ fun CrewLobbyPhase(
             return@CrewList
         }
         block { LobbyHero(crew) }
+        if (missing.isNotEmpty()) block { MissingInstallsCard(missing, actions.onInstall, Modifier.padding(top = 8.dp)) }
         // Not in the first drawing: the way out before the first night, so a spot taken by mistake can be given back.
         if (crew.volunteer != null) {
             item { CrewHeading("Your part") }
@@ -286,6 +289,8 @@ fun CrewRunPhase(
     // What Open all opens: on this phone, and nothing the server is known to refuse.
     val here = openAllOf(owed, { actions.copyOf(it) }, actions.sendingPicture)
     val missing = owed.filter { !actions.isInstalled(it.packageName) }
+    // The same apps as seats, for the warning card; the reader's own never counts.
+    val notHere = runMissing(crew, owed, actions.isInstalled)
     val refused = owed.filter { refusedHere(it, actions.copyOf(it.packageName)) }
 
     CrewList(crew, actions) { onSheet ->
@@ -314,6 +319,8 @@ fun CrewRunPhase(
             return@CrewList
         }
         block { RunHero(crew, owed, here, missing, refused, actions) }
+        // Its own card, so at risk or the night's line never hides an app that isn't here.
+        if (notHere.isNotEmpty()) block { MissingInstallsCard(notHere, actions.onInstall, Modifier.padding(top = 8.dp)) }
         // Tonight's pictures missing or sending, and any older night's still on the phone.
         block { PicturesDueCard(crew.apps + crew.optional, actions) }
         crew.mine?.let { mine ->

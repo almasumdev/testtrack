@@ -15,4 +15,12 @@
     <string name="dock_away">Away</string>
     <string name="dock_come_back">Come back</string>
     <string name="dock_come_back_to">Come back to %1$s</string>
+    <!-- A crew page's warning: the crew's apps still needed that are not on this phone. -->
+    <plurals name="crew_missing_installs">
+        <item quantity="one">%1$d app isn\'t on your phone yet</item>
+        <item quantity="other">%1$d apps aren\'t on your phone yet</item>
+    </plurals>
+    <string name="crew_install">Install</string>
+    <string name="crew_show_all">Show all %1$d</string>
+    <string name="crew_show_fewer">Show fewer</string>
 </resources>
