@@ -1,6 +1,6 @@
-You থেকে একজন developer-কে invite করুন, তার প্রথম crew শেষ হলে আপনারা দুজনেই 100 tix পাবেন।
-কাদের invite করেছেন আর তারা কতদূর এগিয়েছে, সব দেখুন।
-Settings-এ ইংরেজি আর বাংলায় How to use ভিডিও গাইড দেখুন।
-Crew, Circle আর My apps সঙ্গে সঙ্গে খোলে, আর crew লাইভ আপডেট হয়।
-chat সঙ্গে সঙ্গে খোলে, offline-এ মেসেজ যায় আর unread count ঠিক দেখায়।
-bug fix, কম crash আর আরও smooth scrolling।
+আপনার crew page-এ এখন যে app-গুলো এখনো install করেননি সেগুলো দেখায়, প্রতিটির পাশে Install button।
+Volunteer-রা এখন প্রতিটি পূর্ণ রাতের জন্য 20 tix পান।
+একজন developer-কে invite করুন, তার প্রথম crew শেষ হলে আপনারা দুজনেই 100 tix পাবেন।
+Volunteer list-এ শুধু সেই crew দেখায় যেগুলোতে আপনি join করতে পারবেন, আর কখনো ফাঁকা থাকে না।
+app আগে থেকেই ফোনে থাকলে Start review সরাসরি পরের ধাপে চলে যায়।
+bug fix, যার মধ্যে আছে photo crop করার সময় crash আর crew page-এ অল্প সময়ের freeze।
