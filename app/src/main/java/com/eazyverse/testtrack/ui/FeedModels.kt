@@ -58,6 +58,9 @@ object FeedRules {
     const val LIVE_OPEN_HOURS = 48
     const val LIVE_FINISH_HOURS = 96
 
+    /** rules.HOLD_MINUTES: how long a review taken holds its slot while the app is installed. */
+    const val HOLD_MINUTES = 60
+
     /** rules.LIVE_TIMING: the pacing this build asks for when it takes a live review. */
     const val LIVE_TIMING = 2
 

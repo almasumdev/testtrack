@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.net
 
 import com.eazyverse.testtrack.BuildConfig
+import com.eazyverse.testtrack.domain.ServerClock
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Interceptor
 
@@ -19,8 +20,10 @@ object ApiFeatures {
      * `chat`: the crew chat with its reports, blocks and rules; the server shows no chat without it.
      * `install-hold`: a "can't install" report keeps the review on hold instead of ending it.
      * `chat-read2`: this build sets the chat read mark itself, so a send does not move it on the server.
+     * `slot-hold`: a review taken holds its slot for an hour, and a request full only of holds stays
+     * in the feed to say so.
      */
-    val LIST = listOf("multi-crew", "chat", "install-hold", "chat-read2")
+    val LIST = listOf("multi-crew", "chat", "install-hold", "chat-read2", "slot-hold")
 
     val VALUE: String = LIST.joinToString(",")
 
@@ -31,6 +34,12 @@ object ApiFeatures {
         Interceptor { chain ->
             val request = chain.request()
             if (request.url.host != apiHost) return@Interceptor chain.proceed(request)
-            chain.proceed(request.newBuilder().header(HEADER, VALUE).build())
+            val response = chain.proceed(request.newBuilder().header(HEADER, VALUE).build())
+            // Every answer of ours is dated, which is how the app keeps to the server's clock. Not
+            // one with an Age: that was kept somewhere on the way, and its date is when it was made.
+            if (response.header("Age") == null) {
+                response.headers.getDate("Date")?.let { ServerClock.heard(it.time, System.currentTimeMillis()) }
+            }
+            response
         }
 }

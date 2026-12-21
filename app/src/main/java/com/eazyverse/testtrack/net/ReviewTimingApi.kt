@@ -20,6 +20,8 @@ data class ClaimIn(
      * as kotlinx drops defaults, and the server keeps the review on the old rules.
      */
     val timing: Int = 1,
+    /** The app is on this phone from Play already, so the slot is theirs at once. Sent only when true. */
+    val installed: Boolean = false,
 )
 
 @Serializable
@@ -35,13 +37,17 @@ data class UsedIn(
 
 /**
  * Take a review on, asking for the pacing this build knows ([timing], FeedRules.LIVE_TIMING). A
- * closed test stays on its own rules whatever is asked.
+ * closed test stays on its own rules whatever is asked. [installed] starts it straight away.
  */
 suspend fun Api.claimTimed(
     postId: String,
     deviceFp: String,
     timing: Int,
-): ApiReview = post("/feed/posts/$postId/claim", ClaimIn(deviceFp, knowsFeedback = true, timing = timing))
+    installed: Boolean = false,
+): ApiReview = post("/feed/posts/$postId/claim", ClaimIn(deviceFp, knowsFeedback = true, timing = timing, installed = installed))
+
+/** One post as it stands now, with whether it is full. */
+suspend fun Api.readPost(postId: String): ApiPost = get("/feed/posts/$postId")
 
 /**
  * Real foreground time so far, with timing 2's figures: [step2Ms] since the review's
