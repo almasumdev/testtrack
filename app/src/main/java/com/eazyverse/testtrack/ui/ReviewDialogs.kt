@@ -40,10 +40,17 @@ fun openApp(
 fun GiveUpDialog(
     onGiveUp: () -> Unit,
     onDismiss: () -> Unit,
+    /** Never installed for, so there is no slot to release. */
+    noSlot: Boolean = false,
 ) {
     Ask(
         title = "Give this review up?",
-        body = "Your slot is released and no reward is paid.",
+        body =
+            if (noSlot) {
+                "There's no slot left for you on this one, and no reward is paid."
+            } else {
+                "Your slot is released and no reward is paid."
+            },
         confirm = "Give it up",
         destructive = true,
         onConfirm = onGiveUp,
