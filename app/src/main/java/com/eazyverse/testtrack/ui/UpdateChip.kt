@@ -3,38 +3,32 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.composables.icons.lucide.ArrowDownToLine
 import com.composables.icons.lucide.CircleArrowDown
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RotateCw
@@ -42,8 +36,8 @@ import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
 
 /**
- * An optional update, as the app offers it: the header's icon and, while it exists, a row in
- * Settings beside About. Both read this one value, so they never disagree.
+ * An optional update, as the app offers it: the header's icon and, while it exists, the last
+ * row of Support in Settings. Both read this one value, so they never disagree.
  *
  * Nothing starts or opens by itself. [State.AVAILABLE] downloads in the background when tapped;
  * [State.DOWNLOADING] is a spinner; [State.READY] is the Restart icon, and tapping it asks before
@@ -65,28 +59,41 @@ class UpdateOffer(
     internal fun withTap(tap: () -> Unit) = UpdateOffer(state, version, progress, autoAsk, tap)
 }
 
-/** The offer the shell is showing, for the header and the Settings row. */
+/** The offer on show, for the header and the row in Settings. */
 val LocalUpdateOffer = compositionLocalOf<UpdateOffer?> { null }
 
 /**
- * Hosts the restart dialog and hands the screens an offer whose Restart asks first. The dialog
- * opens by itself only when a download started from here lands while the app is on its main
- * screen, which is the only place this is composed; anywhere else the Restart icon says it.
+ * Hosts the restart dialog and hands the screens an offer whose Restart asks first. There is one of
+ * these, over the whole nav host, so the header and Settings share one dialog.
+ *
+ * The dialog opens by itself once, when a download started from here lands and [mayAsk]: the app is on
+ * its main screen or in Settings, where the download was started. On any other page it waits. After
+ * Later it is only the header's icon or the row in Settings that opens it again.
  */
 @Composable
 fun ProvideUpdateOffer(
     offer: UpdateOffer?,
     /** Told whether the restart dialog is up, so the shell does not open another dialog over it. */
     onAsking: (Boolean) -> Unit = {},
+    mayAsk: Boolean = true,
     content: @Composable () -> Unit,
 ) {
-    var asking by remember { mutableStateOf(false) }
-    LaunchedEffect(asking) { onAsking(asking) }
-    val auto = offer?.state == UpdateOffer.State.READY && offer.autoAsk
-    LaunchedEffect(auto) { if (auto) asking = true }
-    val shown = if (offer?.state == UpdateOffer.State.READY) offer.withTap { asking = true } else offer
-    androidx.compose.runtime.CompositionLocalProvider(LocalUpdateOffer provides shown) { content() }
-    if (asking && offer?.state == UpdateOffer.State.READY) {
+    var asking by rememberSaveable { mutableStateOf(false) }
+    var asked by rememberSaveable { mutableStateOf(false) }
+    val ready = offer?.state == UpdateOffer.State.READY
+    val auto = ready && offer.autoAsk
+    LaunchedEffect(asking && ready) { onAsking(asking && ready) }
+    LaunchedEffect(ready, auto, mayAsk) {
+        if (!ready) {
+            asked = false
+        } else if (auto && mayAsk && !asked) {
+            asked = true
+            asking = true
+        }
+    }
+    val shown = if (ready) offer.withTap { asking = true } else offer
+    CompositionLocalProvider(LocalUpdateOffer provides shown) { content() }
+    if (asking && ready) {
         Ask(
             title = "Restart to update?",
             body =
@@ -178,76 +185,4 @@ private fun RoundButton(
             .clickable(onClickLabel = label, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { content() }
-}
-
-/** The Settings row, shown only while an update exists: the same state as the header's icon. */
-@Composable
-internal fun UpdateRow(
-    offer: UpdateOffer,
-    icon: ImageVector,
-) {
-    val t = Tt.colors
-    val title = offer.version?.let { "Version $it" } ?: "Update available"
-    val subtitle =
-        when (offer.state) {
-            UpdateOffer.State.AVAILABLE -> "Ready to download"
-            UpdateOffer.State.DOWNLOADING -> "Downloading"
-            UpdateOffer.State.READY -> "Restart to finish updating"
-        }
-    TileRow(
-        icon,
-        title,
-        subtitle = subtitle,
-        trailing = {
-            when (offer.state) {
-                UpdateOffer.State.AVAILABLE ->
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        NewTag()
-                        RowPill(
-                            "Update",
-                            PillKind.SOLID,
-                            leading = Lucide.ArrowDownToLine,
-                            size = PillSize.SMALL,
-                            touchTarget = false,
-                            onClick = offer.onTap,
-                        )
-                    }
-                UpdateOffer.State.READY ->
-                    RowPill(
-                        "Restart",
-                        PillKind.SOLID,
-                        leading = Lucide.RotateCw,
-                        size = PillSize.SMALL,
-                        touchTarget = false,
-                        onClick = offer.onTap,
-                    )
-                UpdateOffer.State.DOWNLOADING ->
-                    Column(horizontalAlignment = Alignment.End, modifier = Modifier.width(72.dp)) {
-                        Text(
-                            if (offer.progress >= 0f) "${(offer.progress * 100).toInt()}%" else "",
-                            style = MaterialTheme.typography.labelMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = t.accentInk,
-                        )
-                        Spacer(Modifier.height(4.dp))
-                        ThinBar(Modifier.width(72.dp), progress = if (offer.progress >= 0f) ({ offer.progress }) else null)
-                    }
-            }
-        },
-        onClick = if (offer.state == UpdateOffer.State.DOWNLOADING) null else offer.onTap,
-    )
-}
-
-@Composable
-private fun NewTag() {
-    Text(
-        "New",
-        Modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(Tt.colors.gold.copy(alpha = 0.18f))
-            .padding(horizontal = 7.dp, vertical = 2.dp),
-        style = MaterialTheme.typography.labelSmall,
-        fontWeight = FontWeight.Bold,
-        color = Tt.colors.gold,
-    )
 }

@@ -59,7 +59,7 @@ class UpdateUiTest {
         ProvideUpdateOffer(update) {
             Column(Modifier.fillMaxSize().exchangeBackground().statusBarsPadding()) {
                 TopHud(level = 3, intoLevel = 25, forNext = 100, tix = 340, update = LocalUpdateOffer.current)
-                SupportGroup(onAbout = {})
+                SettingsBody(SettingsView(signedOut = true), update = LocalUpdateOffer.current)
             }
         }
     }

@@ -52,7 +52,7 @@ import com.eazyverse.testtrack.viewmodel.HowToWatch
  * The how-to video: one video on YouTube that covers the whole app, with English and Bangla audio
  * tracks and English and Bangla subtitles, cut into 14 chapters. Three places bring it up: the
  * welcome popup when the app opens (HowToWelcome.kt), a small tile on the six screens whose steps a
- * chapter explains (HowToSpot.kt), and the sheet under You, Settings, which offers the whole video
+ * chapter explains (HowToSpot.kt), and the sheet in Settings, which offers the whole video
  * and every chapter for when both have gone.
  *
  * A tap opens it in YouTube: nothing is played in the app and nothing is bundled but the
@@ -250,7 +250,7 @@ internal fun HowToPills(
     }
 }
 
-/** The whole video and its 14 parts, for the Support row under You. */
+/** The whole video and its 14 parts, for the Support row in Settings. */
 @Composable
 internal fun HowToSheet(onDismiss: () -> Unit) {
     val context = LocalContext.current

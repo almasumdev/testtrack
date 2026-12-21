@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack
 
 import android.net.Uri
+import androidx.navigation.NavHostController
 
 object Routes {
     const val ONBOARDING = "onboarding"
@@ -35,10 +36,13 @@ object Routes {
 
     fun crewChat(id: String) = "crew/${Uri.encode(id)}/chat"
 
+    /** Settings, from the You page. See SettingsRoute.kt. */
+    const val SETTINGS = "settings"
+
     /** The members you blocked, from Settings. */
     const val BLOCKED = "blocked-members"
 
-    /** Invite a developer, from the You page: the invite figures, the people invited and how invites pay. */
+    /** Invite a developer, from Settings: the invite figures, the people invited and how invites pay. */
     const val INVITES = "invites"
 
     /** Asking for feedback on an app from My apps. */
@@ -58,4 +62,28 @@ object Routes {
 
     /** Adding an app to My apps. */
     const val APP_ADD = "app-add"
+}
+
+/**
+ * Navigate forward and drop everything behind, so Back never re-enters a finished step.
+ *
+ * Pops up to the graph, **exclusive**: every destination above the root goes, the root graph
+ * entry stays. Both halves matter, and both were wrong before:
+ *
+ *  - Popping up to the *start destination* only works once. The first replace removes it, and
+ *    every later `popUpTo` then names a destination no longer on the stack, matches nothing, and
+ *    pops nothing, so finishing setup left `[SETUP, HOME]` and Back went back to setup.
+ *  - Popping the graph *inclusive* takes the controller's own entry with it, leaving nothing to
+ *    return to, and the activity finishes.
+ */
+internal fun NavHostController.replace(route: String) {
+    navigate(route) {
+        popUpTo(graph.id) { inclusive = false }
+        launchSingleTop = true
+    }
+}
+
+/** Forward, keeping what is behind. Single-top so a double tap cannot stack the same screen. */
+internal fun NavHostController.push(route: String) {
+    navigate(route) { launchSingleTop = true }
 }

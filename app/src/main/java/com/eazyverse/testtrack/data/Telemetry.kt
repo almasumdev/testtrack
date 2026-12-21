@@ -77,7 +77,7 @@ object Telemetry {
     /**
      * A how-to video opened. [video] is a fixed id ("full", or a chapter's id such as "add_app");
      * [bangla] the language chosen; [from] where the tap was: "popup" (the welcome on opening),
-     * "spot" (the tile on the screen the part explains) or "settings" (the sheet under You). That
+     * "spot" (the tile on the screen the part explains) or "settings" (the sheet in Settings). That
      * says whether the popup and the tiles are doing their job.
      */
     fun howToOpened(

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- The shared UI kit is written by `mkit ui sync` and never edited here. This one keeps the
+         Animatable in a remembered holder on purpose, which the check cannot see. -->
+    <issue id="RememberInComposition">
+        <ignore path="src/main/java/mkit/ui/KitMotion.kt" />
+    </issue>
+</lint>

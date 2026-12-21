@@ -8,7 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 
-/** Light, dark, or whichever the phone is in: the three choices on the You page. */
+/** Light, dark, or whichever the phone is in: the three choices in Settings. */
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
 /**

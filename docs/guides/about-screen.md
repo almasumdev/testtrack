@@ -1,3 +1,4 @@
+<!-- feature:inapp.about -->
 # About screen: TestTrack's own rules
 
 These sit on top of the shared guide (`mkit guide about`). Where the two disagree, this file wins for TestTrack.
@@ -15,3 +16,4 @@ Community links on About use the real brand logos in brand colours on neutral ti
 - The app's own website is the one mark that is ours: the outline globe in the accent ink.
 - The button rule still holds: the label names the destination and nothing else. What is there goes in the line above the grid.
 - Each link leaves the app and fails in silence, like every other control on the page. A link with no address yet is left out, and the bank is not drawn when it has none.
+<!-- /feature:inapp.about -->
