@@ -47,15 +47,6 @@ class ReviewStepTest {
         )
 
     @Test
-    fun a_claimed_review_can_be_given_up_only_once_its_slot_is_refused() {
-        val claimed = ReviewJob(post, review("claimed"))
-        assertFalse(claimed.canGiveUp)
-        assertTrue(claimed.copy(slotRefused = true).canGiveUp)
-        assertFalse(claimed.copy(review = review("claimed").copy(id = ""), slotRefused = true).canGiveUp)
-        assertFalse(claimed.copy(review = review("submitted"), slotRefused = true).canGiveUp)
-    }
-
-    @Test
     fun each_server_state_lands_on_its_own_step() {
         assertEquals(ReviewStep.INSTALL, ReviewStep.of(review("claimed")))
         assertEquals(ReviewStep.USE, ReviewStep.of(review("installed")))

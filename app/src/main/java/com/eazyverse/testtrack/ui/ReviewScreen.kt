@@ -186,7 +186,6 @@ fun ReviewScreen(
 
     if (givingUp && vm.job?.canGiveUp == true) {
         GiveUpDialog(
-            noSlot = vm.job?.review?.state == "claimed",
             onGiveUp = {
                 givingUp = false
                 vm.abandon(onClose)

@@ -72,8 +72,6 @@ data class ReviewJob(
     val requiresPlayInstall: Boolean = false,
     /** A new screenshot is being sent for a review already sent. */
     val updating: Boolean = false,
-    /** The install was refused: every slot is taken, or the request closed first. */
-    val slotRefused: Boolean = false,
 ) {
     /** The first day of use: the phone's own record where it has one, else what the server heard. */
     private val firstUse: java.time.Instant?
@@ -127,14 +125,8 @@ data class ReviewJob(
     /** Claimed and reported, held or fixed: the tester may let it go with nothing against them. */
     val canDrop: Boolean get() = review.id.isNotEmpty() && review.state == "claimed" && reported
 
-    /**
-     * An installed review holds a slot until submitted; rechecks are already the developer's turn.
-     * A claimed one that was refused its slot can be let go too, or it would wait for good.
-     */
-    val canGiveUp: Boolean
-        get() =
-            review.id.isNotEmpty() &&
-                (review.state in setOf("installed", "used") || (slotRefused && review.state == "claimed"))
+    /** An installed review holds a slot until submitted; rechecks are already the developer's turn. */
+    val canGiveUp: Boolean get() = review.id.isNotEmpty() && review.state in setOf("installed", "used")
 
     /** The text typed so far is long enough to send. */
     fun textEnough(note: String): Boolean = plainLength(note) >= needsChars
