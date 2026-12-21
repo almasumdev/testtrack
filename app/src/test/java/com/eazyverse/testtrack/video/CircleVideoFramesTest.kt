@@ -184,7 +184,7 @@ class CircleVideoFramesTest {
     fun f06_review3() =
         review("used", "review3") {
             frame.target("stepTitle", compose.onNodeWithText("Send feedback on Google Play"))
-            frame.target("openPlay", text("Send feedback on Play", clickable = true))
+            frame.target("openPlay", text("Open Google Play", clickable = true))
             frame.target("selfShot", text("I'll take the screenshot myself", clickable = true))
         }
 

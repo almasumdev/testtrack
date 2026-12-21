@@ -37,5 +37,5 @@ fun ReviewViewModel.install(
     context: Context,
     openPlay: () -> Unit,
 ) {
-    if (job?.onPhone == true && requirePlayInstall(context)) take(context) { refresh(context, waits = true) } else take(context, openPlay)
+    if (job?.onPhone == true && requirePlayInstall(context)) take(context) { refresh(context) } else take(context, openPlay)
 }
