@@ -12,6 +12,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToKeyAction
 import androidx.compose.ui.test.hasText
@@ -226,7 +228,19 @@ class TodayUiShotsTest {
         frame.write("crew-lobby-large-text")
     }
 
-    @Test fun crewRun2() = crewPage("crew-run-2", running, listOf(0, 1))
+    @Test
+    fun crewRun2() {
+        crewPage("crew-run-2", running, listOf(0, 1))
+        compose.onNodeWithText("Install 2 to open all").assertIsNotEnabled()
+    }
+
+    /** Of those two, one reported and the other installed since: Open all is back. */
+    @Test
+    fun crewRunUnlocked() {
+        val reported = running.copy(apps = running.apps.mapIndexed { i, app -> app.copy(reported = i == 0) })
+        crewPage("crew-run-unlocked", reported, listOf(0))
+        compose.onNodeWithText("Open all 8").assertIsEnabled()
+    }
 
     @Test fun crewRun5() = crewPage("crew-run-5", running, List(5) { it })
 
@@ -313,6 +327,22 @@ class TodayUiShotsTest {
     @Test fun volFailed() = volunteers("vol-failed", VolunteerSection(null, failed = true))
 
     @Test fun volLoading() = volunteers("vol-loading", VolunteerSection(null))
+
+    @Test
+    fun volFailedLargeText() {
+        val vm = openCrews()
+        frame.show {
+            Themed(false) {
+                CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 2f)) {
+                    OpenTab(vm, VolunteerSection(null, failed = true))
+                }
+            }
+        }
+        frame.settle(800)
+        compose.onNode(hasScrollToKeyAction()).performScrollToKey("volunteer-head")
+        frame.settle(800)
+        frame.write("vol-failed-large-text")
+    }
 
     @Test
     fun volJoin() {
