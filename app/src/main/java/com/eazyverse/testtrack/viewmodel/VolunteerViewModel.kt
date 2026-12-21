@@ -10,6 +10,7 @@ import com.eazyverse.testtrack.data.Device
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiVolunteerSpot
+import com.eazyverse.testtrack.net.ApiVolunteerSpots
 import com.eazyverse.testtrack.net.VolunteerIn
 import com.eazyverse.testtrack.net.leaveVolunteer
 import com.eazyverse.testtrack.net.volunteer
@@ -73,6 +74,26 @@ enum class SpotState {
 internal val ApiError.isAlreadyVolunteering: Boolean
     get() = status == 409 && (code == "already_volunteering" || details["reason"] == "already_volunteering")
 
+/** The join's refusals that another tap on the same sheet cannot change. */
+private val NO_JOIN =
+    setOf("not_running", "not_started", "too_late", "has_seat", "already_here", "already_volunteering", "no_room")
+
+internal val ApiError.endsJoin: Boolean
+    get() = details["reason"] in NO_JOIN || code == "same_phone" || code == "not_found" || isAlreadyVolunteering
+
+/**
+ * The join sheet's crew once a new list is in: kept while it can still be joined, or while a join
+ * for it ([joiningFor]) is on its way, and closed otherwise.
+ */
+internal fun keptPick(
+    picked: VolunteerSpot?,
+    spots: List<VolunteerSpot>,
+    joiningFor: String?,
+): VolunteerSpot? =
+    picked?.takeIf { pick ->
+        pick.crewId == joiningFor || spots.any { it.crewId == pick.crewId && it.state == SpotState.OPEN }
+    }
+
 /**
  * The only states the list shows, in its order: spots to take, then the ones the reader is in. A
  * state not named here, a new one from the server too, stays off the list.
@@ -122,7 +143,10 @@ internal fun ApiVolunteerSpot.toSpot(): VolunteerSpot {
  * ([leaveVolunteer]), where the spot is. Every rule is the server's: which crews have spots, and
  * whether this account may take one; refusals come back in its own words.
  */
-class VolunteerViewModel : ViewModel() {
+class VolunteerViewModel(
+    /** The list as the server has it: the one call a test stands in for. */
+    private val read: suspend () -> ApiVolunteerSpots = { Api.volunteerSpots() },
+) : ViewModel() {
     /** The list, or null before the first answer. */
     var spots by mutableStateOf<List<VolunteerSpot>?>(null)
         private set
@@ -146,23 +170,35 @@ class VolunteerViewModel : ViewModel() {
 
     private var reading: Job? = null
 
+    /** Counts the reads, so only the newest one says how it went. */
+    private var reads = 0
+
+    /** The crew a join is on its way for. */
+    private var joiningFor: String? = null
+
     /** Read the list again. The one on screen stays until the new one is in. */
     fun load() {
         // Only the newest read counts: an older answer must not land over it.
+        val mine = ++reads
         reading?.cancel()
         if (spots == null) failed = false
+        // The loading line is only for having no list, so a list on screen stays as it is.
+        loading = true
         reading = viewModelScope.launch {
             try {
-                val got = Api.volunteerSpots()
-                spots = got.spots.map { it.toSpot() }.inListOrder()
+                val got = read()
+                if (mine != reads) return@launch
+                val fresh = got.spots.map { it.toSpot() }.inListOrder()
+                spots = fresh
                 blocked = if (got.canJoin) null else got.blocked.orEmpty().ifBlank { "You can't volunteer right now." }
                 failed = false
+                picked = keptPick(picked, fresh, joiningFor)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                failed = true
+                if (mine == reads) failed = true
             } finally {
-                loading = false
+                if (mine == reads) loading = false
             }
         }
     }
@@ -186,6 +222,7 @@ class VolunteerViewModel : ViewModel() {
             return
         }
         joining = true
+        joiningFor = spot.crewId
         viewModelScope.launch {
             try {
                 val crew = Api.volunteer(VolunteerIn(spot.crewId, fingerprint, TimeZone.getDefault().id))
@@ -200,13 +237,15 @@ class VolunteerViewModel : ViewModel() {
                 } else {
                     Snacks.error(e.message)
                 }
-                // The crew can't be joined any more: close its sheet, so the reason is read over the new list.
-                if (e.details["reason"] in listOf("no_room", "too_late")) picked = null
+                // The crew can't be joined: close its sheet, so the reason is read over the new list.
+                // A late answer leaves another crew's sheet alone.
+                if (e.endsJoin && picked?.crewId == spot.crewId) picked = null
                 load()
             } catch (_: Exception) {
                 Snacks.offline { join(app, spot, onDone) }
             } finally {
                 joining = false
+                joiningFor = null
             }
         }
     }
