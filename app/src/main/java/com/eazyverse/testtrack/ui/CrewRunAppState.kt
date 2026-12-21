@@ -34,6 +34,7 @@ internal fun crewRunAppState(
     seat: CrewSeat,
     kind: CrewRunAppKind,
     actions: CrewActions,
+    canReport: Boolean = true,
 ): CrewRunAppState {
     val installed = actions.isInstalled(app.packageName)
     val notPlay = installed && actions.sideloaded(app.packageName)
@@ -64,7 +65,8 @@ internal fun crewRunAppState(
                     when {
                         !installed || notPlay -> "Install"
                         old -> "Update"
-                        else -> "Withdraw"
+                        canReport -> "Withdraw"
+                        else -> null
                     },
                 run = {
                     when {

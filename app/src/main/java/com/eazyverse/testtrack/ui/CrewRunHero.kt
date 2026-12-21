@@ -47,8 +47,9 @@ internal fun RunHero(
                 "${refused.first().label} wasn't installed from Google Play, so install it from Play first."
             refused.size == 1 -> "${refused.first().label} needs its update before it counts."
             refused.isNotEmpty() -> "${refused.size} apps need an update or a copy from Google Play first."
-            // A volunteer's whole rule, said every night: one app left unopened ends the spot.
-            crew.volunteer != null -> "Finish all ${crew.apps.size} by midnight, your time. One left unopened and you're out."
+            // A volunteer's whole rule, said every night: one app left unopened ends the spot. A reported one is not owed.
+            crew.volunteer != null ->
+                "Finish all ${crew.apps.count { !it.reported }} by midnight, your time. One left unopened and you're out."
             last -> "${clean}Tonight is the last night."
             else -> "${clean}Day ${crew.ownDay + 1} begins at midnight, your time."
         }
