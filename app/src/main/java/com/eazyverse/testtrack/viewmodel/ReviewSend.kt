@@ -29,7 +29,7 @@ internal suspend fun sendProof(
     val ref =
         ProofStore.uploaded(app, id)
             ?: ProofUpload.send(app, id, proof).also { ProofStore.markUploaded(app, id, it) }
-    if (!InstalledApps.info(app, job.post.packageName).fromPlay) {
+    if (!InstalledApps.read(app, job.post.packageName).fromPlay) {
         throw ApiError(400, "play_install", "Install the Google Play version to continue.")
     }
     return if (job.rechecking) {

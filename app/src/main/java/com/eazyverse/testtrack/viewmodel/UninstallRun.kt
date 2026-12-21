@@ -31,7 +31,7 @@ class UninstallPhone(
     companion object {
         fun of(context: Context) =
             UninstallPhone(
-                installed = { InstalledApps.info(context, it).installed },
+                installed = { InstalledApps.isInstalled(context, it) },
                 ask = { uninstall(context, it) },
                 refresh = { InstalledApps.refresh(context) },
             )

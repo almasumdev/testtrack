@@ -9,7 +9,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.graphics.drawable.toBitmap
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentHashMap
 
@@ -38,12 +41,14 @@ object InstalledApps {
          * around the group would otherwise pass every check here and still be worth nothing.
          */
         val installer: String? = null,
-        val label: String? = null,
         /** From the same [android.content.pm.PackageInfo] read as everything else here: no extra cost. */
         val versionCode: Long = 0L,
         val versionName: String? = null,
+        /** False only for [cachedInfo]'s first quick look, which does not ask where the copy came from. */
+        val sourceKnown: Boolean = true,
     ) {
-        val fromPlay: Boolean get() = installed && installer == "com.android.vending"
+        /** Taken as from Play until the source is read, so a row never calls a Play copy sideloaded. */
+        val fromPlay: Boolean get() = installed && (!sourceKnown || installer == "com.android.vending")
     }
 
     /**
@@ -55,6 +60,10 @@ object InstalledApps {
      * holding the same answer it cached before they left: not installed. Hence [refresh].
      */
     private val infoCache = ConcurrentHashMap<String, Info>()
+
+    /** Every read that fills the cache, one at a time, so an older answer never lands over a newer one. */
+    private val reader = Dispatchers.IO.limitedParallelism(1)
+    private val background = CoroutineScope(SupervisorJob() + reader)
 
     /**
      * Bumped whenever a cached answer actually changes.
@@ -91,6 +100,10 @@ object InstalledApps {
         px: Int,
     ): Bitmap? = runCatching { context.packageManager.getApplicationIcon(pkg).toBitmap(px, px) }.getOrNull()
 
+    /**
+     * The last known answer, for the UI: it never waits on a full read. A package never seen before
+     * gets one quick look, and the rest is read in the background, which moves [revision].
+     */
     fun cachedInfo(
         context: Context,
         pkg: String,
@@ -99,60 +112,93 @@ object InstalledApps {
         // only the call sites that pass `revision` as a key.
         @Suppress("UNUSED_EXPRESSION")
         generation
-        return infoCache.getOrPut(pkg) { info(context, pkg) }
+        infoCache[pkg]?.let { return it }
+        val app = context.applicationContext
+        val quick = lookUp(app, pkg, source = false)
+        infoCache.putIfAbsent(pkg, quick)?.let { return it }
+        if (!quick.sourceKnown) {
+            background.launch { runCatching { if (store(pkg, info(app, pkg))) publish() } }
+        }
+        return quick
     }
 
     /**
      * Reads what [pkgs] are into the cache off the main thread, so the rows that ask for them
-     * next find an answer instead of calling PackageManager while the list is being laid out.
+     * next find an answer without calling PackageManager while the list is being laid out.
      *
-     * Only the ones not cached yet are read, and the generation moves once at the end, on the
+     * Only the ones not fully read yet are read, and the generation moves once at the end, on the
      * main thread, so a screen redraws once for the whole batch rather than once per package.
-     * [cachedInfo] still answers synchronously for anything this has not reached.
      */
     suspend fun warm(
         context: Context,
         pkgs: Collection<String>,
     ) {
-        val missing = pkgs.filter { it.isNotBlank() && !infoCache.containsKey(it) }.distinct()
+        val missing = pkgs.filter { it.isNotBlank() && infoCache[it]?.sourceKnown != true }.distinct()
         if (missing.isEmpty()) return
         val app = context.applicationContext
-        withContext(Dispatchers.IO) {
-            for (pkg in missing) infoCache.putIfAbsent(pkg, info(app, pkg))
-        }
-        withContext(Dispatchers.Main) { generation++ }
+        val moved = withContext(reader) { missing.count { store(it, info(app, it)) } > 0 }
+        if (moved) publish()
     }
 
     /**
-     * Re-reads everything already cached, and says whether any of it moved.
+     * Re-reads everything already cached, off the main thread, and redraws if any of it moved.
      *
-     * Called when TestTrack returns to the front, because that is the far side of the one event
-     * this cache cannot observe: the tester tapped Install, went to Play, and came back. There is
-     * no broadcast for "an app you asked about earlier now exists" that does not cost a receiver
-     * and a permission.
+     * Called when TestTrack returns to the front and when an app lands on the phone: the tester
+     * tapped Install, went to Play, and came back. Returns at once; the rows keep the last answer
+     * until the new one is in.
      *
      * The generation moves only when an answer genuinely changed, so the ordinary resume costs one
-     * PackageManager call per row and recomposes nothing. An uninstall is caught by the same pass,
+     * PackageManager read per row and recomposes nothing. An uninstall is caught by the same pass,
      * in the same way.
      */
     fun refresh(context: Context) {
-        var moved = false
-        for (pkg in infoCache.keys.toList()) {
-            val fresh = info(context, pkg)
-            if (fresh != infoCache[pkg]) {
-                infoCache[pkg] = fresh
-                // Its icon may be new, or has appeared where there was none: only this package's
-                // pictures are dropped, and the rows redraw from the moved generation below.
-                iconStamps.merge(pkg, 1, Int::plus)
-                moved = true
-            }
+        val app = context.applicationContext
+        background.launch {
+            val moved = infoCache.keys.toList().count { runCatching { store(it, info(app, it)) }.getOrDefault(false) }
+            if (moved > 0) publish()
         }
-        if (moved) generation++
     }
 
+    /** Keeps [fresh], and says whether the answer changed. Only called on [reader]. */
+    private fun store(
+        pkg: String,
+        fresh: Info,
+    ): Boolean {
+        val old = infoCache.put(pkg, fresh)
+        if (old == fresh) return false
+        // A quick look filled in with its source is the same copy, so its icon stays.
+        val before = if (old?.sourceKnown == false) old.copy(installer = fresh.installer, sourceKnown = true) else old
+        // Its icon may be new, or has appeared where there was none: only this package's pictures
+        // are dropped, and the rows redraw from the moved generation.
+        if (before != null && before != fresh) iconStamps.merge(pkg, 1, Int::plus)
+        return true
+    }
+
+    private suspend fun publish() = withContext(Dispatchers.Main) { generation++ }
+
+    /** A full read from PackageManager. Blocking: from the main thread use [cachedInfo], [isInstalled] or [read]. */
     fun info(
         context: Context,
         pkg: String,
+    ): Info = lookUp(context, pkg, source = true)
+
+    /** A fresh [info] for an action that must not trust the cache, read off the main thread. */
+    suspend fun read(
+        context: Context,
+        pkg: String,
+    ): Info = withContext(Dispatchers.IO) { info(context, pkg) }
+
+    /** Whether [pkg] is on the phone right now, and nothing else about it: cheap enough for a tap. */
+    fun isInstalled(
+        context: Context,
+        pkg: String,
+    ): Boolean = lookUp(context, pkg, source = false).installed
+
+    /** [source] also asks who installed it, a second call into the system. */
+    private fun lookUp(
+        context: Context,
+        pkg: String,
+        source: Boolean,
     ): Info {
         val pm = context.packageManager
         return try {
@@ -164,15 +210,18 @@ object InstalledApps {
                 // on anything older and report every install as sourceless, which reads the same
                 // as a sideload, so ask the older question there instead of guessing.
                 installer =
-                    runCatching {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                            pm.getInstallSourceInfo(pkg).installingPackageName
-                        } else {
-                            @Suppress("DEPRECATION")
-                            pm.getInstallerPackageName(pkg)
-                        }
-                    }.getOrNull(),
-                label = runCatching { pm.getApplicationLabel(p.applicationInfo!!).toString() }.getOrNull(),
+                    if (!source) {
+                        null
+                    } else {
+                        runCatching {
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                                pm.getInstallSourceInfo(pkg).installingPackageName
+                            } else {
+                                @Suppress("DEPRECATION")
+                                pm.getInstallerPackageName(pkg)
+                            }
+                        }.getOrNull()
+                    },
                 versionCode =
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                         p.longVersionCode
@@ -181,6 +230,7 @@ object InstalledApps {
                         p.versionCode.toLong()
                     },
                 versionName = p.versionName,
+                sourceKnown = source,
             )
         } catch (_: PackageManager.NameNotFoundException) {
             Info(installed = false)
@@ -220,7 +270,7 @@ object InstalledApps {
         context: Context,
         pkg: String,
     ): Opened {
-        if (!info(context, pkg).installed) return Opened.NotInstalled
+        if (!isInstalled(context, pkg)) return Opened.NotInstalled
         val intent = context.packageManager.getLaunchIntentForPackage(pkg) ?: return Opened.NoLauncher
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
         return try {

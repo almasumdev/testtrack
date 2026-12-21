@@ -124,7 +124,7 @@ private suspend fun send(
     try {
         // Which copy was opened: a copy Play did not put here, or one older than the owner's
         // newest past its 24 hours, is refused with what to do.
-        val copy = InstalledApps.info(context, stop.packageName)
+        val copy = InstalledApps.read(context, stop.packageName)
         // A private test counts on its own ask, from the seconds and the copy, and nothing else.
         if (stop.privateTestId.isNotBlank()) {
             Api.privateVisit(stop.privateTestId, PrivateVisitIn(used, copy.installer.orEmpty()))

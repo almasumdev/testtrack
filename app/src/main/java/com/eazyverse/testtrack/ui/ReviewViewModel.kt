@@ -229,7 +229,7 @@ class ReviewViewModel : ViewModel() {
             // hears nothing about it before then, so opening a request and backing out changes
             // nothing anywhere.
             if (mine == null) {
-                val here = InstalledApps.info(context, post.packageName)
+                val here = InstalledApps.read(context, post.packageName)
                 job = ReviewJob(post, previewOf(post), onPhone = here.fromPlay)
                 notice = null
                 return@run

@@ -33,7 +33,7 @@ internal suspend fun ReviewViewModel.look(
 ): ReviewJob {
     if (current.settled) return current
     usageAccess = UsageRepo.hasAccess(context)
-    val info = InstalledApps.info(context, current.post.packageName)
+    val info = InstalledApps.read(context, current.post.packageName)
 
     sideloaded = info.installed && !info.fromPlay
     if (current.review.id.isEmpty()) return current.copy(onPhone = info.fromPlay)
@@ -46,7 +46,7 @@ internal suspend fun ReviewViewModel.look(
     }
     if (review.state == INSTALLED || review.state == USED) {
         val use = ReviewClock.measure(context, current.post.packageName, review.id, review.createdAt, review.neededMs, settle)
-        if (!InstalledApps.info(context, current.post.packageName).fromPlay) {
+        if (!InstalledApps.read(context, current.post.packageName).fromPlay) {
             return current.copy(review = review, requiresPlayInstall = true)
         }
         if (review.isPaced()) {

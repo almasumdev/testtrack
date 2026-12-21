@@ -189,7 +189,7 @@ class CrewViewModel : ViewModel() {
         DebugLooks.crewDemoCopy(pkg)?.let { return it }
         if (pkg.isBlank()) return HereCopy(false)
         val info = InstalledApps.cachedInfo(context, pkg)
-        return HereCopy(info.installed, info.installer == "com.android.vending", info.versionCode.takeIf { info.installed })
+        return HereCopy(info.installed, info.fromPlay, info.versionCode.takeIf { info.installed })
     }
 
     /** Re-reads the installed apps, on the way back from Play. */

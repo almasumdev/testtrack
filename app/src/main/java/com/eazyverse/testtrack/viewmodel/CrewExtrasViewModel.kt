@@ -101,13 +101,13 @@ class CrewExtrasViewModel : ViewModel() {
         val versionName: String,
     )
 
+    /** Read while drawing, so from the cache. */
     fun copy(
         context: Context,
         packageName: String,
-    ): Copy {
-        val info = InstalledApps.info(context, packageName)
-        return Copy(info.installed, info.installer == PLAY, info.versionCode, info.versionName.orEmpty())
-    }
+    ): Copy = copyFrom(InstalledApps.cachedInfo(context, packageName))
+
+    private fun copyFrom(info: InstalledApps.Info) = Copy(info.installed, info.fromPlay, info.versionCode, info.versionName.orEmpty())
 
     /**
      * Why the owner's Update cannot be sent yet, or null when it can: their own copy must have
@@ -137,7 +137,7 @@ class CrewExtrasViewModel : ViewModel() {
         packageName: String,
         reload: () -> Unit,
     ) = act(reload, work = Work.UPDATE) {
-        val mine = copy(activity, packageName)
+        val mine = copyFrom(InstalledApps.read(activity, packageName))
         Api.tellUpdate(seatId, VersionIn(mine.versionCode, mine.versionName, if (mine.fromPlay) PLAY else ""))
         "The crew was told. They have 24 hours to update."
     }
