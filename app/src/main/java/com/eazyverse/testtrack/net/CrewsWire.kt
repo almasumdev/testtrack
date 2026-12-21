@@ -274,6 +274,8 @@ data class ApiCrew(
     val volunteers: List<ApiVolunteerRow> = emptyList(),
     /** The reader's own volunteer spot here, when that is how they are in it. */
     val volunteer: ApiVolunteerMe? = null,
+    /** Sent to a volunteer: whether they may report apps here. Null from an older server, which means no. */
+    @SerialName("can_report") val canReport: Boolean? = null,
 )
 
 @Serializable

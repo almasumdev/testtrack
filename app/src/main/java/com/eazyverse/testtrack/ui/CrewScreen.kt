@@ -360,6 +360,8 @@ fun CrewReportDialog(
     answering: Boolean = false,
     /** Sent during the run, when a report lets off only tonight; before it, nothing is let off. */
     running: Boolean = false,
+    /** The reader volunteers in this crew, so the note says what many reports cost them. */
+    volunteer: Boolean = false,
 ) {
     var reason by rememberSaveable { mutableStateOf<String?>(null) }
     var details by rememberSaveable { mutableStateOf("") }
@@ -378,6 +380,11 @@ fun CrewReportDialog(
                     else ->
                         "${CrewRules.REPORTS_TO_RETURN} reports send it back to be fixed. " +
                             "If it still won't work once the run starts, report it that night."
+                } +
+                if (volunteer && !answering) {
+                    " Report more than ${CrewRules.VOLUNTEER_FREE_REPORTS} apps in one night and that night pays no tix."
+                } else {
+                    ""
                 },
         confirm = if (answering) "Send" else "Report",
         confirmEnabled = ready,

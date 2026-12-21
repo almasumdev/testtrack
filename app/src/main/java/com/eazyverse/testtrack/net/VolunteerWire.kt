@@ -37,6 +37,8 @@ data class ApiVolunteerMe(
     @SerialName("end_reason") val endReason: String = "",
     /** The last whole night that counted for them; null while active. */
     @SerialName("last_night") val lastNight: Int? = null,
+    /** The same answer as the crew's own `can_report`, for a server that puts it on the spot. */
+    @SerialName("can_report") val canReport: Boolean? = null,
 )
 
 /** One volunteer in a crew, as its members see them: the same shape as a member's seat, with no app. */

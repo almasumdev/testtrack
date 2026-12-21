@@ -150,8 +150,8 @@ internal fun MissingInstallsCard(
     onInstall: (CrewSeat) -> Unit,
     modifier: Modifier = Modifier,
     locking: Int = 0,
-    /** A volunteer has no Report, so the line does not offer it. */
-    volunteer: Boolean = false,
+    /** Without Report, as for a volunteer the server does not let report, the line does not offer it. */
+    canReport: Boolean = true,
     onApp: (CrewSeat) -> Unit = {},
 ) {
     if (seats.isEmpty()) return
@@ -173,7 +173,7 @@ internal fun MissingInstallsCard(
             iconSize = 15.dp,
         )
         if (locking > 0) {
-            val words = if (volunteer) R.plurals.crew_open_all_locked_volunteer else R.plurals.crew_open_all_locked
+            val words = if (canReport) R.plurals.crew_open_all_locked else R.plurals.crew_open_all_locked_volunteer
             Text(
                 pluralStringResource(words, locking),
                 Modifier.padding(top = 4.dp),
