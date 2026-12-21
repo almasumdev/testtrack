@@ -101,8 +101,7 @@ internal fun keptPick(
 private val LISTED = listOf(SpotState.OPEN, SpotState.VOLUNTEERING)
 
 /** The crews the reader can act on, open spots first. */
-internal fun List<VolunteerSpot>.inListOrder(): List<VolunteerSpot> =
-    filter { it.state in LISTED }.sortedBy { LISTED.indexOf(it.state) }
+internal fun List<VolunteerSpot>.inListOrder(): List<VolunteerSpot> = filter { it.state in LISTED }.sortedBy { LISTED.indexOf(it.state) }
 
 /** A running crew with volunteer spots, as the Open tab lists it: icons only, never names of apps. */
 data class VolunteerSpot(
@@ -184,23 +183,24 @@ class VolunteerViewModel(
         // A failure stays on screen while it is read again, with Retry busy.
         // The loading rows are only for having no list, so a list on screen stays as it is.
         loading = true
-        reading = viewModelScope.launch {
-            try {
-                val got = read()
-                if (mine != reads) return@launch
-                val fresh = got.spots.map { it.toSpot() }.inListOrder()
-                spots = fresh
-                blocked = if (got.canJoin) null else got.blocked.orEmpty().ifBlank { "You can't volunteer right now." }
-                failed = false
-                picked = keptPick(picked, fresh, joiningFor)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                if (mine == reads) failed = true
-            } finally {
-                if (mine == reads) loading = false
+        reading =
+            viewModelScope.launch {
+                try {
+                    val got = read()
+                    if (mine != reads) return@launch
+                    val fresh = got.spots.map { it.toSpot() }.inListOrder()
+                    spots = fresh
+                    blocked = if (got.canJoin) null else got.blocked.orEmpty().ifBlank { "You can't volunteer right now." }
+                    failed = false
+                    picked = keptPick(picked, fresh, joiningFor)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    if (mine == reads) failed = true
+                } finally {
+                    if (mine == reads) loading = false
+                }
             }
-        }
     }
 
     fun pick(spot: VolunteerSpot?) {

@@ -107,8 +107,14 @@ fun openAllBlockers(
     sendingTonight: (CrewApp) -> Boolean = { false },
 ): List<CrewApp> =
     crew.apps.filter { app ->
-        !app.done && !app.reported && !app.pictureDue && !sendingTonight(app) && !app.own && app.skips == 0 &&
-            app.packageName.isNotBlank() && !copy(app.packageName).installed
+        !app.done &&
+            !app.reported &&
+            !app.pictureDue &&
+            !sendingTonight(app) &&
+            !app.own &&
+            app.skips == 0 &&
+            app.packageName.isNotBlank() &&
+            !copy(app.packageName).installed
     }
 
 /** What Open all takes from one crew: [openAllOf], or nothing while the crew is locked. */
@@ -116,8 +122,7 @@ fun openAllIn(
     crew: Crew,
     copy: (String) -> HereCopy,
     sendingTonight: (CrewApp) -> Boolean = { false },
-): List<CrewApp> =
-    if (openAllBlockers(crew, copy, sendingTonight).isEmpty()) openAllOf(crew.apps, copy, sendingTonight) else emptyList()
+): List<CrewApp> = if (openAllBlockers(crew, copy, sendingTonight).isEmpty()) openAllOf(crew.apps, copy, sendingTonight) else emptyList()
 
 /**
  * What a round of Open all opens: [openAllIn] per crew, then the reader's own app of each crew that
