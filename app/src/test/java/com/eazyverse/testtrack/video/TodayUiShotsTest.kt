@@ -190,7 +190,11 @@ class TodayUiShotsTest {
     ) {
         ApiSession.load(compose.activity)
         val vm = CrewViewModel()
-        vm.preview(listOf(crew), tab = crew.phase, installed = (apps.indices - missing.toSet()).map(::pkg).toSet() + "com.example.focusflow")
+        vm.preview(
+            listOf(crew),
+            tab = crew.phase,
+            installed = (apps.indices - missing.toSet()).map(::pkg).toSet() + "com.example.focusflow",
+        )
         frame.show { Themed(dark) { Inset { CrewPage(vm = vm, id = crew.id, onBack = {}, onSignIn = {}) } } }
         frame.settle(800)
         if (open) {
