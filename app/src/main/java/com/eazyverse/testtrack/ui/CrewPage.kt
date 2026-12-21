@@ -32,8 +32,12 @@ import com.eazyverse.testtrack.viewmodel.UninstallPhone
 import com.eazyverse.testtrack.viewmodel.allowOverlay
 import com.eazyverse.testtrack.viewmodel.leave
 import com.eazyverse.testtrack.viewmodel.leaveVolunteer
+import com.eazyverse.testtrack.viewmodel.openAll
+import com.eazyverse.testtrack.viewmodel.openApp
 import com.eazyverse.testtrack.viewmodel.privateCountsLine
 import com.eazyverse.testtrack.viewmodel.report
+import com.eazyverse.testtrack.viewmodel.settle
+import com.eazyverse.testtrack.viewmodel.skipOverlay
 import com.eazyverse.testtrack.viewmodel.vote
 import com.eazyverse.testtrack.viewmodel.withdrawReport
 import kotlinx.coroutines.delay

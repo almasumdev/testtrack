@@ -41,6 +41,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.PrivateState
 import com.eazyverse.testtrack.viewmodel.PrivateTest
 import com.eazyverse.testtrack.viewmodel.PrivateTestsViewModel
+import com.eazyverse.testtrack.viewmodel.openApp
 
 /*
  * One app the reader tests for its owner, opened from its tile: how it is going, the way to open

@@ -32,6 +32,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.PrivateState
 import com.eazyverse.testtrack.viewmodel.PrivateTest
 import com.eazyverse.testtrack.viewmodel.PrivateTestsViewModel
+import com.eazyverse.testtrack.viewmodel.openApp
 
 /*
  * The reader's private tests on the Run tab, under their runs: an app tile each, with one way to

@@ -127,7 +127,7 @@ class CrewViewModel : ViewModel() {
      * were actually doing, not a banner that lives on the screen.
      */
     var needsUsageFor by mutableStateOf<String?>(null)
-        private set
+        internal set
 
     fun clearUsageAsk() {
         needsUsageFor = null
@@ -309,114 +309,22 @@ class CrewViewModel : ViewModel() {
     /** A server answer has been applied, so the kept crews drawn first must not replace it. */
     private var freshSeen = false
 
-    /**
-     * Tonight's open: go to the app, stay a moment, come back.
-     *
-     * The whole obligation is opening somebody's app, so this launches it, through the round:
-     * with the testing control floating over it when "display over other apps" is allowed.
-     */
-    fun openApp(
-        context: Context,
-        app: CrewApp,
-    ) = round(context, listOf(app))
-
-    /**
-     * Walk the whole night, one app at a time: only what is on this phone and will count, since
-     * the rest is installed, updated or installed from Play first, from its own row.
-     */
-    fun openAll(
-        context: Context,
-        crewId: String? = null,
-    ) {
-        // A second tap while the first is still reading the phone is dropped.
-        if (opening?.isActive == true) return
-        opening =
-            viewModelScope.launch {
-                val asked = crews.filter { crewId == null || it.id == crewId }
-                // Only a copy known to be Play's goes in, so any source still unread is read first.
-                InstalledApps.warm(context, asked.packageNames())
-                round(
-                    context,
-                    openAllRoundOf(
-                        asked,
-                        copy = { pkg -> copyOf(context, pkg) },
-                        sendingTonight = { pictures.sending(it.id, it.day) },
-                    ),
-                )
-            }
-    }
-
-    private var opening: Job? = null
-
     /** The seat a call is running for, so its row shows it busy and a second tap sends nothing. */
     var acting by mutableStateOf<String?>(null)
         private set
 
     /** A round asked for while the control may not float yet: started once the ask is answered. */
     var needsOverlayFor by mutableStateOf<List<RoundStore.Stop>?>(null)
-        private set
+        internal set
 
     /** Asked once a session: somebody who said Not now is not asked at every app. */
-    private var overlayAsked = false
+    internal var overlayAsked = false
+
+    /** [openAll] still reading the phone, so a second tap is dropped. */
+    internal var opening: Job? = null
 
     /** What a round needs before it starts: tonight's screen-share yes. */
     val pictures = NightPictures(viewModelScope, reload = { load(it) })
-
-    private fun round(
-        context: Context,
-        apps: List<CrewApp>,
-    ) {
-        val first = apps.firstOrNull() ?: return
-        DebugLooks.crewDemoRoundMessage(apps)?.let {
-            say(it)
-            return
-        }
-        if (apps.any { it.packageName.isBlank() }) {
-            say("${first.label} can't open from here. Use your phone's app list.")
-            return
-        }
-        // Asked at the first app somebody opens: without it the phone reads no time in the app,
-        // the server refuses the visit, and the evening silently does not count.
-        if (!UsageRepo.hasAccess(context)) {
-            needsUsageFor = first.label
-            return
-        }
-        val stops =
-            apps.map { app ->
-                val notes = crews.firstNotNullOfOrNull { c -> c.seats.firstOrNull { it.id == app.id } }?.notes ?: app.notes
-                app.toStop(notes)
-            }
-        if (!NightRound.canFloat(context) && !overlayAsked) {
-            overlayAsked = true
-            needsOverlayFor = stops
-            return
-        }
-        pictures.ask(stops, float = true, context)
-    }
-
-    /** "Not now": the round runs without the control, coming back to TestTrack between apps. */
-    fun skipOverlay(context: Context) {
-        val stops = needsOverlayFor ?: return
-        needsOverlayFor = null
-        pictures.ask(stops, float = false, context)
-    }
-
-    /**
-     * Back in front. A round waiting on the overlay switch starts now, either way; otherwise the
-     * app last visited is measured and recorded, and the round says how it went.
-     */
-    fun settle(context: Context) {
-        needsOverlayFor?.let { stops ->
-            needsOverlayFor = null
-            pictures.ask(stops, float = NightRound.canFloat(context), context)
-            return
-        }
-        NightRound.onTestTrackInFront(context) { said ->
-            said?.let(Snacks::show)
-            load(context)
-        }
-        (context as? Activity)?.let(pictures::send) // What could not go yet.
-    }
 
     /**
      * One call, one reload, one place failure is handled.

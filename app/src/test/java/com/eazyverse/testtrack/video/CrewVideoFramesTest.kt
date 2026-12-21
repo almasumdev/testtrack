@@ -60,6 +60,8 @@ import com.eazyverse.testtrack.ui.isInstalled
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
+import com.eazyverse.testtrack.viewmodel.openAll
+import com.eazyverse.testtrack.viewmodel.openApp
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Rule
