@@ -194,11 +194,12 @@ function settings({mode,inn=true,joined=true,notif=true,update}){
     notif?{i:'bell',t:'Notifications',s:'Crew news and reminders',end:['value','On']}:{i:'bell',tone:'warn',t:'Notifications',s:'No crew news or reminders',end:['pill','Turn on']}]):''}
   ${group('Support',[
     {i:'circle-play',t:'How to use',s:'Video guide, in English and Bangla',end:'chev'},
-    {i:'user-plus',t:'Invite a developer',s:inn?'You both get 100&nbsp;tix':'Share with other developers',end:'chev'},
-    {i:'star',t:'Enjoying TestTrack?',s:`Rate us <span class="stars" role="img" aria-label="5 stars">${STAR.repeat(5)}</span> on Google Play`,end:'chev'},
-    {i:'message-square',t:'Send feedback',s:'Something broken, or missing',end:'chev'},
     {i:'info',t:'About TestTrack',s:'Who made it, and more apps',end:'chev'},
     update&&UPD.wait])}
+  ${group('Feedback',[
+    {i:'star',t:'Enjoying TestTrack?',s:`Rate us <span class="stars" role="img" aria-label="5 stars">${STAR.repeat(5)}</span> on Google Play`,end:'chev'},
+    {i:'message-square',t:'Send feedback',s:'Something broken, or missing',end:'chev'},
+    {i:'user-plus',t:'Invite a developer',s:inn?'You both get 100&nbsp;tix':'Share with other developers',end:'chev'}])}
   ${inn?group('Account',[
     {i:'pencil',t:'Edit profile',s:'Your name and picture',end:'chev'},
     {i:'user-x',t:'Blocked members',s:'Members you hid in crew chats',end:'chev'},
@@ -218,14 +219,18 @@ const youOut=()=>status()+hud(false)+`<div class="you"><div class="ask"><div>${r
   <div class="mt">${row({i:'settings',t:'Settings',s:'Theme, help and feedback',end:'chev',act:'settings'})}</div></div>`+dock();
 const now=(th)=>status()+hud(true)+`<img class="shot" src="settings-mkit/settings-now-${th}.png" alt="The You page today">`+dock();
 
+/* the app itself, drawn from its code (SettingsShotsTest) */
+const built=n=>()=>`<img class="shot" src="settings-mkit/built-${n}.png?v=202612220532" alt="Built">`;
+
 /* a set of phones shares one theme, so a tap on the theme card changes them together */
 const SETS=[
- {h:'1. Now and new',base:'light',mode:'System',f:[['Now',now],['New You page',you,'you'],['New Settings page',m=>settings({mode:m}),'settings']]},
- {h:'2. Dark',base:'dark',mode:'Dark',f:[['You page',you,'you'],['Settings page',m=>settings({mode:m}),'settings']]},
- {h:'3. Signed out',base:'light',mode:'System',f:[['You page',youOut,'you'],['Settings page',m=>settings({mode:m,inn:false}),'settings']]},
- {h:'4. Something needs you',base:'light',mode:'System',f:[['Not joined, notifications off, update waiting',m=>settings({mode:m,joined:false,notif:false,update:true}),'settings'],
-   ['Update row, step by step',()=>`<div class="body" style="padding-top:16px;padding-bottom:16px"><div class="rows">${[UPD.wait,UPD.start,UPD.down,UPD.ready].map(row).join('')}</div></div>`]]},
- {h:'5. Twice the text size, small phone',base:'light',mode:'System',f:[['320 wide',m=>settings({mode:m}),'settings','big'],['320 wide, something needs you',m=>settings({mode:m,joined:false,notif:false,update:true}),'','big']]}
+ {h:'1. Now and new',base:'light',mode:'System',f:[['Now',now],['New You page',you,'you'],['Built You page',built('you-light')],['New Settings page',m=>settings({mode:m}),'settings'],['Built Settings page',built('settings-light')]]},
+ {h:'2. Dark',base:'dark',mode:'Dark',f:[['You page',you,'you'],['Settings page',m=>settings({mode:m}),'settings'],['Built Settings page',built('settings-dark')]]},
+ {h:'3. Signed out',base:'light',mode:'System',f:[['You page',youOut,'you'],['Settings page',m=>settings({mode:m,inn:false}),'settings'],['Built Settings page',built('settings-out')]]},
+ {h:'4. Something needs you',base:'light',mode:'System',f:[['Not joined, notifications off, update waiting',m=>settings({mode:m,joined:false,notif:false,update:true}),'settings'],['Built',built('settings-needs')],
+   ['Update row, step by step',()=>`<div class="body" style="padding-top:16px;padding-bottom:16px"><div class="rows">${[UPD.wait,UPD.start,UPD.down,UPD.ready].map(row).join('')}</div></div>`],['Built, downloading',built('settings-downloading')]]},
+ {h:'5. Twice the text size, small phone',base:'light',mode:'System',f:[['320 wide',m=>settings({mode:m}),'settings','big'],['320 wide, something needs you',m=>settings({mode:m,joined:false,notif:false,update:true}),'','big'],['Built, update ready',built('settings-big'),'','big']]},
+ {h:'6. The same bar on another page',base:'light',mode:'System',f:[['Built Blocked members',built('bar-blocked')]]}
 ];
 const app=document.getElementById('app');
 app.innerHTML=SETS.map((s,i)=>`<section data-set="${i}"><h2>${s.h}</h2><div class="set">${s.f.map(([c],j)=>`<figure><figcaption>${c}</figcaption><div data-f="${j}"></div></figure>`).join('')}</div></section>`).join('');
