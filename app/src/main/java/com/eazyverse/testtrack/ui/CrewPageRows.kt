@@ -87,6 +87,8 @@ internal fun RowPill(
     touchTarget: Boolean = true,
     /** The least it is drawn tall: 34dp on a row and 32dp when [size] is SMALL unless given. */
     minHeight: Dp? = null,
+    /** False while it cannot be tapped yet; it looks the same. */
+    enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
     val (bg, fg) =
@@ -106,7 +108,7 @@ internal fun RowPill(
             .clip(shape)
             .background(bg)
             .then(if (kind == PillKind.GHOST) Modifier.border(1.5.dp, Tt.colors.glassBorderStrong, shape) else Modifier)
-            .clickable(enabled = !busy, role = Role.Button, onClick = onClick)
+            .clickable(enabled = enabled && !busy, role = Role.Button, onClick = onClick)
             .padding(horizontal = if (leading != null && !small) 12.dp else 14.dp, vertical = 7.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -260,9 +262,12 @@ internal fun AskedRow(
     onSheet: (RowSheet) -> Unit,
 ) {
     val installed = actions.isInstalled(seat.packageName)
+    // A Yes is for the Play copy alone.
+    val notPlay = installed && actions.sideloaded(seat.packageName)
     val tail =
         when {
             seat.myVote != null -> "${seat.yes} Yes and ${seat.no} No"
+            notPlay -> "not installed from Google Play"
             installed -> "on your phone"
             else -> if (seat.yes > 0) "${seat.yes} Yes so far" else "nobody has answered yet"
         }
@@ -276,7 +281,14 @@ internal fun AskedRow(
         when {
             seat.myVote == true -> StatusChip("You said Yes", Tone.OK)
             seat.myVote == false -> StatusChip("You said No", Tone.WARN)
-            installed -> RowPill("It installed", PillKind.OK, busy = actions.busySeat == seat.id) { actions.onVote(seat, true) }
+            installed && !notPlay ->
+                RowPill(
+                    "It installed",
+                    PillKind.OK,
+                    busy = actions.busySeat == seat.id,
+                    // Not until Play is read as the source, which takes a moment on a first look.
+                    enabled = actions.fromPlay(seat.packageName),
+                ) { actions.onVote(seat, true) }
             else -> RowPill("Install", PillKind.SOFT) { actions.onInstall(seat) }
         }
     }

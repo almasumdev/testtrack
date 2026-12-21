@@ -27,7 +27,7 @@ internal fun CrewRunUpdates(
     onOpenCrew: (String) -> Unit,
 ) {
     val risky = runs.filter { it.atRisk && it.owed > 0 }
-    val installs = tonight.filter { !actions.isInstalled(it.packageName) || !actions.fromPlay(it.packageName) }.distinctBy { it.id }
+    val installs = tonight.filter { !actions.isInstalled(it.packageName) || actions.sideloaded(it.packageName) }.distinctBy { it.id }
     val apps = runs.filter { !it.out && !it.nightsDone }.flatMap { it.apps + it.optional }
     val pictures = apps.any { it.pictureDue || actions.sendingPicture(it) || actions.waitingPicture(it.id) }
     val attention = if (risky.isEmpty() && installs.isEmpty() && !pictures) crewRunAttention(tonight, actions) else null

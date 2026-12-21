@@ -269,8 +269,10 @@ class CrewActions(
     val onRetryPictures: () -> Unit = {},
     /** The version of an app on this phone, or null when it is not here. */
     val localVersion: (String) -> Long? = { null },
-    /** Whether Google Play installed the copy here; true when it is not here at all. */
+    /** Whether Google Play is known to have installed the copy here; true when it is not here at all. */
     val fromPlay: (String) -> Boolean = { true },
+    /** Whether the copy here is known to be from somewhere else: what a row warns on. */
+    val sideloaded: (String) -> Boolean = { pkg -> !fromPlay(pkg) },
     /** To an app's Play page, for an update or for its feedback. */
     val onUpdateApp: (CrewApp) -> Unit = {},
     /** Private feedback on Play for an app, with its picture: by camera, or picked from the phone. */

@@ -1,7 +1,9 @@
 package com.eazyverse.testtrack.viewmodel
 
 import android.content.Context
+import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.net.Api
+import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ReportWithdrawal
 import com.eazyverse.testtrack.net.withdrawReport
 import com.eazyverse.testtrack.ui.CrewRules
@@ -26,7 +28,14 @@ fun CrewViewModel.vote(
     context = context,
     seat = seat.id,
     holdTillRead = true,
-) { Api.vote(seat.id, installed, reason) }
+) {
+    // A yes counts only for the copy Google Play installed, so the phone is read again at the tap.
+    if (installed && !InstalledApps.read(context, seat.packageName).fromPlay) {
+        InstalledApps.refresh(context)
+        throw ApiError(400, "play_install", "Install ${seat.appName} from Google Play first. A copy from anywhere else doesn't count.")
+    }
+    Api.vote(seat.id, installed, reason)
+}
 
 /**
  * Tell an app's owner it will not install for you, and why.

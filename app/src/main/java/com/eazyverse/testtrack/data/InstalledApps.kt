@@ -47,9 +47,14 @@ object InstalledApps {
         /** False only for [cachedInfo]'s first quick look, which does not ask where the copy came from. */
         val sourceKnown: Boolean = true,
     ) {
-        /** Taken as from Play until the source is read, so a row never calls a Play copy sideloaded. */
-        val fromPlay: Boolean get() = installed && (!sourceKnown || installer == "com.android.vending")
+        /** Google Play put it here, and that has been read. What anything that counts goes by. */
+        val fromPlay: Boolean get() = installed && sourceKnown && installer == PLAY
+
+        /** Known to come from somewhere else. False until the source is read, so a row never warns early. */
+        val sideloaded: Boolean get() = installed && sourceKnown && installer != PLAY
     }
+
+    private const val PLAY = "com.android.vending"
 
     /**
      * Cached because a list of fourteen rows asks for this on every recomposition.

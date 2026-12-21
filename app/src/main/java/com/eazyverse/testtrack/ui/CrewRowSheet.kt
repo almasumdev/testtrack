@@ -93,7 +93,7 @@ internal fun CrewRowSheet(
                 Primary("Update on Google Play", Modifier.fillMaxWidth()) { then { actions.onUpdateApp(app) } }
                 Spacer(Modifier.height(10.dp))
             }
-            val notPlay = installed && !actions.fromPlay(seat.packageName)
+            val notPlay = installed && actions.sideloaded(seat.packageName)
             if (notPlay) {
                 Text(
                     "This copy wasn't installed from Google Play, so opening it doesn't count. Uninstall it, then install it from Play.",

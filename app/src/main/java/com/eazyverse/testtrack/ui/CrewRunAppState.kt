@@ -36,7 +36,7 @@ internal fun crewRunAppState(
     actions: CrewActions,
 ): CrewRunAppState {
     val installed = actions.isInstalled(app.packageName)
-    val notPlay = installed && !actions.fromPlay(app.packageName)
+    val notPlay = installed && actions.sideloaded(app.packageName)
     val old = installed && olderHere(app, actions)
     return when {
         kind == CrewRunAppKind.LEFT ->

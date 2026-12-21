@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.domain.RoundRules
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -68,6 +69,24 @@ class OpenAllTest {
                 app("ok", feedbackLate = true),
             )
         assertEquals(listOf("ok"), openAllOf(apps, ::copy).map { it.id })
+    }
+
+    @Test
+    fun `a copy whose source is still being read is not opened by a round, and is not called sideloaded`() {
+        val quick = InstalledApps.Info(installed = true, sourceKnown = false)
+        assertFalse(quick.fromPlay)
+        assertFalse(quick.sideloaded)
+        val side = InstalledApps.Info(installed = true, installer = null)
+        assertFalse(side.fromPlay)
+        assertTrue(side.sideloaded)
+        val play = InstalledApps.Info(installed = true, installer = "com.android.vending")
+        assertTrue(play.fromPlay)
+        assertFalse(play.sideloaded)
+
+        val pending = HereCopy(quick.installed, quick.fromPlay, versionCode = 5, sideloaded = quick.sideloaded)
+        assertFalse(refusedHere(app("ok"), pending))
+        assertEquals(1, openAllOf(listOf(app("ok")), { pending }).size)
+        assertTrue(openAllRoundOf(listOf(crew(listOf(app("ok")))), { pending }).isEmpty())
     }
 
     @Test

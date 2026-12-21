@@ -44,7 +44,7 @@ internal fun crewRunAttention(
                     it,
                     actions.copyOf(it.packageName),
                 ) &&
-                    actions.fromPlay(it.packageName)
+                    !actions.sideloaded(it.packageName)
             } -> CrewRunAttentionKind.UPDATE
             else -> CrewRunAttentionKind.MIXED
         }

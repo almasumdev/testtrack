@@ -99,6 +99,8 @@ class CrewExtrasViewModel : ViewModel() {
         val fromPlay: Boolean,
         val versionCode: Long,
         val versionName: String,
+        /** Known to be from somewhere else; false while the source is still being read. */
+        val sideloaded: Boolean,
     )
 
     /** Read while drawing, so from the cache. */
@@ -107,7 +109,8 @@ class CrewExtrasViewModel : ViewModel() {
         packageName: String,
     ): Copy = copyFrom(InstalledApps.cachedInfo(context, packageName))
 
-    private fun copyFrom(info: InstalledApps.Info) = Copy(info.installed, info.fromPlay, info.versionCode, info.versionName.orEmpty())
+    private fun copyFrom(info: InstalledApps.Info) =
+        Copy(info.installed, info.fromPlay, info.versionCode, info.versionName.orEmpty(), info.sideloaded)
 
     /**
      * Why the owner's Update cannot be sent yet, or null when it can: their own copy must have
@@ -123,7 +126,7 @@ class CrewExtrasViewModel : ViewModel() {
         return when {
             !mine.installed ->
                 "Install your app from Google Play on this phone first. You're in its closed test, so Play has it for you."
-            !mine.fromPlay ->
+            mine.sideloaded ->
                 "Install the new version from Google Play on this phone first. A copy from Android Studio or a file doesn't count."
             crewHas != null && mine.versionCode <= crewHas ->
                 "The crew already has this version. Publish a newer one on Play, install it from Play on this phone, then tap Update."

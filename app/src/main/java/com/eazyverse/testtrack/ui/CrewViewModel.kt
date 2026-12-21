@@ -16,6 +16,7 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.viewmodel.*
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
@@ -189,7 +190,7 @@ class CrewViewModel : ViewModel() {
         DebugLooks.crewDemoCopy(pkg)?.let { return it }
         if (pkg.isBlank()) return HereCopy(false)
         val info = InstalledApps.cachedInfo(context, pkg)
-        return HereCopy(info.installed, info.fromPlay, info.versionCode.takeIf { info.installed })
+        return HereCopy(info.installed, info.fromPlay, info.versionCode.takeIf { info.installed }, info.sideloaded)
     }
 
     /** Re-reads the installed apps, on the way back from Play. */
@@ -326,14 +327,26 @@ class CrewViewModel : ViewModel() {
     fun openAll(
         context: Context,
         crewId: String? = null,
-    ) = round(
-        context,
-        openAllRoundOf(
-            crews.filter { crewId == null || it.id == crewId },
-            copy = { pkg -> copyOf(context, pkg) },
-            sendingTonight = { pictures.sending(it.id, it.day) },
-        ),
-    )
+    ) {
+        // A second tap while the first is still reading the phone is dropped.
+        if (opening?.isActive == true) return
+        opening =
+            viewModelScope.launch {
+                val asked = crews.filter { crewId == null || it.id == crewId }
+                // Only a copy known to be Play's goes in, so any source still unread is read first.
+                InstalledApps.warm(context, asked.packageNames())
+                round(
+                    context,
+                    openAllRoundOf(
+                        asked,
+                        copy = { pkg -> copyOf(context, pkg) },
+                        sendingTonight = { pictures.sending(it.id, it.day) },
+                    ),
+                )
+            }
+    }
+
+    private var opening: Job? = null
 
     /** The seat a call is running for, so its row shows it busy and a second tap sends nothing. */
     var acting by mutableStateOf<String?>(null)

@@ -52,13 +52,15 @@ internal fun olderHere(
 /** What this phone holds of an app, as the server judges an open of it. */
 data class HereCopy(
     val installed: Boolean,
-    /** Google Play put it here: a copy from Android Studio or a file does not count. */
+    /** Google Play put it here, and that has been read: a copy from Android Studio or a file does not count. */
     val fromPlay: Boolean = true,
     val versionCode: Long? = null,
+    /** Known to be from somewhere else. False while the source is still being read, so nothing warns early. */
+    val sideloaded: Boolean = installed && !fromPlay,
 )
 
 /** The copy of [pkg] on this phone, as the rows see it. */
-internal fun CrewActions.copyOf(pkg: String) = HereCopy(isInstalled(pkg), fromPlay(pkg), localVersion(pkg))
+internal fun CrewActions.copyOf(pkg: String) = HereCopy(isInstalled(pkg), fromPlay(pkg), localVersion(pkg), sideloaded(pkg))
 
 /**
  * An open of [app] from [copy] the server will refuse: a copy Google Play did not install, or one
@@ -69,7 +71,7 @@ fun refusedHere(
     copy: HereCopy,
 ): Boolean {
     if (!copy.installed) return false
-    if (!copy.fromPlay) return true
+    if (copy.sideloaded) return true
     val newer = app.versionCode ?: return false
     return app.updateRequired && (copy.versionCode ?: newer) < newer
 }
@@ -78,6 +80,9 @@ fun refusedHere(
  * What Open all opens: owed tonight, on this phone, and nothing the server is known to refuse.
  * Left out too: an app whose feedback is late, and one whose tonight's picture is only waiting to
  * send. What is left out stays on its row, with its own button.
+ *
+ * A copy whose source is still being read counts here, so counts and cards never flash. The round
+ * itself ([openAllRoundOf]) takes only a copy known to be Play's.
  */
 fun openAllOf(
     apps: List<CrewApp>,
@@ -94,13 +99,17 @@ fun openAllOf(
  * has something to open, last, so they do not forget to open it. Only an app of theirs that is in
  * the run, in a running crew and on this phone; one that is not here is left out without a word.
  * It is marked [CrewApp.own]: only opened, with no timer and nothing sent for it.
+ * Another tester's app goes in only once its copy is known to be from Play.
  */
 fun openAllRoundOf(
     crews: List<Crew>,
     copy: (String) -> HereCopy,
     sendingTonight: (CrewApp) -> Boolean = { false },
 ): List<CrewApp> {
-    val theirs = crews.map { it to openAllOf(it.apps, copy, sendingTonight) }.filter { it.second.isNotEmpty() }
+    val theirs =
+        crews
+            .map { crew -> crew to openAllOf(crew.apps, copy, sendingTonight).filter { copy(it.packageName).fromPlay } }
+            .filter { it.second.isNotEmpty() }
     val own =
         theirs.mapNotNull { (crew, _) ->
             val seat = crew.mine ?: return@mapNotNull null
