@@ -36,7 +36,7 @@ WHY YOUR TESTERS STAY
 
 MORE PEOPLE TESTING YOUR APP
 
-• Volunteers: no app of your own yet? Join a crew with free spots as a volunteer app tester. Open every app each night and earn 5 tix for every full night.
+• Volunteers: no app of your own yet? Join a crew with free spots as a volunteer app tester. Open every app each night and earn 20 tix for every full night.
 • Private testers: while your crew runs, add friends or colleagues by email. They test only your app, and only you see their results.
 
 REAL FEEDBACK FROM OTHER DEVELOPERS
@@ -74,7 +74,7 @@ Draft only, 2026-11-23. Nothing applied to Play.
 |---|---|---|
 | Title | 29 | 30 |
 | Short description | 77 | 80 |
-| Full description | 3940 | 4000 |
+| Full description | 3941 | 4000 |
 
 ### Title
 
@@ -101,7 +101,7 @@ Draft only, 2026-11-23. Nothing applied to Play.
 - Title: brand moved to the end, `TestTrack: 12 Testers 14 Days` became `12 Testers 14 Days: TestTrack`.
 - Short: now leads with "Get 12 testers", then "closed testing community".
 - Ranks removed (its paragraph and the "browse Ranks" mention). Chat still not mentioned.
-- Added "MORE PEOPLE TESTING YOUR APP": volunteers (5 tix a full night) and private testers by email.
+- Added "MORE PEOPLE TESTING YOUR APP": volunteers (20 tix a full night) and private testers by email.
 - Visit proof updated to today's rules: 20 seconds per app plus one picture at a random moment (old text said about ten seconds and claimed no screenshot). Good to know now explains the nightly screen-share prompt and that pictures are stored on our servers.
 - Missed day updated to the 1 November rule: three or more apps unopened, or none opened. Refund wording: open every app on all 14 days.
 - "15 seats for a rule of 12" no longer says the test "still counts"; it now says there is room if people drop out.

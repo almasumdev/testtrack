@@ -36,7 +36,7 @@ POR QUE SEUS TESTADORES FICAM
 
 MAIS GENTE TESTANDO O SEU APP
 
-• Voluntários: ainda sem app? Entre como voluntário em uma equipe com vagas livres, para testar apps. Abra todos a cada noite e ganhe 5 tix por noite completa.
+• Voluntários: ainda sem app? Entre como voluntário em uma equipe com vagas livres, para testar apps. Abra todos a cada noite e ganhe 20 tix por noite completa.
 • Testadores privados: com a equipe ativa, adicione amigos ou colegas por e-mail. Eles testam só o seu app, e só você vê os resultados.
 
 FEEDBACK DE VERDADE

@@ -77,13 +77,13 @@ internal fun invitePreviewPeople(now: Instant): List<InvitedPerson> {
         deadline = now.plusSeconds(deadlineInDays * day),
         status = status,
         youGot = youGot,
-        theyGot = if (status == InviteStatus.PAID || status == InviteStatus.THEM_ONLY) 50 else 0,
+        theyGot = if (status == InviteStatus.PAID || status == InviteStatus.THEM_ONLY) 100 else 0,
         crewDay = crewDay,
     )
     return listOf(
         person("Rafi Ahmed", InviteStatus.WAITING, 3, deadlineInDays = 57),
         person("Nadia Karim", InviteStatus.IN_CREW, 9, crewDay = 4),
-        person("Maya Lin", InviteStatus.PAID, 18, youGot = 50),
+        person("Maya Lin", InviteStatus.PAID, 18, youGot = 100),
         person("Jon Berg", InviteStatus.THEM_ONLY, 25),
         person("Sam Ortiz", InviteStatus.NOT_FINISHED, 31),
         person("Lee Chan", InviteStatus.EXPIRED, 70),

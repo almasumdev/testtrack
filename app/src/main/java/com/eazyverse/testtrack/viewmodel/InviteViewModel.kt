@@ -29,15 +29,15 @@ private const val LINK_WAIT_MS = 5_000L
 private val PREVIEW_INFO =
     InviteInfo(
         code = "D2KYDAES",
-        rewardNew = 50,
-        rewardInviter = 50,
+        rewardNew = 100,
+        rewardInviter = 100,
         startDays = 60,
         crewDays = 14,
         // The sample list in DebugLooks has eight people.
         invited = 8,
         waiting = 1,
         inCrew = 1,
-        earned = 150,
+        earned = 300,
     )
 
 /**

@@ -36,7 +36,7 @@ TESTÇİLERİNİZ NEDEN KALIR
 
 UYGULAMANIZI DAHA ÇOK İNSAN TEST ETSİN
 
-• Gönüllüler: uygulamanız yok mu? Boş yeri olan bir ekibe gönüllü test kullanıcısı olarak katılın. Her gece her uygulamayı açın, tamamlanan gece başına 5 tix kazanın.
+• Gönüllüler: uygulamanız yok mu? Boş yeri olan bir ekibe gönüllü test kullanıcısı olarak katılın. Her gece her uygulamayı açın, tamamlanan gece başına 20 tix kazanın.
 • Özel testçiler: ekibiniz çalışırken arkadaşlarınızı veya iş arkadaşlarınızı e-postayla ekleyin. Yalnızca sizin uygulamanızı test ederler, sonuçları yalnızca siz görürsünüz.
 
 GERÇEK GERİ BİLDİRİM

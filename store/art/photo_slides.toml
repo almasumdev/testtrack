@@ -141,7 +141,7 @@ title = "No app yet?|Volunteer, earn tix"
 lift = [{ box = [24, 740, 1056, 1100], width = 1000, radius = 40, dy = 564 }]
 [[slide.card]]
 kind = "gopill"
-title = "5 tix a night"
+title = "20 tix a night"
 below = true
 dy = 30
 

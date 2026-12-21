@@ -100,7 +100,7 @@ fun SignInSheet(
     // Debug preview only: the card a new member sees after signing in from an invite.
     val ui =
         if (DebugLooks.showInvitePreview) {
-            SignInUi.SignedIn("sample@example.com", "Sample Dev", null, starterUsed = false, invitedTix = 50)
+            SignInUi.SignedIn("sample@example.com", "Sample Dev", null, starterUsed = false, invitedTix = 100)
         } else {
             vm.ui
         }

@@ -38,7 +38,7 @@ WHY YOUR TESTERS STAY
 
 MORE PEOPLE TESTING YOUR APP
 
-• Volunteers: no app of your own yet? Join a crew with free spots as a volunteer app tester. Open every app each night and earn 5 tix for every full night.
+• Volunteers: no app of your own yet? Join a crew with free spots as a volunteer app tester. Open every app each night and earn 20 tix for every full night.
 • Private testers: while your crew runs, add friends or colleagues by email. They test only your app, and only you see their results.
 
 REAL FEEDBACK FROM OTHER DEVELOPERS

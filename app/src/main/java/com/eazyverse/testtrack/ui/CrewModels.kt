@@ -130,7 +130,7 @@ object CrewRules {
     const val APPEAL_MAX = 500
 
     /** What a volunteer earns for each whole night (rules.VOLUNTEER_NIGHT_TIX). */
-    const val VOLUNTEER_NIGHT_TIX = 5
+    const val VOLUNTEER_NIGHT_TIX = 20
 
     /** What being in this many crews costs every evening, which is the only honest warning. */
     fun nightly(crews: Int) = crews * NIGHTLY

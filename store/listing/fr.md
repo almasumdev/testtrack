@@ -36,7 +36,7 @@ POURQUOI VOS TESTEURS RESTENT
 
 PLUS DE MONDE POUR TESTER VOTRE APP
 
-• Bénévoles : pas encore d'app ? Rejoignez une équipe qui a des places libres comme bénévole testeur d'apps. Ouvrez chaque app chaque soir : 5 tix par soirée complète.
+• Bénévoles : pas encore d'app ? Rejoignez une équipe qui a des places libres comme bénévole testeur d'apps. Ouvrez chaque app chaque soir : 20 tix par soirée complète.
 • Testeurs privés : pendant que l'équipe tourne, ajoutez amis ou collègues par e-mail. Ils testent seulement votre app, vous seul voyez les résultats.
 
 DE VRAIS RETOURS

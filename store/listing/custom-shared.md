@@ -30,7 +30,7 @@ Short description (77 of 80 characters, same as en):
 Get 12 testers for your app in a free closed testing community of developers.
 ```
 
-Full description (3940 of 4000 characters, identical to store/listing/en.md):
+Full description (3941 of 4000 characters, identical to store/listing/en.md):
 
 ```
 Need 12 testers for 14 days? TestTrack is a free closed testing community where Android developers test each other's apps every day. Get 12 testers who really open your app, and honest feedback from people who build apps too.
@@ -54,7 +54,7 @@ WHY YOUR TESTERS STAY
 
 MORE PEOPLE TESTING YOUR APP
 
-• Volunteers: no app of your own yet? Join a crew with free spots as a volunteer app tester. Open every app each night and earn 5 tix for every full night.
+• Volunteers: no app of your own yet? Join a crew with free spots as a volunteer app tester. Open every app each night and earn 20 tix for every full night.
 • Private testers: while your crew runs, add friends or colleagues by email. They test only your app, and only you see their results.
 
 REAL FEEDBACK FROM OTHER DEVELOPERS
