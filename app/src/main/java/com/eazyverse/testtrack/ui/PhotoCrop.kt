@@ -75,7 +75,8 @@ private const val RING = 0.86f
 /**
  * Where the picture is drawn in a frame [frame] px square, holding a circle [ring] px across: its
  * scale and its top left. The picture always covers the circle, so [pan] is held to what keeps it
- * covered; [clamp] gives back the pan that was used.
+ * covered; [clamp] gives back the pan that was used. No input makes it throw: a size of zero, a
+ * zoom or pan that is not a number, and float rounding all come out as a usable crop.
  */
 internal class CropFit(
     private val imageWidth: Int,
@@ -85,14 +86,14 @@ internal class CropFit(
     zoom: Float,
     pan: Offset,
 ) {
-    val scale = max(ring / imageWidth, ring / imageHeight) * zoom
-    private val width = imageWidth * scale
-    private val height = imageHeight * scale
-    val clamp =
-        Offset(
-            pan.x.coerceIn(-(width - ring) / 2, (width - ring) / 2),
-            pan.y.coerceIn(-(height - ring) / 2, (height - ring) / 2),
-        )
+    private val columns = imageWidth.coerceAtLeast(1)
+    private val rows = imageHeight.coerceAtLeast(1)
+    val scale =
+        (max(ring / columns, ring / rows) * zoom.coerceIn(1f, MAX_ZOOM))
+            .takeIf { it.isFinite() && it > 0f } ?: 1f
+    private val width = columns * scale
+    private val height = rows * scale
+    val clamp = Offset(held(pan.x, width - ring), held(pan.y, height - ring))
     val left = frame / 2 - width / 2 + clamp.x
     val top = frame / 2 - height / 2 + clamp.y
     private val ringLeft = (frame - ring) / 2
@@ -100,11 +101,26 @@ internal class CropFit(
     /** The circle's square, in the picture's own pixels, held inside the picture against rounding. */
     val source: android.graphics.Rect
         get() {
-            val side = (ring / scale).roundToInt().coerceIn(1, minOf(imageWidth, imageHeight))
-            val x = ((ringLeft - left) / scale).roundToInt().coerceIn(0, imageWidth - side)
-            val y = ((ringLeft - top) / scale).roundToInt().coerceIn(0, imageHeight - side)
+            val side = pixel(ring / scale).coerceIn(1, minOf(columns, rows))
+            val x = pixel((ringLeft - left) / scale).coerceIn(0, columns - side)
+            val y = pixel((ringLeft - top) / scale).coerceIn(0, rows - side)
             return android.graphics.Rect(x, y, x + side, y + side)
         }
+
+    /**
+     * [pan] along one side, held to half of what the picture has [over] the circle. At zoom 1 the
+     * picture just covers it, and in floats it can come out a hair short: that is no room to move,
+     * not a range the wrong way round.
+     */
+    private fun held(
+        pan: Float,
+        over: Float,
+    ): Float {
+        val reach = max(0f, over / 2)
+        return if (pan.isFinite() && reach.isFinite()) pan.coerceIn(-reach, reach) else 0f
+    }
+
+    private fun pixel(value: Float) = if (value.isFinite()) value.roundToInt() else 0
 }
 
 /** The square inside the circle, as an [OUT] px bitmap of its own. */
@@ -185,7 +201,9 @@ internal fun PhotoCrop(
                     .pointerInput(picture, frame) {
                         val shown = picture ?: return@pointerInput
                         detectTransformGestures { _, moved, scaled, _ ->
-                            zoom = (zoom * scaled).coerceIn(1f, MAX_ZOOM)
+                            // A pinch that reads as no number is skipped: kept, it would stay in the zoom.
+                            val pinched = zoom * scaled
+                            if (pinched.isFinite()) zoom = pinched.coerceIn(1f, MAX_ZOOM)
                             val side = frame.width.toFloat()
                             pan = CropFit(shown.width, shown.height, side, side * RING, zoom, pan + moved).clamp
                         }
