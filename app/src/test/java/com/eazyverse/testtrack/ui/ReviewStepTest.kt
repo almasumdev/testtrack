@@ -197,7 +197,7 @@ class ReviewStepTest {
         val closed = post.copy(isLive = false)
         val job = ReviewJob(closed, review("used", used = 120_000, needed = 120_000))
         assertEquals(ReviewStep.LEAVE, job.step)
-        assertEquals("Open Google Play", stepAction(job.step, job))
+        assertEquals("Send feedback on Play", stepAction(job.step, job))
     }
 
     @Test

@@ -99,7 +99,7 @@ class ReviewViewModel : ViewModel() {
     /**
      * [job] as the page draws it. Coming back from the screenshot button, the picture is still
      * being kept for a moment, and until it is the job reads as the Play step: the page would flash
-     * "Open Google Play" before the proof page. While it is kept the page stays on the proof step
+     * the Play step before the proof page. While it is kept the page stays on the proof step
      * (its picture box says Saving picture); if it could not be kept the page returns to the Play step.
      */
     val pageJob: ReviewJob?
@@ -213,7 +213,8 @@ class ReviewViewModel : ViewModel() {
         val saved = if (job == null) ReviewKeep.get(context, post.id)?.takeUnless { left && it.state in ENDED } else null
         if (saved != null) {
             job = ReviewJob(post, saved, leftReview = leftFor(context, saved.id))
-            requirePlayInstall(context)
+            // Claimed with the app already from Play: Start review, not another trip to the store.
+            if (requirePlayInstall(context) && saved.state == "claimed") job = job?.copy(onPhone = true)
             restore(context, saved.id)
         }
         run(onOffline = { if (job == null) failure = Snacks.OFFLINE_LINE }) {
@@ -245,7 +246,8 @@ class ReviewViewModel : ViewModel() {
                     look(context, first, settle = false).also { notice = null }
                 } catch (e: ApiError) {
                     notice = e.message
-                    first
+                    val here = review.state == "claimed" && InstalledApps.read(context, post.packageName).fromPlay
+                    first.copy(onPhone = here)
                 }
             keep(looked)
             restore(context, review.id)
@@ -275,7 +277,7 @@ class ReviewViewModel : ViewModel() {
             val review = Api.claimTimed(current.post.id, fingerprint, FeedRules.LIVE_TIMING)
             // Taken again after it was given up: same id, so its clock starts again.
             ReviewClock.restart(context, review.id)
-            keep(ReviewJob(current.post, review, leftReview = leftFor(context, review.id)))
+            keep(ReviewJob(current.post, review, leftReview = leftFor(context, review.id), onPhone = current.onPhone))
             restore(context, review.id)
             then()
         }
