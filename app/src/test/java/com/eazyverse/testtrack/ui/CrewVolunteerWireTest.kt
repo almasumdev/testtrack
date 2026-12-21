@@ -160,7 +160,8 @@ class CrewVolunteerWireTest {
             )
         val spots = got.spots.map { it.toSpot() }
         assertEquals(7, spots[0].firstNight)
-        assertEquals(40, spots[0].tix)
+        // Nights 7 to 14 are theirs.
+        assertEquals(8 * CrewRules.VOLUNTEER_NIGHT_TIX, spots[0].tix)
         assertEquals(SpotState.OPEN, spots[0].state)
         assertEquals("Crew 55", spots[1].name)
         assertEquals(SpotState.FULL, spots[1].state)
