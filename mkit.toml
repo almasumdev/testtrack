@@ -4,7 +4,7 @@ company = "eazyverse"
 # Secrets stay out of the repository, in .env files that are gitignored.
 #
 # The pre-deploy hook (scripts/check_release.py) checks code and store files before a release.
-requires = ">=0.11.0"
+requires = ">=0.15.0"
 
 [app]
 name    = "TestTrack"
@@ -121,3 +121,13 @@ out = "store"
 
 [aso]
 keywords = "console/aso/keywords.toml"
+
+[ui]                          # the shared Compose UI kit: mkit ui sync
+kit       = "compose"
+theme_dir = "app/src/main/java/com/eazyverse/testtrack/ui/theme"
+
+[use]
+catalog = 1
+preset = "legacy-v1"
+include = ["ui.kit.theme", "ui.kit.rows", "ui.kit.theme-card", "ui.kit.heading", "ui.kit.update"]
+exclude = ["ui.kit"]

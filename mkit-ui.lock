@@ -1,0 +1,26 @@
+# Written by `mkit ui sync`. Commit it; do not edit it.
+format = 2
+selection = ["ui.kit.heading", "ui.kit.rows", "ui.kit.theme", "ui.kit.theme-card", "ui.kit.update"]
+kit = "compose"
+version = "0.6.8"
+dir = "app/src/main/java/mkit/ui"
+
+[files]
+"Buttons.kt" = "6726aa9dd7c5c90138c4bc6cd958951a4b07bcad7983d21b12a7e093ca46fb74"
+"Chips.kt" = "7d555deffe0ad51103745acd0605ad9b509124382c41500a0e21c11756370d21"
+"Dialog.kt" = "8da894e2dadf6695bf1c8af9b366d153c738c70cdc3f6c16df29b77f48367fbc"
+"InlineIconText.kt" = "f90c6a7643407b23d6b99d958e2dc81e9d58c366bb166b0b3aae59b0a3da9661"
+"KitColors.kt" = "048838933b4d30c1b0813fb63a240d0a731671faf9e5baadb9537a1ee74e7c89"
+"KitIcons.kt" = "88b4b8b13122b692d2548752058a603150f89318c44f1f3797db072f345a5595"
+"KitMotion.kt" = "1ba7400bec523f4d79f2c88ee701eaaf04531b396d9260c8a6bc0cc9173542d7"
+"KitRoom.kt" = "8174adc3c38644d6ca597ac6f45e16327814252318893a2b8a869c98dd17a65d"
+"KitSurfaces.kt" = "2fcf1df20e0e27c4b0ca18eec131bab824531c62eb13aff23b1c6055f1a93c30"
+"KitTheme.kt" = "b37de346beccb8e5822a6f2b24f7ffb05a1f52e6d9c57d0139c6985c333d3c0d"
+"KitType.kt" = "1898d948c4bf5f23844d3401888727379cd7a7029d7776af540db5eb545ea0bc"
+"ProMarks.kt" = "f91da6a17ef84b0cdc4dd68d3b2fb811adff49d57ca90724e3f5560bc4b6cd37"
+"Row.kt" = "5c3d675ff7442dc200861de20121a444d24963680aa4ee8a5fcf27ef81ecb9ea"
+"RowLayout.kt" = "b74753ec52e164b5bf6975d82928c001abdd4f3204201ba2a4d3574c0b275c08"
+"SectionHeading.kt" = "af32fb360a082822ffbd4c715efa1119d8a072113eab0feb0e641ecccf06ed93"
+"Tap.kt" = "f519a8ef32aaeaf68626fb07c1e236ec66312c4a2ed4ebb880f3da793547ef12"
+"ThemeCard.kt" = "fd9d2526c2ce1ce13d6d90b3052d13d41456f10dcf551a5306238f1a6cbe0083"
+"Update.kt" = "65102c1c938cc6afd3eeab0bfb421718edf7366f9477e426c5f41d30f9f251ad"
