@@ -35,9 +35,7 @@ class OpenAllBlockersTest {
         volunteer: CrewVolunteer? = null,
     ) = Crew(id, "Crew $id", CrewPhase.RUN, apps = apps, optional = optional, volunteer = volunteer, day = 3)
 
-    private fun copy(
-        vararg installed: String,
-    ): (String) -> HereCopy = { pkg -> HereCopy(pkg.removePrefix("com.example.") in installed) }
+    private fun copy(vararg installed: String): (String) -> HereCopy = { pkg -> HereCopy(pkg.removePrefix("com.example.") in installed) }
 
     private fun blockers(
         crew: Crew,
