@@ -242,13 +242,21 @@ internal fun InstallRow(
     onSheet: (RowSheet) -> Unit,
 ) {
     val installed = actions.isInstalled(seat.packageName)
-    CrewPageRow(seat.packageName, seat.appName, ownerLine(seat.owner, seat.notes.isNotBlank()), icon = seat.icon, onOpen = {
+    // A copy from somewhere else still needs the Play one.
+    val notPlay = installed && actions.sideloaded(seat.packageName)
+    val line =
+        ownerLine(
+            seat.owner,
+            seat.notes.isNotBlank() && !notPlay,
+            if (notPlay && !seat.reported && seat.state != SeatState.CHECKING) "not installed from Google Play" else "",
+        )
+    CrewPageRow(seat.packageName, seat.appName, line, icon = seat.icon, onOpen = {
         onSheet(RowSheet(seat, SheetKind.INSTALL))
     }) {
         when {
             seat.reported -> StatusChip("Reported", Tone.WARN)
             seat.state == SeatState.CHECKING -> StatusChip("Being checked", Tone.QUIET)
-            installed -> StatusChip("Installed", Tone.OK)
+            installed && !notPlay -> StatusChip("Installed", Tone.OK)
             else -> RowPill("Install", PillKind.SOFT) { actions.onInstall(seat) }
         }
     }

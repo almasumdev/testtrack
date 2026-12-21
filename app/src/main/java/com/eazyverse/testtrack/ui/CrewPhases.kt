@@ -78,7 +78,7 @@ fun CrewLobbyPhase(
     val asked = if (crew.mayVote) others.filter { it.state == SeatState.CHECKING } else emptyList()
     val install = others - asked.toSet()
     // Read on every redraw, so the warning goes by itself once the installs land.
-    val missing = lobbyMissing(install, actions.isInstalled)
+    val missing = lobbyMissing(install, actions.isInstalled, actions.sideloaded)
 
     CrewList(crew, actions) { onSheet ->
         // Sent back by members, or taken out by the team before the run: either way it is not
@@ -90,7 +90,16 @@ fun CrewLobbyPhase(
             return@CrewList
         }
         block { LobbyHero(crew) }
-        if (missing.isNotEmpty()) block { MissingInstallsCard(missing, actions.onInstall, Modifier.padding(top = 8.dp)) }
+        if (missing.isNotEmpty()) {
+            block {
+                MissingInstallsCard(
+                    missing,
+                    actions.onInstall,
+                    Modifier.padding(top = 8.dp),
+                    sideloaded = missing.any { actions.sideloaded(it.packageName) },
+                )
+            }
+        }
         // Not in the first drawing: the way out before the first night, so a spot taken by mistake can be given back.
         if (crew.volunteer != null) {
             item { CrewHeading("Your part") }

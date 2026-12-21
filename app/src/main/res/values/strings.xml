@@ -20,6 +20,10 @@
         <item quantity="one">%1$d app isn\'t on your phone yet</item>
         <item quantity="other">%1$d apps aren\'t on your phone yet</item>
     </plurals>
+    <plurals name="crew_missing_play_installs">
+        <item quantity="one">%1$d app still needs installing from Google Play</item>
+        <item quantity="other">%1$d apps still need installing from Google Play</item>
+    </plurals>
     <string name="crew_install">Install</string>
     <string name="crew_show_all">Show all %1$d</string>
     <string name="crew_show_fewer">Show fewer</string>

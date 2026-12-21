@@ -35,6 +35,8 @@ import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
  * The crew's apps this account still needs that are not on this phone, each by name with Install.
+ * The lobby counts a copy from somewhere other than Google Play too. A run does not: that app's
+ * tile, the hero and the Run tab's updates already say it.
  *
  * One card for the lobby and the run, right under the hero, so a missed install is never hidden
  * behind the night's own line (at risk, or all opened). Rows read the phone afresh on every
@@ -50,17 +52,21 @@ private val MissingHead = TextStyles.PageLine.copy(fontWeight = FontWeight.SemiB
 /** An app's name in the card: 13 on 18, so one line never stands taller than its 36dp icon. */
 private val MissingName = TextStyles.PageLine.copy(fontWeight = FontWeight.Medium)
 
-/** Which of a lobby's seats still need installing here: others' confirmed apps, not reported. */
+/**
+ * Which of a lobby's seats still need installing here: others' confirmed apps, not reported, that
+ * are not on this phone or are known to come from somewhere other than Google Play.
+ */
 internal fun lobbyMissing(
     seats: List<CrewSeat>,
     isInstalled: (String) -> Boolean,
+    sideloaded: (String) -> Boolean = { false },
 ): List<CrewSeat> =
     seats.filter {
         !it.mine &&
             it.state == SeatState.CONFIRMED &&
             !it.reported &&
             it.packageName.isNotBlank() &&
-            !isInstalled(it.packageName)
+            (!isInstalled(it.packageName) || sideloaded(it.packageName))
     }
 
 /** Which of tonight's owed apps are not on this phone, as their seats; the reader's own never counts. */
@@ -82,6 +88,8 @@ internal fun MissingInstallsCard(
     seats: List<CrewSeat>,
     onInstall: (CrewSeat) -> Unit,
     modifier: Modifier = Modifier,
+    /** Some of them are on the phone, but not from Google Play, so the heading can't say they aren't there. */
+    sideloaded: Boolean = false,
 ) {
     if (seats.isEmpty()) return
     var open by rememberSaveable { mutableStateOf(false) }
@@ -93,7 +101,13 @@ internal fun MissingInstallsCard(
         IconLine(
             Lucide.TriangleAlert,
             warn,
-            AnnotatedString(pluralStringResource(R.plurals.crew_missing_installs, seats.size, seats.size)),
+            AnnotatedString(
+                pluralStringResource(
+                    if (sideloaded) R.plurals.crew_missing_play_installs else R.plurals.crew_missing_installs,
+                    seats.size,
+                    seats.size,
+                ),
+            ),
             MissingHead,
             warn,
             Modifier.semantics { heading() },
