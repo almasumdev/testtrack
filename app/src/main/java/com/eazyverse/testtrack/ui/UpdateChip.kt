@@ -37,7 +37,7 @@ import kotlinx.coroutines.delay
 
 /**
  * An optional update, as the app offers it: the header's icon and, while it exists, the last
- * row of Support in Settings. Both read this one value, so they never disagree.
+ * row of Support on the You page. Both read this one value, so they never disagree.
  *
  * Nothing starts or opens by itself. [State.AVAILABLE] downloads in the background when tapped;
  * [State.DOWNLOADING] is a spinner; [State.READY] is the Restart icon, and tapping it asks before
@@ -59,16 +59,16 @@ class UpdateOffer(
     internal fun withTap(tap: () -> Unit) = UpdateOffer(state, version, progress, autoAsk, tap)
 }
 
-/** The offer on show, for the header and the row in Settings. */
+/** The offer on show, for the header and the row on the You page. */
 val LocalUpdateOffer = compositionLocalOf<UpdateOffer?> { null }
 
 /**
  * Hosts the restart dialog and hands the screens an offer whose Restart asks first. There is one of
- * these, over the whole nav host, so the header and Settings share one dialog.
+ * these, over the whole nav host, so the header and the You page share one dialog.
  *
  * The dialog opens by itself once, when a download started from here lands and [mayAsk]: the app is on
- * its main screen or in Settings, where the download was started. On any other page it waits. After
- * Later it is only the header's icon or the row in Settings that opens it again.
+ * its main screen, where the download was started. On any other page it waits. After
+ * Later it is only the header's icon or the row on the You page that opens it again.
  */
 @Composable
 fun ProvideUpdateOffer(

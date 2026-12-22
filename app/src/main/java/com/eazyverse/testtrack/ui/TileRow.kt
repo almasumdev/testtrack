@@ -27,7 +27,7 @@ import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
- * Rows and the groups they stand in, on the pages that do not use the kit's (SettingsScreen.kt does). Split from Garden.kt, which holds the other shared
+ * Rows and the groups they stand in, on the pages that do not use the kit's (MeSettings.kt does). Split from Garden.kt, which holds the other shared
  * pieces the screens are built from.
  */
 

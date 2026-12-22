@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.sp
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
- * The Edit profile dialog on [vm], for the You page's face and the row in Settings. [onClose] is told
+ * The Edit profile dialog on [vm], for the face and the row on the You page. [onClose] is told
  * once a save went through, also when the phone was turned while it was on its way.
  */
 @Composable

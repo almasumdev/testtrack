@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -25,58 +26,108 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.CalendarDays
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
-import com.composables.icons.lucide.Settings
+import com.eazyverse.testtrack.BuildConfig
+import com.eazyverse.testtrack.Config
 import com.eazyverse.testtrack.net.ApiProfile
+import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.DebugSwitches
-import mkit.ui.Kit
-import mkit.ui.KitRow
-import mkit.ui.RowTrailing
+import com.eazyverse.testtrack.viewmodel.InviteViewModel
+import com.eazyverse.testtrack.viewmodel.ReviewMoment
+import com.eazyverse.testtrack.viewmodel.ThemeChoice
+import com.eazyverse.testtrack.viewmodel.ThemeMode
+import kotlinx.coroutines.launch
+import mkit.ui.VersionLine
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
+import mkit.ui.SectionHeading as KitHeading
 
 /**
- * The You page: who this account is, what it has done, and the way to [SettingsScreen].
+ * The You page: who this account is, what it has done, and every setting (MeSettings.kt), on one page.
+ * [signedIn] and [notifications] come from the shell, which may read the session.
  */
 @Composable
-fun MeScreen(
-    onSettings: () -> Unit,
+internal fun MeScreen(
+    signedIn: Boolean,
+    notifications: Boolean,
+    onSignOut: () -> Unit,
     onSignIn: () -> Unit = {},
+    onAbout: () -> Unit = {},
+    onBlocked: () -> Unit = {},
+    onInvites: () -> Unit = {},
     vm: MeViewModel = viewModel(),
+    invite: InviteViewModel = viewModel(),
 ) {
     val context = LocalContext.current
-    var editing by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) { vm.load(context) }
-    WhileShown(onShow = { vm.startLive(context) }, onHide = vm::stopLive)
-
+    val links = LocalUriHandler.current
+    val scope = rememberCoroutineScope()
     val membership = rememberMembership()
+    val signedOut = !signedIn || vm.signedOut
+    var editing by rememberSaveable { mutableStateOf(false) }
+    var signingOut by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) { vm.load(context) }
+    LaunchedEffect(signedOut) { if (!signedOut) invite.load(context) }
+    WhileShown(onShow = { vm.startLive(context) }, onHide = vm::stopLive)
 
     MeBody(
         profile = vm.profile,
         offline = vm.offline,
-        signedOut = vm.signedOut,
-        // Not before the profile arrives, or an empty name could be saved over the real one.
-        onEdit = {
-            if (vm.profile != null) {
-                vm.clearMessage()
-                editing = true
-            }
-        },
-        onSettings = onSettings,
+        signedOut = signedOut,
+        settings =
+            SettingsView(
+                mode = ThemeChoice.mode,
+                group = membership.member,
+                notifications = notifications,
+                invite = invite.row,
+                mailable = remember { canMail(context) },
+            ),
+        actions =
+            SettingsActions(
+                onMode = { ThemeChoice.choose(context, it) },
+                // Joined, it opens the group itself; otherwise the check, and the way to join.
+                onGroup = { if (membership.member) links.openUri(Config.GROUP_URL) else membership.startJoin() },
+                onNotifications = { openNotificationSettings(context) },
+                onAbout = onAbout,
+                onRate = {
+                    ReviewMoment.markRated(context)
+                    openPlayListing(context)
+                },
+                onFeedback = { sendFeedback(context) },
+                // Signed out there is no page to open, so it goes straight to the plain share.
+                onInvite = {
+                    if (signedOut) scope.launch { shareInviteLink(context, invite, signedIn = false) } else onInvites()
+                },
+                // Not before the profile arrives, or an empty name could be saved over the real one.
+                onEdit = {
+                    if (vm.profile != null) {
+                        vm.clearMessage()
+                        editing = true
+                    }
+                },
+                onBlocked = onBlocked,
+                onDelete = { links.openUri(DELETE_ACCOUNT) },
+                // Asked first: one tap on the last row of the page should not end the session.
+                onSignOut = { signingOut = true },
+            ),
+        update = LocalUpdateOffer.current,
         onSignIn = onSignIn,
         onRetry = { vm.load(context) },
         debug = {
@@ -94,93 +145,100 @@ fun MeScreen(
     )
 
     if (editing) EditProfile(vm, onClose = { editing = false })
+    if (signingOut) {
+        Ask(
+            title = "Sign out?",
+            body = "Your crews, reviews and tix stay on your account.",
+            confirm = "Sign out",
+            destructive = true,
+            onConfirm = {
+                signingOut = false
+                onSignOut()
+            },
+            onDismiss = { signingOut = false },
+        )
+    }
 }
 
-/** The profile, drawn. Handed its values, so a signed-out or empty account is testable too. */
+/**
+ * The page, drawn. Handed its values, so a signed-out or empty account is testable too.
+ *
+ * One list in every state: the top is the person and their record, the sign-in ask, or the robot when
+ * neither could be loaded, and the settings follow it.
+ */
 @Composable
-fun MeBody(
+internal fun MeBody(
     profile: ApiProfile?,
     offline: Boolean = false,
     signedOut: Boolean = false,
-    onEdit: () -> Unit = {},
-    onSettings: () -> Unit = {},
+    settings: SettingsView = SettingsView(),
+    actions: SettingsActions = SettingsActions(),
+    update: UpdateOffer? = null,
     onSignIn: () -> Unit = {},
     onRetry: () -> Unit = {},
-    /** Under the Settings row, for the debug section; nothing in a release build. */
+    /** Under the settings, for the debug section; nothing in a release build. */
     debug: @Composable () -> Unit = {},
 ) {
-    if (signedOut) {
-        // The sign-in ask, then Settings, which holds what needs no account.
-        val list = rememberLazyListState()
+    // Until it arrives the settings are already there; only the person and figures shimmer.
+    val shown = profile.takeUnless { DebugLooks.holdLoading }
+    val unreached = !signedOut && offline && profile == null
+    val list = rememberLazyListState()
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Past [PageMax] the page keeps its width and stands in the middle; the sides still scroll it.
+        val side = maxOf(Gutter, (maxWidth - PageMax) / 2 + Gutter)
         LazyColumn(
             Modifier.fillMaxSize().scrollEdgeFade(list),
             state = list,
-            contentPadding = PaddingValues(start = Gutter, end = Gutter, bottom = FootRoom + dockRoom()),
+            contentPadding =
+                PaddingValues(
+                    start = side,
+                    end = side,
+                    // The robot brings its own space over it.
+                    top = if (signedOut || unreached) 0.dp else 12.dp,
+                    bottom = FootRoom + dockRoom(),
+                ),
         ) {
-            item {
-                // At its own height rather than a share of the screen, which cut the button in
-                // half on a short phone; the Settings row follows straight after.
-                RobotState(
-                    Prop.Lock,
-                    "Sign in to see your profile",
-                    "Your points, your place on the board and every app you have opened, kept for you.",
-                    action = "Sign in",
-                    onAction = onSignIn,
-                    fill = false,
-                )
+            when {
+                // At its own height rather than a share of the screen, which cut the button in half on a
+                // short phone; the settings follow straight after.
+                signedOut ->
+                    item(key = "sign-in") {
+                        RobotState(
+                            Prop.Lock,
+                            "Sign in to see your profile",
+                            "Your points, your place on the board and every app you have opened, kept for you.",
+                            action = "Sign in",
+                            onAction = onSignIn,
+                            fill = false,
+                        )
+                    }
+                // The robot, like every other tab that could not load.
+                unreached -> item(key = "offline") { RobotOffline("Your record didn't load", onRetry = onRetry, fill = false) }
+                else -> {
+                    item(key = "who") { LoadSwap(shown == null) { if (it) WhoLoading() else shown?.let { p -> Who(p, actions.onEdit) } } }
+                    item(key = "record") {
+                        Column {
+                            KitHeading("Your record")
+                            LoadSwap(shown == null) { waiting ->
+                                if (waiting || shown == null) return@LoadSwap RecordGridLoading()
+                                RecordGrid(
+                                    points = shown.points,
+                                    place = shown.place,
+                                    opens = shown.opens,
+                                    reviews = shown.reviews,
+                                    crewsRunning = shown.crewsRunning,
+                                    crewsFilled = shown.crewsFilled,
+                                )
+                            }
+                        }
+                    }
+                }
             }
-            item { SettingsRow("Theme, help and feedback", onSettings) }
+            settingsGroups(settings, actions, update, signedOut = signedOut, canEdit = !unreached)
+            if (!signedOut) item(key = "debug") { debug() }
+            item(key = "version") { VersionLine("v${BuildConfig.VERSION_NAME}") }
         }
-        return
     }
-    if (offline && profile == null) {
-        // The robot, like every other tab that could not load.
-        RobotOffline("Your record didn't load", onRetry = onRetry)
-        return
-    }
-    // Until it arrives the Settings row is already there; only the person and figures shimmer.
-    val shown = profile.takeUnless { DebugLooks.holdLoading }
-
-    val list = rememberLazyListState()
-    LazyColumn(
-        Modifier.fillMaxSize().scrollEdgeFade(list),
-        state = list,
-        contentPadding = PaddingValues(start = Gutter, end = Gutter, top = 12.dp, bottom = FootRoom + dockRoom()),
-    ) {
-        item { LoadSwap(shown == null) { if (it) WhoLoading() else shown?.let { p -> Who(p, onEdit) } } }
-        item { SectionHeading("Your record", top = MeHeadingTop, bottom = MeHeadingBottom) }
-        item {
-            LoadSwap(shown == null) { waiting ->
-                if (waiting || shown == null) return@LoadSwap RecordGridLoading()
-                RecordGrid(
-                    points = shown.points,
-                    place = shown.place,
-                    opens = shown.opens,
-                    reviews = shown.reviews,
-                    crewsRunning = shown.crewsRunning,
-                    crewsFilled = shown.crewsFilled,
-                )
-            }
-        }
-        item { SettingsRow("Theme, notifications, help, account", onSettings) }
-        item { debug() }
-    }
-}
-
-/** The one way to [SettingsScreen], a step under what is above it. [holds] says what is in there. */
-@Composable
-private fun SettingsRow(
-    holds: String,
-    onClick: () -> Unit,
-) {
-    KitRow(
-        title = "Settings",
-        modifier = Modifier.padding(top = Kit.space.sectionTop),
-        subtitle = holds,
-        icon = Lucide.Settings,
-        trailing = RowTrailing.Chevron,
-        onClick = onClick,
-    )
 }
 
 /**
@@ -284,3 +342,41 @@ internal val MeHeadingBottom = 8.dp
 
 /** At the foot of the page: twice the gutter, so the last row does not sit on the dock. */
 private val FootRoom = Gutter * 2
+
+/** The page stops getting wider here, so a tablet reads a column and not a stretched list. */
+private val PageMax = 600.dp
+
+private val PreviewProfile =
+    ApiProfile(
+        id = "u1",
+        email = "sam.taylor@example.com",
+        displayName = "Sam Taylor",
+        timezone = "Asia/Dhaka",
+        tix = 150,
+        opens = 96,
+        reviews = 7,
+        points = 131,
+        place = 12,
+        crewsRunning = 1,
+        crewsFilled = 2,
+        crewsFinished = 1,
+        joinedAt = "2026-09-01T00:00:00+00:00",
+    )
+
+@Preview(name = "You, 360dp", widthDp = 360, heightDp = 1700, showBackground = true)
+@Composable
+private fun MePreview() {
+    TestTrackTheme(darkTheme = false) { MeBody(PreviewProfile, settings = SettingsView(group = true, notifications = true)) }
+}
+
+@Preview(name = "You, needs you, font 1.5", widthDp = 360, heightDp = 2400, fontScale = 1.5f, showBackground = true)
+@Composable
+private fun MeLargePreview() {
+    TestTrackTheme(darkTheme = false) { MeBody(PreviewProfile, update = UpdateOffer(UpdateOffer.State.AVAILABLE, "2.8.3")) }
+}
+
+@Preview(name = "You, dark, signed out", widthDp = 360, heightDp = 1200)
+@Composable
+private fun MeDarkPreview() {
+    TestTrackTheme(darkTheme = true) { MeBody(null, signedOut = true, settings = SettingsView(mode = ThemeMode.DARK)) }
+}

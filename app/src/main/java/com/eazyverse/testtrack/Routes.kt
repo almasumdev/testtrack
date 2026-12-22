@@ -36,13 +36,13 @@ object Routes {
 
     fun crewChat(id: String) = "crew/${Uri.encode(id)}/chat"
 
-    /** Settings, from the You page. See SettingsRoute.kt. */
-    const val SETTINGS = "settings"
+    /** Where Settings was up to 2.8.2. Never opened; see [oldSettingsRoute]. */
+    const val OLD_SETTINGS = "settings"
 
-    /** The members you blocked, from Settings. */
+    /** The members you blocked, from the You page. */
     const val BLOCKED = "blocked-members"
 
-    /** Invite a developer, from Settings: the invite figures, the people invited and how invites pay. */
+    /** Invite a developer, from the You page: the invite figures, the people invited and how invites pay. */
     const val INVITES = "invites"
 
     /** Asking for feedback on an app from My apps. */

@@ -10,11 +10,14 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
@@ -59,7 +62,7 @@ class UpdateUiTest {
         ProvideUpdateOffer(update) {
             Column(Modifier.fillMaxSize().exchangeBackground().statusBarsPadding()) {
                 TopHud(level = 3, intoLevel = 25, forNext = 100, tix = 340, update = LocalUpdateOffer.current)
-                SettingsBody(SettingsView(signedOut = true), update = LocalUpdateOffer.current)
+                MeBody(profile = null, signedOut = true, update = LocalUpdateOffer.current)
             }
         }
     }
@@ -75,11 +78,14 @@ class UpdateUiTest {
         compose.onNodeWithText("Ready to download").assertDoesNotExist()
 
         shot("51-update-available") { Header(UpdateOffer(UpdateOffer.State.AVAILABLE, "1.6.2") { downloads++ }) }
+        // In Support on the You page, which may start under the fold.
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Version 1.6.2"))
         compose.onNodeWithText("Version 1.6.2").assertExists()
         compose.onNodeWithContentDescription("Update available").performClick()
         assertEquals(1, downloads)
 
         shot("52-update-downloading") { Header(UpdateOffer(UpdateOffer.State.DOWNLOADING, "1.6.2", progress = .62f)) }
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("62%"))
         compose.onNodeWithText("62%").assertExists()
 
         // Ready from an earlier session: Restart shows, and no dialog opens on its own.

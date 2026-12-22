@@ -46,7 +46,7 @@ internal fun ChatSafetyAsks(
                 title = "Block ${ask.name}?",
                 body =
                     "You won't see their messages in any crew chat, and their mentions won't reach you. " +
-                        "They aren't told. You can unblock them in Settings.",
+                        "They aren't told. You can unblock them on the You tab.",
                 confirm = "Block",
                 onConfirm = {
                     onClose()

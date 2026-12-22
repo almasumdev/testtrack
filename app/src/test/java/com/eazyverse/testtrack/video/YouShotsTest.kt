@@ -14,15 +14,18 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.Density
 import com.eazyverse.testtrack.Inset
 import com.eazyverse.testtrack.domain.inviteRow
 import com.eazyverse.testtrack.net.ApiProfile
 import com.eazyverse.testtrack.ui.BlockedMembersBody
+import com.eazyverse.testtrack.ui.MainTab
 import com.eazyverse.testtrack.ui.MeBody
-import com.eazyverse.testtrack.ui.SettingsBody
 import com.eazyverse.testtrack.ui.SettingsView
 import com.eazyverse.testtrack.ui.UpdateOffer
 import com.eazyverse.testtrack.ui.canMail
@@ -43,17 +46,18 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import javax.imageio.ImageIO
 
-private const val NORMAL = "w360dp-h1700dp-port-xxhdpi"
-private const val SMALL = "w320dp-h3400dp-port-xxhdpi"
+private const val NORMAL = "w360dp-h2000dp-port-xxhdpi"
+private const val SMALL = "w320dp-h4000dp-port-xxhdpi"
 
 /**
- * The Settings page, the You page that opens it, and one other page under the shared bar, each whole.
+ * The You page as a phone shows it, over the dock, then whole in its other states, and one other page
+ * under the shared bar.
  * Written to the folder in UI_SHOTS_OUT; skipped without it. Run with -PvideoFrames.
  */
 @RunWith(VideoFramesRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [Phone.SDK], qualifiers = NORMAL, application = Application::class)
-class SettingsShotsTest {
+class YouShotsTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
@@ -64,29 +68,37 @@ class SettingsShotsTest {
 
     private val set = SettingsView(group = true, notifications = true, invite = inviteRow(100, 60))
 
-    @Test fun you() = shot("built-you-light", foot = "Theme, notifications") { MeBody(profile = Sam) }
+    @Test
+    @Config(qualifiers = Phone.QUALIFIERS)
+    fun top() = phone("you-top") { You(set) }
 
-    @Test fun light() = shot("built-settings-light") { Settings(set) }
+    @Test
+    @Config(qualifiers = Phone.QUALIFIERS)
+    fun end() = phone("you-end", toEnd = true) { You(set) }
 
-    @Test fun dark() = shot("built-settings-dark", dark = true) { Settings(set.copy(mode = ThemeMode.DARK)) }
+    @Test
+    @Config(qualifiers = Phone.QUALIFIERS)
+    fun signedOut() = phone("you-out") { You(set, signedOut = true) }
 
-    @Test fun signedOut() = shot("built-settings-out") { Settings(set.copy(signedOut = true)) }
+    @Test
+    @Config(qualifiers = Phone.QUALIFIERS)
+    fun dark() = phone("you-dark", dark = true) { You(set.copy(mode = ThemeMode.DARK)) }
 
     @Test fun needsYou() =
-        shot("built-settings-needs") {
-            Settings(set.copy(group = false, notifications = false), UpdateOffer(UpdateOffer.State.AVAILABLE, "2.7.27"))
+        shot("you-needs") {
+            You(set.copy(group = false, notifications = false), UpdateOffer(UpdateOffer.State.AVAILABLE, "2.7.27"))
         }
 
     @Test fun downloading() =
-        shot("built-settings-downloading", foot = "Downloading") {
-            Settings(set, UpdateOffer(UpdateOffer.State.DOWNLOADING, "2.7.27", progress = .45f))
+        shot("you-downloading") {
+            You(set, UpdateOffer(UpdateOffer.State.DOWNLOADING, "2.7.27", progress = .45f))
         }
 
     @Test
     @Config(qualifiers = SMALL)
     fun small() =
-        shot("built-settings-big", scale = 2f) {
-            Settings(set.copy(group = false, notifications = false), UpdateOffer(UpdateOffer.State.READY, "2.7.27"))
+        shot("you-big", scale = 2f) {
+            You(set.copy(group = false, notifications = false), UpdateOffer(UpdateOffer.State.READY, "2.7.27"))
         }
 
     /** The same bar on a page that was there before. */
@@ -96,12 +108,45 @@ class SettingsShotsTest {
         }
 
     @Composable
-    private fun Settings(
+    private fun You(
         view: SettingsView,
         update: UpdateOffer? = null,
-    ) = SettingsBody(view.copy(mailable = canMail(LocalContext.current)), update = update)
+        signedOut: Boolean = false,
+    ) = MeBody(
+        profile = Sam.takeUnless { signedOut },
+        signedOut = signedOut,
+        settings = view.copy(mailable = canMail(LocalContext.current)),
+        update = update,
+    )
 
-    /** Draws [page] and keeps it down to the text [foot], or the version at the foot of Settings. */
+    /** The whole phone: the header over [page] and the dock under it, with [toEnd] its list run to the end. */
+    private fun phone(
+        name: String,
+        dark: Boolean = false,
+        toEnd: Boolean = false,
+        page: @Composable () -> Unit,
+    ) {
+        addMailApp()
+        val frame = Frame(compose)
+        frame.show(idle = false) {
+            TestTrackTheme(darkTheme = dark) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                    Box(Modifier.fillMaxSize().exchangeBackground()) { TabShell(MainTab.PROFILE, page) }
+                }
+            }
+        }
+        frame.settle(800, idle = false)
+        if (toEnd) {
+            repeat(3) {
+                compose.onNode(hasScrollAction()).performTouchInput { swipeUp() }
+                frame.settle(800, idle = false)
+            }
+        }
+        val folder = File(requireNotNull(out)).apply { mkdirs() }
+        captureScreenRoboImage(File(folder, "$name.png"), RoborazziOptions(taskType = RoborazziTaskType.Record))
+    }
+
+    /** Draws [page] and keeps it down to the text [foot], or the version at the foot of You. */
     private fun shot(
         name: String,
         dark: Boolean = false,
@@ -147,7 +192,8 @@ class SettingsShotsTest {
     }
 }
 
-private val Sam =
+/** Whose page the You tests draw. */
+internal val Sam =
     ApiProfile(
         id = "u1",
         email = "sam.taylor@example.com",

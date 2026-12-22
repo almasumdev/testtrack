@@ -85,7 +85,11 @@ enum class MainTab(
 fun MainShell(
     onReview: (String) -> Unit,
     onCheck: (String) -> Unit = {},
-    onOpenSettings: () -> Unit = {},
+    /** From the You tab: the session ends, and the pages its settings open. */
+    onSignOut: () -> Unit = {},
+    onOpenAbout: () -> Unit = {},
+    onOpenBlocked: () -> Unit = {},
+    onOpenInvites: () -> Unit = {},
     /** A crew's own page, its chat from the chat mark on its tile, and a private test's page. */
     onOpenCrew: (String) -> Unit = {},
     onOpenChat: (String) -> Unit = {},
@@ -330,13 +334,21 @@ fun MainShell(
                                         },
                                     )
 
-                                MainTab.PROFILE ->
+                                MainTab.PROFILE -> {
+                                    // Read on every return: the row sends people to the phone's settings, and they come back here.
+                                    WhileShown(onShow = { Session.refreshNotifications(context) }, onHide = {})
                                     MeScreen(
-                                        onSettings = onOpenSettings,
+                                        signedIn = Session.signedIn,
+                                        notifications = Session.notificationsGranted,
+                                        onSignOut = onSignOut,
                                         onSignIn = {
                                             asking = RecordReason
                                         },
+                                        onAbout = onOpenAbout,
+                                        onBlocked = onOpenBlocked,
+                                        onInvites = onOpenInvites,
                                     )
+                                }
                             }
                         }
                     }

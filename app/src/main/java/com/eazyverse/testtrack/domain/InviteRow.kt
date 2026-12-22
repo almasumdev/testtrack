@@ -1,7 +1,7 @@
 package com.eazyverse.testtrack.domain
 
 /**
- * What Settings and the Invite a developer page say about inviting: the row's one line, and the
+ * What the You page and the Invite a developer page say about inviting: the row's one line, and the
  * three plain lines under "How invites pay".
  */
 data class InviteRow(

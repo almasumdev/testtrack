@@ -21,7 +21,7 @@ data class BlockedMember(
     val since: String,
 )
 
-/** The members the reader blocked, from Settings, with a way to unblock each. */
+/** The members the reader blocked, from the You page, with a way to unblock each. */
 class BlockedMembersViewModel : ViewModel() {
     /** Null until the first read lands. */
     var members by mutableStateOf<List<BlockedMember>?>(null)

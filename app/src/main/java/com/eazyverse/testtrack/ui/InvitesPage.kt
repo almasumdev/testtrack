@@ -53,9 +53,9 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 
 /**
- * Invite a developer, opened from Settings: what invites earned, Share my link, the people who
+ * Invite a developer, opened from the You page: what invites earned, Share my link, the people who
  * joined from it and where each stands, then how invites pay. The invite info is borrowed from the
- * Settings row's model, so the figures and terms are already there when the page opens.
+ * You page's model, so the figures and terms are already there when the page opens.
  */
 @Composable
 fun InvitesScreen(

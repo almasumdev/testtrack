@@ -125,7 +125,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) openChat.value = intent?.getStringExtra(EXTRA_OPEN_CHAT)
         intent?.removeExtra(EXTRA_OPEN_CHAT)
         setContent {
-            // The theme chosen in Settings, or the phone's own. See [ThemeChoice].
+            // The theme chosen on the You page, or the phone's own. See [ThemeChoice].
             TestTrackTheme(darkTheme = ThemeChoice.isDark(isSystemInDarkTheme())) {
                 Surface(Modifier.fillMaxSize(), color = Tt.colors.bg) {
                     // Edge-to-edge is mandatory from Android 15. Every pushed screen takes the safe
@@ -306,7 +306,7 @@ private fun NotConfigured() {
 fun AppNav(
     /** The tab a tapped notification asked for; the seat screen's Open Circle sets it too. */
     tapped: TappedNote = remember { TappedNote() },
-    /** An optional update, for the header's button and Settings; null when Play has none. */
+    /** An optional update, for the header's button and the You page; null when Play has none. */
     update: UpdateOffer? = null,
     /** The crew whose chat a tapped notification asked for. */
     openChat: MutableState<String?> = remember { mutableStateOf(null) },
@@ -333,8 +333,8 @@ fun AppNav(
             }
         }
 
-    // `replace` pops everything above the graph root, so neither Settings nor the shell survives
-    // underneath a signed-out app for Back to land on.
+    // `replace` pops everything above the graph root, so the shell does not survive underneath a
+    // signed-out app for Back to land on.
     val signOut: () -> Unit = {
         scope.launch {
             // Before the session goes: the request needs it.
@@ -349,11 +349,11 @@ fun AppNav(
         }
     }
 
-    // One restart dialog for the header and Settings, whichever is showing.
+    // One restart dialog for the header and the You page, both on home.
     val here by nav.currentBackStackEntryAsState()
     ProvideUpdateOffer(
         update,
-        mayAsk = here?.destination?.route.let { it == Routes.HOME || it == Routes.SETTINGS },
+        mayAsk = here?.destination?.route == Routes.HOME,
     ) {
         AppPages(nav, start, tapped.crew, tapped.circle, onSignOut = signOut)
     }
@@ -384,7 +384,10 @@ private fun AppPages(
             MainShell(
                 onReview = { nav.push(Routes.review(it)) },
                 onCheck = { nav.push(Routes.check(it)) },
-                onOpenSettings = { nav.push(Routes.SETTINGS) },
+                onSignOut = onSignOut,
+                onOpenAbout = { nav.push(Routes.ABOUT) },
+                onOpenBlocked = { nav.push(Routes.BLOCKED) },
+                onOpenInvites = { nav.push(Routes.INVITES) },
                 onOpenCrew = { nav.push(Routes.crew(it)) },
                 onOpenChat = { nav.push(Routes.crewChat(it)) },
                 onOpenPrivate = { nav.push(PrivateRoutes.test(it)) },
@@ -476,7 +479,7 @@ private fun AppPages(
         appRoutes(nav, openCrew, openCircle)
         chatRoutes(nav)
         privateRoutes(nav)
-        settingsRoute(nav, openCrew, onSignOut)
+        oldSettingsRoute(nav)
 
         composable(Routes.ABOUT) {
             Inset { AboutScreen(onBack = { nav.popBackStack() }) }

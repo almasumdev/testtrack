@@ -236,7 +236,7 @@ class CrewChatViewModel : ViewModel() {
         ChatSignals.openCrew = crewId
         ChatNotifications.cancel(context.applicationContext, crewId)
         if (poller?.isActive == true) return
-        // Back on screen: Settings may have unblocked someone since. The first read does its own.
+        // Back on screen: Blocked members may have unblocked someone since. The first read does its own.
         if (loaded) {
             loadBlocked(rereadIfChanged = true)
             // Back on screen: poll at once rather than after a wait grown long while it was away.

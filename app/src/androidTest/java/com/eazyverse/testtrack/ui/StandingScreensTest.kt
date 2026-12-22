@@ -3,13 +3,14 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -307,7 +308,7 @@ class StandingScreensTest {
         // than saying plainly that nothing has been counted yet.
         compose.setContent { TestTrackTheme { MeBody(profile = profile()) } }
 
-        compose.onNodeWithText("Your record").assertIsDisplayed()
+        compose.onNodeWithText("Your record", ignoreCase = true).assertIsDisplayed()
         compose.onNodeWithText("Open the apps in your crew", substring = true).assertIsDisplayed()
         assertTrue(
             "An unranked account must not be given a place",
@@ -354,10 +355,11 @@ class StandingScreensTest {
     fun signing_out_is_offered_and_asks_first() {
         var signedOut = 0
         compose.setContent {
-            TestTrackTheme { SettingsBody(SettingsView(), SettingsActions(onSignOut = { signedOut++ })) }
+            TestTrackTheme { MeBody(profile = profile(), actions = SettingsActions(onSignOut = { signedOut++ })) }
         }
-        // At the foot of Settings, so it is scrolled to before it is pressed.
-        compose.onNodeWithText("Sign out").performScrollTo().performClick()
+        // At the foot of the page, under the settings, so it is scrolled to before it is pressed.
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Sign out"))
+        compose.onNodeWithText("Sign out").performClick()
         assertEquals(1, signedOut)
     }
 
@@ -384,7 +386,7 @@ class StandingScreensTest {
         // test would wait for an animation that never ends.
         compose.mainClock.autoAdvance = false
         compose.setContent { TestTrackTheme { MeBody(profile = null, offline = true) } }
-        compose.onNodeWithText("Your record did not load").assertIsDisplayed()
+        compose.onNodeWithText("Your record didn't load").assertIsDisplayed()
     }
 }
 
@@ -405,11 +407,29 @@ class MeEditDialogTest {
         var edited = 0
         compose.setContent {
             TestTrackTheme {
-                SettingsBody(SettingsView(), SettingsActions(onEdit = { edited++ }))
+                MeBody(
+                    profile =
+                        ApiProfile(
+                            id = "u1",
+                            email = "rafiul@example.com",
+                            displayName = "Rafiul",
+                            timezone = "Asia/Dhaka",
+                            tix = 0,
+                            opens = 0,
+                            reviews = 0,
+                            points = 0,
+                            place = 0,
+                            crewsRunning = 0,
+                            crewsFinished = 0,
+                            joinedAt = "2026-09-01T00:00:00+00:00",
+                        ),
+                    actions = SettingsActions(onEdit = { edited++ }),
+                )
             }
         }
         // It is in the Account group, under the fold on a phone.
-        compose.onNodeWithText("Edit profile").performScrollTo().performClick()
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText("Edit profile"))
+        compose.onNodeWithText("Edit profile").performClick()
         assertEquals(1, edited)
     }
 

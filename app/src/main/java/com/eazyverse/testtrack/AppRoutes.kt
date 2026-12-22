@@ -2,6 +2,7 @@ package com.eazyverse.testtrack
 
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -9,6 +10,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.eazyverse.testtrack.ui.AppAddScreen
 import com.eazyverse.testtrack.ui.AppPage
@@ -134,6 +136,21 @@ internal fun NavGraphBuilder.appRoutes(
                 },
                 onOpenCrew = { nav.push(Routes.crew(it)) },
             )
+        }
+    }
+}
+
+/**
+ * Where Settings was up to 2.8.2; it is the You page's own settings now. Nothing opens it. An app
+ * updated while it was open can be brought back by Android with this page still behind it, and a page
+ * the graph does not know crashes the restore. So it stays known, and steps back to home once it shows.
+ */
+internal fun NavGraphBuilder.oldSettingsRoute(nav: NavHostController) {
+    composable(Routes.OLD_SETTINGS) { entry ->
+        val here by nav.currentBackStackEntryAsState()
+        // Only once it is the page on top: a back swipe from the page above draws it early.
+        LaunchedEffect(here) {
+            if (here == entry && !nav.popBackStack(Routes.HOME, false)) nav.replace(Routes.HOME)
         }
     }
 }

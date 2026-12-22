@@ -32,7 +32,7 @@ import com.eazyverse.testtrack.viewmodel.BlockedMember
 import com.eazyverse.testtrack.viewmodel.BlockedMembersViewModel
 
 /**
- * The members you blocked, from Settings: who, since when, and Unblock on each row. Blocking is
+ * The members you blocked, from the You page: who, since when, and Unblock on each row. Blocking is
  * done from a crew chat; this is where it is undone. An unblocked row simply goes.
  */
 @Composable

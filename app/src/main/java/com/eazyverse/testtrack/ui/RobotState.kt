@@ -120,10 +120,12 @@ fun RobotOffline(
     title: String,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
+    /** See [RobotState]: false on a page that has more under it. */
+    fill: Boolean = true,
 ) {
     // Something did not load: no moment to ask for a rating for the rest of this session.
     LaunchedEffect(Unit) { ReviewMoment.noteTrouble() }
-    RobotOfflineState(title, onRetry, modifier)
+    RobotOfflineState(title, onRetry, modifier, fill)
 }
 
 @Composable
@@ -131,6 +133,7 @@ private fun RobotOfflineState(
     title: String,
     onRetry: () -> Unit,
     modifier: Modifier,
+    fill: Boolean,
 ) = RobotState(
     Prop.Plug,
     title,
@@ -139,4 +142,5 @@ private fun RobotOfflineState(
     action = "Try again",
     onAction = onRetry,
     failed = true,
+    fill = fill,
 )
