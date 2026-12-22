@@ -376,15 +376,15 @@ fun CrewReportDialog(
             "$owner sees what you write, not your name. " +
                 when {
                     answering -> "Two members saying it send it back to be fixed."
-                    // A volunteer's night is every app, so only this one is let off.
-                    running && volunteer -> "You don't have to open it tonight."
+                    // A volunteer's night is every app, so only this one is let off, and reporting them all ends the spot.
+                    running && volunteer -> "You don't have to open it tonight, but open at least one app or you're out."
                     running -> "If you can't open it, tonight won't count against you."
                     else ->
                         "${CrewRules.REPORTS_TO_RETURN} reports send it back to be fixed. " +
                             "If it still won't work once the run starts, report it that night."
                 } +
                 if (volunteer && !answering) {
-                    " Report more than ${CrewRules.VOLUNTEER_FREE_REPORTS} apps in one night and that night pays no tix."
+                    " Reporting more than ${CrewRules.VOLUNTEER_FREE_REPORTS} apps in one night pays no tix."
                 } else {
                     ""
                 },
