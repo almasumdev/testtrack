@@ -46,14 +46,11 @@ class CrewVolunteerReportTest {
     private fun volunteering(
         canReport: Boolean?,
         reported: Boolean = false,
-        onSpot: Boolean = false,
     ): Crew {
         val field = if (canReport == null) "" else ",\"can_report\":$canReport"
-        val spot =
-            ",\"volunteer\":{\"id\":\"v1\",\"state\":\"active\",\"day\":6,\"first_night\":5" +
-                (if (onSpot) "$field}" else "}$field")
+        val spot = ",\"volunteer\":{\"id\":\"v1\",\"state\":\"active\",\"day\":6,\"first_night\":5}"
         return json
-            .decodeFromString<CrewList>("{\"volunteering\":[${crewJson(spot, reported)}]}")
+            .decodeFromString<CrewList>("{\"volunteering\":[${crewJson(spot + field, reported)}]}")
             .volunteering
             .single()
             .toVolunteerCrew()
@@ -87,8 +84,6 @@ class CrewVolunteerReportTest {
         assertFalse(volunteering(null).canReport)
         assertFalse(volunteering(false).canReport)
         assertTrue(volunteering(true).canReport)
-        assertTrue(volunteering(true, onSpot = true).canReport)
-        assertFalse(volunteering(false, onSpot = true).canReport)
     }
 
     @Test
@@ -177,13 +172,14 @@ class CrewVolunteerReportTest {
     @Test
     fun `a volunteer is told what more than three reports cost`() {
         dialog(volunteer = true)
-        says("Report more than 3 apps in one night and that night pays no tix.")
+        says("You don't have to open it tonight. Report more than 3 apps in one night and that night pays no tix.")
+        compose.onNodeWithText("count against you", substring = true).assertDoesNotExist()
     }
 
     @Test
     fun `a member never sees the volunteer's note`() {
         dialog(volunteer = false)
-        says("Owner sees what you write, not your name.")
+        says("Owner sees what you write, not your name. If you can't open it, tonight won't count against you.")
         compose.onNodeWithText("pays no tix", substring = true).assertDoesNotExist()
     }
 }

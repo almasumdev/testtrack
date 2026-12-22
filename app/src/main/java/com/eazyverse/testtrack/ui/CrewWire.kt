@@ -248,7 +248,7 @@ fun ApiCrew.toVolunteerCrew(): Crew {
             tixEarned = me.tixEarned,
             endReason = me.endReason,
             lastNight = me.lastNight,
-            canReport = (canReport ?: me.canReport) == true,
+            canReport = canReport == true,
         )
     val waiting = !mine.ended && me.state == "active" && day < first
     val going = !waiting && me.state == "active" && day in 1..base.runDays
