@@ -95,6 +95,8 @@ class SlotHoldFlowTest {
         // Reported during the hold, then fixed: the report ended the hold, half an hour's grace before.
         val fixed = over.copy(installReportedAt = "2026-12-22T09:30:00+00:00")
         assertFalse(hourIsUp(fixed))
+        // Taken on an older build: no slot was ever held, so no hour ended.
+        assertFalse(hourIsUp(over.copy(installBy = null)))
         // Held again after the fix, and that hour ran out too.
         assertTrue(hourIsUp(fixed.copy(installBy = "2026-12-22T09:45:00+00:00")))
     }
@@ -122,6 +124,9 @@ class SlotHoldFlowTest {
         assertEquals("Start again for a slot", line(over))
         assertEquals("No slots left", line(over.copy(canRestart = "full")))
         assertEquals("Try again tomorrow", line(over.copy(canRestart = "wait")))
+        val wait = over.copy(canRestart = "wait", restartAt = "2026-12-22T16:40:00Z")
+        assertEquals("Try again at 16:40", mineNext(myReviewOf(wait) { "" }, now, ZoneOffset.UTC, hour24 = true))
+        assertEquals("Try again tomorrow", line(wait.copy(restartAt = "2026-12-23T09:20:00Z")))
         assertEquals("Install from Play", line(claimed))
         assertEquals("Paused: can't install", line(over.copy(installBlockedAt = earlier)))
     }

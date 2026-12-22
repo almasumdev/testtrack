@@ -50,6 +50,8 @@ fun InstallReportDialog(
     appName: String,
     onSend: (reason: String, note: String) -> Unit,
     onDismiss: () -> Unit,
+    /** A slot is held for the tester, and reporting lets it go. */
+    slotHeld: Boolean = false,
 ) {
     var reason by rememberSaveable { mutableStateOf<String?>(null) }
     var note by rememberSaveable { mutableStateOf("") }
@@ -57,7 +59,10 @@ fun InstallReportDialog(
     val ready = reason != null && (!other || note.trim().length >= NOTE_MIN)
     Ask(
         title = "Can't install $appName?",
-        body = "The developer sees why, not your name. Your time stops until they fix it, and nothing counts against you.",
+        body =
+            "The developer sees why, not your name. " +
+                (if (slotHeld) "Your slot opens to others" else "Your time stops until they fix it") +
+                ", and nothing counts against you.",
         confirm = "Send",
         confirmEnabled = ready,
         onConfirm = { reason?.let { onSend(it, note.trim()) } },

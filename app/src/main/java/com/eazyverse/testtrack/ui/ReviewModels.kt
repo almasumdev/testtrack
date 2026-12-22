@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.domain.SlotHold
+import com.eazyverse.testtrack.domain.clockTime
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.slotHoldOf
 import com.eazyverse.testtrack.net.ApiPost
@@ -91,6 +92,21 @@ data class ReviewJob(
 
     /** The server holds a slot for an hour once a review is taken. False for an older one. */
     val holdsSlot: Boolean get() = post.fullNow != null
+
+    /**
+     * Known to come from a server that holds no slots. A post made up from a My reviews row
+     * (postOf) has no date and can't say, so only words true on any server hang on this.
+     */
+    val olderServer: Boolean get() = !holdsSlot && post.createdAt.isNotEmpty()
+
+    /** A slot was held for this claimed review, running or not. Never so on an older server. */
+    val slotHeld: Boolean get() = review.installBy != null
+
+    /**
+     * The request closed under the review, by its owner or by the team: the server gives one reason
+     * for both, so what is said of it has to be true of both.
+     */
+    val requestClosed: Boolean get() = review.state == "abandoned" && review.endedReason == "request_deleted" && !olderServer
 
     /** The first day of use: the phone's own record where it has one, else what the server heard. */
     private val firstUse: java.time.Instant?
@@ -289,19 +305,22 @@ internal fun isPast(iso: String): Boolean = instantOf(iso)?.let { it.toEpochMill
 
 /**
  * When a review opens, said the way a person says it: "today at 2:10 PM", "tomorrow at 2:10 PM",
- * or "on Friday at 2:10 PM". The time in the phone's own format.
+ * or "on Friday at 2:10 PM". [hour24] is the phone's own setting, as on every review; without it
+ * (the crew pages) the time is in the language's usual format.
  */
 fun opensWhen(
     at: java.time.Instant,
     now: java.time.Instant = java.time.Instant.now(),
     zone: java.time.ZoneId = java.time.ZoneId.systemDefault(),
+    hour24: Boolean? = null,
 ): String {
     val then = at.atZone(zone)
     val time =
-        then.format(
-            java.time.format.DateTimeFormatter
-                .ofLocalizedTime(java.time.format.FormatStyle.SHORT),
-        )
+        hour24?.let { clockTime(at, it, zone) }
+            ?: then.format(
+                java.time.format.DateTimeFormatter
+                    .ofLocalizedTime(java.time.format.FormatStyle.SHORT),
+            )
     val days =
         java.time.temporal.ChronoUnit.DAYS
             .between(now.atZone(zone).toLocalDate(), then.toLocalDate())

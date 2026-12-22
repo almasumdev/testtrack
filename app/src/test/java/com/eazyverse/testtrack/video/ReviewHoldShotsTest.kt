@@ -26,6 +26,7 @@ import com.eazyverse.testtrack.ui.Gutter
 import com.eazyverse.testtrack.ui.HoldCapDialog
 import com.eazyverse.testtrack.ui.HowToCards
 import com.eazyverse.testtrack.ui.HowToPlace
+import com.eazyverse.testtrack.ui.InstallReportDialog
 import com.eazyverse.testtrack.ui.ReviewBody
 import com.eazyverse.testtrack.ui.ReviewJob
 import com.eazyverse.testtrack.ui.previewOf
@@ -36,6 +37,7 @@ import com.eazyverse.testtrack.viewmodel.WaitingToInstall
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.RoborazziTaskType
 import com.github.takahirom.roborazzi.captureScreenRoboImage
+import org.junit.After
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Rule
@@ -44,11 +46,15 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowSettings
+import org.robolectric.shadows.ShadowSystemClock
 import java.io.File
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalTime
 import java.time.ZoneId
+import java.time.ZoneOffset
 import java.time.ZonedDateTime
+import java.util.TimeZone
 
 private const val NORMAL = "w360dp-h800dp-port-xhdpi"
 private const val SMALL = "w320dp-h1100dp-port-xhdpi"
@@ -74,7 +80,15 @@ class ReviewHoldShotsTest {
     fun onlyWhenAsked() {
         assumeTrue("set -PvideoFrames and UI_SHOTS_OUT", videoFramesOn && out != null)
         ShadowSettings.set24HourTimeFormat(true)
+        // Ten in the morning on this phone, whenever it is drawn: "today" and "tomorrow" stay put.
+        val ahead = LocalTime.of(10, 0).toSecondOfDay() - LocalTime.now(ZoneOffset.UTC).toSecondOfDay()
+        TimeZone.setDefault(TimeZone.getTimeZone(ZoneOffset.ofTotalSeconds(ahead / 60 * 60)))
     }
+
+    @After
+    fun ownZone() = TimeZone.setDefault(zoneBefore)
+
+    private val zoneBefore = TimeZone.getDefault()
 
     private val post = CircleSamples.weather.copy(fullNow = false)
     private val preview = ReviewJob(post, previewOf(post))
@@ -101,7 +115,8 @@ class ReviewHoldShotsTest {
         return (if (today.toInstant().isAfter(Instant.now())) today else today.plusDays(1)).toInstant()
     }
 
-    private val held = claimed.copy(slotHold = "held", installBy = at(11).toString())
+    // Read once the phone is on its own time of day.
+    private val held by lazy { claimed.copy(slotHold = "held", installBy = at(11).toString()) }
     private val over = claimed.copy(slotHold = "ended", canRestart = "ok", installBy = Instant.now().minusSeconds(120).toString())
     private val installed = claimed.copy(state = "installed")
 
@@ -138,7 +153,33 @@ class ReviewHoldShotsTest {
 
     @Test fun noSlots() = page("no-slots", job(over.copy(canRestart = "full")))
 
-    @Test fun waitUntil() = page("wait", job(over.copy(canRestart = "wait", restartAt = at(12).plusSeconds(86_400).toString())))
+    @Test fun waitUntil() = page("wait", job(over.copy(canRestart = "wait")))
+
+    @Test fun waitToday() = page("wait-today", job(over.copy(canRestart = "wait", restartAt = at(16, 40).toString())))
+
+    @Test fun waitTomorrow() = page("wait-tomorrow", job(over.copy(canRestart = "wait", restartAt = at(9, 20).toString())))
+
+    @Test fun waitingForDeveloper() =
+        page("waiting-developer", job(held.copy(installBlockedAt = Instant.now().toString(), installReportedAt = Instant.now().toString())))
+
+    @Test fun requestClosed() = page("request-closed", job(claimed.copy(state = "abandoned", endedReason = "request_deleted")))
+
+    @Test fun wrongCopy() = shot("wrong-copy") { Review(job(held), sideloaded = true) }
+
+    @Test fun cantInstall() =
+        shot(
+            "cant-install",
+            act = {
+                // The list ignores a tap in the phone's first moments, taking it for the one that closed it.
+                ShadowSystemClock.advanceBy(Duration.ofSeconds(1))
+                compose.onNodeWithText("Choose one").performClick()
+                frame.settle(500, idle = false)
+                compose.onNodeWithText("Not available for my phone").performClick()
+            },
+        ) {
+            Review(job(held))
+            InstallReportDialog(post.appName, onSend = { _, _ -> }, onDismiss = {}, slotHeld = true)
+        }
 
     @Test fun full() = page("full", fullPreview)
 
@@ -209,18 +250,20 @@ class ReviewHoldShotsTest {
     private val fullPreview = post.copy(fullNow = true).let { ReviewJob(it, previewOf(it)) }
 
     @Composable
-    private fun Review(job: ReviewJob) =
-        ReviewBody(
-            post = job.post,
-            job = job,
-            sideloaded = false,
-            onClose = {},
-            onLeave = {},
-            onSend = { _, _ -> },
-            onGiveUp = {},
-            onReport = {},
-            onDrop = {},
-        )
+    private fun Review(
+        job: ReviewJob,
+        sideloaded: Boolean = false,
+    ) = ReviewBody(
+        post = job.post,
+        job = job,
+        sideloaded = sideloaded,
+        onClose = {},
+        onLeave = {},
+        onSend = { _, _ -> },
+        onGiveUp = {},
+        onReport = {},
+        onDrop = {},
+    )
 
     private fun page(
         name: String,

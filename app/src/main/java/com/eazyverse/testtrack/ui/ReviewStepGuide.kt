@@ -24,6 +24,7 @@ internal fun ReviewStepGuide(
     usageAccess: Boolean,
     now: Instant = Instant.now(),
     hold: SlotHold = job.slotHold(now),
+    sideloaded: Boolean = false,
 ) {
     // The send step says what it needs in the box, the thread and the lines under them instead.
     val sending = job.step == ReviewStep.PROVE
@@ -42,16 +43,21 @@ internal fun ReviewStepGuide(
             )
     Column(Modifier.fillMaxWidth()) {
         ReviewProgress(job)
+        // With no slot to install it for, the copy here is not the reader's to swap yet.
+        if (sideloaded && !job.noSlotNow(hold)) {
+            Spacer(Modifier.height(ReviewSectionGap))
+            SideloadNotice(job)
+        }
         SlotIsYours(
             shown = job.step == ReviewStep.USE && usageAccess && !job.waitingForDay && job.review.usedMs < 1000,
             atOnce = job.onPhone,
         )
         if (slot) {
             Spacer(Modifier.height(ReviewSectionGap))
-            SlotPanel(job, hold)
+            SlotPanel(job, hold, now)
         } else if (claimed && (job.held || job.firstReportCleared)) {
             Spacer(Modifier.height(ReviewSectionGap))
-            if (job.held) InstallHoldPanel() else FixedNote(startAgain = hold == SlotHold.Over)
+            if (job.held) InstallHoldPanel(job) else FixedNote(startAgain = hold == SlotHold.Over)
         }
         if (showTask) {
             Spacer(Modifier.height(ReviewSectionGap))

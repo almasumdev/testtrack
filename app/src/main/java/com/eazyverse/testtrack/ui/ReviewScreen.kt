@@ -39,14 +39,11 @@ import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.net.ApiPost
-import com.eazyverse.testtrack.viewmodel.abandon
 import com.eazyverse.testtrack.viewmodel.cancelUpdate
-import com.eazyverse.testtrack.viewmodel.dismissHoldCap
 import com.eazyverse.testtrack.viewmodel.dropStrayButton
 import com.eazyverse.testtrack.viewmodel.openUpdate
 import com.eazyverse.testtrack.viewmodel.openUsageSettings
 import com.eazyverse.testtrack.viewmodel.reply
-import com.eazyverse.testtrack.viewmodel.report
 import com.eazyverse.testtrack.viewmodel.requirePlayInstall
 import com.eazyverse.testtrack.viewmodel.sendUpdate
 import com.eazyverse.testtrack.viewmodel.startReview
@@ -88,9 +85,7 @@ fun ReviewScreen(
     // Play often finishes after the return, so the app landing is a measurement too.
     WatchInstalls(post.packageName) { vm.refresh(context, waits = true) }
 
-    var givingUp by remember { mutableStateOf(false) }
-    var reporting by remember { mutableStateOf(false) }
-    var dropping by remember { mutableStateOf(false) }
+    var asking by remember { mutableStateOf<ReviewAsk?>(null) }
     val capture = rememberReviewCapture(vm, post.packageName, post.isLive)
     val dismissKeyboard = rememberDismissKeyboard()
 
@@ -147,9 +142,9 @@ fun ReviewScreen(
             }
         },
         // Availability comes from the current review state.
-        onGiveUp = { givingUp = true },
-        onReport = { reporting = true },
-        onDrop = { dropping = true },
+        onGiveUp = { asking = ReviewAsk.GIVE_UP },
+        onReport = { asking = ReviewAsk.REPORT },
+        onDrop = { asking = ReviewAsk.DROP },
         onNoBox = {
             if (vm.markNoBox()) {
                 dismissKeyboard()
@@ -167,48 +162,7 @@ fun ReviewScreen(
             }
         },
     )
-    vm.holdCap?.let { cap ->
-        HoldCapDialog(
-            cap,
-            onOpen = {
-                vm.dismissHoldCap()
-                onOpenReview(it.post)
-            },
-            onClose = vm::dismissHoldCap,
-        )
-    }
-
-    if (reporting && vm.job?.canReportInstall == true) {
-        InstallReportDialog(
-            appName = post.appName,
-            onSend = { reason, note ->
-                reporting = false
-                vm.report(reason, note, onClose)
-            },
-            onDismiss = { reporting = false },
-        )
-    }
-
-    if (dropping && vm.job?.canDrop == true) {
-        DropDialog(
-            onDrop = {
-                dropping = false
-                vm.abandon(onClose)
-            },
-            onDismiss = { dropping = false },
-        )
-    }
-
-    if (givingUp && vm.job?.canGiveUp == true) {
-        GiveUpDialog(
-            claimed = vm.job?.review?.state == "claimed",
-            onGiveUp = {
-                givingUp = false
-                vm.abandon(onClose)
-            },
-            onDismiss = { givingUp = false },
-        )
-    }
+    ReviewAsks(vm, asking, onAnswered = { asking = null }, onClose = onClose, onOpenReview = { onOpenReview(it.post) })
 }
 
 /**
@@ -312,10 +266,10 @@ fun ReviewBody(
                     ) {
                         if (shown != null) onSendUpdate(note.trim())
                     }
+                } else if (noSlot || job.requestClosed) {
+                    Primary("Find another app", onClick = onFindApp)
                 } else if (job.settled) {
                     WaitFoot(job, busy = spinning, onDone = onClose, onAnswer = { answering = true })
-                } else if (noSlot) {
-                    Primary("Find another app", onClick = onFindApp)
                 } else {
                     val asking = job.step == ReviewStep.USE && !usageAccess
                     // Step four sends once there is a screenshot, and the text the request asks for.
@@ -336,7 +290,7 @@ fun ReviewBody(
                             // Timing 2 waits first for the second visit, then for the review.
                             notYet ->
                                 (if (job.paced && !job.secondVisitDone) "Back " else "Opens ") +
-                                    opensWhen(opens, now).removePrefix("today ")
+                                    opensWhen(opens, now, hour24 = phoneHour24()).removePrefix("today ")
                             job.waitingForDay && job.usedOnTwoDays -> "Continue to review"
                             else -> stepAction(job.step, job)
                         },
@@ -424,11 +378,7 @@ fun ReviewBody(
                         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
                             // An update starts at the thread of what was sent: the route is behind it.
                             if (shownPage != ReviewPage.UPDATE) {
-                                ReviewStepGuide(job, usageAccess, now)
-                                if (sideloaded) {
-                                    Spacer(Modifier.height(ReviewSectionGap))
-                                    SideloadNotice()
-                                }
+                                ReviewStepGuide(job, usageAccess, now, sideloaded = sideloaded)
                                 Spacer(Modifier.height(10.dp))
                             }
                             SendProof(
@@ -459,7 +409,7 @@ fun ReviewBody(
                         horizontalAlignment = Alignment.Start,
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
-                            ReviewStepGuide(job, usageAccess, now, stepHold)
+                            ReviewStepGuide(job, usageAccess, now, stepHold, sideloaded)
                             if (job.step == ReviewStep.LEAVE) SelfShotLink { onLeave(ReviewStep.LEAVE) }
                         }
                         if (needsAgreement && !noSlot) {
@@ -469,7 +419,6 @@ fun ReviewBody(
                                 ReviewStartRules(job)
                             }
                         }
-                        if (sideloaded) SideloadNotice()
                         // On the send step the developer's ask and ready review are their messages, under the box.
                         if (!job.rechecking && !job.noBox) DeveloperAsks(job)
                         if (needsAgreement && !noSlot) {
@@ -477,7 +426,7 @@ fun ReviewBody(
                         }
                         WrittenAsk(job, onNoBox)
                         // What losing a dispute costs, said on the first step, before any work is done.
-                        if (!job.settled && !job.held && job.step == ReviewStep.INSTALL && !needsAgreement && !noSlot) {
+                        if (!job.settled && (!job.held || job.slotHeld) && job.step == ReviewStep.INSTALL && !needsAgreement && !noSlot) {
                             DisputeNote()
                         }
                     }

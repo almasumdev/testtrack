@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -30,6 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.composables.icons.lucide.CircleX
 import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
@@ -53,6 +55,10 @@ internal fun ReviewDone(
     room: Dp,
 ) {
     val state = job.review.state
+    if (job.requestClosed) {
+        RequestClosed(job)
+        return
+    }
     if (state != "abandoned" && state != "expired") {
         ReviewWaitThread(job)
         return
@@ -71,6 +77,25 @@ internal fun ReviewDone(
             footerGap = 22.dp,
             footer = { FailedCard(job, state) },
         )
+    }
+}
+
+/** The request closed under the review: nothing to install, and nothing the reviewer did. */
+@Composable
+private fun RequestClosed(job: ReviewJob) {
+    // The team can also take down a request whose app is installed and in use.
+    val used = job.review.usedMs > 0 || job.review.firstUsedAt != null
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewSectionGap)) {
+        if (!used) ReviewProgress(job)
+        Column(verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
+            ReviewSectionTitle(Lucide.CircleX, "Request closed")
+            ReviewBullet(
+                body =
+                    "${job.post.appName}'s request is no longer open. " +
+                        (if (used) "" else "You don't need to install it. ") + "Nothing counts against you.",
+                highlights = listOf("Nothing counts against you"),
+            )
+        }
     }
 }
 

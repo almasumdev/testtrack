@@ -1,6 +1,5 @@
 package com.eazyverse.testtrack.ui
 
-import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.fadeOut
@@ -15,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -26,7 +24,6 @@ import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.domain.SlotHold
-import com.eazyverse.testtrack.domain.clockTime
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.HoldCap
@@ -49,8 +46,11 @@ internal val ReviewJob.fixedSinceHold: Boolean
         return instantOf(review.installReportedAt)?.let(by::isBefore) ?: false
     }
 
-/** The hour ran out and it can be started again: a page of its own. */
-internal fun ReviewJob.hourIsUp(hold: SlotHold): Boolean = hold == SlotHold.Over && !fixedSinceHold
+/**
+ * The hour ran out and it can be started again: a page of its own. Not for a review that never had
+ * an hour, taken on an older build: that one is the plain install page, with Start again on it.
+ */
+internal fun ReviewJob.hourIsUp(hold: SlotHold): Boolean = hold == SlotHold.Over && slotHeld && !fixedSinceHold
 
 /** No slot to be had for now: all there is to do is find another app. */
 internal fun ReviewJob.noSlotNow(hold: SlotHold): Boolean = fullNow || hold == SlotHold.NoSlots || hold is SlotHold.WaitUntil
@@ -77,6 +77,7 @@ internal fun rememberStepHold(
 internal fun SlotPanel(
     job: ReviewJob,
     hold: SlotHold,
+    now: Instant,
 ) {
     when {
         job.fullNow ->
@@ -94,12 +95,18 @@ internal fun SlotPanel(
                 ReviewBullet(body = "Install it by $by, or the slot opens to others.", highlights = listOf(by))
             }
         }
-        hold == SlotHold.NoSlots -> SlotWords(Lucide.Users, "No slots left", "Every slot was taken after your hour ended.")
+        hold == SlotHold.NoSlots ->
+            SlotWords(
+                Lucide.Users,
+                "No slots left",
+                if (job.slotHeld) "Every slot was taken after your hour ended." else "Every slot is taken.",
+            )
         hold is SlotHold.WaitUntil ->
             SlotWords(
                 Lucide.Clock,
-                "Try again tomorrow",
-                "You started this one twice without installing it. Try again tomorrow, or pick another app.",
+                "Try again " + (hold.at?.let { opensWhen(it, now, hour24 = phoneHour24()).removePrefix("today ") } ?: "tomorrow"),
+                "You started this one twice without installing it. " +
+                    if (hold.at == null) "Try again tomorrow, or pick another app." else "Pick another app meanwhile.",
             )
     }
 }
@@ -187,7 +194,3 @@ internal fun HoldCapDialog(
         content = if (cap.waiting.isEmpty()) null else ({ rows() }),
     )
 }
-
-/** A time of day in the phone's own 12 or 24 hour format. */
-@Composable
-private fun phoneClock(at: Instant): String = clockTime(at, DateFormat.is24HourFormat(LocalContext.current))

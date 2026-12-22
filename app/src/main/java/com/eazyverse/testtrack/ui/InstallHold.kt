@@ -2,20 +2,14 @@ package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pause
@@ -30,7 +24,10 @@ import com.eazyverse.testtrack.ui.theme.Tt
  * InstallReportDialog.
  */
 
-/** Under the main button on the install step, while a slot is there to install for: the app won't install. */
+/**
+ * Under the main button on the install step: the app won't install. Not once a hold is over, when
+ * starting again comes first, unless there never was one.
+ */
 @Composable
 internal fun CantInstall(
     job: ReviewJob,
@@ -38,32 +35,28 @@ internal fun CantInstall(
     busy: Boolean,
     onReport: (() -> Unit)?,
 ) {
-    if (onReport == null || job.step != ReviewStep.INSTALL || !job.canReportInstall || job.onPhone || hold == SlotHold.Over) return
+    if (onReport == null || job.step != ReviewStep.INSTALL || !job.canReportInstall || job.onPhone) return
+    if (hold == SlotHold.Over && (job.slotHeld || job.firstReportCleared)) return
     Spacer(Modifier.height(8.dp))
     Secondary("Can't install", Modifier.fillMaxWidth(), enabled = !busy, onClick = onReport)
 }
 
 /** The step area while the review is held: the clock is stopped and the developer has been told. */
 @Composable
-internal fun InstallHoldPanel() {
-    val strong = SpanStyle(fontWeight = FontWeight.SemiBold, color = Tt.colors.text)
+internal fun InstallHoldPanel(job: ReviewJob) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
         ReviewSectionTitle(Lucide.Pause, "Waiting for the developer")
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                buildAnnotatedString {
-                    append("Your time is ")
-                    withStyle(strong) { append("paused") }
-                    append(" and nothing counts against you.")
+        ReviewBullet(
+            body =
+                if (job.slotHeld) {
+                    "Your slot is open to others. Nothing counts against you."
+                } else {
+                    "Your time is paused and nothing counts against you."
                 },
-                Modifier.weight(1f, fill = false),
-                style = TextStyles.PageLine,
-                color = Tt.colors.text2,
-            )
-            InfoDot("Waiting for the developer", Tt.colors.text3) {
-                CalloutLine(AnnotatedString("You told them it won't install. We'll tell you when it's fixed."))
-            }
-        }
+            highlights = listOf("Nothing counts against you", "paused"),
+            info = AnnotatedString("You told them it won't install. We'll tell you when it's fixed."),
+            infoTitle = "Waiting for the developer",
+        )
     }
 }
 
@@ -79,10 +72,14 @@ internal fun FixedNote(startAgain: Boolean = false) {
 
 /** Under the route, for an app that did not come from Google Play. */
 @Composable
-internal fun SideloadNotice() {
+internal fun SideloadNotice(job: ReviewJob) {
     Notice(Status.short, Lucide.TriangleAlert) {
         Text(
-            "Install the Google Play version to continue.",
+            if (job.olderServer) {
+                "Install the Google Play version to continue."
+            } else {
+                "This copy isn't from Google Play. Remove it, then install it from Play."
+            },
             style = MaterialTheme.typography.bodySmall,
             color = Tt.colors.text,
         )

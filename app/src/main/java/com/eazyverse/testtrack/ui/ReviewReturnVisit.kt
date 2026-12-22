@@ -29,11 +29,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import java.time.Duration
 import java.time.Instant
+import java.time.ZoneId
 
 /**
  * Shared by the countdown and primary action, and paused when the review is off screen. While a slot
  * is held (or a third start has to wait) it is watched too, but the time only moves on when that
- * changes what the page says, so a running hour redraws nothing.
+ * changes what the page says, or the day does, so a running hour redraws nothing.
  */
 @Composable
 internal fun rememberReviewNow(job: ReviewJob?): State<Instant> {
@@ -46,12 +47,14 @@ internal fun rememberReviewNow(job: ReviewJob?): State<Instant> {
         owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (isActive) {
                 val next = Instant.now()
-                if (waiting || job.slotHold(next) != job.slotHold(value)) value = next
+                if (waiting || job.slotHold(next) != job.slotHold(value) || dayOf(next) != dayOf(value)) value = next
                 delay(1000)
             }
         }
     }
 }
+
+private fun dayOf(at: Instant) = at.atZone(ZoneId.systemDefault()).toLocalDate()
 
 /** A time highlight on the page ground, with the exact local opening time directly below. */
 @Composable
@@ -87,7 +90,7 @@ internal fun ReviewReturnVisit(
         ReviewTimeTile(label, time)
         if (waiting) {
             Text(
-                (if (backLater) "From " else "Opens ") + opensWhen(opens, now),
+                (if (backLater) "From " else "Opens ") + opensWhen(opens, now, hour24 = phoneHour24()),
                 Modifier.align(Alignment.CenterHorizontally),
                 style = MaterialTheme.typography.labelLarge,
                 color = t.accentInk,
