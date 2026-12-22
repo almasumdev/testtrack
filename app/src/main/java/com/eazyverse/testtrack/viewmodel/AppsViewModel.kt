@@ -14,6 +14,7 @@ import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.AppEditIn
 import com.eazyverse.testtrack.net.AppsOut
+import com.eazyverse.testtrack.net.Decided
 import com.eazyverse.testtrack.net.IconIn
 import com.eazyverse.testtrack.net.deleteApp
 import com.eazyverse.testtrack.net.editApp
@@ -202,6 +203,8 @@ class AppsViewModel : ViewModel() {
             val kept = withContext(Dispatchers.IO) { Api.recentApps() }
             if (kept != null && stamp.holds() && !answered && apps.isEmpty()) showKept(kept)
         }
+        // A review answered on the Check page: its app has one fewer to check, even if the reload fails.
+        viewModelScope.launch { ReviewAnswered.events.collect { apps = apps.after(it) } }
         // An app added, put in a crew or up for feedback on another screen: read again.
         viewModelScope.launch { MyAppsChanged.events.collect { context?.let(::load) } }
     }
@@ -377,3 +380,14 @@ fun ApiApp.toSeatFacts(): SeatFacts =
         blockReason = crewBlockReason,
         blockCrew = crewBlockCrew,
     )
+
+/** The apps with one fewer to check on the app [decided] was waiting on. */
+internal fun List<AppEntry>.after(decided: Decided): List<AppEntry> =
+    map { app ->
+        val feedback = app.feedback
+        if (feedback == null || decided.waitingPackage.isBlank() || app.pkg != decided.waitingPackage) {
+            app
+        } else {
+            app.copy(feedback = feedback.copy(toCheck = (feedback.toCheck - 1).coerceAtLeast(0)))
+        }
+    }
