@@ -321,3 +321,10 @@ The full description stays the same everywhere this round.
 - Created custom store listing "Bangladesh" in Play Console as a duplicate of the default: country Bangladesh only, 100% rollout, no end date, all default languages copied. Only the en-US short description differs: "Closed testing community for developers. Get 12 testers who open your app daily." Title, full description and graphics are the default's.
 - Sent for review 12-08 on the owner's go, ahead of checkpoint 2. Sending restarted the en-GB/en-IN review that was already running. Listing order: Shared links first, Bangladesh second, so the invite link wins for people who arrive by that URL.
 - Later 12-08: Bangla (bn-BD) added to the default listing (API) and to the Bangladesh custom listing (title "12 টেস্টার, 14 Days: TestTrack", short and full description from store/listing/bn.md, English graphics). Sent for review, which restarted the running review again.
+
+### 2026-12-23 (checkpoint 2)
+- `aso rank` (493 keywords, 21 markets): ranked for 83, was 68 on 12-08. US testtrack #1, "12 testers 14 days" #12 (was #10; target was top 5, missed), "12 testers" #20 (back), "20 testers" and "app testers" dropped, "get 12 testers" and the closed testing phrases still unranked. BD "12 testers 14 days" #13 (was #17), IN #14, GB #12.
+- Local listings: "12 مختبر" #1 in SA and EG and "مختبرين" #5 / #9 (all new), "12 testeurs 14 jours" #7 in FR (new), "testçi" #6 in TR (new), "クローズドテスト" #21 in JP (new), "테스터" #26 in KR (new), "12 тестировщиков" #23 (was #28). "12 testadores" in BR #47 (was #43).
+- `aso impact --since 2026-12-09` (Play data to 12-16, 8 days): visitors/day 6.3 -> 10.1, conversion 43.2% -> 42.0%. Includes one busy day (12-13).
+- Stats to 12-18: 10 ratings, average 5.0; 194 active devices; 203 uninstalls of 301 installs since 08-24.
+- Decision (rules 1 and 4): keep the title. Installs, ratings and retention are the gap in English. Next: send the updated store text with the 2.8.4 production release, then the first-screenshot experiment on the owner's word.
