@@ -1,6 +1,6 @@
-আপনার crew page-এ এখন যে app-গুলো এখনো install করেননি সেগুলো দেখায়, প্রতিটির পাশে Install button।
-Volunteer-রা এখন প্রতিটি পূর্ণ রাতের জন্য 20 tix পান।
+review শুরু করলে app install করার জন্য আপনার slot 1 ঘণ্টা ধরে রাখা হয়।
+আপনার crew page-এ যে app-গুলো এখনো install করেননি সেগুলো দেখায়, প্রতিটির পাশে Install button।
+Volunteer-রা প্রতিটি পূর্ণ রাতের জন্য 20 tix পান, আর কোনো app install না হলে report করতে পারেন।
 একজন developer-কে invite করুন, তার প্রথম crew শেষ হলে আপনারা দুজনেই 100 tix পাবেন।
-Volunteer list-এ শুধু সেই crew দেখায় যেগুলোতে আপনি join করতে পারবেন, আর কখনো ফাঁকা থাকে না।
-app আগে থেকেই ফোনে থাকলে Start review সরাসরি পরের ধাপে চলে যায়।
-bug fix, যার মধ্যে আছে photo crop করার সময় crash আর crew page-এ অল্প সময়ের freeze।
+নতুন Settings page।
+bug fix, যার মধ্যে আছে photo crop করার সময় crash।
