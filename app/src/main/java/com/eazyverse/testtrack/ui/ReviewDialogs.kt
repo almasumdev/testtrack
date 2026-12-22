@@ -8,6 +8,8 @@ import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.eazyverse.testtrack.domain.SlotHold
+import java.time.Instant
 
 /**
  * Open an app's Play listing.
@@ -35,22 +37,28 @@ fun openApp(
     }
 }
 
+/** What giving [job] up does. Before the install nothing has been started, and a slot goes only where one is held. */
+internal fun giveUpWords(
+    job: ReviewJob,
+    now: Instant = Instant.now(),
+): String =
+    when {
+        job.review.state != "claimed" -> "Your slot is released and no reward is paid."
+        job.slotHold(now) is SlotHold.Held -> "Your slot opens to others. Nothing counts against you."
+        else -> "Nothing counts against you."
+    }
+
 /** Giving a review up for good, said plainly before it happens. */
 @Composable
 fun GiveUpDialog(
     onGiveUp: () -> Unit,
     onDismiss: () -> Unit,
-    /** Not installed yet, so nothing has been started. */
-    claimed: Boolean = false,
+    /** What it means for this review: [giveUpWords]. */
+    body: String,
 ) {
     Ask(
         title = "Give this review up?",
-        body =
-            if (claimed) {
-                "Your slot opens to others. Nothing counts against you."
-            } else {
-                "Your slot is released and no reward is paid."
-            },
+        body = body,
         confirm = "Give it up",
         destructive = true,
         onConfirm = onGiveUp,

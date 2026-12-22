@@ -231,7 +231,7 @@ private fun MineStub(review: MyReview) {
             )
         "rejected" -> MineVoid(reward, "Refused")
         "expired" -> MineVoid(reward, "Ran out")
-        "abandoned" -> MineVoid(reward, "Given up")
+        "abandoned" -> MineVoid(reward, if (review.requestClosed) "Closed" else "Given up")
         else -> TicketStubFigure("+$reward", "$reward tix to earn", word = "to earn")
     }
 }

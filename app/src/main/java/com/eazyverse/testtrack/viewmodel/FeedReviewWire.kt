@@ -45,6 +45,7 @@ fun myReviewOf(
     installBy = it.installBy,
     canRestart = it.canRestart,
     restartAt = it.restartAt,
+    requestClosed = it.state == "abandoned" && it.endedReason == "request_deleted",
 )
 
 // Mapped here, not drawn raw: a post id means nothing on a card. An older server leaves blanks the feed's post fills.

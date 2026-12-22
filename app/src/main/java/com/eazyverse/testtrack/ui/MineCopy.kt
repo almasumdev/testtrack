@@ -83,7 +83,10 @@ internal fun mineHistory(
         "approved" -> on?.let { "Paid on $it" } ?: "Paid"
         "rejected" -> review.reason.trim().let { if (it.isEmpty()) "Refused" else "Refused. $it" }
         "expired" -> on?.let { "Ran out on $it" } ?: "Ran out"
-        "abandoned" -> on?.let { "Given up on $it" } ?: "Given up"
+        "abandoned" -> {
+            val how = if (review.requestClosed) "Request closed" else "Given up"
+            on?.let { "$how on $it" } ?: how
+        }
         else -> ""
     }
 }

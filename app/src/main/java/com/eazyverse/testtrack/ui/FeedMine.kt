@@ -60,6 +60,8 @@ data class MyReview(
     val installBy: String? = null,
     val canRestart: String? = null,
     val restartAt: String? = null,
+    /** It ended because its request closed, by its owner or by the team, not by the reviewer. */
+    val requestClosed: Boolean = false,
 ) {
     fun slotHold(now: Instant = Instant.now()): SlotHold =
         if (state != "claimed" || held) {

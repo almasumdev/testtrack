@@ -116,6 +116,27 @@ class SlotHoldFlowTest {
     }
 
     @Test
+    fun giving_up_frees_a_slot_only_while_one_is_held() {
+        assertEquals("Your slot opens to others. Nothing counts against you.", giveUpWords(job(held), now))
+        // Never held, held no more, and an older server.
+        listOf(over.copy(installBy = null), over, claimed).forEach {
+            assertEquals("Nothing counts against you.", giveUpWords(job(it), now))
+        }
+    }
+
+    @Test
+    fun my_reviews_says_a_closed_request_was_closed() {
+        fun ended(why: String?) =
+            mineHistory(
+                myReviewOf(claimed.copy(state = "abandoned", decidedAt = earlier, endedReason = why)) { "" },
+                ZoneOffset.UTC,
+            )
+
+        assertEquals("Request closed on Dec 22", ended("request_deleted"))
+        assertEquals("Given up on Dec 22", ended(null))
+    }
+
+    @Test
     fun my_reviews_says_where_the_hold_stands() {
         fun line(review: ApiReview) = mineNext(myReviewOf(review) { "" }, now, ZoneOffset.UTC)
 

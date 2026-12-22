@@ -59,7 +59,7 @@ internal fun ReviewAsks(
         ReviewAsk.GIVE_UP ->
             if (job.canGiveUp) {
                 GiveUpDialog(
-                    claimed = job.review.state == "claimed",
+                    body = giveUpWords(job),
                     onGiveUp = {
                         onAnswered()
                         vm.abandon(onClose)
