@@ -1,6 +1,4 @@
-Lancez un avis : votre place est réservée 1 heure le temps d'installer l'appli.
-Votre page crew liste les applis pas encore installées, chacune avec un bouton Install.
-Les volontaires gagnent 20 tix par nuit complète et peuvent signaler une appli impossible à installer.
-Invitez un développeur : vous gagnez chacun 100 tix quand son premier crew est terminé.
-Nouvelle page Settings.
-Corrections de bugs, dont un plantage au recadrage de la photo.
+Les avis refusés sont désormais tranchés par l'équipe TestTrack, plus par d'autres membres.
+Si votre avis est refusé, vous avez d'abord 24 heures pour répondre. Le temps restant est affiché.
+Les développeurs voient quand l'auteur de l'avis peut encore répondre et quand l'équipe TestTrack tranche.
+Corrections de bugs et un Circle plus simple.

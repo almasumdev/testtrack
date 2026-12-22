@@ -1,6 +1,4 @@
-review শুরু করলে app install করার জন্য আপনার slot 1 ঘণ্টা ধরে রাখা হয়।
-আপনার crew page-এ যে app-গুলো এখনো install করেননি সেগুলো দেখায়, প্রতিটির পাশে Install button।
-Volunteer-রা প্রতিটি পূর্ণ রাতের জন্য 20 tix পান, আর কোনো app install না হলে report করতে পারেন।
-একজন developer-কে invite করুন, তার প্রথম crew শেষ হলে আপনারা দুজনেই 100 tix পাবেন।
-নতুন Settings page।
-bug fix, যার মধ্যে আছে photo crop করার সময় crash।
+প্রত্যাখ্যাত review নিয়ে সিদ্ধান্ত এখন অন্য member-রা নয়, TestTrack team নেয়।
+আপনার review প্রত্যাখ্যাত হলে, আগে উত্তর দিতে 24 ঘণ্টা পান। কত সময় বাকি তা দেখতে পাবেন।
+Developer-রা দেখতে পান কখন reviewer এখনো উত্তর দিতে পারেন, আর কখন TestTrack team সিদ্ধান্ত নিচ্ছে।
+bug fix, আর আরও সহজ Circle।
