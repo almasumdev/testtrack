@@ -22,31 +22,41 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import java.time.Duration
 import java.time.Instant
+import java.time.ZoneId
 
-/** Shared by the countdown and primary action, and paused when the review is off screen. */
+/**
+ * Shared by the countdown and primary action, and paused when the review is off screen. While a slot
+ * is held (or a third start has to wait) it is watched too, but the time only moves on when that
+ * changes what the page says, or the day does, so a running hour redraws nothing.
+ */
 @Composable
 internal fun rememberReviewNow(job: ReviewJob?): State<Instant> {
     val owner = LocalLifecycleOwner.current
-    return produceState(Instant.now(), owner, job?.review?.id, job?.waitingForDay) {
+    return produceState(Instant.now(), owner, job?.review, job?.onPhone) {
         value = Instant.now()
-        if (job?.waitingForDay != true) return@produceState
+        val waiting = job?.waitingForDay == true
+        val timed = job?.slotHold(value).let { it is SlotHold.Held || it is SlotHold.WaitUntil }
+        if (job == null || !(waiting || timed)) return@produceState
         owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (isActive) {
-                value = Instant.now()
+                val next = Instant.now()
+                if (waiting || job.slotHold(next) != job.slotHold(value) || dayOf(next) != dayOf(value)) value = next
                 delay(1000)
             }
         }
     }
 }
 
+private fun dayOf(at: Instant) = at.atZone(ZoneId.systemDefault()).toLocalDate()
+
 /** A time highlight on the page ground, with the exact local opening time directly below. */
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ReviewReturnVisit(
     job: ReviewJob,
@@ -77,22 +87,10 @@ internal fun ReviewReturnVisit(
             else -> "Another day"
         }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
-        FlowRow(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 46.dp)
-                .background(t.tile, RoundedCornerShape(11.dp))
-                .padding(horizontal = 12.dp, vertical = ReviewLineGap)
-                .clearAndSetSemantics { contentDescription = "$label $time" },
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalArrangement = Arrangement.spacedBy(ReviewLineGap),
-        ) {
-            Text(label, Modifier.align(Alignment.CenterVertically), style = MaterialTheme.typography.bodyMedium, color = t.text2)
-            Text(time, style = MaterialTheme.typography.titleLarge.tabular(), color = t.accentInk)
-        }
+        ReviewTimeTile(label, time)
         if (waiting) {
             Text(
-                (if (backLater) "From " else "Opens ") + opensWhen(opens, now),
+                (if (backLater) "From " else "Opens ") + opensWhen(opens, now, hour24 = phoneHour24()),
                 Modifier.align(Alignment.CenterHorizontally),
                 style = MaterialTheme.typography.labelLarge,
                 color = t.accentInk,
@@ -118,6 +116,29 @@ internal fun ReviewReturnVisit(
                     "${FeedRules.LIVE_OPEN_HOURS} hours",
                 ),
         )
+    }
+}
+
+/** The step's one time, large on a tile, with what it is in front; the two stack when they don't fit. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun ReviewTimeTile(
+    label: String,
+    time: String,
+) {
+    val t = Tt.colors
+    FlowRow(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 46.dp)
+            .background(t.tile, RoundedCornerShape(11.dp))
+            .padding(horizontal = 12.dp, vertical = ReviewLineGap)
+            .clearAndSetSemantics { contentDescription = "$label $time" },
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.spacedBy(ReviewLineGap),
+    ) {
+        Text(label, Modifier.align(Alignment.CenterVertically), style = MaterialTheme.typography.bodyMedium, color = t.text2)
+        Text(time, style = MaterialTheme.typography.titleLarge.tabular(), color = t.accentInk)
     }
 }
 

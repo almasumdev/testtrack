@@ -45,6 +45,10 @@ internal fun ReviewStartRules(job: ReviewJob) {
         verticalArrangement = Arrangement.spacedBy(ReviewLineGap),
     ) {
         ReviewSectionTitle(Lucide.ShieldCheck, "Before you start")
+        if (job.holdsSlot && !job.onPhone) {
+            val hold = "${FeedRules.HOLD_MINUTES / 60} hour"
+            ReviewStep(++step, "Install it from Google Play within $hold.", listOf(hold))
+        }
         ReviewStep(++step, "Use the app for at least $duration.", listOf(duration))
         if (job.paced) {
             val again = "${FeedRules.LIVE_AGAIN_HOURS} hours"

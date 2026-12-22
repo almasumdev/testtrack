@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.app.Activity
 import android.net.Uri
+import com.eazyverse.testtrack.data.HoldCheck
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.ui.ReviewJob
@@ -45,6 +46,7 @@ fun ReviewViewModel.report(
                 throw e
             }
         keep(next)
+        app?.let { HoldCheck.cancel(it, current.review.id) }
         if (next.held) {
             Snacks.done("Sent. We'll tell you when it's fixed.")
         } else {
@@ -75,6 +77,7 @@ fun ReviewViewModel.abandon(onDone: () -> Unit) {
     val current = job ?: return
     run(waits = true, onOffline = { Snacks.offline { abandon(onDone) } }) {
         keep(current.copy(review = Api.abandon(current.review.id)))
+        app?.let { HoldCheck.cancel(it, current.review.id) }
         dropProof(current.review.id)
         onDone()
     }

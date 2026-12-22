@@ -102,7 +102,8 @@ internal fun MineCard(
             )
             when (review.state) {
                 in InProgressStates -> {
-                    MineLine2(null, Color.Unspecified, mineNext(review), if (checking) t.warn else t.text2, MineLine)
+                    val next = mineNext(review, hour24 = phoneHour24())
+                    MineLine2(null, Color.Unspecified, next, if (checking) t.warn else t.text2, MineLine)
                     MineProgress(review, now)
                 }
                 in PendingStates -> {
@@ -160,7 +161,7 @@ private fun MineProgress(
                 else -> Punch.Todo
             }
         }
-    val until = mineDeadline(review)?.toEpochMilli()
+    val until = mineDeadline(review, java.time.Instant.ofEpochMilli(now))?.toEpochMilli()
     Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         PunchDots(states)
         Spacer(Modifier.width(7.dp))

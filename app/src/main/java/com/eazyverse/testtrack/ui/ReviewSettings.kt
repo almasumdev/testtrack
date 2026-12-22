@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import com.eazyverse.testtrack.viewmodel.requirePlayInstall
 
 /*
  * The review page's small reads of the phone and of what it remembers, beside its view model so
@@ -30,12 +29,4 @@ fun ReviewViewModel.openOverlaySettings(context: Context) {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         )
     }
-}
-
-/** Install tapped: taken, then Play for it, or, already on the phone, a fresh look that moves it on. */
-fun ReviewViewModel.install(
-    context: Context,
-    openPlay: () -> Unit,
-) {
-    if (job?.onPhone == true && requirePlayInstall(context)) take(context) { refresh(context) } else take(context, openPlay)
 }

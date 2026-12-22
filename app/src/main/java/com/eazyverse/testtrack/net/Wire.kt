@@ -149,6 +149,8 @@ data class ApiPost(
     /** What the request asks for (stars, written or detailed) and the characters of text that takes. */
     val feedback: String = "stars",
     @SerialName("needs_chars") val needsChars: Int = 0,
+    /** Every slot is taken or held by others. Null from an older server, which holds no slots. */
+    @SerialName("full_now") val fullNow: Boolean? = null,
 )
 
 /** A review of one of the reader's own requests, as its owner sees it afterwards. */
@@ -329,6 +331,13 @@ data class ApiReview(
     @SerialName("install_reported_at") val installReportedAt: String? = null,
     /** How many more "can't install" reports this tester may file here (two in all); null when not claimed, and from an older server. */
     @SerialName("install_reports_left") val installReportsLeft: Int? = null,
+    /** Claimed only: "held" or "ended" (see domain SlotHold); null from an older server or with no hold. */
+    @SerialName("slot_hold") val slotHold: String? = null,
+    /** The end of the shown hour. */
+    @SerialName("install_by") val installBy: String? = null,
+    /** An ended hold only: "ok", "full" or "wait", and for "wait" until when. */
+    @SerialName("can_restart") val canRestart: String? = null,
+    @SerialName("restart_at") val restartAt: String? = null,
 )
 
 @Serializable

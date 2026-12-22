@@ -20,6 +20,7 @@ import com.eazyverse.testtrack.MainActivity
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
+import com.eazyverse.testtrack.net.ApiReview
 import java.time.Instant
 import java.util.concurrent.TimeUnit
 
@@ -41,18 +42,27 @@ class FeedbackWatch(
 ) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val context = applicationContext
-        if (!PushRepo.granted(context)) return Result.success()
         if (!runCatching { ApiAuth.ensure(context) }.getOrDefault(false)) return Result.success()
-        runCatching { pass(context) }
+        runCatching { look(context) }
         return Result.success()
     }
 
-    private suspend fun pass(context: Context) {
+    private suspend fun look(context: Context) {
         val account = Session.emailOn(context) ?: return
-        val waiting = Api.waiting()
         val mine = Api.myReviews()
-        // Installed for or kept, as this phone sees it, said even while TestTrack stays closed.
+        // Installed for or kept, as this phone sees it, said even while TestTrack stays closed,
+        // and with notifications off, since a slot can depend on it.
         ReviewChecks.report(context, mine)
+        if (PushRepo.granted(context)) pass(context, account, mine)
+    }
+
+    /** The news since last time, as notifications. */
+    private suspend fun pass(
+        context: Context,
+        account: String,
+        mine: List<ApiReview>,
+    ) {
+        val waiting = Api.waiting()
         val cases = Api.disputes()
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         // A reading kept for another account is no reading of this one: the pass is a first one.
@@ -232,7 +242,7 @@ class FeedbackWatch(
             )
         }
 
-        @SuppressLint("MissingPermission") // checked in doWork through PushRepo.granted
+        @SuppressLint("MissingPermission") // every caller checks PushRepo.granted first
         private fun post(
             context: Context,
             title: String,

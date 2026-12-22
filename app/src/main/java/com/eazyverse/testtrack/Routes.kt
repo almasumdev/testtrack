@@ -87,3 +87,9 @@ internal fun NavHostController.replace(route: String) {
 internal fun NavHostController.push(route: String) {
     navigate(route) { launchSingleTop = true }
 }
+
+/** The page showing gives way to another of its kind, which single-top would only hand new arguments. */
+internal fun NavHostController.swap(route: String) {
+    popBackStack()
+    push(route)
+}

@@ -41,6 +41,10 @@ fun myReviewOf(
     useAgainFrom = it.useAgainFrom,
     reviewFrom = it.reviewFrom,
     held = it.state == "claimed" && it.installBlockedAt != null,
+    holdState = it.slotHold,
+    installBy = it.installBy,
+    canRestart = it.canRestart,
+    restartAt = it.restartAt,
 )
 
 // Mapped here, not drawn raw: a post id means nothing on a card. An older server leaves blanks the feed's post fills.

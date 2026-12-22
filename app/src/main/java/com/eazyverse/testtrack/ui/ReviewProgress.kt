@@ -6,10 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -27,6 +24,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -42,7 +40,10 @@ import com.composables.icons.lucide.Star
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlin.math.roundToInt
 
-/** A current-step ring and a connected record of completed steps, never a navigation control. */
+/**
+ * A current-step ring and a connected record of completed steps, never a navigation control. Every
+ * step is named under its circle; where big text leaves no room for all four, only the current one is.
+ */
 @Composable
 internal fun ReviewProgress(job: ReviewJob) {
     val t = Tt.colors
@@ -59,7 +60,8 @@ internal fun ReviewProgress(job: ReviewJob) {
     val half = with(LocalDensity.current) { 24.dp.toPx() }
     Layout(
         content = {
-            steps.forEachIndexed { index, step -> ReviewProgressStep(job, step, index, here) }
+            steps.forEachIndexed { index, step -> ReviewProgressCircle(job, step, index, here) }
+            steps.forEachIndexed { index, step -> ReviewProgressLabel(job, step, index, here) }
         },
         modifier =
             Modifier.fillMaxWidth().drawBehind {
@@ -73,28 +75,37 @@ internal fun ReviewProgress(job: ReviewJob) {
             },
     ) { measurables, constraints ->
         val placed = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+        val circles = placed.take(steps.size)
+        val labels = placed.drop(steps.size)
         val width = constraints.maxWidth
-        val first = half
-        val last = width - placed.last().width / 2f
-        ends[0] = first
-        ends[1] = last
-        layout(width, placed.maxOf { it.height }) {
-            placed.forEachIndexed { index, item ->
-                val centre = first + (last - first) * index / (placed.size - 1)
-                val x =
-                    when (index) {
-                        0 -> 0f
-                        placed.lastIndex -> (width - item.width).toFloat()
-                        else -> centre - item.width / 2f
-                    }
-                item.placeRelative(x.roundToInt(), 0)
+
+        // The circle centres when the last one stands [end] from the right edge, and each label's place under its own.
+        fun centres(end: Float) = List(steps.size) { half + (width - end - half) * it / (steps.size - 1) }
+
+        fun under(
+            centre: Float,
+            index: Int,
+        ): Int {
+            val free = (width - labels[index].width).coerceAtLeast(0)
+            return if (index == 0) 0 else (centre - labels[index].width / 2f).roundToInt().coerceIn(0, free)
+        }
+        val named = centres(maxOf(labels.last().width / 2f, half))
+        val fits = (1..steps.lastIndex).all { under(named[it - 1], it - 1) + labels[it - 1].width < under(named[it], it) }
+        val middles = if (fits) named else centres(half)
+        ends[0] = middles.first()
+        ends[1] = middles.last()
+        val gap = 8.dp.roundToPx()
+        layout(width, circles.maxOf { it.height } + gap + labels.maxOf { it.height }) {
+            circles.forEachIndexed { index, circle -> circle.placeRelative((middles[index] - half).roundToInt(), 0) }
+            labels.forEachIndexed { index, label ->
+                if (fits || index == here) label.placeRelative(under(middles[index], index), circles[index].height + gap)
             }
         }
     }
 }
 
 @Composable
-private fun ReviewProgressStep(
+private fun ReviewProgressCircle(
     job: ReviewJob,
     step: ReviewStep,
     index: Int,
@@ -103,8 +114,8 @@ private fun ReviewProgressStep(
     val t = Tt.colors
     val current = index == here
     val done = index < here
-    Column(
-        Modifier.semantics(mergeDescendants = true) {
+    Box(
+        Modifier.size(48.dp).background(t.bg, CircleShape).semantics {
             contentDescription = "Step ${index + 1}, ${stepShort(step, job)}, " +
                 when {
                     done -> "complete"
@@ -112,53 +123,62 @@ private fun ReviewProgressStep(
                     else -> "not started"
                 }
         },
-        horizontalAlignment = if (index == 0) Alignment.Start else Alignment.CenterHorizontally,
+        contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.size(48.dp).background(t.bg, CircleShape), contentAlignment = Alignment.Center) {
-            val mark =
-                when {
-                    current ->
-                        Modifier
-                            .size(48.dp)
-                            .padding(2.dp)
-                            .border(1.5.dp, t.accentInk, CircleShape)
-                            .padding(5.dp)
-                            .background(t.accent, CircleShape)
-                    done -> Modifier.size(38.dp).background(t.leafAccentSoft, CircleShape)
-                    else -> Modifier.size(36.dp).border(1.dp, t.hair, CircleShape)
-                }
-            Box(mark, contentAlignment = Alignment.Center) {
-                Icon(
-                    if (done) Lucide.Check else reviewStepIcon(step, job.live),
-                    null,
-                    Modifier.size(if (current || done) 19.dp else 17.dp),
-                    tint =
-                        if (current) {
-                            t.onAccent
-                        } else if (done) {
-                            t.accentInk
-                        } else {
-                            t.text4
-                        },
-                )
+        val mark =
+            when {
+                current ->
+                    Modifier
+                        .size(48.dp)
+                        .padding(2.dp)
+                        .border(1.5.dp, t.accentInk, CircleShape)
+                        .padding(5.dp)
+                        .background(t.accent, CircleShape)
+                done -> Modifier.size(38.dp).background(t.leafAccentSoft, CircleShape)
+                else -> Modifier.size(36.dp).border(1.dp, t.hair, CircleShape)
             }
+        Box(mark, contentAlignment = Alignment.Center) {
+            Icon(
+                if (done) Lucide.Check else reviewStepIcon(step, job.live),
+                null,
+                Modifier.size(if (current || done) 19.dp else 17.dp),
+                tint =
+                    if (current) {
+                        t.onAccent
+                    } else if (done) {
+                        t.accentInk
+                    } else {
+                        t.text4
+                    },
+            )
         }
-        Spacer(Modifier.height(8.dp))
-        Text(
-            "${index + 1}. ${stepShort(step, job)}",
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = if (current) FontWeight.SemiBold else FontWeight.Medium,
-            color =
-                if (current) {
-                    t.text
-                } else if (done) {
-                    t.accentInk
-                } else {
-                    t.text4
-                },
-            textAlign = TextAlign.Center,
-        )
     }
+}
+
+/** The step's name under its circle, which already says it to a screen reader. */
+@Composable
+private fun ReviewProgressLabel(
+    job: ReviewJob,
+    step: ReviewStep,
+    index: Int,
+    here: Int,
+) {
+    val t = Tt.colors
+    Text(
+        "${index + 1}. ${stepShort(step, job)}",
+        Modifier.clearAndSetSemantics {},
+        style = MaterialTheme.typography.labelMedium,
+        fontWeight = if (index == here) FontWeight.SemiBold else FontWeight.Medium,
+        color =
+            if (index == here) {
+                t.text
+            } else if (index < here) {
+                t.accentInk
+            } else {
+                t.text4
+            },
+        textAlign = TextAlign.Center,
+    )
 }
 
 private fun reviewStepIcon(

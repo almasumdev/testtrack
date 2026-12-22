@@ -1,5 +1,7 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.domain.SlotHold
+import com.eazyverse.testtrack.domain.clockTime
 import com.eazyverse.testtrack.domain.closeTo
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.shortDate
@@ -21,18 +23,41 @@ internal fun mineStep(review: MyReview): Int =
         else -> 3
     }
 
-/** What to do next, for a review in progress. */
+/** What to do next, for a review in progress. [hour24] is the phone's own clock setting. */
 internal fun mineNext(
     review: MyReview,
     now: Instant = Instant.now(),
+    zone: ZoneId = ZoneId.systemDefault(),
+    hour24: Boolean = false,
 ): String =
     when (review.state) {
-        "claimed" -> if (review.held) "Paused: can't install" else "Install from Play"
-        "installed" -> if (review.isLive) liveUseLine(review, now) else "Use it for ${FeedRules.CLOSED_USE_SECONDS / 60} minutes"
+        "claimed" -> claimedLine(review, now, zone, hour24)
+        "installed" -> if (review.isLive) liveUseLine(review, now, hour24) else "Use it for ${FeedRules.CLOSED_USE_SECONDS / 60} minutes"
         "used" -> if (review.isLive) "Review it on Play" else "Send feedback on Play"
         "checking" -> "Retake your screenshot"
         else -> ""
     }
+
+/** A review not installed yet: paused by a report, or where its hold on the slot stands. */
+private fun claimedLine(
+    review: MyReview,
+    now: Instant,
+    zone: ZoneId,
+    hour24: Boolean,
+): String {
+    if (review.held) return "Paused: can't install"
+    return when (val hold = review.slotHold(now)) {
+        is SlotHold.Held -> "Install by " + clockTime(hold.until, hour24, zone)
+        SlotHold.Over -> "Start again for a slot"
+        SlotHold.NoSlots -> "No slots left"
+        // The hour as well only for today: with "tomorrow" it would not fit.
+        is SlotHold.WaitUntil -> {
+            val today = hold.at?.takeIf { it.atZone(zone).toLocalDate() == now.atZone(zone).toLocalDate() }
+            if (today != null) "Try again at " + clockTime(today, hour24, zone) else "Try again tomorrow"
+        }
+        SlotHold.None -> "Install from Play"
+    }
+}
 
 /** Who has the review now, for one that is sent. */
 internal fun mineWaitingWith(review: MyReview): String = if (review.state == "disputed") "Members are deciding" else "With the developer"
@@ -69,8 +94,11 @@ internal fun mineDate(
     zone: ZoneId = ZoneId.systemDefault(),
 ): String? = instantOf(iso)?.let { shortDate(it, zone) }
 
-/** When a review in progress runs out. Only checking has a deadline the server sends so far. */
-internal fun mineDeadline(review: MyReview): Instant? = if (review.state == "checking") instantOf(review.checkBy) else null
+/** When a review in progress runs out: the new screenshot's due time, or the end of a running hold. */
+internal fun mineDeadline(
+    review: MyReview,
+    now: Instant = Instant.now(),
+): Instant? = if (review.state == "checking") instantOf(review.checkBy) else (review.slotHold(now) as? SlotHold.Held)?.until
 
 /** "2d left", "23h left", "40m left"; "Due now" once it has come. */
 internal fun shortLeft(
@@ -92,11 +120,12 @@ internal fun leftIsUrgent(
 internal fun liveUseLine(
     review: MyReview,
     now: Instant = Instant.now(),
+    hour24: Boolean = false,
 ): String {
-    if (review.timing >= FeedRules.LIVE_TIMING) return pacedUseLine(review, now)
+    if (review.timing >= FeedRules.LIVE_TIMING) return pacedUseLine(review, now, hour24)
     val opens = instantOf(review.opensAt)
     return when {
-        review.daysUsed >= 2 && opens != null && opens.isAfter(now) -> "Opens ${opensShort(opens, now)}"
+        review.daysUsed >= 2 && opens != null && opens.isAfter(now) -> "Opens ${opensShort(opens, now, hour24)}"
         review.daysUsed >= 2 && review.usedEnough -> "Ready for your review"
         review.daysUsed >= 2 -> "Use it a bit longer"
         review.usedEnough || review.daysUsed == 1 -> "Open it on another day"
@@ -111,15 +140,16 @@ internal fun liveUseLine(
 private fun pacedUseLine(
     review: MyReview,
     now: Instant,
+    hour24: Boolean,
 ): String {
     val minutes = FeedRules.LIVE_STEP_SECONDS / 60
     val again = instantOf(review.useAgainFrom)
     val opens = instantOf(review.reviewFrom)
     return when {
         !review.firstVisitDone -> "Use it for $minutes minutes"
-        !review.secondVisitDone && again != null && again.isAfter(now) -> "Back ${opensShort(again, now)}"
+        !review.secondVisitDone && again != null && again.isAfter(now) -> "Back ${opensShort(again, now, hour24)}"
         !review.secondVisitDone -> "Use it $minutes more minutes"
-        opens != null && opens.isAfter(now) -> "Opens ${opensShort(opens, now)}"
+        opens != null && opens.isAfter(now) -> "Opens ${opensShort(opens, now, hour24)}"
         else -> "Ready for your review"
     }
 }
@@ -128,8 +158,9 @@ private fun pacedUseLine(
 private fun opensShort(
     at: Instant,
     now: Instant,
+    hour24: Boolean,
 ): String =
-    opensWhen(at, now)
+    opensWhen(at, now, hour24 = hour24)
         .replace("today at ", "today ")
         .replace("tomorrow at ", "tomorrow ")
         .replace(Regex("^on (\\p{L}{1,3})\\p{L}* at "), "$1 ")

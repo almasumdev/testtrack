@@ -47,6 +47,22 @@ class ReviewStepTest {
         )
 
     @Test
+    fun a_review_can_be_given_up_any_time_before_it_is_sent() {
+        for (state in listOf("claimed", "installed", "used")) {
+            assertTrue(state, ReviewJob(post, review(state)).canGiveUp)
+        }
+        for (state in listOf("checking", "submitted", "approved", "rejected", "disputed", "abandoned", "expired")) {
+            assertFalse(state, ReviewJob(post, review(state)).canGiveUp)
+        }
+        // Not taken yet: there is nothing to give up.
+        assertFalse(ReviewJob(post, review("claimed").copy(id = "")).canGiveUp)
+        // Reported: "Drop it" is the way out, held or fixed.
+        val reported = ReviewJob(post, review("claimed").copy(installReportedAt = "2026-09-12T01:00:00+00:00"))
+        assertFalse(reported.canGiveUp)
+        assertTrue(reported.canDrop)
+    }
+
+    @Test
     fun each_server_state_lands_on_its_own_step() {
         assertEquals(ReviewStep.INSTALL, ReviewStep.of(review("claimed")))
         assertEquals(ReviewStep.USE, ReviewStep.of(review("installed")))
@@ -197,7 +213,7 @@ class ReviewStepTest {
         val closed = post.copy(isLive = false)
         val job = ReviewJob(closed, review("used", used = 120_000, needed = 120_000))
         assertEquals(ReviewStep.LEAVE, job.step)
-        assertEquals("Open Google Play", stepAction(job.step, job))
+        assertEquals("Send feedback on Play", stepAction(job.step, job))
     }
 
     @Test

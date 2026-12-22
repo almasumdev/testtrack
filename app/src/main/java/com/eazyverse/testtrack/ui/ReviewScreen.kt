@@ -15,9 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -38,19 +36,17 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.net.ApiPost
-import com.eazyverse.testtrack.ui.theme.Tt
-import com.eazyverse.testtrack.viewmodel.abandon
 import com.eazyverse.testtrack.viewmodel.cancelUpdate
 import com.eazyverse.testtrack.viewmodel.dropStrayButton
 import com.eazyverse.testtrack.viewmodel.openUpdate
 import com.eazyverse.testtrack.viewmodel.openUsageSettings
 import com.eazyverse.testtrack.viewmodel.reply
-import com.eazyverse.testtrack.viewmodel.report
 import com.eazyverse.testtrack.viewmodel.requirePlayInstall
 import com.eazyverse.testtrack.viewmodel.sendUpdate
+import com.eazyverse.testtrack.viewmodel.startReview
 import kotlinx.coroutines.delay
 
 /**
@@ -61,6 +57,10 @@ import kotlinx.coroutines.delay
 fun ReviewScreen(
     post: ApiPost,
     onClose: () -> Unit,
+    /** "Find another app": back to the list of requests. */
+    onFindApp: () -> Unit = onClose,
+    /** Another of the reader's reviews, picked from those waiting to be installed. */
+    onOpenReview: (ApiPost) -> Unit = {},
     vm: ReviewViewModel = viewModel(),
 ) {
     val context = LocalContext.current
@@ -85,9 +85,7 @@ fun ReviewScreen(
     // Play often finishes after the return, so the app landing is a measurement too.
     WatchInstalls(post.packageName) { vm.refresh(context, waits = true) }
 
-    var givingUp by remember { mutableStateOf(false) }
-    var reporting by remember { mutableStateOf(false) }
-    var dropping by remember { mutableStateOf(false) }
+    var asking by remember { mutableStateOf<ReviewAsk?>(null) }
     val capture = rememberReviewCapture(vm, post.packageName, post.isLive)
     val dismissKeyboard = rememberDismissKeyboard()
 
@@ -122,11 +120,12 @@ fun ReviewScreen(
         notice = vm.notice,
         onRetry = { vm.start(context, post) },
         onClose = onClose,
+        onFindApp = onFindApp,
         // Closed tests need group membership; publicly available apps do not.
         onLeave = { step ->
             requireMembership {
                 when (step) {
-                    ReviewStep.INSTALL -> vm.install(context) { openPlay(context, post.packageName) }
+                    ReviewStep.INSTALL -> vm.startReview(context) { openPlay(context, post.packageName) }
                     ReviewStep.USE -> {
                         if (vm.requirePlayInstall(context)) {
                             val current = vm.job
@@ -143,9 +142,9 @@ fun ReviewScreen(
             }
         },
         // Availability comes from the current review state.
-        onGiveUp = { givingUp = true },
-        onReport = { reporting = true },
-        onDrop = { dropping = true },
+        onGiveUp = { asking = ReviewAsk.GIVE_UP },
+        onReport = { asking = ReviewAsk.REPORT },
+        onDrop = { asking = ReviewAsk.DROP },
         onNoBox = {
             if (vm.markNoBox()) {
                 dismissKeyboard()
@@ -163,36 +162,7 @@ fun ReviewScreen(
             }
         },
     )
-    if (reporting && vm.job?.canReportInstall == true) {
-        InstallReportDialog(
-            appName = post.appName,
-            onSend = { reason, note ->
-                reporting = false
-                vm.report(reason, note, onClose)
-            },
-            onDismiss = { reporting = false },
-        )
-    }
-
-    if (dropping && vm.job?.canDrop == true) {
-        DropDialog(
-            onDrop = {
-                dropping = false
-                vm.abandon(onClose)
-            },
-            onDismiss = { dropping = false },
-        )
-    }
-
-    if (givingUp && vm.job?.canGiveUp == true) {
-        GiveUpDialog(
-            onGiveUp = {
-                givingUp = false
-                vm.abandon(onClose)
-            },
-            onDismiss = { givingUp = false },
-        )
-    }
+    ReviewAsks(vm, asking, onAnswered = { asking = null }, onClose = onClose, onOpenReview = { onOpenReview(it.post) })
 }
 
 /**
@@ -218,6 +188,8 @@ fun ReviewBody(
     notice: String? = null,
     onRetry: () -> Unit = {},
     onClose: () -> Unit,
+    /** Back to the requests, for a review with no slot to be had. */
+    onFindApp: () -> Unit = onClose,
     onLeave: (ReviewStep) -> Unit,
     onSend: (proof: Uri, note: String) -> Unit,
     proof: Uri? = null,
@@ -245,8 +217,12 @@ fun ReviewBody(
     var rulesAccepted by rememberSaveable(post.id, post.feedback, post.needsChars, post.ask) { mutableStateOf(false) }
     val needsAgreement = job?.step == ReviewStep.INSTALL && job.review.id.isEmpty()
     val now by rememberReviewNow(job)
+    val hold = job?.slotHold(now) ?: SlotHold.None
+    val hourIsUp = job?.hourIsUp(hold) == true
+    val noSlot = job?.noSlotNow(hold) == true
+    val stepHold = rememberStepHold(hold, hourIsUp)
     val scroll = rememberScrollState()
-    LaunchedEffect(post.id, job?.step, job?.updating) { scroll.scrollTo(0) }
+    LaunchedEffect(post.id, job?.review?.id, job?.step, job?.updating) { scroll.scrollTo(0) }
     BackHandler(job?.updating == true) { onCancelUpdate() }
     var editingProof by remember { mutableStateOf<Uri?>(null) }
     var answering by remember { mutableStateOf(false) }
@@ -290,6 +266,8 @@ fun ReviewBody(
                     ) {
                         if (shown != null) onSendUpdate(note.trim())
                     }
+                } else if (noSlot || job.requestClosed) {
+                    Primary("Find another app", onClick = onFindApp)
                 } else if (job.settled) {
                     WaitFoot(job, busy = spinning, onDone = onClose, onAnswer = { answering = true })
                 } else {
@@ -304,14 +282,15 @@ fun ReviewBody(
                         when {
                             sending && job.step == ReviewStep.PROVE -> "Uploading picture"
                             needsAgreement && !rulesAccepted -> "Read and agree to start"
-                            needsAgreement && job.onPhone -> "Start review"
-                            needsAgreement -> "Start and open Google Play"
+                            needsAgreement -> "Start review"
+                            hold == SlotHold.Over -> "Start again"
+                            hold is SlotHold.Held && !job.onPhone -> "Get it on Play"
                             asking -> "Allow usage access"
                             job.held -> "Try Google Play again"
                             // Timing 2 waits first for the second visit, then for the review.
                             notYet ->
                                 (if (job.paced && !job.secondVisitDone) "Back " else "Opens ") +
-                                    opensWhen(opens, now).removePrefix("today ")
+                                    opensWhen(opens, now, hour24 = phoneHour24()).removePrefix("today ")
                             job.waitingForDay && job.usedOnTwoDays -> "Continue to review"
                             else -> stepAction(job.step, job)
                         },
@@ -334,11 +313,9 @@ fun ReviewBody(
                         }
                     }
                 }
-                if (job != null) {
-                    if (job.step == ReviewStep.INSTALL && job.canReportInstall && !job.onPhone && onReport != null) {
-                        Spacer(Modifier.height(8.dp))
-                        CantInstallButton(enabled = !busy, onClick = onReport)
-                    }
+                // With no slot, or none until it is started again, the one button is the whole answer.
+                if (job != null && !noSlot && !hourIsUp) {
+                    CantInstall(job, hold, busy, onReport)
                     ReviewRecoveryHelp(job, busy, onDrop, onGiveUp, onOpenUpdate, onCancelUpdate)
                 }
             }
@@ -365,6 +342,7 @@ fun ReviewBody(
                         job == null -> ReviewPage.LOADING
                         job.updating -> ReviewPage.UPDATE
                         job.settled -> ReviewPage.DONE
+                        hourIsUp -> ReviewPage.HOUR_UP
                         else -> ReviewPage.STEP
                     }
                 // Keep the route separate from the app's identity. A thread starts nearer the app:
@@ -392,15 +370,15 @@ fun ReviewBody(
                         ReviewDone(job, room)
                         return@Crossfade
                     }
+                    if (shownPage == ReviewPage.HOUR_UP) {
+                        HourIsUp()
+                        return@Crossfade
+                    }
                     if (shownPage == ReviewPage.UPDATE || job.step == ReviewStep.PROVE) {
                         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp)) {
                             // An update starts at the thread of what was sent: the route is behind it.
                             if (shownPage != ReviewPage.UPDATE) {
-                                ReviewStepGuide(job, usageAccess, now)
-                                if (sideloaded) {
-                                    Spacer(Modifier.height(ReviewSectionGap))
-                                    SideloadNotice()
-                                }
+                                ReviewStepGuide(job, usageAccess, now, sideloaded = sideloaded)
                                 Spacer(Modifier.height(10.dp))
                             }
                             SendProof(
@@ -431,25 +409,24 @@ fun ReviewBody(
                         horizontalAlignment = Alignment.Start,
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
-                            ReviewStepGuide(job, usageAccess, now)
+                            ReviewStepGuide(job, usageAccess, now, stepHold, sideloaded)
                             if (job.step == ReviewStep.LEAVE) SelfShotLink { onLeave(ReviewStep.LEAVE) }
                         }
-                        if (needsAgreement) {
+                        if (needsAgreement && !noSlot) {
                             // The how-to video's tile sits above the rules, its own card; closed, the rules stand alone.
                             Column {
                                 HowToSpot(HowToPlace.REVIEW_SCREEN, bottomGap = 16.dp)
                                 ReviewStartRules(job)
                             }
                         }
-                        if (sideloaded) SideloadNotice()
                         // On the send step the developer's ask and ready review are their messages, under the box.
                         if (!job.rechecking && !job.noBox) DeveloperAsks(job)
-                        if (needsAgreement) {
+                        if (needsAgreement && !noSlot) {
                             ReviewRulesAgreement(rulesAccepted) { rulesAccepted = it }
                         }
                         WrittenAsk(job, onNoBox)
                         // What losing a dispute costs, said on the first step, before any work is done.
-                        if (!job.settled && !job.held && job.step == ReviewStep.INSTALL && !needsAgreement) {
+                        if (!job.settled && (!job.held || job.slotHeld) && job.step == ReviewStep.INSTALL && !needsAgreement && !noSlot) {
                             DisputeNote()
                         }
                     }
@@ -466,18 +443,6 @@ fun ReviewBody(
     }
 }
 
-/** Under the route, for an app that did not come from Google Play. */
-@Composable
-private fun SideloadNotice() {
-    Notice(Status.short, Lucide.TriangleAlert) {
-        Text(
-            "Install the Google Play version to continue.",
-            style = MaterialTheme.typography.bodySmall,
-            color = Tt.colors.text,
-        )
-    }
-}
-
-private enum class ReviewPage { LOADING, FAILED, STEP, UPDATE, DONE }
+private enum class ReviewPage { LOADING, FAILED, STEP, HOUR_UP, UPDATE, DONE }
 
 private const val SPIN_AFTER_MS = 250L

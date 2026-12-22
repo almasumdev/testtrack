@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -24,11 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.composables.icons.lucide.CircleX
 import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
@@ -52,6 +55,10 @@ internal fun ReviewDone(
     room: Dp,
 ) {
     val state = job.review.state
+    if (job.requestClosed) {
+        RequestClosed(job)
+        return
+    }
     if (state != "abandoned" && state != "expired") {
         ReviewWaitThread(job)
         return
@@ -66,12 +73,35 @@ internal fun ReviewDone(
             robot = (room * 0.2f).coerceIn(96.dp, 132.dp),
             pad = PaddingValues(0.dp),
             robotGap = 18.dp,
-            titleStyle = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold),
+            titleStyle = ReviewEndTitle,
             footerGap = 22.dp,
             footer = { FailedCard(job, state) },
         )
     }
 }
+
+/** The request closed under the review: nothing to install, and nothing the reviewer did. */
+@Composable
+private fun RequestClosed(job: ReviewJob) {
+    // The team can also take down a request whose app is installed and in use.
+    val used = job.review.usedMs > 0 || job.review.firstUsedAt != null
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewSectionGap)) {
+        if (!used) ReviewProgress(job)
+        Column(verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
+            ReviewSectionTitle(Lucide.CircleX, "Request closed")
+            ReviewBullet(
+                body =
+                    "${job.post.appName}'s request is no longer open. " +
+                        (if (used) "" else "You don't need to install it. ") + "Nothing counts against you.",
+                highlights = listOf("Nothing counts against you"),
+            )
+        }
+    }
+}
+
+/** The robot's words on a review page that is over: given up, run out, or its hour gone. */
+internal val ReviewEndTitle: TextStyle
+    @Composable get() = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
 
 /** What did not happen to a review given up or run out: the slot, then the pay. */
 @Composable

@@ -70,20 +70,18 @@ private fun reviewText(
     }
 }
 
-/** One plain line of the review page, on the page gutter like every other line; wrapped lines run back to the edge. */
+/**
+ * One plain line of the review page, on the page gutter like every other line; wrapped lines run back
+ * to the edge. With [info] the line ends on an (i) holding the rest.
+ */
 @Composable
 internal fun ReviewBullet(
     lead: String = "",
     body: String,
     highlights: List<String> = emptyList(),
-) {
-    Text(
-        reviewText(lead, body, highlights),
-        Modifier.fillMaxWidth(),
-        style = TextStyles.PageLine,
-        color = Tt.colors.text2,
-    )
-}
+    info: AnnotatedString? = null,
+    infoTitle: String = "More about this",
+) = RuleWords(reviewText(lead, body, highlights), info, infoTitle, Modifier.fillMaxWidth())
 
 /**
  * A review line led by an [icon] in the [tone]'s ink; wrapped lines hang under the text.
@@ -149,10 +147,24 @@ private fun RuleMarkedLine(
     info: AnnotatedString?,
     infoTitle: String,
 ) {
+    val firstLine = with(LocalDensity.current) { TextStyles.PageLine.lineHeight.toDp() }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+        Box(Modifier.width(RuleMarkSlot).height(firstLine), contentAlignment = Alignment.Center) { mark() }
+        Spacer(Modifier.width(RuleMarkGap))
+        RuleWords(text, info, infoTitle, Modifier.weight(1f))
+    }
+}
+
+/** A line's words, and with [info] the (i) set inline after the last one. */
+@Composable
+private fun RuleWords(
+    text: AnnotatedString,
+    info: AnnotatedString?,
+    infoTitle: String,
+    modifier: Modifier,
+) {
     val t = Tt.colors
     val density = LocalDensity.current
-    val style = TextStyles.PageLine
-    val firstLine = with(density) { style.lineHeight.toDp() }
     val tail =
         info?.let { more ->
             val wide = with(density) { InfoSlotWidth.toSp() }
@@ -164,24 +176,20 @@ private fun RuleMarkedLine(
                     }
                 }
         }
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        Box(Modifier.width(RuleMarkSlot).height(firstLine), contentAlignment = Alignment.Center) { mark() }
-        Spacer(Modifier.width(RuleMarkGap))
-        Text(
-            buildAnnotatedString {
-                append(text)
-                // The word joiner glues the (i) to the last word, so it never wraps onto a line of its own.
-                if (tail != null) {
-                    append(WORD_JOINER)
-                    appendInlineContent(INFO_TAIL, " ")
-                }
-            },
-            Modifier.weight(1f),
-            style = style,
-            color = t.text2,
-            inlineContent = listOfNotNull(tail).toMap(),
-        )
-    }
+    Text(
+        buildAnnotatedString {
+            append(text)
+            // The word joiner glues the (i) to the last word, so it never wraps onto a line of its own.
+            if (tail != null) {
+                append(WORD_JOINER)
+                appendInlineContent(INFO_TAIL, " ")
+            }
+        },
+        modifier,
+        style = TextStyles.PageLine,
+        color = t.text2,
+        inlineContent = listOfNotNull(tail).toMap(),
+    )
 }
 
 private const val INFO_TAIL = "info"

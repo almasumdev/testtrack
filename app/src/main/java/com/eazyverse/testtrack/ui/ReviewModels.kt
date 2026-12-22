@@ -1,6 +1,9 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.domain.SlotHold
+import com.eazyverse.testtrack.domain.clockTime
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.slotHoldOf
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
 
@@ -73,6 +76,38 @@ data class ReviewJob(
     /** A new screenshot is being sent for a review already sent. */
     val updating: Boolean = false,
 ) {
+    /**
+     * The hour's hold on a review taken and not yet installed, at [now] by this phone's clock.
+     * None while a "can't install" report has it on hold, which has its own panel.
+     */
+    fun slotHold(now: java.time.Instant = java.time.Instant.now()): SlotHold =
+        if (review.id.isEmpty() || review.state != "claimed" || held) {
+            SlotHold.None
+        } else {
+            slotHoldOf(review.slotHold, review.installBy, review.canRestart, review.restartAt, onPhone, now)
+        }
+
+    /** Not taken yet, and no slot to take right now: it may open within the hour. */
+    val fullNow: Boolean get() = review.id.isEmpty() && post.fullNow == true
+
+    /** The server holds a slot for an hour once a review is taken. False for an older one. */
+    val holdsSlot: Boolean get() = post.fullNow != null
+
+    /**
+     * Known to come from a server that holds no slots. A post made up from a My reviews row
+     * (postOf) has no date and can't say, so only words true on any server hang on this.
+     */
+    val olderServer: Boolean get() = !holdsSlot && post.createdAt.isNotEmpty()
+
+    /** A slot was held for this claimed review, running or not. Never so on an older server. */
+    val slotHeld: Boolean get() = review.installBy != null
+
+    /**
+     * The request closed under the review, by its owner or by the team: the server gives one reason
+     * for both, so what is said of it has to be true of both.
+     */
+    val requestClosed: Boolean get() = review.state == "abandoned" && review.endedReason == "request_deleted" && !olderServer
+
     /** The first day of use: the phone's own record where it has one, else what the server heard. */
     private val firstUse: java.time.Instant?
         get() = firstUsedHere?.let { java.time.Instant.ofEpochMilli(it) } ?: instantOf(review.firstUsedAt)
@@ -125,8 +160,14 @@ data class ReviewJob(
     /** Claimed and reported, held or fixed: the tester may let it go with nothing against them. */
     val canDrop: Boolean get() = review.id.isNotEmpty() && review.state == "claimed" && reported
 
-    /** An installed review holds a slot until submitted; rechecks are already the developer's turn. */
-    val canGiveUp: Boolean get() = review.id.isNotEmpty() && review.state in setOf("installed", "used")
+    /**
+     * Any time before it is sent; rechecks are already the developer's turn. A claimed one the
+     * tester reported has "Drop it" instead (see [canDrop]).
+     */
+    val canGiveUp: Boolean
+        get() =
+            review.id.isNotEmpty() &&
+                (review.state in setOf("installed", "used") || (review.state == "claimed" && !reported))
 
     /** The text typed so far is long enough to send. */
     fun textEnough(note: String): Boolean = plainLength(note) >= needsChars
@@ -264,19 +305,22 @@ internal fun isPast(iso: String): Boolean = instantOf(iso)?.let { it.toEpochMill
 
 /**
  * When a review opens, said the way a person says it: "today at 2:10 PM", "tomorrow at 2:10 PM",
- * or "on Friday at 2:10 PM". The time in the phone's own format.
+ * or "on Friday at 2:10 PM". [hour24] is the phone's own setting, as on every review; without it
+ * (the crew pages) the time is in the language's usual format.
  */
 fun opensWhen(
     at: java.time.Instant,
     now: java.time.Instant = java.time.Instant.now(),
     zone: java.time.ZoneId = java.time.ZoneId.systemDefault(),
+    hour24: Boolean? = null,
 ): String {
     val then = at.atZone(zone)
     val time =
-        then.format(
-            java.time.format.DateTimeFormatter
-                .ofLocalizedTime(java.time.format.FormatStyle.SHORT),
-        )
+        hour24?.let { clockTime(at, it, zone) }
+            ?: then.format(
+                java.time.format.DateTimeFormatter
+                    .ofLocalizedTime(java.time.format.FormatStyle.SHORT),
+            )
     val days =
         java.time.temporal.ChronoUnit.DAYS
             .between(now.atZone(zone).toLocalDate(), then.toLocalDate())

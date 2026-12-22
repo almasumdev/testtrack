@@ -9,6 +9,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.domain.SlotHold
+import com.eazyverse.testtrack.domain.slotHoldOf
+import java.time.Instant
 
 /*
  * Circle's "Mine" tab: every review this account has taken on, in three groups.
@@ -52,7 +55,19 @@ data class MyReview(
     val reviewFrom: String? = null,
     /** Claimed but paused: the tester said it won't install and the developer has not fixed it. */
     val held: Boolean = false,
+    /** A claimed one's hold on its slot, in the server's words (see [SlotHold]). */
+    val holdState: String? = null,
+    val installBy: String? = null,
+    val canRestart: String? = null,
+    val restartAt: String? = null,
 ) {
+    fun slotHold(now: Instant = Instant.now()): SlotHold =
+        if (state != "claimed" || held) {
+            SlotHold.None
+        } else {
+            slotHoldOf(holdState, installBy, canRestart, restartAt, onPhone = false, now = now)
+        }
+
     /** Still the reader's own next step. A held one waits on the developer, so it adds nothing to a badge. */
     val owesAction: Boolean get() = state in InProgressStates && !held
 }

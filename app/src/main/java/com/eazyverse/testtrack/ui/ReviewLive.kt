@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.viewmodel.refreshPost
 import kotlinx.coroutines.launch
 
 /**
@@ -10,6 +11,11 @@ import kotlinx.coroutines.launch
 internal fun ReviewViewModel.reloadReview() {
     val id = job?.review?.id ?: return
     if (busy) return
+    // Not taken yet, so there is no review to read: only whether there is a slot.
+    if (id.isEmpty()) {
+        viewModelScope.launch { refreshPost() }
+        return
+    }
     val asked = keeps
     viewModelScope.launch {
         val fresh = fetchReview(id) ?: return@launch

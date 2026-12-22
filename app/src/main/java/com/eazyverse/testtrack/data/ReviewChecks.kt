@@ -7,7 +7,7 @@ import java.time.OffsetDateTime
 
 /**
  * What this phone can see about its own reviews, said to the server wherever TestTrack reads them:
- * Circle loading, and the half-hourly [FeedbackWatch]. The phone only says what it sees; what that
+ * Circle loading, and [FeedbackWatch] every two hours. The phone only says what it sees; what that
  * means is the server's call. One that does not go through is asked again next time.
  */
 object ReviewChecks {

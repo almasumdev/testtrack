@@ -19,12 +19,13 @@ import com.eazyverse.testtrack.data.ReviewKeep
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiPost
-import com.eazyverse.testtrack.net.claimTimed
+import com.eazyverse.testtrack.viewmodel.HoldCap
 import com.eazyverse.testtrack.viewmodel.LiveReload
 import com.eazyverse.testtrack.viewmodel.ProofGate
 import com.eazyverse.testtrack.viewmodel.keepEdited
 import com.eazyverse.testtrack.viewmodel.leaveUpdateIfDone
 import com.eazyverse.testtrack.viewmodel.look
+import com.eazyverse.testtrack.viewmodel.refreshPost
 import com.eazyverse.testtrack.viewmodel.requirePlayInstall
 import com.eazyverse.testtrack.viewmodel.sendProof
 import kotlinx.coroutines.CancellationException
@@ -45,7 +46,14 @@ import java.io.IOException
  */
 class ReviewViewModel : ViewModel() {
     var job by mutableStateOf<ReviewJob?>(null)
-        private set
+        internal set
+
+    /** Refused for too many apps waiting to be installed, until it is dismissed. */
+    var holdCap by mutableStateOf<HoldCap?>(null)
+        internal set
+
+    /** A start is under way, so a second tap does not open Play twice. */
+    internal var starting = false
 
     var busy by mutableStateOf(false)
         private set
@@ -99,7 +107,7 @@ class ReviewViewModel : ViewModel() {
     /**
      * [job] as the page draws it. Coming back from the screenshot button, the picture is still
      * being kept for a moment, and until it is the job reads as the Play step: the page would flash
-     * "Open Google Play" before the proof page. While it is kept the page stays on the proof step
+     * the Play step before the proof page. While it is kept the page stays on the proof step
      * (its picture box says Saving picture); if it could not be kept the page returns to the Play step.
      */
     val pageJob: ReviewJob?
@@ -213,7 +221,8 @@ class ReviewViewModel : ViewModel() {
         val saved = if (job == null) ReviewKeep.get(context, post.id)?.takeUnless { left && it.state in ENDED } else null
         if (saved != null) {
             job = ReviewJob(post, saved, leftReview = leftFor(context, saved.id))
-            requirePlayInstall(context)
+            // Claimed with the app already from Play: Start review, not another trip to the store.
+            if (requirePlayInstall(context) && saved.state == "claimed") job = job?.copy(onPhone = true)
             restore(context, saved.id)
         }
         run(onOffline = { if (job == null) failure = Snacks.OFFLINE_LINE }) {
@@ -232,6 +241,8 @@ class ReviewViewModel : ViewModel() {
                 val here = InstalledApps.read(context, post.packageName)
                 job = ReviewJob(post, previewOf(post), onPhone = here.fromPlay)
                 notice = null
+                // Drawn from the list's copy at once; whether it is full may have moved since.
+                viewModelScope.launch { refreshPost() }
                 return@run
             }
             val review = mine
@@ -240,12 +251,16 @@ class ReviewViewModel : ViewModel() {
             // reviewer a moment after it appeared. A refusal while looking (every slot taken while
             // they were installing) still opens the page, said, so it can be given up.
             val first = ReviewJob(post, review, leftReview = leftFor(context, review.id))
+            val asked = keeps
             val looked =
                 try {
                     look(context, first, settle = false).also { notice = null }
                 } catch (e: ApiError) {
                     notice = e.message
-                    first
+                    val here = review.state == "claimed" && InstalledApps.read(context, post.packageName).fromPlay
+                    // A refused install leaves the server's newer word behind it (see look).
+                    val told = job?.review?.takeIf { keeps != asked }
+                    first.copy(review = told ?: review, onPhone = here)
                 }
             keep(looked)
             restore(context, review.id)
@@ -253,36 +268,8 @@ class ReviewViewModel : ViewModel() {
         }
     }
 
-    /**
-     * Install tapped: the review is taken on now, and then [then] runs (to its Play page). Already
-     * taken, [then] runs at once. A refusal (full, or this phone ruled out) is said on the page.
-     */
-    fun take(
-        context: Context,
-        then: () -> Unit,
-    ) {
-        val current = job ?: return
-        if (current.review.id.isNotEmpty()) {
-            then()
-            return
-        }
-        run(waits = true, onOffline = { Snacks.offline { take(context, then) } }) {
-            val fingerprint = Device.fingerprint(context)
-            if (fingerprint == null) {
-                failure = "This phone will not identify itself, so a review from it cannot count."
-                return@run
-            }
-            val review = Api.claimTimed(current.post.id, fingerprint, FeedRules.LIVE_TIMING)
-            // Taken again after it was given up: same id, so its clock starts again.
-            ReviewClock.restart(context, review.id)
-            keep(ReviewJob(current.post, review, leftReview = leftFor(context, review.id)))
-            restore(context, review.id)
-            then()
-        }
-    }
-
     /** Step four's own saved work for this review: the screenshot and the note. */
-    private fun restore(
+    internal fun restore(
         context: Context,
         id: String,
     ) {
@@ -300,18 +287,22 @@ class ReviewViewModel : ViewModel() {
         job = job?.let { it.copy(noBox = it.noBox || ProofStore.noBox(context, id)) }
     }
 
-    private fun leftFor(
+    internal fun leftFor(
         context: Context,
         id: String,
     ) = ProofStore.proof(context, id) != null || ProofStore.left(context, id)
 
     // While the page shows: the review's own news and its post's changes, read back into the page.
     private val live =
-        LiveReload("review", viewModelScope) {
+        LiveReload("review", viewModelScope, every = FULL_CHECK_MS) {
             (it.channel.startsWith("user:") && it.type.startsWith("review.")) || (it.type == "post.changed" && it.ref == job?.post?.id)
         }
 
-    fun startLive() = live.start { reloadReview() }
+    fun startLive() {
+        // No news is sent when a hold runs out, so a full request is also read on the timer.
+        live.startBatched { if (it.isNotEmpty() || job?.fullNow == true) reloadReview() }
+        if (job?.fullNow == true) reloadReview()
+    }
 
     internal suspend fun fetchReview(id: String) = runCatching { Api.myReviews().firstOrNull { it.id == id } }.getOrNull()
 
@@ -358,7 +349,9 @@ class ReviewViewModel : ViewModel() {
             val current = job?.takeUnless { it.settled } ?: return@run
             val next = look(context, current, settle = true)
             // A screenshot may have landed while this was looking; keep what it said.
-            keep(next.copy(leftReview = next.leftReview || job?.leftReview == true))
+            // And what a read of the post said meanwhile (refreshPost).
+            val post = job?.post?.takeIf { it.id == next.post.id } ?: next.post
+            keep(next.copy(post = post, leftReview = next.leftReview || job?.leftReview == true))
             notice = null
         }
     }
@@ -480,6 +473,9 @@ class ReviewViewModel : ViewModel() {
 
         /** The kept screenshot was gone when it came to send. */
         const val MISSING_SCREENSHOT = "Your screenshot is missing. Add it again."
+
+        /** How often a request with no free slot is read again while its page shows. */
+        private const val FULL_CHECK_MS = 60_000L
 
         /** Given up or run out: over, whatever the phone kept of it. */
         private val ENDED = setOf("abandoned", "expired")
