@@ -1,13 +1,9 @@
 package com.eazyverse.testtrack.data
 
-import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
-import android.content.pm.PackageManager
-import android.os.Build
 import androidx.core.app.NotificationManagerCompat
-import androidx.core.content.ContextCompat
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.dropPushToken
 import com.eazyverse.testtrack.net.keepPushToken
@@ -52,17 +48,11 @@ object PushRepo {
     /**
      * Whether a notification would actually appear.
      *
-     * Read live, never stored. From Android 13 this is a runtime permission, and before that it is
-     * a switch in system settings, both can be turned off behind our back, so a cached `true` is
-     * a lie the moment someone changes their mind.
+     * Read live, never stored. From Android 13 there is a runtime permission, and on every version
+     * a switch in system settings. Android's own answer covers both. Either can be turned off behind
+     * our back, so a cached `true` is a lie the moment someone changes their mind.
      */
-    fun granted(context: Context): Boolean =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-                PackageManager.PERMISSION_GRANTED
-        } else {
-            NotificationManagerCompat.from(context).areNotificationsEnabled()
-        }
+    fun granted(context: Context): Boolean = NotificationManagerCompat.from(context).areNotificationsEnabled()
 
     /**
      * The channel crew news lands on. The id is the one the old version created, so a phone that

@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 
 /**
  * Everything that survives a restart. SharedPreferences rather than DataStore: the payload is a
@@ -33,7 +34,7 @@ object Session {
         cachedUpdateMinSupportedBuild = prefs.getInt(KEY_UPDATE_CACHE_MIN, 0)
         cachedUpdateNudgeAfterDays = prefs.getInt(KEY_UPDATE_CACHE_NUDGE_AFTER, 0)
         refreshUsageAccess(context)
-        refreshNotifications(context)
+        notificationsGranted = PushRepo.granted(context)
     }
 
     var onboardingDone by mutableStateOf(false)
@@ -90,8 +91,17 @@ object Session {
     var notificationsGranted by mutableStateOf(false)
         private set
 
+    /**
+     * Reads the phone again. Turned on since the last look, here or in the phone's settings, our
+     * server is told where this phone is right away, not on the next launch.
+     */
     fun refreshNotifications(context: Context) {
+        val before = notificationsGranted
         notificationsGranted = PushRepo.granted(context)
+        if (notificationsGranted && !before && signedIn) {
+            PushRepo.ensureChannel(context)
+            AppScope.main.launch { PushRepo.toServer() }
+        }
     }
 
     val signedIn: Boolean get() = email != null

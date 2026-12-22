@@ -335,8 +335,6 @@ fun MainShell(
                                     )
 
                                 MainTab.PROFILE -> {
-                                    // Read on every return: the row sends people to the phone's settings, and they come back here.
-                                    WhileShown(onShow = { Session.refreshNotifications(context) }, onHide = {})
                                     MeScreen(
                                         signedIn = Session.signedIn,
                                         notifications = Session.notificationsGranted,

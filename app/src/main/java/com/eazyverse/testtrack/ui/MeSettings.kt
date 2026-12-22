@@ -1,8 +1,5 @@
 package com.eazyverse.testtrack.ui
 
-import android.content.Context
-import android.content.Intent
-import android.provider.Settings
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
@@ -274,17 +271,6 @@ private fun Account(
             tone = TileTone.Danger,
             danger = true,
             onClick = actions.onSignOut,
-        )
-    }
-}
-
-/** This app's page in the system's notification settings, where its channel can be turned on or off. */
-internal fun openNotificationSettings(context: Context) {
-    runCatching {
-        context.startActivity(
-            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         )
     }
 }

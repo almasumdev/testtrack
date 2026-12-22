@@ -80,6 +80,7 @@ internal fun MeScreen(
     val links = LocalUriHandler.current
     val scope = rememberCoroutineScope()
     val membership = rememberMembership()
+    val notify = rememberTurnOnNotifications()
     val signedOut = !signedIn || vm.signedOut
     var editing by rememberSaveable { mutableStateOf(false) }
     var signingOut by rememberSaveable { mutableStateOf(false) }
@@ -104,7 +105,7 @@ internal fun MeScreen(
                 onMode = { ThemeChoice.choose(context, it) },
                 // Joined, it opens the group itself; otherwise the check, and the way to join.
                 onGroup = { if (membership.member) links.openUri(Config.GROUP_URL) else membership.startJoin() },
-                onNotifications = { openNotificationSettings(context) },
+                onNotifications = notify.tap,
                 onAbout = onAbout,
                 onRate = {
                     ReviewMoment.markRated(context)

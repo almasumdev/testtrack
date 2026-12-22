@@ -1,11 +1,6 @@
 package com.eazyverse.testtrack.ui
 
-import android.Manifest
 import android.content.Context
-import android.content.pm.PackageManager
-import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -30,6 +25,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,7 +33,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.ImageLoader
 import coil.compose.SubcomposeAsyncImage
@@ -46,6 +41,7 @@ import coil.request.ImageRequest
 import com.composables.icons.lucide.Bell
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.net.Api
+import com.eazyverse.testtrack.viewmodel.NotifySwitch
 import com.eazyverse.testtrack.viewmodel.proofSource
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -107,16 +103,13 @@ fun FeedScreen(
     // Feedback to hear about: a request out, or a review taken on. Offered in our own words
     // first, and the system's question only follows an Allow: a prompt out of nowhere is a
     // permission for nothing in particular, which is the one people refuse.
-    val notify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    val notify = rememberTurnOnNotifications()
     val involved = vm.requests.isNotEmpty() || vm.mine.isNotEmpty()
-    var offeringNotify by remember { mutableStateOf(false) }
+    var offeringNotify by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(involved) {
-        if (!involved || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return@LaunchedEffect
+        if (!involved || !notify.canAsk) return@LaunchedEffect
         val prefs = context.getSharedPreferences("feedback_notify", Context.MODE_PRIVATE)
-        val granted =
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-                PackageManager.PERMISSION_GRANTED
-        if (!granted && !prefs.getBoolean("asked", false)) {
+        if (!NotifySwitch.on && !prefs.getBoolean("asked", false)) {
             prefs.edit().putBoolean("asked", true).apply()
             offeringNotify = true
         }
@@ -130,7 +123,7 @@ fun FeedScreen(
             dismiss = "Not now",
             onConfirm = {
                 offeringNotify = false
-                notify.launch(Manifest.permission.POST_NOTIFICATIONS)
+                notify.tap()
             },
             onDismiss = { offeringNotify = false },
         )
