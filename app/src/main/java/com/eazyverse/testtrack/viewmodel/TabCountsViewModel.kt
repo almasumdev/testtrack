@@ -10,6 +10,7 @@ import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiActions
 import com.eazyverse.testtrack.net.ApiSession
+import com.eazyverse.testtrack.ui.MyAppsChanged
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -46,6 +47,8 @@ class TabCountsViewModel : ViewModel() {
     private var answeredAt = 0L
 
     init {
+        // Something answered or put up on a page over the shell, which the bar's numbers count.
+        viewModelScope.launch { MyAppsChanged.events.collect { refresh(force = true) } }
         // The same-day kept answer, so the numbers are there before the server's arrives.
         viewModelScope.launch {
             val kept = withContext(Dispatchers.IO) { Api.recentActions() }

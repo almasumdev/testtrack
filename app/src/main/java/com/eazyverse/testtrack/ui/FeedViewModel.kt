@@ -9,21 +9,26 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.Waiting
+import com.eazyverse.testtrack.net.Answer
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.net.ApiSession
+import com.eazyverse.testtrack.net.Decided
+import com.eazyverse.testtrack.net.KeptDecisions
 import com.eazyverse.testtrack.net.Live
 import com.eazyverse.testtrack.net.PostPage
 import com.eazyverse.testtrack.net.fixPost
+import com.eazyverse.testtrack.viewmodel.AnsweredHere
 import com.eazyverse.testtrack.viewmodel.FeedAnswers
 import com.eazyverse.testtrack.viewmodel.FeedKept
 import com.eazyverse.testtrack.viewmodel.FeedPart
 import com.eazyverse.testtrack.viewmodel.KeptStamp
 import com.eazyverse.testtrack.viewmodel.LiveReload
 import com.eazyverse.testtrack.viewmodel.PhoneChecks
+import com.eazyverse.testtrack.viewmodel.ReviewAnswered
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.attempt
 import com.eazyverse.testtrack.viewmodel.feedPartsFor
@@ -33,6 +38,7 @@ import com.eazyverse.testtrack.viewmodel.myReviewOf
 import com.eazyverse.testtrack.viewmodel.newFeedSeed
 import com.eazyverse.testtrack.viewmodel.postOf
 import com.eazyverse.testtrack.viewmodel.requestOf
+import com.eazyverse.testtrack.viewmodel.requestsAfter
 import com.eazyverse.testtrack.viewmodel.waitingOf
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -119,9 +125,12 @@ class FeedViewModel : ViewModel() {
         tab = next
     }
 
-    /** The review last decided, by id, so its page knows to close. */
-    var decided by mutableStateOf<String?>(null)
-        private set
+    /** The reviews answered here, so an older answer does not bring a row back. */
+    private val answeredHere = AnsweredHere()
+    val decidedHere: Set<String> get() = answeredHere.ids
+
+    /** Whether the server has said what is waiting, so a review missing from [waiting] is really gone. */
+    val waitingAnswered: Boolean get() = FeedPart.WAITING in answers
 
     /** Reviews of this account's apps, waiting to be accepted or refused. */
     var waiting by mutableStateOf<List<Waiting>>(emptyList())
@@ -174,7 +183,7 @@ class FeedViewModel : ViewModel() {
         if (!signedIn) return
         if (FeedPart.MINE !in answers && mine.isEmpty()) kept.mine?.let { mine = it.map { r -> myReviewOf(r, ::appNameFor) } }
         if (FeedPart.WAITING !in answers && waiting.isEmpty()) {
-            kept.waiting?.let { waiting = it.map { r -> waitingOf(r, known, ::appNameFor) } }
+            kept.waiting?.let { waiting = answeredHere.keep(it, 0) { r -> r.id }.map { r -> waitingOf(r, known, ::appNameFor) } }
         }
         if (FeedPart.REQUESTS !in answers && requests.isEmpty()) kept.requests?.let { requests = it.map(::requestOf) }
     }
@@ -257,7 +266,9 @@ class FeedViewModel : ViewModel() {
         val owed =
             personal(named && FeedPart.WAITING in parts, { Api.waiting() }) {
                 namesReady(it, page)
-                if (answers.took(FeedPart.WAITING, load)) waiting = it.map { w -> waitingOf(w, known, ::appNameFor) }
+                if (answers.took(FeedPart.WAITING, load)) {
+                    waiting = answeredHere.keep(it, load) { w -> w.id }.map { w -> waitingOf(w, known, ::appNameFor) }
+                }
             }
         val mineOwn =
             personal(named && FeedPart.REQUESTS in parts, { Api.myPosts() }) {
@@ -440,29 +451,41 @@ class FeedViewModel : ViewModel() {
     /**
      * One decision, one reload, one place failure is handled.
      *
-     * Reloaded rather than patched, because a decision moves tix and the request's own count,
-     * and neither of those is one row on this screen.
+     * Once the server has accepted it, and never before, the review comes off the lists here, so
+     * they are right at once. Then reloaded as well, because a decision moves tix and counts that
+     * this screen does not work out for itself.
      */
     internal fun decide(
         context: Context,
         id: String,
+        answer: Answer,
         done: Snack?,
         block: suspend () -> Unit,
     ) {
         if (busy) return
         busy = true
         viewModelScope.launch {
+            val session = ApiSession.generation
             try {
                 block()
+                val decided = Decided(id, answer, waiting.firstOrNull { it.id == id }?.packageName.orEmpty())
+                // The kept copies first, so nothing read from here on has the old row.
+                withContext(Dispatchers.IO) { KeptDecisions.record(decided, session) }
                 done?.let(Snacks::show)
-                // Decided, so its page has nothing left to ask; it closes on this.
-                decided = id
+                // Off the lists here, ahead of the reload.
+                answeredHere.add(id, loadsStarted)
+                waiting = waiting.filterNot { it.id == id }
+                requests = requestsAfter(requests, decided)
                 load(context)
+                ReviewAnswered.tell(decided)
                 MyAppsChanged.tell()
             } catch (e: ApiError) {
                 Snacks.error(e.message)
+                // It may be answered already, on another phone or by the clock: read again, so its row goes.
+                load(context)
+                MyAppsChanged.tell()
             } catch (_: Exception) {
-                Snacks.offline { decide(context, id, done, block) }
+                Snacks.offline { decide(context, id, answer, done, block) }
             } finally {
                 busy = false
             }

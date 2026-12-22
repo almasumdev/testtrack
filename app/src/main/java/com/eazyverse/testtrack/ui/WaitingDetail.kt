@@ -4,7 +4,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -26,9 +28,10 @@ import com.eazyverse.testtrack.viewmodel.reject
 /**
  * A review on its own page, from the Circle tab's view model.
  *
- * A review, once decided, gives way to the next of the same app's reviews still waiting, so a
- * run of them is checked in one go; with none left the page closes. The page also closes if
- * what it shows is no longer there to decide: answered on another phone, or accepted by the clock.
+ * A review that leaves the waiting list, decided here, answered on another phone or accepted by
+ * the clock, gives way to the next one, the same app's first and then the other apps', so all of
+ * them are checked in one go (see [CheckWalk]). With none left the page closes. It also closes if
+ * what it was opened for is not there at all.
  */
 @Composable
 fun CheckScreen(
@@ -48,45 +51,37 @@ fun CheckScreen(
             onClose()
         }
     }
-    // The review shown: the one opened, then the next of its app's once one is decided here.
-    var current by rememberSaveable(id) { mutableStateOf(id) }
-    var doneHere by rememberSaveable(id) { mutableStateOf(listOf<String>()) }
-    val review = feed.waiting.firstOrNull { it.id == current }
+    // The run through the waiting reviews, from the one opened.
+    var walk by rememberSaveable(id, stateSaver = CheckWalkSaver) { mutableStateOf(CheckWalk(id)) }
+    val rows = feed.waiting.map { it.checkRow() }
+    // Worked out while composing, so no frame is drawn between a review going and the next one.
+    val step = walk.follow(rows, feed.decidedHere, feed.waitingAnswered)
+    SideEffect { walk = step }
+    val current = step.current
+    // The last review drawn and its figure: what stays up while the page leaves after the last one.
+    var last by remember { mutableStateOf<Pair<Waiting, String?>?>(null) }
+    val shown = if (step.finished) last else feed.waiting.firstOrNull { it.id == current }?.let { it to step.pager(rows) }
+    SideEffect { last = shown }
+    val review = shown?.first
     val request = feed.requests.firstOrNull { it.id == current }
     // A review of one of your requests already decided, opened from that request: refused and
     // not decided yet, or accepted. Drawn on the same page, with nothing left to answer.
     val settled =
-        if (review == null && request == null) {
+        if (!step.finished && review == null && request == null) {
             feed.requests.firstNotNullOfOrNull { r -> r.reviews.firstOrNull { it.id == current }?.let { settledCheck(r, it) } }
         } else {
             null
         }
-    var refusing by remember { mutableStateOf(false) }
-    var askingAgain by remember { mutableStateOf(false) }
-    var acceptingLater by remember { mutableStateOf(false) }
-    val missing = review == null && request == null && settled == null
-    // This app's reviews still waiting, in the list's order, after the ones decided on this page.
-    val queue = review?.let { shown -> feed.waiting.filter { it.sameApp(shown) && it.id !in doneHere } }.orEmpty()
-    val position = doneHere.size + queue.indexOfFirst { it.id == current } + 1
-    val total = doneHere.size + queue.size
+    var refusing by remember(current) { mutableStateOf(false) }
+    var askingAgain by remember(current) { mutableStateOf(false) }
+    var acceptingLater by remember(current) { mutableStateOf(false) }
+    val missing = !step.finished && review == null && request == null && settled == null
     // Only a load started from here on can say it is gone: one that finished before the page
     // opened knew nothing of a request just posted or a review just sent.
     val opened = remember { feed.loadsStarted }
     // Arrived from My apps, perhaps before Circle has ever loaded: fetch, rather than find nothing.
     LaunchedEffect(Unit) { if (missing) feed.load(context) }
-    LaunchedEffect(feed.decided) {
-        val done = feed.decided ?: return@LaunchedEffect
-        if (done != current) return@LaunchedEffect
-        // Accepted after all: the page stays and redraws as accepted once the request reloads.
-        if (review == null && settled != null) return@LaunchedEffect
-        val next = queue.firstOrNull { it.id != done }
-        if (next == null) {
-            closeOnce()
-        } else {
-            doneHere = doneHere + done
-            current = next.id
-        }
-    }
+    LaunchedEffect(step.finished) { if (step.finished) closeOnce() }
     // A review arriving, or a refusal being answered or decided, shows on this page as it happens.
     WhileShown(onShow = { feed.startPageLive(context) }, onHide = feed::stopPageLive)
     LaunchedEffect(missing, feed.loadsFinished) {
@@ -95,16 +90,21 @@ fun CheckScreen(
     Column(Modifier.fillMaxSize()) {
         when {
             review != null ->
-                ReviewCheck(
-                    review,
-                    busy = feed.busy,
-                    proof = { ref -> ProofImage(ref, whole = true) },
-                    onBack = closeOnce,
-                    onApprove = { feed.approve(context, review) },
-                    onReject = { refusing = true },
-                    onAskAgain = { askingAgain = true },
-                    pager = if (total > 1 && position > 0) "$position of $total" else null,
-                )
+                // Keyed, so the next review starts at the top with nothing of this one's left over.
+                key(review.id) {
+                    ReviewCheck(
+                        review,
+                        busy = feed.busy || step.finished,
+                        proof = { ref -> ProofImage(ref, whole = true) },
+                        onBack = closeOnce,
+                        onApprove = { feed.approve(context, review) },
+                        onReject = { refusing = true },
+                        onAskAgain = { askingAgain = true },
+                        pager = shown?.second,
+                    )
+                }
+            // Recreated while leaving: there is nothing left to draw.
+            step.finished -> Unit
             settled != null ->
                 ReviewCheck(
                     settled.first,
@@ -135,7 +135,7 @@ fun CheckScreen(
             else -> CheckSkeleton(closeOnce)
         }
     }
-    if (askingAgain && review != null) {
+    if (askingAgain && review != null && !step.finished) {
         Ask(
             title = "Ask for a new screenshot?",
             body =
@@ -162,7 +162,7 @@ fun CheckScreen(
             onDismiss = { acceptingLater = false },
         )
     }
-    if (refusing && review != null) {
+    if (refusing && review != null && !step.finished) {
         FeedRefuseSheet(
             needsChars = review.needsChars,
             onRefuse = { reason, picture -> feed.reject(context, review, reason, picture) },
@@ -170,7 +170,3 @@ fun CheckScreen(
         )
     }
 }
-
-/** Reviews of the same app, by its package, or its name from an older server that sent none. */
-private fun Waiting.sameApp(other: Waiting): Boolean =
-    if (packageName.isNotBlank() && other.packageName.isNotBlank()) packageName == other.packageName else appName == other.appName

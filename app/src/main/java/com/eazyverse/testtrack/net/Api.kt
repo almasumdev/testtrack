@@ -331,13 +331,13 @@ object Api {
     fun recentActions(): ApiActions? = recent(ACTIONS, Long.MAX_VALUE, sameDay = true)
 
     private const val POSTS = "/feed/posts"
-    private const val MY_POSTS = "/feed/posts/mine"
+    internal const val MY_POSTS = "/feed/posts/mine"
     private const val MY_REVIEWS = "/reviews/mine"
-    private const val WAITING = "/reviews/waiting"
+    internal const val WAITING = "/reviews/waiting"
     private const val CREWS = "/crews"
     private const val BOARD = "/board"
     internal const val PROFILE = "/me/profile"
-    private const val APPS = "/apps"
+    internal const val APPS = "/apps"
     private const val ACTIONS = "/me/actions"
 
     /** A GET whose answer is also kept on the phone, for [last] to hand back next time. */
@@ -347,8 +347,9 @@ object Api {
         key: String = path,
     ): T {
         val generation = ApiSession.generation
+        val asked = KeptDecisions.mark()
         val text = sendText(Request.Builder().url(url(path)).get())
-        withContext(Dispatchers.IO) { ApiCache.write(key, text, generation) }
+        withContext(Dispatchers.IO) { KeptDecisions.write(key, text, asked, generation) }
         return json.decodeFromString<T>(text)
     }
 
