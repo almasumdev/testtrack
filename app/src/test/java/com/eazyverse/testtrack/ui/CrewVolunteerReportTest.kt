@@ -203,7 +203,10 @@ class CrewVolunteerReportTest {
     @Test
     fun `a volunteer is told what more than three reports cost`() {
         dialog(volunteer = true)
-        says("You don't have to open it tonight. Report more than 3 apps in one night and that night pays no tix.")
+        says(
+            "Owner sees what you write, not your name. You don't have to open it tonight, " +
+                "but open at least one app or you're out. Reporting more than 3 apps in one night pays no tix.",
+        )
         compose.onNodeWithText("count against you", substring = true).assertDoesNotExist()
     }
 
