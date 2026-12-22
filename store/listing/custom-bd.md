@@ -67,7 +67,7 @@ REAL FEEDBACK FROM OTHER DEVELOPERS
 
 Daily opens help you meet Google's rule. They don't tell you whether your app is any good. In the Circle, other developers use your app properly and write to you about it: what worked, what confused them, what broke. It is beta testing from people who know the difference between a bug and a preference.
 
-Testers use your app on two different days before they write, and each piece of feedback comes with a screenshot. You approve it, or raise a dispute that other members settle. You can also be an app tester for others, which is how you earn tix.
+Testers use your app on two different days before they write, and each piece of feedback comes with a screenshot. You approve it, or raise a dispute that our team settles. You can also be an app tester for others, which is how you earn tix.
 
 FREE, WITH NOTHING TO BUY
 
