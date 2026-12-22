@@ -23,7 +23,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -48,7 +47,6 @@ import com.eazyverse.testtrack.viewmodel.HudViewModel
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.TabCountsViewModel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 
 /**
  * The shell pages. Ranks is hidden for now and has no tab (see RanksScreen.kt).
@@ -104,8 +102,6 @@ fun MainShell(
     openCrew: MutableState<Boolean> = remember { mutableStateOf(false) },
     /** Set by the seat screen's Open Circle. */
     openCircle: MutableState<Boolean> = remember { mutableStateOf(false) },
-    /** Whether the restart dialog is up, so no other opens over it. See [ProvideUpdateOffer]. */
-    restartAsking: () -> Boolean = { false },
     hudVm: HudViewModel = viewModel(),
 ) {
     val context = LocalContext.current
@@ -145,8 +141,6 @@ fun MainShell(
     }
 
     LaunchedEffect(openCrew.value, openCircle.value) {
-        // Opened from a notification (or sent to Circle): the how-to popup sits this start out.
-        if (openCrew.value || openCircle.value) HowToCards.handledThisStart = true
         if (openCrew.value) show(MainTab.GROUPS)
         if (openCircle.value) show(MainTab.CIRCLE)
         openCrew.value = false
@@ -204,15 +198,6 @@ fun MainShell(
     var ratingAsk by remember { mutableStateOf(DebugLooks.showRatingAsk) }
     if (ratingAsk) RatingAsk(onClose = { ratingAsk = false })
 
-    // The how-to popup (HowToWelcomeHost.kt). Circle fills in its state; the rest are the other
-    // things that can be up, which it never opens over.
-    val howTo = remember { HowToWelcomeState() }
-    // A crew seat on the account: the header's open crew, or any crew this account has a seat in.
-    val seated = hudVm.openCrew != null || crews.crews.any { it.mine != null }
-    HowToWelcomeHost(howTo, seated) {
-        ratingAsk || asking != null || restartAsking() || adding || seating || pickingFeedback
-    }
-
     // A value moment earned an ask: a beat for the screen to settle,
     // then Play's own card, and only if Play has none to show, the app's own dialog.
     // Collected rather than keyed on: asking clears the flag, and a key change would cancel the very
@@ -222,8 +207,6 @@ fun MainShell(
         ReviewMoment.askDue.collect { due ->
             if (!due) return@collect
             delay(1_500)
-            // Held while the how-to popup is up, and asked as soon as it is closed.
-            snapshotFlow { howTo.showing }.first { !it }
             if (!ReviewMoment.askWithCard(activity)) ratingAsk = true
         }
     }
@@ -304,11 +287,6 @@ fun MainShell(
                                     FeedScreen(
                                         onReview = onReview,
                                         onCheck = onCheck,
-                                        onLoaded = { answered, involved ->
-                                            howTo.feedAnswered = answered
-                                            howTo.feedInvolved = involved
-                                        },
-                                        onNotifyOffer = { howTo.feedNotifyOffer = it },
                                         // Which app, from My apps. Signed out, sign in first and then
                                         // the same: a request is always for an app on My apps, which
                                         // always has its icon.

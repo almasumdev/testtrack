@@ -44,8 +44,6 @@ fun WaitingBody(
             "Reviews of your apps arrive here.",
             action = "Sign in",
             onAction = onSignIn,
-            footer = howToFooter(HowToPlace.TO_CHECK_SIGNED_OUT),
-            footerGap = 0.dp,
         )
         return
     }
@@ -64,8 +62,6 @@ fun WaitingBody(
             "Reviews of your apps show up here.",
             action = "Ask for feedback",
             onAction = onAsk,
-            footer = howToFooter(HowToPlace.TO_CHECK_EMPTY),
-            footerGap = 0.dp,
         )
         return
     }
@@ -73,30 +69,18 @@ fun WaitingBody(
     // A list like Mine: one ticket each, and the deciding is done on the ticket's own page, where the
     // screenshot can be seen at full size. Cards with the screenshot and both buttons inline took
     // most of a screen each.
-    val videoGone = rememberSpotGone(HowToPlace.TO_CHECK_LIST)
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = HeadedListTop, bottom = Gutter + dockRoom()),
     ) {
         val now = System.currentTimeMillis()
-        // The how-to video's tile: first in the list, its own card at the gutter, gone for good once closed.
-        if (!videoGone) {
-            item(key = "howto-to-check") {
-                HowToSpot(
-                    HowToPlace.TO_CHECK_LIST,
-                    Modifier.padding(horizontal = Gutter),
-                    topGap = 4.dp,
-                    bottomGap = 12.dp,
-                )
-            }
-        }
         item(key = "h-reviews") { CrewHeading("Reviews of your apps", "${reviews.size}", top = 0.dp) }
         items(reviews, key = { "review-${it.id}" }) { review ->
             val until = review.decideBy
             val who = review.reviewerName.ifBlank { "A reviewer" }
             val kind = if (review.isLive) "live app" else "closed test"
             CheckCard(
-                animateItemSteady(),
+                Modifier.animateItem(),
                 review.appName,
                 if (until != null) "$who, $kind, ${timeLeft(until, now, " left")}" else "$who, $kind",
                 onClick = { onOpenReview(review) },

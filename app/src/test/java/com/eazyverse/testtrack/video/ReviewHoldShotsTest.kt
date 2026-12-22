@@ -24,8 +24,6 @@ import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.ui.FeedRequestCard
 import com.eazyverse.testtrack.ui.Gutter
 import com.eazyverse.testtrack.ui.HoldCapDialog
-import com.eazyverse.testtrack.ui.HowToCards
-import com.eazyverse.testtrack.ui.HowToPlace
 import com.eazyverse.testtrack.ui.InstallReportDialog
 import com.eazyverse.testtrack.ui.ReviewBody
 import com.eazyverse.testtrack.ui.ReviewJob
@@ -276,8 +274,6 @@ class ReviewHoldShotsTest {
         dark: Boolean = false,
         content: @Composable () -> Unit,
     ) {
-        // The how-to video's tile is a card of its own, closed for good by its X.
-        HowToCards.closeSpot(compose.activity, HowToPlace.REVIEW_SCREEN)
         frame.show(idle = false) {
             TestTrackTheme(darkTheme = dark) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {

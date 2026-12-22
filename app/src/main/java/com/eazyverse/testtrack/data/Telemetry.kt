@@ -19,8 +19,8 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
  *    round is caught and turned into a sentence the tester can act on, which is right for them and
  *    leaves nobody any way to know it happened. A landscape crash lived through a whole release
  *    because the only person who saw it was the one it happened to.
- *  - **Analytics** takes a handful of events: enough to know whether rounds are being finished
- *    and which how-to videos get opened, and not enough to reconstruct anybody's evening.
+ *  - **Analytics** takes a handful of events: enough to know whether rounds are being finished,
+ *    and not enough to reconstruct anybody's evening.
  *
  * Both are off in debug builds. See the manifest.
  */
@@ -73,29 +73,6 @@ object Telemetry {
         "access" to if (access) 1L else 0L,
         "retried" to if (retried) 1L else 0L,
     )
-
-    /**
-     * A how-to video opened. [video] is a fixed id ("full", or a chapter's id such as "add_app");
-     * [bangla] the language chosen; [from] where the tap was: "popup" (the welcome on opening),
-     * "spot" (the tile on the screen the part explains) or "settings" (the sheet in Settings). That
-     * says whether the popup and the tiles are doing their job.
-     */
-    fun howToOpened(
-        video: String,
-        bangla: Boolean,
-        from: String,
-    ) {
-        val sink = analytics ?: return
-        runCatching {
-            sink.logEvent(
-                "howto_open_$video",
-                Bundle().apply {
-                    putLong("bangla", if (bangla) 1L else 0L)
-                    putString("from", from)
-                },
-            )
-        }
-    }
 
     /**
      * Something went wrong that the tester was told about in their own words and nobody else would

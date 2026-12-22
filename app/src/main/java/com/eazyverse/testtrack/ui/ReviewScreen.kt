@@ -413,11 +413,7 @@ fun ReviewBody(
                             if (job.step == ReviewStep.LEAVE) SelfShotLink { onLeave(ReviewStep.LEAVE) }
                         }
                         if (needsAgreement && !noSlot) {
-                            // The how-to video's tile sits above the rules, its own card; closed, the rules stand alone.
-                            Column {
-                                HowToSpot(HowToPlace.REVIEW_SCREEN, bottomGap = 16.dp)
-                                ReviewStartRules(job)
-                            }
+                            ReviewStartRules(job)
                         }
                         // On the send step the developer's ask and ready review are their messages, under the box.
                         if (!job.rechecking && !job.noBox) DeveloperAsks(job)

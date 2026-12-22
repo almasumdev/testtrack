@@ -32,7 +32,6 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Bell
-import com.composables.icons.lucide.CirclePlay
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
@@ -87,7 +86,6 @@ internal class SettingsActions(
     val onMode: (ThemeMode) -> Unit = {},
     val onGroup: () -> Unit = {},
     val onNotifications: () -> Unit = {},
-    val onHowTo: () -> Unit = {},
     val onAbout: () -> Unit = {},
     val onRate: () -> Unit = {},
     val onFeedback: () -> Unit = {},
@@ -135,7 +133,6 @@ fun SettingsScreen(
     val signedOut = !signedIn || vm.signedOut
     var editing by rememberSaveable { mutableStateOf(false) }
     var signingOut by rememberSaveable { mutableStateOf(false) }
-    var videos by rememberSaveable { mutableStateOf(false) }
     // The You page underneath has read the profile already, unless the app was restored straight to here.
     LaunchedEffect(Unit) { if (signedIn && vm.profile == null) vm.load(context) }
     LaunchedEffect(signedOut) { if (!signedOut) invite.load(context) }
@@ -158,7 +155,6 @@ fun SettingsScreen(
                 // Joined, it opens the group itself; otherwise the check, and the way to join.
                 onGroup = { if (membership.member) links.openUri(Config.GROUP_URL) else membership.startJoin() },
                 onNotifications = { openNotificationSettings(context) },
-                onHowTo = { videos = true },
                 onAbout = onAbout,
                 onRate = {
                     ReviewMoment.markRated(context)
@@ -183,7 +179,6 @@ fun SettingsScreen(
             ),
     )
 
-    if (videos) HowToSheet(onDismiss = { videos = false })
     if (editing) EditProfile(vm, onClose = { editing = false })
     if (signingOut) {
         Ask(
@@ -292,7 +287,7 @@ private fun Testing(
     }
 }
 
-/** Help, and the update last, only while there is one: its row opens and closes itself. */
+/** The About page, and the update last, only while there is one: its row opens and closes itself. */
 @Composable
 private fun Support(
     update: UpdateOffer?,
@@ -300,13 +295,6 @@ private fun Support(
 ) {
     KitHeading("Support")
     RowGroup {
-        KitRow(
-            title = "How to use",
-            subtitle = "Video guide, in English and Bangla",
-            icon = Lucide.CirclePlay,
-            trailing = RowTrailing.Chevron,
-            onClick = actions.onHowTo,
-        )
         // No privacy row: the About page carries the policy, in its footer.
         KitRow(
             title = "About TestTrack",

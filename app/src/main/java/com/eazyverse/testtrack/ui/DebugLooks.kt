@@ -28,14 +28,6 @@ object DebugLooks {
     val showRatingAsk: Boolean get() = BuildConfig.DEBUG && SHOW_RATING_ASK
 
     /**
-     * Show the how-to welcome popup on every start, skipping the new-user, snooze and never checks,
-     * so it can be looked at with any account. Set back to false when done.
-     */
-    private const val SHOW_HOWTO_WELCOME = false
-
-    val showHowToWelcome: Boolean get() = BuildConfig.DEBUG && SHOW_HOWTO_WELCOME
-
-    /**
      * Show the invite row, the Invite a developer page with a sample list (one person per status)
      * and share text with sample numbers, and the "You were invited" card on the sign-in sheet,
      * without a Google sign-in. Set back to false when done.

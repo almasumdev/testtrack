@@ -35,7 +35,16 @@ class App : Application() {
         ApiSession.load(this)
         // The friend's invite code Play kept from the install, read now so a late sign-in has it.
         InstallInvite.warm(this)
-        // Screenshot copies a review no longer refers to, off the main thread.
-        Thread { runCatching { ProofStore.sweep(this) } }.start()
+        // Screenshot copies a review no longer refers to, off the main thread. And what the how-to
+        // video's popup and tiles remembered: they are gone, so the file goes too.
+        Thread {
+            runCatching { ProofStore.sweep(this) }
+            runCatching { deleteSharedPreferences(LEGACY_HOWTO) }
+        }.start()
+    }
+
+    private companion object {
+        /** Kept by the how-to video up to 2.8.1. */
+        const val LEGACY_HOWTO = "testtrack.howto"
     }
 }

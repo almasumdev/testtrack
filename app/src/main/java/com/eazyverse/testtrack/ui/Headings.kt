@@ -77,7 +77,7 @@ object TextStyles {
     /** The figure in a numbered step's circle: 12.5 on 14, bold. */
     val StepNumber = tileStyle(12.5f, 14f, FontWeight.Bold)
 
-    /** A list row's title, such as a settings row or a video: 16 on 20, on Material's large body. */
+    /** A list row's title, such as a settings row: 16 on 20, on Material's large body. */
     val RowTitle = TtTypography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 20.sp)
 
     /** The line under a [RowTitle]: 12.5 on 16, on Material's small body. */
@@ -154,9 +154,6 @@ object TextStyles {
 
     /** A body line at 15: 15 on 20, on Material's medium body. */
     val BodyLine = TtTypography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.sp)
-
-    /** A video's length on its thumbnail: 10 on 14. */
-    val VideoLength = TtTypography.labelSmall.copy(fontSize = 10.sp, lineHeight = 14.sp)
 
     /** The crew rules card: a fact's figure, its unit and label, a rule's line, the list heading. */
     val RuleFigure =

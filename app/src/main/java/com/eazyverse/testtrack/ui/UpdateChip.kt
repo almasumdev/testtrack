@@ -73,8 +73,6 @@ val LocalUpdateOffer = compositionLocalOf<UpdateOffer?> { null }
 @Composable
 fun ProvideUpdateOffer(
     offer: UpdateOffer?,
-    /** Told whether the restart dialog is up, so the shell does not open another dialog over it. */
-    onAsking: (Boolean) -> Unit = {},
     mayAsk: Boolean = true,
     content: @Composable () -> Unit,
 ) {
@@ -82,7 +80,6 @@ fun ProvideUpdateOffer(
     var asked by rememberSaveable { mutableStateOf(false) }
     val ready = offer?.state == UpdateOffer.State.READY
     val auto = ready && offer.autoAsk
-    LaunchedEffect(asking && ready) { onAsking(asking && ready) }
     LaunchedEffect(ready, auto, mayAsk) {
         if (!ready) {
             asked = false

@@ -52,7 +52,7 @@ fun RobotState(
     action: String = "",
     onAction: () -> Unit = {},
     failed: Boolean = false,
-    /** Something quieter under the way out, such as the how-to video's links. */
+    /** Something quieter under the way out, such as a card with the details. */
     footer: (@Composable () -> Unit)? = null,
     fill: Boolean = true,
     /** The robot's size: smaller where the page has a lot under it. */

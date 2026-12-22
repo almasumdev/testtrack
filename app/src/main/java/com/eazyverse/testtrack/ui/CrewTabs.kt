@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -60,8 +59,6 @@ fun CrewRunTab(
             "Hold a seat and fourteen nights of testing start here, one night at a time.",
             action = "Sign in",
             onAction = onSignIn,
-            footer = howToFooter(HowToPlace.RUN_SIGNED_OUT),
-            footerGap = 0.dp,
         )
         return
     }
@@ -74,8 +71,6 @@ fun CrewRunTab(
             Prop.Kite,
             "Nothing running",
             "When a crew of yours fills up it starts that night, and what you owe shows up here.",
-            footer = howToFooter(HowToPlace.RUN_EMPTY),
-            footerGap = 0.dp,
         )
         return
     }
@@ -129,8 +124,6 @@ fun CrewLobbyTab(
             "A crew you have joined waits here until all fifteen apps are in.",
             action = "Sign in",
             onAction = onSignIn,
-            footer = howToFooter(HowToPlace.LOBBY_SIGNED_OUT),
-            footerGap = 0.dp,
         )
         return
     }
@@ -143,8 +136,6 @@ fun CrewLobbyTab(
             Prop.Blocks,
             "No crew waiting to start",
             "Put an app in the open crew and it waits here until the crew is full.",
-            footer = howToFooter(HowToPlace.LOBBY_EMPTY),
-            footerGap = 0.dp,
         )
         return
     }
@@ -195,8 +186,6 @@ fun CrewRecordTab(
             "A crew lands here the day its last night is over, and stays for good.",
             action = "Sign in",
             onAction = onSignIn,
-            footer = howToFooter(HowToPlace.RECORD_SIGNED_OUT),
-            footerGap = 0.dp,
         )
         return
     }
@@ -215,40 +204,23 @@ fun CrewRecordTab(
             "A crew lands here the day its last night is over, and stays.",
             action = "See open crews",
             onAction = { vm.showTab(CrewPhase.OPEN) },
-            footer = howToFooter(HowToPlace.RECORD_EMPTY),
-            footerGap = 0.dp,
         )
         return
     }
 
     // Only a crew still in the crew list can be opened; the others answer 403 now.
     val crews = vm.crews.filter { it.phase == CrewPhase.RECORD }.associateBy { it.id }
-    val crewEndsVideoGone = rememberSpotGone(HowToPlace.RECORD_LIST)
     LazyColumn(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
     ) {
-        // The first finished crew, then the how-to video's tile as an item of its own (once), then the rest.
-        val rest = records.drop(1)
-        items(records.take(1), key = { record -> record.crewId }) { record ->
-            RecordItem(record, crews[record.crewId], vm, 0.dp, onOpenCrew, Modifier.animateItem())
-        }
-        if (records.isNotEmpty() && !crewEndsVideoGone) {
-            item(key = "howto-crew-ends") {
-                HowToSpot(
-                    HowToPlace.RECORD_LIST,
-                    Modifier.padding(horizontal = Gutter),
-                    topGap = 8.dp,
-                )
-            }
-        }
-        items(rest, key = { record -> record.crewId }) { record ->
-            RecordItem(record, crews[record.crewId], vm, 8.dp, onOpenCrew, animateItemSteady())
+        itemsIndexed(records, key = { _, record -> record.crewId }) { index, record ->
+            RecordItem(record, crews[record.crewId], vm, if (index > 0) 8.dp else 0.dp, onOpenCrew, Modifier.animateItem())
         }
         if (stints.isNotEmpty()) {
             item("volunteering-head") { CrewHeading("Volunteering", "${stints.size}", top = if (records.isEmpty()) 4.dp else 20.dp) }
             itemsIndexed(stints, key = { _, stint -> "stint-${stint.id}" }) { index, stint ->
-                Box(animateItemSteady().padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) {
+                Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) {
                     VolunteerStintTile(stint)
                 }
             }

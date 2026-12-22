@@ -351,13 +351,11 @@ fun AppNav(
 
     // One restart dialog for the header and Settings, whichever is showing.
     val here by nav.currentBackStackEntryAsState()
-    var restartAsking by remember { mutableStateOf(false) }
     ProvideUpdateOffer(
         update,
-        onAsking = { restartAsking = it },
         mayAsk = here?.destination?.route.let { it == Routes.HOME || it == Routes.SETTINGS },
     ) {
-        AppPages(nav, start, tapped.crew, tapped.circle, restartAsking = { restartAsking }, onSignOut = signOut)
+        AppPages(nav, start, tapped.crew, tapped.circle, onSignOut = signOut)
     }
     OpenChatOnTap(nav, openChat)
     OpenCircleOnTap(nav, tapped)
@@ -370,7 +368,6 @@ private fun AppPages(
     start: String,
     openCrew: MutableState<Boolean>,
     openCircle: MutableState<Boolean>,
-    restartAsking: () -> Boolean,
     onSignOut: () -> Unit,
 ) {
     NavHost(navController = nav, startDestination = start) {
@@ -385,7 +382,6 @@ private fun AppPages(
 
         composable(Routes.HOME) {
             MainShell(
-                restartAsking = restartAsking,
                 onReview = { nav.push(Routes.review(it)) },
                 onCheck = { nav.push(Routes.check(it)) },
                 onOpenSettings = { nav.push(Routes.SETTINGS) },

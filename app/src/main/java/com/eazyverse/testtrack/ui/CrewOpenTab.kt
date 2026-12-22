@@ -98,20 +98,12 @@ fun CrewOpenTab(
         }
         // The guide below is the app's own words and needs nothing from the server; only the box waits.
         item {
-            Column {
-                LoadSwap(vm.firstLoad) { waiting ->
-                    if (waiting) {
-                        CrewOpenCardLoading()
-                        return@LoadSwap
-                    }
-                    Box(Modifier.padding(horizontal = Gutter)) { OpenCrewCard(vm, actions, guide) }
+            LoadSwap(vm.firstLoad) { waiting ->
+                if (waiting) {
+                    CrewOpenCardLoading()
+                    return@LoadSwap
                 }
-                // The how-to video's tile: its own card right under the crew box, gone for good once closed.
-                // It shares the box's list item, so the list's 8dp spacing never outlives it.
-                // Not while the box is still on its skeleton.
-                if (!vm.firstLoad) {
-                    HowToSpot(HowToPlace.CREW_OPEN, Modifier.padding(horizontal = Gutter), topGap = 8.dp)
-                }
+                Box(Modifier.padding(horizontal = Gutter)) { OpenCrewCard(vm, actions, guide) }
             }
         }
 
