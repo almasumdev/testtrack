@@ -84,6 +84,8 @@ internal fun TicketCard(
     modifier: Modifier = Modifier,
     noteIcon: ImageVector? = null,
     noteTone: Color = Tt.colors.text3,
+    noteWeight: FontWeight = FontWeight.Normal,
+    noteLines: Int = 1,
     onClick: (() -> Unit)? = null,
     stub: @Composable () -> Unit,
 ) {
@@ -102,7 +104,14 @@ internal fun TicketCard(
                 Icon(noteIcon, null, Modifier.size(12.dp), tint = noteTone)
                 Spacer(Modifier.width(4.dp))
             }
-            Text(note, style = TicketNote, color = noteTone, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                note,
+                style = TicketNote,
+                fontWeight = noteWeight,
+                color = noteTone,
+                maxLines = noteLines,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }

@@ -86,6 +86,34 @@ class SlotHoldFlowTest {
     }
 
     @Test
+    fun the_page_says_the_hour_is_up_only_when_the_hour_ran_out() {
+        fun hourIsUp(review: ApiReview) = job(review).let { it.hourIsUp(it.slotHold(now)) }
+
+        assertTrue(hourIsUp(over))
+        assertFalse(hourIsUp(held))
+        assertFalse(hourIsUp(over.copy(canRestart = "full")))
+        // Reported during the hold, then fixed: the report ended the hold, half an hour's grace before.
+        val fixed = over.copy(installReportedAt = "2026-12-22T09:30:00+00:00")
+        assertFalse(hourIsUp(fixed))
+        // Held again after the fix, and that hour ran out too.
+        assertTrue(hourIsUp(fixed.copy(installBy = "2026-12-22T09:45:00+00:00")))
+    }
+
+    @Test
+    fun with_no_slot_to_be_had_there_is_only_another_app_to_find() {
+        fun noSlot(review: ApiReview) = job(review).let { it.noSlotNow(it.slotHold(now)) }
+
+        assertTrue(noSlot(over.copy(canRestart = "full")))
+        assertTrue(noSlot(over.copy(canRestart = "wait", restartAt = later)))
+        assertFalse(noSlot(over.copy(canRestart = "wait", restartAt = earlier)))
+        assertFalse(noSlot(over))
+        assertFalse(noSlot(held))
+        assertFalse(noSlot(claimed))
+        assertTrue(ReviewJob(post.copy(fullNow = true), previewOf(post)).noSlotNow(SlotHold.None))
+        assertFalse(ReviewJob(post.copy(fullNow = false), previewOf(post)).noSlotNow(SlotHold.None))
+    }
+
+    @Test
     fun my_reviews_says_where_the_hold_stands() {
         fun line(review: ApiReview) = mineNext(myReviewOf(review) { "" }, now, ZoneOffset.UTC)
 

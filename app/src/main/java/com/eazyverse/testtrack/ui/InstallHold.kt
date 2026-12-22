@@ -3,7 +3,10 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -13,9 +16,12 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pause
+import com.composables.icons.lucide.TriangleAlert
 import com.composables.icons.lucide.Wrench
+import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -24,13 +30,17 @@ import com.eazyverse.testtrack.ui.theme.Tt
  * InstallReportDialog.
  */
 
-/** Under the main button on the install step: the tester says the app won't install. */
+/** Under the main button on the install step, while a slot is there to install for: the app won't install. */
 @Composable
-internal fun CantInstallButton(
-    enabled: Boolean = true,
-    onClick: () -> Unit,
+internal fun CantInstall(
+    job: ReviewJob,
+    hold: SlotHold,
+    busy: Boolean,
+    onReport: (() -> Unit)?,
 ) {
-    Secondary("Can't install", Modifier.fillMaxWidth(), enabled = enabled, onClick = onClick)
+    if (onReport == null || job.step != ReviewStep.INSTALL || !job.canReportInstall || job.onPhone || hold == SlotHold.Over) return
+    Spacer(Modifier.height(8.dp))
+    Secondary("Can't install", Modifier.fillMaxWidth(), enabled = !busy, onClick = onReport)
 }
 
 /** The step area while the review is held: the clock is stopped and the developer has been told. */
@@ -57,14 +67,26 @@ internal fun InstallHoldPanel() {
     }
 }
 
-/** After the developer says it's fixed: try the install again. */
+/** After the developer says it's fixed: try the install again, or [startAgain] where a slot has to be held first. */
 @Composable
-internal fun FixedNote() {
+internal fun FixedNote(startAgain: Boolean = false) {
     InfoLine(
-        "The developer says it's fixed. Try installing it again.",
+        "The developer says it's fixed. " + if (startAgain) "Start again to hold a slot." else "Try installing it again.",
         tone = Tone.ACCENT,
         icon = Lucide.Wrench,
     )
+}
+
+/** Under the route, for an app that did not come from Google Play. */
+@Composable
+internal fun SideloadNotice() {
+    Notice(Status.short, Lucide.TriangleAlert) {
+        Text(
+            "Install the Google Play version to continue.",
+            style = MaterialTheme.typography.bodySmall,
+            color = Tt.colors.text,
+        )
+    }
 }
 
 /** Letting a reported review go: nothing counts against the tester. */

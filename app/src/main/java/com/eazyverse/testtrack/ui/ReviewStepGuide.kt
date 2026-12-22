@@ -14,6 +14,7 @@ import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.Smartphone
+import com.eazyverse.testtrack.domain.SlotHold
 import java.time.Instant
 
 /** One route and one short action list. Upcoming steps already have their place on the route. */
@@ -22,14 +23,18 @@ internal fun ReviewStepGuide(
     job: ReviewJob,
     usageAccess: Boolean,
     now: Instant = Instant.now(),
+    hold: SlotHold = job.slotHold(now),
 ) {
     // The send step says what it needs in the box, the thread and the lines under them instead.
     val sending = job.step == ReviewStep.PROVE
     // A claimed review the tester reported: held while the developer fixes it, then a note to try again.
     val claimed = job.step == ReviewStep.INSTALL && job.review.state == "claimed"
+    val slot = job.step == ReviewStep.INSTALL && job.showsSlot(hold)
     val showTask =
         !sending &&
             !job.held &&
+            !slot &&
+            hold != SlotHold.Over &&
             (
                 job.step != ReviewStep.INSTALL ||
                     job.onPhone ||
@@ -37,9 +42,16 @@ internal fun ReviewStepGuide(
             )
     Column(Modifier.fillMaxWidth()) {
         ReviewProgress(job)
-        if (claimed && (job.held || job.firstReportCleared)) {
+        SlotIsYours(
+            shown = job.step == ReviewStep.USE && usageAccess && !job.waitingForDay && job.review.usedMs < 1000,
+            atOnce = job.onPhone,
+        )
+        if (slot) {
             Spacer(Modifier.height(ReviewSectionGap))
-            if (job.held) InstallHoldPanel() else FixedNote()
+            SlotPanel(job, hold)
+        } else if (claimed && (job.held || job.firstReportCleared)) {
+            Spacer(Modifier.height(ReviewSectionGap))
+            if (job.held) InstallHoldPanel() else FixedNote(startAgain = hold == SlotHold.Over)
         }
         if (showTask) {
             Spacer(Modifier.height(ReviewSectionGap))

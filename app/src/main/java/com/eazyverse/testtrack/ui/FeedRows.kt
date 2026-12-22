@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -20,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
@@ -149,7 +151,8 @@ fun FeedAskRow(
  *
  * A row that is about something other than adding passes its own [icon], and a [trailing] pill in
  * place of the chevron. The pill is only a look; the whole row is the target. A [leading] mark,
- * such as the app an invite is about, takes the icon tile's place.
+ * such as the app an invite is about, takes the icon tile's place. In a dialog the words may take
+ * more [lines], and the [fill] is the dialog's own colour.
  */
 @Composable
 fun AskRow(
@@ -160,12 +163,14 @@ fun AskRow(
     icon: ImageVector = Lucide.Plus,
     trailing: (@Composable () -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
+    lines: Int = 1,
+    fill: Color = Tt.colors.bg,
 ) {
     val t = Tt.colors
     Row(
         modifier
             .fillMaxWidth()
-            .tileFrame(onClick = onClick)
+            .tileFrame(onClick = onClick, fill = fill)
             .padding(start = 10.dp, end = if (trailing != null) 10.dp else 12.dp, top = 9.dp, bottom = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -177,14 +182,14 @@ fun AskRow(
                 style = RowTitle,
                 fontWeight = FontWeight.SemiBold,
                 color = t.text,
-                maxLines = 1,
+                maxLines = lines,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 note,
                 style = RowNote,
                 color = t.text3,
-                maxLines = 1,
+                maxLines = lines,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -279,13 +284,18 @@ fun FeedRequestCard(
             FeedRules.Feedback.WRITTEN -> "$kind, written review"
             FeedRules.Feedback.DETAILED -> "$kind, detailed review"
         }
-    // The list holds only requests the reader can still start (FeedViewModel.openPosts), so a
-    // tile is the same from the moment it appears to the moment it is started and leaves.
+    // The list holds only requests the reader can still start (FeedViewModel.openPosts), and those
+    // whose slots are all held for now: faded and said, since one may open within the hour.
+    val full = post.fullNow == true
+    val faded = if (full) Modifier.alpha(0.5f) else Modifier
     TicketCard(
-        leading = { AppMark(post.packageName, post.appName, post.icon, size = 52.dp) },
+        leading = { Box(faded) { AppMark(post.packageName, post.appName, post.icon, size = 52.dp) } },
         title = post.appName,
-        note = note,
+        note = if (full) "Full right now" else note,
+        noteTone = if (full) Tt.colors.warn else Tt.colors.text3,
+        noteWeight = if (full) FontWeight.SemiBold else FontWeight.Normal,
+        noteLines = if (full) 2 else 1,
         onClick = if (post.mine) null else onReview,
-        stub = { TicketStub(post.reward, post.mine) },
+        stub = { Box(faded.fillMaxHeight()) { TicketStub(post.reward, post.mine) } },
     )
 }

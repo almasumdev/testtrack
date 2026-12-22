@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -66,12 +67,16 @@ internal fun ReviewDone(
             robot = (room * 0.2f).coerceIn(96.dp, 132.dp),
             pad = PaddingValues(0.dp),
             robotGap = 18.dp,
-            titleStyle = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold),
+            titleStyle = ReviewEndTitle,
             footerGap = 22.dp,
             footer = { FailedCard(job, state) },
         )
     }
 }
+
+/** The robot's words on a review page that is over: given up, run out, or its hour gone. */
+internal val ReviewEndTitle: TextStyle
+    @Composable get() = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold)
 
 /** What did not happen to a review given up or run out: the slot, then the pay. */
 @Composable
