@@ -129,5 +129,5 @@ theme_dir = "app/src/main/java/com/eazyverse/testtrack/ui/theme"
 [use]
 catalog = 1
 preset = "legacy-v1"
-include = ["ui.kit.theme", "ui.kit.rows", "ui.kit.theme-card", "ui.kit.heading", "ui.kit.update"]
+include = ["ui.kit.theme", "ui.kit.rows", "ui.kit.theme-card", "ui.kit.heading", "ui.kit.update", "ui.kit.about"]
 exclude = ["ui.kit"]

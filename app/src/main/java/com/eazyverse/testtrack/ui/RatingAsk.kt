@@ -1,13 +1,5 @@
 package com.eazyverse.testtrack.ui
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -15,63 +7,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
+import mkit.ui.RatingStars
 
 /**
- * The five stars, the one rating control in the app: the About page's bank and the fallback ask
- * both use this, so it is learned once.
- *
- * Hollow at rest, filling to the star under the finger, and rating on release over the same star.
- * A finger that slides off rates nothing: a rating is a deliberate press, not a brush past.
+ * Where a rating goes, from every row of stars: only the fifth opens the Play listing, the rest ask what
+ * could be better first ([FeedbackAsk]). With no mail app on the phone they have nowhere to go but Play.
  */
-@Composable
-fun RatingStars(
-    modifier: Modifier = Modifier,
-    /** Each star's touch box and its drawn size: 48 and 30 on the About page, smaller in a dialog. */
-    box: Dp = 48.dp,
-    glyph: Dp = 30.dp,
-    onRate: (Int) -> Unit,
-) {
-    val gold = Tt.colors.gold
-    var held by remember { mutableIntStateOf(0) }
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        for (star in 1..5) {
-            Box(
-                Modifier
-                    .size(box)
-                    .pointerInput(star) {
-                        awaitEachGesture {
-                            awaitFirstDown()
-                            held = star
-                            val up = waitForUpOrCancellation()
-                            held = 0
-                            if (up != null) onRate(star)
-                        }
-                    },
-                contentAlignment = Alignment.Center,
-            ) {
-                Image(
-                    painterResource(if (star <= held) R.drawable.ic_star_filled else R.drawable.ic_star_outline),
-                    "$star of 5 stars",
-                    Modifier.size(glyph),
-                    colorFilter = ColorFilter.tint(gold),
-                )
-            }
-        }
-    }
-}
+internal fun ratingOpensPlay(
+    stars: Int,
+    canMail: Boolean,
+): Boolean = stars == 5 || !canMail
 
 /**
  * The ask after a value moment, when Play's own card could not be shown: the About page's rating
- * bank in a dialog, with the two ways out an unbidden ask owes somebody.
+ * in a dialog, the same stars, with the two ways out an unbidden ask owes somebody.
  *
  * A low star swaps this same dialog's contents for the feedback ask. One dialog on screen, never a
  * stack to dismiss. "Don't ask again" is only on the first: a low star already answered.
@@ -101,28 +52,45 @@ fun RatingAsk(onClose: () -> Unit) {
             onAlt = ::never,
             altQuiet = true,
         ) {
-            RatingStars(Modifier.align(Alignment.CenterHorizontally), box = 44.dp, glyph = 28.dp) { stars ->
-                if (stars == 5 || !canMail(context)) {
-                    ReviewMoment.markRated(context)
-                    openPlayListing(context)
-                    onClose()
-                } else {
-                    low = stars
-                }
-            }
+            RatingStars(
+                onRated = { stars ->
+                    if (ratingOpensPlay(stars, canMail(context))) {
+                        ReviewMoment.markRated(context)
+                        openPlayListing(context)
+                        onClose()
+                    } else {
+                        low = stars
+                    }
+                },
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            )
         }
     } else {
-        Ask(
-            title = "Tell us what could be better",
-            body = "We read every message.",
-            confirm = "Send feedback",
-            onConfirm = {
+        FeedbackAsk(
+            onSend = {
                 ReviewMoment.markAsked(context)
                 sendFeedback(context, stars = low)
                 onClose()
             },
-            dismiss = "Not now",
-            onDismiss = ::later,
+            onLater = ::later,
         )
     }
 }
+
+/**
+ * The ask after a low star, from the About page and from [RatingAsk]: two answers, and only
+ * `Send feedback` opens anything. No `Never` here: it only ever follows a star the person pressed
+ * themselves, so there is nothing to opt out of.
+ */
+@Composable
+internal fun FeedbackAsk(
+    onSend: () -> Unit,
+    onLater: () -> Unit,
+) = Ask(
+    title = "Tell us what could be better",
+    body = "We read every message.",
+    confirm = "Send feedback",
+    onConfirm = onSend,
+    dismiss = "Not now",
+    onDismiss = onLater,
+)

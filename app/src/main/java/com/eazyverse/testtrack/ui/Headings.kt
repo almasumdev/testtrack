@@ -110,9 +110,6 @@ object TextStyles {
     /** An app's name on a crew seat: 16 on 19, on Material's large body. */
     val SeatName = TtTypography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 19.sp)
 
-    /** The About page's one line about the app: 14.5 on 21. */
-    val AboutLead = TtTypography.bodyMedium.copy(fontSize = 14.5.sp, lineHeight = 21.sp)
-
     /** The feedback card's title: 18 on 23, or 16 on 20 when compact. */
     val FeedbackTitle = TtTypography.titleMedium.copy(fontSize = 18.sp, lineHeight = 23.sp)
     val FeedbackTitleCompact = TtTypography.titleMedium.copy(fontSize = 16.sp, lineHeight = 20.sp)
