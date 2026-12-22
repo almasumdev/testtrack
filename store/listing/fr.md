@@ -43,7 +43,7 @@ DE VRAIS RETOURS
 
 Les ouvertures quotidiennes aident à respecter la règle de Google, pas à savoir si votre app est bonne. Dans le Circle, d'autres développeurs utilisent vraiment votre app et vous écrivent ce qui a marché, ce qui les a perdus, ce qui a planté. Des beta testeurs qui distinguent un bug d'une préférence.
 
-Les testeurs utilisent votre app sur deux jours avant d'écrire, et chaque retour a une capture d'écran. Vous l'approuvez, ou ouvrez un litige que d'autres membres tranchent. Vous pouvez aussi tester les apps des autres pour gagner des tix.
+Les testeurs utilisent votre app sur deux jours avant d'écrire, et chaque retour a une capture d'écran. Vous l'approuvez, ou ouvrez un litige que notre équipe tranche. Vous pouvez aussi tester les apps des autres pour gagner des tix.
 
 GRATUIT, RIEN À ACHETER
 

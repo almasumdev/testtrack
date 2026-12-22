@@ -43,7 +43,7 @@ GERÇEK GERİ BİLDİRİM
 
 Günlük açılışlar Google'ın kuralını karşılamanıza yardım eder, uygulamanızın iyi olup olmadığını söylemez. Circle'da diğer geliştiriciler uygulamanızı düzgünce kullanıp neyin işe yaradığını, neyin kafa karıştırdığını, neyin bozulduğunu yazar. Hata ile tercih farkını bilen insanlardan beta test.
 
-Testçiler yazmadan önce uygulamanızı iki farklı günde kullanır, her geri bildirim ekran görüntüsüyle gelir. Onaylarsınız ya da diğer üyelerin karara bağladığı itiraz açarsınız. Başkalarının uygulamalarını test ederek tix kazanabilirsiniz.
+Testçiler yazmadan önce uygulamanızı iki farklı günde kullanır, her geri bildirim ekran görüntüsüyle gelir. Onaylarsınız ya da ekibimizin karara bağladığı itiraz açarsınız. Başkalarının uygulamalarını test ederek tix kazanabilirsiniz.
 
 ÜCRETSİZ, SATIN ALACAK BİR ŞEY YOK
 

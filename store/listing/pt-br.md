@@ -43,7 +43,7 @@ FEEDBACK DE VERDADE
 
 Abrir o app todo dia ajuda a cumprir a regra do Google, mas não diz se o app é bom. No Circle, outros desenvolvedores usam seu app de verdade e escrevem o que funcionou, o que confundiu e o que quebrou. É teste de app feito por quem sabe a diferença entre um bug e uma preferência.
 
-Os testadores usam o app em dois dias diferentes antes de escrever, e cada feedback vem com uma captura de tela. Você aprova ou abre uma contestação, que outros membros resolvem. Você também pode testar os apps dos outros, e assim ganha tix.
+Os testadores usam o app em dois dias diferentes antes de escrever, e cada feedback vem com uma captura de tela. Você aprova ou abre uma contestação, que a nossa equipe resolve. Você também pode testar os apps dos outros, e assim ganha tix.
 
 GRATUITO, SEM NADA PARA COMPRAR
 
