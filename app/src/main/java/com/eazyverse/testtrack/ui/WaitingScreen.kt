@@ -13,8 +13,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.Users
-import com.eazyverse.testtrack.domain.Case
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.closeTo
 import com.eazyverse.testtrack.domain.grouped
@@ -23,25 +21,15 @@ import com.eazyverse.testtrack.domain.timeLeft
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
- * Everything waiting on a decision from this account.
- *
- * Two duties, one screen, because from the reader's side they are the same errand: somebody is
- * waiting to hear from you. As the owner of an app you accept or refuse a review of it; as a
- * member with a finished fortnight behind you, you help decide a case between two other people.
- *
- * Until this existed neither had a way in. Every review approved itself after two days because
- * nothing in the app could call approve, and every dispute sat open because nothing could vote.
- * Half the economy was written, tested and unreachable.
+ * Everything waiting on a decision from this account: the reviews of its apps, to accept or refuse.
  */
 @Composable
 fun WaitingBody(
     reviews: List<Waiting>,
-    disputes: List<Case>,
     loading: Boolean = false,
     offline: Boolean = false,
     signedOut: Boolean = false,
     onOpenReview: (Waiting) -> Unit = {},
-    onOpenCase: (Case) -> Unit = {},
     onSignIn: () -> Unit = {},
     onRetry: () -> Unit = {},
     onAsk: () -> Unit = {},
@@ -53,7 +41,7 @@ fun WaitingBody(
         RobotState(
             Prop.Lock,
             "Sign in to see your feedback",
-            "Reviews of your apps, and cases you are asked to decide, arrive here.",
+            "Reviews of your apps arrive here.",
             action = "Sign in",
             onAction = onSignIn,
             footer = howToFooter(HowToPlace.TO_CHECK_SIGNED_OUT),
@@ -61,15 +49,15 @@ fun WaitingBody(
         )
         return
     }
-    if (offline && reviews.isEmpty() && disputes.isEmpty()) {
+    if (offline && reviews.isEmpty()) {
         RobotOffline("What's waiting didn't load", onRetry)
         return
     }
-    if (DebugLooks.holdLoading || (loading && reviews.isEmpty() && disputes.isEmpty())) {
+    if (DebugLooks.holdLoading || (loading && reviews.isEmpty())) {
         TicketLoadingList()
         return
     }
-    if (reviews.isEmpty() && disputes.isEmpty()) {
+    if (reviews.isEmpty()) {
         RobotState(
             Prop.IceCream,
             "Nothing to check",
@@ -102,49 +90,26 @@ fun WaitingBody(
                 )
             }
         }
-        if (reviews.isNotEmpty()) {
-            item(key = "h-reviews") { CrewHeading("Reviews of your apps", "${reviews.size}", top = 0.dp) }
-            items(reviews, key = { "review-${it.id}" }) { review ->
-                val until = review.decideBy
-                val who = review.reviewerName.ifBlank { "A reviewer" }
-                val kind = if (review.isLive) "live app" else "closed test"
-                CheckCard(
-                    animateItemSteady(),
-                    review.appName,
-                    if (until != null) "$who, $kind, ${timeLeft(until, now, " left")}" else "$who, $kind",
-                    onClick = { onOpenReview(review) },
-                    packageName = review.packageName,
-                    icon = review.icon,
-                    // Time left rides in the note, amber in the last twelve hours.
-                    noteIcon = if (until != null) Lucide.Clock else null,
-                    noteTone = if (until != null && closeTo(until, now)) Tt.colors.warn else Tt.colors.text3,
-                ) {
-                    if (review.pays > 0) {
-                        TicketStubFigure(grouped(review.pays), "${review.pays} tix")
-                    } else {
-                        TicketStubIcon(Lucide.Clock, "Waiting for you")
-                    }
-                }
-            }
-        }
-        if (disputes.isNotEmpty()) {
-            item(key = "h-cases") {
-                CrewHeading("Cases to decide", "${disputes.size}", top = if (reviews.isEmpty()) 0.dp else 20.dp)
-            }
-            items(disputes, key = { "case-${it.id}" }) { case ->
-                CheckCard(
-                    animateItemSteady(),
-                    case.appName,
-                    "Disputed, ${case.votesCast} of ${case.votesNeeded} votes in",
-                    onClick = { onOpenCase(case) },
-                    packageName = case.packageName,
-                    icon = case.icon,
-                ) {
-                    if (case.stake > 0) {
-                        TicketStubFigure(grouped(case.stake), "${case.stake} tix")
-                    } else {
-                        TicketStubIcon(Lucide.Users, "Members are deciding")
-                    }
+        item(key = "h-reviews") { CrewHeading("Reviews of your apps", "${reviews.size}", top = 0.dp) }
+        items(reviews, key = { "review-${it.id}" }) { review ->
+            val until = review.decideBy
+            val who = review.reviewerName.ifBlank { "A reviewer" }
+            val kind = if (review.isLive) "live app" else "closed test"
+            CheckCard(
+                animateItemSteady(),
+                review.appName,
+                if (until != null) "$who, $kind, ${timeLeft(until, now, " left")}" else "$who, $kind",
+                onClick = { onOpenReview(review) },
+                packageName = review.packageName,
+                icon = review.icon,
+                // Time left rides in the note, amber in the last twelve hours.
+                noteIcon = if (until != null) Lucide.Clock else null,
+                noteTone = if (until != null && closeTo(until, now)) Tt.colors.warn else Tt.colors.text3,
+            ) {
+                if (review.pays > 0) {
+                    TicketStubFigure(grouped(review.pays), "${review.pays} tix")
+                } else {
+                    TicketStubIcon(Lucide.Clock, "Waiting for you")
                 }
             }
         }

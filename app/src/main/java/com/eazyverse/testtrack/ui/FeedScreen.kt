@@ -96,7 +96,7 @@ fun FeedScreen(
     // Reloaded on every arrival rather than once. Coming back from a review is the commonest way
     // to reach this screen, and the counts on it have just changed.
     LaunchedEffect(Unit) { vm.load(context) }
-    // New requests, reviews of yours and verdicts arrive while the tab is open.
+    // New requests, reviews of yours and their answers arrive while the tab is open.
     WhileShown(onShow = { vm.startLive(context) }, onHide = vm::stopLive)
 
     var feedbackRefresh by remember { mutableIntStateOf(0) }
@@ -161,11 +161,10 @@ fun FeedScreen(
         topBar = {
             Column {
                 // The count is the one thing on this screen genuinely owed: reviews of this
-                // account's apps, and cases it can help decide. It shows from whichever tab you
+                // account's apps. It shows from whichever tab you
                 // are on rather than only from Waiting, because it is an alert, and an alert you
                 // have to go looking for is not one. The tabs bring their own gutter and touch
                 // padding, so nothing wraps them.
-                val owed = vm.waiting.size + vm.disputes.size
                 // Signed out there is only Feedback, and one lone segment is not a choice: no row.
                 if (shownTabs.size > 1) {
                     SegmentedTabs(
@@ -174,7 +173,7 @@ fun FeedScreen(
                         counts =
                             shownTabs.map {
                                 when (it) {
-                                    FeedTab.WAITING -> owed
+                                    FeedTab.WAITING -> vm.waiting.size
                                     // Taken on and not yet sent, claimed included: each one is the reader's own next step.
                                     FeedTab.MINE -> vm.mine.count { r -> r.owesAction }
                                     else -> 0
@@ -282,14 +281,12 @@ fun FeedScreen(
                         }
                         WaitingBody(
                             reviews = vm.waiting,
-                            disputes = vm.disputes,
                             loading = vm.waitingLoading,
                             onAsk = onAsk,
                             offline = vm.offline,
                             onRetry = { vm.load(context) },
                             signedOut = vm.signedOut,
                             onOpenReview = { onCheck(it.id) },
-                            onOpenCase = { onCheck(it.id) },
                             onSignIn = onSignIn,
                         )
                     }

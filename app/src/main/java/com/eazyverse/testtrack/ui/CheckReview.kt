@@ -23,11 +23,14 @@ import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RotateCcw
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.closeTo
+import com.eazyverse.testtrack.domain.leftToAnswer
 import com.eazyverse.testtrack.domain.pays
 import com.eazyverse.testtrack.domain.timeLeft
 import com.eazyverse.testtrack.ui.theme.Tt
+import java.time.Instant
 
 /*
  * A review of your app, on its own page, as a chat thread: the reviewer's screenshot and words on
@@ -38,8 +41,8 @@ import com.eazyverse.testtrack.ui.theme.Tt
 /**
  * The page for one review of your app. [pager] is "1 of 2" while more of this app's reviews wait
  * behind it; [proof] draws a screenshot by its ref, given the width it has. With [settled] it is
- * a review already decided, seen again from its request: refused with the members deciding (and
- * [onAcceptLater] while that is still open), or accepted.
+ * a review already decided, seen again from its request: refused (and [onAcceptLater]
+ * until the team has decided), or accepted.
  */
 @Composable
 fun ReviewCheck(
@@ -110,7 +113,7 @@ fun ReviewCheck(
 
 /**
  * The bar's subtitle and its tone: "1d 4h left, pays 20 tix", amber under twelve hours; "Accepted,
- * paid 20 tix" in green; "Refused, members deciding" in amber. Blank when there is nothing to say.
+ * paid 20 tix" in green; a refused one says whose turn it is, in amber. Blank when there is nothing to say.
  */
 internal fun checkSubtitle(
     pays: Int,
@@ -120,7 +123,13 @@ internal fun checkSubtitle(
 ): Pair<String, BarTone> =
     when {
         settled?.accepted == true -> (if (pays > 0) "Accepted, paid $pays tix" else "Accepted") to BarTone.OK
-        settled != null -> "Refused, members deciding" to BarTone.WARN
+        settled != null -> {
+            val at = Instant.ofEpochMilli(now)
+            when (val after = settled.after(at)) {
+                is AfterRefusal.Answering -> "Refused, " + (after.leftToAnswer(at) ?: "they can answer")
+                else -> "Refused, team deciding"
+            } to BarTone.WARN
+        }
         else -> {
             val left = decideBy?.let { timeLeft(it, now, " left") }
             val paid = if (pays > 0) "pays $pays tix" else null
@@ -153,7 +162,9 @@ private fun AcceptHint(
             )
             CalloutLine(
                 strong(
-                    "Refuse it and ${FeedRules.JURORS.words()} members decide. Whoever they decide against pays them ${FeedRules.STAKE} tix.",
+                    "Refuse it and they have ${FeedRules.ANSWER_HOURS} hours to answer. Then the TestTrack team decides, " +
+                        "and whoever they decide against pays up to ${FeedRules.STAKE} tix.",
+                    "${FeedRules.ANSWER_HOURS} hours",
                     "${FeedRules.STAKE} tix",
                 ),
             )
@@ -161,8 +172,12 @@ private fun AcceptHint(
     }
 }
 
+/** What taking a refusal back does, in its question. Fees already due stay due, so not all of it may come back. */
+internal fun acceptAfterAll(reward: Int): String =
+    "The reviewer gets $reward tix. Your ${FeedRules.STAKE} held tix come back, less any fees already due."
+
 /**
- * "Refused by mistake? Accept after all", for a refused review whose case is still open: centred
+ * "Refused by mistake? Accept after all", for a refused review not decided yet: centred
  * under a page, or from the left inside a card when not [center].
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -184,14 +199,3 @@ internal fun RefusedByMistake(
         InlineAction("Accept after all", enabled = enabled, underline = true, onClick = onAccept)
     }
 }
-
-/** A count said as a word, as copy says small numbers. */
-internal fun Int.words(): String =
-    when (this) {
-        1 -> "one"
-        2 -> "two"
-        3 -> "three"
-        4 -> "four"
-        5 -> "five"
-        else -> "$this"
-    }

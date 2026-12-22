@@ -269,7 +269,7 @@ fun ReviewBody(
                 } else if (noSlot || job.requestClosed) {
                     Primary("Find another app", onClick = onFindApp)
                 } else if (job.settled) {
-                    WaitFoot(job, busy = spinning, onDone = onClose, onAnswer = { answering = true })
+                    WaitFoot(job, busy = spinning, onDone = onClose, onAnswer = { answering = true }, now = now)
                 } else {
                     val asking = job.step == ReviewStep.USE && !usageAccess
                     // Step four sends once there is a screenshot, and the text the request asks for.
@@ -367,7 +367,7 @@ fun ReviewBody(
                         return@Crossfade
                     }
                     if (shownPage == ReviewPage.DONE) {
-                        ReviewDone(job, room)
+                        ReviewDone(job, room, now)
                         return@Crossfade
                     }
                     if (shownPage == ReviewPage.HOUR_UP) {
@@ -438,7 +438,8 @@ fun ReviewBody(
     editingProof?.let { uri ->
         ProofPictureEditor(uri, onKeep = onPicked, onClose = { editingProof = null })
     }
-    if (answering && job?.canReply == true) {
+    // Stays up if the time runs out while they write: the server has the last word on a late answer.
+    if (answering && job?.review?.let { it.state == "disputed" && it.repliedAt == null } == true) {
         AnswerSheet(onSend = onReply, onDismiss = { answering = false })
     }
 }

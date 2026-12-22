@@ -45,6 +45,8 @@ fun myReviewOf(
     installBy = it.installBy,
     canRestart = it.canRestart,
     restartAt = it.restartAt,
+    answered = it.repliedAt != null,
+    answerUntil = it.answerUntil,
     requestClosed = it.state == "abandoned" && it.endedReason == "request_deleted",
 )
 

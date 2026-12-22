@@ -50,8 +50,9 @@ import com.eazyverse.testtrack.viewmodel.HowToWatch
 
 /*
  * The how-to video: one video on YouTube that covers the whole app, with English and Bangla audio
- * tracks and English and Bangla subtitles, cut into 14 chapters. Three places bring it up: the
- * welcome popup when the app opens (HowToWelcome.kt), a small tile on the six screens whose steps a
+ * tracks and English and Bangla subtitles, cut into chapters. The part on disputes (12:52 to 14:13)
+ * shows members voting, which is gone, so it is not offered here. Three places bring the video up:
+ * the welcome popup when the app opens (HowToWelcome.kt), a small tile on the screens whose steps a
  * chapter explains (HowToSpot.kt), and the sheet in Settings, which offers the whole video
  * and every chapter for when both have gone.
  *
@@ -78,6 +79,8 @@ internal enum class Chapter(
     val title: String,
     val start: Int,
     @DrawableRes val thumb: Int,
+    /** Where it ends, when that is not where the next one starts. */
+    private val end: Int? = null,
 ) {
     MEET("meet", "Meet TestTrack", 0, R.drawable.howto_ch_01),
     ACCOUNT("account", "Your account", 40, R.drawable.howto_ch_02),
@@ -89,15 +92,14 @@ internal enum class Chapter(
     VOLUNTEER("volunteer", "Volunteer", 470, R.drawable.howto_ch_08),
     REVIEW("review", "Review an app", 521, R.drawable.howto_ch_09),
     ASK("ask", "Ask for feedback", 649, R.drawable.howto_ch_10),
-    TO_CHECK("to_check", "To check", 712, R.drawable.howto_ch_11),
-    DISPUTES("disputes", "Disputes", 772, R.drawable.howto_ch_12),
+    TO_CHECK("to_check", "To check", 712, R.drawable.howto_ch_11, end = 772),
     INVITE("invite", "Invite a developer", 853, R.drawable.howto_ch_13),
     SETTINGS("settings", "Settings and help", 922, R.drawable.howto_ch_14),
     ;
 
-    /** How long the part runs: up to the next one, or to the end of the video for the last. */
+    /** How long the part runs: up to its own end, the next one, or the end of the video for the last. */
     val seconds: Int
-        get() = (entries.getOrNull(ordinal + 1)?.start ?: HowToVideo.END_SECONDS) - start
+        get() = (end ?: entries.getOrNull(ordinal + 1)?.start ?: HowToVideo.END_SECONDS) - start
 
     /** Where it starts, as the player shows it ("1:28"). */
     val startText: String get() = clock(start)
@@ -132,7 +134,6 @@ internal enum class HowToPlace(
     TO_CHECK_LIST("to_check_list", Chapter.TO_CHECK, "How to check a review"),
     TO_CHECK_EMPTY("to_check_empty", Chapter.TO_CHECK, "How to check a review"),
     TO_CHECK_SIGNED_OUT("to_check_signed_out", Chapter.TO_CHECK, "How to check a review"),
-    DISPUTES("dispute_case", Chapter.DISPUTES, "How disputes work"),
     INVITES_SCREEN("invites_screen", Chapter.INVITE, "How invites work"),
 }
 
@@ -250,7 +251,7 @@ internal fun HowToPills(
     }
 }
 
-/** The whole video and its 14 parts, for the Support row in Settings. */
+/** The whole video and its parts, for the Support row in Settings. */
 @Composable
 internal fun HowToSheet(onDismiss: () -> Unit) {
     val context = LocalContext.current

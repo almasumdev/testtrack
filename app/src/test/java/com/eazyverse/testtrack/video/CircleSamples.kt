@@ -1,6 +1,5 @@
 package com.eazyverse.testtrack.video
 
-import com.eazyverse.testtrack.domain.Case
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.RequestReview
 import com.eazyverse.testtrack.domain.Waiting
@@ -141,22 +140,6 @@ internal object CircleSamples {
             decideBy = now + 41 * HOUR,
             packageName = weather.packageName,
             icon = weather.icon,
-        )
-
-    val case =
-        Case(
-            id = "case-lift",
-            appName = lift.appName,
-            reason = "The review is about a different workout app, not Lift Log.",
-            written = "Logged three sets. The timer between sets is great.",
-            proofRef = "c47a1f08-2e9b-4d63-8f5a-7b3d9e1c6a24",
-            stake = 15,
-            votesCast = 1,
-            votesNeeded = 3,
-            packageName = lift.packageName,
-            reward = lift.reward,
-            isLive = true,
-            icon = lift.icon,
         )
 
     fun focusRequest(now: Long) =

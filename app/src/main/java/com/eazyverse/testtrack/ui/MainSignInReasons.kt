@@ -21,7 +21,7 @@ internal val WaitingReason =
     SignInReason(
         title = "Sign in to see what is waiting",
         why =
-            "Here you see reviews of your apps and cases you are asked to decide. You can browse " +
+            "Here you see reviews of your apps. You can browse " +
                 "the rest of Circle without signing in.",
     )
 

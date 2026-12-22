@@ -1,6 +1,8 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.SlotHold
+import com.eazyverse.testtrack.domain.afterRefusalOf
 import com.eazyverse.testtrack.domain.clockTime
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.slotHoldOf
@@ -123,8 +125,9 @@ data class ReviewJob(
             }
         }
 
-    /** Refused, with the members still deciding and the reviewer not yet answered: they may answer once. */
-    val canReply: Boolean get() = review.state == "disputed" && review.repliedAt == null
+    /** Whose turn it is once the developer refused it: the reviewer's, to answer once in time, or the team's. */
+    fun afterRefusal(now: java.time.Instant = java.time.Instant.now()): AfterRefusal =
+        afterRefusalOf(review.state, review.repliedAt != null, review.answerUntil, now)
 
     /** The owner could not find it on Play and is waiting for a new screenshot. */
     val rechecking: Boolean get() = review.state == "checking"
@@ -362,8 +365,8 @@ fun reviewOutcome(
             } else {
                 "Approved. The tix are yours."
             }
-        "disputed" -> "The developer disputed it. Three members are deciding."
-        "rejected" -> "The members sided with the developer. Nothing was paid, and their fee came from your tix."
+        "disputed" -> "The developer refused it. You can answer once, then the TestTrack team decides."
+        "rejected" -> "The TestTrack team sided with the developer. Nothing was paid."
         "expired" ->
             when {
                 afterFirstVisit ->

@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
- * The pieces a review to check and a case to decide share: the kind of review, chips, plain lines with a word or two
+ * The pieces the Check pages share: the kind of review, chips, plain lines with a word or two
  * in bold, the frame with its pinned answers, and the page while it loads.
  */
 
@@ -84,7 +84,6 @@ internal fun ChipRow(
 internal fun askedLine(
     feedback: String,
     needs: Int,
-    owner: Boolean,
 ): Pair<String, String>? {
     if (needs <= 0) return null
     val kind = FeedRules.Feedback.of(feedback)
@@ -92,8 +91,7 @@ internal fun askedLine(
     val line =
         when {
             kind == FeedRules.Feedback.STARS -> "It needed $figure of text."
-            owner -> "You asked for ${kind.label.lowercase()}, $figure."
-            else -> "The request asked for ${kind.label.lowercase()}, $figure."
+            else -> "You asked for ${kind.label.lowercase()}, $figure."
         }
     return line to figure
 }

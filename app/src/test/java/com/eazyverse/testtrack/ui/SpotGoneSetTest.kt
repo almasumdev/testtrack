@@ -24,7 +24,7 @@ class SpotGoneSetTest {
     @Test
     fun `place ids are all different`() {
         assertEquals(ids.size, ids.toSet().size)
-        assertEquals(18, ids.size)
+        assertEquals(17, ids.size)
     }
 
     @Test
@@ -53,12 +53,12 @@ class SpotGoneSetTest {
     }
 
     @Test
-    fun `closing the add app screen leaves the other sixteen open`() {
+    fun `closing the add app screen leaves the others open`() {
         val set = fresh()
         set.close(HowToPlace.ADD_APP_SCREEN.id)
         assertTrue(set.isGone(HowToPlace.ADD_APP_SCREEN.id))
         val others = HowToPlace.entries.filter { it != HowToPlace.ADD_APP_SCREEN }
-        assertEquals(17, others.size)
+        assertEquals(16, others.size)
         others.forEach { assertFalse("${it.id} must stay open", set.isGone(it.id)) }
     }
 
@@ -82,11 +82,11 @@ class SpotGoneSetTest {
     fun `a new start restores exactly what was closed`() {
         val store = FakeStore()
         val first = fresh(store)
-        first.close(HowToPlace.DISPUTES.id)
+        first.close(HowToPlace.INVITES_SCREEN.id)
         first.close(HowToPlace.RECORD_LIST.id)
         val second = fresh(store)
         HowToPlace.entries.forEach {
-            assertEquals(it == HowToPlace.DISPUTES || it == HowToPlace.RECORD_LIST, second.isGone(it.id))
+            assertEquals(it == HowToPlace.INVITES_SCREEN || it == HowToPlace.RECORD_LIST, second.isGone(it.id))
         }
     }
 

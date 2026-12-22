@@ -206,7 +206,7 @@ internal fun SendProof(
             InfoLine(
                 "The developer sees this picture. Hide anything personal.",
                 icon = Lucide.EyeOff,
-                info = "If they dispute it, ${FeedRules.JURORS.words()} members and the TestTrack team see it too.",
+                info = "If they refuse it, the TestTrack team sees it too.",
                 infoTitle = "Who sees it",
                 infoLook = InfoDotLook.ACCENT,
             )

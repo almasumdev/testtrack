@@ -69,7 +69,7 @@ class RanksViewModel : ViewModel() {
     var offline by mutableStateOf(false)
         private set
 
-    // Points move when a review is approved or a dispute settles, and on your own channel. Crew
+    // Points move when a review is approved or a refused one is decided, and on your own channel. Crew
     // visits move them too and are not announced one by one, so the minute covers those.
     private val live =
         LiveReload("ranks", viewModelScope, every = 60_000) {

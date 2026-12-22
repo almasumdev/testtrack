@@ -2,7 +2,6 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.content.Context
 import android.net.Uri
-import com.eazyverse.testtrack.domain.Case
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.firstName
 import com.eazyverse.testtrack.net.Api
@@ -22,15 +21,15 @@ fun FeedViewModel.approve(
 /**
  * Refuse one, which is not free.
  *
- * Three members decide it and the loser funds them, so the screen says the stake before the
- * button is pressed rather than after the tix have gone.
+ * The reviewer may answer, then the team decides, and tix are held until then, so the screen says
+ * so before the button is pressed rather than after the tix have gone.
  */
 fun FeedViewModel.reject(
     context: Context,
     review: Waiting,
     reason: String,
     picture: Uri? = null,
-) = decide(context, review.id, Snack("Refused. Three members will decide it.")) {
+) = decide(context, review.id, Snack("Refused. They have ${FeedRules.ANSWER_HOURS} hours to answer, then our team decides.")) {
     rejectWithPicture(context, review.id, reason, picture)
 }
 
@@ -42,16 +41,9 @@ fun FeedViewModel.askAgain(
     Api.check(review.id)
 }
 
-/** Accept a review you refused, while the members are still deciding. The reviewer is paid. */
+/** Accept a review you refused, before the team has decided. The reviewer is paid. */
 fun FeedViewModel.acceptLater(
     context: Context,
     reviewId: String,
     name: String = "The reviewer",
 ) = decide(context, reviewId, Snack("Accepted. $name has been paid.", SnackTone.DONE)) { Api.acceptLater(reviewId) }
-
-/** Come down on one side of a case between two other people. */
-fun FeedViewModel.vote(
-    context: Context,
-    dispute: Case,
-    forReviewer: Boolean,
-) = decide(context, dispute.id, null) { Api.vote(dispute.id, forReviewer) }

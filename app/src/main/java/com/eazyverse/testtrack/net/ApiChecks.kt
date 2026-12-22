@@ -5,10 +5,10 @@ import kotlinx.serialization.Serializable
 
 /*
  * A Circle review's second chances, kept apart from the main calls: the owner taking back a refusal
- * while members decide, and the new screenshot asked for when the owner can't find it on Play.
+ * before the team decides, and the new screenshot asked for when the owner can't find it on Play.
  */
 
-/** Accept a review you refused, while the members are still deciding it. */
+/** Accept a review you refused, before the team has decided it. */
 suspend fun Api.acceptLater(reviewId: String): ApiReview = post("/reviews/$reviewId/accept", Empty())
 
 /** The owner cannot find it on Play: ask its reviewer for a new screenshot. Once per review. */

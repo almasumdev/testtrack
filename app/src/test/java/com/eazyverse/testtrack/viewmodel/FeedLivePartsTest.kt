@@ -28,13 +28,13 @@ class FeedLivePartsTest {
     }
 
     @Test
-    fun aDisputeIsOnlyTheCases() {
-        assertEquals(setOf(FeedPart.DISPUTES), parts(Live.Event("user:u1", "dispute.opened", "d1")))
+    fun aRefusalOfMineMovingOnIsMineAndMyRequests() {
+        assertEquals(setOf(FeedPart.MINE, FeedPart.REQUESTS), parts(Live.Event("user:u1", "dispute.changed", "d1")))
     }
 
     @Test
-    fun aDisputeOnTheFeedIsOnlyTheCases() {
-        assertEquals(setOf(FeedPart.DISPUTES), parts(Live.Event("feed", "dispute.changed", "d1")))
+    fun somebodyElsesRefusalIsNoList() {
+        assertEquals(emptySet<FeedPart>(), parts(Live.Event("feed", "dispute.opened", "d1")))
     }
 
     @Test
@@ -45,7 +45,7 @@ class FeedLivePartsTest {
     @Test
     fun aBurstIsTheUnionOfItsEvents() {
         assertEquals(
-            setOf(FeedPart.POSTS, FeedPart.DISPUTES),
+            setOf(FeedPart.POSTS, FeedPart.MINE, FeedPart.REQUESTS),
             parts(Live.Event("feed", "post.created", "x"), Live.Event("user:u1", "dispute.changed", "d1")),
         )
     }

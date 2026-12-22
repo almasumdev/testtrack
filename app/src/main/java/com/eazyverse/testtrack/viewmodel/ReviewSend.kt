@@ -6,7 +6,6 @@ import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.ProofStore
 import com.eazyverse.testtrack.data.ProofUpload
 import com.eazyverse.testtrack.net.Api
-import com.eazyverse.testtrack.net.ApiDispute
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.net.recheck
@@ -63,10 +62,7 @@ internal suspend fun rejectWithPicture(
     reviewId: String,
     reason: String,
     picture: Uri?,
-): ApiDispute {
-    if (picture == null) return Api.reject(reviewId, reason)
-    return Api.reject(reviewId, reason, ProofUpload.sendPicture(context, picture))
-}
+) = Api.reject(reviewId, reason, picture?.let { ProofUpload.sendPicture(context, it) }.orEmpty())
 
 /** The reviewer's one answer to a refusal: words, a picture, or both. */
 internal suspend fun replyWithPicture(

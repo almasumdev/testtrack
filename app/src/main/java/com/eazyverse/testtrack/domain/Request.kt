@@ -1,5 +1,7 @@
 package com.eazyverse.testtrack.domain
 
+import java.time.Instant
+
 /*
  * The owner's side of a feedback request, after the asking: what came in and how each ended.
  * Plain values, like Waiting.kt beside it.
@@ -75,10 +77,16 @@ data class RequestReview(
     val updateNote: String = "",
     /** When the screenshot was swapped, in epoch milliseconds; null when it was not. */
     val updatedAt: Long? = null,
-    /** What each side showed in the dispute. */
+    /** What each side showed once it was refused. */
     val evidence: Evidence = Evidence(),
+    /** Refused: until when the reviewer can answer, in the server's words (see [afterRefusalOf]). */
+    val answerUntil: String? = ANSWER_TIME_UNKNOWN,
 ) {
-    /** Refused, with the members still deciding: the owner can still accept it. */
+    /** Whose turn it is on a refused one. A reply is never blank on both sides, so either is an answer. */
+    fun afterRefusal(now: Instant = Instant.now()): AfterRefusal =
+        afterRefusalOf(state, evidence.reply.isNotBlank() || evidence.replyProofRef.isNotBlank(), answerUntil, now)
+
+    /** Refused and not decided yet: the owner can still accept it. */
     val canAcceptLater: Boolean get() = state == "disputed" && outcome == "open"
 }
 
@@ -92,7 +100,10 @@ fun textUseLabel(use: String?): String? =
     }
 
 /** Where one review of your app stands, in a few words. */
-fun requestReviewStatus(review: RequestReview): String =
+fun requestReviewStatus(
+    review: RequestReview,
+    now: Instant = Instant.now(),
+): String =
     when (review.state) {
         "claimed", "installed", "used" -> "In progress"
         "checking" -> "Waiting for a new screenshot"
@@ -103,7 +114,7 @@ fun requestReviewStatus(review: RequestReview): String =
                 "accepted" -> "Accepted after all"
                 else -> "Accepted"
             }
-        "disputed" -> "Refused, members deciding"
+        "disputed" -> if (review.afterRefusal(now) is AfterRefusal.Answering) "Waiting for their answer" else "Refused, team deciding"
         "rejected" -> if (review.checked && review.recheckedRef.isBlank()) "No new screenshot came" else "Refused and upheld"
         "abandoned" -> "Given up"
         "expired" -> "Ran out"

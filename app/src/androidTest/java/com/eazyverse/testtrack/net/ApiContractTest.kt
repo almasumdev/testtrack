@@ -75,7 +75,6 @@ class ApiContractTest {
 
         expect(schemas, "PostOut", POST_FIELDS)
         expect(schemas, "ReviewOut", REVIEW_FIELDS)
-        expect(schemas, "DisputeOut", DISPUTE_FIELDS)
         expect(schemas, "TokensOut", "access_token refresh_token expires_in".split(" "))
         expect(schemas, "MeOut", "id email display_name tix is_admin".split(" "))
     }
@@ -132,21 +131,6 @@ class ApiContractTest {
                 "created_at",
                 "submitted_at",
                 "decided_at",
-            )
-        val DISPUTE_FIELDS =
-            listOf(
-                "id",
-                "review_id",
-                "app_name",
-                "ask",
-                "is_live",
-                "proof_ref",
-                "written",
-                "reason",
-                "stake",
-                "votes_cast",
-                "votes_needed",
-                "outcome",
             )
     }
 }

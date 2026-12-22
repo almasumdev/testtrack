@@ -6,15 +6,18 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Coins
+import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Scale
 import com.composables.icons.lucide.Text
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.Evidence
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.RequestReview
 import com.eazyverse.testtrack.domain.Waiting
+import com.eazyverse.testtrack.domain.leftToAnswer
 import com.eazyverse.testtrack.domain.pays
 import java.time.Instant
 import java.time.LocalDate
@@ -27,13 +30,15 @@ import java.time.ZoneId
 
 /** A review already decided, seen again from its request. */
 class SettledReview(
-    /** Accepted (and paid), rather than refused with the members deciding. */
+    /** Accepted (and paid), rather than refused with the team still to decide. */
     val accepted: Boolean,
     /** What the owner said when refusing it, and what each side showed. */
     val reason: String = "",
     val evidence: Evidence = Evidence(),
     /** Refused and still open: the owner can accept it after all. */
     val canAcceptLater: Boolean = false,
+    /** Refused: whose turn it is at a moment, the reviewer's or the team's. */
+    val after: (Instant) -> AfterRefusal = { AfterRefusal.Deciding(answered = false) },
 )
 
 /** The pictures the owner and the reviewer add to a refusal: a little smaller than the review's own. */
@@ -140,13 +145,26 @@ internal fun ReviewThread(
                 side = ThreadSide.RIGHT,
                 picture = proof,
             )
-            ThreadNote(
-                noteText("Refused. ${FeedRules.JURORS} members decide"),
-                NoteTone.WARN,
-                Lucide.Scale,
-                more = strong("${FeedRules.STAKE} tix are held from you until they decide.", "${FeedRules.STAKE} tix"),
-                moreTitle = "What refusing started",
-            )
+            val held = "${FeedRules.STAKE} tix"
+            val now = Instant.now()
+            val after = settled.after(now)
+            if (after is AfterRefusal.Answering) {
+                val left = after.leftToAnswer(now)
+                ThreadNote(
+                    noteText("Refused. The reviewer can answer"),
+                    NoteTone.WARN,
+                    Lucide.Scale,
+                    more =
+                        strong(
+                            (if (left != null) "They have $left. " else "They can answer once. ") +
+                                "Then the TestTrack team decides. $held are held from you until then.",
+                            held,
+                        ),
+                    moreTitle = "What happens next",
+                )
+            } else {
+                ThreadNote(noteText("Refused"), NoteTone.WARN, Lucide.Scale)
+            }
             ThreadGroup(
                 listOfNotNull(
                     evidence.reply.takeIf { it.isNotBlank() }?.let { ThreadPart.Words(it) },
@@ -155,6 +173,20 @@ internal fun ReviewThread(
                 who = name,
                 picture = proof,
             )
+            if (after is AfterRefusal.Deciding) {
+                ThreadNote(
+                    noteText("The TestTrack team is deciding"),
+                    NoteTone.QUIET,
+                    Lucide.Hourglass,
+                    more =
+                        strong(
+                            (if (after.answered) "" else "The reviewer didn't answer in time. ") +
+                                "$held are held from you until they decide.",
+                            held,
+                        ),
+                    moreTitle = "What happens next",
+                )
+            }
         }
         if (settled?.accepted == true) {
             val paid = "${review.pays} tix"
@@ -173,11 +205,11 @@ internal fun sameDay(
     zone: ZoneId,
 ): Boolean = a.atZone(zone).toLocalDate() == b.atZone(zone).toLocalDate()
 
-/** A request's reviews that open the Check review page: waiting on the owner, refused and deciding, or accepted. */
+/** A request's reviews that open the Check review page: waiting on the owner, refused and not decided yet, or accepted. */
 internal val RequestReview.opensCheck: Boolean get() = state == "submitted" || state == "disputed" || state == "approved"
 
 /**
- * A request's review that was refused (the members still deciding) or accepted, as the Check
+ * A request's review that was refused (and not decided yet) or accepted, as the Check
  * review page draws it: the review, and how it was decided. Null for any other state.
  */
 internal fun settledCheck(
@@ -205,5 +237,5 @@ internal fun settledCheck(
             recheckedRef = review.recheckedRef,
             checked = review.checked,
         )
-    return shown to SettledReview(accepted, review.reason, review.evidence, review.canAcceptLater)
+    return shown to SettledReview(accepted, review.reason, review.evidence, review.canAcceptLater, review::afterRefusal)
 }

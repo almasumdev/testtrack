@@ -223,16 +223,9 @@ object Api {
         reviewId: String,
         reason: String,
         proofRef: String = "",
-    ): ApiDispute = post("/reviews/$reviewId/reject", RejectIn(reason, proofRef))
-
-    // ---------------------------------------------------------------- disputes
-
-    suspend fun disputes(): List<ApiDispute> = kept(DISPUTES)
-
-    suspend fun vote(
-        disputeId: String,
-        forReviewer: Boolean,
-    ): ApiDispute = post("/disputes/$disputeId/vote", VoteIn(forReviewer))
+    ) {
+        post<RejectIn, Empty>("/reviews/$reviewId/reject", RejectIn(reason, proofRef))
+    }
 
     // ---------------------------------------------------------------- crews
 
@@ -311,15 +304,13 @@ object Api {
 
     fun lastWaiting(afterFailure: Boolean = false): List<ApiReview>? = last(WAITING, afterFailure)
 
-    fun lastDisputes(afterFailure: Boolean = false): List<ApiDispute>? = last(DISPUTES, afterFailure)
-
     fun lastCrews(afterFailure: Boolean = false): CrewList? = last(CREWS, afterFailure)
 
     fun lastBoard(afterFailure: Boolean = false): ApiBoard? = last(BOARD, afterFailure)
 
     fun lastApps(afterFailure: Boolean = false): AppsOut? = last(APPS, afterFailure)
 
-    /** How old a kept feed, review or dispute list may be and still be drawn first, online. */
+    /** How old a kept feed or review list may be and still be drawn first, online. */
     private const val SIX_HOURS_MS = 6 * 60 * 60 * 1000L
 
     /** Today's crews only: a crew list from yesterday names last night's nights as tonight's. */
@@ -334,8 +325,6 @@ object Api {
 
     fun recentWaiting(): List<ApiReview>? = recent(WAITING, SIX_HOURS_MS, sameDay = false)
 
-    fun recentDisputes(): List<ApiDispute>? = recent(DISPUTES, SIX_HOURS_MS, sameDay = false)
-
     fun recentMyPosts(): List<ApiMyPost>? = recent(MY_POSTS, SIX_HOURS_MS, sameDay = false)
 
     /** The tab counts of today; a count from yesterday would badge work that is already done. */
@@ -345,7 +334,6 @@ object Api {
     private const val MY_POSTS = "/feed/posts/mine"
     private const val MY_REVIEWS = "/reviews/mine"
     private const val WAITING = "/reviews/waiting"
-    private const val DISPUTES = "/disputes"
     private const val CREWS = "/crews"
     private const val BOARD = "/board"
     internal const val PROFILE = "/me/profile"

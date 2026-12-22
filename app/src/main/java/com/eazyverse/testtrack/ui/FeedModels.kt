@@ -19,8 +19,7 @@ enum class FeedTab(
     /**
      * Anything waiting on a decision from this account.
      *
-     * Reviews of your own apps, and cases between two other people you are eligible to help
-     * decide. One tab because from the reader's side it is one errand: somebody is waiting.
+     * Reviews of your own apps, to accept or refuse.
      */
     WAITING("To check"),
 }
@@ -131,15 +130,14 @@ object FeedRules {
     const val SHORT_DESC_MAX = 80
     const val FULL_DESC_MAX = 4000
 
-    /** Members who decide a refused review, and what each is paid (rules.JURORS, rules.JUROR_FEE). */
-    const val JURORS = 3
-    const val JUROR_FEE = 5
+    /** How long a reviewer has to answer a refusal, before the team decides (rules.ANSWER_HOURS). */
+    const val ANSWER_HOURS = 24
 
     /**
-     * What a dispute costs whoever loses it (rules.stake). The owner holds it while the members
-     * decide; a reviewer who loses pays it to them instead of being paid for the review.
+     * The most a refused review costs whoever the team decides against (rules.stake). The owner's is
+     * held until then.
      */
-    const val STAKE = JURORS * JUROR_FEE
+    const val STAKE = 15
 
     /** What a new account starts with, once per account and installation (rules.STARTER_TIX). */
     const val STARTER_TIX = 120

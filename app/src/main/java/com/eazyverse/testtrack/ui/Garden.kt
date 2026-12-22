@@ -250,7 +250,7 @@ fun Modifier.tileFrame(
 /**
  * One answer of a few side by side, such as the Ask page's Stars, Written and Detailed: a hairline
  * tile, or when [selected] the soft accent wash with no line, the way a picker marks its chosen row.
- * Picked as a radio button; untappable when not [enabled], and faded too unless not [fadeWhenOff].
+ * Picked as a radio button; untappable when not [enabled], and faded too.
  *
  * [fill] and [line] are the ground and the line while not chosen, [chosenFill] and [chosenLine]
  * once chosen, such as the review counts' bare unchosen chips or a two-answer question's tile
@@ -265,7 +265,6 @@ fun Modifier.choiceTile(
     line: Color = Tt.colors.cardLine,
     chosenFill: Color = Tt.colors.leafAccentSoft,
     chosenLine: Color = Color.Transparent,
-    fadeWhenOff: Boolean = true,
     onClick: () -> Unit,
 ): Modifier =
     this
@@ -273,13 +272,12 @@ fun Modifier.choiceTile(
         .background(if (selected) chosenFill else fill)
         .border(1.dp, if (selected) chosenLine else line, shape)
         .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
-        .then(if (enabled || !fadeWhenOff) Modifier else Modifier.alpha(DISABLED_ALPHA))
+        .then(if (enabled) Modifier else Modifier.alpha(DISABLED_ALPHA))
 
 /**
  * One answer of a few side by side, drawn on [choiceTile]: an 18dp icon, the [name] and a quiet
  * [line] under it, 12 inside. Chosen, the name goes bold in the selected ink and a check sits 11
- * from the top right corner. [dim] fades it once another answer is the one that counts; [fadeWhenOff]
- * false keeps it at full strength while not [enabled], such as a vote that is being sent.
+ * from the top right corner.
  */
 @Composable
 fun ChoiceTile(
@@ -289,15 +287,12 @@ fun ChoiceTile(
     selected: Boolean,
     enabled: Boolean,
     modifier: Modifier = Modifier,
-    dim: Boolean = false,
-    fadeWhenOff: Boolean = true,
     onClick: () -> Unit,
 ) {
     val t = Tt.colors
     Box(
         modifier
-            .alpha(if (dim && !selected) 0.45f else 1f)
-            .choiceTile(selected, enabled, fadeWhenOff = fadeWhenOff, onClick = onClick),
+            .choiceTile(selected, enabled, onClick = onClick),
     ) {
         Column(Modifier.fillMaxWidth().padding(12.dp)) {
             Icon(icon, null, Modifier.size(18.dp), tint = t.tileInk)

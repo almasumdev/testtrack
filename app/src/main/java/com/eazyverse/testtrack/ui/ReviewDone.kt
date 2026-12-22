@@ -32,12 +32,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.CircleX
+import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.Smartphone
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.domain.AfterRefusal
+import com.eazyverse.testtrack.domain.leftToAnswer
 import com.eazyverse.testtrack.ui.theme.Tt
+import java.time.Instant
 
 /*
  * The review page's ends that are not a step. Sent and decided reviews are a chat thread
@@ -53,6 +56,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
 internal fun ReviewDone(
     job: ReviewJob,
     room: Dp,
+    now: Instant = Instant.now(),
 ) {
     val state = job.review.state
     if (job.requestClosed) {
@@ -60,7 +64,7 @@ internal fun ReviewDone(
         return
     }
     if (state != "abandoned" && state != "expired") {
-        ReviewWaitThread(job)
+        ReviewWaitThread(job, now)
         return
     }
     val (prop, title) = if (state == "abandoned") Prop.Flag to "Given up" else Prop.Clock to "Ran out"
@@ -149,11 +153,16 @@ internal fun WaitFoot(
     busy: Boolean,
     onDone: () -> Unit,
     onAnswer: () -> Unit,
+    now: Instant = Instant.now(),
 ) {
     val state = job.review.state
+    val after = job.afterRefusal(now)
     val hint: Pair<ImageVector, String>? =
         when {
-            job.canReply -> Lucide.MessageSquare to "You can answer once. The members see it."
+            after is AfterRefusal.Answering ->
+                Lucide.Clock to (after.leftToAnswer(now) ?: "You can answer once") + ". Then the TestTrack team decides."
+            after is AfterRefusal.Deciding && after.answered -> Lucide.Hourglass to "Your answer is in. We'll tell you how it ends."
+            after is AfterRefusal.Deciding -> Lucide.Hourglass to "The time to answer is over. We'll tell you how it ends."
             state == "submitted" && job.live && !job.noBox ->
                 Lucide.Smartphone to "Keep the app installed. If they don't answer, we check after a day and pay you."
             state == "submitted" -> Lucide.Hourglass to "${job.reward} tix once it's accepted."
@@ -171,7 +180,7 @@ internal fun WaitFoot(
         )
         Spacer(Modifier.height(10.dp))
     }
-    if (job.canReply) {
+    if (after is AfterRefusal.Answering) {
         Primary("Answer the developer", busy = busy, onClick = onAnswer)
     } else {
         Primary("Done", onClick = onDone)

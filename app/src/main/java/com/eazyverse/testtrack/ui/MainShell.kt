@@ -398,7 +398,7 @@ fun MainShell(
             addExpanded = adding,
             counts =
                 counts.actions?.let {
-                    mapOf(MainTab.CIRCLE to it.circle, MainTab.GROUPS to it.crew, MainTab.APPS to it.apps)
+                    mapOf(MainTab.CIRCLE to it.circleHere, MainTab.GROUPS to it.crew, MainTab.APPS to it.apps)
                 } ?: emptyMap(),
             dots = if (counts.crewChat > 0) setOf(MainTab.GROUPS) else emptySet(),
         )

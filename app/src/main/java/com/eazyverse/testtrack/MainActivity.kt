@@ -72,8 +72,8 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
 class MainActivity : ComponentActivity() {
-    /** Set when a crew notification was tapped, until the shell has switched to the Crew tab. */
-    private val openCrew = mutableStateOf(false)
+    /** Set when a notification was tapped, until the shell has switched to its tab. */
+    private val tapped = TappedNote()
 
     /** Set when a chat notification was tapped, to the crew it is about, until its chat is open. */
     private val openChat = mutableStateOf<String?>(null)
@@ -116,7 +116,8 @@ class MainActivity : ComponentActivity() {
         // The last update decision proven online, until Play answers in onStart. Here rather than in
         // App because it reads Session, which is only loaded now.
         AppUpdateService.applyCachedDecision()
-        openCrew.value = intent?.getBooleanExtra(EXTRA_OPEN_CREW, false) == true
+        // A rotation or restore must not go back to the tab a note asked for before.
+        if (savedInstanceState == null) tapped.read(intent)
         // Debug builds only: `--es debug_invite ABCD2345` stands in for an install from that invite.
         val debugInvite = if (BuildConfig.DEBUG && savedInstanceState == null) intent?.getStringExtra("debug_invite") else null
         if (debugInvite != null) InstallInvite.debugSet(this, debugInvite)
@@ -141,7 +142,7 @@ class MainActivity : ComponentActivity() {
                         }
                         if (Config.isConfigured) {
                             AppNav(
-                                openCrew,
+                                tapped,
                                 updateOffer(updateLauncher, ::openPlayStoreListing),
                                 openChat,
                             )
@@ -253,15 +254,12 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        if (intent.getBooleanExtra(EXTRA_OPEN_CREW, false)) openCrew.value = true
+        tapped.read(intent)
         intent.getStringExtra(EXTRA_OPEN_CHAT)?.let { openChat.value = it }
         intent.removeExtra(EXTRA_OPEN_CHAT)
     }
 
     companion object {
-        /** A crew notification was tapped: open the Crew tab. */
-        const val EXTRA_OPEN_CREW = "openCrew"
-
         /** A chat notification was tapped: open that crew's chat. */
         const val EXTRA_OPEN_CHAT = "openChat"
 
@@ -275,7 +273,7 @@ class MainActivity : ComponentActivity() {
                     .setAction(Intent.ACTION_MAIN)
                     .addCategory(Intent.CATEGORY_LAUNCHER)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            if (openCrew) intent.putExtra(EXTRA_OPEN_CREW, true)
+            if (openCrew) intent.putExtra(TappedNote.EXTRA_OPEN_CREW, true)
             runCatching { context.startActivity(intent) }
         }
     }
@@ -306,15 +304,14 @@ private fun NotConfigured() {
 
 @Composable
 fun AppNav(
-    openCrew: MutableState<Boolean> = remember { mutableStateOf(false) },
+    /** The tab a tapped notification asked for; the seat screen's Open Circle sets it too. */
+    tapped: TappedNote = remember { TappedNote() },
     /** An optional update, for the header's button and Settings; null when Play has none. */
     update: UpdateOffer? = null,
     /** The crew whose chat a tapped notification asked for. */
     openChat: MutableState<String?> = remember { mutableStateOf(null) },
 ) {
     val nav = rememberNavController()
-    // Set by the seat screen's Open Circle, read by the shell once it is back on screen.
-    val openCircle = remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
 
     /**
@@ -360,9 +357,10 @@ fun AppNav(
         onAsking = { restartAsking = it },
         mayAsk = here?.destination?.route.let { it == Routes.HOME || it == Routes.SETTINGS },
     ) {
-        AppPages(nav, start, openCrew, openCircle, restartAsking = { restartAsking }, onSignOut = signOut)
+        AppPages(nav, start, tapped.crew, tapped.circle, restartAsking = { restartAsking }, onSignOut = signOut)
     }
     OpenChatOnTap(nav, openChat)
+    OpenCircleOnTap(nav, tapped)
 }
 
 /** Every page, each handed what it needs from [AppNav]. */

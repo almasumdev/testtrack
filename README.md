@@ -41,7 +41,6 @@ A 16-minute walkthrough of the whole app, with English and Bangla audio and Engl
 - [8:41 Review an app](https://youtu.be/BSmBx1EicRE?t=521)
 - [10:49 Ask for feedback](https://youtu.be/BSmBx1EicRE?t=649)
 - [11:52 To check](https://youtu.be/BSmBx1EicRE?t=712)
-- [12:52 Disputes](https://youtu.be/BSmBx1EicRE?t=772)
 - [14:13 Invite a developer](https://youtu.be/BSmBx1EicRE?t=853)
 - [15:22 Settings and help](https://youtu.be/BSmBx1EicRE?t=922)
 
@@ -73,8 +72,8 @@ drop away.
 **Feedback.** Opening an app every day satisfies Google, but it doesn't tell you whether the app
 is any good. In the Circle you can ask other developers to actually use your app and write to you
 about it: what worked, what confused them, what broke. Each piece of feedback comes with a
-screenshot from inside the app, so you can see it was really used. You approve it, or raise a
-dispute that other members settle.
+screenshot from inside the app, so you can see it was really used. You approve it, or refuse
+it. The reviewer can answer a refusal, then the TestTrack team decides.
 
 **Tix.** Taking a seat in a crew and asking for feedback both cost tix, the app's own credit. You
 earn tix by giving feedback to others. Nothing is bought with money, and nobody can buy their way
@@ -89,7 +88,7 @@ past doing the work.
 - **You hear from people who build apps.** Feedback comes from other developers, who know the
   difference between a bug and a preference and tend to say which one they found.
 - **It stays honest.** Visits are measured by Android, reports need two members to agree, and
-  disputes go to members who weren't involved.
+  the TestTrack team decides on refused feedback.
 
 ## Where it's available
 
@@ -101,7 +100,7 @@ you through.
 ## Privacy
 
 Screenshots and profile pictures are stored on TestTrack's servers. A screenshot is seen by the
-owner of the app it is about, and if it is disputed, by a few reviewers and the team, so check
+owner of the app it is about, and if it is refused, by the TestTrack team, so check
 what's in the picture before you send it. A crew visit sends how long the app was open and one
 picture of it.
 

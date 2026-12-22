@@ -109,7 +109,7 @@ class HudViewModel(
     /*
      * Level, exp and tix are only ever the server's arithmetic; nothing on the phone moves them.
      * So the header listens for the three things that do: a balance moving (earned, spent,
-     * refunded, paid out by a sweep or a dispute), an app open being counted, and a review being
+     * refunded, paid out by a sweep or a decision), an app open being counted, and a review being
      * accepted. Any of them, and it reads itself again, which is what plays the tix count up.
      */
     private val live =

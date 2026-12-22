@@ -5,7 +5,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
-import com.composables.icons.lucide.CheckCheck
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Coins
 import com.composables.icons.lucide.Hourglass
@@ -13,6 +12,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Scale
 import com.composables.icons.lucide.Smartphone
 import com.composables.icons.lucide.Wallet
+import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.instantOf
 import java.time.Instant
@@ -27,7 +27,10 @@ import java.time.ZoneId
 
 /** The thread for a review in submitted, disputed, approved or rejected. */
 @Composable
-internal fun ReviewWaitThread(job: ReviewJob) {
+internal fun ReviewWaitThread(
+    job: ReviewJob,
+    now: Instant = Instant.now(),
+) {
     val review = job.review
     val developer = ThreadApp(job.post.packageName, job.post.appName, job.post.icon)
     val zone = ZoneId.systemDefault()
@@ -38,7 +41,7 @@ internal fun ReviewWaitThread(job: ReviewJob) {
     val again = review.recheckedRef.isNotBlank()
     val updated = review.firstProofRef.isNotBlank()
     val updatedAt = instantOf(review.proofUpdatedAt)
-    // Not found on Play, and no new screenshot came in time: refused without a dispute.
+    // Not found on Play, and no new screenshot came in time: refused without the team.
     val unproven = review.state == "rejected" && asked != null && !again
     val refused = !unproven && (review.reason.isNotBlank() || review.ownerProofRef.isNotBlank())
     // Sending a new screenshot moves the sent time, so a thread with one starts on the ask's day.
@@ -87,7 +90,7 @@ internal fun ReviewWaitThread(job: ReviewJob) {
                 time = "New, " + sentAt(sent, hour24).replaceFirstChar { it.lowercase() },
             )
         }
-        // The refusal is only timed while the members decide: deciding moves the time it carries.
+        // The refusal is only timed until the team decides: deciding moves the time it carries.
         val refusedAt = if (review.state == "disputed") instantOf(review.decidedAt) else null
         if (refused) {
             val before = if (again) sent else first
@@ -108,16 +111,24 @@ internal fun ReviewWaitThread(job: ReviewJob) {
             "submitted" -> SubmittedNote(job)
             "disputed" -> {
                 val stake = "${FeedRules.STAKE} tix"
+                val next = strong("If the team sides with the developer, you are not paid and lose up to $stake.", stake)
+                val deciding = job.afterRefusal(now) is AfterRefusal.Deciding
                 ThreadNote(
-                    noteText("Refused. ${FeedRules.JURORS} members decide"),
+                    noteText(if (deciding) "Refused" else "Refused. You can answer once"),
                     NoteTone.WARN,
                     Lucide.Scale,
-                    more = strong("If they side with the developer, you pay $stake.", stake),
-                    moreTitle = "What happens now",
+                    more = next.takeUnless { deciding },
+                    moreTitle = "What happens next",
                 )
-                if (answer.isNotEmpty()) {
-                    ThreadGroup(answer, side = ThreadSide.RIGHT, sent = true, time = answeredAt)
-                    ThreadNote(noteText("Answer sent"), NoteTone.QUIET, Lucide.CheckCheck)
+                if (answer.isNotEmpty()) ThreadGroup(answer, side = ThreadSide.RIGHT, sent = true, time = answeredAt)
+                if (deciding) {
+                    ThreadNote(
+                        noteText("The TestTrack team is deciding"),
+                        NoteTone.QUIET,
+                        Lucide.Hourglass,
+                        more = next,
+                        moreTitle = "What happens next",
+                    )
                 }
             }
             "approved" -> {
@@ -145,7 +156,7 @@ internal fun ReviewWaitThread(job: ReviewJob) {
                         if (unproven) {
                             AnnotatedString("No new screenshot came in time, so it was not paid.")
                         } else {
-                            strong("The members sided with the developer. Their $fee fee came from your tix.", fee)
+                            strong("The TestTrack team sided with the developer. The fee is up to $fee.", fee)
                         },
                     moreTitle = "Why",
                 )

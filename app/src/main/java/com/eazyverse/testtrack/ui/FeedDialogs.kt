@@ -35,27 +35,27 @@ import com.eazyverse.testtrack.ui.theme.Tt
 /**
  * Refusing a review, which costs something, in a sheet over the review.
  *
- * The reason is required because it is the only thing three strangers will have to judge by: a
- * refusal with no account of itself asks them to guess, and one of the two people involved pays
- * for that guess. Ticking what was missing is enough; with nothing ticked, a few words are.
+ * The reason is required because the reviewer answers it and the team decides by it: a refusal
+ * with no account of itself asks them to guess, and one of the two people involved pays for that. Ticking what was missing is enough; with nothing ticked, a few words are.
  */
 @Composable
 fun FeedRefuseSheet(
     onRefuse: (String, Uri?) -> Unit,
     onDismiss: () -> Unit,
-    /** What refusing holds from the owner until the members decide. */
+    /** What refusing holds from the owner until the team decides. */
     stake: Int = FeedRules.STAKE,
     /** Characters of text the request asked for, which adds the text's own problems to tick. */
     needsChars: Int = 0,
 ) {
     var reason by remember { mutableStateOf("") }
-    // What was missing, ticked: the members see these first, then any words of the owner's own.
+    // What was missing, ticked: the team sees these first, then any words of the owner's own.
     val problems = remember(needsChars) { refuseProblems(needsChars) }
     var ticked by remember { mutableStateOf(emptySet<String>()) }
     var picture by remember { mutableStateOf<Uri?>(null) }
     val sent = (problems.filter { it in ticked } + listOfNotNull(reason.trim().ifBlank { null })).joinToString(". ")
     val enough = ticked.isNotEmpty() || reason.trim().length >= REFUSE_MIN_CHARS
     val pick = rememberImagePicker { uri -> if (uri != null) picture = uri }
+    val hours = "${FeedRules.ANSWER_HOURS} hours"
     val t = Tt.colors
     PickerSheet(
         title = "Refuse this review?",
@@ -66,12 +66,13 @@ fun FeedRefuseSheet(
     ) { close ->
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 18.dp)) {
             InfoLine(
-                strong("$stake tix are held from you until ${FeedRules.JURORS.words()} members decide.", "$stake tix"),
+                strong("$stake tix are held from you until the TestTrack team decides.", "$stake tix"),
                 icon = Lucide.Lock,
                 info =
                     strong(
-                        "If they agree with you, the tix come back and the slot opens again. If not, the reviewer is paid " +
-                            "and your $stake tix pay the members.",
+                        "The reviewer has $hours to answer. Then the team decides. If they agree with you, the tix come " +
+                            "back and the slot opens again. If not, the reviewer is paid and you pay up to $stake tix.",
+                        hours,
                     ),
                 infoTitle = "What refusing starts",
                 infoLook = InfoDotLook.ACCENT,
@@ -111,7 +112,7 @@ fun FeedRefuseSheet(
                 maxLength = FeedRules.REFUSE_MAX,
             )
             Spacer(Modifier.height(10.dp))
-            // Shown to the three members beside the reviewer's own: the Play page with no review on it.
+            // Shown to the team beside the reviewer's own: the Play page with no review on it.
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 RowPill(
                     if (picture == null) "Add your screenshot" else "Change your screenshot",
@@ -135,7 +136,7 @@ fun FeedRefuseSheet(
 
 /**
  * The app's own floor for a refusal's reason, which the server does not set: enough words for
- * three strangers to judge by.
+ * the team to decide by.
  */
 private const val REFUSE_MIN_CHARS = 15
 

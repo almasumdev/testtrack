@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.Evidence
 import com.eazyverse.testtrack.domain.RequestReview
 import com.eazyverse.testtrack.domain.Waiting
@@ -104,10 +105,11 @@ class ReviewCheckTest {
     }
 
     @Test
-    fun `a refused review may be answered once, and the members see both sides`() {
-        assertTrue(ReviewJob(post(), review("disputed")).canReply)
-        assertFalse(ReviewJob(post(), review("disputed").copy(repliedAt = "2026-11-07T10:00:00+00:00")).canReply)
-        assertFalse(ReviewJob(post(), review("submitted")).canReply)
+    fun `a refused review may be answered once, then the team decides`() {
+        assertEquals(AfterRefusal.Answering(null), ReviewJob(post(), review("disputed")).afterRefusal())
+        val answered = review("disputed").copy(repliedAt = "2026-11-07T10:00:00+00:00")
+        assertEquals(AfterRefusal.Deciding(answered = true), ReviewJob(post(), answered).afterRefusal())
+        assertEquals(AfterRefusal.None, ReviewJob(post(), review("submitted")).afterRefusal())
 
         assertTrue(Evidence().isEmpty)
         assertFalse(Evidence(ownerProofRef = "8b2d6e41-5a3c-4f7e-b1d9-0c6a4e2f9b35").isEmpty)

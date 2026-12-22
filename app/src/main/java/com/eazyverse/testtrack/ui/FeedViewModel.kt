@@ -7,7 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eazyverse.testtrack.domain.Case
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.net.Api
@@ -27,7 +26,6 @@ import com.eazyverse.testtrack.viewmodel.LiveReload
 import com.eazyverse.testtrack.viewmodel.PhoneChecks
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.attempt
-import com.eazyverse.testtrack.viewmodel.caseOf
 import com.eazyverse.testtrack.viewmodel.feedPartsFor
 import com.eazyverse.testtrack.viewmodel.firstFailure
 import com.eazyverse.testtrack.viewmodel.keepOnFailure
@@ -44,7 +42,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Circle's server-backed lists and actions. Reviews, verdicts and tix stay server-authoritative. */
+/** Circle's server-backed lists and actions. Reviews, decisions and tix stay server-authoritative. */
 class FeedViewModel : ViewModel() {
     var tab by mutableStateOf(FeedTab.FEEDBACK)
         private set
@@ -121,7 +119,7 @@ class FeedViewModel : ViewModel() {
         tab = next
     }
 
-    /** The review or case last decided, by id, so its page knows to close. */
+    /** The review last decided, by id, so its page knows to close. */
     var decided by mutableStateOf<String?>(null)
         private set
 
@@ -129,15 +127,8 @@ class FeedViewModel : ViewModel() {
     var waiting by mutableStateOf<List<Waiting>>(emptyList())
         private set
 
-    /** Cases this account is eligible to help decide. */
-    var disputes by mutableStateOf<List<Case>>(emptyList())
-        private set
-
     var busy by mutableStateOf(false)
         private set
-
-    /** How many decisions are owed, for the badge on the tab. */
-    val owed: Int get() = waiting.size + disputes.size
 
     /** Which app a waiting review is of, since a review only carries the post's id. */
     fun appNameFor(postId: String): String = known.firstOrNull { it.id == postId }?.appName ?: "Your app"
@@ -147,9 +138,8 @@ class FeedViewModel : ViewModel() {
     /** My reviews shimmer only with nothing kept and no answer yet; a kept copy, any age, shows at once. */
     val mineLoading: Boolean get() = !signedOut && mine.isEmpty() && !hasAnswer(FeedPart.MINE)
 
-    /** To check, likewise: shimmer only while both lists are empty and not yet answered. */
-    val waitingLoading: Boolean
-        get() = !signedOut && waiting.isEmpty() && disputes.isEmpty() && !(hasAnswer(FeedPart.WAITING) && hasAnswer(FeedPart.DISPUTES))
+    /** To check, likewise: shimmer only while the list is empty and not yet answered. */
+    val waitingLoading: Boolean get() = !signedOut && waiting.isEmpty() && !hasAnswer(FeedPart.WAITING)
 
     /** This account's own requests for feedback, with what each has had. */
     var requests by mutableStateOf<List<Request>>(emptyList())
@@ -186,7 +176,6 @@ class FeedViewModel : ViewModel() {
         if (FeedPart.WAITING !in answers && waiting.isEmpty()) {
             kept.waiting?.let { waiting = it.map { r -> waitingOf(r, known, ::appNameFor) } }
         }
-        if (FeedPart.DISPUTES !in answers && disputes.isEmpty()) kept.disputes?.let { disputes = it.map(::caseOf) }
         if (FeedPart.REQUESTS !in answers && requests.isEmpty()) kept.requests?.let { requests = it.map(::requestOf) }
     }
 
@@ -270,10 +259,6 @@ class FeedViewModel : ViewModel() {
                 namesReady(it, page)
                 if (answers.took(FeedPart.WAITING, load)) waiting = it.map { w -> waitingOf(w, known, ::appNameFor) }
             }
-        val cases =
-            personal(named && FeedPart.DISPUTES in parts, { Api.disputes() }) {
-                if (answers.took(FeedPart.DISPUTES, load)) disputes = it.map(::caseOf)
-            }
         val mineOwn =
             personal(named && FeedPart.REQUESTS in parts, { Api.myPosts() }) {
                 if (answers.took(FeedPart.REQUESTS, load)) requests = it.map(::requestOf)
@@ -292,14 +277,12 @@ class FeedViewModel : ViewModel() {
         if (!named) {
             mine = emptyList()
             waiting = emptyList()
-            disputes = emptyList()
             requests = emptyList()
         }
         val reviewsResult = reviews?.await()
         val owedResult = owed?.await()
-        val casesResult = cases?.await()
         val mineOwnResult = mineOwn?.await()
-        firstFailure(pageResult, reviewsResult, owedResult, casesResult, mineOwnResult)?.let { throw it }
+        firstFailure(pageResult, reviewsResult, owedResult, mineOwnResult)?.let { throw it }
     }
 
     /** One personal list, fetched and applied on its own the moment its answer lands; null when not asked for. */
@@ -340,12 +323,12 @@ class FeedViewModel : ViewModel() {
         ReviewMoment.noteAccepted(context, reviews.filter { it.state == "approved" }.map { it.id }.toSet())
     }
 
-    // The feed's own events, and yours: reviews of your posts, verdicts on yours, tix.
+    // The feed's own events, and yours: reviews of your posts, decisions on yours, tix.
     private val live =
         LiveReload("circle", viewModelScope, every = LiveReload.SAFETY_NET_MS) { it.channel == "feed" || it.channel.startsWith("user:") }
 
     /**
-     * The same news for a review, case or request opened on its own page, which borrows this
+     * The same news for a review or request opened on its own page, which borrows this
      * model. Its own listener rather than Circle's, so leaving one page and arriving at the other
      * cannot stop the one that has just started.
      */
@@ -457,8 +440,8 @@ class FeedViewModel : ViewModel() {
     /**
      * One decision, one reload, one place failure is handled.
      *
-     * Reloaded rather than patched, because a vote can close a case and a case closing moves
-     * somebody's tix, and neither of those is one row on this screen.
+     * Reloaded rather than patched, because a decision moves tix and the request's own count,
+     * and neither of those is one row on this screen.
      */
     internal fun decide(
         context: Context,

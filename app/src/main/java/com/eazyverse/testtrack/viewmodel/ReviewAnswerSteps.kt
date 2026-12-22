@@ -12,7 +12,10 @@ import java.io.IOException
 
 // The review page's answers that end or reshape the reviewer's part, beside the view model.
 
-/** The reviewer's one answer to a refusal: words, a picture, or both. */
+/**
+ * The reviewer's one answer to a refusal: words, a picture, or both. Too late, or already decided,
+ * the server says so and the review is read again, so the page stops offering an answer.
+ */
 fun ReviewViewModel.reply(
     activity: Activity,
     text: String,
@@ -20,7 +23,20 @@ fun ReviewViewModel.reply(
 ) {
     val current = job ?: return
     run(waits = true, onOffline = { Snacks.offline { reply(activity, text, picture) } }) {
-        keep(current.copy(review = replyWithPicture(activity, current, text, picture)))
+        val answered =
+            try {
+                replyWithPicture(activity, current, text, picture)
+            } catch (e: ApiError) {
+                if (e.status != 409) throw e
+                val over = e.code == ANSWER_OVER
+                // The page moves on at once, even when the fresh read below does not get through.
+                if (over) keep(current.copy(review = current.review.copy(answerUntil = null)))
+                refreshReview(current)
+                if (!over) throw e
+                Snacks.error("The time to answer is over. The TestTrack team decides now.")
+                return@run
+            }
+        keep(current.copy(review = answered))
     }
 }
 
@@ -55,6 +71,9 @@ fun ReviewViewModel.report(
         }
     }
 }
+
+/** The 409 code for an answer sent after its 24 hours. */
+private const val ANSWER_OVER = "answer_over"
 
 /** The 409 reasons that mean this tester has no "can't install" report left on this request. */
 private val SPENT_REPORTS = setOf("report_limit", "already_reported")

@@ -7,6 +7,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.eazyverse.testtrack.MainActivity
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.TappedNote
 import com.eazyverse.testtrack.domain.ChatSignals
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
@@ -85,7 +86,7 @@ class PushService : FirebaseMessagingService() {
             Intent(this, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
                 // A private test lives on the Crew tab too: an invite, an answer, or testing that stopped.
-                if (data["kind"] == "crew" || data["kind"] == "private") putExtra(MainActivity.EXTRA_OPEN_CREW, true)
+                if (data["kind"] == "crew" || data["kind"] == "private") putExtra(TappedNote.EXTRA_OPEN_CREW, true)
             }
         // One slot per thing it is about, so a note about one crew replaces the last one about
         // it rather than stacking, and does not overwrite one about another.

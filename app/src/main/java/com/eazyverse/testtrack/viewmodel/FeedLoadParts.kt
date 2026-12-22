@@ -5,7 +5,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiCache
-import com.eazyverse.testtrack.net.ApiDispute
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiMyPost
 import com.eazyverse.testtrack.net.ApiReview
@@ -20,7 +19,7 @@ import kotlinx.coroutines.CancellationException
  */
 
 /** One list on the Circle tab, fetched and replaced on its own. */
-enum class FeedPart { POSTS, MINE, WAITING, REQUESTS, DISPUTES }
+enum class FeedPart { POSTS, MINE, WAITING, REQUESTS }
 
 /**
  * What a window of news from the socket means for Circle's lists.
@@ -29,7 +28,8 @@ enum class FeedPart { POSTS, MINE, WAITING, REQUESTS, DISPUTES }
  * anything, so they refetch everything. A post changing is the feed, and also the requests when it
  * is one of yours. A review changing is Mine, the reviews waiting on you and your requests' counts,
  * and the feed too: a post's myState, which decides the Feedback list, follows the reader's review.
- * A case changing is the cases, whether the server says so on the feed or on your own channel. Tix moving is not a list here, and anything unknown is ignored.
+ * A refusal moving on (dispute.*, on your own channel only as one of its two sides) is Mine and your
+ * requests. Tix moving is not a list here, and anything unknown is ignored.
  */
 fun feedPartsFor(
     events: List<Live.Event>,
@@ -45,8 +45,8 @@ fun feedPartsFor(
             }
             event.channel.startsWith("user:") && event.type.startsWith("review.") ->
                 parts += setOf(FeedPart.POSTS, FeedPart.MINE, FeedPart.WAITING, FeedPart.REQUESTS)
-            (event.channel == "feed" || event.channel.startsWith("user:")) && event.type.startsWith("dispute.") ->
-                parts += FeedPart.DISPUTES
+            event.channel.startsWith("user:") && event.type.startsWith("dispute.") ->
+                parts += setOf(FeedPart.MINE, FeedPart.REQUESTS)
         }
     }
     return parts
@@ -97,7 +97,6 @@ class FeedKept(
     val showPosts: Boolean,
     val mine: List<ApiReview>?,
     val waiting: List<ApiReview>?,
-    val disputes: List<ApiDispute>?,
     val requests: List<ApiMyPost>?,
 ) {
     companion object {
@@ -111,7 +110,6 @@ class FeedKept(
                 afterFailure || !ApiCache.online(),
                 if (signedIn) Api.lastMyReviews(true) else null,
                 if (signedIn) Api.lastWaiting(true) else null,
-                if (signedIn) Api.lastDisputes(true) else null,
                 when {
                     !signedIn -> null
                     afterFailure -> Api.lastMyPosts(true)

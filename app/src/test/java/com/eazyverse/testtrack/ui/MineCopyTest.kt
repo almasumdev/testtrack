@@ -85,8 +85,23 @@ class MineCopyTest {
         val sent = row.copy(state = "submitted", submittedAt = "2026-11-09T07:00:00Z")
         assertEquals("Sent on Nov 9", mineWaitNote(sent, zone))
         assertEquals("Sent here, so it pays half", mineWaitNote(sent.copy(noBox = true), zone))
-        assertEquals("You asked for a second look", mineWaitNote(sent.copy(state = "disputed"), zone))
         assertEquals("With the developer", mineWaitingWith(sent))
-        assertEquals("Members are deciding", mineWaitingWith(sent.copy(state = "disputed")))
+    }
+
+    @Test
+    fun a_refused_review_says_the_time_to_answer_then_that_the_team_decides() {
+        val now = Instant.parse("2026-12-22T10:00:00Z")
+        val refused = row.copy(state = "disputed", answerUntil = "2026-12-23T09:30:00Z")
+        assertEquals("Refused, you can answer", mineWaitingWith(refused, now))
+        assertEquals("23h left to answer", mineWaitNote(refused, zone, now))
+        // An older server names no time.
+        val untimed = row.copy(state = "disputed")
+        assertEquals("Refused, you can answer", mineWaitingWith(untimed, now))
+        assertEquals("You can answer once", mineWaitNote(untimed, zone, now))
+
+        val over = refused.copy(answerUntil = null)
+        assertEquals("The team is deciding", mineWaitingWith(over, now))
+        assertEquals("The time to answer is over", mineWaitNote(over, zone, now))
+        assertEquals("Your answer is in", mineWaitNote(over.copy(answered = true), zone, now))
     }
 }

@@ -9,7 +9,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.domain.ANSWER_TIME_UNKNOWN
+import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.SlotHold
+import com.eazyverse.testtrack.domain.afterRefusalOf
 import com.eazyverse.testtrack.domain.slotHoldOf
 import java.time.Instant
 
@@ -62,7 +65,13 @@ data class MyReview(
     val restartAt: String? = null,
     /** It ended because its request closed, by its owner or by the team, not by the reviewer. */
     val requestClosed: Boolean = false,
+    /** Refused: whether the reviewer has answered, and until when they can (see [afterRefusalOf]). */
+    val answered: Boolean = false,
+    val answerUntil: String? = ANSWER_TIME_UNKNOWN,
 ) {
+    /** Whose turn it is on a refused one. */
+    fun afterRefusal(now: Instant = Instant.now()): AfterRefusal = afterRefusalOf(state, answered, answerUntil, now)
+
     fun slotHold(now: Instant = Instant.now()): SlotHold =
         if (state != "claimed" || held) {
             SlotHold.None
@@ -80,7 +89,7 @@ data class MyReview(
  */
 val InProgressStates = setOf("claimed", "installed", "used", "checking")
 
-/** Sent, and with the developer (or the members deciding a dispute). */
+/** Sent, and with the developer, or refused and not decided yet. */
 val PendingStates = setOf("submitted", "disputed")
 
 /** Decided, one way or the other. */

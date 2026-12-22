@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
@@ -34,7 +35,8 @@ import java.time.ZoneId
 /**
  * Shared by the countdown and primary action, and paused when the review is off screen. While a slot
  * is held (or a third start has to wait) it is watched too, but the time only moves on when that
- * changes what the page says, or the day does, so a running hour redraws nothing.
+ * changes what the page says, or the day does, so a running hour redraws nothing. The time left to
+ * answer a refusal moves on by the minute.
  */
 @Composable
 internal fun rememberReviewNow(job: ReviewJob?): State<Instant> {
@@ -43,11 +45,13 @@ internal fun rememberReviewNow(job: ReviewJob?): State<Instant> {
         value = Instant.now()
         val waiting = job?.waitingForDay == true
         val timed = job?.slotHold(value).let { it is SlotHold.Held || it is SlotHold.WaitUntil }
-        if (job == null || !(waiting || timed)) return@produceState
+        val answering = (job?.afterRefusal(value) as? AfterRefusal.Answering)?.until != null
+        if (job == null || !(waiting || timed || answering)) return@produceState
         owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             while (isActive) {
                 val next = Instant.now()
-                if (waiting || job.slotHold(next) != job.slotHold(value) || dayOf(next) != dayOf(value)) value = next
+                val turn = answering && (job.afterRefusal(next) != job.afterRefusal(value) || minuteOf(next) != minuteOf(value))
+                if (waiting || turn || job.slotHold(next) != job.slotHold(value) || dayOf(next) != dayOf(value)) value = next
                 delay(1000)
             }
         }
@@ -55,6 +59,8 @@ internal fun rememberReviewNow(job: ReviewJob?): State<Instant> {
 }
 
 private fun dayOf(at: Instant) = at.atZone(ZoneId.systemDefault()).toLocalDate()
+
+private fun minuteOf(at: Instant) = at.epochSecond / 60
 
 /** A time highlight on the page ground, with the exact local opening time directly below. */
 @Composable

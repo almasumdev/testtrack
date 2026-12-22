@@ -86,21 +86,21 @@ The poster pays, the reviewer earns, as now. What changes is when.
 reviewer submits  ->  owner has 2 days to approve or reject
                       approved      -> tix paid
                       no answer     -> auto approved after 2 days, tix paid
-                      rejected      -> held, and it goes to dispute
+                      rejected      -> held; the reviewer answers, the team decides
 ```
 
 **Auto-approval after two days is deliberate.** An owner who simply never looks would otherwise be
 able to keep every review for nothing, and the reviewer has already done the work.
 
-## Disputes
+## Refused reviews
 
-A rejection puts the tix on hold for both sides and sends it to three members who decide.
+Members no longer vote on these (22 December 2026): the TestTrack team decides, on the web panel.
 
-- **Three jurors, majority wins, final.** None of them shares a crew or a device with either side.
-- **Jurors earn tix**, which is what makes anybody do it. It becomes a thing to do in Circle,
-  under the To check tab.
-- **Only somebody who has finished a crew may judge.** Fourteen days is a bar a fresh account
-  cannot clear, which is what keeps an owner's alts off their own case.
+- **The reviewer answers first.** They have 24 hours to answer once, with words, a screenshot or
+  both. The server sends the end of that time as `answer_until`, and answers 409 `answer_over` after it.
+- **Then the team decides.** Whoever it decides against pays up to 15 tix. The owner's are held
+  from the refusal on.
+- **The owner can take it back** until the team has decided.
 
 ## The scam, and what stops it
 
@@ -140,8 +140,3 @@ All of it already exists for something else:
 | `UsageStatsManager` | the thirty seconds |
 | the overlay permission | the floating screenshot button |
 | `GroupGate` | testers-group membership |
-
-## Open
-
-- Whether a juror sees the reviewer's name, or only the evidence.
-- How many disputes one person may judge in a day.

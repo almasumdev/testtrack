@@ -53,7 +53,7 @@ class FeedbackAskTest {
     }
 
     @Test
-    fun `a refused review can be accepted only while the members are deciding`() {
+    fun `a refused review can be accepted only until the team has decided`() {
         assertTrue(RequestReview("r1", "disputed", outcome = "open").canAcceptLater)
         assertFalse(RequestReview("r1", "rejected", outcome = "upheld").canAcceptLater)
         assertFalse(RequestReview("r1", "approved", outcome = "accepted").canAcceptLater)

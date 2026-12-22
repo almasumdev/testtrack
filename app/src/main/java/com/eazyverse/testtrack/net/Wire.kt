@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.net
 
+import com.eazyverse.testtrack.domain.ANSWER_TIME_UNKNOWN
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
@@ -178,6 +179,8 @@ data class ApiOwnerReview(
     @SerialName("first_proof_ref") val firstProofRef: String = "",
     @SerialName("proof_updated_at") val proofUpdatedAt: String? = null,
     @SerialName("update_note") val updateNote: String = "",
+    /** As on [ApiReview]. */
+    @SerialName("answer_until") val answerUntil: String? = ANSWER_TIME_UNKNOWN,
 )
 
 /** A tester who could not install an app: one of the fixed reasons, and a note for "other". */
@@ -208,7 +211,10 @@ data class ApiActions(
     val circle: Int = 0,
     val apps: Int = 0,
     val parts: ApiActionParts = ApiActionParts(),
-)
+) {
+    /** What Circle has to do here. An older server also counts cases to judge, which the app no longer shows. */
+    val circleHere: Int get() = (circle - parts.casesToVote).coerceAtLeast(0)
+}
 
 /** The pieces each tab's number is made of. */
 @Serializable
@@ -306,6 +312,8 @@ data class ApiReview(
     val reply: String = "",
     @SerialName("reply_proof_ref") val replyProofRef: String = "",
     @SerialName("replied_at") val repliedAt: String? = null,
+    /** Refused and not answered: until when it can be. Null once that is over, left out by an older server. */
+    @SerialName("answer_until") val answerUntil: String? = ANSWER_TIME_UNKNOWN,
     // A reviewer's one swapped screenshot: the first one, when, and the note; can_update is theirs to use.
     @SerialName("first_proof_ref") val firstProofRef: String = "",
     @SerialName("proof_updated_at") val proofUpdatedAt: String? = null,
@@ -338,40 +346,6 @@ data class ApiReview(
     /** An ended hold only: "ok", "full" or "wait", and for "wait" until when. */
     @SerialName("can_restart") val canRestart: String? = null,
     @SerialName("restart_at") val restartAt: String? = null,
-)
-
-@Serializable
-data class ApiDispute(
-    val id: String,
-    @SerialName("review_id") val reviewId: String,
-    @SerialName("app_name") val appName: String,
-    val ask: String,
-    @SerialName("is_live") val isLive: Boolean,
-    @SerialName("proof_ref") val proofRef: String,
-    val written: String,
-    val reason: String,
-    val stake: Int,
-    @SerialName("votes_cast") val votesCast: Int,
-    @SerialName("votes_needed") val votesNeeded: Int,
-    val outcome: String,
-    @SerialName("package_name") val packageName: String = "",
-    val reward: Int = 0,
-    /** The app's icon as its owner's My apps has it; empty where it has none, or from an older server. */
-    val icon: String = "",
-    /** What the request asks for (stars, written or detailed) and the characters of text that takes. */
-    val feedback: String = "stars",
-    @SerialName("needs_chars") val needsChars: Int = 0,
-    @SerialName("text_use") val textUse: String? = null,
-    @SerialName("no_box") val noBox: Boolean = false,
-    @SerialName("rechecked_ref") val recheckedRef: String = "",
-    @SerialName("owner_proof_ref") val ownerProofRef: String = "",
-    val reply: String = "",
-    @SerialName("reply_proof_ref") val replyProofRef: String = "",
-)
-
-@Serializable
-data class VoteIn(
-    @SerialName("for_reviewer") val forReviewer: Boolean,
 )
 
 /**

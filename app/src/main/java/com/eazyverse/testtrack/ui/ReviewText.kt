@@ -15,8 +15,8 @@ import com.eazyverse.testtrack.ui.theme.Tt
  */
 
 /**
- * What losing a dispute costs the reviewer, said before the review starts: no pay for it, and the
- * members who decided paid from their tix, as the server settles it (moderation._settle).
+ * What losing a dispute costs the reviewer, said before the review starts: no pay for it, and
+ * a fee from their tix, as the server settles it (dispute_settle).
  */
 @Composable
 internal fun DisputeNote() {

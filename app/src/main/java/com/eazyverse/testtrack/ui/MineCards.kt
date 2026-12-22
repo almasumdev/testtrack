@@ -27,7 +27,8 @@ import com.composables.icons.lucide.CircleX
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.Users
+import com.composables.icons.lucide.MessageSquare
+import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -107,10 +108,11 @@ internal fun MineCard(
                     MineProgress(review, now)
                 }
                 in PendingStates -> {
-                    val disputed = review.state == "disputed"
-                    val tone = if (disputed) t.warn else t.accentInk
-                    MineLine2(if (disputed) Lucide.Users else Lucide.Hourglass, tone, mineWaitingWith(review), tone, MineLine)
-                    MineWaiting(review)
+                    val at = java.time.Instant.ofEpochMilli(now)
+                    val answering = review.afterRefusal(at) is AfterRefusal.Answering
+                    val tone = if (review.state == "disputed") t.warn else t.accentInk
+                    MineLine2(if (answering) Lucide.MessageSquare else Lucide.Hourglass, tone, mineWaitingWith(review, at), tone, MineLine)
+                    MineWaiting(review, at)
                 }
                 else -> {
                     val tone =
@@ -184,12 +186,15 @@ private fun MineProgress(
 
 /** The third line of a sent review: every hole punched, and a few words on how it was sent. */
 @Composable
-private fun MineWaiting(review: MyReview) {
+private fun MineWaiting(
+    review: MyReview,
+    now: java.time.Instant,
+) {
     Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         PunchDots(List(MINE_STEPS) { Punch.Done })
         Spacer(Modifier.width(7.dp))
         Text(
-            mineWaitNote(review),
+            mineWaitNote(review, now = now),
             Modifier.weight(1f),
             style = MineMetaQuiet,
             color = Tt.colors.text3,

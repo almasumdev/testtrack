@@ -1,9 +1,11 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.clockTime
 import com.eazyverse.testtrack.domain.closeTo
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.leftToAnswer
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.domain.timeLeft
 import java.time.Instant
@@ -60,15 +62,33 @@ private fun claimedLine(
 }
 
 /** Who has the review now, for one that is sent. */
-internal fun mineWaitingWith(review: MyReview): String = if (review.state == "disputed") "Members are deciding" else "With the developer"
+internal fun mineWaitingWith(
+    review: MyReview,
+    now: Instant = Instant.now(),
+): String =
+    when (review.afterRefusal(now)) {
+        AfterRefusal.None -> "With the developer"
+        is AfterRefusal.Answering -> "Refused, you can answer"
+        is AfterRefusal.Deciding -> "The team is deciding"
+    }
 
-/** The last line of a sent review: when it went, why it pays half, or what was asked for. */
+/** The last line of a sent review: when it went or why it pays half; refused, the time to answer. */
 internal fun mineWaitNote(
     review: MyReview,
     zone: ZoneId = ZoneId.systemDefault(),
+    now: Instant = Instant.now(),
+): String =
+    when (val after = review.afterRefusal(now)) {
+        AfterRefusal.None -> sentNote(review, zone)
+        is AfterRefusal.Answering -> after.leftToAnswer(now) ?: "You can answer once"
+        is AfterRefusal.Deciding -> if (after.answered) "Your answer is in" else "The time to answer is over"
+    }
+
+private fun sentNote(
+    review: MyReview,
+    zone: ZoneId,
 ): String =
     when {
-        review.state == "disputed" -> "You asked for a second look"
         review.noBox -> "Sent here, so it pays half"
         else -> mineDate(review.submittedAt, zone)?.let { "Sent on $it" } ?: "Sent"
     }

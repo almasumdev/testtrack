@@ -55,7 +55,7 @@ internal fun MeDebug(
 /** Every tone, as the design page shows them: offline stays until Back online replaces it. */
 private val DebugSnacks =
     listOf(
-        Snack("Refused. Three members will decide it."),
+        Snack("Refused. They have 24 hours to answer, then our team decides."),
         Snack("Accepted. Tania has been paid.", SnackTone.DONE),
         Snack(Snacks.OFFLINE_LINE, SnackTone.ERROR, SnackAction(Snacks.TRY_AGAIN) {}),
         Snack("You're offline. The chat catches up once you're back.", SnackTone.OFFLINE, sticky = true, key = "debug-offline"),

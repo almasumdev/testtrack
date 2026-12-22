@@ -15,7 +15,6 @@ import androidx.compose.ui.test.performTextInput
 import com.eazyverse.testtrack.ui.AppPickerSheet
 import com.eazyverse.testtrack.ui.AskScreen
 import com.eazyverse.testtrack.ui.AskViewModel
-import com.eazyverse.testtrack.ui.CaseCheck
 import com.eazyverse.testtrack.ui.FeedRefuseSheet
 import com.eazyverse.testtrack.ui.FeedTab
 import com.eazyverse.testtrack.ui.GroupSheetBody
@@ -293,15 +292,7 @@ class CircleVideoFramesTest {
         frame.write("refuse")
     }
 
-    @Test
-    fun f15_case() {
-        frame.show { Pushed { CaseCheck(s.case, proof = { LocalProof(shot("lift")) }) } }
-        frame.target("stands", text("The review stands", clickable = true))
-        frame.target("devRight", text("The developer is right", clickable = true))
-        frame.write("case")
-    }
-
-    /** To check: a review of one of yours, a case to help decide, and your own open request. */
+    /** To check: a review of one of yours. */
     @Test
     fun f17_toCheck() {
         val now = System.currentTimeMillis()
@@ -315,13 +306,11 @@ class CircleVideoFramesTest {
             .commit()
         val feed = feedWith(compose.activity, s.feed)
         feed.setState("waiting", listOf(s.weatherCheck(now)))
-        feed.setState("disputes", listOf(s.case))
         feed.setState("requests", listOf(s.focusRequest(now)))
         feed.setState("answered", true)
         feed.show(FeedTab.WAITING)
         frame.show { Ground { CircleShell(feed) } }
         frame.target("rowWeather", compose.onNode(hasText(s.weather.appName, substring = true) and hasClickAction()))
-        frame.target("rowCase", compose.onNode(hasText(s.lift.appName, substring = true) and hasClickAction()))
         frame.target("rowRequest", compose.onNode(hasText(s.focus.name, substring = true) and hasClickAction()))
         frame.write("toCheck")
     }

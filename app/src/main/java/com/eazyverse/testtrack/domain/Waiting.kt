@@ -79,39 +79,3 @@ fun closeTo(
     until: Long,
     now: Long,
 ): Boolean = until - now < 12 * HOUR
-
-/**
- * One case between two other people that this account can help decide.
- *
- * Carries what the developer said, because three strangers decide it on that sentence and one of
- * the two people involved pays for the decision.
- */
-data class Case(
-    val id: String,
-    val appName: String,
-    val reason: String,
-    val written: String = "",
-    val proofRef: String = "",
-    val stake: Int = 0,
-    val votesCast: Int = 0,
-    val votesNeeded: Int = 0,
-    val packageName: String = "",
-    /** What the review in dispute would pay. */
-    val reward: Int = 0,
-    val isLive: Boolean = true,
-    /** The app's icon as its owner's My apps has it; empty where it has none, or from an older server. */
-    val icon: String = "",
-    /** What the request asked for (stars, written or detailed), and the characters of text that takes. */
-    val feedback: String = "stars",
-    val needsChars: Int = 0,
-    /** Whether they used the ready-written review they were given: used, changed or own; null with none. */
-    val textUse: String? = null,
-    /** Sent in TestTrack because Play showed no review box: pays half. */
-    val noBox: Boolean = false,
-    /** The new screenshot sent after the owner could not find it on Play; blank for none. */
-    val recheckedRef: String = "",
-    /** The owner has asked once for a new screenshot; they may not again. */
-    val checked: Boolean = false,
-    /** What each side showed in the dispute, for the members deciding it. */
-    val evidence: Evidence = Evidence(),
-)

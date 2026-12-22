@@ -13,7 +13,7 @@ import org.junit.runner.RunWith
  * A proof screenshot reaches somebody entitled to it.
  *
  * Shipped broken: the image loader was given the plain client, which carries no token, so the
- * server refused every proof with a 401 and no screenshot ever showed, to owners or jurors. Needs
+ * server refused every proof with a 401 and no screenshot ever showed, to owners or reviewers. Needs
  * a seeded session that may see one proof (`access`, `refresh`, `proof` arguments).
  */
 @RunWith(AndroidJUnit4::class)

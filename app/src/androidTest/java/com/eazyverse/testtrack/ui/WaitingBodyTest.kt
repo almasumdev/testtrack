@@ -8,7 +8,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.eazyverse.testtrack.domain.Case
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.RequestReview
 import com.eazyverse.testtrack.domain.Waiting
@@ -20,12 +19,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * The two decisions an account can owe.
- *
- * Neither had a way in before this screen: every review approved itself after two days because
- * nothing could call approve, and every case sat open because nothing could vote. So the tests
- * that matter are that both buttons exist, reach the right call, and that refusing says what it
- * costs before it costs it.
+ * The decision an owner owes: accept a review of their app or refuse it. Both buttons exist and
+ * reach the right call, and refusing says what it costs before it costs it.
  */
 @RunWith(AndroidJUnit4::class)
 class WaitingBodyTest {
@@ -37,19 +32,6 @@ class WaitingBodyTest {
         written: String = "",
         proof: String = "",
     ) = Waiting(id = id, appName = "Nikosh Budget", written = written, proofRef = proof)
-
-    private fun dispute(
-        id: String = "d1",
-        cast: Int = 1,
-    ) = Case(
-        id = id,
-        appName = "Chalo Transit",
-        reason = "The screenshot is of a different app.",
-        written = "The search found nothing at all.",
-        stake = 15,
-        votesCast = cast,
-        votesNeeded = 3,
-    )
 
     @Test
     fun a_request_page_shows_each_review_and_offers_to_close_with_the_refund() {
@@ -86,7 +68,7 @@ class WaitingBodyTest {
     @Test
     fun an_account_with_nothing_owed_is_told_what_would_land_here() {
         compose.setContent {
-            TestTrackTheme { WaitingBody(reviews = emptyList(), disputes = emptyList()) }
+            TestTrackTheme { WaitingBody(reviews = emptyList()) }
         }
         compose.onNodeWithText("Nothing to check").assertIsDisplayed()
     }
@@ -124,59 +106,6 @@ class WaitingBodyTest {
     }
 
     @Test
-    fun a_case_votes_only_when_a_side_is_picked_and_sent() {
-        var voted: Boolean? = null
-        compose.setContent {
-            TestTrackTheme {
-                CaseCheck(dispute(), onVote = { voted = it })
-            }
-        }
-
-        compose.onNodeWithText("Chalo Transit").assertIsDisplayed()
-        compose.onNodeWithText("1 of 3 votes in").assertIsDisplayed()
-        compose.onNodeWithText("Send my vote").assertIsNotEnabled()
-
-        // A tap picks a side; nothing is counted until the vote is sent.
-        compose.onNodeWithText("The review stands").performClick()
-        assertNull(voted)
-        compose.onNodeWithText("The developer is right").performClick()
-        compose.onNodeWithText("Send my vote").performClick()
-        assertEquals(false, voted)
-    }
-
-    @Test
-    fun a_counted_vote_stays_on_the_page_and_says_what_it_waits_for() {
-        compose.setContent {
-            TestTrackTheme { CaseCheck(dispute(cast = 2), voted = true) }
-        }
-        compose.onNodeWithText("2 of 3 votes in").assertIsDisplayed()
-        compose.onNodeWithText("Waiting for one more vote", substring = true).assertIsDisplayed()
-        compose.onNodeWithText("Send my vote").assertDoesNotExist()
-    }
-
-    @Test
-    fun a_case_shows_what_the_developer_actually_said() {
-        // Three strangers decide it on this sentence, so hiding it would be asking them to guess.
-        compose.setContent {
-            TestTrackTheme { CaseCheck(dispute()) }
-        }
-        compose
-            .onNodeWithText("The screenshot is of a different app.", substring = true)
-            .assertIsDisplayed()
-    }
-
-    @Test
-    fun both_kinds_of_work_appear_under_their_own_heading() {
-        compose.setContent {
-            TestTrackTheme {
-                WaitingBody(reviews = listOf(review()), disputes = listOf(dispute()))
-            }
-        }
-        compose.onNodeWithText("Reviews of your apps").assertIsDisplayed()
-        compose.onNodeWithText("Cases to decide").assertIsDisplayed()
-    }
-
-    @Test
     fun the_pager_says_where_this_review_is_in_the_run() {
         compose.setContent { TestTrackTheme { ReviewCheck(review(), pager = "1 of 2") } }
         compose.onNodeWithText("1 of 2").assertIsDisplayed()
@@ -189,7 +118,6 @@ class WaitingBodyTest {
             TestTrackTheme {
                 WaitingBody(
                     reviews = listOf(review().copy(reviewerName = "Tanvir Hasan", decideBy = System.currentTimeMillis() + 30 * 3_600_000L)),
-                    disputes = emptyList(),
                     onOpenReview = { opened = it.id },
                 )
             }

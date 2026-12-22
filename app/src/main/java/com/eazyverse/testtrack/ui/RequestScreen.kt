@@ -48,7 +48,7 @@ import java.time.Instant
 
 /**
  * The page for one request. [onOpenWaiting] opens a review on its own page: one waiting on the
- * owner, one refused with the members deciding, or one accepted.
+ * owner, one refused and not decided yet, or one accepted.
  */
 @Composable
 fun RequestCheck(
@@ -60,7 +60,7 @@ fun RequestCheck(
     onOpenWaiting: (String) -> Unit = {},
     /** The developer says it is fixed, after the page confirmed it: clears the reports and unpauses it. */
     onFixed: () -> Unit = {},
-    /** Accept a review the owner refused, while its case is still open. */
+    /** Accept a review the owner refused, before the team has decided. */
     onAcceptLater: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
@@ -109,7 +109,7 @@ fun RequestCheck(
             Spacer(Modifier.height(14.dp))
             InstallReports(request, busy) { fixing = true }
         }
-        askedLine(request.feedback, request.needsChars, owner = true)?.let { (line, figure) ->
+        askedLine(request.feedback, request.needsChars)?.let { (line, figure) ->
             Spacer(Modifier.height(14.dp))
             InfoLine(strong(line, figure), icon = Lucide.Text)
         }
@@ -173,9 +173,7 @@ fun RequestCheck(
     accepting?.let { review ->
         Ask(
             title = "Accept it after all?",
-            body =
-                "The reviewer gets ${request.reward} tix and the vote ends. Voters get ${FeedRules.JUROR_FEE} tix " +
-                    "each from your stake, and the rest comes back.",
+            body = acceptAfterAll(request.reward),
             confirm = "Accept and pay",
             onConfirm = {
                 accepting = null
@@ -197,7 +195,7 @@ private fun RequestReviewCard(
     onOpenWaiting: () -> Unit,
 ) {
     val t = Tt.colors
-    // Waiting on you, refused with the members deciding, or accepted: each opens the review's own page.
+    // Waiting on you, refused and not decided yet, or accepted: each opens the review's own page.
     val waiting = review.opensCheck
     val sent = review.proofRef.isNotBlank() || review.written.isNotBlank()
     var open by remember { mutableStateOf(false) }
@@ -243,7 +241,7 @@ private fun RequestReviewCard(
     }
 }
 
-/** What a review of the request sent, and any dispute since, as the thread the Check pages draw. */
+/** What a review of the request sent, and any refusal and answer since, as the thread the Check pages draw. */
 @Composable
 private fun SentThread(
     review: RequestReview,

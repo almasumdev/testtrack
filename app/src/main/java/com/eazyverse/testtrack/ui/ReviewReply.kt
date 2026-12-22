@@ -24,13 +24,13 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
 
 /*
- * The reviewer's answer in a dispute: once refused, they answer once with words, a screenshot, or
- * both, from a sheet. The members deciding see both sides.
+ * The reviewer's answer to a refusal: they answer once with words, a screenshot, or both, from a
+ * sheet. The team deciding sees both sides.
  */
 
 /**
  * The reviewer's one answer to a refusal, in a sheet over the thread: a few words, a screenshot, or
- * both. The members deciding and the developer see it.
+ * both. The developer and the team see it.
  */
 @Composable
 internal fun AnswerSheet(
@@ -48,7 +48,7 @@ internal fun AnswerSheet(
         leading = { IconTile(Lucide.MessageSquare, 36.dp, corner = 12.dp, glyph = 18.dp, tint = Tone.ACCENT.ink()) },
     ) { close ->
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 18.dp)) {
-            InfoLine("You can answer once. The ${FeedRules.JURORS.words()} members and the developer see it.")
+            InfoLine("You can answer once. The developer and the TestTrack team see it.")
             Spacer(Modifier.height(18.dp))
             OutlinedField(
                 value = text,
