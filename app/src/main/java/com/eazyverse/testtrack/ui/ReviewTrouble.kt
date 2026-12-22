@@ -1,11 +1,10 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -18,6 +17,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
  * Quiet recovery under the primary action, available only after starting a review: a question
  * and the way out, underlined, centred in a 44dp row, as "Refused by mistake?" on the Check page.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun ReviewRecoveryHelp(
     job: ReviewJob,
@@ -37,13 +37,13 @@ internal fun ReviewRecoveryHelp(
             job.canGiveUp && onGiveUp != null -> Triple("Can't finish?", "Give up review", onGiveUp)
             else -> return
         }
-    Row(
+    // Big text puts the way out under its question rather than squeezing both.
+    FlowRow(
         Modifier.fillMaxWidth().heightIn(min = 44.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.Center,
     ) {
-        Text(prompt, style = tileStyle(13.5f, 18f, FontWeight.Normal), color = Tt.colors.text3)
-        Spacer(Modifier.width(4.dp))
+        Text(prompt, Modifier.align(Alignment.CenterVertically), style = tileStyle(13.5f, 18f, FontWeight.Normal), color = Tt.colors.text3)
         InlineAction(label, enabled = !busy, underline = true, onClick = action)
     }
 }
