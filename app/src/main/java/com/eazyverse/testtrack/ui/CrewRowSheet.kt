@@ -46,7 +46,9 @@ internal fun CrewRowSheet(
     sheet: RowSheet,
     crewName: String,
     actions: CrewActions,
-    /** The reader volunteers in this crew: no Report, which stays with members. */
+    /** Report and Withdraw show: false for a volunteer the server does not let report. */
+    canReport: Boolean = true,
+    /** A volunteer's night is every app, so a report is said to let off this one only. */
     volunteer: Boolean = false,
     onDismiss: () -> Unit,
 ) {
@@ -123,7 +125,7 @@ internal fun CrewRowSheet(
                         "Say why. ${CrewRules.VOTES_TO_DECIDE} No answers send it back to ${seat.owner}.",
                         Tone.BAD,
                     ) { then { actions.onVote(seat, false) } }
-                sheet.kind == SheetKind.ASKED || volunteer -> Unit
+                sheet.kind == SheetKind.ASKED || !canReport -> Unit
                 // During the run a report lets off only the night it is sent on; tomorrow the row
                 // is owed again, and Report is back here if it is still broken.
                 seat.reported ->
@@ -132,7 +134,8 @@ internal fun CrewRowSheet(
                         if (sheet.kind == SheetKind.INSTALL) {
                             "Its owner has what you wrote. If it still won't work once the run starts, report it that night."
                         } else {
-                            "Its owner has what you wrote. Tonight doesn't count against you."
+                            "Its owner has what you wrote. " +
+                                if (volunteer) "You don't have to open it tonight." else "Tonight doesn't count against you."
                         },
                         Tone.WARN,
                         action = "Withdraw",
@@ -147,7 +150,8 @@ internal fun CrewRowSheet(
                         ) {
                             "It won't install, crashes, or the sign-in fails"
                         } else {
-                            "It won't open or the sign-in fails. Tonight stops counting against you."
+                            "It won't open or the sign-in fails. " +
+                                if (volunteer) "You don't have to open it tonight." else "Tonight stops counting against you."
                         },
                         Tone.BAD,
                     ) { then { actions.onReport(seat) } }

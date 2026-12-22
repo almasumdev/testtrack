@@ -48,13 +48,15 @@ internal fun CrewRunAppTile(
     actions: CrewActions,
     onSheet: (RowSheet) -> Unit,
     kind: CrewRunAppKind = CrewRunAppKind.REQUIRED,
-    /** The reader volunteers here: reports and Play feedback stay with members. */
+    /** The reader volunteers here: Play feedback stays with members. */
     volunteer: Boolean = false,
+    /** Report and Withdraw show: a volunteer has them only when the server says so. */
+    canReport: Boolean = !volunteer,
 ) {
     val left = kind == CrewRunAppKind.LEFT
-    val reports = !left && !app.reported && !volunteer
+    val reports = !left && !app.reported && canReport
     val largeText = LocalDensity.current.fontScale > 1.3f
-    val status = crewRunAppState(app, seat, kind, actions)
+    val status = crewRunAppState(app, seat, kind, actions, canReport)
     var screenshotChoice by remember(app.id) { mutableStateOf(false) }
     val feedbackLine = !volunteer && !app.feedbackSent && !app.reported && kind == CrewRunAppKind.REQUIRED && !status.feedbackAction
     // The feedback line's button keeps its 48dp touch target, which already leaves about 15dp under the

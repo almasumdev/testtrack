@@ -57,7 +57,7 @@ private fun CrewList(
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = ListTop, bottom = Gutter + dockRoom())) {
         content { sheet = it }
     }
-    sheet?.let { CrewRowSheet(it, crew.name, actions, volunteer = crew.volunteer != null) { sheet = null } }
+    sheet?.let { CrewRowSheet(it, crew.name, actions, canReport = crew.canReport, volunteer = crew.volunteer != null) { sheet = null } }
 }
 
 /**
@@ -334,7 +334,7 @@ fun CrewRunPhase(
                     actions.onInstall,
                     Modifier.padding(top = 8.dp),
                     locking = blockers.size,
-                    volunteer = crew.volunteer != null,
+                    canReport = crew.canReport,
                     onApp = { seat -> onSheet(RowSheet(seat, SheetKind.TONIGHT, crew.apps.firstOrNull { it.id == seat.id })) },
                 )
             }
@@ -361,6 +361,7 @@ fun CrewRunPhase(
                     onSheet,
                     entry.kind,
                     volunteer = crew.volunteer != null,
+                    canReport = crew.canReport,
                 )
             }
         }

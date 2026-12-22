@@ -132,6 +132,9 @@ object CrewRules {
     /** What a volunteer earns for each whole night (rules.VOLUNTEER_NIGHT_TIX). */
     const val VOLUNTEER_NIGHT_TIX = 20
 
+    /** A volunteer who reports more apps than this in one night is paid no tix for it (the server's rule). */
+    const val VOLUNTEER_FREE_REPORTS = 3
+
     /** What being in this many crews costs every evening, which is the only honest warning. */
     fun nightly(crews: Int) = crews * NIGHTLY
 }
@@ -269,6 +272,8 @@ data class CrewVolunteer(
     val endReason: String = "",
     /** The last whole night that counted for them; null while active. */
     val lastNight: Int? = null,
+    /** The server lets this spot report apps and take a report back. */
+    val canReport: Boolean = false,
 ) {
     /** The spot is over before the run: left, out, released or removed. Not a run that finished. */
     val ended: Boolean get() = state in ENDED
@@ -384,6 +389,9 @@ data class Crew(
 ) {
     /** A member with an app here, or a volunteer with none. */
     val role: CrewRole get() = if (volunteer != null) CrewRole.VOLUNTEER else CrewRole.MEMBER
+
+    /** Report and Withdraw show here: always for a member, for a volunteer only when the server says so. */
+    val canReport: Boolean get() = volunteer?.canReport ?: true
 
     /**
      * A volunteer in a running crew whose own first night has not come: a Run, with nothing owed
