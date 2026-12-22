@@ -46,14 +46,11 @@ class CrewVolunteerReportTest {
     private fun volunteering(
         canReport: Boolean?,
         reported: Boolean = false,
-        onSpot: Boolean = false,
     ): Crew {
         val field = if (canReport == null) "" else ",\"can_report\":$canReport"
-        val spot =
-            ",\"volunteer\":{\"id\":\"v1\",\"state\":\"active\",\"day\":6,\"first_night\":5" +
-                (if (onSpot) "$field}" else "}$field")
+        val spot = ",\"volunteer\":{\"id\":\"v1\",\"state\":\"active\",\"day\":6,\"first_night\":5}"
         return json
-            .decodeFromString<CrewList>("{\"volunteering\":[${crewJson(spot, reported)}]}")
+            .decodeFromString<CrewList>("{\"volunteering\":[${crewJson(spot + field, reported)}]}")
             .volunteering
             .single()
             .toVolunteerCrew()
@@ -87,8 +84,6 @@ class CrewVolunteerReportTest {
         assertFalse(volunteering(null).canReport)
         assertFalse(volunteering(false).canReport)
         assertTrue(volunteering(true).canReport)
-        assertTrue(volunteering(true, onSpot = true).canReport)
-        assertFalse(volunteering(false, onSpot = true).canReport)
     }
 
     @Test
@@ -145,10 +140,16 @@ class CrewVolunteerReportTest {
         assertEquals("Withdraw", crewRunAppState(app, seat, CrewRunAppKind.REQUIRED, here).action)
     }
 
-    private fun sheet(canReport: Boolean) {
-        val seat = CrewSeat("a", "App a", "Owner a", "com.example.a")
+    private fun sheet(
+        canReport: Boolean = true,
+        volunteer: Boolean = false,
+        reported: Boolean = false,
+    ) {
+        val seat = CrewSeat("a", "App a", "Owner a", "com.example.a", reported = reported)
         compose.setContent {
-            TestTrackTheme { CrewRowSheet(RowSheet(seat, SheetKind.TONIGHT), "Crew 58", onlyA, canReport = canReport) {} }
+            TestTrackTheme {
+                CrewRowSheet(RowSheet(seat, SheetKind.TONIGHT), "Crew 58", onlyA, canReport = canReport, volunteer = volunteer) {}
+            }
         }
     }
 
@@ -165,6 +166,31 @@ class CrewVolunteerReportTest {
         compose.onNodeWithText("Report a problem").assertDoesNotExist()
     }
 
+    @Test
+    fun `the row sheet tells a volunteer a report lets off this app`() {
+        sheet(volunteer = true)
+        says("It won't open or the sign-in fails. You don't have to open it tonight.")
+        compose.onNodeWithText("against you", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun `the row sheet says the same to a volunteer who has reported`() {
+        sheet(volunteer = true, reported = true)
+        says("Its owner has what you wrote. You don't have to open it tonight.")
+    }
+
+    @Test
+    fun `the row sheet keeps a member's words`() {
+        sheet()
+        says("It won't open or the sign-in fails. Tonight stops counting against you.")
+    }
+
+    @Test
+    fun `the row sheet keeps a member's words after a report`() {
+        sheet(reported = true)
+        says("Its owner has what you wrote. Tonight doesn't count against you.")
+    }
+
     private fun dialog(volunteer: Boolean) {
         val seat = CrewSeat("a", "App a", "Owner a", "com.example.a")
         compose.setContent {
@@ -177,13 +203,14 @@ class CrewVolunteerReportTest {
     @Test
     fun `a volunteer is told what more than three reports cost`() {
         dialog(volunteer = true)
-        says("Report more than 3 apps in one night and that night pays no tix.")
+        says("You don't have to open it tonight. Report more than 3 apps in one night and that night pays no tix.")
+        compose.onNodeWithText("count against you", substring = true).assertDoesNotExist()
     }
 
     @Test
     fun `a member never sees the volunteer's note`() {
         dialog(volunteer = false)
-        says("Owner sees what you write, not your name.")
+        says("Owner sees what you write, not your name. If you can't open it, tonight won't count against you.")
         compose.onNodeWithText("pays no tix", substring = true).assertDoesNotExist()
     }
 }

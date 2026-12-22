@@ -57,7 +57,7 @@ private fun CrewList(
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = ListTop, bottom = Gutter + dockRoom())) {
         content { sheet = it }
     }
-    sheet?.let { CrewRowSheet(it, crew.name, actions, canReport = crew.canReport) { sheet = null } }
+    sheet?.let { CrewRowSheet(it, crew.name, actions, canReport = crew.canReport, volunteer = crew.volunteer != null) { sheet = null } }
 }
 
 /**

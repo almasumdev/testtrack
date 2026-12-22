@@ -376,6 +376,8 @@ fun CrewReportDialog(
             "$owner sees what you write, not your name. " +
                 when {
                     answering -> "Two members saying it send it back to be fixed."
+                    // A volunteer's night is every app, so only this one is let off.
+                    running && volunteer -> "You don't have to open it tonight."
                     running -> "If you can't open it, tonight won't count against you."
                     else ->
                         "${CrewRules.REPORTS_TO_RETURN} reports send it back to be fixed. " +
