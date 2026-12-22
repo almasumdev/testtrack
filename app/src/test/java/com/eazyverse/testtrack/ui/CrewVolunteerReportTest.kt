@@ -140,10 +140,16 @@ class CrewVolunteerReportTest {
         assertEquals("Withdraw", crewRunAppState(app, seat, CrewRunAppKind.REQUIRED, here).action)
     }
 
-    private fun sheet(canReport: Boolean) {
-        val seat = CrewSeat("a", "App a", "Owner a", "com.example.a")
+    private fun sheet(
+        canReport: Boolean = true,
+        volunteer: Boolean = false,
+        reported: Boolean = false,
+    ) {
+        val seat = CrewSeat("a", "App a", "Owner a", "com.example.a", reported = reported)
         compose.setContent {
-            TestTrackTheme { CrewRowSheet(RowSheet(seat, SheetKind.TONIGHT), "Crew 58", onlyA, canReport = canReport) {} }
+            TestTrackTheme {
+                CrewRowSheet(RowSheet(seat, SheetKind.TONIGHT), "Crew 58", onlyA, canReport = canReport, volunteer = volunteer) {}
+            }
         }
     }
 
@@ -158,6 +164,31 @@ class CrewVolunteerReportTest {
         sheet(canReport = false)
         compose.onNodeWithText("Sign-in for testers").assertExists()
         compose.onNodeWithText("Report a problem").assertDoesNotExist()
+    }
+
+    @Test
+    fun `the row sheet tells a volunteer a report lets off this app`() {
+        sheet(volunteer = true)
+        says("It won't open or the sign-in fails. You don't have to open it tonight.")
+        compose.onNodeWithText("against you", substring = true).assertDoesNotExist()
+    }
+
+    @Test
+    fun `the row sheet says the same to a volunteer who has reported`() {
+        sheet(volunteer = true, reported = true)
+        says("Its owner has what you wrote. You don't have to open it tonight.")
+    }
+
+    @Test
+    fun `the row sheet keeps a member's words`() {
+        sheet()
+        says("It won't open or the sign-in fails. Tonight stops counting against you.")
+    }
+
+    @Test
+    fun `the row sheet keeps a member's words after a report`() {
+        sheet(reported = true)
+        says("Its owner has what you wrote. Tonight doesn't count against you.")
     }
 
     private fun dialog(volunteer: Boolean) {
