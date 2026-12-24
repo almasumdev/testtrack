@@ -6,12 +6,9 @@
 sdk.dir=/path/to/Android/sdk
 
 # OAuth 2.0 *Web* client ID from Google Cloud console. Not the Android client ID.
-# Must be byte-identical to the CLIENT_ID in the Apps Script, which verifies the token's
-# `aud` claim against it: a mismatch returns wrong_audience.
+# Must be byte-identical to the client ID the TestTrack API accepts: it verifies the token's
+# `aud` claim against it, so a mismatch fails sign-in.
 TESTTRACK_WEB_CLIENT_ID=000000000000-xxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com
-
-# Deployed Apps Script web app that answers the membership check.
-TESTTRACK_GATE_URL=https://script.google.com/macros/s/XXXXXXXX/exec
 
 # Public URL of the testers Google Group, used for the "open the group" shortcut.
 TESTTRACK_GROUP_URL=https://groups.google.com/g/your-group

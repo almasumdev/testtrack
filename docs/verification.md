@@ -27,8 +27,9 @@ draws every crew state and saves the pictures to the app's external files direct
 
 ## Firestore rules
 
-The legacy records kept in Firestore are guarded by `firestore.rules`. Their emulator tests live in
-[firestore-tests](../firestore-tests/README.md) and need the Firebase CLI and a JDK.
+`firestore.rules` allows two things: reading `config/app` and deleting your own old push token. The
+emulator tests live in [firestore-tests](../firestore-tests/README.md) and need the Firebase CLI and
+a JDK 21 or newer.
 
 ## Authenticated journeys
 

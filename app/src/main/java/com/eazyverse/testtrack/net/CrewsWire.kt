@@ -30,8 +30,11 @@ data class SeatIn(
 data class VisitIn(
     /** Real foreground milliseconds, measured on this phone. The server holds it to its floor. */
     @SerialName("used_ms") val usedMs: Long,
-    /** This build takes a picture of each app: the visit counts once its picture is in. */
-    val pictures: Boolean = true,
+    /**
+     * This build takes a picture of each app: the visit counts once its picture is in.
+     * No default, or it would be left off the wire and the server would read false.
+     */
+    val pictures: Boolean,
     /** The version on this phone, and who installed it: an open of a copy Play did not put here does not count. */
     @SerialName("version_code") val versionCode: Long? = null,
     val installer: String? = null,

@@ -74,7 +74,6 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "WEB_CLIENT_ID", "\"${secret("TESTTRACK_WEB_CLIENT_ID")}\"")
-        buildConfigField("String", "GATE_URL", "\"${secret("TESTTRACK_GATE_URL")}\"")
         buildConfigField("String", "GROUP_URL", "\"${secret("TESTTRACK_GROUP_URL")}\"")
 
         /*

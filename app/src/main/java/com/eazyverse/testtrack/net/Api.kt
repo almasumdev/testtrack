@@ -268,7 +268,8 @@ object Api {
         usedMs: Long,
         versionCode: Long? = null,
         installer: String? = null,
-    ): ApiSeat = post("/crews/seats/$seatId/visit", VisitIn(usedMs, versionCode = versionCode, installer = installer))
+    ): ApiSeat =
+        post("/crews/seats/$seatId/visit", VisitIn(usedMs, pictures = true, versionCode = versionCode, installer = installer))
 
     suspend fun withdraw(seatId: String): ApiSeat = delete("/crews/seats/$seatId")
 

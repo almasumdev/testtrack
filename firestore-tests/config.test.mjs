@@ -28,7 +28,6 @@ const env = await initializeTestEnvironment({
 })
 
 const ME = 'uid-me'
-const ADMIN = 'uid-admin'
 
 let pass = 0, fail = 0
 async function check(name, fn) {
@@ -43,7 +42,6 @@ async function seed() {
   await env.clearFirestore()
   await env.withSecurityRulesDisabled(async (ctx) => {
     const db = ctx.firestore()
-    await setDoc(doc(db, 'admins', ADMIN), {})
     await setDoc(doc(db, 'config', 'app'), {
       latestBuild: 51,
       latestVersionName: '1.4.1',
@@ -89,10 +87,9 @@ await check('a tester cannot delete the policy', () =>
 await check('a tester cannot write a second config document', () =>
   assertFails(setDoc(doc(as(ME), 'config', 'other'), { minSupportedBuild: 99 })))
 
-// The console writes with an admin credential, not through these rules, so even an admin uid is
-// refused here. Nothing in either app has any business changing this document.
-await check('not even an admin account may write it from a client', () =>
-  assertFails(updateDoc(doc(as(ADMIN), 'config', 'app'), { latestBuild: 52 })))
+// Releases write it with admin credentials, which do not pass through these rules at all.
+await check('a second config document cannot be read', () =>
+  assertFails(getDoc(doc(as(ME), 'config', 'other'))))
 
 console.log(`\n${pass} passed, ${fail} failed\n`)
 await env.cleanup()

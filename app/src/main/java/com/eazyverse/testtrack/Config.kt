@@ -8,11 +8,8 @@ package com.eazyverse.testtrack
  * See [isConfigured].
  */
 object Config {
-    /** OAuth *Web* client ID. The membership service checks the ID token's `aud` against it. */
+    /** OAuth *Web* client ID. The TestTrack API checks the ID token's `aud` against it. */
     val WEB_CLIENT_ID: String = BuildConfig.WEB_CLIENT_ID
-
-    /** Apps Script web app that answers `{ email, isMember }` for a Google ID token. */
-    val GATE_URL: String = BuildConfig.GATE_URL
 
     /** Public group page, opened when a tester still needs to join. */
     val GROUP_URL: String = BuildConfig.GROUP_URL
@@ -30,5 +27,5 @@ object Config {
 
     /** False when local.properties was not filled in, so the app can say so plainly. */
     val isConfigured: Boolean
-        get() = WEB_CLIENT_ID.isNotBlank() && GATE_URL.isNotBlank()
+        get() = WEB_CLIENT_ID.isNotBlank()
 }
