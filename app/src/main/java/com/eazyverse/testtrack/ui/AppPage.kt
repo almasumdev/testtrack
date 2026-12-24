@@ -219,7 +219,7 @@ private fun DeleteAction(
         if (deleting) {
             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = t.text2)
         } else {
-            Icon(Lucide.Trash2, "Delete app", Modifier.size(22.dp), tint = tint)
+            Icon(Lucide.Trash2, null, Modifier.size(24.dp), tint = tint)
         }
     }
 }

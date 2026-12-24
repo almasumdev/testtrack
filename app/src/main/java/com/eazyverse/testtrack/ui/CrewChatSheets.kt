@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -15,7 +14,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -24,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -50,16 +47,15 @@ internal fun ChatMenu(
 ) {
     val t = Tt.colors
     var open by remember { mutableStateOf(false) }
-    // Moved as a whole so the menu still opens from the ⋮ it belongs to. The thin glyph puts the
-    // button at the screen's edge, so the open mark is the ripple's 40dp, not the whole 48dp, and
-    // the menu is pulled back to end on the page's gutter.
-    val shift = barEndShift(Lucide.EllipsisVertical, 20.dp)
-    Box(Modifier.offset(x = shift)) {
-        IconButton(onClick = { open = true }) {
+    // The thin glyph puts its button at the screen's edge, so the menu, which opens from that
+    // button, is pulled back to end on the page's gutter.
+    val shift = barEndShift(Lucide.EllipsisVertical)
+    Box {
+        PageBarIcon(Lucide.EllipsisVertical, "Chat options", onClick = { open = true }) {
             Box(
-                Modifier.size(40.dp).clip(CircleShape).background(if (open) t.glass2 else t.glass2.copy(alpha = 0f)),
+                Modifier.size(40.dp).background(if (open) t.glass2 else t.glass2.copy(alpha = 0f), CircleShape),
                 contentAlignment = Alignment.Center,
-            ) { Icon(Lucide.EllipsisVertical, "Chat options", Modifier.size(20.dp), tint = t.text2) }
+            ) { Icon(Lucide.EllipsisVertical, null, Modifier.size(24.dp), tint = t.text2) }
         }
         DropdownMenu(
             expanded = open,
@@ -137,5 +133,5 @@ private fun PickButton(
     tint: Color,
     onClick: () -> Unit,
 ) {
-    PageBarIcon(icon, label, onClick, tint = tint, size = 20.dp)
+    PageBarIcon(icon, label, onClick, tint = tint)
 }
