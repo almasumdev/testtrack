@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.data
 
+import android.app.Activity
 import android.content.Context
 import android.os.Build
 import android.util.Log
@@ -15,8 +16,10 @@ import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
 /** How hard to push an update. Derived, never stored. */
@@ -61,9 +64,10 @@ object AppUpdateService {
     val isDownloaded: StateFlow<Boolean> = _isDownloaded
 
     /**
-     * True once somebody taps the update icon in this process. Only then may the restart dialog open
-     * by itself when the download lands; one left on disk from an earlier session shows as the
-     * Restart icon and waits for a tap instead of greeting them at launch.
+     * True while a download the person started in this process has not had its restart dialog yet.
+     * Only then may the dialog open by itself; one left on disk from an earlier session shows as the
+     * Restart icon and waits for a tap instead of greeting them at launch. Cleared once the dialog is
+     * shown, and when a start comes to nothing.
      */
     private val _userStartedUpdate = MutableStateFlow(false)
     val userStartedUpdate: StateFlow<Boolean> = _userStartedUpdate
@@ -74,6 +78,9 @@ object AppUpdateService {
      */
     private val _downloadProgress = MutableStateFlow<Float?>(null)
     val downloadProgress: StateFlow<Float?> = _downloadProgress
+
+    /** For asking Play again from a callback. Lazy: there is no main dispatcher until it is needed. */
+    private val scope by lazy { MainScope() }
 
     private var currentBuild = 0
     private var currentMajor = 0
@@ -113,11 +120,13 @@ object AppUpdateService {
                     _downloadProgress.value = null
                     _isDownloaded.value = true
                 }
-                InstallStatus.INSTALLING, InstallStatus.INSTALLED,
-                InstallStatus.FAILED, InstallStatus.CANCELED,
-                -> {
+                InstallStatus.INSTALLING, InstallStatus.INSTALLED -> {
                     _downloadProgress.value = null
                     _isDownloaded.value = false
+                }
+                InstallStatus.FAILED, InstallStatus.CANCELED -> {
+                    _isDownloaded.value = false
+                    dropStart()
                 }
                 else -> {}
             }
@@ -160,6 +169,11 @@ object AppUpdateService {
         try {
             val info = mgr.appUpdateInfo.await()
             lastInfo = info
+            // Not dropStart(): that asks Play again, which is what is happening here.
+            if (downloadCameToNothing(_downloadProgress.value != null, info.installStatus())) {
+                _downloadProgress.value = null
+                _userStartedUpdate.value = false
+            }
             playUpdateAvailable = info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
             flexibleAllowed = info.isUpdateTypeAllowed(AppUpdateType.FLEXIBLE)
             availableBuild = info.availableVersionCode()
@@ -286,10 +300,11 @@ object AppUpdateService {
      * flexible not allowed) or the flow would not start.
      */
     fun startUserUpdate(launcher: ActivityResultLauncher<IntentSenderRequest>): Boolean {
-        _userStartedUpdate.value = true
-        // Already on disk: the Restart banner the tap just revealed is the whole answer.
+        // Already on disk: the Restart icon is the whole answer.
         if (_isDownloaded.value) return true
-        return startFlexibleUpdate(launcher)
+        val started = startFlexibleUpdate(launcher)
+        if (started) _userStartedUpdate.value = true
+        return started
     }
 
     /**
@@ -300,17 +315,57 @@ object AppUpdateService {
         if (!canDownloadInApp) return false
         val info = lastInfo ?: return false
         val mgr = manager ?: return false
-        return try {
-            mgr.startUpdateFlowForResult(
-                info,
-                launcher,
-                AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build(),
+        val started =
+            try {
+                mgr.startUpdateFlowForResult(
+                    info,
+                    launcher,
+                    AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build(),
+                )
+            } catch (e: Exception) {
+                Log.d(TAG, "Flexible update failed to start: ${e.message}")
+                false
+            }
+        if (!started) dropStart()
+        return started
+    }
+
+    /**
+     * Whether a download still shown as under way has come to nothing: Play has nothing under way or on
+     * disk. This catches a failure the listener missed while the app was in the background. With no
+     * progress seen yet the answer is no: just after Play's sheet is accepted the status can still be
+     * UNKNOWN, and the mark has to survive that.
+     */
+    @VisibleForTesting
+    fun downloadCameToNothing(
+        showingProgress: Boolean,
+        installStatus: Int,
+    ): Boolean =
+        showingProgress &&
+            (
+                installStatus == InstallStatus.FAILED ||
+                    installStatus == InstallStatus.CANCELED ||
+                    installStatus == InstallStatus.UNKNOWN
             )
-            true
-        } catch (e: Exception) {
-            Log.d(TAG, "Flexible update failed to start: ${e.message}")
-            false
-        }
+
+    /** Play's consent sheet answered. A decline needs saying here: the listener never hears of a download that did not begin. */
+    fun onUpdateFlowResult(resultCode: Int) {
+        if (resultCode != Activity.RESULT_OK && !_isDownloaded.value) dropStart()
+    }
+
+    /** The restart dialog came up, so it does not open by itself again for this download. */
+    fun restartDialogShown() {
+        _userStartedUpdate.value = false
+    }
+
+    /**
+     * A start that came to nothing: forget it, and ask Play again. Its answer is single use, so
+     * without this the next tap would open the store instead of downloading in the app.
+     */
+    private fun dropStart() {
+        _userStartedUpdate.value = false
+        _downloadProgress.value = null
+        if (manager != null) scope.launch { refresh() }
     }
 
     /** Applies a finished download. Play restarts the app to swap the binary. */

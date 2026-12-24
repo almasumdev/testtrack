@@ -10,11 +10,11 @@ import com.eazyverse.testtrack.data.UpdateTier
 import com.eazyverse.testtrack.ui.UpdateOffer
 
 /**
- * The optional update the shell offers, following mkit's docs/in-app-update.md: nothing on launch
- * and no dialog of its own; an icon that downloads when tapped, a spinner while it does, then
- * Restart. A finished download shows as Restart whatever session it came from. A forced update is
- * the full screen instead, so it gets no offer. Here because only the shell may reach
- * [AppUpdateService].
+ * The optional update the shell offers, following `mkit guide update`: nothing on launch; an icon
+ * that downloads when tapped, a spinner while it does, then Restart. A finished download shows as
+ * Restart whatever session it came from, and only one the person started in this session asks to
+ * restart by itself. A forced update is the full screen instead, so it gets no offer. Here because
+ * only the shell may reach [AppUpdateService].
  */
 @Composable
 internal fun updateOffer(
@@ -29,7 +29,12 @@ internal fun updateOffer(
     return when {
         tier == UpdateTier.BLOCKED -> null
         downloaded ->
-            UpdateOffer(UpdateOffer.State.READY, version, autoAsk = started) { AppUpdateService.completeUpdate() }
+            UpdateOffer(
+                UpdateOffer.State.READY,
+                version,
+                autoAsk = started,
+                onAsked = AppUpdateService::restartDialogShown,
+            ) { AppUpdateService.completeUpdate() }
         progress != null -> UpdateOffer(UpdateOffer.State.DOWNLOADING, version, progress ?: -1f)
         tier == UpdateTier.NUDGE ->
             UpdateOffer(UpdateOffer.State.AVAILABLE, version) {

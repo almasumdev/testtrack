@@ -5,6 +5,8 @@ import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.ActivityOptionsCompat
+import com.eazyverse.testtrack.ui.opensRestartDialog
+import com.google.android.play.core.install.model.InstallStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -187,13 +189,48 @@ class AppUpdateServiceTest {
         assertEquals(UpdateTier.NONE, cachedTier(cachedStalenessDays = 1, cachedNudgeAfterDays = 3))
     }
 
+    // --- When the restart dialog opens by itself. ---
+
+    @Test
+    fun restartDialogOpensByItself_onlyWhenEveryRuleHolds() {
+        fun opens(
+            started: Boolean = true,
+            downloaded: Boolean = true,
+            asked: Boolean = false,
+            onMainScreen: Boolean = true,
+            nothingOnTop: Boolean = true,
+        ) = opensRestartDialog(started, downloaded, asked, onMainScreen, nothingOnTop)
+
+        assertTrue(opens())
+        // Left on disk from an earlier session.
+        assertFalse(opens(started = false))
+        assertFalse(opens(downloaded = false))
+        // Already shown, by itself or from a tap: Later is respected.
+        assertFalse(opens(asked = true))
+        assertFalse(opens(onMainScreen = false))
+        assertFalse(opens(nothingOnTop = false))
+    }
+
+    // --- A download the listener lost sight of, asked about on the next refresh. ---
+
+    @Test
+    fun downloadCameToNothing_onlyWhenOneWasShownAndPlayHasNone() {
+        for (status in listOf(InstallStatus.FAILED, InstallStatus.CANCELED, InstallStatus.UNKNOWN)) {
+            assertTrue(AppUpdateService.downloadCameToNothing(true, status))
+        }
+        for (status in listOf(InstallStatus.PENDING, InstallStatus.DOWNLOADING, InstallStatus.DOWNLOADED, InstallStatus.INSTALLING)) {
+            assertFalse(AppUpdateService.downloadCameToNothing(true, status))
+        }
+        // Play's sheet accepted, the download not begun yet: the start still stands.
+        assertFalse(AppUpdateService.downloadCameToNothing(false, InstallStatus.UNKNOWN))
+    }
+
     // --- The icon tap, the only way an optional update is offered. ---
 
     @Test
-    fun iconTap_playCannotDownloadInApp_fallsBackToStore_andMarksTheTap() {
+    fun iconTap_playCannotDownloadInApp_fallsBackToStore_andMarksNoDownload() {
         // Nothing from Play yet (an offline replay looks the same): no in-app download to start, so
-        // the caller opens the store listing. The tap still counts, so a download that lands later
-        // in this session earns its Restart banner.
+        // the caller opens the store listing, and nothing was started that could ask to restart.
         val launcher =
             object : ActivityResultLauncher<IntentSenderRequest>() {
                 override val contract: ActivityResultContract<IntentSenderRequest, *>
@@ -208,6 +245,6 @@ class AppUpdateServiceTest {
             }
         assertFalse(AppUpdateService.canDownloadInApp)
         assertFalse(AppUpdateService.startUserUpdate(launcher))
-        assertTrue(AppUpdateService.userStartedUpdate.value)
+        assertFalse(AppUpdateService.userStartedUpdate.value)
     }
 }

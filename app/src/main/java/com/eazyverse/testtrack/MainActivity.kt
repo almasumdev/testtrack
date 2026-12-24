@@ -81,11 +81,13 @@ class MainActivity : ComponentActivity() {
     /**
      * Play hands back an IntentSender rather than an Intent, so the update flow needs its own
      * contract. Registered on the activity rather than in a composable because the blocked gate sits
-     * over every screen, and the result is ignored: cancelling is an answer, and the gate stays up
-     * with its button until the update is in.
+     * over every screen. A decline is passed on so the next tap still works; the gate stays up with
+     * its button until the update is in.
      */
     private val updateLauncher =
-        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { }
+        registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {
+            AppUpdateService.onUpdateFlowResult(it.resultCode)
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()

@@ -193,6 +193,13 @@ class YouFlowTest {
         assertEquals(before, compose.onNodeWithText("Sign out").getUnclippedBoundsInRoot())
     }
 
+    /** Past the moment the page has to be clear before the restart dialog opens. */
+    private fun settle() {
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(500)
+        compose.waitForIdle()
+    }
+
     @Test
     fun the_restart_dialog_opens_by_itself_once_and_waits_for_its_pages() {
         var offer by mutableStateOf<UpdateOffer?>(UpdateOffer(UpdateOffer.State.DOWNLOADING, "2.7.27", progress = .9f))
@@ -207,11 +214,11 @@ class YouFlowTest {
             }
         }
         offer = UpdateOffer(UpdateOffer.State.READY, "2.7.27", autoAsk = true) { restarts++ }
-        compose.waitForIdle()
+        settle()
         compose.onNodeWithText(ASK).assertDoesNotExist()
 
         mayAsk = true
-        compose.waitForIdle()
+        settle()
         assertEquals(1, compose.onAllNodesWithText(ASK).fetchSemanticsNodes().size)
         compose.onNodeWithText("Later").performClick()
 
@@ -220,7 +227,7 @@ class YouFlowTest {
         compose.waitForIdle()
         compose.onNodeWithText(ASK).assertDoesNotExist()
         you = true
-        compose.waitForIdle()
+        settle()
         compose.onNodeWithText(ASK).assertDoesNotExist()
 
         // The row still asks, and only the dialog restarts.

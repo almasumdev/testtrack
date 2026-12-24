@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,6 +48,7 @@ import com.eazyverse.testtrack.viewmodel.HudViewModel
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.TabCountsViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 
 /**
  * The shell pages. Ranks is hidden for now and has no tab (see RanksScreen.kt).
@@ -117,6 +119,12 @@ fun MainShell(
     var adding by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(adding) {
         if (adding && Session.signedIn && !apps.reading) apps.load(context)
+    }
+    // The Add menu is drawn in this window, so the restart dialog is told about it.
+    val restart = LocalRestartDialog.current
+    DisposableEffect(adding) {
+        restart.covered = adding
+        onDispose { restart.covered = false }
     }
 
     var pickingFeedback by remember { mutableStateOf(false) } // Which app, for Ask for feedback.
@@ -210,7 +218,11 @@ fun MainShell(
     LaunchedEffect(activity) {
         ReviewMoment.askDue.collect { due ->
             if (!due) return@collect
-            delay(1_500)
+            // Never over the restart dialog: the ask stays due until that one is closed.
+            do {
+                snapshotFlow { restart.open }.first { !it }
+                delay(1_500)
+            } while (restart.open)
             if (!ReviewMoment.askWithCard(activity)) ratingAsk = true
         }
     }
