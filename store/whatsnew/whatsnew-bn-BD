@@ -1,5 +1,6 @@
 আপনার screenshot পৌঁছালে তবেই রাতের testing গোনা হয়। পরপর দুই রাত test না করলে আপনার app crew থেকে বাদ যায়। তার আগে সতর্ক করা হয়।
-Google Play-তে আগে থেকেই public থাকা app আর crew-তে join করতে পারবে না। বরং সেগুলোর জন্য feedback চান।
-update download হওয়ার পর restart-এর message আপনার হাতের কাজ শেষ হওয়া পর্যন্ত অপেক্ষা করে।
-সব page-এ title আর icon এখন একইভাবে সাজানো।
-bug fix।
+প্রত্যাখ্যাত review নিয়ে সিদ্ধান্ত এখন TestTrack team নেয়। আগে উত্তর দিতে আপনি 24 ঘণ্টা পান।
+Google Play-তে আগে থেকেই public থাকা app আর crew-তে join করতে পারবে না।
+একটি review-এর উত্তর দিলে পরেরটি খোলে।
+app থেকে বের না হয়েই notification চালু করুন।
+আরও গোছানো page আর bug fix।
