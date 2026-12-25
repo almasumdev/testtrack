@@ -9,11 +9,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ANSWER_TIME_UNKNOWN
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.afterRefusalOf
 import com.eazyverse.testtrack.domain.slotHoldOf
+import com.eazyverse.testtrack.domain.tr
 import java.time.Instant
 
 /*
@@ -109,15 +111,15 @@ fun MineBody(
     if (signedOut) {
         RobotState(
             Prop.Lock,
-            "Your reviews live here",
-            "Sign in to review apps and follow each one until it is paid.",
-            action = "Sign in",
+            tr(R.string.circle_mine_signed_out_title),
+            tr(R.string.circle_mine_signed_out_body),
+            action = tr(R.string.circle_sign_in),
             onAction = onSignIn,
         )
         return
     }
     if (offline && reviews.isEmpty()) {
-        RobotOffline("Couldn't load your reviews", onRetry)
+        RobotOffline(tr(R.string.circle_mine_offline), onRetry)
         return
     }
     val going = reviews.filter { it.state in InProgressStates }
@@ -126,9 +128,9 @@ fun MineBody(
     if (!loading && going.isEmpty() && pending.isEmpty() && history.isEmpty()) {
         RobotState(
             Prop.Notes,
-            "No reviews yet",
-            "Pick an app from Feedback. Every review you take on is followed here.",
-            action = "Find an app to review",
+            tr(R.string.circle_mine_empty_title),
+            tr(R.string.circle_mine_empty_body),
+            action = tr(R.string.circle_mine_find),
             onAction = onFind,
         )
         return
@@ -141,10 +143,10 @@ fun MineBody(
         // The first heading sits where the other tabs' first card does; the gap above a heading
         // is for separating it from the section before, and the first has none.
         val first = listOf(going, pending, history).firstOrNull { it.isNotEmpty() }
-        section("going", "In progress", going, onOpen, first === going, counted = true)
+        section("going", tr(R.string.circle_mine_in_progress), going, onOpen, first === going, counted = true)
         // Every row opens its review: one in progress at its step, a sent one at its outcome.
-        section("pending", "Waiting for the developer", pending, onOpen, first === pending)
-        section("history", "History", history, onOpen, first === history)
+        section("pending", tr(R.string.circle_mine_waiting), pending, onOpen, first === pending)
+        section("history", tr(R.string.circle_mine_history), history, onOpen, first === history)
     }
 }
 

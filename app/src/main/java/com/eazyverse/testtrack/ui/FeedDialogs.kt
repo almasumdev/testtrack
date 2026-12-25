@@ -30,7 +30,10 @@ import com.composables.icons.lucide.ImagePlus
 import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Scale
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.WireReason
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -57,10 +60,10 @@ fun FeedRefuseSheet(
     val sent = (problems.filter { it in ticked }.map { it.wire } + listOfNotNull(reason.trim().ifBlank { null })).joinToString(". ")
     val enough = ticked.isNotEmpty() || reason.trim().length >= REFUSE_MIN_CHARS
     val pick = rememberImagePicker { uri -> if (uri != null) picture = uri }
-    val hours = "${FeedRules.ANSWER_HOURS} hours"
+    val hours = trn(R.plurals.circle_hours, FeedRules.ANSWER_HOURS)
     val t = Tt.colors
     PickerSheet(
-        title = "Refuse this review?",
+        title = tr(R.string.circle_refuse_title),
         onDismiss = onDismiss,
         skipHalf = true,
         fitMax = 0.9f,
@@ -68,19 +71,14 @@ fun FeedRefuseSheet(
     ) { close ->
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 18.dp)) {
             InfoLine(
-                strong("$stake tix are held from you until the TestTrack team decides.", "$stake tix"),
+                styledN(R.plurals.circle_refuse_held, stake, b = strongInk()),
                 icon = Lucide.Lock,
-                info =
-                    strong(
-                        "The reviewer has $hours to answer. Then the team decides. If they agree with you, the tix come " +
-                            "back and the slot opens again. If not, the reviewer is paid and you pay up to $stake tix.",
-                        hours,
-                    ),
-                infoTitle = "What refusing starts",
+                info = strong(R.string.circle_refuse_info, hours, trn(R.plurals.common_tix, stake)),
+                infoTitle = tr(R.string.circle_refuse_info_title),
                 infoLook = InfoDotLook.ACCENT,
             )
             Spacer(Modifier.height(16.dp))
-            Text("What was missing", style = tileStyle(14f, 18f, FontWeight.Bold), color = t.text)
+            Text(tr(R.string.circle_refuse_missing), style = tileStyle(14f, 18f, FontWeight.Bold), color = t.text)
             Spacer(Modifier.height(2.dp))
             problems.forEach { problem ->
                 Row(
@@ -101,13 +99,9 @@ fun FeedRefuseSheet(
             OutlinedField(
                 value = reason,
                 onValueChange = { reason = it.take(FeedRules.REFUSE_MAX) },
-                label = if (ticked.isEmpty()) "What is wrong with it" else "Anything else",
+                label = tr(if (ticked.isEmpty()) R.string.circle_refuse_what_wrong else R.string.circle_refuse_anything_else),
                 placeholder =
-                    if (ticked.isEmpty()) {
-                        "A few words. The reviewer sees this too."
-                    } else {
-                        "Optional. The reviewer sees this too."
-                    },
+                    tr(if (ticked.isEmpty()) R.string.circle_refuse_words_hint else R.string.circle_refuse_optional_hint),
                 singleLine = false,
                 minLines = 3,
                 maxLines = 6,
@@ -117,17 +111,17 @@ fun FeedRefuseSheet(
             // Shown to the team beside the reviewer's own: the Play page with no review on it.
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 RowPill(
-                    if (picture == null) "Add your screenshot" else "Change your screenshot",
+                    tr(if (picture == null) R.string.circle_refuse_add_picture else R.string.circle_refuse_change_picture),
                     PillKind.SOFT,
                     leading = Lucide.ImagePlus,
                     leadingSize = 15.dp,
                 ) { pick() }
-                if (picture != null) RowPill("Remove", PillKind.GHOST) { picture = null }
+                if (picture != null) RowPill(tr(R.string.common_remove), PillKind.GHOST) { picture = null }
             }
             Spacer(Modifier.height(8.dp))
-            InfoLine("The reviewer sees it. Hide your name and email.", icon = Lucide.EyeOff)
+            InfoLine(tr(R.string.circle_refuse_picture_note), icon = Lucide.EyeOff)
             Spacer(Modifier.height(14.dp))
-            Primary("Refuse and hold $stake tix", enabled = enough, destructive = true) {
+            Primary(trn(R.plurals.circle_refuse_button, stake), enabled = enough, destructive = true) {
                 val reasonSent = sent.take(FeedRules.REFUSE_MAX)
                 val pictureSent = picture
                 close { onRefuse(reasonSent, pictureSent) }

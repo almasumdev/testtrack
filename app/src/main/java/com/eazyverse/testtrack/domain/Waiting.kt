@@ -1,10 +1,12 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.R
+
 /*
  * What the To check tab draws.
  *
  * The first inhabitants of domain/, and the shape everything else is headed for: plain values
- * with no imports at all, which is what lets a screen be drawn without a network and a rule be
+ * with nothing from Android, which is what lets a screen be drawn without a network and a rule be
  * tested without a device. The wire types stay in net/ where the database's shape belongs, and
  * the mapping between them belongs to whoever holds the state.
  *
@@ -61,7 +63,7 @@ data class Waiting(
 )
 
 /** Who sent it, by their first name, as the line after accepting says it. */
-val Waiting.firstName: String get() = reviewerName.trim().substringBefore(' ').ifBlank { "The reviewer" }
+val Waiting.firstName: String get() = reviewerName.trim().substringBefore(' ').ifBlank { tr(R.string.circle_the_reviewer) }
 
 /** What accepting it pays: half the reward for one sent without Play (FeedRules.NO_BOX_MIN_CHARS). */
 val Waiting.pays: Int get() = if (noBox) reward / 2 else reward

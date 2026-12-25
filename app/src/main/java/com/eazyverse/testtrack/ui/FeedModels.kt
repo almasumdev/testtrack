@@ -1,5 +1,8 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+
 /*
  * The community half of TestTrack, in the shape the screen needs it.
  *
@@ -8,20 +11,23 @@ package com.eazyverse.testtrack.ui
 
 /** The tabs of Circle: what people are asking for, and this account's own reviews and checks. */
 enum class FeedTab(
-    val label: String,
+    private val labelRes: Int,
 ) {
     /** Developers asking the community to try an app and write something useful back. */
-    FEEDBACK("Feedback"),
+    FEEDBACK(R.string.circle_tab_feedback),
 
     /** Every review this account has taken on: in progress, waiting on the developer, decided. */
-    MINE("My reviews"),
+    MINE(R.string.circle_tab_mine),
 
     /**
      * Anything waiting on a decision from this account.
      *
      * Reviews of your own apps, to accept or refuse.
      */
-    WAITING("To check"),
+    WAITING(R.string.circle_tab_check),
+    ;
+
+    val label: String get() = tr(labelRes)
 }
 
 /**
@@ -86,14 +92,14 @@ object FeedRules {
         val wire: String,
         val least: Int,
         val chars: Int,
-        val label: String,
-        /** The kind as it stands inside a sentence. */
-        val inSentence: String,
+        private val labelRes: Int,
     ) {
-        STARS("stars", MIN_REWARD, 0, "Star rating", "star rating"),
-        WRITTEN("written", 35, 100, "Written feedback", "written feedback"),
-        DETAILED("detailed", 50, 250, "Detailed feedback", "detailed feedback"),
+        STARS("stars", MIN_REWARD, 0, R.string.circle_feedback_stars),
+        WRITTEN("written", 35, 100, R.string.circle_feedback_written),
+        DETAILED("detailed", 50, 250, R.string.circle_feedback_detailed),
         ;
+
+        val label: String get() = tr(labelRes)
 
         companion object {
             fun of(wire: String): Feedback = entries.firstOrNull { it.wire == wire } ?: STARS

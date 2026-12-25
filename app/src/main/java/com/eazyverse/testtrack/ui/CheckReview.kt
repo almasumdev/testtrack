@@ -27,9 +27,10 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.closeTo
-import com.eazyverse.testtrack.domain.leftToAnswer
 import com.eazyverse.testtrack.domain.pays
 import com.eazyverse.testtrack.domain.timeLeft
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import java.time.Instant
 
@@ -63,23 +64,23 @@ fun ReviewCheck(
     val name = review.reviewerName.trim()
     val (subtitle, tone) = checkSubtitle(review.pays, review.decideBy, settled, now)
     CheckFrame(
-        title = if (name.isBlank()) "Check review" else "$name's review",
+        title = if (name.isBlank()) tr(R.string.circle_check_title) else tr(R.string.circle_check_title_named, name),
         onBack = onBack,
         barEnd = pager,
         subtitle = subtitle.ifBlank { null },
         subtitleTone = tone,
         foot = {
             when {
-                settled?.accepted == true -> Primary("Done", onClick = onBack)
+                settled?.accepted == true -> Primary(tr(R.string.circle_done), onClick = onBack)
                 settled != null -> {
                     if (settled.canAcceptLater) RefusedByMistake(onAcceptLater, enabled = !busy)
-                    Primary("Done", onClick = onBack)
+                    Primary(tr(R.string.circle_done), onClick = onBack)
                 }
                 else -> {
                     AcceptHint(review.decideBy, now)
                     Spacer(Modifier.height(10.dp))
                     Primary(
-                        if (review.pays > 0) "Accept and pay ${review.pays} tix" else "Accept",
+                        if (review.pays > 0) trn(R.plurals.circle_check_accept_pay, review.pays) else tr(R.string.circle_check_accept),
                         busy = busy,
                         onClick = onApprove,
                     )
@@ -90,9 +91,11 @@ fun ReviewCheck(
                     ) {
                         // Not once the reviewer has sent an update: they already swapped it.
                         if (!review.noBox && !review.checked && review.firstProofRef.isBlank()) {
-                            InlineAction("Ask for a new one", leading = Lucide.RotateCcw, enabled = !busy, onClick = onAskAgain)
+                            val askAgain = tr(R.string.circle_check_ask_again)
+                            InlineAction(askAgain, leading = Lucide.RotateCcw, enabled = !busy, onClick = onAskAgain)
                         }
-                        InlineAction("Refuse", leading = Lucide.X, enabled = !busy, color = Tt.colors.bad, onClick = onReject)
+                        val refuse = tr(R.string.circle_check_refuse)
+                        InlineAction(refuse, leading = Lucide.X, enabled = !busy, color = Tt.colors.bad, onClick = onReject)
                     }
                 }
             }
@@ -104,9 +107,9 @@ fun ReviewCheck(
             review.appName,
             review.icon,
             review.isLive,
-            sub = if (review.isLive) "Live app" else "Closed test",
+            sub = (if (review.isLive) CheckKind.PLAY else CheckKind.CLOSED).label,
             onClick = { openPlay(context, review.packageName) }.takeIf { review.packageName.isNotBlank() },
-            onClickLabel = "Open ${review.appName} on Google Play",
+            onClickLabel = tr(R.string.circle_open_on_play, review.appName),
         )
         ReviewThread(review, settled, proof)
     }
@@ -123,21 +126,24 @@ internal fun checkSubtitle(
     now: Long,
 ): Pair<String, BarTone> =
     when {
-        settled?.accepted == true -> (if (pays > 0) "Accepted, paid $pays tix" else "Accepted") to BarTone.OK
+        settled?.accepted == true ->
+            (if (pays > 0) trn(R.plurals.circle_check_accepted_paid, pays) else tr(R.string.circle_accepted)) to BarTone.OK
         settled != null -> {
             val at = Instant.ofEpochMilli(now)
             when (val after = settled.after(at)) {
-                is AfterRefusal.Answering -> after.leftToAnswer(at)?.let { "Refused, $it" } ?: "Refused, they can answer"
-                else -> "Refused, team deciding"
+                is AfterRefusal.Answering ->
+                    after.until?.let { timeLeft(it.toEpochMilli(), now, R.string.circle_check_refused_left) }
+                        ?: tr(R.string.circle_check_refused_can_answer)
+                else -> tr(R.string.circle_refused_deciding)
             } to BarTone.WARN
         }
         else -> {
             val left = decideBy?.let { timeLeft(it, now, R.string.common_time_left) }
             val line =
                 when {
-                    left != null && pays > 0 -> "$left, pays $pays tix"
+                    left != null && pays > 0 -> trn(R.plurals.circle_check_left_pays, pays, left, pays)
                     left != null -> left
-                    pays > 0 -> "Pays $pays tix"
+                    pays > 0 -> trn(R.plurals.circle_pays, pays)
                     else -> ""
                 }
             line to if (decideBy != null && closeTo(decideBy, now)) BarTone.WARN else BarTone.NORMAL
@@ -155,23 +161,22 @@ private fun AcceptHint(
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
         Icon(Lucide.Clock, null, Modifier.size(14.dp), tint = ink)
         Spacer(Modifier.width(6.dp))
-        Text("Accepts itself if you do nothing.", style = TextStyles.HintStyle, color = ink, maxLines = 1)
+        Text(tr(R.string.circle_check_auto_accepts), style = TextStyles.HintStyle, color = ink, maxLines = 1)
         Spacer(Modifier.width(4.dp))
-        InfoDot("If you do nothing", ink) {
+        InfoDot(tr(R.string.circle_check_nothing_title), ink) {
             CalloutLine(
                 if (until != null && until > now) {
                     val left = timeLeft(until, now)
-                    strong("It accepts itself in $left and they are paid.", left)
+                    strong(R.string.circle_check_auto_in, left)
                 } else {
-                    AnnotatedString("It accepts itself after a day and they are paid.")
+                    AnnotatedString(tr(R.string.circle_check_auto_day))
                 },
             )
             CalloutLine(
                 strong(
-                    "Refuse it and they have ${FeedRules.ANSWER_HOURS} hours to answer. Then the TestTrack team decides, " +
-                        "and whoever they decide against pays up to ${FeedRules.STAKE} tix.",
-                    "${FeedRules.ANSWER_HOURS} hours",
-                    "${FeedRules.STAKE} tix",
+                    R.string.circle_check_refuse_info,
+                    trn(R.plurals.circle_hours, FeedRules.ANSWER_HOURS),
+                    trn(R.plurals.common_tix, FeedRules.STAKE),
                 ),
             )
         }
@@ -180,7 +185,11 @@ private fun AcceptHint(
 
 /** What taking a refusal back does, in its question. Fees already due stay due, so not all of it may come back. */
 internal fun acceptAfterAll(reward: Int): String =
-    "The reviewer gets $reward tix. Your ${FeedRules.STAKE} held tix come back, less any fees already due."
+    tr(
+        R.string.common_join_sentences,
+        trn(R.plurals.circle_accept_reviewer_gets, reward),
+        trn(R.plurals.circle_accept_held_back, FeedRules.STAKE),
+    )
 
 /**
  * "Refused by mistake? Accept after all", for a refused review not decided yet: centred
@@ -201,7 +210,7 @@ internal fun RefusedByMistake(
         verticalArrangement = Arrangement.Center,
         itemVerticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Refused by mistake?", style = tileStyle(13.5f, 18f, FontWeight.Normal), color = Tt.colors.text3)
-        InlineAction("Accept after all", enabled = enabled, underline = true, onClick = onAccept)
+        Text(tr(R.string.circle_refused_by_mistake), style = tileStyle(13.5f, 18f, FontWeight.Normal), color = Tt.colors.text3)
+        InlineAction(tr(R.string.circle_accept_after_all), enabled = enabled, underline = true, onClick = onAccept)
     }
 }

@@ -28,7 +28,10 @@ import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AfterRefusal
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -95,7 +98,7 @@ internal fun MineCard(
     ) {
         Column(Modifier.testTag(MINE_TEXT_TAG)) {
             Text(
-                review.appName.ifBlank { "An app" },
+                review.appName.ifBlank { tr(R.string.circle_an_app) },
                 style = MineName,
                 color = if (unpaid) t.text2 else t.text,
                 maxLines = 1,
@@ -168,7 +171,7 @@ private fun MineProgress(
         PunchDots(states)
         Spacer(Modifier.width(7.dp))
         Text(
-            "Step $step of $MINE_STEPS",
+            tr(R.string.circle_step_of, step, MINE_STEPS),
             Modifier.weight(1f),
             style = MineMeta,
             color = t.text3,
@@ -213,7 +216,7 @@ private fun MineStub(review: MyReview) {
         "checking", "disputed" ->
             TicketStubFigure(
                 "+$reward",
-                "Held, $reward tix",
+                trn(R.plurals.circle_stub_held, reward),
                 color = t.warn,
                 fill = t.warnBg,
             )
@@ -222,22 +225,28 @@ private fun MineStub(review: MyReview) {
             val pays = if (review.noBox) reward / 2 else reward
             TicketStubFigure(
                 "+$pays",
-                "Sent, $pays tix" + if (review.noBox) ", half pay" else "",
-                word = if (review.noBox) "half pay" else null,
+                trn(if (review.noBox) R.plurals.circle_stub_sent_half else R.plurals.circle_stub_sent, pays),
+                word = if (review.noBox) tr(R.string.circle_stub_word_half) else null,
             )
         }
         "approved" ->
             TicketStubFigure(
                 "+$reward",
-                "Paid, $reward tix",
+                trn(R.plurals.circle_stub_paid, reward),
                 color = t.ok,
                 fill = t.okBg,
                 tear = null,
             )
-        "rejected" -> MineVoid(reward, "Refused")
-        "expired" -> MineVoid(reward, "Ran out")
-        "abandoned" -> MineVoid(reward, if (review.requestClosed) "Closed" else "Given up")
-        else -> TicketStubFigure("+$reward", "$reward tix to earn", word = "to earn")
+        "rejected" -> MineVoid(reward, R.plurals.circle_stub_void_refused)
+        "expired" -> MineVoid(reward, R.plurals.circle_stub_void_ran_out)
+        "abandoned" ->
+            MineVoid(reward, if (review.requestClosed) R.plurals.circle_stub_void_closed else R.plurals.circle_stub_void_given_up)
+        else ->
+            TicketStubFigure(
+                "+$reward",
+                trn(R.plurals.circle_stub_to_earn, reward),
+                word = tr(R.string.circle_stub_word_earn),
+            )
     }
 }
 
@@ -245,12 +254,13 @@ private fun MineStub(review: MyReview) {
 @Composable
 private fun MineVoid(
     reward: Int,
-    why: String,
+    /** What a screen reader hears: why it never paid, and the amount. */
+    said: Int,
 ) {
     val t = Tt.colors
     TicketStubFigure(
         "$reward",
-        "$why, not paid, $reward tix",
+        trn(said, reward),
         color = t.text4,
         struck = true,
         fill = t.bg,

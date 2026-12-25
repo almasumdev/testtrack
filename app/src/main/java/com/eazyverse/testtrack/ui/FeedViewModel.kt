@@ -7,8 +7,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.Waiting
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.Answer
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
@@ -140,7 +143,7 @@ class FeedViewModel : ViewModel() {
         private set
 
     /** Which app a waiting review is of, since a review only carries the post's id. */
-    fun appNameFor(postId: String): String = known.firstOrNull { it.id == postId }?.appName ?: "Your app"
+    fun appNameFor(postId: String): String = known.firstOrNull { it.id == postId }?.appName ?: tr(R.string.circle_your_app)
 
     private fun hasAnswer(part: FeedPart) = answered || part in answers
 
@@ -409,7 +412,7 @@ class FeedViewModel : ViewModel() {
             try {
                 val closed = Api.closePost(id)
                 // The tix coming back is the one thing the screen does not show.
-                if (closed.refunded > 0) Snacks.done("Closed. Your ${closed.refunded} tix are back.")
+                if (closed.refunded > 0) Snacks.done(trn(R.plurals.circle_snack_closed, closed.refunded))
                 load(context)
                 MyAppsChanged.tell()
             } catch (e: ApiError) {
@@ -433,7 +436,7 @@ class FeedViewModel : ViewModel() {
         viewModelScope.launch {
             try {
                 Api.fixPost(id, unlisted)
-                Snacks.done("Done. The testers were told.")
+                Snacks.done(tr(R.string.circle_snack_fixed))
                 load(context)
             } catch (e: ApiError) {
                 Snacks.error(e.message)

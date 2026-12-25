@@ -22,10 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.FileText
@@ -35,6 +32,9 @@ import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Star
 import com.composables.icons.lucide.Text
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -55,13 +55,14 @@ private fun FeedRules.Feedback.icon(): ImageVector =
 
 private fun FeedRules.Feedback.tileName(): String =
     when (this) {
-        FeedRules.Feedback.STARS -> "Stars"
-        FeedRules.Feedback.WRITTEN -> "Written"
-        FeedRules.Feedback.DETAILED -> "Detailed"
+        FeedRules.Feedback.STARS -> tr(R.string.circle_level_stars)
+        FeedRules.Feedback.WRITTEN -> tr(R.string.circle_level_written)
+        FeedRules.Feedback.DETAILED -> tr(R.string.circle_level_detailed)
     }
 
 /** The line under the tiles: what a review at this level has. */
-private fun FeedRules.Feedback.line(): String = if (chars == 0) "A star rating only." else "A star rating and at least $chars characters."
+private fun FeedRules.Feedback.line(): String =
+    if (chars == 0) tr(R.string.circle_level_line_stars) else trn(R.plurals.circle_level_line_chars, chars)
 
 /** The three levels side by side, then one line saying what the chosen one has. */
 @Composable
@@ -78,7 +79,7 @@ internal fun AskLevelTiles(
             ChoiceTile(
                 level.icon(),
                 level.tileName(),
-                "From ${level.least} tix",
+                trn(R.plurals.circle_level_from, level.least),
                 selected = level == chosen,
                 enabled = enabled,
                 modifier = Modifier.weight(1f),
@@ -120,15 +121,10 @@ internal fun AskReadyTexts(
     }
     Spacer(Modifier.height(18.dp))
     InfoLine(
-        AnnotatedString("Ready reviews give a reviewer a text to start from."),
+        AnnotatedString(tr(R.string.circle_ready_intro)),
         icon = Lucide.Pencil,
-        info =
-            buildAnnotatedString {
-                append("Reviewers don't have to use these. Each one goes to ")
-                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = t.text)) { append("one reviewer only") }
-                append(", who can use it, change it or write their own.")
-            },
-        infoTitle = "About ready reviews",
+        info = strong(R.string.circle_ready_info),
+        infoTitle = tr(R.string.circle_ready_info_title),
         infoLook = InfoDotLook.ACCENT,
     )
     texts.forEachIndexed { i, text ->
@@ -136,9 +132,9 @@ internal fun AskReadyTexts(
         OutlinedField(
             value = text,
             onValueChange = { onEdit(i, it.take(FeedRules.WRITTEN_MAX)) },
-            label = "Ready review ${i + 1}",
+            label = tr(R.string.circle_ready_label, i + 1),
             modifier = Modifier.bringIntoViewRequester(spots.getOrElse(i) { overSpot }),
-            placeholder = "At least $least characters",
+            placeholder = trn(R.plurals.circle_ready_placeholder, least),
             error = errors.getOrNull(i),
             singleLine = false,
             minLines = 3,
@@ -147,7 +143,7 @@ internal fun AskReadyTexts(
             enabled = enabled,
             trailing = {
                 IconButton(onClick = { onRemove(i) }, enabled = enabled, modifier = Modifier.size(36.dp)) {
-                    Icon(Lucide.X, "Remove ready review ${i + 1}", Modifier.size(18.dp), tint = t.text4)
+                    Icon(Lucide.X, tr(R.string.circle_ready_remove, i + 1), Modifier.size(18.dp), tint = t.text4)
                 }
             },
         )
@@ -157,7 +153,7 @@ internal fun AskReadyTexts(
             IconLine(
                 Lucide.CircleAlert,
                 t.bad,
-                AnnotatedString("Remove ${texts.size - max}. There can be one for each review you ask for."),
+                AnnotatedString(tr(R.string.circle_ready_over, texts.size - max)),
                 PageLineBold,
                 t.bad,
                 Modifier.padding(top = 14.dp).bringIntoViewRequester(overSpot),
@@ -166,7 +162,7 @@ internal fun AskReadyTexts(
         texts.size < max ->
             Row(Modifier.padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 RowPill(
-                    "Add a ready review",
+                    tr(R.string.circle_ready_add),
                     PillKind.SOFT,
                     modifier = if (enabled) Modifier else Modifier.alpha(DISABLED_ALPHA),
                     leading = Lucide.Plus,
@@ -175,11 +171,11 @@ internal fun AskReadyTexts(
                     onClick = { if (enabled) onAdd() },
                 )
                 Spacer(Modifier.width(10.dp))
-                Text("${texts.size} of $max", style = CountLine, color = t.text3)
+                Text(tr(R.string.circle_ready_count, texts.size, max), style = CountLine, color = t.text3)
             }
         else ->
             Text(
-                "One for each review you asked for.",
+                tr(R.string.circle_ready_full),
                 Modifier.padding(top = 12.dp),
                 style = TextStyles.PageLine,
                 color = t.text3,

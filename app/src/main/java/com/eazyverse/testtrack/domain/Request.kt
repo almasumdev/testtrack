@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.R
 import java.time.Instant
 
 /*
@@ -93,9 +94,9 @@ data class RequestReview(
 /** How a sent text compares with the ready-written review its reviewer was given, in words. */
 fun textUseLabel(use: String?): String? =
     when (use) {
-        "used" -> "Used your ready review"
-        "changed" -> "Changed your ready review"
-        "own" -> "In their own words"
+        "used" -> tr(R.string.circle_text_used)
+        "changed" -> tr(R.string.circle_text_changed)
+        "own" -> tr(R.string.circle_text_own)
         else -> null
     }
 
@@ -105,19 +106,33 @@ fun requestReviewStatus(
     now: Instant = Instant.now(),
 ): String =
     when (review.state) {
-        "claimed", "installed", "used" -> "In progress"
-        "checking" -> "Waiting for a new screenshot"
-        "submitted" -> "Waiting on you"
+        "claimed", "installed", "used" -> tr(R.string.circle_status_in_progress)
+        "checking" -> tr(R.string.circle_status_new_picture)
+        "submitted" -> tr(R.string.circle_status_on_you)
         "approved" ->
             when (review.outcome) {
-                "overturned" -> "Paid after a dispute"
-                "accepted" -> "Accepted after all"
-                else -> "Accepted"
+                "overturned" -> tr(R.string.circle_status_paid_dispute)
+                "accepted" -> tr(R.string.circle_status_accepted_late)
+                else -> tr(R.string.circle_accepted)
             }
-        "disputed" -> if (review.afterRefusal(now) is AfterRefusal.Answering) "Waiting for their answer" else "Refused, team deciding"
-        "rejected" -> if (review.checked && review.recheckedRef.isBlank()) "No new screenshot came" else "Refused and upheld"
-        "abandoned" -> "Given up"
-        "expired" -> "Ran out"
+        "disputed" ->
+            tr(
+                if (review.afterRefusal(now) is AfterRefusal.Answering) {
+                    R.string.circle_status_their_answer
+                } else {
+                    R.string.circle_refused_deciding
+                },
+            )
+        "rejected" ->
+            tr(
+                if (review.checked && review.recheckedRef.isBlank()) {
+                    R.string.circle_status_no_picture
+                } else {
+                    R.string.circle_status_upheld
+                },
+            )
+        "abandoned" -> tr(R.string.circle_given_up)
+        "expired" -> tr(R.string.circle_ran_out)
         else -> review.state
     }
 

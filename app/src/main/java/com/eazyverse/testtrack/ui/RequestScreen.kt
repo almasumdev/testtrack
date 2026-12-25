@@ -29,12 +29,14 @@ import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.ChevronUp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Text
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.RequestReview
-import com.eazyverse.testtrack.domain.pluralOf
 import com.eazyverse.testtrack.domain.requestReviewStatus
 import com.eazyverse.testtrack.domain.shownPhrase
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import java.time.Instant
 
@@ -69,7 +71,7 @@ fun RequestCheck(
     var fixing by remember { mutableStateOf(false) }
     var accepting by remember { mutableStateOf<RequestReview?>(null) }
     CheckFrame(
-        title = "Your request",
+        title = tr(R.string.circle_request_title),
         onBack = onBack,
         foot =
             if (request.closed) {
@@ -77,11 +79,15 @@ fun RequestCheck(
             } else {
                 {
                     if (request.unlisted) {
-                        Primary("I fixed it", enabled = !busy) { fixing = true }
+                        Primary(tr(R.string.circle_request_fixed_button), enabled = !busy) { fixing = true }
                         Spacer(Modifier.height(8.dp))
                     }
                     Secondary(
-                        if (request.refundable > 0) "Close and get ${request.refundable} tix back" else "Close request",
+                        if (request.refundable > 0) {
+                            trn(R.plurals.circle_request_close_refund, request.refundable)
+                        } else {
+                            tr(R.string.circle_request_close)
+                        },
                         Modifier.fillMaxWidth(),
                         enabled = !busy,
                     ) { closing = true }
@@ -93,18 +99,22 @@ fun RequestCheck(
             request.appName,
             request.icon,
             request.isLive,
-            sub = if (request.isLive) "Live app" else "Closed test",
+            sub = (if (request.isLive) CheckKind.PLAY else CheckKind.CLOSED).label,
             onClick = { openPlay(context, request.packageName) }.takeIf { request.packageName.isNotBlank() },
-            onClickLabel = "Open ${request.appName} on Google Play",
+            onClickLabel = tr(R.string.circle_open_on_play, request.appName),
         )
         Spacer(Modifier.height(14.dp - AppHeadMarkRoom))
         ChipRow {
-            StatusChip("${request.done} of ${request.bought} done", Tone.QUIET)
+            StatusChip(tr(R.string.circle_request_done, request.done, request.bought), Tone.QUIET)
             StatusChip(
-                if (request.closed) "Closed" else "${request.open} open ${pluralOf(request.open, "slot")}",
+                if (request.closed) {
+                    tr(R.string.circle_request_closed_chip)
+                } else {
+                    trn(R.plurals.circle_request_open_slots, request.open)
+                },
                 Tone.QUIET,
             )
-            StatusChip("Pays ${request.reward} tix", Tone.QUIET)
+            StatusChip(trn(R.plurals.circle_pays, request.reward), Tone.QUIET)
         }
         if (request.unlisted || request.openReports > 0) {
             Spacer(Modifier.height(14.dp))
@@ -116,17 +126,12 @@ fun RequestCheck(
         }
         if (request.readyTexts.isNotEmpty()) {
             Spacer(Modifier.height(6.dp))
-            val n = request.readyTexts.size
-            QuietNote("$n ready-written ${pluralOf(n, "review")}, each for one reviewer. Nobody has to use them.", center = false)
+            QuietNote(trn(R.plurals.circle_request_ready_note, request.readyTexts.size), center = false)
         }
-        SectionHeading("Reviews", count = request.reviews.size.takeIf { it > 0 }, top = 22.dp)
+        SectionHeading(tr(R.string.circle_request_reviews), count = request.reviews.size.takeIf { it > 0 }, top = 22.dp)
         if (request.reviews.isEmpty()) {
             QuietNote(
-                if (request.closed) {
-                    "Nobody reviewed it before it closed."
-                } else {
-                    "Nothing yet. Reviews show up here as people take it on."
-                },
+                tr(if (request.closed) R.string.circle_request_none_closed else R.string.circle_request_none_yet),
                 center = false,
             )
         } else {
@@ -140,17 +145,15 @@ fun RequestCheck(
 
     if (closing) {
         Ask(
-            title = "Close this request?",
+            title = tr(R.string.circle_request_close_title),
             body =
-                "Nobody new can take it. " +
-                    (
-                        if (request.refundable > 0) {
-                            "${request.refundable} tix for the ${request.open} open slots come back now. "
-                        } else {
-                            ""
-                        }
-                    ) + "Reviews under way can finish.",
-            confirm = "Close it",
+                if (request.refundable > 0) {
+                    val back = trn(R.plurals.common_tix, request.refundable)
+                    trn(R.plurals.circle_request_close_body_refund, request.open, back, request.open)
+                } else {
+                    tr(R.string.circle_request_close_body)
+                },
+            confirm = tr(R.string.circle_request_close_confirm),
             onConfirm = {
                 closing = false
                 onClose()
@@ -160,10 +163,10 @@ fun RequestCheck(
     }
     if (fixing) {
         Ask(
-            title = "Fixed it?",
-            body = "We'll tell the testers who couldn't install it to try again.",
-            confirm = "Yes, it's fixed",
-            dismiss = "Not yet",
+            title = tr(R.string.circle_request_fixed_title),
+            body = tr(R.string.circle_request_fixed_body),
+            confirm = tr(R.string.circle_request_fixed_yes),
+            dismiss = tr(R.string.circle_request_fixed_no),
             onConfirm = {
                 fixing = false
                 onFixed()
@@ -173,9 +176,9 @@ fun RequestCheck(
     }
     accepting?.let { review ->
         Ask(
-            title = "Accept it after all?",
+            title = tr(R.string.circle_request_accept_title),
             body = acceptAfterAll(request.reward),
-            confirm = "Accept and pay",
+            confirm = tr(R.string.circle_accept_and_pay),
             onConfirm = {
                 accepting = null
                 onAcceptLater(review.id)
@@ -208,7 +211,7 @@ private fun RequestReviewCard(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                review.reviewerName.ifBlank { "A reviewer" },
+                review.reviewerName.ifBlank { tr(R.string.circle_request_a_reviewer) },
                 Modifier.weight(1f),
                 style = tileStyle(15f, 19f, FontWeight.Bold),
                 color = t.text,
@@ -232,7 +235,7 @@ private fun RequestReviewCard(
         }
         if (review.state == "rejected" || review.state == "disputed") {
             if (review.reason.isNotBlank()) {
-                QuietNote("You said: ${shownPhrase(review.reason)}", Modifier.padding(top = 4.dp), center = false)
+                QuietNote(tr(R.string.circle_request_you_said, shownPhrase(review.reason)), Modifier.padding(top = 4.dp), center = false)
             }
             if (review.canAcceptLater) {
                 RefusedByMistake(onAcceptLater, Modifier.padding(top = 4.dp), enabled = !busy, center = false)
@@ -249,7 +252,7 @@ private fun SentThread(
     needs: Int,
     proof: @Composable (String) -> Unit,
 ) {
-    val who = review.reviewerName.trim().ifBlank { "Reviewer" }
+    val who = review.reviewerName.trim().ifBlank { tr(R.string.circle_reviewer_name) }
     val again = review.recheckedRef.isNotBlank()
     val updated = review.firstProofRef.isNotBlank()
     val evidence = review.evidence
@@ -263,7 +266,7 @@ private fun SentThread(
                 reviewWords(review.written, needs, review.textUse),
             ),
             who = who,
-            time = if (again || updated) "First screenshot" else "",
+            time = if (again || updated) tr(R.string.circle_first_screenshot) else "",
             picture = proof,
         )
         if (updated) {
@@ -275,7 +278,10 @@ private fun SentThread(
                     review.updateNote.takeIf { it.isNotBlank() }?.let { ThreadPart.Words(it) },
                 ),
                 who = who,
-                time = ChatThread.clock(at, hour24 = hour24).let { if (it.isBlank()) "Updated" else "Updated, $it" },
+                time =
+                    ChatThread.clock(at, hour24 = hour24).let {
+                        if (it.isBlank()) tr(R.string.circle_updated) else tr(R.string.circle_updated_at, it)
+                    },
                 picture = proof,
             )
         }
@@ -283,7 +289,7 @@ private fun SentThread(
             ThreadGroup(
                 listOf(ThreadPart.Picture(review.recheckedRef)),
                 who = who,
-                time = "New, taken on Play when asked",
+                time = tr(R.string.circle_new_when_asked),
                 picture = proof,
             )
         }

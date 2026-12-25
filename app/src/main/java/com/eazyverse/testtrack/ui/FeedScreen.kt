@@ -40,6 +40,8 @@ import coil.network.HttpException
 import coil.request.ImageRequest
 import com.composables.icons.lucide.Bell
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.viewmodel.NotifySwitch
 import com.eazyverse.testtrack.viewmodel.proofSource
@@ -116,11 +118,11 @@ fun FeedScreen(
     }
     if (offeringNotify) {
         Ask(
-            title = "Turn on notifications?",
+            title = tr(R.string.circle_notify_title),
             icon = Lucide.Bell,
-            body = "We tell you when a review of your app comes in or yours is accepted.",
-            confirm = "Allow",
-            dismiss = "Not now",
+            body = tr(R.string.circle_notify_body),
+            confirm = tr(R.string.circle_notify_allow),
+            dismiss = tr(R.string.circle_notify_not_now),
             onConfirm = {
                 offeringNotify = false
                 notify.tap()
@@ -188,13 +190,13 @@ fun FeedScreen(
                                 val unreached = !hold && vm.offline && vm.posts.isEmpty()
                                 val none = !hold && !vm.postsLoading && !unreached && vm.openPosts.isEmpty()
                                 if (unreached) {
-                                    RobotOffline("Circle didn't load", onRetry = { vm.load(context) })
+                                    RobotOffline(tr(R.string.circle_feed_offline), onRetry = { vm.load(context) })
                                 } else if (none) {
                                     RobotState(
                                         Prop.Music,
-                                        "Nobody's asking right now",
-                                        "When someone wants feedback on their app, it shows up here. You can ask for some yourself.",
-                                        action = "Ask for feedback",
+                                        tr(R.string.circle_feed_empty_title),
+                                        tr(R.string.circle_feed_empty_body),
+                                        action = tr(R.string.circle_ask_for_feedback),
                                         onAction = onAsk,
                                     )
                                 } else {
@@ -301,7 +303,7 @@ fun ProofImage(
                 .data(proofSource(ref))
                 .crossfade(true)
                 .build(),
-        contentDescription = "The screenshot sent as proof",
+        contentDescription = tr(R.string.circle_proof_picture),
         imageLoader = loader,
         // A screenshot takes a moment on mobile data: its shape shimmers meanwhile.
         loading = {

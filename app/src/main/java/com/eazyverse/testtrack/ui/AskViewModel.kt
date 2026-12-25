@@ -6,6 +6,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiSession
@@ -142,9 +145,9 @@ class AskViewModel : ViewModel() {
         if (!ApiSession.signedIn) {
             Snacks.show(
                 Snack(
-                    "Sign-in didn't finish. Your request is still here.",
+                    tr(R.string.circle_ask_sign_in_failed),
                     SnackTone.ERROR,
-                    SnackAction("Sign in", ::requestSignIn),
+                    SnackAction(tr(R.string.circle_sign_in), ::requestSignIn),
                     key = SNACK,
                 ),
             )
@@ -214,17 +217,17 @@ class AskViewModel : ViewModel() {
                     }
                 // An older server would take the request as stars and say nothing.
                 check(request.feedback == FeedRules.Feedback.STARS.wire || (options?.version ?: 0) >= FeedRules.FEEDBACK_OPTIONS) {
-                    "Written and detailed feedback aren't available yet. Pick Stars to ask for star ratings."
+                    tr(R.string.circle_ask_no_written)
                 }
                 if (options == null) {
                     check(request.reviewsBought == FeedRules.REVIEWS_BOUGHT) {
-                        "Custom review counts aren't available yet. Choose ${FeedRules.REVIEWS_BOUGHT} reviews for now."
+                        trn(R.plurals.circle_ask_no_custom_count, FeedRules.REVIEWS_BOUGHT)
                     }
                     // The previous API requires a question, even for general feedback.
                     Api.createPost(operation.copy(ask = request.ask.ifBlank { GENERAL_ASK }))
                 } else {
                     check(options.version >= 2 && request.reviewsBought in options.minReviews..options.maxReviews) {
-                        "This review count isn't supported yet. Choose between ${options.minReviews} and ${options.maxReviews} reviews."
+                        trn(R.plurals.circle_ask_bad_count, options.maxReviews, options.minReviews, options.maxReviews)
                     }
                     Api.createPost(operation)
                 }
@@ -240,7 +243,8 @@ class AskViewModel : ViewModel() {
                     // A refusal this version can't get past says so, with nothing to try again.
                     val stuck = it is IllegalStateException
                     val why = if (stuck) it.message.orEmpty() else whyNot(it)
-                    say("Couldn't send your request. $why", if (stuck) null else ({ post(onDone) }))
+                    val said = tr(R.string.common_join_sentences, tr(R.string.circle_ask_failed), why)
+                    say(said, if (stuck) null else ({ post(onDone) }))
                 }
             }
             posting = false
@@ -251,7 +255,7 @@ class AskViewModel : ViewModel() {
      * What to say about a failure. The app is on My apps already, so nothing here is looked up on
      * Play; the server's own sentence is shown as it is.
      */
-    private fun whyNot(error: Throwable): String = if (error is ApiError) error.message else "Check your connection."
+    private fun whyNot(error: Throwable): String = if (error is ApiError) error.message else tr(R.string.circle_check_connection)
 
     /** Why the last try did not post, said once; the next try or another app takes it away. */
     private fun say(
@@ -302,8 +306,8 @@ internal fun readyErrors(texts: List<String>): List<String?> {
         val first = seen.getOrPut(key) { i }
         val length = plainLength(text)
         when {
-            length < least -> "$length of at least $least characters"
-            first != i -> "Same as ready review ${first + 1}"
+            length < least -> trn(R.plurals.circle_ready_short, least, length, least)
+            first != i -> tr(R.string.circle_ready_same, first + 1)
             else -> null
         }
     }

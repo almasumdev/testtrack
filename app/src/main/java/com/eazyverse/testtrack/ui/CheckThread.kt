@@ -11,15 +11,18 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Scale
 import com.composables.icons.lucide.Text
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.Evidence
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.RequestReview
 import com.eazyverse.testtrack.domain.Waiting
-import com.eazyverse.testtrack.domain.leftToAnswer
 import com.eazyverse.testtrack.domain.pays
 import com.eazyverse.testtrack.domain.shownPhrase
+import com.eazyverse.testtrack.domain.timeLeft
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -46,7 +49,7 @@ class SettledReview(
 private fun disputePicture(ref: String) = ThreadPart.Picture(ref, width = 130.dp, height = 170.dp)
 
 /** What the owner said, for want of their own words, when asking for a new screenshot. */
-private const val ASKED_AGAIN = "Can't find it on Play. Please send a new screenshot."
+private val askedAgain: String get() = tr(R.string.circle_thread_asked_again)
 
 @Composable
 internal fun ReviewThread(
@@ -54,7 +57,7 @@ internal fun ReviewThread(
     settled: SettledReview?,
     proof: @Composable (String) -> Unit,
 ) {
-    val name = review.reviewerName.trim().ifBlank { "Reviewer" }
+    val name = review.reviewerName.trim().ifBlank { tr(R.string.circle_reviewer_name) }
     val zone = ZoneId.systemDefault()
     val today = LocalDate.now(zone)
     val hour24 = DateFormat.is24HourFormat(LocalContext.current)
@@ -67,7 +70,8 @@ internal fun ReviewThread(
         sent?.let { ThreadDay(ChatThread.dayLabel(it.atZone(zone).toLocalDate(), today)) }
         if (review.needsChars > 0) {
             val figure = "${review.needsChars}+"
-            ThreadNote(noteText("You asked for $figure characters", figure), icon = Lucide.Text)
+            val askedFor = trn(R.plurals.circle_thread_asked_chars, review.needsChars)
+            ThreadNote(noteText(askedFor, figure), icon = Lucide.Text)
         }
         val sentTime = ChatThread.clock(sent, hour24 = hour24)
         ThreadGroup(
@@ -82,8 +86,8 @@ internal fun ReviewThread(
             time =
                 when {
                     !again && !updated -> sentTime
-                    sentTime.isBlank() -> "First screenshot"
-                    else -> "First screenshot, $sentTime"
+                    sentTime.isBlank() -> tr(R.string.circle_first_screenshot)
+                    else -> tr(R.string.circle_first_screenshot_at, sentTime)
                 },
             picture = proof,
         )
@@ -97,31 +101,35 @@ internal fun ReviewThread(
                     review.updateNote.takeIf { it.isNotBlank() }?.let { ThreadPart.Words(it) },
                 ),
                 who = name,
-                time = ChatThread.clock(updatedAt, hour24 = hour24).let { if (it.isBlank()) "Updated" else "Updated, $it" },
+                time =
+                    ChatThread.clock(updatedAt, hour24 = hour24).let {
+                        if (it.isBlank()) tr(R.string.circle_updated) else tr(R.string.circle_updated_at, it)
+                    },
                 picture = proof,
             )
         }
         if (review.noBox) {
             val back = review.reward - review.pays
             ThreadNote(
-                noteText("No review box, half pay"),
+                noteText(tr(R.string.circle_thread_no_box)),
                 NoteTone.INFO,
                 Lucide.Coins,
                 more =
                     strong(
-                        "Play showed them no review box, so they sent it here. It pays ${review.pays} tix and the other $back tix come back to you.",
-                        "${review.pays} tix",
+                        R.string.circle_thread_no_box_more,
+                        trn(R.plurals.common_tix, review.pays),
+                        trn(R.plurals.common_tix, back),
                     ),
-                moreTitle = "Half pay",
+                moreTitle = tr(R.string.circle_thread_half_pay_title),
             )
         }
         if (review.isLive && review.kept == false) {
             ThreadNote(
-                "Uninstalled within a day",
+                tr(R.string.circle_thread_uninstalled),
                 NoteTone.WARN,
                 Lucide.TriangleAlert,
-                more = "Google may doubt the review. Check it before it accepts itself.",
-                moreTitle = "Why it matters",
+                more = tr(R.string.circle_thread_uninstalled_more),
+                moreTitle = tr(R.string.circle_thread_uninstalled_title),
             )
         }
         if (again) {
@@ -129,7 +137,7 @@ internal fun ReviewThread(
                 ThreadDay(ChatThread.dayLabel(asked.atZone(zone).toLocalDate(), today))
             }
             ThreadGroup(
-                listOf(ThreadPart.Words(ASKED_AGAIN)),
+                listOf(ThreadPart.Words(askedAgain)),
                 side = ThreadSide.RIGHT,
                 time = ChatThread.clock(asked, hour24 = hour24),
                 picture = proof,
@@ -137,7 +145,7 @@ internal fun ReviewThread(
             ThreadGroup(
                 listOf(ThreadPart.Picture(review.recheckedRef)),
                 who = name,
-                time = "New, taken on Play when asked",
+                time = tr(R.string.circle_new_when_asked),
                 picture = proof,
             )
         }
@@ -151,25 +159,25 @@ internal fun ReviewThread(
                 side = ThreadSide.RIGHT,
                 picture = proof,
             )
-            val held = "${FeedRules.STAKE} tix"
+            val held = trn(R.plurals.common_tix, FeedRules.STAKE)
             val now = Instant.now()
             val after = settled.after(now)
             if (after is AfterRefusal.Answering) {
-                val left = after.leftToAnswer(now)
+                val left = after.until?.let { timeLeft(it.toEpochMilli(), now.toEpochMilli()) }
                 ThreadNote(
-                    noteText("Refused. The reviewer can answer"),
+                    noteText(tr(R.string.circle_thread_refused_answer)),
                     NoteTone.WARN,
                     Lucide.Scale,
                     more =
-                        strong(
-                            (if (left != null) "They have $left. " else "They can answer once. ") +
-                                "Then the TestTrack team decides. $held are held from you until then.",
-                            held,
-                        ),
-                    moreTitle = "What happens next",
+                        if (left != null) {
+                            strong(R.string.circle_thread_refused_more_left, left, held)
+                        } else {
+                            strong(R.string.circle_thread_refused_more_once, held)
+                        },
+                    moreTitle = tr(R.string.circle_thread_next_title),
                 )
             } else {
-                ThreadNote(noteText("Refused"), NoteTone.WARN, Lucide.Scale)
+                ThreadNote(noteText(tr(R.string.circle_refused)), NoteTone.WARN, Lucide.Scale)
             }
             ThreadGroup(
                 listOfNotNull(
@@ -181,23 +189,26 @@ internal fun ReviewThread(
             )
             if (after is AfterRefusal.Deciding) {
                 ThreadNote(
-                    noteText("The TestTrack team is deciding"),
+                    noteText(tr(R.string.circle_thread_team_deciding)),
                     NoteTone.QUIET,
                     Lucide.Hourglass,
                     more =
                         strong(
-                            (if (after.answered) "" else "The reviewer didn't answer in time. ") +
-                                "$held are held from you until they decide.",
+                            if (after.answered) R.string.circle_thread_held_until else R.string.circle_thread_no_answer_held,
                             held,
                         ),
-                    moreTitle = "What happens next",
+                    moreTitle = tr(R.string.circle_thread_next_title),
                 )
             }
         }
         if (settled?.accepted == true) {
-            val paid = "${review.pays} tix"
+            val paid = trn(R.plurals.common_tix, review.pays)
             ThreadNote(
-                if (review.pays > 0) noteText("Accepted, $paid paid", paid) else noteText("Accepted"),
+                if (review.pays > 0) {
+                    noteText(tr(R.string.circle_thread_accepted_paid, paid), paid)
+                } else {
+                    noteText(tr(R.string.circle_accepted))
+                },
                 NoteTone.OK,
                 Lucide.CircleCheck,
             )

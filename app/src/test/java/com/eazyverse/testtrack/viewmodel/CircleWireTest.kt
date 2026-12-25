@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.viewmodel
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.domain.installShortLabel
 import com.eazyverse.testtrack.net.ApiMyPost
 import kotlinx.serialization.json.Json
@@ -10,6 +11,8 @@ import org.junit.Test
 
 /** A request's reports read from a server before the install hold, and from one that sends it. */
 class CircleWireTest {
+    private val words = EnglishWords()
+
     private val json = Json { ignoreUnknownKeys = true }
 
     private fun post(
