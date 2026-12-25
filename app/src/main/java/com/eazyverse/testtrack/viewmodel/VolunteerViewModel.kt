@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.Device
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
@@ -194,7 +195,7 @@ class VolunteerViewModel(
                     if (mine != reads) return@launch
                     val fresh = got.spots.map { it.toSpot() }.inListOrder()
                     spots = fresh
-                    refused = if (got.canJoin) null else got.blocked.orEmpty()
+                    refused = if (got.canJoin) null else serverText(got.blocked.orEmpty(), got.blockedKey, got.blockedArgs)
                     failed = false
                     picked = keptPick(picked, fresh, joiningFor)
                 } catch (e: CancellationException) {

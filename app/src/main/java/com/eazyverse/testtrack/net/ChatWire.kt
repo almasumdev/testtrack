@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.net
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 /*
  * A crew's chat, as the server sends it. See the backend's app/schemas/chat.py.
@@ -63,6 +64,7 @@ data class ApiChatBot(
     val name: String = "Crew bot",
     /** Read but not shown: the app draws its own robot as the bot's face. */
     @SerialName("avatar_url") val avatarUrl: String = "",
+    @SerialName("name_key") val nameKey: String = "",
 )
 
 /** A seat in the crew: who sits in it and with which app. The names are the crew's own (SeatOut). */
@@ -83,6 +85,7 @@ data class ApiChatPerson(
     val mine: Boolean = false,
     /** A volunteer, with no app here: [seatId] is their volunteer id and the app fields are blank. */
     val volunteer: Boolean = false,
+    @SerialName("owner_name_key") val ownerNameKey: String = "",
 )
 
 /** One line of the chat. */
@@ -110,6 +113,8 @@ data class ApiChatMessage(
     /** Held back for the team to check after reports: a stub with no words, for everyone but its author. */
     val held: Boolean = false,
     @SerialName("created_at") val createdAt: String = "",
+    @SerialName("text_key") val textKey: String = "",
+    @SerialName("text_args") val textArgs: JsonElement? = null,
 )
 
 @Serializable
@@ -128,6 +133,8 @@ data class ApiChatReply(
     val excerpt: String = "",
     val picture: Boolean = false,
     val deleted: Boolean = false,
+    @SerialName("excerpt_key") val excerptKey: String = "",
+    @SerialName("excerpt_args") val excerptArgs: JsonElement? = null,
 )
 
 @Serializable
@@ -218,4 +225,5 @@ data class ApiBlocked(
     val name: String = "",
     val photo: String = "",
     @SerialName("blocked_at") val blockedAt: String = "",
+    @SerialName("name_key") val nameKey: String = "",
 )

@@ -181,6 +181,7 @@ data class ApiOwnerReview(
     @SerialName("update_note") val updateNote: String = "",
     /** As on [ApiReview]. */
     @SerialName("answer_until") val answerUntil: String? = ANSWER_TIME_UNKNOWN,
+    @SerialName("reason_key") val reasonKey: String = "",
 )
 
 /** A tester who could not install an app: one of the fixed reasons, and a note for "other". */
@@ -346,6 +347,7 @@ data class ApiReview(
     /** An ended hold only: "ok", "full" or "wait", and for "wait" until when. */
     @SerialName("can_restart") val canRestart: String? = null,
     @SerialName("restart_at") val restartAt: String? = null,
+    @SerialName("reason_key") val reasonKey: String = "",
 )
 
 /**
@@ -359,6 +361,9 @@ data class ApiErrorBody(
     val code: String,
     val message: String,
     val details: Map<String, JsonElement> = emptyMap(),
+    /** The sentence's wording key and its args, for the app's own words; blank from an older server. */
+    val key: String = "",
+    val args: JsonElement? = null,
 ) {
     /** The details that are plain values, as text; nested ones and nulls are left out. */
     fun plainDetails(): Map<String, String> =
@@ -399,6 +404,7 @@ data class BoardRow(
     val reviews: Int,
     /** What those two come to, weighted. */
     val points: Int,
+    @SerialName("name_key") val nameKey: String = "",
 )
 
 @Serializable

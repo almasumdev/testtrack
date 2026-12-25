@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.viewmodel
 
 import com.eazyverse.testtrack.domain.Waiting
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.ui.MyReview
@@ -24,7 +25,7 @@ fun myReviewOf(
     appName = it.appName.ifBlank { appNameFor(it.postId) },
     state = it.state,
     reward = it.reward,
-    reason = it.reason,
+    reason = serverText(it.reason, it.reasonKey),
     packageName = it.packageName,
     isLive = it.isLive,
     icon = it.icon,

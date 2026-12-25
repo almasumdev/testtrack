@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.domain.ChatState
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.net.ApiCrew
 import com.eazyverse.testtrack.net.ApiSeat
 import com.eazyverse.testtrack.net.ApiVolunteerMe
@@ -45,7 +46,7 @@ fun ApiSeat.toSeat(crewName: String = "") =
     CrewSeat(
         id = id,
         appName = appName,
-        owner = ownerName,
+        owner = serverText(ownerName, ownerNameKey),
         packageName = packageName,
         icon = icon,
         notes = notes,
@@ -56,7 +57,7 @@ fun ApiSeat.toSeat(crewName: String = "") =
         reported = reported,
         reasons = reasons,
         reportNotes = reportNotes.map { SeatReport(it.reason) },
-        outReason = outReason,
+        outReason = serverText(outReason, outReasonKey, outReasonArgs),
         yes = yes,
         no = no,
         myVote = myVote,
@@ -69,14 +70,14 @@ fun ApiSeat.toSeat(crewName: String = "") =
         downsLeft = downsLeft,
         appeal = appeal?.let { SeatAppeal(it.state, it.text, it.answer) },
         canAppeal = canAppeal,
-        appealBlocked = appealBlocked,
+        appealBlocked = serverText(appealBlocked, appealBlockedKey, appealBlockedArgs),
     )
 
 /** One member, as the run screen lists them, in their own calendar. */
 fun ApiSeat.toMember() =
     CrewMember(
         id = id,
-        name = ownerName,
+        name = serverText(ownerName, ownerNameKey),
         appName = appName,
         day = day,
         doneToday = doneToday,
@@ -112,7 +113,7 @@ fun ApiSeat.toApp(
     id = id,
     label = appName,
     packageName = packageName,
-    owner = ownerName,
+    owner = serverText(ownerName, ownerNameKey),
     crew = crewName,
     done = openedToday,
     // A report from this account excuses it from this app: something that will not install
@@ -208,7 +209,7 @@ fun ApiCrew.toCrew(member: Boolean = true): Crew {
 fun ApiVolunteerRow.toMember() =
     CrewMember(
         id = id,
-        name = name,
+        name = serverText(name, nameKey),
         appName = "",
         day = day,
         doneToday = doneToday,
@@ -246,7 +247,7 @@ fun ApiCrew.toVolunteerCrew(): Crew {
             state = me.state,
             nightsPaid = me.nightsPaid,
             tixEarned = me.tixEarned,
-            endReason = me.endReason,
+            endReason = serverText(me.endReason, me.endReasonKey, me.endReasonArgs),
             lastNight = me.lastNight,
             canReport = canReport == true,
         )

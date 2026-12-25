@@ -8,6 +8,7 @@ import com.eazyverse.testtrack.domain.ChatPerson
 import com.eazyverse.testtrack.domain.ChatPicture
 import com.eazyverse.testtrack.domain.ChatQuote
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.net.ApiChatLimits
 import com.eazyverse.testtrack.net.ApiChatMessage
 import com.eazyverse.testtrack.net.ApiChatPerson
@@ -21,7 +22,9 @@ internal fun ApiChatPerson.toPerson() =
     ChatPerson(
         seatId = seatId,
         userId = userId,
-        name = ownerName,
+        name = serverText(ownerName, ownerNameKey),
+        nameKey = ownerNameKey,
+        sentName = ownerName,
         photo = ownerPhoto,
         email = ownerEmail,
         appName = appName,
@@ -60,12 +63,13 @@ internal fun ApiChatMessage.toLine(pictureHours: Int): ChatLine {
         authorId = authorId,
         authorSeatId = authorSeatId,
         mine = mine,
-        text = text,
+        text = serverText(text, textKey, textArgs),
         event = event,
         mentions = mentions.map { ChatMention(app = it.kind == "app", seatId = it.seatId, label = it.label) },
         quote =
             replyTo?.let {
-                ChatQuote(it.id, it.authorSeatId, it.excerpt, picture = it.picture, deleted = it.deleted)
+                val excerpt = serverText(it.excerpt, it.excerptKey, it.excerptArgs)
+                ChatQuote(it.id, it.authorSeatId, excerpt, picture = it.picture, deleted = it.deleted)
             },
         picture =
             picture?.let {

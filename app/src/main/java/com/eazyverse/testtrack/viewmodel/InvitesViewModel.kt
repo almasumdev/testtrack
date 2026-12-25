@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.domain.InvitedPerson
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.inviteStatusOf
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.InvitedWire
@@ -58,7 +59,7 @@ class InvitesViewModel : ViewModel() {
 fun InvitedWire.toPerson(): InvitedPerson =
     InvitedPerson(
         id = id,
-        name = name,
+        name = serverText(name, nameKey),
         photo = photo,
         joinedAt = instantOf(joinedAt),
         deadline = instantOf(deadline),

@@ -50,6 +50,9 @@ data class ChatPerson(
     val volunteer: Boolean = false,
     /** Their account, to report or block them. */
     val userId: String = "",
+    /** The wording key of a name the server gave, and the name as sent: what the kept copy writes back. */
+    val nameKey: String = "",
+    val sentName: String = name,
 )
 
 enum class ChatKind {

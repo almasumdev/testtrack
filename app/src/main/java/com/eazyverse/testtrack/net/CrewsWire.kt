@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.net
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 /*
  * Crews, as the server says them: a crew, its seats, and what a member sends about one.
@@ -100,6 +101,7 @@ data class ApiTesterPictures(
     val email: String = "",
     /** The night their app was taken out of the run, in their own calendar; null while it is in. */
     @SerialName("out_day") val outDay: Int? = null,
+    @SerialName("name_key") val nameKey: String = "",
 )
 
 /** Every member's pictures of the reader's own app in one crew: the owner's grid. */
@@ -220,6 +222,11 @@ data class ApiSeat(
     @SerialName("can_appeal") val canAppeal: Boolean = true,
     @SerialName("appeal_blocked") val appealBlocked: String = "",
     @SerialName("created_at") val createdAt: String,
+    @SerialName("owner_name_key") val ownerNameKey: String = "",
+    @SerialName("out_reason_key") val outReasonKey: String = "",
+    @SerialName("out_reason_args") val outReasonArgs: JsonElement? = null,
+    @SerialName("appeal_blocked_key") val appealBlockedKey: String = "",
+    @SerialName("appeal_blocked_args") val appealBlockedArgs: JsonElement? = null,
 )
 
 @Serializable
@@ -292,4 +299,6 @@ data class CrewList(
     @SerialName("blocked_crew") val blockedCrew: String? = null,
     /** Crews this account volunteers in, each with its [ApiCrew.volunteer]; empty from an older server. */
     val volunteering: List<ApiCrew> = emptyList(),
+    @SerialName("blocked_key") val blockedKey: String = "",
+    @SerialName("blocked_args") val blockedArgs: JsonElement? = null,
 )
