@@ -1,4 +1,462 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- P5: My apps, adding an app, updates, install reports. Keys start with apps_. -->
+<!-- P5: My apps, adding an app, updates, install reports. Keys start with apps_.
+     "tix" is the app's own credit and stays "tix". "Play" means Google Play. -->
 <resources>
+    <!-- ===== Words used on several of these screens. ===== -->
+
+    <!-- A button that saves what was typed. -->
+    <string name="apps_save">Save</string>
+    <!-- The field label for an app's name. -->
+    <string name="apps_name">Name</string>
+    <!-- A heading, and the heading's tag or a field hint saying it can be left empty. -->
+    <string name="apps_optional">Optional</string>
+    <!-- Heading over an app's two descriptions. -->
+    <string name="apps_about_title">About the app</string>
+    <!-- Heading, and the name of a text field. -->
+    <string name="apps_short_description">Short description</string>
+    <string name="apps_full_description">Full description</string>
+    <!-- A chip and a screen reader label: an app not yet public, on Play's closed testing track. -->
+    <string name="apps_closed_test">Closed test</string>
+    <!-- A chip: the app is public on Google Play. -->
+    <string name="apps_live">Live</string>
+    <!-- A link under the testers group address. -->
+    <string name="apps_how_to_add">How to add it</string>
+    <!-- Heading, and the card shown while Google Play has not yet shown the app. Also a status line under an app\'s name. -->
+    <string name="apps_waiting_play">Waiting for Play</string>
+    <!-- Heading of the crew block on an app\'s page, and a crew with no name. -->
+    <string name="apps_crew_test">Crew test</string>
+    <!-- A screen reader label, and a heading: the app as it is on your phone. -->
+    <string name="apps_your_app">Your app</string>
+
+    <!-- ===== My apps list. ===== -->
+
+    <string name="apps_signed_out_title">Sign in to see your apps</string>
+    <string name="apps_signed_out_body">Your apps, and how each one is getting on, belong to your account.</string>
+    <!-- Button. -->
+    <string name="apps_sign_in">Sign in</string>
+    <string name="apps_offline_title">Your apps didn\'t load</string>
+    <string name="apps_empty_title">Nothing added yet</string>
+    <string name="apps_empty_body">Add your app once. Then put it in a crew for Play\'s closed test, or ask other developers for feedback, from its page.</string>
+    <!-- Button on the empty list. -->
+    <string name="apps_empty_add">Add an app</string>
+    <!-- Screen reader labels while loading. -->
+    <string name="apps_loading_list">Loading your apps</string>
+    <string name="apps_loading_one">Loading the app</string>
+    <string name="apps_load_failed">Couldn\'t load your apps</string>
+    <string name="apps_gone_title">This app isn\'t on My apps</string>
+    <string name="apps_gone_body">It may have been deleted on another phone.</string>
+    <!-- Screen reader labels of the mark on an app\'s icon. -->
+    <string name="apps_live_on_play">Live on Google Play</string>
+
+    <!-- The one line under an app\'s name on My apps. It must fit on one narrow line. -->
+    <plurals name="apps_status_to_check">
+        <item quantity="one">%1$s review to check</item>
+        <item quantity="other">%1$s reviews to check</item>
+    </plurals>
+    <!-- %1$d is the night of the run, %2$d how many nights, %3$s the crew\'s name. The crew\'s name must stay the last thing that is filled in; only it may be cut short. Also used on the app\'s page. -->
+    <string name="apps_status_day">Day %1$d of %2$d in %3$s</string>
+    <string name="apps_status_all_days">All %1$d days done</string>
+    <!-- %1$s is the crew\'s name, filled in last; only it may be cut short. -->
+    <string name="apps_status_starts_tonight">Starts tonight in %1$s</string>
+    <string name="apps_status_being_checked">Being checked in %1$s</string>
+    <string name="apps_status_waiting_in">Waiting in %1$s</string>
+    <!-- %1$d reviews are in out of %2$d asked for. The count that decides the plural is %2$d. -->
+    <plurals name="apps_status_reviews_in">
+        <item quantity="one">%1$d of %2$d reviews in</item>
+        <item quantity="other">%1$d of %2$d reviews in</item>
+    </plurals>
+    <string name="apps_status_collecting">Collecting feedback</string>
+    <!-- One crew test done says no number; more say how many. -->
+    <plurals name="apps_crew_tests_done">
+        <item quantity="one">Crew test done</item>
+        <item quantity="other">%1$d crew tests done</item>
+    </plurals>
+    <!-- Every review asked for is in; %1$d is how many. -->
+    <plurals name="apps_status_all_reviews_in">
+        <item quantity="one">All %1$d reviews in</item>
+        <item quantity="other">All %1$d reviews in</item>
+    </plurals>
+    <string name="apps_status_feedback_closed">Feedback closed</string>
+    <string name="apps_status_not_in_crew">Not in a crew</string>
+    <string name="apps_status_ready_feedback">Ready for feedback</string>
+    <string name="apps_status_add_group">Add the group to its track</string>
+    <string name="apps_status_ready_crew">Ready for a crew</string>
+
+    <!-- ===== The mark for a problem on an app, and the card it opens. ===== -->
+
+    <!-- Screen reader action on the red mark. -->
+    <string name="apps_problem_show">Show what\'s wrong</string>
+    <!-- Screen reader: two problem titles read one after the other. -->
+    <string name="apps_problems_pair">%1$s. %2$s</string>
+    <!-- %1$s is the app\'s name. -->
+    <string name="apps_problem_pane">What\'s wrong with %1$s</string>
+    <string name="apps_problem_open_app">Open app</string>
+    <!-- Titles of the problems. -->
+    <string name="apps_problem_unlisted_title">Can\'t be installed</string>
+    <string name="apps_problem_unverified_title">Not verified yet</string>
+    <!-- %1$s is the crew\'s name. -->
+    <string name="apps_problem_sent_back_title">Sent back by %1$s</string>
+    <string name="apps_problem_sent_back_title_noname">Sent back by its crew</string>
+    <string name="apps_problem_taken_out_title">Taken out of %1$s</string>
+    <string name="apps_problem_taken_out_title_noname">Taken out of its crew</string>
+    <!-- One sentence under each title. -->
+    <string name="apps_problem_unlisted_body">Testers couldn\'t install it, so it\'s off Circle for now.</string>
+    <string name="apps_problem_unverified_body">Add the testers group to your closed test, then tap Verify.</string>
+    <string name="apps_problem_sent_back_body">Fix what the crew found, then put it in again.</string>
+    <string name="apps_problem_taken_out_body">It\'s no longer in this run.</string>
+
+    <!-- ===== One app\'s page. ===== -->
+
+    <!-- Screen reader label of the bin in the top bar. -->
+    <string name="apps_delete_app">Delete app</string>
+    <!-- Snack when the bin can\'t delete. The reason, from the server, may follow as its own sentence. -->
+    <string name="apps_cant_delete">Can\'t delete.</string>
+    <string name="apps_action_failed">That didn\'t work</string>
+    <!-- Screen reader action on the icon and on the name. -->
+    <string name="apps_change_icon">Change icon</string>
+    <string name="apps_rename">Rename</string>
+    <!-- Chips saying how the app is known to be real. -->
+    <string name="apps_verified_play">Verified on Play</string>
+    <string name="apps_verified_crew">Verified by its crew</string>
+    <string name="apps_verified_review">Verified by a review</string>
+    <string name="apps_not_verified">Not verified</string>
+    <!-- Buttons under the chips of a closed test. -->
+    <string name="apps_checking_play">Checking Play</string>
+    <string name="apps_its_live">It\'s live on Play</string>
+    <!-- %1$s is the app\'s name. -->
+    <string name="apps_mark_live_title">Mark %1$s live?</string>
+    <string name="apps_mark_live_body">We check its Play page. Once live, it can\'t go into a crew again.</string>
+    <string name="apps_mark_live_confirm">Mark it live</string>
+    <string name="apps_delete_title">Delete %1$s?</string>
+    <string name="apps_delete_body">It comes off My apps.</string>
+    <!-- Button. -->
+    <string name="apps_delete_confirm">Delete</string>
+
+    <!-- Edit details sheet. -->
+    <string name="apps_edit_title">Edit details</string>
+    <string name="apps_edit_failed">Couldn\'t save</string>
+    <!-- A tag beside the About heading: the text comes from the app\'s Google Play page. -->
+    <string name="apps_about_from_play">From Play</string>
+
+    <!-- The card for an app nothing has verified. -->
+    <string name="apps_verify_add_group">Add our testers group</string>
+    <string name="apps_verify_live_body">Google Play didn\'t answer when you added it. We keep asking, or you can check now.</string>
+    <string name="apps_verify_closed_body">Add this address to your closed track\'s testers, then tap Verify now.</string>
+    <!-- Title of the (i). -->
+    <string name="apps_verify_other_title">Other ways it gets verified</string>
+    <string name="apps_verify_other_body">It\'s also verified when two crew members install it, or you accept a review.</string>
+    <!-- Button, also quoted in the sentence above. -->
+    <string name="apps_verify_now">Verify now</string>
+
+    <!-- ===== Crew block on an app\'s page. ===== -->
+
+    <!-- Tag after the Crew test heading: when this is for. -->
+    <string name="apps_crew_when">Before production</string>
+    <string name="apps_crew_start_line">Testing days Google asks for</string>
+    <string name="apps_find_crew">Find a crew</string>
+    <!-- Small button: put this app into a crew. At most 10 characters. -->
+    <string name="apps_put_in">Put in</string>
+    <!-- Under quoted reports from crew members. -->
+    <string name="apps_crew_reports_footer">What members wrote, newest first. Who wrote it isn\'t shown.</string>
+
+    <!-- Where the app is with crews, one line of its row. %1$s is the crew\'s name. -->
+    <string name="apps_crew_live_apps">Live apps take feedback, not crews</string>
+    <string name="apps_crew_not_yet">Not in a crew yet</string>
+    <string name="apps_crew_filling">In %1$s, filling up</string>
+    <string name="apps_crew_checking">In %1$s, members checking</string>
+    <string name="apps_crew_starts">%1$s starts at midnight, your time</string>
+    <string name="apps_crew_nights_done">Your nights in %1$s are done</string>
+    <string name="apps_crew_sent_back">%1$s sent it back</string>
+    <string name="apps_crew_left">Left %1$s after missed days</string>
+
+    <!-- ===== Feedback block on an app\'s page. ===== -->
+
+    <string name="apps_feedback_heading">Feedback</string>
+    <!-- Tag after the Feedback heading: when this is for. -->
+    <string name="apps_feedback_when">Any time</string>
+    <string name="apps_feedback_start_line">Real people try it, then review</string>
+    <string name="apps_feedback_get_reviews">Get reviews</string>
+    <!-- Small button: ask for reviews. At most 10 characters. -->
+    <string name="apps_feedback_ask">Ask</string>
+    <string name="apps_feedback_ask_again">Ask again</string>
+    <!-- Heading over the older requests. -->
+    <string name="apps_feedback_earlier">Earlier</string>
+    <!-- Where a request stands, at the top right of its card. Short. -->
+    <string name="apps_request_on_circle">On Circle</string>
+    <string name="apps_request_off_circle">Off Circle</string>
+    <string name="apps_request_done">Done</string>
+    <string name="apps_request_closed">Closed</string>
+    <!-- The same with the day it ended. %1$s is a date such as "Nov 9". Short. -->
+    <string name="apps_request_on_circle_on">On Circle %1$s</string>
+    <string name="apps_request_off_circle_on">Off Circle %1$s</string>
+    <string name="apps_request_done_on">Done %1$s</string>
+    <string name="apps_request_closed_on">Closed %1$s</string>
+    <!-- Titles of a request\'s card. -->
+    <!-- Every review is in. With one asked for, no number is said. -->
+    <plurals name="apps_request_all_in">
+        <item quantity="one">The review is in</item>
+        <item quantity="other">All %1$d reviews in</item>
+    </plurals>
+    <string name="apps_request_none_in">No reviews in yet</string>
+    <!-- %1$d reviews are in out of %2$d asked for. The count that decides the plural is %2$d. -->
+    <plurals name="apps_request_some_in">
+        <item quantity="one">%1$d of %2$d review in</item>
+        <item quantity="other">%1$d of %2$d reviews in</item>
+    </plurals>
+    <!-- Word under a count of reviews, on a narrow column. -->
+    <string name="apps_faces_word_done">done</string>
+    <string name="apps_faces_word_to_check">to check</string>
+    <string name="apps_faces_word_under_way">under way</string>
+    <string name="apps_faces_word_open">open</string>
+    <!-- Screen reader: a row of reviewers in words, such as "2 done, 1 to check, 2 open". %1$d counts reviews. -->
+    <plurals name="apps_faces_spoken_done">
+        <item quantity="one">%1$d done</item>
+        <item quantity="other">%1$d done</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_to_check">
+        <item quantity="one">%1$d to check</item>
+        <item quantity="other">%1$d to check</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_under_way">
+        <item quantity="one">%1$d under way</item>
+        <item quantity="other">%1$d under way</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_open">
+        <item quantity="one">%1$d open</item>
+        <item quantity="other">%1$d open</item>
+    </plurals>
+    <string name="apps_faces_none">No reviews</string>
+    <!-- Lines under the faces. -->
+    <string name="apps_feedback_cant_install">Testers can\'t install it</string>
+    <!-- Link next to it. -->
+    <string name="apps_feedback_fix">Fix it</string>
+    <!-- %1$d reviews wait for you to accept or refuse them. -->
+    <plurals name="apps_feedback_waiting">
+        <item quantity="one">%1$d waiting for you</item>
+        <item quantity="other">%1$d waiting for you</item>
+    </plurals>
+    <!-- Button: open the reviews that wait. At most 10 characters. -->
+    <string name="apps_feedback_check">Check</string>
+    <plurals name="apps_feedback_tix_back">
+        <item quantity="one">%1$d tix came back</item>
+        <item quantity="other">%1$d tix came back</item>
+    </plurals>
+    <string name="apps_feedback_on_it">Testers are on it</string>
+
+    <!-- ===== Picking an app to ask feedback on. ===== -->
+
+    <string name="apps_picker_title">Feedback on which app?</string>
+    <string name="apps_picker_can_go">Your apps that can go now.</string>
+    <string name="apps_picker_none">You haven\'t added an app yet.</string>
+    <string name="apps_picker_all_open">Each of your apps already has a request open.</string>
+    <!-- Button. -->
+    <string name="apps_picker_add">Add a new app</string>
+
+    <!-- ===== Add an app. ===== -->
+
+    <!-- Title of the page. -->
+    <string name="apps_add_title">Add an app</string>
+    <string name="apps_add_group_heading">First, add our testers group</string>
+    <string name="apps_add_pick_from_phone">Pick from this phone</string>
+    <string name="apps_add_pick_line">Works before Play is ready</string>
+    <!-- Small button. At most 10 characters. -->
+    <string name="apps_add_pick">Pick</string>
+    <!-- Between the two ways of giving an app: picking it, or typing its link. -->
+    <string name="apps_add_or">or</string>
+    <!-- Name of a text field. -->
+    <string name="apps_add_link_field">Play link or package name</string>
+    <!-- The big button. -->
+    <string name="apps_add_finding">Finding your app</string>
+    <string name="apps_add_find">Find my app</string>
+    <string name="apps_add_to_mine">Add to My apps</string>
+    <!-- Chip on an app that was found on Google Play. -->
+    <string name="apps_add_found">Found on Play</string>
+
+    <!-- The sheet of apps on this phone. -->
+    <string name="apps_pick_title">Pick your app</string>
+    <string name="apps_pick_search">Search by name or package</string>
+    <string name="apps_pick_none">There are no apps to pick on this phone.</string>
+    <!-- %1$s is what was typed in the search. -->
+    <string name="apps_pick_no_match">No app on this phone matches \"%1$s\".</string>
+    <!-- Screen reader label of the check mark. -->
+    <string name="apps_pick_picked">Picked</string>
+    <!-- Screen reader label of the app\'s picture. -->
+    <string name="apps_app_icon">App icon</string>
+    <!-- The red mark on a test build (not installed from Google Play): title, then why, then numbered steps, each on its own line. -->
+    <string name="apps_testbuild_title">This is a test build</string>
+    <string name="apps_testbuild_why">It isn\'t the copy installed from Play, so testers couldn\'t find it.</string>
+    <string name="apps_testbuild_step_install">1. Install your app from Play.</string>
+    <!-- Step 2 on the list of apps. -->
+    <string name="apps_testbuild_step_pick_here">2. Pick it here.</string>
+    <!-- Step 2 after an app is picked. "Choose another app" is the button of the same name. -->
+    <string name="apps_testbuild_step_choose_another">2. Tap Choose another app and pick it.</string>
+    <!-- Button. -->
+    <string name="apps_choose_another">Choose another app</string>
+    <string name="apps_not_checked">Not checked yet</string>
+    <!-- Dialog to type the app\'s name. -->
+    <string name="apps_rename_title">The app\'s name</string>
+    <string name="apps_rename_hint">As Play shows it</string>
+    <!-- One quiet line under a picked app. -->
+    <string name="apps_picked_live_note">We look it up on Google Play\'s public page as you add it.</string>
+    <string name="apps_picked_closed_note">We check it on Play once our testers group is on your closed track. You can put it in a crew before then.</string>
+
+    <!-- Why Google Play would not show the app: a title, then what to do. -->
+    <string name="apps_lookup_offline_title">Couldn\'t connect</string>
+    <string name="apps_lookup_offline_body">Check your internet connection, then try again. Your app link is still here.</string>
+    <string name="apps_lookup_link_title">Check the app link</string>
+    <!-- com.eazyverse.timelapse is an example package name; keep it. -->
+    <string name="apps_lookup_link_body">Enter a full Play link or package name, such as com.eazyverse.timelapse.</string>
+    <string name="apps_lookup_not_found_title">We couldn\'t find this app</string>
+    <!-- "Closed testing" is the name of the choice on the Add an app page. -->
+    <string name="apps_lookup_not_found_body">Check the package name. If your app isn\'t public yet, choose Closed testing.</string>
+    <string name="apps_lookup_hidden_title">We can\'t access this listing</string>
+    <string name="apps_lookup_hidden_body">Check that our testers group is on your closed track and the release is out. Just added it? Play can take a few hours. You can pick it from this phone instead.</string>
+    <string name="apps_lookup_down_title">Play check is down on our side</string>
+    <string name="apps_lookup_down_body">Your app is fine. Try again, or pick it from this phone instead.</string>
+    <string name="apps_lookup_unavailable_title">App lookup is unavailable</string>
+    <string name="apps_lookup_other_title">Couldn\'t find your app</string>
+
+    <!-- Messages on an app\'s page when an action failed. -->
+    <string name="apps_bad_picture">That picture could not be used. Try another one.</string>
+    <string name="apps_unreachable">We could not reach TestTrack. Check your connection.</string>
+
+    <!-- ===== What members wrote about your app. ===== -->
+
+    <plurals name="apps_reports_count">
+        <item quantity="one">%1$d report</item>
+        <item quantity="other">%1$d reports</item>
+    </plurals>
+    <string name="apps_reports_show_less">Show less</string>
+    <!-- %1$d is how many reports there are. -->
+    <string name="apps_reports_show_all">Show all %1$d</string>
+
+    <!-- ===== Updating TestTrack. ===== -->
+
+    <string name="apps_update_needed">Update needed</string>
+    <string name="apps_update_title">Update to carry on</string>
+    <string name="apps_update_body">This version of TestTrack is out of date. Update to keep testing with your crews and collecting tix.</string>
+    <!-- Buttons. -->
+    <string name="apps_update_restart_now">Restart now</string>
+    <string name="apps_update_open_store">Open Play Store</string>
+    <string name="apps_update_starting">Starting the download</string>
+    <string name="apps_update_button">Update</string>
+    <!-- The dialog after a download. -->
+    <string name="apps_update_ask_title">Restart to update?</string>
+    <!-- %1$s is a version number. Followed by the sentence about restarting. -->
+    <string name="apps_update_version_ready">Version %1$s is ready.</string>
+    <string name="apps_update_ready">The update is ready.</string>
+    <string name="apps_update_restarts">TestTrack restarts in a few seconds.</string>
+    <string name="apps_update_restart">Restart</string>
+    <string name="apps_update_later">Later</string>
+    <!-- The icon in the top bar, read by a screen reader. -->
+    <string name="apps_update_restart_to">Restart to update</string>
+    <!-- Shown beside the spinner after a tap. -->
+    <string name="apps_update_downloading">Downloading</string>
+    <string name="apps_update_downloading_label">Update downloading</string>
+    <string name="apps_update_app">Update TestTrack</string>
+    <string name="apps_update_available">Update available</string>
+
+    <!-- ===== Reporting that an app won\'t install (the tester). ===== -->
+
+    <!-- %1$s is the app\'s name. -->
+    <string name="apps_report_title">Can\'t install %1$s?</string>
+    <!-- The tester holds a slot, which reporting gives up. -->
+    <string name="apps_report_body_slot">The developer sees why, not your name. Your slot opens to others, and nothing counts against you.</string>
+    <string name="apps_report_body_time">The developer sees why, not your name. Your time stops until they fix it, and nothing counts against you.</string>
+    <!-- Button. -->
+    <string name="apps_report_send">Send</string>
+    <!-- Name of the list of reasons. -->
+    <string name="apps_report_why">Why</string>
+    <string name="apps_report_note">Note to the developer</string>
+    <!-- An example of what to type. -->
+    <string name="apps_report_note_example">Pending for 20 minutes, then it stops</string>
+    <string name="apps_report_say_what">Say what happened</string>
+    <!-- The reasons the tester picks from. -->
+    <string name="apps_report_not_in_group">The testers link doesn\'t let me in</string>
+    <string name="apps_report_no_install_button">I joined, but Play shows no Install button</string>
+    <string name="apps_report_not_in_country">Not available in my country</string>
+    <string name="apps_report_not_for_phone">Not available for my phone</string>
+    <string name="apps_report_not_found">Play says the app can\'t be found</string>
+    <string name="apps_report_old_android">Needs a newer Android version</string>
+    <string name="apps_report_stuck">Install is greyed out or stuck on pending</string>
+    <string name="apps_report_crashes">It installs but crashes when it opens</string>
+
+    <!-- ===== Install reports, as the developer sees them. ===== -->
+
+    <string name="apps_reports_address_info">Check this address is on your closed test\'s testers and a release is rolled out.</string>
+    <!-- Title of the card. %1$d testers. -->
+    <plurals name="apps_reports_testers_cant">
+        <item quantity="one">%1$d tester can\'t install it</item>
+        <item quantity="other">%1$d testers can\'t install it</item>
+    </plurals>
+    <plurals name="apps_reports_paused_testers_cant">
+        <item quantity="one">Paused: %1$d tester can\'t install it</item>
+        <item quantity="other">Paused: %1$d testers can\'t install it</item>
+    </plurals>
+    <!-- Screen reader actions on the card. -->
+    <string name="apps_reports_hide_reasons">Hide the reasons</string>
+    <string name="apps_reports_show_reasons">Show the reasons</string>
+    <string name="apps_reports_blocked">New testers can\'t take it until you fix it.</string>
+    <plurals name="apps_reports_cleared">
+        <item quantity="one">%1$d earlier report cleared.</item>
+        <item quantity="other">%1$d earlier reports cleared.</item>
+    </plurals>
+    <!-- Button: you have fixed the install problem. -->
+    <string name="apps_reports_fixed">Fixed it</string>
+
+    <!-- ===== A review held because the app won\'t install (the tester). ===== -->
+
+    <!-- Button. -->
+    <string name="apps_hold_cant_install">Can\'t install</string>
+    <string name="apps_hold_waiting">Waiting for the developer</string>
+    <!-- [b]..[/b] marks the bold words. -->
+    <string name="apps_hold_slot_open">Your slot is open to others. [b]Nothing counts against you[/b].</string>
+    <string name="apps_hold_time_paused">Your time is [b]paused[/b] and nothing counts against you.</string>
+    <string name="apps_hold_info">You told them it won\'t install. We\'ll tell you when it\'s fixed.</string>
+    <!-- Followed by one of the next two sentences. -->
+    <string name="apps_hold_fixed">The developer says it\'s fixed.</string>
+    <string name="apps_hold_start_again">Start again to hold a slot.</string>
+    <string name="apps_hold_try_again">Try installing it again.</string>
+    <string name="apps_sideload_old">Install the Google Play version to continue.</string>
+    <string name="apps_sideload">This copy isn\'t from Google Play. Remove it, then install it from Play.</string>
+    <!-- Dialog. -->
+    <string name="apps_drop_title">Drop this review?</string>
+    <string name="apps_drop_body">Nothing counts against you, and you can take it again once it\'s fixed.</string>
+    <string name="apps_drop_confirm">Drop it</string>
+    <string name="apps_drop_keep">Keep waiting</string>
+
+    <!-- ===== No review option on Play. ===== -->
+
+    <string name="apps_noplay_title_fixes">No review option on Play?</string>
+    <string name="apps_noplay_title_send">Send feedback here</string>
+    <string name="apps_noplay_why_send">Your feedback goes to the developer here. No review is posted on Play.</string>
+    <!-- %1$d is the reward in tix, half the usual one. [b]..[/b] marks the bold words. -->
+    <plurals name="apps_noplay_pays">
+        <item quantity="one">Pays [b]%1$d tix[/b] ([b]half reward[/b]), if accepted.</item>
+        <item quantity="other">Pays [b]%1$d tix[/b] ([b]half reward[/b]), if accepted.</item>
+    </plurals>
+    <string name="apps_noplay_screenshot">Screenshot</string>
+    <string name="apps_noplay_screenshot_how">Play opens with a camera button. Capture the page showing no review option.</string>
+    <string name="apps_noplay_written">Written feedback</string>
+    <!-- %1$d characters at least. -->
+    <plurals name="apps_noplay_written_how">
+        <item quantity="one">Write at least %1$d character for the developer.</item>
+        <item quantity="other">Write at least %1$d characters for the developer.</item>
+    </plurals>
+    <!-- Buttons. -->
+    <string name="apps_noplay_capture">Capture on Play</string>
+    <string name="apps_noplay_back">Back to fixes</string>
+    <string name="apps_noplay_try_first">Try these fixes before sending feedback here.</string>
+    <string name="apps_noplay_account">Google account</string>
+    <string name="apps_noplay_account_how">Use the account you installed this app with.</string>
+    <string name="apps_noplay_tester">Tester status</string>
+    <string name="apps_noplay_tester_how">If Play lists you as a tester, leave the test and wait a few minutes.</string>
+    <string name="apps_noplay_existing">Existing review</string>
+    <!-- "Edit your review" is the button Google Play shows; use Play\'s own wording. -->
+    <string name="apps_noplay_existing_how">\"Edit your review\" means you reviewed it before. It does not count as a new review.</string>
+    <string name="apps_noplay_update">Play Store update</string>
+    <string name="apps_noplay_update_how">Update the Play Store, then reopen the app\'s page.</string>
+    <!-- Buttons. -->
+    <string name="apps_noplay_still_none">Still no review option</string>
+    <string name="apps_noplay_keep_trying">Keep trying on Play</string>
 </resources>

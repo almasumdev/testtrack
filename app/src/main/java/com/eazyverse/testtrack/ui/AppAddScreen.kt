@@ -38,6 +38,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.BadgeCheck
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Smartphone
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.AppAddViewModel
 
 /**
@@ -72,7 +74,7 @@ fun AppAddScreen(
         containerColor = Color.Transparent,
         // The navigation route already applies safeDrawingPadding.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { PageBar("Add an app", onBack = { if (!vm.back()) onBack() }) },
+        topBar = { PageBar(tr(R.string.apps_add_title), onBack = { if (!vm.back()) onBack() }) },
     ) { padding ->
         // Each page starts at its top.
         val scroll = key(vm.starting) { rememberScrollState() }
@@ -117,9 +119,9 @@ fun AppAddScreen(
             if (vm.starting) {
                 Primary(
                     when {
-                        vm.looking -> "Finding your app"
-                        vm.failure != null -> "Try again"
-                        else -> "Find my app"
+                        vm.looking -> tr(R.string.apps_add_finding)
+                        vm.failure != null -> tr(R.string.common_try_again)
+                        else -> tr(R.string.apps_add_find)
                     },
                     padded,
                     busy = vm.looking,
@@ -128,7 +130,7 @@ fun AppAddScreen(
                 )
             } else {
                 Primary(
-                    "Add to My apps",
+                    tr(R.string.apps_add_to_mine),
                     padded,
                     busy = vm.adding,
                     enabled = vm.picked == null || vm.canAddPicked,
@@ -160,26 +162,26 @@ private fun AddStart(vm: AppAddViewModel) {
     var how by rememberSaveable { mutableStateOf(false) }
     AskAvailability(vm.isLive, vm::choose)
     if (!vm.isLive) {
-        SectionHeading("First, add our testers group", top = 24.dp)
+        SectionHeading(tr(R.string.apps_add_group_heading), top = 24.dp)
         // The copy button's 40dp reaches into the card's edge, as the address row is drawn.
         CrewCard(padding = PaddingValues(start = 16.dp, top = 12.dp, end = 6.dp, bottom = 6.dp)) {
             SeatAddressRow()
-            InlineAction("How to add it", Modifier.offset(x = (-8).dp)) { how = true }
+            InlineAction(tr(R.string.apps_how_to_add), Modifier.offset(x = (-8).dp)) { how = true }
         }
     }
-    SectionHeading("Your app", top = 24.dp)
+    SectionHeading(tr(R.string.apps_your_app), top = 24.dp)
     AppStartRow(
         Lucide.Smartphone,
-        "Pick from this phone",
-        "Works before Play is ready",
+        tr(R.string.apps_add_pick_from_phone),
+        tr(R.string.apps_add_pick_line),
         onClick = { vm.pickFromPhone(context) },
-        pill = "Pick",
+        pill = tr(R.string.apps_add_pick),
     )
-    QuietNote("or", Modifier.padding(top = 10.dp, bottom = 12.dp))
+    QuietNote(tr(R.string.apps_add_or), Modifier.padding(top = 10.dp, bottom = 12.dp))
     OutlinedField(
         value = vm.query,
         onValueChange = vm::type,
-        label = "Play link or package name",
+        label = tr(R.string.apps_add_link_field),
         placeholder = "com.example.myapp",
         isError = vm.failure?.invalidLink == true,
         keyboardType = KeyboardType.Uri,
@@ -212,7 +214,7 @@ private fun AddApp(
             // Play's icon is the one it has; nothing here changes it.
             onChangeIcon = null,
             icon = { AppMark(listing.`package`, listing.name, listing.icon, size = AppHeroIcon, ownIcon = true) },
-            chips = { StatusChip("Found on Play", Tone.OK, Lucide.BadgeCheck, size = ChipSize.FACT) },
+            chips = { StatusChip(tr(R.string.apps_add_found), Tone.OK, Lucide.BadgeCheck, size = ChipSize.FACT) },
             below = { ChooseAnother { vm.back() } },
         )
         PlayAbout(listing.shortDescription, listing.fullDescription)
@@ -229,7 +231,7 @@ private fun AddApp(
         )
         PickedNotice(testBuild = picked.testBuild, live = vm.isLive)
         // No Play page yet, so the owner can write them.
-        SectionHeading("About the app", tag = "Optional", top = 24.dp, tagBeside = true)
+        SectionHeading(tr(R.string.apps_about_title), tag = tr(R.string.apps_optional), top = 24.dp, tagBeside = true)
         Spacer(Modifier.height(4.dp))
         AboutFields(vm.shortDesc, vm::writeShort, vm.fullDesc, vm::writeFull, enabled = !vm.adding, onFullEndEdit = onFullEndEdit)
     }

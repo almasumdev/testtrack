@@ -16,9 +16,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
-
-private const val ALSO_VERIFIED = "It's also verified when two crew members install it, or you accept a review."
 
 /**
  * An app nothing has verified, as a plain card: what to do in one line, with the other ways it gets
@@ -35,7 +35,7 @@ internal fun AppVerifyCard(
     val t = Tt.colors
     CrewCard(padding = PaddingValues(16.dp)) {
         Text(
-            if (live) "Waiting for Play" else "Add our testers group",
+            if (live) tr(R.string.apps_waiting_play) else tr(R.string.apps_verify_add_group),
             style = tileStyle(18f, 23f, FontWeight.SemiBold),
             color = t.text,
         )
@@ -43,9 +43,9 @@ internal fun AppVerifyCard(
         Row(verticalAlignment = Alignment.Top) {
             Text(
                 if (live) {
-                    "Google Play didn't answer when you added it. We keep asking, or you can check now."
+                    tr(R.string.apps_verify_live_body)
                 } else {
-                    "Add this address to your closed track's testers, then tap Verify now."
+                    tr(R.string.apps_verify_closed_body)
                 },
                 Modifier.weight(1f, fill = false),
                 style = TextStyles.PageLine,
@@ -53,7 +53,7 @@ internal fun AppVerifyCard(
             )
             // The (i) in a 24dp slot, 2dp after the words, its round 22dp.
             InfoDot(
-                "Other ways it gets verified",
+                tr(R.string.apps_verify_other_title),
                 t.text3,
                 Modifier.padding(start = 2.dp),
                 iconInset = 5.dp,
@@ -61,17 +61,17 @@ internal fun AppVerifyCard(
                 round = 22.dp,
                 slot = 24.dp,
             ) {
-                Text(ALSO_VERIFIED, style = TextStyles.PageLine, color = t.text2)
+                Text(tr(R.string.apps_verify_other_body), style = TextStyles.PageLine, color = t.text2)
             }
         }
         if (!live) {
             Spacer(Modifier.height(12.dp))
             SeatAddressRow()
             Spacer(Modifier.height(4.dp))
-            InlineAction("How to add it", Modifier.offset(x = (-8).dp)) { how = true }
+            InlineAction(tr(R.string.apps_how_to_add), Modifier.offset(x = (-8).dp)) { how = true }
         }
         Spacer(Modifier.height(if (live) 16.dp else 10.dp))
-        Primary("Verify now", busy = busy, onClick = onVerify)
+        Primary(tr(R.string.apps_verify_now), busy = busy, onClick = onVerify)
     }
     if (how) GroupHowToDialog(onDismiss = { how = false })
 }

@@ -24,6 +24,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
 
@@ -59,18 +61,16 @@ fun ForceUpdateScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             // The robot in its hard hat with the gears turning: something is being put right.
-            RobotHolding(Prop.Gears, size = 140.dp, description = "Update needed")
+            RobotHolding(Prop.Gears, size = 140.dp, description = tr(R.string.apps_update_needed))
             Text(
-                text = "Update to carry on",
+                text = tr(R.string.apps_update_title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 20.dp),
             )
             Text(
-                text =
-                    "This version of TestTrack is out of date. Update to keep testing with your " +
-                        "crews and collecting tix.",
+                text = tr(R.string.apps_update_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Tt.colors.text2,
                 textAlign = TextAlign.Center,
@@ -78,11 +78,11 @@ fun ForceUpdateScreen(
             )
             Spacer(Modifier.height(24.dp))
             when {
-                downloaded -> Primary("Restart now", onClick = onRestart)
-                !canDownloadInApp -> Primary("Open Play Store", onClick = onOpenStore)
-                starting -> Primary("Starting the download", busy = true, busyKeepsFill = true) {}
+                downloaded -> Primary(tr(R.string.apps_update_restart_now), onClick = onRestart)
+                !canDownloadInApp -> Primary(tr(R.string.apps_update_open_store), onClick = onOpenStore)
+                starting -> Primary(tr(R.string.apps_update_starting), busy = true, busyKeepsFill = true) {}
                 else ->
-                    Primary("Update") {
+                    Primary(tr(R.string.apps_update_button)) {
                         starting = true
                         onUpdate()
                     }

@@ -35,6 +35,8 @@ import com.composables.icons.lucide.FlaskConical
 import com.composables.icons.lucide.Globe
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -83,7 +85,7 @@ internal fun AppHero(
         Spacer(Modifier.height(12.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             StatusChip(
-                if (live) "Live" else "Closed test",
+                if (live) tr(R.string.apps_live) else tr(R.string.apps_closed_test),
                 Tone.QUIET,
                 if (live) Lucide.Globe else Lucide.FlaskConical,
                 size = ChipSize.FACT,
@@ -116,7 +118,7 @@ private fun AppHeroName(
                 val placeable = measurable.measure(constraints)
                 layout(placeable.width, (placeable.height - edge * 2).coerceAtLeast(0)) { placeable.place(0, -edge) }
             }.clip(RoundedCornerShape(10.dp))
-            .clickable(role = Role.Button, onClickLabel = "Rename", onClick = onRename)
+            .clickable(role = Role.Button, onClickLabel = tr(R.string.apps_rename), onClick = onRename)
             .padding(horizontal = 6.dp, vertical = NamePress),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -39,6 +39,8 @@ import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.PhoneApp
 
@@ -61,17 +63,17 @@ internal fun PhoneAppSheet(
     onPick: (PhoneApp) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    PickerSheet(title = "Pick your app", full = true, onDismiss = onDismiss) { close ->
-        SearchField(search, onSearch, placeholder = "Search by name or package")
+    PickerSheet(title = tr(R.string.apps_pick_title), full = true, onDismiss = onDismiss) { close ->
+        SearchField(search, onSearch, placeholder = tr(R.string.apps_pick_search))
         Spacer(Modifier.height(12.dp))
         when {
             apps == null -> PhoneAppsLoading(Modifier.weight(1f))
             apps.isEmpty() ->
                 Text(
                     if (search.isBlank()) {
-                        "There are no apps to pick on this phone."
+                        tr(R.string.apps_pick_none)
                     } else {
-                        "No app on this phone matches \"${search.trim()}\"."
+                        tr(R.string.apps_pick_no_match, search.trim())
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     color = Tt.colors.text3,
@@ -123,11 +125,15 @@ private fun PhoneAppTile(
         Spacer(Modifier.width(12.dp))
         if (app.testBuild) {
             // The mark's 40dp target reaches past the row's padding rather than making the tile taller.
-            TestBuildMark("2. Pick it here.", Modifier.offset(x = 3.dp).size(width = 34.dp, height = 20.dp), inset = 2.dp)
+            TestBuildMark(
+                tr(R.string.apps_testbuild_step_pick_here),
+                Modifier.offset(x = 3.dp).size(width = 34.dp, height = 20.dp),
+                inset = 2.dp,
+            )
         } else {
             // The check's room is kept on every tile, so a name never shifts when it is chosen.
             Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
-                if (chosen) Icon(Lucide.Check, "Picked", Modifier.size(18.dp), tint = t.tabSelected)
+                if (chosen) Icon(Lucide.Check, tr(R.string.apps_pick_picked), Modifier.size(18.dp), tint = t.tabSelected)
             }
         }
     }
@@ -146,7 +152,7 @@ private fun TestBuildMark(
 ) {
     val t = Tt.colors
     InfoDot(
-        "This is a test build",
+        tr(R.string.apps_testbuild_title),
         t.bad,
         modifier,
         glyph = 16.dp,
@@ -157,9 +163,13 @@ private fun TestBuildMark(
     ) {
         CalloutLine(
             buildAnnotatedString {
-                withStyle(SpanStyle(color = t.text, fontWeight = FontWeight.SemiBold)) { append("This is a test build") }
-                append("\nIt isn't the copy installed from Play, so testers couldn't find it.")
-                append("\n1. Install your app from Play.\n")
+                withStyle(SpanStyle(color = t.text, fontWeight = FontWeight.SemiBold)) { append(tr(R.string.apps_testbuild_title)) }
+                // Each on its own line.
+                append('\n')
+                append(tr(R.string.apps_testbuild_why))
+                append('\n')
+                append(tr(R.string.apps_testbuild_step_install))
+                append('\n')
                 append(lastStep)
             },
         )
@@ -221,7 +231,7 @@ internal fun PickedApp(
         icon = {
             val icon = Modifier.size(AppHeroIcon).clip(RoundedCornerShape(AppHeroIcon * 0.3f))
             if (preview != null) {
-                Image(preview, "App icon", icon)
+                Image(preview, tr(R.string.apps_app_icon), icon)
             } else {
                 Skeleton(width = AppHeroIcon, height = AppHeroIcon, corner = AppHeroIcon * 0.3f)
             }
@@ -230,12 +240,12 @@ internal fun PickedApp(
             if (testBuild) {
                 // 28dp tall so the chips keep their height; the 40dp target reaches past it.
                 TestBuildMark(
-                    "2. Tap Choose another app and pick it.",
+                    tr(R.string.apps_testbuild_step_choose_another),
                     Modifier.align(Alignment.CenterVertically).size(width = 32.dp, height = 28.dp),
                     inset = 6.dp,
                 )
             } else {
-                StatusChip("Not checked yet", Tone.WARN, Lucide.Clock, size = ChipSize.FACT)
+                StatusChip(tr(R.string.apps_not_checked), Tone.WARN, Lucide.Clock, size = ChipSize.FACT)
             }
         },
         below = { ChooseAnother(onPickAnother) },
@@ -247,7 +257,7 @@ internal fun PickedApp(
 @Composable
 internal fun ChooseAnother(onClick: () -> Unit) {
     Spacer(Modifier.height(12.dp))
-    RowPill("Choose another app", PillKind.SOFT, size = PillSize.SMALL, touchTarget = false, onClick = onClick)
+    RowPill(tr(R.string.apps_choose_another), PillKind.SOFT, size = PillSize.SMALL, touchTarget = false, onClick = onClick)
 }
 
 @Composable
@@ -258,8 +268,8 @@ private fun RenameApp(
 ) {
     var typed by remember { mutableStateOf(current) }
     Ask(
-        title = "The app's name",
-        confirm = "Save",
+        title = tr(R.string.apps_rename_title),
+        confirm = tr(R.string.apps_save),
         confirmEnabled = typed.isNotBlank(),
         onConfirm = {
             onRename(typed.trim())
@@ -270,8 +280,8 @@ private fun RenameApp(
         OutlinedField(
             value = typed,
             onValueChange = { typed = it.take(FeedRules.APP_NAME_MAX) },
-            label = "Name",
-            hint = "As Play shows it",
+            label = tr(R.string.apps_name),
+            hint = tr(R.string.apps_rename_hint),
             maxLength = FeedRules.APP_NAME_MAX,
         )
     }
@@ -290,9 +300,9 @@ internal fun PickedNotice(
     if (testBuild) return
     InfoLine(
         if (live) {
-            "We look it up on Google Play's public page as you add it."
+            tr(R.string.apps_picked_live_note)
         } else {
-            "We check it on Play once our testers group is on your closed track. You can put it in a crew before then."
+            tr(R.string.apps_picked_closed_note)
         },
         Modifier.padding(top = 18.dp),
     )

@@ -32,8 +32,10 @@ import com.composables.icons.lucide.ChevronDown
 import com.composables.icons.lucide.ChevronUp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Request
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -44,9 +46,6 @@ import com.eazyverse.testtrack.ui.theme.Tt
  * Fixed it pill. Amber while open, red once it is paused; a paused request leaves Fixed it to the
  * page's foot. Only open reports are listed, so a fix starts the list clean.
  */
-
-/** What the (i) on the group address says. Only closed tests show the address, since only they need the group. */
-private const val ADDRESS_INFO = "Check this address is on your closed test's testers and a release is rolled out."
 
 /**
  * The card for [request]'s open reports; nothing when there are none and it is not paused. [onFixed]
@@ -63,15 +62,14 @@ internal fun InstallReports(
     val tone = if (request.unlisted) Tone.BAD else Tone.WARN
     var open by rememberSaveable(request.unlisted) { mutableStateOf(request.unlisted) }
     val count = request.openReports
-    val title =
-        "$count ${pluralOf(count, "tester")} can't install it"
-            .let { if (request.unlisted) "Paused: $it" else it }
+    val title = trn(if (request.unlisted) R.plurals.apps_reports_paused_testers_cant else R.plurals.apps_reports_testers_cant, count)
+    val toggleSays = tr(if (open) R.string.apps_reports_hide_reasons else R.string.apps_reports_show_reasons)
     CrewCard(padding = PaddingValues(horizontal = 16.dp)) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
-                .clickable(role = Role.Button, onClickLabel = if (open) "Hide the reasons" else "Show the reasons") { open = !open },
+                .clickable(role = Role.Button, onClickLabel = toggleSays) { open = !open },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(Lucide.TriangleAlert, null, Modifier.size(18.dp), tint = tone.ink())
@@ -98,7 +96,7 @@ private fun Details(
         Box(Modifier.fillMaxWidth().height(1.dp).background(t.cardLine))
         Spacer(Modifier.height(12.dp))
         if (request.unlisted) {
-            Text("New testers can't take it until you fix it.", style = TextStyles.PageLine, color = t.text3)
+            Text(tr(R.string.apps_reports_blocked), style = TextStyles.PageLine, color = t.text3)
             Spacer(Modifier.height(8.dp))
         }
         ChipRow {
@@ -111,11 +109,12 @@ private fun Details(
         }
         if (!request.isLive) {
             Spacer(Modifier.height(8.dp))
-            SeatAddressRow(info = ADDRESS_INFO)
+            // Only closed tests show the address, since only they need the group.
+            SeatAddressRow(info = tr(R.string.apps_reports_address_info))
         }
         if (cleared > 0) {
             Text(
-                "$cleared earlier ${pluralOf(cleared, "report")} cleared.",
+                trn(R.plurals.apps_reports_cleared, cleared),
                 Modifier.padding(top = 8.dp),
                 style = TextStyles.PageLine,
                 color = t.text4,
@@ -123,7 +122,7 @@ private fun Details(
         }
         if (!request.unlisted && request.canFix) {
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.End) {
-                RowPill("Fixed it", PillKind.SOLID, busy = busy, onClick = onFixed)
+                RowPill(tr(R.string.apps_reports_fixed), PillKind.SOLID, busy = busy, onClick = onFixed)
             }
         }
         Spacer(Modifier.height(if (request.unlisted || !request.canFix) 16.dp else 10.dp))

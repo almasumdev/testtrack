@@ -32,8 +32,11 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.EyeOff
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.shortDate
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -68,10 +71,10 @@ fun FeedbackRequests(
             } else {
                 AppStartRow(
                     Lucide.MessageSquare,
-                    "Get reviews",
+                    tr(R.string.apps_feedback_get_reviews),
                     FEEDBACK_START_LINE,
                     onClick = if (canAsk) onAsk else null,
-                    pill = "Ask",
+                    pill = tr(R.string.apps_feedback_ask),
                 )
             }
             return@Column
@@ -89,7 +92,7 @@ fun FeedbackRequests(
             )
         }
         if (earlier.isEmpty()) return@Column
-        SmallHeading("Earlier", Modifier.padding(start = 2.dp), top = 16.dp, style = TextStyles.EarlierStyle)
+        SmallHeading(tr(R.string.apps_feedback_earlier), Modifier.padding(start = 2.dp), top = 16.dp, style = TextStyles.EarlierStyle)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             earlier.forEach { request ->
                 RequestCard(
@@ -147,7 +150,7 @@ internal fun RequestCard(
             )
             Spacer(Modifier.width(8.dp))
             Text(
-                if (day != null) "${state.label} $day" else state.label,
+                if (day != null) state.dated(day) else state.label,
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, lineHeight = 17.sp),
                 color = tone,
                 maxLines = 1,
@@ -176,31 +179,31 @@ private fun RequestFooter(
     when (foot) {
         RequestFoot.OFF_CIRCLE ->
             FooterRow(lineTop) {
-                Headline("Testers can't install it", t.bad, compact, Modifier.weight(1f), Lucide.EyeOff)
-                Box(Modifier.offset(x = 8.dp)) { InlineAction("Fix it", onClick = onFix) }
+                Headline(tr(R.string.apps_feedback_cant_install), t.bad, compact, Modifier.weight(1f), Lucide.EyeOff)
+                Box(Modifier.offset(x = 8.dp)) { InlineAction(tr(R.string.apps_feedback_fix), onClick = onFix) }
             }
         RequestFoot.TO_CHECK ->
             FooterRow(lineTop) {
-                Headline("${counts.toCheck} waiting for you", t.text, compact, Modifier.weight(1f))
+                Headline(trn(R.plurals.apps_feedback_waiting, counts.toCheck), t.text, compact, Modifier.weight(1f))
                 Spacer(Modifier.width(12.dp))
                 // Drawn as the filled Button it was: 32dp tall, no touch area, the theme's primary fill.
-                RowPill("Check", PillKind.PRIMARY, size = PillSize.SMALL, touchTarget = false, onClick = onCheck)
+                RowPill(tr(R.string.apps_feedback_check), PillKind.PRIMARY, size = PillSize.SMALL, touchTarget = false, onClick = onCheck)
             }
         RequestFoot.ASK_AGAIN ->
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.CenterEnd) {
-                Box(Modifier.offset(x = 8.dp)) { InlineAction("Ask again", onClick = onAsk) }
+                Box(Modifier.offset(x = 8.dp)) { InlineAction(tr(R.string.apps_feedback_ask_again), onClick = onAsk) }
             }
         RequestFoot.TIX_BACK ->
             Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Image(rememberTicketMark(t.card), null, Modifier.size(13.dp).rotate(-12f))
                 Spacer(Modifier.width(5.dp))
                 Text(
-                    "${request.refunded} tix came back",
+                    trn(R.plurals.apps_feedback_tix_back, request.refunded ?: 0),
                     style = TextStyles.RowLine,
                     color = t.text3,
                 )
             }
-        RequestFoot.ON_IT -> FooterRow(lineTop) { Headline("Testers are on it", t.text3, compact, Modifier.weight(1f)) }
+        RequestFoot.ON_IT -> FooterRow(lineTop) { Headline(tr(R.string.apps_feedback_on_it), t.text3, compact, Modifier.weight(1f)) }
         RequestFoot.NONE -> Unit
     }
 }

@@ -1,5 +1,7 @@
 package com.eazyverse.testtrack.viewmodel
 
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.ApiError
 import java.net.URI
 import java.net.URLDecoder
@@ -25,37 +27,36 @@ fun lookupFailure(
     closed: Boolean = false,
 ): AskFailure =
     when {
-        error !is ApiError -> AskFailure("Couldn't connect", "Check your internet connection, then try again. Your app link is still here.")
+        error !is ApiError -> AskFailure(tr(R.string.apps_lookup_offline_title), tr(R.string.apps_lookup_offline_body))
         error.code == "package_unreadable" ->
             AskFailure(
-                "Check the app link",
-                "Enter a full Play link or package name, such as com.eazyverse.timelapse.",
+                tr(R.string.apps_lookup_link_title),
+                tr(R.string.apps_lookup_link_body),
                 invalidLink = true,
             )
         error.code == "listing_not_found" ->
             AskFailure(
-                "We couldn't find this app",
-                "Check the package name. If your app isn't public yet, choose Closed testing.",
+                tr(R.string.apps_lookup_not_found_title),
+                tr(R.string.apps_lookup_not_found_body),
                 invalidLink = true,
             )
         // Usually the testers group missing from the track, but Play can take hours to show a
         // closed track once the group is added, so the owner can still go on, warned.
         error.code == "listing_not_visible" ->
             AskFailure(
-                "We can't access this listing",
-                "Check that our testers group is on your closed track and the release is out. " +
-                    "Just added it? Play can take a few hours. You can pick it from this phone instead.",
+                tr(R.string.apps_lookup_hidden_title),
+                tr(R.string.apps_lookup_hidden_body),
                 pickInstead = true,
                 ours = false,
             )
         error.code == "listing_unavailable" && closed ->
             AskFailure(
-                "Play check is down on our side",
-                "Your app is fine. Try again, or pick it from this phone instead.",
+                tr(R.string.apps_lookup_down_title),
+                tr(R.string.apps_lookup_down_body),
                 pickInstead = true,
             )
-        error.code == "listing_unavailable" -> AskFailure("App lookup is unavailable", error.message)
-        else -> AskFailure("Couldn't find your app", error.message)
+        error.code == "listing_unavailable" -> AskFailure(tr(R.string.apps_lookup_unavailable_title), error.message)
+        else -> AskFailure(tr(R.string.apps_lookup_other_title), error.message)
     }
 
 private val PACKAGE_NAME = Regex("[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+")

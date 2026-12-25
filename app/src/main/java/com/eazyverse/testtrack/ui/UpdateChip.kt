@@ -38,6 +38,8 @@ import androidx.lifecycle.compose.currentStateAsState
 import com.composables.icons.lucide.CircleArrowDown
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RotateCw
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
 
@@ -154,12 +156,15 @@ fun ProvideUpdateOffer(
     CompositionLocalProvider(LocalUpdateOffer provides shown, LocalRestartDialog provides state) { content() }
     if (asking && ready) {
         Ask(
-            title = "Restart to update?",
+            title = tr(R.string.apps_update_ask_title),
             body =
-                (offer.version?.let { "Version $it is ready. " } ?: "The update is ready. ") +
-                    "TestTrack restarts in a few seconds.",
-            confirm = "Restart",
-            dismiss = "Later",
+                tr(
+                    R.string.common_join_sentences,
+                    offer.version?.let { tr(R.string.apps_update_version_ready, it) } ?: tr(R.string.apps_update_ready),
+                    tr(R.string.apps_update_restarts),
+                ),
+            confirm = tr(R.string.apps_update_restart),
+            dismiss = tr(R.string.apps_update_later),
             onConfirm = {
                 asking = false
                 offer.onTap()
@@ -176,8 +181,8 @@ internal fun UpdateChip(offer: UpdateOffer) {
     when (offer.state) {
         UpdateOffer.State.READY ->
             // Icon only: the words are for screen readers, and the blue says something is waiting.
-            RoundButton("Restart to update", onClick = offer.onTap) {
-                Icon(Lucide.RotateCw, "Restart to update", Modifier.size(20.dp), tint = t.leafAccent)
+            RoundButton(tr(R.string.apps_update_restart_to), onClick = offer.onTap) {
+                Icon(Lucide.RotateCw, tr(R.string.apps_update_restart_to), Modifier.size(20.dp), tint = t.leafAccent)
             }
         UpdateOffer.State.DOWNLOADING -> {
             // A second tap says it is already under way rather than asking Play again.
@@ -190,10 +195,10 @@ internal fun UpdateChip(offer: UpdateOffer) {
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (saying) {
-                    Text("Downloading", style = MaterialTheme.typography.labelMedium, color = t.text2)
+                    Text(tr(R.string.apps_update_downloading), style = MaterialTheme.typography.labelMedium, color = t.text2)
                     Spacer(Modifier.width(8.dp))
                 }
-                RoundButton("Update downloading", onClick = { saying = true }) {
+                RoundButton(tr(R.string.apps_update_downloading_label), onClick = { saying = true }) {
                     if (offer.progress >= 0f) {
                         CircularProgressIndicator(
                             progress = { offer.progress },
@@ -211,8 +216,8 @@ internal fun UpdateChip(offer: UpdateOffer) {
         UpdateOffer.State.AVAILABLE ->
             // A plain round button with a blue dot: there is something new, and nothing is asked of you.
             Box {
-                RoundButton("Update TestTrack", onClick = offer.onTap) {
-                    Icon(Lucide.CircleArrowDown, "Update available", Modifier.size(20.dp), tint = t.text3)
+                RoundButton(tr(R.string.apps_update_app), onClick = offer.onTap) {
+                    Icon(Lucide.CircleArrowDown, tr(R.string.apps_update_available), Modifier.size(20.dp), tint = t.text3)
                 }
                 // On the edge of the icon's own circle, inside the 48dp it is touched by.
                 Box(

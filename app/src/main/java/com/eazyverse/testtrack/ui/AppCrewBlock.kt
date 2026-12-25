@@ -5,6 +5,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /** Seat states whose crew is over for this app: its tile is the Record tab's once the crew is over. */
 private val RecordStates = setOf("finished", "removed")
@@ -46,10 +48,10 @@ internal fun AppCrewBlock(
         CrewBlockTile.START ->
             AppStartRow(
                 Lucide.Users,
-                "Find a crew",
+                tr(R.string.apps_find_crew),
                 if (seat == null) CREW_START_LINE else crewStatus(app),
                 onClick = putIn,
-                pill = "Put in",
+                pill = tr(R.string.apps_put_in),
             )
         CrewBlockTile.RUN ->
             crew?.let { CrewListRow(it, onChat = { onOpenChat(it.id) }, showApp = false) { onOpenCrew(it.id) } }
@@ -78,7 +80,7 @@ internal fun AppCrewBlock(
     }
     // Not crew.mine: an owner can hold two seats in one crew, and this page is one app's.
     crew?.seats?.firstOrNull { it.mine && it.packageName == app.pkg }?.let {
-        SeatReports(it, "What members wrote, newest first. Who wrote it isn't shown.", title = true)
+        SeatReports(it, tr(R.string.apps_crew_reports_footer), title = true)
     }
 }
 
@@ -119,7 +121,7 @@ private fun SeatRow(
 ) {
     AppStartRow(
         Lucide.Users,
-        app.crew?.crewName?.ifBlank { null } ?: "Crew test",
+        app.crew?.crewName?.ifBlank { null } ?: tr(R.string.apps_crew_test),
         crewStatus(app),
         onClick = if (canOpen) onOpen else null,
     )

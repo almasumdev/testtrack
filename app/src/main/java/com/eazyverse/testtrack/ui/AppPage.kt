@@ -28,7 +28,9 @@ import com.composables.icons.lucide.BadgeCheck
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Trash2
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Request
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
@@ -96,7 +98,7 @@ fun AppPage(
                             vm.acting == app.id -> Unit
                             app.canDelete -> askDelete = true
                             // Why the bin can't delete this app.
-                            else -> Snacks.info("Can't delete. ${app.whyNotDelete}".trim())
+                            else -> Snacks.info(cantDelete(app.whyNotDelete))
                         }
                     }
                 }
@@ -139,14 +141,26 @@ fun AppPage(
                     }
                     vm.actionError?.let {
                         Spacer(Modifier.height(10.dp))
-                        FailureLine(AskFailure("That didn't work", it))
+                        FailureLine(AskFailure(tr(R.string.apps_action_failed), it))
                     }
                     // A live app can never go into a crew, so it has no crew block unless it was in one.
                     if (!app.live || app.crew != null) {
-                        SectionHeading("Crew test", tag = CREW_WHEN, top = 20.dp, tagTall = true, style = TextStyles.BlockHeadingStyle)
+                        SectionHeading(
+                            tr(R.string.apps_crew_test),
+                            tag = CREW_WHEN,
+                            top = 20.dp,
+                            tagTall = true,
+                            style = TextStyles.BlockHeadingStyle,
+                        )
                         AppCrewBlock(app, crews, onOpenCrew, onOpenChat, onPutIn = { membership.require { onSeat(app.id) } })
                     }
-                    SectionHeading("Feedback", tag = FEEDBACK_WHEN, top = 20.dp, tagTall = true, style = TextStyles.BlockHeadingStyle)
+                    SectionHeading(
+                        tr(R.string.apps_feedback_heading),
+                        tag = FEEDBACK_WHEN,
+                        top = 20.dp,
+                        tagTall = true,
+                        style = TextStyles.BlockHeadingStyle,
+                    )
                     FeedbackRequests(
                         requests = requests,
                         loading = requestsLoading,
@@ -164,9 +178,9 @@ fun AppPage(
 
     if (askLive && app != null) {
         Ask(
-            title = "Mark ${app.name} live?",
-            body = "We check its Play page. Once live, it can't go into a crew again.",
-            confirm = "Mark it live",
+            title = tr(R.string.apps_mark_live_title, app.name),
+            body = tr(R.string.apps_mark_live_body),
+            confirm = tr(R.string.apps_mark_live_confirm),
             onConfirm = {
                 askLive = false
                 vm.goLive(context, app.id)
@@ -187,9 +201,9 @@ fun AppPage(
     }
     if (askDelete && app != null) {
         Ask(
-            title = "Delete ${app.name}?",
-            body = "It comes off My apps.",
-            confirm = "Delete",
+            title = tr(R.string.apps_delete_title, app.name),
+            body = tr(R.string.apps_delete_body),
+            confirm = tr(R.string.apps_delete_confirm),
             destructive = true,
             onConfirm = {
                 askDelete = false
@@ -201,6 +215,12 @@ fun AppPage(
             onDismiss = { askDelete = false },
         )
     }
+}
+
+/** Why the bin can't delete, with the server's own reason after it when it gave one. */
+private fun cantDelete(why: String): String {
+    val cant = tr(R.string.apps_cant_delete)
+    return if (why.isBlank()) cant else tr(R.string.common_join_sentences, cant, why.trim())
 }
 
 /**
@@ -215,7 +235,7 @@ private fun DeleteAction(
 ) {
     val t = Tt.colors
     val tint = if (canDelete) t.text2 else t.text4.copy(alpha = 0.8f)
-    PageBarIcon(Lucide.Trash2, "Delete app", onClick, tint = tint, enabled = !deleting) {
+    PageBarIcon(Lucide.Trash2, tr(R.string.apps_delete_app), onClick, tint = tint, enabled = !deleting) {
         if (deleting) {
             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = t.text2)
         } else {
@@ -263,7 +283,7 @@ private fun AppPageHero(
                 {
                     Spacer(Modifier.height(10.dp))
                     RowPill(
-                        if (liveBusy) "Checking Play" else "It's live on Play",
+                        if (liveBusy) tr(R.string.apps_checking_play) else tr(R.string.apps_its_live),
                         PillKind.SOFT,
                         busy = liveBusy,
                         leading = Lucide.ArrowUpRight,

@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /*
  * An app's icon on its own page and on the way in: the tap that changes it.
@@ -22,6 +24,6 @@ internal fun Modifier.iconTap(onClick: () -> Unit): Modifier =
         interactionSource = remember { MutableInteractionSource() },
         indication = null,
         role = Role.Button,
-        onClickLabel = "Change icon",
+        onClickLabel = tr(R.string.apps_change_icon),
         onClick = onClick,
     )

@@ -17,6 +17,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AskFailure
 
@@ -39,13 +41,13 @@ internal fun PlayAbout(
 ) {
     if (short.isBlank() && full.isBlank()) return
     val t = Tt.colors
-    SectionHeading("About the app", tag = "From Play", top = 24.dp, tagBeside = true)
+    SectionHeading(tr(R.string.apps_about_title), tag = tr(R.string.apps_about_from_play), top = 24.dp, tagBeside = true)
     if (short.isNotBlank()) {
-        SmallHeading("Short description", top = 0.dp, bottom = 4.dp)
+        SmallHeading(tr(R.string.apps_short_description), top = 0.dp, bottom = 4.dp)
         Text(short.trim(), style = ShortStyle, color = t.text)
     }
     if (full.isNotBlank()) {
-        SmallHeading("Full description", top = if (short.isNotBlank()) 16.dp else 0.dp, bottom = 4.dp)
+        SmallHeading(tr(R.string.apps_full_description), top = if (short.isNotBlank()) 16.dp else 0.dp, bottom = 4.dp)
         paragraphs(full).forEachIndexed { index, paragraph ->
             if (index > 0) Spacer(Modifier.height(10.dp))
             Text(paragraph, style = FullStyle, color = t.text)
@@ -78,7 +80,7 @@ internal fun AboutFields(
     OutlinedField(
         value = short,
         onValueChange = onShort,
-        label = "Short description",
+        label = tr(R.string.apps_short_description),
         singleLine = false,
         maxLength = FeedRules.SHORT_DESC_MAX,
         capitalization = KeyboardCapitalization.Sentences,
@@ -89,7 +91,7 @@ internal fun AboutFields(
     OutlinedField(
         value = full,
         onValueChange = onFull,
-        label = "Full description",
+        label = tr(R.string.apps_full_description),
         singleLine = false,
         minLines = 3,
         // No cap: it grows with the text and the page scrolls.
@@ -122,13 +124,13 @@ internal fun AppDetailsSheet(
     // A name from Play can be longer than one typed here; it is kept, not cut, until it is edited.
     val nameMax = maxOf(FeedRules.APP_NAME_MAX, app.name.length)
     val changed = name.trim() != app.name || short.trim() != app.shortDescription || full.trim() != app.fullDescription
-    PickerSheet(title = "Edit details", onDismiss = onDismiss, skipHalf = true, fitMax = 0.92f) { close ->
+    PickerSheet(title = tr(R.string.apps_edit_title), onDismiss = onDismiss, skipHalf = true, fitMax = 0.92f) { close ->
         Column(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState())) {
             Spacer(Modifier.height(6.dp))
             OutlinedField(
                 value = name,
                 onValueChange = { name = it.take(nameMax) },
-                label = "Name",
+                label = tr(R.string.apps_name),
                 maxLength = FeedRules.APP_NAME_MAX,
                 capitalization = KeyboardCapitalization.Words,
                 imeAction = ImeAction.Next,
@@ -144,11 +146,11 @@ internal fun AppDetailsSheet(
             )
             error?.let {
                 Spacer(Modifier.height(12.dp))
-                FailureLine(AskFailure("Couldn't save", it))
+                FailureLine(AskFailure(tr(R.string.apps_edit_failed), it))
             }
         }
         Spacer(Modifier.height(18.dp))
-        Primary("Save", busy = busy, enabled = name.isNotBlank() && changed) {
+        Primary(tr(R.string.apps_save), busy = busy, enabled = name.isNotBlank() && changed) {
             onSave(name.trim(), short.trim(), full.trim()) { close {} }
         }
         Spacer(Modifier.height(16.dp))
