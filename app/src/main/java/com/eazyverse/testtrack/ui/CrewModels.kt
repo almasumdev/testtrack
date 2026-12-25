@@ -14,18 +14,21 @@ import com.eazyverse.testtrack.domain.ChatState
  */
 
 /** What a crew is doing, which is also which of the four screens its own page shows. */
-enum class CrewPhase {
+enum class CrewPhase(
+    /** Its tab's name. */
+    val label: String,
+) {
     /** Taking seats, and not yours. The one a new seat would go into. */
-    OPEN,
+    OPEN("Open"),
 
     /** Yours, and not started: still filling, or full and waiting for your midnight. */
-    LOBBY,
+    LOBBY("Lobby"),
 
     /** The fourteen days. The part of the app that was already worth using. */
-    RUN,
+    RUN("Run"),
 
     /** Over. What it did, kept. */
-    RECORD,
+    RECORD("Record"),
 }
 
 /** Where one seat has got to. */

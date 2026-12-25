@@ -24,6 +24,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.SlotHold
+import com.eazyverse.testtrack.domain.opensWhen
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 import kotlinx.coroutines.delay
@@ -95,8 +96,9 @@ internal fun ReviewReturnVisit(
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
         ReviewTimeTile(label, time)
         if (waiting) {
+            val at = opensWhen(opens, now, hour24 = phoneHour24())
             Text(
-                (if (backLater) "From " else "Opens ") + opensWhen(opens, now, hour24 = phoneHour24()),
+                if (backLater) "From $at" else "Opens $at",
                 Modifier.align(Alignment.CenterHorizontally),
                 style = MaterialTheme.typography.labelLarge,
                 color = t.accentInk,

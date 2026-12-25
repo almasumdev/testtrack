@@ -19,6 +19,7 @@ import com.eazyverse.testtrack.domain.RequestReview
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.leftToAnswer
 import com.eazyverse.testtrack.domain.pays
+import com.eazyverse.testtrack.domain.shownPhrase
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -78,7 +79,12 @@ internal fun ReviewThread(
                 reviewWords(review.written, review.needsChars, review.textUse),
             ),
             who = name,
-            time = if (again || updated) listOf("First screenshot", sentTime).filter { it.isNotBlank() }.joinToString(", ") else sentTime,
+            time =
+                when {
+                    !again && !updated -> sentTime
+                    sentTime.isBlank() -> "First screenshot"
+                    else -> "First screenshot, $sentTime"
+                },
             picture = proof,
         )
         if (updated) {
@@ -91,7 +97,7 @@ internal fun ReviewThread(
                     review.updateNote.takeIf { it.isNotBlank() }?.let { ThreadPart.Words(it) },
                 ),
                 who = name,
-                time = listOf("Updated", ChatThread.clock(updatedAt, hour24 = hour24)).filter { it.isNotBlank() }.joinToString(", "),
+                time = ChatThread.clock(updatedAt, hour24 = hour24).let { if (it.isBlank()) "Updated" else "Updated, $it" },
                 picture = proof,
             )
         }
@@ -139,7 +145,7 @@ internal fun ReviewThread(
             val evidence = settled.evidence
             ThreadGroup(
                 listOfNotNull(
-                    settled.reason.takeIf { it.isNotBlank() }?.let { ThreadPart.Words(it) },
+                    settled.reason.takeIf { it.isNotBlank() }?.let { ThreadPart.Words(shownPhrase(it)) },
                     evidence.ownerProofRef.takeIf { it.isNotBlank() }?.let(::disputePicture),
                 ),
                 side = ThreadSide.RIGHT,

@@ -46,6 +46,8 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
 import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.Config
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.dateFormat
 import com.eazyverse.testtrack.net.ApiProfile
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -55,10 +57,9 @@ import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.ThemeChoice
 import com.eazyverse.testtrack.viewmodel.ThemeMode
 import kotlinx.coroutines.launch
+import mkit.ui.SectionHeading as KitHeading
 import mkit.ui.VersionLine
 import java.time.OffsetDateTime
-import java.time.format.DateTimeFormatter
-import mkit.ui.SectionHeading as KitHeading
 
 /**
  * The You page: who this account is, what it has done, and every setting (MeSettings.kt), on one page.
@@ -326,7 +327,7 @@ internal val WhoGap = 14.dp
 /** "Since Sep 2026", from the server's timestamp, or null if it cannot be read. */
 private fun memberSince(joinedAt: String): String? =
     runCatching {
-        "Since " + OffsetDateTime.parse(joinedAt).format(DateTimeFormatter.ofPattern("MMM yyyy"))
+        "Since " + OffsetDateTime.parse(joinedAt).format(dateFormat(R.string.common_date_month_year))
     }.getOrNull()
 
 /** "Dhaka time", from the account's zone id, which is when its testing nights fall. */

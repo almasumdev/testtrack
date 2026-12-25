@@ -10,6 +10,10 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.eazyverse.testtrack.MainActivity
 import com.eazyverse.testtrack.R
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 /**
  * Crew chat on the notification shade: one notification per crew, replaced as messages come, so a
@@ -58,7 +62,7 @@ object ChatNotifications {
         val mention = data["mention"] == "1"
         // "Crew 81" and "5 new messages. Sofia: ..." from the server read as one line here.
         val heading = if (count > 1 && !mention) "$count new in $title" else title
-        val body = data["body"].orEmpty().removePrefix("$count new messages. ")
+        val body = chatBody(data, count)
         ensureChannels(context)
         val intent =
             Intent(context, MainActivity::class.java).apply {
@@ -87,6 +91,32 @@ object ChatNotifications {
                 .setContentIntent(pending)
                 .build()
         runCatching { NotificationManagerCompat.from(context).notify(tag(crewId), ID, notification) }
+    }
+
+    /**
+     * The push's words under a heading that already counts the messages. A server that sends the
+     * sentence's key and args says which part is the newest message; from an older one, or a push
+     * too big to carry them, the count in front of the body is cut off.
+     */
+    internal fun chatBody(
+        data: Map<String, String>,
+        count: Int,
+    ): String {
+        fun arg(name: String): String? =
+            runCatching {
+                Json
+                    .parseToJsonElement(data["body_args"].orEmpty())
+                    .jsonObject[name]
+                    ?.jsonPrimitive
+                    ?.contentOrNull
+            }.getOrNull()
+        val newest =
+            when (data["body_key"]) {
+                "push.chat_many_body" -> arg("line")
+                "push.chat_many_picture_body" -> arg("name")?.let { "$it sent a picture" }
+                else -> null
+            }
+        return newest ?: data["body"].orEmpty().removePrefix("$count new messages. ")
     }
 
     /** Gone from the shade: the chat it was about is open. */

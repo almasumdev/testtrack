@@ -92,7 +92,7 @@ data class DockUi(
     /** How long each app is open for, which the ring fills over. */
     val totalSeconds: Int = 20,
     /** The app's sign-in for testers: labelled parts, or the whole note when it has no labels. */
-    val signIn: List<Pair<String, String>>,
+    val signIn: List<SignInPart>,
     val upright: Boolean,
     val open: Boolean,
     /** One app opened on its own: no next app, so once counted the button goes back to TestTrack. */
@@ -424,7 +424,7 @@ private fun OpenCard(
             // off the gaps so the rows are DockItemGap apart as drawn, and off the ends of the block.
             val spare = signInSpare(stacked)
             Column(Modifier.tighten(spare), verticalArrangement = Arrangement.spacedBy(DockItemGap - spare * 2)) {
-                ui.signIn.forEach { (label, value) -> SignInLine(label, value, upright = stacked, onCopy = onCopy, onFill = onFill) }
+                ui.signIn.forEach { SignInLine(it, upright = stacked, onCopy = onCopy, onFill = onFill) }
             }
         }
         val cancel = ui.kind() != DockKind.BACK
@@ -480,12 +480,12 @@ private fun MinimiseButton(
 }
 
 /** The labelled parts of an app's sign-in note, or the whole note when it has none. */
-fun signInParts(notes: String): List<Pair<String, String>> {
+fun signInParts(notes: String): List<SignInPart> {
     if (notes.isBlank()) return emptyList()
-    val read = readSignIn(notes) ?: return listOf("Sign-in" to notes.trim())
+    val read = readSignIn(notes) ?: return listOf(SignInPart("Sign-in", notes.trim()))
     return listOfNotNull(
-        read.username.takeIf { it.isNotBlank() }?.let { "Username" to it },
-        read.password.takeIf { it.isNotBlank() }?.let { PASSWORD_LABEL to it },
-        read.also.takeIf { it.isNotBlank() }?.let { "Also" to it },
+        read.username.takeIf { it.isNotBlank() }?.let { SignInPart("Username", it) },
+        read.password.takeIf { it.isNotBlank() }?.let { SignInPart("Password", it, secret = true) },
+        read.also.takeIf { it.isNotBlank() }?.let { SignInPart("Also", it) },
     )
 }

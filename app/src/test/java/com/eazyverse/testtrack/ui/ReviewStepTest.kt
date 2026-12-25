@@ -1,5 +1,7 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
+import com.eazyverse.testtrack.domain.opensWhen
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
 import org.junit.Assert.assertEquals
@@ -15,6 +17,8 @@ import org.junit.Test
  * was closed halfway through opens on the step it actually left off at rather than the first one.
  */
 class ReviewStepTest {
+    private val words = EnglishWords()
+
     private fun review(
         state: String,
         used: Long = 0,

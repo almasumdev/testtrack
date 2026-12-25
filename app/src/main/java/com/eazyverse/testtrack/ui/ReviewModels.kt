@@ -3,7 +3,6 @@ package com.eazyverse.testtrack.ui
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.afterRefusalOf
-import com.eazyverse.testtrack.domain.clockTime
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.slotHoldOf
 import com.eazyverse.testtrack.net.ApiPost
@@ -306,34 +305,6 @@ internal fun previewOf(post: ApiPost) =
 /** Whether a time the server sent has come. */
 internal fun isPast(iso: String): Boolean = instantOf(iso)?.let { it.toEpochMilli() <= System.currentTimeMillis() } ?: false
 
-/**
- * When a review opens, said the way a person says it: "today at 2:10 PM", "tomorrow at 2:10 PM",
- * or "on Friday at 2:10 PM". [hour24] is the phone's own setting, as on every review; without it
- * (the crew pages) the time is in the language's usual format.
- */
-fun opensWhen(
-    at: java.time.Instant,
-    now: java.time.Instant = java.time.Instant.now(),
-    zone: java.time.ZoneId = java.time.ZoneId.systemDefault(),
-    hour24: Boolean? = null,
-): String {
-    val then = at.atZone(zone)
-    val time =
-        hour24?.let { clockTime(at, it, zone) }
-            ?: then.format(
-                java.time.format.DateTimeFormatter
-                    .ofLocalizedTime(java.time.format.FormatStyle.SHORT),
-            )
-    val days =
-        java.time.temporal.ChronoUnit.DAYS
-            .between(now.atZone(zone).toLocalDate(), then.toLocalDate())
-    return when (days) {
-        0L -> "today at $time"
-        1L -> "tomorrow at $time"
-        else -> "on ${then.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault())} at $time"
-    }
-}
-
 /** What a review is worth saying about itself once it is out of the reviewer's hands. */
 fun reviewOutcome(
     state: String,
@@ -377,7 +348,10 @@ fun reviewOutcome(
         else -> ""
     }
 
-/** What a post carries when the developer asked nothing in particular; not worth showing. */
+/**
+ * What a post carries when the developer asked nothing in particular; not worth showing. The server
+ * is sent these words and they are matched when read back, so they are never translated.
+ */
 internal const val GENERAL_ASK = "General feedback on the app experience."
 
 internal val ReviewSteps = ReviewStep.entries.filter { it != ReviewStep.WAIT }

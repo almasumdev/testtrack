@@ -23,6 +23,7 @@ import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RotateCcw
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.closeTo
@@ -126,14 +127,19 @@ internal fun checkSubtitle(
         settled != null -> {
             val at = Instant.ofEpochMilli(now)
             when (val after = settled.after(at)) {
-                is AfterRefusal.Answering -> "Refused, " + (after.leftToAnswer(at) ?: "they can answer")
+                is AfterRefusal.Answering -> after.leftToAnswer(at)?.let { "Refused, $it" } ?: "Refused, they can answer"
                 else -> "Refused, team deciding"
             } to BarTone.WARN
         }
         else -> {
-            val left = decideBy?.let { timeLeft(it, now, " left") }
-            val paid = if (pays > 0) "pays $pays tix" else null
-            val line = listOfNotNull(left, paid).joinToString(", ").replaceFirstChar { it.uppercase() }
+            val left = decideBy?.let { timeLeft(it, now, R.string.common_time_left) }
+            val line =
+                when {
+                    left != null && pays > 0 -> "$left, pays $pays tix"
+                    left != null -> left
+                    pays > 0 -> "Pays $pays tix"
+                    else -> ""
+                }
             line to if (decideBy != null && closeTo(decideBy, now)) BarTone.WARN else BarTone.NORMAL
         }
     }
@@ -154,7 +160,7 @@ private fun AcceptHint(
         InfoDot("If you do nothing", ink) {
             CalloutLine(
                 if (until != null && until > now) {
-                    val left = timeLeft(until, now, "")
+                    val left = timeLeft(until, now)
                     strong("It accepts itself in $left and they are paid.", left)
                 } else {
                     AnnotatedString("It accepts itself after a day and they are paid.")

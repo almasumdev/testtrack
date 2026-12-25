@@ -33,9 +33,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.Lucide
@@ -43,8 +41,7 @@ import com.composables.icons.lucide.UserPlus
 import com.composables.icons.lucide.UserX
 import com.eazyverse.testtrack.domain.InviteStatus
 import com.eazyverse.testtrack.domain.InvitedPerson
-import com.eazyverse.testtrack.domain.invitedLead
-import com.eazyverse.testtrack.domain.invitedLine
+import com.eazyverse.testtrack.domain.invitedMarked
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.InviteViewModel
@@ -243,7 +240,7 @@ private fun PersonRow(
     TileRow(
         Lucide.UserPlus,
         name,
-        subtitleRich = stateLine(invitedLine(p, now, startDays = startDays), ink),
+        subtitleRich = stateLine(invitedMarked(p, now, startDays = startDays), ink),
         leading = {
             if (gone) {
                 Box(
@@ -258,13 +255,8 @@ private fun PersonRow(
     )
 }
 
-/** A status line with its state word in [ink] and semibold, and the rest in the row's own colour. */
+/** A marked status line with its state word in [ink] and semibold, and the rest in the row's own colour. */
 private fun stateLine(
     line: String,
     ink: Color,
-): AnnotatedString =
-    buildAnnotatedString {
-        val lead = invitedLead(line)
-        withStyle(SpanStyle(color = ink, fontWeight = FontWeight.SemiBold)) { append(line.substring(0, lead)) }
-        append(line.substring(lead))
-    }
+): AnnotatedString = styledSaid(line, b = SpanStyle(color = ink, fontWeight = FontWeight.SemiBold))

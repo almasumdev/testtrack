@@ -21,16 +21,16 @@ import com.composables.icons.lucide.ImageUp
 import com.composables.icons.lucide.Layers
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Text
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.clockTime
+import com.eazyverse.testtrack.domain.dateFormat
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.ProofEditing
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /*
  * The capture half of the review: the one-time guide, the ask for "Display over other apps", and
@@ -330,7 +330,7 @@ private fun sendBy(
     due: Instant,
     zone: ZoneId,
     hour24: Boolean,
-): String = due.atZone(zone).format(DateTimeFormatter.ofPattern("EEE", Locale.getDefault())) + ", " + clockTime(due, hour24, zone)
+): String = due.atZone(zone).format(dateFormat(R.string.common_date_weekday)) + ", " + clockTime(due, hour24, zone)
 
 /** What the developer said, as the reviewer reads it, when asking for a new screenshot. */
 internal const val ASKED_FOR_NEW = "I can't find your review on Play. Please send a new screenshot."

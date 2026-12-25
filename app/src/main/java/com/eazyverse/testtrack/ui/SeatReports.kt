@@ -12,6 +12,7 @@ import com.composables.icons.lucide.ChevronDown
 import com.composables.icons.lucide.ChevronUp
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.domain.shownPhrase
 
 /** How many reports show before "Show all". */
 private const val REPORTS_SHOWN = 3
@@ -34,7 +35,7 @@ internal fun SeatReports(
     var open by rememberSaveable(seat.id) { mutableStateOf(false) }
     val shown = if (open) all else all.take(REPORTS_SHOWN)
     Quotes(
-        lines = shown.map { it.reason },
+        lines = shown.map { shownPhrase(it.reason) },
         footer = footer,
         tone = tone,
         title = if (title) "${all.size} ${pluralOf(all.size, "report")}" else "",

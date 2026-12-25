@@ -36,7 +36,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.domain.OpensForm
 import com.eazyverse.testtrack.domain.SlotHold
+import com.eazyverse.testtrack.domain.opensWhen
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.viewmodel.cancelUpdate
@@ -288,9 +290,10 @@ fun ReviewBody(
                             asking -> "Allow usage access"
                             job.held -> "Try Google Play again"
                             // Timing 2 waits first for the second visit, then for the review.
-                            notYet ->
-                                (if (job.paced && !job.secondVisitDone) "Back " else "Opens ") +
-                                    opensWhen(opens, now, hour24 = phoneHour24()).removePrefix("today ")
+                            notYet -> {
+                                val at = opensWhen(opens, now, hour24 = phoneHour24(), form = OpensForm.NO_TODAY)
+                                if (job.paced && !job.secondVisitDone) "Back $at" else "Opens $at"
+                            }
                             job.waitingForDay && job.usedOnTwoDays -> "Continue to review"
                             else -> stepAction(job.step, job)
                         },

@@ -98,6 +98,8 @@ internal data class PrivateBand(
     val text: String,
     val tone: Tone,
     val action: String? = null,
+    /** The action installs the app; otherwise it opens it. */
+    val installs: Boolean = false,
 )
 
 internal fun privateBandOf(
@@ -108,7 +110,7 @@ internal fun privateBandOf(
         test.state == PrivateState.ENDED ->
             PrivateBand(if (test.runOver) Lucide.Calendar else Lucide.LogOut, test.stoppedLine(), Tone.QUIET)
         test.day < 1 || test.day < test.firstNight -> PrivateBand(Lucide.Clock, "Starts at midnight, your time", Tone.QUIET)
-        !installed -> PrivateBand(Lucide.Download, "Not installed", Tone.WARN, "Install")
+        !installed -> PrivateBand(Lucide.Download, "Not installed", Tone.WARN, "Install", installs = true)
         test.openedToday -> PrivateBand(Lucide.CircleCheck, "Opened tonight", Tone.OK)
         else -> PrivateBand(Lucide.Moon, "Not opened tonight", Tone.QUIET, "Open")
     }
@@ -144,7 +146,7 @@ internal fun PrivateTestTile(
             actions =
                 band.action?.let { label ->
                     {
-                        InlineAction(label) { if (label == "Install") section.onInstall(test) else section.onOpen(test) }
+                        InlineAction(label) { if (band.installs) section.onInstall(test) else section.onOpen(test) }
                     }
                 },
         )

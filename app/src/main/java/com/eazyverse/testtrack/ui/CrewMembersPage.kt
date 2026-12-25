@@ -29,6 +29,8 @@ import com.composables.icons.lucide.HandHeart
 import com.composables.icons.lucide.Image
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.dateFormat
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -36,8 +38,6 @@ import com.eazyverse.testtrack.viewmodel.AppNights
 import com.eazyverse.testtrack.viewmodel.CrewPicturesViewModel
 import java.time.Instant
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /**
  * A crew's testers, from the button in its bar: everybody testing the reader's app, on a running
@@ -225,4 +225,4 @@ private fun notesOf(
 
 /** A day with its weekday on this phone, such as "Fri, Nov 20": where the page says when pictures go. */
 private fun weekdayDate(at: Instant): String =
-    at.atZone(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("EEE, MMM d", Locale.getDefault()))
+    at.atZone(ZoneId.systemDefault()).format(dateFormat(R.string.common_date_weekday_month_day))

@@ -91,7 +91,7 @@ internal fun askedLine(
     val line =
         when {
             kind == FeedRules.Feedback.STARS -> "It needed $figure of text."
-            else -> "You asked for ${kind.label.lowercase()}, $figure."
+            else -> "You asked for ${kind.inSentence}, $figure."
         }
     return line to figure
 }

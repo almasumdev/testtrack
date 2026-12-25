@@ -65,6 +65,9 @@ import kotlinx.coroutines.delay
  * two boxes only the app's owner can confirm, which stand right above the submit button.
  */
 
+/** Which of the two boxes, for the one callout open at a time. */
+private enum class SeatBox { COUNTRIES, DEVICES }
+
 /**
  * The two boxes every member's install depends on. Each has an info button whose callout says what
  * goes wrong and where to fix it; one callout is open at a time.
@@ -75,23 +78,23 @@ internal fun CrewSeatBoxes(
     onChange: (SeatBoxes) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var info by remember { mutableStateOf<String?>(null) }
+    var info by remember { mutableStateOf<SeatBox?>(null) }
     Column(modifier.fillMaxWidth()) {
         BoxRow(
             SeatBoxCopy.COUNTRIES,
             boxes.countries,
             SeatBoxCopy.COUNTRIES_WHY,
             SeatBoxCopy.COUNTRIES_HOW,
-            open = info == SeatBoxCopy.COUNTRIES,
-            onInfo = { info = if (it) SeatBoxCopy.COUNTRIES else null },
+            open = info == SeatBox.COUNTRIES,
+            onInfo = { info = if (it) SeatBox.COUNTRIES else null },
         ) { onChange(boxes.copy(countries = it)) }
         BoxRow(
             SeatBoxCopy.DEVICES,
             boxes.devices,
             SeatBoxCopy.DEVICES_WHY,
             SeatBoxCopy.DEVICES_HOW,
-            open = info == SeatBoxCopy.DEVICES,
-            onInfo = { info = if (it) SeatBoxCopy.DEVICES else null },
+            open = info == SeatBox.DEVICES,
+            onInfo = { info = if (it) SeatBox.DEVICES else null },
         ) { onChange(boxes.copy(devices = it)) }
     }
 }

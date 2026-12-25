@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiPost
@@ -16,6 +17,7 @@ import java.time.ZoneOffset
 
 /** The hold on a review page and on a My reviews ticket, and when Play needs a claim first. */
 class SlotHoldFlowTest {
+    private val words = EnglishWords()
     private val now = Instant.parse("2026-12-22T10:00:00Z")
     private val later = "2026-12-22T11:00:00+00:00"
     private val earlier = "2026-12-22T09:00:00+00:00"

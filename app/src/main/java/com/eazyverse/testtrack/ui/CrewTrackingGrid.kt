@@ -335,6 +335,21 @@ private fun Square.said(finished: Boolean): String =
         Square.BEFORE -> "Not joined yet"
     }
 
+/** The same, as a screen reader hears it after whose square it is. */
+private fun Square.heard(): String =
+    when (this) {
+        Square.PICTURE -> "picture in"
+        Square.BY_HAND -> "picked by hand"
+        Square.OPENED -> "opened"
+        Square.WAITING -> "on its way"
+        Square.WAITING_LONG -> "waiting for hours"
+        Square.MISSED -> "missed"
+        Square.NOT_OWED -> "not owed"
+        Square.TONIGHT -> "tonight"
+        Square.TO_COME -> "to come"
+        Square.BEFORE -> "not joined yet"
+    }
+
 @Composable
 private fun Cell(
     square: Square,
@@ -349,7 +364,7 @@ private fun Cell(
             .clip(shape)
             .background(look.fill)
             .then(if (look.dashed) Modifier.dashedEdge(look.edge, 4.dp) else Modifier.border(look.width, look.edge, shape))
-            .semantics { contentDescription = "$said: ${square.said(false).lowercase()}" },
+            .semantics { contentDescription = "$said: ${square.heard()}" },
     )
 }
 

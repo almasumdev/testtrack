@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eazyverse.testtrack.domain.ChatSignals
+import com.eazyverse.testtrack.domain.WireReason
 import com.eazyverse.testtrack.viewmodel.FeedbackUpload
 import com.eazyverse.testtrack.viewmodel.PrivateState
 import com.eazyverse.testtrack.viewmodel.PrivateTestsViewModel
@@ -318,30 +319,13 @@ private fun PhaseTabs(
     onSelect: (CrewPhase) -> Unit,
 ) {
     SegmentedTabs(
-        labels = CrewPhase.entries.map { it.name.lowercase().replaceFirstChar(Char::uppercase) },
+        labels = CrewPhase.entries.map { it.label },
         selected = selected?.let { CrewPhase.entries.indexOf(it) } ?: -1,
         counts = CrewPhase.entries.map(badge),
         chatDots = CrewPhase.entries.map(chatDot),
     ) { onSelect(CrewPhase.entries[it]) }
 }
 
-/** What can be wrong with an app in a crew, said the way its owner can act on. */
-internal val crewReportReasons =
-    listOf(
-        "It won't install from Play",
-        "Play says it isn't available",
-        "The testers link shows nothing",
-        "It needs a newer Android",
-        "It crashes when it opens",
-        "The sign-in details don't work",
-        "It freezes or never loads",
-        "It's not the app that was listed",
-    )
-
-/** Answering that an app did not install: only the install reasons. */
-private val crewInstallReasons = crewReportReasons.take(4)
-
-private const val SOMETHING_ELSE = "Something else"
 private const val DETAILS_MAX = 280
 
 /**
@@ -363,13 +347,15 @@ fun CrewReportDialog(
     /** The reader volunteers in this crew, so the note says what many reports cost them. */
     volunteer: Boolean = false,
 ) {
+    // The reason's wire words, never the ones on screen: it is what is saved, compared and sent.
     var reason by rememberSaveable { mutableStateOf<String?>(null) }
     var details by rememberSaveable { mutableStateOf("") }
-    val other = reason == SOMETHING_ELSE
+    val other = reason == WireReason.OTHER.wire
     val said = details.trim()
     val ready = reason != null && (!other || said.length >= CrewRules.REPORT_MIN_CHARS)
     val owner = seat.owner.substringBefore(' ')
-    val options = (if (answering) crewInstallReasons else crewReportReasons) + SOMETHING_ELSE
+    // Answering that an app did not install: only the install reasons.
+    val options = (if (answering) WireReason.INSTALL else WireReason.REPORT) + WireReason.OTHER
     Ask(
         title = if (answering) "${seat.appName} didn't install?" else "Report ${seat.appName}?",
         body =
@@ -402,7 +388,7 @@ fun CrewReportDialog(
         },
         onDismiss = onDismiss,
     ) {
-        DropdownField("What's wrong", options.map { it to it }, reason, onPick = { reason = it })
+        DropdownField("What's wrong", options.map { it.wire to it.label }, reason, onPick = { reason = it })
         Spacer(Modifier.height(14.dp))
         OutlinedField(
             value = details,

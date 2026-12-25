@@ -54,13 +54,14 @@ private const val HOUR_MS = 3_600_000L
 
 /**
  * How long is left until [until], in whole units rounded down so it never promises more time than
- * there is, with [suffix] after it: "1d 20h left", "6h left", "25m left". [daysOnly] drops the
- * hours from a time over a day: "2d left". Past the deadline it is "Due now", with no suffix.
+ * there is. [wrap] is the string the amount goes into, such as R.string.common_time_left for
+ * "1d 20h left"; null gives the amount alone. [daysOnly] drops the hours from a time over a day:
+ * "2d left". Past the deadline it is "Due now", never wrapped.
  */
 fun timeLeft(
     until: Long,
     now: Long,
-    suffix: String,
+    wrap: Int?,
     daysOnly: Boolean = false,
 ): String {
     val left = until - now
@@ -74,7 +75,7 @@ fun timeLeft(
             hours >= 1 -> tr(R.string.common_time_hours, hours)
             else -> tr(R.string.common_time_minutes, maxOf(1, left / 60_000))
         }
-    return amount + suffix
+    return if (wrap == null) amount else tr(wrap, amount)
 }
 
 /** [word], with an "s" unless there is exactly one: "1 night", "2 nights". Only the word. */

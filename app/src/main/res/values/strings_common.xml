@@ -58,6 +58,7 @@
     <!-- Date and clock patterns, in java.time letters. -->
     <string name="common_date_month_day">MMM d</string>
     <string name="common_date_weekday">EEE</string>
+    <string name="common_date_weekday_full">EEEE</string>
     <string name="common_date_weekday_month_day">EEE, MMM d</string>
     <string name="common_date_month_day_year">MMM d, yyyy</string>
     <string name="common_date_month_year">MMM yyyy</string>
@@ -70,4 +71,50 @@
     <string name="common_time_days_hours">%1$dd %2$dh</string>
     <string name="common_time_hours">%1$dh</string>
     <string name="common_time_minutes">%1$dm</string>
+    <!-- %1$s is a time left in the short units above: "6h left". Keep short, it sits in a chip. -->
+    <string name="common_time_left">%1$s left</string>
+    <!-- %1$s is a time left in the short units above: "23h left to answer". -->
+    <string name="common_time_left_to_answer">%1$s left to answer</string>
+
+    <!-- Days by name, as a heading over chat messages. -->
+    <string name="common_today">Today</string>
+    <string name="common_yesterday">Yesterday</string>
+    <!-- A day and a time: "Today at 8:15 PM". %1$s is the day, %2$s the time. -->
+    <string name="common_day_at_time">%1$s at %2$s</string>
+    <!-- The same over chat messages, in capitals: "TUE AT 3:45 AM". -->
+    <string name="common_day_at_time_caps">%1$s AT %2$s</string>
+
+    <!-- A moment still to come, used inside sentences such as "Opens tomorrow at 2:10 PM".
+         %1$s is the time, except in the two with a day, where %1$s is the weekday and %2$s the time. -->
+    <string name="common_when_today">today at %1$s</string>
+    <string name="common_when_tomorrow">tomorrow at %1$s</string>
+    <!-- %1$s is the full weekday: "on Friday at 2:10 PM". -->
+    <string name="common_when_day">on %1$s at %2$s</string>
+    <!-- Today left unsaid: "Back at 2:10 PM". -->
+    <string name="common_when_time">at %1$s</string>
+    <!-- Short forms for a narrow ticket: the whole line is at most 24 characters. -->
+    <string name="common_when_today_short">today %1$s</string>
+    <string name="common_when_tomorrow_short">tomorrow %1$s</string>
+    <!-- %1$s is the short weekday: "Fri 9:40 AM". -->
+    <string name="common_when_day_short">%1$s %2$s</string>
+
+    <!-- The fixed reasons a member picks. The server is always sent the English; these are what a
+         phone shows, to the one picking and to the one reading. -->
+    <string name="common_reason_no_review">No review on Google Play</string>
+    <string name="common_reason_wrong_screenshot">The screenshot is of something else</string>
+    <string name="common_reason_text_differs">The text isn\'t what\'s on Play</string>
+    <string name="common_reason_text_weak">The text is too short or off topic</string>
+    <string name="common_reason_wont_install">It won\'t install from Play</string>
+    <string name="common_reason_unavailable">Play says it isn\'t available</string>
+    <string name="common_reason_empty_link">The testers link shows nothing</string>
+    <string name="common_reason_old_android">It needs a newer Android</string>
+    <string name="common_reason_crashes">It crashes when it opens</string>
+    <string name="common_reason_sign_in">The sign-in details don\'t work</string>
+    <string name="common_reason_freezes">It freezes or never loads</string>
+    <string name="common_reason_wrong_app">It\'s not the app that was listed</string>
+    <string name="common_reason_other">Something else</string>
+    <!-- A reason, then what its writer added. -->
+    <string name="common_reason_with_note">%1$s: %2$s</string>
+    <!-- A reason, then the next one or the writer\'s own words. -->
+    <string name="common_reason_then">%1$s. %2$s</string>
 </resources>

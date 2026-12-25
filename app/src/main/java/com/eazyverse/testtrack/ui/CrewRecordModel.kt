@@ -106,9 +106,14 @@ fun recordHeadline(r: CrewRecord): Pair<String, Tone> =
             "Finished with ${r.testersEveryDay} testers" to if (r.testersEveryDay >= r.floor) Tone.OK else Tone.WARN
         RecordOutcome.LEFT -> (r.leftDay?.let { "You left on day $it" } ?: "You left the run") to Tone.QUIET
         RecordOutcome.REMOVED -> {
-            val base = r.leftDay?.let { "Taken out on day $it" } ?: "Taken out by the team"
+            val day = r.leftDay
             val reason = cleanReason(r.outReason)
-            (if (reason != null) "$base: $reason" else base) to Tone.BAD
+            when {
+                day != null && reason != null -> "Taken out on day $day: $reason"
+                day != null -> "Taken out on day $day"
+                reason != null -> "Taken out by the team: $reason"
+                else -> "Taken out by the team"
+            } to Tone.BAD
         }
         RecordOutcome.MOVED ->
             (r.movedToCrewNumber?.let { "Moved to ${crewNameOf(it)}" } ?: "Moved to another crew") to Tone.ACCENT

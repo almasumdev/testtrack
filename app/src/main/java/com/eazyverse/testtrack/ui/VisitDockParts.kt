@@ -169,8 +169,12 @@ internal fun Ring(
     }
 }
 
-/** The label of the sign-in part that is hidden on screen. */
-internal const val PASSWORD_LABEL = "Password"
+/** One part of an app's sign-in as the card shows it; a [secret] one is hidden on screen. */
+data class SignInPart(
+    val label: String,
+    val value: String,
+    val secret: Boolean = false,
+)
 
 private const val PASSWORD_DOTS = 10
 
@@ -180,12 +184,13 @@ private const val PASSWORD_DOTS = 10
  */
 @Composable
 internal fun SignInLine(
-    label: String,
-    value: String,
+    part: SignInPart,
     upright: Boolean,
     onCopy: (String) -> Unit,
     onFill: (String) -> Boolean = { false },
 ) {
+    val label = part.label
+    val value = part.value
     var done by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(done) {
         if (done != null) {
@@ -196,7 +201,7 @@ internal fun SignInLine(
     val copied = done != null
     val shown = done ?: label
     // A password is not shown on top of the app; a tap still takes the real one.
-    val masked = if (label == PASSWORD_LABEL) "•".repeat(value.length.coerceAtMost(PASSWORD_DOTS)) else value
+    val masked = if (part.secret) "•".repeat(value.length.coerceAtMost(PASSWORD_DOTS)) else value
     val bg by animateColorAsState(if (copied) Status.postedSoft else Tt.colors.glass2, label = "copied")
     val ink = if (copied) Status.posted else Tt.colors.text
     val tap =

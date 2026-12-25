@@ -1,12 +1,16 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AfterRefusal
+import com.eazyverse.testtrack.domain.OpensForm
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.clockTime
 import com.eazyverse.testtrack.domain.closeTo
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.leftToAnswer
+import com.eazyverse.testtrack.domain.opensWhen
 import com.eazyverse.testtrack.domain.shortDate
+import com.eazyverse.testtrack.domain.shownPhrase
 import com.eazyverse.testtrack.domain.timeLeft
 import java.time.Instant
 import java.time.ZoneId
@@ -101,7 +105,7 @@ internal fun mineHistory(
     val on = mineDate(review.decidedAt, zone)
     return when (review.state) {
         "approved" -> on?.let { "Paid on $it" } ?: "Paid"
-        "rejected" -> review.reason.trim().let { if (it.isEmpty()) "Refused" else "Refused. $it" }
+        "rejected" -> review.reason.trim().let { if (it.isEmpty()) "Refused" else "Refused. ${shownPhrase(it)}" }
         "expired" -> on?.let { "Ran out on $it" } ?: "Ran out"
         "abandoned" -> {
             val how = if (review.requestClosed) "Request closed" else "Given up"
@@ -127,7 +131,7 @@ internal fun mineDeadline(
 internal fun shortLeft(
     until: Long,
     now: Long,
-): String = timeLeft(until, now, " left", daysOnly = true)
+): String = timeLeft(until, now, R.string.common_time_left, daysOnly = true)
 
 /** Under twelve hours, or held up: worth the warning colour. */
 internal fun leftIsUrgent(
@@ -177,13 +181,8 @@ private fun pacedUseLine(
     }
 }
 
-/** [opensWhen] without its filler: "today 9:40 AM", "tomorrow 9:40 AM", "Fri 9:40 AM". */
 private fun opensShort(
     at: Instant,
     now: Instant,
     hour24: Boolean,
-): String =
-    opensWhen(at, now, hour24 = hour24)
-        .replace("today at ", "today ")
-        .replace("tomorrow at ", "tomorrow ")
-        .replace(Regex("^on (\\p{L}{1,3})\\p{L}* at "), "$1 ")
+): String = opensWhen(at, now, hour24 = hour24, form = OpensForm.SHORT)

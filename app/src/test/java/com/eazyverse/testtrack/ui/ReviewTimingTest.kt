@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.domain.UsageSessions
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
@@ -16,6 +17,7 @@ import java.time.Instant
  * review from an older server says nothing of timing and keeps the calendar-day rules.
  */
 class ReviewTimingTest {
+    private val words = EnglishWords()
     private val post =
         ApiPost(
             id = "p1",

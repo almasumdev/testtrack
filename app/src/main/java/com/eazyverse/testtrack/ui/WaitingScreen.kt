@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.closeTo
 import com.eazyverse.testtrack.domain.grouped
@@ -82,7 +83,7 @@ fun WaitingBody(
             CheckCard(
                 Modifier.animateItem(),
                 review.appName,
-                if (until != null) "$who, $kind, ${timeLeft(until, now, " left")}" else "$who, $kind",
+                if (until != null) "$who, $kind, ${timeLeft(until, now, R.string.common_time_left)}" else "$who, $kind",
                 onClick = { onOpenReview(review) },
                 packageName = review.packageName,
                 icon = review.icon,

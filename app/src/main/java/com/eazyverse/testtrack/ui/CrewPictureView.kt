@@ -11,8 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.eazyverse.testtrack.domain.clockTime
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.clockInSentence
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -76,13 +78,19 @@ internal fun nightProves(
     hour24: Boolean = false,
 ): String {
     val seconds = (picture.usedMs / 1000).toInt()
-    return "Opened ${picture.app}${clockAt(picture.at, hour24)}" +
-        (if (seconds > 0) ", $seconds seconds in the app. " else ". ") +
-        if (picture.byHand) "Picked by hand." else "Taken by TestTrack."
+    val at = pictureTime(picture.at, hour24)
+    val opened =
+        when {
+            at != null && seconds > 0 -> "Opened ${picture.app} at $at, $seconds seconds in the app."
+            at != null -> "Opened ${picture.app} at $at."
+            seconds > 0 -> "Opened ${picture.app}, $seconds seconds in the app."
+            else -> "Opened ${picture.app}."
+        }
+    return tr(R.string.common_join_sentences, opened, if (picture.byHand) "Picked by hand." else "Taken by TestTrack.")
 }
 
-/** " at 9:14 PM" (or " at 21:14"), in this phone's own time, or nothing if the time did not come. */
-internal fun clockAt(
+/** "9:14 pm" (or "21:14") as a sentence says it, in this phone's own time, or null if it did not come. */
+internal fun pictureTime(
     iso: String,
     hour24: Boolean = false,
-): String = instantOf(iso)?.let { " at " + clockTime(it, hour24).lowercase() }.orEmpty()
+): String? = instantOf(iso)?.let { clockInSentence(it, hour24) }

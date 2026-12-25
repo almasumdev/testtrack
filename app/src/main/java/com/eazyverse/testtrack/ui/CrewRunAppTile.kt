@@ -96,7 +96,7 @@ internal fun CrewRunAppTile(
             ) { actions.onReport(seat) }
         }
         Spacer(Modifier.height(10.dp))
-        val band = if (status.action == "Add screenshot") status.copy(run = { screenshotChoice = true }) else status
+        val band = if (status.does == RunAction.ADD_SCREENSHOT) status.copy(run = { screenshotChoice = true }) else status
         val busy = actions.busySeat == app.id || status.busy
         StatusLine(
             band.icon,

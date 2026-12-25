@@ -99,10 +99,12 @@ class InvitedPeopleTest {
     }
 
     @Test
-    fun stateWordIsTheTextBeforeTheFirstCommaOrStop() {
-        assertEquals("Paid", "Paid. You got 50 tix".take(invitedLead("Paid. You got 50 tix")))
-        assertEquals("Waiting for a crew", "Waiting for a crew, 3 days left".take(invitedLead("Waiting for a crew, 3 days left")))
-        assertEquals("Left TestTrack".length, invitedLead("Left TestTrack"))
+    fun stateWordIsMarkedInTheLine() {
+        fun word(p: InvitedPerson) = invitedMarked(p, now, utc).substringAfter("[b]").substringBefore("[/b]")
+
+        assertEquals("Paid", word(person(InviteStatus.PAID)))
+        assertEquals("Waiting for a crew", word(person(InviteStatus.WAITING)))
+        assertEquals("Left TestTrack".length, word(person(InviteStatus.GONE)).length)
     }
 
     @Test

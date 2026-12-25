@@ -30,6 +30,7 @@ import com.composables.icons.lucide.ImagePlus
 import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Scale
+import com.eazyverse.testtrack.domain.WireReason
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -50,9 +51,10 @@ fun FeedRefuseSheet(
     var reason by remember { mutableStateOf("") }
     // What was missing, ticked: the team sees these first, then any words of the owner's own.
     val problems = remember(needsChars) { refuseProblems(needsChars) }
-    var ticked by remember { mutableStateOf(emptySet<String>()) }
+    var ticked by remember { mutableStateOf(emptySet<WireReason>()) }
     var picture by remember { mutableStateOf<Uri?>(null) }
-    val sent = (problems.filter { it in ticked } + listOfNotNull(reason.trim().ifBlank { null })).joinToString(". ")
+    // Sent in the wire's words, whatever this phone shows beside the boxes.
+    val sent = (problems.filter { it in ticked }.map { it.wire } + listOfNotNull(reason.trim().ifBlank { null })).joinToString(". ")
     val enough = ticked.isNotEmpty() || reason.trim().length >= REFUSE_MIN_CHARS
     val pick = rememberImagePicker { uri -> if (uri != null) picture = uri }
     val hours = "${FeedRules.ANSWER_HOURS} hours"
@@ -92,7 +94,7 @@ fun FeedRefuseSheet(
                 ) {
                     Checkbox(checked = problem in ticked, onCheckedChange = null)
                     Spacer(Modifier.width(12.dp))
-                    Text(problem, style = tileStyle(14.5f, 19f, FontWeight.Normal), color = t.text)
+                    Text(problem.label, style = tileStyle(14.5f, 19f, FontWeight.Normal), color = t.text)
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -141,10 +143,9 @@ fun FeedRefuseSheet(
 private const val REFUSE_MIN_CHARS = 15
 
 /** The usual problems with a review, to tick; a text's own only when the request asked for one. */
-private fun refuseProblems(needsChars: Int): List<String> =
-    listOf("No review on Google Play", "The screenshot is of something else") +
-        if (needsChars > 0) {
-            listOf("The text isn't what's on Play", "The text is too short or off topic")
-        } else {
-            emptyList()
-        }
+private fun refuseProblems(needsChars: Int): List<WireReason> =
+    if (needsChars > 0) {
+        WireReason.REFUSAL
+    } else {
+        listOf(WireReason.NO_REVIEW, WireReason.WRONG_SCREENSHOT)
+    }

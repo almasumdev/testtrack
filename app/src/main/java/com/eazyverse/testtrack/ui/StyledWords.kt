@@ -45,6 +45,12 @@ internal fun styled(
     alt: String = " ",
 ): AnnotatedString = marked(Words.need().text(id), args, b, a, onA, inline, alt)
 
+/** [styled] for a sentence already filled in, its markers still in it. Only for one with no typed names in it. */
+internal fun styledSaid(
+    said: String,
+    b: SpanStyle,
+): AnnotatedString = marked(said, emptyArray(), b, null, null, null, " ")
+
 /** [styled] for a plural. With no [args], the count is the only one filled in. */
 internal fun styledN(
     id: Int,

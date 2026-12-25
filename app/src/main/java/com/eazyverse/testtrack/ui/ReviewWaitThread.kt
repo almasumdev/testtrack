@@ -15,6 +15,7 @@ import com.composables.icons.lucide.Wallet
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.shownPhrase
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -65,8 +66,8 @@ internal fun ReviewWaitThread(
                 time = ChatThread.clock(asked, hour24 = hour24),
             )
         } else {
-            val firstTime = sentAt(sent, hour24)
-            val label = if (updated) "First screenshot, " + firstTime.replaceFirstChar { it.lowercase() } else firstTime
+            val label =
+                if (updated) stamped(sent, hour24, "First screenshot, sent") { "First screenshot, sent $it" } else sentAt(sent, hour24)
             ThreadGroup(mine, side = ThreadSide.RIGHT, sent = true, time = label)
         }
         if (updated) {
@@ -78,7 +79,7 @@ internal fun ReviewWaitThread(
                 ),
                 side = ThreadSide.RIGHT,
                 sent = true,
-                time = "Updated, " + sentAt(updatedAt, hour24).replaceFirstChar { it.lowercase() },
+                time = stamped(updatedAt, hour24, "Updated, sent") { "Updated, sent $it" },
             )
         }
         if (again) {
@@ -87,7 +88,7 @@ internal fun ReviewWaitThread(
                 listOf(ThreadPart.Picture(review.recheckedRef, 110.dp, 150.dp)),
                 side = ThreadSide.RIGHT,
                 sent = true,
-                time = "New, " + sentAt(sent, hour24).replaceFirstChar { it.lowercase() },
+                time = stamped(sent, hour24, "New, sent") { "New, sent $it" },
             )
         }
         // The refusal is only timed until the team decides: deciding moves the time it carries.
@@ -97,7 +98,7 @@ internal fun ReviewWaitThread(
             if (refusedAt != null && before != null && !sameDay(before, refusedAt, zone)) ThreadDay(day(refusedAt))
             ThreadGroup(
                 listOfNotNull(
-                    review.reason.takeIf { it.isNotBlank() }?.let { ThreadPart.Words(it) },
+                    review.reason.takeIf { it.isNotBlank() }?.let { ThreadPart.Words(shownPhrase(it)) },
                     review.ownerProofRef.takeIf { it.isNotBlank() }?.let { ThreadPart.Picture(it, 120.dp, 160.dp) },
                 ),
                 face = ThreadFace.APP,
@@ -210,4 +211,15 @@ private fun answerParts(
 private fun sentAt(
     at: Instant?,
     hour24: Boolean,
-): String = listOf("Sent", ChatThread.clock(at, hour24 = hour24)).filter { it.isNotBlank() }.joinToString(" ")
+): String = stamped(at, hour24, "Sent") { "Sent $it" }
+
+/** [timed] with the time of [at] in it, or [bare] without a time. */
+private fun stamped(
+    at: Instant?,
+    hour24: Boolean,
+    bare: String,
+    timed: (String) -> String,
+): String {
+    val clock = ChatThread.clock(at, hour24 = hour24)
+    return if (clock.isBlank()) bare else timed(clock)
+}

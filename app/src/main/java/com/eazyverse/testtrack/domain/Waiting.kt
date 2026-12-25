@@ -72,7 +72,7 @@ private const val HOUR = 3_600_000L
 fun timeLeft(
     until: Long,
     now: Long,
-): String = timeLeft(until, now, "")
+): String = timeLeft(until, now, null)
 
 /** Under twelve hours left: worth drawing in a warning colour. */
 fun closeTo(

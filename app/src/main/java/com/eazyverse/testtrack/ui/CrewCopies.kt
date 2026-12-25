@@ -1,6 +1,8 @@
 package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.domain.AppNight
+import com.eazyverse.testtrack.domain.OpensForm
+import com.eazyverse.testtrack.domain.opensWhen
 
 /*
  * The copy of an app on this phone, against what the crew has: an update out, and when the old
@@ -23,7 +25,7 @@ internal fun updateBy(
         }.getOrNull() ?: return null
     val by = told.plusSeconds(CrewRules.UPDATE_GRACE_HOURS * 3600L)
     if (!by.isAfter(now)) return null
-    return opensWhen(by, now).replace("today at ", "").replace("tomorrow at ", "tomorrow ")
+    return opensWhen(by, now, form = OpensForm.ROW)
 }
 
 /** The sheet's line about an update out: whose version, and until when the old copy counts. */

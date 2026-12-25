@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.R
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -242,7 +243,7 @@ object ChatThread {
         zone: ZoneId = ZoneId.systemDefault(),
         today: LocalDate = LocalDate.now(zone),
         hour24: Boolean = false,
-        locale: Locale = Locale.getDefault(),
+        locale: Locale = Words.locale,
     ): List<ChatRow> {
         val rows = ArrayList<ChatRow>(lines.size + 8)
         val fresh = if (newFromRev == null) emptyList() else unread(lines, newFromRev).filter { it.seq <= newToRev }
@@ -290,7 +291,7 @@ object ChatThread {
         today: LocalDate,
         zone: ZoneId = ZoneId.systemDefault(),
         hour24: Boolean = false,
-        locale: Locale = Locale.getDefault(),
+        locale: Locale = Words.locale,
     ): String {
         val time = at.atZone(zone)
         val date = time.toLocalDate()
@@ -299,11 +300,12 @@ object ChatThread {
         val day =
             when {
                 days == 0L -> return clock
-                days in 1L..6L -> "EEE"
-                date.year == today.year -> "MMM d"
-                else -> "MMM d, yyyy"
+                days in 1L..6L -> R.string.common_date_weekday
+                date.year == today.year -> R.string.common_date_month_day
+                else -> R.string.common_date_month_day_year
             }
-        return time.format(DateTimeFormatter.ofPattern(day, locale)).uppercase(locale) + " AT " + clock
+        val dated = time.format(DateTimeFormatter.ofPattern(tr(day), locale)).uppercase(locale)
+        return tr(R.string.common_day_at_time_caps, dated, clock)
     }
 
     /** "Today", "Yesterday", or the date, with the year only when it is not this one. */
@@ -312,11 +314,16 @@ object ChatThread {
         today: LocalDate,
     ): String =
         when (date) {
-            today -> "Today"
-            today.minusDays(1) -> "Yesterday"
+            today -> tr(R.string.common_today)
+            today.minusDays(1) -> tr(R.string.common_yesterday)
             else -> {
-                val pattern = if (date.year == today.year) "EEE, MMM d" else "MMM d, yyyy"
-                date.format(DateTimeFormatter.ofPattern(pattern, Locale.getDefault()))
+                val pattern =
+                    if (date.year == today.year) {
+                        R.string.common_date_weekday_month_day
+                    } else {
+                        R.string.common_date_month_day_year
+                    }
+                date.format(dateFormat(pattern))
             }
         }
 

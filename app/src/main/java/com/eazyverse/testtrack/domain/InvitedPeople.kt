@@ -54,10 +54,11 @@ fun daysLeft(
 }
 
 /**
- * The one line under a person's name. [startDays] is the days a new member has to start a first
- * crew, for the expired line.
+ * The one line under a person's name, with its state word between [b] and [/b], to draw in the
+ * state's colour wherever a language puts it. [startDays] is the days a new member has to start a
+ * first crew, for the expired line.
  */
-fun invitedLine(
+fun invitedMarked(
     p: InvitedPerson,
     now: Instant,
     zone: ZoneId = ZoneId.systemDefault(),
@@ -66,27 +67,26 @@ fun invitedLine(
     when (p.status) {
         InviteStatus.WAITING ->
             when (val days = p.deadline?.let { daysLeft(it, now, zone) }) {
-                null -> "Waiting for a crew"
-                0 -> "Waiting for a crew, last day"
-                1 -> "Waiting for a crew, 1 day left"
-                else -> "Waiting for a crew, $days days left"
+                null -> "[b]Waiting for a crew[/b]"
+                0 -> "[b]Waiting for a crew[/b], last day"
+                1 -> "[b]Waiting for a crew[/b], 1 day left"
+                else -> "[b]Waiting for a crew[/b], $days days left"
             }
         InviteStatus.IN_CREW ->
-            p.crewDay?.let { "In a crew, day $it of ${p.crewDays}" } ?: "In a crew"
-        InviteStatus.PAID -> "Paid. You got ${p.youGot} tix"
-        InviteStatus.THEM_ONLY -> "Only they got tix"
-        InviteStatus.NOT_FINISHED -> "Crew didn't finish"
-        InviteStatus.EXPIRED -> "Expired. No crew in $startDays days"
-        InviteStatus.NOT_COUNTED -> "Didn't count. No tix were paid"
-        InviteStatus.GONE -> "Left TestTrack"
-        InviteStatus.OTHER -> "Joined from your link"
+            p.crewDay?.let { "[b]In a crew[/b], day $it of ${p.crewDays}" } ?: "[b]In a crew[/b]"
+        InviteStatus.PAID -> "[b]Paid[/b]. You got ${p.youGot} tix"
+        InviteStatus.THEM_ONLY -> "[b]Only they got tix[/b]"
+        InviteStatus.NOT_FINISHED -> "[b]Crew didn't finish[/b]"
+        InviteStatus.EXPIRED -> "[b]Expired[/b]. No crew in $startDays days"
+        InviteStatus.NOT_COUNTED -> "[b]Didn't count[/b]. No tix were paid"
+        InviteStatus.GONE -> "[b]Left TestTrack[/b]"
+        InviteStatus.OTHER -> "[b]Joined from your link[/b]"
     }
 
-/**
- * How many characters of a [line] are its state word, to draw in the state's colour: up to the
- * first comma or full stop ("Paid", "Waiting for a crew"), or all of it when it has neither.
- */
-fun invitedLead(line: String): Int {
-    val at = line.indexOfFirst { it == ',' || it == '.' }
-    return if (at < 0) line.length else at
-}
+/** [invitedMarked] as it reads, with no marks. */
+fun invitedLine(
+    p: InvitedPerson,
+    now: Instant,
+    zone: ZoneId = ZoneId.systemDefault(),
+    startDays: Int = 60,
+): String = invitedMarked(p, now, zone, startDays).replace("[b]", "").replace("[/b]", "")

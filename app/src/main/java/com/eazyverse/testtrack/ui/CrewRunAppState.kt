@@ -14,11 +14,25 @@ import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.viewmodel.FeedbackUpload
 
+/** What a tile's button does. The tile goes by this, never by the button's words. */
+internal enum class RunAction(
+    val label: String,
+) {
+    INSTALL("Install"),
+    UPDATE("Update"),
+    OPEN("Open"),
+    UNINSTALL("Uninstall"),
+    WITHDRAW("Withdraw"),
+    RETRY("Retry"),
+    WRITE("Write"),
+    ADD_SCREENSHOT("Add screenshot"),
+}
+
 internal data class CrewRunAppState(
     val text: String,
     val icon: ImageVector,
     val tone: Tone = Tone.QUIET,
-    val action: String? = null,
+    val does: RunAction? = null,
     val run: () -> Unit = {},
     val feedbackAction: Boolean = false,
     val explanation: String? = null,
@@ -26,7 +40,10 @@ internal data class CrewRunAppState(
     val runAlternate: () -> Unit = {},
     /** The action is busy with something already under way, such as a picture going up. */
     val busy: Boolean = false,
-)
+) {
+    /** The button's words, or null with no button. */
+    val action: String? get() = does?.label
+}
 
 /** Installation and upload facts stay on the phone; obligations still come from the server. */
 internal fun crewRunAppState(
@@ -44,7 +61,7 @@ internal fun crewRunAppState(
             CrewRunAppState(
                 "Left the run",
                 Lucide.LogOut,
-                action = if (outLongEnough(app.outAt)) "Uninstall" else null,
+                does = if (outLongEnough(app.outAt)) RunAction.UNINSTALL else null,
                 run = { actions.onUninstall(app.packageName) },
                 explanation = "You no longer need to test this app.",
             )
@@ -61,11 +78,11 @@ internal fun crewRunAppState(
                 // Opening a reported app counts for nothing tonight, so the way back to testing it
                 // is to take the report back. Install and Update still come first when they apply;
                 // the row's sheet offers Withdraw then.
-                action =
+                does =
                     when {
-                        !installed || notPlay -> "Install"
-                        old -> "Update"
-                        canReport -> "Withdraw"
+                        !installed || notPlay -> RunAction.INSTALL
+                        old -> RunAction.UPDATE
+                        canReport -> RunAction.WITHDRAW
                         else -> null
                     },
                 run = {
@@ -80,7 +97,7 @@ internal fun crewRunAppState(
             CrewRunAppState(
                 if (notPlay) "Play copy required" else "Not installed",
                 Lucide.Download,
-                action = "Install",
+                does = RunAction.INSTALL,
                 run = { actions.onInstall(seat) },
                 explanation =
                     if (notPlay) {
@@ -94,7 +111,7 @@ internal fun crewRunAppState(
                 if (app.updateRequired) "Update required" else "Update available",
                 Lucide.RefreshCw,
                 Tone.WARN,
-                action = "Update",
+                does = RunAction.UPDATE,
                 run = { actions.onUpdateApp(app) },
                 explanation = updateLine(app, app.owner),
                 alternate = if (app.updateRequired) null else "Open",
@@ -111,7 +128,7 @@ internal fun crewRunAppState(
                 },
                 Lucide.CloudUpload,
                 if (late || failed) Tone.WARN else Tone.QUIET,
-                action = if (late || failed) "Retry" else null,
+                does = if (late || failed) RunAction.RETRY else null,
                 run = actions.onRetryPictures,
                 explanation =
                     when {
@@ -126,14 +143,15 @@ internal fun crewRunAppState(
                 "Screenshot needed",
                 Lucide.Image,
                 Tone.WARN,
-                "Add screenshot",
+                RunAction.ADD_SCREENSHOT,
                 { actions.onOpen(app) },
                 explanation = "Your app time is saved. Add an app screenshot to count this test.",
             )
         app.done -> CrewRunAppState("Opened tonight", Lucide.CircleCheck, Tone.OK)
         app.feedbackLate && kind == CrewRunAppKind.REQUIRED -> lateFeedbackState(app, actions.feedbackUpload(app.id), actions)
-        kind == CrewRunAppKind.OPTIONAL -> CrewRunAppState("Optional tonight", Lucide.Moon, action = "Open", run = { actions.onOpen(app) })
-        else -> CrewRunAppState("Ready to test", Lucide.Moon, action = "Open", run = { actions.onOpen(app) })
+        kind == CrewRunAppKind.OPTIONAL ->
+            CrewRunAppState("Optional tonight", Lucide.Moon, does = RunAction.OPEN, run = { actions.onOpen(app) })
+        else -> CrewRunAppState("Ready to test", Lucide.Moon, does = RunAction.OPEN, run = { actions.onOpen(app) })
     }
 }
 
@@ -149,7 +167,7 @@ private fun lateFeedbackState(
                 "Feedback overdue",
                 Lucide.MessageCircle,
                 Tone.WARN,
-                "Write",
+                RunAction.WRITE,
                 { actions.onFeedback(app) },
                 feedbackAction = true,
                 explanation = "Give private feedback on Google Play before testing can count.",
@@ -160,7 +178,7 @@ private fun lateFeedbackState(
                 "Picture not sent",
                 Lucide.TriangleAlert,
                 Tone.WARN,
-                "Retry",
+                RunAction.RETRY,
                 { actions.onRetryFeedback(app) },
                 feedbackAction = true,
                 explanation = "Your feedback picture is saved on this phone. Retry to send it.",
@@ -169,7 +187,7 @@ private fun lateFeedbackState(
             CrewRunAppState(
                 "Uploading picture",
                 Lucide.CloudUpload,
-                action = "Write",
+                does = RunAction.WRITE,
                 feedbackAction = true,
                 busy = true,
             )

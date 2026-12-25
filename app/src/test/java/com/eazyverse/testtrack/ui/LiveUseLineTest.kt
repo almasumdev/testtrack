@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -10,6 +11,7 @@ import java.time.Instant
  * their two days, and never asks again for a day already counted.
  */
 class LiveUseLineTest {
+    private val words = EnglishWords()
     private val now = Instant.parse("2026-10-29T22:34:00Z")
     private val row = MyReview(id = "r", postId = "p", appName = "Cherish", state = "installed", reward = 20, reason = "", isLive = true)
 

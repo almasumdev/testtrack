@@ -34,6 +34,7 @@ import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.RequestReview
 import com.eazyverse.testtrack.domain.pluralOf
 import com.eazyverse.testtrack.domain.requestReviewStatus
+import com.eazyverse.testtrack.domain.shownPhrase
 import com.eazyverse.testtrack.ui.theme.Tt
 import java.time.Instant
 
@@ -231,7 +232,7 @@ private fun RequestReviewCard(
         }
         if (review.state == "rejected" || review.state == "disputed") {
             if (review.reason.isNotBlank()) {
-                QuietNote("You said: ${review.reason}", Modifier.padding(top = 4.dp), center = false)
+                QuietNote("You said: ${shownPhrase(review.reason)}", Modifier.padding(top = 4.dp), center = false)
             }
             if (review.canAcceptLater) {
                 RefusedByMistake(onAcceptLater, Modifier.padding(top = 4.dp), enabled = !busy, center = false)
@@ -274,7 +275,7 @@ private fun SentThread(
                     review.updateNote.takeIf { it.isNotBlank() }?.let { ThreadPart.Words(it) },
                 ),
                 who = who,
-                time = listOf("Updated", ChatThread.clock(at, hour24 = hour24)).filter { it.isNotBlank() }.joinToString(", "),
+                time = ChatThread.clock(at, hour24 = hour24).let { if (it.isBlank()) "Updated" else "Updated, $it" },
                 picture = proof,
             )
         }

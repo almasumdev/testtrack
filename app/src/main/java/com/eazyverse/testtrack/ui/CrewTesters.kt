@@ -232,9 +232,14 @@ private fun lineOf(
     return when {
         day < tester.firstNight -> "Not joined yet" to Tone.QUIET
         tester.excused || day in tester.reportedDays -> "Reported it" to Tone.QUIET
-        tonight != null && tonight.counts && tonight.byHand ->
-            "Opened yours${clockAt(tonight.at, hour24)}, picked by hand" to Tone.OK
-        tonight != null && tonight.counts -> "Opened yours${clockAt(tonight.at, hour24).ifEmpty { " tonight" }}" to Tone.OK
+        tonight != null && tonight.counts && tonight.byHand -> {
+            val at = pictureTime(tonight.at, hour24)
+            (if (at != null) "Opened yours at $at, picked by hand" else "Opened yours, picked by hand") to Tone.OK
+        }
+        tonight != null && tonight.counts -> {
+            val at = pictureTime(tonight.at, hour24)
+            (if (at != null) "Opened yours at $at" else "Opened yours tonight") to Tone.OK
+        }
         tonight != null && tonight.waitingLong(now) -> "Picture waiting for hours" to Tone.BAD
         tonight != null -> "Picture on its way" to Tone.ACCENT
         yesterday == Square.WAITING_LONG -> "Picture waiting for hours" to Tone.BAD

@@ -56,6 +56,8 @@ internal const val SIGN_IN_USER_MAX = 80
 internal const val SIGN_IN_PASS_MAX = 80
 internal const val SIGN_IN_ALSO_MAX = 90
 
+// The stored format of a seat's note: written by one phone, parsed by another. Never translated.
+// What a screen calls the three parts is its own words.
 private const val USER = "Username: "
 private const val PASS = "Password: "
 private const val ALSO = "Also: "

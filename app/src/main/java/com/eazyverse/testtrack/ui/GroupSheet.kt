@@ -50,7 +50,6 @@ import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.GroupUi
 import com.eazyverse.testtrack.viewmodel.MembershipViewModel
-import com.eazyverse.testtrack.viewmodel.offline
 import kotlinx.coroutines.delay
 import java.net.URLEncoder
 

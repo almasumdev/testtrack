@@ -7,7 +7,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.data.DebugOverrides
-import com.eazyverse.testtrack.data.GROUP_OFFLINE
 import com.eazyverse.testtrack.data.GateResult
 import com.eazyverse.testtrack.data.GroupGate
 import com.eazyverse.testtrack.data.Session
@@ -45,11 +44,10 @@ sealed interface GroupUi {
     data class Failed(
         val reason: String,
         val retrying: Boolean = false,
+        /** A dropped connection, not a message the server sent. */
+        val offline: Boolean = false,
     ) : GroupUi
 }
-
-/** The failure was a dropped connection, not a message the server sent. */
-val GroupUi.Failed.offline: Boolean get() = reason == GROUP_OFFLINE
 
 /** What the view model needs from the outside: the account, the answer and where a yes is kept. */
 internal interface GroupPort {
@@ -384,7 +382,7 @@ class MembershipViewModel internal constructor(
                     ui = if (sawOut) GroupUi.StillOut else GroupUi.Join(opened = visited)
                     sawOut = true
                 }
-            is GateResult.Failed -> if (!quiet) ui = GroupUi.Failed(answer.reason)
+            is GateResult.Failed -> if (!quiet) ui = GroupUi.Failed(answer.reason, offline = answer.offline)
         }
     }
 }

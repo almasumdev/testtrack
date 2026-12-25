@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.R
 import java.time.Duration
 import java.time.Instant
 
@@ -45,4 +46,4 @@ fun afterRefusalOf(
 
 /** "23h left to answer", or null when it is not the reviewer's turn or no time is known. */
 fun AfterRefusal.leftToAnswer(now: Instant): String? =
-    (this as? AfterRefusal.Answering)?.until?.let { timeLeft(it.toEpochMilli(), now.toEpochMilli(), " left to answer") }
+    (this as? AfterRefusal.Answering)?.until?.let { timeLeft(it.toEpochMilli(), now.toEpochMilli(), R.string.common_time_left_to_answer) }

@@ -14,6 +14,7 @@ import com.eazyverse.testtrack.net.PostIn
 import com.eazyverse.testtrack.viewmodel.LiveReload
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 /**
  * Asking for feedback on one of your apps: what to look at, how many reviews and what each pays.
@@ -220,7 +221,7 @@ class AskViewModel : ViewModel() {
                         "Custom review counts aren't available yet. Choose ${FeedRules.REVIEWS_BOUGHT} reviews for now."
                     }
                     // The previous API requires a question, even for general feedback.
-                    Api.createPost(operation.copy(ask = request.ask.ifBlank { "General feedback on the app experience." }))
+                    Api.createPost(operation.copy(ask = request.ask.ifBlank { GENERAL_ASK }))
                 } else {
                     check(options.version >= 2 && request.reviewsBought in options.minReviews..options.maxReviews) {
                         "This review count isn't supported yet. Choose between ${options.minReviews} and ${options.maxReviews} reviews."
@@ -296,7 +297,7 @@ internal fun readyErrors(texts: List<String>): List<String?> {
     val least = FeedRules.Feedback.DETAILED.chars
     val seen = mutableMapOf<String, Int>()
     return texts.mapIndexed { i, text ->
-        val key = text.trim().lowercase()
+        val key = text.trim().lowercase(Locale.ROOT)
         if (key.isEmpty()) return@mapIndexed null
         val first = seen.getOrPut(key) { i }
         val length = plainLength(text)

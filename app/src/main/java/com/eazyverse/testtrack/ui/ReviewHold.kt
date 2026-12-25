@@ -23,8 +23,10 @@ import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
+import com.eazyverse.testtrack.domain.OpensForm
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.opensWhen
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.HoldCap
 import com.eazyverse.testtrack.viewmodel.WaitingToInstall
@@ -104,7 +106,8 @@ internal fun SlotPanel(
         hold is SlotHold.WaitUntil ->
             SlotWords(
                 Lucide.Clock,
-                "Try again " + (hold.at?.let { opensWhen(it, now, hour24 = phoneHour24()).removePrefix("today ") } ?: "tomorrow"),
+                hold.at?.let { "Try again ${opensWhen(it, now, hour24 = phoneHour24(), form = OpensForm.NO_TODAY)}" }
+                    ?: "Try again tomorrow",
                 "You started this one twice without installing it. " +
                     if (hold.at == null) "Try again tomorrow, or pick another app." else "Pick another app meanwhile.",
             )

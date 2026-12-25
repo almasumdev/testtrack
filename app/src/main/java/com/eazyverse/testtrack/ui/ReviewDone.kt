@@ -160,7 +160,10 @@ internal fun WaitFoot(
     val hint: Pair<ImageVector, String>? =
         when {
             after is AfterRefusal.Answering ->
-                Lucide.Clock to (after.leftToAnswer(now) ?: "You can answer once") + ". Then the TestTrack team decides."
+                Lucide.Clock to (
+                    after.leftToAnswer(now)?.let { "$it. Then the TestTrack team decides." }
+                        ?: "You can answer once. Then the TestTrack team decides."
+                )
             after is AfterRefusal.Deciding && after.answered -> Lucide.Hourglass to "Your answer is in. We'll tell you how it ends."
             after is AfterRefusal.Deciding -> Lucide.Hourglass to "The time to answer is over. We'll tell you how it ends."
             state == "submitted" && job.live && !job.noBox ->

@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.CrewList
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import kotlinx.serialization.json.Json
@@ -24,6 +25,7 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w360dp-h2000dp-port-mdpi", application = Application::class)
 class CrewVolunteerReportTest {
+    private val words = EnglishWords()
     @get:Rule
     val compose = createComposeRule()
 

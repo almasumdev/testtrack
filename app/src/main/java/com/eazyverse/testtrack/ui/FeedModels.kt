@@ -87,10 +87,12 @@ object FeedRules {
         val least: Int,
         val chars: Int,
         val label: String,
+        /** The kind as it stands inside a sentence. */
+        val inSentence: String,
     ) {
-        STARS("stars", MIN_REWARD, 0, "Star rating"),
-        WRITTEN("written", 35, 100, "Written feedback"),
-        DETAILED("detailed", 50, 250, "Detailed feedback"),
+        STARS("stars", MIN_REWARD, 0, "Star rating", "star rating"),
+        WRITTEN("written", 35, 100, "Written feedback", "written feedback"),
+        DETAILED("detailed", 50, 250, "Detailed feedback", "detailed feedback"),
         ;
 
         companion object {

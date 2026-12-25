@@ -49,9 +49,11 @@ import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.ImageOff
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatLine
 import com.eazyverse.testtrack.domain.ChatPicture
 import com.eazyverse.testtrack.domain.ChatThread
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.proofSource
 import kotlinx.coroutines.launch
@@ -119,8 +121,8 @@ internal fun sentAt(
     hour24: Boolean = false,
 ): String {
     val day = line.at?.atZone(ZoneId.systemDefault())?.toLocalDate()
-    return listOfNotNull(day?.let { ChatThread.dayLabel(it, LocalDate.now()) }, ChatThread.clock(line.at, hour24 = hour24).ifBlank { null })
-        .joinToString(" at ")
+    val clock = ChatThread.clock(line.at, hour24 = hour24)
+    return if (day == null) clock else tr(R.string.common_day_at_time, ChatThread.dayLabel(day, LocalDate.now()), clock)
 }
 
 @Composable

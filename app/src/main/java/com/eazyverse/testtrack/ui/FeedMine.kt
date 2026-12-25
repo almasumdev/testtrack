@@ -141,15 +141,17 @@ fun MineBody(
         // The first heading sits where the other tabs' first card does; the gap above a heading
         // is for separating it from the section before, and the first has none.
         val first = listOf(going, pending, history).firstOrNull { it.isNotEmpty() }
-        section("In progress", going, onOpen, first === going, counted = true)
+        section("going", "In progress", going, onOpen, first === going, counted = true)
         // Every row opens its review: one in progress at its step, a sent one at its outcome.
-        section("Waiting for the developer", pending, onOpen, first === pending)
-        section("History", history, onOpen, first === history)
+        section("pending", "Waiting for the developer", pending, onOpen, first === pending)
+        section("history", "History", history, onOpen, first === history)
     }
 }
 
 /** One section: its heading, then each review as a ticket of its own. */
 private fun androidx.compose.foundation.lazy.LazyListScope.section(
+    /** Names the heading in the list, whatever it says. */
+    id: String,
     title: String,
     rows: List<MyReview>,
     onOpen: (MyReview) -> Unit,
@@ -159,7 +161,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.section(
 ) {
     if (rows.isEmpty()) return
     val count = if (counted) "${rows.count { it.owesAction }}" else null
-    item(key = "h-$title") { CrewHeading(title, count, top = if (first) 0.dp else 20.dp) }
+    item(key = "h-$id") { CrewHeading(title, count, top = if (first) 0.dp else 20.dp) }
     items(rows, key = { it.id }) { review ->
         // Fades in, fades out and glides to its new place when the list changes.
         Box(Modifier.animateItem()) {

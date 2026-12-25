@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.domain
 
 import com.eazyverse.testtrack.EnglishWords
+import com.eazyverse.testtrack.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -55,30 +56,30 @@ class WhenTest {
 
     @Test
     fun time_left_with_a_suffix_reads_as_the_chip_does() {
-        assertEquals("1d 20h left", timeLeft(now + 44 * hour + 59 * 60_000, now, " left"))
-        assertEquals("2d left", timeLeft(now + 48 * hour, now, " left"))
-        assertEquals("6h left", timeLeft(now + 6 * hour + 30 * 60_000, now, " left"))
-        assertEquals("1m left", timeLeft(now + 10_000, now, " left"))
+        assertEquals("1d 20h left", timeLeft(now + 44 * hour + 59 * 60_000, now, R.string.common_time_left))
+        assertEquals("2d left", timeLeft(now + 48 * hour, now, R.string.common_time_left))
+        assertEquals("6h left", timeLeft(now + 6 * hour + 30 * 60_000, now, R.string.common_time_left))
+        assertEquals("1m left", timeLeft(now + 10_000, now, R.string.common_time_left))
     }
 
     @Test
     fun time_left_matches_the_unsuffixed_chip() {
         listOf(44 * hour + 59 * 60_000, 48 * hour, 6 * hour + 30 * 60_000, 25 * 60_000L, 10_000L, -hour).forEach { left ->
-            assertEquals(timeLeft(now + left, now), timeLeft(now + left, now, ""))
+            assertEquals(timeLeft(now + left, now), timeLeft(now + left, now, null))
         }
     }
 
     @Test
     fun days_only_drops_the_hours() {
-        assertEquals("2d left", timeLeft(now + 60 * hour, now, " left", daysOnly = true))
-        assertEquals("23h left", timeLeft(now + 23 * hour + 5, now, " left", daysOnly = true))
-        assertEquals("40m left", timeLeft(now + 40 * 60_000L, now, " left", daysOnly = true))
+        assertEquals("2d left", timeLeft(now + 60 * hour, now, R.string.common_time_left, daysOnly = true))
+        assertEquals("23h left", timeLeft(now + 23 * hour + 5, now, R.string.common_time_left, daysOnly = true))
+        assertEquals("40m left", timeLeft(now + 40 * 60_000L, now, R.string.common_time_left, daysOnly = true))
     }
 
     @Test
     fun past_the_deadline_is_due_with_no_suffix() {
-        assertEquals("Due now", timeLeft(now, now + 5, " left"))
-        assertEquals("Due now", timeLeft(now - hour, now, " left", daysOnly = true))
+        assertEquals("Due now", timeLeft(now, now + 5, R.string.common_time_left))
+        assertEquals("Due now", timeLeft(now - hour, now, R.string.common_time_left, daysOnly = true))
     }
 
     @Test
