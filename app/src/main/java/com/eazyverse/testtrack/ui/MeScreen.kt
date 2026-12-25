@@ -60,9 +60,9 @@ import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.ThemeChoice
 import com.eazyverse.testtrack.viewmodel.ThemeMode
 import kotlinx.coroutines.launch
-import mkit.ui.SectionHeading as KitHeading
 import mkit.ui.VersionLine
 import java.time.OffsetDateTime
+import mkit.ui.SectionHeading as KitHeading
 
 /**
  * The You page: who this account is, what it has done, and every setting (MeSettings.kt), on one page.

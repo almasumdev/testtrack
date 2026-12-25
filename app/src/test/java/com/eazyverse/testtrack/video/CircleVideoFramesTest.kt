@@ -50,6 +50,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [Phone.SDK], qualifiers = Phone.QUALIFIERS, application = Application::class)
 class CircleVideoFramesTest {
     private val words = EnglishWords()
+
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

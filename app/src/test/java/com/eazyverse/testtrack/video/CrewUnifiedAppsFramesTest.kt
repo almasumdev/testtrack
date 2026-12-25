@@ -34,6 +34,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [Phone.SDK], qualifiers = Phone.QUALIFIERS, application = Application::class)
 class CrewUnifiedAppsFramesTest {
     private val words = EnglishWords()
+
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private val frame = Frame(compose, "crew")
     private val did = mutableListOf<String>()

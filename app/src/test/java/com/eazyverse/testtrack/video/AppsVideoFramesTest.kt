@@ -45,6 +45,7 @@ import javax.imageio.ImageIO
 @Config(sdk = [Phone.SDK], qualifiers = Phone.QUALIFIERS, application = Application::class)
 class AppsVideoFramesTest {
     private val words = EnglishWords()
+
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

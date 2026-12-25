@@ -182,7 +182,16 @@ fun SegmentedTabs(
                         if (pillAlpha > 0f) {
                             drawRoundRect(
                                 pill.copy(alpha = pill.alpha * pillAlpha),
-                                Offset(if (layoutDirection == LayoutDirection.Rtl) size.width - slide.left - slide.width else slide.left, 0f),
+                                Offset(
+                                    if (layoutDirection ==
+                                        LayoutDirection.Rtl
+                                    ) {
+                                        size.width - slide.left - slide.width
+                                    } else {
+                                        slide.left
+                                    },
+                                    0f,
+                                ),
                                 Size(slide.width, size.height),
                                 CornerRadius(size.height / 2f),
                             )

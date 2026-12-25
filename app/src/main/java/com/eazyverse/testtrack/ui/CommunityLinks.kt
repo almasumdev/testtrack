@@ -26,7 +26,7 @@ data class CommunityLink(
 /** What people do at a link. */
 enum class CommunityUse { ASK, NEWS, VISIT, CODE, VIDEOS }
 
-/* Each link is made when asked for, so its words are the current language's. */
+// Each link is made when asked for, so its words are the current language's.
 
 private val whatsappGroupLink
     get() =

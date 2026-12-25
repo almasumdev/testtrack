@@ -79,6 +79,7 @@ class CrewChatViewModel : ViewModel() {
         internal set
     var limits by mutableStateOf(ChatLimits())
         internal set
+
     /** The bot's name as the server says it, blank until it has: the screen then says its own. */
     var botName by mutableStateOf("")
         private set

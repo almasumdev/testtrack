@@ -102,7 +102,12 @@ internal fun SlotPanel(
         hold is SlotHold.WaitUntil ->
             SlotWords(
                 Lucide.Clock,
-                hold.at?.let { tr(R.string.review_slot_try_again_at, opensWhen(it, now, hour24 = phoneHour24(), form = OpensForm.NO_TODAY)) }
+                hold.at?.let {
+                    tr(
+                        R.string.review_slot_try_again_at,
+                        opensWhen(it, now, hour24 = phoneHour24(), form = OpensForm.NO_TODAY),
+                    )
+                }
                     ?: tr(R.string.review_slot_try_again_tomorrow),
                 AnnotatedString(tr(if (hold.at == null) R.string.review_slot_twice_tomorrow else R.string.review_slot_twice_meanwhile)),
             )

@@ -14,8 +14,7 @@ private val twins = IdentityHashMap<ImageVector, ImageVector>()
  * Lucide's icons never turn by themselves (none of them sets autoMirror). Left to right it is
  * drawn as it always was. Not for clocks, checks, play and pause, or a brand's mark.
  */
-internal fun ImageVector.mirrored(): ImageVector =
-    if (autoMirror) this else synchronized(twins) { twins.getOrPut(this) { turning() } }
+internal fun ImageVector.mirrored(): ImageVector = if (autoMirror) this else synchronized(twins) { twins.getOrPut(this) { turning() } }
 
 private fun ImageVector.turning(): ImageVector =
     ImageVector

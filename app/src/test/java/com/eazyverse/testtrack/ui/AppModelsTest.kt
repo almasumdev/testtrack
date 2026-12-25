@@ -12,6 +12,7 @@ import java.time.ZoneId
 /** What an app on My apps says about itself on its page. The tile's own line is in AppTileStatusTest. */
 class AppModelsTest {
     private val words = EnglishWords()
+
     private fun app(
         crew: AppCrewStatus? = null,
         feedback: AppFeedbackStatus? = null,

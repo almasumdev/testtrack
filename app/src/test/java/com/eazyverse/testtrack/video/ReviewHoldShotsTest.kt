@@ -69,6 +69,7 @@ private const val SMALL = "w320dp-h1100dp-port-xhdpi"
 @Config(sdk = [Phone.SDK], qualifiers = NORMAL, application = Application::class)
 class ReviewHoldShotsTest {
     private val words = EnglishWords()
+
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

@@ -49,7 +49,12 @@ internal fun ReviewRecoveryHelp(
         horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(tr(prompt), Modifier.align(Alignment.CenterVertically), style = tileStyle(13.5f, 18f, FontWeight.Normal), color = Tt.colors.text3)
+        Text(
+            tr(prompt),
+            Modifier.align(Alignment.CenterVertically),
+            style = tileStyle(13.5f, 18f, FontWeight.Normal),
+            color = Tt.colors.text3,
+        )
         InlineAction(tr(label), enabled = !busy, underline = true, onClick = action)
     }
 }

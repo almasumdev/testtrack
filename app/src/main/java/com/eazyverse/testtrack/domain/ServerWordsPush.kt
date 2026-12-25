@@ -136,7 +136,11 @@ internal val serverPushLines: Map<String, ServerLine> =
         "push.ran_out_three_days_body" to line(R.string.srv_push_ran_out_three_days_body),
         "push.ran_out_day_body" to line(R.string.srv_push_ran_out_day_body),
         "push.ran_out_late_body" to
-            line(R.string.srv_push_ran_out_late_body, amount("days", R.plurals.common_days), amount("minutes", R.plurals.srv_count_minutes)),
+            line(
+                R.string.srv_push_ran_out_late_body,
+                amount("days", R.plurals.common_days),
+                amount("minutes", R.plurals.srv_count_minutes),
+            ),
         "push.ready_title" to line(R.string.srv_push_ready_title, txt("app")),
         "push.ready_title_unnamed" to line(R.string.srv_push_ready_title_unnamed),
         "push.ready_body" to line(R.string.srv_push_ready_body),

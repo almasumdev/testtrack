@@ -51,7 +51,12 @@ internal fun ReviewAppRow(
             subStyle = TextStyles.DeveloperStyle,
         )
         if (owner.isNotBlank()) {
-            Text(tr(R.string.review_app_by, owner), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.bodySmall, color = t.text3)
+            Text(
+                tr(R.string.review_app_by, owner),
+                Modifier.padding(top = 6.dp),
+                style = MaterialTheme.typography.bodySmall,
+                color = t.text3,
+            )
         }
     }
 }

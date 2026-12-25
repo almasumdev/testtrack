@@ -122,7 +122,10 @@ private fun SeatRow(
 ) {
     AppStartRow(
         Lucide.Users,
-        app.crew?.crewName?.ifBlank { null }?.let(::crewShown) ?: tr(R.string.apps_crew_test),
+        app.crew
+            ?.crewName
+            ?.ifBlank { null }
+            ?.let(::crewShown) ?: tr(R.string.apps_crew_test),
         crewStatus(app),
         onClick = if (canOpen) onOpen else null,
     )

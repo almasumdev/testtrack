@@ -35,9 +35,9 @@ internal fun RunHero(
         TonightDoneCard(crew, if (crew.apps.isEmpty()) followedBy(R.string.run_hero_nothing_tonight, next) else next)
         return
     }
+
     // With nothing missed so far the line says that first.
-    fun unmissed(said: String) =
-        if (crew.myMisses == 0) tr(R.string.common_join_sentences, tr(R.string.run_hero_no_misses), said) else said
+    fun unmissed(said: String) = if (crew.myMisses == 0) tr(R.string.common_join_sentences, tr(R.string.run_hero_no_misses), said) else said
     val line =
         when {
             optional -> followedBy(R.string.run_hero_owe_nothing, next)

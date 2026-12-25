@@ -26,6 +26,7 @@ import java.time.Instant
 @Config(sdk = [34], qualifiers = "w360dp-h800dp-port-mdpi", application = Application::class)
 class ReviewHoldTapTest {
     private val words = EnglishWords()
+
     @get:Rule
     val compose = createComposeRule()
 

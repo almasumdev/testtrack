@@ -414,7 +414,10 @@ internal fun CaptionBar(
                 value = value,
                 onValueChange = onValue,
                 modifier = Modifier.weight(1f),
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = t.onPhoto, fontSize = 15.sp, lineHeight = 20.sp).typed(),
+                textStyle =
+                    MaterialTheme.typography.bodyLarge
+                        .copy(color = t.onPhoto, fontSize = 15.sp, lineHeight = 20.sp)
+                        .typed(),
                 cursorBrush = SolidColor(t.onPhoto),
                 maxLines = 4,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),

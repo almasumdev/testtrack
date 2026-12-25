@@ -294,7 +294,11 @@ internal val serverAnswerLines: Map<String, ServerLine> =
                 num("minutes"),
             ),
         "review.opens_after" to
-            line(R.string.srv_review_opens_after, amount("hours", R.plurals.srv_count_hours), amount("minutes", R.plurals.srv_count_minutes)),
+            line(
+                R.string.srv_review_opens_after,
+                amount("hours", R.plurals.srv_count_hours),
+                amount("minutes", R.plurals.srv_count_minutes),
+            ),
         "review.use_another_day" to line(R.string.srv_review_use_another_day),
         "review.spend_minutes" to counted(R.plurals.srv_review_spend_minutes, "minutes", num("minutes")),
         "review.add_screenshot_review" to line(R.string.srv_review_add_screenshot_review),

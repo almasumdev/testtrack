@@ -13,6 +13,7 @@ import org.junit.Test
 /** What the seat sheet decides: who can go in, what an app still needs, and what the check line says. */
 class CrewSeatRulesTest {
     private val words = EnglishWords()
+
     private fun app(
         live: Boolean = false,
         verifiedBy: String? = "play",

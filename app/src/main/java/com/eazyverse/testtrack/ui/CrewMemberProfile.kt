@@ -217,7 +217,12 @@ private fun profileFacts(member: CrewTester): List<Fact> {
     val night =
         when {
             member.over -> null
-            member.volunteer && member.firstNight > 1 -> Fact(tr(R.string.cpage_profile_since_night, member.firstNight), Tone.QUIET, Lucide.Calendar)
+            member.volunteer && member.firstNight > 1 ->
+                Fact(
+                    tr(R.string.cpage_profile_since_night, member.firstNight),
+                    Tone.QUIET,
+                    Lucide.Calendar,
+                )
             member.day > 0 -> Fact(tr(R.string.cpage_profile_night, member.day), Tone.QUIET, Lucide.Calendar)
             else -> null
         }

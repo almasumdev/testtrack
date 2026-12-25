@@ -152,7 +152,10 @@ internal fun RecordHero(
             val movedNumber = record.movedToCrewNumber
             if (record.outcome == RecordOutcome.MOVED && movedTo != null && movedNumber != null && onOpenCrew != null) {
                 Spacer(Modifier.height(16.dp))
-                Secondary(tr(R.string.cpage_record_open_crew, crewShown(serverCrewName(movedNumber))), Modifier.fillMaxWidth()) { onOpenCrew(movedTo) }
+                Secondary(
+                    tr(R.string.cpage_record_open_crew, crewShown(serverCrewName(movedNumber))),
+                    Modifier.fillMaxWidth(),
+                ) { onOpenCrew(movedTo) }
             }
         }
         if (record.charged && record.outcome == RecordOutcome.MOVED) {

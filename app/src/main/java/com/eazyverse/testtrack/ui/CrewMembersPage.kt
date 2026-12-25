@@ -245,5 +245,4 @@ private fun notesOf(
 }
 
 /** A day with its weekday on this phone, such as "Fri, Nov 20": where the page says when pictures go. */
-private fun weekdayDate(at: Instant): String =
-    at.atZone(ZoneId.systemDefault()).format(dateFormat(R.string.common_date_weekday_month_day))
+private fun weekdayDate(at: Instant): String = at.atZone(ZoneId.systemDefault()).format(dateFormat(R.string.common_date_weekday_month_day))

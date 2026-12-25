@@ -293,7 +293,10 @@ internal fun SearchField(
         onValueChange = onValueChange,
         singleLine = true,
         interactionSource = source,
-        textStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium, color = t.text).typed(),
+        textStyle =
+            MaterialTheme.typography.bodyLarge
+                .copy(fontSize = 15.sp, fontWeight = FontWeight.Medium, color = t.text)
+                .typed(),
         cursorBrush = SolidColor(t.accentInk),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         modifier = modifier.fillMaxWidth(),

@@ -35,6 +35,7 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "w360dp-h800dp-port-mdpi", application = Application::class)
 class CheckScreenRunTest {
     private val words = EnglishWords()
+
     @get:Rule
     val compose = createComposeRule()
 
