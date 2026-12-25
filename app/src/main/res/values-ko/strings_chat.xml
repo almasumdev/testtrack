@@ -7,7 +7,7 @@
     <string name="chat_page_title">%1$s 채팅</string>
     <string name="chat_page_crew">크루</string>
     <string name="chat_page_muted">알림 꺼짐</string>
-    <string name="chat_page_removed_title">이 크루에 더는 속해 있지 않아요</string>
+    <string name="chat_page_removed_title">더 이상 이 크루에 참여하고 있지 않아요</string>
     <string name="chat_page_removed_line">이 채팅은 볼 수 없어요.</string>
     <string name="chat_page_failed">채팅을 불러오지 못했어요</string>
     <string name="chat_closed_removed">이 채팅은 볼 수 없어요.</string>
@@ -100,7 +100,7 @@
     <string name="chat_fault_no_pictures">오늘 남은 사진이 없어요.</string>
     <string name="chat_fault_no_messages">오늘 남은 메시지가 없어요.</string>
     <string name="chat_fault_no_links">링크는 보낼 수 없어요.</string>
-    <string name="chat_fault_not_in_crew">이 크루에 더는 속해 있지 않아요.</string>
+    <string name="chat_fault_not_in_crew">더 이상 이 크루에 참여하고 있지 않아요.</string>
     <string name="chat_fault_picture_lost">그 사진은 이 휴대전화에 없어요. 다시 보내 주세요.</string>
     <string name="chat_fault_rules_declined">보내려면 채팅 규칙에 동의해 주세요.</string>
     <string name="chat_send_out">내 앱이 이 크루에서 빠져서 글을 쓸 수 없어요.</string>
@@ -122,7 +122,7 @@
     <string name="chat_menu_mute">알림 끄기</string>
     <string name="chat_menu_unmute">알림 켜기</string>
     <string name="chat_menu_mute_hint">멘션 알림은 계속 와요</string>
-    <string name="chat_menu_members">멤버</string>
+    <string name="chat_menu_members">크루원</string>
     <plurals name="chat_picked">
         <item quantity="other">%1$d개 선택</item>
     </plurals>
@@ -141,10 +141,10 @@
     <string name="chat_report_reason_sexual">선정적이거나 폭력적인 내용</string>
     <string name="chat_report_reason_private">다른 사람의 개인정보 노출</string>
     <string name="chat_report_reason_scam">사기 또는 tix를 노린 속임수</string>
-    <string name="chat_report_thanks">감사합니다. 저희 팀이 확인할게요.</string>
+    <string name="chat_report_thanks">신고해 주셔서 고마워요. 저희 팀이 확인할게요.</string>
     <string name="chat_report_not_blocked">신고는 접수했어요. 차단은 안 됐으니 다시 시도해 주세요.</string>
     <string name="chat_block_title">%1$s 님을 차단할까요?</string>
-    <string name="chat_block_body">모든 크루 채팅에서 이 멤버의 메시지가 안 보이고, 이 멤버의 멘션도 오지 않아요. 상대에게는 알려지지 않아요. \'나\' 탭에서 차단을 해제할 수 있어요.</string>
+    <string name="chat_block_body">모든 크루 채팅에서 이 멤버의 메시지가 안 보이고, 이 멤버의 멘션도 오지 않아요. 상대에게는 알려지지 않아요. \'마이\' 탭에서 차단을 해제할 수 있어요.</string>
     <string name="chat_block">차단</string>
     <string name="chat_rules_title">채팅 규칙</string>
     <string name="chat_rules_note">저희 팀은 메시지를 삭제하고 채팅을 제한할 수 있어요.</string>
@@ -200,7 +200,7 @@
     <string name="chat_proof_capture">Play에서 캡처</string>
     <string name="chat_proof_none">아직 스크린샷 없음</string>
     <string name="chat_proof_take">Google Play에서 찍기</string>
-    <string name="chat_proof_play_hint">Play가 카메라 버튼과 함께 열려요</string>
+    <string name="chat_proof_play_hint">Play가 열리면 위에 카메라 버튼이 떠요</string>
     <string name="chat_proof_gallery">갤러리에서 선택</string>
     <string name="chat_proof_yours">내 리뷰 스크린샷</string>
     <string name="chat_open_screenshot">스크린샷 열기</string>
@@ -241,7 +241,7 @@
         <item quantity="other">%1$d시간</item>
     </plurals>
     <string name="chat_waiting_ask">요청</string>
-    <string name="chat_waiting_accept_title">다시 승인할까요?</string>
+    <string name="chat_waiting_accept_title">승인으로 바꿀까요?</string>
     <string name="chat_waiting_accept">승인하고 지급</string>
 
     <!-- Popup lines. -->

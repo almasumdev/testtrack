@@ -15,7 +15,7 @@
     </plurals>
     <string name="lobby_asked_why">Play에서 확인할 수 없어서 크루원이 직접 결정해요.</string>
     <string name="lobby_asked_step_install">1. 목록에서 앱을 설치해 주세요.</string>
-    <string name="lobby_asked_step_answer">2. 설치되면 잘 되는지 물어봐요. 예 또는 아니요로 답해 주세요.</string>
+    <string name="lobby_asked_step_answer">2. 설치가 끝나면 목록에서 잘 되는지 물어봐요. 예 또는 아니요로 답해 주세요.</string>
     <string name="lobby_asked_step_wont">3. 설치가 안 되나요? 앱을 눌러 알려 주세요.</string>
 
     <!-- The card at the top of a crew that has not started yet. -->
@@ -23,7 +23,7 @@
     <plurals name="lobby_more_and_starts">
         <item quantity="other">%1$d명 더 모이면 시작해요</item>
     </plurals>
-    <string name="lobby_filling_line">다 차는 날 내 시간으로 자정에 시작해요. 나머지 앱을 지금 설치해 두면 첫날에는 열기만 하면 돼요.</string>
+    <string name="lobby_filling_line">다 차는 날 내 시간 기준 자정에 시작해요. 나머지 앱을 지금 설치해 두면 첫날에는 열기만 하면 돼요.</string>
     <plurals name="lobby_meter_in">
         <item quantity="other">%1$d개 등록</item>
     </plurals>
@@ -38,30 +38,30 @@
     <string name="lobby_starts_in">%1$s 후 시작</string>
     <string name="lobby_starts_in_any_moment">곧 시작해요</string>
     <plurals name="lobby_volunteer_wait_line">
-        <item quantity="other">내 시간으로 자정 전에 앱 %1$d개를 설치해 주세요. 그때까지는 아무것도 세지 않아요.</item>
+        <item quantity="other">내 시간 기준 자정 전에 앱 %1$d개를 설치해 주세요. 그전까지는 기록에 반영되지 않아요.</item>
     </plurals>
     <string name="lobby_you_join_night">%1$d일째부터 참여해요</string>
     <plurals name="lobby_nights_for_you">
         <item quantity="other">내 기간 %1$d일</item>
     </plurals>
     <string name="lobby_chip_joining_day">%1$d일째 합류 예정</string>
-    <string name="lobby_joining_line">이미 진행 중인 크루예요. 내 첫날은 %1$d일째이고 내 시간으로 자정부터예요. 그전에 나머지 앱을 설치하면 빠진 날이 생기지 않아요.</string>
+    <string name="lobby_joining_line">이미 진행 중인 크루예요. 내 첫날은 %1$d일째이고 내 시간 기준 자정부터예요. 그전에 나머지 앱을 설치하면 빠진 날이 생기지 않아요.</string>
     <string name="lobby_you_join_day">%1$d일째부터 참여해요</string>
     <plurals name="lobby_days_for_you">
         <item quantity="other">내 기간 %1$d일</item>
     </plurals>
     <string name="lobby_chip_full">모집 완료, %2$d명 중 %1$d명</string>
     <plurals name="lobby_full_line">
-        <item quantity="other">첫날은 내 시간으로 자정에 시작해요. 그전에 나머지 %1$d개를 설치하면 빠진 날이 생기지 않아요.</item>
+        <item quantity="other">첫날은 내 시간 기준 자정에 시작해요. 그전에 나머지 %1$d개를 설치하면 빠진 날이 생기지 않아요.</item>
     </plurals>
     <string name="lobby_everyone_in">모두 모였어요</string>
-    <string name="lobby_day_one_midnight">내 시간으로 자정에 첫날 시작</string>
+    <string name="lobby_day_one_midnight">내 시간 기준 자정에 첫날 시작</string>
 
     <!-- Your app's card before the start. -->
     <string name="lobby_chip_checking">확인 중</string>
     <string name="lobby_chip_in">등록됨</string>
     <string name="lobby_app_checking">Play에서 확인할 수 없어서 크루원이 직접 설치해 보고 있어요.</string>
-    <string name="lobby_app_reported">Play에서 테스터 그룹에 앱이 보이지만, 크루원 한 명에게 문제가 있었어요.</string>
+    <string name="lobby_app_reported">Play에서 테스터 그룹에 앱이 보이지만, 크루원 한 명이 문제를 겪었어요.</string>
     <string name="lobby_app_shown_full">Play에서 테스터 그룹에 앱이 보여요. 크루가 다 찼으니 이제 확정이에요.</string>
     <string name="lobby_app_shown">Play에서 테스터 그룹에 앱이 보여요.</string>
     <string name="lobby_votes_so_far">지금까지 예 %1$d, 아니요 %2$d.</string>
@@ -96,11 +96,11 @@
     <plurals name="lobby_its_tix_refunded">
         <item quantity="other">%1$d tix가 환불됐어요.</item>
     </plurals>
-    <string name="lobby_seats_kept">진행이 시작되면 자리가 확정돼서 이 자리의 tix는 환불되지 않아요.</string>
+    <string name="lobby_seats_kept">크루가 시작되면 자리가 확정돼서 이 자리의 tix는 환불되지 않아요.</string>
 
     <!-- A crew's card in the list of crews. -->
     <string name="lobby_row_count_in">%2$d개 중 %1$d개 등록</string>
-    <string name="lobby_row_taken_out">저희 팀이 제외함</string>
+    <string name="lobby_row_taken_out">TestTrack 팀이 제외함</string>
     <string name="lobby_row_needs_fix">내 앱 수정 필요</string>
     <string name="lobby_row_checking">크루원이 내 앱 확인 중</string>
     <string name="lobby_row_starts_any_moment">곧 시작</string>
@@ -118,7 +118,7 @@
         <item quantity="other">%1$d tix 환불</item>
     </plurals>
     <string name="lobby_row_no_tix_charged">낸 tix 없음</string>
-    <string name="lobby_row_no_tix_returned">환불 tix 없음</string>
+    <string name="lobby_row_no_tix_returned">환불된 tix 없음</string>
     <string name="lobby_row_see_refund">환불 내역 보기</string>
     <plurals name="lobby_icons_confirmed">
         <item quantity="other">%1$d개 확정</item>
@@ -135,7 +135,7 @@
     <string name="lobby_owner_by_sign_in">개발자 %1$s, [b]로그인 있음[/b]</string>
     <string name="lobby_owner_by_state">개발자 %1$s, %2$s</string>
     <string name="lobby_owner_by_sign_in_state">개발자 %1$s, [b]로그인 있음[/b], %2$s</string>
-    <string name="lobby_state_not_from_play">Google Play에서 설치한 앱 아님</string>
+    <string name="lobby_state_not_from_play">Google Play에서 설치 안 함</string>
     <string name="lobby_state_votes">예 %1$d, 아니요 %2$d</string>
     <string name="lobby_state_on_phone">설치돼 있음</string>
     <string name="lobby_state_yes_so_far">지금까지 예 %1$d</string>
@@ -208,7 +208,7 @@
     <string name="lobby_invite_accept">수락</string>
     <string name="lobby_private_testing">지인 테스트</string>
     <string name="lobby_private_testing_note">여기는 tix도 규칙도 없어요. 내가 열었는지는 앱 개발자만 볼 수 있어요.</string>
-    <string name="lobby_band_starts_midnight">내 시간으로 자정에 시작</string>
+    <string name="lobby_band_starts_midnight">내 시간 기준 자정에 시작</string>
     <string name="lobby_band_not_installed">설치 안 됨</string>
     <string name="lobby_tile_for_owner">%1$s 님의 앱</string>
     <string name="lobby_page_for_owner">%1$s 님의 지인 테스트</string>
@@ -230,9 +230,9 @@
         <item quantity="other">크루처럼 %1$d초 이상 화면에 떠 있어야 열었다고 인정돼요. 캡처는 하지 않아요.</item>
     </plurals>
     <string name="lobby_stopped_crew_ended">%1$s 종료로 테스트 중단</string>
-    <string name="lobby_stopped_owner">%1$s 님의 테스트 중단</string>
+    <string name="lobby_stopped_owner">%1$s 님 앱 테스트 중단</string>
     <string name="lobby_stopped_crew_ended_sentence">%1$s 종료로 테스트가 중단됐어요.</string>
-    <string name="lobby_stopped_owner_sentence">%1$s 님의 테스트가 중단됐어요.</string>
+    <string name="lobby_stopped_owner_sentence">%1$s 님 앱의 테스트가 중단됐어요.</string>
     <string name="lobby_opened_none">오늘 열면 %1$s 님에게 보여요. 다른 사람은 못 봐요.</string>
     <plurals name="lobby_opened_of">
         <item quantity="other">%2$d일 중 %1$d일 열었어요. %3$s 님만 볼 수 있어요.</item>
@@ -264,7 +264,7 @@
     <string name="lobby_join_miss">[b]하루라도 빠지면 제외돼요.[/b] 앱 하나만 안 열어도 빠진 날이에요.</string>
     <string name="lobby_join_chat">크루와 채팅할 수 있어요. 신고와 투표는 크루원만 해요.</string>
     <string name="lobby_join_leave">언제든 나갈 수 있어요. 받은 tix는 그대로 남아요.</string>
-    <string name="lobby_join_first_night">내 첫날은 [b]%1$d일째[/b]이고 내 시간으로 자정부터예요. 그전에 앱을 설치해 주세요.</string>
+    <string name="lobby_join_first_night">내 첫날은 [b]%1$d일째[/b]이고 내 시간 기준 자정부터예요. 그전에 앱을 설치해 주세요.</string>
     <string name="lobby_vol_card_title">도우미 활동</string>
     <plurals name="lobby_vol_card_pay">
         <item quantity="other">하루를 마칠 때마다 %1$d tix</item>
@@ -277,7 +277,7 @@
         <item quantity="other">일 남음</item>
     </plurals>
     <string name="lobby_vol_stat_earned">받음</string>
-    <string name="lobby_vol_stat_earned_kept">받아서 보관</string>
+    <string name="lobby_vol_stat_earned_kept">그대로 보유</string>
     <string name="lobby_vol_out_chip">제외</string>
     <string name="lobby_vol_out_title">%1$s에서 제외됐어요</string>
     <string name="lobby_vol_night_missed">%1$d일째를 마치지 못했어요.</string>

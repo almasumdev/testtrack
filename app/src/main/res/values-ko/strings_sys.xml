@@ -4,7 +4,7 @@
     <!-- P1: shell, sign-in, services. -->
     <string name="sys_ok">확인</string>
     <string name="sys_account_deleted_title">삭제된 계정이에요</string>
-    <string name="sys_account_deleted_body">되살리려면 고객지원에 문의해 주세요.</string>
+    <string name="sys_account_deleted_body">복구하려면 고객지원에 문의해 주세요.</string>
     <string name="sys_not_configured">설정되지 않았어요. local.properties.example을 local.properties로 복사하고 키를 입력한 뒤 다시 빌드해 주세요.</string>
     <string name="sys_request_on_circle">요청이 Circle에 올라갔어요.</string>
 
@@ -27,10 +27,10 @@
     <string name="sys_signin_add_account">Google 계정 추가</string>
     <string name="sys_signin_failed_default">로그인하지 못했어요. 계정에는 문제없어요. 잠시 후 다시 시도해 주세요.</string>
     <string name="sys_signin_unreachable">지금은 TestTrack에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.</string>
-    <string name="sys_signin_google_silent">Google이 응답하지 않았어요. 최근 앱에서 TestTrack을 닫고 다시 연 뒤 Google로 계속하기를 눌러 주세요. 또 그러면 휴대전화를 다시 시작해 주세요. 계정에는 문제없어요.</string>
-    <string name="sys_starter_title">시작 tix는 이미 사용됐어요</string>
+    <string name="sys_signin_google_silent">Google이 응답하지 않았어요. 최근 앱에서 TestTrack을 닫고 다시 연 뒤 \'Google로 계속하기\'를 눌러 주세요. 또 그러면 휴대전화를 다시 시작해 주세요. 계정에는 문제없어요.</string>
+    <string name="sys_starter_title">기본 tix는 이미 지급됐어요</string>
     <plurals name="sys_starter_body">
-        <item quantity="other">휴대전화마다 시작 tix %1$d개를 한 번만 드리는데, 이 휴대전화는 이미 받았어요. 0에서 시작하고 다른 앱을 리뷰해서 tix를 모아 주세요.</item>
+        <item quantity="other">휴대전화 한 대당 기본 %1$d tix를 한 번만 드리는데, 이 휴대전화는 이미 받았어요. 0 tix에서 시작하니 다른 앱을 리뷰해서 모아 보세요.</item>
     </plurals>
     <string name="sys_invited_title">초대를 받았어요</string>
     <plurals name="sys_invited_body">
@@ -50,10 +50,10 @@
     <string name="sys_reason_record_why">레벨, tix, 지금까지의 활동을 여기서 봐요. 로그인하지 않고도 TestTrack의 다른 부분은 둘러볼 수 있어요.</string>
     <string name="sys_reason_add_title">로그인하고 앱 추가하기</string>
     <string name="sys_reason_add_why">추가한 앱은 계정에 저장되니 먼저 로그인해 주세요.</string>
-    <string name="sys_remind_turn_on_title">리마인더 켜기</string>
+    <string name="sys_remind_turn_on_title">알림 켜기</string>
     <string name="sys_remind_turn_on_why">오후 8시에 안 연 앱이 있으면 알려 드려요</string>
     <string name="sys_remind_turn_on">켜기</string>
-    <string name="sys_remind_off_title">리마인더가 꺼져 있어요</string>
+    <string name="sys_remind_off_title">알림이 꺼져 있어요</string>
     <string name="sys_remind_off_why">Android 설정에서 꺼짐</string>
     <string name="sys_remind_settings">설정</string>
 
@@ -64,9 +64,9 @@
     <string name="sys_group_title_still_out">아직 그룹에 없어요</string>
     <string name="sys_group_title_failed">그룹을 확인하지 못했어요</string>
     <string name="sys_group_checking_why">리뷰와 크루 테스트에 필요해요. 몇 초 걸려요.</string>
-    <string name="sys_group_join_why">앱 개발자들이 이 그룹에 비공개 테스트를 열어 줘요. 한 번만 가입하면 Play에서 설치할 수 있어요.</string>
+    <string name="sys_group_join_why">앱 개발자는 이 그룹을 비공개 테스트에 추가해 둬요. 한 번만 가입하면 그 앱들을 Play에서 설치할 수 있어요.</string>
     <string name="sys_group_joined_why">이제 리뷰와 크루 테스트를 할 수 있어요.</string>
-    <string name="sys_group_still_out_why">그룹 가입을 누른 뒤 Google에 반영되기까지 1~2분 걸릴 수 있어요. 그래도 안 되면 아래 두 가지를 확인해 주세요.</string>
+    <string name="sys_group_still_out_why">\'그룹 가입\'을 누른 뒤 Google에 반영되기까지 1~2분 걸릴 수 있어요. 그래도 안 되면 아래 두 가지를 확인해 주세요.</string>
     <string name="sys_group_still_in">이미 가입했다면 그대로 가입 상태예요.</string>
     <string name="sys_group_this_account">이 Google 계정</string>
     <string name="sys_group_status_checking">확인 중</string>
@@ -81,8 +81,8 @@
     <string name="sys_group_check_again">다시 확인</string>
     <string name="sys_group_open_again">그룹 다시 열기</string>
     <string name="sys_group_step_open">이 계정으로 그룹 열기</string>
-    <string name="sys_group_step_join">[b]그룹 가입[/b] 누르기</string>
-    <string name="sys_group_step_join_note">가입한 뒤 Google에서 게시물을 볼 수 없다고 할 수 있어요. 정상이에요, 가입된 상태예요.</string>
+    <string name="sys_group_step_join">[b]\'그룹 가입\'[/b] 누르기</string>
+    <string name="sys_group_step_join_note">가입한 뒤 Google에서 게시물을 볼 수 없다고 나올 수 있어요. 정상이에요. 가입은 된 거예요.</string>
     <string name="sys_group_step_return">여기로 돌아오면 다시 확인해요</string>
     <string name="sys_group_hint_account">다른 계정이 보였나요?</string>
     <string name="sys_group_hint_account_answer">위에서 이 계정으로 바꾼 뒤 가입하세요</string>
@@ -142,8 +142,8 @@
     <string name="sys_feedback_refused_unnamed">내 리뷰가 거절됐어요</string>
     <string name="sys_feedback_answer_left">%1$s 안에 답변할 수 있어요.</string>
     <string name="sys_feedback_answer_once">한 번 답변할 수 있어요.</string>
-    <string name="sys_feedback_then_team">그다음 TestTrack 팀이 판단해요.</string>
-    <string name="sys_feedback_team_deciding">TestTrack 팀이 판단 중이에요.</string>
+    <string name="sys_feedback_then_team">그다음 TestTrack 팀이 결정해요.</string>
+    <string name="sys_feedback_team_deciding">TestTrack 팀이 검토 중이에요.</string>
     <string name="sys_feedback_unpaid">%1$s 리뷰가 지급되지 않았어요</string>
     <string name="sys_feedback_unpaid_unnamed">내 리뷰가 지급되지 않았어요</string>
     <string name="sys_feedback_no_screenshot">새 스크린샷이 기한 안에 오지 않았어요.</string>
@@ -152,7 +152,7 @@
     <string name="sys_feedback_unpaid_line_unnamed">내 리뷰는 지급되지 않았어요.</string>
     <string name="sys_feedback_ran_out">%1$s 리뷰의 기한이 끝났어요</string>
     <string name="sys_feedback_ran_out_unnamed">내 리뷰의 기한이 끝났어요</string>
-    <string name="sys_feedback_ran_out_visit">첫 방문 4일 안에 보내지 않아서 자리가 반납됐어요.</string>
+    <string name="sys_feedback_ran_out_visit">첫 방문 후 4일 안에 보내지 않아서 자리가 반납됐어요.</string>
     <string name="sys_feedback_ran_out_three_days">3일 동안 마치지 않아서 자리가 반납됐어요.</string>
     <string name="sys_feedback_ran_out_day">하루 동안 마치지 않아서 자리가 반납됐어요.</string>
     <string name="sys_hold_title">%1$s 설치까지 10분 남았어요</string>
@@ -161,15 +161,15 @@
     <string name="sys_crews_channel_about">내 크루: 모집, 시작, 오늘 열 앱, 신고, 빠진 날.</string>
 
     <!-- Sending a picture. -->
-    <string name="sys_picture_full_later">지금은 사진을 저장할 수 없어요. 나중에 자동으로 보낼게요.</string>
+    <string name="sys_picture_full_later">지금은 캡처를 저장할 수 없어요. 나중에 자동으로 보낼게요.</string>
     <string name="sys_picture_full_now">지금은 사진을 저장할 수 없어요. 나중에 다시 시도해 주세요.</string>
     <string name="sys_picture_update">이 사진을 보내려면 TestTrack을 업데이트해 주세요.</string>
     <string name="sys_picture_too_big">사진이 너무 커요. 더 작은 사진을 골라 주세요.</string>
     <string name="sys_picture_not_usable">이 사진은 쓸 수 없어요. 다른 사진을 골라 주세요.</string>
     <string name="sys_picture_try_later">사진을 보내지 못했어요. 잠시 후 다시 시도해 주세요.</string>
     <string name="sys_picture_unreadable">이미지를 읽을 수 없어요.</string>
-    <string name="sys_picture_account_changed">계정이 바뀌었어요. 이 사진은 찍은 계정에서 보낼 수 있게 대기해요.</string>
-    <string name="sys_picture_offline">TestTrack에 연결하지 못했어요. 다시 온라인이 되면 사진이 자동으로 전송돼요.</string>
+    <string name="sys_picture_account_changed">계정이 바뀌었어요. 이 캡처는 찍은 계정으로 로그인할 때까지 대기해요.</string>
+    <string name="sys_picture_offline">TestTrack에 연결하지 못했어요. 다시 온라인이 되면 캡처가 자동으로 전송돼요.</string>
 
     <!-- The floating camera button. -->
     <string name="sys_capture_button">리뷰 스크린샷 찍기. 끌어서 옮길 수 있어요.</string>
@@ -188,23 +188,23 @@
     <plurals name="sys_round_skipped">
         <item quantity="other">앱 %1$d개를 건너뛰었어요.</item>
     </plurals>
-    <string name="sys_round_short">%1$s 앱이 %2$d초만 열렸어요. %3$d초가 필요해요.</string>
+    <string name="sys_round_short">%1$s 앱이 %2$d초만 열렸어요. %3$d초는 열려 있어야 인정돼요.</string>
     <string name="sys_round_not_installed">%1$s 앱이 이 휴대전화에 없어요.</string>
     <string name="sys_round_not_opened">%1$s 앱이 열리지 않았어요.</string>
     <string name="sys_round_not_saved">%1$s 기록이 저장되지 않았어요. 온라인일 때 다시 열어 주세요.</string>
     <string name="sys_round_you_skipped">%1$s 앱을 건너뛰었어요.</string>
     <string name="sys_round_broke">%1$s 앱에서 문제가 생겨 건너뛰었어요.</string>
-    <string name="sys_round_stopped_at">%1$s에서 멈췄어요. 모두 열기를 눌러 이어서 해 주세요.</string>
-    <string name="sys_round_sharing_stopped">화면 공유가 중지됐어요. 모두 열기를 눌러 이어서 해 주세요.</string>
-    <string name="sys_round_usage_off">사용 정보 접근 권한이 꺼져 있어요. 켠 다음 모두 열기를 눌러 주세요.</string>
-    <string name="sys_round_not_opening">타이머에서 앱이 열리지 않아요. 모두 열기를 눌러 다시 시도해 주세요.</string>
-    <string name="sys_round_offline">TestTrack에 연결하지 못해 멈췄어요. 온라인일 때 모두 열기를 눌러 주세요.</string>
-    <string name="sys_round_new_night">날짜가 바뀌었어요. 모두 열기를 다시 눌러 주세요.</string>
+    <string name="sys_round_stopped_at">%1$s에서 멈췄어요. \'모두 열기\'를 눌러 이어서 해 주세요.</string>
+    <string name="sys_round_sharing_stopped">화면 공유가 중지됐어요. \'모두 열기\'를 눌러 이어서 해 주세요.</string>
+    <string name="sys_round_usage_off">사용 정보 접근 권한이 꺼져 있어요. 켠 다음 \'모두 열기\'를 눌러 주세요.</string>
+    <string name="sys_round_not_opening">타이머에서 앱이 열리지 않아요. \'모두 열기\'를 눌러 다시 시도해 주세요.</string>
+    <string name="sys_round_offline">TestTrack에 연결하지 못해 멈췄어요. 온라인일 때 \'모두 열기\'를 눌러 주세요.</string>
+    <string name="sys_round_new_night">날짜가 바뀌었어요. \'모두 열기\'를 다시 눌러 주세요.</string>
     <plurals name="sys_round_missing">
-        <item quantity="other">캡처 %1$d장이 없어요. 각 앱 줄에서 추가해 주세요.</item>
+        <item quantity="other">캡처 %1$d장이 없어요. 각 앱 항목에서 추가해 주세요.</item>
     </plurals>
     <plurals name="sys_round_counted_missing">
-        <item quantity="other">인정은 됐지만 캡처 %1$d장이 없어요. 각 앱 줄에서 추가해 주세요.</item>
+        <item quantity="other">인정은 됐지만 캡처 %1$d장이 없어요. 각 앱 항목에서 추가해 주세요.</item>
     </plurals>
 
     <!-- The small floating control. -->

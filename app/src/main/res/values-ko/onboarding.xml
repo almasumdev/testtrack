@@ -8,17 +8,17 @@
     <string name="intro_page">%2$d쪽 중 %1$d쪽</string>
     <string name="intro_together_label">내 앱 테스터</string>
     <string name="intro_together_title">테스터 12명, 무료로 모아요</string>
-    <string name="intro_together_body">Google Play는 신규 개발자에게 테스터 12명의 14일 테스트를 요구해요. 여기서는 서로의 앱을 테스트해 줘요. 돈은 오가지 않아요.</string>
+    <string name="intro_together_body">Google Play는 신규 개발자에게 테스터 12명의 14일 테스트를 요구해요. 여기서는 개발자끼리 품앗이로 서로의 앱을 테스트해요. 돈은 오가지 않아요.</string>
     <string name="intro_feedback_label">피드백</string>
     <string name="intro_feedback_title">실사용자 피드백을 무료로</string>
-    <string name="intro_feedback_body">실제 사람이 내 앱을 써 보고, 내가 요청한 점을 중심으로 Google Play에 피드백을 남겨요. 비용은 돈이 아닌 tix로 내요.</string>
+    <string name="intro_feedback_body">실제 사용자가 내 앱을 써 보고, 내가 요청한 점을 중심으로 Google Play에 피드백을 남겨요. 비용은 돈 대신 tix로 내요.</string>
     <string name="intro_progress_label">크루와 함께 14일</string>
     <string name="intro_progress_title">하루 몇 분, 비용은 0원</string>
     <string name="intro_progress_body">크루원 15명이 14일 동안 매일 서로의 앱을 열어요.</string>
     <string name="intro_share_label">내 앱 추가</string>
     <string name="intro_share_title">링크 하나면 돼요</string>
     <string name="intro_share_body">Play 링크나 패키지 이름을 붙여넣고, 크루에 참여하거나 피드백을 요청해 보세요.</string>
-    <string name="intro_explore_label">계정 없이도 OK</string>
+    <string name="intro_explore_label">계정 없이도 가능</string>
     <string name="intro_explore_title">먼저 둘러보세요</string>
     <string name="intro_explore_body">크루와 피드백이 어떻게 돌아가는지 확인해 보세요. 계정도 비용도 필요 없어요.</string>
 </resources>

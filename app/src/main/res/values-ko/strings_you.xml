@@ -15,7 +15,7 @@
     <!-- Bottom bar. -->
     <string name="you_tab_crew">크루</string>
     <string name="you_tab_apps">내 앱</string>
-    <string name="you_tab_you">나</string>
+    <string name="you_tab_you">마이</string>
     <plurals name="you_tab_to_do">
         <item quantity="other">%1$s, 할 일 %2$d개</item>
     </plurals>
@@ -38,8 +38,8 @@
     <string name="you_badge_level">레벨 %1$d, 경험치 %3$d 중 %2$d</string>
     <string name="you_hud_level">레벨 %1$d</string>
     <string name="you_hud_filling">%1$s 모집 중</string>
-    <string name="you_hud_exp_to_level">레벨 %2$d까지 %1$d exp</string>
-    <string name="you_hud_exp">%1$d exp</string>
+    <string name="you_hud_exp_to_level">레벨 %2$d까지 경험치 %1$d</string>
+    <string name="you_hud_exp">경험치 %1$d</string>
     <string name="you_hud_signed_in">로그인됨</string>
     <plurals name="you_hud_seats_taken">
         <item quantity="other">%2$d자리 중 %1$d자리 참</item>
@@ -54,7 +54,7 @@
     <string name="you_record_heading">내 기록</string>
     <string name="you_record_failed">기록을 불러오지 못했어요</string>
     <string name="you_signed_out_title">로그인하고 내 프로필 보기</string>
-    <string name="you_signed_out_body">포인트, 순위, 지금까지 연 앱이 모두 저장돼요.</string>
+    <string name="you_signed_out_body">점수, 순위, 지금까지 연 앱이 모두 저장돼요.</string>
     <string name="you_sign_out_title">로그아웃할까요?</string>
     <string name="you_sign_out_body">크루, 리뷰, tix는 계정에 그대로 남아요.</string>
     <string name="you_member_since">%1$s 가입</string>
@@ -63,7 +63,7 @@
     <string name="you_record_rank">순위</string>
     <string name="you_record_not_ranked">아직 순위 없음</string>
     <string name="you_record_ranks_later">순위는 다음 업데이트에서 다시 나와요.</string>
-    <string name="you_record_points">포인트</string>
+    <string name="you_record_points">점수</string>
     <plurals name="you_record_apps_opened">
         <item quantity="other">연 앱</item>
     </plurals>
@@ -96,7 +96,7 @@
     <!-- Settings on the You page. -->
     <string name="you_settings_testing">테스트</string>
     <string name="you_settings_appearance">화면</string>
-    <string name="you_settings_support">지원</string>
+    <string name="you_settings_support">고객지원</string>
     <string name="you_settings_account">계정</string>
     <string name="you_theme_title">테마</string>
     <string name="you_theme_system">시스템</string>
@@ -108,8 +108,8 @@
     <string name="you_group_joined">가입됨</string>
     <string name="you_group_join">가입</string>
     <string name="you_notifications_title">알림</string>
-    <string name="you_notifications_on_line">크루 소식과 리마인더</string>
-    <string name="you_notifications_off_line">크루 소식과 리마인더 꺼짐</string>
+    <string name="you_notifications_on_line">크루 소식과 테스트 알림</string>
+    <string name="you_notifications_off_line">크루 소식과 테스트 알림 꺼짐</string>
     <string name="you_notifications_on">켜짐</string>
     <string name="you_notifications_turn_on">켜기</string>
     <string name="you_about_row_title">TestTrack 정보</string>
@@ -134,7 +134,7 @@
 
     <!-- About page. -->
     <string name="you_about_title">정보</string>
-    <string name="you_about_line">14일 동안 서로의 앱을 열어 Play 비공개 테스트를 통과하고, 진짜 피드백을 tix로 주고받아요.</string>
+    <string name="you_about_line">14일 동안 서로의 앱을 열어 주는 품앗이로 Play 비공개 테스트를 통과하고, 진짜 피드백을 tix로 주고받아요.</string>
     <string name="you_about_maker_role">EazyVerse Studio 모바일 앱 개발자</string>
     <string name="you_about_studio_pitch">Android와 iOS용 모바일 앱을 기획하고 만들어요. TestTrack도 그중 하나이고 Google Play에 더 있어요. 생각해 둔 앱이 있다면 알려 주세요.</string>
     <string name="you_about_start_project">프로젝트 문의</string>
@@ -164,10 +164,10 @@
     <string name="you_rating_body">Google Play에서 평가해 주세요.</string>
     <string name="you_rating_never">다시 묻지 않기</string>
     <string name="you_feedback_title">아쉬운 점을 알려 주세요</string>
-    <string name="you_feedback_body">모든 메시지를 읽어요.</string>
+    <string name="you_feedback_body">보내 주신 메시지는 모두 읽고 있어요.</string>
     <string name="you_mail_chooser">메일 앱 선택</string>
-    <string name="you_invite_text_reward">저는 TestTrack으로 다른 개발자들과 Google Play 비공개 테스트를 하고 있어요. 제 링크로 가입하면 첫 크루가 끝날 때 %1$s를 받아요: %2$s</string>
-    <string name="you_invite_text_plain">저는 TestTrack으로 다른 개발자들과 Google Play 비공개 테스트를 하고 있어요. 여기서 받으세요: %1$s</string>
+    <string name="you_invite_text_reward">저는 TestTrack으로 다른 개발자들과 Google Play 비공개 테스트 품앗이를 하고 있어요. 제 링크로 가입하면 첫 크루가 끝날 때 %1$s를 받아요: %2$s</string>
+    <string name="you_invite_text_plain">저는 TestTrack으로 다른 개발자들과 Google Play 비공개 테스트 품앗이를 하고 있어요. 여기서 받으세요: %1$s</string>
     <string name="you_invite_link_failed">초대 링크를 불러오지 못했어요. 다시 시도해 주세요.</string>
 
     <!-- Invite a developer. -->

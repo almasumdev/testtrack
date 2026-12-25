@@ -29,7 +29,7 @@
     <plurals name="seat_step_tix">
         <item quantity="other">%1$d tix 모으기</item>
     </plurals>
-    <string name="seat_step_tix_next">Circle에서 tix 받기</string>
+    <string name="seat_step_tix_next">Circle에서 tix 모으기</string>
     <string name="seat_join_before">참여하기 전에</string>
     <plurals name="seat_join_steps">
         <item quantity="other">참여까지 %1$d단계</item>
@@ -38,7 +38,7 @@
     <string name="seat_join_line_sign_in">앱을 테스트할 때 쓰는 Google 계정으로 로그인해 주세요.</string>
     <string name="seat_join_line_group">내 계정이 그룹에 가입되면 Play에서 다른 크루원의 앱을 설치할 수 있어요.</string>
     <string name="seat_join_line_app">테스트받을 앱을 내 휴대전화나 Play에서 골라 추가해 주세요. 비공개 테스트 중이어야 해요.</string>
-    <string name="seat_join_line_tix">크루 참여에는 [b]%1$s[/b]가 필요해요. 지금 [b]%2$d[/b] tix 있어요. Circle에서 앱을 리뷰해 모자란 만큼 받으세요.</string>
+    <string name="seat_join_line_tix">크루 참여에는 [b]%1$s[/b]가 필요해요. 지금은 [b]%2$d[/b] tix가 있어요. 모자란 만큼은 Circle에서 앱을 리뷰해 모아 보세요.</string>
     <string name="seat_open_first_night">첫날 전에 해 둘 일</string>
     <string name="seat_open_allow_line">사용 정보 접근과 타이머 허용</string>
     <string name="seat_open_allow">허용</string>
@@ -58,13 +58,13 @@
     <string name="seat_terms_leave">[b]중간에 나가기:[/b] 크루가 다 차기 전에 앱을 빼는 경우.</string>
     <string name="seat_terms_finish">[b]끝까지 완료:[/b] 끝나는 날까지 목록의 모든 앱을 매일 연 경우.</string>
     <plurals name="seat_terms_start">
-        <item quantity="other">[b]시작:[/b] 앱 %1$d개가 모두 등록되면 내 시간대 기준 자정에 시작해요.</item>
+        <item quantity="other">[b]시작:[/b] 앱 %1$d개가 모두 등록되면 내 시간 기준 자정에 시작해요.</item>
     </plurals>
     <string name="seat_guide_what">크루란?</string>
     <plurals name="seat_guide_developers">
         <item quantity="other">개발자 %1$d명</item>
     </plurals>
-    <string name="seat_guide_story">[b]%1$s[/b]이 각자 앱을 올리고 [b]%2$s 동안 매일[/b] 서로의 앱을 열어요. 모두가 실제 휴대전화를 쓰는 진짜 테스터를 얻어요.</string>
+    <string name="seat_guide_story">[b]%1$s[/b]이 각자 앱을 올리고 [b]%2$s 동안 매일[/b] 서로의 앱을 열어요. 모두에게 실제 휴대전화로 테스트하는 진짜 테스터가 생겨요.</string>
     <plurals name="seat_guide_testers">
         <item quantity="other">테스터 %1$d명</item>
     </plurals>
@@ -91,7 +91,7 @@
     <plurals name="seat_fact_nights">
         <item quantity="other">일</item>
     </plurals>
-    <string name="seat_fact_nights_label">내 자정 기준</string>
+    <string name="seat_fact_nights_label">내 시간 자정부터</string>
     <plurals name="seat_fact_tix">
         <item quantity="other">tix</item>
     </plurals>
@@ -107,36 +107,36 @@
     <string name="seat_rules_all">전체 규칙</string>
     <string name="seat_rules_run">진행</string>
     <plurals name="seat_rule_starts">
-        <item quantity="other">앱 [b]%1$d[/b]개가 모두 등록된 뒤 각자 처음 맞는 자정에 시작해요. 하루는 내 시간으로 자정부터 자정까지예요.</item>
+        <item quantity="other">앱 [b]%1$d[/b]개가 모두 등록된 뒤 각자 처음 맞는 자정에 시작해요. 하루는 내 시간 기준 자정부터 자정까지예요.</item>
     </plurals>
     <string name="seat_rule_sent_back">앱이 반려되면 크루는 다시 모집 상태가 돼요.</string>
     <string name="seat_rules_night">매일</string>
     <plurals name="seat_rule_open">
         <item quantity="other">앱마다 [b]%1$d[/b]초 동안 열려요. [b]%2$d[/b]초 이상 화면에 떠 있고 캡처가 있어야 인정돼요.</item>
     </plurals>
-    <string name="seat_rule_play_only">Google Play에서 설치한 앱만 인정돼요. 다른 곳에서 받은 앱은 안 돼요.</string>
+    <string name="seat_rule_play_only">Google Play에서 설치한 앱만 인정돼요. 다른 곳에서 받은 앱은 인정되지 않아요.</string>
     <plurals name="seat_rule_old_version">
         <item quantity="other">앱 개발자가 업데이트하고 [b]%1$d[/b]시간이 지나면 이전 버전은 인정되지 않아요.</item>
     </plurals>
     <string name="seat_rule_feedback">[b]%1$d[/b]일째까지 앱마다 Play에 비공개 의견을 보내 주세요. 안 보내면 그 앱은 열어도 인정되지 않아요.</string>
     <string name="seat_rules_missed">빠진 날</string>
     <plurals name="seat_rule_missed_day">
-        <item quantity="other">그날 열어야 하는 앱만 세요. [b]%1$d[/b]개 이상 안 열었거나 하나도 안 열면 빠진 날이 돼요.</item>
+        <item quantity="other">그날 내가 열어야 할 앱만 따져요. [b]%1$d[/b]개 이상 안 열거나 하나도 안 열면 빠진 날이 돼요.</item>
     </plurals>
     <plurals name="seat_rule_warning">
-        <item quantity="other">빠진 날 [b]하루[/b]는 경고예요. [b]%1$d[/b]일 연속이면 내 앱이 제외돼요.</item>
+        <item quantity="other">[b]하루[/b] 빠지면 경고예요. [b]%1$d[/b]일 연속 빠지면 내 앱이 크루에서 제외돼요.</item>
     </plurals>
     <plurals name="seat_rules_tix">
-        <item quantity="other">낸 %1$d tix</item>
+        <item quantity="other">참여에 쓴 %1$d tix</item>
     </plurals>
     <string name="seat_rule_back_leave">모집 중에 나가면 전부 돌려받아요.</string>
     <plurals name="seat_rule_back_reports">
         <item quantity="other">시작 전에 크루원 [b]%1$d[/b]명이 설치하지 못하면 전부 돌려받아요.</item>
     </plurals>
-    <string name="seat_rule_back_check">Play 확인에 실패하거나, Play가 확인하기 전에 크루가 시작되면 전부 돌려받아요.</string>
+    <string name="seat_rule_back_check">Play 확인에 실패하거나, 확인이 끝나기 전에 크루가 시작되면 전부 돌려받아요.</string>
     <string name="seat_rule_back_team">시작 전에 저희 팀이 앱을 빼면 전부 돌려받아요.</string>
     <string name="seat_rule_back_finish">끝까지 목록의 모든 앱을 매일 열면 전부 돌려받아요.</string>
-    <string name="seat_rule_kept">그 외에는 돌려받지 못해요. 하루에 앱 하나만 안 열어도 마찬가지예요.</string>
+    <string name="seat_rule_kept">그 외에는 돌려받지 못해요. 단 하루, 앱 하나만 안 열어도 마찬가지예요.</string>
     <string name="seat_crews_not_loaded">크루를 불러오지 못했어요</string>
 
     <!-- Report dialog, about an app in your crew. -->
@@ -208,7 +208,7 @@
     <string name="seat_details_refused">크루에 참여하지 못했어요</string>
     <string name="seat_details_wait_next">그 크루가 다 차면 다시 참여할 수 있어요.</string>
     <string name="seat_details_open_crew">크루 열기</string>
-    <string name="seat_details_held">%1$s 앱을 %2$s에 다시 넣어 달라고 요청했어요. 저희 팀이 답하면 새로 참여할 수 있어요.</string>
+    <string name="seat_details_held">%1$s 앱의 %2$s 재참여를 요청했어요. 저희 팀이 답하면 새로 참여할 수 있어요.</string>
     <string name="seat_details_group_added">테스터 그룹 추가 완료</string>
     <string name="seat_details_group_seen">Play에서 그룹에 내 앱이 보여요</string>
     <string name="seat_take_seat_in">%1$s에 참여하기</string>
@@ -236,16 +236,16 @@
     <string name="seat_block_live">Play에 출시된 앱이라 올릴 수 없어요</string>
     <string name="seat_block_waits">%1$s에서 대기 중</string>
     <string name="seat_block_waits_own">크루에서 대기 중</string>
-    <string name="seat_block_appeal">%1$s에서 제외됨, 이의 제기 중</string>
-    <string name="seat_block_appeal_own">크루에서 제외됨, 이의 제기 중</string>
+    <string name="seat_block_appeal">%1$s에서 제외됨, 재참여 요청 중</string>
+    <string name="seat_block_appeal_own">크루에서 제외됨, 재참여 요청 중</string>
     <string name="seat_need_group">비공개 테스트 트랙에 그룹 추가 필요</string>
     <string name="seat_need_ready">올릴 준비 완료</string>
-    <string name="seat_box_countries">모든 국가에서 사용 가능</string>
+    <string name="seat_box_countries">모든 국가에 배포</string>
     <string name="seat_box_devices">기기 제한 없음</string>
     <string name="seat_box_countries_why">다른 국가의 크루원은 설치할 수 없어요. 2명이 신고하면 자리를 잃어요.</string>
     <string name="seat_box_devices_why">제외된 휴대전화를 쓰는 크루원은 설치할 수 없어요. 2명이 신고하면 자리를 잃어요.</string>
     <string name="seat_box_countries_how">Play Console에서 [b]비공개 테스트[/b]를 열고 [b]국가/지역[/b]에서 모든 국가를 추가해 주세요.</string>
-    <string name="seat_box_devices_how">Play Console에서 [b]기기 카탈로그[/b]를 열고 제외한 기기를 해제해 주세요.</string>
+    <string name="seat_box_devices_how">Play Console에서 [b]기기 카탈로그[/b]를 열고 제외된 기기를 모두 풀어 주세요.</string>
     <string name="seat_hint_checking">크루원에게 보이는 그대로 Play에서 확인 중</string>
     <string name="seat_hint_not_shown">Play에서 아직 그룹에 앱이 안 보여요</string>
     <string name="seat_hint_verify">먼저 테스터 그룹을 확인해 주세요</string>
@@ -255,7 +255,7 @@
     <plurals name="seat_hint_more_tix">
         <item quantity="other">%1$d tix가 더 필요해요</item>
     </plurals>
-    <string name="seat_hint_appeal">이의 제기에 대한 저희 팀의 답을 기다려 주세요</string>
+    <string name="seat_hint_appeal">재참여 요청에 저희 팀이 답할 때까지 기다려 주세요</string>
     <string name="seat_hint_boxes">Play Console 항목 2개를 모두 체크해 주세요</string>
     <plurals name="seat_hint_take">
         <item quantity="other">보유 %2$d tix에서 %1$d tix가 빠져요</item>
@@ -293,7 +293,7 @@
     <string name="seat_signin_question">로그인이 필요한 앱인가요?</string>
     <string name="seat_signin_no">로그인 없음</string>
     <string name="seat_signin_yes">로그인 필요</string>
-    <string name="seat_signin_why">Play Console의 앱 액세스 권한처럼 크루가 쓸 테스트 계정을 적어 주세요. 테스터 14명이 보게 되니 본인 계정은 절대 쓰지 마세요.</string>
+    <string name="seat_signin_why">크루가 쓸 테스트 계정이에요. Play Console의 \'로그인 세부정보\'에 적는 것과 같아요. 테스터 14명이 보게 되니 본인 계정은 절대 적지 마세요.</string>
     <string name="seat_signin_user_field">아이디, 이메일 또는 전화번호</string>
     <string name="seat_signin_password">비밀번호</string>
     <string name="seat_signin_password_hint">테스트 계정의 비밀번호</string>

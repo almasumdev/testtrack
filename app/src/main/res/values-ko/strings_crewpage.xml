@@ -21,7 +21,7 @@
     <string name="cpage_standing_nights_done">내 테스트 완료</string>
     <string name="cpage_standing_day">%2$d일 중 %1$d일째</string>
     <plurals name="cpage_standing_finished">
-        <item quantity="other">%1$d일 만에 종료</item>
+        <item quantity="other">%1$d일 진행 후 종료</item>
     </plurals>
     <string name="cpage_wait_any_moment">잠시</string>
     <string name="cpage_wait_hours_minutes">%1$d시간 %2$d분</string>
@@ -32,50 +32,50 @@
 
     <!-- Private feedback on Google Play. -->
     <string name="cpage_feedback_title">비공개 의견</string>
-    <string name="cpage_feedback_note">앱마다 기간 중 한 번이에요. 캡처는 저희 팀만 봐요.</string>
+    <string name="cpage_feedback_note">크루 기간 동안 앱마다 한 번만 하면 돼요. 캡처는 저희 팀만 봐요.</string>
     <string name="cpage_feedback_start">시작</string>
     <string name="cpage_not_now">나중에</string>
-    <string name="cpage_feedback_use_saved">저장된 것 쓰기</string>
-    <string name="cpage_feedback_step_start">시작을 누르고 화면 공유를 허용해 주세요.</string>
-    <string name="cpage_feedback_step_write">Play에서 \'개발자에게 비공개 의견 보내기\'를 눌러 작성해 주세요.</string>
+    <string name="cpage_feedback_use_saved">갤러리에서 선택</string>
+    <string name="cpage_feedback_step_start">\'시작\'을 누르고 화면 공유를 허용해 주세요.</string>
+    <string name="cpage_feedback_step_write">Play의 \'개발자에게 비공개 의견 전달\'에서 의견을 작성해 주세요.</string>
     <string name="cpage_feedback_step_camera">보내기 전에 동그란 카메라 버튼을 눌러 주세요.</string>
     <string name="cpage_feedback_hide">다시 보지 않기</string>
     <string name="cpage_send">보내기</string>
-    <string name="cpage_feedback_edit_failed">편집한 사진을 저장하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="cpage_feedback_edit_failed">편집한 캡처를 저장하지 못했어요. 다시 시도해 주세요.</string>
 
     <!-- Update cannot be sent yet. -->
     <string name="cpage_update_blocked_title">아직 크루에 알릴 수 없어요</string>
     <string name="cpage_ok">확인</string>
     <string name="cpage_update_not_installed">먼저 이 휴대전화의 Google Play에서 내 앱을 설치해 주세요. 내 앱의 비공개 테스트에 참여 중이라 Play에서 받을 수 있어요.</string>
     <string name="cpage_update_sideloaded">먼저 이 휴대전화의 Google Play에서 새 버전을 설치해 주세요. Android Studio나 파일로 설치한 앱은 인정되지 않아요.</string>
-    <string name="cpage_update_not_newer">크루에는 이미 이 버전으로 알렸어요. Play에 더 높은 버전을 출시하고 이 휴대전화의 Play에서 설치한 뒤 업데이트를 눌러 주세요.</string>
+    <string name="cpage_update_not_newer">크루에는 이미 이 버전으로 알렸어요. Play에 더 높은 버전을 출시하고 이 휴대전화의 Play에서 설치한 뒤 \'업데이트\'를 눌러 주세요.</string>
     <string name="cpage_update_told">크루에 알렸어요. 24시간 안에 업데이트하면 돼요.</string>
     <string name="cpage_feedback_already">이 앱은 이미 피드백 캡처가 있어요.</string>
 
     <!-- Mark the app down tonight. -->
-    <string name="cpage_down_title">오늘 점검으로 표시할까요?</string>
+    <string name="cpage_down_title">내 앱을 \'오늘 점검 중\'으로 표시할까요?</string>
     <string name="cpage_down_body">오늘은 아무도 열지 않아도 돼요. 대신 Google의 14일 중 하루가 빠져요. 크루마다 %1$d회 쓸 수 있어요.</string>
-    <string name="cpage_down_confirm">점검 표시</string>
+    <string name="cpage_down_confirm">점검 중으로 표시</string>
     <string name="cpage_down_keep">그대로 두기</string>
 
     <!-- Ask the team to put a removed app back. -->
-    <string name="cpage_appeal_title">%1$s 다시 넣기 요청</string>
+    <string name="cpage_appeal_title">%1$s 재참여 요청</string>
     <string name="cpage_appeal_subtitle">빠진 날에 무슨 일이 있었는지 저희 팀에 알려 주세요. 보통 하루 안에 답해요.</string>
     <string name="cpage_appeal_field">무슨 일이 있었나요?</string>
     <string name="cpage_out_again_chip">다시 제외됨</string>
-    <string name="cpage_out_asked_chip">다시 넣기 요청함</string>
+    <string name="cpage_out_asked_chip">재참여 요청함</string>
     <string name="cpage_out_refused_chip">요청 거절됨</string>
     <string name="cpage_out_missed_two">이틀 연속으로 빠졌어요.</string>
     <string name="cpage_out_again_title">내 앱이 이 크루에서 다시 제외됐어요</string>
-    <string name="cpage_out_again_line">저희 팀이 한 번 다시 넣었어요. %1$s 두 번은 요청할 수 없어요.</string>
+    <string name="cpage_out_again_line">저희 팀이 이미 한 번 다시 넣었어요. %1$s 재참여는 두 번 요청할 수 없어요.</string>
     <string name="cpage_out_new_crew">새 크루에 올리기</string>
     <string name="cpage_out_title">내 앱이 이 크루에서 제외됐어요</string>
-    <string name="cpage_out_cannot_ask">지금은 다시 넣기를 요청할 수 없어요.</string>
+    <string name="cpage_out_cannot_ask">지금은 재참여를 요청할 수 없어요.</string>
     <string name="cpage_out_can_ask_line">%1$s 이제 아무도 이 앱을 열지 않고, 나도 여기서 더 열 앱이 없어요.</string>
-    <string name="cpage_out_ask">다시 넣기 요청</string>
+    <string name="cpage_out_ask">재참여 요청하기</string>
     <string name="cpage_out_waiting_title">저희 팀이 확인하고 있어요</string>
     <string name="cpage_out_waiting_line">답이 오면 알림으로 알려 드려요. 보통 하루 안이에요. 그때까지는 새 크루에 앱을 올릴 수 없어요.</string>
-    <string name="cpage_out_refused_title">내 앱은 다시 들어가지 않아요</string>
+    <string name="cpage_out_refused_title">내 앱은 재참여할 수 없어요</string>
     <string name="cpage_out_unanswered">저희 팀이 답하기 전에 크루가 끝났어요.</string>
     <string name="cpage_out_team_said">저희 팀 답변: %1$s</string>
     <string name="cpage_out_hint">휴대전화 고장처럼 문제가 있었나요? 저희 팀에 알려 주세요. 거절되면 새 크루에 올릴 수 있어요.</string>
@@ -93,7 +93,7 @@
     <!-- A crew's own page. -->
     <string name="cpage_page_title">크루</string>
     <string name="cpage_page_failed">크루를 불러오지 못했어요</string>
-    <string name="cpage_page_gone_title">이 크루의 크루원이 아니에요</string>
+    <string name="cpage_page_gone_title">이 크루에 참여하고 있지 않아요</string>
     <string name="cpage_page_gone_body">앱이 빠졌거나 반려돼서 이 크루는 더 볼 수 없어요.</string>
     <plurals name="cpage_page_members_button">
         <item quantity="other">크루원 %1$d명</item>
@@ -123,7 +123,7 @@
     </plurals>
     <string name="cpage_timer_allow">허용</string>
     <string name="cpage_usage_title">TestTrack이 사용 시간을 볼 수 있게 해 주세요</string>
-    <string name="cpage_usage_body">사용 정보 접근 권한이 없으면 Android가 %1$s 앱을 얼마나 열었는지 알려 주지 않아서 인정되지 않아요.</string>
+    <string name="cpage_usage_body">사용 정보 접근(사용 기록 액세스) 권한이 없으면 Android가 %1$s 앱을 얼마나 열었는지 알려 주지 않아서 인정되지 않아요.</string>
     <string name="cpage_usage_open">설정 열기</string>
 
     <!-- A tester's profile popup. -->
@@ -243,8 +243,8 @@
     <string name="cpage_record_left_on_day">%1$d일째에 나감</string>
     <string name="cpage_record_left">중간에 나감</string>
     <string name="cpage_record_out_day_reason">%1$d일째 제외: %2$s</string>
-    <string name="cpage_record_out_team_reason">저희 팀이 제외함: %1$s</string>
-    <string name="cpage_record_out_team">저희 팀이 제외함</string>
+    <string name="cpage_record_out_team_reason">TestTrack 팀이 제외함: %1$s</string>
+    <string name="cpage_record_out_team">TestTrack 팀이 제외함</string>
     <string name="cpage_record_moved_to">이동한 크루: %1$s</string>
     <string name="cpage_record_moved_elsewhere">다른 크루로 이동</string>
     <string name="cpage_record_crew_cancelled">크루 취소됨</string>
@@ -264,7 +264,7 @@
     <plurals name="cpage_record_tested_then_out">
         <item quantity="other">%1$d일 테스트 후 제외</item>
     </plurals>
-    <string name="cpage_record_every_night">%1$d명이 매일</string>
+    <string name="cpage_record_every_night">매일 연 테스터 %1$d명</string>
     <string name="cpage_record_taken_out">제외됨</string>
     <string name="cpage_record_every_kept">매일 다 채움</string>
     <string name="cpage_record_kept_of">%2$d일 중 %1$d일 채움</string>
@@ -272,7 +272,7 @@
         <item quantity="other">%1$d일 완료</item>
     </plurals>
     <plurals name="cpage_night_count_short">
-        <item quantity="other">%1$d일 일부</item>
+        <item quantity="other">%1$d일 일부만</item>
     </plurals>
     <plurals name="cpage_night_count_missed">
         <item quantity="other">%1$d일 빠짐</item>
@@ -287,7 +287,7 @@
     <string name="cpage_night_after_left">내가 나간 뒤</string>
     <string name="cpage_night_not_in">내 기간 아님</string>
     <string name="cpage_night_said_kept">%1$d일째 완료</string>
-    <string name="cpage_night_said_short">%1$d일째 일부</string>
+    <string name="cpage_night_said_short">%1$d일째 일부만</string>
     <string name="cpage_night_said_missed">%1$d일째 빠짐</string>
     <string name="cpage_night_said_let_off">%1$d일째 면제</string>
     <string name="cpage_night_said_reported">%1$d일째 신고</string>
@@ -325,7 +325,7 @@
         <item quantity="other">%1$d tix 받음</item>
     </plurals>
     <string name="cpage_record_prod_yes">프로덕션 액세스 받음</string>
-    <string name="cpage_record_prod_no">프로덕션 액세스 아직</string>
+    <string name="cpage_record_prod_no">프로덕션 액세스 아직 없음</string>
     <string name="cpage_record_prod_missed">답변 안 함</string>
 
     <!-- Uninstall all. -->
