@@ -335,3 +335,12 @@ The full description stays the same everywhere this round.
 - Sent for review: new pages vi and id; new titles en-GB "12 Tester Exchange", en-IN "12 Beta Testers", tr "Kapalı Test Takası"; new short and full text for ar, ko, ja. Custom pages Bangladesh (12 languages) and Shared links corrected to 20 tix and "our team settles".
 - Left alone as comparison: en-US, pt-BR, fr-FR, ru-RU, es-419, bn-BD.
 - Next: rank checks 12-29, 01-05, 01-12; checkpoint 3 on 01-19. The app itself is being translated (docs/plans/i18n-plan.md); change the "app is in English" line per language only when that language is public.
+
+### Store text to change when the app in five languages is public (not before)
+- ko, vi, ja, ar, tr: drop the line that says the app is in English only; use the app's own button and page names instead of the English ones (crew, Open all, Record).
+- ar (store/listing/ar.md), other fixes to send in the same round:
+  - line 28: فلا يستغرق ذلك إلا بضع دقائق كل يوم.
+  - line 30: تسترد كل ما دفعته من tix مقابل مقعدك.
+  - line 48: يمكنك قبولها أو رفضها. وإذا اعترض المختبر على الرفض، يحسم فريق TestTrack الأمر.
+  - line 61: مرة واحدة كل يوم
+  - line 64: قرار منح إذن الإصدار العلني يعود إلى Google Play.
