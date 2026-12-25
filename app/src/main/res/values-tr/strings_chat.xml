@@ -18,8 +18,8 @@
     <string name="chat_closed_goes">Ekibin ayrıntılarıyla birlikte şu tarihte silinir: %1$s.</string>
     <string name="chat_member_crew_finished">Ekip bitti</string>
     <string name="chat_member_waiting">Turun başlamasını bekliyor</string>
-    <string name="chat_member_done">Bu akşam tamam</string>
-    <string name="chat_member_opened">Bu akşam %1$d/%2$d açtı</string>
+    <string name="chat_member_done">Bugün tamam</string>
+    <string name="chat_member_opened">Bugün %1$d/%2$d uygulama açtı</string>
     <plurals name="chat_delete_title">
         <item quantity="one">Bu mesaj silinsin mi?</item>
         <item quantity="other">%1$d mesaj silinsin mi?</item>
@@ -103,8 +103,8 @@
     <string name="chat_still_loading">Sohbet hâlâ yükleniyor. Birazdan tekrar dene.</string>
     <string name="chat_tip_no_messages">Bugünlük mesaj hakkın bitti. Gece yarısından sonra yenilenir.</string>
     <plurals name="chat_tip_no_pictures">
-        <item quantity="one">Bugünlük görsel hakkın bitti. Gece yarısından sonra %1$d hakkın daha olur.</item>
-        <item quantity="other">Bugünlük görsel hakkın bitti. Gece yarısından sonra %1$d hakkın daha olur.</item>
+        <item quantity="one">Bugünlük görsel hakkın bitti. Gece yarısından sonra %1$d yeni hakkın olur.</item>
+        <item quantity="other">Bugünlük görsel hakkın bitti. Gece yarısından sonra %1$d yeni hakkın olur.</item>
     </plurals>
     <string name="chat_fault_no_pictures">Bugünlük görsel hakkın bitti.</string>
     <string name="chat_fault_no_messages">Bugünlük mesaj hakkın bitti.</string>
@@ -155,7 +155,7 @@
     <string name="chat_report_thanks">Teşekkürler. TestTrack yönetimi bakacak.</string>
     <string name="chat_report_not_blocked">Bildirimin ulaştı. Engelleme olmadı, tekrar dene.</string>
     <string name="chat_block_title">%1$s engellensin mi?</string>
-    <string name="chat_block_body">Hiçbir ekip sohbetinde mesajlarını görmezsin, senden bahsetmeleri de sana ulaşmaz. Ona haber verilmez. Engeli Sen sekmesinden kaldırabilirsin.</string>
+    <string name="chat_block_body">Hiçbir ekip sohbetinde mesajlarını görmezsin, senden bahsetmeleri de sana ulaşmaz. Ona haber verilmez. Engeli Profil sekmesinden kaldırabilirsin.</string>
     <string name="chat_block">Engelle</string>
     <string name="chat_rules_title">Sohbet kuralları</string>
     <string name="chat_rules_note">TestTrack yönetimi mesajları kaldırabilir ve üyelerin sohbet etmesini durdurabilir.</string>
@@ -214,7 +214,7 @@
     <string name="chat_proof_take">Google Play\'de al</string>
     <string name="chat_proof_play_hint">Play, üstte kamera düğmesiyle açılır</string>
     <string name="chat_proof_gallery">Galeriden seç</string>
-    <string name="chat_proof_yours">Yorumunun ekran görüntüsü</string>
+    <string name="chat_proof_yours">Geri bildiriminin ekran görüntüsü</string>
     <string name="chat_open_screenshot">Ekran görüntüsünü aç</string>
     <string name="chat_proof_remove">Ekran görüntüsünü kaldır</string>
     <string name="chat_proof_gallery_chip">Galeri</string>
@@ -247,9 +247,9 @@
     <string name="chat_waiting_note_test_time">%1$s, kapalı test, %2$s</string>
     <string name="chat_waiting_for_you">Seni bekliyor</string>
     <string name="chat_waiting_load_failed">Yüklenemedi</string>
-    <string name="chat_waiting_the_reviewer">Geri bildirimi yazan</string>
+    <string name="chat_waiting_the_reviewer">Testçi</string>
     <string name="chat_waiting_ask_again_title">Yeni ekran görüntüsü istensin mi?</string>
-    <string name="chat_waiting_ask_again_body">Play\'de tekrar göstermek için %1$s süreleri olur. O zamana kadar %2$s bloke kalır. Bir kez isteyebilirsin.</string>
+    <string name="chat_waiting_ask_again_body">Play\'de tekrar göstermek için %1$s süresi olur. O zamana kadar %2$s bloke kalır. Bir kez isteyebilirsin.</string>
     <plurals name="chat_waiting_hours">
         <item quantity="one">%1$d saat</item>
         <item quantity="other">%1$d saat</item>

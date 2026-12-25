@@ -8,8 +8,8 @@
     <string name="circle_kind_closed">Kapalı test</string>
     <string name="circle_ask_for_feedback">Geri bildirim iste</string>
     <string name="circle_sign_in">Giriş yap</string>
-    <string name="circle_reviewer_name">Yazan kişi</string>
-    <string name="circle_the_reviewer">Geri bildirimi yazan</string>
+    <string name="circle_reviewer_name">Testçi</string>
+    <string name="circle_the_reviewer">Testçi</string>
     <string name="circle_accepted">Onaylandı</string>
     <string name="circle_refused">Reddedildi</string>
     <string name="circle_ran_out">Süresi doldu</string>
@@ -74,7 +74,7 @@
         <item quantity="other">%1$d dakika kullan</item>
     </plurals>
     <string name="circle_next_review_on_play">Play\'de yorum yaz</string>
-    <string name="circle_next_feedback_on_play">Play\'de yorum gönder</string>
+    <string name="circle_next_feedback_on_play">Play\'de geri bildirim yaz</string>
     <string name="circle_next_retake">Görüntüyü yeniden al</string>
     <string name="circle_next_paused">Durdu: yüklenemiyor</string>
     <string name="circle_next_install_by">Son yükleme: %1$s</string>
@@ -93,7 +93,7 @@
         <item quantity="one">%1$d dk daha kullan</item>
         <item quantity="other">%1$d dk daha kullan</item>
     </plurals>
-    <string name="circle_with_developer">Geliştiricide</string>
+    <string name="circle_with_developer">Karar geliştiricide</string>
     <string name="circle_with_you">Reddedildi, itiraz et</string>
     <string name="circle_with_team">Karar yönetimde</string>
     <string name="circle_note_answer_once">Bir kez itiraz edebilirsin</string>
@@ -110,8 +110,8 @@
     <string name="circle_history_closed_on">İstek kapatıldı: %1$s</string>
     <string name="circle_history_given_up_on">Bırakıldı: %1$s</string>
     <plurals name="circle_stub_held">
-        <item quantity="one">Bloke, %1$d tix</item>
-        <item quantity="other">Bloke, %1$d tix</item>
+        <item quantity="one">Bloke edildi, %1$d tix</item>
+        <item quantity="other">Bloke edildi, %1$d tix</item>
     </plurals>
     <plurals name="circle_stub_sent">
         <item quantity="one">Gönderildi, %1$d tix</item>
@@ -158,16 +158,16 @@
         <item quantity="one">TestTrack yönetimi karar verene kadar [b]%1$d tix[/b] bloke edilir.</item>
         <item quantity="other">TestTrack yönetimi karar verene kadar [b]%1$d tix[/b] bloke edilir.</item>
     </plurals>
-    <string name="circle_refuse_info">Yazan kişinin itiraz için [b]%1$s[/b] süresi var. Sonra yönetim karar verir. Sana hak verirse tix geri gelir ve yer yeniden açılır. Vermezse yazana ödeme yapılır ve sen en fazla %2$s ödersin.</string>
+    <string name="circle_refuse_info">Testçinin itiraz için [b]%1$s[/b] süresi var. Sonra yönetim karar verir. Seni haklı bulursa tix geri gelir ve yer yeniden açılır. Bulmazsa testçiye ödeme yapılır ve sen en fazla %2$s ödersin.</string>
     <string name="circle_refuse_info_title">Reddedince ne olur</string>
     <string name="circle_refuse_missing">Eksik olan neydi</string>
     <string name="circle_refuse_what_wrong">Sorun ne</string>
     <string name="circle_refuse_anything_else">Başka bir şey</string>
-    <string name="circle_refuse_words_hint">Birkaç kelime. Yazan kişi de bunu görür.</string>
-    <string name="circle_refuse_optional_hint">İsteğe bağlı. Yazan kişi de bunu görür.</string>
+    <string name="circle_refuse_words_hint">Birkaç kelime. Testçi de bunu görür.</string>
+    <string name="circle_refuse_optional_hint">İsteğe bağlı. Testçi de bunu görür.</string>
     <string name="circle_refuse_add_picture">Ekran görüntüsü ekle</string>
     <string name="circle_refuse_change_picture">Görüntünü değiştir</string>
-    <string name="circle_refuse_picture_note">Yazan kişi bunu görür. Adını ve e-postanı gizle.</string>
+    <string name="circle_refuse_picture_note">Testçi bunu görür. Adını ve e-postanı gizle.</string>
     <plurals name="circle_refuse_button">
         <item quantity="one">Reddet, %1$d tix bloke et</item>
         <item quantity="other">Reddet, %1$d tix bloke et</item>
@@ -175,7 +175,7 @@
 
     <!-- Checking one review of your app. -->
     <string name="circle_check_title">Geri bildirime bak</string>
-    <string name="circle_check_title_named">%1$s yazdı</string>
+    <string name="circle_check_title_named">Yazan: %1$s</string>
     <string name="circle_check_pager">%1$d/%2$d</string>
     <string name="circle_done">Tamam</string>
     <plurals name="circle_check_accept_pay">
@@ -201,16 +201,16 @@
     </plurals>
     <string name="circle_check_auto_accepts">Bir şey yapmazsan kendiliğinden onaylanır.</string>
     <string name="circle_check_nothing_title">Bir şey yapmazsan</string>
-    <string name="circle_check_auto_in">[b]%1$s[/b] sonra kendiliğinden onaylanır ve yazana ödeme yapılır.</string>
-    <string name="circle_check_auto_day">Bir gün sonra kendiliğinden onaylanır ve yazana ödeme yapılır.</string>
-    <string name="circle_check_refuse_info">Reddedersen itiraz için [b]%1$s[/b] süreleri olur. Sonra TestTrack yönetimi karar verir, haksız bulunan taraf en fazla [b]%2$s[/b] öder.</string>
+    <string name="circle_check_auto_in">[b]%1$s[/b] sonra kendiliğinden onaylanır ve testçiye ödeme yapılır.</string>
+    <string name="circle_check_auto_day">Bir gün sonra kendiliğinden onaylanır ve testçiye ödeme yapılır.</string>
+    <string name="circle_check_refuse_info">Reddedersen testçinin itiraz için [b]%1$s[/b] süresi olur. Sonra TestTrack yönetimi karar verir, haksız bulunan taraf en fazla [b]%2$s[/b] öder.</string>
     <plurals name="circle_accept_reviewer_gets">
-        <item quantity="one">Yazan kişi %1$d tix alır.</item>
-        <item quantity="other">Yazan kişi %1$d tix alır.</item>
+        <item quantity="one">Testçi %1$d tix alır.</item>
+        <item quantity="other">Testçi %1$d tix alır.</item>
     </plurals>
     <plurals name="circle_accept_held_back">
-        <item quantity="one">Bloke olan %1$d tix\'in, varsa kesintiler düşülerek geri gelir.</item>
-        <item quantity="other">Bloke olan %1$d tix\'in, varsa kesintiler düşülerek geri gelir.</item>
+        <item quantity="one">Bloke edilen %1$d tix\'in, varsa kesintiler düşülerek geri gelir.</item>
+        <item quantity="other">Bloke edilen %1$d tix\'in, varsa kesintiler düşülerek geri gelir.</item>
     </plurals>
     <string name="circle_refused_by_mistake">Yanlışlıkla mı reddettin?</string>
     <string name="circle_accept_after_all">Yine de onayla</string>
@@ -225,13 +225,13 @@
     <string name="circle_thread_uninstalled">Bir gün içinde kaldırıldı</string>
     <string name="circle_thread_uninstalled_more">Google bu yorumdan şüphelenebilir. Kendiliğinden onaylanmadan kontrol et.</string>
     <string name="circle_thread_uninstalled_title">Neden önemli</string>
-    <string name="circle_thread_refused_answer">Reddedildi. Yazan itiraz edebilir</string>
-    <string name="circle_thread_refused_more_left">İtiraz için %1$s süreleri var. Sonra TestTrack yönetimi karar verir. O zamana kadar [b]%2$s[/b] bloke kalır.</string>
-    <string name="circle_thread_refused_more_once">Bir kez itiraz edebilirler. Sonra TestTrack yönetimi karar verir. O zamana kadar [b]%1$s[/b] bloke kalır.</string>
+    <string name="circle_thread_refused_answer">Reddedildi. Testçi itiraz edebilir</string>
+    <string name="circle_thread_refused_more_left">Testçinin itiraz için %1$s süresi var. Sonra TestTrack yönetimi karar verir. O zamana kadar [b]%2$s[/b] bloke kalır.</string>
+    <string name="circle_thread_refused_more_once">Testçi bir kez itiraz edebilir. Sonra TestTrack yönetimi karar verir. O zamana kadar [b]%1$s[/b] bloke kalır.</string>
     <string name="circle_thread_next_title">Sırada ne var</string>
     <string name="circle_thread_team_deciding">TestTrack yönetimi karar veriyor</string>
     <string name="circle_thread_held_until">Karar verilene kadar [b]%1$s[/b] bloke kalır.</string>
-    <string name="circle_thread_no_answer_held">Yazan kişi zamanında itiraz etmedi. Karar verilene kadar [b]%1$s[/b] bloke kalır.</string>
+    <string name="circle_thread_no_answer_held">Testçi zamanında itiraz etmedi. Karar verilene kadar [b]%1$s[/b] bloke kalır.</string>
     <string name="circle_thread_accepted_paid">Onaylandı, %1$s ödendi</string>
     <plurals name="circle_needs_characters">
         <item quantity="one">%1$d+ karakter</item>
@@ -266,8 +266,8 @@
         <item quantity="one">En az %1$d tix</item>
         <item quantity="other">En az %1$d tix</item>
     </plurals>
-    <string name="circle_ready_intro">Hazır yorumlar, yazacak kişiye başlangıç metni verir.</string>
-    <string name="circle_ready_info">Bunları kullanmak zorunlu değil. Her biri [b]tek bir kişiye[/b] gider, o da olduğu gibi kullanabilir, değiştirebilir ya da kendi metnini yazabilir.</string>
+    <string name="circle_ready_intro">Hazır yorumlar, testçiye başlangıç metni verir.</string>
+    <string name="circle_ready_info">Bunları kullanmak zorunlu değil. Her biri [b]tek bir testçiye[/b] gider, o da olduğu gibi kullanabilir, değiştirebilir ya da kendi metnini yazabilir.</string>
     <string name="circle_ready_info_title">Hazır yorumlar hakkında</string>
     <string name="circle_ready_label">Hazır yorum %1$d</string>
     <plurals name="circle_ready_placeholder">
@@ -343,11 +343,11 @@
         <item quantity="other">%1$d boş yer</item>
     </plurals>
     <plurals name="circle_request_ready_note">
-        <item quantity="one">%1$d hazır yorum var, her biri tek kişiye. Kullanmak zorunlu değil.</item>
-        <item quantity="other">%1$d hazır yorum var, her biri tek kişiye. Kullanmak zorunlu değil.</item>
+        <item quantity="one">%1$d hazır yorum var, her biri tek bir testçiye. Kullanmak zorunlu değil.</item>
+        <item quantity="other">%1$d hazır yorum var, her biri tek bir testçiye. Kullanmak zorunlu değil.</item>
     </plurals>
     <string name="circle_request_reviews">Geri bildirimler</string>
-    <string name="circle_request_none_closed">Kapanmadan önce kimse yazmadı.</string>
+    <string name="circle_request_none_closed">Kapanmadan önce kimse geri bildirim yazmadı.</string>
     <string name="circle_request_none_yet">Henüz bir şey yok. İnsanlar üstlendikçe geri bildirimler burada görünür.</string>
     <string name="circle_request_close_title">İstek kapatılsın mı?</string>
     <string name="circle_request_close_body">Yeni kimse alamaz. Devam edenler tamamlanabilir.</string>
@@ -362,7 +362,7 @@
     <string name="circle_request_fixed_no">Henüz değil</string>
     <string name="circle_request_accept_title">Yine de onaylansın mı?</string>
     <string name="circle_request_a_reviewer">Bir testçi</string>
-    <string name="circle_request_you_said">Sen dedin ki: %1$s</string>
+    <string name="circle_request_you_said">Senin yazdığın: %1$s</string>
     <string name="circle_status_in_progress">Devam ediyor</string>
     <string name="circle_status_new_picture">Yeni görüntü bekleniyor</string>
     <string name="circle_status_on_you">Sıra sende</string>
@@ -370,7 +370,7 @@
     <string name="circle_status_accepted_late">Sonradan onaylandı</string>
     <string name="circle_status_their_answer">İtirazı bekleniyor</string>
     <string name="circle_status_no_picture">Yeni görüntü gelmedi</string>
-    <string name="circle_status_upheld">Ret onaylandı</string>
+    <string name="circle_status_upheld">Reddedildi, yönetim onayladı</string>
     <string name="circle_text_used">Hazır yorumunu kullandı</string>
     <string name="circle_text_changed">Hazır yorumunu değiştirdi</string>
     <string name="circle_text_own">Kendi cümleleriyle</string>
@@ -380,17 +380,17 @@
     <string name="circle_install_phone">Telefonumda kullanılamıyor</string>
     <string name="circle_install_not_found">Play uygulamayı bulamıyor</string>
     <string name="circle_install_android">Yeni Android istiyor</string>
-    <string name="circle_install_stuck">Beklemede takılıyor</string>
+    <string name="circle_install_stuck">İndirme beklemede kalıyor</string>
     <string name="circle_install_crashes">Açılırken çöküyor</string>
     <string name="circle_install_sign_in">Giriş çalışmıyor</string>
     <string name="circle_install_unavailable">Play\'de mevcut değil</string>
-    <string name="circle_snack_accepted">Onaylandı. %1$s için ödeme yapıldı.</string>
+    <string name="circle_snack_accepted">Onaylandı. %1$s ödemesini aldı.</string>
     <plurals name="circle_snack_refused">
-        <item quantity="one">Reddedildi. İtiraz için %1$d saatleri var, sonra TestTrack yönetimi karar verir.</item>
-        <item quantity="other">Reddedildi. İtiraz için %1$d saatleri var, sonra TestTrack yönetimi karar verir.</item>
+        <item quantity="one">Reddedildi. İtiraz için %1$d saati var, sonra TestTrack yönetimi karar verir.</item>
+        <item quantity="other">Reddedildi. İtiraz için %1$d saati var, sonra TestTrack yönetimi karar verir.</item>
     </plurals>
     <plurals name="circle_snack_asked">
-        <item quantity="one">Yeni ekran görüntüsü istendi. %1$d saatleri var.</item>
-        <item quantity="other">Yeni ekran görüntüsü istendi. %1$d saatleri var.</item>
+        <item quantity="one">Yeni ekran görüntüsü istendi. Göndermek için %1$d saati var.</item>
+        <item quantity="other">Yeni ekran görüntüsü istendi. Göndermek için %1$d saati var.</item>
     </plurals>
 </resources>

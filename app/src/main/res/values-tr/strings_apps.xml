@@ -21,13 +21,13 @@
     <string name="apps_signed_out_title">Uygulamalarını görmek için giriş yap</string>
     <string name="apps_signed_out_body">Uygulamaların ve her birinin durumu hesabında tutulur.</string>
     <string name="apps_sign_in">Giriş yap</string>
-    <string name="apps_offline_title">Uygulamaların yüklenemedi</string>
+    <string name="apps_offline_title">Uygulama listen alınamadı</string>
     <string name="apps_empty_title">Henüz bir şey eklemedin</string>
-    <string name="apps_empty_body">Uygulamanı bir kez ekle. Sonra sayfasından Play\'in kapalı testi için bir ekibe koy ya da başka geliştiricilerden geri bildirim iste.</string>
+    <string name="apps_empty_body">Uygulamanı bir kez ekle. Sonra sayfasından Play\'in kapalı testi için bir ekibe ekle ya da başka geliştiricilerden geri bildirim iste.</string>
     <string name="apps_empty_add">Uygulama ekle</string>
-    <string name="apps_loading_list">Uygulamaların yükleniyor</string>
-    <string name="apps_loading_one">Uygulama yükleniyor</string>
-    <string name="apps_load_failed">Uygulamaların yüklenemedi</string>
+    <string name="apps_loading_list">Uygulama listen açılıyor</string>
+    <string name="apps_loading_one">Uygulama sayfası açılıyor</string>
+    <string name="apps_load_failed">Uygulama listen alınamadı</string>
     <string name="apps_gone_title">Bu uygulama Uygulamalar sekmesinde değil</string>
     <string name="apps_gone_body">Başka bir telefondan silinmiş olabilir.</string>
     <string name="apps_live_on_play">Google Play\'de yayında</string>
@@ -43,8 +43,8 @@
     <string name="apps_status_being_checked">Kontrolde: %1$s</string>
     <string name="apps_status_waiting_in">Bekliyor: %1$s</string>
     <plurals name="apps_status_reviews_in">
-        <item quantity="one">%2$d yorumdan %1$d tanesi geldi</item>
-        <item quantity="other">%2$d yorumdan %1$d tanesi geldi</item>
+        <item quantity="one">%1$d/%2$d geri bildirim geldi</item>
+        <item quantity="other">%1$d/%2$d geri bildirim geldi</item>
     </plurals>
     <string name="apps_status_collecting">Geri bildirim toplanıyor</string>
     <plurals name="apps_crew_tests_done">
@@ -52,8 +52,8 @@
         <item quantity="other">%1$d ekip testi tamam</item>
     </plurals>
     <plurals name="apps_status_all_reviews_in">
-        <item quantity="one">%1$d yorumun hepsi geldi</item>
-        <item quantity="other">%1$d yorumun hepsi geldi</item>
+        <item quantity="one">%1$d geri bildirimin hepsi geldi</item>
+        <item quantity="other">%1$d geri bildirimin hepsi geldi</item>
     </plurals>
     <string name="apps_status_feedback_closed">İstek kapandı</string>
     <string name="apps_status_not_in_crew">Ekipte değil</string>
@@ -69,7 +69,7 @@
     <string name="apps_problem_unlisted_title">Yüklenemiyor</string>
     <string name="apps_problem_unverified_title">Henüz doğrulanmadı</string>
     <string name="apps_problem_sent_back_title">%1$s ekibi geri gönderdi</string>
-    <string name="apps_problem_sent_back_title_noname">Ekibi geri gönderdi</string>
+    <string name="apps_problem_sent_back_title_noname">Ekip geri gönderdi</string>
     <string name="apps_problem_taken_out_title">%1$s ekibinden çıkarıldı</string>
     <string name="apps_problem_taken_out_title_noname">Ekibinden çıkarıldı</string>
     <string name="apps_problem_unlisted_body">Testçiler yükleyemedi, bu yüzden şimdilik Circle\'da görünmüyor.</string>
@@ -80,7 +80,7 @@
     <!-- ===== One app's page. ===== -->
     <string name="apps_delete_app">Uygulamayı sil</string>
     <string name="apps_cant_delete">Silinemiyor.</string>
-    <string name="apps_action_failed">İşlem olmadı</string>
+    <string name="apps_action_failed">İşlem yapılamadı</string>
     <string name="apps_change_icon">Simgeyi değiştir</string>
     <string name="apps_rename">Adını değiştir</string>
     <string name="apps_verified_play">Play\'de doğrulandı</string>
@@ -116,7 +116,7 @@
     <string name="apps_crew_filling">%1$s ekibinde, ekip doluyor</string>
     <string name="apps_crew_checking">%1$s ekibinde, üyeler kontrol ediyor</string>
     <string name="apps_crew_starts">%1$s ekibi senin saatinle gece yarısı başlıyor</string>
-    <string name="apps_crew_nights_done">%1$s ekibinde gecelerin tamam</string>
+    <string name="apps_crew_nights_done">%1$s ekibinde günlerin tamam</string>
     <string name="apps_crew_sent_back">%1$s ekibi geri gönderdi</string>
     <string name="apps_crew_left">Kaçırılan günlerden sonra %1$s ekibinden çıktı</string>
 
@@ -142,8 +142,8 @@
     </plurals>
     <string name="apps_request_none_in">Henüz geri bildirim yok</string>
     <plurals name="apps_request_some_in">
-        <item quantity="one">%2$d geri bildirimden %1$d tanesi geldi</item>
-        <item quantity="other">%2$d geri bildirimden %1$d tanesi geldi</item>
+        <item quantity="one">%1$d/%2$d geri bildirim geldi</item>
+        <item quantity="other">%1$d/%2$d geri bildirim geldi</item>
     </plurals>
     <string name="apps_faces_word_done">tamam</string>
     <string name="apps_faces_word_to_check">bekliyor</string>
@@ -169,8 +169,8 @@
     <string name="apps_feedback_cant_install">Testçiler yükleyemiyor</string>
     <string name="apps_feedback_fix">Düzelt</string>
     <plurals name="apps_feedback_waiting">
-        <item quantity="one">%1$d tanesi seni bekliyor</item>
-        <item quantity="other">%1$d tanesi seni bekliyor</item>
+        <item quantity="one">%1$d geri bildirim seni bekliyor</item>
+        <item quantity="other">%1$d geri bildirim seni bekliyor</item>
     </plurals>
     <string name="apps_feedback_check">Bak</string>
     <plurals name="apps_feedback_tix_back">
@@ -214,7 +214,7 @@
     <string name="apps_rename_title">Uygulamanın adı</string>
     <string name="apps_rename_hint">Play\'de göründüğü gibi</string>
     <string name="apps_picked_live_note">Eklerken Google Play\'in herkese açık sayfasından bakarız.</string>
-    <string name="apps_picked_closed_note">Testçi grubumuz kapalı test kanalına eklenince Play\'de kontrol ederiz. O zamandan önce de ekibe koyabilirsin.</string>
+    <string name="apps_picked_closed_note">Testçi grubumuz kapalı test kanalına eklenince Play\'de kontrol ederiz. O zamandan önce de ekibe ekleyebilirsin.</string>
     <string name="apps_lookup_offline_title">Bağlanılamadı</string>
     <string name="apps_lookup_offline_body">İnternet bağlantını kontrol edip tekrar dene. Uygulama bağlantın hâlâ burada.</string>
     <string name="apps_lookup_link_title">Uygulama bağlantısını kontrol et</string>
@@ -273,7 +273,7 @@
     <string name="apps_report_not_for_phone">Telefonumda kullanılamıyor</string>
     <string name="apps_report_not_found">Play uygulamanın bulunamadığını söylüyor</string>
     <string name="apps_report_old_android">Daha yeni bir Android sürümü istiyor</string>
-    <string name="apps_report_stuck">Yükle soluk ya da beklemede takılı</string>
+    <string name="apps_report_stuck">Yükle düğmesi soluk ya da indirme beklemede kalıyor</string>
     <string name="apps_report_crashes">Yükleniyor ama açılırken çöküyor</string>
 
     <!-- ===== Install reports, as the developer sees them. ===== -->
@@ -306,7 +306,7 @@
     <string name="apps_hold_try_again">Tekrar yüklemeyi dene.</string>
     <string name="apps_sideload_old">Devam etmek için Google Play sürümünü yükle.</string>
     <string name="apps_sideload">Bu kopya Google Play\'den değil. Kaldır, sonra Play\'den yükle.</string>
-    <string name="apps_drop_title">Bu yorum bırakılsın mı?</string>
+    <string name="apps_drop_title">Bu geri bildirim bırakılsın mı?</string>
     <string name="apps_drop_body">Aleyhine bir şey sayılmaz, düzelince yeniden üstlenebilirsin.</string>
     <string name="apps_drop_confirm">Bırak</string>
     <string name="apps_drop_keep">Beklemeye devam et</string>
@@ -316,8 +316,8 @@
     <string name="apps_noplay_title_send">Geri bildirimi buradan gönder</string>
     <string name="apps_noplay_why_send">Geri bildirimin geliştiriciye buradan gider. Play\'de yorum yayınlanmaz.</string>
     <plurals name="apps_noplay_pays">
-        <item quantity="one">Onaylanırsa [b]%1$d tix[/b] ([b]yarı ücret[/b]) öder.</item>
-        <item quantity="other">Onaylanırsa [b]%1$d tix[/b] ([b]yarı ücret[/b]) öder.</item>
+        <item quantity="one">Onaylanırsa [b]%1$d tix[/b] ([b]yarı ücret[/b]) kazanırsın.</item>
+        <item quantity="other">Onaylanırsa [b]%1$d tix[/b] ([b]yarı ücret[/b]) kazanırsın.</item>
     </plurals>
     <string name="apps_noplay_screenshot">Ekran görüntüsü</string>
     <string name="apps_noplay_screenshot_how">Play, kamera düğmesiyle açılır. Yorum seçeneği olmayan sayfanın görüntüsünü al.</string>

@@ -10,11 +10,11 @@
     <string name="intro_together_title">12 testçini ücretsiz bul</string>
     <string name="intro_together_body">Google Play, yeni geliştiricilerden 14 gün boyunca 12 testçi istiyor. Burada sen diğer geliştiricilerin uygulamalarını test edersin, onlar da seninkini. İşin içinde para yok.</string>
     <string name="intro_feedback_label">GERİ BİLDİRİM</string>
-    <string name="intro_feedback_title">Gerçek kullanıcı yorumları, ücretsiz</string>
-    <string name="intro_feedback_body">Gerçek insanlar uygulamanı kullanır ve sorduğun konularda Google Play\'de geri bildirim yazar. Ödeme tix ile, parayla asla.</string>
+    <string name="intro_feedback_title">Gerçek kullanıcılardan geri bildirim, ücretsiz</string>
+    <string name="intro_feedback_body">Gerçek insanlar uygulamanı kullanır ve sorduğun konularda Google Play\'de geri bildirim yazar. Karşılığını tix ile ödersin, parayla asla.</string>
     <string name="intro_progress_label">BİR EKİPTE 14 GÜN</string>
-    <string name="intro_progress_title">Her akşam birkaç dakika, ücretsiz</string>
-    <string name="intro_progress_body">15 kişilik ekibinde herkes 14 gece boyunca her akşam birbirinin uygulamasını açar.</string>
+    <string name="intro_progress_title">Her gün birkaç dakika, ücretsiz</string>
+    <string name="intro_progress_body">15 kişilik ekibinde herkes 14 gün boyunca her gün birbirinin uygulamasını açar.</string>
     <string name="intro_share_label">UYGULAMANI EKLE</string>
     <string name="intro_share_title">Tek bağlantı yeter</string>
     <string name="intro_share_body">Play bağlantını veya paket adını yapıştır, sonra bir ekibe katıl ya da geri bildirim iste.</string>

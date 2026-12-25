@@ -10,11 +10,11 @@
     <string name="dock_back">TestTrack\'e dön</string>
     <string name="dock_play">Devam et</string>
     <string name="dock_pause">Duraklat</string>
-    <string name="dock_cancel_run">Turu iptal et</string>
+    <string name="dock_cancel_run">Testi durdur</string>
     <string name="dock_counted">Sayıldı</string>
     <string name="dock_has_sign_in">Giriş gerekiyor</string>
     <string name="dock_make_smaller">Küçült</string>
-    <string name="dock_away">Uzaktasın</string>
+    <string name="dock_away">Uygulamada değilsin</string>
     <string name="dock_come_back">Geri dön</string>
     <string name="dock_come_back_to">Geri dön: %1$s</string>
 
@@ -28,16 +28,16 @@
     <string name="crew_show_fewer">Daha az göster</string>
     <string name="crew_install_to_open_all">Hepsini açmak için %1$d uygulama yükle</string>
     <plurals name="crew_open_all_locked">
-        <item quantity="one">Hepsini aç için onu yükle. Yükleyemiyor musun? Sorun bildir.</item>
-        <item quantity="other">Hepsini aç için bunları yükle. Birini yükleyemiyor musun? Sorun bildir.</item>
+        <item quantity="one">Hepsini aç\'ı kullanmak için yükle. Yükleyemiyor musun? Sorun bildir.</item>
+        <item quantity="other">Hepsini aç\'ı kullanmak için bunları yükle. Birini yükleyemiyor musun? Sorun bildir.</item>
     </plurals>
     <plurals name="crew_open_all_locked_volunteer">
-        <item quantity="one">Hepsini aç için onu yükle. Diğer uygulamalar yine tek tek açılır.</item>
-        <item quantity="other">Hepsini aç için bunları yükle. Diğer uygulamalar yine tek tek açılır.</item>
+        <item quantity="one">Hepsini aç\'ı kullanmak için yükle. Diğer uygulamalar yine tek tek açılır.</item>
+        <item quantity="other">Hepsini aç\'ı kullanmak için bunları yükle. Diğer uygulamalar yine tek tek açılır.</item>
     </plurals>
     <string name="crew_install_these">Bunları yükle</string>
     <string name="crew_not_installed">%1$d uygulama henüz yüklü değil</string>
-    <string name="crew_install_from_play">Play\'den yüklenecek: %1$d</string>
+    <string name="crew_install_from_play">Play\'den yüklenecek %1$d uygulama</string>
 
     <!-- The Open tab's volunteer list. -->
     <string name="volunteer_load_failed">Ekipler yüklenemedi</string>

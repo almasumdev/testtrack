@@ -15,7 +15,7 @@
     <!-- Bottom bar. -->
     <string name="you_tab_crew">Ekip</string>
     <string name="you_tab_apps">Uygulamalar</string>
-    <string name="you_tab_you">Sen</string>
+    <string name="you_tab_you">Profil</string>
     <plurals name="you_tab_to_do">
         <item quantity="one">%1$s, %2$d iş var</item>
         <item quantity="other">%1$s, %2$d iş var</item>
@@ -36,17 +36,17 @@
     <!-- The header over every tab. -->
     <string name="you_badge_sign_in">TestTrack\'e giriş yap</string>
     <string name="you_badge_robot">TestTrack robotu</string>
-    <string name="you_badge_level">Seviye %1$d, %2$d/%3$d deneyim</string>
+    <string name="you_badge_level">Seviye %1$d, %2$d/%3$d deneyim puanı</string>
     <string name="you_hud_level">Seviye %1$d</string>
     <string name="you_hud_filling">%1$s ekibi doluyor</string>
-    <string name="you_hud_exp_to_level">%2$d. seviyeye %1$d exp</string>
-    <string name="you_hud_exp">%1$d exp</string>
+    <string name="you_hud_exp_to_level">%2$d. seviyeye %1$d XP</string>
+    <string name="you_hud_exp">%1$d XP</string>
     <string name="you_hud_signed_in">Giriş yapıldı</string>
     <plurals name="you_hud_seats_taken">
-        <item quantity="one">%2$d yerden %1$d tanesi dolu</item>
-        <item quantity="other">%2$d yerden %1$d tanesi dolu</item>
+        <item quantity="one">%1$d/%2$d yer dolu</item>
+        <item quantity="other">%1$d/%2$d yer dolu</item>
     </plurals>
-    <string name="you_hud_open_you">Sayfanı aç</string>
+    <string name="you_hud_open_you">Profilini aç</string>
     <plurals name="you_hud_tix">
         <item quantity="one">%1$s tix</item>
         <item quantity="other">%1$s tix</item>
@@ -74,17 +74,17 @@
         <item quantity="other">Açılan uygulama</item>
     </plurals>
     <plurals name="you_record_reviews_accepted">
-        <item quantity="one">Onaylanan yorum</item>
-        <item quantity="other">Onaylanan yorum</item>
+        <item quantity="one">Onaylanan geri bildirim</item>
+        <item quantity="other">Onaylanan geri bildirim</item>
     </plurals>
     <plurals name="you_record_crews_running">
         <item quantity="one">Süren ekip</item>
         <item quantity="other">Süren ekip</item>
     </plurals>
     <string name="you_record_apps_opened_loading">Açılan uygulama</string>
-    <string name="you_record_reviews_accepted_loading">Onaylanan yorum</string>
+    <string name="you_record_reviews_accepted_loading">Onaylanan geri bildirim</string>
     <string name="you_record_crews_running_loading">Süren ekip</string>
-    <string name="you_record_apps_a_night">Gecelik uygulama</string>
+    <string name="you_record_apps_a_night">Günlük uygulama</string>
     <string name="you_record_empty">Ekibindeki uygulamaları aç ya da Circle\'da bir geri bildirimin onaylansın, sayaç işlemeye başlar.</string>
     <string name="you_record_loading">Geçmişin yükleniyor</string>
 

@@ -43,14 +43,14 @@ Written 2026-12-25. Use it for the Play listing, app strings, notifications, ema
 | report (an app) | sorun bildir; "2 kişi sorun bildirdi" | bildirim (means notification), şikayet et (attacks the person), raporla | our choice |
 | warning | uyarı; "Uyarı aldın" | ikaz (official), ihtar (legal) | our choice |
 | missed day | kaçırdığın gün; "Dünü kaçırdın" | kaçırılan gün, kayıp gün | our choice |
-| day / night in a run | gün: "5. gün". "Bu akşam" only for reminders. A day ends at midnight | 5. gece, bu gece (sounds like after bedtime) | our choice |
+| day / night in a run, tonight | gün: "5. gün", "her gün"; tonight is "bugün". One word for both everywhere, because a day ends at local midnight | "bu akşam" and "bu gece" for tonight, "5. gece". Only something that happens at midnight itself says "bu gece": "Muhtemelen bu gece başlar" | our choice |
 | streak | seri: "6 günlük seri" | çizgi, üst üste as a noun | "627 günlük serim" in [a user post](https://www.sikayetvar.com/duolingo/duolingo-serimi-geri-istiyorum) |
 | open an app | uygulamayı aç | başlat, çalıştır (desktop) | our choice |
 | Open all | Hepsini aç. While the app is in English, write "Open all" as on the screen | Tümünü aç is correct but colder | our choice |
 | install | yükle; "yüklü" | kur (desktop), indir (only the download) | "Yükle", "Yüklü" in [Play help](https://support.google.com/googleplay/answer/7003180?hl=tr) |
 | screenshot, picture of the app | ekran görüntüsü; verb: al | fotoğraf, resim (camera), ekran resmi | [Android Help](https://support.google.com/android/answer/9075928?hl=tr) |
 | screen sharing | ekran paylaşımı, ekranını paylaş | ekran yansıtma (casting to a TV) | [Android developers](https://developer.android.com/about/versions/14/features/app-screen-sharing?hl=tr) |
-| usage access permission | kullanım verilerine erişim izni | kullanım erişimi (used in older Android text), kullanım izni (vague) | [Technopat](https://www.technopat.net/2026/06/04/androidde-bu-gizlilik-ayarini-hemen-kontrol-edin/); name differs by phone maker |
+| usage access permission | Kullanım erişimi | Kullanım verilerine erişim (not the setting's name) | "Kullanım erişimi" and "Kullanım erişimine izin ver" in [Android's own Settings text](https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/main/res/values-tr/strings.xml), Android 12 to today; phone makers may differ |
 | notification | bildirim | ihbar, uyarı (taken by warning) | our choice |
 | record | Geçmiş: "Test geçmişin". While the app is in English, "Record" | kayıt (reads as sign-up or recording), sicil (police or HR) | our choice |
 | invite | davet et; davet; davet bağlantısı | çağır, davetiye (a wedding card) | our choice |
@@ -77,7 +77,7 @@ Friendly, not chummy: no "kanka", no "hadi bakalım", no exclamation marks.
 - Say what happened, then what to do: "Ekipler yüklenemedi. Bağlantını kontrol edip tekrar dene."
 - Use -emedi / -amadı for our failures: açılamadı, gönderilemedi, yüklenemedi.
 - No "Üzgünüz", "Lütfen", "Bir hata oluştu" when the cause is known.
-- Name the person's miss plainly: "Dünü kaçırdın. Bu akşam hepsini açarsan uygulaman ekipte kalır."
+- Name the person's miss plainly: "Dünü kaçırdın. Bugün hepsini açarsan uygulaman ekipte kalır."
 
 ### Placeholders without suffixes
 
@@ -115,7 +115,7 @@ A Turkish suffix changes with the last sound, so never attach one to an app name
 | Need 12 testers for 14 days? | 14 gün için 12 testçi mi lazım? | 14 gün boyunca 12 testçiye mi ihtiyacınız var? |
 | Take a seat | Ekibe katıl | Bir koltuk alın |
 | 3 seats left | 3 boş yer kaldı | 3 koltuk kalmıştır |
-| 5 apps left to open tonight | Bu akşam açman gereken 5 uygulama kaldı | Bu gece açılacak 5 uygulamalar kaldı |
+| 5 apps left to open tonight | Bugün açman gereken 5 uygulama kaldı | Bu gece açılacak 5 uygulamalar kaldı |
 | You missed yesterday. One more and your app leaves the crew. | Dünü kaçırdın. Bugün de kaçırırsan uygulaman ekipten çıkar. | Bir kaçırılan gün uyarıdır. Bir tane daha ve uygulamanız ekibi terk eder. |
 | Couldn't load crews. Check your connection and try again. | Ekipler yüklenemedi. Bağlantını kontrol edip tekrar dene. | Ekipler yüklenirken bir hata oluştu. Lütfen bağlantınızı kontrol ediniz. |
 | The developer refused it. You can answer once. | Geliştirici reddetti. Bir kez itiraz edebilirsin. | Geliştirici onu reddetti. Bir kere cevaplayabilirsiniz. |
@@ -130,11 +130,20 @@ A Turkish suffix changes with the last sound, so never attach one to an app name
 | tabs Open, Lobby, Run, Record | Açık, Lobi, Tur, Geçmiş | |
 | run (of a crew) | tur | "bu tur", "turdan çıktı" |
 | Circle tabs Feedback, My reviews, To check | İstekler, Yazdıklarım, Bekleyenler | |
-| My apps, You (bottom tabs) | Uygulamalar, Sen | "Uygulamalarım" does not fit the tab |
-| reviewer | yazan kişi, testçi | |
+| My apps, You (bottom tabs) | Uygulamalar, Profil | "Uygulamalarım" does not fit the tab; "Sen" is not a tab name in Turkish apps |
+| reviewer | testçi | "yazan kişi" (vague). The owner's side already calls them testçi |
 | dispute answer by the reviewer | itiraz | "İtiraz et" also for "Answer the developer" |
 | tix held | bloke | "tix bloke edilir" |
-| testers group | testçi grubu | Play Console screen: "Test kullanıcıları" tab, "Google Grupları" |
-| private feedback | özel geri bildirim | the button on Play: "Özel geri bildirim gönder" |
+| testers group | testçi grubu | Play Console: "Test kullanıcıları", "Google Gruplar" ([Play Help](https://support.google.com/googleplay/android-developer/answer/9845334?hl=tr)) |
+| private feedback | özel geri bildirim | on Play: under "Geliştiriciye özel geri bildirim", tap "Geri bildirim yaz" ([Play Help](https://support.google.com/googleplay/answer/7003180?hl=tr)) |
 | Display over other apps | Diğer uygulamaların üzerinde göster | |
-| time units | g, sa, dk, sn | |
+| time units | gün, sa, dk, sn | with a space: "1 gün 4 sa" |
+| tonight's round (Open all) | test | "tur" is only the 14 day run: "Testi durdur", never "Turu iptal et" |
+| let off | izinli | muaf (official) |
+| down tonight | Bugün çalışmıyor; button İşaretle | "kapalı" (reads as closed) |
+| missed (a day) | kaçırıldı, kaçırdın | kaçtı, kaçırma |
+| in (the crew) | ekipte | içeride, dışarıda |
+| exp | XP | |
+| ask to get it back | geri alma talebi | itiraz is only for refused feedback |
+| App access (Play Console) | Oturum açma bilgileri | the name in [Play Help](https://support.google.com/googleplay/android-developer/answer/9859455?hl=tr) |
+| apply for production | Üretime başvur | the button in [Play Help](https://support.google.com/googleplay/android-developer/answer/14151465?hl=tr) |

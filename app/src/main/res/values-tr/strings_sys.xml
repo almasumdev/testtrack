@@ -48,12 +48,12 @@
     <!-- Sign-in sheet: title and reason for each place. -->
     <string name="sys_reason_feedback_title">Geri bildirim istemek için giriş yap</string>
     <string name="sys_reason_feedback_why">Kendi uygulamalarından biri için geri bildirim istersin ve ücretini tix ile ödersin, bu yüzden önce giriş yapman gerekir.</string>
-    <string name="sys_reason_review_title">Uygulamalara yorum yazmak için giriş yap</string>
+    <string name="sys_reason_review_title">Uygulamalara geri bildirim yazmak için giriş yap</string>
     <string name="sys_reason_review_why">Bitirdiğin her geri bildirim sana tix kazandırır, hesabında durur. Circle\'a giriş yapmadan göz atabilirsin.</string>
     <string name="sys_reason_waiting_title">Bekleyenleri görmek için giriş yap</string>
     <string name="sys_reason_waiting_why">Uygulamalarına yazılanları burada görürsün. Circle\'ın geri kalanına giriş yapmadan göz atabilirsin.</string>
     <string name="sys_reason_crew_title">Ekibe katılmak için giriş yap</string>
-    <string name="sys_reason_crew_why">Ekipteki yerin, her gece açacağın uygulamalar ve bitirdiğin ekipler hesabında tutulur. Açık sekmesine giriş yapmadan bakabilirsin.</string>
+    <string name="sys_reason_crew_why">Ekipteki yerin, her gün açacağın uygulamalar ve bitirdiğin ekipler hesabında tutulur. Açık sekmesine giriş yapmadan bakabilirsin.</string>
     <string name="sys_reason_apps_title">Uygulamalarını görmek için giriş yap</string>
     <string name="sys_reason_apps_why">Eklediğin uygulamaları ve testlerinin nasıl gittiğini burada görürsün. TestTrack\'in geri kalanına giriş yapmadan göz atabilirsin.</string>
     <string name="sys_reason_record_title">Geçmişini görmek için giriş yap</string>
@@ -63,7 +63,7 @@
 
     <!-- Reminder row. -->
     <string name="sys_remind_turn_on_title">Hatırlatmaları aç</string>
-    <string name="sys_remind_turn_on_why">20:00\'de açılmamış uygulama varsa</string>
+    <string name="sys_remind_turn_on_why">Saat 20.00\'de açılmamış uygulama varsa</string>
     <string name="sys_remind_turn_on">Aç</string>
     <string name="sys_remind_off_title">Hatırlatmalar kapalı</string>
     <string name="sys_remind_off_why">Android ayarlarında kapalı</string>
@@ -115,7 +115,7 @@
     <string name="sys_howto_title">Testçi grubunu ekle</string>
     <string name="sys_howto_step_open">Play Console\'da Kapalı test\'i aç</string>
     <string name="sys_howto_step_track">Kanalını aç, sonra Test kullanıcıları sekmesine geç</string>
-    <string name="sys_howto_step_paste">Google Grupları\'nı seç, adresi yapıştır ve kaydet</string>
+    <string name="sys_howto_step_paste">Google Gruplar\'ı seç, adresi yapıştır ve kaydet</string>
     <string name="sys_howto_step_rollout">O kanalda bir sürüm yayınla</string>
     <string name="sys_howto_zoom">Yakınlaştırmak için iki parmağını aç veya çift dokun</string>
 
@@ -155,8 +155,8 @@
     <string name="sys_feedback_sent_theirs_unnamed">Bir testçi geri bildirim gönderdi.</string>
     <string name="sys_feedback_check_on_play">Google Play\'de kontrol et. Bakmazsan birkaç gün içinde kendiliğinden onaylanır.</string>
     <string name="sys_feedback_accepts_in_day">Bakmazsan bir gün içinde kendiliğinden onaylanır.</string>
-    <string name="sys_feedback_soon_title">%1$s yorumu yakında kendiliğinden onaylanacak</string>
-    <string name="sys_feedback_soon_title_yours">Uygulamanın yorumu yakında kendiliğinden onaylanacak</string>
+    <string name="sys_feedback_soon_title">%1$s için geri bildirim yakında kendiliğinden onaylanacak</string>
+    <string name="sys_feedback_soon_title_yours">Uygulamana gelen geri bildirim yakında kendiliğinden onaylanacak</string>
     <string name="sys_feedback_soon_body">Yaklaşık %1$d sa sonra onaylanıp ödenecek. Bir sorun varsa şimdi bak.</string>
     <string name="sys_feedback_accepted">%1$s için yazdığın geri bildirim onaylandı</string>
     <string name="sys_feedback_accepted_unnamed">Uygulama için yazdığın geri bildirim onaylandı</string>
@@ -176,8 +176,8 @@
     <string name="sys_feedback_sided">TestTrack yönetimi geliştiriciyi haklı buldu</string>
     <string name="sys_feedback_unpaid_line">%1$s için yazdığın geri bildirim ödenmedi.</string>
     <string name="sys_feedback_unpaid_line_unnamed">Uygulama için yazdığın geri bildirim ödenmedi.</string>
-    <string name="sys_feedback_ran_out">%1$s için yorum süren doldu</string>
-    <string name="sys_feedback_ran_out_unnamed">Uygulama için yorum süren doldu</string>
+    <string name="sys_feedback_ran_out">%1$s için geri bildirim süren doldu</string>
+    <string name="sys_feedback_ran_out_unnamed">Uygulama için geri bildirim süren doldu</string>
     <string name="sys_feedback_ran_out_visit">İlk ziyaretinden sonra dört gün içinde gönderilmedi, yer geri verildi.</string>
     <string name="sys_feedback_ran_out_three_days">Üç gün boyunca bitirilmedi, yer geri verildi.</string>
     <string name="sys_feedback_ran_out_day">Bir gün boyunca bitirilmedi, yer geri verildi.</string>
@@ -186,7 +186,7 @@
 
     <!-- Crew notifications. -->
     <string name="sys_crews_channel">Ekipler</string>
-    <string name="sys_crews_channel_about">Ekiplerin: dolma, başlama, bu akşam açılacaklar, sorun bildirimleri ve kaçırılan günler.</string>
+    <string name="sys_crews_channel_about">Ekiplerin: dolma, başlama, bugün açılacaklar, sorun bildirimleri ve kaçırılan günler.</string>
 
     <!-- Sending a picture: why it did not go. -->
     <string name="sys_picture_full_later">Şu an görseller kaydedilemiyor. Daha sonra kendiliğinden gönderilecek.</string>
@@ -200,15 +200,15 @@
     <string name="sys_picture_offline">TestTrack\'e ulaşamadık. İnternet gelince görseller kendiliğinden gider.</string>
 
     <!-- The floating camera button. -->
-    <string name="sys_capture_button">Yorum ekran görüntüsünü al. Taşımak için sürükle.</string>
-    <string name="sys_capture_notification">Yorum ekran görüntüsü için kamera düğmesine dokun</string>
-    <string name="sys_capture_channel">Yorum ekran görüntüsü</string>
-    <string name="sys_camera_notification">Bu akşam açtığın her uygulamanın bir görüntüsü alınıyor</string>
-    <string name="sys_camera_channel">Bu akşamın görüntüleri</string>
+    <string name="sys_capture_button">Geri bildiriminin ekran görüntüsünü al. Taşımak için sürükle.</string>
+    <string name="sys_capture_notification">Geri bildiriminin ekran görüntüsü için kamera düğmesine dokun</string>
+    <string name="sys_capture_channel">Geri bildirim ekran görüntüsü</string>
+    <string name="sys_camera_notification">Bugün açtığın her uygulamanın bir görüntüsü alınıyor</string>
+    <string name="sys_camera_channel">Günün görüntüleri</string>
 
     <!-- Taking back a report. -->
     <string name="sys_withdraw_none">Geri alınacak bildirim yok.</string>
-    <string name="sys_withdraw_night_over">O gece geçti, bildirim kalır.</string>
+    <string name="sys_withdraw_night_over">O gün geçti, bildirim kalır.</string>
     <string name="sys_withdraw_whole_run">Bu bildirim tüm turu kapsıyor, bu yüzden kalır.</string>
     <string name="sys_withdraw_app_out">Uygulama ekipten çıktı, bildirim kalır.</string>
 
@@ -227,8 +227,8 @@
     <string name="sys_round_sharing_stopped">Ekran paylaşımı durdu. Devam için Hepsini aç\'a dokun.</string>
     <string name="sys_round_usage_off">Kullanım erişimi kapalı. Aç, sonra Hepsini aç\'a dokun.</string>
     <string name="sys_round_not_opening">Uygulamalar sayaçtan açılmıyor. Tekrar denemek için Hepsini aç\'a dokun.</string>
-    <string name="sys_round_offline">TestTrack\'e ulaşılamadı, tur durdu. İnternet gelince Hepsini aç\'a dokun.</string>
-    <string name="sys_round_new_night">Yeni bir gece başladı. Tekrar Hepsini aç\'a dokun.</string>
+    <string name="sys_round_offline">TestTrack\'e ulaşılamadı, test durdu. İnternet gelince Hepsini aç\'a dokun.</string>
+    <string name="sys_round_new_night">Yeni bir gün başladı. Tekrar Hepsini aç\'a dokun.</string>
     <plurals name="sys_round_missing">
         <item quantity="one">%1$d görüntü eksik. Satırından ekle.</item>
         <item quantity="other">%1$d görüntü eksik. Satırlarından ekle.</item>

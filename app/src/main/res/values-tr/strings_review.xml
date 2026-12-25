@@ -28,7 +28,7 @@
     <string name="review_step_install">Yükle</string>
     <string name="review_step_use">Kullan</string>
     <string name="review_step_review">Yorum</string>
-    <string name="review_step_feedback">Yorum</string>
+    <string name="review_step_feedback">Geri bildirim</string>
     <string name="review_step_prove">Kanıt</string>
     <string name="review_progress_label">%1$d. %2$s</string>
     <string name="review_progress_done">Adım %1$d, %2$s, tamamlandı</string>
@@ -41,7 +41,7 @@
     <string name="review_get_on_play">Play\'den yükle</string>
     <string name="review_open_app">Uygulamayı aç</string>
     <string name="review_review_on_play">Play\'de yorum yaz</string>
-    <string name="review_feedback_on_play">Play\'de yorum gönder</string>
+    <string name="review_feedback_on_play">Play\'de geri bildirim gönder</string>
     <string name="review_send_new_screenshot">Yeni görüntüyü gönder</string>
     <string name="review_send_proof">Kanıtı gönder</string>
     <string name="review_uploading">Görüntü gönderiliyor</string>
@@ -73,10 +73,10 @@
     </plurals>
     <string name="review_task_install_play">[b]Google Play[/b] sürümünü yükle. İlerlemen kayıtlı.</string>
     <string name="review_task_leave_private">[b]Google Play[/b]\'de [b]özel geri bildirim[/b] yaz.</string>
-    <string name="review_task_leave_review">[b]Google Play[/b]\'de [b]5 yıldız ve yorum[/b] ver.</string>
+    <string name="review_task_leave_review">[b]Google Play[/b]\'de [b]5 yıldız ver ve yorum yaz[/b].</string>
     <string name="review_task_leave_rating">[b]Google Play[/b]\'de [b]5 yıldız[/b] ver.</string>
     <string name="review_task_capture">Buraya dönmeden önce [b]yazdığının görüntüsünü al[/b].</string>
-    <string name="review_task_enable">Android\'in \"Kullanım verilerine erişim\" ayarında [b]TestTrack\'i etkinleştir[/b].</string>
+    <string name="review_task_enable">Android\'in \"Kullanım erişimi\" ayarında [b]TestTrack\'i etkinleştir[/b].</string>
     <string name="review_task_usage_done">[b]Süre tamam[/b]. İlerlemen kontrol ediliyor.</string>
     <string name="review_task_foreground">Uygulamayı [b]ön planda[/b] açık tut.</string>
 
@@ -105,9 +105,9 @@
     <string name="review_return_value_now">Şimdi</string>
     <string name="review_return_value_later">Sonra</string>
     <string name="review_return_value_another_day">Başka gün</string>
-    <string name="review_time_h_m">%1$dsa %2$ddk</string>
-    <string name="review_time_m_s">%1$ddk %2$dsn</string>
-    <string name="review_time_s">%1$dsn</string>
+    <string name="review_time_h_m">%1$d sa %2$d dk</string>
+    <string name="review_time_m_s">%1$d dk %2$d sn</string>
+    <string name="review_time_s">%1$d sn</string>
     <string name="review_time_tile_a11y">%1$s %2$s</string>
     <string name="review_return_from">Başlangıç: %1$s</string>
     <string name="review_return_opens">Açılış: %1$s</string>
@@ -147,7 +147,7 @@
         <item quantity="one">En az [b]%1$d saat[/b] sonra, [b]başka bir gün[/b] dön.</item>
         <item quantity="other">En az [b]%1$d saat[/b] sonra, [b]başka bir gün[/b] dön.</item>
     </plurals>
-    <string name="review_rules_half">Play\'de yorum kutusu yok mu? Buradan gönderilen geri bildirim [b]ücretin yarısını[/b] öder.</string>
+    <string name="review_rules_half">Play\'de yorum kutusu yok mu? Buradan gönderilen geri bildirim [b]yarı ücret[/b] kazandırır.</string>
     <string name="review_rules_half_title">Play\'de yorum kutusu yok</string>
     <plurals name="review_rules_after_open">
         <item quantity="one">[b]%1$d saat[/b] sonra Play\'de [b]5 yıldızlı yorum[/b] yaz.</item>
@@ -199,7 +199,7 @@
     <string name="review_holdcap_install_by">Son yükleme: %1$s</string>
 
     <!-- Giving a review up. -->
-    <string name="review_giveup_title">Bu yorumdan vazgeçilsin mi?</string>
+    <string name="review_giveup_title">Bu geri bildirimden vazgeçilsin mi?</string>
     <string name="review_giveup_confirm">Vazgeçiyorum</string>
     <string name="review_giveup_released">Yerin boşalır ve ücret verilmez.</string>
     <string name="review_giveup_slot_opens">Yerin başkalarına açılır. Aleyhine bir şey sayılmaz.</string>
@@ -213,7 +213,7 @@
     <string name="review_help_drop_ask">Hâlâ yüklenmiyor mu?</string>
     <string name="review_help_drop">Bırak</string>
     <string name="review_help_giveup_ask">Bitiremiyor musun?</string>
-    <string name="review_help_giveup">Yorumdan vazgeç</string>
+    <string name="review_help_giveup">Vazgeç</string>
 
     <!-- A review over without being sent. -->
     <string name="review_end_given_up">Bırakıldı</string>
@@ -228,17 +228,17 @@
     </plurals>
     <string name="review_end_not_finished_three">Üç gün içinde bitirilmedi</string>
     <string name="review_end_not_finished_day">Bir gün içinde bitirilmedi</string>
-    <string name="review_end_slot_back">Yer başkasına geçti</string>
+    <string name="review_end_slot_back">Yer başkalarına açıldı</string>
     <string name="review_not_paid">Ödenmedi</string>
 
     <!-- What happened to a review. -->
     <string name="review_outcome_reported">Geliştiriciye yüklenmediğini bildirdin. Aleyhine bir şey sayılmaz, yer geri verildi.</string>
-    <string name="review_outcome_request_removed">İstek kaldırıldı, bu yüzden bu yorum durdu. Aleyhine bir şey sayılmaz.</string>
-    <string name="review_outcome_member_removed">Geliştiricinin hesabı silindi, bu yüzden bu yorum durdu. Aleyhine bir şey sayılmaz.</string>
-    <string name="review_outcome_team">TestTrack yönetimi bu yorumu durdurdu. Aleyhine bir şey sayılmaz.</string>
+    <string name="review_outcome_request_removed">İstek kaldırıldı, bu yüzden geri bildirimin durdu. Aleyhine bir şey sayılmaz.</string>
+    <string name="review_outcome_member_removed">Geliştiricinin hesabı silindi, bu yüzden geri bildirimin durdu. Aleyhine bir şey sayılmaz.</string>
+    <string name="review_outcome_team">TestTrack yönetimi bu geri bildirimi durdurdu. Aleyhine bir şey sayılmaz.</string>
     <string name="review_outcome_gave_up">Bundan vazgeçtin. Yer başkasına geçti.</string>
-    <string name="review_outcome_submitted_live">Geliştiricide, istediği zaman onaylayabilir. Yanıt vermezse uygulamayı silme: bir gün sonra kontrol edip sana ödeme yaparız.</string>
-    <string name="review_outcome_submitted">Geliştiricide. Bir günü var, sonra kendiliğinden onaylanır.</string>
+    <string name="review_outcome_submitted_live">Karar geliştiricide, istediği zaman onaylayabilir. Yanıt vermezse uygulamayı silme: bir gün sonra kontrol edip sana ödeme yaparız.</string>
+    <string name="review_outcome_submitted">Karar geliştiricide. Bir günü var, sonra kendiliğinden onaylanır.</string>
     <string name="review_outcome_approved_live">Onaylandı. Tix senin. Yorumunun Google Play\'de sayılması için uygulamayı birkaç gün daha tut.</string>
     <string name="review_outcome_approved">Onaylandı. Tix senin.</string>
     <string name="review_outcome_disputed">Geliştirici reddetti. Bir kez itiraz edebilirsin, sonra TestTrack yönetimi karar verir.</string>
@@ -262,7 +262,7 @@
     </plurals>
     <string name="review_answer_button">İtiraz et</string>
     <string name="review_done">Tamam</string>
-    <string name="review_failed_title">Bu yorum açılamıyor</string>
+    <string name="review_failed_title">Bu geri bildirim açılamıyor</string>
 
     <!-- A sent review, shown as a chat thread. -->
     <string name="review_thread_first">İlk ekran görüntüsü</string>
@@ -301,10 +301,10 @@
         <item quantity="other">Play yorum kutusu göstermedi, bu yüzden ücret [b]%1$d tix[/b].</item>
     </plurals>
     <string name="review_half_pay_title">Yarı ücret</string>
-    <string name="review_thread_with_developer">Geliştiricide</string>
+    <string name="review_thread_with_developer">Karar geliştiricide</string>
     <string name="review_thread_any_time">İstediği zaman onaylayabilir.</string>
     <string name="review_thread_now_title">Şimdi ne olacak</string>
-    <string name="review_thread_with_developer_day">Geliştiricide, en fazla bir gün</string>
+    <string name="review_thread_with_developer_day">Karar geliştiricide, en fazla bir gün</string>
     <string name="review_thread_accepts_itself">Yanıt vermezse kendiliğinden onaylanır.</string>
 
     <!-- The sheet where the reviewer answers a refusal. -->
@@ -318,13 +318,13 @@
 
     <!-- Popup before Google Play opens. -->
     <string name="review_guide_title_live">Google Play\'de yorum yaz</string>
-    <string name="review_guide_title_closed">Google Play\'de yorum gönder</string>
+    <string name="review_guide_title_closed">Google Play\'de geri bildirim gönder</string>
     <string name="review_guide_note">Android, ekranı yakalamak için bir kez izin ister. Düğme engel olursa kenara sürükle.</string>
     <string name="review_guide_ok">Anladım</string>
     <string name="review_guide_opens">Uygulamanın Play sayfası açılır.</string>
     <string name="review_guide_rate">Puan ver ve yorumunu yaz.</string>
     <string name="review_guide_posted">Yayınlayınca mavi kamera düğmesine dokun.</string>
-    <string name="review_guide_testing">Test bölümünde geliştiriciye özel geri bildirim gönder.</string>
+    <string name="review_guide_testing">\"Geliştiriciye özel geri bildirim\" bölümünden geri bildirimini gönder.</string>
     <string name="review_guide_sent">Gönderince mavi kamera düğmesine dokun.</string>
     <string name="review_overlay_title">Kamera düğmesine izin ver</string>
     <string name="review_overlay_body">Google Play\'in üzerinde durur. \"Diğer uygulamaların üzerinde göster\" iznini aç, sonra geri dön.</string>
@@ -336,13 +336,13 @@
     <!-- The Send page. -->
     <string name="review_send_what_you_sent">Gönderdiğin</string>
     <string name="review_send_no_box_note">Yorum kutusu yok, yarı ücret</string>
-    <string name="review_send_no_box_more">Play sana yorum kutusu göstermiyor, o yüzden buradan gönderiyorsun. Ücreti [b]%1$s[/b] ve en az %2$s gerekiyor.</string>
+    <string name="review_send_no_box_more">Play sana yorum kutusu göstermiyor, o yüzden buradan gönderiyorsun. Ücreti [b]%1$s[/b], metin için alt sınır %2$s.</string>
     <plurals name="review_chars_or_more">
         <item quantity="one">%1$d+ karakter</item>
         <item quantity="other">%1$d+ karakter</item>
     </plurals>
     <string name="review_send_heading_new">Yeni ekran görüntün</string>
-    <string name="review_send_heading">Yorumun</string>
+    <string name="review_send_heading">Geri bildirimin</string>
     <string name="review_send_one_update">Bir güncelleme gönderebilirsin.</string>
     <string name="review_send_one_update_more">Geliştirici iki görüntüyü de görür. Reddederse yine bir kez itiraz edebilirsin.</string>
     <string name="review_send_one_update_title">Tek güncelleme</string>
@@ -387,7 +387,7 @@
         <item quantity="one">En az [b]%1$d karakter[/b].</item>
         <item quantity="other">En az [b]%1$d karakter[/b].</item>
     </plurals>
-    <string name="review_asks_focus">[b]Odak:[/b] %1$s</string>
+    <string name="review_asks_focus">[b]Özellikle:[/b] %1$s</string>
     <string name="review_asks_bubbles_heading">Geliştirici diyor ki</string>
     <string name="review_ready_label">Hazır yorum</string>
     <string name="review_ready_optional">İsteğe bağlı</string>
@@ -397,8 +397,8 @@
     <string name="review_suggested_body">[b]İsteğe bağlı[/b]. [b]Kendi deneyimine[/b] göre düzenle.</string>
     <string name="review_nobox_title">Play\'de yorum seçeneği yok mu?</string>
     <plurals name="review_nobox_body">
-        <item quantity="one">Buradan gönderilen geri bildirim onaylanırsa [b]%1$d tix[/b] ([b]yarı ücret[/b]) öder.</item>
-        <item quantity="other">Buradan gönderilen geri bildirim onaylanırsa [b]%1$d tix[/b] ([b]yarı ücret[/b]) öder.</item>
+        <item quantity="one">Buradan gönderdiğin geri bildirim onaylanırsa [b]%1$d tix[/b] ([b]yarı ücret[/b]) kazanırsın.</item>
+        <item quantity="other">Buradan gönderdiğin geri bildirim onaylanırsa [b]%1$d tix[/b] ([b]yarı ücret[/b]) kazanırsın.</item>
     </plurals>
     <string name="review_nobox_check">Çözümlere bak</string>
     <string name="review_ask_count_heading">Geri bildirim sayısı</string>
@@ -408,9 +408,9 @@
     <string name="review_ask_pay_a11y">Her geri bildirimin tix ücreti</string>
 
     <!-- Errors and short messages. -->
-    <string name="review_no_identity">Bu telefon kendini tanıtmıyor, bu yüzden buradan yazılan yorum sayılamaz.</string>
+    <string name="review_no_identity">Android bu telefonun kimliğini vermiyor, bu yüzden buradan yazılan geri bildirim sayılamaz.</string>
     <string name="review_offline_saved">Çevrimdışısın. Görüntün ve notun kayıtlı.</string>
-    <string name="review_save_failed">Yorumun kaydedilemedi. Birazdan tekrar dene.</string>
+    <string name="review_save_failed">Geri bildirimin kaydedilemedi. Birazdan tekrar dene.</string>
     <string name="review_refresh_failed">Bu sayfa yenilenemedi. Tekrar denemek için yeniden aç.</string>
     <string name="review_missing_screenshot">Ekran görüntün eksik. Tekrar ekle.</string>
     <string name="review_answer_over">İtiraz süresi doldu. Artık TestTrack yönetimi karar veriyor.</string>

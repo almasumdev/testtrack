@@ -5,9 +5,9 @@
 
     <!-- Headings over the parts of one crew's page. -->
     <string name="lobby_heading_your_app">Uygulaman</string>
-    <string name="lobby_heading_your_part">Senin payın</string>
+    <string name="lobby_heading_your_part">Senin görevin</string>
     <string name="lobby_heading_apps">Uygulamalar</string>
-    <string name="lobby_heading_your_nights">Gecelerin</string>
+    <string name="lobby_heading_your_nights">Günlerin</string>
     <string name="lobby_heading_does_it_install">Sende yükleniyor mu?</string>
     <string name="lobby_record_load_failed">Bu ekip yüklenemedi</string>
     <plurals name="lobby_decides">
@@ -27,8 +27,8 @@
     </plurals>
     <string name="lobby_filling_line">Ekip dolduğu gün, senin saatinle gece yarısı başlar. Diğerlerini şimdiden yükle, 1. gün sadece açman yeter.</string>
     <plurals name="lobby_meter_in">
-        <item quantity="one">%1$d içeride</item>
-        <item quantity="other">%1$d içeride</item>
+        <item quantity="one">%1$d ekipte</item>
+        <item quantity="other">%1$d ekipte</item>
     </plurals>
     <plurals name="lobby_meter_checked">
         <item quantity="one">%1$d kontrolde</item>
@@ -39,17 +39,17 @@
         <item quantity="one">%1$d yer</item>
         <item quantity="other">%1$d yer</item>
     </plurals>
-    <string name="lobby_chip_volunteer_from">%1$d. geceden itibaren gönüllü</string>
+    <string name="lobby_chip_volunteer_from">%1$d. günden itibaren gönüllü</string>
     <string name="lobby_starts_in">%1$s sonra başlıyor</string>
     <string name="lobby_starts_in_any_moment">Başlamak üzere</string>
     <plurals name="lobby_volunteer_wait_line">
         <item quantity="one">Senin saatinle gece yarısından önce %1$d uygulamayı yükle. O zamana kadar hiçbir şey sayılmaz.</item>
         <item quantity="other">Senin saatinle gece yarısından önce %1$d uygulamayı yükle. O zamana kadar hiçbir şey sayılmaz.</item>
     </plurals>
-    <string name="lobby_you_join_night">%1$d. gece katılıyorsun</string>
+    <string name="lobby_you_join_night">%1$d. gün katılıyorsun</string>
     <plurals name="lobby_nights_for_you">
-        <item quantity="one">Sana %1$d gece</item>
-        <item quantity="other">Sana %1$d gece</item>
+        <item quantity="one">Sana %1$d gün</item>
+        <item quantity="other">Sana %1$d gün</item>
     </plurals>
     <string name="lobby_chip_joining_day">%1$d. gün katılıyorsun</string>
     <string name="lobby_joining_line">Bu ekip çoktan başladı. İlk günün %1$d. gün, senin saatinle gece yarısından itibaren. Diğerlerini o zamana kadar yüklersen hiçbir gün aleyhine sayılmaz.</string>
@@ -68,14 +68,14 @@
 
     <!-- Your app's card before the start. -->
     <string name="lobby_chip_checking">Kontrolde</string>
-    <string name="lobby_chip_in">İçeride</string>
+    <string name="lobby_chip_in">Ekipte</string>
     <string name="lobby_app_checking">Play kontrol edemedi, üyeler deniyor.</string>
-    <string name="lobby_app_reported">Play onu testçi grubuna gösteriyor ama bir üye sorun yaşadı.</string>
-    <string name="lobby_app_shown_full">Play onu testçi grubuna gösteriyor. Ekip dolu, artık içeride kalır.</string>
-    <string name="lobby_app_shown">Play onu testçi grubuna gösteriyor.</string>
+    <string name="lobby_app_reported">Play uygulamanı testçi grubuna gösteriyor ama bir üye sorun yaşadı.</string>
+    <string name="lobby_app_shown_full">Play uygulamanı testçi grubuna gösteriyor. Ekip doldu, artık ekipte kalır.</string>
+    <string name="lobby_app_shown">Play uygulamanı testçi grubuna gösteriyor.</string>
     <string name="lobby_votes_so_far">Şu ana kadar %1$d Evet, %2$d Hayır.</string>
     <string name="lobby_check_sign_in">Girişin çalıştığından emin ol.</string>
-    <string name="lobby_one_more_report">Bir bildirim daha gelirse geri gönderilir. Girişin hâlâ çalıştığını kontrol et.</string>
+    <string name="lobby_one_more_report">Bir kişi daha sorun bildirirse geri gönderilir. Girişin hâlâ çalıştığını kontrol et.</string>
     <string name="lobby_take_back_out">Geri çek</string>
     <string name="lobby_taking_out">Çekiliyor</string>
     <plurals name="lobby_tix_come_back">
@@ -105,15 +105,15 @@
         <item quantity="one">%1$d tix\'in geri geliyor.</item>
         <item quantity="other">%1$d tix\'in geri geliyor.</item>
     </plurals>
-    <string name="lobby_placed_free">TestTrack yönetimi onu ücretsiz eklemişti, iade edilecek bir şey yok.</string>
+    <string name="lobby_placed_free">TestTrack yönetimi uygulamanı ücretsiz eklemişti, iade edilecek tix yok.</string>
     <plurals name="lobby_its_tix_refunded">
         <item quantity="one">%1$d tix\'i iade edildi.</item>
         <item quantity="other">%1$d tix\'i iade edildi.</item>
     </plurals>
-    <string name="lobby_seats_kept">Tur başlayınca yerler korunur, bu yüzden bunun tix\'i iade edilmez.</string>
+    <string name="lobby_seats_kept">Tur başlayınca yerler korunur, bu yüzden bu yerin tix\'i iade edilmez.</string>
 
     <!-- A crew's card in the list of crews. -->
-    <string name="lobby_row_count_in">%1$d/%2$d içeride</string>
+    <string name="lobby_row_count_in">%1$d/%2$d ekipte</string>
     <string name="lobby_row_taken_out">TestTrack yönetimi çıkardı</string>
     <string name="lobby_row_needs_fix">Uygulaman düzeltme istiyor</string>
     <string name="lobby_row_checking">Üyeler uygulamanı kontrol ediyor</string>
@@ -174,7 +174,7 @@
     <string name="lobby_private_cancel_invite_title">%1$s için davet iptal edilsin mi?</string>
     <string name="lobby_private_remove_title">%1$s kaldırılsın mı?</string>
     <string name="lobby_private_ask_again">Daha sonra tekrar isteyebilirsin.</string>
-    <string name="lobby_private_remove_body">%1$s artık %2$s uygulamasını test etmez ve geceleri bu listeden silinir.</string>
+    <string name="lobby_private_remove_body">%1$s artık %2$s uygulamasını test etmez ve açtığı günler bu listeden silinir.</string>
     <string name="lobby_private_cancel_invite">Daveti iptal et</string>
     <string name="lobby_private_keep">Kalsın</string>
     <string name="lobby_private_load_failed">Kendi testçilerin yüklenemedi</string>
@@ -183,8 +183,8 @@
     <string name="lobby_private_add_tester">Testçi ekle</string>
     <string name="lobby_private_testers_heading">Testçiler</string>
     <string name="lobby_private_only_you">Bunu sadece sen görürsün.</string>
-    <string name="lobby_private_grid_note">İçeride oldukları her gece, açmış olsun olmasın</string>
-    <string name="lobby_private_ends_tonight">Test, %1$s ekibiyle birlikte bu geceden sonra biter.</string>
+    <string name="lobby_private_grid_note">Testte oldukları her gün, uygulamayı açsalar da açmasalar da</string>
+    <string name="lobby_private_ends_tonight">Test, %1$s ekibiyle birlikte bugün biter.</string>
     <plurals name="lobby_private_ends_in">
         <item quantity="one">Test, %2$d gün sonra %1$s ekibiyle birlikte biter.</item>
         <item quantity="other">Test, %2$d gün sonra %1$s ekibiyle birlikte biter.</item>
@@ -205,10 +205,10 @@
     <string name="lobby_tester_left">Testi bıraktı</string>
     <string name="lobby_tester_ended">Test bitti</string>
     <string name="lobby_tester_removed">Kaldırıldı</string>
-    <string name="lobby_opened_tonight">Bu akşam açtı</string>
-    <string name="lobby_not_opened_tonight">Bu akşam açmadı</string>
+    <string name="lobby_opened_tonight">Bugün açtı</string>
+    <string name="lobby_not_opened_tonight">Bugün açmadı</string>
     <string name="lobby_tester_nobody">Şu an test eden yok</string>
-    <string name="lobby_tester_opened_of">Bu akşam %1$d/%2$d açtı</string>
+    <string name="lobby_tester_opened_of">Bugün %1$d/%2$d kişi açtı</string>
     <string name="lobby_add_title">Kendi testçini ekle</string>
     <string name="lobby_add_until">%1$s ekibi bitene kadar</string>
     <string name="lobby_add_email">E-posta</string>
@@ -228,7 +228,7 @@
     <string name="lobby_invite_title">%1$s test edilsin mi?</string>
     <string name="lobby_invite_subtitle_from">Gönderen: %1$s</string>
     <string name="lobby_invite_open_when">İstediğin zaman TestTrack\'ten aç.</string>
-    <string name="lobby_invite_only_owner">Açtığın geceleri [b]sadece %1$s görür[/b].</string>
+    <string name="lobby_invite_only_owner">Açtığın günleri [b]sadece %1$s görür[/b].</string>
     <string name="lobby_invite_no_rules">Tix yok, kural yok. İstediğin zaman bırak.</string>
     <string name="lobby_invite_ends_when">%1$s ekibi bitince sona erer.</string>
     <string name="lobby_invite_decline">Reddet</string>
@@ -246,16 +246,16 @@
     <string name="lobby_page_open_app">%1$s uygulamasını aç</string>
     <string name="lobby_page_install_app">%1$s uygulamasını yükle</string>
     <string name="lobby_page_stop_title">%1$s testi bırakılsın mı?</string>
-    <string name="lobby_page_stop_body">Açtığın geceler %1$s için kayıtlı kalır. Yeniden başlaması için yeni davet gerekir.</string>
+    <string name="lobby_page_stop_body">%1$s, açtığın günleri görmeye devam eder. Yeniden başlaması için yeni davet gerekir.</string>
     <string name="lobby_page_stop">Testi bırak</string>
     <string name="lobby_page_keep_testing">Teste devam et</string>
     <string name="lobby_page_stopped">Durdu</string>
-    <string name="lobby_night_of">Gece %1$d/%2$d</string>
+    <string name="lobby_night_of">Gün %1$d/%2$d</string>
     <plurals name="lobby_page_ends_in">
         <item quantity="one">%1$d gün sonra bitiyor</item>
         <item quantity="other">%1$d gün sonra bitiyor</item>
     </plurals>
-    <string name="lobby_page_ends_tonight">Bu geceden sonra bitiyor</string>
+    <string name="lobby_page_ends_tonight">Bugün bitiyor</string>
     <plurals name="lobby_page_counts_after">
         <item quantity="one">Ekipteki gibi, %1$d saniye ekranda kalınca açman sayılır. Görüntü alınmaz.</item>
         <item quantity="other">Ekipteki gibi, %1$d saniye ekranda kalınca açman sayılır. Görüntü alınmaz.</item>
@@ -264,15 +264,15 @@
     <string name="lobby_stopped_owner">%1$s için test durdu</string>
     <string name="lobby_stopped_crew_ended_sentence">%1$s ekibi bitti, test durdu.</string>
     <string name="lobby_stopped_owner_sentence">%1$s için test durdu.</string>
-    <string name="lobby_opened_none">Bu akşam aç, %1$s görsün. Başka kimse görmez.</string>
+    <string name="lobby_opened_none">Bugün aç, %1$s görsün. Başka kimse görmez.</string>
     <plurals name="lobby_opened_of">
-        <item quantity="one">%2$d geceden %1$d tanesinde açtın. Her birini %3$s görür, başka kimse görmez.</item>
-        <item quantity="other">%2$d geceden %1$d tanesinde açtın. Her birini %3$s görür, başka kimse görmez.</item>
+        <item quantity="one">%2$d günün %1$d gününde açtın. Her birini %3$s görür, başka kimse görmez.</item>
+        <item quantity="other">%2$d günün %1$d gününde açtın. Her birini %3$s görür, başka kimse görmez.</item>
     </plurals>
 
     <!-- Volunteers. -->
     <string name="lobby_vol_heading">Süren bir ekipte gönüllü ol</string>
-    <string name="lobby_vol_no_app_needed">Uygulama gerekmez. Her gece [b]%1$s[/b] kazan</string>
+    <string name="lobby_vol_no_app_needed">Uygulama gerekmez. Her gün [b]%1$s[/b] kazan</string>
     <plurals name="lobby_vol_spots">
         <item quantity="one">%1$d boş yer</item>
         <item quantity="other">%1$d boş yer</item>
@@ -287,65 +287,65 @@
     <string name="lobby_join_title">%1$s ekibinde gönüllü ol</string>
     <string name="lobby_join_subtitle">%1$s, %2$s</string>
     <plurals name="lobby_join_open_all">
-        <item quantity="one">[b]Her gece %1$d uygulamanın hepsini aç[/b], üyelerle aynı tur, görüntüler de dahil.</item>
-        <item quantity="other">[b]Her gece %1$d uygulamanın hepsini aç[/b], üyelerle aynı tur, görüntüler de dahil.</item>
+        <item quantity="one">[b]Her gün %1$d uygulamanın hepsini aç[/b], üyelerle aynı şekilde, görüntüler de dahil.</item>
+        <item quantity="other">[b]Her gün %1$d uygulamanın hepsini aç[/b], üyelerle aynı şekilde, görüntüler de dahil.</item>
     </plurals>
     <plurals name="lobby_join_pay">
-        <item quantity="one">[b]Tamamladığın her gece %1$d tix.[/b] %2$s</item>
-        <item quantity="other">[b]Tamamladığın her gece %1$d tix.[/b] %2$s</item>
+        <item quantity="one">[b]Tamamladığın her gün %1$d tix.[/b] %2$s</item>
+        <item quantity="other">[b]Tamamladığın her gün %1$d tix.[/b] %2$s</item>
     </plurals>
     <plurals name="lobby_join_most">
         <item quantity="one">Bu ekipte en fazla %1$d tix.</item>
         <item quantity="other">Bu ekipte en fazla %1$d tix.</item>
     </plurals>
-    <string name="lobby_join_miss">[b]Bir geceyi kaçırırsan çıkarsın.[/b] Tek bir uygulama açılmadan kalsa bile kaçırmış olursun.</string>
-    <string name="lobby_join_chat">Ekiple sohbet et. Sorun bildirme ve oylar üyelere özel.</string>
+    <string name="lobby_join_miss">[b]Bir günü kaçırırsan çıkarsın.[/b] Tek bir uygulama açılmadan kalsa bile kaçırmış olursun.</string>
+    <string name="lobby_join_chat">Ekiple sohbet et. Sorun bildirmek ve oy vermek üyelere özel.</string>
     <string name="lobby_join_leave">İstediğin zaman ayrıl. Kazandığın tix sende kalır.</string>
-    <string name="lobby_join_first_night">İlk gecen [b]%1$d. gece[/b], senin saatinle gece yarısından itibaren. Uygulamaları o zamana kadar yükle.</string>
+    <string name="lobby_join_first_night">İlk günün [b]%1$d. gün[/b], senin saatinle gece yarısından itibaren. Uygulamaları o zamana kadar yükle.</string>
     <string name="lobby_vol_card_title">Gönüllülük</string>
     <plurals name="lobby_vol_card_pay">
-        <item quantity="one">Tamamladığın her gece %1$d tix</item>
-        <item quantity="other">Tamamladığın her gece %1$d tix</item>
+        <item quantity="one">Tamamladığın her gün %1$d tix</item>
+        <item quantity="other">Tamamladığın her gün %1$d tix</item>
     </plurals>
     <string name="lobby_vol_leave">Ayrıl</string>
     <plurals name="lobby_vol_stat_nights_done">
-        <item quantity="one">gece tamam</item>
-        <item quantity="other">gece tamam</item>
+        <item quantity="one">gün tamam</item>
+        <item quantity="other">gün tamam</item>
     </plurals>
     <plurals name="lobby_vol_stat_nights_to_go">
-        <item quantity="one">gece kaldı</item>
-        <item quantity="other">gece kaldı</item>
+        <item quantity="one">gün kaldı</item>
+        <item quantity="other">gün kaldı</item>
     </plurals>
     <string name="lobby_vol_stat_earned">kazanılan</string>
-    <string name="lobby_vol_stat_earned_kept">kazanıldı, sende</string>
-    <string name="lobby_vol_out_chip">Dışarıda</string>
+    <string name="lobby_vol_stat_earned_kept">kazandın, sende</string>
+    <string name="lobby_vol_out_chip">Çıkarıldın</string>
     <string name="lobby_vol_out_title">%1$s ekibinden çıkarıldın</string>
-    <string name="lobby_vol_night_missed">%1$d. gece tamamlanmadı.</string>
-    <string name="lobby_vol_a_night_missed">Bir gece tamamlanmadı.</string>
+    <string name="lobby_vol_night_missed">%1$d. gün tamamlanmadı.</string>
+    <string name="lobby_vol_a_night_missed">Bir gün tamamlanmadı.</string>
     <string name="lobby_vol_closed_chip">Yer kapandı</string>
     <string name="lobby_vol_closed_title">%1$s ekibindeki gönüllü yerin kapandı</string>
-    <string name="lobby_vol_closed_line">Bir uygulama tura geri döndü. Tamamladığın gecelerin tix\'i verildi.</string>
+    <string name="lobby_vol_closed_line">Bir uygulama tura geri döndü. Tamamladığın günlerin tix\'i verildi.</string>
     <string name="lobby_vol_removed_title">TestTrack yönetimi seni %1$s ekibinden çıkardı</string>
     <string name="lobby_vol_left_chip">Ayrıldın</string>
     <string name="lobby_vol_left_title">%1$s ekibinden ayrıldın</string>
-    <string name="lobby_vol_nights_paid">Tamamladığın gecelerin tix\'i verildi.</string>
+    <string name="lobby_vol_nights_paid">Tamamladığın günlerin tix\'i verildi.</string>
     <string name="lobby_vol_find_another">Başka ekip bul</string>
-    <string name="lobby_vol_one_miss">Gönüllüler bir gece kaçırınca çıkar, bu yüzden %1$s ekibi seni geri alamaz.</string>
+    <string name="lobby_vol_one_miss">Gönüllüler bir gün kaçırınca çıkar, bu yüzden %1$s ekibi seni geri alamaz.</string>
     <string name="lobby_vol_not_again">%1$s ekibinde tekrar gönüllü olamazsın.</string>
     <string name="lobby_vol_tile_ended">Artık burada gönüllü değilsin</string>
     <plurals name="lobby_vol_tile_paid">
-        <item quantity="one">Gönüllüsün, gecesi %1$d tix</item>
-        <item quantity="other">Gönüllüsün, gecesi %1$d tix</item>
+        <item quantity="one">Gönüllüsün, günlük %1$d tix</item>
+        <item quantity="other">Gönüllüsün, günlük %1$d tix</item>
     </plurals>
     <string name="lobby_stint_out">Çıkarıldın</string>
     <string name="lobby_stint_removed">TestTrack yönetimi seni çıkardı</string>
     <string name="lobby_stint_released">Bir uygulama dönünce yerin kapandı</string>
     <string name="lobby_stint_done">Sonuna kadar gönüllü oldun</string>
-    <string name="lobby_stint_left_early">İlk gecenden önce ayrıldın</string>
-    <string name="lobby_stint_left_after">%1$d. geceden sonra ayrıldın</string>
+    <string name="lobby_stint_left_early">İlk gününden önce ayrıldın</string>
+    <string name="lobby_stint_left_after">%1$d. günden sonra ayrıldın</string>
     <string name="lobby_stint_dates_same_month">%1$s – %2$d</string>
     <string name="lobby_stint_dates">%1$s – %2$s</string>
     <string name="lobby_vol_cant_now">Şu an gönüllü olamazsın.</string>
-    <string name="lobby_vol_no_phone_id">Bu telefon kendini tanıtmıyor, bu yüzden gönüllü olamaz.</string>
+    <string name="lobby_vol_no_phone_id">Android bu telefonun kimliğini vermiyor, bu yüzden bu telefonla gönüllü olamazsın.</string>
     <string name="lobby_vol_one_at_a_time">Şimdilik aynı anda tek bir ekipte gönüllü olabilirsin.</string>
 </resources>

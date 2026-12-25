@@ -20,8 +20,8 @@
         <item quantity="other">%1$d tix</item>
     </plurals>
     <plurals name="common_nights">
-        <item quantity="one">%1$d gece</item>
-        <item quantity="other">%1$d gece</item>
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
     </plurals>
     <plurals name="common_days">
         <item quantity="one">%1$d gün</item>
@@ -62,12 +62,12 @@
 
     <!-- Time left, in short units. -->
     <string name="common_due_now">Süre doldu</string>
-    <string name="common_time_days">%1$dg</string>
-    <string name="common_time_days_hours">%1$dg %2$dsa</string>
-    <string name="common_time_hours">%1$dsa</string>
-    <string name="common_time_minutes">%1$ddk</string>
+    <string name="common_time_days">%1$d gün</string>
+    <string name="common_time_days_hours">%1$d gün %2$d sa</string>
+    <string name="common_time_hours">%1$d sa</string>
+    <string name="common_time_minutes">%1$d dk</string>
     <string name="common_time_left">%1$s kaldı</string>
-    <string name="common_time_left_to_answer">Yanıt için %1$s kaldı</string>
+    <string name="common_time_left_to_answer">İtiraz için %1$s kaldı</string>
 
     <!-- Days by name. -->
     <string name="common_today">Bugün</string>

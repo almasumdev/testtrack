@@ -17,22 +17,22 @@
     <string name="run_tile_reported_not_installed">Bildirildi, yüklü değil</string>
     <string name="run_tile_reported_needs_play">Bildirildi, Play sürümü gerek</string>
     <string name="run_tile_reported_needs_update">Bildirildi, güncelleme gerek</string>
-    <string name="run_tile_reported_tonight">Bu gece için bildirildi</string>
+    <string name="run_tile_reported_tonight">Bugün için bildirildi</string>
     <string name="run_tile_play_required">Play sürümü gerekli</string>
     <string name="run_tile_not_installed">Yüklü değil</string>
     <string name="run_tile_outside_play">Bu kopya Google Play dışından yüklenmiş. Testlerin sayılması için Play sürümünü yükle.</string>
     <string name="run_tile_update_required">Güncelleme gerekli</string>
     <string name="run_tile_update_available">Güncelleme var</string>
-    <string name="run_tile_upload_waiting">Yükleme bekliyor</string>
-    <string name="run_tile_upload_failed">Yüklenemedi</string>
+    <string name="run_tile_upload_waiting">Görüntü bekliyor</string>
+    <string name="run_tile_upload_failed">Görüntü gönderilemedi</string>
     <string name="run_tile_uploading_shot">Görüntü gönderiliyor</string>
     <string name="run_tile_upload_late_why">Ekran görüntün bu telefonda kayıtlı ve 3 saatten uzun süredir bekliyor. Bu testi tamamlamak için tekrar gönder.</string>
     <string name="run_tile_upload_failed_why">Ekran görüntün bu telefonda kayıtlı. Bu testi tamamlamak için tekrar dene.</string>
     <string name="run_tile_upload_going_why">Gönderim bitince bu test sayılacak.</string>
     <string name="run_tile_shot_needed">Ekran görüntüsü gerek</string>
     <string name="run_shot_saved_why">Uygulamada geçirdiğin süre kaydedildi. Testin sayılması için ekran görüntüsü ekle.</string>
-    <string name="run_tile_opened">Bu akşam açıldı</string>
-    <string name="run_tile_optional">Bu akşam isteğe bağlı</string>
+    <string name="run_tile_opened">Bugün açıldı</string>
+    <string name="run_tile_optional">Bugün isteğe bağlı</string>
     <string name="run_tile_ready">Teste hazır</string>
     <string name="run_tile_feedback_overdue">Geri bildirim gecikti</string>
     <string name="run_tile_feedback_why">Testin sayılabilmesi için Google Play\'de özel geri bildirim yaz.</string>
@@ -41,11 +41,11 @@
     <string name="run_tile_picture_retry_why">Geri bildirim görüntün bu telefonda kayıtlı. Göndermek için tekrar dene.</string>
     <string name="run_tile_uploading_picture">Görüntü gönderiliyor</string>
     <string name="run_tile_private_overdue">Özel geri bildirim gecikti</string>
-    <string name="run_tile_private_by">Özel geri bildirim: [b]son gece %1$d.[/b]</string>
+    <string name="run_tile_private_by">Özel geri bildirim: [b]en geç %1$d. gün[/b]</string>
 
     <!-- The row of small app icons. -->
-    <string name="run_icons_said">Bu akşamki uygulamalar: %1$s, %2$s, %3$s.</string>
-    <string name="run_icons_said_out">Bu akşamki uygulamalar: %1$s, %2$s, %3$s, %4$s.</string>
+    <string name="run_icons_said">Bugünkü uygulamalar: %1$s, %2$s, %3$s.</string>
+    <string name="run_icons_said_out">Bugünkü uygulamalar: %1$s, %2$s, %3$s, %4$s.</string>
     <plurals name="run_icons_opened">
         <item quantity="one">%1$d açıldı</item>
         <item quantity="other">%1$d açıldı</item>
@@ -66,41 +66,41 @@
     <!-- A newer version of an app is out. -->
     <string name="run_update_named_now">%1$s, %2$s sürümünü yayınladı. Eski sürümü açmak artık sayılmıyor, açmadan önce güncelle.</string>
     <string name="run_update_new_now">%1$s yeni bir sürüm yayınladı. Eski sürümü açmak artık sayılmıyor, açmadan önce güncelle.</string>
-    <string name="run_update_named_until">%1$s, %2$s sürümünü yayınladı. Sendeki sürüm şu ana kadar sayılır: %3$s. Sonrasında sadece yenisi sayılır.</string>
-    <string name="run_update_new_until">%1$s yeni bir sürüm yayınladı. Sendeki sürüm şu ana kadar sayılır: %2$s. Sonrasında sadece yenisi sayılır.</string>
+    <string name="run_update_named_until">%1$s, %2$s sürümünü yayınladı. Sendeki sürüm şimdilik sayılıyor, son saat: %3$s. Sonrasında sadece yenisi sayılır.</string>
+    <string name="run_update_new_until">%1$s yeni bir sürüm yayınladı. Sendeki sürüm şimdilik sayılıyor, son saat: %2$s. Sonrasında sadece yenisi sayılır.</string>
 
     <!-- Used in more than one place below. -->
     <string name="run_view_crew">Ekibi gör</string>
     <string name="run_open_app">%1$s uygulamasını aç</string>
-    <string name="run_nights_done">Gecelerin tamamlandı</string>
-    <string name="run_miss_tonight_too">Bu akşamı da kaçırırsan uygulaman bu ekipten çıkar.</string>
-    <string name="run_no_need_tonight">Bu gece onu açman gerekmiyor.</string>
+    <string name="run_nights_done">Günlerin tamamlandı</string>
+    <string name="run_miss_tonight_too">Bugünü de kaçırırsan uygulaman bu ekipten çıkar.</string>
+    <string name="run_no_need_tonight">Bugün bunu açman gerekmiyor.</string>
     <plurals name="run_tix_earned">
         <item quantity="one">%1$d tix kazandın</item>
         <item quantity="other">%1$d tix kazandın</item>
     </plurals>
-    <string name="run_summary_tonight">Bu akşam</string>
-    <string name="run_summary_guide">Gece rehberi</string>
+    <string name="run_summary_tonight">Bugün</string>
+    <string name="run_summary_guide">Günlük rehber</string>
     <plurals name="run_summary_left_caption">
-        <item quantity="one">uygulama kaldı bu akşam</item>
-        <item quantity="other">uygulama kaldı bu akşam</item>
+        <item quantity="one">bugün kalan uygulama</item>
+        <item quantity="other">bugün kalan uygulama</item>
     </plurals>
     <string name="run_summary_completed">tamam</string>
     <string name="run_summary_opened">açıldı</string>
-    <string name="run_summary_nothing_more">Başka borcun yok</string>
+    <string name="run_summary_nothing_more">Başka açman gereken yok</string>
     <plurals name="run_summary_apps_left">
         <item quantity="one">%1$d uygulama kaldı</item>
         <item quantity="other">%1$d uygulama kaldı</item>
     </plurals>
-    <string name="run_summary_nothing_tonight">Bu akşam açman gereken yok</string>
-    <string name="run_summary_done_tonight">Bu akşamlık tamamsın</string>
+    <string name="run_summary_nothing_tonight">Bugün açman gereken yok</string>
+    <string name="run_summary_done_tonight">Bugünlük tamamsın</string>
     <string name="run_summary_closes">Tüm üyeler bitirince ekip kapanır.</string>
     <string name="run_summary_out">Uygulaman artık bu turlarda değil.</string>
     <string name="run_summary_crews_to_go">%1$s, %2$s kaldı</string>
     <string name="run_summary_per_app">Uygulama başı %1$d sn</string>
     <plurals name="run_summary_nights_left">
-        <item quantity="one">%1$d gece kaldı</item>
-        <item quantity="other">%1$d gece kaldı</item>
+        <item quantity="one">%1$d gün kaldı</item>
+        <item quantity="other">%1$d gün kaldı</item>
     </plurals>
     <string name="run_summary_run_all">Hepsini aç</string>
     <plurals name="run_summary_run_all_ready">
@@ -114,8 +114,8 @@
         <item quantity="one">%1$d saniye</item>
         <item quantity="other">%1$d saniye</item>
     </plurals>
-    <string name="run_guide_setup">[b]Google Play[/b]\'den yükle, [b]kullanım erişimine[/b] izin ver ve tur için [b]ekran paylaşımını[/b] onayla.</string>
-    <string name="run_guide_midnight">Bu akşam açman gerekenleri [b]kendi saatinle gece yarısından[/b] önce bitir. Bekleyen görüntüler otomatik olarak tekrar gönderilir.</string>
+    <string name="run_guide_setup">[b]Google Play[/b]\'den yükle, [b]kullanım erişimine[/b] izin ver ve test için [b]ekran paylaşımını[/b] onayla.</string>
+    <string name="run_guide_midnight">Bugün açman gerekenleri [b]kendi saatinle gece yarısından[/b] önce bitir. Bekleyen görüntüler otomatik olarak tekrar gönderilir.</string>
     <string name="run_guide_done">Tamam</string>
 
     <!-- Run tab, "Updates". -->
@@ -191,33 +191,33 @@
     <string name="run_attention_mixed_title">İlgi bekleyen uygulamalar</string>
     <string name="run_attention_ready">Bu uygulamalar teste hazır.</string>
     <string name="run_installs_title">Yüklenecek uygulamalar</string>
-    <string name="run_installs_ready">Bu uygulamaların hepsi hazır. Bu akşamki teste devam edebilirsin.</string>
+    <string name="run_installs_ready">Bu uygulamaların hepsi hazır. Bugünkü teste devam edebilirsin.</string>
     <string name="run_installs_get_play">Google Play sürümünü yükle</string>
     <string name="run_installs_missing">Henüz telefonunda yok</string>
 
     <!-- A crew's card. -->
-    <string name="run_row_night">Gece %1$d/%2$d</string>
+    <string name="run_row_night">Gün %1$d/%2$d</string>
     <string name="run_row_out">Çıkarıldın</string>
     <string name="run_row_starts_in">%1$s sonra başlıyor</string>
     <string name="run_row_starts_any_moment">Başlamak üzere</string>
     <string name="run_row_app_out">Uygulaman çıkarıldı</string>
-    <string name="run_row_done_tonight">Bu akşamlık tamam</string>
+    <string name="run_row_done_tonight">Bugünlük tamam</string>
     <plurals name="run_row_apps_left">
-        <item quantity="one">Bu akşam %1$d uygulama kaldı</item>
-        <item quantity="other">Bu akşam %1$d uygulama kaldı</item>
+        <item quantity="one">Bugün %1$d uygulama kaldı</item>
+        <item quantity="other">Bugün %1$d uygulama kaldı</item>
     </plurals>
     <plurals name="run_row_opened_yours">
-        <item quantity="one">%2$d üyeden %1$d tanesi seninkini açtı</item>
-        <item quantity="other">%2$d üyeden %1$d tanesi seninkini açtı</item>
+        <item quantity="one">%1$d/%2$d üye seninkini açtı</item>
+        <item quantity="other">%1$d/%2$d üye seninkini açtı</item>
     </plurals>
-    <string name="run_row_missed">Dünü kaçırdın. Uygulaman ekipte kalsın diye bu akşam bitir.</string>
+    <string name="run_row_missed">Dünü kaçırdın. Uygulaman ekipte kalsın diye bugün bitir.</string>
 
     <!-- The big card about tonight. -->
-    <string name="run_hero_was_last">Bu son geceydi.</string>
+    <string name="run_hero_was_last">Bu son gündü.</string>
     <string name="run_hero_day_begins">%1$d. gün, senin saatinle gece yarısı başlıyor.</string>
-    <string name="run_hero_nothing_tonight">Bu akşam açılacak bir şey yok.</string>
+    <string name="run_hero_nothing_tonight">Bugün açılacak bir şey yok.</string>
     <string name="run_hero_no_misses">Kaçırdığın gün yok.</string>
-    <string name="run_hero_owe_nothing">Bu akşam açman gereken bir şey yok, yani kaçıramazsın.</string>
+    <string name="run_hero_owe_nothing">Bugün açman gereken bir şey yok, yani günü kaçıramazsın.</string>
     <plurals name="run_hero_all_opened">
         <item quantity="one">%1$d uygulamanın hepsi açıldı.</item>
         <item quantity="other">%1$d uygulamanın hepsi açıldı.</item>
@@ -232,21 +232,21 @@
         <item quantity="one">Kendi saatinle gece yarısına kadar %1$d uygulamanın hepsini bitir. Biri açılmadan kalırsa çıkarsın.</item>
         <item quantity="other">Kendi saatinle gece yarısına kadar %1$d uygulamanın hepsini bitir. Biri açılmadan kalırsa çıkarsın.</item>
     </plurals>
-    <string name="run_hero_last_tonight">Bu gece son gece.</string>
+    <string name="run_hero_last_tonight">Bugün son gün.</string>
     <plurals name="run_hero_chip_missed">
-        <item quantity="one">%1$d. gün, %2$d kaçırma</item>
-        <item quantity="other">%1$d. gün, %2$d kaçırma</item>
+        <item quantity="one">%1$d. gün, kaçırılan: %2$d</item>
+        <item quantity="other">%1$d. gün, kaçırılan: %2$d</item>
     </plurals>
     <string name="run_hero_chip_day">Gün %1$d/%2$d</string>
-    <string name="run_hero_optional">Bu akşam isteğe bağlı</string>
-    <string name="run_hero_done">Bu akşam tamam</string>
+    <string name="run_hero_optional">Bugün isteğe bağlı</string>
+    <string name="run_hero_done">Bugün tamam</string>
     <plurals name="run_hero_left_tonight">
-        <item quantity="one">Bu akşam %1$d kaldı</item>
-        <item quantity="other">Bu akşam %1$d kaldı</item>
+        <item quantity="one">Bugün %1$d kaldı</item>
+        <item quantity="other">Bugün %1$d kaldı</item>
     </plurals>
     <plurals name="run_hero_nights_done">
-        <item quantity="one">%1$d gece tamam</item>
-        <item quantity="other">%1$d gece tamam</item>
+        <item quantity="one">%1$d gün tamam</item>
+        <item quantity="other">%1$d gün tamam</item>
     </plurals>
     <plurals name="run_hero_days_done">
         <item quantity="one">%1$d gün tamam</item>
@@ -269,11 +269,11 @@
         <item quantity="other">Telefondaki %1$d uygulamayı aç</item>
     </plurals>
     <plurals name="run_hero_chip_nights">
-        <item quantity="one">%1$d/%2$d gece</item>
-        <item quantity="other">%1$d/%2$d gece</item>
+        <item quantity="one">%1$d/%2$d gün</item>
+        <item quantity="other">%1$d/%2$d gün</item>
     </plurals>
     <string name="run_hero_finished">Sen bitirdin</string>
-    <string name="run_hero_finished_why">Gecelerin tamamlandı. Diğer herkes bitirince ekip kapanır.</string>
+    <string name="run_hero_finished_why">Günlerin tamamlandı. Diğer herkes bitirince ekip kapanır.</string>
     <string name="run_hero_nothing_to_open">Açılacak bir şey yok</string>
 
     <!-- The app owner's card. -->
@@ -284,14 +284,14 @@
     <string name="run_tools_play_and_crew">Play\'de %1$s, ekipte %2$s</string>
     <string name="run_tools_update">Güncelleme</string>
     <string name="run_tools_notify">Haber ver</string>
-    <string name="run_tools_down">Bu gece kapalı</string>
-    <string name="run_tools_down_on">Bu gece açık</string>
+    <string name="run_tools_down">Bugün çalışmıyor</string>
+    <string name="run_tools_down_on">İşaretli</string>
     <string name="run_tools_down_none">Hak kalmadı</string>
-    <string name="run_tools_down_turn_on">Etkinleştir</string>
+    <string name="run_tools_down_turn_on">İşaretle</string>
     <string name="run_tools_update_explain">Güncelleme, ekibine Google Play\'de yeni bir sürüm olduğunu bildirir. Yüklemek için 24 saatleri olur.</string>
     <plurals name="run_tools_down_explain">
-        <item quantity="one">\"Bu gece kapalı\" açıkken kimsenin uygulamanı bu gece açması gerekmez. Her turda %1$d hakkın var.</item>
-        <item quantity="other">\"Bu gece kapalı\" açıkken kimsenin uygulamanı bu gece açması gerekmez. Her turda %1$d hakkın var.</item>
+        <item quantity="one">\"Bugün çalışmıyor\" işaretliyken bugün kimsenin uygulamanı açması gerekmez. Her turda %1$d hakkın var.</item>
+        <item quantity="other">\"Bugün çalışmıyor\" işaretliyken bugün kimsenin uygulamanı açması gerekmez. Her turda %1$d hakkın var.</item>
     </plurals>
 
     <!-- The sheet of one app in a crew. -->
@@ -309,13 +309,13 @@
         <item quantity="other">Nedenini yaz. %1$d \"Hayır\" yanıtı uygulamayı %2$s adlı sahibine geri gönderir.</item>
     </plurals>
     <string name="run_sheet_reported">Sorun bildirdin</string>
-    <string name="run_sheet_reported_before_run">Yazdıkların sahibine ulaştı. Tur başladığında hâlâ çalışmıyorsa o gece bildir.</string>
+    <string name="run_sheet_reported_before_run">Yazdıkların sahibine ulaştı. Tur başladığında hâlâ çalışmıyorsa o gün bildir.</string>
     <string name="run_sheet_owner_has">Yazdıkların sahibine ulaştı.</string>
-    <string name="run_sheet_not_against">Bu gece aleyhine sayılmaz.</string>
+    <string name="run_sheet_not_against">Bugün aleyhine sayılmaz.</string>
     <string name="run_sheet_report_problem">Sorun bildir</string>
     <string name="run_sheet_problem_install">Yüklenmiyor, çöküyor veya giriş başarısız</string>
     <string name="run_sheet_problem_run">Açılmıyor veya giriş başarısız.</string>
-    <string name="run_sheet_stops_counting">Bu gece artık aleyhine sayılmaz.</string>
+    <string name="run_sheet_stops_counting">Bugün artık aleyhine sayılmaz.</string>
 
     <!-- Pictures not arrived. -->
     <plurals name="run_due_sending">
@@ -333,10 +333,10 @@
         <item quantity="other">%1$d görüntü eksik</item>
     </plurals>
     <string name="run_due_needs">%1$s için görüntü gerekiyor</string>
-    <string name="run_due_needs_why">Açtın ama görüntüsü kaydedilmedi. Bu gece sayılsın diye şimdi bir tane al veya telefonundan seç.</string>
+    <string name="run_due_needs_why">Açtın ama görüntüsü kaydedilmedi. Bugün sayılsın diye şimdi bir tane al veya telefonundan seç.</string>
     <string name="run_due_open_again">Tekrar aç</string>
     <string name="run_due_pick">Görüntü seç</string>
-    <string name="run_due_picked_note">Seçtiğin görüntü sahibine elle eklenmiş olarak görünür.</string>
+    <string name="run_due_picked_note">Seçtiğin görüntü, uygulamanın sahibine elle eklenmiş olarak görünür.</string>
 
     <!-- The dialog before a night's round. -->
     <string name="run_asks_title">Her uygulamanın görüntüsü</string>
@@ -350,7 +350,7 @@
 
     <!-- A crew member's picture. -->
     <string name="run_picture_open">Görüntüyü aç</string>
-    <string name="run_picture_title">%1$d. gece, %2$s</string>
+    <string name="run_picture_title">%1$d. gün, %2$s</string>
     <plurals name="run_picture_opened_at_for">
         <item quantity="one">%1$s uygulaması saat %2$s açıldı, %3$d saniye kullanıldı.</item>
         <item quantity="other">%1$s uygulaması saat %2$s açıldı, %3$d saniye kullanıldı.</item>

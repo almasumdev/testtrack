@@ -19,15 +19,15 @@
         <item quantity="other">%1$d boş yer</item>
     </plurals>
     <string name="cpage_standing_filling">Doluyor, %1$d/%2$d</string>
-    <string name="cpage_standing_nights_done">Gecelerin tamamlandı</string>
+    <string name="cpage_standing_nights_done">Günlerin tamamlandı</string>
     <string name="cpage_standing_day">Gün %1$d/%2$d</string>
     <plurals name="cpage_standing_finished">
         <item quantity="one">%1$d günde bitti</item>
         <item quantity="other">%1$d günde bitti</item>
     </plurals>
     <string name="cpage_wait_any_moment">birazdan</string>
-    <string name="cpage_wait_hours_minutes">%1$dsa %2$ddk</string>
-    <string name="cpage_done_title">Bu akşam tamam</string>
+    <string name="cpage_wait_hours_minutes">%1$d sa %2$d dk</string>
+    <string name="cpage_done_title">Bugün tamam</string>
     <string name="cpage_done_day">Gün %1$d/%2$d</string>
 
     <!-- Private feedback dialog. -->
@@ -37,7 +37,7 @@
     <string name="cpage_not_now">Şimdi değil</string>
     <string name="cpage_feedback_use_saved">Kayıtlıdan seç</string>
     <string name="cpage_feedback_step_start">Başla\'ya dokun ve ekran paylaşımına izin ver.</string>
-    <string name="cpage_feedback_step_write">Play\'de Özel geri bildirim gönder\'e dokunup yaz.</string>
+    <string name="cpage_feedback_step_write">Play\'de \"Geliştiriciye özel geri bildirim\" altındaki Geri bildirim yaz\'a dokun ve yaz.</string>
     <string name="cpage_feedback_step_camera">Göndermeden önce yuvarlak kamera düğmesine dokun.</string>
     <string name="cpage_feedback_hide">Bir daha gösterme</string>
     <string name="cpage_send">Gönder</string>
@@ -46,21 +46,21 @@
     <!-- Update blocked dialog. -->
     <string name="cpage_update_blocked_title">Ekibe henüz haber verilemiyor</string>
     <string name="cpage_ok">Tamam</string>
-    <string name="cpage_update_not_installed">Önce uygulamanı bu telefona Google Play\'den yükle. Kapalı testinde olduğun için Play\'de sana hazır.</string>
+    <string name="cpage_update_not_installed">Önce uygulamanı bu telefona Google Play\'den yükle. Kendi kapalı testinde olduğun için Play\'de görebilirsin.</string>
     <string name="cpage_update_sideloaded">Önce yeni sürümü bu telefona Google Play\'den yükle. Android Studio\'dan veya dosyadan alınan kopya sayılmaz.</string>
     <string name="cpage_update_not_newer">Ekipte bu sürüm zaten var. Play\'de daha yeni bir sürüm yayınla, bu telefona Play\'den yükle, sonra Güncelleme için Haber ver\'e dokun.</string>
     <string name="cpage_update_told">Ekibe haber verildi. Güncellemek için 24 saatleri var.</string>
     <string name="cpage_feedback_already">Bu uygulamanın zaten bir geri bildirim görüntüsü var.</string>
 
     <!-- Mark down dialog. -->
-    <string name="cpage_down_title">Uygulaman bu gece kapalı sayılsın mı?</string>
-    <string name="cpage_down_body">Bu gece kimsenin onu açması gerekmez. Sana Google\'ın 14 gecesinden birine mal olur. Her turda %1$d hakkın var.</string>
-    <string name="cpage_down_confirm">Kapalı say</string>
-    <string name="cpage_down_keep">Açık kalsın</string>
+    <string name="cpage_down_title">Uygulaman bugün çalışmıyor diye işaretlensin mi?</string>
+    <string name="cpage_down_body">Bugün kimsenin onu açması gerekmez. Google\'ın istediği 14 günden biri gider. Her turda %1$d hakkın var.</string>
+    <string name="cpage_down_confirm">İşaretle</string>
+    <string name="cpage_down_keep">Vazgeç</string>
 
     <!-- Appeal sheet. -->
-    <string name="cpage_appeal_title">%1$s için geri alınma talebi</string>
-    <string name="cpage_appeal_subtitle">Kaçırdığın gecelerde ne olduğunu TestTrack yönetimine anlat. Genelde bir gün içinde yanıt verirler.</string>
+    <string name="cpage_appeal_title">%1$s için geri alma talebi</string>
+    <string name="cpage_appeal_subtitle">Kaçırdığın günlerde ne olduğunu TestTrack yönetimine anlat. Genelde bir gün içinde yanıt verirler.</string>
     <string name="cpage_appeal_field">Ne oldu</string>
 
     <!-- The owner's card when their app was taken out. -->
@@ -85,7 +85,7 @@
 
     <!-- Loading, read aloud. -->
     <string name="cpage_loading_open">Açık ekip yükleniyor</string>
-    <string name="cpage_loading_tonight">Bu akşam yükleniyor</string>
+    <string name="cpage_loading_tonight">Bugünün uygulamaları yükleniyor</string>
     <string name="cpage_loading_crews">Ekiplerin yükleniyor</string>
     <string name="cpage_loading_finished">Biten ekipler yükleniyor</string>
     <string name="cpage_loading_crew">Ekip yükleniyor</string>
@@ -105,7 +105,7 @@
 
     <!-- Dialogs on the crew page. -->
     <string name="cpage_withdraw_title">Bildirimin geri alınsın mı?</string>
-    <string name="cpage_withdraw_body">%1$s bu akşam test edeceklerin listesine geri döner.</string>
+    <string name="cpage_withdraw_body">%1$s bugün test edeceklerin listesine geri döner.</string>
     <string name="cpage_withdraw_confirm">Geri al</string>
     <string name="cpage_takeout_title">%1$s çıkarılsın mı?</string>
     <string name="cpage_takeout_free">Ücretsiz eklenmişti, bu yüzden tix geri gelmez. İstediğin zaman yeniden bir ekibe ekleyebilirsin.</string>
@@ -115,13 +115,13 @@
     </plurals>
     <string name="cpage_takeout_confirm">Çıkar</string>
     <string name="cpage_takeout_keep">Kalsın</string>
-    <string name="cpage_leave_title">%1$s ekibinden ayrılınsın mı?</string>
+    <string name="cpage_leave_title">%1$s ekibinden ayrılıyor musun?</string>
     <string name="cpage_leave_waiting">Burada tekrar gönüllü olamazsın.</string>
     <plurals name="cpage_leave_keep">
         <item quantity="one">Kazandığın %1$d tix sende kalır.</item>
         <item quantity="other">Kazandığın %1$d tix sende kalır.</item>
     </plurals>
-    <string name="cpage_leave_running">Bu gece için tix verilmez ve burada tekrar gönüllü olamazsın.</string>
+    <string name="cpage_leave_running">Bugün için tix verilmez ve burada tekrar gönüllü olamazsın.</string>
     <string name="cpage_leave_confirm">Ayrıl</string>
     <string name="cpage_leave_stay">Kal</string>
     <string name="cpage_timer_title">Sayaç ekranda kalsın mı?</string>
@@ -131,7 +131,7 @@
     </plurals>
     <string name="cpage_timer_allow">İzin ver</string>
     <string name="cpage_usage_title">TestTrack süreyi görebilsin</string>
-    <string name="cpage_usage_body">Kullanım verilerine erişim izni olmadan Android, %1$s uygulamasının ne kadar açık kaldığını söylemez, bu yüzden ziyaret sayılamaz.</string>
+    <string name="cpage_usage_body">Kullanım erişimi olmadan Android, %1$s uygulamasının ne kadar açık kaldığını söylemez, bu yüzden ziyaret sayılamaz.</string>
     <string name="cpage_usage_open">Ayarları aç</string>
 
     <!-- A tester's profile popup. -->
@@ -140,11 +140,11 @@
     <string name="cpage_profile_unblock">Engeli kaldır</string>
     <string name="cpage_profile_you">Sen</string>
     <string name="cpage_profile_volunteer">Gönüllü</string>
-    <string name="cpage_profile_out_night">%1$d. gece çıktı</string>
+    <string name="cpage_profile_out_night">%1$d. gün çıktı</string>
     <string name="cpage_profile_out">Tur dışında</string>
-    <string name="cpage_profile_missed">%1$d kaçırdı</string>
-    <string name="cpage_profile_since_night">%1$d. geceden beri</string>
-    <string name="cpage_profile_night">%1$d. gece</string>
+    <string name="cpage_profile_missed">%1$d gün kaçırdı</string>
+    <string name="cpage_profile_since_night">%1$d. günden beri</string>
+    <string name="cpage_profile_night">%1$d. gün</string>
 
     <!-- The testers page. -->
     <string name="cpage_members_title">%1$s testçileri</string>
@@ -158,12 +158,12 @@
     <string name="cpage_back_to_crew">Ekibe dön</string>
     <string name="cpage_members_refused">Testçiler burada gösterilmiyor</string>
     <string name="cpage_members_failed">Testçiler yüklenemedi</string>
-    <string name="cpage_summary_every_night">%3$s uygulamasını her gece açan: %1$d/%2$d</string>
-    <string name="cpage_summary_every_night_your_app">Uygulamanı her gece açan: %1$d/%2$d</string>
-    <string name="cpage_summary_tonight">%3$s uygulamasını bu akşam açan: %1$d/%2$d</string>
-    <string name="cpage_summary_tonight_your_app">Uygulamanı bu akşam açan: %1$d/%2$d</string>
-    <string name="cpage_note_pictures_until">Son 3 gecenin görüntüleri şu tarihe kadar saklanır: %1$s. Tamamını görmek için dokun.</string>
-    <string name="cpage_note_pictures">Son 3 gecenin görüntüleri. Tamamını görmek için dokun.</string>
+    <string name="cpage_summary_every_night">%3$s uygulamasını her gün açan: %1$d/%2$d</string>
+    <string name="cpage_summary_every_night_your_app">Uygulamanı her gün açan: %1$d/%2$d</string>
+    <string name="cpage_summary_tonight">%3$s uygulamasını bugün açan: %1$d/%2$d</string>
+    <string name="cpage_summary_tonight_your_app">Uygulamanı bugün açan: %1$d/%2$d</string>
+    <string name="cpage_note_pictures_until">Son 3 günün görüntüleri şu tarihe kadar saklanır: %1$s. Tamamını görmek için dokun.</string>
+    <string name="cpage_note_pictures">Son 3 günün görüntüleri. Tamamını görmek için dokun.</string>
     <string name="cpage_note_in_and_left">%1$d kişi devam ediyor, %2$d kişi ayrıldı. %3$d kişinin her gün açmayı sürdürmesi gerek.</string>
     <string name="cpage_note_in">%1$d kişi devam ediyor. %2$d kişinin her gün açmayı sürdürmesi gerek.</string>
     <string name="cpage_note_volunteer">El simgesi gönüllüyü gösterir. Burada uygulamaları yoktur ve Google için üyeler gibi sayılırlar.</string>
@@ -184,12 +184,12 @@
     <string name="cpage_line_opened_at_by_hand">Seninkini %1$s açtı, elle seçildi</string>
     <string name="cpage_line_opened_by_hand">Seninkini açtı, elle seçildi</string>
     <string name="cpage_line_opened_at">Seninkini açtığı saat: %1$s</string>
-    <string name="cpage_line_opened_tonight">Seninkini bu akşam açtı</string>
+    <string name="cpage_line_opened_tonight">Seninkini bugün açtı</string>
     <string name="cpage_line_waiting_long">Görüntü saatlerdir bekliyor</string>
     <string name="cpage_line_on_its_way">Görüntü yolda</string>
     <string name="cpage_line_missed_yesterday">Dünü kaçırdı</string>
-    <string name="cpage_line_not_owed">Bu akşam açması gerekmiyor</string>
-    <string name="cpage_line_not_yet">Bu akşam henüz açmadı</string>
+    <string name="cpage_line_not_owed">Bugün açması gerekmiyor</string>
+    <string name="cpage_line_not_yet">Bugün henüz açmadı</string>
     <string name="cpage_line_with_days">%1$s, %2$s</string>
 
     <!-- A tester's card. -->
@@ -197,19 +197,19 @@
     <string name="cpage_tile_their_day">Onun %1$d. günü</string>
     <string name="cpage_tile_remove">%1$s adlı testçiyi kaldır</string>
     <plurals name="cpage_tile_ring">
-        <item quantity="one">%1$s, seninkini %2$d gece açtı</item>
-        <item quantity="other">%1$s, seninkini %2$d gece açtı</item>
+        <item quantity="one">%1$s, seninkini %2$d gün açtı</item>
+        <item quantity="other">%1$s, seninkini %2$d gün açtı</item>
     </plurals>
 
     <!-- The reader's own app. -->
-    <string name="cpage_card_opened_tonight">Bu akşam %1$d/%2$d açtı</string>
+    <string name="cpage_card_opened_tonight">Bugün %1$d/%2$d kişi açtı</string>
     <string name="cpage_card_not_installed">Bu telefonda yok</string>
     <string name="cpage_card_reports">Üyelerin yazdıkları, en yeni en üstte. Kimin yazdığı gösterilmez.</string>
     <string name="cpage_card_see_testers">Kimlerin test ettiğini gör</string>
     <string name="cpage_card_day">%1$d. gün</string>
     <string name="cpage_card_keep_counting">Sayılması için %1$d kişi</string>
     <string name="cpage_card_counting_info">Sayılmaya devam etmesi</string>
-    <string name="cpage_card_google_asks">Google, %2$s boyunca her gece uygulamanı açan en az %1$s istiyor.</string>
+    <string name="cpage_card_google_asks">Google, %2$s boyunca her gün uygulamanı açan en az %1$s istiyor.</string>
     <plurals name="cpage_count_testers">
         <item quantity="one">%1$d testçi</item>
         <item quantity="other">%1$d testçi</item>
@@ -218,39 +218,39 @@
     <!-- The grid of squares. -->
     <string name="cpage_grid_tap_face">Kim olduğunu görmek için yüze dokun</string>
     <plurals name="cpage_nights_done">
-        <item quantity="one">%1$d gece tamam</item>
-        <item quantity="other">%1$d gece tamam</item>
+        <item quantity="one">%1$d gün tamam</item>
+        <item quantity="other">%1$d gün tamam</item>
     </plurals>
     <string name="cpage_grid_on_track">Google için yolunda</string>
     <plurals name="cpage_grid_short_on">
-        <item quantity="one">%1$s. gece eksik</item>
-        <item quantity="other">Eksik geceler: %1$s</item>
+        <item quantity="one">%1$s. gün eksik</item>
+        <item quantity="other">Eksik günler: %1$s</item>
     </plurals>
     <string name="cpage_key_title">Kareler ne anlatıyor</string>
-    <string name="cpage_key_intro_finished">Her kare bir testçinin bir gecesi. Gecenin altındaki sayı, o gece kaç kişinin açtığını gösterir.</string>
-    <string name="cpage_key_intro">Her kare bir testçinin bir gecesi. Gecenin altındaki sayı, o gece için kaç kişinin sayıldığını gösterir. Google %1$d kişi istiyor.</string>
+    <string name="cpage_key_intro_finished">Her kare bir testçinin bir günü. Günün altındaki sayı, o gün kaç kişinin açtığını gösterir.</string>
+    <string name="cpage_key_intro">Her kare bir testçinin bir günü. Günün altındaki sayı, o gün için kaç kişinin sayıldığını gösterir. Google %1$d kişi istiyor.</string>
     <string name="cpage_square_picture_kept">Görüntü saklandı</string>
     <string name="cpage_square_picture_in">Görüntü geldi</string>
     <string name="cpage_square_by_hand">Elle seçildi</string>
     <string name="cpage_square_opened">Açıldı</string>
     <string name="cpage_square_on_its_way">Yolda</string>
-    <string name="cpage_square_waiting_long">Saatlerce bekliyor</string>
+    <string name="cpage_square_waiting_long">Saatlerdir yolda</string>
     <string name="cpage_square_missed">Kaçırıldı</string>
     <string name="cpage_square_not_owed">Gerekmiyordu</string>
-    <string name="cpage_square_tonight">Bu akşam</string>
+    <string name="cpage_square_tonight">Bugün</string>
     <string name="cpage_square_after_left">Ayrıldıktan sonra</string>
-    <string name="cpage_square_to_come">Henüz gelmedi</string>
+    <string name="cpage_square_to_come">Sırası gelmedi</string>
     <string name="cpage_grid_face_volunteer">%1$s, gönüllü</string>
-    <string name="cpage_heard_picture">%1$s, %2$d. gece: görüntü geldi</string>
-    <string name="cpage_heard_by_hand">%1$s, %2$d. gece: elle seçildi</string>
-    <string name="cpage_heard_opened">%1$s, %2$d. gece: açıldı</string>
-    <string name="cpage_heard_on_its_way">%1$s, %2$d. gece: yolda</string>
-    <string name="cpage_heard_waiting_long">%1$s, %2$d. gece: saatlerdir bekliyor</string>
-    <string name="cpage_heard_missed">%1$s, %2$d. gece: kaçırıldı</string>
-    <string name="cpage_heard_not_owed">%1$s, %2$d. gece: gerekmiyordu</string>
-    <string name="cpage_heard_tonight">%1$s, %2$d. gece: bu akşam</string>
-    <string name="cpage_heard_to_come">%1$s, %2$d. gece: henüz gelmedi</string>
-    <string name="cpage_heard_not_joined">%1$s, %2$d. gece: henüz katılmamıştı</string>
+    <string name="cpage_heard_picture">%1$s, %2$d. gün: görüntü geldi</string>
+    <string name="cpage_heard_by_hand">%1$s, %2$d. gün: elle seçildi</string>
+    <string name="cpage_heard_opened">%1$s, %2$d. gün: açıldı</string>
+    <string name="cpage_heard_on_its_way">%1$s, %2$d. gün: yolda</string>
+    <string name="cpage_heard_waiting_long">%1$s, %2$d. gün: saatlerdir bekliyor</string>
+    <string name="cpage_heard_missed">%1$s, %2$d. gün: kaçırıldı</string>
+    <string name="cpage_heard_not_owed">%1$s, %2$d. gün: gerekmiyordu</string>
+    <string name="cpage_heard_tonight">%1$s, %2$d. gün: bugün</string>
+    <string name="cpage_heard_to_come">%1$s, %2$d. gün: sırası gelmedi</string>
+    <string name="cpage_heard_not_joined">%1$s, %2$d. gün: henüz katılmamıştı</string>
 
     <!-- A finished crew. -->
     <plurals name="cpage_record_finished_with">
@@ -278,16 +278,16 @@
         <item quantity="other">Açılış %1$s, %2$d gün kaldı</item>
     </plurals>
     <plurals name="cpage_record_tested_then_left">
-        <item quantity="one">%1$d gece, sonra ayrıldın</item>
-        <item quantity="other">%1$d gece, sonra ayrıldın</item>
+        <item quantity="one">%1$d gün, sonra ayrıldın</item>
+        <item quantity="other">%1$d gün, sonra ayrıldın</item>
     </plurals>
     <plurals name="cpage_record_tested_then_out">
-        <item quantity="one">%1$d gece, sonra çıkarıldı</item>
-        <item quantity="other">%1$d gece, sonra çıkarıldı</item>
+        <item quantity="one">%1$d gün, sonra çıkarıldı</item>
+        <item quantity="other">%1$d gün, sonra çıkarıldı</item>
     </plurals>
-    <string name="cpage_record_every_night">%1$d kişi her gece</string>
+    <string name="cpage_record_every_night">%1$d kişi her gün</string>
     <string name="cpage_record_taken_out">Çıkarıldı</string>
-    <string name="cpage_record_every_kept">Her gece tamam</string>
+    <string name="cpage_record_every_kept">Her gün tamam</string>
     <string name="cpage_record_kept_of">%1$d/%2$d tamam</string>
     <plurals name="cpage_night_count_kept">
         <item quantity="one">%1$d tamam</item>
@@ -298,12 +298,12 @@
         <item quantity="other">%1$d eksik</item>
     </plurals>
     <plurals name="cpage_night_count_missed">
-        <item quantity="one">%1$d kaçtı</item>
-        <item quantity="other">%1$d kaçtı</item>
+        <item quantity="one">%1$d kaçırıldı</item>
+        <item quantity="other">%1$d kaçırıldı</item>
     </plurals>
     <plurals name="cpage_night_count_let_off">
-        <item quantity="one">%1$d muaf</item>
-        <item quantity="other">%1$d muaf</item>
+        <item quantity="one">%1$d izinli</item>
+        <item quantity="other">%1$d izinli</item>
     </plurals>
     <plurals name="cpage_night_count_reported">
         <item quantity="one">%1$d bildirildi</item>
@@ -311,20 +311,20 @@
     </plurals>
     <string name="cpage_night_after_out">çıkarıldıktan sonra</string>
     <string name="cpage_night_after_left">ayrıldıktan sonra</string>
-    <string name="cpage_night_not_in">turunda değil</string>
-    <string name="cpage_night_said_kept">%1$d. gece tamam</string>
-    <string name="cpage_night_said_short">%1$d. gece eksik</string>
-    <string name="cpage_night_said_missed">%1$d. gece kaçtı</string>
-    <string name="cpage_night_said_let_off">%1$d. gece muaf</string>
-    <string name="cpage_night_said_reported">%1$d. gece bildirildi</string>
-    <string name="cpage_night_said_after_left">%1$d. gece, ayrıldıktan sonra</string>
-    <string name="cpage_night_said_not_in">%1$d. gece turunda değil</string>
+    <string name="cpage_night_not_in">senin turunda değil</string>
+    <string name="cpage_night_said_kept">%1$d. gün tamam</string>
+    <string name="cpage_night_said_short">%1$d. gün eksik</string>
+    <string name="cpage_night_said_missed">%1$d. gün kaçırıldı</string>
+    <string name="cpage_night_said_let_off">%1$d. gün izinli</string>
+    <string name="cpage_night_said_reported">%1$d. gün bildirildi</string>
+    <string name="cpage_night_said_after_left">%1$d. gün, ayrıldıktan sonra</string>
+    <string name="cpage_night_said_not_in">%1$d. gün senin turunda değil</string>
     <string name="cpage_record_you_left">Ayrıldın</string>
     <string name="cpage_record_moved_on_day">%1$d. gün taşındı</string>
     <string name="cpage_record_moved">Taşındı</string>
     <string name="cpage_record_cancelled">İptal edildi</string>
     <string name="cpage_record_perfect_title">Kusursuz tur</string>
-    <string name="cpage_record_perfect_hint">Hiçbir geceyi kaçırmadın.</string>
+    <string name="cpage_record_perfect_hint">Her günü eksiksiz tamamladın.</string>
     <plurals name="cpage_record_claim">
         <item quantity="one">%1$d tix al</item>
         <item quantity="other">%1$d tix al</item>
@@ -344,10 +344,10 @@
         <item quantity="other">%1$d tix\'in geri geldi.</item>
     </plurals>
     <plurals name="cpage_record_cleared_after">
-        <item quantity="one">Geceler, testçiler ve görüntüler ekip bittikten %1$d gün sonra silinir. Sonuç ve uygulama listesi kalır.</item>
-        <item quantity="other">Geceler, testçiler ve görüntüler ekip bittikten %1$d gün sonra silinir. Sonuç ve uygulama listesi kalır.</item>
+        <item quantity="one">Günler, testçiler ve görüntüler ekip bittikten %1$d gün sonra silinir. Sonuç ve uygulama listesi kalır.</item>
+        <item quantity="other">Günler, testçiler ve görüntüler ekip bittikten %1$d gün sonra silinir. Sonuç ve uygulama listesi kalır.</item>
     </plurals>
-    <string name="cpage_record_cleared_after_some">Geceler, testçiler ve görüntüler ekip bittikten birkaç gün sonra silinir. Sonuç ve uygulama listesi kalır.</string>
+    <string name="cpage_record_cleared_after_some">Günler, testçiler ve görüntüler ekip bittikten birkaç gün sonra silinir. Sonuç ve uygulama listesi kalır.</string>
     <string name="cpage_record_new_crew">Yeni ekibe ekle</string>
     <plurals name="cpage_record_claimed">
         <item quantity="one">%1$d tix alındı</item>
@@ -380,7 +380,7 @@
     <string name="cpage_uninstall_nothing_left">%1$s ekibinden bu telefonda bir şey kalmadı.</string>
     <string name="cpage_uninstall_nothing_left_this">Bu ekipten bu telefonda bir şey kalmadı.</string>
     <string name="cpage_uninstall_none_title">Bu telefonda hiç kalmadı</string>
-    <string name="cpage_uninstall_none_line">Bu ekibin tüm uygulamaları zaten silinmiş.</string>
+    <string name="cpage_uninstall_none_line">Bu ekibin tüm uygulamaları zaten kaldırılmış.</string>
     <plurals name="cpage_uninstall_locked">
         <item quantity="one">Tüm ekip bitirdikten %1$d gün sonra açılır. O zamana kadar uygulamalar telefonda kalsın.</item>
         <item quantity="other">Tüm ekip bitirdikten %1$d gün sonra açılır. O zamana kadar uygulamalar telefonda kalsın.</item>
