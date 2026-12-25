@@ -126,11 +126,6 @@
     <string name="sys_emulator_tell_us">Bu gerçek telefon mu? Bize yaz</string>
 
     <!-- Error lines. -->
-    <string name="sys_error_no_connection">TestTrack\'e ulaşılamıyor. Bağlantını kontrol et.</string>
-    <string name="sys_error_signin_not_completed">Giriş tamamlanmadı.</string>
-    <string name="sys_error_google_no_account">Google\'da hazır hesap yoktu. Bir kez daha dene.</string>
-    <string name="sys_error_google_unfinished">Google girişi tamamlayamadı. Bir kez daha dene.</string>
-    <string name="sys_error_google_refused">Google girişi reddetti. Birazdan bir kez daha dene.</string>
     <string name="sys_error_generic">Bir şeyler ters gitti. Birazdan tekrar dene.</string>
     <string name="sys_error_server_unreachable">Sunucuya ulaşılamadı. Birazdan tekrar dene.</string>
     <string name="sys_error_session_ended">Oturumun sona erdi. Tekrar giriş yap.</string>

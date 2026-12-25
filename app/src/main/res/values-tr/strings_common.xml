@@ -35,10 +35,6 @@
         <item quantity="one">%1$d ekip</item>
         <item quantity="other">%1$d ekip</item>
     </plurals>
-    <plurals name="common_members">
-        <item quantity="one">%1$d üye</item>
-        <item quantity="other">%1$d üye</item>
-    </plurals>
     <plurals name="common_reviews">
         <item quantity="one">%1$d geri bildirim</item>
         <item quantity="other">%1$d geri bildirim</item>
@@ -57,6 +53,8 @@
     <string name="common_date_weekday_month_day">d MMM EEE</string>
     <string name="common_date_month_day_year">d MMM yyyy</string>
     <string name="common_date_month_year">MMM yyyy</string>
+    <string name="common_date_range_from">d</string>
+    <string name="common_date_range_to">d MMM</string>
     <string name="common_clock_12">a h:mm</string>
     <string name="common_clock_24">HH:mm</string>
 
@@ -72,6 +70,8 @@
     <!-- Days by name. -->
     <string name="common_today">Bugün</string>
     <string name="common_yesterday">Dün</string>
+    <!-- A crew's name when it is only a number. It stays "Crew 07": the sentences add "ekibi" after it, and the server's own texts say "Crew 07" too. -->
+    <string name="crew_number">Crew %1$s</string>
     <string name="common_day_at_time">%1$s %2$s</string>
     <string name="common_day_at_time_caps">%1$s %2$s</string>
 

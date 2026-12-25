@@ -27,7 +27,7 @@
         <item quantity="one">%1$d boş yer</item>
         <item quantity="other">%1$d/%2$d yer boş</item>
     </plurals>
-    <string name="seat_open_seats_after_name">, %1$s</string>
+    <string name="seat_open_seats_after_name">%2$s, %1$s</string>
 
     <!-- Open tab, steps before joining. -->
     <string name="seat_step_group">Testçi grubuna katıl</string>
@@ -43,7 +43,7 @@
         <item quantity="one">Katılmadan önce %1$d adım var</item>
         <item quantity="other">Katılmadan önce %1$d adım var</item>
     </plurals>
-    <string name="seat_join_next">Sırada:</string>
+    <string name="seat_join_next">[b]Sırada: [/b]%1$s</string>
     <string name="seat_join_line_sign_in">Uygulama test ederken kullandığın Google hesabını kullan.</string>
     <string name="seat_join_line_group">Hesabın gruba katılır, böylece ekibindeki diğer uygulamaları Play\'den yükleyebilirsin.</string>
     <string name="seat_join_line_app">Test edilmesini istediğin uygulamayı telefonundan veya Play\'den ekle. Kapalı testte olmalı.</string>

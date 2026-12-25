@@ -156,19 +156,7 @@
     <string name="you_community_whatsapp_channel">WhatsApp kanalı</string>
     <string name="you_community_website">Web sitesi</string>
     <string name="you_community_facebook_group">Facebook grubu</string>
-    <string name="you_community_line_one">%1$s.</string>
-    <string name="you_community_line_two">%1$s veya %2$s.</string>
-    <string name="you_community_line_more">%1$s veya %2$s.</string>
-    <string name="you_community_use_ask">diğer üyelere sor</string>
-    <string name="you_community_use_ask_first">Diğer üyelere sor</string>
-    <string name="you_community_use_news">kanaldan haberleri al</string>
-    <string name="you_community_use_news_first">Kanaldan haberleri al</string>
-    <string name="you_community_use_visit">web sitesini gez</string>
-    <string name="you_community_use_visit_first">Web sitesini gez</string>
-    <string name="you_community_use_code">kodu incele</string>
-    <string name="you_community_use_code_first">Kodu incele</string>
-    <string name="you_community_use_videos">videoları izle</string>
-    <string name="you_community_use_videos_first">Videoları izle</string>
+    <string name="you_community_line_ask_code">Diğer üyelere sor veya kodu incele.</string>
 
     <!-- Asking for a rating. -->
     <string name="you_rating_body">Google Play\'de puan ver.</string>

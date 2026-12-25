@@ -247,7 +247,6 @@
     <string name="chat_waiting_note_test_time">%1$s, kapalı test, %2$s</string>
     <string name="chat_waiting_for_you">Seni bekliyor</string>
     <string name="chat_waiting_load_failed">Yüklenemedi</string>
-    <string name="chat_waiting_the_reviewer">Testçi</string>
     <string name="chat_waiting_ask_again_title">Yeni ekran görüntüsü istensin mi?</string>
     <string name="chat_waiting_ask_again_body">Play\'de tekrar göstermek için %1$s süresi olur. O zamana kadar %2$s bloke kalır. Bir kez isteyebilirsin.</string>
     <plurals name="chat_waiting_hours">

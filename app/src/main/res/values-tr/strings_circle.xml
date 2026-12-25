@@ -68,7 +68,6 @@
     <string name="circle_mine_history">Geçmiş</string>
 
     <!-- My reviews tickets. -->
-    <string name="circle_an_app">Bir uygulama</string>
     <plurals name="circle_next_use_minutes">
         <item quantity="one">%1$d dakika kullan</item>
         <item quantity="other">%1$d dakika kullan</item>
@@ -216,8 +215,8 @@
     <string name="circle_accept_after_all">Yine de onayla</string>
     <string name="circle_thread_asked_again">Play\'de bulamadım. Lütfen yeni bir ekran görüntüsü gönder.</string>
     <plurals name="circle_thread_asked_chars">
-        <item quantity="one">En az %1$d+ karakter istedin</item>
-        <item quantity="other">En az %1$d+ karakter istedin</item>
+        <item quantity="one">[b]%1$d+[/b] karakter istedin</item>
+        <item quantity="other">[b]%1$d+[/b] karakter istedin</item>
     </plurals>
     <string name="circle_thread_no_box">Yorum kutusu yok, yarı ücret</string>
     <string name="circle_thread_no_box_more">Play yorum kutusu göstermedi, o yüzden buradan gönderildi. Ücret [b]%1$s[/b], kalan %2$s sana geri döner.</string>
@@ -237,9 +236,9 @@
         <item quantity="one">%1$d+ karakter</item>
         <item quantity="other">%1$d+ karakter</item>
     </plurals>
-    <string name="circle_needed_text">İstenen metin uzunluğu: %1$s.</string>
-    <string name="circle_asked_written">Yazılı geri bildirim istedin, %1$s.</string>
-    <string name="circle_asked_detailed">Ayrıntılı geri bildirim istedin, %1$s.</string>
+    <string name="circle_needed_text">İstenen metin uzunluğu: [b]%1$s[/b].</string>
+    <string name="circle_asked_written">Yazılı geri bildirim istedin, [b]%1$s[/b].</string>
+    <string name="circle_asked_detailed">Ayrıntılı geri bildirim istedin, [b]%1$s[/b].</string>
     <string name="circle_feedback_stars">Yıldız puanı</string>
     <string name="circle_feedback_written">Yazılı geri bildirim</string>
     <string name="circle_feedback_detailed">Ayrıntılı geri bildirim</string>

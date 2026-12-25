@@ -155,13 +155,14 @@
     <!-- The line under an app's name in a crew's page. -->
     <string name="lobby_owner_by">%1$s geliştirdi</string>
     <string name="lobby_owner_by_sign_in">%1$s geliştirdi, [b]giriş gerekiyor[/b]</string>
-    <string name="lobby_owner_by_state">%1$s geliştirdi, %2$s</string>
-    <string name="lobby_owner_by_sign_in_state">%1$s geliştirdi, [b]giriş gerekiyor[/b], %2$s</string>
-    <string name="lobby_state_not_from_play">Google Play\'den yüklenmemiş</string>
-    <string name="lobby_state_votes">%1$d Evet, %2$d Hayır</string>
-    <string name="lobby_state_on_phone">telefonunda</string>
-    <string name="lobby_state_yes_so_far">şimdilik %1$d Evet</string>
-    <string name="lobby_state_nobody_answered">henüz yanıt yok</string>
+    <string name="lobby_owner_by_not_from_play">%1$s geliştirdi, Google Play\'den yüklenmemiş</string>
+    <string name="lobby_owner_by_votes">%1$s geliştirdi, %2$d Evet, %3$d Hayır</string>
+    <string name="lobby_owner_by_sign_in_votes">%1$s geliştirdi, [b]giriş gerekiyor[/b], %2$d Evet, %3$d Hayır</string>
+    <string name="lobby_owner_by_on_phone">%1$s geliştirdi, telefonunda</string>
+    <string name="lobby_owner_by_yes_so_far">%1$s geliştirdi, şimdilik %2$d Evet</string>
+    <string name="lobby_owner_by_sign_in_yes_so_far">%1$s geliştirdi, [b]giriş gerekiyor[/b], şimdilik %2$d Evet</string>
+    <string name="lobby_owner_by_nobody_answered">%1$s geliştirdi, henüz yanıt yok</string>
+    <string name="lobby_owner_by_sign_in_nobody_answered">%1$s geliştirdi, [b]giriş gerekiyor[/b], henüz yanıt yok</string>
     <string name="lobby_chip_reported">Bildirildi</string>
     <string name="lobby_chip_being_checked">Kontrolde</string>
     <string name="lobby_chip_installed">Yüklü</string>
@@ -343,7 +344,7 @@
     <string name="lobby_stint_done">Sonuna kadar gönüllü oldun</string>
     <string name="lobby_stint_left_early">İlk gününden önce ayrıldın</string>
     <string name="lobby_stint_left_after">%1$d. günden sonra ayrıldın</string>
-    <string name="lobby_stint_dates_same_month">%1$s – %2$d</string>
+    <string name="lobby_stint_dates_same_month">%1$s – %2$s</string>
     <string name="lobby_stint_dates">%1$s – %2$s</string>
     <string name="lobby_vol_cant_now">Şu an gönüllü olamazsın.</string>
     <string name="lobby_vol_no_phone_id">Android bu telefonun kimliğini vermiyor, bu yüzden bu telefonla gönüllü olamazsın.</string>

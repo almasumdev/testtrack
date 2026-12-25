@@ -139,6 +139,7 @@ A Turkish suffix changes with the last sound, so never attach one to an app name
 | Display over other apps | Diğer uygulamaların üzerinde göster | |
 | time units | gün, sa, dk, sn | with a space: "1 gün 4 sa" |
 | tonight's round (Open all) | test | "tur" is only the 14 day run: "Testi durdur", never "Turu iptal et" |
+| Crew 07 (a crew's name) | Crew 07, as a name | "Ekip 07" would read "Ekip 07 ekibinde" in sentences, and server texts say "Crew 07" |
 | let off | izinli | muaf (official) |
 | down tonight | Bugün çalışmıyor; button İşaretle | "kapalı" (reads as closed) |
 | missed (a day) | kaçırıldı, kaçırdın | kaçtı, kaçırma |

@@ -25,7 +25,6 @@
         <item quantity="one">%1$d günde bitti</item>
         <item quantity="other">%1$d günde bitti</item>
     </plurals>
-    <string name="cpage_wait_any_moment">birazdan</string>
     <string name="cpage_wait_hours_minutes">%1$d sa %2$d dk</string>
     <string name="cpage_done_title">Bugün tamam</string>
     <string name="cpage_done_day">Gün %1$d/%2$d</string>
@@ -210,6 +209,10 @@
     <string name="cpage_card_keep_counting">Sayılması için %1$d kişi</string>
     <string name="cpage_card_counting_info">Sayılmaya devam etmesi</string>
     <string name="cpage_card_google_asks">Google, %2$s boyunca her gün uygulamanı açan en az %1$s istiyor.</string>
+    <plurals name="cpage_card_google_asks_nights">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
     <plurals name="cpage_count_testers">
         <item quantity="one">%1$d testçi</item>
         <item quantity="other">%1$d testçi</item>
@@ -265,7 +268,7 @@
     <string name="cpage_record_moved_to">%1$s ekibine taşındı</string>
     <string name="cpage_record_moved_elsewhere">Başka bir ekibe taşındı</string>
     <string name="cpage_record_crew_cancelled">Ekip iptal edildi</string>
-    <string name="cpage_record_dates_same_month">%1$s – %2$d</string>
+    <string name="cpage_record_dates_same_month">%1$s – %2$s</string>
     <string name="cpage_record_dates">%1$s – %2$s</string>
     <string name="cpage_record_clear_tonight">Ayrıntılar bu gece silinecek</string>
     <plurals name="cpage_record_clear_in">
