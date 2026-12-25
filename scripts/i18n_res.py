@@ -104,7 +104,7 @@ PREFIXES = {
     "strings_server_push.xml": "srv_",
 }
 
-#: The plural forms a language needs. One with none listed here takes "one" and "other".
+#: The plural forms a language needs. One with none listed here, such as bn, takes "one" and "other".
 PLURALS = {
     "ar": {"zero", "one", "two", "few", "many", "other"},
     "ko": {"other"},
@@ -113,6 +113,9 @@ PLURALS = {
     "id": {"other"},
     "in": {"other"},
     "pt": {"one", "many", "other"},
+    "es": {"one", "many", "other"},
+    "fr": {"one", "many", "other"},
+    "ru": {"one", "few", "many", "other"},
 }
 
 PLACEHOLDER = re.compile(r"%\d+\$[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z]")
@@ -157,6 +160,9 @@ LOCALES_CONFIG = RES / "xml/locales_config.xml"
 GRADLE = Path("app/build.gradle.kts")
 LOCALE_NAME = "{http://schemas.android.com/apk/res/android}name"
 
+#: A values folder without a region that holds one region's words: values-pt is Brazilian.
+FOLDER_TAGS = {"pt": "pt-BR"}
+
 
 def tag_of(qualifier: str) -> str:
     """A resource qualifier as a language tag: "pt-rBR" is "pt-BR", "in" is "id", "b+zh+Hant" is "zh-Hant"."""
@@ -183,7 +189,7 @@ def language_problems() -> list[str]:
         LOCALES_CONFIG.name: [locale.get(LOCALE_NAME, "") for locale in config.iter("locale")],
         f"localeFilters in {GRADLE.name}": [tag_of(q) for q in re.findall(r'"([^"]+)"', gradle[1] if gradle else "")],
         # The English is in values itself.
-        "the values-xx folders": ["en", *(tag_of(folder) for folder in folders)],
+        "the values-xx folders": ["en", *(FOLDER_TAGS.get(tag_of(folder), tag_of(folder)) for folder in folders)],
     }
     for place, tags in {LANGUAGES.name: listed, **places}.items():
         found += [f"{place}: {tag} is there twice" for tag, count in Counter(tags).items() if count > 1]

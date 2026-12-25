@@ -7,6 +7,9 @@
   To add a language: one line here, its values-xx folder, one line in xml/locales_config.xml and its
   code in localeFilters in app/build.gradle.kts. The res check of scripts/i18n_check.py fails while
   the four do not agree.
+
+  Two folders are not named as their tag: values-in holds "id" (Android's old code, which it still
+  asks for), and values-pt holds "pt-BR" for every Portuguese phone.
 -->
 <resources>
     <string-array name="app_languages" translatable="false">
@@ -16,5 +19,11 @@
         <item>ja|日本語</item>
         <item>ar|العربية</item>
         <item>tr|Türkçe</item>
+        <item>pt-BR|Português (Brasil)</item>
+        <item>id|Bahasa Indonesia</item>
+        <item>es|Español</item>
+        <item>fr|Français</item>
+        <item>ru|Русский</item>
+        <item>bn|বাংলা</item>
     </string-array>
 </resources>

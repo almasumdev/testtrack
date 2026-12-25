@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.sp
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.lineFor
+import com.eazyverse.testtrack.domain.wordsJoined
 import com.eazyverse.testtrack.domain.wordsRightToLeft
 import com.eazyverse.testtrack.domain.wordsUpright
 import androidx.compose.material3.Text as MaterialText
@@ -118,8 +119,8 @@ fun Text(
     )
 }
 
-/** Spacing would pull Arabic's joined letters apart, whatever the style asks for. */
-private fun spacingFor(given: TextUnit): TextUnit = if (wordsRightToLeft) 0.sp else given
+/** Spacing would pull the joined letters of Arabic or Bangla apart, whatever the style asks for. */
+private fun spacingFor(given: TextUnit): TextUnit = if (wordsJoined) 0.sp else given
 
 private fun slantFor(given: FontStyle?): FontStyle? = if (wordsUpright) FontStyle.Normal else given
 
