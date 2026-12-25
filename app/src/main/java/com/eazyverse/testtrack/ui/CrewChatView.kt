@@ -14,6 +14,7 @@ import com.eazyverse.testtrack.domain.ChatRow
 import com.eazyverse.testtrack.domain.ChatState
 import com.eazyverse.testtrack.domain.ChatText
 import com.eazyverse.testtrack.domain.DraftProblem
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 
 // What the chat page draws and what it can do, as plain values the page and the gallery share.
@@ -88,7 +89,7 @@ internal data class ChatView(
     ): String =
         line.mentions
             .firstOrNull { it.app == app && it.seatId == seatId }
-            ?.label
+            ?.let { serverText(it.label, it.labelKey) }
             ?.ifBlank { null }
             ?: people[seatId]?.let { if (app) it.appName else it.name }?.ifBlank { null }
             ?: tr(if (app) R.string.chat_mention_app else R.string.chat_mention_someone)

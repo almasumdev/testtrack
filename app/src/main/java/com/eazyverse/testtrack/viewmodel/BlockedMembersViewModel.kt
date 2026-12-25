@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.blocks
@@ -38,7 +39,7 @@ class BlockedMembersViewModel : ViewModel() {
     fun load() {
         viewModelScope.launch {
             try {
-                members = Api.blocks().map { BlockedMember(it.userId, it.name, it.photo, it.blockedAt) }
+                members = Api.blocks().map { BlockedMember(it.userId, serverText(it.name, it.nameKey), it.photo, it.blockedAt) }
                 failed = null
             } catch (e: CancellationException) {
                 throw e

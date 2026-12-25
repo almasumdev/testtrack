@@ -4,6 +4,7 @@ import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.EmulatorGate
 import com.eazyverse.testtrack.domain.cacheUsable
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -477,7 +478,7 @@ object Api {
         val error =
             try {
                 val body = json.decodeFromString<ApiErrorOut>(text).error
-                ApiError(status, body.code, body.message, body.plainDetails())
+                ApiError(status, body.code, serverText(body.message, body.key, body.args), body.plainDetails(), english = body.message)
             } catch (_: Exception) {
                 ApiError(status, "unknown", tr(R.string.sys_error_generic))
             }

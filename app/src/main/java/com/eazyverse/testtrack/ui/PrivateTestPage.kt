@@ -37,6 +37,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Play
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.firstWord
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -80,7 +81,7 @@ fun PrivateTestScreen(
     if (stopping && test != null) {
         Ask(
             title = tr(R.string.lobby_page_stop_title, test.appName),
-            body = tr(R.string.lobby_page_stop_body, test.ownerName.substringBefore(' ')),
+            body = tr(R.string.lobby_page_stop_body, firstWord(test.ownerName, test.ownerNameKey)),
             confirm = tr(R.string.lobby_page_stop),
             dismiss = tr(R.string.lobby_page_keep_testing),
             destructive = true,

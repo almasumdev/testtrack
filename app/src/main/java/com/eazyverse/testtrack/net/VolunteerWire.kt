@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.net
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 /*
  * Volunteers, as the server says them: somebody with no app in a running crew who opens its apps
@@ -37,6 +38,8 @@ data class ApiVolunteerMe(
     @SerialName("end_reason") val endReason: String = "",
     /** The last whole night that counted for them; null while active. */
     @SerialName("last_night") val lastNight: Int? = null,
+    @SerialName("end_reason_key") val endReasonKey: String = "",
+    @SerialName("end_reason_args") val endReasonArgs: JsonElement? = null,
 )
 
 /** One volunteer in a crew, as its members see them: the same shape as a member's seat, with no app. */
@@ -59,6 +62,7 @@ data class ApiVolunteerRow(
     @SerialName("opened_mine_days") val openedMineDays: Int = 0,
     @SerialName("opened_mine_picture") val openedMinePicture: String = "",
     @SerialName("opened_mine_by_hand") val openedMineByHand: Boolean = false,
+    @SerialName("name_key") val nameKey: String = "",
 )
 
 /** A running crew on the Open tab's volunteer list: icons only, never names or packages. */
@@ -102,6 +106,8 @@ data class ApiVolunteerStint(
     @SerialName("nights_paid") val nightsPaid: Int = 0,
     @SerialName("tix_earned") val tixEarned: Int = 0,
     @SerialName("end_reason") val endReason: String = "",
+    @SerialName("end_reason_key") val endReasonKey: String = "",
+    @SerialName("end_reason_args") val endReasonArgs: JsonElement? = null,
 )
 
 @Serializable
@@ -110,4 +116,6 @@ data class ApiVolunteerSpots(
     /** Whether this account may take a spot at all, and why not in words. */
     @SerialName("can_join") val canJoin: Boolean = true,
     val blocked: String? = null,
+    @SerialName("blocked_key") val blockedKey: String = "",
+    @SerialName("blocked_args") val blockedArgs: JsonElement? = null,
 )

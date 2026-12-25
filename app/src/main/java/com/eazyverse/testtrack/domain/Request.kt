@@ -82,6 +82,8 @@ data class RequestReview(
     val evidence: Evidence = Evidence(),
     /** Refused: until when the reviewer can answer, in the server's words (see [afterRefusalOf]). */
     val answerUntil: String? = ANSWER_TIME_UNKNOWN,
+    /** Set when [reviewerName] is one the server gave itself. */
+    val reviewerNameKey: String = "",
 ) {
     /** Whose turn it is on a refused one. A reply is never blank on both sides, so either is an answer. */
     fun afterRefusal(now: Instant = Instant.now()): AfterRefusal =
