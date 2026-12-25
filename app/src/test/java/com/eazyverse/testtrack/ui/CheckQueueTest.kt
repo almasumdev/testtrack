@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -7,6 +8,8 @@ import org.junit.Test
 
 /** 23 December 2026: the Check page goes through every waiting review, of all apps, then closes. */
 class CheckQueueTest {
+    private val words = EnglishWords()
+
     private fun row(id: String) = CheckRow(id, "com.example.${id.first()}", "App ${id.first()}")
 
     private fun rows(vararg ids: String) = ids.map(::row)

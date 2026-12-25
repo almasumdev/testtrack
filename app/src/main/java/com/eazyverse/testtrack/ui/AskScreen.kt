@@ -35,6 +35,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import kotlinx.coroutines.launch
 
 /**
@@ -66,7 +68,7 @@ fun AskScreen(
         containerColor = Color.Transparent,
         // The navigation route already applies safeDrawingPadding.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { PageBar("Ask for feedback", onBack) },
+        topBar = { PageBar(tr(R.string.circle_ask_title), onBack) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             // The skeleton and the not-found state stand outside the scroll, so they know the
@@ -90,7 +92,7 @@ fun AskScreen(
     }
     if (vm.needsSignIn) {
         SignInSheet(
-            reason = SignInReason("Sign in to continue", "Your session ran out. Sign in again to send your request."),
+            reason = SignInReason(tr(R.string.circle_ask_sign_in_title), tr(R.string.circle_ask_sign_in_body)),
             onDismiss = vm::dismissSignIn,
             onSignedIn = vm::signedIn,
             vm = viewModel(key = "ask-signin-${vm.authPromptId}"),
@@ -130,20 +132,20 @@ private fun ColumnScope.AskBody(
         AskCount(vm.reviewCount, enabled, vm::changeReviewCount)
 
         Spacer(Modifier.height(SectionGap))
-        SectionHeading("Each review has")
+        SectionHeading(tr(R.string.circle_ask_each_has))
         AskLevelTiles(vm.feedback, enabled, vm::chooseFeedback)
 
         Spacer(Modifier.height(SectionGap))
         AskPay(vm.reward, vm.feedback.least, enabled, vm::changeReward)
 
         Spacer(Modifier.height(SectionGap))
-        SectionHeading("For testers", tag = "Optional", tagTall = true)
+        SectionHeading(tr(R.string.circle_ask_for_testers), tag = tr(R.string.circle_ask_optional), tagTall = true)
         Spacer(Modifier.height(6.dp))
         OutlinedField(
             value = vm.ask,
             onValueChange = { vm.ask = it.take(FeedRules.ASK_MAX) },
-            label = "What to look at",
-            placeholder = "Example: is the monthly total easy to read?",
+            label = tr(R.string.circle_ask_look_label),
+            placeholder = tr(R.string.circle_ask_look_example),
             singleLine = false,
             minLines = 3,
             maxLines = 6,
@@ -187,7 +189,7 @@ private fun ColumnScope.AskBody(
             Spacer(Modifier.height(SectionGap))
         }
         Primary(
-            "Ask for feedback",
+            tr(R.string.circle_ask_for_feedback),
             busy = vm.posting,
             enabled = vm.canPost,
             onClick = { vm.post(onDone) },
@@ -206,7 +208,8 @@ private val SectionGap = 24.dp
  */
 @Composable
 private fun AskPageSkeleton(modifier: Modifier = Modifier) {
-    Box(modifier.clipToBounds().semantics { contentDescription = "Loading the request page" }) {
+    val loading = tr(R.string.circle_ask_loading)
+    Box(modifier.clipToBounds().semantics { contentDescription = loading }) {
         Column(Modifier.fillMaxWidth().wrapContentHeight(Alignment.Top, unbounded = true)) {
             AppHeadSkeleton(name = 170.dp, sub = 90.dp)
             Spacer(Modifier.height(18.dp))

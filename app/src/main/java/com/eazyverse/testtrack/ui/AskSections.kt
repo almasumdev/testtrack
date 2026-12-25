@@ -18,15 +18,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withLink
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Coins
@@ -34,6 +29,9 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.Star
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** The line under a price's total: what there is to pay it from. Shared with the seat page's price. */
@@ -44,7 +42,13 @@ internal val PriceLineBold = tileStyle(12.5f, 14f, FontWeight.SemiBold)
 internal fun AskAvailability(
     isLive: Boolean,
     onChange: (Boolean) -> Unit,
-) = TwoChoice("Where can people try your app?", "Live on Play", "Closed testing", isLive, onChange)
+) = TwoChoice(
+    tr(R.string.circle_ask_where),
+    tr(R.string.circle_ask_where_live),
+    tr(R.string.circle_ask_where_closed),
+    isLive,
+    onChange,
+)
 
 /** A question with two answers side by side, the one chosen filled. True is the first answer. */
 @Composable
@@ -121,56 +125,48 @@ internal fun AskTrackLines(
     verified: Boolean,
 ) {
     val t = Tt.colors
-    val bold = SpanStyle(fontWeight = FontWeight.SemiBold, color = t.text)
     var how by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         if (live) {
             InfoLine(
-                "Testers use it twice, ${FeedRules.LIVE_AGAIN_HOURS} hours apart, then rate and review it on Google Play " +
-                    "${FeedRules.LIVE_OPEN_HOURS} hours after their first visit.",
+                tr(
+                    R.string.circle_track_live,
+                    trn(R.plurals.circle_hours, FeedRules.LIVE_AGAIN_HOURS),
+                    trn(R.plurals.circle_hours, FeedRules.LIVE_OPEN_HOURS),
+                ),
                 icon = Lucide.Star,
             )
             InfoLine(
-                AnnotatedString("Google doesn't allow rewarding reviews and may remove ones it doubts."),
+                AnnotatedString(tr(R.string.circle_track_google_warning)),
                 tone = Tone.WARN,
                 icon = Lucide.TriangleAlert,
-                info =
-                    buildAnnotatedString {
-                        append("So the reviews come in slowly, the way real users leave them. Whether to ask is ")
-                        withStyle(bold) { append("your decision") }
-                        append(".")
-                    },
-                infoTitle = "Why reviews come in slowly",
+                info = strong(R.string.circle_track_slow_info),
+                infoTitle = tr(R.string.circle_track_slow_title),
                 infoLook = InfoDotLook.ACCENT,
             )
         } else {
             InfoLine(
-                "Testers use it for ${FeedRules.CLOSED_USE_SECONDS / 60} minutes, then send private feedback on " +
-                    "Google Play. You get a picture of it here.",
+                trn(R.plurals.circle_track_closed, FeedRules.CLOSED_USE_SECONDS / 60),
                 icon = Lucide.MessageSquare,
             )
         }
         if (!verified && live) {
             InfoLine(
-                "Waiting for Play.",
+                tr(R.string.circle_track_waiting_play),
                 tone = Tone.WARN,
                 icon = Lucide.CircleAlert,
-                info = "Google Play didn't answer when you added it. We keep asking.",
-                infoTitle = "Waiting for Play",
+                info = tr(R.string.circle_track_waiting_info),
+                infoTitle = tr(R.string.circle_track_waiting_title),
                 infoLook = InfoDotLook.ACCENT,
             )
         } else if (!verified) {
             // The words then the way to the steps, in one line, so the page keeps its height.
             InfoLine(
-                buildAnnotatedString {
-                    append("Not checked on Play yet. ")
-                    withLink(
-                        LinkAnnotation.Clickable(
-                            "how",
-                            TextLinkStyles(SpanStyle(color = t.accentInk, fontWeight = FontWeight.Bold)),
-                        ) { how = true },
-                    ) { append("How to add it") }
-                },
+                styled(
+                    R.string.circle_track_unchecked,
+                    a = SpanStyle(color = t.accentInk, fontWeight = FontWeight.Bold),
+                    onA = { how = true },
+                ),
                 tone = Tone.WARN,
                 icon = Lucide.CircleAlert,
             )
@@ -199,7 +195,7 @@ internal fun AskPrice(
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                "$reviews ${if (reviews == 1) "review" else "reviews"}, $cost tix",
+                tr(R.string.circle_price_total, trn(R.plurals.common_reviews, reviews), trn(R.plurals.common_tix, cost)),
                 style = AppTileName,
                 color = t.text,
                 maxLines = 1,
@@ -210,18 +206,25 @@ internal fun AskPrice(
                 tix == null -> Skeleton(width = 110.dp, height = 12.dp)
                 short ->
                     Text(
-                        "You have $tix tix, ${cost - tix} short",
+                        trn(R.plurals.circle_price_short, cost - tix, trn(R.plurals.common_tix, tix), cost - tix),
                         style = PriceLineBold,
                         color = t.warn,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
-                else -> Text("You have $tix tix", style = PriceLine, color = t.text3, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                else ->
+                    Text(
+                        trn(R.plurals.circle_price_have, tix),
+                        style = PriceLine,
+                        color = t.text3,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
             }
         }
         if (short) {
             Spacer(Modifier.width(8.dp))
-            RowPill("Open Circle", PillKind.SOFT, size = PillSize.SMALL, touchTarget = false, onClick = onOpenCircle)
+            RowPill(tr(R.string.circle_open_circle), PillKind.SOFT, size = PillSize.SMALL, touchTarget = false, onClick = onOpenCircle)
         }
     }
     Spacer(Modifier.height(14.dp))
@@ -236,7 +239,7 @@ internal fun AskPrice(
         )
         Spacer(Modifier.width(10.dp))
         Text(
-            "Paid now. Close the request early and the tix for open reviews come back.",
+            tr(R.string.circle_price_paid_now),
             Modifier.weight(1f),
             style = TextStyles.PageLine,
             color = t.text2,
@@ -254,8 +257,8 @@ internal fun AskHint(
     val t = Tt.colors
     val (icon, tone, text) =
         when (block) {
-            AskBlock.SHORT -> Triple(Lucide.TriangleAlert, t.warn, "$shortBy tix short")
-            AskBlock.READY -> Triple(Lucide.CircleAlert, t.accentInk, "Fix the ready reviews")
+            AskBlock.SHORT -> Triple(Lucide.TriangleAlert, t.warn, trn(R.plurals.circle_hint_short, shortBy))
+            AskBlock.READY -> Triple(Lucide.CircleAlert, t.accentInk, tr(R.string.circle_hint_ready))
         }
     Box(
         Modifier

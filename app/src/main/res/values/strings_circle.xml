@@ -1,4 +1,524 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- P3: Circle. Keys start with circle_. -->
+<!-- P3: Circle. Keys start with circle_.
+     Circle is the app's community tab, where members ask for feedback on their apps and review
+     each other's. "tix" is the app's own credit and stays "tix". [b]..[/b] marks bold words and
+     [a]..[/a] a link: keep the markers around the matching words. -->
 <resources>
+    <!-- Words used on several Circle pages. -->
+    <!-- The kind of app a request or review is for: published on Google Play. -->
+    <string name="circle_kind_live">Live app</string>
+    <!-- The kind of app: still in Google Play closed testing. -->
+    <string name="circle_kind_closed">Closed test</string>
+    <!-- Button that opens the page for asking others to review your app. -->
+    <string name="circle_ask_for_feedback">Ask for feedback</string>
+    <!-- Button that opens sign in. -->
+    <string name="circle_sign_in">Sign in</string>
+    <!-- Name shown over a reviewer's messages when their name is unknown. -->
+    <string name="circle_reviewer_name">Reviewer</string>
+    <!-- Stands for a name inside a sentence when the reviewer's name is unknown. -->
+    <string name="circle_the_reviewer">The reviewer</string>
+    <!-- Status of one review. -->
+    <string name="circle_accepted">Accepted</string>
+    <!-- Status of one review. -->
+    <string name="circle_refused">Refused</string>
+    <!-- Status of one review whose time ran out. -->
+    <string name="circle_ran_out">Ran out</string>
+    <!-- Status of one review the reviewer gave up. -->
+    <string name="circle_given_up">Given up</string>
+    <!-- Status of a refused review that the TestTrack team now decides. -->
+    <string name="circle_refused_deciding">Refused, team deciding</string>
+    <!-- Screen reader label of a button on Google Play. %1$s is the app's name. -->
+    <string name="circle_open_on_play">Open %1$s on Google Play</string>
+    <!-- Button that confirms accepting and paying the reviewer. -->
+    <string name="circle_accept_and_pay">Accept and pay</string>
+    <!-- A number of hours, used inside sentences. -->
+    <plurals name="circle_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <!-- How far a review has got: "Step 2 of 4". -->
+    <string name="circle_step_of">Step %1$d of %2$d</string>
+    <!-- Time under the reviewer's screenshot when a second one exists. -->
+    <string name="circle_first_screenshot">First screenshot</string>
+    <!-- The same with the time it was sent. %1$s is a clock time. -->
+    <string name="circle_first_screenshot_at">First screenshot, %1$s</string>
+    <!-- Time under a screenshot the reviewer swapped for a newer one. -->
+    <string name="circle_updated">Updated</string>
+    <!-- %1$s is a clock time. -->
+    <string name="circle_updated_at">Updated, %1$s</string>
+    <!-- Under a screenshot the reviewer took because the app owner asked for a new one. -->
+    <string name="circle_new_when_asked">New, taken on Play when asked</string>
+
+    <!-- The tabs of Circle. Narrow: at most about 12 characters each. -->
+    <!-- Requests from developers who want their app reviewed. -->
+    <string name="circle_tab_feedback">Feedback</string>
+    <string name="circle_tab_mine">My reviews</string>
+    <!-- Reviews of your own apps, waiting for you to accept or refuse. -->
+    <string name="circle_tab_check">To check</string>
+
+    <!-- The Feedback list. -->
+    <!-- Screen reader label of a row that is still loading. -->
+    <string name="circle_loading_content">Loading Circle content</string>
+    <!-- Second line of the first row in the list, under "Ask for feedback". One line. -->
+    <string name="circle_feed_ask_note">Get reviews of your own app</string>
+    <!-- Second line of a request, in place of its kind, when every place is taken for now. -->
+    <string name="circle_feed_full">Full right now</string>
+    <!-- Second line of a request: the kind of app, then what the reviewer writes. One line. -->
+    <string name="circle_feed_live_written">Live app, written review</string>
+    <string name="circle_feed_live_detailed">Live app, detailed review</string>
+    <string name="circle_feed_closed_written">Closed test, written review</string>
+    <string name="circle_feed_closed_detailed">Closed test, detailed review</string>
+    <!-- Question asked once, before the system asks for notification permission. -->
+    <string name="circle_notify_title">Turn on notifications?</string>
+    <string name="circle_notify_body">We tell you when a review of your app comes in or yours is accepted.</string>
+    <!-- Button: yes to notifications. -->
+    <string name="circle_notify_allow">Allow</string>
+    <string name="circle_notify_not_now">Not now</string>
+    <!-- Shown when the list could not be loaded. -->
+    <string name="circle_feed_offline">Circle didn\'t load</string>
+    <!-- Heading when the list is empty. -->
+    <string name="circle_feed_empty_title">Nobody\'s asking right now</string>
+    <string name="circle_feed_empty_body">When someone wants feedback on their app, it shows up here. You can ask for some yourself.</string>
+    <!-- Screen reader label of a picture. -->
+    <string name="circle_proof_picture">The screenshot sent as proof</string>
+    <!-- Name of an app of yours that has no name. -->
+    <string name="circle_your_app">Your app</string>
+    <!-- Message after closing a request: the credit held for unused places is returned. -->
+    <plurals name="circle_snack_closed">
+        <item quantity="one">Closed. Your %1$d tix are back.</item>
+        <item quantity="other">Closed. Your %1$d tix are back.</item>
+    </plurals>
+    <!-- Message after the developer says the install problem is fixed. -->
+    <string name="circle_snack_fixed">Done. The testers were told.</string>
+
+    <!-- My reviews tab: empty and signed out states, and section headings. -->
+    <string name="circle_mine_signed_out_title">Your reviews live here</string>
+    <string name="circle_mine_signed_out_body">Sign in to review apps and follow each one until it is paid.</string>
+    <string name="circle_mine_offline">Couldn\'t load your reviews</string>
+    <string name="circle_mine_empty_title">No reviews yet</string>
+    <!-- "Feedback" is the name of the first tab. -->
+    <string name="circle_mine_empty_body">Pick an app from Feedback. Every review you take on is followed here.</string>
+    <string name="circle_mine_find">Find an app to review</string>
+    <!-- Section heading: reviews you still have steps to do on. -->
+    <string name="circle_mine_in_progress">In progress</string>
+    <!-- Section heading: reviews you sent. -->
+    <string name="circle_mine_waiting">Waiting for the developer</string>
+    <!-- Section heading: reviews that are decided or over. -->
+    <string name="circle_mine_history">History</string>
+
+    <!-- My reviews tickets. The next step must fit on one line: at most about 24 characters. -->
+    <!-- Name shown when the app's name is unknown. -->
+    <string name="circle_an_app">An app</string>
+    <plurals name="circle_next_use_minutes">
+        <item quantity="one">Use it for %1$d minute</item>
+        <item quantity="other">Use it for %1$d minutes</item>
+    </plurals>
+    <string name="circle_next_review_on_play">Review it on Play</string>
+    <string name="circle_next_feedback_on_play">Send feedback on Play</string>
+    <string name="circle_next_retake">Retake your screenshot</string>
+    <string name="circle_next_paused">Paused: can\'t install</string>
+    <!-- %1$s is a clock time. -->
+    <string name="circle_next_install_by">Install by %1$s</string>
+    <!-- The reviewer's reserved place ran out: start again to get one. -->
+    <string name="circle_next_start_again">Start again for a slot</string>
+    <string name="circle_next_no_slots">No slots left</string>
+    <!-- %1$s is a clock time today. -->
+    <string name="circle_next_try_at">Try again at %1$s</string>
+    <string name="circle_next_try_tomorrow">Try again tomorrow</string>
+    <string name="circle_next_install">Install from Play</string>
+    <!-- %1$s is when, such as "today 9:40 AM" or "Fri 9:40 AM". -->
+    <string name="circle_next_opens">Opens %1$s</string>
+    <string name="circle_next_ready">Ready for your review</string>
+    <string name="circle_next_use_longer">Use it a bit longer</string>
+    <string name="circle_next_another_day">Open it on another day</string>
+    <string name="circle_next_two_days">Use it on two days</string>
+    <!-- Come back to the app at that time. %1$s is when, such as "tomorrow 12:30 PM". -->
+    <string name="circle_next_back">Back %1$s</string>
+    <plurals name="circle_next_use_more">
+        <item quantity="one">Use it %1$d more minute</item>
+        <item quantity="other">Use it %1$d more minutes</item>
+    </plurals>
+    <!-- Who has a sent review now. One line. -->
+    <string name="circle_with_developer">With the developer</string>
+    <string name="circle_with_you">Refused, you can answer</string>
+    <string name="circle_with_team">The team is deciding</string>
+    <!-- Last line of a sent review ticket. One line. -->
+    <string name="circle_note_answer_once">You can answer once</string>
+    <string name="circle_note_answer_in">Your answer is in</string>
+    <string name="circle_note_answer_over">The time to answer is over</string>
+    <!-- Sent inside TestTrack, not on Google Play, so it earns half the pay. -->
+    <string name="circle_note_half">Sent here, so it pays half</string>
+    <!-- %1$s is a day such as "Nov 9". -->
+    <string name="circle_note_sent_on">Sent on %1$s</string>
+    <string name="circle_note_sent">Sent</string>
+    <!-- How a finished review ended. One line. %1$s is a day such as "Nov 9". -->
+    <string name="circle_history_paid_on">Paid on %1$s</string>
+    <string name="circle_history_paid">Paid</string>
+    <!-- %1$s is the reason the developer gave. -->
+    <string name="circle_history_refused_why">Refused. %1$s</string>
+    <string name="circle_history_ran_out_on">Ran out on %1$s</string>
+    <!-- The developer closed their request, which ended the review. -->
+    <string name="circle_history_closed">Request closed</string>
+    <string name="circle_history_closed_on">Request closed on %1$s</string>
+    <string name="circle_history_given_up_on">Given up on %1$s</string>
+    <!-- Screen reader labels of the pay on the right end of a ticket. -->
+    <plurals name="circle_stub_held">
+        <item quantity="one">Held, %1$d tix</item>
+        <item quantity="other">Held, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent">
+        <item quantity="one">Sent, %1$d tix</item>
+        <item quantity="other">Sent, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent_half">
+        <item quantity="one">Sent, %1$d tix, half pay</item>
+        <item quantity="other">Sent, %1$d tix, half pay</item>
+    </plurals>
+    <plurals name="circle_stub_paid">
+        <item quantity="one">Paid, %1$d tix</item>
+        <item quantity="other">Paid, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_to_earn">
+        <item quantity="one">%1$d tix to earn</item>
+        <item quantity="other">%1$d tix to earn</item>
+    </plurals>
+    <plurals name="circle_stub_void_refused">
+        <item quantity="one">Refused, not paid, %1$d tix</item>
+        <item quantity="other">Refused, not paid, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_ran_out">
+        <item quantity="one">Ran out, not paid, %1$d tix</item>
+        <item quantity="other">Ran out, not paid, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_closed">
+        <item quantity="one">Closed, not paid, %1$d tix</item>
+        <item quantity="other">Closed, not paid, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_given_up">
+        <item quantity="one">Given up, not paid, %1$d tix</item>
+        <item quantity="other">Given up, not paid, %1$d tix</item>
+    </plurals>
+    <!-- Tiny word on the ticket under the pay figure. At most about 10 characters. -->
+    <string name="circle_stub_word_half">half pay</string>
+    <string name="circle_stub_word_earn">to earn</string>
+    <!-- Screen reader label of the row of dots when every step is done. -->
+    <plurals name="circle_steps_all_done">
+        <item quantity="one">All %1$d step done</item>
+        <item quantity="other">All %1$d steps done</item>
+    </plurals>
+
+    <!-- Refusing a review: the sheet. -->
+    <string name="circle_refuse_title">Refuse this review?</string>
+    <!-- The number is the credit held from the app owner. -->
+    <plurals name="circle_refuse_held">
+        <item quantity="one">[b]%1$d tix[/b] are held from you until the TestTrack team decides.</item>
+        <item quantity="other">[b]%1$d tix[/b] are held from you until the TestTrack team decides.</item>
+    </plurals>
+    <!-- %1$s is a time such as "24 hours", %2$s an amount such as "15 tix". -->
+    <string name="circle_refuse_info">The reviewer has [b]%1$s[/b] to answer. Then the team decides. If they agree with you, the tix come back and the slot opens again. If not, the reviewer is paid and you pay up to %2$s.</string>
+    <string name="circle_refuse_info_title">What refusing starts</string>
+    <!-- Heading over a list of problems to tick. -->
+    <string name="circle_refuse_missing">What was missing</string>
+    <!-- Label of a text box, when nothing is ticked. -->
+    <string name="circle_refuse_what_wrong">What is wrong with it</string>
+    <!-- Label of the same box once a problem is ticked. -->
+    <string name="circle_refuse_anything_else">Anything else</string>
+    <string name="circle_refuse_words_hint">A few words. The reviewer sees this too.</string>
+    <string name="circle_refuse_optional_hint">Optional. The reviewer sees this too.</string>
+    <string name="circle_refuse_add_picture">Add your screenshot</string>
+    <string name="circle_refuse_change_picture">Change your screenshot</string>
+    <string name="circle_refuse_picture_note">The reviewer sees it. Hide your name and email.</string>
+    <plurals name="circle_refuse_button">
+        <item quantity="one">Refuse and hold %1$d tix</item>
+        <item quantity="other">Refuse and hold %1$d tix</item>
+    </plurals>
+
+    <!-- Checking one review of your app. -->
+    <!-- Page title when the reviewer's name is unknown. -->
+    <string name="circle_check_title">Check review</string>
+    <!-- Page title. %1$s is the reviewer's name. -->
+    <string name="circle_check_title_named">%1$s\'s review</string>
+    <!-- "2 of 5": which review you are on among those waiting. -->
+    <string name="circle_check_pager">%1$d of %2$d</string>
+    <string name="circle_done">Done</string>
+    <plurals name="circle_check_accept_pay">
+        <item quantity="one">Accept and pay %1$d tix</item>
+        <item quantity="other">Accept and pay %1$d tix</item>
+    </plurals>
+    <string name="circle_check_accept">Accept</string>
+    <!-- Link: ask the reviewer for a new screenshot. Short, it sits beside "Refuse". -->
+    <string name="circle_check_ask_again">Ask for a new one</string>
+    <string name="circle_check_refuse">Refuse</string>
+    <!-- Under the page title. Keep short, one line. -->
+    <plurals name="circle_check_accepted_paid">
+        <item quantity="one">Accepted, paid %1$d tix</item>
+        <item quantity="other">Accepted, paid %1$d tix</item>
+    </plurals>
+    <!-- %1$s is a time in short units: "23h". -->
+    <string name="circle_check_refused_left">Refused, %1$s left to answer</string>
+    <string name="circle_check_refused_can_answer">Refused, they can answer</string>
+    <!-- %1$s is the time left, such as "1d 4h left" or "Due now"; %2$d is the pay. -->
+    <plurals name="circle_check_left_pays">
+        <item quantity="one">%1$s, pays %2$d tix</item>
+        <item quantity="other">%1$s, pays %2$d tix</item>
+    </plurals>
+    <!-- What a review pays. Under the page title and on a chip. -->
+    <plurals name="circle_pays">
+        <item quantity="one">Pays %1$d tix</item>
+        <item quantity="other">Pays %1$d tix</item>
+    </plurals>
+    <!-- One line over the buttons. -->
+    <string name="circle_check_auto_accepts">Accepts itself if you do nothing.</string>
+    <string name="circle_check_nothing_title">If you do nothing</string>
+    <!-- %1$s is a time in short units: "1d 4h". -->
+    <string name="circle_check_auto_in">It accepts itself in [b]%1$s[/b] and they are paid.</string>
+    <string name="circle_check_auto_day">It accepts itself after a day and they are paid.</string>
+    <!-- %1$s is a time such as "24 hours", %2$s an amount such as "15 tix". -->
+    <string name="circle_check_refuse_info">Refuse it and they have [b]%1$s[/b] to answer. Then the TestTrack team decides, and whoever they decide against pays up to [b]%2$s[/b].</string>
+    <!-- First sentence of the question before accepting a refused review. -->
+    <plurals name="circle_accept_reviewer_gets">
+        <item quantity="one">The reviewer gets %1$d tix.</item>
+        <item quantity="other">The reviewer gets %1$d tix.</item>
+    </plurals>
+    <!-- Second sentence of the same question. -->
+    <plurals name="circle_accept_held_back">
+        <item quantity="one">Your %1$d held tix come back, less any fees already due.</item>
+        <item quantity="other">Your %1$d held tix come back, less any fees already due.</item>
+    </plurals>
+    <string name="circle_refused_by_mistake">Refused by mistake?</string>
+    <!-- Link beside "Refused by mistake?". -->
+    <string name="circle_accept_after_all">Accept after all</string>
+
+    <!-- The thread on the check page. Notes are one line across the middle. -->
+    <!-- Message shown as the owner's words when they asked for a new screenshot. -->
+    <string name="circle_thread_asked_again">Can\'t find it on Play. Please send a new screenshot.</string>
+    <!-- The number is the least length of text; keep the + after it. -->
+    <plurals name="circle_thread_asked_chars">
+        <item quantity="one">You asked for %1$d+ characters</item>
+        <item quantity="other">You asked for %1$d+ characters</item>
+    </plurals>
+    <string name="circle_thread_no_box">No review box, half pay</string>
+    <!-- %1$s and %2$s are amounts such as "10 tix". -->
+    <string name="circle_thread_no_box_more">Play showed them no review box, so they sent it here. It pays [b]%1$s[/b] and the other %2$s come back to you.</string>
+    <string name="circle_thread_half_pay_title">Half pay</string>
+    <string name="circle_thread_uninstalled">Uninstalled within a day</string>
+    <string name="circle_thread_uninstalled_more">Google may doubt the review. Check it before it accepts itself.</string>
+    <string name="circle_thread_uninstalled_title">Why it matters</string>
+    <string name="circle_thread_refused_answer">Refused. The reviewer can answer</string>
+    <!-- %1$s is a time in short units such as "23h", %2$s an amount such as "15 tix". -->
+    <string name="circle_thread_refused_more_left">They have %1$s left to answer. Then the TestTrack team decides. [b]%2$s[/b] are held from you until then.</string>
+    <!-- %1$s is an amount such as "15 tix". -->
+    <string name="circle_thread_refused_more_once">They can answer once. Then the TestTrack team decides. [b]%1$s[/b] are held from you until then.</string>
+    <string name="circle_thread_next_title">What happens next</string>
+    <string name="circle_thread_team_deciding">The TestTrack team is deciding</string>
+    <!-- %1$s is an amount such as "15 tix". -->
+    <string name="circle_thread_held_until">[b]%1$s[/b] are held from you until they decide.</string>
+    <string name="circle_thread_no_answer_held">The reviewer didn\'t answer in time. [b]%1$s[/b] are held from you until they decide.</string>
+    <!-- %1$s is an amount such as "20 tix". -->
+    <string name="circle_thread_accepted_paid">Accepted, %1$s paid</string>
+
+    <!-- What the request asked each reviewer to write. %1$s is a figure such as "100+ characters". -->
+    <plurals name="circle_needs_characters">
+        <item quantity="one">%1$d+ characters</item>
+        <item quantity="other">%1$d+ characters</item>
+    </plurals>
+    <string name="circle_needed_text">It needed %1$s of text.</string>
+    <string name="circle_asked_written">You asked for written feedback, %1$s.</string>
+    <string name="circle_asked_detailed">You asked for detailed feedback, %1$s.</string>
+    <!-- Names of the three kinds of feedback. -->
+    <string name="circle_feedback_stars">Star rating</string>
+    <string name="circle_feedback_written">Written feedback</string>
+    <string name="circle_feedback_detailed">Detailed feedback</string>
+
+    <!-- Ask for feedback page. -->
+    <!-- Title in the page's top bar. -->
+    <string name="circle_ask_title">Ask for feedback</string>
+    <string name="circle_ask_sign_in_title">Sign in to continue</string>
+    <string name="circle_ask_sign_in_body">Your session ran out. Sign in again to send your request.</string>
+    <!-- Section heading over the three kinds of feedback. -->
+    <string name="circle_ask_each_has">Each review has</string>
+    <!-- Section heading over the note to testers. -->
+    <string name="circle_ask_for_testers">For testers</string>
+    <string name="circle_ask_optional">Optional</string>
+    <!-- Label of the note to testers. -->
+    <string name="circle_ask_look_label">What to look at</string>
+    <string name="circle_ask_look_example">Example: is the monthly total easy to read?</string>
+    <!-- Screen reader label while the page loads. -->
+    <string name="circle_ask_loading">Loading the request page</string>
+    <!-- Three small tiles side by side: at most about 10 characters each. -->
+    <string name="circle_level_stars">Stars</string>
+    <string name="circle_level_written">Written</string>
+    <string name="circle_level_detailed">Detailed</string>
+    <!-- The line under the tiles. -->
+    <string name="circle_level_line_stars">A star rating only.</string>
+    <plurals name="circle_level_line_chars">
+        <item quantity="one">A star rating and at least %1$d character.</item>
+        <item quantity="other">A star rating and at least %1$d characters.</item>
+    </plurals>
+    <!-- Least pay, on a small tile. Keep short. -->
+    <plurals name="circle_level_from">
+        <item quantity="one">From %1$d tix</item>
+        <item quantity="other">From %1$d tix</item>
+    </plurals>
+    <!-- Ready reviews: texts the app owner writes for reviewers to start from. -->
+    <string name="circle_ready_intro">Ready reviews give a reviewer a text to start from.</string>
+    <string name="circle_ready_info">Reviewers don\'t have to use these. Each one goes to [b]one reviewer only[/b], who can use it, change it or write their own.</string>
+    <string name="circle_ready_info_title">About ready reviews</string>
+    <!-- Label of one text box, numbered. -->
+    <string name="circle_ready_label">Ready review %1$d</string>
+    <plurals name="circle_ready_placeholder">
+        <item quantity="one">At least %1$d character</item>
+        <item quantity="other">At least %1$d characters</item>
+    </plurals>
+    <!-- Screen reader label of the X button. -->
+    <string name="circle_ready_remove">Remove ready review %1$d</string>
+    <!-- %1$d is how many ready reviews there are too many of. -->
+    <string name="circle_ready_over">Remove %1$d. There can be one for each review you ask for.</string>
+    <string name="circle_ready_add">Add a ready review</string>
+    <!-- "1 of 3" ready reviews added. -->
+    <string name="circle_ready_count">%1$d of %2$d</string>
+    <string name="circle_ready_full">One for each review you asked for.</string>
+    <!-- Error under a ready review: its length, then the least length. -->
+    <plurals name="circle_ready_short">
+        <item quantity="one">%1$d of at least %2$d character</item>
+        <item quantity="other">%1$d of at least %2$d characters</item>
+    </plurals>
+    <string name="circle_ready_same">Same as ready review %1$d</string>
+    <!-- Question with the two answers below, also used on the Add app page. -->
+    <string name="circle_ask_where">Where can people try your app?</string>
+    <!-- One of two answers side by side. Short. -->
+    <string name="circle_ask_where_live">Live on Play</string>
+    <string name="circle_ask_where_closed">Closed testing</string>
+    <!-- What testers do with a published app. %1$s and %2$s are times such as "24 hours". -->
+    <string name="circle_track_live">Testers use it twice, %1$s apart, then rate and review it on Google Play %2$s after their first visit.</string>
+    <string name="circle_track_google_warning">Google doesn\'t allow rewarding reviews and may remove ones it doubts.</string>
+    <string name="circle_track_slow_info">So the reviews come in slowly, the way real users leave them. Whether to ask is [b]your decision[/b].</string>
+    <string name="circle_track_slow_title">Why reviews come in slowly</string>
+    <plurals name="circle_track_closed">
+        <item quantity="one">Testers use it for %1$d minute, then send private feedback on Google Play. You get a picture of it here.</item>
+        <item quantity="other">Testers use it for %1$d minutes, then send private feedback on Google Play. You get a picture of it here.</item>
+    </plurals>
+    <string name="circle_track_waiting_play">Waiting for Play.</string>
+    <string name="circle_track_waiting_info">Google Play didn\'t answer when you added it. We keep asking.</string>
+    <string name="circle_track_waiting_title">Waiting for Play</string>
+    <string name="circle_track_unchecked">Not checked on Play yet. [a]How to add it[/a]</string>
+    <!-- Price of the request. %1$s is "3 reviews", %2$s is "60 tix". -->
+    <string name="circle_price_total">%1$s, %2$s</string>
+    <!-- %1$s is the balance such as "20 tix"; %2$d is how many tix are missing. -->
+    <plurals name="circle_price_short">
+        <item quantity="one">You have %1$s, %2$d short</item>
+        <item quantity="other">You have %1$s, %2$d short</item>
+    </plurals>
+    <plurals name="circle_price_have">
+        <item quantity="one">You have %1$d tix</item>
+        <item quantity="other">You have %1$d tix</item>
+    </plurals>
+    <!-- Small button that goes to the Circle tab. -->
+    <string name="circle_open_circle">Open Circle</string>
+    <string name="circle_price_paid_now">Paid now. Close the request early and the tix for open reviews come back.</string>
+    <!-- One line over the send button. -->
+    <plurals name="circle_hint_short">
+        <item quantity="one">%1$d tix short</item>
+        <item quantity="other">%1$d tix short</item>
+    </plurals>
+    <string name="circle_hint_ready">Fix the ready reviews</string>
+    <!-- Errors when sending the request. -->
+    <string name="circle_ask_sign_in_failed">Sign-in didn\'t finish. Your request is still here.</string>
+    <!-- "Stars" is the name of the first kind of feedback. -->
+    <string name="circle_ask_no_written">Written and detailed feedback aren\'t available yet. Pick Stars to ask for star ratings.</string>
+    <plurals name="circle_ask_no_custom_count">
+        <item quantity="one">Custom review counts aren\'t available yet. Choose %1$d review for now.</item>
+        <item quantity="other">Custom review counts aren\'t available yet. Choose %1$d reviews for now.</item>
+    </plurals>
+    <!-- The two numbers are the least and the most reviews. -->
+    <plurals name="circle_ask_bad_count">
+        <item quantity="one">This review count isn\'t supported yet. Choose between %1$d and %2$d review.</item>
+        <item quantity="other">This review count isn\'t supported yet. Choose between %1$d and %2$d reviews.</item>
+    </plurals>
+    <!-- Followed by a second sentence saying why. -->
+    <string name="circle_ask_failed">Couldn\'t send your request.</string>
+    <string name="circle_check_connection">Check your connection.</string>
+
+    <!-- One of your own requests for feedback. -->
+    <string name="circle_request_title">Your request</string>
+    <!-- Button after fixing the problem that stopped testers installing. -->
+    <string name="circle_request_fixed_button">I fixed it</string>
+    <plurals name="circle_request_close_refund">
+        <item quantity="one">Close and get %1$d tix back</item>
+        <item quantity="other">Close and get %1$d tix back</item>
+    </plurals>
+    <string name="circle_request_close">Close request</string>
+    <!-- Chip: reviews finished out of reviews asked for. -->
+    <string name="circle_request_done">%1$d of %2$d done</string>
+    <!-- Chip: the request is closed. -->
+    <string name="circle_request_closed_chip">Closed</string>
+    <!-- Chip: places nobody has taken yet. -->
+    <plurals name="circle_request_open_slots">
+        <item quantity="one">%1$d open slot</item>
+        <item quantity="other">%1$d open slots</item>
+    </plurals>
+    <plurals name="circle_request_ready_note">
+        <item quantity="one">%1$d ready-written review, each for one reviewer. Nobody has to use them.</item>
+        <item quantity="other">%1$d ready-written reviews, each for one reviewer. Nobody has to use them.</item>
+    </plurals>
+    <!-- Section heading over the list of reviews. -->
+    <string name="circle_request_reviews">Reviews</string>
+    <string name="circle_request_none_closed">Nobody reviewed it before it closed.</string>
+    <string name="circle_request_none_yet">Nothing yet. Reviews show up here as people take it on.</string>
+    <string name="circle_request_close_title">Close this request?</string>
+    <string name="circle_request_close_body">Nobody new can take it. Reviews under way can finish.</string>
+    <!-- %1$s is the credit returned, such as "40 tix"; %2$d is how many places are unused. -->
+    <plurals name="circle_request_close_body_refund">
+        <item quantity="one">Nobody new can take it. %1$s for the %2$d open slots come back now. Reviews under way can finish.</item>
+        <item quantity="other">Nobody new can take it. %1$s for the %2$d open slots come back now. Reviews under way can finish.</item>
+    </plurals>
+    <!-- Button that confirms closing. -->
+    <string name="circle_request_close_confirm">Close it</string>
+    <string name="circle_request_fixed_title">Fixed it?</string>
+    <string name="circle_request_fixed_body">We\'ll tell the testers who couldn\'t install it to try again.</string>
+    <string name="circle_request_fixed_yes">Yes, it\'s fixed</string>
+    <string name="circle_request_fixed_no">Not yet</string>
+    <string name="circle_request_accept_title">Accept it after all?</string>
+    <!-- Name on a review card when the reviewer's name is unknown. -->
+    <string name="circle_request_a_reviewer">A reviewer</string>
+    <!-- %1$s is the reason the owner gave when refusing. -->
+    <string name="circle_request_you_said">You said: %1$s</string>
+
+    <!-- Short status of one review, on a chip. -->
+    <string name="circle_status_in_progress">In progress</string>
+    <string name="circle_status_new_picture">Waiting for a new screenshot</string>
+    <string name="circle_status_on_you">Waiting on you</string>
+    <string name="circle_status_paid_dispute">Paid after a dispute</string>
+    <string name="circle_status_accepted_late">Accepted after all</string>
+    <string name="circle_status_their_answer">Waiting for their answer</string>
+    <string name="circle_status_no_picture">No new screenshot came</string>
+    <string name="circle_status_upheld">Refused and upheld</string>
+    <!-- How a reviewer used the text the owner wrote for them. -->
+    <string name="circle_text_used">Used your ready review</string>
+    <string name="circle_text_changed">Changed your ready review</string>
+    <string name="circle_text_own">In their own words</string>
+
+    <!-- Why a tester could not install an app, on a small chip. Keep short. -->
+    <string name="circle_install_not_in_group">Testers link doesn\'t let me in</string>
+    <string name="circle_install_no_button">No Install button on Play</string>
+    <string name="circle_install_country">Not available in my country</string>
+    <string name="circle_install_phone">Not available for my phone</string>
+    <string name="circle_install_not_found">Play can\'t find the app</string>
+    <string name="circle_install_android">Needs a newer Android</string>
+    <string name="circle_install_stuck">Stuck on pending</string>
+    <string name="circle_install_crashes">Crashes when it opens</string>
+    <string name="circle_install_sign_in">Sign-in doesn\'t work</string>
+    <string name="circle_install_unavailable">Not available on Play</string>
+
+    <!-- Messages after deciding a review. -->
+    <!-- %1$s is the reviewer's first name, or the words for "The reviewer". -->
+    <string name="circle_snack_accepted">Accepted. %1$s has been paid.</string>
+    <plurals name="circle_snack_refused">
+        <item quantity="one">Refused. They have %1$d hour to answer, then our team decides.</item>
+        <item quantity="other">Refused. They have %1$d hours to answer, then our team decides.</item>
+    </plurals>
+    <plurals name="circle_snack_asked">
+        <item quantity="one">Asked for a new screenshot. They have %1$d hour.</item>
+        <item quantity="other">Asked for a new screenshot. They have %1$d hours.</item>
+    </plurals>
 </resources>

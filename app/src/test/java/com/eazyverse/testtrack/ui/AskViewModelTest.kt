@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -11,6 +12,8 @@ import org.junit.Test
  * the request, the ready reviews before the balance.
  */
 class AskViewModelTest {
+    private val words = EnglishWords()
+
     private val long = "a".repeat(FeedRules.Feedback.DETAILED.chars)
     private val other = "b".repeat(FeedRules.Feedback.DETAILED.chars)
 

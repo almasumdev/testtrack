@@ -2,8 +2,11 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.content.Context
 import android.net.Uri
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.firstName
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.Answer
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.Decided
@@ -31,7 +34,7 @@ object ReviewAnswered {
 fun FeedViewModel.approve(
     context: Context,
     review: Waiting,
-) = decide(context, review.id, Answer.ACCEPTED, Snack("Accepted. ${review.firstName} has been paid.", SnackTone.DONE)) {
+) = decide(context, review.id, Answer.ACCEPTED, Snack(tr(R.string.circle_snack_accepted, review.firstName), SnackTone.DONE)) {
     Api.approve(review.id)
 }
 
@@ -50,7 +53,7 @@ fun FeedViewModel.reject(
     context,
     review.id,
     Answer.REFUSED,
-    Snack("Refused. They have ${FeedRules.ANSWER_HOURS} hours to answer, then our team decides."),
+    Snack(trn(R.plurals.circle_snack_refused, FeedRules.ANSWER_HOURS)),
 ) {
     rejectWithPicture(context, review.id, reason, picture)
 }
@@ -59,7 +62,7 @@ fun FeedViewModel.reject(
 fun FeedViewModel.askAgain(
     context: Context,
     review: Waiting,
-) = decide(context, review.id, Answer.ASKED_AGAIN, Snack("Asked for a new screenshot. They have ${FeedRules.RECHECK_HOURS} hours.")) {
+) = decide(context, review.id, Answer.ASKED_AGAIN, Snack(trn(R.plurals.circle_snack_asked, FeedRules.RECHECK_HOURS))) {
     Api.check(review.id)
 }
 
@@ -67,5 +70,7 @@ fun FeedViewModel.askAgain(
 fun FeedViewModel.acceptLater(
     context: Context,
     reviewId: String,
-    name: String = "The reviewer",
-) = decide(context, reviewId, Answer.ACCEPTED, Snack("Accepted. $name has been paid.", SnackTone.DONE)) { Api.acceptLater(reviewId) }
+    name: String = tr(R.string.circle_the_reviewer),
+) = decide(context, reviewId, Answer.ACCEPTED, Snack(tr(R.string.circle_snack_accepted, name), SnackTone.DONE)) {
+    Api.acceptLater(reviewId)
+}

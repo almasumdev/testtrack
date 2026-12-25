@@ -28,6 +28,9 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -37,10 +40,13 @@ import com.eazyverse.testtrack.ui.theme.Tt
 
 /** What kind of review a page or a row is about, as its label says it. */
 enum class CheckKind(
-    val label: String,
+    private val labelRes: Int,
 ) {
-    PLAY("Live app"),
-    CLOSED("Closed test"),
+    PLAY(R.string.circle_kind_live),
+    CLOSED(R.string.circle_kind_closed),
+    ;
+
+    val label: String get() = tr(labelRes)
 }
 
 /** [text] with each of [phrases] in it drawn in the strongest ink, the way the design bolds a figure. */
@@ -87,13 +93,14 @@ internal fun askedLine(
 ): Pair<String, String>? {
     if (needs <= 0) return null
     val kind = FeedRules.Feedback.of(feedback)
-    val figure = "$needs+ characters"
+    val figure = trn(R.plurals.circle_needs_characters, needs)
     val line =
-        when {
-            kind == FeedRules.Feedback.STARS -> "It needed $figure of text."
-            else -> "You asked for ${kind.inSentence}, $figure."
+        when (kind) {
+            FeedRules.Feedback.STARS -> R.string.circle_needed_text
+            FeedRules.Feedback.WRITTEN -> R.string.circle_asked_written
+            FeedRules.Feedback.DETAILED -> R.string.circle_asked_detailed
         }
-    return line to figure
+    return tr(line, figure) to figure
 }
 
 /**
@@ -103,7 +110,7 @@ internal fun askedLine(
  */
 @Composable
 internal fun CheckSkeleton(onBack: () -> Unit) {
-    Column(Modifier.fillMaxSize().semantics { contentDescription = "Loading" }) {
+    Column(Modifier.fillMaxSize().semantics { contentDescription = tr(R.string.common_loading) }) {
         PageBar("", onBack, loading = true)
         Column(
             Modifier

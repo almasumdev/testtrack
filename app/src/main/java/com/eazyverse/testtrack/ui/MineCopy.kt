@@ -12,6 +12,8 @@ import com.eazyverse.testtrack.domain.opensWhen
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.domain.shownPhrase
 import com.eazyverse.testtrack.domain.timeLeft
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import java.time.Instant
 import java.time.ZoneId
 
@@ -38,9 +40,14 @@ internal fun mineNext(
 ): String =
     when (review.state) {
         "claimed" -> claimedLine(review, now, zone, hour24)
-        "installed" -> if (review.isLive) liveUseLine(review, now, hour24) else "Use it for ${FeedRules.CLOSED_USE_SECONDS / 60} minutes"
-        "used" -> if (review.isLive) "Review it on Play" else "Send feedback on Play"
-        "checking" -> "Retake your screenshot"
+        "installed" ->
+            if (review.isLive) {
+                liveUseLine(review, now, hour24)
+            } else {
+                trn(R.plurals.circle_next_use_minutes, FeedRules.CLOSED_USE_SECONDS / 60)
+            }
+        "used" -> tr(if (review.isLive) R.string.circle_next_review_on_play else R.string.circle_next_feedback_on_play)
+        "checking" -> tr(R.string.circle_next_retake)
         else -> ""
     }
 
@@ -51,17 +58,21 @@ private fun claimedLine(
     zone: ZoneId,
     hour24: Boolean,
 ): String {
-    if (review.held) return "Paused: can't install"
+    if (review.held) return tr(R.string.circle_next_paused)
     return when (val hold = review.slotHold(now)) {
-        is SlotHold.Held -> "Install by " + clockTime(hold.until, hour24, zone)
-        SlotHold.Over -> "Start again for a slot"
-        SlotHold.NoSlots -> "No slots left"
+        is SlotHold.Held -> tr(R.string.circle_next_install_by, clockTime(hold.until, hour24, zone))
+        SlotHold.Over -> tr(R.string.circle_next_start_again)
+        SlotHold.NoSlots -> tr(R.string.circle_next_no_slots)
         // The hour as well only for today: with "tomorrow" it would not fit.
         is SlotHold.WaitUntil -> {
             val today = hold.at?.takeIf { it.atZone(zone).toLocalDate() == now.atZone(zone).toLocalDate() }
-            if (today != null) "Try again at " + clockTime(today, hour24, zone) else "Try again tomorrow"
+            if (today != null) {
+                tr(R.string.circle_next_try_at, clockTime(today, hour24, zone))
+            } else {
+                tr(R.string.circle_next_try_tomorrow)
+            }
         }
-        SlotHold.None -> "Install from Play"
+        SlotHold.None -> tr(R.string.circle_next_install)
     }
 }
 
@@ -71,9 +82,9 @@ internal fun mineWaitingWith(
     now: Instant = Instant.now(),
 ): String =
     when (review.afterRefusal(now)) {
-        AfterRefusal.None -> "With the developer"
-        is AfterRefusal.Answering -> "Refused, you can answer"
-        is AfterRefusal.Deciding -> "The team is deciding"
+        AfterRefusal.None -> tr(R.string.circle_with_developer)
+        is AfterRefusal.Answering -> tr(R.string.circle_with_you)
+        is AfterRefusal.Deciding -> tr(R.string.circle_with_team)
     }
 
 /** The last line of a sent review: when it went or why it pays half; refused, the time to answer. */
@@ -84,8 +95,8 @@ internal fun mineWaitNote(
 ): String =
     when (val after = review.afterRefusal(now)) {
         AfterRefusal.None -> sentNote(review, zone)
-        is AfterRefusal.Answering -> after.leftToAnswer(now) ?: "You can answer once"
-        is AfterRefusal.Deciding -> if (after.answered) "Your answer is in" else "The time to answer is over"
+        is AfterRefusal.Answering -> after.leftToAnswer(now) ?: tr(R.string.circle_note_answer_once)
+        is AfterRefusal.Deciding -> tr(if (after.answered) R.string.circle_note_answer_in else R.string.circle_note_answer_over)
     }
 
 private fun sentNote(
@@ -93,8 +104,8 @@ private fun sentNote(
     zone: ZoneId,
 ): String =
     when {
-        review.noBox -> "Sent here, so it pays half"
-        else -> mineDate(review.submittedAt, zone)?.let { "Sent on $it" } ?: "Sent"
+        review.noBox -> tr(R.string.circle_note_half)
+        else -> mineDate(review.submittedAt, zone)?.let { tr(R.string.circle_note_sent_on, it) } ?: tr(R.string.circle_note_sent)
     }
 
 /** How a decided review ended, with the day where the server gave one. */
@@ -104,13 +115,18 @@ internal fun mineHistory(
 ): String {
     val on = mineDate(review.decidedAt, zone)
     return when (review.state) {
-        "approved" -> on?.let { "Paid on $it" } ?: "Paid"
-        "rejected" -> review.reason.trim().let { if (it.isEmpty()) "Refused" else "Refused. ${shownPhrase(it)}" }
-        "expired" -> on?.let { "Ran out on $it" } ?: "Ran out"
-        "abandoned" -> {
-            val how = if (review.requestClosed) "Request closed" else "Given up"
-            on?.let { "$how on $it" } ?: how
-        }
+        "approved" -> on?.let { tr(R.string.circle_history_paid_on, it) } ?: tr(R.string.circle_history_paid)
+        "rejected" ->
+            review.reason.trim().let {
+                if (it.isEmpty()) tr(R.string.circle_refused) else tr(R.string.circle_history_refused_why, shownPhrase(it))
+            }
+        "expired" -> on?.let { tr(R.string.circle_history_ran_out_on, it) } ?: tr(R.string.circle_ran_out)
+        "abandoned" ->
+            if (review.requestClosed) {
+                on?.let { tr(R.string.circle_history_closed_on, it) } ?: tr(R.string.circle_history_closed)
+            } else {
+                on?.let { tr(R.string.circle_history_given_up_on, it) } ?: tr(R.string.circle_given_up)
+            }
         else -> ""
     }
 }
@@ -152,11 +168,12 @@ internal fun liveUseLine(
     if (review.timing >= FeedRules.LIVE_TIMING) return pacedUseLine(review, now, hour24)
     val opens = instantOf(review.opensAt)
     return when {
-        review.daysUsed >= 2 && opens != null && opens.isAfter(now) -> "Opens ${opensShort(opens, now, hour24)}"
-        review.daysUsed >= 2 && review.usedEnough -> "Ready for your review"
-        review.daysUsed >= 2 -> "Use it a bit longer"
-        review.usedEnough || review.daysUsed == 1 -> "Open it on another day"
-        else -> "Use it on two days"
+        review.daysUsed >= 2 && opens != null && opens.isAfter(now) ->
+            tr(R.string.circle_next_opens, opensShort(opens, now, hour24))
+        review.daysUsed >= 2 && review.usedEnough -> tr(R.string.circle_next_ready)
+        review.daysUsed >= 2 -> tr(R.string.circle_next_use_longer)
+        review.usedEnough || review.daysUsed == 1 -> tr(R.string.circle_next_another_day)
+        else -> tr(R.string.circle_next_two_days)
     }
 }
 
@@ -173,11 +190,12 @@ private fun pacedUseLine(
     val again = instantOf(review.useAgainFrom)
     val opens = instantOf(review.reviewFrom)
     return when {
-        !review.firstVisitDone -> "Use it for $minutes minutes"
-        !review.secondVisitDone && again != null && again.isAfter(now) -> "Back ${opensShort(again, now, hour24)}"
-        !review.secondVisitDone -> "Use it $minutes more minutes"
-        opens != null && opens.isAfter(now) -> "Opens ${opensShort(opens, now, hour24)}"
-        else -> "Ready for your review"
+        !review.firstVisitDone -> trn(R.plurals.circle_next_use_minutes, minutes)
+        !review.secondVisitDone && again != null && again.isAfter(now) ->
+            tr(R.string.circle_next_back, opensShort(again, now, hour24))
+        !review.secondVisitDone -> trn(R.plurals.circle_next_use_more, minutes)
+        opens != null && opens.isAfter(now) -> tr(R.string.circle_next_opens, opensShort(opens, now, hour24))
+        else -> tr(R.string.circle_next_ready)
     }
 }
 

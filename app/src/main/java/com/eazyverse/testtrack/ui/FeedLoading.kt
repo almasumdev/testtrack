@@ -9,6 +9,8 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** A request on the Feedback list while it loads, shaped as the ticket that lands: icon, two lines, stub. */
@@ -16,7 +18,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
 internal fun FeedRequestLoadingCard() {
     val t = Tt.colors
     TicketFrame(
-        modifier = Modifier.semantics { contentDescription = "Loading Circle content" },
+        modifier = Modifier.semantics { contentDescription = tr(R.string.circle_loading_content) },
         onClick = null,
         leading = { Skeleton(width = 52.dp, height = 52.dp, corner = 14.dp) },
         stub = {

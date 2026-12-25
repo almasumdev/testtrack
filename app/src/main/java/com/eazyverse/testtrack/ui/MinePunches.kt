@@ -11,6 +11,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** One step of a review on its ticket: done, the one to do now (or the one held up), or still ahead. */
@@ -30,7 +33,8 @@ internal fun PunchDots(
 ) {
     val t = Tt.colors
     val step = states.indexOfFirst { it != Punch.Done } + 1
-    val said = if (step == 0) "All ${states.size} steps done" else "Step $step of ${states.size}"
+    val said =
+        if (step == 0) trn(R.plurals.circle_steps_all_done, states.size) else tr(R.string.circle_step_of, step, states.size)
     val width = size * states.size + gap * (states.size - 1)
     Canvas(modifier.size(width, size).semantics { contentDescription = said }) {
         val d = size.toPx()

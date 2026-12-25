@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.Evidence
 import com.eazyverse.testtrack.domain.RequestReview
@@ -18,6 +19,8 @@ import org.junit.Test
  * 100 characters), and the new screenshot asked for when the owner can't find a review on Play.
  */
 class ReviewCheckTest {
+    private val words = EnglishWords()
+
     private fun review(
         state: String,
         needs: Int = 0,

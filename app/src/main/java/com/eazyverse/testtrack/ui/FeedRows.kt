@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Plus
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -122,7 +124,7 @@ fun AppTile(
 }
 
 /** What both ways in to posting are labelled. One word for one action, in one place. */
-private const val POST_LABEL = "Ask for feedback"
+private val postLabel: String get() = tr(R.string.circle_ask_for_feedback)
 
 /** The name line and the grey line under it, on a request and on the row that asks for one. */
 private val RowTitle = TextStyle(fontFamily = Barlow, fontSize = 16.sp, lineHeight = 21.sp)
@@ -142,7 +144,7 @@ private val RowNote = TextStyle(fontFamily = Barlow, fontSize = 12.5.sp, lineHei
 fun FeedAskRow(
     modifier: Modifier = Modifier,
     onPost: () -> Unit,
-) = AskRow(POST_LABEL, "Get reviews of your own app", onPost, modifier)
+) = AskRow(postLabel, tr(R.string.circle_feed_ask_note), onPost, modifier)
 
 /**
  * The row [FeedAskRow] is, for any list whose one action sits at the top of it: a plus tile, the
@@ -210,7 +212,7 @@ fun AskRow(
  * hairline. The label is in the accent ink the stubs use.
  */
 @Composable
-fun FeedAskBar(onPost: () -> Unit) = FloatingActionBar(POST_LABEL, onPost)
+fun FeedAskBar(onPost: () -> Unit) = FloatingActionBar(postLabel, onPost)
 
 /**
  * The bar [FeedAskBar] is, for any tab whose one action should follow you down the list: the same
@@ -277,12 +279,12 @@ fun FeedRequestCard(
 ) {
     // Which kind decides how it is reviewed. Never whose it is: requests are anonymous, and what
     // the developer asks is on the review itself.
-    val kind = if (post.isLive) CheckKind.PLAY.label else CheckKind.CLOSED.label
+    val live = post.isLive
     val note =
         when (FeedRules.Feedback.of(post.feedback)) {
-            FeedRules.Feedback.STARS -> kind
-            FeedRules.Feedback.WRITTEN -> "$kind, written review"
-            FeedRules.Feedback.DETAILED -> "$kind, detailed review"
+            FeedRules.Feedback.STARS -> (if (live) CheckKind.PLAY else CheckKind.CLOSED).label
+            FeedRules.Feedback.WRITTEN -> tr(if (live) R.string.circle_feed_live_written else R.string.circle_feed_closed_written)
+            FeedRules.Feedback.DETAILED -> tr(if (live) R.string.circle_feed_live_detailed else R.string.circle_feed_closed_detailed)
         }
     // The list holds only requests the reader can still start (FeedViewModel.openPosts), and those
     // whose slots are all held for now: faded and said, since one may open within the hour.
@@ -291,7 +293,7 @@ fun FeedRequestCard(
     TicketCard(
         leading = { Box(faded) { AppMark(post.packageName, post.appName, post.icon, size = 52.dp) } },
         title = post.appName,
-        note = if (full) "Full right now" else note,
+        note = if (full) tr(R.string.circle_feed_full) else note,
         noteTone = if (full) Tt.colors.warn else Tt.colors.text3,
         noteWeight = if (full) FontWeight.SemiBold else FontWeight.Normal,
         noteLines = if (full) 2 else 1,

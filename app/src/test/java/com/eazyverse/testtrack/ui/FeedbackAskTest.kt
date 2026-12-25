@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.domain.RequestReview
 import com.eazyverse.testtrack.domain.requestReviewStatus
 import com.eazyverse.testtrack.domain.textUseLabel
@@ -18,6 +19,8 @@ import org.junit.Test
  * a request from before reading as stars, and accepting a refused review while it is still open.
  */
 class FeedbackAskTest {
+    private val words = EnglishWords()
+
     private val json = Json { ignoreUnknownKeys = true }
 
     @Test

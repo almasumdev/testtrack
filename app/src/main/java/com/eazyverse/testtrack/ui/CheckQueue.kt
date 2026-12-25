@@ -2,7 +2,9 @@ package com.eazyverse.testtrack.ui
 
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.listSaver
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Waiting
+import com.eazyverse.testtrack.domain.tr
 
 /*
  * The run through the reviews waiting on you, from the one the Check page was opened on: which
@@ -64,7 +66,7 @@ internal data class CheckWalk(
     fun pager(rows: List<CheckRow>): String? {
         if (rows.none { it.id == current }) return null
         val total = done + rows.size
-        return if (total > 1) "${done + 1} of $total" else null
+        return if (total > 1) tr(R.string.circle_check_pager, done + 1, total) else null
     }
 }
 
