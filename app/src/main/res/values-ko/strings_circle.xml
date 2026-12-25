@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- P3: Circle. -->
+
+    <!-- Words used on several Circle pages. -->
+    <string name="circle_kind_live">출시 앱</string>
+    <string name="circle_kind_closed">비공개 테스트</string>
+    <string name="circle_ask_for_feedback">피드백 요청하기</string>
+    <string name="circle_sign_in">로그인</string>
+    <string name="circle_reviewer_name">리뷰어</string>
+    <string name="circle_the_reviewer">리뷰어</string>
+    <string name="circle_accepted">승인됨</string>
+    <string name="circle_refused">거절됨</string>
+    <string name="circle_ran_out">시간 초과</string>
+    <string name="circle_given_up">포기함</string>
+    <string name="circle_refused_deciding">거절됨, 저희 팀 판단 중</string>
+    <string name="circle_open_on_play">Google Play에서 %1$s 열기</string>
+    <string name="circle_accept_and_pay">승인하고 지급</string>
+    <plurals name="circle_hours">
+        <item quantity="other">%1$d시간</item>
+    </plurals>
+    <string name="circle_step_of">%2$d단계 중 %1$d단계</string>
+    <string name="circle_first_screenshot">첫 번째 스크린샷</string>
+    <string name="circle_first_screenshot_at">첫 번째 스크린샷, %1$s</string>
+    <string name="circle_updated">교체됨</string>
+    <string name="circle_updated_at">교체됨, %1$s</string>
+    <string name="circle_new_when_asked">요청받고 Play에서 새로 찍음</string>
+
+    <!-- The tabs of Circle. -->
+    <string name="circle_tab_feedback">피드백</string>
+    <string name="circle_tab_mine">내 리뷰</string>
+    <string name="circle_tab_check">확인 대기</string>
+
+    <!-- The Feedback list. -->
+    <string name="circle_loading_content">Circle 내용 불러오는 중</string>
+    <string name="circle_feed_ask_note">내 앱 리뷰 받기</string>
+    <string name="circle_feed_full">지금은 마감</string>
+    <string name="circle_feed_live_written">출시 앱, 글 리뷰</string>
+    <string name="circle_feed_live_detailed">출시 앱, 상세 리뷰</string>
+    <string name="circle_feed_closed_written">비공개 테스트, 글 리뷰</string>
+    <string name="circle_feed_closed_detailed">비공개 테스트, 상세 리뷰</string>
+    <string name="circle_notify_title">알림을 켤까요?</string>
+    <string name="circle_notify_body">내 앱에 리뷰가 들어오거나 내 리뷰가 승인되면 알려 드려요.</string>
+    <string name="circle_notify_allow">허용</string>
+    <string name="circle_notify_not_now">나중에</string>
+    <string name="circle_feed_offline">Circle을 불러오지 못했어요</string>
+    <string name="circle_feed_empty_title">지금은 요청이 없어요</string>
+    <string name="circle_feed_empty_body">누가 앱 피드백을 요청하면 여기에 나와요. 직접 요청할 수도 있어요.</string>
+    <string name="circle_proof_picture">증빙으로 보낸 스크린샷</string>
+    <string name="circle_your_app">내 앱</string>
+    <plurals name="circle_snack_closed">
+        <item quantity="other">마감했어요. %1$d tix를 돌려받았어요.</item>
+    </plurals>
+    <string name="circle_snack_fixed">완료했어요. 테스터에게 알렸어요.</string>
+
+    <!-- My reviews tab. -->
+    <string name="circle_mine_signed_out_title">내 리뷰가 모이는 곳이에요</string>
+    <string name="circle_mine_signed_out_body">로그인하고 앱을 리뷰해 보세요. 지급될 때까지 하나씩 확인할 수 있어요.</string>
+    <string name="circle_mine_offline">내 리뷰를 불러오지 못했어요</string>
+    <string name="circle_mine_empty_title">아직 리뷰가 없어요</string>
+    <string name="circle_mine_empty_body">피드백 탭에서 앱을 골라 보세요. 맡은 리뷰는 모두 여기서 확인할 수 있어요.</string>
+    <string name="circle_mine_find">리뷰할 앱 찾기</string>
+    <string name="circle_mine_in_progress">진행 중</string>
+    <string name="circle_mine_waiting">개발자 확인 대기</string>
+    <string name="circle_mine_history">지난 내역</string>
+    <string name="circle_an_app">앱</string>
+    <plurals name="circle_next_use_minutes">
+        <item quantity="other">%1$d분 사용하기</item>
+    </plurals>
+    <string name="circle_next_review_on_play">Play에 리뷰 남기기</string>
+    <string name="circle_next_feedback_on_play">Play에 의견 보내기</string>
+    <string name="circle_next_retake">스크린샷 다시 찍기</string>
+    <string name="circle_next_paused">일시 중지: 설치 불가</string>
+    <string name="circle_next_install_by">%1$s까지 설치</string>
+    <string name="circle_next_start_again">다시 시작해 자리 받기</string>
+    <string name="circle_next_no_slots">남은 자리 없음</string>
+    <string name="circle_next_try_at">%1$s에 다시 시도</string>
+    <string name="circle_next_try_tomorrow">내일 다시 시도</string>
+    <string name="circle_next_install">Play에서 설치</string>
+    <string name="circle_next_opens">%1$s에 열림</string>
+    <string name="circle_next_ready">리뷰를 남길 수 있어요</string>
+    <string name="circle_next_use_longer">조금 더 사용하기</string>
+    <string name="circle_next_another_day">다른 날에 다시 열기</string>
+    <string name="circle_next_two_days">이틀에 걸쳐 사용하기</string>
+    <string name="circle_next_back">%1$s에 다시 오기</string>
+    <plurals name="circle_next_use_more">
+        <item quantity="other">%1$d분 더 사용하기</item>
+    </plurals>
+    <string name="circle_with_developer">개발자 확인 중</string>
+    <string name="circle_with_you">거절됨, 답변 가능</string>
+    <string name="circle_with_team">저희 팀이 판단 중</string>
+    <string name="circle_note_answer_once">답변은 한 번만 가능</string>
+    <string name="circle_note_answer_in">답변을 보냈어요</string>
+    <string name="circle_note_answer_over">답변 기한이 끝났어요</string>
+    <string name="circle_note_half">앱에서 보내 절반 지급</string>
+    <string name="circle_note_sent_on">%1$s에 보냄</string>
+    <string name="circle_note_sent">보냄</string>
+    <string name="circle_history_paid_on">%1$s에 지급됨</string>
+    <string name="circle_history_paid">지급됨</string>
+    <string name="circle_history_refused_why">거절됨. %1$s</string>
+    <string name="circle_history_ran_out_on">%1$s에 시간 초과</string>
+    <string name="circle_history_closed">요청 마감</string>
+    <string name="circle_history_closed_on">%1$s에 요청 마감</string>
+    <string name="circle_history_given_up_on">%1$s에 포기함</string>
+    <plurals name="circle_stub_held">
+        <item quantity="other">보류, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent">
+        <item quantity="other">보냄, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent_half">
+        <item quantity="other">보냄, %1$d tix, 절반 지급</item>
+    </plurals>
+    <plurals name="circle_stub_paid">
+        <item quantity="other">지급됨, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_to_earn">
+        <item quantity="other">%1$d tix 받을 수 있음</item>
+    </plurals>
+    <plurals name="circle_stub_void_refused">
+        <item quantity="other">거절, 미지급, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_ran_out">
+        <item quantity="other">시간 초과, 미지급, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_closed">
+        <item quantity="other">마감, 미지급, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_given_up">
+        <item quantity="other">포기, 미지급, %1$d tix</item>
+    </plurals>
+    <string name="circle_stub_word_half">절반</string>
+    <string name="circle_stub_word_earn">적립</string>
+    <plurals name="circle_steps_all_done">
+        <item quantity="other">%1$d단계 모두 완료</item>
+    </plurals>
+
+    <!-- Refusing a review. -->
+    <string name="circle_refuse_title">이 리뷰를 거절할까요?</string>
+    <plurals name="circle_refuse_held">
+        <item quantity="other">TestTrack 팀이 판단할 때까지 [b]%1$d tix[/b]가 보류돼요.</item>
+    </plurals>
+    <string name="circle_refuse_info">리뷰어는 [b]%1$s[/b] 안에 답변할 수 있고, 그다음 저희 팀이 판단해요. 내 말이 맞다고 판단되면 tix를 돌려받고 자리가 다시 열려요. 아니면 리뷰어에게 지급되고 나는 최대 %2$s까지 내요.</string>
+    <string name="circle_refuse_info_title">거절하면 진행되는 절차</string>
+    <string name="circle_refuse_missing">부족했던 점</string>
+    <string name="circle_refuse_what_wrong">무엇이 문제인가요?</string>
+    <string name="circle_refuse_anything_else">그 밖의 내용</string>
+    <string name="circle_refuse_words_hint">간단히 적어 주세요. 리뷰어도 볼 수 있어요.</string>
+    <string name="circle_refuse_optional_hint">선택 사항이에요. 리뷰어도 볼 수 있어요.</string>
+    <string name="circle_refuse_add_picture">내 스크린샷 추가</string>
+    <string name="circle_refuse_change_picture">내 스크린샷 바꾸기</string>
+    <string name="circle_refuse_picture_note">리뷰어에게 보여요. 이름과 이메일은 가려 주세요.</string>
+    <plurals name="circle_refuse_button">
+        <item quantity="other">거절하고 %1$d tix 보류</item>
+    </plurals>
+
+    <!-- Checking one review of your app. -->
+    <string name="circle_check_title">리뷰 확인</string>
+    <string name="circle_check_title_named">%1$s 님의 리뷰</string>
+    <string name="circle_check_pager">%2$d개 중 %1$d번째</string>
+    <string name="circle_done">완료</string>
+    <plurals name="circle_check_accept_pay">
+        <item quantity="other">승인하고 %1$d tix 지급</item>
+    </plurals>
+    <string name="circle_check_accept">승인</string>
+    <string name="circle_check_ask_again">새로 요청</string>
+    <string name="circle_check_refuse">거절</string>
+    <plurals name="circle_check_accepted_paid">
+        <item quantity="other">승인함, %1$d tix 지급</item>
+    </plurals>
+    <string name="circle_check_refused_left">거절함, 답변까지 %1$s</string>
+    <string name="circle_check_refused_can_answer">거절함, 답변 대기</string>
+    <plurals name="circle_check_left_pays">
+        <item quantity="other">%1$s, %2$d tix 지급</item>
+    </plurals>
+    <plurals name="circle_pays">
+        <item quantity="other">%1$d tix 지급</item>
+    </plurals>
+    <string name="circle_check_auto_accepts">그냥 두면 자동 승인돼요.</string>
+    <string name="circle_check_nothing_title">아무것도 안 하면</string>
+    <string name="circle_check_auto_in">[b]%1$s[/b] 후 자동 승인되고 리뷰어에게 지급돼요.</string>
+    <string name="circle_check_auto_day">하루가 지나면 자동 승인되고 리뷰어에게 지급돼요.</string>
+    <string name="circle_check_refuse_info">거절하면 리뷰어는 [b]%1$s[/b] 안에 답변할 수 있어요. 그다음 TestTrack 팀이 판단하고, 진 쪽이 최대 [b]%2$s[/b]까지 내요.</string>
+    <plurals name="circle_accept_reviewer_gets">
+        <item quantity="other">리뷰어는 %1$d tix를 받아요.</item>
+    </plurals>
+    <plurals name="circle_accept_held_back">
+        <item quantity="other">보류된 %1$d tix는 이미 부과된 수수료를 빼고 돌려받아요.</item>
+    </plurals>
+    <string name="circle_refused_by_mistake">실수로 거절했나요?</string>
+    <string name="circle_accept_after_all">다시 승인하기</string>
+    <string name="circle_thread_asked_again">Play에서 찾을 수 없어요. 새 스크린샷을 보내 주세요.</string>
+    <plurals name="circle_thread_asked_chars">
+        <item quantity="other">%1$d자 이상을 요청했어요</item>
+    </plurals>
+    <string name="circle_thread_no_box">리뷰 칸 없음, 절반 지급</string>
+    <string name="circle_thread_no_box_more">Play에 리뷰 칸이 안 보여서 여기로 보냈어요. [b]%1$s[/b]가 지급되고 나머지 %2$s는 돌려받아요.</string>
+    <string name="circle_thread_half_pay_title">절반 지급</string>
+    <string name="circle_thread_uninstalled">하루 안에 삭제함</string>
+    <string name="circle_thread_uninstalled_more">Google이 리뷰를 의심할 수 있어요. 자동 승인되기 전에 확인해 주세요.</string>
+    <string name="circle_thread_uninstalled_title">중요한 이유</string>
+    <string name="circle_thread_refused_answer">거절함. 리뷰어가 답변할 수 있어요</string>
+    <string name="circle_thread_refused_more_left">리뷰어의 답변 시간이 %1$s 남았어요. 그다음 TestTrack 팀이 판단해요. 그때까지 [b]%2$s[/b]가 보류돼요.</string>
+    <string name="circle_thread_refused_more_once">리뷰어는 한 번 답변할 수 있어요. 그다음 TestTrack 팀이 판단해요. 그때까지 [b]%1$s[/b]가 보류돼요.</string>
+    <string name="circle_thread_next_title">다음 진행</string>
+    <string name="circle_thread_team_deciding">TestTrack 팀이 판단 중</string>
+    <string name="circle_thread_held_until">팀이 판단할 때까지 [b]%1$s[/b]가 보류돼요.</string>
+    <string name="circle_thread_no_answer_held">리뷰어가 기한 안에 답하지 않았어요. 팀이 판단할 때까지 [b]%1$s[/b]가 보류돼요.</string>
+    <string name="circle_thread_accepted_paid">승인됨, %1$s 지급</string>
+    <plurals name="circle_needs_characters">
+        <item quantity="other">%1$d자 이상</item>
+    </plurals>
+    <string name="circle_needed_text">%1$s의 글이 필요했어요.</string>
+    <string name="circle_asked_written">글 피드백을 요청했어요, %1$s.</string>
+    <string name="circle_asked_detailed">상세 피드백을 요청했어요, %1$s.</string>
+    <string name="circle_feedback_stars">별점</string>
+    <string name="circle_feedback_written">글 피드백</string>
+    <string name="circle_feedback_detailed">상세 피드백</string>
+
+    <!-- Ask for feedback page. -->
+    <string name="circle_ask_title">피드백 요청하기</string>
+    <string name="circle_ask_sign_in_title">계속하려면 로그인해 주세요</string>
+    <string name="circle_ask_sign_in_body">로그인이 만료됐어요. 다시 로그인한 뒤 요청을 보내 주세요.</string>
+    <string name="circle_ask_each_has">리뷰마다 포함</string>
+    <string name="circle_ask_for_testers">테스터에게</string>
+    <string name="circle_ask_optional">선택</string>
+    <string name="circle_ask_look_label">살펴볼 점</string>
+    <string name="circle_ask_look_example">예: 월 합계가 잘 읽히나요?</string>
+    <string name="circle_ask_loading">요청 페이지 불러오는 중</string>
+    <string name="circle_level_stars">별점</string>
+    <string name="circle_level_written">글</string>
+    <string name="circle_level_detailed">상세</string>
+    <string name="circle_level_line_stars">별점만 받아요.</string>
+    <plurals name="circle_level_line_chars">
+        <item quantity="other">별점과 최소 %1$d자를 받아요.</item>
+    </plurals>
+    <plurals name="circle_level_from">
+        <item quantity="other">%1$d tix부터</item>
+    </plurals>
+    <string name="circle_ready_intro">예시 리뷰는 리뷰어가 참고해 시작할 글이에요.</string>
+    <string name="circle_ready_info">리뷰어가 꼭 써야 하는 건 아니에요. 하나당 [b]리뷰어 한 명에게만[/b] 전달되고, 그대로 쓰거나 바꾸거나 직접 쓸 수 있어요.</string>
+    <string name="circle_ready_info_title">예시 리뷰란</string>
+    <string name="circle_ready_label">예시 리뷰 %1$d</string>
+    <plurals name="circle_ready_placeholder">
+        <item quantity="other">최소 %1$d자</item>
+    </plurals>
+    <string name="circle_ready_remove">예시 리뷰 %1$d 삭제</string>
+    <string name="circle_ready_over">%1$d개를 삭제해 주세요. 요청하는 리뷰 수만큼만 넣을 수 있어요.</string>
+    <string name="circle_ready_add">예시 리뷰 추가</string>
+    <string name="circle_ready_count">%1$d/%2$d</string>
+    <string name="circle_ready_full">요청한 리뷰 수만큼 모두 넣었어요.</string>
+    <plurals name="circle_ready_short">
+        <item quantity="other">%1$d자 / 최소 %2$d자</item>
+    </plurals>
+    <string name="circle_ready_same">예시 리뷰 %1$d번과 같아요</string>
+    <string name="circle_ask_where">어디서 내 앱을 써 볼 수 있나요?</string>
+    <string name="circle_ask_where_live">Play에 출시</string>
+    <string name="circle_ask_where_closed">비공개 테스트</string>
+    <string name="circle_track_live">테스터가 %1$s 간격으로 두 번 사용하고, 처음 사용한 지 %2$s 후에 Google Play에 별점과 리뷰를 남겨요.</string>
+    <string name="circle_track_google_warning">Google은 보상을 주는 리뷰를 허용하지 않고, 의심되는 리뷰는 삭제할 수 있어요.</string>
+    <string name="circle_track_slow_info">그래서 리뷰는 실제 사용자가 남기듯 천천히 들어와요. 요청할지는 [b]직접 결정해 주세요[/b].</string>
+    <string name="circle_track_slow_title">리뷰가 천천히 들어오는 이유</string>
+    <plurals name="circle_track_closed">
+        <item quantity="other">테스터가 %1$d분 사용한 뒤 Google Play에 비공개 의견을 보내요. 캡처는 여기서 볼 수 있어요.</item>
+    </plurals>
+    <string name="circle_track_waiting_play">Play 응답 대기 중.</string>
+    <string name="circle_track_waiting_info">추가할 때 Google Play가 응답하지 않았어요. 계속 다시 확인하고 있어요.</string>
+    <string name="circle_track_waiting_title">Play 응답 대기</string>
+    <string name="circle_track_unchecked">아직 Play에서 확인되지 않았어요. [a]추가 방법[/a]</string>
+    <string name="circle_price_total">%1$s, %2$s</string>
+    <plurals name="circle_price_short">
+        <item quantity="other">보유 %1$s, %2$d tix 부족</item>
+    </plurals>
+    <plurals name="circle_price_have">
+        <item quantity="other">보유 %1$d tix</item>
+    </plurals>
+    <string name="circle_open_circle">Circle 열기</string>
+    <string name="circle_price_paid_now">지금 결제돼요. 요청을 일찍 마감하면 남은 리뷰의 tix는 돌려받아요.</string>
+    <plurals name="circle_hint_short">
+        <item quantity="other">%1$d tix 부족</item>
+    </plurals>
+    <string name="circle_hint_ready">예시 리뷰를 고쳐 주세요</string>
+    <string name="circle_ask_sign_in_failed">로그인이 끝나지 않았어요. 작성한 요청은 그대로 있어요.</string>
+    <string name="circle_ask_no_written">글 피드백과 상세 피드백은 아직 사용할 수 없어요. 별점을 골라 별점을 요청해 주세요.</string>
+    <plurals name="circle_ask_no_custom_count">
+        <item quantity="other">리뷰 수 직접 지정은 아직 안 돼요. 지금은 리뷰 %1$d개를 골라 주세요.</item>
+    </plurals>
+    <plurals name="circle_ask_bad_count">
+        <item quantity="other">이 리뷰 수는 아직 지원하지 않아요. %1$d개에서 %2$d개 사이로 골라 주세요.</item>
+    </plurals>
+    <string name="circle_ask_failed">요청을 보내지 못했어요.</string>
+    <string name="circle_check_connection">인터넷 연결을 확인해 주세요.</string>
+
+    <!-- One of your own requests for feedback. -->
+    <string name="circle_request_title">내 요청</string>
+    <string name="circle_request_fixed_button">고쳤어요</string>
+    <plurals name="circle_request_close_refund">
+        <item quantity="other">마감하고 %1$d tix 돌려받기</item>
+    </plurals>
+    <string name="circle_request_close">요청 마감</string>
+    <string name="circle_request_done">%2$d개 중 %1$d개 완료</string>
+    <string name="circle_request_closed_chip">마감됨</string>
+    <plurals name="circle_request_open_slots">
+        <item quantity="other">빈자리 %1$d개</item>
+    </plurals>
+    <plurals name="circle_request_ready_note">
+        <item quantity="other">예시 리뷰 %1$d개, 하나당 리뷰어 한 명에게 가요. 꼭 쓸 필요는 없어요.</item>
+    </plurals>
+    <string name="circle_request_reviews">리뷰</string>
+    <string name="circle_request_none_closed">마감 전까지 리뷰한 사람이 없어요.</string>
+    <string name="circle_request_none_yet">아직 없어요. 누가 맡으면 여기에 나와요.</string>
+    <string name="circle_request_close_title">이 요청을 마감할까요?</string>
+    <string name="circle_request_close_body">새로 맡을 수 없게 돼요. 진행 중인 리뷰는 끝까지 할 수 있어요.</string>
+    <plurals name="circle_request_close_body_refund">
+        <item quantity="other">새로 맡을 수 없게 돼요. 빈자리 %2$d개 몫의 %1$s는 지금 돌려받아요. 진행 중인 리뷰는 끝까지 할 수 있어요.</item>
+    </plurals>
+    <string name="circle_request_close_confirm">마감</string>
+    <string name="circle_request_fixed_title">문제를 고쳤나요?</string>
+    <string name="circle_request_fixed_body">설치하지 못한 테스터에게 다시 시도해 달라고 알릴게요.</string>
+    <string name="circle_request_fixed_yes">네, 고쳤어요</string>
+    <string name="circle_request_fixed_no">아직이에요</string>
+    <string name="circle_request_accept_title">다시 승인할까요?</string>
+    <string name="circle_request_a_reviewer">리뷰어</string>
+    <string name="circle_request_you_said">내가 쓴 내용: %1$s</string>
+    <string name="circle_status_in_progress">진행 중</string>
+    <string name="circle_status_new_picture">새 스크린샷 대기</string>
+    <string name="circle_status_on_you">내 확인 대기</string>
+    <string name="circle_status_paid_dispute">이의 처리 후 지급</string>
+    <string name="circle_status_accepted_late">다시 승인함</string>
+    <string name="circle_status_their_answer">답변 대기</string>
+    <string name="circle_status_no_picture">새 스크린샷 안 옴</string>
+    <string name="circle_status_upheld">거절 확정</string>
+    <string name="circle_text_used">예시 리뷰 사용</string>
+    <string name="circle_text_changed">예시 리뷰 수정</string>
+    <string name="circle_text_own">직접 작성</string>
+    <string name="circle_install_not_in_group">테스터 링크에 접속 안 됨</string>
+    <string name="circle_install_no_button">Play에 설치 버튼 없음</string>
+    <string name="circle_install_country">내 국가에서 사용 불가</string>
+    <string name="circle_install_phone">내 휴대전화에서 사용 불가</string>
+    <string name="circle_install_not_found">Play에서 앱을 못 찾음</string>
+    <string name="circle_install_android">최신 Android 필요</string>
+    <string name="circle_install_stuck">대기 중에서 멈춤</string>
+    <string name="circle_install_crashes">열면 튕김</string>
+    <string name="circle_install_sign_in">로그인 안 됨</string>
+    <string name="circle_install_unavailable">Play에서 사용 불가</string>
+    <string name="circle_snack_accepted">승인했어요. %1$s 님에게 지급했어요.</string>
+    <plurals name="circle_snack_refused">
+        <item quantity="other">거절했어요. 리뷰어가 %1$d시간 안에 답변할 수 있고, 그다음 저희 팀이 판단해요.</item>
+    </plurals>
+    <plurals name="circle_snack_asked">
+        <item quantity="other">새 스크린샷을 요청했어요. 리뷰어에게 %1$d시간이 있어요.</item>
+    </plurals>
+</resources>

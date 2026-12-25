@@ -58,6 +58,15 @@ The app's screens are in English today. In text about the current app, keep the 
 | settings | 설정 | 세팅, 환경설정 | Android's term [10]. |
 | in-app purchase | 인앱 결제 | 앱 내 구매 | The usual phrase among Korean developers. |
 | indie developer | 1인 개발자, 개인 개발자 | 독립 개발자 | [3][6]. 개인 개발자 계정 is Google's name for the account [1]. |
+| ready review | 예시 리뷰 | 준비된 리뷰 | A text the owner writes for a reviewer to start from. |
+| reported (member report) | 신고, 신고하기 | 리포트 | Same word as chat reports. |
+| sent back (app returned before the run) | 반려됨 | 돌려보냄 | What Korean teams say of a submission returned for fixing. |
+| let off (night) | 면제 | 봐줌 | Short enough for a square label. |
+| down tonight | 오늘 점검 | 다운, 고장 | 점검 is what apps say when a service is paused. |
+| held (tix) | 보류 | 홀드 | Payment wording. |
+| sign-in username (test account) | 아이디 | 사용자 이름 | What Korean apps ask for. |
+| picture, proof | 캡처 (TestTrack's), 증빙 (the review proof step) | 증거 | 증거 sounds legal. |
+| night N | N일째 | N번째 밤 | Matches day. |
 
 ## Voice
 

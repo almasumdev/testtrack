@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- P6: You, About, invites, ranks, shared parts. -->
+
+    <!-- Words used by more than one screen here. -->
+    <string name="you_action_sign_in">로그인</string>
+    <string name="you_action_sign_out">로그아웃</string>
+    <string name="you_action_not_now">나중에</string>
+    <string name="you_action_send_feedback">의견 보내기</string>
+    <string name="you_edit_profile">프로필 수정</string>
+    <string name="you_rating_question">TestTrack, 마음에 드세요?</string>
+    <string name="you_invite_title">개발자 초대</string>
+
+    <!-- Bottom bar. -->
+    <string name="you_tab_crew">크루</string>
+    <string name="you_tab_apps">내 앱</string>
+    <string name="you_tab_you">나</string>
+    <plurals name="you_tab_to_do">
+        <item quantity="other">%1$s, 할 일 %2$d개</item>
+    </plurals>
+    <string name="you_back_again_to_leave">뒤로를 한 번 더 누르면 TestTrack이 종료돼요.</string>
+
+    <!-- The Add button in the middle of the bottom bar. -->
+    <string name="you_add_menu_title">추가</string>
+    <string name="you_add_menu_open">추가 메뉴 열기</string>
+    <string name="you_add_menu_close">추가 메뉴 닫기</string>
+    <string name="you_add_feedback">피드백</string>
+    <string name="you_add_app">앱 추가</string>
+    <string name="you_add_take_seat">크루 참여</string>
+    <string name="you_add_feedback_description">피드백 요청하기</string>
+    <string name="you_add_app_description">앱 추가하기</string>
+    <string name="you_add_take_seat_description">크루 참여하기</string>
+
+    <!-- The header over every tab. -->
+    <string name="you_badge_sign_in">TestTrack에 로그인</string>
+    <string name="you_badge_robot">TestTrack 로봇</string>
+    <string name="you_badge_level">레벨 %1$d, 경험치 %3$d 중 %2$d</string>
+    <string name="you_hud_level">레벨 %1$d</string>
+    <string name="you_hud_filling">%1$s 모집 중</string>
+    <string name="you_hud_exp_to_level">레벨 %2$d까지 %1$d exp</string>
+    <string name="you_hud_exp">%1$d exp</string>
+    <string name="you_hud_signed_in">로그인됨</string>
+    <plurals name="you_hud_seats_taken">
+        <item quantity="other">%2$d자리 중 %1$d자리 참</item>
+    </plurals>
+    <string name="you_hud_open_you">내 페이지 열기</string>
+    <plurals name="you_hud_tix">
+        <item quantity="other">%1$s tix</item>
+    </plurals>
+    <string name="you_hud_tix_loading">tix 잔액 불러오는 중</string>
+
+    <!-- The You page. -->
+    <string name="you_record_heading">내 기록</string>
+    <string name="you_record_failed">기록을 불러오지 못했어요</string>
+    <string name="you_signed_out_title">로그인하고 내 프로필 보기</string>
+    <string name="you_signed_out_body">포인트, 순위, 지금까지 연 앱이 모두 저장돼요.</string>
+    <string name="you_sign_out_title">로그아웃할까요?</string>
+    <string name="you_sign_out_body">크루, 리뷰, tix는 계정에 그대로 남아요.</string>
+    <string name="you_member_since">%1$s 가입</string>
+    <string name="you_local_time">%1$s 시간</string>
+    <string name="you_record_new">신규</string>
+    <string name="you_record_rank">순위</string>
+    <string name="you_record_not_ranked">아직 순위 없음</string>
+    <string name="you_record_ranks_later">순위는 다음 업데이트에서 다시 나와요.</string>
+    <string name="you_record_points">포인트</string>
+    <plurals name="you_record_apps_opened">
+        <item quantity="other">연 앱</item>
+    </plurals>
+    <plurals name="you_record_reviews_accepted">
+        <item quantity="other">승인된 리뷰</item>
+    </plurals>
+    <plurals name="you_record_crews_running">
+        <item quantity="other">진행 중 크루</item>
+    </plurals>
+    <string name="you_record_apps_opened_loading">연 앱</string>
+    <string name="you_record_reviews_accepted_loading">승인된 리뷰</string>
+    <string name="you_record_crews_running_loading">진행 중 크루</string>
+    <string name="you_record_apps_a_night">하루에 열 앱</string>
+    <string name="you_record_empty">크루의 앱을 열거나 Circle에서 리뷰가 승인되면 여기에 쌓여요.</string>
+    <string name="you_record_loading">내 기록 불러오는 중</string>
+
+    <!-- Edit profile dialog. -->
+    <string name="you_edit_name">이름</string>
+    <string name="you_edit_name_example">민준</string>
+    <string name="you_edit_name_only_spaces">공백만 입력했어요.</string>
+    <string name="you_edit_name_hint">모두에게 보여요. 어떤 이름이든 괜찮아요.</string>
+    <string name="you_edit_save">저장</string>
+    <string name="you_edit_saving">저장 중</string>
+    <string name="you_edit_saving_photo">사진 저장 중</string>
+    <string name="you_edit_change_photo">사진 변경</string>
+    <string name="you_edit_add_photo">사진 추가</string>
+    <string name="you_edit_from_gallery">갤러리에서 선택</string>
+    <string name="you_edit_unreachable">TestTrack에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.</string>
+
+    <!-- Settings on the You page. -->
+    <string name="you_settings_testing">테스트</string>
+    <string name="you_settings_appearance">화면</string>
+    <string name="you_settings_support">지원</string>
+    <string name="you_settings_account">계정</string>
+    <string name="you_theme_title">테마</string>
+    <string name="you_theme_system">시스템</string>
+    <string name="you_theme_light">밝게</string>
+    <string name="you_theme_dark">어둡게</string>
+    <string name="you_group_title">테스터 그룹</string>
+    <string name="you_group_joined_line">앱 개발자가 나를 테스트에 추가할 수 있어요</string>
+    <string name="you_group_join_line">가입하면 테스트에 추가될 수 있어요</string>
+    <string name="you_group_joined">가입됨</string>
+    <string name="you_group_join">가입</string>
+    <string name="you_notifications_title">알림</string>
+    <string name="you_notifications_on_line">크루 소식과 리마인더</string>
+    <string name="you_notifications_off_line">크루 소식과 리마인더 꺼짐</string>
+    <string name="you_notifications_on">켜짐</string>
+    <string name="you_notifications_turn_on">켜기</string>
+    <string name="you_about_row_title">TestTrack 정보</string>
+    <string name="you_about_row_line">만든 사람과 다른 앱</string>
+    <string name="you_rate_row_line">Google Play에서 별점 5점 주기</string>
+    <string name="you_rate_row_stars">Google Play에서 [b]★★★★★[/b] 남기기</string>
+    <string name="you_invite_row_share">다른 개발자에게 공유</string>
+    <string name="you_feedback_row_line">고장 났거나 아쉬운 점</string>
+    <string name="you_account_edit_line">이름과 사진</string>
+    <string name="you_account_blocked">차단한 멤버</string>
+    <string name="you_account_blocked_line">크루 채팅에서 숨긴 멤버</string>
+    <string name="you_account_delete">계정 삭제 요청</string>
+    <string name="you_account_delete_line">삭제되는 것과 남는 것</string>
+    <string name="you_update_version">버전 %1$s</string>
+    <string name="you_update_available">업데이트 있음</string>
+    <string name="you_update_new_tag">새 버전</string>
+    <string name="you_update_ready">다운로드 가능</string>
+    <string name="you_update_downloading">다운로드 중</string>
+    <string name="you_update_restart_to_finish">다시 시작하면 업데이트 완료</string>
+    <string name="you_update_action">업데이트</string>
+    <string name="you_update_restart">다시 시작</string>
+
+    <!-- About page. -->
+    <string name="you_about_title">정보</string>
+    <string name="you_about_line">14일 동안 서로의 앱을 열어 Play 비공개 테스트를 통과하고, 진짜 피드백을 tix로 주고받아요.</string>
+    <string name="you_about_maker_role">EazyVerse Studio 모바일 앱 개발자</string>
+    <string name="you_about_studio_pitch">Android와 iOS용 모바일 앱을 기획하고 만들어요. TestTrack도 그중 하나이고 Google Play에 더 있어요. 생각해 둔 앱이 있다면 알려 주세요.</string>
+    <string name="you_about_start_project">프로젝트 문의</string>
+    <string name="you_about_more_apps">Google Play에서 다른 앱 보기</string>
+    <string name="you_about_privacy">개인정보처리방침</string>
+    <string name="you_about_terms">이용약관</string>
+    <string name="you_community_title">커뮤니티 참여하기</string>
+    <string name="you_community_whatsapp_group">WhatsApp 그룹</string>
+    <string name="you_community_whatsapp_channel">WhatsApp 채널</string>
+    <string name="you_community_website">웹사이트</string>
+    <string name="you_community_facebook_group">Facebook 그룹</string>
+    <string name="you_community_line_one">%1$s.</string>
+    <string name="you_community_line_two">%1$s, %2$s.</string>
+    <string name="you_community_line_more">%1$s, %2$s.</string>
+    <string name="you_community_use_ask">다른 멤버에게 질문하기</string>
+    <string name="you_community_use_ask_first">다른 멤버에게 질문하기</string>
+    <string name="you_community_use_news">채널에서 소식 받기</string>
+    <string name="you_community_use_news_first">채널에서 소식 받기</string>
+    <string name="you_community_use_visit">웹사이트 방문하기</string>
+    <string name="you_community_use_visit_first">웹사이트 방문하기</string>
+    <string name="you_community_use_code">코드 보기</string>
+    <string name="you_community_use_code_first">코드 보기</string>
+    <string name="you_community_use_videos">영상 보기</string>
+    <string name="you_community_use_videos_first">영상 보기</string>
+
+    <!-- Asking for a rating. -->
+    <string name="you_rating_body">Google Play에서 평가해 주세요.</string>
+    <string name="you_rating_never">다시 묻지 않기</string>
+    <string name="you_feedback_title">아쉬운 점을 알려 주세요</string>
+    <string name="you_feedback_body">모든 메시지를 읽어요.</string>
+    <string name="you_mail_chooser">메일 앱 선택</string>
+    <string name="you_invite_text_reward">저는 TestTrack으로 다른 개발자들과 Google Play 비공개 테스트를 하고 있어요. 제 링크로 가입하면 첫 크루가 끝날 때 %1$s를 받아요: %2$s</string>
+    <string name="you_invite_text_plain">저는 TestTrack으로 다른 개발자들과 Google Play 비공개 테스트를 하고 있어요. 여기서 받으세요: %1$s</string>
+    <string name="you_invite_link_failed">초대 링크를 불러오지 못했어요. 다시 시도해 주세요.</string>
+
+    <!-- Invite a developer. -->
+    <string name="you_invite_row_line">둘 다 %1$s 받기</string>
+    <string name="you_invite_term_share">TestTrack이 처음인 개발자에게 내 링크를 공유해요.</string>
+    <plurals name="you_invite_term_join">
+        <item quantity="other">상대가 새 휴대전화에서 가입하고 %1$d일 안에 첫 크루에 참여해요.</item>
+    </plurals>
+    <string name="you_invite_term_pay">상대의 앱이 남은 채로 그 크루가 끝나면 둘 다 %1$s를 받아요.</string>
+    <string name="you_invites_failed">초대 내역을 불러오지 못했어요</string>
+    <string name="you_invites_share">내 링크 공유</string>
+    <string name="you_invites_people">내가 초대한 사람</string>
+    <string name="you_invites_loading">초대 내역 불러오는 중</string>
+    <string name="you_invites_empty_title">아직 없어요</string>
+    <string name="you_invites_empty_body">개발자가 내 링크로 가입하면 여기에 나와요.</string>
+    <string name="you_invites_newest">최근 50명만 표시돼요.</string>
+    <string name="you_invites_terms">초대 보상 안내</string>
+    <string name="you_invites_earned">초대로 받음</string>
+    <string name="you_invites_invited">초대함</string>
+    <string name="you_invites_deleted_account">삭제된 계정</string>
+    <string name="you_invites_no_name">개발자</string>
+    <string name="you_invited_waiting">[b]크루 참여 대기[/b]</string>
+    <string name="you_invited_waiting_last_day">[b]크루 참여 대기[/b], 마지막 날</string>
+    <plurals name="you_invited_waiting_days">
+        <item quantity="other">[b]크루 참여 대기[/b], %1$d일 남음</item>
+    </plurals>
+    <string name="you_invited_in_crew">[b]크루 참여 중[/b]</string>
+    <string name="you_invited_in_crew_day">[b]크루 참여 중[/b], %2$d일 중 %1$d일째</string>
+    <string name="you_invited_paid">[b]지급 완료[/b]. %1$s를 받았어요</string>
+    <string name="you_invited_them_only">[b]상대만 tix를 받았어요[/b]</string>
+    <string name="you_invited_not_finished">[b]크루를 마치지 못함[/b]</string>
+    <plurals name="you_invited_expired">
+        <item quantity="other">[b]만료[/b]. %1$d일 안에 크루 참여 안 함</item>
+    </plurals>
+    <string name="you_invited_not_counted">[b]인정 안 됨[/b]. 지급된 tix 없음</string>
+    <string name="you_invited_gone">[b]TestTrack에서 나감[/b]</string>
+    <string name="you_invited_other">[b]내 링크로 가입[/b]</string>
+
+    <!-- Ranks: the board. -->
+    <string name="you_ranks_standings">순위표</string>
+    <string name="you_ranks_top">상위 %1$d명</string>
+    <string name="you_ranks_you">나</string>
+    <string name="you_ranks_not_on_board">아직 순위에 없어요</string>
+    <string name="you_ranks_jump">이동</string>
+    <string name="you_ranks_points_unit">점</string>
+    <plurals name="you_ranks_apps_opened">
+        <item quantity="other">연 앱 %1$d개</item>
+    </plurals>
+    <string name="you_ranks_work_both">%1$s, %2$s</string>
+    <string name="you_ranks_failed">순위표를 불러오지 못했어요</string>
+    <string name="you_ranks_empty_title">아직 시작한 사람이 없어요</string>
+    <string name="you_ranks_empty_body">크루의 앱을 열거나 Circle에서 리뷰가 승인되면 여기에 처음으로 올라요.</string>
+    <string name="you_ranks_loading">순위표 불러오는 중</string>
+
+    <!-- Parts used on many screens. -->
+    <string name="you_offline_body">인터넷 연결을 확인하고 다시 시도해 주세요.</string>
+    <string name="you_dialog_warning">"경고: "</string>
+    <string name="you_dropdown_choose">선택</string>
+    <string name="you_more_about">자세한 설명</string>
+    <string name="you_password_show">비밀번호 표시</string>
+    <string name="you_password_hide">비밀번호 숨기기</string>
+    <plurals name="you_segment_waiting">
+        <item quantity="other">%1$d개 대기</item>
+    </plurals>
+    <string name="you_segment_new_chat">새 채팅</string>
+    <string name="you_ticket_yours">내 것</string>
+    <plurals name="you_kit_stars">
+        <item quantity="other">별 %1$d개</item>
+    </plurals>
+</resources>

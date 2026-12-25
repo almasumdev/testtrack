@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TestTrack</string>
+
+    <!-- The testing control over the app being tested. -->
+    <string name="dock_wait">잠시만요</string>
+    <string name="dock_open_it">앱 열기</string>
+    <string name="dock_next">다음 앱</string>
+    <string name="dock_finish">완료</string>
+    <string name="dock_back">TestTrack으로</string>
+    <string name="dock_play">계속</string>
+    <string name="dock_pause">일시정지</string>
+    <string name="dock_cancel_run">그만하기</string>
+    <string name="dock_counted">인정 완료</string>
+    <string name="dock_has_sign_in">로그인 필요</string>
+    <string name="dock_make_smaller">작게</string>
+    <string name="dock_away">벗어남</string>
+    <string name="dock_come_back">돌아오세요</string>
+    <string name="dock_come_back_to">%1$s 앱으로 돌아오세요</string>
+    <plurals name="crew_missing_installs">
+        <item quantity="other">아직 설치 안 한 앱이 %1$d개 있어요</item>
+    </plurals>
+    <string name="crew_install">설치</string>
+    <string name="crew_show_all">%1$d개 모두 보기</string>
+    <string name="crew_show_fewer">접기</string>
+    <string name="crew_install_to_open_all">%1$d개 설치하면 모두 열기</string>
+    <plurals name="crew_open_all_locked">
+        <item quantity="other">설치해야 모두 열기를 쓸 수 있어요. 설치가 안 되면 신고해 주세요.</item>
+    </plurals>
+    <plurals name="crew_open_all_locked_volunteer">
+        <item quantity="other">설치해야 모두 열기를 쓸 수 있어요. 다른 앱은 하나씩 열 수 있어요.</item>
+    </plurals>
+    <string name="crew_install_these">설치할 앱</string>
+    <string name="crew_not_installed">%1$d개 미설치</string>
+    <string name="crew_install_from_play">%1$d개는 Play에서 설치</string>
+    <string name="volunteer_load_failed">크루를 불러오지 못했어요</string>
+    <string name="volunteer_load_failed_body">인터넷 연결을 확인하고 다시 시도해 주세요</string>
+    <string name="volunteer_retry">다시 시도</string>
+    <string name="volunteer_none_body">지금은 빈자리가 있는 크루가 없어요. 나중에 다시 확인해 주세요.</string>
+</resources>

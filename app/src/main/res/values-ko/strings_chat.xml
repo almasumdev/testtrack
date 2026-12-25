@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- P2: chat, pictures, waiting. -->
+
+    <!-- The crew chat page. -->
+    <string name="chat_page_title">%1$s 채팅</string>
+    <string name="chat_page_crew">크루</string>
+    <string name="chat_page_muted">알림 꺼짐</string>
+    <string name="chat_page_removed_title">이 크루에 더는 속해 있지 않아요</string>
+    <string name="chat_page_removed_line">이 채팅은 볼 수 없어요.</string>
+    <string name="chat_page_failed">채팅을 불러오지 못했어요</string>
+    <string name="chat_closed_removed">이 채팅은 볼 수 없어요.</string>
+    <string name="chat_closed_gone">크루 상세 정보와 함께 삭제된 채팅이에요.</string>
+    <string name="chat_closed_out">내 앱이 이 크루에서 빠져서 채팅은 볼 수만 있어요.</string>
+    <string name="chat_paused">저희 팀이 이 채팅에서 메시지 보내기를 일시 정지했어요.</string>
+    <string name="chat_closed_ended">%1$s 종료로 채팅은 읽기만 할 수 있어요.</string>
+    <string name="chat_closed_goes">%1$s에 크루 상세 정보와 함께 삭제돼요.</string>
+    <string name="chat_member_crew_finished">크루가 끝났어요</string>
+    <string name="chat_member_waiting">시작 대기 중</string>
+    <string name="chat_member_done">오늘 완료</string>
+    <string name="chat_member_opened">오늘 %2$d개 중 %1$d개 열었음</string>
+    <plurals name="chat_delete_title">
+        <item quantity="other">메시지 %1$d개를 삭제할까요?</item>
+    </plurals>
+    <plurals name="chat_delete_body">
+        <item quantity="other">%1$s의 모두에게서 사라져요. 오늘 보낸 횟수에는 그대로 포함돼요.</item>
+    </plurals>
+    <plurals name="chat_delete_keep">
+        <item quantity="other">남겨 두기</item>
+    </plurals>
+    <string name="chat_delete">삭제</string>
+    <string name="chat_you">나</string>
+    <string name="chat_bot_name">크루 봇</string>
+    <string name="chat_someone">누군가</string>
+    <string name="chat_mention_someone">누군가</string>
+    <string name="chat_mention_app">앱</string>
+    <string name="chat_quote_picture">사진</string>
+    <string name="chat_message_deleted">삭제된 메시지</string>
+    <string name="chat_you_blocked">내가 차단한 멤버예요.</string>
+    <string name="chat_message_hidden">가려진 메시지예요.</string>
+    <string name="chat_message_held">저희 팀이 확인 중이에요.</string>
+    <string name="chat_team_badge">TestTrack 팀</string>
+    <string name="chat_volunteer_tag">도우미</string>
+    <string name="chat_go_to_message">메시지로 이동</string>
+    <string name="chat_select">선택</string>
+    <string name="chat_unselect">선택 해제</string>
+    <string name="chat_see_who">누구인지 보기</string>
+    <string name="chat_open_picture">사진 열기</string>
+    <string name="chat_show_time">시간 보기</string>
+    <string name="chat_not_sent">전송 실패. 눌러서 다시 시도</string>
+    <string name="chat_send_queued">온라인이 되면 전송돼요</string>
+    <string name="chat_sending">보내는 중</string>
+    <string name="chat_sent">보냄</string>
+    <string name="chat_empty_title">아직 메시지가 없어요</string>
+    <string name="chat_empty_write">크루에게 인사해 보세요.</string>
+    <string name="chat_empty_read">이 채팅에는 아무도 쓰지 않았어요.</string>
+    <plurals name="chat_new_count">
+        <item quantity="other">새 메시지 %1$d개</item>
+    </plurals>
+    <string name="chat_offline">오프라인, 저장된 메시지 표시 중</string>
+    <string name="chat_go_newest">최신 메시지로 이동</string>
+    <string name="chat_finding">메시지 찾는 중</string>
+    <string name="chat_gone_message">삭제되었거나 없는 메시지예요.</string>
+    <string name="chat_picture_waiting">전송 대기 중</string>
+    <string name="chat_picture_yours">내 사진</string>
+    <string name="chat_picture_theirs">사진</string>
+    <string name="chat_picture_load_failed">불러오지 못함</string>
+    <string name="chat_picture_expired">사진 만료됨</string>
+    <string name="chat_picture_gone_hours">%1$d시간 후 삭제</string>
+    <string name="chat_picture_gone_minutes">%1$d분 후 삭제</string>
+    <string name="chat_replying_to">%1$s에게 답장</string>
+    <string name="chat_stop_replying">답장 취소</string>
+    <string name="chat_field_hint">%1$s에 메시지 보내기</string>
+    <string name="chat_field_none_left">오늘 남은 메시지 없음</string>
+    <plurals name="chat_field_left">
+        <item quantity="other">%1$d개 남음</item>
+    </plurals>
+    <plurals name="chat_field_left_spoken">
+        <item quantity="other">오늘 남은 메시지 %1$d개</item>
+    </plurals>
+    <string name="chat_mention_button">멘션하기</string>
+    <string name="chat_mention_row">%1$s 멘션</string>
+    <string name="chat_send">보내기</string>
+    <string name="chat_draft_link">링크는 보낼 수 없어요. 지우고 보내 주세요. 앱을 가리키려면 @를 입력해서 고르세요.</string>
+    <string name="chat_draft_link_caption">링크는 보낼 수 없어요. 지우고 보내 주세요.</string>
+    <plurals name="chat_draft_too_long">
+        <item quantity="other">%1$d자를 넘었어요. 줄여서 보내 주세요.</item>
+    </plurals>
+    <plurals name="chat_draft_mentions">
+        <item quantity="other">메시지 하나에 사람이나 앱은 %1$d개까지 멘션할 수 있어요.</item>
+    </plurals>
+    <string name="chat_send_picture">사진 보내기</string>
+    <string name="chat_no_pictures_button">오늘 보낼 사진이 없음</string>
+    <string name="chat_still_loading">아직 채팅을 불러오는 중이에요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="chat_tip_no_messages">오늘 남은 메시지가 없어요. 자정 이후에 다시 보낼 수 있어요.</string>
+    <plurals name="chat_tip_no_pictures">
+        <item quantity="other">오늘 남은 사진이 없어요. 자정 이후에 %1$d장을 다시 보낼 수 있어요.</item>
+    </plurals>
+    <string name="chat_fault_no_pictures">오늘 남은 사진이 없어요.</string>
+    <string name="chat_fault_no_messages">오늘 남은 메시지가 없어요.</string>
+    <string name="chat_fault_no_links">링크는 보낼 수 없어요.</string>
+    <string name="chat_fault_not_in_crew">이 크루에 더는 속해 있지 않아요.</string>
+    <string name="chat_fault_picture_lost">그 사진은 이 휴대전화에 없어요. 다시 보내 주세요.</string>
+    <string name="chat_fault_rules_declined">보내려면 채팅 규칙에 동의해 주세요.</string>
+    <string name="chat_send_out">내 앱이 이 크루에서 빠져서 글을 쓸 수 없어요.</string>
+    <string name="chat_send_closed">지금은 이 채팅에 글을 쓸 수 없어요.</string>
+    <string name="chat_send_fix_caption">먼저 사진 설명을 고쳐 주세요.</string>
+    <string name="chat_entry">채팅</string>
+    <string name="chat_entry_read_only">채팅, 읽기 전용</string>
+    <plurals name="chat_entry_unread">
+        <item quantity="other">채팅, 안 읽음 %1$d개</item>
+    </plurals>
+    <string name="chat_tile_open">채팅 열기</string>
+    <plurals name="chat_tile_open_unread">
+        <item quantity="other">채팅 열기, 안 읽음 %1$d개</item>
+    </plurals>
+    <plurals name="chat_tile_open_muted">
+        <item quantity="other">채팅 열기, 알림 꺼짐, 안 읽음 %1$d개</item>
+    </plurals>
+    <string name="chat_menu_options">채팅 옵션</string>
+    <string name="chat_menu_mute">알림 끄기</string>
+    <string name="chat_menu_unmute">알림 켜기</string>
+    <string name="chat_menu_mute_hint">멘션 알림은 계속 와요</string>
+    <string name="chat_menu_members">멤버</string>
+    <plurals name="chat_picked">
+        <item quantity="other">%1$d개 선택</item>
+    </plurals>
+    <string name="chat_reply">답장</string>
+
+    <!-- Reporting a message or a member. -->
+    <string name="chat_report_title_person">%1$s 님 신고</string>
+    <string name="chat_report_title_message">이 메시지 신고</string>
+    <string name="chat_report_body">모든 신고는 저희 팀이 확인해요. 보통 하루 안이에요. 누가 신고했는지는 상대에게 알려지지 않아요.</string>
+    <string name="chat_report">신고</string>
+    <string name="chat_report_note_required">무슨 일인지 적어 주세요</string>
+    <string name="chat_report_note_optional">메모 추가 (선택)</string>
+    <string name="chat_report_block_too">%1$s 님도 차단하기</string>
+    <string name="chat_report_reason_spam">스팸 또는 광고</string>
+    <string name="chat_report_reason_abuse">욕설, 괴롭힘, 혐오</string>
+    <string name="chat_report_reason_sexual">선정적이거나 폭력적인 내용</string>
+    <string name="chat_report_reason_private">다른 사람의 개인정보 노출</string>
+    <string name="chat_report_reason_scam">사기 또는 tix를 노린 속임수</string>
+    <string name="chat_report_thanks">감사합니다. 저희 팀이 확인할게요.</string>
+    <string name="chat_report_not_blocked">신고는 접수했어요. 차단은 안 됐으니 다시 시도해 주세요.</string>
+    <string name="chat_block_title">%1$s 님을 차단할까요?</string>
+    <string name="chat_block_body">모든 크루 채팅에서 이 멤버의 메시지가 안 보이고, 이 멤버의 멘션도 오지 않아요. 상대에게는 알려지지 않아요. \'나\' 탭에서 차단을 해제할 수 있어요.</string>
+    <string name="chat_block">차단</string>
+    <string name="chat_rules_title">채팅 규칙</string>
+    <string name="chat_rules_note">저희 팀은 메시지를 삭제하고 채팅을 제한할 수 있어요.</string>
+    <string name="chat_rules_agree">동의</string>
+    <string name="chat_rules_not_now">나중에</string>
+    <string name="chat_rules_full">전체 규칙 읽기</string>
+    <string name="chat_rules_kind">서로 존중해 주세요. 욕설, 괴롭힘, 혐오는 안 돼요.</string>
+    <string name="chat_rules_testing">테스트 이야기만 해 주세요. 스팸과 광고는 안 돼요.</string>
+    <string name="chat_rules_content">선정적이거나 폭력적인 내용은 안 돼요.</string>
+    <string name="chat_rules_private">다른 사람의 개인정보를 공유하지 마세요.</string>
+    <string name="chat_rules_report">규칙을 어긴 내용은 신고해 주세요.</string>
+    <string name="chat_blocked_title">차단한 멤버</string>
+    <string name="chat_blocked_failed">차단한 멤버를 불러오지 못했어요</string>
+    <string name="chat_blocked_loading">차단한 멤버 불러오는 중</string>
+    <string name="chat_blocked_empty">차단한 사람이 없어요.</string>
+    <string name="chat_blocked_empty_line">크루 채팅에서 차단한 멤버가 여기에 나와요. 여기서 해제할 수 있어요.</string>
+    <string name="chat_blocked_since">%1$s 차단</string>
+    <string name="chat_blocked_member">멤버</string>
+    <string name="chat_unblock">차단 해제</string>
+
+    <!-- The picture editor. -->
+    <string name="chat_editor_crop_turn">자르기 및 회전</string>
+    <string name="chat_editor_draw">그리기</string>
+    <string name="chat_editor_add_words">글자 넣기</string>
+    <string name="chat_hide_details">정보 가리기</string>
+    <string name="chat_editor_undo">실행취소</string>
+    <string name="chat_editor_done">완료</string>
+    <string name="chat_editor_done_drawing">그리기 완료</string>
+    <string name="chat_editor_done_hiding">가리기 완료</string>
+    <string name="chat_editor_cancel_crop">자르기 취소</string>
+    <string name="chat_editor_done_crop">자르기 완료</string>
+    <string name="chat_editor_turn">90도 회전</string>
+    <string name="chat_editor_crop_free">자유</string>
+    <string name="chat_editor_pick_colour">이 색 선택</string>
+    <string name="chat_editor_caption_hint">설명 추가...</string>
+    <string name="chat_editor_not_ready">사진을 준비하지 못했어요. 다시 시도해 주세요.</string>
+    <string name="chat_editor_unreadable">사진을 열지 못했어요. 다른 사진으로 해 주세요.</string>
+    <string name="chat_editor_hide_help">이름, 이메일, 사진 위를 드래그해서 가리세요. 두 손가락으로 확대할 수 있어요.</string>
+    <string name="chat_editor_hidden_none">아직 가린 곳 없음</string>
+    <plurals name="chat_editor_hidden">
+        <item quantity="other">%1$d곳 가림</item>
+    </plurals>
+    <string name="chat_crop_title">옮기고 확대해서 맞추기</string>
+    <string name="chat_crop_failed">사진을 열 수 없어요. 다른 사진을 골라 주세요.</string>
+    <string name="chat_crop_circle">프로필 사진은 원 모양으로 보여요.</string>
+    <string name="chat_crop_use">이 사진 사용</string>
+    <string name="chat_viewer_from">%1$s의 사진</string>
+    <string name="chat_viewer_picture">사진</string>
+    <string name="chat_viewer_load_failed">사진을 불러오지 못했어요</string>
+    <string name="chat_clear_search">검색어 지우기</string>
+
+    <!-- The box for a review screenshot. -->
+    <string name="chat_proof_capture">Play에서 캡처</string>
+    <string name="chat_proof_none">아직 스크린샷 없음</string>
+    <string name="chat_proof_take">Google Play에서 찍기</string>
+    <string name="chat_proof_play_hint">Play가 카메라 버튼과 함께 열려요</string>
+    <string name="chat_proof_gallery">갤러리에서 선택</string>
+    <string name="chat_proof_yours">내 리뷰 스크린샷</string>
+    <string name="chat_open_screenshot">스크린샷 열기</string>
+    <string name="chat_proof_remove">스크린샷 삭제</string>
+    <string name="chat_proof_gallery_chip">갤러리</string>
+    <string name="chat_proof_replace">갤러리에서 바꾸기</string>
+    <string name="chat_proof_retake">다시 찍기</string>
+    <string name="chat_proof_retake_play">Play에서 다시 찍기</string>
+
+    <!-- A review shown as a thread. -->
+    <string name="chat_thread_developer">개발자</string>
+    <plurals name="chat_thread_characters">
+        <item quantity="other">%1$d자</item>
+    </plurals>
+    <string name="chat_thread_picture_removed">사진 삭제됨</string>
+    <string name="chat_thread_more">자세한 설명</string>
+
+    <!-- Feedback waiting for you. -->
+    <string name="chat_waiting_signin_title">로그인하고 내 피드백 보기</string>
+    <string name="chat_waiting_signin_line">내 앱의 리뷰가 여기에 도착해요.</string>
+    <string name="chat_waiting_signin">로그인</string>
+    <string name="chat_waiting_failed">대기 중인 항목을 불러오지 못했어요</string>
+    <string name="chat_waiting_empty_title">확인할 것 없음</string>
+    <string name="chat_waiting_empty_line">내 앱의 리뷰가 여기에 나와요.</string>
+    <string name="chat_waiting_ask_feedback">피드백 요청하기</string>
+    <string name="chat_waiting_heading">내 앱의 리뷰</string>
+    <string name="chat_waiting_reviewer">리뷰어</string>
+    <string name="chat_waiting_note_live">%1$s, 출시 앱</string>
+    <string name="chat_waiting_note_test">%1$s, 비공개 테스트</string>
+    <string name="chat_waiting_note_live_time">%1$s, 출시 앱, %2$s</string>
+    <string name="chat_waiting_note_test_time">%1$s, 비공개 테스트, %2$s</string>
+    <string name="chat_waiting_for_you">내 확인 대기</string>
+    <string name="chat_waiting_load_failed">불러오지 못했어요</string>
+    <string name="chat_waiting_the_reviewer">리뷰어</string>
+    <string name="chat_waiting_ask_again_title">새 스크린샷을 요청할까요?</string>
+    <string name="chat_waiting_ask_again_body">리뷰어가 %1$s 안에 Play에서 다시 보여 줘야 해요. 그때까지 %2$s가 보류돼요. 요청은 한 번만 할 수 있어요.</string>
+    <plurals name="chat_waiting_hours">
+        <item quantity="other">%1$d시간</item>
+    </plurals>
+    <string name="chat_waiting_ask">요청</string>
+    <string name="chat_waiting_accept_title">다시 승인할까요?</string>
+    <string name="chat_waiting_accept">승인하고 지급</string>
+
+    <!-- Popup lines. -->
+    <string name="chat_snack_offline">TestTrack에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.</string>
+    <string name="chat_snack_picture_unreadable">사진을 열지 못했어요. 다른 사진으로 해 주세요.</string>
+    <string name="chat_snack_dismiss">닫기</string>
+</resources>

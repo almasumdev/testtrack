@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language_tag">ko</string>
+
+    <!-- Buttons and plain words. -->
+    <string name="common_try_again">다시 시도</string>
+    <string name="common_retry">다시 시도</string>
+    <string name="common_install">설치</string>
+    <string name="common_open">열기</string>
+    <string name="common_cancel">취소</string>
+    <string name="common_remove">삭제</string>
+    <string name="common_copy">복사</string>
+    <string name="common_close">닫기</string>
+    <string name="common_back">뒤로</string>
+    <string name="common_loading">불러오는 중</string>
+
+    <!-- Counts. -->
+    <plurals name="common_tix">
+        <item quantity="other">%1$d tix</item>
+    </plurals>
+    <plurals name="common_nights">
+        <item quantity="other">%1$d일</item>
+    </plurals>
+    <plurals name="common_days">
+        <item quantity="other">%1$d일</item>
+    </plurals>
+    <plurals name="common_apps">
+        <item quantity="other">앱 %1$d개</item>
+    </plurals>
+    <plurals name="common_crews">
+        <item quantity="other">크루 %1$d개</item>
+    </plurals>
+    <plurals name="common_members">
+        <item quantity="other">크루원 %1$d명</item>
+    </plurals>
+    <plurals name="common_reviews">
+        <item quantity="other">리뷰 %1$d개</item>
+    </plurals>
+
+    <!-- Lists and joins. -->
+    <string name="common_list_pair">%1$s, %2$s</string>
+    <string name="common_list_sep">%1$s, %2$s</string>
+    <string name="common_list_end">%1$s, %2$s</string>
+    <string name="common_join_sentences">%1$s %2$s</string>
+
+    <!-- Date and clock patterns, in java.time letters. -->
+    <string name="common_date_month_day">M월 d일</string>
+    <string name="common_date_weekday">EEE</string>
+    <string name="common_date_weekday_full">EEEE</string>
+    <string name="common_date_weekday_month_day">M월 d일 (EEE)</string>
+    <string name="common_date_month_day_year">yyyy년 M월 d일</string>
+    <string name="common_date_month_year">yyyy년 M월</string>
+    <string name="common_clock_12">a h:mm</string>
+    <string name="common_clock_24">HH:mm</string>
+
+    <!-- Time left. -->
+    <string name="common_due_now">지금 마감</string>
+    <string name="common_time_days">%1$d일</string>
+    <string name="common_time_days_hours">%1$d일 %2$d시간</string>
+    <string name="common_time_hours">%1$d시간</string>
+    <string name="common_time_minutes">%1$d분</string>
+    <string name="common_time_left">%1$s 남음</string>
+    <string name="common_time_left_to_answer">답변까지 %1$s</string>
+
+    <!-- Days by name. -->
+    <string name="common_today">오늘</string>
+    <string name="common_yesterday">어제</string>
+    <string name="common_day_at_time">%1$s %2$s</string>
+    <string name="common_day_at_time_caps">%1$s %2$s</string>
+
+    <!-- A moment still to come. -->
+    <string name="common_when_today">오늘 %1$s</string>
+    <string name="common_when_tomorrow">내일 %1$s</string>
+    <string name="common_when_day">%1$s %2$s</string>
+    <string name="common_when_time">%1$s</string>
+    <string name="common_when_today_short">오늘 %1$s</string>
+    <string name="common_when_tomorrow_short">내일 %1$s</string>
+    <string name="common_when_day_short">(%1$s) %2$s</string>
+
+    <!-- The fixed reasons a member picks. -->
+    <string name="common_reason_no_review">Google Play에 리뷰가 없어요</string>
+    <string name="common_reason_wrong_screenshot">다른 화면의 스크린샷이에요</string>
+    <string name="common_reason_text_differs">Play에 있는 글과 달라요</string>
+    <string name="common_reason_text_weak">글이 너무 짧거나 주제와 달라요</string>
+    <string name="common_reason_wont_install">Play에서 설치가 안 돼요</string>
+    <string name="common_reason_unavailable">Play에서 사용할 수 없다고 나와요</string>
+    <string name="common_reason_empty_link">테스트 참여 링크에 아무것도 안 떠요</string>
+    <string name="common_reason_old_android">더 높은 Android 버전이 필요해요</string>
+    <string name="common_reason_crashes">열면 바로 튕겨요</string>
+    <string name="common_reason_sign_in">로그인 정보가 안 맞아요</string>
+    <string name="common_reason_freezes">멈추거나 로딩이 안 끝나요</string>
+    <string name="common_reason_wrong_app">등록된 앱과 다른 앱이에요</string>
+    <string name="common_reason_other">기타</string>
+    <string name="common_reason_with_note">%1$s: %2$s</string>
+    <string name="common_reason_then">%1$s. %2$s</string>
+</resources>
