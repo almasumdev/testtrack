@@ -146,7 +146,7 @@
     <string name="sys_feedback_sent_theirs">%1$s sudah mengirim review.</string>
     <string name="sys_feedback_sent_theirs_unnamed">Seorang reviewer sudah mengirim review.</string>
     <string name="sys_feedback_check_on_play">Cek di Google Play. Kalau tidak, disetujui otomatis dalam beberapa hari.</string>
-    <string name="sys_feedback_accepts_in_day">Disetujui otomatis dalam sehari kalau tidak kamu cek.</string>
+    <string name="sys_feedback_accepts_in_day">Disetujui otomatis setelah sehari kalau tidak kamu cek.</string>
     <string name="sys_feedback_soon_title">Review %1$s sebentar lagi disetujui otomatis</string>
     <string name="sys_feedback_soon_title_yours">Review aplikasi kamu sebentar lagi disetujui otomatis</string>
     <string name="sys_feedback_soon_body">Sekitar %1$d jam lagi disetujui dan dibayar. Cek sekarang kalau ada yang salah.</string>
