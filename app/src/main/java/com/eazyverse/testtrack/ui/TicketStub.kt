@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -28,12 +27,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.grouped
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
 
 private val StubNote = TextStyle(fontFamily = Barlow, fontSize = 11.sp, lineHeight = 13.sp)
+
+/** What a word made smaller to fit the stub keeps clear of its edges. */
+private val StubInset = 3.dp
 
 /** What a review pays, on the right of a ticket, behind the tear line. Your own post says so instead. */
 @Composable
@@ -43,7 +46,7 @@ internal fun TicketStub(
 ) {
     if (mine) {
         TicketStubFrame(null) {
-            Text(tr(R.string.you_ticket_yours), style = StubNote, fontWeight = FontWeight.Medium, color = Tt.colors.text3, maxLines = 1)
+            FitText(tr(R.string.you_ticket_yours), StubNote, Tt.colors.text3, fontWeight = FontWeight.Medium, inset = StubInset)
         }
     } else {
         TicketStubFigure(grouped(tix), trn(R.plurals.common_tix, tix))
@@ -97,7 +100,7 @@ internal fun TicketStubFigure(
         Image(mark, null, Modifier.size(16.dp).rotate(-12f), alpha = markAlpha)
         Spacer(Modifier.height(3.dp))
         Text(
-            text,
+            text.isolated(),
             style =
                 TextStyle(
                     fontFamily = Barlow,
@@ -111,12 +114,12 @@ internal fun TicketStubFigure(
             maxLines = 1,
         )
         if (word != null) {
-            Text(
+            FitText(
                 word,
+                TextStyle(fontFamily = Barlow, fontSize = 10.5.sp, lineHeight = 12.sp, fontWeight = FontWeight.Medium),
+                wordColor,
                 Modifier.padding(top = 1.dp),
-                style = TextStyle(fontFamily = Barlow, fontSize = 10.5.sp, lineHeight = 12.sp, fontWeight = FontWeight.Medium),
-                color = wordColor,
-                maxLines = 1,
+                inset = StubInset,
             )
         }
     }

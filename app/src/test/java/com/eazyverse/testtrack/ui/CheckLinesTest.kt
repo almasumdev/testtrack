@@ -14,13 +14,13 @@ class CheckLinesTest {
     private val words = EnglishWords()
     @Test
     fun `what was asked is one line with its figure`() {
-        assertEquals("You asked for written feedback, 100+ characters." to "100+ characters", askedLine("written", 100))
+        assertEquals("You asked for written feedback, [b]100+ characters[/b].", askedLine("written", 100))
         assertEquals(
-            "You asked for detailed feedback, 250+ characters." to "250+ characters",
+            "You asked for detailed feedback, [b]250+ characters[/b].",
             askedLine("detailed", 250),
         )
         // Sent without a review box: text was needed though the request asked for stars.
-        assertEquals("It needed 100+ characters of text." to "100+ characters", askedLine("stars", 100))
+        assertEquals("It needed [b]100+ characters[/b] of text.", askedLine("stars", 100))
         assertNull(askedLine("stars", 0))
     }
 

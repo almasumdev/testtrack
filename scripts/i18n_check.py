@@ -44,6 +44,9 @@ def allow_list() -> list[Allowed]:
         parts = [part.strip() for part in line.split(" | ")]
         if len(parts) != 3 or not all(parts):
             sys.exit(f"{ALLOW}:{number}: want `file | literal | reason`")
+        # Quoted to keep a space at either end: "Also: ".
+        if len(parts[1]) > 1 and parts[1].startswith('"') and parts[1].endswith('"'):
+            parts[1] = parts[1][1:-1]
         entries.append(Allowed(*parts))
     return entries
 

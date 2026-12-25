@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -144,8 +145,9 @@ internal fun StatusChip(
             // Barlow's figures (700/1000 tall) centre 0.05em under the middle of its line box, so
             // the words are lifted by that much.
             val lift = with(LocalDensity.current) { (style.fontSize.toPx() * 0.05f).toDp() }
+            val line = with(LocalDensity.current) { style.lineOf(text).toDp() }
             Box(
-                Modifier.height(with(LocalDensity.current) { style.lineHeight.toDp() }),
+                if (labelLines(1) > 1) Modifier.heightIn(min = line) else Modifier.height(line),
                 contentAlignment = Alignment.Center,
             ) {
                 ChipText(text, style, size, ink, Modifier.offset(y = -lift))
@@ -171,7 +173,7 @@ private fun ChipText(
         style = style,
         fontWeight = if (size == ChipSize.MEDIUM) FontWeight.Bold else FontWeight.SemiBold,
         color = ink,
-        maxLines = 1,
+        maxLines = labelLines(1),
     )
 }
 

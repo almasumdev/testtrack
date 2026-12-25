@@ -47,6 +47,7 @@ fun ApiSeat.toSeat(crewName: String = "") =
         id = id,
         appName = appName,
         owner = serverText(ownerName, ownerNameKey),
+        ownerKey = ownerNameKey,
         packageName = packageName,
         icon = icon,
         notes = notes,
@@ -114,6 +115,7 @@ fun ApiSeat.toApp(
     label = appName,
     packageName = packageName,
     owner = serverText(ownerName, ownerNameKey),
+    ownerKey = ownerNameKey,
     crew = crewName,
     done = openedToday,
     // A report from this account excuses it from this app: something that will not install

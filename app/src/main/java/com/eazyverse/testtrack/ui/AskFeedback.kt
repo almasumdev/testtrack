@@ -13,7 +13,6 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -35,6 +34,7 @@ import com.composables.icons.lucide.X
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
+import com.eazyverse.testtrack.ui.Text
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -49,7 +49,7 @@ private val CountLine = tileStyle(12.5f, 15f, FontWeight.Normal)
 private fun FeedRules.Feedback.icon(): ImageVector =
     when (this) {
         FeedRules.Feedback.STARS -> Lucide.Star
-        FeedRules.Feedback.WRITTEN -> Lucide.Text
+        FeedRules.Feedback.WRITTEN -> Lucide.Text.mirrored()
         FeedRules.Feedback.DETAILED -> Lucide.FileText
     }
 

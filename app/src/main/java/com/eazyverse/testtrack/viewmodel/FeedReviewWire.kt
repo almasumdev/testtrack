@@ -5,6 +5,7 @@ import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.ui.MyReview
+import com.eazyverse.testtrack.ui.shownAppName
 
 /*
  * Circle's reviews, from the server's words into the Mine and waiting lists' rows.
@@ -64,6 +65,7 @@ fun waitingOf(
         written = it.written,
         proofRef = it.proofRef,
         reviewerName = serverText(it.reviewerName, it.reviewerNameKey),
+        reviewerNameKey = it.reviewerNameKey,
         reward = it.reward.takeIf { r -> r > 0 } ?: post?.reward ?: 0,
         isLive = if (it.appName.isBlank()) post?.isLive ?: it.isLive else it.isLive,
         decideBy = millis(it.decideBy) ?: millis(it.submittedAt)?.plus(ONE_DAY),
@@ -94,7 +96,7 @@ fun postOf(
     posts.firstOrNull { it.id == review.postId }?.copy(myReviewId = review.id, myState = review.state)
         ?: ApiPost(
             id = review.postId,
-            appName = review.appName,
+            appName = review.shownAppName,
             packageName = review.packageName,
             ask = "",
             isLive = review.isLive,

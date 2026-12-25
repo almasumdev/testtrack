@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,6 +39,7 @@ import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.PhoneApp
@@ -112,7 +112,7 @@ private fun PhoneAppTile(
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                app.label,
+                app.label.isolated(),
                 style = AppTileName,
                 fontWeight = if (chosen) FontWeight.Bold else FontWeight.SemiBold,
                 color = if (chosen) t.tabSelected else t.text,
@@ -120,7 +120,7 @@ private fun PhoneAppTile(
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(2.dp))
-            Text(app.pkg, style = TextStyles.AppSubLine, color = t.text3, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(app.pkg.isolated(), style = TextStyles.AppSubLine, color = t.text3, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.width(12.dp))
         if (app.testBuild) {

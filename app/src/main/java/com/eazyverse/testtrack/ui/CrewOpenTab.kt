@@ -19,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,6 +45,8 @@ import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -137,7 +138,7 @@ private fun OpenCrewCard(
             vm.blockedCrew != null ->
                 OpenStatusRow(
                     ok = false,
-                    tr(R.string.seat_waits_in, vm.blockedCrew.orEmpty()),
+                    tr(R.string.seat_waits_in, crewShown(vm.blockedCrew.orEmpty())),
                     tr(R.string.seat_open_another_later),
                 )
             // An older server sends only its sentence, which can run long, so it gets three lines.
@@ -178,18 +179,25 @@ internal fun CrewOpenHeader(crew: Crew?) {
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f).testTag(CREW_HEAD_TAG)) {
             // Only the name gives way to an ellipsis; the seats left are the answer and stay whole.
+            val line =
+                crew?.let {
+                    aroundCrew(R.string.seat_open_seats_after_name, crewShown(it.name), seatsLeftText(CrewRules.SEATS - it.taken))
+                }
             Row {
+                if (!line?.text.isNullOrEmpty()) {
+                    Text(line.text, style = AppTileName, color = t.text, maxLines = 1, softWrap = false)
+                }
                 Text(
-                    crew?.name ?: tr(R.string.seat_open_no_crew),
+                    line?.crew ?: tr(R.string.seat_open_no_crew),
                     Modifier.weight(1f, fill = false),
                     style = AppTileName,
                     color = t.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (crew != null) {
+                if (line != null) {
                     Text(
-                        tr(R.string.seat_open_seats_after_name, seatsLeftText(CrewRules.SEATS - crew.taken)),
+                        line.tail,
                         style = AppTileName,
                         color = t.text,
                         maxLines = 1,
@@ -206,7 +214,13 @@ internal fun CrewOpenHeader(crew: Crew?) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Lucide.Clock, null, Modifier.size(11.dp), tint = t.accentInk)
                         Spacer(Modifier.width(4.dp))
-                        Text(estimate.text, style = EstimateStyle, color = t.accentInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            estimate.text,
+                            style = EstimateStyle,
+                            color = t.accentInk,
+                            maxLines = labelLines(1),
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
             }
         }
@@ -215,7 +229,7 @@ internal fun CrewOpenHeader(crew: Crew?) {
 
 @Composable
 private fun QuietLine(text: String) =
-    Text(text, style = QuietStyle, color = Tt.colors.text3, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(text, style = QuietStyle, color = Tt.colors.text3, maxLines = labelLines(1), overflow = TextOverflow.Ellipsis)
 
 private val TermsStyle = TextStyle(fontFamily = Barlow, fontSize = 13.sp, lineHeight = 18.sp)
 private const val INFO_MARK = "info"
@@ -304,7 +318,13 @@ private fun OpenStatusRow(
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, style = tileStyle(14f, 19f, FontWeight.SemiBold), color = t.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                title,
+                style = tileStyle(14f, 19f, FontWeight.SemiBold),
+                color = t.text,
+                maxLines = labelLines(1),
+                overflow = TextOverflow.Ellipsis,
+            )
             Text(
                 note,
                 style = tileStyle(12.5f, 15f, FontWeight.Normal),
@@ -315,7 +335,7 @@ private fun OpenStatusRow(
         }
         if (onClick != null) {
             Spacer(Modifier.width(8.dp))
-            Icon(Lucide.ChevronRight, null, Modifier.size(18.dp), tint = t.text4)
+            Icon(Lucide.ChevronRight.mirrored(), null, Modifier.size(18.dp), tint = t.text4)
         }
     }
 }

@@ -69,7 +69,7 @@
     <string name="you_hud_signed_in">Signed in</string>
     <!-- Header line for a visitor. %1$d places taken of %2$d in a crew. The plural follows %2$d. -->
     <plurals name="you_hud_seats_taken">
-        <item quantity="one">%1$d of %2$d seats taken</item>
+        <item quantity="one">%1$d of %2$d seat taken</item>
         <item quantity="other">%1$d of %2$d seats taken</item>
     </plurals>
     <!-- TalkBack: what a tap on the tix balance does. -->
@@ -226,24 +226,8 @@
     <string name="you_community_whatsapp_channel">WhatsApp channel</string>
     <string name="you_community_website">Website</string>
     <string name="you_community_facebook_group">Facebook group</string>
-    <!-- The line over the grid says what people can do there. It is built from the pieces below:
-         each thing has one form that opens the line and one for later in it. -->
-    <!-- Only one thing: %1$s is its opening form. -->
-    <string name="you_community_line_one">%1$s.</string>
-    <!-- Two things: %1$s is the first in its opening form, %2$s the second. -->
-    <string name="you_community_line_two">%1$s or %2$s.</string>
-    <!-- Three or more: %1$s is all but the last, already joined as a list, %2$s the last. -->
-    <string name="you_community_line_more">%1$s, or %2$s.</string>
-    <string name="you_community_use_ask">ask other members</string>
-    <string name="you_community_use_ask_first">Ask other members</string>
-    <string name="you_community_use_news">get news from the channel</string>
-    <string name="you_community_use_news_first">Get news from the channel</string>
-    <string name="you_community_use_visit">visit the website</string>
-    <string name="you_community_use_visit_first">Visit the website</string>
-    <string name="you_community_use_code">read the code</string>
-    <string name="you_community_use_code_first">Read the code</string>
-    <string name="you_community_use_videos">watch the videos</string>
-    <string name="you_community_use_videos_first">Watch the videos</string>
+    <!-- The line above the links, naming what people can do at the ones shown. -->
+    <string name="you_community_line_ask_code">Ask other members or read the code.</string>
 
     <!-- Asking for a rating, and after a low star for feedback. -->
     <string name="you_rating_body">Rate it on Google Play.</string>
@@ -268,7 +252,7 @@
     <string name="you_invite_term_share">Share your link with a developer who is new to TestTrack.</string>
     <!-- %1$d is how many days they have. -->
     <plurals name="you_invite_term_join">
-        <item quantity="one">They sign up on a new phone and join their first crew within %1$d days.</item>
+        <item quantity="one">They sign up on a new phone and join their first crew within %1$d day.</item>
         <item quantity="other">They sign up on a new phone and join their first crew within %1$d days.</item>
     </plurals>
     <!-- %1$s is a number of tix, such as "50 tix". -->
@@ -312,7 +296,7 @@
     <string name="you_invited_not_finished">[b]Crew didn\'t finish[/b]</string>
     <!-- %1$d is how many days they had to join a crew. -->
     <plurals name="you_invited_expired">
-        <item quantity="one">[b]Expired[/b]. No crew in %1$d days</item>
+        <item quantity="one">[b]Expired[/b]. No crew in %1$d day</item>
         <item quantity="other">[b]Expired[/b]. No crew in %1$d days</item>
     </plurals>
     <string name="you_invited_not_counted">[b]Didn\'t count[/b]. No tix were paid</string>

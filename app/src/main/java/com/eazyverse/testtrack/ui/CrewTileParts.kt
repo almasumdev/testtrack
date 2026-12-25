@@ -5,13 +5,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -60,7 +60,7 @@ internal fun CrewTileApp(
         AppMark(packageName, appName, icon, size = 28.dp, ownIcon = true)
         Spacer(Modifier.width(8.dp))
         Text(
-            appName,
+            appName.isolated(),
             if (trailing != null) Modifier.weight(1f) else Modifier,
             style = TextStyles.PageLine,
             color = Tt.colors.text2,

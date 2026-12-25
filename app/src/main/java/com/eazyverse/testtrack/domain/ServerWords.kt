@@ -149,6 +149,15 @@ object ServerWords {
         }
 }
 
+/**
+ * The first word of a person's [name]. One the server gave itself (a deleted account, a developer)
+ * came with a [key] and is a phrase, so it stays whole.
+ */
+fun firstWord(
+    name: String,
+    key: String,
+): String = if (key.isBlank()) name.trim().substringBefore(' ') else name
+
 /** [english] in this phone's words where the server sent its [key] and the app knows it. */
 fun serverText(
     english: String,

@@ -53,16 +53,16 @@
         <item quantity="one">%1$s review to check</item>
         <item quantity="other">%1$s reviews to check</item>
     </plurals>
-    <!-- %1$d is the night of the run, %2$d how many nights, %3$s the crew\'s name. The crew\'s name must stay the last thing that is filled in; only it may be cut short. Also used on the app\'s page. -->
+    <!-- %1$d is the night of the run, %2$d how many nights, %3$s the crew\'s name. Put the name anywhere; only it may be cut short. Also used on the app\'s page. -->
     <string name="apps_status_day">Day %1$d of %2$d in %3$s</string>
     <string name="apps_status_all_days">All %1$d days done</string>
-    <!-- %1$s is the crew\'s name, filled in last; only it may be cut short. -->
+    <!-- %1$s is the crew\'s name. Put it anywhere; only it may be cut short. -->
     <string name="apps_status_starts_tonight">Starts tonight in %1$s</string>
     <string name="apps_status_being_checked">Being checked in %1$s</string>
     <string name="apps_status_waiting_in">Waiting in %1$s</string>
     <!-- %1$d reviews are in out of %2$d asked for. The count that decides the plural is %2$d. -->
     <plurals name="apps_status_reviews_in">
-        <item quantity="one">%1$d of %2$d reviews in</item>
+        <item quantity="one">%1$d of %2$d review in</item>
         <item quantity="other">%1$d of %2$d reviews in</item>
     </plurals>
     <string name="apps_status_collecting">Collecting feedback</string>
@@ -73,7 +73,7 @@
     </plurals>
     <!-- Every review asked for is in; %1$d is how many. -->
     <plurals name="apps_status_all_reviews_in">
-        <item quantity="one">All %1$d reviews in</item>
+        <item quantity="one">%1$d review in</item>
         <item quantity="other">All %1$d reviews in</item>
     </plurals>
     <string name="apps_status_feedback_closed">Feedback closed</string>

@@ -18,6 +18,7 @@ import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.closeTo
 import com.eazyverse.testtrack.domain.grouped
 import com.eazyverse.testtrack.domain.pays
+import com.eazyverse.testtrack.domain.shownAppName
 import com.eazyverse.testtrack.domain.timeLeft
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
@@ -84,7 +85,7 @@ fun WaitingBody(
             val left = until?.let { timeLeft(it, now, R.string.common_time_left) }
             CheckCard(
                 Modifier.animateItem(),
-                review.appName,
+                review.shownAppName,
                 waitingNote(who, review.isLive, left),
                 onClick = { onOpenReview(review) },
                 packageName = review.packageName,

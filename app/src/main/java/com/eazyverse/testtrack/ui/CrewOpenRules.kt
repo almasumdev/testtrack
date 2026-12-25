@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -25,7 +26,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,6 +49,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -114,7 +115,7 @@ private fun RulesToggle(
         Modifier
             .padding(top = 12.dp)
             .fillMaxWidth()
-            .height(48.dp)
+            .heightIn(min = 48.dp)
             .clip(shape)
             .background(Tt.colors.tile)
             .clickable(onClick = onToggle),
@@ -126,7 +127,7 @@ private fun RulesToggle(
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = Tt.colors.accentInk,
-                maxLines = 1,
+                maxLines = labelLines(1),
             )
             Spacer(Modifier.width(4.dp))
             Icon(Lucide.ChevronDown, null, Modifier.size(18.dp).rotate(turn), tint = Tt.colors.accentInk)
@@ -158,7 +159,7 @@ private fun RowScope.FactTile(
                 Modifier.padding(bottom = 2.dp),
                 style = TileUnit,
                 color = Tt.colors.text3,
-                maxLines = 1,
+                maxLines = labelLines(1),
                 overflow = TextOverflow.Clip,
             )
         }

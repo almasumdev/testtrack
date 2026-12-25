@@ -1,7 +1,10 @@
 package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.rangeInMonth
+import com.eazyverse.testtrack.domain.serverCrewName
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
@@ -9,7 +12,6 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
-import java.util.Locale
 
 /*
  * A finished crew as the Record tab draws it, and the plain rules for what its tile says.
@@ -120,14 +122,11 @@ fun recordHeadline(r: CrewRecord): Pair<String, Tone> =
         }
         RecordOutcome.MOVED ->
             (
-                r.movedToCrewNumber?.let { tr(R.string.cpage_record_moved_to, crewNameOf(it)) }
+                r.movedToCrewNumber?.let { tr(R.string.cpage_record_moved_to, crewShown(serverCrewName(it))) }
                     ?: tr(R.string.cpage_record_moved_elsewhere)
             ) to Tone.ACCENT
         RecordOutcome.CANCELLED -> tr(R.string.cpage_record_crew_cancelled) to Tone.QUIET
     }
-
-/** The server's own crew name for a number: "Crew 06". */
-fun crewNameOf(number: Int) = "Crew %02d".format(Locale.ROOT, number)
 
 /**
  * The days the crew ran, in this phone's calendar: "Oct 6 to 19", "Sep 22 to Oct 5", or one day
@@ -148,7 +147,7 @@ fun recordDates(
     val first = last.minusDays((r.runDays - 1).coerceAtLeast(0).toLong())
     return when {
         first == last -> day(last)
-        first.month == last.month -> tr(R.string.cpage_record_dates_same_month, day(first), last.dayOfMonth)
+        first.month == last.month -> rangeInMonth(R.string.cpage_record_dates_same_month, first, last)
         else -> tr(R.string.cpage_record_dates, day(first), day(last))
     }
 }

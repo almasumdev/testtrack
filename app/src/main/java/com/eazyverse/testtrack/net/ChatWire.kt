@@ -61,7 +61,8 @@ data class ApiChatLimits(
 /** Who speaks for the team and the crew's own news. */
 @Serializable
 data class ApiChatBot(
-    val name: String = "Crew bot",
+    /** Blank when the server sends none: the app then says its own. */
+    val name: String = "",
     /** Read but not shown: the app draws its own robot as the bot's face. */
     @SerialName("avatar_url") val avatarUrl: String = "",
     @SerialName("name_key") val nameKey: String = "",

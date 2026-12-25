@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,6 +23,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.Trophy
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -121,8 +121,8 @@ private fun JourneyRow(
         IconTile(step.icon, 40.dp, glyph = 20.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(step.title, style = JourneyTitle, color = t.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(step.line, style = JourneyNote, color = t.text3, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(step.title, style = JourneyTitle, color = t.text, maxLines = labelLines(1), overflow = TextOverflow.Ellipsis)
+            Text(step.line, style = JourneyNote, color = t.text3, maxLines = labelLines(1), overflow = TextOverflow.Ellipsis)
         }
     }
 }

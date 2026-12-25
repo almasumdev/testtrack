@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +26,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Undo2
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -89,7 +89,7 @@ fun CrewLobbyPhase(
             block { SentBack(crew, mine, actions) }
             item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
             block {
-                YourAppCard(mine, tr(R.string.lobby_chip_sent_back), Tone.BAD, tr(R.string.lobby_not_in_any_more, crew.name))
+                YourAppCard(mine, tr(R.string.lobby_chip_sent_back), Tone.BAD, tr(R.string.lobby_not_in_any_more, crewShown(crew.name)))
             }
             return@CrewList
         }
@@ -288,11 +288,11 @@ private fun SentBack(
         CrewHero(
             chip = if (byTeam) tr(R.string.lobby_chip_taken_out) else tr(R.string.lobby_chip_sent_back),
             tone = Tone.BAD,
-            icon = Lucide.Undo2,
+            icon = Lucide.Undo2.mirrored(),
             headline = if (byTeam) tr(R.string.lobby_team_took_app_out) else tr(R.string.lobby_your_app_came_back),
             line =
                 mine.outReason.ifBlank {
-                    if (byTeam) tr(R.string.lobby_it_is_not_in, crew.name) else tr(R.string.lobby_came_back_before_run)
+                    if (byTeam) tr(R.string.lobby_it_is_not_in, crewShown(crew.name)) else tr(R.string.lobby_came_back_before_run)
                 },
             extra = {
                 SeatReports(mine, tr(R.string.lobby_members_wrote), Tone.BAD)

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -23,7 +24,6 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -49,6 +49,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageCircle
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatState
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -134,7 +135,7 @@ private fun BoxScope.ChatFab(
             .align(Alignment.BottomEnd)
             .padding(end = Gutter, bottom = 22.dp + dockRoom())
             .snackFloor()
-            .height(52.dp)
+            .heightIn(min = 52.dp)
             .defaultMinSize(minWidth = 52.dp)
             .shadow(if (readOnly) 0.dp else 8.dp, shape)
             .clip(shape)
@@ -185,7 +186,7 @@ private fun BoxScope.ChatFab(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            if (count > 99) "99+" else "$count",
+                            (if (count > 99) "99+" else "$count").isolated(),
                             style = chatStyle(12.5f, 24f).tabular(),
                             fontWeight = FontWeight.Bold,
                             color = t.primary,
@@ -252,7 +253,7 @@ internal fun CrewChatTileButton(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        if (count > 9) "9+" else "$count",
+                        (if (count > 9) "9+" else "$count").isolated(),
                         style = chatStyle(10f, 15f).tabular().copy(letterSpacing = 0.sp),
                         fontWeight = FontWeight.Bold,
                         color = if (muted) t.text2 else t.onAccent,

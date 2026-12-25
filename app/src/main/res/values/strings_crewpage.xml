@@ -14,12 +14,12 @@
     <!-- %1$s is a wait such as "9h 14m" or "14m". -->
     <string name="cpage_standing_starts_in">Starts in %1$s</string>
     <!-- The same when less than a minute is left. -->
-    <string name="cpage_standing_starts_any_moment">Starts in any moment</string>
+    <string name="cpage_standing_starts_any_moment">Starts any moment</string>
     <!-- Also the chip over the card when the reader\'s app was taken out. At most 24 characters. -->
     <string name="cpage_your_app_is_out">Your app is out</string>
-    <!-- %1$d is how many seats are free. English says "seats" even for 1. -->
+    <!-- %1$d is how many seats are free. -->
     <plurals name="cpage_standing_seats_left">
-        <item quantity="one">%1$d seats left</item>
+        <item quantity="one">%1$d seat left</item>
         <item quantity="other">%1$d seats left</item>
     </plurals>
     <!-- A crew still gathering apps: %1$d of %2$d seats taken. -->
@@ -27,13 +27,11 @@
     <string name="cpage_standing_nights_done">Your nights are done</string>
     <!-- %1$d is the day, %2$d the number of days. -->
     <string name="cpage_standing_day">Day %1$d of %2$d</string>
-    <!-- %1$d is how many days the run lasted. English says "days" even for 1. -->
+    <!-- %1$d is how many days the run lasted. -->
     <plurals name="cpage_standing_finished">
-        <item quantity="one">Finished after %1$d days</item>
+        <item quantity="one">Finished after %1$d day</item>
         <item quantity="other">Finished after %1$d days</item>
     </plurals>
-    <!-- A wait, inside "Starts in %1$s". -->
-    <string name="cpage_wait_any_moment">any moment</string>
     <!-- A wait in short units: %1$d hours, %2$d minutes. -->
     <string name="cpage_wait_hours_minutes">%1$dh %2$dm</string>
 
@@ -126,9 +124,9 @@
     <string name="cpage_page_failed">This crew didn\'t load</string>
     <string name="cpage_page_gone_title">You\'re not in this crew</string>
     <string name="cpage_page_gone_body">Your app was taken out or sent back, so this crew is no longer yours to see.</string>
-    <!-- Read aloud for the button in the title bar that opens the members. %1$d is how many. English says "members" even for 1. -->
+    <!-- Read aloud for the button in the title bar that opens the members. %1$d is how many. -->
     <plurals name="cpage_page_members_button">
-        <item quantity="one">%1$d members</item>
+        <item quantity="one">%1$d member</item>
         <item quantity="other">%1$d members</item>
     </plurals>
     <!-- Words a member wrote, in quotation marks. -->
@@ -144,7 +142,7 @@
     <string name="cpage_takeout_free">It was placed free, so no tix come back. You can put it in a crew again any time.</string>
     <!-- %1$d is how many tix come back. -->
     <plurals name="cpage_takeout_refund">
-        <item quantity="one">Your %1$d tix come back. You can put it in a crew again any time.</item>
+        <item quantity="one">Your %1$d tix comes back. You can put it in a crew again any time.</item>
         <item quantity="other">Your %1$d tix come back. You can put it in a crew again any time.</item>
     </plurals>
     <string name="cpage_takeout_confirm">Take it out</string>
@@ -163,7 +161,7 @@
     <string name="cpage_timer_title">Keep the timer on screen?</string>
     <!-- %1$d is how many seconds each app stays open. -->
     <plurals name="cpage_timer_body">
-        <item quantity="one">A small timer floats over each app with its sign-in, so you know when %1$d seconds are in.</item>
+        <item quantity="one">A small timer floats over each app with its sign-in, so you know when %1$d second is in.</item>
         <item quantity="other">A small timer floats over each app with its sign-in, so you know when %1$d seconds are in.</item>
     </plurals>
     <!-- Allows the app to draw over other apps. -->
@@ -224,12 +222,12 @@
     <string name="cpage_line_left_run">Left the run</string>
     <!-- %1$d is how many days there were, all of them opened. -->
     <plurals name="cpage_line_all_days">
-        <item quantity="one">All %1$d day</item>
+        <item quantity="one">%1$d day</item>
         <item quantity="other">All %1$d days</item>
     </plurals>
-    <!-- %1$d opened of %2$d days. English says "days" even for 1. -->
+    <!-- %1$d opened of %2$d days. -->
     <plurals name="cpage_line_of_days">
-        <item quantity="one">%1$d of %2$d days</item>
+        <item quantity="one">%1$d of %2$d day</item>
         <item quantity="other">%1$d of %2$d days</item>
     </plurals>
     <!-- Also a square in the grid: the tester had not joined on that night. At most 20 characters. -->
@@ -274,11 +272,17 @@
     <string name="cpage_card_keep_counting">%1$d keep it counting</string>
     <!-- Read aloud for the (i) beside that line. -->
     <string name="cpage_card_counting_info">Keep it counting</string>
-    <!-- %1$s is a number of testers, such as "12 testers", %2$s a number of nights, such as "14 nights". -->
+    <!-- %1$s is cpage_count_testers, such as "12 testers", %2$s cpage_card_google_asks_nights, such as "14 nights". -->
     <string name="cpage_card_google_asks">Google asks for at least %1$s opening your app on all %2$s.</string>
+    <!-- Only inside cpage_card_google_asks, as who must be "opening your app": "at least 12 testers opening". -->
     <plurals name="cpage_count_testers">
         <item quantity="one">%1$d tester</item>
         <item quantity="other">%1$d testers</item>
+    </plurals>
+    <!-- Only inside cpage_card_google_asks, as for how long: "on all 14 nights". -->
+    <plurals name="cpage_card_google_asks_nights">
+        <item quantity="one">%1$d night</item>
+        <item quantity="other">%1$d nights</item>
     </plurals>
 
     <!-- The grid of squares, one per tester per night. -->
@@ -286,7 +290,7 @@
     <string name="cpage_grid_tap_face">Tap a face to see who it is</string>
     <!-- Chips over the grid, one line, at most 30 characters. "nights done" is also the chip of a finished crew. -->
     <plurals name="cpage_nights_done">
-        <item quantity="one">%1$d nights done</item>
+        <item quantity="one">%1$d night done</item>
         <item quantity="other">%1$d nights done</item>
     </plurals>
     <string name="cpage_grid_on_track">On track for Google</string>
@@ -327,9 +331,9 @@
     <string name="cpage_heard_not_joined">%1$s, night %2$d: not joined yet</string>
 
     <!-- A finished crew: the Record tab and the crew\'s page. -->
-    <!-- Headline. %1$d testers opened the app every night. English says "testers" even for 1. -->
+    <!-- Headline. %1$d testers opened the app every night. -->
     <plurals name="cpage_record_finished_with">
-        <item quantity="one">Finished with %1$d testers</item>
+        <item quantity="one">Finished with %1$d tester</item>
         <item quantity="other">Finished with %1$d testers</item>
     </plurals>
     <string name="cpage_record_left_on_day">You left on day %1$d</string>
@@ -342,8 +346,9 @@
     <string name="cpage_record_moved_to">Moved to %1$s</string>
     <string name="cpage_record_moved_elsewhere">Moved to another crew</string>
     <string name="cpage_record_crew_cancelled">Crew cancelled</string>
-    <!-- The days a crew ran. %1$s is the first day, such as "Oct 6", %2$d the last day\'s number in the same month. -->
-    <string name="cpage_record_dates_same_month">%1$s to %2$d</string>
+    <!-- The days a crew ran, inside one month: %1$s is the first day (common_date_range_from, "Oct 6"), %2$s the last
+         (common_date_range_to, "19"). Turkish: "%1$s – %2$s" reads "6 – 19 Eki". -->
+    <string name="cpage_record_dates_same_month">%1$s to %2$s</string>
     <!-- The same across two months: "Sep 22" and "Oct 5". -->
     <string name="cpage_record_dates">%1$s to %2$s</string>
     <!-- Chips, one line, at most 30 characters. -->
@@ -475,7 +480,7 @@
     <string name="cpage_uninstall_partial_line">You kept some, or stopped</string>
     <string name="cpage_uninstall_rest">Uninstall the rest (%1$d)</string>
     <plurals name="cpage_uninstall_all_removed">
-        <item quantity="one">All %1$d app removed</item>
+        <item quantity="one">%1$d app removed</item>
         <item quantity="other">All %1$d apps removed</item>
     </plurals>
     <!-- %1$s is the crew\'s name. -->
@@ -485,7 +490,7 @@
     <string name="cpage_uninstall_none_line">Every app from this crew is already gone.</string>
     <!-- %1$d is how many days. -->
     <plurals name="cpage_uninstall_locked">
-        <item quantity="one">Opens %1$d days after the whole crew has finished. Until then, keep the apps on this phone.</item>
+        <item quantity="one">Opens %1$d day after the whole crew has finished. Until then, keep the apps on this phone.</item>
         <item quantity="other">Opens %1$d days after the whole crew has finished. Until then, keep the apps on this phone.</item>
     </plurals>
     <!-- Read aloud for the (i) on the locked card. -->

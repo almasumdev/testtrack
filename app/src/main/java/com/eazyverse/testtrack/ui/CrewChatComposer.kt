@@ -26,7 +26,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -155,7 +154,7 @@ internal fun ChatComposer(
                 Row {
                     Spacer(Modifier.width(8.dp))
                     RoundButton(
-                        Lucide.Send,
+                        Lucide.Send.mirrored(),
                         tr(R.string.chat_send),
                         48.dp,
                         20.dp,
@@ -244,7 +243,7 @@ private fun ChatField(
         onValueChange = actions.onField,
         modifier = modifier,
         enabled = open,
-        textStyle = chatStyle(15f, 20f).copy(color = t.text),
+        textStyle = chatStyle(15f, 20f).copy(color = t.text).typed(),
         cursorBrush = SolidColor(t.accentInk),
         maxLines = 5,
         visualTransformation = mentions,

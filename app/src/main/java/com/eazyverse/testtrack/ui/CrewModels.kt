@@ -201,6 +201,8 @@ data class CrewSeat(
     /** Whether its owner may ask to get it back, and the server's words when not. */
     val canAppeal: Boolean = true,
     val appealBlocked: String = "",
+    /** Set when [owner] is a name the server gave itself. */
+    val ownerKey: String = "",
 ) {
     /** Reports newest first: [reportNotes], or from an older server [reasons] reversed. */
     val reportList: List<SeatReport>
@@ -338,6 +340,8 @@ data class CrewApp(
     val notes: String = "",
     /** The reader's own app, added last to Open all as a reminder: nothing is sent for it. */
     val own: Boolean = false,
+    /** Set when [owner] is a name the server gave itself. */
+    val ownerKey: String = "",
 )
 
 /**
@@ -484,7 +488,6 @@ fun untilStart(ms: Long): String {
     val minutes = (ms / 60_000L).coerceAtLeast(0L)
     val hours = minutes / 60
     return when {
-        minutes < 1L -> tr(R.string.cpage_wait_any_moment)
         hours < 1L -> tr(R.string.common_time_minutes, minutes)
         else -> tr(R.string.cpage_wait_hours_minutes, hours, minutes % 60)
     }

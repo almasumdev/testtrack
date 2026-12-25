@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -117,7 +116,9 @@ private class AboveAnchor(
         popupContentSize: IntSize,
     ): IntOffset =
         IntOffset(
-            anchorBounds.left.coerceAtMost(windowSize.width - popupContentSize.width).coerceAtLeast(0),
+            (if (layoutDirection == LayoutDirection.Rtl) anchorBounds.right - popupContentSize.width else anchorBounds.left)
+                .coerceAtMost(windowSize.width - popupContentSize.width)
+                .coerceAtLeast(0),
             (anchorBounds.top - popupContentSize.height - gap).coerceAtLeast(0),
         )
 }

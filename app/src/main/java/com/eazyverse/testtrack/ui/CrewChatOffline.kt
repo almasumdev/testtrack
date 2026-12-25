@@ -5,12 +5,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,7 +37,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
 internal fun OfflineStrip(modifier: Modifier = Modifier) {
     val t = Tt.colors
     Row(
-        modifier.fillMaxWidth().height(28.dp).background(t.glass2),
+        modifier.fillMaxWidth().heightIn(min = 28.dp).background(t.glass2),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -68,7 +67,7 @@ internal fun JumpPill(
             .clip(shape)
             .background(t.primary)
             .clickable(onClickLabel = tr(R.string.chat_go_newest), onClick = onClick)
-            .height(36.dp)
+            .heightIn(min = 36.dp)
             .padding(start = 12.dp, end = 15.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

@@ -82,6 +82,8 @@ data class RequestReview(
     val evidence: Evidence = Evidence(),
     /** Refused: until when the reviewer can answer, in the server's words (see [afterRefusalOf]). */
     val answerUntil: String? = ANSWER_TIME_UNKNOWN,
+    /** Set when [reviewerName] is one the server gave itself. */
+    val reviewerNameKey: String = "",
 ) {
     /** Whose turn it is on a refused one. A reply is never blank on both sides, so either is an answer. */
     fun afterRefusal(now: Instant = Instant.now()): AfterRefusal =
@@ -139,11 +141,16 @@ fun requestReviewStatus(
 /**
  * One tester who could not install the app, in the fixed reason's words and their own note.
  *
- * [shortLabel] is the same reason in a few words for a chip; [open] is false once the developer fixed it.
+ * [reason] is the reason's code and [sent] the server's short words for it; [open] is false once the
+ * developer fixed it.
  */
 data class InstallReport(
     val label: String,
     val note: String = "",
-    val shortLabel: String = label,
+    val sent: String = "",
     val open: Boolean = true,
-)
+    val reason: String = "",
+) {
+    /** The same reason in a few words for a chip. */
+    val shortLabel: String get() = installShortLabel(reason, label, sent)
+}
