@@ -1,24 +1,28 @@
 package com.eazyverse.testtrack.domain
 
 /*
- * What the script of the words asks of the screens: Arabic reads the other way and joins its
- * letters, and Arabic, Vietnamese, Japanese and Korean stand taller than the Latin the app's lines
- * were measured for. In every other language each of these gives back what it was given.
+ * What the script of the words asks of the screens: Arabic reads the other way, Arabic and Bangla
+ * join their letters, and Arabic, Bangla, Vietnamese, Japanese and Korean stand taller than the
+ * Latin the app's lines were measured for. In every other language each of these gives back what it
+ * was given.
  */
 
 private val RIGHT_TO_LEFT = setOf("ar", "fa", "he", "iw", "ur")
 
 /** The least a line is, as a share of its text's size, in a language whose letters need the room. */
-private val LEAST_LINE = mapOf("ar" to 1.4f, "vi" to 1.3f, "ja" to 1.35f, "ko" to 1.35f)
+private val LEAST_LINE = mapOf("ar" to 1.4f, "bn" to 1.45f, "vi" to 1.3f, "ja" to 1.35f, "ko" to 1.35f)
 
 /** Written without a slant: these scripts have none, and one made by leaning the letters reads badly. */
-private val UPRIGHT = setOf("ar", "fa", "he", "iw", "ur", "ja", "ko")
+private val UPRIGHT = setOf("ar", "fa", "he", "iw", "ur", "bn", "ja", "ko")
 
 /** The language of the words in use, or null before there are any (a preview, a test). */
 private val language: String? get() = Words.source?.locale?.language
 
 /** Whether the words read right to left. */
 val wordsRightToLeft: Boolean get() = language in RIGHT_TO_LEFT
+
+/** Whether the words' letters are joined, so that spacing them out would pull a word apart. */
+val wordsJoined: Boolean get() = wordsRightToLeft || language == "bn"
 
 /** Whether the words' script has no slanted letters. */
 val wordsUpright: Boolean get() = language in UPRIGHT

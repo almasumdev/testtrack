@@ -17,7 +17,7 @@ import java.util.Locale
 class AppWords(
     context: Context,
 ) : WordSource {
-    override val locale: Locale = Locale.forLanguageTag(context.resources.getString(R.string.app_language_tag))
+    override val locale: Locale = withOurFigures(Locale.forLanguageTag(context.resources.getString(R.string.app_language_tag)))
 
     /**
      * Resources set to the language of [locale] and nothing else, so the plural forms are chosen by
@@ -43,3 +43,18 @@ class AppWords(
         count: Int,
     ): String = resources.getQuantityString(id, count)
 }
+
+/** Languages that have figures of their own, where the app still writes 0 to 9. */
+private val OWN_FIGURES = setOf("ar", "bn")
+
+/** [locale] writing 0 to 9 ("-u-nu-latn"), whether or not its app_language_tag already says so. */
+private fun withOurFigures(locale: Locale): Locale =
+    if (locale.language in OWN_FIGURES) {
+        Locale
+            .Builder()
+            .setLocale(locale)
+            .setUnicodeLocaleKeyword("nu", "latn")
+            .build()
+    } else {
+        locale
+    }

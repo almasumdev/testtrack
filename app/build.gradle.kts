@@ -191,8 +191,10 @@ android {
     }
 
     // Only the app's own languages, here and in every library. The list is res/values/languages.xml.
+    // These are resource folder names: "in" is Indonesian ("id" would drop it), and "pt-rBR" keeps
+    // our values-pt as well as the libraries' Brazilian words.
     androidResources {
-        localeFilters += listOf("en", "ko", "vi", "ja", "ar", "tr")
+        localeFilters += listOf("en", "ko", "vi", "ja", "ar", "tr", "pt-rBR", "in", "es", "fr", "ru", "bn")
     }
 
     // Every language in every install, so one chosen in the app is there on a phone that never had it.
