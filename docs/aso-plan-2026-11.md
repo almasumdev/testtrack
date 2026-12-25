@@ -328,3 +328,10 @@ The full description stays the same everywhere this round.
 - `aso impact --since 2026-12-09` (Play data to 12-16, 8 days): visitors/day 6.3 -> 10.1, conversion 43.2% -> 42.0%. Includes one busy day (12-13).
 - Stats to 12-18: 10 ratings, average 5.0; 194 active devices; 203 uninstalls of 301 installs since 08-24.
 - Decision (rules 1 and 4): keep the title. Installs, ratings and retention are the gap in English. Next: send the updated store text with the 2.8.4 production release, then the first-screenshot experiment on the owner's word.
+
+### 2026-12-25 (less contested keywords, local wording)
+- Early rank check: 72 of 493 phrases ranked (83 on 12-23); US "12 testers 14 days" #14. Impact since 12-09: visitors 6.3 to 9.5 a day, conversion 43.2% to 38.9%. Stats to 12-20: 311 installs, 209 uninstalls.
+- Research: docs/aso-low-competition-2026-12.md. Swap and exchange phrases are weakly contested in many languages.
+- Sent for review: new pages vi and id; new titles en-GB "12 Tester Exchange", en-IN "12 Beta Testers", tr "Kapalı Test Takası"; new short and full text for ar, ko, ja. Custom pages Bangladesh (12 languages) and Shared links corrected to 20 tix and "our team settles".
+- Left alone as comparison: en-US, pt-BR, fr-FR, ru-RU, es-419, bn-BD.
+- Next: rank checks 12-29, 01-05, 01-12; checkpoint 3 on 01-19. The app itself is being translated (docs/plans/i18n-plan.md); change the "app is in English" line per language only when that language is public.

@@ -1,6 +1,6 @@
 # Bangladesh custom store listing
 
-Ready to paste. Draft of 2026-12-08, nothing created in Play Console yet. Plan: docs/aso-plan-2026-11.md, "Next text round (week 5)". Create it in week 5 (12-22 to 12-28), only if checkpoint 2 passes.
+Live in Play Console since December 2026. Text updated 2026-12-25 (20 tix a night, our team settles disputes); Bangladesh has 12 languages. When store/listing/en.md changes, change this page by hand in Play Console too. Plan: docs/aso-plan-2026-11.md, "Next text round (week 5)". Create it in week 5 (12-22 to 12-28), only if checkpoint 2 passes.
 
 Custom listings are made by hand in Play Console. mkit cannot create them, and `mkit listing apply` never touches them.
 

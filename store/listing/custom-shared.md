@@ -1,6 +1,6 @@
 # Custom store listing for links we share ourselves
 
-Ready to paste. Draft of 2026-12-08, nothing created in Play Console yet. Plan: docs/aso-plan-2026-11.md, week 2 agent item 3.
+Live in Play Console since December 2026. Text updated 2026-12-25 (20 tix a night, our team settles disputes); English only. When store/listing/en.md changes, change this page by hand in Play Console too. Plan: docs/aso-plan-2026-11.md, week 2 agent item 3.
 
 Purpose: people who arrive from a link we post (Reddit, Discord, the invite link) show up as their own row in Store performance, apart from search. The text is the same as the default English listing, so this changes nothing about how the app looks to them. It only lets us count them. Nothing changes in search.
 
