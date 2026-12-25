@@ -26,7 +26,7 @@
     <string name="crew_install">تثبيت</string>
     <string name="crew_show_all">عرض الكل (%1$d)</string>
     <string name="crew_show_fewer">عرض أقل</string>
-    <string name="crew_install_to_open_all">ثبّت %1$d لفتح الكل</string>
+    <string name="crew_install_to_open_all">ثبّت الباقي (%1$d) لفتح الكل</string>
     <plurals name="crew_open_all_locked">
         <item quantity="zero">ثبّتها لاستخدام «فتح الكل». تعذّر تثبيت أحدها؟ أبلغ عنه.</item>
         <item quantity="one">ثبّته لاستخدام «فتح الكل». تعذّر تثبيته؟ أبلغ عنه.</item>

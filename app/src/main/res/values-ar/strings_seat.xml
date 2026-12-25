@@ -43,7 +43,7 @@
     <string name="seat_open_seats_after_name">، %1$s</string>
 
     <!-- Open tab: steps before joining. -->
-    <string name="seat_step_group">الانضمام إلى مجموعة المختبرين</string>
+    <string name="seat_step_group">الانضمام إلى مجموعة Google</string>
     <string name="seat_step_app">إضافة تطبيق في اختبار مغلق</string>
     <string name="seat_step_app_next">إضافة تطبيق</string>
     <plurals name="seat_step_tix">
@@ -66,7 +66,7 @@
     </plurals>
     <string name="seat_join_next">التالي:</string>
     <string name="seat_join_line_sign_in">استخدم حساب Google الذي تختبر به التطبيقات.</string>
-    <string name="seat_join_line_group">ينضم حسابك إليها لتتمكن من تثبيت تطبيقات مجموعتك من Google Play.</string>
+    <string name="seat_join_line_group">انضم بحسابك إلى مجموعة Google لتتمكن من تثبيت تطبيقات أعضاء مجموعتك من Google Play.</string>
     <string name="seat_join_line_app">أضف التطبيق الذي تريد اختباره، من هاتفك أو من Google Play. يجب أن يكون في اختبار مغلق.</string>
     <string name="seat_join_line_tix">سعر المقعد [b]%1$s[/b]، ورصيدك [b]%2$d[/b]. راجع تطبيقات في قسم Circle لتكسب الباقي.</string>
 
@@ -124,7 +124,7 @@
         <item quantity="many">%1$d مختبرًا</item>
         <item quantity="other">%1$d مختبر</item>
     </plurals>
-    <string name="seat_guide_google">يطلب Google %1$s على مدى %2$s قبل الإصدار العلني. المجموعة %3$d، فيبقى العدد كافيًا حتى لو انسحب عضو أو عضوان.</string>
+    <string name="seat_guide_google">يطلب Google %1$s على مدى %2$s قبل الإصدار العلني. عدد أعضاء المجموعة %3$d، فيبقى العدد كافيًا حتى لو انسحب عضو أو عضوان.</string>
 
     <!-- Open tab guide: four steps. -->
     <string name="seat_guide_how">كيف تسير الأمور</string>
@@ -141,7 +141,7 @@
         <item quantity="many">%1$d ثانية</item>
         <item quantity="other">%1$d ثانية</item>
     </plurals>
-    <string name="seat_guide_open_line">%1$s لكل تطبيق، لمدة %2$s</string>
+    <string name="seat_guide_open_line">لكل تطبيق %1$s، لمدة %2$s</string>
     <string name="seat_guide_apply">طلب الإصدار العلني</string>
     <string name="seat_guide_apply_line">صار لتطبيقك مختبرون</string>
 
@@ -150,7 +150,7 @@
     <plurals name="seat_fact_apps">
         <item quantity="zero">تطبيق</item>
         <item quantity="one">تطبيق</item>
-        <item quantity="two">تطبيقان</item>
+        <item quantity="two">تطبيقات</item>
         <item quantity="few">تطبيقات</item>
         <item quantity="many">تطبيقًا</item>
         <item quantity="other">تطبيق</item>
@@ -159,7 +159,7 @@
     <plurals name="seat_fact_nights">
         <item quantity="zero">يوم</item>
         <item quantity="one">يوم</item>
-        <item quantity="two">يومان</item>
+        <item quantity="two">أيام</item>
         <item quantity="few">أيام</item>
         <item quantity="many">يومًا</item>
         <item quantity="other">يوم</item>
@@ -180,26 +180,26 @@
     <plurals name="seat_fact_misses">
         <item quantity="zero">يوم فائت</item>
         <item quantity="one">يوم فائت</item>
-        <item quantity="two">يومان فائتان</item>
+        <item quantity="two">أيام فائتة</item>
         <item quantity="few">أيام فائتة</item>
         <item quantity="many">يومًا فائتًا</item>
         <item quantity="other">يوم فائت</item>
     </plurals>
-    <string name="seat_fact_misses_label">على التوالي وتخرج</string>
+    <string name="seat_fact_misses_label">متتالية وتخرج من الجولة</string>
     <string name="seat_rules_less">عرض أقل</string>
     <string name="seat_rules_all">كل القواعد</string>
 
     <!-- Full rules: the run. -->
     <string name="seat_rules_run">الجولة</string>
     <plurals name="seat_rule_starts">
-        <item quantity="zero">تبدأ عند أول منتصف ليل لكل عضو بعد قبول كل التطبيقات ([b]%1$d[/b]). كل يوم من منتصف الليل إلى منتصف الليل بتوقيتك.</item>
+        <item quantity="zero">تبدأ عند أول منتصف ليل لكل عضو بعد قبول كل التطبيقات، وعددها [b]%1$d[/b]. كل يوم من منتصف الليل إلى منتصف الليل بتوقيتك.</item>
         <item quantity="one">تبدأ عند أول منتصف ليل لكل عضو بعد قبول [b]التطبيق[/b]. كل يوم من منتصف الليل إلى منتصف الليل بتوقيتك.</item>
         <item quantity="two">تبدأ عند أول منتصف ليل لكل عضو بعد قبول [b]التطبيقين[/b]. كل يوم من منتصف الليل إلى منتصف الليل بتوقيتك.</item>
-        <item quantity="few">تبدأ عند أول منتصف ليل لكل عضو بعد قبول [b]%1$d[/b] تطبيقات كلها. كل يوم من منتصف الليل إلى منتصف الليل بتوقيتك.</item>
-        <item quantity="many">تبدأ عند أول منتصف ليل لكل عضو بعد قبول [b]%1$d[/b] تطبيقًا كلها. كل يوم من منتصف الليل إلى منتصف الليل بتوقيتك.</item>
-        <item quantity="other">تبدأ عند أول منتصف ليل لكل عضو بعد قبول [b]%1$d[/b] تطبيق كلها. كل يوم من منتصف الليل إلى منتصف الليل بتوقيتك.</item>
+        <item quantity="few">تبدأ عند أول منتصف ليل لكل عضو بعد قبول كل التطبيقات، وعددها [b]%1$d[/b]. كل يوم من منتصف الليل إلى منتصف الليل بتوقيتك.</item>
+        <item quantity="many">تبدأ عند أول منتصف ليل لكل عضو بعد قبول كل التطبيقات، وعددها [b]%1$d[/b]. كل يوم من منتصف الليل إلى منتصف الليل بتوقيتك.</item>
+        <item quantity="other">تبدأ عند أول منتصف ليل لكل عضو بعد قبول كل التطبيقات، وعددها [b]%1$d[/b]. كل يوم من منتصف الليل إلى منتصف الليل بتوقيتك.</item>
     </plurals>
-    <string name="seat_rule_sent_back">إذا أُعيد تطبيق، تعود المجموعة إلى انتظار الاكتمال.</string>
+    <string name="seat_rule_sent_back">إذا أُعيد تطبيق إلى صاحبه، تعود المجموعة إلى انتظار اكتمال العدد.</string>
 
     <!-- Full rules: each night. -->
     <string name="seat_rules_night">كل يوم</string>
@@ -243,12 +243,12 @@
 
     <!-- Full rules: the seat price. -->
     <plurals name="seat_rules_tix">
-        <item quantity="zero">مصير %1$d tix</item>
-        <item quantity="one">مصير %1$d tix</item>
-        <item quantity="two">مصير %1$d tix</item>
-        <item quantity="few">مصير %1$d tix</item>
-        <item quantity="many">مصير %1$d tix</item>
-        <item quantity="other">مصير %1$d tix</item>
+        <item quantity="zero">متى تسترد %1$d tix؟</item>
+        <item quantity="one">متى تسترد %1$d tix؟</item>
+        <item quantity="two">متى تسترد %1$d tix؟</item>
+        <item quantity="few">متى تسترد %1$d tix؟</item>
+        <item quantity="many">متى تسترد %1$d tix؟</item>
+        <item quantity="other">متى تسترد %1$d tix؟</item>
     </plurals>
     <string name="seat_rule_back_leave">تستردها كلها إذا غادرت أثناء اكتمال المجموعة.</string>
     <plurals name="seat_rule_back_reports">
@@ -259,8 +259,8 @@
         <item quantity="many">تستردها كلها إذا تعذّر تثبيته على [b]%1$d[/b] عضوًا قبل بدء الجولة.</item>
         <item quantity="other">تستردها كلها إذا تعذّر تثبيته على [b]%1$d[/b] عضو قبل بدء الجولة.</item>
     </plurals>
-    <string name="seat_rule_back_check">تستردها كلها إذا فشل الفحص على Google Play، أو بدأت المجموعة قبل أن نتمكن من فحصه.</string>
-    <string name="seat_rule_back_team">تستردها كلها إذا أخرجه الفريق قبل الجولة.</string>
+    <string name="seat_rule_back_check">تستردها كلها إذا فشل الفحص على Google Play، أو بدأت المجموعة قبل أن يفحصه Google Play.</string>
+    <string name="seat_rule_back_team">تستردها كلها إذا أخرجه فريق TestTrack قبل الجولة.</string>
     <string name="seat_rule_back_finish">تستردها كلها إذا فتحت كل تطبيقات قائمتك كل يوم حتى النهاية.</string>
     <string name="seat_rule_kept">وإلا فلا تُسترد، حتى لو بقي تطبيق واحد من قائمتك دون فتح في يوم واحد.</string>
 
@@ -353,9 +353,9 @@
     <string name="seat_details_refused">تعذّر حجز المقعد</string>
     <string name="seat_details_wait_next">احجز المقعد التالي بعد اكتمال تلك المجموعة.</string>
     <string name="seat_details_open_crew">فتح المجموعة</string>
-    <string name="seat_details_held">طلبت إعادة %1$s إلى %2$s. يمكنك حجز مقعد جديد بعد رد الفريق.</string>
-    <string name="seat_details_group_added">تمت إضافة مجموعة المختبرين</string>
-    <string name="seat_details_group_seen">يعرض Google Play تطبيقك للمجموعة</string>
+    <string name="seat_details_held">طلبت إعادة %1$s إلى %2$s. يمكنك حجز مقعد جديد بعد رد فريق TestTrack.</string>
+    <string name="seat_details_group_added">أُضيفت مجموعة Google</string>
+    <string name="seat_details_group_seen">يعرض Google Play تطبيقك لأعضاء مجموعة Google</string>
     <string name="seat_take_seat_in">احجز مقعدًا في %1$s</string>
     <plurals name="seat_price_title">
         <item quantity="zero">سعر المقعد %1$d tix</item>
@@ -383,11 +383,11 @@
         <item quantity="many">تسترد [b]%1$d tix[/b] كاملة إذا سحبت التطبيق أثناء اكتمال المجموعة، أو فتحت كل التطبيقات كل يوم حتى النهاية.</item>
         <item quantity="other">تسترد [b]%1$d tix[/b] كاملة إذا سحبت التطبيق أثناء اكتمال المجموعة، أو فتحت كل التطبيقات كل يوم حتى النهاية.</item>
     </plurals>
-    <string name="seat_price_open_others">تفتح تطبيقات الآخرين (%1$s) كل يوم لمدة %2$s، وهم يفتحون تطبيقك.</string>
+    <string name="seat_price_open_others">تفتح كل يوم %1$s للآخرين، لمدة %2$s، وهم يفتحون تطبيقك.</string>
     <plurals name="seat_price_other_apps">
         <item quantity="zero">[b]%1$d[/b] تطبيق</item>
-        <item quantity="one">[b]تطبيق واحد[/b]</item>
-        <item quantity="two">[b]تطبيقان[/b]</item>
+        <item quantity="one">[b]تطبيقًا واحدًا[/b]</item>
+        <item quantity="two">[b]تطبيقين[/b]</item>
         <item quantity="few">[b]%1$d[/b] تطبيقات</item>
         <item quantity="many">[b]%1$d[/b] تطبيقًا</item>
         <item quantity="other">[b]%1$d[/b] تطبيق</item>
@@ -413,9 +413,9 @@
     <string name="seat_block_live">منشور للعموم، فلا يمكن إضافته</string>
     <string name="seat_block_waits">ينتظر في %1$s</string>
     <string name="seat_block_waits_own">ينتظر في مجموعته</string>
-    <string name="seat_block_appeal">أُخرج من %1$s، والاعتراض مفتوح</string>
-    <string name="seat_block_appeal_own">أُخرج من مجموعته، والاعتراض مفتوح</string>
-    <string name="seat_need_group">أضف المجموعة إلى مسار الاختبار المغلق</string>
+    <string name="seat_block_appeal">أُخرج من %1$s، وطلب إعادته قيد المراجعة</string>
+    <string name="seat_block_appeal_own">أُخرج من مجموعته، وطلب إعادته قيد المراجعة</string>
+    <string name="seat_need_group">أضف مجموعة Google إلى المسار</string>
     <string name="seat_need_ready">جاهز للإضافة</string>
 
     <!-- Two boxes to tick. -->
@@ -424,12 +424,12 @@
     <string name="seat_box_countries_why">لن يتمكن الأعضاء في بلدان أخرى من تثبيته. وإذا أبلغ عن ذلك عضوان، تخسر مقعدك.</string>
     <string name="seat_box_devices_why">لن يتمكن أصحاب الهواتف المستبعدة من تثبيته. وإذا أبلغ عن ذلك عضوان، تخسر مقعدك.</string>
     <string name="seat_box_countries_how">في Play Console، افتح [b]الاختبار المغلق[/b]، ثم [b]البلدان/المناطق[/b]، وأضف كل البلدان.</string>
-    <string name="seat_box_devices_how">في Play Console، افتح [b]قائمة الأجهزة[/b] وأزل الأجهزة المستبعدة.</string>
+    <string name="seat_box_devices_how">في Play Console، افتح [b]قائمة الأجهزة[/b] وألغِ استبعاد أي جهاز.</string>
 
     <!-- The line over the Take a seat button. -->
     <string name="seat_hint_checking">نفحصه على Google Play كما ستراه المجموعة</string>
-    <string name="seat_hint_not_shown">لا يعرضه Google Play للمجموعة بعد</string>
-    <string name="seat_hint_verify">تحقق من مجموعة المختبرين أولًا</string>
+    <string name="seat_hint_not_shown">لا يعرضه Google Play لأعضاء مجموعة Google بعد</string>
+    <string name="seat_hint_verify">تحقق من مجموعة Google أولًا</string>
     <string name="seat_hint_name">اختر له اسمًا تراه المجموعة</string>
     <string name="seat_hint_username">أضف اسم مستخدم الحساب التجريبي</string>
     <string name="seat_hint_password">أضف كلمة مرور الحساب التجريبي</string>
@@ -441,7 +441,7 @@
         <item quantity="many">تحتاج إلى %1$d tix أخرى</item>
         <item quantity="other">تحتاج إلى %1$d tix أخرى</item>
     </plurals>
-    <string name="seat_hint_appeal">انتظر رد الفريق على اعتراضك</string>
+    <string name="seat_hint_appeal">انتظر رد فريق TestTrack على طلب الإعادة</string>
     <string name="seat_hint_boxes">حدّد خانتي Play Console</string>
     <plurals name="seat_hint_take">
         <item quantity="zero">يُخصم %1$d tix من رصيدك البالغ %2$d</item>
@@ -461,8 +461,8 @@
     </plurals>
 
     <!-- Under the testers group address. -->
-    <string name="seat_check_stock">لا يعرضه Google Play للمجموعة بعد. قد يستغرق ظهور الإصدار الجديد بضع ساعات.</string>
-    <string name="seat_check_stock_at">آخر فحص %1$s: لا يعرضه Google Play للمجموعة بعد. قد يستغرق ظهور الإصدار الجديد بضع ساعات.</string>
+    <string name="seat_check_stock">لا يعرضه Google Play لأعضاء مجموعة Google بعد. قد يستغرق ظهور الإصدار الجديد بضع ساعات.</string>
+    <string name="seat_check_stock_at">آخر فحص %1$s: لا يعرضه Google Play لأعضاء مجموعة Google بعد. قد يستغرق ظهور الإصدار الجديد بضع ساعات.</string>
     <string name="seat_ago_now">الآن</string>
     <plurals name="seat_ago_minutes">
         <item quantity="zero">قبل %1$d دقيقة</item>
@@ -492,12 +492,12 @@
     <!-- Take a seat page: the testers group. -->
     <string name="seat_group_asking">جارٍ الفحص</string>
     <string name="seat_group_again">إعادة الفحص</string>
-    <string name="seat_group_verify">تحقق على Play</string>
-    <string name="seat_group_heading">مجموعة المختبرين</string>
-    <string name="seat_group_not_shown">لا يعرض Google Play تطبيقك للمجموعة بعد</string>
+    <string name="seat_group_verify">التحقق على Play</string>
+    <string name="seat_group_heading">مجموعة Google</string>
+    <string name="seat_group_not_shown">لا يعرض Google Play تطبيقك لأعضاء مجموعة Google بعد</string>
     <string name="seat_group_how">طريقة الإضافة</string>
-    <string name="seat_group_copy_action">نسخ عنوان مجموعة المختبرين</string>
-    <string name="seat_group_address">عنوان مجموعة المختبرين</string>
+    <string name="seat_group_copy_action">نسخ عنوان مجموعة Google</string>
+    <string name="seat_group_address">عنوان مجموعة Google</string>
     <string name="seat_group_copy">نسخ العنوان</string>
 
     <!-- Take a seat page: before the button. -->
@@ -508,7 +508,7 @@
     <string name="seat_signin_question">هل يتطلب تطبيقك تسجيل الدخول؟</string>
     <string name="seat_signin_no">دون تسجيل دخول</string>
     <string name="seat_signin_yes">يتطلب الدخول</string>
-    <string name="seat_signin_why">حساب تجريبي تستخدمه المجموعة، كما يطلب قسم «الوصول إلى التطبيقات» في Play Console. سيراه 14 مختبرًا، فلا تضع حسابك الشخصي أبدًا.</string>
+    <string name="seat_signin_why">حساب تجريبي تستخدمه المجموعة، كما يطلب قسم «تفاصيل تسجيل الدخول» في Play Console. سيراه 14 مختبرًا، فلا تضع حسابك الشخصي أبدًا.</string>
     <string name="seat_signin_user_field">اسم المستخدم أو البريد أو الهاتف</string>
     <string name="seat_signin_password">كلمة المرور</string>
     <string name="seat_signin_password_hint">كلمة مرور الحساب التجريبي</string>

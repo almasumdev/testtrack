@@ -13,8 +13,8 @@
     <!-- How many answers decide an app. -->
     <plurals name="lobby_decides">
         <item quantity="zero">يُحسم الأمر دون أي إجابة (%1$d).</item>
-        <item quantity="one">تكفي إجابة «نعم» واحدة أو إجابة «لا» واحدة (%1$d) للحسم.</item>
-        <item quantity="two">تكفي إجابتا «نعم» أو إجابتا «لا» (%1$d) للحسم.</item>
+        <item quantity="one">تكفي إجابة «نعم» واحدة أو إجابة «لا» واحدة للحسم.</item>
+        <item quantity="two">تكفي إجابتا «نعم» أو إجابتا «لا» للحسم.</item>
         <item quantity="few">تكفي %1$d إجابات «نعم» أو %1$d إجابات «لا» للحسم.</item>
         <item quantity="many">تكفي %1$d إجابة «نعم» أو %1$d إجابة «لا» للحسم.</item>
         <item quantity="other">تكفي %1$d إجابة «نعم» أو %1$d إجابة «لا» للحسم.</item>
@@ -25,7 +25,7 @@
     <string name="lobby_asked_step_wont">3. تعذّر تثبيته؟ اضغط على الصف وأبلغ عن ذلك.</string>
 
     <!-- The card at the top of a crew that has not started yet. -->
-    <string name="lobby_chip_filling">تكتمل: %1$d من %2$d</string>
+    <string name="lobby_chip_filling">انضم %1$d من %2$d</string>
     <plurals name="lobby_more_and_starts">
         <item quantity="zero">تبدأ قريبًا (%1$d)</item>
         <item quantity="one">تطبيق واحد وتبدأ</item>
@@ -34,7 +34,7 @@
         <item quantity="many">%1$d تطبيقًا وتبدأ</item>
         <item quantity="other">%1$d تطبيق وتبدأ</item>
     </plurals>
-    <string name="lobby_filling_line">تبدأ عند منتصف الليل بتوقيتك في يوم اكتمالها. ثبّت التطبيقات الأخرى الآن، فلا يبقى في اليوم 1 إلا فتحها.</string>
+    <string name="lobby_filling_line">تبدأ عند منتصف الليل بتوقيتك في يوم اكتمالها. ثبّت التطبيقات الأخرى الآن، فلا يبقى عليك في اليوم الأول إلا فتحها.</string>
     <plurals name="lobby_meter_in">
         <item quantity="zero">المقبولة: %1$d</item>
         <item quantity="one">المقبولة: %1$d</item>
@@ -81,7 +81,7 @@
         <item quantity="other">%1$d يوم لك</item>
     </plurals>
     <string name="lobby_chip_joining_day">الانضمام في اليوم %1$d</string>
-    <string name="lobby_joining_line">هذه المجموعة بدأت بالفعل. يومك الأول هو اليوم %1$d، من منتصف الليل بتوقيتك. ثبّت التطبيقات الأخرى قبله ولن يُحسب عليك أي يوم.</string>
+    <string name="lobby_joining_line">بدأت هذه المجموعة بالفعل. يومك الأول هو اليوم %1$d، من منتصف الليل بتوقيتك. ثبّت التطبيقات الأخرى قبله حتى لا يُحسب عليك أي يوم فائت.</string>
     <string name="lobby_you_join_day">تنضم في اليوم %1$d</string>
     <plurals name="lobby_days_for_you">
         <item quantity="zero">%1$d يوم لك</item>
@@ -93,35 +93,35 @@
     </plurals>
     <string name="lobby_chip_full">مكتملة: %1$d من %2$d</string>
     <plurals name="lobby_full_line">
-        <item quantity="zero">يبدأ اليوم 1 عند منتصف الليل بتوقيتك. ثبّت التطبيقات الأخرى (%1$d) قبله ولن يُحسب عليك أي يوم.</item>
-        <item quantity="one">يبدأ اليوم 1 عند منتصف الليل بتوقيتك. ثبّت التطبيق الآخر قبله ولن يُحسب عليك أي يوم.</item>
-        <item quantity="two">يبدأ اليوم 1 عند منتصف الليل بتوقيتك. ثبّت التطبيقين الآخرين قبله ولن يُحسب عليك أي يوم.</item>
-        <item quantity="few">يبدأ اليوم 1 عند منتصف الليل بتوقيتك. ثبّت التطبيقات الأخرى (%1$d) قبله ولن يُحسب عليك أي يوم.</item>
-        <item quantity="many">يبدأ اليوم 1 عند منتصف الليل بتوقيتك. ثبّت التطبيقات الأخرى (%1$d) قبله ولن يُحسب عليك أي يوم.</item>
-        <item quantity="other">يبدأ اليوم 1 عند منتصف الليل بتوقيتك. ثبّت التطبيقات الأخرى (%1$d) قبله ولن يُحسب عليك أي يوم.</item>
+        <item quantity="zero">يبدأ اليوم الأول عند منتصف الليل بتوقيتك. ثبّت التطبيقات الأخرى (%1$d) قبله حتى لا يُحسب عليك أي يوم فائت.</item>
+        <item quantity="one">يبدأ اليوم الأول عند منتصف الليل بتوقيتك. ثبّت التطبيق الآخر قبله حتى لا يُحسب عليك أي يوم فائت.</item>
+        <item quantity="two">يبدأ اليوم الأول عند منتصف الليل بتوقيتك. ثبّت التطبيقين الآخرين قبله حتى لا يُحسب عليك أي يوم فائت.</item>
+        <item quantity="few">يبدأ اليوم الأول عند منتصف الليل بتوقيتك. ثبّت التطبيقات الأخرى (%1$d) قبله حتى لا يُحسب عليك أي يوم فائت.</item>
+        <item quantity="many">يبدأ اليوم الأول عند منتصف الليل بتوقيتك. ثبّت التطبيقات الأخرى (%1$d) قبله حتى لا يُحسب عليك أي يوم فائت.</item>
+        <item quantity="other">يبدأ اليوم الأول عند منتصف الليل بتوقيتك. ثبّت التطبيقات الأخرى (%1$d) قبله حتى لا يُحسب عليك أي يوم فائت.</item>
     </plurals>
     <string name="lobby_everyone_in">اكتمل العدد</string>
-    <string name="lobby_day_one_midnight">اليوم 1 عند منتصف الليل بتوقيتك</string>
+    <string name="lobby_day_one_midnight">اليوم الأول عند منتصف الليل بتوقيتك</string>
 
     <!-- Your app's card before the start. -->
     <string name="lobby_chip_checking">قيد الفحص</string>
     <string name="lobby_chip_in">مقبول</string>
-    <string name="lobby_app_checking">تعذّر على Google Play فحصه، فالأعضاء يجرّبونه.</string>
-    <string name="lobby_app_reported">يعرضه Google Play لمجموعة المختبرين، لكن أحد الأعضاء واجه مشكلة.</string>
-    <string name="lobby_app_shown_full">يعرضه Google Play لمجموعة المختبرين. المجموعة مكتملة، فهو باقٍ فيها الآن.</string>
-    <string name="lobby_app_shown">يعرضه Google Play لمجموعة المختبرين.</string>
+    <string name="lobby_app_checking">تعذّر على Google Play فحصه، لذلك يجرّبه الأعضاء.</string>
+    <string name="lobby_app_reported">يعرضه Google Play لأعضاء مجموعة Google، لكن أحد أعضاء مجموعتك واجه مشكلة.</string>
+    <string name="lobby_app_shown_full">يعرضه Google Play لأعضاء مجموعة Google. اكتمل عدد مجموعتك، فهو باقٍ فيها الآن.</string>
+    <string name="lobby_app_shown">يعرضه Google Play لأعضاء مجموعة Google.</string>
     <string name="lobby_votes_so_far">حتى الآن: نعم %1$d، لا %2$d.</string>
     <string name="lobby_check_sign_in">تأكد من أن تسجيل الدخول يعمل.</string>
     <string name="lobby_one_more_report">بلاغ آخر ويعود إليك. تأكد من أن تسجيل الدخول ما زال يعمل.</string>
     <string name="lobby_take_back_out">سحبه من المجموعة</string>
     <string name="lobby_taking_out">جارٍ السحب</string>
     <plurals name="lobby_tix_come_back">
-        <item quantity="zero">يعود إليك %1$d tix كاملة.</item>
-        <item quantity="one">يعود إليك %1$d tix كاملة.</item>
-        <item quantity="two">يعود إليك %1$d tix كاملة.</item>
-        <item quantity="few">يعود إليك %1$d tix كاملة.</item>
-        <item quantity="many">يعود إليك %1$d tix كاملة.</item>
-        <item quantity="other">يعود إليك %1$d tix كاملة.</item>
+        <item quantity="zero">تسترد %1$d tix كاملة.</item>
+        <item quantity="one">تسترد %1$d tix كاملة.</item>
+        <item quantity="two">تسترد %1$d tix كاملة.</item>
+        <item quantity="few">تسترد %1$d tix كاملة.</item>
+        <item quantity="many">تسترد %1$d tix كاملة.</item>
+        <item quantity="other">تسترد %1$d tix كاملة.</item>
     </plurals>
     <plurals name="lobby_reports">
         <item quantity="zero">%1$d بلاغ</item>
@@ -141,41 +141,41 @@
     <string name="lobby_it_is_not_in">لم يعد في %1$s.</string>
     <string name="lobby_came_back_before_run">عاد إليك قبل بدء الجولة.</string>
     <string name="lobby_members_wrote">ما كتبه الأعضاء. لا يظهر اسم الكاتب.</string>
-    <string name="lobby_put_in_again">إضافته لمجموعة من جديد</string>
+    <string name="lobby_put_in_again">إضافته إلى مجموعة من جديد</string>
     <string name="lobby_fix_then_put_in">أصلحه ثم أضفه من جديد</string>
     <string name="lobby_fix_whats_wrong">أصلح المشكلة، ثم أضفه إلى مجموعة من جديد.</string>
 
     <!-- What happened to the tix of a seat that left. -->
     <plurals name="lobby_tix_are_back">
-        <item quantity="zero">عاد إليك %1$d tix.</item>
-        <item quantity="one">عاد إليك %1$d tix.</item>
-        <item quantity="two">عاد إليك %1$d tix.</item>
-        <item quantity="few">عاد إليك %1$d tix.</item>
-        <item quantity="many">عاد إليك %1$d tix.</item>
-        <item quantity="other">عاد إليك %1$d tix.</item>
+        <item quantity="zero">استرددت %1$d tix.</item>
+        <item quantity="one">استرددت %1$d tix.</item>
+        <item quantity="two">استرددت %1$d tix.</item>
+        <item quantity="few">استرددت %1$d tix.</item>
+        <item quantity="many">استرددت %1$d tix.</item>
+        <item quantity="other">استرددت %1$d tix.</item>
     </plurals>
     <plurals name="lobby_tix_on_way_back">
-        <item quantity="zero">سيعود إليك %1$d tix قريبًا.</item>
-        <item quantity="one">سيعود إليك %1$d tix قريبًا.</item>
-        <item quantity="two">سيعود إليك %1$d tix قريبًا.</item>
-        <item quantity="few">سيعود إليك %1$d tix قريبًا.</item>
-        <item quantity="many">سيعود إليك %1$d tix قريبًا.</item>
-        <item quantity="other">سيعود إليك %1$d tix قريبًا.</item>
+        <item quantity="zero">ستسترد %1$d tix قريبًا.</item>
+        <item quantity="one">ستسترد %1$d tix قريبًا.</item>
+        <item quantity="two">ستسترد %1$d tix قريبًا.</item>
+        <item quantity="few">ستسترد %1$d tix قريبًا.</item>
+        <item quantity="many">ستسترد %1$d tix قريبًا.</item>
+        <item quantity="other">ستسترد %1$d tix قريبًا.</item>
     </plurals>
-    <string name="lobby_placed_free">أضافه فريق TestTrack مجانًا، فلا يوجد ما يُسترد.</string>
+    <string name="lobby_placed_free">أضافه فريق TestTrack مجانًا، فلا يوجد ما تسترده.</string>
     <plurals name="lobby_its_tix_refunded">
-        <item quantity="zero">استُرد %1$d tix الخاص به.</item>
-        <item quantity="one">استُرد %1$d tix الخاص به.</item>
-        <item quantity="two">استُرد %1$d tix الخاص به.</item>
-        <item quantity="few">استُرد %1$d tix الخاص به.</item>
-        <item quantity="many">استُرد %1$d tix الخاص به.</item>
-        <item quantity="other">استُرد %1$d tix الخاص به.</item>
+        <item quantity="zero">أُعيدت قيمة مقعده: %1$d tix.</item>
+        <item quantity="one">أُعيدت قيمة مقعده: %1$d tix.</item>
+        <item quantity="two">أُعيدت قيمة مقعده: %1$d tix.</item>
+        <item quantity="few">أُعيدت قيمة مقعده: %1$d tix.</item>
+        <item quantity="many">أُعيدت قيمة مقعده: %1$d tix.</item>
+        <item quantity="other">أُعيدت قيمة مقعده: %1$d tix.</item>
     </plurals>
-    <string name="lobby_seats_kept">لا يُسترد سعر المقعد بعد بدء الجولة، فلن يعود tix هذا المقعد.</string>
+    <string name="lobby_seats_kept">لا تُسترد قيمة المقعد بعد بدء الجولة، وهذا يشمل هذا المقعد.</string>
 
     <!-- A crew's card in the list of crews. -->
     <string name="lobby_row_count_in">المقبولة %1$d من %2$d</string>
-    <string name="lobby_row_taken_out">أخرجه الفريق</string>
+    <string name="lobby_row_taken_out">أخرجه فريق TestTrack</string>
     <string name="lobby_row_needs_fix">تطبيقك يحتاج إلى إصلاح</string>
     <string name="lobby_row_checking">الأعضاء يفحصون تطبيقك</string>
     <string name="lobby_row_starts_any_moment">تبدأ في أي لحظة</string>
@@ -200,12 +200,12 @@
         <item quantity="other">بقي %1$d تطبيق للبدء</item>
     </plurals>
     <plurals name="lobby_row_tix_returned">
-        <item quantity="zero">عاد %1$d tix</item>
-        <item quantity="one">عاد %1$d tix</item>
-        <item quantity="two">عاد %1$d tix</item>
-        <item quantity="few">عاد %1$d tix</item>
-        <item quantity="many">عاد %1$d tix</item>
-        <item quantity="other">عاد %1$d tix</item>
+        <item quantity="zero">استرددت %1$d tix</item>
+        <item quantity="one">استرددت %1$d tix</item>
+        <item quantity="two">استرددت %1$d tix</item>
+        <item quantity="few">استرددت %1$d tix</item>
+        <item quantity="many">استرددت %1$d tix</item>
+        <item quantity="other">استرددت %1$d tix</item>
     </plurals>
     <string name="lobby_row_no_tix_charged">لم يُخصم أي tix</string>
     <string name="lobby_row_no_tix_returned">لم يُسترد أي tix</string>
@@ -270,8 +270,8 @@
     <string name="lobby_private_add_tester">إضافة مختبر</string>
     <string name="lobby_private_testers_heading">المختبرون</string>
     <string name="lobby_private_only_you">لا يرى هذا سواك.</string>
-    <string name="lobby_private_grid_note">فُتح أو لم يُفتح، في كل يوم كانوا فيه</string>
-    <string name="lobby_private_ends_tonight">ينتهي الاختبار بانتهاء %1$s بعد اليوم.</string>
+    <string name="lobby_private_grid_note">فُتح أو لم يُفتح، لكل يوم شاركوا فيه</string>
+    <string name="lobby_private_ends_tonight">ينتهي الاختبار بنهاية اليوم مع انتهاء %1$s.</string>
     <plurals name="lobby_private_ends_in">
         <item quantity="zero">ينتهي الاختبار بانتهاء %1$s اليوم.</item>
         <item quantity="one">ينتهي الاختبار بانتهاء %1$s بعد يوم.</item>
@@ -346,7 +346,7 @@
     <string name="lobby_band_not_installed">غير مثبت</string>
     <string name="lobby_tile_for_owner">لصالح %1$s</string>
     <string name="lobby_page_for_owner">اختبار خاص لصالح %1$s</string>
-    <string name="lobby_page_gone_title">لم تعد تختبر هذا</string>
+    <string name="lobby_page_gone_title">لم تعد تختبر هذا التطبيق</string>
     <string name="lobby_page_gone_body">تم الرد على الدعوة أو انتهى الاختبار.</string>
     <string name="lobby_page_open_app">فتح %1$s</string>
     <string name="lobby_page_install_app">تثبيت %1$s</string>
@@ -364,7 +364,7 @@
         <item quantity="many">ينتهي بعد %1$d يومًا</item>
         <item quantity="other">ينتهي بعد %1$d يوم</item>
     </plurals>
-    <string name="lobby_page_ends_tonight">ينتهي بعد اليوم</string>
+    <string name="lobby_page_ends_tonight">ينتهي بنهاية اليوم</string>
     <plurals name="lobby_page_counts_after">
         <item quantity="zero">يُحتسب الفتح بعد %1$d ثانية على الشاشة، كما في المجموعة. لا تُلتقط أي صورة.</item>
         <item quantity="one">يُحتسب الفتح بعد ثانية واحدة على الشاشة، كما في المجموعة. لا تُلتقط أي صورة.</item>
@@ -379,19 +379,19 @@
     <string name="lobby_stopped_owner_sentence">توقف الاختبار لصالح %1$s.</string>
     <string name="lobby_opened_none">افتحه اليوم ليرى %1$s ذلك. ولن يراه أحد غيره.</string>
     <plurals name="lobby_opened_of">
-        <item quantity="zero">فتحته في %1$d من %2$d من الأيام. يرى %3$s كل يوم منها، ولا يراه أحد غيره.</item>
-        <item quantity="one">فتحته في %1$d من %2$d من الأيام. يرى %3$s كل يوم منها، ولا يراه أحد غيره.</item>
-        <item quantity="two">فتحته في %1$d من %2$d من الأيام. يرى %3$s كل يوم منها، ولا يراه أحد غيره.</item>
-        <item quantity="few">فتحته في %1$d من %2$d من الأيام. يرى %3$s كل يوم منها، ولا يراه أحد غيره.</item>
-        <item quantity="many">فتحته في %1$d من %2$d من الأيام. يرى %3$s كل يوم منها، ولا يراه أحد غيره.</item>
-        <item quantity="other">فتحته في %1$d من %2$d من الأيام. يرى %3$s كل يوم منها، ولا يراه أحد غيره.</item>
+        <item quantity="zero">أيام فتحه: %1$d من %2$d. يراها %3$s يومًا بيوم، ولا يراها أحد غيره.</item>
+        <item quantity="one">أيام فتحه: %1$d من %2$d. يراها %3$s يومًا بيوم، ولا يراها أحد غيره.</item>
+        <item quantity="two">أيام فتحه: %1$d من %2$d. يراها %3$s يومًا بيوم، ولا يراها أحد غيره.</item>
+        <item quantity="few">أيام فتحه: %1$d من %2$d. يراها %3$s يومًا بيوم، ولا يراها أحد غيره.</item>
+        <item quantity="many">أيام فتحه: %1$d من %2$d. يراها %3$s يومًا بيوم، ولا يراها أحد غيره.</item>
+        <item quantity="other">أيام فتحه: %1$d من %2$d. يراها %3$s يومًا بيوم، ولا يراها أحد غيره.</item>
     </plurals>
 
     <!-- Volunteers. -->
     <string name="lobby_vol_heading">تطوّع في مجموعة جارية</string>
     <string name="lobby_vol_no_app_needed">لا تحتاج إلى تطبيق. اكسب [b]%1$s[/b] كل يوم</string>
     <plurals name="lobby_vol_spots">
-        <item quantity="zero">لا أماكن</item>
+        <item quantity="zero">لا أماكن متاحة</item>
         <item quantity="one">مكان واحد</item>
         <item quantity="two">مكانان</item>
         <item quantity="few">%1$d أماكن</item>
@@ -415,8 +415,8 @@
     <string name="lobby_join_subtitle">%1$s، %2$s</string>
     <plurals name="lobby_join_open_all">
         <item quantity="zero">[b]افتح كل التطبيقات (%1$d) كل يوم[/b]، مثل الأعضاء تمامًا، مع الصور.</item>
-        <item quantity="one">[b]افتح التطبيق كل يوم[/b] (%1$d)، مثل الأعضاء تمامًا، مع الصور.</item>
-        <item quantity="two">[b]افتح التطبيقين كل يوم[/b] (%1$d)، مثل الأعضاء تمامًا، مع الصور.</item>
+        <item quantity="one">[b]افتح التطبيق كل يوم[/b]، مثل الأعضاء تمامًا، مع الصور.</item>
+        <item quantity="two">[b]افتح التطبيقين كل يوم[/b]، مثل الأعضاء تمامًا، مع الصور.</item>
         <item quantity="few">[b]افتح التطبيقات الـ %1$d كل يوم[/b]، مثل الأعضاء تمامًا، مع الصور.</item>
         <item quantity="many">[b]افتح التطبيقات الـ %1$d كل يوم[/b]، مثل الأعضاء تمامًا، مع الصور.</item>
         <item quantity="other">[b]افتح التطبيقات الـ %1$d كل يوم[/b]، مثل الأعضاء تمامًا، مع الصور.</item>
@@ -437,34 +437,34 @@
         <item quantity="many">حتى %1$d tix في هذه المجموعة.</item>
         <item quantity="other">حتى %1$d tix في هذه المجموعة.</item>
     </plurals>
-    <string name="lobby_join_miss">[b]يوم فائت واحد وتخرج.[/b] تطبيق واحد دون فتح يعني يومًا فائتًا.</string>
+    <string name="lobby_join_miss">[b]إذا فاتك يوم واحد تخرج من المجموعة.[/b] ترك تطبيق واحد دون فتح يُعد يومًا فائتًا.</string>
     <string name="lobby_join_chat">يمكنك الدردشة مع المجموعة. البلاغات والتصويت للأعضاء فقط.</string>
-    <string name="lobby_join_leave">غادر في أي وقت. ما كسبته من tix يبقى لك.</string>
+    <string name="lobby_join_leave">يمكنك المغادرة في أي وقت، ويبقى لك ما كسبته من tix.</string>
     <string name="lobby_join_first_night">يومك الأول هو [b]اليوم %1$d[/b]، من منتصف الليل بتوقيتك. ثبّت التطبيقات قبل ذلك.</string>
 
     <!-- A volunteer's card while the crew runs. -->
     <string name="lobby_vol_card_title">التطوع</string>
     <plurals name="lobby_vol_card_pay">
-        <item quantity="zero">%1$d tix عن كل يوم تكمله</item>
-        <item quantity="one">%1$d tix عن كل يوم تكمله</item>
-        <item quantity="two">%1$d tix عن كل يوم تكمله</item>
-        <item quantity="few">%1$d tix عن كل يوم تكمله</item>
-        <item quantity="many">%1$d tix عن كل يوم تكمله</item>
-        <item quantity="other">%1$d tix عن كل يوم تكمله</item>
+        <item quantity="zero">تكسب %1$d tix عن كل يوم تكمله</item>
+        <item quantity="one">تكسب %1$d tix عن كل يوم تكمله</item>
+        <item quantity="two">تكسب %1$d tix عن كل يوم تكمله</item>
+        <item quantity="few">تكسب %1$d tix عن كل يوم تكمله</item>
+        <item quantity="many">تكسب %1$d tix عن كل يوم تكمله</item>
+        <item quantity="other">تكسب %1$d tix عن كل يوم تكمله</item>
     </plurals>
     <string name="lobby_vol_leave">مغادرة</string>
     <plurals name="lobby_vol_stat_nights_done">
-        <item quantity="zero">يوم مكتمل</item>
+        <item quantity="zero">أيام مكتملة</item>
         <item quantity="one">يوم مكتمل</item>
-        <item quantity="two">يومان مكتملان</item>
+        <item quantity="two">أيام مكتملة</item>
         <item quantity="few">أيام مكتملة</item>
         <item quantity="many">يومًا مكتملًا</item>
         <item quantity="other">يوم مكتمل</item>
     </plurals>
     <plurals name="lobby_vol_stat_nights_to_go">
-        <item quantity="zero">يوم متبقٍ</item>
+        <item quantity="zero">أيام متبقية</item>
         <item quantity="one">يوم متبقٍ</item>
-        <item quantity="two">يومان متبقيان</item>
+        <item quantity="two">أيام متبقية</item>
         <item quantity="few">أيام متبقية</item>
         <item quantity="many">يومًا متبقيًا</item>
         <item quantity="other">يوم متبقٍ</item>
@@ -479,13 +479,13 @@
     <string name="lobby_vol_a_night_missed">لم يكتمل أحد الأيام.</string>
     <string name="lobby_vol_closed_chip">أُغلق المكان</string>
     <string name="lobby_vol_closed_title">أُغلق مكانك التطوعي في %1$s</string>
-    <string name="lobby_vol_closed_line">عاد تطبيق إلى الجولة. ستحصل على مقابل الأيام التي أكملتها.</string>
+    <string name="lobby_vol_closed_line">عاد تطبيق إلى الجولة. ستحصل على مكافأة الأيام التي أكملتها.</string>
     <string name="lobby_vol_removed_title">أخرجك فريق TestTrack من %1$s</string>
     <string name="lobby_vol_left_chip">غادرت</string>
     <string name="lobby_vol_left_title">غادرت %1$s</string>
-    <string name="lobby_vol_nights_paid">ستحصل على مقابل الأيام التي أكملتها.</string>
+    <string name="lobby_vol_nights_paid">ستحصل على مكافأة الأيام التي أكملتها.</string>
     <string name="lobby_vol_find_another">البحث عن مجموعة أخرى</string>
-    <string name="lobby_vol_one_miss">يخرج المتطوع بعد يوم فائت واحد، فلا يمكن لـ %1$s أن تعيدك.</string>
+    <string name="lobby_vol_one_miss">يخرج المتطوع بعد يوم فائت واحد، لذلك لا يمكنك العودة إلى %1$s.</string>
     <string name="lobby_vol_not_again">لا يمكنك التطوع في %1$s مرة أخرى.</string>
     <string name="lobby_vol_tile_ended">لم تعد متطوعًا هنا</string>
     <plurals name="lobby_vol_tile_paid">

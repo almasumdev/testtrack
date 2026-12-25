@@ -12,10 +12,10 @@
     <string name="run_tile_left">خرج من الجولة</string>
     <string name="run_tile_left_why">لم يعد عليك اختبار هذا التطبيق.</string>
     <string name="run_tile_reported_not_installed">أُبلغ عنه، غير مثبت</string>
-    <string name="run_tile_reported_needs_play">أُبلغ عنه، يلزم نسخة Play</string>
+    <string name="run_tile_reported_needs_play">أُبلغ عنه، تلزم نسخة Play</string>
     <string name="run_tile_reported_needs_update">أُبلغ عنه، يلزم تحديث</string>
     <string name="run_tile_reported_tonight">أبلغت عنه اليوم</string>
-    <string name="run_tile_play_required">يلزم نسخة Play</string>
+    <string name="run_tile_play_required">تلزم نسخة Play</string>
     <string name="run_tile_not_installed">غير مثبت</string>
     <string name="run_tile_outside_play">ثُبتت هذه النسخة من خارج Google Play. ثبّت نسخة Google Play حتى يُحتسب اختبارك.</string>
     <string name="run_tile_update_required">التحديث مطلوب</string>
@@ -26,13 +26,13 @@
     <string name="run_tile_upload_late_why">لقطة الشاشة محفوظة على هاتفك وتنتظر منذ أكثر من 3 ساعات. أعد محاولة الرفع لإتمام هذا الاختبار.</string>
     <string name="run_tile_upload_failed_why">لقطة الشاشة محفوظة على هاتفك. أعد المحاولة لإتمام هذا الاختبار.</string>
     <string name="run_tile_upload_going_why">يُحتسب هذا الاختبار بعد اكتمال الرفع.</string>
-    <string name="run_tile_shot_needed">يلزم لقطة شاشة</string>
+    <string name="run_tile_shot_needed">تلزم لقطة شاشة</string>
     <string name="run_shot_saved_why">حفظنا وقتك في التطبيق. أضف لقطة شاشة منه ليُحتسب هذا الاختبار.</string>
     <string name="run_tile_opened">فتحته اليوم</string>
     <string name="run_tile_optional">اختياري اليوم</string>
     <string name="run_tile_ready">جاهز للاختبار</string>
     <string name="run_tile_feedback_overdue">تأخرت الملاحظات</string>
-    <string name="run_tile_feedback_why">أرسل ملاحظات خاصة على Google Play حتى يُحتسب اختبارك.</string>
+    <string name="run_tile_feedback_why">أرسل ملاحظات خاصة على Google Play أولًا حتى يُحتسب اختبارك.</string>
     <string name="run_tile_feedback_sent">تم إرسال الملاحظات</string>
     <string name="run_tile_picture_not_sent">لم تُرسل الصورة</string>
     <string name="run_tile_picture_retry_why">صورة ملاحظاتك محفوظة على هاتفك. أعد المحاولة لإرسالها.</string>
@@ -79,8 +79,8 @@
     <!-- A newer version of an app is out. -->
     <string name="run_update_named_now">نشر %1$s الإصدار %2$s. لم يعد فتح النسخة القديمة يُحتسب، فحدّثها قبل فتحها.</string>
     <string name="run_update_new_now">نشر %1$s إصدارًا جديدًا. لم يعد فتح النسخة القديمة يُحتسب، فحدّثها قبل فتحها.</string>
-    <string name="run_update_named_until">نشر %1$s الإصدار %2$s. تظل نسختك محتسبة حتى %3$s، وبعدها يُحتسب الجديد فقط.</string>
-    <string name="run_update_new_until">نشر %1$s إصدارًا جديدًا. تظل نسختك محتسبة حتى %2$s، وبعدها يُحتسب الجديد فقط.</string>
+    <string name="run_update_named_until">نشر %1$s الإصدار %2$s. تظل نسختك محتسبة حتى %3$s، وبعدها يُحتسب الإصدار الجديد فقط.</string>
+    <string name="run_update_new_until">نشر %1$s إصدارًا جديدًا. تظل نسختك محتسبة حتى %2$s، وبعدها يُحتسب الإصدار الجديد فقط.</string>
 
     <!-- Used in more than one place below. -->
     <string name="run_view_crew">عرض المجموعة</string>
@@ -101,9 +101,9 @@
     <string name="run_summary_tonight">اليوم</string>
     <string name="run_summary_guide">دليل اليوم</string>
     <plurals name="run_summary_left_caption">
-        <item quantity="zero">تطبيق متبقٍ اليوم</item>
+        <item quantity="zero">تطبيقات متبقية اليوم</item>
         <item quantity="one">تطبيق متبقٍ اليوم</item>
-        <item quantity="two">تطبيقان متبقيان اليوم</item>
+        <item quantity="two">تطبيقات متبقية اليوم</item>
         <item quantity="few">تطبيقات متبقية اليوم</item>
         <item quantity="many">تطبيقًا متبقيًا اليوم</item>
         <item quantity="other">تطبيق متبقٍ اليوم</item>
@@ -426,19 +426,19 @@
     <string name="run_tools_play_has">على Play: %1$s</string>
     <string name="run_tools_play_and_crew">على Play: %1$s، لدى المجموعة: %2$s</string>
     <string name="run_tools_update">تحديث</string>
-    <string name="run_tools_notify">إشعارهم</string>
-    <string name="run_tools_down">متوقف اليوم</string>
-    <string name="run_tools_down_on">مفعّل اليوم</string>
-    <string name="run_tools_down_none">لم يبقَ شيء</string>
-    <string name="run_tools_down_turn_on">تفعيل</string>
-    <string name="run_tools_update_explain">«تحديث» يخبر مجموعتك بوجود إصدار أحدث على Google Play، وأمامهم 24 ساعة لتثبيته.</string>
+    <string name="run_tools_notify">إعلامهم</string>
+    <string name="run_tools_down">لا يعمل اليوم</string>
+    <string name="run_tools_down_on">أُعلمت المجموعة</string>
+    <string name="run_tools_down_none">لم تبقَ مرات</string>
+    <string name="run_tools_down_turn_on">إعلام</string>
+    <string name="run_tools_update_explain">اضغط على «تحديث» لتخبر مجموعتك بوجود إصدار أحدث على Google Play. أمام الأعضاء 24 ساعة لتثبيته.</string>
     <plurals name="run_tools_down_explain">
-        <item quantity="zero">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
-        <item quantity="one">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
-        <item quantity="two">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
-        <item quantity="few">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
-        <item quantity="many">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
-        <item quantity="other">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
+        <item quantity="zero">اختر «لا يعمل اليوم» إذا تعطّل تطبيقك، فلا يضطر أحد إلى فتحه اليوم. المسموح في كل جولة: %1$d.</item>
+        <item quantity="one">اختر «لا يعمل اليوم» إذا تعطّل تطبيقك، فلا يضطر أحد إلى فتحه اليوم. المسموح مرة واحدة في كل جولة.</item>
+        <item quantity="two">اختر «لا يعمل اليوم» إذا تعطّل تطبيقك، فلا يضطر أحد إلى فتحه اليوم. المسموح مرتان في كل جولة.</item>
+        <item quantity="few">اختر «لا يعمل اليوم» إذا تعطّل تطبيقك، فلا يضطر أحد إلى فتحه اليوم. المسموح %1$d مرات في كل جولة.</item>
+        <item quantity="many">اختر «لا يعمل اليوم» إذا تعطّل تطبيقك، فلا يضطر أحد إلى فتحه اليوم. المسموح %1$d مرة في كل جولة.</item>
+        <item quantity="other">اختر «لا يعمل اليوم» إذا تعطّل تطبيقك، فلا يضطر أحد إلى فتحه اليوم. المسموح %1$d مرة في كل جولة.</item>
     </plurals>
 
     <!-- The sheet of one app in a crew. -->
@@ -545,11 +545,11 @@
     <string name="run_vote_play_first">ثبّت %1$s من Google Play أولًا. النسخة من أي مصدر آخر لا تُحتسب.</string>
     <string name="run_withdraw_unavailable">سحب البلاغ غير متاح بعد.</string>
     <plurals name="run_taken_out">
-        <item quantity="zero">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
-        <item quantity="one">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
-        <item quantity="two">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
-        <item quantity="few">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
-        <item quantity="many">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
-        <item quantity="other">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
+        <item quantity="zero">تم إخراج %1$s، واسترددت %2$d tix.</item>
+        <item quantity="one">تم إخراج %1$s، واسترددت %2$d tix.</item>
+        <item quantity="two">تم إخراج %1$s، واسترددت %2$d tix.</item>
+        <item quantity="few">تم إخراج %1$s، واسترددت %2$d tix.</item>
+        <item quantity="many">تم إخراج %1$s، واسترددت %2$d tix.</item>
+        <item quantity="other">تم إخراج %1$s، واسترددت %2$d tix.</item>
     </plurals>
 </resources>

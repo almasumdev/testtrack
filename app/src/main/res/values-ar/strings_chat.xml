@@ -12,7 +12,7 @@
     <string name="chat_closed_removed">هذه الدردشة مغلقة أمامك.</string>
     <string name="chat_closed_gone">حُذفت هذه الدردشة مع بيانات المجموعة.</string>
     <string name="chat_closed_out">تطبيقك خارج هذه الجولة، فيمكنك قراءة الدردشة دون الكتابة فيها.</string>
-    <string name="chat_paused">أوقف الفريق رسائلك في هذه الدردشة.</string>
+    <string name="chat_paused">أوقف فريق TestTrack رسائلك في هذه الدردشة.</string>
     <string name="chat_closed_ended">انتهت %1$s، فهذه الدردشة للقراءة فقط.</string>
     <string name="chat_closed_goes">ستُحذف مع بيانات المجموعة في %1$s.</string>
 
@@ -60,7 +60,7 @@
     <string name="chat_message_deleted">رسالة محذوفة</string>
     <string name="chat_you_blocked">حظرت هذا العضو.</string>
     <string name="chat_message_hidden">رسالة مخفية.</string>
-    <string name="chat_message_held">محجوبة حتى يراجعها الفريق.</string>
+    <string name="chat_message_held">محجوبة حتى يراجعها فريق TestTrack.</string>
     <string name="chat_team_badge">فريق TestTrack</string>
     <string name="chat_volunteer_tag">متطوع</string>
     <string name="chat_go_to_message">الانتقال إلى الرسالة</string>
@@ -224,7 +224,7 @@
     <!-- Reporting a message or a member. -->
     <string name="chat_report_title_person">الإبلاغ عن %1$s</string>
     <string name="chat_report_title_message">الإبلاغ عن هذه الرسالة</string>
-    <string name="chat_report_body">يقرأ الفريق كل بلاغ، وعادة خلال يوم. لا يعرف العضو من أبلغ عنه.</string>
+    <string name="chat_report_body">يقرأ فريق TestTrack كل بلاغ، وعادة خلال يوم. لا يعرف العضو من أبلغ عنه.</string>
     <string name="chat_report">إبلاغ</string>
     <string name="chat_report_note_required">ما الذي حدث</string>
     <string name="chat_report_note_optional">أضف ملاحظة (اختياري)</string>
@@ -234,7 +234,7 @@
     <string name="chat_report_reason_sexual">محتوى جنسي أو عنيف</string>
     <string name="chat_report_reason_private">ينشر بيانات خاصة لشخص ما</string>
     <string name="chat_report_reason_scam">احتيال أو خدعة للحصول على tix</string>
-    <string name="chat_report_thanks">شكرًا. سيطّلع الفريق عليه.</string>
+    <string name="chat_report_thanks">شكرًا. سيطّلع فريق TestTrack عليه.</string>
     <string name="chat_report_not_blocked">وصلنا بلاغك، لكن تعذّر الحظر. حاول مرة أخرى.</string>
 
     <!-- Blocking a member. -->
@@ -276,7 +276,7 @@
     <string name="chat_editor_cancel_crop">إلغاء القص</string>
     <string name="chat_editor_done_crop">إنهاء القص</string>
     <string name="chat_editor_turn">تدوير ربع دورة</string>
-    <string name="chat_editor_crop_free">حر</string>
+    <string name="chat_editor_crop_free">قص حر</string>
     <string name="chat_editor_pick_colour">اختيار هذا اللون</string>
     <string name="chat_editor_caption_hint">أضف تعليقًا...</string>
     <string name="chat_editor_not_ready">تعذّر تجهيز الصورة. حاول مرة أخرى.</string>
@@ -342,10 +342,10 @@
     <string name="chat_waiting_ask_feedback">طلب ملاحظات</string>
     <string name="chat_waiting_heading">مراجعات تطبيقاتك</string>
     <string name="chat_waiting_reviewer">مراجِع</string>
-    <string name="chat_waiting_note_live">%1$s، تطبيق منشور</string>
-    <string name="chat_waiting_note_test">%1$s، اختبار مغلق</string>
-    <string name="chat_waiting_note_live_time">%1$s، تطبيق منشور، %2$s</string>
-    <string name="chat_waiting_note_test_time">%1$s، اختبار مغلق، %2$s</string>
+    <string name="chat_waiting_note_live">تطبيق منشور، %1$s</string>
+    <string name="chat_waiting_note_test">اختبار مغلق، %1$s</string>
+    <string name="chat_waiting_note_live_time">تطبيق منشور، %1$s، %2$s</string>
+    <string name="chat_waiting_note_test_time">اختبار مغلق، %1$s، %2$s</string>
     <string name="chat_waiting_for_you">بانتظارك</string>
 
     <!-- One review's page. -->

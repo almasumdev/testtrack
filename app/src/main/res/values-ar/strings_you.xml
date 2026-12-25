@@ -40,7 +40,7 @@
     <string name="you_badge_level">المستوى %1$d، نقاط الخبرة %2$d من %3$d</string>
     <string name="you_hud_level">المستوى %1$d</string>
     <string name="you_hud_filling">مفتوحة الآن: %1$s</string>
-    <string name="you_hud_exp_to_level">باقي %1$d XP للمستوى %2$d</string>
+    <string name="you_hud_exp_to_level">بقي %1$d XP للمستوى %2$d</string>
     <string name="you_hud_exp">%1$d XP</string>
     <string name="you_hud_signed_in">مسجّل الدخول</string>
     <plurals name="you_hud_seats_taken">
@@ -68,7 +68,7 @@
     <string name="you_signed_out_title">سجّل الدخول لرؤية ملفك</string>
     <string name="you_signed_out_body">نقاطك وترتيبك وكل تطبيق فتحته، محفوظة لك.</string>
     <string name="you_sign_out_title">تسجيل الخروج؟</string>
-    <string name="you_sign_out_body">تبقى مجموعاتك ومراجعاتك وtix في حسابك.</string>
+    <string name="you_sign_out_body">تبقى مجموعاتك ومراجعاتك ورصيدك من tix في حسابك.</string>
     <string name="you_member_since">منذ %1$s</string>
     <string name="you_local_time">توقيت %1$s</string>
 
@@ -79,25 +79,25 @@
     <string name="you_record_ranks_later">سيعود الترتيب في تحديث لاحق.</string>
     <string name="you_record_points">النقاط</string>
     <plurals name="you_record_apps_opened">
-        <item quantity="zero">تطبيق مفتوح</item>
+        <item quantity="zero">تطبيقات مفتوحة</item>
         <item quantity="one">تطبيق مفتوح</item>
-        <item quantity="two">تطبيقان مفتوحان</item>
+        <item quantity="two">تطبيقات مفتوحة</item>
         <item quantity="few">تطبيقات مفتوحة</item>
         <item quantity="many">تطبيقًا مفتوحًا</item>
         <item quantity="other">تطبيق مفتوح</item>
     </plurals>
     <plurals name="you_record_reviews_accepted">
-        <item quantity="zero">مراجعة مقبولة</item>
+        <item quantity="zero">مراجعات مقبولة</item>
         <item quantity="one">مراجعة مقبولة</item>
-        <item quantity="two">مراجعتان مقبولتان</item>
+        <item quantity="two">مراجعات مقبولة</item>
         <item quantity="few">مراجعات مقبولة</item>
         <item quantity="many">مراجعة مقبولة</item>
         <item quantity="other">مراجعة مقبولة</item>
     </plurals>
     <plurals name="you_record_crews_running">
-        <item quantity="zero">مجموعة جارية</item>
+        <item quantity="zero">مجموعات جارية</item>
         <item quantity="one">مجموعة جارية</item>
-        <item quantity="two">مجموعتان جاريتان</item>
+        <item quantity="two">مجموعات جارية</item>
         <item quantity="few">مجموعات جارية</item>
         <item quantity="many">مجموعة جارية</item>
         <item quantity="other">مجموعة جارية</item>
@@ -131,9 +131,9 @@
     <string name="you_theme_system">النظام</string>
     <string name="you_theme_light">فاتح</string>
     <string name="you_theme_dark">داكن</string>
-    <string name="you_group_title">مجموعة المختبرين</string>
+    <string name="you_group_title">مجموعة Google</string>
     <string name="you_group_joined_line">يمكن لأصحاب التطبيقات إضافتك للاختبار</string>
-    <string name="you_group_join_line">انضم ليتمكن أصحاب التطبيقات من إضافتك</string>
+    <string name="you_group_join_line">انضم إليها ليتمكن أصحاب التطبيقات من إضافتك</string>
     <string name="you_group_joined">منضم</string>
     <string name="you_group_join">انضمام</string>
     <string name="you_notifications_title">الإشعارات</string>

@@ -5,7 +5,7 @@
     <string name="sys_account_deleted_title">حُذف هذا الحساب</string>
     <string name="sys_account_deleted_body">راسل الدعم لاستعادته.</string>
     <string name="sys_not_configured">لم يتم الإعداد. انسخ local.properties.example إلى local.properties، وأضف المفاتيح ثم أعد البناء.</string>
-    <string name="sys_request_on_circle">طلبك الآن على Circle.</string>
+    <string name="sys_request_on_circle">طلبك الآن في Circle.</string>
 
     <!-- Sign-in sheet: titles. -->
     <string name="sys_signin_start_title">تسجيل الدخول إلى TestTrack</string>
@@ -17,7 +17,7 @@
     <string name="sys_signin_done_title">تم تسجيل الدخول</string>
 
     <!-- Sign-in sheet: lines and buttons. -->
-    <string name="sys_signin_start_why">تُحفظ مجموعاتك وتطبيقاتك وtix في حسابك، فتجدها على أي هاتف تسجّل الدخول منه.</string>
+    <string name="sys_signin_start_why">تُحفظ مجموعاتك وتطبيقاتك ورصيدك من tix في حسابك، فتجدها على أي هاتف تسجّل الدخول منه.</string>
     <string name="sys_continue_google">المتابعة باستخدام Google</string>
     <string name="sys_signin_testers_note">يربط Google Play المختبرين بحساباتهم في Google.</string>
     <string name="sys_signin_working_why">يستغرق هذا ثوانيَ.</string>
@@ -68,56 +68,56 @@
 
     <!-- Reminder rows. -->
     <string name="sys_remind_turn_on_title">فعّل التذكيرات</string>
-    <string name="sys_remind_turn_on_why">عند بقاء تطبيقات الساعة 8 مساءً</string>
+    <string name="sys_remind_turn_on_why">نذكّرك 8 مساءً إن بقيت تطبيقات</string>
     <string name="sys_remind_turn_on">تفعيل</string>
     <string name="sys_remind_off_title">التذكيرات متوقفة</string>
     <string name="sys_remind_off_why">متوقفة من إعدادات أندرويد</string>
     <string name="sys_remind_settings">الإعدادات</string>
 
     <!-- Testers group sheet: titles. -->
-    <string name="sys_group_title_checking">جارٍ فحص مجموعة المختبرين</string>
-    <string name="sys_group_title_join">انضم إلى مجموعة المختبرين</string>
-    <string name="sys_group_title_joined">أنت في مجموعة المختبرين</string>
-    <string name="sys_group_title_still_out">لست في المجموعة بعد</string>
-    <string name="sys_group_title_failed">تعذّر فحص المجموعة</string>
+    <string name="sys_group_title_checking">جارٍ فحص مجموعة Google</string>
+    <string name="sys_group_title_join">انضم إلى مجموعة Google</string>
+    <string name="sys_group_title_joined">أنت في مجموعة Google</string>
+    <string name="sys_group_title_still_out">لست في مجموعة Google بعد</string>
+    <string name="sys_group_title_failed">تعذّر فحص مجموعة Google</string>
 
     <!-- Testers group sheet: lines. -->
-    <string name="sys_group_checking_why">المراجعات واختبار المجموعة يتطلبانها. يستغرق هذا ثوانيَ.</string>
-    <string name="sys_group_join_why">يشارك أصحاب التطبيقات اختباراتهم المغلقة مع هذه المجموعة. انضم إليها مرة واحدة وستتمكن من تثبيتها من Google Play.</string>
-    <string name="sys_group_joined_why">صارت المراجعات واختبار المجموعة متاحة لك.</string>
+    <string name="sys_group_checking_why">تحتاج إليها لكتابة المراجعات وللاختبار مع مجموعتك. يستغرق هذا ثوانيَ.</string>
+    <string name="sys_group_join_why">يشارك أصحاب التطبيقات اختباراتهم المغلقة مع مجموعة Google هذه. انضم إليها مرة واحدة لتتمكن من تثبيت تطبيقاتهم من Google Play.</string>
+    <string name="sys_group_joined_why">يمكنك الآن كتابة المراجعات والاختبار مع مجموعة من المطورين.</string>
     <string name="sys_group_still_out_why">قد يستغرق Google دقيقة أو دقيقتين بعد ضغطك على «الانضمام إلى المجموعة». إذا ظلت النتيجة «لا»، فتحقق من هذين الأمرين.</string>
     <string name="sys_group_still_in">إذا كنت قد انضممت، فما زلت عضوًا.</string>
 
     <!-- Testers group sheet: account row. -->
     <string name="sys_group_this_account">حساب Google هذا</string>
     <string name="sys_group_status_checking">جارٍ الفحص</string>
-    <string name="sys_group_status_out">ليس في المجموعة بعد</string>
-    <string name="sys_group_status_in">في مجموعة المختبرين</string>
+    <string name="sys_group_status_out">ليس في مجموعة Google بعد</string>
+    <string name="sys_group_status_in">في مجموعة Google</string>
     <string name="sys_group_status_checked">تم الفحص الآن</string>
     <string name="sys_group_status_failed">تعذّر الفحص</string>
 
     <!-- Testers group sheet: buttons. -->
     <string name="sys_not_now">ليس الآن</string>
     <string name="sys_group_button_checking">جارٍ الفحص</string>
-    <string name="sys_group_open">فتح المجموعة</string>
+    <string name="sys_group_open">فتح مجموعة Google</string>
     <string name="sys_group_already_joined">انضممت بالفعل</string>
     <string name="sys_group_check_again">إعادة الفحص</string>
-    <string name="sys_group_open_again">فتح المجموعة من جديد</string>
+    <string name="sys_group_open_again">فتح مجموعة Google من جديد</string>
 
     <!-- Testers group sheet: steps. -->
-    <string name="sys_group_step_open">افتح المجموعة بهذا الحساب</string>
+    <string name="sys_group_step_open">افتح مجموعة Google بهذا الحساب</string>
     <string name="sys_group_step_join">اضغط على [b]الانضمام إلى المجموعة[/b]</string>
     <string name="sys_group_step_join_note">بعد الانضمام قد يقول Google إنك لا تستطيع رؤية المشاركات. هذا طبيعي، فأنت منضم.</string>
     <string name="sys_group_step_return">ارجع إلى هنا وسنفحص من جديد</string>
-    <string name="sys_group_hint_account">ظهر حساب مختلف؟</string>
+    <string name="sys_group_hint_account">ظهر لك حساب مختلف؟</string>
     <string name="sys_group_hint_account_answer">بدّل إلى هذا الحساب من الأعلى ثم انضم</string>
 
     <!-- Testers group check: why it failed. -->
-    <string name="sys_group_offline">تعذّر فحص مجموعة المختبرين. تحقق من اتصالك وحاول مرة أخرى.</string>
-    <string name="sys_group_check_failed">تعذّر فحص مجموعة المختبرين. حاول مرة أخرى.</string>
+    <string name="sys_group_offline">تعذّر فحص مجموعة Google. تحقق من اتصالك وحاول مرة أخرى.</string>
+    <string name="sys_group_check_failed">تعذّر فحص مجموعة Google. حاول مرة أخرى.</string>
 
     <!-- How to add the testers group in Play Console. -->
-    <string name="sys_howto_title">إضافة مجموعة المختبرين</string>
+    <string name="sys_howto_title">إضافة مجموعة Google</string>
     <string name="sys_howto_step_open">افتح «الاختبار المغلق» في Play Console</string>
     <string name="sys_howto_step_track">افتح مسارك، ثم علامة التبويب «المختبرون»</string>
     <string name="sys_howto_step_paste">اختر «مجموعات Google»، والصق العنوان ثم احفظ</string>
@@ -133,7 +133,7 @@
     <!-- Error lines. -->
     <string name="sys_error_no_connection">تعذّر الاتصال بخادم TestTrack. تحقق من الاتصال.</string>
     <string name="sys_error_signin_not_completed">لم يكتمل تسجيل الدخول.</string>
-    <string name="sys_error_google_no_account">لم يكن لدى Google حساب جاهز. حاول مرة أخرى.</string>
+    <string name="sys_error_google_no_account">لم يجد Google حسابًا جاهزًا. حاول مرة أخرى.</string>
     <string name="sys_error_google_unfinished">لم يتمكن Google من إتمام تسجيل الدخول. حاول مرة أخرى.</string>
     <string name="sys_error_google_refused">رفض Google تسجيل الدخول. حاول مرة أخرى بعد قليل.</string>
     <string name="sys_error_generic">حدث خطأ ما. حاول بعد قليل.</string>
@@ -166,18 +166,18 @@
     <string name="sys_feedback_accepts_in_day">تُقبل تلقائيًا بعد يوم إذا لم تفحصها.</string>
     <string name="sys_feedback_soon_title">مراجعة %1$s ستُقبل تلقائيًا قريبًا</string>
     <string name="sys_feedback_soon_title_yours">مراجعة تطبيقك ستُقبل تلقائيًا قريبًا</string>
-    <string name="sys_feedback_soon_body">بعد %1$d س تقريبًا تُقبل ويُدفع المقابل. افحصها الآن إن كان فيها خطأ.</string>
+    <string name="sys_feedback_soon_body">بعد %1$d س تقريبًا تُقبل وتُدفع المكافأة. افحصها الآن إن كان فيها خطأ.</string>
 
     <!-- Notifications to a reviewer. -->
     <string name="sys_feedback_accepted">قُبلت مراجعتك لتطبيق %1$s</string>
     <string name="sys_feedback_accepted_unnamed">قُبلت مراجعتك للتطبيق</string>
     <plurals name="sys_feedback_tix_yours">
-        <item quantity="zero">+%1$d tix صارت لك.</item>
-        <item quantity="one">+%1$d tix صارت لك.</item>
-        <item quantity="two">+%1$d tix صارت لك.</item>
-        <item quantity="few">+%1$d tix صارت لك.</item>
-        <item quantity="many">+%1$d tix صارت لك.</item>
-        <item quantity="other">+%1$d tix صارت لك.</item>
+        <item quantity="zero">أُضيف إلى رصيدك %1$d tix.</item>
+        <item quantity="one">أُضيف إلى رصيدك %1$d tix.</item>
+        <item quantity="two">أُضيف إلى رصيدك %1$d tix.</item>
+        <item quantity="few">أُضيف إلى رصيدك %1$d tix.</item>
+        <item quantity="many">أُضيف إلى رصيدك %1$d tix.</item>
+        <item quantity="other">أُضيف إلى رصيدك %1$d tix.</item>
     </plurals>
     <string name="sys_feedback_refused">رُفضت مراجعتك لتطبيق %1$s</string>
     <string name="sys_feedback_refused_unnamed">رُفضت مراجعتك للتطبيق</string>
@@ -185,15 +185,15 @@
     <string name="sys_feedback_answer_once">يمكنك الرد مرة واحدة.</string>
     <string name="sys_feedback_then_team">ثم يقرر فريق TestTrack.</string>
     <string name="sys_feedback_team_deciding">فريق TestTrack يقرر.</string>
-    <string name="sys_feedback_unpaid">لم يُدفع مقابل مراجعتك لتطبيق %1$s</string>
-    <string name="sys_feedback_unpaid_unnamed">لم يُدفع مقابل مراجعتك للتطبيق</string>
+    <string name="sys_feedback_unpaid">لم تُدفع مكافأة مراجعتك لتطبيق %1$s</string>
+    <string name="sys_feedback_unpaid_unnamed">لم تُدفع مكافأة مراجعتك للتطبيق</string>
     <string name="sys_feedback_no_screenshot">لم تصل لقطة شاشة جديدة في الوقت.</string>
     <string name="sys_feedback_sided">أيّد فريق TestTrack المطور</string>
-    <string name="sys_feedback_unpaid_line">لم يُدفع مقابل مراجعتك لتطبيق %1$s.</string>
-    <string name="sys_feedback_unpaid_line_unnamed">لم يُدفع مقابل مراجعتك للتطبيق.</string>
+    <string name="sys_feedback_unpaid_line">لم تُدفع مكافأة مراجعتك لتطبيق %1$s.</string>
+    <string name="sys_feedback_unpaid_line_unnamed">لم تُدفع مكافأة مراجعتك للتطبيق.</string>
     <string name="sys_feedback_ran_out">انتهت مهلة مراجعتك لتطبيق %1$s</string>
     <string name="sys_feedback_ran_out_unnamed">انتهت مهلة مراجعتك للتطبيق</string>
-    <string name="sys_feedback_ran_out_visit">لم تُرسل خلال أربعة أيام من زيارتك الأولى، فعاد المكان متاحًا.</string>
+    <string name="sys_feedback_ran_out_visit">لم تُرسل خلال أربعة أيام من زيارتك الأولى، فأصبح المكان متاحًا لغيرك.</string>
     <string name="sys_feedback_ran_out_three_days">بقيت دون إتمام ثلاثة أيام، فعاد المكان متاحًا.</string>
     <string name="sys_feedback_ran_out_day">بقيت دون إتمام يومًا، فعاد المكان متاحًا.</string>
 
@@ -250,7 +250,7 @@
     <string name="sys_round_sharing_stopped">توقفت مشاركة الشاشة. اضغط على «فتح الكل» للمتابعة.</string>
     <string name="sys_round_usage_off">الوصول إلى بيانات الاستخدام متوقف. فعّله ثم اضغط على «فتح الكل».</string>
     <string name="sys_round_not_opening">التطبيقات لا تُفتح من المؤقت. اضغط على «فتح الكل» للمحاولة من جديد.</string>
-    <string name="sys_round_offline">تعذّر الاتصال بخادم TestTrack فتوقف الفتح. اضغط على «فتح الكل» عند عودة الاتصال.</string>
+    <string name="sys_round_offline">تعذّر الاتصال بخادم TestTrack، فتوقف فتح التطبيقات. اضغط على «فتح الكل» عند عودة الاتصال.</string>
     <string name="sys_round_new_night">بدأ يوم جديد. اضغط على «فتح الكل» من جديد.</string>
     <plurals name="sys_round_missing">
         <item quantity="zero">لا صور ناقصة (%1$d).</item>
@@ -272,7 +272,7 @@
     <!-- The small floating control over a tested app. -->
     <string name="sys_dock_sign_in">الدخول</string>
     <string name="sys_dock_username">المستخدم</string>
-    <string name="sys_dock_password">كلمة السر</string>
+    <string name="sys_dock_password">كلمة المرور</string>
     <string name="sys_dock_also">أيضًا</string>
     <string name="sys_dock_filled">أُدخل</string>
     <string name="sys_dock_copied">تم النسخ</string>

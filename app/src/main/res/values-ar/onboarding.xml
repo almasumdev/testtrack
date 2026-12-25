@@ -11,14 +11,14 @@
     <string name="intro_together_body">يطلب Google Play من المطورين الجدد 12 مختبرًا على مدى 14 يومًا. هنا تختبر تطبيقات مطورين آخرين وهم يختبرون تطبيقك، دون أي مقابل مادي.</string>
     <string name="intro_feedback_label">الملاحظات</string>
     <string name="intro_feedback_title">ملاحظات من مستخدمين حقيقيين مجانًا</string>
-    <string name="intro_feedback_body">أشخاص حقيقيون يستخدمون تطبيقك ويكتبون ملاحظاتهم على Google Play حول ما تريد معرفته. الدفع برصيد tix، لا بالمال.</string>
+    <string name="intro_feedback_body">يستخدم أشخاص حقيقيون تطبيقك ويكتبون ملاحظاتهم على Google Play عمّا تريد معرفته. تدفع من رصيد tix، لا بالمال.</string>
     <string name="intro_progress_label">14 يومًا في مجموعة</string>
     <string name="intro_progress_title">دقائق قليلة كل يوم، دون تكلفة</string>
-    <string name="intro_progress_body">في مجموعة من 15، يفتح كل عضو تطبيقات الآخرين كل يوم لمدة 14 يومًا.</string>
+    <string name="intro_progress_body">في مجموعتك 15 عضوًا، وكل عضو يفتح تطبيقات الآخرين كل يوم لمدة 14 يومًا.</string>
     <string name="intro_share_label">أضف تطبيقك</string>
     <string name="intro_share_title">يكفي رابط واحد</string>
     <string name="intro_share_body">الصق رابط تطبيقك على Google Play أو اسم الحزمة، ثم احجز مقعدًا في مجموعة أو اطلب ملاحظات.</string>
-    <string name="intro_explore_label">دون حساب</string>
+    <string name="intro_explore_label">لا يلزم حساب</string>
     <string name="intro_explore_title">ألقِ نظرة أولًا</string>
     <string name="intro_explore_body">تعرّف على طريقة عمل المجموعات والملاحظات. لا تحتاج إلى حساب ولا تدفع شيئًا.</string>
 </resources>

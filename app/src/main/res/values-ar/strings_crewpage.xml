@@ -19,7 +19,7 @@
         <item quantity="many">بقي %1$d مقعدًا</item>
         <item quantity="other">بقي %1$d مقعد</item>
     </plurals>
-    <string name="cpage_standing_filling">تكتمل: %1$d من %2$d</string>
+    <string name="cpage_standing_filling">انضم %1$d من %2$d</string>
     <string name="cpage_standing_nights_done">انتهت أيامك</string>
     <string name="cpage_standing_day">اليوم %1$d من %2$d</string>
     <plurals name="cpage_standing_finished">
@@ -44,7 +44,7 @@
     <string name="cpage_not_now">ليس الآن</string>
     <string name="cpage_feedback_use_saved">لقطة محفوظة</string>
     <string name="cpage_feedback_step_start">اضغط على «بدء» واسمح بمشاركة الشاشة.</string>
-    <string name="cpage_feedback_step_write">في Google Play، اضغط على «إرسال ملاحظات خاصة» واكتبها.</string>
+    <string name="cpage_feedback_step_write">في Google Play، اضغط على زر إرسال الملاحظات الخاصة إلى المطوّر واكتبها.</string>
     <string name="cpage_feedback_step_camera">قبل الإرسال، اضغط على زر الكاميرا المستدير.</string>
     <string name="cpage_feedback_hide">عدم العرض مرة أخرى</string>
     <string name="cpage_send">إرسال</string>
@@ -56,38 +56,38 @@
     <string name="cpage_update_not_installed">ثبّت تطبيقك من Google Play على هذا الهاتف أولًا. أنت مشترك في اختباره المغلق، فهو متاح لك هناك.</string>
     <string name="cpage_update_sideloaded">ثبّت الإصدار الجديد من Google Play على هذا الهاتف أولًا. النسخة من Android Studio أو من ملف لا تُحتسب.</string>
     <string name="cpage_update_not_newer">هذا الإصدار لدى المجموعة بالفعل. انشر إصدارًا أحدث على Google Play، وثبّته منه على هذا الهاتف، ثم اضغط على «تحديث».</string>
-    <string name="cpage_update_told">تم إخبار المجموعة. أمامهم 24 ساعة للتحديث.</string>
+    <string name="cpage_update_told">أخبرنا المجموعة. أمام الأعضاء 24 ساعة للتحديث.</string>
     <string name="cpage_feedback_already">توجد صورة ملاحظات لهذا التطبيق بالفعل.</string>
 
     <!-- Marking the app down for one night. -->
-    <string name="cpage_down_title">إعلان توقف تطبيقك اليوم؟</string>
-    <string name="cpage_down_body">لن يكون على أحد فتحه اليوم، لكنك تخسر يومًا من أيام Google الـ 14. المسموح في كل جولة: %1$d.</string>
-    <string name="cpage_down_confirm">إعلان التوقف</string>
-    <string name="cpage_down_keep">إبقاؤه</string>
+    <string name="cpage_down_title">إعلام المجموعة بأن تطبيقك لا يعمل اليوم؟</string>
+    <string name="cpage_down_body">لن يُطلب من أحد فتحه اليوم، لكنك تخسر يومًا من الأيام الـ 14 التي يطلبها Google. عدد المرات المسموح في كل جولة: %1$d.</string>
+    <string name="cpage_down_confirm">إعلام المجموعة</string>
+    <string name="cpage_down_keep">إبقاؤه كما هو</string>
 
     <!-- Appeal sheet. -->
     <string name="cpage_appeal_title">طلب إعادة %1$s</string>
-    <string name="cpage_appeal_subtitle">أخبر الفريق بما حدث في الأيام التي فاتتك. يأتي الرد عادة خلال يوم.</string>
+    <string name="cpage_appeal_subtitle">أخبر فريق TestTrack بما حدث في الأيام التي فاتتك. يأتي الرد عادة خلال يوم.</string>
     <string name="cpage_appeal_field">ما الذي حدث</string>
 
     <!-- The owner's card when their app was taken out. -->
     <string name="cpage_out_again_chip">خرج مجددًا</string>
     <string name="cpage_out_asked_chip">طلبت إعادته</string>
     <string name="cpage_out_refused_chip">لم تتم إعادته</string>
-    <string name="cpage_out_missed_two">فاته يومان متتاليان.</string>
+    <string name="cpage_out_missed_two">فاتك يومان متتاليان.</string>
     <string name="cpage_out_again_title">خرج تطبيقك من هذه الجولة مرة أخرى</string>
-    <string name="cpage_out_again_line">أعاده الفريق مرة واحدة. %1$s ولا يمكن طلب إعادته مرة ثانية.</string>
+    <string name="cpage_out_again_line">أعاده فريق TestTrack مرة واحدة. %1$s ولا يمكن طلب إعادته مرة ثانية.</string>
     <string name="cpage_out_new_crew">إضافته إلى مجموعة جديدة</string>
     <string name="cpage_out_title">خرج تطبيقك من هذه الجولة</string>
     <string name="cpage_out_cannot_ask">لا يمكن طلب إعادته الآن.</string>
     <string name="cpage_out_can_ask_line">%1$s لن يفتحه أحد الآن، ولم يعد عليك فتح شيء هنا.</string>
     <string name="cpage_out_ask">طلب إعادته</string>
-    <string name="cpage_out_waiting_title">الفريق يراجع طلبك</string>
+    <string name="cpage_out_waiting_title">فريق TestTrack يراجع طلبك</string>
     <string name="cpage_out_waiting_line">سيصلك إشعار عند الرد، وعادة خلال يوم. وإلى ذلك الحين لا يمكنك إضافة تطبيق إلى مجموعة جديدة.</string>
     <string name="cpage_out_refused_title">تطبيقك يبقى خارج الجولة</string>
-    <string name="cpage_out_unanswered">انتهت الجولة قبل أن يرد الفريق.</string>
-    <string name="cpage_out_team_said">رد الفريق: %1$s</string>
-    <string name="cpage_out_hint">حدث خلل ما، كتعطل هاتفك مثلًا؟ أخبر الفريق بما حدث. وإذا رُفض طلبك، يمكنك إضافة التطبيق إلى مجموعة جديدة.</string>
+    <string name="cpage_out_unanswered">انتهت الجولة قبل أن يرد فريق TestTrack.</string>
+    <string name="cpage_out_team_said">رد فريق TestTrack: %1$s</string>
+    <string name="cpage_out_hint">حدث خلل ما، كتعطل هاتفك مثلًا؟ أخبر فريق TestTrack بما حدث. وإذا رُفض طلبك، يمكنك إضافة التطبيق إلى مجموعة جديدة.</string>
     <string name="cpage_out_you_wrote">كتبت: %1$s</string>
 
     <!-- Loading, for TalkBack. -->
@@ -119,14 +119,14 @@
     <string name="cpage_withdraw_body">سيعود %1$s إلى قائمة التطبيقات التي تختبرها اليوم.</string>
     <string name="cpage_withdraw_confirm">سحب</string>
     <string name="cpage_takeout_title">سحب %1$s؟</string>
-    <string name="cpage_takeout_free">أُضيف مجانًا، فلن يعود إليك أي tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</string>
+    <string name="cpage_takeout_free">أُضيف مجانًا، فلن تسترد أي tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</string>
     <plurals name="cpage_takeout_refund">
-        <item quantity="zero">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
-        <item quantity="one">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
-        <item quantity="two">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
-        <item quantity="few">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
-        <item quantity="many">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
-        <item quantity="other">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+        <item quantity="zero">تسترد %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+        <item quantity="one">تسترد %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+        <item quantity="two">تسترد %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+        <item quantity="few">تسترد %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+        <item quantity="many">تسترد %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+        <item quantity="other">تسترد %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
     </plurals>
     <string name="cpage_takeout_confirm">سحبه</string>
     <string name="cpage_takeout_keep">إبقاؤه</string>
@@ -140,7 +140,7 @@
         <item quantity="many">تحتفظ بـ %1$d tix التي كسبتها.</item>
         <item quantity="other">تحتفظ بـ %1$d tix التي كسبتها.</item>
     </plurals>
-    <string name="cpage_leave_running">لن تحصل على مقابل اليوم، ولن تتمكن من التطوع هنا مرة أخرى.</string>
+    <string name="cpage_leave_running">لن تحصل على مكافأة اليوم، ولن تتمكن من التطوع هنا مرة أخرى.</string>
     <string name="cpage_leave_confirm">مغادرة</string>
     <string name="cpage_leave_stay">البقاء</string>
     <string name="cpage_timer_title">إبقاء المؤقت على الشاشة؟</string>
@@ -311,8 +311,8 @@
     <string name="cpage_record_left_on_day">غادرت في اليوم %1$d</string>
     <string name="cpage_record_left">غادرت الجولة</string>
     <string name="cpage_record_out_day_reason">أُخرج في اليوم %1$d: %2$s</string>
-    <string name="cpage_record_out_team_reason">أخرجه الفريق: %1$s</string>
-    <string name="cpage_record_out_team">أخرجه الفريق</string>
+    <string name="cpage_record_out_team_reason">أخرجه فريق TestTrack: %1$s</string>
+    <string name="cpage_record_out_team">أخرجه فريق TestTrack</string>
     <string name="cpage_record_moved_to">نُقل إلى %1$s</string>
     <string name="cpage_record_moved_elsewhere">نُقل إلى مجموعة أخرى</string>
     <string name="cpage_record_crew_cancelled">أُلغيت المجموعة</string>
@@ -420,7 +420,7 @@
         <item quantity="many">استلام %1$d tix</item>
         <item quantity="other">استلام %1$d tix</item>
     </plurals>
-    <string name="cpage_record_prod_title">هل حصلت على الإصدار العلني؟</string>
+    <string name="cpage_record_prod_title">هل حصلت على إذن الإصدار العلني؟</string>
     <string name="cpage_record_prod_hint">أجب بعد أن يرد Google على طلبك.</string>
     <plurals name="cpage_record_reward">
         <item quantity="zero">+%1$d tix</item>
@@ -435,12 +435,12 @@
     <string name="cpage_record_open_crew">فتح %1$s</string>
     <string name="cpage_record_seat_moved">انتقل مقعدك معه، فلم يُخصم منك tix مرتين.</string>
     <plurals name="cpage_record_tix_back">
-        <item quantity="zero">عاد إليك %1$d tix.</item>
-        <item quantity="one">عاد إليك %1$d tix.</item>
-        <item quantity="two">عاد إليك %1$d tix.</item>
-        <item quantity="few">عاد إليك %1$d tix.</item>
-        <item quantity="many">عاد إليك %1$d tix.</item>
-        <item quantity="other">عاد إليك %1$d tix.</item>
+        <item quantity="zero">استرددت %1$d tix.</item>
+        <item quantity="one">استرددت %1$d tix.</item>
+        <item quantity="two">استرددت %1$d tix.</item>
+        <item quantity="few">استرددت %1$d tix.</item>
+        <item quantity="many">استرددت %1$d tix.</item>
+        <item quantity="other">استرددت %1$d tix.</item>
     </plurals>
     <plurals name="cpage_record_cleared_after">
         <item quantity="zero">تُمسح الأيام والمختبرون والصور عند انتهاء المجموعة. وتبقى النتيجة وقائمة التطبيقات.</item>
@@ -451,7 +451,7 @@
         <item quantity="other">تُمسح الأيام والمختبرون والصور بعد %1$d يوم من انتهاء المجموعة. وتبقى النتيجة وقائمة التطبيقات.</item>
     </plurals>
     <string name="cpage_record_cleared_after_some">تُمسح الأيام والمختبرون والصور بعد أيام قليلة من انتهاء المجموعة. وتبقى النتيجة وقائمة التطبيقات.</string>
-    <string name="cpage_record_new_crew">إضافته لمجموعة جديدة</string>
+    <string name="cpage_record_new_crew">إضافته إلى مجموعة جديدة</string>
     <plurals name="cpage_record_claimed">
         <item quantity="zero">استلمت %1$d tix</item>
         <item quantity="one">استلمت %1$d tix</item>
@@ -460,8 +460,8 @@
         <item quantity="many">استلمت %1$d tix</item>
         <item quantity="other">استلمت %1$d tix</item>
     </plurals>
-    <string name="cpage_record_prod_yes">حصلت على الإصدار العلني</string>
-    <string name="cpage_record_prod_no">لا إصدار علني بعد</string>
+    <string name="cpage_record_prod_yes">حصلت على إذن الإصدار العلني</string>
+    <string name="cpage_record_prod_no">لا إذن بالإصدار العلني بعد</string>
     <string name="cpage_record_prod_missed">دون إجابة</string>
 
     <!-- Uninstall all, on a finished crew. -->

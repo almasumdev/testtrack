@@ -12,9 +12,10 @@ Meaning of the source column: **Google** = the Arabic Play Console Help, **Andro
 | tester | مختبر، plural مختبرون / مختبرين | فاحص (inspector), مجرّب (vague), تيستر in writing. In search text write "12 مختبر", in app text the correct "12 مختبرًا" | Google [1][2] |
 | tester exchange | تبادل مختبرين | مقايضة المختبرين: sounds like barter | Play search in Egypt, see `aso-low-competition-2026-12.md` |
 | opt in | الاشتراك في الاختبار، الانضمام إلى الاختبار. For the 14 days: يبقى مشتركًا 14 يومًا متتالية | تفعيل الاشتراك, or bare اشتراك: reads as a paid subscription, so always say في الاختبار | Google [2]. Its formal wording is وافقوا على المشاركة [1] |
-| production access | الإصدار العلني. The request: طلب الإصدار العلني. First mention may add (Production access) | الوصول إلى الإنتاج: literal, sounds like a factory. Some sites use it [5], but the Console help and freelance offers do not | Google [1], Web [3][4] |
+| production access | إذن الإصدار العلني. The production release itself: الإصدار العلني. The request, and the button in Play Console: طلب الإصدار العلني. First mention may add (Production access) | الوصول إلى الإنتاج: literal, sounds like a factory. Some sites use it [5], but the Console help and freelance offers do not | Google [1], Web [3][4] |
 | Play Console | Play Console, in Latin letters | وحدة تحكم Play: not what the help page calls it | Google [1] |
-| crew | مجموعة. First mention where the app is still English: المجموعة (اسمها Crew في التطبيق) | طاقم: a ship or plane crew, the clearest sign of translation. فريق: kept for the TestTrack team. Say مجموعة Google in full for a Google Group | Choice |
+| crew | مجموعة. First mention where the app is still English: المجموعة (اسمها Crew في التطبيق) | طاقم: a ship or plane crew, the clearest sign of translation. فريق: kept for the TestTrack team. Alone, مجموعة always means a crew | Choice |
+| testers group (Google Group) | مجموعة Google, in full every time. Ours, when it needs saying: مجموعة Google الخاصة بنا | مجموعة المختبرين, or bare المجموعة: reads as the crew, whose members are testers too | Google [2] |
 | seat | مقعد. Take a seat: احجز مقعدك | كرسي (furniture), خانة (a form field). أماكن متاحة is fine for free spots | Choice |
 | lobby | صفحة الانتظار. A filling crew: مجموعة لم تكتمل بعد | ردهة، بهو: a hotel lobby. لوبي: also means a political lobby | Choice |
 | volunteer | متطوع | موظف, عامل, or any word for a paid job: tix is not money | Choice |
@@ -131,13 +132,21 @@ Read on 2026-12-25.
 | Crew tabs: Open, Lobby, Run, Record | المفتوحة، الانتظار، الجارية، السجل |
 | picture, screenshot | صورة، لقطة شاشة |
 | report (an app, a member) | بلاغ، الإبلاغ. Button: إبلاغ |
-| appeal | اعتراض. Ask to get it back: طلب إعادته |
+| appeal | طلب إعادة التطبيق. اعتراض is only for a refused review (dispute) |
 | reviewer | المراجِع |
 | live app | تطبيق منشور |
 | slot, volunteer spot | مكان |
 | mention (chat) | الإشارة |
 | sign-in details | بيانات تسجيل الدخول |
-| Display over other apps | العرض فوق التطبيقات الأخرى |
-| Send private feedback (Play button) | إرسال ملاحظات خاصة |
+| Display over other apps | إظهار فوق التطبيقات الأخرى (Android Settings, Arabic). Samsung may word it differently |
+| Send private feedback (Play button) | زر إرسال الملاحظات الخاصة إلى المطوّر, described and not quoted: Google Play Help calls the button كتابة ملاحظات وآراء |
 | Join group (Google Groups button) | الانضمام إلى المجموعة |
 | exp | XP، نقاط الخبرة |
+| opt-in link | رابط الاختبار |
+| pay, reward | المكافأة. Half pay: نصف المكافأة. Refund: تسترد 100 tix, so the verb never has to agree with tix |
+| the team | فريق TestTrack, never bare الفريق |
+| Down tonight | لا يعمل اليوم |
+| App access (Play Console page) | تفاصيل تسجيل الدخول |
+| Device catalog, Countries/regions | قائمة الأجهزة، البلدان/المناطق |
+| Edit your review (Play) | تعديل المراجعة |
+| Free (crop) | قص حر |

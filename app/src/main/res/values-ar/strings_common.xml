@@ -119,8 +119,8 @@
     <string name="common_reason_text_weak">النص قصير جدًا أو خارج الموضوع</string>
     <string name="common_reason_wont_install">لا يمكن تثبيته من Google Play</string>
     <string name="common_reason_unavailable">يظهر في Google Play أنه غير متاح</string>
-    <string name="common_reason_empty_link">رابط المختبرين لا يعرض شيئًا</string>
-    <string name="common_reason_old_android">يتطلب إصدار أندرويد أحدث</string>
+    <string name="common_reason_empty_link">رابط الاختبار لا يعرض شيئًا</string>
+    <string name="common_reason_old_android">يتطلب إصدارًا أحدث من أندرويد</string>
     <string name="common_reason_crashes">يتعطل عند فتحه</string>
     <string name="common_reason_sign_in">بيانات تسجيل الدخول لا تعمل</string>
     <string name="common_reason_freezes">يتجمد أو لا يكتمل تحميله</string>

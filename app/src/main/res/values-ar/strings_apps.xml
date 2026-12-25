@@ -40,7 +40,7 @@
     </plurals>
     <string name="apps_status_day">اليوم %1$d من %2$d في %3$s</string>
     <string name="apps_status_all_days">اكتملت الأيام كلها (%1$d)</string>
-    <string name="apps_status_starts_tonight">تبدأ الليلة في %1$s</string>
+    <string name="apps_status_starts_tonight">يبدأ الليلة في %1$s</string>
     <string name="apps_status_being_checked">قيد الفحص في %1$s</string>
     <string name="apps_status_waiting_in">ينتظر في %1$s</string>
     <plurals name="apps_status_reviews_in">
@@ -71,7 +71,7 @@
     <string name="apps_status_feedback_closed">أُغلقت الملاحظات</string>
     <string name="apps_status_not_in_crew">ليس في مجموعة</string>
     <string name="apps_status_ready_feedback">جاهز لتلقي الملاحظات</string>
-    <string name="apps_status_add_group">أضف المجموعة إلى مساره</string>
+    <string name="apps_status_add_group">أضف مجموعة Google إلى المسار</string>
     <string name="apps_status_ready_crew">جاهز للانضمام إلى مجموعة</string>
 
     <!-- ===== The mark for a problem on an app. ===== -->
@@ -86,7 +86,7 @@
     <string name="apps_problem_taken_out_title">أُخرج من %1$s</string>
     <string name="apps_problem_taken_out_title_noname">أُخرج من مجموعته</string>
     <string name="apps_problem_unlisted_body">تعذّر على المختبرين تثبيته، فأُزيل من Circle مؤقتًا.</string>
-    <string name="apps_problem_unverified_body">أضف مجموعة المختبرين إلى اختبارك المغلق، ثم اضغط على «تحقق».</string>
+    <string name="apps_problem_unverified_body">أضف مجموعة Google الخاصة بنا إلى اختبارك المغلق، ثم اضغط على «تحقق».</string>
     <string name="apps_problem_sent_back_body">أصلح ما وجدته المجموعة، ثم أضفه من جديد.</string>
     <string name="apps_problem_taken_out_body">لم يعد ضمن هذه الجولة.</string>
 
@@ -102,9 +102,9 @@
     <string name="apps_not_verified">لم يتم التحقق</string>
     <string name="apps_checking_play">جارٍ الفحص على Play</string>
     <string name="apps_its_live">صار منشورًا على Play</string>
-    <string name="apps_mark_live_title">تعليم %1$s كمنشور؟</string>
+    <string name="apps_mark_live_title">هل نُشر %1$s للعموم؟</string>
     <string name="apps_mark_live_body">سنفحص صفحته على Play. وبعد نشره لا يمكن إضافته إلى مجموعة مرة أخرى.</string>
-    <string name="apps_mark_live_confirm">تعليمه كمنشور</string>
+    <string name="apps_mark_live_confirm">نعم، نُشر</string>
     <string name="apps_delete_title">حذف %1$s؟</string>
     <string name="apps_delete_body">سيُزال من تطبيقاتك.</string>
     <string name="apps_delete_confirm">حذف</string>
@@ -115,7 +115,7 @@
     <string name="apps_about_from_play">من Play</string>
 
     <!-- The card for an app nothing has verified. -->
-    <string name="apps_verify_add_group">أضف مجموعة المختبرين الخاصة بنا</string>
+    <string name="apps_verify_add_group">أضف مجموعة Google الخاصة بنا</string>
     <string name="apps_verify_live_body">لم يرد Google Play عندما أضفته. سنواصل السؤال، أو يمكنك الفحص الآن.</string>
     <string name="apps_verify_closed_body">أضف هذا العنوان إلى مختبري مسار الاختبار المغلق، ثم اضغط على «تحقق الآن».</string>
     <string name="apps_verify_other_title">طرق أخرى للتحقق منه</string>
@@ -145,11 +145,11 @@
     <string name="apps_feedback_ask">طلب</string>
     <string name="apps_feedback_ask_again">طلب مجددًا</string>
     <string name="apps_feedback_earlier">السابقة</string>
-    <string name="apps_request_on_circle">على Circle</string>
+    <string name="apps_request_on_circle">في Circle</string>
     <string name="apps_request_off_circle">خارج Circle</string>
     <string name="apps_request_done">مكتمل</string>
     <string name="apps_request_closed">مغلق</string>
-    <string name="apps_request_on_circle_on">على Circle %1$s</string>
+    <string name="apps_request_on_circle_on">في Circle %1$s</string>
     <string name="apps_request_off_circle_on">خارج Circle %1$s</string>
     <string name="apps_request_done_on">اكتمل %1$s</string>
     <string name="apps_request_closed_on">أُغلق %1$s</string>
@@ -219,12 +219,12 @@
     </plurals>
     <string name="apps_feedback_check">مراجعة</string>
     <plurals name="apps_feedback_tix_back">
-        <item quantity="zero">عاد %1$d tix</item>
-        <item quantity="one">عاد %1$d tix</item>
-        <item quantity="two">عاد %1$d tix</item>
-        <item quantity="few">عاد %1$d tix</item>
-        <item quantity="many">عاد %1$d tix</item>
-        <item quantity="other">عاد %1$d tix</item>
+        <item quantity="zero">استرددت %1$d tix</item>
+        <item quantity="one">استرددت %1$d tix</item>
+        <item quantity="two">استرددت %1$d tix</item>
+        <item quantity="few">استرددت %1$d tix</item>
+        <item quantity="many">استرددت %1$d tix</item>
+        <item quantity="other">استرددت %1$d tix</item>
     </plurals>
     <string name="apps_feedback_on_it">المختبرون يعملون عليه</string>
 
@@ -237,7 +237,7 @@
 
     <!-- ===== Add an app. ===== -->
     <string name="apps_add_title">إضافة تطبيق</string>
-    <string name="apps_add_group_heading">أولًا، أضف مجموعة المختبرين الخاصة بنا</string>
+    <string name="apps_add_group_heading">أولًا، أضف مجموعة Google الخاصة بنا</string>
     <string name="apps_add_pick_from_phone">اختيار من هذا الهاتف</string>
     <string name="apps_add_pick_line">يعمل حتى قبل أن يجهز على Play</string>
     <string name="apps_add_pick">اختيار</string>
@@ -265,7 +265,7 @@
     <string name="apps_rename_title">اسم التطبيق</string>
     <string name="apps_rename_hint">كما يظهر على Play</string>
     <string name="apps_picked_live_note">نبحث عنه في صفحة Google Play العامة عند إضافتك له.</string>
-    <string name="apps_picked_closed_note">نفحصه على Play بعد إضافة مجموعة المختبرين إلى مسار الاختبار المغلق. ويمكنك إضافته إلى مجموعة قبل ذلك.</string>
+    <string name="apps_picked_closed_note">نفحصه على Play بعد إضافة مجموعة Google الخاصة بنا إلى مسار الاختبار المغلق. ويمكنك قبل ذلك حجز مقعد له مع مجموعة من المطورين.</string>
 
     <!-- Why Google Play would not show the app. -->
     <string name="apps_lookup_offline_title">تعذّر الاتصال</string>
@@ -275,7 +275,7 @@
     <string name="apps_lookup_not_found_title">لم نعثر على هذا التطبيق</string>
     <string name="apps_lookup_not_found_body">تحقق من اسم الحزمة. إذا لم يكن تطبيقك منشورًا للعموم بعد، فاختر «اختبار مغلق».</string>
     <string name="apps_lookup_hidden_title">لا يمكننا الوصول إلى صفحته</string>
-    <string name="apps_lookup_hidden_body">تأكد من إضافة مجموعة المختبرين إلى مسار الاختبار المغلق ومن طرح الإصدار. أضفتها للتو؟ قد يستغرق Google Play بضع ساعات. ويمكنك اختيار التطبيق من هذا الهاتف بدلًا من ذلك.</string>
+    <string name="apps_lookup_hidden_body">تأكد من إضافة مجموعة Google الخاصة بنا إلى مسار الاختبار المغلق ومن طرح الإصدار. أضفتها للتو؟ قد يستغرق Google Play بضع ساعات. ويمكنك اختيار التطبيق من هذا الهاتف بدلًا من ذلك.</string>
     <string name="apps_lookup_down_title">فحص Play متعطل من جهتنا</string>
     <string name="apps_lookup_down_body">لا مشكلة في تطبيقك. حاول مرة أخرى، أو اختره من هذا الهاتف بدلًا من ذلك.</string>
     <string name="apps_lookup_unavailable_title">البحث عن التطبيقات غير متاح</string>
@@ -326,12 +326,12 @@
     <string name="apps_report_note">ملاحظة للمطور</string>
     <string name="apps_report_note_example">ظل قيد الانتظار 20 دقيقة ثم توقف</string>
     <string name="apps_report_say_what">اذكر ما حدث</string>
-    <string name="apps_report_not_in_group">رابط المختبرين لا يدخلني</string>
+    <string name="apps_report_not_in_group">رابط الاختبار لا يسمح لي بالانضمام</string>
     <string name="apps_report_no_install_button">انضممت، لكن Play لا يعرض زر التثبيت</string>
     <string name="apps_report_not_in_country">غير متاح في بلدي</string>
     <string name="apps_report_not_for_phone">غير متاح لهاتفي</string>
     <string name="apps_report_not_found">يقول Play إنه لا يمكن العثور على التطبيق</string>
-    <string name="apps_report_old_android">يتطلب إصدار أندرويد أحدث</string>
+    <string name="apps_report_old_android">يتطلب إصدارًا أحدث من أندرويد</string>
     <string name="apps_report_stuck">زر التثبيت رمادي أو عالق في «قيد الانتظار»</string>
     <string name="apps_report_crashes">يُثبّت لكنه يتعطل عند فتحه</string>
 
@@ -387,12 +387,12 @@
     <string name="apps_noplay_title_send">أرسل ملاحظاتك هنا</string>
     <string name="apps_noplay_why_send">تصل ملاحظاتك إلى المطور من هنا، دون نشر أي مراجعة على Google Play.</string>
     <plurals name="apps_noplay_pays">
-        <item quantity="zero">المقابل [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
-        <item quantity="one">المقابل [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
-        <item quantity="two">المقابل [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
-        <item quantity="few">المقابل [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
-        <item quantity="many">المقابل [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
-        <item quantity="other">المقابل [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+        <item quantity="zero">المكافأة [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+        <item quantity="one">المكافأة [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+        <item quantity="two">المكافأة [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+        <item quantity="few">المكافأة [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+        <item quantity="many">المكافأة [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+        <item quantity="other">المكافأة [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
     </plurals>
     <string name="apps_noplay_screenshot">لقطة شاشة</string>
     <string name="apps_noplay_screenshot_how">يُفتح Play ومعه زر كاميرا. صوّر الصفحة التي لا يظهر فيها خيار المراجعة.</string>
@@ -413,7 +413,7 @@
     <string name="apps_noplay_tester">حالة المختبر</string>
     <string name="apps_noplay_tester_how">إذا كان Play يعرضك كمختبر، فغادر الاختبار وانتظر بضع دقائق.</string>
     <string name="apps_noplay_existing">مراجعة سابقة</string>
-    <string name="apps_noplay_existing_how">ظهور \"تعديل مراجعتك\" يعني أنك راجعته من قبل، ولا تُحتسب كمراجعة جديدة.</string>
+    <string name="apps_noplay_existing_how">ظهور \"تعديل المراجعة\" يعني أنك راجعته من قبل، ولا تُحتسب كمراجعة جديدة.</string>
     <string name="apps_noplay_update">تحديث متجر Play</string>
     <string name="apps_noplay_update_how">حدّث متجر Play، ثم أعد فتح صفحة التطبيق.</string>
     <string name="apps_noplay_still_none">ما زال الخيار غير ظاهر</string>

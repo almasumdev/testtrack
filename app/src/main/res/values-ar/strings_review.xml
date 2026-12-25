@@ -12,12 +12,12 @@
         <item quantity="other">+%1$d tix</item>
     </plurals>
     <plurals name="review_page_half_reward">
-        <item quantity="zero">نصف المقابل، +%1$d tix</item>
-        <item quantity="one">نصف المقابل، +%1$d tix</item>
-        <item quantity="two">نصف المقابل، +%1$d tix</item>
-        <item quantity="few">نصف المقابل، +%1$d tix</item>
-        <item quantity="many">نصف المقابل، +%1$d tix</item>
-        <item quantity="other">نصف المقابل، +%1$d tix</item>
+        <item quantity="zero">نصف المكافأة، +%1$d tix</item>
+        <item quantity="one">نصف المكافأة، +%1$d tix</item>
+        <item quantity="two">نصف المكافأة، +%1$d tix</item>
+        <item quantity="few">نصف المكافأة، +%1$d tix</item>
+        <item quantity="many">نصف المكافأة، +%1$d tix</item>
+        <item quantity="other">نصف المكافأة، +%1$d tix</item>
     </plurals>
 
     <!-- Under the app's name at the top. -->
@@ -28,7 +28,7 @@
     <string name="review_step_label_install">ثبّته</string>
     <string name="review_step_label_use">استخدمه</string>
     <string name="review_step_label_leave">اكتبها على Google Play</string>
-    <string name="review_step_label_prove">أثبت ذلك</string>
+    <string name="review_step_label_prove">أرسل الإثبات</string>
     <string name="review_step_label_wait">بانتظار المطور</string>
     <string name="review_step_install">تثبيت</string>
     <string name="review_step_use">استخدام</string>
@@ -65,7 +65,7 @@
     <!-- What to do on each step. -->
     <string name="review_task_installed">مثبت بالفعل</string>
     <string name="review_task_install">ثبّته للمتابعة</string>
-    <string name="review_task_usage_access">بيانات الاستخدام</string>
+    <string name="review_task_usage_access">الوصول إلى بيانات الاستخدام</string>
     <string name="review_task_return">زيارة ثانية</string>
     <string name="review_task_use">مدة الاستخدام</string>
     <string name="review_task_leave">ما عليك فعله</string>
@@ -280,7 +280,7 @@
     <string name="review_help_update">إرسال تحديث</string>
     <string name="review_help_drop_ask_held">لا تريد الانتظار؟</string>
     <string name="review_help_drop_ask">ما زال التثبيت متعذرًا؟</string>
-    <string name="review_help_drop">تركه</string>
+    <string name="review_help_drop">تركها</string>
     <string name="review_help_giveup_ask">لا يمكنك إتمامها؟</string>
     <string name="review_help_giveup">التخلي عن المراجعة</string>
 
@@ -312,8 +312,8 @@
     <string name="review_outcome_gave_up">تخليت عن هذه المراجعة، وذهب المكان لغيرك.</string>
     <string name="review_outcome_submitted_live">وصلت إلى المطور، ويمكنه قبولها في أي وقت. إذا لم يرد، أبقِ التطبيق مثبتًا: نفحص بعد يوم ثم ندفع لك.</string>
     <string name="review_outcome_submitted">وصلت إلى المطور. أمامه يوم، ثم تُقبل تلقائيًا.</string>
-    <string name="review_outcome_approved_live">تم القبول، وصار tix لك. أبقِ التطبيق أيامًا قليلة أخرى حتى تُحتسب مراجعتك على Google Play.</string>
-    <string name="review_outcome_approved">تم القبول، وصار tix لك.</string>
+    <string name="review_outcome_approved_live">تم القبول، وأُضيفت المكافأة إلى رصيدك. أبقِ التطبيق أيامًا قليلة أخرى حتى تُحتسب مراجعتك على Google Play.</string>
+    <string name="review_outcome_approved">تم القبول، وأُضيفت المكافأة إلى رصيدك.</string>
     <string name="review_outcome_disputed">رفضها المطور. يمكنك الرد مرة واحدة، ثم يقرر فريق TestTrack.</string>
     <string name="review_outcome_rejected">أيّد فريق TestTrack المطور، ولم يُدفع شيء.</string>
     <plurals name="review_outcome_expired_visit">
@@ -334,12 +334,12 @@
     <string name="review_wait_time_over">انتهت مهلة الرد. سنخبرك بالنتيجة.</string>
     <string name="review_wait_keep">أبقِ التطبيق مثبتًا. إذا لم يرد المطور، نفحص بعد يوم وندفع لك.</string>
     <plurals name="review_wait_tix_once">
-        <item quantity="zero">%1$d tix فور قبولها.</item>
-        <item quantity="one">%1$d tix فور قبولها.</item>
-        <item quantity="two">%1$d tix فور قبولها.</item>
-        <item quantity="few">%1$d tix فور قبولها.</item>
-        <item quantity="many">%1$d tix فور قبولها.</item>
-        <item quantity="other">%1$d tix فور قبولها.</item>
+        <item quantity="zero">تحصل على %1$d tix فور قبولها.</item>
+        <item quantity="one">تحصل على %1$d tix فور قبولها.</item>
+        <item quantity="two">تحصل على %1$d tix فور قبولها.</item>
+        <item quantity="few">تحصل على %1$d tix فور قبولها.</item>
+        <item quantity="many">تحصل على %1$d tix فور قبولها.</item>
+        <item quantity="other">تحصل على %1$d tix فور قبولها.</item>
     </plurals>
     <string name="review_answer_button">الرد على المطور</string>
     <string name="review_done">تم</string>
@@ -356,12 +356,12 @@
     <string name="review_thread_sent">أُرسلت</string>
     <string name="review_thread_sent_at">أُرسلت %1$s</string>
     <plurals name="review_thread_stake">
-        <item quantity="zero">إذا أيّد الفريق المطور، فلن تحصل على المقابل وتخسر حتى [b]%1$d tix[/b].</item>
-        <item quantity="one">إذا أيّد الفريق المطور، فلن تحصل على المقابل وتخسر حتى [b]%1$d tix[/b].</item>
-        <item quantity="two">إذا أيّد الفريق المطور، فلن تحصل على المقابل وتخسر حتى [b]%1$d tix[/b].</item>
-        <item quantity="few">إذا أيّد الفريق المطور، فلن تحصل على المقابل وتخسر حتى [b]%1$d tix[/b].</item>
-        <item quantity="many">إذا أيّد الفريق المطور، فلن تحصل على المقابل وتخسر حتى [b]%1$d tix[/b].</item>
-        <item quantity="other">إذا أيّد الفريق المطور، فلن تحصل على المقابل وتخسر حتى [b]%1$d tix[/b].</item>
+        <item quantity="zero">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
+        <item quantity="one">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
+        <item quantity="two">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
+        <item quantity="few">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
+        <item quantity="many">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
+        <item quantity="other">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
     </plurals>
     <string name="review_thread_refused">مرفوضة</string>
     <string name="review_thread_refused_answer">مرفوضة. يمكنك الرد مرة واحدة</string>
@@ -378,7 +378,7 @@
     <string name="review_thread_keep">أبقِ التطبيق أيامًا قليلة أخرى</string>
     <string name="review_thread_keep_more">حتى تُحتسب مراجعتك على Google Play.</string>
     <string name="review_thread_keep_title">لماذا تُبقيه</string>
-    <string name="review_thread_no_new_shot">لم تصل لقطة جديدة في الوقت، فلم يُدفع المقابل.</string>
+    <string name="review_thread_no_new_shot">لم تصل لقطة جديدة في الوقت، فلم تُدفع المكافأة.</string>
     <plurals name="review_thread_fee">
         <item quantity="zero">أيّد فريق TestTrack المطور. الرسوم حتى [b]%1$d tix[/b].</item>
         <item quantity="one">أيّد فريق TestTrack المطور. الرسوم حتى [b]%1$d tix[/b].</item>
@@ -388,16 +388,16 @@
         <item quantity="other">أيّد فريق TestTrack المطور. الرسوم حتى [b]%1$d tix[/b].</item>
     </plurals>
     <string name="review_thread_why">السبب</string>
-    <string name="review_thread_sent_half">أُرسلت هنا، نصف المقابل</string>
+    <string name="review_thread_sent_half">أُرسلت هنا، نصف المكافأة</string>
     <plurals name="review_thread_half_more">
-        <item quantity="zero">لم يظهر لك مربع المراجعة في Play، فالمقابل [b]%1$d tix[/b].</item>
-        <item quantity="one">لم يظهر لك مربع المراجعة في Play، فالمقابل [b]%1$d tix[/b].</item>
-        <item quantity="two">لم يظهر لك مربع المراجعة في Play، فالمقابل [b]%1$d tix[/b].</item>
-        <item quantity="few">لم يظهر لك مربع المراجعة في Play، فالمقابل [b]%1$d tix[/b].</item>
-        <item quantity="many">لم يظهر لك مربع المراجعة في Play، فالمقابل [b]%1$d tix[/b].</item>
-        <item quantity="other">لم يظهر لك مربع المراجعة في Play، فالمقابل [b]%1$d tix[/b].</item>
+        <item quantity="zero">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
+        <item quantity="one">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
+        <item quantity="two">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
+        <item quantity="few">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
+        <item quantity="many">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
+        <item quantity="other">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
     </plurals>
-    <string name="review_half_pay_title">نصف المقابل</string>
+    <string name="review_half_pay_title">نصف المكافأة</string>
     <string name="review_thread_with_developer">لدى المطور</string>
     <string name="review_thread_any_time">يمكنه قبولها في أي وقت.</string>
     <string name="review_thread_now_title">ماذا يحدث الآن</string>
@@ -424,7 +424,7 @@
     <string name="review_guide_testing">في الاختبار، أرسل ملاحظات خاصة إلى المطور.</string>
     <string name="review_guide_sent">بعد الإرسال، اضغط على زر الكاميرا الأزرق.</string>
     <string name="review_overlay_title">السماح بزر الكاميرا</string>
-    <string name="review_overlay_body">يطفو الزر فوق Google Play. فعّل «العرض فوق التطبيقات الأخرى» ثم ارجع.</string>
+    <string name="review_overlay_body">يطفو الزر فوق Google Play. فعّل «إظهار فوق التطبيقات الأخرى» ثم ارجع.</string>
     <string name="review_overlay_open">فتح الإعدادات</string>
 
     <!-- The picture editor. -->
@@ -434,15 +434,15 @@
 
     <!-- The Send page. -->
     <string name="review_send_what_you_sent">ما أرسلته</string>
-    <string name="review_send_no_box_note">لا مربع مراجعة، نصف المقابل</string>
-    <string name="review_send_no_box_more">لا يظهر لك مربع المراجعة في Play، فأرسلها من هنا. المقابل [b]%1$s[/b]، والمطلوب %2$s.</string>
+    <string name="review_send_no_box_note">لا مربع مراجعة، نصف المكافأة</string>
+    <string name="review_send_no_box_more">لا يظهر لك مربع المراجعة في Play، فأرسلها من هنا. المكافأة [b]%1$s[/b]، والمطلوب %2$s.</string>
     <plurals name="review_chars_or_more">
-        <item quantity="zero">%1$d+ حرف</item>
-        <item quantity="one">%1$d+ حرف</item>
-        <item quantity="two">%1$d+ حرف</item>
-        <item quantity="few">%1$d+ أحرف</item>
-        <item quantity="many">%1$d+ حرفًا</item>
-        <item quantity="other">%1$d+ حرف</item>
+        <item quantity="zero">%1$d حرف أو أكثر</item>
+        <item quantity="one">حرف واحد أو أكثر</item>
+        <item quantity="two">حرفان أو أكثر</item>
+        <item quantity="few">%1$d أحرف أو أكثر</item>
+        <item quantity="many">%1$d حرفًا أو أكثر</item>
+        <item quantity="other">%1$d حرف أو أكثر</item>
     </plurals>
     <string name="review_send_heading_new">لقطتك الجديدة</string>
     <string name="review_send_heading">مراجعتك</string>
