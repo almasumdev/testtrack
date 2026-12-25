@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the server says about feedback requests, private testers, reports, reviews, seats,
+     pictures and volunteers: error snacks and lines on cards. Keys start with srv_. -->
+<resources>
+
+    <!-- ===== Feedback requests (Circle). ===== -->
+    <string name="srv_post_gone">Yêu cầu này không còn nữa.</string>
+    <string name="srv_post_full_of_reviews">Yêu cầu này đã đủ đánh giá.</string>
+    <string name="srv_post_paused_unlisted">Tester không cài được app này nên yêu cầu tạm dừng đến khi chủ app sửa xong.</string>
+    <string name="srv_post_you_reported_wait">Bạn đã báo app này không cài được, nên phải chờ chủ app sửa rồi đăng lại.</string>
+    <string name="srv_post_not_yours">Đây không phải yêu cầu của bạn.</string>
+    <string name="srv_post_question_too_long">Câu hỏi góp ý phải dưới 200 ký tự.</string>
+    <string name="srv_post_which_app">App nào? Cần có tên gói để kiểm tra tester đã cài hay chưa.</string>
+    <string name="srv_post_already_closed">Yêu cầu này đã đóng rồi.</string>
+    <string name="srv_post_request_already_open">App này đang có một yêu cầu góp ý. Chờ xong hoặc đóng yêu cầu đó trước.</string>
+    <string name="srv_post_request_id_reused">Mã yêu cầu này đã dùng cho một yêu cầu góp ý khác.</string>
+    <string name="srv_post_choose_feedback_kind">Chọn chấm sao, góp ý bằng chữ hoặc góp ý chi tiết.</string>
+    <string name="srv_post_ready_needs_detailed">Bài mẫu chỉ dùng được với góp ý chi tiết.</string>
+    <string name="srv_post_ready_must_differ">Các bài mẫu phải khác nhau.</string>
+    <string name="srv_post_already_on_feed">Yêu cầu này đang có trên Circle rồi.</string>
+    <string name="srv_post_request_closed">Yêu cầu đó đã đóng.</string>
+    <string name="srv_post_nothing_to_fix">Yêu cầu này không có gì phải sửa.</string>
+    <plurals name="srv_post_reward_range">
+        <item quantity="other">Mỗi đánh giá phải trả từ %1$d đến %2$d tix.</item>
+    </plurals>
+    <plurals name="srv_post_reviews_range">
+        <item quantity="other">Chọn từ %1$d đến %2$d đánh giá.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_stars">
+        <item quantity="other">Chấm sao trả ít nhất %1$d tix mỗi đánh giá.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_written">
+        <item quantity="other">Góp ý bằng chữ trả ít nhất %1$d tix mỗi đánh giá.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_detailed">
+        <item quantity="other">Góp ý chi tiết trả ít nhất %1$d tix mỗi đánh giá.</item>
+    </plurals>
+    <string name="srv_post_ready_too_many">Viết tối đa %1$d bài mẫu, mỗi đánh giá một bài.</string>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <string name="srv_post_ready_repeats">Bài mẫu %1$d bị lặp chữ. Viết lại như một đánh giá thật nhé.</string>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <plurals name="srv_post_ready_too_short">
+        <item quantity="other">Bài mẫu %1$d cần ít nhất %2$d ký tự.</item>
+    </plurals>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <plurals name="srv_post_ready_too_long">
+        <item quantity="other">Bài mẫu %1$d phải dưới %2$d ký tự.</item>
+    </plurals>
+
+    <!-- ===== Private testers. ===== -->
+    <string name="srv_private_owner_only">Chỉ chủ app mới mời tester được.</string>
+    <string name="srv_private_run_not_begun">Đợt test chưa bắt đầu. Khi nào chạy thì bạn mới mời tester được.</string>
+    <string name="srv_private_no_account">Không có tài khoản TestTrack nào dùng email này.</string>
+    <string name="srv_private_own_account">Đây là tài khoản của chính bạn.</string>
+    <string name="srv_private_already_testing">Người này đang test trong nhóm rồi.</string>
+    <string name="srv_private_declined_before">Họ đã từ chối nên bạn không mời lại được trong đợt này.</string>
+    <string name="srv_private_no_ask">Không tìm thấy lời mời này.</string>
+    <string name="srv_private_remove_asker_only">Chỉ người mời mới xóa tester được.</string>
+    <string name="srv_private_ask_over">Lời mời này đã hết hiệu lực.</string>
+    <string name="srv_private_ask_not_yours">Lời mời này không phải gửi cho bạn.</string>
+    <string name="srv_private_ask_over_app_left">Lời mời đã hết hiệu lực vì app không còn trong đợt test.</string>
+    <string name="srv_private_already_said_yes">Bạn đã đồng ý rồi. Nếu không muốn nữa, chọn Ngừng test.</string>
+    <string name="srv_private_answer_first">Trả lời lời mời trước: đồng ý hoặc từ chối.</string>
+    <string name="srv_private_visit_not_yours">Lời mời này không phải của bạn.</string>
+    <string name="srv_private_accept_first">Đồng ý lời mời trước đã.</string>
+    <string name="srv_private_results_owner_only">Chỉ chủ app mới xem được kết quả.</string>
+
+    <!-- ===== Why somebody stopped testing privately: a short line under their name. ===== -->
+    <string name="srv_private_end_removed_by_owner">Bị chủ app xóa.</string>
+    <string name="srv_private_end_left">Đã ngừng test.</string>
+    <string name="srv_private_end_app_changed_hands">App đã đổi chủ.</string>
+    <string name="srv_private_end_crew_over">Nhóm đã kết thúc.</string>
+    <string name="srv_private_end_app_out">App đã bị loại khỏi đợt test.</string>
+    <string name="srv_private_end_joined_volunteer">Đã vào nhóm làm tình nguyện viên.</string>
+    <string name="srv_private_end_account_deleted">Tài khoản đã bị xóa.</string>
+    <string name="srv_private_end_owner_left">Chủ app đã rời TestTrack.</string>
+
+    <!-- ===== Why an app or a volunteer was taken out: a short line on their card. ===== -->
+    <string name="srv_reason_account_deleted">Tài khoản đã xóa</string>
+    <string name="srv_reason_seat_removed">Bị admin TestTrack loại.</string>
+    <!-- The team's answer to an appeal, where it wrote nothing of its own. -->
+    <string name="srv_reason_appeal_refused">Admin TestTrack đã xem lại và app vẫn bị loại.</string>
+    <string name="srv_reason_volunteer_removed">Đây là quyết định của admin.</string>
+
+    <!-- ===== Reporting an app. ===== -->
+    <string name="srv_report_pick_reason">Chọn một lý do có sẵn trong app.</string>
+    <string name="srv_report_own_app">Bạn không thể báo lỗi app của mình.</string>
+    <string name="srv_report_say_what_developer">Ghi rõ lỗi gì để chủ app biết đường sửa.</string>
+    <string name="srv_report_already">Bạn đã báo lỗi app này rồi.</string>
+    <string name="srv_report_already_twice">Bạn đã báo lỗi app này hai lần rồi.</string>
+    <string name="srv_report_only_while_reviewing">Bạn chỉ báo lỗi được khi đang đánh giá app. Nhận bài trước, nếu không cài được thì báo.</string>
+    <string name="srv_report_night_over">Ngày đó đã qua nên báo lỗi được giữ nguyên.</string>
+    <string name="srv_report_nobody_own_app">Không ai báo lỗi app của chính mình được.</string>
+    <string name="srv_report_crew_finished">Nhóm đó đã kết thúc nên báo lỗi được giữ nguyên.</string>
+    <string name="srv_report_none_to_withdraw">Bạn không có báo lỗi nào về app đó để rút.</string>
+    <string name="srv_report_app_left_stays">App đó không còn trong nhóm nên báo lỗi được giữ nguyên.</string>
+    <string name="srv_report_near_midnight">Sát 0 giờ quá rồi. Đợi hệ thống tính xong ngày này rồi thử lại.</string>
+    <string name="srv_report_whole_run">Báo lỗi đó áp dụng cho cả đợt nên được giữ nguyên.</string>
+    <string name="srv_report_your_nights_done_stays">Bạn đã test đủ ngày ở nhóm này nên báo lỗi được giữ nguyên.</string>
+    <string name="srv_report_night_counted_stays">Ngày đó đã được tính xong nên báo lỗi được giữ nguyên.</string>
+    <string name="srv_report_installed_report_at_night">Bạn đã báo là cài được. Nếu đợt test chạy rồi mà app bị lỗi thì báo ngay hôm đó.</string>
+    <string name="srv_report_already_that_one">Bạn đã báo lỗi app đó rồi.</string>
+    <string name="srv_report_already_again_at_night">Bạn đã báo lỗi app đó rồi. Đợt test chạy rồi mà vẫn lỗi thì báo lại ngay hôm đó.</string>
+    <string name="srv_report_your_nights_done">Bạn đã test đủ ngày ở nhóm này.</string>
+    <string name="srv_report_already_tonight">Tối nay bạn đã báo lỗi app đó rồi.</string>
+    <string name="srv_report_members_only">Chỉ thành viên nhóm mới báo lỗi app trong nhóm được.</string>
+    <string name="srv_report_after_first_night">Từ ngày đầu tiên của bạn trở đi mới báo lỗi được.</string>
+    <string name="srv_report_night_counted">Ngày đó đã được tính xong.</string>
+    <plurals name="srv_report_note_too_long">
+        <item quantity="other">Lời nhắn phải dưới %1$d ký tự.</item>
+    </plurals>
+
+    <!-- ===== Any request. ===== -->
+    <string name="srv_request_check_input">Kiểm tra lại thông tin bạn đã nhập.</string>
+    <string name="srv_request_too_large">Dữ liệu gửi lên lớn quá.</string>
+
+    <!-- ===== Reviewing an app. ===== -->
+    <string name="srv_review_not_found">Không tìm thấy bài đánh giá này.</string>
+    <string name="srv_review_own_app">Bạn không thể đánh giá app của mình.</string>
+    <string name="srv_review_update_for_written">Yêu cầu này cần góp ý bằng chữ. Cập nhật TestTrack để nhận.</string>
+    <string name="srv_review_phone_unknown">Máy này không cung cấp mã nhận dạng nên đánh giá từ máy này không được tính.</string>
+    <string name="srv_review_phone_already">Máy này đã đánh giá app đó rồi.</string>
+    <string name="srv_review_already_earlier">Bạn đã đánh giá app này ở một yêu cầu trước.</string>
+    <string name="srv_review_phone_owns_app">App đó là của chủ máy này.</string>
+    <string name="srv_review_full_right_now">Đang hết suất. Trong vòng một giờ có thể có suất trống, lát nữa thử lại nhé.</string>
+    <string name="srv_review_started_twice">Bạn đã nhận bài này hai lần mà chưa cài. Mai thử lại hoặc chọn app khác.</string>
+    <string name="srv_review_ended_before_install">Bài này đã kết thúc trước khi bạn cài app. Nhận lại từ Circle nhé.</string>
+    <string name="srv_review_step_behind">Bạn đã qua bước này rồi.</string>
+    <string name="srv_review_last_slot_taken">Có người lấy suất cuối trước khi bạn cài xong. Chọn app khác nhé, bài này sẽ tự biến mất khỏi danh sách.</string>
+    <string name="srv_review_already_taken">Bạn đã nhận bài này rồi.</string>
+    <string name="srv_review_join_group_first">Tham gia Google Group tester trước. App closed testing chỉ cài được khi bạn ở trong đó.</string>
+    <string name="srv_review_every_slot_taken">Suất đã có người nhận hết.</string>
+    <string name="srv_review_not_yours">Bài này không phải của bạn.</string>
+    <string name="srv_review_nothing_to_answer">Bài này không có gì cần trả lời.</string>
+    <string name="srv_review_answered_once">Bạn đã trả lời rồi. Mỗi bài chỉ được trả lời một lần.</string>
+    <string name="srv_review_team_decided">Admin TestTrack đã quyết định bài này rồi.</string>
+    <string name="srv_review_answer_time_over">Đã hết hạn trả lời.</string>
+    <string name="srv_review_answer_empty">Viết câu trả lời, thêm ảnh chụp, hoặc cả hai.</string>
+    <string name="srv_review_reviewer_gone">Người đánh giá này không còn trên TestTrack.</string>
+    <string name="srv_review_install_first">Cài app trước đã.</string>
+    <string name="srv_review_with_developer">Bài này đã gửi cho chủ app rồi.</string>
+    <string name="srv_review_with_owner">Bài này đang chờ chủ app xem.</string>
+    <string name="srv_review_gone">Bài này không còn nữa.</string>
+    <string name="srv_review_private_feedback_for_all">Tester nào cũng gửi được góp ý riêng. Gửi trên Google Play nhé.</string>
+    <string name="srv_review_text_repeats">Nội dung bị lặp chữ. Dán đúng góp ý bạn đã gửi trên Google Play.</string>
+    <string name="srv_review_not_waiting_on_you">Bài này không chờ bạn duyệt.</string>
+    <string name="srv_review_reject_say_what">Ghi rõ bài này sai ở đâu. Admin TestTrack sẽ đọc.</string>
+    <string name="srv_review_recheck_once">Bạn đã xin ảnh chụp mới một lần rồi. Giờ duyệt hoặc từ chối nhé.</string>
+    <string name="srv_review_no_review_box">Play không hiện ô đánh giá cho họ nên bài này không có trên Play. Duyệt hoặc từ chối nhé.</string>
+    <string name="srv_review_recheck_not_waiting">Bài này không có ai đang chờ ảnh chụp mới.</string>
+    <string name="srv_review_recheck_time_over">Đã hết hạn gửi ảnh chụp mới.</string>
+    <string name="srv_review_recheck_take_new">Chụp ảnh mới cho đánh giá của bạn, đúng như đang hiện trên Google Play.</string>
+    <string name="srv_review_update_asked_instead">Chủ app đã xin ảnh chụp mới. Mở bài đánh giá để gửi.</string>
+    <string name="srv_review_developer_answered">Chủ app đã trả lời bài này rồi.</string>
+    <string name="srv_review_update_already">Bạn đã gửi bản cập nhật rồi.</string>
+    <string name="srv_review_recheck_already_sent">Bạn đã gửi ảnh mới khi chủ app yêu cầu rồi.</string>
+    <string name="srv_review_screenshot_same">Ảnh này giống ảnh trước. Chụp ảnh mới nhé.</string>
+    <plurals name="srv_review_too_many_holds">
+        <item quantity="other">Bạn có %1$d app đang chờ cài. Cài bớt một app rồi hãy nhận bài khác.</item>
+    </plurals>
+    <string name="srv_review_request_closed">Chủ app đã đóng yêu cầu trước khi bạn cài. Chọn app khác nhé.</string>
+    <plurals name="srv_review_use_first">
+        <item quantity="other">Dùng app %1$d phút trước đã.</item>
+    </plurals>
+    <!-- %1$s is hours ("48 hours"), %2$s minutes ("5 minutes"), %3$d the same minutes as a bare number. -->
+    <string name="srv_review_come_back">Quay lại khi đã qua %1$s kể từ %2$s dùng đầu tiên, rồi dùng thêm %3$d phút.</string>
+    <!-- %1$s is hours ("48 hours"), %2$s minutes ("5 minutes"). -->
+    <string name="srv_review_opens_after">Bạn được đánh giá khi đã qua %1$s kể từ %2$s dùng đầu tiên.</string>
+    <string name="srv_review_use_another_day">Mở lại app vào một ngày khác trước đã.</string>
+    <plurals name="srv_review_spend_minutes">
+        <item quantity="other">Dùng app đủ %1$d phút trước đã.</item>
+    </plurals>
+    <string name="srv_review_add_screenshot_review">Thêm ảnh chụp đánh giá của bạn trên Google Play.</string>
+    <string name="srv_review_add_screenshot_feedback">Thêm ảnh chụp góp ý của bạn trên Google Play.</string>
+    <plurals name="srv_review_text_too_short">
+        <item quantity="other">Dán góp ý bạn đã gửi trên Google Play. Cần ít nhất %1$d ký tự, bài này mới có %2$d.</item>
+    </plurals>
+    <plurals name="srv_review_refuse_short_tix">
+        <item quantity="other">Từ chối sẽ tạm giữ %1$d tix đến khi có kết quả, mà bạn chỉ có %2$d.</item>
+    </plurals>
+    <plurals name="srv_review_recheck_short_tix">
+        <item quantity="other">Xin ảnh mới sẽ tạm giữ %1$d tix, mà bạn chỉ có %2$d.</item>
+    </plurals>
+
+    <!-- ===== Why a review was not paid, shown with the review. ===== -->
+    <string name="srv_review_not_found_on_play">Không thấy trên Google Play, và không có ảnh chụp mới gửi kịp hạn.</string>
+
+    <!-- ===== Taking a seat in a crew. ===== -->
+    <string name="srv_seat_confirm_boxes">Xác nhận app đã phát hành ở mọi quốc gia và không chặn thiết bị nào.</string>
+    <string name="srv_seat_appeal_run_over">Đợt test của nhóm đó đã kết thúc nên không quay lại được nữa.</string>
+    <string name="srv_seat_not_out_of_run">App đó không bị loại khỏi đợt test.</string>
+    <string name="srv_seat_appeal_owner_only">Chỉ chủ app mới xin quay lại được.</string>
+    <string name="srv_seat_appeal_say_what">Kể lại chuyện đã xảy ra để admin quyết định.</string>
+    <string name="srv_seat_appeal_already">Bạn đã xin cho app này quay lại rồi.</string>
+    <string name="srv_seat_app_moving">App đó đang chuyển sang tài khoản khác nên chưa vào nhóm được.</string>
+    <string name="srv_seat_not_found">Không tìm thấy chỗ này.</string>
+    <string name="srv_seat_not_yours">Chỗ này không phải của bạn.</string>
+    <string name="srv_seat_moved_crew">App đã được chuyển sang nhóm khác. Xem lại chỗ của bạn nhé.</string>
+    <string name="srv_seat_already_out">App này đã ra khỏi nhóm rồi.</string>
+    <string name="srv_seat_crew_full_admin_only">Nhóm đã đủ người và lịch đã chốt. Bạn rút lúc này là 14 người khác mất công cả đợt, nên chỉ admin mới rút app được.</string>
+    <string name="srv_seat_phone_unknown">Máy này không cung cấp mã nhận dạng nên không vào nhóm được.</string>
+    <string name="srv_seat_same_phone">Máy này đã có chỗ trong nhóm đó. Mỗi máy chỉ được một app trong một nhóm.</string>
+    <string name="srv_seat_app_moved_refresh">App đó đã chuyển sang nhóm khác. Tải lại rồi thử lại.</string>
+    <string name="srv_seat_app_left_crew">App đó không còn trong nhóm.</string>
+    <string name="srv_seat_waiting_on_answers">App này đang chờ thành viên trả lời. Cho biết bạn có cài được không nhé.</string>
+    <string name="srv_seat_app_not_in_crew">App đó không có trong nhóm.</string>
+    <string name="srv_seat_live_app_feedback">App đó đã phát hành trên Play, còn nhóm chỉ để qua vòng closed testing. Bạn xin góp ý cho app nhé.</string>
+    <string name="srv_seat_app_already_in_crew">App đó đang ở trong một nhóm rồi. Mỗi app chỉ vào một nhóm một lúc, vì test hai nơi cùng 14 ngày cũng chỉ được tính một lần.</string>
+    <string name="srv_seat_app_in_crew_other_account">App đó đang ở trong một nhóm dưới tài khoản khác. Nếu là app của bạn, nhắn cho bộ phận hỗ trợ.</string>
+    <string name="srv_seat_app_public_feedback">App đó đã công khai trên Play, còn nhóm chỉ để qua vòng closed testing. Bạn xin góp ý cho app nhé.</string>
+    <string name="srv_seat_appeal_waiting">Bạn đang xin cho %1$s quay lại %2$s. Admin trả lời xong thì bạn mới vào nhóm mới được.</string>
+    <string name="srv_seat_appeal_waiting_unnamed">Bạn đang xin cho app quay lại nhóm cũ. Admin trả lời xong thì bạn mới vào nhóm mới được.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_app">Bạn đang xin cho app quay lại %1$s. Admin trả lời xong thì bạn mới vào nhóm mới được.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_crew">Bạn đang xin cho %1$s quay lại nhóm cũ. Admin trả lời xong thì bạn mới vào nhóm mới được.</string>
+    <string name="srv_seat_appeal_app_moved">App đã chuyển sang tài khoản khác nên không quay lại %1$s được.</string>
+    <string name="srv_seat_appeal_app_elsewhere">App đang ở %1$s nên không quay lại %2$s được.</string>
+    <string name="srv_seat_appeal_app_elsewhere_unnamed">App đang ở nhóm khác nên không quay lại %1$s được.</string>
+    <plurals name="srv_seat_short_tix">
+        <item quantity="other">Một chỗ giá %1$d tix, bạn đang có %2$d. Đánh giá app ở Circle để kiếm thêm.</item>
+    </plurals>
+    <string name="srv_seat_not_visible">Google Group tester chưa thấy app này trên Play. Thêm %1$s vào danh sách tester của closed testing, phát hành một bản lên đó, rồi thử lại.</string>
+    <string name="srv_seat_already_waiting">Bạn đang có app chờ ở %1$s. Nhóm đó đủ người thì bạn mới vào thêm nhóm khác được.</string>
+    <string name="srv_seat_already_waiting_unnamed">Bạn đang có app chờ trong một nhóm. Nhóm đó đủ người thì bạn mới vào thêm nhóm khác được.</string>
+
+    <!-- ===== Why an app was taken out of a crew: a short line on the owner's card. ===== -->
+    <!-- Both are night numbers: %1$d the night before, %2$d the night itself. -->
+    <string name="srv_seat_out_missed_days">Lỡ ngày %1$d và ngày %2$d.</string>
+    <string name="srv_seat_out_two_reports">Hai thành viên không cài được app.</string>
+    <string name="srv_seat_out_not_checked">Nhóm bắt đầu trước khi kiểm tra được app trên Play.</string>
+    <string name="srv_seat_out_app_deleted">App đã bị xóa</string>
+    <string name="srv_seat_out_crew_cancelled">Nhóm đã bị hủy</string>
+    <string name="srv_seat_out_handed">Admin TestTrack đã chuyển app sang tài khoản khác</string>
+
+    <!-- ===== Tix, the app's own credit. The word stays "tix". ===== -->
+    <plurals name="srv_tix_not_enough">
+        <item quantity="other">Cần %1$d tix, bạn đang có %2$d.</item>
+    </plurals>
+
+    <!-- ===== Sending a picture. ===== -->
+    <string name="srv_upload_too_large">Ảnh lớn quá.</string>
+    <string name="srv_upload_icon_unreadable">Không dùng được ảnh này. Chọn ảnh khác nhé.</string>
+    <string name="srv_upload_photo_unreadable">Không dùng được ảnh này. Chọn ảnh khác nhé.</string>
+    <string name="srv_upload_image_on_another_review">Ảnh này đã dùng cho một bài đánh giá khác.</string>
+    <string name="srv_upload_unreadable_picture">Không đọc được ảnh này. Gửi ảnh JPEG, PNG hoặc WebP nhé.</string>
+    <string name="srv_upload_review_not_yours">Chỉ người đánh giá, hoặc chủ app đang duyệt bài, mới gửi ảnh cho bài này được.</string>
+    <string name="srv_upload_unknown_kind">TestTrack không nhận loại ảnh này.</string>
+    <string name="srv_upload_wrong_format">Gửi ảnh JPEG, PNG hoặc WebP nhé.</string>
+    <string name="srv_upload_empty">Ảnh này bị trống.</string>
+    <string name="srv_upload_storage_full">Hiện chưa lưu ảnh mới được. Ảnh của bạn sẽ được gửi lại sau.</string>
+    <string name="srv_upload_id_taken">Mã ảnh này đã được dùng. Gửi lại bằng mã mới.</string>
+    <string name="srv_upload_too_many_waiting">Bạn đang có nhiều ảnh chờ xử lý. Hoàn tất các ảnh đã gửi rồi hãy gửi thêm.</string>
+    <string name="srv_upload_daily_limit">Hôm nay bạn đã gửi quá nhiều ảnh. Mai thử lại nhé.</string>
+    <string name="srv_upload_say_which_app">Cho biết ảnh này chụp app nào.</string>
+    <string name="srv_upload_crew_ended">Nhóm đó đã kết thúc từ lâu nên không nhận thêm ảnh.</string>
+    <string name="srv_upload_not_arrived">Chưa nhận được ảnh này. Gửi lại nhé.</string>
+    <string name="srv_upload_choose_own">Chọn ảnh do chính bạn gửi.</string>
+    <string name="srv_upload_other_purpose">Ảnh này được gửi cho mục khác.</string>
+    <string name="srv_upload_other_crew">Ảnh này được chụp ở nhóm khác.</string>
+    <string name="srv_upload_no_file">Không tìm thấy file này.</string>
+    <string name="srv_upload_file_gone">File này không còn được lưu nữa.</string>
+    <string name="srv_upload_file_not_yours">Bạn không có quyền xem file này.</string>
+    <string name="srv_upload_members_only_see">Chỉ thành viên mới xem được ảnh của nhóm.</string>
+    <string name="srv_upload_pictures_gone">Nhóm đó đã kết thúc từ lâu nên ảnh đã bị xóa.</string>
+    <string name="srv_upload_night_no_picture">Không thêm ảnh cho ngày đó được.</string>
+    <string name="srv_upload_open_app_first">Mở app trước đã. Ảnh phải đi kèm lượt mở.</string>
+    <string name="srv_upload_picture_already_attached">Ảnh này đã dùng cho mục khác.</string>
+
+    <!-- ===== Volunteering in a crew. ===== -->
+    <string name="srv_volunteer_phone_unknown">Máy này không cung cấp mã nhận dạng nên không test giúp được.</string>
+    <string name="srv_volunteer_not_started">Nhóm đó chưa bắt đầu. Từ ngày 1 của đợt test mới nhận tình nguyện viên.</string>
+    <string name="srv_volunteer_too_late">Nhóm đó đang ở ngày cuối nên không kịp vào nữa.</string>
+    <string name="srv_volunteer_has_seat">Bạn đã có app trong nhóm này nên không test giúp ở đây được.</string>
+    <string name="srv_volunteer_same_phone">Máy này đã có chỗ trong nhóm đó. Mỗi máy chỉ được một chỗ trong một nhóm.</string>
+    <string name="srv_volunteer_no_room">Nhóm đó hiện hết suất.</string>
+    <string name="srv_volunteer_no_place">Không tìm thấy suất test giúp này.</string>
+    <string name="srv_volunteer_not_active">Bạn không còn test giúp nhóm đó.</string>
+    <string name="srv_volunteer_just_joined_this">Bạn hoặc máy này vừa vào test giúp nhóm này rồi.</string>
+    <string name="srv_volunteer_just_joined_another">Bạn hoặc máy này vừa vào test giúp một nhóm khác.</string>
+    <string name="srv_volunteer_already_in_crew">Bạn đang test giúp nhóm này rồi.</string>
+    <string name="srv_volunteer_gone_left">Bạn đã rời nhóm này nên không thể test giúp lần nữa.</string>
+    <string name="srv_volunteer_gone_out">Bạn đã bị loại khỏi nhóm này nên không thể test giúp lần nữa.</string>
+    <string name="srv_volunteer_gone_released">Suất của bạn ở nhóm này đã đóng nên không nhận lại được.</string>
+    <string name="srv_volunteer_gone_removed">Admin TestTrack đã loại bạn khỏi nhóm này nên bạn không quay lại được.</string>
+    <string name="srv_volunteer_gone_done">Bạn đã test giúp nhóm này rồi.</string>
+    <string name="srv_volunteer_already_other">Bạn đang test giúp %1$s. Làm xong hoặc rời nhóm đó trước.</string>
+    <string name="srv_volunteer_already_other_unnamed">Bạn đang test giúp nhóm khác. Làm xong hoặc rời nhóm đó trước.</string>
+    <string name="srv_volunteer_already_one_unnamed">Bạn đang test giúp một nhóm. Làm xong hoặc rời nhóm đó trước.</string>
+    <plurals name="srv_volunteer_account_full">
+        <item quantity="other">Mỗi lúc bạn chỉ test giúp được %1$d nhóm. Làm xong hoặc rời một nhóm trước.</item>
+    </plurals>
+    <plurals name="srv_volunteer_phone_full">
+        <item quantity="other">Máy này đang test giúp %1$d nhóm. Làm xong hoặc rời một nhóm trước.</item>
+    </plurals>
+
+    <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
+    <string name="srv_volunteer_end_app_back">Có app quay lại đợt test.</string>
+    <string name="srv_volunteer_end_missed_night">Lỡ ngày %1$d.</string>
+</resources>

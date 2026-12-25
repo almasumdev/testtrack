@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the server says in the app: error snacks, lines on cards, chat bot lines. Keys start with srv_.
+     Each name is srv_ and the server's key. Text in %1$s or %1$d is a name or a number: keep them all.
+     This file has account, apps, chat, crews and Google Play; strings_server_work.xml has the rest. -->
+<resources>
+
+    <!-- A count inside a longer sentence that has two of them. -->
+    <plurals name="srv_count_hours">
+        <item quantity="other">%1$d giờ</item>
+    </plurals>
+    <plurals name="srv_count_minutes">
+        <item quantity="other">%1$d phút</item>
+    </plurals>
+    <!-- A problem only an older version of the app still reports. -->
+    <string name="srv_report_not_available">Play báo app không hỗ trợ máy hoặc quốc gia của mình</string>
+
+    <!-- ===== Account. ===== -->
+    <string name="srv_account_no_photo">Không tìm thấy ảnh này.</string>
+    <string name="srv_account_deleted">Tài khoản này đã bị xóa. Nhắn cho bộ phận hỗ trợ để lấy lại.</string>
+    <string name="srv_account_gone">Tài khoản đó không còn nữa.</string>
+    <string name="srv_account_no_member">Không tìm thấy thành viên này.</string>
+    <string name="srv_account_not_found">Không tìm thấy tài khoản này.</string>
+
+    <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
+    <string name="srv_app_update_testtrack">Cập nhật TestTrack từ Google Play rồi thử lại.</string>
+    <string name="srv_app_no_icon">Không tìm thấy biểu tượng này.</string>
+    <string name="srv_app_owned_elsewhere">App này đã có trên TestTrack ở một tài khoản khác. Nếu là app của bạn, nhắn cho bộ phận hỗ trợ.</string>
+    <string name="srv_app_name_needed_give">App tên gì? Nhập đúng tên hiện trên Play.</string>
+    <string name="srv_app_not_found">Không tìm thấy app này.</string>
+    <string name="srv_app_taken_off">Admin đã gỡ app đó khỏi TestTrack. Nhắn cho bộ phận hỗ trợ để lấy lại.</string>
+    <string name="srv_app_not_yours">App đó không phải của bạn.</string>
+    <string name="srv_app_icon_missing">Chưa nhận được biểu tượng app. Chọn lại app nhé.</string>
+    <string name="srv_app_no_public_listing_yet">App chưa có trang công khai trên Play. Khi nào lên production thì thử lại.</string>
+    <string name="srv_app_name_needed_type">App tên gì? Gõ đúng tên hiện trên Play.</string>
+    <string name="srv_app_no_public_page">App này chưa có trang công khai trên Play. Nếu chưa phát hành, chọn Closed testing.</string>
+    <string name="srv_app_update_then_open">Cập nhật TestTrack từ Google Play rồi mở lại app.</string>
+    <string name="srv_app_not_a_package">Đây không giống tên gói hay link Play. Dán link từ Play Console, hoặc tên gói dạng com.example.myapp.</string>
+    <string name="srv_app_gone">App đó không còn nữa.</string>
+    <!-- %1$s is the app. -->
+    <string name="srv_app_install_from_play">Cài %1$s từ Google Play. Bản cài từ nguồn khác không được tính.</string>
+    <string name="srv_app_delete_tested">App đã được test trong nhóm nên phải giữ lại lịch sử.</string>
+    <string name="srv_app_delete_in_crew">App đang chờ trong một nhóm. Rút app ra trước đã.</string>
+    <string name="srv_app_delete_open_request">App đang có yêu cầu góp ý chưa đóng. Đóng yêu cầu trước đã.</string>
+    <string name="srv_app_delete_had_feedback">App đã nhận góp ý nên phải giữ lại lịch sử.</string>
+
+    <!-- ===== Signing in and the session. ===== -->
+    <string name="srv_auth_sign_in">Bạn cần đăng nhập trước.</string>
+    <string name="srv_auth_token_invalid">Mã đăng nhập không hợp lệ.</string>
+    <string name="srv_auth_no_account_in_sign_in">Lần đăng nhập này không kèm tài khoản nào.</string>
+    <string name="srv_auth_need_verified_google">Đăng nhập bằng tài khoản Google đã xác minh nhé.</string>
+    <string name="srv_auth_session_invalid">Phiên đăng nhập không hợp lệ.</string>
+    <string name="srv_auth_wrong_token_kind">Sai loại token cho endpoint này.</string>
+    <string name="srv_auth_sign_in_unverified">Chưa xác minh được lần đăng nhập này.</string>
+    <string name="srv_auth_session_expired">Phiên đăng nhập đã hết hạn.</string>
+    <string name="srv_auth_test_server_not_listed">Đây là máy chủ thử nghiệm, và tài khoản của bạn không có trong danh sách.</string>
+    <string name="srv_auth_sign_in_again">Đăng nhập lại nhé.</string>
+    <string name="srv_auth_token_not_for_api">Token này không dùng cho API này.</string>
+
+    <!-- ===== Blocking a member. ===== -->
+    <string name="srv_block_yourself">Bạn không thể tự chặn mình.</string>
+
+    <!-- ===== Why an app that left a crew can't be appealed: a short line on the owner's card, with no full stop. ===== -->
+    <string name="srv_blocked_run_over">Đợt test đã kết thúc</string>
+    <string name="srv_blocked_app_moved">App đã chuyển sang tài khoản khác</string>
+    <string name="srv_blocked_crew_full">%1$s đã đủ người</string>
+    <string name="srv_blocked_app_elsewhere">App đang ở %1$s</string>
+    <string name="srv_blocked_app_elsewhere_unnamed">App đang ở nhóm khác</string>
+    <string name="srv_blocked_already_asked">Bạn đã xin quay lại rồi</string>
+    <string name="srv_blocked_owner_has_seat">Chủ app đang có chỗ khác trong nhóm này</string>
+    <string name="srv_blocked_phone_has_seat">Máy của chủ app đang giữ chỗ khác trong nhóm này</string>
+    <string name="srv_case_somebody_gone">Một bên trong khiếu nại này không còn trên TestTrack.</string>
+    <string name="srv_case_no_dispute">Không tìm thấy khiếu nại này.</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_chat_off">Chat đang tắt.</string>
+    <string name="srv_chat_members_only_post">Chỉ thành viên nhóm mới nhắn được ở đây.</string>
+    <string name="srv_chat_stopped_by_team">Admin TestTrack đã khóa quyền nhắn tin của bạn trong chat nhóm.</string>
+    <string name="srv_chat_agree_rules">Đồng ý với nội quy chat rồi mới nhắn được.</string>
+    <string name="srv_chat_members_only_pictures">Chỉ thành viên nhóm mới gửi ảnh được.</string>
+    <string name="srv_chat_finished_read_only">Nhóm đã kết thúc nên chat chỉ đọc được.</string>
+    <string name="srv_chat_paused_by_team">Admin TestTrack đã tạm khóa tin nhắn của bạn trong chat này.</string>
+    <string name="srv_chat_deleted_with_crew">Chat này đã bị xóa cùng dữ liệu của nhóm.</string>
+    <string name="srv_chat_mention_not_in_crew">Người hoặc app đó không có trong nhóm này.</string>
+    <string name="srv_chat_report_say_more">Ghi rõ có chuyện gì để admin TestTrack xử lý được.</string>
+    <string name="srv_chat_members_only_report">Chỉ thành viên nhóm mới báo cáo được trong chat này.</string>
+    <string name="srv_chat_no_message">Không tìm thấy tin nhắn này.</string>
+    <string name="srv_chat_report_team_line">Tin này là của admin TestTrack, không phải của thành viên.</string>
+    <string name="srv_chat_report_own_message">Bạn không thể báo cáo tin của chính mình.</string>
+    <string name="srv_chat_report_already_deleted">Tin nhắn đó đã bị xóa rồi.</string>
+    <string name="srv_chat_report_yourself">Bạn không thể tự báo cáo mình.</string>
+    <string name="srv_chat_no_person">Người này không có trong chat.</string>
+    <string name="srv_chat_members_only_read">Chỉ thành viên nhóm mới đọc được chat này.</string>
+    <string name="srv_chat_finished_no_post">Nhóm đã kết thúc. Bạn đọc được chat nhưng không nhắn được.</string>
+    <string name="srv_chat_write_something">Viết gì đó rồi mới gửi được.</string>
+    <string name="srv_chat_no_links">Chat nhóm không gửi link được. Bỏ link ra rồi thử lại.</string>
+    <string name="srv_chat_members_only_delete">Chỉ thành viên nhóm mới xóa được tin trong chat này.</string>
+    <string name="srv_chat_delete_own_only">Bạn chỉ xóa được tin của mình.</string>
+    <string name="srv_chat_message_id_taken">Mã tin nhắn này đã được dùng. Gửi lại bằng mã mới.</string>
+    <string name="srv_chat_no_reply_target">Tin bạn trả lời không còn nữa.</string>
+    <string name="srv_chat_limit_messages">Hết lượt nhắn hôm nay. Qua 0 giờ sẽ có thêm.</string>
+    <string name="srv_chat_limit_pictures">Hết lượt gửi ảnh hôm nay. Qua 0 giờ sẽ có thêm.</string>
+    <plurals name="srv_chat_too_many_mentions">
+        <item quantity="other">Mỗi tin chỉ nhắc được tối đa %1$d người hoặc app.</item>
+    </plurals>
+    <string name="srv_chat_rules_version">Bạn cần đồng ý với nội quy bản %1$d.</string>
+    <plurals name="srv_chat_too_long">
+        <item quantity="other">Tin nhắn dài quá. Tối đa %1$d ký tự.</item>
+    </plurals>
+
+    <!-- ===== In place of a quoted message that is hidden. ===== -->
+    <string name="srv_chat_hidden_reply">Đã ẩn</string>
+
+    <!-- ===== Lines the crew bot posts in the chat. ===== -->
+    <string name="srv_chat_bot_cancelled">Admin TestTrack đã dừng nhóm này. Từ giờ chat chỉ đọc được.</string>
+    <string name="srv_chat_bot_ended">Đợt test đã kết thúc. Từ giờ chat chỉ đọc được.</string>
+    <plurals name="srv_chat_bot_ended_deletes">
+        <item quantity="other">Đợt test đã kết thúc. Từ giờ chat chỉ đọc được và sẽ bị xóa sau %1$d ngày.</item>
+    </plurals>
+    <string name="srv_chat_bot_app_out">%1$s đã bị loại khỏi đợt test.</string>
+    <string name="srv_chat_bot_app_left">%1$s đã rời nhóm.</string>
+    <string name="srv_chat_bot_app_joined_run">%1$s vừa vào đợt test.</string>
+    <!-- %1$s is the app, %2$d how many apps are in, %3$d how many the crew takes. -->
+    <plurals name="srv_chat_bot_app_joined">
+        <item quantity="other">%1$s vừa vào nhóm. Đã có %2$d/%3$d app.</item>
+    </plurals>
+    <!-- %1$s is the crew. -->
+    <string name="srv_chat_bot_started">%1$s đã đủ người. Ngày 1 bắt đầu lúc 0 giờ, theo giờ của từng người.</string>
+    <string name="srv_chat_bot_first_night">Ngày 1 bắt đầu rồi. Mỗi ngày nhớ mở đủ app trong danh sách một lần.</string>
+    <!-- %1$d is tonight's number, %2$d how many nights the run has. -->
+    <string name="srv_chat_bot_halfway">Được nửa chặng rồi: ngày %1$d/%2$d.</string>
+    <string name="srv_chat_bot_last_night">Hôm nay là ngày cuối của đợt test. Mở đủ app thêm một lần nữa nhé.</string>
+
+    <!-- ===== Inside a crew: visits, updates, feedback, votes. ===== -->
+    <string name="srv_crew_not_found">Không tìm thấy nhóm này.</string>
+    <string name="srv_crew_gone">Nhóm đó không còn nữa.</string>
+    <string name="srv_crew_members_only_see">Chỉ thành viên mới xem được bên trong nhóm.</string>
+    <string name="srv_crew_no_record">Bạn không có lịch sử test ở nhóm đó.</string>
+    <string name="srv_crew_perfect_only">Chỉ đợt test trọn vẹn, ở nhóm đã xong, mới được hoàn tix.</string>
+    <string name="srv_crew_price_already_paid_back">Tix vào nhóm đã được hoàn cho bạn khi nhóm đóng.</string>
+    <string name="srv_crew_already_claimed">Bạn đã nhận rồi.</string>
+    <string name="srv_crew_finished_apps_only">Câu này chỉ dành cho app đã test xong cùng nhóm.</string>
+    <string name="srv_crew_already_answered">Bạn đã trả lời rồi.</string>
+    <string name="srv_crew_answer_time_passed">Đã hết hạn trả lời.</string>
+    <string name="srv_crew_update_owner_only">Chỉ chủ app mới báo cập nhật cho nhóm được.</string>
+    <string name="srv_crew_app_not_in_run">App đó không có trong đợt test.</string>
+    <string name="srv_crew_run_over">Đợt test của nhóm đó đã kết thúc.</string>
+    <string name="srv_crew_update_not_from_play">Cài bản mới từ Google Play trên máy này trước. Bản cài từ Android Studio hoặc file không được tính.</string>
+    <string name="srv_crew_update_already_has">Nhóm đã biết bản này rồi. Cài bản mới hơn từ Play trước đã.</string>
+    <string name="srv_crew_members_only_feedback">Chỉ thành viên nhóm mới gửi góp ý cho app trong nhóm được.</string>
+    <string name="srv_crew_feedback_own_app">Bạn không cần góp ý cho app của chính mình.</string>
+    <string name="srv_crew_app_not_part_of_run">App đó không thuộc đợt test này.</string>
+    <string name="srv_crew_down_owner_only">Chỉ chủ app mới tạm ngưng app được.</string>
+    <string name="srv_crew_app_not_in_a_run">App đó không ở trong đợt test nào.</string>
+    <string name="srv_crew_run_not_started_or_over">Đợt test của bạn chưa bắt đầu hoặc đã kết thúc.</string>
+    <string name="srv_crew_report_say_what">Ghi rõ lỗi gì để chủ app biết đường sửa.</string>
+    <string name="srv_crew_finished">Nhóm đó đã kết thúc.</string>
+    <string name="srv_crew_seat_decided">App này đã có kết quả rồi.</string>
+    <string name="srv_crew_vote_own_app">Bạn không thể bỏ phiếu cho app của mình.</string>
+    <string name="srv_crew_vote_members_only">Chỉ thành viên nhóm này mới bỏ phiếu được.</string>
+    <string name="srv_crew_vote_own_first">App của bạn phải được nhận trước. Có vậy mới chắc là máy của bạn đã thiết lập đúng.</string>
+    <string name="srv_crew_vote_already">Bạn đã trả lời cho app này rồi.</string>
+    <string name="srv_crew_not_filling">Nhóm đó không còn tuyển người.</string>
+    <string name="srv_crew_needs_two_apps">Nhóm cần ít nhất hai app đã kiểm tra mới chạy được.</string>
+    <string name="srv_crew_not_started_for_you">Với bạn, nhóm này chưa bắt đầu.</string>
+    <string name="srv_crew_this_run_over">Đợt test này đã kết thúc.</string>
+    <string name="srv_crew_details_deleted">Dữ liệu của nhóm đó đã bị xóa sau khi nhóm kết thúc.</string>
+    <string name="srv_crew_members_only_test">Chỉ thành viên nhóm mới test app trong nhóm được.</string>
+    <string name="srv_crew_not_running">Nhóm đó không chạy.</string>
+    <string name="srv_crew_app_not_here">App đó không có trong nhóm này.</string>
+    <string name="srv_crew_own_app_tonight">Tối nay bạn không cần mở app của chính mình.</string>
+    <plurals name="srv_crew_update_first">
+        <item quantity="other">Cập nhật %1$s từ Google Play trước đã. Bản cũ hết được tính từ khi bản mới ra được %2$d giờ.</item>
+    </plurals>
+    <plurals name="srv_crew_down_limit">
+        <item quantity="other">Mỗi đợt chỉ tạm ngưng app được %1$d ngày, và bạn đã dùng hết.</item>
+    </plurals>
+    <!-- %2$d is the number of a night of the run. -->
+    <string name="srv_crew_feedback_needed">Gửi góp ý riêng trên Play cho %1$s trước đã. Từ ngày %2$d bạn test app này, có góp ý rồi thì lượt mở mới được tính.</string>
+    <string name="srv_crew_finished_apps_stay">%1$s đã kết thúc nên các app trong nhóm được giữ nguyên kết quả.</string>
+    <plurals name="srv_crew_stay_seconds">
+        <item quantity="other">Ở trong app đủ %1$d giây mới được tính.</item>
+    </plurals>
+
+    <!-- ===== Circle, the feed. ===== -->
+    <string name="srv_feed_bad_page_marker">Trang này không hợp lệ. Tải lại Circle nhé.</string>
+    <string name="srv_feed_page_marker_no_seed">Trang này đã cũ. Tải lại Circle nhé.</string>
+
+    <!-- ===== The testers group check. ===== -->
+    <string name="srv_group_check_failed_retry">Chưa kiểm tra được Google Group. Lát nữa thử lại nhé.</string>
+    <string name="srv_group_check_failed">Chưa kiểm tra được Google Group.</string>
+    <string name="srv_group_not_configured">Phần kiểm tra Google Group chưa được cấu hình.</string>
+    <string name="srv_group_list_unreadable">Chưa đọc được danh sách Google Group.</string>
+    <string name="srv_group_check_timeout">Kiểm tra Google Group mất quá nhiều thời gian nên đã dừng.</string>
+    <string name="srv_group_own_only">Bạn chỉ quản lý được tư cách thành viên Google Group của mình.</string>
+
+    <!-- ===== Too many requests. ===== -->
+    <string name="srv_limit_reading">Bạn tải hơi nhiều rồi. Đăng nhập, hoặc lát nữa thử lại.</string>
+    <string name="srv_limit_sign_in">Bạn đăng nhập quá nhiều lần. Lát nữa thử lại nhé.</string>
+    <string name="srv_limit_play">Bạn đã tra quá nhiều app trên Google Play trong một giờ qua. Lát nữa thử lại nhé.</string>
+    <string name="srv_limit_upload">Bạn đã gửi quá nhiều ảnh trong một giờ qua. Lát nữa thử lại nhé.</string>
+    <string name="srv_limit_visit">Bạn đã gửi quá nhiều lượt mở trong một giờ qua. Lát nữa thử lại nhé.</string>
+    <string name="srv_limit_private_invite">Bạn đã mời quá nhiều người trong một giờ qua. Lát nữa thử lại nhé.</string>
+    <string name="srv_limit_private_invite_day">Hôm nay bạn đã mời quá nhiều người. Mai thử lại nhé.</string>
+    <string name="srv_limit_install_report_day">Hôm nay bạn đã báo lỗi quá nhiều app. Mai thử lại nhé.</string>
+    <string name="srv_limit_changes">Bạn đã thay đổi quá nhiều lần trong một giờ qua. Lát nữa thử lại nhé.</string>
+
+    <!-- ===== Names the server gives where there is nobody's own. ===== -->
+    <string name="srv_name_deleted_account">Tài khoản đã xóa</string>
+    <!-- Stands where a name would: a developer with no name. -->
+    <string name="srv_name_developer">Một lập trình viên</string>
+    <!-- The name the crew's automatic messages are posted under. -->
+    <string name="srv_name_crew_bot">Bot của nhóm</string>
+    <!-- Stand in a chat mention for a person the reader hid, after the @: "@member", "@app". -->
+    <string name="srv_name_hidden_member">thành viên</string>
+    <string name="srv_name_hidden_app">app</string>
+
+    <!-- ===== Looking an app up on Google Play. ===== -->
+    <string name="srv_play_no_such_package">Play không có app nào với tên gói này. Kiểm tra lại, hoặc chọn Closed testing nếu app chưa công khai.</string>
+    <string name="srv_play_closed_lookup_not_set_up">Chưa hỗ trợ tra app đang closed testing.</string>
+    <string name="srv_play_no_answer">Play chưa phản hồi về app này. Lát nữa thử lại nhé.</string>
+    <string name="srv_play_unreachable">Chưa kết nối được Play. Lát nữa thử lại nhé.</string>
+    <string name="srv_play_lookup_failed">Lúc này chưa tra được app đó.</string>
+    <string name="srv_play_signing_in_again">Phần kiểm tra Play của TestTrack đang đăng nhập lại. Vài phút nữa thử lại nhé.</string>
+    <string name="srv_play_listing_not_visible">TestTrack chưa thấy app này trên Play. Thêm Google Group tester, %1$s, vào closed testing, nhớ phát hành một bản lên đó, rồi thử lại.</string>
+</resources>
