@@ -8,17 +8,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /** The full rules, on the site. */
 private const val RULES_URL = "https://eazyverse.com/apps/testtrack/rules"
 
 private val RuleLines =
     listOf(
-        "Be kind. No insults, bullying or hate.",
-        "Keep it about testing. No spam or ads.",
-        "No sexual or violent content.",
-        "Don't share anyone's private details.",
-        "Report anything that breaks these rules.",
+        R.string.chat_rules_kind,
+        R.string.chat_rules_testing,
+        R.string.chat_rules_content,
+        R.string.chat_rules_private,
+        R.string.chat_rules_report,
     )
 
 /**
@@ -32,16 +34,16 @@ internal fun ChatRulesDialog(
 ) {
     val context = LocalContext.current
     Ask(
-        title = "Chat rules",
-        note = "The team can remove messages and stop members from chatting.",
-        confirm = "I agree",
+        title = tr(R.string.chat_rules_title),
+        note = tr(R.string.chat_rules_note),
+        confirm = tr(R.string.chat_rules_agree),
         onConfirm = onAgree,
-        dismiss = "Not now",
+        dismiss = tr(R.string.chat_rules_not_now),
         onDismiss = onNotNow,
     ) {
-        DialogSteps(RuleLines.map { AnnotatedString(it) })
+        DialogSteps(RuleLines.map { AnnotatedString(tr(it)) })
         Spacer(Modifier.height(4.dp))
         // The link's padding goes out into the dialog's margin, so its words line up with the steps.
-        InlineAction("Read the full rules", Modifier.offset(x = (-8).dp)) { openUrl(context, RULES_URL) }
+        InlineAction(tr(R.string.chat_rules_full), Modifier.offset(x = (-8).dp)) { openUrl(context, RULES_URL) }
     }
 }

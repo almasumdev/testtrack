@@ -26,8 +26,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.UserX
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.shortDate
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.BlockedMember
 import com.eazyverse.testtrack.viewmodel.BlockedMembersViewModel
 
@@ -64,22 +66,22 @@ fun BlockedMembersBody(
     Scaffold(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { PageBar("Blocked members", onBack) },
+        topBar = { PageBar(tr(R.string.chat_blocked_title), onBack) },
     ) { padding ->
         val page = Modifier.fillMaxSize().padding(padding)
         when {
-            members == null && failed != null -> Box(page) { RobotOffline("Blocked members didn't load", onRetry = onRetry) }
+            members == null && failed != null -> Box(page) { RobotOffline(tr(R.string.chat_blocked_failed), onRetry = onRetry) }
             members == null ->
                 PeopleRowsLoading(
-                    "Loading blocked members",
+                    tr(R.string.chat_blocked_loading),
                     page.padding(start = Gutter, end = Gutter, top = 8.dp),
                 )
             members.isEmpty() ->
                 Box(page) {
                     RobotState(
                         Prop.Lock,
-                        "You haven't blocked anyone.",
-                        "A member you block in a crew chat shows up here, so you can unblock them.",
+                        tr(R.string.chat_blocked_empty),
+                        tr(R.string.chat_blocked_empty_line),
                     )
                 }
             else ->
@@ -104,15 +106,15 @@ private fun BlockedRow(
     locked: Boolean,
     onUnblock: (BlockedMember) -> Unit,
 ) {
-    val since = instantOf(member.since)?.let { "Blocked ${shortDate(it)}" }
+    val since = instantOf(member.since)?.let { tr(R.string.chat_blocked_since, shortDate(it)) }
     TileRow(
         Lucide.UserX,
-        member.name.ifBlank { "A member" },
+        member.name.ifBlank { tr(R.string.chat_blocked_member) },
         subtitle = since,
         leading = { Avatar(member.photo, initialOf(member.name), size = 36.dp) },
         trailing = {
             Box(Modifier.offset(x = 8.dp)) {
-                InlineAction("Unblock", enabled = !locked, busy = busy) { onUnblock(member) }
+                InlineAction(tr(R.string.chat_unblock), enabled = !locked, busy = busy) { onUnblock(member) }
             }
         },
     )

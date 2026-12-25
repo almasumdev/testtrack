@@ -13,8 +13,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.firstName
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.viewmodel.acceptLater
 import com.eazyverse.testtrack.viewmodel.approve
 import com.eazyverse.testtrack.viewmodel.askAgain
@@ -125,23 +128,26 @@ fun CheckScreen(
                     onOpenWaiting = onOpen,
                     onAcceptLater = { reviewId ->
                         val name = request.reviews.firstOrNull { it.id == reviewId }?.let { settledCheck(request, it)?.first?.firstName }
-                        feed.acceptLater(context, reviewId, name ?: "The reviewer")
+                        feed.acceptLater(context, reviewId, name ?: tr(R.string.chat_waiting_the_reviewer))
                     },
                 )
             feed.offline -> {
                 PageBar("", closeOnce)
-                RobotOffline("Couldn't load this", onRetry = { feed.load(context) })
+                RobotOffline(tr(R.string.chat_waiting_load_failed), onRetry = { feed.load(context) })
             }
             else -> CheckSkeleton(closeOnce)
         }
     }
     if (askingAgain && review != null && !step.finished) {
         Ask(
-            title = "Ask for a new screenshot?",
+            title = tr(R.string.chat_waiting_ask_again_title),
             body =
-                "They get ${FeedRules.RECHECK_HOURS} hours to show it on Play again. ${FeedRules.RECHECK_FEE} tix " +
-                    "are held until then. You can ask once.",
-            confirm = "Ask",
+                tr(
+                    R.string.chat_waiting_ask_again_body,
+                    trn(R.plurals.chat_waiting_hours, FeedRules.RECHECK_HOURS),
+                    trn(R.plurals.common_tix, FeedRules.RECHECK_FEE),
+                ),
+            confirm = tr(R.string.chat_waiting_ask),
             onConfirm = {
                 askingAgain = false
                 feed.askAgain(context, review)
@@ -152,9 +158,9 @@ fun CheckScreen(
     val later = settled?.first
     if (acceptingLater && later != null) {
         Ask(
-            title = "Accept it after all?",
+            title = tr(R.string.chat_waiting_accept_title),
             body = acceptAfterAll(later.reward),
-            confirm = "Accept and pay",
+            confirm = tr(R.string.chat_waiting_accept),
             onConfirm = {
                 acceptingLater = false
                 feed.acceptLater(context, later.id, later.firstName)

@@ -1,10 +1,12 @@
 package com.eazyverse.testtrack.viewmodel
 
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatLine
 import com.eazyverse.testtrack.domain.ChatReport
 import com.eazyverse.testtrack.domain.ChatReportReason
 import com.eazyverse.testtrack.domain.ChatSelect
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ChatReportIn
@@ -24,12 +26,6 @@ import kotlinx.coroutines.launch
  * changes what an old message shows without changing its `rev`, so each is followed by a full
  * read of the chat from the top, never by waiting for a poll.
  */
-
-private const val THANKS = "Thanks. The team will look at it."
-private const val REPORTED_NOT_BLOCKED = "We got your report. Blocking them didn't work, try again."
-
-/** What a line waiting for the rules says if they are not agreed to. */
-internal const val RULES_DECLINED_LINE = "Agree to the chat rules to send."
 
 /**
  * Who this reader blocked, read when the chat opens and each time it comes back on screen. Quiet:
@@ -119,7 +115,11 @@ fun CrewChatViewModel.report(
         }
         val blockedNow = author == null || tryBlock(author)
         reloaded(changed = author != null)
-        if (blockedNow) Snacks.done(THANKS) else Snacks.error(REPORTED_NOT_BLOCKED) { block(author.orEmpty()) }
+        if (blockedNow) {
+            Snacks.done(tr(R.string.chat_report_thanks))
+        } else {
+            Snacks.error(tr(R.string.chat_report_not_blocked)) { block(author.orEmpty()) }
+        }
     }
 }
 
@@ -140,7 +140,7 @@ fun CrewChatViewModel.reportPerson(
             return@launch
         }
         reloaded(changed = false)
-        Snacks.done(THANKS)
+        Snacks.done(tr(R.string.chat_report_thanks))
     }
 }
 

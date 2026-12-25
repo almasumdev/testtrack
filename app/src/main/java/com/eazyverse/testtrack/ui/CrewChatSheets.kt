@@ -36,7 +36,10 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Reply
 import com.composables.icons.lucide.Trash2
 import com.composables.icons.lucide.Users
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatPicks
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** The bar's ⋮: mute or unmute, and the crew's members when it has a page for them. */
@@ -51,7 +54,7 @@ internal fun ChatMenu(
     // button, is pulled back to end on the page's gutter.
     val shift = barEndShift(Lucide.EllipsisVertical)
     Box {
-        PageBarIcon(Lucide.EllipsisVertical, "Chat options", onClick = { open = true }) {
+        PageBarIcon(Lucide.EllipsisVertical, tr(R.string.chat_menu_options), onClick = { open = true }) {
             Box(
                 Modifier.size(40.dp).background(if (open) t.glass2 else t.glass2.copy(alpha = 0f), CircleShape),
                 contentAlignment = Alignment.Center,
@@ -66,14 +69,14 @@ internal fun ChatMenu(
         ) {
             MenuRow(
                 if (view.muted) Lucide.Bell else Lucide.BellOff,
-                if (view.muted) "Unmute chat" else "Mute chat",
-                if (view.muted) null else "Mentions still reach you",
+                tr(if (view.muted) R.string.chat_menu_unmute else R.string.chat_menu_mute),
+                if (view.muted) null else tr(R.string.chat_menu_mute_hint),
             ) {
                 open = false
                 actions.onMute()
             }
             if (view.members) {
-                MenuRow(Lucide.Users, "Members") {
+                MenuRow(Lucide.Users, tr(R.string.chat_menu_members)) {
                     open = false
                     actions.onMembers()
                 }
@@ -118,11 +121,14 @@ internal fun PickBar(
     actions: ChatActions,
 ) {
     val t = Tt.colors
-    PageBar("${picks.count} selected", actions.onClearSelection, close = true) {
-        if (picks.reply) PickButton(Lucide.Reply, "Reply", t.text2, actions.onReplyPicked)
-        if (picks.copy) PickButton(Lucide.Copy, "Copy", t.text2, actions.onCopyPicked)
-        if (picks.report) PickButton(Lucide.Flag, "Report", t.text2, actions.onReportPicked)
-        if (picks.delete) PickButton(Lucide.Trash2, if (picks.removeOnly) "Remove" else "Delete", t.bad, actions.onDeletePicked)
+    PageBar(trn(R.plurals.chat_picked, picks.count), actions.onClearSelection, close = true) {
+        if (picks.reply) PickButton(Lucide.Reply, tr(R.string.chat_reply), t.text2, actions.onReplyPicked)
+        if (picks.copy) PickButton(Lucide.Copy, tr(R.string.common_copy), t.text2, actions.onCopyPicked)
+        if (picks.report) PickButton(Lucide.Flag, tr(R.string.chat_report), t.text2, actions.onReportPicked)
+        if (picks.delete) {
+            val label = tr(if (picks.removeOnly) R.string.common_remove else R.string.chat_delete)
+            PickButton(Lucide.Trash2, label, t.bad, actions.onDeletePicked)
+        }
     }
 }
 

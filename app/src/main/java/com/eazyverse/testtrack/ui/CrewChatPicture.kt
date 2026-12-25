@@ -38,9 +38,11 @@ import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.ImageOff
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RotateCcw
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatLine
 import com.eazyverse.testtrack.domain.ChatPicture
 import com.eazyverse.testtrack.domain.SendState
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.proofSource
 
@@ -121,8 +123,10 @@ internal fun ChatPictureBubble(
                                 trackColor = Color.Transparent,
                             )
                         }
-                    SendState.QUEUED -> OverMark { Icon(Lucide.Clock, "Waiting to send", Modifier.size(22.dp), tint = t.onPhoto) }
-                    SendState.FAILED -> OverMark { Icon(Lucide.RotateCcw, "Try again", Modifier.size(22.dp), tint = t.onPhoto) }
+                    SendState.QUEUED ->
+                        OverMark { Icon(Lucide.Clock, tr(R.string.chat_picture_waiting), Modifier.size(22.dp), tint = t.onPhoto) }
+                    SendState.FAILED ->
+                        OverMark { Icon(Lucide.RotateCcw, tr(R.string.common_try_again), Modifier.size(22.dp), tint = t.onPhoto) }
                     SendState.SENT -> Unit
                 }
             }
@@ -153,7 +157,7 @@ private fun PictureImage(
                 .build()
         }
     val shown: (Size) -> Unit = { size -> if (size.width > 0f && size.height > 0f) onShape(size.width / size.height) }
-    val description = if (mine) "Your picture" else "A picture"
+    val description = tr(if (mine) R.string.chat_picture_yours else R.string.chat_picture_theirs)
     if (local) {
         SubcomposeAsyncImage(
             model = model,
@@ -172,7 +176,7 @@ private fun PictureImage(
             contentScale = ContentScale.Crop,
             loading = { PictureLoading() },
             onError = { if (it.result.throwable.isRefused()) onRefused() },
-            error = { PictureMissing("Couldn't load") },
+            error = { PictureMissing(tr(R.string.chat_picture_load_failed)) },
             onSuccess = { shown(it.painter.intrinsicSize) },
         )
     }
@@ -195,7 +199,7 @@ internal fun OverMark(mark: @Composable () -> Unit) {
 /** A picture past its day: a plain box in its place. */
 @Composable
 private fun ExpiredPicture() {
-    PictureMissing("Picture expired")
+    PictureMissing(tr(R.string.chat_picture_expired))
 }
 
 @Composable

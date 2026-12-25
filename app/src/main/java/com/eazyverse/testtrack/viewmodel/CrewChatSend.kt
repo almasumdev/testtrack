@@ -3,6 +3,7 @@ package com.eazyverse.testtrack.viewmodel
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.ProofImages
 import com.eazyverse.testtrack.data.ServerUpload
 import com.eazyverse.testtrack.domain.ChatAllowance
@@ -12,7 +13,9 @@ import com.eazyverse.testtrack.domain.ChatLine
 import com.eazyverse.testtrack.domain.ChatMention
 import com.eazyverse.testtrack.domain.ChatPicture
 import com.eazyverse.testtrack.domain.ChatQuote
+import com.eazyverse.testtrack.domain.SendFault
 import com.eazyverse.testtrack.domain.SendState
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiChatLeft
 import com.eazyverse.testtrack.net.ApiError
@@ -119,18 +122,18 @@ suspend fun CrewChatViewModel.sendPicture(
     val captionProblem = ChatAllowance.problem(caption, limits, packages)
     if (!ChatAllowance.canPickPicture(captionProblem, messagesLeft, picturesLeft, canPost, canSendNow)) {
         when {
-            !canSendNow -> Snacks.info("Still loading the chat. Try again in a moment.")
+            !canSendNow -> Snacks.info(tr(R.string.chat_still_loading))
             !canPost ->
                 Snacks.info(
                     when (whyNot) {
-                        "out" -> "Your app is out of this run, so you can't post."
-                        "paused" -> "The team has paused your messages in this chat."
-                        else -> "You can't post in this chat right now."
+                        "out" -> tr(R.string.chat_send_out)
+                        "paused" -> tr(R.string.chat_paused)
+                        else -> tr(R.string.chat_send_closed)
                     },
                 )
-            picturesLeft <= 0 -> Snacks.info("No pictures left today.")
-            messagesLeft <= 0 -> Snacks.info("No messages left today.")
-            else -> Snacks.error("Fix the caption first.")
+            picturesLeft <= 0 -> Snacks.info(tr(R.string.chat_fault_no_pictures))
+            messagesLeft <= 0 -> Snacks.info(tr(R.string.chat_fault_no_messages))
+            else -> Snacks.error(tr(R.string.chat_send_fix_caption))
         }
         return false
     }
@@ -236,12 +239,12 @@ internal fun CrewChatViewModel.failed(
                 val kind = error.details["kind"]
                 val left = ApiChatLeft(messages = messagesLeft, pictures = picturesLeft)
                 left(if (kind == "pictures") left.copy(pictures = 0) else left.copy(messages = 0))
-                if (kind == "pictures") "No pictures left today." else "No messages left today."
+                if (kind == "pictures") SendFault.NO_PICTURES.kept else SendFault.NO_MESSAGES.kept
             }
-            error?.code == "link_not_allowed" -> "Links can't be sent here."
+            error?.code == "link_not_allowed" -> SendFault.NO_LINKS.kept
             error?.code == "not_allowed" -> {
                 removedFromCrew()
-                "You're no longer in this crew."
+                SendFault.NOT_IN_CREW.kept
             }
             error?.code in CLOSED_CODES -> {
                 pollSoon()
@@ -273,7 +276,7 @@ private fun CrewChatViewModel.rulesRefused(
         declined = {
             // A line that has since been tried again on its own is on its way: leave it be.
             if (id !in posting && pending[id] != null) {
-                mark(id, SendState.FAILED, RULES_DECLINED_LINE)
+                mark(id, SendState.FAILED, SendFault.RULES_DECLINED.kept)
                 persistQueue()
             }
         },

@@ -42,7 +42,10 @@ import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.CheckCheck
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Maximize2
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.textUseLabel
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.proofRemoved
 
@@ -106,7 +109,7 @@ internal fun reviewWords(
     val length = plainLength(written)
     return ThreadPart.Words(
         written,
-        footStart = if (needs > 0) "$length characters" else "",
+        footStart = if (needs > 0) trn(R.plurals.chat_thread_characters, length) else "",
         footEnd = textUseLabel(use).orEmpty(),
         footOk = needs > 0 && length >= needs,
     )
@@ -139,7 +142,7 @@ internal fun ThreadGroup(
     modifier: Modifier = Modifier,
     side: ThreadSide = ThreadSide.LEFT,
     face: ThreadFace = if (side == ThreadSide.LEFT) ThreadFace.PERSON else ThreadFace.NONE,
-    who: String = if (face == ThreadFace.APP) "Developer" else "",
+    who: String = if (face == ThreadFace.APP) tr(R.string.chat_thread_developer) else "",
     time: String = "",
     sent: Boolean = false,
     app: ThreadApp? = null,
@@ -185,7 +188,7 @@ internal fun ThreadGroup(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (sent) {
-                    Icon(Lucide.CheckCheck, "Sent", Modifier.size(12.dp), tint = t.ok)
+                    Icon(Lucide.CheckCheck, tr(R.string.chat_sent), Modifier.size(12.dp), tint = t.ok)
                     Spacer(Modifier.width(4.dp))
                 }
                 Text(time, style = chatStyle(11.5f, 15f), fontWeight = FontWeight.Normal, color = t.text3, maxLines = 1)
@@ -205,7 +208,7 @@ private fun ThreadFaceMark(
 ) {
     val t = Tt.colors
     if (face == ThreadFace.APP && app != null) {
-        Box(Modifier.size(Face).semantics { contentDescription = "Developer" }) {
+        Box(Modifier.size(Face).semantics { contentDescription = tr(R.string.chat_thread_developer) }) {
             AppMark(app.packageName, app.name, app.icon, size = Face)
         }
         return
@@ -246,7 +249,7 @@ private fun PictureBubble(
                 .clip(shape)
                 .border(1.dp, t.cardLine, shape)
                 .semantics(mergeDescendants = true) {},
-        ) { PictureMissing("Picture removed") }
+        ) { PictureMissing(tr(R.string.chat_thread_picture_removed)) }
         return
     }
     val frame = remember(part.ref) { ProofFrame(onGone = { gone = true }) }
@@ -255,7 +258,7 @@ private fun PictureBubble(
             .size(part.width, part.height)
             .clip(shape)
             .background(t.surface3)
-            .clickable(onClickLabel = "Open the screenshot", onClick = onOpen)
+            .clickable(onClickLabel = tr(R.string.chat_open_screenshot), onClick = onOpen)
             .border(1.dp, t.cardLine, shape),
     ) {
         CompositionLocalProvider(LocalProofFrame provides frame) {

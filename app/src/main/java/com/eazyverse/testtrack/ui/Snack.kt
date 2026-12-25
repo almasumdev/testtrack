@@ -16,6 +16,8 @@ import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /*
  * One snackbar for the whole app. See docs/design/snackbar/snackbar.html.
@@ -130,9 +132,10 @@ object Snacks {
         if (standing?.id == item.id || standing?.look == item.look) standing = null
     }
 
-    const val TRY_AGAIN = "Try again"
-    const val OFFLINE_LINE = "Couldn't reach TestTrack. Check your connection."
-    const val PICTURE_UNREADABLE = "Couldn't open that picture. Try another."
+    // Getters, so each is said in the language in use when it is shown.
+    val TRY_AGAIN: String get() = tr(R.string.common_try_again)
+    val OFFLINE_LINE: String get() = tr(R.string.chat_snack_offline)
+    val PICTURE_UNREADABLE: String get() = tr(R.string.chat_snack_picture_unreadable)
 }
 
 /**

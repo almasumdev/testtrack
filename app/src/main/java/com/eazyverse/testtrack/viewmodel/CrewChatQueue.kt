@@ -8,6 +8,7 @@ import com.eazyverse.testtrack.domain.ChatLine
 import com.eazyverse.testtrack.domain.ChatMention
 import com.eazyverse.testtrack.domain.ChatPicture
 import com.eazyverse.testtrack.domain.ChatQuote
+import com.eazyverse.testtrack.domain.SendFault
 import com.eazyverse.testtrack.domain.SendState
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiChatMention
@@ -46,7 +47,7 @@ private val outboxWrites = Mutex()
 internal enum class SendOutcome { SENT, QUEUED, REFUSED, RULES, STALE }
 
 /** A picture kept for sending that is no longer on the phone (the system cleared it). */
-internal class PictureLost : Exception("That picture is no longer on this phone. Send it again.")
+internal class PictureLost : Exception(SendFault.PICTURE_LOST.kept)
 
 /** A failure a later try can cure: no connection, a timeout, the server briefly down, or a slow-down. Not a refusal. */
 internal fun Throwable.sendIsTransient(): Boolean =

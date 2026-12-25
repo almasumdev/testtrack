@@ -30,6 +30,8 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -124,7 +126,7 @@ internal fun ThreadNote(
     tone: NoteTone = NoteTone.QUIET,
     icon: ImageVector = Lucide.Info,
     more: AnnotatedString? = null,
-    moreTitle: String = "More about this",
+    moreTitle: String = tr(R.string.chat_thread_more),
 ) {
     val t = Tt.colors
     val (ink, ground) =
@@ -168,7 +170,7 @@ internal fun ThreadNote(
     tone: NoteTone = NoteTone.QUIET,
     icon: ImageVector = Lucide.Info,
     more: String? = null,
-    moreTitle: String = "More about this",
+    moreTitle: String = tr(R.string.chat_thread_more),
 ) = ThreadNote(AnnotatedString(text), tone, icon, more?.let(::AnnotatedString), moreTitle)
 
 /**

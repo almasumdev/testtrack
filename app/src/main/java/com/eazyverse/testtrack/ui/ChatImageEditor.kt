@@ -9,9 +9,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatAllowance
 import com.eazyverse.testtrack.domain.ChatLimits
 import com.eazyverse.testtrack.domain.DraftProblem
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.viewmodel.CrewChatViewModel
 import com.eazyverse.testtrack.viewmodel.sendPicture
 import kotlinx.coroutines.Dispatchers
@@ -66,7 +69,7 @@ internal fun ChatPictureEditor(
             busy = footer.busy,
             onSend = {
                 if (canSend) {
-                    footer.finish("That picture couldn't be made ready. Try again.") { picture ->
+                    footer.finish(tr(R.string.chat_editor_not_ready)) { picture ->
                         val jpeg = withContext(Dispatchers.Default) { picture.chatJpeg() }
                         vm.sendPicture(context, jpeg, caption)
                     }
@@ -82,8 +85,8 @@ private fun captionLine(
     limits: ChatLimits,
 ): String? =
     when (problem) {
-        DraftProblem.LINK -> "Links can't be sent here. Take it out to send."
-        DraftProblem.TOO_LONG -> "That's over ${limits.maxLength} characters. Make it shorter to send."
-        DraftProblem.TOO_MANY_MENTIONS -> "You can mention up to ${limits.maxMentions} people or apps in one message."
+        DraftProblem.LINK -> tr(R.string.chat_draft_link_caption)
+        DraftProblem.TOO_LONG -> trn(R.plurals.chat_draft_too_long, limits.maxLength)
+        DraftProblem.TOO_MANY_MENTIONS -> trn(R.plurals.chat_draft_mentions, limits.maxMentions)
         DraftProblem.NONE -> null
     }

@@ -46,9 +46,13 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatLine
 import com.eazyverse.testtrack.domain.ChatRow
 import com.eazyverse.testtrack.domain.ChatThread
+import com.eazyverse.testtrack.domain.SendFault
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
 import java.time.LocalDate
@@ -145,7 +149,7 @@ private fun NewDivider(count: Int) {
     Row(Modifier.fillMaxWidth().padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f).height(1.dp).background(t.glassBorder))
         Text(
-            "$count new",
+            trn(R.plurals.chat_new_count, count),
             Modifier.padding(horizontal = 8.dp),
             style = chatStyle(12f, 16f),
             fontWeight = FontWeight.Bold,
@@ -212,15 +216,22 @@ internal fun FailedRow(
         Row(
             Modifier
                 .clip(RoundedCornerShape(6.dp))
-                .clickable(onClickLabel = "Try again") { actions.onRetryLine(line) }
+                .clickable(onClickLabel = tr(R.string.common_try_again)) { actions.onRetryLine(line) }
                 .padding(horizontal = 4.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(Lucide.CircleAlert, null, Modifier.size(14.dp), tint = t.bad)
             Spacer(Modifier.width(5.dp))
-            Text("Not sent. Tap to retry", style = chatStyle(12f, 16f), fontWeight = FontWeight.Medium, color = t.bad)
+            Text(
+                tr(R.string.chat_not_sent),
+                style = chatStyle(12f, 16f),
+                fontWeight = FontWeight.Medium,
+                color = t.bad,
+            )
         }
-        if (line.error.isNotBlank()) Text(line.error, Modifier.padding(end = 4.dp), style = chatStyle(12f, 16f), color = t.text3)
+        if (line.error.isNotBlank()) {
+            Text(SendFault.shown(line.error), Modifier.padding(end = 4.dp), style = chatStyle(12f, 16f), color = t.text3)
+        }
     }
 }
 
@@ -238,9 +249,9 @@ internal fun SendNote(
         }
         val words =
             when {
-                queued -> "Sends when you're back online"
-                sending -> "Sending"
-                else -> "Sent"
+                queued -> tr(R.string.chat_send_queued)
+                sending -> tr(R.string.chat_sending)
+                else -> tr(R.string.chat_sent)
             }
         Text(words, style = chatStyle(11.5f, 15f), fontWeight = FontWeight.Medium, color = t.text3)
     }
@@ -255,8 +266,8 @@ internal fun ChatEmptyNote(
     val t = Tt.colors
     RobotState(
         Prop.Chat,
-        "No messages yet",
-        if (canPost) "Say hi to your crew." else "Nobody wrote in this chat.",
+        tr(R.string.chat_empty_title),
+        tr(if (canPost) R.string.chat_empty_write else R.string.chat_empty_read),
         modifier,
         fill = false,
         robot = 140.dp,

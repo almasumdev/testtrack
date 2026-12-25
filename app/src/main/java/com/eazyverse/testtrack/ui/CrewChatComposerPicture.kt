@@ -30,7 +30,10 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import com.composables.icons.lucide.ImagePlus
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatAllowance
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
 
@@ -54,7 +57,7 @@ internal fun PictureButton(
     Box {
         FieldButton(
             Lucide.ImagePlus,
-            if (canAttach || !view.ready) "Send a picture" else "No pictures left today",
+            tr(if (canAttach || !view.ready) R.string.chat_send_picture else R.string.chat_no_pictures_button),
             48.dp,
             48.dp,
             21.dp,
@@ -71,9 +74,9 @@ internal fun PictureButton(
 /** Why the picture button is grey, said briefly when it is tapped. */
 private fun pictureTip(view: ChatView): String =
     when {
-        !view.ready -> "Still loading the chat. Try again in a moment."
-        view.messagesLeft <= 0 -> "No messages left today. More after midnight."
-        else -> "No pictures left today. You get ${view.limits.picturesPerDay} more after midnight."
+        !view.ready -> tr(R.string.chat_still_loading)
+        view.messagesLeft <= 0 -> tr(R.string.chat_tip_no_messages)
+        else -> trn(R.plurals.chat_tip_no_pictures, view.limits.picturesPerDay)
     }
 
 /** A short note over the picture button, gone after a few seconds or a tap. */

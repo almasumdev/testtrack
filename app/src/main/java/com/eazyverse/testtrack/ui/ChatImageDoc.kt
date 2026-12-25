@@ -9,6 +9,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import kotlin.math.max
 import kotlin.math.min
 
@@ -41,14 +43,18 @@ internal enum class EditMode { NONE, CROP, DRAW, HIDE }
 
 /** A crop's shape: free, or a width over height held while a corner is dragged. */
 internal enum class CropShape(
-    val label: String,
+    /** A shape's own figures, the same in every language; none for the free one, which has a word. */
+    private val figures: String,
     val ratio: Float?,
 ) {
-    FREE("Free", null),
+    FREE("", null),
     SQUARE("1:1", 1f),
     FOUR_THREE("4:3", 4f / 3f),
     THREE_FOUR("3:4", 3f / 4f),
     WIDE("16:9", 16f / 9f),
+    ;
+
+    val label: String get() = figures.ifEmpty { tr(R.string.chat_editor_crop_free) }
 }
 
 internal data class PictureDoc(

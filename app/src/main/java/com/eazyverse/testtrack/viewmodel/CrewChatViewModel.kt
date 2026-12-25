@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.ChatNotifications
 import com.eazyverse.testtrack.domain.ChatAllowance
 import com.eazyverse.testtrack.domain.ChatDraft
@@ -18,6 +19,7 @@ import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.domain.ChatState
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.DraftProblem
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiChatLeft
 import com.eazyverse.testtrack.net.ApiChatPage
@@ -32,9 +34,6 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
-
-/** Said when a tapped quote's message was deleted, or is no longer kept. */
-private const val GONE_LINE = "That message is gone."
 
 /**
  * One crew's chat: what is held of it, the poll that keeps it current while it is on screen, and
@@ -79,7 +78,8 @@ class CrewChatViewModel : ViewModel() {
         internal set
     var limits by mutableStateOf(ChatLimits())
         internal set
-    var botName by mutableStateOf("Crew bot")
+    /** The bot's name as the server says it, blank until it has: the screen then says its own. */
+    var botName by mutableStateOf("")
         private set
 
     /** Older messages wait on the server. */
@@ -421,9 +421,9 @@ class CrewChatViewModel : ViewModel() {
         if (seeking) return
         val held = lines.firstOrNull { it.id == quote.id }
         when {
-            quote.deleted || held?.deleted == true -> Snacks.info(GONE_LINE)
+            quote.deleted || held?.deleted == true -> sayGone()
             held != null -> onFound(held.id)
-            !moreBefore -> Snacks.info(GONE_LINE)
+            !moreBefore -> sayGone()
             else -> {
                 seeking = true
                 loadingOlder = true
@@ -433,7 +433,7 @@ class CrewChatViewModel : ViewModel() {
                             if (!older()) break
                         }
                         val found = lines.firstOrNull { it.id == quote.id }
-                        if (found == null || found.deleted) Snacks.info(GONE_LINE) else onFound(found.id)
+                        if (found == null || found.deleted) sayGone() else onFound(found.id)
                     } catch (e: CancellationException) {
                         throw e
                     } catch (_: Exception) {
@@ -446,6 +446,9 @@ class CrewChatViewModel : ViewModel() {
             }
         }
     }
+
+    /** A tapped quote's message was deleted, or is no longer kept. */
+    private fun sayGone() = Snacks.info(tr(R.string.chat_gone_message))
 
     /** Mute or unmute. Shown at once, and put back if the server says no. */
     fun toggleMute() {

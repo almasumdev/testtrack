@@ -71,6 +71,8 @@ import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.WifiOff
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -240,7 +242,7 @@ private fun SwipeAway(
             ).semantics {
                 customActions =
                     listOf(
-                        CustomAccessibilityAction("Dismiss") {
+                        CustomAccessibilityAction(tr(R.string.chat_snack_dismiss)) {
                             Snacks.gone(item)
                             true
                         },

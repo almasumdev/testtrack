@@ -47,7 +47,10 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageCircle
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatState
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 
@@ -141,9 +144,9 @@ private fun BoxScope.ChatFab(
             .semantics {
                 contentDescription =
                     when {
-                        readOnly -> "Chat, read only"
-                        count > 0 -> "Chat, $count unread"
-                        else -> "Chat"
+                        readOnly -> tr(R.string.chat_entry_read_only)
+                        count > 0 -> trn(R.plurals.chat_entry_unread, count)
+                        else -> tr(R.string.chat_entry)
                     }
             }.padding(start = if (wide) 18.dp else 16.dp, end = if (wide && count > 0) 12.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -166,7 +169,7 @@ private fun BoxScope.ChatFab(
         AnimatedVisibility(wide, enter = expandHorizontally() + fadeIn(), exit = shrinkHorizontally() + fadeOut()) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Spacer(Modifier.width(8.dp))
-                Text("Chat", style = chatStyle(15.5f, 20f), fontWeight = FontWeight.Bold, color = ink)
+                Text(tr(R.string.chat_entry), style = chatStyle(15.5f, 20f), fontWeight = FontWeight.Bold, color = ink)
                 if (readOnly) {
                     Spacer(Modifier.width(8.dp))
                     Icon(Lucide.Lock, null, Modifier.size(14.dp), tint = t.text3)
@@ -215,9 +218,9 @@ internal fun CrewChatTileButton(
     val muted = crew.chatMuted
     val said =
         when {
-            count == 0 -> "Open chat"
-            muted -> "Open chat, muted, $count unread"
-            else -> "Open chat, $count unread"
+            count == 0 -> tr(R.string.chat_tile_open)
+            muted -> trn(R.plurals.chat_tile_open_muted, count)
+            else -> trn(R.plurals.chat_tile_open_unread, count)
         }
     Box(
         Modifier

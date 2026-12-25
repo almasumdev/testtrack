@@ -51,6 +51,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.ProofEditing
 import kotlinx.coroutines.CancellationException
@@ -175,14 +177,14 @@ internal fun PhotoCrop(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                "Move and pinch to fit",
+                tr(R.string.chat_crop_title),
                 Modifier.padding(top = 12.dp),
                 style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 25.sp),
                 fontWeight = FontWeight.Bold,
                 color = t.text,
             )
             Text(
-                if (failed) "That photo could not be opened. Choose another one." else "Your photo shows in a circle.",
+                tr(if (failed) R.string.chat_crop_failed else R.string.chat_crop_circle),
                 Modifier.padding(top = 4.dp),
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (failed) t.bad else t.text3,
@@ -234,8 +236,8 @@ internal fun PhotoCrop(
                 Modifier.widthIn(max = 480.dp).fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Secondary("Cancel", Modifier.weight(1f), onClick = onCancel)
-                Primary("Use photo", Modifier.weight(1f), enabled = picture != null) {
+                Secondary(tr(R.string.common_cancel), Modifier.weight(1f), onClick = onCancel)
+                Primary(tr(R.string.chat_crop_use), Modifier.weight(1f), enabled = picture != null) {
                     val shown = picture ?: return@Primary
                     val side = frame.width.toFloat()
                     onUse(cut(shown, CropFit(shown.width, shown.height, side, side * RING, zoom, pan)))

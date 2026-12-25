@@ -63,6 +63,8 @@ import com.composables.icons.lucide.Send
 import com.composables.icons.lucide.Type
 import com.composables.icons.lucide.Undo2
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -118,7 +120,7 @@ internal fun PenColours(
                     .clip(CircleShape)
                     .background(colour)
                     .border(if (on) 3.dp else 1.5.dp, t.onPhoto, CircleShape)
-                    .clickable(onClickLabel = "Pick this colour") { onPick(colour) },
+                    .clickable(onClickLabel = tr(R.string.chat_editor_pick_colour)) { onPick(colour) },
             )
         }
     }
@@ -174,18 +176,18 @@ internal fun ToolsTopBar(
         Modifier.fillMaxWidth().height(EditorTopBar).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        EditorButton(Lucide.X, "Close", onClick = onClose)
+        EditorButton(Lucide.X, tr(R.string.common_close), onClick = onClose)
         Spacer(Modifier.weight(1f))
         PictureTool.entries.filter { it in tools }.forEach { tool ->
             when (tool) {
-                PictureTool.CROP -> EditorButton(Lucide.Crop, "Crop and turn") { onTool(tool) }
-                PictureTool.DRAW -> EditorButton(Lucide.Pencil, "Draw") { onTool(tool) }
-                PictureTool.WORDS -> EditorButton(Lucide.Type, "Add words") { onTool(tool) }
-                PictureTool.HIDE -> EditorButton(Lucide.EyeOff, "Hide details") { onTool(tool) }
+                PictureTool.CROP -> EditorButton(Lucide.Crop, tr(R.string.chat_editor_crop_turn)) { onTool(tool) }
+                PictureTool.DRAW -> EditorButton(Lucide.Pencil, tr(R.string.chat_editor_draw)) { onTool(tool) }
+                PictureTool.WORDS -> EditorButton(Lucide.Type, tr(R.string.chat_editor_add_words)) { onTool(tool) }
+                PictureTool.HIDE -> EditorButton(Lucide.EyeOff, tr(R.string.chat_hide_details)) { onTool(tool) }
             }
             Spacer(Modifier.width(8.dp))
         }
-        EditorButton(Lucide.Undo2, "Undo", enabled = canUndo, onClick = onUndo)
+        EditorButton(Lucide.Undo2, tr(R.string.chat_editor_undo), enabled = canUndo, onClick = onUndo)
     }
 }
 
@@ -198,13 +200,13 @@ internal fun DrawTopBar(
     canUndo: Boolean,
     onUndo: () -> Unit,
     onDone: () -> Unit,
-    doneLabel: String = "Done drawing",
+    doneLabel: String = tr(R.string.chat_editor_done_drawing),
 ) {
     Row(
         Modifier.fillMaxWidth().height(EditorTopBar).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        EditorButton(Lucide.Undo2, "Undo", enabled = canUndo, onClick = onUndo)
+        EditorButton(Lucide.Undo2, tr(R.string.chat_editor_undo), enabled = canUndo, onClick = onUndo)
         Spacer(Modifier.weight(1f))
         EditorButton(Lucide.Check, doneLabel, active = true, size = 48.dp, onClick = onDone)
     }
@@ -220,9 +222,9 @@ internal fun CropTopBar(
         Modifier.fillMaxWidth().height(EditorTopBar).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        EditorButton(Lucide.X, "Cancel cropping", onClick = onCancel)
+        EditorButton(Lucide.X, tr(R.string.chat_editor_cancel_crop), onClick = onCancel)
         Spacer(Modifier.weight(1f))
-        EditorButton(Lucide.Check, "Done cropping", active = true, size = 48.dp, onClick = onDone)
+        EditorButton(Lucide.Check, tr(R.string.chat_editor_done_crop), active = true, size = 48.dp, onClick = onDone)
     }
 }
 
@@ -237,7 +239,7 @@ internal fun CropBar(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        EditorButton(Lucide.RotateCw, "Turn a quarter", onClick = onTurn)
+        EditorButton(Lucide.RotateCw, tr(R.string.chat_editor_turn), onClick = onTurn)
         Spacer(Modifier.width(10.dp))
         Row(
             Modifier.weight(1f).horizontalScroll(rememberScrollState()),
@@ -346,7 +348,7 @@ internal fun WordsEntry(
         Modifier
             .fillMaxSize()
             .background(t.photoScrim)
-            .clickable(interactionSource = null, indication = null, onClickLabel = "Done", onClick = onDone),
+            .clickable(interactionSource = null, indication = null, onClickLabel = tr(R.string.chat_editor_done), onClick = onDone),
     ) {
         Row(
             Modifier.fillMaxWidth().height(EditorTopBar).padding(start = 16.dp, end = 12.dp),
@@ -354,7 +356,7 @@ internal fun WordsEntry(
         ) {
             PenColours(ink, onInk, Modifier.weight(1f))
             Spacer(Modifier.width(10.dp))
-            EditorButton(Lucide.Check, "Done", active = true, size = 48.dp, onClick = onDone)
+            EditorButton(Lucide.Check, tr(R.string.chat_editor_done), active = true, size = 48.dp, onClick = onDone)
         }
         Box(
             Modifier
@@ -428,7 +430,7 @@ internal fun CaptionBar(
                     ) {
                         if (value.text.isEmpty()) {
                             Text(
-                                "Add a caption...",
+                                tr(R.string.chat_editor_caption_hint),
                                 style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 20.sp),
                                 color = t.onPhoto.copy(alpha = 0.6f),
                                 maxLines = 1,
@@ -444,7 +446,7 @@ internal fun CaptionBar(
                     .size(48.dp)
                     .clip(CircleShape)
                     .background(if (lit) t.accent else t.onPhoto.copy(alpha = 0.18f))
-                    .clickable(enabled = canSend && !busy, onClickLabel = "Send", onClick = onSend),
+                    .clickable(enabled = canSend && !busy, onClickLabel = tr(R.string.chat_send), onClick = onSend),
                 contentAlignment = Alignment.Center,
             ) {
                 if (busy) {
@@ -452,7 +454,7 @@ internal fun CaptionBar(
                 } else {
                     Icon(
                         Lucide.Send,
-                        "Send",
+                        tr(R.string.chat_send),
                         Modifier.size(20.dp),
                         tint = if (canSend) t.onAccent else t.onPhoto.copy(alpha = 0.4f),
                     )

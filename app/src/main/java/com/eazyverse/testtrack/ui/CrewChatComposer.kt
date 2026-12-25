@@ -65,6 +65,7 @@ import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Send
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatAllowance
 import com.eazyverse.testtrack.domain.ChatDraft
 import com.eazyverse.testtrack.domain.ChatQuote
@@ -72,6 +73,8 @@ import com.eazyverse.testtrack.domain.DraftProblem
 import com.eazyverse.testtrack.domain.MentionFinder
 import com.eazyverse.testtrack.domain.MentionOption
 import com.eazyverse.testtrack.domain.MentionQuery
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 
@@ -112,12 +115,12 @@ internal fun ChatComposer(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Quote(
-                    quote.copy(who = "Replying to ${quote.who}"),
+                    quote.copy(who = tr(R.string.chat_replying_to, quote.who)),
                     Modifier.weight(1f),
                     maxWidth = Dp.Unspecified,
                     flat = true,
                 )
-                FieldButton(Lucide.X, "Stop replying", 44.dp, 36.dp, 17.dp, t.text2, onClick = actions.onClearReply)
+                FieldButton(Lucide.X, tr(R.string.chat_stop_replying), 44.dp, 36.dp, 17.dp, t.text2, onClick = actions.onClearReply)
             }
         }
         Row(verticalAlignment = Alignment.Bottom) {
@@ -153,7 +156,7 @@ internal fun ChatComposer(
                     Spacer(Modifier.width(8.dp))
                     RoundButton(
                         Lucide.Send,
-                        "Send",
+                        tr(R.string.chat_send),
                         48.dp,
                         20.dp,
                         // The accent own bubbles wear, the same as Send in the picture editor.
@@ -206,9 +209,9 @@ private fun rememberMentionTyping(
 
 private fun problemLine(view: ChatView): String =
     when (view.problem) {
-        DraftProblem.LINK -> "Links can't be sent here. Take it out to send. To point at an app, type @ and pick it."
-        DraftProblem.TOO_LONG -> "That's over ${view.limits.maxLength} characters. Make it shorter to send."
-        DraftProblem.TOO_MANY_MENTIONS -> "You can mention up to ${view.limits.maxMentions} people or apps in one message."
+        DraftProblem.LINK -> tr(R.string.chat_draft_link)
+        DraftProblem.TOO_LONG -> trn(R.plurals.chat_draft_too_long, view.limits.maxLength)
+        DraftProblem.TOO_MANY_MENTIONS -> trn(R.plurals.chat_draft_mentions, view.limits.maxMentions)
         DraftProblem.NONE -> ""
     }
 
@@ -274,7 +277,7 @@ private fun ChatField(
                 Box(Modifier.weight(1f).padding(vertical = 14.dp)) {
                     if (value.text.isEmpty()) {
                         Text(
-                            if (open) "Message ${view.crewName}" else "No messages left today",
+                            if (open) tr(R.string.chat_field_hint, view.crewName) else tr(R.string.chat_field_none_left),
                             style = chatStyle(15f, 20f),
                             color = t.text4,
                             maxLines = 1,
@@ -284,19 +287,18 @@ private fun ChatField(
                     inner()
                 }
                 if (count != null) {
+                    val spoken = trn(R.plurals.chat_field_left_spoken, count)
                     Text(
-                        "$count left",
+                        trn(R.plurals.chat_field_left, count),
                         Modifier
                             .padding(start = 6.dp, top = 14.dp, bottom = 14.dp)
-                            .semantics {
-                                contentDescription = if (count == 1) "1 message left today" else "$count messages left today"
-                            },
+                            .semantics { contentDescription = spoken },
                         style = chatStyle(12f, 20f).tabular(),
                         color = t.text4,
                     )
                 }
                 if (canMention) {
-                    FieldButton(Lucide.AtSign, "Mention someone", 44.dp, 48.dp, 20.dp, t.text3, onClick = onAt)
+                    FieldButton(Lucide.AtSign, tr(R.string.chat_mention_button), 44.dp, 48.dp, 20.dp, t.text3, onClick = onAt)
                 } else {
                     Spacer(Modifier.width(16.dp))
                 }

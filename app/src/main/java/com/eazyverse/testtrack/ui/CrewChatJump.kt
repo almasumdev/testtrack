@@ -27,7 +27,9 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatRow
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -120,6 +122,6 @@ internal fun SeekingNote(modifier: Modifier = Modifier) {
     ) {
         CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = t.accentInk)
         Spacer(Modifier.width(8.dp))
-        Text("Finding the message", style = chatStyle(12.5f, 17f), fontWeight = FontWeight.Medium, color = t.text2)
+        Text(tr(R.string.chat_finding), style = chatStyle(12.5f, 17f), fontWeight = FontWeight.Medium, color = t.text2)
     }
 }

@@ -24,6 +24,9 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -75,17 +78,13 @@ internal fun HideBar(hidden: Int) {
     val t = Tt.colors
     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp)) {
         Text(
-            "Drag a box over names, emails and photos. Pinch to zoom in.",
+            tr(R.string.chat_editor_hide_help),
             style = MaterialTheme.typography.bodyMedium,
             color = t.onPhoto,
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            when (hidden) {
-                0 -> "Nothing hidden yet"
-                1 -> "1 hidden area"
-                else -> "$hidden hidden areas"
-            },
+            if (hidden == 0) tr(R.string.chat_editor_hidden_none) else trn(R.plurals.chat_editor_hidden, hidden),
             style = MaterialTheme.typography.bodySmall,
             color = t.onPhoto.copy(alpha = 0.7f),
         )
@@ -122,7 +121,7 @@ internal fun Unreadable(
 ) {
     Box(Modifier.fillMaxSize().safeDrawingPadding()) {
         Box(Modifier.padding(horizontal = 12.dp).height(EditorTopBar), contentAlignment = Alignment.Center) {
-            EditorButton(Lucide.X, "Close", onClick = onClose)
+            EditorButton(Lucide.X, tr(R.string.common_close), onClick = onClose)
         }
         Text(
             text,
