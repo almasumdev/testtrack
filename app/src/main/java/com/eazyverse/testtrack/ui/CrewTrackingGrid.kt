@@ -52,7 +52,9 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.CalendarCheck
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.Lucide
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 import com.eazyverse.testtrack.viewmodel.AppNights
@@ -98,7 +100,7 @@ internal fun TrackingGrid(
     /** The row of how many each night counted for, under the squares. */
     showCounts: Boolean = true,
     /** The quiet line at the foot. */
-    note: String = "Tap a face to see who it is",
+    note: String = tr(R.string.cpage_grid_tap_face),
 ) {
     val t = Tt.colors
     val short = remember(pictures) { shortNights(pictures) }
@@ -112,16 +114,16 @@ internal fun TrackingGrid(
         ) {
             when {
                 chip != null -> chip()
-                finished -> StatusChip("$nights nights done", Tone.QUIET, Lucide.CalendarCheck)
-                short.isEmpty() -> StatusChip("On track for Google", Tone.OK)
-                else -> StatusChip("Short on ${pluralOf(short.size, "night")} ${short.joinToString()}", Tone.WARN)
+                finished -> StatusChip(trn(R.plurals.cpage_nights_done, nights), Tone.QUIET, Lucide.CalendarCheck)
+                short.isEmpty() -> StatusChip(tr(R.string.cpage_grid_on_track), Tone.OK)
+                else -> StatusChip(shortOn(short), Tone.WARN)
             }
             Spacer(Modifier.weight(1f))
             if (onKey != null) {
                 // 32 drawn, 48 to touch, without the row growing to 48.
                 Box(Modifier.size(32.dp).wrapContentSize(unbounded = true)) {
                     IconButton(onClick = onKey) {
-                        Icon(Lucide.Info, "What the squares mean", Modifier.size(18.dp), tint = t.accentInk)
+                        Icon(Lucide.Info, tr(R.string.cpage_key_title), Modifier.size(18.dp), tint = t.accentInk)
                     }
                 }
             }
@@ -137,7 +139,7 @@ internal fun TrackingGrid(
                         modifier =
                             Modifier
                                 .clip(RoundedCornerShape(6.dp))
-                                .clickable(onClickLabel = "See who this is") { onFace(tester) },
+                                .clickable(onClickLabel = tr(R.string.cpage_tile_see_who)) { onFace(tester) },
                         lead = {
                             Box {
                                 Box(
@@ -145,7 +147,12 @@ internal fun TrackingGrid(
                                         .size(face)
                                         .clip(CircleShape)
                                         .semantics {
-                                            contentDescription = if (tester.volunteer) "${tester.name}, volunteer" else tester.name
+                                            contentDescription =
+                                                if (tester.volunteer) {
+                                                    tr(R.string.cpage_grid_face_volunteer, tester.name)
+                                                } else {
+                                                    tester.name
+                                                }
                                         }.then(if (tester.out) Modifier.alpha(0.45f) else Modifier),
                                 ) {
                                     Avatar(
@@ -169,7 +176,7 @@ internal fun TrackingGrid(
                                     .then(if (i + 1 == today) Modifier.background(lit) else Modifier)
                                     .padding(CellGap / 2),
                             ) {
-                                Cell(square, Modifier.fillMaxWidth(), "${tester.name}, night ${i + 1}")
+                                Cell(square, Modifier.fillMaxWidth(), square.heard(tester.name, i + 1))
                             }
                         }
                     }
@@ -320,35 +327,13 @@ private fun lookOf(square: Square): SquareLook {
     }
 }
 
-/** What a square is called, in the key and to a screen reader. */
-private fun Square.said(finished: Boolean): String =
-    when (this) {
-        Square.PICTURE -> if (finished) "Picture kept" else "Picture in"
-        Square.BY_HAND -> "Picked by hand"
-        Square.OPENED -> "Opened"
-        Square.WAITING -> "On its way"
-        Square.WAITING_LONG -> "Waiting for hours"
-        Square.MISSED -> "Missed"
-        Square.NOT_OWED -> "Not owed"
-        Square.TONIGHT -> "Tonight"
-        Square.TO_COME -> if (finished) "After they left" else "To come"
-        Square.BEFORE -> "Not joined yet"
-    }
-
-/** The same, as a screen reader hears it after whose square it is. */
-private fun Square.heard(): String =
-    when (this) {
-        Square.PICTURE -> "picture in"
-        Square.BY_HAND -> "picked by hand"
-        Square.OPENED -> "opened"
-        Square.WAITING -> "on its way"
-        Square.WAITING_LONG -> "waiting for hours"
-        Square.MISSED -> "missed"
-        Square.NOT_OWED -> "not owed"
-        Square.TONIGHT -> "tonight"
-        Square.TO_COME -> "to come"
-        Square.BEFORE -> "not joined yet"
-    }
+/** The nights short of Google's 12, by number. Never called with none. */
+private fun shortOn(nights: List<Int>): String =
+    trn(
+        R.plurals.cpage_grid_short_on,
+        nights.size,
+        nights.map { it.toString() }.reduce { said, next -> tr(R.string.common_list_sep, said, next) },
+    )
 
 @Composable
 private fun Cell(
@@ -364,7 +349,7 @@ private fun Cell(
             .clip(shape)
             .background(look.fill)
             .then(if (look.dashed) Modifier.dashedEdge(look.edge, 4.dp) else Modifier.border(look.width, look.edge, shape))
-            .semantics { contentDescription = "$said: ${square.heard()}" },
+            .semantics { contentDescription = said },
     )
 }
 
@@ -413,14 +398,13 @@ internal fun SquaresKey(
     onDismiss: () -> Unit,
 ) {
     val t = Tt.colors
-    PickerSheet("What the squares mean", onDismiss = onDismiss, skipHalf = true) {
+    PickerSheet(tr(R.string.cpage_key_title), onDismiss = onDismiss, skipHalf = true) {
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 28.dp)) {
             Text(
                 if (finished) {
-                    "Each square is one tester on one night. The number under a night is how many opened it."
+                    tr(R.string.cpage_key_intro_finished)
                 } else {
-                    "Each square is one tester on one night. The number under a night is how many it counted for. " +
-                        "Google asks for ${CrewRules.FLOOR}."
+                    tr(R.string.cpage_key_intro, CrewRules.FLOOR)
                 },
                 style = TextStyles.QuietLine,
                 color = t.text3,

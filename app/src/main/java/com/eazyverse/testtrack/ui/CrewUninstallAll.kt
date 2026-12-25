@@ -38,6 +38,9 @@ import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Trash2
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -111,52 +114,70 @@ private fun UninstallCardBox(
     CrewCard(padding = PaddingValues(14.dp)) {
         when (card) {
             UninstallCard.LOCKED -> {
-                CardTop(Lucide.Lock, "$left ${appsWord(left)} on this phone", opens.orEmpty(), info = LOCKED_INFO)
+                CardTop(
+                    Lucide.Lock,
+                    trn(R.plurals.cpage_uninstall_on_phone, left),
+                    opens.orEmpty(),
+                    info = trn(R.plurals.cpage_uninstall_locked, CrewRules.UNINSTALL_AFTER_DAYS),
+                )
                 Spacer(Modifier.height(12.dp))
-                Primary("Uninstall all ($left)", enabled = false, mark = rememberVectorPainter(Lucide.Lock)) {}
+                Primary(tr(R.string.cpage_uninstall_all, left), enabled = false, mark = rememberVectorPainter(Lucide.Lock)) {}
             }
             UninstallCard.READY -> {
-                CardTop(Lucide.Trash2, "$left ${appsWord(left)} on this phone", "Android asks before each one")
+                CardTop(Lucide.Trash2, trn(R.plurals.cpage_uninstall_on_phone, left), tr(R.string.cpage_uninstall_asks))
                 Spacer(Modifier.height(12.dp))
-                Primary("Uninstall all ($left)", mark = trash, onClick = onAll)
+                Primary(tr(R.string.cpage_uninstall_all, left), mark = trash, onClick = onAll)
             }
             UninstallCard.RUNNING -> {
-                CardTop(Lucide.Trash2, "Removing apps", "$done of $total removed", sub = t.accentInk)
+                CardTop(
+                    Lucide.Trash2,
+                    tr(R.string.cpage_uninstall_removing),
+                    tr(R.string.cpage_uninstall_progress, done, total),
+                    sub = t.accentInk,
+                )
                 run?.let { Meter(it) }
                 Spacer(Modifier.height(12.dp))
-                Secondary("Stop", Modifier.fillMaxWidth(), onClick = actions.onStop)
+                Secondary(tr(R.string.cpage_uninstall_stop), Modifier.fillMaxWidth(), onClick = actions.onStop)
             }
             UninstallCard.KEPT_ONE -> {
-                CardTop(Lucide.Trash2, "You kept ${names[run?.current].orEmpty().ifBlank { "this app" }}", "$done of $total removed")
+                val name = names[run?.current].orEmpty()
+                CardTop(
+                    Lucide.Trash2,
+                    if (name.isBlank()) tr(R.string.cpage_uninstall_kept_this) else tr(R.string.cpage_uninstall_kept, name),
+                    tr(R.string.cpage_uninstall_progress, done, total),
+                )
                 run?.let { Meter(it) }
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Secondary("Stop", Modifier.weight(1f), onClick = actions.onStop)
-                    Primary("Next app", Modifier.weight(1f), mark = next, onClick = actions.onNext)
+                    Secondary(tr(R.string.cpage_uninstall_stop), Modifier.weight(1f), onClick = actions.onStop)
+                    Primary(tr(R.string.cpage_uninstall_next), Modifier.weight(1f), mark = next, onClick = actions.onNext)
                 }
             }
             UninstallCard.PARTIAL -> {
-                CardTop(Lucide.Trash2, "$done removed, $left still here", "You kept some, or stopped")
+                CardTop(
+                    Lucide.Trash2,
+                    tr(R.string.cpage_uninstall_partial, done, left),
+                    tr(R.string.cpage_uninstall_partial_line),
+                )
                 run?.let { Meter(it) }
                 Spacer(Modifier.height(12.dp))
-                Primary("Uninstall the rest ($left)", mark = trash, onClick = onAll)
+                Primary(tr(R.string.cpage_uninstall_rest, left), mark = trash, onClick = onAll)
             }
             UninstallCard.ALL_REMOVED ->
                 CardDone(
                     Prop.Trophy,
-                    "All $done ${appsWord(done)} removed",
-                    "Nothing from ${crewName.ifBlank { "this crew" }} is left on this phone.",
+                    trn(R.plurals.cpage_uninstall_all_removed, done),
+                    if (crewName.isBlank()) {
+                        tr(R.string.cpage_uninstall_nothing_left_this)
+                    } else {
+                        tr(R.string.cpage_uninstall_nothing_left, crewName)
+                    },
                 )
             UninstallCard.NONE_LEFT ->
-                CardDone(Prop.Phone, "None left on this phone", "Every app from this crew is already gone.")
+                CardDone(Prop.Phone, tr(R.string.cpage_uninstall_none_title), tr(R.string.cpage_uninstall_none_line))
         }
     }
 }
-
-private const val LOCKED_INFO =
-    "Opens ${CrewRules.UNINSTALL_AFTER_DAYS} days after the whole crew has finished. Until then, keep the apps on this phone."
-
-private fun appsWord(n: Int) = if (n == 1) "app" else "apps"
 
 /** The icon tile, two lines, and an optional (i) at the end. */
 @Composable
@@ -183,7 +204,7 @@ private fun CardTop(
             )
         }
         if (info != null) {
-            InfoDot("Why it is locked", t.text4, glyph = 18.dp, slot = 32.dp) { CalloutLine(AnnotatedString(info)) }
+            InfoDot(tr(R.string.cpage_uninstall_why_locked), t.text4, glyph = 18.dp, slot = 32.dp) { CalloutLine(AnnotatedString(info)) }
         }
     }
 }
@@ -242,7 +263,7 @@ private fun UninstallList(
         if (rows.live.isNotEmpty() && rows.gone.isNotEmpty()) {
             Hairline(start = 8.dp)
             Text(
-                "Already gone, not counted",
+                tr(R.string.cpage_uninstall_gone_heading),
                 Modifier.padding(start = 8.dp, top = 10.dp, bottom = 2.dp),
                 style = tileStyle(12f, 16f, FontWeight.Bold),
                 color = t.text4,
@@ -285,11 +306,11 @@ private fun UninstallAppRow(
     val asking = row.state == UninstallRowState.ASKING
     val (line, lineInk) =
         when (row.state) {
-            UninstallRowState.ASKING -> "Android is asking" to t.accentInk
-            UninstallRowState.REMOVED -> "Removed" to Status.posted
-            UninstallRowState.EARLIER -> "Not on this phone" to t.text3
-            UninstallRowState.KEPT -> "You kept it" to t.text3
-            else -> (if (app.left) "Left the crew" else app.packageName) to t.text3
+            UninstallRowState.ASKING -> tr(R.string.cpage_uninstall_row_asking) to t.accentInk
+            UninstallRowState.REMOVED -> tr(R.string.cpage_uninstall_row_removed) to Status.posted
+            UninstallRowState.EARLIER -> tr(R.string.cpage_card_not_installed) to t.text3
+            UninstallRowState.KEPT -> tr(R.string.cpage_uninstall_row_kept) to t.text3
+            else -> (if (app.left) tr(R.string.cpage_uninstall_row_left) else app.packageName) to t.text3
         }
     Row(
         Modifier
@@ -340,7 +361,7 @@ private fun UninstallAppRow(
         }
         when (row.state) {
             UninstallRowState.OPEN, UninstallRowState.KEPT ->
-                RowPill("Uninstall", PillKind.SOFT, onClick = { onOne(app.packageName) })
+                RowPill(tr(R.string.cpage_uninstall_row_button), PillKind.SOFT, onClick = { onOne(app.packageName) })
             UninstallRowState.ASKING ->
                 Box(
                     Modifier

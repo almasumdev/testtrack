@@ -1,6 +1,9 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatState
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 
 /*
  * Crews, in the shape the screen needs them.
@@ -15,20 +18,23 @@ import com.eazyverse.testtrack.domain.ChatState
 
 /** What a crew is doing, which is also which of the four screens its own page shows. */
 enum class CrewPhase(
-    /** Its tab's name. */
-    val label: String,
+    /** Its tab's name, as a string resource. */
+    private val labelRes: Int,
 ) {
     /** Taking seats, and not yours. The one a new seat would go into. */
-    OPEN("Open"),
+    OPEN(R.string.cpage_tab_open),
 
     /** Yours, and not started: still filling, or full and waiting for your midnight. */
-    LOBBY("Lobby"),
+    LOBBY(R.string.cpage_tab_lobby),
 
     /** The fourteen days. The part of the app that was already worth using. */
-    RUN("Run"),
+    RUN(R.string.cpage_tab_run),
 
     /** Over. What it did, kept. */
-    RECORD("Record"),
+    RECORD(R.string.cpage_tab_record),
+    ;
+
+    val label: String get() = tr(labelRes)
 }
 
 /** Where one seat has got to. */
@@ -457,25 +463,29 @@ data class Crew(
     val standing: String
         get() =
             when {
-                volunteer?.ended == true -> "You're out"
-                volunteerWaiting -> "Starts in ${untilStart(startsIn)}"
-                out && phase != CrewPhase.RECORD -> "Your app is out"
-                phase == CrewPhase.OPEN -> "${CrewRules.SEATS - taken} seats left"
-                phase == CrewPhase.LOBBY && filling -> "Filling, $filled of ${CrewRules.SEATS}"
-                phase == CrewPhase.LOBBY -> "Starts in ${untilStart(startsIn)}"
-                nightsDone -> "Your nights are done"
-                phase == CrewPhase.RUN -> "Day $ownDay of $ownNights"
-                else -> "Finished after $finishedDays days"
+                volunteer?.ended == true -> tr(R.string.cpage_standing_volunteer_out)
+                volunteerWaiting -> startsLine(startsIn)
+                out && phase != CrewPhase.RECORD -> tr(R.string.cpage_your_app_is_out)
+                phase == CrewPhase.OPEN -> trn(R.plurals.cpage_standing_seats_left, CrewRules.SEATS - taken)
+                phase == CrewPhase.LOBBY && filling -> tr(R.string.cpage_standing_filling, filled, CrewRules.SEATS)
+                phase == CrewPhase.LOBBY -> startsLine(startsIn)
+                nightsDone -> tr(R.string.cpage_standing_nights_done)
+                phase == CrewPhase.RUN -> tr(R.string.cpage_standing_day, ownDay, ownNights)
+                else -> trn(R.plurals.cpage_standing_finished, finishedDays)
             }
 }
+
+/** The whole line for a crew waiting on its midnight. */
+private fun startsLine(ms: Long): String =
+    if (ms < 60_000L) tr(R.string.cpage_standing_starts_any_moment) else tr(R.string.cpage_standing_starts_in, untilStart(ms))
 
 /** "9h 14m", for the wait between filling and midnight. Never seconds: nobody is counting. */
 fun untilStart(ms: Long): String {
     val minutes = (ms / 60_000L).coerceAtLeast(0L)
     val hours = minutes / 60
     return when {
-        minutes < 1L -> "any moment"
-        hours < 1L -> "${minutes}m"
-        else -> "${hours}h ${minutes % 60}m"
+        minutes < 1L -> tr(R.string.cpage_wait_any_moment)
+        hours < 1L -> tr(R.string.common_time_minutes, minutes)
+        else -> tr(R.string.cpage_wait_hours_minutes, hours, minutes % 60)
     }
 }

@@ -9,10 +9,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.ProofStore
 import com.eazyverse.testtrack.data.ReviewCaptureService
 import com.eazyverse.testtrack.data.Session
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.VersionIn
@@ -125,11 +127,11 @@ class CrewExtrasViewModel : ViewModel() {
         val mine = copy(context, packageName)
         return when {
             !mine.installed ->
-                "Install your app from Google Play on this phone first. You're in its closed test, so Play has it for you."
+                tr(R.string.cpage_update_not_installed)
             mine.sideloaded ->
-                "Install the new version from Google Play on this phone first. A copy from Android Studio or a file doesn't count."
+                tr(R.string.cpage_update_sideloaded)
             crewHas != null && mine.versionCode <= crewHas ->
-                "The crew already has this version. Publish a newer one on Play, install it from Play on this phone, then tap Update."
+                tr(R.string.cpage_update_not_newer)
             else -> null
         }
     }
@@ -142,7 +144,7 @@ class CrewExtrasViewModel : ViewModel() {
     ) = act(reload, work = Work.UPDATE) {
         val mine = copyFrom(InstalledApps.read(activity, packageName))
         Api.tellUpdate(seatId, VersionIn(mine.versionCode, mine.versionName, if (mine.fromPlay) PLAY else ""))
-        "The crew was told. They have 24 hours to update."
+        tr(R.string.cpage_update_told)
     }
 
     fun markDown(
@@ -248,7 +250,7 @@ class CrewExtrasViewModel : ViewModel() {
         uri: Uri,
     ) {
         val job = feedbackFor ?: return
-        if (!CrewFeedbackUploads.send(context, job.seatId, job.label, uri)) Snacks.info("This app already has a feedback picture.")
+        if (!CrewFeedbackUploads.send(context, job.seatId, job.label, uri)) Snacks.info(tr(R.string.cpage_feedback_already))
         editing = null
         feedbackFor = null
         dropRaw()

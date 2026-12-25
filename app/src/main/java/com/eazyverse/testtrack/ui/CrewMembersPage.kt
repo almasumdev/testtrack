@@ -33,6 +33,7 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.dateFormat
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.shortDate
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AppNights
 import com.eazyverse.testtrack.viewmodel.CrewPicturesViewModel
@@ -90,7 +91,7 @@ fun CrewMembersBody(
     Scaffold(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { PageBar(crew?.let { "${it.name} testers" } ?: "Testers", onBack) },
+        topBar = { PageBar(crew?.let { tr(R.string.cpage_members_title, it.name) } ?: tr(R.string.cpage_testers), onBack) },
     ) { padding ->
         val page = Modifier.fillMaxSize().padding(padding)
         when {
@@ -98,9 +99,9 @@ fun CrewMembersBody(
                 Box(page) {
                     RobotState(
                         Prop.Calendar,
-                        instantOf(crew?.detailsUntil)?.let { shortDate(it) }?.let { "Details cleared on $it" } ?: "Details cleared",
-                        "Testers and pictures are cleared 3 days after a crew ends. The result stays on the crew page.",
-                        action = "Back to ${crew?.name ?: "the crew"}",
+                        instantOf(crew?.detailsUntil)?.let { tr(R.string.cpage_cleared_on, shortDate(it)) } ?: tr(R.string.cpage_cleared),
+                        tr(R.string.cpage_members_cleared_body),
+                        action = backTo(crew),
                         onAction = onBack,
                         failed = true,
                     )
@@ -109,14 +110,14 @@ fun CrewMembersBody(
                 Box(page) {
                     RobotState(
                         Prop.Lock,
-                        "Testers aren't shown here",
+                        tr(R.string.cpage_members_refused),
                         refused,
-                        action = "Back to ${crew?.name ?: "the crew"}",
+                        action = backTo(crew),
                         onAction = onBack,
                         failed = true,
                     )
                 }
-            nights == null && failed != null -> Box(page) { RobotOffline("Testers didn't load", onRetry = onRetry) }
+            nights == null && failed != null -> Box(page) { RobotOffline(tr(R.string.cpage_members_failed), onRetry = onRetry) }
             crew == null || nights == null -> Box(page) { TestersLoading() }
             else -> {
                 val finished = crew.phase == CrewPhase.RECORD
@@ -150,9 +151,12 @@ fun CrewMembersBody(
                     val volunteers = tiles.filter { it.volunteer }
                     val sections =
                         if (volunteers.isEmpty()) {
-                            listOf("Testers" to tiles)
+                            listOf(tr(R.string.cpage_testers) to tiles)
                         } else {
-                            listOf("Members" to tiles.filter { !it.volunteer }, "Volunteers" to volunteers)
+                            listOf(
+                                tr(R.string.cpage_members) to tiles.filter { !it.volunteer },
+                                tr(R.string.cpage_volunteers) to volunteers,
+                            )
                         }
                     sections.forEach { (title, list) ->
                         item { CrewHeading(title, "${list.size}") }
@@ -173,6 +177,9 @@ fun CrewMembersBody(
     }
 }
 
+/** The way out of a page with nothing to show. */
+private fun backTo(crew: Crew?): String = crew?.let { tr(R.string.cpage_back_to, it.name) } ?: tr(R.string.cpage_back_to_crew)
+
 /** The line over the grid: how many opened the app tonight, or every night of a finished run. */
 private fun summaryOf(
     testers: List<CrewTester>,
@@ -180,13 +187,22 @@ private fun summaryOf(
     crew: Crew,
     finished: Boolean,
 ): String {
-    val app = nights.appName.ifBlank { crew.mine?.appName.orEmpty() }.ifBlank { "your app" }
+    val app = nights.appName.ifBlank { crew.mine?.appName.orEmpty() }
     val stillIn = testers.filter { !it.out }
     return if (finished) {
         val every = stillIn.count { tester -> tester.squares.count { it.counted } >= tester.squares.count { it.owed } }
-        "$every of ${stillIn.size} opened $app every night"
+        if (app.isBlank()) {
+            tr(R.string.cpage_summary_every_night_your_app, every, stillIn.size)
+        } else {
+            tr(R.string.cpage_summary_every_night, every, stillIn.size, app)
+        }
     } else {
-        "${stillIn.count { it.openedTonight }} of ${stillIn.size} opened $app tonight"
+        val opened = stillIn.count { it.openedTonight }
+        if (app.isBlank()) {
+            tr(R.string.cpage_summary_tonight_your_app, opened, stillIn.size)
+        } else {
+            tr(R.string.cpage_summary_tonight, opened, stillIn.size, app)
+        }
     }
 }
 
@@ -204,19 +220,24 @@ private fun notesOf(
         return listOf(
             Lucide.Clock to
                 if (until != null) {
-                    "Pictures of the last 3 nights are kept until $until. Tap one to see it whole."
+                    tr(R.string.cpage_note_pictures_until, until)
                 } else {
-                    "Pictures of the last 3 nights. Tap one to see it whole."
+                    tr(R.string.cpage_note_pictures)
                 },
         )
     }
     val stillIn = testers.count { !it.out }
     val out = testers.size - stillIn
     return listOfNotNull(
-        Lucide.Users to "$stillIn still in${if (out > 0) ", $out left" else ""}. ${CrewRules.FLOOR} need to keep opening it every day.",
-        Lucide.Image to "Pictures of the last 3 nights. Tap one to see it whole.",
+        Lucide.Users to
+            if (out > 0) {
+                tr(R.string.cpage_note_in_and_left, stillIn, out, CrewRules.FLOOR)
+            } else {
+                tr(R.string.cpage_note_in, stillIn, CrewRules.FLOOR)
+            },
+        Lucide.Image to tr(R.string.cpage_note_pictures),
         if (testers.any { it.volunteer }) {
-            Lucide.HandHeart to "A hand marks a volunteer. They have no app here and count for Google like members."
+            Lucide.HandHeart to tr(R.string.cpage_note_volunteer)
         } else {
             null
         },

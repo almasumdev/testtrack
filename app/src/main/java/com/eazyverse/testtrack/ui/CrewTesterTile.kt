@@ -39,7 +39,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.X
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -68,7 +70,7 @@ internal fun TesterTile(
                 Box(
                     Modifier
                         .clip(CircleShape)
-                        .clickable(onClickLabel = "See who this is", onClick = onFace),
+                        .clickable(onClickLabel = tr(R.string.cpage_tile_see_who), onClick = onFace),
                 ) { NightsRing(tester) }
                 // A volunteer's hand, on the ring's lower corner.
                 if (tester.volunteer) VolunteerBadge(16.dp, Modifier.align(Alignment.BottomEnd).offset(x = 1.dp, y = 1.dp))
@@ -85,11 +87,11 @@ internal fun TesterTile(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    val days = dayLabel ?: if (tester.squares.isEmpty()) "" else "${tester.days} ${pluralOf(tester.days, "day")}"
+                    val days = dayLabel ?: if (tester.squares.isEmpty()) "" else trn(R.plurals.common_days, tester.days)
                     if (!tester.over && (tester.otherDay || days.isNotEmpty())) {
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            if (tester.otherDay) "Their day ${tester.day}" else days,
+                            if (tester.otherDay) tr(R.string.cpage_tile_their_day, tester.day) else days,
                             style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 15.sp),
                             color = t.text3,
                             maxLines = 1,
@@ -130,7 +132,7 @@ internal fun TesterTile(
                 // 32 drawn, 48 to touch, at the tile's end.
                 Box(Modifier.size(32.dp).wrapContentSize(unbounded = true)) {
                     IconButton(onClick = onRemove) {
-                        Icon(Lucide.X, "Remove ${tester.name}", Modifier.size(18.dp), tint = t.text3)
+                        Icon(Lucide.X, tr(R.string.cpage_tile_remove, tester.name), Modifier.size(18.dp), tint = t.text3)
                     }
                 }
             }
@@ -159,7 +161,9 @@ private fun NightsRing(tester: CrewTester) {
     val dashed = Tt.colors.glassBorderStrong
     val opened = tester.squares.count { it.counted }
     Box(
-        Modifier.size(44.dp).semantics { contentDescription = "${tester.name}, opened yours on $opened ${pluralOf(opened, "night")}" },
+        Modifier.size(44.dp).semantics {
+            contentDescription = trn(R.plurals.cpage_tile_ring, opened, tester.name, opened)
+        },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.fillMaxSize()) {
@@ -216,7 +220,7 @@ internal fun TestersLoading(
         Modifier
             .fillMaxSize()
             .padding(start = Gutter, end = Gutter, top = 8.dp)
-            .semantics(mergeDescendants = true) { contentDescription = "Loading the testers" },
+            .semantics(mergeDescendants = true) { contentDescription = tr(R.string.cpage_loading_testers) },
     ) {
         if (lead != null) {
             lead()

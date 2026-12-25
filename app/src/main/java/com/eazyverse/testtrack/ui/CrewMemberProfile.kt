@@ -36,6 +36,8 @@ import com.composables.icons.lucide.HandHeart
 import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 
@@ -59,7 +61,7 @@ internal fun CrewMemberProfile(
     Ask(
         title = null,
         lead = { ProfileLead(member, faded) },
-        dismiss = "Close",
+        dismiss = tr(R.string.common_close),
         onDismiss = onDismiss,
     ) {
         if (!member.volunteer && (member.appName.isNotBlank() || member.packageName.isNotBlank())) {
@@ -83,9 +85,9 @@ private fun ProfileSafety(
 ) {
     val quiet = Tt.colors.text3
     Row(Modifier.offset(x = (-8).dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        onReport?.let { InlineAction("Report", leading = Lucide.Flag, color = quiet, onClick = it) }
-        onBlock?.let { InlineAction("Block", leading = Lucide.Ban, color = quiet, onClick = it) }
-        onUnblock?.let { InlineAction("Unblock", leading = Lucide.Ban, color = quiet, onClick = it) }
+        onReport?.let { InlineAction(tr(R.string.cpage_profile_report), leading = Lucide.Flag, color = quiet, onClick = it) }
+        onBlock?.let { InlineAction(tr(R.string.cpage_profile_block), leading = Lucide.Ban, color = quiet, onClick = it) }
+        onUnblock?.let { InlineAction(tr(R.string.cpage_profile_unblock), leading = Lucide.Ban, color = quiet, onClick = it) }
     }
 }
 
@@ -119,11 +121,11 @@ private fun ProfileLead(
                 when {
                     member.mine -> {
                         Spacer(Modifier.width(8.dp))
-                        StatusChip("You", Tone.QUIET, size = ChipSize.SMALL)
+                        StatusChip(tr(R.string.cpage_profile_you), Tone.QUIET, size = ChipSize.SMALL)
                     }
                     member.volunteer -> {
                         Spacer(Modifier.width(8.dp))
-                        StatusChip("Volunteer", Tone.TILE, Lucide.HandHeart, size = ChipSize.SMALL)
+                        StatusChip(tr(R.string.cpage_profile_volunteer), Tone.TILE, Lucide.HandHeart, size = ChipSize.SMALL)
                     }
                 }
             }
@@ -204,15 +206,19 @@ private fun profileFacts(member: CrewTester): List<Fact> {
     if (member.out) {
         val missed = member.squares.count { it == Square.MISSED }
         return listOfNotNull(
-            Fact(member.outDay?.let { "Out on night $it" } ?: "Out of the run", Tone.BAD, Lucide.LogOut),
-            if (missed > 0) Fact("Missed $missed", Tone.QUIET, Lucide.Moon) else null,
+            Fact(
+                member.outDay?.let { tr(R.string.cpage_profile_out_night, it) } ?: tr(R.string.cpage_profile_out),
+                Tone.BAD,
+                Lucide.LogOut,
+            ),
+            if (missed > 0) Fact(tr(R.string.cpage_profile_missed, missed), Tone.QUIET, Lucide.Moon) else null,
         )
     }
     val night =
         when {
             member.over -> null
-            member.volunteer && member.firstNight > 1 -> Fact("Since night ${member.firstNight}", Tone.QUIET, Lucide.Calendar)
-            member.day > 0 -> Fact("Night ${member.day}", Tone.QUIET, Lucide.Calendar)
+            member.volunteer && member.firstNight > 1 -> Fact(tr(R.string.cpage_profile_since_night, member.firstNight), Tone.QUIET, Lucide.Calendar)
+            member.day > 0 -> Fact(tr(R.string.cpage_profile_night, member.day), Tone.QUIET, Lucide.Calendar)
             else -> null
         }
     val line = member.line.takeIf { it.isNotBlank() }?.let { Fact(it, member.tone, toneIcon(member.tone)) }

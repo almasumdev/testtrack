@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /*
  * The crew tabs' first load, each in the shape of what is coming.
@@ -36,7 +38,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun CrewOpenCardLoading() {
     Box(Modifier.padding(start = Gutter, end = Gutter)) {
-        CrewCard(Modifier.loading("Loading the open crew"), padding = PaddingValues(16.dp)) {
+        CrewCard(Modifier.loading(tr(R.string.cpage_loading_open)), padding = PaddingValues(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Skeleton(width = 40.dp, height = 40.dp, corner = 12.dp)
                 Spacer(Modifier.width(12.dp))
@@ -62,7 +64,7 @@ fun CrewOpenCardLoading() {
 @Composable
 fun CrewRunLoading() {
     LazyColumn(
-        Modifier.fillMaxSize().loading("Loading tonight"),
+        Modifier.fillMaxSize().loading(tr(R.string.cpage_loading_tonight)),
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
         userScrollEnabled = false,
     ) {
@@ -100,7 +102,7 @@ fun CrewRunLoading() {
                 }
             }
         }
-        item { CrewHeading("Your runs") }
+        item { CrewHeading(tr(R.string.cpage_your_runs)) }
         items(SKELETON_ROWS) { index ->
             Box(Modifier.padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) { CrewRunRowLoading() }
         }
@@ -111,7 +113,7 @@ fun CrewRunLoading() {
 @Composable
 fun CrewLobbyLoading() {
     LazyColumn(
-        Modifier.fillMaxSize().loading("Loading your crews"),
+        Modifier.fillMaxSize().loading(tr(R.string.cpage_loading_crews)),
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
         verticalArrangement = Arrangement.spacedBy(10.dp),
         userScrollEnabled = false,
@@ -124,11 +126,11 @@ fun CrewLobbyLoading() {
 
 /** Before any tab is known: plain crew rows, the shape every tab's list shares. */
 @Composable
-fun CrewTabLoading() = CrewRowsLoading("Loading your crews")
+fun CrewTabLoading() = CrewRowsLoading(tr(R.string.cpage_loading_crews))
 
 /** Finished: rows of crews that are over, no heading. */
 @Composable
-fun CrewRecordLoading() = CrewRowsLoading("Loading finished crews")
+fun CrewRecordLoading() = CrewRowsLoading(tr(R.string.cpage_loading_finished))
 
 /** [SKELETON_ROWS] crew rows, more than the screen holds. */
 @Composable
@@ -148,7 +150,7 @@ private fun CrewRowsLoading(what: String) {
 @Composable
 fun CrewCardLoading() {
     Column(
-        Modifier.fillMaxSize().padding(top = 12.dp).loading("Loading your crews"),
+        Modifier.fillMaxSize().padding(top = 12.dp).loading(tr(R.string.cpage_loading_crews)),
     ) {
         CrewCardSkeleton()
     }

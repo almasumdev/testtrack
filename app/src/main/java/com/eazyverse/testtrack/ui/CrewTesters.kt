@@ -1,7 +1,9 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.instantOf
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.viewmodel.AppNights
 import com.eazyverse.testtrack.viewmodel.MemberNights
 import java.time.Duration
@@ -36,6 +38,45 @@ internal enum class Square {
     /** The night counted for the reader's app. */
     val counted: Boolean get() = this == PICTURE || this == BY_HAND || this == OPENED
 }
+
+/** What a square is called, in the key and to a screen reader. */
+internal fun Square.said(finished: Boolean): String =
+    tr(
+        when (this) {
+            Square.PICTURE -> if (finished) R.string.cpage_square_picture_kept else R.string.cpage_square_picture_in
+            Square.BY_HAND -> R.string.cpage_square_by_hand
+            Square.OPENED -> R.string.cpage_square_opened
+            Square.WAITING -> R.string.cpage_square_on_its_way
+            Square.WAITING_LONG -> R.string.cpage_square_waiting_long
+            Square.MISSED -> R.string.cpage_square_missed
+            Square.NOT_OWED -> R.string.cpage_square_not_owed
+            Square.TONIGHT -> R.string.cpage_square_tonight
+            Square.TO_COME -> if (finished) R.string.cpage_square_after_left else R.string.cpage_square_to_come
+            Square.BEFORE -> R.string.cpage_not_joined
+        },
+    )
+
+/** The same, with whose square it is and which night, as a screen reader hears it. */
+internal fun Square.heard(
+    name: String,
+    night: Int,
+): String =
+    tr(
+        when (this) {
+            Square.PICTURE -> R.string.cpage_heard_picture
+            Square.BY_HAND -> R.string.cpage_heard_by_hand
+            Square.OPENED -> R.string.cpage_heard_opened
+            Square.WAITING -> R.string.cpage_heard_on_its_way
+            Square.WAITING_LONG -> R.string.cpage_heard_waiting_long
+            Square.MISSED -> R.string.cpage_heard_missed
+            Square.NOT_OWED -> R.string.cpage_heard_not_owed
+            Square.TONIGHT -> R.string.cpage_heard_tonight
+            Square.TO_COME -> R.string.cpage_heard_to_come
+            Square.BEFORE -> R.string.cpage_heard_not_joined
+        },
+        name,
+        night,
+    )
 
 /** One tester, as the grid, the tile and the profile popup show them. */
 internal data class CrewTester(
@@ -181,7 +222,12 @@ internal fun testersOf(
                 out = tester.out,
                 outDay = outDay,
                 days = days,
-                line = if (otherDay && !tester.out) "$line, $days ${pluralOf(days, "day")}" else line,
+                line =
+                    if (otherDay && !tester.out) {
+                        tr(R.string.cpage_line_with_days, line, trn(R.plurals.common_days, days))
+                    } else {
+                        line
+                    },
                 tone = tone,
                 squares = squares,
                 pictures = lastPictures(tester, pictures, if (over) pictures.runDays else tester.day, outDay),
@@ -219,33 +265,43 @@ private fun lineOf(
 ): Pair<String, Tone> {
     if (tester.out) {
         val missedBefore = outDay != null && squares.getOrNull(outDay - 2) == Square.MISSED
-        return if (outDay != null && missedBefore) "Taken out on day $outDay" to Tone.BAD else "Left the run" to Tone.QUIET
+        return if (outDay != null && missedBefore) {
+            tr(R.string.cpage_line_taken_out_day, outDay) to Tone.BAD
+        } else {
+            tr(R.string.cpage_line_left_run) to Tone.QUIET
+        }
     }
     if (over) {
         val owed = squares.count { it != Square.NOT_OWED && it != Square.BEFORE }
         val opened = squares.count { it.counted }
-        return if (opened >= owed) "All $owed ${pluralOf(owed, "day")}" to Tone.OK else "$opened of $owed days" to Tone.WARN
+        return if (opened >= owed) {
+            trn(R.plurals.cpage_line_all_days, owed) to Tone.OK
+        } else {
+            trn(R.plurals.cpage_line_of_days, owed, opened, owed) to Tone.WARN
+        }
     }
     val day = tester.day
     val tonight = tester.nights.firstOrNull { it.day == day }
     val yesterday = squares.getOrNull(day - 2)
     return when {
-        day < tester.firstNight -> "Not joined yet" to Tone.QUIET
-        tester.excused || day in tester.reportedDays -> "Reported it" to Tone.QUIET
+        day < tester.firstNight -> tr(R.string.cpage_not_joined) to Tone.QUIET
+        tester.excused || day in tester.reportedDays -> tr(R.string.cpage_line_reported) to Tone.QUIET
         tonight != null && tonight.counts && tonight.byHand -> {
             val at = pictureTime(tonight.at, hour24)
-            (if (at != null) "Opened yours at $at, picked by hand" else "Opened yours, picked by hand") to Tone.OK
+            val said =
+                if (at != null) tr(R.string.cpage_line_opened_at_by_hand, at) else tr(R.string.cpage_line_opened_by_hand)
+            said to Tone.OK
         }
         tonight != null && tonight.counts -> {
             val at = pictureTime(tonight.at, hour24)
-            (if (at != null) "Opened yours at $at" else "Opened yours tonight") to Tone.OK
+            (if (at != null) tr(R.string.cpage_line_opened_at, at) else tr(R.string.cpage_line_opened_tonight)) to Tone.OK
         }
-        tonight != null && tonight.waitingLong(now) -> "Picture waiting for hours" to Tone.BAD
-        tonight != null -> "Picture on its way" to Tone.ACCENT
-        yesterday == Square.WAITING_LONG -> "Picture waiting for hours" to Tone.BAD
-        member?.missedYesterday == true || yesterday == Square.MISSED -> "Missed yesterday" to Tone.WARN
-        squares.getOrNull(day - 1) == Square.NOT_OWED -> "Not owed tonight" to Tone.QUIET
-        else -> "Not tonight yet" to Tone.QUIET
+        tonight != null && tonight.waitingLong(now) -> tr(R.string.cpage_line_waiting_long) to Tone.BAD
+        tonight != null -> tr(R.string.cpage_line_on_its_way) to Tone.ACCENT
+        yesterday == Square.WAITING_LONG -> tr(R.string.cpage_line_waiting_long) to Tone.BAD
+        member?.missedYesterday == true || yesterday == Square.MISSED -> tr(R.string.cpage_line_missed_yesterday) to Tone.WARN
+        squares.getOrNull(day - 1) == Square.NOT_OWED -> tr(R.string.cpage_line_not_owed) to Tone.QUIET
+        else -> tr(R.string.cpage_line_not_yet) to Tone.QUIET
     }
 }
 
