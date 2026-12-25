@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="lobby_heading_your_app">Votre app</string>
     <string name="lobby_heading_your_part">Votre rôle</string>
     <string name="lobby_heading_apps">Apps</string>
@@ -47,7 +48,7 @@
     <string name="lobby_chip_volunteer_from">Bénévole dès le soir %1$d</string>
     <string name="lobby_starts_in">Départ dans %1$s</string>
     <string name="lobby_starts_in_any_moment">Départ imminent</string>
-    <plurals name="lobby_volunteer_wait_line">
+    <plurals name="lobby_volunteer_wait_line" tools:ignore="ImpliedQuantity">
         <item quantity="one">Installez l\'app avant minuit, heure locale. Rien ne compte avant.</item>
         <item quantity="many">Installez les %1$d apps avant minuit, heure locale. Rien ne compte avant.</item>
         <item quantity="other">Installez les %1$d apps avant minuit, heure locale. Rien ne compte avant.</item>
@@ -136,7 +137,7 @@
     <string name="lobby_row_starts_any_moment">Départ imminent</string>
     <string name="lobby_row_seat_held">Votre place est réservée</string>
     <string name="lobby_row_votes">%1$d Oui, %2$d Non</string>
-    <plurals name="lobby_row_check_reports">
+    <plurals name="lobby_row_check_reports" tools:ignore="ImpliedQuantity">
         <item quantity="one">Voir le signalement</item>
         <item quantity="many">Voir les signalements</item>
         <item quantity="other">Voir les signalements</item>
@@ -321,7 +322,7 @@
     <!-- The sheet that takes a volunteer place. -->
     <string name="lobby_join_title">Bénévole dans %1$s</string>
     <string name="lobby_join_subtitle">%1$s, %2$s</string>
-    <plurals name="lobby_join_open_all">
+    <plurals name="lobby_join_open_all" tools:ignore="ImpliedQuantity">
         <item quantity="one">[b]Ouvrez l\'app chaque soir[/b], le même tour que les membres, captures comprises.</item>
         <item quantity="many">[b]Ouvrez les %1$d apps chaque soir[/b], le même tour que les membres, captures comprises.</item>
         <item quantity="other">[b]Ouvrez les %1$d apps chaque soir[/b], le même tour que les membres, captures comprises.</item>
@@ -349,12 +350,12 @@
         <item quantity="other">%1$d tix par soir terminé</item>
     </plurals>
     <string name="lobby_vol_leave">Quitter</string>
-    <plurals name="lobby_vol_stat_nights_done">
+    <plurals name="lobby_vol_stat_nights_done" tools:ignore="ImpliedQuantity">
         <item quantity="one">soir fait</item>
         <item quantity="many">soirs faits</item>
         <item quantity="other">soirs faits</item>
     </plurals>
-    <plurals name="lobby_vol_stat_nights_to_go">
+    <plurals name="lobby_vol_stat_nights_to_go" tools:ignore="ImpliedQuantity">
         <item quantity="one">soir restant</item>
         <item quantity="many">soirs restants</item>
         <item quantity="other">soirs restants</item>

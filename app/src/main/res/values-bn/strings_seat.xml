@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Shared by several places on these screens. -->
     <string name="seat_sign_in">সাইন-ইন করুন</string>
     <string name="seat_take_seat">সিট নিন</string>
@@ -107,17 +108,17 @@
 
     <!-- Rules card: six small tiles. -->
     <string name="seat_rules_heading">নিয়ম</string>
-    <plurals name="seat_fact_apps">
+    <plurals name="seat_fact_apps" tools:ignore="ImpliedQuantity">
         <item quantity="one">অ্যাপ</item>
         <item quantity="other">অ্যাপ</item>
     </plurals>
     <string name="seat_fact_apps_label">এক crew-তে</string>
-    <plurals name="seat_fact_nights">
+    <plurals name="seat_fact_nights" tools:ignore="ImpliedQuantity">
         <item quantity="one">রাত</item>
         <item quantity="other">রাত</item>
     </plurals>
     <string name="seat_fact_nights_label">আপনার রাত 12টা থেকে</string>
-    <plurals name="seat_fact_tix">
+    <plurals name="seat_fact_tix" tools:ignore="ImpliedQuantity">
         <item quantity="one">tix</item>
         <item quantity="other">tix</item>
     </plurals>
@@ -125,7 +126,7 @@
     <string name="seat_fact_seconds">সে.</string>
     <string name="seat_fact_seconds_label">প্রতি অ্যাপ, প্রতি রাত</string>
     <string name="seat_fact_feedback_label">Play ফিডব্যাক পাঠাতে</string>
-    <plurals name="seat_fact_misses">
+    <plurals name="seat_fact_misses" tools:ignore="ImpliedQuantity">
         <item quantity="one">মিস</item>
         <item quantity="other">মিস</item>
     </plurals>

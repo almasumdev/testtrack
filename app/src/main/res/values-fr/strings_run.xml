@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="run_action_update">Mettre à jour</string>
     <string name="run_action_uninstall">Désinstaller</string>
     <string name="run_action_withdraw">Retirer</string>
@@ -82,7 +83,7 @@
     <!-- Run tab, the top card about tonight. -->
     <string name="run_summary_tonight">Ce soir</string>
     <string name="run_summary_guide">Guide du soir</string>
-    <plurals name="run_summary_left_caption">
+    <plurals name="run_summary_left_caption" tools:ignore="ImpliedQuantity">
         <item quantity="one">app restante ce soir</item>
         <item quantity="many">apps restantes ce soir</item>
         <item quantity="other">apps restantes ce soir</item>
@@ -131,7 +132,7 @@
         <item quantity="many">%1$d apps à installer</item>
         <item quantity="other">%1$d apps à installer</item>
     </plurals>
-    <plurals name="run_updates_get_copy">
+    <plurals name="run_updates_get_copy" tools:ignore="ImpliedQuantity">
         <item quantity="one">Prenez la copie Google Play</item>
         <item quantity="many">Prenez les copies Google Play</item>
         <item quantity="other">Prenez les copies Google Play</item>
@@ -174,7 +175,7 @@
     </plurals>
     <string name="run_shots_late_why">Ces captures attendent depuis plus de 3 heures. Les tests comptent une fois l\'envoi terminé. Vérifiez votre connexion et réessayez.</string>
     <string name="run_shots_failed_why">Vos captures sont gardées sur ce téléphone. Réessayez pour valider les tests.</string>
-    <plurals name="run_shots_counts_once">
+    <plurals name="run_shots_counts_once" tools:ignore="ImpliedQuantity">
         <item quantity="one">Le test compte dès que la capture est envoyée. Vérifiez que vous êtes en ligne.</item>
         <item quantity="many">Les tests comptent dès que les captures sont envoyées. Vérifiez que vous êtes en ligne.</item>
         <item quantity="other">Les tests comptent dès que les captures sont envoyées. Vérifiez que vous êtes en ligne.</item>
@@ -251,7 +252,7 @@
         <item quantity="many">%1$d apps demandent d\'abord une mise à jour ou la copie Google Play.</item>
         <item quantity="other">%1$d apps demandent d\'abord une mise à jour ou la copie Google Play.</item>
     </plurals>
-    <plurals name="run_hero_volunteer_rule">
+    <plurals name="run_hero_volunteer_rule" tools:ignore="ImpliedQuantity">
         <item quantity="one">À finir avant minuit, heure locale. Sinon, c\'est fini pour vous.</item>
         <item quantity="many">Ouvrez les %1$d avant minuit, heure locale. Une seule oubliée et c\'est fini pour vous.</item>
         <item quantity="other">Ouvrez les %1$d avant minuit, heure locale. Une seule oubliée et c\'est fini pour vous.</item>
@@ -360,7 +361,7 @@
     </plurals>
     <string name="run_due_waiting_long">En attente depuis plus de 3 heures.</string>
     <string name="run_due_waiting_long_offline">En attente depuis plus de 3 heures. Le test compte dès que la capture est envoyée. Vérifiez que vous êtes en ligne.</string>
-    <plurals name="run_due_opened_timed">
+    <plurals name="run_due_opened_timed" tools:ignore="ImpliedQuantity">
         <item quantity="one">Ouverte et chronométrée. Elle compte dès que la capture est envoyée.</item>
         <item quantity="many">Ouvertes et chronométrées. Elles comptent dès que les captures sont envoyées.</item>
         <item quantity="other">Ouvertes et chronométrées. Elles comptent dès que les captures sont envoyées.</item>

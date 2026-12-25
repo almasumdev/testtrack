@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="chat_page_title">Чат: %1$s</string>
     <string name="chat_page_crew">Команда</string>
     <string name="chat_page_muted">Без звука</string>
@@ -34,7 +35,7 @@
         <item quantity="many">%1$s: удаляется у всех. В сегодняшнем лимите всё равно учитывается.</item>
         <item quantity="other">%1$s: удаляется у всех. В сегодняшнем лимите всё равно учитывается.</item>
     </plurals>
-    <plurals name="chat_delete_keep">
+    <plurals name="chat_delete_keep" tools:ignore="ImpliedQuantity">
         <item quantity="one">Оставить</item>
         <item quantity="few">Оставить</item>
         <item quantity="many">Оставить</item>

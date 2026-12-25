@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- ===== Words used on several of these screens. ===== -->
     <string name="apps_save">সেভ</string>
     <string name="apps_name">নাম</string>
@@ -44,7 +45,7 @@
         <item quantity="other">%2$dটার %1$dটা রিভিউ এসেছে</item>
     </plurals>
     <string name="apps_status_collecting">ফিডব্যাক আসছে</string>
-    <plurals name="apps_crew_tests_done">
+    <plurals name="apps_crew_tests_done" tools:ignore="ImpliedQuantity">
         <item quantity="one">Crew টেস্ট শেষ</item>
         <item quantity="other">%1$dটা crew টেস্ট শেষ</item>
     </plurals>
@@ -138,7 +139,7 @@
     <string name="apps_request_off_circle_on">Circle থেকে বাদ %1$s</string>
     <string name="apps_request_done_on">শেষ %1$s</string>
     <string name="apps_request_closed_on">বন্ধ %1$s</string>
-    <plurals name="apps_request_all_in">
+    <plurals name="apps_request_all_in" tools:ignore="ImpliedQuantity">
         <item quantity="one">রিভিউ এসে গেছে</item>
         <item quantity="other">সব %1$dটা রিভিউ এসেছে</item>
     </plurals>

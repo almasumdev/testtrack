@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="seat_sign_in">Se connecter</string>
     <string name="seat_take_seat">Prendre une place</string>
     <string name="seat_waits_in">Votre app attend dans %1$s</string>
@@ -116,19 +117,19 @@
 
     <!-- Rules card: six small tiles. -->
     <string name="seat_rules_heading">Les règles</string>
-    <plurals name="seat_fact_apps">
+    <plurals name="seat_fact_apps" tools:ignore="ImpliedQuantity">
         <item quantity="one">app</item>
         <item quantity="many">apps</item>
         <item quantity="other">apps</item>
     </plurals>
     <string name="seat_fact_apps_label">par équipe</string>
-    <plurals name="seat_fact_nights">
+    <plurals name="seat_fact_nights" tools:ignore="ImpliedQuantity">
         <item quantity="one">soir</item>
         <item quantity="many">soirs</item>
         <item quantity="other">soirs</item>
     </plurals>
     <string name="seat_fact_nights_label">dès votre minuit</string>
-    <plurals name="seat_fact_tix">
+    <plurals name="seat_fact_tix" tools:ignore="ImpliedQuantity">
         <item quantity="one">tix</item>
         <item quantity="many">tix</item>
         <item quantity="other">tix</item>
@@ -137,7 +138,7 @@
     <string name="seat_fact_seconds">s</string>
     <string name="seat_fact_seconds_label">par app, chaque soir</string>
     <string name="seat_fact_feedback_label">pour le retour sur Play</string>
-    <plurals name="seat_fact_misses">
+    <plurals name="seat_fact_misses" tools:ignore="ImpliedQuantity">
         <item quantity="one">jour</item>
         <item quantity="many">jours</item>
         <item quantity="other">jours</item>

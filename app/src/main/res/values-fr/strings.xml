@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">TestTrack</string>
     <string name="dock_wait">Patientez</string>
     <string name="dock_open_it">Ouvrez-la</string>
@@ -24,12 +25,12 @@
     <string name="crew_show_all">Tout afficher (%1$d)</string>
     <string name="crew_show_fewer">Afficher moins</string>
     <string name="crew_install_to_open_all">Installez-en %1$d pour tout ouvrir</string>
-    <plurals name="crew_open_all_locked">
+    <plurals name="crew_open_all_locked" tools:ignore="ImpliedQuantity">
         <item quantity="one">Installez-la pour utiliser Tout ouvrir. Ça bloque ? Signalez-la.</item>
         <item quantity="many">Installez-les pour utiliser Tout ouvrir. Ça bloque ? Signalez-la.</item>
         <item quantity="other">Installez-les pour utiliser Tout ouvrir. Ça bloque ? Signalez-la.</item>
     </plurals>
-    <plurals name="crew_open_all_locked_volunteer">
+    <plurals name="crew_open_all_locked_volunteer" tools:ignore="ImpliedQuantity">
         <item quantity="one">Installez-la pour utiliser Tout ouvrir. Les autres apps s\'ouvrent une par une.</item>
         <item quantity="many">Installez-les pour utiliser Tout ouvrir. Les autres apps s\'ouvrent une par une.</item>
         <item quantity="other">Installez-les pour utiliser Tout ouvrir. Les autres apps s\'ouvrent une par une.</item>

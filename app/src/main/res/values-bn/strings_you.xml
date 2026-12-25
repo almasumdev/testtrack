@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Words used by more than one screen here. -->
     <string name="you_action_sign_in">সাইন-ইন করুন</string>
     <string name="you_action_sign_out">সাইন-আউট</string>
@@ -66,15 +67,15 @@
     <string name="you_record_not_ranked">এখনো র‍্যাঙ্ক নেই</string>
     <string name="you_record_ranks_later">র‍্যাঙ্ক পরের কোনো আপডেটে ফিরবে।</string>
     <string name="you_record_points">পয়েন্ট</string>
-    <plurals name="you_record_apps_opened">
+    <plurals name="you_record_apps_opened" tools:ignore="ImpliedQuantity">
         <item quantity="one">অ্যাপ খুলেছেন</item>
         <item quantity="other">অ্যাপ খুলেছেন</item>
     </plurals>
-    <plurals name="you_record_reviews_accepted">
+    <plurals name="you_record_reviews_accepted" tools:ignore="ImpliedQuantity">
         <item quantity="one">রিভিউ approved</item>
         <item quantity="other">রিভিউ approved</item>
     </plurals>
-    <plurals name="you_record_crews_running">
+    <plurals name="you_record_crews_running" tools:ignore="ImpliedQuantity">
         <item quantity="one">চালু crew</item>
         <item quantity="other">চালু crew</item>
     </plurals>

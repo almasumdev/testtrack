@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- The crew chat page. -->
     <string name="chat_page_title">%1$s চ্যাট</string>
     <string name="chat_page_crew">Crew</string>
@@ -22,7 +23,7 @@
     <string name="chat_member_done">আজ রাতে শেষ</string>
     <string name="chat_member_opened">আজ রাতে %1$d/%2$d খুলেছেন</string>
 
-    <plurals name="chat_delete_title">
+    <plurals name="chat_delete_title" tools:ignore="ImpliedQuantity">
         <item quantity="one">মেসেজটা ডিলিট করবেন?</item>
         <item quantity="other">%1$dটা মেসেজ ডিলিট করবেন?</item>
     </plurals>
@@ -30,7 +31,7 @@
         <item quantity="one">%1$s-এর সবার কাছ থেকে মুছে যাবে। তবে আজকের মেসেজ লিমিটে এটা ধরা হবে।</item>
         <item quantity="other">%1$s-এর সবার কাছ থেকে মুছে যাবে। তবে আজকের মেসেজ লিমিটে এগুলো ধরা হবে।</item>
     </plurals>
-    <plurals name="chat_delete_keep">
+    <plurals name="chat_delete_keep" tools:ignore="ImpliedQuantity">
         <item quantity="one">থাক</item>
         <item quantity="other">থাক</item>
     </plurals>

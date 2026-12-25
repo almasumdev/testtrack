@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="you_action_sign_in">Войти</string>
     <string name="you_action_sign_out">Выйти</string>
     <string name="you_action_not_now">Не сейчас</string>
@@ -69,19 +70,19 @@
     <string name="you_record_not_ranked">Пока не в рейтинге</string>
     <string name="you_record_ranks_later">Рейтинг вернётся в одном из обновлений.</string>
     <string name="you_record_points">Баллы</string>
-    <plurals name="you_record_apps_opened">
+    <plurals name="you_record_apps_opened" tools:ignore="ImpliedQuantity">
         <item quantity="one">Приложение открыто</item>
         <item quantity="few">Приложения открыто</item>
         <item quantity="many">Приложений открыто</item>
         <item quantity="other">Приложений открыто</item>
     </plurals>
-    <plurals name="you_record_reviews_accepted">
+    <plurals name="you_record_reviews_accepted" tools:ignore="ImpliedQuantity">
         <item quantity="one">Отзыв принят</item>
         <item quantity="few">Отзыва принято</item>
         <item quantity="many">Отзывов принято</item>
         <item quantity="other">Отзывов принято</item>
     </plurals>
-    <plurals name="you_record_crews_running">
+    <plurals name="you_record_crews_running" tools:ignore="ImpliedQuantity">
         <item quantity="one">Команда в круге</item>
         <item quantity="few">Команды в круге</item>
         <item quantity="many">Команд в круге</item>

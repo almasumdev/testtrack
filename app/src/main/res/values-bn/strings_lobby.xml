@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Headings over the parts of one crew's page. -->
     <string name="lobby_heading_your_app">আপনার অ্যাপ</string>
     <string name="lobby_heading_your_part">আপনার কাজ</string>
@@ -42,7 +43,7 @@
     <string name="lobby_chip_volunteer_from">%1$d নম্বর রাত থেকে volunteer</string>
     <string name="lobby_starts_in">শুরু হতে %1$s বাকি</string>
     <string name="lobby_starts_in_any_moment">যেকোনো সময় শুরু হবে</string>
-    <plurals name="lobby_volunteer_wait_line">
+    <plurals name="lobby_volunteer_wait_line" tools:ignore="ImpliedQuantity">
         <item quantity="one">আপনার সময়ে রাত 12টার আগে অ্যাপটা ইনস্টল করুন। তার আগে কিছু কাউন্ট হয় না।</item>
         <item quantity="other">আপনার সময়ে রাত 12টার আগে %1$dটা অ্যাপ ইনস্টল করুন। তার আগে কিছু কাউন্ট হয় না।</item>
     </plurals>
@@ -124,7 +125,7 @@
     <string name="lobby_row_starts_any_moment">যেকোনো সময় শুরু হবে</string>
     <string name="lobby_row_seat_held">আপনার সিট রাখা আছে</string>
     <string name="lobby_row_votes">%1$d হ্যাঁ, %2$d না</string>
-    <plurals name="lobby_row_check_reports">
+    <plurals name="lobby_row_check_reports" tools:ignore="ImpliedQuantity">
         <item quantity="one">রিপোর্টটা দেখুন</item>
         <item quantity="other">রিপোর্টগুলো দেখুন</item>
     </plurals>
@@ -301,7 +302,7 @@
     <!-- The sheet that takes a volunteer place. -->
     <string name="lobby_join_title">%1$s-এ volunteer হোন</string>
     <string name="lobby_join_subtitle">%1$s, %2$s</string>
-    <plurals name="lobby_join_open_all">
+    <plurals name="lobby_join_open_all" tools:ignore="ImpliedQuantity">
         <item quantity="one">[b]প্রতি রাতে অ্যাপটা খুলুন[/b], মেম্বারদের মতো একই রাউন্ডে, ছবিসহ।</item>
         <item quantity="other">[b]প্রতি রাতে সব %1$dটা অ্যাপ খুলুন[/b], মেম্বারদের মতো একই রাউন্ডে, ছবিসহ।</item>
     </plurals>
@@ -325,11 +326,11 @@
         <item quantity="other">যে রাত শেষ করবেন, প্রতিটার জন্য %1$d tix</item>
     </plurals>
     <string name="lobby_vol_leave">ছেড়ে দিন</string>
-    <plurals name="lobby_vol_stat_nights_done">
+    <plurals name="lobby_vol_stat_nights_done" tools:ignore="ImpliedQuantity">
         <item quantity="one">রাত হয়েছে</item>
         <item quantity="other">রাত হয়েছে</item>
     </plurals>
-    <plurals name="lobby_vol_stat_nights_to_go">
+    <plurals name="lobby_vol_stat_nights_to_go" tools:ignore="ImpliedQuantity">
         <item quantity="one">রাত বাকি</item>
         <item quantity="other">রাত বাকি</item>
     </plurals>

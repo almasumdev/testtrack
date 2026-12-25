@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="chat_page_title">Chat : %1$s</string>
     <string name="chat_page_crew">Équipe</string>
     <string name="chat_page_muted">En sourdine</string>
@@ -20,7 +21,7 @@
     <string name="chat_member_opened">Ouvertes ce soir : %1$d sur %2$d</string>
 
     <!-- Asked before deleting your own messages. -->
-    <plurals name="chat_delete_title">
+    <plurals name="chat_delete_title" tools:ignore="ImpliedQuantity">
         <item quantity="one">Supprimer ce message ?</item>
         <item quantity="many">Supprimer %1$d messages ?</item>
         <item quantity="other">Supprimer %1$d messages ?</item>
@@ -30,7 +31,7 @@
         <item quantity="many">Supprimés pour tous dans %1$s. Ils comptent quand même pour aujourd\'hui.</item>
         <item quantity="other">Supprimés pour tous dans %1$s. Ils comptent quand même pour aujourd\'hui.</item>
     </plurals>
-    <plurals name="chat_delete_keep">
+    <plurals name="chat_delete_keep" tools:ignore="ImpliedQuantity">
         <item quantity="one">Le garder</item>
         <item quantity="many">Les garder</item>
         <item quantity="other">Les garder</item>

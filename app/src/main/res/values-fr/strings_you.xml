@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="you_action_sign_in">Se connecter</string>
     <string name="you_action_sign_out">Se déconnecter</string>
     <string name="you_action_not_now">Plus tard</string>
@@ -66,17 +67,17 @@
     <string name="you_record_not_ranked">Pas encore de rang</string>
     <string name="you_record_ranks_later">Le classement revient dans une prochaine mise à jour.</string>
     <string name="you_record_points">Points</string>
-    <plurals name="you_record_apps_opened">
+    <plurals name="you_record_apps_opened" tools:ignore="ImpliedQuantity">
         <item quantity="one">App ouverte</item>
         <item quantity="many">Apps ouvertes</item>
         <item quantity="other">Apps ouvertes</item>
     </plurals>
-    <plurals name="you_record_reviews_accepted">
+    <plurals name="you_record_reviews_accepted" tools:ignore="ImpliedQuantity">
         <item quantity="one">Avis accepté</item>
         <item quantity="many">Avis acceptés</item>
         <item quantity="other">Avis acceptés</item>
     </plurals>
-    <plurals name="you_record_crews_running">
+    <plurals name="you_record_crews_running" tools:ignore="ImpliedQuantity">
         <item quantity="one">Équipe en cours</item>
         <item quantity="many">Équipes en cours</item>
         <item quantity="other">Équipes en cours</item>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="run_action_update">Обновить</string>
     <string name="run_action_uninstall">Удалить</string>
     <string name="run_action_withdraw">Отозвать</string>
@@ -89,7 +90,7 @@
     <!-- Run tab, the top card about tonight. -->
     <string name="run_summary_tonight">Сегодня</string>
     <string name="run_summary_guide">Памятка</string>
-    <plurals name="run_summary_left_caption">
+    <plurals name="run_summary_left_caption" tools:ignore="ImpliedQuantity">
         <item quantity="one">приложение осталось сегодня</item>
         <item quantity="few">приложения осталось сегодня</item>
         <item quantity="many">приложений осталось сегодня</item>
@@ -144,7 +145,7 @@
         <item quantity="many">Установить %1$d приложений</item>
         <item quantity="other">Установить %1$d приложений</item>
     </plurals>
-    <plurals name="run_updates_get_copy">
+    <plurals name="run_updates_get_copy" tools:ignore="ImpliedQuantity">
         <item quantity="one">Нужна версия из Google Play</item>
         <item quantity="few">Нужна версия из Google Play</item>
         <item quantity="many">Нужна версия из Google Play</item>
@@ -193,7 +194,7 @@
     </plurals>
     <string name="run_shots_late_why">Эти скриншоты ждут больше 3 часов. Тесты засчитаются после загрузки. Проверьте интернет и повторите.</string>
     <string name="run_shots_failed_why">Скриншоты сохранены на телефоне. Повторите, чтобы завершить тесты.</string>
-    <plurals name="run_shots_counts_once">
+    <plurals name="run_shots_counts_once" tools:ignore="ImpliedQuantity">
         <item quantity="one">Засчитается после отправки скриншотов. Проверьте, есть ли интернет.</item>
         <item quantity="few">Засчитается после отправки скриншотов. Проверьте, есть ли интернет.</item>
         <item quantity="many">Засчитается после отправки скриншотов. Проверьте, есть ли интернет.</item>
@@ -402,7 +403,7 @@
     </plurals>
     <string name="run_due_waiting_long">Ждёт больше 3 часов.</string>
     <string name="run_due_waiting_long_offline">Ждёт больше 3 часов. Засчитается после отправки скриншота. Проверьте, есть ли интернет.</string>
-    <plurals name="run_due_opened_timed">
+    <plurals name="run_due_opened_timed" tools:ignore="ImpliedQuantity">
         <item quantity="one">Открытие и время записаны. Засчитается после отправки скриншотов.</item>
         <item quantity="few">Открытие и время записаны. Засчитается после отправки скриншотов.</item>
         <item quantity="many">Открытие и время записаны. Засчитается после отправки скриншотов.</item>

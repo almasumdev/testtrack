@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">TestTrack</string>
     <string name="dock_wait">Подождите</string>
     <string name="dock_open_it">Открыть</string>
@@ -25,13 +26,13 @@
     <string name="crew_show_all">Показать все (%1$d)</string>
     <string name="crew_show_fewer">Свернуть</string>
     <string name="crew_install_to_open_all">Чтобы открыть все, установите: %1$d</string>
-    <plurals name="crew_open_all_locked">
+    <plurals name="crew_open_all_locked" tools:ignore="ImpliedQuantity">
         <item quantity="one">Кнопка «Открыть все» заработает после установки. Не устанавливается? Отправьте жалобу.</item>
         <item quantity="few">Кнопка «Открыть все» заработает после установки. Не устанавливается? Отправьте жалобу.</item>
         <item quantity="many">Кнопка «Открыть все» заработает после установки. Не устанавливается? Отправьте жалобу.</item>
         <item quantity="other">Кнопка «Открыть все» заработает после установки. Не устанавливается? Отправьте жалобу.</item>
     </plurals>
-    <plurals name="crew_open_all_locked_volunteer">
+    <plurals name="crew_open_all_locked_volunteer" tools:ignore="ImpliedQuantity">
         <item quantity="one">Кнопка «Открыть все» заработает после установки. Остальные приложения можно открывать по одному.</item>
         <item quantity="few">Кнопка «Открыть все» заработает после установки. Остальные приложения можно открывать по одному.</item>
         <item quantity="many">Кнопка «Открыть все» заработает после установки. Остальные приложения можно открывать по одному.</item>

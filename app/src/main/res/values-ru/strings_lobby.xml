@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="lobby_heading_your_app">Ваше приложение</string>
     <string name="lobby_heading_your_part">Ваша роль</string>
     <string name="lobby_heading_apps">Приложения</string>
@@ -152,7 +153,7 @@
     <string name="lobby_row_starts_any_moment">Вот-вот стартует</string>
     <string name="lobby_row_seat_held">Место за вами</string>
     <string name="lobby_row_votes">Да: %1$d, нет: %2$d</string>
-    <plurals name="lobby_row_check_reports">
+    <plurals name="lobby_row_check_reports" tools:ignore="ImpliedQuantity">
         <item quantity="one">Посмотрите жалобу</item>
         <item quantity="few">Посмотрите жалобы</item>
         <item quantity="many">Посмотрите жалобы</item>
@@ -389,13 +390,13 @@
         <item quantity="other">%1$d tix за каждый полный день</item>
     </plurals>
     <string name="lobby_vol_leave">Выйти</string>
-    <plurals name="lobby_vol_stat_nights_done">
+    <plurals name="lobby_vol_stat_nights_done" tools:ignore="ImpliedQuantity">
         <item quantity="one">день пройден</item>
         <item quantity="few">дня пройдено</item>
         <item quantity="many">дней пройдено</item>
         <item quantity="other">дней пройдено</item>
     </plurals>
-    <plurals name="lobby_vol_stat_nights_to_go">
+    <plurals name="lobby_vol_stat_nights_to_go" tools:ignore="ImpliedQuantity">
         <item quantity="one">день впереди</item>
         <item quantity="few">дня впереди</item>
         <item quantity="many">дней впереди</item>

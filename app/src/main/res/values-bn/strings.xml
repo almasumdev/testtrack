@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">TestTrack</string>
     <!-- The testing control over the app being tested. -->
     <string name="dock_wait">একটু অপেক্ষা করুন</string>
@@ -24,11 +25,11 @@
     <string name="crew_show_all">সব %1$dটা দেখুন</string>
     <string name="crew_show_fewer">কম দেখুন</string>
     <string name="crew_install_to_open_all">Open all করতে %1$dটা ইনস্টল করুন</string>
-    <plurals name="crew_open_all_locked">
+    <plurals name="crew_open_all_locked" tools:ignore="ImpliedQuantity">
         <item quantity="one">Open all করতে এটা ইনস্টল করুন। ইনস্টল হচ্ছে না? রিপোর্ট করুন।</item>
         <item quantity="other">Open all করতে এগুলো ইনস্টল করুন। কোনোটা ইনস্টল হচ্ছে না? রিপোর্ট করুন।</item>
     </plurals>
-    <plurals name="crew_open_all_locked_volunteer">
+    <plurals name="crew_open_all_locked_volunteer" tools:ignore="ImpliedQuantity">
         <item quantity="one">Open all করতে এটা ইনস্টল করুন। বাকি অ্যাপ একটা একটা করে খোলা যাবে।</item>
         <item quantity="other">Open all করতে এগুলো ইনস্টল করুন। বাকি অ্যাপ একটা একটা করে খোলা যাবে।</item>
     </plurals>

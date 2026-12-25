@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Buttons on an app's tile. -->
     <string name="run_action_update">Atualizar</string>
     <string name="run_action_uninstall">Desinstalar</string>
@@ -85,7 +86,7 @@
     <!-- Run tab, top card. -->
     <string name="run_summary_tonight">Hoje</string>
     <string name="run_summary_guide">Guia do dia</string>
-    <plurals name="run_summary_left_caption">
+    <plurals name="run_summary_left_caption" tools:ignore="ImpliedQuantity">
         <item quantity="one">app para abrir hoje</item>
         <item quantity="many">apps para abrir hoje</item>
         <item quantity="other">apps para abrir hoje</item>
@@ -134,7 +135,7 @@
         <item quantity="many">%1$d apps para instalar</item>
         <item quantity="other">%1$d apps para instalar</item>
     </plurals>
-    <plurals name="run_updates_get_copy">
+    <plurals name="run_updates_get_copy" tools:ignore="ImpliedQuantity">
         <item quantity="one">Baixe a versão do Google Play</item>
         <item quantity="many">Baixe as versões do Google Play</item>
         <item quantity="other">Baixe as versões do Google Play</item>
@@ -177,7 +178,7 @@
     </plurals>
     <string name="run_shots_late_why">Estas fotos esperam há mais de 3 horas. Os testes contam quando o envio terminar. Verifique sua conexão e tente de novo.</string>
     <string name="run_shots_failed_why">Suas fotos estão salvas neste celular. Tente de novo para concluir os testes.</string>
-    <plurals name="run_shots_counts_once">
+    <plurals name="run_shots_counts_once" tools:ignore="ImpliedQuantity">
         <item quantity="one">Conta quando a foto for enviada. Veja se você está online.</item>
         <item quantity="many">Contam quando as fotos forem enviadas. Veja se você está online.</item>
         <item quantity="other">Contam quando as fotos forem enviadas. Veja se você está online.</item>
@@ -256,7 +257,7 @@
         <item quantity="many">%1$d apps precisam primeiro de atualização ou da versão do Google Play.</item>
         <item quantity="other">%1$d apps precisam primeiro de atualização ou da versão do Google Play.</item>
     </plurals>
-    <plurals name="run_hero_volunteer_rule">
+    <plurals name="run_hero_volunteer_rule" tools:ignore="ImpliedQuantity">
         <item quantity="one">Termine até meia-noite, no seu horário. Se ficar sem abrir, você sai.</item>
         <item quantity="many">Abra todos os %1$d até meia-noite, no seu horário. Um sem abrir e você sai.</item>
         <item quantity="other">Abra todos os %1$d até meia-noite, no seu horário. Um sem abrir e você sai.</item>
@@ -365,7 +366,7 @@
     </plurals>
     <string name="run_due_waiting_long">Esperando há mais de 3 horas.</string>
     <string name="run_due_waiting_long_offline">Esperando há mais de 3 horas. Conta quando a foto for enviada. Veja se você está online.</string>
-    <plurals name="run_due_opened_timed">
+    <plurals name="run_due_opened_timed" tools:ignore="ImpliedQuantity">
         <item quantity="one">Aberto e cronometrado. Conta quando a foto for enviada.</item>
         <item quantity="many">Abertos e cronometrados. Contam quando as fotos forem enviadas.</item>
         <item quantity="other">Abertos e cronometrados. Contam quando as fotos forem enviadas.</item>

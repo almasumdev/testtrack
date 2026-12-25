@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- ===== Words used on several of these screens. ===== -->
     <string name="apps_save">Salvar</string>
     <string name="apps_name">Nome</string>
@@ -46,7 +47,7 @@
         <item quantity="other">%1$d de %2$d feedbacks</item>
     </plurals>
     <string name="apps_status_collecting">Recebendo feedback</string>
-    <plurals name="apps_crew_tests_done">
+    <plurals name="apps_crew_tests_done" tools:ignore="ImpliedQuantity">
         <item quantity="one">Teste em equipe feito</item>
         <item quantity="many">%1$d testes em equipe feitos</item>
         <item quantity="other">%1$d testes em equipe feitos</item>
@@ -137,7 +138,7 @@
     <string name="apps_request_off_circle_on">Fora do Circle %1$s</string>
     <string name="apps_request_done_on">Concluído %1$s</string>
     <string name="apps_request_closed_on">Encerrado %1$s</string>
-    <plurals name="apps_request_all_in">
+    <plurals name="apps_request_all_in" tools:ignore="ImpliedQuantity">
         <item quantity="one">O feedback chegou</item>
         <item quantity="many">Todos os %1$d feedbacks chegaram</item>
         <item quantity="other">Todos os %1$d feedbacks chegaram</item>

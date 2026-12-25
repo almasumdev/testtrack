@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="seat_sign_in">Войти</string>
     <string name="seat_take_seat">Занять место</string>
     <string name="seat_waits_in">%1$s: ваше приложение ждёт старта</string>
@@ -126,21 +127,21 @@
 
     <!-- Rules card -->
     <string name="seat_rules_heading">Правила</string>
-    <plurals name="seat_fact_apps">
+    <plurals name="seat_fact_apps" tools:ignore="ImpliedQuantity">
         <item quantity="one">приложение</item>
         <item quantity="few">приложения</item>
         <item quantity="many">приложений</item>
         <item quantity="other">приложений</item>
     </plurals>
     <string name="seat_fact_apps_label">в команде</string>
-    <plurals name="seat_fact_nights">
+    <plurals name="seat_fact_nights" tools:ignore="ImpliedQuantity">
         <item quantity="one">день</item>
         <item quantity="few">дня</item>
         <item quantity="many">дней</item>
         <item quantity="other">дней</item>
     </plurals>
     <string name="seat_fact_nights_label">с вашей полуночи</string>
-    <plurals name="seat_fact_tix">
+    <plurals name="seat_fact_tix" tools:ignore="ImpliedQuantity">
         <item quantity="one">tix</item>
         <item quantity="few">tix</item>
         <item quantity="many">tix</item>
@@ -150,7 +151,7 @@
     <string name="seat_fact_seconds">с</string>
     <string name="seat_fact_seconds_label">на приложение за день</string>
     <string name="seat_fact_feedback_label">на отзыв в Play</string>
-    <plurals name="seat_fact_misses">
+    <plurals name="seat_fact_misses" tools:ignore="ImpliedQuantity">
         <item quantity="one">пропуск</item>
         <item quantity="few">пропуска</item>
         <item quantity="many">пропусков</item>

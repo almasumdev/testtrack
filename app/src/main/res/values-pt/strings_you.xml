@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Words used by more than one screen here. -->
     <string name="you_action_sign_in">Entrar</string>
     <string name="you_action_sign_out">Sair da conta</string>
@@ -69,17 +70,17 @@
     <string name="you_record_not_ranked">Sem posição ainda</string>
     <string name="you_record_ranks_later">O ranking volta em uma próxima atualização.</string>
     <string name="you_record_points">Pontos</string>
-    <plurals name="you_record_apps_opened">
+    <plurals name="you_record_apps_opened" tools:ignore="ImpliedQuantity">
         <item quantity="one">App aberto</item>
         <item quantity="many">Apps abertos</item>
         <item quantity="other">Apps abertos</item>
     </plurals>
-    <plurals name="you_record_reviews_accepted">
+    <plurals name="you_record_reviews_accepted" tools:ignore="ImpliedQuantity">
         <item quantity="one">Feedback aceito</item>
         <item quantity="many">Feedbacks aceitos</item>
         <item quantity="other">Feedbacks aceitos</item>
     </plurals>
-    <plurals name="you_record_crews_running">
+    <plurals name="you_record_crews_running" tools:ignore="ImpliedQuantity">
         <item quantity="one">Equipe ativa</item>
         <item quantity="many">Equipes ativas</item>
         <item quantity="other">Equipes ativas</item>

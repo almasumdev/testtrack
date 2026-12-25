@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Buttons on an app's tile, in the run and in its sheets. -->
     <string name="run_action_update">আপডেট</string>
     <string name="run_action_uninstall">আনইনস্টল</string>
@@ -80,7 +81,7 @@
     <!-- Run tab, the top card about tonight. -->
     <string name="run_summary_tonight">আজ রাত</string>
     <string name="run_summary_guide">রাতের গাইড</string>
-    <plurals name="run_summary_left_caption">
+    <plurals name="run_summary_left_caption" tools:ignore="ImpliedQuantity">
         <item quantity="one">অ্যাপ আজ রাতে বাকি</item>
         <item quantity="other">অ্যাপ আজ রাতে বাকি</item>
     </plurals>
@@ -123,7 +124,7 @@
         <item quantity="one">%1$dটা অ্যাপ ইনস্টল করতে হবে</item>
         <item quantity="other">%1$dটা অ্যাপ ইনস্টল করতে হবে</item>
     </plurals>
-    <plurals name="run_updates_get_copy">
+    <plurals name="run_updates_get_copy" tools:ignore="ImpliedQuantity">
         <item quantity="one">Google Play কপিটা নিন</item>
         <item quantity="other">Google Play কপিগুলো নিন</item>
     </plurals>
@@ -160,7 +161,7 @@
     </plurals>
     <string name="run_shots_late_why">এই স্ক্রিনশটগুলো 3 ঘণ্টার বেশি ধরে আটকে আছে। আপলোড শেষ হলে টেস্ট কাউন্ট হবে। কানেকশন চেক করে রিট্রাই করুন।</string>
     <string name="run_shots_failed_why">আপনার স্ক্রিনশটগুলো এই ফোনে সেভ আছে। টেস্ট শেষ করতে রিট্রাই করুন।</string>
-    <plurals name="run_shots_counts_once">
+    <plurals name="run_shots_counts_once" tools:ignore="ImpliedQuantity">
         <item quantity="one">স্ক্রিনশট পৌঁছালে কাউন্ট হবে। ইন্টারনেট চালু আছে কি না দেখুন।</item>
         <item quantity="other">স্ক্রিনশটগুলো পৌঁছালে কাউন্ট হবে। ইন্টারনেট চালু আছে কি না দেখুন।</item>
     </plurals>
@@ -231,7 +232,7 @@
         <item quantity="one">%1$dটা অ্যাপে আগে আপডেট বা Google Play কপি লাগবে।</item>
         <item quantity="other">%1$dটা অ্যাপে আগে আপডেট বা Google Play কপি লাগবে।</item>
     </plurals>
-    <plurals name="run_hero_volunteer_rule">
+    <plurals name="run_hero_volunteer_rule" tools:ignore="ImpliedQuantity">
         <item quantity="one">আপনার সময়ে রাত 12টার আগে এটা শেষ করুন। না খুললে আপনি বাদ।</item>
         <item quantity="other">আপনার সময়ে রাত 12টার আগে সব %1$dটা শেষ করুন। একটাও না খোলা থাকলে আপনি বাদ।</item>
     </plurals>
@@ -327,7 +328,7 @@
     </plurals>
     <string name="run_due_waiting_long">3 ঘণ্টার বেশি আটকে আছে।</string>
     <string name="run_due_waiting_long_offline">3 ঘণ্টার বেশি আটকে আছে। ছবি পৌঁছালে কাউন্ট হবে। ইন্টারনেট চালু আছে কি না দেখুন।</string>
-    <plurals name="run_due_opened_timed">
+    <plurals name="run_due_opened_timed" tools:ignore="ImpliedQuantity">
         <item quantity="one">খোলা হয়েছে, সময়ও ধরা হয়েছে। ছবি পৌঁছালে কাউন্ট হবে।</item>
         <item quantity="other">খোলা হয়েছে, সময়ও ধরা হয়েছে। ছবিগুলো পৌঁছালে কাউন্ট হবে।</item>
     </plurals>
