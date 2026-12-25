@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the server says in the app: error snacks, lines on cards, chat bot lines. Keys start with srv_.
+     Each name is srv_ and the server's key. Text in %1$s or %1$d is a name or a number: keep them all.
+     This file has account, apps, chat, crews and Google Play; strings_server_work.xml has the rest. -->
+<resources>
+
+    <!-- A count inside a longer sentence that has two of them. -->
+    <plurals name="srv_count_hours">
+        <item quantity="other">%1$d時間</item>
+    </plurals>
+    <plurals name="srv_count_minutes">
+        <item quantity="other">%1$d分</item>
+    </plurals>
+    <!-- A problem only an older version of the app still reports. -->
+    <string name="srv_report_not_available">Playで「この端末や国では利用できない」と出る</string>
+
+    <!-- ===== Account. ===== -->
+    <string name="srv_account_no_photo">この写真は見つかりません。</string>
+    <string name="srv_account_deleted">このアカウントは削除されました。復元するには、サポートにご連絡ください。</string>
+    <string name="srv_account_gone">このアカウントはもう存在しません。</string>
+    <string name="srv_account_no_member">このメンバーは見つかりません。</string>
+    <string name="srv_account_not_found">このアカウントは見つかりません。</string>
+
+    <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
+    <string name="srv_app_update_testtrack">Google PlayでTestTrackを更新してから、もう一度お試しください。</string>
+    <string name="srv_app_no_icon">このアイコンは見つかりません。</string>
+    <string name="srv_app_owned_elsewhere">このアプリは別のアカウントでTestTrackに登録されています。自分のアプリの場合は、サポートにご連絡ください。</string>
+    <string name="srv_app_name_needed_give">アプリ名を、Playの表示どおりに入力してください。</string>
+    <string name="srv_app_not_found">このアプリは見つかりません。</string>
+    <string name="srv_app_taken_off">このアプリは運営がTestTrackから削除しました。元に戻すには、サポートにご連絡ください。</string>
+    <string name="srv_app_not_yours">これは自分のアプリではありません。</string>
+    <string name="srv_app_icon_missing">アプリのアイコンを受信できませんでした。もう一度アプリを選んでください。</string>
+    <string name="srv_app_no_public_listing_yet">Playにまだ公開ページがありません。製品版が公開されてから、もう一度お試しください。</string>
+    <string name="srv_app_name_needed_type">アプリ名を、Playの表示どおりに入力してください。</string>
+    <string name="srv_app_no_public_page">Playにこのアプリの公開ページがありません。まだ公開していない場合は「クローズドテスト」を選んでください。</string>
+    <string name="srv_app_update_then_open">Google PlayでTestTrackを更新してから、もう一度アプリを開いてください。</string>
+    <string name="srv_app_not_a_package">パッケージ名でもPlayのリンクでもないようです。Play Consoleのリンクか、com.example.myappのようなパッケージ名を貼り付けてください。</string>
+    <string name="srv_app_gone">このアプリはもうありません。</string>
+    <!-- %1$s is the app. -->
+    <string name="srv_app_install_from_play">%1$sはGoogle Playからインストールしてください。ほかから入れたものは対象外です。</string>
+    <string name="srv_app_delete_tested">クルーでテスト済みのため、記録として残ります。</string>
+    <string name="srv_app_delete_in_crew">クルーで開始待ちです。先にクルーから外してください。</string>
+    <string name="srv_app_delete_open_request">受付中のフィードバック依頼があります。先に締め切ってください。</string>
+    <string name="srv_app_delete_had_feedback">フィードバックを受けたことがあるため、記録として残ります。</string>
+
+    <!-- ===== Signing in and the session. ===== -->
+    <string name="srv_auth_sign_in">この操作にはログインが必要です。</string>
+    <string name="srv_auth_token_invalid">ログイン情報が無効です。</string>
+    <string name="srv_auth_no_account_in_sign_in">ログイン情報にアカウントが含まれていません。</string>
+    <string name="srv_auth_need_verified_google">確認済みのGoogleアカウントでログインしてください。</string>
+    <string name="srv_auth_session_invalid">ログイン状態が無効です。</string>
+    <string name="srv_auth_wrong_token_kind">この操作に使えないトークンです。</string>
+    <string name="srv_auth_sign_in_unverified">ログイン情報を確認できませんでした。</string>
+    <string name="srv_auth_session_expired">ログインの有効期限が切れました。</string>
+    <string name="srv_auth_test_server_not_listed">ここはテスト用サーバーです。このアカウントは利用者リストに登録されていません。</string>
+    <string name="srv_auth_sign_in_again">もう一度ログインしてください。</string>
+    <string name="srv_auth_token_not_for_api">このトークンは、このAPIでは使えません。</string>
+
+    <!-- ===== Blocking a member. ===== -->
+    <string name="srv_block_yourself">自分をブロックすることはできません。</string>
+
+    <!-- ===== Why an app that left a crew can't be appealed: a short line on the owner's card, with no full stop. ===== -->
+    <string name="srv_blocked_run_over">テスト期間は終了しました</string>
+    <string name="srv_blocked_app_moved">このアプリは別のアカウントに移りました</string>
+    <string name="srv_blocked_crew_full">%1$sは満員です</string>
+    <string name="srv_blocked_app_elsewhere">このアプリは今、%1$sに参加しています</string>
+    <string name="srv_blocked_app_elsewhere_unnamed">このアプリは今、別のクルーに参加しています</string>
+    <string name="srv_blocked_already_asked">復帰はすでに依頼済みです</string>
+    <string name="srv_blocked_owner_has_seat">開発者がこのクルーに別の枠を持っています</string>
+    <string name="srv_blocked_phone_has_seat">開発者の端末がこのクルーの別の枠で使われています</string>
+    <string name="srv_case_somebody_gone">この異議申し立ての当事者が、もう利用していません。</string>
+    <string name="srv_case_no_dispute">この異議申し立ては見つかりません。</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_chat_off">チャットは停止中です。</string>
+    <string name="srv_chat_members_only_post">クルーのチャットに投稿できるのはメンバーだけです。</string>
+    <string name="srv_chat_stopped_by_team">運営により、クルーチャットでの投稿が停止されています。</string>
+    <string name="srv_chat_agree_rules">メッセージを送る前に、チャットのルールに同意してください。</string>
+    <string name="srv_chat_members_only_pictures">クルーに画像を送れるのはメンバーだけです。</string>
+    <string name="srv_chat_finished_read_only">クルーが終了したため、このチャットは閲覧のみです。</string>
+    <string name="srv_chat_paused_by_team">運営により、このチャットでの投稿が一時停止されています。</string>
+    <string name="srv_chat_deleted_with_crew">このチャットはクルーの詳細と一緒に削除されました。</string>
+    <string name="srv_chat_mention_not_in_crew">その人またはアプリは、このクルーに参加していません。</string>
+    <string name="srv_chat_report_say_more">運営が対応できるよう、何が問題なのかを文章で書いてください。</string>
+    <string name="srv_chat_members_only_report">クルーのチャットで報告できるのはメンバーだけです。</string>
+    <string name="srv_chat_no_message">このメッセージは見つかりません。</string>
+    <string name="srv_chat_report_team_line">これはメンバーではなく、運営のメッセージです。</string>
+    <string name="srv_chat_report_own_message">自分のメッセージは報告できません。</string>
+    <string name="srv_chat_report_already_deleted">このメッセージはすでに削除されています。</string>
+    <string name="srv_chat_report_yourself">自分を報告することはできません。</string>
+    <string name="srv_chat_no_person">その人はこのチャットにいません。</string>
+    <string name="srv_chat_members_only_read">クルーのチャットを読めるのはメンバーだけです。</string>
+    <string name="srv_chat_finished_no_post">このクルーは終了しました。チャットは閲覧できますが、投稿はできません。</string>
+    <string name="srv_chat_write_something">メッセージを入力してください。</string>
+    <string name="srv_chat_no_links">クルーチャットではリンクを送れません。URLを削除して、もう一度お試しください。</string>
+    <string name="srv_chat_members_only_delete">クルーのチャットで削除できるのはメンバーだけです。</string>
+    <string name="srv_chat_delete_own_only">削除できるのは自分のメッセージだけです。</string>
+    <string name="srv_chat_message_id_taken">このメッセージIDは使用済みです。新しいIDで送ってください。</string>
+    <string name="srv_chat_no_reply_target">返信先のメッセージが見つかりません。</string>
+    <string name="srv_chat_limit_messages">今日はもうメッセージを送れません。午前0時以降にまた送れます。</string>
+    <string name="srv_chat_limit_pictures">今日はもう画像を送れません。午前0時以降にまた送れます。</string>
+    <plurals name="srv_chat_too_many_mentions">
+        <item quantity="other">1つのメッセージでメンションできるのは、人とアプリを合わせて%1$d件までです。</item>
+    </plurals>
+    <string name="srv_chat_rules_version">同意が必要なルールはバージョン%1$dです。</string>
+    <plurals name="srv_chat_too_long">
+        <item quantity="other">メッセージが長すぎます。%1$d文字までです。</item>
+    </plurals>
+
+    <!-- ===== In place of a quoted message that is hidden. ===== -->
+    <string name="srv_chat_hidden_reply">非表示</string>
+
+    <!-- ===== Lines the crew bot posts in the chat. ===== -->
+    <string name="srv_chat_bot_cancelled">運営がこのクルーを中止しました。チャットは閲覧のみになります。</string>
+    <string name="srv_chat_bot_ended">テスト期間が終了しました。チャットは閲覧のみになります。</string>
+    <plurals name="srv_chat_bot_ended_deletes">
+        <item quantity="other">テスト期間が終了しました。チャットは閲覧のみになり、%1$d日後に削除されます。</item>
+    </plurals>
+    <string name="srv_chat_bot_app_out">%1$sがクルーから外れました。</string>
+    <string name="srv_chat_bot_app_left">%1$sがクルーから抜けました。</string>
+    <string name="srv_chat_bot_app_joined_run">%1$sが途中から参加しました。</string>
+    <!-- %1$s is the app, %2$d how many apps are in, %3$d how many the crew takes. -->
+    <plurals name="srv_chat_bot_app_joined">
+        <item quantity="other">%1$sが参加しました。%3$d枠中%2$d枠が埋まっています。</item>
+    </plurals>
+    <!-- %1$s is the crew. -->
+    <string name="srv_chat_bot_started">%1$sが満員になりました。1日目は現地時間の午前0時に始まります。</string>
+    <string name="srv_chat_bot_first_night">1日目が始まりました。1日1回、リストのアプリをすべて開いてください。</string>
+    <!-- %1$d is tonight's number, %2$d how many nights the run has. -->
+    <string name="srv_chat_bot_halfway">折り返し地点です。%2$d日中%1$d日目です。</string>
+    <string name="srv_chat_bot_last_night">今日が最終日です。最後にもう一度、すべてのアプリを開いてください。</string>
+
+    <!-- ===== Inside a crew: visits, updates, feedback, votes. ===== -->
+    <string name="srv_crew_not_found">このクルーは見つかりません。</string>
+    <string name="srv_crew_gone">このクルーはもうありません。</string>
+    <string name="srv_crew_members_only_see">クルーの中を見られるのはメンバーだけです。</string>
+    <string name="srv_crew_no_record">このクルーの記録はありません。</string>
+    <string name="srv_crew_perfect_only">参加費が戻るのは、終了したクルーで全日達成した場合だけです。</string>
+    <string name="srv_crew_price_already_paid_back">参加費は、クルーの終了時に返還済みです。</string>
+    <string name="srv_crew_already_claimed">すでに受け取り済みです。</string>
+    <string name="srv_crew_finished_apps_only">この質問の対象は、クルーを最後まで終えたアプリだけです。</string>
+    <string name="srv_crew_already_answered">すでに回答済みです。</string>
+    <string name="srv_crew_answer_time_passed">回答期限が過ぎました。</string>
+    <string name="srv_crew_update_owner_only">更新をクルーに知らせられるのは、アプリの開発者だけです。</string>
+    <string name="srv_crew_app_not_in_run">このアプリはテストに参加していません。</string>
+    <string name="srv_crew_run_over">このクルーのテスト期間は終了しました。</string>
+    <string name="srv_crew_update_not_from_play">先にこの端末でGoogle Playから新しいバージョンをインストールしてください。Android Studioやファイルから入れたものは対象外です。</string>
+    <string name="srv_crew_update_already_has">クルーはこのバージョンをすでに知っています。先にPlayからさらに新しいバージョンをインストールしてください。</string>
+    <string name="srv_crew_members_only_feedback">クルーのアプリにフィードバックを送れるのはメンバーだけです。</string>
+    <string name="srv_crew_feedback_own_app">自分のアプリにはフィードバックを送れません。</string>
+    <string name="srv_crew_app_not_part_of_run">このアプリはテストの対象ではありません。</string>
+    <string name="srv_crew_down_owner_only">「今日は停止」にできるのは、アプリの開発者だけです。</string>
+    <string name="srv_crew_app_not_in_a_run">このアプリは進行中のクルーに入っていません。</string>
+    <string name="srv_crew_run_not_started_or_over">自分のテスト期間が始まっていないか、すでに終了しています。</string>
+    <string name="srv_crew_report_say_what">開発者が対応できるよう、何が起きたかを文章で書いてください。</string>
+    <string name="srv_crew_finished">このクルーは終了しました。</string>
+    <string name="srv_crew_seat_decided">このアプリの判定はすでに終わっています。</string>
+    <string name="srv_crew_vote_own_app">自分のアプリには投票できません。</string>
+    <string name="srv_crew_vote_members_only">クルーのアプリに投票できるのはメンバーだけです。</string>
+    <string name="srv_crew_vote_own_first">先に自分のアプリの参加が確定する必要があります。その確認で、こちらの環境が正しく動くとわかります。</string>
+    <string name="srv_crew_vote_already">このアプリには回答済みです。</string>
+    <string name="srv_crew_not_filling">このクルーは募集中ではありません。</string>
+    <string name="srv_crew_needs_two_apps">クルーを始めるには、確認済みのアプリが2個以上必要です。</string>
+    <string name="srv_crew_not_started_for_you">このクルーは、自分の現地時間ではまだ始まっていません。</string>
+    <string name="srv_crew_this_run_over">このテスト期間は終了しました。</string>
+    <string name="srv_crew_details_deleted">このクルーの詳細は、終了後に削除されました。</string>
+    <string name="srv_crew_members_only_test">クルーのアプリをテストできるのはメンバーだけです。</string>
+    <string name="srv_crew_not_running">このクルーは進行中ではありません。</string>
+    <string name="srv_crew_app_not_here">このアプリはこのクルーに入っていません。</string>
+    <string name="srv_crew_own_app_tonight">自分のアプリは、今日開くアプリに含まれません。</string>
+    <plurals name="srv_crew_update_first">
+        <item quantity="other">先にGoogle Playで%1$sを更新してください。更新の公開から%2$d時間が過ぎ、古いバージョンはカウントされなくなりました。</item>
+    </plurals>
+    <plurals name="srv_crew_down_limit">
+        <item quantity="other">「今日は停止」は1クルーにつき%1$d回までです。このアプリは使い切りました。</item>
+    </plurals>
+    <!-- %2$d is the number of a night of the run. -->
+    <string name="srv_crew_feedback_needed">先にPlayで%1$sの非公開フィードバックを送ってください。%2$d日目以降は、送ったあとの起動だけがカウントされます。</string>
+    <string name="srv_crew_finished_apps_stay">%1$sは終了したため、アプリの状態は変更できません。</string>
+    <plurals name="srv_crew_stay_seconds">
+        <item quantity="other">カウントするには、アプリを%1$d秒以上開いてください。</item>
+    </plurals>
+
+    <!-- ===== Circle, the feed. ===== -->
+    <string name="srv_feed_bad_page_marker">続きを読み込めませんでした。一覧を読み込み直してください。</string>
+    <string name="srv_feed_page_marker_no_seed">続きの読み込みに必要な情報が足りません。一覧を読み込み直してください。</string>
+
+    <!-- ===== The testers group check. ===== -->
+    <string name="srv_group_check_failed_retry">グループへの参加を確認できませんでした。少し待ってからもう一度お試しください。</string>
+    <string name="srv_group_check_failed">グループへの参加を確認できませんでした。</string>
+    <string name="srv_group_not_configured">グループの参加確認が設定されていません。</string>
+    <string name="srv_group_list_unreadable">グループのメンバー一覧を読み込めませんでした。</string>
+    <string name="srv_group_check_timeout">時間内にグループへの参加を確認できませんでした。</string>
+    <string name="srv_group_own_only">変更できるのは、自分のグループ参加だけです。</string>
+
+    <!-- ===== Too many requests. ===== -->
+    <string name="srv_limit_reading">読み込みが多すぎます。ログインするか、少し待ってからもう一度お試しください。</string>
+    <string name="srv_limit_sign_in">ログインの試行回数が多すぎます。少し待ってからもう一度お試しください。</string>
+    <string name="srv_limit_play">この1時間のGoogle Playでのアプリ検索が多すぎます。少し待ってからもう一度お試しください。</string>
+    <string name="srv_limit_upload">この1時間に送った画像が多すぎます。少し待ってからもう一度お試しください。</string>
+    <string name="srv_limit_visit">この1時間に送った起動の記録が多すぎます。少し待ってからもう一度お試しください。</string>
+    <string name="srv_limit_private_invite">この1時間に送った招待が多すぎます。少し待ってからもう一度お試しください。</string>
+    <string name="srv_limit_private_invite_day">今日送った招待が多すぎます。明日もう一度お試しください。</string>
+    <string name="srv_limit_install_report_day">今日報告したアプリが多すぎます。明日もう一度お試しください。</string>
+    <string name="srv_limit_changes">この1時間の変更が多すぎます。少し待ってからもう一度お試しください。</string>
+
+    <!-- ===== Names the server gives where there is nobody's own. ===== -->
+    <string name="srv_name_deleted_account">削除されたアカウント</string>
+    <!-- Stands where a name would: a developer with no name. -->
+    <string name="srv_name_developer">開発者</string>
+    <!-- The name the crew's automatic messages are posted under. -->
+    <string name="srv_name_crew_bot">クルーボット</string>
+    <!-- Stand in a chat mention for a person the reader hid, after the @: "@member", "@app". -->
+    <string name="srv_name_hidden_member">メンバー</string>
+    <string name="srv_name_hidden_app">アプリ</string>
+
+    <!-- ===== Looking an app up on Google Play. ===== -->
+    <string name="srv_play_no_such_package">Playにこのパッケージ名のアプリはありません。パッケージ名を確認するか、まだ公開していない場合は「クローズドテスト」を選んでください。</string>
+    <string name="srv_play_closed_lookup_not_set_up">クローズドテストのアプリ検索は、まだ設定されていません。</string>
+    <string name="srv_play_no_answer">このアプリについてPlayから応答がありませんでした。少し待ってからもう一度お試しください。</string>
+    <string name="srv_play_unreachable">今はPlayに接続できませんでした。少し待ってからもう一度お試しください。</string>
+    <string name="srv_play_lookup_failed">今はこのアプリを検索できませんでした。</string>
+    <string name="srv_play_signing_in_again">Playの確認機能がログインし直しています。2～3分後にもう一度お試しください。</string>
+    <string name="srv_play_listing_not_visible">Playにこのアプリが表示されません。クローズドテストのトラックにテスターグループ（%1$s）を追加し、リリースが公開されていることを確認してから、もう一度お試しください。</string>
+</resources>
