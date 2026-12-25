@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sys_ok">OK</string>
+    <string name="sys_account_deleted_title">Tài khoản này đã bị xóa</string>
+    <string name="sys_account_deleted_body">Nhắn cho bộ phận hỗ trợ để lấy lại.</string>
+    <string name="sys_not_configured">Chưa cấu hình. Copy local.properties.example thành local.properties, điền key rồi build lại.</string>
+    <string name="sys_request_on_circle">Yêu cầu của bạn đã lên Circle.</string>
+
+    <!-- Sign-in sheet: titles, one for each state. -->
+    <string name="sys_signin_start_title">Đăng nhập TestTrack</string>
+    <string name="sys_signin_working_title">Đang đăng nhập</string>
+    <string name="sys_signin_cancelled_title">Đã hủy đăng nhập</string>
+    <string name="sys_signin_offline_title">Không có kết nối mạng</string>
+    <string name="sys_signin_no_account_title">Không tìm thấy tài khoản Google</string>
+    <string name="sys_signin_failed_title">Chưa đăng nhập được</string>
+    <string name="sys_signin_done_title">Đăng nhập thành công</string>
+
+    <!-- Sign-in sheet: the lines under the title and the buttons. -->
+    <string name="sys_signin_start_why">Nhóm, app và tix được lưu theo tài khoản, đăng nhập trên máy nào cũng có.</string>
+    <string name="sys_continue_google">Tiếp tục với Google</string>
+    <string name="sys_signin_testers_note">Google Play nhận tester theo tài khoản Google.</string>
+    <string name="sys_signin_working_why">Mất vài giây thôi.</string>
+    <string name="sys_signin_cancelled_why">Bạn thử lại hoặc cứ xem tiếp cũng được.</string>
+    <string name="sys_signin_keep_looking">Xem tiếp đã</string>
+    <string name="sys_signin_offline_why">Đăng nhập cần có mạng. Kiểm tra Wi-Fi hoặc dữ liệu di động rồi thử lại.</string>
+    <string name="sys_signin_no_account_why">Thêm tài khoản Google vào máy rồi quay lại thử.</string>
+    <string name="sys_signin_add_account">Thêm tài khoản Google</string>
+    <string name="sys_signin_failed_default">Chưa đăng nhập được. Tài khoản của bạn không sao. Lát nữa thử lại nhé.</string>
+    <string name="sys_signin_unreachable">Chưa kết nối được TestTrack. Lát nữa thử lại nhé.</string>
+    <string name="sys_signin_google_silent">Google không phản hồi. Đóng hẳn TestTrack trong danh sách app gần đây, mở lại rồi chạm Tiếp tục với Google. Nếu vẫn vậy, khởi động lại máy. Tài khoản của bạn không sao.</string>
+
+    <!-- Sign-in sheet: cards shown once after signing in. -->
+    <string name="sys_starter_title">Máy này đã nhận tix tặng</string>
+    <plurals name="sys_starter_body">
+        <item quantity="other">Mỗi máy chỉ được tặng %1$d tix một lần, và máy này đã nhận rồi. Bạn bắt đầu với 0 tix và kiếm thêm bằng cách đánh giá app khác.</item>
+    </plurals>
+    <string name="sys_invited_title">Bạn được mời</string>
+    <plurals name="sys_invited_body">
+        <item quantity="other">Xong nhóm đầu tiên, bạn nhận %1$d tix.</item>
+    </plurals>
+
+    <!-- Sign-in sheet: title and reason for each place that asks for a sign-in. "Circle" and "Open" are names of tabs. -->
+    <string name="sys_reason_feedback_title">Đăng nhập để xin góp ý</string>
+    <string name="sys_reason_feedback_why">Xin góp ý cho app của bạn phải trả bằng tix, nên cần đăng nhập trước.</string>
+    <string name="sys_reason_review_title">Đăng nhập để đánh giá app</string>
+    <string name="sys_reason_review_why">Mỗi đánh giá làm xong được trả tix, lưu trong tài khoản. Chỉ xem Circle thì không cần đăng nhập.</string>
+    <string name="sys_reason_waiting_title">Đăng nhập để xem mục chờ duyệt</string>
+    <string name="sys_reason_waiting_why">Đây là chỗ xem đánh giá về app của bạn. Các phần khác của Circle không cần đăng nhập.</string>
+    <string name="sys_reason_crew_title">Đăng nhập để vào nhóm</string>
+    <string name="sys_reason_crew_why">Chỗ trong nhóm, app cần mở mỗi tối và các nhóm đã xong đều gắn với tài khoản. Tab Còn chỗ thì xem được mà không cần đăng nhập.</string>
+    <string name="sys_reason_apps_title">Đăng nhập để xem app của bạn</string>
+    <string name="sys_reason_apps_why">Đây là chỗ xem app bạn đã thêm và tình hình test. Các phần khác của TestTrack không cần đăng nhập.</string>
+    <string name="sys_reason_record_title">Đăng nhập để xem thành tích</string>
+    <string name="sys_reason_record_why">Đây là chỗ xem cấp độ, tix và những gì bạn đã làm. Các phần khác của TestTrack không cần đăng nhập.</string>
+    <string name="sys_reason_add_title">Đăng nhập để thêm app</string>
+    <string name="sys_reason_add_why">App bạn thêm được gắn với tài khoản, nên cần đăng nhập trước.</string>
+
+    <!-- Row above the crew tabs while notifications are off. -->
+    <string name="sys_remind_turn_on_title">Bật nhắc việc</string>
+    <string name="sys_remind_turn_on_why">Khi 20 giờ vẫn còn app chưa mở</string>
+    <string name="sys_remind_turn_on">Bật</string>
+    <string name="sys_remind_off_title">Đang tắt nhắc việc</string>
+    <string name="sys_remind_off_why">Đã tắt trong cài đặt Android</string>
+    <string name="sys_remind_settings">Cài đặt</string>
+
+    <!-- Testers group sheet: titles. -->
+    <string name="sys_group_title_checking">Đang kiểm tra Google Group</string>
+    <string name="sys_group_title_join">Tham gia Google Group tester</string>
+    <string name="sys_group_title_joined">Bạn đã ở trong Google Group tester</string>
+    <string name="sys_group_title_still_out">Chưa vào Google Group</string>
+    <string name="sys_group_title_failed">Chưa kiểm tra được Google Group</string>
+
+    <!-- Testers group sheet: the lines under the title. -->
+    <string name="sys_group_checking_why">Cần có để đánh giá và test theo nhóm. Mất vài giây thôi.</string>
+    <string name="sys_group_join_why">Chủ app chia sẻ bản closed testing cho Google Group này. Tham gia một lần là cài được app của họ từ Play.</string>
+    <string name="sys_group_joined_why">Bạn đánh giá và test theo nhóm được rồi.</string>
+    <string name="sys_group_still_out_why">Chạm Tham gia nhóm xong, Google có thể mất một hai phút mới cập nhật. Nếu vẫn chưa được, kiểm tra hai điều này.</string>
+    <string name="sys_group_still_in">Nếu bạn đã tham gia rồi thì vẫn còn trong nhóm.</string>
+
+    <!-- Testers group sheet: the account row, a short status under the email address. -->
+    <string name="sys_group_this_account">Tài khoản Google này</string>
+    <string name="sys_group_status_checking">Đang kiểm tra</string>
+    <string name="sys_group_status_out">Chưa vào Google Group</string>
+    <string name="sys_group_status_in">Đã vào Google Group tester</string>
+    <string name="sys_group_status_checked">Vừa kiểm tra xong</string>
+    <string name="sys_group_status_failed">Chưa kiểm tra được</string>
+
+    <!-- Testers group sheet: buttons. -->
+    <string name="sys_not_now">Để sau</string>
+    <string name="sys_group_button_checking">Đang kiểm tra</string>
+    <string name="sys_group_open">Mở Google Group</string>
+    <string name="sys_group_already_joined">Tôi đã tham gia</string>
+    <string name="sys_group_check_again">Kiểm tra lại</string>
+    <string name="sys_group_open_again">Mở lại Google Group</string>
+
+    <!-- Testers group sheet: the three numbered steps and the hint after a second no. -->
+    <string name="sys_group_step_open">Mở Google Group bằng tài khoản này</string>
+    <string name="sys_group_step_join">Chạm [b]Tham gia nhóm[/b]</string>
+    <string name="sys_group_step_join_note">Vào xong, Google có thể báo bạn không xem được bài đăng. Bình thường thôi, bạn đã vào rồi.</string>
+    <string name="sys_group_step_return">Quay lại đây để kiểm tra lần nữa</string>
+    <string name="sys_group_hint_account">Đang hiện tài khoản khác?</string>
+    <string name="sys_group_hint_account_answer">Đổi sang tài khoản này ở góc trên rồi tham gia</string>
+
+    <!-- Testers group check: why it failed. -->
+    <string name="sys_group_offline">Chưa kiểm tra được Google Group. Kiểm tra mạng rồi thử lại.</string>
+    <string name="sys_group_check_failed">Chưa kiểm tra được Google Group. Thử lại nhé.</string>
+
+    <!-- Full page: how to add the testers group in Play Console. Use the words Play Console itself
+         shows for "Closed testing", "Testers" and "Google Groups". -->
+    <string name="sys_howto_title">Thêm Google Group tester</string>
+    <string name="sys_howto_step_open">Mở Thử nghiệm khép kín trong Play Console</string>
+    <string name="sys_howto_step_track">Mở track của bạn, vào tab Người thử nghiệm</string>
+    <string name="sys_howto_step_paste">Chọn Google Groups, dán địa chỉ rồi lưu</string>
+    <string name="sys_howto_step_rollout">Đưa một bản phát hành lên track đó</string>
+    <string name="sys_howto_zoom">Chụm hai ngón hoặc chạm hai lần để phóng to</string>
+
+    <!-- The screen an emulator gets instead of the app. -->
+    <string name="sys_emulator_robot">Cần điện thoại thật</string>
+    <string name="sys_emulator_title">TestTrack cần điện thoại thật</string>
+    <string name="sys_emulator_body">Tester phải là người thật dùng máy thật, nên TestTrack không chạy trên máy ảo.</string>
+    <string name="sys_emulator_tell_us">Máy này là máy thật? Báo cho TestTrack</string>
+
+    <!-- Error lines, shown wherever something failed. -->
+    <string name="sys_error_no_connection">Chưa kết nối được TestTrack. Kiểm tra mạng nhé.</string>
+    <string name="sys_error_signin_not_completed">Chưa đăng nhập xong.</string>
+    <string name="sys_error_google_no_account">Google chưa có sẵn tài khoản. Thử lại lần nữa.</string>
+    <string name="sys_error_google_unfinished">Google chưa đăng nhập xong được. Thử lại lần nữa.</string>
+    <string name="sys_error_google_refused">Google từ chối đăng nhập. Lát nữa thử lại nhé.</string>
+    <string name="sys_error_generic">Có lỗi xảy ra. Lát nữa thử lại nhé.</string>
+    <string name="sys_error_server_unreachable">Chưa kết nối được máy chủ. Lát nữa thử lại nhé.</string>
+    <string name="sys_error_session_ended">Phiên đăng nhập đã hết. Đăng nhập lại nhé.</string>
+
+    <!-- Chat notifications: the two categories in Android\'s settings, name and description. -->
+    <string name="sys_chat_channel">Chat nhóm</string>
+    <string name="sys_chat_channel_about">Tin nhắn mới trong chat các nhóm của bạn.</string>
+    <string name="sys_chat_mentions_channel">Được nhắc trong chat nhóm</string>
+    <string name="sys_chat_mentions_channel_about">Khi có người nhắc bạn trong chat nhóm.</string>
+    <plurals name="sys_chat_new_in">
+        <item quantity="other">%1$d tin mới trong %2$s</item>
+    </plurals>
+    <string name="sys_chat_sent_picture">%1$s đã gửi một ảnh</string>
+
+    <!-- Feedback notifications: the category in Android\'s settings. -->
+    <string name="sys_feedback_channel">Góp ý</string>
+    <string name="sys_feedback_channel_about">Đánh giá chờ duyệt, và bài của bạn được duyệt hay bị từ chối.</string>
+
+    <!-- Notification to an app\'s owner: somebody reviewed it. %1$s is the app\'s name. The second
+         title is for an app with no name. -->
+    <string name="sys_feedback_new_review">%1$s có đánh giá mới</string>
+    <string name="sys_feedback_new_review_yours">App của bạn có đánh giá mới</string>
+    <string name="sys_feedback_sent_theirs">%1$s đã gửi đánh giá.</string>
+    <string name="sys_feedback_sent_theirs_unnamed">Một người đã gửi đánh giá.</string>
+    <string name="sys_feedback_check_on_play">Kiểm tra trên Google Play. Bạn không xem thì vài ngày nữa bài tự duyệt.</string>
+    <string name="sys_feedback_accepts_in_day">Bạn không duyệt thì một ngày nữa bài tự duyệt.</string>
+    <string name="sys_feedback_soon_title">Đánh giá cho %1$s sắp tự duyệt</string>
+    <string name="sys_feedback_soon_title_yours">Đánh giá cho app của bạn sắp tự duyệt</string>
+    <string name="sys_feedback_soon_body">Khoảng %1$dh nữa bài được duyệt và trả tix. Có gì sai thì kiểm tra ngay.</string>
+
+    <!-- Notifications to a reviewer about their own review. %1$s is the app\'s name; each "unnamed"
+         one is for an app with no name. -->
+    <string name="sys_feedback_accepted">Đánh giá của bạn cho %1$s đã được duyệt</string>
+    <string name="sys_feedback_accepted_unnamed">Đánh giá của bạn đã được duyệt</string>
+    <plurals name="sys_feedback_tix_yours">
+        <item quantity="other">Bạn nhận +%1$d tix.</item>
+    </plurals>
+    <string name="sys_feedback_refused">Đánh giá của bạn cho %1$s bị từ chối</string>
+    <string name="sys_feedback_refused_unnamed">Đánh giá của bạn bị từ chối</string>
+    <string name="sys_feedback_answer_left">Bạn còn %1$s để trả lời.</string>
+    <string name="sys_feedback_answer_once">Bạn được trả lời một lần.</string>
+    <string name="sys_feedback_then_team">Sau đó đội ngũ TestTrack quyết định.</string>
+    <string name="sys_feedback_team_deciding">Đội ngũ TestTrack đang phân xử.</string>
+    <string name="sys_feedback_unpaid">Đánh giá cho %1$s không được trả tix</string>
+    <string name="sys_feedback_unpaid_unnamed">Đánh giá của bạn không được trả tix</string>
+    <string name="sys_feedback_no_screenshot">Không có ảnh mới gửi kịp hạn.</string>
+    <string name="sys_feedback_sided">Đội ngũ TestTrack xử cho chủ app</string>
+    <string name="sys_feedback_unpaid_line">Đánh giá của bạn cho %1$s không được trả tix.</string>
+    <string name="sys_feedback_unpaid_line_unnamed">Đánh giá của bạn không được trả tix.</string>
+    <string name="sys_feedback_ran_out">Bài đánh giá %1$s đã hết hạn</string>
+    <string name="sys_feedback_ran_out_unnamed">Bài đánh giá của bạn đã hết hạn</string>
+    <string name="sys_feedback_ran_out_visit">Không gửi trong bốn ngày kể từ lần mở đầu nên suất đã được trả lại.</string>
+    <string name="sys_feedback_ran_out_three_days">Để dở ba ngày nên suất đã được trả lại.</string>
+    <string name="sys_feedback_ran_out_day">Để dở một ngày nên suất đã được trả lại.</string>
+
+    <!-- Notification ten minutes before a held review slot ends. %1$s is the app\'s name. -->
+    <string name="sys_hold_title">Còn 10 phút để cài %1$s</string>
+    <string name="sys_hold_body">Quá giờ, suất của bạn có thể về người khác.</string>
+
+    <!-- Crew notifications: the category in Android\'s settings. -->
+    <string name="sys_crews_channel">Nhóm test</string>
+    <string name="sys_crews_channel_about">Nhóm của bạn: gom người, bắt đầu, app cần mở tối nay, báo lỗi và ngày bị lỡ.</string>
+
+    <!-- Sending a picture: why it did not go. -->
+    <string name="sys_picture_full_later">Hiện chưa lưu ảnh được. Ảnh sẽ tự gửi sau.</string>
+    <string name="sys_picture_full_now">Hiện chưa lưu ảnh được. Lát nữa thử lại nhé.</string>
+    <string name="sys_picture_update">Cập nhật TestTrack để gửi ảnh này.</string>
+    <string name="sys_picture_too_big">Ảnh lớn quá. Chọn ảnh nhỏ hơn.</string>
+    <string name="sys_picture_not_usable">Không dùng được ảnh này. Chọn ảnh khác.</string>
+    <string name="sys_picture_try_later">Chưa gửi được ảnh. Lát nữa thử lại nhé.</string>
+    <string name="sys_picture_unreadable">Không đọc được ảnh này.</string>
+    <string name="sys_picture_account_changed">Bạn đã đổi tài khoản. Mấy ảnh này chờ đúng tài khoản đã chụp.</string>
+    <string name="sys_picture_offline">Chưa kết nối được TestTrack. Có mạng lại là ảnh tự gửi.</string>
+
+    <!-- The floating camera button for a review\'s screenshot. -->
+    <string name="sys_capture_button">Chụp ảnh đánh giá. Kéo để di chuyển.</string>
+    <string name="sys_capture_notification">Chạm nút máy ảnh để chụp ảnh đánh giá</string>
+    <string name="sys_capture_channel">Ảnh chụp đánh giá</string>
+
+    <!-- The camera that takes a picture of each app opened in the night\'s round. -->
+    <string name="sys_camera_notification">Đang chụp mỗi app bạn mở tối nay một ảnh</string>
+    <string name="sys_camera_channel">Ảnh tối nay</string>
+
+    <!-- Taking back a report of an app: why it was not possible. -->
+    <string name="sys_withdraw_none">Không có báo lỗi nào để rút.</string>
+    <string name="sys_withdraw_night_over">Ngày đó đã qua nên báo lỗi được giữ nguyên.</string>
+    <string name="sys_withdraw_whole_run">Báo lỗi đó áp dụng cho cả đợt nên được giữ nguyên.</string>
+    <string name="sys_withdraw_app_out">App đó đã rời nhóm nên báo lỗi được giữ nguyên.</string>
+
+    <!-- The night\'s round of opening apps: short messages at the foot of the crew page. -->
+    <plurals name="sys_round_skipped">
+        <item quantity="other">Đã bỏ qua %1$d app.</item>
+    </plurals>
+    <string name="sys_round_short">%1$s mới mở %2$ds. Cần %3$ds mới được tính.</string>
+    <string name="sys_round_not_installed">%1$s chưa cài trên máy này.</string>
+    <string name="sys_round_not_opened">Không mở được %1$s.</string>
+    <string name="sys_round_not_saved">Chưa lưu được lượt mở %1$s. Có mạng thì mở lại.</string>
+    <string name="sys_round_you_skipped">Bạn đã bỏ qua %1$s.</string>
+    <string name="sys_round_broke">%1$s bị lỗi nên đã bỏ qua.</string>
+    <string name="sys_round_stopped_at">Đã dừng ở %1$s. Chạm Mở tất cả để chạy tiếp.</string>
+    <string name="sys_round_sharing_stopped">Đã ngừng chia sẻ màn hình. Chạm Mở tất cả để chạy tiếp.</string>
+    <string name="sys_round_usage_off">Quyền truy cập dữ liệu sử dụng đang tắt. Bật lên rồi chạm Mở tất cả.</string>
+    <string name="sys_round_not_opening">Không mở được app từ đồng hồ nổi. Chạm Mở tất cả để thử lại.</string>
+    <string name="sys_round_offline">Mất kết nối với TestTrack nên lượt mở đã dừng. Có mạng thì chạm Mở tất cả.</string>
+    <string name="sys_round_new_night">Đã sang ngày mới. Chạm Mở tất cả lại.</string>
+    <plurals name="sys_round_missing">
+        <item quantity="other">Thiếu %1$d ảnh. Thêm ở dòng của app đó.</item>
+    </plurals>
+    <plurals name="sys_round_counted_missing">
+        <item quantity="other">Đã tính, nhưng thiếu %1$d ảnh. Thêm ở dòng của app đó.</item>
+    </plurals>
+
+    <!-- The small floating control over a tested app: the sign-in the app\'s owner gave. -->
+    <string name="sys_dock_sign_in">Đăng nhập</string>
+    <string name="sys_dock_username">Tài khoản</string>
+    <string name="sys_dock_password">Mật khẩu</string>
+    <string name="sys_dock_also">Thêm</string>
+    <string name="sys_dock_filled">Đã điền</string>
+    <string name="sys_dock_copied">Đã chép</string>
+    <string name="sys_dock_copy_part">Sao chép %1$s</string>
+</resources>

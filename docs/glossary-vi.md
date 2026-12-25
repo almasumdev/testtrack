@@ -60,6 +60,20 @@ Google's screen.
 | team (a small company) | team nhỏ | "đội nhỏ" | our choice |
 | retry | Thử lại | "Tái thử" | [Android][aosp] |
 | report an app | báo lỗi | "báo cáo" for this. On social apps it means reporting abuse, so keep it for chat | our choice |
+| slot (Circle), spot (volunteer) | suất; "còn 2 suất" | "chỗ" (that is a crew seat) | our choice |
+| volunteer in a crew (verb, chip) | test giúp | "tình nguyện" as a button | "test giúp": [voz][voz2] |
+| run (a crew's 14 days) | đợt test | "lượt chạy" | our choice |
+| round (Open all) | lượt mở | "vòng" | our choice |
+| report an app (button, count) | báo lỗi; "lượt báo lỗi" | "báo cáo" (chat only) | our choice |
+| the testers group (Google Group) | Google Group tester | "nhóm tester" (reads as a crew) | our choice |
+| ready review | bài mẫu | "đánh giá soạn sẵn" (long) | our choice |
+| app owner | chủ app | "người sở hữu" | our choice |
+| app is live | đã phát hành; "đã lên Play" | "trực tiếp" | our choice |
+| sign-in details of a tested app | tài khoản đăng nhập | "thông tin đăng nhập" (long) | our choice |
+| level, exp, rank | cấp, exp, hạng | "trình độ" | our choice |
+| You tab, My apps tab | Cá nhân, App của tôi | "Bạn" as a tab name | our choice |
+| crew tabs Open, Lobby, Run, Record | Còn chỗ, Phòng chờ, Đang test, Lịch sử | "Mở" (reads as a button) | our choice |
+| Send private feedback (button on Play) | "Gửi ý kiến phản hồi riêng tư" | not yet checked on a Vietnamese phone | our choice |
 
 Two clashes to keep in mind:
 

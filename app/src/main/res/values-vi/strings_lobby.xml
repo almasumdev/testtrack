@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lobby_heading_your_app">App của bạn</string>
+    <string name="lobby_heading_your_part">Phần của bạn</string>
+    <string name="lobby_heading_apps">Các app</string>
+    <string name="lobby_heading_your_nights">Các ngày của bạn</string>
+    <string name="lobby_heading_does_it_install">Bạn cài được không?</string>
+
+    <!-- A finished crew's page, when it cannot be read. -->
+    <string name="lobby_record_load_failed">Chưa tải được nhóm này</string>
+
+    <!-- How many answers decide an app. %1$d is the number of answers needed. -->
+    <plurals name="lobby_decides">
+        <item quantity="other">Đủ %1$d câu Có hoặc %1$d câu Không là quyết định.</item>
+    </plurals>
+    <string name="lobby_asked_why">Play không kiểm tra được mấy app này nên thành viên quyết định.</string>
+    <string name="lobby_asked_step_install">1. Cài app ngay trên dòng của app đó.</string>
+    <string name="lobby_asked_step_answer">2. Cài xong, dòng đó sẽ hỏi app có chạy không. Trả lời Có hoặc Không.</string>
+    <string name="lobby_asked_step_wont">3. Không cài được? Chạm vào dòng đó để báo.</string>
+
+    <!-- The card at the top of a crew that has not started yet. -->
+    <string name="lobby_chip_filling">Đang tuyển, %1$d/%2$d</string>
+    <plurals name="lobby_more_and_starts">
+        <item quantity="other">Thêm %1$d app nữa là chạy</item>
+    </plurals>
+    <string name="lobby_filling_line">Đủ người thì 0 giờ đêm đó (giờ của bạn) bắt đầu. Cài sẵn app từ giờ, để ngày 1 chỉ việc mở.</string>
+    <plurals name="lobby_meter_in">
+        <item quantity="other">%1$d đã nhận</item>
+    </plurals>
+    <plurals name="lobby_meter_checked">
+        <item quantity="other">%1$d đang kiểm tra</item>
+    </plurals>
+    <string name="lobby_meter_in_and_checked">%1$s, %2$s</string>
+    <plurals name="lobby_meter_seats">
+        <item quantity="other">%1$d chỗ</item>
+    </plurals>
+    <string name="lobby_chip_volunteer_from">Test giúp từ ngày %1$d</string>
+    <string name="lobby_starts_in">Bắt đầu sau %1$s</string>
+    <string name="lobby_starts_in_any_moment">Sắp bắt đầu</string>
+    <plurals name="lobby_volunteer_wait_line">
+        <item quantity="other">Cài %1$d app trước 0 giờ theo giờ của bạn. Trước lúc đó chưa tính gì.</item>
+    </plurals>
+    <string name="lobby_you_join_night">Bạn tham gia từ ngày %1$d</string>
+    <plurals name="lobby_nights_for_you">
+        <item quantity="other">Bạn test %1$d ngày</item>
+    </plurals>
+    <string name="lobby_chip_joining_day">Vào từ ngày %1$d</string>
+    <string name="lobby_joining_line">Nhóm này đang chạy rồi. Ngày đầu của bạn là ngày %1$d, từ 0 giờ theo giờ của bạn. Cài sẵn các app trước đó thì không bị tính lỡ ngày nào.</string>
+    <string name="lobby_you_join_day">Bạn tham gia từ ngày %1$d</string>
+    <plurals name="lobby_days_for_you">
+        <item quantity="other">Bạn test %1$d ngày</item>
+    </plurals>
+    <string name="lobby_chip_full">Đủ người, %1$d/%2$d</string>
+    <plurals name="lobby_full_line">
+        <item quantity="other">Ngày 1 bắt đầu lúc 0 giờ theo giờ của bạn. Cài %1$d app còn lại trước đó thì không bị tính lỡ ngày nào.</item>
+    </plurals>
+    <string name="lobby_everyone_in">Đủ người rồi</string>
+    <string name="lobby_day_one_midnight">Ngày 1 bắt đầu lúc 0 giờ, giờ của bạn</string>
+
+    <!-- Your app's card before the start: the chip, then one sentence on where it stands. -->
+    <string name="lobby_chip_checking">Đang kiểm tra</string>
+    <string name="lobby_chip_in">Đã nhận</string>
+    <string name="lobby_app_checking">Play không kiểm tra được nên thành viên đang cài thử.</string>
+    <string name="lobby_app_reported">Play đã hiện app cho Google Group, nhưng có thành viên gặp lỗi.</string>
+    <string name="lobby_app_shown_full">Play đã hiện app cho Google Group. Nhóm đủ người rồi nên app được giữ lại.</string>
+    <string name="lobby_app_shown">Play đã hiện app cho Google Group.</string>
+    <string name="lobby_votes_so_far">Đến giờ: %1$d Có, %2$d Không.</string>
+    <string name="lobby_check_sign_in">Nhớ kiểm tra tài khoản đăng nhập còn dùng được.</string>
+    <string name="lobby_one_more_report">Thêm một lượt báo lỗi nữa là app bị trả về. Kiểm tra lại tài khoản đăng nhập.</string>
+    <string name="lobby_take_back_out">Rút app ra</string>
+    <string name="lobby_taking_out">Đang rút app</string>
+    <plurals name="lobby_tix_come_back">
+        <item quantity="other">Bạn được hoàn đủ %1$d tix.</item>
+    </plurals>
+    <plurals name="lobby_reports">
+        <item quantity="other">%1$d lượt báo lỗi</item>
+    </plurals>
+
+    <!-- Your app was sent back, or taken out, before the run. %1$s is the crew's name. -->
+    <string name="lobby_chip_sent_back">Bị trả về</string>
+    <string name="lobby_chip_taken_out">Bị gỡ ra</string>
+    <string name="lobby_not_in_any_more">Không còn ở %1$s.</string>
+    <string name="lobby_team_took_app_out">Đội ngũ TestTrack đã gỡ app của bạn ra</string>
+    <string name="lobby_your_app_came_back">App của bạn bị trả về</string>
+    <string name="lobby_it_is_not_in">App không còn ở %1$s.</string>
+    <string name="lobby_came_back_before_run">App bị trả về trước khi đợt test bắt đầu.</string>
+    <string name="lobby_members_wrote">Thành viên viết gì. Người viết được giấu tên.</string>
+    <string name="lobby_put_in_again">Gửi vào nhóm lại</string>
+    <string name="lobby_fix_then_put_in">Sửa xong rồi gửi lại</string>
+    <string name="lobby_fix_whats_wrong">Sửa lỗi rồi gửi app vào nhóm lại.</string>
+
+    <!-- What happened to the tix of a seat that left. -->
+    <plurals name="lobby_tix_are_back">
+        <item quantity="other">Đã hoàn %1$d tix cho bạn.</item>
+    </plurals>
+    <plurals name="lobby_tix_on_way_back">
+        <item quantity="other">Đang hoàn %1$d tix cho bạn.</item>
+    </plurals>
+    <string name="lobby_placed_free">Đội ngũ TestTrack xếp chỗ này miễn phí nên không có gì để hoàn.</string>
+    <plurals name="lobby_its_tix_refunded">
+        <item quantity="other">%1$d tix của chỗ này đã được hoàn.</item>
+    </plurals>
+    <string name="lobby_seats_kept">Đợt test chạy rồi thì giữ nguyên chỗ, nên chỗ này không được hoàn tix.</string>
+
+    <!-- A crew's card in the list of crews. Short: it shares a line with another text. -->
+    <string name="lobby_row_count_in">Đã nhận %1$d/%2$d</string>
+    <string name="lobby_row_taken_out">Bị đội ngũ gỡ ra</string>
+    <string name="lobby_row_needs_fix">App của bạn cần sửa</string>
+    <string name="lobby_row_checking">Thành viên đang kiểm tra app</string>
+    <string name="lobby_row_starts_any_moment">Sắp bắt đầu</string>
+    <string name="lobby_row_seat_held">Đang giữ chỗ cho bạn</string>
+    <string name="lobby_row_votes">%1$d Có, %2$d Không</string>
+    <plurals name="lobby_row_check_reports">
+        <item quantity="other">Xem báo lỗi</item>
+    </plurals>
+    <string name="lobby_row_your_day">Ngày %1$d của bạn</string>
+    <string name="lobby_row_at_midnight">Lúc 0 giờ</string>
+    <plurals name="lobby_row_more_to_start">
+        <item quantity="other">Thiếu %1$d app</item>
+    </plurals>
+    <plurals name="lobby_row_tix_returned">
+        <item quantity="other">Đã hoàn %1$d tix</item>
+    </plurals>
+    <string name="lobby_row_no_tix_charged">Không bị trừ tix</string>
+    <string name="lobby_row_no_tix_returned">Không hoàn tix</string>
+    <string name="lobby_row_see_refund">Xem hoàn tix</string>
+
+    <!-- Read out by TalkBack for the strip of app icons on a crew's card. -->
+    <plurals name="lobby_icons_confirmed">
+        <item quantity="other">%1$d đã nhận</item>
+    </plurals>
+    <plurals name="lobby_icons_checking">
+        <item quantity="other">%1$d đang kiểm tra</item>
+    </plurals>
+    <plurals name="lobby_icons_open">
+        <item quantity="other">%1$d chỗ trống</item>
+    </plurals>
+    <string name="lobby_icons_summary">%1$s, %2$s, %3$s.</string>
+    <string name="lobby_icons_your_dot">Dấu chấm là app của bạn.</string>
+
+    <!-- The line under an app's name in a crew's page. %1$s is its owner's name. [b]..[/b] is
+         coloured: the app has a sign-in to copy. %2$s is one of the short states below. -->
+    <string name="lobby_owner_by">của %1$s</string>
+    <string name="lobby_owner_by_sign_in">của %1$s, [b]cần đăng nhập[/b]</string>
+    <string name="lobby_owner_by_state">của %1$s, %2$s</string>
+    <string name="lobby_owner_by_sign_in_state">của %1$s, [b]cần đăng nhập[/b], %2$s</string>
+    <string name="lobby_state_not_from_play">không cài từ Google Play</string>
+    <string name="lobby_state_votes">%1$d Có, %2$d Không</string>
+    <string name="lobby_state_on_phone">đã có trên máy</string>
+    <string name="lobby_state_yes_so_far">đã có %1$d câu Có</string>
+    <string name="lobby_state_nobody_answered">chưa ai trả lời</string>
+    <string name="lobby_chip_reported">Đã báo lỗi</string>
+    <string name="lobby_chip_being_checked">Đang kiểm tra</string>
+    <string name="lobby_chip_installed">Đã cài</string>
+    <string name="lobby_chip_said_yes">Bạn chọn Có</string>
+    <string name="lobby_chip_said_no">Bạn chọn Không</string>
+    <string name="lobby_button_it_installed">Cài được rồi</string>
+
+    <!-- The owner's private testers: people asked by email who open the app when they like. -->
+    <string name="lobby_private_testers">Tester riêng</string>
+    <string name="lobby_private_cancel_invite_title">Hủy lời mời %1$s?</string>
+    <string name="lobby_private_remove_title">Xóa %1$s?</string>
+    <string name="lobby_private_ask_again">Sau này mời lại được.</string>
+    <string name="lobby_private_remove_body">%1$s sẽ ngừng test %2$s, lịch sử từng ngày của họ cũng không còn trong danh sách này.</string>
+    <string name="lobby_private_cancel_invite">Hủy lời mời</string>
+    <string name="lobby_private_keep">Giữ lại</string>
+    <string name="lobby_private_load_failed">Chưa tải được tester riêng</string>
+    <string name="lobby_private_none_title">Chưa có tester riêng</string>
+    <string name="lobby_private_none_body">Thêm người bằng email tài khoản TestTrack của họ. Họ mở %1$s lúc nào tùy ý, và chỉ bạn thấy.</string>
+    <string name="lobby_private_add_tester">Thêm tester</string>
+    <string name="lobby_private_testers_heading">Tester</string>
+    <string name="lobby_private_only_you">Chỉ bạn thấy phần này.</string>
+    <string name="lobby_private_grid_note">Từng ngày họ tham gia, có mở hay không</string>
+    <string name="lobby_private_ends_tonight">Hết tối nay là dừng test cùng %1$s.</string>
+    <plurals name="lobby_private_ends_in">
+        <item quantity="other">Còn %2$d ngày là dừng test cùng %1$s.</item>
+    </plurals>
+
+    <!-- The line on the way into private testers. -->
+    <plurals name="lobby_private_count_testing">
+        <item quantity="other">%1$d đang test</item>
+    </plurals>
+    <plurals name="lobby_private_count_invited">
+        <item quantity="other">%1$d đã mời</item>
+    </plurals>
+    <string name="lobby_private_counts_one">%1$s. Chỉ bạn thấy.</string>
+    <string name="lobby_private_counts_two">%1$s, %2$s. Chỉ bạn thấy.</string>
+    <string name="lobby_private_counts_none">Mời bằng email. Chỉ bạn thấy.</string>
+
+    <!-- A tester's state, under their name. -->
+    <string name="lobby_tester_invited">Đã mời, chưa trả lời</string>
+    <string name="lobby_tester_declined">Đã từ chối lời mời</string>
+    <string name="lobby_tester_left">Đã ngừng test</string>
+    <string name="lobby_tester_ended">Đã hết đợt test</string>
+    <string name="lobby_tester_removed">Đã xóa</string>
+    <string name="lobby_opened_tonight">Tối nay đã mở</string>
+    <string name="lobby_not_opened_tonight">Tối nay chưa mở</string>
+    <string name="lobby_tester_nobody">Chưa có ai đang test</string>
+    <string name="lobby_tester_opened_of">Tối nay %1$d/%2$d đã mở</string>
+
+    <!-- The sheet that invites a tester by email. -->
+    <string name="lobby_add_title">Thêm tester riêng</string>
+    <string name="lobby_add_until">Đến khi %1$s kết thúc</string>
+    <string name="lobby_add_email">Email</string>
+    <string name="lobby_add_hint">Đúng email tài khoản TestTrack của họ.</string>
+    <string name="lobby_add_check_spelling">Kiểm tra lại chính tả, hoặc nhờ họ đăng nhập TestTrack bằng email này trước.</string>
+    <string name="lobby_add_send">Gửi lời mời</string>
+    <string name="lobby_add_chip_you">Bạn</string>
+    <string name="lobby_add_chip_testing">Đang test</string>
+    <string name="lobby_add_chip_declined">Đã từ chối</string>
+    <string name="lobby_add_already_tests">%1$s đang test app này rồi.</string>
+    <string name="lobby_add_already_invited">%1$s được mời rồi.</string>
+
+    <!-- An invite to test someone's app, and the sheet that answers it. -->
+    <string name="lobby_invite_from">%1$s mời bạn</string>
+    <string name="lobby_invite_row_line">Test %1$s. Không tix, không luật.</string>
+    <string name="lobby_invite_see">Xem</string>
+    <string name="lobby_invite_title">Test %1$s?</string>
+    <string name="lobby_invite_subtitle_from">Từ %1$s</string>
+    <string name="lobby_invite_open_when">Mở app từ TestTrack lúc nào tùy bạn.</string>
+    <string name="lobby_invite_only_owner">[b]Chỉ %1$s thấy[/b] những ngày bạn mở app.</string>
+    <string name="lobby_invite_no_rules">Không tix, không luật. Dừng lúc nào cũng được.</string>
+    <string name="lobby_invite_ends_when">Kết thúc cùng %1$s.</string>
+    <string name="lobby_invite_decline">Từ chối</string>
+    <string name="lobby_invite_accept">Đồng ý</string>
+
+    <!-- Testing someone's app: the list on the run tab, and the app's own page. -->
+    <string name="lobby_private_testing">Test riêng</string>
+    <string name="lobby_private_testing_note">Ở đây không có tix hay luật. Chỉ chủ app thấy khi bạn mở app của họ.</string>
+    <string name="lobby_band_starts_midnight">Bắt đầu lúc 0 giờ, giờ của bạn</string>
+    <string name="lobby_band_not_installed">Chưa cài</string>
+    <string name="lobby_tile_for_owner">Cho %1$s</string>
+    <string name="lobby_page_for_owner">Test riêng cho %1$s</string>
+    <string name="lobby_page_gone_title">Bạn không còn test app này</string>
+    <string name="lobby_page_gone_body">Lời mời đã được trả lời hoặc đợt test đã xong.</string>
+    <string name="lobby_page_open_app">Mở %1$s</string>
+    <string name="lobby_page_install_app">Cài %1$s</string>
+    <string name="lobby_page_stop_title">Ngừng test %1$s?</string>
+    <string name="lobby_page_stop_body">%1$s vẫn giữ lịch sử những ngày bạn đã mở. Muốn test lại thì cần lời mời mới.</string>
+    <string name="lobby_page_stop">Ngừng test</string>
+    <string name="lobby_page_keep_testing">Test tiếp</string>
+    <string name="lobby_page_stopped">Đã dừng</string>
+    <string name="lobby_night_of">Ngày %1$d trên %2$d</string>
+    <plurals name="lobby_page_ends_in">
+        <item quantity="other">Còn %1$d ngày</item>
+    </plurals>
+    <string name="lobby_page_ends_tonight">Hết sau tối nay</string>
+    <plurals name="lobby_page_counts_after">
+        <item quantity="other">App hiện trên màn hình %1$d giây là được tính, giống trong nhóm. Không chụp ảnh.</item>
+    </plurals>
+    <string name="lobby_stopped_crew_ended">%1$s đã kết thúc nên dừng test</string>
+    <string name="lobby_stopped_owner">Đã dừng test cho %1$s</string>
+    <string name="lobby_stopped_crew_ended_sentence">%1$s đã kết thúc nên bạn dừng test.</string>
+    <string name="lobby_stopped_owner_sentence">Đã dừng test cho %1$s.</string>
+    <string name="lobby_opened_none">Tối nay mở app là %1$s thấy. Không ai khác thấy.</string>
+    <plurals name="lobby_opened_of">
+        <item quantity="other">Bạn đã mở %1$d/%2$d ngày. Chỉ %3$s thấy, không ai khác.</item>
+    </plurals>
+
+    <!-- Volunteers: people with no app in a crew who open its apps every night for tix. -->
+    <string name="lobby_vol_heading">Test giúp nhóm đang chạy</string>
+    <string name="lobby_vol_no_app_needed">Không cần có app. Mỗi ngày kiếm [b]%1$s[/b]</string>
+    <plurals name="lobby_vol_spots">
+        <item quantity="other">%1$d suất</item>
+    </plurals>
+    <string name="lobby_vol_you_here">Bạn đang test giúp nhóm này</string>
+    <plurals name="lobby_vol_up_to">
+        <item quantity="other">Tối đa %1$d tix</item>
+    </plurals>
+    <string name="lobby_vol_button">Test giúp</string>
+    <string name="lobby_vol_no_spots">Hết suất</string>
+
+    <!-- The sheet that takes a volunteer place. %1$s is the crew's name. -->
+    <string name="lobby_join_title">Test giúp %1$s</string>
+    <string name="lobby_join_subtitle">%1$s, %2$s</string>
+    <plurals name="lobby_join_open_all">
+        <item quantity="other">[b]Mỗi tối mở đủ %1$d app[/b], làm y như thành viên, có chụp ảnh.</item>
+    </plurals>
+    <plurals name="lobby_join_pay">
+        <item quantity="other">[b]Mỗi ngày làm xong được %1$d tix.[/b] %2$s</item>
+    </plurals>
+    <plurals name="lobby_join_most">
+        <item quantity="other">Tối đa %1$d tix ở nhóm này.</item>
+    </plurals>
+    <string name="lobby_join_miss">[b]Lỡ một ngày là bị loại.[/b] Sót một app cũng tính là lỡ.</string>
+    <string name="lobby_join_chat">Bạn được chat với nhóm. Báo lỗi và bỏ phiếu chỉ dành cho thành viên.</string>
+    <string name="lobby_join_leave">Rời lúc nào cũng được. Tix đã kiếm vẫn là của bạn.</string>
+    <string name="lobby_join_first_night">Ngày đầu của bạn là [b]ngày %1$d[/b], từ 0 giờ theo giờ của bạn. Nhớ cài app trước đó.</string>
+
+    <!-- A volunteer's card while the crew runs. -->
+    <string name="lobby_vol_card_title">Đang test giúp</string>
+    <plurals name="lobby_vol_card_pay">
+        <item quantity="other">Mỗi ngày làm xong được %1$d tix</item>
+    </plurals>
+    <string name="lobby_vol_leave">Rời nhóm</string>
+    <plurals name="lobby_vol_stat_nights_done">
+        <item quantity="other">ngày đã xong</item>
+    </plurals>
+    <plurals name="lobby_vol_stat_nights_to_go">
+        <item quantity="other">ngày còn lại</item>
+    </plurals>
+    <string name="lobby_vol_stat_earned">đã kiếm</string>
+    <string name="lobby_vol_stat_earned_kept">đã kiếm và được giữ</string>
+
+    <!-- A volunteer's place that is over: chip, headline, one line. %1$s is the crew's name. -->
+    <string name="lobby_vol_out_chip">Bị loại</string>
+    <string name="lobby_vol_out_title">Bạn bị loại khỏi %1$s</string>
+    <string name="lobby_vol_night_missed">Ngày %1$d chưa làm xong.</string>
+    <string name="lobby_vol_a_night_missed">Có một ngày chưa làm xong.</string>
+    <string name="lobby_vol_closed_chip">Đã đóng suất</string>
+    <string name="lobby_vol_closed_title">Suất test giúp của bạn ở %1$s đã đóng</string>
+    <string name="lobby_vol_closed_line">Có app quay lại đợt test. Những ngày bạn làm xong vẫn được trả tix.</string>
+    <string name="lobby_vol_removed_title">Đội ngũ TestTrack đã mời bạn ra khỏi %1$s</string>
+    <string name="lobby_vol_left_chip">Đã rời</string>
+    <string name="lobby_vol_left_title">Bạn đã rời %1$s</string>
+    <string name="lobby_vol_nights_paid">Những ngày bạn làm xong vẫn được trả tix.</string>
+    <string name="lobby_vol_find_another">Tìm nhóm khác</string>
+    <string name="lobby_vol_one_miss">Tình nguyện viên lỡ một ngày là bị loại, nên %1$s không nhận bạn lại được.</string>
+    <string name="lobby_vol_not_again">Bạn không test giúp %1$s lại được.</string>
+    <string name="lobby_vol_tile_ended">Không còn test giúp ở đây</string>
+    <plurals name="lobby_vol_tile_paid">
+        <item quantity="other">Đang test giúp, %1$d tix mỗi ngày</item>
+    </plurals>
+
+    <!-- Finished volunteer places, in the record list. -->
+    <string name="lobby_stint_out">Bạn đã bị loại</string>
+    <string name="lobby_stint_removed">Đội ngũ TestTrack đã mời bạn ra</string>
+    <string name="lobby_stint_released">Suất đóng vì có app quay lại</string>
+    <string name="lobby_stint_done">Bạn đã test giúp đến cuối</string>
+    <string name="lobby_stint_left_early">Bạn rời trước ngày đầu tiên</string>
+    <string name="lobby_stint_left_after">Bạn rời sau ngày %1$d</string>
+    <string name="lobby_stint_dates_same_month">%1$s đến ngày %2$d</string>
+    <string name="lobby_stint_dates">%1$s đến %2$s</string>
+
+    <!-- Messages about taking a volunteer place. -->
+    <string name="lobby_vol_cant_now">Lúc này bạn chưa test giúp được.</string>
+    <string name="lobby_vol_no_phone_id">Máy này không cung cấp mã nhận dạng nên không test giúp được.</string>
+    <string name="lobby_vol_one_at_a_time">Hiện mỗi lúc chỉ test giúp được một nhóm.</string>
+</resources>

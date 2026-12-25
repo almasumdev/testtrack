@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cpage_tab_open">Còn chỗ</string>
+    <string name="cpage_tab_lobby">Phòng chờ</string>
+    <string name="cpage_tab_run">Đang test</string>
+    <string name="cpage_tab_record">Lịch sử</string>
+
+    <!-- One line on a crew's row saying where it stands. Keep short, about 25 characters. -->
+    <string name="cpage_standing_volunteer_out">Bạn bị loại</string>
+    <string name="cpage_standing_starts_in">Bắt đầu sau %1$s</string>
+    <string name="cpage_standing_starts_any_moment">Sắp bắt đầu</string>
+    <string name="cpage_your_app_is_out">App của bạn bị loại</string>
+    <plurals name="cpage_standing_seats_left">
+        <item quantity="other">Còn %1$d chỗ</item>
+    </plurals>
+    <string name="cpage_standing_filling">Đang tuyển, %1$d/%2$d</string>
+    <string name="cpage_standing_nights_done">Bạn đã đi đủ ngày</string>
+    <string name="cpage_standing_day">Ngày %1$d trên %2$d</string>
+    <plurals name="cpage_standing_finished">
+        <item quantity="other">Đã xong sau %1$d ngày</item>
+    </plurals>
+    <string name="cpage_wait_any_moment">ít phút nữa</string>
+    <string name="cpage_wait_hours_minutes">%1$dh %2$dp</string>
+
+    <!-- Card at the top of a running crew once tonight is finished. -->
+    <string name="cpage_done_title">Tối nay xong rồi</string>
+    <string name="cpage_done_day">Ngày %1$d/%2$d</string>
+
+    <!-- Dialog asking a member to send private feedback on Google Play. -->
+    <string name="cpage_feedback_title">Góp ý riêng</string>
+    <string name="cpage_feedback_note">Mỗi app một lần cho cả đợt. Chỉ đội ngũ TestTrack xem ảnh.</string>
+    <string name="cpage_feedback_start">Bắt đầu</string>
+    <string name="cpage_not_now">Để sau</string>
+    <string name="cpage_feedback_use_saved">Chọn ảnh có sẵn</string>
+    <string name="cpage_feedback_step_start">Chạm Bắt đầu rồi cho phép chia sẻ màn hình.</string>
+    <string name="cpage_feedback_step_write">Trên Play, chạm \"Gửi ý kiến phản hồi riêng tư\" và viết góp ý.</string>
+    <string name="cpage_feedback_step_camera">Trước khi gửi, chạm nút máy ảnh hình tròn.</string>
+    <string name="cpage_feedback_hide">Không hiện lại</string>
+    <string name="cpage_send">Gửi</string>
+    <string name="cpage_feedback_edit_failed">Chưa lưu được ảnh đã sửa. Thử lại nhé.</string>
+
+    <!-- Dialog: the owner\'s Update cannot be sent yet. The reason is under the title. -->
+    <string name="cpage_update_blocked_title">Chưa báo nhóm được</string>
+    <string name="cpage_ok">OK</string>
+    <string name="cpage_update_not_installed">Cài app của bạn từ Google Play trên máy này trước. Bạn có trong closed testing nên Play có sẵn bản cho bạn.</string>
+    <string name="cpage_update_sideloaded">Cài bản mới từ Google Play trên máy này trước. Bản cài từ Android Studio hoặc file không được tính.</string>
+    <string name="cpage_update_not_newer">Nhóm đã biết bản này rồi. Phát hành bản mới hơn lên Play, cài từ Play trên máy này rồi chạm Cập nhật.</string>
+    <string name="cpage_update_told">Đã báo cho nhóm. Họ có 24 giờ để cập nhật.</string>
+    <string name="cpage_feedback_already">App này đã có ảnh góp ý rồi.</string>
+
+    <!-- Dialog: the owner marks their app as broken for one night, so nobody has to open it. -->
+    <string name="cpage_down_title">Báo app lỗi tối nay?</string>
+    <string name="cpage_down_body">Tối nay không ai phải mở app. Bạn mất một trong 14 ngày Google yêu cầu. Mỗi đợt được %1$d lần.</string>
+    <string name="cpage_down_confirm">Báo lỗi tối nay</string>
+    <string name="cpage_down_keep">Thôi</string>
+
+    <!-- Sheet: the owner asks the team to put a removed app back. %1$s is the app\'s name. -->
+    <string name="cpage_appeal_title">Xin cho %1$s quay lại</string>
+    <string name="cpage_appeal_subtitle">Kể cho đội ngũ chuyện gì đã xảy ra vào những ngày bạn bị lỡ. Thường có trả lời trong một ngày.</string>
+    <string name="cpage_appeal_field">Chuyện đã xảy ra</string>
+
+    <!-- The owner\'s card when their app was taken out of a run. The first five are chips, at most 24 characters. -->
+    <string name="cpage_out_again_chip">Lại bị loại</string>
+    <string name="cpage_out_asked_chip">Đã xin quay lại</string>
+    <string name="cpage_out_refused_chip">Không được nhận lại</string>
+    <string name="cpage_out_missed_two">App bị lỡ hai ngày liên tiếp.</string>
+    <string name="cpage_out_again_title">App của bạn lại bị loại khỏi đợt test</string>
+    <string name="cpage_out_again_line">Đội ngũ đã cho app quay lại một lần. %1$s Không xin quay lại lần hai được.</string>
+    <string name="cpage_out_new_crew">Gửi vào nhóm mới</string>
+    <string name="cpage_out_title">App của bạn đã bị loại khỏi đợt test</string>
+    <string name="cpage_out_cannot_ask">Giờ không xin quay lại được nữa.</string>
+    <string name="cpage_out_can_ask_line">%1$s Giờ không ai mở app này, bạn cũng không còn gì phải mở ở đây.</string>
+    <string name="cpage_out_ask">Xin quay lại</string>
+    <string name="cpage_out_waiting_title">Đội ngũ đang xem</string>
+    <string name="cpage_out_waiting_line">Có trả lời là bạn nhận được thông báo, thường trong một ngày. Trong lúc chờ, bạn chưa gửi app vào nhóm mới được.</string>
+    <string name="cpage_out_refused_title">App vẫn bị loại</string>
+    <string name="cpage_out_unanswered">Đợt test đã kết thúc trước khi đội ngũ trả lời.</string>
+    <string name="cpage_out_team_said">Đội ngũ trả lời: %1$s</string>
+    <string name="cpage_out_hint">Có sự cố, ví dụ hỏng máy? Cứ kể cho đội ngũ. Nếu không được, bạn vẫn gửi app vào nhóm mới được.</string>
+    <string name="cpage_out_you_wrote">Bạn đã viết: %1$s</string>
+
+    <!-- Read aloud by TalkBack while a crew screen loads. -->
+    <string name="cpage_loading_open">Đang tải nhóm đang tuyển</string>
+    <string name="cpage_loading_tonight">Đang tải phần tối nay</string>
+    <string name="cpage_loading_crews">Đang tải các nhóm của bạn</string>
+    <string name="cpage_loading_finished">Đang tải các nhóm đã xong</string>
+    <string name="cpage_loading_crew">Đang tải nhóm</string>
+    <string name="cpage_loading_testers">Đang tải danh sách tester</string>
+    <string name="cpage_your_runs">Đợt test của bạn</string>
+
+    <!-- A crew\'s own page. -->
+    <string name="cpage_page_title">Nhóm</string>
+    <string name="cpage_page_failed">Chưa tải được nhóm này</string>
+    <string name="cpage_page_gone_title">Bạn không ở trong nhóm này</string>
+    <string name="cpage_page_gone_body">App của bạn đã bị loại hoặc bị trả về, nên bạn không xem được nhóm này nữa.</string>
+    <plurals name="cpage_page_members_button">
+        <item quantity="other">%1$d thành viên</item>
+    </plurals>
+    <string name="cpage_quote">“%1$s”</string>
+
+    <!-- Dialogs on the crew page. -->
+    <string name="cpage_withdraw_title">Rút báo lỗi?</string>
+    <string name="cpage_withdraw_body">%1$s sẽ quay lại danh sách cần test tối nay.</string>
+    <string name="cpage_withdraw_confirm">Rút lại</string>
+    <string name="cpage_takeout_title">Rút %1$s ra?</string>
+    <string name="cpage_takeout_free">Chỗ này được xếp miễn phí nên không hoàn tix. Bạn gửi app vào nhóm lại lúc nào cũng được.</string>
+    <plurals name="cpage_takeout_refund">
+        <item quantity="other">Bạn được hoàn %1$d tix. Gửi app vào nhóm lại lúc nào cũng được.</item>
+    </plurals>
+    <string name="cpage_takeout_confirm">Rút app</string>
+    <string name="cpage_takeout_keep">Giữ lại</string>
+    <string name="cpage_leave_title">Rời %1$s?</string>
+    <string name="cpage_leave_waiting">Bạn sẽ không test giúp nhóm này lại được.</string>
+    <plurals name="cpage_leave_keep">
+        <item quantity="other">Bạn vẫn giữ %1$d tix đã kiếm.</item>
+    </plurals>
+    <string name="cpage_leave_running">Tối nay sẽ không được tính tix, và bạn không test giúp nhóm này lại được.</string>
+    <string name="cpage_leave_confirm">Rời nhóm</string>
+    <string name="cpage_leave_stay">Ở lại</string>
+    <string name="cpage_timer_title">Hiện đồng hồ trên màn hình?</string>
+    <plurals name="cpage_timer_body">
+        <item quantity="other">Một đồng hồ nhỏ nổi trên mỗi app, kèm tài khoản đăng nhập, để bạn biết khi nào đủ %1$d giây.</item>
+    </plurals>
+    <string name="cpage_timer_allow">Cho phép</string>
+    <string name="cpage_usage_title">Cho TestTrack xem thời gian dùng app</string>
+    <string name="cpage_usage_body">Không có quyền truy cập dữ liệu sử dụng, Android không cho biết %1$s đã mở bao lâu, nên lượt này không được tính.</string>
+    <string name="cpage_usage_open">Mở cài đặt</string>
+
+    <!-- A tester\'s profile popup. -->
+    <string name="cpage_profile_report">Báo cáo</string>
+    <string name="cpage_profile_block">Chặn</string>
+    <string name="cpage_profile_unblock">Bỏ chặn</string>
+    <string name="cpage_profile_you">Bạn</string>
+    <string name="cpage_profile_volunteer">Test giúp</string>
+    <string name="cpage_profile_out_night">Bị loại ngày %1$d</string>
+    <string name="cpage_profile_out">Đã rời đợt test</string>
+    <string name="cpage_profile_missed">Lỡ %1$d ngày</string>
+    <string name="cpage_profile_since_night">Từ ngày %1$d</string>
+    <string name="cpage_profile_night">Ngày %1$d</string>
+
+    <!-- The testers page of a crew. -->
+    <string name="cpage_members_title">Tester của %1$s</string>
+    <string name="cpage_testers">Tester</string>
+    <string name="cpage_members">Thành viên</string>
+    <string name="cpage_volunteers">Tình nguyện viên</string>
+    <string name="cpage_cleared_on">Đã xóa chi tiết ngày %1$s</string>
+    <string name="cpage_cleared">Đã xóa chi tiết</string>
+    <string name="cpage_members_cleared_body">Danh sách tester và ảnh được xóa 3 ngày sau khi nhóm kết thúc. Kết quả vẫn còn trên trang nhóm.</string>
+    <string name="cpage_back_to">Về %1$s</string>
+    <string name="cpage_back_to_crew">Về nhóm</string>
+    <string name="cpage_members_refused">Không xem được tester ở đây</string>
+    <string name="cpage_members_failed">Chưa tải được danh sách tester</string>
+    <string name="cpage_summary_every_night">%1$d/%2$d người ngày nào cũng mở %3$s</string>
+    <string name="cpage_summary_every_night_your_app">%1$d/%2$d người ngày nào cũng mở app bạn</string>
+    <string name="cpage_summary_tonight">%1$d/%2$d người đã mở %3$s tối nay</string>
+    <string name="cpage_summary_tonight_your_app">%1$d/%2$d người đã mở app bạn tối nay</string>
+    <string name="cpage_note_pictures_until">Ảnh của 3 ngày gần nhất được giữ đến %1$s. Chạm để xem cả ảnh.</string>
+    <string name="cpage_note_pictures">Ảnh của 3 ngày gần nhất. Chạm để xem cả ảnh.</string>
+    <string name="cpage_note_in_and_left">Còn %1$d người, %2$d người đã rời. Cần %3$d người mở đều mỗi ngày.</string>
+    <string name="cpage_note_in">Còn %1$d người. Cần %2$d người mở đều mỗi ngày.</string>
+    <string name="cpage_note_volunteer">Biểu tượng bàn tay là tình nguyện viên. Họ không có app ở đây nhưng vẫn được Google tính như thành viên.</string>
+
+    <!-- The line under a tester\'s name. One line, about 35 characters. -->
+    <string name="cpage_line_taken_out_day">Bị loại vào ngày %1$d</string>
+    <string name="cpage_line_left_run">Đã rời đợt test</string>
+    <plurals name="cpage_line_all_days">
+        <item quantity="other">Đủ %1$d ngày</item>
+    </plurals>
+    <plurals name="cpage_line_of_days">
+        <item quantity="other">%1$d/%2$d ngày</item>
+    </plurals>
+    <string name="cpage_not_joined">Chưa tham gia</string>
+    <string name="cpage_line_reported">Đã báo lỗi</string>
+    <string name="cpage_line_opened_at_by_hand">Mở app bạn lúc %1$s, ảnh tự chọn</string>
+    <string name="cpage_line_opened_by_hand">Đã mở app bạn, ảnh tự chọn</string>
+    <string name="cpage_line_opened_at">Mở app bạn lúc %1$s</string>
+    <string name="cpage_line_opened_tonight">Đã mở app bạn tối nay</string>
+    <string name="cpage_line_waiting_long">Ảnh chờ vài tiếng rồi</string>
+    <string name="cpage_line_on_its_way">Ảnh đang gửi</string>
+    <string name="cpage_line_missed_yesterday">Hôm qua bị lỡ</string>
+    <string name="cpage_line_not_owed">Tối nay được miễn</string>
+    <string name="cpage_line_not_yet">Tối nay chưa mở</string>
+    <string name="cpage_line_with_days">%1$s, %2$s</string>
+
+    <!-- A tester\'s card. -->
+    <string name="cpage_tile_see_who">Xem đây là ai</string>
+    <string name="cpage_tile_their_day">Ngày %1$d của họ</string>
+    <string name="cpage_tile_remove">Xóa %1$s</string>
+    <plurals name="cpage_tile_ring">
+        <item quantity="other">%1$s, đã mở app bạn %2$d ngày</item>
+    </plurals>
+
+    <!-- The reader\'s own app on a running crew. -->
+    <string name="cpage_card_opened_tonight">Tối nay %1$d/%2$d đã mở</string>
+    <string name="cpage_card_not_installed">Chưa có trên máy này</string>
+    <string name="cpage_card_reports">Thành viên viết gì, mới nhất ở trên. Người viết được giấu tên.</string>
+    <string name="cpage_card_see_testers">Xem ai đã test</string>
+    <string name="cpage_card_day">Ngày %1$d</string>
+    <string name="cpage_card_keep_counting">cần %1$d người để được tính</string>
+    <string name="cpage_card_counting_info">Điều kiện để được tính</string>
+    <string name="cpage_card_google_asks">Google yêu cầu ít nhất %1$s mở app của bạn đủ %2$s.</string>
+    <plurals name="cpage_count_testers">
+        <item quantity="other">%1$d tester</item>
+    </plurals>
+
+    <!-- The grid of squares, one per tester per night. -->
+    <string name="cpage_grid_tap_face">Chạm vào ảnh đại diện để xem là ai</string>
+    <plurals name="cpage_nights_done">
+        <item quantity="other">Xong %1$d ngày</item>
+    </plurals>
+    <string name="cpage_grid_on_track">Đang đạt yêu cầu Google</string>
+    <plurals name="cpage_grid_short_on">
+        <item quantity="other">Thiếu người ngày %1$s</item>
+    </plurals>
+    <string name="cpage_key_title">Ý nghĩa các ô</string>
+    <string name="cpage_key_intro_finished">Mỗi ô là một tester trong một ngày. Số dưới mỗi ngày là số người đã mở.</string>
+    <string name="cpage_key_intro">Mỗi ô là một tester trong một ngày. Số dưới mỗi ngày là số người được tính. Google yêu cầu %1$d.</string>
+    <string name="cpage_square_picture_kept">Đã giữ ảnh</string>
+    <string name="cpage_square_picture_in">Đã có ảnh</string>
+    <string name="cpage_square_by_hand">Ảnh tự chọn</string>
+    <string name="cpage_square_opened">Đã mở</string>
+    <string name="cpage_square_on_its_way">Đang gửi</string>
+    <string name="cpage_square_waiting_long">Chờ vài tiếng rồi</string>
+    <string name="cpage_square_missed">Bị lỡ</string>
+    <string name="cpage_square_not_owed">Được miễn</string>
+    <string name="cpage_square_tonight">Tối nay</string>
+    <string name="cpage_square_after_left">Sau khi đã rời</string>
+    <string name="cpage_square_to_come">Chưa tới</string>
+    <string name="cpage_grid_face_volunteer">%1$s, tình nguyện viên</string>
+    <string name="cpage_heard_picture">%1$s, ngày %2$d: đã có ảnh</string>
+    <string name="cpage_heard_by_hand">%1$s, ngày %2$d: ảnh tự chọn</string>
+    <string name="cpage_heard_opened">%1$s, ngày %2$d: đã mở</string>
+    <string name="cpage_heard_on_its_way">%1$s, ngày %2$d: đang gửi</string>
+    <string name="cpage_heard_waiting_long">%1$s, ngày %2$d: chờ vài tiếng rồi</string>
+    <string name="cpage_heard_missed">%1$s, ngày %2$d: bị lỡ</string>
+    <string name="cpage_heard_not_owed">%1$s, ngày %2$d: được miễn</string>
+    <string name="cpage_heard_tonight">%1$s, ngày %2$d: tối nay</string>
+    <string name="cpage_heard_to_come">%1$s, ngày %2$d: chưa tới</string>
+    <string name="cpage_heard_not_joined">%1$s, ngày %2$d: chưa tham gia</string>
+
+    <!-- A finished crew: the Record tab and the crew\'s page. -->
+    <plurals name="cpage_record_finished_with">
+        <item quantity="other">Kết thúc với %1$d tester</item>
+    </plurals>
+    <string name="cpage_record_left_on_day">Bạn rời vào ngày %1$d</string>
+    <string name="cpage_record_left">Bạn đã rời đợt test</string>
+    <string name="cpage_record_out_day_reason">Bị loại ngày %1$d: %2$s</string>
+    <string name="cpage_record_out_team_reason">Đội ngũ đã gỡ app: %1$s</string>
+    <string name="cpage_record_out_team">Bị đội ngũ gỡ ra</string>
+    <string name="cpage_record_moved_to">Chuyển sang %1$s</string>
+    <string name="cpage_record_moved_elsewhere">Chuyển sang nhóm khác</string>
+    <string name="cpage_record_crew_cancelled">Nhóm đã bị hủy</string>
+    <string name="cpage_record_dates_same_month">%1$s đến ngày %2$d</string>
+    <string name="cpage_record_dates">%1$s đến %2$s</string>
+    <string name="cpage_record_clear_tonight">Tối nay xóa chi tiết</string>
+    <plurals name="cpage_record_clear_in">
+        <item quantity="other">Còn %1$d ngày là xóa chi tiết</item>
+    </plurals>
+    <string name="cpage_record_opens_today">Hôm nay mở khóa</string>
+    <plurals name="cpage_record_opens_in">
+        <item quantity="other">Mở khóa %1$s, còn %2$d ngày</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_left">
+        <item quantity="other">%1$d ngày rồi bạn rời</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_out">
+        <item quantity="other">%1$d ngày rồi bị loại</item>
+    </plurals>
+    <string name="cpage_record_every_night">%1$d người đủ mọi ngày</string>
+    <string name="cpage_record_taken_out">Bị loại</string>
+    <string name="cpage_record_every_kept">Đủ tất cả các ngày</string>
+    <string name="cpage_record_kept_of">Đủ %1$d/%2$d ngày</string>
+    <plurals name="cpage_night_count_kept">
+        <item quantity="other">%1$d đủ</item>
+    </plurals>
+    <plurals name="cpage_night_count_short">
+        <item quantity="other">%1$d thiếu</item>
+    </plurals>
+    <plurals name="cpage_night_count_missed">
+        <item quantity="other">%1$d lỡ</item>
+    </plurals>
+    <plurals name="cpage_night_count_let_off">
+        <item quantity="other">%1$d được miễn</item>
+    </plurals>
+    <plurals name="cpage_night_count_reported">
+        <item quantity="other">%1$d báo lỗi</item>
+    </plurals>
+    <string name="cpage_night_after_out">sau khi app bị loại</string>
+    <string name="cpage_night_after_left">sau khi bạn rời</string>
+    <string name="cpage_night_not_in">ngoài đợt của bạn</string>
+    <string name="cpage_night_said_kept">Ngày %1$d mở đủ</string>
+    <string name="cpage_night_said_short">Ngày %1$d mở thiếu</string>
+    <string name="cpage_night_said_missed">Ngày %1$d bị lỡ</string>
+    <string name="cpage_night_said_let_off">Ngày %1$d được miễn</string>
+    <string name="cpage_night_said_reported">Ngày %1$d đã báo lỗi</string>
+    <string name="cpage_night_said_after_left">Ngày %1$d, sau khi bạn rời</string>
+    <string name="cpage_night_said_not_in">Ngày %1$d, ngoài đợt của bạn</string>
+    <string name="cpage_record_you_left">Bạn đã rời</string>
+    <string name="cpage_record_moved_on_day">Chuyển vào ngày %1$d</string>
+    <string name="cpage_record_moved">Đã chuyển</string>
+    <string name="cpage_record_cancelled">Đã hủy</string>
+    <string name="cpage_record_perfect_title">Đợt test trọn vẹn</string>
+    <string name="cpage_record_perfect_hint">Bạn không sót ngày nào.</string>
+    <plurals name="cpage_record_claim">
+        <item quantity="other">Nhận %1$d tix</item>
+    </plurals>
+    <string name="cpage_record_prod_title">Được cấp quyền production chưa?</string>
+    <string name="cpage_record_prod_hint">Google trả lời đơn xin thì bạn báo ở đây.</string>
+    <plurals name="cpage_record_reward">
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <string name="cpage_record_yes">Rồi</string>
+    <string name="cpage_record_no">Chưa</string>
+    <string name="cpage_record_open_crew">Mở %1$s</string>
+    <string name="cpage_record_seat_moved">Chỗ của bạn chuyển theo, nên không bị trừ tix hai lần.</string>
+    <plurals name="cpage_record_tix_back">
+        <item quantity="other">Bạn đã được hoàn %1$d tix.</item>
+    </plurals>
+    <plurals name="cpage_record_cleared_after">
+        <item quantity="other">Dữ liệu từng ngày, tester và ảnh được xóa %1$d ngày sau khi nhóm kết thúc. Kết quả và danh sách app vẫn còn.</item>
+    </plurals>
+    <string name="cpage_record_cleared_after_some">Dữ liệu từng ngày, tester và ảnh được xóa vài ngày sau khi nhóm kết thúc. Kết quả và danh sách app vẫn còn.</string>
+    <string name="cpage_record_new_crew">Gửi vào nhóm mới</string>
+    <plurals name="cpage_record_claimed">
+        <item quantity="other">Đã nhận %1$d tix</item>
+    </plurals>
+    <string name="cpage_record_prod_yes">Đã lên production</string>
+    <string name="cpage_record_prod_no">Chưa được production</string>
+    <string name="cpage_record_prod_missed">Chưa trả lời</string>
+
+    <!-- Uninstall all, on a finished crew. Card titles and lines are one line each, about 30 characters. -->
+    <plurals name="cpage_uninstall_on_phone">
+        <item quantity="other">%1$d app còn trên máy</item>
+    </plurals>
+    <string name="cpage_uninstall_all">Gỡ tất cả (%1$d)</string>
+    <string name="cpage_uninstall_asks">Android sẽ hỏi trước mỗi app</string>
+    <string name="cpage_uninstall_removing">Đang gỡ app</string>
+    <string name="cpage_uninstall_progress">Đã gỡ %1$d/%2$d</string>
+    <string name="cpage_uninstall_stop">Dừng</string>
+    <string name="cpage_uninstall_kept">Bạn đã giữ %1$s</string>
+    <string name="cpage_uninstall_kept_this">Bạn đã giữ app này</string>
+    <string name="cpage_uninstall_next">App tiếp</string>
+    <string name="cpage_uninstall_partial">Đã gỡ %1$d, còn %2$d</string>
+    <string name="cpage_uninstall_partial_line">Bạn giữ lại vài app, hoặc đã dừng</string>
+    <string name="cpage_uninstall_rest">Gỡ phần còn lại (%1$d)</string>
+    <plurals name="cpage_uninstall_all_removed">
+        <item quantity="other">Đã gỡ cả %1$d app</item>
+    </plurals>
+    <string name="cpage_uninstall_nothing_left">Trên máy không còn app nào của %1$s.</string>
+    <string name="cpage_uninstall_nothing_left_this">Trên máy không còn app nào của nhóm này.</string>
+    <string name="cpage_uninstall_none_title">Không còn app nào trên máy</string>
+    <string name="cpage_uninstall_none_line">Mọi app của nhóm này đã được gỡ.</string>
+    <plurals name="cpage_uninstall_locked">
+        <item quantity="other">Mở khóa sau %1$d ngày kể từ khi cả nhóm xong. Trước đó nhớ giữ app trên máy.</item>
+    </plurals>
+    <string name="cpage_uninstall_why_locked">Vì sao còn khóa</string>
+    <string name="cpage_uninstall_gone_heading">Đã gỡ từ trước, không tính</string>
+    <string name="cpage_uninstall_row_asking">Android đang hỏi</string>
+    <string name="cpage_uninstall_row_removed">Đã gỡ</string>
+    <string name="cpage_uninstall_row_kept">Bạn đã giữ lại</string>
+    <string name="cpage_uninstall_row_left">Đã rời nhóm</string>
+    <string name="cpage_uninstall_row_button">Gỡ app</string>
+</resources>

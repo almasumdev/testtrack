@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_action_update">Cập nhật</string>
+    <string name="run_action_uninstall">Gỡ app</string>
+    <string name="run_action_withdraw">Rút báo lỗi</string>
+    <string name="run_action_write">Viết</string>
+    <string name="run_action_add_screenshot">Thêm ảnh</string>
+    <string name="run_action_report">Báo lỗi</string>
+
+    <!-- The status line on an app's tile, beside its button. Keep the short ones under 30 characters. -->
+    <string name="run_tile_left">Đã rời đợt test</string>
+    <string name="run_tile_left_why">Bạn không cần test app này nữa.</string>
+    <string name="run_tile_reported_not_installed">Đã báo lỗi, chưa cài</string>
+    <string name="run_tile_reported_needs_play">Đã báo, cần bản từ Play</string>
+    <string name="run_tile_reported_needs_update">Đã báo, cần cập nhật</string>
+    <string name="run_tile_reported_tonight">Tối nay đã báo lỗi</string>
+    <string name="run_tile_play_required">Cần bản từ Play</string>
+    <string name="run_tile_not_installed">Chưa cài</string>
+    <string name="run_tile_outside_play">Bản này không cài từ Google Play. Cài bản trên Play thì lượt test mới được tính.</string>
+    <string name="run_tile_update_required">Bắt buộc cập nhật</string>
+    <string name="run_tile_update_available">Có bản cập nhật</string>
+    <string name="run_tile_upload_waiting">Đang chờ tải ảnh</string>
+    <string name="run_tile_upload_failed">Tải ảnh lỗi</string>
+    <string name="run_tile_uploading_shot">Đang tải ảnh lên</string>
+    <string name="run_tile_upload_late_why">Ảnh chụp vẫn lưu trên máy và đã chờ hơn 3 giờ. Tải lại để hoàn tất lượt test này.</string>
+    <string name="run_tile_upload_failed_why">Ảnh chụp vẫn lưu trên máy. Thử lại để hoàn tất lượt test này.</string>
+    <string name="run_tile_upload_going_why">Tải xong ảnh là lượt test này được tính.</string>
+    <string name="run_tile_shot_needed">Cần ảnh chụp</string>
+    <string name="run_shot_saved_why">Thời gian mở app đã được lưu. Thêm ảnh chụp app để lượt test được tính.</string>
+    <string name="run_tile_opened">Tối nay đã mở</string>
+    <string name="run_tile_optional">Tối nay không bắt buộc</string>
+    <string name="run_tile_ready">Sẵn sàng test</string>
+    <string name="run_tile_feedback_overdue">Quá hạn góp ý</string>
+    <string name="run_tile_feedback_why">Gửi góp ý riêng trên Google Play thì lượt test mới được tính.</string>
+    <string name="run_tile_feedback_sent">Đã gửi góp ý</string>
+    <string name="run_tile_picture_not_sent">Chưa gửi được ảnh</string>
+    <string name="run_tile_picture_retry_why">Ảnh góp ý vẫn lưu trên máy. Thử lại để gửi.</string>
+    <string name="run_tile_uploading_picture">Đang tải ảnh lên</string>
+    <string name="run_tile_private_overdue">Quá hạn góp ý riêng</string>
+    <string name="run_tile_private_by">Góp ý riêng [b]trước hết ngày %1$d[/b]</string>
+
+    <!-- The row of small app icons, read out by TalkBack. Each %s is one of the four counts below. -->
+    <string name="run_icons_said">App tối nay: %1$s, %2$s, %3$s.</string>
+    <string name="run_icons_said_out">App tối nay: %1$s, %2$s, %3$s, %4$s.</string>
+    <plurals name="run_icons_opened">
+        <item quantity="other">đã mở %1$d</item>
+    </plurals>
+    <plurals name="run_icons_reported">
+        <item quantity="other">đã báo lỗi %1$d</item>
+    </plurals>
+    <plurals name="run_icons_left">
+        <item quantity="other">còn %1$d</item>
+    </plurals>
+    <plurals name="run_icons_out">
+        <item quantity="other">bị loại %1$d</item>
+    </plurals>
+
+    <!-- A newer version of an app is out, said in the app\'s sheet and on its tile. %1$s is the owner\'s
+         name. -->
+    <string name="run_update_named_now">%1$s đã ra bản %2$s. Mở bản cũ không còn được tính, nhớ cập nhật trước khi mở.</string>
+    <string name="run_update_new_now">%1$s đã ra bản mới. Mở bản cũ không còn được tính, nhớ cập nhật trước khi mở.</string>
+    <string name="run_update_named_until">%1$s đã ra bản %2$s. Bản bạn đang cài còn được tính đến %3$s. Sau đó chỉ tính bản mới.</string>
+    <string name="run_update_new_until">%1$s đã ra bản mới. Bản bạn đang cài còn được tính đến %2$s. Sau đó chỉ tính bản mới.</string>
+
+    <!-- Used in more than one place below. -->
+    <string name="run_view_crew">Xem nhóm</string>
+    <string name="run_open_app">Mở %1$s</string>
+    <string name="run_nights_done">Bạn đã đi đủ ngày</string>
+    <string name="run_miss_tonight_too">Tối nay lỡ nữa là app của bạn phải rời nhóm này.</string>
+    <string name="run_no_need_tonight">Tối nay bạn không phải mở app này.</string>
+    <plurals name="run_tix_earned">
+        <item quantity="other">Đã kiếm %1$d tix</item>
+    </plurals>
+
+    <!-- Run tab, the top card about tonight. -->
+    <string name="run_summary_tonight">Tối nay</string>
+    <string name="run_summary_guide">Hướng dẫn</string>
+    <plurals name="run_summary_left_caption">
+        <item quantity="other">app chưa mở tối nay</item>
+    </plurals>
+    <string name="run_summary_completed">đã xong</string>
+    <string name="run_summary_opened">đã mở</string>
+    <string name="run_summary_nothing_more">Hết app phải mở</string>
+    <plurals name="run_summary_apps_left">
+        <item quantity="other">Còn %1$d app</item>
+    </plurals>
+    <string name="run_summary_nothing_tonight">Tối nay không có app phải mở</string>
+    <string name="run_summary_done_tonight">Bạn xong phần tối nay rồi</string>
+    <string name="run_summary_closes">Nhóm đóng khi mọi thành viên đã xong.</string>
+    <string name="run_summary_out">App của bạn không còn trong các đợt test này.</string>
+    <string name="run_summary_crews_to_go">%1$s, còn %2$s</string>
+    <string name="run_summary_per_app">%1$d giây/app</string>
+    <plurals name="run_summary_nights_left">
+        <item quantity="other">Còn %1$d ngày</item>
+    </plurals>
+    <string name="run_summary_run_all">Mở tất cả</string>
+    <plurals name="run_summary_run_all_ready">
+        <item quantity="other">Mở tất cả %1$d</item>
+    </plurals>
+
+    <!-- The "Nightly guide" sheet. The words in [b]..[/b] are bold. -->
+    <string name="run_guide_open">Mỗi app mở [b]%1$s[/b]. Được tính khi app hiện trên màn hình ít nhất [b]%2$s[/b] và có [b]ảnh chụp[/b].</string>
+    <plurals name="run_guide_seconds">
+        <item quantity="other">%1$d giây</item>
+    </plurals>
+    <string name="run_guide_setup">Cài từ [b]Google Play[/b], cấp [b]quyền truy cập dữ liệu sử dụng[/b] và đồng ý [b]chia sẻ màn hình[/b] cho lượt mở.</string>
+    <string name="run_guide_midnight">Mở đủ app của tối nay trước [b]0 giờ theo giờ của bạn[/b]. Ảnh chưa gửi sẽ tự gửi lại.</string>
+    <string name="run_guide_done">Xong</string>
+
+    <!-- Run tab, the "Updates" section under the top card. -->
+    <string name="run_updates_heading">Cần chú ý</string>
+    <plurals name="run_updates_to_install">
+        <item quantity="other">Còn %1$d app cần cài</item>
+    </plurals>
+    <plurals name="run_updates_get_copy">
+        <item quantity="other">Cài bản trên Google Play</item>
+    </plurals>
+    <string name="run_updates_view">Xem</string>
+    <string name="run_updates_missed">Hôm qua bị lỡ</string>
+    <string name="run_updates_missed_in">Hôm qua bị lỡ ở %1$s</string>
+    <plurals name="run_updates_left">
+        <item quantity="other">Còn %1$d app [b]phải mở trước 0 giờ[/b]</item>
+    </plurals>
+    <plurals name="run_updates_left_in">
+        <item quantity="other">%2$s còn %1$d app [b]phải mở trước 0 giờ[/b]</item>
+    </plurals>
+    <string name="run_updates_finish">Mở đủ app trước 0 giờ theo giờ của bạn.</string>
+
+    <!-- Screenshots that are missing or not sent yet, under "Updates". -->
+    <string name="run_shots_missing">Thiếu ảnh chụp</string>
+    <string name="run_shots_time_saved">Đã lưu thời gian test %1$s</string>
+    <string name="run_shots_retake_or_saved">Bạn có thể chụp lại hoặc chọn ảnh có sẵn.</string>
+    <string name="run_shots_add">Thêm</string>
+    <string name="run_shots_waiting">Ảnh chờ tải hơn 3 giờ</string>
+    <plurals name="run_shots_failed">
+        <item quantity="other">%1$d ảnh tải lỗi</item>
+    </plurals>
+    <plurals name="run_shots_uploading">
+        <item quantity="other">Đang tải %1$d ảnh lên</item>
+    </plurals>
+    <plurals name="run_shots_saved">
+        <item quantity="other">%1$d ảnh đang lưu trên máy</item>
+    </plurals>
+    <string name="run_shots_late_why">Các ảnh này đã chờ hơn 3 giờ. Tải xong thì lượt test mới được tính. Kiểm tra mạng rồi thử lại.</string>
+    <string name="run_shots_failed_why">Ảnh chụp vẫn lưu trên máy. Thử lại để hoàn tất các lượt test.</string>
+    <plurals name="run_shots_counts_once">
+        <item quantity="other">Gửi xong ảnh là được tính. Nhớ bật mạng.</item>
+    </plurals>
+
+    <!-- Dialog for adding a missing screenshot. -->
+    <string name="run_choice_title">Thêm ảnh chụp</string>
+    <string name="run_choice_body">Thời gian mở app đã được lưu. Thêm ảnh để lượt test này được tính.</string>
+    <string name="run_choice_retake">Chụp lại</string>
+    <string name="run_choice_use_saved">Chọn ảnh có sẵn</string>
+
+    <!-- Apps that "Run all" leaves out: the line under "Updates" and the sheet its View button opens. -->
+    <plurals name="run_attention_feedback">
+        <item quantity="other">%1$d app chờ bạn góp ý</item>
+    </plurals>
+    <plurals name="run_attention_update">
+        <item quantity="other">%1$d app cần cập nhật</item>
+    </plurals>
+    <plurals name="run_attention_mixed">
+        <item quantity="other">%1$d app cần bạn xử lý</item>
+    </plurals>
+    <string name="run_attention_feedback_why">Gửi góp ý riêng trên Google Play cho các app này thì lượt test mới được tính.</string>
+    <string name="run_attention_update_why">Bản đang cài cũ hơn bản yêu cầu. Cập nhật từ Google Play rồi mới test.</string>
+    <string name="run_attention_mixed_why">Có app cần góp ý riêng, có app cần cập nhật từ Google Play. Mở danh sách để xử lý từng app.</string>
+    <string name="run_attention_feedback_title">App cần góp ý</string>
+    <string name="run_attention_update_title">App cần cập nhật</string>
+    <string name="run_attention_mixed_title">App cần xử lý</string>
+    <string name="run_attention_ready">Các app này đã sẵn sàng test.</string>
+
+    <!-- The sheet listing apps to install. -->
+    <string name="run_installs_title">App cần cài</string>
+    <string name="run_installs_ready">Cài đủ rồi. Bạn test tiếp phần tối nay được.</string>
+    <string name="run_installs_get_play">Cài bản trên Google Play</string>
+    <string name="run_installs_missing">Chưa cài trên máy</string>
+
+    <!-- A crew\'s card in the list of runs. -->
+    <string name="run_row_night">Ngày %1$d trên %2$d</string>
+    <string name="run_row_out">Bạn bị loại</string>
+    <string name="run_row_starts_in">Bắt đầu sau %1$s</string>
+    <string name="run_row_starts_any_moment">Sắp bắt đầu</string>
+    <string name="run_row_app_out">App của bạn bị loại</string>
+    <string name="run_row_done_tonight">Tối nay xong rồi</string>
+    <plurals name="run_row_apps_left">
+        <item quantity="other">Tối nay còn %1$d app</item>
+    </plurals>
+    <plurals name="run_row_opened_yours">
+        <item quantity="other">%1$d/%2$d người đã mở app bạn</item>
+    </plurals>
+    <string name="run_row_missed">Hôm qua bị lỡ. Mở đủ tối nay để app không bị loại.</string>
+
+    <!-- A crew\'s page, the big card at the top about tonight. -->
+    <string name="run_hero_was_last">Đó là ngày cuối cùng.</string>
+    <string name="run_hero_day_begins">Ngày %1$d bắt đầu lúc 0 giờ, theo giờ của bạn.</string>
+    <string name="run_hero_nothing_tonight">Tối nay không có app phải mở.</string>
+    <string name="run_hero_no_misses">Chưa lỡ ngày nào.</string>
+    <string name="run_hero_owe_nothing">Tối nay không có app phải mở nên không thể bị lỡ.</string>
+    <plurals name="run_hero_all_opened">
+        <item quantity="other">Đã mở đủ %1$d.</item>
+    </plurals>
+    <string name="run_hero_not_from_play">%1$s không cài từ Google Play, bạn cài lại từ Play trước nhé.</string>
+    <string name="run_hero_needs_update">%1$s cần cập nhật thì mới được tính.</string>
+    <plurals name="run_hero_need_play">
+        <item quantity="other">Còn %1$d app cần cập nhật hoặc cài bản từ Google Play.</item>
+    </plurals>
+    <plurals name="run_hero_volunteer_rule">
+        <item quantity="other">Mở đủ %1$d app trước 0 giờ theo giờ của bạn. Sót một app là bị loại.</item>
+    </plurals>
+    <string name="run_hero_last_tonight">Tối nay là ngày cuối.</string>
+    <plurals name="run_hero_chip_missed">
+        <item quantity="other">Ngày %1$d, lỡ %2$d</item>
+    </plurals>
+    <string name="run_hero_chip_day">Ngày %1$d trên %2$d</string>
+    <string name="run_hero_optional">Tối nay không bắt buộc</string>
+    <string name="run_hero_done">Tối nay xong rồi</string>
+    <plurals name="run_hero_left_tonight">
+        <item quantity="other">Tối nay còn %1$d</item>
+    </plurals>
+    <plurals name="run_hero_nights_done">
+        <item quantity="other">Xong %1$d ngày</item>
+    </plurals>
+    <plurals name="run_hero_days_done">
+        <item quantity="other">Xong %1$d ngày</item>
+    </plurals>
+    <plurals name="run_hero_to_go">
+        <item quantity="other">Còn %1$d</item>
+    </plurals>
+    <plurals name="run_hero_open_all">
+        <item quantity="other">Mở tất cả %1$d</item>
+    </plurals>
+    <plurals name="run_hero_open_other">
+        <item quantity="other">Mở %1$d app còn lại</item>
+    </plurals>
+    <plurals name="run_hero_open_on_phone">
+        <item quantity="other">Mở %1$d app đã cài</item>
+    </plurals>
+    <plurals name="run_hero_chip_nights">
+        <item quantity="other">%1$d/%2$d ngày</item>
+    </plurals>
+    <string name="run_hero_finished">Bạn xong rồi</string>
+    <string name="run_hero_finished_why">Bạn đã đi đủ ngày. Nhóm sẽ đóng khi mọi người cùng xong.</string>
+    <string name="run_hero_nothing_to_open">Không có app phải mở</string>
+
+    <!-- The app owner\'s card on a crew\'s page. -->
+    <string name="run_tools_downs_left">Còn %1$d/%2$d</string>
+    <string name="run_tools_title">Báo cho nhóm</string>
+    <string name="run_tools_new_version">Bản mới trên Play</string>
+    <string name="run_tools_play_has">Play đang có bản %1$s</string>
+    <string name="run_tools_play_and_crew">Play: %1$s, nhóm biết: %2$s</string>
+    <string name="run_tools_update">Cập nhật</string>
+    <string name="run_tools_notify">Báo nhóm</string>
+    <string name="run_tools_down">Tối nay app lỗi</string>
+    <string name="run_tools_down_on">Đang bật</string>
+    <string name="run_tools_down_none">Hết lượt</string>
+    <string name="run_tools_down_turn_on">Bật</string>
+    <string name="run_tools_update_explain">Nút Cập nhật báo cho nhóm là Google Play đã có bản mới. Họ có 24 giờ để cài.</string>
+    <plurals name="run_tools_down_explain">
+        <item quantity="other">Bật \"Tối nay app lỗi\" thì tối nay không ai phải mở app của bạn. Mỗi đợt được %1$d lần.</item>
+    </plurals>
+
+    <!-- The sheet of one app in a crew. -->
+    <string name="run_sheet_by">của %1$s, trong %2$s</string>
+    <string name="run_sheet_sign_in">Tài khoản đăng nhập cho tester</string>
+    <string name="run_sheet_no_sign_in">Không cần đăng nhập, mở là dùng.</string>
+    <string name="run_sheet_update_play">Cập nhật trên Google Play</string>
+    <string name="run_sheet_not_from_play">Bản này không cài từ Google Play nên mở cũng không được tính. Gỡ ra rồi cài lại từ Play.</string>
+    <string name="run_sheet_install_play">Cài từ Play</string>
+    <string name="run_sheet_open_again">Mở lại %1$s</string>
+    <string name="run_sheet_open_page">Mở trang app trên Play</string>
+    <string name="run_sheet_wont_install">Không cài được</string>
+    <plurals name="run_sheet_say_why">
+        <item quantity="other">Cho biết lý do. Đủ %1$d câu trả lời Không là app bị trả về cho %2$s.</item>
+    </plurals>
+    <string name="run_sheet_reported">Bạn đã báo lỗi app này</string>
+    <string name="run_sheet_reported_before_run">Chủ app đã nhận nội dung bạn viết. Đợt test chạy rồi mà vẫn lỗi thì bạn báo lại ngay hôm đó.</string>
+    <string name="run_sheet_owner_has">Chủ app đã nhận nội dung bạn viết.</string>
+    <string name="run_sheet_not_against">Hôm nay bạn không bị tính.</string>
+    <string name="run_sheet_report_problem">Báo lỗi</string>
+    <string name="run_sheet_problem_install">Không cài được, bị crash hoặc không đăng nhập được</string>
+    <string name="run_sheet_problem_run">App không mở được hoặc không đăng nhập được.</string>
+    <string name="run_sheet_stops_counting">Hôm nay sẽ không bị tính cho bạn.</string>
+
+    <!-- The card about opened apps whose picture has not arrived. -->
+    <plurals name="run_due_sending">
+        <item quantity="other">Đang gửi %1$d ảnh</item>
+    </plurals>
+    <string name="run_due_waiting_long">Đã chờ hơn 3 giờ.</string>
+    <string name="run_due_waiting_long_offline">Đã chờ hơn 3 giờ. Gửi xong ảnh là được tính. Nhớ bật mạng.</string>
+    <plurals name="run_due_opened_timed">
+        <item quantity="other">Đã mở và đủ thời gian. Gửi xong ảnh là được tính.</item>
+    </plurals>
+    <plurals name="run_due_missing">
+        <item quantity="other">Thiếu %1$d ảnh</item>
+    </plurals>
+    <string name="run_due_needs">%1$s còn thiếu ảnh</string>
+    <string name="run_due_needs_why">Bạn đã mở app nhưng ảnh chưa lưu được. Chụp lại hoặc chọn ảnh trong máy để tối nay được tính.</string>
+    <string name="run_due_open_again">Mở lại app</string>
+    <string name="run_due_pick">Chọn ảnh</string>
+    <string name="run_due_picked_note">Ảnh bạn tự chọn sẽ được đánh dấu là thêm thủ công khi chủ app xem.</string>
+
+    <!-- The dialog before a night\'s round starts. -->
+    <string name="run_asks_title">Mỗi app một ảnh chụp</string>
+    <plurals name="run_asks_body">
+        <item quantity="other">Mỗi app mở %1$d giây và chủ app nhận một ảnh chụp. Android chỉ hỏi một lần để chia sẻ màn hình.</item>
+    </plurals>
+    <string name="run_asks_start">Bắt đầu</string>
+    <string name="run_asks_not_now">Để sau</string>
+    <string name="run_asks_dont_show">Không hiện lại</string>
+
+    <!-- A crew member\'s picture, small and then whole. -->
+    <string name="run_picture_open">Mở ảnh</string>
+    <string name="run_picture_title">Ngày %1$d, %2$s</string>
+    <plurals name="run_picture_opened_at_for">
+        <item quantity="other">Đã mở %1$s lúc %2$s, ở trong app %3$d giây.</item>
+    </plurals>
+    <string name="run_picture_opened_at">Đã mở %1$s lúc %2$s.</string>
+    <plurals name="run_picture_opened_for">
+        <item quantity="other">Đã mở %1$s, ở trong app %2$d giây.</item>
+    </plurals>
+    <string name="run_picture_opened">Đã mở %1$s.</string>
+    <string name="run_picture_by_hand">Ảnh chọn thủ công.</string>
+    <string name="run_picture_by_app">Ảnh do TestTrack chụp.</string>
+
+    <!-- Short messages after an action. -->
+    <string name="run_round_cant_open">Không mở được %1$s từ đây. Bạn mở từ danh sách ứng dụng trên máy nhé.</string>
+    <string name="run_pictures_unreachable">Chưa kết nối được TestTrack. Kiểm tra mạng nhé.</string>
+    <string name="run_vote_play_first">Cài %1$s từ Google Play trước đã. Bản cài từ nguồn khác không được tính.</string>
+    <string name="run_withdraw_unavailable">Chưa rút báo lỗi được.</string>
+    <plurals name="run_taken_out">
+        <item quantity="other">Đã rút %1$s. Bạn được hoàn %2$d tix.</item>
+    </plurals>
+</resources>

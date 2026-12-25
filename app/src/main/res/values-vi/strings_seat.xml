@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="seat_sign_in">Đăng nhập</string>
+    <string name="seat_take_seat">Vào nhóm</string>
+    <string name="seat_waits_in">App của bạn đang chờ ở %1$s</string>
+    <string name="seat_waits_in_a_crew">App của bạn đang chờ trong một nhóm</string>
+    <string name="seat_not_enough_for_seat">Chưa đủ tix để vào nhóm</string>
+    <string name="seat_copied">Đã sao chép</string>
+
+    <!-- Open tab, under the crew's name: about when it will start. One short line. -->
+    <string name="seat_estimate_none">Chưa đoán được ngày bắt đầu</string>
+    <string name="seat_estimate_tonight">Có thể bắt đầu tối nay</string>
+    <string name="seat_estimate_tomorrow_night">Có thể bắt đầu tối mai</string>
+    <plurals name="seat_estimate_days">
+        <item quantity="other">Có thể bắt đầu sau khoảng %1$d ngày</item>
+    </plurals>
+    <plurals name="seat_estimate_weeks">
+        <item quantity="other">Có thể bắt đầu sau khoảng %1$d tuần</item>
+    </plurals>
+    <string name="seat_estimate_month">Có thể hơn một tháng nữa mới bắt đầu</string>
+
+    <!-- Open tab, after the crew's name: how many seats are still free. Keep short. -->
+    <string name="seat_seats_none">Hết chỗ</string>
+    <plurals name="seat_seats_left">
+        <item quantity="other">Còn %1$d trên %2$d chỗ</item>
+    </plurals>
+    <string name="seat_open_seats_after_name">, %1$s</string>
+
+    <!-- Open tab, the steps still to do before you can join. Each step name is one short line. -->
+    <string name="seat_step_group">Tham gia Google Group tester</string>
+    <string name="seat_step_app">Thêm app đang closed testing</string>
+    <string name="seat_step_app_next">Thêm app</string>
+    <plurals name="seat_step_tix">
+        <item quantity="other">Có %1$d tix</item>
+    </plurals>
+    <string name="seat_step_tix_next">Kiếm tix ở Circle</string>
+    <string name="seat_join_before">Việc cần làm trước khi vào nhóm</string>
+    <plurals name="seat_join_steps">
+        <item quantity="other">Còn %1$d bước nữa là vào được nhóm</item>
+    </plurals>
+    <string name="seat_join_next">Tiếp:</string>
+    <string name="seat_join_line_sign_in">Dùng tài khoản Google bạn vẫn dùng để test app.</string>
+    <string name="seat_join_line_group">Tài khoản của bạn vào Google Group thì mới cài được app của cả nhóm từ Play.</string>
+    <string name="seat_join_line_app">Thêm app bạn muốn được test, từ điện thoại hoặc từ Play. App phải đang ở closed testing.</string>
+    <string name="seat_join_line_tix">Một chỗ giá [b]%1$s[/b]. Bạn đang có [b]%2$d[/b]. Đánh giá app ở Circle để kiếm thêm cho đủ.</string>
+
+    <!-- Open tab, the row asking for two Android permissions. Title, line and button, each one line. -->
+    <string name="seat_open_first_night">Trước ngày đầu tiên</string>
+    <string name="seat_open_allow_line">Cấp quyền dữ liệu sử dụng và hẹn giờ</string>
+    <string name="seat_open_allow">Cho phép</string>
+
+    <!-- Open tab, the crew card. -->
+    <string name="seat_open_in_crew">Bạn đang ở trong nhóm này</string>
+    <string name="seat_open_in_lobby">Xem ở tab Phòng chờ</string>
+    <string name="seat_open_another_later">Nhóm này đủ người thì bạn vào thêm được</string>
+    <string name="seat_open_waiting">App của bạn đang chờ</string>
+    <string name="seat_take_seat_start">Vào đầu tiên để mở nhóm</string>
+    <string name="seat_open_no_crew">Chưa có nhóm đang tuyển</string>
+    <string name="seat_open_new_crew">Bạn vào là nhóm mới được mở</string>
+
+    <!-- What a seat costs and what comes back. -->
+    <string name="seat_terms_info_alt">Thông tin</string>
+    <plurals name="seat_terms_cost">
+        <item quantity="other">[i]Một chỗ giá [b]%1$d tix[/b]. Bạn được hoàn đủ %1$d nếu:</item>
+    </plurals>
+    <string name="seat_terms_leave">[b]Rút sớm:[/b] rút app ra trước khi nhóm đủ người.</string>
+    <string name="seat_terms_finish">[b]Đi hết đợt:[/b] ngày nào cũng mở đủ app trong danh sách, đến khi đợt test kết thúc.</string>
+    <plurals name="seat_terms_start">
+        <item quantity="other">[b]Bắt đầu:[/b] đợt test chạy từ 0 giờ theo giờ của bạn, sau khi cả %1$d app đã được nhận.</item>
+    </plurals>
+
+    <!-- Open tab guide: what a crew is. -->
+    <string name="seat_guide_what">Nhóm test là gì</string>
+    <plurals name="seat_guide_developers">
+        <item quantity="other">%1$d lập trình viên</item>
+    </plurals>
+    <string name="seat_guide_story">[b]%1$s[/b] góp app vào và mở app của nhau [b]mỗi ngày trong %2$s[/b]. Ai cũng có tester thật dùng máy thật.</string>
+    <plurals name="seat_guide_testers">
+        <item quantity="other">%1$d tester</item>
+    </plurals>
+    <string name="seat_guide_google">Google yêu cầu %1$s trong %2$s trước khi cấp quyền production. Một nhóm có %3$d người, nên vài người bỏ ngang vẫn đủ.</string>
+
+    <!-- Open tab guide: four steps. Each title and each line under it must fit on one line. -->
+    <string name="seat_guide_how">Cách hoạt động</string>
+    <string name="seat_guide_fill">Gom đủ người</string>
+    <string name="seat_guide_fill_line">Chờ ở Phòng chờ đến khi đủ %1$d</string>
+    <string name="seat_guide_install">Cài %1$d app còn lại</string>
+    <string name="seat_guide_install_line">Cài từ Play, trong lúc chờ đủ người</string>
+    <string name="seat_guide_open">Mở app mỗi ngày</string>
+    <plurals name="seat_seconds">
+        <item quantity="other">%1$d giây</item>
+    </plurals>
+    <string name="seat_guide_open_line">Mỗi app %1$s, liên tục %2$s</string>
+    <string name="seat_guide_apply">Xin quyền production</string>
+    <string name="seat_guide_apply_line">App của bạn đã đủ tester</string>
+
+    <!-- Rules card: six small tiles. Each tile is a big number, a unit word beside it and a label under it.
+         The number is drawn apart, so the unit has no number in it. Keep units and labels very short. -->
+    <string name="seat_rules_heading">Luật chơi</string>
+    <plurals name="seat_fact_apps">
+        <item quantity="other">app</item>
+    </plurals>
+    <string name="seat_fact_apps_label">một nhóm</string>
+    <plurals name="seat_fact_nights">
+        <item quantity="other">ngày</item>
+    </plurals>
+    <string name="seat_fact_nights_label">tính từ 0 giờ</string>
+    <plurals name="seat_fact_tix">
+        <item quantity="other">tix</item>
+    </plurals>
+    <string name="seat_fact_tix_label">một chỗ</string>
+    <string name="seat_fact_seconds">giây</string>
+    <string name="seat_fact_seconds_label">mỗi app, mỗi ngày</string>
+    <string name="seat_fact_feedback_label">hạn gửi góp ý Play</string>
+    <plurals name="seat_fact_misses">
+        <item quantity="other">lần lỡ</item>
+    </plurals>
+    <string name="seat_fact_misses_label">liên tiếp là bị loại</string>
+    <string name="seat_rules_less">Thu gọn</string>
+    <string name="seat_rules_all">Xem đủ luật</string>
+
+    <!-- Full rules: the run. -->
+    <string name="seat_rules_run">Đợt test</string>
+    <plurals name="seat_rule_starts">
+        <item quantity="other">Bắt đầu từ 0 giờ đầu tiên của mỗi thành viên, sau khi cả [b]%1$d[/b] app đã được nhận. Mỗi ngày tính từ 0 giờ đến 24 giờ theo giờ của bạn.</item>
+    </plurals>
+    <string name="seat_rule_sent_back">Có app bị trả về thì nhóm quay lại tuyển người.</string>
+
+    <!-- Full rules: each night. -->
+    <string name="seat_rules_night">Mỗi ngày</string>
+    <plurals name="seat_rule_open">
+        <item quantity="other">Mỗi app mở [b]%1$d[/b] giây. Được tính khi app hiện trên màn hình đủ [b]%2$d[/b] giây và có ảnh chụp.</item>
+    </plurals>
+    <string name="seat_rule_play_only">Chỉ tính bản cài từ Google Play. Bản cài từ nguồn khác không được tính.</string>
+    <plurals name="seat_rule_old_version">
+        <item quantity="other">Chủ app cập nhật [b]%1$d[/b] giờ thì bản cũ hết được tính.</item>
+    </plurals>
+    <string name="seat_rule_feedback">Gửi góp ý riêng trên Play cho từng app trước khi hết ngày [b]%1$d[/b], nếu không lượt mở app đó sẽ không được tính.</string>
+
+    <!-- Full rules: missed days. -->
+    <string name="seat_rules_missed">Ngày bị lỡ</string>
+    <plurals name="seat_rule_missed_day">
+        <item quantity="other">Chỉ tính những app bạn phải mở hôm đó. Còn [b]%1$d[/b] app trở lên chưa mở, hoặc không mở app nào, là lỡ một ngày.</item>
+    </plurals>
+    <plurals name="seat_rule_warning">
+        <item quantity="other">Lỡ [b]một[/b] ngày thì bị cảnh báo. Lỡ [b]%1$d[/b] ngày liên tiếp thì app của bạn bị loại khỏi đợt test.</item>
+    </plurals>
+
+    <!-- Full rules: the seat\'s price and when it comes back. "All back" is all the tix. -->
+    <plurals name="seat_rules_tix">
+        <item quantity="other">%1$d tix của bạn</item>
+    </plurals>
+    <string name="seat_rule_back_leave">Hoàn đủ nếu bạn rút lúc nhóm còn đang gom người.</string>
+    <plurals name="seat_rule_back_reports">
+        <item quantity="other">Hoàn đủ nếu [b]%1$d[/b] thành viên không cài được app trước khi đợt test bắt đầu.</item>
+    </plurals>
+    <string name="seat_rule_back_check">Hoàn đủ nếu app không qua bước kiểm tra trên Play, hoặc nhóm bắt đầu trước khi Play kiểm tra được.</string>
+    <string name="seat_rule_back_team">Hoàn đủ nếu đội ngũ TestTrack gỡ app ra trước đợt test.</string>
+    <string name="seat_rule_back_finish">Hoàn đủ nếu ngày nào bạn cũng mở hết app trong danh sách cho đến cuối.</string>
+    <string name="seat_rule_kept">Ngoài ra thì không hoàn, kể cả khi chỉ sót một app trong một ngày.</string>
+
+    <!-- Crew page. -->
+    <string name="seat_crews_not_loaded">Chưa tải được danh sách nhóm</string>
+
+    <!-- Report dialog, about an app in your crew. -->
+    <string name="seat_report_title_install">%1$s không cài được?</string>
+    <string name="seat_report_title">Báo lỗi %1$s?</string>
+    <string name="seat_report_unnamed">%1$s thấy nội dung bạn viết, không thấy tên bạn.</string>
+    <string name="seat_report_two_members">Hai thành viên cùng báo thì app bị trả về để sửa.</string>
+    <string name="seat_report_volunteer_night">Tối nay bạn không phải mở app này, nhưng phải mở ít nhất một app, không thì bị loại.</string>
+    <string name="seat_report_night_off">Nếu bạn không mở được, hôm nay không bị tính.</string>
+    <plurals name="seat_report_sends_back">
+        <item quantity="other">%1$d lượt báo lỗi là app bị trả về để sửa. Đợt test chạy rồi mà vẫn lỗi thì bạn báo lại ngay hôm đó.</item>
+    </plurals>
+    <plurals name="seat_report_volunteer_limit">
+        <item quantity="other">Báo lỗi quá %1$d app trong một tối thì không được tix.</item>
+    </plurals>
+    <string name="seat_report_send">Gửi</string>
+    <string name="seat_report_confirm">Báo lỗi</string>
+    <string name="seat_report_reason">Lỗi gì</string>
+    <string name="seat_report_details">Chi tiết</string>
+    <string name="seat_report_details_hint">Gì giúp chủ app sửa được thì cứ ghi</string>
+    <string name="seat_report_optional">Không bắt buộc</string>
+
+    <!-- Run tab (tonight\'s apps). Empty pages: a title and one or two lines. -->
+    <string name="seat_run_signed_out_title">Đăng nhập để xem app tối nay</string>
+    <string name="seat_run_signed_out_line">Vào nhóm là 14 ngày test bắt đầu ở đây, mỗi ngày một lượt.</string>
+    <string name="seat_run_none_title">Chưa có đợt test nào</string>
+    <string name="seat_run_none_line">Nhóm của bạn đủ người thì bắt đầu ngay đêm đó, app cần mở sẽ hiện ở đây.</string>
+    <string name="seat_run_yours">Đợt test của bạn</string>
+
+    <!-- Lobby tab (crews waiting to start). -->
+    <string name="seat_lobby_signed_out_title">Đăng nhập để xem nhóm của bạn</string>
+    <string name="seat_lobby_signed_out_line">Nhóm bạn đã vào sẽ chờ ở đây đến khi đủ 15 app.</string>
+    <string name="seat_lobby_none_title">Không có nhóm nào đang chờ</string>
+    <string name="seat_lobby_none_line">Góp app vào nhóm đang tuyển, nhóm sẽ chờ ở đây đến khi đủ người.</string>
+    <string name="seat_lobby_again">Gửi app vào lại</string>
+
+    <!-- Record tab (finished crews). -->
+    <string name="seat_record_signed_out_title">Đăng nhập để xem lịch sử test</string>
+    <string name="seat_record_signed_out_line">Qua ngày cuối, nhóm sẽ chuyển vào đây và được lưu luôn.</string>
+    <string name="seat_record_not_loaded">Chưa tải được lịch sử test</string>
+    <string name="seat_record_none_title">Chưa xong đợt nào</string>
+    <string name="seat_record_none_line">Qua ngày cuối, nhóm sẽ chuyển vào đây và được lưu lại.</string>
+    <string name="seat_record_see_open">Xem nhóm đang tuyển</string>
+    <string name="seat_record_volunteering">Đã test giúp</string>
+
+    <!-- Sheet where you pick the app that takes the seat. -->
+    <string name="seat_sheet_title">Gửi app nào vào?</string>
+    <string name="seat_sheet_getting">Đang lấy danh sách app.</string>
+    <string name="seat_sheet_load_failed">Chưa tải được app của bạn.</string>
+    <string name="seat_sheet_no_apps">Bạn chưa thêm app nào.</string>
+    <string name="seat_sheet_in_crew">Vào %1$s</string>
+    <string name="seat_sheet_new_crew">Mở nhóm mới</string>
+    <string name="seat_sheet_offline">Kiểm tra mạng rồi thử lại.</string>
+    <string name="seat_sheet_add_first">Thêm app bạn muốn được test. App cần có closed testing trên Play.</string>
+    <string name="seat_sheet_blocked">Chưa vào được lúc này</string>
+    <string name="seat_sheet_add_new">Thêm app mới</string>
+
+    <!-- Take a seat page. -->
+    <string name="seat_page_title">Vào nhóm</string>
+    <string name="seat_page_app_failed">Chưa tải được app của bạn</string>
+    <string name="seat_page_loading">Đang tải trang vào nhóm</string>
+    <string name="seat_head_rename">Đổi tên hiển thị trong nhóm</string>
+    <string name="seat_head_save">Lưu tên</string>
+
+    <!-- Take a seat page: details. -->
+    <string name="seat_details_heading">Thông tin chỗ</string>
+    <plurals name="seat_details_short">
+        <item quantity="other">Thiếu %1$d tix</item>
+    </plurals>
+    <string name="seat_details_not_enough">Chưa đủ tix</string>
+    <string name="seat_details_refused">Chưa vào được nhóm</string>
+    <string name="seat_details_wait_next">Nhóm kia đủ người thì bạn mới vào thêm nhóm khác được.</string>
+    <string name="seat_details_open_crew">Mở nhóm</string>
+    <string name="seat_details_held">Bạn đang xin cho %1$s quay lại %2$s. Đội ngũ trả lời xong thì bạn mới vào nhóm mới được.</string>
+    <string name="seat_details_group_added">Đã thêm Google Group tester</string>
+    <string name="seat_details_group_seen">Google Group đã thấy app của bạn trên Play</string>
+    <string name="seat_take_seat_in">Vào %1$s</string>
+    <plurals name="seat_price_title">
+        <item quantity="other">Một chỗ giá %1$d tix</item>
+    </plurals>
+    <plurals name="seat_price_have">
+        <item quantity="other">Bạn có %1$d tix</item>
+    </plurals>
+    <string name="seat_price_have_short">Bạn có %1$s, thiếu %2$d</string>
+    <string name="seat_price_open_circle">Mở Circle</string>
+    <plurals name="seat_price_back">
+        <item quantity="other">Hoàn đủ [b]%1$d tix[/b] nếu bạn rút app lúc nhóm còn đang gom người, hoặc ngày nào cũng mở đủ app đến cuối.</item>
+    </plurals>
+    <string name="seat_price_open_others">Bạn mở %1$s còn lại mỗi ngày trong %2$s, họ cũng mở app của bạn.</string>
+    <plurals name="seat_price_other_apps">
+        <item quantity="other">[b]%1$d[/b] app</item>
+    </plurals>
+    <plurals name="seat_price_days">
+        <item quantity="other">[b]%1$d[/b] ngày</item>
+    </plurals>
+    <plurals name="seat_price_nightly">
+        <item quantity="other">Tổng cộng mỗi tối bạn mở [b]%1$d[/b] app.</item>
+    </plurals>
+
+    <!-- Picking an app: why it cannot take a seat. One short line under the app\'s name. -->
+    <string name="seat_block_live">Đã phát hành trên Play nên không vào được</string>
+    <string name="seat_block_waits">Đang chờ ở %1$s</string>
+    <string name="seat_block_waits_own">Đang chờ trong nhóm</string>
+    <string name="seat_block_appeal">Bị loại khỏi %1$s, đang khiếu nại</string>
+    <string name="seat_block_appeal_own">Bị loại khỏi nhóm, đang khiếu nại</string>
+    <string name="seat_need_group">Thêm Google Group vào closed testing</string>
+    <string name="seat_need_ready">Sẵn sàng vào nhóm</string>
+
+    <!-- Two boxes to tick on the Take a seat page, each with a help bubble. In the "how" lines the bold
+         words are names inside Play Console: use the names Play Console shows in your language. -->
+    <string name="seat_box_countries">Phát hành ở mọi quốc gia</string>
+    <string name="seat_box_devices">Không chặn thiết bị nào</string>
+    <string name="seat_box_countries_why">Thành viên ở nước khác sẽ không cài được. Hai người báo là bạn mất chỗ.</string>
+    <string name="seat_box_devices_why">Thành viên dùng máy bị loại trừ sẽ không cài được. Hai người báo là bạn mất chỗ.</string>
+    <string name="seat_box_countries_how">Trong Play Console, mở [b]Thử nghiệm khép kín[/b], vào [b]Quốc gia/khu vực[/b] rồi thêm tất cả quốc gia.</string>
+    <string name="seat_box_devices_how">Trong Play Console, mở [b]Danh mục thiết bị[/b] rồi bỏ các thiết bị đang bị loại trừ.</string>
+
+    <!-- The one line over the Take a seat button: the first thing still missing. It must fit on one line. -->
+    <string name="seat_hint_checking">Đang kiểm tra trên Play như thành viên sẽ thấy</string>
+    <string name="seat_hint_not_shown">Google Group chưa thấy app trên Play</string>
+    <string name="seat_hint_verify">Xác minh Google Group tester trước</string>
+    <string name="seat_hint_name">Đặt tên hiển thị cho nhóm thấy</string>
+    <string name="seat_hint_username">Nhập tên đăng nhập của tài khoản test</string>
+    <string name="seat_hint_password">Nhập mật khẩu của tài khoản test</string>
+    <plurals name="seat_hint_more_tix">
+        <item quantity="other">Bạn cần thêm %1$d tix</item>
+    </plurals>
+    <string name="seat_hint_appeal">Chờ đội ngũ trả lời khiếu nại</string>
+    <string name="seat_hint_boxes">Tích cả hai ô về Play Console</string>
+    <plurals name="seat_hint_take">
+        <item quantity="other">Trừ %1$d tix trong %2$d tix đang có</item>
+    </plurals>
+    <plurals name="seat_hint_take_balance">
+        <item quantity="other">Trừ %1$d tix vào số dư</item>
+    </plurals>
+
+    <!-- Under the testers group address, when the check on Play failed. -->
+    <string name="seat_check_stock">Google Group chưa thấy app trên Play. Bản phát hành mới có thể mất vài giờ mới hiện.</string>
+    <string name="seat_check_stock_at">Đã kiểm tra %1$s: Google Group chưa thấy app trên Play. Bản phát hành mới có thể mất vài giờ mới hiện.</string>
+    <string name="seat_ago_now">vừa xong</string>
+    <plurals name="seat_ago_minutes">
+        <item quantity="other">%1$d phút trước</item>
+    </plurals>
+    <plurals name="seat_ago_hours">
+        <item quantity="other">%1$d giờ trước</item>
+    </plurals>
+    <plurals name="seat_ago_days">
+        <item quantity="other">%1$d ngày trước</item>
+    </plurals>
+
+    <!-- Take a seat page: the testers group. -->
+    <string name="seat_group_asking">Đang hỏi Play</string>
+    <string name="seat_group_again">Kiểm tra lại</string>
+    <string name="seat_group_verify">Xác minh trên Play</string>
+    <string name="seat_group_heading">Google Group tester</string>
+    <string name="seat_group_not_shown">Google Group chưa thấy app của bạn trên Play</string>
+    <string name="seat_group_how">Cách thêm</string>
+    <string name="seat_group_copy_action">Sao chép địa chỉ Google Group tester</string>
+    <string name="seat_group_address">Địa chỉ Google Group tester</string>
+    <string name="seat_group_copy">Sao chép địa chỉ</string>
+
+    <!-- Take a seat page: the last part before the button. -->
+    <string name="seat_confirm_heading">Trước khi gửi</string>
+    <string name="seat_confirm_line">Cả hai đều chỉnh trong Play Console. Thiếu là thành viên không cài được app.</string>
+
+    <!-- Sign-in details of the app, so the crew can test it. -->
+    <string name="seat_signin_question">App có cần đăng nhập không?</string>
+    <string name="seat_signin_no">Không cần</string>
+    <string name="seat_signin_yes">Cần đăng nhập</string>
+    <string name="seat_signin_why">Tài khoản test cho nhóm dùng, giống mục Quyền truy cập vào ứng dụng trong Play Console yêu cầu. 14 tester sẽ thấy, nên đừng dùng tài khoản của bạn.</string>
+    <string name="seat_signin_user_field">Tên đăng nhập, email hoặc SĐT</string>
+    <string name="seat_signin_password">Mật khẩu</string>
+    <string name="seat_signin_password_hint">Mật khẩu của tài khoản test</string>
+    <string name="seat_signin_also">Cần gì thêm (không bắt buộc)</string>
+    <string name="seat_signin_also_hint">Mã dùng một lần, hoặc màn hình nào bỏ qua được</string>
+    <string name="seat_signin_username">Tài khoản</string>
+    <string name="seat_signin_copy_username">Sao chép tên đăng nhập</string>
+    <string name="seat_signin_copy_password">Sao chép mật khẩu</string>
+
+    <!-- Error when Android gives no device identifier. -->
+    <string name="seat_error_no_fingerprint">Máy này không cung cấp mã nhận dạng nên không vào nhóm được.</string>
+</resources>
