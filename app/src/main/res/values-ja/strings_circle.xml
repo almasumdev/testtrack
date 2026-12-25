@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used on several Circle pages. -->
+    <string name="circle_kind_live">公開中のアプリ</string>
+    <string name="circle_kind_closed">クローズドテスト</string>
+    <string name="circle_ask_for_feedback">フィードバックを依頼</string>
+    <string name="circle_sign_in">ログイン</string>
+    <string name="circle_reviewer_name">テスター</string>
+    <string name="circle_the_reviewer">テスター</string>
+    <string name="circle_accepted">承認済み</string>
+    <string name="circle_refused">却下</string>
+    <string name="circle_ran_out">期限切れ</string>
+    <string name="circle_given_up">辞退</string>
+    <string name="circle_refused_deciding">却下、運営が判断中</string>
+    <string name="circle_open_on_play">Google Playで%1$sを開く</string>
+    <string name="circle_accept_and_pay">承認して支払う</string>
+    <plurals name="circle_hours">
+        <item quantity="other">%1$d時間</item>
+    </plurals>
+    <string name="circle_step_of">ステップ%1$d/%2$d</string>
+    <string name="circle_first_screenshot">最初のスクリーンショット</string>
+    <string name="circle_first_screenshot_at">最初のスクリーンショット、%1$s</string>
+    <string name="circle_updated">更新済み</string>
+    <string name="circle_updated_at">更新、%1$s</string>
+    <string name="circle_new_when_asked">依頼を受けてPlayで撮り直し</string>
+
+    <!-- The tabs of Circle. -->
+    <string name="circle_tab_feedback">フィードバック</string>
+    <string name="circle_tab_mine">自分の担当</string>
+    <string name="circle_tab_check">確認待ち</string>
+
+    <!-- The Feedback list. -->
+    <string name="circle_loading_content">Circleを読み込み中</string>
+    <string name="circle_feed_ask_note">自分のアプリのフィードバックをもらう</string>
+    <string name="circle_feed_full">今は満員です</string>
+    <string name="circle_feed_live_written">公開中、記述レビュー</string>
+    <string name="circle_feed_live_detailed">公開中、詳しいレビュー</string>
+    <string name="circle_feed_closed_written">クローズドテスト、記述フィードバック</string>
+    <string name="circle_feed_closed_detailed">クローズドテスト、詳しいフィードバック</string>
+    <string name="circle_notify_title">通知をオンにしますか？</string>
+    <string name="circle_notify_body">あなたのアプリにフィードバックが届いたときや、送ったフィードバックが承認されたときにお知らせします。</string>
+    <string name="circle_notify_allow">許可</string>
+    <string name="circle_notify_not_now">後で</string>
+    <string name="circle_feed_offline">Circleを読み込めませんでした</string>
+    <string name="circle_feed_empty_title">今は依頼がありません</string>
+    <string name="circle_feed_empty_body">誰かがアプリのフィードバックを依頼すると、ここに表示されます。自分から依頼することもできます。</string>
+    <string name="circle_proof_picture">証拠として送られたスクリーンショット</string>
+    <string name="circle_your_app">あなたのアプリ</string>
+    <plurals name="circle_snack_closed">
+        <item quantity="other">締め切りました。%1$d tixが戻りました。</item>
+    </plurals>
+    <string name="circle_snack_fixed">完了しました。テスターに知らせました。</string>
+
+    <!-- My reviews tab. -->
+    <string name="circle_mine_signed_out_title">担当したフィードバックはここに表示されます</string>
+    <string name="circle_mine_signed_out_body">ログインするとアプリにフィードバックでき、支払いまでの状況を確認できます。</string>
+    <string name="circle_mine_offline">フィードバックを読み込めませんでした</string>
+    <string name="circle_mine_empty_title">フィードバックはまだありません</string>
+    <string name="circle_mine_empty_body">「フィードバック」タブからアプリを選んでください。引き受けたフィードバックはすべてここで確認できます。</string>
+    <string name="circle_mine_find">フィードバックするアプリを探す</string>
+    <string name="circle_mine_in_progress">対応中</string>
+    <string name="circle_mine_waiting">デベロッパーの確認待ち</string>
+    <string name="circle_mine_history">履歴</string>
+
+    <!-- My reviews tickets. -->
+    <string name="circle_an_app">アプリ</string>
+    <plurals name="circle_next_use_minutes">
+        <item quantity="other">%1$d分間使う</item>
+    </plurals>
+    <string name="circle_next_review_on_play">Playでレビューする</string>
+    <string name="circle_next_feedback_on_play">Playで意見を送る</string>
+    <string name="circle_next_retake">画像を撮り直す</string>
+    <string name="circle_next_paused">停止中：インストール不可</string>
+    <string name="circle_next_install_by">%1$sまでに入れる</string>
+    <string name="circle_next_start_again">やり直して枠を確保</string>
+    <string name="circle_next_no_slots">空き枠なし</string>
+    <string name="circle_next_try_at">%1$sに再試行</string>
+    <string name="circle_next_try_tomorrow">明日もう一度</string>
+    <string name="circle_next_install">Playから入れる</string>
+    <string name="circle_next_opens">%1$sから</string>
+    <string name="circle_next_ready">フィードバックできます</string>
+    <string name="circle_next_use_longer">もう少し使う</string>
+    <string name="circle_next_another_day">別の日にも開く</string>
+    <string name="circle_next_two_days">2日に分けて使う</string>
+    <string name="circle_next_back">%1$sに再開</string>
+    <plurals name="circle_next_use_more">
+        <item quantity="other">あと%1$d分使う</item>
+    </plurals>
+    <string name="circle_with_developer">デベロッパーが確認中</string>
+    <string name="circle_with_you">却下、回答できます</string>
+    <string name="circle_with_team">運営が判断中</string>
+    <string name="circle_note_answer_once">回答は1回だけです</string>
+    <string name="circle_note_answer_in">回答を送りました</string>
+    <string name="circle_note_answer_over">回答期限が過ぎました</string>
+    <string name="circle_note_half">アプリ内送信のため報酬は半額</string>
+    <string name="circle_note_sent_on">%1$sに送信</string>
+    <string name="circle_note_sent">送信済み</string>
+    <string name="circle_history_paid_on">%1$sに支払い</string>
+    <string name="circle_history_paid">支払い済み</string>
+    <string name="circle_history_refused_why">却下。%1$s</string>
+    <string name="circle_history_ran_out_on">%1$sに期限切れ</string>
+    <string name="circle_history_closed">依頼は締め切り</string>
+    <string name="circle_history_closed_on">%1$sに依頼が締め切り</string>
+    <string name="circle_history_given_up_on">%1$sに辞退</string>
+    <plurals name="circle_stub_held">
+        <item quantity="other">保留中、%1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent">
+        <item quantity="other">送信済み、%1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent_half">
+        <item quantity="other">送信済み、%1$d tix（半額）</item>
+    </plurals>
+    <plurals name="circle_stub_paid">
+        <item quantity="other">支払い済み、%1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_to_earn">
+        <item quantity="other">%1$d tix獲得できます</item>
+    </plurals>
+    <plurals name="circle_stub_void_refused">
+        <item quantity="other">却下、支払いなし、%1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_ran_out">
+        <item quantity="other">期限切れ、支払いなし、%1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_closed">
+        <item quantity="other">締め切り、支払いなし、%1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_given_up">
+        <item quantity="other">辞退、支払いなし、%1$d tix</item>
+    </plurals>
+    <string name="circle_stub_word_half">半額</string>
+    <string name="circle_stub_word_earn">獲得予定</string>
+    <plurals name="circle_steps_all_done">
+        <item quantity="other">全%1$dステップ完了</item>
+    </plurals>
+
+    <!-- Refusing a review: the sheet. -->
+    <string name="circle_refuse_title">このフィードバックを却下しますか？</string>
+    <plurals name="circle_refuse_held">
+        <item quantity="other">TestTrack運営が判断するまで、[b]%1$d tix[/b]が保留されます。</item>
+    </plurals>
+    <string name="circle_refuse_info">テスターは[b]%1$s[/b]以内に回答できます。その後、運営が判断します。あなたの主張が認められればtixは戻り、枠が再び空きます。認められなければテスターに支払われ、あなたは最大%2$sを負担します。</string>
+    <string name="circle_refuse_info_title">却下するとどうなるか</string>
+    <string name="circle_refuse_missing">足りなかった点</string>
+    <string name="circle_refuse_what_wrong">問題の内容</string>
+    <string name="circle_refuse_anything_else">その他</string>
+    <string name="circle_refuse_words_hint">簡単に書いてください。テスターにも表示されます。</string>
+    <string name="circle_refuse_optional_hint">任意です。テスターにも表示されます。</string>
+    <string name="circle_refuse_add_picture">スクリーンショットを追加</string>
+    <string name="circle_refuse_change_picture">スクリーンショットを変更</string>
+    <string name="circle_refuse_picture_note">テスターに表示されます。名前とメールアドレスは隠してください。</string>
+    <plurals name="circle_refuse_button">
+        <item quantity="other">却下して%1$d tixを保留</item>
+    </plurals>
+
+    <!-- Checking one review of your app. -->
+    <string name="circle_check_title">フィードバックを確認</string>
+    <string name="circle_check_title_named">%1$sさんのフィードバック</string>
+    <string name="circle_check_pager">%1$d/%2$d</string>
+    <string name="circle_done">完了</string>
+    <plurals name="circle_check_accept_pay">
+        <item quantity="other">承認して%1$d tix支払う</item>
+    </plurals>
+    <string name="circle_check_accept">承認する</string>
+    <string name="circle_check_ask_again">撮り直しを依頼</string>
+    <string name="circle_check_refuse">却下する</string>
+    <plurals name="circle_check_accepted_paid">
+        <item quantity="other">承認済み、%1$d tix支払い</item>
+    </plurals>
+    <string name="circle_check_refused_left">却下、回答期限まで%1$s</string>
+    <string name="circle_check_refused_can_answer">却下、相手は回答できます</string>
+    <plurals name="circle_check_left_pays">
+        <item quantity="other">%1$s、報酬%2$d tix</item>
+    </plurals>
+    <plurals name="circle_pays">
+        <item quantity="other">報酬%1$d tix</item>
+    </plurals>
+    <string name="circle_check_auto_accepts">何もしなければ自動で承認されます。</string>
+    <string name="circle_check_nothing_title">何もしない場合</string>
+    <string name="circle_check_auto_in">[b]%1$s[/b]後に自動で承認され、テスターに支払われます。</string>
+    <string name="circle_check_auto_day">1日後に自動で承認され、テスターに支払われます。</string>
+    <string name="circle_check_refuse_info">却下すると、テスターは[b]%1$s[/b]以内に回答できます。その後TestTrack運営が判断し、認められなかった側が最大[b]%2$s[/b]を支払います。</string>
+    <plurals name="circle_accept_reviewer_gets">
+        <item quantity="other">テスターに%1$d tixが支払われます。</item>
+    </plurals>
+    <plurals name="circle_accept_held_back">
+        <item quantity="other">保留中の%1$d tixは、支払い予定の手数料を引いて戻ります。</item>
+    </plurals>
+    <string name="circle_refused_by_mistake">間違えて却下しましたか？</string>
+    <string name="circle_accept_after_all">やはり承認する</string>
+
+    <!-- The thread on the check page. -->
+    <string name="circle_thread_asked_again">Playで見つかりません。新しいスクリーンショットを送ってください。</string>
+    <plurals name="circle_thread_asked_chars">
+        <item quantity="other">依頼した文字数は%1$d+です</item>
+    </plurals>
+    <string name="circle_thread_no_box">レビュー欄なし、報酬は半額</string>
+    <string name="circle_thread_no_box_more">Playにレビュー欄が表示されなかったため、アプリ内で送られました。支払いは[b]%1$s[/b]で、残りの%2$sは戻ります。</string>
+    <string name="circle_thread_half_pay_title">半額払い</string>
+    <string name="circle_thread_uninstalled">1日以内にアンインストール</string>
+    <string name="circle_thread_uninstalled_more">Googleがレビューを不審に思う可能性があります。自動承認の前に確認してください。</string>
+    <string name="circle_thread_uninstalled_title">なぜ重要か</string>
+    <string name="circle_thread_refused_answer">却下しました。テスターは回答できます</string>
+    <string name="circle_thread_refused_more_left">相手の回答期限まで%1$sです。その後TestTrack運営が判断します。それまで[b]%2$s[/b]が保留されます。</string>
+    <string name="circle_thread_refused_more_once">相手は1回だけ回答できます。その後TestTrack運営が判断します。それまで[b]%1$s[/b]が保留されます。</string>
+    <string name="circle_thread_next_title">このあとの流れ</string>
+    <string name="circle_thread_team_deciding">TestTrack運営が判断中です</string>
+    <string name="circle_thread_held_until">判断が出るまで[b]%1$s[/b]が保留されます。</string>
+    <string name="circle_thread_no_answer_held">テスターは期限内に回答しませんでした。判断が出るまで[b]%1$s[/b]が保留されます。</string>
+    <string name="circle_thread_accepted_paid">承認済み、%1$s支払い</string>
+
+    <!-- What the request asked each reviewer to write. -->
+    <plurals name="circle_needs_characters">
+        <item quantity="other">%1$d文字以上</item>
+    </plurals>
+    <string name="circle_needed_text">文章は%1$s必要でした。</string>
+    <string name="circle_asked_written">記述フィードバック（%1$s）を依頼しました。</string>
+    <string name="circle_asked_detailed">詳しいフィードバック（%1$s）を依頼しました。</string>
+    <string name="circle_feedback_stars">星の評価</string>
+    <string name="circle_feedback_written">記述フィードバック</string>
+    <string name="circle_feedback_detailed">詳しいフィードバック</string>
+
+    <!-- Ask for feedback page. -->
+    <string name="circle_ask_title">フィードバックを依頼</string>
+    <string name="circle_ask_sign_in_title">続行するにはログイン</string>
+    <string name="circle_ask_sign_in_body">ログインの有効期限が切れました。もう一度ログインして依頼を送ってください。</string>
+    <string name="circle_ask_each_has">フィードバック1件の内容</string>
+    <string name="circle_ask_for_testers">テスター向け</string>
+    <string name="circle_ask_optional">任意</string>
+    <string name="circle_ask_look_label">見てほしい点</string>
+    <string name="circle_ask_look_example">例：月の合計は見やすいですか？</string>
+    <string name="circle_ask_loading">依頼ページを読み込み中</string>
+    <string name="circle_level_stars">星のみ</string>
+    <string name="circle_level_written">記述</string>
+    <string name="circle_level_detailed">詳しく</string>
+    <string name="circle_level_line_stars">星の評価だけです。</string>
+    <plurals name="circle_level_line_chars">
+        <item quantity="other">星の評価と%1$d文字以上の文章です。</item>
+    </plurals>
+    <plurals name="circle_level_from">
+        <item quantity="other">%1$d tixから</item>
+    </plurals>
+    <string name="circle_ready_intro">文例を用意すると、テスターはそれを元に書けます。</string>
+    <string name="circle_ready_info">テスターは文例を使わなくてもかまいません。文例は[b]1件につき1人だけ[/b]に届き、そのまま使うことも、直すことも、自分で書くこともできます。</string>
+    <string name="circle_ready_info_title">文例について</string>
+    <string name="circle_ready_label">文例%1$d</string>
+    <plurals name="circle_ready_placeholder">
+        <item quantity="other">%1$d文字以上</item>
+    </plurals>
+    <string name="circle_ready_remove">文例%1$dを削除</string>
+    <string name="circle_ready_over">%1$d件削除してください。文例は依頼するフィードバック1件につき1つまでです。</string>
+    <string name="circle_ready_add">文例を追加</string>
+    <string name="circle_ready_count">%1$d/%2$d</string>
+    <string name="circle_ready_full">依頼するフィードバック1件につき1つまでです。</string>
+    <plurals name="circle_ready_short">
+        <item quantity="other">%1$d文字（%2$d文字以上必要）</item>
+    </plurals>
+    <string name="circle_ready_same">文例%1$dと同じ内容です</string>
+    <string name="circle_ask_where">アプリはどこで試せますか？</string>
+    <string name="circle_ask_where_live">Playで公開中</string>
+    <string name="circle_ask_where_closed">クローズドテスト</string>
+    <string name="circle_track_live">テスターは%1$sあけて2回使い、最初の起動から%2$s後にGoogle Playで評価とレビューを投稿します。</string>
+    <string name="circle_track_google_warning">Googleは報酬付きのレビューを認めておらず、不審なレビューは削除されることがあります。</string>
+    <string name="circle_track_slow_info">そのためレビューは、実際のユーザーのようにゆっくり集まります。依頼するかどうかは[b]あなたの判断[/b]です。</string>
+    <string name="circle_track_slow_title">レビューがゆっくり届く理由</string>
+    <plurals name="circle_track_closed">
+        <item quantity="other">テスターは%1$d分間使ってから、Google Playで非公開フィードバックを送ります。その画面の画像がここに届きます。</item>
+    </plurals>
+    <string name="circle_track_waiting_play">Playの確認待ちです。</string>
+    <string name="circle_track_waiting_info">追加時にGoogle Playから応答がありませんでした。引き続き確認します。</string>
+    <string name="circle_track_waiting_title">Playの確認待ち</string>
+    <string name="circle_track_unchecked">Playでまだ確認されていません。[a]追加方法[/a]</string>
+    <string name="circle_price_total">%1$s、%2$s</string>
+    <plurals name="circle_price_short">
+        <item quantity="other">所持%1$s、あと%2$d tix足りません</item>
+    </plurals>
+    <plurals name="circle_price_have">
+        <item quantity="other">所持%1$d tix</item>
+    </plurals>
+    <string name="circle_open_circle">Circleを開く</string>
+    <string name="circle_price_paid_now">今すぐ支払います。早めに締め切ると、受付中の分のtixは戻ります。</string>
+    <plurals name="circle_hint_short">
+        <item quantity="other">%1$d tix不足</item>
+    </plurals>
+    <string name="circle_hint_ready">文例を修正してください</string>
+    <string name="circle_ask_sign_in_failed">ログインが完了しませんでした。依頼内容は残っています。</string>
+    <string name="circle_ask_no_written">記述と詳しいフィードバックはまだ利用できません。「星のみ」を選んで星の評価を依頼してください。</string>
+    <plurals name="circle_ask_no_custom_count">
+        <item quantity="other">件数の自由指定はまだ利用できません。今は%1$d件を選んでください。</item>
+    </plurals>
+    <plurals name="circle_ask_bad_count">
+        <item quantity="other">この件数はまだ対応していません。%1$d～%2$d件で選んでください。</item>
+    </plurals>
+    <string name="circle_ask_failed">依頼を送信できませんでした。</string>
+    <string name="circle_check_connection">接続を確認してください。</string>
+
+    <!-- One of your own requests for feedback. -->
+    <string name="circle_request_title">あなたの依頼</string>
+    <string name="circle_request_fixed_button">直しました</string>
+    <plurals name="circle_request_close_refund">
+        <item quantity="other">締め切って%1$d tixを戻す</item>
+    </plurals>
+    <string name="circle_request_close">依頼を締め切る</string>
+    <string name="circle_request_done">%2$d件中%1$d件完了</string>
+    <string name="circle_request_closed_chip">締め切り</string>
+    <plurals name="circle_request_open_slots">
+        <item quantity="other">空き%1$d枠</item>
+    </plurals>
+    <plurals name="circle_request_ready_note">
+        <item quantity="other">文例%1$d件。1件につき1人に届き、使うかどうかは自由です。</item>
+    </plurals>
+    <string name="circle_request_reviews">フィードバック</string>
+    <string name="circle_request_none_closed">締め切りまでにフィードバックした人はいませんでした。</string>
+    <string name="circle_request_none_yet">まだありません。引き受ける人が出ると、ここに表示されます。</string>
+    <string name="circle_request_close_title">この依頼を締め切りますか？</string>
+    <string name="circle_request_close_body">新しく引き受けることはできなくなります。対応中のフィードバックは完了できます。</string>
+    <plurals name="circle_request_close_body_refund">
+        <item quantity="other">新しく引き受けることはできなくなります。空き%2$d枠分の%1$sはすぐに戻ります。対応中のフィードバックは完了できます。</item>
+    </plurals>
+    <string name="circle_request_close_confirm">締め切る</string>
+    <string name="circle_request_fixed_title">直しましたか？</string>
+    <string name="circle_request_fixed_body">インストールできなかったテスターに、もう一度試すよう知らせます。</string>
+    <string name="circle_request_fixed_yes">はい、直しました</string>
+    <string name="circle_request_fixed_no">まだです</string>
+    <string name="circle_request_accept_title">やはり承認しますか？</string>
+    <string name="circle_request_a_reviewer">テスター</string>
+    <string name="circle_request_you_said">あなたの理由：%1$s</string>
+
+    <!-- Short status of one review, on a chip. -->
+    <string name="circle_status_in_progress">対応中</string>
+    <string name="circle_status_new_picture">撮り直し待ち</string>
+    <string name="circle_status_on_you">あなたの対応待ち</string>
+    <string name="circle_status_paid_dispute">異議申し立て後に支払い</string>
+    <string name="circle_status_accepted_late">のちに承認</string>
+    <string name="circle_status_their_answer">相手の回答待ち</string>
+    <string name="circle_status_no_picture">撮り直し画像が届かず</string>
+    <string name="circle_status_upheld">却下が確定</string>
+    <string name="circle_text_used">文例を使用</string>
+    <string name="circle_text_changed">文例を編集して使用</string>
+    <string name="circle_text_own">自分の言葉で記入</string>
+
+    <!-- Why a tester could not install an app. -->
+    <string name="circle_install_not_in_group">テスター用リンクで入れない</string>
+    <string name="circle_install_no_button">Playにインストールボタンがない</string>
+    <string name="circle_install_country">自分の国では利用できない</string>
+    <string name="circle_install_phone">自分の端末では利用できない</string>
+    <string name="circle_install_not_found">Playでアプリが見つからない</string>
+    <string name="circle_install_android">新しいAndroidが必要</string>
+    <string name="circle_install_stuck">保留中のまま進まない</string>
+    <string name="circle_install_crashes">起動するとクラッシュする</string>
+    <string name="circle_install_sign_in">ログインできない</string>
+    <string name="circle_install_unavailable">Playで利用できない</string>
+
+    <!-- Messages after deciding a review. -->
+    <string name="circle_snack_accepted">承認しました。%1$sへの支払いが完了しました。</string>
+    <plurals name="circle_snack_refused">
+        <item quantity="other">却下しました。相手は%1$d時間以内に回答でき、その後運営が判断します。</item>
+    </plurals>
+    <plurals name="circle_snack_asked">
+        <item quantity="other">撮り直しを依頼しました。期限は%1$d時間です。</item>
+    </plurals>
+</resources>

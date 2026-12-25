@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by several places on these screens. -->
+    <string name="seat_sign_in">ログイン</string>
+    <string name="seat_take_seat">クルーに参加</string>
+    <string name="seat_waits_in">アプリは%1$sで開始待ちです</string>
+    <string name="seat_waits_in_a_crew">アプリはクルーで開始待ちです</string>
+    <string name="seat_not_enough_for_seat">参加に必要なtixが足りません</string>
+    <string name="seat_copied">コピーしました</string>
+
+    <!-- Open tab, under the crew's name. -->
+    <string name="seat_estimate_none">開始の目安はまだありません</string>
+    <string name="seat_estimate_tonight">今夜0時に開始する見込み</string>
+    <string name="seat_estimate_tomorrow_night">明日の夜0時に開始する見込み</string>
+    <plurals name="seat_estimate_days">
+        <item quantity="other">約%1$d日後に開始する見込み</item>
+    </plurals>
+    <plurals name="seat_estimate_weeks">
+        <item quantity="other">約%1$d週間後に開始する見込み</item>
+    </plurals>
+    <string name="seat_estimate_month">開始は1か月以上先の見込み</string>
+
+    <!-- Open tab, after the crew's name. -->
+    <string name="seat_seats_none">空き枠なし</string>
+    <plurals name="seat_seats_left">
+        <item quantity="other">残り%1$d/%2$d枠</item>
+    </plurals>
+    <string name="seat_open_seats_after_name">、%1$s</string>
+
+    <!-- Open tab, the steps still to do before you can join. -->
+    <string name="seat_step_group">テスターグループに参加</string>
+    <string name="seat_step_app">クローズドテスト中のアプリを追加</string>
+    <string name="seat_step_app_next">アプリを追加</string>
+    <plurals name="seat_step_tix">
+        <item quantity="other">%1$d tixを用意</item>
+    </plurals>
+    <string name="seat_step_tix_next">Circleでtixを貯める</string>
+    <string name="seat_join_before">参加する前に</string>
+    <plurals name="seat_join_steps">
+        <item quantity="other">参加まであと%1$dステップ</item>
+    </plurals>
+    <string name="seat_join_next">次：</string>
+    <string name="seat_join_line_sign_in">アプリのテストに使うGoogleアカウントを使ってください。</string>
+    <string name="seat_join_line_group">グループに参加すると、クルーのほかのアプリをPlayからインストールできます。</string>
+    <string name="seat_join_line_app">テストしてほしいアプリを、この端末かPlayから追加します。クローズドテスト中である必要があります。</string>
+    <string name="seat_join_line_tix">参加には[b]%1$s[/b]が必要です。所持は[b]%2$d[/b]です。足りない分はCircleでアプリにフィードバックすると貯まります。</string>
+
+    <!-- Open tab, the row asking for two Android permissions. -->
+    <string name="seat_open_first_night">初日の前に</string>
+    <string name="seat_open_allow_line">使用状況へのアクセスとタイマーを許可</string>
+    <string name="seat_open_allow">許可</string>
+
+    <!-- Open tab, the crew card. -->
+    <string name="seat_open_in_crew">このクルーに参加中です</string>
+    <string name="seat_open_in_lobby">ロビーで確認</string>
+    <string name="seat_open_another_later">満員になったら次も参加できます</string>
+    <string name="seat_open_waiting">アプリは開始待ちです</string>
+    <string name="seat_take_seat_start">参加して新しく始める</string>
+    <string name="seat_open_no_crew">募集中のクルーはありません</string>
+    <string name="seat_open_new_crew">参加すると新しいクルーができます</string>
+
+    <!-- What a seat costs and what comes back. -->
+    <string name="seat_terms_info_alt">詳細</string>
+    <plurals name="seat_terms_cost">
+        <item quantity="other">[i]参加には[b]%1$d tix[/b]かかります。次の場合は%1$d tixがすべて戻ります：</item>
+    </plurals>
+    <string name="seat_terms_leave">[b]途中で抜ける：[/b]クルーが満員になる前にアプリを外す。</string>
+    <string name="seat_terms_finish">[b]最後まで続ける：[/b]期間が終わるまで毎日、リストのアプリをすべて開く。</string>
+    <plurals name="seat_terms_start">
+        <item quantity="other">[b]開始：[/b]%1$d個すべてのアプリが参加を確認されると、現地時間の午前0時に始まります。</item>
+    </plurals>
+
+    <!-- Open tab guide: what a crew is. -->
+    <string name="seat_guide_what">クルーとは</string>
+    <plurals name="seat_guide_developers">
+        <item quantity="other">デベロッパー%1$d人</item>
+    </plurals>
+    <string name="seat_guide_story">[b]%1$s[/b]がアプリを持ち寄り、[b]%2$s毎日[/b]お互いのアプリを開きます。全員に実機を使う本物のテスターがつきます。</string>
+    <plurals name="seat_guide_testers">
+        <item quantity="other">テスター%1$d人</item>
+    </plurals>
+    <string name="seat_guide_google">Googleは製品版の前に、%1$sと%2$sのテストを求めています。クルーは%3$d人なので、数人抜けても条件を満たせます。</string>
+
+    <!-- Open tab guide: four steps. -->
+    <string name="seat_guide_how">流れ</string>
+    <string name="seat_guide_fill">メンバーが集まる</string>
+    <string name="seat_guide_fill_line">%1$d人揃うまでロビーで待ちます</string>
+    <string name="seat_guide_install">ほかの%1$d個を入れる</string>
+    <string name="seat_guide_install_line">募集中にPlayから</string>
+    <string name="seat_guide_open">毎日開く</string>
+    <plurals name="seat_seconds">
+        <item quantity="other">%1$d秒</item>
+    </plurals>
+    <string name="seat_guide_open_line">各%1$sずつ、%2$s</string>
+    <string name="seat_guide_apply">製品版を申請</string>
+    <string name="seat_guide_apply_line">テスターが揃いました</string>
+
+    <!-- Rules card: six small tiles. -->
+    <string name="seat_rules_heading">ルール</string>
+    <plurals name="seat_fact_apps">
+        <item quantity="other">個</item>
+    </plurals>
+    <string name="seat_fact_apps_label">クルーのアプリ</string>
+    <plurals name="seat_fact_nights">
+        <item quantity="other">日間</item>
+    </plurals>
+    <string name="seat_fact_nights_label">自分の0時から</string>
+    <plurals name="seat_fact_tix">
+        <item quantity="other">tix</item>
+    </plurals>
+    <string name="seat_fact_tix_label">参加費</string>
+    <string name="seat_fact_seconds">秒</string>
+    <string name="seat_fact_seconds_label">各アプリを毎日</string>
+    <string name="seat_fact_feedback_label">Playで意見を送る期限</string>
+    <plurals name="seat_fact_misses">
+        <item quantity="other">日</item>
+    </plurals>
+    <string name="seat_fact_misses_label">連続未達成で脱退</string>
+    <string name="seat_rules_less">閉じる</string>
+    <string name="seat_rules_all">すべてのルール</string>
+
+    <!-- Full rules: the run. -->
+    <string name="seat_rules_run">テスト期間</string>
+    <plurals name="seat_rule_starts">
+        <item quantity="other">[b]%1$d[/b]個すべてのアプリが参加を確認されたあと、各メンバーの最初の午前0時に始まります。1日は現地時間の0時から0時までです。</item>
+    </plurals>
+    <string name="seat_rule_sent_back">アプリが差し戻されると、クルーは募集中に戻ります。</string>
+
+    <!-- Full rules: each night. -->
+    <string name="seat_rules_night">毎日のルール</string>
+    <plurals name="seat_rule_open">
+        <item quantity="other">各アプリは[b]%1$d[/b]秒間開きます。[b]%2$d[/b]秒以上の表示と画面の画像があればカウントされます。</item>
+    </plurals>
+    <string name="seat_rule_play_only">カウントされるのはGoogle Playからのインストールだけです。ほかの入手先のものは対象外です。</string>
+    <plurals name="seat_rule_old_version">
+        <item quantity="other">アプリの持ち主が更新を知らせてから[b]%1$d[/b]時間後、古いバージョンはカウントされなくなります。</item>
+    </plurals>
+    <string name="seat_rule_feedback">[b]%1$d[/b]日目までに各アプリの非公開フィードバックをPlayで送ってください。送るまで、そのアプリを開いてもカウントされません。</string>
+
+    <!-- Full rules: missed days. -->
+    <string name="seat_rules_missed">未達成の日</string>
+    <plurals name="seat_rule_missed_day">
+        <item quantity="other">数えるのはその日に開く必要があったアプリだけです。[b]%1$d[/b]個以上開かなかった日、または1つも開かなかった日は未達成になります。</item>
+    </plurals>
+    <plurals name="seat_rule_warning">
+        <item quantity="other">未達成が[b]1日[/b]なら警告です。[b]%1$d[/b]日続くと、アプリがクルーから外れます。</item>
+    </plurals>
+
+    <!-- Full rules: the seat's price and when it comes back. -->
+    <plurals name="seat_rules_tix">
+        <item quantity="other">支払った%1$d tix</item>
+    </plurals>
+    <string name="seat_rule_back_leave">募集中に抜けると全額戻ります。</string>
+    <plurals name="seat_rule_back_reports">
+        <item quantity="other">開始前に[b]%1$d[/b]人のメンバーがインストールできないと報告すると全額戻ります。</item>
+    </plurals>
+    <string name="seat_rule_back_check">Playの確認に失敗した場合や、確認できる前にクルーが始まった場合は全額戻ります。</string>
+    <string name="seat_rule_back_team">開始前に運営がアプリを外した場合は全額戻ります。</string>
+    <string name="seat_rule_back_finish">最後まで毎日、リストのアプリをすべて開くと全額戻ります。</string>
+    <string name="seat_rule_kept">それ以外の場合は戻りません。リストのアプリを1日でも1つ開き忘れると対象外です。</string>
+
+    <!-- Crew page. -->
+    <string name="seat_crews_not_loaded">クルーを読み込めませんでした</string>
+
+    <!-- Report dialog. -->
+    <string name="seat_report_title_install">%1$sをインストールできませんでしたか？</string>
+    <string name="seat_report_title">%1$sを報告しますか？</string>
+    <string name="seat_report_unnamed">%1$sさんに届くのは内容だけで、名前は表示されません。</string>
+    <string name="seat_report_two_members">2人から同じ報告があると、修正のため差し戻されます。</string>
+    <string name="seat_report_volunteer_night">今日は開かなくても大丈夫ですが、アプリを1つも開かないと脱退になります。</string>
+    <string name="seat_report_night_off">開けない場合、今日の分は未達成の扱いになりません。</string>
+    <plurals name="seat_report_sends_back">
+        <item quantity="other">報告が%1$d件あると、修正のため差し戻されます。開始後も動かない場合は、その日にもう一度報告してください。</item>
+    </plurals>
+    <plurals name="seat_report_volunteer_limit">
+        <item quantity="other">1日に%1$d個を超えるアプリを報告すると、tixはもらえません。</item>
+    </plurals>
+    <string name="seat_report_send">送信</string>
+    <string name="seat_report_confirm">報告</string>
+    <string name="seat_report_reason">問題の内容</string>
+    <string name="seat_report_details">詳細</string>
+    <string name="seat_report_details_hint">修正に役立つことを書いてください</string>
+    <string name="seat_report_optional">任意</string>
+
+    <!-- Run tab. -->
+    <string name="seat_run_signed_out_title">ログインして今日のアプリを確認</string>
+    <string name="seat_run_signed_out_line">クルーに参加すると、ここから14日間のテストが1日ずつ始まります。</string>
+    <string name="seat_run_none_title">進行中のクルーはありません</string>
+    <string name="seat_run_none_line">参加中のクルーが満員になると、その夜0時から始まり、開くアプリがここに表示されます。</string>
+    <string name="seat_run_yours">進行中のクルー</string>
+
+    <!-- Lobby tab. -->
+    <string name="seat_lobby_signed_out_title">ログインしてクルーを確認</string>
+    <string name="seat_lobby_signed_out_line">参加したクルーは、15個のアプリが揃うまでここで待ちます。</string>
+    <string name="seat_lobby_none_title">開始待ちのクルーはありません</string>
+    <string name="seat_lobby_none_line">募集中のクルーにアプリを入れると、満員になるまでここに表示されます。</string>
+    <string name="seat_lobby_again">アプリをもう一度入れる</string>
+
+    <!-- Record tab. -->
+    <string name="seat_record_signed_out_title">ログインして記録を確認</string>
+    <string name="seat_record_signed_out_line">最終日が終わったクルーはここに移り、ずっと残ります。</string>
+    <string name="seat_record_not_loaded">記録を読み込めませんでした</string>
+    <string name="seat_record_none_title">終了したクルーはまだありません</string>
+    <string name="seat_record_none_line">最終日が終わったクルーはここに移り、残ります。</string>
+    <string name="seat_record_see_open">募集中のクルーを見る</string>
+    <string name="seat_record_volunteering">ボランティア参加</string>
+
+    <!-- Sheet where you pick the app. -->
+    <string name="seat_sheet_title">どのアプリで参加しますか？</string>
+    <string name="seat_sheet_getting">アプリを取得しています。</string>
+    <string name="seat_sheet_load_failed">アプリを読み込めませんでした。</string>
+    <string name="seat_sheet_no_apps">まだアプリを追加していません。</string>
+    <string name="seat_sheet_in_crew">%1$sに参加します</string>
+    <string name="seat_sheet_new_crew">新しいクルーを始める</string>
+    <string name="seat_sheet_offline">接続を確認して、もう一度お試しください。</string>
+    <string name="seat_sheet_add_first">テストしてほしいアプリを追加してください。Playのクローズドテストが必要です。</string>
+    <string name="seat_sheet_blocked">今は参加できないアプリ</string>
+    <string name="seat_sheet_add_new">新しいアプリを追加</string>
+
+    <!-- Take a seat page. -->
+    <string name="seat_page_title">クルーに参加</string>
+    <string name="seat_page_app_failed">アプリを読み込めませんでした</string>
+    <string name="seat_page_loading">参加ページを読み込み中</string>
+    <string name="seat_head_rename">クルーに表示する名前を変更</string>
+    <string name="seat_head_save">名前を保存</string>
+
+    <!-- Take a seat page: details. -->
+    <string name="seat_details_heading">参加の詳細</string>
+    <plurals name="seat_details_short">
+        <item quantity="other">%1$d tix不足</item>
+    </plurals>
+    <string name="seat_details_not_enough">tixが足りません</string>
+    <string name="seat_details_refused">参加できませんでした</string>
+    <string name="seat_details_wait_next">そのクルーが満員になれば、次に参加できます。</string>
+    <string name="seat_details_open_crew">クルーを開く</string>
+    <string name="seat_details_held">%1$sを%2$sに戻すよう依頼中です。運営の回答後に新しく参加できます。</string>
+    <string name="seat_details_group_added">テスターグループ追加済み</string>
+    <string name="seat_details_group_seen">Playでグループにアプリが表示されます</string>
+    <string name="seat_take_seat_in">%1$sに参加</string>
+    <plurals name="seat_price_title">
+        <item quantity="other">参加費は%1$d tixです</item>
+    </plurals>
+    <plurals name="seat_price_have">
+        <item quantity="other">所持%1$d tix</item>
+    </plurals>
+    <string name="seat_price_have_short">所持%1$s、あと%2$d tix足りません</string>
+    <string name="seat_price_open_circle">Circleを開く</string>
+    <plurals name="seat_price_back">
+        <item quantity="other">募集中に外すか、最後まで毎日すべてのアプリを開くと、[b]%1$d tix[/b]が全額戻ります。</item>
+    </plurals>
+    <string name="seat_price_open_others">ほかの%1$sを%2$s毎日開き、相手もあなたのアプリを開きます。</string>
+    <plurals name="seat_price_other_apps">
+        <item quantity="other">[b]%1$d[/b]個のアプリ</item>
+    </plurals>
+    <plurals name="seat_price_days">
+        <item quantity="other">[b]%1$d[/b]日間</item>
+    </plurals>
+    <plurals name="seat_price_nightly">
+        <item quantity="other">参加すると、1日に開くアプリは[b]%1$d[/b]個になります。</item>
+    </plurals>
+
+    <!-- Picking an app: why it cannot take a seat. -->
+    <string name="seat_block_live">Playで公開中のため参加できません</string>
+    <string name="seat_block_waits">%1$sで開始待ち</string>
+    <string name="seat_block_waits_own">参加中のクルーで開始待ち</string>
+    <string name="seat_block_appeal">%1$sから除外、異議申し立て中</string>
+    <string name="seat_block_appeal_own">クルーから除外、異議申し立て中</string>
+    <string name="seat_need_group">クローズドテストにグループを追加</string>
+    <string name="seat_need_ready">参加できます</string>
+
+    <!-- Two boxes to tick on the Take a seat page. -->
+    <string name="seat_box_countries">すべての国で配信している</string>
+    <string name="seat_box_devices">端末を制限していない</string>
+    <string name="seat_box_countries_why">ほかの国のメンバーがインストールできません。2人から報告されると枠を失います。</string>
+    <string name="seat_box_devices_why">除外した端末のメンバーがインストールできません。2人から報告されると枠を失います。</string>
+    <string name="seat_box_countries_how">Play Consoleで[b]クローズドテスト[/b]、[b]国 / 地域[/b]の順に開き、すべての国を追加します。</string>
+    <string name="seat_box_devices_how">Play Consoleで[b]デバイス カタログ[/b]を開き、除外した端末を解除します。</string>
+
+    <!-- The one line over the Take a seat button. -->
+    <string name="seat_hint_checking">クルーと同じ見え方でPlayを確認中</string>
+    <string name="seat_hint_not_shown">Playでまだグループに表示されていません</string>
+    <string name="seat_hint_verify">先にテスターグループを確認してください</string>
+    <string name="seat_hint_name">クルーに表示する名前を入力してください</string>
+    <string name="seat_hint_username">テスト用のユーザー名を入力してください</string>
+    <string name="seat_hint_password">テスト用のパスワードを入力してください</string>
+    <plurals name="seat_hint_more_tix">
+        <item quantity="other">tixがあと%1$d足りません</item>
+    </plurals>
+    <string name="seat_hint_appeal">異議申し立てへの運営の回答をお待ちください</string>
+    <string name="seat_hint_boxes">Play Consoleの項目を2つともチェック</string>
+    <plurals name="seat_hint_take">
+        <item quantity="other">所持%2$d tixから%1$d tix使います</item>
+    </plurals>
+    <plurals name="seat_hint_take_balance">
+        <item quantity="other">残高から%1$d tix使います</item>
+    </plurals>
+
+    <!-- Under the testers group address. -->
+    <string name="seat_check_stock">Playでまだグループに表示されていません。新しいリリースが反映されるまで数時間かかることがあります。</string>
+    <string name="seat_check_stock_at">%1$sに確認：Playでまだグループに表示されていません。新しいリリースが反映されるまで数時間かかることがあります。</string>
+    <string name="seat_ago_now">たった今</string>
+    <plurals name="seat_ago_minutes">
+        <item quantity="other">%1$d分前</item>
+    </plurals>
+    <plurals name="seat_ago_hours">
+        <item quantity="other">%1$d時間前</item>
+    </plurals>
+    <plurals name="seat_ago_days">
+        <item quantity="other">%1$d日前</item>
+    </plurals>
+
+    <!-- Take a seat page: the testers group. -->
+    <string name="seat_group_asking">Playに確認中</string>
+    <string name="seat_group_again">再確認</string>
+    <string name="seat_group_verify">Playで確認</string>
+    <string name="seat_group_heading">テスターグループ</string>
+    <string name="seat_group_not_shown">Playでまだグループにアプリが表示されていません</string>
+    <string name="seat_group_how">追加方法</string>
+    <string name="seat_group_copy_action">テスターグループのアドレスをコピー</string>
+    <string name="seat_group_address">テスターグループのアドレス</string>
+    <string name="seat_group_copy">アドレスをコピー</string>
+
+    <!-- Take a seat page: the last part before the button. -->
+    <string name="seat_confirm_heading">送信する前に</string>
+    <string name="seat_confirm_line">どちらもPlay Consoleで設定します。メンバー全員がインストールするために必要です。</string>
+
+    <!-- Sign-in details of the app. -->
+    <string name="seat_signin_question">アプリにログインは必要ですか？</string>
+    <string name="seat_signin_no">ログイン不要</string>
+    <string name="seat_signin_yes">ログイン必要</string>
+    <string name="seat_signin_why">Play Consoleの「アプリのアクセス権」と同じように、クルーが使えるテスト用アカウントを入力します。14人のテスターに表示されるので、自分のアカウントは使わないでください。</string>
+    <string name="seat_signin_user_field">ユーザー名、メール、電話番号</string>
+    <string name="seat_signin_password">パスワード</string>
+    <string name="seat_signin_password_hint">テスト用アカウントのパスワード</string>
+    <string name="seat_signin_also">その他の必要事項（任意）</string>
+    <string name="seat_signin_also_hint">ワンタイムコードや、スキップする画面など</string>
+    <string name="seat_signin_username">ユーザー名</string>
+    <string name="seat_signin_copy_username">ユーザー名をコピー</string>
+    <string name="seat_signin_copy_password">パスワードをコピー</string>
+
+    <!-- Error when Android gives no device identifier. -->
+    <string name="seat_error_no_fingerprint">この端末は識別情報を取得できないため、クルーに参加できません。</string>
+</resources>

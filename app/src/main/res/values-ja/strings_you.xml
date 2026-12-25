@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used by more than one screen here. -->
+    <string name="you_action_sign_in">ログイン</string>
+    <string name="you_action_sign_out">ログアウト</string>
+    <string name="you_action_not_now">後で</string>
+    <string name="you_action_send_feedback">フィードバックを送る</string>
+    <string name="you_edit_profile">プロフィールを編集</string>
+    <string name="you_rating_question">TestTrackはいかがですか？</string>
+    <string name="you_invite_title">デベロッパーを招待</string>
+
+    <!-- Bottom bar. -->
+    <string name="you_tab_crew">クルー</string>
+    <string name="you_tab_apps">マイアプリ</string>
+    <string name="you_tab_you">自分</string>
+    <plurals name="you_tab_to_do">
+        <item quantity="other">%1$s、未対応%2$d件</item>
+    </plurals>
+    <string name="you_back_again_to_leave">もう一度「戻る」を押すと終了します。</string>
+
+    <!-- The Add button and its menu. -->
+    <string name="you_add_menu_title">追加</string>
+    <string name="you_add_menu_open">追加メニューを開く</string>
+    <string name="you_add_menu_close">追加メニューを閉じる</string>
+    <string name="you_add_feedback">意見を募集</string>
+    <string name="you_add_app">アプリ追加</string>
+    <string name="you_add_take_seat">クルー参加</string>
+    <string name="you_add_feedback_description">フィードバックを依頼</string>
+    <string name="you_add_app_description">アプリを追加</string>
+    <string name="you_add_take_seat_description">クルーに参加</string>
+
+    <!-- The header over every tab. -->
+    <string name="you_badge_sign_in">TestTrackにログイン</string>
+    <string name="you_badge_robot">TestTrackのロボット</string>
+    <string name="you_badge_level">レベル%1$d、経験値%3$d中%2$d</string>
+    <string name="you_hud_level">レベル%1$d</string>
+    <string name="you_hud_filling">%1$sが募集中</string>
+    <string name="you_hud_exp_to_level">レベル%2$dまであと%1$d EXP</string>
+    <string name="you_hud_exp">%1$d EXP</string>
+    <string name="you_hud_signed_in">ログイン中</string>
+    <plurals name="you_hud_seats_taken">
+        <item quantity="other">%2$d枠中%1$d枠が参加済み</item>
+    </plurals>
+    <string name="you_hud_open_you">自分のページを開く</string>
+    <plurals name="you_hud_tix">
+        <item quantity="other">%1$s tix</item>
+    </plurals>
+    <string name="you_hud_tix_loading">tix残高を読み込み中</string>
+
+    <!-- The You page. -->
+    <string name="you_record_heading">あなたの記録</string>
+    <string name="you_record_failed">記録を読み込めませんでした</string>
+    <string name="you_signed_out_title">ログインしてプロフィールを表示</string>
+    <string name="you_signed_out_body">ポイント、ランキングの順位、起動したアプリの記録が残ります。</string>
+    <string name="you_sign_out_title">ログアウトしますか？</string>
+    <string name="you_sign_out_body">クルー、フィードバック、tixはアカウントに残ります。</string>
+    <string name="you_member_since">%1$sから</string>
+    <string name="you_local_time">%1$s時間</string>
+
+    <!-- The figures on the You page. -->
+    <string name="you_record_new">新規</string>
+    <string name="you_record_rank">順位</string>
+    <string name="you_record_not_ranked">順位はまだありません</string>
+    <string name="you_record_ranks_later">ランキングは今後のアップデートで戻ります。</string>
+    <string name="you_record_points">ポイント</string>
+    <plurals name="you_record_apps_opened">
+        <item quantity="other">起動したアプリ</item>
+    </plurals>
+    <plurals name="you_record_reviews_accepted">
+        <item quantity="other">承認されたフィードバック</item>
+    </plurals>
+    <plurals name="you_record_crews_running">
+        <item quantity="other">進行中のクルー</item>
+    </plurals>
+    <string name="you_record_apps_opened_loading">起動したアプリ</string>
+    <string name="you_record_reviews_accepted_loading">承認されたフィードバック</string>
+    <string name="you_record_crews_running_loading">進行中のクルー</string>
+    <string name="you_record_apps_a_night">1日のアプリ数</string>
+    <string name="you_record_empty">クルーのアプリを開くか、Circleでフィードバックが承認されると、ここに数字が入ります。</string>
+    <string name="you_record_loading">記録を読み込み中</string>
+
+    <!-- Edit profile dialog. -->
+    <string name="you_edit_name">名前</string>
+    <string name="you_edit_name_example">はると</string>
+    <string name="you_edit_name_only_spaces">空白だけになっています。</string>
+    <string name="you_edit_name_hint">全員に表示されます。好きな名前でOKです。</string>
+    <string name="you_edit_save">保存</string>
+    <string name="you_edit_saving">保存中</string>
+    <string name="you_edit_saving_photo">写真を保存中</string>
+    <string name="you_edit_change_photo">写真を変更</string>
+    <string name="you_edit_add_photo">写真を追加</string>
+    <string name="you_edit_from_gallery">ギャラリーから</string>
+    <string name="you_edit_unreachable">TestTrackに接続できませんでした。接続を確認してください。</string>
+
+    <!-- Settings on the You page. -->
+    <string name="you_settings_testing">テスト</string>
+    <string name="you_settings_appearance">表示</string>
+    <string name="you_settings_support">サポート</string>
+    <string name="you_settings_account">アカウント</string>
+    <string name="you_theme_title">テーマ</string>
+    <string name="you_theme_system">システム</string>
+    <string name="you_theme_light">ライト</string>
+    <string name="you_theme_dark">ダーク</string>
+    <string name="you_group_title">テスターグループ</string>
+    <string name="you_group_joined_line">持ち主があなたをテストに追加できます</string>
+    <string name="you_group_join_line">参加すると持ち主が追加できます</string>
+    <string name="you_group_joined">参加済み</string>
+    <string name="you_group_join">参加</string>
+    <string name="you_notifications_title">通知</string>
+    <string name="you_notifications_on_line">クルーの情報とリマインダー</string>
+    <string name="you_notifications_off_line">クルーの情報もリマインダーも届きません</string>
+    <string name="you_notifications_on">オン</string>
+    <string name="you_notifications_turn_on">オンにする</string>
+    <string name="you_about_row_title">TestTrackについて</string>
+    <string name="you_about_row_line">開発者とほかのアプリ</string>
+    <string name="you_rate_row_line">Google Playで星5の評価をお願いします</string>
+    <string name="you_rate_row_stars">Google Playで[b]★★★★★[/b]の評価をお願いします</string>
+    <string name="you_invite_row_share">ほかのデベロッパーに共有</string>
+    <string name="you_feedback_row_line">不具合や、足りない機能</string>
+    <string name="you_account_edit_line">名前と写真</string>
+    <string name="you_account_blocked">ブロックしたメンバー</string>
+    <string name="you_account_blocked_line">クルーチャットで非表示にした人</string>
+    <string name="you_account_delete">アカウント削除を依頼</string>
+    <string name="you_account_delete_line">削除されるものと残るもの</string>
+
+    <!-- The app update row. -->
+    <string name="you_update_version">バージョン%1$s</string>
+    <string name="you_update_available">更新があります</string>
+    <string name="you_update_new_tag">NEW</string>
+    <string name="you_update_ready">ダウンロードできます</string>
+    <string name="you_update_downloading">ダウンロード中</string>
+    <string name="you_update_restart_to_finish">再起動して更新を完了</string>
+    <string name="you_update_action">更新</string>
+    <string name="you_update_restart">再起動</string>
+
+    <!-- About page. -->
+    <string name="you_about_title">情報</string>
+    <string name="you_about_line">お互いのアプリを14日間開いてPlayのクローズドテストを突破し、本物のフィードバックをtixでやり取りできます。</string>
+    <string name="you_about_maker_role">EazyVerse Studioのモバイルアプリ開発者</string>
+    <string name="you_about_studio_pitch">AndroidとiOSのモバイルアプリを設計、開発しています。TestTrackもその1つで、Google Playにはほかのアプリもあります。作りたいアプリがあれば、ぜひ聞かせてください。</string>
+    <string name="you_about_start_project">開発を依頼</string>
+    <string name="you_about_more_apps">Google Playのほかのアプリ</string>
+    <string name="you_about_privacy">プライバシー</string>
+    <string name="you_about_terms">利用規約</string>
+
+    <!-- About page: the community block. -->
+    <string name="you_community_title">コミュニティに参加</string>
+    <string name="you_community_whatsapp_group">WhatsAppグループ</string>
+    <string name="you_community_whatsapp_channel">WhatsAppチャンネル</string>
+    <string name="you_community_website">ウェブサイト</string>
+    <string name="you_community_facebook_group">Facebookグループ</string>
+    <string name="you_community_line_one">%1$sができます。</string>
+    <string name="you_community_line_two">%1$sや%2$sができます。</string>
+    <string name="you_community_line_more">%1$s、%2$sができます。</string>
+    <string name="you_community_use_ask">メンバーへの質問</string>
+    <string name="you_community_use_ask_first">メンバーへの質問</string>
+    <string name="you_community_use_news">チャンネルでの情報チェック</string>
+    <string name="you_community_use_news_first">チャンネルでの情報チェック</string>
+    <string name="you_community_use_visit">ウェブサイトの閲覧</string>
+    <string name="you_community_use_visit_first">ウェブサイトの閲覧</string>
+    <string name="you_community_use_code">コードの閲覧</string>
+    <string name="you_community_use_code_first">コードの閲覧</string>
+    <string name="you_community_use_videos">動画の視聴</string>
+    <string name="you_community_use_videos_first">動画の視聴</string>
+
+    <!-- Asking for a rating. -->
+    <string name="you_rating_body">Google Playで評価をお願いします。</string>
+    <string name="you_rating_never">今後表示しない</string>
+    <string name="you_feedback_title">改善点を教えてください</string>
+    <string name="you_feedback_body">すべてのメッセージに目を通しています。</string>
+    <string name="you_mail_chooser">送信に使うアプリ</string>
+
+    <!-- What a member shares with friends. -->
+    <string name="you_invite_text_reward">TestTrackで、ほかのデベロッパーとGoogle Playのクローズドテストをしています。このリンクから参加して最初のクルーを終えると、%1$sもらえます：%2$s</string>
+    <string name="you_invite_text_plain">TestTrackで、ほかのデベロッパーとGoogle Playのクローズドテストをしています。こちらから入手できます：%1$s</string>
+    <string name="you_invite_link_failed">招待リンクを読み込めませんでした。もう一度お試しください。</string>
+
+    <!-- Invite a developer. -->
+    <string name="you_invite_row_line">2人とも%1$sもらえます</string>
+    <string name="you_invite_term_share">TestTrackを初めて使うデベロッパーにリンクを共有してください。</string>
+    <plurals name="you_invite_term_join">
+        <item quantity="other">相手が新しい端末で登録し、%1$d日以内に最初のクルーに参加します。</item>
+    </plurals>
+    <string name="you_invite_term_pay">そのクルーが相手のアプリを残したまま終了すると、2人とも%1$sもらえます。</string>
+
+    <!-- Invite a developer: the page. -->
+    <string name="you_invites_failed">招待を読み込めませんでした</string>
+    <string name="you_invites_share">リンクを共有</string>
+    <string name="you_invites_people">招待した人</string>
+    <string name="you_invites_loading">招待を読み込み中</string>
+    <string name="you_invites_empty_title">まだいません</string>
+    <string name="you_invites_empty_body">あなたのリンクから登録したデベロッパーがここに表示されます。</string>
+    <string name="you_invites_newest">新しい順に50人を表示しています。</string>
+    <string name="you_invites_terms">招待の仕組み</string>
+    <string name="you_invites_earned">招待で獲得</string>
+    <string name="you_invites_invited">招待した人数</string>
+    <string name="you_invites_deleted_account">削除されたアカウント</string>
+    <string name="you_invites_no_name">デベロッパー</string>
+
+    <!-- One line under each invited person's name. -->
+    <string name="you_invited_waiting">[b]クルー参加待ち[/b]</string>
+    <string name="you_invited_waiting_last_day">[b]クルー参加待ち[/b]、今日が期限</string>
+    <plurals name="you_invited_waiting_days">
+        <item quantity="other">[b]クルー参加待ち[/b]、あと%1$d日</item>
+    </plurals>
+    <string name="you_invited_in_crew">[b]クルー参加中[/b]</string>
+    <string name="you_invited_in_crew_day">[b]クルー参加中[/b]、%2$d日中%1$d日目</string>
+    <string name="you_invited_paid">[b]支払い済み[/b]。%1$s獲得しました</string>
+    <string name="you_invited_them_only">[b]相手だけがtixを獲得[/b]</string>
+    <string name="you_invited_not_finished">[b]クルーを完了できず[/b]</string>
+    <plurals name="you_invited_expired">
+        <item quantity="other">[b]期限切れ[/b]。%1$d日以内にクルー参加なし</item>
+    </plurals>
+    <string name="you_invited_not_counted">[b]対象外[/b]。tixは支払われません</string>
+    <string name="you_invited_gone">[b]TestTrackを退会[/b]</string>
+    <string name="you_invited_other">[b]あなたのリンクから参加[/b]</string>
+
+    <!-- Ranks. -->
+    <string name="you_ranks_standings">ランキング</string>
+    <string name="you_ranks_top">上位%1$d人</string>
+    <string name="you_ranks_you">自分</string>
+    <string name="you_ranks_not_on_board">まだランク外です</string>
+    <string name="you_ranks_jump">移動</string>
+    <string name="you_ranks_points_unit">pt</string>
+    <plurals name="you_ranks_apps_opened">
+        <item quantity="other">アプリ%1$d個起動</item>
+    </plurals>
+    <string name="you_ranks_work_both">%1$s、%2$s</string>
+    <string name="you_ranks_failed">ランキングを読み込めませんでした</string>
+    <string name="you_ranks_empty_title">まだ誰も始めていません</string>
+    <string name="you_ranks_empty_body">クルーのアプリを開くか、Circleでフィードバックが承認されると、一番乗りになれます。</string>
+    <string name="you_ranks_loading">ランキングを読み込み中</string>
+
+    <!-- Parts used on many screens. -->
+    <string name="you_offline_body">接続を確認して、もう一度お試しください。</string>
+    <string name="you_dialog_warning">"警告："</string>
+    <string name="you_dropdown_choose">選択してください</string>
+    <string name="you_more_about">詳しく見る</string>
+    <string name="you_password_show">パスワードを表示</string>
+    <string name="you_password_hide">パスワードを非表示</string>
+    <plurals name="you_segment_waiting">
+        <item quantity="other">%1$d件待ち</item>
+    </plurals>
+    <string name="you_segment_new_chat">新着チャット</string>
+    <string name="you_ticket_yours">自分</string>
+    <plurals name="you_kit_stars">
+        <item quantity="other">星%1$d</item>
+    </plurals>
+</resources>

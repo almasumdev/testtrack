@@ -66,6 +66,24 @@ English label (「Open all」, 「Record」, 「Circle」). Use the Japanese lab
 | retry | 再試行 on the button | リトライ: developers only. やり直す: may sound like starting over | [Android Settings, ja][aosp-set] |
 | test logins | テスト用のログイン情報 | テストログイン: reads as trying to log in | House choice |
 
+## Terms added with the app strings
+
+All house choices unless noted.
+
+| English | Use | Note |
+|---|---|---|
+| tabs Open, Lobby, Run, Record | 募集中, ロビー, 進行中, 記録 | |
+| Open all, Run all | すべて開く | one word for both |
+| ready review | 文例 | a text the owner writes for testers |
+| slot (review) | 枠 | same as seat |
+| let off | 免除 | |
+| down tonight | 今日は停止 | |
+| round (nightly opening) | 起動 | no separate noun |
+| no penalty (nothing counts against you) | ペナルティはありません | |
+| Play review (public) | レビュー | in-app feedback and closed tests stay フィードバック |
+| narrow step chips (Install, Feedback) | 入手, 意見 | where インストール or フィードバック would not fit |
+| Send private feedback (Play button) | 「非公開のフィードバックを送信」 | check against the Japanese Play Store |
+
 ## Voice
 
 **One politeness level: です・ます.** Everywhere: listing, screens, notifications, mail. No だ・である in
