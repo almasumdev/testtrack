@@ -3,57 +3,61 @@
 ## Title
 
 ```
-12 Testçi, 14 Gün: TestTrack
+Kapalı Test Takası: TestTrack
 ```
 
 ## Short description
 
 ```
-Kapalı test topluluğu: uygulamanızı her gün açan 12 testçi bulun.
+Geliştiriciler arası ücretsiz test takası. Kapalı testin için 12 testçi bul.
 ```
 
 ## Full description
 
 ```
-14 gün boyunca 12 testçiye mi ihtiyacınız var? TestTrack, Android geliştiricilerinin her gün birbirlerinin uygulamalarını test ettiği ücretsiz bir kapalı test topluluğudur. Uygulamanızı gerçekten açan 12 testçi ve uygulama geliştirenlerden dürüst geri bildirim alın. (Uygulamanın kendisi yalnızca İngilizcedir, çevirisi yoktur.)
+14 gün için 12 testçi mi lazım? TestTrack'te Android geliştiricileri her gün birbirinin uygulamasını test eder. Ücretsiz bir test takası: sen onlarınkini açarsın, onlar seninkini. Uygulama yapan insanlardan dürüst geri bildirim alırsın. (Uygulamanın kendisi İngilizce, Türkçe sürümü yok.)
 
-Yeni kişisel geliştirici hesabında Google Play, üretim erişimi başvurusundan önce en az 12 testçinin art arda 14 gün katıldığı bir kapalı test ister. (Eskiden 20 idi.) On iki kişiyi bulmak zor, dokuzuncu günde hâlâ uygulamanızı açmalarını sağlamak daha da zor. TestTrack, sizinle aynı durumdaki insanların kapalı test topluluğu olduğu için işe yarar: onların da test kullanıcısına ihtiyacı var. "12 testers 14 days" arıyorsanız doğru yerdesiniz.
+Kişisel geliştirici hesabın yeniyse Google Play, üretim erişimine başvurmadan önce senden kapalı test ister: en az 12 testçi, aralıksız 14 gün testte kayıtlı kalacak. ("12 testers 14 days" kuralı, eskiden 20 kişiydi.) On iki kişi bulmak zor, dokuzuncu günde hâlâ uygulamanı açmalarını sağlamak daha da zor. TestTrack'te herkes seninle aynı durumda: onlara da testçi lazım.
 
-EKİP NASIL ÇALIŞIR
+EKİP NASIL İŞLİYOR
 
-Bir ekip, kapalı testte birer uygulaması olan 15 geliştiriciden oluşur. Ekip dolarken üyeler Google Play'de birbirlerinin testlerine katılır, test girişlerini paylaşır. Bir uygulama başkaları için yüklenmiyorsa iki bildirim onu sahibine geri gönderir, böylece kimsenin 14 günü başlamadan sorun düzelir.
+Bir ekipte 15 geliştirici var, herkes kapalı test aşamasındaki bir uygulamasıyla katılır. Ekip dolarken üyeler Google Play'de birbirinin testine katılır, deneme hesaplarını paylaşır. Bir uygulama başkalarında yüklenmiyorsa iki kişi sorun bildirince düzeltmesi için sahibine döner. Kimsenin 14 günü boşa başlamaz.
 
-15 koltuk dolunca ekip, kendi saat diliminizde gece yarısı başlar. Her gün diğer 14 uygulamayı açarsınız. "Open all" düğmesi sizi uygulamalardan tek tek geçirir. Her uygulama 20 saniye açık kalır, TestTrack rastgele bir anda fotoğraf çeker; tur birkaç dakika sürer. Kalan olursa akşam hatırlatır.
+15 kişi tamamlanınca ekip, senin saatinle gece yarısı başlar. Her gün diğer 14 uygulamayı açarsın. "Open all" düğmesi hepsini sırayla açar. Her uygulama 20 saniye açık kalır, TestTrack rastgele bir anda ekran görüntüsü alır. Birkaç dakika sürer. Eksik kalırsa akşam hatırlatır.
 
-Üç veya daha fazla uygulamayı açmazsanız ya da hiçbirini açmazsanız o gün kaçırılmış sayılır. Bir kaçırılan gün uyarıdır. Art arda iki gün olursa uygulamanız ekipten çıkar. 14 günün hepsinde her uygulamayı açarsanız koltuğunuzun tix'leri tamamen geri gelir. Kural 12 kişi ister, koltuk 15; birkaç kişi ayrılsa da pay var.
+Üç veya daha fazla uygulamayı açmazsan ya da hiçbirini açmazsan o günü kaçırmış olursun. İlkinde uyarı alırsın. Üst üste iki gün kaçırırsan uygulaman ekipten çıkar. 14 gün boyunca hepsini açarsan ekipteki yerin için verdiğin tix'lerin tamamı geri gelir. Google 12 kişi istiyor, ekip 15 kişi: birkaç kişi bıraksa da payın var.
 
-TESTÇİLERİNİZ NEDEN KALIR
+TESTÇİLER NEDEN YARI YOLDA BIRAKMIYOR
 
-• Ekipteki herkes diğerine bağlıdır, bu yüzden sizinkini de siz onlarınkini açtığınız sebeple açmaya devam ederler.
-• Her açılışı Android'in kullanım kayıtları ve uygulamanızın fotoğrafı kanıtlar, herkesin basabileceği bir düğme değil.
-• Ekip sayfanız, uygulamanızı her gün kimin açtığını fotoğrafıyla gösterir.
-• Record biten her turu saklar.
+• Ekipte herkesin birbirine ihtiyacı var. Sen onlarınkini neden açıyorsan onlar da seninkini o yüzden açıyor.
+• Açılışları Android'in kendi kullanım kayıtları ve ekran görüntüsü kanıtlar. "Test ettim" deyip geçmek yok.
+• Uygulamanı hangi gün kimin açtığını, ekran görüntüsüyle birlikte ekip sayfanda görürsün.
+• Tamamladığın her test, üretim erişimi başvurun için "Record" bölümünde durur.
 
-UYGULAMANIZI DAHA ÇOK İNSAN TEST ETSİN
+DAHA FAZLA KİŞİ TEST ETSİN
 
-• Gönüllüler: uygulamanız yok mu? Boş yeri olan bir ekibe gönüllü test kullanıcısı olarak katılın. Her gece her uygulamayı açın, tamamlanan gece başına 20 tix kazanın.
-• Özel testçiler: ekibiniz çalışırken arkadaşlarınızı veya iş arkadaşlarınızı e-postayla ekleyin. Yalnızca sizin uygulamanızı test ederler, sonuçları yalnızca siz görürsünüz.
+• Gönüllüler: Henüz uygulaman yok mu? Boş yeri olan bir ekibe gönüllü testçi olarak katıl. Bütün uygulamaları açtığın her gün için 20 tix kazan.
+• Kendi testçilerin: Ekibin devam ederken arkadaşlarını veya iş arkadaşlarını e-postayla ekle. Yalnızca senin uygulamanı test ederler, sonuçları da bir tek sen görürsün.
 
-GERÇEK GERİ BİLDİRİM
+GELİŞTİRİCİLERDEN GERÇEK GERİ BİLDİRİM
 
-Günlük açılışlar Google'ın kuralını karşılamanıza yardım eder, uygulamanızın iyi olup olmadığını söylemez. Circle'da diğer geliştiriciler uygulamanızı düzgünce kullanıp neyin işe yaradığını, neyin kafa karıştırdığını, neyin bozulduğunu yazar. Hata ile tercih farkını bilen insanlardan beta test.
+Uygulamanın her gün açılması Google'ın şartını karşılamana yardımcı olur ama iyi mi, onu söylemez. "Circle" bölümünde başka geliştiriciler uygulamanı gerçekten kullanıp sana yazar: ne iyi çalışıyor, nerede kafaları karıştı, ne bozuk. Hatayla kişisel zevki ayırt eden insanlardan beta testi.
 
-Testçiler yazmadan önce uygulamanızı iki farklı günde kullanır, her geri bildirim ekran görüntüsüyle gelir. Onaylarsınız ya da ekibimizin karara bağladığı itiraz açarsınız. Başkalarının uygulamalarını test ederek tix kazanabilirsiniz.
+Testçiler yazmadan önce uygulamanı iki farklı gün kullanır, geri bildirim ekran görüntüsüyle gelir. Onaylarsın ya da itiraz edersin, itirazda kararı TestTrack yönetimi verir. Sen de başkalarının uygulamasını test edip tix kazanabilirsin.
 
-ÜCRETSİZ, SATIN ALACAK BİR ŞEY YOK
+ÜCRETSİZ, SATIN ALINACAK BİR ŞEY YOK
 
-TestTrack, satacak hiçbir şeyi olmayan bir testçi topluluğu uygulamasıdır. Ekip koltukları ve geri bildirim istekleri tix'e, yani TestTrack'in kendi kredisine mal olur. Yeni hesaplar tix ile başlar, geri bildirim vererek veya gönüllü olarak daha fazlasını kazanırsınız. Ücretli plan, satın alma, reklam yok. TestTrack açık kaynaklıdır.
+Ekipte yer almak ve geri bildirim istemek için tix harcarsın. Tix, TestTrack'in kendi puanı. Yeni hesaplar tix ile başlar, geri bildirim yazarak veya gönüllü olarak daha fazlasını kazanırsın. Ücretli plan, uygulama içi satın alma, reklam yok. TestTrack açık kaynak.
 
-BİLMENİZ GEREKENLER
+KİMLER İÇİN
 
-• Kullanım erişimi, TestTrack'in test ettiğiniz her uygulamanın süresini ölçmesini sağlar. Yalnızca o uygulamalara bakar.
-• Her gece Android bir kez ekranınızı paylaşmanızı ister; TestTrack ekipteki her uygulama için bir fotoğraf çeker. Fotoğraflar sunucularımızda saklanır.
-• Açık ekiplere ve Circle'a hesapsız göz atabilirsiniz. Katılmak için Google ile giriş gerekir.
+Yeni kişisel hesabından ilk uygulamasını yayınlayacak bağımsız geliştiriciler, öğrenciler ve küçük ekipler. Testin yarıda kalmasın istiyorsan bu test takası sana göre.
 
-TestTrack bağımsız bir uygulamadır ve Google ile bağlantısı yoktur. Kapalı testi bitirmek şartı karşılamanıza yardım eder, ancak üretim erişimine Google Play karar verir.
+BİLMENDE FAYDA VAR
+
+• Kullanım verilerine erişim izni, test ettiğin uygulamaların süresini ölçmek için. Yalnızca o uygulamalara bakılır.
+• Android her akşam bir kez ekran paylaşımı için onay ister, TestTrack her uygulamanın bir ekran görüntüsünü böyle alır. Görüntüler sunucularımızda saklanır.
+• Açık ekiplere ve Circle'a hesapsız göz atabilirsin. Katılmak için Google ile giriş gerekir.
+
+TestTrack bağımsız bir uygulamadır, Google ile bağlantısı yoktur. Kapalı testi tamamlamak şartı karşılamana yardımcı olur ama üretim erişimine Google Play karar verir.
 ```
