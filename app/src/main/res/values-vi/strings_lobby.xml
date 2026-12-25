@@ -139,16 +139,17 @@
     <string name="lobby_icons_your_dot">Dấu chấm là app của bạn.</string>
 
     <!-- The line under an app's name in a crew's page. %1$s is its owner's name. [b]..[/b] is
-         coloured: the app has a sign-in to copy. %2$s is one of the short states below. -->
+         coloured: the app has a sign-in to copy. -->
     <string name="lobby_owner_by">của %1$s</string>
     <string name="lobby_owner_by_sign_in">của %1$s, [b]cần đăng nhập[/b]</string>
-    <string name="lobby_owner_by_state">của %1$s, %2$s</string>
-    <string name="lobby_owner_by_sign_in_state">của %1$s, [b]cần đăng nhập[/b], %2$s</string>
-    <string name="lobby_state_not_from_play">không cài từ Google Play</string>
-    <string name="lobby_state_votes">%1$d Có, %2$d Không</string>
-    <string name="lobby_state_on_phone">đã có trên máy</string>
-    <string name="lobby_state_yes_so_far">đã có %1$d câu Có</string>
-    <string name="lobby_state_nobody_answered">chưa ai trả lời</string>
+    <string name="lobby_owner_by_not_from_play">của %1$s, không cài từ Google Play</string>
+    <string name="lobby_owner_by_votes">của %1$s, %2$d Có, %3$d Không</string>
+    <string name="lobby_owner_by_sign_in_votes">của %1$s, [b]cần đăng nhập[/b], %2$d Có, %3$d Không</string>
+    <string name="lobby_owner_by_on_phone">của %1$s, đã có trên máy</string>
+    <string name="lobby_owner_by_yes_so_far">của %1$s, đã có %2$d câu Có</string>
+    <string name="lobby_owner_by_sign_in_yes_so_far">của %1$s, [b]cần đăng nhập[/b], đã có %2$d câu Có</string>
+    <string name="lobby_owner_by_nobody_answered">của %1$s, chưa ai trả lời</string>
+    <string name="lobby_owner_by_sign_in_nobody_answered">của %1$s, [b]cần đăng nhập[/b], chưa ai trả lời</string>
     <string name="lobby_chip_reported">Đã báo lỗi</string>
     <string name="lobby_chip_being_checked">Đang kiểm tra</string>
     <string name="lobby_chip_installed">Đã cài</string>
@@ -329,7 +330,7 @@
     <string name="lobby_stint_done">Bạn đã test giúp đến cuối</string>
     <string name="lobby_stint_left_early">Bạn rời trước ngày đầu tiên</string>
     <string name="lobby_stint_left_after">Bạn rời sau ngày %1$d</string>
-    <string name="lobby_stint_dates_same_month">%1$s đến ngày %2$d</string>
+    <string name="lobby_stint_dates_same_month">%1$s đến %2$s</string>
     <string name="lobby_stint_dates">%1$s đến %2$s</string>
 
     <!-- Messages about taking a volunteer place. -->

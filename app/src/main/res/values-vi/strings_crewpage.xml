@@ -19,7 +19,6 @@
     <plurals name="cpage_standing_finished">
         <item quantity="other">Đã xong sau %1$d ngày</item>
     </plurals>
-    <string name="cpage_wait_any_moment">ít phút nữa</string>
     <string name="cpage_wait_hours_minutes">%1$dh %2$dp</string>
 
     <!-- Card at the top of a running crew once tonight is finished. -->
@@ -202,6 +201,9 @@
     <plurals name="cpage_count_testers">
         <item quantity="other">%1$d tester</item>
     </plurals>
+    <plurals name="cpage_card_google_asks_nights">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
 
     <!-- The grid of squares, one per tester per night. -->
     <string name="cpage_grid_tap_face">Nhấn vào ảnh đại diện để xem là ai</string>
@@ -250,7 +252,7 @@
     <string name="cpage_record_moved_to">Chuyển sang %1$s</string>
     <string name="cpage_record_moved_elsewhere">Chuyển sang nhóm khác</string>
     <string name="cpage_record_crew_cancelled">Nhóm đã bị hủy</string>
-    <string name="cpage_record_dates_same_month">%1$s đến ngày %2$d</string>
+    <string name="cpage_record_dates_same_month">%1$s đến %2$s</string>
     <string name="cpage_record_dates">%1$s đến %2$s</string>
     <string name="cpage_record_clear_tonight">Tối nay xóa chi tiết</string>
     <plurals name="cpage_record_clear_in">

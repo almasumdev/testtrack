@@ -93,7 +93,7 @@ Two clashes to keep in mind:
 
 - **Cài đặt** is both Install and Settings in Android's own Vietnamese. We split them: "Cài app" and
   "Cài đặt".
-- **Nhóm** is a crew. TestTrack's staff are "admin TestTrack", and Google's group is "Google Group".
+- **Nhóm** is a crew. A crew with only a number is "Nhóm 07", so never write "nhóm" before a crew name. TestTrack's staff are "admin TestTrack", and Google's group is "Google Group".
 
 ## Voice
 
@@ -115,7 +115,7 @@ Two clashes to keep in mind:
 - **Numbers:** digits for counts (14 app, 20 tix). Dot for thousands (1.000), comma for decimals (4,5).
   No space before %. Vietnamese has no plural form, so one string serves every number.
 - **Time and date:** 24 hour clock, "20:00"; midnight is "0 giờ". Dates "25/12/2026", short
-  "25/12". Progress is "Ngày 3/14". For one day of the run in a
+  "25/12". A range inside one month is "6 đến 19/10". Progress is "Ngày 3/14". For one day of the run in a
   sentence write "ngày 6 của đợt test"; never "ngày thứ 6", which is Friday. Time left is "5 giờ", "14 phút"; only a
   countdown with two units is short, "9h 14p".
 - **Length:** no em dashes. Two short sentences, or a comma.

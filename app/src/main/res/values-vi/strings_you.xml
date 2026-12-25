@@ -148,19 +148,7 @@
     <string name="you_community_whatsapp_channel">Kênh WhatsApp</string>
     <string name="you_community_website">Website</string>
     <string name="you_community_facebook_group">Nhóm Facebook</string>
-    <string name="you_community_line_one">%1$s.</string>
-    <string name="you_community_line_two">%1$s hoặc %2$s.</string>
-    <string name="you_community_line_more">%1$s hoặc %2$s.</string>
-    <string name="you_community_use_ask">hỏi thành viên khác</string>
-    <string name="you_community_use_ask_first">Hỏi thành viên khác</string>
-    <string name="you_community_use_news">xem tin trên kênh</string>
-    <string name="you_community_use_news_first">Xem tin trên kênh</string>
-    <string name="you_community_use_visit">vào website</string>
-    <string name="you_community_use_visit_first">Vào website</string>
-    <string name="you_community_use_code">đọc mã nguồn</string>
-    <string name="you_community_use_code_first">Đọc mã nguồn</string>
-    <string name="you_community_use_videos">xem video</string>
-    <string name="you_community_use_videos_first">Xem video</string>
+    <string name="you_community_line_ask_code">Hỏi thành viên khác hoặc đọc mã nguồn.</string>
 
     <!-- Asking for a rating, and after a low star for feedback. -->
     <string name="you_rating_body">Đánh giá trên Google Play nhé.</string>

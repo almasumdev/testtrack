@@ -121,11 +121,6 @@
     <string name="sys_emulator_tell_us">Máy này là máy thật? Báo cho TestTrack</string>
 
     <!-- Error lines, shown wherever something failed. -->
-    <string name="sys_error_no_connection">Chưa kết nối được TestTrack. Kiểm tra mạng nhé.</string>
-    <string name="sys_error_signin_not_completed">Chưa đăng nhập xong.</string>
-    <string name="sys_error_google_no_account">Google chưa có sẵn tài khoản. Thử lại lần nữa.</string>
-    <string name="sys_error_google_unfinished">Google chưa đăng nhập xong được. Thử lại lần nữa.</string>
-    <string name="sys_error_google_refused">Google từ chối đăng nhập. Lát nữa thử lại nhé.</string>
     <string name="sys_error_generic">Có lỗi xảy ra. Lát nữa thử lại nhé.</string>
     <string name="sys_error_server_unreachable">Chưa kết nối được máy chủ. Lát nữa thử lại nhé.</string>
     <string name="sys_error_session_ended">Phiên đăng nhập đã hết. Đăng nhập lại nhé.</string>

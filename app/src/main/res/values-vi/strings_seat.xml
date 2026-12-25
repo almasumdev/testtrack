@@ -24,7 +24,7 @@
     <plurals name="seat_seats_left">
         <item quantity="other">Còn %1$d/%2$d chỗ</item>
     </plurals>
-    <string name="seat_open_seats_after_name">, %1$s</string>
+    <string name="seat_open_seats_after_name">%2$s, %1$s</string>
 
     <!-- Open tab, the steps still to do before you can join. Each step name is one short line. -->
     <string name="seat_step_group">Tham gia Google Group tester</string>
@@ -38,7 +38,7 @@
     <plurals name="seat_join_steps">
         <item quantity="other">Còn %1$d bước nữa là vào được nhóm</item>
     </plurals>
-    <string name="seat_join_next">Tiếp:</string>
+    <string name="seat_join_next">[b]Tiếp: [/b]%1$s</string>
     <string name="seat_join_line_sign_in">Dùng tài khoản Google bạn vẫn dùng để test app.</string>
     <string name="seat_join_line_group">Tài khoản của bạn vào Google Group thì mới cài được app của cả nhóm từ Play.</string>
     <string name="seat_join_line_app">Thêm app bạn muốn được test, từ điện thoại hoặc từ Play. App phải đang ở closed testing.</string>

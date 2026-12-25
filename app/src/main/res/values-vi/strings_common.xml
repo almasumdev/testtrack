@@ -14,6 +14,9 @@
     <string name="common_back">Quay lại</string>
     <string name="common_loading">Đang tải</string>
 
+    <!-- A crew that has only a number. %1$s is the number, such as 07. -->
+    <string name="crew_number">Nhóm %1$s</string>
+
     <!-- Counts. tix is the app's own credit and stays "tix". -->
     <plurals name="common_tix">
         <item quantity="other">%1$d tix</item>
@@ -29,9 +32,6 @@
     </plurals>
     <plurals name="common_crews">
         <item quantity="other">%1$d nhóm</item>
-    </plurals>
-    <plurals name="common_members">
-        <item quantity="other">%1$d thành viên</item>
     </plurals>
     <plurals name="common_reviews">
         <item quantity="other">%1$d đánh giá</item>
@@ -50,6 +50,9 @@
     <string name="common_date_weekday_month_day">EEE, d/M</string>
     <string name="common_date_month_day_year">d/M/yyyy</string>
     <string name="common_date_month_year">M/yyyy</string>
+    <!-- "6 đến 19/10": the first day, then the last with the month. -->
+    <string name="common_date_range_from">d</string>
+    <string name="common_date_range_to">d/M</string>
     <string name="common_clock_12">h:mm a</string>
     <string name="common_clock_24">HH:mm</string>
 

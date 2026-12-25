@@ -62,7 +62,6 @@
     <string name="circle_mine_history">Lịch sử</string>
 
     <!-- My reviews tickets. The next step must fit on one line: at most about 24 characters. -->
-    <string name="circle_an_app">Một app</string>
     <plurals name="circle_next_use_minutes">
         <item quantity="other">Dùng app %1$d phút</item>
     </plurals>
@@ -192,7 +191,7 @@
     <!-- The thread on the check page. Notes are one line across the middle. -->
     <string name="circle_thread_asked_again">Mình không thấy bài trên Play. Bạn gửi ảnh chụp mới nhé.</string>
     <plurals name="circle_thread_asked_chars">
-        <item quantity="other">Bạn yêu cầu %1$d+ ký tự</item>
+        <item quantity="other">Bạn yêu cầu [b]%1$d+[/b] ký tự</item>
     </plurals>
     <string name="circle_thread_no_box">Không có ô đánh giá, trả một nửa</string>
     <string name="circle_thread_no_box_more">Play không hiện ô đánh giá cho họ nên họ gửi ở đây. Bài này trả [b]%1$s[/b], còn %2$s được hoàn cho bạn.</string>
@@ -213,9 +212,9 @@
     <plurals name="circle_needs_characters">
         <item quantity="other">%1$d+ ký tự</item>
     </plurals>
-    <string name="circle_needed_text">Yêu cầu viết %1$s.</string>
-    <string name="circle_asked_written">Bạn yêu cầu viết góp ý, %1$s.</string>
-    <string name="circle_asked_detailed">Bạn yêu cầu góp ý chi tiết, %1$s.</string>
+    <string name="circle_needed_text">Yêu cầu viết [b]%1$s[/b].</string>
+    <string name="circle_asked_written">Bạn yêu cầu góp ý bằng chữ, [b]%1$s[/b].</string>
+    <string name="circle_asked_detailed">Bạn yêu cầu góp ý chi tiết, [b]%1$s[/b].</string>
     <string name="circle_feedback_stars">Chấm sao</string>
     <string name="circle_feedback_written">Góp ý bằng chữ</string>
     <string name="circle_feedback_detailed">Góp ý chi tiết</string>

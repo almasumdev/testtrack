@@ -276,7 +276,6 @@
 
     <!-- One review\'s page. -->
     <string name="chat_waiting_load_failed">Chưa tải được mục này</string>
-    <string name="chat_waiting_the_reviewer">Người đánh giá</string>
     <string name="chat_waiting_ask_again_title">Xin ảnh chụp mới?</string>
     <string name="chat_waiting_ask_again_body">Họ có %1$s để chụp lại trên Play. %2$s được tạm giữ đến lúc đó. Bạn chỉ xin được một lần.</string>
     <plurals name="chat_waiting_hours">
