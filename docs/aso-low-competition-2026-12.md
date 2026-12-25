@@ -15,7 +15,7 @@ Read-only research on Google Play. Nothing here is applied. It follows [aso-plan
 2. The exact title is not enough. en-GB and en-IN are live with "Get 12 Testers: TestTrack" and are still not in the top 30 for "get 12 testers".
 3. Small apps do get in: 45 top-5 places on relevant phrases belong to closed testing apps with 500 installs or fewer. 20 of those 45 have all the words in their title.
 4. Arabic is the proof that weak pages can be won: "12 مختبر" is #1 in SA, EG, MA, DZ and IQ.
-5. No new language is worth adding now. Local phrases in Polish, Ukrainian, Chinese, Thai, Urdu, Hindi, Vietnamese, Romanian, Dutch, Czech and Spanish (Spain) are almost never offered by autocomplete. Italian and German developers type "12 tester", where the same big apps lead.
+5. Corrected the same day by the world research below: Vietnamese is worth adding. The first check used translated phrases, not the words developers type.
 6. Phrases such as "publish app", "play console", "app feedback", "testflight" and "user testing" show other kinds of apps. "Tester app earn money" brings people who want cash. Skip them all.
 
 ## Phrases to go after (US)
@@ -44,3 +44,36 @@ Before the test, add "tester exchange", "beta testing", "beta tester app for and
 ## Outside Play
 
 People type full questions into Google: "how to get 12 testers for google play for free", "google play closed testing requirements", "google play 12 testers exchange". Six guides on eazyverse.com answer these and link to the app, live since 12-20. Index check about 12-27. One web search for the first question on 12-25 did not show our guide.
+
+## World research, 2026-12-25
+
+689 autocomplete searches in 20 language and country pairs, then 97 local phrases scored. Demand as above.
+
+| Market | Phrase | Demand | Page one | Ours |
+|---|---|---|---|---|
+| VN | test chéo (testing each other's apps) | 0.71 | 1K, 100, 1K, 10K, 100 installs | not shown, no Vietnamese listing |
+| TR | test takası (test swap) | 0.71 | mostly unrelated apps, one 1K rival | not shown |
+| EG, SA | تبادل مختبرين (tester exchange) | 0.86, 0.57 | 100, 1K, then unrelated apps | not in top 20 |
+| KR | 테스트 품앗이, 테스터 품앗이 (test exchange) | 0.86 | 1K, 1K, then 10 to 100 | not shown, although our title has the second one |
+| KR | 비공개테스트 (closed test, one word) | 1.0 | 1K to 10K | not in top 20 |
+| BR | teste fechado | 0.57 | 100, 1K, 50K, 5, 10K | not in top 50 |
+| FR | 12 testeurs, beta testeurs | 0.86, 0.57 | big six; 100 to 500K | not shown |
+| PL, BD, IN | tester exchange | 0.57 in PL and BD, offered in IN | 100, 10 and unrelated in PL | not shown in PL and BD |
+
+What it means:
+
+1. All ten local listings are live (checked on the store pages). In KR, FR and BR the exact phrase is in our title and we are absent or last, while apps with 10 to 100 installs show. Text is not the only limit. Likely causes, not proven: few installs in that country, two thirds of installs removed, app only in English.
+2. Spanish, German, Italian, Polish and Indonesian developers mostly type English phrases, with the same big apps on top. Chinese, Ukrainian, Thai, Persian and Hindi offered no useful local phrase.
+
+Proposed changes, not applied:
+
+| Listing | Now | Proposed title |
+|---|---|---|
+| en-GB | Get 12 Testers: TestTrack | 12 Tester Exchange: TestTrack |
+| en-IN | Get 12 Testers: TestTrack | 12 Beta Testers: TestTrack |
+| tr-TR | 12 Testçi, 14 Gün: TestTrack | Kapalı Test Takası: TestTrack |
+| vi (new) | automatic translation | Test chéo Android: TestTrack |
+| ar | keep, #1 for "12 مختبر" | keep; put "تبادل مختبرين" in the short description |
+| ko-KR | keep | keep; put "테스트 품앗이" and "비공개테스트" in the short description |
+
+en-US, pt-BR, fr-FR, ru-RU, ja-JP, es-419 and bn-BD stay as they are, as the comparison.
