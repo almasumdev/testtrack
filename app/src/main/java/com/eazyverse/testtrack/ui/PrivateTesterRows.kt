@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.viewmodel.PrivateState
@@ -117,12 +118,12 @@ internal fun privateEndsLine(
 
 /** Why an ask the reader said yes to stopped, as far as the phone can tell. */
 internal fun PrivateTest.stoppedLine(): String =
-    if (runOver) tr(R.string.lobby_stopped_crew_ended, crewName) else tr(R.string.lobby_stopped_owner, ownerName)
+    if (runOver) tr(R.string.lobby_stopped_crew_ended, crewShown(crewName)) else tr(R.string.lobby_stopped_owner, ownerName)
 
 /** [stoppedLine] as a full sentence, where it stands as text rather than a label. */
 internal fun PrivateTest.stoppedSentence(): String =
     if (runOver) {
-        tr(R.string.lobby_stopped_crew_ended_sentence, crewName)
+        tr(R.string.lobby_stopped_crew_ended_sentence, crewShown(crewName))
     } else {
         tr(R.string.lobby_stopped_owner_sentence, ownerName)
     }

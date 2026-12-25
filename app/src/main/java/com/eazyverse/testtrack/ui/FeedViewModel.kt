@@ -143,7 +143,7 @@ class FeedViewModel : ViewModel() {
         private set
 
     /** Which app a waiting review is of, since a review only carries the post's id. */
-    fun appNameFor(postId: String): String = known.firstOrNull { it.id == postId }?.appName ?: tr(R.string.circle_your_app)
+    fun appNameFor(postId: String): String = known.firstOrNull { it.id == postId }?.appName.orEmpty()
 
     private fun hasAnswer(part: FeedPart) = answered || part in answers
 

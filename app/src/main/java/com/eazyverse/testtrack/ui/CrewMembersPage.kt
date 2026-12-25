@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,6 +29,7 @@ import com.composables.icons.lucide.Image
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.dateFormat
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.shortDate
@@ -91,7 +91,7 @@ fun CrewMembersBody(
     Scaffold(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { PageBar(crew?.let { tr(R.string.cpage_members_title, it.name) } ?: tr(R.string.cpage_testers), onBack) },
+        topBar = { PageBar(crew?.let { tr(R.string.cpage_members_title, crewShown(it.name)) } ?: tr(R.string.cpage_testers), onBack) },
     ) { padding ->
         val page = Modifier.fillMaxSize().padding(padding)
         when {
@@ -178,7 +178,7 @@ fun CrewMembersBody(
 }
 
 /** The way out of a page with nothing to show. */
-private fun backTo(crew: Crew?): String = crew?.let { tr(R.string.cpage_back_to, it.name) } ?: tr(R.string.cpage_back_to_crew)
+private fun backTo(crew: Crew?): String = crew?.let { tr(R.string.cpage_back_to, crewShown(it.name)) } ?: tr(R.string.cpage_back_to_crew)
 
 /** The line over the grid: how many opened the app tonight, or every night of a finished run. */
 private fun summaryOf(

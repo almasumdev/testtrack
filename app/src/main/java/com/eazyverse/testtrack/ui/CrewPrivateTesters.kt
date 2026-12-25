@@ -24,6 +24,7 @@ import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.UserPlus
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.firstWord
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.AppNights
@@ -66,7 +67,7 @@ fun PrivateTestersScreen(
     val appName = seat?.appName ?: privates.results[seatId]?.appName.orEmpty()
     PrivateTestersBody(
         appName = appName,
-        crewName = crew?.name.orEmpty(),
+        crewName = crewShown(crew?.name.orEmpty()),
         today = crew?.day ?: 0,
         daysLeft = crew?.let { it.runDays - it.day } ?: 0,
         results = privates.results[seatId],
@@ -82,7 +83,7 @@ fun PrivateTestersScreen(
             appName = seat.appName,
             packageName = seat.packageName,
             icon = seat.icon,
-            crewName = crew.name,
+            crewName = crewShown(crew.name),
             busy = privates.inviting,
             refusal = privates.refusal,
             onSend = { email, close -> privates.invite(seatId, email, close) },

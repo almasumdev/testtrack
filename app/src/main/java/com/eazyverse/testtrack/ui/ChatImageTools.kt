@@ -28,7 +28,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -371,13 +370,14 @@ internal fun WordsEntry(
                 onValueChange = onValue,
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),
                 textStyle =
-                    MaterialTheme.typography.headlineMedium.copy(
-                        color = ink,
-                        fontSize = 30.sp,
-                        lineHeight = 36.sp,
-                        fontWeight = FontWeight.Bold,
-                        textAlign = TextAlign.Center,
-                    ),
+                    MaterialTheme.typography.headlineMedium
+                        .copy(
+                            color = ink,
+                            fontSize = 30.sp,
+                            lineHeight = 36.sp,
+                            fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center,
+                        ).typed(),
                 cursorBrush = SolidColor(t.onPhoto),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             )
@@ -414,7 +414,7 @@ internal fun CaptionBar(
                 value = value,
                 onValueChange = onValue,
                 modifier = Modifier.weight(1f),
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = t.onPhoto, fontSize = 15.sp, lineHeight = 20.sp),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = t.onPhoto, fontSize = 15.sp, lineHeight = 20.sp).typed(),
                 cursorBrush = SolidColor(t.onPhoto),
                 maxLines = 4,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
@@ -453,7 +453,7 @@ internal fun CaptionBar(
                     CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = t.onAccent)
                 } else {
                     Icon(
-                        Lucide.Send,
+                        Lucide.Send.mirrored(),
                         tr(R.string.chat_send),
                         Modifier.size(20.dp),
                         tint = if (canSend) t.onAccent else t.onPhoto.copy(alpha = 0.4f),

@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -104,7 +103,7 @@ private fun Details(
         }
         if (notes.isNotEmpty()) {
             Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                notes.forEach { Text("\"$it\"", style = TextStyles.PageLine.copy(fontStyle = FontStyle.Italic), color = t.text3) }
+                notes.forEach { Text("\"$it\"", style = TextStyles.PageLine.copy(fontStyle = FontStyle.Italic).typed(), color = t.text3) }
             }
         }
         if (!request.isLive) {

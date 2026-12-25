@@ -20,7 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
@@ -42,6 +41,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
 import com.eazyverse.testtrack.ui.theme.tabular
@@ -151,7 +151,7 @@ fun CountBadge(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text,
+            text.isolated(),
             style = if (small) TextStyles.SmallBadge else MaterialTheme.typography.labelMedium.tabular(),
             fontWeight = FontWeight.Bold,
             color = t.onAccent,

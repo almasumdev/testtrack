@@ -369,8 +369,6 @@
 
     <!-- One review\'s page. -->
     <string name="chat_waiting_load_failed">Couldn\'t load this</string>
-    <!-- Stands in for a reviewer\'s name that is not known, inside a later message about them. -->
-    <string name="chat_waiting_the_reviewer">The reviewer</string>
     <string name="chat_waiting_ask_again_title">Ask for a new screenshot?</string>
     <!-- %1$s is a number of hours from the plural below, %2$s an amount such as "5 tix". -->
     <string name="chat_waiting_ask_again_body">They get %1$s to show it on Play again. %2$s are held until then. You can ask once.</string>

@@ -279,7 +279,7 @@ private fun Account(
         )
         KitRow(
             title = tr(R.string.you_action_sign_out),
-            icon = Lucide.LogOut,
+            icon = Lucide.LogOut.mirrored(),
             tone = TileTone.Danger,
             danger = true,
             onClick = actions.onSignOut,

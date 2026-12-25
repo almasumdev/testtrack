@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +24,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -121,7 +121,7 @@ internal fun AppHead(
         )
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f).then(if (textTag != null) Modifier.testTag(textTag) else Modifier)) {
-            Text(name, style = AppTileName, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(name.isolated(), style = AppTileName, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (sub.isNotEmpty()) {
                 Spacer(Modifier.height(subGap))
                 Text(sub, style = subStyle, color = t.text3, maxLines = 1, overflow = TextOverflow.Ellipsis)

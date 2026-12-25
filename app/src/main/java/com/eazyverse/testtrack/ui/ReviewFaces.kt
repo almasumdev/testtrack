@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,6 +33,7 @@ import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Eye
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -231,8 +231,8 @@ private fun SummaryGroup(
                 group.word,
                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 15.sp),
                 color = t.text3,
-                maxLines = 1,
-                softWrap = false,
+                maxLines = labelLines(1),
+                softWrap = labelLines(1) > 1,
             )
         }
     }

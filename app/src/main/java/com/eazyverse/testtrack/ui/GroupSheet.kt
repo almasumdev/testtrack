@@ -240,7 +240,7 @@ private fun Face(
     onClose: () -> Unit,
 ) {
     val t = Tt.colors
-    val link = rememberVectorPainter(Lucide.ExternalLink)
+    val link = rememberVectorPainter(Lucide.ExternalLink.mirrored())
     when (state) {
         GroupUi.Checking -> {
             Why(tr(R.string.sys_group_checking_why))

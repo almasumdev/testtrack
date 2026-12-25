@@ -22,7 +22,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -54,6 +53,7 @@ import com.composables.icons.lucide.Copy
 import com.composables.icons.lucide.KeyRound
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
@@ -202,7 +202,7 @@ internal fun SignInLine(
     val copied = done != null
     val shown = done ?: label
     // A password is not shown on top of the app; a tap still takes the real one.
-    val masked = if (part.secret) "•".repeat(value.length.coerceAtMost(PASSWORD_DOTS)) else value
+    val masked = if (part.secret) "•".repeat(value.length.coerceAtMost(PASSWORD_DOTS)) else value.isolated()
     val bg by animateColorAsState(if (copied) Status.postedSoft else Tt.colors.glass2, label = "copied")
     val ink = if (copied) Status.posted else Tt.colors.text
     val tap =
@@ -238,13 +238,7 @@ internal fun SignInLine(
         }
     } else {
         Row(tap, verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                shown,
-                Modifier.width(60.dp),
-                style = TextStyles.DialogNote,
-                color = if (copied) Status.posted else Tt.colors.text4,
-                maxLines = 1,
-            )
+            FitText(shown, TextStyles.DialogNote, if (copied) Status.posted else Tt.colors.text4, Modifier.width(60.dp))
             Text(
                 masked,
                 Modifier.weight(1f),
@@ -400,7 +394,7 @@ internal fun MainButton(
     ) {
         DockGlyph(kind, 16.dp, ink, null)
         Spacer(Modifier.width(6.dp))
-        Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = ink, maxLines = 1)
+        FitText(label, MaterialTheme.typography.labelLarge, ink, fontWeight = FontWeight.Bold)
     }
 }
 
@@ -420,12 +414,12 @@ internal fun CancelRunButton(
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
+        FitText(
             stringResource(R.string.dock_cancel_run),
-            style = MaterialTheme.typography.labelLarge,
+            MaterialTheme.typography.labelLarge,
+            Tt.colors.text2,
             fontWeight = FontWeight.SemiBold,
-            color = Tt.colors.text2,
-            maxLines = 1,
+            inset = 8.dp,
         )
     }
 }

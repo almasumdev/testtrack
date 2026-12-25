@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.viewmodel
 
+import androidx.annotation.StringRes
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -45,7 +46,8 @@ class CrewExtrasViewModel : ViewModel() {
     enum class Work { UPDATE, DOWN }
 
     /** Why the owner's Update cannot be tapped yet, said when they tap it anyway. */
-    var explain by mutableStateOf<String?>(null)
+    @get:StringRes
+    var explain by mutableStateOf<Int?>(null)
 
     /** The seat waiting on its owner's yes to being marked down tonight. */
     var confirmDown by mutableStateOf<String?>(null)
@@ -123,15 +125,12 @@ class CrewExtrasViewModel : ViewModel() {
         context: Context,
         packageName: String,
         crewHas: Long?,
-    ): String? {
+    ): Int? {
         val mine = copy(context, packageName)
         return when {
-            !mine.installed ->
-                tr(R.string.cpage_update_not_installed)
-            mine.sideloaded ->
-                tr(R.string.cpage_update_sideloaded)
-            crewHas != null && mine.versionCode <= crewHas ->
-                tr(R.string.cpage_update_not_newer)
+            !mine.installed -> R.string.cpage_update_not_installed
+            mine.sideloaded -> R.string.cpage_update_sideloaded
+            crewHas != null && mine.versionCode <= crewHas -> R.string.cpage_update_not_newer
             else -> null
         }
     }

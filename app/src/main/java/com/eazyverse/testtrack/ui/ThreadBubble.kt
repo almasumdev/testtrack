@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
@@ -296,7 +295,7 @@ private fun WordsBubble(
             .background(ink.fill)
             .padding(horizontal = BubblePadX, vertical = BubblePadY),
     ) {
-        Text(part.text, style = chatStyle(15f, 20f), color = ink.ink)
+        Text(part.text, style = chatStyle(15f, 20f).typed(), color = ink.ink)
         if (part.footStart.isNotBlank() || part.footEnd.isNotBlank()) {
             Row(
                 Modifier.fillMaxWidth().padding(top = 6.dp),

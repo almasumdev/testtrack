@@ -33,8 +33,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eazyverse.testtrack.R
@@ -134,6 +136,7 @@ fun CrewScreen(
                     !vm.tabKnown -> CrewPane.Waiting
                     else -> CrewPane.Tab(vm.tab)
                 }
+            val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
             AnimatedContent(
                 page,
                 Modifier.fillMaxSize(),
@@ -141,7 +144,7 @@ fun CrewScreen(
                     val from = (initialState as? CrewPane.Tab)?.phase
                     val to = (targetState as? CrewPane.Tab)?.phase
                     if (from != null && to != null && vm.tabByHand) {
-                        tabSlide(to.ordinal > from.ordinal)
+                        tabSlide((to.ordinal > from.ordinal) != rtl)
                     } else {
                         loadSwap()
                     }
@@ -175,10 +178,10 @@ fun CrewScreen(
     PrivateInviteHost(privates)
 }
 
-/** A tab to another slides across like a pager swipe, the pill above moving with it. */
-private fun AnimatedContentTransitionScope<CrewPane>.tabSlide(forward: Boolean): ContentTransform {
+/** A tab to another slides across like a pager swipe, the pill above moving with it. [fromRight] is the side it comes from. */
+private fun AnimatedContentTransitionScope<CrewPane>.tabSlide(fromRight: Boolean): ContentTransform {
     val spec = tween<IntOffset>(TAB_SLIDE_MS, easing = FastOutSlowInEasing)
-    val sign = if (forward) 1 else -1
+    val sign = if (fromRight) 1 else -1
     return slideInHorizontally(spec) { it * sign } togetherWith slideOutHorizontally(spec) { -it * sign }
 }
 

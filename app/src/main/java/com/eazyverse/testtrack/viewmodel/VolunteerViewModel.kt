@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.Device
+import com.eazyverse.testtrack.domain.serverCrewName
 import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
@@ -129,7 +130,7 @@ internal fun ApiVolunteerSpot.toSpot(): VolunteerSpot {
     val nights = (runDays - first + 1).coerceAtLeast(0)
     return VolunteerSpot(
         crewId = crewId,
-        name = name.ifBlank { "Crew $number" },
+        name = name.ifBlank { serverCrewName(number) },
         day = day,
         runDays = runDays,
         free = free,

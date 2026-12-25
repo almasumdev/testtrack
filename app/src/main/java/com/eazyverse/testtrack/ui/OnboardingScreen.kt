@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.DebugNotifications
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
 import kotlinx.coroutines.launch
@@ -172,7 +173,7 @@ fun OnboardingBody(
                 .padding(horizontal = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            val progress = stringResource(R.string.intro_page, pager.currentPage + 1, IntroPages.size)
+            val progress = tr(R.string.intro_page, pager.currentPage + 1, IntroPages.size)
             Row(
                 Modifier.padding(vertical = 18.dp).semantics { contentDescription = progress },
                 horizontalArrangement = Arrangement.spacedBy(6.dp),

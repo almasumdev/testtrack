@@ -55,9 +55,9 @@
     <!-- Headline. %1$s is a short time such as "9h 14m". -->
     <string name="lobby_starts_in">Starts in %1$s</string>
     <!-- The same headline with less than a minute to go. -->
-    <string name="lobby_starts_in_any_moment">Starts in any moment</string>
+    <string name="lobby_starts_in_any_moment">Starts any moment</string>
     <plurals name="lobby_volunteer_wait_line">
-        <item quantity="one">Install the %1$d app before midnight, your time. Nothing counts until then.</item>
+        <item quantity="one">Install the app before midnight, your time. Nothing counts until then.</item>
         <item quantity="other">Install the %1$d apps before midnight, your time. Nothing counts until then.</item>
     </plurals>
     <string name="lobby_you_join_night">You join on night %1$d</string>
@@ -99,7 +99,7 @@
     <string name="lobby_take_back_out">Take it back out</string>
     <string name="lobby_taking_out">Taking it out</string>
     <plurals name="lobby_tix_come_back">
-        <item quantity="one">Your %1$d tix come back in full.</item>
+        <item quantity="one">Your %1$d tix comes back in full.</item>
         <item quantity="other">Your %1$d tix come back in full.</item>
     </plurals>
     <!-- Read out by TalkBack, and the headline on the crew's card. -->
@@ -124,17 +124,17 @@
 
     <!-- What happened to the tix of a seat that left. -->
     <plurals name="lobby_tix_are_back">
-        <item quantity="one">Your %1$d tix are back.</item>
+        <item quantity="one">Your %1$d tix is back.</item>
         <item quantity="other">Your %1$d tix are back.</item>
     </plurals>
     <plurals name="lobby_tix_on_way_back">
-        <item quantity="one">Your %1$d tix are on their way back.</item>
+        <item quantity="one">Your %1$d tix is on its way back.</item>
         <item quantity="other">Your %1$d tix are on their way back.</item>
     </plurals>
     <string name="lobby_placed_free">It was placed free by the TestTrack team, so there was nothing to refund.</string>
     <!-- About another member's seat. -->
     <plurals name="lobby_its_tix_refunded">
-        <item quantity="one">Its %1$d tix were refunded.</item>
+        <item quantity="one">Its %1$d tix was refunded.</item>
         <item quantity="other">Its %1$d tix were refunded.</item>
     </plurals>
     <string name="lobby_seats_kept">Seats are kept once a run starts, so this one\'s tix aren\'t refunded.</string>
@@ -186,18 +186,20 @@
     <string name="lobby_icons_your_dot">The dot marks your app.</string>
 
     <!-- The line under an app's name in a crew's page. %1$s is its owner's name. [b]..[/b] is
-         coloured: the app has a sign-in to copy. %2$s is one of the short states below. -->
+         coloured: the app has a sign-in to copy. -->
     <string name="lobby_owner_by">by %1$s</string>
     <string name="lobby_owner_by_sign_in">by %1$s, [b]has a sign-in[/b]</string>
-    <string name="lobby_owner_by_state">by %1$s, %2$s</string>
-    <string name="lobby_owner_by_sign_in_state">by %1$s, [b]has a sign-in[/b], %2$s</string>
-    <!-- Short states at the end of that line. -->
-    <string name="lobby_state_not_from_play">not installed from Google Play</string>
-    <!-- %1$d answered Yes, %2$d answered No. -->
-    <string name="lobby_state_votes">%1$d Yes and %2$d No</string>
-    <string name="lobby_state_on_phone">on your phone</string>
-    <string name="lobby_state_yes_so_far">%1$d Yes so far</string>
-    <string name="lobby_state_nobody_answered">nobody has answered yet</string>
+    <!-- The same line with where the row stands at its end, one whole sentence each. -->
+    <string name="lobby_owner_by_not_from_play">by %1$s, not installed from Google Play</string>
+    <!-- %2$d answered Yes, %3$d answered No. -->
+    <string name="lobby_owner_by_votes">by %1$s, %2$d Yes and %3$d No</string>
+    <string name="lobby_owner_by_sign_in_votes">by %1$s, [b]has a sign-in[/b], %2$d Yes and %3$d No</string>
+    <string name="lobby_owner_by_on_phone">by %1$s, on your phone</string>
+    <!-- %2$d answered Yes. -->
+    <string name="lobby_owner_by_yes_so_far">by %1$s, %2$d Yes so far</string>
+    <string name="lobby_owner_by_sign_in_yes_so_far">by %1$s, [b]has a sign-in[/b], %2$d Yes so far</string>
+    <string name="lobby_owner_by_nobody_answered">by %1$s, nobody has answered yet</string>
+    <string name="lobby_owner_by_sign_in_nobody_answered">by %1$s, [b]has a sign-in[/b], nobody has answered yet</string>
     <!-- Chips at the end of such a row. Short. -->
     <string name="lobby_chip_reported">Reported</string>
     <string name="lobby_chip_being_checked">Being checked</string>
@@ -366,7 +368,7 @@
     <string name="lobby_join_subtitle">%1$s, %2$s</string>
     <!-- [b]..[/b] is bold in the lines of this sheet. -->
     <plurals name="lobby_join_open_all">
-        <item quantity="one">[b]Open all %1$d app every night[/b], the same round as members, pictures too.</item>
+        <item quantity="one">[b]Open the app every night[/b], the same round as members, pictures too.</item>
         <item quantity="other">[b]Open all %1$d apps every night[/b], the same round as members, pictures too.</item>
     </plurals>
     <!-- %1$d tix per night. %2$s is the next sentence, "Up to 280 tix in this crew." -->
@@ -436,8 +438,9 @@
     <string name="lobby_stint_left_early">You left before your first night</string>
     <!-- %1$d is the last night they did. -->
     <string name="lobby_stint_left_after">You left after night %1$d</string>
-    <!-- Two days in one month: %1$s is a date such as "Nov 21", %2$d the later day of the month. -->
-    <string name="lobby_stint_dates_same_month">%1$s to %2$d</string>
+    <!-- Two days in one month: %1$s is the earlier (common_date_range_from, "Nov 21"), %2$s the later
+         (common_date_range_to, "24"). Turkish: "%1$s – %2$s" reads "21 – 24 Kas". -->
+    <string name="lobby_stint_dates_same_month">%1$s to %2$s</string>
     <!-- Two dates such as "Nov 28 to Dec 2". -->
     <string name="lobby_stint_dates">%1$s to %2$s</string>
 

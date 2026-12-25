@@ -85,7 +85,7 @@
     <string name="circle_your_app">Your app</string>
     <!-- Message after closing a request: the credit held for unused places is returned. -->
     <plurals name="circle_snack_closed">
-        <item quantity="one">Closed. Your %1$d tix are back.</item>
+        <item quantity="one">Closed. Your %1$d tix is back.</item>
         <item quantity="other">Closed. Your %1$d tix are back.</item>
     </plurals>
     <!-- Message after the developer says the install problem is fixed. -->
@@ -108,7 +108,6 @@
 
     <!-- My reviews tickets. The next step must fit on one line: at most about 24 characters. -->
     <!-- Name shown when the app's name is unknown. -->
-    <string name="circle_an_app">An app</string>
     <plurals name="circle_next_use_minutes">
         <item quantity="one">Use it for %1$d minute</item>
         <item quantity="other">Use it for %1$d minutes</item>
@@ -211,7 +210,7 @@
     <string name="circle_refuse_title">Refuse this review?</string>
     <!-- The number is the credit held from the app owner. -->
     <plurals name="circle_refuse_held">
-        <item quantity="one">[b]%1$d tix[/b] are held from you until the TestTrack team decides.</item>
+        <item quantity="one">[b]%1$d tix[/b] is held from you until the TestTrack team decides.</item>
         <item quantity="other">[b]%1$d tix[/b] are held from you until the TestTrack team decides.</item>
     </plurals>
     <!-- %1$s is a time such as "24 hours", %2$s an amount such as "15 tix". -->
@@ -282,7 +281,7 @@
     </plurals>
     <!-- Second sentence of the same question. -->
     <plurals name="circle_accept_held_back">
-        <item quantity="one">Your %1$d held tix come back, less any fees already due.</item>
+        <item quantity="one">Your %1$d held tix comes back, less any fees already due.</item>
         <item quantity="other">Your %1$d held tix come back, less any fees already due.</item>
     </plurals>
     <string name="circle_refused_by_mistake">Refused by mistake?</string>
@@ -294,8 +293,8 @@
     <string name="circle_thread_asked_again">Can\'t find it on Play. Please send a new screenshot.</string>
     <!-- The number is the least length of text; keep the + after it. -->
     <plurals name="circle_thread_asked_chars">
-        <item quantity="one">You asked for %1$d+ characters</item>
-        <item quantity="other">You asked for %1$d+ characters</item>
+        <item quantity="one">You asked for [b]%1$d+[/b] characters</item>
+        <item quantity="other">You asked for [b]%1$d+[/b] characters</item>
     </plurals>
     <string name="circle_thread_no_box">No review box, half pay</string>
     <!-- %1$s and %2$s are amounts such as "10 tix". -->
@@ -322,9 +321,9 @@
         <item quantity="one">%1$d+ characters</item>
         <item quantity="other">%1$d+ characters</item>
     </plurals>
-    <string name="circle_needed_text">It needed %1$s of text.</string>
-    <string name="circle_asked_written">You asked for written feedback, %1$s.</string>
-    <string name="circle_asked_detailed">You asked for detailed feedback, %1$s.</string>
+    <string name="circle_needed_text">It needed [b]%1$s[/b] of text.</string>
+    <string name="circle_asked_written">You asked for written feedback, [b]%1$s[/b].</string>
+    <string name="circle_asked_detailed">You asked for detailed feedback, [b]%1$s[/b].</string>
     <!-- Names of the three kinds of feedback. -->
     <string name="circle_feedback_stars">Star rating</string>
     <string name="circle_feedback_written">Written feedback</string>
@@ -458,7 +457,7 @@
         <item quantity="other">%1$d open slots</item>
     </plurals>
     <plurals name="circle_request_ready_note">
-        <item quantity="one">%1$d ready-written review, each for one reviewer. Nobody has to use them.</item>
+        <item quantity="one">%1$d ready-written review, for one reviewer. Nobody has to use it.</item>
         <item quantity="other">%1$d ready-written reviews, each for one reviewer. Nobody has to use them.</item>
     </plurals>
     <!-- Section heading over the list of reviews. -->
@@ -469,7 +468,7 @@
     <string name="circle_request_close_body">Nobody new can take it. Reviews under way can finish.</string>
     <!-- %1$s is the credit returned, such as "40 tix"; %2$d is how many places are unused. -->
     <plurals name="circle_request_close_body_refund">
-        <item quantity="one">Nobody new can take it. %1$s for the %2$d open slots come back now. Reviews under way can finish.</item>
+        <item quantity="one">Nobody new can take it. %1$s for the open slot come back now. Reviews under way can finish.</item>
         <item quantity="other">Nobody new can take it. %1$s for the %2$d open slots come back now. Reviews under way can finish.</item>
     </plurals>
     <!-- Button that confirms closing. -->

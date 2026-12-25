@@ -488,7 +488,6 @@ fun untilStart(ms: Long): String {
     val minutes = (ms / 60_000L).coerceAtLeast(0L)
     val hours = minutes / 60
     return when {
-        minutes < 1L -> tr(R.string.cpage_wait_any_moment)
         hours < 1L -> tr(R.string.common_time_minutes, minutes)
         else -> tr(R.string.cpage_wait_hours_minutes, hours, minutes % 60)
     }
