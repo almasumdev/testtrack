@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the server says in the app: error snacks, lines on cards, chat bot lines. Keys start with srv_.
+     Each name is srv_ and the server's key. Text in %1$s or %1$d is a name or a number: keep them all.
+     This file has account, apps, chat, crews and Google Play; strings_server_work.xml has the rest. -->
+<resources>
+
+    <!-- A count inside a longer sentence that has two of them. -->
+    <plurals name="srv_count_hours">
+        <item quantity="zero">%1$d ساعة</item>
+        <item quantity="one">ساعة واحدة</item>
+        <item quantity="two">ساعتين</item>
+        <item quantity="few">%1$d ساعات</item>
+        <item quantity="many">%1$d ساعة</item>
+        <item quantity="other">%1$d ساعة</item>
+    </plurals>
+    <plurals name="srv_count_minutes">
+        <item quantity="zero">%1$d دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتين</item>
+        <item quantity="few">%1$d دقائق</item>
+        <item quantity="many">%1$d دقيقة</item>
+        <item quantity="other">%1$d دقيقة</item>
+    </plurals>
+    <!-- A problem only an older version of the app still reports. -->
+    <string name="srv_report_not_available">يقول Play إنه غير متاح لهاتفي أو بلدي</string>
+
+    <!-- ===== Account. ===== -->
+    <string name="srv_account_no_photo">لا توجد صورة كهذه.</string>
+    <string name="srv_account_deleted">حُذف هذا الحساب. راسل الدعم لاستعادته.</string>
+    <string name="srv_account_gone">لم يعد هذا الحساب موجودًا.</string>
+    <string name="srv_account_no_member">لا يوجد عضو كهذا.</string>
+    <string name="srv_account_not_found">لا يوجد حساب كهذا.</string>
+
+    <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
+    <string name="srv_app_update_testtrack">حدّث TestTrack من Google Play ثم حاول مرة أخرى.</string>
+    <string name="srv_app_no_icon">لا توجد أيقونة كهذه.</string>
+    <string name="srv_app_owned_elsewhere">هذا التطبيق مضاف إلى TestTrack من حساب آخر. إذا كان تطبيقك، فراسل الدعم.</string>
+    <string name="srv_app_name_needed_give">ما اسم التطبيق؟ اكتبه كما يظهر على Play.</string>
+    <string name="srv_app_not_found">لا يوجد تطبيق كهذا.</string>
+    <string name="srv_app_taken_off">أزال فريق TestTrack هذا التطبيق. راسل الدعم لاستعادته.</string>
+    <string name="srv_app_not_yours">هذا التطبيق ليس لك.</string>
+    <string name="srv_app_icon_missing">لم تصل أيقونة التطبيق. اختر التطبيق من جديد.</string>
+    <string name="srv_app_no_public_listing_yet">لا توجد له صفحة عامة على Play بعد. حاول مرة أخرى بعد نشر الإصدار العلني.</string>
+    <string name="srv_app_name_needed_type">ما اسم التطبيق؟ اكتبه كما يظهر على Play.</string>
+    <string name="srv_app_no_public_page">لا توجد لهذا التطبيق صفحة عامة على Play. إذا لم يُنشر بعد، فاختر «اختبار مغلق».</string>
+    <string name="srv_app_update_then_open">حدّث TestTrack من Google Play ثم افتح التطبيق من جديد.</string>
+    <string name="srv_app_not_a_package">هذا ليس اسم حزمة ولا رابط Play. الصق الرابط من Play Console، أو اكتب اسم الحزمة، مثل com.example.myapp.</string>
+    <string name="srv_app_gone">لم يعد هذا التطبيق موجودًا.</string>
+    <!-- %1$s is the app. -->
+    <string name="srv_app_install_from_play">ثبّت %1$s من Google Play. النسخة من أي مصدر آخر لا تُحتسب.</string>
+    <string name="srv_app_delete_tested">اختُبر هذا التطبيق في مجموعة، لذلك يبقى سجله.</string>
+    <string name="srv_app_delete_in_crew">ينتظر هذا التطبيق في مجموعة. اسحبه منها أولًا.</string>
+    <string name="srv_app_delete_open_request">لهذا التطبيق طلب ملاحظات مفتوح. أغلقه أولًا.</string>
+    <string name="srv_app_delete_had_feedback">وصلت ملاحظات على هذا التطبيق، لذلك يبقى سجله.</string>
+
+    <!-- ===== Signing in and the session. ===== -->
+    <string name="srv_auth_sign_in">سجّل الدخول أولًا.</string>
+    <string name="srv_auth_token_invalid">رمز تسجيل الدخول غير صالح.</string>
+    <string name="srv_auth_no_account_in_sign_in">لم يصل أي حساب مع تسجيل الدخول.</string>
+    <string name="srv_auth_need_verified_google">سجّل الدخول بحساب Google تم التحقق منه.</string>
+    <string name="srv_auth_session_invalid">جلستك غير صالحة.</string>
+    <string name="srv_auth_wrong_token_kind">نوع الرمز لا يناسب هذا الطلب.</string>
+    <string name="srv_auth_sign_in_unverified">تعذّر التحقق من تسجيل الدخول.</string>
+    <string name="srv_auth_session_expired">انتهت جلستك.</string>
+    <string name="srv_auth_test_server_not_listed">هذا خادم تجريبي، وحسابك ليس في قائمته.</string>
+    <string name="srv_auth_sign_in_again">سجّل الدخول من جديد.</string>
+    <string name="srv_auth_token_not_for_api">هذا الرمز لا يخص واجهة API هذه.</string>
+
+    <!-- ===== Blocking a member. ===== -->
+    <string name="srv_block_yourself">لا يمكنك حظر نفسك.</string>
+
+    <!-- ===== Why an app that left a crew can't be appealed: a short line on the owner's card, with no full stop. ===== -->
+    <string name="srv_blocked_run_over">انتهت الجولة</string>
+    <string name="srv_blocked_app_moved">نُقل هذا التطبيق إلى حساب آخر</string>
+    <string name="srv_blocked_crew_full">اكتملت %1$s</string>
+    <string name="srv_blocked_app_elsewhere">هذا التطبيق الآن في %1$s</string>
+    <string name="srv_blocked_app_elsewhere_unnamed">هذا التطبيق الآن في مجموعة أخرى</string>
+    <string name="srv_blocked_already_asked">طلبت إعادته من قبل</string>
+    <string name="srv_blocked_owner_has_seat">لصاحبه مقعد آخر في هذه المجموعة</string>
+    <string name="srv_blocked_phone_has_seat">لهاتف صاحبه مقعد آخر في هذه المجموعة</string>
+    <string name="srv_case_somebody_gone">أحد طرفي هذا الاعتراض لم يعد موجودًا.</string>
+    <string name="srv_case_no_dispute">لا يوجد اعتراض كهذا.</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_chat_off">الدردشة متوقفة.</string>
+    <string name="srv_chat_members_only_post">الكتابة في دردشة المجموعة لأعضائها فقط.</string>
+    <string name="srv_chat_stopped_by_team">أوقف فريق TestTrack رسائلك في دردشات المجموعات.</string>
+    <string name="srv_chat_agree_rules">وافق على قواعد الدردشة قبل إرسال رسالة.</string>
+    <string name="srv_chat_members_only_pictures">إرسال الصور في المجموعة لأعضائها فقط.</string>
+    <string name="srv_chat_finished_read_only">انتهت هذه المجموعة، فدردشتها للقراءة فقط.</string>
+    <string name="srv_chat_paused_by_team">أوقف فريق TestTrack رسائلك في هذه الدردشة.</string>
+    <string name="srv_chat_deleted_with_crew">حُذفت هذه الدردشة مع بيانات المجموعة.</string>
+    <string name="srv_chat_mention_not_in_crew">هذا الشخص أو التطبيق ليس في هذه المجموعة.</string>
+    <string name="srv_chat_report_say_more">اكتب المشكلة في جملة واضحة تساعد فريق TestTrack على التصرف.</string>
+    <string name="srv_chat_members_only_report">الإبلاغ في دردشة المجموعة لأعضائها فقط.</string>
+    <string name="srv_chat_no_message">لا توجد رسالة كهذه.</string>
+    <string name="srv_chat_report_team_line">هذه الرسالة من فريق TestTrack، لا من أحد الأعضاء.</string>
+    <string name="srv_chat_report_own_message">لا يمكنك الإبلاغ عن رسالتك.</string>
+    <string name="srv_chat_report_already_deleted">حُذفت هذه الرسالة من قبل.</string>
+    <string name="srv_chat_report_yourself">لا يمكنك الإبلاغ عن نفسك.</string>
+    <string name="srv_chat_no_person">لا يوجد شخص كهذا في هذه الدردشة.</string>
+    <string name="srv_chat_members_only_read">قراءة دردشة المجموعة لأعضائها فقط.</string>
+    <string name="srv_chat_finished_no_post">انتهت هذه المجموعة. يمكنك قراءة الدردشة دون الكتابة فيها.</string>
+    <string name="srv_chat_write_something">اكتب شيئًا لترسله.</string>
+    <string name="srv_chat_no_links">لا يمكن إرسال الروابط في دردشة المجموعة. احذف الرابط ثم حاول مرة أخرى.</string>
+    <string name="srv_chat_members_only_delete">حذف الرسائل في دردشة المجموعة لأعضائها فقط.</string>
+    <string name="srv_chat_delete_own_only">يمكنك حذف رسائلك فقط.</string>
+    <string name="srv_chat_message_id_taken">معرّف هذه الرسالة مستخدم من قبل. أرسلها بمعرّف جديد.</string>
+    <string name="srv_chat_no_reply_target">الرسالة التي ترد عليها غير موجودة.</string>
+    <string name="srv_chat_limit_messages">انتهت رسائل اليوم. تتجدد بعد منتصف الليل.</string>
+    <string name="srv_chat_limit_pictures">انتهت صور اليوم. تتجدد بعد منتصف الليل.</string>
+    <plurals name="srv_chat_too_many_mentions">
+        <item quantity="zero">لا يمكنك الإشارة إلى أحد في الرسالة (%1$d).</item>
+        <item quantity="one">يمكنك الإشارة إلى شخص أو تطبيق واحد في الرسالة.</item>
+        <item quantity="two">يمكنك الإشارة إلى شخصين أو تطبيقين في الرسالة.</item>
+        <item quantity="few">يمكنك الإشارة إلى %1$d أشخاص أو تطبيقات كحد أقصى في الرسالة.</item>
+        <item quantity="many">يمكنك الإشارة إلى %1$d شخصًا أو تطبيقًا كحد أقصى في الرسالة.</item>
+        <item quantity="other">يمكنك الإشارة إلى %1$d شخص أو تطبيق كحد أقصى في الرسالة.</item>
+    </plurals>
+    <string name="srv_chat_rules_version">إصدار القواعد المطلوب الموافقة عليه هو %1$d.</string>
+    <plurals name="srv_chat_too_long">
+        <item quantity="zero">هذه الرسالة طويلة جدًا. الحد الأقصى %1$d حرف.</item>
+        <item quantity="one">هذه الرسالة طويلة جدًا. الحد الأقصى حرف واحد.</item>
+        <item quantity="two">هذه الرسالة طويلة جدًا. الحد الأقصى حرفان.</item>
+        <item quantity="few">هذه الرسالة طويلة جدًا. الحد الأقصى %1$d أحرف.</item>
+        <item quantity="many">هذه الرسالة طويلة جدًا. الحد الأقصى %1$d حرفًا.</item>
+        <item quantity="other">هذه الرسالة طويلة جدًا. الحد الأقصى %1$d حرف.</item>
+    </plurals>
+
+    <!-- ===== In place of a quoted message that is hidden. ===== -->
+    <string name="srv_chat_hidden_reply">رسالة مخفية</string>
+
+    <!-- ===== Lines the crew bot posts in the chat. ===== -->
+    <string name="srv_chat_bot_cancelled">أوقف فريق TestTrack هذه المجموعة. الدردشة الآن للقراءة فقط.</string>
+    <string name="srv_chat_bot_ended">انتهت الجولة. الدردشة الآن للقراءة فقط.</string>
+    <plurals name="srv_chat_bot_ended_deletes">
+        <item quantity="zero">انتهت الجولة. الدردشة الآن للقراءة فقط، وستُحذف بعد %1$d يوم.</item>
+        <item quantity="one">انتهت الجولة. الدردشة الآن للقراءة فقط، وستُحذف بعد يوم واحد.</item>
+        <item quantity="two">انتهت الجولة. الدردشة الآن للقراءة فقط، وستُحذف بعد يومين.</item>
+        <item quantity="few">انتهت الجولة. الدردشة الآن للقراءة فقط، وستُحذف بعد %1$d أيام.</item>
+        <item quantity="many">انتهت الجولة. الدردشة الآن للقراءة فقط، وستُحذف بعد %1$d يومًا.</item>
+        <item quantity="other">انتهت الجولة. الدردشة الآن للقراءة فقط، وستُحذف بعد %1$d يوم.</item>
+    </plurals>
+    <string name="srv_chat_bot_app_out">خرج %1$s من الجولة.</string>
+    <string name="srv_chat_bot_app_left">غادر %1$s المجموعة.</string>
+    <string name="srv_chat_bot_app_joined_run">انضم %1$s إلى الجولة.</string>
+    <!-- %1$s is the app, %2$d how many apps are in, %3$d how many the crew takes. -->
+    <plurals name="srv_chat_bot_app_joined">
+        <item quantity="zero">انضم %1$s. عدد التطبيقات الآن %2$d من %3$d.</item>
+        <item quantity="one">انضم %1$s. عدد التطبيقات الآن %2$d من %3$d.</item>
+        <item quantity="two">انضم %1$s. عدد التطبيقات الآن %2$d من %3$d.</item>
+        <item quantity="few">انضم %1$s. عدد التطبيقات الآن %2$d من %3$d.</item>
+        <item quantity="many">انضم %1$s. عدد التطبيقات الآن %2$d من %3$d.</item>
+        <item quantity="other">انضم %1$s. عدد التطبيقات الآن %2$d من %3$d.</item>
+    </plurals>
+    <!-- %1$s is the crew. -->
+    <string name="srv_chat_bot_started">اكتملت %1$s. يبدأ اليوم الأول عند منتصف الليل بتوقيتك.</string>
+    <string name="srv_chat_bot_first_night">بدأ اليوم الأول. افتح كل تطبيقات قائمتك مرة كل يوم.</string>
+    <!-- %1$d is tonight's number, %2$d how many nights the run has. -->
+    <string name="srv_chat_bot_halfway">وصلنا إلى منتصف الجولة: اليوم %1$d من %2$d.</string>
+    <string name="srv_chat_bot_last_night">هذا آخر أيام الجولة. افتح كل التطبيقات مرة أخيرة.</string>
+
+    <!-- ===== Inside a crew: visits, updates, feedback, votes. ===== -->
+    <string name="srv_crew_not_found">لا توجد مجموعة كهذه.</string>
+    <string name="srv_crew_gone">لم تعد هذه المجموعة موجودة.</string>
+    <string name="srv_crew_members_only_see">محتوى المجموعة لأعضائها فقط.</string>
+    <string name="srv_crew_no_record">لا يوجد في سجلك شيء عن هذه المجموعة.</string>
+    <string name="srv_crew_perfect_only">لا يُسترد سعر المقعد إلا بعد جولة كاملة في مجموعة انتهت.</string>
+    <string name="srv_crew_price_already_paid_back">استرددت سعر مقعدك عند إغلاق المجموعة.</string>
+    <string name="srv_crew_already_claimed">استلمت هذا من قبل.</string>
+    <string name="srv_crew_finished_apps_only">هذا السؤال للتطبيقات التي أكملت جولة مجموعتها فقط.</string>
+    <string name="srv_crew_already_answered">أجبت عن هذا من قبل.</string>
+    <string name="srv_crew_answer_time_passed">انتهت مهلة الإجابة.</string>
+    <string name="srv_crew_update_owner_only">إخبار المجموعة بالتحديث لصاحب التطبيق فقط.</string>
+    <string name="srv_crew_app_not_in_run">هذا التطبيق ليس في الجولة.</string>
+    <string name="srv_crew_run_over">انتهت جولة هذه المجموعة.</string>
+    <string name="srv_crew_update_not_from_play">ثبّت الإصدار الجديد من Google Play على هذا الهاتف أولًا. النسخة من Android Studio أو من ملف لا تُحتسب.</string>
+    <string name="srv_crew_update_already_has">هذا الإصدار لدى المجموعة بالفعل. ثبّت إصدارًا أحدث من Play أولًا.</string>
+    <string name="srv_crew_members_only_feedback">إرسال الملاحظات على تطبيقات المجموعة لأعضائها فقط.</string>
+    <string name="srv_crew_feedback_own_app">لا يمكنك إرسال ملاحظات على تطبيقك.</string>
+    <string name="srv_crew_app_not_part_of_run">هذا التطبيق ليس ضمن الجولة.</string>
+    <string name="srv_crew_down_owner_only">إعلان أن التطبيق لا يعمل متاح لصاحبه فقط.</string>
+    <string name="srv_crew_app_not_in_a_run">هذا التطبيق ليس في أي جولة.</string>
+    <string name="srv_crew_run_not_started_or_over">لم تبدأ جولتك بعد، أو انتهت.</string>
+    <string name="srv_crew_report_say_what">اكتب ما حدث في جملة واضحة تساعد صاحب التطبيق على الإصلاح.</string>
+    <string name="srv_crew_finished">انتهت هذه المجموعة.</string>
+    <string name="srv_crew_seat_decided">حُسم أمر هذا التطبيق من قبل.</string>
+    <string name="srv_crew_vote_own_app">لا يمكنك التصويت على تطبيقك.</string>
+    <string name="srv_crew_vote_members_only">التصويت على تطبيقات هذه المجموعة لأعضائها فقط.</string>
+    <string name="srv_crew_vote_own_first">يجب قبول تطبيقك أولًا، ففحصه يثبت أن إعدادك سليم.</string>
+    <string name="srv_crew_vote_already">أجبت عن هذا التطبيق من قبل.</string>
+    <string name="srv_crew_not_filling">هذه المجموعة لا تستقبل تطبيقات الآن.</string>
+    <string name="srv_crew_needs_two_apps">لا تبدأ المجموعة إلا بتطبيقين مقبولين على الأقل.</string>
+    <string name="srv_crew_not_started_for_you">لم تبدأ هذه المجموعة بالنسبة إليك بعد.</string>
+    <string name="srv_crew_this_run_over">انتهت هذه الجولة.</string>
+    <string name="srv_crew_details_deleted">حُذفت بيانات هذه المجموعة عند انتهائها.</string>
+    <string name="srv_crew_members_only_test">اختبار تطبيقات المجموعة لأعضائها فقط.</string>
+    <string name="srv_crew_not_running">جولة هذه المجموعة ليست جارية.</string>
+    <string name="srv_crew_app_not_here">هذا التطبيق ليس في هذه المجموعة.</string>
+    <string name="srv_crew_own_app_tonight">تطبيقك ليس من التطبيقات المطلوبة منك اليوم.</string>
+    <plurals name="srv_crew_update_first">
+        <item quantity="zero">حدّث %1$s من Google Play أولًا. توقف احتساب إصداره القديم بعد %2$d ساعة من صدور التحديث.</item>
+        <item quantity="one">حدّث %1$s من Google Play أولًا. توقف احتساب إصداره القديم بعد ساعة واحدة من صدور التحديث.</item>
+        <item quantity="two">حدّث %1$s من Google Play أولًا. توقف احتساب إصداره القديم بعد ساعتين من صدور التحديث.</item>
+        <item quantity="few">حدّث %1$s من Google Play أولًا. توقف احتساب إصداره القديم بعد %2$d ساعات من صدور التحديث.</item>
+        <item quantity="many">حدّث %1$s من Google Play أولًا. توقف احتساب إصداره القديم بعد %2$d ساعة من صدور التحديث.</item>
+        <item quantity="other">حدّث %1$s من Google Play أولًا. توقف احتساب إصداره القديم بعد %2$d ساعة من صدور التحديث.</item>
+    </plurals>
+    <plurals name="srv_crew_down_limit">
+        <item quantity="zero">لا يمكن إعلان أن التطبيق لا يعمل في هذه الجولة (%1$d).</item>
+        <item quantity="one">يمكن إعلان أن التطبيق لا يعمل مرة واحدة في الجولة، وقد استخدمتها.</item>
+        <item quantity="two">يمكن إعلان أن التطبيق لا يعمل مرتين في الجولة، وقد استخدمتهما.</item>
+        <item quantity="few">يمكن إعلان أن التطبيق لا يعمل %1$d مرات في الجولة، وقد استخدمتها كلها.</item>
+        <item quantity="many">يمكن إعلان أن التطبيق لا يعمل %1$d مرة في الجولة، وقد استخدمتها كلها.</item>
+        <item quantity="other">يمكن إعلان أن التطبيق لا يعمل %1$d مرة في الجولة، وقد استخدمتها كلها.</item>
+    </plurals>
+    <!-- %2$d is the number of a night of the run. -->
+    <string name="srv_crew_feedback_needed">أرسل ملاحظاتك الخاصة عن %1$s على Google Play أولًا. ابتداءً من يومك %2$d معه، لا يُحتسب فتحه إلا بعد إرسالها.</string>
+    <string name="srv_crew_finished_apps_stay">انتهت %1$s، فتبقى تطبيقاتها كما كانت عند انتهائها.</string>
+    <plurals name="srv_crew_stay_seconds">
+        <item quantity="zero">ابقَ في التطبيق %1$d ثانية حتى يُحتسب.</item>
+        <item quantity="one">ابقَ في التطبيق ثانية واحدة حتى يُحتسب.</item>
+        <item quantity="two">ابقَ في التطبيق ثانيتين حتى يُحتسب.</item>
+        <item quantity="few">ابقَ في التطبيق %1$d ثوانٍ حتى يُحتسب.</item>
+        <item quantity="many">ابقَ في التطبيق %1$d ثانية حتى يُحتسب.</item>
+        <item quantity="other">ابقَ في التطبيق %1$d ثانية حتى يُحتسب.</item>
+    </plurals>
+
+    <!-- ===== Circle, the feed. ===== -->
+    <string name="srv_feed_bad_page_marker">تعذّر تحميل المزيد. حمّل القائمة من جديد.</string>
+    <string name="srv_feed_page_marker_no_seed">تعذّر إكمال القائمة من حيث توقفت. حمّلها من جديد.</string>
+
+    <!-- ===== The testers group check. ===== -->
+    <string name="srv_group_check_failed_retry">تعذّر التحقق من عضويتك في مجموعة Google. حاول بعد قليل.</string>
+    <string name="srv_group_check_failed">تعذّر التحقق من العضوية في مجموعة Google.</string>
+    <string name="srv_group_not_configured">لم يتم إعداد التحقق من عضوية مجموعة Google.</string>
+    <string name="srv_group_list_unreadable">تعذّرت قراءة قائمة أعضاء مجموعة Google.</string>
+    <string name="srv_group_check_timeout">استغرق التحقق من العضوية في مجموعة Google وقتًا طويلًا.</string>
+    <string name="srv_group_own_only">يمكنك إدارة عضويتك أنت فقط في مجموعة Google.</string>
+
+    <!-- ===== Too many requests. ===== -->
+    <string name="srv_limit_reading">طلبات كثيرة في وقت قصير. سجّل الدخول، أو حاول بعد قليل.</string>
+    <string name="srv_limit_sign_in">محاولات تسجيل دخول كثيرة. حاول بعد قليل.</string>
+    <string name="srv_limit_play">بحثت عن تطبيقات كثيرة على Google Play خلال الساعة الماضية. حاول بعد قليل.</string>
+    <string name="srv_limit_upload">أرسلت صورًا كثيرة خلال الساعة الماضية. حاول بعد قليل.</string>
+    <string name="srv_limit_visit">أرسلت زيارات كثيرة خلال الساعة الماضية. حاول بعد قليل.</string>
+    <string name="srv_limit_private_invite">دعوت أشخاصًا كثيرين خلال الساعة الماضية. حاول بعد قليل.</string>
+    <string name="srv_limit_private_invite_day">دعوت أشخاصًا كثيرين اليوم. حاول غدًا.</string>
+    <string name="srv_limit_install_report_day">أبلغت عن تطبيقات كثيرة اليوم. حاول غدًا.</string>
+    <string name="srv_limit_changes">أجريت تغييرات كثيرة خلال الساعة الماضية. حاول بعد قليل.</string>
+
+    <!-- ===== Names the server gives where there is nobody's own. ===== -->
+    <string name="srv_name_deleted_account">حساب محذوف</string>
+    <!-- Stands where a name would: a developer with no name. -->
+    <string name="srv_name_developer">مطور</string>
+    <!-- The name the crew's automatic messages are posted under. -->
+    <string name="srv_name_crew_bot">بوت المجموعة</string>
+    <!-- Stand in a chat mention for a person the reader hid, after the @: "@member", "@app". -->
+    <string name="srv_name_hidden_member">عضو</string>
+    <string name="srv_name_hidden_app">تطبيق</string>
+
+    <!-- ===== Looking an app up on Google Play. ===== -->
+    <string name="srv_play_no_such_package">لا يوجد على Play تطبيق باسم الحزمة هذا. تحقق منه، أو اختر «اختبار مغلق» إذا لم يُنشر للعموم بعد.</string>
+    <string name="srv_play_closed_lookup_not_set_up">البحث عن تطبيقات الاختبار المغلق غير متاح بعد.</string>
+    <string name="srv_play_no_answer">لم يرد Play على طلبنا لهذا التطبيق. حاول بعد قليل.</string>
+    <string name="srv_play_unreachable">تعذّر الاتصال بـ Play الآن. حاول بعد قليل.</string>
+    <string name="srv_play_lookup_failed">تعذّر البحث عن هذا التطبيق الآن.</string>
+    <string name="srv_play_signing_in_again">يعيد فاحص Play لدينا تسجيل دخوله. حاول بعد دقيقتين.</string>
+    <string name="srv_play_listing_not_visible">لا يعرض Play هذا التطبيق لنا. أضف مجموعة Google الخاصة بنا، %1$s، إلى مسار الاختبار المغلق، وتأكد من طرح إصدار عليه، ثم حاول مرة أخرى.</string>
+</resources>
