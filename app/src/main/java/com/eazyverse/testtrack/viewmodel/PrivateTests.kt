@@ -1,5 +1,8 @@
 package com.eazyverse.testtrack.viewmodel
 
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.ApiMyPrivateTest
 import com.eazyverse.testtrack.net.ApiPrivateResults
 import com.eazyverse.testtrack.net.ApiPrivateTester
@@ -132,8 +135,16 @@ private val EMAIL = Regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
 fun privateCountsLine(results: PrivateResults?): String {
     val testing = results?.testing ?: 0
     val invited = results?.invited ?: 0
-    val parts = listOfNotNull("$testing testing".takeIf { testing > 0 }, "$invited invited".takeIf { invited > 0 })
-    return if (parts.isEmpty()) "Add people by email. Only you see them." else parts.joinToString(", ") + ". Only you see them."
+    val parts =
+        listOfNotNull(
+            testing.takeIf { it > 0 }?.let { trn(R.plurals.lobby_private_count_testing, it) },
+            invited.takeIf { it > 0 }?.let { trn(R.plurals.lobby_private_count_invited, it) },
+        )
+    return when (parts.size) {
+        0 -> tr(R.string.lobby_private_counts_none)
+        1 -> tr(R.string.lobby_private_counts_one, parts[0])
+        else -> tr(R.string.lobby_private_counts_two, parts[0], parts[1])
+    }
 }
 
 internal fun ApiMyPrivateTest.toTest() =

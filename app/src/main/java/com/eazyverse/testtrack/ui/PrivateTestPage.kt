@@ -36,7 +36,9 @@ import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Play
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.PrivateState
 import com.eazyverse.testtrack.viewmodel.PrivateTest
@@ -77,10 +79,10 @@ fun PrivateTestScreen(
     CrewDialogsHost(crews, dialogs)
     if (stopping && test != null) {
         Ask(
-            title = "Stop testing ${test.appName}?",
-            body = "${test.ownerName.substringBefore(' ')} keeps the nights you opened. Only a new invite starts it again.",
-            confirm = "Stop testing",
-            dismiss = "Keep testing",
+            title = tr(R.string.lobby_page_stop_title, test.appName),
+            body = tr(R.string.lobby_page_stop_body, test.ownerName.substringBefore(' ')),
+            confirm = tr(R.string.lobby_page_stop),
+            dismiss = tr(R.string.lobby_page_keep_testing),
             destructive = true,
             onConfirm = {
                 stopping = false
@@ -105,9 +107,9 @@ fun PrivateTestBody(
 ) {
     Column(Modifier.fillMaxSize()) {
         PageBar(
-            test?.appName ?: "Private testing",
+            test?.appName ?: tr(R.string.lobby_private_testing),
             onBack,
-            subtitle = test?.let { "Private testing for ${it.ownerName}" },
+            subtitle = test?.let { tr(R.string.lobby_page_for_owner, it.ownerName) },
             loading = test == null && loading,
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -116,9 +118,9 @@ fun PrivateTestBody(
                 test == null ->
                     RobotState(
                         Prop.Calendar,
-                        "Not testing this now",
-                        "The invite was answered or the test is over.",
-                        action = "Back",
+                        tr(R.string.lobby_page_gone_title),
+                        tr(R.string.lobby_page_gone_body),
+                        action = tr(R.string.common_back),
                         onAction = onBack,
                     )
                 else -> PrivateTestDetails(test)
@@ -128,14 +130,22 @@ fun PrivateTestBody(
         if (test != null && test.state == PrivateState.ACCEPTED) {
             Column(Modifier.fillMaxWidth().snackFloor().padding(start = Gutter, end = Gutter, top = 8.dp, bottom = 6.dp + dockRoom())) {
                 if (installed) {
-                    Primary("Open ${test.appName}", Modifier.fillMaxWidth(), mark = rememberVectorPainter(Lucide.Play)) { onOpen(test) }
+                    Primary(
+                        tr(R.string.lobby_page_open_app, test.appName),
+                        Modifier.fillMaxWidth(),
+                        mark = rememberVectorPainter(Lucide.Play),
+                    ) { onOpen(test) }
                 } else {
-                    Primary("Install ${test.appName}", Modifier.fillMaxWidth(), mark = rememberVectorPainter(Lucide.Download)) {
+                    Primary(
+                        tr(R.string.lobby_page_install_app, test.appName),
+                        Modifier.fillMaxWidth(),
+                        mark = rememberVectorPainter(Lucide.Download),
+                    ) {
                         onInstall(test)
                     }
                 }
                 InlineAction(
-                    "Stop testing",
+                    tr(R.string.lobby_page_stop),
                     Modifier.padding(top = 6.dp),
                     busy = busy,
                     color = Tt.colors.bad,
@@ -171,12 +181,12 @@ private fun PrivateTestDetails(test: PrivateTest) {
         Spacer(Modifier.height(16.dp))
         CrewCard(padding = PaddingValues(16.dp)) {
             when {
-                ended -> StatusChip("Stopped", Tone.QUIET, if (test.runOver) Lucide.Calendar else Lucide.LogOut)
-                test.openedToday -> StatusChip("Opened tonight", Tone.OK, Lucide.CircleCheck)
-                else -> StatusChip("Not opened tonight", Tone.QUIET, Lucide.Moon)
+                ended -> StatusChip(tr(R.string.lobby_page_stopped), Tone.QUIET, if (test.runOver) Lucide.Calendar else Lucide.LogOut)
+                test.openedToday -> StatusChip(tr(R.string.lobby_opened_tonight), Tone.OK, Lucide.CircleCheck)
+                else -> StatusChip(tr(R.string.lobby_not_opened_tonight), Tone.QUIET, Lucide.Moon)
             }
             Text(
-                if (ended) "${test.stoppedLine()}." else test.openedLine(),
+                if (ended) test.stoppedSentence() else test.openedLine(),
                 Modifier.padding(top = 10.dp),
                 style = MaterialTheme.typography.bodyMedium,
                 color = t.text2,
@@ -190,15 +200,19 @@ private fun PrivateTestDetails(test: PrivateTest) {
                     total = test.runDays,
                 )
                 MeterLabels(
-                    "Night ${minOf(test.day, test.runDays)} of ${test.runDays}",
-                    if (test.daysLeft > 0) "Ends in ${test.daysLeft} ${pluralOf(test.daysLeft, "day")}" else "Ends after tonight",
+                    tr(R.string.lobby_night_of, minOf(test.day, test.runDays), test.runDays),
+                    if (test.daysLeft > 0) {
+                        trn(R.plurals.lobby_page_ends_in, test.daysLeft)
+                    } else {
+                        tr(R.string.lobby_page_ends_tonight)
+                    },
                 )
             }
         }
         IconLine(
             Lucide.Info,
             t.text4,
-            AnnotatedString("Opening counts after ${CrewRules.VISIT_SECONDS} seconds in front, as in a crew. No picture is taken."),
+            AnnotatedString(trn(R.plurals.lobby_page_counts_after, CrewRules.VISIT_SECONDS)),
             TextStyles.DialogNote,
             t.text4,
             Modifier.padding(top = 12.dp),

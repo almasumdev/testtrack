@@ -12,10 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.HandHeart
@@ -25,6 +22,9 @@ import com.composables.icons.lucide.MessageCircle
 import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Ticket
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.VolunteerSpot
 import com.eazyverse.testtrack.viewmodel.VolunteerViewModel
@@ -47,9 +47,9 @@ internal fun VolunteerJoinSheet(
     val t = Tt.colors
     val apps = spot.icons.size
     PickerSheet(
-        title = "Volunteer in ${spot.name}",
+        title = tr(R.string.lobby_join_title, spot.name),
         onDismiss = onDismiss,
-        subtitle = "${spot.nightLine}, $apps apps",
+        subtitle = tr(R.string.lobby_join_subtitle, spot.nightLine, trn(R.plurals.common_apps, apps)),
         skipHalf = true,
         leading = { IconTile(Lucide.HandHeart, 36.dp, corner = 12.dp) },
     ) { close ->
@@ -59,54 +59,51 @@ internal fun VolunteerJoinSheet(
                 Spacer(Modifier.height(14.dp))
             }
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                SheetLine(Lucide.Moon, "Open all $apps apps every night", ", the same round as members, pictures too.")
+                SheetLine(Lucide.Moon, styledN(R.plurals.lobby_join_open_all, apps, b = strongInk()))
                 SheetLine(
                     Lucide.Ticket,
-                    "${CrewRules.VOLUNTEER_NIGHT_TIX} tix for each night you finish.",
-                    " Up to ${spot.tix} tix in this crew.",
+                    styledN(
+                        R.plurals.lobby_join_pay,
+                        CrewRules.VOLUNTEER_NIGHT_TIX,
+                        CrewRules.VOLUNTEER_NIGHT_TIX,
+                        trn(R.plurals.lobby_join_most, spot.tix),
+                        b = strongInk(),
+                    ),
                 )
-                SheetLine(Lucide.TriangleAlert, "Miss one night and you're out.", " One app left unopened is a miss.", t.warn)
-                SheetLine(Lucide.MessageCircle, "", "Chat with the crew. Reports and votes stay with members.")
-                SheetLine(Lucide.LogOut, "", "Leave any time. The tix you earned stay yours.")
+                SheetLine(Lucide.TriangleAlert, styled(R.string.lobby_join_miss, b = strongInk().copy(color = t.warn)), t.warn)
+                SheetLine(Lucide.MessageCircle, AnnotatedString(tr(R.string.lobby_join_chat)))
+                SheetLine(Lucide.LogOut, AnnotatedString(tr(R.string.lobby_join_leave)))
             }
             TintBox(Modifier.padding(top = 12.dp)) {
                 IconLine(
                     Lucide.Clock,
                     t.accentInk,
-                    buildAnnotatedString {
-                        append("Your first night is ")
-                        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = t.text)) { append("night ${spot.firstNight}") }
-                        append(", from midnight your time. Install the apps before then.")
-                    },
+                    strong(R.string.lobby_join_first_night, spot.firstNight),
                     TextStyles.PageLine,
                     t.text2,
                     Modifier.padding(vertical = 2.dp),
                 )
             }
             Spacer(Modifier.height(16.dp))
-            Primary("Volunteer", busy = busy, mark = rememberVectorPainter(Lucide.HandHeart)) {
+            Primary(tr(R.string.lobby_vol_button), busy = busy, mark = rememberVectorPainter(Lucide.HandHeart)) {
                 onJoin { close(onDismiss) }
             }
         }
     }
 }
 
-/** One line of a sheet's deal: its icon inline, a bold start (in [ink] for a warning) and the rest. */
+/** One line of a sheet's deal: its icon inline and its sentence, the icon in [ink] for a warning. */
 @Composable
 internal fun SheetLine(
     icon: ImageVector,
-    bold: String,
-    rest: String,
+    said: AnnotatedString,
     ink: Color? = null,
 ) {
     val t = Tt.colors
     IconLine(
         icon,
         ink ?: t.accentInk,
-        buildAnnotatedString {
-            if (bold.isNotEmpty()) withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = ink ?: t.text)) { append(bold) }
-            append(rest)
-        },
+        said,
         LineStyle,
         t.text2,
         iconSize = 15.dp,

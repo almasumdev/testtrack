@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.ApiMyPrivateTests
 import com.eazyverse.testtrack.net.ApiPrivateResults
 import com.eazyverse.testtrack.net.ApiPrivateTester
@@ -25,6 +26,8 @@ import org.junit.Test
  * owner's grid and lines, the tester's band, and an ask that stops while the reader is away.
  */
 class PrivateTestersWireTest {
+    private val words = EnglishWords()
+
     private val json = Json { ignoreUnknownKeys = true }
 
     private val mine =

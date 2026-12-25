@@ -31,15 +31,15 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -173,13 +173,14 @@ internal fun ownerLine(
     owner: String,
     signIn: Boolean,
     tail: String = "",
-) = buildAnnotatedString {
-    append("by $owner")
-    if (signIn) {
-        append(", ")
-        withStyle(SpanStyle(color = Tt.colors.accentInk, fontWeight = FontWeight.SemiBold)) { append("has a sign-in") }
+): AnnotatedString {
+    val marked = SpanStyle(color = Tt.colors.accentInk, fontWeight = FontWeight.SemiBold)
+    return when {
+        signIn && tail.isNotBlank() -> styled(R.string.lobby_owner_by_sign_in_state, owner, tail, b = marked)
+        signIn -> styled(R.string.lobby_owner_by_sign_in, owner, b = marked)
+        tail.isNotBlank() -> styled(R.string.lobby_owner_by_state, owner, tail)
+        else -> styled(R.string.lobby_owner_by, owner)
     }
-    if (tail.isNotBlank()) append(", $tail")
 }
 
 /** One row of a crew's page. [trailing] is the pill or the chip; the chevron always follows. */
@@ -248,16 +249,16 @@ internal fun InstallRow(
         ownerLine(
             seat.owner,
             seat.notes.isNotBlank() && !notPlay,
-            if (notPlay && !seat.reported && seat.state != SeatState.CHECKING) "not installed from Google Play" else "",
+            if (notPlay && !seat.reported && seat.state != SeatState.CHECKING) tr(R.string.lobby_state_not_from_play) else "",
         )
     CrewPageRow(seat.packageName, seat.appName, line, icon = seat.icon, onOpen = {
         onSheet(RowSheet(seat, SheetKind.INSTALL))
     }) {
         when {
-            seat.reported -> StatusChip("Reported", Tone.WARN)
-            seat.state == SeatState.CHECKING -> StatusChip("Being checked", Tone.QUIET)
-            installed && !notPlay -> StatusChip("Installed", Tone.OK)
-            else -> RowPill("Install", PillKind.SOFT) { actions.onInstall(seat) }
+            seat.reported -> StatusChip(tr(R.string.lobby_chip_reported), Tone.WARN)
+            seat.state == SeatState.CHECKING -> StatusChip(tr(R.string.lobby_chip_being_checked), Tone.QUIET)
+            installed && !notPlay -> StatusChip(tr(R.string.lobby_chip_installed), Tone.OK)
+            else -> RowPill(tr(R.string.common_install), PillKind.SOFT) { actions.onInstall(seat) }
         }
     }
 }
@@ -274,10 +275,11 @@ internal fun AskedRow(
     val notPlay = installed && actions.sideloaded(seat.packageName)
     val tail =
         when {
-            seat.myVote != null -> "${seat.yes} Yes and ${seat.no} No"
-            notPlay -> "not installed from Google Play"
-            installed -> "on your phone"
-            else -> if (seat.yes > 0) "${seat.yes} Yes so far" else "nobody has answered yet"
+            seat.myVote != null -> tr(R.string.lobby_state_votes, seat.yes, seat.no)
+            notPlay -> tr(R.string.lobby_state_not_from_play)
+            installed -> tr(R.string.lobby_state_on_phone)
+            seat.yes > 0 -> tr(R.string.lobby_state_yes_so_far, seat.yes)
+            else -> tr(R.string.lobby_state_nobody_answered)
         }
     CrewPageRow(
         seat.packageName,
@@ -287,17 +289,17 @@ internal fun AskedRow(
         icon = seat.icon,
     ) {
         when {
-            seat.myVote == true -> StatusChip("You said Yes", Tone.OK)
-            seat.myVote == false -> StatusChip("You said No", Tone.WARN)
+            seat.myVote == true -> StatusChip(tr(R.string.lobby_chip_said_yes), Tone.OK)
+            seat.myVote == false -> StatusChip(tr(R.string.lobby_chip_said_no), Tone.WARN)
             installed && !notPlay ->
                 RowPill(
-                    "It installed",
+                    tr(R.string.lobby_button_it_installed),
                     PillKind.OK,
                     busy = actions.busySeat == seat.id,
                     // Not until Play is read as the source, which takes a moment on a first look.
                     enabled = actions.fromPlay(seat.packageName),
                 ) { actions.onVote(seat, true) }
-            else -> RowPill("Install", PillKind.SOFT) { actions.onInstall(seat) }
+            else -> RowPill(tr(R.string.common_install), PillKind.SOFT) { actions.onInstall(seat) }
         }
     }
 }

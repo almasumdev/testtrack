@@ -24,11 +24,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.ChevronRight
@@ -38,6 +36,8 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Ticket
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.SpotState
 import com.eazyverse.testtrack.viewmodel.VolunteerSpot
@@ -70,14 +70,14 @@ internal fun LazyListScope.volunteerSpots(section: VolunteerSection) {
     item(key = "volunteer-head") {
         Column {
             // The list's 8dp gap and these 12 make the usual 20 above a heading.
-            CrewHeading("Volunteer in a running crew", if (open > 0) "$open" else null, top = 12.dp)
+            CrewHeading(tr(R.string.lobby_vol_heading), if (open > 0) "$open" else null, top = 12.dp)
             val strong = SpanStyle(fontWeight = FontWeight.Bold, color = Tt.colors.text)
             TintedNote(
-                buildAnnotatedString {
-                    append("No app needed. Earn ")
-                    withStyle(strong) { append("${CrewRules.VOLUNTEER_NIGHT_TIX} tix") }
-                    append(" a night")
-                },
+                styled(
+                    R.string.lobby_vol_no_app_needed,
+                    trn(R.plurals.common_tix, CrewRules.VOLUNTEER_NIGHT_TIX),
+                    b = strong,
+                ),
                 Modifier.padding(horizontal = Gutter).padding(top = 4.dp, bottom = 2.dp),
                 Lucide.Ticket,
             )
@@ -116,11 +116,15 @@ internal fun VolunteerSpotRow(
         }
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            val spotsFree = if (spot.free == 1) "1 spot" else "${spot.free} spots"
-            StatusChip(if (mine) "You volunteer here" else spotsFree, Tone.OK, if (mine) Lucide.Check else Lucide.Users)
+            val spotsFree = trn(R.plurals.lobby_vol_spots, spot.free)
+            StatusChip(
+                if (mine) tr(R.string.lobby_vol_you_here) else spotsFree,
+                Tone.OK,
+                if (mine) Lucide.Check else Lucide.Users,
+            )
             Spacer(Modifier.width(8.dp))
             Text(
-                if (mine) "" else "Up to ${spot.tix} tix",
+                if (mine) "" else trn(R.plurals.lobby_vol_up_to, spot.tix),
                 // The note sits at the right end; a gap keeps it off the Volunteer pill or arrow.
                 Modifier.weight(1f).padding(end = 8.dp),
                 style = TextStyles.NoteLine,
@@ -132,7 +136,7 @@ internal fun VolunteerSpotRow(
             if (mine) {
                 Icon(Lucide.ChevronRight, null, Modifier.size(18.dp), tint = Tt.colors.text4)
             } else {
-                RowPill("Volunteer", PillKind.SOFT, leading = Lucide.HandHeart) { onVolunteer(spot) }
+                RowPill(tr(R.string.lobby_vol_button), PillKind.SOFT, leading = Lucide.HandHeart) { onVolunteer(spot) }
             }
         }
     }
@@ -141,7 +145,7 @@ internal fun VolunteerSpotRow(
 /** The crew's apps by their Play icons alone, in the strip every crew tile uses. */
 @Composable
 internal fun SpotIcons(icons: List<String>) {
-    CrewAppIconStrip(icons.size, "${icons.size} apps") { side ->
+    CrewAppIconStrip(icons.size, trn(R.plurals.common_apps, icons.size)) { side ->
         icons.forEachIndexed { i, icon ->
             key(i) {
                 if (icon.isBlank()) {
@@ -160,7 +164,7 @@ private fun NoSpotsCard() {
     CrewCard(padding = PaddingValues(16.dp)) {
         RobotState(
             Prop.Kite,
-            "No free spots",
+            tr(R.string.lobby_vol_no_spots),
             stringResource(R.string.volunteer_none_body),
             fill = false,
             compact = true,

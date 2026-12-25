@@ -9,12 +9,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Calendar
 import com.composables.icons.lucide.Eye
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.Ticket
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.PrivateTest
 
 /*
@@ -34,11 +37,11 @@ internal fun PrivateInviteRows(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         invites.forEach { invite ->
             AskRow(
-                "Invite from ${invite.ownerName}",
-                "Test ${invite.appName}. No tix, no rules.",
+                tr(R.string.lobby_invite_from, invite.ownerName),
+                tr(R.string.lobby_invite_row_line, invite.appName),
                 { onOpen(invite) },
                 leading = { AppMark(invite.packageName, invite.appName, invite.icon, size = 40.dp) },
-                trailing = { RowPill("See", PillKind.SOFT, touchTarget = false) { onOpen(invite) } },
+                trailing = { RowPill(tr(R.string.lobby_invite_see), PillKind.SOFT, touchTarget = false) { onOpen(invite) } },
             )
         }
     }
@@ -54,24 +57,24 @@ internal fun PrivateInviteSheet(
     onDismiss: () -> Unit,
 ) {
     PickerSheet(
-        title = "Test ${invite.appName}?",
+        title = tr(R.string.lobby_invite_title, invite.appName),
         onDismiss = onDismiss,
-        subtitle = "From ${invite.ownerName}",
+        subtitle = tr(R.string.lobby_invite_subtitle_from, invite.ownerName),
         subtitleSingleLine = true,
         skipHalf = true,
         leading = { AppMark(invite.packageName, invite.appName, invite.icon, size = 36.dp) },
     ) { close ->
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                SheetLine(Lucide.Play, "", "Open it from TestTrack when you like.")
-                SheetLine(Lucide.Eye, "Only ${invite.ownerName} sees", " the nights you open it.")
-                SheetLine(Lucide.Ticket, "", "No tix and no rules. Stop any time.")
-                SheetLine(Lucide.Calendar, "", "Ends when ${invite.crewName} ends.")
+                SheetLine(Lucide.Play, AnnotatedString(tr(R.string.lobby_invite_open_when)))
+                SheetLine(Lucide.Eye, strong(R.string.lobby_invite_only_owner, invite.ownerName))
+                SheetLine(Lucide.Ticket, AnnotatedString(tr(R.string.lobby_invite_no_rules)))
+                SheetLine(Lucide.Calendar, AnnotatedString(tr(R.string.lobby_invite_ends_when, invite.crewName)))
             }
             Spacer(Modifier.height(18.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Secondary("Decline", Modifier.weight(1f), enabled = !busy) { onDecline { close {} } }
-                Primary("Accept", Modifier.weight(1f), busy = busy) { onAccept { close {} } }
+                Secondary(tr(R.string.lobby_invite_decline), Modifier.weight(1f), enabled = !busy) { onDecline { close {} } }
+                Primary(tr(R.string.lobby_invite_accept), Modifier.weight(1f), busy = busy) { onAccept { close {} } }
             }
         }
     }

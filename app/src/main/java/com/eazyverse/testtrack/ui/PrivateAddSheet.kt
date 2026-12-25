@@ -26,6 +26,8 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Mail
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.InviteRefusal
 import com.eazyverse.testtrack.viewmodel.looksLikeEmail
@@ -57,9 +59,9 @@ internal fun PrivateAddSheet(
     val refused = refusal?.takeIf { it.email.equals(email.trim(), ignoreCase = true) }
     val ready = looksLikeEmail(email) && refused == null && !busy
     PickerSheet(
-        title = "Add a private tester",
+        title = tr(R.string.lobby_add_title),
         onDismiss = onDismiss,
-        subtitle = "Until $crewName ends",
+        subtitle = tr(R.string.lobby_add_until, crewName),
         subtitleSingleLine = true,
         skipHalf = true,
         leading = { AppMark(packageName, appName, icon, size = 36.dp, ownIcon = true) },
@@ -69,13 +71,13 @@ internal fun PrivateAddSheet(
             OutlinedField(
                 value = email,
                 onValueChange = { email = it.take(EMAIL_MAX) },
-                label = "Email",
+                label = tr(R.string.lobby_add_email),
                 leadingIcon = Lucide.Mail,
                 keyboardType = KeyboardType.Email,
                 imeAction = ImeAction.Send,
                 onImeAction = send,
                 error = refused?.takeIf { it.noAccount }?.message,
-                hint = if (refused != null && !refused.noAccount) refused.message else "The email of their TestTrack account, exactly.",
+                hint = if (refused != null && !refused.noAccount) refused.message else tr(R.string.lobby_add_hint),
             )
             when {
                 busy -> FoundRow(null, email.trim(), null, Modifier.padding(top = 12.dp))
@@ -83,7 +85,7 @@ internal fun PrivateAddSheet(
                     IconLine(
                         Lucide.Info,
                         t.text4,
-                        AnnotatedString("Check the spelling, or ask them to sign in to TestTrack with it first."),
+                        AnnotatedString(tr(R.string.lobby_add_check_spelling)),
                         TextStyles.DialogNote,
                         t.text4,
                         Modifier.padding(top = 12.dp),
@@ -92,7 +94,7 @@ internal fun PrivateAddSheet(
             }
             Spacer(Modifier.height(14.dp))
             Primary(
-                "Send invite",
+                tr(R.string.lobby_add_send),
                 Modifier.fillMaxWidth(),
                 busy = busy,
                 enabled = ready,
@@ -106,9 +108,9 @@ internal fun PrivateAddSheet(
 /** What the chip beside a refused address says: who that account is to this app. */
 private fun refusedChip(code: String): Pair<String, Tone> =
     when (code) {
-        InviteRefusal.OWN_ACCOUNT -> "You" to Tone.QUIET
-        InviteRefusal.ALREADY_TESTING -> "Testing" to Tone.OK
-        else -> "Declined" to Tone.BAD
+        InviteRefusal.OWN_ACCOUNT -> tr(R.string.lobby_add_chip_you) to Tone.QUIET
+        InviteRefusal.ALREADY_TESTING -> tr(R.string.lobby_add_chip_testing) to Tone.OK
+        else -> tr(R.string.lobby_add_chip_declined) to Tone.BAD
     }
 
 /**

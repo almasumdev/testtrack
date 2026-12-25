@@ -28,7 +28,9 @@ import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.UserX
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -86,15 +88,15 @@ internal fun VolunteerCard(
             IconTile(Lucide.HandHeart, 36.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text("Volunteering", style = AppTileName, color = Tt.colors.text)
+                Text(tr(R.string.lobby_vol_card_title), style = AppTileName, color = Tt.colors.text)
                 Text(
-                    "${CrewRules.VOLUNTEER_NIGHT_TIX} tix for each night you finish",
+                    trn(R.plurals.lobby_vol_card_pay, CrewRules.VOLUNTEER_NIGHT_TIX),
                     style = TextStyles.NoteLine,
                     color = Tt.colors.text3,
                 )
             }
             InlineAction(
-                "Leave",
+                tr(R.string.lobby_vol_leave),
                 leading = Lucide.LogOut,
                 color = Tt.colors.bad,
                 busy = actions.busySeat == spot.id,
@@ -102,9 +104,9 @@ internal fun VolunteerCard(
         }
         VolunteerStats(
             listOf(
-                "${spot.nightsPaid}" to "${pluralOf(spot.nightsPaid, "night")} done",
-                "${spot.tixEarned} tix" to "earned",
-                "$toGo" to "${pluralOf(toGo, "night")} to go",
+                "${spot.nightsPaid}" to trn(R.plurals.lobby_vol_stat_nights_done, spot.nightsPaid),
+                trn(R.plurals.common_tix, spot.tixEarned) to tr(R.string.lobby_vol_stat_earned),
+                "$toGo" to trn(R.plurals.lobby_vol_stat_nights_to_go, toGo),
             ),
             Modifier.padding(top = 12.dp),
         )
@@ -118,23 +120,33 @@ internal fun VolunteerEndedHero(
     actions: CrewActions,
 ) {
     val spot = crew.volunteer ?: return
-    val missed = spot.lastNight?.let { "Night ${it + 1} wasn't finished." } ?: "A night wasn't finished."
+    val missed = spot.lastNight?.let { tr(R.string.lobby_vol_night_missed, it + 1) } ?: tr(R.string.lobby_vol_a_night_missed)
     val (chip, headline, line) =
         when (spot.state) {
-            "out" -> Triple("Out", "You're out of ${crew.name}", spot.endReason.ifBlank { missed })
+            "out" ->
+                Triple(
+                    tr(R.string.lobby_vol_out_chip),
+                    tr(R.string.lobby_vol_out_title, crew.name),
+                    spot.endReason.ifBlank { missed },
+                )
             "released" ->
                 Triple(
-                    "Spot closed",
-                    "Your volunteer spot in ${crew.name} closed",
-                    "An app came back into the run. Nights you finished are paid.",
+                    tr(R.string.lobby_vol_closed_chip),
+                    tr(R.string.lobby_vol_closed_title, crew.name),
+                    tr(R.string.lobby_vol_closed_line),
                 )
             "removed" ->
                 Triple(
-                    "Taken out",
-                    "The TestTrack team took you out of ${crew.name}",
-                    spot.endReason.ifBlank { "Nights you finished are paid." },
+                    tr(R.string.lobby_chip_taken_out),
+                    tr(R.string.lobby_vol_removed_title, crew.name),
+                    spot.endReason.ifBlank { tr(R.string.lobby_vol_nights_paid) },
                 )
-            else -> Triple("Left", "You left ${crew.name}", "Nights you finished are paid.")
+            else ->
+                Triple(
+                    tr(R.string.lobby_vol_left_chip),
+                    tr(R.string.lobby_vol_left_title, crew.name),
+                    tr(R.string.lobby_vol_nights_paid),
+                )
         }
     Column {
         CrewHero(
@@ -146,13 +158,13 @@ internal fun VolunteerEndedHero(
             extra = {
                 VolunteerStats(
                     listOf(
-                        "${spot.nightsPaid}" to "${pluralOf(spot.nightsPaid, "night")} done",
-                        "${spot.tixEarned} tix" to "earned and kept",
+                        "${spot.nightsPaid}" to trn(R.plurals.lobby_vol_stat_nights_done, spot.nightsPaid),
+                        trn(R.plurals.common_tix, spot.tixEarned) to tr(R.string.lobby_vol_stat_earned_kept),
                     ),
                     Modifier.padding(top = 12.dp),
                 )
                 Spacer(Modifier.height(14.dp))
-                Primary("Find another crew", Modifier.fillMaxWidth(), mark = rememberVectorPainter(Lucide.HandHeart)) {
+                Primary(tr(R.string.lobby_vol_find_another), Modifier.fillMaxWidth(), mark = rememberVectorPainter(Lucide.HandHeart)) {
                     actions.onFindCrew()
                 }
             },
@@ -162,9 +174,9 @@ internal fun VolunteerEndedHero(
             Tt.colors.text4,
             AnnotatedString(
                 if (spot.state == "out") {
-                    "Volunteers are out after one missed night, so ${crew.name} can't take you back."
+                    tr(R.string.lobby_vol_one_miss, crew.name)
                 } else {
-                    "You can't volunteer in ${crew.name} again."
+                    tr(R.string.lobby_vol_not_again, crew.name)
                 },
             ),
             TextStyles.DialogNote,
@@ -186,7 +198,11 @@ internal fun CrewTileVolunteer(
         IconTile(Lucide.HandHeart, 28.dp)
         Spacer(Modifier.width(8.dp))
         Text(
-            if (spot.ended) "No longer volunteering here" else "Volunteering, ${CrewRules.VOLUNTEER_NIGHT_TIX} tix a night",
+            if (spot.ended) {
+                tr(R.string.lobby_vol_tile_ended)
+            } else {
+                trn(R.plurals.lobby_vol_tile_paid, CrewRules.VOLUNTEER_NIGHT_TIX)
+            },
             if (trailing != null) Modifier.weight(1f) else Modifier,
             style = TextStyles.PageLine,
             color = Tt.colors.text2,

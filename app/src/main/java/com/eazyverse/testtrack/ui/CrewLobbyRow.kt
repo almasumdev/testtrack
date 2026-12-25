@@ -13,7 +13,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -32,7 +34,7 @@ internal fun CrewLobbyRow(
     CrewCard(padding = PaddingValues(16.dp), onClick = onOpen) {
         CrewTileHeading(
             crew.name,
-            if (crew.out) "Sent back" else "${crew.filled} of ${CrewRules.SEATS} in",
+            if (crew.out) tr(R.string.lobby_chip_sent_back) else tr(R.string.lobby_row_count_in, crew.filled, CrewRules.SEATS),
             if (crew.out) Tone.BAD else null,
             trailing = headingChat(crew, showApp, onChat),
         )
@@ -57,19 +59,26 @@ private fun LobbyStanding(crew: Crew) {
     val reported = (mine?.reports ?: 0) > 0
     val headline =
         when {
-            crew.out -> if (mine?.state == SeatState.REMOVED) "Taken out by the team" else "Your app needs a fix"
-            checking -> "Members are checking your app"
-            reported -> "${mine?.reports ?: 1} ${pluralOf(mine?.reports ?: 1, "report")}"
-            !crew.filling -> if (crew.startsIn < 60_000L) "Starts any moment" else "Starts in ${untilStart(crew.startsIn)}"
-            else -> "Your seat is held"
+            crew.out ->
+                if (mine?.state == SeatState.REMOVED) tr(R.string.lobby_row_taken_out) else tr(R.string.lobby_row_needs_fix)
+            checking -> tr(R.string.lobby_row_checking)
+            reported -> trn(R.plurals.lobby_reports, mine?.reports ?: 1)
+            !crew.filling ->
+                if (crew.startsIn < 60_000L) {
+                    tr(R.string.lobby_row_starts_any_moment)
+                } else {
+                    tr(R.string.lobby_starts_in, untilStart(crew.startsIn))
+                }
+            else -> tr(R.string.lobby_row_seat_held)
         }
     val detail =
         when {
             crew.out -> mine?.let(::lobbyRefund).orEmpty()
-            checking -> "${mine.yes} Yes, ${mine.no} No"
-            reported -> "Check the ${pluralOf(mine?.reports ?: 1, "report")}"
-            !crew.filling -> if (crew.firstNight > 1) "Your day ${crew.firstNight}" else "At midnight"
-            else -> "${(CrewRules.SEATS - crew.filled).coerceAtLeast(0)} more to start"
+            checking -> tr(R.string.lobby_row_votes, mine.yes, mine.no)
+            reported -> trn(R.plurals.lobby_row_check_reports, mine?.reports ?: 1)
+            !crew.filling ->
+                if (crew.firstNight > 1) tr(R.string.lobby_row_your_day, crew.firstNight) else tr(R.string.lobby_row_at_midnight)
+            else -> trn(R.plurals.lobby_row_more_to_start, (CrewRules.SEATS - crew.filled).coerceAtLeast(0))
         }
     val tone =
         when {
@@ -92,10 +101,10 @@ private fun LobbyStanding(crew: Crew) {
 /** Older servers omit ledger amounts; do not invent a refund while its result is unknown. */
 private fun lobbyRefund(seat: CrewSeat): String =
     when {
-        seat.refunded > 0 -> "${seat.refunded} tix returned"
-        seat.charged == 0 -> "No tix charged"
-        seat.refunded == 0 -> "No tix returned"
-        else -> "See refund details"
+        seat.refunded > 0 -> trn(R.plurals.lobby_row_tix_returned, seat.refunded)
+        seat.charged == 0 -> tr(R.string.lobby_row_no_tix_charged)
+        seat.refunded == 0 -> tr(R.string.lobby_row_no_tix_returned)
+        else -> tr(R.string.lobby_row_see_refund)
     }
 
 @Composable
