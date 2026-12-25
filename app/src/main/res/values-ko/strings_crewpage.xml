@@ -23,7 +23,6 @@
     <plurals name="cpage_standing_finished">
         <item quantity="other">%1$d일 진행 후 종료</item>
     </plurals>
-    <string name="cpage_wait_any_moment">잠시</string>
     <string name="cpage_wait_hours_minutes">%1$d시간 %2$d분</string>
 
     <!-- Tonight is finished. -->
@@ -197,6 +196,9 @@
     <string name="cpage_card_keep_counting">%1$d명 유지 필요</string>
     <string name="cpage_card_counting_info">Google 기준 유지하기</string>
     <string name="cpage_card_google_asks">Google은 최소 %1$s이 %2$s 내내 내 앱을 열기를 요구해요.</string>
+    <plurals name="cpage_card_google_asks_nights">
+        <item quantity="other">%1$d일</item>
+    </plurals>
     <plurals name="cpage_count_testers">
         <item quantity="other">테스터 %1$d명</item>
     </plurals>
@@ -248,7 +250,7 @@
     <string name="cpage_record_moved_to">이동한 크루: %1$s</string>
     <string name="cpage_record_moved_elsewhere">다른 크루로 이동</string>
     <string name="cpage_record_crew_cancelled">크루 취소됨</string>
-    <string name="cpage_record_dates_same_month">%1$s~%2$d일</string>
+    <string name="cpage_record_dates_same_month">%1$s~%2$s</string>
     <string name="cpage_record_dates">%1$s~%2$s</string>
     <string name="cpage_record_clear_tonight">오늘 상세 정보 삭제</string>
     <plurals name="cpage_record_clear_in">

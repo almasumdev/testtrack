@@ -30,9 +30,6 @@
     <plurals name="common_crews">
         <item quantity="other">크루 %1$d개</item>
     </plurals>
-    <plurals name="common_members">
-        <item quantity="other">크루원 %1$d명</item>
-    </plurals>
     <plurals name="common_reviews">
         <item quantity="other">리뷰 %1$d개</item>
     </plurals>
@@ -45,6 +42,9 @@
 
     <!-- Date and clock patterns, in java.time letters. -->
     <string name="common_date_month_day">M월 d일</string>
+    <string name="common_date_range_from">M월 d일</string>
+    <string name="common_date_range_to">d일</string>
+    <string name="crew_number">크루 %1$s</string>
     <string name="common_date_weekday">EEEE</string>
     <string name="common_date_weekday_full">EEEE</string>
     <string name="common_date_weekday_month_day">M월 d일 (EEE)</string>

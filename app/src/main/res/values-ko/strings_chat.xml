@@ -234,7 +234,6 @@
     <string name="chat_waiting_note_test_time">%1$s, 비공개 테스트, %2$s</string>
     <string name="chat_waiting_for_you">내 확인 대기</string>
     <string name="chat_waiting_load_failed">불러오지 못했어요</string>
-    <string name="chat_waiting_the_reviewer">리뷰어</string>
     <string name="chat_waiting_ask_again_title">새 스크린샷을 요청할까요?</string>
     <string name="chat_waiting_ask_again_body">리뷰어가 %1$s 안에 Play에서 다시 보여 줘야 해요. 그때까지 %2$s가 보류돼요. 요청은 한 번만 할 수 있어요.</string>
     <plurals name="chat_waiting_hours">

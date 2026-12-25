@@ -22,7 +22,7 @@
     <plurals name="seat_seats_left">
         <item quantity="other">%2$d자리 중 %1$d자리 남음</item>
     </plurals>
-    <string name="seat_open_seats_after_name">, %1$s</string>
+    <string name="seat_open_seats_after_name">%2$s, %1$s</string>
     <string name="seat_step_group">테스터 그룹 가입하기</string>
     <string name="seat_step_app">비공개 테스트 중인 앱 추가하기</string>
     <string name="seat_step_app_next">앱 추가</string>
@@ -34,7 +34,7 @@
     <plurals name="seat_join_steps">
         <item quantity="other">참여까지 %1$d단계</item>
     </plurals>
-    <string name="seat_join_next">다음:</string>
+    <string name="seat_join_next">[b]다음: [/b]%1$s</string>
     <string name="seat_join_line_sign_in">앱을 테스트할 때 쓰는 Google 계정으로 로그인해 주세요.</string>
     <string name="seat_join_line_group">내 계정이 그룹에 가입되면 Play에서 다른 크루원의 앱을 설치할 수 있어요.</string>
     <string name="seat_join_line_app">테스트받을 앱을 내 휴대전화나 Play에서 골라 추가해 주세요. 비공개 테스트 중이어야 해요.</string>

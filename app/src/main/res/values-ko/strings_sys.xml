@@ -104,11 +104,6 @@
     <string name="sys_emulator_tell_us">실제 휴대전화인가요? 알려 주세요</string>
 
     <!-- Error lines. -->
-    <string name="sys_error_no_connection">TestTrack에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.</string>
-    <string name="sys_error_signin_not_completed">로그인이 완료되지 않았어요.</string>
-    <string name="sys_error_google_no_account">Google 계정이 준비되지 않았어요. 한 번 더 시도해 주세요.</string>
-    <string name="sys_error_google_unfinished">Google이 로그인을 마치지 못했어요. 한 번 더 시도해 주세요.</string>
-    <string name="sys_error_google_refused">Google이 로그인을 거부했어요. 잠시 후 한 번 더 시도해 주세요.</string>
     <string name="sys_error_generic">문제가 생겼어요. 잠시 후 다시 시도해 주세요.</string>
     <string name="sys_error_server_unreachable">서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.</string>
     <string name="sys_error_session_ended">로그인이 만료됐어요. 다시 로그인해 주세요.</string>

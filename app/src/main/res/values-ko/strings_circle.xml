@@ -64,7 +64,6 @@
     <string name="circle_mine_in_progress">진행 중</string>
     <string name="circle_mine_waiting">개발자 확인 대기</string>
     <string name="circle_mine_history">지난 내역</string>
-    <string name="circle_an_app">앱</string>
     <plurals name="circle_next_use_minutes">
         <item quantity="other">%1$d분 사용하기</item>
     </plurals>
@@ -192,7 +191,7 @@
     <string name="circle_accept_after_all">승인으로 바꾸기</string>
     <string name="circle_thread_asked_again">Play에서 찾을 수 없어요. 새 스크린샷을 보내 주세요.</string>
     <plurals name="circle_thread_asked_chars">
-        <item quantity="other">%1$d자 이상을 요청했어요</item>
+        <item quantity="other">[b]%1$d자 이상[/b]을 요청했어요</item>
     </plurals>
     <string name="circle_thread_no_box">리뷰 칸 없음, 절반 지급</string>
     <string name="circle_thread_no_box_more">Play에 리뷰 칸이 안 보여서 여기로 보냈어요. [b]%1$s[/b]가 지급되고 나머지 %2$s는 돌려받아요.</string>
@@ -211,9 +210,9 @@
     <plurals name="circle_needs_characters">
         <item quantity="other">%1$d자 이상</item>
     </plurals>
-    <string name="circle_needed_text">%1$s의 글이 필요했어요.</string>
-    <string name="circle_asked_written">글 피드백을 요청했어요, %1$s.</string>
-    <string name="circle_asked_detailed">상세 피드백을 요청했어요, %1$s.</string>
+    <string name="circle_needed_text">글이 [b]%1$s[/b]이어야 했어요.</string>
+    <string name="circle_asked_written">글 피드백을 [b]%1$s[/b] 요청했어요.</string>
+    <string name="circle_asked_detailed">상세 피드백을 [b]%1$s[/b] 요청했어요.</string>
     <string name="circle_feedback_stars">별점</string>
     <string name="circle_feedback_written">글 피드백</string>
     <string name="circle_feedback_detailed">상세 피드백</string>
