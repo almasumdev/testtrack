@@ -38,8 +38,8 @@
         <item quantity="one">%1$d seat left</item>
         <item quantity="other">%1$d of %2$d seats left</item>
     </plurals>
-    <!-- %1$s is "9 of 15 seats left" or similar, shown right after the crew's name on the same line. -->
-    <string name="seat_open_seats_after_name">, %1$s</string>
+    <!-- One line: %2$s is the crew\'s name, %1$s is "9 of 15 seats left" or similar. Put the name anywhere; only it may be cut short. -->
+    <string name="seat_open_seats_after_name">%2$s, %1$s</string>
 
     <!-- Open tab, the steps still to do before you can join. Each step name is one short line. -->
     <string name="seat_step_group">Join the testers group</string>
@@ -57,8 +57,8 @@
         <item quantity="one">%1$d step before you can join</item>
         <item quantity="other">%1$d steps before you can join</item>
     </plurals>
-    <!-- A quiet word on the button, ahead of the name of the next step. -->
-    <string name="seat_join_next">Next:</string>
+    <!-- The button. %1$s is the name of the next step. The words inside [b] [/b] are quieter. -->
+    <string name="seat_join_next">[b]Next: [/b]%1$s</string>
     <!-- One line under the step being done. -->
     <string name="seat_join_line_sign_in">Use the Google account you test apps with.</string>
     <string name="seat_join_line_group">Your account joins it, so you can install the other apps in your crew from Play.</string>
@@ -388,12 +388,12 @@
     <string name="seat_hint_boxes">Tick both Play Console boxes</string>
     <!-- %1$d is the seat\'s price, %2$d your tix balance. -->
     <plurals name="seat_hint_take">
-        <item quantity="one">%1$d tix come off your %2$d</item>
+        <item quantity="one">%1$d tix comes off your %2$d</item>
         <item quantity="other">%1$d tix come off your %2$d</item>
     </plurals>
     <!-- The same before the balance is known. -->
     <plurals name="seat_hint_take_balance">
-        <item quantity="one">%1$d tix come off your balance</item>
+        <item quantity="one">%1$d tix comes off your balance</item>
         <item quantity="other">%1$d tix come off your balance</item>
     </plurals>
 

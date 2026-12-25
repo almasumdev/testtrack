@@ -65,7 +65,7 @@ enum class JoinStep(
 
     val title: String get() = titled()
 
-    /** What the bar says after "Next:". */
+    /** The step's name as the button says it, inside seat_join_next. */
     val next: String get() = nextSaid()
 }
 
@@ -137,11 +137,11 @@ internal fun CrewJoinChecklist(
         }
         Spacer(Modifier.height(14.dp))
         FloatingActionBar(
-            label = steps.first().next,
+            label =
+                styled(R.string.seat_join_next, steps.first().next, b = SpanStyle(color = t.text3, fontWeight = FontWeight.Medium)),
             onClick = { onNext(steps.first()) },
             icon = rememberVectorPainter(steps.first().icon),
             gutter = 0.dp,
-            lead = tr(R.string.seat_join_next),
         )
     }
 }

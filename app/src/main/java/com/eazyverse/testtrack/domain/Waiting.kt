@@ -62,6 +62,9 @@ data class Waiting(
     val updatedAt: Long? = null,
 )
 
+/** The app's name as a screen says it, for one whose name is not known. */
+val Waiting.shownAppName: String get() = appName.ifBlank { tr(R.string.circle_your_app) }
+
 /** Who sent it, by their first name, as the line after accepting says it. */
 val Waiting.firstName: String get() = reviewerName.trim().substringBefore(' ').ifBlank { tr(R.string.circle_the_reviewer) }
 

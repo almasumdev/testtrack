@@ -29,6 +29,7 @@ import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.UserX
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -126,25 +127,25 @@ internal fun VolunteerEndedHero(
             "out" ->
                 Triple(
                     tr(R.string.lobby_vol_out_chip),
-                    tr(R.string.lobby_vol_out_title, crew.name),
+                    tr(R.string.lobby_vol_out_title, crewShown(crew.name)),
                     spot.endReason.ifBlank { missed },
                 )
             "released" ->
                 Triple(
                     tr(R.string.lobby_vol_closed_chip),
-                    tr(R.string.lobby_vol_closed_title, crew.name),
+                    tr(R.string.lobby_vol_closed_title, crewShown(crew.name)),
                     tr(R.string.lobby_vol_closed_line),
                 )
             "removed" ->
                 Triple(
                     tr(R.string.lobby_chip_taken_out),
-                    tr(R.string.lobby_vol_removed_title, crew.name),
+                    tr(R.string.lobby_vol_removed_title, crewShown(crew.name)),
                     spot.endReason.ifBlank { tr(R.string.lobby_vol_nights_paid) },
                 )
             else ->
                 Triple(
                     tr(R.string.lobby_vol_left_chip),
-                    tr(R.string.lobby_vol_left_title, crew.name),
+                    tr(R.string.lobby_vol_left_title, crewShown(crew.name)),
                     tr(R.string.lobby_vol_nights_paid),
                 )
         }
@@ -174,9 +175,9 @@ internal fun VolunteerEndedHero(
             Tt.colors.text4,
             AnnotatedString(
                 if (spot.state == "out") {
-                    tr(R.string.lobby_vol_one_miss, crew.name)
+                    tr(R.string.lobby_vol_one_miss, crewShown(crew.name))
                 } else {
-                    tr(R.string.lobby_vol_not_again, crew.name)
+                    tr(R.string.lobby_vol_not_again, crewShown(crew.name))
                 },
             ),
             TextStyles.DialogNote,

@@ -167,21 +167,13 @@ private fun SmallPillContent(
     }
 }
 
-/** "by Habib", with ", has a sign-in" after it when the app's sheet has one to copy. */
+/** A row's line about who owns the app: the whole sentence [line], with its owner and any counts. */
 @Composable
 internal fun ownerLine(
+    line: Int,
     owner: String,
-    signIn: Boolean,
-    tail: String = "",
-): AnnotatedString {
-    val marked = SpanStyle(color = Tt.colors.accentInk, fontWeight = FontWeight.SemiBold)
-    return when {
-        signIn && tail.isNotBlank() -> styled(R.string.lobby_owner_by_sign_in_state, owner, tail, b = marked)
-        signIn -> styled(R.string.lobby_owner_by_sign_in, owner, b = marked)
-        tail.isNotBlank() -> styled(R.string.lobby_owner_by_state, owner, tail)
-        else -> styled(R.string.lobby_owner_by, owner)
-    }
-}
+    vararg counts: Any,
+): AnnotatedString = styled(line, owner, *counts, b = SpanStyle(color = Tt.colors.accentInk, fontWeight = FontWeight.SemiBold))
 
 /** One row of a crew's page. [trailing] is the pill or the chip; the chevron always follows. */
 @Composable
@@ -247,9 +239,12 @@ internal fun InstallRow(
     val notPlay = installed && actions.sideloaded(seat.packageName)
     val line =
         ownerLine(
+            when {
+                notPlay && !seat.reported && seat.state != SeatState.CHECKING -> R.string.lobby_owner_by_not_from_play
+                seat.notes.isNotBlank() && !notPlay -> R.string.lobby_owner_by_sign_in
+                else -> R.string.lobby_owner_by
+            },
             seat.owner,
-            seat.notes.isNotBlank() && !notPlay,
-            if (notPlay && !seat.reported && seat.state != SeatState.CHECKING) tr(R.string.lobby_state_not_from_play) else "",
         )
     CrewPageRow(seat.packageName, seat.appName, line, icon = seat.icon, onOpen = {
         onSheet(RowSheet(seat, SheetKind.INSTALL))
@@ -273,18 +268,35 @@ internal fun AskedRow(
     val installed = actions.isInstalled(seat.packageName)
     // A Yes is for the Play copy alone.
     val notPlay = installed && actions.sideloaded(seat.packageName)
-    val tail =
+    // Only an app not on the phone says it has a sign-in, so the states of one that is have no such line.
+    val signIn = seat.notes.isNotBlank() && !installed
+    val line =
         when {
-            seat.myVote != null -> tr(R.string.lobby_state_votes, seat.yes, seat.no)
-            notPlay -> tr(R.string.lobby_state_not_from_play)
-            installed -> tr(R.string.lobby_state_on_phone)
-            seat.yes > 0 -> tr(R.string.lobby_state_yes_so_far, seat.yes)
-            else -> tr(R.string.lobby_state_nobody_answered)
+            seat.myVote != null ->
+                ownerLine(
+                    if (signIn) R.string.lobby_owner_by_sign_in_votes else R.string.lobby_owner_by_votes,
+                    seat.owner,
+                    seat.yes,
+                    seat.no,
+                )
+            notPlay -> ownerLine(R.string.lobby_owner_by_not_from_play, seat.owner)
+            installed -> ownerLine(R.string.lobby_owner_by_on_phone, seat.owner)
+            seat.yes > 0 ->
+                ownerLine(
+                    if (signIn) R.string.lobby_owner_by_sign_in_yes_so_far else R.string.lobby_owner_by_yes_so_far,
+                    seat.owner,
+                    seat.yes,
+                )
+            else ->
+                ownerLine(
+                    if (signIn) R.string.lobby_owner_by_sign_in_nobody_answered else R.string.lobby_owner_by_nobody_answered,
+                    seat.owner,
+                )
         }
     CrewPageRow(
         seat.packageName,
         seat.appName,
-        ownerLine(seat.owner, seat.notes.isNotBlank() && !installed, tail),
+        line,
         onOpen = { onSheet(RowSheet(seat, SheetKind.ASKED)) },
         icon = seat.icon,
     ) {

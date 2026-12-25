@@ -120,9 +120,9 @@ fun RequestCheck(
             Spacer(Modifier.height(14.dp))
             InstallReports(request, busy) { fixing = true }
         }
-        askedLine(request.feedback, request.needsChars)?.let { (line, figure) ->
+        askedLine(request.feedback, request.needsChars)?.let { said ->
             Spacer(Modifier.height(14.dp))
-            InfoLine(strong(line, figure), icon = Lucide.Text)
+            InfoLine(styledSaid(said, strongInk()), icon = Lucide.Text)
         }
         if (request.readyTexts.isNotEmpty()) {
             Spacer(Modifier.height(6.dp))

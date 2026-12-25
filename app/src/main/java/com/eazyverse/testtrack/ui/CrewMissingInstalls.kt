@@ -25,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -40,6 +39,8 @@ import com.composables.icons.lucide.ChevronUp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -128,7 +129,7 @@ internal fun InstallHeading(
                 Lucide.TriangleAlert,
                 warn,
                 AnnotatedString(
-                    stringResource(if (sideloaded) R.string.crew_install_from_play else R.string.crew_not_installed, missing),
+                    tr(if (sideloaded) R.string.crew_install_from_play else R.string.crew_not_installed, missing),
                 ),
                 MissingHead,
                 warn,
@@ -166,7 +167,7 @@ internal fun MissingInstallsCard(
         IconLine(
             Lucide.TriangleAlert,
             warn,
-            AnnotatedString(pluralStringResource(R.plurals.crew_missing_installs, seats.size, seats.size)),
+            AnnotatedString(trn(R.plurals.crew_missing_installs, seats.size)),
             MissingHead,
             warn,
             Modifier.semantics { heading() },
@@ -175,7 +176,7 @@ internal fun MissingInstallsCard(
         if (locking > 0) {
             val words = if (canReport) R.plurals.crew_open_all_locked else R.plurals.crew_open_all_locked_volunteer
             Text(
-                pluralStringResource(words, locking),
+                trn(words, locking),
                 Modifier.padding(top = 4.dp),
                 style = TextStyles.PageLine,
                 color = Tt.colors.text2,
@@ -187,7 +188,7 @@ internal fun MissingInstallsCard(
         }
         if (folds) {
             InlineAction(
-                if (open) stringResource(R.string.crew_show_fewer) else stringResource(R.string.crew_show_all, seats.size),
+                if (open) stringResource(R.string.crew_show_fewer) else tr(R.string.crew_show_all, seats.size),
                 // Pulled back by the button's own 8dp, so its words line up with the icons above.
                 Modifier.offset(x = (-8).dp),
                 trailing = if (open) Lucide.ChevronUp else Lucide.ChevronDown,

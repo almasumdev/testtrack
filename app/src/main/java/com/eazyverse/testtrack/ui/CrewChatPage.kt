@@ -42,6 +42,7 @@ import com.eazyverse.testtrack.domain.ChatSelect
 import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.domain.ChatState
 import com.eazyverse.testtrack.domain.ChatThread
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.domain.tr
@@ -106,7 +107,7 @@ fun CrewChatScreen(
     LaunchedEffect(picks.ids) { if (picks.ids != picked) picked = picks.ids }
     BackHandler(enabled = picks.active) { picked = emptySet() }
 
-    val name = crew?.name ?: tr(R.string.chat_page_crew)
+    val name = crew?.name?.let(::crewShown) ?: tr(R.string.chat_page_crew)
     val view =
         ChatView(
             crewName = name,

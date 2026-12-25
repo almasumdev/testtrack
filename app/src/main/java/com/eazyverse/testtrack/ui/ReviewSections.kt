@@ -27,7 +27,6 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eazyverse.testtrack.R
@@ -47,65 +46,17 @@ internal fun ReviewSectionTitle(
     }
 }
 
-/** The words of one review line: an optional bold lead, then the body with each highlight in bold. */
-@Composable
-private fun reviewText(
-    lead: String,
-    body: String,
-    highlights: List<String>,
-): AnnotatedString {
-    val strong = strongInk()
-    val marked =
-        buildAnnotatedString {
-            append(body)
-            highlights.filter { it.isNotBlank() }.distinct().forEach { phrase ->
-                var at = body.indexOf(phrase)
-                while (at >= 0) {
-                    addStyle(strong, at, at + phrase.length)
-                    at = body.indexOf(phrase, at + phrase.length)
-                }
-            }
-        }
-    return reviewText(lead, marked)
-}
-
-/** The same, for a body that is already styled. */
-@Composable
-private fun reviewText(
-    lead: String,
-    body: AnnotatedString,
-): AnnotatedString {
-    val strong = strongInk()
-    return buildAnnotatedString {
-        if (lead.isNotBlank()) {
-            withStyle(strong) { append(lead) }
-            append(" ")
-        }
-        append(body)
-    }
-}
-
 /**
  * One plain line of the review page, on the page gutter like every other line; wrapped lines run back
- * to the edge. With [info] the line ends on an (i) holding the rest.
+ * to the edge. The words come styled, as [strong] or [styled] give them. With [info] the line ends on
+ * an (i) holding the rest.
  */
 @Composable
 internal fun ReviewBullet(
-    lead: String = "",
-    body: String,
-    highlights: List<String> = emptyList(),
-    info: AnnotatedString? = null,
-    infoTitle: String = tr(R.string.review_more_about),
-) = RuleWords(reviewText(lead, body, highlights), info, infoTitle, Modifier.fillMaxWidth())
-
-/** [ReviewBullet] for words already styled, as [strong] or [styled] give them. */
-@Composable
-internal fun ReviewBullet(
     body: AnnotatedString,
-    lead: String = "",
     info: AnnotatedString? = null,
     infoTitle: String = tr(R.string.review_more_about),
-) = RuleWords(reviewText(lead, body), info, infoTitle, Modifier.fillMaxWidth())
+) = RuleWords(body, info, infoTitle, Modifier.fillMaxWidth())
 
 /**
  * A review line led by an [icon] in the [tone]'s ink; wrapped lines hang under the text.

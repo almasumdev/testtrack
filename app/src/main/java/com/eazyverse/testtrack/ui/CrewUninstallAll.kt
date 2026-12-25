@@ -39,6 +39,7 @@ import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Trash2
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -170,7 +171,7 @@ private fun UninstallCardBox(
                     if (crewName.isBlank()) {
                         tr(R.string.cpage_uninstall_nothing_left_this)
                     } else {
-                        tr(R.string.cpage_uninstall_nothing_left, crewName)
+                        tr(R.string.cpage_uninstall_nothing_left, crewShown(crewName))
                     },
                 )
             UninstallCard.NONE_LEFT ->

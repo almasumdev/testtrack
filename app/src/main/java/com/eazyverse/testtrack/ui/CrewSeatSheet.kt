@@ -31,6 +31,7 @@ import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
@@ -63,7 +64,7 @@ internal fun CrewSeatSheet(
                 loading && apps.apps.isEmpty() -> tr(R.string.seat_sheet_getting)
                 apps.offline && apps.apps.isEmpty() -> tr(R.string.seat_sheet_load_failed)
                 apps.apps.isEmpty() -> tr(R.string.seat_sheet_no_apps)
-                else -> open?.let { tr(R.string.seat_sheet_in_crew, it) } ?: tr(R.string.seat_sheet_new_crew)
+                else -> open?.let { tr(R.string.seat_sheet_in_crew, crewShown(it)) } ?: tr(R.string.seat_sheet_new_crew)
             },
         onDismiss = onDismiss,
         tall = false,

@@ -49,22 +49,6 @@ enum class CheckKind(
     val label: String get() = tr(labelRes)
 }
 
-/** [text] with each of [phrases] in it drawn in the strongest ink, the way the design bolds a figure. */
-@Composable
-internal fun strong(
-    text: String,
-    vararg phrases: String,
-): AnnotatedString {
-    val bold = SpanStyle(fontWeight = FontWeight.SemiBold, color = Tt.colors.text)
-    return buildAnnotatedString {
-        append(text)
-        phrases.filter { it.isNotBlank() }.forEach { phrase ->
-            val at = text.indexOf(phrase)
-            if (at >= 0) addStyle(bold, at, at + phrase.length)
-        }
-    }
-}
-
 /** An (i)'s callout: one plain sentence. */
 @Composable
 internal fun CalloutLine(text: AnnotatedString) {
@@ -86,11 +70,11 @@ internal fun ChipRow(
     )
 }
 
-/** What the request asked each reviewer to write, as one line and its figure; null for stars alone. */
+/** What the request asked each reviewer to write, as one line with its figure in [b]; null for stars alone. */
 internal fun askedLine(
     feedback: String,
     needs: Int,
-): Pair<String, String>? {
+): String? {
     if (needs <= 0) return null
     val kind = FeedRules.Feedback.of(feedback)
     val figure = trn(R.plurals.circle_needs_characters, needs)
@@ -100,7 +84,7 @@ internal fun askedLine(
             FeedRules.Feedback.WRITTEN -> R.string.circle_asked_written
             FeedRules.Feedback.DETAILED -> R.string.circle_asked_detailed
         }
-    return tr(line, figure) to figure
+    return tr(line, figure)
 }
 
 /**

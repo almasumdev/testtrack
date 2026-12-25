@@ -23,6 +23,7 @@ import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Ticket
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -47,7 +48,7 @@ internal fun VolunteerJoinSheet(
     val t = Tt.colors
     val apps = spot.icons.size
     PickerSheet(
-        title = tr(R.string.lobby_join_title, spot.name),
+        title = tr(R.string.lobby_join_title, crewShown(spot.name)),
         onDismiss = onDismiss,
         subtitle = tr(R.string.lobby_join_subtitle, spot.nightLine, trn(R.plurals.common_apps, apps)),
         skipHalf = true,

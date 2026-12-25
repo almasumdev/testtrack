@@ -411,7 +411,7 @@ private fun OpenCard(
                 }
                 if (ui.phase == DockPhase.AWAY) {
                     Text(
-                        stringResource(R.string.dock_come_back_to, ui.app),
+                        tr(R.string.dock_come_back_to, ui.app),
                         style = TextStyles.DeveloperStyle,
                         color = t.text4,
                         maxLines = 1,

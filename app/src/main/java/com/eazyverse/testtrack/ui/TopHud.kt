@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.grouped
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
@@ -92,7 +93,7 @@ fun TopHud(
         when {
             visibleLevel != null -> tr(R.string.you_hud_level, visibleLevel)
             signedIn -> "TestTrack"
-            openCrew != null && openSeats > 0 -> tr(R.string.you_hud_filling, openCrew)
+            openCrew != null && openSeats > 0 -> tr(R.string.you_hud_filling, crewShown(openCrew))
             else -> "TestTrack"
         }
     val subtitle =

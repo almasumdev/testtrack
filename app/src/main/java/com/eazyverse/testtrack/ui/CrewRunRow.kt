@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -41,7 +42,7 @@ fun CrewListRow(
         }
     CrewCard(padding = PaddingValues(16.dp), onClick = onOpen) {
         CrewTileHeading(
-            crew.name,
+            crewShown(crew.name),
             tr(R.string.run_row_night, crew.day.coerceIn(0, crew.runDays), crew.runDays),
             trailing = headingChat(crew, showApp, onChat),
         )
@@ -56,7 +57,7 @@ fun CrewListRow(
             Text(
                 when {
                     spot?.ended == true -> tr(R.string.run_row_out)
-                    // Under a minute, untilStart says "any moment", which is its own whole sentence.
+                    // Under a minute it is its own whole sentence.
                     crew.volunteerWaiting && crew.startsIn < 60_000L -> tr(R.string.run_row_starts_any_moment)
                     crew.volunteerWaiting -> tr(R.string.run_row_starts_in, untilStart(crew.startsIn))
                     crew.out -> tr(R.string.run_row_app_out)

@@ -26,6 +26,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Timer
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AppNight
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.findActivity
@@ -154,7 +155,7 @@ fun CrewPage(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             // Its name, and once it runs, the way to its members. Where it stands is the first card.
-            PageBar(crew?.name ?: tr(R.string.cpage_page_title), onBack) {
+            PageBar(crew?.name?.let(::crewShown) ?: tr(R.string.cpage_page_title), onBack) {
                 // A volunteer has no app here, so nobody's testing of theirs to look at.
                 val membersPage = crew?.phase == CrewPhase.RUN || (crew?.phase == CrewPhase.RECORD && !noMembers)
                 if (crew != null && crew.volunteer == null && membersPage) {
@@ -291,7 +292,7 @@ internal fun crewActions(
             sendingPicture = { app -> waiting.any { it.seatId == app.id && it.day == app.day } || recording == AppNight(app.id, app.day) },
             waitingPicture = { id -> waiting.any { it.seatId == id } },
             latePicture = { id -> waiting.any { it.seatId == id && it.late() } },
-            picturesStuck = stuck,
+            picturesStuck = stuck?.invoke(),
             onRetryPictures = { vm.pictures.send(context.findActivity()) },
             onLeaveVolunteer = { dialogs.leavingVolunteer = it },
             onFindCrew = onFindCrew,
@@ -412,7 +413,7 @@ internal fun CrewDialogsHost(
     dialogs.leavingVolunteer?.let { crew ->
         val tix = crew.volunteer?.tixEarned ?: 0
         Ask(
-            title = tr(R.string.cpage_leave_title, crew.name),
+            title = tr(R.string.cpage_leave_title, crewShown(crew.name)),
             body = leaveBody(crew, tix),
             confirm = tr(R.string.cpage_leave_confirm),
             dismiss = tr(R.string.cpage_leave_stay),

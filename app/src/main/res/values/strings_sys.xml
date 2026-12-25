@@ -147,11 +147,6 @@
     <string name="sys_emulator_tell_us">This is a real phone? Tell us</string>
 
     <!-- Error lines, shown wherever something failed. -->
-    <string name="sys_error_no_connection">Can\'t reach TestTrack. Check your connection.</string>
-    <string name="sys_error_signin_not_completed">Sign-in was not completed.</string>
-    <string name="sys_error_google_no_account">Google had no account ready. Try once more.</string>
-    <string name="sys_error_google_unfinished">Google couldn\'t finish the sign-in. Try once more.</string>
-    <string name="sys_error_google_refused">Google turned the sign-in down. Try once more in a moment.</string>
     <string name="sys_error_generic">Something went wrong. Try again in a moment.</string>
     <string name="sys_error_server_unreachable">Could not reach the server. Try again in a moment.</string>
     <string name="sys_error_session_ended">Your session ended. Sign in again.</string>
@@ -195,7 +190,7 @@
     <string name="sys_feedback_accepted_unnamed">Your review of the app was accepted</string>
     <!-- %1$d is the reward. "tix" stays "tix". -->
     <plurals name="sys_feedback_tix_yours">
-        <item quantity="one">+%1$d tix are yours.</item>
+        <item quantity="one">+%1$d tix is yours.</item>
         <item quantity="other">+%1$d tix are yours.</item>
     </plurals>
     <string name="sys_feedback_refused">Your review of %1$s was refused</string>

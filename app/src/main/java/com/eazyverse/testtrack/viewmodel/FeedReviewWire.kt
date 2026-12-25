@@ -4,6 +4,7 @@ import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.ui.MyReview
+import com.eazyverse.testtrack.ui.shownAppName
 
 /*
  * Circle's reviews, from the server's words into the Mine and waiting lists' rows.
@@ -93,7 +94,7 @@ fun postOf(
     posts.firstOrNull { it.id == review.postId }?.copy(myReviewId = review.id, myState = review.state)
         ?: ApiPost(
             id = review.postId,
-            appName = review.appName,
+            appName = review.shownAppName,
             packageName = review.packageName,
             ask = "",
             isLive = review.isLive,

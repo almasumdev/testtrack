@@ -88,7 +88,7 @@ internal fun MineCard(
         onClick = { onOpen(review) },
         leading = {
             Box(if (unpaid) Modifier.alpha(0.55f) else Modifier) {
-                AppMark(review.packageName, review.appName, review.icon, size = 52.dp)
+                AppMark(review.packageName, review.shownAppName, review.icon, size = 52.dp)
             }
         },
         stub = { MineStub(review) },
@@ -98,7 +98,7 @@ internal fun MineCard(
     ) {
         Column(Modifier.testTag(MINE_TEXT_TAG)) {
             Text(
-                review.appName.ifBlank { tr(R.string.circle_an_app) },
+                review.shownAppName,
                 style = MineName,
                 color = if (unpaid) t.text2 else t.text,
                 maxLines = 1,

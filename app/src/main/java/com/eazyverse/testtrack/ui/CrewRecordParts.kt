@@ -56,6 +56,8 @@ import com.composables.icons.lucide.Star
 import com.composables.icons.lucide.UserX
 import com.composables.icons.lucide.X
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
+import com.eazyverse.testtrack.domain.serverCrewName
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -151,7 +153,7 @@ internal fun RecordHero(
             val movedNumber = record.movedToCrewNumber
             if (record.outcome == RecordOutcome.MOVED && movedTo != null && movedNumber != null && onOpenCrew != null) {
                 Spacer(Modifier.height(16.dp))
-                Secondary(tr(R.string.cpage_record_open_crew, crewNameOf(movedNumber)), Modifier.fillMaxWidth()) { onOpenCrew(movedTo) }
+                Secondary(tr(R.string.cpage_record_open_crew, crewShown(serverCrewName(movedNumber))), Modifier.fillMaxWidth()) { onOpenCrew(movedTo) }
             }
         }
         if (record.charged && record.outcome == RecordOutcome.MOVED) {

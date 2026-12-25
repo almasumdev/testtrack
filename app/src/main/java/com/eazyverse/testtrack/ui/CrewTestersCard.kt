@@ -164,7 +164,7 @@ private fun DayLine(crew: Crew) {
                         tr(
                             R.string.cpage_card_google_asks,
                             trn(R.plurals.cpage_count_testers, CrewRules.FLOOR),
-                            trn(R.plurals.common_nights, crew.runDays),
+                            trn(R.plurals.cpage_card_google_asks_nights, crew.runDays),
                         ),
                     ),
                 )

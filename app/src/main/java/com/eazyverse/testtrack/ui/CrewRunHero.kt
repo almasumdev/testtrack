@@ -1,7 +1,6 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
@@ -100,7 +99,7 @@ internal fun RunHero(
         },
         action =
             when {
-                locking > 0 -> stringResource(R.string.crew_install_to_open_all, locking)
+                locking > 0 -> tr(R.string.crew_install_to_open_all, locking)
                 here.isEmpty() -> null
                 here.size == 1 -> tr(R.string.run_open_app, here.first().label)
                 missing.isEmpty() && refused.isEmpty() -> trn(R.plurals.run_hero_open_all, here.size)

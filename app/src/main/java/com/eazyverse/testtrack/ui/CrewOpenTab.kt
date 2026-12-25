@@ -46,6 +46,7 @@ import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -137,7 +138,7 @@ private fun OpenCrewCard(
             vm.blockedCrew != null ->
                 OpenStatusRow(
                     ok = false,
-                    tr(R.string.seat_waits_in, vm.blockedCrew.orEmpty()),
+                    tr(R.string.seat_waits_in, crewShown(vm.blockedCrew.orEmpty())),
                     tr(R.string.seat_open_another_later),
                 )
             // An older server sends only its sentence, which can run long, so it gets three lines.
@@ -178,18 +179,25 @@ internal fun CrewOpenHeader(crew: Crew?) {
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f).testTag(CREW_HEAD_TAG)) {
             // Only the name gives way to an ellipsis; the seats left are the answer and stay whole.
+            val line =
+                crew?.let {
+                    aroundCrew(R.string.seat_open_seats_after_name, crewShown(it.name), seatsLeftText(CrewRules.SEATS - it.taken))
+                }
             Row {
+                if (!line?.text.isNullOrEmpty()) {
+                    Text(line.text, style = AppTileName, color = t.text, maxLines = 1, softWrap = false)
+                }
                 Text(
-                    crew?.name ?: tr(R.string.seat_open_no_crew),
+                    line?.crew ?: tr(R.string.seat_open_no_crew),
                     Modifier.weight(1f, fill = false),
                     style = AppTileName,
                     color = t.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (crew != null) {
+                if (line != null) {
                     Text(
-                        tr(R.string.seat_open_seats_after_name, seatsLeftText(CrewRules.SEATS - crew.taken)),
+                        line.tail,
                         style = AppTileName,
                         color = t.text,
                         maxLines = 1,

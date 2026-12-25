@@ -36,6 +36,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Ticket
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -109,7 +110,7 @@ internal fun VolunteerSpotRow(
         padding = PaddingValues(16.dp),
         onClick = if (mine) ({ onOpen(spot) }) else null,
     ) {
-        CrewTileHeading(spot.name, spot.nightLine)
+        CrewTileHeading(crewShown(spot.name), spot.nightLine)
         if (spot.icons.isNotEmpty()) {
             Spacer(Modifier.height(14.dp))
             SpotIcons(spot.icons)

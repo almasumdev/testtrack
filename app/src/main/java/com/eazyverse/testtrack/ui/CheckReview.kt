@@ -28,6 +28,7 @@ import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.closeTo
 import com.eazyverse.testtrack.domain.pays
+import com.eazyverse.testtrack.domain.shownAppName
 import com.eazyverse.testtrack.domain.timeLeft
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
@@ -104,12 +105,12 @@ fun ReviewCheck(
         val context = LocalContext.current
         AppHead(
             review.packageName,
-            review.appName,
+            review.shownAppName,
             review.icon,
             review.isLive,
             sub = (if (review.isLive) CheckKind.PLAY else CheckKind.CLOSED).label,
             onClick = { openPlay(context, review.packageName) }.takeIf { review.packageName.isNotBlank() },
-            onClickLabel = tr(R.string.circle_open_on_play, review.appName),
+            onClickLabel = tr(R.string.circle_open_on_play, review.shownAppName),
         )
         ReviewThread(review, settled, proof)
     }

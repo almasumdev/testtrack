@@ -16,7 +16,10 @@ import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.UserX
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.rangeInMonth
+import com.eazyverse.testtrack.domain.serverCrewName
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
@@ -75,7 +78,7 @@ internal fun stintDates(
     val last = to.atZone(zone).toLocalDate()
     return when {
         first == last -> shortDate(from, zone)
-        first.month == last.month -> tr(R.string.lobby_stint_dates_same_month, shortDate(from, zone), last.dayOfMonth)
+        first.month == last.month -> rangeInMonth(R.string.lobby_stint_dates_same_month, first, last)
         else -> tr(R.string.lobby_stint_dates, shortDate(from, zone), shortDate(to, zone))
     }
 }
@@ -85,7 +88,7 @@ internal fun stintDates(
 internal fun VolunteerStintTile(stint: VolunteerStint) {
     val (headline, tone) = stintHeadline(stint)
     CrewCard(padding = PaddingValues(16.dp)) {
-        CrewTileHeading(stint.crewName.ifBlank { crewNameOf(stint.crewNumber) }, stintDates(stint))
+        CrewTileHeading(crewShown(stint.crewName.ifBlank { serverCrewName(stint.crewNumber) }), stintDates(stint))
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconTile(

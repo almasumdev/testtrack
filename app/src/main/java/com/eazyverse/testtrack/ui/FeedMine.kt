@@ -85,6 +85,9 @@ data class MyReview(
     val owesAction: Boolean get() = state in InProgressStates && !held
 }
 
+/** The app's name as a screen says it, for one whose name is not known. */
+val MyReview.shownAppName: String get() = appName.ifBlank { tr(R.string.circle_your_app) }
+
 /**
  * States a review is still being worked on in. Tapping any row opens its review page. Checking is
  * one: the developer can't find it on Play and the reviewer owes a new screenshot.

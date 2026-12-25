@@ -35,6 +35,7 @@ import com.composables.icons.lucide.Coins
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -132,7 +133,7 @@ internal fun CrewSeatDetails(
                     if (waiting.crewName.isBlank()) {
                         tr(R.string.seat_waits_in_a_crew)
                     } else {
-                        tr(R.string.seat_waits_in, waiting.crewName)
+                        tr(R.string.seat_waits_in, crewShown(waiting.crewName))
                     },
                 ),
                 TitleLine,
@@ -161,7 +162,7 @@ internal fun CrewSeatDetails(
         IconLine(
             Lucide.TriangleAlert,
             Status.short,
-            AnnotatedString(tr(R.string.seat_details_held, appName, crewName)),
+            AnnotatedString(tr(R.string.seat_details_held, appName, crewShown(crewName))),
             MaterialTheme.typography.bodySmall,
             Tt.colors.text,
             iconSize = 16.dp,
@@ -236,7 +237,7 @@ internal fun CrewSeatSubmit(
     SeatHintRow(hint, onSpot)
     Spacer(Modifier.height(8.dp))
     Primary(
-        state.crewName?.let { tr(R.string.seat_take_seat_in, it) } ?: tr(R.string.seat_take_seat),
+        state.crewName?.let { tr(R.string.seat_take_seat_in, crewShown(it)) } ?: tr(R.string.seat_take_seat),
         busy = state.busy,
         enabled =
             state.groupReady &&

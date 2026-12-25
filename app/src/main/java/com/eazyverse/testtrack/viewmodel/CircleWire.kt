@@ -5,7 +5,6 @@ import com.eazyverse.testtrack.domain.InstallReport
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.RequestReview
 import com.eazyverse.testtrack.domain.Waiting
-import com.eazyverse.testtrack.domain.installShortLabel
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.net.ApiMyPost
 import com.eazyverse.testtrack.net.ApiReview
@@ -32,7 +31,7 @@ fun requestOf(it: ApiMyPost) =
         icon = it.icon,
         unlisted = it.unlistedAt != null,
         reports =
-            it.reports.map { r -> InstallReport(r.label, r.note, installShortLabel(r.reason, r.label, r.shortLabel), r.open) },
+            it.reports.map { r -> InstallReport(r.label, r.note, r.shortLabel, r.open, r.reason) },
         // An older server counts none as fixed, and pauses at two.
         openReports = it.openReports ?: it.reports.count { r -> r.open },
         reportsToPause = it.reportsToPause ?: 2,
