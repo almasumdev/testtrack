@@ -91,7 +91,7 @@ class FeedbackWatch(
 
         if (!first) {
             ensureChannel(context)
-            waiting.filter { it.id !in seenWaiting }.forEach { review -> post(context, newTitle(review), newBody(review)) }
+            waiting.filter { it.id !in seenWaiting }.forEach { review -> post(context, review.id, newTitle(review), newBody(review)) }
             waiting.forEach { review ->
                 val until = review.decideBy?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() } ?: return@forEach
                 val left = until - now
@@ -99,6 +99,7 @@ class FeedbackWatch(
                     nowWarned += review.id
                     post(
                         context,
+                        review.id,
                         about(review, R.string.sys_feedback_soon_title, R.string.sys_feedback_soon_title_yours),
                         tr(R.string.sys_feedback_soon_body, left / HOUR + 1),
                     )
@@ -111,12 +112,14 @@ class FeedbackWatch(
                     "approved" ->
                         post(
                             context,
+                            review.id,
                             about(review, R.string.sys_feedback_accepted, R.string.sys_feedback_accepted_unnamed),
                             trn(R.plurals.sys_feedback_tix_yours, review.reward),
                         )
                     "disputed" ->
                         post(
                             context,
+                            review.id,
                             about(review, R.string.sys_feedback_refused, R.string.sys_feedback_refused_unnamed),
                             refusedBody(review),
                         )
@@ -124,12 +127,14 @@ class FeedbackWatch(
                         if (unproven(review)) {
                             post(
                                 context,
+                                review.id,
                                 about(review, R.string.sys_feedback_unpaid, R.string.sys_feedback_unpaid_unnamed),
                                 tr(R.string.sys_feedback_no_screenshot),
                             )
                         } else {
                             post(
                                 context,
+                                review.id,
                                 tr(R.string.sys_feedback_sided),
                                 about(review, R.string.sys_feedback_unpaid_line, R.string.sys_feedback_unpaid_line_unnamed),
                             )
@@ -139,6 +144,7 @@ class FeedbackWatch(
                         if (before != "claimed") {
                             post(
                                 context,
+                                review.id,
                                 about(review, R.string.sys_feedback_ran_out, R.string.sys_feedback_ran_out_unnamed),
                                 ranOutBody(review),
                             )
@@ -243,14 +249,16 @@ class FeedbackWatch(
             body: String,
             event: String,
             ref: String,
+            quiet: Boolean = false,
         ) {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             if (ref.isNotEmpty()) {
                 prefs.edit {
                     when (event) {
-                        "new_review" ->
+                        // A new screenshot puts the review back among those to check, as a new one.
+                        "new_review", "rechecked" ->
                             putStringSet(KEY_WAITING, prefs.getStringSet(KEY_WAITING, emptySet()).orEmpty() + ref)
-                        "approved", "disputed", "rejected", "expired" ->
+                        "approved", "disputed", "rejected", "expired", "unproven" ->
                             putStringSet(
                                 KEY_STATES,
                                 prefs
@@ -258,13 +266,14 @@ class FeedbackWatch(
                                     .orEmpty()
                                     .filterNot { it.startsWith("$ref=") }
                                     .toSet() +
-                                    "$ref=$event",
+                                    // Ended for want of a new screenshot: the server's state for it is rejected.
+                                    "$ref=${if (event == "unproven") "rejected" else event}",
                             )
                     }
                 }
             }
             ensureChannel(context)
-            post(context, title, body)
+            post(context, ref, title, body, quiet)
         }
 
         /** On sign-out: stop, and forget what was seen, so the next account starts fresh. */
@@ -286,10 +295,13 @@ class FeedbackWatch(
         @SuppressLint("MissingPermission") // every caller checks PushRepo.granted first
         private fun post(
             context: Context,
+            /** The review or request it is about, so two that read the same stay two; blank where there is none. */
+            ref: String,
             title: String,
             body: String,
+            quiet: Boolean = false,
         ) {
-            val id = (title + body).hashCode()
+            val id = (ref + title + body).hashCode()
             val open =
                 PendingIntent.getActivity(
                     context,
@@ -309,6 +321,7 @@ class FeedbackWatch(
                     .setContentText(body)
                     .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                     .setAutoCancel(true)
+                    .setSilent(quiet)
                     .setContentIntent(open)
                     .build()
             runCatching { NotificationManagerCompat.from(context).notify(id, note) }

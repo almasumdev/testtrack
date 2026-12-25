@@ -6,6 +6,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.util.Base64
 
 class ApiSessionTest {
     @Test fun headerCacheIsScopedToAccount() {
@@ -26,6 +27,16 @@ class ApiSessionTest {
         ApiSession.remember(Tokens("new", "new", 900))
         assertFalse(ApiSession.rememberHeader(snapshot, generation))
         assertEquals(null, ApiSession.cachedHeader("alice"))
+    }
+
+    @Test fun accountIdIsReadFromTheTokenAndGoesOnlyAtSignOut() {
+        val claims = Base64.getUrlEncoder().withoutPadding().encodeToString("""{"sub":"user-1","typ":"access"}""".toByteArray())
+        ApiSession.remember(Tokens("header.$claims.signature", "refresh", 900))
+        assertEquals("user-1", ApiSession.userId)
+        ApiSession.dropTokens(ApiSession.generation)
+        assertEquals("user-1", ApiSession.userId)
+        ApiSession.clear()
+        assertEquals(null, ApiSession.userId)
     }
 
     @Before fun reset() = ApiSession.clear()

@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.eazyverse.testtrack.data.PushRepo
 import com.eazyverse.testtrack.domain.NotifyAsk
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.NotifySwitch
@@ -107,11 +108,20 @@ private fun rationale(context: Context): Boolean =
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
         ActivityCompat.shouldShowRequestPermissionRationale(context.findActivity(), Manifest.permission.POST_NOTIFICATIONS)
 
-/** This app's page in the system's notification settings, where its channel can be turned on or off. */
+/**
+ * This app's page in the system's notification settings. Where only the Crews channel is off, that
+ * channel's own page, which is where its switch is.
+ */
 private fun openNotificationSettings(context: Context) {
+    val page =
+        if (PushRepo.crewsChannelOff(context)) {
+            Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_CHANNEL_ID, PushRepo.CHANNEL_REMINDERS)
+        } else {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+        }
     runCatching {
         context.startActivity(
-            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            page
                 .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         )

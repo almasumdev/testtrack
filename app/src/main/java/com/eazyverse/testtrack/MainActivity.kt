@@ -25,6 +25,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -122,7 +123,7 @@ class MainActivity : ComponentActivity() {
         // App because it reads Session, which is only loaded now.
         AppUpdateService.applyCachedDecision()
         // A rotation or restore must not go back to the tab a note asked for before.
-        if (savedInstanceState == null) tapped.read(intent)
+        if (savedInstanceState == null) tapped.read(intent) else tapped.restore(savedInstanceState)
         // Debug builds only: `--es debug_invite ABCD2345` stands in for an install from that invite.
         val debugInvite = if (BuildConfig.DEBUG && savedInstanceState == null) intent?.getStringExtra("debug_invite") else null
         if (debugInvite != null) InstallInvite.debugSet(this, debugInvite)
@@ -168,7 +169,7 @@ class MainActivity : ComponentActivity() {
                             // Pictures left waiting by this account, such as from before a sign-out, go now.
                             if (Session.signedIn) VisitPictures.resume(this@MainActivity)
                             // Where our server can reach this phone. See [PushRepo.toServer].
-                            if (Session.signedIn) PushRepo.toServer()
+                            if (Session.signedIn) PushRepo.toServer(applicationContext)
                             if (Session.signedIn) membership.quietly() else membership.signedOut()
                             // Signed out: stop, and forget what was seen, or the next account on
                             // this phone is told about everything it has that the last one had not.
@@ -229,6 +230,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        tapped.save(outState)
     }
 
     override fun onStart() {
@@ -305,6 +311,7 @@ fun AppNav(
 ) {
     val nav = rememberNavController()
     val scope = rememberCoroutineScope()
+    val app = LocalContext.current.applicationContext
 
     /**
      * Where the app opens, decided once.
@@ -330,7 +337,7 @@ fun AppNav(
     val signOut: () -> Unit = {
         scope.launch {
             // Before the session goes: the request needs it.
-            PushRepo.forgetOnServer()
+            PushRepo.forgetOnServer(app)
             AuthRepo.signOut()
             Session.signOut()
             CrewFeedbackUploads.clear()
@@ -351,6 +358,7 @@ fun AppNav(
     }
     OpenChatOnTap(nav, openChat)
     OpenCircleOnTap(nav, tapped)
+    OpenNoteOnTap(nav, tapped)
 }
 
 /** Every page, each handed what it needs from [AppNav]. */

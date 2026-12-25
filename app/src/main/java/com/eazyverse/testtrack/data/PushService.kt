@@ -11,12 +11,11 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.TappedNote
 import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.domain.ServerWords
+import com.eazyverse.testtrack.domain.noteSlot
+import com.eazyverse.testtrack.domain.pushIsForThisAccount
+import com.eazyverse.testtrack.net.ApiSession
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 /**
  * Incoming push.
@@ -33,26 +32,23 @@ import kotlinx.coroutines.launch
  * body     supporting line.
  * title_key, title_args, body_key, body_args  which sentence each is, where the server wrote it
  *          (domain/ServerWords.kt).
- * kind     what it is about, from our server: "crew" and "private" open the Crew tab, "chat" that crew's chat.
- * ref      the id of the thing, so two notes about one crew replace each other.
+ * kind     what it is about, from our server, which decides where a tap goes: see domain/PushRules.kt.
+ * ref      the id of the thing. Two notes about one thing that say the same replace each other.
+ * uid      the server id of the account it is for. Another account's push is dropped.
+ * quiet    "1" at night where the member is: posted without sound or vibration.
  * count    chat only: messages waiting. mention: "1" when one of them names the reader.
  * ```
  */
 class PushService : FirebaseMessagingService() {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-
     override fun attachBaseContext(base: Context) = super.attachBaseContext(AppLanguage.wrap(base))
 
     /**
      * A token can be reissued at any time, unprompted.
      *
-     * Sent straight to our server, because until it is, this device is unreachable and nothing
-     * else in the app has a reason to notice.
+     * Queued for our server at once and tried until it hears it, because until it does, this device
+     * is unreachable and nothing else in the app has a reason to notice. See [PushTokenWork].
      */
-    override fun onNewToken(token: String) {
-        AuthRepo.uid ?: return
-        scope.launch { PushRepo.toServer(token) }
-    }
+    override fun onNewToken(token: String) = PushTokenWork.enqueue(this)
 
     // See ReminderWorker.post: the notify at the end is inside runCatching, which lint cannot see
     // through. A tester who declined notifications is a supported state, not an error path.
@@ -65,6 +61,8 @@ class PushService : FirebaseMessagingService() {
 
         // Nothing to show and nowhere to send them: a tester who has signed out has no crews.
         if (AuthRepo.uid == null) return
+        // Sent for an account this phone has since left. See [ApiSession.userId].
+        if (!pushIsForThisAccount(data["uid"], ApiSession.userId)) return
 
         // Ours carry a kind. Anything without one is the old Firestore-era version's sender, which
         // may still be running for people who have not updated, about groups that no longer exist.
@@ -83,26 +81,24 @@ class PushService : FirebaseMessagingService() {
             return
         }
 
+        val quiet = data["quiet"] == "1"
         // Feedback has its own channel and its own memory of what it has already said.
         if (data["kind"] == "feedback") {
-            FeedbackWatch.fromPush(this, title, body, data["event"].orEmpty(), data["ref"].orEmpty())
+            FeedbackWatch.fromPush(this, title, body, data["event"].orEmpty(), data["ref"].orEmpty(), quiet)
             return
         }
 
         val intent =
             Intent(this, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                // A private test lives on the Crew tab too: an invite, an answer, or testing that stopped.
-                if (data["kind"] == "crew" || data["kind"] == "private") putExtra(TappedNote.EXTRA_OPEN_CREW, true)
+                putExtra(TappedNote.EXTRA_NOTE_KIND, data["kind"])
+                putExtra(TappedNote.EXTRA_NOTE_REF, data["ref"])
             }
-        // One slot per thing it is about, so a note about one crew replaces the last one about
-        // it rather than stacking, and does not overwrite one about another.
-        val slot = listOfNotNull(data["kind"], data["ref"]).joinToString(":")
+        val slot = noteSlot(data)
         val pending =
             PendingIntent.getActivity(
                 this,
-                // One slot per group, so a nudge about Group A does not overwrite the intent of a
-                // nudge about Group C that is still on screen.
+                // Follows the slot, so one note does not overwrite the tap of another still on screen.
                 slot.hashCode(),
                 intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
@@ -117,15 +113,15 @@ class PushService : FirebaseMessagingService() {
                 .setStyle(NotificationCompat.BigTextStyle().bigText(body))
                 .setAutoCancel(true)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+                .setSilent(quiet)
                 .setContentIntent(pending)
                 .build()
 
-        // Same id per group, so a second reminder about the same cohort replaces the first rather
-        // than stacking up over a day of them.
+        // The same slot again replaces the note rather than stacking. See [noteSlot].
         runCatching {
             NotificationManagerCompat
                 .from(this)
-                .notify(slot.ifEmpty { "general" }.hashCode(), notification)
+                .notify(slot.hashCode(), notification)
         }
     }
 }

@@ -34,7 +34,7 @@ object Session {
         cachedUpdateMinSupportedBuild = prefs.getInt(KEY_UPDATE_CACHE_MIN, 0)
         cachedUpdateNudgeAfterDays = prefs.getInt(KEY_UPDATE_CACHE_NUDGE_AFTER, 0)
         refreshUsageAccess(context)
-        notificationsGranted = PushRepo.granted(context)
+        notificationsGranted = PushRepo.crewsOn(context)
     }
 
     var onboardingDone by mutableStateOf(false)
@@ -87,7 +87,10 @@ object Session {
         usageAccessGranted = UsageRepo.hasAccess(context)
     }
 
-    /** Live, for the same reason as [usageAccessGranted]: the switch is the system's, not ours. */
+    /**
+     * Live, for the same reason as [usageAccessGranted]: the switch is the system's, not ours. Off
+     * too when only the Crews channel is, see [PushRepo.crewsOn].
+     */
     var notificationsGranted by mutableStateOf(false)
         private set
 
@@ -97,10 +100,11 @@ object Session {
      */
     fun refreshNotifications(context: Context) {
         val before = notificationsGranted
-        notificationsGranted = PushRepo.granted(context)
+        notificationsGranted = PushRepo.crewsOn(context)
         if (notificationsGranted && !before && signedIn) {
             PushRepo.ensureChannel(context)
-            AppScope.main.launch { PushRepo.toServer() }
+            val app = context.applicationContext
+            AppScope.main.launch { PushRepo.toServer(app) }
         }
     }
 

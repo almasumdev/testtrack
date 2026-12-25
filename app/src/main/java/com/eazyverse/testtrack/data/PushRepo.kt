@@ -53,8 +53,20 @@ object PushRepo {
      * Read live, never stored. From Android 13 there is a runtime permission, and on every version
      * a switch in system settings. Android's own answer covers both. Either can be turned off behind
      * our back, so a cached `true` is a lie the moment someone changes their mind.
+     *
+     * The app as a whole, which is what posting on any channel asks. What a screen's switch says
+     * is [crewsOn].
      */
     fun granted(context: Context): Boolean = NotificationManagerCompat.from(context).areNotificationsEnabled()
+
+    /** The Crews channel switched off by itself, with the app's notifications still on. */
+    fun crewsChannelOff(context: Context): Boolean =
+        granted(context) &&
+            NotificationManagerCompat.from(context).getNotificationChannelCompat(CHANNEL_REMINDERS)?.importance ==
+            NotificationManagerCompat.IMPORTANCE_NONE
+
+    /** Whether crew news would appear: the app's notifications on, and the Crews channel with them. */
+    fun crewsOn(context: Context): Boolean = granted(context) && !crewsChannelOff(context)
 
     /**
      * The channel crew news lands on. The id is the one the old version created, so a phone that
@@ -87,23 +99,22 @@ object PushRepo {
      * Tells our server where this phone is, for whoever is signed in on it.
      *
      * Safe on every launch; the server keys on the token and moves it to whoever registered it
-     * last. A failure only means no push until the next launch.
+     * last. A failure is tried again by [PushTokenWork].
      */
-    suspend fun toServer() {
-        val token = runCatching { await(FirebaseMessaging.getInstance().token) }.getOrNull() ?: return
-        runCatching { Api.keepPushToken(token) }
+    suspend fun toServer(context: Context) {
+        if (runCatching { sendToken() }.isFailure) PushTokenWork.enqueue(context)
     }
 
-    /** The same, for a token FCM hands over unasked. */
-    suspend fun toServer(token: String) {
-        runCatching { Api.keepPushToken(token) }
-    }
+    /** One try with this phone's token as it is now. Throws where FCM or our server did not take it. */
+    internal suspend fun sendToken() = Api.keepPushToken(await(FirebaseMessaging.getInstance().token))
 
     /**
      * Stop our server sending to this phone. **Await this before the session is dropped**: the
      * request needs the very credentials sign-out is about to throw away.
      */
-    suspend fun forgetOnServer() {
+    suspend fun forgetOnServer(context: Context) {
+        // A try still waiting would give this phone back to the account that is leaving.
+        PushTokenWork.cancel(context)
         val token = runCatching { await(FirebaseMessaging.getInstance().token) }.getOrNull() ?: return
         runCatching { withTimeoutOrNull(4_000) { Api.dropPushToken(token) } }
     }

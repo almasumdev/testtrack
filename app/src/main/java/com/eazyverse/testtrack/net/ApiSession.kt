@@ -8,6 +8,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
+import java.util.Base64
 
 /**
  * The token pair, kept across launches.
@@ -29,6 +33,7 @@ object ApiSession {
     private const val EXPIRES_AT = "expires_at"
     private const val HEADER = "header"
     private const val REVOCATIONS = "pending_revocations"
+    private const val USER = "user_id"
     private var app: Context? = null
     private var header: HeaderSnapshot? = null
 
@@ -37,6 +42,8 @@ object ApiSession {
     @Volatile private var cachedAccess: String? = null
 
     @Volatile private var cachedRefresh: String? = null
+
+    @Volatile private var cachedUser: String? = null
 
     /** When the access token lapses, on this phone's clock in epoch milliseconds. Null when not known. */
     @Volatile private var cachedExpiresAt: Long? = null
@@ -56,6 +63,9 @@ object ApiSession {
         ApiCache.load(context)
         cachedAccess = store.getString(ACCESS, null)
         cachedRefresh = store.getString(REFRESH, null)
+        // A session kept by an older build has the id only inside its tokens.
+        cachedUser = store.getString(USER, null)
+            ?: (cachedRefresh ?: cachedAccess)?.let(::tokenSubject)?.also { id -> store.edit { putString(USER, id) } }
         cachedExpiresAt = store.getLong(EXPIRES_AT, 0L).takeIf { it > 0 && cachedAccess != null }
         header = store.getString(HEADER, null)?.let { runCatching { Json.decodeFromString<HeaderSnapshot>(it) }.getOrNull() }
         ready.value = cachedAccess != null
@@ -74,10 +84,13 @@ object ApiSession {
         cachedAccess = tokens.accessToken
         cachedRefresh = tokens.refreshToken
         cachedExpiresAt = expiresAt
+        val user = tokenSubject(tokens.accessToken)
+        cachedUser = user
         prefs?.edit {
             putString(ACCESS, tokens.accessToken)
             putString(REFRESH, tokens.refreshToken)
             if (expiresAt != null) putLong(EXPIRES_AT, expiresAt) else remove(EXPIRES_AT)
+            if (user != null) putString(USER, user) else remove(USER)
         }
         ready.value = true
         return true
@@ -103,11 +116,13 @@ object ApiSession {
         cachedAccess = null
         cachedRefresh = null
         cachedExpiresAt = null
+        cachedUser = null
         header = null
         prefs?.edit {
             remove(ACCESS)
             remove(REFRESH)
             remove(EXPIRES_AT)
+            remove(USER)
             remove(HEADER)
         }
         ApiCache.clear()
@@ -136,6 +151,12 @@ object ApiSession {
     val access: String? get() = cachedAccess
     val refresh: String? get() = cachedRefresh
 
+    /**
+     * The signed-in account's id on our server, the `id` of `/me`. Outlives a dropped token pair,
+     * being the same person's, and goes at sign-out.
+     */
+    val userId: String? get() = cachedUser
+
     /** When [access] lapses, epoch milliseconds on this phone; null when unknown (an older install). */
     val expiresAt: Long? get() = cachedExpiresAt
     val signedIn: Boolean get() = cachedAccess != null
@@ -156,6 +177,13 @@ object ApiSession {
         prefs?.edit(commit = true) { putStringSet(REVOCATIONS, pendingRevocations() - token) }
     }
 }
+
+/** Who one of our tokens is for, its `sub` claim, or null where it cannot be read. Not verified: that is the server's. */
+internal fun tokenSubject(token: String): String? =
+    runCatching {
+        val claims = String(Base64.getUrlDecoder().decode(token.split('.')[1]), Charsets.UTF_8)
+        ((Json.parseToJsonElement(claims) as JsonObject)["sub"] as JsonPrimitive).contentOrNull
+    }.getOrNull()
 
 /** Display-only cache. Posting and spending still use server-authoritative balances. */
 @Serializable
