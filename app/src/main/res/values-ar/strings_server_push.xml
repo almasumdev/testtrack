@@ -118,6 +118,7 @@
         <item quantity="many">أوقفها فريق TestTrack، فخرج تطبيقك منها. استرددت سعر المقعد: %1$d tix.</item>
         <item quantity="other">أوقفها فريق TestTrack، فخرج تطبيقك منها. استرددت سعر المقعد: %1$d tix.</item>
     </plurals>
+    <string name="srv_push_crew_cancelled_volunteer_body">أوقفها فريق TestTrack. ستحصل على مكافأة الأيام التي أكملتها.</string>
     <string name="srv_push_extended_title">مُدّدت %1$s</string>
     <!-- %1$s is the crew, %2$d how many nights more, %3$d the last night's number. -->
     <plurals name="srv_push_extended_body">
@@ -203,6 +204,15 @@
     <string name="srv_push_excused_body">أعفاك فريق TestTrack من ذلك اليوم، فلا يُحسب عليك أي شيء كان مطلوبًا فيه.</string>
     <string name="srv_push_seat_refused_title">تعذّرت إضافة %1$s</string>
     <string name="srv_push_seat_in_play_body">يعرضه Play لأعضاء مجموعة Google، فأصبح محسوبًا ضمن الـ 15.</string>
+    <string name="srv_push_started_without_body">بدأت %1$s قبل فحص تطبيقك.</string>
+    <plurals name="srv_push_started_without_refunded_body">
+        <item quantity="zero">بدأت %1$s قبل فحص تطبيقك. استرددت %2$d tix.</item>
+        <item quantity="one">بدأت %1$s قبل فحص تطبيقك. استرددت %2$d tix.</item>
+        <item quantity="two">بدأت %1$s قبل فحص تطبيقك. استرددت %2$d tix.</item>
+        <item quantity="few">بدأت %1$s قبل فحص تطبيقك. استرددت %2$d tix.</item>
+        <item quantity="many">بدأت %1$s قبل فحص تطبيقك. استرددت %2$d tix.</item>
+        <item quantity="other">بدأت %1$s قبل فحص تطبيقك. استرددت %2$d tix.</item>
+    </plurals>
 
     <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
     <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
@@ -236,6 +246,17 @@
         <item quantity="other">بقي لك %1$d تطبيق اليوم</item>
     </plurals>
     <string name="srv_push_apps_left_body">افتح المتبقي قبل منتصف الليل ليُحتسب اليوم.</string>
+    <string name="srv_push_apps_left_last_body">افتح المتبقي قبل منتصف الليل، وإلا خرج %1$s من %2$s.</string>
+    <string name="srv_push_apps_left_spot_body">افتح المتبقي قبل منتصف الليل، وإلا أصبح مكانك في %1$s متاحًا لغيرك.</string>
+    <plurals name="srv_push_feedback_due_title">
+        <item quantity="zero">لا تطبيقات تنتظر ملاحظاتك على Play (%1$d)</item>
+        <item quantity="one">تطبيق واحد ينتظر ملاحظاتك على Play</item>
+        <item quantity="two">تطبيقان ينتظران ملاحظاتك على Play</item>
+        <item quantity="few">%1$d تطبيقات تنتظر ملاحظاتك على Play</item>
+        <item quantity="many">%1$d تطبيقًا ينتظر ملاحظاتك على Play</item>
+        <item quantity="other">%1$d تطبيق ينتظر ملاحظاتك على Play</item>
+    </plurals>
+    <string name="srv_push_feedback_due_body">اكتبها على Google Play من صفحة المجموعة. بعد اليوم %1$d مع أي تطبيق، لا يُحتسب فتحه حتى تصلنا ملاحظاتك.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_body">ثبّته عضوان، فأصبح محسوبًا ضمن الـ 15.</string>
@@ -250,6 +271,7 @@
     <string name="srv_push_reported_again_body">في %1$s، اليوم %2$d: %3$s</string>
     <string name="srv_push_needs_app_title">ينقص %1$s تطبيق واحد</string>
     <string name="srv_push_needs_app_body">تعذّر تثبيت %1$s فعاد إلى صاحبه. تبدأ الجولة عندما تكتمل المجموعة من جديد.</string>
+    <string name="srv_push_one_short_body">خرج تطبيق من المجموعة قبل بدء الجولة. تبدأ الجولة عندما تكتمل المجموعة من جديد.</string>
 
     <!-- ===== A crew fills. ===== -->
     <string name="srv_push_crew_full_title">اكتملت %1$s</string>
@@ -304,6 +326,39 @@
     <string name="srv_push_ran_out_day_body">بقيت دون إتمام يومًا، فأصبح المكان متاحًا لغيرك.</string>
     <!-- %1$s is days ("4 days"), %2$s minutes ("5 minutes"). -->
     <string name="srv_push_ran_out_late_body">لم تُرسل خلال %1$s من أول %2$s استخدمت فيها التطبيق، فأصبح المكان متاحًا لغيرك.</string>
+    <string name="srv_push_answer_ending_title">ردّ على رفض مراجعتك لتطبيق %1$s</string>
+    <string name="srv_push_answer_ending_title_unnamed">ردّ على رفض مراجعتك</string>
+    <plurals name="srv_push_answer_ending_body">
+        <item quantity="zero">لم يبقَ وقت تقريبًا للرد (%1$d). ثم يقرر فريق TestTrack.</item>
+        <item quantity="one">بقيت ساعة واحدة تقريبًا للرد، ثم يقرر فريق TestTrack.</item>
+        <item quantity="two">بقيت ساعتان تقريبًا للرد، ثم يقرر فريق TestTrack.</item>
+        <item quantity="few">بقيت %1$d ساعات تقريبًا للرد، ثم يقرر فريق TestTrack.</item>
+        <item quantity="many">بقيت %1$d ساعة تقريبًا للرد، ثم يقرر فريق TestTrack.</item>
+        <item quantity="other">بقيت %1$d ساعة تقريبًا للرد، ثم يقرر فريق TestTrack.</item>
+    </plurals>
+    <string name="srv_push_review_ending_title">تنتهي قريبًا مهلة مراجعتك لتطبيق %1$s</string>
+    <string name="srv_push_review_ending_title_unnamed">تنتهي قريبًا مهلة مراجعتك للتطبيق</string>
+    <plurals name="srv_push_review_ending_body">
+        <item quantity="zero">لم يبقَ وقت تقريبًا لإتمامها (%1$d). ثم يصبح المكان متاحًا لغيرك.</item>
+        <item quantity="one">بقيت ساعة واحدة تقريبًا لإتمامها، ثم يصبح المكان متاحًا لغيرك.</item>
+        <item quantity="two">بقيت ساعتان تقريبًا لإتمامها، ثم يصبح المكان متاحًا لغيرك.</item>
+        <item quantity="few">بقيت %1$d ساعات تقريبًا لإتمامها، ثم يصبح المكان متاحًا لغيرك.</item>
+        <item quantity="many">بقيت %1$d ساعة تقريبًا لإتمامها، ثم يصبح المكان متاحًا لغيرك.</item>
+        <item quantity="other">بقيت %1$d ساعة تقريبًا لإتمامها، ثم يصبح المكان متاحًا لغيرك.</item>
+    </plurals>
+    <string name="srv_push_second_visit_title">حان وقت زيارتك الثانية لتطبيق %1$s</string>
+    <string name="srv_push_second_visit_title_unnamed">حان وقت زيارتك الثانية للتطبيق</string>
+    <string name="srv_push_second_visit_body">افتحه مرة أخرى من TestTrack لمتابعة مراجعتك.</string>
+    <string name="srv_push_accepts_soon_title">مراجعة لتطبيق %1$s تنتظرك</string>
+    <string name="srv_push_accepts_soon_title_unnamed">مراجعة لتطبيقك تنتظرك</string>
+    <plurals name="srv_push_accepts_soon_body">
+        <item quantity="zero">قد تُقبل تلقائيًا في أي لحظة (%1$d). افحصها الآن.</item>
+        <item quantity="one">قد تُقبل تلقائيًا بعد ساعة واحدة تقريبًا. افحصها قبل ذلك.</item>
+        <item quantity="two">قد تُقبل تلقائيًا بعد ساعتين تقريبًا. افحصها قبل ذلك.</item>
+        <item quantity="few">قد تُقبل تلقائيًا بعد %1$d ساعات تقريبًا. افحصها قبل ذلك.</item>
+        <item quantity="many">قد تُقبل تلقائيًا بعد %1$d ساعة تقريبًا. افحصها قبل ذلك.</item>
+        <item quantity="other">قد تُقبل تلقائيًا بعد %1$d ساعة تقريبًا. افحصها قبل ذلك.</item>
+    </plurals>
     <string name="srv_push_ready_title">أكمل مراجعتك لتطبيق %1$s</string>
     <string name="srv_push_ready_title_unnamed">أكمل مراجعتك للتطبيق</string>
     <string name="srv_push_ready_body">اكتبها على Google Play ثم أرسل لقطة الشاشة.</string>
@@ -462,6 +517,15 @@
         <item quantity="other">وصلتك %1$d tix من فريق TestTrack</item>
     </plurals>
     <string name="srv_push_gift_body">أُضيفت الآن إلى رصيدك.</string>
+    <plurals name="srv_push_tix_taken_title">
+        <item quantity="zero">خصم فريق TestTrack منك %1$d tix</item>
+        <item quantity="one">خصم فريق TestTrack منك %1$d tix</item>
+        <item quantity="two">خصم فريق TestTrack منك %1$d tix</item>
+        <item quantity="few">خصم فريق TestTrack منك %1$d tix</item>
+        <item quantity="many">خصم فريق TestTrack منك %1$d tix</item>
+        <item quantity="other">خصم فريق TestTrack منك %1$d tix</item>
+    </plurals>
+    <string name="srv_push_tix_taken_body">خُصمت من رصيدك.</string>
 
     <!-- ===== Volunteers. ===== -->
     <string name="srv_push_bare_volunteer_title">لم تصل لقطاتك في %1$s</string>

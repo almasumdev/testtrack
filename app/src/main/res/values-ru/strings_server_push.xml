@@ -92,6 +92,7 @@
         <item quantity="many">Поддержка TestTrack остановила её, ваше приложение из неё выбыло. Вам вернулось %1$d tix за место.</item>
         <item quantity="other">Поддержка TestTrack остановила её, ваше приложение из неё выбыло. Вам вернулось %1$d tix за место.</item>
     </plurals>
+    <string name="srv_push_crew_cancelled_volunteer_body">Поддержка TestTrack остановила её. Полные дни оплачены.</string>
     <string name="srv_push_extended_title">%1$s: круг продлён</string>
     <plurals name="srv_push_extended_body">
         <item quantity="one">%1$s: плюс %2$d день. Последний день теперь %3$d.</item>
@@ -166,6 +167,13 @@
     <string name="srv_push_excused_body">Поддержка TestTrack освободила вас от приложений того дня. В минус это не идёт.</string>
     <string name="srv_push_seat_refused_title">%1$s: не принято</string>
     <string name="srv_push_seat_in_play_body">Play показывает его группе тестировщиков, так что оно входит в пятнадцать.</string>
+    <string name="srv_push_started_without_body">%1$s: круг начали до того, как проверили ваше приложение.</string>
+    <plurals name="srv_push_started_without_refunded_body">
+        <item quantity="one">%1$s: круг начали до того, как проверили ваше приложение. Вам вернулся %2$d tix.</item>
+        <item quantity="few">%1$s: круг начали до того, как проверили ваше приложение. Вам вернулись %2$d tix.</item>
+        <item quantity="many">%1$s: круг начали до того, как проверили ваше приложение. Вам вернулось %2$d tix.</item>
+        <item quantity="other">%1$s: круг начали до того, как проверили ваше приложение. Вам вернулось %2$d tix.</item>
+    </plurals>
 
     <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
     <string name="srv_push_finished_refunded_body">Вы открывали все приложения каждый день (%1$s), и вам вернули %2$s.</string>
@@ -192,6 +200,15 @@
         <item quantity="other">Осталось %1$d приложений сегодня</item>
     </plurals>
     <string name="srv_push_apps_left_body">Откройте до полуночи, чтобы день засчитался.</string>
+    <string name="srv_push_apps_left_last_body">%2$s: откройте до полуночи, иначе приложение %1$s выбудет из команды.</string>
+    <string name="srv_push_apps_left_spot_body">%1$s: откройте до полуночи, иначе ваше место снова откроется.</string>
+    <plurals name="srv_push_feedback_due_title">
+        <item quantity="one">%1$d приложение ждёт ваш отзыв в Play</item>
+        <item quantity="few">%1$d приложения ждут ваш отзыв в Play</item>
+        <item quantity="many">%1$d приложений ждут ваш отзыв в Play</item>
+        <item quantity="other">%1$d приложений ждут ваш отзыв в Play</item>
+    </plurals>
+    <string name="srv_push_feedback_due_body">Напишите его в Google Play со страницы команды. После дня %1$d с приложением его открытия не засчитываются, пока нет отзыва.</string>
 
     <!-- ===== Install checks and reports in a crew. -->
     <string name="srv_push_two_installed_body">Два участника установили приложение, так что оно входит в пятнадцать.</string>
@@ -205,6 +222,7 @@
     <string name="srv_push_reported_again_body">%1$s, день %2$d: %3$s</string>
     <string name="srv_push_needs_app_title">%1$s: нужно ещё приложение</string>
     <string name="srv_push_needs_app_body">Приложение %1$s не устанавливалось и вернулось автору. Круг начнётся, когда команда снова наберётся.</string>
+    <string name="srv_push_one_short_body">Одно приложение выбыло из команды до старта. Круг начнётся, когда команда снова наберётся.</string>
 
     <!-- ===== A crew fills. -->
     <string name="srv_push_crew_full_title">%1$s: все в сборе</string>
@@ -252,6 +270,33 @@
     <string name="srv_push_ran_out_three_days_body">Отзыв три дня оставался незаконченным, и место освободилось.</string>
     <string name="srv_push_ran_out_day_body">Отзыв сутки оставался незаконченным, и место освободилось.</string>
     <string name="srv_push_ran_out_late_body">Отзыв не отправлен за %1$s после первого визита (%2$s), и место освободилось.</string>
+    <string name="srv_push_answer_ending_title">%1$s: ответьте на отклонение отзыва</string>
+    <string name="srv_push_answer_ending_title_unnamed">Ответьте на отклонение вашего отзыва</string>
+    <plurals name="srv_push_answer_ending_body">
+        <item quantity="one">На ответ остался примерно %1$d час. Потом решает поддержка TestTrack.</item>
+        <item quantity="few">На ответ осталось примерно %1$d часа. Потом решает поддержка TestTrack.</item>
+        <item quantity="many">На ответ осталось примерно %1$d часов. Потом решает поддержка TestTrack.</item>
+        <item quantity="other">На ответ осталось примерно %1$d часов. Потом решает поддержка TestTrack.</item>
+    </plurals>
+    <string name="srv_push_review_ending_title">%1$s: время на отзыв на исходе</string>
+    <string name="srv_push_review_ending_title_unnamed">Время на ваш отзыв на исходе</string>
+    <plurals name="srv_push_review_ending_body">
+        <item quantity="one">Чтобы закончить отзыв, остался примерно %1$d час. Потом место освободится.</item>
+        <item quantity="few">Чтобы закончить отзыв, осталось примерно %1$d часа. Потом место освободится.</item>
+        <item quantity="many">Чтобы закончить отзыв, осталось примерно %1$d часов. Потом место освободится.</item>
+        <item quantity="other">Чтобы закончить отзыв, осталось примерно %1$d часов. Потом место освободится.</item>
+    </plurals>
+    <string name="srv_push_second_visit_title">%1$s: пора на второй визит</string>
+    <string name="srv_push_second_visit_title_unnamed">Пора на второй визит в приложение</string>
+    <string name="srv_push_second_visit_body">Откройте приложение снова из TestTrack, чтобы продолжить отзыв.</string>
+    <string name="srv_push_accepts_soon_title">%1$s: отзыв ждёт вашей проверки</string>
+    <string name="srv_push_accepts_soon_title_unnamed">Отзыв о вашем приложении ждёт вас</string>
+    <plurals name="srv_push_accepts_soon_body">
+        <item quantity="one">Он может приняться сам примерно через %1$d час. Проверьте до этого.</item>
+        <item quantity="few">Он может приняться сам примерно через %1$d часа. Проверьте до этого.</item>
+        <item quantity="many">Он может приняться сам примерно через %1$d часов. Проверьте до этого.</item>
+        <item quantity="other">Он может приняться сам примерно через %1$d часов. Проверьте до этого.</item>
+    </plurals>
     <string name="srv_push_ready_title">%1$s: отзыв можно закончить</string>
     <string name="srv_push_ready_title_unnamed">Ваш отзыв можно закончить</string>
     <string name="srv_push_ready_body">Оставьте его в Google Play и отправьте скриншот.</string>
@@ -386,6 +431,13 @@
         <item quantity="other">%1$d tix от TestTrack</item>
     </plurals>
     <string name="srv_push_gift_body">Они уже на вашем балансе.</string>
+    <plurals name="srv_push_tix_taken_title">
+        <item quantity="one">Поддержка TestTrack списала %1$d tix</item>
+        <item quantity="few">Поддержка TestTrack списала %1$d tix</item>
+        <item quantity="many">Поддержка TestTrack списала %1$d tix</item>
+        <item quantity="other">Поддержка TestTrack списала %1$d tix</item>
+    </plurals>
+    <string name="srv_push_tix_taken_body">Ваш баланс уже уменьшен.</string>
 
     <!-- ===== Volunteers. -->
     <string name="srv_push_bare_volunteer_title">%1$s: от вас нет скриншотов</string>

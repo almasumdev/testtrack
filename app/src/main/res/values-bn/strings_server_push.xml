@@ -72,6 +72,7 @@
         <item quantity="one">টিম বন্ধ করেছে, তাই আপনার অ্যাপ এখান থেকে বাদ। সিটের %1$d tix ফেরত এসেছে।</item>
         <item quantity="other">টিম বন্ধ করেছে, তাই আপনার অ্যাপ এখান থেকে বাদ। সিটের %1$d tix ফেরত এসেছে।</item>
     </plurals>
+    <string name="srv_push_crew_cancelled_volunteer_body">টিম বন্ধ করেছে। শেষ করা রাতগুলোর tix পেয়েছেন।</string>
     <string name="srv_push_extended_title">%1$s আরও কিছুদিন চলবে</string>
     <plurals name="srv_push_extended_body">
         <item quantity="one">%1$s-এ আরও %2$d রাত যোগ হয়েছে। এখন শেষ হবে %3$d নম্বর রাতে।</item>
@@ -136,6 +137,11 @@
     <string name="srv_push_excused_body">TestTrack টিম ওই রাতটা মাফ করে দিয়েছে। সেদিন যা খোলার কথা ছিল, কিছুই মিস ধরা হবে না।</string>
     <string name="srv_push_seat_refused_title">%1$s crew-তে ঢুকতে পারেনি</string>
     <string name="srv_push_seat_in_play_body">Play টেস্টার গ্রুপকে অ্যাপটা দেখাচ্ছে, তাই এটা 15টার একটা হিসেবে কাউন্ট হচ্ছে।</string>
+    <string name="srv_push_started_without_body">আপনার অ্যাপ চেক করার আগেই %1$s শুরু করে দেওয়া হয়েছে।</string>
+    <plurals name="srv_push_started_without_refunded_body">
+        <item quantity="one">আপনার অ্যাপ চেক করার আগেই %1$s শুরু করে দেওয়া হয়েছে। আপনার %2$d tix ফেরত এসেছে।</item>
+        <item quantity="other">আপনার অ্যাপ চেক করার আগেই %1$s শুরু করে দেওয়া হয়েছে। আপনার %2$d tix ফেরত এসেছে।</item>
+    </plurals>
 
     <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
     <string name="srv_push_finished_refunded_body">পুরো %1$s সব অ্যাপ খুলেছেন, তাই আপনার %2$s ফেরত এসেছে।</string>
@@ -158,6 +164,13 @@
         <item quantity="other">আজ %1$dটা অ্যাপ বাকি</item>
     </plurals>
     <string name="srv_push_apps_left_body">রাত 12টার আগে খুলুন, তাহলে আজকের দিন কাউন্ট হবে।</string>
+    <string name="srv_push_apps_left_last_body">রাত 12টার আগে খুলুন, না হলে %1$s %2$s থেকে বাদ পড়বে।</string>
+    <string name="srv_push_apps_left_spot_body">রাত 12টার আগে খুলুন, না হলে %1$s-এ আপনার জায়গা অন্যদের জন্য খুলে যাবে।</string>
+    <plurals name="srv_push_feedback_due_title">
+        <item quantity="one">%1$dটা অ্যাপে আপনার Play ফিডব্যাক বাকি</item>
+        <item quantity="other">%1$dটা অ্যাপে আপনার Play ফিডব্যাক বাকি</item>
+    </plurals>
+    <string name="srv_push_feedback_due_body">Crew-এর পেজ থেকে Google Play-তে লিখে দিন। কোনো অ্যাপে %1$d নম্বর রাতের পর, ফিডব্যাক না দেওয়া পর্যন্ত সেটা খুললে কাউন্ট হবে না।</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_body">দুজন মেম্বার ইনস্টল করেছেন, তাই এটা 15টার একটা হিসেবে কাউন্ট হচ্ছে।</string>
@@ -171,6 +184,7 @@
     <string name="srv_push_reported_again_body">%1$s, রাত %2$d: %3$s</string>
     <string name="srv_push_needs_app_title">%1$s-এ আর একটা অ্যাপ লাগবে</string>
     <string name="srv_push_needs_app_body">%1$s ইনস্টল করা যায়নি, তাই মালিকের কাছে ফেরত গেছে। Crew আবার ভরলে run শুরু হবে।</string>
+    <string name="srv_push_one_short_body">Run শুরুর আগেই একটা অ্যাপ crew থেকে বাদ পড়েছে। Crew আবার ভরলে run শুরু হবে।</string>
 
     <!-- ===== A crew fills. ===== -->
     <string name="srv_push_crew_full_title">%1$s ভরে গেছে</string>
@@ -212,6 +226,27 @@
     <string name="srv_push_ran_out_three_days_body">তিন দিনেও শেষ হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</string>
     <string name="srv_push_ran_out_day_body">এক দিনেও শেষ হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</string>
     <string name="srv_push_ran_out_late_body">অ্যাপটা প্রথম %2$s চালানোর পর %1$s পার হলেও পাঠানো হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</string>
+    <string name="srv_push_answer_ending_title">%1$s-এর রিভিউ reject, উত্তর দিন</string>
+    <string name="srv_push_answer_ending_title_unnamed">রিভিউ reject হয়েছে, উত্তর দিন</string>
+    <plurals name="srv_push_answer_ending_body">
+        <item quantity="one">উত্তর দিতে প্রায় %1$d ঘণ্টা বাকি। তারপর TestTrack টিম সিদ্ধান্ত নেবে।</item>
+        <item quantity="other">উত্তর দিতে প্রায় %1$d ঘণ্টা বাকি। তারপর TestTrack টিম সিদ্ধান্ত নেবে।</item>
+    </plurals>
+    <string name="srv_push_review_ending_title">%1$s-এর রিভিউয়ের সময় প্রায় শেষ</string>
+    <string name="srv_push_review_ending_title_unnamed">অ্যাপের রিভিউয়ের সময় প্রায় শেষ</string>
+    <plurals name="srv_push_review_ending_body">
+        <item quantity="one">শেষ করতে প্রায় %1$d ঘণ্টা বাকি। তারপর স্লট ছেড়ে দেওয়া হবে।</item>
+        <item quantity="other">শেষ করতে প্রায় %1$d ঘণ্টা বাকি। তারপর স্লট ছেড়ে দেওয়া হবে।</item>
+    </plurals>
+    <string name="srv_push_second_visit_title">%1$s-এ দ্বিতীয় ভিজিটের সময় হয়েছে</string>
+    <string name="srv_push_second_visit_title_unnamed">অ্যাপে দ্বিতীয় ভিজিটের সময় হয়েছে</string>
+    <string name="srv_push_second_visit_body">রিভিউ চালিয়ে যেতে TestTrack থেকে অ্যাপটা আবার খুলুন।</string>
+    <string name="srv_push_accepts_soon_title">%1$s-এর রিভিউ আপনার অপেক্ষায়</string>
+    <string name="srv_push_accepts_soon_title_unnamed">আপনার অ্যাপের রিভিউ অপেক্ষা করছে</string>
+    <plurals name="srv_push_accepts_soon_body">
+        <item quantity="one">প্রায় %1$d ঘণ্টা পর এটা নিজে থেকেই approve হয়ে যেতে পারে। তার আগে চেক করুন।</item>
+        <item quantity="other">প্রায় %1$d ঘণ্টা পর এটা নিজে থেকেই approve হয়ে যেতে পারে। তার আগে চেক করুন।</item>
+    </plurals>
     <string name="srv_push_ready_title">%1$s-এর রিভিউ শেষ করার সময় হয়েছে</string>
     <string name="srv_push_ready_title_unnamed">অ্যাপের রিভিউ শেষ করার সময় হয়েছে</string>
     <string name="srv_push_ready_body">Google Play-তে দিয়ে স্ক্রিনশট পাঠান।</string>
@@ -326,6 +361,11 @@
         <item quantity="other">TestTrack টিমের কাছ থেকে %1$d tix</item>
     </plurals>
     <string name="srv_push_gift_body">এখন আপনার ব্যালেন্সে আছে।</string>
+    <plurals name="srv_push_tix_taken_title">
+        <item quantity="one">TestTrack টিম %1$d tix কেটে নিয়েছে</item>
+        <item quantity="other">TestTrack টিম %1$d tix কেটে নিয়েছে</item>
+    </plurals>
+    <string name="srv_push_tix_taken_body">আপনার ব্যালেন্স থেকে বাদ গেছে।</string>
 
     <!-- ===== Volunteers. ===== -->
     <string name="srv_push_bare_volunteer_title">%1$s-এ আপনার স্ক্রিনশট আসেনি</string>

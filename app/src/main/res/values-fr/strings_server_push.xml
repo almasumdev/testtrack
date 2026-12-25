@@ -81,6 +81,7 @@
         <item quantity="many">L\'équipe TestTrack l\'a arrêtée, votre app n\'y est plus. Les %1$d tix de la place sont rendus.</item>
         <item quantity="other">L\'équipe TestTrack l\'a arrêtée, votre app n\'y est plus. Les %1$d tix de la place sont rendus.</item>
     </plurals>
+    <string name="srv_push_crew_cancelled_volunteer_body">L\'équipe TestTrack l\'a arrêtée. Vos soirs terminés sont payés.</string>
     <string name="srv_push_extended_title">%1$s est prolongée</string>
     <plurals name="srv_push_extended_body">
         <item quantity="one">%1$s a %2$d soir de plus. Fin au soir %3$d.</item>
@@ -150,6 +151,12 @@
     <string name="srv_push_excused_body">L\'équipe TestTrack a excusé ce soir-là pour vous. Rien de ce que vous deviez alors ne compte contre vous.</string>
     <string name="srv_push_seat_refused_title">%1$s n\'a pas pu entrer</string>
     <string name="srv_push_seat_in_play_body">Play la montre au groupe de testeurs : elle compte parmi les quinze.</string>
+    <string name="srv_push_started_without_body">%1$s a démarré avant la vérification de votre app.</string>
+    <plurals name="srv_push_started_without_refunded_body">
+        <item quantity="one">%1$s a démarré avant la vérification de votre app. Votre %2$d tix est rendu.</item>
+        <item quantity="many">%1$s a démarré avant la vérification de votre app. Vos %2$d tix sont rendus.</item>
+        <item quantity="other">%1$s a démarré avant la vérification de votre app. Vos %2$d tix sont rendus.</item>
+    </plurals>
 
     <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
     <string name="srv_push_finished_refunded_body">Vous avez ouvert chaque app pendant les %1$s : vos %2$s sont rendus.</string>
@@ -174,6 +181,14 @@
         <item quantity="other">%1$d apps à ouvrir aujourd\'hui</item>
     </plurals>
     <string name="srv_push_apps_left_body">Ouvrez-les avant minuit pour que la journée compte.</string>
+    <string name="srv_push_apps_left_last_body">Ouvrez-les avant minuit, sinon %1$s quitte %2$s.</string>
+    <string name="srv_push_apps_left_spot_body">Ouvrez-les avant minuit, sinon votre place dans %1$s se libère.</string>
+    <plurals name="srv_push_feedback_due_title">
+        <item quantity="one">%1$d app attend votre retour sur Play</item>
+        <item quantity="many">%1$d apps attendent votre retour sur Play</item>
+        <item quantity="other">%1$d apps attendent votre retour sur Play</item>
+    </plurals>
+    <string name="srv_push_feedback_due_body">Rédigez-le sur Google Play depuis la page de l\'équipe. Après le soir %1$d avec une app, l\'ouvrir ne compte plus tant que votre retour n\'est pas envoyé.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_body">Deux membres l\'ont installée : elle compte parmi les quinze.</string>
@@ -187,6 +202,7 @@
     <string name="srv_push_reported_again_body">%1$s, soir %2$d : %3$s</string>
     <string name="srv_push_needs_app_title">%1$s cherche encore une app</string>
     <string name="srv_push_needs_app_body">Impossible d\'installer %1$s, elle est retournée à son développeur. La session démarre quand l\'équipe sera de nouveau complète.</string>
+    <string name="srv_push_one_short_body">Une app a quitté l\'équipe avant la session. La session démarre quand l\'équipe sera de nouveau complète.</string>
 
     <!-- ===== A crew fills. ===== -->
     <string name="srv_push_crew_full_title">%1$s est complète</string>
@@ -231,6 +247,30 @@
     <string name="srv_push_ran_out_three_days_body">Resté inachevé trois jours : la place a été rendue.</string>
     <string name="srv_push_ran_out_day_body">Resté inachevé un jour : la place a été rendue.</string>
     <string name="srv_push_ran_out_late_body">Non envoyé dans les %1$s après vos premières %2$s : la place a été rendue.</string>
+    <string name="srv_push_answer_ending_title">%1$s : répondez au refus de votre avis</string>
+    <string name="srv_push_answer_ending_title_unnamed">Répondez au refus de votre avis</string>
+    <plurals name="srv_push_answer_ending_body">
+        <item quantity="one">Il reste environ %1$d heure pour répondre. Ensuite l\'équipe TestTrack tranche.</item>
+        <item quantity="many">Il reste environ %1$d heures pour répondre. Ensuite l\'équipe TestTrack tranche.</item>
+        <item quantity="other">Il reste environ %1$d heures pour répondre. Ensuite l\'équipe TestTrack tranche.</item>
+    </plurals>
+    <string name="srv_push_review_ending_title">%1$s : votre avis expire bientôt</string>
+    <string name="srv_push_review_ending_title_unnamed">Votre avis sur l\'app expire bientôt</string>
+    <plurals name="srv_push_review_ending_body">
+        <item quantity="one">Il reste environ %1$d heure pour le terminer. Ensuite la place est rendue.</item>
+        <item quantity="many">Il reste environ %1$d heures pour le terminer. Ensuite la place est rendue.</item>
+        <item quantity="other">Il reste environ %1$d heures pour le terminer. Ensuite la place est rendue.</item>
+    </plurals>
+    <string name="srv_push_second_visit_title">%1$s : place à votre 2e visite</string>
+    <string name="srv_push_second_visit_title_unnamed">C\'est l\'heure de votre 2e visite de l\'app</string>
+    <string name="srv_push_second_visit_body">Rouvrez-la depuis TestTrack pour continuer votre avis.</string>
+    <string name="srv_push_accepts_soon_title">%1$s : un avis vous attend</string>
+    <string name="srv_push_accepts_soon_title_unnamed">Un avis sur votre app vous attend</string>
+    <plurals name="srv_push_accepts_soon_body">
+        <item quantity="one">Il peut être accepté d\'office dans environ %1$d heure. Vérifiez-le avant.</item>
+        <item quantity="many">Il peut être accepté d\'office dans environ %1$d heures. Vérifiez-le avant.</item>
+        <item quantity="other">Il peut être accepté d\'office dans environ %1$d heures. Vérifiez-le avant.</item>
+    </plurals>
     <string name="srv_push_ready_title">%1$s : avis prêt à terminer</string>
     <string name="srv_push_ready_title_unnamed">Votre avis sur l\'app est prêt à terminer</string>
     <string name="srv_push_ready_body">Publiez-le sur Google Play et envoyez la capture.</string>
@@ -355,6 +395,12 @@
         <item quantity="other">%1$d tix de l\'équipe TestTrack</item>
     </plurals>
     <string name="srv_push_gift_body">Ils sont déjà sur votre solde.</string>
+    <plurals name="srv_push_tix_taken_title">
+        <item quantity="one">L\'équipe TestTrack a retiré %1$d tix</item>
+        <item quantity="many">L\'équipe TestTrack a retiré %1$d tix</item>
+        <item quantity="other">L\'équipe TestTrack a retiré %1$d tix</item>
+    </plurals>
+    <string name="srv_push_tix_taken_body">Le montant est déduit de votre solde.</string>
 
     <!-- ===== Volunteers. ===== -->
     <string name="srv_push_bare_volunteer_title">Aucune capture de vous dans %1$s</string>

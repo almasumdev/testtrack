@@ -68,6 +68,7 @@
     <plurals name="srv_push_crew_cancelled_refunded_body">
         <item quantity="other">Tim menghentikannya, jadi aplikasi kamu keluar. %1$d tix biaya gabung sudah kembali.</item>
     </plurals>
+    <string name="srv_push_crew_cancelled_volunteer_body">Tim menghentikannya. Hari yang sudah kamu selesaikan tetap dibayar.</string>
     <string name="srv_push_extended_title">%1$s diperpanjang</string>
     <!-- %1$s is the crew, %2$d how many nights more, %3$d the last night's number. -->
     <plurals name="srv_push_extended_body">
@@ -128,6 +129,10 @@
     <string name="srv_push_excused_body">Tim TestTrack membebaskan kamu untuk hari itu. Aplikasi yang wajib dibuka hari itu tidak merugikan kamu.</string>
     <string name="srv_push_seat_refused_title">%1$s tidak bisa masuk</string>
     <string name="srv_push_seat_in_play_body">Play menampilkannya ke grup tester, jadi dihitung sebagai salah satu dari 15 aplikasi.</string>
+    <string name="srv_push_started_without_body">%1$s dimulai sebelum aplikasi kamu dicek.</string>
+    <plurals name="srv_push_started_without_refunded_body">
+        <item quantity="other">%1$s dimulai sebelum aplikasi kamu dicek. %2$d tix kamu kembali.</item>
+    </plurals>
 
     <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
     <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
@@ -151,6 +156,12 @@
         <item quantity="other">%1$d aplikasi belum dibuka hari ini</item>
     </plurals>
     <string name="srv_push_apps_left_body">Buka sebelum tengah malam supaya hari ini dihitung.</string>
+    <string name="srv_push_apps_left_last_body">Buka sebelum tengah malam, kalau tidak %1$s keluar dari %2$s.</string>
+    <string name="srv_push_apps_left_spot_body">Buka sebelum tengah malam, kalau tidak tempat kamu di %1$s dibuka untuk orang lain.</string>
+    <plurals name="srv_push_feedback_due_title">
+        <item quantity="other">%1$d aplikasi menunggu feedback Play kamu</item>
+    </plurals>
+    <string name="srv_push_feedback_due_body">Tulis di Google Play dari halaman crew. Setelah hari ke-%1$d di suatu aplikasi, membukanya tidak dihitung sampai feedback kamu masuk.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_body">Dua anggota berhasil install, jadi dihitung sebagai salah satu dari 15 aplikasi.</string>
@@ -165,6 +176,7 @@
     <string name="srv_push_reported_again_body">%1$s, hari ke-%2$d: %3$s</string>
     <string name="srv_push_needs_app_title">%1$s kurang satu aplikasi</string>
     <string name="srv_push_needs_app_body">%1$s tidak bisa di-install dan dikembalikan ke pemiliknya. Test mulai setelah crew penuh lagi.</string>
+    <string name="srv_push_one_short_body">Satu aplikasi keluar dari crew sebelum test. Test mulai setelah crew penuh lagi.</string>
 
     <!-- ===== A crew fills. ===== -->
     <string name="srv_push_crew_full_title">%1$s sudah penuh</string>
@@ -204,6 +216,24 @@
     <string name="srv_push_ran_out_day_body">Tidak diselesaikan selama sehari, jadi kuotanya dikembalikan.</string>
     <!-- %1$s is days ("4 days"), %2$s minutes ("5 minutes"). -->
     <string name="srv_push_ran_out_late_body">Tidak dikirim dalam %1$s sejak %2$s pertama, jadi kuotanya dikembalikan.</string>
+    <string name="srv_push_answer_ending_title">Jawab penolakan review kamu untuk %1$s</string>
+    <string name="srv_push_answer_ending_title_unnamed">Jawab penolakan review kamu</string>
+    <plurals name="srv_push_answer_ending_body">
+        <item quantity="other">Sisa sekitar %1$d jam untuk menjawab. Setelah itu tim TestTrack memutuskan.</item>
+    </plurals>
+    <string name="srv_push_review_ending_title">Waktu review %1$s hampir habis</string>
+    <string name="srv_push_review_ending_title_unnamed">Waktu review aplikasi itu hampir habis</string>
+    <plurals name="srv_push_review_ending_body">
+        <item quantity="other">Sisa sekitar %1$d jam untuk menyelesaikannya. Setelah itu kuotanya dikembalikan.</item>
+    </plurals>
+    <string name="srv_push_second_visit_title">Waktunya kunjungan kedua ke %1$s</string>
+    <string name="srv_push_second_visit_title_unnamed">Waktunya kunjungan kedua ke aplikasi itu</string>
+    <string name="srv_push_second_visit_body">Buka lagi dari TestTrack untuk melanjutkan review kamu.</string>
+    <string name="srv_push_accepts_soon_title">Review untuk %1$s menunggu dicek</string>
+    <string name="srv_push_accepts_soon_title_unnamed">Review aplikasi kamu menunggu dicek</string>
+    <plurals name="srv_push_accepts_soon_body">
+        <item quantity="other">Bisa disetujui otomatis dalam sekitar %1$d jam. Cek sebelum itu.</item>
+    </plurals>
     <string name="srv_push_ready_title">Review %1$s siap diselesaikan</string>
     <string name="srv_push_ready_title_unnamed">Review aplikasi itu siap diselesaikan</string>
     <string name="srv_push_ready_body">Tulis di Google Play, lalu kirim screenshot-nya.</string>
@@ -312,6 +342,10 @@
         <item quantity="other">%1$d tix dari tim TestTrack</item>
     </plurals>
     <string name="srv_push_gift_body">Sudah masuk saldo kamu.</string>
+    <plurals name="srv_push_tix_taken_title">
+        <item quantity="other">Tim TestTrack mengambil %1$d tix</item>
+    </plurals>
+    <string name="srv_push_tix_taken_body">Sudah dipotong dari saldo kamu.</string>
 
     <!-- ===== Volunteers. ===== -->
     <string name="srv_push_bare_volunteer_title">Tidak ada screenshot dari kamu di %1$s</string>

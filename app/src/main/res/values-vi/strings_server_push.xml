@@ -68,6 +68,7 @@
     <plurals name="srv_push_crew_cancelled_refunded_body">
         <item quantity="other">Admin đã dừng nhóm nên app của bạn không còn ở đó. Bạn được hoàn %1$d tix vào nhóm.</item>
     </plurals>
+    <string name="srv_push_crew_cancelled_volunteer_body">Admin đã dừng nhóm. Những ngày bạn làm xong vẫn được trả tix.</string>
     <string name="srv_push_extended_title">%1$s kéo dài thêm</string>
     <!-- %1$s is the crew, %2$d how many nights more, %3$d the last night's number. -->
     <plurals name="srv_push_extended_body">
@@ -128,6 +129,10 @@
     <string name="srv_push_excused_body">Admin TestTrack đã miễn cho bạn ngày đó. App chưa mở hôm đó không bị tính lỡ.</string>
     <string name="srv_push_seat_refused_title">%1$s chưa vào nhóm được</string>
     <string name="srv_push_seat_in_play_body">Google Group tester đã thấy app trên Play, nên app được tính vào 15 app của nhóm.</string>
+    <string name="srv_push_started_without_body">%1$s đã bắt đầu trước khi app của bạn được kiểm tra.</string>
+    <plurals name="srv_push_started_without_refunded_body">
+        <item quantity="other">%1$s đã bắt đầu trước khi app của bạn được kiểm tra. Bạn được hoàn %2$d tix.</item>
+    </plurals>
 
     <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
     <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
@@ -151,6 +156,12 @@
         <item quantity="other">Hôm nay còn %1$d app chưa mở</item>
     </plurals>
     <string name="srv_push_apps_left_body">Mở trước 0 giờ đêm nay để hôm nay được tính.</string>
+    <string name="srv_push_apps_left_last_body">Mở các app còn lại trước 0 giờ đêm nay, không thì %1$s sẽ bị loại khỏi %2$s.</string>
+    <string name="srv_push_apps_left_spot_body">Mở các app còn lại trước 0 giờ đêm nay, không thì suất test giúp của bạn ở %1$s sẽ mở lại cho người khác.</string>
+    <plurals name="srv_push_feedback_due_title">
+        <item quantity="other">%1$d app cần bạn góp ý trên Play</item>
+    </plurals>
+    <string name="srv_push_feedback_due_body">Vào trang nhóm để viết góp ý trên Google Play. Với mỗi app, sau ngày %1$d, mở app sẽ không được tính cho đến khi bạn gửi góp ý.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_body">Hai thành viên đã cài được, nên app được tính vào 15 app của nhóm.</string>
@@ -165,6 +176,7 @@
     <string name="srv_push_reported_again_body">%1$s, ngày %2$d: %3$s</string>
     <string name="srv_push_needs_app_title">%1$s thiếu một app</string>
     <string name="srv_push_needs_app_body">%1$s không cài được nên đã bị trả về. Nhóm đủ người lại thì đợt test mới bắt đầu.</string>
+    <string name="srv_push_one_short_body">Một app đã rời nhóm trước khi đợt test bắt đầu. Nhóm đủ người lại thì đợt test mới bắt đầu.</string>
 
     <!-- ===== A crew fills. ===== -->
     <string name="srv_push_crew_full_title">%1$s đã đủ người</string>
@@ -204,6 +216,24 @@
     <string name="srv_push_ran_out_day_body">Bài để dở một ngày nên suất đã được trả lại.</string>
     <!-- %1$s is days ("4 days"), %2$s minutes ("5 minutes"). -->
     <string name="srv_push_ran_out_late_body">Không gửi trong %1$s kể từ %2$s dùng đầu tiên nên suất đã được trả lại.</string>
+    <string name="srv_push_answer_ending_title">Đánh giá %1$s bị từ chối, trả lời nhé</string>
+    <string name="srv_push_answer_ending_title_unnamed">Đánh giá bị từ chối, trả lời nhé</string>
+    <plurals name="srv_push_answer_ending_body">
+        <item quantity="other">Còn khoảng %1$d giờ để trả lời. Sau đó admin TestTrack quyết định.</item>
+    </plurals>
+    <string name="srv_push_review_ending_title">Bài đánh giá %1$s sắp hết hạn</string>
+    <string name="srv_push_review_ending_title_unnamed">Bài đánh giá của bạn sắp hết hạn</string>
+    <plurals name="srv_push_review_ending_body">
+        <item quantity="other">Còn khoảng %1$d giờ để làm xong. Sau đó suất sẽ được trả lại.</item>
+    </plurals>
+    <string name="srv_push_second_visit_title">Đến lúc mở %1$s lần thứ hai</string>
+    <string name="srv_push_second_visit_title_unnamed">Đến lúc mở app lần thứ hai</string>
+    <string name="srv_push_second_visit_body">Mở lại từ TestTrack để làm tiếp bài đánh giá.</string>
+    <string name="srv_push_accepts_soon_title">Đánh giá cho %1$s đang chờ bạn</string>
+    <string name="srv_push_accepts_soon_title_unnamed">Đánh giá cho app của bạn đang chờ</string>
+    <plurals name="srv_push_accepts_soon_body">
+        <item quantity="other">Khoảng %1$d giờ nữa bài có thể tự duyệt. Kiểm tra trước lúc đó nhé.</item>
+    </plurals>
     <string name="srv_push_ready_title">Viết đánh giá cho %1$s được rồi</string>
     <string name="srv_push_ready_title_unnamed">Viết đánh giá cho app được rồi</string>
     <string name="srv_push_ready_body">Đăng đánh giá trên Google Play rồi gửi ảnh chụp.</string>
@@ -312,6 +342,10 @@
         <item quantity="other">Admin TestTrack tặng bạn %1$d tix</item>
     </plurals>
     <string name="srv_push_gift_body">Tix đã có trong số dư của bạn.</string>
+    <plurals name="srv_push_tix_taken_title">
+        <item quantity="other">Admin TestTrack đã trừ %1$d tix</item>
+    </plurals>
+    <string name="srv_push_tix_taken_body">Số tix này đã bị trừ khỏi số dư của bạn.</string>
 
     <!-- ===== Volunteers. ===== -->
     <string name="srv_push_bare_volunteer_title">Chưa có ảnh chụp của bạn ở %1$s</string>

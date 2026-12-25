@@ -78,6 +78,7 @@
         <item quantity="one">TestTrack yönetimi ekibi durdurdu, uygulaman artık ekipte değil. Yerin için ödediğin %1$d tix geri geldi.</item>
         <item quantity="other">TestTrack yönetimi ekibi durdurdu, uygulaman artık ekipte değil. Yerin için ödediğin %1$d tix geri geldi.</item>
     </plurals>
+    <string name="srv_push_crew_cancelled_volunteer_body">TestTrack yönetimi ekibi durdurdu. Tamamladığın günlerin tix\'i verildi.</string>
     <string name="srv_push_extended_title">%1$s ekibinin turu uzadı</string>
     <!-- %1$s is the crew, %2$d how many nights more, %3$d the last night's number. -->
     <plurals name="srv_push_extended_body">
@@ -143,6 +144,11 @@
     <string name="srv_push_excused_body">TestTrack yönetimi sana o gün için izin verdi. O gün açman gerekenler aleyhine sayılmaz.</string>
     <string name="srv_push_seat_refused_title">%1$s ekibe giremedi</string>
     <string name="srv_push_seat_in_play_body">Play uygulamanı testçi grubuna gösteriyor, artık on beş uygulamadan biri sayılıyor.</string>
+    <string name="srv_push_started_without_body">Uygulaman kontrol edilmeden %1$s ekibi başlatıldı.</string>
+    <plurals name="srv_push_started_without_refunded_body">
+        <item quantity="one">Uygulaman kontrol edilmeden %1$s ekibi başlatıldı. %2$d tix\'in geri geldi.</item>
+        <item quantity="other">Uygulaman kontrol edilmeden %1$s ekibi başlatıldı. %2$d tix\'in geri geldi.</item>
+    </plurals>
 
     <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
     <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
@@ -168,6 +174,13 @@
         <item quantity="other">Bugün %1$d uygulama kaldı</item>
     </plurals>
     <string name="srv_push_apps_left_body">Bugün sayılsın diye gece yarısından önce aç.</string>
+    <string name="srv_push_apps_left_last_body">Kalanları gece yarısından önce aç, yoksa %1$s uygulaman %2$s ekibinden çıkar.</string>
+    <string name="srv_push_apps_left_spot_body">Kalanları gece yarısından önce aç, yoksa %1$s ekibindeki yerin başkalarına açılır.</string>
+    <plurals name="srv_push_feedback_due_title">
+        <item quantity="one">%1$d uygulama Play geri bildirimi bekliyor</item>
+        <item quantity="other">%1$d uygulama Play geri bildirimi bekliyor</item>
+    </plurals>
+    <string name="srv_push_feedback_due_body">Ekip sayfasından Google Play\'de yaz. Bir uygulamada %1$d. günden sonra, geri bildirimin gelmeden onu açman sayılmaz.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_body">İki üye yükledi, artık on beş uygulamadan biri sayılıyor.</string>
@@ -182,6 +195,7 @@
     <string name="srv_push_reported_again_body">%1$s, %2$d. gün: %3$s</string>
     <string name="srv_push_needs_app_title">%1$s ekibine bir uygulama daha lazım</string>
     <string name="srv_push_needs_app_body">%1$s yüklenemedi ve sahibine geri döndü. Ekip yeniden dolunca tur başlar.</string>
+    <string name="srv_push_one_short_body">Tur başlamadan bir uygulama ekipten ayrıldı. Ekip yeniden dolunca tur başlar.</string>
 
     <!-- ===== A crew fills. ===== -->
     <string name="srv_push_crew_full_title">%1$s ekibi doldu</string>
@@ -224,6 +238,27 @@
     <string name="srv_push_ran_out_day_body">Bir gün boyunca bitirilmedi, yerin başkalarına açıldı.</string>
     <!-- %1$s is days ("4 days"), %2$s minutes ("5 minutes"). -->
     <string name="srv_push_ran_out_late_body">İlk %2$s dolduktan sonra %1$s içinde gönderilmedi, yerin başkalarına açıldı.</string>
+    <string name="srv_push_answer_ending_title">%1$s: redde itiraz et</string>
+    <string name="srv_push_answer_ending_title_unnamed">Geri bildiriminin reddine itiraz et</string>
+    <plurals name="srv_push_answer_ending_body">
+        <item quantity="one">İtiraz için yaklaşık %1$d saat kaldı. Sonra TestTrack yönetimi karar verir.</item>
+        <item quantity="other">İtiraz için yaklaşık %1$d saat kaldı. Sonra TestTrack yönetimi karar verir.</item>
+    </plurals>
+    <string name="srv_push_review_ending_title">%1$s: geri bildirim süren doluyor</string>
+    <string name="srv_push_review_ending_title_unnamed">Geri bildirim süren doluyor</string>
+    <plurals name="srv_push_review_ending_body">
+        <item quantity="one">Tamamlamak için yaklaşık %1$d saat kaldı. Sonra yerin başkalarına açılır.</item>
+        <item quantity="other">Tamamlamak için yaklaşık %1$d saat kaldı. Sonra yerin başkalarına açılır.</item>
+    </plurals>
+    <string name="srv_push_second_visit_title">%1$s: ikinci ziyaret zamanı</string>
+    <string name="srv_push_second_visit_title_unnamed">Uygulamayı ikinci kez açma zamanı</string>
+    <string name="srv_push_second_visit_body">Geri bildirimine devam etmek için TestTrack\'ten tekrar aç.</string>
+    <string name="srv_push_accepts_soon_title">%1$s: bir geri bildirim seni bekliyor</string>
+    <string name="srv_push_accepts_soon_title_unnamed">Uygulamana gelen bir geri bildirim seni bekliyor</string>
+    <plurals name="srv_push_accepts_soon_body">
+        <item quantity="one">Yaklaşık %1$d saat içinde kendiliğinden onaylanabilir. Ondan önce kontrol et.</item>
+        <item quantity="other">Yaklaşık %1$d saat içinde kendiliğinden onaylanabilir. Ondan önce kontrol et.</item>
+    </plurals>
     <string name="srv_push_ready_title">%1$s: geri bildirimini tamamla</string>
     <string name="srv_push_ready_title_unnamed">Geri bildirimini tamamlayabilirsin</string>
     <string name="srv_push_ready_body">Google Play\'de yaz ve ekran görüntüsünü gönder.</string>
@@ -342,6 +377,11 @@
         <item quantity="other">TestTrack yönetiminden %1$d tix</item>
     </plurals>
     <string name="srv_push_gift_body">Bakiyene eklendi.</string>
+    <plurals name="srv_push_tix_taken_title">
+        <item quantity="one">TestTrack yönetimi %1$d tix aldı</item>
+        <item quantity="other">TestTrack yönetimi %1$d tix aldı</item>
+    </plurals>
+    <string name="srv_push_tix_taken_body">Bakiyenden düşüldü.</string>
 
     <!-- ===== Volunteers. ===== -->
     <string name="srv_push_bare_volunteer_title">%1$s: ekran görüntülerin gelmedi</string>

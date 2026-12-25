@@ -61,6 +61,7 @@
     <plurals name="srv_push_crew_cancelled_refunded_body">
         <item quantity="other">저희 팀이 크루를 중단해서 내 앱도 빠졌어요. 참여 비용 %1$d tix를 돌려받았어요.</item>
     </plurals>
+    <string name="srv_push_crew_cancelled_volunteer_body">저희 팀이 크루를 중단했어요. 마친 날의 tix는 지급돼요.</string>
     <string name="srv_push_extended_title">%1$s 기간이 늘어났어요</string>
     <plurals name="srv_push_extended_body">
         <item quantity="other">%1$s 기간이 %2$d일 늘어나 %3$d일째에 끝나요.</item>
@@ -120,6 +121,10 @@
     <string name="srv_push_excused_body">TestTrack 팀이 그날을 면제했어요. 그날 못 연 앱이 있어도 불이익은 없어요.</string>
     <string name="srv_push_seat_refused_title">%1$s 앱을 크루에 올리지 못했어요</string>
     <string name="srv_push_seat_in_play_body">Play에서 테스터 그룹에 앱이 보여서 15개 중 하나로 등록됐어요.</string>
+    <string name="srv_push_started_without_body">내 앱 확인이 끝나기 전에 %1$s 테스트가 시작됐어요.</string>
+    <plurals name="srv_push_started_without_refunded_body">
+        <item quantity="other">내 앱 확인이 끝나기 전에 %1$s 테스트가 시작됐어요. %2$d tix는 돌려받았어요.</item>
+    </plurals>
 
     <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
     <string name="srv_push_finished_refunded_body">%1$s 동안 매일 모든 앱을 열어서 %2$s를 돌려받았어요.</string>
@@ -140,6 +145,12 @@
         <item quantity="other">아직 안 연 앱이 %1$d개 있어요</item>
     </plurals>
     <string name="srv_push_apps_left_body">자정 전에 열어야 오늘이 인정돼요.</string>
+    <string name="srv_push_apps_left_last_body">자정 전에 남은 앱을 꼭 열어 주세요. 안 열면 %1$s 앱이 %2$s에서 제외돼요.</string>
+    <string name="srv_push_apps_left_spot_body">자정 전에 남은 앱을 꼭 열어 주세요. 안 열면 %1$s의 내 도우미 자리가 다른 사람에게 열려요.</string>
+    <plurals name="srv_push_feedback_due_title">
+        <item quantity="other">Play 의견이 필요한 앱 %1$d개</item>
+    </plurals>
+    <string name="srv_push_feedback_due_body">크루 페이지에서 Google Play 의견을 작성해 주세요. 앱마다 %1$d일째가 지나면, 의견을 보내기 전까지는 열어도 인정되지 않아요.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_body">크루원 2명이 설치해서 15개 중 하나로 등록됐어요.</string>
@@ -153,6 +164,7 @@
     <string name="srv_push_reported_again_body">%1$s, %2$d일째: %3$s</string>
     <string name="srv_push_needs_app_title">%1$s에 앱이 하나 더 필요해요</string>
     <string name="srv_push_needs_app_body">%1$s 앱은 설치가 안 돼서 개발자에게 반려됐어요. 크루가 다시 다 차면 시작해요.</string>
+    <string name="srv_push_one_short_body">시작 전에 앱 하나가 크루에서 빠졌어요. 크루가 다시 다 차면 시작해요.</string>
 
     <!-- ===== A crew fills. ===== -->
     <string name="srv_push_crew_full_title">%1$s 모집 완료</string>
@@ -191,6 +203,24 @@
     <string name="srv_push_ran_out_three_days_body">3일 동안 마치지 않아서 자리가 반납됐어요.</string>
     <string name="srv_push_ran_out_day_body">하루 동안 마치지 않아서 자리가 반납됐어요.</string>
     <string name="srv_push_ran_out_late_body">처음 %2$s 사용한 뒤 %1$s 안에 보내지 않아서 자리가 반납됐어요.</string>
+    <string name="srv_push_answer_ending_title">%1$s 리뷰 거절에 답변해 주세요</string>
+    <string name="srv_push_answer_ending_title_unnamed">거절된 리뷰에 답변해 주세요</string>
+    <plurals name="srv_push_answer_ending_body">
+        <item quantity="other">답변할 시간이 약 %1$d시간 남았어요. 그다음 TestTrack 팀이 결정해요.</item>
+    </plurals>
+    <string name="srv_push_review_ending_title">%1$s 리뷰 기한이 곧 끝나요</string>
+    <string name="srv_push_review_ending_title_unnamed">맡은 리뷰의 기한이 곧 끝나요</string>
+    <plurals name="srv_push_review_ending_body">
+        <item quantity="other">마칠 시간이 약 %1$d시간 남았어요. 지나면 자리가 반납돼요.</item>
+    </plurals>
+    <string name="srv_push_second_visit_title">%1$s 앱을 두 번째로 열 시간이에요</string>
+    <string name="srv_push_second_visit_title_unnamed">앱을 두 번째로 열 시간이에요</string>
+    <string name="srv_push_second_visit_body">TestTrack에서 다시 열고 리뷰를 이어서 진행해 주세요.</string>
+    <string name="srv_push_accepts_soon_title">%1$s 리뷰가 확인을 기다려요</string>
+    <string name="srv_push_accepts_soon_title_unnamed">내 앱 리뷰가 확인을 기다려요</string>
+    <plurals name="srv_push_accepts_soon_body">
+        <item quantity="other">약 %1$d시간 뒤에는 자동 승인될 수 있어요. 그전에 확인해 주세요.</item>
+    </plurals>
     <string name="srv_push_ready_title">이제 %1$s 리뷰를 남길 수 있어요</string>
     <string name="srv_push_ready_title_unnamed">이제 리뷰를 남길 수 있어요</string>
     <string name="srv_push_ready_body">Google Play에 남기고 스크린샷을 보내 주세요.</string>
@@ -295,6 +325,10 @@
         <item quantity="other">TestTrack 팀이 %1$d tix를 드려요</item>
     </plurals>
     <string name="srv_push_gift_body">지금 내 잔액에 들어 있어요.</string>
+    <plurals name="srv_push_tix_taken_title">
+        <item quantity="other">TestTrack 팀이 %1$d tix를 차감했어요</item>
+    </plurals>
+    <string name="srv_push_tix_taken_body">내 잔액에서 빠졌어요.</string>
 
     <!-- ===== Volunteers. ===== -->
     <string name="srv_push_bare_volunteer_title">%1$s에 보낸 캡처가 없어요</string>

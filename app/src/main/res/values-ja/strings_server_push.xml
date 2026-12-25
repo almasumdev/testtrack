@@ -68,6 +68,7 @@
     <plurals name="srv_push_crew_cancelled_refunded_body">
         <item quantity="other">運営がクルーを中止したため、アプリの参加も終了しました。参加費の%1$d tixは戻りました。</item>
     </plurals>
+    <string name="srv_push_crew_cancelled_volunteer_body">運営がクルーを中止しました。達成した日の分のtixは支払われます。</string>
     <string name="srv_push_extended_title">%1$sの期間が延びました</string>
     <!-- %1$s is the crew, %2$d how many nights more, %3$d the last night's number. -->
     <plurals name="srv_push_extended_body">
@@ -128,6 +129,10 @@
     <string name="srv_push_excused_body">TestTrack運営がその日を免除しました。開いていないアプリがあっても未達成にはなりません。</string>
     <string name="srv_push_seat_refused_title">%1$sは参加できませんでした</string>
     <string name="srv_push_seat_in_play_body">Playでテスターグループに表示されたため、15個のうちの1つとして参加が確定しました。</string>
+    <string name="srv_push_started_without_body">アプリの確認が終わる前に、%1$sが始まりました。</string>
+    <plurals name="srv_push_started_without_refunded_body">
+        <item quantity="other">アプリの確認が終わる前に、%1$sが始まりました。%2$d tixは戻りました。</item>
+    </plurals>
 
     <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
     <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
@@ -151,6 +156,12 @@
         <item quantity="other">今日はあと%1$d個です</item>
     </plurals>
     <string name="srv_push_apps_left_body">今日の分をカウントするには、午前0時までに開いてください。</string>
+    <string name="srv_push_apps_left_last_body">午前0時までに残りを開いてください。開かないと、%1$sは%2$sから外れます。</string>
+    <string name="srv_push_apps_left_spot_body">午前0時までに残りを開いてください。開かないと、%1$sのボランティア枠はほかの人に開放されます。</string>
+    <plurals name="srv_push_feedback_due_title">
+        <item quantity="other">Playのフィードバックが必要：%1$d個</item>
+    </plurals>
+    <string name="srv_push_feedback_due_body">クルーのページから進んで、Google Playに書いてください。各アプリの%1$d日目より後は、フィードバックを送るまで開いてもカウントされません。</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_body">メンバー2人がインストールできたため、15個のうちの1つとして参加が確定しました。</string>
@@ -165,6 +176,7 @@
     <string name="srv_push_reported_again_body">%1$s、%2$d日目：%3$s</string>
     <string name="srv_push_needs_app_title">%1$sはあと1個必要です</string>
     <string name="srv_push_needs_app_body">%1$sはインストールできず、開発者に差し戻されました。もう一度満員になると始まります。</string>
+    <string name="srv_push_one_short_body">開始前にアプリが1個クルーから外れました。もう一度満員になると始まります。</string>
 
     <!-- ===== A crew fills. ===== -->
     <string name="srv_push_crew_full_title">%1$sが満員になりました</string>
@@ -204,6 +216,24 @@
     <string name="srv_push_ran_out_day_body">1日以内に完了しなかったため、枠は解放されました。</string>
     <!-- %1$s is days ("4 days"), %2$s minutes ("5 minutes"). -->
     <string name="srv_push_ran_out_late_body">最初に%2$s使ってから%1$s以内に送られなかったため、枠は解放されました。</string>
+    <string name="srv_push_answer_ending_title">%1$sの却下に回答してください</string>
+    <string name="srv_push_answer_ending_title_unnamed">フィードバックの却下に回答してください</string>
+    <plurals name="srv_push_answer_ending_body">
+        <item quantity="other">回答の期限まで残り約%1$d時間です。その後TestTrack運営が判断します。</item>
+    </plurals>
+    <string name="srv_push_review_ending_title">%1$sのフィードバックがもうすぐ期限切れ</string>
+    <string name="srv_push_review_ending_title_unnamed">アプリのフィードバックがもうすぐ期限切れ</string>
+    <plurals name="srv_push_review_ending_body">
+        <item quantity="other">完了の期限まで残り約%1$d時間です。過ぎると枠は解放されます。</item>
+    </plurals>
+    <string name="srv_push_second_visit_title">%1$sを2回目に開く時間です</string>
+    <string name="srv_push_second_visit_title_unnamed">アプリを2回目に開く時間です</string>
+    <string name="srv_push_second_visit_body">TestTrackからもう一度開いて、フィードバックを続けてください。</string>
+    <string name="srv_push_accepts_soon_title">%1$sのフィードバックが確認待ちです</string>
+    <string name="srv_push_accepts_soon_title_unnamed">アプリのフィードバックが確認待ちです</string>
+    <plurals name="srv_push_accepts_soon_body">
+        <item quantity="other">約%1$d時間後には自動で承認される可能性があります。それまでに確認してください。</item>
+    </plurals>
     <string name="srv_push_ready_title">%1$sのフィードバックを完了できます</string>
     <string name="srv_push_ready_title_unnamed">アプリのフィードバックを完了できます</string>
     <string name="srv_push_ready_body">Google Playに書いて、スクリーンショットを送ってください。</string>
@@ -312,6 +342,10 @@
         <item quantity="other">TestTrack運営から%1$d tix</item>
     </plurals>
     <string name="srv_push_gift_body">tix残高に追加されました。</string>
+    <plurals name="srv_push_tix_taken_title">
+        <item quantity="other">TestTrack運営が%1$d tixを差し引きました</item>
+    </plurals>
+    <string name="srv_push_tix_taken_body">tix残高から引かれています。</string>
 
     <!-- ===== Volunteers. ===== -->
     <string name="srv_push_bare_volunteer_title">%1$s：画像が届いていません</string>
