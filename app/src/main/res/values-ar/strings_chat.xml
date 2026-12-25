@@ -344,13 +344,12 @@
     <string name="chat_waiting_reviewer">مراجِع</string>
     <string name="chat_waiting_note_live">تطبيق منشور، %1$s</string>
     <string name="chat_waiting_note_test">اختبار مغلق، %1$s</string>
-    <string name="chat_waiting_note_live_time">تطبيق منشور، %1$s، %2$s</string>
-    <string name="chat_waiting_note_test_time">اختبار مغلق، %1$s، %2$s</string>
+    <string name="chat_waiting_note_live_time">تطبيق منشور، %2$s، %1$s</string>
+    <string name="chat_waiting_note_test_time">اختبار مغلق، %2$s، %1$s</string>
     <string name="chat_waiting_for_you">بانتظارك</string>
 
     <!-- One review's page. -->
     <string name="chat_waiting_load_failed">تعذّر التحميل</string>
-    <string name="chat_waiting_the_reviewer">المراجِع</string>
     <string name="chat_waiting_ask_again_title">طلب لقطة شاشة جديدة؟</string>
     <string name="chat_waiting_ask_again_body">أمامه %1$s ليُظهرها في Play من جديد. ويظل %2$s محجوزًا حتى ذلك الحين. يمكنك الطلب مرة واحدة.</string>
     <plurals name="chat_waiting_hours">

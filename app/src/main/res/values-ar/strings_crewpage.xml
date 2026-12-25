@@ -30,7 +30,6 @@
         <item quantity="many">انتهت بعد %1$d يومًا</item>
         <item quantity="other">انتهت بعد %1$d يوم</item>
     </plurals>
-    <string name="cpage_wait_any_moment">لحظات</string>
     <string name="cpage_wait_hours_minutes">%1$d س %2$d د</string>
 
     <!-- Card once tonight is finished. -->
@@ -253,6 +252,15 @@
         <item quantity="many">%1$d مختبرًا</item>
         <item quantity="other">%1$d مختبر</item>
     </plurals>
+    <!-- Only inside cpage_card_google_asks, after "طوال". -->
+    <plurals name="cpage_card_google_asks_nights">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومين</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
 
     <!-- The grid of squares. -->
     <string name="cpage_grid_tap_face">اضغط على وجه لمعرفة صاحبه</string>
@@ -275,7 +283,7 @@
     </plurals>
     <string name="cpage_key_title">معنى المربعات</string>
     <string name="cpage_key_intro_finished">كل مربع يمثل مختبرًا في يوم. والرقم تحت كل يوم هو عدد من فتحوه.</string>
-    <string name="cpage_key_intro">كل مربع يمثل مختبرًا في يوم. والرقم تحت كل يوم هو العدد المحتسب فيه. يشترط Google %1$d.</string>
+    <string name="cpage_key_intro">كل مربع يمثل مختبرًا في يوم. والرقم تحت كل يوم هو العدد المحتسب فيه. العدد الذي يشترطه Google هو %1$d.</string>
     <string name="cpage_square_picture_kept">صورة محفوظة</string>
     <string name="cpage_square_picture_in">وصلت الصورة</string>
     <string name="cpage_square_by_hand">اختيرت يدويًا</string>
@@ -316,7 +324,7 @@
     <string name="cpage_record_moved_to">نُقل إلى %1$s</string>
     <string name="cpage_record_moved_elsewhere">نُقل إلى مجموعة أخرى</string>
     <string name="cpage_record_crew_cancelled">أُلغيت المجموعة</string>
-    <string name="cpage_record_dates_same_month">من %1$s حتى %2$d</string>
+    <string name="cpage_record_dates_same_month">من %1$s حتى %2$s</string>
     <string name="cpage_record_dates">من %1$s حتى %2$s</string>
     <string name="cpage_record_clear_tonight">تُمسح التفاصيل الليلة</string>
     <plurals name="cpage_record_clear_in">

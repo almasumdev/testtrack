@@ -242,13 +242,14 @@
     <!-- The line under an app's name in a crew's page. -->
     <string name="lobby_owner_by">من %1$s</string>
     <string name="lobby_owner_by_sign_in">من %1$s، [b]يتطلب تسجيل دخول[/b]</string>
-    <string name="lobby_owner_by_state">من %1$s، %2$s</string>
-    <string name="lobby_owner_by_sign_in_state">من %1$s، [b]يتطلب تسجيل دخول[/b]، %2$s</string>
-    <string name="lobby_state_not_from_play">لم يُثبّت من Google Play</string>
-    <string name="lobby_state_votes">نعم %1$d، لا %2$d</string>
-    <string name="lobby_state_on_phone">على هاتفك</string>
-    <string name="lobby_state_yes_so_far">نعم %1$d حتى الآن</string>
-    <string name="lobby_state_nobody_answered">لم يُجب أحد بعد</string>
+    <string name="lobby_owner_by_not_from_play">من %1$s، لم يُثبّت من Google Play</string>
+    <string name="lobby_owner_by_votes">من %1$s، نعم %2$d، لا %3$d</string>
+    <string name="lobby_owner_by_sign_in_votes">من %1$s، [b]يتطلب تسجيل دخول[/b]، نعم %2$d، لا %3$d</string>
+    <string name="lobby_owner_by_on_phone">من %1$s، على هاتفك</string>
+    <string name="lobby_owner_by_yes_so_far">من %1$s، نعم %2$d حتى الآن</string>
+    <string name="lobby_owner_by_sign_in_yes_so_far">من %1$s، [b]يتطلب تسجيل دخول[/b]، نعم %2$d حتى الآن</string>
+    <string name="lobby_owner_by_nobody_answered">من %1$s، لم يُجب أحد بعد</string>
+    <string name="lobby_owner_by_sign_in_nobody_answered">من %1$s، [b]يتطلب تسجيل دخول[/b]، لم يُجب أحد بعد</string>
     <string name="lobby_chip_reported">مُبلغ عنه</string>
     <string name="lobby_chip_being_checked">قيد الفحص</string>
     <string name="lobby_chip_installed">مثبت</string>
@@ -504,7 +505,7 @@
     <string name="lobby_stint_done">تطوعت حتى النهاية</string>
     <string name="lobby_stint_left_early">غادرت قبل يومك الأول</string>
     <string name="lobby_stint_left_after">غادرت بعد اليوم %1$d</string>
-    <string name="lobby_stint_dates_same_month">من %1$s حتى %2$d</string>
+    <string name="lobby_stint_dates_same_month">من %1$s حتى %2$s</string>
     <string name="lobby_stint_dates">من %1$s حتى %2$s</string>
 
     <!-- Messages about taking a volunteer place. -->

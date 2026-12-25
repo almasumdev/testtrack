@@ -13,6 +13,8 @@
     <string name="common_close">إغلاق</string>
     <string name="common_back">رجوع</string>
     <string name="common_loading">جارٍ التحميل</string>
+    <!-- A crew that has only a number. %1$s is the number, such as 07. -->
+    <string name="crew_number">المجموعة %1$s</string>
 
     <!-- Counts. -->
     <plurals name="common_tix">
@@ -55,14 +57,6 @@
         <item quantity="many">%1$d مجموعة</item>
         <item quantity="other">%1$d مجموعة</item>
     </plurals>
-    <plurals name="common_members">
-        <item quantity="zero">%1$d عضو</item>
-        <item quantity="one">عضو واحد</item>
-        <item quantity="two">عضوان</item>
-        <item quantity="few">%1$d أعضاء</item>
-        <item quantity="many">%1$d عضوًا</item>
-        <item quantity="other">%1$d عضو</item>
-    </plurals>
     <plurals name="common_reviews">
         <item quantity="zero">%1$d مراجعة</item>
         <item quantity="one">مراجعة واحدة</item>
@@ -85,6 +79,9 @@
     <string name="common_date_weekday_month_day">EEE، d MMM</string>
     <string name="common_date_month_day_year">d MMM yyyy</string>
     <string name="common_date_month_year">MMM yyyy</string>
+    <!-- The two ends of a range inside one month: "من 6 حتى 19 نوفمبر". -->
+    <string name="common_date_range_from">d</string>
+    <string name="common_date_range_to">d MMM</string>
     <string name="common_clock_12">h:mm a</string>
     <string name="common_clock_24">HH:mm</string>
 

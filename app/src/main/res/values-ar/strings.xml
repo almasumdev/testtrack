@@ -45,7 +45,7 @@
     </plurals>
     <string name="crew_install_these">ثبّت هذه التطبيقات</string>
     <string name="crew_not_installed">غير المثبت: %1$d</string>
-    <string name="crew_install_from_play">للتثبيت من Google Play: %1$d</string>
+    <string name="crew_install_from_play">للتثبيت من المتجر: %1$d</string>
     <string name="volunteer_load_failed">تعذّر تحميل المجموعات</string>
     <string name="volunteer_load_failed_body">تحقق من الاتصال ثم حاول مرة أخرى</string>
     <string name="volunteer_retry">إعادة المحاولة</string>

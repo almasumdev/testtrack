@@ -155,7 +155,7 @@
     <string name="srv_push_joined_title">انضم %1$s إلى %2$s</string>
     <string name="srv_push_joined_body">أضافه فريق TestTrack إلى الجولة. ثبّته اليوم، فعليك فتحه ابتداءً من اليوم %1$d بتوقيتك.</string>
     <string name="srv_push_volunteer_out_title">خرجت من %1$s</string>
-    <string name="srv_push_volunteer_removed_body">أخرجك فريق TestTrack من المجموعة. %1$s ستحصل على مكافأة الأيام التي أكملتها.</string>
+    <string name="srv_push_volunteer_removed_body">أخرجك فريق TestTrack من المجموعة.\n%1$s\nستحصل على مكافأة الأيام التي أكملتها.</string>
     <string name="srv_push_volunteer_removed_team_body">أخرجك فريق TestTrack من المجموعة بقرار منه. ستحصل على مكافأة الأيام التي أكملتها.</string>
 
     <!-- ===== An app moved to another account. ===== -->
@@ -182,7 +182,7 @@
     <string name="srv_push_put_back_title">عاد %1$s إلى %2$s</string>
     <string name="srv_push_put_back_body">أعاده فريق TestTrack إلى الجولة وأُزيل تحذيرك. اليوم اختياري لك وللآخرين، ومن الغد يعود كل شيء كالمعتاد.</string>
     <string name="srv_push_appeal_refused_title">يبقى %1$s خارج %2$s</string>
-    <string name="srv_push_appeal_refused_body">رد فريق TestTrack: %1$s يمكنك الآن إضافته إلى مجموعة جديدة.</string>
+    <string name="srv_push_appeal_refused_body">رد فريق TestTrack:\n%1$s\nيمكنك الآن إضافته إلى مجموعة جديدة.</string>
     <string name="srv_push_appeal_refused_team_body">راجع فريق TestTrack الأمر، ويبقى التطبيق خارج الجولة. يمكنك الآن إضافته إلى مجموعة جديدة.</string>
     <string name="srv_push_crew_finished_title">انتهت %1$s</string>
     <string name="srv_push_appeal_closed_body">انتهت قبل أن يرد فريق TestTrack عليك. يمكنك الآن إضافة تطبيقك إلى مجموعة جديدة.</string>

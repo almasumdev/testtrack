@@ -179,19 +179,7 @@
     <string name="you_community_whatsapp_channel">قناة WhatsApp</string>
     <string name="you_community_website">الموقع</string>
     <string name="you_community_facebook_group">مجموعة Facebook</string>
-    <string name="you_community_line_one">%1$s.</string>
-    <string name="you_community_line_two">%1$s أو %2$s.</string>
-    <string name="you_community_line_more">%1$s، أو %2$s.</string>
-    <string name="you_community_use_ask">اسأل الأعضاء</string>
-    <string name="you_community_use_ask_first">اسأل الأعضاء</string>
-    <string name="you_community_use_news">تابع أخبار القناة</string>
-    <string name="you_community_use_news_first">تابع أخبار القناة</string>
-    <string name="you_community_use_visit">زُر الموقع</string>
-    <string name="you_community_use_visit_first">زُر الموقع</string>
-    <string name="you_community_use_code">اقرأ الكود</string>
-    <string name="you_community_use_code_first">اقرأ الكود</string>
-    <string name="you_community_use_videos">شاهد الفيديوهات</string>
-    <string name="you_community_use_videos_first">شاهد الفيديوهات</string>
+    <string name="you_community_line_ask_code">اسأل الأعضاء الآخرين أو اطّلع على الكود.</string>
 
     <!-- Asking for a rating. -->
     <string name="you_rating_body">قيّمه على Google Play.</string>

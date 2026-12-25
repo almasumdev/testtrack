@@ -423,8 +423,8 @@
     <string name="run_tools_downs_left">بقي %1$d من %2$d</string>
     <string name="run_tools_title">أخبر مجموعتك</string>
     <string name="run_tools_new_version">إصدار جديد على Google Play</string>
-    <string name="run_tools_play_has">على Play: %1$s</string>
-    <string name="run_tools_play_and_crew">على Play: %1$s، لدى المجموعة: %2$s</string>
+    <string name="run_tools_play_has">على Play إصدار %1$s</string>
+    <string name="run_tools_play_and_crew">على Play إصدار %1$s، ولدى المجموعة %2$s</string>
     <string name="run_tools_update">تحديث</string>
     <string name="run_tools_notify">إعلامهم</string>
     <string name="run_tools_down">لا يعمل اليوم</string>

@@ -73,7 +73,6 @@
     <string name="circle_mine_history">السابقة</string>
 
     <!-- My reviews tickets. -->
-    <string name="circle_an_app">تطبيق</string>
     <plurals name="circle_next_use_minutes">
         <item quantity="zero">استخدمه %1$d دقيقة</item>
         <item quantity="one">استخدمه دقيقة</item>
@@ -303,12 +302,12 @@
     <!-- The thread on the check page. -->
     <string name="circle_thread_asked_again">لا أجدها على Google Play. أرسل لقطة شاشة جديدة من فضلك.</string>
     <plurals name="circle_thread_asked_chars">
-        <item quantity="zero">طلبت %1$d حرف أو أكثر</item>
-        <item quantity="one">طلبت حرفًا واحدًا أو أكثر</item>
-        <item quantity="two">طلبت حرفين أو أكثر</item>
-        <item quantity="few">طلبت %1$d أحرف أو أكثر</item>
-        <item quantity="many">طلبت %1$d حرفًا أو أكثر</item>
-        <item quantity="other">طلبت %1$d حرف أو أكثر</item>
+        <item quantity="zero">طلبت [b]%1$d[/b] حرف أو أكثر</item>
+        <item quantity="one">طلبت [b]حرفًا واحدًا[/b] أو أكثر</item>
+        <item quantity="two">طلبت [b]حرفين[/b] أو أكثر</item>
+        <item quantity="few">طلبت [b]%1$d[/b] أحرف أو أكثر</item>
+        <item quantity="many">طلبت [b]%1$d[/b] حرفًا أو أكثر</item>
+        <item quantity="other">طلبت [b]%1$d[/b] حرف أو أكثر</item>
     </plurals>
     <string name="circle_thread_no_box">لم يظهر مربع المراجعة، نصف المكافأة</string>
     <string name="circle_thread_no_box_more">لم يظهر له مربع المراجعة في Google Play، فأرسلها هنا. المكافأة [b]%1$s[/b]، ويعود إليك الباقي: %2$s.</string>
@@ -334,9 +333,9 @@
         <item quantity="many">%1$d حرفًا أو أكثر</item>
         <item quantity="other">%1$d حرف أو أكثر</item>
     </plurals>
-    <string name="circle_needed_text">كان المطلوب نصًا من %1$s.</string>
-    <string name="circle_asked_written">طلبت ملاحظات مكتوبة، %1$s.</string>
-    <string name="circle_asked_detailed">طلبت ملاحظات مفصّلة، %1$s.</string>
+    <string name="circle_needed_text">كان المطلوب نصًا من [b]%1$s[/b].</string>
+    <string name="circle_asked_written">طلبت ملاحظات مكتوبة، [b]%1$s[/b].</string>
+    <string name="circle_asked_detailed">طلبت ملاحظات مفصّلة، [b]%1$s[/b].</string>
     <string name="circle_feedback_stars">تقييم بالنجوم</string>
     <string name="circle_feedback_written">ملاحظات مكتوبة</string>
     <string name="circle_feedback_detailed">ملاحظات مفصّلة</string>

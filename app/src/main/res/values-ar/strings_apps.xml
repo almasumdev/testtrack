@@ -149,8 +149,8 @@
     <string name="apps_request_off_circle">خارج Circle</string>
     <string name="apps_request_done">مكتمل</string>
     <string name="apps_request_closed">مغلق</string>
-    <string name="apps_request_on_circle_on">في Circle %1$s</string>
-    <string name="apps_request_off_circle_on">خارج Circle %1$s</string>
+    <string name="apps_request_on_circle_on">في Circle حتى %1$s</string>
+    <string name="apps_request_off_circle_on">خارج Circle منذ %1$s</string>
     <string name="apps_request_done_on">اكتمل %1$s</string>
     <string name="apps_request_closed_on">أُغلق %1$s</string>
     <plurals name="apps_request_all_in">

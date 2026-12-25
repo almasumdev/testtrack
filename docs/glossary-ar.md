@@ -91,6 +91,9 @@ For the app: Android can print Arabic digits by itself in some regions (for exam
 - Put a noun before the name: قسم Circle، زر Open all. The article never touches a Latin word: لـ TestTrack, not الـTestTrack.
 - Do not put two Latin words from different phrases side by side, and do not end a sentence with a Latin word plus a bracket. The punctuation can jump to the wrong side.
 - Use ، ؛ ؟ and not , ; ?. No em dash. A colon or a full stop does the job.
+- Never let a number follow a Latin word directly (Google %1$d, Play: 5): the two swap places. Put an Arabic word between them: الذي يشترطه Google هو 12.
+- Inside an Arabic line, put `\u200E` before a plus: `\u200E+20 tix`.
+- A numbered crew is المجموعة 07. Sentences must also read well with the server's own "Crew 07".
 - In app strings, wrap names that come from users (app name, member name) with `BidiFormatter`.
 
 ## Natural against stiff

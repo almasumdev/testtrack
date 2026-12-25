@@ -40,7 +40,7 @@
         <item quantity="many">المقاعد المتاحة: %1$d من %2$d</item>
         <item quantity="other">المقاعد المتاحة: %1$d من %2$d</item>
     </plurals>
-    <string name="seat_open_seats_after_name">، %1$s</string>
+    <string name="seat_open_seats_after_name">%2$s، %1$s</string>
 
     <!-- Open tab: steps before joining. -->
     <string name="seat_step_group">الانضمام إلى مجموعة Google</string>
@@ -64,7 +64,7 @@
         <item quantity="many">%1$d خطوة قبل الانضمام</item>
         <item quantity="other">%1$d خطوة قبل الانضمام</item>
     </plurals>
-    <string name="seat_join_next">التالي:</string>
+    <string name="seat_join_next">[b]التالي: [/b]%1$s</string>
     <string name="seat_join_line_sign_in">استخدم حساب Google الذي تختبر به التطبيقات.</string>
     <string name="seat_join_line_group">انضم بحسابك إلى مجموعة Google لتتمكن من تثبيت تطبيقات أعضاء مجموعتك من Google Play.</string>
     <string name="seat_join_line_app">أضف التطبيق الذي تريد اختباره، من هاتفك أو من Google Play. يجب أن يكون في اختبار مغلق.</string>
@@ -124,7 +124,7 @@
         <item quantity="many">%1$d مختبرًا</item>
         <item quantity="other">%1$d مختبر</item>
     </plurals>
-    <string name="seat_guide_google">يطلب Google %1$s على مدى %2$s قبل الإصدار العلني. عدد أعضاء المجموعة %3$d، فيبقى العدد كافيًا حتى لو انسحب عضو أو عضوان.</string>
+    <string name="seat_guide_google">يطلب Google وجود %1$s على مدى %2$s قبل الإصدار العلني. عدد أعضاء المجموعة %3$d، فيبقى العدد كافيًا حتى لو انسحب عضو أو عضوان.</string>
 
     <!-- Open tab guide: four steps. -->
     <string name="seat_guide_how">كيف تسير الأمور</string>

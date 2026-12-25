@@ -131,11 +131,6 @@
     <string name="sys_emulator_tell_us">هاتفك حقيقي؟ أخبرنا</string>
 
     <!-- Error lines. -->
-    <string name="sys_error_no_connection">تعذّر الاتصال بخادم TestTrack. تحقق من الاتصال.</string>
-    <string name="sys_error_signin_not_completed">لم يكتمل تسجيل الدخول.</string>
-    <string name="sys_error_google_no_account">لم يجد Google حسابًا جاهزًا. حاول مرة أخرى.</string>
-    <string name="sys_error_google_unfinished">لم يتمكن Google من إتمام تسجيل الدخول. حاول مرة أخرى.</string>
-    <string name="sys_error_google_refused">رفض Google تسجيل الدخول. حاول مرة أخرى بعد قليل.</string>
     <string name="sys_error_generic">حدث خطأ ما. حاول بعد قليل.</string>
     <string name="sys_error_server_unreachable">تعذّر الوصول إلى الخادم. حاول بعد قليل.</string>
     <string name="sys_error_session_ended">انتهت جلستك. سجّل الدخول من جديد.</string>

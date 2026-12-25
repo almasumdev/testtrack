@@ -12,12 +12,12 @@
         <item quantity="other">+%1$d tix</item>
     </plurals>
     <plurals name="review_page_half_reward">
-        <item quantity="zero">نصف المكافأة، +%1$d tix</item>
-        <item quantity="one">نصف المكافأة، +%1$d tix</item>
-        <item quantity="two">نصف المكافأة، +%1$d tix</item>
-        <item quantity="few">نصف المكافأة، +%1$d tix</item>
-        <item quantity="many">نصف المكافأة، +%1$d tix</item>
-        <item quantity="other">نصف المكافأة، +%1$d tix</item>
+        <item quantity="zero">نصف المكافأة، \u200E+%1$d tix</item>
+        <item quantity="one">نصف المكافأة، \u200E+%1$d tix</item>
+        <item quantity="two">نصف المكافأة، \u200E+%1$d tix</item>
+        <item quantity="few">نصف المكافأة، \u200E+%1$d tix</item>
+        <item quantity="many">نصف المكافأة، \u200E+%1$d tix</item>
+        <item quantity="other">نصف المكافأة، \u200E+%1$d tix</item>
     </plurals>
 
     <!-- Under the app's name at the top. -->
@@ -368,12 +368,12 @@
     <string name="review_thread_next_title">ماذا يحدث بعد ذلك</string>
     <string name="review_thread_deciding">فريق TestTrack يقرر</string>
     <plurals name="review_thread_approved">
-        <item quantity="zero">مقبولة، [b]+%1$d tix[/b]</item>
-        <item quantity="one">مقبولة، [b]+%1$d tix[/b]</item>
-        <item quantity="two">مقبولة، [b]+%1$d tix[/b]</item>
-        <item quantity="few">مقبولة، [b]+%1$d tix[/b]</item>
-        <item quantity="many">مقبولة، [b]+%1$d tix[/b]</item>
-        <item quantity="other">مقبولة، [b]+%1$d tix[/b]</item>
+        <item quantity="zero">مقبولة، [b]\u200E+%1$d tix[/b]</item>
+        <item quantity="one">مقبولة، [b]\u200E+%1$d tix[/b]</item>
+        <item quantity="two">مقبولة، [b]\u200E+%1$d tix[/b]</item>
+        <item quantity="few">مقبولة، [b]\u200E+%1$d tix[/b]</item>
+        <item quantity="many">مقبولة، [b]\u200E+%1$d tix[/b]</item>
+        <item quantity="other">مقبولة، [b]\u200E+%1$d tix[/b]</item>
     </plurals>
     <string name="review_thread_keep">أبقِ التطبيق أيامًا قليلة أخرى</string>
     <string name="review_thread_keep_more">حتى تُحتسب مراجعتك على Google Play.</string>
