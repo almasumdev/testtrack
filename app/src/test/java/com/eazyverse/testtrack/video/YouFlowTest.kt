@@ -20,6 +20,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.domain.inviteRow
 import com.eazyverse.testtrack.ui.LocalUpdateOffer
 import com.eazyverse.testtrack.ui.MeBody
@@ -46,6 +47,8 @@ private const val TALL = "w360dp-h2000dp-port-xxhdpi"
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [Phone.SDK], qualifiers = "w360dp-h800dp-port-xxhdpi", application = Application::class)
 class YouFlowTest {
+    private val words = EnglishWords()
+
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

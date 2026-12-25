@@ -1,4 +1,371 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- P6: You, About, invites, ranks, shared parts. Keys start with you_. -->
 <resources>
+    <!-- Words used by more than one screen here. -->
+    <!-- Button, and what TalkBack says a tap on the robot does. -->
+    <string name="you_action_sign_in">Sign in</string>
+    <!-- Button in the sign-out dialog, and the last row of the You page. -->
+    <string name="you_action_sign_out">Sign out</string>
+    <!-- Dialog button: close the ask for a rating or for feedback without answering. -->
+    <string name="you_action_not_now">Not now</string>
+    <!-- Dialog button, and a row of the You page: write a mail to the studio. -->
+    <string name="you_action_send_feedback">Send feedback</string>
+    <!-- Title of the name and picture dialog, the row that opens it, and the pencil on the picture. -->
+    <string name="you_edit_profile">Edit profile</string>
+    <!-- Title of the dialog that asks for a rating, the question over the stars on About, and a row of the You page. -->
+    <string name="you_rating_question">Enjoying TestTrack?</string>
+    <!-- A row of the You page, the title of the page it opens, and the title of the share sheet. -->
+    <string name="you_invite_title">Invite a developer</string>
+
+    <!-- Bottom bar. Four short tab names, each under an icon: about 10 characters at most. -->
+    <!-- The name of the section where members trade feedback. It is a name and stays "Circle". -->
+    <string name="you_tab_circle" translatable="false">Circle</string>
+    <!-- Tab: the team of developers testing each other\'s apps. -->
+    <string name="you_tab_crew">Crew</string>
+    <!-- Tab: the member\'s own apps. -->
+    <string name="you_tab_apps">My apps</string>
+    <!-- Tab: the member\'s own profile and settings. -->
+    <string name="you_tab_you">You</string>
+    <!-- TalkBack, a tab with things waiting. %1$s is the tab name, %2$d how many things. -->
+    <plurals name="you_tab_to_do">
+        <item quantity="one">%1$s, %2$d to do</item>
+        <item quantity="other">%1$s, %2$d to do</item>
+    </plurals>
+    <!-- Snack on the first tab when Back is pressed once. -->
+    <string name="you_back_again_to_leave">Press back again to leave TestTrack.</string>
+
+    <!-- The Add button in the middle of the bottom bar, and the menu it opens. -->
+    <!-- TalkBack name of the plus button and of the menu. -->
+    <string name="you_add_menu_title">Add</string>
+    <!-- TalkBack: what a tap does while the menu is closed. -->
+    <string name="you_add_menu_open">Open Add menu</string>
+    <!-- TalkBack: what a tap does while the menu is open. -->
+    <string name="you_add_menu_close">Close Add menu</string>
+    <!-- Three buttons side by side, each a third of a narrow phone: about 10 characters. Ask for feedback. -->
+    <string name="you_add_feedback">Feedback</string>
+    <string name="you_add_app">Add app</string>
+    <!-- Join a team that has a free place. -->
+    <string name="you_add_take_seat">Take seat</string>
+    <!-- TalkBack names of the same three buttons, said in full. -->
+    <string name="you_add_feedback_description">Ask for feedback</string>
+    <string name="you_add_app_description">Add an app</string>
+    <string name="you_add_take_seat_description">Take a seat</string>
+
+    <!-- The header over every tab. -->
+    <!-- TalkBack for the robot badge while signed out. -->
+    <string name="you_badge_sign_in">Sign in to TestTrack</string>
+    <!-- TalkBack for the robot badge while the level is still loading. -->
+    <string name="you_badge_robot">TestTrack robot</string>
+    <!-- TalkBack for the robot badge. %1$d is the level, %2$d the experience into it, %3$d what the level needs. -->
+    <string name="you_badge_level">Level %1$d, %2$d of %3$d experience</string>
+    <!-- Header title. %1$d is the member\'s level. -->
+    <string name="you_hud_level">Level %1$d</string>
+    <!-- Header title for a visitor. %1$s is the name of a crew that still has free places. -->
+    <string name="you_hud_filling">%1$s is filling</string>
+    <!-- Header line under the level. %1$d experience points still needed, %2$d the next level. "exp" is short for experience. -->
+    <string name="you_hud_exp_to_level">%1$d exp to level %2$d</string>
+    <!-- Header line under the level: experience points so far, "exp" for short. -->
+    <string name="you_hud_exp">%1$d exp</string>
+    <string name="you_hud_signed_in">Signed in</string>
+    <!-- Header line for a visitor. %1$d places taken of %2$d in a crew. The plural follows %2$d. -->
+    <plurals name="you_hud_seats_taken">
+        <item quantity="one">%1$d of %2$d seats taken</item>
+        <item quantity="other">%1$d of %2$d seats taken</item>
+    </plurals>
+    <!-- TalkBack: what a tap on the tix balance does. -->
+    <string name="you_hud_open_you">Open your page</string>
+    <!-- TalkBack for the balance. %1$s is the number with its separators. tix is the app\'s own credit. -->
+    <plurals name="you_hud_tix">
+        <item quantity="one">%1$s tix</item>
+        <item quantity="other">%1$s tix</item>
+    </plurals>
+    <string name="you_hud_tix_loading">Loading tix balance</string>
+
+    <!-- The You page. -->
+    <!-- Heading over the member\'s figures. -->
+    <string name="you_record_heading">Your record</string>
+    <!-- Robot page when the profile could not load. -->
+    <string name="you_record_failed">Your record didn\'t load</string>
+    <string name="you_signed_out_title">Sign in to see your profile</string>
+    <string name="you_signed_out_body">Your points, your place on the board and every app you have opened, kept for you.</string>
+    <string name="you_sign_out_title">Sign out?</string>
+    <string name="you_sign_out_body">Your crews, reviews and tix stay on your account.</string>
+    <!-- Small chip by the name. %1$s is a month and year, such as "Sep 2026". -->
+    <string name="you_member_since">Since %1$s</string>
+    <!-- Small chip by the name. %1$s is a city from the time zone, such as "Dhaka". -->
+    <string name="you_local_time">%1$s time</string>
+
+    <!-- The figures on the You page: small cards, a number over a label of one or two lines. -->
+    <!-- Shown where the rank number goes, for somebody who has no rank yet. -->
+    <string name="you_record_new">New</string>
+    <!-- Label under the place on the board. -->
+    <string name="you_record_rank">Rank</string>
+    <string name="you_record_not_ranked">Not ranked yet</string>
+    <!-- Snack when the rank card is tapped. -->
+    <string name="you_record_ranks_later">Ranks are coming back in a later update.</string>
+    <string name="you_record_points">Points</string>
+    <!-- Label under a number of apps. The number is not in the text. -->
+    <plurals name="you_record_apps_opened">
+        <item quantity="one">App opened</item>
+        <item quantity="other">Apps opened</item>
+    </plurals>
+    <!-- Label under a number of reviews. The number is not in the text. -->
+    <plurals name="you_record_reviews_accepted">
+        <item quantity="one">Review accepted</item>
+        <item quantity="other">Reviews accepted</item>
+    </plurals>
+    <!-- Label under a number of crews. The number is not in the text. -->
+    <plurals name="you_record_crews_running">
+        <item quantity="one">Crew running</item>
+        <item quantity="other">Crews running</item>
+    </plurals>
+    <!-- The same three labels while the numbers are still loading. -->
+    <string name="you_record_apps_opened_loading">Apps opened</string>
+    <string name="you_record_reviews_accepted_loading">Reviews accepted</string>
+    <string name="you_record_crews_running_loading">Crews running</string>
+    <!-- Label under how many apps the member has to open each night. -->
+    <string name="you_record_apps_a_night">Apps a night</string>
+    <!-- Line under the cards while every figure is zero. -->
+    <string name="you_record_empty">Open the apps in your crew, or get a review accepted in Circle, and this starts counting.</string>
+    <!-- TalkBack while the figures load. -->
+    <string name="you_record_loading">Loading your record</string>
+
+    <!-- Edit profile dialog. -->
+    <!-- Field label. -->
+    <string name="you_edit_name">Name</string>
+    <!-- Example inside the empty name field: a common first name. -->
+    <string name="you_edit_name_example">Rafiul</string>
+    <string name="you_edit_name_only_spaces">That is only spaces.</string>
+    <string name="you_edit_name_hint">Shown to everyone. Any name works.</string>
+    <!-- Dialog button. -->
+    <string name="you_edit_save">Save</string>
+    <!-- The same button while it saves. -->
+    <string name="you_edit_saving">Saving</string>
+    <string name="you_edit_saving_photo">Saving photo</string>
+    <string name="you_edit_change_photo">Change photo</string>
+    <string name="you_edit_add_photo">Add a photo</string>
+    <!-- Small line under "Change photo": where the picture comes from. -->
+    <string name="you_edit_from_gallery">From your gallery</string>
+    <!-- Error under the dialog when saving fails with no answer from the server. -->
+    <string name="you_edit_unreachable">We could not reach TestTrack. Check your connection.</string>
+
+    <!-- Settings on the You page: group headings. -->
+    <string name="you_settings_testing">Testing</string>
+    <string name="you_settings_appearance">Appearance</string>
+    <string name="you_settings_support">Support</string>
+    <string name="you_settings_account">Account</string>
+    <!-- Theme card: a title and three choices, each under a small picture. -->
+    <string name="you_theme_title">Theme</string>
+    <!-- Follow the phone\'s setting. -->
+    <string name="you_theme_system">System</string>
+    <string name="you_theme_light">Light</string>
+    <string name="you_theme_dark">Dark</string>
+    <!-- Row for the Google Group that testers join, and its two lines. -->
+    <string name="you_group_title">Testers group</string>
+    <string name="you_group_joined_line">Owners can add you to tests</string>
+    <string name="you_group_join_line">Join so owners can add you</string>
+    <!-- Value at the end of the row once joined. -->
+    <string name="you_group_joined">Joined</string>
+    <!-- Small button at the end of the row. -->
+    <string name="you_group_join">Join</string>
+    <string name="you_notifications_title">Notifications</string>
+    <string name="you_notifications_on_line">Crew news and reminders</string>
+    <string name="you_notifications_off_line">No crew news or reminders</string>
+    <!-- Value at the end of the row while notifications are allowed. -->
+    <string name="you_notifications_on">On</string>
+    <!-- Small button at the end of the row. -->
+    <string name="you_notifications_turn_on">Turn on</string>
+    <string name="you_about_row_title">About TestTrack</string>
+    <string name="you_about_row_line">Who made it, and more apps</string>
+    <!-- Row line, read out by TalkBack in place of the one with stars. -->
+    <string name="you_rate_row_line">Rate us 5 stars on Google Play</string>
+    <!-- The same line as drawn: the five stars are gold. Keep [b] and [/b] around the stars. -->
+    <string name="you_rate_row_stars">Rate us [b]★★★★★[/b] on Google Play</string>
+    <!-- Line under "Invite a developer" when no reward is known. -->
+    <string name="you_invite_row_share">Share with other developers</string>
+    <string name="you_feedback_row_line">Something broken, or missing</string>
+    <string name="you_account_edit_line">Your name and picture</string>
+    <string name="you_account_blocked">Blocked members</string>
+    <string name="you_account_blocked_line">Members you hid in crew chats</string>
+    <string name="you_account_delete">Request account deletion</string>
+    <string name="you_account_delete_line">What is removed, and what is kept</string>
+
+    <!-- The app update row under About, shown only while there is an update. -->
+    <!-- %1$s is a version name, such as 2.8.3. -->
+    <string name="you_update_version">Version %1$s</string>
+    <!-- Row title when the version name is not known. -->
+    <string name="you_update_available">Update available</string>
+    <!-- Small tag beside the version. -->
+    <string name="you_update_new_tag">New</string>
+    <string name="you_update_ready">Ready to download</string>
+    <string name="you_update_downloading">Downloading</string>
+    <string name="you_update_restart_to_finish">Restart to finish updating</string>
+    <!-- Small button: download the update. -->
+    <string name="you_update_action">Update</string>
+    <!-- Small button: restart the app to finish. -->
+    <string name="you_update_restart">Restart</string>
+
+    <!-- About page. -->
+    <string name="you_about_title">About</string>
+    <!-- Under the app\'s name. -->
+    <string name="you_about_line">Open each other\'s apps for fourteen days to get through Play\'s closed testing, and trade real feedback for tix.</string>
+    <!-- Under the developer\'s name. EazyVerse Studio is a name. -->
+    <string name="you_about_maker_role">Mobile app developer at EazyVerse Studio</string>
+    <string name="you_about_studio_pitch">We design and build mobile apps, for Android and iOS. TestTrack is one of ours, and there are more on Google Play. If you have one in mind, tell us about it.</string>
+    <!-- Button that opens a mail to the studio. -->
+    <string name="you_about_start_project">Start a project</string>
+    <string name="you_about_more_apps">More apps on Google Play</string>
+    <!-- Two links at the foot of the page. -->
+    <string name="you_about_privacy">Privacy</string>
+    <string name="you_about_terms">Terms</string>
+
+    <!-- About page: the community block. -->
+    <string name="you_community_title">Join the community</string>
+    <!-- Names under the icons of a grid, four across: short. -->
+    <string name="you_community_whatsapp_group">WhatsApp group</string>
+    <string name="you_community_whatsapp_channel">WhatsApp channel</string>
+    <string name="you_community_website">Website</string>
+    <string name="you_community_facebook_group">Facebook group</string>
+    <!-- The line over the grid says what people can do there. It is built from the pieces below:
+         each thing has one form that opens the line and one for later in it. -->
+    <!-- Only one thing: %1$s is its opening form. -->
+    <string name="you_community_line_one">%1$s.</string>
+    <!-- Two things: %1$s is the first in its opening form, %2$s the second. -->
+    <string name="you_community_line_two">%1$s or %2$s.</string>
+    <!-- Three or more: %1$s is all but the last, already joined as a list, %2$s the last. -->
+    <string name="you_community_line_more">%1$s, or %2$s.</string>
+    <string name="you_community_use_ask">ask other members</string>
+    <string name="you_community_use_ask_first">Ask other members</string>
+    <string name="you_community_use_news">get news from the channel</string>
+    <string name="you_community_use_news_first">Get news from the channel</string>
+    <string name="you_community_use_visit">visit the website</string>
+    <string name="you_community_use_visit_first">Visit the website</string>
+    <string name="you_community_use_code">read the code</string>
+    <string name="you_community_use_code_first">Read the code</string>
+    <string name="you_community_use_videos">watch the videos</string>
+    <string name="you_community_use_videos_first">Watch the videos</string>
+
+    <!-- Asking for a rating, and after a low star for feedback. -->
+    <string name="you_rating_body">Rate it on Google Play.</string>
+    <!-- Dialog button: never ask for a rating again. -->
+    <string name="you_rating_never">Don\'t ask again</string>
+    <string name="you_feedback_title">Tell us what could be better</string>
+    <string name="you_feedback_body">We read every message.</string>
+    <!-- Title of the list of mail apps. -->
+    <string name="you_mail_chooser">Send with</string>
+
+    <!-- What a member shares with friends. It is sent from their phone, in their name. -->
+    <!-- %1$s is a number of tix, such as "50 tix", %2$s the link. Only what the new person gets. -->
+    <string name="you_invite_text_reward">I use TestTrack to run Google Play closed tests with other developers. Join with my link and you get %1$s when your first crew finishes: %2$s</string>
+    <!-- %1$s is the link. -->
+    <string name="you_invite_text_plain">I use TestTrack to run Google Play closed tests with other developers. Get it here: %1$s</string>
+    <!-- Snack when the member\'s own link could not be fetched. -->
+    <string name="you_invite_link_failed">Your invite link didn\'t load. Try again.</string>
+
+    <!-- Invite a developer: the row on the You page and how invites pay. -->
+    <!-- One short line under "Invite a developer". %1$s is a number of tix, such as "50 tix". -->
+    <string name="you_invite_row_line">You both get %1$s</string>
+    <string name="you_invite_term_share">Share your link with a developer who is new to TestTrack.</string>
+    <!-- %1$d is how many days they have. -->
+    <plurals name="you_invite_term_join">
+        <item quantity="one">They sign up on a new phone and join their first crew within %1$d days.</item>
+        <item quantity="other">They sign up on a new phone and join their first crew within %1$d days.</item>
+    </plurals>
+    <!-- %1$s is a number of tix, such as "50 tix". -->
+    <string name="you_invite_term_pay">When that crew finishes with their app still in it, you both get %1$s.</string>
+
+    <!-- Invite a developer: the page. -->
+    <string name="you_invites_failed">Your invites didn\'t load</string>
+    <!-- Main button. -->
+    <string name="you_invites_share">Share my link</string>
+    <!-- Heading over the list of people who joined from the link. -->
+    <string name="you_invites_people">People you invited</string>
+    <string name="you_invites_loading">Loading your invites</string>
+    <string name="you_invites_empty_title">No one yet</string>
+    <string name="you_invites_empty_body">When a developer signs up with your link, they show up here.</string>
+    <!-- Under the list when it is cut at 50 people. -->
+    <string name="you_invites_newest">Showing your newest 50.</string>
+    <string name="you_invites_terms">How invites pay</string>
+    <!-- Label under the number of tix, and under the number of people. -->
+    <string name="you_invites_earned">Earned from invites</string>
+    <string name="you_invites_invited">Invited</string>
+    <!-- In place of the name of somebody whose account is gone. -->
+    <string name="you_invites_deleted_account">Deleted account</string>
+    <!-- In place of the name of somebody who has set none. -->
+    <string name="you_invites_no_name">A developer</string>
+
+    <!-- One line under each invited person\'s name, saying where the invite stands. The words
+         between [b] and [/b] are drawn in the state\'s colour: keep both marks. -->
+    <string name="you_invited_waiting">[b]Waiting for a crew[/b]</string>
+    <string name="you_invited_waiting_last_day">[b]Waiting for a crew[/b], last day</string>
+    <!-- %1$d days left to join a crew. -->
+    <plurals name="you_invited_waiting_days">
+        <item quantity="one">[b]Waiting for a crew[/b], %1$d day left</item>
+        <item quantity="other">[b]Waiting for a crew[/b], %1$d days left</item>
+    </plurals>
+    <string name="you_invited_in_crew">[b]In a crew[/b]</string>
+    <!-- %1$d is today\'s day in their crew, %2$d how many days it runs. -->
+    <string name="you_invited_in_crew_day">[b]In a crew[/b], day %1$d of %2$d</string>
+    <!-- %1$s is a number of tix, such as "50 tix". -->
+    <string name="you_invited_paid">[b]Paid[/b]. You got %1$s</string>
+    <string name="you_invited_them_only">[b]Only they got tix[/b]</string>
+    <string name="you_invited_not_finished">[b]Crew didn\'t finish[/b]</string>
+    <!-- %1$d is how many days they had to join a crew. -->
+    <plurals name="you_invited_expired">
+        <item quantity="one">[b]Expired[/b]. No crew in %1$d days</item>
+        <item quantity="other">[b]Expired[/b]. No crew in %1$d days</item>
+    </plurals>
+    <string name="you_invited_not_counted">[b]Didn\'t count[/b]. No tix were paid</string>
+    <string name="you_invited_gone">[b]Left TestTrack[/b]</string>
+    <string name="you_invited_other">[b]Joined from your link[/b]</string>
+
+    <!-- Ranks: the board. -->
+    <!-- Heading over the list under the top three. -->
+    <string name="you_ranks_standings">Standings</string>
+    <!-- At the end of that heading. %1$d is how many people are on the board. -->
+    <string name="you_ranks_top">Top %1$d</string>
+    <!-- In place of the reader\'s own name on the board. -->
+    <string name="you_ranks_you">You</string>
+    <string name="you_ranks_not_on_board">Not on the board yet</string>
+    <!-- Small link on the reader\'s own pinned row: scroll to it. -->
+    <string name="you_ranks_jump">Jump</string>
+    <!-- Small unit after a score: points. Keep very short. -->
+    <string name="you_ranks_points_unit">pts</string>
+    <!-- One line under a name, cut if too long. -->
+    <plurals name="you_ranks_apps_opened">
+        <item quantity="one">%1$d app opened</item>
+        <item quantity="other">%1$d apps opened</item>
+    </plurals>
+    <!-- The same line with reviews. %1$s is "3 apps opened", %2$s is "2 reviews". -->
+    <string name="you_ranks_work_both">%1$s, %2$s</string>
+    <string name="you_ranks_failed">The board didn\'t load</string>
+    <string name="you_ranks_empty_title">Nobody has started yet</string>
+    <string name="you_ranks_empty_body">Open the apps in your crew, or get a review accepted in Circle, and you\'ll be the first one here.</string>
+    <string name="you_ranks_loading">Loading the board</string>
+
+    <!-- Parts used on many screens. -->
+    <!-- Under the robot when something did not load. -->
+    <string name="you_offline_body">Check your connection, then try again.</string>
+    <!-- TalkBack before the title of a warning dialog. The quotes keep the space after the colon. -->
+    <string name="you_dialog_warning">"Warning: "</string>
+    <!-- In an empty dropdown box. -->
+    <string name="you_dropdown_choose">Choose one</string>
+    <!-- TalkBack for the small (i) button. -->
+    <string name="you_more_about">More about this</string>
+    <string name="you_password_show">Show password</string>
+    <string name="you_password_hide">Hide password</string>
+    <!-- TalkBack on a tab at the top of a page: how many things wait there. -->
+    <plurals name="you_segment_waiting">
+        <item quantity="one">%1$d waiting</item>
+        <item quantity="other">%1$d waiting</item>
+    </plurals>
+    <!-- TalkBack on a tab whose chat has something unread. -->
+    <string name="you_segment_new_chat">new chat</string>
+    <!-- On a ticket, where the reward goes: the post is the reader\'s own. Very narrow, about 6 characters. -->
+    <string name="you_ticket_yours">Yours</string>
+    <!-- TalkBack on a row of rating stars. -->
+    <plurals name="you_kit_stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
 </resources>

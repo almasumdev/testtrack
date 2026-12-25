@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.InvitedWire
 import com.eazyverse.testtrack.viewmodel.toPerson
 import org.junit.Assert.assertEquals
@@ -10,6 +11,8 @@ import java.time.Instant
 import java.time.ZoneOffset
 
 class InvitedPeopleTest {
+    private val words = EnglishWords()
+
     private val now = Instant.parse("2026-12-01T12:00:00Z")
     private val utc = ZoneOffset.UTC
 

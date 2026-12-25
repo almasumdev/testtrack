@@ -7,6 +7,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
@@ -216,7 +218,7 @@ class MeViewModel : ViewModel() {
             } catch (e: ApiError) {
                 message = e.message
             } catch (_: Exception) {
-                message = "We could not reach TestTrack. Check your connection."
+                message = tr(R.string.you_edit_unreachable)
             } finally {
                 busy = false
             }

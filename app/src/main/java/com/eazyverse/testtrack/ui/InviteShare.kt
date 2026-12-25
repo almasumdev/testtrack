@@ -1,6 +1,8 @@
 package com.eazyverse.testtrack.ui
 
 import android.content.Context
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.InviteViewModel
 
 /**
@@ -14,8 +16,8 @@ internal suspend fun shareInviteLink(
 ) {
     val text = invite.shareText(context, signedIn)
     if (text == null) {
-        Snacks.show(Snack("Your invite link didn't load. Try again.", SnackTone.ERROR))
+        Snacks.show(Snack(tr(R.string.you_invite_link_failed), SnackTone.ERROR))
     } else {
-        shareText(context, "Invite a developer", text)
+        shareText(context, tr(R.string.you_invite_title), text)
     }
 }

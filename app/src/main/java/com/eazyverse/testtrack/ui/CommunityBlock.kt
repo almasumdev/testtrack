@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import androidx.compose.ui.unit.sp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import mkit.ui.Kit
 import mkit.ui.TapRipple
@@ -52,7 +54,7 @@ internal fun ColumnScope.CommunityBlock(links: List<CommunityLink>) {
     val title = remember(type) { type.cardTitle.copy(lineHeight = 22.sp).kitText() }
     val line = remember(type) { type.dialogBody.copy(lineHeight = 20.sp).kitText() }
     Text(
-        "Join the community",
+        tr(R.string.you_community_title),
         Modifier.semantics { heading() },
         style = title,
         color = Kit.colors.ink,

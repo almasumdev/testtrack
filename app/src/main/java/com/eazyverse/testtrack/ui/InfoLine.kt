@@ -23,6 +23,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -45,7 +47,7 @@ internal fun InfoLine(
     tone: Tone = Tone.QUIET,
     icon: ImageVector = Lucide.Info,
     info: AnnotatedString? = null,
-    infoTitle: String = "More about this",
+    infoTitle: String = tr(R.string.you_more_about),
     infoLook: InfoDotLook = InfoDotLook.FADE,
 ) {
     val t = Tt.colors
@@ -79,7 +81,7 @@ internal fun InfoLine(
     tone: Tone = Tone.QUIET,
     icon: ImageVector = Lucide.Info,
     info: String? = null,
-    infoTitle: String = "More about this",
+    infoTitle: String = tr(R.string.you_more_about),
     infoLook: InfoDotLook = InfoDotLook.FADE,
 ) = InfoLine(AnnotatedString(text), modifier, tone, icon, info?.let(::AnnotatedString), infoTitle, infoLook)
 

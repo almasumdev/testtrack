@@ -39,6 +39,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** Original mascot, holding one level plaque. Only the upper robot moves at rest. */
@@ -116,19 +117,23 @@ internal fun LevelRobotBadge(
         Modifier
             .size(44.dp, 50.dp)
             .then(
-                if (onSignIn != null) Modifier.clickable(role = Role.Button, onClickLabel = "Sign in", onClick = onSignIn) else Modifier,
+                if (onSignIn != null) {
+                    Modifier.clickable(role = Role.Button, onClickLabel = tr(R.string.you_action_sign_in), onClick = onSignIn)
+                } else {
+                    Modifier
+                },
             ).semantics(mergeDescendants = true) {
                 contentDescription =
                     if (onSignIn !=
                         null
                     ) {
-                        "Sign in to TestTrack"
+                        tr(R.string.you_badge_sign_in)
                     } else if (level ==
                         null
                     ) {
-                        "TestTrack robot"
+                        tr(R.string.you_badge_robot)
                     } else {
-                        "Level $level, $intoLevel of $forNext experience"
+                        tr(R.string.you_badge_level, level, intoLevel, forNext)
                     }
                 if (level != null) progressBarRangeInfo = ProgressBarRangeInfo(target, 0f..1f)
             },

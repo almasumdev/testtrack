@@ -1,6 +1,11 @@
 package com.eazyverse.testtrack.ui.theme
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.Words
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import mkit.ui.KitColors
 import mkit.ui.KitStrings
 import mkit.ui.KitTheme
@@ -46,13 +51,14 @@ internal fun TtTokens.kitColors(): KitColors =
 internal val KitLight = OceanLight.kitColors()
 internal val KitDark = OceanDark.kitColors()
 
-/** The few words the kit says itself. */
-private val Words =
-    KitStrings(
-        back = "Back",
-        close = "Close",
-        star = { if (it == 1) "1 star" else "$it stars" },
-    )
+/** The few words the kit says itself, made when asked for so they are the current language's. */
+private val kitWords: KitStrings
+    get() =
+        KitStrings(
+            back = tr(R.string.common_back),
+            close = tr(R.string.common_close),
+            star = { trn(R.plurals.you_kit_stars, it) },
+        )
 
 /**
  * Gives every screen Kit.colors, Kit.type and Kit.strings. It sits outside the app's own MaterialTheme,
@@ -63,9 +69,11 @@ internal fun TestTrackKitTheme(
     dark: Boolean,
     content: @Composable () -> Unit,
 ) {
+    // Kept while the language stands: a new set each time would redraw everything under the kit.
+    val words = remember(Words.locale) { kitWords }
     KitTheme(
         colors = if (dark) KitDark else KitLight,
-        strings = Words,
+        strings = words,
         fontFamily = Barlow,
         content = content,
     )

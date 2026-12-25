@@ -4,8 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import com.composables.icons.lucide.Bell
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.LogOut
@@ -17,7 +15,9 @@ import com.composables.icons.lucide.Trash2
 import com.composables.icons.lucide.UserPlus
 import com.composables.icons.lucide.UserX
 import com.composables.icons.lucide.Users
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.InviteRow
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.KitDark
 import com.eazyverse.testtrack.ui.theme.KitLight
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -95,7 +95,7 @@ private fun Appearance(
     mode: ThemeMode,
     onMode: (ThemeMode) -> Unit,
 ) {
-    KitHeading("Appearance")
+    KitHeading(tr(R.string.you_settings_appearance))
     ThemeCard(
         mode =
             when (mode) {
@@ -112,7 +112,13 @@ private fun Appearance(
                 },
             )
         },
-        labels = ThemeLabels(system = "System", light = "Light", dark = "Dark", title = "Theme"),
+        labels =
+            ThemeLabels(
+                system = tr(R.string.you_theme_system),
+                light = tr(R.string.you_theme_light),
+                dark = tr(R.string.you_theme_dark),
+                title = tr(R.string.you_theme_title),
+            ),
         light = KitLight,
         dark = KitDark,
     )
@@ -124,25 +130,35 @@ private fun Testing(
     view: SettingsView,
     actions: SettingsActions,
 ) {
-    KitHeading("Testing")
+    KitHeading(tr(R.string.you_settings_testing))
     RowGroup {
         KitCoverSwap(view.group, label = "testersGroup") { joined ->
             KitRow(
-                title = "Testers group",
-                subtitle = if (joined) "Owners can add you to tests" else "Join so owners can add you",
+                title = tr(R.string.you_group_title),
+                subtitle = tr(if (joined) R.string.you_group_joined_line else R.string.you_group_join_line),
                 icon = Lucide.Users,
                 tone = if (joined) TileTone.Accent else TileTone.Warn,
-                trailing = if (joined) RowTrailing.Value("Joined") else RowTrailing.Pill("Join", onClick = actions.onGroup),
+                trailing =
+                    if (joined) {
+                        RowTrailing.Value(tr(R.string.you_group_joined))
+                    } else {
+                        RowTrailing.Pill(tr(R.string.you_group_join), onClick = actions.onGroup)
+                    },
                 onClick = actions.onGroup,
             )
         }
         KitCoverSwap(view.notifications, label = "notifications") { on ->
             KitRow(
-                title = "Notifications",
-                subtitle = if (on) "Crew news and reminders" else "No crew news or reminders",
+                title = tr(R.string.you_notifications_title),
+                subtitle = tr(if (on) R.string.you_notifications_on_line else R.string.you_notifications_off_line),
                 icon = Lucide.Bell,
                 tone = if (on) TileTone.Accent else TileTone.Warn,
-                trailing = if (on) RowTrailing.Value("On") else RowTrailing.Pill("Turn on", onClick = actions.onNotifications),
+                trailing =
+                    if (on) {
+                        RowTrailing.Value(tr(R.string.you_notifications_on))
+                    } else {
+                        RowTrailing.Pill(tr(R.string.you_notifications_turn_on), onClick = actions.onNotifications)
+                    },
                 onClick = actions.onNotifications,
             )
         }
@@ -161,12 +177,12 @@ private fun Support(
     signedOut: Boolean,
 ) {
     val gold = Tt.colors.gold
-    KitHeading("Support")
+    KitHeading(tr(R.string.you_settings_support))
     RowGroup {
         // No privacy row: the About page carries the policy, in its footer.
         KitRow(
-            title = "About TestTrack",
-            subtitle = "Who made it, and more apps",
+            title = tr(R.string.you_about_row_title),
+            subtitle = tr(R.string.you_about_row_line),
             icon = Lucide.Info,
             trailing = RowTrailing.Chevron,
             onClick = actions.onAbout,
@@ -181,22 +197,17 @@ private fun Support(
         )
         // The stars are drawn in the sentence and are not a control: the whole row goes to the listing.
         KitRow(
-            title = "Enjoying TestTrack?",
-            subtitle = "Rate us 5 stars on Google Play",
-            subtitleAnnotated =
-                buildAnnotatedString {
-                    append("Rate us ")
-                    withStyle(SpanStyle(color = gold)) { append("★★★★★") }
-                    append(" on Google Play")
-                },
+            title = tr(R.string.you_rating_question),
+            subtitle = tr(R.string.you_rate_row_line),
+            subtitleAnnotated = styled(R.string.you_rate_row_stars, b = SpanStyle(color = gold)),
             icon = Lucide.Star,
             trailing = RowTrailing.Chevron,
             onClick = actions.onRate,
         )
         KitRow(
-            title = "Invite a developer",
+            title = tr(R.string.you_invite_title),
             // Signed out the row never promises tix, even if the info is still in memory.
-            subtitle = view.invite?.line.takeUnless { signedOut } ?: "Share with other developers",
+            subtitle = view.invite?.line.takeUnless { signedOut } ?: tr(R.string.you_invite_row_share),
             icon = Lucide.UserPlus,
             trailing = RowTrailing.Chevron,
             onClick = actions.onInvite,
@@ -204,8 +215,8 @@ private fun Support(
         // Left out on a phone with no mail app, where it could only open a dead end.
         if (view.mailable) {
             KitRow(
-                title = "Send feedback",
-                subtitle = "Something broken, or missing",
+                title = tr(R.string.you_action_send_feedback),
+                subtitle = tr(R.string.you_feedback_row_line),
                 icon = Lucide.MessageSquare,
                 trailing = RowTrailing.Chevron,
                 onClick = actions.onFeedback,
@@ -223,50 +234,51 @@ private fun UpdateOffer?.row(): UpdateUi =
         UpdateOffer.State.READY -> UpdateUi.Ready
     }
 
-private val UpdateWords =
-    UpdateRowLabels(
-        version = { "Version ${it.orEmpty()}" },
-        newTag = "New",
-        readyToDownload = "Ready to download",
-        downloading = "Downloading",
-        restartToFinish = "Restart to finish updating",
-        update = "Update",
-        restart = "Restart",
-        versionUnknown = "Update available",
-    )
+private val UpdateWords: UpdateRowLabels
+    get() =
+        UpdateRowLabels(
+            version = { tr(R.string.you_update_version, it.orEmpty()) },
+            newTag = tr(R.string.you_update_new_tag),
+            readyToDownload = tr(R.string.you_update_ready),
+            downloading = tr(R.string.you_update_downloading),
+            restartToFinish = tr(R.string.you_update_restart_to_finish),
+            update = tr(R.string.you_update_action),
+            restart = tr(R.string.you_update_restart),
+            versionUnknown = tr(R.string.you_update_available),
+        )
 
 @Composable
 private fun Account(
     actions: SettingsActions,
     canEdit: Boolean,
 ) {
-    KitHeading("Account")
+    KitHeading(tr(R.string.you_settings_account))
     RowGroup {
         if (canEdit) {
             KitRow(
-                title = "Edit profile",
-                subtitle = "Your name and picture",
+                title = tr(R.string.you_edit_profile),
+                subtitle = tr(R.string.you_account_edit_line),
                 icon = Lucide.Pencil,
                 trailing = RowTrailing.Chevron,
                 onClick = actions.onEdit,
             )
         }
         KitRow(
-            title = "Blocked members",
-            subtitle = "Members you hid in crew chats",
+            title = tr(R.string.you_account_blocked),
+            subtitle = tr(R.string.you_account_blocked_line),
             icon = Lucide.UserX,
             trailing = RowTrailing.Chevron,
             onClick = actions.onBlocked,
         )
         KitRow(
-            title = "Request account deletion",
-            subtitle = "What is removed, and what is kept",
+            title = tr(R.string.you_account_delete),
+            subtitle = tr(R.string.you_account_delete_line),
             icon = Lucide.Trash2,
             trailing = RowTrailing.Chevron,
             onClick = actions.onDelete,
         )
         KitRow(
-            title = "Sign out",
+            title = tr(R.string.you_action_sign_out),
             icon = Lucide.LogOut,
             tone = TileTone.Danger,
             danger = true,

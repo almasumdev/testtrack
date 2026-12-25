@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -7,6 +8,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class InviteLinkTest {
+    private val words = EnglishWords()
+
     private val pkg = "com.eazyverse.testtrack"
 
     private fun referrerOf(link: String) = link.substringAfter("referrer=").substringBefore("&listing=")

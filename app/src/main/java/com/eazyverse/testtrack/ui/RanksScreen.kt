@@ -47,7 +47,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.BoardRow
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
@@ -122,7 +124,7 @@ fun RanksBody(
     // this is worth joining is exactly who most needs to see that people are doing the work.
     if (offline && rows.isEmpty()) {
         // The robot, like every other screen that has nothing to show, rather than a lone tile.
-        RobotOffline("The board didn't load", onRetry = onRetry)
+        RobotOffline(tr(R.string.you_ranks_failed), onRetry = onRetry)
         return
     }
     if (DebugLooks.holdLoading || (loading && rows.isEmpty())) {
@@ -132,9 +134,8 @@ fun RanksBody(
     if (rows.isEmpty()) {
         RobotState(
             Prop.Trophy,
-            "Nobody has started yet",
-            "Open the apps in your crew, or get a review accepted in Circle, and you'll be the " +
-                "first one here.",
+            tr(R.string.you_ranks_empty_title),
+            tr(R.string.you_ranks_empty_body),
         )
         return
     }
@@ -205,7 +206,7 @@ fun RanksBody(
                     // arithmetic about the list; the count of how many are on it is the part worth
                     // saying, and the places are already down the left of every row.
                     item(key = HEADING_KEY) {
-                        CrewHeading("Standings", trailing = "Top ${rows.size}")
+                        CrewHeading(tr(R.string.you_ranks_standings), trailing = tr(R.string.you_ranks_top, rows.size))
                     }
                 }
                 // Each person a tile of their own, three points apart:
@@ -367,7 +368,7 @@ private fun BoardRowView(
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                if (mine) "You" else row.name,
+                if (mine) tr(R.string.you_ranks_you) else row.name,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = if (mine) FontWeight.Bold else FontWeight.Medium,
                 maxLines = 1,
@@ -375,7 +376,7 @@ private fun BoardRowView(
             )
             Spacer(Modifier.height(1.dp))
             Text(
-                if (row.place > 0) work(row) else "Not on the board yet",
+                if (row.place > 0) work(row) else tr(R.string.you_ranks_not_on_board),
                 style = MaterialTheme.typography.bodySmall,
                 color = Tt.colors.text2,
                 maxLines = 1,
@@ -385,7 +386,7 @@ private fun BoardRowView(
         Spacer(Modifier.width(10.dp))
         if (jump) {
             Text(
-                "Jump",
+                tr(R.string.you_ranks_jump),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 color = Tt.colors.accentInk,
@@ -399,7 +400,7 @@ private fun BoardRowView(
 /** The wire row, turned into the six values the podium draws. */
 private fun BoardRow.onThePodium(mineId: String?) =
     PodiumPlace(
-        name = if (id == mineId) "You" else name,
+        name = if (id == mineId) tr(R.string.you_ranks_you) else name,
         photo = photoUrl,
         place = place,
         points = points,
@@ -420,13 +421,11 @@ private fun placeRoom(widest: Int): Dp =
     }
 
 /** What earned the points, under the name. */
-private fun work(row: BoardRow): String =
-    buildString {
-        append("${row.opens} ${pluralOf(row.opens, "app")} opened")
-        if (row.reviews > 0) {
-            append(", ${row.reviews} ${pluralOf(row.reviews, "review")}")
-        }
-    }
+private fun work(row: BoardRow): String {
+    val opened = trn(R.plurals.you_ranks_apps_opened, row.opens)
+    if (row.reviews <= 0) return opened
+    return tr(R.string.you_ranks_work_both, opened, trn(R.plurals.common_reviews, row.reviews))
+}
 
 /*
  * There is no title bar here any more.

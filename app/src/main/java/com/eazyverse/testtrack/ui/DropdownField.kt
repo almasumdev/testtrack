@@ -51,6 +51,8 @@ import androidx.compose.ui.window.PopupProperties
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.ChevronDown
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -71,7 +73,7 @@ internal fun <T> DropdownField(
     picked: T?,
     onPick: (T) -> Unit,
     modifier: Modifier = Modifier,
-    placeholder: String = "Choose one",
+    placeholder: String = tr(R.string.you_dropdown_choose),
 ) {
     val t = Tt.colors
     var open by rememberSaveable { mutableStateOf(false) }

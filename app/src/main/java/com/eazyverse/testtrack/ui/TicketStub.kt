@@ -26,7 +26,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.grouped
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -40,10 +43,10 @@ internal fun TicketStub(
 ) {
     if (mine) {
         TicketStubFrame(null) {
-            Text("Yours", style = StubNote, fontWeight = FontWeight.Medium, color = Tt.colors.text3, maxLines = 1)
+            Text(tr(R.string.you_ticket_yours), style = StubNote, fontWeight = FontWeight.Medium, color = Tt.colors.text3, maxLines = 1)
         }
     } else {
-        TicketStubFigure(grouped(tix), "$tix tix")
+        TicketStubFigure(grouped(tix), trn(R.plurals.common_tix, tix))
     }
 }
 

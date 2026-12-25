@@ -39,7 +39,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.grouped
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.launch
@@ -87,17 +90,18 @@ fun TopHud(
     val visibleLevel = level.takeIf { signedIn }
     val title =
         when {
-            visibleLevel != null -> "Level $visibleLevel"
+            visibleLevel != null -> tr(R.string.you_hud_level, visibleLevel)
             signedIn -> "TestTrack"
-            openCrew != null && openSeats > 0 -> "$openCrew is filling"
+            openCrew != null && openSeats > 0 -> tr(R.string.you_hud_filling, openCrew)
             else -> "TestTrack"
         }
     val subtitle =
         when {
-            visibleLevel != null && forNext > 0 -> "${(forNext - intoLevel).coerceAtLeast(0)} exp to level ${visibleLevel + 1}"
-            visibleLevel != null -> "$intoLevel exp"
-            signedIn -> "Signed in"
-            openCrew != null && openSeats > 0 -> "$openTaken of $openSeats seats taken"
+            visibleLevel != null && forNext > 0 ->
+                tr(R.string.you_hud_exp_to_level, (forNext - intoLevel).coerceAtLeast(0), visibleLevel + 1)
+            visibleLevel != null -> tr(R.string.you_hud_exp, intoLevel)
+            signedIn -> tr(R.string.you_hud_signed_in)
+            openCrew != null && openSeats > 0 -> trn(R.plurals.you_hud_seats_taken, openSeats, openTaken, openSeats)
             else -> ""
         }
     if (LocalDensity.current.fontScale > 1.2f) {
@@ -133,7 +137,7 @@ fun TopHud(
                 } else if (signedIn) {
                     TixLoading()
                 } else {
-                    GoogleButton("Sign in", size = GoogleButtonSize.COMPACT, onClick = onSignIn)
+                    GoogleButton(tr(R.string.you_action_sign_in), size = GoogleButtonSize.COMPACT, onClick = onSignIn)
                 }
             }
         }
@@ -180,7 +184,7 @@ fun TopHud(
             when (state) {
                 2 -> TixFigure(tix, onOpenYou)
                 1 -> TixLoading()
-                else -> GoogleButton("Sign in", size = GoogleButtonSize.COMPACT, onClick = onSignIn)
+                else -> GoogleButton(tr(R.string.you_action_sign_in), size = GoogleButtonSize.COMPACT, onClick = onSignIn)
             }
         }
     }
@@ -237,14 +241,14 @@ private fun TixFigure(
     Box(
         modifier
             .height(48.dp)
-            .clickable(role = Role.Button, onClickLabel = "Open your page", onClick = onOpenYou),
+            .clickable(role = Role.Button, onClickLabel = tr(R.string.you_hud_open_you), onClick = onOpenYou),
         contentAlignment = Alignment.CenterStart,
     ) {
         // Read as one thing, the balance and its unit, rather than a bare number and a picture.
         Row(
             Modifier
                 .padding(start = 6.dp)
-                .clearAndSetSemantics { contentDescription = "${grouped(tix)} tix" },
+                .clearAndSetSemantics { contentDescription = trn(R.plurals.you_hud_tix, tix, grouped(tix)) },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Ticket(hop)
@@ -292,7 +296,7 @@ private fun TixLoading(modifier: Modifier = Modifier) {
         modifier
             .height(48.dp)
             .padding(start = 6.dp)
-            .clearAndSetSemantics { contentDescription = "Loading tix balance" },
+            .clearAndSetSemantics { contentDescription = tr(R.string.you_hud_tix_loading) },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Ticket(null)

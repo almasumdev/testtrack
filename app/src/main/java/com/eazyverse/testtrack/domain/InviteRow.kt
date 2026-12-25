@@ -1,5 +1,7 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.R
+
 /**
  * What the You page and the Invite a developer page say about inviting: the row's one line, and the
  * three plain lines under "How invites pay".
@@ -18,11 +20,11 @@ fun inviteRow(
     startDays: Int,
 ): InviteRow =
     InviteRow(
-        line = "You both get $rewardNew tix",
+        line = tr(R.string.you_invite_row_line, trn(R.plurals.common_tix, rewardNew)),
         terms =
             listOf(
-                "Share your link with a developer who is new to TestTrack.",
-                "They sign up on a new phone and join their first crew within $startDays days.",
-                "When that crew finishes with their app still in it, you both get $rewardNew tix.",
+                tr(R.string.you_invite_term_share),
+                trn(R.plurals.you_invite_term_join, startDays),
+                tr(R.string.you_invite_term_pay, trn(R.plurals.common_tix, rewardNew)),
             ),
     )

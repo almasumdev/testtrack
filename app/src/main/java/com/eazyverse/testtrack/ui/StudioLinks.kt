@@ -6,7 +6,9 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import com.eazyverse.testtrack.BuildConfig
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.PLAY_PACKAGE
+import com.eazyverse.testtrack.domain.tr
 
 /*
  * Where the About page and the Support rows send people: Play, the studio, the source, and a mail.
@@ -122,7 +124,7 @@ internal fun mail(
             body?.let { putExtra(Intent.EXTRA_TEXT, it) }
         }
     runCatching {
-        context.startActivity(Intent.createChooser(write, "Send with").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        context.startActivity(Intent.createChooser(write, tr(R.string.you_mail_chooser)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 }
 

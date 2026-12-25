@@ -21,6 +21,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 
@@ -137,9 +139,9 @@ private fun RobotOfflineState(
 ) = RobotState(
     Prop.Plug,
     title,
-    "Check your connection, then try again.",
+    tr(R.string.you_offline_body),
     modifier,
-    action = "Try again",
+    action = tr(R.string.common_try_again),
     onAction = onRetry,
     failed = true,
     fill = fill,
