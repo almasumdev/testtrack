@@ -7,8 +7,8 @@ package com.eazyverse.testtrack.domain
 
 private const val APPS_LEFT = "push.apps_left_title"
 
-/** One of these a crew and day is enough: the next one takes its place whatever its words. */
-private val BY_KEY = setOf("push.missed_day_title", "push.bare_day_title")
+/** The next one of these takes the last one's place whatever its words: a later day, or a newer count. */
+private val BY_KEY = setOf("push.missed_day_title", "push.bare_day_title", "push.feedback_due_title")
 
 /**
  * The notification slot a push takes. A note replaces only one of the same [data] kind and ref that

@@ -241,7 +241,8 @@ class FeedbackWatch(
 
         /**
          * A push about feedback arrived from the server: draw it on this channel, and remember it
-         * was said, so the next periodic pass does not say it again.
+         * was said, so the next periodic pass does not say it again. A note ahead of an answer, of an
+         * unfinished review or of a second visit is only shown: the pass says none of those.
          */
         fun fromPush(
             context: Context,
@@ -252,9 +253,15 @@ class FeedbackWatch(
             quiet: Boolean = false,
         ) {
             val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val warned = prefs.getStringSet(KEY_WARNED, emptySet()).orEmpty()
+            // The pass has already said this one accepts itself soon.
+            if (event == "accepts_soon" && ref in warned) return
             if (ref.isNotEmpty()) {
                 prefs.edit {
+                    // A new screenshot starts the wait again, so its end is worth saying again.
+                    if (event == "rechecked") putStringSet(KEY_WARNED, warned - ref)
                     when (event) {
+                        "accepts_soon" -> putStringSet(KEY_WARNED, warned + ref)
                         // A new screenshot puts the review back among those to check, as a new one.
                         "new_review", "rechecked" ->
                             putStringSet(KEY_WAITING, prefs.getStringSet(KEY_WAITING, emptySet()).orEmpty() + ref)

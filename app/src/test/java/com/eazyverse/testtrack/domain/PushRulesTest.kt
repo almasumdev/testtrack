@@ -41,6 +41,13 @@ class PushRulesTest {
     }
 
     @Test
+    fun a_newer_feedback_count_replaces_the_earlier_one() {
+        val key = "push.feedback_due_title"
+        assertEquals(slot("1 app needs your Play feedback", key, ref = ""), slot("2 apps need your Play feedback", key, ref = ""))
+        assertNotEquals(slot("1 app needs your Play feedback", key, ref = ""), slot("3 apps left today", ref = ""))
+    }
+
+    @Test
     fun tonights_reminder_replaces_yesterdays_with_or_without_keys() {
         val tonight = slot("3 apps left today", "push.apps_left_title", ref = "")
         assertEquals(tonight, slot("1 app left today", "push.apps_left_title", ref = ""))

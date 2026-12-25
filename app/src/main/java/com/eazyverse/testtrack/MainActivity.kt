@@ -127,8 +127,8 @@ class MainActivity : ComponentActivity() {
         // Debug builds only: `--es debug_invite ABCD2345` stands in for an install from that invite.
         val debugInvite = if (BuildConfig.DEBUG && savedInstanceState == null) intent?.getStringExtra("debug_invite") else null
         if (debugInvite != null) InstallInvite.debugSet(this, debugInvite)
-        // Only on a fresh start: a rotation or restore must not reopen the chat that was tapped before.
-        if (savedInstanceState == null) openChat.value = intent?.getStringExtra(EXTRA_OPEN_CHAT)
+        // Only on a fresh start: a rotation, a restore or Recents must not reopen the chat tapped before.
+        if (savedInstanceState == null) openChat.value = intent?.takeUnless { it.fromRecents }?.getStringExtra(EXTRA_OPEN_CHAT)
         intent?.removeExtra(EXTRA_OPEN_CHAT)
         setContent {
             // The theme chosen on the You page, or the phone's own. See [ThemeChoice].
@@ -266,7 +266,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         tapped.read(intent)
-        intent.getStringExtra(EXTRA_OPEN_CHAT)?.let { openChat.value = it }
+        intent.takeUnless { it.fromRecents }?.getStringExtra(EXTRA_OPEN_CHAT)?.let { openChat.value = it }
         intent.removeExtra(EXTRA_OPEN_CHAT)
     }
 

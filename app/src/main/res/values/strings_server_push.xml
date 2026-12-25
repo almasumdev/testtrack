@@ -78,6 +78,8 @@
         <item quantity="one">The team stopped it, so your app is out of it. Your %1$d tix for the seat is back.</item>
         <item quantity="other">The team stopped it, so your app is out of it. Your %1$d tix for the seat are back.</item>
     </plurals>
+    <!-- To a volunteer, when the team cancels the crew they help in. -->
+    <string name="srv_push_crew_cancelled_volunteer_body">The team stopped it. Nights you finished are paid.</string>
     <string name="srv_push_extended_title">%1$s runs longer</string>
     <!-- %1$s is the crew, %2$d how many nights more, %3$d the last night's number. -->
     <plurals name="srv_push_extended_body">
@@ -143,6 +145,13 @@
     <string name="srv_push_excused_body">The TestTrack team let you off that night. Nothing you owed then counts against you.</string>
     <string name="srv_push_seat_refused_title">%1$s could not go in</string>
     <string name="srv_push_seat_in_play_body">Play shows it to the testers group, so it counts toward the fifteen.</string>
+    <!-- The team started the crew while this app was still being checked. %1$s is the crew. -->
+    <string name="srv_push_started_without_body">%1$s was started before your app was checked.</string>
+    <!-- The same, with the seat price given back. %1$s is the crew, %2$d the tix. -->
+    <plurals name="srv_push_started_without_refunded_body">
+        <item quantity="one">%1$s was started before your app was checked. Your %2$d tix is back.</item>
+        <item quantity="other">%1$s was started before your app was checked. Your %2$d tix are back.</item>
+    </plurals>
 
     <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
     <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
@@ -168,6 +177,17 @@
         <item quantity="other">%1$d apps left today</item>
     </plurals>
     <string name="srv_push_apps_left_body">Open them before midnight so today counts.</string>
+    <!-- The evening reminder when missing tonight too takes the app out. %1$s is their app, %2$s the crew. -->
+    <string name="srv_push_apps_left_last_body">Open them before midnight, or %1$s leaves %2$s.</string>
+    <!-- The evening reminder to a volunteer, whom one miss puts out. %1$s is the crew. -->
+    <string name="srv_push_apps_left_spot_body">Open them before midnight, or your spot in %1$s opens again.</string>
+    <!-- In the evening, when Play feedback falls due tonight or tomorrow. %1$d is how many apps. -->
+    <plurals name="srv_push_feedback_due_title">
+        <item quantity="one">%1$d app needs your Play feedback</item>
+        <item quantity="other">%1$d apps need your Play feedback</item>
+    </plurals>
+    <!-- %1$d is the night of an app after which it needs the feedback first. -->
+    <string name="srv_push_feedback_due_body">Write it on Google Play from the crew\'s page. After night %1$d with an app, opening it does not count until your feedback is in.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_body">Two members installed it, so it counts toward the fifteen.</string>
@@ -182,6 +202,8 @@
     <string name="srv_push_reported_again_body">%1$s, night %2$d: %3$s</string>
     <string name="srv_push_needs_app_title">%1$s needs one more app</string>
     <string name="srv_push_needs_app_body">%1$s could not be installed and went back to its owner. The run starts when the crew is full again.</string>
+    <!-- The team took an app out of a full crew before its run. -->
+    <string name="srv_push_one_short_body">An app left the crew before the run. The run starts when the crew is full again.</string>
 
     <!-- ===== A crew fills. ===== -->
     <string name="srv_push_crew_full_title">%1$s is full</string>
@@ -224,6 +246,39 @@
     <string name="srv_push_ran_out_day_body">It sat unfinished for a day, so the slot went back.</string>
     <!-- %1$s is days ("4 days"), %2$s minutes ("5 minutes"). -->
     <string name="srv_push_ran_out_late_body">It wasn\'t sent within %1$s of your first %2$s, so the slot went back.</string>
+    <!-- Some hours before the time to answer a refusal is up. %1$s is the app. -->
+    <string name="srv_push_answer_ending_title">Answer the refusal of your review of %1$s</string>
+    <!-- The same, for an app with no name. -->
+    <string name="srv_push_answer_ending_title_unnamed">Answer the refusal of your review</string>
+    <!-- %1$d is the hours left to answer. -->
+    <plurals name="srv_push_answer_ending_body">
+        <item quantity="one">About %1$d hour left to answer. Then the TestTrack team decides.</item>
+        <item quantity="other">About %1$d hours left to answer. Then the TestTrack team decides.</item>
+    </plurals>
+    <!-- Some hours before a started, unfinished review runs out. %1$s is the app. -->
+    <string name="srv_push_review_ending_title">Your review of %1$s runs out soon</string>
+    <!-- The same, for an app with no name. -->
+    <string name="srv_push_review_ending_title_unnamed">Your review of the app runs out soon</string>
+    <!-- %1$d is the hours left to finish the review. -->
+    <plurals name="srv_push_review_ending_body">
+        <item quantity="one">About %1$d hour left to finish it. Then the slot goes back.</item>
+        <item quantity="other">About %1$d hours left to finish it. Then the slot goes back.</item>
+    </plurals>
+    <!-- When a live app's second visit opens. %1$s is the app. -->
+    <string name="srv_push_second_visit_title">Time for your second visit to %1$s</string>
+    <!-- The same, for an app with no name. -->
+    <string name="srv_push_second_visit_title_unnamed">Time for your second visit to the app</string>
+    <!-- Under the second visit title. -->
+    <string name="srv_push_second_visit_body">Open it again from TestTrack to carry on with your review.</string>
+    <!-- To the app's owner, some hours before an unchecked review accepts itself. %1$s is the app. -->
+    <string name="srv_push_accepts_soon_title">A review of %1$s is waiting for you</string>
+    <!-- The same, for an app with no name. -->
+    <string name="srv_push_accepts_soon_title_unnamed">A review of your app is waiting for you</string>
+    <!-- %1$d is the hours left to check it. -->
+    <plurals name="srv_push_accepts_soon_body">
+        <item quantity="one">It can accept itself in about %1$d hour. Check it before then.</item>
+        <item quantity="other">It can accept itself in about %1$d hours. Check it before then.</item>
+    </plurals>
     <string name="srv_push_ready_title">Your review of %1$s is ready to finish</string>
     <string name="srv_push_ready_title_unnamed">Your review of the app is ready to finish</string>
     <string name="srv_push_ready_body">Leave it on Google Play and send the screenshot.</string>
@@ -342,6 +397,13 @@
         <item quantity="other">%1$d tix from the TestTrack team</item>
     </plurals>
     <string name="srv_push_gift_body">They are in your balance now.</string>
+    <!-- The team took tix off this account by hand. %1$d is how many. -->
+    <plurals name="srv_push_tix_taken_title">
+        <item quantity="one">The TestTrack team took %1$d tix</item>
+        <item quantity="other">The TestTrack team took %1$d tix</item>
+    </plurals>
+    <!-- Under the title about tix taken. -->
+    <string name="srv_push_tix_taken_body">They are off your balance.</string>
 
     <!-- ===== Volunteers. ===== -->
     <string name="srv_push_bare_volunteer_title">No screenshots from you in %1$s</string>

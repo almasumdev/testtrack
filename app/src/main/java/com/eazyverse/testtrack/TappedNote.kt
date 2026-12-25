@@ -15,6 +15,9 @@ import com.eazyverse.testtrack.domain.tapTarget
 import com.eazyverse.testtrack.ui.CrewViewModel
 import kotlinx.coroutines.flow.first
 
+/** Opened again from Recents, Android hands back the intent of a note that was already followed. */
+internal val Intent.fromRecents: Boolean get() = flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+
 /** What a tapped notification asks for: a tab, each true until the shell has switched to it, or more. */
 class TappedNote {
     val crew = mutableStateOf(false)
@@ -24,8 +27,7 @@ class TappedNote {
     val target = mutableStateOf<TapTarget?>(null)
 
     fun read(intent: Intent?) {
-        // Opened again from Recents, Android hands back the intent of a note that was already followed.
-        if (intent == null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return
+        if (intent == null || intent.fromRecents) return
         if (intent.getBooleanExtra(EXTRA_OPEN_CREW, false)) crew.value = true
         if (intent.getBooleanExtra(EXTRA_OPEN_CIRCLE, false)) circle.value = true
         tapTarget(intent.getStringExtra(EXTRA_NOTE_KIND), intent.getStringExtra(EXTRA_NOTE_REF))?.let { target.value = it }
