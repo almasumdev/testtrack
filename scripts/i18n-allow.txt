@@ -60,3 +60,7 @@ ui/CrewMissingInstalls.kt | Lobby heading | a preview's name in Android Studio
 ui/CrewMissingInstalls.kt | Lobby heading, font 2 | a preview's name in Android Studio
 ui/CrewMissingInstalls.kt | Five missing, dark | a preview's name in Android Studio
 viewmodel/VolunteerViewModel.kt | Crew $number | stands in for the server's own crew name, which is shown as sent
+ui/ReviewModels.kt | General feedback on the app experience. | sent to the server and matched when read back
+ui/ReviewViewModel.kt | No review to keep it for | exception text nobody sees: the editor shows its own line
+viewmodel/ProofGate.kt | Review already sent | exception text nobody sees
+viewmodel/ProofGate.kt | Unreadable | exception text nobody sees

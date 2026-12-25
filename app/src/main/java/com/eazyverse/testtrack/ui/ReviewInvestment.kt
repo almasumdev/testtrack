@@ -38,6 +38,9 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Minus
 import com.composables.icons.lucide.Plus
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlin.math.roundToInt
 
@@ -69,12 +72,12 @@ internal fun AskCount(
     enabled: Boolean,
     onChange: (Int) -> Unit,
 ) {
-    SectionHeading("Reviews", oneLine = true, end = {
+    SectionHeading(tr(R.string.review_ask_count_heading), oneLine = true, end = {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            StepButton(Lucide.Minus, "Fewer reviews", enabled && reviews > FeedRules.MIN_REVIEWS) { onChange(reviews - 1) }
+            StepButton(Lucide.Minus, tr(R.string.review_ask_fewer), enabled && reviews > FeedRules.MIN_REVIEWS) { onChange(reviews - 1) }
             Text(
                 "$reviews",
                 Modifier.widthIn(min = 34.dp),
@@ -82,7 +85,7 @@ internal fun AskCount(
                 color = Tt.colors.text,
                 textAlign = TextAlign.Center,
             )
-            StepButton(Lucide.Plus, "More reviews", enabled && reviews < FeedRules.MAX_REVIEWS) { onChange(reviews + 1) }
+            StepButton(Lucide.Plus, tr(R.string.review_ask_more), enabled && reviews < FeedRules.MAX_REVIEWS) { onChange(reviews + 1) }
         }
     })
     Row(
@@ -142,7 +145,7 @@ private fun CountChip(
         modifier
             .height(36.dp)
             .choiceTile(chosen, enabled, RoundedCornerShape(percent = 50), fill = Color.Transparent, onClick = onClick)
-            .semantics { contentDescription = "$count reviews" },
+            .semantics { contentDescription = trn(R.plurals.common_reviews, count) },
         contentAlignment = Alignment.Center,
     ) {
         Text(
@@ -169,11 +172,11 @@ internal fun AskPay(
     val t = Tt.colors
     // The page's ticket, as the feed's: on the card colour and tipped back 12 degrees.
     val ticket = rememberTicketMark(t.card)
-    SectionHeading("Each review pays", end = {
+    SectionHeading(tr(R.string.review_ask_pay_heading), end = {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(ticket, null, Modifier.size(16.dp).rotate(-12f), tint = Color.Unspecified)
             Spacer(Modifier.width(6.dp))
-            Text("$reward tix", style = PayValue, color = t.accentInk)
+            Text(trn(R.plurals.common_tix, reward), style = PayValue, color = t.accentInk)
         }
     })
     Slider(
@@ -212,7 +215,7 @@ internal fun AskPay(
                 .reach(SliderReach)
                 .height(36.dp)
                 .then(if (enabled) Modifier else Modifier.alpha(DISABLED_ALPHA))
-                .semantics { contentDescription = "Tix each review pays" },
+                .semantics { contentDescription = tr(R.string.review_ask_pay_a11y) },
     )
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text("$least", style = EndLabel, color = t.text3)

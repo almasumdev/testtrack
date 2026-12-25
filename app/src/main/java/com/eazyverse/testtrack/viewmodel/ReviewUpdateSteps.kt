@@ -4,7 +4,9 @@ import android.app.Activity
 import android.content.Context
 import android.net.Uri
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.ProofStore
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.ui.ReviewJob
 import com.eazyverse.testtrack.ui.ReviewViewModel
@@ -67,10 +69,8 @@ private fun ReviewViewModel.closeUpdate(
 internal fun ReviewViewModel.leaveUpdateIfDone(next: ReviewJob) {
     if (!updateOpen || next.canUpdate) return
     app?.let { closeUpdate(it, next.review.id) } ?: run { updateOpen = false }
-    if (next.review.proofUpdatedAt == null) Snacks.info(ANSWERED_FIRST)
+    if (next.review.proofUpdatedAt == null) Snacks.info(tr(R.string.review_answered_first))
 }
-
-private const val ANSWERED_FIRST = "The developer answered first, so your update wasn't sent."
 
 /**
  * Send the new screenshot kept at this moment, with the note. The picture is the one kept inside
@@ -85,7 +85,7 @@ fun ReviewViewModel.sendUpdate(
     val current = job ?: return
     val id = current.review.id
     run(waits = true, onOffline = {
-        val saved = "You're offline. Your screenshot and note are saved."
+        val saved = tr(R.string.review_offline_saved)
         Snacks.show(Snack(saved, SnackTone.OFFLINE, sticky = true, key = ReviewViewModel.OFFLINE))
     }) {
         // A second tap queued behind the first one: by now it went, or the owner answered.
@@ -104,7 +104,7 @@ fun ReviewViewModel.sendUpdate(
             }
         if (sent == null) {
             proof = null
-            Snacks.error(ReviewViewModel.MISSING_SCREENSHOT)
+            Snacks.error(ReviewViewModel.missingScreenshot)
             return@run
         }
         // Sent: keep() closes the page and clears the draft.

@@ -4,6 +4,8 @@ import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Coins
@@ -12,10 +14,12 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Scale
 import com.composables.icons.lucide.Smartphone
 import com.composables.icons.lucide.Wallet
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.shownPhrase
+import com.eazyverse.testtrack.domain.tr
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -58,16 +62,20 @@ internal fun ReviewWaitThread(
                 review.written.takeIf { it.isNotBlank() }?.let { ThreadPart.Words(it) },
             )
         if (again || unproven) {
-            ThreadGroup(mine, side = ThreadSide.RIGHT, time = "First screenshot")
+            ThreadGroup(mine, side = ThreadSide.RIGHT, time = tr(R.string.review_thread_first))
             ThreadGroup(
-                listOf(ThreadPart.Words(ASKED_FOR_NEW)),
+                listOf(ThreadPart.Words(askedForNew)),
                 face = ThreadFace.APP,
                 app = developer,
                 time = ChatThread.clock(asked, hour24 = hour24),
             )
         } else {
             val label =
-                if (updated) stamped(sent, hour24, "First screenshot, sent") { "First screenshot, sent $it" } else sentAt(sent, hour24)
+                if (updated) {
+                    stamped(sent, hour24, R.string.review_thread_first_sent, R.string.review_thread_first_sent_at)
+                } else {
+                    sentAt(sent, hour24)
+                }
             ThreadGroup(mine, side = ThreadSide.RIGHT, sent = true, time = label)
         }
         if (updated) {
@@ -79,7 +87,7 @@ internal fun ReviewWaitThread(
                 ),
                 side = ThreadSide.RIGHT,
                 sent = true,
-                time = stamped(updatedAt, hour24, "Updated, sent") { "Updated, sent $it" },
+                time = stamped(updatedAt, hour24, R.string.review_thread_updated, R.string.review_thread_updated_at),
             )
         }
         if (again) {
@@ -88,7 +96,7 @@ internal fun ReviewWaitThread(
                 listOf(ThreadPart.Picture(review.recheckedRef, 110.dp, 150.dp)),
                 side = ThreadSide.RIGHT,
                 sent = true,
-                time = stamped(sent, hour24, "New, sent") { "New, sent $it" },
+                time = stamped(sent, hour24, R.string.review_thread_new, R.string.review_thread_new_at),
             )
         }
         // The refusal is only timed until the team decides: deciding moves the time it carries.
@@ -111,55 +119,53 @@ internal fun ReviewWaitThread(
         when (review.state) {
             "submitted" -> SubmittedNote(job)
             "disputed" -> {
-                val stake = "${FeedRules.STAKE} tix"
-                val next = strong("If the team sides with the developer, you are not paid and lose up to $stake.", stake)
+                val next = styledN(R.plurals.review_thread_stake, FeedRules.STAKE, b = strongInk())
                 val deciding = job.afterRefusal(now) is AfterRefusal.Deciding
                 ThreadNote(
-                    noteText(if (deciding) "Refused" else "Refused. You can answer once"),
+                    noteText(tr(if (deciding) R.string.review_thread_refused else R.string.review_thread_refused_answer)),
                     NoteTone.WARN,
                     Lucide.Scale,
                     more = next.takeUnless { deciding },
-                    moreTitle = "What happens next",
+                    moreTitle = tr(R.string.review_thread_next_title),
                 )
                 if (answer.isNotEmpty()) ThreadGroup(answer, side = ThreadSide.RIGHT, sent = true, time = answeredAt)
                 if (deciding) {
                     ThreadNote(
-                        noteText("The TestTrack team is deciding"),
+                        noteText(tr(R.string.review_thread_deciding)),
                         NoteTone.QUIET,
                         Lucide.Hourglass,
                         more = next,
-                        moreTitle = "What happens next",
+                        moreTitle = tr(R.string.review_thread_next_title),
                     )
                 }
             }
             "approved" -> {
                 if (refused) ThreadGroup(answer, side = ThreadSide.RIGHT, sent = true, time = answeredAt)
-                val paid = "+${job.reward} tix"
-                ThreadNote(noteText("Approved, $paid", paid), NoteTone.OK, Lucide.CircleCheck)
+                val paid = styledN(R.plurals.review_thread_approved, job.reward, b = NoteBold)
+                ThreadNote(paid, NoteTone.OK, Lucide.CircleCheck)
                 if (job.live) {
                     ThreadNote(
-                        noteText("Keep the app a few more days"),
+                        noteText(tr(R.string.review_thread_keep)),
                         NoteTone.QUIET,
                         Lucide.Smartphone,
-                        more = AnnotatedString("So your review counts on Google Play."),
-                        moreTitle = "Why keep it",
+                        more = AnnotatedString(tr(R.string.review_thread_keep_more)),
+                        moreTitle = tr(R.string.review_thread_keep_title),
                     )
                 }
             }
             "rejected" -> {
                 if (refused) ThreadGroup(answer, side = ThreadSide.RIGHT, sent = true, time = answeredAt)
-                val fee = "${FeedRules.STAKE} tix"
                 ThreadNote(
-                    noteText("Not paid"),
+                    noteText(tr(R.string.review_not_paid)),
                     NoteTone.BAD,
                     Lucide.Wallet,
                     more =
                         if (unproven) {
-                            AnnotatedString("No new screenshot came in time, so it was not paid.")
+                            AnnotatedString(tr(R.string.review_thread_no_new_shot))
                         } else {
-                            strong("The TestTrack team sided with the developer. The fee is up to $fee.", fee)
+                            styledN(R.plurals.review_thread_fee, FeedRules.STAKE, b = strongInk())
                         },
-                    moreTitle = "Why",
+                    moreTitle = tr(R.string.review_thread_why),
                 )
             }
         }
@@ -170,29 +176,28 @@ internal fun ReviewWaitThread(
 @Composable
 private fun SubmittedNote(job: ReviewJob) {
     if (job.noBox) {
-        val pays = "${job.reward} tix"
         ThreadNote(
-            noteText("Sent here, half pay"),
+            noteText(tr(R.string.review_thread_sent_half)),
             NoteTone.INFO,
             Lucide.Coins,
-            more = strong("Play showed you no review box, so it pays $pays.", pays),
-            moreTitle = "Half pay",
+            more = styledN(R.plurals.review_thread_half_more, job.reward, b = strongInk()),
+            moreTitle = tr(R.string.review_half_pay_title),
         )
     } else if (job.live) {
         ThreadNote(
-            "With the developer",
+            tr(R.string.review_thread_with_developer),
             NoteTone.QUIET,
             Lucide.Hourglass,
-            more = "They can accept it any time.",
-            moreTitle = "What happens now",
+            more = tr(R.string.review_thread_any_time),
+            moreTitle = tr(R.string.review_thread_now_title),
         )
     } else {
         ThreadNote(
-            "With the developer, up to a day",
+            tr(R.string.review_thread_with_developer_day),
             NoteTone.QUIET,
             Lucide.Hourglass,
-            more = "If they don't answer, it accepts itself.",
-            moreTitle = "What happens now",
+            more = tr(R.string.review_thread_accepts_itself),
+            moreTitle = tr(R.string.review_thread_now_title),
         )
     }
 }
@@ -211,15 +216,18 @@ private fun answerParts(
 private fun sentAt(
     at: Instant?,
     hour24: Boolean,
-): String = stamped(at, hour24, "Sent") { "Sent $it" }
+): String = stamped(at, hour24, R.string.review_thread_sent, R.string.review_thread_sent_at)
 
-/** [timed] with the time of [at] in it, or [bare] without a time. */
+/** The string [timed] with the time of [at] in it, or [bare] without a time. */
 private fun stamped(
     at: Instant?,
     hour24: Boolean,
-    bare: String,
-    timed: (String) -> String,
+    bare: Int,
+    timed: Int,
 ): String {
     val clock = ChatThread.clock(at, hour24 = hour24)
-    return if (clock.isBlank()) bare else timed(clock)
+    return if (clock.isBlank()) tr(bare) else tr(timed, clock)
 }
+
+/** The bold of a figure inside a one-line note, as [noteText] draws it. */
+internal val NoteBold = SpanStyle(fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum")

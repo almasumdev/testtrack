@@ -27,6 +27,8 @@ import com.composables.icons.lucide.MessageSquareText
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.Star
 import com.composables.icons.lucide.Type
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** The same star/written/detailed contract the developer selects on Ask for feedback. */
@@ -36,25 +38,20 @@ internal fun DeveloperAsks(job: ReviewJob) {
     val chars = maxOf(job.post.needsChars, job.review.needsChars, kind.chars)
     val type =
         when {
-            !job.live -> "Private feedback to the developer"
-            chars >= FeedRules.Feedback.DETAILED.chars -> "Star rating + detailed feedback"
-            chars > 0 -> "Star rating + written feedback"
-            else -> "Star rating only"
+            !job.live -> R.string.review_asks_private
+            chars >= FeedRules.Feedback.DETAILED.chars -> R.string.review_asks_detailed
+            chars > 0 -> R.string.review_asks_written
+            else -> R.string.review_asks_stars
         }
     val asked = job.post.ask.trim()
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
-        ReviewSectionTitle(Lucide.MessageCircleQuestion, "Developer asks")
-        ReviewIconLine(if (job.live) Lucide.Star else Lucide.Lock, Tone.QUIET, "$type.", listOf(type))
-        if (!job.live) {
-            ReviewIconLine(
-                Lucide.Pencil,
-                Tone.QUIET,
-                "Describe what worked and what needs improving.",
-                listOf("what worked", "what needs improving"),
-            )
+        ReviewSectionTitle(Lucide.MessageCircleQuestion, tr(R.string.review_asks_heading))
+        ReviewIconLine(if (job.live) Lucide.Star else Lucide.Lock, Tone.QUIET, strong(type))
+        if (!job.live) ReviewIconLine(Lucide.Pencil, Tone.QUIET, strong(R.string.review_asks_describe))
+        if (chars > 0) ReviewIconLine(Lucide.Type, Tone.QUIET, styledN(R.plurals.review_asks_min_chars, chars, b = strongInk()))
+        if (asked.isNotEmpty() && asked != GENERAL_ASK) {
+            ReviewIconLine(Lucide.MessageSquareText, Tone.QUIET, strong(R.string.review_asks_focus, asked))
         }
-        if (chars > 0) ReviewIconLine(Lucide.Type, Tone.QUIET, "At least $chars characters.", listOf("$chars characters"))
-        if (asked.isNotEmpty() && asked != GENERAL_ASK) ReviewIconLine(Lucide.MessageSquareText, Tone.QUIET, asked, lead = "Focus:")
     }
 }
 
@@ -76,12 +73,14 @@ internal fun ProveAsks(
     val ready = readyReview(job)
     if (asked == null && ready == null) return
     Column(Modifier.fillMaxWidth()) {
-        SmallHeading("The developer asks")
+        SmallHeading(tr(R.string.review_asks_bubbles_heading))
         Spacer(Modifier.height(10.dp))
         ThreadGroup(
             listOfNotNull(
                 asked?.let { ThreadPart.Words(it) },
-                ready?.let { ThreadPart.Words(it, footStart = "A ready review", footEnd = "Optional") },
+                ready?.let {
+                    ThreadPart.Words(it, footStart = tr(R.string.review_ready_label), footEnd = tr(R.string.review_ready_optional))
+                },
             ),
             face = ThreadFace.APP,
             app = developer,
@@ -101,7 +100,7 @@ internal fun ReviewLoading() {
     Column(
         Modifier
             .fillMaxWidth()
-            .semantics(mergeDescendants = true) { contentDescription = "Getting your review ready" },
+            .semantics(mergeDescendants = true) { contentDescription = tr(R.string.review_loading_a11y) },
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             repeat(ReviewSteps.size) {
@@ -136,7 +135,7 @@ internal fun ReviewLoading() {
 @Composable
 internal fun SelfShotLink(onClick: () -> Unit) {
     Text(
-        "I'll take the screenshot myself",
+        tr(R.string.review_self_shot),
         Modifier
             .clip(RoundedCornerShape(10.dp))
             .clickable(onClick = onClick)

@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.ImagePlus
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /*
  * The reviewer's answer to a refusal: they answer once with words, a screenshot, or both, from a
@@ -41,20 +43,20 @@ internal fun AnswerSheet(
     var picture by remember { mutableStateOf<Uri?>(null) }
     val pick = rememberImagePicker { uri -> if (uri != null) picture = uri }
     PickerSheet(
-        title = "Answer the developer",
+        title = tr(R.string.review_answer_title),
         onDismiss = onDismiss,
         skipHalf = true,
         fitMax = 0.9f,
         leading = { IconTile(Lucide.MessageSquare, 36.dp, corner = 12.dp, glyph = 18.dp, tint = Tone.ACCENT.ink()) },
     ) { close ->
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 18.dp)) {
-            InfoLine("You can answer once. The developer and the TestTrack team see it.")
+            InfoLine(tr(R.string.review_answer_once))
             Spacer(Modifier.height(18.dp))
             OutlinedField(
                 value = text,
                 onValueChange = { text = it.take(FeedRules.REFUSE_MAX) },
-                label = "Your answer",
-                placeholder = "My feedback was sent on Google Play.",
+                label = tr(R.string.review_answer_label),
+                placeholder = tr(R.string.review_answer_hint),
                 singleLine = false,
                 minLines = 3,
                 maxLines = 6,
@@ -64,15 +66,15 @@ internal fun AnswerSheet(
             Spacer(Modifier.height(6.dp))
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 RowPill(
-                    if (picture == null) "Add a screenshot" else "Change the screenshot",
+                    tr(if (picture == null) R.string.review_answer_add_picture else R.string.review_answer_change_picture),
                     PillKind.SOFT,
                     leading = Lucide.ImagePlus,
                     leadingSize = 15.dp,
                 ) { pick() }
-                if (picture != null) RowPill("Remove", PillKind.GHOST) { picture = null }
+                if (picture != null) RowPill(tr(R.string.common_remove), PillKind.GHOST) { picture = null }
             }
             Spacer(Modifier.height(16.dp))
-            Primary("Send answer", enabled = text.isNotBlank() || picture != null) {
+            Primary(tr(R.string.review_answer_send), enabled = text.isNotBlank() || picture != null) {
                 val words = text.trim()
                 val shot = picture
                 close { onSend(words, shot) }

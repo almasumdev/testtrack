@@ -37,6 +37,8 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.Smartphone
 import com.composables.icons.lucide.Star
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlin.math.roundToInt
 
@@ -116,12 +118,13 @@ private fun ReviewProgressCircle(
     val done = index < here
     Box(
         Modifier.size(48.dp).background(t.bg, CircleShape).semantics {
-            contentDescription = "Step ${index + 1}, ${stepShort(step, job)}, " +
+            val said =
                 when {
-                    done -> "complete"
-                    current -> "current"
-                    else -> "not started"
+                    done -> R.string.review_progress_done
+                    current -> R.string.review_progress_current
+                    else -> R.string.review_progress_not_started
                 }
+            contentDescription = tr(said, index + 1, stepShort(step, job))
         },
         contentAlignment = Alignment.Center,
     ) {
@@ -165,7 +168,7 @@ private fun ReviewProgressLabel(
 ) {
     val t = Tt.colors
     Text(
-        "${index + 1}. ${stepShort(step, job)}",
+        tr(R.string.review_progress_label, index + 1, stepShort(step, job)),
         Modifier.clearAndSetSemantics {},
         style = MaterialTheme.typography.labelMedium,
         fontWeight = if (index == here) FontWeight.SemiBold else FontWeight.Medium,

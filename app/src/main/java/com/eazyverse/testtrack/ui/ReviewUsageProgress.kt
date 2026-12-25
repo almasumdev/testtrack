@@ -33,9 +33,9 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 
@@ -95,7 +95,8 @@ internal fun ReviewUsageProgress(job: ReviewJob) {
                         }
                     }
                 }.clearAndSetSemantics {
-                    contentDescription = "App usage, ${usageLeftLabel(usedSeconds)} used, ${usageLeftLabel(job.secondsLeft)} remaining"
+                    contentDescription =
+                        tr(R.string.review_usage_a11y, usageLeftLabel(usedSeconds), usageLeftLabel(job.secondsLeft))
                     progressBarRangeInfo = ProgressBarRangeInfo(job.usedFraction, 0f..1f)
                 },
             contentAlignment = Alignment.Center,
@@ -107,25 +108,19 @@ internal fun ReviewUsageProgress(job: ReviewJob) {
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Text(
-                    buildAnnotatedString {
-                        withStyle(figure) { append(usageClock(usedSeconds)) }
-                        append(" used")
-                    },
+                    styled(R.string.review_usage_used, usageClock(usedSeconds), b = figure),
                     style = MaterialTheme.typography.bodySmall,
                     color = t.text2,
                 )
                 Text(
-                    buildAnnotatedString {
-                        withStyle(figure) { append(usageClock(job.secondsLeft)) }
-                        append(" left")
-                    },
+                    styled(R.string.review_usage_left, usageClock(job.secondsLeft), b = figure),
                     style = MaterialTheme.typography.labelLarge,
                     color = t.text,
                 )
             }
         }
         Text(
-            "${usageLeftLabel(totalSeconds)} of app use required",
+            tr(R.string.review_usage_required, usageLeftLabel(totalSeconds)),
             style = MaterialTheme.typography.bodySmall,
             color = t.text3,
         )

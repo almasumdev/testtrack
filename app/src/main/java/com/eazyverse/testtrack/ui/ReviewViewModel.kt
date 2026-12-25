@@ -10,12 +10,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.Device
 import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.ProofStore
 import com.eazyverse.testtrack.data.ReviewCaptureService
 import com.eazyverse.testtrack.data.ReviewClock
 import com.eazyverse.testtrack.data.ReviewKeep
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiPost
@@ -231,7 +233,7 @@ class ReviewViewModel : ViewModel() {
             offline = false
             val fingerprint = if (mine == null) Device.fingerprint(context) else null
             if (mine == null && fingerprint == null) {
-                failure = "This phone will not identify itself, so a review from it cannot count."
+                failure = tr(R.string.review_no_identity)
                 return@run
             }
             // Not taken yet: the page is a preview until Install is tapped (take), and the server
@@ -381,7 +383,8 @@ class ReviewViewModel : ViewModel() {
         val id = current.review.id
         // No message on success: the page itself turns into the sent screen.
         run(waits = true, onOffline = {
-            Snacks.show(Snack("You're offline. Your screenshot and note are saved.", SnackTone.OFFLINE, sticky = true, key = OFFLINE))
+            val saved = tr(R.string.review_offline_saved)
+            Snacks.show(Snack(saved, SnackTone.OFFLINE, sticky = true, key = OFFLINE))
         }) {
             // A second tap queued behind the first one: by now the review is sent or another one is open.
             if (job?.review?.id != id || job?.settled != false) return@run
@@ -397,7 +400,7 @@ class ReviewViewModel : ViewModel() {
                 }
             if (sent == null) {
                 proof = null
-                Snacks.error(MISSING_SCREENSHOT)
+                Snacks.error(missingScreenshot)
                 return@run
             }
             keep(current.copy(review = sent))
@@ -449,10 +452,10 @@ class ReviewViewModel : ViewModel() {
             } catch (e: Exception) {
                 // Reached us, but something on this side could not be read: not a lost connection.
                 Log.w("Review", "step failed", e)
-                val said = "Couldn't save your review. Try again in a moment."
+                val said = tr(R.string.review_save_failed)
                 when {
                     job == null -> failure = said
-                    quiet -> notice = "Couldn't refresh this review. Open it again to try once more."
+                    quiet -> notice = tr(R.string.review_refresh_failed)
                     else -> Snacks.error(said)
                 }
             } finally {
@@ -472,7 +475,7 @@ class ReviewViewModel : ViewModel() {
         const val OFFLINE = "review-offline"
 
         /** The kept screenshot was gone when it came to send. */
-        const val MISSING_SCREENSHOT = "Your screenshot is missing. Add it again."
+        val missingScreenshot: String get() = tr(R.string.review_missing_screenshot)
 
         /** How often a request with no free slot is read again while its page shows. */
         private const val FULL_CHECK_MS = 60_000L

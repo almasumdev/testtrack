@@ -22,12 +22,16 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.ShieldCheck
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -37,63 +41,53 @@ import com.eazyverse.testtrack.ui.theme.Tt
 @Composable
 internal fun ReviewStartRules(job: ReviewJob) {
     val within = if (job.live) FeedRules.LIVE_CLAIM_HOURS else FeedRules.CLAIM_HOURS
-    val useMinutes = ((job.review.neededMs + 59_999L) / 60_000L).coerceAtLeast(1)
-    val duration = "$useMinutes " + if (useMinutes == 1L) "minute" else "minutes"
+    val useMinutes = ((job.review.neededMs + 59_999L) / 60_000L).coerceAtLeast(1).toInt()
     var step = 0
     Column(
         Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(ReviewLineGap),
     ) {
-        ReviewSectionTitle(Lucide.ShieldCheck, "Before you start")
+        ReviewSectionTitle(Lucide.ShieldCheck, tr(R.string.review_rules_title))
         if (job.holdsSlot && !job.onPhone) {
-            val hold = "${FeedRules.HOLD_MINUTES / 60} hour"
-            ReviewStep(++step, "Install it from Google Play within $hold.", listOf(hold))
+            ReviewStep(++step, styledN(R.plurals.review_rules_hold, FeedRules.HOLD_MINUTES / 60, b = strongInk()))
         }
-        ReviewStep(++step, "Use the app for at least $duration.", listOf(duration))
+        ReviewStep(++step, styledN(R.plurals.review_rules_use, useMinutes, b = strongInk()))
         if (job.paced) {
-            val again = "${FeedRules.LIVE_AGAIN_HOURS} hours"
-            ReviewStep(++step, "Come back after $again for $duration more.", listOf(again, "$duration more"))
+            val again = trn(R.plurals.review_hours, FeedRules.LIVE_AGAIN_HOURS)
+            ReviewStep(++step, strong(R.string.review_rules_come_back, again, trn(R.plurals.review_minutes_more, useMinutes)))
         } else if (job.live) {
-            ReviewStep(
-                ++step,
-                "Return on another day, at least ${FeedRules.LIVE_RETURN_HOURS} hours later.",
-                listOf("another day", "${FeedRules.LIVE_RETURN_HOURS} hours"),
-            )
+            ReviewStep(++step, styledN(R.plurals.review_rules_another_day, FeedRules.LIVE_RETURN_HOURS, b = strongInk()))
         }
         if (job.live) {
-            val half = strong("No Play review box? Feedback sent here pays half the reward.", "half the reward")
-            val review = "5-star review"
-            val opens = "${FeedRules.LIVE_OPEN_HOURS} hours"
-            val body = if (job.paced) "After $opens, give a $review on Play." else "Give a $review on Play."
-            ReviewStep(++step, body, listOf(opens, review), half, "No Play review box")
+            val half = strong(R.string.review_rules_half)
+            val body =
+                if (job.paced) {
+                    styledN(R.plurals.review_rules_after_open, FeedRules.LIVE_OPEN_HOURS, b = strongInk())
+                } else {
+                    strong(R.string.review_rules_give_review)
+                }
+            ReviewStep(++step, body, half, tr(R.string.review_rules_half_title))
         } else {
-            ReviewStep(
-                ++step,
-                "Send useful private feedback to the developer.",
-                listOf("private feedback", "developer"),
-            )
+            ReviewStep(++step, strong(R.string.review_rules_private))
         }
         if (job.paced) {
-            val days = "${FeedRules.LIVE_FINISH_HOURS / 24} days"
-            ReviewStep(++step, "Send a screenshot within $days of your first use.", listOf(days))
+            ReviewStep(++step, styledN(R.plurals.review_rules_send_days, FeedRules.LIVE_FINISH_HOURS / 24, b = strongInk()))
         } else {
-            ReviewStep(++step, "Send a screenshot within $within hours of installation.", listOf("$within hours"))
+            ReviewStep(++step, styledN(R.plurals.review_rules_send_hours, within, b = strongInk()))
         }
         if (job.live) {
-            ReviewStep(++step, "Keep the app installed until the follow-up check.")
+            ReviewStep(++step, AnnotatedString(tr(R.string.review_rules_keep)))
         }
         Spacer(Modifier.height(4.dp))
         ReviewIconLine(
             Lucide.CircleCheck,
             Tone.OK,
-            "Earn ${job.post.reward} tix after approval.",
-            listOf("${job.post.reward} tix"),
+            styledN(R.plurals.review_rules_earn, job.post.reward, b = strongInk()),
         )
         ReviewIconLine(
             Lucide.TriangleAlert,
             Tone.BAD,
-            "Lost dispute: no reward, up to ${FeedRules.STAKE} tix off.",
-            listOf("no reward", "${FeedRules.STAKE} tix"),
+            styledN(R.plurals.review_rules_lost, FeedRules.STAKE, b = strongInk()),
         )
     }
 }
@@ -109,7 +103,7 @@ internal fun ReviewRulesAgreement(
     onAccepted: (Boolean) -> Unit,
 ) {
     val t = Tt.colors
-    val label = "I agree to the rules and this request."
+    val label = tr(R.string.review_rules_agree)
     val style = MaterialTheme.typography.bodyMedium
     // The first line's centre sits at the checkbox's centre (24dp down in the 48dp target).
     val firstLine = with(LocalDensity.current) { style.lineHeight.toDp() }

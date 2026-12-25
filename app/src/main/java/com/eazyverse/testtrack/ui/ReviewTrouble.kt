@@ -11,6 +11,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -29,12 +31,17 @@ internal fun ReviewRecoveryHelp(
 ) {
     val (prompt, label, action) =
         when {
-            job.updating && onCancelUpdate != null -> Triple("Changed your mind?", "Keep what I sent", onCancelUpdate)
-            job.canUpdate && onUpdate != null ->
-                Triple(if (job.live && !job.noBox) "Review not showing yet?" else "Wrong screenshot?", "Send an update", onUpdate)
-            job.canDrop && onDrop != null ->
-                Triple(if (job.held) "Don't want to wait?" else "Still can't install?", "Drop it", onDrop)
-            job.canGiveUp && onGiveUp != null -> Triple("Can't finish?", "Give up review", onGiveUp)
+            job.updating && onCancelUpdate != null ->
+                Triple(R.string.review_help_update_cancel_ask, R.string.review_help_update_cancel, onCancelUpdate)
+            job.canUpdate && onUpdate != null -> {
+                val ask = if (job.live && !job.noBox) R.string.review_help_update_ask_live else R.string.review_help_update_ask
+                Triple(ask, R.string.review_help_update, onUpdate)
+            }
+            job.canDrop && onDrop != null -> {
+                val ask = if (job.held) R.string.review_help_drop_ask_held else R.string.review_help_drop_ask
+                Triple(ask, R.string.review_help_drop, onDrop)
+            }
+            job.canGiveUp && onGiveUp != null -> Triple(R.string.review_help_giveup_ask, R.string.review_help_giveup, onGiveUp)
             else -> return
         }
     // Big text puts the way out under its question rather than squeezing both.
@@ -43,7 +50,7 @@ internal fun ReviewRecoveryHelp(
         horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(prompt, Modifier.align(Alignment.CenterVertically), style = tileStyle(13.5f, 18f, FontWeight.Normal), color = Tt.colors.text3)
-        InlineAction(label, enabled = !busy, underline = true, onClick = action)
+        Text(tr(prompt), Modifier.align(Alignment.CenterVertically), style = tileStyle(13.5f, 18f, FontWeight.Normal), color = Tt.colors.text3)
+        InlineAction(tr(label), enabled = !busy, underline = true, onClick = action)
     }
 }
