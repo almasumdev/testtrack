@@ -24,6 +24,7 @@ import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.UserPlus
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.firstWord
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.AppNights
 import com.eazyverse.testtrack.viewmodel.PrivateResults
@@ -93,7 +94,7 @@ fun PrivateTestersScreen(
     }
     removing?.let { tester ->
         val asked = tester.state == PrivateState.INVITED
-        val first = tester.name.substringBefore(' ')
+        val first = firstWord(tester.name, tester.nameKey)
         Ask(
             title =
                 if (asked) {

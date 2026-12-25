@@ -57,6 +57,8 @@ data class PrivateTest(
     val runDays: Int = 14,
     val openedToday: Boolean = false,
     val openedDays: Int = 0,
+    /** Set when [ownerName] is one the server gave itself. */
+    val ownerNameKey: String = "",
 ) {
     /** Whole days until the crew's run is over. */
     val daysLeft: Int get() = (runDays - day).coerceAtLeast(0)
@@ -88,6 +90,8 @@ data class PrivateTester(
     val day: Int = 0,
     val nights: List<PrivateNight> = emptyList(),
     val openedDays: Int = 0,
+    /** Set when [name] is one the server gave itself. */
+    val nameKey: String = "",
 ) {
     /** Opened it on their own night tonight. */
     val openedTonight: Boolean get() = nights.any { it.day == day && it.opened }
@@ -159,6 +163,7 @@ internal fun ApiMyPrivateTest.toTest() =
         icon = icon,
         notes = notes,
         ownerName = serverText(ownerName, ownerNameKey),
+        ownerNameKey = ownerNameKey,
         crewName = crewName,
         day = day,
         firstNight = firstNight,
@@ -172,6 +177,7 @@ internal fun ApiPrivateTester.toTester() =
         id = id,
         seatId = seatId,
         name = serverText(name, nameKey).ifBlank { email },
+        nameKey = nameKey,
         photo = photo,
         email = email,
         state = PrivateState.of(state),
