@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push notifications from the server. Keys start with srv_push_.
+     A name ending _title is a notification title: keep it under about 45 characters.
+     A name ending _body is the notification's text. -->
+<resources>
+
+    <!-- Under a notification heading that counts the messages: who wrote the newest, then its words. -->
+    <string name="srv_push_chat_named_line">%1$s：%2$s</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_push_chat_warning_title">クルーチャットについてのご注意</string>
+    <string name="srv_push_chat_warning_body">%1$sで送ったメッセージがチャットのルールに違反していました。ルールを守ってください。続くと投稿が停止されることがあります。</string>
+    <!-- %1$s is who wrote, %2$s the crew. -->
+    <string name="srv_push_chat_mention_title">%1$sさんが%2$sでメンション</string>
+    <string name="srv_push_chat_mention_title_developer">開発者が%1$sでメンション</string>
+    <string name="srv_push_chat_mention_title_deleted">削除されたアカウントが%1$sでメンション</string>
+    <string name="srv_push_chat_picture_body">%1$sさんが画像を送りました</string>
+    <string name="srv_push_chat_picture_body_developer">開発者が画像を送りました</string>
+    <string name="srv_push_chat_picture_body_deleted">削除されたアカウントが画像を送りました</string>
+    <plurals name="srv_push_chat_many_picture_body">
+        <item quantity="other">新着%1$d件。%2$sさんが画像を送りました</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_developer">
+        <item quantity="other">新着%1$d件。開発者が画像を送りました</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_deleted">
+        <item quantity="other">新着%1$d件。削除されたアカウントが画像を送りました</item>
+    </plurals>
+    <!-- %1$d is how many messages, %2$s who wrote the newest, %3$s its words. -->
+    <plurals name="srv_push_chat_many_body">
+        <item quantity="other">新着%1$d件。%2$s：%3$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_developer">
+        <item quantity="other">新着%1$d件。開発者：%2$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_deleted">
+        <item quantity="other">新着%1$d件。削除されたアカウント：%2$s</item>
+    </plurals>
+
+    <!-- ===== The team took down or put back an app or a request. ===== -->
+    <string name="srv_push_relisted_title">%1$sがCircleに再掲載されました</string>
+    <string name="srv_push_relisted_body">TestTrack運営が元に戻しました。テスターがまた引き受けられます。</string>
+    <string name="srv_push_app_taken_off_title">%1$sがTestTrackから外されました</string>
+    <string name="srv_push_app_taken_off_body">運営がマイアプリから削除しました。</string>
+    <plurals name="srv_push_app_taken_off_refunded_body">
+        <item quantity="other">運営がマイアプリから削除しました。%1$d tixが戻りました。</item>
+    </plurals>
+    <string name="srv_push_app_back_title">%1$sがマイアプリに戻りました</string>
+    <string name="srv_push_app_back_body">運営が元に戻しました。</string>
+    <string name="srv_push_app_removed_title">%1$sがマイアプリから削除されました</string>
+    <string name="srv_push_app_removed_body">運営が完全に削除しました。</string>
+    <string name="srv_push_request_down_title">%1$sの依頼が取り下げられました</string>
+    <string name="srv_push_request_down_body">運営がCircleから削除しました。</string>
+    <plurals name="srv_push_request_down_refunded_body">
+        <item quantity="other">運営がCircleから削除しました。未使用の%1$d tixが戻りました。</item>
+    </plurals>
+    <string name="srv_push_request_back_title">%1$sの依頼が元に戻りました</string>
+    <string name="srv_push_request_back_body">運営が元に戻しました。受付は締め切られたままです。</string>
+    <string name="srv_push_request_removed_title">%1$sの依頼が削除されました</string>
+    <string name="srv_push_request_removed_body">運営が完全に削除しました。</string>
+    <plurals name="srv_push_request_removed_refunded_body">
+        <item quantity="other">運営が完全に削除しました。未使用の%1$d tixが戻りました。</item>
+    </plurals>
+
+    <!-- ===== The team changed a crew or a seat. ===== -->
+    <string name="srv_push_crew_cancelled_title">%1$sは中止されました</string>
+    <string name="srv_push_crew_cancelled_body">運営がクルーを中止したため、アプリの参加も終了しました。</string>
+    <plurals name="srv_push_crew_cancelled_refunded_body">
+        <item quantity="other">運営がクルーを中止したため、アプリの参加も終了しました。参加費の%1$d tixは戻りました。</item>
+    </plurals>
+    <string name="srv_push_extended_title">%1$sの期間が延びました</string>
+    <!-- %1$s is the crew, %2$d how many nights more, %3$d the last night's number. -->
+    <plurals name="srv_push_extended_body">
+        <item quantity="other">%1$sは%2$d日延長され、%3$d日目で終了します。</item>
+    </plurals>
+    <string name="srv_push_seat_in_title">%1$sが%2$sに参加しました</string>
+    <string name="srv_push_placed_free_body">TestTrack運営が参加させました。tixはかかっていません。</string>
+    <plurals name="srv_push_placed_charged_body">
+        <item quantity="other">TestTrack運営が参加させました。参加費として%1$d tixを使いました。</item>
+    </plurals>
+    <string name="srv_push_placed_free_running_body">TestTrack運営が参加させました。tixはかかっていません。クルーはすでに進行中です。初日は%2$d日中%1$d日目で、現地時間の午前0時から始まります。それまでにほかのアプリをインストールしてください。</string>
+    <plurals name="srv_push_placed_charged_running_body">
+        <item quantity="other">TestTrack運営が参加させました。参加費として%1$d tixを使いました。クルーはすでに進行中です。初日は%3$d日中%2$d日目で、現地時間の午前0時から始まります。それまでにほかのアプリをインストールしてください。</item>
+    </plurals>
+    <string name="srv_push_moved_title">%1$sが%2$sに移りました</string>
+    <string name="srv_push_moved_same_body">TestTrack運営が%1$sから移しました。ほかに変更はありません。</string>
+    <string name="srv_push_moved_running_body">TestTrack運営が%1$sから移しました。クルーはすでに進行中です。初日は%3$d日中%2$d日目で、現地時間の午前0時から始まります。それまでにほかのアプリをインストールしてください。</string>
+    <string name="srv_push_moved_kept_running_body">TestTrack運営が%1$sから移しました。これまでの日の記録は残ります。新しいクルーはすでに進行中です。初日は%3$d日中%2$d日目で、現地時間の午前0時から始まります。それまでにほかのアプリをインストールしてください。</string>
+    <string name="srv_push_moved_kept_restarts_body">TestTrack運営が%1$sから移しました。これまでの日の記録は残ります。新しいクルーでは最初からのスタートです。</string>
+    <string name="srv_push_joined_title">%1$sが%2$sに参加しました</string>
+    <string name="srv_push_joined_body">TestTrack運営が途中から追加しました。今日のうちにインストールしてください。現地時間の%1$d日目から毎日開きます。</string>
+    <string name="srv_push_volunteer_out_title">%1$sから外れました</string>
+    <string name="srv_push_volunteer_removed_body">TestTrack運営がクルーから外しました。\n%1$s\n達成した日の分のtixは支払われます。</string>
+    <string name="srv_push_volunteer_removed_team_body">TestTrack運営がクルーから外しました。運営の判断によるものです。達成した日の分のtixは支払われます。</string>
+
+    <!-- ===== An app moved to another account. ===== -->
+    <string name="srv_push_account_moved_title">%1$sが別のアカウントに移りました</string>
+    <string name="srv_push_account_moved_body">TestTrack運営が移したため、マイアプリから外れました。このアプリのために開くものはもうありません。これまでの活動は記録に残ります。</string>
+    <plurals name="srv_push_account_moved_refunded_body">
+        <item quantity="other">TestTrack運営が移したため、マイアプリから外れました。このアプリのために開くものはもうありません。これまでの活動は記録に残ります。受付中の依頼は締め切られ、%1$d tixが戻りました。</item>
+    </plurals>
+    <string name="srv_push_yours_now_title">%1$sが自分のアプリになりました</string>
+    <string name="srv_push_yours_now_body">TestTrack運営がこのアカウントに移しました。</string>
+    <string name="srv_push_yours_now_crew_body">TestTrack運営がこのアカウントに移しました。%1$sに参加しているので、クルーのほかのアプリをインストールしてください。</string>
+    <string name="srv_push_yours_now_running_body">TestTrack運営がこのアカウントに移しました。今日からクルーのアプリを開いてください。今日は未達成にならず、明日からは通常どおり毎日です。</string>
+    <string name="srv_push_yours_now_crew_running_body">TestTrack運営がこのアカウントに移しました。%1$sに参加しているので、クルーのほかのアプリをインストールし、今日から開いてください。今日は未達成にならず、明日からは通常どおり毎日です。</string>
+
+    <!-- ===== Circle and crew: requests closed, apps put back, appeals. ===== -->
+    <string name="srv_push_request_closed_title">%1$sの依頼は締め切られました</string>
+    <string name="srv_push_request_closed_title_unnamed">アプリの依頼は締め切られました</string>
+    <string name="srv_push_request_closed_body">インストールは不要です。ペナルティはありません。</string>
+    <string name="srv_push_put_back_title">%1$sが%2$sに復帰しました</string>
+    <string name="srv_push_put_back_body">運営がアプリをクルーに戻し、警告も消えました。今日は自分もほかのメンバーも任意です。明日からは通常どおりです。</string>
+    <string name="srv_push_appeal_refused_title">%1$sは%2$sに復帰できません</string>
+    <string name="srv_push_appeal_refused_body">%1$s\n新しいクルーには今すぐ参加できます。</string>
+    <string name="srv_push_appeal_refused_team_body">TestTrack運営が確認した結果、アプリは復帰できません。新しいクルーには今すぐ参加できます。</string>
+    <string name="srv_push_crew_finished_title">%1$sが終了しました</string>
+    <string name="srv_push_appeal_closed_body">運営が回答する前に終了しました。新しいクルーには今すぐ参加できます。</string>
+
+    <!-- ===== During a crew's run. ===== -->
+    <string name="srv_push_update_title">%1$sに更新があります</string>
+    <plurals name="srv_push_update_body">
+        <item quantity="other">%1$d時間以内にGoogle Playで更新してください。それ以降、古いバージョンを開いてもカウントされません。</item>
+    </plurals>
+    <string name="srv_push_down_title">%1$sは今日は停止中です</string>
+    <string name="srv_push_down_body">開発者によると、今日は動作していません。開く必要はなく、未達成にもなりません。</string>
+    <string name="srv_push_excused_title">%2$sの%1$d日目は免除です</string>
+    <string name="srv_push_excused_body">TestTrack運営がその日を免除しました。開いていないアプリがあっても未達成にはなりません。</string>
+    <string name="srv_push_seat_refused_title">%1$sは参加できませんでした</string>
+    <string name="srv_push_seat_in_play_body">Playでテスターグループに表示されたため、15個のうちの1つとして参加が確定しました。</string>
+
+    <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
+    <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
+    <string name="srv_push_finished_refunded_body">%1$sすべてのアプリを開いたので、%2$sが戻りました。</string>
+    <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
+    <string name="srv_push_finished_claim_body">%1$sすべてのアプリを開きました。%2$sは「記録」で受け取れます。</string>
+    <plurals name="srv_push_finished_body">
+        <item quantity="other">%1$d日間の全日程が完了しました。「記録」で確認できます。</item>
+    </plurals>
+    <string name="srv_push_seat_left_title">%1$sが%2$sから外れました</string>
+    <string name="srv_push_left_missed_two_body">2日続けて未達成だったため、アプリがクルーから外れました。今後、メンバーがアプリを開くことはありません。</string>
+    <string name="srv_push_left_missed_and_bare_body">1日が未達成で、もう1日はスクリーンショットが届かなかったため、アプリがクルーから外れました。今後、メンバーがアプリを開くことはありません。</string>
+    <string name="srv_push_left_bare_body">スクリーンショットが届かなかったため、アプリがクルーから外れました。今後、メンバーがアプリを開くことはありません。</string>
+    <string name="srv_push_bare_day_title">%2$s：%1$d日目の画像が未着です</string>
+    <string name="srv_push_missed_day_title">%2$s：%1$d日目は未達成です</string>
+    <string name="srv_push_bare_day_body">%1$d日目のスクリーンショットが届いていません。今日の分を送らないと、%2$sがクルーから外れます。</string>
+    <!-- %1$d apps opened of %2$d owed. %3$s is the reader's app. -->
+    <string name="srv_push_missed_day_body">%2$d個中%1$d個しか開いていません。今日も未達成だと、%3$sがクルーから外れます。</string>
+    <string name="srv_push_missed_day_pictures_body">%2$d個中%1$d個しか開いていません。今日も未達成だと、%3$sがクルーから外れます。今日のスクリーンショットも送ってください。</string>
+    <plurals name="srv_push_apps_left_title">
+        <item quantity="other">今日はあと%1$d個です</item>
+    </plurals>
+    <string name="srv_push_apps_left_body">今日の分をカウントするには、午前0時までに開いてください。</string>
+
+    <!-- ===== Install checks and reports in a crew. ===== -->
+    <string name="srv_push_two_installed_body">メンバー2人がインストールできたため、15個のうちの1つとして参加が確定しました。</string>
+    <string name="srv_push_came_back_title">%1$sが差し戻されました</string>
+    <string name="srv_push_came_back_body">メンバー2人がインストールできませんでした。直してから、もう一度参加してください。</string>
+    <string name="srv_push_help_check_title">%1$sの確認にご協力ください</string>
+    <string name="srv_push_help_check_body">Playで確認できませんでした。インストールできましたか？　2件の回答で決まります。</string>
+    <string name="srv_push_reported_title">%1$sに報告がありました</string>
+    <string name="srv_push_reported_again_title">%1$sに再び報告がありました</string>
+    <!-- %1$s is the crew, %2$s the reason picked. -->
+    <string name="srv_push_reported_body">%1$s：%2$s</string>
+    <string name="srv_push_reported_again_body">%1$s、%2$d日目：%3$s</string>
+    <string name="srv_push_needs_app_title">%1$sはあと1個必要です</string>
+    <string name="srv_push_needs_app_body">%1$sはインストールできず、開発者に差し戻されました。もう一度満員になると始まります。</string>
+
+    <!-- ===== A crew fills. ===== -->
+    <string name="srv_push_crew_full_title">%1$sが満員になりました</string>
+    <plurals name="srv_push_crew_full_body">
+        <item quantity="other">1日目は現地時間の午前0時に始まります。それまでに、ほかの%1$d個のアプリをインストールしてください。</item>
+    </plurals>
+
+    <!-- ===== Reviews: answers and decisions. ===== -->
+    <string name="srv_push_answered_title">%1$s：テスターが回答しました</string>
+    <string name="srv_push_answered_title_unnamed">アプリのテスターが回答しました</string>
+    <string name="srv_push_answered_body">却下に対する回答が届きました。TestTrack運営が双方の内容を確認します。</string>
+    <string name="srv_push_accepted_after_title">%1$sのフィードバックが承認に変更</string>
+    <plurals name="srv_push_tix_yours_body">
+        <item quantity="other">+%1$d tixを獲得しました。</item>
+    </plurals>
+    <string name="srv_push_sided_with_you_title">運営があなたの主張を認めました</string>
+    <plurals name="srv_push_review_stands_body">
+        <item quantity="other">%1$sのフィードバックは有効です。+%2$d tixを獲得しました。</item>
+    </plurals>
+    <string name="srv_push_sided_with_reviewer_title">運営がテスターの主張を認めました</string>
+    <string name="srv_push_stands_fee_body">%1$sのフィードバックは有効です。手数料は、保留していたtixから差し引かれました。</string>
+    <string name="srv_push_stands_stake_back_body">%1$sのフィードバックは有効です。保留していたtixは戻りました。</string>
+    <string name="srv_push_sided_with_developer_title">運営が開発者の主張を認めました</string>
+    <string name="srv_push_not_paid_fee_body">%1$sのフィードバック報酬は支払われず、手数料がtixから差し引かれました。</string>
+    <string name="srv_push_not_paid_body">%1$sのフィードバック報酬は支払われませんでした。</string>
+    <string name="srv_push_refusal_stands_body">%1$sのフィードバックの却下が確定しました。保留していたtixは戻りました。</string>
+
+    <!-- ===== Reviews: waiting, running out and installs. ===== -->
+    <string name="srv_push_new_review_title">%1$sに新しいフィードバック</string>
+    <string name="srv_push_new_review_title_unnamed">アプリに新しいフィードバック</string>
+    <string name="srv_push_new_review_no_box_body">Playにレビュー欄が表示されなかったため、アプリ内で送られました。1日以内に確認してください。</string>
+    <string name="srv_push_new_review_live_body">1日以内にGoogle Playで確認してください。過ぎると自動で承認され、報酬が支払われます。</string>
+    <string name="srv_push_new_review_body">1日以内に確認してください。過ぎると自動で承認され、報酬が支払われます。</string>
+    <string name="srv_push_ran_out_title">%1$sのフィードバックが期限切れです</string>
+    <string name="srv_push_ran_out_title_unnamed">アプリのフィードバックが期限切れです</string>
+    <string name="srv_push_ran_out_three_days_body">3日以内に完了しなかったため、枠は解放されました。</string>
+    <string name="srv_push_ran_out_day_body">1日以内に完了しなかったため、枠は解放されました。</string>
+    <!-- %1$s is days ("4 days"), %2$s minutes ("5 minutes"). -->
+    <string name="srv_push_ran_out_late_body">最初に%2$s使ってから%1$s以内に送られなかったため、枠は解放されました。</string>
+    <string name="srv_push_ready_title">%1$sのフィードバックを完了できます</string>
+    <string name="srv_push_ready_title_unnamed">アプリのフィードバックを完了できます</string>
+    <string name="srv_push_ready_body">Google Playに書いて、スクリーンショットを送ってください。</string>
+    <string name="srv_push_uninstalled_title">テスターが%1$sを削除しました</string>
+    <string name="srv_push_uninstalled_title_unnamed">テスターがアプリを削除しました</string>
+    <string name="srv_push_uninstalled_body">フィードバックから1日以内にアンインストールされました。自動で承認される前に確認してください。</string>
+    <string name="srv_push_fixed_title">%1$sの問題が直りました</string>
+    <string name="srv_push_fixed_title_unnamed">アプリの問題が直りました</string>
+    <string name="srv_push_fixed_review_body">開発者が直したので、インストールできるはずです。フィードバックの画面を開いて続けてください。</string>
+    <string name="srv_push_fixed_circle_body">開発者が直したので、インストールできるはずです。Circleに再掲載されたので、よければもう一度お試しください。</string>
+    <string name="srv_push_hold_ended_title">%1$sのフィードバックを終了しました</string>
+    <string name="srv_push_hold_ended_title_unnamed">アプリのフィードバックを終了しました</string>
+    <string name="srv_push_hold_closed_body">開発者が依頼を締め切りました。ペナルティはありません。</string>
+    <plurals name="srv_push_hold_unfixed_body">
+        <item quantity="other">開発者が%1$d日以内に直さなかったためです。ペナルティはありません。</item>
+    </plurals>
+
+    <!-- ===== Invites. ===== -->
+    <plurals name="srv_push_invite_reward_title">
+        <item quantity="other">招待の報酬：%1$d tix</item>
+    </plurals>
+    <string name="srv_push_invite_reward_body">最初のクルーを終えたので、招待のtixが入りました。</string>
+    <string name="srv_push_invite_thanks_body">%1$sさんが最初のクルーを終えました。招待ありがとうございます。</string>
+    <string name="srv_push_invite_thanks_body_unnamed">招待した人が最初のクルーを終えました。招待ありがとうございます。</string>
+    <string name="srv_push_invite_joined_title">%1$sさんが招待から参加しました</string>
+    <string name="srv_push_invite_joined_title_unnamed">招待から新しい参加がありました</string>
+    <plurals name="srv_push_invite_both_body">
+        <item quantity="other">相手が最初のクルーを終えると、2人とも%1$d tixもらえます。</item>
+    </plurals>
+    <!-- %1$d is their tix, %2$d yours. -->
+    <plurals name="srv_push_invite_split_body">
+        <item quantity="other">相手が最初のクルーを終えると、相手は%1$d tix、あなたは%2$d tixもらえます。</item>
+    </plurals>
+
+    <!-- ===== Reviews: accepted, refused, problems installing. ===== -->
+    <string name="srv_push_review_accepted_title">%1$sのフィードバックが承認されました</string>
+    <string name="srv_push_review_refused_title">%1$sのフィードバックが却下されました</string>
+    <plurals name="srv_push_review_refused_body">
+        <item quantity="other">%1$d時間以内に回答できます。その後TestTrack運営が判断します。</item>
+    </plurals>
+    <string name="srv_push_self_accepted_title">%1$sのフィードバックを自動承認</string>
+    <string name="srv_push_self_accepted_title_unnamed">アプリのフィードバックを自動承認</string>
+    <plurals name="srv_push_self_accepted_body">
+        <item quantity="other">期限内に確認されなかったため、報酬の%1$d tixが支払われました。</item>
+    </plurals>
+    <string name="srv_push_cannot_install_title">%1$sをインストールできない人がいます</string>
+    <string name="srv_push_cannot_install_title_unnamed">アプリをインストールできない人がいます</string>
+    <!-- %1$s is the problem picked, %2$s what the tester wrote. -->
+    <string name="srv_push_cannot_install_note_body">%1$s：%2$s</string>
+    <!-- Only the problem picked. -->
+    <string name="srv_push_cannot_install_body">%1$s</string>
+    <string name="srv_push_cannot_install_list_body">%1$s。テスターのリストを確認してください。</string>
+    <string name="srv_push_paused_title">%1$sは停止中です</string>
+    <string name="srv_push_paused_title_unnamed">アプリは停止中です</string>
+    <plurals name="srv_push_paused_body">
+        <item quantity="other">テスター%1$d人がインストールできません。直して「直しました」をタップするまで、新しいテスターは引き受けられません。</item>
+    </plurals>
+
+    <!-- ===== Private testing. ===== -->
+    <string name="srv_push_stopped_testing_title">%1$sさんが%2$sのテストをやめました</string>
+    <string name="srv_push_stopped_testing_title_unnamed">%1$sさんがアプリのテストをやめました</string>
+    <string name="srv_push_not_testing_title">%1$sのテストが終了しました</string>
+    <string name="srv_push_not_testing_title_unnamed">アプリのテストが終了しました</string>
+    <string name="srv_push_ask_title">%1$sさんから%2$sのテストに招待</string>
+    <string name="srv_push_ask_title_unnamed">開発者から%1$sのテストに招待</string>
+    <string name="srv_push_ask_body">TestTrackを開いて、参加するか辞退するかを選んでください。</string>
+    <string name="srv_push_took_off_body">%1$sさんがテスターから外しました。</string>
+    <string name="srv_push_took_off_body_unnamed">開発者がテスターから外しました。</string>
+    <string name="srv_push_will_test_title">%1$sさんが%2$sをテストします</string>
+    <string name="srv_push_will_test_body">招待を受けてくれました。相手がアプリを開いた日を確認できます。</string>
+    <!-- %1$s is an email address. -->
+    <string name="srv_push_declined_title">%1$sが%2$sのテストを辞退</string>
+    <string name="srv_push_declined_body">テストには参加しません。このテスト期間中はもう招待できません。</string>
+    <string name="srv_push_tester_left_body">アプリを開いた日の記録は一覧に残ります。</string>
+
+    <!-- ===== Reports and new screenshots. ===== -->
+    <string name="srv_push_withdrawn_title">%1$sの報告が取り消されました</string>
+    <string name="srv_push_withdrawn_body">%1$s：メンバーが報告を取り消しました。</string>
+    <string name="srv_push_recheck_title">%1$sのレビューの撮り直し依頼</string>
+    <string name="srv_push_recheck_title_unnamed">アプリのレビューの撮り直し依頼</string>
+    <plurals name="srv_push_recheck_body">
+        <item quantity="other">開発者がGoogle Playでレビューを見つけられません。報酬を受け取るには、%1$d時間以内に新しいスクリーンショットを送ってください。</item>
+    </plurals>
+    <string name="srv_push_rechecked_title">%1$sのレビューの新しい画像</string>
+    <string name="srv_push_rechecked_title_unnamed">アプリのレビューの新しい画像</string>
+    <string name="srv_push_rechecked_body">Googleがレビューを一般には表示していない可能性があります。1日以内に確認してください。過ぎると自動で承認され、報酬が支払われます。</string>
+    <string name="srv_push_recheck_reminder_title">新しいスクリーンショットがまだです</string>
+    <plurals name="srv_push_recheck_reminder_body">
+        <item quantity="other">残り約%1$d時間です。TestTrackでフィードバックを開き、Google Playで撮り直してください。</item>
+    </plurals>
+    <string name="srv_push_unproven_owner_title">%1$sの撮り直し画像が届かず</string>
+    <string name="srv_push_unproven_owner_title_unnamed">アプリの撮り直し画像が届かず</string>
+    <string name="srv_push_unproven_owner_body">報酬は支払われず、保留していたtixが戻りました。枠はまた空いています。</string>
+    <string name="srv_push_unproven_title">フィードバック報酬は支払われません</string>
+    <string name="srv_push_unproven_body">開発者がPlayでレビューを見つけられず、期限内に新しいスクリーンショットも届きませんでした。</string>
+    <string name="srv_push_updated_title">%1$sの画像が更新されました</string>
+    <string name="srv_push_updated_title_unnamed">アプリの画像が更新されました</string>
+    <string name="srv_push_updated_body">テスターがレビューの新しいスクリーンショットを送りました。自動で承認される前に確認してください。</string>
+
+    <!-- ===== The team, and gifts. ===== -->
+    <string name="srv_push_taken_out_title">%1$sが%2$sから外されました</string>
+    <string name="srv_push_taken_out_body">運営がクルーから外しました。</string>
+    <string name="srv_push_request_stopped_title">%1$sのフィードバックが中止されました</string>
+    <string name="srv_push_request_stopped_body">運営が依頼を取り下げたため、フィードバックは終了しました。別のアプリを選んでください。</string>
+    <plurals name="srv_push_gift_title">
+        <item quantity="other">TestTrack運営から%1$d tix</item>
+    </plurals>
+    <string name="srv_push_gift_body">tix残高に追加されました。</string>
+
+    <!-- ===== Volunteers. ===== -->
+    <string name="srv_push_bare_volunteer_title">%1$s：画像が届いていません</string>
+    <string name="srv_push_bare_volunteer_body">昨日のスクリーンショットが届いていません。今日の分を送らないと、ボランティア枠がほかの人に開放されます。</string>
+    <string name="srv_push_volunteer_bare_body">%1$d日目までにスクリーンショットが届かなかったため、ボランティア枠はほかの人に開放されました。</string>
+    <string name="srv_push_volunteer_missed_body">%1$d日目に開いていないアプリがあったため、ボランティア枠はほかの人に開放されました。</string>
+    <string name="srv_push_volunteer_closed_title">%1$sのボランティア枠が終了</string>
+    <string name="srv_push_volunteer_closed_body">アプリがクルーに復帰しました。達成した日の分のtixは支払われます。</string>
+</resources>

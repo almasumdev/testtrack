@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TestTrack</string>
+    <!-- The testing control over the app being tested. -->
+    <string name="dock_wait">お待ちください</string>
+    <string name="dock_open_it">開く</string>
+    <string name="dock_next">次のアプリ</string>
+    <string name="dock_finish">終了</string>
+    <string name="dock_back">TestTrackに戻る</string>
+    <string name="dock_play">再開</string>
+    <string name="dock_pause">一時停止</string>
+    <string name="dock_cancel_run">中止</string>
+    <string name="dock_counted">カウント済み</string>
+    <string name="dock_has_sign_in">ログインあり</string>
+    <string name="dock_make_smaller">小さくする</string>
+    <string name="dock_away">離れています</string>
+    <string name="dock_come_back">戻ってください</string>
+    <string name="dock_come_back_to">%1$sに戻ってください</string>
+    <!-- A running crew's warning card. -->
+    <plurals name="crew_missing_installs">
+        <item quantity="other">未インストールのアプリが%1$d個あります</item>
+    </plurals>
+    <string name="crew_install">インストール</string>
+    <string name="crew_show_all">%1$d個すべて表示</string>
+    <string name="crew_show_fewer">閉じる</string>
+    <!-- A crew's Open all is locked. -->
+    <string name="crew_install_to_open_all">%1$d個入れると「すべて開く」が使えます</string>
+    <plurals name="crew_open_all_locked">
+        <item quantity="other">インストールすると「すべて開く」が使えます。インストールできないアプリは報告してください。</item>
+    </plurals>
+    <plurals name="crew_open_all_locked_volunteer">
+        <item quantity="other">インストールすると「すべて開く」が使えます。ほかのアプリは1つずつ開けます。</item>
+    </plurals>
+    <!-- The lobby's list to install. -->
+    <string name="crew_install_these">インストールするアプリ</string>
+    <string name="crew_not_installed">未インストール%1$d個</string>
+    <string name="crew_install_from_play">Playから入れるアプリ%1$d個</string>
+    <!-- The Open tab's volunteer list. -->
+    <string name="volunteer_load_failed">クルーを読み込めませんでした</string>
+    <string name="volunteer_load_failed_body">接続を確認して、もう一度お試しください</string>
+    <string name="volunteer_retry">再試行</string>
+    <string name="volunteer_none_body">今は空きのあるクルーがありません。しばらくしてからもう一度ご確認ください。</string>
+</resources>

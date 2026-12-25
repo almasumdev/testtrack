@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Headings over the parts of one crew's page. -->
+    <string name="lobby_heading_your_app">自分のアプリ</string>
+    <string name="lobby_heading_your_part">自分の担当</string>
+    <string name="lobby_heading_apps">アプリ</string>
+    <string name="lobby_heading_your_nights">自分の記録</string>
+    <string name="lobby_heading_does_it_install">インストールできますか？</string>
+
+    <!-- A finished crew's page, when it cannot be read. -->
+    <string name="lobby_record_load_failed">クルーを読み込めませんでした</string>
+
+    <!-- How many answers decide an app. -->
+    <plurals name="lobby_decides">
+        <item quantity="other">「はい」か「いいえ」が%1$d件集まると決まります。</item>
+    </plurals>
+    <string name="lobby_asked_why">Playで確認できなかったため、メンバーが判定します。</string>
+    <string name="lobby_asked_step_install">1. 各行からアプリをインストールします。</string>
+    <string name="lobby_asked_step_answer">2. 端末に入ると、動くかどうかを聞かれます。「はい」か「いいえ」で答えます。</string>
+    <string name="lobby_asked_step_wont">3. インストールできない場合は、行をタップして伝えます。</string>
+
+    <!-- The card at the top of a crew that has not started yet. -->
+    <string name="lobby_chip_filling">募集中、%2$d枠中%1$d</string>
+    <plurals name="lobby_more_and_starts">
+        <item quantity="other">あと%1$d個で開始</item>
+    </plurals>
+    <string name="lobby_filling_line">満員になった日の夜、現地時間の午前0時に始まります。ほかのアプリを今のうちにインストールしておけば、初日は開くだけです。</string>
+    <plurals name="lobby_meter_in">
+        <item quantity="other">参加済み%1$d個</item>
+    </plurals>
+    <plurals name="lobby_meter_checked">
+        <item quantity="other">確認中%1$d個</item>
+    </plurals>
+    <string name="lobby_meter_in_and_checked">%1$s、%2$s</string>
+    <plurals name="lobby_meter_seats">
+        <item quantity="other">%1$d枠</item>
+    </plurals>
+    <string name="lobby_chip_volunteer_from">%1$d日目からボランティア</string>
+    <string name="lobby_starts_in">開始まで%1$s</string>
+    <string name="lobby_starts_in_any_moment">まもなく開始</string>
+    <plurals name="lobby_volunteer_wait_line">
+        <item quantity="other">現地時間の午前0時までに%1$d個のアプリをインストールしてください。それまではカウントされません。</item>
+    </plurals>
+    <string name="lobby_you_join_night">%1$d日目から参加します</string>
+    <plurals name="lobby_nights_for_you">
+        <item quantity="other">参加は%1$d日間</item>
+    </plurals>
+    <string name="lobby_chip_joining_day">%1$d日目から参加</string>
+    <string name="lobby_joining_line">このクルーはすでに進行中です。あなたの初日は%1$d日目で、現地時間の午前0時から始まります。それまでにほかのアプリをインストールしておけば、未達成にはなりません。</string>
+    <string name="lobby_you_join_day">%1$d日目から参加します</string>
+    <plurals name="lobby_days_for_you">
+        <item quantity="other">参加は%1$d日間</item>
+    </plurals>
+    <string name="lobby_chip_full">満員、%2$d枠中%1$d</string>
+    <plurals name="lobby_full_line">
+        <item quantity="other">初日は現地時間の午前0時に始まります。それまでにほかの%1$d個をインストールしておけば、未達成にはなりません。</item>
+    </plurals>
+    <string name="lobby_everyone_in">全員揃いました</string>
+    <string name="lobby_day_one_midnight">初日は現地時間の午前0時から</string>
+
+    <!-- Your app's card before the start. -->
+    <string name="lobby_chip_checking">確認中</string>
+    <string name="lobby_chip_in">参加中</string>
+    <string name="lobby_app_checking">Playで確認できなかったため、メンバーが試しています。</string>
+    <string name="lobby_app_reported">Playではテスターグループに表示されていますが、メンバーから問題の報告がありました。</string>
+    <string name="lobby_app_shown_full">Playでテスターグループに表示されています。クルーが満員になったため、参加はこのまま確定です。</string>
+    <string name="lobby_app_shown">Playでテスターグループに表示されています。</string>
+    <string name="lobby_votes_so_far">今のところ「はい」%1$d件、「いいえ」%2$d件です。</string>
+    <string name="lobby_check_sign_in">ログインできるか確認してください。</string>
+    <string name="lobby_one_more_report">あと1件報告があると差し戻されます。ログインできるか確認してください。</string>
+    <string name="lobby_take_back_out">アプリを外す</string>
+    <string name="lobby_taking_out">外しています</string>
+    <plurals name="lobby_tix_come_back">
+        <item quantity="other">%1$d tixが全額戻ります。</item>
+    </plurals>
+    <plurals name="lobby_reports">
+        <item quantity="other">報告%1$d件</item>
+    </plurals>
+
+    <!-- Your app was sent back, or taken out, before the run. -->
+    <string name="lobby_chip_sent_back">差し戻し</string>
+    <string name="lobby_chip_taken_out">除外</string>
+    <string name="lobby_not_in_any_more">%1$sから外れました。</string>
+    <string name="lobby_team_took_app_out">TestTrack運営がアプリを外しました</string>
+    <string name="lobby_your_app_came_back">アプリが差し戻されました</string>
+    <string name="lobby_it_is_not_in">%1$sから外れました。</string>
+    <string name="lobby_came_back_before_run">開始前に差し戻されました。</string>
+    <string name="lobby_members_wrote">メンバーからの報告です。誰が書いたかは表示されません。</string>
+    <string name="lobby_put_in_again">もう一度クルーに入れる</string>
+    <string name="lobby_fix_then_put_in">直してからもう一度入れる</string>
+    <string name="lobby_fix_whats_wrong">問題を直してから、もう一度クルーに入れてください。</string>
+
+    <!-- What happened to the tix of a seat that left. -->
+    <plurals name="lobby_tix_are_back">
+        <item quantity="other">%1$d tixが戻りました。</item>
+    </plurals>
+    <plurals name="lobby_tix_on_way_back">
+        <item quantity="other">%1$d tixは返還手続き中です。</item>
+    </plurals>
+    <string name="lobby_placed_free">TestTrack運営が無料で参加させたアプリのため、戻るtixはありません。</string>
+    <plurals name="lobby_its_tix_refunded">
+        <item quantity="other">%1$d tixが返還されました。</item>
+    </plurals>
+    <string name="lobby_seats_kept">開始後は枠がそのまま残るため、tixは返還されません。</string>
+
+    <!-- A crew's card in the list of crews. -->
+    <string name="lobby_row_count_in">%2$d枠中%1$d</string>
+    <string name="lobby_row_taken_out">運営により除外</string>
+    <string name="lobby_row_needs_fix">アプリの修正が必要</string>
+    <string name="lobby_row_checking">メンバーが確認中</string>
+    <string name="lobby_row_starts_any_moment">まもなく開始</string>
+    <string name="lobby_row_seat_held">枠は確保されています</string>
+    <string name="lobby_row_votes">はい%1$d、いいえ%2$d</string>
+    <plurals name="lobby_row_check_reports">
+        <item quantity="other">報告を確認</item>
+    </plurals>
+    <string name="lobby_row_your_day">自分の%1$d日目</string>
+    <string name="lobby_row_at_midnight">午前0時に開始</string>
+    <plurals name="lobby_row_more_to_start">
+        <item quantity="other">あと%1$d個で開始</item>
+    </plurals>
+    <plurals name="lobby_row_tix_returned">
+        <item quantity="other">%1$d tix返還済み</item>
+    </plurals>
+    <string name="lobby_row_no_tix_charged">tixの支払いなし</string>
+    <string name="lobby_row_no_tix_returned">tixの返還なし</string>
+    <string name="lobby_row_see_refund">返還の詳細を見る</string>
+
+    <!-- Read out by TalkBack for the strip of app icons. -->
+    <plurals name="lobby_icons_confirmed">
+        <item quantity="other">確認済み%1$d個</item>
+    </plurals>
+    <plurals name="lobby_icons_checking">
+        <item quantity="other">確認中%1$d個</item>
+    </plurals>
+    <plurals name="lobby_icons_open">
+        <item quantity="other">空き%1$d枠</item>
+    </plurals>
+    <string name="lobby_icons_summary">%1$s、%2$s、%3$s。</string>
+    <string name="lobby_icons_your_dot">点が付いているのがあなたのアプリです。</string>
+
+    <!-- The line under an app's name in a crew's page. -->
+    <string name="lobby_owner_by">%1$sさん</string>
+    <string name="lobby_owner_by_sign_in">%1$sさん、[b]ログインあり[/b]</string>
+    <string name="lobby_owner_by_not_from_play">%1$sさん、Google Play版ではありません</string>
+    <string name="lobby_owner_by_votes">%1$sさん、「はい」%2$d件、「いいえ」%3$d件</string>
+    <string name="lobby_owner_by_sign_in_votes">%1$sさん、[b]ログインあり[/b]、「はい」%2$d件、「いいえ」%3$d件</string>
+    <string name="lobby_owner_by_on_phone">%1$sさん、インストール済み</string>
+    <string name="lobby_owner_by_yes_so_far">%1$sさん、今のところ「はい」%2$d件</string>
+    <string name="lobby_owner_by_sign_in_yes_so_far">%1$sさん、[b]ログインあり[/b]、今のところ「はい」%2$d件</string>
+    <string name="lobby_owner_by_nobody_answered">%1$sさん、まだ回答がありません</string>
+    <string name="lobby_owner_by_sign_in_nobody_answered">%1$sさん、[b]ログインあり[/b]、まだ回答がありません</string>
+    <string name="lobby_chip_reported">報告済み</string>
+    <string name="lobby_chip_being_checked">確認中</string>
+    <string name="lobby_chip_installed">インストール済み</string>
+    <string name="lobby_chip_said_yes">「はい」と回答</string>
+    <string name="lobby_chip_said_no">「いいえ」と回答</string>
+    <string name="lobby_button_it_installed">インストールできた</string>
+
+    <!-- The owner's private testers. -->
+    <string name="lobby_private_testers">招待テスター</string>
+    <string name="lobby_private_cancel_invite_title">%1$sさんへの招待を取り消しますか？</string>
+    <string name="lobby_private_remove_title">%1$sさんを削除しますか？</string>
+    <string name="lobby_private_ask_again">あとでまた招待できます。</string>
+    <string name="lobby_private_remove_body">%1$sさんは%2$sのテストを終了し、記録もこの一覧から消えます。</string>
+    <string name="lobby_private_cancel_invite">招待を取り消す</string>
+    <string name="lobby_private_keep">残す</string>
+    <string name="lobby_private_load_failed">招待テスターを読み込めませんでした</string>
+    <string name="lobby_private_none_title">招待テスターはまだいません</string>
+    <string name="lobby_private_none_body">TestTrackアカウントのメールアドレスで招待します。相手は好きなときに%1$sを開き、その記録を見られるのはあなただけです。</string>
+    <string name="lobby_private_add_tester">テスターを追加</string>
+    <string name="lobby_private_testers_heading">テスター</string>
+    <string name="lobby_private_only_you">見られるのはあなただけです。</string>
+    <string name="lobby_private_grid_note">参加していた日ごとの起動の有無</string>
+    <string name="lobby_private_ends_tonight">今日で%1$sが終わり、テストも終了します。</string>
+    <plurals name="lobby_private_ends_in">
+        <item quantity="other">あと%2$d日で%1$sが終わり、テストも終了します。</item>
+    </plurals>
+
+    <!-- The line on the way into private testers. -->
+    <plurals name="lobby_private_count_testing">
+        <item quantity="other">テスト中%1$d人</item>
+    </plurals>
+    <plurals name="lobby_private_count_invited">
+        <item quantity="other">招待中%1$d人</item>
+    </plurals>
+    <string name="lobby_private_counts_one">%1$s。見られるのはあなただけです。</string>
+    <string name="lobby_private_counts_two">%1$s、%2$s。見られるのはあなただけです。</string>
+    <string name="lobby_private_counts_none">メールアドレスで招待できます。見られるのはあなただけです。</string>
+
+    <!-- A tester's state, under their name. -->
+    <string name="lobby_tester_invited">招待中（未回答）</string>
+    <string name="lobby_tester_declined">招待を辞退しました</string>
+    <string name="lobby_tester_left">テストをやめました</string>
+    <string name="lobby_tester_ended">テスト終了</string>
+    <string name="lobby_tester_removed">削除済み</string>
+    <string name="lobby_opened_tonight">今日は起動済み</string>
+    <string name="lobby_not_opened_tonight">今日は未起動</string>
+    <string name="lobby_tester_nobody">テスト中の人はいません</string>
+    <string name="lobby_tester_opened_of">今日は%2$d人中%1$d人が起動</string>
+
+    <!-- The sheet that invites a tester by email. -->
+    <string name="lobby_add_title">招待テスターを追加</string>
+    <string name="lobby_add_until">%1$sの終了まで</string>
+    <string name="lobby_add_email">メールアドレス</string>
+    <string name="lobby_add_hint">TestTrackアカウントのメールアドレスを正確に入力してください。</string>
+    <string name="lobby_add_check_spelling">つづりを確認するか、相手にそのアドレスでTestTrackにログインしてもらってください。</string>
+    <string name="lobby_add_send">招待を送る</string>
+    <string name="lobby_add_chip_you">自分</string>
+    <string name="lobby_add_chip_testing">テスト中</string>
+    <string name="lobby_add_chip_declined">辞退</string>
+    <string name="lobby_add_already_tests">%1$sさんはすでにテスト中です。</string>
+    <string name="lobby_add_already_invited">%1$sさんは招待済みです。</string>
+
+    <!-- An invite to test someone's app. -->
+    <string name="lobby_invite_from">%1$sさんからの招待</string>
+    <string name="lobby_invite_row_line">%1$sをテスト。tixもルールもありません。</string>
+    <string name="lobby_invite_see">見る</string>
+    <string name="lobby_invite_title">%1$sをテストしますか？</string>
+    <string name="lobby_invite_subtitle_from">%1$sさんから</string>
+    <string name="lobby_invite_open_when">好きなときにTestTrackから開いてください。</string>
+    <string name="lobby_invite_only_owner">起動した日は[b]%1$sさんだけが見られます[/b]。</string>
+    <string name="lobby_invite_no_rules">tixもルールもなく、いつでもやめられます。</string>
+    <string name="lobby_invite_ends_when">%1$sの終了と同時に終わります。</string>
+    <string name="lobby_invite_decline">辞退する</string>
+    <string name="lobby_invite_accept">参加する</string>
+
+    <!-- Testing someone's app. -->
+    <string name="lobby_private_testing">招待テスト</string>
+    <string name="lobby_private_testing_note">tixもルールもありません。起動した記録は各アプリの開発者だけが見られます。</string>
+    <string name="lobby_band_starts_midnight">現地時間の午前0時に開始</string>
+    <string name="lobby_band_not_installed">未インストール</string>
+    <string name="lobby_tile_for_owner">%1$sさんのアプリ</string>
+    <string name="lobby_page_for_owner">%1$sさんの招待テスト</string>
+    <string name="lobby_page_gone_title">今はテストしていません</string>
+    <string name="lobby_page_gone_body">招待に回答済みか、テストが終了しています。</string>
+    <string name="lobby_page_open_app">%1$sを開く</string>
+    <string name="lobby_page_install_app">%1$sをインストール</string>
+    <string name="lobby_page_stop_title">%1$sのテストをやめますか？</string>
+    <string name="lobby_page_stop_body">起動した日の記録は%1$sさんに残ります。再開には新しい招待が必要です。</string>
+    <string name="lobby_page_stop">テストをやめる</string>
+    <string name="lobby_page_keep_testing">テストを続ける</string>
+    <string name="lobby_page_stopped">終了</string>
+    <string name="lobby_night_of">%2$d日中%1$d日目</string>
+    <plurals name="lobby_page_ends_in">
+        <item quantity="other">あと%1$d日で終了</item>
+    </plurals>
+    <string name="lobby_page_ends_tonight">今日で終了</string>
+    <plurals name="lobby_page_counts_after">
+        <item quantity="other">クルーと同じく、%1$d秒以上表示するとカウントされます。画像は撮りません。</item>
+    </plurals>
+    <string name="lobby_stopped_crew_ended">%1$sが終了し、テストも終了</string>
+    <string name="lobby_stopped_owner">%1$sさんのテストは終了</string>
+    <string name="lobby_stopped_crew_ended_sentence">%1$sが終了したため、テストも終了しました。</string>
+    <string name="lobby_stopped_owner_sentence">%1$sさんのテストは終了しました。</string>
+    <string name="lobby_opened_none">今日開くと%1$sさんに伝わります。ほかの人には見えません。</string>
+    <plurals name="lobby_opened_of">
+        <item quantity="other">%2$d日中%1$d日起動しました。記録を見られるのは%3$sさんだけです。</item>
+    </plurals>
+
+    <!-- Volunteers. -->
+    <string name="lobby_vol_heading">進行中のクルーでボランティア</string>
+    <string name="lobby_vol_no_app_needed">アプリ不要。1日[b]%1$s[/b]もらえます</string>
+    <plurals name="lobby_vol_spots">
+        <item quantity="other">空き%1$d枠</item>
+    </plurals>
+    <string name="lobby_vol_you_here">ここでボランティア中</string>
+    <plurals name="lobby_vol_up_to">
+        <item quantity="other">最大%1$d tix</item>
+    </plurals>
+    <string name="lobby_vol_button">ボランティア参加</string>
+    <string name="lobby_vol_no_spots">空きなし</string>
+
+    <!-- The sheet that takes a volunteer place. -->
+    <string name="lobby_join_title">%1$sでボランティア</string>
+    <string name="lobby_join_subtitle">%1$s、%2$s</string>
+    <plurals name="lobby_join_open_all">
+        <item quantity="other">[b]毎日%1$d個すべてのアプリを開きます[/b]。メンバーと同じ流れで、画像も撮ります。</item>
+    </plurals>
+    <plurals name="lobby_join_pay">
+        <item quantity="other">[b]1日達成するごとに%1$d tix。[/b]%2$s</item>
+    </plurals>
+    <plurals name="lobby_join_most">
+        <item quantity="other">このクルーでは最大%1$d tixです。</item>
+    </plurals>
+    <string name="lobby_join_miss">[b]1日でも未達成だとクルーから外れます。[/b]1つでも開き忘れると未達成です。</string>
+    <string name="lobby_join_chat">クルーとチャットできます。報告と投票はメンバーだけです。</string>
+    <string name="lobby_join_leave">いつでも抜けられます。獲得したtixはそのままです。</string>
+    <string name="lobby_join_first_night">初日は[b]%1$d日目[/b]で、現地時間の午前0時から始まります。それまでにアプリをインストールしてください。</string>
+
+    <!-- A volunteer's card while the crew runs. -->
+    <string name="lobby_vol_card_title">ボランティア参加中</string>
+    <plurals name="lobby_vol_card_pay">
+        <item quantity="other">1日達成するごとに%1$d tix</item>
+    </plurals>
+    <string name="lobby_vol_leave">抜ける</string>
+    <plurals name="lobby_vol_stat_nights_done">
+        <item quantity="other">日達成</item>
+    </plurals>
+    <plurals name="lobby_vol_stat_nights_to_go">
+        <item quantity="other">日残り</item>
+    </plurals>
+    <string name="lobby_vol_stat_earned">獲得</string>
+    <string name="lobby_vol_stat_earned_kept">獲得（確定）</string>
+
+    <!-- A volunteer's place that is over. -->
+    <string name="lobby_vol_out_chip">除外</string>
+    <string name="lobby_vol_out_title">%1$sから外れました</string>
+    <string name="lobby_vol_night_missed">%1$d日目が未達成でした。</string>
+    <string name="lobby_vol_a_night_missed">未達成の日がありました。</string>
+    <string name="lobby_vol_closed_chip">枠は終了</string>
+    <string name="lobby_vol_closed_title">%1$sのボランティア枠が終了しました</string>
+    <string name="lobby_vol_closed_line">アプリがクルーに復帰しました。達成した日の分のtixは支払われます。</string>
+    <string name="lobby_vol_removed_title">TestTrack運営により%1$sから外れました</string>
+    <string name="lobby_vol_left_chip">離脱</string>
+    <string name="lobby_vol_left_title">%1$sから抜けました</string>
+    <string name="lobby_vol_nights_paid">達成した日の分のtixは支払われます。</string>
+    <string name="lobby_vol_find_another">ほかのクルーを探す</string>
+    <string name="lobby_vol_one_miss">ボランティアは1日でも未達成だと外れるため、%1$sには戻れません。</string>
+    <string name="lobby_vol_not_again">%1$sにはもうボランティア参加できません。</string>
+    <string name="lobby_vol_tile_ended">ボランティアは終了しました</string>
+    <plurals name="lobby_vol_tile_paid">
+        <item quantity="other">ボランティア中、1日%1$d tix</item>
+    </plurals>
+
+    <!-- Finished volunteer places. -->
+    <string name="lobby_stint_out">クルーから外れました</string>
+    <string name="lobby_stint_removed">TestTrack運営により除外</string>
+    <string name="lobby_stint_released">アプリの復帰で枠が終了しました</string>
+    <string name="lobby_stint_done">最後までボランティア参加しました</string>
+    <string name="lobby_stint_left_early">初日の前に抜けました</string>
+    <string name="lobby_stint_left_after">%1$d日目のあとに抜けました</string>
+    <string name="lobby_stint_dates_same_month">%1$s～%2$s</string>
+    <string name="lobby_stint_dates">%1$s～%2$s</string>
+
+    <!-- Messages about taking a volunteer place. -->
+    <string name="lobby_vol_cant_now">今はボランティア参加できません。</string>
+    <string name="lobby_vol_no_phone_id">この端末は識別情報を取得できないため、ボランティア参加できません。</string>
+    <string name="lobby_vol_one_at_a_time">現在、ボランティア参加できるクルーは一度に1組です。</string>
+</resources>

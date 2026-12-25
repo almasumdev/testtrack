@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language_tag">ja</string>
+
+    <!-- Buttons and plain words. -->
+    <string name="common_try_again">もう一度試す</string>
+    <string name="common_retry">再試行</string>
+    <string name="common_install">インストール</string>
+    <string name="common_open">開く</string>
+    <string name="common_cancel">キャンセル</string>
+    <string name="common_remove">削除</string>
+    <string name="common_copy">コピー</string>
+    <string name="common_close">閉じる</string>
+    <string name="common_back">戻る</string>
+    <string name="common_loading">読み込み中</string>
+
+    <string name="crew_number">クルー%1$s</string>
+
+    <!-- Counts. -->
+    <plurals name="common_tix">
+        <item quantity="other">%1$d tix</item>
+    </plurals>
+    <plurals name="common_nights">
+        <item quantity="other">%1$d日間</item>
+    </plurals>
+    <plurals name="common_days">
+        <item quantity="other">%1$d日間</item>
+    </plurals>
+    <plurals name="common_apps">
+        <item quantity="other">%1$d個のアプリ</item>
+    </plurals>
+    <plurals name="common_crews">
+        <item quantity="other">%1$d組のクルー</item>
+    </plurals>
+    <plurals name="common_reviews">
+        <item quantity="other">フィードバック%1$d件</item>
+    </plurals>
+
+    <string name="common_list_pair">%1$sと%2$s</string>
+    <string name="common_list_sep">%1$s、%2$s</string>
+    <string name="common_list_end">%1$sと%2$s</string>
+    <string name="common_join_sentences">%1$s%2$s</string>
+
+    <!-- Date and clock patterns. -->
+    <string name="common_date_month_day">M月d日</string>
+    <string name="common_date_weekday">EEE</string>
+    <string name="common_date_weekday_full">EEEE</string>
+    <string name="common_date_weekday_month_day">M月d日（EEE）</string>
+    <string name="common_date_month_day_year">yyyy年M月d日</string>
+    <string name="common_date_month_year">yyyy年M月</string>
+    <string name="common_date_range_from">M月d日</string>
+    <string name="common_date_range_to">d日</string>
+    <string name="common_clock_12">a h:mm</string>
+    <string name="common_clock_24">H:mm</string>
+
+    <!-- Time left. -->
+    <string name="common_due_now">期限です</string>
+    <string name="common_time_days">%1$d日</string>
+    <string name="common_time_days_hours">%1$d日%2$d時間</string>
+    <string name="common_time_hours">%1$d時間</string>
+    <string name="common_time_minutes">%1$d分</string>
+    <string name="common_time_left">残り%1$s</string>
+    <string name="common_time_left_to_answer">回答期限まで%1$s</string>
+
+    <!-- Days by name. -->
+    <string name="common_today">今日</string>
+    <string name="common_yesterday">昨日</string>
+    <string name="common_day_at_time">%1$s %2$s</string>
+    <string name="common_day_at_time_caps">%1$s %2$s</string>
+
+    <!-- A moment still to come. -->
+    <string name="common_when_today">今日の%1$s</string>
+    <string name="common_when_tomorrow">明日の%1$s</string>
+    <string name="common_when_day">%1$sの%2$s</string>
+    <string name="common_when_time">%1$s</string>
+    <string name="common_when_today_short">今日%1$s</string>
+    <string name="common_when_tomorrow_short">明日%1$s</string>
+    <string name="common_when_day_short">%1$s曜 %2$s</string>
+
+    <!-- The fixed reasons a member picks. -->
+    <string name="common_reason_no_review">Google Playにレビューがない</string>
+    <string name="common_reason_wrong_screenshot">スクリーンショットが別のもの</string>
+    <string name="common_reason_text_differs">文章がPlayの内容と違う</string>
+    <string name="common_reason_text_weak">文章が短すぎるか、内容と関係ない</string>
+    <string name="common_reason_wont_install">Playからインストールできない</string>
+    <string name="common_reason_unavailable">Playで利用できないと表示される</string>
+    <string name="common_reason_empty_link">テスター用リンクに何も表示されない</string>
+    <string name="common_reason_old_android">新しいAndroidが必要</string>
+    <string name="common_reason_crashes">起動するとクラッシュする</string>
+    <string name="common_reason_sign_in">ログイン情報が使えない</string>
+    <string name="common_reason_freezes">固まる、または読み込みが終わらない</string>
+    <string name="common_reason_wrong_app">掲載されていたアプリと違う</string>
+    <string name="common_reason_other">その他</string>
+    <string name="common_reason_with_note">%1$s：%2$s</string>
+    <string name="common_reason_then">%1$s。%2$s</string>
+</resources>

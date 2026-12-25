@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App shell. -->
+    <string name="sys_ok">OK</string>
+    <string name="sys_account_deleted_title">このアカウントは削除されました</string>
+    <string name="sys_account_deleted_body">復元するには、サポートにご連絡ください。</string>
+    <string name="sys_not_configured">未設定です。local.properties.exampleをlocal.propertiesにコピーし、キーを入力してから再ビルドしてください。</string>
+    <string name="sys_request_on_circle">依頼がCircleに掲載されました。</string>
+
+    <!-- Sign-in sheet: titles. -->
+    <string name="sys_signin_start_title">TestTrackにログイン</string>
+    <string name="sys_signin_working_title">ログイン中</string>
+    <string name="sys_signin_cancelled_title">ログインがキャンセルされました</string>
+    <string name="sys_signin_offline_title">インターネットに接続されていません</string>
+    <string name="sys_signin_no_account_title">Googleアカウントが見つかりません</string>
+    <string name="sys_signin_failed_title">ログインできませんでした</string>
+    <string name="sys_signin_done_title">ログインしました</string>
+
+    <!-- Sign-in sheet: lines and buttons. -->
+    <string name="sys_signin_start_why">クルー、アプリ、tixはアカウントに保存されるので、どの端末でログインしても使えます。</string>
+    <string name="sys_continue_google">Googleで続行</string>
+    <string name="sys_signin_testers_note">Google PlayはGoogleアカウントでテスターを管理します。</string>
+    <string name="sys_signin_working_why">数秒かかります。</string>
+    <string name="sys_signin_cancelled_why">もう一度試すか、このまま見て回れます。</string>
+    <string name="sys_signin_keep_looking">このまま見て回る</string>
+    <string name="sys_signin_offline_why">ログインにはインターネットが必要です。Wi-Fiかモバイルデータを確認して、もう一度お試しください。</string>
+    <string name="sys_signin_no_account_why">この端末にGoogleアカウントを追加してから、もう一度お試しください。</string>
+    <string name="sys_signin_add_account">Googleアカウントを追加</string>
+    <string name="sys_signin_failed_default">ログインできませんでした。アカウントに問題はありません。少し待ってからもう一度お試しください。</string>
+    <string name="sys_signin_unreachable">今はTestTrackに接続できません。少し待ってからもう一度お試しください。</string>
+    <string name="sys_signin_google_silent">Googleから応答がありません。最近使ったアプリからTestTrackを閉じ、開き直して「Googleで続行」をタップしてください。繰り返す場合は端末を再起動してください。アカウントに問題はありません。</string>
+
+    <!-- Sign-in sheet: cards shown once. -->
+    <string name="sys_starter_title">初回tixは使用済みです</string>
+    <plurals name="sys_starter_body">
+        <item quantity="other">初回の%1$d tixは端末ごとに1回だけで、この端末ではすでに使われています。0から始めて、ほかのアプリにフィードバックしてtixを貯めます。</item>
+    </plurals>
+    <string name="sys_invited_title">招待されました</string>
+    <plurals name="sys_invited_body">
+        <item quantity="other">最初のクルーを終えると%1$d tixもらえます。</item>
+    </plurals>
+
+    <!-- Sign-in sheet: title and reason for each place. -->
+    <string name="sys_reason_feedback_title">ログインしてフィードバックを依頼</string>
+    <string name="sys_reason_feedback_why">フィードバックの依頼は自分のアプリについて行い、tixで支払うため、先にログインが必要です。</string>
+    <string name="sys_reason_review_title">ログインしてフィードバックする</string>
+    <string name="sys_reason_review_why">フィードバックを完了するたびにtixがもらえ、アカウントに残ります。Circleはログインしなくても見られます。</string>
+    <string name="sys_reason_waiting_title">ログインして確認待ちを表示</string>
+    <string name="sys_reason_waiting_why">ここには自分のアプリのフィードバックが表示されます。Circleのほかの部分はログインしなくても見られます。</string>
+    <string name="sys_reason_crew_title">ログインしてクルーに参加</string>
+    <string name="sys_reason_crew_why">参加枠、毎日開くアプリ、終了したクルーは、すべてアカウントに紐づきます。「募集中」タブはログインしなくても見られます。</string>
+    <string name="sys_reason_apps_title">ログインしてアプリを表示</string>
+    <string name="sys_reason_apps_why">ここには追加したアプリとテストの状況が表示されます。ほかの部分はログインしなくても見られます。</string>
+    <string name="sys_reason_record_title">ログインして記録を表示</string>
+    <string name="sys_reason_record_why">ここにはレベル、tix、これまでの活動が表示されます。ほかの部分はログインしなくても見られます。</string>
+    <string name="sys_reason_add_title">ログインしてアプリを追加</string>
+    <string name="sys_reason_add_why">追加したアプリはアカウントに紐づくため、先にログインが必要です。</string>
+
+    <!-- Row above the crew tabs while notifications are off. -->
+    <string name="sys_remind_turn_on_title">リマインダーをオン</string>
+    <string name="sys_remind_turn_on_why">夜8時に未起動のアプリがあれば通知</string>
+    <string name="sys_remind_turn_on">オン</string>
+    <string name="sys_remind_off_title">リマインダーはオフです</string>
+    <string name="sys_remind_off_why">Androidの設定でオフ</string>
+    <string name="sys_remind_settings">設定</string>
+
+    <!-- Testers group sheet: titles. -->
+    <string name="sys_group_title_checking">テスターグループを確認中</string>
+    <string name="sys_group_title_join">テスターグループに参加</string>
+    <string name="sys_group_title_joined">テスターグループに参加済みです</string>
+    <string name="sys_group_title_still_out">まだグループに参加していません</string>
+    <string name="sys_group_title_failed">グループを確認できませんでした</string>
+
+    <!-- Testers group sheet: lines. -->
+    <string name="sys_group_checking_why">フィードバックとクルーテストに必要です。数秒かかります。</string>
+    <string name="sys_group_join_why">各アプリの開発者は、このグループにクローズドテストを公開しています。一度参加すれば、Playからインストールできます。</string>
+    <string name="sys_group_joined_why">フィードバックとクルーテストが使えます。</string>
+    <string name="sys_group_still_out_why">「グループに参加」をタップしたあと、Googleに反映されるまで1～2分かかることがあります。それでも未参加の場合は、次の2点を確認してください。</string>
+    <string name="sys_group_still_in">すでに参加していれば、参加したままです。</string>
+
+    <!-- Testers group sheet: the account row. -->
+    <string name="sys_group_this_account">このGoogleアカウント</string>
+    <string name="sys_group_status_checking">確認中</string>
+    <string name="sys_group_status_out">グループ未参加</string>
+    <string name="sys_group_status_in">テスターグループ参加済み</string>
+    <string name="sys_group_status_checked">たった今確認</string>
+    <string name="sys_group_status_failed">確認できませんでした</string>
+
+    <!-- Testers group sheet: buttons. -->
+    <string name="sys_not_now">後で</string>
+    <string name="sys_group_button_checking">確認中</string>
+    <string name="sys_group_open">グループを開く</string>
+    <string name="sys_group_already_joined">参加済みです</string>
+    <string name="sys_group_check_again">再確認</string>
+    <string name="sys_group_open_again">グループをもう一度開く</string>
+
+    <!-- Testers group sheet: steps. -->
+    <string name="sys_group_step_open">このアカウントでグループを開く</string>
+    <string name="sys_group_step_join">[b]グループに参加[/b]をタップ</string>
+    <string name="sys_group_step_join_note">参加後に「投稿を表示できない」と出ることがありますが、正常です。参加できています。</string>
+    <string name="sys_group_step_return">ここに戻ると、もう一度確認します</string>
+    <string name="sys_group_hint_account">別のアカウントが表示されましたか？</string>
+    <string name="sys_group_hint_account_answer">上部でこのアカウントに切り替えてから参加してください</string>
+
+    <!-- Testers group check: why it failed. -->
+    <string name="sys_group_offline">テスターグループを確認できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="sys_group_check_failed">テスターグループを確認できませんでした。もう一度お試しください。</string>
+
+    <!-- Full page: how to add the testers group in Play Console. -->
+    <string name="sys_howto_title">テスターグループを追加</string>
+    <string name="sys_howto_step_open">Play Consoleで「クローズド テスト」を開く</string>
+    <string name="sys_howto_step_track">「トラックを管理」から「テスター」タブを開く</string>
+    <string name="sys_howto_step_paste">「Google グループ」を選び、アドレスを貼り付けて保存</string>
+    <string name="sys_howto_step_rollout">そのトラックにリリースを公開</string>
+    <string name="sys_howto_zoom">ピンチかダブルタップで拡大</string>
+
+    <!-- The screen an emulator gets. -->
+    <string name="sys_emulator_robot">実機が必要です</string>
+    <string name="sys_emulator_title">TestTrackは実機で使ってください</string>
+    <string name="sys_emulator_body">テスターは実機を使う本物の人である必要があるため、TestTrackはエミュレーターでは動きません。</string>
+    <string name="sys_emulator_tell_us">実機をお使いですか？　お知らせください</string>
+
+    <!-- Error lines. -->
+    <string name="sys_error_generic">うまくいきませんでした。少し待ってからもう一度お試しください。</string>
+    <string name="sys_error_server_unreachable">サーバーに接続できませんでした。少し待ってからもう一度お試しください。</string>
+    <string name="sys_error_session_ended">ログインの有効期限が切れました。もう一度ログインしてください。</string>
+
+    <!-- Chat notifications. -->
+    <string name="sys_chat_channel">クルーチャット</string>
+    <string name="sys_chat_channel_about">クルーのチャットの新着メッセージ。</string>
+    <string name="sys_chat_mentions_channel">クルーチャットのメンション</string>
+    <string name="sys_chat_mentions_channel_about">クルーチャットで自分がメンションされたとき。</string>
+    <plurals name="sys_chat_new_in">
+        <item quantity="other">%2$sに新着%1$d件</item>
+    </plurals>
+    <string name="sys_chat_sent_picture">%1$sさんが画像を送りました</string>
+
+    <!-- Feedback notifications. -->
+    <string name="sys_feedback_channel">フィードバック</string>
+    <string name="sys_feedback_channel_about">確認待ちのフィードバックと、自分のフィードバックの承認や却下。</string>
+    <string name="sys_feedback_new_review">%1$sに新しいフィードバック</string>
+    <string name="sys_feedback_new_review_yours">アプリに新しいフィードバック</string>
+    <string name="sys_feedback_sent_theirs">%1$sさんがフィードバックを送りました。</string>
+    <string name="sys_feedback_sent_theirs_unnamed">テスターがフィードバックを送りました。</string>
+    <string name="sys_feedback_check_on_play">Google Playで確認してください。確認しない場合は、数日後に自動で承認されます。</string>
+    <string name="sys_feedback_accepts_in_day">確認しない場合は、1日後に自動で承認されます。</string>
+    <string name="sys_feedback_soon_title">%1$sのフィードバックがまもなく自動承認されます</string>
+    <string name="sys_feedback_soon_title_yours">アプリのフィードバックがまもなく自動承認されます</string>
+    <string name="sys_feedback_soon_body">約%1$d時間後に承認され、報酬が支払われます。問題があれば今すぐ確認してください。</string>
+
+    <!-- Notifications to a reviewer. -->
+    <string name="sys_feedback_accepted">%1$sのフィードバックが承認されました</string>
+    <string name="sys_feedback_accepted_unnamed">アプリのフィードバックが承認されました</string>
+    <plurals name="sys_feedback_tix_yours">
+        <item quantity="other">+%1$d tixを獲得しました。</item>
+    </plurals>
+    <string name="sys_feedback_refused">%1$sのフィードバックが却下されました</string>
+    <string name="sys_feedback_refused_unnamed">アプリのフィードバックが却下されました</string>
+    <string name="sys_feedback_answer_left">回答期限まで%1$sです。</string>
+    <string name="sys_feedback_answer_once">回答は1回できます。</string>
+    <string name="sys_feedback_then_team">その後TestTrack運営が判断します。</string>
+    <string name="sys_feedback_team_deciding">TestTrack運営が判断中です。</string>
+    <string name="sys_feedback_unpaid">%1$sのフィードバック報酬は支払われませんでした</string>
+    <string name="sys_feedback_unpaid_unnamed">アプリのフィードバック報酬は支払われませんでした</string>
+    <string name="sys_feedback_no_screenshot">期限内に新しいスクリーンショットが届きませんでした。</string>
+    <string name="sys_feedback_sided">TestTrack運営が開発者の主張を認めました</string>
+    <string name="sys_feedback_unpaid_line">%1$sのフィードバック報酬は支払われませんでした。</string>
+    <string name="sys_feedback_unpaid_line_unnamed">アプリのフィードバック報酬は支払われませんでした。</string>
+    <string name="sys_feedback_ran_out">%1$sのフィードバックが期限切れになりました</string>
+    <string name="sys_feedback_ran_out_unnamed">アプリのフィードバックが期限切れになりました</string>
+    <string name="sys_feedback_ran_out_visit">最初の起動から4日以内に送られなかったため、枠は解放されました。</string>
+    <string name="sys_feedback_ran_out_three_days">3日以内に完了しなかったため、枠は解放されました。</string>
+    <string name="sys_feedback_ran_out_day">1日以内に完了しなかったため、枠は解放されました。</string>
+
+    <!-- Held review slot ending. -->
+    <string name="sys_hold_title">%1$sのインストール期限まであと10分</string>
+    <string name="sys_hold_body">過ぎると枠はほかの人に渡る可能性があります。</string>
+
+    <!-- Crew notifications. -->
+    <string name="sys_crews_channel">クルー</string>
+    <string name="sys_crews_channel_about">参加中のクルー：募集状況、開始、今日開くアプリ、報告、未達成の日。</string>
+
+    <!-- Sending a picture: why it did not go. -->
+    <string name="sys_picture_full_later">今は画像を保存できません。あとで自動的に送信されます。</string>
+    <string name="sys_picture_full_now">今は画像を保存できません。しばらくしてからもう一度お試しください。</string>
+    <string name="sys_picture_update">この画像を送るにはTestTrackを更新してください。</string>
+    <string name="sys_picture_too_big">画像が大きすぎます。小さい画像を選んでください。</string>
+    <string name="sys_picture_not_usable">この画像は使えません。別の画像を選んでください。</string>
+    <string name="sys_picture_try_later">画像を送信できませんでした。少し待ってからもう一度お試しください。</string>
+    <string name="sys_picture_unreadable">この画像は読み込めませんでした。</string>
+    <string name="sys_picture_account_changed">アカウントが変わりました。画像は、撮影したときのアカウントに戻すと送信されます。</string>
+    <string name="sys_picture_offline">TestTrackに接続できませんでした。オンラインに戻ると画像は自動で送信されます。</string>
+
+    <!-- The floating camera button. -->
+    <string name="sys_capture_button">フィードバックのスクリーンショットを撮る。ドラッグで移動できます。</string>
+    <string name="sys_capture_notification">カメラボタンをタップしてフィードバックのスクリーンショットを撮影</string>
+    <string name="sys_capture_channel">フィードバックのスクリーンショット</string>
+
+    <!-- The camera for the night's round. -->
+    <string name="sys_camera_notification">今日開くアプリの画像を1枚ずつ撮影しています</string>
+    <string name="sys_camera_channel">今日の画像</string>
+
+    <!-- Taking back a report. -->
+    <string name="sys_withdraw_none">取り消せる報告はありません。</string>
+    <string name="sys_withdraw_night_over">その日は終わっているため、報告は取り消せません。</string>
+    <string name="sys_withdraw_whole_run">この報告は全期間が対象のため、取り消せません。</string>
+    <string name="sys_withdraw_app_out">そのアプリはクルーから外れているため、報告は取り消せません。</string>
+
+    <!-- The night's round. -->
+    <plurals name="sys_round_skipped">
+        <item quantity="other">%1$d個のアプリをスキップしました。</item>
+    </plurals>
+    <string name="sys_round_short">%1$sを開いていた時間は%2$d秒です。カウントには%3$d秒必要です。</string>
+    <string name="sys_round_not_installed">%1$sはこの端末にありません。</string>
+    <string name="sys_round_not_opened">%1$sは起動しませんでした。</string>
+    <string name="sys_round_not_saved">%1$sは保存されませんでした。オンラインのときにもう一度開いてください。</string>
+    <string name="sys_round_you_skipped">%1$sをスキップしました。</string>
+    <string name="sys_round_broke">%1$sで問題が起きたため、スキップしました。</string>
+    <string name="sys_round_stopped_at">%1$sで停止しました。「すべて開く」をタップして続けてください。</string>
+    <string name="sys_round_sharing_stopped">画面共有が停止しました。「すべて開く」をタップして続けてください。</string>
+    <string name="sys_round_usage_off">「使用状況へのアクセス」がオフです。オンにしてから「すべて開く」をタップしてください。</string>
+    <string name="sys_round_not_opening">タイマーからアプリを開けません。「すべて開く」をタップしてもう一度お試しください。</string>
+    <string name="sys_round_offline">TestTrackに接続できず、停止しました。オンラインになったら「すべて開く」をタップしてください。</string>
+    <string name="sys_round_new_night">日付が変わりました。もう一度「すべて開く」をタップしてください。</string>
+    <plurals name="sys_round_missing">
+        <item quantity="other">画像が%1$d枚ありません。各アプリの行から追加してください。</item>
+    </plurals>
+    <plurals name="sys_round_counted_missing">
+        <item quantity="other">カウントされましたが、画像が%1$d枚ありません。各アプリの行から追加してください。</item>
+    </plurals>
+
+    <!-- The small floating control. -->
+    <string name="sys_dock_sign_in">ログイン</string>
+    <string name="sys_dock_username">ユーザー名</string>
+    <string name="sys_dock_password">パスワード</string>
+    <string name="sys_dock_also">その他</string>
+    <string name="sys_dock_filled">入力済み</string>
+    <string name="sys_dock_copied">コピー済み</string>
+    <string name="sys_dock_copy_part">%1$sをコピー</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_brand">TestTrack</string>
+    <string name="intro_skip">スキップ</string>
+    <string name="intro_next">次へ</string>
+    <string name="intro_start">TestTrackを見てみる</string>
+    <string name="intro_sign_in">登録済みの方はログイン</string>
+    <string name="intro_page">%2$dページ中%1$dページ</string>
+    <string name="intro_together_label">テスター募集</string>
+    <string name="intro_together_title">テスター12人を無料で</string>
+    <string name="intro_together_body">Google Playは新規の開発者に、テスター12人での14日間のテストを求めています。ここでは開発者同士の相互テストで、ほかの人のアプリをテストし、自分のアプリもテストしてもらえます。お金はかかりません。</string>
+    <string name="intro_feedback_label">フィードバック</string>
+    <string name="intro_feedback_title">実際のユーザーの声を無料で</string>
+    <string name="intro_feedback_body">実際のユーザーがアプリを使い、あなたが知りたい点についてGoogle Playでフィードバックします。使うのはtixだけで、お金はかかりません。</string>
+    <string name="intro_progress_label">クルーで14日間</string>
+    <string name="intro_progress_title">1日数分、無料</string>
+    <string name="intro_progress_body">15人1組のクルーで、14日間毎日お互いのアプリを開きます。</string>
+    <string name="intro_share_label">アプリを追加</string>
+    <string name="intro_share_title">リンク1つでOK</string>
+    <string name="intro_share_body">Playのリンクかパッケージ名を貼り付けて、クルーに参加するか、フィードバックを依頼します。</string>
+    <string name="intro_explore_label">アカウント不要</string>
+    <string name="intro_explore_title">まずは見てみる</string>
+    <string name="intro_explore_body">クルーとフィードバックの仕組みを確認できます。アカウント不要で、支払いもありません。</string>
+</resources>

@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The crew chat page. -->
+    <string name="chat_page_title">%1$sのチャット</string>
+    <string name="chat_page_crew">クルー</string>
+    <string name="chat_page_muted">ミュート中</string>
+    <string name="chat_page_removed_title">このクルーのメンバーではなくなりました</string>
+    <string name="chat_page_removed_line">このチャットは利用できません。</string>
+    <string name="chat_page_failed">チャットを読み込めませんでした</string>
+
+    <!-- In place of the typing box. -->
+    <string name="chat_closed_removed">このチャットは利用できません。</string>
+    <string name="chat_closed_gone">このチャットはクルーの詳細と一緒に削除されました。</string>
+    <string name="chat_closed_out">アプリがこのクルーから外れているため、閲覧はできますが投稿はできません。</string>
+    <string name="chat_paused">運営により、このチャットでの投稿が停止されています。</string>
+    <string name="chat_closed_ended">%1$sは終了したため、このチャットは閲覧のみです。</string>
+    <string name="chat_closed_goes">%1$sにクルーの詳細と一緒に削除されます。</string>
+
+    <!-- The line under a member's name on their profile. -->
+    <string name="chat_member_crew_finished">クルーは終了しました</string>
+    <string name="chat_member_waiting">開始待ち</string>
+    <string name="chat_member_done">今日の分は完了</string>
+    <string name="chat_member_opened">今日は%2$d個中%1$d個起動</string>
+
+    <!-- Asked before deleting your own messages. -->
+    <plurals name="chat_delete_title">
+        <item quantity="other">%1$d件のメッセージを削除しますか？</item>
+    </plurals>
+    <plurals name="chat_delete_body">
+        <item quantity="other">%1$sの全員から消えます。今日の送信数には含まれたままです。</item>
+    </plurals>
+    <plurals name="chat_delete_keep">
+        <item quantity="other">残す</item>
+    </plurals>
+    <string name="chat_delete">削除</string>
+
+    <!-- The reader, as the author. -->
+    <string name="chat_you">自分</string>
+    <string name="chat_bot_name">クルーボット</string>
+    <string name="chat_someone">メンバー</string>
+    <string name="chat_mention_someone">メンバー</string>
+    <string name="chat_mention_app">アプリ</string>
+    <string name="chat_quote_picture">画像</string>
+
+    <!-- A message. -->
+    <string name="chat_message_deleted">削除されたメッセージ</string>
+    <string name="chat_you_blocked">このメンバーはブロックしています。</string>
+    <string name="chat_message_hidden">非表示のメッセージです。</string>
+    <string name="chat_message_held">運営の確認待ちです。</string>
+    <string name="chat_team_badge">TestTrack運営</string>
+    <string name="chat_volunteer_tag">ボランティア</string>
+    <string name="chat_go_to_message">メッセージへ移動</string>
+    <string name="chat_select">選択</string>
+    <string name="chat_unselect">選択解除</string>
+    <string name="chat_see_who">誰かを確認</string>
+    <string name="chat_open_picture">画像を開く</string>
+    <string name="chat_show_time">時刻を表示</string>
+
+    <!-- Under your own message. -->
+    <string name="chat_not_sent">未送信。タップで再試行</string>
+    <string name="chat_send_queued">オンラインになると送信されます</string>
+    <string name="chat_sending">送信中</string>
+    <string name="chat_sent">送信済み</string>
+
+    <!-- A chat nobody has written in. -->
+    <string name="chat_empty_title">まだメッセージはありません</string>
+    <string name="chat_empty_write">クルーにあいさつしてみましょう。</string>
+    <string name="chat_empty_read">このチャットには投稿がありませんでした。</string>
+
+    <!-- Over the thread. -->
+    <plurals name="chat_new_count">
+        <item quantity="other">新着%1$d件</item>
+    </plurals>
+    <string name="chat_offline">オフライン。保存済みのメッセージを表示中</string>
+    <string name="chat_go_newest">最新のメッセージへ移動</string>
+    <string name="chat_finding">メッセージを検索中</string>
+    <string name="chat_gone_message">このメッセージはもうありません。</string>
+
+    <!-- A picture in a message. -->
+    <string name="chat_picture_waiting">送信待ち</string>
+    <string name="chat_picture_yours">あなたの画像</string>
+    <string name="chat_picture_theirs">画像</string>
+    <string name="chat_picture_load_failed">読み込めませんでした</string>
+    <string name="chat_picture_expired">画像の期限切れ</string>
+    <string name="chat_picture_gone_hours">あと%1$d時間で削除</string>
+    <string name="chat_picture_gone_minutes">あと%1$d分で削除</string>
+
+    <!-- The typing box. -->
+    <string name="chat_replying_to">%1$sに返信中</string>
+    <string name="chat_stop_replying">返信をやめる</string>
+    <string name="chat_field_hint">%1$sにメッセージ</string>
+    <string name="chat_field_none_left">今日はもう送れません</string>
+    <plurals name="chat_field_left">
+        <item quantity="other">残り%1$d</item>
+    </plurals>
+    <plurals name="chat_field_left_spoken">
+        <item quantity="other">今日はあと%1$d件送れます</item>
+    </plurals>
+    <string name="chat_mention_button">メンション</string>
+    <string name="chat_mention_row">%1$sをメンション</string>
+    <string name="chat_send">送信</string>
+
+    <!-- Why what is written cannot be sent. -->
+    <string name="chat_draft_link">ここではリンクを送れません。削除して送信してください。アプリを紹介するときは、@を入力して選んでください。</string>
+    <string name="chat_draft_link_caption">ここではリンクを送れません。削除して送信してください。</string>
+    <plurals name="chat_draft_too_long">
+        <item quantity="other">%1$d文字を超えています。短くして送信してください。</item>
+    </plurals>
+    <plurals name="chat_draft_mentions">
+        <item quantity="other">1つのメッセージでメンションできるのは、人とアプリを合わせて%1$d件までです。</item>
+    </plurals>
+
+    <!-- The picture button. -->
+    <string name="chat_send_picture">画像を送る</string>
+    <string name="chat_no_pictures_button">今日はもう画像を送れません</string>
+    <string name="chat_still_loading">チャットを読み込み中です。少し待ってからもう一度お試しください。</string>
+    <string name="chat_tip_no_messages">今日はもうメッセージを送れません。午前0時以降にまた送れます。</string>
+    <plurals name="chat_tip_no_pictures">
+        <item quantity="other">今日はもう画像を送れません。午前0時以降に%1$d枚送れます。</item>
+    </plurals>
+
+    <!-- A message or picture that did not send. -->
+    <string name="chat_fault_no_pictures">今日はもう画像を送れません。</string>
+    <string name="chat_fault_no_messages">今日はもうメッセージを送れません。</string>
+    <string name="chat_fault_no_links">ここではリンクを送れません。</string>
+    <string name="chat_fault_not_in_crew">このクルーのメンバーではなくなりました。</string>
+    <string name="chat_fault_picture_lost">その画像はこの端末にありません。もう一度送ってください。</string>
+    <string name="chat_fault_rules_declined">送信するにはチャットのルールに同意してください。</string>
+    <string name="chat_send_out">アプリがこのクルーから外れているため、投稿できません。</string>
+    <string name="chat_send_closed">今はこのチャットに投稿できません。</string>
+    <string name="chat_send_fix_caption">先にキャプションを直してください。</string>
+
+    <!-- The Chat button. -->
+    <string name="chat_entry">チャット</string>
+    <string name="chat_entry_read_only">チャット、閲覧のみ</string>
+    <plurals name="chat_entry_unread">
+        <item quantity="other">チャット、未読%1$d件</item>
+    </plurals>
+    <string name="chat_tile_open">チャットを開く</string>
+    <plurals name="chat_tile_open_unread">
+        <item quantity="other">チャットを開く、未読%1$d件</item>
+    </plurals>
+    <plurals name="chat_tile_open_muted">
+        <item quantity="other">チャットを開く、ミュート中、未読%1$d件</item>
+    </plurals>
+
+    <!-- The chat's menu. -->
+    <string name="chat_menu_options">チャットのオプション</string>
+    <string name="chat_menu_mute">チャットをミュート</string>
+    <string name="chat_menu_unmute">ミュートを解除</string>
+    <string name="chat_menu_mute_hint">メンションは通知されます</string>
+    <string name="chat_menu_members">メンバー</string>
+
+    <!-- The bar while messages are picked. -->
+    <plurals name="chat_picked">
+        <item quantity="other">%1$d件選択中</item>
+    </plurals>
+    <string name="chat_reply">返信</string>
+
+    <!-- Reporting a message or a member. -->
+    <string name="chat_report_title_person">%1$sさんを報告</string>
+    <string name="chat_report_title_message">このメッセージを報告</string>
+    <string name="chat_report_body">運営はすべての報告を確認します（通常1日以内）。誰が報告したかは相手に伝わりません。</string>
+    <string name="chat_report">報告</string>
+    <string name="chat_report_note_required">何があったか</string>
+    <string name="chat_report_note_optional">メモを追加（任意）</string>
+    <string name="chat_report_block_too">%1$sさんもブロックする</string>
+    <string name="chat_report_reason_spam">スパムや広告</string>
+    <string name="chat_report_reason_abuse">失礼、いじめ、ヘイト</string>
+    <string name="chat_report_reason_sexual">性的または暴力的な内容</string>
+    <string name="chat_report_reason_private">他人の個人情報を公開している</string>
+    <string name="chat_report_reason_scam">詐欺や、tixをだまし取る行為</string>
+    <string name="chat_report_thanks">ありがとうございます。運営が確認します。</string>
+    <string name="chat_report_not_blocked">報告は受け付けました。ブロックできなかったので、もう一度お試しください。</string>
+
+    <!-- Blocking a member. -->
+    <string name="chat_block_title">%1$sさんをブロックしますか？</string>
+    <string name="chat_block_body">どのクルーチャットでもこの人のメッセージは表示されず、メンションも届きません。相手には通知されません。「自分」タブでブロックを解除できます。</string>
+    <string name="chat_block">ブロック</string>
+
+    <!-- The chat rules. -->
+    <string name="chat_rules_title">チャットのルール</string>
+    <string name="chat_rules_note">運営はメッセージを削除したり、メンバーのチャットを停止したりできます。</string>
+    <string name="chat_rules_agree">同意する</string>
+    <string name="chat_rules_not_now">後で</string>
+    <string name="chat_rules_full">ルール全文を読む</string>
+    <string name="chat_rules_kind">思いやりを持つ。侮辱、いじめ、ヘイトは禁止です。</string>
+    <string name="chat_rules_testing">テストの話をする。スパムや広告は禁止です。</string>
+    <string name="chat_rules_content">性的、暴力的な内容は禁止です。</string>
+    <string name="chat_rules_private">他人の個人情報を共有しないでください。</string>
+    <string name="chat_rules_report">ルール違反は報告してください。</string>
+
+    <!-- The Blocked members page. -->
+    <string name="chat_blocked_title">ブロックしたメンバー</string>
+    <string name="chat_blocked_failed">ブロックしたメンバーを読み込めませんでした</string>
+    <string name="chat_blocked_loading">ブロックしたメンバーを読み込み中</string>
+    <string name="chat_blocked_empty">ブロックしている人はいません。</string>
+    <string name="chat_blocked_empty_line">クルーチャットでブロックしたメンバーがここに表示され、解除できます。</string>
+    <string name="chat_blocked_since">%1$sにブロック</string>
+    <string name="chat_blocked_member">メンバー</string>
+    <string name="chat_unblock">ブロック解除</string>
+
+    <!-- The picture editor. -->
+    <string name="chat_editor_crop_turn">切り抜きと回転</string>
+    <string name="chat_editor_draw">描画</string>
+    <string name="chat_editor_add_words">文字を追加</string>
+    <string name="chat_hide_details">情報を隠す</string>
+    <string name="chat_editor_undo">元に戻す</string>
+    <string name="chat_editor_done">完了</string>
+    <string name="chat_editor_done_drawing">描画を完了</string>
+    <string name="chat_editor_done_hiding">隠すのを完了</string>
+    <string name="chat_editor_cancel_crop">切り抜きをキャンセル</string>
+    <string name="chat_editor_done_crop">切り抜きを完了</string>
+    <string name="chat_editor_turn">90度回転</string>
+    <string name="chat_editor_crop_free">自由</string>
+    <string name="chat_editor_pick_colour">この色を選ぶ</string>
+    <string name="chat_editor_caption_hint">キャプションを追加...</string>
+    <string name="chat_editor_not_ready">画像を準備できませんでした。もう一度お試しください。</string>
+    <string name="chat_editor_unreadable">画像を開けませんでした。別の画像をお試しください。</string>
+    <string name="chat_editor_hide_help">名前、メールアドレス、写真を囲むようにドラッグします。ピンチで拡大できます。</string>
+    <string name="chat_editor_hidden_none">まだ何も隠していません</string>
+    <plurals name="chat_editor_hidden">
+        <item quantity="other">%1$d箇所を非表示</item>
+    </plurals>
+
+    <!-- Cropping a profile photo. -->
+    <string name="chat_crop_title">移動とピンチで調整</string>
+    <string name="chat_crop_failed">この写真は開けませんでした。別の写真を選んでください。</string>
+    <string name="chat_crop_circle">写真は丸く表示されます。</string>
+    <string name="chat_crop_use">この写真を使う</string>
+
+    <!-- A picture opened full screen. -->
+    <string name="chat_viewer_from">%1$sの画像</string>
+    <string name="chat_viewer_picture">画像</string>
+    <string name="chat_viewer_load_failed">画像を読み込めませんでした</string>
+
+    <string name="chat_clear_search">検索をクリア</string>
+
+    <!-- The box for a review screenshot. -->
+    <string name="chat_proof_capture">Playで撮影</string>
+    <string name="chat_proof_none">スクリーンショットはまだありません</string>
+    <string name="chat_proof_take">Google Playで撮影する</string>
+    <string name="chat_proof_play_hint">カメラボタン付きでPlayが開きます</string>
+    <string name="chat_proof_gallery">ギャラリーから選ぶ</string>
+    <string name="chat_proof_yours">フィードバックのスクリーンショット</string>
+    <string name="chat_open_screenshot">スクリーンショットを開く</string>
+    <string name="chat_proof_remove">スクリーンショットを削除</string>
+    <string name="chat_proof_gallery_chip">選択</string>
+    <string name="chat_proof_replace">ギャラリーの画像に変更</string>
+    <string name="chat_proof_retake">撮り直す</string>
+    <string name="chat_proof_retake_play">Playで撮り直す</string>
+
+    <!-- A review shown as a thread. -->
+    <string name="chat_thread_developer">開発者</string>
+    <plurals name="chat_thread_characters">
+        <item quantity="other">%1$d文字</item>
+    </plurals>
+    <string name="chat_thread_picture_removed">削除された画像</string>
+    <string name="chat_thread_more">詳しく見る</string>
+
+    <!-- Feedback waiting for you. -->
+    <string name="chat_waiting_signin_title">ログインしてフィードバックを確認</string>
+    <string name="chat_waiting_signin_line">自分のアプリのフィードバックがここに届きます。</string>
+    <string name="chat_waiting_signin">ログイン</string>
+    <string name="chat_waiting_failed">確認待ちを読み込めませんでした</string>
+    <string name="chat_waiting_empty_title">確認待ちはありません</string>
+    <string name="chat_waiting_empty_line">自分のアプリのフィードバックがここに表示されます。</string>
+    <string name="chat_waiting_ask_feedback">フィードバックを依頼</string>
+    <string name="chat_waiting_heading">自分のアプリのフィードバック</string>
+    <string name="chat_waiting_reviewer">テスター</string>
+    <string name="chat_waiting_note_live">%1$s、公開中のアプリ</string>
+    <string name="chat_waiting_note_test">%1$s、クローズドテスト</string>
+    <string name="chat_waiting_note_live_time">%1$s、公開中、%2$s</string>
+    <string name="chat_waiting_note_test_time">%1$s、クローズドテスト、%2$s</string>
+    <string name="chat_waiting_for_you">あなたの確認待ち</string>
+
+    <!-- One review's page. -->
+    <string name="chat_waiting_load_failed">読み込めませんでした</string>
+    <string name="chat_waiting_ask_again_title">撮り直しを依頼しますか？</string>
+    <string name="chat_waiting_ask_again_body">相手は%1$s以内にPlayの画面をもう一度送る必要があります。それまで%2$sが保留されます。依頼できるのは1回です。</string>
+    <plurals name="chat_waiting_hours">
+        <item quantity="other">%1$d時間</item>
+    </plurals>
+    <string name="chat_waiting_ask">依頼する</string>
+    <string name="chat_waiting_accept_title">やはり承認しますか？</string>
+    <string name="chat_waiting_accept">承認して支払う</string>
+
+    <!-- Popup lines. -->
+    <string name="chat_snack_offline">TestTrackに接続できませんでした。接続を確認してください。</string>
+    <string name="chat_snack_picture_unreadable">画像を開けませんでした。別の画像をお試しください。</string>
+    <string name="chat_snack_dismiss">閉じる</string>
+</resources>

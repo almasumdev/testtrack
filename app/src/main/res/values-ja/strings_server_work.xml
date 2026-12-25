@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the server says about feedback requests, private testers, reports, reviews, seats,
+     pictures and volunteers: error snacks and lines on cards. Keys start with srv_. -->
+<resources>
+
+    <!-- ===== Feedback requests (Circle). ===== -->
+    <string name="srv_post_gone">この依頼はもうありません。</string>
+    <string name="srv_post_full_of_reviews">この依頼は、必要な件数のフィードバックが集まりました。</string>
+    <string name="srv_post_paused_unlisted">テスターがインストールできなかったため、開発者が直すまで停止中です。</string>
+    <string name="srv_post_you_reported_wait">インストールできないと報告したアプリです。開発者が直して再掲載するまでお待ちください。</string>
+    <string name="srv_post_not_yours">これは自分の依頼ではありません。</string>
+    <string name="srv_post_question_too_long">フィードバックしてほしい点は200文字未満で書いてください。</string>
+    <string name="srv_post_which_app">どのアプリですか？　インストールを確認するため、パッケージ名が必要です。</string>
+    <string name="srv_post_already_closed">この依頼はすでに締め切られています。</string>
+    <string name="srv_post_request_already_open">このアプリには受付中のフィードバック依頼があります。完了を待つか、先に締め切ってください。</string>
+    <string name="srv_post_request_id_reused">この依頼IDは、別のフィードバック依頼で使用済みです。</string>
+    <string name="srv_post_choose_feedback_kind">「星のみ」「コメント」「詳しく」のいずれかを選んでください。</string>
+    <string name="srv_post_ready_needs_detailed">文例を使えるのは「詳しく」を選んだときだけです。</string>
+    <string name="srv_post_ready_must_differ">文例はそれぞれ違う内容にしてください。</string>
+    <string name="srv_post_already_on_feed">この依頼はすでにCircleに掲載されています。</string>
+    <string name="srv_post_request_closed">この依頼は締め切られました。</string>
+    <string name="srv_post_nothing_to_fix">この依頼に直すところはありません。</string>
+    <plurals name="srv_post_reward_range">
+        <item quantity="other">1件あたりの報酬は%1$d～%2$d tixにしてください。</item>
+    </plurals>
+    <plurals name="srv_post_reviews_range">
+        <item quantity="other">件数は%1$d～%2$d件で選んでください。</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_stars">
+        <item quantity="other">「星のみ」の報酬は1件%1$d tix以上です。</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_written">
+        <item quantity="other">「コメント」の報酬は1件%1$d tix以上です。</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_detailed">
+        <item quantity="other">「詳しく」の報酬は1件%1$d tix以上です。</item>
+    </plurals>
+    <string name="srv_post_ready_too_many">文例はフィードバック1件につき1つ、最大%1$d件までです。</string>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <string name="srv_post_ready_repeats">文例%1$dは同じ言葉の繰り返しです。実際のレビューのように書いてください。</string>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <plurals name="srv_post_ready_too_short">
+        <item quantity="other">文例%1$dは%2$d文字以上必要です。</item>
+    </plurals>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <plurals name="srv_post_ready_too_long">
+        <item quantity="other">文例%1$dは%2$d文字未満にしてください。</item>
+    </plurals>
+
+    <!-- ===== Private testers. ===== -->
+    <string name="srv_private_owner_only">テスターを招待できるのは、アプリの開発者だけです。</string>
+    <string name="srv_private_run_not_begun">テスト期間がまだ始まっていません。始まったらテスターを招待できます。</string>
+    <string name="srv_private_no_account">このメールアドレスのTestTrackアカウントはありません。</string>
+    <string name="srv_private_own_account">これは自分のアカウントです。</string>
+    <string name="srv_private_already_testing">この人はすでにこのクルーでテスト中です。</string>
+    <string name="srv_private_declined_before">辞退されたため、このテスト期間中はもう招待できません。</string>
+    <string name="srv_private_no_ask">この招待は見つかりません。</string>
+    <string name="srv_private_remove_asker_only">テスターを外せるのは、招待した本人だけです。</string>
+    <string name="srv_private_ask_over">この招待は終了しています。</string>
+    <string name="srv_private_ask_not_yours">これは自分宛ての招待ではないため、回答できません。</string>
+    <string name="srv_private_ask_over_app_left">アプリがクルーから外れたため、この招待は終了しました。</string>
+    <string name="srv_private_already_said_yes">すでに参加しています。やめる場合は「テストをやめる」を選んでください。</string>
+    <string name="srv_private_answer_first">先に招待に回答してください。参加するか、辞退するかを選べます。</string>
+    <string name="srv_private_visit_not_yours">これは自分宛ての招待ではありません。</string>
+    <string name="srv_private_accept_first">先に招待を受けてください。</string>
+    <string name="srv_private_results_owner_only">状況を見られるのは、アプリの開発者だけです。</string>
+
+    <!-- ===== Why somebody stopped testing privately: a short line under their name. ===== -->
+    <string name="srv_private_end_removed_by_owner">アプリの開発者が外しました。</string>
+    <string name="srv_private_end_left">テストをやめました。</string>
+    <string name="srv_private_end_app_changed_hands">アプリが別のアカウントに移りました。</string>
+    <string name="srv_private_end_crew_over">クルーが終了しました。</string>
+    <string name="srv_private_end_app_out">アプリがクルーから外れました。</string>
+    <string name="srv_private_end_joined_volunteer">ボランティアとしてクルーに参加しました。</string>
+    <string name="srv_private_end_account_deleted">アカウントが削除されました。</string>
+    <string name="srv_private_end_owner_left">アプリの開発者がTestTrackを退会しました。</string>
+
+    <!-- ===== Why an app or a volunteer was taken out: a short line on their card. ===== -->
+    <string name="srv_reason_account_deleted">アカウント削除</string>
+    <string name="srv_reason_seat_removed">TestTrack運営が外しました。</string>
+    <!-- The team's answer to an appeal, where it wrote nothing of its own. -->
+    <string name="srv_reason_appeal_refused">TestTrack運営が確認した結果、アプリは復帰できません。</string>
+    <string name="srv_reason_volunteer_removed">運営の判断によるものです。</string>
+
+    <!-- ===== Reporting an app. ===== -->
+    <string name="srv_report_pick_reason">表示されている理由から1つ選んでください。</string>
+    <string name="srv_report_own_app">自分のアプリは報告できません。</string>
+    <string name="srv_report_say_what_developer">開発者が対応できるよう、何が起きたかを文章で書いてください。</string>
+    <string name="srv_report_already">このアプリは報告済みです。</string>
+    <string name="srv_report_already_twice">このアプリはすでに2回報告しています。</string>
+    <string name="srv_report_only_while_reviewing">報告できるのは、フィードバックを引き受けている間だけです。先に引き受けて、インストールできなければ報告してください。</string>
+    <string name="srv_report_night_over">報告した日が終わっているため、取り消せません。</string>
+    <string name="srv_report_nobody_own_app">自分のアプリは報告できません。</string>
+    <string name="srv_report_crew_finished">このクルーは終了したため、報告は取り消せません。</string>
+    <string name="srv_report_none_to_withdraw">このアプリに、取り消せる報告はありません。</string>
+    <string name="srv_report_app_left_stays">このアプリはクルーから外れているため、報告は取り消せません。</string>
+    <string name="srv_report_near_midnight">まもなく午前0時です。今日の集計が終わってから、もう一度お試しください。</string>
+    <string name="srv_report_whole_run">この報告は全期間が対象のため、取り消せません。</string>
+    <string name="srv_report_your_nights_done_stays">このクルーでの全日程が完了しているため、報告は取り消せません。</string>
+    <string name="srv_report_night_counted_stays">その日はすでに集計済みのため、報告は取り消せません。</string>
+    <string name="srv_report_installed_report_at_night">インストールできたと回答済みです。開始後に動かなくなった場合は、その日に報告してください。</string>
+    <string name="srv_report_already_that_one">このアプリは報告済みです。</string>
+    <string name="srv_report_already_again_at_night">このアプリは報告済みです。開始後も動かない場合は、その日にもう一度報告してください。</string>
+    <string name="srv_report_your_nights_done">このクルーでの全日程が完了しています。</string>
+    <string name="srv_report_already_tonight">このアプリは今日すでに報告しています。</string>
+    <string name="srv_report_members_only">クルーのアプリを報告できるのはメンバーだけです。</string>
+    <string name="srv_report_after_first_night">報告できるのは、初日が始まってからです。</string>
+    <string name="srv_report_night_counted">その日はすでに集計済みです。</string>
+    <plurals name="srv_report_note_too_long">
+        <item quantity="other">メモは%1$d文字未満にしてください。</item>
+    </plurals>
+
+    <!-- ===== Any request. ===== -->
+    <string name="srv_request_check_input">入力内容を確認してください。</string>
+    <string name="srv_request_too_large">送信するデータが大きすぎます。</string>
+
+    <!-- ===== Reviewing an app. ===== -->
+    <string name="srv_review_not_found">このフィードバックは見つかりません。</string>
+    <string name="srv_review_own_app">自分のアプリにはフィードバックできません。</string>
+    <string name="srv_review_update_for_written">この依頼にはコメントが必要です。引き受けるにはTestTrackを更新してください。</string>
+    <string name="srv_review_phone_unknown">この端末は識別情報を取得できないため、ここからのフィードバックはカウントされません。</string>
+    <string name="srv_review_phone_already">この端末では、すでにこのアプリにフィードバックしています。</string>
+    <string name="srv_review_already_earlier">このアプリには、以前の依頼でフィードバック済みです。</string>
+    <string name="srv_review_phone_owns_app">これは、この端末の持ち主が開発したアプリです。</string>
+    <string name="srv_review_full_right_now">今は満員です。1時間以内に枠が空くかもしれないので、あとでもう一度お試しください。</string>
+    <string name="srv_review_started_twice">このフィードバックは2回始めて、インストールしませんでした。明日もう一度試すか、別のアプリを選んでください。</string>
+    <string name="srv_review_ended_before_install">インストールの前にこのフィードバックは終了しました。Circleからもう一度始めてください。</string>
+    <string name="srv_review_step_behind">このステップはすでに完了しています。</string>
+    <string name="srv_review_last_slot_taken">インストールを確認する前に、最後の枠が埋まりました。別のアプリを選んでください。このフィードバックは自動で一覧から消えます。</string>
+    <string name="srv_review_already_taken">このフィードバックはすでに引き受けています。</string>
+    <string name="srv_review_join_group_first">先にテスターグループに参加してください。クローズドテストのアプリは、グループのメンバーだけがインストールできます。</string>
+    <string name="srv_review_every_slot_taken">この依頼の枠はすべて埋まっています。</string>
+    <string name="srv_review_not_yours">これは自分のフィードバックではありません。</string>
+    <string name="srv_review_nothing_to_answer">このフィードバックに回答することはありません。</string>
+    <string name="srv_review_answered_once">すでに回答済みです。回答は1回だけです。</string>
+    <string name="srv_review_team_decided">TestTrack運営の判断はすでに出ています。</string>
+    <string name="srv_review_answer_time_over">回答期限が過ぎました。</string>
+    <string name="srv_review_answer_empty">回答を書くか、スクリーンショットを追加してください。両方でもかまいません。</string>
+    <string name="srv_review_reviewer_gone">このテスターはもう利用していません。</string>
+    <string name="srv_review_install_first">先にインストールしてください。</string>
+    <string name="srv_review_with_developer">このフィードバックは、すでに開発者が確認中です。</string>
+    <string name="srv_review_with_owner">これはすでに開発者が確認中です。</string>
+    <string name="srv_review_gone">このフィードバックはもうありません。</string>
+    <string name="srv_review_private_feedback_for_all">非公開フィードバックはすべてのテスターが送れます。Google Playから送ってください。</string>
+    <string name="srv_review_text_repeats">同じ言葉の繰り返しになっています。Google Playで送ったフィードバックを貼り付けてください。</string>
+    <string name="srv_review_not_waiting_on_you">このフィードバックは、あなたの対応待ちではありません。</string>
+    <string name="srv_review_reject_say_what">何が問題だったかを書いてください。TestTrack運営が確認します。</string>
+    <string name="srv_review_recheck_once">撮り直しの依頼は1回だけです。承認するか却下してください。</string>
+    <string name="srv_review_no_review_box">Playにレビュー欄が表示されなかったため、Playには投稿されていません。承認するか却下してください。</string>
+    <string name="srv_review_recheck_not_waiting">このフィードバックに撮り直しの依頼はありません。</string>
+    <string name="srv_review_recheck_time_over">新しいスクリーンショットの期限が過ぎました。</string>
+    <string name="srv_review_recheck_take_new">今のGoogle Playの表示で、自分のレビューを撮り直してください。</string>
+    <string name="srv_review_update_asked_instead">開発者が新しいスクリーンショットを依頼しています。フィードバックの画面から送ってください。</string>
+    <string name="srv_review_developer_answered">開発者はすでに回答しています。</string>
+    <string name="srv_review_update_already">更新はすでに送っています。</string>
+    <string name="srv_review_recheck_already_sent">開発者の依頼に、すでに新しいスクリーンショットを送っています。</string>
+    <string name="srv_review_screenshot_same">前と同じスクリーンショットです。新しく撮ってください。</string>
+    <plurals name="srv_review_too_many_holds">
+        <item quantity="other">インストール待ちのアプリが%1$d個あります。先に1つインストールしてから、次を始めてください。</item>
+    </plurals>
+    <string name="srv_review_request_closed">インストールする前に、開発者がこの依頼を締め切りました。別のアプリを選んでください。</string>
+    <plurals name="srv_review_use_first">
+        <item quantity="other">先にアプリを%1$d分使ってください。</item>
+    </plurals>
+    <!-- %1$s is hours ("48 hours"), %2$s minutes ("5 minutes"), %3$d the same minutes as a bare number. -->
+    <string name="srv_review_come_back">最初に%2$s使ってから%1$s後にもう一度開き、さらに%3$d分使ってください。</string>
+    <!-- %1$s is hours ("48 hours"), %2$s minutes ("5 minutes"). -->
+    <string name="srv_review_opens_after">レビューは、最初に%2$s使ってから%1$s後に書けます。</string>
+    <string name="srv_review_use_another_day">先に、別の日にもう一度アプリを使ってください。</string>
+    <plurals name="srv_review_spend_minutes">
+        <item quantity="other">先にアプリを%1$d分使ってください。</item>
+    </plurals>
+    <string name="srv_review_add_screenshot_review">Google Playに投稿したレビューのスクリーンショットを追加してください。</string>
+    <string name="srv_review_add_screenshot_feedback">Google Playで送ったフィードバックのスクリーンショットを追加してください。</string>
+    <plurals name="srv_review_text_too_short">
+        <item quantity="other">Google Playで送ったフィードバックを貼り付けてください。%1$d文字以上必要ですが、今は%2$d文字です。</item>
+    </plurals>
+    <plurals name="srv_review_refuse_short_tix">
+        <item quantity="other">却下すると、決着がつくまで%1$d tixが保留されます。所持は%2$d tixです。</item>
+    </plurals>
+    <plurals name="srv_review_recheck_short_tix">
+        <item quantity="other">撮り直しを依頼すると%1$d tixが保留されます。所持は%2$d tixです。</item>
+    </plurals>
+
+    <!-- ===== Why a review was not paid, shown with the review. ===== -->
+    <string name="srv_review_not_found_on_play">Google Playで見つからず、期限内に新しいスクリーンショットも届きませんでした。</string>
+
+    <!-- ===== Taking a seat in a crew. ===== -->
+    <string name="srv_seat_confirm_boxes">アプリをすべての国 / 地域で配信し、端末を制限していないことを確認してください。</string>
+    <string name="srv_seat_appeal_run_over">このクルーのテスト期間は終了したため、復帰できません。</string>
+    <string name="srv_seat_not_out_of_run">このアプリはクルーから外れていません。</string>
+    <string name="srv_seat_appeal_owner_only">復帰を依頼できるのは、アプリの開発者だけです。</string>
+    <string name="srv_seat_appeal_say_what">運営が判断できるよう、何があったかを書いてください。</string>
+    <string name="srv_seat_appeal_already">このアプリの復帰はすでに依頼済みです。</string>
+    <string name="srv_seat_app_moving">このアプリは別のアカウントに移動中のため、クルーに参加できません。</string>
+    <string name="srv_seat_not_found">この枠は見つかりません。</string>
+    <string name="srv_seat_not_yours">これは自分の枠ではありません。</string>
+    <string name="srv_seat_moved_crew">この枠は別のクルーに移りました。もう一度確認してください。</string>
+    <string name="srv_seat_already_out">この枠はすでにクルーから外れています。</string>
+    <string name="srv_seat_crew_full_admin_only">クルーが満員になり、開始が確定しています。今抜けるとほかの14人の2週間が無駄になるため、外せるのは運営だけです。</string>
+    <string name="srv_seat_phone_unknown">この端末は識別情報を取得できないため、クルーに参加できません。</string>
+    <string name="srv_seat_same_phone">この端末はすでにこのクルーに参加しています。1つのクルーに参加できるのは、端末1台につきアプリ1個です。</string>
+    <string name="srv_seat_app_moved_refresh">このアプリは別のクルーに移りました。画面を更新して、もう一度お試しください。</string>
+    <string name="srv_seat_app_left_crew">このアプリはもうクルーに入っていません。</string>
+    <string name="srv_seat_waiting_on_answers">このアプリはメンバーの回答待ちです。報告ではなく、インストールできたかどうかを回答してください。</string>
+    <string name="srv_seat_app_not_in_crew">このアプリはクルーに入っていません。</string>
+    <string name="srv_seat_live_app_feedback">このアプリはPlayで公開中です。クルーはPlayのクローズドテストのためのものなので、代わりにフィードバックを依頼してください。</string>
+    <string name="srv_seat_app_already_in_crew">このアプリはすでにクルーに参加しています。同じ2週間を二重にテストしても1回分にしかならないため、1個のアプリが参加できるのは一度に1組だけです。</string>
+    <string name="srv_seat_app_in_crew_other_account">このアプリは別のアカウントでクルーに参加しています。自分のアプリの場合は、サポートにご連絡ください。</string>
+    <string name="srv_seat_app_public_feedback">このアプリはすでにPlayで一般公開されています。クルーはPlayのクローズドテストのためのものなので、代わりにフィードバックを依頼してください。</string>
+    <string name="srv_seat_appeal_waiting">%1$sを%2$sに戻すよう依頼中です。運営の回答後に新しく参加できます。</string>
+    <string name="srv_seat_appeal_waiting_unnamed">アプリをクルーに戻すよう依頼中です。運営の回答後に新しく参加できます。</string>
+    <string name="srv_seat_appeal_waiting_unnamed_app">アプリを%1$sに戻すよう依頼中です。運営の回答後に新しく参加できます。</string>
+    <string name="srv_seat_appeal_waiting_unnamed_crew">%1$sをクルーに戻すよう依頼中です。運営の回答後に新しく参加できます。</string>
+    <string name="srv_seat_appeal_app_moved">このアプリは別のアカウントに移ったため、%1$sには戻れません。</string>
+    <string name="srv_seat_appeal_app_elsewhere">このアプリは今%1$sに参加しているため、%2$sには戻れません。</string>
+    <string name="srv_seat_appeal_app_elsewhere_unnamed">このアプリは今、別のクルーに参加しているため、%1$sには戻れません。</string>
+    <plurals name="srv_seat_short_tix">
+        <item quantity="other">参加には%1$d tix必要ですが、所持は%2$d tixです。Circleでほかのアプリにフィードバックすると貯まります。</item>
+    </plurals>
+    <string name="srv_seat_not_visible">Playでまだテスターグループにこのアプリが表示されていません。クローズドテストのトラックに%1$sをテスターとして追加し、リリースを公開してから、もう一度お試しください。</string>
+    <string name="srv_seat_already_waiting">すでに%1$sで開始待ちのアプリがあります。そのクルーが満員になれば、次に参加できます。</string>
+    <string name="srv_seat_already_waiting_unnamed">すでにクルーで開始待ちのアプリがあります。そのクルーが満員になれば、次に参加できます。</string>
+
+    <!-- ===== Why an app was taken out of a crew: a short line on the owner's card. ===== -->
+    <!-- Both are night numbers: %1$d the night before, %2$d the night itself. -->
+    <string name="srv_seat_out_missed_days">%1$d日目と%2$d日目が未達成でした。</string>
+    <string name="srv_seat_out_two_reports">メンバー2人がインストールできませんでした。</string>
+    <string name="srv_seat_out_not_checked">Playで確認できる前にクルーが始まりました。</string>
+    <string name="srv_seat_out_app_deleted">アプリが削除されました。</string>
+    <string name="srv_seat_out_crew_cancelled">クルーは中止されました。</string>
+    <string name="srv_seat_out_handed">TestTrack運営が別のアカウントに移しました。</string>
+
+    <!-- ===== Tix, the app's own credit. The word stays "tix". ===== -->
+    <plurals name="srv_tix_not_enough">
+        <item quantity="other">%1$d tix必要ですが、所持は%2$d tixです。</item>
+    </plurals>
+
+    <!-- ===== Sending a picture. ===== -->
+    <string name="srv_upload_too_large">画像が大きすぎます。</string>
+    <string name="srv_upload_icon_unreadable">この画像は使えませんでした。別の画像をお試しください。</string>
+    <string name="srv_upload_photo_unreadable">この写真は使えませんでした。別の写真をお試しください。</string>
+    <string name="srv_upload_image_on_another_review">この画像は別のフィードバックで使用済みです。</string>
+    <string name="srv_upload_unreadable_picture">この画像は読み込めませんでした。JPEG、PNG、WebPのいずれかを送ってください。</string>
+    <string name="srv_upload_review_not_yours">フィードバックの画像を送れるのは、テスター本人か、確認する開発者だけです。</string>
+    <string name="srv_upload_unknown_kind">この種類の画像は保存できません。</string>
+    <string name="srv_upload_wrong_format">JPEG、PNG、WebPのいずれかの画像を送ってください。</string>
+    <string name="srv_upload_empty">画像の中身が空です。</string>
+    <string name="srv_upload_storage_full">今は新しい画像を保存できません。あとで自動的に再送されます。</string>
+    <string name="srv_upload_id_taken">この画像IDは使用済みです。新しいIDで送ってください。</string>
+    <string name="srv_upload_too_many_waiting">未完了の画像がたくさんあります。送った分を完了してから、次を送ってください。</string>
+    <string name="srv_upload_daily_limit">今日送った画像が多すぎます。明日もう一度お試しください。</string>
+    <string name="srv_upload_say_which_app">どのアプリの画像かを指定してください。</string>
+    <string name="srv_upload_crew_ended">このクルーは終了から時間がたっているため、画像を追加できません。</string>
+    <string name="srv_upload_not_arrived">画像が届いていません。もう一度送ってください。</string>
+    <string name="srv_upload_choose_own">自分で送った画像を選んでください。</string>
+    <string name="srv_upload_other_purpose">これは別の用途で送られた画像です。</string>
+    <string name="srv_upload_other_crew">これは別のクルーで撮った画像です。</string>
+    <string name="srv_upload_no_file">このファイルは見つかりません。</string>
+    <string name="srv_upload_file_gone">このファイルはもう保存されていません。</string>
+    <string name="srv_upload_file_not_yours">このファイルを見る権限がありません。</string>
+    <string name="srv_upload_members_only_see">クルーの画像を見られるのはメンバーだけです。</string>
+    <string name="srv_upload_pictures_gone">このクルーは終了から時間がたっているため、画像は削除されました。</string>
+    <string name="srv_upload_night_no_picture">その日には画像を追加できません。</string>
+    <string name="srv_upload_open_app_first">先にアプリを開いてください。画像は起動の記録と一緒に保存されます。</string>
+    <string name="srv_upload_picture_already_attached">この画像はすでに別のところで使われています。</string>
+
+    <!-- ===== Volunteering in a crew. ===== -->
+    <string name="srv_volunteer_phone_unknown">この端末は識別情報を取得できないため、ボランティア参加できません。</string>
+    <string name="srv_volunteer_not_started">このクルーはまだ始まっていません。ボランティアは初日が始まってから参加できます。</string>
+    <string name="srv_volunteer_too_late">このクルーは最終日のため、もう参加できません。</string>
+    <string name="srv_volunteer_has_seat">自分のアプリで参加中のクルーには、ボランティア参加できません。</string>
+    <string name="srv_volunteer_same_phone">この端末はすでにこのクルーに参加しています。参加できるのは、クルーごとに端末1台につき1枠です。</string>
+    <string name="srv_volunteer_no_room">このクルーに空き枠はありません。</string>
+    <string name="srv_volunteer_no_place">このボランティア枠は見つかりません。</string>
+    <string name="srv_volunteer_not_active">このクルーのボランティアはすでに終了しています。</string>
+    <string name="srv_volunteer_just_joined_this">このアカウントか端末は、たった今このクルーにボランティア参加しました。</string>
+    <string name="srv_volunteer_just_joined_another">このアカウントか端末は、たった今別のクルーにボランティア参加しました。</string>
+    <string name="srv_volunteer_already_in_crew">すでにこのクルーのボランティアです。</string>
+    <string name="srv_volunteer_gone_left">このクルーからは抜けたため、もうボランティア参加できません。</string>
+    <string name="srv_volunteer_gone_out">このクルーからは外れたため、もうボランティア参加できません。</string>
+    <string name="srv_volunteer_gone_released">このクルーのボランティア枠は終了したため、もう参加できません。</string>
+    <string name="srv_volunteer_gone_removed">運営によりこのクルーから外れたため、もう参加できません。</string>
+    <string name="srv_volunteer_gone_done">このクルーには、すでにボランティア参加しました。</string>
+    <string name="srv_volunteer_already_other">すでに%1$sでボランティア中です。先に終えるか、抜けてください。</string>
+    <string name="srv_volunteer_already_other_unnamed">すでに別のクルーでボランティア中です。先に終えるか、抜けてください。</string>
+    <string name="srv_volunteer_already_one_unnamed">すでにクルーでボランティア中です。先に終えるか、抜けてください。</string>
+    <plurals name="srv_volunteer_account_full">
+        <item quantity="other">同時にボランティア参加できるのは%1$d組までです。先に1組を終えるか、抜けてください。</item>
+    </plurals>
+    <plurals name="srv_volunteer_phone_full">
+        <item quantity="other">この端末はすでに%1$d組のクルーでボランティア中です。先に1組を終えるか、抜けてください。</item>
+    </plurals>
+
+    <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
+    <string name="srv_volunteer_end_app_back">アプリがクルーに復帰しました。</string>
+    <string name="srv_volunteer_end_missed_night">%1$d日目が未達成でした。</string>
+</resources>
