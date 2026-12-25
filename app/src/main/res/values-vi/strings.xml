@@ -21,12 +21,12 @@
     <string name="crew_install">Cài app</string>
     <string name="crew_show_all">Xem cả %1$d</string>
     <string name="crew_show_fewer">Thu gọn</string>
-    <string name="crew_install_to_open_all">Cài %1$d app để Mở tất cả</string>
+    <string name="crew_install_to_open_all">Cài %1$d app để mở tất cả</string>
     <plurals name="crew_open_all_locked">
         <item quantity="other">Cài đủ mới dùng được Mở tất cả. App nào không cài được thì báo lỗi.</item>
     </plurals>
     <plurals name="crew_open_all_locked_volunteer">
-        <item quantity="other">Cài đủ mới dùng được Mở tất cả. Các app khác vẫn mở từng cái được.</item>
+        <item quantity="other">Cài đủ mới dùng được Mở tất cả. Các app khác vẫn mở lần lượt được.</item>
     </plurals>
     <string name="crew_install_these">Cài các app này</string>
     <string name="crew_not_installed">%1$d app chưa cài</string>

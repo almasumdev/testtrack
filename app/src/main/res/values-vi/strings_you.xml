@@ -34,7 +34,7 @@
     <string name="you_badge_level">Cấp %1$d, %2$d trên %3$d điểm kinh nghiệm</string>
     <string name="you_hud_level">Cấp %1$d</string>
     <string name="you_hud_filling">%1$s đang tuyển</string>
-    <string name="you_hud_exp_to_level">%1$d exp nữa lên cấp %2$d</string>
+    <string name="you_hud_exp_to_level">Còn %1$d exp nữa lên cấp %2$d</string>
     <string name="you_hud_exp">%1$d exp</string>
     <string name="you_hud_signed_in">Đã đăng nhập</string>
     <plurals name="you_hud_seats_taken">
@@ -204,8 +204,8 @@
         <item quantity="other">[b]Chờ vào nhóm[/b], còn %1$d ngày</item>
     </plurals>
     <string name="you_invited_in_crew">[b]Đã vào nhóm[/b]</string>
-    <string name="you_invited_in_crew_day">[b]Đã vào nhóm[/b], ngày %1$d trên %2$d</string>
-    <string name="you_invited_paid">[b]Đã trả[/b]. Bạn nhận %1$s</string>
+    <string name="you_invited_in_crew_day">[b]Đã vào nhóm[/b], ngày %1$d/%2$d</string>
+    <string name="you_invited_paid">[b]Đã trả thưởng[/b]. Bạn nhận %1$s</string>
     <string name="you_invited_them_only">[b]Chỉ họ được tix[/b]</string>
     <string name="you_invited_not_finished">[b]Nhóm không chạy xong[/b]</string>
     <plurals name="you_invited_expired">

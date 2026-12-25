@@ -3,7 +3,7 @@
     <string name="chat_page_title">Chat %1$s</string>
     <string name="chat_page_crew">Nhóm</string>
     <string name="chat_page_muted">Đã tắt thông báo</string>
-    <string name="chat_page_removed_title">Bạn không còn ở nhóm này</string>
+    <string name="chat_page_removed_title">Bạn không còn trong nhóm này</string>
     <string name="chat_page_removed_line">Bạn không xem được chat của nhóm nữa.</string>
     <string name="chat_page_failed">Chưa tải được chat</string>
 
@@ -11,7 +11,7 @@
     <string name="chat_closed_removed">Bạn không vào được chat này nữa.</string>
     <string name="chat_closed_gone">Chat này đã bị xóa cùng dữ liệu của nhóm.</string>
     <string name="chat_closed_out">App của bạn đã bị loại khỏi đợt test, bạn đọc được chat nhưng không nhắn được.</string>
-    <string name="chat_paused">Đội ngũ đã tạm khóa tin nhắn của bạn trong chat này.</string>
+    <string name="chat_paused">Admin TestTrack đã tạm khóa tin nhắn của bạn trong chat này.</string>
     <string name="chat_closed_ended">%1$s đã kết thúc nên chat này chỉ đọc được.</string>
     <string name="chat_closed_goes">Chat sẽ bị xóa cùng dữ liệu nhóm vào ngày %1$s.</string>
 
@@ -45,8 +45,8 @@
     <string name="chat_message_deleted">Tin nhắn đã xóa</string>
     <string name="chat_you_blocked">Bạn đã chặn người này.</string>
     <string name="chat_message_hidden">Tin nhắn đã bị ẩn.</string>
-    <string name="chat_message_held">Đang chờ đội ngũ kiểm tra.</string>
-    <string name="chat_team_badge">Đội ngũ TestTrack</string>
+    <string name="chat_message_held">Đang chờ admin TestTrack kiểm tra.</string>
+    <string name="chat_team_badge">Admin TestTrack</string>
     <string name="chat_volunteer_tag">Test giúp</string>
     <string name="chat_go_to_message">Đến tin nhắn</string>
     <string name="chat_select">Chọn</string>
@@ -56,7 +56,7 @@
     <string name="chat_show_time">Xem giờ gửi</string>
 
     <!-- Under your own message. -->
-    <string name="chat_not_sent">Chưa gửi được. Chạm để thử lại</string>
+    <string name="chat_not_sent">Chưa gửi được. Nhấn để thử lại</string>
     <string name="chat_send_queued">Sẽ gửi khi có mạng lại</string>
     <string name="chat_sending">Đang gửi</string>
     <string name="chat_sent">Đã gửi</string>
@@ -70,7 +70,7 @@
     <plurals name="chat_new_count">
         <item quantity="other">%1$d tin mới</item>
     </plurals>
-    <string name="chat_offline">Ngoại tuyến, đang hiện tin đã lưu</string>
+    <string name="chat_offline">Mất mạng, đang hiện tin đã lưu</string>
     <string name="chat_go_newest">Đến tin mới nhất</string>
     <string name="chat_finding">Đang tìm tin nhắn</string>
     <string name="chat_gone_message">Tin nhắn đó không còn nữa.</string>
@@ -122,7 +122,7 @@
     <string name="chat_fault_no_pictures">Hôm nay hết lượt gửi ảnh.</string>
     <string name="chat_fault_no_messages">Hôm nay hết lượt nhắn.</string>
     <string name="chat_fault_no_links">Ở đây không gửi link được.</string>
-    <string name="chat_fault_not_in_crew">Bạn không còn ở nhóm này.</string>
+    <string name="chat_fault_not_in_crew">Bạn không còn trong nhóm này.</string>
     <string name="chat_fault_picture_lost">Ảnh đó không còn trên máy. Gửi lại nhé.</string>
     <string name="chat_fault_rules_declined">Đồng ý với nội quy chat thì mới gửi được.</string>
     <string name="chat_send_out">App của bạn đã bị loại khỏi đợt test nên bạn không nhắn được.</string>
@@ -159,7 +159,7 @@
     <!-- Reporting a message or a member. -->
     <string name="chat_report_title_person">Báo cáo %1$s</string>
     <string name="chat_report_title_message">Báo cáo tin nhắn này</string>
-    <string name="chat_report_body">Đội ngũ đọc mọi báo cáo, thường trong một ngày. Người bị báo cáo không biết ai gửi.</string>
+    <string name="chat_report_body">Admin TestTrack đọc mọi báo cáo, thường trong một ngày. Người bị báo cáo không biết ai gửi.</string>
     <string name="chat_report">Báo cáo</string>
     <string name="chat_report_note_required">Chuyện gì đã xảy ra</string>
     <string name="chat_report_note_optional">Ghi thêm (không bắt buộc)</string>
@@ -169,7 +169,7 @@
     <string name="chat_report_reason_sexual">Nội dung khiêu dâm hoặc bạo lực</string>
     <string name="chat_report_reason_private">Đăng thông tin riêng tư của người khác</string>
     <string name="chat_report_reason_scam">Lừa đảo hoặc dụ lấy tix</string>
-    <string name="chat_report_thanks">Cảm ơn bạn. Đội ngũ sẽ xem.</string>
+    <string name="chat_report_thanks">Cảm ơn bạn. Admin TestTrack sẽ xem.</string>
     <string name="chat_report_not_blocked">Đã nhận báo cáo, nhưng chưa chặn được. Thử lại nhé.</string>
 
     <!-- Blocking a member, asked first. -->
@@ -179,7 +179,7 @@
 
     <!-- The chat rules, asked before a first message. -->
     <string name="chat_rules_title">Nội quy chat</string>
-    <string name="chat_rules_note">Đội ngũ có quyền xóa tin nhắn và cấm chat.</string>
+    <string name="chat_rules_note">Admin TestTrack có quyền xóa tin nhắn và cấm chat.</string>
     <string name="chat_rules_agree">Đồng ý</string>
     <string name="chat_rules_not_now">Để sau</string>
     <string name="chat_rules_full">Đọc đầy đủ nội quy</string>
@@ -270,20 +270,20 @@
     <string name="chat_waiting_reviewer">Một người đánh giá</string>
     <string name="chat_waiting_note_live">%1$s, app đã phát hành</string>
     <string name="chat_waiting_note_test">%1$s, closed testing</string>
-    <string name="chat_waiting_note_live_time">%1$s, đã phát hành, %2$s</string>
-    <string name="chat_waiting_note_test_time">%1$s, closed testing, %2$s</string>
+    <string name="chat_waiting_note_live_time">%1$s, đã phát hành. %2$s</string>
+    <string name="chat_waiting_note_test_time">%1$s, closed testing. %2$s</string>
     <string name="chat_waiting_for_you">Đang chờ bạn</string>
 
     <!-- One review\'s page. -->
     <string name="chat_waiting_load_failed">Chưa tải được mục này</string>
     <string name="chat_waiting_the_reviewer">Người đánh giá</string>
     <string name="chat_waiting_ask_again_title">Xin ảnh chụp mới?</string>
-    <string name="chat_waiting_ask_again_body">Họ có %1$s để chụp lại trên Play. %2$s được giữ đến lúc đó. Bạn chỉ xin được một lần.</string>
+    <string name="chat_waiting_ask_again_body">Họ có %1$s để chụp lại trên Play. %2$s được tạm giữ đến lúc đó. Bạn chỉ xin được một lần.</string>
     <plurals name="chat_waiting_hours">
         <item quantity="other">%1$d giờ</item>
     </plurals>
     <string name="chat_waiting_ask">Xin ảnh</string>
-    <string name="chat_waiting_accept_title">Duyệt lại bài này?</string>
+    <string name="chat_waiting_accept_title">Vẫn duyệt bài này?</string>
     <string name="chat_waiting_accept">Duyệt và trả tix</string>
 
     <!-- Popup lines at the bottom of the screen, used across the app. -->

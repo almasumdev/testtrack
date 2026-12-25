@@ -56,9 +56,9 @@
     <!-- Time left, in short units: d days, h hours, m minutes. Keep short, it sits in a chip. -->
     <string name="common_due_now">Đến hạn</string>
     <string name="common_time_days">%1$d ngày</string>
-    <string name="common_time_days_hours">%1$d ngày %2$dh</string>
-    <string name="common_time_hours">%1$dh</string>
-    <string name="common_time_minutes">%1$dp</string>
+    <string name="common_time_days_hours">%1$d ngày %2$d giờ</string>
+    <string name="common_time_hours">%1$d giờ</string>
+    <string name="common_time_minutes">%1$d phút</string>
     <string name="common_time_left">Còn %1$s</string>
     <string name="common_time_left_to_answer">Còn %1$s để trả lời</string>
 

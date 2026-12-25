@@ -5,12 +5,12 @@
     <string name="intro_next">Tiếp</string>
     <string name="intro_start">Khám phá TestTrack</string>
     <string name="intro_sign_in">Có tài khoản rồi? Đăng nhập</string>
-    <string name="intro_page">Trang %1$d trên %2$d</string>
+    <string name="intro_page">Trang %1$d/%2$d</string>
     <string name="intro_together_label">TESTER CHO APP CỦA BẠN</string>
     <string name="intro_together_title">Đủ 12 tester, miễn phí</string>
     <string name="intro_together_body">Google Play yêu cầu tài khoản lập trình viên mới phải có 12 tester trong 14 ngày. Ở đây bạn test app của người khác, họ test app của bạn. Không mất đồng nào.</string>
     <string name="intro_feedback_label">GÓP Ý</string>
-    <string name="intro_feedback_title">Góp ý thật từ người dùng, miễn phí</string>
+    <string name="intro_feedback_title">Góp ý từ người dùng thật, miễn phí</string>
     <string name="intro_feedback_body">Người thật dùng app của bạn rồi góp ý trên Google Play, đúng phần bạn muốn hỏi. Trả bằng tix, không bao giờ bằng tiền.</string>
     <string name="intro_progress_label">14 NGÀY CÙNG NHÓM</string>
     <string name="intro_progress_title">Mỗi tối vài phút, không tốn phí</string>

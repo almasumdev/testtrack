@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lobby_heading_your_app">App của bạn</string>
-    <string name="lobby_heading_your_part">Phần của bạn</string>
+    <string name="lobby_heading_your_part">Việc của bạn</string>
     <string name="lobby_heading_apps">Các app</string>
     <string name="lobby_heading_your_nights">Các ngày của bạn</string>
     <string name="lobby_heading_does_it_install">Bạn cài được không?</string>
@@ -16,7 +16,7 @@
     <string name="lobby_asked_why">Play không kiểm tra được mấy app này nên thành viên quyết định.</string>
     <string name="lobby_asked_step_install">1. Cài app ngay trên dòng của app đó.</string>
     <string name="lobby_asked_step_answer">2. Cài xong, dòng đó sẽ hỏi app có chạy không. Trả lời Có hoặc Không.</string>
-    <string name="lobby_asked_step_wont">3. Không cài được? Chạm vào dòng đó để báo.</string>
+    <string name="lobby_asked_step_wont">3. Không cài được? Nhấn vào dòng đó để báo.</string>
 
     <!-- The card at the top of a crew that has not started yet. -->
     <string name="lobby_chip_filling">Đang tuyển, %1$d/%2$d</string>
@@ -45,7 +45,7 @@
         <item quantity="other">Bạn test %1$d ngày</item>
     </plurals>
     <string name="lobby_chip_joining_day">Vào từ ngày %1$d</string>
-    <string name="lobby_joining_line">Nhóm này đang chạy rồi. Ngày đầu của bạn là ngày %1$d, từ 0 giờ theo giờ của bạn. Cài sẵn các app trước đó thì không bị tính lỡ ngày nào.</string>
+    <string name="lobby_joining_line">Nhóm này đang chạy rồi. Bạn bắt đầu từ ngày %1$d của đợt test, tính từ 0 giờ theo giờ của bạn. Cài sẵn các app trước đó thì không bị tính lỡ ngày nào.</string>
     <string name="lobby_you_join_day">Bạn tham gia từ ngày %1$d</string>
     <plurals name="lobby_days_for_you">
         <item quantity="other">Bạn test %1$d ngày</item>
@@ -78,9 +78,9 @@
 
     <!-- Your app was sent back, or taken out, before the run. %1$s is the crew's name. -->
     <string name="lobby_chip_sent_back">Bị trả về</string>
-    <string name="lobby_chip_taken_out">Bị gỡ ra</string>
+    <string name="lobby_chip_taken_out">Bị loại</string>
     <string name="lobby_not_in_any_more">Không còn ở %1$s.</string>
-    <string name="lobby_team_took_app_out">Đội ngũ TestTrack đã gỡ app của bạn ra</string>
+    <string name="lobby_team_took_app_out">Admin TestTrack đã loại app của bạn</string>
     <string name="lobby_your_app_came_back">App của bạn bị trả về</string>
     <string name="lobby_it_is_not_in">App không còn ở %1$s.</string>
     <string name="lobby_came_back_before_run">App bị trả về trước khi đợt test bắt đầu.</string>
@@ -96,7 +96,7 @@
     <plurals name="lobby_tix_on_way_back">
         <item quantity="other">Đang hoàn %1$d tix cho bạn.</item>
     </plurals>
-    <string name="lobby_placed_free">Đội ngũ TestTrack xếp chỗ này miễn phí nên không có gì để hoàn.</string>
+    <string name="lobby_placed_free">Admin TestTrack xếp chỗ này miễn phí nên không có gì để hoàn.</string>
     <plurals name="lobby_its_tix_refunded">
         <item quantity="other">%1$d tix của chỗ này đã được hoàn.</item>
     </plurals>
@@ -104,7 +104,7 @@
 
     <!-- A crew's card in the list of crews. Short: it shares a line with another text. -->
     <string name="lobby_row_count_in">Đã nhận %1$d/%2$d</string>
-    <string name="lobby_row_taken_out">Bị đội ngũ gỡ ra</string>
+    <string name="lobby_row_taken_out">Bị admin loại</string>
     <string name="lobby_row_needs_fix">App của bạn cần sửa</string>
     <string name="lobby_row_checking">Thành viên đang kiểm tra app</string>
     <string name="lobby_row_starts_any_moment">Sắp bắt đầu</string>
@@ -213,20 +213,20 @@
 
     <!-- An invite to test someone's app, and the sheet that answers it. -->
     <string name="lobby_invite_from">%1$s mời bạn</string>
-    <string name="lobby_invite_row_line">Test %1$s. Không tix, không luật.</string>
+    <string name="lobby_invite_row_line">Test %1$s. Không tix, không ràng buộc.</string>
     <string name="lobby_invite_see">Xem</string>
     <string name="lobby_invite_title">Test %1$s?</string>
     <string name="lobby_invite_subtitle_from">Từ %1$s</string>
     <string name="lobby_invite_open_when">Mở app từ TestTrack lúc nào tùy bạn.</string>
     <string name="lobby_invite_only_owner">[b]Chỉ %1$s thấy[/b] những ngày bạn mở app.</string>
-    <string name="lobby_invite_no_rules">Không tix, không luật. Dừng lúc nào cũng được.</string>
+    <string name="lobby_invite_no_rules">Không tix, không ràng buộc. Dừng lúc nào cũng được.</string>
     <string name="lobby_invite_ends_when">Kết thúc cùng %1$s.</string>
     <string name="lobby_invite_decline">Từ chối</string>
     <string name="lobby_invite_accept">Đồng ý</string>
 
     <!-- Testing someone's app: the list on the run tab, and the app's own page. -->
     <string name="lobby_private_testing">Test riêng</string>
-    <string name="lobby_private_testing_note">Ở đây không có tix hay luật. Chỉ chủ app thấy khi bạn mở app của họ.</string>
+    <string name="lobby_private_testing_note">Ở đây không có tix, cũng không ràng buộc gì. Chỉ chủ app thấy khi bạn mở app của họ.</string>
     <string name="lobby_band_starts_midnight">Bắt đầu lúc 0 giờ, giờ của bạn</string>
     <string name="lobby_band_not_installed">Chưa cài</string>
     <string name="lobby_tile_for_owner">Cho %1$s</string>
@@ -240,7 +240,7 @@
     <string name="lobby_page_stop">Ngừng test</string>
     <string name="lobby_page_keep_testing">Test tiếp</string>
     <string name="lobby_page_stopped">Đã dừng</string>
-    <string name="lobby_night_of">Ngày %1$d trên %2$d</string>
+    <string name="lobby_night_of">Ngày %1$d/%2$d</string>
     <plurals name="lobby_page_ends_in">
         <item quantity="other">Còn %1$d ngày</item>
     </plurals>
@@ -285,7 +285,7 @@
     <string name="lobby_join_miss">[b]Lỡ một ngày là bị loại.[/b] Sót một app cũng tính là lỡ.</string>
     <string name="lobby_join_chat">Bạn được chat với nhóm. Báo lỗi và bỏ phiếu chỉ dành cho thành viên.</string>
     <string name="lobby_join_leave">Rời lúc nào cũng được. Tix đã kiếm vẫn là của bạn.</string>
-    <string name="lobby_join_first_night">Ngày đầu của bạn là [b]ngày %1$d[/b], từ 0 giờ theo giờ của bạn. Nhớ cài app trước đó.</string>
+    <string name="lobby_join_first_night">Bạn bắt đầu từ [b]ngày %1$d[/b] của đợt test, tính từ 0 giờ theo giờ của bạn. Nhớ cài app trước đó.</string>
 
     <!-- A volunteer's card while the crew runs. -->
     <string name="lobby_vol_card_title">Đang test giúp</string>
@@ -310,13 +310,13 @@
     <string name="lobby_vol_closed_chip">Đã đóng suất</string>
     <string name="lobby_vol_closed_title">Suất test giúp của bạn ở %1$s đã đóng</string>
     <string name="lobby_vol_closed_line">Có app quay lại đợt test. Những ngày bạn làm xong vẫn được trả tix.</string>
-    <string name="lobby_vol_removed_title">Đội ngũ TestTrack đã mời bạn ra khỏi %1$s</string>
+    <string name="lobby_vol_removed_title">Admin TestTrack đã loại bạn khỏi %1$s</string>
     <string name="lobby_vol_left_chip">Đã rời</string>
     <string name="lobby_vol_left_title">Bạn đã rời %1$s</string>
     <string name="lobby_vol_nights_paid">Những ngày bạn làm xong vẫn được trả tix.</string>
     <string name="lobby_vol_find_another">Tìm nhóm khác</string>
-    <string name="lobby_vol_one_miss">Tình nguyện viên lỡ một ngày là bị loại, nên %1$s không nhận bạn lại được.</string>
-    <string name="lobby_vol_not_again">Bạn không test giúp %1$s lại được.</string>
+    <string name="lobby_vol_one_miss">Tình nguyện viên lỡ một ngày là bị loại, nên %1$s không thể nhận lại bạn.</string>
+    <string name="lobby_vol_not_again">Bạn không thể test giúp %1$s lần nữa.</string>
     <string name="lobby_vol_tile_ended">Không còn test giúp ở đây</string>
     <plurals name="lobby_vol_tile_paid">
         <item quantity="other">Đang test giúp, %1$d tix mỗi ngày</item>
@@ -324,7 +324,7 @@
 
     <!-- Finished volunteer places, in the record list. -->
     <string name="lobby_stint_out">Bạn đã bị loại</string>
-    <string name="lobby_stint_removed">Đội ngũ TestTrack đã mời bạn ra</string>
+    <string name="lobby_stint_removed">Admin TestTrack đã loại bạn</string>
     <string name="lobby_stint_released">Suất đóng vì có app quay lại</string>
     <string name="lobby_stint_done">Bạn đã test giúp đến cuối</string>
     <string name="lobby_stint_left_early">Bạn rời trước ngày đầu tiên</string>

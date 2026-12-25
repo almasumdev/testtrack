@@ -27,7 +27,7 @@
     <string name="sys_signin_add_account">Thêm tài khoản Google</string>
     <string name="sys_signin_failed_default">Chưa đăng nhập được. Tài khoản của bạn không sao. Lát nữa thử lại nhé.</string>
     <string name="sys_signin_unreachable">Chưa kết nối được TestTrack. Lát nữa thử lại nhé.</string>
-    <string name="sys_signin_google_silent">Google không phản hồi. Đóng hẳn TestTrack trong danh sách app gần đây, mở lại rồi chạm Tiếp tục với Google. Nếu vẫn vậy, khởi động lại máy. Tài khoản của bạn không sao.</string>
+    <string name="sys_signin_google_silent">Google không phản hồi. Đóng hẳn TestTrack trong danh sách app gần đây, mở lại rồi nhấn \"Tiếp tục với Google\". Nếu vẫn vậy, khởi động lại máy. Tài khoản của bạn không sao.</string>
 
     <!-- Sign-in sheet: cards shown once after signing in. -->
     <string name="sys_starter_title">Máy này đã nhận tix tặng</string>
@@ -74,7 +74,7 @@
     <string name="sys_group_checking_why">Cần có để đánh giá và test theo nhóm. Mất vài giây thôi.</string>
     <string name="sys_group_join_why">Chủ app chia sẻ bản closed testing cho Google Group này. Tham gia một lần là cài được app của họ từ Play.</string>
     <string name="sys_group_joined_why">Bạn đánh giá và test theo nhóm được rồi.</string>
-    <string name="sys_group_still_out_why">Chạm Tham gia nhóm xong, Google có thể mất một hai phút mới cập nhật. Nếu vẫn chưa được, kiểm tra hai điều này.</string>
+    <string name="sys_group_still_out_why">Sau khi bạn nhấn \"Tham gia nhóm\", Google có thể mất một hai phút mới cập nhật. Nếu vẫn chưa được, kiểm tra hai điều này.</string>
     <string name="sys_group_still_in">Nếu bạn đã tham gia rồi thì vẫn còn trong nhóm.</string>
 
     <!-- Testers group sheet: the account row, a short status under the email address. -->
@@ -95,7 +95,7 @@
 
     <!-- Testers group sheet: the three numbered steps and the hint after a second no. -->
     <string name="sys_group_step_open">Mở Google Group bằng tài khoản này</string>
-    <string name="sys_group_step_join">Chạm [b]Tham gia nhóm[/b]</string>
+    <string name="sys_group_step_join">Nhấn [b]Tham gia nhóm[/b]</string>
     <string name="sys_group_step_join_note">Vào xong, Google có thể báo bạn không xem được bài đăng. Bình thường thôi, bạn đã vào rồi.</string>
     <string name="sys_group_step_return">Quay lại đây để kiểm tra lần nữa</string>
     <string name="sys_group_hint_account">Đang hiện tài khoản khác?</string>
@@ -109,10 +109,10 @@
          shows for "Closed testing", "Testers" and "Google Groups". -->
     <string name="sys_howto_title">Thêm Google Group tester</string>
     <string name="sys_howto_step_open">Mở Thử nghiệm khép kín trong Play Console</string>
-    <string name="sys_howto_step_track">Mở track của bạn, vào tab Người thử nghiệm</string>
+    <string name="sys_howto_step_track">Mở kênh của bạn, vào tab Người thử nghiệm</string>
     <string name="sys_howto_step_paste">Chọn Google Groups, dán địa chỉ rồi lưu</string>
-    <string name="sys_howto_step_rollout">Đưa một bản phát hành lên track đó</string>
-    <string name="sys_howto_zoom">Chụm hai ngón hoặc chạm hai lần để phóng to</string>
+    <string name="sys_howto_step_rollout">Phát hành một bản lên kênh đó</string>
+    <string name="sys_howto_zoom">Chụm hai ngón hoặc nhấn hai lần để phóng to</string>
 
     <!-- The screen an emulator gets instead of the app. -->
     <string name="sys_emulator_robot">Cần điện thoại thật</string>
@@ -154,7 +154,7 @@
     <string name="sys_feedback_accepts_in_day">Bạn không duyệt thì một ngày nữa bài tự duyệt.</string>
     <string name="sys_feedback_soon_title">Đánh giá cho %1$s sắp tự duyệt</string>
     <string name="sys_feedback_soon_title_yours">Đánh giá cho app của bạn sắp tự duyệt</string>
-    <string name="sys_feedback_soon_body">Khoảng %1$dh nữa bài được duyệt và trả tix. Có gì sai thì kiểm tra ngay.</string>
+    <string name="sys_feedback_soon_body">Khoảng %1$d giờ nữa bài được duyệt và trả tix. Có gì sai thì kiểm tra ngay.</string>
 
     <!-- Notifications to a reviewer about their own review. %1$s is the app\'s name; each "unnamed"
          one is for an app with no name. -->
@@ -167,12 +167,12 @@
     <string name="sys_feedback_refused_unnamed">Đánh giá của bạn bị từ chối</string>
     <string name="sys_feedback_answer_left">Bạn còn %1$s để trả lời.</string>
     <string name="sys_feedback_answer_once">Bạn được trả lời một lần.</string>
-    <string name="sys_feedback_then_team">Sau đó đội ngũ TestTrack quyết định.</string>
-    <string name="sys_feedback_team_deciding">Đội ngũ TestTrack đang phân xử.</string>
+    <string name="sys_feedback_then_team">Sau đó admin TestTrack quyết định.</string>
+    <string name="sys_feedback_team_deciding">Admin TestTrack đang phân xử.</string>
     <string name="sys_feedback_unpaid">Đánh giá cho %1$s không được trả tix</string>
     <string name="sys_feedback_unpaid_unnamed">Đánh giá của bạn không được trả tix</string>
     <string name="sys_feedback_no_screenshot">Không có ảnh mới gửi kịp hạn.</string>
-    <string name="sys_feedback_sided">Đội ngũ TestTrack xử cho chủ app</string>
+    <string name="sys_feedback_sided">Admin TestTrack đứng về phía chủ app</string>
     <string name="sys_feedback_unpaid_line">Đánh giá của bạn cho %1$s không được trả tix.</string>
     <string name="sys_feedback_unpaid_line_unnamed">Đánh giá của bạn không được trả tix.</string>
     <string name="sys_feedback_ran_out">Bài đánh giá %1$s đã hết hạn</string>
@@ -187,7 +187,7 @@
 
     <!-- Crew notifications: the category in Android\'s settings. -->
     <string name="sys_crews_channel">Nhóm test</string>
-    <string name="sys_crews_channel_about">Nhóm của bạn: gom người, bắt đầu, app cần mở tối nay, báo lỗi và ngày bị lỡ.</string>
+    <string name="sys_crews_channel_about">Nhóm của bạn: tuyển người, bắt đầu, app cần mở tối nay, báo lỗi và ngày bị lỡ.</string>
 
     <!-- Sending a picture: why it did not go. -->
     <string name="sys_picture_full_later">Hiện chưa lưu ảnh được. Ảnh sẽ tự gửi sau.</string>
@@ -202,7 +202,7 @@
 
     <!-- The floating camera button for a review\'s screenshot. -->
     <string name="sys_capture_button">Chụp ảnh đánh giá. Kéo để di chuyển.</string>
-    <string name="sys_capture_notification">Chạm nút máy ảnh để chụp ảnh đánh giá</string>
+    <string name="sys_capture_notification">Nhấn nút máy ảnh để chụp ảnh đánh giá</string>
     <string name="sys_capture_channel">Ảnh chụp đánh giá</string>
 
     <!-- The camera that takes a picture of each app opened in the night\'s round. -->
@@ -219,18 +219,18 @@
     <plurals name="sys_round_skipped">
         <item quantity="other">Đã bỏ qua %1$d app.</item>
     </plurals>
-    <string name="sys_round_short">%1$s mới mở %2$ds. Cần %3$ds mới được tính.</string>
+    <string name="sys_round_short">%1$s mới mở %2$d giây. Cần %3$d giây mới được tính.</string>
     <string name="sys_round_not_installed">%1$s chưa cài trên máy này.</string>
     <string name="sys_round_not_opened">Không mở được %1$s.</string>
     <string name="sys_round_not_saved">Chưa lưu được lượt mở %1$s. Có mạng thì mở lại.</string>
     <string name="sys_round_you_skipped">Bạn đã bỏ qua %1$s.</string>
     <string name="sys_round_broke">%1$s bị lỗi nên đã bỏ qua.</string>
-    <string name="sys_round_stopped_at">Đã dừng ở %1$s. Chạm Mở tất cả để chạy tiếp.</string>
-    <string name="sys_round_sharing_stopped">Đã ngừng chia sẻ màn hình. Chạm Mở tất cả để chạy tiếp.</string>
-    <string name="sys_round_usage_off">Quyền truy cập dữ liệu sử dụng đang tắt. Bật lên rồi chạm Mở tất cả.</string>
-    <string name="sys_round_not_opening">Không mở được app từ đồng hồ nổi. Chạm Mở tất cả để thử lại.</string>
-    <string name="sys_round_offline">Mất kết nối với TestTrack nên lượt mở đã dừng. Có mạng thì chạm Mở tất cả.</string>
-    <string name="sys_round_new_night">Đã sang ngày mới. Chạm Mở tất cả lại.</string>
+    <string name="sys_round_stopped_at">Đã dừng ở %1$s. Nhấn Mở tất cả để chạy tiếp.</string>
+    <string name="sys_round_sharing_stopped">Đã ngừng chia sẻ màn hình. Nhấn Mở tất cả để chạy tiếp.</string>
+    <string name="sys_round_usage_off">Quyền truy cập dữ liệu sử dụng đang tắt. Bật lên rồi nhấn Mở tất cả.</string>
+    <string name="sys_round_not_opening">Không mở được app từ đồng hồ nổi. Nhấn Mở tất cả để thử lại.</string>
+    <string name="sys_round_offline">Mất kết nối với TestTrack nên lượt mở đã dừng. Có mạng thì nhấn Mở tất cả.</string>
+    <string name="sys_round_new_night">Đã sang ngày mới. Nhấn Mở tất cả lại.</string>
     <plurals name="sys_round_missing">
         <item quantity="other">Thiếu %1$d ảnh. Thêm ở dòng của app đó.</item>
     </plurals>
