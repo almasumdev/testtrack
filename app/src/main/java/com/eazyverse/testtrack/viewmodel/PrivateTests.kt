@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.viewmodel
 
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.ApiMyPrivateTest
@@ -157,7 +158,7 @@ internal fun ApiMyPrivateTest.toTest() =
         packageName = packageName,
         icon = icon,
         notes = notes,
-        ownerName = ownerName,
+        ownerName = serverText(ownerName, ownerNameKey),
         crewName = crewName,
         day = day,
         firstNight = firstNight,
@@ -170,11 +171,11 @@ internal fun ApiPrivateTester.toTester() =
     PrivateTester(
         id = id,
         seatId = seatId,
-        name = name.ifBlank { email },
+        name = serverText(name, nameKey).ifBlank { email },
         photo = photo,
         email = email,
         state = PrivateState.of(state),
-        endReason = endReason,
+        endReason = serverText(endReason, endReasonKey, endReasonArgs),
         firstNight = firstNight,
         day = day,
         nights = nights.map { PrivateNight(it.day, it.opened) },

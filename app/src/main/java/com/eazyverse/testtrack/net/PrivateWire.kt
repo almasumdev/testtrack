@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.net
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 /*
  * Private testers, as the server says them: somebody an app's owner asked by email to open that
@@ -57,6 +58,9 @@ data class ApiPrivateTester(
     /** Each night from [firstNight] to [day], opened or not. Nights to come are not listed. */
     val nights: List<ApiPrivateNight> = emptyList(),
     @SerialName("opened_days") val openedDays: Int = 0,
+    @SerialName("name_key") val nameKey: String = "",
+    @SerialName("end_reason_key") val endReasonKey: String = "",
+    @SerialName("end_reason_args") val endReasonArgs: JsonElement? = null,
 )
 
 /** Everyone the owner asked about one app, in any state, oldest first. */
@@ -86,6 +90,7 @@ data class ApiMyPrivateTest(
     @SerialName("run_days") val runDays: Int = 14,
     @SerialName("opened_today") val openedToday: Boolean = false,
     @SerialName("opened_days") val openedDays: Int = 0,
+    @SerialName("owner_name_key") val ownerNameKey: String = "",
 )
 
 /** The asks still open for the reader: waiting for an answer, or accepted. */

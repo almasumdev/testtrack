@@ -50,6 +50,9 @@ data class ChatPerson(
     val volunteer: Boolean = false,
     /** Their account, to report or block them. */
     val userId: String = "",
+    /** The wording key of a name the server gave, and the name as sent: what the kept copy writes back. */
+    val nameKey: String = "",
+    val sentName: String = name,
 )
 
 enum class ChatKind {
@@ -67,7 +70,9 @@ enum class ChatKind {
 data class ChatMention(
     val app: Boolean,
     val seatId: String,
+    /** As the server sent it; [labelKey] says which of the server's own names it is, if it is one. */
     val label: String,
+    val labelKey: String = "",
 )
 
 /** The message a reply quotes. */

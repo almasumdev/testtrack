@@ -3,6 +3,7 @@ package com.eazyverse.testtrack.viewmodel
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiCrewRecord
 import com.eazyverse.testtrack.net.ApiError
@@ -217,7 +218,7 @@ private fun ApiCrewRecord.toRecord() =
         floor = floor,
         movedToCrewNumber = movedToCrewNumber,
         movedToCrewId = movedToCrewId,
-        outReason = outReason,
+        outReason = outReason?.let { serverText(it, outReasonKey, outReasonArgs) },
         doneAt = doneAt,
         prodAccess = prodAccess,
         prodAccessUntil = prodAccessUntil,
@@ -257,5 +258,5 @@ internal fun ApiVolunteerStint.toStint() =
         lastNight = lastNight,
         nightsPaid = nightsPaid,
         tixEarned = tixEarned,
-        endReason = endReason,
+        endReason = serverText(endReason, endReasonKey, endReasonArgs),
     )

@@ -12,6 +12,7 @@ import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.RoundStore
 import com.eazyverse.testtrack.data.UsageRepo
 import com.eazyverse.testtrack.domain.AppNight
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
@@ -294,7 +295,7 @@ class CrewViewModel : ViewModel() {
         // volunteering list, not here. A newer server leaves it out already; an older one sends it.
         showCrews(crewsOf(answer))
         open = answer.open?.toCrew(member = false)
-        blocked = answer.blocked
+        blocked = answer.blocked?.let { serverText(it, answer.blockedKey, answer.blockedArgs) }
         blockedCrew = answer.blockedCrew
         live.channels(crews.channelIds())
         warmer.warm(crews.packageNames())
