@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The crew chat page. -->
+    <string name="chat_page_title">دردشة %1$s</string>
+    <string name="chat_page_crew">المجموعة</string>
+    <string name="chat_page_muted">مكتومة</string>
+    <string name="chat_page_removed_title">لم تعد في هذه المجموعة</string>
+    <string name="chat_page_removed_line">دردشتها مغلقة أمامك.</string>
+    <string name="chat_page_failed">تعذّر تحميل الدردشة</string>
+
+    <!-- In place of the typing box. -->
+    <string name="chat_closed_removed">هذه الدردشة مغلقة أمامك.</string>
+    <string name="chat_closed_gone">حُذفت هذه الدردشة مع بيانات المجموعة.</string>
+    <string name="chat_closed_out">تطبيقك خارج هذه الجولة، فيمكنك قراءة الدردشة دون الكتابة فيها.</string>
+    <string name="chat_paused">أوقف فريق TestTrack رسائلك في هذه الدردشة.</string>
+    <string name="chat_closed_ended">انتهت %1$s، فهذه الدردشة للقراءة فقط.</string>
+    <string name="chat_closed_goes">ستُحذف مع بيانات المجموعة في %1$s.</string>
+
+    <!-- The line under a member's name on their profile. -->
+    <string name="chat_member_crew_finished">انتهت المجموعة</string>
+    <string name="chat_member_waiting">بانتظار بدء الجولة</string>
+    <string name="chat_member_done">أنهى مهام اليوم</string>
+    <string name="chat_member_opened">فتح اليوم %1$d من %2$d</string>
+
+    <!-- Asked before deleting your own messages. -->
+    <plurals name="chat_delete_title">
+        <item quantity="zero">حذف %1$d رسالة؟</item>
+        <item quantity="one">حذف هذه الرسالة؟</item>
+        <item quantity="two">حذف رسالتين؟</item>
+        <item quantity="few">حذف %1$d رسائل؟</item>
+        <item quantity="many">حذف %1$d رسالة؟</item>
+        <item quantity="other">حذف %1$d رسالة؟</item>
+    </plurals>
+    <plurals name="chat_delete_body">
+        <item quantity="zero">ستُحذف لدى الجميع في %1$s. وتبقى محسوبة من رسائل اليوم.</item>
+        <item quantity="one">ستُحذف لدى الجميع في %1$s. وتبقى محسوبة من رسائل اليوم.</item>
+        <item quantity="two">ستُحذفان لدى الجميع في %1$s. وتبقيان محسوبتين من رسائل اليوم.</item>
+        <item quantity="few">ستُحذف لدى الجميع في %1$s. وتبقى محسوبة من رسائل اليوم.</item>
+        <item quantity="many">ستُحذف لدى الجميع في %1$s. وتبقى محسوبة من رسائل اليوم.</item>
+        <item quantity="other">ستُحذف لدى الجميع في %1$s. وتبقى محسوبة من رسائل اليوم.</item>
+    </plurals>
+    <plurals name="chat_delete_keep">
+        <item quantity="zero">إبقاؤها</item>
+        <item quantity="one">إبقاؤها</item>
+        <item quantity="two">إبقاؤهما</item>
+        <item quantity="few">إبقاؤها</item>
+        <item quantity="many">إبقاؤها</item>
+        <item quantity="other">إبقاؤها</item>
+    </plurals>
+    <string name="chat_delete">حذف</string>
+
+    <string name="chat_you">أنت</string>
+    <string name="chat_bot_name">بوت المجموعة</string>
+    <string name="chat_someone">أحدهم</string>
+    <string name="chat_mention_someone">أحدهم</string>
+    <string name="chat_mention_app">تطبيق</string>
+    <string name="chat_quote_picture">صورة</string>
+
+    <!-- A message. -->
+    <string name="chat_message_deleted">رسالة محذوفة</string>
+    <string name="chat_you_blocked">حظرت هذا العضو.</string>
+    <string name="chat_message_hidden">رسالة مخفية.</string>
+    <string name="chat_message_held">محجوبة حتى يراجعها فريق TestTrack.</string>
+    <string name="chat_team_badge">فريق TestTrack</string>
+    <string name="chat_volunteer_tag">متطوع</string>
+    <string name="chat_go_to_message">الانتقال إلى الرسالة</string>
+    <string name="chat_select">تحديد</string>
+    <string name="chat_unselect">إلغاء التحديد</string>
+    <string name="chat_see_who">معرفة صاحب الصورة</string>
+    <string name="chat_open_picture">فتح الصورة</string>
+    <string name="chat_show_time">إظهار الوقت</string>
+
+    <!-- Under your own message. -->
+    <string name="chat_not_sent">لم تُرسل. اضغط لإعادة المحاولة</string>
+    <string name="chat_send_queued">تُرسل عند عودة الاتصال</string>
+    <string name="chat_sending">جارٍ الإرسال</string>
+    <string name="chat_sent">أُرسلت</string>
+
+    <!-- A chat nobody has written in. -->
+    <string name="chat_empty_title">لا توجد رسائل بعد</string>
+    <string name="chat_empty_write">سلّم على مجموعتك.</string>
+    <string name="chat_empty_read">لم يكتب أحد في هذه الدردشة.</string>
+
+    <!-- Over the thread. -->
+    <plurals name="chat_new_count">
+        <item quantity="zero">%1$d جديدة</item>
+        <item quantity="one">رسالة جديدة</item>
+        <item quantity="two">رسالتان جديدتان</item>
+        <item quantity="few">%1$d رسائل جديدة</item>
+        <item quantity="many">%1$d رسالة جديدة</item>
+        <item quantity="other">%1$d رسالة جديدة</item>
+    </plurals>
+    <string name="chat_offline">لا يوجد اتصال، تظهر الرسائل المحفوظة</string>
+    <string name="chat_go_newest">الانتقال إلى أحدث رسالة</string>
+    <string name="chat_finding">جارٍ البحث عن الرسالة</string>
+    <string name="chat_gone_message">لم تعد تلك الرسالة موجودة.</string>
+
+    <!-- A picture in a message. -->
+    <string name="chat_picture_waiting">بانتظار الإرسال</string>
+    <string name="chat_picture_yours">صورتك</string>
+    <string name="chat_picture_theirs">صورة</string>
+    <string name="chat_picture_load_failed">تعذّر التحميل</string>
+    <string name="chat_picture_expired">انتهت مدة الصورة</string>
+    <string name="chat_picture_gone_hours">تُحذف بعد %1$d س</string>
+    <string name="chat_picture_gone_minutes">تُحذف بعد %1$d د</string>
+
+    <!-- The typing box. -->
+    <string name="chat_replying_to">الرد على %1$s</string>
+    <string name="chat_stop_replying">إلغاء الرد</string>
+    <string name="chat_field_hint">رسالة إلى %1$s</string>
+    <string name="chat_field_none_left">انتهت رسائل اليوم</string>
+    <plurals name="chat_field_left">
+        <item quantity="zero">بقي %1$d</item>
+        <item quantity="one">بقي %1$d</item>
+        <item quantity="two">بقي %1$d</item>
+        <item quantity="few">بقي %1$d</item>
+        <item quantity="many">بقي %1$d</item>
+        <item quantity="other">بقي %1$d</item>
+    </plurals>
+    <plurals name="chat_field_left_spoken">
+        <item quantity="zero">لم تبقَ رسائل اليوم</item>
+        <item quantity="one">بقيت رسالة واحدة اليوم</item>
+        <item quantity="two">بقيت رسالتان اليوم</item>
+        <item quantity="few">بقيت %1$d رسائل اليوم</item>
+        <item quantity="many">بقيت %1$d رسالة اليوم</item>
+        <item quantity="other">بقيت %1$d رسالة اليوم</item>
+    </plurals>
+    <string name="chat_mention_button">الإشارة إلى أحد</string>
+    <string name="chat_mention_row">الإشارة إلى %1$s</string>
+    <string name="chat_send">إرسال</string>
+
+    <!-- Why what is written cannot be sent. -->
+    <string name="chat_draft_link">لا يمكن إرسال الروابط هنا. احذف الرابط لترسل. للإشارة إلى تطبيق، اكتب @ واختره.</string>
+    <string name="chat_draft_link_caption">لا يمكن إرسال الروابط هنا. احذف الرابط لترسل.</string>
+    <plurals name="chat_draft_too_long">
+        <item quantity="zero">تجاوزت %1$d حرف. اختصر الرسالة لترسلها.</item>
+        <item quantity="one">تجاوزت حرفًا واحدًا. اختصر الرسالة لترسلها.</item>
+        <item quantity="two">تجاوزت حرفين. اختصر الرسالة لترسلها.</item>
+        <item quantity="few">تجاوزت %1$d أحرف. اختصر الرسالة لترسلها.</item>
+        <item quantity="many">تجاوزت %1$d حرفًا. اختصر الرسالة لترسلها.</item>
+        <item quantity="other">تجاوزت %1$d حرف. اختصر الرسالة لترسلها.</item>
+    </plurals>
+    <plurals name="chat_draft_mentions">
+        <item quantity="zero">لا يمكن الإشارة إلى أحد في الرسالة (%1$d).</item>
+        <item quantity="one">يمكنك الإشارة إلى شخص أو تطبيق واحد في الرسالة.</item>
+        <item quantity="two">يمكنك الإشارة إلى شخصين أو تطبيقين في الرسالة.</item>
+        <item quantity="few">يمكنك الإشارة إلى %1$d أشخاص أو تطبيقات كحد أقصى في الرسالة.</item>
+        <item quantity="many">يمكنك الإشارة إلى %1$d شخصًا أو تطبيقًا كحد أقصى في الرسالة.</item>
+        <item quantity="other">يمكنك الإشارة إلى %1$d شخص أو تطبيق كحد أقصى في الرسالة.</item>
+    </plurals>
+
+    <!-- The picture button. -->
+    <string name="chat_send_picture">إرسال صورة</string>
+    <string name="chat_no_pictures_button">انتهت صور اليوم</string>
+    <string name="chat_still_loading">ما زالت الدردشة قيد التحميل. حاول بعد قليل.</string>
+    <string name="chat_tip_no_messages">انتهت رسائل اليوم. تتجدد بعد منتصف الليل.</string>
+    <plurals name="chat_tip_no_pictures">
+        <item quantity="zero">انتهت صور اليوم. تتجدد بعد منتصف الليل (%1$d).</item>
+        <item quantity="one">انتهت صور اليوم. تحصل على صورة أخرى بعد منتصف الليل.</item>
+        <item quantity="two">انتهت صور اليوم. تحصل على صورتين أخريين بعد منتصف الليل.</item>
+        <item quantity="few">انتهت صور اليوم. تحصل على %1$d صور أخرى بعد منتصف الليل.</item>
+        <item quantity="many">انتهت صور اليوم. تحصل على %1$d صورة أخرى بعد منتصف الليل.</item>
+        <item quantity="other">انتهت صور اليوم. تحصل على %1$d صورة أخرى بعد منتصف الليل.</item>
+    </plurals>
+
+    <!-- A message or picture that did not send. -->
+    <string name="chat_fault_no_pictures">انتهت صور اليوم.</string>
+    <string name="chat_fault_no_messages">انتهت رسائل اليوم.</string>
+    <string name="chat_fault_no_links">لا يمكن إرسال الروابط هنا.</string>
+    <string name="chat_fault_not_in_crew">لم تعد في هذه المجموعة.</string>
+    <string name="chat_fault_picture_lost">لم تعد تلك الصورة على هذا الهاتف. أرسلها من جديد.</string>
+    <string name="chat_fault_rules_declined">وافق على قواعد الدردشة لترسل.</string>
+    <string name="chat_send_out">تطبيقك خارج هذه الجولة، فلا يمكنك الإرسال.</string>
+    <string name="chat_send_closed">لا يمكنك الإرسال في هذه الدردشة الآن.</string>
+    <string name="chat_send_fix_caption">أصلح التعليق أولًا.</string>
+
+    <!-- The Chat button. -->
+    <string name="chat_entry">الدردشة</string>
+    <string name="chat_entry_read_only">الدردشة، للقراءة فقط</string>
+    <plurals name="chat_entry_unread">
+        <item quantity="zero">الدردشة، غير المقروءة: %1$d</item>
+        <item quantity="one">الدردشة، غير المقروءة: %1$d</item>
+        <item quantity="two">الدردشة، غير المقروءة: %1$d</item>
+        <item quantity="few">الدردشة، غير المقروءة: %1$d</item>
+        <item quantity="many">الدردشة، غير المقروءة: %1$d</item>
+        <item quantity="other">الدردشة، غير المقروءة: %1$d</item>
+    </plurals>
+    <string name="chat_tile_open">فتح الدردشة</string>
+    <plurals name="chat_tile_open_unread">
+        <item quantity="zero">فتح الدردشة، غير المقروءة: %1$d</item>
+        <item quantity="one">فتح الدردشة، غير المقروءة: %1$d</item>
+        <item quantity="two">فتح الدردشة، غير المقروءة: %1$d</item>
+        <item quantity="few">فتح الدردشة، غير المقروءة: %1$d</item>
+        <item quantity="many">فتح الدردشة، غير المقروءة: %1$d</item>
+        <item quantity="other">فتح الدردشة، غير المقروءة: %1$d</item>
+    </plurals>
+    <plurals name="chat_tile_open_muted">
+        <item quantity="zero">فتح الدردشة، مكتومة، غير المقروءة: %1$d</item>
+        <item quantity="one">فتح الدردشة، مكتومة، غير المقروءة: %1$d</item>
+        <item quantity="two">فتح الدردشة، مكتومة، غير المقروءة: %1$d</item>
+        <item quantity="few">فتح الدردشة، مكتومة، غير المقروءة: %1$d</item>
+        <item quantity="many">فتح الدردشة، مكتومة، غير المقروءة: %1$d</item>
+        <item quantity="other">فتح الدردشة، مكتومة، غير المقروءة: %1$d</item>
+    </plurals>
+
+    <!-- The chat's menu. -->
+    <string name="chat_menu_options">خيارات الدردشة</string>
+    <string name="chat_menu_mute">كتم الدردشة</string>
+    <string name="chat_menu_unmute">إلغاء كتم الدردشة</string>
+    <string name="chat_menu_mute_hint">الإشارات إليك تصلك رغم ذلك</string>
+    <string name="chat_menu_members">الأعضاء</string>
+
+    <!-- The bar while messages are picked. -->
+    <plurals name="chat_picked">
+        <item quantity="zero">المحددة: %1$d</item>
+        <item quantity="one">المحددة: %1$d</item>
+        <item quantity="two">المحددة: %1$d</item>
+        <item quantity="few">المحددة: %1$d</item>
+        <item quantity="many">المحددة: %1$d</item>
+        <item quantity="other">المحددة: %1$d</item>
+    </plurals>
+    <string name="chat_reply">رد</string>
+
+    <!-- Reporting a message or a member. -->
+    <string name="chat_report_title_person">الإبلاغ عن %1$s</string>
+    <string name="chat_report_title_message">الإبلاغ عن هذه الرسالة</string>
+    <string name="chat_report_body">يقرأ فريق TestTrack كل بلاغ، وعادة خلال يوم. لا يعرف العضو من أبلغ عنه.</string>
+    <string name="chat_report">إبلاغ</string>
+    <string name="chat_report_note_required">ما الذي حدث</string>
+    <string name="chat_report_note_optional">أضف ملاحظة (اختياري)</string>
+    <string name="chat_report_block_too">حظر %1$s أيضًا</string>
+    <string name="chat_report_reason_spam">رسائل مزعجة أو إعلانات</string>
+    <string name="chat_report_reason_abuse">إساءة أو تنمر أو كراهية</string>
+    <string name="chat_report_reason_sexual">محتوى جنسي أو عنيف</string>
+    <string name="chat_report_reason_private">ينشر بيانات خاصة لشخص ما</string>
+    <string name="chat_report_reason_scam">احتيال أو خدعة للحصول على tix</string>
+    <string name="chat_report_thanks">شكرًا. سيطّلع فريق TestTrack عليه.</string>
+    <string name="chat_report_not_blocked">وصلنا بلاغك، لكن تعذّر الحظر. حاول مرة أخرى.</string>
+
+    <!-- Blocking a member. -->
+    <string name="chat_block_title">حظر %1$s؟</string>
+    <string name="chat_block_body">لن ترى رسائله في أي دردشة مجموعة، ولن تصلك إشاراته إليك. لن يعرف بذلك. يمكنك إلغاء الحظر من تبويب «حسابي».</string>
+    <string name="chat_block">حظر</string>
+
+    <!-- The chat rules. -->
+    <string name="chat_rules_title">قواعد الدردشة</string>
+    <string name="chat_rules_note">يمكن للفريق حذف الرسائل ومنع الأعضاء من الدردشة.</string>
+    <string name="chat_rules_agree">أوافق</string>
+    <string name="chat_rules_not_now">ليس الآن</string>
+    <string name="chat_rules_full">قراءة القواعد كاملة</string>
+    <string name="chat_rules_kind">كن لطيفًا. لا إهانات ولا تنمر ولا كراهية.</string>
+    <string name="chat_rules_testing">اجعل الحديث عن الاختبار. لا رسائل مزعجة ولا إعلانات.</string>
+    <string name="chat_rules_content">لا محتوى جنسيًا أو عنيفًا.</string>
+    <string name="chat_rules_private">لا تنشر بيانات خاصة لأي شخص.</string>
+    <string name="chat_rules_report">أبلغ عن أي شيء يخالف هذه القواعد.</string>
+
+    <!-- The Blocked members page. -->
+    <string name="chat_blocked_title">الأعضاء المحظورون</string>
+    <string name="chat_blocked_failed">تعذّر تحميل الأعضاء المحظورين</string>
+    <string name="chat_blocked_loading">جارٍ تحميل الأعضاء المحظورين</string>
+    <string name="chat_blocked_empty">لم تحظر أحدًا.</string>
+    <string name="chat_blocked_empty_line">يظهر هنا من تحظره في دردشة مجموعة، لتتمكن من إلغاء الحظر.</string>
+    <string name="chat_blocked_since">محظور منذ %1$s</string>
+    <string name="chat_blocked_member">أحد الأعضاء</string>
+    <string name="chat_unblock">إلغاء الحظر</string>
+
+    <!-- The picture editor. -->
+    <string name="chat_editor_crop_turn">قص وتدوير</string>
+    <string name="chat_editor_draw">رسم</string>
+    <string name="chat_editor_add_words">إضافة نص</string>
+    <string name="chat_hide_details">إخفاء البيانات</string>
+    <string name="chat_editor_undo">تراجع</string>
+    <string name="chat_editor_done">تم</string>
+    <string name="chat_editor_done_drawing">إنهاء الرسم</string>
+    <string name="chat_editor_done_hiding">إنهاء الإخفاء</string>
+    <string name="chat_editor_cancel_crop">إلغاء القص</string>
+    <string name="chat_editor_done_crop">إنهاء القص</string>
+    <string name="chat_editor_turn">تدوير ربع دورة</string>
+    <string name="chat_editor_crop_free">قص حر</string>
+    <string name="chat_editor_pick_colour">اختيار هذا اللون</string>
+    <string name="chat_editor_caption_hint">أضف تعليقًا...</string>
+    <string name="chat_editor_not_ready">تعذّر تجهيز الصورة. حاول مرة أخرى.</string>
+    <string name="chat_editor_unreadable">تعذّر فتح الصورة. جرّب صورة أخرى.</string>
+    <string name="chat_editor_hide_help">ارسم مربعًا فوق الأسماء وعناوين البريد والصور. قرّب بإصبعين للتكبير.</string>
+    <string name="chat_editor_hidden_none">لم تُخفِ شيئًا بعد</string>
+    <plurals name="chat_editor_hidden">
+        <item quantity="zero">المناطق المخفية: %1$d</item>
+        <item quantity="one">المناطق المخفية: %1$d</item>
+        <item quantity="two">المناطق المخفية: %1$d</item>
+        <item quantity="few">المناطق المخفية: %1$d</item>
+        <item quantity="many">المناطق المخفية: %1$d</item>
+        <item quantity="other">المناطق المخفية: %1$d</item>
+    </plurals>
+
+    <!-- Cropping a profile photo. -->
+    <string name="chat_crop_title">حرّك الصورة وكبّرها لتناسب الإطار</string>
+    <string name="chat_crop_failed">تعذّر فتح هذه الصورة. اختر صورة أخرى.</string>
+    <string name="chat_crop_circle">تظهر صورتك داخل دائرة.</string>
+    <string name="chat_crop_use">استخدام الصورة</string>
+
+    <!-- A picture opened full screen. -->
+    <string name="chat_viewer_from">صورة من %1$s</string>
+    <string name="chat_viewer_picture">الصورة</string>
+    <string name="chat_viewer_load_failed">تعذّر تحميل الصورة</string>
+
+    <string name="chat_clear_search">مسح البحث</string>
+
+    <!-- The box for a review screenshot. -->
+    <string name="chat_proof_capture">التصوير في Play</string>
+    <string name="chat_proof_none">لا لقطة شاشة بعد</string>
+    <string name="chat_proof_take">التقطها من Google Play</string>
+    <string name="chat_proof_play_hint">يُفتح Play ومعه زر كاميرا فوقه</string>
+    <string name="chat_proof_gallery">اختيار من المعرض</string>
+    <string name="chat_proof_yours">لقطة شاشة مراجعتك</string>
+    <string name="chat_open_screenshot">فتح لقطة الشاشة</string>
+    <string name="chat_proof_remove">إزالة لقطة الشاشة</string>
+    <string name="chat_proof_gallery_chip">المعرض</string>
+    <string name="chat_proof_replace">استبدالها من المعرض</string>
+    <string name="chat_proof_retake">إعادة</string>
+    <string name="chat_proof_retake_play">إعادة في Play</string>
+
+    <!-- A review shown as a thread. -->
+    <string name="chat_thread_developer">المطور</string>
+    <plurals name="chat_thread_characters">
+        <item quantity="zero">%1$d حرف</item>
+        <item quantity="one">حرف واحد</item>
+        <item quantity="two">حرفان</item>
+        <item quantity="few">%1$d أحرف</item>
+        <item quantity="many">%1$d حرفًا</item>
+        <item quantity="other">%1$d حرف</item>
+    </plurals>
+    <string name="chat_thread_picture_removed">أُزيلت الصورة</string>
+    <string name="chat_thread_more">المزيد عن هذا</string>
+
+    <!-- Feedback waiting for you. -->
+    <string name="chat_waiting_signin_title">سجّل الدخول لرؤية ملاحظاتك</string>
+    <string name="chat_waiting_signin_line">تصلك هنا مراجعات تطبيقاتك.</string>
+    <string name="chat_waiting_signin">تسجيل الدخول</string>
+    <string name="chat_waiting_failed">تعذّر تحميل ما بانتظارك</string>
+    <string name="chat_waiting_empty_title">لا شيء بانتظارك</string>
+    <string name="chat_waiting_empty_line">تظهر هنا مراجعات تطبيقاتك.</string>
+    <string name="chat_waiting_ask_feedback">طلب ملاحظات</string>
+    <string name="chat_waiting_heading">مراجعات تطبيقاتك</string>
+    <string name="chat_waiting_reviewer">مراجِع</string>
+    <string name="chat_waiting_note_live">تطبيق منشور، %1$s</string>
+    <string name="chat_waiting_note_test">اختبار مغلق، %1$s</string>
+    <string name="chat_waiting_note_live_time">تطبيق منشور، %2$s، %1$s</string>
+    <string name="chat_waiting_note_test_time">اختبار مغلق، %2$s، %1$s</string>
+    <string name="chat_waiting_for_you">بانتظارك</string>
+
+    <!-- One review's page. -->
+    <string name="chat_waiting_load_failed">تعذّر التحميل</string>
+    <string name="chat_waiting_ask_again_title">طلب لقطة شاشة جديدة؟</string>
+    <string name="chat_waiting_ask_again_body">أمامه %1$s ليُظهرها في Play من جديد. ويظل %2$s محجوزًا حتى ذلك الحين. يمكنك الطلب مرة واحدة.</string>
+    <plurals name="chat_waiting_hours">
+        <item quantity="zero">%1$d ساعة</item>
+        <item quantity="one">ساعة واحدة</item>
+        <item quantity="two">ساعتان</item>
+        <item quantity="few">%1$d ساعات</item>
+        <item quantity="many">%1$d ساعة</item>
+        <item quantity="other">%1$d ساعة</item>
+    </plurals>
+    <string name="chat_waiting_ask">طلب</string>
+    <string name="chat_waiting_accept_title">قبولها رغم ذلك؟</string>
+    <string name="chat_waiting_accept">قبول ودفع</string>
+
+    <!-- Popup lines. -->
+    <string name="chat_snack_offline">تعذّر الاتصال بخادم TestTrack. تحقق من الاتصال.</string>
+    <string name="chat_snack_picture_unreadable">تعذّر فتح الصورة. جرّب صورة أخرى.</string>
+    <string name="chat_snack_dismiss">إغلاق</string>
+</resources>

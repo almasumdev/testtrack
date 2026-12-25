@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the server says about feedback requests, private testers, reports, reviews, seats,
+     pictures and volunteers: error snacks and lines on cards. Keys start with srv_. -->
+<resources>
+
+    <!-- ===== Feedback requests (Circle). ===== -->
+    <string name="srv_post_gone">لم يعد هذا الطلب موجودًا.</string>
+    <string name="srv_post_full_of_reviews">وصلت إلى هذا الطلب كل المراجعات المطلوبة.</string>
+    <string name="srv_post_paused_unlisted">تعذّر على المختبرين تثبيته، فهو متوقف مؤقتًا حتى يصلحه مطوره.</string>
+    <string name="srv_post_you_reported_wait">أبلغت بتعذّر تثبيته، فهو ينتظر حتى يصلحه مطوره ويعيد عرضه.</string>
+    <string name="srv_post_not_yours">هذا الطلب ليس لك.</string>
+    <string name="srv_post_question_too_long">اجعل سؤالك للمختبرين أقل من 200 حرف.</string>
+    <string name="srv_post_which_app">أي تطبيق؟ نحتاج إلى اسم الحزمة لنتحقق من تثبيته.</string>
+    <string name="srv_post_already_closed">أُغلق هذا الطلب من قبل.</string>
+    <string name="srv_post_request_already_open">لهذا التطبيق طلب ملاحظات مفتوح بالفعل. انتظر اكتماله أو أغلقه أولًا.</string>
+    <string name="srv_post_request_id_reused">معرّف هذا الطلب مستخدم لطلب ملاحظات آخر.</string>
+    <string name="srv_post_choose_feedback_kind">اختر نوع الملاحظات: نجوم أو مكتوبة أو مفصّلة.</string>
+    <string name="srv_post_ready_needs_detailed">المراجعات الجاهزة متاحة مع الملاحظات المفصّلة فقط.</string>
+    <string name="srv_post_ready_must_differ">يجب أن تختلف كل مراجعة جاهزة عن غيرها.</string>
+    <string name="srv_post_already_on_feed">هذا الطلب معروض في Circle بالفعل.</string>
+    <string name="srv_post_request_closed">هذا الطلب مغلق.</string>
+    <string name="srv_post_nothing_to_fix">لا توجد مشكلة لإصلاحها في هذا الطلب.</string>
+    <plurals name="srv_post_reward_range">
+        <item quantity="zero">يجب أن تكون مكافأة المراجعة بين %1$d و%2$d tix.</item>
+        <item quantity="one">يجب أن تكون مكافأة المراجعة بين %1$d و%2$d tix.</item>
+        <item quantity="two">يجب أن تكون مكافأة المراجعة بين %1$d و%2$d tix.</item>
+        <item quantity="few">يجب أن تكون مكافأة المراجعة بين %1$d و%2$d tix.</item>
+        <item quantity="many">يجب أن تكون مكافأة المراجعة بين %1$d و%2$d tix.</item>
+        <item quantity="other">يجب أن تكون مكافأة المراجعة بين %1$d و%2$d tix.</item>
+    </plurals>
+    <plurals name="srv_post_reviews_range">
+        <item quantity="zero">اختر بين %1$d و%2$d مراجعة.</item>
+        <item quantity="one">اختر بين %1$d و%2$d مراجعة.</item>
+        <item quantity="two">اختر بين %1$d و%2$d مراجعة.</item>
+        <item quantity="few">اختر بين %1$d و%2$d مراجعات.</item>
+        <item quantity="many">اختر بين %1$d و%2$d مراجعة.</item>
+        <item quantity="other">اختر بين %1$d و%2$d مراجعة.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_stars">
+        <item quantity="zero">أقل مكافأة للتقييم بالنجوم %1$d tix لكل مراجعة.</item>
+        <item quantity="one">أقل مكافأة للتقييم بالنجوم %1$d tix لكل مراجعة.</item>
+        <item quantity="two">أقل مكافأة للتقييم بالنجوم %1$d tix لكل مراجعة.</item>
+        <item quantity="few">أقل مكافأة للتقييم بالنجوم %1$d tix لكل مراجعة.</item>
+        <item quantity="many">أقل مكافأة للتقييم بالنجوم %1$d tix لكل مراجعة.</item>
+        <item quantity="other">أقل مكافأة للتقييم بالنجوم %1$d tix لكل مراجعة.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_written">
+        <item quantity="zero">أقل مكافأة للملاحظات المكتوبة %1$d tix لكل مراجعة.</item>
+        <item quantity="one">أقل مكافأة للملاحظات المكتوبة %1$d tix لكل مراجعة.</item>
+        <item quantity="two">أقل مكافأة للملاحظات المكتوبة %1$d tix لكل مراجعة.</item>
+        <item quantity="few">أقل مكافأة للملاحظات المكتوبة %1$d tix لكل مراجعة.</item>
+        <item quantity="many">أقل مكافأة للملاحظات المكتوبة %1$d tix لكل مراجعة.</item>
+        <item quantity="other">أقل مكافأة للملاحظات المكتوبة %1$d tix لكل مراجعة.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_detailed">
+        <item quantity="zero">أقل مكافأة للملاحظات المفصّلة %1$d tix لكل مراجعة.</item>
+        <item quantity="one">أقل مكافأة للملاحظات المفصّلة %1$d tix لكل مراجعة.</item>
+        <item quantity="two">أقل مكافأة للملاحظات المفصّلة %1$d tix لكل مراجعة.</item>
+        <item quantity="few">أقل مكافأة للملاحظات المفصّلة %1$d tix لكل مراجعة.</item>
+        <item quantity="many">أقل مكافأة للملاحظات المفصّلة %1$d tix لكل مراجعة.</item>
+        <item quantity="other">أقل مكافأة للملاحظات المفصّلة %1$d tix لكل مراجعة.</item>
+    </plurals>
+    <string name="srv_post_ready_too_many">الحد الأقصى للمراجعات الجاهزة %1$d، واحدة لكل مراجعة تطلبها.</string>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <string name="srv_post_ready_repeats">المراجعة الجاهزة %1$d فيها كلام مكرر. اكتبها كمراجعة حقيقية.</string>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <plurals name="srv_post_ready_too_short">
+        <item quantity="zero">المراجعة الجاهزة %1$d قصيرة. الحد الأدنى %2$d حرف.</item>
+        <item quantity="one">المراجعة الجاهزة %1$d قصيرة. الحد الأدنى حرف واحد.</item>
+        <item quantity="two">المراجعة الجاهزة %1$d قصيرة. الحد الأدنى حرفان.</item>
+        <item quantity="few">المراجعة الجاهزة %1$d قصيرة. الحد الأدنى %2$d أحرف.</item>
+        <item quantity="many">المراجعة الجاهزة %1$d قصيرة. الحد الأدنى %2$d حرفًا.</item>
+        <item quantity="other">المراجعة الجاهزة %1$d قصيرة. الحد الأدنى %2$d حرف.</item>
+    </plurals>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <plurals name="srv_post_ready_too_long">
+        <item quantity="zero">المراجعة الجاهزة %1$d طويلة. يجب أن تقل عن %2$d حرف.</item>
+        <item quantity="one">المراجعة الجاهزة %1$d طويلة. يجب أن تقل عن حرف واحد.</item>
+        <item quantity="two">المراجعة الجاهزة %1$d طويلة. يجب أن تقل عن حرفين.</item>
+        <item quantity="few">المراجعة الجاهزة %1$d طويلة. يجب أن تقل عن %2$d أحرف.</item>
+        <item quantity="many">المراجعة الجاهزة %1$d طويلة. يجب أن تقل عن %2$d حرفًا.</item>
+        <item quantity="other">المراجعة الجاهزة %1$d طويلة. يجب أن تقل عن %2$d حرف.</item>
+    </plurals>
+
+    <!-- ===== Private testers. ===== -->
+    <string name="srv_private_owner_only">دعوة المختبرين لصاحب التطبيق فقط.</string>
+    <string name="srv_private_run_not_begun">لم تبدأ الجولة بعد. يمكنك دعوة المختبرين بعد بدئها.</string>
+    <string name="srv_private_no_account">لا يوجد حساب TestTrack بهذا البريد.</string>
+    <string name="srv_private_own_account">هذا حسابك أنت.</string>
+    <string name="srv_private_already_testing">هذا الشخص يختبر في هذه المجموعة بالفعل.</string>
+    <string name="srv_private_declined_before">رفض دعوتك، فلا يمكنك دعوته مرة أخرى في هذه الجولة.</string>
+    <string name="srv_private_no_ask">لا توجد دعوة كهذه.</string>
+    <string name="srv_private_remove_asker_only">لا يزيل المختبر إلا من دعاه.</string>
+    <string name="srv_private_ask_over">انتهت هذه الدعوة.</string>
+    <string name="srv_private_ask_not_yours">هذه الدعوة ليست موجهة إليك.</string>
+    <string name="srv_private_ask_over_app_left">انتهت هذه الدعوة، فالتطبيق لم يعد في الجولة.</string>
+    <string name="srv_private_already_said_yes">قبلت الدعوة من قبل. يمكنك إيقاف الاختبار بدلًا من رفضها.</string>
+    <string name="srv_private_answer_first">رد على الدعوة أولًا بالقبول أو الرفض.</string>
+    <string name="srv_private_visit_not_yours">هذه الدعوة ليست لك.</string>
+    <string name="srv_private_accept_first">اقبل الدعوة أولًا.</string>
+    <string name="srv_private_results_owner_only">لا يرى سير الاختبار إلا صاحب التطبيق.</string>
+
+    <!-- ===== Why somebody stopped testing privately: a short line under their name. ===== -->
+    <string name="srv_private_end_removed_by_owner">أزاله صاحب التطبيق.</string>
+    <string name="srv_private_end_left">توقف عن الاختبار.</string>
+    <string name="srv_private_end_app_changed_hands">انتقل التطبيق إلى صاحب آخر.</string>
+    <string name="srv_private_end_crew_over">انتهت المجموعة.</string>
+    <string name="srv_private_end_app_out">أُخرج التطبيق من الجولة.</string>
+    <string name="srv_private_end_joined_volunteer">انضم إلى المجموعة متطوعًا.</string>
+    <string name="srv_private_end_account_deleted">حُذف حسابه.</string>
+    <string name="srv_private_end_owner_left">غادر صاحب التطبيق TestTrack.</string>
+
+    <!-- ===== Why an app or a volunteer was taken out: a short line on their card. ===== -->
+    <string name="srv_reason_account_deleted">حُذف الحساب</string>
+    <string name="srv_reason_seat_removed">أخرجه فريق TestTrack.</string>
+    <!-- The team's answer to an appeal, where it wrote nothing of its own. -->
+    <string name="srv_reason_appeal_refused">راجع فريق TestTrack الأمر، ويبقى التطبيق خارج الجولة.</string>
+    <string name="srv_reason_volunteer_removed">هذا قرار من فريق TestTrack.</string>
+
+    <!-- ===== Reporting an app. ===== -->
+    <string name="srv_report_pick_reason">اختر أحد الأسباب المعروضة في التطبيق.</string>
+    <string name="srv_report_own_app">لا يمكنك الإبلاغ عن تطبيقك.</string>
+    <string name="srv_report_say_what_developer">اكتب ما حدث في جملة واضحة تساعد المطور على الإصلاح.</string>
+    <string name="srv_report_already">أبلغت عن هذا التطبيق من قبل.</string>
+    <string name="srv_report_already_twice">أبلغت عن هذا التطبيق مرتين من قبل.</string>
+    <string name="srv_report_only_while_reviewing">لا يمكنك الإبلاغ عن تطبيق إلا أثناء مراجعته. ابدأ مراجعته أولًا، ثم أبلغ عنه إذا تعذّر تثبيته.</string>
+    <string name="srv_report_night_over">كان هذا البلاغ عن يوم انتهى، فيبقى.</string>
+    <string name="srv_report_nobody_own_app">لا يمكن لأحد الإبلاغ عن تطبيقه.</string>
+    <string name="srv_report_crew_finished">انتهت هذه المجموعة، فتبقى بلاغاتها.</string>
+    <string name="srv_report_none_to_withdraw">ليس لديك بلاغ عن هذا التطبيق لتسحبه.</string>
+    <string name="srv_report_app_left_stays">لم يعد هذا التطبيق في المجموعة، فيبقى البلاغ.</string>
+    <string name="srv_report_near_midnight">اقترب منتصف الليل كثيرًا. حاول مرة أخرى بعد احتساب هذا اليوم.</string>
+    <string name="srv_report_whole_run">هذا البلاغ يشمل الجولة كلها، فيبقى.</string>
+    <string name="srv_report_your_nights_done_stays">انتهت أيامك في هذه المجموعة، فيبقى البلاغ.</string>
+    <string name="srv_report_night_counted_stays">احتُسب ذلك اليوم من قبل، فيبقى البلاغ.</string>
+    <string name="srv_report_installed_report_at_night">قلت إنه ثُبّت لديك. إذا توقف عن العمل بعد بدء جولتك، أبلغ عنه في ذلك اليوم.</string>
+    <string name="srv_report_already_that_one">أبلغت عن هذا التطبيق من قبل.</string>
+    <string name="srv_report_already_again_at_night">أبلغت عن هذا التطبيق من قبل. إذا بقيت المشكلة بعد بدء جولتك، أبلغ عنه في ذلك اليوم.</string>
+    <string name="srv_report_your_nights_done">انتهت أيامك في هذه المجموعة.</string>
+    <string name="srv_report_already_tonight">أبلغت عن هذا التطبيق اليوم من قبل.</string>
+    <string name="srv_report_members_only">الإبلاغ عن تطبيقات المجموعة لأعضائها فقط.</string>
+    <string name="srv_report_after_first_night">يمكنك الإبلاغ عنه بعد بدء يومك الأول.</string>
+    <string name="srv_report_night_counted">احتُسب ذلك اليوم من قبل.</string>
+    <plurals name="srv_report_note_too_long">
+        <item quantity="zero">اجعل الملاحظة أقل من %1$d حرف.</item>
+        <item quantity="one">اجعل الملاحظة أقل من حرف واحد.</item>
+        <item quantity="two">اجعل الملاحظة أقل من حرفين.</item>
+        <item quantity="few">اجعل الملاحظة أقل من %1$d أحرف.</item>
+        <item quantity="many">اجعل الملاحظة أقل من %1$d حرفًا.</item>
+        <item quantity="other">اجعل الملاحظة أقل من %1$d حرف.</item>
+    </plurals>
+
+    <!-- ===== Any request. ===== -->
+    <string name="srv_request_check_input">تحقق من المعلومات التي أدخلتها.</string>
+    <string name="srv_request_too_large">حجم هذا الطلب كبير جدًا.</string>
+
+    <!-- ===== Reviewing an app. ===== -->
+    <string name="srv_review_not_found">لا توجد مراجعة كهذه.</string>
+    <string name="srv_review_own_app">لا يمكنك مراجعة تطبيقك.</string>
+    <string name="srv_review_update_for_written">هذا الطلب يحتاج إلى ملاحظات مكتوبة. حدّث TestTrack لتأخذه.</string>
+    <string name="srv_review_phone_unknown">لا يمكن التعرّف على هذا الهاتف، فلا يمكن احتساب مراجعة منه.</string>
+    <string name="srv_review_phone_already">رُوجع هذا التطبيق من هذا الهاتف من قبل.</string>
+    <string name="srv_review_already_earlier">راجعت هذا التطبيق من قبل في طلب سابق.</string>
+    <string name="srv_review_phone_owns_app">هذا التطبيق لصاحب هذا الهاتف.</string>
+    <string name="srv_review_full_right_now">لا أماكن متاحة الآن. قد يُفتح مكان خلال ساعة، فحاول لاحقًا.</string>
+    <string name="srv_review_started_twice">بدأت هذه المراجعة مرتين دون تثبيت التطبيق. حاول غدًا، أو اختر تطبيقًا آخر.</string>
+    <string name="srv_review_ended_before_install">انتهت هذه المراجعة قبل التثبيت. ابدأها من جديد من قسم Circle.</string>
+    <string name="srv_review_step_behind">أكملت هذه الخطوة من قبل.</string>
+    <string name="srv_review_last_slot_taken">أخذ شخص آخر المكان الأخير قبل أن يصلنا تثبيتك. اختر تطبيقًا آخر، وستختفي هذه المراجعة من قائمتك تلقائيًا.</string>
+    <string name="srv_review_already_taken">أخذت هذه المراجعة من قبل.</string>
+    <string name="srv_review_join_group_first">انضم إلى مجموعة Google أولًا. لا يمكن تثبيت تطبيق الاختبار المغلق إلا لأعضائها.</string>
+    <string name="srv_review_every_slot_taken">كل الأماكن في هذا الطلب مأخوذة.</string>
+    <string name="srv_review_not_yours">هذه المراجعة ليست لك.</string>
+    <string name="srv_review_nothing_to_answer">لا يوجد ما ترد عليه في هذه المراجعة.</string>
+    <string name="srv_review_answered_once">أرسلت ردك من قبل. الرد مسموح مرة واحدة.</string>
+    <string name="srv_review_team_decided">أصدر فريق TestTrack قراره في هذه المراجعة.</string>
+    <string name="srv_review_answer_time_over">انتهت مهلة الرد.</string>
+    <string name="srv_review_answer_empty">اكتب ردك، أو أضف لقطة شاشة، أو كليهما.</string>
+    <string name="srv_review_reviewer_gone">لم يعد هذا المراجِع موجودًا.</string>
+    <string name="srv_review_install_first">ثبّته أولًا.</string>
+    <string name="srv_review_with_developer">وصلت هذه المراجعة إلى المطور من قبل.</string>
+    <string name="srv_review_with_owner">وصلت هذه المراجعة إلى صاحب التطبيق من قبل.</string>
+    <string name="srv_review_gone">لم تعد هذه المراجعة موجودة.</string>
+    <string name="srv_review_private_feedback_for_all">الملاحظات الخاصة متاحة لكل مختبر. أرسلها على Google Play.</string>
+    <string name="srv_review_text_repeats">النص فيه كلام مكرر. الصق الملاحظات التي كتبتها على Google Play.</string>
+    <string name="srv_review_not_waiting_on_you">هذه المراجعة ليست بانتظارك.</string>
+    <string name="srv_review_reject_say_what">اكتب ما المشكلة فيها. سيقرأ فريق TestTrack ما تكتبه.</string>
+    <string name="srv_review_recheck_once">طلبت لقطة شاشة جديدة من قبل. اقبل المراجعة أو ارفضها الآن.</string>
+    <string name="srv_review_no_review_box">لم يظهر للمراجِع مربع المراجعة في Play، فمراجعته ليست منشورة هناك. اقبلها أو ارفضها.</string>
+    <string name="srv_review_recheck_not_waiting">لا أحد ينتظر لقطة شاشة جديدة لهذه المراجعة.</string>
+    <string name="srv_review_recheck_time_over">انتهت مهلة إرسال لقطة شاشة جديدة.</string>
+    <string name="srv_review_recheck_take_new">التقط لقطة شاشة جديدة لمراجعتك على Google Play كما تظهر الآن.</string>
+    <string name="srv_review_update_asked_instead">طلب المطور لقطة شاشة جديدة. أرسلها من صفحة المراجعة.</string>
+    <string name="srv_review_developer_answered">رد المطور على هذه المراجعة من قبل.</string>
+    <string name="srv_review_update_already">أرسلت تحديثًا من قبل.</string>
+    <string name="srv_review_recheck_already_sent">أرسلت لقطة شاشة جديدة عندما طلبها المطور.</string>
+    <string name="srv_review_screenshot_same">التقط لقطة شاشة جديدة. هذه هي اللقطة السابقة نفسها.</string>
+    <plurals name="srv_review_too_many_holds">
+        <item quantity="zero">لا تطبيقات تنتظر التثبيت (%1$d).</item>
+        <item quantity="one">لديك تطبيق واحد ينتظر التثبيت. ثبّته أولًا، ثم ابدأ غيره.</item>
+        <item quantity="two">لديك تطبيقان ينتظران التثبيت. ثبّت أحدهما أولًا، ثم ابدأ غيره.</item>
+        <item quantity="few">لديك %1$d تطبيقات تنتظر التثبيت. ثبّت أحدها أولًا، ثم ابدأ غيره.</item>
+        <item quantity="many">لديك %1$d تطبيقًا ينتظر التثبيت. ثبّت أحدها أولًا، ثم ابدأ غيره.</item>
+        <item quantity="other">لديك %1$d تطبيق ينتظر التثبيت. ثبّت أحدها أولًا، ثم ابدأ غيره.</item>
+    </plurals>
+    <string name="srv_review_request_closed">أغلق المطور هذا الطلب قبل أن تثبّت التطبيق. اختر تطبيقًا آخر.</string>
+    <plurals name="srv_review_use_first">
+        <item quantity="zero">استخدم التطبيق %1$d دقيقة أولًا.</item>
+        <item quantity="one">استخدم التطبيق دقيقة واحدة أولًا.</item>
+        <item quantity="two">استخدم التطبيق دقيقتين أولًا.</item>
+        <item quantity="few">استخدم التطبيق %1$d دقائق أولًا.</item>
+        <item quantity="many">استخدم التطبيق %1$d دقيقة أولًا.</item>
+        <item quantity="other">استخدم التطبيق %1$d دقيقة أولًا.</item>
+    </plurals>
+    <!-- %1$s is hours ("48 hours"), %2$s minutes ("5 minutes"), %3$d the same minutes as a bare number. -->
+    <string name="srv_review_come_back">ارجع بعد %1$s من أول %2$s استخدمت فيها التطبيق، واستخدمه %3$d د أخرى.</string>
+    <!-- %1$s is hours ("48 hours"), %2$s minutes ("5 minutes"). -->
+    <string name="srv_review_opens_after">تتاح المراجعة بعد %1$s من أول %2$s استخدمت فيها التطبيق.</string>
+    <string name="srv_review_use_another_day">استخدم التطبيق مرة أخرى في يوم آخر أولًا.</string>
+    <plurals name="srv_review_spend_minutes">
+        <item quantity="zero">ابقَ في التطبيق %1$d دقيقة أولًا.</item>
+        <item quantity="one">ابقَ في التطبيق دقيقة واحدة أولًا.</item>
+        <item quantity="two">ابقَ في التطبيق دقيقتين أولًا.</item>
+        <item quantity="few">ابقَ في التطبيق %1$d دقائق أولًا.</item>
+        <item quantity="many">ابقَ في التطبيق %1$d دقيقة أولًا.</item>
+        <item quantity="other">ابقَ في التطبيق %1$d دقيقة أولًا.</item>
+    </plurals>
+    <string name="srv_review_add_screenshot_review">أضف لقطة شاشة لمراجعتك على Google Play.</string>
+    <string name="srv_review_add_screenshot_feedback">أضف لقطة شاشة لملاحظاتك على Google Play.</string>
+    <plurals name="srv_review_text_too_short">
+        <item quantity="zero">الصق الملاحظات التي كتبتها على Google Play. الحد الأدنى %1$d حرف، والنص الحالي %2$d.</item>
+        <item quantity="one">الصق الملاحظات التي كتبتها على Google Play. الحد الأدنى حرف واحد، والنص الحالي %2$d.</item>
+        <item quantity="two">الصق الملاحظات التي كتبتها على Google Play. الحد الأدنى حرفان، والنص الحالي %2$d.</item>
+        <item quantity="few">الصق الملاحظات التي كتبتها على Google Play. الحد الأدنى %1$d أحرف، والنص الحالي %2$d.</item>
+        <item quantity="many">الصق الملاحظات التي كتبتها على Google Play. الحد الأدنى %1$d حرفًا، والنص الحالي %2$d.</item>
+        <item quantity="other">الصق الملاحظات التي كتبتها على Google Play. الحد الأدنى %1$d حرف، والنص الحالي %2$d.</item>
+    </plurals>
+    <plurals name="srv_review_refuse_short_tix">
+        <item quantity="zero">يحجز الرفض %1$d tix حتى يُحسم الأمر، ورصيدك %2$d.</item>
+        <item quantity="one">يحجز الرفض %1$d tix حتى يُحسم الأمر، ورصيدك %2$d.</item>
+        <item quantity="two">يحجز الرفض %1$d tix حتى يُحسم الأمر، ورصيدك %2$d.</item>
+        <item quantity="few">يحجز الرفض %1$d tix حتى يُحسم الأمر، ورصيدك %2$d.</item>
+        <item quantity="many">يحجز الرفض %1$d tix حتى يُحسم الأمر، ورصيدك %2$d.</item>
+        <item quantity="other">يحجز الرفض %1$d tix حتى يُحسم الأمر، ورصيدك %2$d.</item>
+    </plurals>
+    <plurals name="srv_review_recheck_short_tix">
+        <item quantity="zero">يحجز هذا الطلب %1$d tix، ورصيدك %2$d.</item>
+        <item quantity="one">يحجز هذا الطلب %1$d tix، ورصيدك %2$d.</item>
+        <item quantity="two">يحجز هذا الطلب %1$d tix، ورصيدك %2$d.</item>
+        <item quantity="few">يحجز هذا الطلب %1$d tix، ورصيدك %2$d.</item>
+        <item quantity="many">يحجز هذا الطلب %1$d tix، ورصيدك %2$d.</item>
+        <item quantity="other">يحجز هذا الطلب %1$d tix، ورصيدك %2$d.</item>
+    </plurals>
+
+    <!-- ===== Why a review was not paid, shown with the review. ===== -->
+    <string name="srv_review_not_found_on_play">لم يُعثر عليها على Google Play، ولم تصل لقطة شاشة جديدة في الوقت المحدد.</string>
+
+    <!-- ===== Taking a seat in a crew. ===== -->
+    <string name="srv_seat_confirm_boxes">أكّد أن التطبيق متاح في كل البلدان وغير مقصور على أجهزة محددة.</string>
+    <string name="srv_seat_appeal_run_over">انتهت جولة هذه المجموعة، فلا يمكن إعادة التطبيق إليها.</string>
+    <string name="srv_seat_not_out_of_run">لم يخرج هذا التطبيق من جولته.</string>
+    <string name="srv_seat_appeal_owner_only">طلب إعادة التطبيق لصاحبه فقط.</string>
+    <string name="srv_seat_appeal_say_what">اكتب ما حدث حتى يتمكن فريق TestTrack من اتخاذ القرار.</string>
+    <string name="srv_seat_appeal_already">طلبت إعادة هذا التطبيق من قبل.</string>
+    <string name="srv_seat_app_moving">يُنقل هذا التطبيق الآن إلى حساب آخر، فلا يمكن حجز مقعد له.</string>
+    <string name="srv_seat_not_found">لا يوجد مقعد كهذا.</string>
+    <string name="srv_seat_not_yours">هذا المقعد ليس لك.</string>
+    <string name="srv_seat_moved_crew">انتقل هذا المقعد إلى مجموعة أخرى. راجع مقعدك من جديد.</string>
+    <string name="srv_seat_already_out">خرج هذا المقعد من المجموعة من قبل.</string>
+    <string name="srv_seat_crew_full_admin_only">اكتملت هذه المجموعة وتحددت جولتها. مغادرتك الآن تضيّع 14 يومًا على 14 شخصًا، لذلك لا تتم إلا عن طريق فريق TestTrack.</string>
+    <string name="srv_seat_phone_unknown">لا يمكن التعرّف على هذا الهاتف، فلا يمكنه حجز مقعد.</string>
+    <string name="srv_seat_same_phone">لهذا الهاتف مقعد في هذه المجموعة بالفعل. المسموح تطبيق واحد لكل هاتف في المجموعة.</string>
+    <string name="srv_seat_app_moved_refresh">انتقل هذا التطبيق إلى مجموعة أخرى. حدّث الصفحة ثم حاول مرة أخرى.</string>
+    <string name="srv_seat_app_left_crew">لم يعد هذا التطبيق في المجموعة.</string>
+    <string name="srv_seat_waiting_on_answers">ينتظر هذا التطبيق إجابات الأعضاء. أخبرنا هل تمكنت من تثبيته بدلًا من الإبلاغ عنه.</string>
+    <string name="srv_seat_app_not_in_crew">هذا التطبيق ليس في المجموعة.</string>
+    <string name="srv_seat_live_app_feedback">هذا التطبيق منشور على Play، والمجموعات مخصصة لاجتياز الاختبار المغلق. اطلب ملاحظات عليه بدلًا من ذلك.</string>
+    <string name="srv_seat_app_already_in_crew">هذا التطبيق في مجموعة بالفعل. لكل تطبيق مجموعة واحدة في الوقت نفسه، وإلا اختُبرت الأيام الـ 14 نفسها مرتين واحتُسبت مرة واحدة.</string>
+    <string name="srv_seat_app_in_crew_other_account">هذا التطبيق في مجموعة من حساب آخر. إذا كان تطبيقك، فراسل الدعم.</string>
+    <string name="srv_seat_app_public_feedback">هذا التطبيق منشور للعموم على Play، والمجموعات مخصصة لاجتياز الاختبار المغلق. اطلب ملاحظات عليه بدلًا من ذلك.</string>
+    <string name="srv_seat_appeal_waiting">طلبت إعادة %1$s إلى %2$s. يمكنك حجز مقعد جديد بعد رد فريق TestTrack.</string>
+    <string name="srv_seat_appeal_waiting_unnamed">طلبت إعادة تطبيقك إلى مجموعته. يمكنك حجز مقعد جديد بعد رد فريق TestTrack.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_app">طلبت إعادة تطبيقك إلى %1$s. يمكنك حجز مقعد جديد بعد رد فريق TestTrack.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_crew">طلبت إعادة %1$s إلى مجموعته. يمكنك حجز مقعد جديد بعد رد فريق TestTrack.</string>
+    <string name="srv_seat_appeal_app_moved">نُقل هذا التطبيق إلى حساب آخر، فلا يمكن إعادته إلى %1$s.</string>
+    <string name="srv_seat_appeal_app_elsewhere">هذا التطبيق الآن في %1$s، فلا يمكن إعادته إلى %2$s.</string>
+    <string name="srv_seat_appeal_app_elsewhere_unnamed">هذا التطبيق الآن في مجموعة أخرى، فلا يمكن إعادته إلى %1$s.</string>
+    <plurals name="srv_seat_short_tix">
+        <item quantity="zero">سعر المقعد %1$d tix، ورصيدك %2$d. راجع تطبيقات غيرك في قسم Circle لتكسب المزيد.</item>
+        <item quantity="one">سعر المقعد %1$d tix، ورصيدك %2$d. راجع تطبيقات غيرك في قسم Circle لتكسب المزيد.</item>
+        <item quantity="two">سعر المقعد %1$d tix، ورصيدك %2$d. راجع تطبيقات غيرك في قسم Circle لتكسب المزيد.</item>
+        <item quantity="few">سعر المقعد %1$d tix، ورصيدك %2$d. راجع تطبيقات غيرك في قسم Circle لتكسب المزيد.</item>
+        <item quantity="many">سعر المقعد %1$d tix، ورصيدك %2$d. راجع تطبيقات غيرك في قسم Circle لتكسب المزيد.</item>
+        <item quantity="other">سعر المقعد %1$d tix، ورصيدك %2$d. راجع تطبيقات غيرك في قسم Circle لتكسب المزيد.</item>
+    </plurals>
+    <string name="srv_seat_not_visible">لا يعرض Play هذا التطبيق لأعضاء مجموعة Google الخاصة بنا بعد. أضف %1$s إلى مختبري مسار الاختبار المغلق واطرح إصدارًا، ثم حاول مرة أخرى.</string>
+    <string name="srv_seat_already_waiting">لديك تطبيق ينتظر في %1$s. احجز المقعد التالي بعد اكتمال تلك المجموعة.</string>
+    <string name="srv_seat_already_waiting_unnamed">لديك تطبيق ينتظر في مجموعة. احجز المقعد التالي بعد اكتمال تلك المجموعة.</string>
+
+    <!-- ===== Why an app was taken out of a crew: a short line on the owner's card. ===== -->
+    <!-- Both are night numbers: %1$d the night before, %2$d the night itself. -->
+    <string name="srv_seat_out_missed_days">فاتك اليوم %1$d واليوم %2$d.</string>
+    <string name="srv_seat_out_two_reports">تعذّر تثبيته على عضوين.</string>
+    <string name="srv_seat_out_not_checked">بدأت المجموعة قبل أن نتمكن من فحصه على Play.</string>
+    <string name="srv_seat_out_app_deleted">حُذف التطبيق</string>
+    <string name="srv_seat_out_crew_cancelled">أُلغيت المجموعة</string>
+    <string name="srv_seat_out_handed">نقله فريق TestTrack إلى حساب آخر</string>
+
+    <!-- ===== Tix, the app's own credit. The word stays "tix". ===== -->
+    <plurals name="srv_tix_not_enough">
+        <item quantity="zero">السعر %1$d tix، ورصيدك %2$d.</item>
+        <item quantity="one">السعر %1$d tix، ورصيدك %2$d.</item>
+        <item quantity="two">السعر %1$d tix، ورصيدك %2$d.</item>
+        <item quantity="few">السعر %1$d tix، ورصيدك %2$d.</item>
+        <item quantity="many">السعر %1$d tix، ورصيدك %2$d.</item>
+        <item quantity="other">السعر %1$d tix، ورصيدك %2$d.</item>
+    </plurals>
+
+    <!-- ===== Sending a picture. ===== -->
+    <string name="srv_upload_too_large">هذه الصورة كبيرة جدًا.</string>
+    <string name="srv_upload_icon_unreadable">تعذّر استخدام هذه الصورة. جرّب صورة أخرى.</string>
+    <string name="srv_upload_photo_unreadable">تعذّر استخدام هذه الصورة. جرّب صورة أخرى.</string>
+    <string name="srv_upload_image_on_another_review">هذه الصورة مرفقة بمراجعة أخرى.</string>
+    <string name="srv_upload_unreadable_picture">تعذّرت قراءة هذه الصورة. أرسل صورة بصيغة JPEG أو PNG أو WebP.</string>
+    <string name="srv_upload_review_not_yours">صور المراجعة يرسلها المراجِع، أو صاحب التطبيق الذي يفحصها.</string>
+    <string name="srv_upload_unknown_kind">لا نحفظ هذا النوع من الصور.</string>
+    <string name="srv_upload_wrong_format">أرسل صورة بصيغة JPEG أو PNG أو WebP.</string>
+    <string name="srv_upload_empty">هذه الصورة فارغة.</string>
+    <string name="srv_upload_storage_full">لا يمكننا حفظ صور جديدة الآن. ستُرسل صورتك من جديد لاحقًا.</string>
+    <string name="srv_upload_id_taken">معرّف هذه الصورة مستخدم من قبل. أرسلها بمعرّف جديد.</string>
+    <string name="srv_upload_too_many_waiting">لديك صور كثيرة معلّقة. أكمل ما أرسلته قبل إرسال المزيد.</string>
+    <string name="srv_upload_daily_limit">أرسلت صورًا كثيرة اليوم. حاول غدًا.</string>
+    <string name="srv_upload_say_which_app">حدّد التطبيق الذي في الصورة.</string>
+    <string name="srv_upload_crew_ended">انتهت هذه المجموعة منذ مدة، فلم تعد تحفظ صورًا جديدة.</string>
+    <string name="srv_upload_not_arrived">لم تصلنا هذه الصورة. أرسلها من جديد.</string>
+    <string name="srv_upload_choose_own">اختر صورة أرسلتها بنفسك.</string>
+    <string name="srv_upload_other_purpose">أُرسلت هذه الصورة لغرض آخر.</string>
+    <string name="srv_upload_other_crew">التُقطت هذه الصورة في مجموعة أخرى.</string>
+    <string name="srv_upload_no_file">لا يوجد ملف كهذا.</string>
+    <string name="srv_upload_file_gone">لم يعد هذا الملف محفوظًا.</string>
+    <string name="srv_upload_file_not_yours">لا يمكنك عرض هذا الملف، فهو ليس لك.</string>
+    <string name="srv_upload_members_only_see">صور المجموعة لأعضائها فقط.</string>
+    <string name="srv_upload_pictures_gone">انتهت هذه المجموعة منذ مدة، فحُذفت صورها.</string>
+    <string name="srv_upload_night_no_picture">لا يمكن إضافة صورة إلى ذلك اليوم.</string>
+    <string name="srv_upload_open_app_first">افتح التطبيق أولًا، فصورته تُرفق بالزيارة.</string>
+    <string name="srv_upload_picture_already_attached">هذه الصورة مرفقة بشيء آخر.</string>
+
+    <!-- ===== Volunteering in a crew. ===== -->
+    <string name="srv_volunteer_phone_unknown">لا يمكن التعرّف على هذا الهاتف، فلا يمكنه التطوع.</string>
+    <string name="srv_volunteer_not_started">لم تبدأ هذه المجموعة بعد. ينضم المتطوعون بعد بدء يومها الأول.</string>
+    <string name="srv_volunteer_too_late">هذا آخر يوم لهذه المجموعة، ففات وقت الانضمام.</string>
+    <string name="srv_volunteer_has_seat">لديك مقعد في هذه المجموعة بتطبيقك، فلا يمكنك التطوع فيها.</string>
+    <string name="srv_volunteer_same_phone">لهذا الهاتف مكان في هذه المجموعة بالفعل. المسموح مكان واحد لكل هاتف في المجموعة.</string>
+    <string name="srv_volunteer_no_room">لا أماكن متاحة في هذه المجموعة الآن.</string>
+    <string name="srv_volunteer_no_place">لا يوجد مكان تطوع كهذا.</string>
+    <string name="srv_volunteer_not_active">لم تعد متطوعًا في هذه المجموعة.</string>
+    <string name="srv_volunteer_just_joined_this">انضممت أنت أو هذا الهاتف إلى هذه المجموعة للتطوع قبل لحظات.</string>
+    <string name="srv_volunteer_just_joined_another">انضممت أنت أو هذا الهاتف إلى مجموعة أخرى للتطوع قبل لحظات.</string>
+    <string name="srv_volunteer_already_in_crew">أنت متطوع في هذه المجموعة بالفعل.</string>
+    <string name="srv_volunteer_gone_left">غادرت هذه المجموعة، فلا يمكنك التطوع فيها مرة أخرى.</string>
+    <string name="srv_volunteer_gone_out">خرجت من هذه المجموعة، فلا يمكنك التطوع فيها مرة أخرى.</string>
+    <string name="srv_volunteer_gone_released">أُغلق مكانك في هذه المجموعة، فلا يمكن أخذه مرة أخرى.</string>
+    <string name="srv_volunteer_gone_removed">أخرجك فريق TestTrack من هذه المجموعة، فلا يمكنك العودة إليها.</string>
+    <string name="srv_volunteer_gone_done">تطوعت في هذه المجموعة من قبل.</string>
+    <string name="srv_volunteer_already_other">أنت متطوع في %1$s. أكمل التطوع فيها أو غادرها أولًا.</string>
+    <string name="srv_volunteer_already_other_unnamed">أنت متطوع في مجموعة أخرى. أكمل التطوع فيها أو غادرها أولًا.</string>
+    <string name="srv_volunteer_already_one_unnamed">أنت متطوع في مجموعة. أكمل التطوع فيها أو غادرها أولًا.</string>
+    <plurals name="srv_volunteer_account_full">
+        <item quantity="zero">لا يمكنك التطوع الآن (%1$d).</item>
+        <item quantity="one">يمكنك التطوع في مجموعة واحدة فقط في الوقت نفسه. أكمل التطوع فيها أو غادرها أولًا.</item>
+        <item quantity="two">يمكنك التطوع في مجموعتين فقط في الوقت نفسه. أكمل إحداهما أو غادرها أولًا.</item>
+        <item quantity="few">يمكنك التطوع في %1$d مجموعات فقط في الوقت نفسه. أكمل إحداها أو غادرها أولًا.</item>
+        <item quantity="many">يمكنك التطوع في %1$d مجموعة فقط في الوقت نفسه. أكمل إحداها أو غادرها أولًا.</item>
+        <item quantity="other">يمكنك التطوع في %1$d مجموعة فقط في الوقت نفسه. أكمل إحداها أو غادرها أولًا.</item>
+    </plurals>
+    <plurals name="srv_volunteer_phone_full">
+        <item quantity="zero">لا يمكن التطوع من هذا الهاتف الآن (%1$d).</item>
+        <item quantity="one">هذا الهاتف متطوع في مجموعة بالفعل. أكمل التطوع فيها أو غادرها أولًا.</item>
+        <item quantity="two">هذا الهاتف متطوع في مجموعتين بالفعل. أكمل إحداهما أو غادرها أولًا.</item>
+        <item quantity="few">هذا الهاتف متطوع في %1$d مجموعات بالفعل. أكمل إحداها أو غادرها أولًا.</item>
+        <item quantity="many">هذا الهاتف متطوع في %1$d مجموعة بالفعل. أكمل إحداها أو غادرها أولًا.</item>
+        <item quantity="other">هذا الهاتف متطوع في %1$d مجموعة بالفعل. أكمل إحداها أو غادرها أولًا.</item>
+    </plurals>
+
+    <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
+    <string name="srv_volunteer_end_app_back">عاد تطبيق إلى الجولة.</string>
+    <string name="srv_volunteer_end_missed_night">فاتك اليوم %1$d.</string>
+</resources>

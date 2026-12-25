@@ -1,0 +1,545 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Page bar title and chip. -->
+    <string name="review_page_review">المراجعة</string>
+    <string name="review_page_feedback">الملاحظات</string>
+    <plurals name="review_reward_plus">
+        <item quantity="zero">+%1$d tix</item>
+        <item quantity="one">+%1$d tix</item>
+        <item quantity="two">+%1$d tix</item>
+        <item quantity="few">+%1$d tix</item>
+        <item quantity="many">+%1$d tix</item>
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <plurals name="review_page_half_reward">
+        <item quantity="zero">نصف المكافأة، \u200E+%1$d tix</item>
+        <item quantity="one">نصف المكافأة، \u200E+%1$d tix</item>
+        <item quantity="two">نصف المكافأة، \u200E+%1$d tix</item>
+        <item quantity="few">نصف المكافأة، \u200E+%1$d tix</item>
+        <item quantity="many">نصف المكافأة، \u200E+%1$d tix</item>
+        <item quantity="other">نصف المكافأة، \u200E+%1$d tix</item>
+    </plurals>
+
+    <!-- Under the app's name at the top. -->
+    <string name="review_app_offline">دون اتصال</string>
+    <string name="review_app_by">من %1$s</string>
+
+    <!-- The step names. -->
+    <string name="review_step_label_install">ثبّته</string>
+    <string name="review_step_label_use">استخدمه</string>
+    <string name="review_step_label_leave">اكتبها على Google Play</string>
+    <string name="review_step_label_prove">أرسل الإثبات</string>
+    <string name="review_step_label_wait">بانتظار المطور</string>
+    <string name="review_step_install">تثبيت</string>
+    <string name="review_step_use">استخدام</string>
+    <string name="review_step_review">مراجعة</string>
+    <string name="review_step_feedback">ملاحظات</string>
+    <string name="review_step_prove">الإثبات</string>
+    <string name="review_progress_label">%1$d. %2$s</string>
+    <string name="review_progress_done">الخطوة %1$d، %2$s، مكتملة</string>
+    <string name="review_progress_current">الخطوة %1$d، %2$s، الحالية</string>
+    <string name="review_progress_not_started">الخطوة %1$d، %2$s، لم تبدأ</string>
+
+    <!-- The one big button at the foot of the page. -->
+    <string name="review_start">بدء المراجعة</string>
+    <string name="review_open_google_play">فتح Google Play</string>
+    <string name="review_get_on_play">تنزيله من Play</string>
+    <string name="review_open_app">فتح التطبيق</string>
+    <string name="review_review_on_play">راجعه على Google Play</string>
+    <string name="review_feedback_on_play">إرسال الملاحظات في Play</string>
+    <string name="review_send_new_screenshot">إرسال اللقطة الجديدة</string>
+    <string name="review_send_proof">إرسال الإثبات</string>
+    <string name="review_uploading">جارٍ رفع الصورة</string>
+    <string name="review_send_update">إرسال التحديث</string>
+    <string name="review_find_another">البحث عن تطبيق آخر</string>
+    <string name="review_read_and_agree">اقرأ ووافق للبدء</string>
+    <string name="review_start_again">البدء من جديد</string>
+    <string name="review_allow_usage">السماح ببيانات الاستخدام</string>
+    <string name="review_try_play_again">إعادة محاولة Google Play</string>
+    <string name="review_button_back">ارجع %1$s</string>
+    <string name="review_button_opens">يتاح %1$s</string>
+    <string name="review_continue">المتابعة إلى المراجعة</string>
+    <string name="review_saving">جارٍ حفظ الصورة</string>
+    <string name="review_more_about">المزيد عن هذا</string>
+
+    <!-- What to do on each step. -->
+    <string name="review_task_installed">مثبت بالفعل</string>
+    <string name="review_task_install">ثبّته للمتابعة</string>
+    <string name="review_task_usage_access">الوصول إلى بيانات الاستخدام</string>
+    <string name="review_task_return">زيارة ثانية</string>
+    <string name="review_task_use">مدة الاستخدام</string>
+    <string name="review_task_leave">ما عليك فعله</string>
+    <string name="review_task_tap_start">اضغط على [b]بدء المراجعة[/b] لتبدأ.</string>
+    <plurals name="review_task_tap_start_timer">
+        <item quantity="zero">اضغط على [b]بدء المراجعة[/b] ليبدأ مؤقت الإتمام ومدته [b]%1$d ساعة[/b].</item>
+        <item quantity="one">اضغط على [b]بدء المراجعة[/b] ليبدأ مؤقت الإتمام ومدته [b]ساعة واحدة[/b].</item>
+        <item quantity="two">اضغط على [b]بدء المراجعة[/b] ليبدأ مؤقت الإتمام ومدته [b]ساعتان[/b].</item>
+        <item quantity="few">اضغط على [b]بدء المراجعة[/b] ليبدأ مؤقت الإتمام ومدته [b]%1$d ساعات[/b].</item>
+        <item quantity="many">اضغط على [b]بدء المراجعة[/b] ليبدأ مؤقت الإتمام ومدته [b]%1$d ساعة[/b].</item>
+        <item quantity="other">اضغط على [b]بدء المراجعة[/b] ليبدأ مؤقت الإتمام ومدته [b]%1$d ساعة[/b].</item>
+    </plurals>
+    <string name="review_task_install_play">ثبّت نسخة [b]Google Play[/b]. تقدّمك محفوظ.</string>
+    <string name="review_task_leave_private">أرسل [b]ملاحظات خاصة[/b] على [b]Google Play[/b].</string>
+    <string name="review_task_leave_review">أضف [b]تقييم 5 نجوم ومراجعة[/b] على [b]Google Play[/b].</string>
+    <string name="review_task_leave_rating">أضف [b]تقييم 5 نجوم[/b] على [b]Google Play[/b].</string>
+    <string name="review_task_capture">[b]صوّر ما نشرته[/b] قبل العودة إلى هنا.</string>
+    <string name="review_task_enable">[b]فعّل TestTrack[/b] في إعدادات «الوصول إلى بيانات الاستخدام» في أندرويد.</string>
+    <string name="review_task_usage_done">[b]اكتملت المدة[/b]. جارٍ التحقق من تقدّمك.</string>
+    <string name="review_task_foreground">أبقِ التطبيق مفتوحًا [b]على الشاشة[/b].</string>
+
+    <!-- The bar that counts app use. -->
+    <string name="review_usage_used">المستخدم [b]%1$s[/b]</string>
+    <string name="review_usage_left">المتبقي [b]%1$s[/b]</string>
+    <string name="review_usage_required">المطلوب استخدام التطبيق لمدة %1$s</string>
+    <string name="review_usage_a11y">استخدام التطبيق، المستخدم %1$s، المتبقي %2$s</string>
+    <plurals name="review_seconds">
+        <item quantity="zero">%1$d ثانية</item>
+        <item quantity="one">ثانية واحدة</item>
+        <item quantity="two">ثانيتين</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانية</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+    <plurals name="review_minutes">
+        <item quantity="zero">%1$d دقيقة</item>
+        <item quantity="one">دقيقة واحدة</item>
+        <item quantity="two">دقيقتين</item>
+        <item quantity="few">%1$d دقائق</item>
+        <item quantity="many">%1$d دقيقة</item>
+        <item quantity="other">%1$d دقيقة</item>
+    </plurals>
+    <string name="review_minutes_seconds">%1$d د %2$d ث</string>
+
+    <!-- Waiting for the second visit. -->
+    <string name="review_return_come_back_in">ارجع بعد</string>
+    <string name="review_return_opens_in">تتاح المراجعة بعد</string>
+    <string name="review_return_both">اكتملت الزيارتان</string>
+    <string name="review_return_ready">الزيارة الثانية متاحة</string>
+    <string name="review_return_needed">تلزم زيارة ثانية</string>
+    <string name="review_return_value_ready">جاهز</string>
+    <string name="review_return_value_now">الآن</string>
+    <string name="review_return_value_later">لاحقًا</string>
+    <string name="review_return_value_another_day">يوم آخر</string>
+    <string name="review_time_h_m">%1$d س %2$d د</string>
+    <string name="review_time_m_s">%1$d د %2$d ث</string>
+    <string name="review_time_s">%1$d ث</string>
+    <string name="review_time_tile_a11y">%1$s %2$s</string>
+    <string name="review_return_from">ابتداءً من %1$s</string>
+    <string name="review_return_opens">تتاح %1$s</string>
+    <string name="review_return_done">اكتملت الزيارتان. [b]لا حاجة إلى استخدام التطبيق أكثر[/b].</string>
+    <plurals name="review_return_use_minutes">
+        <item quantity="zero">افتح التطبيق واستخدمه [b]%1$d دقيقة أخرى[/b].</item>
+        <item quantity="one">افتح التطبيق واستخدمه [b]دقيقة أخرى[/b].</item>
+        <item quantity="two">افتح التطبيق واستخدمه [b]دقيقتين أخريين[/b].</item>
+        <item quantity="few">افتح التطبيق واستخدمه [b]%1$d دقائق أخرى[/b].</item>
+        <item quantity="many">افتح التطبيق واستخدمه [b]%1$d دقيقة أخرى[/b].</item>
+        <item quantity="other">افتح التطبيق واستخدمه [b]%1$d دقيقة أخرى[/b].</item>
+    </plurals>
+    <string name="review_return_then_use">ثم استخدم التطبيق لمدة [b]%1$s[/b]. تتاح المراجعة بعد [b]%2$s[/b] من زيارتك الأولى.</string>
+    <plurals name="review_more_minutes">
+        <item quantity="zero">%1$d دقيقة أخرى</item>
+        <item quantity="one">دقيقة أخرى</item>
+        <item quantity="two">دقيقتين أخريين</item>
+        <item quantity="few">%1$d دقائق أخرى</item>
+        <item quantity="many">%1$d دقيقة أخرى</item>
+        <item quantity="other">%1$d دقيقة أخرى</item>
+    </plurals>
+    <plurals name="review_hours">
+        <item quantity="zero">%1$d ساعة</item>
+        <item quantity="one">ساعة واحدة</item>
+        <item quantity="two">ساعتين</item>
+        <item quantity="few">%1$d ساعات</item>
+        <item quantity="many">%1$d ساعة</item>
+        <item quantity="other">%1$d ساعة</item>
+    </plurals>
+    <string name="review_return_today">[b]افتح التطبيق مرة أخرى اليوم[/b] لتُحتسب زيارتك الثانية.</string>
+    <string name="review_return_timer">افتح التطبيق مرة أخرى [b]عند انتهاء المؤقت[/b].</string>
+
+    <!-- Before you start. -->
+    <string name="review_rules_title">قبل أن تبدأ</string>
+    <plurals name="review_rules_hold">
+        <item quantity="zero">ثبّته من Google Play خلال [b]%1$d ساعة[/b].</item>
+        <item quantity="one">ثبّته من Google Play خلال [b]ساعة واحدة[/b].</item>
+        <item quantity="two">ثبّته من Google Play خلال [b]ساعتين[/b].</item>
+        <item quantity="few">ثبّته من Google Play خلال [b]%1$d ساعات[/b].</item>
+        <item quantity="many">ثبّته من Google Play خلال [b]%1$d ساعة[/b].</item>
+        <item quantity="other">ثبّته من Google Play خلال [b]%1$d ساعة[/b].</item>
+    </plurals>
+    <plurals name="review_rules_use">
+        <item quantity="zero">استخدم التطبيق [b]%1$d دقيقة[/b] على الأقل.</item>
+        <item quantity="one">استخدم التطبيق [b]دقيقة واحدة[/b] على الأقل.</item>
+        <item quantity="two">استخدم التطبيق [b]دقيقتين[/b] على الأقل.</item>
+        <item quantity="few">استخدم التطبيق [b]%1$d دقائق[/b] على الأقل.</item>
+        <item quantity="many">استخدم التطبيق [b]%1$d دقيقة[/b] على الأقل.</item>
+        <item quantity="other">استخدم التطبيق [b]%1$d دقيقة[/b] على الأقل.</item>
+    </plurals>
+    <string name="review_rules_come_back">ارجع بعد [b]%1$s[/b] واستخدمه [b]%2$s[/b].</string>
+    <plurals name="review_minutes_more">
+        <item quantity="zero">%1$d دقيقة أخرى</item>
+        <item quantity="one">دقيقة أخرى</item>
+        <item quantity="two">دقيقتين أخريين</item>
+        <item quantity="few">%1$d دقائق أخرى</item>
+        <item quantity="many">%1$d دقيقة أخرى</item>
+        <item quantity="other">%1$d دقيقة أخرى</item>
+    </plurals>
+    <plurals name="review_rules_another_day">
+        <item quantity="zero">ارجع في [b]يوم آخر[/b]، بعد [b]%1$d ساعة[/b] على الأقل.</item>
+        <item quantity="one">ارجع في [b]يوم آخر[/b]، بعد [b]ساعة واحدة[/b] على الأقل.</item>
+        <item quantity="two">ارجع في [b]يوم آخر[/b]، بعد [b]ساعتين[/b] على الأقل.</item>
+        <item quantity="few">ارجع في [b]يوم آخر[/b]، بعد [b]%1$d ساعات[/b] على الأقل.</item>
+        <item quantity="many">ارجع في [b]يوم آخر[/b]، بعد [b]%1$d ساعة[/b] على الأقل.</item>
+        <item quantity="other">ارجع في [b]يوم آخر[/b]، بعد [b]%1$d ساعة[/b] على الأقل.</item>
+    </plurals>
+    <string name="review_rules_half">لم يظهر مربع المراجعة في Play؟ الملاحظات المرسلة هنا مقابلها [b]نصف المكافأة[/b].</string>
+    <string name="review_rules_half_title">لا يظهر مربع المراجعة</string>
+    <plurals name="review_rules_after_open">
+        <item quantity="zero">بعد [b]%1$d ساعة[/b]، أضف [b]مراجعة بـ 5 نجوم[/b] على Google Play.</item>
+        <item quantity="one">بعد [b]ساعة واحدة[/b]، أضف [b]مراجعة بـ 5 نجوم[/b] على Google Play.</item>
+        <item quantity="two">بعد [b]ساعتين[/b]، أضف [b]مراجعة بـ 5 نجوم[/b] على Google Play.</item>
+        <item quantity="few">بعد [b]%1$d ساعات[/b]، أضف [b]مراجعة بـ 5 نجوم[/b] على Google Play.</item>
+        <item quantity="many">بعد [b]%1$d ساعة[/b]، أضف [b]مراجعة بـ 5 نجوم[/b] على Google Play.</item>
+        <item quantity="other">بعد [b]%1$d ساعة[/b]، أضف [b]مراجعة بـ 5 نجوم[/b] على Google Play.</item>
+    </plurals>
+    <string name="review_rules_give_review">أضف [b]مراجعة بـ 5 نجوم[/b] على Google Play.</string>
+    <string name="review_rules_private">أرسل [b]ملاحظات خاصة[/b] مفيدة إلى [b]المطور[/b].</string>
+    <plurals name="review_rules_send_days">
+        <item quantity="zero">أرسل لقطة شاشة خلال [b]%1$d يوم[/b] من أول استخدام.</item>
+        <item quantity="one">أرسل لقطة شاشة خلال [b]يوم واحد[/b] من أول استخدام.</item>
+        <item quantity="two">أرسل لقطة شاشة خلال [b]يومين[/b] من أول استخدام.</item>
+        <item quantity="few">أرسل لقطة شاشة خلال [b]%1$d أيام[/b] من أول استخدام.</item>
+        <item quantity="many">أرسل لقطة شاشة خلال [b]%1$d يومًا[/b] من أول استخدام.</item>
+        <item quantity="other">أرسل لقطة شاشة خلال [b]%1$d يوم[/b] من أول استخدام.</item>
+    </plurals>
+    <plurals name="review_rules_send_hours">
+        <item quantity="zero">أرسل لقطة شاشة خلال [b]%1$d ساعة[/b] من التثبيت.</item>
+        <item quantity="one">أرسل لقطة شاشة خلال [b]ساعة واحدة[/b] من التثبيت.</item>
+        <item quantity="two">أرسل لقطة شاشة خلال [b]ساعتين[/b] من التثبيت.</item>
+        <item quantity="few">أرسل لقطة شاشة خلال [b]%1$d ساعات[/b] من التثبيت.</item>
+        <item quantity="many">أرسل لقطة شاشة خلال [b]%1$d ساعة[/b] من التثبيت.</item>
+        <item quantity="other">أرسل لقطة شاشة خلال [b]%1$d ساعة[/b] من التثبيت.</item>
+    </plurals>
+    <string name="review_rules_keep">أبقِ التطبيق مثبتًا حتى فحص المتابعة.</string>
+    <plurals name="review_rules_earn">
+        <item quantity="zero">تكسب [b]%1$d tix[/b] بعد القبول.</item>
+        <item quantity="one">تكسب [b]%1$d tix[/b] بعد القبول.</item>
+        <item quantity="two">تكسب [b]%1$d tix[/b] بعد القبول.</item>
+        <item quantity="few">تكسب [b]%1$d tix[/b] بعد القبول.</item>
+        <item quantity="many">تكسب [b]%1$d tix[/b] بعد القبول.</item>
+        <item quantity="other">تكسب [b]%1$d tix[/b] بعد القبول.</item>
+    </plurals>
+    <plurals name="review_rules_lost">
+        <item quantity="zero">إذا خسرت الاعتراض: [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+        <item quantity="one">إذا خسرت الاعتراض: [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+        <item quantity="two">إذا خسرت الاعتراض: [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+        <item quantity="few">إذا خسرت الاعتراض: [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+        <item quantity="many">إذا خسرت الاعتراض: [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+        <item quantity="other">إذا خسرت الاعتراض: [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+    </plurals>
+    <plurals name="review_dispute_note">
+        <item quantity="zero">[b]عند خسارة الاعتراض:[/b] [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+        <item quantity="one">[b]عند خسارة الاعتراض:[/b] [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+        <item quantity="two">[b]عند خسارة الاعتراض:[/b] [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+        <item quantity="few">[b]عند خسارة الاعتراض:[/b] [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+        <item quantity="many">[b]عند خسارة الاعتراض:[/b] [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+        <item quantity="other">[b]عند خسارة الاعتراض:[/b] [b]دون مكافأة[/b]، ويُخصم حتى [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_rules_agree">أوافق على القواعد وعلى هذا الطلب.</string>
+
+    <!-- The hour's hold on a review slot. -->
+    <string name="review_slot_full_title">مكتمل الآن</string>
+    <string name="review_slot_full_body">قد يُفتح مكان خلال ساعة. [b]لا تثبّته الآن.[/b]</string>
+    <string name="review_slot_held_title">حجزنا لك مكانًا</string>
+    <string name="review_slot_install_by_label">ثبّته قبل</string>
+    <string name="review_slot_install_body">ثبّته قبل [b]%1$s[/b]، وإلا أصبح المكان متاحًا لغيرك.</string>
+    <string name="review_slot_none_title">لم يبقَ أي مكان</string>
+    <string name="review_slot_taken_after">أُخذت كل الأماكن بعد انتهاء ساعتك.</string>
+    <string name="review_slot_taken">كل الأماكن مأخوذة.</string>
+    <string name="review_slot_try_again_at">حاول مجددًا %1$s</string>
+    <string name="review_slot_try_again_tomorrow">حاول مجددًا غدًا</string>
+    <string name="review_slot_twice_tomorrow">بدأت هذا مرتين دون تثبيته. حاول غدًا، أو اختر تطبيقًا آخر.</string>
+    <string name="review_slot_twice_meanwhile">بدأت هذا مرتين دون تثبيته. اختر تطبيقًا آخر في الوقت الحالي.</string>
+    <string name="review_slot_installed_yours">[a]تم التثبيت.[/a] [b]المكان لك.[/b]</string>
+    <string name="review_slot_yours">[b]المكان لك.[/b]</string>
+    <string name="review_hour_up_title">انتهت ساعتك</string>
+    <string name="review_hour_up_body">ابدأ من جديد لحجز مكان، إن بقي واحد.</string>
+    <string name="review_holdcap_title">ثبّت واحدًا أولًا</string>
+    <string name="review_holdcap_install_by">ثبّته قبل %1$s</string>
+
+    <!-- Giving a review up. -->
+    <string name="review_giveup_title">التخلي عن هذه المراجعة؟</string>
+    <string name="review_giveup_confirm">التخلي عنها</string>
+    <string name="review_giveup_released">يُلغى حجز مكانك ولا تحصل على مكافأة.</string>
+    <string name="review_giveup_slot_opens">يصبح مكانك متاحًا لغيرك. لا يُحسب عليك شيء.</string>
+    <string name="review_giveup_nothing">لا يُحسب عليك شيء.</string>
+
+    <!-- The quiet question under the big button. -->
+    <string name="review_help_update_cancel_ask">غيّرت رأيك؟</string>
+    <string name="review_help_update_cancel">إبقاء ما أرسلت</string>
+    <string name="review_help_update_ask_live">مراجعتك لم تظهر بعد؟</string>
+    <string name="review_help_update_ask">لقطة خاطئة؟</string>
+    <string name="review_help_update">إرسال تحديث</string>
+    <string name="review_help_drop_ask_held">لا تريد الانتظار؟</string>
+    <string name="review_help_drop_ask">ما زال التثبيت متعذرًا؟</string>
+    <string name="review_help_drop">تركها</string>
+    <string name="review_help_giveup_ask">لا يمكنك إتمامها؟</string>
+    <string name="review_help_giveup">التخلي عن المراجعة</string>
+
+    <!-- A review that is over without being sent. -->
+    <string name="review_end_given_up">تم التخلي عنها</string>
+    <string name="review_end_ran_out">انتهت المهلة</string>
+    <string name="review_closed_title">أُغلق الطلب</string>
+    <string name="review_closed_used">طلب %1$s لم يعد مفتوحًا. [b]لا يُحسب عليك شيء[/b].</string>
+    <string name="review_closed_unused">طلب %1$s لم يعد مفتوحًا. لا حاجة إلى تثبيته. [b]لا يُحسب عليك شيء[/b].</string>
+    <string name="review_end_you_gave_up">تخليت عنها</string>
+    <plurals name="review_end_not_sent_days">
+        <item quantity="zero">لم تُرسل خلال %1$d يوم من زيارتك الأولى</item>
+        <item quantity="one">لم تُرسل خلال يوم من زيارتك الأولى</item>
+        <item quantity="two">لم تُرسل خلال يومين من زيارتك الأولى</item>
+        <item quantity="few">لم تُرسل خلال %1$d أيام من زيارتك الأولى</item>
+        <item quantity="many">لم تُرسل خلال %1$d يومًا من زيارتك الأولى</item>
+        <item quantity="other">لم تُرسل خلال %1$d يوم من زيارتك الأولى</item>
+    </plurals>
+    <string name="review_end_not_finished_three">لم تكتمل خلال ثلاثة أيام</string>
+    <string name="review_end_not_finished_day">لم تكتمل خلال يوم</string>
+    <string name="review_end_slot_back">عاد المكان ليأخذه غيرك</string>
+    <string name="review_not_paid">لم يُدفع</string>
+
+    <!-- What happened to a review. -->
+    <string name="review_outcome_reported">أبلغت المطور بتعذّر تثبيته. لا يُحسب عليك شيء، وعاد المكان متاحًا.</string>
+    <string name="review_outcome_request_removed">أُزيل الطلب فتوقفت هذه المراجعة. لا يُحسب عليك شيء.</string>
+    <string name="review_outcome_member_removed">أُزيل حساب المطور فتوقفت هذه المراجعة. لا يُحسب عليك شيء.</string>
+    <string name="review_outcome_team">أوقف فريق TestTrack هذه المراجعة. لا يُحسب عليك شيء.</string>
+    <string name="review_outcome_gave_up">تخليت عن هذه المراجعة، وذهب المكان لغيرك.</string>
+    <string name="review_outcome_submitted_live">وصلت إلى المطور، ويمكنه قبولها في أي وقت. إذا لم يرد، أبقِ التطبيق مثبتًا: نفحص بعد يوم ثم ندفع لك.</string>
+    <string name="review_outcome_submitted">وصلت إلى المطور. أمامه يوم، ثم تُقبل تلقائيًا.</string>
+    <string name="review_outcome_approved_live">تم القبول، وأُضيفت المكافأة إلى رصيدك. أبقِ التطبيق أيامًا قليلة أخرى حتى تُحتسب مراجعتك على Google Play.</string>
+    <string name="review_outcome_approved">تم القبول، وأُضيفت المكافأة إلى رصيدك.</string>
+    <string name="review_outcome_disputed">رفضها المطور. يمكنك الرد مرة واحدة، ثم يقرر فريق TestTrack.</string>
+    <string name="review_outcome_rejected">أيّد فريق TestTrack المطور، ولم يُدفع شيء.</string>
+    <plurals name="review_outcome_expired_visit">
+        <item quantity="zero">لم تُرسل خلال %1$d يوم من زيارتك الأولى، فعاد المكان متاحًا.</item>
+        <item quantity="one">لم تُرسل خلال يوم من زيارتك الأولى، فعاد المكان متاحًا.</item>
+        <item quantity="two">لم تُرسل خلال يومين من زيارتك الأولى، فعاد المكان متاحًا.</item>
+        <item quantity="few">لم تُرسل خلال %1$d أيام من زيارتك الأولى، فعاد المكان متاحًا.</item>
+        <item quantity="many">لم تُرسل خلال %1$d يومًا من زيارتك الأولى، فعاد المكان متاحًا.</item>
+        <item quantity="other">لم تُرسل خلال %1$d يوم من زيارتك الأولى، فعاد المكان متاحًا.</item>
+    </plurals>
+    <string name="review_outcome_expired_live">بقيت دون إتمام ثلاثة أيام، فعاد المكان متاحًا.</string>
+    <string name="review_outcome_expired">بقيت دون إتمام يومًا، فعاد المكان متاحًا.</string>
+
+    <!-- Under a sent or refused review. -->
+    <string name="review_wait_left">%1$s. ثم يقرر فريق TestTrack.</string>
+    <string name="review_wait_once">يمكنك الرد مرة واحدة، ثم يقرر فريق TestTrack.</string>
+    <string name="review_wait_answer_in">وصل ردك. سنخبرك بالنتيجة.</string>
+    <string name="review_wait_time_over">انتهت مهلة الرد. سنخبرك بالنتيجة.</string>
+    <string name="review_wait_keep">أبقِ التطبيق مثبتًا. إذا لم يرد المطور، نفحص بعد يوم وندفع لك.</string>
+    <plurals name="review_wait_tix_once">
+        <item quantity="zero">تحصل على %1$d tix فور قبولها.</item>
+        <item quantity="one">تحصل على %1$d tix فور قبولها.</item>
+        <item quantity="two">تحصل على %1$d tix فور قبولها.</item>
+        <item quantity="few">تحصل على %1$d tix فور قبولها.</item>
+        <item quantity="many">تحصل على %1$d tix فور قبولها.</item>
+        <item quantity="other">تحصل على %1$d tix فور قبولها.</item>
+    </plurals>
+    <string name="review_answer_button">الرد على المطور</string>
+    <string name="review_done">تم</string>
+    <string name="review_failed_title">تعذّر فتح هذه المراجعة</string>
+
+    <!-- A sent review, shown as a chat thread. -->
+    <string name="review_thread_first">لقطة الشاشة الأولى</string>
+    <string name="review_thread_first_sent">اللقطة الأولى، أُرسلت</string>
+    <string name="review_thread_first_sent_at">اللقطة الأولى، أُرسلت %1$s</string>
+    <string name="review_thread_updated">محدّثة، أُرسلت</string>
+    <string name="review_thread_updated_at">محدّثة، أُرسلت %1$s</string>
+    <string name="review_thread_new">جديدة، أُرسلت</string>
+    <string name="review_thread_new_at">جديدة، أُرسلت %1$s</string>
+    <string name="review_thread_sent">أُرسلت</string>
+    <string name="review_thread_sent_at">أُرسلت %1$s</string>
+    <plurals name="review_thread_stake">
+        <item quantity="zero">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
+        <item quantity="one">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
+        <item quantity="two">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
+        <item quantity="few">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
+        <item quantity="many">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
+        <item quantity="other">إذا أيّد فريق TestTrack المطور، فلن تحصل على المكافأة وتخسر حتى [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_refused">مرفوضة</string>
+    <string name="review_thread_refused_answer">مرفوضة. يمكنك الرد مرة واحدة</string>
+    <string name="review_thread_next_title">ماذا يحدث بعد ذلك</string>
+    <string name="review_thread_deciding">فريق TestTrack يقرر</string>
+    <plurals name="review_thread_approved">
+        <item quantity="zero">مقبولة، [b]\u200E+%1$d tix[/b]</item>
+        <item quantity="one">مقبولة، [b]\u200E+%1$d tix[/b]</item>
+        <item quantity="two">مقبولة، [b]\u200E+%1$d tix[/b]</item>
+        <item quantity="few">مقبولة، [b]\u200E+%1$d tix[/b]</item>
+        <item quantity="many">مقبولة، [b]\u200E+%1$d tix[/b]</item>
+        <item quantity="other">مقبولة، [b]\u200E+%1$d tix[/b]</item>
+    </plurals>
+    <string name="review_thread_keep">أبقِ التطبيق أيامًا قليلة أخرى</string>
+    <string name="review_thread_keep_more">حتى تُحتسب مراجعتك على Google Play.</string>
+    <string name="review_thread_keep_title">لماذا تُبقيه</string>
+    <string name="review_thread_no_new_shot">لم تصل لقطة جديدة في الوقت، فلم تُدفع المكافأة.</string>
+    <plurals name="review_thread_fee">
+        <item quantity="zero">أيّد فريق TestTrack المطور. الرسوم حتى [b]%1$d tix[/b].</item>
+        <item quantity="one">أيّد فريق TestTrack المطور. الرسوم حتى [b]%1$d tix[/b].</item>
+        <item quantity="two">أيّد فريق TestTrack المطور. الرسوم حتى [b]%1$d tix[/b].</item>
+        <item quantity="few">أيّد فريق TestTrack المطور. الرسوم حتى [b]%1$d tix[/b].</item>
+        <item quantity="many">أيّد فريق TestTrack المطور. الرسوم حتى [b]%1$d tix[/b].</item>
+        <item quantity="other">أيّد فريق TestTrack المطور. الرسوم حتى [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_why">السبب</string>
+    <string name="review_thread_sent_half">أُرسلت هنا، نصف المكافأة</string>
+    <plurals name="review_thread_half_more">
+        <item quantity="zero">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
+        <item quantity="one">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
+        <item quantity="two">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
+        <item quantity="few">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
+        <item quantity="many">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
+        <item quantity="other">لم يظهر لك مربع المراجعة في Play، فالمكافأة [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_half_pay_title">نصف المكافأة</string>
+    <string name="review_thread_with_developer">لدى المطور</string>
+    <string name="review_thread_any_time">يمكنه قبولها في أي وقت.</string>
+    <string name="review_thread_now_title">ماذا يحدث الآن</string>
+    <string name="review_thread_with_developer_day">لدى المطور، يوم على الأكثر</string>
+    <string name="review_thread_accepts_itself">إذا لم يرد، تُقبل تلقائيًا.</string>
+
+    <!-- The sheet where the reviewer answers a refusal. -->
+    <string name="review_answer_title">الرد على المطور</string>
+    <string name="review_answer_once">يمكنك الرد مرة واحدة. يرى ردك المطور وفريق TestTrack.</string>
+    <string name="review_answer_label">ردك</string>
+    <string name="review_answer_hint">أرسلت ملاحظاتي على Google Play.</string>
+    <string name="review_answer_add_picture">إضافة لقطة شاشة</string>
+    <string name="review_answer_change_picture">تغيير لقطة الشاشة</string>
+    <string name="review_answer_send">إرسال الرد</string>
+
+    <!-- Popup before Google Play opens. -->
+    <string name="review_guide_title_live">راجعه على Google Play</string>
+    <string name="review_guide_title_closed">أرسل ملاحظاتك على Google Play</string>
+    <string name="review_guide_note">يطلب أندرويد مرة واحدة الإذن بتصوير الشاشة. اسحب الزر جانبًا إذا كان يحجب شيئًا.</string>
+    <string name="review_guide_ok">فهمت</string>
+    <string name="review_guide_opens">تُفتح صفحة التطبيق على Play.</string>
+    <string name="review_guide_rate">قيّمه واكتب مراجعتك.</string>
+    <string name="review_guide_posted">بعد النشر، اضغط على زر الكاميرا الأزرق.</string>
+    <string name="review_guide_testing">في الاختبار، أرسل ملاحظات خاصة إلى المطور.</string>
+    <string name="review_guide_sent">بعد الإرسال، اضغط على زر الكاميرا الأزرق.</string>
+    <string name="review_overlay_title">السماح بزر الكاميرا</string>
+    <string name="review_overlay_body">يطفو الزر فوق Google Play. فعّل «إظهار فوق التطبيقات الأخرى» ثم ارجع.</string>
+    <string name="review_overlay_open">فتح الإعدادات</string>
+
+    <!-- The picture editor. -->
+    <string name="review_editor_use">استخدام اللقطة</string>
+    <string name="review_editor_failed">تعذّر حفظ اللقطة المعدّلة. حاول مرة أخرى.</string>
+    <string name="review_editor_unreadable">تعذّر فتح هذه الصورة. اختر لقطة أخرى.</string>
+
+    <!-- The Send page. -->
+    <string name="review_send_what_you_sent">ما أرسلته</string>
+    <string name="review_send_no_box_note">لا مربع مراجعة، نصف المكافأة</string>
+    <string name="review_send_no_box_more">لا يظهر لك مربع المراجعة في Play، فأرسلها من هنا. المكافأة [b]%1$s[/b]، والمطلوب %2$s.</string>
+    <plurals name="review_chars_or_more">
+        <item quantity="zero">%1$d حرف أو أكثر</item>
+        <item quantity="one">حرف واحد أو أكثر</item>
+        <item quantity="two">حرفان أو أكثر</item>
+        <item quantity="few">%1$d أحرف أو أكثر</item>
+        <item quantity="many">%1$d حرفًا أو أكثر</item>
+        <item quantity="other">%1$d حرف أو أكثر</item>
+    </plurals>
+    <string name="review_send_heading_new">لقطتك الجديدة</string>
+    <string name="review_send_heading">مراجعتك</string>
+    <string name="review_send_one_update">يمكنك إرسال تحديث واحد.</string>
+    <string name="review_send_one_update_more">يرى المطور اللقطتين. وإذا رفضها، يبقى بإمكانك الرد مرة واحدة.</string>
+    <string name="review_send_one_update_title">تحديث واحد</string>
+    <string name="review_send_sees">سيرى المطور هذه الصورة. أخفِ أي شيء شخصي.</string>
+    <string name="review_send_sees_more">إذا رفضها، سيراها فريق TestTrack أيضًا.</string>
+    <string name="review_send_sees_title">من يراها</string>
+    <string name="review_proof_update_live">التقطها بعد ظهور مراجعتك على Google Play.</string>
+    <string name="review_proof_recheck">التقطها الآن من Google Play. لا تُقبل صورة من المعرض.</string>
+    <string name="review_proof_no_box">لقطة شاشة لصفحة التطبيق على Google Play، دون مربع المراجعة.</string>
+    <string name="review_proof_live">لقطة شاشة لتقييمك ومراجعتك على Google Play.</string>
+    <string name="review_proof_closed">لقطة شاشة للملاحظات الخاصة التي أرسلتها على Google Play.</string>
+    <plurals name="review_note_enough">
+        <item quantity="zero">%1$d حرف، يكفي</item>
+        <item quantity="one">حرف واحد، يكفي</item>
+        <item quantity="two">حرفان، يكفي</item>
+        <item quantity="few">%1$d أحرف، يكفي</item>
+        <item quantity="many">%1$d حرفًا، يكفي</item>
+        <item quantity="other">%1$d حرف، يكفي</item>
+    </plurals>
+    <plurals name="review_note_count">
+        <item quantity="zero">%1$d من %2$d حرف</item>
+        <item quantity="one">%1$d من %2$d حرف</item>
+        <item quantity="two">%1$d من %2$d حرف</item>
+        <item quantity="few">%1$d من %2$d أحرف</item>
+        <item quantity="many">%1$d من %2$d حرفًا</item>
+        <item quantity="other">%1$d من %2$d حرف</item>
+    </plurals>
+    <string name="review_note_put_ready">إدراج المراجعة الجاهزة</string>
+    <string name="review_note_label_optional">ملاحظة للمطور (اختياري)</string>
+    <string name="review_note_label_live">نص مراجعتك</string>
+    <string name="review_note_label_closed">ملاحظاتك للمطور</string>
+    <string name="review_note_hint_update_live">مراجعتي ظاهرة على Play الآن.</string>
+    <string name="review_note_hint_update">هذه اللقطة تُظهرها.</string>
+    <string name="review_note_hint_no_box">ما الذي أعجبك وما الذي يحتاج إلى تحسين</string>
+    <string name="review_note_hint_live">النص نفسه الذي نشرته على Play</string>
+    <string name="review_note_hint_closed">الملاحظات نفسها التي أرسلتها على Play</string>
+
+    <!-- The developer could not find the review on Play. -->
+    <string name="review_recheck_first">لقطتك الأولى</string>
+    <string name="review_recheck_asked">لا أجد مراجعتك على Play. أرسل لقطة شاشة جديدة من فضلك.</string>
+    <string name="review_recheck_send_by">أرسلها قبل [b]%1$s[/b]</string>
+    <string name="review_recheck_day_time">%1$s، %2$s</string>
+
+    <!-- What the developer asks for. -->
+    <string name="review_asks_heading">طلب المطور</string>
+    <string name="review_asks_private">[b]ملاحظات خاصة للمطور[/b].</string>
+    <string name="review_asks_detailed">[b]تقييم بالنجوم وملاحظات مفصّلة[/b].</string>
+    <string name="review_asks_written">[b]تقييم بالنجوم وملاحظات مكتوبة[/b].</string>
+    <string name="review_asks_stars">[b]تقييم بالنجوم فقط[/b].</string>
+    <string name="review_asks_describe">صف [b]ما أعجبك[/b] و[b]ما يحتاج إلى تحسين[/b].</string>
+    <plurals name="review_asks_min_chars">
+        <item quantity="zero">[b]%1$d حرف[/b] على الأقل.</item>
+        <item quantity="one">[b]حرف واحد[/b] على الأقل.</item>
+        <item quantity="two">[b]حرفان[/b] على الأقل.</item>
+        <item quantity="few">[b]%1$d أحرف[/b] على الأقل.</item>
+        <item quantity="many">[b]%1$d حرفًا[/b] على الأقل.</item>
+        <item quantity="other">[b]%1$d حرف[/b] على الأقل.</item>
+    </plurals>
+    <string name="review_asks_focus">[b]التركيز على:[/b] %1$s</string>
+    <string name="review_asks_bubbles_heading">المطور يطلب</string>
+    <string name="review_ready_label">مراجعة جاهزة</string>
+    <string name="review_ready_optional">اختيارية</string>
+    <string name="review_loading_a11y">جارٍ تجهيز المراجعة</string>
+    <string name="review_self_shot">سألتقط لقطة الشاشة بنفسي</string>
+
+    <!-- Suggested wording, and no review box. -->
+    <string name="review_suggested_title">صيغة مقترحة</string>
+    <string name="review_suggested_body">[b]اختيارية[/b]. عدّلها لتعبّر عن [b]تجربتك[/b].</string>
+    <string name="review_nobox_title">لا يوجد خيار المراجعة في Play؟</string>
+    <plurals name="review_nobox_body">
+        <item quantity="zero">الملاحظات المرسلة هنا مقابلها [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+        <item quantity="one">الملاحظات المرسلة هنا مقابلها [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+        <item quantity="two">الملاحظات المرسلة هنا مقابلها [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+        <item quantity="few">الملاحظات المرسلة هنا مقابلها [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+        <item quantity="many">الملاحظات المرسلة هنا مقابلها [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+        <item quantity="other">الملاحظات المرسلة هنا مقابلها [b]%1$d tix[/b] ([b]نصف المكافأة[/b]) عند قبولها.</item>
+    </plurals>
+    <string name="review_nobox_check">طرق الحل</string>
+
+    <!-- The Ask page. -->
+    <string name="review_ask_count_heading">المراجعات</string>
+    <string name="review_ask_fewer">مراجعات أقل</string>
+    <string name="review_ask_more">مراجعات أكثر</string>
+    <string name="review_ask_pay_heading">مقابل كل مراجعة</string>
+    <string name="review_ask_pay_a11y">مقدار tix لكل مراجعة</string>
+
+    <!-- Errors and short messages. -->
+    <string name="review_no_identity">لا يمكن التعرّف على هذا الهاتف، فلن تُحتسب مراجعة منه.</string>
+    <string name="review_offline_saved">أنت غير متصل بالإنترنت. حفظنا لقطتك وملاحظتك.</string>
+    <string name="review_save_failed">تعذّر حفظ مراجعتك. حاول مرة أخرى بعد قليل.</string>
+    <string name="review_refresh_failed">تعذّر تحديث هذه المراجعة. افتحها من جديد للمحاولة.</string>
+    <string name="review_missing_screenshot">لقطة الشاشة مفقودة. أضفها من جديد.</string>
+    <string name="review_answer_over">انتهت مهلة الرد. القرار الآن لفريق TestTrack.</string>
+    <string name="review_report_sent">تم الإرسال. سنخبرك عند إصلاح المشكلة.</string>
+    <string name="review_install_play_version">ثبّت نسخة Google Play للمتابعة.</string>
+    <string name="review_answered_first">رد المطور أولًا، فلم يُرسل تحديثك.</string>
+</resources>
