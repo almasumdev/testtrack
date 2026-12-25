@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.net
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 /*
  * My apps, as the server says it: each app added once, and where it is with crews and feedback.
@@ -91,6 +92,8 @@ data class ApiApp(
     @SerialName("crew_block_reason") val crewBlockReason: String? = null,
     /** The crew's name, for waiting and appeal. */
     @SerialName("crew_block_crew") val crewBlockCrew: String? = null,
+    @SerialName("why_not_delete_key") val whyNotDeleteKey: String = "",
+    @SerialName("why_not_delete_args") val whyNotDeleteArgs: JsonElement? = null,
 ) {
     val live: Boolean get() = source == "live"
     val verified: Boolean get() = verifiedBy != null

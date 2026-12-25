@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push notifications from the server. Keys start with srv_push_.
+     A name ending _title is a notification title: keep it under about 45 characters.
+     A name ending _body is the notification's text. -->
+<resources>
+
+    <!-- Under a notification heading that counts the messages: who wrote the newest, then its words. -->
+    <string name="srv_push_chat_named_line">%1$s: %2$s</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_push_chat_warning_title">A note about crew chat</string>
+    <string name="srv_push_chat_warning_body">One of your messages in %1$s broke the chat rules. Please keep to them, or your messages may be stopped.</string>
+    <!-- %1$s is who wrote, %2$s the crew. -->
+    <string name="srv_push_chat_mention_title">%1$s mentioned you in %2$s</string>
+    <string name="srv_push_chat_mention_title_developer">A developer mentioned you in %1$s</string>
+    <string name="srv_push_chat_mention_title_deleted">Deleted account mentioned you in %1$s</string>
+    <string name="srv_push_chat_picture_body">%1$s sent a picture</string>
+    <string name="srv_push_chat_picture_body_developer">A developer sent a picture</string>
+    <string name="srv_push_chat_picture_body_deleted">Deleted account sent a picture</string>
+    <plurals name="srv_push_chat_many_picture_body">
+        <item quantity="one">%1$d new message. %2$s sent a picture</item>
+        <item quantity="other">%1$d new messages. %2$s sent a picture</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_developer">
+        <item quantity="one">%1$d new message. A developer sent a picture</item>
+        <item quantity="other">%1$d new messages. A developer sent a picture</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_deleted">
+        <item quantity="one">%1$d new message. Deleted account sent a picture</item>
+        <item quantity="other">%1$d new messages. Deleted account sent a picture</item>
+    </plurals>
+    <!-- %1$d is how many messages, %2$s who wrote the newest, %3$s its words. -->
+    <plurals name="srv_push_chat_many_body">
+        <item quantity="one">%1$d new message. %2$s: %3$s</item>
+        <item quantity="other">%1$d new messages. %2$s: %3$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_developer">
+        <item quantity="one">%1$d new message. A developer: %2$s</item>
+        <item quantity="other">%1$d new messages. A developer: %2$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_deleted">
+        <item quantity="one">%1$d new message. Deleted account: %2$s</item>
+        <item quantity="other">%1$d new messages. Deleted account: %2$s</item>
+    </plurals>
+
+    <!-- ===== The team took down or put back an app or a request. ===== -->
+    <string name="srv_push_relisted_title">%1$s is back on the feed</string>
+    <string name="srv_push_relisted_body">The TestTrack team put it back. Testers can take it on again.</string>
+    <string name="srv_push_app_taken_off_title">%1$s was taken off TestTrack</string>
+    <string name="srv_push_app_taken_off_body">The team removed it from My apps.</string>
+    <plurals name="srv_push_app_taken_off_refunded_body">
+        <item quantity="one">The team removed it from My apps. %1$d tix is back.</item>
+        <item quantity="other">The team removed it from My apps. %1$d tix are back.</item>
+    </plurals>
+    <string name="srv_push_app_back_title">%1$s is back on My apps</string>
+    <string name="srv_push_app_back_body">The team put it back.</string>
+    <string name="srv_push_app_removed_title">%1$s was removed from My apps</string>
+    <string name="srv_push_app_removed_body">The team removed it for good.</string>
+    <string name="srv_push_request_down_title">Your request for %1$s was taken down</string>
+    <string name="srv_push_request_down_body">The team removed it from Circle.</string>
+    <plurals name="srv_push_request_down_refunded_body">
+        <item quantity="one">The team removed it from Circle. %1$d tix nobody had used is back.</item>
+        <item quantity="other">The team removed it from Circle. %1$d tix nobody had used are back.</item>
+    </plurals>
+    <string name="srv_push_request_back_title">Your request for %1$s is back</string>
+    <string name="srv_push_request_back_body">The team put it back. It stays closed.</string>
+    <string name="srv_push_request_removed_title">Your request for %1$s was removed</string>
+    <string name="srv_push_request_removed_body">The team removed it for good.</string>
+    <plurals name="srv_push_request_removed_refunded_body">
+        <item quantity="one">The team removed it for good. %1$d tix nobody had used is back.</item>
+        <item quantity="other">The team removed it for good. %1$d tix nobody had used are back.</item>
+    </plurals>
+
+    <!-- ===== The team changed a crew or a seat. ===== -->
+    <string name="srv_push_crew_cancelled_title">%1$s was cancelled</string>
+    <string name="srv_push_crew_cancelled_body">The team stopped it, so your app is out of it.</string>
+    <plurals name="srv_push_crew_cancelled_refunded_body">
+        <item quantity="one">The team stopped it, so your app is out of it. Your %1$d tix for the seat is back.</item>
+        <item quantity="other">The team stopped it, so your app is out of it. Your %1$d tix for the seat are back.</item>
+    </plurals>
+    <string name="srv_push_extended_title">%1$s runs longer</string>
+    <!-- %1$s is the crew, %2$d how many nights more, %3$d the last night's number. -->
+    <plurals name="srv_push_extended_body">
+        <item quantity="one">%1$s has %2$d more night. It now ends on night %3$d.</item>
+        <item quantity="other">%1$s has %2$d more nights. It now ends on night %3$d.</item>
+    </plurals>
+    <string name="srv_push_seat_in_title">%1$s is in %2$s</string>
+    <string name="srv_push_placed_free_body">The TestTrack team put it there. It cost you nothing.</string>
+    <plurals name="srv_push_placed_charged_body">
+        <item quantity="one">The TestTrack team put it there. It cost you the seat price, %1$d tix.</item>
+        <item quantity="other">The TestTrack team put it there. It cost you the seat price, %1$d tix.</item>
+    </plurals>
+    <string name="srv_push_placed_free_running_body">The TestTrack team put it there. It cost you nothing. Its run has begun: your first night is night %1$d of %2$d, from midnight your time. Install the other apps before then.</string>
+    <plurals name="srv_push_placed_charged_running_body">
+        <item quantity="one">The TestTrack team put it there. It cost you the seat price, %1$d tix. Its run has begun: your first night is night %2$d of %3$d, from midnight your time. Install the other apps before then.</item>
+        <item quantity="other">The TestTrack team put it there. It cost you the seat price, %1$d tix. Its run has begun: your first night is night %2$d of %3$d, from midnight your time. Install the other apps before then.</item>
+    </plurals>
+    <string name="srv_push_moved_title">%1$s moved to %2$s</string>
+    <string name="srv_push_moved_same_body">The TestTrack team moved it from %1$s. Nothing else about it changed.</string>
+    <string name="srv_push_moved_running_body">The TestTrack team moved it from %1$s. Its run has begun: your first night is night %2$d of %3$d, from midnight your time. Install the other apps before then.</string>
+    <string name="srv_push_moved_kept_running_body">The TestTrack team moved it from %1$s, where its nights stay on record. Its run has begun: your first night is night %2$d of %3$d, from midnight your time. Install the other apps before then.</string>
+    <string name="srv_push_moved_kept_restarts_body">The TestTrack team moved it from %1$s, where its nights stay on record. It starts over with this crew\'s run.</string>
+    <string name="srv_push_joined_title">%1$s joined %2$s</string>
+    <string name="srv_push_joined_body">The TestTrack team added it to the run. Install it today: you open it from night %1$d, your time.</string>
+    <string name="srv_push_volunteer_out_title">You\'re out of %1$s</string>
+    <string name="srv_push_volunteer_removed_body">The TestTrack team took you out of the crew. %1$s Nights you finished are paid.</string>
+    <string name="srv_push_volunteer_removed_team_body">The TestTrack team took you out of the crew. This was a team decision. Nights you finished are paid.</string>
+
+    <!-- ===== An app moved to another account. ===== -->
+    <string name="srv_push_account_moved_title">%1$s moved to another account</string>
+    <string name="srv_push_account_moved_body">The TestTrack team moved it, so it is off your My apps and you have nothing more to open for it. What you did with it stays on your record.</string>
+    <plurals name="srv_push_account_moved_refunded_body">
+        <item quantity="one">The TestTrack team moved it, so it is off your My apps and you have nothing more to open for it. What you did with it stays on your record. Its open request was closed and %1$d tix came back to you.</item>
+        <item quantity="other">The TestTrack team moved it, so it is off your My apps and you have nothing more to open for it. What you did with it stays on your record. Its open request was closed and %1$d tix came back to you.</item>
+    </plurals>
+    <string name="srv_push_yours_now_title">%1$s is yours now</string>
+    <string name="srv_push_yours_now_body">The TestTrack team moved it to your account.</string>
+    <string name="srv_push_yours_now_crew_body">The TestTrack team moved it to your account. It has a seat in %1$s, so install the crew\'s other apps.</string>
+    <string name="srv_push_yours_now_running_body">The TestTrack team moved it to your account. Open them from today. Today can\'t count against you, and from tomorrow it is every night as usual.</string>
+    <string name="srv_push_yours_now_crew_running_body">The TestTrack team moved it to your account. It has a seat in %1$s, so install the crew\'s other apps. Open them from today. Today can\'t count against you, and from tomorrow it is every night as usual.</string>
+
+    <!-- ===== Circle and crew: requests closed, apps put back, appeals. ===== -->
+    <string name="srv_push_request_closed_title">%1$s closed its request</string>
+    <string name="srv_push_request_closed_title_unnamed">The app closed its request</string>
+    <string name="srv_push_request_closed_body">You don\'t need to install it. Nothing counts against you.</string>
+    <string name="srv_push_put_back_title">%1$s is back in %2$s</string>
+    <string name="srv_push_put_back_body">The team put it back in the run and your warning is gone. Tonight is optional, for you and for the others. From tomorrow everything is as usual.</string>
+    <string name="srv_push_appeal_refused_title">%1$s stays out of %2$s</string>
+    <string name="srv_push_appeal_refused_body">%1$s You can put it in a new crew now.</string>
+    <string name="srv_push_appeal_refused_team_body">The TestTrack team checked and the app stays out. You can put it in a new crew now.</string>
+    <string name="srv_push_crew_finished_title">%1$s finished</string>
+    <string name="srv_push_appeal_closed_body">It ended before the team answered you. You can put your app in a new crew now.</string>
+
+    <!-- ===== During a crew's run. ===== -->
+    <string name="srv_push_update_title">%1$s has an update</string>
+    <plurals name="srv_push_update_body">
+        <item quantity="one">Install it from Google Play within %1$d hour. After that, opening the old version does not count.</item>
+        <item quantity="other">Install it from Google Play within %1$d hours. After that, opening the old version does not count.</item>
+    </plurals>
+    <string name="srv_push_down_title">%1$s is down tonight</string>
+    <string name="srv_push_down_body">Its owner says it isn\'t working tonight. You don\'t need to open it, and it won\'t count against you.</string>
+    <string name="srv_push_excused_title">Night %1$d in %2$s is let off</string>
+    <string name="srv_push_excused_body">The TestTrack team let you off that night. Nothing you owed then counts against you.</string>
+    <string name="srv_push_seat_refused_title">%1$s could not go in</string>
+    <string name="srv_push_seat_in_play_body">Play shows it to the testers group, so it counts toward the fifteen.</string>
+
+    <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
+    <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
+    <string name="srv_push_finished_refunded_body">You opened every app on all %1$s, so your %2$s are back.</string>
+    <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
+    <string name="srv_push_finished_claim_body">You opened every app on all %1$s, so your %2$s are waiting for you to claim in your Record.</string>
+    <plurals name="srv_push_finished_body">
+        <item quantity="one">All %1$d day is done. It is in your Record now.</item>
+        <item quantity="other">All %1$d days are done. It is in your Record now.</item>
+    </plurals>
+    <string name="srv_push_seat_left_title">%1$s left %2$s</string>
+    <string name="srv_push_left_missed_two_body">You missed two days in a row, so your app is out of the run and nobody opens it any more.</string>
+    <string name="srv_push_left_missed_and_bare_body">You missed one day and no screenshots reached us for the other, so your app is out of the run and nobody opens it any more.</string>
+    <string name="srv_push_left_bare_body">No screenshots reached us, so your app is out of the run and nobody opens it any more.</string>
+    <string name="srv_push_bare_day_title">No screenshots for day %1$d in %2$s</string>
+    <string name="srv_push_missed_day_title">You missed day %1$d in %2$s</string>
+    <string name="srv_push_bare_day_body">No screenshots reached us for day %1$d. Send tonight\'s, or %2$s leaves the crew.</string>
+    <!-- %1$d apps opened of %2$d owed. %3$s is the reader's app. -->
+    <string name="srv_push_missed_day_body">You opened %1$d of %2$d. Miss today too and %3$s leaves the crew.</string>
+    <string name="srv_push_missed_day_pictures_body">You opened %1$d of %2$d. Miss today too and %3$s leaves the crew. Send tonight\'s screenshots too.</string>
+    <plurals name="srv_push_apps_left_title">
+        <item quantity="one">%1$d app left today</item>
+        <item quantity="other">%1$d apps left today</item>
+    </plurals>
+    <string name="srv_push_apps_left_body">Open them before midnight so today counts.</string>
+
+    <!-- ===== Install checks and reports in a crew. ===== -->
+    <string name="srv_push_two_installed_body">Two members installed it, so it counts toward the fifteen.</string>
+    <string name="srv_push_came_back_title">%1$s came back to you</string>
+    <string name="srv_push_came_back_body">Two members could not install it. Fix it, then take a seat again.</string>
+    <string name="srv_push_help_check_title">Help check %1$s</string>
+    <string name="srv_push_help_check_body">Our Play check could not look at it. Did it install for you? Two answers decide it.</string>
+    <string name="srv_push_reported_title">%1$s was reported</string>
+    <string name="srv_push_reported_again_title">%1$s was reported again</string>
+    <!-- %1$s is the crew, %2$s the reason picked. -->
+    <string name="srv_push_reported_body">%1$s: %2$s</string>
+    <string name="srv_push_reported_again_body">%1$s, night %2$d: %3$s</string>
+    <string name="srv_push_needs_app_title">%1$s needs one more app</string>
+    <string name="srv_push_needs_app_body">%1$s could not be installed and went back to its owner. The run starts when the crew is full again.</string>
+
+    <!-- ===== A crew fills. ===== -->
+    <string name="srv_push_crew_full_title">%1$s is full</string>
+    <plurals name="srv_push_crew_full_body">
+        <item quantity="one">Day 1 starts at midnight, your time. Install the other %1$d app before then.</item>
+        <item quantity="other">Day 1 starts at midnight, your time. Install the other %1$d apps before then.</item>
+    </plurals>
+
+    <!-- ===== Reviews: answers and decisions. ===== -->
+    <string name="srv_push_answered_title">%1$s: the reviewer answered</string>
+    <string name="srv_push_answered_title_unnamed">Your app: the reviewer answered</string>
+    <string name="srv_push_answered_body">They answered your refusal. The TestTrack team will see both sides.</string>
+    <string name="srv_push_accepted_after_title">Your review of %1$s was accepted after all</string>
+    <plurals name="srv_push_tix_yours_body">
+        <item quantity="one">+%1$d tix is yours.</item>
+        <item quantity="other">+%1$d tix are yours.</item>
+    </plurals>
+    <string name="srv_push_sided_with_you_title">The TestTrack team sided with you</string>
+    <plurals name="srv_push_review_stands_body">
+        <item quantity="one">Your review of %1$s stands. +%2$d tix is yours.</item>
+        <item quantity="other">Your review of %1$s stands. +%2$d tix are yours.</item>
+    </plurals>
+    <string name="srv_push_sided_with_reviewer_title">The TestTrack team sided with the reviewer</string>
+    <string name="srv_push_stands_fee_body">The review of %1$s stands, and the fee came from your stake.</string>
+    <string name="srv_push_stands_stake_back_body">The review of %1$s stands, and your stake is back.</string>
+    <string name="srv_push_sided_with_developer_title">The TestTrack team sided with the developer</string>
+    <string name="srv_push_not_paid_fee_body">Your review of %1$s wasn\'t paid, and the fee came from your tix.</string>
+    <string name="srv_push_not_paid_body">Your review of %1$s wasn\'t paid.</string>
+    <string name="srv_push_refusal_stands_body">Your refusal of the review of %1$s stands, and your stake is back.</string>
+
+    <!-- ===== Reviews: waiting, running out and installs. ===== -->
+    <string name="srv_push_new_review_title">New review of %1$s</string>
+    <string name="srv_push_new_review_title_unnamed">New review of your app</string>
+    <string name="srv_push_new_review_no_box_body">Play showed them no review box, so they sent it here. Check it within a day.</string>
+    <string name="srv_push_new_review_live_body">Check it on Google Play within a day, or it accepts itself and is paid.</string>
+    <string name="srv_push_new_review_body">Check it within a day, or it accepts itself and is paid.</string>
+    <string name="srv_push_ran_out_title">Your review of %1$s ran out</string>
+    <string name="srv_push_ran_out_title_unnamed">Your review of the app ran out</string>
+    <string name="srv_push_ran_out_three_days_body">It sat unfinished for three days, so the slot went back.</string>
+    <string name="srv_push_ran_out_day_body">It sat unfinished for a day, so the slot went back.</string>
+    <!-- %1$s is days ("4 days"), %2$s minutes ("5 minutes"). -->
+    <string name="srv_push_ran_out_late_body">It wasn\'t sent within %1$s of your first %2$s, so the slot went back.</string>
+    <string name="srv_push_ready_title">Your review of %1$s is ready to finish</string>
+    <string name="srv_push_ready_title_unnamed">Your review of the app is ready to finish</string>
+    <string name="srv_push_ready_body">Leave it on Google Play and send the screenshot.</string>
+    <string name="srv_push_uninstalled_title">A reviewer uninstalled %1$s</string>
+    <string name="srv_push_uninstalled_title_unnamed">A reviewer uninstalled your app</string>
+    <string name="srv_push_uninstalled_body">They removed it within a day of reviewing. Check their review before it accepts itself.</string>
+    <string name="srv_push_fixed_title">%1$s should install now</string>
+    <string name="srv_push_fixed_title_unnamed">The app should install now</string>
+    <string name="srv_push_fixed_review_body">The developer fixed it. Open your review to carry on.</string>
+    <string name="srv_push_fixed_circle_body">The developer fixed it. It\'s back on Circle if you want to try again.</string>
+    <string name="srv_push_hold_ended_title">We let your review of %1$s go</string>
+    <string name="srv_push_hold_ended_title_unnamed">We let your review of the app go</string>
+    <string name="srv_push_hold_closed_body">The developer closed the request. Nothing counts against you.</string>
+    <plurals name="srv_push_hold_unfixed_body">
+        <item quantity="one">The developer didn\'t fix it within %1$d day. Nothing counts against you.</item>
+        <item quantity="other">The developer didn\'t fix it within %1$d days. Nothing counts against you.</item>
+    </plurals>
+
+    <!-- ===== Invites. ===== -->
+    <plurals name="srv_push_invite_reward_title">
+        <item quantity="one">Invite reward: %1$d tix</item>
+        <item quantity="other">Invite reward: %1$d tix</item>
+    </plurals>
+    <string name="srv_push_invite_reward_body">Your first crew finished, so your invite tix are here.</string>
+    <string name="srv_push_invite_thanks_body">%1$s finished their first crew. Thanks for inviting them.</string>
+    <string name="srv_push_invite_thanks_body_unnamed">Someone finished their first crew. Thanks for inviting them.</string>
+    <string name="srv_push_invite_joined_title">%1$s joined from your invite</string>
+    <string name="srv_push_invite_joined_title_unnamed">Someone joined from your invite</string>
+    <plurals name="srv_push_invite_both_body">
+        <item quantity="one">When their first crew finishes, you both get %1$d tix.</item>
+        <item quantity="other">When their first crew finishes, you both get %1$d tix.</item>
+    </plurals>
+    <!-- %1$d is their tix, %2$d yours. -->
+    <plurals name="srv_push_invite_split_body">
+        <item quantity="one">When their first crew finishes, they get %1$d tix and you get %2$d.</item>
+        <item quantity="other">When their first crew finishes, they get %1$d tix and you get %2$d.</item>
+    </plurals>
+
+    <!-- ===== Reviews: accepted, refused, problems installing. ===== -->
+    <string name="srv_push_review_accepted_title">Your review of %1$s was accepted</string>
+    <string name="srv_push_review_refused_title">Your review of %1$s was refused</string>
+    <plurals name="srv_push_review_refused_body">
+        <item quantity="one">You have %1$d hour to answer. Then the TestTrack team decides.</item>
+        <item quantity="other">You have %1$d hours to answer. Then the TestTrack team decides.</item>
+    </plurals>
+    <string name="srv_push_self_accepted_title">A review of %1$s accepted itself</string>
+    <string name="srv_push_self_accepted_title_unnamed">A review of your app accepted itself</string>
+    <plurals name="srv_push_self_accepted_body">
+        <item quantity="one">Nobody checked it in time, so it was paid %1$d tix.</item>
+        <item quantity="other">Nobody checked it in time, so it was paid %1$d tix.</item>
+    </plurals>
+    <string name="srv_push_cannot_install_title">A tester can\'t install %1$s</string>
+    <string name="srv_push_cannot_install_title_unnamed">A tester can\'t install your app</string>
+    <!-- %1$s is the problem picked, %2$s what the tester wrote. -->
+    <string name="srv_push_cannot_install_note_body">%1$s: %2$s</string>
+    <!-- Only the problem picked. -->
+    <string name="srv_push_cannot_install_body">%1$s</string>
+    <string name="srv_push_cannot_install_list_body">%1$s. Check your testers list.</string>
+    <string name="srv_push_paused_title">%1$s is paused</string>
+    <string name="srv_push_paused_title_unnamed">Your app is paused</string>
+    <plurals name="srv_push_paused_body">
+        <item quantity="one">%1$d tester can\'t install it. New testers can\'t take it until you fix it and tap Fixed.</item>
+        <item quantity="other">%1$d testers can\'t install it. New testers can\'t take it until you fix it and tap Fixed.</item>
+    </plurals>
+
+    <!-- ===== Private testing. ===== -->
+    <string name="srv_push_stopped_testing_title">%1$s stopped testing %2$s</string>
+    <string name="srv_push_stopped_testing_title_unnamed">%1$s stopped testing the app</string>
+    <string name="srv_push_not_testing_title">You\'re no longer testing %1$s</string>
+    <string name="srv_push_not_testing_title_unnamed">You\'re no longer testing the app</string>
+    <string name="srv_push_ask_title">%1$s asked you to test %2$s</string>
+    <string name="srv_push_ask_title_unnamed">A developer asked you to test %1$s</string>
+    <string name="srv_push_ask_body">Open TestTrack to accept or decline.</string>
+    <string name="srv_push_took_off_body">%1$s took you off it.</string>
+    <string name="srv_push_took_off_body_unnamed">A developer took you off it.</string>
+    <string name="srv_push_will_test_title">%1$s will test %2$s</string>
+    <string name="srv_push_will_test_body">They said yes. You\'ll see each night they open it.</string>
+    <!-- %1$s is an email address. -->
+    <string name="srv_push_declined_title">%1$s declined %2$s</string>
+    <string name="srv_push_declined_body">They won\'t test it. You can\'t ask them again in this run.</string>
+    <string name="srv_push_tester_left_body">Nights they opened it are still in your list.</string>
+
+    <!-- ===== Reports and new screenshots. ===== -->
+    <string name="srv_push_withdrawn_title">%1$s report withdrawn</string>
+    <string name="srv_push_withdrawn_body">%1$s: a member took their report back.</string>
+    <string name="srv_push_recheck_title">Show your review of %1$s again</string>
+    <string name="srv_push_recheck_title_unnamed">Show your review of the app again</string>
+    <plurals name="srv_push_recheck_body">
+        <item quantity="one">The developer can\'t find it on Google Play. Send a new screenshot within %1$d hour to be paid.</item>
+        <item quantity="other">The developer can\'t find it on Google Play. Send a new screenshot within %1$d hours to be paid.</item>
+    </plurals>
+    <string name="srv_push_rechecked_title">A new screenshot of the review of %1$s</string>
+    <string name="srv_push_rechecked_title_unnamed">A new screenshot of the review of your app</string>
+    <string name="srv_push_rechecked_body">It may be hidden from the public by Google. Check it within a day, or it accepts itself and is paid.</string>
+    <string name="srv_push_recheck_reminder_title">Your review still needs a new screenshot</string>
+    <plurals name="srv_push_recheck_reminder_body">
+        <item quantity="one">About %1$d hour left. Open it in TestTrack and take one on Google Play.</item>
+        <item quantity="other">About %1$d hours left. Open it in TestTrack and take one on Google Play.</item>
+    </plurals>
+    <string name="srv_push_unproven_owner_title">No new screenshot for %1$s</string>
+    <string name="srv_push_unproven_owner_title_unnamed">No new screenshot for your app</string>
+    <string name="srv_push_unproven_owner_body">It was not paid, your held tix are back, and the slot is open again.</string>
+    <string name="srv_push_unproven_title">Your review was not paid</string>
+    <string name="srv_push_unproven_body">No new screenshot came in time after the developer could not find it on Play.</string>
+    <string name="srv_push_updated_title">Updated screenshot for %1$s</string>
+    <string name="srv_push_updated_title_unnamed">Updated screenshot for your app</string>
+    <string name="srv_push_updated_body">The reviewer sent a new screenshot of their review. Check it before it accepts itself.</string>
+
+    <!-- ===== The team, and gifts. ===== -->
+    <string name="srv_push_taken_out_title">%1$s was taken out of %2$s</string>
+    <string name="srv_push_taken_out_body">The team took it out.</string>
+    <string name="srv_push_request_stopped_title">Your review of %1$s was stopped</string>
+    <string name="srv_push_request_stopped_body">The team took that request down, so the review ended. Pick another one.</string>
+    <plurals name="srv_push_gift_title">
+        <item quantity="one">%1$d tix from the TestTrack team</item>
+        <item quantity="other">%1$d tix from the TestTrack team</item>
+    </plurals>
+    <string name="srv_push_gift_body">They are in your balance now.</string>
+
+    <!-- ===== Volunteers. ===== -->
+    <string name="srv_push_bare_volunteer_title">No screenshots from you in %1$s</string>
+    <string name="srv_push_bare_volunteer_body">No screenshots reached us last night. Send tonight\'s, or your spot opens again.</string>
+    <string name="srv_push_volunteer_bare_body">No screenshots reached us by night %1$d, so your spot is open again.</string>
+    <string name="srv_push_volunteer_missed_body">You didn\'t open every app on night %1$d, so your spot is open again.</string>
+    <string name="srv_push_volunteer_closed_title">Your volunteer spot in %1$s closed</string>
+    <string name="srv_push_volunteer_closed_body">An app came back into the run. Nights you finished are paid.</string>
+</resources>

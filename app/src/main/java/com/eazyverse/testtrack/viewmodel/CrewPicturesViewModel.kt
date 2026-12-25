@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
@@ -110,7 +111,7 @@ class CrewPicturesViewModel : ViewModel() {
                             val volunteer = t.volunteerId.isNotBlank()
                             MemberNights(
                                 if (volunteer) t.volunteerId else t.seatId,
-                                t.name,
+                                serverText(t.name, t.nameKey),
                                 t.day,
                                 t.out,
                                 t.nights.map { MemberNight(it.day, it.at, it.usedMs, it.proof, it.byHand, it.counts) },

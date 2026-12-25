@@ -43,6 +43,7 @@ data class InvitedWire(
     @SerialName("you_got") val youGot: Int = 0,
     @SerialName("they_got") val theyGot: Int = 0,
     @SerialName("closed_at") val closedAt: String? = null,
+    @SerialName("name_key") val nameKey: String = "",
 )
 
 /** The people the member invited, newest first; [more] is true when the server cut the list short. */

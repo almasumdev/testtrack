@@ -10,6 +10,7 @@ import com.eazyverse.testtrack.MainActivity
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.TappedNote
 import com.eazyverse.testtrack.domain.ChatSignals
+import com.eazyverse.testtrack.domain.ServerWords
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import kotlinx.coroutines.CoroutineScope
@@ -30,6 +31,8 @@ import kotlinx.coroutines.launch
  * ```
  * title    headline. Required; a message without one is dropped rather than posted blank.
  * body     supporting line.
+ * title_key, title_args, body_key, body_args  which sentence each is, where the server wrote it
+ *          (domain/ServerWords.kt).
  * kind     what it is about, from our server: "crew" and "private" open the Crew tab, "chat" that crew's chat.
  * ref      the id of the thing, so two notes about one crew replace each other.
  * count    chat only: messages waiting. mention: "1" when one of them names the reader.
@@ -56,8 +59,9 @@ class PushService : FirebaseMessagingService() {
     @SuppressLint("MissingPermission")
     override fun onMessageReceived(message: RemoteMessage) {
         val data = message.data
-        val title = data["title"] ?: message.notification?.title ?: return
-        val body = data["body"] ?: message.notification?.body.orEmpty()
+        // Ours in the phone's words where the push says which sentence it is; otherwise the server's English.
+        val title = ServerWords.push(data, "title") ?: data["title"] ?: message.notification?.title ?: return
+        val body = ServerWords.push(data, "body") ?: data["body"] ?: message.notification?.body.orEmpty()
 
         // Nothing to show and nowhere to send them: a tester who has signed out has no crews.
         if (AuthRepo.uid == null) return

@@ -100,6 +100,8 @@ PREFIXES = {
     "strings_crewpage.xml": "cpage_",
     "strings_lobby.xml": "lobby_",
     "strings_server.xml": "srv_",
+    "strings_server_work.xml": "srv_",
+    "strings_server_push.xml": "srv_",
 }
 
 #: The plural forms a language needs. One with none listed here takes "one" and "other".

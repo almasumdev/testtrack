@@ -7,6 +7,7 @@ import com.eazyverse.testtrack.domain.RequestReview
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.installShortLabel
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.net.ApiMyPost
 import com.eazyverse.testtrack.net.ApiReview
 
@@ -47,10 +48,10 @@ fun requestOf(it: ApiMyPost) =
                 RequestReview(
                     id = r.id,
                     state = r.state,
-                    reviewerName = r.reviewerName,
+                    reviewerName = serverText(r.reviewerName, r.reviewerNameKey),
                     proofRef = r.proofRef,
                     written = r.written,
-                    reason = r.reason,
+                    reason = serverText(r.reason, r.reasonKey),
                     outcome = r.outcome,
                     decideBy = millis(r.decideBy),
                     textUse = r.textUse,

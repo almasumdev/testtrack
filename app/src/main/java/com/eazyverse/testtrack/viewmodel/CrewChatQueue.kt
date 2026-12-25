@@ -110,7 +110,7 @@ private fun ChatLine.toQueued(job: ChatPending) =
         text = job.text,
         replyTo = job.replyTo,
         quote = job.quote?.let { ApiChatReply(it.id, 0, it.authorSeatId, it.excerpt, it.picture, it.deleted) },
-        mentions = job.mentions.map { ApiChatMention(if (it.app) "app" else "member", it.seatId, it.label) },
+        mentions = job.mentions.map { ApiChatMention(if (it.app) "app" else "member", it.seatId, it.label, it.labelKey) },
         pictureId = job.pictureId,
         pictureUri = job.pictureUri,
         pictureSent = job.pictureSent,
@@ -131,7 +131,10 @@ internal fun CrewChatViewModel.restoreQueue(items: List<QueuedChat>) {
                 pictureId = item.pictureId,
                 pictureUri = item.pictureUri,
                 pictureSent = item.pictureSent,
-                mentions = item.mentions.map { ChatMention(app = it.kind == "app", seatId = it.seatId, label = it.label) },
+                mentions =
+                    item.mentions.map {
+                        ChatMention(app = it.kind == "app", seatId = it.seatId, label = it.label, labelKey = it.labelKey)
+                    },
                 quote = item.quote?.let { ChatQuote(it.id, it.authorSeatId, it.excerpt, it.picture, it.deleted) },
                 at = Instant.ofEpochMilli(item.at),
             )
@@ -146,7 +149,7 @@ private fun QueuedChat.toLine(seat: String?) =
         authorSeatId = seat,
         mine = true,
         text = text,
-        mentions = mentions.map { ChatMention(app = it.kind == "app", seatId = it.seatId, label = it.label) },
+        mentions = mentions.map { ChatMention(app = it.kind == "app", seatId = it.seatId, label = it.label, labelKey = it.labelKey) },
         quote = quote?.let { ChatQuote(it.id, it.authorSeatId, it.excerpt, it.picture, it.deleted) },
         picture = pictureId?.let { ChatPicture(it, local = pictureUri.orEmpty()) },
         at = Instant.ofEpochMilli(at),

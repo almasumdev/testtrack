@@ -99,7 +99,7 @@ object ServerUpload {
 
     private fun full(e: ApiError) = e.status == 507 || e.code == "storage_full"
 
-    private fun ApiError.readable() = ApiError(status, code, line(this), details)
+    private fun ApiError.readable() = ApiError(status, code, line(this), details, english)
 
     /**
      * The id is taken: the only 409 that a new id helps. Any other 409 (a crew that was pruned, a
