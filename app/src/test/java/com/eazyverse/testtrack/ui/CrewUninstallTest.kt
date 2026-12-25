@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -11,6 +12,7 @@ import java.time.ZoneId
 
 /** Uninstall all on a finished crew: when it opens, how it is worded, and how a run moves. */
 class CrewUninstallTest {
+    private val words = EnglishWords()
     private val utc = ZoneId.of("UTC")
 
     private fun record(

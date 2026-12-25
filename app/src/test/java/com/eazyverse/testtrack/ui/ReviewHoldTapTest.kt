@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
@@ -24,6 +25,7 @@ import java.time.Instant
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w360dp-h800dp-port-mdpi", application = Application::class)
 class ReviewHoldTapTest {
+    private val words = EnglishWords()
     @get:Rule
     val compose = createComposeRule()
 

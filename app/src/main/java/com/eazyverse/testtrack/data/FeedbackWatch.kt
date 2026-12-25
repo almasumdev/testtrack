@@ -188,7 +188,7 @@ class FeedbackWatch(
         /** The cases older builds had already notified of, when members judged them. Never read now, removed on the next pass. */
         private const val LEGACY_CASES = "cases"
         private const val KEY_STATES = "states"
-        private const val CHANNEL = "feedback"
+        internal const val CHANNEL = "feedback"
         private const val HOUR = 3_600_000L
 
         /** How close to accepting itself a review has to be before its owner is warned. */
@@ -243,7 +243,7 @@ class FeedbackWatch(
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit { clear() }
         }
 
-        private fun ensureChannel(context: Context) {
+        internal fun ensureChannel(context: Context) {
             val manager = context.getSystemService(NotificationManager::class.java) ?: return
             // Made again on a phone that has it, this only updates the description.
             manager.createNotificationChannel(

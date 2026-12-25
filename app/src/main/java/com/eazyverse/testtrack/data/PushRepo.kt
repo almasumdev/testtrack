@@ -64,15 +64,14 @@ object PushRepo {
      */
     fun ensureChannel(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
-        if (manager.getNotificationChannel(CHANNEL_REMINDERS) != null) {
-            ChatNotifications.ensureChannels(context)
-            return
-        }
+        // Made again on a phone that has it, this only renames it in the app's language. The
+        // importance it already has is handed back, so that does not move.
+        val importance = manager.getNotificationChannel(CHANNEL_REMINDERS)?.importance ?: NotificationManager.IMPORTANCE_DEFAULT
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_REMINDERS,
                 "Crews",
-                NotificationManager.IMPORTANCE_DEFAULT,
+                importance,
             ).apply {
                 description = "Your crews: filling, starting, apps to open tonight, reports and missed days."
             },

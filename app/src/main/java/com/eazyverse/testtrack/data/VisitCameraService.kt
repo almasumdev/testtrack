@@ -67,6 +67,8 @@ class VisitCameraService : Service() {
     /** The last good frame off the mirror, for a screen that has stopped changing. */
     private var lastFrame: Bitmap? = null
 
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(AppLanguage.wrap(base))
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(
@@ -252,8 +254,7 @@ class VisitCameraService : Service() {
     }
 
     private fun goForeground() {
-        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, "Tonight's pictures", NotificationManager.IMPORTANCE_LOW))
+        ensureChannel(this)
         val notification: Notification =
             Notification
                 .Builder(this, CHANNEL)
@@ -318,7 +319,7 @@ class VisitCameraService : Service() {
         private const val ACTION_START = "com.eazyverse.testtrack.VISIT_CAMERA"
         private const val EXTRA_CODE = "code"
         private const val EXTRA_DATA = "data"
-        private const val CHANNEL = "visit_camera"
+        internal const val CHANNEL = "visit_camera"
         private const val NOTIF_ID = 4218
         private const val TRIES = 8
         private const val RETRY_MS = 400L
@@ -327,6 +328,13 @@ class VisitCameraService : Service() {
 
         @Volatile private var current: VisitCameraService? = null
         private val ready = MutableStateFlow(false)
+
+        /** The channel, made or renamed in the app's language. */
+        internal fun ensureChannel(context: Context) {
+            context
+                .getSystemService(NotificationManager::class.java)
+                ?.createNotificationChannel(NotificationChannel(CHANNEL, "Tonight's pictures", NotificationManager.IMPORTANCE_LOW))
+        }
 
         /** Whether tonight's camera is on, ready for a picture. */
         val on: StateFlow<Boolean> = ready

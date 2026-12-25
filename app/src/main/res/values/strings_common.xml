@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Words every part of the app shares. Keys start with common_. -->
+<resources>
+    <!-- The language these words are in, which dates and numbers follow: "ko", "pt-BR", "ar-u-nu-latn". -->
+    <string name="app_language_tag">en</string>
+
+    <!-- Buttons and plain words. -->
+    <string name="common_try_again">Try again</string>
+    <string name="common_retry">Retry</string>
+    <string name="common_install">Install</string>
+    <string name="common_open">Open</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_remove">Remove</string>
+    <string name="common_copy">Copy</string>
+    <string name="common_close">Close</string>
+    <string name="common_back">Back</string>
+    <string name="common_loading">Loading</string>
+
+    <!-- Counts. tix is the app's own credit and stays "tix". -->
+    <plurals name="common_tix">
+        <item quantity="one">%1$d tix</item>
+        <item quantity="other">%1$d tix</item>
+    </plurals>
+    <plurals name="common_nights">
+        <item quantity="one">%1$d night</item>
+        <item quantity="other">%1$d nights</item>
+    </plurals>
+    <plurals name="common_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="common_apps">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="common_crews">
+        <item quantity="one">%1$d crew</item>
+        <item quantity="other">%1$d crews</item>
+    </plurals>
+    <plurals name="common_members">
+        <item quantity="one">%1$d member</item>
+        <item quantity="other">%1$d members</item>
+    </plurals>
+    <plurals name="common_reviews">
+        <item quantity="one">%1$d review</item>
+        <item quantity="other">%1$d reviews</item>
+    </plurals>
+
+    <!-- Two names: "A and B". -->
+    <string name="common_list_pair">%1$s and %2$s</string>
+    <!-- Three or more names, all but the last: "A, B". -->
+    <string name="common_list_sep">%1$s, %2$s</string>
+    <!-- Three or more names, with the last one: "A, B and C". -->
+    <string name="common_list_end">%1$s and %2$s</string>
+    <!-- Two whole sentences one after the other. -->
+    <string name="common_join_sentences">%1$s %2$s</string>
+
+    <!-- Date and clock patterns, in java.time letters. -->
+    <string name="common_date_month_day">MMM d</string>
+    <string name="common_date_weekday">EEE</string>
+    <string name="common_date_weekday_month_day">EEE, MMM d</string>
+    <string name="common_date_month_day_year">MMM d, yyyy</string>
+    <string name="common_date_month_year">MMM yyyy</string>
+    <string name="common_clock_12">h:mm a</string>
+    <string name="common_clock_24">HH:mm</string>
+
+    <!-- Time left, in short units: d days, h hours, m minutes. Keep short, it sits in a chip. -->
+    <string name="common_due_now">Due now</string>
+    <string name="common_time_days">%1$dd</string>
+    <string name="common_time_days_hours">%1$dd %2$dh</string>
+    <string name="common_time_hours">%1$dh</string>
+    <string name="common_time_minutes">%1$dm</string>
+</resources>

@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import com.eazyverse.testtrack.data.AppLanguage
 import com.eazyverse.testtrack.data.Telemetry
 
 /**
@@ -19,6 +20,8 @@ import com.eazyverse.testtrack.data.Telemetry
  */
 class RoundGuardService : Service() {
     private val handler = Handler(Looper.getMainLooper())
+
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(AppLanguage.wrap(base))
 
     override fun onBind(intent: Intent?): IBinder? = null
 

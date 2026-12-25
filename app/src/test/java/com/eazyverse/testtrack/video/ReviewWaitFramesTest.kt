@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.ui.FeedRequestCard
 import com.eazyverse.testtrack.ui.FeedRequestLoadingCard
 import com.eazyverse.testtrack.ui.Gutter
@@ -31,6 +32,7 @@ import java.time.Instant
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [Phone.SDK], qualifiers = Phone.QUALIFIERS, application = Application::class)
 class ReviewWaitFramesTest {
+    private val words = EnglishWords()
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

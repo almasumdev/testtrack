@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -9,6 +10,7 @@ import java.time.ZoneOffset
 
 /** Mentions in a draft, and the thread's merge and layout. */
 class ChatDraftTest {
+    private val words = EnglishWords()
     private val amir = "11111111-2222-3333-4444-555555555555"
 
     @Test

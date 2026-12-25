@@ -1,0 +1,10 @@
+# Text that stays in the Kotlin, in English, for `python scripts/i18n_check.py --literals`.
+# One per line: file (under the source root, * allowed) | literal exactly as written, or * | reason
+DebugNotifications.kt | * | only debug builds post these
+ui/DebugLooks.kt | * | debug screens
+ui/MeDebug.kt | * | debug rows on the You page
+domain/ChatTlds.kt | * | a list of web domains, not words
+domain/EmulatorSigns.kt | * | names of emulator hardware, sent to the team
+viewmodel/VisitDockWindow.kt | Sign-in | the clipboard entry's own name, never shown
+* | TestTrack | the brand name, the same in every language
+domain/Words.kt | Words not installed | exception text nobody sees

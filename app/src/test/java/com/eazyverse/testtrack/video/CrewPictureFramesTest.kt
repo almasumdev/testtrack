@@ -17,6 +17,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.data.RoundStore
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.net.ApiSession
@@ -63,6 +64,7 @@ import java.io.File
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [Phone.SDK], qualifiers = Phone.QUALIFIERS, application = Application::class)
 class CrewPictureFramesTest {
+    private val words = EnglishWords()
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

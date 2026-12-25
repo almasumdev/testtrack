@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
 import com.eazyverse.testtrack.data.ReviewKeep
 import com.eazyverse.testtrack.domain.inviteRow
@@ -85,6 +86,7 @@ import java.time.Instant
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [Phone.SDK], qualifiers = Phone.QUALIFIERS, application = Application::class)
 class TodayUiShotsTest {
+    private val words = EnglishWords()
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

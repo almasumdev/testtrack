@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.firstName
@@ -10,6 +11,7 @@ import java.time.Instant
 
 /** 20 November 2026: the lines under a reviewer's message on the check page. */
 class CheckLinesTest {
+    private val words = EnglishWords()
     @Test
     fun `what was asked is one line with its figure`() {
         assertEquals("You asked for written feedback, 100+ characters." to "100+ characters", askedLine("written", 100))

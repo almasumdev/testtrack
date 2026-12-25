@@ -19,6 +19,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
 import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.ui.FeedRequestCard
@@ -67,6 +68,7 @@ private const val SMALL = "w320dp-h1100dp-port-xhdpi"
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [Phone.SDK], qualifiers = NORMAL, application = Application::class)
 class ReviewHoldShotsTest {
+    private val words = EnglishWords()
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

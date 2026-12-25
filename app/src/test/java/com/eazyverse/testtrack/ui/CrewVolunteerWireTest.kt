@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.ApiChatPerson
 import com.eazyverse.testtrack.net.ApiCrewPictures
 import com.eazyverse.testtrack.net.ApiVolunteerSpots
@@ -23,6 +24,7 @@ import java.time.ZoneOffset
  * has a default, so the older answer reads exactly as before.
  */
 class CrewVolunteerWireTest {
+    private val words = EnglishWords()
     private val json = Json { ignoreUnknownKeys = true }
 
     private fun seat(

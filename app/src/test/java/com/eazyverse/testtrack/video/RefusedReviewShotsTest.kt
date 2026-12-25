@@ -10,6 +10,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.RequestReview
@@ -39,6 +40,7 @@ import java.time.Instant
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [Phone.SDK], qualifiers = Phone.QUALIFIERS, application = Application::class)
 class RefusedReviewShotsTest {
+    private val words = EnglishWords()
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

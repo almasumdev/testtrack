@@ -52,21 +52,34 @@ private fun reviewText(
     body: String,
     highlights: List<String>,
 ): AnnotatedString {
-    val strong = SpanStyle(fontWeight = FontWeight.SemiBold, color = Tt.colors.text)
+    val strong = strongInk()
+    val marked =
+        buildAnnotatedString {
+            append(body)
+            highlights.filter { it.isNotBlank() }.distinct().forEach { phrase ->
+                var at = body.indexOf(phrase)
+                while (at >= 0) {
+                    addStyle(strong, at, at + phrase.length)
+                    at = body.indexOf(phrase, at + phrase.length)
+                }
+            }
+        }
+    return reviewText(lead, marked)
+}
+
+/** The same, for a body that is already styled. */
+@Composable
+private fun reviewText(
+    lead: String,
+    body: AnnotatedString,
+): AnnotatedString {
+    val strong = strongInk()
     return buildAnnotatedString {
         if (lead.isNotBlank()) {
             withStyle(strong) { append(lead) }
             append(" ")
         }
-        val bodyStart = length
         append(body)
-        highlights.filter { it.isNotBlank() }.distinct().forEach { phrase ->
-            var at = body.indexOf(phrase)
-            while (at >= 0) {
-                addStyle(strong, bodyStart + at, bodyStart + at + phrase.length)
-                at = body.indexOf(phrase, at + phrase.length)
-            }
-        }
     }
 }
 
@@ -82,6 +95,15 @@ internal fun ReviewBullet(
     info: AnnotatedString? = null,
     infoTitle: String = "More about this",
 ) = RuleWords(reviewText(lead, body, highlights), info, infoTitle, Modifier.fillMaxWidth())
+
+/** [ReviewBullet] for words already styled, as [strong] or [styled] give them. */
+@Composable
+internal fun ReviewBullet(
+    body: AnnotatedString,
+    lead: String = "",
+    info: AnnotatedString? = null,
+    infoTitle: String = "More about this",
+) = RuleWords(reviewText(lead, body), info, infoTitle, Modifier.fillMaxWidth())
 
 /**
  * A review line led by an [icon] in the [tone]'s ink; wrapped lines hang under the text.

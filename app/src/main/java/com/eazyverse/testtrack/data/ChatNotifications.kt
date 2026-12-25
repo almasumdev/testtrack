@@ -26,20 +26,17 @@ object ChatNotifications {
     /** Both channels, made with the others so they are in system settings before the first message. */
     fun ensureChannels(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
-        if (manager.getNotificationChannel(CHANNEL) == null) {
-            manager.createNotificationChannel(
-                NotificationChannel(CHANNEL, "Crew chat", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                    description = "New messages in your crews' chats."
-                },
-            )
-        }
-        if (manager.getNotificationChannel(CHANNEL_MENTIONS) == null) {
-            manager.createNotificationChannel(
-                NotificationChannel(CHANNEL_MENTIONS, "Crew chat mentions", NotificationManager.IMPORTANCE_HIGH).apply {
-                    description = "When someone in a crew chat mentions you."
-                },
-            )
-        }
+        // Made again on a phone that has them, this only renames them in the app's language.
+        manager.createNotificationChannel(
+            NotificationChannel(CHANNEL, "Crew chat", NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = "New messages in your crews' chats."
+            },
+        )
+        manager.createNotificationChannel(
+            NotificationChannel(CHANNEL_MENTIONS, "Crew chat mentions", NotificationManager.IMPORTANCE_HIGH).apply {
+                description = "When someone in a crew chat mentions you."
+            },
+        )
     }
 
     /**

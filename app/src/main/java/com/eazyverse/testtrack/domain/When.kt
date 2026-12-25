@@ -1,10 +1,12 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.R
 import java.time.Instant
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /*
  * Times, said one way everywhere: the server's ISO strings read once, a day as "Nov 9", a time of
@@ -18,22 +20,25 @@ fun instantOf(iso: String?): Instant? =
             ?: runCatching { Instant.parse(it) }.getOrNull()
     }
 
-private val MONTH_DAY = DateTimeFormatter.ofPattern("MMM d", Locale.ENGLISH)
+private val formats = ConcurrentHashMap<Pair<String, Locale>, DateTimeFormatter>()
+
+/** The formatter for a date or clock pattern resource, in the language of the words. */
+fun dateFormat(pattern: Int): DateTimeFormatter {
+    val key = tr(pattern) to Words.locale
+    return formats.getOrPut(key) { DateTimeFormatter.ofPattern(key.first, key.second) }
+}
 
 /** A day, month first and no year: "Nov 9", in [zone]. */
 fun shortDate(
     at: Instant,
     zone: ZoneId = ZoneId.systemDefault(),
-): String = at.atZone(zone).format(MONTH_DAY)
+): String = at.atZone(zone).format(dateFormat(R.string.common_date_month_day))
 
 /** [shortDate] for a time in epoch milliseconds. */
 fun shortDate(
     millis: Long,
     zone: ZoneId = ZoneId.systemDefault(),
 ): String = shortDate(Instant.ofEpochMilli(millis), zone)
-
-private val CLOCK_12 = DateTimeFormatter.ofPattern("h:mm a", Locale.ENGLISH)
-private val CLOCK_24 = DateTimeFormatter.ofPattern("HH:mm", Locale.ENGLISH)
 
 /**
  * A time of day the way the phone's clock shows it: "8:15 PM", or "20:15" when [hour24], which
@@ -43,7 +48,7 @@ fun clockTime(
     at: Instant,
     hour24: Boolean,
     zone: ZoneId = ZoneId.systemDefault(),
-): String = at.atZone(zone).format(if (hour24) CLOCK_24 else CLOCK_12)
+): String = at.atZone(zone).format(dateFormat(if (hour24) R.string.common_clock_24 else R.string.common_clock_12))
 
 private const val HOUR_MS = 3_600_000L
 
@@ -59,15 +64,15 @@ fun timeLeft(
     daysOnly: Boolean = false,
 ): String {
     val left = until - now
-    if (left <= 0) return "Due now"
+    if (left <= 0) return tr(R.string.common_due_now)
     val hours = left / HOUR_MS
     val days = hours / 24
     val amount =
         when {
-            hours >= 24 && (daysOnly || hours % 24 == 0L) -> "${days}d"
-            hours >= 24 -> "${days}d ${hours % 24}h"
-            hours >= 1 -> "${hours}h"
-            else -> "${maxOf(1, left / 60_000)}m"
+            hours >= 24 && (daysOnly || hours % 24 == 0L) -> tr(R.string.common_time_days, days)
+            hours >= 24 -> tr(R.string.common_time_days_hours, days, hours % 24)
+            hours >= 1 -> tr(R.string.common_time_hours, hours)
+            else -> tr(R.string.common_time_minutes, maxOf(1, left / 60_000))
         }
     return amount + suffix
 }

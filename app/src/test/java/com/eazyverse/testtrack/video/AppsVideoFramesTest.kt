@@ -11,6 +11,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.data.AppIconData
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.Listing
@@ -43,6 +44,7 @@ import javax.imageio.ImageIO
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [Phone.SDK], qualifiers = Phone.QUALIFIERS, application = Application::class)
 class AppsVideoFramesTest {
+    private val words = EnglishWords()
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

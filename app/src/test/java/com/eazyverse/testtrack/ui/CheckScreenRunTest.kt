@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.net.Answer
 import com.eazyverse.testtrack.net.ApiSession
@@ -33,6 +34,7 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w360dp-h800dp-port-mdpi", application = Application::class)
 class CheckScreenRunTest {
+    private val words = EnglishWords()
     @get:Rule
     val compose = createComposeRule()
 

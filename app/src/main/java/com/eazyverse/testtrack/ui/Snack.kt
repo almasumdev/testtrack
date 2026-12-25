@@ -103,6 +103,12 @@ object Snacks {
     /** The one line for a call that never reached the server, with Try again when [retry] is given. */
     fun offline(retry: (() -> Unit)? = null) = error(OFFLINE_LINE, retry)
 
+    /** Everything off: after a language change its words are in the old language. */
+    fun clear() {
+        current = null
+        standing = null
+    }
+
     /** Takes away whatever was posted under [key], showing or standing. */
     fun dismiss(key: String) {
         if (current?.snack?.key == key) current = null

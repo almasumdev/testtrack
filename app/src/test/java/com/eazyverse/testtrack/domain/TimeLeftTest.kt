@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -7,6 +8,7 @@ import org.junit.Test
 
 /** The chip on a review waiting for its owner: how long before it accepts itself. */
 class TimeLeftTest {
+    private val words = EnglishWords()
     private val hour = 3_600_000L
     private val now = 1_000_000_000L
 

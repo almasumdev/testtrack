@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.ApiActions
 import com.eazyverse.testtrack.net.ApiReview
 import kotlinx.serialization.json.Json
@@ -11,6 +12,7 @@ import java.time.Instant
 
 /** 22 December 2026: a refused review is answered within a day, then the TestTrack team decides. */
 class AfterRefusalTest {
+    private val words = EnglishWords()
     private val now = Instant.parse("2026-12-22T10:00:00Z")
     private val until = "2026-12-23T09:30:00Z"
     private val json = Json { ignoreUnknownKeys = true }

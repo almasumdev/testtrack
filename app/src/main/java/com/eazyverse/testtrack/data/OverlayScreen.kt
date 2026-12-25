@@ -24,9 +24,12 @@ private class Bars(
 /**
  * The context a floating window is added through. From Android 11 a window context follows the
  * display: its metrics, insets and configuration turn with the phone, which a service or the
- * application context does not. Below that the given context is all there is.
+ * application context does not. Below that the given context is all there is. Either way it speaks
+ * the app's language, so the control's words and layout direction match the app.
  */
-fun overlayContext(context: Context): Context {
+fun overlayContext(context: Context): Context = AppLanguage.dress(displayContext(context))
+
+private fun displayContext(context: Context): Context {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return context
     return runCatching {
         val displays = context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager

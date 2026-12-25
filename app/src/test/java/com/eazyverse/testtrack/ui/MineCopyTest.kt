@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -8,6 +9,7 @@ import java.time.ZoneOffset
 
 /** The words on a My reviews ticket: short enough to sit beside the app's mark without wrapping. */
 class MineCopyTest {
+    private val words = EnglishWords()
     private val now = Instant.parse("2026-11-12T10:00:00Z")
     private val zone = ZoneOffset.UTC
     private val row = MyReview(id = "r", postId = "p", appName = "Cherish", state = "claimed", reward = 20, reason = "")

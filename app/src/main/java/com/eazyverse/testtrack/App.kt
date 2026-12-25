@@ -1,12 +1,16 @@
 package com.eazyverse.testtrack
 
 import android.app.Application
+import android.content.Context
+import android.content.res.Configuration
+import com.eazyverse.testtrack.data.AppLanguage
 import com.eazyverse.testtrack.data.AppUpdateService
 import com.eazyverse.testtrack.data.EmulatorGate
 import com.eazyverse.testtrack.data.InstallInvite
 import com.eazyverse.testtrack.data.ProofStore
 import com.eazyverse.testtrack.data.Telemetry
 import com.eazyverse.testtrack.net.ApiSession
+import com.eazyverse.testtrack.ui.Snacks
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.ThemeChoice
 
@@ -23,8 +27,26 @@ import com.eazyverse.testtrack.viewmodel.ThemeChoice
  * resolves before anything is composed, and it needs to stay in the activity for that.
  */
 class App : Application() {
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(AppLanguage.wrap(base))
+        // The words go in here, ahead of everything that can ask for them: content providers,
+        // services, workers and receivers are all made after this.
+        AppLanguage.install(base)
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        // The phone's language may have changed.
+        AppLanguage.install(this)
+    }
+
     override fun onCreate() {
         super.onCreate()
+        AppLanguage.onChanged = { context ->
+            Snacks.clear()
+            AppLanguage.renameChannels(context)
+        }
+        AppLanguage.handOver(this)
         AppUpdateService.init(this)
         Telemetry.init(this)
         EmulatorGate.init(this)
@@ -38,6 +60,8 @@ class App : Application() {
         // Screenshot copies a review no longer refers to, off the main thread. And what the how-to
         // video's popup and tiles remembered: they are gone, so the file goes too.
         Thread {
+            // A language changed while the app was not running leaves the old channel names.
+            runCatching { AppLanguage.renameChannels(this) }
             runCatching { ProofStore.sweep(this) }
             runCatching { deleteSharedPreferences(LEGACY_HOWTO) }
         }.start()

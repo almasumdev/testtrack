@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -9,6 +10,7 @@ import java.time.ZoneOffset
 
 /** Times said one way: read from the server, a day, a time of day, and how long is left. */
 class WhenTest {
+    private val words = EnglishWords()
     private val utc = ZoneOffset.UTC
     private val hour = 3_600_000L
     private val now = 1_000_000_000L

@@ -62,6 +62,8 @@ class ReviewCaptureService : Service() {
     private var width = 0
     private var height = 0
 
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(AppLanguage.wrap(base))
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(
@@ -385,8 +387,7 @@ class ReviewCaptureService : Service() {
     }
 
     private fun goForeground() {
-        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, "Review screenshot", NotificationManager.IMPORTANCE_LOW))
+        ensureChannel(this)
         val notification: Notification =
             Notification
                 .Builder(this, CHANNEL)
@@ -430,7 +431,7 @@ class ReviewCaptureService : Service() {
         private const val ACTION_START = "com.eazyverse.testtrack.REVIEW_CAPTURE"
         private const val EXTRA_CODE = "code"
         private const val EXTRA_DATA = "data"
-        private const val CHANNEL = "review_capture"
+        internal const val CHANNEL = "review_capture"
         private const val NOTIF_ID = 4217
         private const val FIRST_GRAB_MS = 350L
         private const val RETRY_MS = 150L
@@ -441,6 +442,12 @@ class ReviewCaptureService : Service() {
         private val state = MutableStateFlow(State.IDLE)
         private val captured = MutableStateFlow<File?>(null)
         private val crewCaptured = MutableStateFlow<File?>(null)
+
+        internal fun ensureChannel(context: Context) {
+            context
+                .getSystemService(NotificationManager::class.java)
+                ?.createNotificationChannel(NotificationChannel(CHANNEL, "Review screenshot", NotificationManager.IMPORTANCE_LOW))
+        }
 
         /** The camera is up for a crew's Play feedback rather than a Circle review. */
         @Volatile private var forCrew = false

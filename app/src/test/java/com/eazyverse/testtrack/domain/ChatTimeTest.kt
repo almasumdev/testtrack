@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -11,6 +12,7 @@ import java.util.Locale
 
 /** The chat's time lines: when one shows, what it says, and how it splits a run. */
 class ChatTimeTest {
+    private val words = EnglishWords()
     private val today = LocalDate.parse("2026-11-19")
 
     private fun label(
