@@ -1,10 +1,13 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.afterRefusalOf
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.slotHoldOf
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
 
@@ -19,23 +22,25 @@ import com.eazyverse.testtrack.net.ApiReview
 
 /** Which step the reviewer is standing on. */
 enum class ReviewStep(
-    val label: String,
+    private val labelRes: Int,
 ) {
     /** Get it from Play, through our button, so the installer is Play and not a sideload. */
-    INSTALL("Install it"),
+    INSTALL(R.string.review_step_label_install),
 
     /** Real foreground time. Nothing drags them back; they return when they are ready. */
-    USE("Use it"),
+    USE(R.string.review_step_label_use),
 
     /** Left on Google Play: private feedback for a closed test, a rating and review for a live app. */
-    LEAVE("Leave it on Google Play"),
+    LEAVE(R.string.review_step_label_leave),
 
     /** A screenshot of what they left there, which is the only evidence anybody can produce. */
-    PROVE("Prove it"),
+    PROVE(R.string.review_step_label_prove),
 
     /** With the owner, who has a day. */
-    WAIT("Waiting on the developer"),
+    WAIT(R.string.review_step_label_wait),
     ;
+
+    val label: String get() = tr(labelRes)
 
     companion object {
         /**
@@ -317,33 +322,32 @@ fun reviewOutcome(
     when (state) {
         "abandoned" ->
             when (endedReason) {
-                "reported" -> "You told the developer it wouldn't install. Nothing counts against you, and the slot went back."
-                "request_deleted" -> "The request was removed, so this review stopped. Nothing counts against you."
-                "member_deleted" -> "The developer's account was removed, so this review stopped. Nothing counts against you."
-                "team" -> "The TestTrack team stopped this review. Nothing counts against you."
-                else -> "You gave this one up. The slot went to somebody else."
+                "reported" -> tr(R.string.review_outcome_reported)
+                "request_deleted" -> tr(R.string.review_outcome_request_removed)
+                "member_deleted" -> tr(R.string.review_outcome_member_removed)
+                "team" -> tr(R.string.review_outcome_team)
+                else -> tr(R.string.review_outcome_gave_up)
             }
         "submitted" ->
             if (live) {
-                "With the developer, who can accept it any time. If they don't answer, keep the app installed: " +
-                    "we check after a day and then pay you."
+                tr(R.string.review_outcome_submitted_live)
             } else {
-                "With the developer. They have a day, then it approves itself."
+                tr(R.string.review_outcome_submitted)
             }
         "approved" ->
             if (live) {
-                "Approved. The tix are yours. Keep the app a few more days so your review counts on Google Play."
+                tr(R.string.review_outcome_approved_live)
             } else {
-                "Approved. The tix are yours."
+                tr(R.string.review_outcome_approved)
             }
-        "disputed" -> "The developer refused it. You can answer once, then the TestTrack team decides."
-        "rejected" -> "The TestTrack team sided with the developer. Nothing was paid."
+        "disputed" -> tr(R.string.review_outcome_disputed)
+        "rejected" -> tr(R.string.review_outcome_rejected)
         "expired" ->
             when {
                 afterFirstVisit ->
-                    "It wasn't sent within ${FeedRules.LIVE_FINISH_HOURS / 24} days of your first visit, so the slot went back."
-                live -> "It sat unfinished for three days, so the slot went back."
-                else -> "It sat unfinished for a day, so the slot went back."
+                    trn(R.plurals.review_outcome_expired_visit, FeedRules.LIVE_FINISH_HOURS / 24)
+                live -> tr(R.string.review_outcome_expired_live)
+                else -> tr(R.string.review_outcome_expired)
             }
         else -> ""
     }

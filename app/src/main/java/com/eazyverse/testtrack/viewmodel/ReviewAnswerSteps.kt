@@ -2,7 +2,9 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.app.Activity
 import android.net.Uri
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.HoldCheck
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.ui.ReviewJob
@@ -33,7 +35,7 @@ fun ReviewViewModel.reply(
                 if (over) keep(current.copy(review = current.review.copy(answerUntil = null)))
                 refreshReview(current)
                 if (!over) throw e
-                Snacks.error("The time to answer is over. The TestTrack team decides now.")
+                Snacks.error(tr(R.string.review_answer_over))
                 return@run
             }
         keep(current.copy(review = answered))
@@ -64,7 +66,7 @@ fun ReviewViewModel.report(
         keep(next)
         app?.let { HoldCheck.cancel(it, current.review.id) }
         if (next.held) {
-            Snacks.done("Sent. We'll tell you when it's fixed.")
+            Snacks.done(tr(R.string.review_report_sent))
         } else {
             dropProof(current.review.id)
             onDone()

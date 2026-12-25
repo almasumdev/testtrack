@@ -36,9 +36,12 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.OpensForm
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.opensWhen
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.viewmodel.cancelUpdate
@@ -244,9 +247,10 @@ fun ReviewBody(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
-            PageBar(if (post.isLive) "Review" else "Feedback", onClose) {
+            PageBar(tr(if (post.isLive) R.string.review_page_review else R.string.review_page_feedback), onClose) {
                 val reward = job?.reward ?: post.reward
-                StatusChip(if (job?.noBox == true) "Half pay, +$reward tix" else "+$reward tix", Tone.TILE, size = ChipSize.LARGE)
+                val chip = if (job?.noBox == true) R.plurals.review_page_half_reward else R.plurals.review_reward_plus
+                StatusChip(trn(chip, reward), Tone.TILE, size = ChipSize.LARGE)
             }
         },
         bottomBar = {
@@ -257,19 +261,19 @@ fun ReviewBody(
                     .padding(start = Gutter, end = Gutter, top = if (threadFoot) 8.dp else 12.dp, bottom = 18.dp),
             ) {
                 if (job == null && failure != null) {
-                    Primary("Try again", busy = spinning, onClick = onRetry)
+                    Primary(tr(R.string.common_try_again), busy = spinning, onClick = onRetry)
                 } else if (job == null) {
                     Spacer(Modifier.height(52.dp))
                 } else if (job.updating) {
                     Primary(
-                        if (sending) "Uploading picture" else "Send update",
+                        tr(if (sending) R.string.review_uploading else R.string.review_send_update),
                         busy = spinning || sending,
                         enabled = shown != null && !replacing,
                     ) {
                         if (shown != null) onSendUpdate(note.trim())
                     }
                 } else if (noSlot || job.requestClosed) {
-                    Primary("Find another app", onClick = onFindApp)
+                    Primary(tr(R.string.review_find_another), onClick = onFindApp)
                 } else if (job.settled) {
                     WaitFoot(job, busy = spinning, onDone = onClose, onAnswer = { answering = true }, now = now)
                 } else {
@@ -282,19 +286,20 @@ fun ReviewBody(
                     val notYet = opens != null && opens.isAfter(now)
                     Primary(
                         when {
-                            sending && job.step == ReviewStep.PROVE -> "Uploading picture"
-                            needsAgreement && !rulesAccepted -> "Read and agree to start"
-                            needsAgreement -> "Start review"
-                            hold == SlotHold.Over -> "Start again"
-                            hold is SlotHold.Held && !job.onPhone -> "Get it on Play"
-                            asking -> "Allow usage access"
-                            job.held -> "Try Google Play again"
+                            sending && job.step == ReviewStep.PROVE -> tr(R.string.review_uploading)
+                            needsAgreement && !rulesAccepted -> tr(R.string.review_read_and_agree)
+                            needsAgreement -> tr(R.string.review_start)
+                            hold == SlotHold.Over -> tr(R.string.review_start_again)
+                            hold is SlotHold.Held && !job.onPhone -> tr(R.string.review_get_on_play)
+                            asking -> tr(R.string.review_allow_usage)
+                            job.held -> tr(R.string.review_try_play_again)
                             // Timing 2 waits first for the second visit, then for the review.
                             notYet -> {
                                 val at = opensWhen(opens, now, hour24 = phoneHour24(), form = OpensForm.NO_TODAY)
-                                if (job.paced && !job.secondVisitDone) "Back $at" else "Opens $at"
+                                val back = job.paced && !job.secondVisitDone
+                                tr(if (back) R.string.review_button_back else R.string.review_button_opens, at)
                             }
-                            job.waitingForDay && job.usedOnTwoDays -> "Continue to review"
+                            job.waitingForDay && job.usedOnTwoDays -> tr(R.string.review_continue)
                             else -> stepAction(job.step, job)
                         },
                         busy = spinning || (sending && job.step == ReviewStep.PROVE),
@@ -396,8 +401,8 @@ fun ReviewBody(
                                 onEdit = { editingProof = it },
                                 working =
                                     when {
-                                        sending -> "Uploading picture"
-                                        replacing -> "Saving picture"
+                                        sending -> tr(R.string.review_uploading)
+                                        replacing -> tr(R.string.review_saving)
                                         else -> null
                                     },
                                 sending = sending,

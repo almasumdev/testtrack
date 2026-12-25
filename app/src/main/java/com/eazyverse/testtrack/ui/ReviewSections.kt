@@ -30,6 +30,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** Open sections on the page ground, with one shared icon and type treatment. */
@@ -93,7 +95,7 @@ internal fun ReviewBullet(
     body: String,
     highlights: List<String> = emptyList(),
     info: AnnotatedString? = null,
-    infoTitle: String = "More about this",
+    infoTitle: String = tr(R.string.review_more_about),
 ) = RuleWords(reviewText(lead, body, highlights), info, infoTitle, Modifier.fillMaxWidth())
 
 /** [ReviewBullet] for words already styled, as [strong] or [styled] give them. */
@@ -102,7 +104,7 @@ internal fun ReviewBullet(
     body: AnnotatedString,
     lead: String = "",
     info: AnnotatedString? = null,
-    infoTitle: String = "More about this",
+    infoTitle: String = tr(R.string.review_more_about),
 ) = RuleWords(reviewText(lead, body), info, infoTitle, Modifier.fillMaxWidth())
 
 /**
@@ -113,14 +115,12 @@ internal fun ReviewBullet(
 internal fun ReviewIconLine(
     icon: ImageVector,
     tone: Tone,
-    body: String,
-    highlights: List<String> = emptyList(),
-    lead: String = "",
+    body: AnnotatedString,
 ) {
     val tint = if (tone == Tone.QUIET) Tt.colors.text3 else tone.ink()
     RuleMarkedLine(
         mark = { Icon(icon, null, Modifier.size(RuleMarkSize), tint = tint) },
-        text = reviewText(lead, body, highlights),
+        text = body,
         info = null,
         infoTitle = "",
     )
@@ -133,10 +133,9 @@ internal fun ReviewIconLine(
 @Composable
 internal fun ReviewStep(
     number: Int,
-    body: String,
-    highlights: List<String> = emptyList(),
+    body: AnnotatedString,
     info: AnnotatedString? = null,
-    infoTitle: String = "More about this",
+    infoTitle: String = tr(R.string.review_more_about),
 ) {
     val t = Tt.colors
     // The circle grows with the font (capped) so the digit never outgrows it; 16dp at 1.0x.
@@ -151,7 +150,7 @@ internal fun ReviewStep(
                 Text("$number", style = digit, color = t.tileInk, textAlign = TextAlign.Center)
             }
         },
-        text = reviewText("", body, highlights),
+        text = body,
         info = info,
         infoTitle = infoTitle,
     )

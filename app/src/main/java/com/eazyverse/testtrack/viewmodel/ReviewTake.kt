@@ -1,11 +1,13 @@
 package com.eazyverse.testtrack.viewmodel
 
 import android.content.Context
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.Device
 import com.eazyverse.testtrack.data.HoldCheck
 import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.ReviewClock
 import com.eazyverse.testtrack.domain.SlotHold
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiPost
@@ -76,7 +78,7 @@ private suspend fun ReviewViewModel.claim(
 ): Boolean {
     val fingerprint = Device.fingerprint(context)
     if (fingerprint == null) {
-        Snacks.error("This phone will not identify itself, so a review from it cannot count.")
+        Snacks.error(tr(R.string.review_no_identity))
         return false
     }
     val review =

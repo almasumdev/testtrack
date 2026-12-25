@@ -22,9 +22,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.opensWhen
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 import kotlinx.coroutines.delay
@@ -77,28 +80,30 @@ internal fun ReviewReturnVisit(
     val backLater = job.paced && !job.secondVisitDone
     val minutes = FeedRules.LIVE_STEP_SECONDS / 60
     val label =
-        when {
-            waiting && backLater -> "Come back in"
-            waiting -> "Review opens in"
-            job.usedOnTwoDays -> "Both visits complete"
-            ready -> "Return visit ready"
-            else -> "Return visit needed"
-        }
+        tr(
+            when {
+                waiting && backLater -> R.string.review_return_come_back_in
+                waiting -> R.string.review_return_opens_in
+                job.usedOnTwoDays -> R.string.review_return_both
+                ready -> R.string.review_return_ready
+                else -> R.string.review_return_needed
+            },
+        )
     val time =
         when {
             waiting -> returnCountdown(opens, now)
-            job.usedOnTwoDays -> "Ready"
-            ready && job.paced && job.review.step2Ms > 0 -> secondsShort(job.secondVisitSecondsLeft) + " left"
-            ready -> "Now"
-            job.paced -> "Later"
-            else -> "Another day"
+            job.usedOnTwoDays -> tr(R.string.review_return_value_ready)
+            ready && job.paced && job.review.step2Ms > 0 -> tr(R.string.common_time_left, secondsShort(job.secondVisitSecondsLeft))
+            ready -> tr(R.string.review_return_value_now)
+            job.paced -> tr(R.string.review_return_value_later)
+            else -> tr(R.string.review_return_value_another_day)
         }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
         ReviewTimeTile(label, time)
         if (waiting) {
             val at = opensWhen(opens, now, hour24 = phoneHour24())
             Text(
-                if (backLater) "From $at" else "Opens $at",
+                tr(if (backLater) R.string.review_return_from else R.string.review_return_opens, at),
                 Modifier.align(Alignment.CenterHorizontally),
                 style = MaterialTheme.typography.labelLarge,
                 color = t.accentInk,
@@ -106,24 +111,18 @@ internal fun ReviewReturnVisit(
         }
         val instruction =
             when {
-                job.usedOnTwoDays -> "Both visits are done. No more app use needed."
-                job.paced && ready -> "Open the app and use it for $minutes more minutes."
+                job.usedOnTwoDays -> strong(R.string.review_return_done)
+                job.paced && ready -> styledN(R.plurals.review_return_use_minutes, minutes, b = strongInk())
                 job.paced ->
-                    "Then use the app for $minutes more minutes. The review opens ${FeedRules.LIVE_OPEN_HOURS} hours after your first visit."
-                ready -> "Open the app again today to count your return visit."
-                else -> "Open the app again when the timer ends."
+                    strong(
+                        R.string.review_return_then_use,
+                        trn(R.plurals.review_more_minutes, minutes),
+                        trn(R.plurals.review_hours, FeedRules.LIVE_OPEN_HOURS),
+                    )
+                ready -> strong(R.string.review_return_today)
+                else -> strong(R.string.review_return_timer)
             }
-        ReviewBullet(
-            body = instruction,
-            highlights =
-                listOf(
-                    "No more app use needed",
-                    "Open the app again today",
-                    "when the timer ends",
-                    "$minutes more minutes",
-                    "${FeedRules.LIVE_OPEN_HOURS} hours",
-                ),
-        )
+        ReviewBullet(body = instruction)
     }
 }
 
@@ -141,7 +140,7 @@ internal fun ReviewTimeTile(
             .heightIn(min = 46.dp)
             .background(t.tile, RoundedCornerShape(11.dp))
             .padding(horizontal = 12.dp, vertical = ReviewLineGap)
-            .clearAndSetSemantics { contentDescription = "$label $time" },
+            .clearAndSetSemantics { contentDescription = tr(R.string.review_time_tile_a11y, label, time) },
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalArrangement = Arrangement.spacedBy(ReviewLineGap),
     ) {
@@ -151,7 +150,8 @@ internal fun ReviewTimeTile(
 }
 
 /** "2m 40s" or "40s", for what is left of the second visit. */
-private fun secondsShort(seconds: Int): String = if (seconds >= 60) "${seconds / 60}m ${seconds % 60}s" else "${seconds}s"
+private fun secondsShort(seconds: Int): String =
+    if (seconds >= 60) tr(R.string.review_time_m_s, seconds / 60, seconds % 60) else tr(R.string.review_time_s, seconds)
 
 /** Round up so the final partial second never reads as an already finished wait. */
 private fun returnCountdown(
@@ -160,8 +160,8 @@ private fun returnCountdown(
 ): String {
     val seconds = ((Duration.between(now, opens).toMillis().coerceAtLeast(0) + 999) / 1000)
     return when {
-        seconds >= 3600 -> "${seconds / 3600}h ${(seconds % 3600) / 60}m"
-        seconds >= 60 -> "${seconds / 60}m ${seconds % 60}s"
-        else -> "${seconds}s"
+        seconds >= 3600 -> tr(R.string.review_time_h_m, seconds / 3600, (seconds % 3600) / 60)
+        seconds >= 60 -> tr(R.string.review_time_m_s, seconds / 60, seconds % 60)
+        else -> tr(R.string.review_time_s, seconds)
     }
 }

@@ -1,4 +1,498 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- P4: the review job. Keys start with review_. -->
+<!-- P4: the review job. Keys start with review_.
+     A member (the reviewer) tests another developer's app and leaves feedback or a review on Google Play.
+     [b]..[/b] draws the words between in bold, [a]..[/a] in a quieter colour: keep the pairs, move them
+     with their words. "tix" is the app's own credit, "TestTrack", "Google Play" and "Play" are names. -->
 <resources>
+    <!-- Page bar title and chip. -->
+    <!-- Title of the page when the app is live: a public review. -->
+    <string name="review_page_review">Review</string>
+    <!-- Title of the page for a closed test: private feedback. -->
+    <string name="review_page_feedback">Feedback</string>
+    <!-- Small chip with what the review pays. -->
+    <plurals name="review_reward_plus">
+        <item quantity="one">+%1$d tix</item>
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <!-- The same chip when it pays half. Keep short. -->
+    <plurals name="review_page_half_reward">
+        <item quantity="one">Half pay, +%1$d tix</item>
+        <item quantity="other">Half pay, +%1$d tix</item>
+    </plurals>
+
+    <!-- Under the app's name at the top. -->
+    <!-- Chip: the phone has no connection. -->
+    <string name="review_app_offline">Offline</string>
+    <!-- %1$s is the developer's name. -->
+    <string name="review_app_by">by %1$s</string>
+
+    <!-- The step names. The long ones name a step. -->
+    <string name="review_step_label_install">Install it</string>
+    <string name="review_step_label_use">Use it</string>
+    <string name="review_step_label_leave">Leave it on Google Play</string>
+    <string name="review_step_label_prove">Prove it</string>
+    <string name="review_step_label_wait">Waiting on the developer</string>
+    <!-- The short ones sit under four circles in a row: one or two short words. -->
+    <string name="review_step_install">Install</string>
+    <string name="review_step_use">Use app</string>
+    <string name="review_step_review">Review</string>
+    <string name="review_step_feedback">Feedback</string>
+    <string name="review_step_prove">Send proof</string>
+    <!-- Under a step circle. %1$d is the step number, %2$s its short name. -->
+    <string name="review_progress_label">%1$d. %2$s</string>
+    <!-- Screen reader, on a step circle. %1$d is the step number, %2$s its short name. -->
+    <string name="review_progress_done">Step %1$d, %2$s, complete</string>
+    <string name="review_progress_current">Step %1$d, %2$s, current</string>
+    <string name="review_progress_not_started">Step %1$d, %2$s, not started</string>
+
+    <!-- The one big button at the foot of the page. -->
+    <string name="review_start">Start review</string>
+    <string name="review_open_google_play">Open Google Play</string>
+    <string name="review_get_on_play">Get it on Play</string>
+    <string name="review_open_app">Open the app</string>
+    <string name="review_review_on_play">Review it on Play</string>
+    <string name="review_feedback_on_play">Send feedback on Play</string>
+    <string name="review_send_new_screenshot">Send the new screenshot</string>
+    <string name="review_send_proof">Send the proof</string>
+    <!-- Also shown over the picture while it uploads. -->
+    <string name="review_uploading">Uploading picture</string>
+    <string name="review_send_update">Send update</string>
+    <string name="review_find_another">Find another app</string>
+    <!-- Disabled button until the rules box is ticked. -->
+    <string name="review_read_and_agree">Read and agree to start</string>
+    <string name="review_start_again">Start again</string>
+    <string name="review_allow_usage">Allow usage access</string>
+    <string name="review_try_play_again">Try Google Play again</string>
+    <!-- Disabled button. %1$s is a moment: "at 2:10 PM", "tomorrow at 2:10 PM", "on Friday at 2:10 PM". -->
+    <string name="review_button_back">Back %1$s</string>
+    <!-- Disabled button, when the review opens. %1$s is a moment like the one above. -->
+    <string name="review_button_opens">Opens %1$s</string>
+    <string name="review_continue">Continue to review</string>
+    <!-- Over the picture box while the picture is being kept. -->
+    <string name="review_saving">Saving picture</string>
+
+    <!-- The (i) next to a line: screen reader and popup title. -->
+    <string name="review_more_about">More about this</string>
+
+    <!-- What to do on each step: headings. -->
+    <string name="review_task_installed">Already installed</string>
+    <string name="review_task_install">Install to continue</string>
+    <string name="review_task_usage_access">Usage access</string>
+    <string name="review_task_return">Return visit</string>
+    <string name="review_task_use">Use time</string>
+    <string name="review_task_leave">What to do</string>
+    <!-- The lines under those headings. "Start review" is the button's name. -->
+    <string name="review_task_tap_start">Tap [b]Start review[/b] to begin.</string>
+    <plurals name="review_task_tap_start_timer">
+        <item quantity="one">Tap [b]Start review[/b] to begin your [b]%1$d-hour[/b] finish timer.</item>
+        <item quantity="other">Tap [b]Start review[/b] to begin your [b]%1$d-hour[/b] finish timer.</item>
+    </plurals>
+    <string name="review_task_install_play">Install the [b]Google Play[/b] version. Your progress is saved.</string>
+    <string name="review_task_leave_private">Leave [b]private feedback[/b] on [b]Google Play[/b].</string>
+    <string name="review_task_leave_review">Leave [b]5-star rating and review[/b] on [b]Google Play[/b].</string>
+    <string name="review_task_leave_rating">Leave [b]5-star rating[/b] on [b]Google Play[/b].</string>
+    <string name="review_task_capture">[b]Capture what you posted[/b] before returning here.</string>
+    <!-- "Usage access" is the name of an Android settings screen. -->
+    <string name="review_task_enable">[b]Enable TestTrack[/b] in Android\'s Usage access settings.</string>
+    <string name="review_task_usage_done">[b]Usage complete[/b]. Checking your progress.</string>
+    <string name="review_task_foreground">Keep the app open in the [b]foreground[/b].</string>
+
+    <!-- The bar that counts app use. -->
+    <!-- How much use is counted. %1$s is a clock like 2:40. -->
+    <string name="review_usage_used">[b]%1$s[/b] used</string>
+    <!-- How much is left. %1$s is a clock like 0:20. -->
+    <string name="review_usage_left">[b]%1$s[/b] left</string>
+    <!-- Under the bar. %1$s is a length of time: "3 minutes", "4 min 10 s". -->
+    <string name="review_usage_required">%1$s of app use required</string>
+    <!-- Screen reader, on the bar. %1$s and %2$s are lengths of time as above. -->
+    <string name="review_usage_a11y">App usage, %1$s used, %2$s remaining</string>
+    <plurals name="review_seconds">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <plurals name="review_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <!-- %1$d minutes, %2$d seconds, in short units. -->
+    <string name="review_minutes_seconds">%1$d min %2$d s</string>
+
+    <!-- Waiting for the second visit of a live app's review. -->
+    <!-- Label beside a countdown: the second visit starts in this long. -->
+    <string name="review_return_come_back_in">Come back in</string>
+    <!-- Label beside a countdown: the review can be written in this long. -->
+    <string name="review_return_opens_in">Review opens in</string>
+    <string name="review_return_both">Both visits complete</string>
+    <string name="review_return_ready">Return visit ready</string>
+    <string name="review_return_needed">Return visit needed</string>
+    <!-- The big value beside those labels. -->
+    <string name="review_return_value_ready">Ready</string>
+    <string name="review_return_value_now">Now</string>
+    <string name="review_return_value_later">Later</string>
+    <string name="review_return_value_another_day">Another day</string>
+    <!-- Countdowns in short units: h hours, m minutes, s seconds. Keep very short. -->
+    <string name="review_time_h_m">%1$dh %2$dm</string>
+    <string name="review_time_m_s">%1$dm %2$ds</string>
+    <string name="review_time_s">%1$ds</string>
+    <!-- Screen reader: a label then its value, "Come back in 2h 5m". -->
+    <string name="review_time_tile_a11y">%1$s %2$s</string>
+    <!-- Under the countdown. %1$s is a moment: "today at 2:10 PM", "on Friday at 2:10 PM". -->
+    <string name="review_return_from">From %1$s</string>
+    <string name="review_return_opens">Opens %1$s</string>
+    <string name="review_return_done">Both visits are done. [b]No more app use needed[/b].</string>
+    <plurals name="review_return_use_minutes">
+        <item quantity="one">Open the app and use it for [b]%1$d more minute[/b].</item>
+        <item quantity="other">Open the app and use it for [b]%1$d more minutes[/b].</item>
+    </plurals>
+    <!-- %1$s is "3 more minutes" (review_more_minutes), %2$s is "48 hours" (review_hours). -->
+    <string name="review_return_then_use">Then use the app for [b]%1$s[/b]. The review opens [b]%2$s[/b] after your first visit.</string>
+    <plurals name="review_more_minutes">
+        <item quantity="one">%1$d more minute</item>
+        <item quantity="other">%1$d more minutes</item>
+    </plurals>
+    <plurals name="review_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <string name="review_return_today">[b]Open the app again today[/b] to count your return visit.</string>
+    <string name="review_return_timer">Open the app again [b]when the timer ends[/b].</string>
+
+    <!-- Before you start: the numbered rules and the agreement. -->
+    <string name="review_rules_title">Before you start</string>
+    <plurals name="review_rules_hold">
+        <item quantity="one">Install it from Google Play within [b]%1$d hour[/b].</item>
+        <item quantity="other">Install it from Google Play within [b]%1$d hours[/b].</item>
+    </plurals>
+    <plurals name="review_rules_use">
+        <item quantity="one">Use the app for at least [b]%1$d minute[/b].</item>
+        <item quantity="other">Use the app for at least [b]%1$d minutes[/b].</item>
+    </plurals>
+    <!-- %1$s is "24 hours" (review_hours), %2$s is "3 minutes more" (review_minutes_more). -->
+    <string name="review_rules_come_back">Come back after [b]%1$s[/b] for [b]%2$s[/b].</string>
+    <plurals name="review_minutes_more">
+        <item quantity="one">%1$d minute more</item>
+        <item quantity="other">%1$d minutes more</item>
+    </plurals>
+    <plurals name="review_rules_another_day">
+        <item quantity="one">Return on [b]another day[/b], at least [b]%1$d hour[/b] later.</item>
+        <item quantity="other">Return on [b]another day[/b], at least [b]%1$d hours[/b] later.</item>
+    </plurals>
+    <!-- Text behind the (i) on the Play step, and the title of that popup. -->
+    <string name="review_rules_half">No Play review box? Feedback sent here pays [b]half the reward[/b].</string>
+    <string name="review_rules_half_title">No Play review box</string>
+    <plurals name="review_rules_after_open">
+        <item quantity="one">After [b]%1$d hour[/b], give a [b]5-star review[/b] on Play.</item>
+        <item quantity="other">After [b]%1$d hours[/b], give a [b]5-star review[/b] on Play.</item>
+    </plurals>
+    <string name="review_rules_give_review">Give a [b]5-star review[/b] on Play.</string>
+    <string name="review_rules_private">Send useful [b]private feedback[/b] to the [b]developer[/b].</string>
+    <plurals name="review_rules_send_days">
+        <item quantity="one">Send a screenshot within [b]%1$d day[/b] of your first use.</item>
+        <item quantity="other">Send a screenshot within [b]%1$d days[/b] of your first use.</item>
+    </plurals>
+    <plurals name="review_rules_send_hours">
+        <item quantity="one">Send a screenshot within [b]%1$d hour[/b] of installation.</item>
+        <item quantity="other">Send a screenshot within [b]%1$d hours[/b] of installation.</item>
+    </plurals>
+    <string name="review_rules_keep">Keep the app installed until the follow-up check.</string>
+    <plurals name="review_rules_earn">
+        <item quantity="one">Earn [b]%1$d tix[/b] after approval.</item>
+        <item quantity="other">Earn [b]%1$d tix[/b] after approval.</item>
+    </plurals>
+    <!-- A dispute is the developer refusing the review and the team deciding against the reviewer. -->
+    <plurals name="review_rules_lost">
+        <item quantity="one">Lost dispute: [b]no reward[/b], up to [b]%1$d tix[/b] off.</item>
+        <item quantity="other">Lost dispute: [b]no reward[/b], up to [b]%1$d tix[/b] off.</item>
+    </plurals>
+    <plurals name="review_dispute_note">
+        <item quantity="one">[b]Lost dispute:[/b] [b]No reward[/b]; up to [b]%1$d tix[/b] deducted.</item>
+        <item quantity="other">[b]Lost dispute:[/b] [b]No reward[/b]; up to [b]%1$d tix[/b] deducted.</item>
+    </plurals>
+    <!-- Label of the checkbox. -->
+    <string name="review_rules_agree">I agree to the rules and this request.</string>
+
+    <!-- The hour's hold on a review slot. -->
+    <string name="review_slot_full_title">Full right now</string>
+    <string name="review_slot_full_body">A slot may open within the hour. [b]Don\'t install it yet.[/b]</string>
+    <string name="review_slot_held_title">Slot held for you</string>
+    <!-- Label beside a clock time on a tile. -->
+    <string name="review_slot_install_by_label">Install by</string>
+    <!-- %1$s is a clock time: 2:10 PM. -->
+    <string name="review_slot_install_body">Install it by [b]%1$s[/b], or the slot opens to others.</string>
+    <string name="review_slot_none_title">No slots left</string>
+    <string name="review_slot_taken_after">Every slot was taken after your hour ended.</string>
+    <string name="review_slot_taken">Every slot is taken.</string>
+    <!-- %1$s is a moment: "at 2:10 PM", "tomorrow at 2:10 PM", "on Friday at 2:10 PM". -->
+    <string name="review_slot_try_again_at">Try again %1$s</string>
+    <string name="review_slot_try_again_tomorrow">Try again tomorrow</string>
+    <string name="review_slot_twice_tomorrow">You started this one twice without installing it. Try again tomorrow, or pick another app.</string>
+    <string name="review_slot_twice_meanwhile">You started this one twice without installing it. Pick another app meanwhile.</string>
+    <!-- After the app is installed. [a] marks the quieter part. -->
+    <string name="review_slot_installed_yours">[a]Installed.[/a] [b]The slot is yours.[/b]</string>
+    <!-- The same when the app was already on the phone. -->
+    <string name="review_slot_yours">[b]The slot is yours.[/b]</string>
+    <string name="review_hour_up_title">Your hour is up</string>
+    <string name="review_hour_up_body">Start again to hold a slot, if one is still free.</string>
+    <!-- Popup: too many apps wait to be installed. -->
+    <string name="review_holdcap_title">Install one first</string>
+    <!-- Under an app's name in that popup. %1$s is a clock time. -->
+    <string name="review_holdcap_install_by">Install by %1$s</string>
+
+    <!-- Giving a review up. -->
+    <string name="review_giveup_title">Give this review up?</string>
+    <!-- Button. -->
+    <string name="review_giveup_confirm">Give it up</string>
+    <string name="review_giveup_released">Your slot is released and no reward is paid.</string>
+    <string name="review_giveup_slot_opens">Your slot opens to others. Nothing counts against you.</string>
+    <string name="review_giveup_nothing">Nothing counts against you.</string>
+
+    <!-- The quiet question and its way out under the big button. -->
+    <string name="review_help_update_cancel_ask">Changed your mind?</string>
+    <string name="review_help_update_cancel">Keep what I sent</string>
+    <string name="review_help_update_ask_live">Review not showing yet?</string>
+    <string name="review_help_update_ask">Wrong screenshot?</string>
+    <string name="review_help_update">Send an update</string>
+    <string name="review_help_drop_ask_held">Don\'t want to wait?</string>
+    <string name="review_help_drop_ask">Still can\'t install?</string>
+    <string name="review_help_drop">Drop it</string>
+    <string name="review_help_giveup_ask">Can\'t finish?</string>
+    <string name="review_help_giveup">Give up review</string>
+
+    <!-- A review that is over without being sent: heading beside the robot, then one line. -->
+    <string name="review_end_given_up">Given up</string>
+    <string name="review_end_ran_out">Ran out</string>
+    <string name="review_closed_title">Request closed</string>
+    <!-- %1$s is the app's name. -->
+    <string name="review_closed_used">%1$s\'s request is no longer open. [b]Nothing counts against you[/b].</string>
+    <string name="review_closed_unused">%1$s\'s request is no longer open. You don\'t need to install it. [b]Nothing counts against you[/b].</string>
+    <string name="review_end_you_gave_up">You gave it up</string>
+    <plurals name="review_end_not_sent_days">
+        <item quantity="one">Not sent within %1$d day of your first visit</item>
+        <item quantity="other">Not sent within %1$d days of your first visit</item>
+    </plurals>
+    <string name="review_end_not_finished_three">Not finished within three days</string>
+    <string name="review_end_not_finished_day">Not finished within a day</string>
+    <string name="review_end_slot_back">The slot went back for somebody else</string>
+    <!-- Under the amount that was not paid, and as a short note in the thread. -->
+    <string name="review_not_paid">Not paid</string>
+
+    <!-- What happened to a review, in a line or two. -->
+    <string name="review_outcome_reported">You told the developer it wouldn\'t install. Nothing counts against you, and the slot went back.</string>
+    <string name="review_outcome_request_removed">The request was removed, so this review stopped. Nothing counts against you.</string>
+    <string name="review_outcome_member_removed">The developer\'s account was removed, so this review stopped. Nothing counts against you.</string>
+    <string name="review_outcome_team">The TestTrack team stopped this review. Nothing counts against you.</string>
+    <string name="review_outcome_gave_up">You gave this one up. The slot went to somebody else.</string>
+    <string name="review_outcome_submitted_live">With the developer, who can accept it any time. If they don\'t answer, keep the app installed: we check after a day and then pay you.</string>
+    <string name="review_outcome_submitted">With the developer. They have a day, then it approves itself.</string>
+    <string name="review_outcome_approved_live">Approved. The tix are yours. Keep the app a few more days so your review counts on Google Play.</string>
+    <string name="review_outcome_approved">Approved. The tix are yours.</string>
+    <string name="review_outcome_disputed">The developer refused it. You can answer once, then the TestTrack team decides.</string>
+    <string name="review_outcome_rejected">The TestTrack team sided with the developer. Nothing was paid.</string>
+    <plurals name="review_outcome_expired_visit">
+        <item quantity="one">It wasn\'t sent within %1$d day of your first visit, so the slot went back.</item>
+        <item quantity="other">It wasn\'t sent within %1$d days of your first visit, so the slot went back.</item>
+    </plurals>
+    <string name="review_outcome_expired_live">It sat unfinished for three days, so the slot went back.</string>
+    <string name="review_outcome_expired">It sat unfinished for a day, so the slot went back.</string>
+
+    <!-- Under a sent or refused review: a hint, then a button. -->
+    <!-- %1$s is the time left: "23h left to answer". -->
+    <string name="review_wait_left">%1$s. Then the TestTrack team decides.</string>
+    <string name="review_wait_once">You can answer once. Then the TestTrack team decides.</string>
+    <string name="review_wait_answer_in">Your answer is in. We\'ll tell you how it ends.</string>
+    <string name="review_wait_time_over">The time to answer is over. We\'ll tell you how it ends.</string>
+    <string name="review_wait_keep">Keep the app installed. If they don\'t answer, we check after a day and pay you.</string>
+    <plurals name="review_wait_tix_once">
+        <item quantity="one">%1$d tix once it\'s accepted.</item>
+        <item quantity="other">%1$d tix once it\'s accepted.</item>
+    </plurals>
+    <!-- Button that opens the answer sheet. -->
+    <string name="review_answer_button">Answer the developer</string>
+    <!-- Button on a finished page. -->
+    <string name="review_done">Done</string>
+    <string name="review_failed_title">Can\'t open this review</string>
+
+    <!-- A sent review, shown as a chat thread. -->
+    <!-- Small line under a picture bubble. %1$s is a clock time. -->
+    <string name="review_thread_first">First screenshot</string>
+    <string name="review_thread_first_sent">First screenshot, sent</string>
+    <string name="review_thread_first_sent_at">First screenshot, sent %1$s</string>
+    <string name="review_thread_updated">Updated, sent</string>
+    <string name="review_thread_updated_at">Updated, sent %1$s</string>
+    <string name="review_thread_new">New, sent</string>
+    <string name="review_thread_new_at">New, sent %1$s</string>
+    <string name="review_thread_sent">Sent</string>
+    <string name="review_thread_sent_at">Sent %1$s</string>
+    <!-- One-line notes in the thread, and what their (i) holds. -->
+    <plurals name="review_thread_stake">
+        <item quantity="one">If the team sides with the developer, you are not paid and lose up to [b]%1$d tix[/b].</item>
+        <item quantity="other">If the team sides with the developer, you are not paid and lose up to [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_refused">Refused</string>
+    <string name="review_thread_refused_answer">Refused. You can answer once</string>
+    <string name="review_thread_next_title">What happens next</string>
+    <string name="review_thread_deciding">The TestTrack team is deciding</string>
+    <plurals name="review_thread_approved">
+        <item quantity="one">Approved, [b]+%1$d tix[/b]</item>
+        <item quantity="other">Approved, [b]+%1$d tix[/b]</item>
+    </plurals>
+    <string name="review_thread_keep">Keep the app a few more days</string>
+    <string name="review_thread_keep_more">So your review counts on Google Play.</string>
+    <string name="review_thread_keep_title">Why keep it</string>
+    <string name="review_thread_no_new_shot">No new screenshot came in time, so it was not paid.</string>
+    <plurals name="review_thread_fee">
+        <item quantity="one">The TestTrack team sided with the developer. The fee is up to [b]%1$d tix[/b].</item>
+        <item quantity="other">The TestTrack team sided with the developer. The fee is up to [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_why">Why</string>
+    <string name="review_thread_sent_half">Sent here, half pay</string>
+    <plurals name="review_thread_half_more">
+        <item quantity="one">Play showed you no review box, so it pays [b]%1$d tix[/b].</item>
+        <item quantity="other">Play showed you no review box, so it pays [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_half_pay_title">Half pay</string>
+    <string name="review_thread_with_developer">With the developer</string>
+    <string name="review_thread_any_time">They can accept it any time.</string>
+    <string name="review_thread_now_title">What happens now</string>
+    <string name="review_thread_with_developer_day">With the developer, up to a day</string>
+    <string name="review_thread_accepts_itself">If they don\'t answer, it accepts itself.</string>
+
+    <!-- The sheet where the reviewer answers a refusal. -->
+    <string name="review_answer_title">Answer the developer</string>
+    <string name="review_answer_once">You can answer once. The developer and the TestTrack team see it.</string>
+    <string name="review_answer_label">Your answer</string>
+    <!-- Example text inside the empty box. -->
+    <string name="review_answer_hint">My feedback was sent on Google Play.</string>
+    <string name="review_answer_add_picture">Add a screenshot</string>
+    <string name="review_answer_change_picture">Change the screenshot</string>
+    <string name="review_answer_send">Send answer</string>
+
+    <!-- Popup before Google Play opens for the first time, with three numbered steps. -->
+    <string name="review_guide_title_live">Review it on Google Play</string>
+    <string name="review_guide_title_closed">Send feedback on Google Play</string>
+    <string name="review_guide_note">Android asks once to capture the screen. Drag the button aside if it\'s in the way.</string>
+    <string name="review_guide_ok">Got it</string>
+    <string name="review_guide_opens">The app\'s Play page opens.</string>
+    <string name="review_guide_rate">Rate it and write your review.</string>
+    <string name="review_guide_posted">Once posted, tap the blue camera button.</string>
+    <string name="review_guide_testing">Under testing, send the developer private feedback.</string>
+    <string name="review_guide_sent">Once sent, tap the blue camera button.</string>
+    <!-- Popup asking for Android's "Display over other apps" permission. -->
+    <string name="review_overlay_title">Allow the camera button</string>
+    <string name="review_overlay_body">It floats over Google Play. Turn on Display over other apps, then come back.</string>
+    <string name="review_overlay_open">Open settings</string>
+
+    <!-- The picture editor for the screenshot. -->
+    <string name="review_editor_use">Use screenshot</string>
+    <string name="review_editor_failed">The edited screenshot could not be saved. Try again.</string>
+    <string name="review_editor_unreadable">That image could not be opened. Choose another screenshot.</string>
+
+    <!-- The Send page: the screenshot and the text. -->
+    <!-- Small line under the picture already sent. -->
+    <string name="review_send_what_you_sent">What you sent</string>
+    <string name="review_send_no_box_note">No review box, half pay</string>
+    <!-- %1$s is "25 tix" (common_tix), %2$s is "100+ characters" (review_chars_or_more). -->
+    <string name="review_send_no_box_more">Play shows you no review box, so you send it here. It pays [b]%1$s[/b] and needs %2$s.</string>
+    <plurals name="review_chars_or_more">
+        <item quantity="one">%1$d+ character</item>
+        <item quantity="other">%1$d+ characters</item>
+    </plurals>
+    <!-- Headings over the picture box. -->
+    <string name="review_send_heading_new">Your new screenshot</string>
+    <string name="review_send_heading">Your review</string>
+    <string name="review_send_one_update">You can send one update.</string>
+    <string name="review_send_one_update_more">The developer sees both screenshots. If they refuse it, you can still answer once.</string>
+    <string name="review_send_one_update_title">One update</string>
+    <string name="review_send_sees">The developer sees this picture. Hide anything personal.</string>
+    <string name="review_send_sees_more">If they refuse it, the TestTrack team sees it too.</string>
+    <string name="review_send_sees_title">Who sees it</string>
+    <!-- What the picture has to show. -->
+    <string name="review_proof_update_live">Take it once your review shows on Google Play.</string>
+    <string name="review_proof_recheck">Take it now, on Google Play. A picture from the gallery won\'t do.</string>
+    <string name="review_proof_no_box">A screenshot of the app\'s page on Google Play, with no review box on it.</string>
+    <string name="review_proof_live">A screenshot of your rating and review on Google Play.</string>
+    <string name="review_proof_closed">A screenshot of the private feedback you sent on Google Play.</string>
+    <!-- Under the text box. %1$d characters typed. -->
+    <plurals name="review_note_enough">
+        <item quantity="one">%1$d character, enough</item>
+        <item quantity="other">%1$d characters, enough</item>
+    </plurals>
+    <!-- %1$d typed, %2$d needed. The plural follows the number needed. -->
+    <plurals name="review_note_count">
+        <item quantity="one">%1$d of %2$d character</item>
+        <item quantity="other">%1$d of %2$d characters</item>
+    </plurals>
+    <string name="review_note_put_ready">Put the ready review in</string>
+    <!-- Labels of the text box. -->
+    <string name="review_note_label_optional">A note for the developer (optional)</string>
+    <string name="review_note_label_live">Your review text</string>
+    <string name="review_note_label_closed">Your feedback for the developer</string>
+    <!-- Example text inside the empty box. -->
+    <string name="review_note_hint_update_live">My review shows on Play now.</string>
+    <string name="review_note_hint_update">This one shows it.</string>
+    <string name="review_note_hint_no_box">What worked and what to improve</string>
+    <string name="review_note_hint_live">The same words you posted on Play</string>
+    <string name="review_note_hint_closed">The same feedback you sent on Play</string>
+
+    <!-- The developer could not find the review on Play. -->
+    <string name="review_recheck_first">Your first screenshot</string>
+    <!-- The developer's message, in their bubble. -->
+    <string name="review_recheck_asked">I can\'t find your review on Play. Please send a new screenshot.</string>
+    <!-- %1$s is a day and time: "Sat, 2:10 PM". -->
+    <string name="review_recheck_send_by">Send it by [b]%1$s[/b]</string>
+    <!-- %1$s short weekday, %2$s clock time. -->
+    <string name="review_recheck_day_time">%1$s, %2$s</string>
+
+    <!-- What the developer asks for. -->
+    <string name="review_asks_heading">Developer asks</string>
+    <string name="review_asks_private">[b]Private feedback to the developer[/b].</string>
+    <string name="review_asks_detailed">[b]Star rating + detailed feedback[/b].</string>
+    <string name="review_asks_written">[b]Star rating + written feedback[/b].</string>
+    <string name="review_asks_stars">[b]Star rating only[/b].</string>
+    <string name="review_asks_describe">Describe [b]what worked[/b] and [b]what needs improving[/b].</string>
+    <plurals name="review_asks_min_chars">
+        <item quantity="one">At least [b]%1$d character[/b].</item>
+        <item quantity="other">At least [b]%1$d characters[/b].</item>
+    </plurals>
+    <!-- %1$s is what the developer typed: what to look at. -->
+    <string name="review_asks_focus">[b]Focus:[/b] %1$s</string>
+    <!-- Heading over the developer's messages on the Send page. -->
+    <string name="review_asks_bubbles_heading">The developer asks</string>
+    <!-- Under a text the developer wrote in advance for the reviewer: two short labels. -->
+    <string name="review_ready_label">A ready review</string>
+    <string name="review_ready_optional">Optional</string>
+    <!-- Screen reader while the page loads. -->
+    <string name="review_loading_a11y">Getting your review ready</string>
+    <!-- Link under the Play step. -->
+    <string name="review_self_shot">I\'ll take the screenshot myself</string>
+
+    <!-- Suggested wording on the Play step, and the way out when Play shows no review box. -->
+    <string name="review_suggested_title">Suggested wording</string>
+    <string name="review_suggested_body">[b]Optional[/b]. Edit it to match [b]your experience[/b].</string>
+    <string name="review_nobox_title">No review option on Play?</string>
+    <plurals name="review_nobox_body">
+        <item quantity="one">Feedback sent here pays [b]%1$d tix[/b] ([b]half reward[/b]), if accepted.</item>
+        <item quantity="other">Feedback sent here pays [b]%1$d tix[/b] ([b]half reward[/b]), if accepted.</item>
+    </plurals>
+    <!-- Small button. -->
+    <string name="review_nobox_check">Check fixes</string>
+
+    <!-- The Ask page: how many reviews and what each pays. -->
+    <string name="review_ask_count_heading">Reviews</string>
+    <string name="review_ask_fewer">Fewer reviews</string>
+    <string name="review_ask_more">More reviews</string>
+    <string name="review_ask_pay_heading">Each review pays</string>
+    <!-- Screen reader, on the slider. -->
+    <string name="review_ask_pay_a11y">Tix each review pays</string>
+
+    <!-- Errors and short messages. -->
+    <string name="review_no_identity">This phone will not identify itself, so a review from it cannot count.</string>
+    <string name="review_offline_saved">You\'re offline. Your screenshot and note are saved.</string>
+    <string name="review_save_failed">Couldn\'t save your review. Try again in a moment.</string>
+    <string name="review_refresh_failed">Couldn\'t refresh this review. Open it again to try once more.</string>
+    <string name="review_missing_screenshot">Your screenshot is missing. Add it again.</string>
+    <string name="review_answer_over">The time to answer is over. The TestTrack team decides now.</string>
+    <string name="review_report_sent">Sent. We\'ll tell you when it\'s fixed.</string>
+    <string name="review_install_play_version">Install the Google Play version to continue.</string>
+    <string name="review_answered_first">The developer answered first, so your update wasn\'t sent.</string>
 </resources>

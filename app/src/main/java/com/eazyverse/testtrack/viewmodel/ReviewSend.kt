@@ -2,9 +2,11 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.content.Context
 import android.net.Uri
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.ProofStore
 import com.eazyverse.testtrack.data.ProofUpload
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiReview
@@ -29,7 +31,7 @@ internal suspend fun sendProof(
         ProofStore.uploaded(app, id)
             ?: ProofUpload.send(app, id, proof).also { ProofStore.markUploaded(app, id, it) }
     if (!InstalledApps.read(app, job.post.packageName).fromPlay) {
-        throw ApiError(400, "play_install", "Install the Google Play version to continue.")
+        throw ApiError(400, "play_install", tr(R.string.review_install_play_version))
     }
     return if (job.rechecking) {
         Api.recheck(id, ref)

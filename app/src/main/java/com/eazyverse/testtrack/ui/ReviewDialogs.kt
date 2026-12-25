@@ -8,7 +8,9 @@ import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.SlotHold
+import com.eazyverse.testtrack.domain.tr
 import java.time.Instant
 
 /**
@@ -43,9 +45,9 @@ internal fun giveUpWords(
     now: Instant = Instant.now(),
 ): String =
     when {
-        job.review.state != "claimed" -> "Your slot is released and no reward is paid."
-        job.slotHold(now) is SlotHold.Held -> "Your slot opens to others. Nothing counts against you."
-        else -> "Nothing counts against you."
+        job.review.state != "claimed" -> tr(R.string.review_giveup_released)
+        job.slotHold(now) is SlotHold.Held -> tr(R.string.review_giveup_slot_opens)
+        else -> tr(R.string.review_giveup_nothing)
     }
 
 /** Giving a review up for good, said plainly before it happens. */
@@ -57,9 +59,9 @@ fun GiveUpDialog(
     body: String,
 ) {
     Ask(
-        title = "Give this review up?",
+        title = tr(R.string.review_giveup_title),
         body = body,
-        confirm = "Give it up",
+        confirm = tr(R.string.review_giveup_confirm),
         destructive = true,
         onConfirm = onGiveUp,
         onDismiss = onDismiss,

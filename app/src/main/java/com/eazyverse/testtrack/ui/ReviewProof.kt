@@ -26,6 +26,8 @@ import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.clockTime
 import com.eazyverse.testtrack.domain.dateFormat
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.ProofEditing
 import java.time.Instant
@@ -49,9 +51,9 @@ fun ReviewGuideDialog(
     onDismiss: () -> Unit,
 ) {
     Ask(
-        title = if (live) "Review it on Google Play" else "Send feedback on Google Play",
-        note = "Android asks once to capture the screen. Drag the button aside if it's in the way.",
-        confirm = "Got it",
+        title = tr(if (live) R.string.review_guide_title_live else R.string.review_guide_title_closed),
+        note = tr(R.string.review_guide_note),
+        confirm = tr(R.string.review_guide_ok),
         dismiss = null,
         onConfirm = onOk,
         onDismiss = onDismiss,
@@ -59,19 +61,11 @@ fun ReviewGuideDialog(
         DialogSteps(
             (
                 if (live) {
-                    listOf(
-                        "The app's Play page opens.",
-                        "Rate it and write your review.",
-                        "Once posted, tap the blue camera button.",
-                    )
+                    listOf(R.string.review_guide_opens, R.string.review_guide_rate, R.string.review_guide_posted)
                 } else {
-                    listOf(
-                        "The app's Play page opens.",
-                        "Under testing, send the developer private feedback.",
-                        "Once sent, tap the blue camera button.",
-                    )
+                    listOf(R.string.review_guide_opens, R.string.review_guide_testing, R.string.review_guide_sent)
                 }
-            ).map { AnnotatedString(it) },
+            ).map { AnnotatedString(tr(it)) },
         )
     }
 }
@@ -83,10 +77,10 @@ fun OverlayPermissionDialog(
     onDismiss: () -> Unit,
 ) {
     Ask(
-        title = "Allow the camera button",
+        title = tr(R.string.review_overlay_title),
         icon = Lucide.Layers,
-        body = "It floats over Google Play. Turn on Display over other apps, then come back.",
-        confirm = "Open settings",
+        body = tr(R.string.review_overlay_body),
+        confirm = tr(R.string.review_overlay_open),
         onConfirm = onOpen,
         onDismiss = onDismiss,
     )
@@ -106,8 +100,8 @@ internal fun ProofPictureEditor(
     uri: Uri,
     onKeep: suspend (Uri) -> Unit,
     onClose: () -> Unit,
-    primaryLabel: String = "Use screenshot",
-    failText: String = "The edited screenshot could not be saved. Try again.",
+    primaryLabel: String = tr(R.string.review_editor_use),
+    failText: String = tr(R.string.review_editor_failed),
 ) {
     val context = LocalContext.current
     PictureEditor(
@@ -115,7 +109,7 @@ internal fun ProofPictureEditor(
         tools = ProofTools,
         primaryLabel = primaryLabel,
         failText = failText,
-        unreadable = "That image could not be opened. Choose another screenshot.",
+        unreadable = tr(R.string.review_editor_unreadable),
         write = { ProofEditing.save(context, it) },
         onDone = onKeep,
         onClose = onClose,
@@ -155,29 +149,32 @@ internal fun SendProof(
                 ThreadGroup(
                     listOf(ThreadPart.Picture(job.review.proofRef, width = 110.dp, height = 150.dp)),
                     side = ThreadSide.RIGHT,
-                    time = "What you sent",
+                    time = tr(R.string.review_send_what_you_sent),
                 )
             }
         } else if (rechecking || half) {
             Thread {
                 if (rechecking) RecheckAsked(job, developer)
                 if (half) {
-                    val pays = "${job.reward} tix"
                     ThreadNote(
-                        noteText("No review box, half pay"),
+                        noteText(tr(R.string.review_send_no_box_note)),
                         NoteTone.INFO,
                         Lucide.Coins,
                         more =
                             strong(
-                                "Play shows you no review box, so you send it here. It pays $pays and needs ${job.needsChars}+ characters.",
-                                pays,
+                                R.string.review_send_no_box_more,
+                                trn(R.plurals.common_tix, job.reward),
+                                trn(R.plurals.review_chars_or_more, job.needsChars),
                             ),
-                        moreTitle = "Half pay",
+                        moreTitle = tr(R.string.review_half_pay_title),
                     )
                 }
             }
         }
-        SmallHeading(if (rechecking || updating) "Your new screenshot" else "Your review", info = proofInfo(job))
+        SmallHeading(
+            tr(if (rechecking || updating) R.string.review_send_heading_new else R.string.review_send_heading),
+            info = proofInfo(job),
+        )
         ProofBox(
             picture = shown,
             onCapture = onCapture,
@@ -196,18 +193,18 @@ internal fun SendProof(
         Spacer(Modifier.height(10.dp))
         if (updating) {
             InfoLine(
-                "You can send one update.",
+                tr(R.string.review_send_one_update),
                 icon = Lucide.ImageUp,
-                info = "The developer sees both screenshots. If they refuse it, you can still answer once.",
-                infoTitle = "One update",
+                info = tr(R.string.review_send_one_update_more),
+                infoTitle = tr(R.string.review_send_one_update_title),
                 infoLook = InfoDotLook.ACCENT,
             )
         } else {
             InfoLine(
-                "The developer sees this picture. Hide anything personal.",
+                tr(R.string.review_send_sees),
                 icon = Lucide.EyeOff,
-                info = "If they refuse it, the TestTrack team sees it too.",
-                infoTitle = "Who sees it",
+                info = tr(R.string.review_send_sees_more),
+                infoTitle = tr(R.string.review_send_sees_title),
                 infoLook = InfoDotLook.ACCENT,
             )
         }
@@ -218,11 +215,11 @@ internal fun SendProof(
 /** What the picture has to show, behind the heading's (i). */
 private fun proofInfo(job: ReviewJob): String =
     when {
-        job.updating && job.live && !job.noBox -> "Take it once your review shows on Google Play."
-        job.rechecking -> "Take it now, on Google Play. A picture from the gallery won't do."
-        job.noBox -> "A screenshot of the app's page on Google Play, with no review box on it."
-        job.live -> "A screenshot of your rating and review on Google Play."
-        else -> "A screenshot of the private feedback you sent on Google Play."
+        job.updating && job.live && !job.noBox -> tr(R.string.review_proof_update_live)
+        job.rechecking -> tr(R.string.review_proof_recheck)
+        job.noBox -> tr(R.string.review_proof_no_box)
+        job.live -> tr(R.string.review_proof_live)
+        else -> tr(R.string.review_proof_closed)
     }
 
 /** The text that goes with the picture: its count under it, and the ready review one tap away. */
@@ -249,8 +246,8 @@ private fun SendNote(
         hint =
             when {
                 needs <= 0 -> null
-                have >= needs -> "$have characters, enough"
-                else -> "$have of $needs characters"
+                have >= needs -> trn(R.plurals.review_note_enough, have)
+                else -> trn(R.plurals.review_note_count, needs, have, needs)
             },
         hintTone =
             when {
@@ -264,7 +261,7 @@ private fun SendNote(
     if (ready != null && note.trim() != ready.trim()) {
         Spacer(Modifier.height(2.dp))
         Box(Modifier.offset(x = (-8).dp)) {
-            InlineAction("Put the ready review in", leading = Lucide.Text) { onNote(ready.take(max)) }
+            InlineAction(tr(R.string.review_note_put_ready), leading = Lucide.Text) { onNote(ready.take(max)) }
         }
     }
 }
@@ -272,19 +269,20 @@ private fun SendNote(
 /** The box's label: the review's own words on a live app, feedback otherwise. */
 private fun proofLabel(job: ReviewJob): String =
     when {
-        job.needsChars <= 0 -> "A note for the developer (optional)"
-        job.live && !job.noBox -> "Your review text"
-        else -> "Your feedback for the developer"
+        job.needsChars <= 0 -> tr(R.string.review_note_label_optional)
+        job.live && !job.noBox -> tr(R.string.review_note_label_live)
+        else -> tr(R.string.review_note_label_closed)
     }
 
 /** What goes in the box, said inside it once it has focus. */
 private fun proofHint(job: ReviewJob): String? =
     when {
-        job.updating -> if (job.live && !job.noBox) "My review shows on Play now." else "This one shows it."
+        job.updating ->
+            tr(if (job.live && !job.noBox) R.string.review_note_hint_update_live else R.string.review_note_hint_update)
         job.needsChars <= 0 -> null
-        job.noBox -> "What worked and what to improve"
-        job.live -> "The same words you posted on Play"
-        else -> "The same feedback you sent on Play"
+        job.noBox -> tr(R.string.review_note_hint_no_box)
+        job.live -> tr(R.string.review_note_hint_live)
+        else -> tr(R.string.review_note_hint_closed)
     }
 
 /**
@@ -307,21 +305,21 @@ private fun RecheckAsked(
         ThreadGroup(
             listOf(ThreadPart.Picture(review.proofRef, width = 110.dp, height = 150.dp)),
             side = ThreadSide.RIGHT,
-            time = "Your first screenshot",
+            time = tr(R.string.review_recheck_first),
         )
     }
     if (asked != null && (sent == null || !sameDay(sent, asked, zone))) {
         ThreadDay(ChatThread.dayLabel(asked.atZone(zone).toLocalDate(), today))
     }
     ThreadGroup(
-        listOf(ThreadPart.Words(ASKED_FOR_NEW)),
+        listOf(ThreadPart.Words(askedForNew)),
         face = ThreadFace.APP,
         app = developer,
         time = ChatThread.clock(asked, hour24 = hour24),
     )
     job.checkBy?.let { due ->
         val by = sendBy(due, zone, hour24)
-        ThreadNote(noteText("Send it by $by", by), NoteTone.WARN, Lucide.Clock)
+        ThreadNote(styled(R.string.review_recheck_send_by, by, b = NoteBold), NoteTone.WARN, Lucide.Clock)
     }
 }
 
@@ -330,10 +328,16 @@ private fun sendBy(
     due: Instant,
     zone: ZoneId,
     hour24: Boolean,
-): String = due.atZone(zone).format(dateFormat(R.string.common_date_weekday)) + ", " + clockTime(due, hour24, zone)
+): String =
+    tr(
+        R.string.review_recheck_day_time,
+        due.atZone(zone).format(dateFormat(R.string.common_date_weekday)),
+        clockTime(due, hour24, zone),
+    )
 
 /** What the developer said, as the reviewer reads it, when asking for a new screenshot. */
-internal const val ASKED_FOR_NEW = "I can't find your review on Play. Please send a new screenshot."
+internal val askedForNew: String
+    get() = tr(R.string.review_recheck_asked)
 
 private const val NOTE_MAX = 600
 

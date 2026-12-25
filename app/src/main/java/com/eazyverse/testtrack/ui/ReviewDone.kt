@@ -37,8 +37,11 @@ import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Smartphone
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.leftToAnswer
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import java.time.Instant
 
@@ -67,7 +70,12 @@ internal fun ReviewDone(
         ReviewWaitThread(job, now)
         return
     }
-    val (prop, title) = if (state == "abandoned") Prop.Flag to "Given up" else Prop.Clock to "Ran out"
+    val (prop, title) =
+        if (state == "abandoned") {
+            Prop.Flag to tr(R.string.review_end_given_up)
+        } else {
+            Prop.Clock to tr(R.string.review_end_ran_out)
+        }
     Box(Modifier.fillMaxWidth().heightIn(min = room - 64.dp), contentAlignment = Alignment.Center) {
         RobotState(
             prop,
@@ -92,13 +100,9 @@ private fun RequestClosed(job: ReviewJob) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewSectionGap)) {
         if (!used) ReviewProgress(job)
         Column(verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
-            ReviewSectionTitle(Lucide.CircleX, "Request closed")
-            ReviewBullet(
-                body =
-                    "${job.post.appName}'s request is no longer open. " +
-                        (if (used) "" else "You don't need to install it. ") + "Nothing counts against you.",
-                highlights = listOf("Nothing counts against you"),
-            )
+            ReviewSectionTitle(Lucide.CircleX, tr(R.string.review_closed_title))
+            val line = if (used) R.string.review_closed_used else R.string.review_closed_unused
+            ReviewBullet(body = strong(line, job.post.appName))
         }
     }
 }
@@ -125,13 +129,13 @@ private fun FailedCard(
     ) {
         FailedRow(
             when {
-                state == "abandoned" -> "You gave it up"
+                state == "abandoned" -> tr(R.string.review_end_you_gave_up)
                 job.paced && job.review.step1DoneAt != null ->
-                    "Not sent within ${FeedRules.LIVE_FINISH_HOURS / 24} days of your first visit"
-                job.live -> "Not finished within three days"
-                else -> "Not finished within a day"
+                    trn(R.plurals.review_end_not_sent_days, FeedRules.LIVE_FINISH_HOURS / 24)
+                job.live -> tr(R.string.review_end_not_finished_three)
+                else -> tr(R.string.review_end_not_finished_day)
             },
-            "The slot went back for somebody else",
+            tr(R.string.review_end_slot_back),
         )
         Box(
             Modifier
@@ -139,7 +143,7 @@ private fun FailedCard(
                 .size(width = 2.dp, height = 12.dp)
                 .background(t.glassBorder),
         )
-        FailedRow("+${job.reward} tix", "Not paid")
+        FailedRow(trn(R.plurals.review_reward_plus, job.reward), tr(R.string.review_not_paid))
     }
 }
 
@@ -161,14 +165,14 @@ internal fun WaitFoot(
         when {
             after is AfterRefusal.Answering ->
                 Lucide.Clock to (
-                    after.leftToAnswer(now)?.let { "$it. Then the TestTrack team decides." }
-                        ?: "You can answer once. Then the TestTrack team decides."
+                    after.leftToAnswer(now)?.let { tr(R.string.review_wait_left, it) }
+                        ?: tr(R.string.review_wait_once)
                 )
-            after is AfterRefusal.Deciding && after.answered -> Lucide.Hourglass to "Your answer is in. We'll tell you how it ends."
-            after is AfterRefusal.Deciding -> Lucide.Hourglass to "The time to answer is over. We'll tell you how it ends."
+            after is AfterRefusal.Deciding && after.answered -> Lucide.Hourglass to tr(R.string.review_wait_answer_in)
+            after is AfterRefusal.Deciding -> Lucide.Hourglass to tr(R.string.review_wait_time_over)
             state == "submitted" && job.live && !job.noBox ->
-                Lucide.Smartphone to "Keep the app installed. If they don't answer, we check after a day and pay you."
-            state == "submitted" -> Lucide.Hourglass to "${job.reward} tix once it's accepted."
+                Lucide.Smartphone to tr(R.string.review_wait_keep)
+            state == "submitted" -> Lucide.Hourglass to trn(R.plurals.review_wait_tix_once, job.reward)
             else -> null
         }
     hint?.let { (icon, text) ->
@@ -184,9 +188,9 @@ internal fun WaitFoot(
         Spacer(Modifier.height(10.dp))
     }
     if (after is AfterRefusal.Answering) {
-        Primary("Answer the developer", busy = busy, onClick = onAnswer)
+        Primary(tr(R.string.review_answer_button), busy = busy, onClick = onAnswer)
     } else {
-        Primary("Done", onClick = onDone)
+        Primary(tr(R.string.review_done), onClick = onDone)
     }
 }
 
@@ -202,7 +206,7 @@ internal fun ReviewFailed(
     Box(Modifier.fillMaxWidth().heightIn(min = room - 64.dp), contentAlignment = Alignment.Center) {
         RobotState(
             Prop.Plug,
-            "Can't open this review",
+            tr(R.string.review_failed_title),
             reason,
             fill = false,
             robot = (room * 0.18f).coerceIn(88.dp, 120.dp),

@@ -17,6 +17,8 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -40,8 +42,8 @@ internal fun WrittenAsk(
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewSectionGap)) {
         if (showOffer) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
-                ReviewSectionTitle(Lucide.MessageSquare, "Suggested wording")
-                ReviewBullet(body = "Optional. Edit it to match your experience.", highlights = listOf("Optional", "your experience"))
+                ReviewSectionTitle(Lucide.MessageSquare, tr(R.string.review_suggested_title))
+                ReviewBullet(body = strong(R.string.review_suggested_body))
                 Text(
                     offered,
                     Modifier
@@ -53,7 +55,7 @@ internal fun WrittenAsk(
                     color = t.text,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
-                    RowPill("Copy", PillKind.SOFT, onClick = { clipboard.setText(AnnotatedString(offered)) })
+                    RowPill(tr(R.string.common_copy), PillKind.SOFT, onClick = { clipboard.setText(AnnotatedString(offered)) })
                 }
             }
         }

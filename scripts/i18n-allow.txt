@@ -8,3 +8,7 @@ domain/EmulatorSigns.kt | * | names of emulator hardware, sent to the team
 viewmodel/VisitDockWindow.kt | Sign-in | the clipboard entry's own name, never shown
 * | TestTrack | the brand name, the same in every language
 domain/Words.kt | Words not installed | exception text nobody sees
+ui/ReviewModels.kt | General feedback on the app experience. | sent to the server and matched when read back
+ui/ReviewViewModel.kt | No review to keep it for | exception text nobody sees: the editor shows its own line
+viewmodel/ProofGate.kt | Review already sent | exception text nobody sees
+viewmodel/ProofGate.kt | Unreadable | exception text nobody sees
