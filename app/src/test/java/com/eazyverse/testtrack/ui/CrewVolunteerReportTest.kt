@@ -130,7 +130,7 @@ class CrewVolunteerReportTest {
         show(volunteering(true, reported = true), CrewActions({}, {}, {}, {}, {}, {}))
         compose.onNodeWithText("Withdraw").assertExists()
         says("1 left tonight")
-        says("Finish all 1 by midnight")
+        says("Finish it by midnight")
     }
 
     @Test
