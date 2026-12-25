@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.viewmodel
 
 import com.eazyverse.testtrack.domain.Waiting
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.net.ApiReview
 import com.eazyverse.testtrack.ui.MyReview
@@ -25,7 +26,7 @@ fun myReviewOf(
     appName = it.appName.ifBlank { appNameFor(it.postId) },
     state = it.state,
     reward = it.reward,
-    reason = it.reason,
+    reason = serverText(it.reason, it.reasonKey),
     packageName = it.packageName,
     isLive = it.isLive,
     icon = it.icon,
@@ -63,7 +64,8 @@ fun waitingOf(
         appName = it.appName.ifBlank { appNameFor(it.postId) },
         written = it.written,
         proofRef = it.proofRef,
-        reviewerName = it.reviewerName,
+        reviewerName = serverText(it.reviewerName, it.reviewerNameKey),
+        reviewerNameKey = it.reviewerNameKey,
         reward = it.reward.takeIf { r -> r > 0 } ?: post?.reward ?: 0,
         isLive = if (it.appName.isBlank()) post?.isLive ?: it.isLive else it.isLive,
         decideBy = millis(it.decideBy) ?: millis(it.submittedAt)?.plus(ONE_DAY),

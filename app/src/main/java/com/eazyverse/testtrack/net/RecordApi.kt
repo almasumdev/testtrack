@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.net
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 /*
  * A member's kept record of each crew they ran in, and the two things they can do with it.
@@ -58,6 +59,8 @@ data class ApiCrewRecord(
     val testers: List<ApiRecordTester>? = null,
     val final: Boolean = true,
     val pruned: Boolean = false,
+    @SerialName("out_reason_key") val outReasonKey: String = "",
+    @SerialName("out_reason_args") val outReasonArgs: JsonElement? = null,
 )
 
 /** One night of the member's run. */

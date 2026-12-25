@@ -10,12 +10,10 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.eazyverse.testtrack.MainActivity
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.ServerWords
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.contentOrNull
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.JsonObject
 
 /**
  * Crew chat on the notification shade: one notification per crew, replaced as messages come, so a
@@ -58,7 +56,7 @@ object ChatNotifications {
     ) {
         val crewId = data["ref"].orEmpty()
         if (crewId.isBlank()) return
-        val title = data["title"].orEmpty()
+        val title = ServerWords.push(data, "title") ?: data["title"].orEmpty()
         if (title.isBlank()) return
         val count = data["count"]?.toIntOrNull() ?: 1
         val mention = data["mention"] == "1"
@@ -104,22 +102,42 @@ object ChatNotifications {
         data: Map<String, String>,
         count: Int,
     ): String {
-        fun arg(name: String): String? =
-            runCatching {
-                Json
-                    .parseToJsonElement(data["body_args"].orEmpty())
-                    .jsonObject[name]
-                    ?.jsonPrimitive
-                    ?.contentOrNull
-            }.getOrNull()
+        val key = data["body_key"].orEmpty()
+        val args = ServerWords.pushArgs(data, "body")
         val newest =
-            when (data["body_key"]) {
-                "push.chat_many_body" -> arg("line")
-                "push.chat_many_picture_body" -> arg("name")?.let { tr(R.string.sys_chat_sent_picture, it) }
-                else -> null
+            when {
+                key.startsWith(MANY_TYPED) -> typedLine(key.removePrefix(MANY_TYPED), args)
+                key.startsWith(MANY_PICTURE) -> pictureLine(key.removePrefix(MANY_PICTURE), args)
+                else -> ServerWords.text(key, args)
             }
         return newest ?: data["body"].orEmpty().removePrefix("$count new messages.").removePrefix(" ")
     }
+
+    /** "Sofia: see you tonight". [writer] is the key's end for a writer with no name of their own. */
+    private fun typedLine(
+        writer: String,
+        args: JsonObject?,
+    ): String? {
+        val name =
+            when (writer) {
+                "" -> ServerWords.words(args, "name")
+                "_developer" -> ServerWords.text("name.developer")
+                "_deleted" -> ServerWords.text("name.deleted_account")
+                else -> null
+            } ?: return null
+        val line = ServerWords.words(args, "line") ?: return null
+        return tr(R.string.srv_push_chat_named_line, name, line)
+    }
+
+    private fun pictureLine(
+        writer: String,
+        args: JsonObject?,
+    ): String? =
+        if (writer.isEmpty()) {
+            ServerWords.words(args, "name")?.let { tr(R.string.sys_chat_sent_picture, it) }
+        } else {
+            ServerWords.text("push.chat_picture_body$writer")
+        }
 
     /** Gone from the shade: the chat it was about is open. */
     fun cancel(
@@ -130,6 +148,9 @@ object ChatNotifications {
     }
 
     private fun tag(crewId: String) = "chat:$crewId"
+
+    private const val MANY_TYPED = "push.chat_many_body"
+    private const val MANY_PICTURE = "push.chat_many_picture_body"
 
     /** One id for all of them; the tag tells crews apart. */
     private const val ID = 7_301

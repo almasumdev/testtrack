@@ -243,6 +243,7 @@ internal fun settledCheck(
             written = review.written,
             proofRef = review.proofRef,
             reviewerName = review.reviewerName,
+            reviewerNameKey = review.reviewerNameKey,
             reward = request.reward,
             isLive = request.isLive,
             decideBy = review.decideBy,

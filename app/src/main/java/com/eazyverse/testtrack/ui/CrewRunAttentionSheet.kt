@@ -44,7 +44,9 @@ internal fun CrewRunAttentionSheet(
             if (attention.apps.isEmpty()) item { Text(tr(R.string.run_attention_ready)) }
             items(attention.apps, key = { it.id }) { app ->
                 val crew = runs.firstOrNull { run -> run.apps.any { it.id == app.id } }
-                val seat = crew?.seats?.firstOrNull { it.id == app.id } ?: CrewSeat(app.id, app.label, app.owner, app.packageName)
+                val seat =
+                    crew?.seats?.firstOrNull { it.id == app.id }
+                        ?: CrewSeat(app.id, app.label, app.owner, app.packageName, ownerKey = app.ownerKey)
                 val state = crewRunAppState(app, seat, CrewRunAppKind.REQUIRED, actions)
                 val act = { close { if (state.action != null) state.run() else crew?.let { onOpenCrew(it.id) } } }
                 HairlineRow(

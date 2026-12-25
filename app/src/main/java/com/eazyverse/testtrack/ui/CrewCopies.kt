@@ -150,6 +150,7 @@ fun openAllRoundOf(
             val runs = crew.phase == CrewPhase.RUN && !crew.out && seat.state == SeatState.CONFIRMED
             if (!runs || seat.packageName.isBlank() || !copy(seat.packageName).installed) return@mapNotNull null
             CrewApp(seat.id, seat.appName, seat.packageName, seat.owner, crew.name, day = crew.day, notes = seat.notes, own = true)
+                .copy(ownerKey = seat.ownerKey)
         }
     return theirs.flatMap { it.second } + own.distinctBy { it.id }
 }
