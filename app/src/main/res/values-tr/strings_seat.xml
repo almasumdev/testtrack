@@ -14,12 +14,12 @@
     <string name="seat_estimate_tonight">Muhtemelen bu gece başlar</string>
     <string name="seat_estimate_tomorrow_night">Muhtemelen yarın gece başlar</string>
     <plurals name="seat_estimate_days">
-        <item quantity="one">Muhtemelen %1$d güne kadar başlar</item>
-        <item quantity="other">Muhtemelen %1$d güne kadar başlar</item>
+        <item quantity="one">Muhtemelen yaklaşık %1$d gün sonra başlar</item>
+        <item quantity="other">Muhtemelen yaklaşık %1$d gün sonra başlar</item>
     </plurals>
     <plurals name="seat_estimate_weeks">
-        <item quantity="one">Muhtemelen %1$d haftaya kadar başlar</item>
-        <item quantity="other">Muhtemelen %1$d haftaya kadar başlar</item>
+        <item quantity="one">Muhtemelen yaklaşık %1$d hafta sonra başlar</item>
+        <item quantity="other">Muhtemelen yaklaşık %1$d hafta sonra başlar</item>
     </plurals>
     <string name="seat_estimate_month">Muhtemelen bir aydan uzun sürer</string>
     <string name="seat_seats_none">Boş yer yok</string>

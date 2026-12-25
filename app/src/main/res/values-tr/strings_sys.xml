@@ -148,8 +148,8 @@
     <string name="sys_feedback_new_review_yours">Uygulamana yeni geri bildirim</string>
     <string name="sys_feedback_sent_theirs">%1$s geri bildirim gönderdi.</string>
     <string name="sys_feedback_sent_theirs_unnamed">Bir testçi geri bildirim gönderdi.</string>
-    <string name="sys_feedback_check_on_play">Google Play\'de kontrol et. Bakmazsan birkaç gün içinde kendiliğinden onaylanır.</string>
-    <string name="sys_feedback_accepts_in_day">Bakmazsan bir gün içinde kendiliğinden onaylanır.</string>
+    <string name="sys_feedback_check_on_play">Google Play\'de kontrol et. Bakmazsan birkaç gün sonra kendiliğinden onaylanır.</string>
+    <string name="sys_feedback_accepts_in_day">Bakmazsan bir gün sonra kendiliğinden onaylanır.</string>
     <string name="sys_feedback_soon_title">%1$s için geri bildirim yakında kendiliğinden onaylanacak</string>
     <string name="sys_feedback_soon_title_yours">Uygulamana gelen geri bildirim yakında kendiliğinden onaylanacak</string>
     <string name="sys_feedback_soon_body">Yaklaşık %1$d sa sonra onaylanıp ödenecek. Bir sorun varsa şimdi bak.</string>

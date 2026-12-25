@@ -19,15 +19,22 @@ class AppWords(
 ) : WordSource {
     override val locale: Locale = Locale.forLanguageTag(context.resources.getString(R.string.app_language_tag))
 
-    /** Resources set to [locale] and nothing else, so the plural forms are chosen by its rules. */
+    /**
+     * Resources set to the language of [locale] and nothing else, so the plural forms are chosen by
+     * its rules. Without its extensions: Android 8 does not match "ar-u-nu-latn" to values-ar. No
+     * figure is formatted by these resources, only by String.format with the whole [locale].
+     */
     private val resources: Resources =
-        context
-            .createConfigurationContext(
-                Configuration().apply {
-                    fontScale = 0f
-                    setLocale(locale)
-                },
-            ).resources
+        // Named here, outside apply: in there "locale" would be Configuration's own, which is null.
+        Locale.Builder().setLocale(locale).clearExtensions().build().let { plain ->
+            context
+                .createConfigurationContext(
+                    Configuration().apply {
+                        fontScale = 0f
+                        setLocale(plain)
+                    },
+                ).resources
+        }
 
     override fun text(id: Int): String = resources.getString(id)
 

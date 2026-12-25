@@ -313,5 +313,5 @@ fun keptDays(
 /** The team's words, without a closing full stop, or null when there are none. */
 private fun cleanReason(reason: String?): String? {
     val words = reason?.trim() ?: return null
-    return words.trimEnd('.').ifEmpty { null }
+    return words.trimEnd('.', '。').ifEmpty { null }
 }

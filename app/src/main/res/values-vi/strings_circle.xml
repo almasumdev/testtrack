@@ -79,7 +79,7 @@
     <string name="circle_next_ready">Viết đánh giá được rồi</string>
     <string name="circle_next_use_longer">Dùng thêm chút nữa</string>
     <string name="circle_next_another_day">Mở lại vào hôm khác</string>
-    <string name="circle_next_two_days">Dùng app trong hai ngày</string>
+    <string name="circle_next_two_days">Dùng app vào hai ngày khác nhau</string>
     <string name="circle_next_back">Vào lại lúc %1$s</string>
     <plurals name="circle_next_use_more">
         <item quantity="other">Dùng thêm %1$d phút</item>

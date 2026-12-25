@@ -358,7 +358,11 @@ class CrewChatViewModel : ViewModel() {
         limits = page.limits.toLimits()
         // A poll that leaves the allowance out keeps what is held rather than resetting it.
         if (fresh || page.left.messages >= 0) left(page.left)
-        botName = serverText(page.bot.name, page.bot.nameKey).ifBlank { botName }
+        val named = serverText(page.bot.name, page.bot.nameKey)
+        if (named.isNotBlank()) {
+            botName = named
+            keep.bot = page.bot
+        }
         // A short poll may leave the rules out: it can ask for them, never take the ask back.
         if (fresh || page.rulesNeeded) rulesNeeded = page.rulesNeeded
         if (page.rulesVersion > 0) rulesVersion = page.rulesVersion

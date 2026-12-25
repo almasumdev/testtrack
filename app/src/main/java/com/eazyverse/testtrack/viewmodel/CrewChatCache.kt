@@ -72,6 +72,9 @@ internal class ChatKeep {
 
     /** The allowance's reset time as last said, kept so a copy from another day is not trusted. */
     var resets: String? = null
+
+    /** The bot as the server last named it, with its wording key: what is written back. */
+    var bot = ApiChatBot()
     private var generation = ApiSession.generation
 
     /** A block or unblock changed what the held messages should show: nothing is written until a full read. */
@@ -88,6 +91,7 @@ internal class ChatKeep {
         ready = false
         wire = emptyList()
         resets = null
+        bot = ApiChatBot()
         generation = ApiSession.generation
         stale = false
     }
@@ -160,7 +164,7 @@ internal fun CrewChatViewModel.snapshot() =
         muted = muted,
         left = ApiChatLeft(messagesLeft, picturesLeft, keep.resets),
         limits = limits.toWire(),
-        bot = ApiChatBot(name = botName),
+        bot = keep.bot,
         rulesNeeded = rulesNeeded,
         rulesVersion = rulesVersion,
         moreBefore = moreBefore,

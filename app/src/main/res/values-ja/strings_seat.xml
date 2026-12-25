@@ -79,7 +79,7 @@
     <plurals name="seat_guide_testers">
         <item quantity="other">テスター%1$d人</item>
     </plurals>
-    <string name="seat_guide_google">Googleは製品版を公開する前に、%1$sと%2$sのテストを求めています。クルーは%3$d人なので、数人抜けても条件を満たせます。</string>
+    <string name="seat_guide_google">Googleは製品版を公開する前に、%1$sと%2$sのテストを求めています。クルーは%3$d人なので、1、2人抜けても条件を満たせます。</string>
 
     <!-- Open tab guide: four steps. -->
     <string name="seat_guide_how">流れ</string>
@@ -133,7 +133,7 @@
     </plurals>
     <string name="seat_rule_play_only">カウントされるのはGoogle Playからインストールしたアプリだけです。ほかから入れたものは対象外です。</string>
     <plurals name="seat_rule_old_version">
-        <item quantity="other">アプリの開発者が更新を知らせてから[b]%1$d[/b]時間後、古いバージョンはカウントされなくなります。</item>
+        <item quantity="other">アプリの開発者が更新を公開してから[b]%1$d[/b]時間後、古いバージョンはカウントされなくなります。</item>
     </plurals>
     <string name="seat_rule_feedback">[b]%1$d[/b]日目までに各アプリの非公開フィードバックをPlayで送ってください。送るまで、そのアプリを開いてもカウントされません。</string>
 

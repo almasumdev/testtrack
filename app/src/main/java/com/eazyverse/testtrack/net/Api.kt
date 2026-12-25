@@ -28,7 +28,12 @@ import java.util.concurrent.TimeUnit
  * screen that will forget to.
  */
 object Api {
-    @PublishedApi internal val json = Json { ignoreUnknownKeys = true }
+    /** A null where a field has a default, such as a *_key, takes the default rather than failing the whole answer. */
+    @PublishedApi internal val json =
+        Json {
+            ignoreUnknownKeys = true
+            coerceInputValues = true
+        }
 
     @PublishedApi internal val JSON = "application/json; charset=utf-8".toMediaType()
 
