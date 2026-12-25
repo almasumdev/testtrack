@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TestTrack</string>
+
+    <!-- The testing control over the app being tested. -->
+    <string name="dock_wait">Bekle</string>
+    <string name="dock_open_it">Uygulamayı aç</string>
+    <string name="dock_next">Sonraki</string>
+    <string name="dock_finish">Bitir</string>
+    <string name="dock_back">TestTrack\'e dön</string>
+    <string name="dock_play">Devam et</string>
+    <string name="dock_pause">Duraklat</string>
+    <string name="dock_cancel_run">Testi durdur</string>
+    <string name="dock_counted">Sayıldı</string>
+    <string name="dock_has_sign_in">Giriş gerekiyor</string>
+    <string name="dock_make_smaller">Küçült</string>
+    <string name="dock_away">Uygulamada değilsin</string>
+    <string name="dock_come_back">Geri dön</string>
+    <string name="dock_come_back_to">Geri dön: %1$s</string>
+
+    <!-- A running crew. -->
+    <plurals name="crew_missing_installs">
+        <item quantity="one">%1$d uygulama henüz telefonunda yok</item>
+        <item quantity="other">%1$d uygulama henüz telefonunda yok</item>
+    </plurals>
+    <string name="crew_install">Yükle</string>
+    <string name="crew_show_all">Tümünü göster (%1$d)</string>
+    <string name="crew_show_fewer">Daha az göster</string>
+    <string name="crew_install_to_open_all">Hepsini açmak için %1$d uygulama yükle</string>
+    <plurals name="crew_open_all_locked">
+        <item quantity="one">Hepsini aç\'ı kullanmak için yükle. Yükleyemiyor musun? Sorun bildir.</item>
+        <item quantity="other">Hepsini aç\'ı kullanmak için bunları yükle. Birini yükleyemiyor musun? Sorun bildir.</item>
+    </plurals>
+    <plurals name="crew_open_all_locked_volunteer">
+        <item quantity="one">Hepsini aç\'ı kullanmak için yükle. Diğer uygulamalar yine tek tek açılır.</item>
+        <item quantity="other">Hepsini aç\'ı kullanmak için bunları yükle. Diğer uygulamalar yine tek tek açılır.</item>
+    </plurals>
+    <string name="crew_install_these">Bunları yükle</string>
+    <string name="crew_not_installed">%1$d uygulama henüz yüklü değil</string>
+    <string name="crew_install_from_play">Play\'den yüklenecek %1$d uygulama</string>
+
+    <!-- The Open tab's volunteer list. -->
+    <string name="volunteer_load_failed">Ekipler yüklenemedi</string>
+    <string name="volunteer_load_failed_body">Bağlantını kontrol edip tekrar dene</string>
+    <string name="volunteer_retry">Tekrar dene</string>
+    <string name="volunteer_none_body">Şu an hiçbir ekipte boş yer yok. Daha sonra tekrar bak.</string>
+</resources>

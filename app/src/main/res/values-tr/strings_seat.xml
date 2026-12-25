@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- P7: crews open tab, rules, taking a seat. -->
+    <string name="seat_sign_in">Giriş yap</string>
+    <string name="seat_take_seat">Ekibe katıl</string>
+    <string name="seat_waits_in">Uygulaman %1$s adlı ekipte bekliyor</string>
+    <string name="seat_waits_in_a_crew">Uygulaman bir ekipte bekliyor</string>
+    <string name="seat_not_enough_for_seat">Ekibe katılmaya tix\'in yetmiyor</string>
+    <string name="seat_copied">Kopyalandı</string>
+
+    <!-- Open tab, under the crew's name. -->
+    <string name="seat_estimate_none">Başlama tahmini henüz yok</string>
+    <string name="seat_estimate_tonight">Muhtemelen bu gece başlar</string>
+    <string name="seat_estimate_tomorrow_night">Muhtemelen yarın gece başlar</string>
+    <plurals name="seat_estimate_days">
+        <item quantity="one">Muhtemelen %1$d güne kadar başlar</item>
+        <item quantity="other">Muhtemelen %1$d güne kadar başlar</item>
+    </plurals>
+    <plurals name="seat_estimate_weeks">
+        <item quantity="one">Muhtemelen %1$d haftaya kadar başlar</item>
+        <item quantity="other">Muhtemelen %1$d haftaya kadar başlar</item>
+    </plurals>
+    <string name="seat_estimate_month">Muhtemelen bir aydan uzun sürer</string>
+    <string name="seat_seats_none">Boş yer yok</string>
+    <plurals name="seat_seats_left">
+        <item quantity="one">%1$d boş yer</item>
+        <item quantity="other">%1$d/%2$d yer boş</item>
+    </plurals>
+    <string name="seat_open_seats_after_name">%2$s, %1$s</string>
+
+    <!-- Open tab, steps before joining. -->
+    <string name="seat_step_group">Testçi grubuna katıl</string>
+    <string name="seat_step_app">Kapalı testteki bir uygulamanı ekle</string>
+    <string name="seat_step_app_next">Uygulama ekle</string>
+    <plurals name="seat_step_tix">
+        <item quantity="one">%1$d tix\'in olsun</item>
+        <item quantity="other">%1$d tix\'in olsun</item>
+    </plurals>
+    <string name="seat_step_tix_next">Circle\'da tix kazan</string>
+    <string name="seat_join_before">Katılmadan önce</string>
+    <plurals name="seat_join_steps">
+        <item quantity="one">Katılmadan önce %1$d adım var</item>
+        <item quantity="other">Katılmadan önce %1$d adım var</item>
+    </plurals>
+    <string name="seat_join_next">[b]Sırada: [/b]%1$s</string>
+    <string name="seat_join_line_sign_in">Uygulama test ederken kullandığın Google hesabını kullan.</string>
+    <string name="seat_join_line_group">Hesabın gruba katılır, böylece ekibindeki diğer uygulamaları Play\'den yükleyebilirsin.</string>
+    <string name="seat_join_line_app">Test edilmesini istediğin uygulamayı telefonundan veya Play\'den ekle. Kapalı testte olmalı.</string>
+    <string name="seat_join_line_tix">Ekipte bir yer [b]%1$s[/b]. Sende [b]%2$d[/b] var. Kalanını Circle\'da uygulamalara geri bildirim yazarak kazan.</string>
+    <string name="seat_open_first_night">İlk gününden önce</string>
+    <string name="seat_open_allow_line">Kullanım erişimi ve sayaç için izin ver</string>
+    <string name="seat_open_allow">İzin ver</string>
+    <string name="seat_open_in_crew">Bu ekiptesin</string>
+    <string name="seat_open_in_lobby">Lobide gör</string>
+    <string name="seat_open_another_later">Ekip dolunca yeni bir yer alabilirsin</string>
+    <string name="seat_open_waiting">Uygulaman bekliyor</string>
+    <string name="seat_take_seat_start">Katıl ve yeni ekip başlat</string>
+    <string name="seat_open_no_crew">Dolmakta olan ekip yok</string>
+    <string name="seat_open_new_crew">Katılınca yeni bir ekip başlar</string>
+    <string name="seat_terms_info_alt">Bilgi</string>
+    <plurals name="seat_terms_cost">
+        <item quantity="one">[i]Ekipte bir yer [b]%1$d tix[/b]. Şu durumlarda %1$d tix\'in tamamı geri gelir:</item>
+        <item quantity="other">[i]Ekipte bir yer [b]%1$d tix[/b]. Şu durumlarda %1$d tix\'in tamamı geri gelir:</item>
+    </plurals>
+    <string name="seat_terms_leave">[b]Erken ayrılırsan:[/b] ekip dolmadan uygulamanı çıkar.</string>
+    <string name="seat_terms_finish">[b]Turu tamamlarsan:[/b] tur bitene kadar listendeki her uygulamayı her gün aç.</string>
+    <plurals name="seat_terms_start">
+        <item quantity="one">[b]Başlangıç:[/b] %1$d uygulamanın hepsi kontrolden geçince tur, senin saatinle gece yarısı başlar.</item>
+        <item quantity="other">[b]Başlangıç:[/b] %1$d uygulamanın hepsi kontrolden geçince tur, senin saatinle gece yarısı başlar.</item>
+    </plurals>
+    <string name="seat_guide_what">Ekip nedir</string>
+    <plurals name="seat_guide_developers">
+        <item quantity="one">%1$d geliştirici</item>
+        <item quantity="other">%1$d geliştirici</item>
+    </plurals>
+    <string name="seat_guide_story">[b]%1$s[/b] uygulamasını ekler ve [b]%2$s boyunca her gün[/b] birbirinin uygulamasını açar. Herkes gerçek telefonlarda gerçek testçiler kazanır.</string>
+    <plurals name="seat_guide_testers">
+        <item quantity="one">%1$d testçi</item>
+        <item quantity="other">%1$d testçi</item>
+    </plurals>
+    <string name="seat_guide_google">Google, üretimden önce %2$s boyunca %1$s istiyor. Ekip %3$d kişi olduğu için bir iki kişi ayrılsa da yeter.</string>
+    <string name="seat_guide_how">Nasıl işliyor</string>
+    <string name="seat_guide_fill">Ekip dolsun</string>
+    <string name="seat_guide_fill_line">%1$d kişi tamamlanana kadar lobide bekle</string>
+    <string name="seat_guide_install">Diğer %1$d uygulamayı yükle</string>
+    <string name="seat_guide_install_line">Ekip dolarken, Play\'den</string>
+    <string name="seat_guide_open">Her gün aç</string>
+    <plurals name="seat_seconds">
+        <item quantity="one">%1$d saniye</item>
+        <item quantity="other">%1$d saniye</item>
+    </plurals>
+    <string name="seat_guide_open_line">%2$s boyunca, her biri %1$s</string>
+    <string name="seat_guide_apply">Üretime başvur</string>
+    <string name="seat_guide_apply_line">Uygulamanın testçileri hazır</string>
+    <string name="seat_rules_heading">Kurallar</string>
+    <plurals name="seat_fact_apps">
+        <item quantity="one">uygulama</item>
+        <item quantity="other">uygulama</item>
+    </plurals>
+    <string name="seat_fact_apps_label">bir ekipte</string>
+    <plurals name="seat_fact_nights">
+        <item quantity="one">gün</item>
+        <item quantity="other">gün</item>
+    </plurals>
+    <string name="seat_fact_nights_label">senin saatinle</string>
+    <plurals name="seat_fact_tix">
+        <item quantity="one">tix</item>
+        <item quantity="other">tix</item>
+    </plurals>
+    <string name="seat_fact_tix_label">bir yer</string>
+    <string name="seat_fact_seconds">sn</string>
+    <string name="seat_fact_seconds_label">her uygulama, her gün</string>
+    <string name="seat_fact_feedback_label">Play\'de geri bildirim için</string>
+    <plurals name="seat_fact_misses">
+        <item quantity="one">gün</item>
+        <item quantity="other">gün</item>
+    </plurals>
+    <string name="seat_fact_misses_label">üst üste kaçırırsan çıkarsın</string>
+    <string name="seat_rules_less">Daha az göster</string>
+    <string name="seat_rules_all">Tüm kurallar</string>
+    <string name="seat_rules_run">Tur</string>
+    <plurals name="seat_rule_starts">
+        <item quantity="one">[b]%1$d[/b] uygulamanın hepsi kontrolden geçtikten sonra, her üyenin ilk gece yarısında başlar. Her gün senin saatinle gece yarısından gece yarısına sürer.</item>
+        <item quantity="other">[b]%1$d[/b] uygulamanın hepsi kontrolden geçtikten sonra, her üyenin ilk gece yarısında başlar. Her gün senin saatinle gece yarısından gece yarısına sürer.</item>
+    </plurals>
+    <string name="seat_rule_sent_back">Bir uygulama geri gönderilirse ekip yeniden dolmayı bekler.</string>
+    <string name="seat_rules_night">Her gün</string>
+    <plurals name="seat_rule_open">
+        <item quantity="one">Her uygulama [b]%1$d[/b] saniye açık kalır. [b]%2$d[/b] saniye ekranda kalır ve görüntüsü alınırsa sayılır.</item>
+        <item quantity="other">Her uygulama [b]%1$d[/b] saniye açık kalır. [b]%2$d[/b] saniye ekranda kalır ve görüntüsü alınırsa sayılır.</item>
+    </plurals>
+    <string name="seat_rule_play_only">Sadece Google Play\'den yüklenenler sayılır. Başka yerden alınan kopya sayılmaz.</string>
+    <plurals name="seat_rule_old_version">
+        <item quantity="one">Sahibi güncelleme yayınladıktan [b]%1$d[/b] saat sonra eski sürüm sayılmaz.</item>
+        <item quantity="other">Sahibi güncelleme yayınladıktan [b]%1$d[/b] saat sonra eski sürüm sayılmaz.</item>
+    </plurals>
+    <string name="seat_rule_feedback">Her uygulama için en geç [b]%1$d[/b]. gün Play\'de özel geri bildirim gönder, yoksa o uygulamayı açman sayılmaz.</string>
+    <string name="seat_rules_missed">Kaçırılan günler</string>
+    <plurals name="seat_rule_missed_day">
+        <item quantity="one">Sadece o gün açman gereken uygulamalar sayılır. Bunlardan [b]%1$d[/b] veya daha fazlasını açmazsan ya da hiçbirini açmazsan o günü kaçırmış olursun.</item>
+        <item quantity="other">Sadece o gün açman gereken uygulamalar sayılır. Bunlardan [b]%1$d[/b] veya daha fazlasını açmazsan ya da hiçbirini açmazsan o günü kaçırmış olursun.</item>
+    </plurals>
+    <plurals name="seat_rule_warning">
+        <item quantity="one">Kaçırdığın [b]bir[/b] gün uyarıdır. Üst üste [b]%1$d[/b] gün kaçırırsan uygulaman turdan çıkar.</item>
+        <item quantity="other">Kaçırdığın [b]bir[/b] gün uyarıdır. Üst üste [b]%1$d[/b] gün kaçırırsan uygulaman turdan çıkar.</item>
+    </plurals>
+    <plurals name="seat_rules_tix">
+        <item quantity="one">%1$d tix\'in</item>
+        <item quantity="other">%1$d tix\'in</item>
+    </plurals>
+    <string name="seat_rule_back_leave">Ekip dolarken ayrılırsan hepsi geri gelir.</string>
+    <plurals name="seat_rule_back_reports">
+        <item quantity="one">Tur başlamadan [b]%1$d[/b] üye uygulamanı yükleyemezse hepsi geri gelir.</item>
+        <item quantity="other">Tur başlamadan [b]%1$d[/b] üye uygulamanı yükleyemezse hepsi geri gelir.</item>
+    </plurals>
+    <string name="seat_rule_back_check">Play kontrolü başarısız olursa veya Play kontrol edemeden ekip başlarsa hepsi geri gelir.</string>
+    <string name="seat_rule_back_team">TestTrack yönetimi uygulamanı turdan önce çıkarırsa hepsi geri gelir.</string>
+    <string name="seat_rule_back_finish">Sonuna kadar her gün listendeki her uygulamayı açarsan hepsi geri gelir.</string>
+    <string name="seat_rule_kept">Aksi halde geri gelmez. Tek bir günde listendeki tek bir uygulamayı açmaman bile yeter.</string>
+    <string name="seat_crews_not_loaded">Ekipler yüklenemedi</string>
+
+    <!-- Report dialog. -->
+    <string name="seat_report_title_install">%1$s uygulaması yüklenmedi mi?</string>
+    <string name="seat_report_title">%1$s için sorun bildirilsin mi?</string>
+    <string name="seat_report_unnamed">%1$s yazdıklarını görür, adını görmez.</string>
+    <string name="seat_report_two_members">İki üye aynı şeyi söylerse uygulama düzeltilmek üzere geri gönderilir.</string>
+    <string name="seat_report_volunteer_night">Bugün bunu açman gerekmiyor ama en az bir uygulama aç, yoksa çıkarsın.</string>
+    <string name="seat_report_night_off">Açamıyorsan bugün aleyhine sayılmaz.</string>
+    <plurals name="seat_report_sends_back">
+        <item quantity="one">%1$d kişi sorun bildirirse uygulama düzeltilmek üzere geri gönderilir. Tur başladığında hâlâ çalışmıyorsa o gün bildir.</item>
+        <item quantity="other">%1$d kişi sorun bildirirse uygulama düzeltilmek üzere geri gönderilir. Tur başladığında hâlâ çalışmıyorsa o gün bildir.</item>
+    </plurals>
+    <plurals name="seat_report_volunteer_limit">
+        <item quantity="one">Bir günde %1$d uygulamadan fazlası için sorun bildirirsen tix verilmez.</item>
+        <item quantity="other">Bir günde %1$d uygulamadan fazlası için sorun bildirirsen tix verilmez.</item>
+    </plurals>
+    <string name="seat_report_send">Gönder</string>
+    <string name="seat_report_confirm">Bildir</string>
+    <string name="seat_report_reason">Sorun ne</string>
+    <string name="seat_report_details">Ayrıntılar</string>
+    <string name="seat_report_details_hint">Düzeltmelerine yardımcı olacak her şey</string>
+    <string name="seat_report_optional">İsteğe bağlı</string>
+
+    <!-- Run tab. -->
+    <string name="seat_run_signed_out_title">Bugünkü uygulamalar için giriş yap</string>
+    <string name="seat_run_signed_out_line">Bir ekibe katıl, on dört günlük test burada başlasın, gün gün ilerlesin.</string>
+    <string name="seat_run_none_title">Süren tur yok</string>
+    <string name="seat_run_none_line">Ekibin dolduğu günün gece yarısında tur başlar, açman gerekenler burada görünür.</string>
+    <string name="seat_run_yours">Turların</string>
+
+    <!-- Lobby tab. -->
+    <string name="seat_lobby_signed_out_title">Ekibini görmek için giriş yap</string>
+    <string name="seat_lobby_signed_out_line">Katıldığın ekip, on beş uygulama tamamlanana kadar burada bekler.</string>
+    <string name="seat_lobby_none_title">Başlamayı bekleyen ekip yok</string>
+    <string name="seat_lobby_none_line">Açık ekibe bir uygulama ekle, ekip dolana kadar burada beklesin.</string>
+    <string name="seat_lobby_again">Tekrar uygulama ekle</string>
+
+    <!-- Record tab. -->
+    <string name="seat_record_signed_out_title">Test geçmişin için giriş yap</string>
+    <string name="seat_record_signed_out_line">Bir ekip son günü bitince buraya gelir ve kalıcı olarak durur.</string>
+    <string name="seat_record_not_loaded">Geçmişin yüklenemedi</string>
+    <string name="seat_record_none_title">Henüz biten yok</string>
+    <string name="seat_record_none_line">Bir ekip son günü bitince buraya gelir ve kalır.</string>
+    <string name="seat_record_see_open">Açık ekipleri gör</string>
+    <string name="seat_record_volunteering">Gönüllülük</string>
+
+    <!-- App picking sheet. -->
+    <string name="seat_sheet_title">Hangi uygulama katılsın?</string>
+    <string name="seat_sheet_getting">Uygulamaların getiriliyor.</string>
+    <string name="seat_sheet_load_failed">Uygulama listen alınamadı.</string>
+    <string name="seat_sheet_no_apps">Henüz uygulama eklemedin.</string>
+    <string name="seat_sheet_in_crew">%1$s adlı ekibe katıl</string>
+    <string name="seat_sheet_new_crew">Yeni ekip başlat</string>
+    <string name="seat_sheet_offline">Bağlantını kontrol edip tekrar dene.</string>
+    <string name="seat_sheet_add_first">Test edilmesini istediğin uygulamayı ekle. Play\'de kapalı testte olmalı.</string>
+    <string name="seat_sheet_blocked">Şu an katılamaz</string>
+    <string name="seat_sheet_add_new">Yeni uygulama ekle</string>
+
+    <!-- Take a seat page. -->
+    <string name="seat_page_title">Ekibe katıl</string>
+    <string name="seat_page_app_failed">Uygulama bilgilerin alınamadı</string>
+    <string name="seat_page_loading">Katılım sayfası açılıyor</string>
+    <string name="seat_head_rename">Ekibin gördüğü adı değiştir</string>
+    <string name="seat_head_save">Adı kaydet</string>
+    <string name="seat_details_heading">Yer ayrıntıları</string>
+    <plurals name="seat_details_short">
+        <item quantity="one">%1$d tix eksik</item>
+        <item quantity="other">%1$d tix eksik</item>
+    </plurals>
+    <string name="seat_details_not_enough">Tix yetmiyor</string>
+    <string name="seat_details_refused">Ekibe katılınamadı</string>
+    <string name="seat_details_wait_next">O ekip dolunca yeni bir yer alabilirsin.</string>
+    <string name="seat_details_open_crew">Ekibi aç</string>
+    <string name="seat_details_held">%1$s uygulamasının %2$s adlı ekibe geri alınmasını istedin. TestTrack yönetimi yanıt verince yeni bir yer alabilirsin.</string>
+    <string name="seat_details_group_added">Testçi grubu eklendi</string>
+    <string name="seat_details_group_seen">Play uygulamanı gruba gösteriyor</string>
+    <string name="seat_take_seat_in">%1$s adlı ekibe katıl</string>
+    <plurals name="seat_price_title">
+        <item quantity="one">Ekipte bir yer %1$d tix</item>
+        <item quantity="other">Ekipte bir yer %1$d tix</item>
+    </plurals>
+    <plurals name="seat_price_have">
+        <item quantity="one">%1$d tix\'in var</item>
+        <item quantity="other">%1$d tix\'in var</item>
+    </plurals>
+    <string name="seat_price_have_short">Sende %1$s var, %2$d eksik</string>
+    <string name="seat_price_open_circle">Circle\'ı aç</string>
+    <plurals name="seat_price_back">
+        <item quantity="one">Ekip dolarken uygulamanı çıkarırsan veya sonuna kadar her gün tüm uygulamaları açarsan [b]%1$d tix[/b] tamamen geri gelir.</item>
+        <item quantity="other">Ekip dolarken uygulamanı çıkarırsan veya sonuna kadar her gün tüm uygulamaları açarsan [b]%1$d tix[/b] tamamen geri gelir.</item>
+    </plurals>
+    <string name="seat_price_open_others">Diğer %1$s için %2$s boyunca her gün sen açarsın, onlar da seninkini açar.</string>
+    <plurals name="seat_price_other_apps">
+        <item quantity="one">[b]%1$d[/b] uygulama</item>
+        <item quantity="other">[b]%1$d[/b] uygulama</item>
+    </plurals>
+    <plurals name="seat_price_days">
+        <item quantity="one">[b]%1$d[/b] gün</item>
+        <item quantity="other">[b]%1$d[/b] gün</item>
+    </plurals>
+    <plurals name="seat_price_nightly">
+        <item quantity="one">Yani her gün [b]%1$d[/b] uygulama açarsın.</item>
+        <item quantity="other">Yani her gün [b]%1$d[/b] uygulama açarsın.</item>
+    </plurals>
+
+    <!-- Why an app cannot take a seat. -->
+    <string name="seat_block_live">Play\'de yayında, katılamaz</string>
+    <string name="seat_block_waits">%1$s adlı ekipte bekliyor</string>
+    <string name="seat_block_waits_own">Kendi ekibinde bekliyor</string>
+    <string name="seat_block_appeal">%1$s ekibinden çıktı, geri alma bekleniyor</string>
+    <string name="seat_block_appeal_own">Ekibinden çıktı, geri alma bekleniyor</string>
+
+    <!-- What an app still needs. -->
+    <string name="seat_need_group">Grubu kapalı test kanalına ekle</string>
+    <string name="seat_need_ready">Katılmaya hazır</string>
+
+    <!-- Two boxes to tick. -->
+    <string name="seat_box_countries">Tüm ülkelerde kullanılabilir</string>
+    <string name="seat_box_devices">Belirli cihazlarla sınırlı değil</string>
+    <string name="seat_box_countries_why">Başka ülkelerdeki üyeler yükleyemez. İkisi bunu bildirirse yerini kaybedersin.</string>
+    <string name="seat_box_devices_why">Hariç tutulan telefonlardaki üyeler yükleyemez. İkisi bunu bildirirse yerini kaybedersin.</string>
+    <string name="seat_box_countries_how">Play Console\'da [b]Kapalı test[/b], ardından [b]Ülkeler/bölgeler[/b] bölümünü aç ve tüm ülkeleri ekle.</string>
+    <string name="seat_box_devices_how">Play Console\'da [b]Cihaz kataloğu[/b] sayfasını aç ve hariç tutulan cihazları kaldır.</string>
+
+    <!-- The one line over the button. -->
+    <string name="seat_hint_checking">Ekibin göreceği gibi Play\'de kontrol ediliyor</string>
+    <string name="seat_hint_not_shown">Play henüz gruba göstermiyor</string>
+    <string name="seat_hint_verify">Önce testçi grubunu doğrula</string>
+    <string name="seat_hint_name">Ekibin göreceği bir ad ver</string>
+    <string name="seat_hint_username">Test hesabının kullanıcı adını ekle</string>
+    <string name="seat_hint_password">Test hesabının şifresini ekle</string>
+    <plurals name="seat_hint_more_tix">
+        <item quantity="one">%1$d tix daha gerekiyor</item>
+        <item quantity="other">%1$d tix daha gerekiyor</item>
+    </plurals>
+    <string name="seat_hint_appeal">Geri alma talebine yanıt gelmesini bekle</string>
+    <string name="seat_hint_boxes">İki Play Console kutusunu işaretle</string>
+    <plurals name="seat_hint_take">
+        <item quantity="one">%2$d tix\'inden %1$d tix düşülür</item>
+        <item quantity="other">%2$d tix\'inden %1$d tix düşülür</item>
+    </plurals>
+    <plurals name="seat_hint_take_balance">
+        <item quantity="one">Bakiyenden %1$d tix düşülür</item>
+        <item quantity="other">Bakiyenden %1$d tix düşülür</item>
+    </plurals>
+    <string name="seat_check_stock">Play henüz gruba göstermiyor. Yeni bir sürümün görünmesi birkaç saat sürebilir.</string>
+    <string name="seat_check_stock_at">Kontrol: %1$s. Play henüz gruba göstermiyor. Yeni bir sürümün görünmesi birkaç saat sürebilir.</string>
+    <string name="seat_ago_now">az önce</string>
+    <plurals name="seat_ago_minutes">
+        <item quantity="one">%1$d dk önce</item>
+        <item quantity="other">%1$d dk önce</item>
+    </plurals>
+    <plurals name="seat_ago_hours">
+        <item quantity="one">%1$d sa önce</item>
+        <item quantity="other">%1$d sa önce</item>
+    </plurals>
+    <plurals name="seat_ago_days">
+        <item quantity="one">%1$d gün önce</item>
+        <item quantity="other">%1$d gün önce</item>
+    </plurals>
+
+    <!-- Testers group. -->
+    <string name="seat_group_asking">Play\'e soruluyor</string>
+    <string name="seat_group_again">Tekrar kontrol et</string>
+    <string name="seat_group_verify">Play\'de doğrula</string>
+    <string name="seat_group_heading">Testçi grubu</string>
+    <string name="seat_group_not_shown">Play uygulamanı henüz gruba göstermiyor</string>
+    <string name="seat_group_how">Nasıl eklenir</string>
+    <string name="seat_group_copy_action">Testçi grubu adresini kopyala</string>
+    <string name="seat_group_address">Testçi grubu adresi</string>
+    <string name="seat_group_copy">Adresi kopyala</string>
+    <string name="seat_confirm_heading">Göndermeden önce</string>
+    <string name="seat_confirm_line">İkisini de Play Console\'da ayarlarsın. Her üyenin uygulamanı yükleyebilmesi için gerekli.</string>
+
+    <!-- Sign-in details. -->
+    <string name="seat_signin_question">Uygulaman giriş istiyor mu?</string>
+    <string name="seat_signin_no">Giriş yok</string>
+    <string name="seat_signin_yes">Giriş var</string>
+    <string name="seat_signin_why">Play Console\'daki \"Oturum açma bilgileri\" bölümünün istediği gibi, ekibin kullanabileceği bir test hesabı. On dört testçi göreceği için asla kendi hesabını verme.</string>
+    <string name="seat_signin_user_field">Kullanıcı adı, e-posta veya telefon</string>
+    <string name="seat_signin_password">Şifre</string>
+    <string name="seat_signin_password_hint">Test hesabının şifresi</string>
+    <string name="seat_signin_also">Gereken başka şeyler (isteğe bağlı)</string>
+    <string name="seat_signin_also_hint">Tek kullanımlık kod veya hangi ekranın atlanacağı</string>
+    <string name="seat_signin_username">Kullanıcı</string>
+    <string name="seat_signin_copy_username">Kullanıcı adını kopyala</string>
+    <string name="seat_signin_copy_password">Şifreyi kopyala</string>
+    <string name="seat_error_no_fingerprint">Android bu telefonun kimliğini vermiyor, bu yüzden bu telefonla ekibe katılamazsın.</string>
+</resources>

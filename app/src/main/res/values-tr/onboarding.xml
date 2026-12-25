@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_brand">TestTrack</string>
+    <string name="intro_skip">Atla</string>
+    <string name="intro_next">İleri</string>
+    <string name="intro_start">TestTrack\'i keşfet</string>
+    <string name="intro_sign_in">Hesabın var mı? Giriş yap</string>
+    <string name="intro_page">Sayfa %1$d/%2$d</string>
+    <string name="intro_together_label">UYGULAMANA TESTÇİ</string>
+    <string name="intro_together_title">12 testçini ücretsiz bul</string>
+    <string name="intro_together_body">Google Play, yeni geliştiricilerden 14 gün boyunca 12 testçi istiyor. Burada sen diğer geliştiricilerin uygulamalarını test edersin, onlar da seninkini. İşin içinde para yok.</string>
+    <string name="intro_feedback_label">GERİ BİLDİRİM</string>
+    <string name="intro_feedback_title">Gerçek kullanıcılardan geri bildirim, ücretsiz</string>
+    <string name="intro_feedback_body">Gerçek insanlar uygulamanı kullanır ve sorduğun konularda Google Play\'de geri bildirim yazar. Karşılığını tix ile ödersin, parayla asla.</string>
+    <string name="intro_progress_label">BİR EKİPTE 14 GÜN</string>
+    <string name="intro_progress_title">Her gün birkaç dakika, ücretsiz</string>
+    <string name="intro_progress_body">15 kişilik ekibinde herkes 14 gün boyunca her gün birbirinin uygulamasını açar.</string>
+    <string name="intro_share_label">UYGULAMANI EKLE</string>
+    <string name="intro_share_title">Tek bağlantı yeter</string>
+    <string name="intro_share_body">Play bağlantını veya paket adını yapıştır, sonra bir ekibe katıl ya da geri bildirim iste.</string>
+    <string name="intro_explore_label">HESAP GEREKMEZ</string>
+    <string name="intro_explore_title">Önce bir göz at</string>
+    <string name="intro_explore_body">Ekipler ve geri bildirim nasıl işliyor, gör. Hesap gerekmez, ödeme yok.</string>
+</resources>

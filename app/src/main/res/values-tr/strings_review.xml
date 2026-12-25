@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- P4: the review job. -->
+
+    <!-- Page bar title and chip. -->
+    <string name="review_page_review">Yorum</string>
+    <string name="review_page_feedback">Geri bildirim</string>
+    <plurals name="review_reward_plus">
+        <item quantity="one">+%1$d tix</item>
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <plurals name="review_page_half_reward">
+        <item quantity="one">Yarı ücret, +%1$d tix</item>
+        <item quantity="other">Yarı ücret, +%1$d tix</item>
+    </plurals>
+
+    <!-- Under the app's name at the top. -->
+    <string name="review_app_offline">Çevrimdışı</string>
+    <string name="review_app_by">%1$s geliştirdi</string>
+
+    <!-- The step names. -->
+    <string name="review_step_label_install">Yükle</string>
+    <string name="review_step_label_use">Kullan</string>
+    <string name="review_step_label_leave">Google Play\'de yaz</string>
+    <string name="review_step_label_prove">Kanıtla</string>
+    <string name="review_step_label_wait">Geliştirici bekleniyor</string>
+    <string name="review_step_install">Yükle</string>
+    <string name="review_step_use">Kullan</string>
+    <string name="review_step_review">Yorum</string>
+    <string name="review_step_feedback">Geri bildirim</string>
+    <string name="review_step_prove">Kanıt</string>
+    <string name="review_progress_label">%1$d. %2$s</string>
+    <string name="review_progress_done">Adım %1$d, %2$s, tamamlandı</string>
+    <string name="review_progress_current">Adım %1$d, %2$s, şu anki</string>
+    <string name="review_progress_not_started">Adım %1$d, %2$s, başlanmadı</string>
+
+    <!-- The one big button at the foot of the page. -->
+    <string name="review_start">Başla</string>
+    <string name="review_open_google_play">Google Play\'i aç</string>
+    <string name="review_get_on_play">Play\'den yükle</string>
+    <string name="review_open_app">Uygulamayı aç</string>
+    <string name="review_review_on_play">Play\'de yorum yaz</string>
+    <string name="review_feedback_on_play">Play\'de geri bildirim gönder</string>
+    <string name="review_send_new_screenshot">Yeni görüntüyü gönder</string>
+    <string name="review_send_proof">Kanıtı gönder</string>
+    <string name="review_uploading">Görüntü gönderiliyor</string>
+    <string name="review_send_update">Güncellemeyi gönder</string>
+    <string name="review_find_another">Başka uygulama bul</string>
+    <string name="review_read_and_agree">Başlamak için oku, onayla</string>
+    <string name="review_start_again">Yeniden başla</string>
+    <string name="review_allow_usage">Kullanım erişimine izin ver</string>
+    <string name="review_try_play_again">Google Play\'i tekrar dene</string>
+    <string name="review_button_back">Dön: %1$s</string>
+    <string name="review_button_opens">Açılış: %1$s</string>
+    <string name="review_continue">Yoruma geç</string>
+    <string name="review_saving">Görüntü kaydediliyor</string>
+    <string name="review_more_about">Bununla ilgili bilgi</string>
+
+    <!-- What to do on each step: headings. -->
+    <string name="review_task_installed">Zaten yüklü</string>
+    <string name="review_task_install">Devam için yükle</string>
+    <string name="review_task_usage_access">Kullanım erişimi</string>
+    <string name="review_task_return">İkinci ziyaret</string>
+    <string name="review_task_use">Kullanım süresi</string>
+    <string name="review_task_leave">Ne yapmalısın</string>
+
+    <!-- The lines under those headings. -->
+    <string name="review_task_tap_start">Başlamak için [b]Başla[/b]\'ya dokun.</string>
+    <plurals name="review_task_tap_start_timer">
+        <item quantity="one">[b]%1$d saatlik[/b] bitirme süren için [b]Başla[/b]\'ya dokun.</item>
+        <item quantity="other">[b]%1$d saatlik[/b] bitirme süren için [b]Başla[/b]\'ya dokun.</item>
+    </plurals>
+    <string name="review_task_install_play">[b]Google Play[/b] sürümünü yükle. İlerlemen kayıtlı.</string>
+    <string name="review_task_leave_private">[b]Google Play[/b]\'de [b]özel geri bildirim[/b] yaz.</string>
+    <string name="review_task_leave_review">[b]Google Play[/b]\'de [b]5 yıldız ver ve yorum yaz[/b].</string>
+    <string name="review_task_leave_rating">[b]Google Play[/b]\'de [b]5 yıldız[/b] ver.</string>
+    <string name="review_task_capture">Buraya dönmeden önce [b]yazdığının görüntüsünü al[/b].</string>
+    <string name="review_task_enable">Android\'in \"Kullanım erişimi\" ayarında [b]TestTrack\'i etkinleştir[/b].</string>
+    <string name="review_task_usage_done">[b]Süre tamam[/b]. İlerlemen kontrol ediliyor.</string>
+    <string name="review_task_foreground">Uygulamayı [b]ön planda[/b] açık tut.</string>
+
+    <!-- The bar that counts app use. -->
+    <string name="review_usage_used">[b]%1$s[/b] kullanıldı</string>
+    <string name="review_usage_left">[b]%1$s[/b] kaldı</string>
+    <string name="review_usage_required">%1$s uygulama kullanımı gerekli</string>
+    <string name="review_usage_a11y">Uygulama kullanımı: %1$s kullanıldı, %2$s kaldı</string>
+    <plurals name="review_seconds">
+        <item quantity="one">%1$d saniye</item>
+        <item quantity="other">%1$d saniye</item>
+    </plurals>
+    <plurals name="review_minutes">
+        <item quantity="one">%1$d dakika</item>
+        <item quantity="other">%1$d dakika</item>
+    </plurals>
+    <string name="review_minutes_seconds">%1$d dk %2$d sn</string>
+
+    <!-- Waiting for the second visit. -->
+    <string name="review_return_come_back_in">Dönmene kalan</string>
+    <string name="review_return_opens_in">Yoruma kalan</string>
+    <string name="review_return_both">İki ziyaret de tamam</string>
+    <string name="review_return_ready">İkinci ziyaret zamanı</string>
+    <string name="review_return_needed">İkinci ziyaret gerekli</string>
+    <string name="review_return_value_ready">Hazır</string>
+    <string name="review_return_value_now">Şimdi</string>
+    <string name="review_return_value_later">Sonra</string>
+    <string name="review_return_value_another_day">Başka gün</string>
+    <string name="review_time_h_m">%1$d sa %2$d dk</string>
+    <string name="review_time_m_s">%1$d dk %2$d sn</string>
+    <string name="review_time_s">%1$d sn</string>
+    <string name="review_time_tile_a11y">%1$s %2$s</string>
+    <string name="review_return_from">Başlangıç: %1$s</string>
+    <string name="review_return_opens">Açılış: %1$s</string>
+    <string name="review_return_done">İki ziyaret de tamam. [b]Uygulamayı daha kullanman gerekmiyor[/b].</string>
+    <plurals name="review_return_use_minutes">
+        <item quantity="one">Uygulamayı aç ve [b]%1$d dakika daha[/b] kullan.</item>
+        <item quantity="other">Uygulamayı aç ve [b]%1$d dakika daha[/b] kullan.</item>
+    </plurals>
+    <string name="review_return_then_use">Sonra uygulamayı [b]%1$s[/b] kullan. Yorum adımı ilk ziyaretinden [b]%2$s[/b] sonra açılır.</string>
+    <plurals name="review_more_minutes">
+        <item quantity="one">%1$d dakika daha</item>
+        <item quantity="other">%1$d dakika daha</item>
+    </plurals>
+    <plurals name="review_hours">
+        <item quantity="one">%1$d saat</item>
+        <item quantity="other">%1$d saat</item>
+    </plurals>
+    <string name="review_return_today">İkinci ziyaretin sayılması için [b]uygulamayı bugün tekrar aç[/b].</string>
+    <string name="review_return_timer">[b]Süre dolunca[/b] uygulamayı tekrar aç.</string>
+
+    <!-- Before you start. -->
+    <string name="review_rules_title">Başlamadan önce</string>
+    <plurals name="review_rules_hold">
+        <item quantity="one">[b]%1$d saat[/b] içinde Google Play\'den yükle.</item>
+        <item quantity="other">[b]%1$d saat[/b] içinde Google Play\'den yükle.</item>
+    </plurals>
+    <plurals name="review_rules_use">
+        <item quantity="one">Uygulamayı en az [b]%1$d dakika[/b] kullan.</item>
+        <item quantity="other">Uygulamayı en az [b]%1$d dakika[/b] kullan.</item>
+    </plurals>
+    <string name="review_rules_come_back">[b]%1$s[/b] sonra dönüp [b]%2$s[/b] kullan.</string>
+    <plurals name="review_minutes_more">
+        <item quantity="one">%1$d dakika daha</item>
+        <item quantity="other">%1$d dakika daha</item>
+    </plurals>
+    <plurals name="review_rules_another_day">
+        <item quantity="one">En az [b]%1$d saat[/b] sonra, [b]başka bir gün[/b] dön.</item>
+        <item quantity="other">En az [b]%1$d saat[/b] sonra, [b]başka bir gün[/b] dön.</item>
+    </plurals>
+    <string name="review_rules_half">Play\'de yorum kutusu yok mu? Buradan gönderilen geri bildirim [b]yarı ücret[/b] kazandırır.</string>
+    <string name="review_rules_half_title">Play\'de yorum kutusu yok</string>
+    <plurals name="review_rules_after_open">
+        <item quantity="one">[b]%1$d saat[/b] sonra Play\'de [b]5 yıldızlı yorum[/b] yaz.</item>
+        <item quantity="other">[b]%1$d saat[/b] sonra Play\'de [b]5 yıldızlı yorum[/b] yaz.</item>
+    </plurals>
+    <string name="review_rules_give_review">Play\'de [b]5 yıldızlı yorum[/b] yaz.</string>
+    <string name="review_rules_private">[b]Geliştiriciye[/b] işe yarar [b]özel geri bildirim[/b] gönder.</string>
+    <plurals name="review_rules_send_days">
+        <item quantity="one">İlk kullanımından sonra [b]%1$d gün[/b] içinde ekran görüntüsü gönder.</item>
+        <item quantity="other">İlk kullanımından sonra [b]%1$d gün[/b] içinde ekran görüntüsü gönder.</item>
+    </plurals>
+    <plurals name="review_rules_send_hours">
+        <item quantity="one">Yükledikten sonra [b]%1$d saat[/b] içinde ekran görüntüsü gönder.</item>
+        <item quantity="other">Yükledikten sonra [b]%1$d saat[/b] içinde ekran görüntüsü gönder.</item>
+    </plurals>
+    <string name="review_rules_keep">Sonraki kontrole kadar uygulamayı silme.</string>
+    <plurals name="review_rules_earn">
+        <item quantity="one">Onaylanınca [b]%1$d tix[/b] kazan.</item>
+        <item quantity="other">Onaylanınca [b]%1$d tix[/b] kazan.</item>
+    </plurals>
+    <plurals name="review_rules_lost">
+        <item quantity="one">İtirazı kaybedersen: [b]ücret yok[/b], en fazla [b]%1$d tix[/b] kesilir.</item>
+        <item quantity="other">İtirazı kaybedersen: [b]ücret yok[/b], en fazla [b]%1$d tix[/b] kesilir.</item>
+    </plurals>
+    <plurals name="review_dispute_note">
+        <item quantity="one">[b]İtirazı kaybedersen:[/b] [b]Ücret yok[/b]; en fazla [b]%1$d tix[/b] kesilir.</item>
+        <item quantity="other">[b]İtirazı kaybedersen:[/b] [b]Ücret yok[/b]; en fazla [b]%1$d tix[/b] kesilir.</item>
+    </plurals>
+    <string name="review_rules_agree">Kuralları ve bu isteği kabul ediyorum.</string>
+
+    <!-- The hour's hold. -->
+    <string name="review_slot_full_title">Şu an dolu</string>
+    <string name="review_slot_full_body">Bir saat içinde yer açılabilir. [b]Henüz yükleme.[/b]</string>
+    <string name="review_slot_held_title">Yerin ayrıldı</string>
+    <string name="review_slot_install_by_label">Son yükleme</string>
+    <string name="review_slot_install_body">Saat [b]%1$s[/b] olmadan yükle, yoksa yer başkalarına açılır.</string>
+    <string name="review_slot_none_title">Yer kalmadı</string>
+    <string name="review_slot_taken_after">Bir saatin dolduktan sonra tüm yerler doldu.</string>
+    <string name="review_slot_taken">Tüm yerler dolu.</string>
+    <string name="review_slot_try_again_at">Tekrar dene: %1$s</string>
+    <string name="review_slot_try_again_tomorrow">Yarın tekrar dene</string>
+    <string name="review_slot_twice_tomorrow">Bunu iki kez başlatıp yüklemedin. Yarın tekrar dene ya da başka bir uygulama seç.</string>
+    <string name="review_slot_twice_meanwhile">Bunu iki kez başlatıp yüklemedin. Bu arada başka bir uygulama seç.</string>
+    <string name="review_slot_installed_yours">[a]Yüklendi.[/a] [b]Yer senin.[/b]</string>
+    <string name="review_slot_yours">[b]Yer senin.[/b]</string>
+    <string name="review_hour_up_title">Bir saatin doldu</string>
+    <string name="review_hour_up_body">Boş yer kaldıysa yeniden başlayıp al.</string>
+    <string name="review_holdcap_title">Önce birini yükle</string>
+    <string name="review_holdcap_install_by">Son yükleme: %1$s</string>
+
+    <!-- Giving a review up. -->
+    <string name="review_giveup_title">Bu geri bildirimden vazgeçilsin mi?</string>
+    <string name="review_giveup_confirm">Vazgeçiyorum</string>
+    <string name="review_giveup_released">Yerin boşalır ve ücret verilmez.</string>
+    <string name="review_giveup_slot_opens">Yerin başkalarına açılır. Aleyhine bir şey sayılmaz.</string>
+    <string name="review_giveup_nothing">Aleyhine bir şey sayılmaz.</string>
+    <string name="review_help_update_cancel_ask">Fikrin mi değişti?</string>
+    <string name="review_help_update_cancel">Gönderdiğim kalsın</string>
+    <string name="review_help_update_ask_live">Yorum henüz görünmüyor mu?</string>
+    <string name="review_help_update_ask">Yanlış görüntü mü?</string>
+    <string name="review_help_update">Güncelleme gönder</string>
+    <string name="review_help_drop_ask_held">Beklemek istemiyor musun?</string>
+    <string name="review_help_drop_ask">Hâlâ yüklenmiyor mu?</string>
+    <string name="review_help_drop">Bırak</string>
+    <string name="review_help_giveup_ask">Bitiremiyor musun?</string>
+    <string name="review_help_giveup">Vazgeç</string>
+
+    <!-- A review over without being sent. -->
+    <string name="review_end_given_up">Bırakıldı</string>
+    <string name="review_end_ran_out">Süresi doldu</string>
+    <string name="review_closed_title">İstek kapatıldı</string>
+    <string name="review_closed_used">%1$s uygulamasının isteği artık açık değil. [b]Aleyhine bir şey sayılmaz[/b].</string>
+    <string name="review_closed_unused">%1$s uygulamasının isteği artık açık değil. Yüklemene gerek yok. [b]Aleyhine bir şey sayılmaz[/b].</string>
+    <string name="review_end_you_gave_up">Sen vazgeçtin</string>
+    <plurals name="review_end_not_sent_days">
+        <item quantity="one">İlk ziyaretinden sonra %1$d gün içinde gönderilmedi</item>
+        <item quantity="other">İlk ziyaretinden sonra %1$d gün içinde gönderilmedi</item>
+    </plurals>
+    <string name="review_end_not_finished_three">Üç gün içinde bitirilmedi</string>
+    <string name="review_end_not_finished_day">Bir gün içinde bitirilmedi</string>
+    <string name="review_end_slot_back">Yer başkalarına açıldı</string>
+    <string name="review_not_paid">Ödenmedi</string>
+
+    <!-- What happened to a review. -->
+    <string name="review_outcome_reported">Geliştiriciye yüklenmediğini bildirdin. Aleyhine bir şey sayılmaz, yer geri verildi.</string>
+    <string name="review_outcome_request_removed">İstek kaldırıldı, bu yüzden geri bildirimin durdu. Aleyhine bir şey sayılmaz.</string>
+    <string name="review_outcome_member_removed">Geliştiricinin hesabı silindi, bu yüzden geri bildirimin durdu. Aleyhine bir şey sayılmaz.</string>
+    <string name="review_outcome_team">TestTrack yönetimi bu geri bildirimi durdurdu. Aleyhine bir şey sayılmaz.</string>
+    <string name="review_outcome_gave_up">Bundan vazgeçtin. Yer başkasına geçti.</string>
+    <string name="review_outcome_submitted_live">Karar geliştiricide, istediği zaman onaylayabilir. Yanıt vermezse uygulamayı silme: bir gün sonra kontrol edip sana ödeme yaparız.</string>
+    <string name="review_outcome_submitted">Karar geliştiricide. Bir günü var, sonra kendiliğinden onaylanır.</string>
+    <string name="review_outcome_approved_live">Onaylandı. Tix senin. Yorumunun Google Play\'de sayılması için uygulamayı birkaç gün daha tut.</string>
+    <string name="review_outcome_approved">Onaylandı. Tix senin.</string>
+    <string name="review_outcome_disputed">Geliştirici reddetti. Bir kez itiraz edebilirsin, sonra TestTrack yönetimi karar verir.</string>
+    <string name="review_outcome_rejected">TestTrack yönetimi geliştiriciyi haklı buldu. Ödeme yapılmadı.</string>
+    <plurals name="review_outcome_expired_visit">
+        <item quantity="one">İlk ziyaretinden sonra %1$d gün içinde gönderilmedi, yer geri verildi.</item>
+        <item quantity="other">İlk ziyaretinden sonra %1$d gün içinde gönderilmedi, yer geri verildi.</item>
+    </plurals>
+    <string name="review_outcome_expired_live">Üç gün boyunca bitirilmedi, yer geri verildi.</string>
+    <string name="review_outcome_expired">Bir gün boyunca bitirilmedi, yer geri verildi.</string>
+
+    <!-- Under a sent or refused review. -->
+    <string name="review_wait_left">%1$s. Sonra TestTrack yönetimi karar verir.</string>
+    <string name="review_wait_once">Bir kez itiraz edebilirsin. Sonra TestTrack yönetimi karar verir.</string>
+    <string name="review_wait_answer_in">İtirazın ulaştı. Sonucu sana bildireceğiz.</string>
+    <string name="review_wait_time_over">İtiraz süresi doldu. Sonucu sana bildireceğiz.</string>
+    <string name="review_wait_keep">Uygulamayı silme. Yanıt vermezlerse bir gün sonra kontrol edip sana ödeme yaparız.</string>
+    <plurals name="review_wait_tix_once">
+        <item quantity="one">Onaylanınca %1$d tix.</item>
+        <item quantity="other">Onaylanınca %1$d tix.</item>
+    </plurals>
+    <string name="review_answer_button">İtiraz et</string>
+    <string name="review_done">Tamam</string>
+    <string name="review_failed_title">Bu geri bildirim açılamıyor</string>
+
+    <!-- A sent review, shown as a chat thread. -->
+    <string name="review_thread_first">İlk ekran görüntüsü</string>
+    <string name="review_thread_first_sent">İlk ekran görüntüsü, gönderildi</string>
+    <string name="review_thread_first_sent_at">İlk ekran görüntüsü, gönderildi: %1$s</string>
+    <string name="review_thread_updated">Güncellendi, gönderildi</string>
+    <string name="review_thread_updated_at">Güncellendi, gönderildi: %1$s</string>
+    <string name="review_thread_new">Yeni, gönderildi</string>
+    <string name="review_thread_new_at">Yeni, gönderildi: %1$s</string>
+    <string name="review_thread_sent">Gönderildi</string>
+    <string name="review_thread_sent_at">Gönderildi: %1$s</string>
+    <plurals name="review_thread_stake">
+        <item quantity="one">Yönetim geliştiriciyi haklı bulursa ödeme almazsın ve en fazla [b]%1$d tix[/b] kaybedersin.</item>
+        <item quantity="other">Yönetim geliştiriciyi haklı bulursa ödeme almazsın ve en fazla [b]%1$d tix[/b] kaybedersin.</item>
+    </plurals>
+    <string name="review_thread_refused">Reddedildi</string>
+    <string name="review_thread_refused_answer">Reddedildi. Bir kez itiraz edebilirsin</string>
+    <string name="review_thread_next_title">Sırada ne var</string>
+    <string name="review_thread_deciding">TestTrack yönetimi karar veriyor</string>
+    <plurals name="review_thread_approved">
+        <item quantity="one">Onaylandı, [b]+%1$d tix[/b]</item>
+        <item quantity="other">Onaylandı, [b]+%1$d tix[/b]</item>
+    </plurals>
+    <string name="review_thread_keep">Uygulamayı birkaç gün daha tut</string>
+    <string name="review_thread_keep_more">Yorumun Google Play\'de sayılsın diye.</string>
+    <string name="review_thread_keep_title">Neden tutmalısın</string>
+    <string name="review_thread_no_new_shot">Zamanında yeni ekran görüntüsü gelmedi, bu yüzden ödenmedi.</string>
+    <plurals name="review_thread_fee">
+        <item quantity="one">TestTrack yönetimi geliştiriciyi haklı buldu. Kesinti en fazla [b]%1$d tix[/b].</item>
+        <item quantity="other">TestTrack yönetimi geliştiriciyi haklı buldu. Kesinti en fazla [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_why">Neden</string>
+    <string name="review_thread_sent_half">Buradan gönderildi, yarı ücret</string>
+    <plurals name="review_thread_half_more">
+        <item quantity="one">Play yorum kutusu göstermedi, bu yüzden ücret [b]%1$d tix[/b].</item>
+        <item quantity="other">Play yorum kutusu göstermedi, bu yüzden ücret [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_half_pay_title">Yarı ücret</string>
+    <string name="review_thread_with_developer">Karar geliştiricide</string>
+    <string name="review_thread_any_time">İstediği zaman onaylayabilir.</string>
+    <string name="review_thread_now_title">Şimdi ne olacak</string>
+    <string name="review_thread_with_developer_day">Karar geliştiricide, en fazla bir gün</string>
+    <string name="review_thread_accepts_itself">Yanıt vermezse kendiliğinden onaylanır.</string>
+
+    <!-- The sheet where the reviewer answers a refusal. -->
+    <string name="review_answer_title">İtiraz et</string>
+    <string name="review_answer_once">Bir kez itiraz edebilirsin. Geliştirici ve TestTrack yönetimi görür.</string>
+    <string name="review_answer_label">İtirazın</string>
+    <string name="review_answer_hint">Geri bildirimimi Google Play\'de gönderdim.</string>
+    <string name="review_answer_add_picture">Ekran görüntüsü ekle</string>
+    <string name="review_answer_change_picture">Görüntüyü değiştir</string>
+    <string name="review_answer_send">İtirazı gönder</string>
+
+    <!-- Popup before Google Play opens. -->
+    <string name="review_guide_title_live">Google Play\'de yorum yaz</string>
+    <string name="review_guide_title_closed">Google Play\'de geri bildirim gönder</string>
+    <string name="review_guide_note">Android, ekranı yakalamak için bir kez izin ister. Düğme engel olursa kenara sürükle.</string>
+    <string name="review_guide_ok">Anladım</string>
+    <string name="review_guide_opens">Uygulamanın Play sayfası açılır.</string>
+    <string name="review_guide_rate">Puan ver ve yorumunu yaz.</string>
+    <string name="review_guide_posted">Yayınlayınca mavi kamera düğmesine dokun.</string>
+    <string name="review_guide_testing">\"Geliştiriciye özel geri bildirim\" bölümünden geri bildirimini gönder.</string>
+    <string name="review_guide_sent">Gönderince mavi kamera düğmesine dokun.</string>
+    <string name="review_overlay_title">Kamera düğmesine izin ver</string>
+    <string name="review_overlay_body">Google Play\'in üzerinde durur. \"Diğer uygulamaların üzerinde göster\" iznini aç, sonra geri dön.</string>
+    <string name="review_overlay_open">Ayarları aç</string>
+    <string name="review_editor_use">Görüntüyü kullan</string>
+    <string name="review_editor_failed">Düzenlenen görüntü kaydedilemedi. Tekrar dene.</string>
+    <string name="review_editor_unreadable">Bu görsel açılamadı. Başka bir ekran görüntüsü seç.</string>
+
+    <!-- The Send page. -->
+    <string name="review_send_what_you_sent">Gönderdiğin</string>
+    <string name="review_send_no_box_note">Yorum kutusu yok, yarı ücret</string>
+    <string name="review_send_no_box_more">Play sana yorum kutusu göstermiyor, o yüzden buradan gönderiyorsun. Ücreti [b]%1$s[/b], metin için alt sınır %2$s.</string>
+    <plurals name="review_chars_or_more">
+        <item quantity="one">%1$d+ karakter</item>
+        <item quantity="other">%1$d+ karakter</item>
+    </plurals>
+    <string name="review_send_heading_new">Yeni ekran görüntün</string>
+    <string name="review_send_heading">Geri bildirimin</string>
+    <string name="review_send_one_update">Bir güncelleme gönderebilirsin.</string>
+    <string name="review_send_one_update_more">Geliştirici iki görüntüyü de görür. Reddederse yine bir kez itiraz edebilirsin.</string>
+    <string name="review_send_one_update_title">Tek güncelleme</string>
+    <string name="review_send_sees">Bu görüntüyü geliştirici görür. Kişisel bilgileri gizle.</string>
+    <string name="review_send_sees_more">Reddederse TestTrack yönetimi de görür.</string>
+    <string name="review_send_sees_title">Kim görür</string>
+    <string name="review_proof_update_live">Yorumun Google Play\'de görününce al.</string>
+    <string name="review_proof_recheck">Şimdi Google Play\'de al. Galeriden görüntü olmaz.</string>
+    <string name="review_proof_no_box">Uygulamanın Google Play sayfasının, yorum kutusu olmayan ekran görüntüsü.</string>
+    <string name="review_proof_live">Google Play\'deki puanının ve yorumunun ekran görüntüsü.</string>
+    <string name="review_proof_closed">Google Play\'de gönderdiğin özel geri bildirimin ekran görüntüsü.</string>
+    <plurals name="review_note_enough">
+        <item quantity="one">%1$d karakter, yeterli</item>
+        <item quantity="other">%1$d karakter, yeterli</item>
+    </plurals>
+    <plurals name="review_note_count">
+        <item quantity="one">%1$d/%2$d karakter</item>
+        <item quantity="other">%1$d/%2$d karakter</item>
+    </plurals>
+    <string name="review_note_put_ready">Hazır yorumu ekle</string>
+    <string name="review_note_label_optional">Geliştiriciye not (isteğe bağlı)</string>
+    <string name="review_note_label_live">Yorum metnin</string>
+    <string name="review_note_label_closed">Geliştiriciye geri bildirimin</string>
+    <string name="review_note_hint_update_live">Yorumum artık Play\'de görünüyor.</string>
+    <string name="review_note_hint_update">Bunda görünüyor.</string>
+    <string name="review_note_hint_no_box">Neler iyi, neler geliştirilmeli</string>
+    <string name="review_note_hint_live">Play\'de yazdığın metnin aynısı</string>
+    <string name="review_note_hint_closed">Play\'de gönderdiğin geri bildirimin aynısı</string>
+    <string name="review_recheck_first">İlk ekran görüntün</string>
+    <string name="review_recheck_asked">Yorumunu Play\'de bulamadım. Lütfen yeni bir ekran görüntüsü gönder.</string>
+    <string name="review_recheck_send_by">Son gönderim: [b]%1$s[/b]</string>
+    <string name="review_recheck_day_time">%1$s %2$s</string>
+
+    <!-- What the developer asks for. -->
+    <string name="review_asks_heading">Geliştiricinin isteği</string>
+    <string name="review_asks_private">[b]Geliştiriciye özel geri bildirim[/b].</string>
+    <string name="review_asks_detailed">[b]Yıldız puanı + ayrıntılı geri bildirim[/b].</string>
+    <string name="review_asks_written">[b]Yıldız puanı + yazılı geri bildirim[/b].</string>
+    <string name="review_asks_stars">[b]Sadece yıldız puanı[/b].</string>
+    <string name="review_asks_describe">[b]Neyin iyi olduğunu[/b] ve [b]neyin gelişmesi gerektiğini[/b] anlat.</string>
+    <plurals name="review_asks_min_chars">
+        <item quantity="one">En az [b]%1$d karakter[/b].</item>
+        <item quantity="other">En az [b]%1$d karakter[/b].</item>
+    </plurals>
+    <string name="review_asks_focus">[b]Özellikle:[/b] %1$s</string>
+    <string name="review_asks_bubbles_heading">Geliştirici diyor ki</string>
+    <string name="review_ready_label">Hazır yorum</string>
+    <string name="review_ready_optional">İsteğe bağlı</string>
+    <string name="review_loading_a11y">Sayfa hazırlanıyor</string>
+    <string name="review_self_shot">Görüntüyü kendim alacağım</string>
+    <string name="review_suggested_title">Örnek metin</string>
+    <string name="review_suggested_body">[b]İsteğe bağlı[/b]. [b]Kendi deneyimine[/b] göre düzenle.</string>
+    <string name="review_nobox_title">Play\'de yorum seçeneği yok mu?</string>
+    <plurals name="review_nobox_body">
+        <item quantity="one">Buradan gönderdiğin geri bildirim onaylanırsa [b]%1$d tix[/b] ([b]yarı ücret[/b]) kazanırsın.</item>
+        <item quantity="other">Buradan gönderdiğin geri bildirim onaylanırsa [b]%1$d tix[/b] ([b]yarı ücret[/b]) kazanırsın.</item>
+    </plurals>
+    <string name="review_nobox_check">Çözümlere bak</string>
+    <string name="review_ask_count_heading">Geri bildirim sayısı</string>
+    <string name="review_ask_fewer">Daha az</string>
+    <string name="review_ask_more">Daha çok</string>
+    <string name="review_ask_pay_heading">Her birinin ücreti</string>
+    <string name="review_ask_pay_a11y">Her geri bildirimin tix ücreti</string>
+
+    <!-- Errors and short messages. -->
+    <string name="review_no_identity">Android bu telefonun kimliğini vermiyor, bu yüzden buradan yazılan geri bildirim sayılamaz.</string>
+    <string name="review_offline_saved">Çevrimdışısın. Görüntün ve notun kayıtlı.</string>
+    <string name="review_save_failed">Geri bildirimin kaydedilemedi. Birazdan tekrar dene.</string>
+    <string name="review_refresh_failed">Bu sayfa yenilenemedi. Tekrar denemek için yeniden aç.</string>
+    <string name="review_missing_screenshot">Ekran görüntün eksik. Tekrar ekle.</string>
+    <string name="review_answer_over">İtiraz süresi doldu. Artık TestTrack yönetimi karar veriyor.</string>
+    <string name="review_report_sent">Gönderildi. Düzelince sana haber vereceğiz.</string>
+    <string name="review_install_play_version">Devam etmek için Google Play sürümünü yükle.</string>
+    <string name="review_answered_first">Geliştirici önce yanıt verdi, güncellemen gönderilmedi.</string>
+</resources>

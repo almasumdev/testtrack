@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push notifications from the server. Keys start with srv_push_.
+     A name ending _title is a notification title: keep it under about 45 characters.
+     A name ending _body is the notification's text. -->
+<resources>
+
+    <!-- Under a notification heading that counts the messages: who wrote the newest, then its words. -->
+    <string name="srv_push_chat_named_line">%1$s: %2$s</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_push_chat_warning_title">Ekip sohbeti hakkında uyarı</string>
+    <string name="srv_push_chat_warning_body">%1$s ekibindeki bir mesajın sohbet kurallarına uymuyordu. Kurallara uy, yoksa mesajların durdurulabilir.</string>
+    <!-- %1$s is who wrote, %2$s the crew. -->
+    <string name="srv_push_chat_mention_title">%2$s: %1$s senden bahsetti</string>
+    <string name="srv_push_chat_mention_title_developer">%1$s: bir geliştirici senden bahsetti</string>
+    <string name="srv_push_chat_mention_title_deleted">%1$s: silinmiş bir hesap senden bahsetti</string>
+    <string name="srv_push_chat_picture_body">%1$s bir görsel gönderdi</string>
+    <string name="srv_push_chat_picture_body_developer">Bir geliştirici görsel gönderdi</string>
+    <string name="srv_push_chat_picture_body_deleted">Silinmiş bir hesap görsel gönderdi</string>
+    <plurals name="srv_push_chat_many_picture_body">
+        <item quantity="one">%1$d yeni mesaj. %2$s bir görsel gönderdi</item>
+        <item quantity="other">%1$d yeni mesaj. %2$s bir görsel gönderdi</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_developer">
+        <item quantity="one">%1$d yeni mesaj. Bir geliştirici görsel gönderdi</item>
+        <item quantity="other">%1$d yeni mesaj. Bir geliştirici görsel gönderdi</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_deleted">
+        <item quantity="one">%1$d yeni mesaj. Silinmiş bir hesap görsel gönderdi</item>
+        <item quantity="other">%1$d yeni mesaj. Silinmiş bir hesap görsel gönderdi</item>
+    </plurals>
+    <!-- %1$d is how many messages, %2$s who wrote the newest, %3$s its words. -->
+    <plurals name="srv_push_chat_many_body">
+        <item quantity="one">%1$d yeni mesaj. %2$s: %3$s</item>
+        <item quantity="other">%1$d yeni mesaj. %2$s: %3$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_developer">
+        <item quantity="one">%1$d yeni mesaj. Bir geliştirici: %2$s</item>
+        <item quantity="other">%1$d yeni mesaj. Bir geliştirici: %2$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_deleted">
+        <item quantity="one">%1$d yeni mesaj. Silinmiş hesap: %2$s</item>
+        <item quantity="other">%1$d yeni mesaj. Silinmiş hesap: %2$s</item>
+    </plurals>
+
+    <!-- ===== The team took down or put back an app or a request. ===== -->
+    <string name="srv_push_relisted_title">%1$s yeniden Circle\'da</string>
+    <string name="srv_push_relisted_body">TestTrack yönetimi geri getirdi. Testçiler yeniden üstlenebilir.</string>
+    <string name="srv_push_app_taken_off_title">%1$s TestTrack\'ten kaldırıldı</string>
+    <string name="srv_push_app_taken_off_body">TestTrack yönetimi onu Uygulamalar listenden kaldırdı.</string>
+    <plurals name="srv_push_app_taken_off_refunded_body">
+        <item quantity="one">TestTrack yönetimi onu Uygulamalar listenden kaldırdı. %1$d tix\'in geri geldi.</item>
+        <item quantity="other">TestTrack yönetimi onu Uygulamalar listenden kaldırdı. %1$d tix\'in geri geldi.</item>
+    </plurals>
+    <string name="srv_push_app_back_title">%1$s yeniden Uygulamalar\'da</string>
+    <string name="srv_push_app_back_body">TestTrack yönetimi geri getirdi.</string>
+    <string name="srv_push_app_removed_title">%1$s Uygulamalar\'dan silindi</string>
+    <string name="srv_push_app_removed_body">TestTrack yönetimi kalıcı olarak sildi.</string>
+    <string name="srv_push_request_down_title">%1$s için isteğin kaldırıldı</string>
+    <string name="srv_push_request_down_body">TestTrack yönetimi isteğini Circle\'dan kaldırdı.</string>
+    <plurals name="srv_push_request_down_refunded_body">
+        <item quantity="one">TestTrack yönetimi isteğini Circle\'dan kaldırdı. Kullanılmayan %1$d tix\'in geri geldi.</item>
+        <item quantity="other">TestTrack yönetimi isteğini Circle\'dan kaldırdı. Kullanılmayan %1$d tix\'in geri geldi.</item>
+    </plurals>
+    <string name="srv_push_request_back_title">%1$s için isteğin geri geldi</string>
+    <string name="srv_push_request_back_body">TestTrack yönetimi isteğini geri getirdi. Kapalı kalmaya devam ediyor.</string>
+    <string name="srv_push_request_removed_title">%1$s için isteğin silindi</string>
+    <string name="srv_push_request_removed_body">TestTrack yönetimi isteğini kalıcı olarak sildi.</string>
+    <plurals name="srv_push_request_removed_refunded_body">
+        <item quantity="one">TestTrack yönetimi isteğini kalıcı olarak sildi. Kullanılmayan %1$d tix\'in geri geldi.</item>
+        <item quantity="other">TestTrack yönetimi isteğini kalıcı olarak sildi. Kullanılmayan %1$d tix\'in geri geldi.</item>
+    </plurals>
+
+    <!-- ===== The team changed a crew or a seat. ===== -->
+    <string name="srv_push_crew_cancelled_title">%1$s ekibi iptal edildi</string>
+    <string name="srv_push_crew_cancelled_body">TestTrack yönetimi ekibi durdurdu, uygulaman artık ekipte değil.</string>
+    <plurals name="srv_push_crew_cancelled_refunded_body">
+        <item quantity="one">TestTrack yönetimi ekibi durdurdu, uygulaman artık ekipte değil. Yerin için ödediğin %1$d tix geri geldi.</item>
+        <item quantity="other">TestTrack yönetimi ekibi durdurdu, uygulaman artık ekipte değil. Yerin için ödediğin %1$d tix geri geldi.</item>
+    </plurals>
+    <string name="srv_push_extended_title">%1$s ekibinin turu uzadı</string>
+    <!-- %1$s is the crew, %2$d how many nights more, %3$d the last night's number. -->
+    <plurals name="srv_push_extended_body">
+        <item quantity="one">%1$s ekibi %2$d gün daha sürecek. Artık %3$d. gün bitiyor.</item>
+        <item quantity="other">%1$s ekibi %2$d gün daha sürecek. Artık %3$d. gün bitiyor.</item>
+    </plurals>
+    <string name="srv_push_seat_in_title">%1$s artık %2$s ekibinde</string>
+    <string name="srv_push_placed_free_body">TestTrack yönetimi ekledi. Senden tix alınmadı.</string>
+    <plurals name="srv_push_placed_charged_body">
+        <item quantity="one">TestTrack yönetimi ekledi. Yerin ücreti olan %1$d tix hesabından düştü.</item>
+        <item quantity="other">TestTrack yönetimi ekledi. Yerin ücreti olan %1$d tix hesabından düştü.</item>
+    </plurals>
+    <string name="srv_push_placed_free_running_body">TestTrack yönetimi ekledi. Senden tix alınmadı. Tur başladı: ilk günün, %2$d günün %1$d. günü, senin saatinle gece yarısından itibaren. Diğer uygulamaları o zamana kadar yükle.</string>
+    <plurals name="srv_push_placed_charged_running_body">
+        <item quantity="one">TestTrack yönetimi ekledi. Yerin ücreti olan %1$d tix hesabından düştü. Tur başladı: ilk günün, %3$d günün %2$d. günü, senin saatinle gece yarısından itibaren. Diğer uygulamaları o zamana kadar yükle.</item>
+        <item quantity="other">TestTrack yönetimi ekledi. Yerin ücreti olan %1$d tix hesabından düştü. Tur başladı: ilk günün, %3$d günün %2$d. günü, senin saatinle gece yarısından itibaren. Diğer uygulamaları o zamana kadar yükle.</item>
+    </plurals>
+    <string name="srv_push_moved_title">%1$s, %2$s ekibine taşındı</string>
+    <string name="srv_push_moved_same_body">TestTrack yönetimi uygulamanı %1$s ekibinden taşıdı. Başka bir şey değişmedi.</string>
+    <string name="srv_push_moved_running_body">TestTrack yönetimi uygulamanı %1$s ekibinden taşıdı. Yeni ekibin turu başladı: ilk günün, %3$d günün %2$d. günü, senin saatinle gece yarısından itibaren. Diğer uygulamaları o zamana kadar yükle.</string>
+    <string name="srv_push_moved_kept_running_body">TestTrack yönetimi uygulamanı %1$s ekibinden taşıdı, oradaki günlerin kayıtlı kalır. Yeni ekibin turu başladı: ilk günün, %3$d günün %2$d. günü, senin saatinle gece yarısından itibaren. Diğer uygulamaları o zamana kadar yükle.</string>
+    <string name="srv_push_moved_kept_restarts_body">TestTrack yönetimi uygulamanı %1$s ekibinden taşıdı, oradaki günlerin kayıtlı kalır. Yeni ekibin turuyla baştan başlar.</string>
+    <string name="srv_push_joined_title">%1$s, %2$s ekibine katıldı</string>
+    <string name="srv_push_joined_body">TestTrack yönetimi onu tura ekledi. Bugün yükle, senin saatinle %1$d. günden itibaren açacaksın.</string>
+    <string name="srv_push_volunteer_out_title">%1$s ekibinden çıkarıldın</string>
+    <string name="srv_push_volunteer_removed_body">TestTrack yönetimi seni ekipten çıkardı. %1$s Tamamladığın günlerin tix\'i verildi.</string>
+    <string name="srv_push_volunteer_removed_team_body">TestTrack yönetimi seni ekipten çıkardı. Bu, yönetimin kararıydı. Tamamladığın günlerin tix\'i verildi.</string>
+
+    <!-- ===== An app moved to another account. ===== -->
+    <string name="srv_push_account_moved_title">%1$s başka bir hesaba taşındı</string>
+    <string name="srv_push_account_moved_body">TestTrack yönetimi taşıdı. Uygulamalar listenden çıktı, onun için açman gereken bir şey kalmadı. Yaptıkların geçmişinde kalır.</string>
+    <plurals name="srv_push_account_moved_refunded_body">
+        <item quantity="one">TestTrack yönetimi taşıdı. Uygulamalar listenden çıktı, onun için açman gereken bir şey kalmadı. Yaptıkların geçmişinde kalır. Açık isteği kapatıldı ve %1$d tix\'in geri geldi.</item>
+        <item quantity="other">TestTrack yönetimi taşıdı. Uygulamalar listenden çıktı, onun için açman gereken bir şey kalmadı. Yaptıkların geçmişinde kalır. Açık isteği kapatıldı ve %1$d tix\'in geri geldi.</item>
+    </plurals>
+    <string name="srv_push_yours_now_title">%1$s artık senin</string>
+    <string name="srv_push_yours_now_body">TestTrack yönetimi onu senin hesabına taşıdı.</string>
+    <string name="srv_push_yours_now_crew_body">TestTrack yönetimi onu senin hesabına taşıdı. %1$s ekibinde yeri var, ekipteki diğer uygulamaları yükle.</string>
+    <string name="srv_push_yours_now_running_body">TestTrack yönetimi onu senin hesabına taşıdı. Ekipteki uygulamaları bugünden itibaren aç. Bugün aleyhine sayılmaz, yarından itibaren her zamanki gibi her gün açman gerekir.</string>
+    <string name="srv_push_yours_now_crew_running_body">TestTrack yönetimi onu senin hesabına taşıdı. %1$s ekibinde yeri var, ekipteki diğer uygulamaları yükle ve bugünden itibaren aç. Bugün aleyhine sayılmaz, yarından itibaren her zamanki gibi her gün açman gerekir.</string>
+
+    <!-- ===== Circle and crew: requests closed, apps put back, appeals. ===== -->
+    <string name="srv_push_request_closed_title">%1$s isteğini kapattı</string>
+    <string name="srv_push_request_closed_title_unnamed">Uygulamanın isteği kapandı</string>
+    <string name="srv_push_request_closed_body">Yüklemene gerek yok. Aleyhine bir şey sayılmaz.</string>
+    <string name="srv_push_put_back_title">%1$s yeniden %2$s ekibinde</string>
+    <string name="srv_push_put_back_body">TestTrack yönetimi uygulamanı tura geri aldı ve uyarın silindi. Bugün hem senin hem diğerleri için isteğe bağlı. Yarından itibaren her şey eskisi gibi.</string>
+    <string name="srv_push_appeal_refused_title">%1$s, %2$s ekibine geri alınmadı</string>
+    <string name="srv_push_appeal_refused_body">%1$s Uygulamanı artık yeni bir ekibe ekleyebilirsin.</string>
+    <string name="srv_push_appeal_refused_team_body">TestTrack yönetimi inceledi, uygulaman turun dışında kalıyor. Artık yeni bir ekibe ekleyebilirsin.</string>
+    <string name="srv_push_crew_finished_title">%1$s ekibi bitti</string>
+    <string name="srv_push_appeal_closed_body">TestTrack yönetimi sana yanıt veremeden tur bitti. Uygulamanı artık yeni bir ekibe ekleyebilirsin.</string>
+
+    <!-- ===== During a crew's run. ===== -->
+    <string name="srv_push_update_title">%1$s güncellendi</string>
+    <plurals name="srv_push_update_body">
+        <item quantity="one">%1$d saat içinde Google Play\'den yükle. Sonrasında eski sürümü açman sayılmaz.</item>
+        <item quantity="other">%1$d saat içinde Google Play\'den yükle. Sonrasında eski sürümü açman sayılmaz.</item>
+    </plurals>
+    <string name="srv_push_down_title">%1$s bugün çalışmıyor</string>
+    <string name="srv_push_down_body">Sahibi bugün çalışmadığını söylüyor. Açmana gerek yok, aleyhine sayılmaz.</string>
+    <string name="srv_push_excused_title">%2$s: %1$d. gün izinlisin</string>
+    <string name="srv_push_excused_body">TestTrack yönetimi sana o gün için izin verdi. O gün açman gerekenler aleyhine sayılmaz.</string>
+    <string name="srv_push_seat_refused_title">%1$s ekibe giremedi</string>
+    <string name="srv_push_seat_in_play_body">Play uygulamanı testçi grubuna gösteriyor, artık on beş uygulamadan biri sayılıyor.</string>
+
+    <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
+    <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
+    <string name="srv_push_finished_refunded_body">%1$s boyunca her uygulamayı açtın, %2$s geri geldi.</string>
+    <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
+    <string name="srv_push_finished_claim_body">%1$s boyunca her uygulamayı açtın. %2$s seni Geçmiş sekmesinde bekliyor, oradan al.</string>
+    <plurals name="srv_push_finished_body">
+        <item quantity="one">%1$d günün hepsi tamam. Ekibi artık Geçmiş sekmesinde bulabilirsin.</item>
+        <item quantity="other">%1$d günün hepsi tamam. Ekibi artık Geçmiş sekmesinde bulabilirsin.</item>
+    </plurals>
+    <string name="srv_push_seat_left_title">%1$s, %2$s ekibinden çıktı</string>
+    <string name="srv_push_left_missed_two_body">Üst üste iki gün kaçırdın. Uygulaman turdan çıktı, artık kimse onu açmıyor.</string>
+    <string name="srv_push_left_missed_and_bare_body">Bir gün kaçırdın, diğer gün için de ekran görüntülerin bize ulaşmadı. Uygulaman turdan çıktı, artık kimse onu açmıyor.</string>
+    <string name="srv_push_left_bare_body">Ekran görüntülerin bize ulaşmadı. Uygulaman turdan çıktı, artık kimse onu açmıyor.</string>
+    <string name="srv_push_bare_day_title">%2$s: %1$d. günün görüntüleri gelmedi</string>
+    <string name="srv_push_missed_day_title">%2$s: %1$d. günü kaçırdın</string>
+    <string name="srv_push_bare_day_body">%1$d. günün ekran görüntüleri bize ulaşmadı. Bugünküleri gönder, yoksa %2$s ekipten çıkar.</string>
+    <!-- %1$d apps opened of %2$d owed. %3$s is the reader's app. -->
+    <string name="srv_push_missed_day_body">Açılan: %1$d/%2$d. Bugünü de kaçırırsan %3$s ekipten çıkar.</string>
+    <string name="srv_push_missed_day_pictures_body">Açılan: %1$d/%2$d. Bugünü de kaçırırsan %3$s ekipten çıkar. Bugünkü ekran görüntülerini de gönder.</string>
+    <plurals name="srv_push_apps_left_title">
+        <item quantity="one">Bugün %1$d uygulama kaldı</item>
+        <item quantity="other">Bugün %1$d uygulama kaldı</item>
+    </plurals>
+    <string name="srv_push_apps_left_body">Bugün sayılsın diye gece yarısından önce aç.</string>
+
+    <!-- ===== Install checks and reports in a crew. ===== -->
+    <string name="srv_push_two_installed_body">İki üye yükledi, artık on beş uygulamadan biri sayılıyor.</string>
+    <string name="srv_push_came_back_title">%1$s sana geri döndü</string>
+    <string name="srv_push_came_back_body">İki üye yükleyemedi. Sorunu düzelt, sonra yeniden ekibe katıl.</string>
+    <string name="srv_push_help_check_title">%1$s için yardımın gerekiyor</string>
+    <string name="srv_push_help_check_body">Play kontrolümüz bu uygulamaya bakamadı. Sende yüklendi mi? İki yanıt sonucu belirler.</string>
+    <string name="srv_push_reported_title">%1$s için sorun bildirildi</string>
+    <string name="srv_push_reported_again_title">%1$s için yine sorun bildirildi</string>
+    <!-- %1$s is the crew, %2$s the reason picked. -->
+    <string name="srv_push_reported_body">%1$s: %2$s</string>
+    <string name="srv_push_reported_again_body">%1$s, %2$d. gün: %3$s</string>
+    <string name="srv_push_needs_app_title">%1$s ekibine bir uygulama daha lazım</string>
+    <string name="srv_push_needs_app_body">%1$s yüklenemedi ve sahibine geri döndü. Ekip yeniden dolunca tur başlar.</string>
+
+    <!-- ===== A crew fills. ===== -->
+    <string name="srv_push_crew_full_title">%1$s ekibi doldu</string>
+    <plurals name="srv_push_crew_full_body">
+        <item quantity="one">1. gün senin saatinle gece yarısı başlıyor. Diğer %1$d uygulamayı o zamana kadar yükle.</item>
+        <item quantity="other">1. gün senin saatinle gece yarısı başlıyor. Diğer %1$d uygulamayı o zamana kadar yükle.</item>
+    </plurals>
+
+    <!-- ===== Reviews: answers and decisions. ===== -->
+    <string name="srv_push_answered_title">%1$s: testçi itiraz etti</string>
+    <string name="srv_push_answered_title_unnamed">Uygulaman: testçi itiraz etti</string>
+    <string name="srv_push_answered_body">Testçi reddine itiraz etti. TestTrack yönetimi iki tarafa da bakacak.</string>
+    <string name="srv_push_accepted_after_title">%1$s: geri bildirimin sonradan onaylandı</string>
+    <plurals name="srv_push_tix_yours_body">
+        <item quantity="one">+%1$d tix senin.</item>
+        <item quantity="other">+%1$d tix senin.</item>
+    </plurals>
+    <string name="srv_push_sided_with_you_title">TestTrack yönetimi seni haklı buldu</string>
+    <plurals name="srv_push_review_stands_body">
+        <item quantity="one">%1$s için yazdığın geri bildirim geçerli. +%2$d tix senin.</item>
+        <item quantity="other">%1$s için yazdığın geri bildirim geçerli. +%2$d tix senin.</item>
+    </plurals>
+    <string name="srv_push_sided_with_reviewer_title">TestTrack yönetimi testçiyi haklı buldu</string>
+    <string name="srv_push_stands_fee_body">%1$s için yazılan geri bildirim geçerli. Kesinti, bloke edilen tix\'inden alındı.</string>
+    <string name="srv_push_stands_stake_back_body">%1$s için yazılan geri bildirim geçerli. Bloke edilen tix\'in geri geldi.</string>
+    <string name="srv_push_sided_with_developer_title">Yönetim geliştiriciyi haklı buldu</string>
+    <string name="srv_push_not_paid_fee_body">%1$s için yazdığın geri bildirim ödenmedi ve kesinti tix\'inden alındı.</string>
+    <string name="srv_push_not_paid_body">%1$s için yazdığın geri bildirim ödenmedi.</string>
+    <string name="srv_push_refusal_stands_body">%1$s için yazılan geri bildirimi reddetmen geçerli. Bloke edilen tix\'in geri geldi.</string>
+
+    <!-- ===== Reviews: waiting, running out and installs. ===== -->
+    <string name="srv_push_new_review_title">%1$s için yeni geri bildirim</string>
+    <string name="srv_push_new_review_title_unnamed">Uygulamana yeni geri bildirim</string>
+    <string name="srv_push_new_review_no_box_body">Play yorum kutusu göstermediği için testçi buradan gönderdi. Bir gün içinde kontrol et.</string>
+    <string name="srv_push_new_review_live_body">Bir gün içinde Google Play\'de kontrol et, yoksa kendiliğinden onaylanıp ödenir.</string>
+    <string name="srv_push_new_review_body">Bir gün içinde kontrol et, yoksa kendiliğinden onaylanıp ödenir.</string>
+    <string name="srv_push_ran_out_title">%1$s: geri bildirim süren doldu</string>
+    <string name="srv_push_ran_out_title_unnamed">Geri bildirim süren doldu</string>
+    <string name="srv_push_ran_out_three_days_body">Üç gün boyunca bitirilmedi, yerin başkalarına açıldı.</string>
+    <string name="srv_push_ran_out_day_body">Bir gün boyunca bitirilmedi, yerin başkalarına açıldı.</string>
+    <!-- %1$s is days ("4 days"), %2$s minutes ("5 minutes"). -->
+    <string name="srv_push_ran_out_late_body">İlk %2$s dolduktan sonra %1$s içinde gönderilmedi, yerin başkalarına açıldı.</string>
+    <string name="srv_push_ready_title">%1$s: geri bildirimini tamamla</string>
+    <string name="srv_push_ready_title_unnamed">Geri bildirimini tamamlayabilirsin</string>
+    <string name="srv_push_ready_body">Google Play\'de yaz ve ekran görüntüsünü gönder.</string>
+    <string name="srv_push_uninstalled_title">Bir testçi %1$s uygulamasını kaldırdı</string>
+    <string name="srv_push_uninstalled_title_unnamed">Bir testçi uygulamanı kaldırdı</string>
+    <string name="srv_push_uninstalled_body">Geri bildirim yazdıktan sonra bir gün içinde kaldırdı. Kendiliğinden onaylanmadan geri bildirimini kontrol et.</string>
+    <string name="srv_push_fixed_title">%1$s artık yüklenebilir</string>
+    <string name="srv_push_fixed_title_unnamed">Uygulama artık yüklenebilir</string>
+    <string name="srv_push_fixed_review_body">Geliştirici düzeltti. Devam etmek için geri bildirimini aç.</string>
+    <string name="srv_push_fixed_circle_body">Geliştirici düzeltti. Tekrar denemek istersen yeniden Circle\'da.</string>
+    <string name="srv_push_hold_ended_title">%1$s için geri bildirimin kapandı</string>
+    <string name="srv_push_hold_ended_title_unnamed">Geri bildirimin kapandı</string>
+    <string name="srv_push_hold_closed_body">Geliştirici isteği kapattı. Aleyhine bir şey sayılmaz.</string>
+    <plurals name="srv_push_hold_unfixed_body">
+        <item quantity="one">Geliştirici %1$d gün içinde düzeltmedi. Aleyhine bir şey sayılmaz.</item>
+        <item quantity="other">Geliştirici %1$d gün içinde düzeltmedi. Aleyhine bir şey sayılmaz.</item>
+    </plurals>
+
+    <!-- ===== Invites. ===== -->
+    <plurals name="srv_push_invite_reward_title">
+        <item quantity="one">Davet ödülü: %1$d tix</item>
+        <item quantity="other">Davet ödülü: %1$d tix</item>
+    </plurals>
+    <string name="srv_push_invite_reward_body">İlk ekibin bitti, davet tix\'lerin geldi.</string>
+    <string name="srv_push_invite_thanks_body">%1$s ilk ekibini bitirdi. Davet ettiğin için teşekkürler.</string>
+    <string name="srv_push_invite_thanks_body_unnamed">Davet ettiğin biri ilk ekibini bitirdi. Davetin için teşekkürler.</string>
+    <string name="srv_push_invite_joined_title">%1$s davetinle katıldı</string>
+    <string name="srv_push_invite_joined_title_unnamed">Biri davetinle katıldı</string>
+    <plurals name="srv_push_invite_both_body">
+        <item quantity="one">İlk ekibi bitince ikiniz de %1$d tix alırsınız.</item>
+        <item quantity="other">İlk ekibi bitince ikiniz de %1$d tix alırsınız.</item>
+    </plurals>
+    <!-- %1$d is their tix, %2$d yours. -->
+    <plurals name="srv_push_invite_split_body">
+        <item quantity="one">İlk ekibi bitince o %1$d tix, sen %2$d tix alırsın.</item>
+        <item quantity="other">İlk ekibi bitince o %1$d tix, sen %2$d tix alırsın.</item>
+    </plurals>
+
+    <!-- ===== Reviews: accepted, refused, problems installing. ===== -->
+    <string name="srv_push_review_accepted_title">%1$s: geri bildirimin onaylandı</string>
+    <string name="srv_push_review_refused_title">%1$s: geri bildirimin reddedildi</string>
+    <plurals name="srv_push_review_refused_body">
+        <item quantity="one">İtiraz için %1$d saatin var. Sonra TestTrack yönetimi karar verir.</item>
+        <item quantity="other">İtiraz için %1$d saatin var. Sonra TestTrack yönetimi karar verir.</item>
+    </plurals>
+    <string name="srv_push_self_accepted_title">%1$s: kendiliğinden onaylandı</string>
+    <string name="srv_push_self_accepted_title_unnamed">Bir geri bildirim kendiliğinden onaylandı</string>
+    <plurals name="srv_push_self_accepted_body">
+        <item quantity="one">Zamanında kontrol edilmedi, bu yüzden testçiye %1$d tix ödendi.</item>
+        <item quantity="other">Zamanında kontrol edilmedi, bu yüzden testçiye %1$d tix ödendi.</item>
+    </plurals>
+    <string name="srv_push_cannot_install_title">Bir testçi %1$s uygulamasını yükleyemiyor</string>
+    <string name="srv_push_cannot_install_title_unnamed">Bir testçi uygulamanı yükleyemiyor</string>
+    <!-- %1$s is the problem picked, %2$s what the tester wrote. -->
+    <string name="srv_push_cannot_install_note_body">%1$s: %2$s</string>
+    <!-- Only the problem picked. -->
+    <string name="srv_push_cannot_install_body">%1$s</string>
+    <string name="srv_push_cannot_install_list_body">%1$s. Testçi listeni kontrol et.</string>
+    <string name="srv_push_paused_title">%1$s durduruldu</string>
+    <string name="srv_push_paused_title_unnamed">Uygulaman durduruldu</string>
+    <plurals name="srv_push_paused_body">
+        <item quantity="one">%1$d testçi yükleyemiyor. Düzeltip Düzelttim\'e dokunana kadar yeni testçiler alamaz.</item>
+        <item quantity="other">%1$d testçi yükleyemiyor. Düzeltip Düzelttim\'e dokunana kadar yeni testçiler alamaz.</item>
+    </plurals>
+
+    <!-- ===== Private testing. ===== -->
+    <string name="srv_push_stopped_testing_title">%1$s, %2$s testini bıraktı</string>
+    <string name="srv_push_stopped_testing_title_unnamed">%1$s, uygulamanı test etmeyi bıraktı</string>
+    <string name="srv_push_not_testing_title">Artık %1$s testinde değilsin</string>
+    <string name="srv_push_not_testing_title_unnamed">Artık bu uygulamayı test etmiyorsun</string>
+    <string name="srv_push_ask_title">%1$s seni %2$s testine davet etti</string>
+    <string name="srv_push_ask_title_unnamed">%1$s testine davet edildin</string>
+    <string name="srv_push_ask_body">Kabul etmek veya reddetmek için TestTrack\'i aç.</string>
+    <string name="srv_push_took_off_body">%1$s seni testten çıkardı.</string>
+    <string name="srv_push_took_off_body_unnamed">Bir geliştirici seni testten çıkardı.</string>
+    <string name="srv_push_will_test_title">%1$s, %2$s testine katıldı</string>
+    <string name="srv_push_will_test_body">Davetini kabul etti. Uygulamanı açtığı her günü görürsün.</string>
+    <!-- %1$s is an email address. -->
+    <string name="srv_push_declined_title">%1$s, %2$s davetini reddetti</string>
+    <string name="srv_push_declined_body">Uygulamanı test etmeyecek. Bu turda onu tekrar davet edemezsin.</string>
+    <string name="srv_push_tester_left_body">Uygulamanı açtığı günler listende kalır.</string>
+
+    <!-- ===== Reports and new screenshots. ===== -->
+    <string name="srv_push_withdrawn_title">%1$s: sorun bildirimi geri alındı</string>
+    <string name="srv_push_withdrawn_body">%1$s: bir üye bildirimini geri aldı.</string>
+    <string name="srv_push_recheck_title">%1$s: yorumunu tekrar göster</string>
+    <string name="srv_push_recheck_title_unnamed">Yorumunu tekrar göster</string>
+    <plurals name="srv_push_recheck_body">
+        <item quantity="one">Geliştirici yorumunu Google Play\'de bulamıyor. Ödeme almak için %1$d saat içinde yeni bir ekran görüntüsü gönder.</item>
+        <item quantity="other">Geliştirici yorumunu Google Play\'de bulamıyor. Ödeme almak için %1$d saat içinde yeni bir ekran görüntüsü gönder.</item>
+    </plurals>
+    <string name="srv_push_rechecked_title">%1$s: yeni ekran görüntüsü geldi</string>
+    <string name="srv_push_rechecked_title_unnamed">Uygulaman için yeni ekran görüntüsü geldi</string>
+    <string name="srv_push_rechecked_body">Google yorumu herkesten gizlemiş olabilir. Bir gün içinde kontrol et, yoksa kendiliğinden onaylanıp ödenir.</string>
+    <string name="srv_push_recheck_reminder_title">Hâlâ yeni ekran görüntüsü bekleniyor</string>
+    <plurals name="srv_push_recheck_reminder_body">
+        <item quantity="one">Yaklaşık %1$d saat kaldı. Geri bildirimini TestTrack\'te aç ve görüntüyü Google Play\'de al.</item>
+        <item quantity="other">Yaklaşık %1$d saat kaldı. Geri bildirimini TestTrack\'te aç ve görüntüyü Google Play\'de al.</item>
+    </plurals>
+    <string name="srv_push_unproven_owner_title">%1$s: yeni ekran görüntüsü gelmedi</string>
+    <string name="srv_push_unproven_owner_title_unnamed">Yeni ekran görüntüsü gelmedi</string>
+    <string name="srv_push_unproven_owner_body">Ödeme yapılmadı, bloke edilen tix\'in geri geldi ve yer yeniden açıldı.</string>
+    <string name="srv_push_unproven_title">Geri bildirimin ödenmedi</string>
+    <string name="srv_push_unproven_body">Geliştirici Play\'de bulamadı ve zamanında yeni ekran görüntüsü gelmedi.</string>
+    <string name="srv_push_updated_title">%1$s: ekran görüntüsü güncellendi</string>
+    <string name="srv_push_updated_title_unnamed">Uygulaman için görüntü güncellendi</string>
+    <string name="srv_push_updated_body">Testçi geri bildiriminin yeni ekran görüntüsünü gönderdi. Kendiliğinden onaylanmadan kontrol et.</string>
+
+    <!-- ===== The team, and gifts. ===== -->
+    <string name="srv_push_taken_out_title">%1$s, %2$s ekibinden çıkarıldı</string>
+    <string name="srv_push_taken_out_body">TestTrack yönetimi çıkardı.</string>
+    <string name="srv_push_request_stopped_title">%1$s: geri bildirimin durduruldu</string>
+    <string name="srv_push_request_stopped_body">TestTrack yönetimi bu isteği kaldırdı, geri bildirimin de sona erdi. Başka bir uygulama seç.</string>
+    <plurals name="srv_push_gift_title">
+        <item quantity="one">TestTrack yönetiminden %1$d tix</item>
+        <item quantity="other">TestTrack yönetiminden %1$d tix</item>
+    </plurals>
+    <string name="srv_push_gift_body">Bakiyene eklendi.</string>
+
+    <!-- ===== Volunteers. ===== -->
+    <string name="srv_push_bare_volunteer_title">%1$s: ekran görüntülerin gelmedi</string>
+    <string name="srv_push_bare_volunteer_body">Dünkü ekran görüntülerin bize ulaşmadı. Bugünküleri gönder, yoksa yerin başkalarına açılır.</string>
+    <string name="srv_push_volunteer_bare_body">%1$d. güne kadar ekran görüntülerin bize ulaşmadı, bu yüzden yerin başkalarına açıldı.</string>
+    <string name="srv_push_volunteer_missed_body">%1$d. gün her uygulamayı açmadın, bu yüzden yerin başkalarına açıldı.</string>
+    <string name="srv_push_volunteer_closed_title">%1$s: gönüllü yerin kapandı</string>
+    <string name="srv_push_volunteer_closed_body">Bir uygulama tura geri döndü. Tamamladığın günlerin tix\'i verildi.</string>
+</resources>
