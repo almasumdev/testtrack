@@ -63,7 +63,8 @@ internal fun CrewChatViewModel.local(
             ChatMention(
                 app = span.app,
                 seatId = span.seatId,
-                label = if (span.app) who?.appName.orEmpty() else who?.name.orEmpty(),
+                label = if (span.app) who?.appName.orEmpty() else who?.sentName.orEmpty(),
+                labelKey = if (span.app) "" else who?.nameKey.orEmpty(),
             )
         },
     quote =

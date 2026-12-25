@@ -48,7 +48,7 @@ fun requestOf(it: ApiMyPost) =
                 RequestReview(
                     id = r.id,
                     state = r.state,
-                    reviewerName = r.reviewerName,
+                    reviewerName = serverText(r.reviewerName, r.reviewerNameKey),
                     proofRef = r.proofRef,
                     written = r.written,
                     reason = serverText(r.reason, r.reasonKey),

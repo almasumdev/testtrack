@@ -65,7 +65,7 @@ internal fun ApiChatMessage.toLine(pictureHours: Int): ChatLine {
         mine = mine,
         text = serverText(text, textKey, textArgs),
         event = event,
-        mentions = mentions.map { ChatMention(app = it.kind == "app", seatId = it.seatId, label = it.label) },
+        mentions = mentions.map { ChatMention(app = it.kind == "app", seatId = it.seatId, label = it.label, labelKey = it.labelKey) },
         quote =
             replyTo?.let {
                 val excerpt = serverText(it.excerpt, it.excerptKey, it.excerptArgs)

@@ -182,6 +182,7 @@ data class ApiOwnerReview(
     /** As on [ApiReview]. */
     @SerialName("answer_until") val answerUntil: String? = ANSWER_TIME_UNKNOWN,
     @SerialName("reason_key") val reasonKey: String = "",
+    @SerialName("reviewer_name_key") val reviewerNameKey: String = "",
 )
 
 /** A tester who could not install an app: one of the fixed reasons, and a note for "other". */
@@ -348,6 +349,7 @@ data class ApiReview(
     @SerialName("can_restart") val canRestart: String? = null,
     @SerialName("restart_at") val restartAt: String? = null,
     @SerialName("reason_key") val reasonKey: String = "",
+    @SerialName("reviewer_name_key") val reviewerNameKey: String = "",
 )
 
 /**

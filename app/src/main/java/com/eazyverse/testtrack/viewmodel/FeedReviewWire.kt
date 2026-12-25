@@ -63,7 +63,7 @@ fun waitingOf(
         appName = it.appName.ifBlank { appNameFor(it.postId) },
         written = it.written,
         proofRef = it.proofRef,
-        reviewerName = it.reviewerName,
+        reviewerName = serverText(it.reviewerName, it.reviewerNameKey),
         reward = it.reward.takeIf { r -> r > 0 } ?: post?.reward ?: 0,
         isLive = if (it.appName.isBlank()) post?.isLive ?: it.isLive else it.isLive,
         decideBy = millis(it.decideBy) ?: millis(it.submittedAt)?.plus(ONE_DAY),

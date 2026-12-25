@@ -85,6 +85,8 @@
     <!-- ===== Why an app or a volunteer was taken out: a short line on their card. ===== -->
     <string name="srv_reason_account_deleted">Account deleted</string>
     <string name="srv_reason_seat_removed">Taken out by the TestTrack team.</string>
+    <!-- The team's answer to an appeal, where it wrote nothing of its own. -->
+    <string name="srv_reason_appeal_refused">The TestTrack team checked and the app stays out.</string>
     <string name="srv_reason_volunteer_removed">This was a team decision.</string>
 
     <!-- ===== Reporting an app. ===== -->

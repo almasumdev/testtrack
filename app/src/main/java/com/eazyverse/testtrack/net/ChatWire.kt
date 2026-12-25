@@ -123,6 +123,7 @@ data class ApiChatMention(
     val kind: String = "member",
     @SerialName("seat_id") val seatId: String = "",
     val label: String = "",
+    @SerialName("label_key") val labelKey: String = "",
 )
 
 @Serializable

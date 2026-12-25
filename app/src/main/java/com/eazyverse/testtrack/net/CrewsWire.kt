@@ -236,6 +236,8 @@ data class ApiAppeal(
     val text: String = "",
     /** The team's reason, when it refused. */
     val answer: String = "",
+    @SerialName("answer_key") val answerKey: String = "",
+    @SerialName("answer_args") val answerArgs: JsonElement? = null,
 )
 
 @Serializable

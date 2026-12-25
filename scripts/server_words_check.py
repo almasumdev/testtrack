@@ -33,7 +33,6 @@ SKIPPED = {
     "case.team_decides": "only an app too old to have these strings still votes",
     "drive.*": "the app no longer uses Google Drive",
     "upload.update_for_drive": "only an app too old to have these strings uploads that way",
-    "reason.appeal_refused": "the server never sends this key",
 }
 
 ROW = re.compile(r"^\| `([a-z_.0-9]+)` \| (.*?) \| ([^|]*) \|$", re.M)

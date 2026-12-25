@@ -219,6 +219,9 @@
     <string name="srv_name_developer">A developer</string>
     <!-- The name the crew's automatic messages are posted under. -->
     <string name="srv_name_crew_bot">Crew bot</string>
+    <!-- Stand in a chat mention for a person the reader hid, after the @: "@member", "@app". -->
+    <string name="srv_name_hidden_member">member</string>
+    <string name="srv_name_hidden_app">app</string>
 
     <!-- ===== Looking an app up on Google Play. ===== -->
     <string name="srv_play_no_such_package">Play has no app with that package name. Check it, or pick closed testing if it is not public yet.</string>

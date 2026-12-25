@@ -231,7 +231,7 @@
     <string name="srv_push_uninstalled_title_unnamed">A reviewer uninstalled your app</string>
     <string name="srv_push_uninstalled_body">They removed it within a day of reviewing. Check their review before it accepts itself.</string>
     <string name="srv_push_fixed_title">%1$s should install now</string>
-    <string name="srv_push_fixed_title_unnamed">the app should install now</string>
+    <string name="srv_push_fixed_title_unnamed">The app should install now</string>
     <string name="srv_push_fixed_review_body">The developer fixed it. Open your review to carry on.</string>
     <string name="srv_push_fixed_circle_body">The developer fixed it. It\'s back on Circle if you want to try again.</string>
     <string name="srv_push_hold_ended_title">We let your review of %1$s go</string>
@@ -283,7 +283,7 @@
     <string name="srv_push_cannot_install_body">%1$s</string>
     <string name="srv_push_cannot_install_list_body">%1$s. Check your testers list.</string>
     <string name="srv_push_paused_title">%1$s is paused</string>
-    <string name="srv_push_paused_title_unnamed">your app is paused</string>
+    <string name="srv_push_paused_title_unnamed">Your app is paused</string>
     <plurals name="srv_push_paused_body">
         <item quantity="one">%1$d tester can\'t install it. New testers can\'t take it until you fix it and tap Fixed.</item>
         <item quantity="other">%1$d testers can\'t install it. New testers can\'t take it until you fix it and tap Fixed.</item>
