@@ -6,7 +6,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.Device
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiVolunteerSpot
@@ -118,7 +120,7 @@ data class VolunteerSpot(
     val state: SpotState,
 ) {
     /** "Night 6 of 14", never past the run's last night. */
-    val nightLine: String get() = "Night ${if (runDays > 0) minOf(day, runDays) else day} of $runDays"
+    val nightLine: String get() = tr(R.string.lobby_night_of, if (runDays > 0) minOf(day, runDays) else day, runDays)
 }
 
 internal fun ApiVolunteerSpot.toSpot(): VolunteerSpot {
@@ -156,9 +158,11 @@ class VolunteerViewModel(
     var failed by mutableStateOf(false)
         private set
 
-    /** Whether this account may take a spot at all, and the server's reason when not. */
-    var blocked by mutableStateOf<String?>(null)
-        private set
+    /** The server's reason this account may not take a spot, blank when it gave none; null when it may. */
+    private var refused by mutableStateOf<String?>(null)
+
+    /** Whether this account may take a spot at all, and the reason when not. */
+    val blocked: String? get() = refused?.ifBlank { tr(R.string.lobby_vol_cant_now) }
 
     /** The crew whose join sheet is open, or null. */
     var picked by mutableStateOf<VolunteerSpot?>(null)
@@ -190,7 +194,7 @@ class VolunteerViewModel(
                     if (mine != reads) return@launch
                     val fresh = got.spots.map { it.toSpot() }.inListOrder()
                     spots = fresh
-                    blocked = if (got.canJoin) null else got.blocked.orEmpty().ifBlank { "You can't volunteer right now." }
+                    refused = if (got.canJoin) null else got.blocked.orEmpty()
                     failed = false
                     picked = keptPick(picked, fresh, joiningFor)
                 } catch (e: CancellationException) {
@@ -218,7 +222,7 @@ class VolunteerViewModel(
         val app = context.applicationContext
         val fingerprint = Device.fingerprint(app)
         if (fingerprint == null) {
-            Snacks.error("This phone won't identify itself, so it can't volunteer.")
+            Snacks.error(tr(R.string.lobby_vol_no_phone_id))
             return
         }
         joining = true
@@ -233,7 +237,7 @@ class VolunteerViewModel(
             } catch (e: ApiError) {
                 // A server from before several crews at once refuses a second one. Not a fault.
                 if (e.isAlreadyVolunteering) {
-                    Snacks.info("You can volunteer in one crew at a time for now.")
+                    Snacks.info(tr(R.string.lobby_vol_one_at_a_time))
                 } else {
                     Snacks.error(e.message)
                 }

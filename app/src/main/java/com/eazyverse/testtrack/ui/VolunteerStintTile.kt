@@ -15,9 +15,11 @@ import com.composables.icons.lucide.HandHeart
 import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.UserX
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.instantOf
-import com.eazyverse.testtrack.domain.pluralOf
 import com.eazyverse.testtrack.domain.shortDate
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import java.time.ZoneId
 
@@ -49,11 +51,14 @@ data class VolunteerStint(
 internal fun stintHeadline(s: VolunteerStint): Pair<String, Tone> {
     val last = s.lastNight ?: 0
     return when (s.state) {
-        "out" -> "You were out" to Tone.BAD
-        "removed" -> "The TestTrack team took you out" to Tone.BAD
-        "released" -> "Your spot closed when an app came back" to Tone.QUIET
-        "done" -> "You volunteered to the end" to Tone.OK
-        else -> (if (last < s.firstNight) "You left before your first night" else "You left after night $last") to Tone.QUIET
+        "out" -> tr(R.string.lobby_stint_out) to Tone.BAD
+        "removed" -> tr(R.string.lobby_stint_removed) to Tone.BAD
+        "released" -> tr(R.string.lobby_stint_released) to Tone.QUIET
+        "done" -> tr(R.string.lobby_stint_done) to Tone.OK
+        else -> {
+            val early = last < s.firstNight
+            (if (early) tr(R.string.lobby_stint_left_early) else tr(R.string.lobby_stint_left_after, last)) to Tone.QUIET
+        }
     }
 }
 
@@ -70,8 +75,8 @@ internal fun stintDates(
     val last = to.atZone(zone).toLocalDate()
     return when {
         first == last -> shortDate(from, zone)
-        first.month == last.month -> "${shortDate(from, zone)} to ${last.dayOfMonth}"
-        else -> "${shortDate(from, zone)} to ${shortDate(to, zone)}"
+        first.month == last.month -> tr(R.string.lobby_stint_dates_same_month, shortDate(from, zone), last.dayOfMonth)
+        else -> tr(R.string.lobby_stint_dates, shortDate(from, zone), shortDate(to, zone))
     }
 }
 
@@ -99,8 +104,8 @@ internal fun VolunteerStintTile(stint: VolunteerStint) {
         }
         VolunteerStats(
             listOf(
-                "${stint.nightsPaid}" to "${pluralOf(stint.nightsPaid, "night")} done",
-                "${stint.tixEarned} tix" to "earned",
+                "${stint.nightsPaid}" to trn(R.plurals.lobby_vol_stat_nights_done, stint.nightsPaid),
+                trn(R.plurals.common_tix, stint.tixEarned) to tr(R.string.lobby_vol_stat_earned),
             ),
             Modifier.padding(top = 12.dp),
         )

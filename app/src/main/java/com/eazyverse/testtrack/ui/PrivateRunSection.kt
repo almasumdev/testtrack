@@ -28,6 +28,8 @@ import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.PrivateState
 import com.eazyverse.testtrack.viewmodel.PrivateTest
@@ -74,7 +76,7 @@ internal fun rememberPrivateRun(
 /** The heading, a tile per test, and what testing here means. Nothing when there are none. */
 internal fun LazyListScope.privateTesting(section: PrivateRunSection) {
     if (section.tests.isEmpty()) return
-    item("private-heading") { CrewHeading("Private testing", "${section.tests.size}") }
+    item("private-heading") { CrewHeading(tr(R.string.lobby_private_testing), "${section.tests.size}") }
     itemsIndexed(section.tests, key = { _, test -> "private-${test.id}" }) { index, test ->
         Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) {
             PrivateTestTile(test, section)
@@ -84,7 +86,7 @@ internal fun LazyListScope.privateTesting(section: PrivateRunSection) {
         IconLine(
             Lucide.Lock,
             Tt.colors.text4,
-            AnnotatedString("No tix and no rules here. Only each app's owner sees when you open it."),
+            AnnotatedString(tr(R.string.lobby_private_testing_note)),
             TextStyles.DialogNote,
             Tt.colors.text4,
             Modifier.padding(start = Gutter, end = Gutter, top = 10.dp),
@@ -109,10 +111,18 @@ internal fun privateBandOf(
     when {
         test.state == PrivateState.ENDED ->
             PrivateBand(if (test.runOver) Lucide.Calendar else Lucide.LogOut, test.stoppedLine(), Tone.QUIET)
-        test.day < 1 || test.day < test.firstNight -> PrivateBand(Lucide.Clock, "Starts at midnight, your time", Tone.QUIET)
-        !installed -> PrivateBand(Lucide.Download, "Not installed", Tone.WARN, "Install", installs = true)
-        test.openedToday -> PrivateBand(Lucide.CircleCheck, "Opened tonight", Tone.OK)
-        else -> PrivateBand(Lucide.Moon, "Not opened tonight", Tone.QUIET, "Open")
+        test.day < 1 || test.day < test.firstNight ->
+            PrivateBand(Lucide.Clock, tr(R.string.lobby_band_starts_midnight), Tone.QUIET)
+        !installed ->
+            PrivateBand(
+                Lucide.Download,
+                tr(R.string.lobby_band_not_installed),
+                Tone.WARN,
+                tr(R.string.common_install),
+                installs = true,
+            )
+        test.openedToday -> PrivateBand(Lucide.CircleCheck, tr(R.string.lobby_opened_tonight), Tone.OK)
+        else -> PrivateBand(Lucide.Moon, tr(R.string.lobby_not_opened_tonight), Tone.QUIET, tr(R.string.common_open))
     }
 
 /** One private test: the app, whose it is, and tonight on the band. The tile opens its page. */
@@ -129,7 +139,7 @@ internal fun PrivateTestTile(
             Column(Modifier.weight(1f)) {
                 Text(test.appName, style = AppTileName, color = Tt.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(
-                    "For ${test.ownerName}",
+                    tr(R.string.lobby_tile_for_owner, test.ownerName),
                     style = tileStyle(12f, 14f, FontWeight.Normal),
                     color = Tt.colors.text3,
                     maxLines = 1,

@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.UserPlus
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.AppNights
 import com.eazyverse.testtrack.viewmodel.PrivateResults
 import com.eazyverse.testtrack.viewmodel.PrivateState
@@ -42,7 +44,7 @@ internal fun PrivateTestersRow(
     line: String,
     onClick: () -> Unit,
 ) {
-    Box(Modifier.padding(top = 8.dp)) { AskRow("Private testers", line, onClick, icon = Lucide.Lock) }
+    Box(Modifier.padding(top = 8.dp)) { AskRow(tr(R.string.lobby_private_testers), line, onClick, icon = Lucide.Lock) }
 }
 
 /** The page's wiring: the crew from the Crew tab's model, the list from the private testers' one. */
@@ -93,15 +95,20 @@ fun PrivateTestersScreen(
         val asked = tester.state == PrivateState.INVITED
         val first = tester.name.substringBefore(' ')
         Ask(
-            title = if (asked) "Cancel ${tester.name}'s invite?" else "Remove ${tester.name}?",
+            title =
+                if (asked) {
+                    tr(R.string.lobby_private_cancel_invite_title, tester.name)
+                } else {
+                    tr(R.string.lobby_private_remove_title, tester.name)
+                },
             body =
                 if (asked) {
-                    "You can ask again later."
+                    tr(R.string.lobby_private_ask_again)
                 } else {
-                    "$first stops testing $appName, and their nights leave this list."
+                    tr(R.string.lobby_private_remove_body, first, appName)
                 },
-            confirm = if (asked) "Cancel invite" else "Remove",
-            dismiss = "Keep",
+            confirm = if (asked) tr(R.string.lobby_private_cancel_invite) else tr(R.string.common_remove),
+            dismiss = tr(R.string.lobby_private_keep),
             destructive = true,
             onConfirm = {
                 removing = null
@@ -129,9 +136,12 @@ fun PrivateTestersBody(
 ) {
     Column(Modifier.fillMaxSize()) {
         PageBar(
-            "Private testers",
+            tr(R.string.lobby_private_testers),
             onBack,
-            subtitle = listOf(appName, crewName).filter { it.isNotBlank() }.joinToString(", ").ifBlank { null },
+            subtitle =
+                listOf(appName, crewName)
+                    .filter { it.isNotBlank() }
+                    .reduceOrNull { said, next -> tr(R.string.common_list_sep, said, next) },
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
             // The list's own shape: the line over it is known already, so it is drawn as it is.
@@ -141,7 +151,7 @@ fun PrivateTestersBody(
                     tiles = 4,
                     lead = { if (crewName.isNotBlank()) PrivateNote(crewName, daysLeft) else PrivateNoteSkeleton() },
                     days = true,
-                    note = PRIVATE_GRID_NOTE,
+                    note = privateGridNote,
                 )
             }
             LoadSwap(DebugLooks.holdLoading || (results == null && fault == null), Modifier.fillMaxSize()) { waiting ->
@@ -149,13 +159,13 @@ fun PrivateTestersBody(
                     waiting -> loading()
                     results == null && fault != null ->
                         if (fault.offline) {
-                            RobotOffline("Private testers didn't load", onRetry = onRetry)
+                            RobotOffline(tr(R.string.lobby_private_load_failed), onRetry = onRetry)
                         } else {
                             RobotState(
                                 Prop.Notes,
-                                "Private testers didn't load",
+                                tr(R.string.lobby_private_load_failed),
                                 fault.message,
-                                action = "Try again",
+                                action = tr(R.string.common_try_again),
                                 onAction = onRetry,
                                 failed = true,
                             )
@@ -164,8 +174,8 @@ fun PrivateTestersBody(
                     results.shown.isEmpty() ->
                         RobotState(
                             Prop.Letter,
-                            "No private testers yet",
-                            "Add people by the email of their TestTrack account. They open $appName when they like, and only you see it.",
+                            tr(R.string.lobby_private_none_title),
+                            tr(R.string.lobby_private_none_body, appName),
                         )
                     else -> PrivateTestersList(results, crewName, today, daysLeft, onRemove)
                 }
@@ -174,7 +184,7 @@ fun PrivateTestersBody(
         }
         Column(Modifier.fillMaxWidth().snackFloor().padding(start = Gutter, end = Gutter, top = 8.dp, bottom = 6.dp + dockRoom())) {
             Primary(
-                "Add a tester",
+                tr(R.string.lobby_private_add_tester),
                 Modifier.fillMaxWidth(),
                 enabled = canAdd && results != null,
                 mark = rememberVectorPainter(Lucide.UserPlus),
@@ -210,12 +220,12 @@ private fun PrivateTestersList(
                         onFace = { profile = it },
                         chip = { StatusChip(chip, tone) },
                         showCounts = false,
-                        note = PRIVATE_GRID_NOTE,
+                        note = privateGridNote,
                     )
                 }
             }
         }
-        item { CrewHeading("Testers", "${tiles.size}") }
+        item { CrewHeading(tr(R.string.lobby_private_testers_heading), "${tiles.size}") }
         itemsIndexed(tiles, key = { _, it -> it.id }) { index, tester ->
             Box(Modifier.padding(horizontal = Gutter).padding(bottom = if (index < tiles.size - 1) 8.dp else 0.dp)) {
                 TesterTile(
@@ -237,7 +247,8 @@ private fun PrivateNote(
     daysLeft: Int,
     modifier: Modifier = Modifier,
 ) {
-    QuietNote("Only you see this. ${privateEndsLine(crewName, daysLeft)}", modifier.padding(bottom = 12.dp))
+    val note = tr(R.string.common_join_sentences, tr(R.string.lobby_private_only_you), privateEndsLine(crewName, daysLeft))
+    QuietNote(note, modifier.padding(bottom = 12.dp))
 }
 
 /** The quiet line before the crew is known: a bar where the words go, one line high and centred. */
@@ -248,4 +259,4 @@ private fun PrivateNoteSkeleton() {
     }
 }
 
-private const val PRIVATE_GRID_NOTE = "Opened or not, each night they were in"
+private val privateGridNote: String get() = tr(R.string.lobby_private_grid_note)

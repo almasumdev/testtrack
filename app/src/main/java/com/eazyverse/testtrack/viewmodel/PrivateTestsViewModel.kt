@@ -7,6 +7,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiMyPrivateTest
@@ -180,8 +182,8 @@ class PrivateTestsViewModel : ViewModel() {
                 // A new invite shows in the list; only "nothing new happened" needs saying.
                 when {
                     known == null -> Unit
-                    got.state == PrivateState.ACCEPTED -> Snacks.info("${got.name} already tests it.")
-                    else -> Snacks.info("${got.name} is invited already.")
+                    got.state == PrivateState.ACCEPTED -> Snacks.info(tr(R.string.lobby_add_already_tests, got.name))
+                    else -> Snacks.info(tr(R.string.lobby_add_already_invited, got.name))
                 }
                 onSent()
                 loadResults(seatId)

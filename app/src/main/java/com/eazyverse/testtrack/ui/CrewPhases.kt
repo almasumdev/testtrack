@@ -26,7 +26,9 @@ import com.composables.icons.lucide.HandHeart
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Undo2
 import com.composables.icons.lucide.Users
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import java.time.Instant
 
@@ -85,22 +87,24 @@ fun CrewLobbyPhase(
         // in this crew any more, and its owner is told why rather than shown a lobby.
         if (mine != null && (mine.state == SeatState.REJECTED || mine.state == SeatState.REMOVED)) {
             block { SentBack(crew, mine, actions) }
-            item { CrewHeading("Your app") }
-            block { YourAppCard(mine, "Sent back", Tone.BAD, "Not in ${crew.name} any more.") }
+            item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
+            block {
+                YourAppCard(mine, tr(R.string.lobby_chip_sent_back), Tone.BAD, tr(R.string.lobby_not_in_any_more, crew.name))
+            }
             return@CrewList
         }
         block { LobbyHero(crew) }
         // Not in the first drawing: the way out before the first night, so a spot taken by mistake can be given back.
         if (crew.volunteer != null) {
-            item { CrewHeading("Your part") }
+            item { CrewHeading(tr(R.string.lobby_heading_your_part)) }
             block { VolunteerCard(crew, actions) }
         }
         if (mine != null) {
-            item { CrewHeading("Your app") }
+            item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
             block { LobbyYourApp(crew, mine, actions) }
         }
         if (asked.isNotEmpty()) {
-            item { CrewHeading("Does it install for you?", "${asked.size}") }
+            item { CrewHeading(tr(R.string.lobby_heading_does_it_install), "${asked.size}") }
             item { AskedSteps() }
             rows("ask", asked, { it.id }) { seat -> AskedRow(seat, actions, onSheet) }
         }
@@ -118,19 +122,18 @@ fun CrewLobbyPhase(
 }
 
 /** How many answers settle an app Play could not check, said the same way wherever it is said. */
-private val DECIDES =
-    "${CrewRules.VOTES_TO_DECIDE} Yes answers or ${CrewRules.VOTES_TO_DECIDE} No answers decide it."
+private val decides: String get() = trn(R.plurals.lobby_decides, CrewRules.VOTES_TO_DECIDE)
 
 /** What to do with an app Play could not check, as steps, over the rows that ask. */
 @Composable
 private fun AskedSteps() {
     Column(Modifier.padding(start = Gutter, end = Gutter, bottom = 10.dp)) {
         listOf(
-            "Play couldn't check these, so members decide.",
-            "1. Install the app from its row.",
-            "2. Once it's on your phone, the row asks if it works. Answer Yes or No.",
-            "3. Won't install? Tap the row and say so.",
-            DECIDES,
+            tr(R.string.lobby_asked_why),
+            tr(R.string.lobby_asked_step_install),
+            tr(R.string.lobby_asked_step_answer),
+            tr(R.string.lobby_asked_step_wont),
+            decides,
         ).forEach { line ->
             Text(line, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodySmall, color = Tt.colors.text4)
         }
@@ -142,58 +145,76 @@ private fun LobbyHero(crew: Crew) {
     val checking = (crew.taken - crew.filled).coerceAtLeast(0)
     if (crew.filling) {
         CrewHero(
-            chip = "Filling, ${crew.filled} of ${CrewRules.SEATS}",
+            chip = tr(R.string.lobby_chip_filling, crew.filled, CrewRules.SEATS),
             tone = Tone.ACCENT,
             icon = Lucide.Users,
-            headline = "${CrewRules.SEATS - crew.filled} more and it starts",
-            line = "It starts at midnight, your time, the day it's full. Install the others now, so day 1 is only opening them.",
+            headline = trn(R.plurals.lobby_more_and_starts, CrewRules.SEATS - crew.filled),
+            line = tr(R.string.lobby_filling_line),
             meter = {
                 SeatMeter(crew.filled, checking)
-                MeterLabels("${crew.filled} in" + if (checking > 0) ", $checking being checked" else "", "${CrewRules.SEATS} seats")
+                MeterLabels(inLine(crew.filled, checking), trn(R.plurals.lobby_meter_seats, CrewRules.SEATS))
             },
         )
     } else if (crew.volunteer != null) {
         // A volunteer, waiting for their first night: the same late start, said in nights.
         val apps = crew.seats.count { it.state == SeatState.CONFIRMED }
         CrewHero(
-            chip = "Volunteer from night ${crew.firstNight}",
+            chip = tr(R.string.lobby_chip_volunteer_from, crew.firstNight),
             tone = Tone.ACCENT,
             icon = Lucide.HandHeart,
-            headline = "Starts in ${untilStart(crew.startsIn)}",
-            line = "Install the $apps apps before midnight, your time. Nothing counts until then.",
+            headline = startsInLine(crew.startsIn),
+            line = trn(R.plurals.lobby_volunteer_wait_line, apps),
             meter = {
                 DayMeter(crew.firstNight - 1, done = true, from = crew.firstNight, total = crew.runDays)
-                MeterLabels("You join on night ${crew.firstNight}", "${crew.ownNights} ${pluralOf(crew.ownNights, "night")} for you")
+                MeterLabels(
+                    tr(R.string.lobby_you_join_night, crew.firstNight),
+                    trn(R.plurals.lobby_nights_for_you, crew.ownNights),
+                )
             },
         )
     } else if (crew.firstNight > 1) {
         // Put in by the team part-way through: this account's own run starts on a later day.
         CrewHero(
-            chip = "Joining on day ${crew.firstNight}",
+            chip = tr(R.string.lobby_chip_joining_day, crew.firstNight),
             tone = Tone.OK,
             icon = Lucide.Clock,
-            headline = "Starts in ${untilStart(crew.startsIn)}",
-            line =
-                "This crew is already running. Your first day is day ${crew.firstNight}, from midnight, your time. " +
-                    "Install the others before then and no day counts against you.",
+            headline = startsInLine(crew.startsIn),
+            line = tr(R.string.lobby_joining_line, crew.firstNight),
             meter = {
                 DayMeter(crew.firstNight - 1, done = true, from = crew.firstNight, total = crew.runDays)
-                MeterLabels("You join on day ${crew.firstNight}", "${crew.ownNights} ${pluralOf(crew.ownNights, "day")} for you")
+                MeterLabels(
+                    tr(R.string.lobby_you_join_day, crew.firstNight),
+                    trn(R.plurals.lobby_days_for_you, crew.ownNights),
+                )
             },
         )
     } else {
         CrewHero(
-            chip = "Full, ${CrewRules.SEATS} of ${CrewRules.SEATS}",
+            chip = tr(R.string.lobby_chip_full, CrewRules.SEATS, CrewRules.SEATS),
             tone = Tone.OK,
             icon = Lucide.Clock,
-            headline = "Starts in ${untilStart(crew.startsIn)}",
-            line = "Day 1 begins at midnight, your time. Install the other ${CrewRules.NIGHTLY} before then and no day counts against you.",
+            headline = startsInLine(crew.startsIn),
+            line = trn(R.plurals.lobby_full_line, CrewRules.NIGHTLY),
             meter = {
                 SeatMeter(crew.filled, checking)
-                MeterLabels("Everyone's in", "Day 1 at midnight, your time")
+                MeterLabels(tr(R.string.lobby_everyone_in), tr(R.string.lobby_day_one_midnight))
             },
         )
     }
+}
+
+/** "Starts in 9h 14m", and its own sentence when there is under a minute to go. */
+private fun startsInLine(ms: Long): String =
+    if (ms < 60_000L) tr(R.string.lobby_starts_in_any_moment) else tr(R.string.lobby_starts_in, untilStart(ms))
+
+/** Under the seat meter: how many are in, and how many of the taken seats are still being checked. */
+private fun inLine(
+    filled: Int,
+    checking: Int,
+): String {
+    val accepted = trn(R.plurals.lobby_meter_in, filled)
+    if (checking <= 0) return accepted
+    return tr(R.string.lobby_meter_in_and_checked, accepted, trn(R.plurals.lobby_meter_checked, checking))
 }
 
 @Composable
@@ -204,17 +225,17 @@ private fun LobbyYourApp(
 ) {
     val (chip, tone) =
         when {
-            mine.state == SeatState.CHECKING -> "Checking" to Tone.WARN
+            mine.state == SeatState.CHECKING -> tr(R.string.lobby_chip_checking) to Tone.WARN
             mine.reports > 0 -> "${mine.reports}" to Tone.WARN
-            else -> "In" to Tone.OK
+            else -> tr(R.string.lobby_chip_in) to Tone.OK
         }
     val reported = mine.state != SeatState.CHECKING && mine.reports > 0
     val status =
         when {
-            mine.state == SeatState.CHECKING -> "Play couldn't check it, so members are trying it."
-            mine.reports > 0 -> "Play shows it to the testers group, but a member had trouble."
-            !crew.filling -> "Play shows it to the testers group. The crew is full, so it stays in now."
-            else -> "Play shows it to the testers group."
+            mine.state == SeatState.CHECKING -> tr(R.string.lobby_app_checking)
+            mine.reports > 0 -> tr(R.string.lobby_app_reported)
+            !crew.filling -> tr(R.string.lobby_app_shown_full)
+            else -> tr(R.string.lobby_app_shown)
         }
     YourAppCard(
         mine,
@@ -223,10 +244,8 @@ private fun LobbyYourApp(
         status,
         extra = {
             when {
-                mine.state == SeatState.CHECKING ->
-                    Quotes(emptyList(), "${mine.yes} Yes and ${mine.no} No so far. $DECIDES Make sure the sign-in works.")
-                mine.reportList.isNotEmpty() ->
-                    SeatReports(mine, "One more report sends it back. Check the sign-in still works.")
+                mine.state == SeatState.CHECKING -> Quotes(emptyList(), askedSoFar(mine))
+                mine.reportList.isNotEmpty() -> SeatReports(mine, tr(R.string.lobby_one_more_report))
             }
         },
         action =
@@ -235,19 +254,26 @@ private fun LobbyYourApp(
                     Spacer(Modifier.height(12.dp))
                     val leaving = actions.busySeat == mine.id
                     Secondary(
-                        if (leaving) "Taking it out" else "Take it back out",
+                        if (leaving) tr(R.string.lobby_taking_out) else tr(R.string.lobby_take_back_out),
                         Modifier.fillMaxWidth(),
                         destructive = true,
                         busy = leaving,
                     ) { actions.onLeave(mine) }
-                    QuietNote("Your ${CrewRules.SEAT_COST} tix come back in full.", Modifier.padding(top = 10.dp))
+                    QuietNote(trn(R.plurals.lobby_tix_come_back, CrewRules.SEAT_COST), Modifier.padding(top = 10.dp))
                 }
             } else {
                 null
             },
         chipIcon = if (reported) Lucide.Flag else null,
-        chipDescription = if (reported) "${mine.reports} ${pluralOf(mine.reports, "report")}" else null,
+        chipDescription = if (reported) trn(R.plurals.lobby_reports, mine.reports) else null,
     )
+}
+
+/** Under an app members are trying: the answers so far, how it is decided, and what its owner can do. */
+private fun askedSoFar(mine: CrewSeat): String {
+    val soFar = tr(R.string.lobby_votes_so_far, mine.yes, mine.no)
+    val advice = tr(R.string.common_join_sentences, decides, tr(R.string.lobby_check_sign_in))
+    return tr(R.string.common_join_sentences, soFar, advice)
 }
 
 /** Your app came back before the run: why, in the members' own words, and the way back in. */
@@ -260,19 +286,22 @@ private fun SentBack(
     val byTeam = mine.state == SeatState.REMOVED
     androidx.compose.foundation.layout.Column {
         CrewHero(
-            chip = if (byTeam) "Taken out" else "Sent back",
+            chip = if (byTeam) tr(R.string.lobby_chip_taken_out) else tr(R.string.lobby_chip_sent_back),
             tone = Tone.BAD,
             icon = Lucide.Undo2,
-            headline = if (byTeam) "The TestTrack team took your app out" else "Your app came back",
-            line = mine.outReason.ifBlank { if (byTeam) "It is not in ${crew.name} any more." else "It came back to you before the run." },
+            headline = if (byTeam) tr(R.string.lobby_team_took_app_out) else tr(R.string.lobby_your_app_came_back),
+            line =
+                mine.outReason.ifBlank {
+                    if (byTeam) tr(R.string.lobby_it_is_not_in, crew.name) else tr(R.string.lobby_came_back_before_run)
+                },
             extra = {
-                SeatReports(mine, "What members wrote. Who wrote it isn't shown.", Tone.BAD)
+                SeatReports(mine, tr(R.string.lobby_members_wrote), Tone.BAD)
             },
-            action = if (byTeam) "Put it in a crew again" else "Fix it, then put it in again",
+            action = if (byTeam) tr(R.string.lobby_put_in_again) else tr(R.string.lobby_fix_then_put_in),
             onAction = actions.onTakeSeat,
         )
         QuietNote(
-            seatRefundLine(mine, if (byTeam) "" else " Fix what's wrong, then put it in a crew again."),
+            seatRefundLine(mine, if (byTeam) "" else tr(R.string.lobby_fix_whats_wrong)),
             Modifier.padding(top = 10.dp),
         )
     }
@@ -312,11 +341,11 @@ fun CrewRunPhase(
         if (crew.nightsDone) {
             block { NightsDoneHero(crew) }
             if (crew.volunteer != null) {
-                item { CrewHeading("Your part") }
+                item { CrewHeading(tr(R.string.lobby_heading_your_part)) }
                 block { VolunteerCard(crew, actions) }
             }
             crew.mine?.let { mine ->
-                item { CrewHeading("Your app") }
+                item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
                 block { TestersCard(crew, mine, actions) }
                 privateRow(mine, actions)
                 // The crew is still on its last night: Update can still go, but a down night cannot.
@@ -342,17 +371,17 @@ fun CrewRunPhase(
         // Tonight's pictures missing or sending, and any older night's still on the phone.
         block { PicturesDueCard(crew.apps + crew.optional, actions) }
         crew.mine?.let { mine ->
-            item { CrewHeading("Your app") }
+            item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
             block { TestersCard(crew, mine, actions) }
             privateRow(mine, actions)
             block { OwnerToolsCard(mine, actions) }
         }
         if (crew.volunteer != null) {
-            item { CrewHeading("Your part") }
+            item { CrewHeading(tr(R.string.lobby_heading_your_part)) }
             block { VolunteerCard(crew, actions) }
         }
         if (apps.isNotEmpty()) {
-            item { CrewHeading("Apps", "${apps.size}") }
+            item { CrewHeading(tr(R.string.lobby_heading_apps), "${apps.size}") }
             rows("app", apps, { it.app.id }) { entry ->
                 CrewRunAppTile(
                     entry.app,
@@ -398,22 +427,22 @@ fun CrewRecordPhase(
     now: Instant = Instant.now(),
 ) {
     if (record == null) {
-        if (failed) RobotOffline("This crew didn't load", onRetry = onRetry) else RecordPageLoading()
+        if (failed) RobotOffline(tr(R.string.lobby_record_load_failed), onRetry = onRetry) else RecordPageLoading()
         return
     }
     val pruned = record.pruned || crew.pruned
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = ListTop, bottom = Gutter + dockRoom())) {
         block { RecordHero(record, crew.detailsUntil, pruned, busy, onAnswer, onClaim, onOpenCrew, now) }
         if (!record.ran()) return@LazyColumn
-        item { CrewHeading("Your app") }
+        item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
         block { YourAppRow(record, if (pruned) null else onMembers) }
         if (record.nights.isNotEmpty() || nightCountsOf(record).isNotEmpty()) {
-            item { CrewHeading("Your nights") }
+            item { CrewHeading(tr(R.string.lobby_heading_your_nights)) }
             block { NightsCard(record, showStrip = !pruned) }
         }
         // The apps are kept with the record when the details are cleared, so this stays after it.
         if (record.crewApps.isNotEmpty()) {
-            item { CrewHeading("Apps", "${record.crewApps.size}") }
+            item { CrewHeading(tr(R.string.lobby_heading_apps), "${record.crewApps.size}") }
             block {
                 UninstallAllSection(
                     apps = record.crewApps,
@@ -432,20 +461,24 @@ fun CrewRecordPhase(
 /** What came back for a seat that left before its run, as the server says it was paid. */
 internal fun seatRefundLine(
     seat: CrewSeat,
+    /** A whole sentence to say next, or nothing. */
     after: String = "",
-): String =
-    when {
-        seat.refunded > 0 -> "Your ${seat.refunded} tix are back.$after"
-        seat.charged == 0 -> "It was placed free by the TestTrack team, so there was nothing to refund.$after"
-        seat.charged > 0 -> "Your ${seat.charged} tix are on their way back.$after"
-        // An older server that does not say: the usual price, as before.
-        else -> "Your ${CrewRules.SEAT_COST} tix are back.$after"
-    }
+): String {
+    val refund =
+        when {
+            seat.refunded > 0 -> trn(R.plurals.lobby_tix_are_back, seat.refunded)
+            seat.charged == 0 -> tr(R.string.lobby_placed_free)
+            seat.charged > 0 -> trn(R.plurals.lobby_tix_on_way_back, seat.charged)
+            // An older server that does not say: the usual price, as before.
+            else -> trn(R.plurals.lobby_tix_are_back, CrewRules.SEAT_COST)
+        }
+    return if (after.isEmpty()) refund else tr(R.string.common_join_sentences, refund, after)
+}
 
 /** What a seat out of a running crew came to: refunded only before its run began. */
 internal fun seatOutLine(seat: CrewSeat): String =
     when {
-        seat.refunded > 0 -> "Its ${seat.refunded} tix were refunded."
-        seat.charged == 0 -> "It was placed free by the TestTrack team, so there was nothing to refund."
-        else -> "Seats are kept once a run starts, so this one's tix aren't refunded."
+        seat.refunded > 0 -> trn(R.plurals.lobby_its_tix_refunded, seat.refunded)
+        seat.charged == 0 -> tr(R.string.lobby_placed_free)
+        else -> tr(R.string.lobby_seats_kept)
     }

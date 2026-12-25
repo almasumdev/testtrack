@@ -17,6 +17,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Smartphone
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 internal data class CrewLobbyPlace(
@@ -48,11 +51,15 @@ internal fun CrewLobbyAppIcons(crew: Crew) {
     val accepted = places.count { it.state == SeatState.CONFIRMED }
     val checking = places.count { it.state == SeatState.CHECKING }
     val mine = places.any { it.seat?.mine == true }
-    CrewAppIconStrip(
-        CrewRules.SEATS,
-        "$accepted confirmed, $checking checking, ${CrewRules.SEATS - accepted - checking} open seats." +
-            if (mine) " The dot marks your app." else "",
-    ) { side ->
+    val counts =
+        tr(
+            R.string.lobby_icons_summary,
+            trn(R.plurals.lobby_icons_confirmed, accepted),
+            trn(R.plurals.lobby_icons_checking, checking),
+            trn(R.plurals.lobby_icons_open, CrewRules.SEATS - accepted - checking),
+        )
+    val said = if (mine) tr(R.string.common_join_sentences, counts, tr(R.string.lobby_icons_your_dot)) else counts
+    CrewAppIconStrip(CrewRules.SEATS, said) { side ->
         places.forEachIndexed { index, place ->
             key(place.seat?.id ?: "place-$index") {
                 val shape = RoundedCornerShape(side * 0.3f)

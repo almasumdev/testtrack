@@ -1,6 +1,8 @@
 package com.eazyverse.testtrack.ui
 
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.viewmodel.PrivateState
 import com.eazyverse.testtrack.viewmodel.PrivateTest
 import com.eazyverse.testtrack.viewmodel.PrivateTester
@@ -40,12 +42,17 @@ internal fun privateSquares(
 /** The short line under their name on the owner's list. */
 internal fun privateLineOf(tester: PrivateTester): Pair<String, Tone> =
     when (tester.state) {
-        PrivateState.INVITED -> "Invited, no answer yet" to Tone.QUIET
-        PrivateState.DECLINED -> "Declined your invite" to Tone.BAD
-        PrivateState.LEFT -> "Stopped testing" to Tone.QUIET
-        PrivateState.ENDED -> "Testing ended" to Tone.QUIET
-        PrivateState.REMOVED -> "Removed" to Tone.QUIET
-        PrivateState.ACCEPTED -> if (tester.openedTonight) "Opened tonight" to Tone.OK else "Not opened tonight" to Tone.QUIET
+        PrivateState.INVITED -> tr(R.string.lobby_tester_invited) to Tone.QUIET
+        PrivateState.DECLINED -> tr(R.string.lobby_tester_declined) to Tone.BAD
+        PrivateState.LEFT -> tr(R.string.lobby_tester_left) to Tone.QUIET
+        PrivateState.ENDED -> tr(R.string.lobby_tester_ended) to Tone.QUIET
+        PrivateState.REMOVED -> tr(R.string.lobby_tester_removed) to Tone.QUIET
+        PrivateState.ACCEPTED ->
+            if (tester.openedTonight) {
+                tr(R.string.lobby_opened_tonight) to Tone.OK
+            } else {
+                tr(R.string.lobby_not_opened_tonight) to Tone.QUIET
+            }
     }
 
 /** A private tester as the grid and the tile draw a crew's tester. */
@@ -73,7 +80,7 @@ internal fun privateTesterOf(
 
 /** Beside the name: the nights they have been in since they said yes; blank before. */
 internal fun privateNightsLabel(tester: PrivateTester): String =
-    tester.nights.size.let { if (it > 0) "$it ${pluralOf(it, "night")}" else "" }
+    tester.nights.size.let { if (it > 0) trn(R.plurals.common_nights, it) else "" }
 
 /** The owner's list in the order it reads: testing (opened tonight first), asked, then the rest. */
 internal fun privateOrder(testers: List<PrivateTester>): List<PrivateTester> =
@@ -93,8 +100,8 @@ internal fun privateOrder(testers: List<PrivateTester>): List<PrivateTester> =
 /** The grid's chip: how many of those testing now opened the app tonight. */
 internal fun privateChipOf(testers: List<PrivateTester>): Pair<String, Tone> {
     val testing = testers.filter { it.state == PrivateState.ACCEPTED }
-    if (testing.isEmpty()) return "Nobody testing now" to Tone.QUIET
-    return "${testing.count { it.openedTonight }} of ${testing.size} opened tonight" to Tone.ACCENT
+    if (testing.isEmpty()) return tr(R.string.lobby_tester_nobody) to Tone.QUIET
+    return tr(R.string.lobby_tester_opened_of, testing.count { it.openedTonight }, testing.size) to Tone.ACCENT
 }
 
 /** When testing ends: with the crew, said in days. */
@@ -103,18 +110,27 @@ internal fun privateEndsLine(
     daysLeft: Int,
 ): String =
     if (daysLeft <= 0) {
-        "Testing ends with $crewName after tonight."
+        tr(R.string.lobby_private_ends_tonight, crewName)
     } else {
-        "Testing ends with $crewName in $daysLeft ${pluralOf(daysLeft, "day")}."
+        trn(R.plurals.lobby_private_ends_in, daysLeft, crewName, daysLeft)
     }
 
 /** Why an ask the reader said yes to stopped, as far as the phone can tell. */
-internal fun PrivateTest.stoppedLine(): String = if (runOver) "$crewName ended, so testing stopped" else "Testing for $ownerName stopped"
+internal fun PrivateTest.stoppedLine(): String =
+    if (runOver) tr(R.string.lobby_stopped_crew_ended, crewName) else tr(R.string.lobby_stopped_owner, ownerName)
+
+/** [stoppedLine] as a full sentence, where it stands as text rather than a label. */
+internal fun PrivateTest.stoppedSentence(): String =
+    if (runOver) {
+        tr(R.string.lobby_stopped_crew_ended_sentence, crewName)
+    } else {
+        tr(R.string.lobby_stopped_owner_sentence, ownerName)
+    }
 
 /** How it is going, for the person testing: nights opened, and who sees them. */
 internal fun PrivateTest.openedLine(): String =
     if (nightsIn <= 0) {
-        "Open it tonight and $ownerName sees it. Nobody else does."
+        tr(R.string.lobby_opened_none, ownerName)
     } else {
-        "You opened it on $openedDays of $nightsIn ${pluralOf(nightsIn, "night")}. $ownerName sees each one, nobody else does."
+        trn(R.plurals.lobby_opened_of, nightsIn, openedDays, nightsIn, ownerName)
     }
