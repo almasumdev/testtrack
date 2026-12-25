@@ -1,4 +1,309 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- P1: shell, sign-in, services. Keys start with sys_. -->
 <resources>
+    <!-- App shell. -->
+    <!-- A button that closes a notice. -->
+    <string name="sys_ok">OK</string>
+    <!-- Title of a notice after the team deleted this account and it was signed out. -->
+    <string name="sys_account_deleted_title">This account was deleted</string>
+    <string name="sys_account_deleted_body">Write to support to get it back.</string>
+    <!-- Only a developer sees this, in a build without its keys. The file names stay as they are. -->
+    <string name="sys_not_configured">Not configured. Copy local.properties.example to local.properties, fill in the keys and rebuild.</string>
+    <!-- A short message after asking for feedback. "Circle" is the name of a tab. -->
+    <string name="sys_request_on_circle">Your request is on Circle.</string>
+
+    <!-- Sign-in sheet: titles, one for each state. -->
+    <string name="sys_signin_start_title">Sign in to TestTrack</string>
+    <string name="sys_signin_working_title">Signing you in</string>
+    <string name="sys_signin_cancelled_title">Sign-in was cancelled</string>
+    <string name="sys_signin_offline_title">No internet connection</string>
+    <string name="sys_signin_no_account_title">No Google account found</string>
+    <string name="sys_signin_failed_title">Sign-in didn\'t work</string>
+    <string name="sys_signin_done_title">You\'re signed in</string>
+
+    <!-- Sign-in sheet: the lines under the title and the buttons. -->
+    <string name="sys_signin_start_why">Your crews, apps and tix are saved to your account, so they are there on any phone you sign in on.</string>
+    <!-- Button with Google\'s logo. Use Google\'s own wording for it. -->
+    <string name="sys_continue_google">Continue with Google</string>
+    <!-- Small note under that button. -->
+    <string name="sys_signin_testers_note">Google Play links testers by their Google account.</string>
+    <string name="sys_signin_working_why">This takes a few seconds.</string>
+    <string name="sys_signin_cancelled_why">You can try again or keep looking around.</string>
+    <!-- Button that closes the sheet without signing in. -->
+    <string name="sys_signin_keep_looking">Keep looking around</string>
+    <string name="sys_signin_offline_why">Sign-in needs the internet. Check your Wi-Fi or mobile data, then try again.</string>
+    <string name="sys_signin_no_account_why">Add a Google account to this phone, then come back and try again.</string>
+    <!-- Button that opens the phone\'s own screen for adding an account. -->
+    <string name="sys_signin_add_account">Add a Google account</string>
+    <string name="sys_signin_failed_default">Couldn\'t sign you in. Your account is fine. Try again in a moment.</string>
+    <string name="sys_signin_unreachable">Can\'t reach TestTrack right now. Try again in a moment.</string>
+    <!-- Google\'s account chooser never answered. "Continue with Google" must match the button sys_continue_google. -->
+    <string name="sys_signin_google_silent">Google didn\'t answer. Close TestTrack from your recent apps, open it again and tap Continue with Google. If it happens again, restart your phone. Your account is fine.</string>
+
+    <!-- Sign-in sheet: cards shown once after signing in. -->
+    <string name="sys_starter_title">Starter tix already used</string>
+    <!-- %1$d is how many tix a new account starts with. "tix" is the app\'s own credit and stays "tix". -->
+    <plurals name="sys_starter_body">
+        <item quantity="one">Each phone gets %1$d starter tix once, and this one already has. You start at 0 and earn tix by reviewing other apps.</item>
+        <item quantity="other">Each phone gets %1$d starter tix once, and this one already has. You start at 0 and earn tix by reviewing other apps.</item>
+    </plurals>
+    <string name="sys_invited_title">You were invited</string>
+    <!-- %1$d is how many tix a friend\'s invite pays. -->
+    <plurals name="sys_invited_body">
+        <item quantity="one">You get %1$d tix when your first crew finishes.</item>
+        <item quantity="other">You get %1$d tix when your first crew finishes.</item>
+    </plurals>
+
+    <!-- Sign-in sheet: title and reason for each place that asks for a sign-in. "Circle" and "Open" are names of tabs. -->
+    <string name="sys_reason_feedback_title">Sign in to ask for feedback</string>
+    <string name="sys_reason_feedback_why">You ask for feedback on one of your own apps and pay for it in tix, so you need to sign in first.</string>
+    <string name="sys_reason_review_title">Sign in to review apps</string>
+    <string name="sys_reason_review_why">Each review you finish pays you tix, kept on your account. You can browse Circle without signing in.</string>
+    <string name="sys_reason_waiting_title">Sign in to see what is waiting</string>
+    <string name="sys_reason_waiting_why">Here you see reviews of your apps. You can browse the rest of Circle without signing in.</string>
+    <string name="sys_reason_crew_title">Sign in to join a crew</string>
+    <string name="sys_reason_crew_why">A seat, the apps to open each night and the crews you have finished all belong to your account. You can look at the Open tab without signing in.</string>
+    <string name="sys_reason_apps_title">Sign in to see your apps</string>
+    <string name="sys_reason_apps_why">Here you see the apps you have added and how their tests are going. You can browse the rest of TestTrack without signing in.</string>
+    <string name="sys_reason_record_title">Sign in to see your record</string>
+    <string name="sys_reason_record_why">Here you see your level, your tix and what you have done. You can browse the rest of TestTrack without signing in.</string>
+    <string name="sys_reason_add_title">Sign in to add an app</string>
+    <string name="sys_reason_add_why">The apps you add belong to your account, so you need to sign in first.</string>
+
+    <!-- Row above the crew tabs while notifications are off. -->
+    <string name="sys_remind_turn_on_title">Turn on reminders</string>
+    <!-- "8 pm" is when the reminder comes. -->
+    <string name="sys_remind_turn_on_why">When apps are left at 8 pm</string>
+    <!-- Small button on that row. -->
+    <string name="sys_remind_turn_on">Turn on</string>
+    <string name="sys_remind_off_title">Reminders are off</string>
+    <string name="sys_remind_off_why">Off in Android settings</string>
+    <!-- Small button that opens Android\'s settings. -->
+    <string name="sys_remind_settings">Settings</string>
+
+    <!-- Testers group sheet: titles. -->
+    <string name="sys_group_title_checking">Checking the testers group</string>
+    <string name="sys_group_title_join">Join the testers group</string>
+    <string name="sys_group_title_joined">You\'re in the testers group</string>
+    <string name="sys_group_title_still_out">Not in the group yet</string>
+    <string name="sys_group_title_failed">Couldn\'t check the group</string>
+
+    <!-- Testers group sheet: the lines under the title. -->
+    <string name="sys_group_checking_why">Reviews and crew testing need it. This takes a few seconds.</string>
+    <string name="sys_group_join_why">App owners share their closed tests with this group. Join it once and you can install them from Play.</string>
+    <string name="sys_group_joined_why">Reviews and crew testing are open to you.</string>
+    <!-- "Join group" is the button on Google\'s group page. -->
+    <string name="sys_group_still_out_why">Google can take a minute or two after you tap Join group. If it still says no, check these two things.</string>
+    <!-- Follows the reason a check failed. -->
+    <string name="sys_group_still_in">If you already joined, you\'re still in.</string>
+
+    <!-- Testers group sheet: the account row, a short status under the email address. -->
+    <!-- Stands where the email address would, when there is none. -->
+    <string name="sys_group_this_account">This Google account</string>
+    <string name="sys_group_status_checking">Checking now</string>
+    <string name="sys_group_status_out">Not in the group yet</string>
+    <string name="sys_group_status_in">In the testers group</string>
+    <string name="sys_group_status_checked">Checked just now</string>
+    <string name="sys_group_status_failed">Couldn\'t check</string>
+
+    <!-- Testers group sheet: buttons. -->
+    <string name="sys_not_now">Not now</string>
+    <!-- Button while the check is running. -->
+    <string name="sys_group_button_checking">Checking</string>
+    <string name="sys_group_open">Open the group</string>
+    <string name="sys_group_already_joined">I already joined</string>
+    <string name="sys_group_check_again">Check again</string>
+    <string name="sys_group_open_again">Open the group again</string>
+
+    <!-- Testers group sheet: the three numbered steps and the hint after a second no. -->
+    <string name="sys_group_step_open">Open the group with this account</string>
+    <!-- "Join group" is the button on Google\'s group page. [b]..[/b] makes it bold. -->
+    <string name="sys_group_step_join">Tap [b]Join group[/b]</string>
+    <!-- Small note under step 2. "posts" are the messages of a Google group. -->
+    <string name="sys_group_step_join_note">After you join, Google may say you can\'t see posts. That\'s normal, you\'re in.</string>
+    <string name="sys_group_step_return">Come back here and we\'ll check again</string>
+    <string name="sys_group_hint_account">Showed a different account?</string>
+    <string name="sys_group_hint_account_answer">Switch to this one at the top, then join</string>
+
+    <!-- Testers group check: why it failed. -->
+    <string name="sys_group_offline">Couldn\'t check the testers group. Check your connection and try again.</string>
+    <string name="sys_group_check_failed">Couldn\'t check the testers group. Try again.</string>
+
+    <!-- Full page: how to add the testers group in Play Console. Use the words Play Console itself
+         shows for "Closed testing", "Testers" and "Google Groups". -->
+    <string name="sys_howto_title">Add the testers group</string>
+    <string name="sys_howto_step_open">Open Closed testing in Play Console</string>
+    <string name="sys_howto_step_track">Open your track, then its Testers tab</string>
+    <string name="sys_howto_step_paste">Pick Google Groups, paste the address and save</string>
+    <string name="sys_howto_step_rollout">Roll out a release to that track</string>
+    <string name="sys_howto_zoom">Pinch or double-tap to zoom</string>
+
+    <!-- The screen an emulator gets instead of the app. -->
+    <!-- Read out for the robot picture. -->
+    <string name="sys_emulator_robot">Real phone needed</string>
+    <string name="sys_emulator_title">TestTrack needs a real phone</string>
+    <string name="sys_emulator_body">Testers have to be real people on real phones, so TestTrack doesn\'t run on emulators.</string>
+    <!-- Link that writes a mail to the team. -->
+    <string name="sys_emulator_tell_us">This is a real phone? Tell us</string>
+
+    <!-- Error lines, shown wherever something failed. -->
+    <string name="sys_error_no_connection">Can\'t reach TestTrack. Check your connection.</string>
+    <string name="sys_error_signin_not_completed">Sign-in was not completed.</string>
+    <string name="sys_error_google_no_account">Google had no account ready. Try once more.</string>
+    <string name="sys_error_google_unfinished">Google couldn\'t finish the sign-in. Try once more.</string>
+    <string name="sys_error_google_refused">Google turned the sign-in down. Try once more in a moment.</string>
+    <string name="sys_error_generic">Something went wrong. Try again in a moment.</string>
+    <string name="sys_error_server_unreachable">Could not reach the server. Try again in a moment.</string>
+    <string name="sys_error_session_ended">Your session ended. Sign in again.</string>
+
+    <!-- Chat notifications: the two categories in Android\'s settings, name and description. -->
+    <string name="sys_chat_channel">Crew chat</string>
+    <string name="sys_chat_channel_about">New messages in your crews\' chats.</string>
+    <string name="sys_chat_mentions_channel">Crew chat mentions</string>
+    <string name="sys_chat_mentions_channel_about">When someone in a crew chat mentions you.</string>
+    <!-- Notification title. %1$d is how many new messages, %2$s the crew\'s name, such as "Crew 81". -->
+    <plurals name="sys_chat_new_in">
+        <item quantity="one">%1$d new in %2$s</item>
+        <item quantity="other">%1$d new in %2$s</item>
+    </plurals>
+    <!-- Notification text. %1$s is a person\'s name. -->
+    <string name="sys_chat_sent_picture">%1$s sent a picture</string>
+
+    <!-- Feedback notifications: the category in Android\'s settings. -->
+    <string name="sys_feedback_channel">Feedback</string>
+    <string name="sys_feedback_channel_about">Reviews to check, and your reviews accepted or refused.</string>
+
+    <!-- Notification to an app\'s owner: somebody reviewed it. %1$s is the app\'s name. The second
+         title is for an app with no name. -->
+    <string name="sys_feedback_new_review">New review of %1$s</string>
+    <string name="sys_feedback_new_review_yours">New review of your app</string>
+    <!-- %1$s is the reviewer\'s name. "theirs" is their review. -->
+    <string name="sys_feedback_sent_theirs">%1$s sent theirs.</string>
+    <string name="sys_feedback_sent_theirs_unnamed">A reviewer sent theirs.</string>
+    <!-- Follows the line above. -->
+    <string name="sys_feedback_check_on_play">Check it on Google Play. It accepts itself in a few days if you don\'t.</string>
+    <string name="sys_feedback_accepts_in_day">It accepts itself in a day if you don\'t check it.</string>
+    <!-- Notification to the owner before a review is accepted without them. %1$s is the app\'s name. -->
+    <string name="sys_feedback_soon_title">%1$s\'s review accepts itself soon</string>
+    <string name="sys_feedback_soon_title_yours">Your app\'s review accepts itself soon</string>
+    <!-- %1$d is a number of hours, with "h" for hours. -->
+    <string name="sys_feedback_soon_body">In about %1$dh it\'s accepted and paid. Check it now if anything\'s wrong.</string>
+
+    <!-- Notifications to a reviewer about their own review. %1$s is the app\'s name; each "unnamed"
+         one is for an app with no name. -->
+    <string name="sys_feedback_accepted">Your review of %1$s was accepted</string>
+    <string name="sys_feedback_accepted_unnamed">Your review of the app was accepted</string>
+    <!-- %1$d is the reward. "tix" stays "tix". -->
+    <plurals name="sys_feedback_tix_yours">
+        <item quantity="one">+%1$d tix are yours.</item>
+        <item quantity="other">+%1$d tix are yours.</item>
+    </plurals>
+    <string name="sys_feedback_refused">Your review of %1$s was refused</string>
+    <string name="sys_feedback_refused_unnamed">Your review of the app was refused</string>
+    <!-- The text under "was refused". %1$s is a time left in short units, such as "1d 4h". -->
+    <string name="sys_feedback_answer_left">You have %1$s to answer.</string>
+    <string name="sys_feedback_answer_once">You can answer once.</string>
+    <!-- Follows either of the two lines above. -->
+    <string name="sys_feedback_then_team">Then the TestTrack team decides.</string>
+    <string name="sys_feedback_team_deciding">The TestTrack team is deciding.</string>
+    <string name="sys_feedback_unpaid">Your review of %1$s wasn\'t paid</string>
+    <string name="sys_feedback_unpaid_unnamed">Your review of the app wasn\'t paid</string>
+    <string name="sys_feedback_no_screenshot">No new screenshot came in time.</string>
+    <string name="sys_feedback_sided">The TestTrack team sided with the developer</string>
+    <!-- The text under that title. -->
+    <string name="sys_feedback_unpaid_line">Your review of %1$s wasn\'t paid.</string>
+    <string name="sys_feedback_unpaid_line_unnamed">Your review of the app wasn\'t paid.</string>
+    <!-- "ran out" is: its time ended. -->
+    <string name="sys_feedback_ran_out">Your review of %1$s ran out</string>
+    <string name="sys_feedback_ran_out_unnamed">Your review of the app ran out</string>
+    <!-- The text under "ran out". "slot" is the place held for this reviewer. -->
+    <string name="sys_feedback_ran_out_visit">It wasn\'t sent within four days of your first visit, so the slot went back.</string>
+    <string name="sys_feedback_ran_out_three_days">It sat unfinished for three days, so the slot went back.</string>
+    <string name="sys_feedback_ran_out_day">It sat unfinished for a day, so the slot went back.</string>
+
+    <!-- Notification ten minutes before a held review slot ends. %1$s is the app\'s name. -->
+    <string name="sys_hold_title">10 minutes left to install %1$s</string>
+    <string name="sys_hold_body">After that your slot can go to someone else.</string>
+
+    <!-- Crew notifications: the category in Android\'s settings. -->
+    <string name="sys_crews_channel">Crews</string>
+    <string name="sys_crews_channel_about">Your crews: filling, starting, apps to open tonight, reports and missed days.</string>
+
+    <!-- Sending a picture: why it did not go. -->
+    <!-- This one waits on the phone and is sent later by itself. -->
+    <string name="sys_picture_full_later">Pictures can\'t be saved right now. They\'ll send by themselves later.</string>
+    <!-- This one the person has to send again. -->
+    <string name="sys_picture_full_now">Pictures can\'t be saved right now. Try again later.</string>
+    <string name="sys_picture_update">Update TestTrack to send this picture.</string>
+    <string name="sys_picture_too_big">That picture is too big. Choose a smaller one.</string>
+    <string name="sys_picture_not_usable">That picture can\'t be used. Choose another.</string>
+    <string name="sys_picture_try_later">That picture couldn\'t be sent. Try again in a moment.</string>
+    <string name="sys_picture_unreadable">That image could not be read.</string>
+    <string name="sys_picture_account_changed">The account changed. These pictures wait for the account that took them.</string>
+    <string name="sys_picture_offline">We could not reach TestTrack. The pictures will go by themselves when you are back online.</string>
+
+    <!-- The floating camera button for a review\'s screenshot. -->
+    <!-- Read out for the button. -->
+    <string name="sys_capture_button">Take the review screenshot. Drag to move it.</string>
+    <string name="sys_capture_notification">Tap the camera button to take your review screenshot</string>
+    <!-- A category in Android\'s notification settings. -->
+    <string name="sys_capture_channel">Review screenshot</string>
+
+    <!-- The camera that takes a picture of each app opened in the night\'s round. -->
+    <string name="sys_camera_notification">Taking one picture of each app you open tonight</string>
+    <!-- A category in Android\'s notification settings. -->
+    <string name="sys_camera_channel">Tonight\'s pictures</string>
+
+    <!-- Taking back a report of an app: why it was not possible. -->
+    <string name="sys_withdraw_none">There is no report to withdraw.</string>
+    <string name="sys_withdraw_night_over">That night is over, so the report stays.</string>
+    <string name="sys_withdraw_whole_run">That report covers the whole run, so it stays.</string>
+    <string name="sys_withdraw_app_out">That app is out of the crew, so the report stays.</string>
+
+    <!-- The night\'s round of opening apps: short messages at the foot of the crew page. -->
+    <!-- %1$d is how many apps were left out. -->
+    <plurals name="sys_round_skipped">
+        <item quantity="one">%1$d app skipped.</item>
+        <item quantity="other">%1$d apps skipped.</item>
+    </plurals>
+    <!-- %1$s is an app\'s name, %2$d and %3$d are seconds, with "s" for seconds. -->
+    <string name="sys_round_short">%1$s was open %2$ds. It needs %3$ds to count.</string>
+    <!-- %1$s is an app\'s name in the next five. -->
+    <string name="sys_round_not_installed">%1$s isn\'t on this phone.</string>
+    <string name="sys_round_not_opened">%1$s didn\'t open.</string>
+    <string name="sys_round_not_saved">%1$s wasn\'t saved. Open it again when you\'re online.</string>
+    <string name="sys_round_you_skipped">You skipped %1$s.</string>
+    <string name="sys_round_broke">Something went wrong with %1$s. It was skipped.</string>
+    <!-- %1$s is an app\'s name. "Open all" is the button that starts the round. -->
+    <string name="sys_round_stopped_at">Stopped at %1$s. Tap Open all to go on.</string>
+    <string name="sys_round_sharing_stopped">Screen sharing stopped. Tap Open all to go on.</string>
+    <!-- "Usage access" is the name of an Android setting. -->
+    <string name="sys_round_usage_off">Usage access is off. Turn it on, then tap Open all.</string>
+    <string name="sys_round_not_opening">Apps aren\'t opening from the timer. Tap Open all to try again.</string>
+    <string name="sys_round_offline">Couldn\'t reach TestTrack, so the round stopped. Tap Open all when you\'re online.</string>
+    <string name="sys_round_new_night">It\'s a new night. Tap Open all again.</string>
+    <!-- %1$d is how many apps have no picture. A "row" is that app\'s line on the crew page. -->
+    <plurals name="sys_round_missing">
+        <item quantity="one">%1$d picture is missing. Add it from its row.</item>
+        <item quantity="other">%1$d pictures are missing. Add them from their rows.</item>
+    </plurals>
+    <!-- The same, when the apps did count. -->
+    <plurals name="sys_round_counted_missing">
+        <item quantity="one">Counted, but %1$d picture is missing. Add it from its row.</item>
+        <item quantity="other">Counted, but %1$d pictures are missing. Add them from their rows.</item>
+    </plurals>
+
+    <!-- The small floating control over a tested app: the sign-in the app\'s owner gave. -->
+    <!-- Labels in a narrow column, at most about 9 characters each. -->
+    <!-- For a note with no separate parts. -->
+    <string name="sys_dock_sign_in">Sign-in</string>
+    <string name="sys_dock_username">Username</string>
+    <string name="sys_dock_password">Password</string>
+    <!-- Anything else the owner added. -->
+    <string name="sys_dock_also">Also</string>
+    <!-- Takes the label\'s place for a moment after a tap: the value was typed into the app, or copied. -->
+    <string name="sys_dock_filled">Filled</string>
+    <string name="sys_dock_copied">Copied</string>
+    <!-- Read out for a row. %1$s is one of the labels above. -->
+    <string name="sys_dock_copy_part">Copy %1$s</string>
 </resources>

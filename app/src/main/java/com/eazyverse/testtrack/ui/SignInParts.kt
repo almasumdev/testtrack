@@ -24,6 +24,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Ticket
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.SignInUi
 
@@ -31,11 +34,12 @@ import com.eazyverse.testtrack.viewmodel.SignInUi
 // which is what decides which of them to show.
 
 /** What a failure says when nothing more specific than "it did not work" is known. */
-internal const val DEFAULT_FAILURE =
-    "Couldn't sign you in. Your account is fine. Try again in a moment."
+internal val DEFAULT_FAILURE: String
+    get() = tr(R.string.sys_signin_failed_default)
 
 /** What a failure says when the phone is online but TestTrack's own server could not be reached. */
-internal const val UNREACHABLE_FAILURE = "Can't reach TestTrack right now. Try again in a moment."
+internal val UNREACHABLE_FAILURE: String
+    get() = tr(R.string.sys_signin_unreachable)
 
 /** The line under the title: 14 on 20, in the second ink. */
 @Composable
@@ -146,7 +150,7 @@ internal fun SignedIn(
         // An invite needs the starter claim, so the two never both apply.
         if (state.starterUsed) StarterCard() else InvitedCard(state.invitedTix)
         Spacer(Modifier.height(20.dp))
-        Primary("OK", onClick = onOk)
+        Primary(tr(R.string.sys_ok), onClick = onOk)
     } else {
         Spacer(Modifier.height(14.dp))
         ThinBar()
@@ -159,10 +163,8 @@ internal fun StarterCard() {
     NoticeCard(
         icon = Lucide.Ticket,
         tone = Tone.WARN,
-        title = "Starter tix already used",
-        body =
-            "Each phone gets ${FeedRules.STARTER_TIX} starter tix once, and this one already has. " +
-                "You start at 0 and earn tix by reviewing other apps.",
+        title = tr(R.string.sys_starter_title),
+        body = trn(R.plurals.sys_starter_body, FeedRules.STARTER_TIX),
     )
 }
 
@@ -172,8 +174,8 @@ internal fun InvitedCard(tix: Int) {
     NoticeCard(
         icon = Lucide.Ticket,
         tone = Tone.OK,
-        title = "You were invited",
-        body = "You get $tix tix when your first crew finishes.",
+        title = tr(R.string.sys_invited_title),
+        body = trn(R.plurals.sys_invited_body, tix),
     )
 }
 

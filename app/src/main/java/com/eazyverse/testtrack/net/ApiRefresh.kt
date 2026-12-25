@@ -1,5 +1,7 @@
 package com.eazyverse.testtrack.net
 
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import kotlin.coroutines.CoroutineContext
@@ -41,7 +43,7 @@ internal object ApiRefresh {
         when (quietly(used)) {
             Swap.Ok -> true
             Swap.Dead -> false
-            Swap.Transient -> throw (pausedWith ?: ApiError(503, "refresh_failed", "Could not reach the server. Try again in a moment."))
+            Swap.Transient -> throw (pausedWith ?: ApiError(503, "refresh_failed", tr(R.string.sys_error_server_unreachable)))
         }
 
     /**
@@ -56,7 +58,7 @@ internal object ApiRefresh {
         val had = ApiSession.access != null
         ensureFresh()
         val token = ApiSession.access
-        if (had && token == null) throw ApiError(401, "unauthenticated", "Your session ended. Sign in again.")
+        if (had && token == null) throw ApiError(401, "unauthenticated", tr(R.string.sys_error_session_ended))
         context.checkBound()
         return token
     }

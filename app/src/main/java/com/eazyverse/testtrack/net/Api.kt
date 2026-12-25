@@ -1,8 +1,10 @@
 package com.eazyverse.testtrack.net
 
 import com.eazyverse.testtrack.BuildConfig
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.EmulatorGate
 import com.eazyverse.testtrack.domain.cacheUsable
+import com.eazyverse.testtrack.domain.tr
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -477,7 +479,7 @@ object Api {
                 val body = json.decodeFromString<ApiErrorOut>(text).error
                 ApiError(status, body.code, body.message, body.plainDetails())
             } catch (_: Exception) {
-                ApiError(status, "unknown", "Something went wrong. Try again in a moment.")
+                ApiError(status, "unknown", tr(R.string.sys_error_generic))
             }
         if (error.code == AccountGone.CODE) AccountGone.deleted(error.message)
         return error

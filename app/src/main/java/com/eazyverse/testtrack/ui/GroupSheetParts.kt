@@ -24,15 +24,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.User
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 // The pieces the testers group sheet is built from, kept apart from the sheet (GroupSheet.kt),
@@ -53,7 +52,7 @@ internal fun GroupAccountRow(
 ) {
     val t = Tt.colors
     val shape = RoundedCornerShape(TileRadius)
-    val name = email.ifBlank { "This Google account" }
+    val name = email.ifBlank { tr(R.string.sys_group_this_account) }
     Box(
         Modifier
             .fillMaxWidth()
@@ -106,22 +105,26 @@ internal fun GroupAccountRow(
 internal fun GroupSteps(opened: Boolean) {
     val t = Tt.colors
     Column(Modifier.fillMaxWidth()) {
-        StepRow(1, "Open the group with this account", now = !opened, done = opened)
-        StepRow(2, bold("Tap ", "Join group", "", t.text), now = opened)
+        StepRow(1, tr(R.string.sys_group_step_open), now = !opened, done = opened)
+        StepRow(2, strong(R.string.sys_group_step_join), now = opened)
         Text(
-            "After you join, Google may say you can't see posts. That's normal, you're in.",
+            tr(R.string.sys_group_step_join_note),
             Modifier.padding(start = 34.dp).offset(y = (-5).dp),
             style = TextStyles.QuietLine,
             color = t.text3,
         )
-        StepRow(3, "Come back here and we'll check again", now = false)
+        StepRow(3, tr(R.string.sys_group_step_return), now = false)
     }
 }
 
 /** What to check after a second no: one plain row, no card. */
 @Composable
 internal fun GroupHints() {
-    HintRow(Lucide.User, "Showed a different account?", AnnotatedString("Switch to this one at the top, then join"))
+    HintRow(
+        Lucide.User,
+        tr(R.string.sys_group_hint_account),
+        AnnotatedString(tr(R.string.sys_group_hint_account_answer)),
+    )
 }
 
 @Composable
@@ -149,16 +152,3 @@ private fun HintRow(
         }
     }
 }
-
-/** [lead], then [word] in semibold and [ink], then [tail]. */
-private fun bold(
-    lead: String,
-    word: String,
-    tail: String,
-    ink: Color,
-): AnnotatedString =
-    buildAnnotatedString {
-        append(lead)
-        withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = ink)) { append(word) }
-        append(tail)
-    }

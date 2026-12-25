@@ -3,6 +3,7 @@ package com.eazyverse.testtrack.viewmodel
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialUnknownException
 import androidx.credentials.exceptions.NoCredentialException
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.data.FirebaseSignInException
 import com.eazyverse.testtrack.data.StalledException
 import com.eazyverse.testtrack.data.sizedGooglePhoto
@@ -18,6 +19,8 @@ import org.junit.Test
 import java.io.IOException
 
 class SignInOutcomeTest {
+    private val words = EnglishWords()
+
     private val online = { false }
     private val offline = { true }
 

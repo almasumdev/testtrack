@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** Shown instead of the app when the build has no keys in local.properties. */
@@ -17,8 +18,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
 internal fun NotConfigured() {
     Box(Modifier.fillMaxSize().padding(32.dp), Alignment.Center) {
         Text(
-            "Not configured. Copy local.properties.example to local.properties, fill in the " +
-                "keys and rebuild.",
+            tr(R.string.sys_not_configured),
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Center,
             color = Tt.colors.bad,

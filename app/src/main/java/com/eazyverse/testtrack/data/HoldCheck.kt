@@ -9,8 +9,10 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ServerClock
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
@@ -61,8 +63,8 @@ class HoldCheck(
         if (!Instant.now().isBefore(until)) return
         FeedbackWatch.fromPush(
             context,
-            "10 minutes left to install ${inputData.getString(KEY_APP).orEmpty()}",
-            "After that your slot can go to someone else.",
+            tr(R.string.sys_hold_title, inputData.getString(KEY_APP).orEmpty()),
+            tr(R.string.sys_hold_body),
             event = "",
             ref = "",
         )

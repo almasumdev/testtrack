@@ -12,6 +12,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.AppAddScreen
 import com.eazyverse.testtrack.ui.AppPage
 import com.eazyverse.testtrack.ui.AskScreen
@@ -43,7 +44,7 @@ internal fun NavGraphBuilder.appRoutes(
                 // Back to the app page, which lists the request under Feedback; the snack says it is up.
                 onDone = {
                     feed.load(context)
-                    Snacks.done("Your request is on Circle.")
+                    Snacks.done(tr(R.string.sys_request_on_circle))
                     nav.popBackStack()
                 },
                 onBack = { nav.popBackStack() },

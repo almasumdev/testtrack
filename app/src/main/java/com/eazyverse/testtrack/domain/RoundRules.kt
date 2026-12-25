@@ -1,5 +1,7 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.R
+
 /**
  * How a night's round treats an app the server will not count, apart from the phone.
  *
@@ -62,10 +64,11 @@ object RoundRules {
     const val OWN_RESUME_MS = 1_000L
 
     /** How many apps a round left out. */
-    fun skippedLead(count: Int) = if (count == 1) "1 app skipped." else "$count apps skipped."
+    fun skippedLead(count: Int) = trn(R.plurals.sys_round_skipped, count)
 
     /** The round's last line when apps were left out: how many, and why the first was. */
-    fun lastWord(skipped: List<String>): String = if (skipped.isEmpty()) "" else "${skippedLead(skipped.size)} ${skipped.first()}"
+    fun lastWord(skipped: List<String>): String =
+        if (skipped.isEmpty()) "" else tr(R.string.common_join_sentences, skippedLead(skipped.size), skipped.first())
 }
 
 /**

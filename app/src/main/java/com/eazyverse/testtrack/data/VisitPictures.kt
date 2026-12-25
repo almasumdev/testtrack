@@ -3,7 +3,9 @@ package com.eazyverse.testtrack.data
 import android.content.Context
 import android.net.Uri
 import androidx.core.content.edit
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AppNight
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiSession
@@ -61,7 +63,7 @@ object VisitPictures {
         fun late(now: Long = System.currentTimeMillis()) = now - takenAt > LATE_MS
     }
 
-    private const val CHANGED = "The account changed. These pictures wait for the account that took them."
+    private val CHANGED: String get() = tr(R.string.sys_picture_account_changed)
 
     /** How long a picture may wait before the page shows it in red. */
     const val LATE_MS = 3 * 60 * 60 * 1000L
@@ -240,7 +242,7 @@ object VisitPictures {
             } catch (_: SessionMoved) {
                 PictureQueue.Step.Stop(CHANGED)
             } catch (_: Exception) {
-                PictureQueue.Step.Stop("We could not reach TestTrack. The pictures will go by themselves when you are back online.")
+                PictureQueue.Step.Stop(tr(R.string.sys_picture_offline))
             }
         }
 

@@ -51,6 +51,7 @@ import com.eazyverse.testtrack.data.UpdateTier
 import com.eazyverse.testtrack.data.VisitPictures
 import com.eazyverse.testtrack.domain.LaunchDestination
 import com.eazyverse.testtrack.domain.launchDestination
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.AccountGone
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.ui.*
@@ -184,11 +185,11 @@ class MainActivity : ComponentActivity() {
                         val gone by AccountGone.notice.collectAsState()
                         if (gone != null) {
                             Ask(
-                                title = "This account was deleted",
+                                title = tr(R.string.sys_account_deleted_title),
                                 icon = Lucide.TriangleAlert,
                                 tone = Tone.WARN,
-                                body = "Write to support to get it back.",
-                                confirm = "OK",
+                                body = tr(R.string.sys_account_deleted_body),
+                                confirm = tr(R.string.sys_ok),
                                 dismiss = null,
                                 onConfirm = AccountGone::seen,
                                 onDismiss = AccountGone::seen,

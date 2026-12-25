@@ -2,10 +2,13 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.content.Context
 import com.eazyverse.testtrack.MainActivity
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.RoundStore
 import com.eazyverse.testtrack.domain.RoundRules
 import com.eazyverse.testtrack.domain.StopEnd
 import com.eazyverse.testtrack.domain.StopResult
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.Snack
 import com.eazyverse.testtrack.ui.SnackTone
 import java.time.Instant
@@ -20,7 +23,7 @@ import java.time.ZoneId
 internal fun shortLine(
     stop: RoundStore.Stop,
     result: Outcome.Short,
-) = Snack("${stop.label} was open ${result.ms / 1000}s. It needs ${NightRound.COUNT_MS / 1000}s to count.")
+) = Snack(tr(R.string.sys_round_short, stop.label, result.ms / 1000, NightRound.COUNT_MS / 1000))
 
 /**
  * The line for a round that ends after [stop] was recorded: its last word, or a refusal. A counted
@@ -55,35 +58,37 @@ internal fun lastSnack(results: List<StopResult>): Snack? {
     val noPicture = results.count { it.end == StopEnd.COUNTED_NO_PICTURE }
     val problem = results.firstNotNullOfOrNull(::stopLine)
     val word = if (refused.isEmpty() && noPicture == 0) null else roundLastWord(refused, noPicture)
-    val text = listOfNotNull(problem, word).joinToString(" ").ifEmpty { return null }
+    val text =
+        listOfNotNull(problem, word).reduceOrNull { said, next -> tr(R.string.common_join_sentences, said, next) }
+            ?: return null
     return Snack(text, SnackTone.INFO)
 }
 
 /** What is said about one app that did not count, or null when it needs no line of its own (counted, refused, short). */
 internal fun stopLine(result: StopResult): String? =
     when (result.end) {
-        StopEnd.NOT_INSTALLED -> "${result.label} isn't on this phone."
-        StopEnd.NOT_OPENED -> "${result.label} didn't open."
-        StopEnd.NOT_SAVED -> "${result.label} wasn't saved. Open it again when you're online."
-        StopEnd.SKIPPED -> "You skipped ${result.label}."
-        StopEnd.BROKE -> "Something went wrong with ${result.label}. It was skipped."
+        StopEnd.NOT_INSTALLED -> tr(R.string.sys_round_not_installed, result.label)
+        StopEnd.NOT_OPENED -> tr(R.string.sys_round_not_opened, result.label)
+        StopEnd.NOT_SAVED -> tr(R.string.sys_round_not_saved, result.label)
+        StopEnd.SKIPPED -> tr(R.string.sys_round_you_skipped, result.label)
+        StopEnd.BROKE -> tr(R.string.sys_round_broke, result.label)
         StopEnd.COUNTED, StopEnd.COUNTED_NO_PICTURE, StopEnd.REFUSED, StopEnd.SHORT -> null
     }
 
 /** Said when the tester leaves an app that has more apps after it. */
-internal fun stoppedAtLine(label: String) = "Stopped at $label. Tap Open all to go on."
+internal fun stoppedAtLine(label: String) = tr(R.string.sys_round_stopped_at, label)
 
 /** Said when screen sharing ends mid-round, after the app in hand was finished. */
-internal const val SCREEN_SHARING_STOPPED_LINE = "Screen sharing stopped. Tap Open all to go on."
+internal val SCREEN_SHARING_STOPPED_LINE: String get() = tr(R.string.sys_round_sharing_stopped)
 
 /** Said when Android's usage access is turned off mid-round, so nothing can be measured. */
-internal const val USAGE_OFF_LINE = "Usage access is off. Turn it on, then tap Open all."
+internal val USAGE_OFF_LINE: String get() = tr(R.string.sys_round_usage_off)
 
 /** Said when apps in a row do not open from the timer. */
-internal const val NOT_OPENING_LINE = "Apps aren't opening from the timer. Tap Open all to try again."
+internal val NOT_OPENING_LINE: String get() = tr(R.string.sys_round_not_opening)
 
 /** Said when apps in a row cannot be saved, which means the phone is offline. */
-internal const val OFFLINE_ROUND_LINE = "Couldn't reach TestTrack, so the round stopped. Tap Open all when you're online."
+internal val OFFLINE_ROUND_LINE: String get() = tr(R.string.sys_round_offline)
 
 /** A crew app's visit is dated by its night, so a round that has crossed midnight must not go on. */
 internal fun newNightFor(
@@ -95,7 +100,7 @@ internal fun newNightFor(
 internal fun bringBack(context: Context) = MainActivity.bringForward(context, openCrew = true)
 
 /** Said when a round is found to have crossed midnight: its stops belong to the night it began. */
-internal const val NEW_NIGHT_LINE = "It's a new night. Tap Open all again."
+internal val NEW_NIGHT_LINE: String get() = tr(R.string.sys_round_new_night)
 
 /**
  * Whether the phone's local date has changed since the round began, so a visit would be dated a
@@ -116,13 +121,9 @@ internal fun roundLastWord(
     noPicture: Int = 0,
 ): String {
     if (noPicture <= 0) return RoundRules.lastWord(skipped)
-    val missing =
-        if (noPicture == 1) {
-            "1 picture is missing. Add it from its row."
-        } else {
-            "$noPicture pictures are missing. Add them from their rows."
-        }
-    return if (skipped.isEmpty()) "Counted, but $missing" else "${RoundRules.lastWord(skipped)} $missing"
+    if (skipped.isEmpty()) return trn(R.plurals.sys_round_counted_missing, noPicture)
+    val missing = trn(R.plurals.sys_round_missing, noPicture)
+    return tr(R.string.common_join_sentences, RoundRules.lastWord(skipped), missing)
 }
 
 /** The line for a round that stops because TestTrack came back during [stop]. */
@@ -135,7 +136,8 @@ internal fun cutLine(
     if (result.end == StopEnd.SHORT) return shortLine(stop, Outcome.Short(result.ms))
     if (left == 0) return lastLine(after)
     val first = if (result.end == StopEnd.REFUSED) result.reason else stopLine(result)
-    return Snack(listOfNotNull(first?.takeIf { it.isNotBlank() }, stoppedAtLine(stop.label)).joinToString(" "))
+    val said = listOfNotNull(first?.takeIf { it.isNotBlank() }, stoppedAtLine(stop.label))
+    return Snack(said.reduce { lead, next -> tr(R.string.common_join_sentences, lead, next) })
 }
 
 /**

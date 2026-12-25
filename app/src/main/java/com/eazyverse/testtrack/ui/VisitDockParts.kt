@@ -54,6 +54,7 @@ import com.composables.icons.lucide.Copy
 import com.composables.icons.lucide.KeyRound
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 import kotlinx.coroutines.delay
@@ -211,13 +212,13 @@ internal fun SignInLine(
             .heightIn(min = SignInMinHeight)
             .clip(RoundedCornerShape(12.dp))
             .background(bg)
-            .semantics { contentDescription = "Copy $label" }
+            .semantics { contentDescription = tr(R.string.sys_dock_copy_part, label) }
             .clickable {
                 if (onFill(value)) {
-                    done = "Filled"
+                    done = tr(R.string.sys_dock_filled)
                 } else {
                     onCopy(value)
-                    done = "Copied"
+                    done = tr(R.string.sys_dock_copied)
                 }
             }.padding(horizontal = 9.dp, vertical = 7.dp)
     if (upright) {

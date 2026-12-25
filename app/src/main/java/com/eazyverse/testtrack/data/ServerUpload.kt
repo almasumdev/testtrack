@@ -1,5 +1,7 @@
 package com.eazyverse.testtrack.data
 
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.upload
@@ -26,17 +28,17 @@ object ServerUpload {
     val TYPES = setOf("image/jpeg", "image/webp")
 
     /** The server's disk is nearly full. A picture in the night's queue waits on the phone and goes later. */
-    const val FULL = "Pictures can't be saved right now. They'll send by themselves later."
+    val FULL: String get() = tr(R.string.sys_picture_full_later)
 
     /** The same, for a picture the person sends by hand, which nothing sends again for them. */
-    const val FULL_NOW = "Pictures can't be saved right now. Try again later."
+    val FULL_NOW: String get() = tr(R.string.sys_picture_full_now)
 
     /** This copy of TestTrack is too old for the server to take pictures from. */
-    const val UPDATE = "Update TestTrack to send this picture."
+    val UPDATE: String get() = tr(R.string.sys_picture_update)
 
-    private const val TOO_BIG = "That picture is too big. Choose a smaller one."
-    private const val NOT_A_PICTURE = "That picture can't be used. Choose another."
-    private const val LATER = "That picture couldn't be sent. Try again in a moment."
+    private val TOO_BIG: String get() = tr(R.string.sys_picture_too_big)
+    private val NOT_A_PICTURE: String get() = tr(R.string.sys_picture_not_usable)
+    private val LATER: String get() = tr(R.string.sys_picture_try_later)
 
     fun newId(): String = UUID.randomUUID().toString()
 

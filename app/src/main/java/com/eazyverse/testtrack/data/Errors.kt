@@ -4,6 +4,8 @@ import android.util.Log
 import androidx.credentials.exceptions.GetCredentialCancellationException
 import androidx.credentials.exceptions.GetCredentialException
 import androidx.credentials.exceptions.NoCredentialException
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.google.android.gms.common.api.ApiException
 import java.io.IOException
 
@@ -29,7 +31,7 @@ fun Throwable.friendly(fallback: String): String =
         // The testers-group check's own refusal, already written for a person.
         this is StalledException -> message ?: fallback
 
-        this is IOException -> "Can't reach TestTrack. Check your connection."
+        this is IOException -> tr(R.string.sys_error_no_connection)
 
         // Signing in fails in Credential Manager or Play services far more often than it fails in
         // Firestore, and none of those are an IOException, so every one of them used to fall through
@@ -39,19 +41,18 @@ fun Throwable.friendly(fallback: String): String =
         // Better still is not to ask: the sign-in path catches this itself and says nothing at
         // all, because narrating back to somebody what they have just chosen to do reads as the
         // app being confused about who decided it.
-        this is GetCredentialCancellationException -> "Sign-in was not completed."
+        this is GetCredentialCancellationException -> tr(R.string.sys_error_signin_not_completed)
 
         // Not "there is no Google account on this phone", which is a claim the exception never
         // makes, and which sent people to Settings to add a Gmail that was already sitting there.
         // What it means is that Google had nothing to offer *this request*, and in practice that is
         // Play services still reading its account list on the first press after a cold start. So the
         // instruction is the one that actually works: press it again.
-        this is NoCredentialException ->
-            "Google had no account ready. Try once more."
+        this is NoCredentialException -> tr(R.string.sys_error_google_no_account)
 
-        this is GetCredentialException -> logged("Google couldn't finish the sign-in. Try once more.")
+        this is GetCredentialException -> logged(tr(R.string.sys_error_google_unfinished))
 
-        this is ApiException -> logged("Google turned the sign-in down. Try once more in a moment.")
+        this is ApiException -> logged(tr(R.string.sys_error_google_refused))
 
         // TestTrack's own refusals are written for a person, so they are shown as they came:
         // "This account was deleted", "That app is already in a crew". Only a server failure

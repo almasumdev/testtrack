@@ -1,5 +1,7 @@
 package com.eazyverse.testtrack.net
 
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 
@@ -48,9 +50,9 @@ suspend fun Api.withdrawReport(seatId: String): ReportWithdrawal =
 internal fun withdrawRefusal(e: ApiError): ReportWithdrawal? =
     when {
         e.code == "unknown" && e.status in setOf(404, 405) -> ReportWithdrawal.Unavailable
-        e.code == "no_report" -> ReportWithdrawal.Refused("There is no report to withdraw.")
-        e.code == "report_night_over" -> ReportWithdrawal.Refused("That night is over, so the report stays.")
-        e.code == "report_whole_run" -> ReportWithdrawal.Refused("That report covers the whole run, so it stays.")
-        e.code == "report_app_out" -> ReportWithdrawal.Refused("That app is out of the crew, so the report stays.")
+        e.code == "no_report" -> ReportWithdrawal.Refused(tr(R.string.sys_withdraw_none))
+        e.code == "report_night_over" -> ReportWithdrawal.Refused(tr(R.string.sys_withdraw_night_over))
+        e.code == "report_whole_run" -> ReportWithdrawal.Refused(tr(R.string.sys_withdraw_whole_run))
+        e.code == "report_app_out" -> ReportWithdrawal.Refused(tr(R.string.sys_withdraw_app_out))
         else -> null
     }

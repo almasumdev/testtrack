@@ -4,6 +4,8 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import androidx.core.app.NotificationManagerCompat
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.dropPushToken
 import com.eazyverse.testtrack.net.keepPushToken
@@ -70,10 +72,10 @@ object PushRepo {
         manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_REMINDERS,
-                "Crews",
+                tr(R.string.sys_crews_channel),
                 importance,
             ).apply {
-                description = "Your crews: filling, starting, apps to open tonight, reports and missed days."
+                description = tr(R.string.sys_crews_channel_about)
             },
         )
         ChatNotifications.ensureChannels(context)

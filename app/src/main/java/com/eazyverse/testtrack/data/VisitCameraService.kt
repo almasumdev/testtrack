@@ -24,6 +24,7 @@ import android.view.Display
 import android.view.WindowManager
 import androidx.annotation.RequiresApi
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -259,7 +260,7 @@ class VisitCameraService : Service() {
             Notification
                 .Builder(this, CHANNEL)
                 .setContentTitle("TestTrack")
-                .setContentText("Taking one picture of each app you open tonight")
+                .setContentText(tr(R.string.sys_camera_notification))
                 .setSmallIcon(R.drawable.ic_notification)
                 .build()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -333,7 +334,9 @@ class VisitCameraService : Service() {
         internal fun ensureChannel(context: Context) {
             context
                 .getSystemService(NotificationManager::class.java)
-                ?.createNotificationChannel(NotificationChannel(CHANNEL, "Tonight's pictures", NotificationManager.IMPORTANCE_LOW))
+                ?.createNotificationChannel(
+                    NotificationChannel(CHANNEL, tr(R.string.sys_camera_channel), NotificationManager.IMPORTANCE_LOW),
+                )
         }
 
         /** Whether tonight's camera is on, ready for a picture. */

@@ -45,6 +45,7 @@ import androidx.compose.ui.util.lerp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Minimize2
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 import kotlin.math.max
@@ -482,10 +483,10 @@ private fun MinimiseButton(
 /** The labelled parts of an app's sign-in note, or the whole note when it has none. */
 fun signInParts(notes: String): List<SignInPart> {
     if (notes.isBlank()) return emptyList()
-    val read = readSignIn(notes) ?: return listOf(SignInPart("Sign-in", notes.trim()))
+    val read = readSignIn(notes) ?: return listOf(SignInPart(tr(R.string.sys_dock_sign_in), notes.trim()))
     return listOfNotNull(
-        read.username.takeIf { it.isNotBlank() }?.let { SignInPart("Username", it) },
-        read.password.takeIf { it.isNotBlank() }?.let { SignInPart("Password", it, secret = true) },
-        read.also.takeIf { it.isNotBlank() }?.let { SignInPart("Also", it) },
+        read.username.takeIf { it.isNotBlank() }?.let { SignInPart(tr(R.string.sys_dock_username), it) },
+        read.password.takeIf { it.isNotBlank() }?.let { SignInPart(tr(R.string.sys_dock_password), it, secret = true) },
+        read.also.takeIf { it.isNotBlank() }?.let { SignInPart(tr(R.string.sys_dock_also), it) },
     )
 }
