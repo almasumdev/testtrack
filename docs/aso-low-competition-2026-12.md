@@ -47,7 +47,7 @@ People type full questions into Google: "how to get 12 testers for google play f
 
 ## World research, 2026-12-25
 
-689 autocomplete searches in 20 language and country pairs, then 97 local phrases scored. Demand as above.
+689 autocomplete searches in 21 language and country pairs, then 98 local phrases scored. Demand as above.
 
 | Market | Phrase | Demand | Page one | Ours |
 |---|---|---|---|---|
@@ -62,7 +62,7 @@ People type full questions into Google: "how to get 12 testers for google play f
 
 What it means:
 
-1. All ten local listings are live (checked on the store pages). In KR, FR and BR the exact phrase is in our title and we are absent or last, while apps with 10 to 100 installs show. Text is not the only limit. Likely causes, not proven: few installs in that country, two thirds of installs removed, app only in English.
+1. All nine local listings, en-GB and en-IN are live (checked on the store pages). In KR, FR and BR the exact phrase is in our title and we are absent or last, while apps with 10 to 100 installs show. Text is not the only limit. Likely causes, not proven: few installs in that country, two thirds of installs removed, app only in English.
 2. Spanish, German, Italian, Polish and Indonesian developers mostly type English phrases, with the same big apps on top. Chinese, Ukrainian, Thai, Persian and Hindi offered no useful local phrase.
 
 Proposed changes, not applied:
