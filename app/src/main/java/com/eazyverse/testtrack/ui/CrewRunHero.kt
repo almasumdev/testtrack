@@ -7,7 +7,8 @@ import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 
 /*
  * The top of a crew's night: how tonight stands for this account, and the one press that does it.
@@ -27,34 +28,40 @@ internal fun RunHero(
 ) {
     val done = owed.isEmpty()
     val last = crew.day >= crew.runDays
-    val next = if (last) "That was the last night." else "Day ${crew.ownDay + 1} begins at midnight, your time."
+    val next = if (last) tr(R.string.run_hero_was_last) else tr(R.string.run_hero_day_begins, crew.ownDay + 1)
     // Put back tonight: nothing is owed, and the list below is there for whoever wants it.
     val optional = crew.apps.isEmpty() && crew.optional.isNotEmpty()
     // Done with nothing else to say: the night as a grid of its days. A volunteer's keeps the hero, for its paid nights.
     if (done && !optional && crew.volunteer == null) {
-        TonightDoneCard(crew, if (crew.apps.isEmpty()) "Nothing to open tonight. $next" else next)
+        TonightDoneCard(crew, if (crew.apps.isEmpty()) followedBy(R.string.run_hero_nothing_tonight, next) else next)
         return
     }
-    val clean = if (crew.myMisses == 0) "No missed days. " else ""
+    // With nothing missed so far the line says that first.
+    fun unmissed(said: String) =
+        if (crew.myMisses == 0) tr(R.string.common_join_sentences, tr(R.string.run_hero_no_misses), said) else said
     val line =
         when {
-            optional -> "You don't owe anything tonight, so you can't miss it. $next"
-            done && crew.apps.isEmpty() -> "Nothing to open tonight. $next"
-            done -> "All ${crew.apps.size} opened. $next"
-            crew.atRisk -> "Miss tonight too and your app leaves this crew."
+            optional -> followedBy(R.string.run_hero_owe_nothing, next)
+            done && crew.apps.isEmpty() -> followedBy(R.string.run_hero_nothing_tonight, next)
+            done -> tr(R.string.common_join_sentences, trn(R.plurals.run_hero_all_opened, crew.apps.size), next)
+            crew.atRisk -> tr(R.string.run_miss_tonight_too)
             // Apps not on this phone have their own card under the hero, so the line never says it.
             refused.size == 1 && actions.sideloaded(refused.first().packageName) ->
-                "${refused.first().label} wasn't installed from Google Play, so install it from Play first."
-            refused.size == 1 -> "${refused.first().label} needs its update before it counts."
-            refused.isNotEmpty() -> "${refused.size} apps need an update or a copy from Google Play first."
+                tr(R.string.run_hero_not_from_play, refused.first().label)
+            refused.size == 1 -> tr(R.string.run_hero_needs_update, refused.first().label)
+            refused.isNotEmpty() -> trn(R.plurals.run_hero_need_play, refused.size)
             // A volunteer's whole rule, said every night: one app left unopened ends the spot. A reported one is not owed.
-            crew.volunteer != null ->
-                "Finish all ${crew.apps.count { !it.reported }} by midnight, your time. One left unopened and you're out."
-            last -> "${clean}Tonight is the last night."
-            else -> "${clean}Day ${crew.ownDay + 1} begins at midnight, your time."
+            crew.volunteer != null -> trn(R.plurals.run_hero_volunteer_rule, crew.apps.count { !it.reported })
+            last -> unmissed(tr(R.string.run_hero_last_tonight))
+            else -> unmissed(next)
         }
     CrewHero(
-        chip = if (crew.atRisk) "Day ${crew.ownDay}, ${crew.myMisses} missed" else "Day ${crew.ownDay} of ${crew.ownNights}",
+        chip =
+            if (crew.atRisk) {
+                trn(R.plurals.run_hero_chip_missed, crew.myMisses, crew.ownDay, crew.myMisses)
+            } else {
+                tr(R.string.run_hero_chip_day, crew.ownDay, crew.ownNights)
+            },
         tone =
             if (crew.atRisk) {
                 Tone.WARN
@@ -73,9 +80,9 @@ internal fun RunHero(
             },
         headline =
             when {
-                optional -> "Tonight is optional"
-                done -> "Tonight is done"
-                else -> "${owed.size} left tonight"
+                optional -> tr(R.string.run_hero_optional)
+                done -> tr(R.string.run_hero_done)
+                else -> trn(R.plurals.run_hero_left_tonight, owed.size)
             },
         line = line,
         lineTone = if (crew.atRisk && !done) Tone.WARN else null,
@@ -84,39 +91,45 @@ internal fun RunHero(
             val spot = crew.volunteer
             if (spot != null) {
                 // Paid nights and what they came to: what a volunteer is here for.
-                MeterLabels("${spot.nightsPaid} ${pluralOf(spot.nightsPaid, "night")} done", "${spot.tixEarned} tix earned")
+                MeterLabels(trn(R.plurals.run_hero_nights_done, spot.nightsPaid), trn(R.plurals.run_tix_earned, spot.tixEarned))
             } else {
                 // Tonight counts as done once it is, so the two sides always add up to this account's run.
                 val daysDone = (crew.ownDay - if (done) 0 else 1).coerceIn(0, crew.ownNights)
-                MeterLabels("$daysDone ${pluralOf(daysDone, "day")} done", "${crew.ownNights - daysDone} to go")
+                MeterLabels(trn(R.plurals.run_hero_days_done, daysDone), trn(R.plurals.run_hero_to_go, crew.ownNights - daysDone))
             }
         },
         action =
             when {
                 locking > 0 -> stringResource(R.string.crew_install_to_open_all, locking)
                 here.isEmpty() -> null
-                here.size == 1 -> "Open ${here.first().label}"
-                missing.isEmpty() && refused.isEmpty() -> "Open all ${here.size}"
-                missing.isEmpty() -> "Open the other ${here.size}"
-                else -> "Open the ${here.size} on your phone"
+                here.size == 1 -> tr(R.string.run_open_app, here.first().label)
+                missing.isEmpty() && refused.isEmpty() -> trn(R.plurals.run_hero_open_all, here.size)
+                missing.isEmpty() -> trn(R.plurals.run_hero_open_other, here.size)
+                else -> trn(R.plurals.run_hero_open_on_phone, here.size)
             },
         actionEnabled = locking == 0,
         onAction = { actions.onOpenAll(crew.id) },
     )
 }
 
+/** The sentence [first], then [next]. */
+private fun followedBy(
+    first: Int,
+    next: String,
+): String = tr(R.string.common_join_sentences, tr(first), next)
+
 /** This account's nights are over, and the crew is still on its last: nothing to open. */
 @Composable
 internal fun NightsDoneHero(crew: Crew) {
     CrewHero(
-        chip = "${crew.ownNights} of ${crew.ownNights} nights",
+        chip = trn(R.plurals.run_hero_chip_nights, crew.ownNights, crew.ownNights, crew.ownNights),
         tone = Tone.OK,
         icon = Lucide.CircleCheck,
-        headline = "Finished for you",
-        line = "Your nights are done. The crew closes when everyone else finishes.",
+        headline = tr(R.string.run_hero_finished),
+        line = tr(R.string.run_hero_finished_why),
         meter = {
             DayMeter(crew.runDays, done = true, from = crew.firstNight, total = crew.runDays)
-            MeterLabels("${crew.ownNights} ${pluralOf(crew.ownNights, "day")} done", "Nothing to open")
+            MeterLabels(trn(R.plurals.run_hero_days_done, crew.ownNights), tr(R.string.run_hero_nothing_to_open))
         },
     )
 }

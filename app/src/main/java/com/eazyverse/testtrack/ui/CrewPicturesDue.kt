@@ -14,6 +14,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -56,7 +59,7 @@ private fun Sending(
     val why = actions.picturesStuck
     val late = sending.any { actions.latePicture(it.id) }
     StatusChip(
-        "Sending ${sending.size} ${if (sending.size == 1) "picture" else "pictures"}",
+        trn(R.plurals.run_due_sending, sending.size),
         when {
             late -> Tone.BAD
             why != null -> Tone.WARN
@@ -65,11 +68,10 @@ private fun Sending(
     )
     Text(
         when {
-            late && why != null -> "Waiting more than 3 hours. $why"
-            late -> "Waiting more than 3 hours. It counts once the picture is sent. Check you're online."
+            late && why != null -> tr(R.string.common_join_sentences, tr(R.string.run_due_waiting_long), why)
+            late -> tr(R.string.run_due_waiting_long_offline)
             why != null -> why
-            sending.size == 1 -> "Opened and timed. It counts once the picture is sent."
-            else -> "Opened and timed. They count once the pictures are sent."
+            else -> trn(R.plurals.run_due_opened_timed, sending.size)
         },
         Modifier.padding(top = 8.dp),
         style = MaterialTheme.typography.bodySmall,
@@ -77,7 +79,7 @@ private fun Sending(
     )
     // The picture is safe on the phone and goes by itself; this is for not waiting.
     if (why != null || late) {
-        Secondary("Try again", Modifier.fillMaxWidth().padding(top = 10.dp)) { actions.onRetryPictures() }
+        Secondary(tr(R.string.common_try_again), Modifier.fillMaxWidth().padding(top = 10.dp)) { actions.onRetryPictures() }
     }
 }
 
@@ -86,30 +88,30 @@ private fun Missing(
     stuck: List<CrewApp>,
     actions: CrewActions,
 ) {
-    StatusChip("${stuck.size} ${if (stuck.size == 1) "picture" else "pictures"} missing", Tone.WARN)
+    StatusChip(trn(R.plurals.run_due_missing, stuck.size), Tone.WARN)
     stuck.forEachIndexed { index, app ->
         if (index > 0) Spacer(Modifier.height(14.dp))
         Text(
-            "${app.label} needs a picture",
+            tr(R.string.run_due_needs, app.label),
             Modifier.padding(top = 8.dp),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
         )
         Text(
-            "You opened it, but its picture didn't save. Take one now, or pick one from your phone, so tonight counts.",
+            tr(R.string.run_due_needs_why),
             Modifier.padding(top = 4.dp),
             style = MaterialTheme.typography.bodySmall,
             color = Tt.colors.text3,
         )
         Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Primary("Open it again", Modifier.fillMaxWidth(), busy = actions.busySeat == app.id) { actions.onOpen(app) }
+                Primary(tr(R.string.run_due_open_again), Modifier.fillMaxWidth(), busy = actions.busySeat == app.id) { actions.onOpen(app) }
             }
             Spacer(Modifier.padding(horizontal = 4.dp))
             Column(Modifier.weight(1f)) {
-                Secondary("Pick a picture", Modifier.fillMaxWidth()) { actions.onPickPicture(app) }
+                Secondary(tr(R.string.run_due_pick), Modifier.fillMaxWidth()) { actions.onPickPicture(app) }
             }
         }
     }
-    QuietNote("A picture you pick shows to its owner as added by hand.", Modifier.padding(top = 10.dp))
+    QuietNote(tr(R.string.run_due_picked_note), Modifier.padding(top = 10.dp))
 }

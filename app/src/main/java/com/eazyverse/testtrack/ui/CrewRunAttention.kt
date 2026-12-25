@@ -1,5 +1,9 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
+
 internal enum class CrewRunAttentionKind { FEEDBACK, UPDATE, MIXED }
 
 internal data class CrewRunAttention(
@@ -7,25 +11,24 @@ internal data class CrewRunAttention(
     val kind: CrewRunAttentionKind,
 ) {
     val title: String
-        get() {
-            val prefix = "${apps.size} ${if (apps.size == 1) "app needs" else "apps need"}"
-            return when (kind) {
-                CrewRunAttentionKind.FEEDBACK -> "$prefix feedback"
-                CrewRunAttentionKind.UPDATE -> "$prefix an update"
-                CrewRunAttentionKind.MIXED -> "$prefix attention"
-            }
-        }
+        get() =
+            trn(
+                when (kind) {
+                    CrewRunAttentionKind.FEEDBACK -> R.plurals.run_attention_feedback
+                    CrewRunAttentionKind.UPDATE -> R.plurals.run_attention_update
+                    CrewRunAttentionKind.MIXED -> R.plurals.run_attention_mixed
+                },
+                apps.size,
+            )
     val explanation: String
         get() =
-            when (kind) {
-                CrewRunAttentionKind.FEEDBACK -> "Give private feedback on Google Play for these apps before their tests can count."
-                CrewRunAttentionKind.UPDATE ->
-                    "The installed copies are older than the required versions. " +
-                        "Update from Google Play before testing."
-                CrewRunAttentionKind.MIXED ->
-                    "Some apps need private feedback; others need a Google Play update. " +
-                        "View the list for each action."
-            }
+            tr(
+                when (kind) {
+                    CrewRunAttentionKind.FEEDBACK -> R.string.run_attention_feedback_why
+                    CrewRunAttentionKind.UPDATE -> R.string.run_attention_update_why
+                    CrewRunAttentionKind.MIXED -> R.string.run_attention_mixed_why
+                },
+            )
 }
 
 /** Apps omitted by Run all, after installs and pending pictures have been explained separately. */

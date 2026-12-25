@@ -8,3 +8,14 @@ domain/EmulatorSigns.kt | * | names of emulator hardware, sent to the team
 viewmodel/VisitDockWindow.kt | Sign-in | the clipboard entry's own name, never shown
 * | TestTrack | the brand name, the same in every language
 domain/Words.kt | Words not installed | exception text nobody sees
+ui/CrewMissingInstalls.kt | Pocket Budget | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Morning Pages | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Trail Notes | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Quiet Timer | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Word Ladder | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Owner $i | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Two missing, 360dp | a preview's name in Android Studio
+ui/CrewMissingInstalls.kt | Five missing, font 1.5 | a preview's name in Android Studio
+ui/CrewMissingInstalls.kt | Lobby heading | a preview's name in Android Studio
+ui/CrewMissingInstalls.kt | Lobby heading, font 2 | a preview's name in Android Studio
+ui/CrewMissingInstalls.kt | Five missing, dark | a preview's name in Android Studio

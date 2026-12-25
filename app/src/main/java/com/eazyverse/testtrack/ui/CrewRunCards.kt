@@ -22,6 +22,9 @@ import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.RefreshCw
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -50,11 +53,11 @@ internal fun OwnerToolsCard(
     val crewHas = mine.versionCode
     val canUpdate = actions.updateBlocked(mine) == null
     if (!canUpdate && !canMarkDown) return
-    val left = "${mine.downsLeft}/${CrewRules.DOWN_NIGHTS} left"
+    val left = tr(R.string.run_tools_downs_left, mine.downsLeft, CrewRules.DOWN_NIGHTS)
     Box(Modifier.padding(top = 8.dp)) {
         CrewCard {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Tell your crew", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(tr(R.string.run_tools_title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 ToolsInfo(canUpdate)
             }
             if (canUpdate) {
@@ -62,20 +65,21 @@ internal fun OwnerToolsCard(
                     actions.localVersionName(mine.packageName).ifBlank { actions.localVersion(mine.packageName)?.toString().orEmpty() }
                 val line =
                     when {
-                        phone.isBlank() -> "New version on Play"
-                        crewHas == null -> "Play has $phone"
-                        else -> "Play has $phone, crew has ${mine.versionName.ifBlank { crewHas.toString() }}"
+                        phone.isBlank() -> tr(R.string.run_tools_new_version)
+                        crewHas == null -> tr(R.string.run_tools_play_has, phone)
+                        else -> tr(R.string.run_tools_play_and_crew, phone, mine.versionName.ifBlank { crewHas.toString() })
                     }
-                ToolRow(Lucide.RefreshCw, "Update", line, Modifier.padding(top = 10.dp)) {
-                    RowPill("Notify", PillKind.SOLID, busy = actions.telling) { actions.onTellUpdate(mine) }
+                ToolRow(Lucide.RefreshCw, tr(R.string.run_tools_update), line, Modifier.padding(top = 10.dp)) {
+                    RowPill(tr(R.string.run_tools_notify), PillKind.SOLID, busy = actions.telling) { actions.onTellUpdate(mine) }
                 }
             }
             if (canMarkDown) {
-                ToolRow(Lucide.Moon, "Down tonight", left, Modifier.padding(top = if (canUpdate) 12.dp else 10.dp)) {
+                ToolRow(Lucide.Moon, tr(R.string.run_tools_down), left, Modifier.padding(top = if (canUpdate) 12.dp else 10.dp)) {
                     when {
-                        mine.offTonight -> StatusChip("On tonight", Tone.OK, Lucide.Check)
-                        mine.downsLeft <= 0 -> StatusChip("None left", Tone.QUIET)
-                        else -> RowPill("Turn on", PillKind.SOFT, busy = actions.marking) { actions.onMarkDown(mine) }
+                        mine.offTonight -> StatusChip(tr(R.string.run_tools_down_on), Tone.OK, Lucide.Check)
+                        mine.downsLeft <= 0 -> StatusChip(tr(R.string.run_tools_down_none), Tone.QUIET)
+                        else ->
+                            RowPill(tr(R.string.run_tools_down_turn_on), PillKind.SOFT, busy = actions.marking) { actions.onMarkDown(mine) }
                     }
                 }
             }
@@ -110,7 +114,7 @@ private fun ToolsInfo(update: Boolean) {
     // A 24dp slot in a 16dp box, so the (i) is no taller than the title it follows.
     Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
         InfoDot(
-            "Tell your crew",
+            tr(R.string.run_tools_title),
             Tt.colors.text3,
             Modifier.wrapContentSize(unbounded = true),
             iconInset = 5.dp,
@@ -118,13 +122,9 @@ private fun ToolsInfo(update: Boolean) {
             slot = 24.dp,
         ) {
             if (update) {
-                CalloutLine(AnnotatedString("Update tells your crew a newer version is on Google Play. They get 24 hours to install it."))
+                CalloutLine(AnnotatedString(tr(R.string.run_tools_update_explain)))
             }
-            CalloutLine(
-                AnnotatedString(
-                    "Down tonight means nobody has to open your app tonight. You get ${CrewRules.DOWN_NIGHTS} a run.",
-                ),
-            )
+            CalloutLine(AnnotatedString(trn(R.plurals.run_tools_down_explain, CrewRules.DOWN_NIGHTS)))
         }
     }
 }

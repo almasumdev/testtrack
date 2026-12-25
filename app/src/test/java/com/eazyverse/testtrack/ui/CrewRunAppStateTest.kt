@@ -1,9 +1,12 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.*
 import org.junit.Test
 
 class CrewRunAppStateTest {
+    private val words = EnglishWords()
+
     private val app = CrewApp("app", "Demo", "demo.app", "Developer")
     private val seat = CrewSeat("app", "Demo", "Developer", "demo.app")
     private val actions = CrewActions({}, {}, {}, {}, {}, {})

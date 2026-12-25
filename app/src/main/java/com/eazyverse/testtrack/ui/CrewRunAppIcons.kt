@@ -22,6 +22,9 @@ import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Minus
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -45,7 +48,15 @@ internal fun CrewRunAppIcons(
     val opened = inRun.count { it.done }
     val reported = inRun.count { it.reported && !it.done }
     val out = apps.size - inRun.size
-    val said = "Tonight's apps: $opened opened, $reported reported, ${crew.owed} left" + if (out > 0) ", $out out." else "."
+    val openedSaid = trn(R.plurals.run_icons_opened, opened)
+    val reportedSaid = trn(R.plurals.run_icons_reported, reported)
+    val leftSaid = trn(R.plurals.run_icons_left, crew.owed)
+    val said =
+        if (out > 0) {
+            tr(R.string.run_icons_said_out, openedSaid, reportedSaid, leftSaid, trn(R.plurals.run_icons_out, out))
+        } else {
+            tr(R.string.run_icons_said, openedSaid, reportedSaid, leftSaid)
+        }
     CrewAppIconStrip(apps.size, said) { side ->
         apps.forEach { app ->
             key(app.id) {

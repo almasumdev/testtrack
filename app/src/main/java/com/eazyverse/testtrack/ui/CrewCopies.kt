@@ -1,8 +1,10 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AppNight
 import com.eazyverse.testtrack.domain.OpensForm
 import com.eazyverse.testtrack.domain.opensWhen
+import com.eazyverse.testtrack.domain.tr
 
 /*
  * The copy of an app on this phone, against what the crew has: an update out, and when the old
@@ -33,12 +35,12 @@ internal fun updateLine(
     app: CrewApp,
     owner: String,
 ): String {
-    val version = if (app.versionName.isNotBlank()) "version ${app.versionName}" else "a new version"
+    val named = app.versionName.isNotBlank()
     val by = updateBy(app)
-    return when {
-        app.updateRequired || by == null ->
-            "$owner put out $version. Opening the old copy no longer counts, so update it before you open it."
-        else -> "$owner put out $version. Your copy still counts until $by. After that, only the new one does."
+    return if (app.updateRequired || by == null) {
+        if (named) tr(R.string.run_update_named_now, owner, app.versionName) else tr(R.string.run_update_new_now, owner)
+    } else {
+        if (named) tr(R.string.run_update_named_until, owner, app.versionName, by) else tr(R.string.run_update_new_until, owner, by)
     }
 }
 

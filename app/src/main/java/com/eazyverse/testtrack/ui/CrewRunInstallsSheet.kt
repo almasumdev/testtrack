@@ -12,6 +12,8 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /** The Run updates' install count opens just these apps, with the existing Play action. */
 @Composable
@@ -22,7 +24,7 @@ internal fun CrewRunInstallsSheet(
     onDismiss: () -> Unit,
 ) {
     PickerSheet(
-        title = "Apps to install",
+        title = tr(R.string.run_installs_title),
         onDismiss = onDismiss,
         leading = { IconTile(Lucide.Download, 36.dp, corner = 12.dp, glyph = 18.dp, tint = Tone.ACCENT.ink()) },
         skipHalf = true,
@@ -33,7 +35,7 @@ internal fun CrewRunInstallsSheet(
             contentPadding = PaddingValues(bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (apps.isEmpty()) item { Text("All these apps are ready. You can continue tonight's testing.") }
+            if (apps.isEmpty()) item { Text(tr(R.string.run_installs_ready)) }
             items(apps, key = { it.id }) { app ->
                 val seat = runs.asSequence().flatMap { it.seats.asSequence() }.firstOrNull { it.id == app.id }
                 val install = {
@@ -46,10 +48,10 @@ internal fun CrewRunInstallsSheet(
                     title = app.label,
                     note =
                         AnnotatedString(
-                            if (actions.isInstalled(app.packageName)) "Install the Google Play copy" else "Not on your phone yet",
+                            tr(if (actions.isInstalled(app.packageName)) R.string.run_installs_get_play else R.string.run_installs_missing),
                         ),
                     onClick = install,
-                    trailing = { RowPill("Install", PillKind.SOFT, onClick = install) },
+                    trailing = { RowPill(tr(R.string.common_install), PillKind.SOFT, onClick = install) },
                 )
             }
         }

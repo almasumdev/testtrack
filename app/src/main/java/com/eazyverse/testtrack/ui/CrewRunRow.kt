@@ -13,7 +13,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -40,7 +42,7 @@ fun CrewListRow(
     CrewCard(padding = PaddingValues(16.dp), onClick = onOpen) {
         CrewTileHeading(
             crew.name,
-            "Night ${crew.day.coerceIn(0, crew.runDays)} of ${crew.runDays}",
+            tr(R.string.run_row_night, crew.day.coerceIn(0, crew.runDays), crew.runDays),
             trailing = headingChat(crew, showApp, onChat),
         )
         // The crew's apps on every night, also when tonight owes nothing; faded once the reader's app is out.
@@ -53,12 +55,14 @@ fun CrewListRow(
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             Text(
                 when {
-                    spot?.ended == true -> "You're out"
-                    crew.volunteerWaiting -> "Starts in ${untilStart(crew.startsIn)}"
-                    crew.out -> "Your app is out"
-                    crew.nightsDone -> "Your nights are done"
-                    crew.owed == 0 -> "Done for tonight"
-                    else -> "${crew.owed} ${pluralOf(crew.owed, "app")} left tonight"
+                    spot?.ended == true -> tr(R.string.run_row_out)
+                    // Under a minute, untilStart says "any moment", which is its own whole sentence.
+                    crew.volunteerWaiting && crew.startsIn < 60_000L -> tr(R.string.run_row_starts_any_moment)
+                    crew.volunteerWaiting -> tr(R.string.run_row_starts_in, untilStart(crew.startsIn))
+                    crew.out -> tr(R.string.run_row_app_out)
+                    crew.nightsDone -> tr(R.string.run_nights_done)
+                    crew.owed == 0 -> tr(R.string.run_row_done_tonight)
+                    else -> trn(R.plurals.run_row_apps_left, crew.owed)
                 },
                 Modifier.weight(1f),
                 style = TextStyles.RowValue,
@@ -67,7 +71,7 @@ fun CrewListRow(
             if (spot != null && !spot.ended) {
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    "${spot.tixEarned} tix earned",
+                    trn(R.plurals.run_tix_earned, spot.tixEarned),
                     Modifier.weight(1f),
                     style = TextStyles.SmallNote,
                     color = Tt.colors.text3,
@@ -77,7 +81,7 @@ fun CrewListRow(
             if (!crew.out && mine != null && crew.testers.isNotEmpty()) {
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    "${crew.openedMineTonight} of ${crew.testers.size} opened yours",
+                    trn(R.plurals.run_row_opened_yours, crew.openedMineTonight, crew.openedMineTonight, crew.testers.size),
                     Modifier.weight(1f),
                     style = TextStyles.SmallNote,
                     color = Tt.colors.text3,
@@ -88,7 +92,7 @@ fun CrewListRow(
         if (crew.atRisk && !crew.out && crew.owed > 0) {
             Spacer(Modifier.height(8.dp))
             Text(
-                "Missed yesterday. Finish tonight to keep your app in.",
+                tr(R.string.run_row_missed),
                 style = TextStyles.SmallNote,
                 color = Tone.WARN.ink(),
             )

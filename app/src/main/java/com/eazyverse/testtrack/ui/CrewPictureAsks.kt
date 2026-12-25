@@ -9,6 +9,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.composables.icons.lucide.Camera
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.findActivity
 
 /*
@@ -38,20 +41,18 @@ internal fun CrewPictureAsks(vm: CrewViewModel) {
         pictures.waitingFor?.let {
             var hide by remember { mutableStateOf(false) }
             Ask(
-                title = "A picture of each app",
+                title = tr(R.string.run_asks_title),
                 icon = Lucide.Camera,
-                body =
-                    "Each app stays open ${CrewRules.OPEN_SECONDS} seconds and its owner gets a picture. " +
-                        "Android asks once to share your screen.",
-                confirm = "Start",
-                dismiss = "Not now",
+                body = trn(R.plurals.run_asks_body, CrewRules.OPEN_SECONDS),
+                confirm = tr(R.string.run_asks_start),
+                dismiss = tr(R.string.run_asks_not_now),
                 onConfirm = {
                     if (hide) pictures.hideExplainer()
                     askCapture()
                 },
                 onDismiss = { pictures.skip() },
             ) {
-                AskCheck("Don't show again", hide) { hide = it }
+                AskCheck(tr(R.string.run_asks_dont_show), hide) { hide = it }
             }
         }
     }
