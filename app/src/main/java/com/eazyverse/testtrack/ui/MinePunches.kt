@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
@@ -39,7 +40,9 @@ internal fun PunchDots(
     Canvas(modifier.size(width, size).semantics { contentDescription = said }) {
         val d = size.toPx()
         states.forEachIndexed { i, state ->
-            val centre = Offset(i * (d + gap.toPx()) + d / 2f, d / 2f)
+            val along = i * (d + gap.toPx()) + d / 2f
+            // The first step is at the start, so the last one is the one beside the stub.
+            val centre = Offset(if (layoutDirection == LayoutDirection.Rtl) this.size.width - along else along, d / 2f)
             when (state) {
                 Punch.Done -> drawCircle(t.leafAccent, d / 2f, centre)
                 Punch.Next, Punch.Hold -> {

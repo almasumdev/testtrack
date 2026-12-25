@@ -5,8 +5,8 @@ import com.eazyverse.testtrack.R
 /*
  * The reasons a tester gives for an app that will not install, in a few words for a chip.
  *
- * The server sends each reason's short label. This map stands in for a server that does not yet,
- * so the developer's chips read the same either way.
+ * The server sends each reason's code and a short label. A code this app knows is said in its own
+ * words, so the chips follow the app's language; the server's label stands in for a newer code.
  */
 
 private val shortLabels =
@@ -26,11 +26,11 @@ private val shortLabels =
     )
 
 /**
- * The short label of a report: what the server sent, else the local one for its [reason] code, else
- * the full [label]. Never blank.
+ * The short label of a report: the app's own for its [reason] code, else what the server [sent],
+ * else the full [label]. Never blank.
  */
 fun installShortLabel(
     reason: String,
     label: String,
     sent: String = "",
-): String = sent.ifBlank { shortLabels[reason]?.let { tr(it) } ?: label }
+): String = shortLabels[reason]?.let { tr(it) } ?: sent.ifBlank { label }

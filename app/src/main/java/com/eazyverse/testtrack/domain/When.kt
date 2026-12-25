@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.domain
 
 import com.eazyverse.testtrack.R
 import java.time.Instant
+import java.time.LocalDate
 import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -33,6 +34,16 @@ fun shortDate(
     at: Instant,
     zone: ZoneId = ZoneId.systemDefault(),
 ): String = at.atZone(zone).format(dateFormat(R.string.common_date_month_day))
+
+/**
+ * Two days of one month, said by [join]. Each end has its own pattern, so a language can put the
+ * month on either: "Oct 6 to 19", "6 – 19 Eki".
+ */
+fun rangeInMonth(
+    join: Int,
+    first: LocalDate,
+    last: LocalDate,
+): String = tr(join, first.format(dateFormat(R.string.common_date_range_from)), last.format(dateFormat(R.string.common_date_range_to)))
 
 /** [shortDate] for a time in epoch milliseconds. */
 fun shortDate(
@@ -77,9 +88,3 @@ fun timeLeft(
         }
     return if (wrap == null) amount else tr(wrap, amount)
 }
-
-/** [word], with an "s" unless there is exactly one: "1 night", "2 nights". Only the word. */
-fun pluralOf(
-    n: Int,
-    word: String,
-): String = if (n == 1) word else "${word}s"

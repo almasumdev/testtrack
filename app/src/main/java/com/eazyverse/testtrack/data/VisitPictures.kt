@@ -84,10 +84,13 @@ object VisitPictures {
      */
     val landed: StateFlow<Set<AppNight>> = went
 
-    private val failure = MutableStateFlow<String?>(null)
+    private val failure = MutableStateFlow<(() -> String)?>(null)
 
-    /** Why the last try to send stopped, for the page to say under "Sending"; null once they went. */
-    val stuck: StateFlow<String?> = failure
+    /**
+     * Why the last try to send stopped, for the page to say under "Sending"; null once they went.
+     * Looked up when shown, so it follows the language.
+     */
+    val stuck: StateFlow<(() -> String)?> = failure
 
     fun load(context: Context) {
         if (loaded) return
@@ -162,9 +165,10 @@ object VisitPictures {
             // Signed out: nobody to send for. The pictures stay, each tagged with its account, and go when that account signs back in.
             val account = Session.emailOn(context) ?: return null.also { failure.value = null }
             val generation = ApiSession.generation
-            val why = sendAll(context, account, generation)
+            var said: (() -> String)? = null
+            val why = sendAll(context, account, generation) { said = it }
             // A line about a pass for a session that has since changed says nothing about the queue now.
-            failure.value = why.takeIf { sameSession(context, account, generation) }
+            failure.value = said.takeIf { why != null && sameSession(context, account, generation) }
             why
         }
 
@@ -192,9 +196,11 @@ object VisitPictures {
         context: Context,
         account: String,
         generation: Long,
+        stopped: (() -> String) -> Unit,
     ): String? =
         PictureQueue.pass(queue.value.toList()) { waiting ->
-            if (!sameSession(context, account, generation)) return@pass PictureQueue.Step.Stop(CHANGED)
+            fun stop(line: () -> String) = PictureQueue.Step.Stop(line().also { stopped(line) })
+            if (!sameSession(context, account, generation)) return@pass stop { CHANGED }
             // Another account's picture is skipped, not deleted: it waits for the account that took it.
             val turn = PictureQueue.turnOf(waiting, account)
             if (turn == PictureQueue.Turn.Skip) return@pass PictureQueue.Step.Gone
@@ -236,13 +242,13 @@ object VisitPictures {
             } catch (e: ApiError) {
                 // Refused for good (the visit was never kept, the app left the run): dropped, and on
                 // to the next. Anything else stops the pass and is tried again later.
-                if (!PictureQueue.refusedForGood(e.status)) return@pass PictureQueue.Step.Stop(ServerUpload.queuedLine(e))
+                if (!PictureQueue.refusedForGood(e.status)) return@pass stop { ServerUpload.queuedLine(e) }
                 drop(context, item)
                 PictureQueue.Step.Gone
             } catch (_: SessionMoved) {
-                PictureQueue.Step.Stop(CHANGED)
+                stop { CHANGED }
             } catch (_: Exception) {
-                PictureQueue.Step.Stop(tr(R.string.sys_picture_offline))
+                stop { tr(R.string.sys_picture_offline) }
             }
         }
 

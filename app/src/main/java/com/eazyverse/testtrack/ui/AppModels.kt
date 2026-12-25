@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Request
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 
@@ -90,7 +91,7 @@ private const val CREW_SLOT = "\u0001"
  * The sentence [id] as a line cut at its crew's name, which is always its last argument, so the
  * name can be shortened on its own wherever the language puts it.
  */
-private fun aroundCrew(
+internal fun aroundCrew(
     id: Int,
     crew: String,
     vararg args: Any,
@@ -297,7 +298,7 @@ fun AppEntry.problems(): List<AppProblem> =
     )
 
 /** The crew's name, or null when there is none to say. */
-private fun AppEntry.namedCrew(): String? = crew?.crewName?.ifBlank { null }
+private fun AppEntry.namedCrew(): String? = crew?.crewName?.ifBlank { null }?.let(::crewShown)
 
 /** The short line a problem opens with, in the callout and as the mark's spoken label. */
 fun AppProblem.title(app: AppEntry): String =
@@ -329,7 +330,7 @@ fun AppEntry.statusLine(): AppStatusLine {
     val crew = crew
     val feedback = feedback
     val state = crew?.state
-    val name = crew?.crewName.orEmpty()
+    val name = crewShown(crew?.crewName.orEmpty())
     return when {
         toCheck > 0 ->
             AppStatusLine(trn(R.plurals.apps_status_to_check, toCheck, cappedCount(toCheck)), tone = StatusTone.ACCENT)
@@ -382,14 +383,14 @@ fun crewStatus(app: AppEntry): String {
     return when {
         crew == null && app.live -> tr(R.string.apps_crew_live_apps)
         crew == null -> tr(R.string.apps_crew_not_yet)
-        crew.state == "waiting" -> tr(R.string.apps_crew_filling, crew.crewName)
-        crew.state == "checking" -> tr(R.string.apps_crew_checking, crew.crewName)
-        crew.state == "starting" -> tr(R.string.apps_crew_starts, crew.crewName)
-        crew.state == "testing" && crew.day > crew.runDays -> tr(R.string.apps_crew_nights_done, crew.crewName)
-        crew.state == "testing" -> tr(R.string.apps_status_day, crew.day, crew.runDays, crew.crewName)
+        crew.state == "waiting" -> tr(R.string.apps_crew_filling, crewShown(crew.crewName))
+        crew.state == "checking" -> tr(R.string.apps_crew_checking, crewShown(crew.crewName))
+        crew.state == "starting" -> tr(R.string.apps_crew_starts, crewShown(crew.crewName))
+        crew.state == "testing" && crew.day > crew.runDays -> tr(R.string.apps_crew_nights_done, crewShown(crew.crewName))
+        crew.state == "testing" -> tr(R.string.apps_status_day, crew.day, crew.runDays, crewShown(crew.crewName))
         crew.state == "finished" -> crewTestsDone(app.crewsDone)
-        crew.state == "rejected" -> tr(R.string.apps_crew_sent_back, crew.crewName)
-        crew.state == "removed" -> tr(R.string.apps_crew_left, crew.crewName)
-        else -> crew.crewName
+        crew.state == "rejected" -> tr(R.string.apps_crew_sent_back, crewShown(crew.crewName))
+        crew.state == "removed" -> tr(R.string.apps_crew_left, crewShown(crew.crewName))
+        else -> crewShown(crew.crewName)
     }
 }

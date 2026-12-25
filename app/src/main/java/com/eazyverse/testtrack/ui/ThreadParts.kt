@@ -6,12 +6,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -140,10 +141,10 @@ internal fun ThreadNote(
     Box(Modifier.fillMaxWidth().layoutId(ThreadKind.NOTE), contentAlignment = Alignment.Center) {
         Row(
             Modifier
-                .height(26.dp)
+                .heightIn(min = 26.dp)
                 .clip(RoundedCornerShape(13.dp))
                 .background(ground)
-                .padding(start = 10.dp, end = if (more != null) 6.dp else 11.dp),
+                .padding(start = 10.dp, end = if (more != null) 6.dp else 11.dp, top = 2.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(icon, null, Modifier.size(13.dp).alpha(0.9f), tint = ink)
@@ -153,7 +154,7 @@ internal fun ThreadNote(
                 Modifier.weight(1f, fill = false),
                 style = TextStyles.HintStyle,
                 color = ink,
-                maxLines = 1,
+                maxLines = labelLines(1),
                 overflow = TextOverflow.Ellipsis,
             )
             if (more != null) {

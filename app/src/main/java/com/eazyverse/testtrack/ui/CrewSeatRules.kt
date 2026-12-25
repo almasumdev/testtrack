@@ -3,6 +3,7 @@ package com.eazyverse.testtrack.ui
 import android.content.Context
 import androidx.core.content.edit
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 
@@ -53,9 +54,9 @@ data class SeatBlock(
             when (kind) {
                 SeatBlockKind.LIVE -> tr(R.string.seat_block_live)
                 SeatBlockKind.WAITING ->
-                    if (crew.isBlank()) tr(R.string.seat_block_waits_own) else tr(R.string.seat_block_waits, crew)
+                    if (crew.isBlank()) tr(R.string.seat_block_waits_own) else tr(R.string.seat_block_waits, crewShown(crew))
                 SeatBlockKind.APPEAL ->
-                    if (crew.isBlank()) tr(R.string.seat_block_appeal_own) else tr(R.string.seat_block_appeal, crew)
+                    if (crew.isBlank()) tr(R.string.seat_block_appeal_own) else tr(R.string.seat_block_appeal, crewShown(crew))
             }
 }
 

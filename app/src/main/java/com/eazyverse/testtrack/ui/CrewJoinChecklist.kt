@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,6 +34,7 @@ import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.LogIn
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Barlow
@@ -57,15 +57,15 @@ enum class JoinStep(
     private val nextSaid: () -> String,
     val icon: ImageVector,
 ) {
-    SIGN_IN({ tr(R.string.seat_sign_in) }, { tr(R.string.seat_sign_in) }, Lucide.LogIn),
-    GROUP({ tr(R.string.seat_step_group) }, { tr(R.string.seat_step_group) }, Lucide.ArrowRight),
-    APP({ tr(R.string.seat_step_app) }, { tr(R.string.seat_step_app_next) }, Lucide.ArrowRight),
-    TIX({ trn(R.plurals.seat_step_tix, CrewRules.SEAT_COST) }, { tr(R.string.seat_step_tix_next) }, Lucide.ArrowRight),
+    SIGN_IN({ tr(R.string.seat_sign_in) }, { tr(R.string.seat_sign_in) }, Lucide.LogIn.mirrored()),
+    GROUP({ tr(R.string.seat_step_group) }, { tr(R.string.seat_step_group) }, Lucide.ArrowRight.mirrored()),
+    APP({ tr(R.string.seat_step_app) }, { tr(R.string.seat_step_app_next) }, Lucide.ArrowRight.mirrored()),
+    TIX({ trn(R.plurals.seat_step_tix, CrewRules.SEAT_COST) }, { tr(R.string.seat_step_tix_next) }, Lucide.ArrowRight.mirrored()),
     ;
 
     val title: String get() = titled()
 
-    /** What the bar says after "Next:". */
+    /** The step's name as the button says it, inside seat_join_next. */
     val next: String get() = nextSaid()
 }
 
@@ -137,11 +137,11 @@ internal fun CrewJoinChecklist(
         }
         Spacer(Modifier.height(14.dp))
         FloatingActionBar(
-            label = steps.first().next,
+            label =
+                styled(R.string.seat_join_next, steps.first().next, b = SpanStyle(color = t.text3, fontWeight = FontWeight.Medium)),
             onClick = { onNext(steps.first()) },
             icon = rememberVectorPainter(steps.first().icon),
             gutter = 0.dp,
-            lead = tr(R.string.seat_join_next),
         )
     }
 }
@@ -196,7 +196,7 @@ internal fun StepRow(
             Modifier.weight(1f),
             style = if (current) NowStyle else TodoStyle,
             color = if (current) t.text else t.text3,
-            maxLines = 1,
+            maxLines = labelLines(1),
             overflow = TextOverflow.Ellipsis,
         )
     }

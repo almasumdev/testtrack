@@ -24,7 +24,6 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -34,14 +33,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Clock
@@ -180,14 +182,14 @@ internal fun Quote(
     val box =
         if (flat) {
             Modifier
-                .drawBehind { drawRoundRect(bar, size = Size(3.dp.toPx(), size.height), cornerRadius = CornerRadius(1.5.dp.toPx())) }
+                .drawBehind { drawRoundRect(bar, barAt(), barSize(), CornerRadius(1.5.dp.toPx())) }
                 .padding(start = 11.dp)
         } else {
             Modifier
                 .clip(RoundedCornerShape(8.dp))
                 .then(tap?.let { Modifier.quoteTap(it) } ?: Modifier)
                 .background(fill)
-                .drawBehind { drawRect(bar, size = Size(3.dp.toPx(), size.height)) }
+                .drawBehind { drawRect(bar, barAt(), barSize()) }
                 .padding(start = 11.dp, end = 8.dp, top = 4.dp, bottom = 5.dp)
         }
     Row(modifier.widthIn(max = maxWidth).then(box)) {
@@ -195,7 +197,7 @@ internal fun Quote(
             Text(quote.who, style = chatStyle(12f, 16f), fontWeight = FontWeight.Bold, color = bar, maxLines = 1)
             Text(
                 quote.text,
-                style = chatStyle(13f, 17f),
+                style = chatStyle(13f, 17f).typed(),
                 fontStyle = if (quote.deleted) FontStyle.Italic else FontStyle.Normal,
                 color = ink?.copy(alpha = 0.82f) ?: if (quote.deleted) t.text4 else t.text2,
                 maxLines = 1,
@@ -204,6 +206,11 @@ internal fun Quote(
         }
     }
 }
+
+/** A quote's bar: 3dp wide and as tall as the quote, down its start edge. */
+private fun DrawScope.barSize() = Size(3.dp.toPx(), size.height)
+
+private fun DrawScope.barAt() = Offset(if (layoutDirection == LayoutDirection.Rtl) size.width - 3.dp.toPx() else 0f, 0f)
 
 /** Under a message that did not go: the red mark, the way to try again, and why. */
 @Composable

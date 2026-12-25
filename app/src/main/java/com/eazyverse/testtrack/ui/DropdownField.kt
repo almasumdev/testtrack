@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -184,7 +183,8 @@ private class BelowAnchor(
             } else {
                 (anchorBounds.top - gap - popupContentSize.height).coerceAtLeast(0)
             }
-        return IntOffset(anchorBounds.left, y)
+        val x = if (layoutDirection == LayoutDirection.Rtl) anchorBounds.right - popupContentSize.width else anchorBounds.left
+        return IntOffset(x, y)
     }
 }
 

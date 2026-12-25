@@ -22,7 +22,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -69,6 +68,8 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -134,7 +135,7 @@ internal fun SeatAppHead(
         editing = false
         focusManager.clearFocus()
     }
-    val developer = app.developer.ifBlank { app.pkg }
+    val developer = app.developer.ifBlank { app.pkg }.isolated()
     Row(
         modifier
             .fillMaxWidth()
@@ -181,7 +182,7 @@ internal fun SeatAppHead(
                                 drawRect(line, Offset(0f, size.height - high), Size(size.width, high))
                             }.padding(bottom = 4.dp),
                     maxLines = 2,
-                    textStyle = HeadEditStyle.copy(color = t.text),
+                    textStyle = HeadEditStyle.copy(color = t.text).typed(),
                     cursorBrush = SolidColor(t.primary),
                     keyboardOptions =
                         KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
@@ -216,7 +217,7 @@ internal fun SeatAppHead(
                     )
                 }
             } else {
-                Text(name, style = HeadNameStyle, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(name.isolated(), style = HeadNameStyle, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(2.dp))
                 Text(developer, style = TextStyles.DeveloperStyle, color = t.text3, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
@@ -267,9 +268,24 @@ internal fun SeatHintRow(
                 SeatHintKind.BUSY -> null
             }
         if (mark == null) {
-            Text(hint.text, style = style, color = tone, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+            Text(
+                hint.text,
+                style = style,
+                color = tone,
+                maxLines = labelLines(1),
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
         } else {
-            IconLine(mark.first, mark.second, AnnotatedString(hint.text), style, tone, textAlign = TextAlign.Center, maxLines = 1)
+            IconLine(
+                mark.first,
+                mark.second,
+                AnnotatedString(hint.text),
+                style,
+                tone,
+                textAlign = TextAlign.Center,
+                maxLines = labelLines(1),
+            )
         }
     }
 }

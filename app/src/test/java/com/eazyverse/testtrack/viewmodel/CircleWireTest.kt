@@ -62,7 +62,7 @@ class CircleWireTest {
             )
         assertEquals(1, r.openReports)
         assertEquals(3, r.reportsToPause)
-        assertEquals(listOf("Crashes", "No sign-in"), r.reports.map { it.shortLabel })
+        assertEquals(listOf("Crashes when it opens", "Sign-in doesn't work"), r.reports.map { it.shortLabel })
         assertEquals(listOf(false, true), r.reports.map { it.open })
         assertEquals(listOf("n"), r.openReportList.map { it.note })
         assertTrue(r.canFix)
@@ -74,7 +74,8 @@ class CircleWireTest {
     }
 
     @Test fun `a short label from the server wins, then the local one, then the full label`() {
-        assertEquals("Mine", installShortLabel("stuck_install", "Long words", "Mine"))
+        assertEquals("Stuck on pending", installShortLabel("stuck_install", "Long words", "Mine"))
+        assertEquals("Mine", installShortLabel("a_new_reason", "Long words", "Mine"))
         assertEquals("Stuck on pending", installShortLabel("stuck_install", "Long words"))
         assertEquals("Long words", installShortLabel("a_new_reason", "Long words"))
     }

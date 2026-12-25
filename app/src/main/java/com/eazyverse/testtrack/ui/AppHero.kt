@@ -19,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +35,7 @@ import com.composables.icons.lucide.Globe
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -108,7 +108,7 @@ private fun AppHeroName(
 ) {
     val style = MaterialTheme.typography.titleLarge.copy(fontSize = 22.sp, lineHeight = 26.sp)
     if (onRename == null) {
-        Text(name, style = style, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+        Text(name.isolated(), style = style, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
         return
     }
     Row(
@@ -123,7 +123,7 @@ private fun AppHeroName(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            name,
+            name.isolated(),
             style = style,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
