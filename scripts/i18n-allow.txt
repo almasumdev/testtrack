@@ -50,6 +50,7 @@ ui/MeSettings.kt | notifications | an animation's label for the tools, never sho
 ui/CommonDialogs.kt | A dialog needs a title or a lead | exception text nobody sees
 ui/StudioLinks.kt | TestTrack ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})\n | support mail body, read by the team
 ui/StudioLinks.kt | Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n | support mail body, read by the team
+viewmodel/LanguageChoice.kt | App language: $app, phone language: $phone | support mail body, read by the team
 ui/StudioLinks.kt | \nRating tapped: $it/5 | support mail body, read by the team
 ui/StudioLinks.kt | TestTrack feedback | the subject of a mail the team reads and sorts by
 ui/CrewMissingInstalls.kt | Pocket Budget | made-up data for the Android Studio previews
@@ -75,3 +76,8 @@ domain/ChatThread.kt | Links can't be sent here. | kept in the outbox file in En
 domain/ChatThread.kt | You're no longer in this crew. | kept in the outbox file in English; the bubble translates it through SendFault.shown
 domain/ChatThread.kt | That picture is no longer on this phone. Send it again. | kept in the outbox file in English; the bubble translates it through SendFault.shown
 domain/ChatThread.kt | Agree to the chat rules to send. | kept in the outbox file in English; the bubble translates it through SendFault.shown
+ui/LanguageSheet.kt | English | a preview's language, only the IDE shows it
+ui/LanguageSheet.kt | Tiếng Việt | a preview's language, only the IDE shows it
+ui/LanguageSheet.kt | Languages, 360dp | a preview's name, only the IDE shows it
+ui/LanguageSheet.kt | Languages, font 1.5 | a preview's name, only the IDE shows it
+ui/LanguageSheet.kt | Languages, dark | a preview's name, only the IDE shows it

@@ -9,6 +9,7 @@ import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.PLAY_PACKAGE
 import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.viewmodel.LanguageChoice
 
 /*
  * Where the About page and the Support rows send people: Play, the studio, the source, and a mail.
@@ -86,7 +87,7 @@ internal fun openDeveloperPage(context: Context) {
 
 /**
  * The feedback mail, the same from every door: to the studio, the app
- * named, a blank line to write in, then the three facts we would otherwise have to ask for, and the
+ * named, a blank line to write in, then the four facts we would otherwise have to ask for, and the
  * star that was tapped when it came from a low one. Nothing else: no logs, no account details.
  */
 internal fun sendFeedback(
@@ -98,6 +99,7 @@ internal fun sendFeedback(
             append("\n\n---\n")
             append("TestTrack ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})\n")
             append("Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n")
+            append("${LanguageChoice.mailLine(context)}\n")
             append("${Build.MANUFACTURER} ${Build.MODEL}")
             stars?.let { append("\nRating tapped: $it/5") }
         }

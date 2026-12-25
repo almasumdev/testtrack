@@ -61,10 +61,12 @@ class VisitDockWindow(
 ) {
     /**
      * One window context for this window, so its manager, its views and the screen numbers all
-     * follow the display's size and turn. Made on first use, on the main thread.
+     * follow the display's size and turn. Made on first use, on the main thread, and again in
+     * [languageChanged].
      */
-    private val host: Context by lazy { overlayContext(context) }
-    private val windows: WindowManager by lazy { host.getSystemService(Context.WINDOW_SERVICE) as WindowManager }
+    private var made: Context? = null
+    private val host: Context get() = made ?: overlayContext(context).also { made = it }
+    private val windows: WindowManager get() = host.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     private var view: DockFrame? = null
     private var owner: DockOwner? = null
     private var animator: ValueAnimator? = null
@@ -245,6 +247,14 @@ class VisitDockWindow(
         sizes = null
         params.width = WindowManager.LayoutParams.WRAP_CONTENT
         params.height = WindowManager.LayoutParams.WRAP_CONTENT
+    }
+
+    /** The app speaks another language: a control that is up is made again in it, closed, on its edge. */
+    fun languageChanged() {
+        val up = view != null
+        hide()
+        made = null
+        if (up) show()
     }
 
     /**

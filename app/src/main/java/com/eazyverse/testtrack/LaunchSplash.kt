@@ -14,6 +14,9 @@ fun SplashScreen.finishIconAnimation(
     activity: Activity,
     owner: LifecycleOwner,
 ) {
+    // Made again for a turn or a new language: no splash was shown. Asking for its end would draw
+    // one before Android 12, only to take it away.
+    if (activity.lastNonConfigurationInstance != null) return
     setOnExitAnimationListener { splash ->
         if (Build.VERSION.SDK_INT < 31 || !ValueAnimator.areAnimatorsEnabled()) {
             splash.remove()

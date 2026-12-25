@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The languages the app speaks, in the order the Language list shows them: the tag, a bar, and the
+  language's own name, which is never translated. English comes first: it is what a phone in none of
+  these gets.
+
+  To add a language: one line here, its values-xx folder, one line in xml/locales_config.xml and its
+  code in localeFilters in app/build.gradle.kts. The res check of scripts/i18n_check.py fails while
+  the four do not agree.
+-->
+<resources>
+    <string-array name="app_languages" translatable="false">
+        <item>en|English</item>
+        <item>ko|한국어</item>
+        <item>vi|Tiếng Việt</item>
+        <item>ja|日本語</item>
+        <item>ar|العربية</item>
+        <item>tr|Türkçe</item>
+    </string-array>
+</resources>

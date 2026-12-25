@@ -190,6 +190,18 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    // Only the app's own languages, here and in every library. The list is res/values/languages.xml.
+    androidResources {
+        localeFilters += listOf("en", "ko", "vi", "ja", "ar", "tr")
+    }
+
+    // Every language in every install, so one chosen in the app is there on a phone that never had it.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true

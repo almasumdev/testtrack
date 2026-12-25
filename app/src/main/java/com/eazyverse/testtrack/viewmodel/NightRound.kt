@@ -231,6 +231,11 @@ object NightRound {
         if (back) bringBack(context)
     }
 
+    /** The control over the app being tested speaks the app's language too. */
+    fun languageChanged() {
+        window?.languageChanged()
+    }
+
     internal fun publish() {
         val now = round ?: return
         val run = live ?: return

@@ -11,6 +11,7 @@ import com.eazyverse.testtrack.data.ProofStore
 import com.eazyverse.testtrack.data.Telemetry
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.ui.Snacks
+import com.eazyverse.testtrack.viewmodel.NightRound
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.ThemeChoice
 
@@ -45,6 +46,7 @@ class App : Application() {
         AppLanguage.onChanged = { context ->
             Snacks.clear()
             AppLanguage.renameChannels(context)
+            NightRound.languageChanged()
         }
         AppLanguage.handOver(this)
         AppUpdateService.init(this)

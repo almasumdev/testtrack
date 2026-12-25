@@ -151,8 +151,51 @@ def used_keys() -> set[tuple[str, str]]:
     return used
 
 
+# The places that each name the app's languages: a language is in all of them or in none.
+LANGUAGES = RES / "values/languages.xml"
+LOCALES_CONFIG = RES / "xml/locales_config.xml"
+GRADLE = Path("app/build.gradle.kts")
+LOCALE_NAME = "{http://schemas.android.com/apk/res/android}name"
+
+
+def tag_of(qualifier: str) -> str:
+    """A resource qualifier as a language tag: "pt-rBR" is "pt-BR", "in" is "id", "b+zh+Hant" is "zh-Hant"."""
+    tag = qualifier[2:].replace("+", "-") if qualifier.startswith("b+") else qualifier.replace("-r", "-")
+    language, dash, rest = tag.partition("-")
+    return {"in": "id", "iw": "he", "ji": "yi"}.get(language, language) + dash + rest
+
+
+def language_problems() -> list[str]:
+    listed = []
+    found = []
+    for item in ET.fromstring(LANGUAGES.read_text(encoding="utf-8").encode("utf-8")).iter("item"):
+        tag, bar, name = (item.text or "").partition("|")
+        if not (tag and bar and name.strip()):
+            found.append(f"{LANGUAGES.name}: want tag|name, not {item.text!r}")
+        listed.append(tag)
+    if listed[:1] != ["en"]:
+        found.append(f"{LANGUAGES.name}: English comes first")
+
+    config = ET.fromstring(LOCALES_CONFIG.read_text(encoding="utf-8").encode("utf-8"))
+    gradle = re.search(r"localeFilters\s*\+=\s*listOf\(([^)]*)\)", GRADLE.read_text(encoding="utf-8"))
+    folders = [folder.name.removeprefix("values-") for folder in RES.iterdir() if LANGUAGE_FOLDER.match(folder.name)]
+    places = {
+        LOCALES_CONFIG.name: [locale.get(LOCALE_NAME, "") for locale in config.iter("locale")],
+        f"localeFilters in {GRADLE.name}": [tag_of(q) for q in re.findall(r'"([^"]+)"', gradle[1] if gradle else "")],
+        # The English is in values itself.
+        "the values-xx folders": ["en", *(tag_of(folder) for folder in folders)],
+    }
+    for place, tags in {LANGUAGES.name: listed, **places}.items():
+        found += [f"{place}: {tag} is there twice" for tag, count in Counter(tags).items() if count > 1]
+    for place, tags in places.items():
+        found += [f"{place}: {tag} is missing, {LANGUAGES.name} has it" for tag in listed if tag not in tags]
+        found += [f"{place}: {tag} is not in {LANGUAGES.name}" for tag in tags if tag not in listed]
+    return found
+
+
 def res() -> int:
     english, found = folder_entries(RES / "values")
+    found += language_problems()
     used = used_keys()
 
     for key, entry in english.items():

@@ -11,7 +11,10 @@ import android.os.LocaleList
 import android.view.ContextThemeWrapper
 import androidx.annotation.RequiresApi
 import androidx.core.content.edit
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.Language
 import com.eazyverse.testtrack.domain.Words
+import java.util.Locale
 
 /**
  * The language the app speaks: the phone's own, or one chosen for this app.
@@ -30,6 +33,37 @@ object AppLanguage {
     /** A choice has been put on a context in this process, so going back to the phone's language must too. */
     private var applied = false
 
+    /** Every language the app speaks, English first. The one list of them is values/languages.xml. */
+    fun all(context: Context): List<Language> =
+        context.resources.getStringArray(R.array.app_languages).map { Language(it.substringBefore('|'), it.substringAfter('|')) }
+
+    /**
+     * The app's language that [tag] is, whatever region or digits it carries: the phone's settings
+     * may hand back "ko-KR" for "ko". Null for a language the app does not speak.
+     */
+    fun named(
+        context: Context,
+        tag: String,
+    ): Language? {
+        val all = all(context)
+        val language = Locale.forLanguageTag(tag).language
+        return all.firstOrNull { it.tag == tag } ?: all.firstOrNull { Locale.forLanguageTag(it.tag).language == language }
+    }
+
+    /** The language the app speaks when it follows the phone: what the words themselves come out as. */
+    fun phones(context: Context): Language {
+        val words = context.createConfigurationContext(override(phoneLocales(context)))
+        return named(context, words.resources.getString(R.string.app_language_tag)) ?: all(context).first()
+    }
+
+    /** The phone's own languages, in its order, whatever was chosen for the app. Never empty. */
+    fun phoneLocales(context: Context): LocaleList =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            manager(context).systemLocales
+        } else {
+            Resources.getSystem().configuration.locales
+        }
+
     /** The chosen language's tag, such as "ko" or "pt-BR"; null for the phone's language. */
     fun chosen(context: Context): String? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -40,7 +74,8 @@ object AppLanguage {
 
     /**
      * Speak [tag], or the phone's language when null. The activity is made again in it: by the
-     * system from Android 13, here before that.
+     * system from Android 13, here before that. Both are the same as a turn of the phone, so the
+     * tab, the scroll and everything loaded are still there.
      */
     fun choose(
         activity: Activity,

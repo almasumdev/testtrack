@@ -49,11 +49,13 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.dateFormat
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.net.ApiProfile
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.DebugSwitches
 import com.eazyverse.testtrack.viewmodel.InviteViewModel
+import com.eazyverse.testtrack.viewmodel.LanguageChoice
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.ThemeChoice
 import com.eazyverse.testtrack.viewmodel.ThemeMode
@@ -86,6 +88,10 @@ internal fun MeScreen(
     val signedOut = !signedIn || vm.signedOut
     var editing by rememberSaveable { mutableStateOf(false) }
     var signingOut by rememberSaveable { mutableStateOf(false) }
+    var language by remember { mutableStateOf(LanguageChoice.setting(context)) }
+    var pickingLanguage by rememberSaveable { mutableStateOf(false) }
+    // The phone's own settings can choose it too, while the app is behind them.
+    WhileShown(onShow = { language = LanguageChoice.setting(context) }, onHide = {})
     LaunchedEffect(Unit) { vm.load(context) }
     LaunchedEffect(signedOut) { if (!signedOut) invite.load(context) }
     WhileShown(onShow = { vm.startLive(context) }, onHide = vm::stopLive)
@@ -97,6 +103,7 @@ internal fun MeScreen(
         settings =
             SettingsView(
                 mode = ThemeChoice.mode,
+                language = language.chosen,
                 group = membership.member,
                 notifications = notifications,
                 invite = invite.row,
@@ -105,6 +112,7 @@ internal fun MeScreen(
         actions =
             SettingsActions(
                 onMode = { ThemeChoice.choose(context, it) },
+                onLanguage = { pickingLanguage = true },
                 // Joined, it opens the group itself; otherwise the check, and the way to join.
                 onGroup = { if (membership.member) links.openUri(Config.GROUP_URL) else membership.startJoin() },
                 onNotifications = notify.tap,
@@ -147,6 +155,17 @@ internal fun MeScreen(
         },
     )
 
+    if (pickingLanguage) {
+        LanguageSheet(
+            language,
+            onPick = {
+                LanguageChoice.choose(context.findActivity(), it)
+                // The page is made again in it, except where the words stay the same.
+                language = LanguageChoice.setting(context)
+            },
+            onDismiss = { pickingLanguage = false },
+        )
+    }
     if (editing) EditProfile(vm, onClose = { editing = false })
     if (signingOut) {
         Ask(

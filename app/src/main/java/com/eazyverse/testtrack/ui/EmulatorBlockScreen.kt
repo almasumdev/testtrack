@@ -22,6 +22,7 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
+import com.eazyverse.testtrack.viewmodel.LanguageChoice
 
 /**
  * What an emulator gets instead of the app (data/EmulatorGate.kt). Back closes the app as usual.
@@ -66,7 +67,8 @@ fun EmulatorBlockScreen(signs: List<String>) {
                             mail(
                                 context,
                                 "TestTrack says my phone is an emulator",
-                                "\n\n---\n${Build.MANUFACTURER} ${Build.MODEL} (${Build.PRODUCT})\n${signs.joinToString("\n")}",
+                                "\n\n---\n${LanguageChoice.mailLine(context)}\n${Build.MANUFACTURER} ${Build.MODEL} (${Build.PRODUCT})\n" +
+                                    signs.joinToString("\n"),
                             )
                         }.padding(12.dp),
             )

@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.SpanStyle
 import com.composables.icons.lucide.Bell
 import com.composables.icons.lucide.Info
+import com.composables.icons.lucide.Languages
 import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
@@ -17,6 +18,7 @@ import com.composables.icons.lucide.UserX
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.InviteRow
+import com.eazyverse.testtrack.domain.Language
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.KitDark
 import com.eazyverse.testtrack.ui.theme.KitLight
@@ -48,6 +50,7 @@ internal const val DELETE_ACCOUNT = "https://eazyverse.com/apps/testtrack/delete
 /** Everything a setting on the You page can do. */
 internal class SettingsActions(
     val onMode: (ThemeMode) -> Unit = {},
+    val onLanguage: () -> Unit = {},
     val onGroup: () -> Unit = {},
     val onNotifications: () -> Unit = {},
     val onAbout: () -> Unit = {},
@@ -63,6 +66,8 @@ internal class SettingsActions(
 /** What the settings show, all of it read somewhere else. */
 internal data class SettingsView(
     val mode: ThemeMode = ThemeMode.SYSTEM,
+    /** The language chosen for the app; null while it follows the phone. */
+    val language: Language? = null,
     /** On the testers group. */
     val group: Boolean = false,
     /** Notifications are allowed for the app. */
@@ -85,43 +90,51 @@ internal fun LazyListScope.settingsGroups(
     canEdit: Boolean,
 ) {
     if (!signedOut) item(key = "testing") { Column { Testing(view, actions) } }
-    item(key = "appearance") { Column { Appearance(view.mode, actions.onMode) } }
+    item(key = "appearance") { Column { Appearance(view, actions) } }
     item(key = "support") { Column { Support(view, actions, update, signedOut) } }
     if (!signedOut) item(key = "account") { Column { Account(actions, canEdit) } }
 }
 
 @Composable
 private fun Appearance(
-    mode: ThemeMode,
-    onMode: (ThemeMode) -> Unit,
+    view: SettingsView,
+    actions: SettingsActions,
 ) {
     KitHeading(tr(R.string.you_settings_appearance))
-    ThemeCard(
-        mode =
-            when (mode) {
-                ThemeMode.SYSTEM -> KitThemeMode.System
-                ThemeMode.LIGHT -> KitThemeMode.Light
-                ThemeMode.DARK -> KitThemeMode.Dark
-            },
-        onMode = {
-            onMode(
-                when (it) {
-                    KitThemeMode.System -> ThemeMode.SYSTEM
-                    KitThemeMode.Light -> ThemeMode.LIGHT
-                    KitThemeMode.Dark -> ThemeMode.DARK
+    RowGroup {
+        ThemeCard(
+            mode =
+                when (view.mode) {
+                    ThemeMode.SYSTEM -> KitThemeMode.System
+                    ThemeMode.LIGHT -> KitThemeMode.Light
+                    ThemeMode.DARK -> KitThemeMode.Dark
                 },
-            )
-        },
-        labels =
-            ThemeLabels(
-                system = tr(R.string.you_theme_system),
-                light = tr(R.string.you_theme_light),
-                dark = tr(R.string.you_theme_dark),
-                title = tr(R.string.you_theme_title),
-            ),
-        light = KitLight,
-        dark = KitDark,
-    )
+            onMode = {
+                actions.onMode(
+                    when (it) {
+                        KitThemeMode.System -> ThemeMode.SYSTEM
+                        KitThemeMode.Light -> ThemeMode.LIGHT
+                        KitThemeMode.Dark -> ThemeMode.DARK
+                    },
+                )
+            },
+            labels =
+                ThemeLabels(
+                    system = tr(R.string.you_theme_system),
+                    light = tr(R.string.you_theme_light),
+                    dark = tr(R.string.you_theme_dark),
+                    title = tr(R.string.you_theme_title),
+                ),
+            light = KitLight,
+            dark = KitDark,
+        )
+        KitRow(
+            title = tr(R.string.you_language_title),
+            icon = Lucide.Languages,
+            trailing = RowTrailing.Value(view.language?.name ?: tr(R.string.you_language_phone)),
+            onClick = actions.onLanguage,
+        )
+    }
 }
 
 /** What testing needs. Each row is amber, with its button, while it is not set. */

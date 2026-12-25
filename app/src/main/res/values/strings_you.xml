@@ -160,6 +160,10 @@
     <string name="you_theme_system">System</string>
     <string name="you_theme_light">Light</string>
     <string name="you_theme_dark">Dark</string>
+    <!-- Row under the theme card, and the title of the list it opens. -->
+    <string name="you_language_title">Language</string>
+    <!-- First choice in that list, and the value at the end of the row: the app follows the phone\'s language. -->
+    <string name="you_language_phone">Phone language</string>
     <!-- Row for the Google Group that testers join, and its two lines. -->
     <string name="you_group_title">Testers group</string>
     <string name="you_group_joined_line">Owners can add you to tests</string>
