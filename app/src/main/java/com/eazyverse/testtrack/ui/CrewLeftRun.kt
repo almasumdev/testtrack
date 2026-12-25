@@ -8,6 +8,8 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleX
 import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /*
  * An app taken out of a run, from both sides.
@@ -28,72 +30,69 @@ internal fun OwnerOutCard(
 ) {
     val mine = crew.mine ?: return
     val appeal = mine.appeal
-    val why = mine.outReason.ifBlank { "It missed two days in a row." }
+    val why = mine.outReason.ifBlank { tr(R.string.cpage_out_missed_two) }
     Column {
         when {
             // Put back once after an appeal, and out again: there is no second appeal.
             appeal?.state == "accepted" ->
                 CrewHero(
-                    chip = "Out again",
+                    chip = tr(R.string.cpage_out_again_chip),
                     tone = Tone.BAD,
                     icon = Lucide.CircleX,
-                    headline = "Your app left this run again",
-                    line = "The team put it back once. $why It can't be asked back a second time.",
-                    action = "Put it in a new crew",
+                    headline = tr(R.string.cpage_out_again_title),
+                    line = tr(R.string.cpage_out_again_line, why),
+                    action = tr(R.string.cpage_out_new_crew),
                     onAction = actions.onTakeSeat,
                 )
             appeal == null && !mine.canAppeal ->
                 CrewHero(
-                    chip = "Your app is out",
+                    chip = tr(R.string.cpage_your_app_is_out),
                     tone = Tone.BAD,
                     icon = Lucide.CircleX,
-                    headline = "Your app left this run",
-                    line = "$why ${mine.appealBlocked.ifBlank { "It can't be asked back now." }}",
-                    action = "Put it in a new crew",
+                    headline = tr(R.string.cpage_out_title),
+                    line = tr(R.string.common_join_sentences, why, mine.appealBlocked.ifBlank { tr(R.string.cpage_out_cannot_ask) }),
+                    action = tr(R.string.cpage_out_new_crew),
                     onAction = actions.onTakeSeat,
                 )
             appeal == null ->
                 CrewHero(
-                    chip = "Your app is out",
+                    chip = tr(R.string.cpage_your_app_is_out),
                     tone = Tone.BAD,
                     icon = Lucide.CircleX,
-                    headline = "Your app left this run",
-                    line = "$why Nobody opens it now, and there's nothing more for you to open here.",
-                    action = "Ask to get it back",
+                    headline = tr(R.string.cpage_out_title),
+                    line = tr(R.string.cpage_out_can_ask_line, why),
+                    action = tr(R.string.cpage_out_ask),
                     onAction = { actions.onAppeal(mine) },
                 )
             appeal.waiting ->
                 CrewHero(
-                    chip = "Asked to get it back",
+                    chip = tr(R.string.cpage_out_asked_chip),
                     tone = Tone.WARN,
                     icon = Lucide.Hourglass,
-                    headline = "The team is looking at it",
-                    line =
-                        "You'll get a notification when they answer, usually within a day. Until then you " +
-                            "can't put an app in a new crew.",
+                    headline = tr(R.string.cpage_out_waiting_title),
+                    line = tr(R.string.cpage_out_waiting_line),
                 )
             else ->
                 CrewHero(
-                    chip = "Not taken back",
+                    chip = tr(R.string.cpage_out_refused_chip),
                     tone = Tone.BAD,
                     icon = Lucide.CircleX,
-                    headline = "Your app stays out",
+                    headline = tr(R.string.cpage_out_refused_title),
                     line =
                         if (appeal.state == "closed" || appeal.answer.isBlank()) {
-                            "The run ended before the team answered."
+                            tr(R.string.cpage_out_unanswered)
                         } else {
-                            "The team said: ${appeal.answer}"
+                            tr(R.string.cpage_out_team_said, appeal.answer)
                         },
-                    action = "Put it in a new crew",
+                    action = tr(R.string.cpage_out_new_crew),
                     onAction = actions.onTakeSeat,
                 )
         }
         val line =
             when {
                 appeal == null && mine.canAppeal ->
-                    "Something went wrong, like a broken phone? Tell the team what happened. If they say no, " +
-                        "you can put it in a new crew."
-                appeal != null && appeal.waiting -> "You wrote: ${appeal.text}"
+                    tr(R.string.cpage_out_hint)
+                appeal != null && appeal.waiting -> tr(R.string.cpage_out_you_wrote, appeal.text)
                 else -> seatOutLine(mine)
             }
         QuietNote(line, Modifier.padding(top = 10.dp))

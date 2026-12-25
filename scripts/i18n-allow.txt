@@ -8,3 +8,4 @@ domain/EmulatorSigns.kt | * | names of emulator hardware, sent to the team
 viewmodel/VisitDockWindow.kt | Sign-in | the clipboard entry's own name, never shown
 * | TestTrack | the brand name, the same in every language
 domain/Words.kt | Words not installed | exception text nobody sees
+ui/CrewRecordModel.kt | Crew %02d | the server's own name for a crew, shown in English as the name it sends is

@@ -1,8 +1,10 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.instantOf
-import com.eazyverse.testtrack.domain.pluralOf
 import com.eazyverse.testtrack.domain.shortDate
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -103,21 +105,25 @@ enum class RecordBusy { YES, NO, CLAIM }
 fun recordHeadline(r: CrewRecord): Pair<String, Tone> =
     when (r.outcome) {
         RecordOutcome.FINISHED ->
-            "Finished with ${r.testersEveryDay} testers" to if (r.testersEveryDay >= r.floor) Tone.OK else Tone.WARN
-        RecordOutcome.LEFT -> (r.leftDay?.let { "You left on day $it" } ?: "You left the run") to Tone.QUIET
+            trn(R.plurals.cpage_record_finished_with, r.testersEveryDay) to if (r.testersEveryDay >= r.floor) Tone.OK else Tone.WARN
+        RecordOutcome.LEFT ->
+            (r.leftDay?.let { tr(R.string.cpage_record_left_on_day, it) } ?: tr(R.string.cpage_record_left)) to Tone.QUIET
         RecordOutcome.REMOVED -> {
             val day = r.leftDay
             val reason = cleanReason(r.outReason)
             when {
-                day != null && reason != null -> "Taken out on day $day: $reason"
-                day != null -> "Taken out on day $day"
-                reason != null -> "Taken out by the team: $reason"
-                else -> "Taken out by the team"
+                day != null && reason != null -> tr(R.string.cpage_record_out_day_reason, day, reason)
+                day != null -> tr(R.string.cpage_line_taken_out_day, day)
+                reason != null -> tr(R.string.cpage_record_out_team_reason, reason)
+                else -> tr(R.string.cpage_record_out_team)
             } to Tone.BAD
         }
         RecordOutcome.MOVED ->
-            (r.movedToCrewNumber?.let { "Moved to ${crewNameOf(it)}" } ?: "Moved to another crew") to Tone.ACCENT
-        RecordOutcome.CANCELLED -> "Crew cancelled" to Tone.QUIET
+            (
+                r.movedToCrewNumber?.let { tr(R.string.cpage_record_moved_to, crewNameOf(it)) }
+                    ?: tr(R.string.cpage_record_moved_elsewhere)
+            ) to Tone.ACCENT
+        RecordOutcome.CANCELLED -> tr(R.string.cpage_record_crew_cancelled) to Tone.QUIET
     }
 
 /** The server's own crew name for a number: "Crew 06". */
@@ -142,8 +148,8 @@ fun recordDates(
     val first = last.minusDays((r.runDays - 1).coerceAtLeast(0).toLong())
     return when {
         first == last -> day(last)
-        first.month == last.month -> "${day(first)} to ${last.dayOfMonth}"
-        else -> "${day(first)} to ${day(last)}"
+        first.month == last.month -> tr(R.string.cpage_record_dates_same_month, day(first), last.dayOfMonth)
+        else -> tr(R.string.cpage_record_dates, day(first), day(last))
     }
 }
 
@@ -182,9 +188,8 @@ fun detailsClear(
     val until = instantOf(detailsUntil)?.takeIf { now < it } ?: return null
     val days = ChronoUnit.DAYS.between(now.atZone(zone).toLocalDate(), until.atZone(zone).toLocalDate())
     return when {
-        days <= 0 -> "Details clear tonight" to true
-        days == 1L -> "Details clear in 1 day" to false
-        else -> "Details clear in $days days" to false
+        days <= 0 -> tr(R.string.cpage_record_clear_tonight) to true
+        else -> trn(R.plurals.cpage_record_clear_in, days.toInt()) to false
     }
 }
 
@@ -213,9 +218,8 @@ fun uninstallOpensLine(
     val opens = uninstallOpensAt(r)?.takeIf { now < it } ?: return null
     val days = ChronoUnit.DAYS.between(now.atZone(zone).toLocalDate(), opens.atZone(zone).toLocalDate())
     return when {
-        days <= 0 -> "Opens today"
-        days == 1L -> "Opens ${shortDate(opens, zone)}, in 1 day"
-        else -> "Opens ${shortDate(opens, zone)}, in $days days"
+        days <= 0 -> tr(R.string.cpage_record_opens_today)
+        else -> trn(R.plurals.cpage_record_opens_in, days.toInt(), shortDate(opens, zone), days)
     }
 }
 
@@ -223,41 +227,70 @@ fun uninstallOpensLine(
 fun nightCountsOf(r: CrewRecord): Map<NightMark, Int> =
     if (r.nights.isNotEmpty()) r.nights.groupingBy { it }.eachCount() else r.nightCounts.filterValues { it > 0 }
 
-/** How long the reader's app was tested: "5 nights". */
-private fun testedFor(r: CrewRecord) = "${r.memberNights} ${pluralOf(r.memberNights, "night")}"
-
 /** The line under the reader's app on a finished crew's page. */
 fun yourAppLine(r: CrewRecord): String =
     when (r.outcome) {
-        RecordOutcome.LEFT -> "${testedFor(r)}, then you left"
-        RecordOutcome.REMOVED -> "${testedFor(r)}, then taken out"
-        else -> "${r.testersEveryDay} every night"
+        RecordOutcome.LEFT -> trn(R.plurals.cpage_record_tested_then_left, r.memberNights)
+        RecordOutcome.REMOVED -> trn(R.plurals.cpage_record_tested_then_out, r.memberNights)
+        else -> tr(R.string.cpage_record_every_night, r.testersEveryDay)
     }
 
 /** The chip over the reader's nights, and how loudly it says it. */
 fun nightsSummary(r: CrewRecord): Pair<String, Tone> {
-    if (r.outcome == RecordOutcome.LEFT) return "${testedFor(r)}, then you left" to Tone.QUIET
-    if (r.outcome == RecordOutcome.REMOVED) return (r.leftDay?.let { "Taken out on day $it" } ?: "Taken out") to Tone.BAD
+    if (r.outcome == RecordOutcome.LEFT) {
+        return trn(R.plurals.cpage_record_tested_then_left, r.memberNights) to Tone.QUIET
+    }
+    if (r.outcome == RecordOutcome.REMOVED) {
+        val said = r.leftDay?.let { tr(R.string.cpage_line_taken_out_day, it) } ?: tr(R.string.cpage_record_taken_out)
+        return said to Tone.BAD
+    }
     val counts = nightCountsOf(r)
     val owed = counts.filterKeys { it != NightMark.AFTER_LEFT && it != NightMark.NOT_IN }.values.sum()
     val kept = counts[NightMark.KEPT] ?: 0
-    return if (owed > 0 && kept == owed) "Every night kept" to Tone.OK else "$kept of $owed kept" to Tone.QUIET
+    return if (owed > 0 && kept == owed) {
+        tr(R.string.cpage_record_every_kept) to Tone.OK
+    } else {
+        tr(R.string.cpage_record_kept_of, kept, owed) to Tone.QUIET
+    }
 }
 
-/** What a night's square stands for, in the legend under the nights. */
-fun nightLabel(
+/**
+ * What a night's square stands for, in the legend under the nights, with how many there were.
+ * A night that was not the reader's own is said without a number.
+ */
+fun nightLegend(
     mark: NightMark,
     outcome: RecordOutcome,
+    count: Int,
 ): String =
     when (mark) {
-        NightMark.KEPT -> "kept"
-        NightMark.SHORT -> "short"
-        NightMark.MISSED -> "missed"
-        NightMark.LET_OFF -> "let off"
-        NightMark.REPORTED -> "reported"
-        NightMark.AFTER_LEFT -> if (outcome == RecordOutcome.REMOVED) "after it was taken out" else "after you left"
-        NightMark.NOT_IN -> "not in your run"
+        NightMark.KEPT -> trn(R.plurals.cpage_night_count_kept, count)
+        NightMark.SHORT -> trn(R.plurals.cpage_night_count_short, count)
+        NightMark.MISSED -> trn(R.plurals.cpage_night_count_missed, count)
+        NightMark.LET_OFF -> trn(R.plurals.cpage_night_count_let_off, count)
+        NightMark.REPORTED -> trn(R.plurals.cpage_night_count_reported, count)
+        NightMark.AFTER_LEFT ->
+            tr(if (outcome == RecordOutcome.REMOVED) R.string.cpage_night_after_out else R.string.cpage_night_after_left)
+        NightMark.NOT_IN -> tr(R.string.cpage_night_not_in)
     }
+
+/** One square of a finished run's strip, as a screen reader hears it: "Night 3 kept". */
+fun nightSaid(
+    mark: NightMark,
+    night: Int,
+): String =
+    tr(
+        when (mark) {
+            NightMark.KEPT -> R.string.cpage_night_said_kept
+            NightMark.SHORT -> R.string.cpage_night_said_short
+            NightMark.MISSED -> R.string.cpage_night_said_missed
+            NightMark.LET_OFF -> R.string.cpage_night_said_let_off
+            NightMark.REPORTED -> R.string.cpage_night_said_reported
+            NightMark.AFTER_LEFT -> R.string.cpage_night_said_after_left
+            NightMark.NOT_IN -> R.string.cpage_night_said_not_in
+        },
+        night,
+    )
 
 /** The day a crew's details were cleared, "Nov 20", or null when it is not known. */
 fun clearedOn(

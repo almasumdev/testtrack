@@ -1,4 +1,502 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- P9: crew page, members, record, uninstall. Keys start with cpage_. -->
 <resources>
+    <!-- The four tabs of the Crew screen, side by side. At most 10 characters each.
+         "Open" is crews still taking seats, not a verb. "Record" is finished crews. -->
+    <string name="cpage_tab_open">Open</string>
+    <string name="cpage_tab_lobby">Lobby</string>
+    <string name="cpage_tab_run">Run</string>
+    <string name="cpage_tab_record">Record</string>
+
+    <!-- One line on a crew's row saying where it stands. Keep short, about 25 characters. -->
+    <!-- The reader was a volunteer and their spot ended. -->
+    <string name="cpage_standing_volunteer_out">You\'re out</string>
+    <!-- %1$s is a wait such as "9h 14m" or "14m". -->
+    <string name="cpage_standing_starts_in">Starts in %1$s</string>
+    <!-- The same when less than a minute is left. -->
+    <string name="cpage_standing_starts_any_moment">Starts in any moment</string>
+    <!-- Also the chip over the card when the reader\'s app was taken out. At most 24 characters. -->
+    <string name="cpage_your_app_is_out">Your app is out</string>
+    <!-- %1$d is how many seats are free. English says "seats" even for 1. -->
+    <plurals name="cpage_standing_seats_left">
+        <item quantity="one">%1$d seats left</item>
+        <item quantity="other">%1$d seats left</item>
+    </plurals>
+    <!-- A crew still gathering apps: %1$d of %2$d seats taken. -->
+    <string name="cpage_standing_filling">Filling, %1$d of %2$d</string>
+    <string name="cpage_standing_nights_done">Your nights are done</string>
+    <!-- %1$d is the day, %2$d the number of days. -->
+    <string name="cpage_standing_day">Day %1$d of %2$d</string>
+    <!-- %1$d is how many days the run lasted. English says "days" even for 1. -->
+    <plurals name="cpage_standing_finished">
+        <item quantity="one">Finished after %1$d days</item>
+        <item quantity="other">Finished after %1$d days</item>
+    </plurals>
+    <!-- A wait, inside "Starts in %1$s". -->
+    <string name="cpage_wait_any_moment">any moment</string>
+    <!-- A wait in short units: %1$d hours, %2$d minutes. -->
+    <string name="cpage_wait_hours_minutes">%1$dh %2$dm</string>
+
+    <!-- Card at the top of a running crew once tonight is finished. -->
+    <string name="cpage_done_title">Tonight is done</string>
+    <!-- Chip: day %1$d of %2$d. Very short. -->
+    <string name="cpage_done_day">Day %1$d/%2$d</string>
+
+    <!-- Dialog asking a member to send private feedback on Google Play. -->
+    <string name="cpage_feedback_title">Private feedback</string>
+    <string name="cpage_feedback_note">Once a run per app. Only our team sees the picture.</string>
+    <!-- Dialog button. -->
+    <string name="cpage_feedback_start">Start</string>
+    <!-- Dialog button that closes without doing it. -->
+    <string name="cpage_not_now">Not now</string>
+    <!-- Dialog button: pick a picture already on the phone. -->
+    <string name="cpage_feedback_use_saved">Use saved</string>
+    <!-- Three numbered steps. "Send private feedback" is the button on Google Play. -->
+    <string name="cpage_feedback_step_start">Tap Start and allow screen sharing.</string>
+    <string name="cpage_feedback_step_write">On Play, tap Send private feedback and write it.</string>
+    <string name="cpage_feedback_step_camera">Before sending, tap the round camera button.</string>
+    <!-- Tick box. -->
+    <string name="cpage_feedback_hide">Don\'t show again</string>
+    <!-- Button that sends the picture, or sends the appeal. -->
+    <string name="cpage_send">Send</string>
+    <string name="cpage_feedback_edit_failed">The edited picture could not be saved. Try again.</string>
+
+    <!-- Dialog: the owner\'s Update cannot be sent yet. The reason is under the title. -->
+    <string name="cpage_update_blocked_title">Can\'t tell the crew yet</string>
+    <string name="cpage_ok">OK</string>
+    <string name="cpage_update_not_installed">Install your app from Google Play on this phone first. You\'re in its closed test, so Play has it for you.</string>
+    <string name="cpage_update_sideloaded">Install the new version from Google Play on this phone first. A copy from Android Studio or a file doesn\'t count.</string>
+    <!-- "Update" is the button the owner tapped. -->
+    <string name="cpage_update_not_newer">The crew already has this version. Publish a newer one on Play, install it from Play on this phone, then tap Update.</string>
+    <!-- Snackbar after it worked. -->
+    <string name="cpage_update_told">The crew was told. They have 24 hours to update.</string>
+    <!-- Snackbar. -->
+    <string name="cpage_feedback_already">This app already has a feedback picture.</string>
+
+    <!-- Dialog: the owner marks their app as broken for one night, so nobody has to open it. -->
+    <string name="cpage_down_title">Mark your app down tonight?</string>
+    <!-- %1$d is how many times a run this can be done. -->
+    <string name="cpage_down_body">Nobody owes it tonight. It costs you one of Google\'s 14 nights. You have %1$d a run.</string>
+    <string name="cpage_down_confirm">Mark it down</string>
+    <string name="cpage_down_keep">Keep it</string>
+
+    <!-- Sheet: the owner asks the team to put a removed app back. %1$s is the app\'s name. -->
+    <string name="cpage_appeal_title">Ask to get %1$s back</string>
+    <string name="cpage_appeal_subtitle">Tell the team what happened on the nights you missed. They usually answer within a day.</string>
+    <!-- Label of the text box. -->
+    <string name="cpage_appeal_field">What happened</string>
+
+    <!-- The owner\'s card when their app was taken out of a run. The first five are chips, at most 24 characters. -->
+    <string name="cpage_out_again_chip">Out again</string>
+    <string name="cpage_out_asked_chip">Asked to get it back</string>
+    <string name="cpage_out_refused_chip">Not taken back</string>
+    <string name="cpage_out_missed_two">It missed two days in a row.</string>
+    <string name="cpage_out_again_title">Your app left this run again</string>
+    <!-- %1$s is a whole sentence saying why it was taken out. -->
+    <string name="cpage_out_again_line">The team put it back once. %1$s It can\'t be asked back a second time.</string>
+    <string name="cpage_out_new_crew">Put it in a new crew</string>
+    <string name="cpage_out_title">Your app left this run</string>
+    <string name="cpage_out_cannot_ask">It can\'t be asked back now.</string>
+    <!-- %1$s is a whole sentence saying why it was taken out. -->
+    <string name="cpage_out_can_ask_line">%1$s Nobody opens it now, and there\'s nothing more for you to open here.</string>
+    <string name="cpage_out_ask">Ask to get it back</string>
+    <string name="cpage_out_waiting_title">The team is looking at it</string>
+    <string name="cpage_out_waiting_line">You\'ll get a notification when they answer, usually within a day. Until then you can\'t put an app in a new crew.</string>
+    <string name="cpage_out_refused_title">Your app stays out</string>
+    <string name="cpage_out_unanswered">The run ended before the team answered.</string>
+    <!-- %1$s is the team\'s answer, as they wrote it. -->
+    <string name="cpage_out_team_said">The team said: %1$s</string>
+    <string name="cpage_out_hint">Something went wrong, like a broken phone? Tell the team what happened. If they say no, you can put it in a new crew.</string>
+    <!-- %1$s is what the owner wrote to the team. -->
+    <string name="cpage_out_you_wrote">You wrote: %1$s</string>
+
+    <!-- Read aloud by TalkBack while a crew screen loads. -->
+    <string name="cpage_loading_open">Loading the open crew</string>
+    <string name="cpage_loading_tonight">Loading tonight</string>
+    <string name="cpage_loading_crews">Loading your crews</string>
+    <string name="cpage_loading_finished">Loading finished crews</string>
+    <string name="cpage_loading_crew">Loading the crew</string>
+    <string name="cpage_loading_testers">Loading the testers</string>
+    <!-- Heading over the list of running crews. -->
+    <string name="cpage_your_runs">Your runs</string>
+
+    <!-- A crew\'s own page. -->
+    <!-- Title bar while the crew has no name yet. -->
+    <string name="cpage_page_title">Crew</string>
+    <string name="cpage_page_failed">This crew didn\'t load</string>
+    <string name="cpage_page_gone_title">You\'re not in this crew</string>
+    <string name="cpage_page_gone_body">Your app was taken out or sent back, so this crew is no longer yours to see.</string>
+    <!-- Read aloud for the button in the title bar that opens the members. %1$d is how many. English says "members" even for 1. -->
+    <plurals name="cpage_page_members_button">
+        <item quantity="one">%1$d members</item>
+        <item quantity="other">%1$d members</item>
+    </plurals>
+    <!-- Words a member wrote, in quotation marks. -->
+    <string name="cpage_quote">“%1$s”</string>
+
+    <!-- Dialogs on the crew page. -->
+    <string name="cpage_withdraw_title">Withdraw your report?</string>
+    <!-- %1$s is the app\'s name. -->
+    <string name="cpage_withdraw_body">%1$s goes back on your list to test tonight.</string>
+    <string name="cpage_withdraw_confirm">Withdraw</string>
+    <!-- %1$s is the app\'s name. -->
+    <string name="cpage_takeout_title">Take %1$s out?</string>
+    <string name="cpage_takeout_free">It was placed free, so no tix come back. You can put it in a crew again any time.</string>
+    <!-- %1$d is how many tix come back. -->
+    <plurals name="cpage_takeout_refund">
+        <item quantity="one">Your %1$d tix come back. You can put it in a crew again any time.</item>
+        <item quantity="other">Your %1$d tix come back. You can put it in a crew again any time.</item>
+    </plurals>
+    <string name="cpage_takeout_confirm">Take it out</string>
+    <string name="cpage_takeout_keep">Keep it in</string>
+    <!-- A volunteer leaving. %1$s is the crew\'s name. -->
+    <string name="cpage_leave_title">Leave %1$s?</string>
+    <string name="cpage_leave_waiting">You can\'t volunteer here again.</string>
+    <!-- %1$d is the tix earned so far. Shown before the next sentence. -->
+    <plurals name="cpage_leave_keep">
+        <item quantity="one">You keep the %1$d tix you earned.</item>
+        <item quantity="other">You keep the %1$d tix you earned.</item>
+    </plurals>
+    <string name="cpage_leave_running">Tonight won\'t pay, and you can\'t volunteer here again.</string>
+    <string name="cpage_leave_confirm">Leave</string>
+    <string name="cpage_leave_stay">Stay</string>
+    <string name="cpage_timer_title">Keep the timer on screen?</string>
+    <!-- %1$d is how many seconds each app stays open. -->
+    <plurals name="cpage_timer_body">
+        <item quantity="one">A small timer floats over each app with its sign-in, so you know when %1$d seconds are in.</item>
+        <item quantity="other">A small timer floats over each app with its sign-in, so you know when %1$d seconds are in.</item>
+    </plurals>
+    <!-- Allows the app to draw over other apps. -->
+    <string name="cpage_timer_allow">Allow</string>
+    <string name="cpage_usage_title">Let TestTrack see the time</string>
+    <!-- "usage access" is Android\'s setting. %1$s is the app being opened. -->
+    <string name="cpage_usage_body">Without usage access, Android won\'t say how long %1$s was open, so the visit can\'t count.</string>
+    <string name="cpage_usage_open">Open settings</string>
+
+    <!-- A tester\'s profile popup. -->
+    <string name="cpage_profile_report">Report</string>
+    <string name="cpage_profile_block">Block</string>
+    <string name="cpage_profile_unblock">Unblock</string>
+    <!-- Chip beside the reader\'s own name. -->
+    <string name="cpage_profile_you">You</string>
+    <!-- Chip: someone testing without an app of their own. -->
+    <string name="cpage_profile_volunteer">Volunteer</string>
+    <!-- Fact chips, at most 24 characters. %1$d is the night\'s number. -->
+    <string name="cpage_profile_out_night">Out on night %1$d</string>
+    <string name="cpage_profile_out">Out of the run</string>
+    <!-- %1$d is how many nights they missed. -->
+    <string name="cpage_profile_missed">Missed %1$d</string>
+    <string name="cpage_profile_since_night">Since night %1$d</string>
+    <string name="cpage_profile_night">Night %1$d</string>
+
+    <!-- The testers page of a crew. -->
+    <!-- Title bar. %1$s is the crew\'s name. -->
+    <string name="cpage_members_title">%1$s testers</string>
+    <!-- Title bar, and the heading over the list. -->
+    <string name="cpage_testers">Testers</string>
+    <!-- Headings when the crew has volunteers. -->
+    <string name="cpage_members">Members</string>
+    <string name="cpage_volunteers">Volunteers</string>
+    <!-- %1$s is a date such as "Nov 20". -->
+    <string name="cpage_cleared_on">Details cleared on %1$s</string>
+    <string name="cpage_cleared">Details cleared</string>
+    <string name="cpage_members_cleared_body">Testers and pictures are cleared 3 days after a crew ends. The result stays on the crew page.</string>
+    <!-- Button. %1$s is the crew\'s name. -->
+    <string name="cpage_back_to">Back to %1$s</string>
+    <string name="cpage_back_to_crew">Back to the crew</string>
+    <string name="cpage_members_refused">Testers aren\'t shown here</string>
+    <string name="cpage_members_failed">Testers didn\'t load</string>
+    <!-- At most two lines. %1$d of %2$d testers, %3$s is the app\'s name. -->
+    <string name="cpage_summary_every_night">%1$d of %2$d opened %3$s every night</string>
+    <string name="cpage_summary_every_night_your_app">%1$d of %2$d opened your app every night</string>
+    <string name="cpage_summary_tonight">%1$d of %2$d opened %3$s tonight</string>
+    <string name="cpage_summary_tonight_your_app">%1$d of %2$d opened your app tonight</string>
+    <!-- %1$s is a date with its weekday, such as "Fri, Nov 20". -->
+    <string name="cpage_note_pictures_until">Pictures of the last 3 nights are kept until %1$s. Tap one to see it whole.</string>
+    <string name="cpage_note_pictures">Pictures of the last 3 nights. Tap one to see it whole.</string>
+    <!-- %1$d testers still in the run, %2$d gone, %3$d the fewest Google needs. -->
+    <string name="cpage_note_in_and_left">%1$d still in, %2$d left. %3$d need to keep opening it every day.</string>
+    <string name="cpage_note_in">%1$d still in. %2$d need to keep opening it every day.</string>
+    <string name="cpage_note_volunteer">A hand marks a volunteer. They have no app here and count for Google like members.</string>
+
+    <!-- The line under a tester\'s name. One line, about 35 characters. -->
+    <string name="cpage_line_taken_out_day">Taken out on day %1$d</string>
+    <string name="cpage_line_left_run">Left the run</string>
+    <!-- %1$d is how many days there were, all of them opened. -->
+    <plurals name="cpage_line_all_days">
+        <item quantity="one">All %1$d day</item>
+        <item quantity="other">All %1$d days</item>
+    </plurals>
+    <!-- %1$d opened of %2$d days. English says "days" even for 1. -->
+    <plurals name="cpage_line_of_days">
+        <item quantity="one">%1$d of %2$d days</item>
+        <item quantity="other">%1$d of %2$d days</item>
+    </plurals>
+    <!-- Also a square in the grid: the tester had not joined on that night. At most 20 characters. -->
+    <string name="cpage_not_joined">Not joined yet</string>
+    <string name="cpage_line_reported">Reported it</string>
+    <!-- "yours" is the reader\'s app. %1$s is a time of day. -->
+    <string name="cpage_line_opened_at_by_hand">Opened yours at %1$s, picked by hand</string>
+    <string name="cpage_line_opened_by_hand">Opened yours, picked by hand</string>
+    <string name="cpage_line_opened_at">Opened yours at %1$s</string>
+    <string name="cpage_line_opened_tonight">Opened yours tonight</string>
+    <string name="cpage_line_waiting_long">Picture waiting for hours</string>
+    <string name="cpage_line_on_its_way">Picture on its way</string>
+    <string name="cpage_line_missed_yesterday">Missed yesterday</string>
+    <string name="cpage_line_not_owed">Not owed tonight</string>
+    <string name="cpage_line_not_yet">Not tonight yet</string>
+    <!-- One of the lines above, then how many days they opened it, such as "3 days". -->
+    <string name="cpage_line_with_days">%1$s, %2$s</string>
+
+    <!-- A tester\'s card. -->
+    <!-- Read aloud for tapping a face. -->
+    <string name="cpage_tile_see_who">See who this is</string>
+    <!-- Beside the name: the tester\'s own day of the run, when it differs from the reader\'s. -->
+    <string name="cpage_tile_their_day">Their day %1$d</string>
+    <!-- Read aloud. %1$s is the tester\'s name. -->
+    <string name="cpage_tile_remove">Remove %1$s</string>
+    <!-- Read aloud. %1$s is the tester\'s name, %2$d how many nights they opened the reader\'s app. -->
+    <plurals name="cpage_tile_ring">
+        <item quantity="one">%1$s, opened yours on %2$d night</item>
+        <item quantity="other">%1$s, opened yours on %2$d nights</item>
+    </plurals>
+
+    <!-- The reader\'s own app on a running crew. -->
+    <!-- %1$d testers of %2$d. -->
+    <string name="cpage_card_opened_tonight">%1$d/%2$d opened tonight</string>
+    <string name="cpage_card_not_installed">Not on this phone</string>
+    <!-- Heading over what members reported. -->
+    <string name="cpage_card_reports">What members wrote, newest first. Who wrote it isn\'t shown.</string>
+    <!-- Read aloud for tapping the row of faces. -->
+    <string name="cpage_card_see_testers">See who tested it</string>
+    <string name="cpage_card_day">Day %1$d</string>
+    <!-- %1$d is the fewest testers Google needs. Short, it shares a line with the day. -->
+    <string name="cpage_card_keep_counting">%1$d keep it counting</string>
+    <!-- Read aloud for the (i) beside that line. -->
+    <string name="cpage_card_counting_info">Keep it counting</string>
+    <!-- %1$s is a number of testers, such as "12 testers", %2$s a number of nights, such as "14 nights". -->
+    <string name="cpage_card_google_asks">Google asks for at least %1$s opening your app on all %2$s.</string>
+    <plurals name="cpage_count_testers">
+        <item quantity="one">%1$d tester</item>
+        <item quantity="other">%1$d testers</item>
+    </plurals>
+
+    <!-- The grid of squares, one per tester per night. -->
+    <!-- The line under the grid. -->
+    <string name="cpage_grid_tap_face">Tap a face to see who it is</string>
+    <!-- Chips over the grid, one line, at most 30 characters. "nights done" is also the chip of a finished crew. -->
+    <plurals name="cpage_nights_done">
+        <item quantity="one">%1$d nights done</item>
+        <item quantity="other">%1$d nights done</item>
+    </plurals>
+    <string name="cpage_grid_on_track">On track for Google</string>
+    <!-- %1$s is one night number, or several such as "3, 5". The count is how many nights. -->
+    <plurals name="cpage_grid_short_on">
+        <item quantity="one">Short on night %1$s</item>
+        <item quantity="other">Short on nights %1$s</item>
+    </plurals>
+    <!-- Sheet title, and read aloud for the (i) that opens it. -->
+    <string name="cpage_key_title">What the squares mean</string>
+    <string name="cpage_key_intro_finished">Each square is one tester on one night. The number under a night is how many opened it.</string>
+    <!-- %1$d is the fewest testers Google needs. -->
+    <string name="cpage_key_intro">Each square is one tester on one night. The number under a night is how many it counted for. Google asks for %1$d.</string>
+    <!-- Names of the squares, in two narrow columns. At most 18 characters each. -->
+    <string name="cpage_square_picture_kept">Picture kept</string>
+    <string name="cpage_square_picture_in">Picture in</string>
+    <string name="cpage_square_by_hand">Picked by hand</string>
+    <string name="cpage_square_opened">Opened</string>
+    <string name="cpage_square_on_its_way">On its way</string>
+    <string name="cpage_square_waiting_long">Waiting for hours</string>
+    <string name="cpage_square_missed">Missed</string>
+    <string name="cpage_square_not_owed">Not owed</string>
+    <string name="cpage_square_tonight">Tonight</string>
+    <string name="cpage_square_after_left">After they left</string>
+    <string name="cpage_square_to_come">To come</string>
+    <!-- Read aloud for a face in the grid. %1$s is the tester\'s name. -->
+    <string name="cpage_grid_face_volunteer">%1$s, volunteer</string>
+    <!-- Read aloud for one square. %1$s is the tester\'s name, %2$d the night. -->
+    <string name="cpage_heard_picture">%1$s, night %2$d: picture in</string>
+    <string name="cpage_heard_by_hand">%1$s, night %2$d: picked by hand</string>
+    <string name="cpage_heard_opened">%1$s, night %2$d: opened</string>
+    <string name="cpage_heard_on_its_way">%1$s, night %2$d: on its way</string>
+    <string name="cpage_heard_waiting_long">%1$s, night %2$d: waiting for hours</string>
+    <string name="cpage_heard_missed">%1$s, night %2$d: missed</string>
+    <string name="cpage_heard_not_owed">%1$s, night %2$d: not owed</string>
+    <string name="cpage_heard_tonight">%1$s, night %2$d: tonight</string>
+    <string name="cpage_heard_to_come">%1$s, night %2$d: to come</string>
+    <string name="cpage_heard_not_joined">%1$s, night %2$d: not joined yet</string>
+
+    <!-- A finished crew: the Record tab and the crew\'s page. -->
+    <!-- Headline. %1$d testers opened the app every night. English says "testers" even for 1. -->
+    <plurals name="cpage_record_finished_with">
+        <item quantity="one">Finished with %1$d testers</item>
+        <item quantity="other">Finished with %1$d testers</item>
+    </plurals>
+    <string name="cpage_record_left_on_day">You left on day %1$d</string>
+    <string name="cpage_record_left">You left the run</string>
+    <!-- %2$s is the team\'s reason, as they wrote it. -->
+    <string name="cpage_record_out_day_reason">Taken out on day %1$d: %2$s</string>
+    <string name="cpage_record_out_team_reason">Taken out by the team: %1$s</string>
+    <string name="cpage_record_out_team">Taken out by the team</string>
+    <!-- %1$s is the other crew\'s name, such as "Crew 06". -->
+    <string name="cpage_record_moved_to">Moved to %1$s</string>
+    <string name="cpage_record_moved_elsewhere">Moved to another crew</string>
+    <string name="cpage_record_crew_cancelled">Crew cancelled</string>
+    <!-- The days a crew ran. %1$s is the first day, such as "Oct 6", %2$d the last day\'s number in the same month. -->
+    <string name="cpage_record_dates_same_month">%1$s to %2$d</string>
+    <!-- The same across two months: "Sep 22" and "Oct 5". -->
+    <string name="cpage_record_dates">%1$s to %2$s</string>
+    <!-- Chips, one line, at most 30 characters. -->
+    <string name="cpage_record_clear_tonight">Details clear tonight</string>
+    <!-- %1$d is how many days are left. -->
+    <plurals name="cpage_record_clear_in">
+        <item quantity="one">Details clear in %1$d day</item>
+        <item quantity="other">Details clear in %1$d days</item>
+    </plurals>
+    <!-- When Uninstall all unlocks. About 30 characters. -->
+    <string name="cpage_record_opens_today">Opens today</string>
+    <!-- %1$s is a date such as "Nov 24", %2$d how many days away. -->
+    <plurals name="cpage_record_opens_in">
+        <item quantity="one">Opens %1$s, in %2$d day</item>
+        <item quantity="other">Opens %1$s, in %2$d days</item>
+    </plurals>
+    <!-- Under the reader\'s app: how long it was tested. %1$d is nights. -->
+    <plurals name="cpage_record_tested_then_left">
+        <item quantity="one">%1$d night, then you left</item>
+        <item quantity="other">%1$d nights, then you left</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_out">
+        <item quantity="one">%1$d night, then taken out</item>
+        <item quantity="other">%1$d nights, then taken out</item>
+    </plurals>
+    <!-- %1$d testers opened it on every night. -->
+    <string name="cpage_record_every_night">%1$d every night</string>
+    <string name="cpage_record_taken_out">Taken out</string>
+    <string name="cpage_record_every_kept">Every night kept</string>
+    <!-- %1$d nights kept of %2$d. -->
+    <string name="cpage_record_kept_of">%1$d of %2$d kept</string>
+    <!-- What a night\'s square means, in small words under the squares. %1$d is how many such nights.
+         "kept" means everything was opened that night, "short" only part of it, "let off" excused. -->
+    <plurals name="cpage_night_count_kept">
+        <item quantity="one">%1$d kept</item>
+        <item quantity="other">%1$d kept</item>
+    </plurals>
+    <plurals name="cpage_night_count_short">
+        <item quantity="one">%1$d short</item>
+        <item quantity="other">%1$d short</item>
+    </plurals>
+    <plurals name="cpage_night_count_missed">
+        <item quantity="one">%1$d missed</item>
+        <item quantity="other">%1$d missed</item>
+    </plurals>
+    <plurals name="cpage_night_count_let_off">
+        <item quantity="one">%1$d let off</item>
+        <item quantity="other">%1$d let off</item>
+    </plurals>
+    <plurals name="cpage_night_count_reported">
+        <item quantity="one">%1$d reported</item>
+        <item quantity="other">%1$d reported</item>
+    </plurals>
+    <!-- The same for nights that were not the reader\'s, shown with no number. -->
+    <string name="cpage_night_after_out">after it was taken out</string>
+    <string name="cpage_night_after_left">after you left</string>
+    <string name="cpage_night_not_in">not in your run</string>
+    <!-- Read aloud, one per square. %1$d is the night. -->
+    <string name="cpage_night_said_kept">Night %1$d kept</string>
+    <string name="cpage_night_said_short">Night %1$d short</string>
+    <string name="cpage_night_said_missed">Night %1$d missed</string>
+    <string name="cpage_night_said_let_off">Night %1$d let off</string>
+    <string name="cpage_night_said_reported">Night %1$d reported</string>
+    <string name="cpage_night_said_after_left">Night %1$d after you left</string>
+    <string name="cpage_night_said_not_in">Night %1$d not in your run</string>
+    <!-- Chips at the top of a finished crew\'s page. -->
+    <string name="cpage_record_you_left">You left</string>
+    <string name="cpage_record_moved_on_day">Moved on day %1$d</string>
+    <string name="cpage_record_moved">Moved</string>
+    <string name="cpage_record_cancelled">Cancelled</string>
+    <!-- Claiming the reward for a run with no missed night. -->
+    <string name="cpage_record_perfect_title">Perfect run</string>
+    <string name="cpage_record_perfect_hint">You kept every night.</string>
+    <!-- Small text button. -->
+    <plurals name="cpage_record_claim">
+        <item quantity="one">Claim %1$d tix</item>
+        <item quantity="other">Claim %1$d tix</item>
+    </plurals>
+    <!-- "production access" is Google\'s permission to publish an app; "apply" is the request for it. -->
+    <string name="cpage_record_prod_title">Got production access?</string>
+    <string name="cpage_record_prod_hint">Answer once Google replies to your apply.</string>
+    <plurals name="cpage_record_reward">
+        <item quantity="one">+%1$d tix</item>
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <!-- Small text buttons answering it. -->
+    <string name="cpage_record_yes">Yes</string>
+    <string name="cpage_record_no">No</string>
+    <!-- Button. %1$s is a crew\'s name. -->
+    <string name="cpage_record_open_crew">Open %1$s</string>
+    <string name="cpage_record_seat_moved">Your seat went with it, so no tix were spent twice.</string>
+    <plurals name="cpage_record_tix_back">
+        <item quantity="one">Your %1$d tix came back.</item>
+        <item quantity="other">Your %1$d tix came back.</item>
+    </plurals>
+    <!-- %1$d is how many days a crew\'s details are kept. -->
+    <plurals name="cpage_record_cleared_after">
+        <item quantity="one">Nights, testers and pictures are cleared %1$d day after a crew ends. The result and the apps list stay.</item>
+        <item quantity="other">Nights, testers and pictures are cleared %1$d days after a crew ends. The result and the apps list stay.</item>
+    </plurals>
+    <string name="cpage_record_cleared_after_some">Nights, testers and pictures are cleared a few days after a crew ends. The result and the apps list stay.</string>
+    <string name="cpage_record_new_crew">Put in a new crew</string>
+    <!-- Chips with the reader\'s answers, at most 30 characters. -->
+    <plurals name="cpage_record_claimed">
+        <item quantity="one">%1$d tix claimed</item>
+        <item quantity="other">%1$d tix claimed</item>
+    </plurals>
+    <string name="cpage_record_prod_yes">Production access</string>
+    <string name="cpage_record_prod_no">No production access yet</string>
+    <string name="cpage_record_prod_missed">Not answered</string>
+
+    <!-- Uninstall all, on a finished crew. Card titles and lines are one line each, about 30 characters. -->
+    <plurals name="cpage_uninstall_on_phone">
+        <item quantity="one">%1$d app on this phone</item>
+        <item quantity="other">%1$d apps on this phone</item>
+    </plurals>
+    <!-- Button. %1$d is how many apps. -->
+    <string name="cpage_uninstall_all">Uninstall all (%1$d)</string>
+    <string name="cpage_uninstall_asks">Android asks before each one</string>
+    <string name="cpage_uninstall_removing">Removing apps</string>
+    <string name="cpage_uninstall_progress">%1$d of %2$d removed</string>
+    <string name="cpage_uninstall_stop">Stop</string>
+    <!-- %1$s is an app\'s name. -->
+    <string name="cpage_uninstall_kept">You kept %1$s</string>
+    <string name="cpage_uninstall_kept_this">You kept this app</string>
+    <string name="cpage_uninstall_next">Next app</string>
+    <!-- %1$d removed, %2$d left. -->
+    <string name="cpage_uninstall_partial">%1$d removed, %2$d still here</string>
+    <string name="cpage_uninstall_partial_line">You kept some, or stopped</string>
+    <string name="cpage_uninstall_rest">Uninstall the rest (%1$d)</string>
+    <plurals name="cpage_uninstall_all_removed">
+        <item quantity="one">All %1$d app removed</item>
+        <item quantity="other">All %1$d apps removed</item>
+    </plurals>
+    <!-- %1$s is the crew\'s name. -->
+    <string name="cpage_uninstall_nothing_left">Nothing from %1$s is left on this phone.</string>
+    <string name="cpage_uninstall_nothing_left_this">Nothing from this crew is left on this phone.</string>
+    <string name="cpage_uninstall_none_title">None left on this phone</string>
+    <string name="cpage_uninstall_none_line">Every app from this crew is already gone.</string>
+    <!-- %1$d is how many days. -->
+    <plurals name="cpage_uninstall_locked">
+        <item quantity="one">Opens %1$d days after the whole crew has finished. Until then, keep the apps on this phone.</item>
+        <item quantity="other">Opens %1$d days after the whole crew has finished. Until then, keep the apps on this phone.</item>
+    </plurals>
+    <!-- Read aloud for the (i) on the locked card. -->
+    <string name="cpage_uninstall_why_locked">Why it is locked</string>
+    <!-- Heading over apps removed earlier. -->
+    <string name="cpage_uninstall_gone_heading">Already gone, not counted</string>
+    <!-- Under each app\'s name. -->
+    <string name="cpage_uninstall_row_asking">Android is asking</string>
+    <string name="cpage_uninstall_row_removed">Removed</string>
+    <string name="cpage_uninstall_row_kept">You kept it</string>
+    <string name="cpage_uninstall_row_left">Left the crew</string>
+    <!-- Button on each app\'s row. -->
+    <string name="cpage_uninstall_row_button">Uninstall</string>
 </resources>

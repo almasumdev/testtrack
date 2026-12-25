@@ -36,6 +36,9 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Smartphone
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -71,19 +74,19 @@ internal fun TestersCard(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Spacer(Modifier.height(3.dp))
-                Text("$opened/${testers.size} opened tonight", style = TextStyles.RowLine, color = t.text3)
+                Text(tr(R.string.cpage_card_opened_tonight, opened, testers.size), style = TextStyles.RowLine, color = t.text3)
             }
         }
         if (mine.packageName.isNotBlank() && !actions.isInstalled(mine.packageName)) {
             Spacer(Modifier.height(12.dp))
-            StatusLine(Lucide.Smartphone, "Not on this phone", band = true) {
-                RowPill("Install", PillKind.SOFT) { actions.onInstall(mine) }
+            StatusLine(Lucide.Smartphone, tr(R.string.cpage_card_not_installed), band = true) {
+                RowPill(tr(R.string.common_install), PillKind.SOFT) { actions.onInstall(mine) }
             }
         }
         Spacer(Modifier.height(12.dp))
         FacesBand(testers, actions.onMembers)
         DayLine(crew)
-        SeatReports(mine, "What members wrote, newest first. Who wrote it isn't shown.", title = true)
+        SeatReports(mine, tr(R.string.cpage_card_reports), title = true)
     }
 }
 
@@ -100,7 +103,7 @@ private fun FacesBand(
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
             .background(band)
-            .clickable(role = Role.Button, onClickLabel = "See who tested it", onClick = onMembers)
+            .clickable(role = Role.Button, onClickLabel = tr(R.string.cpage_card_see_testers), onClick = onMembers)
             .heightIn(min = 36.dp)
             .padding(start = 10.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -144,12 +147,12 @@ private fun Tester(
 private fun DayLine(crew: Crew) {
     val t = Tt.colors
     Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("Day ${crew.ownDay}", Modifier.weight(1f), style = TextStyles.SmallLine, color = t.text4)
-        Text("${CrewRules.FLOOR} keep it counting", style = TextStyles.SmallLine, color = t.text4)
+        Text(tr(R.string.cpage_card_day, crew.ownDay), Modifier.weight(1f), style = TextStyles.SmallLine, color = t.text4)
+        Text(tr(R.string.cpage_card_keep_counting, CrewRules.FLOOR), style = TextStyles.SmallLine, color = t.text4)
         // The slot is 24dp but sits in a 16dp box, so the line keeps its height.
         Box(Modifier.size(16.dp), contentAlignment = Alignment.Center) {
             InfoDot(
-                "Keep it counting",
+                tr(R.string.cpage_card_counting_info),
                 t.text3,
                 Modifier.wrapContentSize(unbounded = true),
                 iconInset = 5.dp,
@@ -158,7 +161,11 @@ private fun DayLine(crew: Crew) {
             ) {
                 CalloutLine(
                     AnnotatedString(
-                        "Google asks for at least ${CrewRules.FLOOR} testers opening your app on all ${crew.runDays} nights.",
+                        tr(
+                            R.string.cpage_card_google_asks,
+                            trn(R.plurals.cpage_count_testers, CrewRules.FLOOR),
+                            trn(R.plurals.common_nights, crew.runDays),
+                        ),
                     ),
                 )
             }

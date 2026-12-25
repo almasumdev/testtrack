@@ -24,7 +24,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Timer
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AppNight
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.PrivateTestsViewModel
@@ -151,7 +154,7 @@ fun CrewPage(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             // Its name, and once it runs, the way to its members. Where it stands is the first card.
-            PageBar(crew?.name ?: "Crew", onBack) {
+            PageBar(crew?.name ?: tr(R.string.cpage_page_title), onBack) {
                 // A volunteer has no app here, so nobody's testing of theirs to look at.
                 val membersPage = crew?.phase == CrewPhase.RUN || (crew?.phase == CrewPhase.RECORD && !noMembers)
                 if (crew != null && crew.volunteer == null && membersPage) {
@@ -168,13 +171,13 @@ fun CrewPage(
                     crew == null && seen -> Unit
                     // A read on its way: wait for it rather than say what the last one found.
                     crew == null && (!asked || vm.reloading) -> CrewCardLoading()
-                    crew == null && vm.offline -> RobotOffline("This crew didn't load", onRetry = { vm.load(context) })
+                    crew == null && vm.offline -> RobotOffline(tr(R.string.cpage_page_failed), onRetry = { vm.load(context) })
                     crew == null ->
                         RobotState(
                             Prop.Notes,
-                            "You're not in this crew",
-                            "Your app was taken out or sent back, so this crew is no longer yours to see.",
-                            action = "Back",
+                            tr(R.string.cpage_page_gone_title),
+                            tr(R.string.cpage_page_gone_body),
+                            action = tr(R.string.common_back),
                             onAction = onBack,
                         )
                     // A volunteer before their first night: on the Run tab, laid out as the lobby (apps to install).
@@ -363,9 +366,9 @@ internal fun CrewDialogsHost(
     dialogs.withdrawing?.let { seat ->
         // Only the question: the row shows its spinner while the withdrawal goes through.
         Ask(
-            title = "Withdraw your report?",
-            body = "${seat.appName} goes back on your list to test tonight.",
-            confirm = "Withdraw",
+            title = tr(R.string.cpage_withdraw_title),
+            body = tr(R.string.cpage_withdraw_body, seat.appName),
+            confirm = tr(R.string.cpage_withdraw_confirm),
             onConfirm = {
                 dialogs.withdrawing = null
                 vm.withdrawReport(context, seat.id)
@@ -388,15 +391,15 @@ internal fun CrewDialogsHost(
 
     dialogs.leaving?.let { seat ->
         Ask(
-            title = "Take ${seat.appName} out?",
+            title = tr(R.string.cpage_takeout_title, seat.appName),
             body =
                 when {
-                    seat.charged == 0 -> "It was placed free, so no tix come back. You can put it in a crew again any time."
-                    seat.charged > 0 -> "Your ${seat.charged} tix come back. You can put it in a crew again any time."
-                    else -> "Your ${CrewRules.SEAT_COST} tix come back. You can put it in a crew again any time."
+                    seat.charged == 0 -> tr(R.string.cpage_takeout_free)
+                    seat.charged > 0 -> trn(R.plurals.cpage_takeout_refund, seat.charged)
+                    else -> trn(R.plurals.cpage_takeout_refund, CrewRules.SEAT_COST)
                 },
-            confirm = "Take it out",
-            dismiss = "Keep it in",
+            confirm = tr(R.string.cpage_takeout_confirm),
+            dismiss = tr(R.string.cpage_takeout_keep),
             destructive = true,
             onConfirm = {
                 dialogs.leaving = null
@@ -408,17 +411,11 @@ internal fun CrewDialogsHost(
 
     dialogs.leavingVolunteer?.let { crew ->
         val tix = crew.volunteer?.tixEarned ?: 0
-        val kept = if (tix > 0) "You keep the $tix tix you earned. " else ""
         Ask(
-            title = "Leave ${crew.name}?",
-            body =
-                if (crew.volunteerWaiting) {
-                    "You can't volunteer here again."
-                } else {
-                    "${kept}Tonight won't pay, and you can't volunteer here again."
-                },
-            confirm = "Leave",
-            dismiss = "Stay",
+            title = tr(R.string.cpage_leave_title, crew.name),
+            body = leaveBody(crew, tix),
+            confirm = tr(R.string.cpage_leave_confirm),
+            dismiss = tr(R.string.cpage_leave_stay),
             destructive = true,
             onConfirm = {
                 dialogs.leavingVolunteer = null
@@ -432,13 +429,11 @@ internal fun CrewDialogsHost(
     // "display over other apps". Not now still runs the round, the old way.
     vm.needsOverlayFor?.let {
         Ask(
-            title = "Keep the timer on screen?",
+            title = tr(R.string.cpage_timer_title),
             icon = Lucide.Timer,
-            body =
-                "A small timer floats over each app with its sign-in, so you know when " +
-                    "${CrewRules.OPEN_SECONDS} seconds are in.",
-            confirm = "Allow",
-            dismiss = "Not now",
+            body = trn(R.plurals.cpage_timer_body, CrewRules.OPEN_SECONDS),
+            confirm = tr(R.string.cpage_timer_allow),
+            dismiss = tr(R.string.cpage_not_now),
             onConfirm = { vm.allowOverlay(context) },
             onDismiss = { vm.skipOverlay(context) },
         )
@@ -454,13 +449,23 @@ internal fun CrewDialogsHost(
 
     vm.needsUsageFor?.let { label ->
         Ask(
-            title = "Let TestTrack see the time",
+            title = tr(R.string.cpage_usage_title),
             icon = Lucide.Clock,
-            body = "Without usage access, Android won't say how long $label was open, so the visit can't count.",
-            confirm = "Open settings",
-            dismiss = "Not now",
+            body = tr(R.string.cpage_usage_body, label),
+            confirm = tr(R.string.cpage_usage_open),
+            dismiss = tr(R.string.cpage_not_now),
             onConfirm = { vm.openUsageSettings(context.findActivity()) },
             onDismiss = { vm.clearUsageAsk() },
         )
     }
+}
+
+/** What leaving a volunteer spot costs: the tix already earned stay, when there are any. */
+private fun leaveBody(
+    crew: Crew,
+    tix: Int,
+): String {
+    if (crew.volunteerWaiting) return tr(R.string.cpage_leave_waiting)
+    val running = tr(R.string.cpage_leave_running)
+    return if (tix > 0) tr(R.string.common_join_sentences, trn(R.plurals.cpage_leave_keep, tix), running) else running
 }

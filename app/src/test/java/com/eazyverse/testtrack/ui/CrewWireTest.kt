@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.ApiAppeal
 import com.eazyverse.testtrack.net.ApiCrew
 import com.eazyverse.testtrack.net.ApiSeat
@@ -22,6 +23,8 @@ import org.junit.Test
  * wrong puts somebody on a screen asking them to open fourteen apps before their run has started.
  */
 class CrewWireTest {
+    private val words = EnglishWords()
+
     private fun seat(
         id: String = "s1",
         owner: String = "Rafiul",

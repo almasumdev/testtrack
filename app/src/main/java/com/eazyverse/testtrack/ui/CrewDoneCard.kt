@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 
@@ -52,12 +54,12 @@ internal fun TonightDoneCard(
             Icon(Lucide.CircleCheck, null, Modifier.size(18.dp), tint = Status.posted)
             Spacer(Modifier.width(7.dp))
             Text(
-                "Tonight is done",
+                tr(R.string.cpage_done_title),
                 Modifier.weight(1f),
                 style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp, lineHeight = 22.sp),
                 fontWeight = FontWeight.Bold,
             )
-            StatusChip("Day ${crew.ownDay}/${crew.ownNights}", Tone.OK)
+            StatusChip(tr(R.string.cpage_done_day, crew.ownDay, crew.ownNights), Tone.OK)
         }
         Spacer(Modifier.height(12.dp))
         DayGrid(crew.day, crew.firstNight, crew.runDays)

@@ -28,6 +28,9 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Rocket
 import com.composables.icons.lucide.Star
 import com.composables.icons.lucide.Ticket
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import java.time.Instant
 
@@ -67,23 +70,23 @@ internal fun RecordTile(
             Spacer(Modifier.height(12.dp))
             RecordAsk(
                 icon = Lucide.Star,
-                title = "Perfect run",
-                hint = "You kept every night.",
+                title = tr(R.string.cpage_record_perfect_title),
+                hint = tr(R.string.cpage_record_perfect_hint),
                 reward = null,
             ) {
-                AskPill("Claim ${record.perfectClaimAmount} tix", RecordBusy.CLAIM, busy, onClaim)
+                AskPill(trn(R.plurals.cpage_record_claim, record.perfectClaimAmount), RecordBusy.CLAIM, busy, onClaim)
             }
         }
         if (asksProdAccess(record, now)) {
             Spacer(Modifier.height(12.dp))
             RecordAsk(
                 icon = Lucide.Rocket,
-                title = "Got production access?",
-                hint = "Answer once Google replies to your apply.",
-                reward = record.prodAccessReward.takeIf { it > 0 }?.let { "+$it tix" },
+                title = tr(R.string.cpage_record_prod_title),
+                hint = tr(R.string.cpage_record_prod_hint),
+                reward = record.prodAccessReward.takeIf { it > 0 }?.let { trn(R.plurals.cpage_record_reward, it) },
             ) {
-                AskPill("Yes", RecordBusy.YES, busy) { onAnswer(true) }
-                AskPill("No", RecordBusy.NO, busy) { onAnswer(false) }
+                AskPill(tr(R.string.cpage_record_yes), RecordBusy.YES, busy) { onAnswer(true) }
+                AskPill(tr(R.string.cpage_record_no), RecordBusy.NO, busy) { onAnswer(false) }
             }
         }
 
@@ -91,7 +94,7 @@ internal fun RecordTile(
         if (onPutIn != null) {
             Spacer(Modifier.height(8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                InlineAction("Put in a new crew", onClick = onPutIn)
+                InlineAction(tr(R.string.cpage_record_new_crew), onClick = onPutIn)
             }
         }
     }
@@ -168,13 +171,17 @@ internal fun recordResultChips(
 ): List<RecordResultChip> =
     buildList {
         if (record.perfectClaimedAt != null && record.perfectClaimAmount > 0) {
-            add(RecordResultChip("${record.perfectClaimAmount} tix claimed", Tone.QUIET, Lucide.Ticket))
+            val claimed = trn(R.plurals.cpage_record_claimed, record.perfectClaimAmount)
+            add(RecordResultChip(claimed, Tone.QUIET, Lucide.Ticket))
         }
-        val reward = record.prodAccessReward.takeIf { it > 0 }?.let { "+$it tix" }
+        val reward = record.prodAccessReward.takeIf { it > 0 }?.let { trn(R.plurals.cpage_record_reward, it) }
         when {
-            record.prodAccess == true -> add(RecordResultChip("Production access", Tone.OK, Lucide.CircleCheck, reward))
-            record.prodAccess == false -> add(RecordResultChip("No production access yet", Tone.QUIET, Lucide.Hourglass, reward))
-            prodAccessMissed(record, now) -> add(RecordResultChip("Not answered", Tone.QUIET, Lucide.Clock))
+            record.prodAccess == true ->
+                add(RecordResultChip(tr(R.string.cpage_record_prod_yes), Tone.OK, Lucide.CircleCheck, reward))
+            record.prodAccess == false ->
+                add(RecordResultChip(tr(R.string.cpage_record_prod_no), Tone.QUIET, Lucide.Hourglass, reward))
+            prodAccessMissed(record, now) ->
+                add(RecordResultChip(tr(R.string.cpage_record_prod_missed), Tone.QUIET, Lucide.Clock))
         }
     }
 

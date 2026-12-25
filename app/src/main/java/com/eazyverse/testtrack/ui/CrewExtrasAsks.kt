@@ -24,6 +24,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquareText
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.CrewExtrasViewModel
 
@@ -149,17 +151,17 @@ internal fun CrewExtrasAsks(vm: CrewViewModel) {
     extras.feedbackFor?.takeIf { !it.capturing && it.asking }?.let { job ->
         var hide by remember { mutableStateOf(false) }
         Ask(
-            title = "Private feedback",
+            title = tr(R.string.cpage_feedback_title),
             icon = Lucide.MessageSquareText,
-            note = "Once a run per app. Only our team sees the picture.",
-            confirm = "Start",
-            dismiss = "Not now",
+            note = tr(R.string.cpage_feedback_note),
+            confirm = tr(R.string.cpage_feedback_start),
+            dismiss = tr(R.string.cpage_not_now),
             onConfirm = {
                 if (hide) extras.hideAsk()
                 askCapture()
             },
             onDismiss = { extras.cancelFeedback() },
-            alt = "Use saved",
+            alt = tr(R.string.cpage_feedback_use_saved),
             onAlt = {
                 extras.askFeedback(job.seatId, job.label, job.packageName, asking = false)
                 pickPicture()
@@ -167,12 +169,12 @@ internal fun CrewExtrasAsks(vm: CrewViewModel) {
         ) {
             DialogSteps(
                 listOf(
-                    "Tap Start and allow screen sharing.",
-                    "On Play, tap Send private feedback and write it.",
-                    "Before sending, tap the round camera button.",
+                    tr(R.string.cpage_feedback_step_start),
+                    tr(R.string.cpage_feedback_step_write),
+                    tr(R.string.cpage_feedback_step_camera),
                 ).map { AnnotatedString(it) },
             )
-            AskCheck("Don't show again", hide) { hide = it }
+            AskCheck(tr(R.string.cpage_feedback_hide), hide) { hide = it }
         }
     }
 
@@ -181,18 +183,18 @@ internal fun CrewExtrasAsks(vm: CrewViewModel) {
             picture,
             onKeep = { edited -> extras.sendEdited(context.applicationContext, edited) },
             onClose = { extras.closeEditor() },
-            primaryLabel = "Send",
-            failText = "The edited picture could not be saved. Try again.",
+            primaryLabel = tr(R.string.cpage_send),
+            failText = tr(R.string.cpage_feedback_edit_failed),
         )
     }
 
     extras.explain?.let { why ->
         Ask(
-            title = "Can't tell the crew yet",
+            title = tr(R.string.cpage_update_blocked_title),
             icon = Lucide.TriangleAlert,
             tone = Tone.WARN,
             body = why,
-            confirm = "OK",
+            confirm = tr(R.string.cpage_ok),
             dismiss = null,
             onConfirm = { extras.explain = null },
             onDismiss = { extras.explain = null },
@@ -211,10 +213,10 @@ internal fun CrewExtrasAsks(vm: CrewViewModel) {
 
     extras.confirmDown?.let { seatId ->
         Ask(
-            title = "Mark your app down tonight?",
-            body = "Nobody owes it tonight. It costs you one of Google's 14 nights. You have ${CrewRules.DOWN_NIGHTS} a run.",
-            confirm = "Mark it down",
-            dismiss = "Keep it",
+            title = tr(R.string.cpage_down_title),
+            body = tr(R.string.cpage_down_body, CrewRules.DOWN_NIGHTS),
+            confirm = tr(R.string.cpage_down_confirm),
+            dismiss = tr(R.string.cpage_down_keep),
             onConfirm = {
                 extras.confirmDown = null
                 extras.markDown(seatId) { vm.load(context) }
@@ -253,14 +255,14 @@ internal fun AppealSheet(
 ) {
     var text by rememberSaveable { mutableStateOf("") }
     PickerSheet(
-        title = "Ask to get $appName back",
-        subtitle = "Tell the team what happened on the nights you missed. They usually answer within a day.",
+        title = tr(R.string.cpage_appeal_title, appName),
+        subtitle = tr(R.string.cpage_appeal_subtitle),
         onDismiss = onDismiss,
     ) { close ->
         OutlinedField(
             value = text,
             onValueChange = { text = it.take(CrewRules.APPEAL_MAX) },
-            label = "What happened",
+            label = tr(R.string.cpage_appeal_field),
             singleLine = false,
             minLines = 3,
             maxLines = 6,
@@ -268,7 +270,7 @@ internal fun AppealSheet(
             error = error,
         )
         Spacer(Modifier.height(16.dp))
-        Primary("Send", busy = busy, enabled = text.isNotBlank()) { onSend(text.trim()) { close {} } }
+        Primary(tr(R.string.cpage_send), busy = busy, enabled = text.isNotBlank()) { onSend(text.trim()) { close {} } }
         Spacer(Modifier.height(20.dp))
     }
 }

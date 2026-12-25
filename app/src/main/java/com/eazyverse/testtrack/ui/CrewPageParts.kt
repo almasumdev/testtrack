@@ -37,6 +37,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -299,7 +302,7 @@ internal fun Quotes(
             Text(title, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = tone.ink())
         }
         lines.forEach { line ->
-            Text("“$line”", style = MaterialTheme.typography.bodyMedium, color = Tt.colors.text2)
+            Text(tr(R.string.cpage_quote, line), style = MaterialTheme.typography.bodyMedium, color = Tt.colors.text2)
         }
         more?.invoke()
         if (footer.isNotBlank()) Text(footer, style = MaterialTheme.typography.bodySmall, color = Tt.colors.text4)
@@ -379,7 +382,7 @@ internal fun MembersButton(
             .clip(shape)
             .background(Tt.colors.bg)
             .border(1.dp, Tt.colors.cardLine, shape)
-            .clickableRole("$count members", onClick)
+            .clickableRole(trn(R.plurals.cpage_page_members_button, count), onClick)
             .padding(horizontal = 12.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

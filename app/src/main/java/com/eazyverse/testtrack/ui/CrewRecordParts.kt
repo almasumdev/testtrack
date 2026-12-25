@@ -55,6 +55,9 @@ import com.composables.icons.lucide.Rocket
 import com.composables.icons.lucide.Star
 import com.composables.icons.lucide.UserX
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import java.time.Instant
 
@@ -81,11 +84,14 @@ internal fun RecordHero(
     val (headline, tone) = recordHeadline(record)
     val (chip, icon) =
         when (record.outcome) {
-            RecordOutcome.FINISHED -> "${record.runDays} nights done" to Lucide.CalendarCheck
-            RecordOutcome.LEFT -> "You left" to Lucide.LogOut
-            RecordOutcome.REMOVED -> "Taken out" to Lucide.UserX
-            RecordOutcome.MOVED -> (record.leftDay?.let { "Moved on day $it" } ?: "Moved") to Lucide.ArrowLeftRight
-            RecordOutcome.CANCELLED -> "Cancelled" to Lucide.Ban
+            RecordOutcome.FINISHED -> trn(R.plurals.cpage_nights_done, record.runDays) to Lucide.CalendarCheck
+            RecordOutcome.LEFT -> tr(R.string.cpage_record_you_left) to Lucide.LogOut
+            RecordOutcome.REMOVED -> tr(R.string.cpage_record_taken_out) to Lucide.UserX
+            RecordOutcome.MOVED -> {
+                val moved = record.leftDay?.let { tr(R.string.cpage_record_moved_on_day, it) } ?: tr(R.string.cpage_record_moved)
+                moved to Lucide.ArrowLeftRight
+            }
+            RecordOutcome.CANCELLED -> tr(R.string.cpage_record_cancelled) to Lucide.Ban
         }
     Column {
         CrewCard(padding = PaddingValues(16.dp)) {
@@ -105,20 +111,25 @@ internal fun RecordHero(
             }
             if (canClaimPerfect(record)) {
                 Spacer(Modifier.height(12.dp))
-                RecordAsk(icon = Lucide.Star, title = "Perfect run", hint = "You kept every night.", reward = null) {
-                    AskPill("Claim ${record.perfectClaimAmount} tix", RecordBusy.CLAIM, busy, onClaim)
+                RecordAsk(
+                    icon = Lucide.Star,
+                    title = tr(R.string.cpage_record_perfect_title),
+                    hint = tr(R.string.cpage_record_perfect_hint),
+                    reward = null,
+                ) {
+                    AskPill(trn(R.plurals.cpage_record_claim, record.perfectClaimAmount), RecordBusy.CLAIM, busy, onClaim)
                 }
             }
             if (asksProdAccess(record, now)) {
                 Spacer(Modifier.height(12.dp))
                 RecordAsk(
                     icon = Lucide.Rocket,
-                    title = "Got production access?",
-                    hint = "Answer once Google replies to your apply.",
-                    reward = record.prodAccessReward.takeIf { it > 0 }?.let { "+$it tix" },
+                    title = tr(R.string.cpage_record_prod_title),
+                    hint = tr(R.string.cpage_record_prod_hint),
+                    reward = record.prodAccessReward.takeIf { it > 0 }?.let { trn(R.plurals.cpage_record_reward, it) },
                 ) {
-                    AskPill("Yes", RecordBusy.YES, busy) { onAnswer(true) }
-                    AskPill("No", RecordBusy.NO, busy) { onAnswer(false) }
+                    AskPill(tr(R.string.cpage_record_yes), RecordBusy.YES, busy) { onAnswer(true) }
+                    AskPill(tr(R.string.cpage_record_no), RecordBusy.NO, busy) { onAnswer(false) }
                 }
             }
             val results = recordResultChips(record, now)
@@ -140,15 +151,15 @@ internal fun RecordHero(
             val movedNumber = record.movedToCrewNumber
             if (record.outcome == RecordOutcome.MOVED && movedTo != null && movedNumber != null && onOpenCrew != null) {
                 Spacer(Modifier.height(16.dp))
-                Secondary("Open ${crewNameOf(movedNumber)}", Modifier.fillMaxWidth()) { onOpenCrew(movedTo) }
+                Secondary(tr(R.string.cpage_record_open_crew, crewNameOf(movedNumber)), Modifier.fillMaxWidth()) { onOpenCrew(movedTo) }
             }
         }
         if (record.charged && record.outcome == RecordOutcome.MOVED) {
-            QuietNote("Your seat went with it, so no tix were spent twice.", Modifier.padding(top = 10.dp))
+            QuietNote(tr(R.string.cpage_record_seat_moved), Modifier.padding(top = 10.dp))
         }
         if (record.charged && record.outcome == RecordOutcome.CANCELLED) {
             val back = record.tixRefunded.takeIf { it > 0 } ?: record.tixSpent.takeIf { it > 0 } ?: CrewRules.SEAT_COST
-            QuietNote("Your $back tix came back.", Modifier.padding(top = 10.dp))
+            QuietNote(trn(R.plurals.cpage_record_tix_back, back), Modifier.padding(top = 10.dp))
         }
     }
 }
@@ -221,8 +232,12 @@ internal fun NightsCard(
 /** One square per night, in order, each with its night's number under it. */
 @Composable
 internal fun NightsStrip(nights: List<NightMark>) {
-    val described = nights.mapIndexed { i, mark -> "Night ${i + 1} ${nightLabel(mark, RecordOutcome.FINISHED)}" }
-    Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = described.joinToString(", ") }) {
+    val described =
+        nights
+            .mapIndexed { i, mark -> nightSaid(mark, i + 1) }
+            .reduceOrNull { said, next -> tr(R.string.common_list_sep, said, next) }
+            .orEmpty()
+    Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = described }) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             nights.forEach { NightCell(it, Modifier.weight(1f).aspectRatio(1f)) }
         }
@@ -261,9 +276,8 @@ private fun NightsLegend(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 NightCell(mark, Modifier.size(13.dp), corner = 3.dp, withIcon = false)
                 Spacer(Modifier.width(5.dp))
-                val label = nightLabel(mark, record.outcome)
                 Text(
-                    if (mark.stripOnly()) label else "${counts[mark]} $label",
+                    nightLegend(mark, record.outcome, counts[mark] ?: 0),
                     style = TextStyles.NoteLine,
                     color = Tt.colors.text3,
                 )
@@ -350,7 +364,8 @@ internal fun ClearedNote(
 ) {
     val t = Tt.colors
     val shape = RoundedCornerShape(TileRadius)
-    val after = days?.let { "$it ${if (it == 1L) "day" else "days"}" } ?: "a few days"
+    val cleared =
+        days?.let { trn(R.plurals.cpage_record_cleared_after, it.toInt()) } ?: tr(R.string.cpage_record_cleared_after_some)
     Row(
         Modifier
             .fillMaxWidth()
@@ -376,13 +391,13 @@ internal fun ClearedNote(
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                if (on != null) "Details cleared on $on" else "Details cleared",
+                if (on != null) tr(R.string.cpage_cleared_on, on) else tr(R.string.cpage_cleared),
                 style = tileStyle(13f, 18f, FontWeight.SemiBold),
                 color = t.text2,
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                "Nights, testers and pictures are cleared $after after a crew ends. The result and the apps list stay.",
+                cleared,
                 style = TextStyles.PageLine,
                 color = t.text3,
             )
@@ -397,7 +412,7 @@ internal fun RecordPageLoading() {
         Modifier
             .fillMaxSize()
             .padding(top = 8.dp, start = Gutter, end = Gutter)
-            .semantics(mergeDescendants = true) { contentDescription = "Loading the crew" },
+            .semantics(mergeDescendants = true) { contentDescription = tr(R.string.cpage_loading_crew) },
     ) {
         CrewCard(padding = PaddingValues(16.dp)) {
             Skeleton(width = 130.dp, height = 24.dp, corner = 12.dp)
