@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- P2: chat, pictures, waiting. -->
+
+    <!-- The crew chat page. -->
+    <string name="chat_page_title">%1$s sohbeti</string>
+    <string name="chat_page_crew">Ekip</string>
+    <string name="chat_page_muted">Sessizde</string>
+    <string name="chat_page_removed_title">Artık bu ekipte değilsin</string>
+    <string name="chat_page_removed_line">Sohbeti sana kapalı.</string>
+    <string name="chat_page_failed">Sohbet yüklenemedi</string>
+    <string name="chat_closed_removed">Bu sohbet sana kapalı.</string>
+    <string name="chat_closed_gone">Bu sohbet ekibin ayrıntılarıyla birlikte silindi.</string>
+    <string name="chat_closed_out">Uygulaman bu turda değil, sohbeti okuyabilirsin ama yazamazsın.</string>
+    <string name="chat_paused">TestTrack yönetimi bu sohbetteki mesajlarını durdurdu.</string>
+    <string name="chat_closed_ended">%1$s ekibi bitti, sohbet salt okunur.</string>
+    <string name="chat_closed_goes">Ekibin ayrıntılarıyla birlikte şu tarihte silinir: %1$s.</string>
+    <string name="chat_member_crew_finished">Ekip bitti</string>
+    <string name="chat_member_waiting">Turun başlamasını bekliyor</string>
+    <string name="chat_member_done">Bu akşam tamam</string>
+    <string name="chat_member_opened">Bu akşam %1$d/%2$d açtı</string>
+    <plurals name="chat_delete_title">
+        <item quantity="one">Bu mesaj silinsin mi?</item>
+        <item quantity="other">%1$d mesaj silinsin mi?</item>
+    </plurals>
+    <plurals name="chat_delete_body">
+        <item quantity="one">%1$s ekibinde herkesten silinir. Bugünkü hakkından yine düşer.</item>
+        <item quantity="other">%1$s ekibinde herkesten silinir. Bugünkü hakkından yine düşer.</item>
+    </plurals>
+    <plurals name="chat_delete_keep">
+        <item quantity="one">Kalsın</item>
+        <item quantity="other">Kalsın</item>
+    </plurals>
+    <string name="chat_delete">Sil</string>
+    <string name="chat_you">Sen</string>
+    <string name="chat_bot_name">Ekip botu</string>
+    <string name="chat_someone">Biri</string>
+    <string name="chat_mention_someone">biri</string>
+    <string name="chat_mention_app">uygulama</string>
+    <string name="chat_quote_picture">Görsel</string>
+    <string name="chat_message_deleted">Mesaj silindi</string>
+    <string name="chat_you_blocked">Bu üyeyi engelledin.</string>
+    <string name="chat_message_hidden">Mesaj gizlendi.</string>
+    <string name="chat_message_held">Yönetim incelesin diye bekletiliyor.</string>
+    <string name="chat_team_badge">TestTrack yönetimi</string>
+    <string name="chat_volunteer_tag">Gönüllü</string>
+    <string name="chat_go_to_message">Mesaja git</string>
+    <string name="chat_select">Seç</string>
+    <string name="chat_unselect">Seçimi kaldır</string>
+    <string name="chat_see_who">Kim olduğunu gör</string>
+    <string name="chat_open_picture">Görseli aç</string>
+    <string name="chat_show_time">Saati göster</string>
+    <string name="chat_not_sent">Gönderilmedi. Tekrar denemek için dokun</string>
+    <string name="chat_send_queued">İnternet gelince gönderilir</string>
+    <string name="chat_sending">Gönderiliyor</string>
+    <string name="chat_sent">Gönderildi</string>
+    <string name="chat_empty_title">Henüz mesaj yok</string>
+    <string name="chat_empty_write">Ekibine selam ver.</string>
+    <string name="chat_empty_read">Bu sohbete kimse yazmadı.</string>
+    <plurals name="chat_new_count">
+        <item quantity="one">%1$d yeni</item>
+        <item quantity="other">%1$d yeni</item>
+    </plurals>
+    <string name="chat_offline">Çevrimdışı, kayıtlı mesajlar gösteriliyor</string>
+    <string name="chat_go_newest">En yeni mesaja git</string>
+    <string name="chat_finding">Mesaj aranıyor</string>
+    <string name="chat_gone_message">O mesaj artık yok.</string>
+    <string name="chat_picture_waiting">Gönderilmeyi bekliyor</string>
+    <string name="chat_picture_yours">Senin görselin</string>
+    <string name="chat_picture_theirs">Bir görsel</string>
+    <string name="chat_picture_load_failed">Yüklenemedi</string>
+    <string name="chat_picture_expired">Görselin süresi doldu</string>
+    <string name="chat_picture_gone_hours">%1$d sa kaldı</string>
+    <string name="chat_picture_gone_minutes">%1$d dk kaldı</string>
+    <string name="chat_replying_to">Yanıtlanan: %1$s</string>
+    <string name="chat_stop_replying">Yanıtlamayı bırak</string>
+    <string name="chat_field_hint">%1$s ekibine yaz</string>
+    <string name="chat_field_none_left">Bugünlük mesaj hakkın bitti</string>
+    <plurals name="chat_field_left">
+        <item quantity="one">%1$d kaldı</item>
+        <item quantity="other">%1$d kaldı</item>
+    </plurals>
+    <plurals name="chat_field_left_spoken">
+        <item quantity="one">Bugün %1$d mesaj hakkın kaldı</item>
+        <item quantity="other">Bugün %1$d mesaj hakkın kaldı</item>
+    </plurals>
+    <string name="chat_mention_button">Birinden bahset</string>
+    <string name="chat_mention_row">Bahset: %1$s</string>
+    <string name="chat_send">Gönder</string>
+    <string name="chat_draft_link">Burada bağlantı gönderilemez. Göndermek için kaldır. Bir uygulamayı göstermek için @ yazıp seç.</string>
+    <string name="chat_draft_link_caption">Burada bağlantı gönderilemez. Göndermek için kaldır.</string>
+    <plurals name="chat_draft_too_long">
+        <item quantity="one">%1$d karakteri aştın. Göndermek için kısalt.</item>
+        <item quantity="other">%1$d karakteri aştın. Göndermek için kısalt.</item>
+    </plurals>
+    <plurals name="chat_draft_mentions">
+        <item quantity="one">Bir mesajda en fazla %1$d kişi veya uygulamadan bahsedebilirsin.</item>
+        <item quantity="other">Bir mesajda en fazla %1$d kişi veya uygulamadan bahsedebilirsin.</item>
+    </plurals>
+    <string name="chat_send_picture">Görsel gönder</string>
+    <string name="chat_no_pictures_button">Bugünlük görsel hakkın bitti</string>
+    <string name="chat_still_loading">Sohbet hâlâ yükleniyor. Birazdan tekrar dene.</string>
+    <string name="chat_tip_no_messages">Bugünlük mesaj hakkın bitti. Gece yarısından sonra yenilenir.</string>
+    <plurals name="chat_tip_no_pictures">
+        <item quantity="one">Bugünlük görsel hakkın bitti. Gece yarısından sonra %1$d hakkın daha olur.</item>
+        <item quantity="other">Bugünlük görsel hakkın bitti. Gece yarısından sonra %1$d hakkın daha olur.</item>
+    </plurals>
+    <string name="chat_fault_no_pictures">Bugünlük görsel hakkın bitti.</string>
+    <string name="chat_fault_no_messages">Bugünlük mesaj hakkın bitti.</string>
+    <string name="chat_fault_no_links">Burada bağlantı gönderilemez.</string>
+    <string name="chat_fault_not_in_crew">Artık bu ekipte değilsin.</string>
+    <string name="chat_fault_picture_lost">O görsel artık bu telefonda değil. Yeniden gönder.</string>
+    <string name="chat_fault_rules_declined">Göndermek için sohbet kurallarını kabul et.</string>
+    <string name="chat_send_out">Uygulaman bu turda değil, yazamazsın.</string>
+    <string name="chat_send_closed">Şu an bu sohbete yazamazsın.</string>
+    <string name="chat_send_fix_caption">Önce açıklamayı düzelt.</string>
+    <string name="chat_entry">Sohbet</string>
+    <string name="chat_entry_read_only">Sohbet, salt okunur</string>
+    <plurals name="chat_entry_unread">
+        <item quantity="one">Sohbet, %1$d okunmamış</item>
+        <item quantity="other">Sohbet, %1$d okunmamış</item>
+    </plurals>
+    <string name="chat_tile_open">Sohbeti aç</string>
+    <plurals name="chat_tile_open_unread">
+        <item quantity="one">Sohbeti aç, %1$d okunmamış</item>
+        <item quantity="other">Sohbeti aç, %1$d okunmamış</item>
+    </plurals>
+    <plurals name="chat_tile_open_muted">
+        <item quantity="one">Sohbeti aç, sessizde, %1$d okunmamış</item>
+        <item quantity="other">Sohbeti aç, sessizde, %1$d okunmamış</item>
+    </plurals>
+    <string name="chat_menu_options">Sohbet seçenekleri</string>
+    <string name="chat_menu_mute">Sohbeti sessize al</string>
+    <string name="chat_menu_unmute">Sohbetin sesini aç</string>
+    <string name="chat_menu_mute_hint">Senden bahsedilirse yine bildirim alırsın</string>
+    <string name="chat_menu_members">Üyeler</string>
+    <plurals name="chat_picked">
+        <item quantity="one">%1$d seçildi</item>
+        <item quantity="other">%1$d seçildi</item>
+    </plurals>
+    <string name="chat_reply">Yanıtla</string>
+    <string name="chat_report_title_person">%1$s adlı üyeyi bildir</string>
+    <string name="chat_report_title_message">Bu mesajı bildir</string>
+    <string name="chat_report_body">TestTrack yönetimi her bildirimi okur, genelde bir gün içinde. Üyeye kimin bildirdiği söylenmez.</string>
+    <string name="chat_report">Bildir</string>
+    <string name="chat_report_note_required">Ne oldu</string>
+    <string name="chat_report_note_optional">Not ekle (isteğe bağlı)</string>
+    <string name="chat_report_block_too">%1$s adlı üyeyi de engelle</string>
+    <string name="chat_report_reason_spam">Spam veya reklam</string>
+    <string name="chat_report_reason_abuse">Kaba, zorbalık veya nefret içerikli</string>
+    <string name="chat_report_reason_sexual">Cinsel veya şiddet içerikli</string>
+    <string name="chat_report_reason_private">Başkasının özel bilgilerini paylaşıyor</string>
+    <string name="chat_report_reason_scam">Dolandırıcılık ya da tix koparma hilesi</string>
+    <string name="chat_report_thanks">Teşekkürler. TestTrack yönetimi bakacak.</string>
+    <string name="chat_report_not_blocked">Bildirimin ulaştı. Engelleme olmadı, tekrar dene.</string>
+    <string name="chat_block_title">%1$s engellensin mi?</string>
+    <string name="chat_block_body">Hiçbir ekip sohbetinde mesajlarını görmezsin, senden bahsetmeleri de sana ulaşmaz. Ona haber verilmez. Engeli Sen sekmesinden kaldırabilirsin.</string>
+    <string name="chat_block">Engelle</string>
+    <string name="chat_rules_title">Sohbet kuralları</string>
+    <string name="chat_rules_note">TestTrack yönetimi mesajları kaldırabilir ve üyelerin sohbet etmesini durdurabilir.</string>
+    <string name="chat_rules_agree">Kabul ediyorum</string>
+    <string name="chat_rules_not_now">Şimdi değil</string>
+    <string name="chat_rules_full">Tüm kuralları oku</string>
+    <string name="chat_rules_kind">Saygılı ol. Hakaret, zorbalık, nefret yok.</string>
+    <string name="chat_rules_testing">Konu test olsun. Spam ve reklam yok.</string>
+    <string name="chat_rules_content">Cinsel veya şiddet içeriği yok.</string>
+    <string name="chat_rules_private">Kimsenin özel bilgilerini paylaşma.</string>
+    <string name="chat_rules_report">Bu kuralları çiğneyen bir şey görürsen bildir.</string>
+    <string name="chat_blocked_title">Engellenen üyeler</string>
+    <string name="chat_blocked_failed">Engellenen üyeler yüklenemedi</string>
+    <string name="chat_blocked_loading">Engellenen üyeler yükleniyor</string>
+    <string name="chat_blocked_empty">Kimseyi engellemedin.</string>
+    <string name="chat_blocked_empty_line">Ekip sohbetinde engellediğin üye burada görünür, engelini kaldırabilirsin.</string>
+    <string name="chat_blocked_since">Engellendi: %1$s</string>
+    <string name="chat_blocked_member">Bir üye</string>
+    <string name="chat_unblock">Engeli kaldır</string>
+
+    <!-- The picture editor. -->
+    <string name="chat_editor_crop_turn">Kırp ve döndür</string>
+    <string name="chat_editor_draw">Çiz</string>
+    <string name="chat_editor_add_words">Yazı ekle</string>
+    <string name="chat_hide_details">Bilgi gizle</string>
+    <string name="chat_editor_undo">Geri al</string>
+    <string name="chat_editor_done">Bitti</string>
+    <string name="chat_editor_done_drawing">Çizimi bitir</string>
+    <string name="chat_editor_done_hiding">Gizlemeyi bitir</string>
+    <string name="chat_editor_cancel_crop">Kırpmayı iptal et</string>
+    <string name="chat_editor_done_crop">Kırpmayı bitir</string>
+    <string name="chat_editor_turn">Çeyrek tur döndür</string>
+    <string name="chat_editor_crop_free">Serbest</string>
+    <string name="chat_editor_pick_colour">Bu rengi seç</string>
+    <string name="chat_editor_caption_hint">Açıklama ekle...</string>
+    <string name="chat_editor_not_ready">Görsel hazırlanamadı. Tekrar dene.</string>
+    <string name="chat_editor_unreadable">Görsel açılamadı. Başka bir tane dene.</string>
+    <string name="chat_editor_hide_help">Adların, e-postaların ve fotoğrafların üzerine kutu çiz. Yakınlaştırmak için iki parmağını aç.</string>
+    <string name="chat_editor_hidden_none">Henüz gizlenen yok</string>
+    <plurals name="chat_editor_hidden">
+        <item quantity="one">%1$d gizli alan</item>
+        <item quantity="other">%1$d gizli alan</item>
+    </plurals>
+    <string name="chat_crop_title">Sığdırmak için kaydır ve yakınlaştır</string>
+    <string name="chat_crop_failed">Bu fotoğraf açılamadı. Başka bir tane seç.</string>
+    <string name="chat_crop_circle">Fotoğrafın daire içinde görünür.</string>
+    <string name="chat_crop_use">Bunu kullan</string>
+    <string name="chat_viewer_from">Görseli gönderen: %1$s</string>
+    <string name="chat_viewer_picture">Görsel</string>
+    <string name="chat_viewer_load_failed">Görsel yüklenemedi</string>
+    <string name="chat_clear_search">Aramayı temizle</string>
+
+    <!-- The box for a review screenshot. -->
+    <string name="chat_proof_capture">Play\'de görüntü al</string>
+    <string name="chat_proof_none">Henüz ekran görüntüsü yok</string>
+    <string name="chat_proof_take">Google Play\'de al</string>
+    <string name="chat_proof_play_hint">Play, üstte kamera düğmesiyle açılır</string>
+    <string name="chat_proof_gallery">Galeriden seç</string>
+    <string name="chat_proof_yours">Yorumunun ekran görüntüsü</string>
+    <string name="chat_open_screenshot">Ekran görüntüsünü aç</string>
+    <string name="chat_proof_remove">Ekran görüntüsünü kaldır</string>
+    <string name="chat_proof_gallery_chip">Galeri</string>
+    <string name="chat_proof_replace">Galeriden değiştir</string>
+    <string name="chat_proof_retake">Yeniden al</string>
+    <string name="chat_proof_retake_play">Play\'de yeniden al</string>
+
+    <!-- A review shown as a thread. -->
+    <string name="chat_thread_developer">Geliştirici</string>
+    <plurals name="chat_thread_characters">
+        <item quantity="one">%1$d karakter</item>
+        <item quantity="other">%1$d karakter</item>
+    </plurals>
+    <string name="chat_thread_picture_removed">Görsel kaldırıldı</string>
+    <string name="chat_thread_more">Bununla ilgili bilgi</string>
+
+    <!-- Feedback waiting for you. -->
+    <string name="chat_waiting_signin_title">Geri bildirimlerini görmek için giriş yap</string>
+    <string name="chat_waiting_signin_line">Uygulamalarına yazılanlar buraya gelir.</string>
+    <string name="chat_waiting_signin">Giriş yap</string>
+    <string name="chat_waiting_failed">Bekleyenler yüklenemedi</string>
+    <string name="chat_waiting_empty_title">Bekleyen yok</string>
+    <string name="chat_waiting_empty_line">Uygulamalarına yazılanlar burada görünür.</string>
+    <string name="chat_waiting_ask_feedback">Geri bildirim iste</string>
+    <string name="chat_waiting_heading">Uygulamalarına yazılanlar</string>
+    <string name="chat_waiting_reviewer">Bir testçi</string>
+    <string name="chat_waiting_note_live">%1$s, yayında</string>
+    <string name="chat_waiting_note_test">%1$s, kapalı test</string>
+    <string name="chat_waiting_note_live_time">%1$s, yayında, %2$s</string>
+    <string name="chat_waiting_note_test_time">%1$s, kapalı test, %2$s</string>
+    <string name="chat_waiting_for_you">Seni bekliyor</string>
+    <string name="chat_waiting_load_failed">Yüklenemedi</string>
+    <string name="chat_waiting_the_reviewer">Geri bildirimi yazan</string>
+    <string name="chat_waiting_ask_again_title">Yeni ekran görüntüsü istensin mi?</string>
+    <string name="chat_waiting_ask_again_body">Play\'de tekrar göstermek için %1$s süreleri olur. O zamana kadar %2$s bloke kalır. Bir kez isteyebilirsin.</string>
+    <plurals name="chat_waiting_hours">
+        <item quantity="one">%1$d saat</item>
+        <item quantity="other">%1$d saat</item>
+    </plurals>
+    <string name="chat_waiting_ask">İste</string>
+    <string name="chat_waiting_accept_title">Yine de onaylansın mı?</string>
+    <string name="chat_waiting_accept">Onayla ve öde</string>
+    <string name="chat_snack_offline">TestTrack\'e ulaşılamadı. Bağlantını kontrol et.</string>
+    <string name="chat_snack_picture_unreadable">Görsel açılamadı. Başka bir tane dene.</string>
+    <string name="chat_snack_dismiss">Kapat</string>
+</resources>

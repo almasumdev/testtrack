@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- P6: You, About, invites, ranks, shared parts. -->
+
+    <!-- Words used by more than one screen here. -->
+    <string name="you_action_sign_in">Giriş yap</string>
+    <string name="you_action_sign_out">Çıkış yap</string>
+    <string name="you_action_not_now">Şimdi değil</string>
+    <string name="you_action_send_feedback">Geri bildirim gönder</string>
+    <string name="you_edit_profile">Profili düzenle</string>
+    <string name="you_rating_question">TestTrack\'i beğendin mi?</string>
+    <string name="you_invite_title">Geliştirici davet et</string>
+
+    <!-- Bottom bar. -->
+    <string name="you_tab_crew">Ekip</string>
+    <string name="you_tab_apps">Uygulamalar</string>
+    <string name="you_tab_you">Sen</string>
+    <plurals name="you_tab_to_do">
+        <item quantity="one">%1$s, %2$d iş var</item>
+        <item quantity="other">%1$s, %2$d iş var</item>
+    </plurals>
+    <string name="you_back_again_to_leave">TestTrack\'ten çıkmak için tekrar geri bas.</string>
+
+    <!-- The Add button and its menu. -->
+    <string name="you_add_menu_title">Ekle</string>
+    <string name="you_add_menu_open">Ekle menüsünü aç</string>
+    <string name="you_add_menu_close">Ekle menüsünü kapat</string>
+    <string name="you_add_feedback">Yorum iste</string>
+    <string name="you_add_app">Uygulama</string>
+    <string name="you_add_take_seat">Ekibe gir</string>
+    <string name="you_add_feedback_description">Geri bildirim iste</string>
+    <string name="you_add_app_description">Uygulama ekle</string>
+    <string name="you_add_take_seat_description">Ekibe katıl</string>
+
+    <!-- The header over every tab. -->
+    <string name="you_badge_sign_in">TestTrack\'e giriş yap</string>
+    <string name="you_badge_robot">TestTrack robotu</string>
+    <string name="you_badge_level">Seviye %1$d, %2$d/%3$d deneyim</string>
+    <string name="you_hud_level">Seviye %1$d</string>
+    <string name="you_hud_filling">%1$s ekibi doluyor</string>
+    <string name="you_hud_exp_to_level">%2$d. seviyeye %1$d exp</string>
+    <string name="you_hud_exp">%1$d exp</string>
+    <string name="you_hud_signed_in">Giriş yapıldı</string>
+    <plurals name="you_hud_seats_taken">
+        <item quantity="one">%2$d yerden %1$d tanesi dolu</item>
+        <item quantity="other">%2$d yerden %1$d tanesi dolu</item>
+    </plurals>
+    <string name="you_hud_open_you">Sayfanı aç</string>
+    <plurals name="you_hud_tix">
+        <item quantity="one">%1$s tix</item>
+        <item quantity="other">%1$s tix</item>
+    </plurals>
+    <string name="you_hud_tix_loading">Tix bakiyesi yükleniyor</string>
+
+    <!-- The You page. -->
+    <string name="you_record_heading">Geçmişin</string>
+    <string name="you_record_failed">Geçmişin yüklenemedi</string>
+    <string name="you_signed_out_title">Profilini görmek için giriş yap</string>
+    <string name="you_signed_out_body">Puanların, sıralamadaki yerin ve açtığın her uygulama senin için saklanır.</string>
+    <string name="you_sign_out_title">Çıkış yapılsın mı?</string>
+    <string name="you_sign_out_body">Ekiplerin, geri bildirimlerin ve tix\'in hesabında kalır.</string>
+    <string name="you_member_since">Üyelik: %1$s</string>
+    <string name="you_local_time">%1$s saati</string>
+
+    <!-- The figures on the You page. -->
+    <string name="you_record_new">Yeni</string>
+    <string name="you_record_rank">Sıra</string>
+    <string name="you_record_not_ranked">Henüz sıran yok</string>
+    <string name="you_record_ranks_later">Sıralama ileriki bir güncellemede geri gelecek.</string>
+    <string name="you_record_points">Puan</string>
+    <plurals name="you_record_apps_opened">
+        <item quantity="one">Açılan uygulama</item>
+        <item quantity="other">Açılan uygulama</item>
+    </plurals>
+    <plurals name="you_record_reviews_accepted">
+        <item quantity="one">Onaylanan yorum</item>
+        <item quantity="other">Onaylanan yorum</item>
+    </plurals>
+    <plurals name="you_record_crews_running">
+        <item quantity="one">Süren ekip</item>
+        <item quantity="other">Süren ekip</item>
+    </plurals>
+    <string name="you_record_apps_opened_loading">Açılan uygulama</string>
+    <string name="you_record_reviews_accepted_loading">Onaylanan yorum</string>
+    <string name="you_record_crews_running_loading">Süren ekip</string>
+    <string name="you_record_apps_a_night">Gecelik uygulama</string>
+    <string name="you_record_empty">Ekibindeki uygulamaları aç ya da Circle\'da bir geri bildirimin onaylansın, sayaç işlemeye başlar.</string>
+    <string name="you_record_loading">Geçmişin yükleniyor</string>
+
+    <!-- Edit profile dialog. -->
+    <string name="you_edit_name">Ad</string>
+    <string name="you_edit_name_example">Emre</string>
+    <string name="you_edit_name_only_spaces">Sadece boşluk yazdın.</string>
+    <string name="you_edit_name_hint">Herkese görünür. İstediğin adı yaz.</string>
+    <string name="you_edit_save">Kaydet</string>
+    <string name="you_edit_saving">Kaydediliyor</string>
+    <string name="you_edit_saving_photo">Fotoğraf kaydediliyor</string>
+    <string name="you_edit_change_photo">Fotoğrafı değiştir</string>
+    <string name="you_edit_add_photo">Fotoğraf ekle</string>
+    <string name="you_edit_from_gallery">Galerinden</string>
+    <string name="you_edit_unreachable">TestTrack\'e ulaşamadık. Bağlantını kontrol et.</string>
+
+    <!-- Settings on the You page. -->
+    <string name="you_settings_testing">Test</string>
+    <string name="you_settings_appearance">Görünüm</string>
+    <string name="you_settings_support">Destek</string>
+    <string name="you_settings_account">Hesap</string>
+    <string name="you_theme_title">Tema</string>
+    <string name="you_theme_system">Sistem</string>
+    <string name="you_theme_light">Açık</string>
+    <string name="you_theme_dark">Koyu</string>
+    <string name="you_group_title">Testçi grubu</string>
+    <string name="you_group_joined_line">Uygulama sahipleri seni teste ekleyebilir</string>
+    <string name="you_group_join_line">Sahipler seni ekleyebilsin diye katıl</string>
+    <string name="you_group_joined">Katıldın</string>
+    <string name="you_group_join">Katıl</string>
+    <string name="you_notifications_title">Bildirimler</string>
+    <string name="you_notifications_on_line">Ekip haberleri ve hatırlatmalar</string>
+    <string name="you_notifications_off_line">Ekip haberi veya hatırlatma yok</string>
+    <string name="you_notifications_on">Açık</string>
+    <string name="you_notifications_turn_on">Aç</string>
+    <string name="you_about_row_title">TestTrack hakkında</string>
+    <string name="you_about_row_line">Kim yaptı ve diğer uygulamalar</string>
+    <string name="you_rate_row_line">Google Play\'de bize 5 yıldız ver</string>
+    <string name="you_rate_row_stars">Google Play\'de bize [b]★★★★★[/b] ver</string>
+    <string name="you_invite_row_share">Diğer geliştiricilerle paylaş</string>
+    <string name="you_feedback_row_line">Bozuk ya da eksik bir şey</string>
+    <string name="you_account_edit_line">Adın ve fotoğrafın</string>
+    <string name="you_account_blocked">Engellenen üyeler</string>
+    <string name="you_account_blocked_line">Ekip sohbetlerinde gizlediğin üyeler</string>
+    <string name="you_account_delete">Hesap silme isteği</string>
+    <string name="you_account_delete_line">Neler silinir, neler kalır</string>
+    <string name="you_update_version">Sürüm %1$s</string>
+    <string name="you_update_available">Güncelleme var</string>
+    <string name="you_update_new_tag">Yeni</string>
+    <string name="you_update_ready">İndirmeye hazır</string>
+    <string name="you_update_downloading">İndiriliyor</string>
+    <string name="you_update_restart_to_finish">Güncellemeyi bitirmek için yeniden başlat</string>
+    <string name="you_update_action">Güncelle</string>
+    <string name="you_update_restart">Yeniden başlat</string>
+
+    <!-- About page. -->
+    <string name="you_about_title">Hakkında</string>
+    <string name="you_about_line">Play\'in kapalı testini geçmek için on dört gün boyunca birbirinizin uygulamalarını açın, tix karşılığında gerçek geri bildirim alıp verin.</string>
+    <string name="you_about_maker_role">EazyVerse Studio\'da mobil uygulama geliştiricisi</string>
+    <string name="you_about_studio_pitch">Android ve iOS için mobil uygulamalar tasarlayıp geliştiriyoruz. TestTrack onlardan biri, Google Play\'de daha fazlası var. Aklında bir uygulama varsa bize anlat.</string>
+    <string name="you_about_start_project">Proje başlat</string>
+    <string name="you_about_more_apps">Google Play\'deki diğer uygulamalar</string>
+    <string name="you_about_privacy">Gizlilik</string>
+    <string name="you_about_terms">Koşullar</string>
+
+    <!-- About page: the community block. -->
+    <string name="you_community_title">Topluluğa katıl</string>
+    <string name="you_community_whatsapp_group">WhatsApp grubu</string>
+    <string name="you_community_whatsapp_channel">WhatsApp kanalı</string>
+    <string name="you_community_website">Web sitesi</string>
+    <string name="you_community_facebook_group">Facebook grubu</string>
+    <string name="you_community_line_one">%1$s.</string>
+    <string name="you_community_line_two">%1$s veya %2$s.</string>
+    <string name="you_community_line_more">%1$s veya %2$s.</string>
+    <string name="you_community_use_ask">diğer üyelere sor</string>
+    <string name="you_community_use_ask_first">Diğer üyelere sor</string>
+    <string name="you_community_use_news">kanaldan haberleri al</string>
+    <string name="you_community_use_news_first">Kanaldan haberleri al</string>
+    <string name="you_community_use_visit">web sitesini gez</string>
+    <string name="you_community_use_visit_first">Web sitesini gez</string>
+    <string name="you_community_use_code">kodu incele</string>
+    <string name="you_community_use_code_first">Kodu incele</string>
+    <string name="you_community_use_videos">videoları izle</string>
+    <string name="you_community_use_videos_first">Videoları izle</string>
+
+    <!-- Asking for a rating. -->
+    <string name="you_rating_body">Google Play\'de puan ver.</string>
+    <string name="you_rating_never">Bir daha sorma</string>
+    <string name="you_feedback_title">Neyi daha iyi yapabiliriz?</string>
+    <string name="you_feedback_body">Her mesajı okuyoruz.</string>
+    <string name="you_mail_chooser">Şununla gönder</string>
+    <string name="you_invite_text_reward">Google Play kapalı testlerini diğer geliştiricilerle yapmak için TestTrack kullanıyorum. Bağlantımla katıl, ilk ekibin bitince %1$s senin: %2$s</string>
+    <string name="you_invite_text_plain">Google Play kapalı testlerini diğer geliştiricilerle yapmak için TestTrack kullanıyorum. Buradan indir: %1$s</string>
+    <string name="you_invite_link_failed">Davet bağlantın yüklenemedi. Tekrar dene.</string>
+
+    <!-- Invite a developer. -->
+    <string name="you_invite_row_line">İkiniz de %1$s alırsınız</string>
+    <string name="you_invite_term_share">Bağlantını TestTrack\'te yeni olan bir geliştiriciyle paylaş.</string>
+    <plurals name="you_invite_term_join">
+        <item quantity="one">Yeni bir telefonda kaydolur ve %1$d gün içinde ilk ekibine katılır.</item>
+        <item quantity="other">Yeni bir telefonda kaydolur ve %1$d gün içinde ilk ekibine katılır.</item>
+    </plurals>
+    <string name="you_invite_term_pay">O ekip, uygulaması hâlâ içindeyken bitince ikiniz de %1$s alırsınız.</string>
+    <string name="you_invites_failed">Davetlerin yüklenemedi</string>
+    <string name="you_invites_share">Bağlantımı paylaş</string>
+    <string name="you_invites_people">Davet ettiklerin</string>
+    <string name="you_invites_loading">Davetlerin yükleniyor</string>
+    <string name="you_invites_empty_title">Henüz kimse yok</string>
+    <string name="you_invites_empty_body">Bir geliştirici bağlantınla kaydolunca burada görünür.</string>
+    <string name="you_invites_newest">En yeni 50 kişi gösteriliyor.</string>
+    <string name="you_invites_terms">Davet kazancı nasıl işler</string>
+    <string name="you_invites_earned">Davetten kazanılan</string>
+    <string name="you_invites_invited">Davet edilen</string>
+    <string name="you_invites_deleted_account">Silinmiş hesap</string>
+    <string name="you_invites_no_name">Bir geliştirici</string>
+    <string name="you_invited_waiting">[b]Ekip bekliyor[/b]</string>
+    <string name="you_invited_waiting_last_day">[b]Ekip bekliyor[/b], son gün</string>
+    <plurals name="you_invited_waiting_days">
+        <item quantity="one">[b]Ekip bekliyor[/b], %1$d gün kaldı</item>
+        <item quantity="other">[b]Ekip bekliyor[/b], %1$d gün kaldı</item>
+    </plurals>
+    <string name="you_invited_in_crew">[b]Bir ekipte[/b]</string>
+    <string name="you_invited_in_crew_day">[b]Bir ekipte[/b], gün %1$d/%2$d</string>
+    <string name="you_invited_paid">[b]Ödendi[/b]. %1$s kazandın</string>
+    <string name="you_invited_them_only">[b]Sadece o tix aldı[/b]</string>
+    <string name="you_invited_not_finished">[b]Ekip bitmedi[/b]</string>
+    <plurals name="you_invited_expired">
+        <item quantity="one">[b]Süresi doldu[/b]. %1$d günde ekibe girmedi</item>
+        <item quantity="other">[b]Süresi doldu[/b]. %1$d günde ekibe girmedi</item>
+    </plurals>
+    <string name="you_invited_not_counted">[b]Sayılmadı[/b]. Tix ödenmedi</string>
+    <string name="you_invited_gone">[b]TestTrack\'ten ayrıldı[/b]</string>
+    <string name="you_invited_other">[b]Bağlantınla katıldı[/b]</string>
+
+    <!-- Ranks: the board. -->
+    <string name="you_ranks_standings">Sıralama</string>
+    <string name="you_ranks_top">İlk %1$d</string>
+    <string name="you_ranks_you">Sen</string>
+    <string name="you_ranks_not_on_board">Henüz listede değilsin</string>
+    <string name="you_ranks_jump">Git</string>
+    <string name="you_ranks_points_unit">puan</string>
+    <plurals name="you_ranks_apps_opened">
+        <item quantity="one">%1$d uygulama açtı</item>
+        <item quantity="other">%1$d uygulama açtı</item>
+    </plurals>
+    <string name="you_ranks_work_both">%1$s, %2$s</string>
+    <string name="you_ranks_failed">Sıralama yüklenemedi</string>
+    <string name="you_ranks_empty_title">Henüz kimse başlamadı</string>
+    <string name="you_ranks_empty_body">Ekibindeki uygulamaları aç ya da Circle\'da bir geri bildirimin onaylansın, burada ilk sen olursun.</string>
+    <string name="you_ranks_loading">Sıralama yükleniyor</string>
+
+    <!-- Parts used on many screens. -->
+    <string name="you_offline_body">Bağlantını kontrol edip tekrar dene.</string>
+    <string name="you_dialog_warning">"Uyarı: "</string>
+    <string name="you_dropdown_choose">Birini seç</string>
+    <string name="you_more_about">Bununla ilgili bilgi</string>
+    <string name="you_password_show">Şifreyi göster</string>
+    <string name="you_password_hide">Şifreyi gizle</string>
+    <plurals name="you_segment_waiting">
+        <item quantity="one">%1$d bekliyor</item>
+        <item quantity="other">%1$d bekliyor</item>
+    </plurals>
+    <string name="you_segment_new_chat">yeni mesaj</string>
+    <string name="you_ticket_yours">Senin</string>
+    <plurals name="you_kit_stars">
+        <item quantity="one">%1$d yıldız</item>
+        <item quantity="other">%1$d yıldız</item>
+    </plurals>
+</resources>

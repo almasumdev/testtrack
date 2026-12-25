@@ -122,3 +122,19 @@ A Turkish suffix changes with the last sound, so never attach one to an app name
 | Crew seats cost tix | Ekipte yer almak için tix harcarsın | Ekip koltukları tix'e mal olur |
 | Two reports send it back to its owner | İki kişi sorun bildirirse uygulama sahibine döner | İki bildirim onu sahibine geri gönderir |
 | Finish all 14 days and your tix come back | 14 günü eksiksiz tamamla, tix'lerin geri gelsin | Tüm 14 günü bitirin ve tix'leriniz geri gelir |
+
+## Words added while translating the app
+
+| English | Use | Note |
+|---|---|---|
+| tabs Open, Lobby, Run, Record | Açık, Lobi, Tur, Geçmiş | |
+| run (of a crew) | tur | "bu tur", "turdan çıktı" |
+| Circle tabs Feedback, My reviews, To check | İstekler, Yazdıklarım, Bekleyenler | |
+| My apps, You (bottom tabs) | Uygulamalar, Sen | "Uygulamalarım" does not fit the tab |
+| reviewer | yazan kişi, testçi | |
+| dispute answer by the reviewer | itiraz | "İtiraz et" also for "Answer the developer" |
+| tix held | bloke | "tix bloke edilir" |
+| testers group | testçi grubu | Play Console screen: "Test kullanıcıları" tab, "Google Grupları" |
+| private feedback | özel geri bildirim | the button on Play: "Özel geri bildirim gönder" |
+| Display over other apps | Diğer uygulamaların üzerinde göster | |
+| time units | g, sa, dk, sn | |

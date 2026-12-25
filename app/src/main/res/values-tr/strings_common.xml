@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language_tag">tr</string>
+
+    <!-- Buttons and plain words. -->
+    <string name="common_try_again">Tekrar dene</string>
+    <string name="common_retry">Tekrar dene</string>
+    <string name="common_install">Yükle</string>
+    <string name="common_open">Aç</string>
+    <string name="common_cancel">Vazgeç</string>
+    <string name="common_remove">Kaldır</string>
+    <string name="common_copy">Kopyala</string>
+    <string name="common_close">Kapat</string>
+    <string name="common_back">Geri</string>
+    <string name="common_loading">Yükleniyor</string>
+
+    <!-- Counts. -->
+    <plurals name="common_tix">
+        <item quantity="one">%1$d tix</item>
+        <item quantity="other">%1$d tix</item>
+    </plurals>
+    <plurals name="common_nights">
+        <item quantity="one">%1$d gece</item>
+        <item quantity="other">%1$d gece</item>
+    </plurals>
+    <plurals name="common_days">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <plurals name="common_apps">
+        <item quantity="one">%1$d uygulama</item>
+        <item quantity="other">%1$d uygulama</item>
+    </plurals>
+    <plurals name="common_crews">
+        <item quantity="one">%1$d ekip</item>
+        <item quantity="other">%1$d ekip</item>
+    </plurals>
+    <plurals name="common_members">
+        <item quantity="one">%1$d üye</item>
+        <item quantity="other">%1$d üye</item>
+    </plurals>
+    <plurals name="common_reviews">
+        <item quantity="one">%1$d geri bildirim</item>
+        <item quantity="other">%1$d geri bildirim</item>
+    </plurals>
+
+    <!-- Lists and sentences. -->
+    <string name="common_list_pair">%1$s ve %2$s</string>
+    <string name="common_list_sep">%1$s, %2$s</string>
+    <string name="common_list_end">%1$s ve %2$s</string>
+    <string name="common_join_sentences">%1$s %2$s</string>
+
+    <!-- Date and clock patterns, in java.time letters. -->
+    <string name="common_date_month_day">d MMM</string>
+    <string name="common_date_weekday">EEE</string>
+    <string name="common_date_weekday_full">EEEE</string>
+    <string name="common_date_weekday_month_day">d MMM EEE</string>
+    <string name="common_date_month_day_year">d MMM yyyy</string>
+    <string name="common_date_month_year">MMM yyyy</string>
+    <string name="common_clock_12">a h:mm</string>
+    <string name="common_clock_24">HH:mm</string>
+
+    <!-- Time left, in short units. -->
+    <string name="common_due_now">Süre doldu</string>
+    <string name="common_time_days">%1$dg</string>
+    <string name="common_time_days_hours">%1$dg %2$dsa</string>
+    <string name="common_time_hours">%1$dsa</string>
+    <string name="common_time_minutes">%1$ddk</string>
+    <string name="common_time_left">%1$s kaldı</string>
+    <string name="common_time_left_to_answer">Yanıt için %1$s kaldı</string>
+
+    <!-- Days by name. -->
+    <string name="common_today">Bugün</string>
+    <string name="common_yesterday">Dün</string>
+    <string name="common_day_at_time">%1$s %2$s</string>
+    <string name="common_day_at_time_caps">%1$s %2$s</string>
+
+    <!-- A moment still to come. -->
+    <string name="common_when_today">bugün %1$s</string>
+    <string name="common_when_tomorrow">yarın %1$s</string>
+    <string name="common_when_day">%1$s günü %2$s</string>
+    <string name="common_when_time">saat %1$s</string>
+    <string name="common_when_today_short">bugün %1$s</string>
+    <string name="common_when_tomorrow_short">yarın %1$s</string>
+    <string name="common_when_day_short">%1$s %2$s</string>
+
+    <!-- The fixed reasons a member picks. -->
+    <string name="common_reason_no_review">Google Play\'de yorum yok</string>
+    <string name="common_reason_wrong_screenshot">Ekran görüntüsü başka bir şeye ait</string>
+    <string name="common_reason_text_differs">Metin Play\'dekiyle aynı değil</string>
+    <string name="common_reason_text_weak">Metin çok kısa veya konu dışı</string>
+    <string name="common_reason_wont_install">Play\'den yüklenmiyor</string>
+    <string name="common_reason_unavailable">Play, uygulamanın kullanılamadığını söylüyor</string>
+    <string name="common_reason_empty_link">Testçi bağlantısında hiçbir şey görünmüyor</string>
+    <string name="common_reason_old_android">Daha yeni bir Android sürümü gerekiyor</string>
+    <string name="common_reason_crashes">Açılırken çöküyor</string>
+    <string name="common_reason_sign_in">Giriş bilgileri çalışmıyor</string>
+    <string name="common_reason_freezes">Donuyor veya hiç yüklenmiyor</string>
+    <string name="common_reason_wrong_app">Listelenen uygulama bu değil</string>
+    <string name="common_reason_other">Başka bir şey</string>
+    <string name="common_reason_with_note">%1$s: %2$s</string>
+    <string name="common_reason_then">%1$s. %2$s</string>
+</resources>
