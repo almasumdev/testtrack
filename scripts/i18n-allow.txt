@@ -1,5 +1,6 @@
 # Text that stays in the Kotlin, in English, for `python scripts/i18n_check.py --literals`.
 # One per line: file (under the source root, * allowed) | literal exactly as written, or * | reason
+# Put a literal in double quotes to keep a space at either end of it.
 DebugNotifications.kt | * | only debug builds post these
 ui/DebugLooks.kt | * | debug screens
 ui/MeDebug.kt | * | debug rows on the You page
@@ -8,7 +9,11 @@ domain/EmulatorSigns.kt | * | names of emulator hardware, sent to the team
 viewmodel/VisitDockWindow.kt | Sign-in | the clipboard entry's own name, never shown
 * | TestTrack | the brand name, the same in every language
 domain/Words.kt | Words not installed | exception text nobody sees
-ui/CrewRecordModel.kt | Crew %02d | the server's own name for a crew, shown in English as the name it sends is
+domain/CrewName.kt | Crew %02d | the server's own name for a crew, kept as sent and said by crewShown
+domain/WirePhrases.kt | * | the exact phrases sent to and read from the server, shown through shownPhrase
+ui/CrewSignIn.kt | "Username: " | how a sign-in is written into the text the server keeps, and read back
+ui/CrewSignIn.kt | "Password: " | how a sign-in is written into the text the server keeps, and read back
+ui/CrewSignIn.kt | "Also: " | how a sign-in is written into the text the server keeps, and read back
 ui/EmulatorBlockScreen.kt | TestTrack says my phone is an emulator | subject of the support mail, which stays English for the team
 data/ChatNotifications.kt | $count new messages. | the server's own English, cut off the front of its body
 data/EmulatorGate.kt | This app does not run on emulators. | exception from the network client while the block screen covers the app
@@ -23,7 +28,6 @@ net/ApiAuth.kt | Sign-in could not be completed. Please try again. | exception t
 net/ApiAuth.kt | Account changed during sign-in | text of a cancellation nobody sees
 net/ApiFeatures.kt | X-TT-Features | request header
 net/ApiFeatures.kt | Date | response header
-net/ChatWire.kt | Crew bot | stand-in for the server's bot name, which is sent in English and shown as sent
 net/SessionBound.kt | The account changed | exception text nobody sees
 ui/SignInSheet.kt | Sample Dev | a made-up name in the debug preview of the invite card
 ui/AboutScreen.kt | Nurullah Al-Masum | a person's name
@@ -59,7 +63,6 @@ ui/CrewMissingInstalls.kt | Five missing, font 1.5 | a preview's name in Android
 ui/CrewMissingInstalls.kt | Lobby heading | a preview's name in Android Studio
 ui/CrewMissingInstalls.kt | Lobby heading, font 2 | a preview's name in Android Studio
 ui/CrewMissingInstalls.kt | Five missing, dark | a preview's name in Android Studio
-viewmodel/VolunteerViewModel.kt | Crew $number | stands in for the server's own crew name, which is shown as sent
 ui/ReviewModels.kt | General feedback on the app experience. | sent to the server and matched when read back
 ui/ReviewViewModel.kt | No review to keep it for | exception text nobody sees: the editor shows its own line
 viewmodel/ProofGate.kt | Review already sent | exception text nobody sees

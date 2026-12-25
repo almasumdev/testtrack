@@ -124,5 +124,11 @@ class ServerWordsTest {
     }
 
     @Test
+    fun a_name_the_server_gave_is_never_cut() {
+        assertEquals("Tania", firstWord("Tania Ahmed", ""))
+        assertEquals("Deleted account", firstWord("Deleted account", "name.deleted_account"))
+    }
+
+    @Test
     fun no_key_is_listed_twice() = assertEquals(serverAnswerLines.size + serverPushLines.size, lines.size)
 }

@@ -11,26 +11,22 @@ import com.eazyverse.testtrack.domain.tr
  * One link in the About page's community grid. A brand mark is a [logo] drawable that keeps its own
  * colours; the app's own site is a [vector] drawn in the accent ink. [tintWithInk] is for the one
  * brand mark that is a single colour (GitHub), drawn in the page's text ink so it reads on both
- * grounds. The label says only where the link goes; [use] is what people do there, said in the line
- * above the grid ([communityLine]).
+ * grounds. The label says only where the link goes; [use] is what people do there, which picks the
+ * line above the grid ([communityLine]).
  */
 data class CommunityLink(
     @DrawableRes val logo: Int?,
     val vector: ImageVector?,
     val label: String,
     val url: String,
-    /** What it is for, as it stands inside the line: "read the code". */
-    val use: String,
-    /** [use] where it opens the line: "Read the code". */
-    val useFirst: String,
+    val use: CommunityUse,
     val tintWithInk: Boolean = false,
 )
 
-/* Each link is made when asked for, so its words are the current language's. */
+/** What people do at a link. */
+enum class CommunityUse { ASK, NEWS, VISIT, CODE, VIDEOS }
 
-/** Every group's use, so two groups are said once. */
-private val askUse get() = tr(R.string.you_community_use_ask)
-private val askUseFirst get() = tr(R.string.you_community_use_ask_first)
+/* Each link is made when asked for, so its words are the current language's. */
 
 private val whatsappGroupLink
     get() =
@@ -39,8 +35,7 @@ private val whatsappGroupLink
             null,
             tr(R.string.you_community_whatsapp_group),
             WHATSAPP_GROUP,
-            askUse,
-            askUseFirst,
+            CommunityUse.ASK,
         )
 private val whatsappChannelLink
     get() =
@@ -49,11 +44,10 @@ private val whatsappChannelLink
             null,
             tr(R.string.you_community_whatsapp_channel),
             WHATSAPP_CHANNEL,
-            tr(R.string.you_community_use_news),
-            tr(R.string.you_community_use_news_first),
+            CommunityUse.NEWS,
         )
 private val telegramLink
-    get() = CommunityLink(R.drawable.ic_brand_telegram, null, "Telegram", TELEGRAM_GROUP, askUse, askUseFirst)
+    get() = CommunityLink(R.drawable.ic_brand_telegram, null, "Telegram", TELEGRAM_GROUP, CommunityUse.ASK)
 private val websiteLink
     get() =
         CommunityLink(
@@ -61,8 +55,7 @@ private val websiteLink
             Lucide.Globe,
             tr(R.string.you_community_website),
             APP_SITE,
-            tr(R.string.you_community_use_visit),
-            tr(R.string.you_community_use_visit_first),
+            CommunityUse.VISIT,
         )
 private val githubLink
     get() =
@@ -71,8 +64,7 @@ private val githubLink
             null,
             "GitHub",
             SOURCE_REPO,
-            tr(R.string.you_community_use_code),
-            tr(R.string.you_community_use_code_first),
+            CommunityUse.CODE,
             tintWithInk = true,
         )
 private val youtubeLink
@@ -82,8 +74,7 @@ private val youtubeLink
             null,
             "YouTube",
             YOUTUBE,
-            tr(R.string.you_community_use_videos),
-            tr(R.string.you_community_use_videos_first),
+            CommunityUse.VIDEOS,
         )
 
 /** Defined, but not in [COMMUNITY] yet. */
@@ -95,8 +86,7 @@ internal val FACEBOOK_LINK: CommunityLink
             null,
             tr(R.string.you_community_facebook_group),
             FACEBOOK_GROUP,
-            askUse,
-            askUseFirst,
+            CommunityUse.ASK,
         )
 
 /** The grid's links, in order. A link with no address yet is left out. */
@@ -107,21 +97,13 @@ internal val COMMUNITY: List<CommunityLink>
             .filter { it.url.isNotBlank() }
 
 /**
- * The line above the grid, made from the [links] shown, so it never promises one that is not there:
- * "Ask other members or read the code."
+ * The line above the grid, one whole sentence for what the [links] shown hold, so it never promises
+ * one that is not there. A link given an address later needs its sentence here: until then the line
+ * is empty, and CommunityLinksTest fails.
  */
-internal fun communityLine(links: List<CommunityLink>): String {
-    val told = links.distinctBy { it.use }
-    val uses = told.mapIndexed { i, link -> if (i == 0) link.useFirst else link.use }
-    return when (uses.size) {
-        0 -> ""
-        1 -> tr(R.string.you_community_line_one, uses[0])
-        2 -> tr(R.string.you_community_line_two, uses[0], uses[1])
-        else ->
-            tr(
-                R.string.you_community_line_more,
-                uses.dropLast(1).reduce { said, next -> tr(R.string.common_list_sep, said, next) },
-                uses.last(),
-            )
+internal fun communityLine(links: List<CommunityLink>): String =
+    if (links.mapTo(mutableSetOf()) { it.use } == setOf(CommunityUse.ASK, CommunityUse.CODE)) {
+        tr(R.string.you_community_line_ask_code)
+    } else {
+        ""
     }
-}

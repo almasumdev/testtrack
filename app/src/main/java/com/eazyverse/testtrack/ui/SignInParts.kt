@@ -8,12 +8,12 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Ticket
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -81,7 +82,7 @@ internal fun AccountRowFrame(content: @Composable RowScope.() -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .height(64.dp)
+            .heightIn(min = 64.dp)
             .tileFrame(fill = Tt.colors.sheet)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -113,7 +114,7 @@ internal fun AccountRow(
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                name ?: email,
+                (name ?: email).isolated(),
                 style = TextStyles.BodyLine,
                 fontWeight = FontWeight.SemiBold,
                 color = t.text,
@@ -122,7 +123,7 @@ internal fun AccountRow(
             )
             if (name != null) {
                 Text(
-                    email,
+                    email.isolated(),
                     style = TextStyles.SmallBody,
                     color = t.text4,
                     maxLines = 1,

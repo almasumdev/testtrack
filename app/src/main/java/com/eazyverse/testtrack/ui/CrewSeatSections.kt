@@ -24,7 +24,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -55,6 +54,7 @@ import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.Config
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
@@ -266,7 +266,7 @@ internal fun SeatAddressRow(info: String? = null) {
     ) {
         Column(Modifier.weight(1f)) {
             BasicText(
-                Config.GROUP_EMAIL,
+                Config.GROUP_EMAIL.isolated(),
                 style = AddressStyle.copy(color = t.accentInk),
                 maxLines = 1,
                 autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 15.sp, stepSize = 0.5.sp),

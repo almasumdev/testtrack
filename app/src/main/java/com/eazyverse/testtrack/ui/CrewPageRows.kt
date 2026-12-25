@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -127,7 +127,8 @@ internal fun RowPill(
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = ink,
-                    maxLines = 1,
+                    textAlign = if (labelLines(1) > 1) TextAlign.Center else null,
+                    maxLines = labelLines(1),
                 )
                 if (trailing != null) {
                     Spacer(Modifier.width(4.dp))
@@ -167,21 +168,13 @@ private fun SmallPillContent(
     }
 }
 
-/** "by Habib", with ", has a sign-in" after it when the app's sheet has one to copy. */
+/** A row's line about who owns the app: the whole sentence [line], with its owner and any counts. */
 @Composable
 internal fun ownerLine(
+    line: Int,
     owner: String,
-    signIn: Boolean,
-    tail: String = "",
-): AnnotatedString {
-    val marked = SpanStyle(color = Tt.colors.accentInk, fontWeight = FontWeight.SemiBold)
-    return when {
-        signIn && tail.isNotBlank() -> styled(R.string.lobby_owner_by_sign_in_state, owner, tail, b = marked)
-        signIn -> styled(R.string.lobby_owner_by_sign_in, owner, b = marked)
-        tail.isNotBlank() -> styled(R.string.lobby_owner_by_state, owner, tail)
-        else -> styled(R.string.lobby_owner_by, owner)
-    }
-}
+    vararg counts: Any,
+): AnnotatedString = styled(line, owner, *counts, b = SpanStyle(color = Tt.colors.accentInk, fontWeight = FontWeight.SemiBold))
 
 /** One row of a crew's page. [trailing] is the pill or the chip; the chevron always follows. */
 @Composable
@@ -207,7 +200,7 @@ internal fun CrewPageRow(
         onClick = if (out) null else onOpen,
         trailing = {
             trailing()
-            if (!out) Icon(Lucide.ChevronRight, null, Modifier.padding(start = 2.dp).size(18.dp), tint = Tt.colors.text4)
+            if (!out) Icon(Lucide.ChevronRight.mirrored(), null, Modifier.padding(start = 2.dp).size(18.dp), tint = Tt.colors.text4)
         },
     )
 }
@@ -247,9 +240,12 @@ internal fun InstallRow(
     val notPlay = installed && actions.sideloaded(seat.packageName)
     val line =
         ownerLine(
+            when {
+                notPlay && !seat.reported && seat.state != SeatState.CHECKING -> R.string.lobby_owner_by_not_from_play
+                seat.notes.isNotBlank() && !notPlay -> R.string.lobby_owner_by_sign_in
+                else -> R.string.lobby_owner_by
+            },
             seat.owner,
-            seat.notes.isNotBlank() && !notPlay,
-            if (notPlay && !seat.reported && seat.state != SeatState.CHECKING) tr(R.string.lobby_state_not_from_play) else "",
         )
     CrewPageRow(seat.packageName, seat.appName, line, icon = seat.icon, onOpen = {
         onSheet(RowSheet(seat, SheetKind.INSTALL))
@@ -273,18 +269,35 @@ internal fun AskedRow(
     val installed = actions.isInstalled(seat.packageName)
     // A Yes is for the Play copy alone.
     val notPlay = installed && actions.sideloaded(seat.packageName)
-    val tail =
+    // Only an app not on the phone says it has a sign-in, so the states of one that is have no such line.
+    val signIn = seat.notes.isNotBlank() && !installed
+    val line =
         when {
-            seat.myVote != null -> tr(R.string.lobby_state_votes, seat.yes, seat.no)
-            notPlay -> tr(R.string.lobby_state_not_from_play)
-            installed -> tr(R.string.lobby_state_on_phone)
-            seat.yes > 0 -> tr(R.string.lobby_state_yes_so_far, seat.yes)
-            else -> tr(R.string.lobby_state_nobody_answered)
+            seat.myVote != null ->
+                ownerLine(
+                    if (signIn) R.string.lobby_owner_by_sign_in_votes else R.string.lobby_owner_by_votes,
+                    seat.owner,
+                    seat.yes,
+                    seat.no,
+                )
+            notPlay -> ownerLine(R.string.lobby_owner_by_not_from_play, seat.owner)
+            installed -> ownerLine(R.string.lobby_owner_by_on_phone, seat.owner)
+            seat.yes > 0 ->
+                ownerLine(
+                    if (signIn) R.string.lobby_owner_by_sign_in_yes_so_far else R.string.lobby_owner_by_yes_so_far,
+                    seat.owner,
+                    seat.yes,
+                )
+            else ->
+                ownerLine(
+                    if (signIn) R.string.lobby_owner_by_sign_in_nobody_answered else R.string.lobby_owner_by_nobody_answered,
+                    seat.owner,
+                )
         }
     CrewPageRow(
         seat.packageName,
         seat.appName,
-        ownerLine(seat.owner, seat.notes.isNotBlank() && !installed, tail),
+        line,
         onOpen = { onSheet(RowSheet(seat, SheetKind.ASKED)) },
         icon = seat.icon,
     ) {

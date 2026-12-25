@@ -7,13 +7,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -33,7 +33,7 @@ internal fun CrewLobbyRow(
     val mine = crew.mine
     CrewCard(padding = PaddingValues(16.dp), onClick = onOpen) {
         CrewTileHeading(
-            crew.name,
+            crewShown(crew.name),
             if (crew.out) tr(R.string.lobby_chip_sent_back) else tr(R.string.lobby_row_count_in, crew.filled, CrewRules.SEATS),
             if (crew.out) Tone.BAD else null,
             trailing = headingChat(crew, showApp, onChat),

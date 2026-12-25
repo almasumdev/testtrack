@@ -10,8 +10,7 @@ import org.junit.Test
 class CommunityLinksTest {
     private val words = EnglishWords()
 
-    private fun link(use: String) =
-        CommunityLink(null, null, "", "https://example.com", use, useFirst = use.replaceFirstChar(Char::uppercase))
+    private fun link(use: CommunityUse) = CommunityLink(null, null, "", "https://example.com", use)
 
     @Test
     fun `only links with an address are shown`() {
@@ -22,8 +21,11 @@ class CommunityLinksTest {
     @Test
     fun `the line names what the shown links hold and nothing else`() {
         assertEquals("Ask other members or read the code.", communityLine(COMMUNITY))
-        assertEquals("Read the code.", communityLine(listOf(link("read the code"))))
-        assertEquals("Ask, listen, or read.", communityLine(listOf("ask", "ask", "listen", "read").map(::link)))
+        assertEquals(
+            "Ask other members or read the code.",
+            communityLine(listOf(CommunityUse.ASK, CommunityUse.ASK, CommunityUse.CODE).map(::link)),
+        )
+        assertEquals("", communityLine(listOf(link(CommunityUse.CODE))))
     }
 
     @Test

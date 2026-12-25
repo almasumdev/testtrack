@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +28,8 @@ import com.composables.icons.lucide.Rocket
 import com.composables.icons.lucide.Star
 import com.composables.icons.lucide.Ticket
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
+import com.eazyverse.testtrack.domain.serverCrewName
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -55,7 +56,7 @@ internal fun RecordTile(
     onPutIn: (() -> Unit)? = null,
 ) {
     CrewCard(padding = PaddingValues(16.dp), onClick = onOpen) {
-        CrewTileHeading(record.crewName.ifBlank { crewNameOf(record.crewNumber) }, recordDates(record))
+        CrewTileHeading(crewShown(record.crewName.ifBlank { serverCrewName(record.crewNumber) }), recordDates(record))
         Spacer(Modifier.height(10.dp))
         val (headline, tone) = recordHeadline(record)
         Text(headline, style = TextStyles.RowValue, color = tone.ink())

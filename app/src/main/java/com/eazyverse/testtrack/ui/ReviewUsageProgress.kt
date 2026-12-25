@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -33,6 +32,7 @@ import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
@@ -79,12 +79,14 @@ internal fun ReviewUsageProgress(job: ReviewJob) {
                 .drawBehind {
                     drawRect(t.track)
                     val filledWidth = size.width * progress
-                    clipRect(right = filledWidth) {
+                    val rtl = layoutDirection == LayoutDirection.Rtl
+                    clipRect(left = if (rtl) size.width - filledWidth else 0f, right = if (rtl) size.width else filledWidth) {
                         drawRect(fill)
                         // One gentle sheen when measured use increases; no looping loading effect.
                         if (sweep.value < 1f && filledWidth > 0f) {
                             val band = size.width * 0.35f
-                            val along = -band + (filledWidth + band) * sweep.value
+                            val run = -band + (filledWidth + band) * sweep.value
+                            val along = if (rtl) size.width - band - run else run
                             drawRect(
                                 Brush.linearGradient(
                                     listOf(t.bg.copy(alpha = 0f), t.bg.copy(alpha = 0.35f), t.bg.copy(alpha = 0f)),

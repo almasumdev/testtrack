@@ -6,8 +6,11 @@
 
     <!-- Buttons and plain words. -->
     <string name="common_try_again">Try again</string>
+    <!-- On a narrow tile button: at most 14 characters. -->
     <string name="common_retry">Retry</string>
+    <!-- On a narrow tile button: at most 14 characters. -->
     <string name="common_install">Install</string>
+    <!-- On a narrow tile button: at most 14 characters. -->
     <string name="common_open">Open</string>
     <string name="common_cancel">Cancel</string>
     <string name="common_remove">Remove</string>
@@ -15,6 +18,8 @@
     <string name="common_close">Close</string>
     <string name="common_back">Back</string>
     <string name="common_loading">Loading</string>
+    <!-- A crew that has only a number. %1$s is the number, such as 07. -->
+    <string name="crew_number">Crew %1$s</string>
 
     <!-- Counts. tix is the app's own credit and stays "tix". -->
     <plurals name="common_tix">
@@ -37,10 +42,6 @@
         <item quantity="one">%1$d crew</item>
         <item quantity="other">%1$d crews</item>
     </plurals>
-    <plurals name="common_members">
-        <item quantity="one">%1$d member</item>
-        <item quantity="other">%1$d members</item>
-    </plurals>
     <plurals name="common_reviews">
         <item quantity="one">%1$d review</item>
         <item quantity="other">%1$d reviews</item>
@@ -62,6 +63,11 @@
     <string name="common_date_weekday_month_day">EEE, MMM d</string>
     <string name="common_date_month_day_year">MMM d, yyyy</string>
     <string name="common_date_month_year">MMM yyyy</string>
+    <!-- The two ends of a range inside one month, "Oct 6 to 19": the first day and the last, joined by
+         cpage_record_dates_same_month or lobby_stint_dates_same_month. Either may carry the month.
+         Turkish says "6 – 19 Eki": from is "d" and to is "d MMM". -->
+    <string name="common_date_range_from">MMM d</string>
+    <string name="common_date_range_to">d</string>
     <string name="common_clock_12">h:mm a</string>
     <string name="common_clock_24">HH:mm</string>
 

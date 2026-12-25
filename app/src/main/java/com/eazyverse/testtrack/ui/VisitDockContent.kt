@@ -23,7 +23,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Alignment
@@ -45,6 +44,7 @@ import androidx.compose.ui.util.lerp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Minimize2
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
@@ -392,7 +392,7 @@ private fun OpenCard(
             Column(Modifier.weight(1f).padding(end = MinimiseRoom)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(DockItemGap)) {
                     Text(
-                        ui.app,
+                        ui.app.isolated(),
                         Modifier.weight(1f).alignByBaseline(),
                         style = MaterialTheme.typography.titleSmall,
                         color = t.text,
@@ -411,7 +411,7 @@ private fun OpenCard(
                 }
                 if (ui.phase == DockPhase.AWAY) {
                     Text(
-                        stringResource(R.string.dock_come_back_to, ui.app),
+                        tr(R.string.dock_come_back_to, ui.app),
                         style = TextStyles.DeveloperStyle,
                         color = t.text4,
                         maxLines = 1,

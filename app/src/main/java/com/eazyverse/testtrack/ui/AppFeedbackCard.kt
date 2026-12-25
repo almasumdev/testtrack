@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -34,6 +33,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Request
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
@@ -145,7 +145,7 @@ internal fun RequestCard(
                 style = if (compact) TextStyles.FeedbackTitleCompact else TextStyles.FeedbackTitle,
                 fontWeight = FontWeight.SemiBold,
                 color = t.text,
-                maxLines = 1,
+                maxLines = labelLines(1),
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.width(8.dp))

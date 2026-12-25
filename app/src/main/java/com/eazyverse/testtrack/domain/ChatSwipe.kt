@@ -7,7 +7,8 @@ import kotlin.math.exp
  * The swipe-to-reply gesture's arithmetic, Messenger's way: a message is dragged toward the middle
  * of the screen, follows the finger with growing resistance, and replies when let go past
  * [THRESHOLD]. Distances are in dp, and "toward" is the way the message moves: right for someone
- * else's (on the left), left for your own (on the right).
+ * else's (on the left), left for your own (on the right), and the other way about where the page
+ * runs right to left (rtl).
  */
 object ChatSwipe {
     /** How far the finger has to go for the reply to count. */
@@ -30,11 +31,18 @@ object ChatSwipe {
         SKIP,
     }
 
+    /** Which way a message moves toward the middle: 1 to the right, -1 to the left. */
+    fun sign(
+        mine: Boolean,
+        rtl: Boolean = false,
+    ): Float = if (mine != rtl) -1f else 1f
+
     /** The finger's distance toward the middle, from its sideways move [dx]: positive when the right way. */
     fun toward(
         dx: Float,
         mine: Boolean,
-    ): Float = if (mine) -dx else dx
+        rtl: Boolean = false,
+    ): Float = sign(mine, rtl) * dx
 
     /** Whether a touch that has moved [dx] across and [dy] down, past [slop], is a swipe, not ours yet or never. */
     fun start(
@@ -42,8 +50,9 @@ object ChatSwipe {
         dy: Float,
         slop: Float,
         mine: Boolean,
+        rtl: Boolean = false,
     ): Start {
-        val toward = toward(dx, mine)
+        val toward = toward(dx, mine, rtl)
         val up = abs(dy)
         return when {
             toward > slop && toward >= DOMINANCE * up -> Start.SWIPE

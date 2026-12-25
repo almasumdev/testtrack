@@ -65,7 +65,7 @@ internal fun crewRunAppState(
         kind == CrewRunAppKind.LEFT ->
             CrewRunAppState(
                 tr(R.string.run_tile_left),
-                Lucide.LogOut,
+                Lucide.LogOut.mirrored(),
                 does = if (outLongEnough(app.outAt)) RunAction.UNINSTALL else null,
                 run = { actions.onUninstall(app.packageName) },
                 explanation = tr(R.string.run_tile_left_why),

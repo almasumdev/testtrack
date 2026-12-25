@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,6 +20,7 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Flag
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -61,7 +61,7 @@ internal fun CrewRowSheet(
     PickerSheet(
         title = seat.appName,
         onDismiss = onDismiss,
-        subtitle = tr(R.string.run_sheet_by, seat.owner, crewName),
+        subtitle = tr(R.string.run_sheet_by, seat.owner, crewShown(crewName)),
         skipHalf = true,
         leading = { AppMark(seat.packageName, seat.appName, seat.icon, size = 44.dp) },
     ) { then ->

@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Crown
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
@@ -93,7 +93,7 @@ private fun RowScope.Step(
         Face(row, medal, face)
         Spacer(Modifier.height(9.dp))
         Text(
-            row.name,
+            row.name.isolated(),
             Modifier.padding(horizontal = 3.dp),
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,

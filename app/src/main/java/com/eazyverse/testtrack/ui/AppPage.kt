@@ -286,7 +286,7 @@ private fun AppPageHero(
                         if (liveBusy) tr(R.string.apps_checking_play) else tr(R.string.apps_its_live),
                         PillKind.SOFT,
                         busy = liveBusy,
-                        leading = Lucide.ArrowUpRight,
+                        leading = Lucide.ArrowUpRight.mirrored(),
                         size = PillSize.SMALL,
                         touchTarget = false,
                         onClick = onLive,
