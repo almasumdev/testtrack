@@ -32,7 +32,9 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.Users
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** Tonight across every run, using the existing eligibility rules and the shared list-tile frame. */
@@ -58,8 +60,13 @@ internal fun CrewRunSummary(
         Row(Modifier.fillMaxWidth().heightIn(min = 32.dp), verticalAlignment = Alignment.CenterVertically) {
             IconTile(Lucide.Moon, 32.dp, corner = 10.dp, glyph = 16.dp, tint = Tone.ACCENT.ink())
             Spacer(Modifier.width(9.dp))
-            Text("Tonight", Modifier.weight(1f), style = tileStyle(15f, 20f, FontWeight.SemiBold), color = Tt.colors.text)
-            InlineAction("Nightly guide", leading = Lucide.BookOpen) { guide = true }
+            Text(
+                tr(R.string.run_summary_tonight),
+                Modifier.weight(1f),
+                style = tileStyle(15f, 20f, FontWeight.SemiBold),
+                color = Tt.colors.text,
+            )
+            InlineAction(tr(R.string.run_summary_guide), leading = Lucide.BookOpen) { guide = true }
         }
         Spacer(Modifier.height(8.dp))
         if (left > 0 && going.isNotEmpty()) {
@@ -67,7 +74,7 @@ internal fun CrewRunSummary(
                 Column(Modifier.weight(1f)) {
                     Text("$left", style = tileStyle(48f, 50f, FontWeight.Medium), color = Tt.colors.text)
                     Spacer(Modifier.height(4.dp))
-                    Text("apps left tonight", style = TextStyles.PageLine, color = Tt.colors.text2)
+                    Text(trn(R.plurals.run_summary_left_caption, left), style = TextStyles.PageLine, color = Tt.colors.text2)
                 }
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
                     Row(verticalAlignment = Alignment.Bottom) {
@@ -75,17 +82,21 @@ internal fun CrewRunSummary(
                         Text(" / $total", style = tileStyle(17f, 26f, FontWeight.Normal), color = Tt.colors.text3)
                     }
                     Spacer(Modifier.height(7.dp))
-                    Text(if (reported) "completed" else "opened", style = TextStyles.PageLine, color = Tt.colors.text3)
+                    Text(
+                        tr(if (reported) R.string.run_summary_completed else R.string.run_summary_opened),
+                        style = TextStyles.PageLine,
+                        color = Tt.colors.text3,
+                    )
                 }
             }
         } else {
             Text(
                 when {
-                    finished -> "Your nights are done"
-                    out -> "Nothing more owed"
-                    left > 0 -> "$left ${pluralOf(left, "app")} left"
-                    total == 0 -> "Nothing owed tonight"
-                    else -> "You're done tonight"
+                    finished -> tr(R.string.run_nights_done)
+                    out -> tr(R.string.run_summary_nothing_more)
+                    left > 0 -> trn(R.plurals.run_summary_apps_left, left)
+                    total == 0 -> tr(R.string.run_summary_nothing_tonight)
+                    else -> tr(R.string.run_summary_done_tonight)
                 },
                 style = tileStyle(28f, 33f, FontWeight.SemiBold),
                 color = Tt.colors.text,
@@ -93,11 +104,14 @@ internal fun CrewRunSummary(
             Spacer(Modifier.height(6.dp))
             Text(
                 when {
-                    finished -> "The crew closes when every member finishes."
-                    out -> "Your app is no longer in these runs."
+                    finished -> tr(R.string.run_summary_closes)
+                    out -> tr(R.string.run_summary_out)
                     else ->
-                        "${going.size} ${pluralOf(going.size, "crew")}, " +
-                            "$nights ${pluralOf(nights, "night")} to go"
+                        tr(
+                            R.string.run_summary_crews_to_go,
+                            trn(R.plurals.common_crews, going.size),
+                            trn(R.plurals.common_nights, nights),
+                        )
                 },
                 style = TextStyles.PageLine,
                 color = Tt.colors.text3,
@@ -112,9 +126,9 @@ internal fun CrewRunSummary(
             ) {
                 val facts =
                     listOf(
-                        Lucide.Clock to "${CrewRules.OPEN_SECONDS}s per app",
-                        Lucide.Users to "${going.size} ${pluralOf(going.size, "crew")}",
-                        Lucide.Moon to "$nights ${pluralOf(nights, "night")} left",
+                        Lucide.Clock to tr(R.string.run_summary_per_app, CrewRules.OPEN_SECONDS),
+                        Lucide.Users to trn(R.plurals.common_crews, going.size),
+                        Lucide.Moon to trn(R.plurals.run_summary_nights_left, nights),
                     )
                 facts.forEach { (icon, label) ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -126,7 +140,7 @@ internal fun CrewRunSummary(
         }
         Spacer(Modifier.height(16.dp))
         Primary(
-            if (ready > 0) "Run all $ready" else "Run all",
+            if (ready > 0) trn(R.plurals.run_summary_run_all_ready, ready) else tr(R.string.run_summary_run_all),
             enabled = ready > 0,
             mark = rememberVectorPainter(Lucide.Play),
         ) { actions.onOpenAll(null) }
@@ -138,7 +152,7 @@ internal fun CrewRunSummary(
 @Composable
 private fun CrewNightlyGuide(onDismiss: () -> Unit) {
     PickerSheet(
-        title = "Nightly guide",
+        title = tr(R.string.run_summary_guide),
         onDismiss = onDismiss,
         leading = { IconTile(Lucide.BookOpen, 36.dp, corner = 12.dp, glyph = 18.dp, tint = Tone.ACCENT.ink()) },
         skipHalf = true,
@@ -150,19 +164,15 @@ private fun CrewNightlyGuide(onDismiss: () -> Unit) {
         ) {
             ReviewBullet(
                 body =
-                    "Open each app for ${CrewRules.OPEN_SECONDS} seconds. " +
-                        "It needs at least ${CrewRules.VISIT_SECONDS} seconds in front and a picture to count.",
-                highlights = listOf("${CrewRules.OPEN_SECONDS} seconds", "${CrewRules.VISIT_SECONDS} seconds", "a picture"),
+                    strong(
+                        R.string.run_guide_open,
+                        trn(R.plurals.run_guide_seconds, CrewRules.OPEN_SECONDS),
+                        trn(R.plurals.run_guide_seconds, CrewRules.VISIT_SECONDS),
+                    ),
             )
-            ReviewBullet(
-                body = "Install from Google Play, allow usage access, and approve screen sharing for the round.",
-                highlights = listOf("Google Play", "usage access", "screen sharing"),
-            )
-            ReviewBullet(
-                body = "Finish tonight's owed apps before your local midnight. Pending pictures retry automatically.",
-                highlights = listOf("your local midnight"),
-            )
-            Secondary("Done", Modifier.fillMaxWidth()) { close {} }
+            ReviewBullet(body = strong(R.string.run_guide_setup))
+            ReviewBullet(body = strong(R.string.run_guide_midnight))
+            Secondary(tr(R.string.run_guide_done), Modifier.fillMaxWidth()) { close {} }
             Spacer(Modifier.height(8.dp))
         }
     }

@@ -1,7 +1,10 @@
 package com.eazyverse.testtrack.viewmodel
 
 import android.content.Context
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.InstalledApps
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ReportWithdrawal
@@ -32,7 +35,7 @@ fun CrewViewModel.vote(
     // A yes counts only for the copy Google Play installed, so the phone is read again at the tap.
     if (installed && !InstalledApps.read(context, seat.packageName).fromPlay) {
         InstalledApps.refresh(context)
-        throw ApiError(400, "play_install", "Install ${seat.appName} from Google Play first. A copy from anywhere else doesn't count.")
+        throw ApiError(400, "play_install", tr(R.string.run_vote_play_first, seat.appName))
     }
     Api.vote(seat.id, installed, reason)
 }
@@ -75,7 +78,7 @@ fun CrewViewModel.withdrawReport(
         when (answer) {
             is ReportWithdrawal.Done -> Unit
             is ReportWithdrawal.Refused -> say(answer.line)
-            ReportWithdrawal.Unavailable -> say("Withdrawing a report isn't available yet.")
+            ReportWithdrawal.Unavailable -> say(tr(R.string.run_withdraw_unavailable))
         }
     },
 ) { Api.withdrawReport(seatId) }
@@ -95,11 +98,9 @@ fun CrewViewModel.leave(
     holdTillRead = true,
     onDone = {
         // The row goes by itself, so only what it cannot show is said: tix coming back.
-        when {
-            seat.charged == 0 -> Unit
-            seat.charged > 0 -> say("${seat.appName} taken out. Your ${seat.charged} tix are back.", SnackTone.DONE)
-            else -> say("${seat.appName} taken out. Your ${CrewRules.SEAT_COST} tix are back.", SnackTone.DONE)
-        }
+        // A charge the server did not say (below zero) is the usual price of a seat.
+        val back = if (seat.charged > 0) seat.charged else CrewRules.SEAT_COST
+        if (seat.charged != 0) say(trn(R.plurals.run_taken_out, back, seat.appName, back), SnackTone.DONE)
         MyAppsChanged.tell()
     },
 ) { Api.withdraw(seat.id) }

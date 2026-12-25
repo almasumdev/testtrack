@@ -9,9 +9,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.CloudUpload
@@ -19,6 +18,8 @@ import com.composables.icons.lucide.Flag
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageCircle
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.FeedbackUpload
 
@@ -79,7 +80,11 @@ internal fun CrewRunAppTile(
                 },
             trailing =
                 if (reports && !largeText) {
-                    { InlineAction("Report", leading = Lucide.Flag, enabled = !app.reported) { actions.onReport(seat) } }
+                    {
+                        InlineAction(tr(R.string.run_action_report), leading = Lucide.Flag, enabled = !app.reported) {
+                            actions.onReport(seat)
+                        }
+                    }
                 } else {
                     null
                 },
@@ -89,7 +94,7 @@ internal fun CrewRunAppTile(
         )
         if (reports && largeText) {
             InlineAction(
-                "Report",
+                tr(R.string.run_action_report),
                 Modifier.align(Alignment.End),
                 leading = Lucide.Flag,
                 enabled = !app.reported,
@@ -150,11 +155,11 @@ private fun FeedbackButton(
     actions: CrewActions,
 ) {
     when {
-        upload == null -> InlineAction("Write", enabled = actions.busySeat != app.id) { actions.onFeedback(app) }
-        upload.failed -> InlineAction("Retry") { actions.onRetryFeedback(app) }
+        upload == null -> InlineAction(tr(R.string.run_action_write), enabled = actions.busySeat != app.id) { actions.onFeedback(app) }
+        upload.failed -> InlineAction(tr(R.string.common_retry)) { actions.onRetryFeedback(app) }
         // Nothing to tap, but the line keeps the height the button gave it, so the tile never jumps.
         upload.sent -> Spacer(Modifier.height(48.dp))
-        else -> InlineAction("Write", busy = true) {}
+        else -> InlineAction(tr(R.string.run_action_write), busy = true) {}
     }
 }
 
@@ -182,18 +187,14 @@ private fun FeedbackLabel(
             }
         Icon(icon, null, Modifier.size(14.dp), tint = ink)
         Spacer(Modifier.width(7.dp))
+        val quiet = SpanStyle(color = Tt.colors.text3)
         Text(
-            buildAnnotatedString {
-                when {
-                    failed -> append("Picture not sent")
-                    sent -> append("Feedback sent")
-                    upload != null -> append("Uploading picture")
-                    app.feedbackLate -> append("Private feedback overdue")
-                    else -> {
-                        append("Private feedback ")
-                        withStyle(SpanStyle(color = Tt.colors.text3)) { append("by night ${app.feedbackDueDay}") }
-                    }
-                }
+            when {
+                failed -> AnnotatedString(tr(R.string.run_tile_picture_not_sent))
+                sent -> AnnotatedString(tr(R.string.run_tile_feedback_sent))
+                upload != null -> AnnotatedString(tr(R.string.run_tile_uploading_picture))
+                app.feedbackLate -> AnnotatedString(tr(R.string.run_tile_private_overdue))
+                else -> styled(R.string.run_tile_private_by, app.feedbackDueDay, b = quiet)
             },
             style = TextStyles.SmallNote,
             color = ink,

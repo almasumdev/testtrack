@@ -5,6 +5,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.crewPictures
@@ -137,7 +139,7 @@ class CrewPicturesViewModel : ViewModel() {
                 failed = if (refused == null) e.message else null
             } catch (_: Exception) {
                 refused = null
-                failed = "We could not reach TestTrack. Check your connection."
+                failed = tr(R.string.run_pictures_unreachable)
             } finally {
                 loading = false
             }

@@ -3,8 +3,10 @@ package com.eazyverse.testtrack.viewmodel
 import android.app.Activity
 import android.content.Context
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.UsageRepo
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.CrewApp
 import com.eazyverse.testtrack.ui.CrewViewModel
 import com.eazyverse.testtrack.ui.DebugLooks
@@ -66,7 +68,7 @@ private fun CrewViewModel.round(
         return
     }
     if (apps.any { it.packageName.isBlank() }) {
-        say("${first.label} can't open from here. Use your phone's app list.")
+        say(tr(R.string.run_round_cant_open, first.label))
         return
     }
     // Asked at the first app somebody opens: without it the phone reads no time in the app,

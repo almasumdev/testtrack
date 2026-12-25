@@ -15,6 +15,7 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.clockInSentence
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -62,12 +63,12 @@ internal fun PictureThumb(
             .size(width, width * 4 / 3)
             .clip(shape)
             .border(if (byHand) 2.dp else 1.dp, if (byHand) Tt.colors.warn else Tt.colors.glassBorder, shape)
-            .clickable(onClickLabel = "Open the picture", onClick = onClick),
+            .clickable(onClickLabel = tr(R.string.run_picture_open), onClick = onClick),
     ) { Picture(ref) }
 }
 
 /** "Night 4, Sofia Alvarez", over [picture] whole in [PictureViewer]. */
-internal fun nightTitle(picture: NightPicture): String = "Night ${picture.day}, ${picture.who}"
+internal fun nightTitle(picture: NightPicture): String = tr(R.string.run_picture_title, picture.day, picture.who)
 
 /**
  * What [picture] proves, under it whole: when the app was opened, for how long, and who took it.
@@ -81,12 +82,13 @@ internal fun nightProves(
     val at = pictureTime(picture.at, hour24)
     val opened =
         when {
-            at != null && seconds > 0 -> "Opened ${picture.app} at $at, $seconds seconds in the app."
-            at != null -> "Opened ${picture.app} at $at."
-            seconds > 0 -> "Opened ${picture.app}, $seconds seconds in the app."
-            else -> "Opened ${picture.app}."
+            at != null && seconds > 0 -> trn(R.plurals.run_picture_opened_at_for, seconds, picture.app, at, seconds)
+            at != null -> tr(R.string.run_picture_opened_at, picture.app, at)
+            seconds > 0 -> trn(R.plurals.run_picture_opened_for, seconds, picture.app, seconds)
+            else -> tr(R.string.run_picture_opened, picture.app)
         }
-    return tr(R.string.common_join_sentences, opened, if (picture.byHand) "Picked by hand." else "Taken by TestTrack.")
+    val taker = if (picture.byHand) R.string.run_picture_by_hand else R.string.run_picture_by_app
+    return tr(R.string.common_join_sentences, opened, tr(taker))
 }
 
 /** "9:14 pm" (or "21:14") as a sentence says it, in this phone's own time, or null if it did not come. */

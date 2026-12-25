@@ -6,16 +6,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageCircle
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.TriangleAlert
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** Compact actionable updates, outside tonight's progress and start button. */
@@ -36,16 +36,16 @@ internal fun CrewRunUpdates(
 
     if (risky.isNotEmpty() || installs.isNotEmpty() || pictures || attention != null) {
         Column {
-            CrewHeading("Updates")
+            CrewHeading(tr(R.string.run_updates_heading))
             Column(Modifier.padding(horizontal = Gutter), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (risky.isNotEmpty()) MissedNightCard(risky, onOpenCrew)
                 if (installs.isNotEmpty()) {
                     CrewCard(padding = CrewUpdatePadding) {
                         StatusLine(
                             Lucide.Download,
-                            "${installs.size} ${pluralOf(installs.size, "app")} to install",
-                            note = AnnotatedString(if (installs.size == 1) "Get the Google Play copy" else "Get the Google Play copies"),
-                        ) { InlineAction("View") { installsOpen = true } }
+                            trn(R.plurals.run_updates_to_install, installs.size),
+                            note = AnnotatedString(trn(R.plurals.run_updates_get_copy, installs.size)),
+                        ) { InlineAction(tr(R.string.run_updates_view)) { installsOpen = true } }
                     }
                 }
                 if (pictures) CrewRunPictureUpdates(apps, actions)
@@ -60,7 +60,7 @@ internal fun CrewRunUpdates(
                             note.title,
                             tone = Tone.WARN,
                             info = note.explanation,
-                        ) { InlineAction("View") { attentionOpen = true } }
+                        ) { InlineAction(tr(R.string.run_updates_view)) { attentionOpen = true } }
                     }
                 }
             }
@@ -84,16 +84,17 @@ private fun MissedNightCard(
             if (index > 0) Spacer(Modifier.height(12.dp))
             StatusLine(
                 Lucide.TriangleAlert,
-                if (risky.size == 1) "Missed yesterday" else "Missed yesterday in ${crew.name}",
+                if (risky.size == 1) tr(R.string.run_updates_missed) else tr(R.string.run_updates_missed_in, crew.name),
                 tone = Tone.WARN,
+                // With one crew the heading does not name it, so this line does.
                 note =
-                    buildAnnotatedString {
-                        append("${crew.owed} ${pluralOf(crew.owed, "app")} left ")
-                        if (risky.size == 1) append("in ${crew.name} ")
-                        withStyle(deadline) { append("before midnight") }
+                    if (risky.size == 1) {
+                        styledN(R.plurals.run_updates_left_in, crew.owed, crew.owed, crew.name, b = deadline)
+                    } else {
+                        styledN(R.plurals.run_updates_left, crew.owed, b = deadline)
                     },
-                info = "Miss tonight too and your app leaves this crew. Finish all owed apps before your local midnight.",
-            ) { InlineAction("View crew") { onOpenCrew(crew.id) } }
+                info = tr(R.string.common_join_sentences, tr(R.string.run_miss_tonight_too), tr(R.string.run_updates_finish)),
+            ) { InlineAction(tr(R.string.run_view_crew)) { onOpenCrew(crew.id) } }
         }
     }
 }

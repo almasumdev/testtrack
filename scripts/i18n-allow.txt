@@ -48,3 +48,14 @@ ui/StudioLinks.kt | TestTrack ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION
 ui/StudioLinks.kt | Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n | support mail body, read by the team
 ui/StudioLinks.kt | \nRating tapped: $it/5 | support mail body, read by the team
 ui/StudioLinks.kt | TestTrack feedback | the subject of a mail the team reads and sorts by
+ui/CrewMissingInstalls.kt | Pocket Budget | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Morning Pages | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Trail Notes | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Quiet Timer | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Word Ladder | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Owner $i | made-up data for the Android Studio previews
+ui/CrewMissingInstalls.kt | Two missing, 360dp | a preview's name in Android Studio
+ui/CrewMissingInstalls.kt | Five missing, font 1.5 | a preview's name in Android Studio
+ui/CrewMissingInstalls.kt | Lobby heading | a preview's name in Android Studio
+ui/CrewMissingInstalls.kt | Lobby heading, font 2 | a preview's name in Android Studio
+ui/CrewMissingInstalls.kt | Five missing, dark | a preview's name in Android Studio

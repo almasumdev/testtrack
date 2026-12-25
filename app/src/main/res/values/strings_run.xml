@@ -1,4 +1,487 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- P8: a crew's run tonight. Keys start with run_. -->
+<!-- P8: a crew's run tonight. Keys start with run_.
+
+     A "crew" is a group of members who open each other's apps every night for two weeks. A "run" is
+     those two weeks. A "picture" or "screenshot" is what TestTrack takes while an app is open, to show
+     it was opened. "tix" is the app's own credit and stays "tix".
+
+     Buttons on an app's tile are narrow: at most 14 characters. The same tiles also use
+     common_install, common_open and common_retry, under the same limit. -->
 <resources>
+    <!-- Buttons on an app's tile, in the run and in its sheets. -->
+    <!-- Button: get the app's newer version. At most 14 characters. -->
+    <string name="run_action_update">Update</string>
+    <!-- Button: remove from the phone an app that left the run. At most 14 characters. -->
+    <string name="run_action_uninstall">Uninstall</string>
+    <!-- Button: take back your report of an app. At most 14 characters. -->
+    <string name="run_action_withdraw">Withdraw</string>
+    <!-- Button: write private feedback on Google Play. At most 14 characters. -->
+    <string name="run_action_write">Write</string>
+    <!-- Button: add the missing screenshot. At most 14 characters. -->
+    <string name="run_action_add_screenshot">Add screenshot</string>
+    <!-- Button at the top of a tile: report a problem with the app. At most 12 characters. -->
+    <string name="run_action_report">Report</string>
+
+    <!-- The status line on an app's tile, beside its button. Keep the short ones under 30 characters. -->
+    <!-- The app was taken out of the run. -->
+    <string name="run_tile_left">Left the run</string>
+    <string name="run_tile_left_why">You no longer need to test this app.</string>
+    <string name="run_tile_reported_not_installed">Reported, not installed</string>
+    <!-- "Play copy": the app as installed by Google Play. -->
+    <string name="run_tile_reported_needs_play">Reported, needs the Play copy</string>
+    <string name="run_tile_reported_needs_update">Reported, needs an update</string>
+    <string name="run_tile_reported_tonight">Reported for tonight</string>
+    <string name="run_tile_play_required">Play copy required</string>
+    <string name="run_tile_not_installed">Not installed</string>
+    <string name="run_tile_outside_play">This copy was installed outside Google Play. Install the Play copy to count your tests.</string>
+    <string name="run_tile_update_required">Update required</string>
+    <string name="run_tile_update_available">Update available</string>
+    <!-- The screenshot has not reached the server for hours. -->
+    <string name="run_tile_upload_waiting">Upload waiting</string>
+    <string name="run_tile_upload_failed">Upload failed</string>
+    <string name="run_tile_uploading_shot">Uploading screenshot</string>
+    <string name="run_tile_upload_late_why">Your screenshot is saved on this phone and has waited over 3 hours. Retry the upload to finish this test.</string>
+    <!-- A sentence with the reason it failed may follow this one. -->
+    <string name="run_tile_upload_failed_why">Your screenshot is saved on this phone. Retry to finish this test.</string>
+    <string name="run_tile_upload_going_why">This test will count once the upload finishes.</string>
+    <string name="run_tile_shot_needed">Screenshot needed</string>
+    <!-- Also shown under "Screenshot missing", where run_shots_retake_or_saved follows it. -->
+    <string name="run_shot_saved_why">Your app time is saved. Add an app screenshot to count this test.</string>
+    <string name="run_tile_opened">Opened tonight</string>
+    <string name="run_tile_optional">Optional tonight</string>
+    <string name="run_tile_ready">Ready to test</string>
+    <string name="run_tile_feedback_overdue">Feedback overdue</string>
+    <string name="run_tile_feedback_why">Give private feedback on Google Play before testing can count.</string>
+    <string name="run_tile_feedback_sent">Feedback sent</string>
+    <string name="run_tile_picture_not_sent">Picture not sent</string>
+    <string name="run_tile_picture_retry_why">Your feedback picture is saved on this phone. Retry to send it.</string>
+    <string name="run_tile_uploading_picture">Uploading picture</string>
+    <string name="run_tile_private_overdue">Private feedback overdue</string>
+    <!-- %1$d is the night of the run it is due by. The part in [b]..[/b] is drawn quieter. -->
+    <string name="run_tile_private_by">Private feedback [b]by night %1$d[/b]</string>
+
+    <!-- The row of small app icons, read out by TalkBack. Each %s is one of the four counts below. -->
+    <string name="run_icons_said">Tonight\'s apps: %1$s, %2$s, %3$s.</string>
+    <!-- The same when some apps were taken out of the run: the fourth is run_icons_out. -->
+    <string name="run_icons_said_out">Tonight\'s apps: %1$s, %2$s, %3$s, %4$s.</string>
+    <!-- How many apps were opened tonight. -->
+    <plurals name="run_icons_opened">
+        <item quantity="one">%1$d opened</item>
+        <item quantity="other">%1$d opened</item>
+    </plurals>
+    <!-- How many apps were reported tonight. -->
+    <plurals name="run_icons_reported">
+        <item quantity="one">%1$d reported</item>
+        <item quantity="other">%1$d reported</item>
+    </plurals>
+    <!-- How many apps are still to open tonight. -->
+    <plurals name="run_icons_left">
+        <item quantity="one">%1$d left</item>
+        <item quantity="other">%1$d left</item>
+    </plurals>
+    <!-- How many apps are out of the run. -->
+    <plurals name="run_icons_out">
+        <item quantity="one">%1$d out</item>
+        <item quantity="other">%1$d out</item>
+    </plurals>
+
+    <!-- A newer version of an app is out, said in the app\'s sheet and on its tile. %1$s is the owner\'s
+         name. -->
+    <!-- %2$s is the version number. -->
+    <string name="run_update_named_now">%1$s put out version %2$s. Opening the old copy no longer counts, so update it before you open it.</string>
+    <string name="run_update_new_now">%1$s put out a new version. Opening the old copy no longer counts, so update it before you open it.</string>
+    <!-- %2$s is the version number, %3$s a time such as "6:40 PM" or "tomorrow 6:40 PM". -->
+    <string name="run_update_named_until">%1$s put out version %2$s. Your copy still counts until %3$s. After that, only the new one does.</string>
+    <!-- %2$s is a time such as "6:40 PM" or "tomorrow 6:40 PM". -->
+    <string name="run_update_new_until">%1$s put out a new version. Your copy still counts until %2$s. After that, only the new one does.</string>
+
+    <!-- Used in more than one place below. -->
+    <!-- Button that opens the crew\'s page. At most 14 characters. -->
+    <string name="run_view_crew">View crew</string>
+    <!-- Button: open this app. %1$s is the app\'s name. -->
+    <string name="run_open_app">Open %1$s</string>
+    <string name="run_nights_done">Your nights are done</string>
+    <string name="run_miss_tonight_too">Miss tonight too and your app leaves this crew.</string>
+    <string name="run_no_need_tonight">You don\'t have to open it tonight.</string>
+    <!-- What a volunteer has earned so far. -->
+    <plurals name="run_tix_earned">
+        <item quantity="one">%1$d tix earned</item>
+        <item quantity="other">%1$d tix earned</item>
+    </plurals>
+
+    <!-- Run tab, the top card about tonight. -->
+    <string name="run_summary_tonight">Tonight</string>
+    <!-- Small button on the card, and the title of the sheet it opens. At most 16 characters on the button. -->
+    <string name="run_summary_guide">Nightly guide</string>
+    <!-- Under a big number, which is shown on its own above these words. -->
+    <plurals name="run_summary_left_caption">
+        <item quantity="one">apps left tonight</item>
+        <item quantity="other">apps left tonight</item>
+    </plurals>
+    <!-- Under "3 / 9": done, counting reported apps too. One short word. -->
+    <string name="run_summary_completed">completed</string>
+    <!-- Under "3 / 9": apps opened. One short word. -->
+    <string name="run_summary_opened">opened</string>
+    <string name="run_summary_nothing_more">Nothing more owed</string>
+    <plurals name="run_summary_apps_left">
+        <item quantity="one">%1$d app left</item>
+        <item quantity="other">%1$d apps left</item>
+    </plurals>
+    <string name="run_summary_nothing_tonight">Nothing owed tonight</string>
+    <string name="run_summary_done_tonight">You\'re done tonight</string>
+    <string name="run_summary_closes">The crew closes when every member finishes.</string>
+    <string name="run_summary_out">Your app is no longer in these runs.</string>
+    <!-- %1$s is a count of crews such as "2 crews", %2$s of nights such as "5 nights". -->
+    <string name="run_summary_crews_to_go">%1$s, %2$s to go</string>
+    <!-- Small fact with a clock icon. %1$d is seconds, s is the short unit. Keep short. -->
+    <string name="run_summary_per_app">%1$ds per app</string>
+    <!-- Small fact with a moon icon. Keep short. -->
+    <plurals name="run_summary_nights_left">
+        <item quantity="one">%1$d night left</item>
+        <item quantity="other">%1$d nights left</item>
+    </plurals>
+    <!-- Main button: open every app, one after another. -->
+    <string name="run_summary_run_all">Run all</string>
+    <!-- The same with how many apps are ready. -->
+    <plurals name="run_summary_run_all_ready">
+        <item quantity="one">Run all %1$d</item>
+        <item quantity="other">Run all %1$d</item>
+    </plurals>
+
+    <!-- The "Nightly guide" sheet. The words in [b]..[/b] are bold. -->
+    <!-- %1$s and %2$s are lengths of time from run_guide_seconds. -->
+    <string name="run_guide_open">Open each app for [b]%1$s[/b]. It needs at least [b]%2$s[/b] in front and [b]a picture[/b] to count.</string>
+    <plurals name="run_guide_seconds">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <string name="run_guide_setup">Install from [b]Google Play[/b], allow [b]usage access[/b], and approve [b]screen sharing[/b] for the round.</string>
+    <string name="run_guide_midnight">Finish tonight\'s owed apps before [b]your local midnight[/b]. Pending pictures retry automatically.</string>
+    <!-- Button that closes the sheet. -->
+    <string name="run_guide_done">Done</string>
+
+    <!-- Run tab, the "Updates" section under the top card. -->
+    <string name="run_updates_heading">Updates</string>
+    <plurals name="run_updates_to_install">
+        <item quantity="one">%1$d app to install</item>
+        <item quantity="other">%1$d apps to install</item>
+    </plurals>
+    <!-- Under the line above, without the number. -->
+    <plurals name="run_updates_get_copy">
+        <item quantity="one">Get the Google Play copy</item>
+        <item quantity="other">Get the Google Play copies</item>
+    </plurals>
+    <!-- Button that opens the list. At most 14 characters. -->
+    <string name="run_updates_view">View</string>
+    <string name="run_updates_missed">Missed yesterday</string>
+    <!-- %1$s is the crew\'s name. -->
+    <string name="run_updates_missed_in">Missed yesterday in %1$s</string>
+    <!-- How many apps are still to open. The words in [b]..[/b] stand out. -->
+    <plurals name="run_updates_left">
+        <item quantity="one">%1$d app left [b]before midnight[/b]</item>
+        <item quantity="other">%1$d apps left [b]before midnight[/b]</item>
+    </plurals>
+    <!-- The same naming the crew: %2$s is its name. -->
+    <plurals name="run_updates_left_in">
+        <item quantity="one">%1$d app left in %2$s [b]before midnight[/b]</item>
+        <item quantity="other">%1$d apps left in %2$s [b]before midnight[/b]</item>
+    </plurals>
+    <!-- Follows run_miss_tonight_too. -->
+    <string name="run_updates_finish">Finish all owed apps before your local midnight.</string>
+
+    <!-- Screenshots that are missing or not sent yet, under "Updates". -->
+    <string name="run_shots_missing">Screenshot missing</string>
+    <!-- %1$s is the app\'s name. -->
+    <string name="run_shots_time_saved">Test time saved for %1$s</string>
+    <string name="run_shots_retake_or_saved">You can retake it or use a saved screenshot.</string>
+    <!-- Button: add the screenshot. At most 12 characters. -->
+    <string name="run_shots_add">Add</string>
+    <string name="run_shots_waiting">Upload waiting over 3 hours</string>
+    <plurals name="run_shots_failed">
+        <item quantity="one">%1$d upload failed</item>
+        <item quantity="other">%1$d uploads failed</item>
+    </plurals>
+    <plurals name="run_shots_uploading">
+        <item quantity="one">Uploading %1$d screenshot</item>
+        <item quantity="other">Uploading %1$d screenshots</item>
+    </plurals>
+    <plurals name="run_shots_saved">
+        <item quantity="one">%1$d screenshot saved on this phone</item>
+        <item quantity="other">%1$d screenshots saved on this phone</item>
+    </plurals>
+    <!-- A sentence with the reason it failed may follow this one. -->
+    <string name="run_shots_late_why">These screenshots have waited over 3 hours. Tests count once uploads finish. Check your connection and retry.</string>
+    <!-- A sentence with the reason it failed follows this one. -->
+    <string name="run_shots_failed_why">Your screenshots are saved on this phone. Retry to finish the tests.</string>
+    <!-- While screenshots are going up. -->
+    <plurals name="run_shots_counts_once">
+        <item quantity="one">It counts once the screenshot is sent. Check you\'re online.</item>
+        <item quantity="other">They count once the screenshots are sent. Check you\'re online.</item>
+    </plurals>
+
+    <!-- Dialog for adding a missing screenshot. -->
+    <string name="run_choice_title">Add a screenshot</string>
+    <string name="run_choice_body">Your time is saved. Add one so this test counts.</string>
+    <!-- Button: open the app again and take a new screenshot. -->
+    <string name="run_choice_retake">Retake</string>
+    <!-- Button: pick a screenshot already on the phone. -->
+    <string name="run_choice_use_saved">Use saved</string>
+
+    <!-- Apps that "Run all" leaves out: the line under "Updates" and the sheet its View button opens. -->
+    <plurals name="run_attention_feedback">
+        <item quantity="one">%1$d app needs feedback</item>
+        <item quantity="other">%1$d apps need feedback</item>
+    </plurals>
+    <plurals name="run_attention_update">
+        <item quantity="one">%1$d app needs an update</item>
+        <item quantity="other">%1$d apps need an update</item>
+    </plurals>
+    <plurals name="run_attention_mixed">
+        <item quantity="one">%1$d app needs attention</item>
+        <item quantity="other">%1$d apps need attention</item>
+    </plurals>
+    <string name="run_attention_feedback_why">Give private feedback on Google Play for these apps before their tests can count.</string>
+    <string name="run_attention_update_why">The installed copies are older than the required versions. Update from Google Play before testing.</string>
+    <string name="run_attention_mixed_why">Some apps need private feedback; others need a Google Play update. View the list for each action.</string>
+    <!-- Sheet titles. -->
+    <string name="run_attention_feedback_title">Apps needing feedback</string>
+    <string name="run_attention_update_title">Apps to update</string>
+    <string name="run_attention_mixed_title">Apps needing attention</string>
+    <!-- In the sheet once nothing is left in it. -->
+    <string name="run_attention_ready">These apps are ready for testing.</string>
+
+    <!-- The sheet listing apps to install. -->
+    <string name="run_installs_title">Apps to install</string>
+    <string name="run_installs_ready">All these apps are ready. You can continue tonight\'s testing.</string>
+    <!-- Under an app\'s name: it is on the phone, but not from Google Play. -->
+    <string name="run_installs_get_play">Install the Google Play copy</string>
+    <string name="run_installs_missing">Not on your phone yet</string>
+
+    <!-- A crew\'s card in the list of runs. -->
+    <!-- %1$d is tonight\'s night, %2$d how many the run has. -->
+    <string name="run_row_night">Night %1$d of %2$d</string>
+    <!-- A volunteer whose spot ended. -->
+    <string name="run_row_out">You\'re out</string>
+    <!-- %1$s is a time left such as "5h 30m". -->
+    <string name="run_row_starts_in">Starts in %1$s</string>
+    <string name="run_row_starts_any_moment">Starts in any moment</string>
+    <string name="run_row_app_out">Your app is out</string>
+    <string name="run_row_done_tonight">Done for tonight</string>
+    <plurals name="run_row_apps_left">
+        <item quantity="one">%1$d app left tonight</item>
+        <item quantity="other">%1$d apps left tonight</item>
+    </plurals>
+    <!-- %1$d members of %2$d opened your app tonight. -->
+    <plurals name="run_row_opened_yours">
+        <item quantity="one">%1$d of %2$d opened yours</item>
+        <item quantity="other">%1$d of %2$d opened yours</item>
+    </plurals>
+    <string name="run_row_missed">Missed yesterday. Finish tonight to keep your app in.</string>
+
+    <!-- A crew\'s page, the big card at the top about tonight. -->
+    <string name="run_hero_was_last">That was the last night.</string>
+    <!-- %1$d is the next day\'s number. -->
+    <string name="run_hero_day_begins">Day %1$d begins at midnight, your time.</string>
+    <string name="run_hero_nothing_tonight">Nothing to open tonight.</string>
+    <string name="run_hero_no_misses">No missed days.</string>
+    <string name="run_hero_owe_nothing">You don\'t owe anything tonight, so you can\'t miss it.</string>
+    <plurals name="run_hero_all_opened">
+        <item quantity="one">All %1$d opened.</item>
+        <item quantity="other">All %1$d opened.</item>
+    </plurals>
+    <!-- %1$s is an app\'s name. -->
+    <string name="run_hero_not_from_play">%1$s wasn\'t installed from Google Play, so install it from Play first.</string>
+    <!-- %1$s is an app\'s name. -->
+    <string name="run_hero_needs_update">%1$s needs its update before it counts.</string>
+    <plurals name="run_hero_need_play">
+        <item quantity="one">%1$d app needs an update or a copy from Google Play first.</item>
+        <item quantity="other">%1$d apps need an update or a copy from Google Play first.</item>
+    </plurals>
+    <!-- To a volunteer: %1$d is how many apps to open tonight. -->
+    <plurals name="run_hero_volunteer_rule">
+        <item quantity="one">Finish all %1$d by midnight, your time. One left unopened and you\'re out.</item>
+        <item quantity="other">Finish all %1$d by midnight, your time. One left unopened and you\'re out.</item>
+    </plurals>
+    <string name="run_hero_last_tonight">Tonight is the last night.</string>
+    <!-- Small label. %1$d is today\'s day number, %2$d how many days were missed. -->
+    <plurals name="run_hero_chip_missed">
+        <item quantity="one">Day %1$d, %2$d missed</item>
+        <item quantity="other">Day %1$d, %2$d missed</item>
+    </plurals>
+    <!-- Small label: day %1$d of %2$d. -->
+    <string name="run_hero_chip_day">Day %1$d of %2$d</string>
+    <string name="run_hero_optional">Tonight is optional</string>
+    <string name="run_hero_done">Tonight is done</string>
+    <!-- Big words: how many apps are still to open. -->
+    <plurals name="run_hero_left_tonight">
+        <item quantity="one">%1$d left tonight</item>
+        <item quantity="other">%1$d left tonight</item>
+    </plurals>
+    <!-- Under the bar of days, at its start: a volunteer\'s paid nights. -->
+    <plurals name="run_hero_nights_done">
+        <item quantity="one">%1$d night done</item>
+        <item quantity="other">%1$d nights done</item>
+    </plurals>
+    <!-- Under the bar of days, at its start. -->
+    <plurals name="run_hero_days_done">
+        <item quantity="one">%1$d day done</item>
+        <item quantity="other">%1$d days done</item>
+    </plurals>
+    <!-- Under the bar of days, at its end: days still to go. -->
+    <plurals name="run_hero_to_go">
+        <item quantity="one">%1$d to go</item>
+        <item quantity="other">%1$d to go</item>
+    </plurals>
+    <!-- Main button. %1$d apps, all of tonight\'s. -->
+    <plurals name="run_hero_open_all">
+        <item quantity="one">Open all %1$d</item>
+        <item quantity="other">Open all %1$d</item>
+    </plurals>
+    <!-- Main button when some apps cannot be opened yet: open the rest. -->
+    <plurals name="run_hero_open_other">
+        <item quantity="one">Open the other %1$d</item>
+        <item quantity="other">Open the other %1$d</item>
+    </plurals>
+    <!-- Main button when some apps are not installed: open those that are. -->
+    <plurals name="run_hero_open_on_phone">
+        <item quantity="one">Open the %1$d on your phone</item>
+        <item quantity="other">Open the %1$d on your phone</item>
+    </plurals>
+    <!-- Small label once your own nights are over: "14 of 14 nights". -->
+    <plurals name="run_hero_chip_nights">
+        <item quantity="one">%1$d of %2$d nights</item>
+        <item quantity="other">%1$d of %2$d nights</item>
+    </plurals>
+    <string name="run_hero_finished">Finished for you</string>
+    <string name="run_hero_finished_why">Your nights are done. The crew closes when everyone else finishes.</string>
+    <string name="run_hero_nothing_to_open">Nothing to open</string>
+
+    <!-- The app owner\'s card on a crew\'s page. -->
+    <!-- "Down nights" left of how many a run has, such as "1/2 left". -->
+    <string name="run_tools_downs_left">%1$d/%2$d left</string>
+    <string name="run_tools_title">Tell your crew</string>
+    <string name="run_tools_new_version">New version on Play</string>
+    <!-- %1$s is the version number on this phone. -->
+    <string name="run_tools_play_has">Play has %1$s</string>
+    <!-- %1$s is the version on Google Play, %2$s the one the crew was told about. -->
+    <string name="run_tools_play_and_crew">Play has %1$s, crew has %2$s</string>
+    <!-- Name of a row: telling the crew about an update. A noun. -->
+    <string name="run_tools_update">Update</string>
+    <!-- Button: tell the crew. At most 12 characters. -->
+    <string name="run_tools_notify">Notify</string>
+    <!-- Name of a row: your app is marked down, so nobody has to open it tonight. -->
+    <string name="run_tools_down">Down tonight</string>
+    <!-- Small label: it is switched on for tonight. -->
+    <string name="run_tools_down_on">On tonight</string>
+    <!-- Small label: no down nights are left. -->
+    <string name="run_tools_down_none">None left</string>
+    <!-- Button. At most 12 characters. -->
+    <string name="run_tools_down_turn_on">Turn on</string>
+    <string name="run_tools_update_explain">Update tells your crew a newer version is on Google Play. They get 24 hours to install it.</string>
+    <!-- %1$d is how many down nights a run has. -->
+    <plurals name="run_tools_down_explain">
+        <item quantity="one">Down tonight means nobody has to open your app tonight. You get %1$d a run.</item>
+        <item quantity="other">Down tonight means nobody has to open your app tonight. You get %1$d a run.</item>
+    </plurals>
+
+    <!-- The sheet of one app in a crew. -->
+    <!-- %1$s is the owner\'s name, %2$s the crew\'s name. -->
+    <string name="run_sheet_by">by %1$s, in %2$s</string>
+    <string name="run_sheet_sign_in">Sign-in for testers</string>
+    <string name="run_sheet_no_sign_in">No sign-in needed. It opens straight in.</string>
+    <string name="run_sheet_update_play">Update on Google Play</string>
+    <string name="run_sheet_not_from_play">This copy wasn\'t installed from Google Play, so opening it doesn\'t count. Uninstall it, then install it from Play.</string>
+    <string name="run_sheet_install_play">Install on Play</string>
+    <!-- Button. %1$s is the app\'s name. -->
+    <string name="run_sheet_open_again">Open %1$s again</string>
+    <string name="run_sheet_open_page">Open its Play page</string>
+    <string name="run_sheet_wont_install">It won\'t install</string>
+    <!-- %1$d answers of "No" send the app back to its owner, %2$s. -->
+    <plurals name="run_sheet_say_why">
+        <item quantity="one">Say why. %1$d No answers send it back to %2$s.</item>
+        <item quantity="other">Say why. %1$d No answers send it back to %2$s.</item>
+    </plurals>
+    <string name="run_sheet_reported">You reported it</string>
+    <string name="run_sheet_reported_before_run">Its owner has what you wrote. If it still won\'t work once the run starts, report it that night.</string>
+    <!-- Followed by run_no_need_tonight or run_sheet_not_against. -->
+    <string name="run_sheet_owner_has">Its owner has what you wrote.</string>
+    <string name="run_sheet_not_against">Tonight doesn\'t count against you.</string>
+    <string name="run_sheet_report_problem">Report a problem</string>
+    <string name="run_sheet_problem_install">It won\'t install, crashes, or the sign-in fails</string>
+    <!-- Followed by run_no_need_tonight or run_sheet_stops_counting. -->
+    <string name="run_sheet_problem_run">It won\'t open or the sign-in fails.</string>
+    <string name="run_sheet_stops_counting">Tonight stops counting against you.</string>
+
+    <!-- The card about opened apps whose picture has not arrived. -->
+    <!-- Small label. -->
+    <plurals name="run_due_sending">
+        <item quantity="one">Sending %1$d picture</item>
+        <item quantity="other">Sending %1$d pictures</item>
+    </plurals>
+    <!-- A sentence with the reason may follow this one. -->
+    <string name="run_due_waiting_long">Waiting more than 3 hours.</string>
+    <string name="run_due_waiting_long_offline">Waiting more than 3 hours. It counts once the picture is sent. Check you\'re online.</string>
+    <plurals name="run_due_opened_timed">
+        <item quantity="one">Opened and timed. It counts once the picture is sent.</item>
+        <item quantity="other">Opened and timed. They count once the pictures are sent.</item>
+    </plurals>
+    <!-- Small label. -->
+    <plurals name="run_due_missing">
+        <item quantity="one">%1$d picture missing</item>
+        <item quantity="other">%1$d pictures missing</item>
+    </plurals>
+    <!-- %1$s is the app\'s name. -->
+    <string name="run_due_needs">%1$s needs a picture</string>
+    <string name="run_due_needs_why">You opened it, but its picture didn\'t save. Take one now, or pick one from your phone, so tonight counts.</string>
+    <!-- Two buttons side by side, each half the card. At most 18 characters. -->
+    <string name="run_due_open_again">Open it again</string>
+    <string name="run_due_pick">Pick a picture</string>
+    <string name="run_due_picked_note">A picture you pick shows to its owner as added by hand.</string>
+
+    <!-- The dialog before a night\'s round starts. -->
+    <string name="run_asks_title">A picture of each app</string>
+    <!-- %1$d is seconds. -->
+    <plurals name="run_asks_body">
+        <item quantity="one">Each app stays open %1$d second and its owner gets a picture. Android asks once to share your screen.</item>
+        <item quantity="other">Each app stays open %1$d seconds and its owner gets a picture. Android asks once to share your screen.</item>
+    </plurals>
+    <string name="run_asks_start">Start</string>
+    <string name="run_asks_not_now">Not now</string>
+    <string name="run_asks_dont_show">Don\'t show again</string>
+
+    <!-- A crew member\'s picture, small and then whole. -->
+    <!-- Read out by TalkBack on the small picture. -->
+    <string name="run_picture_open">Open the picture</string>
+    <!-- Title over the picture: %1$d is the night, %2$s the member\'s name. -->
+    <string name="run_picture_title">Night %1$d, %2$s</string>
+    <!-- Under the picture. %1$s is the app, %2$s a time of day, %3$d seconds. -->
+    <plurals name="run_picture_opened_at_for">
+        <item quantity="one">Opened %1$s at %2$s, %3$d seconds in the app.</item>
+        <item quantity="other">Opened %1$s at %2$s, %3$d seconds in the app.</item>
+    </plurals>
+    <!-- %1$s is the app, %2$s a time of day. -->
+    <string name="run_picture_opened_at">Opened %1$s at %2$s.</string>
+    <!-- %1$s is the app, %2$d seconds. -->
+    <plurals name="run_picture_opened_for">
+        <item quantity="one">Opened %1$s, %2$d seconds in the app.</item>
+        <item quantity="other">Opened %1$s, %2$d seconds in the app.</item>
+    </plurals>
+    <!-- %1$s is the app. -->
+    <string name="run_picture_opened">Opened %1$s.</string>
+    <!-- The member chose the picture from their phone. -->
+    <string name="run_picture_by_hand">Picked by hand.</string>
+    <string name="run_picture_by_app">Taken by TestTrack.</string>
+
+    <!-- Short messages after an action. -->
+    <!-- %1$s is the app\'s name. -->
+    <string name="run_round_cant_open">%1$s can\'t open from here. Use your phone\'s app list.</string>
+    <string name="run_pictures_unreachable">We could not reach TestTrack. Check your connection.</string>
+    <!-- %1$s is the app\'s name. -->
+    <string name="run_vote_play_first">Install %1$s from Google Play first. A copy from anywhere else doesn\'t count.</string>
+    <string name="run_withdraw_unavailable">Withdrawing a report isn\'t available yet.</string>
+    <!-- Your app was taken out of a crew and its tix returned. %1$s is the app, %2$d the tix. -->
+    <plurals name="run_taken_out">
+        <item quantity="one">%1$s taken out. Your %2$d tix are back.</item>
+        <item quantity="other">%1$s taken out. Your %2$d tix are back.</item>
+    </plurals>
 </resources>

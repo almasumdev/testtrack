@@ -9,7 +9,9 @@ import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.CloudUpload
 import com.composables.icons.lucide.Image
 import com.composables.icons.lucide.Lucide
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 
 /** Run's compact proof updates. Crew detail retains its existing page-level recovery card. */
 @Composable
@@ -27,34 +29,36 @@ internal fun CrewRunPictureUpdates(
                 if (index > 0) Spacer(Modifier.height(12.dp))
                 StatusLine(
                     Lucide.Image,
-                    "Screenshot missing",
+                    tr(R.string.run_shots_missing),
                     tone = Tone.WARN,
-                    note = AnnotatedString("Test time saved for ${app.label}"),
+                    note = AnnotatedString(tr(R.string.run_shots_time_saved, app.label)),
                     info =
-                        "Your app time is saved. Add an app screenshot to count this test. " +
-                            "You can retake it or use a saved screenshot.",
-                ) { InlineAction("Add", enabled = actions.busySeat != app.id) { choosing = app } }
+                        tr(
+                            R.string.common_join_sentences,
+                            tr(R.string.run_shot_saved_why),
+                            tr(R.string.run_shots_retake_or_saved),
+                        ),
+                ) { InlineAction(tr(R.string.run_shots_add), enabled = actions.busySeat != app.id) { choosing = app } }
             }
         }
     }
     if (sending.isNotEmpty()) {
         val late = sending.any { actions.latePicture(it.id) }
         val why = actions.picturesStuck
-        val noun = pluralOf(sending.size, "screenshot")
         val label =
             when {
-                late -> "Upload waiting over 3 hours"
-                why != null -> "${sending.size} ${if (sending.size == 1) "upload failed" else "uploads failed"}"
-                else -> "Uploading ${sending.size} $noun"
+                late -> tr(R.string.run_shots_waiting)
+                why != null -> trn(R.plurals.run_shots_failed, sending.size)
+                else -> trn(R.plurals.run_shots_uploading, sending.size)
             }
         val explanation =
             when {
-                late ->
-                    "These screenshots have waited over 3 hours. Tests count once uploads finish. Check your connection and retry. ${why.orEmpty()}"
-                        .trim()
-                why != null -> "Your screenshots are saved on this phone. Retry to finish the tests. $why"
-                sending.size == 1 -> "It counts once the screenshot is sent. Check you're online."
-                else -> "They count once the screenshots are sent. Check you're online."
+                late -> {
+                    val said = tr(R.string.run_shots_late_why)
+                    why?.let { tr(R.string.common_join_sentences, said, it).trim() } ?: said
+                }
+                why != null -> tr(R.string.common_join_sentences, tr(R.string.run_shots_failed_why), why)
+                else -> trn(R.plurals.run_shots_counts_once, sending.size)
             }
         CrewCard(padding = CrewUpdatePadding) {
             StatusLine(
@@ -66,9 +70,10 @@ internal fun CrewRunPictureUpdates(
                         why != null -> Tone.WARN
                         else -> Tone.QUIET
                     },
-                note = if (late || why != null) AnnotatedString("${sending.size} $noun saved on this phone") else null,
+                note = if (late || why != null) AnnotatedString(trn(R.plurals.run_shots_saved, sending.size)) else null,
                 info = explanation,
-                actions = if (late || why != null) ({ InlineAction("Retry", onClick = actions.onRetryPictures) }) else null,
+                actions =
+                    if (late || why != null) ({ InlineAction(tr(R.string.common_retry), onClick = actions.onRetryPictures) }) else null,
             )
         }
     }
