@@ -10,6 +10,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /*
  * An app a tester cannot install, said once and in a form the developer can act on.
@@ -24,19 +26,20 @@ import androidx.compose.ui.unit.dp
  * takes the old "not_available", which this list no longer offers; what the owner reads comes
  * with its words from the server, so old reports keep reading as they did.
  */
-val installReasons: List<Pair<String, String>> =
-    listOf(
-        "not_in_group" to "The testers link doesn't let me in",
-        "no_install_button" to "I joined, but Play shows no Install button",
-        "not_in_country" to "Not available in my country",
-        "not_for_phone" to "Not available for my phone",
-        "not_found" to "Play says the app can't be found",
-        "device" to "Needs a newer Android version",
-        "stuck_install" to "Install is greyed out or stuck on pending",
-        "crashes" to "It installs but crashes when it opens",
-        "sign_in" to "The sign-in details don't work",
-        "other" to "Something else",
-    )
+val installReasons: List<Pair<String, String>>
+    get() =
+        listOf(
+            "not_in_group" to tr(R.string.apps_report_not_in_group),
+            "no_install_button" to tr(R.string.apps_report_no_install_button),
+            "not_in_country" to tr(R.string.apps_report_not_in_country),
+            "not_for_phone" to tr(R.string.apps_report_not_for_phone),
+            "not_found" to tr(R.string.apps_report_not_found),
+            "device" to tr(R.string.apps_report_old_android),
+            "stuck_install" to tr(R.string.apps_report_stuck),
+            "crashes" to tr(R.string.apps_report_crashes),
+            "sign_in" to tr(R.string.common_reason_sign_in),
+            "other" to tr(R.string.common_reason_other),
+        )
 
 private const val NOTE_MIN = 10
 private const val NOTE_MAX = 280
@@ -58,28 +61,25 @@ fun InstallReportDialog(
     val other = reason == "other"
     val ready = reason != null && (!other || note.trim().length >= NOTE_MIN)
     Ask(
-        title = "Can't install $appName?",
-        body =
-            "The developer sees why, not your name. " +
-                (if (slotHeld) "Your slot opens to others" else "Your time stops until they fix it") +
-                ", and nothing counts against you.",
-        confirm = "Send",
+        title = tr(R.string.apps_report_title, appName),
+        body = if (slotHeld) tr(R.string.apps_report_body_slot) else tr(R.string.apps_report_body_time),
+        confirm = tr(R.string.apps_report_send),
         confirmEnabled = ready,
         onConfirm = { reason?.let { onSend(it, note.trim()) } },
         onDismiss = onDismiss,
     ) {
-        DropdownField("Why", installReasons, reason, onPick = { reason = it })
+        DropdownField(tr(R.string.apps_report_why), installReasons, reason, onPick = { reason = it })
         Spacer(Modifier.height(14.dp))
         OutlinedField(
             value = note,
             onValueChange = { note = it.take(NOTE_MAX) },
-            label = "Note to the developer",
-            placeholder = "Pending for 20 minutes, then it stops",
+            label = tr(R.string.apps_report_note),
+            placeholder = tr(R.string.apps_report_note_example),
             singleLine = false,
             minLines = 3,
             maxLines = 6,
             maxLength = NOTE_MAX,
-            hint = if (other) "Say what happened" else "Optional",
+            hint = if (other) tr(R.string.apps_report_say_what) else tr(R.string.apps_optional),
             imeAction = ImeAction.Default,
         )
     }

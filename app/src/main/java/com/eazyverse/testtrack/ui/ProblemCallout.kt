@@ -55,6 +55,8 @@ import androidx.compose.ui.window.PopupProperties
 import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlin.math.roundToInt
 
@@ -207,7 +209,7 @@ internal fun ProblemCallout(
     onOpen: () -> Unit,
 ) {
     val t = Tt.colors
-    Callout(open, onClose, paneTitle = "What's wrong with ${app.name}", spacing = 10.dp) {
+    Callout(open, onClose, paneTitle = tr(R.string.apps_problem_pane, app.name), spacing = 10.dp) {
         problems.forEach { problem ->
             Row {
                 Icon(
@@ -232,7 +234,7 @@ internal fun ProblemCallout(
                 },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Open app", style = TitleStyle, color = t.accentInk)
+            Text(tr(R.string.apps_problem_open_app), style = TitleStyle, color = t.accentInk)
             Icon(Lucide.ChevronRight, null, Modifier.size(16.dp), tint = t.accentInk)
         }
     }

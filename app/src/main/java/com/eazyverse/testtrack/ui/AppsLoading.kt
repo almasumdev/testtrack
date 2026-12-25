@@ -16,6 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /**
  * My apps before they have arrived: a page of
@@ -28,7 +30,7 @@ internal fun AppsLoading() {
         LazyColumn(
             Modifier
                 .fillMaxSize()
-                .semantics(mergeDescendants = true) { contentDescription = "Loading your apps" },
+                .semantics(mergeDescendants = true) { contentDescription = tr(R.string.apps_loading_list) },
             contentPadding = PaddingValues(bottom = Gutter + dockRoom()),
             userScrollEnabled = false,
         ) {
@@ -56,7 +58,7 @@ internal fun AppHeroLoading() {
         Modifier
             .fillMaxWidth()
             .padding(top = 12.dp)
-            .semantics(mergeDescendants = true) { contentDescription = "Loading the app" },
+            .semantics(mergeDescendants = true) { contentDescription = tr(R.string.apps_loading_one) },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Skeleton(width = 88.dp, height = 88.dp, corner = 26.dp)
@@ -83,13 +85,13 @@ internal fun AppNotThere(
     onBack: () -> Unit,
 ) {
     if (offline) {
-        RobotOffline("Couldn't load your apps", onRetry = onRetry)
+        RobotOffline(tr(R.string.apps_load_failed), onRetry = onRetry)
     } else {
         RobotState(
             Prop.Notes,
-            "This app isn't on My apps",
-            "It may have been deleted on another phone.",
-            action = "Back",
+            tr(R.string.apps_gone_title),
+            tr(R.string.apps_gone_body),
+            action = tr(R.string.common_back),
             onAction = onBack,
         )
     }

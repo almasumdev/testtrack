@@ -7,7 +7,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.AppIconData
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiApp
 import com.eazyverse.testtrack.net.ApiAuth
@@ -324,9 +326,9 @@ class AppsViewModel : ViewModel() {
                 // Play was asked and said no: the sheet says when, even if the server does not keep it.
                 if (what == AppAction.VERIFY && !e.isAuth) failedChecks = failedChecks + (id to System.currentTimeMillis())
             } catch (_: UnusablePicture) {
-                actionError = "That picture could not be used. Try another one."
+                actionError = tr(R.string.apps_bad_picture)
             } catch (_: Exception) {
-                actionError = "We could not reach TestTrack. Check your connection."
+                actionError = tr(R.string.apps_unreachable)
             } finally {
                 acting = null
                 actingOn = null

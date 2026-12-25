@@ -43,6 +43,8 @@ import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.PlayBlue
 import com.eazyverse.testtrack.ui.theme.PlayGreen
@@ -106,7 +108,7 @@ internal fun SourceMark(
             .size(20.dp)
             .background(t.sheet, CircleShape)
             .border(2.dp, t.bg, CircleShape)
-            .semantics { contentDescription = if (live) "Live on Google Play" else "Closed test" },
+            .semantics { contentDescription = if (live) tr(R.string.apps_live_on_play) else tr(R.string.apps_closed_test) },
         contentAlignment = Alignment.Center,
     ) {
         if (live) {
@@ -165,7 +167,7 @@ private const val FLASK_GLASS =
     "M10 3v6.5a2 2 0 0 1-.2.9L4.8 20.4a1 1 0 0 0 .9 1.4h12.6a1 1 0 0 0 .9-1.4L14.2 10.4a2 2 0 0 1-.2-.9V3M8.6 3h6.8"
 
 /**
- * The status line: an optional 12dp icon, the phrase, and after it a crew's name. The phrase never
+ * The status line: an optional 12dp icon, the phrase, and in it a crew's name. The phrase never
  * gives way; only the crew's name ends in an ellipsis when the line is short of room.
  */
 @Composable
@@ -197,8 +199,16 @@ internal fun StatusRow(status: AppStatusLine) {
                 overflow = TextOverflow.Ellipsis,
             )
         }
+        // Words that follow the crew's name in some languages; never cut.
+        if (status.tail.isNotEmpty()) Text(status.tail, style = style, color = tone, maxLines = 1, softWrap = false)
     }
 }
+
+/** Every problem's title, one after the other, for a screen reader. */
+private fun spokenProblems(
+    app: AppEntry,
+    problems: List<AppProblem>,
+): String = problems.map { it.title(app) }.reduceOrNull { said, next -> tr(R.string.apps_problems_pair, said, next) }.orEmpty()
 
 /**
  * The mark for an app with something wrong: a 20dp alert in a 32dp target. Tapping it opens a
@@ -222,8 +232,8 @@ internal fun ProblemMark(
             .size(32.dp)
             .clip(CircleShape)
             .background(if (open) soft else Color.Transparent)
-            .semantics { contentDescription = problems.joinToString(". ") { it.title(app) } }
-            .clickable(onClickLabel = "Show what's wrong", role = Role.Button) { onOpenChange(!open) },
+            .semantics { contentDescription = spokenProblems(app, problems) }
+            .clickable(onClickLabel = tr(R.string.apps_problem_show), role = Role.Button) { onOpenChange(!open) },
         contentAlignment = Alignment.Center,
     ) {
         Icon(Lucide.CircleAlert, null, Modifier.size(20.dp), tint = if (warnOnly) t.warn else t.bad)

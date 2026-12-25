@@ -28,6 +28,9 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleHelp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** The group-join sheet's frame and transitions, with an explicit fallback before changing flow. */
@@ -43,7 +46,7 @@ internal fun NoPlayOptionSheet(
     val scroll = rememberScrollState()
     LaunchedEffect(fallback) { scroll.scrollTo(0) }
     PickerSheet(
-        title = if (fallback) "Send feedback here" else "No review option on Play?",
+        title = if (fallback) tr(R.string.apps_noplay_title_send) else tr(R.string.apps_noplay_title_fixes),
         onDismiss = onDismiss,
         leading = { IconTile(if (fallback) Lucide.MessageSquare else Lucide.CircleHelp) },
         containerColor = t.sheet,
@@ -100,23 +103,29 @@ internal fun NoPlayOptionBody(
     val needs = maxOf(FeedRules.NO_BOX_MIN_CHARS, job.needsChars)
     Column(Modifier.fillMaxWidth()) {
         if (fallback) {
-            Why("Your feedback goes to the developer here. No review is posted on Play.")
+            Why(tr(R.string.apps_noplay_why_send))
             Spacer(Modifier.height(16.dp))
-            ReviewBullet(body = "Pays $reward tix (half reward), if accepted.", highlights = listOf("$reward tix", "half reward"))
+            ReviewBullet(body = styledN(R.plurals.apps_noplay_pays, reward, b = strongInk()))
             Spacer(Modifier.height(12.dp))
-            NoPlayFix(1, "Screenshot", "Play opens with a camera button. Capture the page showing no review option.")
-            NoPlayFix(2, "Written feedback", "Write at least $needs characters for the developer.")
-            Actions { Primary("Capture on Play", busy = closing, busyKeepsFill = true, onClick = onContinue) }
-            InlineAction("Back to fixes", Modifier.padding(top = 6.dp), enabled = !closing, fullWidth = true, onClick = onFixes)
+            NoPlayFix(1, tr(R.string.apps_noplay_screenshot), tr(R.string.apps_noplay_screenshot_how))
+            NoPlayFix(2, tr(R.string.apps_noplay_written), trn(R.plurals.apps_noplay_written_how, needs))
+            Actions { Primary(tr(R.string.apps_noplay_capture), busy = closing, busyKeepsFill = true, onClick = onContinue) }
+            InlineAction(
+                tr(R.string.apps_noplay_back),
+                Modifier.padding(top = 6.dp),
+                enabled = !closing,
+                fullWidth = true,
+                onClick = onFixes,
+            )
         } else {
-            Why("Try these fixes before sending feedback here.")
+            Why(tr(R.string.apps_noplay_try_first))
             Spacer(Modifier.height(12.dp))
-            NoPlayFix(1, "Google account", "Use the account you installed this app with.")
-            NoPlayFix(2, "Tester status", "If Play lists you as a tester, leave the test and wait a few minutes.")
-            NoPlayFix(3, "Existing review", "\"Edit your review\" means you reviewed it before. It does not count as a new review.")
-            NoPlayFix(4, "Play Store update", "Update the Play Store, then reopen the app's page.")
-            Actions { Primary("Still no review option", onClick = onFallback) }
-            InlineAction("Keep trying on Play", Modifier.padding(top = 6.dp), fullWidth = true, onClick = onClose)
+            NoPlayFix(1, tr(R.string.apps_noplay_account), tr(R.string.apps_noplay_account_how))
+            NoPlayFix(2, tr(R.string.apps_noplay_tester), tr(R.string.apps_noplay_tester_how))
+            NoPlayFix(3, tr(R.string.apps_noplay_existing), tr(R.string.apps_noplay_existing_how))
+            NoPlayFix(4, tr(R.string.apps_noplay_update), tr(R.string.apps_noplay_update_how))
+            Actions { Primary(tr(R.string.apps_noplay_still_none), onClick = onFallback) }
+            InlineAction(tr(R.string.apps_noplay_keep_trying), Modifier.padding(top = 6.dp), fullWidth = true, onClick = onClose)
         }
     }
 }

@@ -15,7 +15,9 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pause
 import com.composables.icons.lucide.TriangleAlert
 import com.composables.icons.lucide.Wrench
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.SlotHold
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -38,24 +40,18 @@ internal fun CantInstall(
     if (onReport == null || job.step != ReviewStep.INSTALL || !job.canReportInstall || job.onPhone) return
     if (hold == SlotHold.Over && (job.slotHeld || job.firstReportCleared)) return
     Spacer(Modifier.height(8.dp))
-    Secondary("Can't install", Modifier.fillMaxWidth(), enabled = !busy, onClick = onReport)
+    Secondary(tr(R.string.apps_hold_cant_install), Modifier.fillMaxWidth(), enabled = !busy, onClick = onReport)
 }
 
 /** The step area while the review is held: the clock is stopped and the developer has been told. */
 @Composable
 internal fun InstallHoldPanel(job: ReviewJob) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(ReviewLineGap)) {
-        ReviewSectionTitle(Lucide.Pause, "Waiting for the developer")
+        ReviewSectionTitle(Lucide.Pause, tr(R.string.apps_hold_waiting))
         ReviewBullet(
-            body =
-                if (job.slotHeld) {
-                    "Your slot is open to others. Nothing counts against you."
-                } else {
-                    "Your time is paused and nothing counts against you."
-                },
-            highlights = listOf("Nothing counts against you", "paused"),
-            info = AnnotatedString("You told them it won't install. We'll tell you when it's fixed."),
-            infoTitle = "Waiting for the developer",
+            body = strong(if (job.slotHeld) R.string.apps_hold_slot_open else R.string.apps_hold_time_paused),
+            info = AnnotatedString(tr(R.string.apps_hold_info)),
+            infoTitle = tr(R.string.apps_hold_waiting),
         )
     }
 }
@@ -64,7 +60,11 @@ internal fun InstallHoldPanel(job: ReviewJob) {
 @Composable
 internal fun FixedNote(startAgain: Boolean = false) {
     InfoLine(
-        "The developer says it's fixed. " + if (startAgain) "Start again to hold a slot." else "Try installing it again.",
+        tr(
+            R.string.common_join_sentences,
+            tr(R.string.apps_hold_fixed),
+            if (startAgain) tr(R.string.apps_hold_start_again) else tr(R.string.apps_hold_try_again),
+        ),
         tone = Tone.ACCENT,
         icon = Lucide.Wrench,
     )
@@ -76,9 +76,9 @@ internal fun SideloadNotice(job: ReviewJob) {
     Notice(Status.short, Lucide.TriangleAlert) {
         Text(
             if (job.olderServer) {
-                "Install the Google Play version to continue."
+                tr(R.string.apps_sideload_old)
             } else {
-                "This copy isn't from Google Play. Remove it, then install it from Play."
+                tr(R.string.apps_sideload)
             },
             style = MaterialTheme.typography.bodySmall,
             color = Tt.colors.text,
@@ -93,10 +93,10 @@ internal fun DropDialog(
     onDismiss: () -> Unit,
 ) {
     Ask(
-        title = "Drop this review?",
-        body = "Nothing counts against you, and you can take it again once it's fixed.",
-        confirm = "Drop it",
-        dismiss = "Keep waiting",
+        title = tr(R.string.apps_drop_title),
+        body = tr(R.string.apps_drop_body),
+        confirm = tr(R.string.apps_drop_confirm),
+        dismiss = tr(R.string.apps_drop_keep),
         onConfirm = onDrop,
         onDismiss = onDismiss,
     )

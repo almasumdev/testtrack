@@ -11,8 +11,10 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.ChevronDown
 import com.composables.icons.lucide.ChevronUp
 import com.composables.icons.lucide.Lucide
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.shownPhrase
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 
 /** How many reports show before "Show all". */
 private const val REPORTS_SHOWN = 3
@@ -38,12 +40,12 @@ internal fun SeatReports(
         lines = shown.map { shownPhrase(it.reason) },
         footer = footer,
         tone = tone,
-        title = if (title) "${all.size} ${pluralOf(all.size, "report")}" else "",
+        title = if (title) trn(R.plurals.apps_reports_count, all.size) else "",
         more =
             if (all.size > REPORTS_SHOWN) {
                 {
                     InlineAction(
-                        if (open) "Show less" else "Show all ${all.size}",
+                        if (open) tr(R.string.apps_reports_show_less) else tr(R.string.apps_reports_show_all, all.size),
                         Modifier.offset(x = (-8).dp),
                         trailing = if (open) Lucide.ChevronUp else Lucide.ChevronDown,
                     ) { open = !open }

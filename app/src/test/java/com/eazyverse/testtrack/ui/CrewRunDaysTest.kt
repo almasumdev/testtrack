@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.ApiCrew
 import com.eazyverse.testtrack.net.ApiSeat
 import org.junit.Assert.assertEquals
@@ -15,6 +16,8 @@ import org.junit.Test
  * usual length: a crew the team extends runs 16 nights or more, so nothing may assume 14.
  */
 class CrewRunDaysTest {
+    private val words = EnglishWords()
+
     private fun seat(
         id: String,
         mine: Boolean = false,

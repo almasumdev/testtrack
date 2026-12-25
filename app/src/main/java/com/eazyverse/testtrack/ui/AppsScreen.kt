@@ -23,6 +23,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import kotlinx.coroutines.flow.filter
 
@@ -102,15 +104,15 @@ fun AppsBody(
     if (signedOut) {
         RobotState(
             Prop.Lock,
-            "Sign in to see your apps",
-            "Your apps, and how each one is getting on, belong to your account.",
-            action = "Sign in",
+            tr(R.string.apps_signed_out_title),
+            tr(R.string.apps_signed_out_body),
+            action = tr(R.string.apps_sign_in),
             onAction = onSignIn,
         )
         return
     }
     if (offline && apps.isEmpty()) {
-        RobotOffline("Your apps didn't load", onRetry = onRetry)
+        RobotOffline(tr(R.string.apps_offline_title), onRetry = onRetry)
         return
     }
     if (DebugLooks.holdLoading || (loading && apps.isEmpty())) {
@@ -120,10 +122,9 @@ fun AppsBody(
     if (apps.isEmpty()) {
         RobotState(
             Prop.Phone,
-            "Nothing added yet",
-            "Add your app once. Then put it in a crew for Play's closed test, or ask other " +
-                "developers for feedback, from its page.",
-            action = if (onAdd != null) "Add an app" else "",
+            tr(R.string.apps_empty_title),
+            tr(R.string.apps_empty_body),
+            action = if (onAdd != null) tr(R.string.apps_empty_add) else "",
             onAction = { onAdd?.invoke() },
         )
         return

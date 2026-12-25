@@ -1,6 +1,9 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Request
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 
 /*
  * My apps as the screens draw it: each app added once, one status line and the problems it has.
@@ -68,15 +71,33 @@ enum class StatusTone { ACCENT, BODY, QUIET, FAINT }
 enum class StatusMark { NONE, DONE, WAITING }
 
 /**
- * The one line under an app's name. [text] is never cut; [crew] is the crew's name that follows it,
- * the only part that may end in an ellipsis when the line is short of room.
+ * The one line under an app's name: [text], then [crew] the crew's name, then [tail] for a language
+ * whose words go on after the name. Only the name may end in an ellipsis when the line is short of
+ * room.
  */
 data class AppStatusLine(
     val text: String,
     val crew: String = "",
     val tone: StatusTone = StatusTone.BODY,
     val mark: StatusMark = StatusMark.NONE,
+    val tail: String = "",
 )
+
+/** Stands where the crew's name goes, while the sentence round it is filled in. */
+private const val CREW_SLOT = "\u0001"
+
+/**
+ * The sentence [id] as a line cut at its crew's name, which is always its last argument, so the
+ * name can be shortened on its own wherever the language puts it.
+ */
+private fun aroundCrew(
+    id: Int,
+    crew: String,
+    vararg args: Any,
+): AppStatusLine {
+    val said = tr(id, *args, CREW_SLOT)
+    return AppStatusLine(said.substringBefore(CREW_SLOT), crew, tail = said.substringAfter(CREW_SLOT, ""))
+}
 
 /** What is wrong with an app, shown by a mark on the right of its tile rather than in its status. */
 enum class AppProblem { UNLISTED, NOT_VERIFIED, SENT_BACK, TAKEN_OUT }
@@ -92,16 +113,31 @@ val AppEntry.toCheck: Int get() = feedback?.toCheck?.coerceAtLeast(0) ?: 0
 
 /** Where one request stands, as its card says it at the top right. */
 enum class RequestState(
-    val label: String,
+    private val labelRes: Int,
+    private val datedRes: Int,
 ) {
-    ON_CIRCLE("On Circle"),
-    OFF_CIRCLE("Off Circle"),
-    DONE("Done"),
-    CLOSED("Closed"),
+    ON_CIRCLE(R.string.apps_request_on_circle, R.string.apps_request_on_circle_on),
+    OFF_CIRCLE(R.string.apps_request_off_circle, R.string.apps_request_off_circle_on),
+    DONE(R.string.apps_request_done, R.string.apps_request_done_on),
+    CLOSED(R.string.apps_request_closed, R.string.apps_request_closed_on),
+    ;
+
+    val label: String get() = tr(labelRes)
+
+    /** The state with the day it ended: "Done Nov 9". */
+    fun dated(day: String): String = tr(datedRes, day)
 }
 
-/** One bought review, as a face on a request's card. */
-enum class ReviewFace { DONE, TO_CHECK, IN_PROGRESS, OPEN }
+/** One bought review, as a face on a request's card: the word under its count, and how it is read out. */
+enum class ReviewFace(
+    internal val wordRes: Int,
+    internal val spokenRes: Int,
+) {
+    DONE(R.string.apps_faces_word_done, R.plurals.apps_faces_spoken_done),
+    TO_CHECK(R.string.apps_faces_word_to_check, R.plurals.apps_faces_spoken_to_check),
+    IN_PROGRESS(R.string.apps_faces_word_under_way, R.plurals.apps_faces_spoken_under_way),
+    OPEN(R.string.apps_faces_word_open, R.plurals.apps_faces_spoken_open),
+}
 
 /** A request's reviews, one count for each face. */
 data class ReviewCounts(
@@ -144,9 +180,9 @@ fun requestTitle(
 ): String {
     val n = counts.total
     return when {
-        state == RequestState.DONE -> if (n == 1) "The review is in" else "All $n reviews in"
-        counts.inCount == 0 -> "No reviews in yet"
-        else -> "${counts.inCount} of $n ${if (n == 1) "review" else "reviews"} in"
+        state == RequestState.DONE -> trn(R.plurals.apps_request_all_in, n)
+        counts.inCount == 0 -> tr(R.string.apps_request_none_in)
+        else -> trn(R.plurals.apps_request_some_in, n, counts.inCount, n)
     }
 }
 
@@ -172,14 +208,19 @@ data class FaceGroup(
 /** The summary's stacks, in the faces' order, leaving out the kinds with none. */
 fun ReviewCounts.summary(): List<FaceGroup> =
     listOf(
-        FaceGroup(ReviewFace.DONE, done, "done"),
-        FaceGroup(ReviewFace.TO_CHECK, toCheck, "to check"),
-        FaceGroup(ReviewFace.IN_PROGRESS, inProgress, "under way"),
-        FaceGroup(ReviewFace.OPEN, open, "open"),
-    ).filter { it.count > 0 }
+        ReviewFace.DONE to done,
+        ReviewFace.TO_CHECK to toCheck,
+        ReviewFace.IN_PROGRESS to inProgress,
+        ReviewFace.OPEN to open,
+    ).filter { it.second > 0 }
+        .map { (face, count) -> FaceGroup(face, count, tr(face.wordRes)) }
 
 /** The faces in words, for a screen reader: "2 done, 1 to check, 2 open". */
-fun ReviewCounts.spoken(): String = summary().joinToString(", ") { "${it.count} ${it.word}" }.ifEmpty { "No reviews" }
+fun ReviewCounts.spoken(): String =
+    summary()
+        .map { trn(it.face.spokenRes, it.count) }
+        .reduceOrNull { said, next -> tr(R.string.common_list_sep, said, next) }
+        ?: tr(R.string.apps_faces_none)
 
 /** How a row of faces fills a width: faces per row, each face's outer size, and the gap between them. */
 data class FaceFit(
@@ -239,12 +280,12 @@ fun requestFoot(
 }
 
 /** The tag after a block's heading: when it is for. */
-const val CREW_WHEN = "Before production"
-const val FEEDBACK_WHEN = "Any time"
+val CREW_WHEN: String get() = tr(R.string.apps_crew_when)
+val FEEDBACK_WHEN: String get() = tr(R.string.apps_feedback_when)
 
 /** What an empty start tile says it is for, so nobody has to guess which one to pick. */
-const val CREW_START_LINE = "Testing days Google asks for"
-const val FEEDBACK_START_LINE = "Real people try it, then review"
+val CREW_START_LINE: String get() = tr(R.string.apps_crew_start_line)
+val FEEDBACK_START_LINE: String get() = tr(R.string.apps_feedback_start_line)
 
 /** The problems an app has, in the order a tile lists them. */
 fun AppEntry.problems(): List<AppProblem> =
@@ -255,24 +296,29 @@ fun AppEntry.problems(): List<AppProblem> =
         AppProblem.TAKEN_OUT.takeIf { crew?.state == "removed" },
     )
 
-private fun AppEntry.crewLabel(): String = crew?.crewName?.ifBlank { null } ?: "its crew"
+/** The crew's name, or null when there is none to say. */
+private fun AppEntry.namedCrew(): String? = crew?.crewName?.ifBlank { null }
 
 /** The short line a problem opens with, in the callout and as the mark's spoken label. */
 fun AppProblem.title(app: AppEntry): String =
     when (this) {
-        AppProblem.UNLISTED -> "Can't be installed"
-        AppProblem.NOT_VERIFIED -> "Not verified yet"
-        AppProblem.SENT_BACK -> "Sent back by ${app.crewLabel()}"
-        AppProblem.TAKEN_OUT -> "Taken out of ${app.crewLabel()}"
+        AppProblem.UNLISTED -> tr(R.string.apps_problem_unlisted_title)
+        AppProblem.NOT_VERIFIED -> tr(R.string.apps_problem_unverified_title)
+        AppProblem.SENT_BACK ->
+            app.namedCrew()?.let { tr(R.string.apps_problem_sent_back_title, it) }
+                ?: tr(R.string.apps_problem_sent_back_title_noname)
+        AppProblem.TAKEN_OUT ->
+            app.namedCrew()?.let { tr(R.string.apps_problem_taken_out_title, it) }
+                ?: tr(R.string.apps_problem_taken_out_title_noname)
     }
 
 /** One plain sentence for a problem, said under its title in the callout. */
 fun AppProblem.sentence(): String =
     when (this) {
-        AppProblem.UNLISTED -> "Testers couldn't install it, so it's off Circle for now."
-        AppProblem.NOT_VERIFIED -> "Add the testers group to your closed test, then tap Verify."
-        AppProblem.SENT_BACK -> "Fix what the crew found, then put it in again."
-        AppProblem.TAKEN_OUT -> "It's no longer in this run."
+        AppProblem.UNLISTED -> tr(R.string.apps_problem_unlisted_body)
+        AppProblem.NOT_VERIFIED -> tr(R.string.apps_problem_unverified_body)
+        AppProblem.SENT_BACK -> tr(R.string.apps_problem_sent_back_body)
+        AppProblem.TAKEN_OUT -> tr(R.string.apps_problem_taken_out_body)
     }
 
 /**
@@ -286,62 +332,64 @@ fun AppEntry.statusLine(): AppStatusLine {
     val name = crew?.crewName.orEmpty()
     return when {
         toCheck > 0 ->
-            AppStatusLine(if (toCheck == 1) "1 review to check" else "${cappedCount(toCheck)} reviews to check", tone = StatusTone.ACCENT)
+            AppStatusLine(trn(R.plurals.apps_status_to_check, toCheck, cappedCount(toCheck)), tone = StatusTone.ACCENT)
         crew != null && state == "testing" && crew.day <= crew.runDays ->
-            AppStatusLine("Day ${crew.day} of ${crew.runDays} in ", name)
-        crew != null && state == "testing" -> AppStatusLine("All ${crew.runDays} days done")
-        state == "starting" -> AppStatusLine("Starts tonight in ", name)
-        state == "checking" -> AppStatusLine("Being checked in ", name)
-        state == "waiting" -> AppStatusLine("Waiting in ", name)
+            aroundCrew(R.string.apps_status_day, name, crew.day, crew.runDays)
+        crew != null && state == "testing" -> AppStatusLine(tr(R.string.apps_status_all_days, crew.runDays))
+        state == "starting" -> aroundCrew(R.string.apps_status_starts_tonight, name)
+        state == "checking" -> aroundCrew(R.string.apps_status_being_checked, name)
+        state == "waiting" -> aroundCrew(R.string.apps_status_waiting_in, name)
         feedback?.state == "collecting" ->
-            AppStatusLine(if (feedback.done > 0) "${feedback.done} of ${feedback.bought} reviews in" else "Collecting feedback")
-        state == "finished" ->
             AppStatusLine(
-                if (crewsDone >
-                    1
-                ) {
-                    "$crewsDone crew tests done"
+                if (feedback.done > 0) {
+                    trn(R.plurals.apps_status_reviews_in, feedback.bought, feedback.done, feedback.bought)
                 } else {
-                    "Crew test done"
+                    tr(R.string.apps_status_collecting)
                 },
+            )
+        state == "finished" -> AppStatusLine(crewTestsDone(crewsDone), tone = StatusTone.QUIET, mark = StatusMark.DONE)
+        feedback?.state == "done" ->
+            AppStatusLine(
+                trn(R.plurals.apps_status_all_reviews_in, feedback.bought),
                 tone = StatusTone.QUIET,
                 mark = StatusMark.DONE,
             )
-        feedback?.state == "done" ->
-            AppStatusLine("All ${feedback.bought} reviews in", tone = StatusTone.QUIET, mark = StatusMark.DONE)
-        feedback?.state == "closed" -> AppStatusLine("Feedback closed", tone = StatusTone.FAINT)
-        live && !verified -> AppStatusLine("Waiting for Play", tone = StatusTone.QUIET, mark = StatusMark.WAITING)
-        state == "rejected" || state == "removed" -> AppStatusLine("Not in a crew", tone = StatusTone.QUIET)
-        live -> AppStatusLine("Ready for feedback", tone = StatusTone.QUIET)
+        feedback?.state == "closed" -> AppStatusLine(tr(R.string.apps_status_feedback_closed), tone = StatusTone.FAINT)
+        live && !verified -> AppStatusLine(tr(R.string.apps_waiting_play), tone = StatusTone.QUIET, mark = StatusMark.WAITING)
+        state == "rejected" || state == "removed" -> AppStatusLine(tr(R.string.apps_status_not_in_crew), tone = StatusTone.QUIET)
+        live -> AppStatusLine(tr(R.string.apps_status_ready_feedback), tone = StatusTone.QUIET)
         // A closed app Play has not shown to the group yet is not ready for anything; its mark says why.
-        !verified -> AppStatusLine("Add the group to its track", tone = StatusTone.QUIET)
-        else -> AppStatusLine("Ready for a crew", tone = StatusTone.QUIET)
+        !verified -> AppStatusLine(tr(R.string.apps_status_add_group), tone = StatusTone.QUIET)
+        else -> AppStatusLine(tr(R.string.apps_status_ready_crew), tone = StatusTone.QUIET)
     }
 }
+
+/** "Crew test done", or how many once there is more than one. */
+private fun crewTestsDone(done: Int): String = trn(R.plurals.apps_crew_tests_done, maxOf(1, done))
 
 /** How the app is known to be real, in the chip under its name. */
 fun verifiedChip(app: AppEntry): String =
     when (app.verifiedBy) {
-        "play" -> "Verified on Play"
-        "crew" -> "Verified by its crew"
-        "review" -> "Verified by a review"
-        else -> "Not verified"
+        "play" -> tr(R.string.apps_verified_play)
+        "crew" -> tr(R.string.apps_verified_crew)
+        "review" -> tr(R.string.apps_verified_review)
+        else -> tr(R.string.apps_not_verified)
     }
 
 /** Where the app is with crews, short enough for one line of its row. */
 fun crewStatus(app: AppEntry): String {
     val crew = app.crew
     return when {
-        crew == null && app.live -> "Live apps take feedback, not crews"
-        crew == null -> "Not in a crew yet"
-        crew.state == "waiting" -> "In ${crew.crewName}, filling up"
-        crew.state == "checking" -> "In ${crew.crewName}, members checking"
-        crew.state == "starting" -> "${crew.crewName} starts at midnight, your time"
-        crew.state == "testing" && crew.day > crew.runDays -> "Your nights in ${crew.crewName} are done"
-        crew.state == "testing" -> "Day ${crew.day} of ${crew.runDays} in ${crew.crewName}"
-        crew.state == "finished" -> if (app.crewsDone > 1) "${app.crewsDone} crew tests done" else "Crew test done"
-        crew.state == "rejected" -> "${crew.crewName} sent it back"
-        crew.state == "removed" -> "Left ${crew.crewName} after missed days"
+        crew == null && app.live -> tr(R.string.apps_crew_live_apps)
+        crew == null -> tr(R.string.apps_crew_not_yet)
+        crew.state == "waiting" -> tr(R.string.apps_crew_filling, crew.crewName)
+        crew.state == "checking" -> tr(R.string.apps_crew_checking, crew.crewName)
+        crew.state == "starting" -> tr(R.string.apps_crew_starts, crew.crewName)
+        crew.state == "testing" && crew.day > crew.runDays -> tr(R.string.apps_crew_nights_done, crew.crewName)
+        crew.state == "testing" -> tr(R.string.apps_status_day, crew.day, crew.runDays, crew.crewName)
+        crew.state == "finished" -> crewTestsDone(app.crewsDone)
+        crew.state == "rejected" -> tr(R.string.apps_crew_sent_back, crew.crewName)
+        crew.state == "removed" -> tr(R.string.apps_crew_left, crew.crewName)
         else -> crew.crewName
     }
 }

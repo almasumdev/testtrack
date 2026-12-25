@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Plus
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -70,12 +72,12 @@ internal fun AppPickerSheet(
         phase = AppPickerPhase.READY
     }
     PickerSheet(
-        title = "Feedback on which app?",
+        title = tr(R.string.apps_picker_title),
         subtitle =
             when {
-                phase != AppPickerPhase.READY || fits.isNotEmpty() -> "Your apps that can go now."
-                apps.isEmpty() -> "You haven't added an app yet."
-                else -> "Each of your apps already has a request open."
+                phase != AppPickerPhase.READY || fits.isNotEmpty() -> tr(R.string.apps_picker_can_go)
+                apps.isEmpty() -> tr(R.string.apps_picker_none)
+                else -> tr(R.string.apps_picker_all_open)
             },
         onDismiss = onDismiss,
         skipHalf = true,
@@ -102,7 +104,7 @@ internal fun AppPickerSheet(
                             Spacer(Modifier.height(8.dp))
                         }
                         Outlined(
-                            "Add a new app",
+                            tr(R.string.apps_picker_add),
                             Modifier.fillMaxWidth(),
                             icon = { Icon(Lucide.Plus, null, Modifier.size(18.dp)) },
                         ) { close(onAdd) }

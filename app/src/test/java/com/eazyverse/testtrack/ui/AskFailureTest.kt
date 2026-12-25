@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.viewmodel.lookupFailure
 import com.eazyverse.testtrack.viewmodel.packageFrom
@@ -10,6 +11,8 @@ import org.junit.Test
 import java.io.IOException
 
 class AskFailureTest {
+    private val words = EnglishWords()
+
     @Test
     fun invalidLinkAndMissingListingMarkTheField() {
         for (code in listOf("package_unreadable", "listing_not_found")) {
