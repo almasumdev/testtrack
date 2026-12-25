@@ -3,7 +3,6 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,6 +18,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageCircle
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.FeedbackUpload
@@ -69,7 +69,7 @@ internal fun CrewRunAppTile(
             app.label,
             seat.icon,
             live = null,
-            sub = app.packageName,
+            sub = app.packageName.isolated(),
             modifier =
                 if (left) {
                     Modifier

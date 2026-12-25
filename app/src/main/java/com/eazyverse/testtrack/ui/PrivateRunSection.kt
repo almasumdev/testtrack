@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +28,7 @@ import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.PrivateState
@@ -110,7 +110,7 @@ internal fun privateBandOf(
 ): PrivateBand =
     when {
         test.state == PrivateState.ENDED ->
-            PrivateBand(if (test.runOver) Lucide.Calendar else Lucide.LogOut, test.stoppedLine(), Tone.QUIET)
+            PrivateBand(if (test.runOver) Lucide.Calendar else Lucide.LogOut.mirrored(), test.stoppedLine(), Tone.QUIET)
         test.day < 1 || test.day < test.firstNight ->
             PrivateBand(Lucide.Clock, tr(R.string.lobby_band_starts_midnight), Tone.QUIET)
         !installed ->
@@ -137,7 +137,7 @@ internal fun PrivateTestTile(
             AppMark(test.packageName, test.appName, test.icon, size = 44.dp)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
-                Text(test.appName, style = AppTileName, color = Tt.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(test.appName.isolated(), style = AppTileName, color = Tt.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(
                     tr(R.string.lobby_tile_for_owner, test.ownerName),
                     style = tileStyle(12f, 14f, FontWeight.Normal),

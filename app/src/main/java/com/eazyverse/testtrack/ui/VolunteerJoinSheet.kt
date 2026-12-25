@@ -72,7 +72,7 @@ internal fun VolunteerJoinSheet(
                 )
                 SheetLine(Lucide.TriangleAlert, styled(R.string.lobby_join_miss, b = strongInk().copy(color = t.warn)), t.warn)
                 SheetLine(Lucide.MessageCircle, AnnotatedString(tr(R.string.lobby_join_chat)))
-                SheetLine(Lucide.LogOut, AnnotatedString(tr(R.string.lobby_join_leave)))
+                SheetLine(Lucide.LogOut.mirrored(), AnnotatedString(tr(R.string.lobby_join_leave)))
             }
             TintBox(Modifier.padding(top = 12.dp)) {
                 IconLine(

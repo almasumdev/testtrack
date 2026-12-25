@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -30,14 +29,17 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -70,7 +72,7 @@ private val TicketNote =
 
 /**
  * The ticket every Circle tab draws its list in: a notched card on the page ground with a 1dp
- * line, the app's mark and two lines of text, and a stub on the right behind a tear line.
+ * line, the app's mark and two lines of text, and a stub at the end behind a tear line.
  *
  * [leading] is the 52dp mark, [stub] is one of the TicketStub pieces, and the whole card is the
  * tap target when [onClick] is given. The note may carry a small [noteIcon], and both are drawn in
@@ -92,7 +94,7 @@ internal fun TicketCard(
     val t = Tt.colors
     TicketFrame(modifier, onClick, leading, stub) {
         Text(
-            title,
+            title.isolated(),
             style = TicketTitle,
             fontWeight = FontWeight.SemiBold,
             color = t.text,
@@ -168,7 +170,7 @@ internal fun HairlineRow(
  * The ticket's outline and layout, with its text block left to the caller (the loading card fills it with bars).
  *
  * With [torn] the stub has come away from the body along a zigzag: each piece is its own shape,
- * and the stub, in [stubFill], is drawn a little down and to the right and turned a few degrees.
+ * and the stub, in [stubFill], is drawn a little down and away from the body and turned a few degrees.
  * That is drawing only, so the layout is the same as a whole ticket's. [line] is the border.
  */
 @Composable
@@ -186,6 +188,7 @@ internal fun TicketFrame(
     if (torn) {
         val body = remember { TornTicketShape(TornPart.BODY) }
         val piece = remember { TornTicketShape(TornPart.STUB) }
+        val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
         Box(modifier.fillMaxWidth().heightIn(min = 76.dp)) {
             Row(
                 Modifier
@@ -203,11 +206,12 @@ internal fun TicketFrame(
                 Modifier
                     .matchParentSize()
                     .graphicsLayer {
-                        translationX = 6.dp.toPx()
+                        translationX = if (rtl) -6.dp.toPx() else 6.dp.toPx()
                         translationY = 2.dp.toPx()
-                        rotationZ = 4f
+                        rotationZ = if (rtl) -4f else 4f
                         // Turns about the middle of the stub, not of the whole ticket.
-                        transformOrigin = TransformOrigin(1f - TICKET_STUB.toPx() / 2f / size.width, 0.5f)
+                        val middle = TICKET_STUB.toPx() / 2f / size.width
+                        transformOrigin = TransformOrigin(if (rtl) middle else 1f - middle, 0.5f)
                     }.clip(piece)
                     .background(stubFill)
                     .border(1.dp, line, piece)

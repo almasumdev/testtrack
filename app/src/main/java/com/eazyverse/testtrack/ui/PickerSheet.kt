@@ -37,7 +37,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
-import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -294,7 +293,7 @@ internal fun SearchField(
         onValueChange = onValueChange,
         singleLine = true,
         interactionSource = source,
-        textStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium, color = t.text),
+        textStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium, color = t.text).typed(),
         cursorBrush = SolidColor(t.accentInk),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         modifier = modifier.fillMaxWidth(),
@@ -302,7 +301,7 @@ internal fun SearchField(
             Row(
                 Modifier
                     .fillMaxWidth()
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .clip(shape)
                     .background(t.field)
                     .border(if (focused) 1.6.dp else 1.2.dp, if (focused) t.text else t.fieldBorder, shape)

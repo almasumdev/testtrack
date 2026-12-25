@@ -21,7 +21,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -43,6 +42,7 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.InviteStatus
 import com.eazyverse.testtrack.domain.InvitedPerson
 import com.eazyverse.testtrack.domain.invitedMarked
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -212,7 +212,7 @@ private fun Figure(
                 Text(value, style = TextStyles.RecordValue, color = t.text, maxLines = 1)
                 if (unit != null) {
                     Spacer(Modifier.width(3.dp))
-                    Text(unit, style = TextStyles.ChoiceLabel, color = t.text3, maxLines = 1)
+                    Text(unit, style = TextStyles.ChoiceLabel, color = t.text3, maxLines = labelLines(1))
                 }
             }
         }

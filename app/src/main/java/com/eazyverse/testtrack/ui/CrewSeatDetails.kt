@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,6 +34,7 @@ import com.composables.icons.lucide.Coins
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -184,13 +184,19 @@ private fun SeatGroupDoneRow() {
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(tr(R.string.seat_details_group_added), style = AppTileName, color = t.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                tr(R.string.seat_details_group_added),
+                style = AppTileName,
+                color = t.text,
+                maxLines = labelLines(1),
+                overflow = TextOverflow.Ellipsis,
+            )
             Spacer(Modifier.height(2.dp))
             Text(
                 tr(R.string.seat_details_group_seen),
                 style = GroupDoneLine,
                 color = t.text3,
-                maxLines = 1,
+                maxLines = labelLines(1),
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -271,7 +277,7 @@ private fun SeatPrice(
                 trn(R.plurals.seat_price_title, CrewRules.SEAT_COST),
                 style = AppTileName,
                 color = t.text,
-                maxLines = 1,
+                maxLines = labelLines(1),
                 overflow = TextOverflow.Ellipsis,
             )
             val line =
@@ -288,7 +294,7 @@ private fun SeatPrice(
                     line,
                     style = if (short) PriceLineBold else PriceLine,
                     color = if (short) t.warn else t.text3,
-                    maxLines = 1,
+                    maxLines = labelLines(1),
                     overflow = TextOverflow.Ellipsis,
                 )
             }

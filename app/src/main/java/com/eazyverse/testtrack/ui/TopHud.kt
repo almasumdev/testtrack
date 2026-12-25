@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.grouped
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Barlow
@@ -271,7 +271,7 @@ private fun TixFigure(
         }
         if (rise.value < 1f && change != 0) {
             Text(
-                if (change > 0) "+${grouped(change)}" else grouped(change),
+                (if (change > 0) "+${grouped(change)}" else grouped(change)).isolated(),
                 Modifier
                     .align(Alignment.TopEnd)
                     .padding(top = 2.dp)

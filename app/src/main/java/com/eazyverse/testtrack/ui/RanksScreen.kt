@@ -27,7 +27,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -48,6 +47,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.BoardRow
@@ -368,7 +369,7 @@ private fun BoardRowView(
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                if (mine) tr(R.string.you_ranks_you) else row.name,
+                if (mine) tr(R.string.you_ranks_you) else row.name.isolated(),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = if (mine) FontWeight.Bold else FontWeight.Medium,
                 maxLines = 1,
@@ -379,7 +380,7 @@ private fun BoardRowView(
                 if (row.place > 0) work(row) else tr(R.string.you_ranks_not_on_board),
                 style = MaterialTheme.typography.bodySmall,
                 color = Tt.colors.text2,
-                maxLines = 1,
+                maxLines = labelLines(1),
                 overflow = TextOverflow.Ellipsis,
             )
         }

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,6 +26,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.SubcomposeAsyncImage
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.ui.theme.Tt
 import androidx.compose.foundation.Image as ComposeImage
 
@@ -213,7 +213,7 @@ fun ActionChip(
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
             fontWeight = FontWeight.SemiBold,
             color = tone,
-            maxLines = 1,
+            maxLines = labelLines(1),
         )
     }
 }

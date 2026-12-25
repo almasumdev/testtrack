@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,6 +29,8 @@ import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.Star
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -101,10 +102,10 @@ internal fun AskAppHead(app: AppEntry) {
         SourcedAppMark(app.pkg, app.name, app.icon, app.live, ownIcon = true)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(app.name, style = AppTileName, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(app.name.isolated(), style = AppTileName, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(2.dp))
             Text(
-                app.developer.ifBlank { app.pkg },
+                app.developer.ifBlank { app.pkg }.isolated(),
                 style = TextStyles.DeveloperStyle,
                 color = t.text3,
                 maxLines = 1,
@@ -198,7 +199,7 @@ internal fun AskPrice(
                 tr(R.string.circle_price_total, trn(R.plurals.common_reviews, reviews), trn(R.plurals.common_tix, cost)),
                 style = AppTileName,
                 color = t.text,
-                maxLines = 1,
+                maxLines = labelLines(1),
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(if (tix == null) 3.dp else 2.dp))
@@ -267,6 +268,6 @@ internal fun AskHint(
             .clickable(role = Role.Button, onClick = onSpot),
         contentAlignment = Alignment.Center,
     ) {
-        IconLine(icon, tone, AnnotatedString(text), TextStyles.HintStyle, tone, textAlign = TextAlign.Center, maxLines = 1)
+        IconLine(icon, tone, AnnotatedString(text), TextStyles.HintStyle, tone, textAlign = TextAlign.Center, maxLines = labelLines(1))
     }
 }

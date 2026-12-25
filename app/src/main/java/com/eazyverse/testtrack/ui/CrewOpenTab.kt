@@ -19,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,6 +45,7 @@ import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -206,7 +206,13 @@ internal fun CrewOpenHeader(crew: Crew?) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Lucide.Clock, null, Modifier.size(11.dp), tint = t.accentInk)
                         Spacer(Modifier.width(4.dp))
-                        Text(estimate.text, style = EstimateStyle, color = t.accentInk, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            estimate.text,
+                            style = EstimateStyle,
+                            color = t.accentInk,
+                            maxLines = labelLines(1),
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
             }
         }
@@ -215,7 +221,7 @@ internal fun CrewOpenHeader(crew: Crew?) {
 
 @Composable
 private fun QuietLine(text: String) =
-    Text(text, style = QuietStyle, color = Tt.colors.text3, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(text, style = QuietStyle, color = Tt.colors.text3, maxLines = labelLines(1), overflow = TextOverflow.Ellipsis)
 
 private val TermsStyle = TextStyle(fontFamily = Barlow, fontSize = 13.sp, lineHeight = 18.sp)
 private const val INFO_MARK = "info"
@@ -304,7 +310,13 @@ private fun OpenStatusRow(
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, style = tileStyle(14f, 19f, FontWeight.SemiBold), color = t.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                title,
+                style = tileStyle(14f, 19f, FontWeight.SemiBold),
+                color = t.text,
+                maxLines = labelLines(1),
+                overflow = TextOverflow.Ellipsis,
+            )
             Text(
                 note,
                 style = tileStyle(12.5f, 15f, FontWeight.Normal),
@@ -315,7 +327,7 @@ private fun OpenStatusRow(
         }
         if (onClick != null) {
             Spacer(Modifier.width(8.dp))
-            Icon(Lucide.ChevronRight, null, Modifier.size(18.dp), tint = t.text4)
+            Icon(Lucide.ChevronRight.mirrored(), null, Modifier.size(18.dp), tint = t.text4)
         }
     }
 }

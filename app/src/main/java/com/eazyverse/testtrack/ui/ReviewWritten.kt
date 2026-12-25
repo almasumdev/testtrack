@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,7 +50,7 @@ internal fun WrittenAsk(
                         .clip(RoundedCornerShape(10.dp))
                         .background(t.glass2.copy(alpha = 0.55f))
                         .padding(12.dp),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.typed(),
                     color = t.text,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(ReviewLineGap)) {

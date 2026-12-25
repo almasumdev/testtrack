@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,6 +36,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Play
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -172,16 +172,21 @@ private fun PrivateTestDetails(test: PrivateTest) {
             AppMark(test.packageName, test.appName, test.icon, size = 52.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(test.appName, style = AppTileName, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(test.appName.isolated(), style = AppTileName, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 if (test.packageName.isNotBlank()) {
-                    Text(test.packageName, style = tileStyle(12f, 14f, FontWeight.Normal), color = t.text3, maxLines = 1)
+                    Text(test.packageName.isolated(), style = tileStyle(12f, 14f, FontWeight.Normal), color = t.text3, maxLines = 1)
                 }
             }
         }
         Spacer(Modifier.height(16.dp))
         CrewCard(padding = PaddingValues(16.dp)) {
             when {
-                ended -> StatusChip(tr(R.string.lobby_page_stopped), Tone.QUIET, if (test.runOver) Lucide.Calendar else Lucide.LogOut)
+                ended ->
+                    StatusChip(
+                        tr(R.string.lobby_page_stopped),
+                        Tone.QUIET,
+                        if (test.runOver) Lucide.Calendar else Lucide.LogOut.mirrored(),
+                    )
                 test.openedToday -> StatusChip(tr(R.string.lobby_opened_tonight), Tone.OK, Lucide.CircleCheck)
                 else -> StatusChip(tr(R.string.lobby_not_opened_tonight), Tone.QUIET, Lucide.Moon)
             }

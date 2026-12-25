@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -106,7 +105,7 @@ internal fun ReviewRulesAgreement(
     val label = tr(R.string.review_rules_agree)
     val style = MaterialTheme.typography.bodyMedium
     // The first line's centre sits at the checkbox's centre (24dp down in the 48dp target).
-    val firstLine = with(LocalDensity.current) { style.lineHeight.toDp() }
+    val firstLine = with(LocalDensity.current) { style.lineOf(label).toDp() }
     val top = (AgreeTarget / 2 - firstLine / 2).coerceAtLeast(0.dp)
     Row(
         Modifier

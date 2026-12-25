@@ -25,7 +25,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -38,7 +37,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -140,14 +138,11 @@ private fun EmptyProofBox(
                 maxLines = 1,
             )
             Spacer(Modifier.height(2.dp))
-            Text(
+            FitText(
                 tr(R.string.chat_proof_play_hint),
-                style = MaterialTheme.typography.bodySmall,
-                fontSize = 13.sp,
+                MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp),
+                t.text3,
                 fontWeight = FontWeight.Medium,
-                color = t.text3,
-                textAlign = TextAlign.Center,
-                maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }

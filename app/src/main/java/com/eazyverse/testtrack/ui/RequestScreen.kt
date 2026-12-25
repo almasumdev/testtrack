@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +36,7 @@ import com.eazyverse.testtrack.domain.requestReviewStatus
 import com.eazyverse.testtrack.domain.shownPhrase
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
+import com.eazyverse.testtrack.ui.Text
 import com.eazyverse.testtrack.ui.theme.Tt
 import java.time.Instant
 
@@ -122,7 +122,7 @@ fun RequestCheck(
         }
         askedLine(request.feedback, request.needsChars)?.let { (line, figure) ->
             Spacer(Modifier.height(14.dp))
-            InfoLine(strong(line, figure), icon = Lucide.Text)
+            InfoLine(strong(line, figure), icon = Lucide.Text.mirrored())
         }
         if (request.readyTexts.isNotEmpty()) {
             Spacer(Modifier.height(6.dp))
@@ -223,7 +223,7 @@ private fun RequestReviewCard(
             if (waiting || sent) {
                 Icon(
                     when {
-                        waiting -> Lucide.ChevronRight
+                        waiting -> Lucide.ChevronRight.mirrored()
                         open -> Lucide.ChevronUp
                         else -> Lucide.ChevronDown
                     },

@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -288,7 +287,7 @@ private fun SentBack(
         CrewHero(
             chip = if (byTeam) tr(R.string.lobby_chip_taken_out) else tr(R.string.lobby_chip_sent_back),
             tone = Tone.BAD,
-            icon = Lucide.Undo2,
+            icon = Lucide.Undo2.mirrored(),
             headline = if (byTeam) tr(R.string.lobby_team_took_app_out) else tr(R.string.lobby_your_app_came_back),
             line =
                 mine.outReason.ifBlank {

@@ -71,7 +71,7 @@ internal fun ReviewThread(
         if (review.needsChars > 0) {
             val figure = "${review.needsChars}+"
             val askedFor = trn(R.plurals.circle_thread_asked_chars, review.needsChars)
-            ThreadNote(noteText(askedFor, figure), icon = Lucide.Text)
+            ThreadNote(noteText(askedFor, figure), icon = Lucide.Text.mirrored())
         }
         val sentTime = ChatThread.clock(sent, hour24 = hour24)
         ThreadGroup(

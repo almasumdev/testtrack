@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,13 +43,13 @@ internal fun PlayAbout(
     SectionHeading(tr(R.string.apps_about_title), tag = tr(R.string.apps_about_from_play), top = 24.dp, tagBeside = true)
     if (short.isNotBlank()) {
         SmallHeading(tr(R.string.apps_short_description), top = 0.dp, bottom = 4.dp)
-        Text(short.trim(), style = ShortStyle, color = t.text)
+        Text(short.trim(), style = ShortStyle.typed(), color = t.text)
     }
     if (full.isNotBlank()) {
         SmallHeading(tr(R.string.apps_full_description), top = if (short.isNotBlank()) 16.dp else 0.dp, bottom = 4.dp)
         paragraphs(full).forEachIndexed { index, paragraph ->
             if (index > 0) Spacer(Modifier.height(10.dp))
-            Text(paragraph, style = FullStyle, color = t.text)
+            Text(paragraph, style = FullStyle.typed(), color = t.text)
         }
     }
 }

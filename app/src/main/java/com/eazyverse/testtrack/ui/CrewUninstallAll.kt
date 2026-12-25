@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +38,8 @@ import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Trash2
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -108,7 +109,7 @@ private fun UninstallCardBox(
 ) {
     val t = Tt.colors
     val trash = rememberVectorPainter(Lucide.Trash2)
-    val next = rememberVectorPainter(Lucide.ArrowRight)
+    val next = rememberVectorPainter(Lucide.ArrowRight.mirrored())
     val done = run?.removed?.size ?: 0
     val total = run?.total ?: left
     CrewCard(padding = PaddingValues(14.dp)) {
@@ -193,13 +194,13 @@ private fun CardTop(
         IconTile(icon, size = 40.dp, glyph = 20.dp, corner = 12.dp)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, style = CardTitle, color = t.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, style = CardTitle, color = t.text, maxLines = labelLines(1), overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(2.dp))
             Text(
                 line,
                 style = if (sub == Color.Unspecified) RowLine else RowLine.copy(fontWeight = FontWeight.SemiBold),
                 color = if (sub == Color.Unspecified) t.text3 else sub,
-                maxLines = 1,
+                maxLines = labelLines(1),
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -310,7 +311,7 @@ private fun UninstallAppRow(
             UninstallRowState.REMOVED -> tr(R.string.cpage_uninstall_row_removed) to Status.posted
             UninstallRowState.EARLIER -> tr(R.string.cpage_card_not_installed) to t.text3
             UninstallRowState.KEPT -> tr(R.string.cpage_uninstall_row_kept) to t.text3
-            else -> (if (app.left) tr(R.string.cpage_uninstall_row_left) else app.packageName) to t.text3
+            else -> (if (app.left) tr(R.string.cpage_uninstall_row_left) else app.packageName.isolated()) to t.text3
         }
     Row(
         Modifier
@@ -343,7 +344,7 @@ private fun UninstallAppRow(
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                app.name,
+                app.name.isolated(),
                 style = RowName,
                 color = t.text,
                 maxLines = 1,
@@ -355,7 +356,7 @@ private fun UninstallAppRow(
                 line,
                 style = if (lineInk == t.text3) RowLine else RowLine.copy(fontWeight = FontWeight.SemiBold),
                 color = lineInk,
-                maxLines = 1,
+                maxLines = labelLines(1),
                 overflow = TextOverflow.Ellipsis,
             )
         }

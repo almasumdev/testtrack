@@ -261,7 +261,7 @@ private fun SendNote(
     if (ready != null && note.trim() != ready.trim()) {
         Spacer(Modifier.height(2.dp))
         Box(Modifier.offset(x = (-8).dp)) {
-            InlineAction(tr(R.string.review_note_put_ready), leading = Lucide.Text) { onNote(ready.take(max)) }
+            InlineAction(tr(R.string.review_note_put_ready), leading = Lucide.Text.mirrored()) { onNote(ready.take(max)) }
         }
     }
 }

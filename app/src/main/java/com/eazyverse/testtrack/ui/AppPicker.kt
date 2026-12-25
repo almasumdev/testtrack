@@ -30,6 +30,7 @@ import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Plus
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
@@ -128,14 +129,14 @@ private fun PickRow(
         app.name,
         app.icon,
         app.live,
-        app.pkg,
+        app.pkg.isolated(),
         Modifier
             .appTileFrame()
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) {}
             .padding(AppTilePadding),
         ownIcon = true,
-        trailing = { Icon(Lucide.ChevronRight, null, Modifier.size(18.dp), tint = Tt.colors.text4) },
+        trailing = { Icon(Lucide.ChevronRight.mirrored(), null, Modifier.size(18.dp), tint = Tt.colors.text4) },
         subGap = 0.dp,
         subStyle = TextStyles.DeveloperStyle,
     )
