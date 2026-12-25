@@ -20,7 +20,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.eazyverse.testtrack.data.PushRepo
 import com.eazyverse.testtrack.domain.NotifyAsk
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.NotifySwitch
@@ -113,9 +112,10 @@ private fun rationale(context: Context): Boolean =
  * channel's own page, which is where its switch is.
  */
 private fun openNotificationSettings(context: Context) {
+    val channel = NotifySwitch.offChannel(context)
     val page =
-        if (PushRepo.crewsChannelOff(context)) {
-            Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_CHANNEL_ID, PushRepo.CHANNEL_REMINDERS)
+        if (channel != null) {
+            Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_CHANNEL_ID, channel)
         } else {
             Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
         }
