@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Buttons on an app's tile, in the run and in its sheets. -->
+    <string name="run_action_update">تحديث</string>
+    <string name="run_action_uninstall">إلغاء التثبيت</string>
+    <string name="run_action_withdraw">سحب البلاغ</string>
+    <string name="run_action_write">كتابة</string>
+    <string name="run_action_add_screenshot">إضافة لقطة</string>
+    <string name="run_action_report">إبلاغ</string>
+
+    <!-- The status line on an app's tile. -->
+    <string name="run_tile_left">خرج من الجولة</string>
+    <string name="run_tile_left_why">لم يعد عليك اختبار هذا التطبيق.</string>
+    <string name="run_tile_reported_not_installed">أُبلغ عنه، غير مثبت</string>
+    <string name="run_tile_reported_needs_play">أُبلغ عنه، يلزم نسخة Play</string>
+    <string name="run_tile_reported_needs_update">أُبلغ عنه، يلزم تحديث</string>
+    <string name="run_tile_reported_tonight">أبلغت عنه اليوم</string>
+    <string name="run_tile_play_required">يلزم نسخة Play</string>
+    <string name="run_tile_not_installed">غير مثبت</string>
+    <string name="run_tile_outside_play">ثُبتت هذه النسخة من خارج Google Play. ثبّت نسخة Google Play حتى يُحتسب اختبارك.</string>
+    <string name="run_tile_update_required">التحديث مطلوب</string>
+    <string name="run_tile_update_available">يتوفر تحديث</string>
+    <string name="run_tile_upload_waiting">الرفع معلّق</string>
+    <string name="run_tile_upload_failed">تعذّر الرفع</string>
+    <string name="run_tile_uploading_shot">جارٍ رفع اللقطة</string>
+    <string name="run_tile_upload_late_why">لقطة الشاشة محفوظة على هاتفك وتنتظر منذ أكثر من 3 ساعات. أعد محاولة الرفع لإتمام هذا الاختبار.</string>
+    <string name="run_tile_upload_failed_why">لقطة الشاشة محفوظة على هاتفك. أعد المحاولة لإتمام هذا الاختبار.</string>
+    <string name="run_tile_upload_going_why">يُحتسب هذا الاختبار بعد اكتمال الرفع.</string>
+    <string name="run_tile_shot_needed">يلزم لقطة شاشة</string>
+    <string name="run_shot_saved_why">حفظنا وقتك في التطبيق. أضف لقطة شاشة منه ليُحتسب هذا الاختبار.</string>
+    <string name="run_tile_opened">فتحته اليوم</string>
+    <string name="run_tile_optional">اختياري اليوم</string>
+    <string name="run_tile_ready">جاهز للاختبار</string>
+    <string name="run_tile_feedback_overdue">تأخرت الملاحظات</string>
+    <string name="run_tile_feedback_why">أرسل ملاحظات خاصة على Google Play حتى يُحتسب اختبارك.</string>
+    <string name="run_tile_feedback_sent">تم إرسال الملاحظات</string>
+    <string name="run_tile_picture_not_sent">لم تُرسل الصورة</string>
+    <string name="run_tile_picture_retry_why">صورة ملاحظاتك محفوظة على هاتفك. أعد المحاولة لإرسالها.</string>
+    <string name="run_tile_uploading_picture">جارٍ رفع الصورة</string>
+    <string name="run_tile_private_overdue">تأخرت الملاحظات الخاصة</string>
+    <string name="run_tile_private_by">ملاحظات خاصة [b]قبل نهاية اليوم %1$d[/b]</string>
+
+    <!-- The row of small app icons, read out by TalkBack. -->
+    <string name="run_icons_said">تطبيقات اليوم: %1$s، %2$s، %3$s.</string>
+    <string name="run_icons_said_out">تطبيقات اليوم: %1$s، %2$s، %3$s، %4$s.</string>
+    <plurals name="run_icons_opened">
+        <item quantity="zero">المفتوحة: %1$d</item>
+        <item quantity="one">المفتوحة: %1$d</item>
+        <item quantity="two">المفتوحة: %1$d</item>
+        <item quantity="few">المفتوحة: %1$d</item>
+        <item quantity="many">المفتوحة: %1$d</item>
+        <item quantity="other">المفتوحة: %1$d</item>
+    </plurals>
+    <plurals name="run_icons_reported">
+        <item quantity="zero">المُبلغ عنها: %1$d</item>
+        <item quantity="one">المُبلغ عنها: %1$d</item>
+        <item quantity="two">المُبلغ عنها: %1$d</item>
+        <item quantity="few">المُبلغ عنها: %1$d</item>
+        <item quantity="many">المُبلغ عنها: %1$d</item>
+        <item quantity="other">المُبلغ عنها: %1$d</item>
+    </plurals>
+    <plurals name="run_icons_left">
+        <item quantity="zero">المتبقية: %1$d</item>
+        <item quantity="one">المتبقية: %1$d</item>
+        <item quantity="two">المتبقية: %1$d</item>
+        <item quantity="few">المتبقية: %1$d</item>
+        <item quantity="many">المتبقية: %1$d</item>
+        <item quantity="other">المتبقية: %1$d</item>
+    </plurals>
+    <plurals name="run_icons_out">
+        <item quantity="zero">الخارجة: %1$d</item>
+        <item quantity="one">الخارجة: %1$d</item>
+        <item quantity="two">الخارجة: %1$d</item>
+        <item quantity="few">الخارجة: %1$d</item>
+        <item quantity="many">الخارجة: %1$d</item>
+        <item quantity="other">الخارجة: %1$d</item>
+    </plurals>
+
+    <!-- A newer version of an app is out. -->
+    <string name="run_update_named_now">نشر %1$s الإصدار %2$s. لم يعد فتح النسخة القديمة يُحتسب، فحدّثها قبل فتحها.</string>
+    <string name="run_update_new_now">نشر %1$s إصدارًا جديدًا. لم يعد فتح النسخة القديمة يُحتسب، فحدّثها قبل فتحها.</string>
+    <string name="run_update_named_until">نشر %1$s الإصدار %2$s. تظل نسختك محتسبة حتى %3$s، وبعدها يُحتسب الجديد فقط.</string>
+    <string name="run_update_new_until">نشر %1$s إصدارًا جديدًا. تظل نسختك محتسبة حتى %2$s، وبعدها يُحتسب الجديد فقط.</string>
+
+    <!-- Used in more than one place below. -->
+    <string name="run_view_crew">عرض المجموعة</string>
+    <string name="run_open_app">فتح %1$s</string>
+    <string name="run_nights_done">انتهت أيامك</string>
+    <string name="run_miss_tonight_too">إذا فاتك اليوم أيضًا، يخرج تطبيقك من هذه المجموعة.</string>
+    <string name="run_no_need_tonight">لست مضطرًا إلى فتحه اليوم.</string>
+    <plurals name="run_tix_earned">
+        <item quantity="zero">كسبت %1$d tix</item>
+        <item quantity="one">كسبت %1$d tix</item>
+        <item quantity="two">كسبت %1$d tix</item>
+        <item quantity="few">كسبت %1$d tix</item>
+        <item quantity="many">كسبت %1$d tix</item>
+        <item quantity="other">كسبت %1$d tix</item>
+    </plurals>
+
+    <!-- Run tab, the top card about tonight. -->
+    <string name="run_summary_tonight">اليوم</string>
+    <string name="run_summary_guide">دليل اليوم</string>
+    <plurals name="run_summary_left_caption">
+        <item quantity="zero">تطبيق متبقٍ اليوم</item>
+        <item quantity="one">تطبيق متبقٍ اليوم</item>
+        <item quantity="two">تطبيقان متبقيان اليوم</item>
+        <item quantity="few">تطبيقات متبقية اليوم</item>
+        <item quantity="many">تطبيقًا متبقيًا اليوم</item>
+        <item quantity="other">تطبيق متبقٍ اليوم</item>
+    </plurals>
+    <string name="run_summary_completed">مكتمل</string>
+    <string name="run_summary_opened">مفتوح</string>
+    <string name="run_summary_nothing_more">لم يبقَ عليك شيء</string>
+    <plurals name="run_summary_apps_left">
+        <item quantity="zero">لم يبقَ أي تطبيق</item>
+        <item quantity="one">بقي تطبيق واحد</item>
+        <item quantity="two">بقي تطبيقان</item>
+        <item quantity="few">بقيت %1$d تطبيقات</item>
+        <item quantity="many">بقي %1$d تطبيقًا</item>
+        <item quantity="other">بقي %1$d تطبيق</item>
+    </plurals>
+    <string name="run_summary_nothing_tonight">لا شيء مطلوب منك اليوم</string>
+    <string name="run_summary_done_tonight">أنهيت مهام اليوم</string>
+    <string name="run_summary_closes">تُغلق المجموعة عندما ينتهي كل الأعضاء.</string>
+    <string name="run_summary_out">لم يعد تطبيقك ضمن هذه الجولات.</string>
+    <string name="run_summary_crews_to_go">%1$s، المتبقي %2$s</string>
+    <string name="run_summary_per_app">%1$d ث لكل تطبيق</string>
+    <plurals name="run_summary_nights_left">
+        <item quantity="zero">لم تبقَ أيام</item>
+        <item quantity="one">بقي يوم واحد</item>
+        <item quantity="two">بقي يومان</item>
+        <item quantity="few">بقيت %1$d أيام</item>
+        <item quantity="many">بقي %1$d يومًا</item>
+        <item quantity="other">بقي %1$d يوم</item>
+    </plurals>
+    <string name="run_summary_run_all">فتح الكل</string>
+    <plurals name="run_summary_run_all_ready">
+        <item quantity="zero">فتح الكل (%1$d)</item>
+        <item quantity="one">فتح الكل (%1$d)</item>
+        <item quantity="two">فتح الكل (%1$d)</item>
+        <item quantity="few">فتح الكل (%1$d)</item>
+        <item quantity="many">فتح الكل (%1$d)</item>
+        <item quantity="other">فتح الكل (%1$d)</item>
+    </plurals>
+
+    <!-- The "Nightly guide" sheet. -->
+    <string name="run_guide_open">افتح كل تطبيق لمدة [b]%1$s[/b]. يُحتسب إذا ظل على الشاشة [b]%2$s[/b] على الأقل مع [b]صورة[/b].</string>
+    <plurals name="run_guide_seconds">
+        <item quantity="zero">%1$d ثانية</item>
+        <item quantity="one">ثانية واحدة</item>
+        <item quantity="two">ثانيتين</item>
+        <item quantity="few">%1$d ثوانٍ</item>
+        <item quantity="many">%1$d ثانية</item>
+        <item quantity="other">%1$d ثانية</item>
+    </plurals>
+    <string name="run_guide_setup">ثبّت من [b]Google Play[/b]، واسمح بالوصول إلى [b]بيانات الاستخدام[/b]، ووافق على [b]مشاركة الشاشة[/b] لهذه المرة.</string>
+    <string name="run_guide_midnight">أنهِ التطبيقات المطلوبة منك اليوم قبل [b]منتصف الليل بتوقيتك[/b]. الصور المعلّقة يُعاد إرسالها تلقائيًا.</string>
+    <string name="run_guide_done">تم</string>
+
+    <!-- Run tab, the "Updates" section. -->
+    <string name="run_updates_heading">المستجدات</string>
+    <plurals name="run_updates_to_install">
+        <item quantity="zero">لا تطبيقات للتثبيت</item>
+        <item quantity="one">تطبيق واحد بحاجة إلى تثبيت</item>
+        <item quantity="two">تطبيقان بحاجة إلى تثبيت</item>
+        <item quantity="few">%1$d تطبيقات بحاجة إلى تثبيت</item>
+        <item quantity="many">%1$d تطبيقًا بحاجة إلى تثبيت</item>
+        <item quantity="other">%1$d تطبيق بحاجة إلى تثبيت</item>
+    </plurals>
+    <plurals name="run_updates_get_copy">
+        <item quantity="zero">ثبّت نسخة Google Play</item>
+        <item quantity="one">ثبّت نسخة Google Play</item>
+        <item quantity="two">ثبّت نسختي Google Play</item>
+        <item quantity="few">ثبّت نسخ Google Play</item>
+        <item quantity="many">ثبّت نسخ Google Play</item>
+        <item quantity="other">ثبّت نسخ Google Play</item>
+    </plurals>
+    <string name="run_updates_view">عرض</string>
+    <string name="run_updates_missed">فاتك يوم أمس</string>
+    <string name="run_updates_missed_in">فاتك يوم أمس في %1$s</string>
+    <plurals name="run_updates_left">
+        <item quantity="zero">لم يبقَ شيء [b]قبل منتصف الليل[/b]</item>
+        <item quantity="one">بقي تطبيق واحد [b]قبل منتصف الليل[/b]</item>
+        <item quantity="two">بقي تطبيقان [b]قبل منتصف الليل[/b]</item>
+        <item quantity="few">بقيت %1$d تطبيقات [b]قبل منتصف الليل[/b]</item>
+        <item quantity="many">بقي %1$d تطبيقًا [b]قبل منتصف الليل[/b]</item>
+        <item quantity="other">بقي %1$d تطبيق [b]قبل منتصف الليل[/b]</item>
+    </plurals>
+    <plurals name="run_updates_left_in">
+        <item quantity="zero">لم يبقَ شيء في %2$s [b]قبل منتصف الليل[/b]</item>
+        <item quantity="one">بقي تطبيق واحد في %2$s [b]قبل منتصف الليل[/b]</item>
+        <item quantity="two">بقي تطبيقان في %2$s [b]قبل منتصف الليل[/b]</item>
+        <item quantity="few">بقيت %1$d تطبيقات في %2$s [b]قبل منتصف الليل[/b]</item>
+        <item quantity="many">بقي %1$d تطبيقًا في %2$s [b]قبل منتصف الليل[/b]</item>
+        <item quantity="other">بقي %1$d تطبيق في %2$s [b]قبل منتصف الليل[/b]</item>
+    </plurals>
+    <string name="run_updates_finish">أنهِ كل التطبيقات المطلوبة منك قبل منتصف الليل بتوقيتك.</string>
+
+    <!-- Screenshots missing or not sent yet. -->
+    <string name="run_shots_missing">لقطة الشاشة ناقصة</string>
+    <string name="run_shots_time_saved">حُفظ وقت اختبارك لتطبيق %1$s</string>
+    <string name="run_shots_retake_or_saved">يمكنك التقاطها من جديد أو استخدام لقطة محفوظة.</string>
+    <string name="run_shots_add">إضافة</string>
+    <string name="run_shots_waiting">الرفع معلّق منذ أكثر من 3 ساعات</string>
+    <plurals name="run_shots_failed">
+        <item quantity="zero">تعذّر رفع %1$d لقطة</item>
+        <item quantity="one">تعذّر رفع لقطة واحدة</item>
+        <item quantity="two">تعذّر رفع لقطتين</item>
+        <item quantity="few">تعذّر رفع %1$d لقطات</item>
+        <item quantity="many">تعذّر رفع %1$d لقطة</item>
+        <item quantity="other">تعذّر رفع %1$d لقطة</item>
+    </plurals>
+    <plurals name="run_shots_uploading">
+        <item quantity="zero">جارٍ رفع %1$d لقطة شاشة</item>
+        <item quantity="one">جارٍ رفع لقطة شاشة</item>
+        <item quantity="two">جارٍ رفع لقطتي شاشة</item>
+        <item quantity="few">جارٍ رفع %1$d لقطات شاشة</item>
+        <item quantity="many">جارٍ رفع %1$d لقطة شاشة</item>
+        <item quantity="other">جارٍ رفع %1$d لقطة شاشة</item>
+    </plurals>
+    <plurals name="run_shots_saved">
+        <item quantity="zero">%1$d لقطة شاشة محفوظة على هاتفك</item>
+        <item quantity="one">لقطة شاشة واحدة محفوظة على هاتفك</item>
+        <item quantity="two">لقطتا شاشة محفوظتان على هاتفك</item>
+        <item quantity="few">%1$d لقطات شاشة محفوظة على هاتفك</item>
+        <item quantity="many">%1$d لقطة شاشة محفوظة على هاتفك</item>
+        <item quantity="other">%1$d لقطة شاشة محفوظة على هاتفك</item>
+    </plurals>
+    <string name="run_shots_late_why">هذه اللقطات تنتظر منذ أكثر من 3 ساعات. تُحتسب الاختبارات بعد اكتمال الرفع. تحقق من الاتصال ثم أعد المحاولة.</string>
+    <string name="run_shots_failed_why">لقطات الشاشة محفوظة على هاتفك. أعد المحاولة لإتمام الاختبارات.</string>
+    <plurals name="run_shots_counts_once">
+        <item quantity="zero">تُحتسب بعد إرسال اللقطات. تأكد من اتصالك بالإنترنت.</item>
+        <item quantity="one">يُحتسب بعد إرسال اللقطة. تأكد من اتصالك بالإنترنت.</item>
+        <item quantity="two">يُحتسبان بعد إرسال اللقطتين. تأكد من اتصالك بالإنترنت.</item>
+        <item quantity="few">تُحتسب بعد إرسال اللقطات. تأكد من اتصالك بالإنترنت.</item>
+        <item quantity="many">تُحتسب بعد إرسال اللقطات. تأكد من اتصالك بالإنترنت.</item>
+        <item quantity="other">تُحتسب بعد إرسال اللقطات. تأكد من اتصالك بالإنترنت.</item>
+    </plurals>
+
+    <!-- Dialog for adding a missing screenshot. -->
+    <string name="run_choice_title">إضافة لقطة شاشة</string>
+    <string name="run_choice_body">حفظنا وقتك. أضف لقطة ليُحتسب هذا الاختبار.</string>
+    <string name="run_choice_retake">التقاط جديد</string>
+    <string name="run_choice_use_saved">لقطة محفوظة</string>
+
+    <!-- Apps that "Run all" leaves out. -->
+    <plurals name="run_attention_feedback">
+        <item quantity="zero">لا تطبيقات تحتاج إلى ملاحظات</item>
+        <item quantity="one">تطبيق واحد يحتاج إلى ملاحظات</item>
+        <item quantity="two">تطبيقان يحتاجان إلى ملاحظات</item>
+        <item quantity="few">%1$d تطبيقات تحتاج إلى ملاحظات</item>
+        <item quantity="many">%1$d تطبيقًا يحتاج إلى ملاحظات</item>
+        <item quantity="other">%1$d تطبيق يحتاج إلى ملاحظات</item>
+    </plurals>
+    <plurals name="run_attention_update">
+        <item quantity="zero">لا تطبيقات تحتاج إلى تحديث</item>
+        <item quantity="one">تطبيق واحد يحتاج إلى تحديث</item>
+        <item quantity="two">تطبيقان يحتاجان إلى تحديث</item>
+        <item quantity="few">%1$d تطبيقات تحتاج إلى تحديث</item>
+        <item quantity="many">%1$d تطبيقًا يحتاج إلى تحديث</item>
+        <item quantity="other">%1$d تطبيق يحتاج إلى تحديث</item>
+    </plurals>
+    <plurals name="run_attention_mixed">
+        <item quantity="zero">لا تطبيقات تحتاج إلى إجراء</item>
+        <item quantity="one">تطبيق واحد يحتاج إلى إجراء منك</item>
+        <item quantity="two">تطبيقان يحتاجان إلى إجراء منك</item>
+        <item quantity="few">%1$d تطبيقات تحتاج إلى إجراء منك</item>
+        <item quantity="many">%1$d تطبيقًا يحتاج إلى إجراء منك</item>
+        <item quantity="other">%1$d تطبيق يحتاج إلى إجراء منك</item>
+    </plurals>
+    <string name="run_attention_feedback_why">أرسل ملاحظات خاصة على Google Play لهذه التطبيقات حتى يُحتسب اختبارها.</string>
+    <string name="run_attention_update_why">النسخ المثبتة أقدم من الإصدارات المطلوبة. حدّثها من Google Play قبل الاختبار.</string>
+    <string name="run_attention_mixed_why">بعض التطبيقات يحتاج إلى ملاحظات خاصة، وبعضها إلى تحديث من Google Play. اعرض القائمة لمعرفة المطلوب لكل منها.</string>
+    <string name="run_attention_feedback_title">تطبيقات تنتظر ملاحظاتك</string>
+    <string name="run_attention_update_title">تطبيقات للتحديث</string>
+    <string name="run_attention_mixed_title">تطبيقات تحتاج إلى إجراء</string>
+    <string name="run_attention_ready">هذه التطبيقات جاهزة للاختبار.</string>
+
+    <!-- The sheet listing apps to install. -->
+    <string name="run_installs_title">تطبيقات للتثبيت</string>
+    <string name="run_installs_ready">كل هذه التطبيقات جاهزة. يمكنك متابعة اختبار اليوم.</string>
+    <string name="run_installs_get_play">ثبّت نسخة Google Play</string>
+    <string name="run_installs_missing">ليس على هاتفك بعد</string>
+
+    <!-- A crew's card in the list of runs. -->
+    <string name="run_row_night">اليوم %1$d من %2$d</string>
+    <string name="run_row_out">خرجت</string>
+    <string name="run_row_starts_in">تبدأ بعد %1$s</string>
+    <string name="run_row_starts_any_moment">تبدأ في أي لحظة</string>
+    <string name="run_row_app_out">تطبيقك خارج الجولة</string>
+    <string name="run_row_done_tonight">انتهيت لهذا اليوم</string>
+    <plurals name="run_row_apps_left">
+        <item quantity="zero">لم يبقَ شيء اليوم</item>
+        <item quantity="one">بقي تطبيق واحد اليوم</item>
+        <item quantity="two">بقي تطبيقان اليوم</item>
+        <item quantity="few">بقيت %1$d تطبيقات اليوم</item>
+        <item quantity="many">بقي %1$d تطبيقًا اليوم</item>
+        <item quantity="other">بقي %1$d تطبيق اليوم</item>
+    </plurals>
+    <plurals name="run_row_opened_yours">
+        <item quantity="zero">فتح تطبيقك %1$d من %2$d</item>
+        <item quantity="one">فتح تطبيقك %1$d من %2$d</item>
+        <item quantity="two">فتح تطبيقك %1$d من %2$d</item>
+        <item quantity="few">فتح تطبيقك %1$d من %2$d</item>
+        <item quantity="many">فتح تطبيقك %1$d من %2$d</item>
+        <item quantity="other">فتح تطبيقك %1$d من %2$d</item>
+    </plurals>
+    <string name="run_row_missed">فاتك يوم أمس. أكمل اليوم ليبقى تطبيقك.</string>
+
+    <!-- A crew's page, the card about tonight. -->
+    <string name="run_hero_was_last">كان ذلك اليوم الأخير.</string>
+    <string name="run_hero_day_begins">يبدأ اليوم %1$d عند منتصف الليل بتوقيتك.</string>
+    <string name="run_hero_nothing_tonight">لا شيء لفتحه اليوم.</string>
+    <string name="run_hero_no_misses">لم يفتك أي يوم.</string>
+    <string name="run_hero_owe_nothing">لا شيء مطلوب منك اليوم، فلا يمكن أن يفوتك.</string>
+    <plurals name="run_hero_all_opened">
+        <item quantity="zero">فتحت المطلوب كله (%1$d).</item>
+        <item quantity="one">فتحت المطلوب كله (%1$d).</item>
+        <item quantity="two">فتحت المطلوب كله (%1$d).</item>
+        <item quantity="few">فتحت المطلوب كله (%1$d).</item>
+        <item quantity="many">فتحت المطلوب كله (%1$d).</item>
+        <item quantity="other">فتحت المطلوب كله (%1$d).</item>
+    </plurals>
+    <string name="run_hero_not_from_play">لم يُثبّت %1$s من Google Play، فثبّته منه أولًا.</string>
+    <string name="run_hero_needs_update">يجب تحديث %1$s حتى يُحتسب.</string>
+    <plurals name="run_hero_need_play">
+        <item quantity="zero">لا تطبيقات تحتاج إلى تحديث أو نسخة Google Play.</item>
+        <item quantity="one">تطبيق واحد يحتاج أولًا إلى تحديث أو نسخة من Google Play.</item>
+        <item quantity="two">تطبيقان يحتاجان أولًا إلى تحديث أو نسخة من Google Play.</item>
+        <item quantity="few">%1$d تطبيقات تحتاج أولًا إلى تحديث أو نسخة من Google Play.</item>
+        <item quantity="many">%1$d تطبيقًا يحتاج أولًا إلى تحديث أو نسخة من Google Play.</item>
+        <item quantity="other">%1$d تطبيق يحتاج أولًا إلى تحديث أو نسخة من Google Play.</item>
+    </plurals>
+    <plurals name="run_hero_volunteer_rule">
+        <item quantity="zero">افتح المطلوب كله (%1$d) قبل منتصف الليل بتوقيتك. إذا بقي تطبيق واحد دون فتح خرجت.</item>
+        <item quantity="one">افتح المطلوب كله (%1$d) قبل منتصف الليل بتوقيتك. إذا بقي تطبيق واحد دون فتح خرجت.</item>
+        <item quantity="two">افتح المطلوب كله (%1$d) قبل منتصف الليل بتوقيتك. إذا بقي تطبيق واحد دون فتح خرجت.</item>
+        <item quantity="few">افتح المطلوب كله (%1$d) قبل منتصف الليل بتوقيتك. إذا بقي تطبيق واحد دون فتح خرجت.</item>
+        <item quantity="many">افتح المطلوب كله (%1$d) قبل منتصف الليل بتوقيتك. إذا بقي تطبيق واحد دون فتح خرجت.</item>
+        <item quantity="other">افتح المطلوب كله (%1$d) قبل منتصف الليل بتوقيتك. إذا بقي تطبيق واحد دون فتح خرجت.</item>
+    </plurals>
+    <string name="run_hero_last_tonight">اليوم هو الأخير.</string>
+    <plurals name="run_hero_chip_missed">
+        <item quantity="zero">اليوم %1$d، الأيام الفائتة: %2$d</item>
+        <item quantity="one">اليوم %1$d، الأيام الفائتة: %2$d</item>
+        <item quantity="two">اليوم %1$d، الأيام الفائتة: %2$d</item>
+        <item quantity="few">اليوم %1$d، الأيام الفائتة: %2$d</item>
+        <item quantity="many">اليوم %1$d، الأيام الفائتة: %2$d</item>
+        <item quantity="other">اليوم %1$d، الأيام الفائتة: %2$d</item>
+    </plurals>
+    <string name="run_hero_chip_day">اليوم %1$d من %2$d</string>
+    <string name="run_hero_optional">اليوم اختياري</string>
+    <string name="run_hero_done">اكتمل اليوم</string>
+    <plurals name="run_hero_left_tonight">
+        <item quantity="zero">المتبقي اليوم: %1$d</item>
+        <item quantity="one">المتبقي اليوم: %1$d</item>
+        <item quantity="two">المتبقي اليوم: %1$d</item>
+        <item quantity="few">المتبقي اليوم: %1$d</item>
+        <item quantity="many">المتبقي اليوم: %1$d</item>
+        <item quantity="other">المتبقي اليوم: %1$d</item>
+    </plurals>
+    <plurals name="run_hero_nights_done">
+        <item quantity="zero">لم يكتمل أي يوم</item>
+        <item quantity="one">اكتمل يوم واحد</item>
+        <item quantity="two">اكتمل يومان</item>
+        <item quantity="few">اكتملت %1$d أيام</item>
+        <item quantity="many">اكتمل %1$d يومًا</item>
+        <item quantity="other">اكتمل %1$d يوم</item>
+    </plurals>
+    <plurals name="run_hero_days_done">
+        <item quantity="zero">لم يكتمل أي يوم</item>
+        <item quantity="one">اكتمل يوم واحد</item>
+        <item quantity="two">اكتمل يومان</item>
+        <item quantity="few">اكتملت %1$d أيام</item>
+        <item quantity="many">اكتمل %1$d يومًا</item>
+        <item quantity="other">اكتمل %1$d يوم</item>
+    </plurals>
+    <plurals name="run_hero_to_go">
+        <item quantity="zero">المتبقي: %1$d</item>
+        <item quantity="one">المتبقي: %1$d</item>
+        <item quantity="two">المتبقي: %1$d</item>
+        <item quantity="few">المتبقي: %1$d</item>
+        <item quantity="many">المتبقي: %1$d</item>
+        <item quantity="other">المتبقي: %1$d</item>
+    </plurals>
+    <plurals name="run_hero_open_all">
+        <item quantity="zero">فتح الكل (%1$d)</item>
+        <item quantity="one">فتح الكل (%1$d)</item>
+        <item quantity="two">فتح الكل (%1$d)</item>
+        <item quantity="few">فتح الكل (%1$d)</item>
+        <item quantity="many">فتح الكل (%1$d)</item>
+        <item quantity="other">فتح الكل (%1$d)</item>
+    </plurals>
+    <plurals name="run_hero_open_other">
+        <item quantity="zero">فتح الباقي (%1$d)</item>
+        <item quantity="one">فتح الباقي (%1$d)</item>
+        <item quantity="two">فتح الباقي (%1$d)</item>
+        <item quantity="few">فتح الباقي (%1$d)</item>
+        <item quantity="many">فتح الباقي (%1$d)</item>
+        <item quantity="other">فتح الباقي (%1$d)</item>
+    </plurals>
+    <plurals name="run_hero_open_on_phone">
+        <item quantity="zero">فتح المثبت على هاتفك (%1$d)</item>
+        <item quantity="one">فتح المثبت على هاتفك (%1$d)</item>
+        <item quantity="two">فتح المثبت على هاتفك (%1$d)</item>
+        <item quantity="few">فتح المثبت على هاتفك (%1$d)</item>
+        <item quantity="many">فتح المثبت على هاتفك (%1$d)</item>
+        <item quantity="other">فتح المثبت على هاتفك (%1$d)</item>
+    </plurals>
+    <plurals name="run_hero_chip_nights">
+        <item quantity="zero">الأيام: %1$d من %2$d</item>
+        <item quantity="one">الأيام: %1$d من %2$d</item>
+        <item quantity="two">الأيام: %1$d من %2$d</item>
+        <item quantity="few">الأيام: %1$d من %2$d</item>
+        <item quantity="many">الأيام: %1$d من %2$d</item>
+        <item quantity="other">الأيام: %1$d من %2$d</item>
+    </plurals>
+    <string name="run_hero_finished">أنهيت دورك</string>
+    <string name="run_hero_finished_why">انتهت أيامك. تُغلق المجموعة عندما ينتهي الباقون.</string>
+    <string name="run_hero_nothing_to_open">لا شيء لفتحه</string>
+
+    <!-- The app owner's card. -->
+    <string name="run_tools_downs_left">بقي %1$d من %2$d</string>
+    <string name="run_tools_title">أخبر مجموعتك</string>
+    <string name="run_tools_new_version">إصدار جديد على Google Play</string>
+    <string name="run_tools_play_has">على Play: %1$s</string>
+    <string name="run_tools_play_and_crew">على Play: %1$s، لدى المجموعة: %2$s</string>
+    <string name="run_tools_update">تحديث</string>
+    <string name="run_tools_notify">إشعارهم</string>
+    <string name="run_tools_down">متوقف اليوم</string>
+    <string name="run_tools_down_on">مفعّل اليوم</string>
+    <string name="run_tools_down_none">لم يبقَ شيء</string>
+    <string name="run_tools_down_turn_on">تفعيل</string>
+    <string name="run_tools_update_explain">«تحديث» يخبر مجموعتك بوجود إصدار أحدث على Google Play، وأمامهم 24 ساعة لتثبيته.</string>
+    <plurals name="run_tools_down_explain">
+        <item quantity="zero">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
+        <item quantity="one">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
+        <item quantity="two">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
+        <item quantity="few">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
+        <item quantity="many">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
+        <item quantity="other">«متوقف اليوم» يعني أن لا أحد مضطر إلى فتح تطبيقك اليوم. لديك %1$d في كل جولة.</item>
+    </plurals>
+
+    <!-- The sheet of one app in a crew. -->
+    <string name="run_sheet_by">من %1$s، في %2$s</string>
+    <string name="run_sheet_sign_in">بيانات دخول المختبرين</string>
+    <string name="run_sheet_no_sign_in">لا حاجة إلى تسجيل الدخول. يفتح مباشرة.</string>
+    <string name="run_sheet_update_play">التحديث من Google Play</string>
+    <string name="run_sheet_not_from_play">لم تُثبّت هذه النسخة من Google Play، ففتحها لا يُحتسب. ألغِ تثبيتها ثم ثبّتها من Google Play.</string>
+    <string name="run_sheet_install_play">التثبيت من Play</string>
+    <string name="run_sheet_open_again">فتح %1$s من جديد</string>
+    <string name="run_sheet_open_page">فتح صفحته على Play</string>
+    <string name="run_sheet_wont_install">تعذّر تثبيته</string>
+    <plurals name="run_sheet_say_why">
+        <item quantity="zero">اذكر السبب. %1$d من إجابات «لا» تعيده إلى %2$s.</item>
+        <item quantity="one">اذكر السبب. إجابة «لا» واحدة تعيده إلى %2$s.</item>
+        <item quantity="two">اذكر السبب. إجابتان بـ«لا» تعيدانه إلى %2$s.</item>
+        <item quantity="few">اذكر السبب. %1$d إجابات بـ«لا» تعيده إلى %2$s.</item>
+        <item quantity="many">اذكر السبب. %1$d إجابة بـ«لا» تعيده إلى %2$s.</item>
+        <item quantity="other">اذكر السبب. %1$d إجابة بـ«لا» تعيده إلى %2$s.</item>
+    </plurals>
+    <string name="run_sheet_reported">أبلغت عنه</string>
+    <string name="run_sheet_reported_before_run">وصل ما كتبته إلى صاحبه. إذا بقيت المشكلة بعد بدء الجولة، أبلغ عنه في ذلك اليوم.</string>
+    <string name="run_sheet_owner_has">وصل ما كتبته إلى صاحبه.</string>
+    <string name="run_sheet_not_against">لن يُحسب عليك اليوم.</string>
+    <string name="run_sheet_report_problem">الإبلاغ عن مشكلة</string>
+    <string name="run_sheet_problem_install">تعذّر التثبيت، أو يتعطل، أو لا يعمل تسجيل الدخول</string>
+    <string name="run_sheet_problem_run">لا يفتح أو لا يعمل تسجيل الدخول.</string>
+    <string name="run_sheet_stops_counting">لن يُحسب عليك اليوم بعد الآن.</string>
+
+    <!-- The card about opened apps whose picture has not arrived. -->
+    <plurals name="run_due_sending">
+        <item quantity="zero">جارٍ إرسال %1$d صورة</item>
+        <item quantity="one">جارٍ إرسال صورة واحدة</item>
+        <item quantity="two">جارٍ إرسال صورتين</item>
+        <item quantity="few">جارٍ إرسال %1$d صور</item>
+        <item quantity="many">جارٍ إرسال %1$d صورة</item>
+        <item quantity="other">جارٍ إرسال %1$d صورة</item>
+    </plurals>
+    <string name="run_due_waiting_long">تنتظر منذ أكثر من 3 ساعات.</string>
+    <string name="run_due_waiting_long_offline">تنتظر منذ أكثر من 3 ساعات. يُحتسب بعد إرسال الصورة. تأكد من اتصالك بالإنترنت.</string>
+    <plurals name="run_due_opened_timed">
+        <item quantity="zero">تم الفتح وحساب الوقت. يُحتسب بعد إرسال الصور.</item>
+        <item quantity="one">تم الفتح وحساب الوقت. يُحتسب بعد إرسال الصورة.</item>
+        <item quantity="two">تم الفتح وحساب الوقت. يُحتسبان بعد إرسال الصورتين.</item>
+        <item quantity="few">تم الفتح وحساب الوقت. تُحتسب بعد إرسال الصور.</item>
+        <item quantity="many">تم الفتح وحساب الوقت. تُحتسب بعد إرسال الصور.</item>
+        <item quantity="other">تم الفتح وحساب الوقت. تُحتسب بعد إرسال الصور.</item>
+    </plurals>
+    <plurals name="run_due_missing">
+        <item quantity="zero">%1$d صورة ناقصة</item>
+        <item quantity="one">صورة واحدة ناقصة</item>
+        <item quantity="two">صورتان ناقصتان</item>
+        <item quantity="few">%1$d صور ناقصة</item>
+        <item quantity="many">%1$d صورة ناقصة</item>
+        <item quantity="other">%1$d صورة ناقصة</item>
+    </plurals>
+    <string name="run_due_needs">تلزم صورة لتطبيق %1$s</string>
+    <string name="run_due_needs_why">فتحته لكن صورته لم تُحفظ. التقط واحدة الآن أو اختر واحدة من هاتفك ليُحتسب اليوم.</string>
+    <string name="run_due_open_again">فتحه من جديد</string>
+    <string name="run_due_pick">اختيار صورة</string>
+    <string name="run_due_picked_note">الصورة التي تختارها تظهر لصاحب التطبيق على أنها أضيفت يدويًا.</string>
+
+    <!-- The dialog before a night's round starts. -->
+    <string name="run_asks_title">صورة لكل تطبيق</string>
+    <plurals name="run_asks_body">
+        <item quantity="zero">يبقى كل تطبيق مفتوحًا %1$d ثانية ويحصل صاحبه على صورة. يطلب أندرويد مرة واحدة الإذن بمشاركة شاشتك.</item>
+        <item quantity="one">يبقى كل تطبيق مفتوحًا ثانية واحدة ويحصل صاحبه على صورة. يطلب أندرويد مرة واحدة الإذن بمشاركة شاشتك.</item>
+        <item quantity="two">يبقى كل تطبيق مفتوحًا ثانيتين ويحصل صاحبه على صورة. يطلب أندرويد مرة واحدة الإذن بمشاركة شاشتك.</item>
+        <item quantity="few">يبقى كل تطبيق مفتوحًا %1$d ثوانٍ ويحصل صاحبه على صورة. يطلب أندرويد مرة واحدة الإذن بمشاركة شاشتك.</item>
+        <item quantity="many">يبقى كل تطبيق مفتوحًا %1$d ثانية ويحصل صاحبه على صورة. يطلب أندرويد مرة واحدة الإذن بمشاركة شاشتك.</item>
+        <item quantity="other">يبقى كل تطبيق مفتوحًا %1$d ثانية ويحصل صاحبه على صورة. يطلب أندرويد مرة واحدة الإذن بمشاركة شاشتك.</item>
+    </plurals>
+    <string name="run_asks_start">بدء</string>
+    <string name="run_asks_not_now">ليس الآن</string>
+    <string name="run_asks_dont_show">عدم العرض مرة أخرى</string>
+
+    <!-- A crew member's picture. -->
+    <string name="run_picture_open">فتح الصورة</string>
+    <string name="run_picture_title">اليوم %1$d، %2$s</string>
+    <plurals name="run_picture_opened_at_for">
+        <item quantity="zero">فُتح %1$s الساعة %2$s، ومدة البقاء فيه %3$d ثانية.</item>
+        <item quantity="one">فُتح %1$s الساعة %2$s، ومدة البقاء فيه ثانية واحدة.</item>
+        <item quantity="two">فُتح %1$s الساعة %2$s، ومدة البقاء فيه ثانيتان.</item>
+        <item quantity="few">فُتح %1$s الساعة %2$s، ومدة البقاء فيه %3$d ثوانٍ.</item>
+        <item quantity="many">فُتح %1$s الساعة %2$s، ومدة البقاء فيه %3$d ثانية.</item>
+        <item quantity="other">فُتح %1$s الساعة %2$s، ومدة البقاء فيه %3$d ثانية.</item>
+    </plurals>
+    <string name="run_picture_opened_at">فُتح %1$s الساعة %2$s.</string>
+    <plurals name="run_picture_opened_for">
+        <item quantity="zero">فُتح %1$s، ومدة البقاء فيه %2$d ثانية.</item>
+        <item quantity="one">فُتح %1$s، ومدة البقاء فيه ثانية واحدة.</item>
+        <item quantity="two">فُتح %1$s، ومدة البقاء فيه ثانيتان.</item>
+        <item quantity="few">فُتح %1$s، ومدة البقاء فيه %2$d ثوانٍ.</item>
+        <item quantity="many">فُتح %1$s، ومدة البقاء فيه %2$d ثانية.</item>
+        <item quantity="other">فُتح %1$s، ومدة البقاء فيه %2$d ثانية.</item>
+    </plurals>
+    <string name="run_picture_opened">فُتح %1$s.</string>
+    <string name="run_picture_by_hand">اختيرت يدويًا.</string>
+    <string name="run_picture_by_app">التقطها TestTrack.</string>
+
+    <!-- Short messages after an action. -->
+    <string name="run_round_cant_open">لا يمكن فتح %1$s من هنا. افتحه من قائمة التطبيقات في هاتفك.</string>
+    <string name="run_pictures_unreachable">تعذّر الاتصال بخادم TestTrack. تحقق من الاتصال.</string>
+    <string name="run_vote_play_first">ثبّت %1$s من Google Play أولًا. النسخة من أي مصدر آخر لا تُحتسب.</string>
+    <string name="run_withdraw_unavailable">سحب البلاغ غير متاح بعد.</string>
+    <plurals name="run_taken_out">
+        <item quantity="zero">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
+        <item quantity="one">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
+        <item quantity="two">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
+        <item quantity="few">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
+        <item quantity="many">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
+        <item quantity="other">تم إخراج %1$s، وعاد إليك %2$d tix.</item>
+    </plurals>
+</resources>

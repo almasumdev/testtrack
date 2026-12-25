@@ -1,0 +1,563 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used on several Circle pages. -->
+    <string name="circle_kind_live">تطبيق منشور</string>
+    <string name="circle_kind_closed">اختبار مغلق</string>
+    <string name="circle_ask_for_feedback">طلب ملاحظات</string>
+    <string name="circle_sign_in">تسجيل الدخول</string>
+    <string name="circle_reviewer_name">المراجِع</string>
+    <string name="circle_the_reviewer">المراجِع</string>
+    <string name="circle_accepted">مقبولة</string>
+    <string name="circle_refused">مرفوضة</string>
+    <string name="circle_ran_out">انتهت مهلتها</string>
+    <string name="circle_given_up">تم التخلي عنها</string>
+    <string name="circle_refused_deciding">مرفوضة، قيد قرار الفريق</string>
+    <string name="circle_open_on_play">فتح %1$s على Google Play</string>
+    <string name="circle_accept_and_pay">قبول ودفع</string>
+    <plurals name="circle_hours">
+        <item quantity="zero">%1$d ساعة</item>
+        <item quantity="one">ساعة واحدة</item>
+        <item quantity="two">ساعتان</item>
+        <item quantity="few">%1$d ساعات</item>
+        <item quantity="many">%1$d ساعة</item>
+        <item quantity="other">%1$d ساعة</item>
+    </plurals>
+    <string name="circle_step_of">الخطوة %1$d من %2$d</string>
+    <string name="circle_first_screenshot">لقطة الشاشة الأولى</string>
+    <string name="circle_first_screenshot_at">لقطة الشاشة الأولى، %1$s</string>
+    <string name="circle_updated">محدّثة</string>
+    <string name="circle_updated_at">حُدّثت، %1$s</string>
+    <string name="circle_new_when_asked">جديدة، التقطها من Google Play عند الطلب</string>
+
+    <!-- The tabs of Circle. -->
+    <string name="circle_tab_feedback">الملاحظات</string>
+    <string name="circle_tab_mine">مراجعاتي</string>
+    <string name="circle_tab_check">للمراجعة</string>
+
+    <!-- The Feedback list. -->
+    <string name="circle_loading_content">جارٍ تحميل محتوى Circle</string>
+    <string name="circle_feed_ask_note">احصل على مراجعات لتطبيقك</string>
+    <string name="circle_feed_full">مكتمل الآن</string>
+    <string name="circle_feed_live_written">تطبيق منشور، مراجعة مكتوبة</string>
+    <string name="circle_feed_live_detailed">تطبيق منشور، مراجعة مفصّلة</string>
+    <string name="circle_feed_closed_written">اختبار مغلق، مراجعة مكتوبة</string>
+    <string name="circle_feed_closed_detailed">اختبار مغلق، مراجعة مفصّلة</string>
+    <string name="circle_notify_title">تفعيل الإشعارات؟</string>
+    <string name="circle_notify_body">نخبرك عند وصول مراجعة لتطبيقك أو قبول مراجعتك.</string>
+    <string name="circle_notify_allow">سماح</string>
+    <string name="circle_notify_not_now">ليس الآن</string>
+    <string name="circle_feed_offline">تعذّر تحميل Circle</string>
+    <string name="circle_feed_empty_title">لا توجد طلبات الآن</string>
+    <string name="circle_feed_empty_body">عندما يطلب أحدهم ملاحظات على تطبيقه، يظهر طلبه هنا. ويمكنك أنت أيضًا أن تطلبها.</string>
+    <string name="circle_proof_picture">لقطة الشاشة المرسلة كإثبات</string>
+    <string name="circle_your_app">تطبيقك</string>
+    <plurals name="circle_snack_closed">
+        <item quantity="zero">تم الإغلاق. عاد إليك %1$d tix.</item>
+        <item quantity="one">تم الإغلاق. عاد إليك %1$d tix.</item>
+        <item quantity="two">تم الإغلاق. عاد إليك %1$d tix.</item>
+        <item quantity="few">تم الإغلاق. عاد إليك %1$d tix.</item>
+        <item quantity="many">تم الإغلاق. عاد إليك %1$d tix.</item>
+        <item quantity="other">تم الإغلاق. عاد إليك %1$d tix.</item>
+    </plurals>
+    <string name="circle_snack_fixed">تم. أخبرنا المختبرين.</string>
+
+    <!-- My reviews tab. -->
+    <string name="circle_mine_signed_out_title">هنا تجد مراجعاتك</string>
+    <string name="circle_mine_signed_out_body">سجّل الدخول لمراجعة التطبيقات ومتابعة كل مراجعة حتى يصلك مقابلها.</string>
+    <string name="circle_mine_offline">تعذّر تحميل مراجعاتك</string>
+    <string name="circle_mine_empty_title">لا مراجعات بعد</string>
+    <string name="circle_mine_empty_body">اختر تطبيقًا من تبويب «الملاحظات». تتابع هنا كل مراجعة تلتزم بها.</string>
+    <string name="circle_mine_find">البحث عن تطبيق لمراجعته</string>
+    <string name="circle_mine_in_progress">قيد التنفيذ</string>
+    <string name="circle_mine_waiting">بانتظار المطور</string>
+    <string name="circle_mine_history">السابقة</string>
+
+    <!-- My reviews tickets. -->
+    <string name="circle_an_app">تطبيق</string>
+    <plurals name="circle_next_use_minutes">
+        <item quantity="zero">استخدمه %1$d دقيقة</item>
+        <item quantity="one">استخدمه دقيقة</item>
+        <item quantity="two">استخدمه دقيقتين</item>
+        <item quantity="few">استخدمه %1$d دقائق</item>
+        <item quantity="many">استخدمه %1$d دقيقة</item>
+        <item quantity="other">استخدمه %1$d دقيقة</item>
+    </plurals>
+    <string name="circle_next_review_on_play">راجعه على Google Play</string>
+    <string name="circle_next_feedback_on_play">أرسل ملاحظاتك في Play</string>
+    <string name="circle_next_retake">التقط لقطة جديدة</string>
+    <string name="circle_next_paused">متوقفة: تعذّر التثبيت</string>
+    <string name="circle_next_install_by">ثبّته قبل %1$s</string>
+    <string name="circle_next_start_again">ابدأ من جديد لحجز مكان</string>
+    <string name="circle_next_no_slots">لم يبقَ أي مكان</string>
+    <string name="circle_next_try_at">حاول مجددًا الساعة %1$s</string>
+    <string name="circle_next_try_tomorrow">حاول مجددًا غدًا</string>
+    <string name="circle_next_install">التثبيت من Play</string>
+    <string name="circle_next_opens">يتاح %1$s</string>
+    <string name="circle_next_ready">جاهز لمراجعتك</string>
+    <string name="circle_next_use_longer">استخدمه وقتًا أطول</string>
+    <string name="circle_next_another_day">افتحه في يوم آخر</string>
+    <string name="circle_next_two_days">استخدمه في يومين</string>
+    <string name="circle_next_back">ارجع %1$s</string>
+    <plurals name="circle_next_use_more">
+        <item quantity="zero">استخدمه %1$d دقيقة أخرى</item>
+        <item quantity="one">استخدمه دقيقة أخرى</item>
+        <item quantity="two">استخدمه دقيقتين أخريين</item>
+        <item quantity="few">استخدمه %1$d دقائق أخرى</item>
+        <item quantity="many">استخدمه %1$d دقيقة أخرى</item>
+        <item quantity="other">استخدمه %1$d دقيقة أخرى</item>
+    </plurals>
+    <string name="circle_with_developer">لدى المطور</string>
+    <string name="circle_with_you">مرفوضة، يمكنك الرد</string>
+    <string name="circle_with_team">الفريق يقرر</string>
+    <string name="circle_note_answer_once">يمكنك الرد مرة واحدة</string>
+    <string name="circle_note_answer_in">وصل ردك</string>
+    <string name="circle_note_answer_over">انتهت مهلة الرد</string>
+    <string name="circle_note_half">أُرسلت هنا، فالمقابل النصف</string>
+    <string name="circle_note_sent_on">أُرسلت في %1$s</string>
+    <string name="circle_note_sent">أُرسلت</string>
+    <string name="circle_history_paid_on">دُفع في %1$s</string>
+    <string name="circle_history_paid">تم الدفع</string>
+    <string name="circle_history_refused_why">مرفوضة. %1$s</string>
+    <string name="circle_history_ran_out_on">انتهت مهلتها في %1$s</string>
+    <string name="circle_history_closed">أُغلق الطلب</string>
+    <string name="circle_history_closed_on">أُغلق الطلب في %1$s</string>
+    <string name="circle_history_given_up_on">تخليت عنها في %1$s</string>
+    <plurals name="circle_stub_held">
+        <item quantity="zero">محجوز: %1$d tix</item>
+        <item quantity="one">محجوز: %1$d tix</item>
+        <item quantity="two">محجوز: %1$d tix</item>
+        <item quantity="few">محجوز: %1$d tix</item>
+        <item quantity="many">محجوز: %1$d tix</item>
+        <item quantity="other">محجوز: %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent">
+        <item quantity="zero">مُرسلة، %1$d tix</item>
+        <item quantity="one">مُرسلة، %1$d tix</item>
+        <item quantity="two">مُرسلة، %1$d tix</item>
+        <item quantity="few">مُرسلة، %1$d tix</item>
+        <item quantity="many">مُرسلة، %1$d tix</item>
+        <item quantity="other">مُرسلة، %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent_half">
+        <item quantity="zero">مُرسلة، %1$d tix، نصف المقابل</item>
+        <item quantity="one">مُرسلة، %1$d tix، نصف المقابل</item>
+        <item quantity="two">مُرسلة، %1$d tix، نصف المقابل</item>
+        <item quantity="few">مُرسلة، %1$d tix، نصف المقابل</item>
+        <item quantity="many">مُرسلة، %1$d tix، نصف المقابل</item>
+        <item quantity="other">مُرسلة، %1$d tix، نصف المقابل</item>
+    </plurals>
+    <plurals name="circle_stub_paid">
+        <item quantity="zero">مدفوع: %1$d tix</item>
+        <item quantity="one">مدفوع: %1$d tix</item>
+        <item quantity="two">مدفوع: %1$d tix</item>
+        <item quantity="few">مدفوع: %1$d tix</item>
+        <item quantity="many">مدفوع: %1$d tix</item>
+        <item quantity="other">مدفوع: %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_to_earn">
+        <item quantity="zero">ستكسب %1$d tix</item>
+        <item quantity="one">ستكسب %1$d tix</item>
+        <item quantity="two">ستكسب %1$d tix</item>
+        <item quantity="few">ستكسب %1$d tix</item>
+        <item quantity="many">ستكسب %1$d tix</item>
+        <item quantity="other">ستكسب %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_refused">
+        <item quantity="zero">مرفوضة، لم يُدفع %1$d tix</item>
+        <item quantity="one">مرفوضة، لم يُدفع %1$d tix</item>
+        <item quantity="two">مرفوضة، لم يُدفع %1$d tix</item>
+        <item quantity="few">مرفوضة، لم يُدفع %1$d tix</item>
+        <item quantity="many">مرفوضة، لم يُدفع %1$d tix</item>
+        <item quantity="other">مرفوضة، لم يُدفع %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_ran_out">
+        <item quantity="zero">انتهت مهلتها، لم يُدفع %1$d tix</item>
+        <item quantity="one">انتهت مهلتها، لم يُدفع %1$d tix</item>
+        <item quantity="two">انتهت مهلتها، لم يُدفع %1$d tix</item>
+        <item quantity="few">انتهت مهلتها، لم يُدفع %1$d tix</item>
+        <item quantity="many">انتهت مهلتها، لم يُدفع %1$d tix</item>
+        <item quantity="other">انتهت مهلتها، لم يُدفع %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_closed">
+        <item quantity="zero">مغلقة، لم يُدفع %1$d tix</item>
+        <item quantity="one">مغلقة، لم يُدفع %1$d tix</item>
+        <item quantity="two">مغلقة، لم يُدفع %1$d tix</item>
+        <item quantity="few">مغلقة، لم يُدفع %1$d tix</item>
+        <item quantity="many">مغلقة، لم يُدفع %1$d tix</item>
+        <item quantity="other">مغلقة، لم يُدفع %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_given_up">
+        <item quantity="zero">تم التخلي عنها، لم يُدفع %1$d tix</item>
+        <item quantity="one">تم التخلي عنها، لم يُدفع %1$d tix</item>
+        <item quantity="two">تم التخلي عنها، لم يُدفع %1$d tix</item>
+        <item quantity="few">تم التخلي عنها، لم يُدفع %1$d tix</item>
+        <item quantity="many">تم التخلي عنها، لم يُدفع %1$d tix</item>
+        <item quantity="other">تم التخلي عنها، لم يُدفع %1$d tix</item>
+    </plurals>
+    <string name="circle_stub_word_half">نصف مقابل</string>
+    <string name="circle_stub_word_earn">ستكسبها</string>
+    <plurals name="circle_steps_all_done">
+        <item quantity="zero">لا خطوات (%1$d)</item>
+        <item quantity="one">اكتملت الخطوة</item>
+        <item quantity="two">اكتملت الخطوتان</item>
+        <item quantity="few">اكتملت كل الخطوات (%1$d)</item>
+        <item quantity="many">اكتملت كل الخطوات (%1$d)</item>
+        <item quantity="other">اكتملت كل الخطوات (%1$d)</item>
+    </plurals>
+
+    <!-- Refusing a review: the sheet. -->
+    <string name="circle_refuse_title">رفض هذه المراجعة؟</string>
+    <plurals name="circle_refuse_held">
+        <item quantity="zero">سيُحجز من رصيدك [b]%1$d tix[/b] حتى يقرر فريق TestTrack.</item>
+        <item quantity="one">سيُحجز من رصيدك [b]%1$d tix[/b] حتى يقرر فريق TestTrack.</item>
+        <item quantity="two">سيُحجز من رصيدك [b]%1$d tix[/b] حتى يقرر فريق TestTrack.</item>
+        <item quantity="few">سيُحجز من رصيدك [b]%1$d tix[/b] حتى يقرر فريق TestTrack.</item>
+        <item quantity="many">سيُحجز من رصيدك [b]%1$d tix[/b] حتى يقرر فريق TestTrack.</item>
+        <item quantity="other">سيُحجز من رصيدك [b]%1$d tix[/b] حتى يقرر فريق TestTrack.</item>
+    </plurals>
+    <string name="circle_refuse_info">لدى المراجِع [b]%1$s[/b] للرد، ثم يقرر الفريق. إذا وافقك الرأي، يعود إليك tix ويُفتح المكان من جديد. وإذا لم يوافقك، يأخذ المراجِع مقابله وتدفع أنت حتى %2$s.</string>
+    <string name="circle_refuse_info_title">ما يترتب على الرفض</string>
+    <string name="circle_refuse_missing">ما الذي ينقصها</string>
+    <string name="circle_refuse_what_wrong">ما المشكلة فيها</string>
+    <string name="circle_refuse_anything_else">أي شيء آخر</string>
+    <string name="circle_refuse_words_hint">بضع كلمات. سيراها المراجِع أيضًا.</string>
+    <string name="circle_refuse_optional_hint">اختياري. سيراه المراجِع أيضًا.</string>
+    <string name="circle_refuse_add_picture">إضافة لقطة شاشة منك</string>
+    <string name="circle_refuse_change_picture">تغيير لقطة الشاشة</string>
+    <string name="circle_refuse_picture_note">سيراها المراجِع. أخفِ اسمك وبريدك.</string>
+    <plurals name="circle_refuse_button">
+        <item quantity="zero">رفض وحجز %1$d tix</item>
+        <item quantity="one">رفض وحجز %1$d tix</item>
+        <item quantity="two">رفض وحجز %1$d tix</item>
+        <item quantity="few">رفض وحجز %1$d tix</item>
+        <item quantity="many">رفض وحجز %1$d tix</item>
+        <item quantity="other">رفض وحجز %1$d tix</item>
+    </plurals>
+
+    <!-- Checking one review of your app. -->
+    <string name="circle_check_title">فحص المراجعة</string>
+    <string name="circle_check_title_named">مراجعة %1$s</string>
+    <string name="circle_check_pager">%1$d من %2$d</string>
+    <string name="circle_done">تم</string>
+    <plurals name="circle_check_accept_pay">
+        <item quantity="zero">قبول ودفع %1$d tix</item>
+        <item quantity="one">قبول ودفع %1$d tix</item>
+        <item quantity="two">قبول ودفع %1$d tix</item>
+        <item quantity="few">قبول ودفع %1$d tix</item>
+        <item quantity="many">قبول ودفع %1$d tix</item>
+        <item quantity="other">قبول ودفع %1$d tix</item>
+    </plurals>
+    <string name="circle_check_accept">قبول</string>
+    <string name="circle_check_ask_again">طلب لقطة جديدة</string>
+    <string name="circle_check_refuse">رفض</string>
+    <plurals name="circle_check_accepted_paid">
+        <item quantity="zero">مقبولة، دُفع %1$d tix</item>
+        <item quantity="one">مقبولة، دُفع %1$d tix</item>
+        <item quantity="two">مقبولة، دُفع %1$d tix</item>
+        <item quantity="few">مقبولة، دُفع %1$d tix</item>
+        <item quantity="many">مقبولة، دُفع %1$d tix</item>
+        <item quantity="other">مقبولة، دُفع %1$d tix</item>
+    </plurals>
+    <string name="circle_check_refused_left">مرفوضة، بقي %1$s للرد</string>
+    <string name="circle_check_refused_can_answer">مرفوضة، يمكنه الرد</string>
+    <plurals name="circle_check_left_pays">
+        <item quantity="zero">%1$s، المقابل %2$d tix</item>
+        <item quantity="one">%1$s، المقابل %2$d tix</item>
+        <item quantity="two">%1$s، المقابل %2$d tix</item>
+        <item quantity="few">%1$s، المقابل %2$d tix</item>
+        <item quantity="many">%1$s، المقابل %2$d tix</item>
+        <item quantity="other">%1$s، المقابل %2$d tix</item>
+    </plurals>
+    <plurals name="circle_pays">
+        <item quantity="zero">المقابل %1$d tix</item>
+        <item quantity="one">المقابل %1$d tix</item>
+        <item quantity="two">المقابل %1$d tix</item>
+        <item quantity="few">المقابل %1$d tix</item>
+        <item quantity="many">المقابل %1$d tix</item>
+        <item quantity="other">المقابل %1$d tix</item>
+    </plurals>
+    <string name="circle_check_auto_accepts">تُقبل تلقائيًا إذا لم تفعل شيئًا.</string>
+    <string name="circle_check_nothing_title">إذا لم تفعل شيئًا</string>
+    <string name="circle_check_auto_in">تُقبل تلقائيًا بعد [b]%1$s[/b] ويُدفع المقابل.</string>
+    <string name="circle_check_auto_day">تُقبل تلقائيًا بعد يوم ويُدفع المقابل.</string>
+    <string name="circle_check_refuse_info">إذا رفضتها، فلديه [b]%1$s[/b] للرد. ثم يقرر فريق TestTrack، ويدفع من يصدر القرار ضده حتى [b]%2$s[/b].</string>
+    <plurals name="circle_accept_reviewer_gets">
+        <item quantity="zero">يحصل المراجِع على %1$d tix.</item>
+        <item quantity="one">يحصل المراجِع على %1$d tix.</item>
+        <item quantity="two">يحصل المراجِع على %1$d tix.</item>
+        <item quantity="few">يحصل المراجِع على %1$d tix.</item>
+        <item quantity="many">يحصل المراجِع على %1$d tix.</item>
+        <item quantity="other">يحصل المراجِع على %1$d tix.</item>
+    </plurals>
+    <plurals name="circle_accept_held_back">
+        <item quantity="zero">يعود إليك %1$d tix المحجوزة، بعد خصم أي رسوم مستحقة.</item>
+        <item quantity="one">يعود إليك %1$d tix المحجوزة، بعد خصم أي رسوم مستحقة.</item>
+        <item quantity="two">يعود إليك %1$d tix المحجوزة، بعد خصم أي رسوم مستحقة.</item>
+        <item quantity="few">يعود إليك %1$d tix المحجوزة، بعد خصم أي رسوم مستحقة.</item>
+        <item quantity="many">يعود إليك %1$d tix المحجوزة، بعد خصم أي رسوم مستحقة.</item>
+        <item quantity="other">يعود إليك %1$d tix المحجوزة، بعد خصم أي رسوم مستحقة.</item>
+    </plurals>
+    <string name="circle_refused_by_mistake">رفضتها بالخطأ؟</string>
+    <string name="circle_accept_after_all">قبولها الآن</string>
+
+    <!-- The thread on the check page. -->
+    <string name="circle_thread_asked_again">لا أجدها على Google Play. أرسل لقطة شاشة جديدة من فضلك.</string>
+    <plurals name="circle_thread_asked_chars">
+        <item quantity="zero">طلبت %1$d+ حرف</item>
+        <item quantity="one">طلبت %1$d+ حرف</item>
+        <item quantity="two">طلبت %1$d+ حرف</item>
+        <item quantity="few">طلبت %1$d+ أحرف</item>
+        <item quantity="many">طلبت %1$d+ حرفًا</item>
+        <item quantity="other">طلبت %1$d+ حرف</item>
+    </plurals>
+    <string name="circle_thread_no_box">لم يظهر مربع المراجعة، نصف المقابل</string>
+    <string name="circle_thread_no_box_more">لم يظهر له مربع المراجعة في Google Play، فأرسلها هنا. المقابل [b]%1$s[/b]، ويعود إليك الباقي: %2$s.</string>
+    <string name="circle_thread_half_pay_title">نصف المقابل</string>
+    <string name="circle_thread_uninstalled">أُلغي التثبيت خلال يوم</string>
+    <string name="circle_thread_uninstalled_more">قد يشكّ Google في المراجعة. افحصها قبل أن تُقبل تلقائيًا.</string>
+    <string name="circle_thread_uninstalled_title">لماذا يهم ذلك</string>
+    <string name="circle_thread_refused_answer">مرفوضة. يمكن للمراجِع الرد</string>
+    <string name="circle_thread_refused_more_left">بقي له %1$s للرد، ثم يقرر فريق TestTrack. وحتى ذلك الحين يُحجز من رصيدك [b]%2$s[/b].</string>
+    <string name="circle_thread_refused_more_once">يمكنه الرد مرة واحدة، ثم يقرر فريق TestTrack. وحتى ذلك الحين يُحجز من رصيدك [b]%1$s[/b].</string>
+    <string name="circle_thread_next_title">ماذا يحدث بعد ذلك</string>
+    <string name="circle_thread_team_deciding">فريق TestTrack يقرر</string>
+    <string name="circle_thread_held_until">يُحجز من رصيدك [b]%1$s[/b] حتى يقرر الفريق.</string>
+    <string name="circle_thread_no_answer_held">لم يرد المراجِع في الوقت المحدد. يُحجز من رصيدك [b]%1$s[/b] حتى يقرر الفريق.</string>
+    <string name="circle_thread_accepted_paid">مقبولة، دُفع %1$s</string>
+
+    <!-- What the request asked each reviewer to write. -->
+    <plurals name="circle_needs_characters">
+        <item quantity="zero">%1$d+ حرف</item>
+        <item quantity="one">%1$d+ حرف</item>
+        <item quantity="two">%1$d+ حرف</item>
+        <item quantity="few">%1$d+ أحرف</item>
+        <item quantity="many">%1$d+ حرفًا</item>
+        <item quantity="other">%1$d+ حرف</item>
+    </plurals>
+    <string name="circle_needed_text">كان المطلوب نصًا من %1$s.</string>
+    <string name="circle_asked_written">طلبت ملاحظات مكتوبة، %1$s.</string>
+    <string name="circle_asked_detailed">طلبت ملاحظات مفصّلة، %1$s.</string>
+    <string name="circle_feedback_stars">تقييم بالنجوم</string>
+    <string name="circle_feedback_written">ملاحظات مكتوبة</string>
+    <string name="circle_feedback_detailed">ملاحظات مفصّلة</string>
+
+    <!-- Ask for feedback page. -->
+    <string name="circle_ask_title">طلب ملاحظات</string>
+    <string name="circle_ask_sign_in_title">سجّل الدخول للمتابعة</string>
+    <string name="circle_ask_sign_in_body">انتهت جلستك. سجّل الدخول مرة أخرى لإرسال طلبك.</string>
+    <string name="circle_ask_each_has">كل مراجعة تتضمن</string>
+    <string name="circle_ask_for_testers">للمختبرين</string>
+    <string name="circle_ask_optional">اختياري</string>
+    <string name="circle_ask_look_label">ما الذي ينظرون إليه</string>
+    <string name="circle_ask_look_example">مثال: هل المجموع الشهري سهل القراءة؟</string>
+    <string name="circle_ask_loading">جارٍ تحميل صفحة الطلب</string>
+    <string name="circle_level_stars">نجوم</string>
+    <string name="circle_level_written">مكتوبة</string>
+    <string name="circle_level_detailed">مفصّلة</string>
+    <string name="circle_level_line_stars">تقييم بالنجوم فقط.</string>
+    <plurals name="circle_level_line_chars">
+        <item quantity="zero">تقييم بالنجوم و%1$d حرف على الأقل.</item>
+        <item quantity="one">تقييم بالنجوم وحرف واحد على الأقل.</item>
+        <item quantity="two">تقييم بالنجوم وحرفان على الأقل.</item>
+        <item quantity="few">تقييم بالنجوم و%1$d أحرف على الأقل.</item>
+        <item quantity="many">تقييم بالنجوم و%1$d حرفًا على الأقل.</item>
+        <item quantity="other">تقييم بالنجوم و%1$d حرف على الأقل.</item>
+    </plurals>
+    <plurals name="circle_level_from">
+        <item quantity="zero">من %1$d tix</item>
+        <item quantity="one">من %1$d tix</item>
+        <item quantity="two">من %1$d tix</item>
+        <item quantity="few">من %1$d tix</item>
+        <item quantity="many">من %1$d tix</item>
+        <item quantity="other">من %1$d tix</item>
+    </plurals>
+    <string name="circle_ready_intro">المراجعات الجاهزة تعطي المراجِع نصًا يبدأ منه.</string>
+    <string name="circle_ready_info">المراجِعون غير ملزمين باستخدامها. كل نص يصل إلى [b]مراجِع واحد فقط[/b]، فيستخدمه أو يعدّله أو يكتب نصه الخاص.</string>
+    <string name="circle_ready_info_title">عن المراجعات الجاهزة</string>
+    <string name="circle_ready_label">مراجعة جاهزة %1$d</string>
+    <plurals name="circle_ready_placeholder">
+        <item quantity="zero">%1$d حرف على الأقل</item>
+        <item quantity="one">حرف واحد على الأقل</item>
+        <item quantity="two">حرفان على الأقل</item>
+        <item quantity="few">%1$d أحرف على الأقل</item>
+        <item quantity="many">%1$d حرفًا على الأقل</item>
+        <item quantity="other">%1$d حرف على الأقل</item>
+    </plurals>
+    <string name="circle_ready_remove">إزالة المراجعة الجاهزة %1$d</string>
+    <string name="circle_ready_over">أزل %1$d منها. مسموح بواحدة لكل مراجعة تطلبها.</string>
+    <string name="circle_ready_add">إضافة مراجعة جاهزة</string>
+    <string name="circle_ready_count">%1$d من %2$d</string>
+    <string name="circle_ready_full">واحدة لكل مراجعة طلبتها.</string>
+    <plurals name="circle_ready_short">
+        <item quantity="zero">%1$d من %2$d حرف على الأقل</item>
+        <item quantity="one">%1$d من %2$d حرف على الأقل</item>
+        <item quantity="two">%1$d من %2$d حرف على الأقل</item>
+        <item quantity="few">%1$d من %2$d أحرف على الأقل</item>
+        <item quantity="many">%1$d من %2$d حرفًا على الأقل</item>
+        <item quantity="other">%1$d من %2$d حرف على الأقل</item>
+    </plurals>
+    <string name="circle_ready_same">مطابقة للمراجعة الجاهزة %1$d</string>
+    <string name="circle_ask_where">أين يمكن تجربة تطبيقك؟</string>
+    <string name="circle_ask_where_live">منشور على Play</string>
+    <string name="circle_ask_where_closed">اختبار مغلق</string>
+    <string name="circle_track_live">يستخدمه المختبرون مرتين بفاصل %1$s، ثم يقيّمونه ويراجعونه على Google Play بعد %2$s من زيارتهم الأولى.</string>
+    <string name="circle_track_google_warning">لا يسمح Google بمنح مكافآت مقابل المراجعات، وقد يزيل ما يشكّ فيه.</string>
+    <string name="circle_track_slow_info">لذلك تصل المراجعات على مهل، كما يتركها المستخدمون الحقيقيون. و[b]القرار لك[/b] في طلبها.</string>
+    <string name="circle_track_slow_title">لماذا تصل المراجعات على مهل</string>
+    <plurals name="circle_track_closed">
+        <item quantity="zero">يستخدمه المختبرون %1$d دقيقة، ثم يرسلون ملاحظات خاصة على Google Play. وتصلك هنا صورة منها.</item>
+        <item quantity="one">يستخدمه المختبرون دقيقة واحدة، ثم يرسلون ملاحظات خاصة على Google Play. وتصلك هنا صورة منها.</item>
+        <item quantity="two">يستخدمه المختبرون دقيقتين، ثم يرسلون ملاحظات خاصة على Google Play. وتصلك هنا صورة منها.</item>
+        <item quantity="few">يستخدمه المختبرون %1$d دقائق، ثم يرسلون ملاحظات خاصة على Google Play. وتصلك هنا صورة منها.</item>
+        <item quantity="many">يستخدمه المختبرون %1$d دقيقة، ثم يرسلون ملاحظات خاصة على Google Play. وتصلك هنا صورة منها.</item>
+        <item quantity="other">يستخدمه المختبرون %1$d دقيقة، ثم يرسلون ملاحظات خاصة على Google Play. وتصلك هنا صورة منها.</item>
+    </plurals>
+    <string name="circle_track_waiting_play">بانتظار Play.</string>
+    <string name="circle_track_waiting_info">لم يرد Google Play عندما أضفته. سنواصل السؤال.</string>
+    <string name="circle_track_waiting_title">بانتظار Play</string>
+    <string name="circle_track_unchecked">لم يُفحص على Google Play بعد. [a]طريقة إضافته[/a]</string>
+    <string name="circle_price_total">%1$s، %2$s</string>
+    <plurals name="circle_price_short">
+        <item quantity="zero">رصيدك %1$s، وينقصك %2$d</item>
+        <item quantity="one">رصيدك %1$s، وينقصك %2$d</item>
+        <item quantity="two">رصيدك %1$s، وينقصك %2$d</item>
+        <item quantity="few">رصيدك %1$s، وينقصك %2$d</item>
+        <item quantity="many">رصيدك %1$s، وينقصك %2$d</item>
+        <item quantity="other">رصيدك %1$s، وينقصك %2$d</item>
+    </plurals>
+    <plurals name="circle_price_have">
+        <item quantity="zero">رصيدك %1$d tix</item>
+        <item quantity="one">رصيدك %1$d tix</item>
+        <item quantity="two">رصيدك %1$d tix</item>
+        <item quantity="few">رصيدك %1$d tix</item>
+        <item quantity="many">رصيدك %1$d tix</item>
+        <item quantity="other">رصيدك %1$d tix</item>
+    </plurals>
+    <string name="circle_open_circle">فتح Circle</string>
+    <string name="circle_price_paid_now">الدفع الآن. وإذا أغلقت الطلب مبكرًا، يعود إليك tix المراجعات التي لم يأخذها أحد.</string>
+    <plurals name="circle_hint_short">
+        <item quantity="zero">ينقصك %1$d tix</item>
+        <item quantity="one">ينقصك %1$d tix</item>
+        <item quantity="two">ينقصك %1$d tix</item>
+        <item quantity="few">ينقصك %1$d tix</item>
+        <item quantity="many">ينقصك %1$d tix</item>
+        <item quantity="other">ينقصك %1$d tix</item>
+    </plurals>
+    <string name="circle_hint_ready">أصلح المراجعات الجاهزة</string>
+    <string name="circle_ask_sign_in_failed">لم يكتمل تسجيل الدخول. طلبك ما زال هنا.</string>
+    <string name="circle_ask_no_written">الملاحظات المكتوبة والمفصّلة غير متاحة بعد. اختر «نجوم» لطلب تقييم بالنجوم.</string>
+    <plurals name="circle_ask_no_custom_count">
+        <item quantity="zero">لا يمكن تحديد عدد مخصص بعد. اختر %1$d مراجعة حاليًا.</item>
+        <item quantity="one">لا يمكن تحديد عدد مخصص بعد. اختر مراجعة واحدة حاليًا.</item>
+        <item quantity="two">لا يمكن تحديد عدد مخصص بعد. اختر مراجعتين حاليًا.</item>
+        <item quantity="few">لا يمكن تحديد عدد مخصص بعد. اختر %1$d مراجعات حاليًا.</item>
+        <item quantity="many">لا يمكن تحديد عدد مخصص بعد. اختر %1$d مراجعة حاليًا.</item>
+        <item quantity="other">لا يمكن تحديد عدد مخصص بعد. اختر %1$d مراجعة حاليًا.</item>
+    </plurals>
+    <plurals name="circle_ask_bad_count">
+        <item quantity="zero">هذا العدد غير مدعوم بعد. اختر من %1$d إلى %2$d مراجعة.</item>
+        <item quantity="one">هذا العدد غير مدعوم بعد. اختر من %1$d إلى %2$d مراجعة.</item>
+        <item quantity="two">هذا العدد غير مدعوم بعد. اختر من %1$d إلى %2$d مراجعة.</item>
+        <item quantity="few">هذا العدد غير مدعوم بعد. اختر من %1$d إلى %2$d مراجعات.</item>
+        <item quantity="many">هذا العدد غير مدعوم بعد. اختر من %1$d إلى %2$d مراجعة.</item>
+        <item quantity="other">هذا العدد غير مدعوم بعد. اختر من %1$d إلى %2$d مراجعة.</item>
+    </plurals>
+    <string name="circle_ask_failed">تعذّر إرسال طلبك.</string>
+    <string name="circle_check_connection">تحقق من الاتصال.</string>
+
+    <!-- One of your own requests for feedback. -->
+    <string name="circle_request_title">طلبك</string>
+    <string name="circle_request_fixed_button">أصلحت المشكلة</string>
+    <plurals name="circle_request_close_refund">
+        <item quantity="zero">إغلاق واسترداد %1$d tix</item>
+        <item quantity="one">إغلاق واسترداد %1$d tix</item>
+        <item quantity="two">إغلاق واسترداد %1$d tix</item>
+        <item quantity="few">إغلاق واسترداد %1$d tix</item>
+        <item quantity="many">إغلاق واسترداد %1$d tix</item>
+        <item quantity="other">إغلاق واسترداد %1$d tix</item>
+    </plurals>
+    <string name="circle_request_close">إغلاق الطلب</string>
+    <string name="circle_request_done">اكتمل %1$d من %2$d</string>
+    <string name="circle_request_closed_chip">مغلق</string>
+    <plurals name="circle_request_open_slots">
+        <item quantity="zero">لا أماكن متاحة (%1$d)</item>
+        <item quantity="one">مكان واحد متاح</item>
+        <item quantity="two">مكانان متاحان</item>
+        <item quantity="few">%1$d أماكن متاحة</item>
+        <item quantity="many">%1$d مكانًا متاحًا</item>
+        <item quantity="other">%1$d مكان متاح</item>
+    </plurals>
+    <plurals name="circle_request_ready_note">
+        <item quantity="zero">%1$d مراجعة جاهزة، كل واحدة لمراجِع. لا أحد ملزم باستخدامها.</item>
+        <item quantity="one">مراجعة جاهزة واحدة لمراجِع واحد. لا أحد ملزم باستخدامها.</item>
+        <item quantity="two">مراجعتان جاهزتان، كل واحدة لمراجِع. لا أحد ملزم باستخدامها.</item>
+        <item quantity="few">%1$d مراجعات جاهزة، كل واحدة لمراجِع. لا أحد ملزم باستخدامها.</item>
+        <item quantity="many">%1$d مراجعة جاهزة، كل واحدة لمراجِع. لا أحد ملزم باستخدامها.</item>
+        <item quantity="other">%1$d مراجعة جاهزة، كل واحدة لمراجِع. لا أحد ملزم باستخدامها.</item>
+    </plurals>
+    <string name="circle_request_reviews">المراجعات</string>
+    <string name="circle_request_none_closed">لم يراجعه أحد قبل إغلاق الطلب.</string>
+    <string name="circle_request_none_yet">لا شيء بعد. تظهر المراجعات هنا عندما يلتزم بها المراجِعون.</string>
+    <string name="circle_request_close_title">إغلاق هذا الطلب؟</string>
+    <string name="circle_request_close_body">لن يتمكن أحد جديد من أخذه. ويمكن إتمام المراجعات الجارية.</string>
+    <plurals name="circle_request_close_body_refund">
+        <item quantity="zero">لن يتمكن أحد جديد من أخذه. يعود إليك الآن %1$s عن الأماكن المتاحة (%2$d). ويمكن إتمام المراجعات الجارية.</item>
+        <item quantity="one">لن يتمكن أحد جديد من أخذه. يعود إليك الآن %1$s عن الأماكن المتاحة (%2$d). ويمكن إتمام المراجعات الجارية.</item>
+        <item quantity="two">لن يتمكن أحد جديد من أخذه. يعود إليك الآن %1$s عن الأماكن المتاحة (%2$d). ويمكن إتمام المراجعات الجارية.</item>
+        <item quantity="few">لن يتمكن أحد جديد من أخذه. يعود إليك الآن %1$s عن الأماكن المتاحة (%2$d). ويمكن إتمام المراجعات الجارية.</item>
+        <item quantity="many">لن يتمكن أحد جديد من أخذه. يعود إليك الآن %1$s عن الأماكن المتاحة (%2$d). ويمكن إتمام المراجعات الجارية.</item>
+        <item quantity="other">لن يتمكن أحد جديد من أخذه. يعود إليك الآن %1$s عن الأماكن المتاحة (%2$d). ويمكن إتمام المراجعات الجارية.</item>
+    </plurals>
+    <string name="circle_request_close_confirm">إغلاقه</string>
+    <string name="circle_request_fixed_title">أصلحت المشكلة؟</string>
+    <string name="circle_request_fixed_body">سنطلب من المختبرين الذين تعذّر عليهم تثبيته أن يحاولوا مرة أخرى.</string>
+    <string name="circle_request_fixed_yes">نعم، أصلحتها</string>
+    <string name="circle_request_fixed_no">ليس بعد</string>
+    <string name="circle_request_accept_title">قبولها رغم ذلك؟</string>
+    <string name="circle_request_a_reviewer">مراجِع</string>
+    <string name="circle_request_you_said">قلت: %1$s</string>
+
+    <!-- Short status of one review, on a chip. -->
+    <string name="circle_status_in_progress">قيد التنفيذ</string>
+    <string name="circle_status_new_picture">بانتظار لقطة جديدة</string>
+    <string name="circle_status_on_you">بانتظارك</string>
+    <string name="circle_status_paid_dispute">دُفع بعد اعتراض</string>
+    <string name="circle_status_accepted_late">قُبلت لاحقًا</string>
+    <string name="circle_status_their_answer">بانتظار رده</string>
+    <string name="circle_status_no_picture">لم تصل لقطة جديدة</string>
+    <string name="circle_status_upheld">رُفضت وتأكد الرفض</string>
+    <string name="circle_text_used">استخدم مراجعتك الجاهزة</string>
+    <string name="circle_text_changed">عدّل مراجعتك الجاهزة</string>
+    <string name="circle_text_own">بكلماته</string>
+
+    <!-- Why a tester could not install an app. -->
+    <string name="circle_install_not_in_group">رابط المختبرين لا يدخلني</string>
+    <string name="circle_install_no_button">لا زر تثبيت في Play</string>
+    <string name="circle_install_country">غير متاح في بلدي</string>
+    <string name="circle_install_phone">غير متاح لهاتفي</string>
+    <string name="circle_install_not_found">لا يعثر Play على التطبيق</string>
+    <string name="circle_install_android">يتطلب أندرويد أحدث</string>
+    <string name="circle_install_stuck">عالق في «قيد الانتظار»</string>
+    <string name="circle_install_crashes">يتعطل عند فتحه</string>
+    <string name="circle_install_sign_in">تسجيل الدخول لا يعمل</string>
+    <string name="circle_install_unavailable">غير متاح على Play</string>
+
+    <!-- Messages after deciding a review. -->
+    <string name="circle_snack_accepted">تم القبول، ودُفع المقابل إلى %1$s.</string>
+    <plurals name="circle_snack_refused">
+        <item quantity="zero">تم الرفض. لديه %1$d ساعة للرد، ثم يقرر فريقنا.</item>
+        <item quantity="one">تم الرفض. لديه ساعة واحدة للرد، ثم يقرر فريقنا.</item>
+        <item quantity="two">تم الرفض. لديه ساعتان للرد، ثم يقرر فريقنا.</item>
+        <item quantity="few">تم الرفض. لديه %1$d ساعات للرد، ثم يقرر فريقنا.</item>
+        <item quantity="many">تم الرفض. لديه %1$d ساعة للرد، ثم يقرر فريقنا.</item>
+        <item quantity="other">تم الرفض. لديه %1$d ساعة للرد، ثم يقرر فريقنا.</item>
+    </plurals>
+    <plurals name="circle_snack_asked">
+        <item quantity="zero">طلبنا لقطة جديدة. أمامه %1$d ساعة.</item>
+        <item quantity="one">طلبنا لقطة جديدة. أمامه ساعة واحدة.</item>
+        <item quantity="two">طلبنا لقطة جديدة. أمامه ساعتان.</item>
+        <item quantity="few">طلبنا لقطة جديدة. أمامه %1$d ساعات.</item>
+        <item quantity="many">طلبنا لقطة جديدة. أمامه %1$d ساعة.</item>
+        <item quantity="other">طلبنا لقطة جديدة. أمامه %1$d ساعة.</item>
+    </plurals>
+</resources>

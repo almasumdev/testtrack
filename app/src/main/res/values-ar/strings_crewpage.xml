@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The four tabs of the Crew screen. -->
+    <string name="cpage_tab_open">المفتوحة</string>
+    <string name="cpage_tab_lobby">الانتظار</string>
+    <string name="cpage_tab_run">الجارية</string>
+    <string name="cpage_tab_record">السجل</string>
+
+    <!-- One line on a crew's row. -->
+    <string name="cpage_standing_volunteer_out">خرجت</string>
+    <string name="cpage_standing_starts_in">تبدأ بعد %1$s</string>
+    <string name="cpage_standing_starts_any_moment">تبدأ في أي لحظة</string>
+    <string name="cpage_your_app_is_out">تطبيقك خارج الجولة</string>
+    <plurals name="cpage_standing_seats_left">
+        <item quantity="zero">لا مقاعد متاحة</item>
+        <item quantity="one">بقي مقعد واحد</item>
+        <item quantity="two">بقي مقعدان</item>
+        <item quantity="few">بقيت %1$d مقاعد</item>
+        <item quantity="many">بقي %1$d مقعدًا</item>
+        <item quantity="other">بقي %1$d مقعد</item>
+    </plurals>
+    <string name="cpage_standing_filling">تكتمل: %1$d من %2$d</string>
+    <string name="cpage_standing_nights_done">انتهت أيامك</string>
+    <string name="cpage_standing_day">اليوم %1$d من %2$d</string>
+    <plurals name="cpage_standing_finished">
+        <item quantity="zero">انتهت بعد %1$d يوم</item>
+        <item quantity="one">انتهت بعد يوم واحد</item>
+        <item quantity="two">انتهت بعد يومين</item>
+        <item quantity="few">انتهت بعد %1$d أيام</item>
+        <item quantity="many">انتهت بعد %1$d يومًا</item>
+        <item quantity="other">انتهت بعد %1$d يوم</item>
+    </plurals>
+    <string name="cpage_wait_any_moment">لحظات</string>
+    <string name="cpage_wait_hours_minutes">%1$d س %2$d د</string>
+
+    <!-- Card once tonight is finished. -->
+    <string name="cpage_done_title">اكتمل اليوم</string>
+    <string name="cpage_done_day">اليوم %1$d من %2$d</string>
+
+    <!-- Private feedback dialog. -->
+    <string name="cpage_feedback_title">ملاحظات خاصة</string>
+    <string name="cpage_feedback_note">مرة واحدة لكل تطبيق في الجولة. لا يرى الصورة إلا فريقنا.</string>
+    <string name="cpage_feedback_start">بدء</string>
+    <string name="cpage_not_now">ليس الآن</string>
+    <string name="cpage_feedback_use_saved">لقطة محفوظة</string>
+    <string name="cpage_feedback_step_start">اضغط على «بدء» واسمح بمشاركة الشاشة.</string>
+    <string name="cpage_feedback_step_write">في Google Play، اضغط على «إرسال ملاحظات خاصة» واكتبها.</string>
+    <string name="cpage_feedback_step_camera">قبل الإرسال، اضغط على زر الكاميرا المستدير.</string>
+    <string name="cpage_feedback_hide">عدم العرض مرة أخرى</string>
+    <string name="cpage_send">إرسال</string>
+    <string name="cpage_feedback_edit_failed">تعذّر حفظ الصورة المعدّلة. حاول مرة أخرى.</string>
+
+    <!-- The owner's Update cannot be sent yet. -->
+    <string name="cpage_update_blocked_title">لا يمكن إخبار المجموعة بعد</string>
+    <string name="cpage_ok">حسنًا</string>
+    <string name="cpage_update_not_installed">ثبّت تطبيقك من Google Play على هذا الهاتف أولًا. أنت مشترك في اختباره المغلق، فهو متاح لك هناك.</string>
+    <string name="cpage_update_sideloaded">ثبّت الإصدار الجديد من Google Play على هذا الهاتف أولًا. النسخة من Android Studio أو من ملف لا تُحتسب.</string>
+    <string name="cpage_update_not_newer">هذا الإصدار لدى المجموعة بالفعل. انشر إصدارًا أحدث على Google Play، وثبّته منه على هذا الهاتف، ثم اضغط على «تحديث».</string>
+    <string name="cpage_update_told">تم إخبار المجموعة. أمامهم 24 ساعة للتحديث.</string>
+    <string name="cpage_feedback_already">توجد صورة ملاحظات لهذا التطبيق بالفعل.</string>
+
+    <!-- Marking the app down for one night. -->
+    <string name="cpage_down_title">إعلان توقف تطبيقك اليوم؟</string>
+    <string name="cpage_down_body">لن يكون على أحد فتحه اليوم، لكنك تخسر يومًا من أيام Google الـ 14. المسموح في كل جولة: %1$d.</string>
+    <string name="cpage_down_confirm">إعلان التوقف</string>
+    <string name="cpage_down_keep">إبقاؤه</string>
+
+    <!-- Appeal sheet. -->
+    <string name="cpage_appeal_title">طلب إعادة %1$s</string>
+    <string name="cpage_appeal_subtitle">أخبر الفريق بما حدث في الأيام التي فاتتك. يأتي الرد عادة خلال يوم.</string>
+    <string name="cpage_appeal_field">ما الذي حدث</string>
+
+    <!-- The owner's card when their app was taken out. -->
+    <string name="cpage_out_again_chip">خرج مجددًا</string>
+    <string name="cpage_out_asked_chip">طلبت إعادته</string>
+    <string name="cpage_out_refused_chip">لم تتم إعادته</string>
+    <string name="cpage_out_missed_two">فاته يومان متتاليان.</string>
+    <string name="cpage_out_again_title">خرج تطبيقك من هذه الجولة مرة أخرى</string>
+    <string name="cpage_out_again_line">أعاده الفريق مرة واحدة. %1$s ولا يمكن طلب إعادته مرة ثانية.</string>
+    <string name="cpage_out_new_crew">إضافته إلى مجموعة جديدة</string>
+    <string name="cpage_out_title">خرج تطبيقك من هذه الجولة</string>
+    <string name="cpage_out_cannot_ask">لا يمكن طلب إعادته الآن.</string>
+    <string name="cpage_out_can_ask_line">%1$s لن يفتحه أحد الآن، ولم يعد عليك فتح شيء هنا.</string>
+    <string name="cpage_out_ask">طلب إعادته</string>
+    <string name="cpage_out_waiting_title">الفريق يراجع طلبك</string>
+    <string name="cpage_out_waiting_line">سيصلك إشعار عند الرد، وعادة خلال يوم. وإلى ذلك الحين لا يمكنك إضافة تطبيق إلى مجموعة جديدة.</string>
+    <string name="cpage_out_refused_title">تطبيقك يبقى خارج الجولة</string>
+    <string name="cpage_out_unanswered">انتهت الجولة قبل أن يرد الفريق.</string>
+    <string name="cpage_out_team_said">رد الفريق: %1$s</string>
+    <string name="cpage_out_hint">حدث خلل ما، كتعطل هاتفك مثلًا؟ أخبر الفريق بما حدث. وإذا رُفض طلبك، يمكنك إضافة التطبيق إلى مجموعة جديدة.</string>
+    <string name="cpage_out_you_wrote">كتبت: %1$s</string>
+
+    <!-- Loading, for TalkBack. -->
+    <string name="cpage_loading_open">جارٍ تحميل المجموعة المفتوحة</string>
+    <string name="cpage_loading_tonight">جارٍ تحميل مهام اليوم</string>
+    <string name="cpage_loading_crews">جارٍ تحميل مجموعاتك</string>
+    <string name="cpage_loading_finished">جارٍ تحميل المجموعات المنتهية</string>
+    <string name="cpage_loading_crew">جارٍ تحميل المجموعة</string>
+    <string name="cpage_loading_testers">جارٍ تحميل المختبرين</string>
+    <string name="cpage_your_runs">جولاتك</string>
+
+    <!-- A crew's own page. -->
+    <string name="cpage_page_title">المجموعة</string>
+    <string name="cpage_page_failed">تعذّر تحميل هذه المجموعة</string>
+    <string name="cpage_page_gone_title">لست في هذه المجموعة</string>
+    <string name="cpage_page_gone_body">أُخرج تطبيقك أو أُعيد إليك، فلم تعد هذه المجموعة متاحة لك.</string>
+    <plurals name="cpage_page_members_button">
+        <item quantity="zero">الأعضاء: %1$d</item>
+        <item quantity="one">الأعضاء: %1$d</item>
+        <item quantity="two">الأعضاء: %1$d</item>
+        <item quantity="few">الأعضاء: %1$d</item>
+        <item quantity="many">الأعضاء: %1$d</item>
+        <item quantity="other">الأعضاء: %1$d</item>
+    </plurals>
+    <string name="cpage_quote">«%1$s»</string>
+
+    <!-- Dialogs on the crew page. -->
+    <string name="cpage_withdraw_title">سحب بلاغك؟</string>
+    <string name="cpage_withdraw_body">سيعود %1$s إلى قائمة التطبيقات التي تختبرها اليوم.</string>
+    <string name="cpage_withdraw_confirm">سحب</string>
+    <string name="cpage_takeout_title">سحب %1$s؟</string>
+    <string name="cpage_takeout_free">أُضيف مجانًا، فلن يعود إليك أي tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</string>
+    <plurals name="cpage_takeout_refund">
+        <item quantity="zero">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+        <item quantity="one">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+        <item quantity="two">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+        <item quantity="few">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+        <item quantity="many">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+        <item quantity="other">يعود إليك %1$d tix. يمكنك إضافته إلى مجموعة مرة أخرى في أي وقت.</item>
+    </plurals>
+    <string name="cpage_takeout_confirm">سحبه</string>
+    <string name="cpage_takeout_keep">إبقاؤه</string>
+    <string name="cpage_leave_title">مغادرة %1$s؟</string>
+    <string name="cpage_leave_waiting">لن تتمكن من التطوع هنا مرة أخرى.</string>
+    <plurals name="cpage_leave_keep">
+        <item quantity="zero">تحتفظ بـ %1$d tix التي كسبتها.</item>
+        <item quantity="one">تحتفظ بـ %1$d tix التي كسبتها.</item>
+        <item quantity="two">تحتفظ بـ %1$d tix التي كسبتها.</item>
+        <item quantity="few">تحتفظ بـ %1$d tix التي كسبتها.</item>
+        <item quantity="many">تحتفظ بـ %1$d tix التي كسبتها.</item>
+        <item quantity="other">تحتفظ بـ %1$d tix التي كسبتها.</item>
+    </plurals>
+    <string name="cpage_leave_running">لن تحصل على مقابل اليوم، ولن تتمكن من التطوع هنا مرة أخرى.</string>
+    <string name="cpage_leave_confirm">مغادرة</string>
+    <string name="cpage_leave_stay">البقاء</string>
+    <string name="cpage_timer_title">إبقاء المؤقت على الشاشة؟</string>
+    <plurals name="cpage_timer_body">
+        <item quantity="zero">يطفو مؤقت صغير فوق كل تطبيق ومعه بيانات دخوله، لتعرف متى تكتمل %1$d ثانية.</item>
+        <item quantity="one">يطفو مؤقت صغير فوق كل تطبيق ومعه بيانات دخوله، لتعرف متى تكتمل الثانية.</item>
+        <item quantity="two">يطفو مؤقت صغير فوق كل تطبيق ومعه بيانات دخوله، لتعرف متى تكتمل الثانيتان.</item>
+        <item quantity="few">يطفو مؤقت صغير فوق كل تطبيق ومعه بيانات دخوله، لتعرف متى تكتمل %1$d ثوانٍ.</item>
+        <item quantity="many">يطفو مؤقت صغير فوق كل تطبيق ومعه بيانات دخوله، لتعرف متى تكتمل %1$d ثانية.</item>
+        <item quantity="other">يطفو مؤقت صغير فوق كل تطبيق ومعه بيانات دخوله، لتعرف متى تكتمل %1$d ثانية.</item>
+    </plurals>
+    <string name="cpage_timer_allow">سماح</string>
+    <string name="cpage_usage_title">اسمح لـ TestTrack بحساب الوقت</string>
+    <string name="cpage_usage_body">دون الوصول إلى بيانات الاستخدام، لا يخبرنا أندرويد كم ظل %1$s مفتوحًا، فلا تُحتسب الزيارة.</string>
+    <string name="cpage_usage_open">فتح الإعدادات</string>
+
+    <!-- A tester's profile popup. -->
+    <string name="cpage_profile_report">إبلاغ</string>
+    <string name="cpage_profile_block">حظر</string>
+    <string name="cpage_profile_unblock">إلغاء الحظر</string>
+    <string name="cpage_profile_you">أنت</string>
+    <string name="cpage_profile_volunteer">متطوع</string>
+    <string name="cpage_profile_out_night">خرج في اليوم %1$d</string>
+    <string name="cpage_profile_out">خارج الجولة</string>
+    <string name="cpage_profile_missed">الأيام الفائتة: %1$d</string>
+    <string name="cpage_profile_since_night">منذ اليوم %1$d</string>
+    <string name="cpage_profile_night">اليوم %1$d</string>
+
+    <!-- The testers page of a crew. -->
+    <string name="cpage_members_title">مختبرو %1$s</string>
+    <string name="cpage_testers">المختبرون</string>
+    <string name="cpage_members">الأعضاء</string>
+    <string name="cpage_volunteers">المتطوعون</string>
+    <string name="cpage_cleared_on">مُسحت التفاصيل في %1$s</string>
+    <string name="cpage_cleared">مُسحت التفاصيل</string>
+    <string name="cpage_members_cleared_body">تُمسح بيانات المختبرين والصور بعد 3 أيام من انتهاء المجموعة. وتبقى النتيجة في صفحة المجموعة.</string>
+    <string name="cpage_back_to">العودة إلى %1$s</string>
+    <string name="cpage_back_to_crew">العودة إلى المجموعة</string>
+    <string name="cpage_members_refused">المختبرون لا يظهرون هنا</string>
+    <string name="cpage_members_failed">تعذّر تحميل المختبرين</string>
+    <string name="cpage_summary_every_night">فتح %3$s كل يوم: %1$d من %2$d</string>
+    <string name="cpage_summary_every_night_your_app">فتح تطبيقك كل يوم: %1$d من %2$d</string>
+    <string name="cpage_summary_tonight">فتح %3$s اليوم: %1$d من %2$d</string>
+    <string name="cpage_summary_tonight_your_app">فتح تطبيقك اليوم: %1$d من %2$d</string>
+    <string name="cpage_note_pictures_until">صور آخر 3 أيام محفوظة حتى %1$s. اضغط على صورة لرؤيتها كاملة.</string>
+    <string name="cpage_note_pictures">صور آخر 3 أيام. اضغط على صورة لرؤيتها كاملة.</string>
+    <string name="cpage_note_in_and_left">ما زال في الجولة: %1$d، وغادر: %2$d. يلزم أن يواظب %3$d على فتحه كل يوم.</string>
+    <string name="cpage_note_in">ما زال في الجولة: %1$d. يلزم أن يواظب %2$d على فتحه كل يوم.</string>
+    <string name="cpage_note_volunteer">رمز اليد يعني متطوعًا. ليس له تطبيق هنا، ويُحتسب لدى Google مثل الأعضاء.</string>
+
+    <!-- The line under a tester's name. -->
+    <string name="cpage_line_taken_out_day">أُخرج في اليوم %1$d</string>
+    <string name="cpage_line_left_run">خرج من الجولة</string>
+    <plurals name="cpage_line_all_days">
+        <item quantity="zero">كل الأيام (%1$d)</item>
+        <item quantity="one">اليوم الوحيد</item>
+        <item quantity="two">اليومان كلاهما</item>
+        <item quantity="few">كل الأيام (%1$d)</item>
+        <item quantity="many">كل الأيام (%1$d)</item>
+        <item quantity="other">كل الأيام (%1$d)</item>
+    </plurals>
+    <plurals name="cpage_line_of_days">
+        <item quantity="zero">الأيام: %1$d من %2$d</item>
+        <item quantity="one">الأيام: %1$d من %2$d</item>
+        <item quantity="two">الأيام: %1$d من %2$d</item>
+        <item quantity="few">الأيام: %1$d من %2$d</item>
+        <item quantity="many">الأيام: %1$d من %2$d</item>
+        <item quantity="other">الأيام: %1$d من %2$d</item>
+    </plurals>
+    <string name="cpage_not_joined">لم ينضم بعد</string>
+    <string name="cpage_line_reported">أبلغ عنه</string>
+    <string name="cpage_line_opened_at_by_hand">فتح تطبيقك %1$s، صورة يدوية</string>
+    <string name="cpage_line_opened_by_hand">فتح تطبيقك، صورة يدوية</string>
+    <string name="cpage_line_opened_at">فتح تطبيقك %1$s</string>
+    <string name="cpage_line_opened_tonight">فتح تطبيقك اليوم</string>
+    <string name="cpage_line_waiting_long">الصورة معلّقة منذ ساعات</string>
+    <string name="cpage_line_on_its_way">الصورة في الطريق</string>
+    <string name="cpage_line_missed_yesterday">فاته يوم أمس</string>
+    <string name="cpage_line_not_owed">غير مطلوب منه اليوم</string>
+    <string name="cpage_line_not_yet">لم يفتحه اليوم بعد</string>
+    <string name="cpage_line_with_days">%1$s، %2$s</string>
+
+    <!-- A tester's card. -->
+    <string name="cpage_tile_see_who">معرفة صاحب الصورة</string>
+    <string name="cpage_tile_their_day">يومه %1$d</string>
+    <string name="cpage_tile_remove">إزالة %1$s</string>
+    <plurals name="cpage_tile_ring">
+        <item quantity="zero">%1$s، عدد أيام فتحه تطبيقك: %2$d</item>
+        <item quantity="one">%1$s، عدد أيام فتحه تطبيقك: %2$d</item>
+        <item quantity="two">%1$s، عدد أيام فتحه تطبيقك: %2$d</item>
+        <item quantity="few">%1$s، عدد أيام فتحه تطبيقك: %2$d</item>
+        <item quantity="many">%1$s، عدد أيام فتحه تطبيقك: %2$d</item>
+        <item quantity="other">%1$s، عدد أيام فتحه تطبيقك: %2$d</item>
+    </plurals>
+
+    <!-- The reader's own app on a running crew. -->
+    <string name="cpage_card_opened_tonight">فتحه اليوم %1$d من %2$d</string>
+    <string name="cpage_card_not_installed">ليس على هذا الهاتف</string>
+    <string name="cpage_card_reports">ما كتبه الأعضاء، الأحدث أولًا. لا يظهر اسم الكاتب.</string>
+    <string name="cpage_card_see_testers">معرفة من اختبره</string>
+    <string name="cpage_card_day">اليوم %1$d</string>
+    <string name="cpage_card_keep_counting">الحد الأدنى: %1$d</string>
+    <string name="cpage_card_counting_info">شرط استمرار الاحتساب</string>
+    <string name="cpage_card_google_asks">يشترط Google ألا يقل عدد من يفتحون تطبيقك عن %1$s طوال %2$s.</string>
+    <plurals name="cpage_count_testers">
+        <item quantity="zero">%1$d مختبر</item>
+        <item quantity="one">مختبر واحد</item>
+        <item quantity="two">مختبرين</item>
+        <item quantity="few">%1$d مختبرين</item>
+        <item quantity="many">%1$d مختبرًا</item>
+        <item quantity="other">%1$d مختبر</item>
+    </plurals>
+
+    <!-- The grid of squares. -->
+    <string name="cpage_grid_tap_face">اضغط على وجه لمعرفة صاحبه</string>
+    <plurals name="cpage_nights_done">
+        <item quantity="zero">لم يكتمل أي يوم</item>
+        <item quantity="one">اكتمل يوم واحد</item>
+        <item quantity="two">اكتمل يومان</item>
+        <item quantity="few">اكتملت %1$d أيام</item>
+        <item quantity="many">اكتمل %1$d يومًا</item>
+        <item quantity="other">اكتمل %1$d يوم</item>
+    </plurals>
+    <string name="cpage_grid_on_track">تسير وفق شرط Google</string>
+    <plurals name="cpage_grid_short_on">
+        <item quantity="zero">العدد ناقص في اليوم %1$s</item>
+        <item quantity="one">العدد ناقص في اليوم %1$s</item>
+        <item quantity="two">العدد ناقص في اليومين %1$s</item>
+        <item quantity="few">العدد ناقص في الأيام %1$s</item>
+        <item quantity="many">العدد ناقص في الأيام %1$s</item>
+        <item quantity="other">العدد ناقص في الأيام %1$s</item>
+    </plurals>
+    <string name="cpage_key_title">معنى المربعات</string>
+    <string name="cpage_key_intro_finished">كل مربع يمثل مختبرًا في يوم. والرقم تحت كل يوم هو عدد من فتحوه.</string>
+    <string name="cpage_key_intro">كل مربع يمثل مختبرًا في يوم. والرقم تحت كل يوم هو العدد المحتسب فيه. يشترط Google %1$d.</string>
+    <string name="cpage_square_picture_kept">صورة محفوظة</string>
+    <string name="cpage_square_picture_in">وصلت الصورة</string>
+    <string name="cpage_square_by_hand">اختيرت يدويًا</string>
+    <string name="cpage_square_opened">فُتح</string>
+    <string name="cpage_square_on_its_way">في الطريق</string>
+    <string name="cpage_square_waiting_long">معلّقة منذ ساعات</string>
+    <string name="cpage_square_missed">فائت</string>
+    <string name="cpage_square_not_owed">غير مطلوب</string>
+    <string name="cpage_square_tonight">اليوم</string>
+    <string name="cpage_square_after_left">بعد المغادرة</string>
+    <string name="cpage_square_to_come">لم يأتِ بعد</string>
+    <string name="cpage_grid_face_volunteer">%1$s، متطوع</string>
+    <string name="cpage_heard_picture">%1$s، اليوم %2$d: وصلت الصورة</string>
+    <string name="cpage_heard_by_hand">%1$s، اليوم %2$d: اختيرت يدويًا</string>
+    <string name="cpage_heard_opened">%1$s، اليوم %2$d: تم الفتح</string>
+    <string name="cpage_heard_on_its_way">%1$s، اليوم %2$d: في الطريق</string>
+    <string name="cpage_heard_waiting_long">%1$s، اليوم %2$d: معلّقة منذ ساعات</string>
+    <string name="cpage_heard_missed">%1$s، اليوم %2$d: فائت</string>
+    <string name="cpage_heard_not_owed">%1$s، اليوم %2$d: غير مطلوب</string>
+    <string name="cpage_heard_tonight">%1$s، اليوم %2$d: اليوم الجاري</string>
+    <string name="cpage_heard_to_come">%1$s، اليوم %2$d: لم يأتِ بعد</string>
+    <string name="cpage_heard_not_joined">%1$s، اليوم %2$d: لم ينضم بعد</string>
+
+    <!-- A finished crew. -->
+    <plurals name="cpage_record_finished_with">
+        <item quantity="zero">انتهت دون أي مختبر</item>
+        <item quantity="one">انتهت بمختبر واحد</item>
+        <item quantity="two">انتهت بمختبرين</item>
+        <item quantity="few">انتهت بـ %1$d مختبرين</item>
+        <item quantity="many">انتهت بـ %1$d مختبرًا</item>
+        <item quantity="other">انتهت بـ %1$d مختبر</item>
+    </plurals>
+    <string name="cpage_record_left_on_day">غادرت في اليوم %1$d</string>
+    <string name="cpage_record_left">غادرت الجولة</string>
+    <string name="cpage_record_out_day_reason">أُخرج في اليوم %1$d: %2$s</string>
+    <string name="cpage_record_out_team_reason">أخرجه الفريق: %1$s</string>
+    <string name="cpage_record_out_team">أخرجه الفريق</string>
+    <string name="cpage_record_moved_to">نُقل إلى %1$s</string>
+    <string name="cpage_record_moved_elsewhere">نُقل إلى مجموعة أخرى</string>
+    <string name="cpage_record_crew_cancelled">أُلغيت المجموعة</string>
+    <string name="cpage_record_dates_same_month">من %1$s حتى %2$d</string>
+    <string name="cpage_record_dates">من %1$s حتى %2$s</string>
+    <string name="cpage_record_clear_tonight">تُمسح التفاصيل الليلة</string>
+    <plurals name="cpage_record_clear_in">
+        <item quantity="zero">تُمسح التفاصيل الليلة</item>
+        <item quantity="one">تُمسح التفاصيل بعد يوم</item>
+        <item quantity="two">تُمسح التفاصيل بعد يومين</item>
+        <item quantity="few">تُمسح التفاصيل بعد %1$d أيام</item>
+        <item quantity="many">تُمسح التفاصيل بعد %1$d يومًا</item>
+        <item quantity="other">تُمسح التفاصيل بعد %1$d يوم</item>
+    </plurals>
+    <string name="cpage_record_opens_today">يتاح اليوم</string>
+    <plurals name="cpage_record_opens_in">
+        <item quantity="zero">يتاح %1$s، اليوم</item>
+        <item quantity="one">يتاح %1$s، بعد يوم</item>
+        <item quantity="two">يتاح %1$s، بعد يومين</item>
+        <item quantity="few">يتاح %1$s، بعد %2$d أيام</item>
+        <item quantity="many">يتاح %1$s، بعد %2$d يومًا</item>
+        <item quantity="other">يتاح %1$s، بعد %2$d يوم</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_left">
+        <item quantity="zero">%1$d يوم ثم غادرت</item>
+        <item quantity="one">يوم واحد ثم غادرت</item>
+        <item quantity="two">يومان ثم غادرت</item>
+        <item quantity="few">%1$d أيام ثم غادرت</item>
+        <item quantity="many">%1$d يومًا ثم غادرت</item>
+        <item quantity="other">%1$d يوم ثم غادرت</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_out">
+        <item quantity="zero">%1$d يوم ثم أُخرج</item>
+        <item quantity="one">يوم واحد ثم أُخرج</item>
+        <item quantity="two">يومان ثم أُخرج</item>
+        <item quantity="few">%1$d أيام ثم أُخرج</item>
+        <item quantity="many">%1$d يومًا ثم أُخرج</item>
+        <item quantity="other">%1$d يوم ثم أُخرج</item>
+    </plurals>
+    <string name="cpage_record_every_night">كل يوم: %1$d</string>
+    <string name="cpage_record_taken_out">أُخرج</string>
+    <string name="cpage_record_every_kept">كل الأيام مكتملة</string>
+    <string name="cpage_record_kept_of">المكتملة %1$d من %2$d</string>
+    <plurals name="cpage_night_count_kept">
+        <item quantity="zero">مكتملة: %1$d</item>
+        <item quantity="one">مكتملة: %1$d</item>
+        <item quantity="two">مكتملة: %1$d</item>
+        <item quantity="few">مكتملة: %1$d</item>
+        <item quantity="many">مكتملة: %1$d</item>
+        <item quantity="other">مكتملة: %1$d</item>
+    </plurals>
+    <plurals name="cpage_night_count_short">
+        <item quantity="zero">ناقصة: %1$d</item>
+        <item quantity="one">ناقصة: %1$d</item>
+        <item quantity="two">ناقصة: %1$d</item>
+        <item quantity="few">ناقصة: %1$d</item>
+        <item quantity="many">ناقصة: %1$d</item>
+        <item quantity="other">ناقصة: %1$d</item>
+    </plurals>
+    <plurals name="cpage_night_count_missed">
+        <item quantity="zero">فائتة: %1$d</item>
+        <item quantity="one">فائتة: %1$d</item>
+        <item quantity="two">فائتة: %1$d</item>
+        <item quantity="few">فائتة: %1$d</item>
+        <item quantity="many">فائتة: %1$d</item>
+        <item quantity="other">فائتة: %1$d</item>
+    </plurals>
+    <plurals name="cpage_night_count_let_off">
+        <item quantity="zero">معفاة: %1$d</item>
+        <item quantity="one">معفاة: %1$d</item>
+        <item quantity="two">معفاة: %1$d</item>
+        <item quantity="few">معفاة: %1$d</item>
+        <item quantity="many">معفاة: %1$d</item>
+        <item quantity="other">معفاة: %1$d</item>
+    </plurals>
+    <plurals name="cpage_night_count_reported">
+        <item quantity="zero">فيها بلاغ: %1$d</item>
+        <item quantity="one">فيها بلاغ: %1$d</item>
+        <item quantity="two">فيها بلاغ: %1$d</item>
+        <item quantity="few">فيها بلاغ: %1$d</item>
+        <item quantity="many">فيها بلاغ: %1$d</item>
+        <item quantity="other">فيها بلاغ: %1$d</item>
+    </plurals>
+    <string name="cpage_night_after_out">بعد إخراجه</string>
+    <string name="cpage_night_after_left">بعد مغادرتك</string>
+    <string name="cpage_night_not_in">خارج جولتك</string>
+    <string name="cpage_night_said_kept">اليوم %1$d مكتمل</string>
+    <string name="cpage_night_said_short">اليوم %1$d ناقص</string>
+    <string name="cpage_night_said_missed">اليوم %1$d فائت</string>
+    <string name="cpage_night_said_let_off">اليوم %1$d معفى</string>
+    <string name="cpage_night_said_reported">اليوم %1$d فيه بلاغ</string>
+    <string name="cpage_night_said_after_left">اليوم %1$d بعد مغادرتك</string>
+    <string name="cpage_night_said_not_in">اليوم %1$d خارج جولتك</string>
+    <string name="cpage_record_you_left">غادرت</string>
+    <string name="cpage_record_moved_on_day">نُقل في اليوم %1$d</string>
+    <string name="cpage_record_moved">منقول</string>
+    <string name="cpage_record_cancelled">ملغاة</string>
+    <string name="cpage_record_perfect_title">جولة كاملة</string>
+    <string name="cpage_record_perfect_hint">لم يفتك أي يوم.</string>
+    <plurals name="cpage_record_claim">
+        <item quantity="zero">استلام %1$d tix</item>
+        <item quantity="one">استلام %1$d tix</item>
+        <item quantity="two">استلام %1$d tix</item>
+        <item quantity="few">استلام %1$d tix</item>
+        <item quantity="many">استلام %1$d tix</item>
+        <item quantity="other">استلام %1$d tix</item>
+    </plurals>
+    <string name="cpage_record_prod_title">هل حصلت على الإصدار العلني؟</string>
+    <string name="cpage_record_prod_hint">أجب بعد أن يرد Google على طلبك.</string>
+    <plurals name="cpage_record_reward">
+        <item quantity="zero">+%1$d tix</item>
+        <item quantity="one">+%1$d tix</item>
+        <item quantity="two">+%1$d tix</item>
+        <item quantity="few">+%1$d tix</item>
+        <item quantity="many">+%1$d tix</item>
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <string name="cpage_record_yes">نعم</string>
+    <string name="cpage_record_no">لا</string>
+    <string name="cpage_record_open_crew">فتح %1$s</string>
+    <string name="cpage_record_seat_moved">انتقل مقعدك معه، فلم يُخصم منك tix مرتين.</string>
+    <plurals name="cpage_record_tix_back">
+        <item quantity="zero">عاد إليك %1$d tix.</item>
+        <item quantity="one">عاد إليك %1$d tix.</item>
+        <item quantity="two">عاد إليك %1$d tix.</item>
+        <item quantity="few">عاد إليك %1$d tix.</item>
+        <item quantity="many">عاد إليك %1$d tix.</item>
+        <item quantity="other">عاد إليك %1$d tix.</item>
+    </plurals>
+    <plurals name="cpage_record_cleared_after">
+        <item quantity="zero">تُمسح الأيام والمختبرون والصور عند انتهاء المجموعة. وتبقى النتيجة وقائمة التطبيقات.</item>
+        <item quantity="one">تُمسح الأيام والمختبرون والصور بعد يوم من انتهاء المجموعة. وتبقى النتيجة وقائمة التطبيقات.</item>
+        <item quantity="two">تُمسح الأيام والمختبرون والصور بعد يومين من انتهاء المجموعة. وتبقى النتيجة وقائمة التطبيقات.</item>
+        <item quantity="few">تُمسح الأيام والمختبرون والصور بعد %1$d أيام من انتهاء المجموعة. وتبقى النتيجة وقائمة التطبيقات.</item>
+        <item quantity="many">تُمسح الأيام والمختبرون والصور بعد %1$d يومًا من انتهاء المجموعة. وتبقى النتيجة وقائمة التطبيقات.</item>
+        <item quantity="other">تُمسح الأيام والمختبرون والصور بعد %1$d يوم من انتهاء المجموعة. وتبقى النتيجة وقائمة التطبيقات.</item>
+    </plurals>
+    <string name="cpage_record_cleared_after_some">تُمسح الأيام والمختبرون والصور بعد أيام قليلة من انتهاء المجموعة. وتبقى النتيجة وقائمة التطبيقات.</string>
+    <string name="cpage_record_new_crew">إضافته لمجموعة جديدة</string>
+    <plurals name="cpage_record_claimed">
+        <item quantity="zero">استلمت %1$d tix</item>
+        <item quantity="one">استلمت %1$d tix</item>
+        <item quantity="two">استلمت %1$d tix</item>
+        <item quantity="few">استلمت %1$d tix</item>
+        <item quantity="many">استلمت %1$d tix</item>
+        <item quantity="other">استلمت %1$d tix</item>
+    </plurals>
+    <string name="cpage_record_prod_yes">حصلت على الإصدار العلني</string>
+    <string name="cpage_record_prod_no">لا إصدار علني بعد</string>
+    <string name="cpage_record_prod_missed">دون إجابة</string>
+
+    <!-- Uninstall all, on a finished crew. -->
+    <plurals name="cpage_uninstall_on_phone">
+        <item quantity="zero">لا تطبيقات على هذا الهاتف</item>
+        <item quantity="one">تطبيق واحد على هذا الهاتف</item>
+        <item quantity="two">تطبيقان على هذا الهاتف</item>
+        <item quantity="few">%1$d تطبيقات على هذا الهاتف</item>
+        <item quantity="many">%1$d تطبيقًا على هذا الهاتف</item>
+        <item quantity="other">%1$d تطبيق على هذا الهاتف</item>
+    </plurals>
+    <string name="cpage_uninstall_all">إلغاء تثبيت الكل (%1$d)</string>
+    <string name="cpage_uninstall_asks">يطلب أندرويد تأكيدًا لكل تطبيق</string>
+    <string name="cpage_uninstall_removing">جارٍ إزالة التطبيقات</string>
+    <string name="cpage_uninstall_progress">تمت إزالة %1$d من %2$d</string>
+    <string name="cpage_uninstall_stop">إيقاف</string>
+    <string name="cpage_uninstall_kept">أبقيت %1$s</string>
+    <string name="cpage_uninstall_kept_this">أبقيت هذا التطبيق</string>
+    <string name="cpage_uninstall_next">التطبيق التالي</string>
+    <string name="cpage_uninstall_partial">أُزيلت: %1$d، وبقيت: %2$d</string>
+    <string name="cpage_uninstall_partial_line">أبقيت بعضها أو أوقفت العملية</string>
+    <string name="cpage_uninstall_rest">إلغاء تثبيت الباقي (%1$d)</string>
+    <plurals name="cpage_uninstall_all_removed">
+        <item quantity="zero">لا شيء للإزالة (%1$d)</item>
+        <item quantity="one">تمت إزالة التطبيق</item>
+        <item quantity="two">تمت إزالة التطبيقين</item>
+        <item quantity="few">تمت إزالة كل التطبيقات (%1$d)</item>
+        <item quantity="many">تمت إزالة كل التطبيقات (%1$d)</item>
+        <item quantity="other">تمت إزالة كل التطبيقات (%1$d)</item>
+    </plurals>
+    <string name="cpage_uninstall_nothing_left">لم يبقَ شيء من %1$s على هذا الهاتف.</string>
+    <string name="cpage_uninstall_nothing_left_this">لم يبقَ شيء من هذه المجموعة على هذا الهاتف.</string>
+    <string name="cpage_uninstall_none_title">لم يبقَ شيء على هذا الهاتف</string>
+    <string name="cpage_uninstall_none_line">كل تطبيقات هذه المجموعة أُزيلت بالفعل.</string>
+    <plurals name="cpage_uninstall_locked">
+        <item quantity="zero">يتاح فور انتهاء المجموعة كلها. وحتى ذلك الحين، أبقِ التطبيقات على هذا الهاتف.</item>
+        <item quantity="one">يتاح بعد يوم من انتهاء المجموعة كلها. وحتى ذلك الحين، أبقِ التطبيقات على هذا الهاتف.</item>
+        <item quantity="two">يتاح بعد يومين من انتهاء المجموعة كلها. وحتى ذلك الحين، أبقِ التطبيقات على هذا الهاتف.</item>
+        <item quantity="few">يتاح بعد %1$d أيام من انتهاء المجموعة كلها. وحتى ذلك الحين، أبقِ التطبيقات على هذا الهاتف.</item>
+        <item quantity="many">يتاح بعد %1$d يومًا من انتهاء المجموعة كلها. وحتى ذلك الحين، أبقِ التطبيقات على هذا الهاتف.</item>
+        <item quantity="other">يتاح بعد %1$d يوم من انتهاء المجموعة كلها. وحتى ذلك الحين، أبقِ التطبيقات على هذا الهاتف.</item>
+    </plurals>
+    <string name="cpage_uninstall_why_locked">سبب القفل</string>
+    <string name="cpage_uninstall_gone_heading">أُزيلت من قبل، غير محسوبة</string>
+    <string name="cpage_uninstall_row_asking">أندرويد يطلب التأكيد</string>
+    <string name="cpage_uninstall_row_removed">أُزيل</string>
+    <string name="cpage_uninstall_row_kept">أبقيته</string>
+    <string name="cpage_uninstall_row_left">غادر المجموعة</string>
+    <string name="cpage_uninstall_row_button">إلغاء التثبيت</string>
+</resources>

@@ -121,3 +121,23 @@ Read on 2026-12-25.
 8. [Android Settings, Arabic strings](https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/main/res/values-ar/strings.xml)
 9. [Android Help, app permissions](https://support.google.com/android/answer/9431959?hl=ar)
 10. [Unicode CLDR plural rules](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html)
+
+## Terms added with the app strings
+
+| English | Use |
+|---|---|
+| run (the 14 days of a crew) | الجولة |
+| night (of the run) | اليوم، as for day |
+| Crew tabs: Open, Lobby, Run, Record | المفتوحة، الانتظار، الجارية، السجل |
+| picture, screenshot | صورة، لقطة شاشة |
+| report (an app, a member) | بلاغ، الإبلاغ. Button: إبلاغ |
+| appeal | اعتراض. Ask to get it back: طلب إعادته |
+| reviewer | المراجِع |
+| live app | تطبيق منشور |
+| slot, volunteer spot | مكان |
+| mention (chat) | الإشارة |
+| sign-in details | بيانات تسجيل الدخول |
+| Display over other apps | العرض فوق التطبيقات الأخرى |
+| Send private feedback (Play button) | إرسال ملاحظات خاصة |
+| Join group (Google Groups button) | الانضمام إلى المجموعة |
+| exp | XP، نقاط الخبرة |

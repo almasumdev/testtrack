@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used by more than one screen here. -->
+    <string name="you_action_sign_in">تسجيل الدخول</string>
+    <string name="you_action_sign_out">تسجيل الخروج</string>
+    <string name="you_action_not_now">ليس الآن</string>
+    <string name="you_action_send_feedback">إرسال ملاحظات</string>
+    <string name="you_edit_profile">تعديل الملف الشخصي</string>
+    <string name="you_rating_question">هل يعجبك TestTrack؟</string>
+    <string name="you_invite_title">دعوة مطور</string>
+
+    <!-- Bottom bar. -->
+    <string name="you_tab_crew">المجموعة</string>
+    <string name="you_tab_apps">تطبيقاتي</string>
+    <string name="you_tab_you">حسابي</string>
+    <plurals name="you_tab_to_do">
+        <item quantity="zero">%1$s، المهام: %2$d</item>
+        <item quantity="one">%1$s، المهام: %2$d</item>
+        <item quantity="two">%1$s، المهام: %2$d</item>
+        <item quantity="few">%1$s، المهام: %2$d</item>
+        <item quantity="many">%1$s، المهام: %2$d</item>
+        <item quantity="other">%1$s، المهام: %2$d</item>
+    </plurals>
+    <string name="you_back_again_to_leave">اضغط على رجوع مرة أخرى للخروج من TestTrack.</string>
+
+    <!-- The Add button in the bottom bar. -->
+    <string name="you_add_menu_title">إضافة</string>
+    <string name="you_add_menu_open">فتح قائمة الإضافة</string>
+    <string name="you_add_menu_close">إغلاق قائمة الإضافة</string>
+    <string name="you_add_feedback">ملاحظات</string>
+    <string name="you_add_app">تطبيق</string>
+    <string name="you_add_take_seat">حجز مقعد</string>
+    <string name="you_add_feedback_description">طلب ملاحظات</string>
+    <string name="you_add_app_description">إضافة تطبيق</string>
+    <string name="you_add_take_seat_description">حجز مقعد</string>
+
+    <!-- The header over every tab. -->
+    <string name="you_badge_sign_in">تسجيل الدخول إلى TestTrack</string>
+    <string name="you_badge_robot">روبوت TestTrack</string>
+    <string name="you_badge_level">المستوى %1$d، نقاط الخبرة %2$d من %3$d</string>
+    <string name="you_hud_level">المستوى %1$d</string>
+    <string name="you_hud_filling">مفتوحة الآن: %1$s</string>
+    <string name="you_hud_exp_to_level">باقي %1$d XP للمستوى %2$d</string>
+    <string name="you_hud_exp">%1$d XP</string>
+    <string name="you_hud_signed_in">مسجّل الدخول</string>
+    <plurals name="you_hud_seats_taken">
+        <item quantity="zero">المقاعد المحجوزة: %1$d من %2$d</item>
+        <item quantity="one">المقاعد المحجوزة: %1$d من %2$d</item>
+        <item quantity="two">المقاعد المحجوزة: %1$d من %2$d</item>
+        <item quantity="few">المقاعد المحجوزة: %1$d من %2$d</item>
+        <item quantity="many">المقاعد المحجوزة: %1$d من %2$d</item>
+        <item quantity="other">المقاعد المحجوزة: %1$d من %2$d</item>
+    </plurals>
+    <string name="you_hud_open_you">فتح صفحتك</string>
+    <plurals name="you_hud_tix">
+        <item quantity="zero">%1$s tix</item>
+        <item quantity="one">%1$s tix</item>
+        <item quantity="two">%1$s tix</item>
+        <item quantity="few">%1$s tix</item>
+        <item quantity="many">%1$s tix</item>
+        <item quantity="other">%1$s tix</item>
+    </plurals>
+    <string name="you_hud_tix_loading">جارٍ تحميل رصيد tix</string>
+
+    <!-- The You page. -->
+    <string name="you_record_heading">سجلك</string>
+    <string name="you_record_failed">تعذّر تحميل سجلك</string>
+    <string name="you_signed_out_title">سجّل الدخول لرؤية ملفك</string>
+    <string name="you_signed_out_body">نقاطك وترتيبك وكل تطبيق فتحته، محفوظة لك.</string>
+    <string name="you_sign_out_title">تسجيل الخروج؟</string>
+    <string name="you_sign_out_body">تبقى مجموعاتك ومراجعاتك وtix في حسابك.</string>
+    <string name="you_member_since">منذ %1$s</string>
+    <string name="you_local_time">توقيت %1$s</string>
+
+    <!-- The figures on the You page. -->
+    <string name="you_record_new">جديد</string>
+    <string name="you_record_rank">الترتيب</string>
+    <string name="you_record_not_ranked">لا ترتيب بعد</string>
+    <string name="you_record_ranks_later">سيعود الترتيب في تحديث لاحق.</string>
+    <string name="you_record_points">النقاط</string>
+    <plurals name="you_record_apps_opened">
+        <item quantity="zero">تطبيق مفتوح</item>
+        <item quantity="one">تطبيق مفتوح</item>
+        <item quantity="two">تطبيقان مفتوحان</item>
+        <item quantity="few">تطبيقات مفتوحة</item>
+        <item quantity="many">تطبيقًا مفتوحًا</item>
+        <item quantity="other">تطبيق مفتوح</item>
+    </plurals>
+    <plurals name="you_record_reviews_accepted">
+        <item quantity="zero">مراجعة مقبولة</item>
+        <item quantity="one">مراجعة مقبولة</item>
+        <item quantity="two">مراجعتان مقبولتان</item>
+        <item quantity="few">مراجعات مقبولة</item>
+        <item quantity="many">مراجعة مقبولة</item>
+        <item quantity="other">مراجعة مقبولة</item>
+    </plurals>
+    <plurals name="you_record_crews_running">
+        <item quantity="zero">مجموعة جارية</item>
+        <item quantity="one">مجموعة جارية</item>
+        <item quantity="two">مجموعتان جاريتان</item>
+        <item quantity="few">مجموعات جارية</item>
+        <item quantity="many">مجموعة جارية</item>
+        <item quantity="other">مجموعة جارية</item>
+    </plurals>
+    <string name="you_record_apps_opened_loading">التطبيقات المفتوحة</string>
+    <string name="you_record_reviews_accepted_loading">المراجعات المقبولة</string>
+    <string name="you_record_crews_running_loading">المجموعات الجارية</string>
+    <string name="you_record_apps_a_night">تطبيقات يوميًا</string>
+    <string name="you_record_empty">افتح تطبيقات مجموعتك، أو احصل على قبول مراجعة في Circle، ليبدأ العدّ.</string>
+    <string name="you_record_loading">جارٍ تحميل سجلك</string>
+
+    <!-- Edit profile dialog. -->
+    <string name="you_edit_name">الاسم</string>
+    <string name="you_edit_name_example">أحمد</string>
+    <string name="you_edit_name_only_spaces">هذه مسافات فقط.</string>
+    <string name="you_edit_name_hint">يظهر للجميع. أي اسم يصلح.</string>
+    <string name="you_edit_save">حفظ</string>
+    <string name="you_edit_saving">جارٍ الحفظ</string>
+    <string name="you_edit_saving_photo">جارٍ حفظ الصورة</string>
+    <string name="you_edit_change_photo">تغيير الصورة</string>
+    <string name="you_edit_add_photo">إضافة صورة</string>
+    <string name="you_edit_from_gallery">من معرض الصور</string>
+    <string name="you_edit_unreachable">تعذّر الاتصال بخادم TestTrack. تحقق من الاتصال.</string>
+
+    <!-- Settings on the You page. -->
+    <string name="you_settings_testing">الاختبار</string>
+    <string name="you_settings_appearance">المظهر</string>
+    <string name="you_settings_support">الدعم</string>
+    <string name="you_settings_account">الحساب</string>
+    <string name="you_theme_title">المظهر</string>
+    <string name="you_theme_system">النظام</string>
+    <string name="you_theme_light">فاتح</string>
+    <string name="you_theme_dark">داكن</string>
+    <string name="you_group_title">مجموعة المختبرين</string>
+    <string name="you_group_joined_line">يمكن لأصحاب التطبيقات إضافتك للاختبار</string>
+    <string name="you_group_join_line">انضم ليتمكن أصحاب التطبيقات من إضافتك</string>
+    <string name="you_group_joined">منضم</string>
+    <string name="you_group_join">انضمام</string>
+    <string name="you_notifications_title">الإشعارات</string>
+    <string name="you_notifications_on_line">أخبار المجموعة والتذكيرات</string>
+    <string name="you_notifications_off_line">دون أخبار المجموعة أو تذكيرات</string>
+    <string name="you_notifications_on">مفعّلة</string>
+    <string name="you_notifications_turn_on">تفعيل</string>
+    <string name="you_about_row_title">حول TestTrack</string>
+    <string name="you_about_row_line">من صنعه، وتطبيقات أخرى</string>
+    <string name="you_rate_row_line">قيّمنا بـ 5 نجوم على Google Play</string>
+    <string name="you_rate_row_stars">قيّمنا [b]★★★★★[/b] على Google Play</string>
+    <string name="you_invite_row_share">شاركه مع مطورين آخرين</string>
+    <string name="you_feedback_row_line">خلل في التطبيق، أو شيء ينقصه</string>
+    <string name="you_account_edit_line">اسمك وصورتك</string>
+    <string name="you_account_blocked">الأعضاء المحظورون</string>
+    <string name="you_account_blocked_line">أعضاء أخفيتهم في دردشة المجموعة</string>
+    <string name="you_account_delete">طلب حذف الحساب</string>
+    <string name="you_account_delete_line">ما الذي يُحذف وما الذي يبقى</string>
+
+    <!-- The app update row. -->
+    <string name="you_update_version">الإصدار %1$s</string>
+    <string name="you_update_available">يتوفر تحديث</string>
+    <string name="you_update_new_tag">جديد</string>
+    <string name="you_update_ready">جاهز للتنزيل</string>
+    <string name="you_update_downloading">جارٍ التنزيل</string>
+    <string name="you_update_restart_to_finish">أعد التشغيل لإكمال التحديث</string>
+    <string name="you_update_action">تحديث</string>
+    <string name="you_update_restart">إعادة التشغيل</string>
+
+    <!-- About page. -->
+    <string name="you_about_title">حول</string>
+    <string name="you_about_line">يفتح المطورون تطبيقات بعضهم 14 يومًا لاجتياز الاختبار المغلق في Google Play، ويتبادلون ملاحظات حقيقية مقابل tix.</string>
+    <string name="you_about_maker_role">مطور تطبيقات جوال في EazyVerse Studio</string>
+    <string name="you_about_studio_pitch">نصمم ونطوّر تطبيقات الجوال لأندرويد وiOS. تطبيق TestTrack واحد منها، وهناك المزيد على Google Play. إن كانت لديك فكرة تطبيق، فأخبرنا بها.</string>
+    <string name="you_about_start_project">ابدأ مشروعًا</string>
+    <string name="you_about_more_apps">تطبيقات أخرى على Google Play</string>
+    <string name="you_about_privacy">الخصوصية</string>
+    <string name="you_about_terms">الشروط</string>
+
+    <!-- About page: the community block. -->
+    <string name="you_community_title">انضم إلى المجتمع</string>
+    <string name="you_community_whatsapp_group">مجموعة WhatsApp</string>
+    <string name="you_community_whatsapp_channel">قناة WhatsApp</string>
+    <string name="you_community_website">الموقع</string>
+    <string name="you_community_facebook_group">مجموعة Facebook</string>
+    <string name="you_community_line_one">%1$s.</string>
+    <string name="you_community_line_two">%1$s أو %2$s.</string>
+    <string name="you_community_line_more">%1$s، أو %2$s.</string>
+    <string name="you_community_use_ask">اسأل الأعضاء</string>
+    <string name="you_community_use_ask_first">اسأل الأعضاء</string>
+    <string name="you_community_use_news">تابع أخبار القناة</string>
+    <string name="you_community_use_news_first">تابع أخبار القناة</string>
+    <string name="you_community_use_visit">زُر الموقع</string>
+    <string name="you_community_use_visit_first">زُر الموقع</string>
+    <string name="you_community_use_code">اقرأ الكود</string>
+    <string name="you_community_use_code_first">اقرأ الكود</string>
+    <string name="you_community_use_videos">شاهد الفيديوهات</string>
+    <string name="you_community_use_videos_first">شاهد الفيديوهات</string>
+
+    <!-- Asking for a rating. -->
+    <string name="you_rating_body">قيّمه على Google Play.</string>
+    <string name="you_rating_never">عدم السؤال مجددًا</string>
+    <string name="you_feedback_title">أخبرنا بما يمكن تحسينه</string>
+    <string name="you_feedback_body">نقرأ كل رسالة.</string>
+    <string name="you_mail_chooser">الإرسال عبر</string>
+
+    <!-- What a member shares with friends. -->
+    <string name="you_invite_text_reward">أستخدم TestTrack لإجراء الاختبارات المغلقة على Google Play مع مطورين آخرين. انضم عبر رابطي، وتحصل على %1$s عند انتهاء مجموعتك الأولى: %2$s</string>
+    <string name="you_invite_text_plain">أستخدم TestTrack لإجراء الاختبارات المغلقة على Google Play مع مطورين آخرين. حمّله من هنا: %1$s</string>
+    <string name="you_invite_link_failed">تعذّر تحميل رابط الدعوة. حاول مرة أخرى.</string>
+
+    <!-- Invite a developer: the row and terms. -->
+    <string name="you_invite_row_line">يحصل كل منكما على %1$s</string>
+    <string name="you_invite_term_share">شارك رابطك مع مطور جديد على TestTrack.</string>
+    <plurals name="you_invite_term_join">
+        <item quantity="zero">يسجّل من هاتف جديد وينضم إلى مجموعته الأولى خلال المهلة (%1$d).</item>
+        <item quantity="one">يسجّل من هاتف جديد وينضم إلى مجموعته الأولى خلال يوم واحد.</item>
+        <item quantity="two">يسجّل من هاتف جديد وينضم إلى مجموعته الأولى خلال يومين.</item>
+        <item quantity="few">يسجّل من هاتف جديد وينضم إلى مجموعته الأولى خلال %1$d أيام.</item>
+        <item quantity="many">يسجّل من هاتف جديد وينضم إلى مجموعته الأولى خلال %1$d يومًا.</item>
+        <item quantity="other">يسجّل من هاتف جديد وينضم إلى مجموعته الأولى خلال %1$d يوم.</item>
+    </plurals>
+    <string name="you_invite_term_pay">عندما تنتهي تلك المجموعة وتطبيقه ما زال فيها، يحصل كل منكما على %1$s.</string>
+
+    <!-- Invite a developer: the page. -->
+    <string name="you_invites_failed">تعذّر تحميل دعواتك</string>
+    <string name="you_invites_share">مشاركة رابطي</string>
+    <string name="you_invites_people">من دعوتهم</string>
+    <string name="you_invites_loading">جارٍ تحميل دعواتك</string>
+    <string name="you_invites_empty_title">لا أحد بعد</string>
+    <string name="you_invites_empty_body">عندما يسجّل مطور عبر رابطك، يظهر هنا.</string>
+    <string name="you_invites_newest">يظهر أحدث 50.</string>
+    <string name="you_invites_terms">كيف تُدفع مكافآت الدعوة</string>
+    <string name="you_invites_earned">كسبك من الدعوات</string>
+    <string name="you_invites_invited">المدعوون</string>
+    <string name="you_invites_deleted_account">حساب محذوف</string>
+    <string name="you_invites_no_name">مطور</string>
+
+    <!-- One line under each invited person's name. -->
+    <string name="you_invited_waiting">[b]بانتظار مجموعة[/b]</string>
+    <string name="you_invited_waiting_last_day">[b]بانتظار مجموعة[/b]، اليوم الأخير</string>
+    <plurals name="you_invited_waiting_days">
+        <item quantity="zero">[b]بانتظار مجموعة[/b]، بقي %1$d يوم</item>
+        <item quantity="one">[b]بانتظار مجموعة[/b]، بقي يوم واحد</item>
+        <item quantity="two">[b]بانتظار مجموعة[/b]، بقي يومان</item>
+        <item quantity="few">[b]بانتظار مجموعة[/b]، بقيت %1$d أيام</item>
+        <item quantity="many">[b]بانتظار مجموعة[/b]، بقي %1$d يومًا</item>
+        <item quantity="other">[b]بانتظار مجموعة[/b]، بقي %1$d يوم</item>
+    </plurals>
+    <string name="you_invited_in_crew">[b]في مجموعة[/b]</string>
+    <string name="you_invited_in_crew_day">[b]في مجموعة[/b]، اليوم %1$d من %2$d</string>
+    <string name="you_invited_paid">[b]تم الدفع[/b]. حصلت على %1$s</string>
+    <string name="you_invited_them_only">[b]هو وحده حصل على tix[/b]</string>
+    <string name="you_invited_not_finished">[b]لم تكتمل المجموعة[/b]</string>
+    <plurals name="you_invited_expired">
+        <item quantity="zero">[b]انتهت المهلة[/b]. لا مجموعة خلال المهلة (%1$d)</item>
+        <item quantity="one">[b]انتهت المهلة[/b]. لا مجموعة خلال يوم</item>
+        <item quantity="two">[b]انتهت المهلة[/b]. لا مجموعة خلال يومين</item>
+        <item quantity="few">[b]انتهت المهلة[/b]. لا مجموعة خلال %1$d أيام</item>
+        <item quantity="many">[b]انتهت المهلة[/b]. لا مجموعة خلال %1$d يومًا</item>
+        <item quantity="other">[b]انتهت المهلة[/b]. لا مجموعة خلال %1$d يوم</item>
+    </plurals>
+    <string name="you_invited_not_counted">[b]لم تُحتسب[/b]. لم يُدفع أي tix</string>
+    <string name="you_invited_gone">[b]غادر TestTrack[/b]</string>
+    <string name="you_invited_other">[b]انضم عبر رابطك[/b]</string>
+
+    <!-- Ranks. -->
+    <string name="you_ranks_standings">الترتيب</string>
+    <string name="you_ranks_top">أفضل %1$d</string>
+    <string name="you_ranks_you">أنت</string>
+    <string name="you_ranks_not_on_board">لست في القائمة بعد</string>
+    <string name="you_ranks_jump">انتقال</string>
+    <string name="you_ranks_points_unit">نقطة</string>
+    <plurals name="you_ranks_apps_opened">
+        <item quantity="zero">فتح %1$d تطبيق</item>
+        <item quantity="one">فتح تطبيقًا واحدًا</item>
+        <item quantity="two">فتح تطبيقين</item>
+        <item quantity="few">فتح %1$d تطبيقات</item>
+        <item quantity="many">فتح %1$d تطبيقًا</item>
+        <item quantity="other">فتح %1$d تطبيق</item>
+    </plurals>
+    <string name="you_ranks_work_both">%1$s، %2$s</string>
+    <string name="you_ranks_failed">تعذّر تحميل قائمة الترتيب</string>
+    <string name="you_ranks_empty_title">لم يبدأ أحد بعد</string>
+    <string name="you_ranks_empty_body">افتح تطبيقات مجموعتك، أو احصل على قبول مراجعة في Circle، لتكون أول من يظهر هنا.</string>
+    <string name="you_ranks_loading">جارٍ تحميل قائمة الترتيب</string>
+
+    <!-- Parts used on many screens. -->
+    <string name="you_offline_body">تحقق من الاتصال ثم حاول مرة أخرى.</string>
+    <string name="you_dialog_warning">"تحذير: "</string>
+    <string name="you_dropdown_choose">اختر واحدًا</string>
+    <string name="you_more_about">المزيد عن هذا</string>
+    <string name="you_password_show">إظهار كلمة المرور</string>
+    <string name="you_password_hide">إخفاء كلمة المرور</string>
+    <plurals name="you_segment_waiting">
+        <item quantity="zero">بانتظارك: %1$d</item>
+        <item quantity="one">بانتظارك: %1$d</item>
+        <item quantity="two">بانتظارك: %1$d</item>
+        <item quantity="few">بانتظارك: %1$d</item>
+        <item quantity="many">بانتظارك: %1$d</item>
+        <item quantity="other">بانتظارك: %1$d</item>
+    </plurals>
+    <string name="you_segment_new_chat">دردشة جديدة</string>
+    <string name="you_ticket_yours">لك</string>
+    <plurals name="you_kit_stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+</resources>

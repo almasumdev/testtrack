@@ -1,0 +1,53 @@
+<resources>
+    <string name="app_name">TestTrack</string>
+    <!-- The testing control over the app being tested. -->
+    <string name="dock_wait">انتظر قليلًا</string>
+    <string name="dock_open_it">افتحه</string>
+    <string name="dock_next">التطبيق التالي</string>
+    <string name="dock_finish">إنهاء</string>
+    <string name="dock_back">العودة إلى TestTrack</string>
+    <string name="dock_play">متابعة</string>
+    <string name="dock_pause">إيقاف مؤقت</string>
+    <string name="dock_cancel_run">إلغاء الفتح</string>
+    <string name="dock_counted">تم الاحتساب</string>
+    <string name="dock_has_sign_in">يتطلب تسجيل دخول</string>
+    <string name="dock_make_smaller">تصغير</string>
+    <string name="dock_away">خارج التطبيق</string>
+    <string name="dock_come_back">عودة</string>
+    <string name="dock_come_back_to">عودة إلى %1$s</string>
+    <plurals name="crew_missing_installs">
+        <item quantity="zero">كل التطبيقات مثبتة على هاتفك</item>
+        <item quantity="one">تطبيق واحد غير مثبت على هاتفك</item>
+        <item quantity="two">تطبيقان غير مثبتين على هاتفك</item>
+        <item quantity="few">%1$d تطبيقات غير مثبتة على هاتفك</item>
+        <item quantity="many">%1$d تطبيقًا غير مثبت على هاتفك</item>
+        <item quantity="other">%1$d تطبيق غير مثبت على هاتفك</item>
+    </plurals>
+    <string name="crew_install">تثبيت</string>
+    <string name="crew_show_all">عرض الكل (%1$d)</string>
+    <string name="crew_show_fewer">عرض أقل</string>
+    <string name="crew_install_to_open_all">ثبّت %1$d لفتح الكل</string>
+    <plurals name="crew_open_all_locked">
+        <item quantity="zero">ثبّتها لاستخدام «فتح الكل». تعذّر تثبيت أحدها؟ أبلغ عنه.</item>
+        <item quantity="one">ثبّته لاستخدام «فتح الكل». تعذّر تثبيته؟ أبلغ عنه.</item>
+        <item quantity="two">ثبّتهما لاستخدام «فتح الكل». تعذّر تثبيت أحدهما؟ أبلغ عنه.</item>
+        <item quantity="few">ثبّتها لاستخدام «فتح الكل». تعذّر تثبيت أحدها؟ أبلغ عنه.</item>
+        <item quantity="many">ثبّتها لاستخدام «فتح الكل». تعذّر تثبيت أحدها؟ أبلغ عنه.</item>
+        <item quantity="other">ثبّتها لاستخدام «فتح الكل». تعذّر تثبيت أحدها؟ أبلغ عنه.</item>
+    </plurals>
+    <plurals name="crew_open_all_locked_volunteer">
+        <item quantity="zero">ثبّتها لاستخدام «فتح الكل». باقي التطبيقات تُفتح واحدًا واحدًا.</item>
+        <item quantity="one">ثبّته لاستخدام «فتح الكل». باقي التطبيقات تُفتح واحدًا واحدًا.</item>
+        <item quantity="two">ثبّتهما لاستخدام «فتح الكل». باقي التطبيقات تُفتح واحدًا واحدًا.</item>
+        <item quantity="few">ثبّتها لاستخدام «فتح الكل». باقي التطبيقات تُفتح واحدًا واحدًا.</item>
+        <item quantity="many">ثبّتها لاستخدام «فتح الكل». باقي التطبيقات تُفتح واحدًا واحدًا.</item>
+        <item quantity="other">ثبّتها لاستخدام «فتح الكل». باقي التطبيقات تُفتح واحدًا واحدًا.</item>
+    </plurals>
+    <string name="crew_install_these">ثبّت هذه التطبيقات</string>
+    <string name="crew_not_installed">غير المثبت: %1$d</string>
+    <string name="crew_install_from_play">للتثبيت من Google Play: %1$d</string>
+    <string name="volunteer_load_failed">تعذّر تحميل المجموعات</string>
+    <string name="volunteer_load_failed_body">تحقق من الاتصال ثم حاول مرة أخرى</string>
+    <string name="volunteer_retry">إعادة المحاولة</string>
+    <string name="volunteer_none_body">لا يوجد مكان متاح في أي مجموعة الآن. ارجع لاحقًا.</string>
+</resources>
