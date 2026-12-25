@@ -2,6 +2,9 @@ package com.eazyverse.testtrack.ui
 
 import android.content.Context
 import androidx.core.content.edit
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 
 /*
  * What the seat sheet decides about an app, as plain functions a test can call: whether it can go
@@ -48,9 +51,11 @@ data class SeatBlock(
     val line: String
         get() =
             when (kind) {
-                SeatBlockKind.LIVE -> "Live on Play, so it can't go in"
-                SeatBlockKind.WAITING -> "Waits in ${crew.ifBlank { "its crew" }}"
-                SeatBlockKind.APPEAL -> "Taken out of ${crew.ifBlank { "its crew" }}, appeal open"
+                SeatBlockKind.LIVE -> tr(R.string.seat_block_live)
+                SeatBlockKind.WAITING ->
+                    if (crew.isBlank()) tr(R.string.seat_block_waits_own) else tr(R.string.seat_block_waits, crew)
+                SeatBlockKind.APPEAL ->
+                    if (crew.isBlank()) tr(R.string.seat_block_appeal_own) else tr(R.string.seat_block_appeal, crew)
             }
 }
 
@@ -98,21 +103,21 @@ val SeatNeed.mark: SeatMark get() = if (this == SeatNeed.NONE) SeatMark.READY el
 /** The status line a pickable row says: what it needs next, or that it is ready. */
 fun SeatNeed.line(): String =
     when (this) {
-        SeatNeed.GROUP -> "Add the group to its closed track"
-        SeatNeed.NONE -> "Ready to go in"
+        SeatNeed.GROUP -> tr(R.string.seat_need_group)
+        SeatNeed.NONE -> tr(R.string.seat_need_ready)
     }
 
 /**
  * Why a box matters and where to fix it, said in the callout from the box's info button.
- * The "how" lines alternate plain and bold, starting plain, so the names to look for stand out.
+ * The "how" lines are string ids, with the names to look for marked bold.
  */
 object SeatBoxCopy {
-    const val COUNTRIES = "Available in all countries"
-    const val DEVICES = "Not limited to some devices"
-    const val COUNTRIES_WHY = "Members in other countries can't install it. If two of them report that, you lose your seat."
-    const val DEVICES_WHY = "Members on excluded phones can't install it. If two of them report that, you lose your seat."
-    val COUNTRIES_HOW = arrayOf("In Play Console, open ", "Closed testing", ", then ", "Countries/regions", ", and add all countries.")
-    val DEVICES_HOW = arrayOf("In Play Console, open ", "Device catalog", " and remove excluded devices.")
+    val COUNTRIES: String get() = tr(R.string.seat_box_countries)
+    val DEVICES: String get() = tr(R.string.seat_box_devices)
+    val COUNTRIES_WHY: String get() = tr(R.string.seat_box_countries_why)
+    val DEVICES_WHY: String get() = tr(R.string.seat_box_devices_why)
+    val COUNTRIES_HOW = R.string.seat_box_countries_how
+    val DEVICES_HOW = R.string.seat_box_devices_how
 }
 
 /** The part of the seat page a hint or a refused seat is about, so the page can scroll to it. NAME also puts the cursor in the name. */
@@ -154,21 +159,30 @@ fun seatHint(
 ): SeatHint {
     val signInOpen = signInNeeded && also.isBlank()
     return when {
-        busy -> SeatHint(SeatHintKind.BUSY, "Checking it on Play the way the crew will see it", null)
-        !groupReady && groupFailed -> SeatHint(SeatHintKind.WARN, "Play doesn't show it to the group yet", SeatSpot.GROUP)
-        !groupReady -> SeatHint(SeatHintKind.TODO, "Verify the testers group first", SeatSpot.GROUP)
-        name.isBlank() -> SeatHint(SeatHintKind.TODO, "Give it a name the crew sees", SeatSpot.NAME)
-        signInOpen && user.isBlank() -> SeatHint(SeatHintKind.TODO, "Add the test account's username", SeatSpot.DETAILS)
-        signInOpen && pass.isBlank() -> SeatHint(SeatHintKind.TODO, "Add the test account's password", SeatSpot.DETAILS)
-        tix != null && tix < cost -> SeatHint(SeatHintKind.WARN, "You need ${cost - tix} more tix", SeatSpot.DETAILS)
-        shortServer -> SeatHint(SeatHintKind.WARN, "Not enough tix for a seat", SeatSpot.DETAILS)
-        held -> SeatHint(SeatHintKind.WARN, "Wait for the team to answer your appeal", SeatSpot.DETAILS)
-        !boxesReady -> SeatHint(SeatHintKind.TODO, "Tick both Play Console boxes", SeatSpot.BOXES)
-        else -> SeatHint(SeatHintKind.READY, "$cost tix come off your ${tix ?: "balance"}", null)
+        busy -> SeatHint(SeatHintKind.BUSY, tr(R.string.seat_hint_checking), null)
+        !groupReady && groupFailed -> SeatHint(SeatHintKind.WARN, tr(R.string.seat_hint_not_shown), SeatSpot.GROUP)
+        !groupReady -> SeatHint(SeatHintKind.TODO, tr(R.string.seat_hint_verify), SeatSpot.GROUP)
+        name.isBlank() -> SeatHint(SeatHintKind.TODO, tr(R.string.seat_hint_name), SeatSpot.NAME)
+        signInOpen && user.isBlank() -> SeatHint(SeatHintKind.TODO, tr(R.string.seat_hint_username), SeatSpot.DETAILS)
+        signInOpen && pass.isBlank() -> SeatHint(SeatHintKind.TODO, tr(R.string.seat_hint_password), SeatSpot.DETAILS)
+        tix != null && tix < cost -> SeatHint(SeatHintKind.WARN, trn(R.plurals.seat_hint_more_tix, cost - tix), SeatSpot.DETAILS)
+        shortServer -> SeatHint(SeatHintKind.WARN, tr(R.string.seat_not_enough_for_seat), SeatSpot.DETAILS)
+        held -> SeatHint(SeatHintKind.WARN, tr(R.string.seat_hint_appeal), SeatSpot.DETAILS)
+        !boxesReady -> SeatHint(SeatHintKind.TODO, tr(R.string.seat_hint_boxes), SeatSpot.BOXES)
+        else -> SeatHint(SeatHintKind.READY, takenLine(cost, tix), null)
     }
 }
 
-private const val PLAY_DOESNT_SHOW = "Play doesn't show it to the group yet. A new rollout can take a few hours to show."
+/** What the seat takes, from the balance once the server has said it. */
+private fun takenLine(
+    cost: Int,
+    tix: Int?,
+): String =
+    if (tix == null) {
+        trn(R.plurals.seat_hint_take_balance, cost)
+    } else {
+        trn(R.plurals.seat_hint_take, cost, cost, tix)
+    }
 
 /**
  * The line under the group address, only when the check failed: when Play was last asked and what it
@@ -183,19 +197,17 @@ fun lastCheckLine(
 ): String? {
     if (message != null) return message
     if (ok != false) return null
-    val ago = checkedAt?.let { "Checked ${agoWords(now - it)}: " }.orEmpty()
-    return "$ago$PLAY_DOESNT_SHOW"
+    return checkedAt?.let { tr(R.string.seat_check_stock_at, agoWords(now - it)) } ?: tr(R.string.seat_check_stock)
 }
 
 /** A duration as the last check says it: "just now", "4 min ago", "3 h ago", "2 days ago". */
 fun agoWords(millis: Long): String {
     val minutes = (millis / 60_000L).coerceAtLeast(0)
     return when {
-        minutes < 1 -> "just now"
-        minutes < 60 -> "$minutes min ago"
-        minutes < 24 * 60 -> "${minutes / 60} h ago"
-        minutes < 48 * 60 -> "1 day ago"
-        else -> "${minutes / (24 * 60)} days ago"
+        minutes < 1 -> tr(R.string.seat_ago_now)
+        minutes < 60 -> trn(R.plurals.seat_ago_minutes, minutes.toInt())
+        minutes < 24 * 60 -> trn(R.plurals.seat_ago_hours, (minutes / 60).toInt())
+        else -> trn(R.plurals.seat_ago_days, (minutes / (24 * 60)).toInt())
     }
 }
 

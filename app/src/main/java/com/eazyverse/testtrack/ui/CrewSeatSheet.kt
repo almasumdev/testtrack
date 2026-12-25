@@ -30,6 +30,8 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 
@@ -55,13 +57,13 @@ internal fun CrewSeatSheet(
     LaunchedEffect(Unit) { apps.attach(context) }
 
     PickerSheet(
-        title = "Which app goes in?",
+        title = tr(R.string.seat_sheet_title),
         subtitle =
             when {
-                loading && apps.apps.isEmpty() -> "Getting your apps."
-                apps.offline && apps.apps.isEmpty() -> "Couldn't load your apps."
-                apps.apps.isEmpty() -> "You haven't added an app yet."
-                else -> open?.let { "Take a seat in $it" } ?: "Start a new crew"
+                loading && apps.apps.isEmpty() -> tr(R.string.seat_sheet_getting)
+                apps.offline && apps.apps.isEmpty() -> tr(R.string.seat_sheet_load_failed)
+                apps.apps.isEmpty() -> tr(R.string.seat_sheet_no_apps)
+                else -> open?.let { tr(R.string.seat_sheet_in_crew, it) } ?: tr(R.string.seat_sheet_new_crew)
             },
         onDismiss = onDismiss,
         tall = false,
@@ -123,11 +125,11 @@ private fun ColumnScope.CrewSeatList(
                 Row(Modifier.padding(horizontal = 2.dp), verticalAlignment = Alignment.Top) {
                     Icon(Lucide.TriangleAlert, null, Modifier.padding(top = 1.dp).size(16.dp), tint = t.warn)
                     Spacer(Modifier.width(8.dp))
-                    Text("Check your connection, then try again.", style = TextStyles.PageLine, color = t.text2)
+                    Text(tr(R.string.seat_sheet_offline), style = TextStyles.PageLine, color = t.text2)
                 }
             apps.apps.isEmpty() ->
                 Text(
-                    "Add the app you want tested. It needs a closed test on Play.",
+                    tr(R.string.seat_sheet_add_first),
                     Modifier.padding(horizontal = 2.dp),
                     style = TextStyles.PageLine,
                     color = t.text2,
@@ -156,7 +158,7 @@ private fun ColumnScope.CrewSeatList(
                 }
                 if (blocked.isNotEmpty()) {
                     Text(
-                        "Can't go in now",
+                        tr(R.string.seat_sheet_blocked),
                         Modifier.padding(start = 2.dp, top = 16.dp, bottom = 8.dp),
                         style = TextStyles.PageLine.copy(fontSize = 13.sp, lineHeight = 16.sp),
                         fontWeight = FontWeight.SemiBold,
@@ -178,9 +180,9 @@ private fun ColumnScope.CrewSeatList(
     }
     Spacer(Modifier.height(12.dp))
     if (failed) {
-        SeatBar("Try again", Lucide.RefreshCw, onClick = onRetry)
+        SeatBar(tr(R.string.common_try_again), Lucide.RefreshCw, onClick = onRetry)
     } else {
-        SeatBar("Add a new app", Lucide.Plus, onClick = onAdd)
+        SeatBar(tr(R.string.seat_sheet_add_new), Lucide.Plus, onClick = onAdd)
     }
     Spacer(Modifier.height(16.dp))
 }

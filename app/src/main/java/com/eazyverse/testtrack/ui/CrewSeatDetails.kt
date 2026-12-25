@@ -26,16 +26,17 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Coins
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.CrewAddViewModel
 
@@ -86,7 +87,12 @@ internal fun CrewSeatDetails(
     groupDone: Boolean,
 ) {
     val short = vm.short || state.shortTix
-    SectionHeading("Seat details", bottom = 8.dp, oneLine = true, status = if (short) HeadingStatus.warn(shortHeadline(vm.tix)) else null)
+    SectionHeading(
+        tr(R.string.seat_details_heading),
+        bottom = 8.dp,
+        oneLine = true,
+        status = if (short) HeadingStatus.warn(shortHeadline(vm.tix)) else null,
+    )
     if (groupDone) {
         SeatGroupDoneRow()
         Spacer(Modifier.height(16.dp))
@@ -111,7 +117,7 @@ internal fun CrewSeatDetails(
         Spacer(Modifier.height(16.dp))
         val tone = Tt.colors.bad
         Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }) {
-            IconLine(Lucide.CircleAlert, tone, AnnotatedString("Couldn't take the seat"), TitleLine, tone, iconSize = 16.dp)
+            IconLine(Lucide.CircleAlert, tone, AnnotatedString(tr(R.string.seat_details_refused)), TitleLine, tone, iconSize = 16.dp)
             Spacer(Modifier.height(4.dp))
             Text(it, style = MaterialTheme.typography.bodySmall, color = tone)
         }
@@ -122,19 +128,25 @@ internal fun CrewSeatDetails(
             IconLine(
                 Lucide.TriangleAlert,
                 Tt.colors.warn,
-                AnnotatedString("Your app waits in ${waiting.crewName.ifBlank { "a crew" }}"),
+                AnnotatedString(
+                    if (waiting.crewName.isBlank()) {
+                        tr(R.string.seat_waits_in_a_crew)
+                    } else {
+                        tr(R.string.seat_waits_in, waiting.crewName)
+                    },
+                ),
                 TitleLine,
                 Tt.colors.text,
                 iconSize = 16.dp,
             )
             Text(
-                "Take the next seat once that crew is full.",
+                tr(R.string.seat_details_wait_next),
                 style = MaterialTheme.typography.bodySmall,
                 color = Tt.colors.text2,
             )
             waiting.crewId?.let { id ->
                 Text(
-                    "Open the crew",
+                    tr(R.string.seat_details_open_crew),
                     Modifier.clickable { state.onOpenCrew(id) }.padding(top = 6.dp, end = 12.dp),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
@@ -149,7 +161,7 @@ internal fun CrewSeatDetails(
         IconLine(
             Lucide.TriangleAlert,
             Status.short,
-            AnnotatedString("You asked to get $appName back into $crewName. You can take a new seat once the team answers."),
+            AnnotatedString(tr(R.string.seat_details_held, appName, crewName)),
             MaterialTheme.typography.bodySmall,
             Tt.colors.text,
             iconSize = 16.dp,
@@ -172,10 +184,10 @@ private fun SeatGroupDoneRow() {
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text("Testers group added", style = AppTileName, color = t.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(tr(R.string.seat_details_group_added), style = AppTileName, color = t.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Spacer(Modifier.height(2.dp))
             Text(
-                "Play shows your app to the group",
+                tr(R.string.seat_details_group_seen),
                 style = GroupDoneLine,
                 color = t.text3,
                 maxLines = 1,
@@ -190,7 +202,11 @@ private val TitleLine
     @Composable get() = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold)
 
 private fun shortHeadline(tix: Int?): String =
-    if (tix != null && tix < CrewRules.SEAT_COST) "${CrewRules.SEAT_COST - tix} tix short" else "Not enough tix"
+    if (tix != null && tix < CrewRules.SEAT_COST) {
+        trn(R.plurals.seat_details_short, CrewRules.SEAT_COST - tix)
+    } else {
+        tr(R.string.seat_details_not_enough)
+    }
 
 /** The button that takes the seat, with the hint above it. The page's last part. */
 @Composable
@@ -220,7 +236,7 @@ internal fun CrewSeatSubmit(
     SeatHintRow(hint, onSpot)
     Spacer(Modifier.height(8.dp))
     Primary(
-        state.crewName?.let { "Take a seat in $it" } ?: "Take a seat",
+        state.crewName?.let { tr(R.string.seat_take_seat_in, it) } ?: tr(R.string.seat_take_seat),
         busy = state.busy,
         enabled =
             state.groupReady &&
@@ -252,7 +268,7 @@ private fun SeatPrice(
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                "A seat is ${CrewRules.SEAT_COST} tix",
+                trn(R.plurals.seat_price_title, CrewRules.SEAT_COST),
                 style = AppTileName,
                 color = t.text,
                 maxLines = 1,
@@ -260,9 +276,10 @@ private fun SeatPrice(
             )
             val line =
                 when {
-                    tix != null && tix < CrewRules.SEAT_COST -> "You have $tix tix, ${CrewRules.SEAT_COST - tix} short"
-                    short -> "Not enough tix for a seat"
-                    tix != null -> "You have $tix tix"
+                    tix != null && tix < CrewRules.SEAT_COST ->
+                        tr(R.string.seat_price_have_short, trn(R.plurals.common_tix, tix), CrewRules.SEAT_COST - tix)
+                    short -> tr(R.string.seat_not_enough_for_seat)
+                    tix != null -> trn(R.plurals.seat_price_have, tix)
                     else -> null
                 }
             if (line != null) {
@@ -278,34 +295,24 @@ private fun SeatPrice(
         }
         if (short) {
             Spacer(Modifier.width(8.dp))
-            RowPill("Open Circle", PillKind.SOFT, onClick = onOpenCircle)
+            RowPill(tr(R.string.seat_price_open_circle), PillKind.SOFT, onClick = onOpenCircle)
         }
     }
     Spacer(Modifier.height(16.dp))
     val bold = SpanStyle(fontWeight = FontWeight.SemiBold, color = t.text)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        RuleLine(styledN(R.plurals.seat_price_back, CrewRules.SEAT_COST, b = bold))
+        // Only numbers go in, so the bold marks inside the two counts are safe to read.
         RuleLine(
-            buildAnnotatedString {
-                append("All ")
-                withStyle(bold) { append("${CrewRules.SEAT_COST} tix") }
-                append(" come back if you take it out while the crew fills, or open every app every night to the end.")
-            },
+            styledSaid(
+                tr(
+                    R.string.seat_price_open_others,
+                    trn(R.plurals.seat_price_other_apps, CrewRules.SEATS - 1),
+                    trn(R.plurals.seat_price_days, CrewRules.RUN_DAYS),
+                ),
+                bold,
+            ),
         )
-        RuleLine(
-            buildAnnotatedString {
-                append("You open the other ")
-                withStyle(bold) { append("${CrewRules.SEATS - 1}") }
-                append(" apps every day for ")
-                withStyle(bold) { append("${CrewRules.RUN_DAYS}") }
-                append(" days, and they open yours.")
-            },
-        )
-        RuleLine(
-            buildAnnotatedString {
-                append("That puts you on ")
-                withStyle(bold) { append("${CrewRules.nightly(running + 1)}") }
-                append(" apps a night.")
-            },
-        )
+        RuleLine(styledN(R.plurals.seat_price_nightly, CrewRules.nightly(running + 1), b = bold))
     }
 }

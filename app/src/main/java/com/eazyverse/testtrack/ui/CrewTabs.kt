@@ -12,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /*
  * The four tabs, each holding every crew that has reached that point.
@@ -55,9 +57,9 @@ fun CrewRunTab(
     if (vm.signedOut) {
         RobotState(
             Prop.Lock,
-            "Sign in to see tonight's apps",
-            "Hold a seat and fourteen nights of testing start here, one night at a time.",
-            action = "Sign in",
+            tr(R.string.seat_run_signed_out_title),
+            tr(R.string.seat_run_signed_out_line),
+            action = tr(R.string.seat_sign_in),
             onAction = onSignIn,
         )
         return
@@ -69,8 +71,8 @@ fun CrewRunTab(
     if (runs.isEmpty() && privates.tests.isEmpty()) {
         RobotState(
             Prop.Kite,
-            "Nothing running",
-            "When a crew of yours fills up it starts that night, and what you owe shows up here.",
+            tr(R.string.seat_run_none_title),
+            tr(R.string.seat_run_none_line),
         )
         return
     }
@@ -89,7 +91,7 @@ fun CrewRunTab(
                 CrewRunUpdates(runs, vm.tonight, actions, onOpenCrew)
             }
 
-            item { CrewHeading("Your runs") }
+            item { CrewHeading(tr(R.string.seat_run_yours)) }
             itemsIndexed(runs, key = { _, crew -> crew.id }) { index, crew ->
                 // Fades in, fades out and glides to its new place when the list changes.
                 Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) {
@@ -120,9 +122,9 @@ fun CrewLobbyTab(
     if (vm.signedOut) {
         RobotState(
             Prop.Lock,
-            "Sign in to see your crew",
-            "A crew you have joined waits here until all fifteen apps are in.",
-            action = "Sign in",
+            tr(R.string.seat_lobby_signed_out_title),
+            tr(R.string.seat_lobby_signed_out_line),
+            action = tr(R.string.seat_sign_in),
             onAction = onSignIn,
         )
         return
@@ -134,8 +136,8 @@ fun CrewLobbyTab(
     if (lobbies.isEmpty()) {
         RobotState(
             Prop.Blocks,
-            "No crew waiting to start",
-            "Put an app in the open crew and it waits here until the crew is full.",
+            tr(R.string.seat_lobby_none_title),
+            tr(R.string.seat_lobby_none_line),
         )
         return
     }
@@ -153,7 +155,7 @@ fun CrewLobbyTab(
         if (vm.sentBack.isNotEmpty() && vm.blocked == null) {
             item {
                 Box(Modifier.padding(start = Gutter, end = Gutter, top = 16.dp)) {
-                    Primary("Put an app in again", Modifier.fillMaxWidth(), onClick = actions.onTakeSeat)
+                    Primary(tr(R.string.seat_lobby_again), Modifier.fillMaxWidth(), onClick = actions.onTakeSeat)
                 }
             }
         }
@@ -182,15 +184,15 @@ fun CrewRecordTab(
     if (vm.signedOut) {
         RobotState(
             Prop.Lock,
-            "Sign in to see your record",
-            "A crew lands here the day its last night is over, and stays for good.",
-            action = "Sign in",
+            tr(R.string.seat_record_signed_out_title),
+            tr(R.string.seat_record_signed_out_line),
+            action = tr(R.string.seat_sign_in),
             onAction = onSignIn,
         )
         return
     }
     if (records == null && vm.records.failed) {
-        RobotOffline("Your record didn't load", onRetry = { vm.load(context) })
+        RobotOffline(tr(R.string.seat_record_not_loaded), onRetry = { vm.load(context) })
         return
     }
     if (vm.firstLoad || records == null) {
@@ -200,9 +202,9 @@ fun CrewRecordTab(
     if (records.isEmpty() && stints.isEmpty()) {
         RobotState(
             Prop.Calendar,
-            "Nothing finished yet",
-            "A crew lands here the day its last night is over, and stays.",
-            action = "See open crews",
+            tr(R.string.seat_record_none_title),
+            tr(R.string.seat_record_none_line),
+            action = tr(R.string.seat_record_see_open),
             onAction = { vm.showTab(CrewPhase.OPEN) },
         )
         return
@@ -218,7 +220,9 @@ fun CrewRecordTab(
             RecordItem(record, crews[record.crewId], vm, if (index > 0) 8.dp else 0.dp, onOpenCrew, Modifier.animateItem())
         }
         if (stints.isNotEmpty()) {
-            item("volunteering-head") { CrewHeading("Volunteering", "${stints.size}", top = if (records.isEmpty()) 4.dp else 20.dp) }
+            item("volunteering-head") {
+                CrewHeading(tr(R.string.seat_record_volunteering), "${stints.size}", top = if (records.isEmpty()) 4.dp else 20.dp)
+            }
             itemsIndexed(stints, key = { _, stint -> "stint-${stint.id}" }) { index, stint ->
                 Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) {
                     VolunteerStintTile(stint)

@@ -37,11 +37,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CalendarDays
 import com.composables.icons.lucide.ChevronDown
@@ -49,6 +48,9 @@ import com.composables.icons.lucide.Coins
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -67,17 +69,26 @@ private val HeadingStyle = TextStyles.RuleHeading
 internal fun CrewRulesCard(runDays: Int = CrewRules.RUN_DAYS) {
     var open by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth()) {
-        SmallHeading("The rules", top = 0.dp)
+        SmallHeading(tr(R.string.seat_rules_heading), top = 0.dp)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FactTile("${CrewRules.SEATS}", "apps", "in a crew")
-                FactTile("$runDays", "nights", "from your midnight")
-                FactTile("${CrewRules.SEAT_COST}", "tix", "a seat")
+                FactTile("${CrewRules.SEATS}", trn(R.plurals.seat_fact_apps, CrewRules.SEATS), tr(R.string.seat_fact_apps_label))
+                FactTile("$runDays", trn(R.plurals.seat_fact_nights, runDays), tr(R.string.seat_fact_nights_label))
+                FactTile("${CrewRules.SEAT_COST}", trn(R.plurals.seat_fact_tix, CrewRules.SEAT_COST), tr(R.string.seat_fact_tix_label))
             }
             Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FactTile("${CrewRules.OPEN_SECONDS}", "s", "each app, each night")
-                FactTile("${CrewRules.FEEDBACK_BY_NIGHT}", "nights", "to send Play feedback")
-                FactTile("${CrewRules.MISSES_IN_A_ROW}", "misses", "in a row and you're out", Tone.BAD)
+                FactTile("${CrewRules.OPEN_SECONDS}", tr(R.string.seat_fact_seconds), tr(R.string.seat_fact_seconds_label))
+                FactTile(
+                    "${CrewRules.FEEDBACK_BY_NIGHT}",
+                    trn(R.plurals.seat_fact_nights, CrewRules.FEEDBACK_BY_NIGHT),
+                    tr(R.string.seat_fact_feedback_label),
+                )
+                FactTile(
+                    "${CrewRules.MISSES_IN_A_ROW}",
+                    trn(R.plurals.seat_fact_misses, CrewRules.MISSES_IN_A_ROW),
+                    tr(R.string.seat_fact_misses_label),
+                    Tone.BAD,
+                )
             }
         }
         AnimatedVisibility(
@@ -111,7 +122,7 @@ private fun RulesToggle(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                if (open) "Show less" else "All rules",
+                if (open) tr(R.string.seat_rules_less) else tr(R.string.seat_rules_all),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = Tt.colors.accentInk,
@@ -160,77 +171,31 @@ private fun RowScope.FactTile(
 @Composable
 private fun AllRules() {
     val bold = SpanStyle(fontWeight = FontWeight.SemiBold, color = Tt.colors.text)
-    val n = { value: Int -> "$value" }
-
-    fun line(build: androidx.compose.ui.text.AnnotatedString.Builder.() -> Unit) = buildAnnotatedString(build)
 
     Column {
-        RuleGroup(Lucide.CalendarDays, Tone.ACCENT, "The run") {
-            RuleLine(
-                line {
-                    append("Starts at each member's first midnight after all ")
-                    withStyle(bold) { append(n(CrewRules.SEATS)) }
-                    append(" apps are checked in. Each day runs midnight to midnight, your time.")
-                },
-            )
-            RuleLine(line { append("An app sent back puts the crew back to filling.") })
+        RuleGroup(Lucide.CalendarDays, Tone.ACCENT, tr(R.string.seat_rules_run)) {
+            RuleLine(styledN(R.plurals.seat_rule_starts, CrewRules.SEATS, b = bold))
+            RuleLine(AnnotatedString(tr(R.string.seat_rule_sent_back)))
         }
-        RuleGroup(Lucide.Moon, Tone.ACCENT, "Each night") {
+        RuleGroup(Lucide.Moon, Tone.ACCENT, tr(R.string.seat_rules_night)) {
             RuleLine(
-                line {
-                    append("Each app is open ")
-                    withStyle(bold) { append(n(CrewRules.OPEN_SECONDS)) }
-                    append(" seconds. It counts with ")
-                    withStyle(bold) { append(n(CrewRules.VISIT_SECONDS)) }
-                    append(" in front and its picture.")
-                },
+                styledN(R.plurals.seat_rule_open, CrewRules.OPEN_SECONDS, CrewRules.OPEN_SECONDS, CrewRules.VISIT_SECONDS, b = bold),
             )
-            RuleLine(line { append("Only installs from Google Play count. A copy from anywhere else doesn't.") })
-            RuleLine(
-                line {
-                    append("An old version stops counting ")
-                    withStyle(bold) { append(n(CrewRules.UPDATE_GRACE_HOURS)) }
-                    append(" hours after the owner's update.")
-                },
-            )
-            RuleLine(
-                line {
-                    append("Send private feedback on Play by night ")
-                    withStyle(bold) { append(n(CrewRules.FEEDBACK_BY_NIGHT)) }
-                    append(" with each app, or its opens stop counting.")
-                },
-            )
+            RuleLine(AnnotatedString(tr(R.string.seat_rule_play_only)))
+            RuleLine(styledN(R.plurals.seat_rule_old_version, CrewRules.UPDATE_GRACE_HOURS, b = bold))
+            RuleLine(styled(R.string.seat_rule_feedback, CrewRules.FEEDBACK_BY_NIGHT, b = bold))
         }
-        RuleGroup(Lucide.TriangleAlert, Tone.WARN, "Missed days") {
-            RuleLine(
-                line {
-                    append("Only apps you owed that night count. A day is missed when ")
-                    withStyle(bold) { append(n(CrewRules.MISS_UNOPENED)) }
-                    append(" or more of them stay unopened, or you open none.")
-                },
-            )
-            RuleLine(
-                line {
-                    withStyle(bold) { append("One") }
-                    append(" missed day is a warning. ")
-                    withStyle(bold) { append(n(CrewRules.MISSES_IN_A_ROW)) }
-                    append(" in a row and your app leaves the run.")
-                },
-            )
+        RuleGroup(Lucide.TriangleAlert, Tone.WARN, tr(R.string.seat_rules_missed)) {
+            RuleLine(styledN(R.plurals.seat_rule_missed_day, CrewRules.MISS_UNOPENED, b = bold))
+            RuleLine(styledN(R.plurals.seat_rule_warning, CrewRules.MISSES_IN_A_ROW, b = bold))
         }
-        RuleGroup(Lucide.Coins, Tone.ACCENT, "Your ${CrewRules.SEAT_COST} tix") {
-            RuleLine(line { append("All back if you leave while the crew fills.") })
-            RuleLine(
-                line {
-                    append("All back if ")
-                    withStyle(bold) { append(n(CrewRules.REPORTS_TO_RETURN)) }
-                    append(" members can't install it before the run starts.")
-                },
-            )
-            RuleLine(line { append("All back if the Play check fails, or the crew starts before Play could check it.") })
-            RuleLine(line { append("All back if the team takes it out before the run.") })
-            RuleLine(line { append("All back if you open every app on your list, every night until the end.") })
-            RuleLine(line { append("Otherwise they are kept, even for one app on your list left unopened on one night.") })
+        RuleGroup(Lucide.Coins, Tone.ACCENT, trn(R.plurals.seat_rules_tix, CrewRules.SEAT_COST)) {
+            RuleLine(AnnotatedString(tr(R.string.seat_rule_back_leave)))
+            RuleLine(styledN(R.plurals.seat_rule_back_reports, CrewRules.REPORTS_TO_RETURN, b = bold))
+            RuleLine(AnnotatedString(tr(R.string.seat_rule_back_check)))
+            RuleLine(AnnotatedString(tr(R.string.seat_rule_back_team)))
+            RuleLine(AnnotatedString(tr(R.string.seat_rule_back_finish)))
+            RuleLine(AnnotatedString(tr(R.string.seat_rule_kept)))
         }
     }
 }
@@ -258,7 +223,7 @@ private fun RuleGroup(
 
 /** A 4dp dot flush at the content edge; wrapped lines hang under the text. */
 @Composable
-internal fun RuleLine(text: androidx.compose.ui.text.AnnotatedString) {
+internal fun RuleLine(text: AnnotatedString) {
     Row(Modifier.fillMaxWidth()) {
         Box(
             Modifier

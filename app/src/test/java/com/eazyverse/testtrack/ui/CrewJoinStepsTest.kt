@@ -1,10 +1,12 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CrewJoinStepsTest {
+    private val words = EnglishWords()
     private val ready = CrewJoinState(closedApp = true, tix = 240)
 
     @Test
