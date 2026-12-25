@@ -101,7 +101,7 @@
     <string name="chat_send">送信</string>
 
     <!-- Why what is written cannot be sent. -->
-    <string name="chat_draft_link">ここではリンクを送れません。削除して送信してください。アプリを指すには、@を入力して選んでください。</string>
+    <string name="chat_draft_link">ここではリンクを送れません。削除して送信してください。アプリを紹介するときは、@を入力して選んでください。</string>
     <string name="chat_draft_link_caption">ここではリンクを送れません。削除して送信してください。</string>
     <plurals name="chat_draft_too_long">
         <item quantity="other">%1$d文字を超えています。短くして送信してください。</item>
@@ -158,13 +158,13 @@
     <string name="chat_reply">返信</string>
 
     <!-- Reporting a message or a member. -->
-    <string name="chat_report_title_person">%1$sを報告</string>
+    <string name="chat_report_title_person">%1$sさんを報告</string>
     <string name="chat_report_title_message">このメッセージを報告</string>
     <string name="chat_report_body">運営はすべての報告を確認します（通常1日以内）。誰が報告したかは相手に伝わりません。</string>
     <string name="chat_report">報告</string>
     <string name="chat_report_note_required">何があったか</string>
     <string name="chat_report_note_optional">メモを追加（任意）</string>
-    <string name="chat_report_block_too">%1$sもブロックする</string>
+    <string name="chat_report_block_too">%1$sさんもブロックする</string>
     <string name="chat_report_reason_spam">スパムや広告</string>
     <string name="chat_report_reason_abuse">失礼、いじめ、ヘイト</string>
     <string name="chat_report_reason_sexual">性的または暴力的な内容</string>
@@ -174,7 +174,7 @@
     <string name="chat_report_not_blocked">報告は受け付けました。ブロックできなかったので、もう一度お試しください。</string>
 
     <!-- Blocking a member. -->
-    <string name="chat_block_title">%1$sをブロックしますか？</string>
+    <string name="chat_block_title">%1$sさんをブロックしますか？</string>
     <string name="chat_block_body">どのクルーチャットでもこの人のメッセージは表示されず、メンションも届きません。相手には通知されません。「自分」タブでブロックを解除できます。</string>
     <string name="chat_block">ブロック</string>
 
@@ -251,7 +251,7 @@
     <string name="chat_proof_retake_play">Playで撮り直す</string>
 
     <!-- A review shown as a thread. -->
-    <string name="chat_thread_developer">デベロッパー</string>
+    <string name="chat_thread_developer">開発者</string>
     <plurals name="chat_thread_characters">
         <item quantity="other">%1$d文字</item>
     </plurals>

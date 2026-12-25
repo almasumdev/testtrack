@@ -7,15 +7,15 @@
     <string name="cpage_tab_record">記録</string>
 
     <!-- One line on a crew's row. -->
-    <string name="cpage_standing_volunteer_out">脱退しました</string>
+    <string name="cpage_standing_volunteer_out">クルーから外れました</string>
     <string name="cpage_standing_starts_in">開始まで%1$s</string>
     <string name="cpage_standing_starts_any_moment">まもなく開始</string>
-    <string name="cpage_your_app_is_out">アプリは除外中</string>
+    <string name="cpage_your_app_is_out">アプリは除外済み</string>
     <plurals name="cpage_standing_seats_left">
         <item quantity="other">残り%1$d枠</item>
     </plurals>
     <string name="cpage_standing_filling">募集中、%2$d枠中%1$d</string>
-    <string name="cpage_standing_nights_done">あなたの分は完了</string>
+    <string name="cpage_standing_nights_done">自分の全日程が完了</string>
     <string name="cpage_standing_day">%2$d日中%1$d日目</string>
     <plurals name="cpage_standing_finished">
         <item quantity="other">%1$d日間で終了</item>
@@ -34,7 +34,7 @@
     <string name="cpage_not_now">後で</string>
     <string name="cpage_feedback_use_saved">保存済みを使う</string>
     <string name="cpage_feedback_step_start">「開始」をタップして画面共有を許可します。</string>
-    <string name="cpage_feedback_step_write">Playで「非公開のフィードバックを送信」をタップして入力します。</string>
+    <string name="cpage_feedback_step_write">Playの「デベロッパーへの非公開のフィードバック」で「フィードバックを入力」をタップし、内容を書きます。</string>
     <string name="cpage_feedback_step_camera">送信する前に、丸いカメラボタンをタップします。</string>
     <string name="cpage_feedback_hide">今後表示しない</string>
     <string name="cpage_send">送信</string>
@@ -43,7 +43,7 @@
     <!-- Dialog: the owner's Update cannot be sent yet. -->
     <string name="cpage_update_blocked_title">まだクルーに知らせられません</string>
     <string name="cpage_ok">OK</string>
-    <string name="cpage_update_not_installed">先にこの端末でGoogle Playから自分のアプリをインストールしてください。クローズドテストに参加しているので、Playから入手できます。</string>
+    <string name="cpage_update_not_installed">先にこの端末でGoogle Playから自分のアプリをインストールしてください。クローズドテストに参加しているので、Playからインストールできます。</string>
     <string name="cpage_update_sideloaded">先にこの端末でGoogle Playから新しいバージョンをインストールしてください。Android Studioやファイルから入れたものは対象外です。</string>
     <string name="cpage_update_not_newer">クルーはこのバージョンをすでに知っています。Playで新しいバージョンを公開し、この端末でPlayからインストールしてから「知らせる」をタップしてください。</string>
     <string name="cpage_update_told">クルーに知らせました。メンバーは24時間以内に更新します。</string>
@@ -51,7 +51,7 @@
 
     <!-- Dialog: the owner marks their app as broken for one night. -->
     <string name="cpage_down_title">今日はアプリを停止にしますか？</string>
-    <string name="cpage_down_body">今日は誰も開かなくてよくなります。その分、Googleの14日間のうち1日が減ります。1期間に%1$d回使えます。</string>
+    <string name="cpage_down_body">今日は誰も開かなくてよくなります。その分、Googleの14日間のうち1日が減ります。1クルーにつき%1$d回使えます。</string>
     <string name="cpage_down_confirm">停止にする</string>
     <string name="cpage_down_keep">そのままにする</string>
 
@@ -104,7 +104,7 @@
     <string name="cpage_withdraw_body">%1$sが今日テストするリストに戻ります。</string>
     <string name="cpage_withdraw_confirm">取り消す</string>
     <string name="cpage_takeout_title">%1$sを外しますか？</string>
-    <string name="cpage_takeout_free">無料で配置されたため、tixは戻りません。いつでもまたクルーに入れられます。</string>
+    <string name="cpage_takeout_free">無料で参加したアプリのため、tixは戻りません。いつでもまたクルーに入れられます。</string>
     <plurals name="cpage_takeout_refund">
         <item quantity="other">%1$d tixが戻ります。いつでもまたクルーに入れられます。</item>
     </plurals>
@@ -123,8 +123,8 @@
         <item quantity="other">小さなタイマーがログイン情報と一緒にアプリの上に表示され、%1$d秒たったことがわかります。</item>
     </plurals>
     <string name="cpage_timer_allow">許可</string>
-    <string name="cpage_usage_title">利用時間の確認を許可</string>
-    <string name="cpage_usage_body">「使用状況へのアクセス」がないと、Androidは%1$sを開いていた時間を通知しないため、カウントできません。</string>
+    <string name="cpage_usage_title">利用時間の確認を許可してください</string>
+    <string name="cpage_usage_body">「使用状況へのアクセス」がないと、%1$sを開いていた時間がAndroidからわからないため、カウントできません。</string>
     <string name="cpage_usage_open">設定を開く</string>
 
     <!-- A tester's profile popup. -->
@@ -157,13 +157,13 @@
     <string name="cpage_summary_tonight_your_app">%2$d人中%1$d人が今日あなたのアプリを起動</string>
     <string name="cpage_note_pictures_until">直近3日分の画像は%1$sまで保存されます。タップすると全体を表示します。</string>
     <string name="cpage_note_pictures">直近3日分の画像です。タップすると全体を表示します。</string>
-    <string name="cpage_note_in_and_left">参加中%1$d人、脱退%2$d人。%3$d人が毎日開き続ける必要があります。</string>
+    <string name="cpage_note_in_and_left">参加中%1$d人、離脱%2$d人。%3$d人が毎日開き続ける必要があります。</string>
     <string name="cpage_note_in">参加中%1$d人。%2$d人が毎日開き続ける必要があります。</string>
     <string name="cpage_note_volunteer">手のマークはボランティアです。自分のアプリはありませんが、メンバーと同じくGoogleの人数に含まれます。</string>
 
     <!-- The line under a tester's name. -->
     <string name="cpage_line_taken_out_day">%1$d日目に除外</string>
-    <string name="cpage_line_left_run">クルーから脱退</string>
+    <string name="cpage_line_left_run">クルーを離脱</string>
     <plurals name="cpage_line_all_days">
         <item quantity="other">全%1$d日</item>
     </plurals>
@@ -172,10 +172,10 @@
     </plurals>
     <string name="cpage_not_joined">まだ参加前</string>
     <string name="cpage_line_reported">報告しました</string>
-    <string name="cpage_line_opened_at_by_hand">%1$sに自分のアプリを起動、手動で選択</string>
-    <string name="cpage_line_opened_by_hand">自分のアプリを起動、手動で選択</string>
-    <string name="cpage_line_opened_at">%1$sに自分のアプリを起動</string>
-    <string name="cpage_line_opened_tonight">今日、自分のアプリを起動</string>
+    <string name="cpage_line_opened_at_by_hand">%1$sにあなたのアプリを起動、画像は手動で選択</string>
+    <string name="cpage_line_opened_by_hand">あなたのアプリを起動、画像は手動で選択</string>
+    <string name="cpage_line_opened_at">%1$sにあなたのアプリを起動</string>
+    <string name="cpage_line_opened_tonight">今日、あなたのアプリを起動</string>
     <string name="cpage_line_waiting_long">画像が何時間も送信待ち</string>
     <string name="cpage_line_on_its_way">画像を送信中</string>
     <string name="cpage_line_missed_yesterday">昨日は未達成</string>
@@ -209,7 +209,7 @@
     <plurals name="cpage_nights_done">
         <item quantity="other">%1$d日完了</item>
     </plurals>
-    <string name="cpage_grid_on_track">Googleの条件は順調</string>
+    <string name="cpage_grid_on_track">Googleの条件達成へ順調</string>
     <plurals name="cpage_grid_short_on">
         <item quantity="other">%1$s日目が人数不足</item>
     </plurals>
@@ -225,7 +225,7 @@
     <string name="cpage_square_missed">未達成</string>
     <string name="cpage_square_not_owed">対象外</string>
     <string name="cpage_square_tonight">今日</string>
-    <string name="cpage_square_after_left">脱退後</string>
+    <string name="cpage_square_after_left">離脱後</string>
     <string name="cpage_square_to_come">これから</string>
     <string name="cpage_grid_face_volunteer">%1$s、ボランティア</string>
     <string name="cpage_heard_picture">%1$s、%2$d日目：画像あり</string>
@@ -257,9 +257,9 @@
     <plurals name="cpage_record_clear_in">
         <item quantity="other">%1$d日後に詳細を削除</item>
     </plurals>
-    <string name="cpage_record_opens_today">今日解除</string>
+    <string name="cpage_record_opens_today">今日から使えます</string>
     <plurals name="cpage_record_opens_in">
-        <item quantity="other">%1$sに解除（%2$d日後）</item>
+        <item quantity="other">%1$sから使えます（%2$d日後）</item>
     </plurals>
     <plurals name="cpage_record_tested_then_left">
         <item quantity="other">%1$d日テストして抜けました</item>
@@ -296,7 +296,7 @@
     <string name="cpage_night_said_reported">%1$d日目 報告済み</string>
     <string name="cpage_night_said_after_left">%1$d日目 抜けた後</string>
     <string name="cpage_night_said_not_in">%1$d日目 参加期間外</string>
-    <string name="cpage_record_you_left">脱退しました</string>
+    <string name="cpage_record_you_left">途中で抜けました</string>
     <string name="cpage_record_moved_on_day">%1$d日目に移動</string>
     <string name="cpage_record_moved">移動済み</string>
     <string name="cpage_record_cancelled">中止</string>
@@ -306,7 +306,7 @@
         <item quantity="other">%1$d tixを受け取る</item>
     </plurals>
     <string name="cpage_record_prod_title">製品版へのアクセスは承認されましたか？</string>
-    <string name="cpage_record_prod_hint">申請にGoogleから返信が来たら答えてください。</string>
+    <string name="cpage_record_prod_hint">Googleから申請の結果が届いたら回答してください。</string>
     <plurals name="cpage_record_reward">
         <item quantity="other">+%1$d tix</item>
     </plurals>
@@ -359,6 +359,6 @@
     <string name="cpage_uninstall_row_asking">Androidが確認中</string>
     <string name="cpage_uninstall_row_removed">アンインストール済み</string>
     <string name="cpage_uninstall_row_kept">残しました</string>
-    <string name="cpage_uninstall_row_left">脱退済み</string>
+    <string name="cpage_uninstall_row_left">クルーを離脱</string>
     <string name="cpage_uninstall_row_button">アンインストール</string>
 </resources>

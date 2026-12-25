@@ -43,7 +43,7 @@
     <!-- Sign-in sheet: title and reason for each place. -->
     <string name="sys_reason_feedback_title">ログインしてフィードバックを依頼</string>
     <string name="sys_reason_feedback_why">フィードバックの依頼は自分のアプリについて行い、tixで支払うため、先にログインが必要です。</string>
-    <string name="sys_reason_review_title">ログインしてアプリを評価</string>
+    <string name="sys_reason_review_title">ログインしてフィードバックする</string>
     <string name="sys_reason_review_why">フィードバックを完了するたびにtixがもらえ、アカウントに残ります。Circleはログインしなくても見られます。</string>
     <string name="sys_reason_waiting_title">ログインして確認待ちを表示</string>
     <string name="sys_reason_waiting_why">ここには自分のアプリのフィードバックが表示されます。Circleのほかの部分はログインしなくても見られます。</string>
@@ -58,7 +58,7 @@
 
     <!-- Row above the crew tabs while notifications are off. -->
     <string name="sys_remind_turn_on_title">リマインダーをオン</string>
-    <string name="sys_remind_turn_on_why">夜8時にアプリが残っていると通知</string>
+    <string name="sys_remind_turn_on_why">夜8時に未起動のアプリがあれば通知</string>
     <string name="sys_remind_turn_on">オン</string>
     <string name="sys_remind_off_title">リマインダーはオフです</string>
     <string name="sys_remind_off_why">Androidの設定でオフ</string>
@@ -73,7 +73,7 @@
 
     <!-- Testers group sheet: lines. -->
     <string name="sys_group_checking_why">フィードバックとクルーテストに必要です。数秒かかります。</string>
-    <string name="sys_group_join_why">アプリの持ち主は、このグループにクローズドテストを公開します。一度参加すれば、Playからインストールできます。</string>
+    <string name="sys_group_join_why">各アプリの開発者は、このグループにクローズドテストを公開しています。一度参加すれば、Playからインストールできます。</string>
     <string name="sys_group_joined_why">フィードバックとクルーテストが使えます。</string>
     <string name="sys_group_still_out_why">「グループに参加」をタップしたあと、Googleに反映されるまで1～2分かかることがあります。それでも未参加の場合は、次の2点を確認してください。</string>
     <string name="sys_group_still_in">すでに参加していれば、参加したままです。</string>
@@ -108,9 +108,9 @@
 
     <!-- Full page: how to add the testers group in Play Console. -->
     <string name="sys_howto_title">テスターグループを追加</string>
-    <string name="sys_howto_step_open">Play Consoleで「クローズドテスト」を開く</string>
-    <string name="sys_howto_step_track">トラックを開き、「テスター」タブを表示</string>
-    <string name="sys_howto_step_paste">「Googleグループ」を選び、アドレスを貼り付けて保存</string>
+    <string name="sys_howto_step_open">Play Consoleで「クローズド テスト」を開く</string>
+    <string name="sys_howto_step_track">「トラックを管理」から「テスター」タブを開く</string>
+    <string name="sys_howto_step_paste">「Google グループ」を選び、アドレスを貼り付けて保存</string>
     <string name="sys_howto_step_rollout">そのトラックにリリースを公開</string>
     <string name="sys_howto_zoom">ピンチかダブルタップで拡大</string>
 
@@ -118,7 +118,7 @@
     <string name="sys_emulator_robot">実機が必要です</string>
     <string name="sys_emulator_title">TestTrackは実機で使ってください</string>
     <string name="sys_emulator_body">テスターは実機を使う本物の人である必要があるため、TestTrackはエミュレーターでは動きません。</string>
-    <string name="sys_emulator_tell_us">実機ですか？　お知らせください</string>
+    <string name="sys_emulator_tell_us">実機をお使いですか？　お知らせください</string>
 
     <!-- Error lines. -->
     <string name="sys_error_no_connection">TestTrackに接続できません。接続を確認してください。</string>
@@ -138,7 +138,7 @@
     <plurals name="sys_chat_new_in">
         <item quantity="other">%2$sに新着%1$d件</item>
     </plurals>
-    <string name="sys_chat_sent_picture">%1$sが画像を送りました</string>
+    <string name="sys_chat_sent_picture">%1$sさんが画像を送りました</string>
 
     <!-- Feedback notifications. -->
     <string name="sys_feedback_channel">フィードバック</string>
@@ -151,7 +151,7 @@
     <string name="sys_feedback_accepts_in_day">確認しない場合は、1日後に自動で承認されます。</string>
     <string name="sys_feedback_soon_title">%1$sのフィードバックがまもなく自動承認されます</string>
     <string name="sys_feedback_soon_title_yours">アプリのフィードバックがまもなく自動承認されます</string>
-    <string name="sys_feedback_soon_body">約%1$d時間後に承認され、支払われます。問題があれば今すぐ確認してください。</string>
+    <string name="sys_feedback_soon_body">約%1$d時間後に承認され、報酬が支払われます。問題があれば今すぐ確認してください。</string>
 
     <!-- Notifications to a reviewer. -->
     <string name="sys_feedback_accepted">%1$sのフィードバックが承認されました</string>
@@ -165,17 +165,17 @@
     <string name="sys_feedback_answer_once">回答は1回できます。</string>
     <string name="sys_feedback_then_team">その後TestTrack運営が判断します。</string>
     <string name="sys_feedback_team_deciding">TestTrack運営が判断中です。</string>
-    <string name="sys_feedback_unpaid">%1$sのフィードバックは支払われませんでした</string>
-    <string name="sys_feedback_unpaid_unnamed">アプリのフィードバックは支払われませんでした</string>
+    <string name="sys_feedback_unpaid">%1$sのフィードバック報酬は支払われませんでした</string>
+    <string name="sys_feedback_unpaid_unnamed">アプリのフィードバック報酬は支払われませんでした</string>
     <string name="sys_feedback_no_screenshot">期限内に新しいスクリーンショットが届きませんでした。</string>
-    <string name="sys_feedback_sided">TestTrack運営はデベロッパーを認めました</string>
-    <string name="sys_feedback_unpaid_line">%1$sのフィードバックは支払われませんでした。</string>
-    <string name="sys_feedback_unpaid_line_unnamed">アプリのフィードバックは支払われませんでした。</string>
+    <string name="sys_feedback_sided">TestTrack運営が開発者の主張を認めました</string>
+    <string name="sys_feedback_unpaid_line">%1$sのフィードバック報酬は支払われませんでした。</string>
+    <string name="sys_feedback_unpaid_line_unnamed">アプリのフィードバック報酬は支払われませんでした。</string>
     <string name="sys_feedback_ran_out">%1$sのフィードバックが期限切れになりました</string>
     <string name="sys_feedback_ran_out_unnamed">アプリのフィードバックが期限切れになりました</string>
-    <string name="sys_feedback_ran_out_visit">最初の起動から4日以内に送られなかったため、枠は戻りました。</string>
-    <string name="sys_feedback_ran_out_three_days">3日間完了しなかったため、枠は戻りました。</string>
-    <string name="sys_feedback_ran_out_day">1日完了しなかったため、枠は戻りました。</string>
+    <string name="sys_feedback_ran_out_visit">最初の起動から4日以内に送られなかったため、枠は解放されました。</string>
+    <string name="sys_feedback_ran_out_three_days">3日以内に完了しなかったため、枠は解放されました。</string>
+    <string name="sys_feedback_ran_out_day">1日以内に完了しなかったため、枠は解放されました。</string>
 
     <!-- Held review slot ending. -->
     <string name="sys_hold_title">%1$sのインストール期限まであと10分</string>
@@ -193,7 +193,7 @@
     <string name="sys_picture_not_usable">この画像は使えません。別の画像を選んでください。</string>
     <string name="sys_picture_try_later">画像を送信できませんでした。少し待ってからもう一度お試しください。</string>
     <string name="sys_picture_unreadable">この画像は読み込めませんでした。</string>
-    <string name="sys_picture_account_changed">アカウントが変わりました。これらの画像は、撮影したアカウントでの送信を待っています。</string>
+    <string name="sys_picture_account_changed">アカウントが変わりました。画像は、撮影したときのアカウントに戻すと送信されます。</string>
     <string name="sys_picture_offline">TestTrackに接続できませんでした。オンラインに戻ると画像は自動で送信されます。</string>
 
     <!-- The floating camera button. -->

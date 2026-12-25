@@ -7,7 +7,7 @@
     <string name="you_action_send_feedback">フィードバックを送る</string>
     <string name="you_edit_profile">プロフィールを編集</string>
     <string name="you_rating_question">TestTrackはいかがですか？</string>
-    <string name="you_invite_title">デベロッパーを招待</string>
+    <string name="you_invite_title">開発者を招待</string>
 
     <!-- Bottom bar. -->
     <string name="you_tab_crew">クルー</string>
@@ -22,7 +22,7 @@
     <string name="you_add_menu_title">追加</string>
     <string name="you_add_menu_open">追加メニューを開く</string>
     <string name="you_add_menu_close">追加メニューを閉じる</string>
-    <string name="you_add_feedback">意見を募集</string>
+    <string name="you_add_feedback">フィードバック</string>
     <string name="you_add_app">アプリ追加</string>
     <string name="you_add_take_seat">クルー参加</string>
     <string name="you_add_feedback_description">フィードバックを依頼</string>
@@ -48,7 +48,7 @@
     <string name="you_hud_tix_loading">tix残高を読み込み中</string>
 
     <!-- The You page. -->
-    <string name="you_record_heading">あなたの記録</string>
+    <string name="you_record_heading">自分の記録</string>
     <string name="you_record_failed">記録を読み込めませんでした</string>
     <string name="you_signed_out_title">ログインしてプロフィールを表示</string>
     <string name="you_signed_out_body">ポイント、ランキングの順位、起動したアプリの記録が残ります。</string>
@@ -102,8 +102,8 @@
     <string name="you_theme_light">ライト</string>
     <string name="you_theme_dark">ダーク</string>
     <string name="you_group_title">テスターグループ</string>
-    <string name="you_group_joined_line">持ち主があなたをテストに追加できます</string>
-    <string name="you_group_join_line">参加すると持ち主が追加できます</string>
+    <string name="you_group_joined_line">開発者があなたをテストに追加できます</string>
+    <string name="you_group_join_line">参加すると開発者が追加できます</string>
     <string name="you_group_joined">参加済み</string>
     <string name="you_group_join">参加</string>
     <string name="you_notifications_title">通知</string>
@@ -115,7 +115,7 @@
     <string name="you_about_row_line">開発者とほかのアプリ</string>
     <string name="you_rate_row_line">Google Playで星5の評価をお願いします</string>
     <string name="you_rate_row_stars">Google Playで[b]★★★★★[/b]の評価をお願いします</string>
-    <string name="you_invite_row_share">ほかのデベロッパーに共有</string>
+    <string name="you_invite_row_share">ほかの開発者に共有</string>
     <string name="you_feedback_row_line">不具合や、足りない機能</string>
     <string name="you_account_edit_line">名前と写真</string>
     <string name="you_account_blocked">ブロックしたメンバー</string>
@@ -171,17 +171,17 @@
     <string name="you_mail_chooser">送信に使うアプリ</string>
 
     <!-- What a member shares with friends. -->
-    <string name="you_invite_text_reward">TestTrackで、ほかのデベロッパーとGoogle Playのクローズドテストをしています。このリンクから参加して最初のクルーを終えると、%1$sもらえます：%2$s</string>
-    <string name="you_invite_text_plain">TestTrackで、ほかのデベロッパーとGoogle Playのクローズドテストをしています。こちらから入手できます：%1$s</string>
+    <string name="you_invite_text_reward">TestTrackで、ほかの開発者とGoogle Playのクローズドテストをしています。このリンクから参加して最初のクルーを終えると、%1$sもらえます：%2$s</string>
+    <string name="you_invite_text_plain">TestTrackで、ほかの開発者とGoogle Playのクローズドテストをしています。ダウンロードはこちら：%1$s</string>
     <string name="you_invite_link_failed">招待リンクを読み込めませんでした。もう一度お試しください。</string>
 
     <!-- Invite a developer. -->
     <string name="you_invite_row_line">2人とも%1$sもらえます</string>
-    <string name="you_invite_term_share">TestTrackを初めて使うデベロッパーにリンクを共有してください。</string>
+    <string name="you_invite_term_share">TestTrackを初めて使う開発者にリンクを共有してください。</string>
     <plurals name="you_invite_term_join">
         <item quantity="other">相手が新しい端末で登録し、%1$d日以内に最初のクルーに参加します。</item>
     </plurals>
-    <string name="you_invite_term_pay">そのクルーが相手のアプリを残したまま終了すると、2人とも%1$sもらえます。</string>
+    <string name="you_invite_term_pay">相手のアプリが残ったままそのクルーが終了すると、2人とも%1$sもらえます。</string>
 
     <!-- Invite a developer: the page. -->
     <string name="you_invites_failed">招待を読み込めませんでした</string>
@@ -189,13 +189,13 @@
     <string name="you_invites_people">招待した人</string>
     <string name="you_invites_loading">招待を読み込み中</string>
     <string name="you_invites_empty_title">まだいません</string>
-    <string name="you_invites_empty_body">あなたのリンクから登録したデベロッパーがここに表示されます。</string>
+    <string name="you_invites_empty_body">あなたのリンクから登録した開発者がここに表示されます。</string>
     <string name="you_invites_newest">新しい順に50人を表示しています。</string>
     <string name="you_invites_terms">招待の仕組み</string>
     <string name="you_invites_earned">招待で獲得</string>
     <string name="you_invites_invited">招待した人数</string>
     <string name="you_invites_deleted_account">削除されたアカウント</string>
-    <string name="you_invites_no_name">デベロッパー</string>
+    <string name="you_invites_no_name">開発者</string>
 
     <!-- One line under each invited person's name. -->
     <string name="you_invited_waiting">[b]クルー参加待ち[/b]</string>

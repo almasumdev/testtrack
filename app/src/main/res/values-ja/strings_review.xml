@@ -18,13 +18,13 @@
     <string name="review_step_label_install">インストールする</string>
     <string name="review_step_label_use">アプリを使う</string>
     <string name="review_step_label_leave">Google Playに書く</string>
-    <string name="review_step_label_prove">証拠を送る</string>
-    <string name="review_step_label_wait">デベロッパーの確認待ち</string>
-    <string name="review_step_install">入手</string>
+    <string name="review_step_label_prove">スクリーンショットを送る</string>
+    <string name="review_step_label_wait">開発者の確認待ち</string>
+    <string name="review_step_install">入れる</string>
     <string name="review_step_use">使う</string>
-    <string name="review_step_review">レビュー</string>
-    <string name="review_step_feedback">意見</string>
-    <string name="review_step_prove">証拠</string>
+    <string name="review_step_review">書く</string>
+    <string name="review_step_feedback">書く</string>
+    <string name="review_step_prove">送る</string>
     <string name="review_progress_label">%1$d. %2$s</string>
     <string name="review_progress_done">ステップ%1$d、%2$s、完了</string>
     <string name="review_progress_current">ステップ%1$d、%2$s、進行中</string>
@@ -33,12 +33,12 @@
     <!-- The one big button at the foot of the page. -->
     <string name="review_start">始める</string>
     <string name="review_open_google_play">Google Playを開く</string>
-    <string name="review_get_on_play">Playで入手</string>
+    <string name="review_get_on_play">Playでインストール</string>
     <string name="review_open_app">アプリを開く</string>
     <string name="review_review_on_play">Playでレビューする</string>
-    <string name="review_feedback_on_play">Playで意見を送る</string>
+    <string name="review_feedback_on_play">Playでフィードバックする</string>
     <string name="review_send_new_screenshot">新しいスクリーンショットを送る</string>
-    <string name="review_send_proof">証拠を送る</string>
+    <string name="review_send_proof">スクリーンショットを送る</string>
     <string name="review_uploading">画像をアップロード中</string>
     <string name="review_send_update">更新を送る</string>
     <string name="review_find_another">別のアプリを探す</string>
@@ -88,10 +88,10 @@
 
     <!-- Waiting for the second visit. -->
     <string name="review_return_come_back_in">再開まで</string>
-    <string name="review_return_opens_in">レビュー解放まで</string>
+    <string name="review_return_opens_in">レビューできるまで</string>
     <string name="review_return_both">2回とも完了</string>
-    <string name="review_return_ready">2回目を開けます</string>
-    <string name="review_return_needed">2回目が必要です</string>
+    <string name="review_return_ready">2回目の起動ができます</string>
+    <string name="review_return_needed">2回目の起動が必要です</string>
     <string name="review_return_value_ready">準備OK</string>
     <string name="review_return_value_now">今すぐ</string>
     <string name="review_return_value_later">あとで</string>
@@ -106,7 +106,7 @@
     <plurals name="review_return_use_minutes">
         <item quantity="other">アプリを開いて、[b]あと%1$d分[/b]使ってください。</item>
     </plurals>
-    <string name="review_return_then_use">そのあと、アプリを[b]%1$s[/b]使ってください。レビューは最初の起動から[b]%2$s[/b]後に書けます。</string>
+    <string name="review_return_then_use">その後、アプリを[b]%1$s[/b]使ってください。レビューは最初の起動から[b]%2$s[/b]後に書けます。</string>
     <plurals name="review_more_minutes">
         <item quantity="other">あと%1$d分</item>
     </plurals>
@@ -124,7 +124,7 @@
     <plurals name="review_rules_use">
         <item quantity="other">アプリを[b]%1$d分[/b]以上使う。</item>
     </plurals>
-    <string name="review_rules_come_back">[b]%1$s[/b]後に戻って、[b]%2$s[/b]使う。</string>
+    <string name="review_rules_come_back">[b]%1$s[/b]後にもう一度開いて、[b]%2$s[/b]使う。</string>
     <plurals name="review_minutes_more">
         <item quantity="other">あと%1$d分</item>
     </plurals>
@@ -137,7 +137,7 @@
         <item quantity="other">[b]%1$d時間[/b]後に、Playで[b]星5のレビュー[/b]を投稿する。</item>
     </plurals>
     <string name="review_rules_give_review">Playで[b]星5のレビュー[/b]を投稿する。</string>
-    <string name="review_rules_private">役立つ[b]非公開フィードバック[/b]を[b]デベロッパー[/b]に送る。</string>
+    <string name="review_rules_private">役立つ[b]非公開フィードバック[/b]を[b]開発者[/b]に送る。</string>
     <plurals name="review_rules_send_days">
         <item quantity="other">最初の利用から[b]%1$d日[/b]以内にスクリーンショットを送る。</item>
     </plurals>
@@ -190,7 +190,7 @@
     <string name="review_help_update_ask">画像を間違えた？</string>
     <string name="review_help_update">更新を送る</string>
     <string name="review_help_drop_ask_held">待つのはやめますか？</string>
-    <string name="review_help_drop_ask">まだ入れられない？</string>
+    <string name="review_help_drop_ask">まだインストールできない？</string>
     <string name="review_help_drop">取りやめる</string>
     <string name="review_help_giveup_ask">最後までできない？</string>
     <string name="review_help_giveup">フィードバックを辞退</string>
@@ -207,37 +207,37 @@
     </plurals>
     <string name="review_end_not_finished_three">3日以内に完了しませんでした</string>
     <string name="review_end_not_finished_day">1日以内に完了しませんでした</string>
-    <string name="review_end_slot_back">枠はほかの人に戻りました</string>
-    <string name="review_not_paid">支払いなし</string>
+    <string name="review_end_slot_back">枠はほかの人に開放されました</string>
+    <string name="review_not_paid">報酬なし</string>
 
     <!-- What happened to a review. -->
-    <string name="review_outcome_reported">インストールできないとデベロッパーに伝えました。ペナルティはなく、枠は戻りました。</string>
+    <string name="review_outcome_reported">インストールできないと開発者に伝えました。ペナルティはなく、枠は解放されました。</string>
     <string name="review_outcome_request_removed">依頼が削除されたため、このフィードバックは中止されました。ペナルティはありません。</string>
-    <string name="review_outcome_member_removed">デベロッパーのアカウントが削除されたため、このフィードバックは中止されました。ペナルティはありません。</string>
+    <string name="review_outcome_member_removed">開発者のアカウントが削除されたため、このフィードバックは中止されました。ペナルティはありません。</string>
     <string name="review_outcome_team">TestTrack運営がこのフィードバックを中止しました。ペナルティはありません。</string>
     <string name="review_outcome_gave_up">このフィードバックは辞退しました。枠はほかの人に移りました。</string>
-    <string name="review_outcome_submitted_live">デベロッパーが確認中で、いつでも承認できます。返事がない場合はアプリを残しておいてください。1日後に確認して支払います。</string>
-    <string name="review_outcome_submitted">デベロッパーが確認中です。期限は1日で、過ぎると自動で承認されます。</string>
+    <string name="review_outcome_submitted_live">開発者が確認中で、いつでも承認できます。返事がない場合はアプリを残しておいてください。1日後に運営が確認し、報酬を支払います。</string>
+    <string name="review_outcome_submitted">開発者が確認中です。期限は1日で、過ぎると自動で承認されます。</string>
     <string name="review_outcome_approved_live">承認されました。tixはあなたのものです。レビューがGoogle Playに残るよう、数日はアプリを削除しないでください。</string>
     <string name="review_outcome_approved">承認されました。tixはあなたのものです。</string>
-    <string name="review_outcome_disputed">デベロッパーに却下されました。1回だけ回答でき、その後TestTrack運営が判断します。</string>
-    <string name="review_outcome_rejected">TestTrack運営はデベロッパーの主張を認めました。支払いはありません。</string>
+    <string name="review_outcome_disputed">開発者に却下されました。1回だけ回答でき、その後TestTrack運営が判断します。</string>
+    <string name="review_outcome_rejected">TestTrack運営が開発者の主張を認めました。報酬は支払われません。</string>
     <plurals name="review_outcome_expired_visit">
-        <item quantity="other">最初の起動から%1$d日以内に送られなかったため、枠は戻りました。</item>
+        <item quantity="other">最初の起動から%1$d日以内に送られなかったため、枠は解放されました。</item>
     </plurals>
-    <string name="review_outcome_expired_live">3日間完了しなかったため、枠は戻りました。</string>
-    <string name="review_outcome_expired">1日完了しなかったため、枠は戻りました。</string>
+    <string name="review_outcome_expired_live">3日以内に完了しなかったため、枠は解放されました。</string>
+    <string name="review_outcome_expired">1日以内に完了しなかったため、枠は解放されました。</string>
 
     <!-- Under a sent or refused review. -->
     <string name="review_wait_left">%1$s。その後TestTrack運営が判断します。</string>
     <string name="review_wait_once">回答は1回だけです。その後TestTrack運営が判断します。</string>
     <string name="review_wait_answer_in">回答を受け付けました。結果はお知らせします。</string>
     <string name="review_wait_time_over">回答期限が過ぎました。結果はお知らせします。</string>
-    <string name="review_wait_keep">アプリを削除しないでください。返事がない場合は、1日後に確認して支払います。</string>
+    <string name="review_wait_keep">アプリを削除しないでください。返事がない場合は、1日後に運営が確認し、報酬を支払います。</string>
     <plurals name="review_wait_tix_once">
         <item quantity="other">承認されると%1$d tixもらえます。</item>
     </plurals>
-    <string name="review_answer_button">デベロッパーに回答</string>
+    <string name="review_answer_button">開発者に回答</string>
     <string name="review_done">完了</string>
     <string name="review_failed_title">このフィードバックを開けません</string>
 
@@ -252,7 +252,7 @@
     <string name="review_thread_sent">送信済み</string>
     <string name="review_thread_sent_at">%1$sに送信</string>
     <plurals name="review_thread_stake">
-        <item quantity="other">運営がデベロッパーを認めた場合、支払いはなく、最大[b]%1$d tix[/b]を失います。</item>
+        <item quantity="other">運営が開発者の主張を認めた場合、報酬は支払われず、最大[b]%1$d tix[/b]を失います。</item>
     </plurals>
     <string name="review_thread_refused">却下</string>
     <string name="review_thread_refused_answer">却下。回答は1回だけできます</string>
@@ -264,25 +264,25 @@
     <string name="review_thread_keep">あと数日アプリを残してください</string>
     <string name="review_thread_keep_more">レビューがGoogle Playに反映されるためです。</string>
     <string name="review_thread_keep_title">残す理由</string>
-    <string name="review_thread_no_new_shot">期限内に新しい画像が届かなかったため、支払われませんでした。</string>
+    <string name="review_thread_no_new_shot">期限内に新しい画像が届かなかったため、報酬は支払われませんでした。</string>
     <plurals name="review_thread_fee">
-        <item quantity="other">TestTrack運営はデベロッパーを認めました。手数料は最大[b]%1$d tix[/b]です。</item>
+        <item quantity="other">TestTrack運営が開発者の主張を認めました。手数料は最大[b]%1$d tix[/b]です。</item>
     </plurals>
     <string name="review_thread_why">理由</string>
     <string name="review_thread_sent_half">アプリ内送信、半額</string>
     <plurals name="review_thread_half_more">
         <item quantity="other">Playにレビュー欄が表示されなかったため、報酬は[b]%1$d tix[/b]です。</item>
     </plurals>
-    <string name="review_half_pay_title">半額払い</string>
-    <string name="review_thread_with_developer">デベロッパーが確認中</string>
+    <string name="review_half_pay_title">報酬は半額</string>
+    <string name="review_thread_with_developer">開発者が確認中</string>
     <string name="review_thread_any_time">いつでも承認される可能性があります。</string>
     <string name="review_thread_now_title">今の状況</string>
-    <string name="review_thread_with_developer_day">デベロッパーが確認中（最長1日）</string>
+    <string name="review_thread_with_developer_day">開発者が確認中（最長1日）</string>
     <string name="review_thread_accepts_itself">返事がなければ自動で承認されます。</string>
 
     <!-- The sheet where the reviewer answers a refusal. -->
-    <string name="review_answer_title">デベロッパーに回答</string>
-    <string name="review_answer_once">回答は1回だけです。デベロッパーとTestTrack運営に表示されます。</string>
+    <string name="review_answer_title">開発者に回答</string>
+    <string name="review_answer_once">回答は1回だけです。開発者とTestTrack運営に表示されます。</string>
     <string name="review_answer_label">回答</string>
     <string name="review_answer_hint">フィードバックはGoogle Playで送りました。</string>
     <string name="review_answer_add_picture">スクリーンショットを追加</string>
@@ -291,13 +291,13 @@
 
     <!-- Popup before Google Play opens. -->
     <string name="review_guide_title_live">Google Playでレビュー</string>
-    <string name="review_guide_title_closed">Google Playで意見を送る</string>
+    <string name="review_guide_title_closed">Google Playでフィードバック</string>
     <string name="review_guide_note">画面の撮影はAndroidが1回だけ確認します。邪魔なときはボタンをドラッグして移動できます。</string>
     <string name="review_guide_ok">OK</string>
     <string name="review_guide_opens">アプリのPlayページが開きます。</string>
     <string name="review_guide_rate">評価を付けてレビューを書きます。</string>
     <string name="review_guide_posted">投稿したら、青いカメラボタンをタップします。</string>
-    <string name="review_guide_testing">テスト版の場合は、デベロッパーに非公開フィードバックを送ります。</string>
+    <string name="review_guide_testing">テスト版の場合は、開発者に非公開フィードバックを送ります。</string>
     <string name="review_guide_sent">送ったら、青いカメラボタンをタップします。</string>
     <string name="review_overlay_title">カメラボタンを許可</string>
     <string name="review_overlay_body">ボタンはGoogle Playの上に表示されます。「他のアプリの上に重ねて表示」をオンにして戻ってください。</string>
@@ -318,9 +318,9 @@
     <string name="review_send_heading_new">新しいスクリーンショット</string>
     <string name="review_send_heading">あなたのフィードバック</string>
     <string name="review_send_one_update">更新は1回送れます。</string>
-    <string name="review_send_one_update_more">デベロッパーには両方の画像が表示されます。却下された場合も、1回回答できます。</string>
+    <string name="review_send_one_update_more">開発者には両方の画像が表示されます。却下された場合も、1回回答できます。</string>
     <string name="review_send_one_update_title">更新は1回</string>
-    <string name="review_send_sees">この画像はデベロッパーに表示されます。個人情報は隠してください。</string>
+    <string name="review_send_sees">この画像は開発者に表示されます。個人情報は隠してください。</string>
     <string name="review_send_sees_more">却下された場合は、TestTrack運営にも表示されます。</string>
     <string name="review_send_sees_title">画像を見る人</string>
     <string name="review_proof_update_live">レビューがGoogle Playに表示されたら撮ってください。</string>
@@ -334,10 +334,10 @@
     <plurals name="review_note_count">
         <item quantity="other">%1$d/%2$d文字</item>
     </plurals>
-    <string name="review_note_put_ready">文例を入力する</string>
-    <string name="review_note_label_optional">デベロッパーへのメモ（任意）</string>
+    <string name="review_note_put_ready">文例を使う</string>
+    <string name="review_note_label_optional">開発者へのメモ（任意）</string>
     <string name="review_note_label_live">レビューの文章</string>
-    <string name="review_note_label_closed">デベロッパーへのフィードバック</string>
+    <string name="review_note_label_closed">開発者へのフィードバック</string>
     <string name="review_note_hint_update_live">レビューがPlayに表示されました。</string>
     <string name="review_note_hint_update">この画像で確認できます。</string>
     <string name="review_note_hint_no_box">良かった点と改善してほしい点</string>
@@ -351,24 +351,24 @@
     <string name="review_recheck_day_time">%1$s曜 %2$s</string>
 
     <!-- What the developer asks for. -->
-    <string name="review_asks_heading">デベロッパーの依頼</string>
-    <string name="review_asks_private">[b]デベロッパーへの非公開フィードバック[/b]。</string>
-    <string name="review_asks_detailed">[b]星評価と詳しいフィードバック[/b]。</string>
-    <string name="review_asks_written">[b]星評価と記述フィードバック[/b]。</string>
+    <string name="review_asks_heading">開発者の依頼</string>
+    <string name="review_asks_private">[b]開発者への非公開フィードバック[/b]。</string>
+    <string name="review_asks_detailed">[b]星評価と詳しいコメント[/b]。</string>
+    <string name="review_asks_written">[b]星評価とコメント[/b]。</string>
     <string name="review_asks_stars">[b]星評価のみ[/b]。</string>
     <string name="review_asks_describe">[b]良かった点[/b]と[b]改善が必要な点[/b]を書いてください。</string>
     <plurals name="review_asks_min_chars">
         <item quantity="other">[b]%1$d文字[/b]以上。</item>
     </plurals>
-    <string name="review_asks_focus">[b]注目点：[/b]%1$s</string>
-    <string name="review_asks_bubbles_heading">デベロッパーからの依頼</string>
+    <string name="review_asks_focus">[b]見てほしい点：[/b]%1$s</string>
+    <string name="review_asks_bubbles_heading">開発者からの依頼</string>
     <string name="review_ready_label">文例</string>
     <string name="review_ready_optional">任意</string>
     <string name="review_loading_a11y">フィードバックを準備中</string>
     <string name="review_self_shot">スクリーンショットは自分で撮る</string>
 
     <!-- Suggested wording on the Play step. -->
-    <string name="review_suggested_title">文章の例</string>
+    <string name="review_suggested_title">文例</string>
     <string name="review_suggested_body">[b]任意[/b]です。[b]自分の体験[/b]に合わせて直してください。</string>
     <string name="review_nobox_title">Playにレビュー欄がありませんか？</string>
     <plurals name="review_nobox_body">
@@ -392,5 +392,5 @@
     <string name="review_answer_over">回答期限が過ぎました。TestTrack運営が判断します。</string>
     <string name="review_report_sent">送信しました。直ったらお知らせします。</string>
     <string name="review_install_play_version">続行するにはGoogle Play版をインストールしてください。</string>
-    <string name="review_answered_first">デベロッパーが先に回答したため、更新は送信されませんでした。</string>
+    <string name="review_answered_first">開発者が先に回答したため、更新は送信されませんでした。</string>
 </resources>

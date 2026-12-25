@@ -21,6 +21,7 @@ English label (「Open all」, 「Record」, 「Circle」). Use the Japanese lab
 | production access | 製品版へのアクセス. Applying: 製品版へのアクセスを申請する | 本番環境へのアクセス in body text: the help page says it once, as the name of the button, and 製品版 everywhere else. Use it only to quote the button 「本番環境へのアクセスを申請」 | [Play Help][req], [Qiita][q-kazu] |
 | Play Console | Play Console (first time: Google Play Console) | プレイコンソール, プレイ・コンソール | [Play Help][req] |
 | personal developer account | 個人用デベロッパーアカウント | 個人の開発者アカウント: a literal version of the Play term | [Play Help][req] |
+| developer | 開発者. デベロッパー only when quoting a Google label (「デベロッパーへの非公開のフィードバック」) | デベロッパー in our own text: Google's word, people on Zenn and Qiita write 開発者同士 | [Zenn][z-mutual] |
 | indie developer | 個人開発者 | インディー開発者: mostly means game makers | [note][n-comm] |
 | install | インストール, インストールする | 導入する: company IT word | [Play Help, tests][tracks] |
 | usage access permission | 「使用状況へのアクセス」の許可 (the exact name on the phone) | 使用履歴へのアクセス, 利用状況アクセス: the user cannot find these in Settings | [Android Settings, ja][aosp-set] |
@@ -38,7 +39,7 @@ English label (「Open all」, 「Record」, 「Circle」). Use the Japanese lab
 | take a seat | クルーに参加する | 席を取る, 着席する | House choice |
 | lobby | ロビー (known from online games). Status: メンバー募集中 | 待合室: a clinic | House choice |
 | volunteer | ボランティア, ボランティアとして参加する | 志願者: army or exam word | House choice |
-| private tester | 専属テスター. Explain once: あなたのアプリだけをテストする人 | 非公開のテスター: reads as a tester who hides. プライベートテスター: unclear | House choice, see Unsure |
+| private tester | 招待テスター, the testing itself 招待テスト. Explain once: 招待した人だけが、好きなときにアプリを開く | 専属テスター: sounds like a paid contract. 非公開のテスター: a tester who hides. 知り合いテスター: not always true | House choice |
 | tix | tix, always small Latin letters. First time: アプリ内ポイント「tix」. 20 tix | チケット: reads as an event ticket. クレジット: reads as a credit card | House choice |
 | earn tix | tixをもらう, tixを貯める | 稼ぐ: sounds like money, and tix are not money | House choice |
 | Circle | Circle, as a name. First time: フィードバックを頼める「Circle」 | サークル: a student club | House choice |
@@ -52,10 +53,10 @@ English label (「Open all」, 「Record」, 「Circle」). Use the Japanese lab
 | dispute | 異議を申し立てる, 異議申し立て. Always add 運営が判断します | 紛争, 争議: legal or labour fight. 論争: a debate | House choice |
 | warning | 警告 | ワーニング: build logs. 注意 is weaker, use it for tips | [Play Help, policy][policy] |
 | missed day | 未達成. 未達成の日, 2日続けて未達成 | ミスした日: made a mistake. 逃した日, 失われた日: literal | House choice |
-| day, night | 日 for both: 3日目, 14日間, 毎日. 夜 only for the evening reminder | 晩, 夜目: the app's "night" ends at midnight, so it is a day. 毎晩 tells people they must do it at night | House choice |
+| day, night | 日 for both: 3日目, 14日間, 毎日. tonight = 今日, because the day ends at local midnight. 夜 only for the 8 pm reminder and for a crew's start (今夜開始, 満員になった日の夜、午前0時) | 今夜 for the day's work, 晩, 夜目. 満員になった日の午前0時: reads as the midnight already past | House choice |
 | streak | 連続達成, 5日連続 | ストリーク: known to few. 連勝: winning games | House choice |
 | finish a crew | 終了. Every day done: 14日間達成 | 完走 only as praise, not as a status | House choice |
-| drop out | 途中で抜ける. Removed by the rule: クルーから外れる | ドロップアウト: leaving school. 脱落: harsh | [Qiita][q-nap] |
+| drop out | 途中で抜ける, short label 離脱. Removed by the rule: クルーから外れる, short label 除外 | ドロップアウト: leaving school. 脱落: harsh. 脱退: only for leaving by choice, wrong for being removed | [Qiita][q-nap] |
 | open an app | アプリを開く for buttons and steps, 起動する for the fact that it was opened (毎日起動) | 立ち上げる: also means to start a project | [Qiita][q-oms], [Zenn][z-comm] |
 | Open all | すべて開く (while the app is English: 「Open all」) | 全部オープン | House choice |
 | record | 記録. The tab: 記録 (while the app is English: 「Record」) | レコード: vinyl or a database row. 録画, 録音: capture | House choice |
@@ -81,8 +82,14 @@ All house choices unless noted.
 | round (nightly opening) | 起動 | no separate noun |
 | no penalty (nothing counts against you) | ペナルティはありません | |
 | Play review (public) | レビュー | in-app feedback and closed tests stay フィードバック |
-| narrow step chips (Install, Feedback) | 入手, 意見 | where インストール or フィードバック would not fit |
-| Send private feedback (Play button) | 「非公開のフィードバックを送信」 | check against the Japanese Play Store |
+| review steps (four chips) | 入れる, 使う, 書く, 送る | four verbs; no 入手, 意見 or 証拠 |
+| written, detailed feedback (the level asked for) | コメント付き, 詳しいコメント; tiles 星のみ, コメント, 詳しく | not 記述フィードバック; the whole thing stays フィードバック |
+| waiting to start | 開始待ち | |
+| slot goes back | 枠は解放されました; open to others: ほかの人に開放 | |
+| Private feedback on Play | heading 「デベロッパーへの非公開のフィードバック」, button 「フィードバックを入力」, then 「投稿」 | [Play Help, early access][beta] |
+| Edit your review | 「レビューを編集」 | [Play Help, reviews][rate] |
+| Play Console names, in quotes as shown | 「クローズド テスト」, 「トラックを管理」, 「テスター」, 「Google グループ」, 「国 / 地域」, 「デバイス カタログ」, App access is now 「ログインの詳細」 | [tests][tracks], [countries][countries], [devices][devices], [review][access] |
+| Join group | 「グループに参加」 | [Groups Help][groups] |
 
 ## Voice
 
@@ -162,7 +169,8 @@ running text and no heavy keigo (させていただきます, 賜る, 〜くだ�
 
 ## Unsure, ask a native developer
 
-- **専属テスター**: clear that they test only your app, but 専属 can sound like a paid contract. Second choice: 個別テスター.
+- **招待テスター**: clear with its one-line explanation; does it read as a role on its own?
+- **文例**: common for texts to copy and adapt; some may expect テンプレート.
 - **却下**: correct and short, a little cold between two members. Softer: 承認しない.
 - **クルー**: easy to understand, but it was not a word we saw in the articles read for this file. That is why 15人1組 comes with it.
 - **未達成**: right for a goal not reached. Some may prefer 未完了.
@@ -180,3 +188,9 @@ running text and no heavy keigo (させていただきます, 賜る, 〜くだ�
 [aosp-set]: https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/main/res/values-ja/strings.xml
 [aosp-sys]: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/SystemUI/res/values-ja/strings.xml
 [jtf]: https://www.jtf.jp/pdf/jtf_style_guide.pdf
+[beta]: https://support.google.com/googleplay/answer/7003180?hl=ja
+[rate]: https://support.google.com/googleplay/answer/4346705?hl=ja
+[countries]: https://support.google.com/googleplay/android-developer/answer/7550024?hl=ja
+[devices]: https://support.google.com/googleplay/android-developer/answer/7353455?hl=ja
+[access]: https://support.google.com/googleplay/android-developer/answer/9859455?hl=ja
+[groups]: https://support.google.com/groups/answer/1067205?hl=ja

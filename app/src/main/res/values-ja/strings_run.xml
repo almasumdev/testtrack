@@ -65,7 +65,7 @@
     <!-- Used in more than one place below. -->
     <string name="run_view_crew">クルーを見る</string>
     <string name="run_open_app">%1$sを開く</string>
-    <string name="run_nights_done">あなたの分は完了です</string>
+    <string name="run_nights_done">自分の全日程が完了しました</string>
     <string name="run_miss_tonight_too">今日も未達成だと、アプリがこのクルーから外れます。</string>
     <string name="run_no_need_tonight">今日は開かなくて大丈夫です。</string>
     <plurals name="run_tix_earned">
@@ -87,7 +87,7 @@
     <string name="run_summary_nothing_tonight">今日開くアプリはありません</string>
     <string name="run_summary_done_tonight">今日の分は完了です</string>
     <string name="run_summary_closes">メンバー全員が終えるとクルーは終了します。</string>
-    <string name="run_summary_out">あなたのアプリはこれらのクルーから外れています。</string>
+    <string name="run_summary_out">自分のアプリは、これらのクルーから外れています。</string>
     <string name="run_summary_crews_to_go">%1$s、残り%2$s</string>
     <string name="run_summary_per_app">1個%1$d秒</string>
     <plurals name="run_summary_nights_left">
@@ -99,11 +99,11 @@
     </plurals>
 
     <!-- The "Nightly guide" sheet. -->
-    <string name="run_guide_open">各アプリを[b]%1$s[/b]開きます。カウントには[b]%2$s[/b]以上の表示と[b]画面の画像[/b]が必要です。</string>
+    <string name="run_guide_open">各アプリを[b]%1$s[/b]開きます。カウントには[b]%2$s[/b]以上の表示と[b]スクリーンショット[/b]が必要です。</string>
     <plurals name="run_guide_seconds">
         <item quantity="other">%1$d秒間</item>
     </plurals>
-    <string name="run_guide_setup">[b]Google Play[/b]からインストールし、[b]使用状況へのアクセス[/b]を許可して、起動中の[b]画面共有[/b]を承認してください。</string>
+    <string name="run_guide_setup">[b]Google Play[/b]からインストールし、[b]使用状況へのアクセス[/b]を許可して、開始時に[b]画面共有[/b]を許可してください。</string>
     <string name="run_guide_midnight">今日の分は[b]現地時間の午前0時[/b]までに終えてください。未送信の画像は自動で再送されます。</string>
     <string name="run_guide_done">閉じる</string>
 
@@ -113,7 +113,7 @@
         <item quantity="other">インストールするアプリ%1$d個</item>
     </plurals>
     <plurals name="run_updates_get_copy">
-        <item quantity="other">Google Play版を入手してください</item>
+        <item quantity="other">Google Play版をインストールしてください</item>
     </plurals>
     <string name="run_updates_view">表示</string>
     <string name="run_updates_missed">昨日は未達成</string>
@@ -141,7 +141,7 @@
     <plurals name="run_shots_saved">
         <item quantity="other">この端末に画像%1$d枚を保存中</item>
     </plurals>
-    <string name="run_shots_late_why">これらの画像は3時間以上送信待ちです。アップロードが終わるとカウントされます。接続を確認して再試行してください。</string>
+    <string name="run_shots_late_why">画像が3時間以上送信待ちです。アップロードが終わるとカウントされます。接続を確認して再試行してください。</string>
     <string name="run_shots_failed_why">スクリーンショットはこの端末に保存されています。再試行するとテストが完了します。</string>
     <plurals name="run_shots_counts_once">
         <item quantity="other">画像が送信されるとカウントされます。オンラインか確認してください。</item>
@@ -163,13 +163,13 @@
     <plurals name="run_attention_mixed">
         <item quantity="other">確認が必要なアプリ%1$d個</item>
     </plurals>
-    <string name="run_attention_feedback_why">テストをカウントするには、これらのアプリの非公開フィードバックをGoogle Playで送ってください。</string>
+    <string name="run_attention_feedback_why">テストをカウントするには、先に各アプリの非公開フィードバックをGoogle Playで送ってください。</string>
     <string name="run_attention_update_why">インストール中のバージョンが古くなっています。テストの前にGoogle Playで更新してください。</string>
     <string name="run_attention_mixed_why">非公開フィードバックが必要なアプリと、Google Playでの更新が必要なアプリがあります。一覧でそれぞれの操作を確認してください。</string>
     <string name="run_attention_feedback_title">フィードバックが必要なアプリ</string>
     <string name="run_attention_update_title">更新するアプリ</string>
     <string name="run_attention_mixed_title">確認が必要なアプリ</string>
-    <string name="run_attention_ready">これらのアプリはテストできます。</string>
+    <string name="run_attention_ready">どのアプリもテストできます。</string>
 
     <!-- The sheet listing apps to install. -->
     <string name="run_installs_title">インストールするアプリ</string>
@@ -179,10 +179,10 @@
 
     <!-- A crew's card in the list of runs. -->
     <string name="run_row_night">%2$d日中%1$d日目</string>
-    <string name="run_row_out">脱退しました</string>
+    <string name="run_row_out">クルーから外れました</string>
     <string name="run_row_starts_in">開始まで%1$s</string>
     <string name="run_row_starts_any_moment">まもなく開始</string>
-    <string name="run_row_app_out">アプリは除外中</string>
+    <string name="run_row_app_out">アプリは除外済み</string>
     <string name="run_row_done_tonight">今日の分は完了</string>
     <plurals name="run_row_apps_left">
         <item quantity="other">今日はあと%1$d個</item>
@@ -190,10 +190,10 @@
     <plurals name="run_row_opened_yours">
         <item quantity="other">%2$d人中%1$d人があなたのアプリを起動</item>
     </plurals>
-    <string name="run_row_missed">昨日は未達成です。今日終えるとアプリが残ります。</string>
+    <string name="run_row_missed">昨日は未達成です。今日達成すれば、アプリはクルーに残ります。</string>
 
     <!-- A crew's page, the big card at the top. -->
-    <string name="run_hero_was_last">あれが最終日でした。</string>
+    <string name="run_hero_was_last">最終日が終わりました。</string>
     <string name="run_hero_day_begins">%1$d日目は現地時間の午前0時に始まります。</string>
     <string name="run_hero_nothing_tonight">今日開くアプリはありません。</string>
     <string name="run_hero_no_misses">未達成の日はありません。</string>
@@ -204,10 +204,10 @@
     <string name="run_hero_not_from_play">%1$sはGoogle Playから入れたものではありません。先にPlayからインストールしてください。</string>
     <string name="run_hero_needs_update">%1$sは更新しないとカウントされません。</string>
     <plurals name="run_hero_need_play">
-        <item quantity="other">先に%1$d個のアプリの更新か、Google Play版の入手が必要です。</item>
+        <item quantity="other">先に%1$d個のアプリの更新か、Google Play版のインストールが必要です。</item>
     </plurals>
     <plurals name="run_hero_volunteer_rule">
-        <item quantity="other">現地時間の午前0時までに%1$d個すべてを開いてください。1つでも残ると脱退になります。</item>
+        <item quantity="other">現地時間の午前0時までに%1$d個すべてを開いてください。1つでも残るとクルーから外れます。</item>
     </plurals>
     <string name="run_hero_last_tonight">今日が最終日です。</string>
     <plurals name="run_hero_chip_missed">
@@ -240,8 +240,8 @@
     <plurals name="run_hero_chip_nights">
         <item quantity="other">%2$d日中%1$d日</item>
     </plurals>
-    <string name="run_hero_finished">あなたは完了です</string>
-    <string name="run_hero_finished_why">あなたの分は完了しました。ほかのメンバー全員が終えるとクルーは終了します。</string>
+    <string name="run_hero_finished">全日程が完了しました</string>
+    <string name="run_hero_finished_why">自分の分は完了しました。ほかのメンバー全員が終えるとクルーは終了します。</string>
     <string name="run_hero_nothing_to_open">開くアプリなし</string>
 
     <!-- The app owner's card. -->
@@ -258,7 +258,7 @@
     <string name="run_tools_down_turn_on">オンにする</string>
     <string name="run_tools_update_explain">「知らせる」を押すと、Google Playに新しいバージョンがあることがクルーに伝わります。メンバーは24時間以内にインストールします。</string>
     <plurals name="run_tools_down_explain">
-        <item quantity="other">「今日は停止」にすると、今日は誰もあなたのアプリを開かなくてよくなります。1期間に%1$d回使えます。</item>
+        <item quantity="other">「今日は停止」にすると、今日は誰もあなたのアプリを開かなくてよくなります。1クルーにつき%1$d回使えます。</item>
     </plurals>
 
     <!-- The sheet of one app in a crew. -->
@@ -275,8 +275,8 @@
         <item quantity="other">理由を教えてください。「いいえ」が%1$d件になると%2$sさんに差し戻されます。</item>
     </plurals>
     <string name="run_sheet_reported">報告済みです</string>
-    <string name="run_sheet_reported_before_run">内容はアプリの持ち主に届いています。開始後も動かない場合は、その日にもう一度報告してください。</string>
-    <string name="run_sheet_owner_has">内容はアプリの持ち主に届いています。</string>
+    <string name="run_sheet_reported_before_run">内容はアプリの開発者に届いています。開始後も動かない場合は、その日にもう一度報告してください。</string>
+    <string name="run_sheet_owner_has">内容はアプリの開発者に届いています。</string>
     <string name="run_sheet_not_against">今日の分は未達成の扱いになりません。</string>
     <string name="run_sheet_report_problem">問題を報告</string>
     <string name="run_sheet_problem_install">インストールできない、クラッシュする、ログインできない</string>
@@ -299,12 +299,12 @@
     <string name="run_due_needs_why">アプリは起動しましたが、画像が保存されませんでした。今日の分をカウントするには、撮り直すか端末から選んでください。</string>
     <string name="run_due_open_again">もう一度開く</string>
     <string name="run_due_pick">画像を選ぶ</string>
-    <string name="run_due_picked_note">自分で選んだ画像は、持ち主に手動追加として表示されます。</string>
+    <string name="run_due_picked_note">自分で選んだ画像は、開発者に手動追加として表示されます。</string>
 
     <!-- The dialog before a night's round starts. -->
     <string name="run_asks_title">各アプリの画像を撮ります</string>
     <plurals name="run_asks_body">
-        <item quantity="other">各アプリを%1$d秒間開き、画像を持ち主に送ります。Androidの画面共有の確認は1回だけです。</item>
+        <item quantity="other">各アプリを%1$d秒間開き、画像を開発者に送ります。Androidの画面共有の確認は1回だけです。</item>
     </plurals>
     <string name="run_asks_start">開始</string>
     <string name="run_asks_not_now">後で</string>
@@ -327,7 +327,7 @@
     <!-- Short messages after an action. -->
     <string name="run_round_cant_open">%1$sはここから開けません。端末のアプリ一覧から開いてください。</string>
     <string name="run_pictures_unreachable">TestTrackに接続できませんでした。接続を確認してください。</string>
-    <string name="run_vote_play_first">先にGoogle Playから%1$sをインストールしてください。ほかの入手先のものは対象外です。</string>
+    <string name="run_vote_play_first">先にGoogle Playから%1$sをインストールしてください。ほかから入れたものは対象外です。</string>
     <string name="run_withdraw_unavailable">報告の取り消しはまだできません。</string>
     <plurals name="run_taken_out">
         <item quantity="other">%1$sを外しました。%2$d tixが戻りました。</item>

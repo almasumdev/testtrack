@@ -33,10 +33,10 @@
     <string name="circle_loading_content">Circleを読み込み中</string>
     <string name="circle_feed_ask_note">自分のアプリのフィードバックをもらう</string>
     <string name="circle_feed_full">今は満員です</string>
-    <string name="circle_feed_live_written">公開中、記述レビュー</string>
-    <string name="circle_feed_live_detailed">公開中、詳しいレビュー</string>
-    <string name="circle_feed_closed_written">クローズドテスト、記述フィードバック</string>
-    <string name="circle_feed_closed_detailed">クローズドテスト、詳しいフィードバック</string>
+    <string name="circle_feed_live_written">公開中、コメント付き</string>
+    <string name="circle_feed_live_detailed">公開中、詳しいコメント</string>
+    <string name="circle_feed_closed_written">クローズドテスト、コメント付き</string>
+    <string name="circle_feed_closed_detailed">クローズドテスト、詳しいコメント</string>
     <string name="circle_notify_title">通知をオンにしますか？</string>
     <string name="circle_notify_body">あなたのアプリにフィードバックが届いたときや、送ったフィードバックが承認されたときにお知らせします。</string>
     <string name="circle_notify_allow">許可</string>
@@ -44,8 +44,8 @@
     <string name="circle_feed_offline">Circleを読み込めませんでした</string>
     <string name="circle_feed_empty_title">今は依頼がありません</string>
     <string name="circle_feed_empty_body">誰かがアプリのフィードバックを依頼すると、ここに表示されます。自分から依頼することもできます。</string>
-    <string name="circle_proof_picture">証拠として送られたスクリーンショット</string>
-    <string name="circle_your_app">あなたのアプリ</string>
+    <string name="circle_proof_picture">確認用に送られたスクリーンショット</string>
+    <string name="circle_your_app">自分のアプリ</string>
     <plurals name="circle_snack_closed">
         <item quantity="other">締め切りました。%1$d tixが戻りました。</item>
     </plurals>
@@ -53,13 +53,13 @@
 
     <!-- My reviews tab. -->
     <string name="circle_mine_signed_out_title">担当したフィードバックはここに表示されます</string>
-    <string name="circle_mine_signed_out_body">ログインするとアプリにフィードバックでき、支払いまでの状況を確認できます。</string>
+    <string name="circle_mine_signed_out_body">ログインするとアプリにフィードバックでき、報酬が支払われるまでの状況を確認できます。</string>
     <string name="circle_mine_offline">フィードバックを読み込めませんでした</string>
     <string name="circle_mine_empty_title">フィードバックはまだありません</string>
     <string name="circle_mine_empty_body">「フィードバック」タブからアプリを選んでください。引き受けたフィードバックはすべてここで確認できます。</string>
     <string name="circle_mine_find">フィードバックするアプリを探す</string>
     <string name="circle_mine_in_progress">対応中</string>
-    <string name="circle_mine_waiting">デベロッパーの確認待ち</string>
+    <string name="circle_mine_waiting">開発者の確認待ち</string>
     <string name="circle_mine_history">履歴</string>
 
     <!-- My reviews tickets. -->
@@ -68,7 +68,7 @@
         <item quantity="other">%1$d分間使う</item>
     </plurals>
     <string name="circle_next_review_on_play">Playでレビューする</string>
-    <string name="circle_next_feedback_on_play">Playで意見を送る</string>
+    <string name="circle_next_feedback_on_play">Playでフィードバック</string>
     <string name="circle_next_retake">画像を撮り直す</string>
     <string name="circle_next_paused">停止中：インストール不可</string>
     <string name="circle_next_install_by">%1$sまでに入れる</string>
@@ -86,7 +86,7 @@
     <plurals name="circle_next_use_more">
         <item quantity="other">あと%1$d分使う</item>
     </plurals>
-    <string name="circle_with_developer">デベロッパーが確認中</string>
+    <string name="circle_with_developer">開発者が確認中</string>
     <string name="circle_with_you">却下、回答できます</string>
     <string name="circle_with_team">運営が判断中</string>
     <string name="circle_note_answer_once">回答は1回だけです</string>
@@ -193,11 +193,11 @@
     <!-- The thread on the check page. -->
     <string name="circle_thread_asked_again">Playで見つかりません。新しいスクリーンショットを送ってください。</string>
     <plurals name="circle_thread_asked_chars">
-        <item quantity="other">依頼した文字数は%1$d+です</item>
+        <item quantity="other">指定は%1$d+文字です</item>
     </plurals>
     <string name="circle_thread_no_box">レビュー欄なし、報酬は半額</string>
     <string name="circle_thread_no_box_more">Playにレビュー欄が表示されなかったため、アプリ内で送られました。支払いは[b]%1$s[/b]で、残りの%2$sは戻ります。</string>
-    <string name="circle_thread_half_pay_title">半額払い</string>
+    <string name="circle_thread_half_pay_title">報酬は半額</string>
     <string name="circle_thread_uninstalled">1日以内にアンインストール</string>
     <string name="circle_thread_uninstalled_more">Googleがレビューを不審に思う可能性があります。自動承認の前に確認してください。</string>
     <string name="circle_thread_uninstalled_title">なぜ重要か</string>
@@ -214,12 +214,12 @@
     <plurals name="circle_needs_characters">
         <item quantity="other">%1$d文字以上</item>
     </plurals>
-    <string name="circle_needed_text">文章は%1$s必要でした。</string>
-    <string name="circle_asked_written">記述フィードバック（%1$s）を依頼しました。</string>
-    <string name="circle_asked_detailed">詳しいフィードバック（%1$s）を依頼しました。</string>
-    <string name="circle_feedback_stars">星の評価</string>
-    <string name="circle_feedback_written">記述フィードバック</string>
-    <string name="circle_feedback_detailed">詳しいフィードバック</string>
+    <string name="circle_needed_text">コメントは%1$s必要でした。</string>
+    <string name="circle_asked_written">コメント付き（%1$s）で依頼しました。</string>
+    <string name="circle_asked_detailed">詳しいコメント（%1$s）で依頼しました。</string>
+    <string name="circle_feedback_stars">星評価</string>
+    <string name="circle_feedback_written">コメント付き</string>
+    <string name="circle_feedback_detailed">詳しいコメント</string>
 
     <!-- Ask for feedback page. -->
     <string name="circle_ask_title">フィードバックを依頼</string>
@@ -232,11 +232,11 @@
     <string name="circle_ask_look_example">例：月の合計は見やすいですか？</string>
     <string name="circle_ask_loading">依頼ページを読み込み中</string>
     <string name="circle_level_stars">星のみ</string>
-    <string name="circle_level_written">記述</string>
+    <string name="circle_level_written">コメント</string>
     <string name="circle_level_detailed">詳しく</string>
-    <string name="circle_level_line_stars">星の評価だけです。</string>
+    <string name="circle_level_line_stars">星評価だけです。</string>
     <plurals name="circle_level_line_chars">
-        <item quantity="other">星の評価と%1$d文字以上の文章です。</item>
+        <item quantity="other">星評価と%1$d文字以上のコメントです。</item>
     </plurals>
     <plurals name="circle_level_from">
         <item quantity="other">%1$d tixから</item>
@@ -285,7 +285,7 @@
     </plurals>
     <string name="circle_hint_ready">文例を修正してください</string>
     <string name="circle_ask_sign_in_failed">ログインが完了しませんでした。依頼内容は残っています。</string>
-    <string name="circle_ask_no_written">記述と詳しいフィードバックはまだ利用できません。「星のみ」を選んで星の評価を依頼してください。</string>
+    <string name="circle_ask_no_written">コメント付きと詳しいコメントはまだ利用できません。「星のみ」を選んで星評価を依頼してください。</string>
     <plurals name="circle_ask_no_custom_count">
         <item quantity="other">件数の自由指定はまだ利用できません。今は%1$d件を選んでください。</item>
     </plurals>
@@ -296,7 +296,7 @@
     <string name="circle_check_connection">接続を確認してください。</string>
 
     <!-- One of your own requests for feedback. -->
-    <string name="circle_request_title">あなたの依頼</string>
+    <string name="circle_request_title">自分の依頼</string>
     <string name="circle_request_fixed_button">直しました</string>
     <plurals name="circle_request_close_refund">
         <item quantity="other">締め切って%1$d tixを戻す</item>

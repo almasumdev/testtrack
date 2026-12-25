@@ -8,12 +8,12 @@
     <string name="intro_page">%2$dページ中%1$dページ</string>
     <string name="intro_together_label">テスター募集</string>
     <string name="intro_together_title">テスター12人を無料で</string>
-    <string name="intro_together_body">Google Playでは、新規デベロッパーにテスター12人と14日間のテストが求められます。ここでは、ほかのデベロッパーのアプリをテストし、自分のアプリもテストしてもらえます。お金はかかりません。</string>
+    <string name="intro_together_body">Google Playは新規の開発者に、テスター12人での14日間のテストを求めています。ここでは開発者同士の相互テストで、ほかの人のアプリをテストし、自分のアプリもテストしてもらえます。お金はかかりません。</string>
     <string name="intro_feedback_label">フィードバック</string>
-    <string name="intro_feedback_title">生の声を無料で</string>
-    <string name="intro_feedback_body">実際の人がアプリを使い、知りたいことに沿ってGoogle Playでフィードバックします。支払いはお金ではなくtixです。</string>
+    <string name="intro_feedback_title">実際のユーザーの声を無料で</string>
+    <string name="intro_feedback_body">実際のユーザーがアプリを使い、あなたが知りたい点についてGoogle Playでフィードバックします。使うのはtixだけで、お金はかかりません。</string>
     <string name="intro_progress_label">クルーで14日間</string>
-    <string name="intro_progress_title">1日数分、費用なし</string>
+    <string name="intro_progress_title">1日数分、無料</string>
     <string name="intro_progress_body">15人1組のクルーで、14日間毎日お互いのアプリを開きます。</string>
     <string name="intro_share_label">アプリを追加</string>
     <string name="intro_share_title">リンク1つでOK</string>

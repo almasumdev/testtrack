@@ -12,7 +12,7 @@
     <string name="apps_how_to_add">追加方法</string>
     <string name="apps_waiting_play">Playの確認待ち</string>
     <string name="apps_crew_test">クルーテスト</string>
-    <string name="apps_your_app">あなたのアプリ</string>
+    <string name="apps_your_app">自分のアプリ</string>
 
     <!-- ===== My apps list. ===== -->
     <string name="apps_signed_out_title">ログインしてアプリを表示</string>
@@ -20,7 +20,7 @@
     <string name="apps_sign_in">ログイン</string>
     <string name="apps_offline_title">アプリを読み込めませんでした</string>
     <string name="apps_empty_title">まだ追加していません</string>
-    <string name="apps_empty_body">アプリは一度追加すればOKです。あとはアプリのページから、Playのクローズドテスト用のクルーに入れたり、ほかのデベロッパーにフィードバックを依頼したりできます。</string>
+    <string name="apps_empty_body">アプリは一度追加すればOKです。あとはアプリのページから、Playのクローズドテスト用のクルーに入れたり、ほかの開発者にフィードバックを依頼したりできます。</string>
     <string name="apps_empty_add">アプリを追加</string>
     <string name="apps_loading_list">アプリを読み込み中</string>
     <string name="apps_loading_one">アプリを読み込み中</string>
@@ -50,7 +50,7 @@
     </plurals>
     <string name="apps_status_feedback_closed">フィードバック締め切り</string>
     <string name="apps_status_not_in_crew">クルー未参加</string>
-    <string name="apps_status_ready_feedback">フィードバック依頼できます</string>
+    <string name="apps_status_ready_feedback">フィードバックを依頼できます</string>
     <string name="apps_status_add_group">トラックにグループを追加</string>
     <string name="apps_status_ready_crew">クルーに入れられます</string>
 
@@ -108,19 +108,19 @@
     <string name="apps_find_crew">クルーを探す</string>
     <string name="apps_put_in">参加させる</string>
     <string name="apps_crew_reports_footer">メンバーの報告（新しい順）。誰が書いたかは表示されません。</string>
-    <string name="apps_crew_live_apps">公開中はクルーではなく意見募集</string>
+    <string name="apps_crew_live_apps">公開中はフィードバックのみ、クルー対象外</string>
     <string name="apps_crew_not_yet">まだクルーに入っていません</string>
     <string name="apps_crew_filling">%1$sに参加、募集中</string>
     <string name="apps_crew_checking">%1$sでメンバーが確認中</string>
     <string name="apps_crew_starts">%1$sは現地時間の0時に開始</string>
-    <string name="apps_crew_nights_done">%1$sでの分は完了です</string>
+    <string name="apps_crew_nights_done">%1$sでの全日程が完了しました</string>
     <string name="apps_crew_sent_back">%1$sから差し戻し</string>
-    <string name="apps_crew_left">未達成で%1$sから脱退</string>
+    <string name="apps_crew_left">未達成のため%1$sから除外</string>
 
     <!-- ===== Feedback block on an app's page. ===== -->
     <string name="apps_feedback_heading">フィードバック</string>
     <string name="apps_feedback_when">いつでも</string>
-    <string name="apps_feedback_start_line">実際の人が試してフィードバック</string>
+    <string name="apps_feedback_start_line">実際のユーザーが試してフィードバック</string>
     <string name="apps_feedback_get_reviews">フィードバックをもらう</string>
     <string name="apps_feedback_ask">依頼</string>
     <string name="apps_feedback_ask_again">もう一度依頼</string>
@@ -130,7 +130,7 @@
     <string name="apps_request_done">完了</string>
     <string name="apps_request_closed">締め切り</string>
     <string name="apps_request_on_circle_on">%1$sからCircle掲載</string>
-    <string name="apps_request_off_circle_on">%1$sにCircle非掲載</string>
+    <string name="apps_request_off_circle_on">%1$sからCircle非掲載</string>
     <string name="apps_request_done_on">%1$sに完了</string>
     <string name="apps_request_closed_on">%1$sに締め切り</string>
     <plurals name="apps_request_all_in">
@@ -169,7 +169,7 @@
     <string name="apps_feedback_on_it">テスターが対応中です</string>
 
     <!-- ===== Picking an app to ask feedback on. ===== -->
-    <string name="apps_picker_title">どのアプリの意見を募集しますか？</string>
+    <string name="apps_picker_title">どのアプリで依頼しますか？</string>
     <string name="apps_picker_can_go">今依頼できるアプリです。</string>
     <string name="apps_picker_none">まだアプリを追加していません。</string>
     <string name="apps_picker_all_open">どのアプリもすでに依頼中です。</string>
@@ -254,11 +254,11 @@
 
     <!-- ===== Reporting that an app won't install. ===== -->
     <string name="apps_report_title">%1$sをインストールできませんか？</string>
-    <string name="apps_report_body_slot">デベロッパーに理由が伝わりますが、名前は表示されません。枠はほかの人に開放され、ペナルティはありません。</string>
-    <string name="apps_report_body_time">デベロッパーに理由が伝わりますが、名前は表示されません。直るまで期限は止まり、ペナルティはありません。</string>
+    <string name="apps_report_body_slot">開発者に理由が伝わりますが、名前は表示されません。枠はほかの人に開放され、ペナルティはありません。</string>
+    <string name="apps_report_body_time">開発者に理由が伝わりますが、名前は表示されません。直るまで期限は止まり、ペナルティはありません。</string>
     <string name="apps_report_send">送信</string>
     <string name="apps_report_why">理由</string>
-    <string name="apps_report_note">デベロッパーへのメモ</string>
+    <string name="apps_report_note">開発者へのメモ</string>
     <string name="apps_report_note_example">20分間保留のまま止まる</string>
     <string name="apps_report_say_what">何があったか書いてください</string>
     <string name="apps_report_not_in_group">テスター用リンクで入れない</string>
@@ -288,11 +288,11 @@
 
     <!-- ===== A review held because the app won't install. ===== -->
     <string name="apps_hold_cant_install">インストール不可</string>
-    <string name="apps_hold_waiting">デベロッパーの対応待ち</string>
+    <string name="apps_hold_waiting">開発者の対応待ち</string>
     <string name="apps_hold_slot_open">枠はほかの人に開放されました。[b]ペナルティはありません[/b]。</string>
     <string name="apps_hold_time_paused">期限は[b]一時停止中[/b]で、ペナルティはありません。</string>
     <string name="apps_hold_info">インストールできないと伝えました。直ったらお知らせします。</string>
-    <string name="apps_hold_fixed">デベロッパーが直したと言っています。</string>
+    <string name="apps_hold_fixed">開発者が直したと言っています。</string>
     <string name="apps_hold_start_again">もう一度始めて枠を確保してください。</string>
     <string name="apps_hold_try_again">もう一度インストールしてみてください。</string>
     <string name="apps_sideload_old">続行するにはGoogle Play版をインストールしてください。</string>
@@ -305,15 +305,15 @@
     <!-- ===== No review option on Play. ===== -->
     <string name="apps_noplay_title_fixes">Playにレビュー欄がありませんか？</string>
     <string name="apps_noplay_title_send">ここからフィードバックを送る</string>
-    <string name="apps_noplay_why_send">フィードバックはここからデベロッパーに届きます。Playにレビューは投稿されません。</string>
+    <string name="apps_noplay_why_send">フィードバックはここから開発者に届きます。Playにレビューは投稿されません。</string>
     <plurals name="apps_noplay_pays">
         <item quantity="other">承認されると[b]%1$d tix[/b]（[b]報酬は半額[/b]）。</item>
     </plurals>
     <string name="apps_noplay_screenshot">スクリーンショット</string>
     <string name="apps_noplay_screenshot_how">カメラボタン付きでPlayが開きます。レビュー欄がないページを撮ってください。</string>
-    <string name="apps_noplay_written">記述フィードバック</string>
+    <string name="apps_noplay_written">コメント</string>
     <plurals name="apps_noplay_written_how">
-        <item quantity="other">デベロッパーに%1$d文字以上書いてください。</item>
+        <item quantity="other">開発者に%1$d文字以上書いてください。</item>
     </plurals>
     <string name="apps_noplay_capture">Playで撮影</string>
     <string name="apps_noplay_back">対処法に戻る</string>
