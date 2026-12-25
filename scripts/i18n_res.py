@@ -158,7 +158,7 @@ def res() -> int:
     for key, entry in english.items():
         where = f"values/{entry.file}: {key}"
         prefix = PREFIXES.get(entry.file)
-        if prefix and not key.startswith(prefix) and key != "app_language_tag":
+        if prefix and not key.startswith(prefix) and key not in ("app_language_tag", "crew_number"):
             found.append(f"{where}: keys in this file start with {prefix}")
         if (entry.kind, key.replace(".", "_")) not in used:
             found.append(f"{where}: not used anywhere")

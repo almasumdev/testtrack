@@ -141,11 +141,16 @@ fun requestReviewStatus(
 /**
  * One tester who could not install the app, in the fixed reason's words and their own note.
  *
- * [shortLabel] is the same reason in a few words for a chip; [open] is false once the developer fixed it.
+ * [reason] is the reason's code and [sent] the server's short words for it; [open] is false once the
+ * developer fixed it.
  */
 data class InstallReport(
     val label: String,
     val note: String = "",
-    val shortLabel: String = label,
+    val sent: String = "",
     val open: Boolean = true,
-)
+    val reason: String = "",
+) {
+    /** The same reason in a few words for a chip. */
+    val shortLabel: String get() = installShortLabel(reason, label, sent)
+}

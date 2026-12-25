@@ -100,7 +100,7 @@ internal fun withCrewExtras(
             }
         },
         onMarkDown = { seat -> extras.confirmDown = seat.id },
-        updateBlocked = { seat -> extras.updateBlocked(context, seat.packageName, seat.versionCode) },
+        updateBlocked = { seat -> extras.updateBlocked(context, seat.packageName, seat.versionCode)?.let { tr(it) } },
         localVersionName = { pkg -> extras.copy(context, pkg).versionName },
         telling = extras.working == CrewExtrasViewModel.Work.UPDATE,
         marking = extras.working == CrewExtrasViewModel.Work.DOWN,
@@ -193,7 +193,7 @@ internal fun CrewExtrasAsks(vm: CrewViewModel) {
             title = tr(R.string.cpage_update_blocked_title),
             icon = Lucide.TriangleAlert,
             tone = Tone.WARN,
-            body = why,
+            body = tr(why),
             confirm = tr(R.string.cpage_ok),
             dismiss = null,
             onConfirm = { extras.explain = null },

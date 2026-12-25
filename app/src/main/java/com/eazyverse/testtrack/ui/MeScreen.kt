@@ -21,7 +21,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,6 +47,7 @@ import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.Config
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.dateFormat
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.ApiProfile
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
@@ -295,14 +295,14 @@ private fun Who(
         Spacer(Modifier.width(WhoGap))
         Column(Modifier.weight(1f)) {
             Text(
-                profile.displayName.ifBlank { profile.email.substringBefore('@') },
+                profile.displayName.ifBlank { profile.email.substringBefore('@') }.isolated(),
                 style = TextStyles.ProfileName,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1, // mkit-ui: data
                 overflow = TextOverflow.Ellipsis, // mkit-ui: data
             )
             Text(
-                profile.email,
+                profile.email.isolated(),
                 style = TextStyles.ProfileEmail,
                 color = t.text3,
                 maxLines = 1, // mkit-ui: data

@@ -17,6 +17,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.Ticket
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.PrivateTest
 
@@ -69,7 +70,7 @@ internal fun PrivateInviteSheet(
                 SheetLine(Lucide.Play, AnnotatedString(tr(R.string.lobby_invite_open_when)))
                 SheetLine(Lucide.Eye, strong(R.string.lobby_invite_only_owner, invite.ownerName))
                 SheetLine(Lucide.Ticket, AnnotatedString(tr(R.string.lobby_invite_no_rules)))
-                SheetLine(Lucide.Calendar, AnnotatedString(tr(R.string.lobby_invite_ends_when, invite.crewName)))
+                SheetLine(Lucide.Calendar, AnnotatedString(tr(R.string.lobby_invite_ends_when, crewShown(invite.crewName))))
             }
             Spacer(Modifier.height(18.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

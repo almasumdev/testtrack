@@ -14,7 +14,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -122,7 +121,7 @@ internal fun PickBar(
 ) {
     val t = Tt.colors
     PageBar(trn(R.plurals.chat_picked, picks.count), actions.onClearSelection, close = true) {
-        if (picks.reply) PickButton(Lucide.Reply, tr(R.string.chat_reply), t.text2, actions.onReplyPicked)
+        if (picks.reply) PickButton(Lucide.Reply.mirrored(), tr(R.string.chat_reply), t.text2, actions.onReplyPicked)
         if (picks.copy) PickButton(Lucide.Copy, tr(R.string.common_copy), t.text2, actions.onCopyPicked)
         if (picks.report) PickButton(Lucide.Flag, tr(R.string.chat_report), t.text2, actions.onReportPicked)
         if (picks.delete) {

@@ -128,7 +128,7 @@ fun CheckScreen(
                     onOpenWaiting = onOpen,
                     onAcceptLater = { reviewId ->
                         val name = request.reviews.firstOrNull { it.id == reviewId }?.let { settledCheck(request, it)?.first?.firstName }
-                        feed.acceptLater(context, reviewId, name ?: tr(R.string.chat_waiting_the_reviewer))
+                        feed.acceptLater(context, reviewId, name ?: tr(R.string.circle_the_reviewer))
                     },
                 )
             feed.offline -> {

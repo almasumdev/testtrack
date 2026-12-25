@@ -25,6 +25,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Reply
@@ -48,7 +50,8 @@ private const val MARK_DP = 32f
 private const val MARK_GAP_DP = 8f
 
 /**
- * Lets this row be dragged toward the middle (right for others' messages, left for your own).
+ * Lets this row be dragged toward the middle (right for others' messages, left for your own, and
+ * the other way about right to left).
  * Only a clearly sideways drag starts it, so scrolling the thread and a tap on a bubble keep working.
  * Put it before anything that moves the row, so the finger is measured against the screen.
  */
@@ -62,9 +65,10 @@ internal fun Modifier.swipeToReply(
     val haptic = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     val reply by rememberUpdatedState(onReply)
-    val sign = if (mine) -1f else 1f
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val sign = ChatSwipe.sign(mine, rtl)
     return this
-        .pointerInput(enabled, mine) {
+        .pointerInput(enabled, mine, rtl) {
             if (!enabled) return@pointerInput
             val slop = viewConfiguration.touchSlop
             val unit = density
@@ -89,14 +93,14 @@ internal fun Modifier.swipeToReply(
                     dx += delta.x
                     dy += delta.y
                     if (!swiping) {
-                        when (ChatSwipe.start(dx, dy, slop, mine)) {
+                        when (ChatSwipe.start(dx, dy, slop, mine, rtl)) {
                             ChatSwipe.Start.WAIT -> continue
                             ChatSwipe.Start.SKIP -> break
                             ChatSwipe.Start.SWIPE -> swiping = true
                         }
                     }
                     change.consume()
-                    swipe.drag = ((ChatSwipe.toward(dx, mine) - slop) / unit).coerceAtLeast(0f)
+                    swipe.drag = ((ChatSwipe.toward(dx, mine, rtl) - slop) / unit).coerceAtLeast(0f)
                     val past = ChatSwipe.passed(swipe.drag)
                     if (past && !ticked) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     ticked = past
@@ -121,7 +125,7 @@ internal fun BoxScope.ReplyMark(
     mine: Boolean,
 ) {
     val t = Tt.colors
-    val sign = if (mine) -1f else 1f
+    val sign = ChatSwipe.sign(mine, LocalLayoutDirection.current == LayoutDirection.Rtl)
     Box(
         Modifier
             .align(if (mine) Alignment.CenterEnd else Alignment.CenterStart)
@@ -137,5 +141,5 @@ internal fun BoxScope.ReplyMark(
             .clip(CircleShape)
             .background(t.glass2),
         contentAlignment = Alignment.Center,
-    ) { Icon(Lucide.Reply, null, Modifier.size(16.dp), tint = t.text2) }
+    ) { Icon(Lucide.Reply.mirrored(), null, Modifier.size(16.dp), tint = t.text2) }
 }

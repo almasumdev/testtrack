@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -92,7 +91,8 @@ internal data class CalloutPlacement(
 
 /**
  * Pure placement: right edge 16dp in from the window's, under the mark with the caret up, or above it
- * with the caret down when the card would run into the dock. [popup] includes the caret's 8dp.
+ * with the caret down when the card would run into the dock. [popup] includes the caret's 8dp. With
+ * [rtl] the mark is at the other end of its tile, so it is the left edge that sits 16dp in.
  */
 internal fun placeCallout(
     anchor: IntRect,
@@ -102,11 +102,12 @@ internal fun placeCallout(
     dockRoomPx: Int,
     /** How far inside the anchor its icon sits: 6dp for a tile's mark, 10dp for a 40dp button's 20dp icon. */
     iconInset: Dp = MarkInset,
+    rtl: Boolean = false,
 ): CalloutPlacement {
     val gap = (CalloutScreenGap.value * density).roundToInt()
     val inset = iconInset.value * density
     val between = MarkGap.value * density
-    val x = (window.width - gap - popup.width).coerceAtLeast(gap)
+    val x = if (rtl) gap else (window.width - gap - popup.width).coerceAtLeast(gap)
     val below = (anchor.bottom - inset + between).roundToInt()
     val flip = below + popup.height > window.height - dockRoomPx - (DockGap.value * density).roundToInt()
     val y = if (flip) (anchor.top + inset - between).roundToInt() - popup.height else below
@@ -189,7 +190,8 @@ internal class CalloutPositionProvider(
         layoutDirection: LayoutDirection,
         popupContentSize: IntSize,
     ): IntOffset {
-        val placed = placeCallout(anchorBounds, windowSize, popupContentSize, density, dockRoomPx, iconInset)
+        val rtl = layoutDirection == LayoutDirection.Rtl
+        val placed = placeCallout(anchorBounds, windowSize, popupContentSize, density, dockRoomPx, iconInset, rtl)
         caretX = placed.caretX
         caretUp = placed.caretUp
         return IntOffset(placed.x, placed.y)
@@ -235,7 +237,7 @@ internal fun ProblemCallout(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(tr(R.string.apps_problem_open_app), style = TitleStyle, color = t.accentInk)
-            Icon(Lucide.ChevronRight, null, Modifier.size(16.dp), tint = t.accentInk)
+            Icon(Lucide.ChevronRight.mirrored(), null, Modifier.size(16.dp), tint = t.accentInk)
         }
     }
 }

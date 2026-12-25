@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,6 +36,7 @@ import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
@@ -111,7 +111,7 @@ private fun ProfileLead(
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    member.name,
+                    member.name.isolated(),
                     Modifier.weight(1f, fill = false),
                     style = TextStyles.DialogTitle,
                     color = t.text,
@@ -131,7 +131,7 @@ private fun ProfileLead(
             }
             if (member.email.isNotBlank()) {
                 SelectionContainer {
-                    Text(member.email, Modifier.padding(top = 2.dp), style = EmailStyle, color = t.text3)
+                    Text(member.email, Modifier.padding(top = 2.dp), style = EmailStyle.asWritten(), color = t.text3)
                 }
             }
         }
@@ -157,7 +157,7 @@ private fun ProfileApp(
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
             Text(
-                member.appName,
+                member.appName.isolated(),
                 style = AppNameStyle,
                 color = t.text,
                 maxLines = 2,
@@ -165,7 +165,7 @@ private fun ProfileApp(
             )
             if (member.packageName.isNotBlank()) {
                 Text(
-                    member.packageName,
+                    member.packageName.isolated(),
                     Modifier.padding(top = 2.dp),
                     style =
                         MaterialTheme.typography.labelSmall
@@ -209,7 +209,7 @@ private fun profileFacts(member: CrewTester): List<Fact> {
             Fact(
                 member.outDay?.let { tr(R.string.cpage_profile_out_night, it) } ?: tr(R.string.cpage_profile_out),
                 Tone.BAD,
-                Lucide.LogOut,
+                Lucide.LogOut.mirrored(),
             ),
             if (missed > 0) Fact(tr(R.string.cpage_profile_missed, missed), Tone.QUIET, Lucide.Moon) else null,
         )

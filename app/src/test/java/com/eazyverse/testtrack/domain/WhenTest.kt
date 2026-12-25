@@ -81,11 +81,4 @@ class WhenTest {
         assertEquals("Due now", timeLeft(now, now + 5, R.string.common_time_left))
         assertEquals("Due now", timeLeft(now - hour, now, R.string.common_time_left, daysOnly = true))
     }
-
-    @Test
-    fun one_is_singular_and_every_other_count_is_plural() {
-        assertEquals("night", pluralOf(1, "night"))
-        assertEquals("nights", pluralOf(0, "night"))
-        assertEquals("nights", pluralOf(2, "night"))
-    }
 }

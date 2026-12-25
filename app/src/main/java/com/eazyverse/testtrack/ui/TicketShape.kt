@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -20,8 +21,8 @@ import androidx.compose.ui.unit.dp
 
 /**
  * A card with a ticket's two bites out of it: a rounded rectangle with a half circle cut from the
- * top edge and another from the bottom, [stub] in from the right. The stub is the part to the
- * right of the bites, and the tear line is drawn down between them.
+ * top edge and another from the bottom, [stub] in from the end. The stub is the part past the
+ * bites, and the tear line is drawn down between them.
  *
  * The cut is a real hole in the outline, not a patch in the page colour, so the page, and
  * whatever scrolls under the card, shows through it in both themes.
@@ -41,7 +42,8 @@ class TicketShape(
                 addRoundRect(RoundRect(Rect(Offset.Zero, size), CornerRadius(with(density) { corner.toPx() })))
             }
         // Centred on the tear line, which sits three quarters of a dp inside the stub's edge.
-        val x = size.width - with(density) { stub.toPx() + 0.75.dp.toPx() }
+        val inset = with(density) { stub.toPx() + 0.75.dp.toPx() }
+        val x = if (layoutDirection == LayoutDirection.Rtl) inset else size.width - inset
         val r = with(density) { notch.toPx() }
         val bites =
             Path().apply {
@@ -55,10 +57,10 @@ class TicketShape(
 /** The width of a ticket's stub, which [TicketShape] cuts its bites in front of. */
 internal val TICKET_STUB = 58.dp
 
-/** The dashed line where a ticket tears, a hair inside the stub's left edge and clear of the bites. */
+/** The dashed line where a ticket tears, a hair inside the stub's start edge and clear of the bites. */
 internal fun Modifier.tearLine(color: Color) =
     drawBehind {
-        val x = 0.75.dp.toPx()
+        val x = 0.75.dp.toPx().let { if (layoutDirection == LayoutDirection.Rtl) size.width - it else it }
         drawLine(
             color = color,
             start = Offset(x, 7.dp.toPx()),
@@ -74,9 +76,10 @@ enum class TornPart { BODY, STUB }
 /**
  * One piece of a ticket torn in two, for a review that has been paid: the body, or the stub that
  * came away. Both are laid over the whole ticket's size, so they share the tear line [stub] in
- * from the right edge, the same quarter circle bites at the top and bottom, and the same corners
+ * from the end edge, the same quarter circle bites at the top and bottom, and the same corners
  * as [TicketShape]. Between the bites the tear is a zigzag, one point every 3.5dp of height,
  * swinging 1.6dp either side of the line; the stub's edge is the body's, reversed, so the two fit.
+ * It is worked out left to right and turned over where the page runs the other way.
  */
 class TornTicketShape(
     private val part: TornPart,
@@ -121,6 +124,14 @@ class TornTicketShape(
             zig.asReversed().forEach { path.lineTo(it.x, it.y) }
         }
         path.close()
+        if (layoutDirection == LayoutDirection.Rtl) {
+            path.transform(
+                Matrix().apply {
+                    translate(x = w)
+                    scale(x = -1f)
+                },
+            )
+        }
         return Outline.Generic(path)
     }
 

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,7 +26,9 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.closeTo
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.pays
+import com.eazyverse.testtrack.domain.shownAppName
 import com.eazyverse.testtrack.domain.timeLeft
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
@@ -104,12 +105,12 @@ fun ReviewCheck(
         val context = LocalContext.current
         AppHead(
             review.packageName,
-            review.appName,
+            review.shownAppName,
             review.icon,
             review.isLive,
             sub = (if (review.isLive) CheckKind.PLAY else CheckKind.CLOSED).label,
             onClick = { openPlay(context, review.packageName) }.takeIf { review.packageName.isNotBlank() },
-            onClickLabel = tr(R.string.circle_open_on_play, review.appName),
+            onClickLabel = tr(R.string.circle_open_on_play, review.shownAppName),
         )
         ReviewThread(review, settled, proof)
     }
@@ -161,7 +162,13 @@ private fun AcceptHint(
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
         Icon(Lucide.Clock, null, Modifier.size(14.dp), tint = ink)
         Spacer(Modifier.width(6.dp))
-        Text(tr(R.string.circle_check_auto_accepts), style = TextStyles.HintStyle, color = ink, maxLines = 1)
+        Text(
+            tr(R.string.circle_check_auto_accepts),
+            Modifier.weight(1f, fill = false),
+            style = TextStyles.HintStyle,
+            color = ink,
+            maxLines = labelLines(1),
+        )
         Spacer(Modifier.width(4.dp))
         InfoDot(tr(R.string.circle_check_nothing_title), ink) {
             CalloutLine(

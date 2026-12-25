@@ -3,6 +3,8 @@ package com.eazyverse.testtrack.ui
 import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Coins
@@ -69,9 +71,8 @@ internal fun ReviewThread(
     Thread {
         sent?.let { ThreadDay(ChatThread.dayLabel(it.atZone(zone).toLocalDate(), today)) }
         if (review.needsChars > 0) {
-            val figure = "${review.needsChars}+"
-            val askedFor = trn(R.plurals.circle_thread_asked_chars, review.needsChars)
-            ThreadNote(noteText(askedFor, figure), icon = Lucide.Text)
+            val figure = SpanStyle(fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum")
+            ThreadNote(styledN(R.plurals.circle_thread_asked_chars, review.needsChars, b = figure), icon = Lucide.Text.mirrored())
         }
         val sentTime = ChatThread.clock(sent, hour24 = hour24)
         ThreadGroup(

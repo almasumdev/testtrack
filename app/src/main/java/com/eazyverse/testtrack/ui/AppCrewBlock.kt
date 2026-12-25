@@ -6,6 +6,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 
 /** Seat states whose crew is over for this app: its tile is the Record tab's once the crew is over. */
@@ -121,7 +122,7 @@ private fun SeatRow(
 ) {
     AppStartRow(
         Lucide.Users,
-        app.crew?.crewName?.ifBlank { null } ?: tr(R.string.apps_crew_test),
+        app.crew?.crewName?.ifBlank { null }?.let(::crewShown) ?: tr(R.string.apps_crew_test),
         crewStatus(app),
         onClick = if (canOpen) onOpen else null,
     )

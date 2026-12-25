@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -24,6 +23,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -102,7 +102,7 @@ fun TileRow(
     val mark =
         when {
             trailing != null -> null
-            end == RowEnd.AUTO && onClick != null -> Lucide.ChevronRight
+            end == RowEnd.AUTO && onClick != null -> Lucide.ChevronRight.mirrored()
             else -> null
         }
     Row(
@@ -123,7 +123,7 @@ fun TileRow(
                 style = TextStyles.SettingTitle,
                 fontWeight = if (chosen) FontWeight.Bold else FontWeight.SemiBold,
                 color = t.text,
-                maxLines = 1,
+                maxLines = labelLines(1),
                 overflow = TextOverflow.Ellipsis,
             )
             val sub = subtitleRich ?: subtitle?.let { AnnotatedString(it) }
@@ -138,7 +138,7 @@ fun TileRow(
                         sub,
                         style = TextStyles.SettingLine,
                         color = tone,
-                        maxLines = 1,
+                        maxLines = labelLines(1),
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
