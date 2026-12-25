@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the server says in the app: error snacks, lines on cards, chat bot lines. Keys start with srv_.
+     Each name is srv_ and the server's key. Text in %1$s or %1$d is a name or a number: keep them all.
+     This file has account, apps, chat, crews and Google Play; strings_server_work.xml has the rest. -->
+<resources>
+
+    <!-- A count inside a longer sentence that has two of them. -->
+    <plurals name="srv_count_hours">
+        <item quantity="one">%1$d saat</item>
+        <item quantity="other">%1$d saat</item>
+    </plurals>
+    <plurals name="srv_count_minutes">
+        <item quantity="one">%1$d dakika</item>
+        <item quantity="other">%1$d dakika</item>
+    </plurals>
+    <!-- A problem only an older version of the app still reports. -->
+    <string name="srv_report_not_available">Play telefonumda veya ülkemde kullanılamadığını söylüyor</string>
+
+    <!-- ===== Account. ===== -->
+    <string name="srv_account_no_photo">Fotoğraf bulunamadı.</string>
+    <string name="srv_account_deleted">Bu hesap silindi. Geri almak için desteğe yaz.</string>
+    <string name="srv_account_gone">Bu hesap artık yok.</string>
+    <string name="srv_account_no_member">Üye bulunamadı.</string>
+    <string name="srv_account_not_found">Hesap bulunamadı.</string>
+
+    <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
+    <string name="srv_app_update_testtrack">TestTrack\'i Google Play\'den güncelle, sonra tekrar dene.</string>
+    <string name="srv_app_no_icon">Simge bulunamadı.</string>
+    <string name="srv_app_owned_elsewhere">Bu uygulama başka bir hesapla TestTrack\'e eklenmiş. Seninse desteğe yaz.</string>
+    <string name="srv_app_name_needed_give">Uygulamanın adı ne? Play\'de göründüğü gibi yaz.</string>
+    <string name="srv_app_not_found">Uygulama bulunamadı.</string>
+    <string name="srv_app_taken_off">TestTrack yönetimi bu uygulamayı kaldırdı. Geri almak için desteğe yaz.</string>
+    <string name="srv_app_not_yours">Bu uygulama senin değil.</string>
+    <string name="srv_app_icon_missing">Uygulamanın simgesi bize ulaşmadı. Uygulamayı yeniden seç.</string>
+    <string name="srv_app_no_public_listing_yet">Play\'de henüz herkese açık bir sayfası yok. Üretim sürümü yayınlanınca tekrar dene.</string>
+    <string name="srv_app_name_needed_type">Uygulamanın adı ne? Play\'de göründüğü gibi yaz.</string>
+    <string name="srv_app_no_public_page">Bu uygulamanın Play\'de herkese açık sayfası yok. Henüz yayınlanmadıysa Kapalı testte\'yi seç.</string>
+    <string name="srv_app_update_then_open">TestTrack\'i Google Play\'den güncelle, sonra uygulamayı tekrar aç.</string>
+    <string name="srv_app_not_a_package">Bu bir paket adına veya Play bağlantısına benzemiyor. Play Console\'daki bağlantıyı ya da com.example.myapp gibi bir paket adını yapıştır.</string>
+    <string name="srv_app_gone">Bu uygulama artık yok.</string>
+    <!-- %1$s is the app. -->
+    <string name="srv_app_install_from_play">%1$s uygulamasını Google Play\'den yükle. Başka yerden alınan kopya sayılmaz.</string>
+    <string name="srv_app_delete_tested">Bir ekipte test edildi, bu yüzden geçmişi saklanır.</string>
+    <string name="srv_app_delete_in_crew">Bir ekipte bekliyor. Önce ekipten çıkar.</string>
+    <string name="srv_app_delete_open_request">Açık bir geri bildirim isteği var. Önce onu kapat.</string>
+    <string name="srv_app_delete_had_feedback">Geri bildirim aldı, bu yüzden geçmişi saklanır.</string>
+
+    <!-- ===== Signing in and the session. ===== -->
+    <string name="srv_auth_sign_in">Bunun için giriş yapman gerekiyor.</string>
+    <string name="srv_auth_token_invalid">Giriş geçersiz. Tekrar giriş yap.</string>
+    <string name="srv_auth_no_account_in_sign_in">Girişte hesap bilgisi gelmedi. Tekrar dene.</string>
+    <string name="srv_auth_need_verified_google">Doğrulanmış bir Google hesabıyla giriş yap.</string>
+    <string name="srv_auth_session_invalid">Oturumun geçersiz.</string>
+    <string name="srv_auth_wrong_token_kind">Bu işlem için yanlış türde giriş anahtarı.</string>
+    <string name="srv_auth_sign_in_unverified">Girişin doğrulanamadı.</string>
+    <string name="srv_auth_session_expired">Oturumunun süresi doldu.</string>
+    <string name="srv_auth_test_server_not_listed">Bu bir test sunucusu ve hesabın listesinde yok.</string>
+    <string name="srv_auth_sign_in_again">Tekrar giriş yap.</string>
+    <string name="srv_auth_token_not_for_api">Bu giriş anahtarı bu API için değil.</string>
+
+    <!-- ===== Blocking a member. ===== -->
+    <string name="srv_block_yourself">Kendini engelleyemezsin.</string>
+
+    <!-- ===== Why an app that left a crew can't be appealed: a short line on the owner's card, with no full stop. ===== -->
+    <string name="srv_blocked_run_over">Tur bitti</string>
+    <string name="srv_blocked_app_moved">Bu uygulama başka bir hesaba taşındı</string>
+    <string name="srv_blocked_crew_full">%1$s ekibi dolu</string>
+    <string name="srv_blocked_app_elsewhere">Bu uygulama artık %1$s ekibinde</string>
+    <string name="srv_blocked_app_elsewhere_unnamed">Bu uygulama artık başka bir ekipte</string>
+    <string name="srv_blocked_already_asked">Geri alınmasını zaten istedin</string>
+    <string name="srv_blocked_owner_has_seat">Sahibinin bu ekipte başka bir yeri var</string>
+    <string name="srv_blocked_phone_has_seat">Sahibinin telefonuyla bu ekipte başka bir yer alınmış</string>
+    <string name="srv_case_somebody_gone">Bu itirazın taraflarından birinin hesabı artık yok.</string>
+    <string name="srv_case_no_dispute">İtiraz bulunamadı.</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_chat_off">Sohbet kapalı.</string>
+    <string name="srv_chat_members_only_post">Ekip sohbetine sadece üyeler yazabilir.</string>
+    <string name="srv_chat_stopped_by_team">TestTrack yönetimi ekip sohbetlerindeki mesajlarını durdurdu.</string>
+    <string name="srv_chat_agree_rules">Mesaj göndermeden önce sohbet kurallarını kabul et.</string>
+    <string name="srv_chat_members_only_pictures">Ekip sohbetine sadece üyeler görsel gönderebilir.</string>
+    <string name="srv_chat_finished_read_only">Ekip bitti, sohbet salt okunur.</string>
+    <string name="srv_chat_paused_by_team">TestTrack yönetimi bu sohbetteki mesajlarını durdurdu.</string>
+    <string name="srv_chat_deleted_with_crew">Bu sohbet ekibin ayrıntılarıyla birlikte silindi.</string>
+    <string name="srv_chat_mention_not_in_crew">Bu kişi veya uygulama bu ekipte değil.</string>
+    <string name="srv_chat_report_say_more">Sorunun ne olduğunu, yönetimin anlayacağı bir cümleyle yaz.</string>
+    <string name="srv_chat_members_only_report">Ekip sohbetinde sadece üyeler bildirim yapabilir.</string>
+    <string name="srv_chat_no_message">Mesaj bulunamadı.</string>
+    <string name="srv_chat_report_team_line">Bu mesaj bir üyeden değil, TestTrack yönetiminden.</string>
+    <string name="srv_chat_report_own_message">Kendi mesajını bildiremezsin.</string>
+    <string name="srv_chat_report_already_deleted">Bu mesaj zaten silinmiş.</string>
+    <string name="srv_chat_report_yourself">Kendini bildiremezsin.</string>
+    <string name="srv_chat_no_person">Bu sohbette böyle biri yok.</string>
+    <string name="srv_chat_members_only_read">Ekip sohbetini sadece üyeler okuyabilir.</string>
+    <string name="srv_chat_finished_no_post">Bu ekip bitti. Sohbeti okuyabilirsin ama yazamazsın.</string>
+    <string name="srv_chat_write_something">Göndermek için bir şey yaz.</string>
+    <string name="srv_chat_no_links">Ekip sohbetinde bağlantı gönderilemez. Web adresini kaldırıp tekrar dene.</string>
+    <string name="srv_chat_members_only_delete">Ekip sohbetinde sadece üyeler mesaj silebilir.</string>
+    <string name="srv_chat_delete_own_only">Sadece kendi mesajlarını silebilirsin.</string>
+    <string name="srv_chat_message_id_taken">Bu mesaj kimliği zaten kullanılmış. Yeni bir kimlikle gönder.</string>
+    <string name="srv_chat_no_reply_target">Yanıtladığın mesaj bulunamadı.</string>
+    <string name="srv_chat_limit_messages">Bugünlük mesaj hakkın bitti. Gece yarısından sonra yenilenir.</string>
+    <string name="srv_chat_limit_pictures">Bugünlük görsel hakkın bitti. Gece yarısından sonra yenilenir.</string>
+    <plurals name="srv_chat_too_many_mentions">
+        <item quantity="one">Bir mesajda en fazla %1$d kişi veya uygulamadan bahsedebilirsin.</item>
+        <item quantity="other">Bir mesajda en fazla %1$d kişi veya uygulamadan bahsedebilirsin.</item>
+    </plurals>
+    <string name="srv_chat_rules_version">Kabul edilecek kuralların sürümü: %1$d.</string>
+    <plurals name="srv_chat_too_long">
+        <item quantity="one">Mesaj çok uzun. Sınır %1$d karakter.</item>
+        <item quantity="other">Mesaj çok uzun. Sınır %1$d karakter.</item>
+    </plurals>
+
+    <!-- ===== In place of a quoted message that is hidden. ===== -->
+    <string name="srv_chat_hidden_reply">Gizlendi</string>
+
+    <!-- ===== Lines the crew bot posts in the chat. ===== -->
+    <string name="srv_chat_bot_cancelled">TestTrack yönetimi bu ekibi durdurdu. Sohbet artık salt okunur.</string>
+    <string name="srv_chat_bot_ended">Tur bitti. Sohbet artık salt okunur.</string>
+    <plurals name="srv_chat_bot_ended_deletes">
+        <item quantity="one">Tur bitti. Sohbet artık salt okunur ve %1$d gün sonra silinecek.</item>
+        <item quantity="other">Tur bitti. Sohbet artık salt okunur ve %1$d gün sonra silinecek.</item>
+    </plurals>
+    <string name="srv_chat_bot_app_out">%1$s turdan çıktı.</string>
+    <string name="srv_chat_bot_app_left">%1$s ekipten ayrıldı.</string>
+    <string name="srv_chat_bot_app_joined_run">%1$s tura katıldı.</string>
+    <!-- %1$s is the app, %2$d how many apps are in, %3$d how many the crew takes. -->
+    <plurals name="srv_chat_bot_app_joined">
+        <item quantity="one">%1$s katıldı. Ekipte %2$d/%3$d uygulama var.</item>
+        <item quantity="other">%1$s katıldı. Ekipte %2$d/%3$d uygulama var.</item>
+    </plurals>
+    <!-- %1$s is the crew. -->
+    <string name="srv_chat_bot_started">%1$s ekibi doldu. 1. gün, herkesin kendi saatiyle gece yarısı başlıyor.</string>
+    <string name="srv_chat_bot_first_night">1. gün başladı. Listendeki her uygulamayı günde bir kez aç.</string>
+    <!-- %1$d is tonight's number, %2$d how many nights the run has. -->
+    <string name="srv_chat_bot_halfway">Yarıladık: gün %1$d/%2$d.</string>
+    <string name="srv_chat_bot_last_night">Turun son günü. Her uygulamayı bir kez daha aç.</string>
+
+    <!-- ===== Inside a crew: visits, updates, feedback, votes. ===== -->
+    <string name="srv_crew_not_found">Ekip bulunamadı.</string>
+    <string name="srv_crew_gone">Bu ekip artık yok.</string>
+    <string name="srv_crew_members_only_see">Ekibin içini sadece üyeleri görebilir.</string>
+    <string name="srv_crew_no_record">Geçmişinde bu ekip yok.</string>
+    <string name="srv_crew_perfect_only">Tix\'in geri gelmesi için ekip bitmiş ve turun kusursuz olmalı.</string>
+    <string name="srv_crew_price_already_paid_back">Yerin için ödediğin tix, ekip kapanınca geri verildi.</string>
+    <string name="srv_crew_already_claimed">Bunu zaten aldın.</string>
+    <string name="srv_crew_finished_apps_only">Bu soru sadece bir ekibi tamamlayan uygulamalar için.</string>
+    <string name="srv_crew_already_answered">Bunu zaten yanıtladın.</string>
+    <string name="srv_crew_answer_time_passed">Yanıt süresi doldu.</string>
+    <string name="srv_crew_update_owner_only">Güncellemeyi ekibe sadece uygulamanın sahibi haber verebilir.</string>
+    <string name="srv_crew_app_not_in_run">Bu uygulama turda değil.</string>
+    <string name="srv_crew_run_over">Bu ekibin turu bitti.</string>
+    <string name="srv_crew_update_not_from_play">Önce yeni sürümü bu telefona Google Play\'den yükle. Android Studio\'dan veya dosyadan alınan kopya sayılmaz.</string>
+    <string name="srv_crew_update_already_has">Ekipte bu sürüm zaten var. Önce Play\'den daha yeni bir sürüm yükle.</string>
+    <string name="srv_crew_members_only_feedback">Ekipteki uygulamalara sadece üyeler geri bildirim gönderir.</string>
+    <string name="srv_crew_feedback_own_app">Kendi uygulamana geri bildirim gönderemezsin.</string>
+    <string name="srv_crew_app_not_part_of_run">Bu uygulama bu turda yok.</string>
+    <string name="srv_crew_down_owner_only">Uygulamayı sadece sahibi çalışmıyor diye işaretleyebilir.</string>
+    <string name="srv_crew_app_not_in_a_run">Bu uygulama bir turda değil.</string>
+    <string name="srv_crew_run_not_started_or_over">Turun henüz başlamadı ya da bitti.</string>
+    <string name="srv_crew_report_say_what">Sorunun ne olduğunu, uygulamanın sahibinin anlayacağı bir cümleyle yaz.</string>
+    <string name="srv_crew_finished">Bu ekip bitti.</string>
+    <string name="srv_crew_seat_decided">Bu uygulama için karar zaten verildi.</string>
+    <string name="srv_crew_vote_own_app">Kendi uygulamana oy veremezsin.</string>
+    <string name="srv_crew_vote_members_only">Ekipteki uygulamalara sadece üyeler oy verir.</string>
+    <string name="srv_crew_vote_own_first">Önce kendi uygulaman ekibe kabul edilmeli. Kurulumunun çalıştığını bu kontrol gösterir.</string>
+    <string name="srv_crew_vote_already">Bu uygulama için zaten yanıt verdin.</string>
+    <string name="srv_crew_not_filling">Bu ekip artık yeni uygulama almıyor.</string>
+    <string name="srv_crew_needs_two_apps">Turun başlaması için kontrolden geçmiş en az iki uygulama gerekir.</string>
+    <string name="srv_crew_not_started_for_you">Bu ekibin turu senin için henüz başlamadı.</string>
+    <string name="srv_crew_this_run_over">Bu tur bitti.</string>
+    <string name="srv_crew_details_deleted">Bu ekibin ayrıntıları ekip bitince silindi.</string>
+    <string name="srv_crew_members_only_test">Ekipteki uygulamaları sadece üyeler test eder.</string>
+    <string name="srv_crew_not_running">Bu ekibin süren bir turu yok.</string>
+    <string name="srv_crew_app_not_here">Bu uygulama bu ekipte değil.</string>
+    <string name="srv_crew_own_app_tonight">Kendi uygulaman bugün açacakların arasında değil.</string>
+    <plurals name="srv_crew_update_first">
+        <item quantity="one">Önce %1$s uygulamasını Google Play\'den güncelle. Güncelleme çıktıktan %2$d saat sonra eski sürüm sayılmaz oldu.</item>
+        <item quantity="other">Önce %1$s uygulamasını Google Play\'den güncelle. Güncelleme çıktıktan %2$d saat sonra eski sürüm sayılmaz oldu.</item>
+    </plurals>
+    <plurals name="srv_crew_down_limit">
+        <item quantity="one">Bir uygulama turda en fazla %1$d gün çalışmıyor diye işaretlenebilir. Bu hakkın bitti.</item>
+        <item quantity="other">Bir uygulama turda en fazla %1$d gün çalışmıyor diye işaretlenebilir. Bu hakkın bitti.</item>
+    </plurals>
+    <!-- %2$d is the number of a night of the run. -->
+    <string name="srv_crew_feedback_needed">Önce %1$s için Play\'de özel geri bildirim gönder. Bu uygulamayla %2$d. gününden itibaren onu açman ancak geri bildirimden sonra sayılır.</string>
+    <string name="srv_crew_finished_apps_stay">%1$s ekibi bitti, uygulamaları olduğu gibi kalır.</string>
+    <plurals name="srv_crew_stay_seconds">
+        <item quantity="one">Sayılması için uygulamada %1$d saniye kal.</item>
+        <item quantity="other">Sayılması için uygulamada %1$d saniye kal.</item>
+    </plurals>
+
+    <!-- ===== Circle, the feed. ===== -->
+    <string name="srv_feed_bad_page_marker">Liste kaldığı yerden devam edemedi. Baştan yükle.</string>
+    <string name="srv_feed_page_marker_no_seed">Liste kaldığı yerden devam edemedi. Baştan yükle.</string>
+
+    <!-- ===== The testers group check. ===== -->
+    <string name="srv_group_check_failed_retry">Grupta olup olmadığın kontrol edilemedi. Birazdan tekrar dene.</string>
+    <string name="srv_group_check_failed">Grup üyeliğin kontrol edilemedi.</string>
+    <string name="srv_group_not_configured">Grup kontrolü henüz ayarlanmadı.</string>
+    <string name="srv_group_list_unreadable">Grup listesi okunamadı.</string>
+    <string name="srv_group_check_timeout">Grup üyeliğin zamanında kontrol edilemedi.</string>
+    <string name="srv_group_own_only">Sadece kendi grup üyeliğini yönetebilirsin.</string>
+
+    <!-- ===== Too many requests. ===== -->
+    <string name="srv_limit_reading">Kısa sürede çok fazla sayfa açtın. Giriş yap ya da birazdan tekrar dene.</string>
+    <string name="srv_limit_sign_in">Çok fazla giriş denemesi oldu. Birazdan tekrar dene.</string>
+    <string name="srv_limit_play">Son bir saatte Google Play\'de çok fazla uygulama aradın. Birazdan tekrar dene.</string>
+    <string name="srv_limit_upload">Son bir saatte çok fazla görsel gönderdin. Birazdan tekrar dene.</string>
+    <string name="srv_limit_visit">Son bir saatte çok fazla ziyaret gönderdin. Birazdan tekrar dene.</string>
+    <string name="srv_limit_private_invite">Son bir saatte çok fazla kişiyi davet ettin. Birazdan tekrar dene.</string>
+    <string name="srv_limit_private_invite_day">Bugün çok fazla kişiyi davet ettin. Yarın tekrar dene.</string>
+    <string name="srv_limit_install_report_day">Bugün çok fazla uygulama için sorun bildirdin. Yarın tekrar dene.</string>
+    <string name="srv_limit_changes">Son bir saatte çok fazla değişiklik yaptın. Birazdan tekrar dene.</string>
+
+    <!-- ===== Names the server gives where there is nobody's own. ===== -->
+    <string name="srv_name_deleted_account">Silinmiş hesap</string>
+    <!-- Stands where a name would: a developer with no name. -->
+    <string name="srv_name_developer">Bir geliştirici</string>
+    <!-- The name the crew's automatic messages are posted under. -->
+    <string name="srv_name_crew_bot">Ekip botu</string>
+    <!-- Stand in a chat mention for a person the reader hid, after the @: "@member", "@app". -->
+    <string name="srv_name_hidden_member">üye</string>
+    <string name="srv_name_hidden_app">uygulama</string>
+
+    <!-- ===== Looking an app up on Google Play. ===== -->
+    <string name="srv_play_no_such_package">Play\'de bu paket adıyla bir uygulama yok. Adı kontrol et ya da henüz herkese açık değilse Kapalı testte\'yi seç.</string>
+    <string name="srv_play_closed_lookup_not_set_up">Kapalı testteki uygulamaları arama henüz hazır değil.</string>
+    <string name="srv_play_no_answer">Play bu uygulama için yanıt vermedi. Birazdan tekrar dene.</string>
+    <string name="srv_play_unreachable">Şu an Play\'e ulaşamadık. Birazdan tekrar dene.</string>
+    <string name="srv_play_lookup_failed">Bu uygulamaya şu an bakamadık.</string>
+    <string name="srv_play_signing_in_again">Play kontrolümüz yeniden giriş yapıyor. Birkaç dakika sonra tekrar dene.</string>
+    <string name="srv_play_listing_not_visible">Play bu uygulamayı bize göstermiyor. Testçi grubumuzu (%1$s) kapalı test kanalına ekle, o kanalda bir sürüm yayınladığından emin ol, sonra tekrar dene.</string>
+</resources>

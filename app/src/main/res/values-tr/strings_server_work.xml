@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the server says about feedback requests, private testers, reports, reviews, seats,
+     pictures and volunteers: error snacks and lines on cards. Keys start with srv_. -->
+<resources>
+
+    <!-- ===== Feedback requests (Circle). ===== -->
+    <string name="srv_post_gone">Bu istek artık yok.</string>
+    <string name="srv_post_full_of_reviews">Bu istek, istediği kadar geri bildirim aldı.</string>
+    <string name="srv_post_paused_unlisted">Testçiler bu uygulamayı yükleyemedi, geliştiricisi düzeltene kadar durduruldu.</string>
+    <string name="srv_post_you_reported_wait">Bu uygulamanın yüklenmediğini bildirdin. Geliştiricisi düzeltip yeniden açana kadar bekliyor.</string>
+    <string name="srv_post_not_yours">Bu istek senin değil.</string>
+    <string name="srv_post_question_too_long">Sorunu 200 karakterden kısa tut.</string>
+    <string name="srv_post_which_app">Hangi uygulama? Yüklendiğini kontrol edebilmemiz için paket adı gerekiyor.</string>
+    <string name="srv_post_already_closed">Bu istek zaten kapalı.</string>
+    <string name="srv_post_request_already_open">Bu uygulamanın zaten açık bir geri bildirim isteği var. Bitmesini bekle ya da önce onu kapat.</string>
+    <string name="srv_post_request_id_reused">Bu istek kimliği başka bir geri bildirim isteğine ait.</string>
+    <string name="srv_post_choose_feedback_kind">Yıldız, yazılı veya ayrıntılı geri bildirimden birini seç.</string>
+    <string name="srv_post_ready_needs_detailed">Hazır yorumlar sadece ayrıntılı geri bildirimle kullanılır.</string>
+    <string name="srv_post_ready_must_differ">Her hazır yorum birbirinden farklı olmalı.</string>
+    <string name="srv_post_already_on_feed">Bu istek zaten Circle\'da.</string>
+    <string name="srv_post_request_closed">Bu istek kapandı.</string>
+    <string name="srv_post_nothing_to_fix">Bu istekte düzeltilecek bir şey yok.</string>
+    <plurals name="srv_post_reward_range">
+        <item quantity="one">Her geri bildirimin ücreti %1$d ile %2$d tix arasında olmalı.</item>
+        <item quantity="other">Her geri bildirimin ücreti %1$d ile %2$d tix arasında olmalı.</item>
+    </plurals>
+    <plurals name="srv_post_reviews_range">
+        <item quantity="one">%1$d ile %2$d arasında bir geri bildirim sayısı seç.</item>
+        <item quantity="other">%1$d ile %2$d arasında bir geri bildirim sayısı seç.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_stars">
+        <item quantity="one">Yıldız puanının ücreti en az %1$d tix.</item>
+        <item quantity="other">Yıldız puanının ücreti en az %1$d tix.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_written">
+        <item quantity="one">Yazılı geri bildirimin ücreti en az %1$d tix.</item>
+        <item quantity="other">Yazılı geri bildirimin ücreti en az %1$d tix.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_detailed">
+        <item quantity="one">Ayrıntılı geri bildirimin ücreti en az %1$d tix.</item>
+        <item quantity="other">Ayrıntılı geri bildirimin ücreti en az %1$d tix.</item>
+    </plurals>
+    <string name="srv_post_ready_too_many">En fazla %1$d hazır yorum yaz, her geri bildirim için bir tane.</string>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <string name="srv_post_ready_repeats">Hazır yorum %1$d kendini tekrarlıyor. Gerçek bir yorum gibi yaz.</string>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <plurals name="srv_post_ready_too_short">
+        <item quantity="one">Hazır yorum %1$d en az %2$d karakter olmalı.</item>
+        <item quantity="other">Hazır yorum %1$d en az %2$d karakter olmalı.</item>
+    </plurals>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <plurals name="srv_post_ready_too_long">
+        <item quantity="one">Hazır yorum %1$d için sınır %2$d karakter. Kısalt.</item>
+        <item quantity="other">Hazır yorum %1$d için sınır %2$d karakter. Kısalt.</item>
+    </plurals>
+
+    <!-- ===== Private testers. ===== -->
+    <string name="srv_private_owner_only">Testçileri sadece uygulamanın sahibi davet edebilir.</string>
+    <string name="srv_private_run_not_begun">Tur henüz başlamadı. Başlayınca testçi davet edebilirsin.</string>
+    <string name="srv_private_no_account">Bu e-postayla açılmış bir TestTrack hesabı yok.</string>
+    <string name="srv_private_own_account">Bu senin kendi hesabın.</string>
+    <string name="srv_private_already_testing">Bu kişi zaten bu ekipte test ediyor.</string>
+    <string name="srv_private_declined_before">Davetini reddetti, bu turda tekrar davet edemezsin.</string>
+    <string name="srv_private_no_ask">Davet bulunamadı.</string>
+    <string name="srv_private_remove_asker_only">Testçiyi sadece davet eden kişi kaldırabilir.</string>
+    <string name="srv_private_ask_over">Bu davet artık geçerli değil.</string>
+    <string name="srv_private_ask_not_yours">Bu davet sana gelmedi, yanıtlayamazsın.</string>
+    <string name="srv_private_ask_over_app_left">Bu davet artık geçerli değil: uygulama turdan çıktı.</string>
+    <string name="srv_private_already_said_yes">Daveti zaten kabul ettin. İstemiyorsan testi bırak.</string>
+    <string name="srv_private_answer_first">Önce daveti yanıtla: kabul et ya da reddet.</string>
+    <string name="srv_private_visit_not_yours">Bu davet sana ait değil.</string>
+    <string name="srv_private_accept_first">Önce daveti kabul et.</string>
+    <string name="srv_private_results_owner_only">Testin nasıl gittiğini sadece uygulamanın sahibi görür.</string>
+
+    <!-- ===== Why somebody stopped testing privately: a short line under their name. ===== -->
+    <string name="srv_private_end_removed_by_owner">Uygulamanın sahibi kaldırdı.</string>
+    <string name="srv_private_end_left">Testi bıraktı.</string>
+    <string name="srv_private_end_app_changed_hands">Uygulama başka birine geçti.</string>
+    <string name="srv_private_end_crew_over">Ekip bitti.</string>
+    <string name="srv_private_end_app_out">Uygulama turdan çıkarıldı.</string>
+    <string name="srv_private_end_joined_volunteer">Ekibe gönüllü olarak katıldı.</string>
+    <string name="srv_private_end_account_deleted">Hesabı silindi.</string>
+    <string name="srv_private_end_owner_left">Uygulamanın sahibi TestTrack\'ten ayrıldı.</string>
+
+    <!-- ===== Why an app or a volunteer was taken out: a short line on their card. ===== -->
+    <string name="srv_reason_account_deleted">Hesap silindi</string>
+    <string name="srv_reason_seat_removed">TestTrack yönetimi çıkardı.</string>
+    <!-- The team's answer to an appeal, where it wrote nothing of its own. -->
+    <string name="srv_reason_appeal_refused">TestTrack yönetimi inceledi, uygulama turun dışında kalıyor.</string>
+    <string name="srv_reason_volunteer_removed">Bu, yönetimin kararıydı.</string>
+
+    <!-- ===== Reporting an app. ===== -->
+    <string name="srv_report_pick_reason">Listedeki nedenlerden birini seç.</string>
+    <string name="srv_report_own_app">Kendi uygulaman için sorun bildiremezsin.</string>
+    <string name="srv_report_say_what_developer">Sorunun ne olduğunu, geliştiricinin anlayacağı bir cümleyle yaz.</string>
+    <string name="srv_report_already">Bu uygulama için zaten sorun bildirdin.</string>
+    <string name="srv_report_already_twice">Bu uygulama için zaten iki kez sorun bildirdin.</string>
+    <string name="srv_report_only_while_reviewing">Sadece geri bildirim yazmak için üstlendiğin uygulamalarda sorun bildirebilirsin. Önce uygulamayı üstlen, yüklenmezse bildir.</string>
+    <string name="srv_report_night_over">Bu bildirim geçmiş bir gün içindi, bu yüzden kalır.</string>
+    <string name="srv_report_nobody_own_app">Kimse kendi uygulaması için sorun bildiremez.</string>
+    <string name="srv_report_crew_finished">Bu ekip bitti, bildirimleri kalır.</string>
+    <string name="srv_report_none_to_withdraw">Bu uygulama için geri alacağın bir bildirim yok.</string>
+    <string name="srv_report_app_left_stays">Bu uygulama artık ekipte değil, bildirim kalır.</string>
+    <string name="srv_report_near_midnight">Gece yarısına çok az kaldı. Gün sayıldıktan sonra tekrar dene.</string>
+    <string name="srv_report_whole_run">Bu bildirim tüm turu kapsıyor, bu yüzden kalır.</string>
+    <string name="srv_report_your_nights_done_stays">Bu ekipteki günlerin tamamlandı, bildirim kalır.</string>
+    <string name="srv_report_night_counted_stays">O gün zaten sayıldı, bildirim kalır.</string>
+    <string name="srv_report_installed_report_at_night">Yüklendiğini söyledin. Turun başlayınca çalışmazsa o gün bildir.</string>
+    <string name="srv_report_already_that_one">Bu uygulama için zaten sorun bildirdin.</string>
+    <string name="srv_report_already_again_at_night">Bu uygulama için zaten sorun bildirdin. Turun başladığında hâlâ çalışmıyorsa o gün bildir.</string>
+    <string name="srv_report_your_nights_done">Bu ekipteki günlerin tamamlandı.</string>
+    <string name="srv_report_already_tonight">Bu uygulama için bugün zaten sorun bildirdin.</string>
+    <string name="srv_report_members_only">Ekipteki uygulamalar için sadece üyeler sorun bildirebilir.</string>
+    <string name="srv_report_after_first_night">İlk günün başlayınca sorun bildirebilirsin.</string>
+    <string name="srv_report_night_counted">O gün zaten sayıldı.</string>
+    <plurals name="srv_report_note_too_long">
+        <item quantity="one">Not için sınır %1$d karakter. Kısalt.</item>
+        <item quantity="other">Not için sınır %1$d karakter. Kısalt.</item>
+    </plurals>
+
+    <!-- ===== Any request. ===== -->
+    <string name="srv_request_check_input">Girdiğin bilgileri kontrol et.</string>
+    <string name="srv_request_too_large">Gönderdiğin veri çok büyük.</string>
+
+    <!-- ===== Reviewing an app. ===== -->
+    <string name="srv_review_not_found">Geri bildirim bulunamadı.</string>
+    <string name="srv_review_own_app">Kendi uygulamana geri bildirim yazamazsın.</string>
+    <string name="srv_review_update_for_written">Bu istek yazılı geri bildirim istiyor. Üstlenmek için TestTrack\'i güncelle.</string>
+    <string name="srv_review_phone_unknown">Android bu telefonun kimliğini vermiyor, bu yüzden buradan yazılan geri bildirim sayılamaz.</string>
+    <string name="srv_review_phone_already">Bu telefondan o uygulamaya zaten geri bildirim yazılmış.</string>
+    <string name="srv_review_already_earlier">Bu uygulamaya önceki bir istekte zaten geri bildirim yazdın.</string>
+    <string name="srv_review_phone_owns_app">Bu uygulama, bu telefonun sahibine ait.</string>
+    <string name="srv_review_full_right_now">Şu an dolu. Bir saat içinde yer açılabilir, sonra tekrar dene.</string>
+    <string name="srv_review_started_twice">Bunu iki kez başlatıp yüklemedin. Yarın tekrar dene ya da başka bir uygulama seç.</string>
+    <string name="srv_review_ended_before_install">Uygulama yüklenmeden süre bitti. Circle\'dan yeniden başlat.</string>
+    <string name="srv_review_step_behind">Bu adımı zaten geçtin.</string>
+    <string name="srv_review_last_slot_taken">Yüklemen bize ulaşmadan son yeri başkası aldı. Başka bir uygulama seç. Bu, listenden kendiliğinden çıkar.</string>
+    <string name="srv_review_already_taken">Bunu zaten üstlendin.</string>
+    <string name="srv_review_join_group_first">Önce testçi grubuna katıl. Kapalı testteki uygulamayı sadece grup üyeleri yükleyebilir.</string>
+    <string name="srv_review_every_slot_taken">Bu istekte tüm yerler dolu.</string>
+    <string name="srv_review_not_yours">Bu geri bildirim senin değil.</string>
+    <string name="srv_review_nothing_to_answer">Burada itiraz edilecek bir şey yok.</string>
+    <string name="srv_review_answered_once">Zaten itiraz ettin. Sadece bir kez itiraz edebilirsin.</string>
+    <string name="srv_review_team_decided">TestTrack yönetimi bunun kararını zaten verdi.</string>
+    <string name="srv_review_answer_time_over">İtiraz süresi doldu.</string>
+    <string name="srv_review_answer_empty">İtirazını yaz, ekran görüntüsü ekle ya da ikisini birden yap.</string>
+    <string name="srv_review_reviewer_gone">Bu testçinin hesabı artık yok.</string>
+    <string name="srv_review_install_first">Önce uygulamayı yükle.</string>
+    <string name="srv_review_with_developer">Bu geri bildirim zaten geliştiricide.</string>
+    <string name="srv_review_with_owner">Bu geri bildirim zaten uygulamanın sahibinde.</string>
+    <string name="srv_review_gone">Bu geri bildirim artık yok.</string>
+    <string name="srv_review_private_feedback_for_all">Özel geri bildirim her testçiye açık. Google Play\'de gönder.</string>
+    <string name="srv_review_text_repeats">Metin kendini tekrarlıyor. Google Play\'de yazdığın geri bildirimi yapıştır.</string>
+    <string name="srv_review_not_waiting_on_you">Bu geri bildirim için sıra sende değil.</string>
+    <string name="srv_review_reject_say_what">Sorunun ne olduğunu yaz. Bunu TestTrack yönetimi okur.</string>
+    <string name="srv_review_recheck_once">Zaten bir kez yeni ekran görüntüsü istedin. Şimdi onayla ya da reddet.</string>
+    <string name="srv_review_no_review_box">Play testçiye yorum kutusu göstermedi, bu yüzden Play\'de yok. Onayla ya da reddet.</string>
+    <string name="srv_review_recheck_not_waiting">Bunun için beklenen yeni bir ekran görüntüsü yok.</string>
+    <string name="srv_review_recheck_time_over">Yeni ekran görüntüsü gönderme süresi doldu.</string>
+    <string name="srv_review_recheck_take_new">Google Play\'deki yorumunun şu anki halinin yeni ekran görüntüsünü al.</string>
+    <string name="srv_review_update_asked_instead">Geliştirici yeni ekran görüntüsü istedi. Geri bildiriminin sayfasından gönder.</string>
+    <string name="srv_review_developer_answered">Geliştirici buna zaten yanıt verdi.</string>
+    <string name="srv_review_update_already">Zaten bir güncelleme gönderdin.</string>
+    <string name="srv_review_recheck_already_sent">Geliştirici isteyince zaten yeni bir ekran görüntüsü gönderdin.</string>
+    <string name="srv_review_screenshot_same">Yeni bir ekran görüntüsü al. Bu, öncekiyle aynı.</string>
+    <plurals name="srv_review_too_many_holds">
+        <item quantity="one">Yüklenmeyi bekleyen %1$d uygulaman var. Önce birini yükle, sonra yenisini başlat.</item>
+        <item quantity="other">Yüklenmeyi bekleyen %1$d uygulaman var. Önce birini yükle, sonra yenisini başlat.</item>
+    </plurals>
+    <string name="srv_review_request_closed">Sen yüklemeden geliştirici bu isteği kapattı. Başka bir uygulama seç.</string>
+    <plurals name="srv_review_use_first">
+        <item quantity="one">Önce uygulamayı %1$d dakika kullan.</item>
+        <item quantity="other">Önce uygulamayı %1$d dakika kullan.</item>
+    </plurals>
+    <!-- %1$s is hours ("48 hours"), %2$s minutes ("5 minutes"), %3$d the same minutes as a bare number. -->
+    <string name="srv_review_come_back">İlk %2$s dolduktan %1$s sonra dön ve uygulamayı %3$d dakika daha kullan.</string>
+    <!-- %1$s is hours ("48 hours"), %2$s minutes ("5 minutes"). -->
+    <string name="srv_review_opens_after">Yorum adımı, ilk %2$s dolduktan %1$s sonra açılır.</string>
+    <string name="srv_review_use_another_day">Önce uygulamayı başka bir gün tekrar kullan.</string>
+    <plurals name="srv_review_spend_minutes">
+        <item quantity="one">Önce uygulamada %1$d dakika geçir.</item>
+        <item quantity="other">Önce uygulamada %1$d dakika geçir.</item>
+    </plurals>
+    <string name="srv_review_add_screenshot_review">Google Play\'deki yorumunun ekran görüntüsünü ekle.</string>
+    <string name="srv_review_add_screenshot_feedback">Google Play\'deki geri bildiriminin ekran görüntüsünü ekle.</string>
+    <plurals name="srv_review_text_too_short">
+        <item quantity="one">Google Play\'de yazdığın geri bildirimi yapıştır. En az %1$d karakter olmalı, bu metin %2$d karakter.</item>
+        <item quantity="other">Google Play\'de yazdığın geri bildirimi yapıştır. En az %1$d karakter olmalı, bu metin %2$d karakter.</item>
+    </plurals>
+    <plurals name="srv_review_refuse_short_tix">
+        <item quantity="one">Reddedersen karar çıkana kadar %1$d tix bloke edilir. Sende %2$d tix var.</item>
+        <item quantity="other">Reddedersen karar çıkana kadar %1$d tix bloke edilir. Sende %2$d tix var.</item>
+    </plurals>
+    <plurals name="srv_review_recheck_short_tix">
+        <item quantity="one">Yeni görüntü istersen %1$d tix bloke edilir. Sende %2$d tix var.</item>
+        <item quantity="other">Yeni görüntü istersen %1$d tix bloke edilir. Sende %2$d tix var.</item>
+    </plurals>
+
+    <!-- ===== Why a review was not paid, shown with the review. ===== -->
+    <string name="srv_review_not_found_on_play">Google Play\'de bulunamadı ve zamanında yeni ekran görüntüsü gelmedi.</string>
+
+    <!-- ===== Taking a seat in a crew. ===== -->
+    <string name="srv_seat_confirm_boxes">Uygulamanın tüm ülkelerde kullanılabildiğini ve belirli cihazlarla sınırlı olmadığını onayla.</string>
+    <string name="srv_seat_appeal_run_over">Bu ekibin turu bitti, geri dönülecek bir tur yok.</string>
+    <string name="srv_seat_not_out_of_run">Bu uygulama turdan çıkmış değil.</string>
+    <string name="srv_seat_appeal_owner_only">Geri alınmasını sadece uygulamanın sahibi isteyebilir.</string>
+    <string name="srv_seat_appeal_say_what">Yönetimin karar verebilmesi için ne olduğunu yaz.</string>
+    <string name="srv_seat_appeal_already">Bu uygulamanın geri alınmasını zaten istedin.</string>
+    <string name="srv_seat_app_moving">Bu uygulama başka bir hesaba taşınıyor, şu an ekibe katılamaz.</string>
+    <string name="srv_seat_not_found">Yer bulunamadı.</string>
+    <string name="srv_seat_not_yours">Bu yer senin değil.</string>
+    <string name="srv_seat_moved_crew">Yerin başka bir ekibe taşındı. Yerine yeniden bak.</string>
+    <string name="srv_seat_already_out">Bu uygulama zaten ekipten çıkmış.</string>
+    <string name="srv_seat_crew_full_admin_only">Ekip doldu ve turu belli oldu. Şimdi ayrılmak on dört kişinin iki haftasını boşa çıkarır, bu yüzden seni sadece TestTrack yönetimi çıkarabilir.</string>
+    <string name="srv_seat_phone_unknown">Android bu telefonun kimliğini vermiyor, bu yüzden bu telefonla ekibe katılamazsın.</string>
+    <string name="srv_seat_same_phone">Bu telefonla o ekipte zaten bir yer alınmış. Her telefon bir ekibe tek uygulamayla katılabilir.</string>
+    <string name="srv_seat_app_moved_refresh">Bu uygulama başka bir ekibe taşındı. Sayfayı yenileyip tekrar dene.</string>
+    <string name="srv_seat_app_left_crew">Bu uygulama artık ekipte değil.</string>
+    <string name="srv_seat_waiting_on_answers">Bu uygulama üyelerin yanıtını bekliyor. Sorun bildirmek yerine sende yüklenip yüklenmediğini söyle.</string>
+    <string name="srv_seat_app_not_in_crew">Bu uygulama ekipte değil.</string>
+    <string name="srv_seat_live_app_feedback">Bu uygulama Play\'de yayında. Ekipler Play\'in kapalı testini geçmek için, bunun yerine geri bildirim iste.</string>
+    <string name="srv_seat_app_already_in_crew">Bu uygulama zaten bir ekipte. Bir uygulama aynı anda tek ekipte olabilir, yoksa aynı iki hafta iki kez test edilir ama bir kez sayılır.</string>
+    <string name="srv_seat_app_in_crew_other_account">Bu uygulama başka bir hesapla zaten bir ekipte. Seninse desteğe yaz.</string>
+    <string name="srv_seat_app_public_feedback">Bu uygulama Play\'de zaten herkese açık. Ekipler Play\'in kapalı testini geçmek için, bunun yerine geri bildirim iste.</string>
+    <string name="srv_seat_appeal_waiting">%1$s uygulamasının %2$s ekibine geri alınmasını istedin. TestTrack yönetimi yanıt verince yeni bir yer alabilirsin.</string>
+    <string name="srv_seat_appeal_waiting_unnamed">Uygulamanın ekibine geri alınmasını istedin. TestTrack yönetimi yanıt verince yeni bir yer alabilirsin.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_app">Uygulamanın %1$s ekibine geri alınmasını istedin. TestTrack yönetimi yanıt verince yeni bir yer alabilirsin.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_crew">%1$s uygulamasının ekibine geri alınmasını istedin. TestTrack yönetimi yanıt verince yeni bir yer alabilirsin.</string>
+    <string name="srv_seat_appeal_app_moved">Bu uygulama başka bir hesaba taşındı, bu yüzden %1$s ekibine geri dönemez.</string>
+    <string name="srv_seat_appeal_app_elsewhere">Bu uygulama artık %1$s ekibinde, bu yüzden %2$s ekibine geri dönemez.</string>
+    <string name="srv_seat_appeal_app_elsewhere_unnamed">Bu uygulama artık başka bir ekipte, bu yüzden %1$s ekibine geri dönemez.</string>
+    <plurals name="srv_seat_short_tix">
+        <item quantity="one">Ekipte bir yer %1$d tix, sende %2$d tix var. Circle\'da bir uygulamaya geri bildirim yazarak tix kazan.</item>
+        <item quantity="other">Ekipte bir yer %1$d tix, sende %2$d tix var. Circle\'da bir uygulamaya geri bildirim yazarak tix kazan.</item>
+    </plurals>
+    <string name="srv_seat_not_visible">Play bu uygulamayı testçi grubumuza henüz göstermiyor. Kapalı test kanalına testçi olarak %1$s adresini ekle ve bir sürüm yayınla, sonra tekrar dene.</string>
+    <string name="srv_seat_already_waiting">%1$s ekibinde bekleyen bir uygulaman zaten var. O ekip dolunca yeni bir yer alabilirsin.</string>
+    <string name="srv_seat_already_waiting_unnamed">Bir ekipte bekleyen bir uygulaman zaten var. O ekip dolunca yeni bir yer alabilirsin.</string>
+
+    <!-- ===== Why an app was taken out of a crew: a short line on the owner's card. ===== -->
+    <!-- Both are night numbers: %1$d the night before, %2$d the night itself. -->
+    <string name="srv_seat_out_missed_days">%1$d. ve %2$d. gün kaçırıldı.</string>
+    <string name="srv_seat_out_two_reports">İki üye yükleyemedi.</string>
+    <string name="srv_seat_out_not_checked">Play kontrol edilemeden ekip başladı.</string>
+    <string name="srv_seat_out_app_deleted">Uygulama silindi</string>
+    <string name="srv_seat_out_crew_cancelled">Ekip iptal edildi</string>
+    <string name="srv_seat_out_handed">TestTrack yönetimi başka bir hesaba taşıdı</string>
+
+    <!-- ===== Tix, the app's own credit. The word stays "tix". ===== -->
+    <plurals name="srv_tix_not_enough">
+        <item quantity="one">Bunun için %1$d tix gerekiyor, sende %2$d tix var.</item>
+        <item quantity="other">Bunun için %1$d tix gerekiyor, sende %2$d tix var.</item>
+    </plurals>
+
+    <!-- ===== Sending a picture. ===== -->
+    <string name="srv_upload_too_large">Görsel çok büyük.</string>
+    <string name="srv_upload_icon_unreadable">Bu görsel kullanılamadı. Başka bir tane dene.</string>
+    <string name="srv_upload_photo_unreadable">Bu fotoğraf kullanılamadı. Başka bir tane dene.</string>
+    <string name="srv_upload_image_on_another_review">Bu görsel zaten başka bir geri bildirime eklenmiş.</string>
+    <string name="srv_upload_unreadable_picture">Görsel okunamadı. JPEG, PNG veya WebP gönder.</string>
+    <string name="srv_upload_review_not_yours">Geri bildirime sadece yazan testçi veya onu değerlendiren uygulama sahibi görsel ekleyebilir.</string>
+    <string name="srv_upload_unknown_kind">Bu tür görselleri saklamıyoruz.</string>
+    <string name="srv_upload_wrong_format">JPEG, PNG veya WebP biçiminde bir görsel gönder.</string>
+    <string name="srv_upload_empty">Görsel boş.</string>
+    <string name="srv_upload_storage_full">Şu an yeni görsel kaydedemiyoruz. Seninki daha sonra tekrar gönderilecek.</string>
+    <string name="srv_upload_id_taken">Bu görsel kimliği zaten kullanılmış. Yeni bir kimlikle gönder.</string>
+    <string name="srv_upload_too_many_waiting">Bekleyen çok fazla görselin var. Yenisini göndermeden önce onları tamamla.</string>
+    <string name="srv_upload_daily_limit">Bugün çok fazla görsel gönderdin. Yarın tekrar dene.</string>
+    <string name="srv_upload_say_which_app">Görselin hangi uygulamaya ait olduğunu belirt.</string>
+    <string name="srv_upload_crew_ended">Bu ekip bir süre önce bitti, artık görüntü almıyor.</string>
+    <string name="srv_upload_not_arrived">Görsel bize ulaşmadı. Tekrar gönder.</string>
+    <string name="srv_upload_choose_own">Kendi gönderdiğin bir görseli seç.</string>
+    <string name="srv_upload_other_purpose">Bu görsel başka bir şey için gönderilmişti.</string>
+    <string name="srv_upload_other_crew">Bu görüntü başka bir ekipte alınmış.</string>
+    <string name="srv_upload_no_file">Dosya bulunamadı.</string>
+    <string name="srv_upload_file_gone">Bu dosya artık sunucuda yok.</string>
+    <string name="srv_upload_file_not_yours">Bu dosyayı görme iznin yok.</string>
+    <string name="srv_upload_members_only_see">Ekibin görüntülerini sadece üyeleri görür.</string>
+    <string name="srv_upload_pictures_gone">Bu ekip bir süre önce bitti, görüntüleri silindi.</string>
+    <string name="srv_upload_night_no_picture">O güne görüntü eklenemez.</string>
+    <string name="srv_upload_open_app_first">Önce uygulamayı aç. Görüntüsü o ziyaretle birlikte gönderilir.</string>
+    <string name="srv_upload_picture_already_attached">Bu görsel zaten başka bir yere eklenmiş.</string>
+
+    <!-- ===== Volunteering in a crew. ===== -->
+    <string name="srv_volunteer_phone_unknown">Android bu telefonun kimliğini vermiyor, bu yüzden bu telefonla gönüllü olamazsın.</string>
+    <string name="srv_volunteer_not_started">Bu ekip henüz başlamadı. Gönüllüler ilk gün başladıktan sonra katılır.</string>
+    <string name="srv_volunteer_too_late">Bu ekip son gününde, katılmak için artık geç.</string>
+    <string name="srv_volunteer_has_seat">Bu ekipte kendi uygulamanla yer aldın, bu yüzden burada gönüllü olamazsın.</string>
+    <string name="srv_volunteer_same_phone">Bu telefonla o ekipte zaten bir yer alınmış. Her telefon bir ekipte tek yer alabilir.</string>
+    <string name="srv_volunteer_no_room">Bu ekipte şu an gönüllü yeri yok.</string>
+    <string name="srv_volunteer_no_place">Gönüllü yeri bulunamadı.</string>
+    <string name="srv_volunteer_not_active">Artık bu ekipte gönüllü değilsin.</string>
+    <string name="srv_volunteer_just_joined_this">Sen veya bu telefon az önce bu ekibe gönüllü olarak katıldı.</string>
+    <string name="srv_volunteer_just_joined_another">Sen veya bu telefon az önce başka bir ekibe gönüllü olarak katıldı.</string>
+    <string name="srv_volunteer_already_in_crew">Bu ekipte zaten gönüllüsün.</string>
+    <string name="srv_volunteer_gone_left">Bu ekipten ayrıldın, burada tekrar gönüllü olamazsın.</string>
+    <string name="srv_volunteer_gone_out">Bu ekipten çıkarıldın, burada tekrar gönüllü olamazsın.</string>
+    <string name="srv_volunteer_gone_released">Bu ekipteki yerin kapandı, tekrar alınamaz.</string>
+    <string name="srv_volunteer_gone_removed">TestTrack yönetimi seni bu ekipten çıkardı, geri dönemezsin.</string>
+    <string name="srv_volunteer_gone_done">Bu ekipte zaten gönüllü oldun.</string>
+    <string name="srv_volunteer_already_other">Zaten %1$s ekibinde gönüllüsün. Önce o ekibi bitir ya da ayrıl.</string>
+    <string name="srv_volunteer_already_other_unnamed">Zaten başka bir ekipte gönüllüsün. Önce o ekibi bitir ya da ayrıl.</string>
+    <string name="srv_volunteer_already_one_unnamed">Zaten bir ekipte gönüllüsün. Önce o ekibi bitir ya da ayrıl.</string>
+    <plurals name="srv_volunteer_account_full">
+        <item quantity="one">Aynı anda en fazla %1$d ekipte gönüllü olabilirsin. Önce birini bitir ya da ayrıl.</item>
+        <item quantity="other">Aynı anda en fazla %1$d ekipte gönüllü olabilirsin. Önce birini bitir ya da ayrıl.</item>
+    </plurals>
+    <plurals name="srv_volunteer_phone_full">
+        <item quantity="one">Bu telefonla zaten %1$d ekipte gönüllü olunmuş. Önce birini bitir ya da ayrıl.</item>
+        <item quantity="other">Bu telefonla zaten %1$d ekipte gönüllü olunmuş. Önce birini bitir ya da ayrıl.</item>
+    </plurals>
+
+    <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
+    <string name="srv_volunteer_end_app_back">Bir uygulama tura geri döndü.</string>
+    <string name="srv_volunteer_end_missed_night">%1$d. gün kaçırıldı.</string>
+</resources>
