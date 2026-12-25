@@ -34,8 +34,11 @@ fr = ["fr-FR"]
 ru = ["ru-RU"]
 es-419 = ["es-419"]
 bn = ["bn-BD"]
-# UK and India English listing (title "Get 12 Testers: TestTrack"), live on the owner's go 2026-12-08.
-en-gb-in = ["en-GB", "en-IN"]
+# UK and India test one search phrase each against en-US (docs/aso-low-competition-2026-12.md).
+en-gb = ["en-GB"]
+en-in = ["en-IN"]
+vi = ["vi"]
+id = ["id"]
 
 [store.details]
 defaultLanguage = "en-US"

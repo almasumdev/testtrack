@@ -1,17 +1,17 @@
-# English Play listing for en-GB and en-IN
+# English Play listing for en-GB
 
-Same text as en-US except the title. Not applied yet. See docs/aso-plan-2026-11.md, "Next text round (week 5)".
+Tests the phrase "tester exchange" against en-US. Plan: docs/aso-low-competition-2026-12.md.
 
 ## Title
 
 ```
-Get 12 Testers: TestTrack
+12 Tester Exchange: TestTrack
 ```
 
 ## Short description
 
 ```
-Get 12 testers for your app in a free closed testing community of developers.
+Free tester exchange for closed testing: test apps and get 12 testers for yours.
 ```
 
 ## Full description
@@ -19,7 +19,7 @@ Get 12 testers for your app in a free closed testing community of developers.
 ```
 Need 12 testers for 14 days? TestTrack is a free closed testing community where Android developers test each other's apps every day. Get 12 testers who really open your app, and honest feedback from people who build apps too.
 
-On a new personal developer account, Google Play asks for a closed test with at least 12 testers, opted in for 14 days in a row, before you can apply for production access. (It used to be 20 testers.) Finding twelve people is hard. Keeping them opening your app on day nine is harder. TestTrack works because it is a closed testing community of people in your position: they need testers too.
+On a new personal developer account, Google Play asks for a closed test with at least 12 testers, opted in for 14 days in a row, before you can apply for production access. (It used to be 20 testers.) Finding twelve people is hard. Keeping them opening your app on day nine is harder. TestTrack is a tester exchange: a closed testing community of people in your position, who need testers too.
 
 HOW A CREW WORKS
 
