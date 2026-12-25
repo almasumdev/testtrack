@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Copy
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
 
@@ -122,12 +124,16 @@ internal fun SignInFields(
     also: String,
     onAlso: (String) -> Unit,
 ) {
-    TwoChoice("Does your app need a sign-in?", "No sign-in", "Needs a sign-in", !needed) { onNeeded(!it) }
+    TwoChoice(
+        tr(R.string.seat_signin_question),
+        tr(R.string.seat_signin_no),
+        tr(R.string.seat_signin_yes),
+        !needed,
+    ) { onNeeded(!it) }
     if (!needed) return
     Spacer(Modifier.height(8.dp))
     Text(
-        "A test account the crew can use, as Play Console's App access asks for. Fourteen testers " +
-            "see it, so never your own.",
+        tr(R.string.seat_signin_why),
         style = TextStyles.SmallBody,
         color = Tt.colors.text2,
     )
@@ -148,7 +154,7 @@ private fun SeatSignInFields(
     OutlinedField(
         value = username,
         onValueChange = { onUsername(it.take(SIGN_IN_USER_MAX)) },
-        label = "Username, email or phone",
+        label = tr(R.string.seat_signin_user_field),
         placeholder = "test@example.com",
         keyboardType = KeyboardType.Email,
         imeAction = ImeAction.Next,
@@ -157,8 +163,8 @@ private fun SeatSignInFields(
     OutlinedField(
         value = password,
         onValueChange = { onPassword(it.take(SIGN_IN_PASS_MAX)) },
-        label = "Password",
-        placeholder = "The test account's password",
+        label = tr(R.string.seat_signin_password),
+        placeholder = tr(R.string.seat_signin_password_hint),
         password = true,
         imeAction = ImeAction.Next,
     )
@@ -166,8 +172,8 @@ private fun SeatSignInFields(
     OutlinedField(
         value = also,
         onValueChange = { onAlso(it.take(SIGN_IN_ALSO_MAX)) },
-        label = "Anything else needed (optional)",
-        placeholder = "A one-time code, or which screen to skip",
+        label = tr(R.string.seat_signin_also),
+        placeholder = tr(R.string.seat_signin_also_hint),
         singleLine = false,
         minLines = 3,
         maxLines = 6,
@@ -194,8 +200,12 @@ internal fun SignInDetails(
         return
     }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        if (signIn.username.isNotEmpty()) CopyRow("Username", signIn.username)
-        if (signIn.password.isNotEmpty()) CopyRow("Password", signIn.password)
+        if (signIn.username.isNotEmpty()) {
+            CopyRow(tr(R.string.seat_signin_username), tr(R.string.seat_signin_copy_username), signIn.username)
+        }
+        if (signIn.password.isNotEmpty()) {
+            CopyRow(tr(R.string.seat_signin_password), tr(R.string.seat_signin_copy_password), signIn.password)
+        }
         if (signIn.also.isNotEmpty()) {
             SelectionContainer {
                 Text(
@@ -212,6 +222,8 @@ internal fun SignInDetails(
 @Composable
 private fun CopyRow(
     label: String,
+    /** What the copy button is read out as. */
+    copyLabel: String,
     value: String,
 ) {
     val clipboard = LocalClipboardManager.current
@@ -236,7 +248,7 @@ private fun CopyRow(
         ) {
             Icon(
                 if (copied) Lucide.Check else Lucide.Copy,
-                contentDescription = if (copied) "Copied" else "Copy $label",
+                contentDescription = if (copied) tr(R.string.seat_copied) else copyLabel,
                 modifier = Modifier.size(16.dp),
                 tint = if (copied) Tt.colors.ok else Tt.colors.text3,
             )

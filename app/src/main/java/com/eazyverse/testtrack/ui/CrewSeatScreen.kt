@@ -27,6 +27,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
@@ -147,13 +149,13 @@ internal fun CrewSeatScreen(
         containerColor = Color.Transparent,
         // The navigation route already applies safeDrawingPadding: the bar and the keyboard are cleared.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { PageBar("Take a seat", onBack) },
+        topBar = { PageBar(tr(R.string.seat_page_title), onBack) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
             // The skeleton stands outside the scroll, so it knows the page's height and fills all of it.
             // Offline stands outside the scroll too, so its CenteredState centres it in the space left.
             if (app == null && !loading && apps.offline) {
-                RobotOffline("Couldn't load your app", onRetry = { apps.load(context) }, Modifier.weight(1f).fillMaxWidth())
+                RobotOffline(tr(R.string.seat_page_app_failed), onRetry = { apps.load(context) }, Modifier.weight(1f).fillMaxWidth())
                 return@Column
             }
             if (app == null || details == null) {

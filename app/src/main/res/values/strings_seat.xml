@@ -1,4 +1,460 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- P7: crews open tab, rules, taking a seat. Keys start with seat_. -->
+<!-- P7: crews open tab, rules, taking a seat. Keys start with seat_.
+     A "crew" is a group of 15 developers who test each other's apps. A "seat" is one app's place in a crew.
+     [b]..[/b] is bold, [i] is where a small info icon sits. Keep the markers. -->
 <resources>
+    <!-- Shared by several places on these screens. -->
+    <!-- Button. -->
+    <string name="seat_sign_in">Sign in</string>
+    <!-- Button that starts putting an app into a crew. -->
+    <string name="seat_take_seat">Take a seat</string>
+    <!-- Heading: %1$s is the name of the crew where your app already waits to start. -->
+    <string name="seat_waits_in">Your app waits in %1$s</string>
+    <!-- The same when the crew has no name. -->
+    <string name="seat_waits_in_a_crew">Your app waits in a crew</string>
+    <!-- Warning: the tix balance is too low. -->
+    <string name="seat_not_enough_for_seat">Not enough tix for a seat</string>
+    <!-- Said by a screen reader after something was copied. -->
+    <string name="seat_copied">Copied</string>
+
+    <!-- Open tab, under the crew's name: about when it will start. One short line. -->
+    <string name="seat_estimate_none">No start estimate yet</string>
+    <string name="seat_estimate_tonight">Likely starts tonight</string>
+    <string name="seat_estimate_tomorrow_night">Likely starts tomorrow night</string>
+    <plurals name="seat_estimate_days">
+        <item quantity="one">Likely starts in about %1$d day</item>
+        <item quantity="other">Likely starts in about %1$d days</item>
+    </plurals>
+    <plurals name="seat_estimate_weeks">
+        <item quantity="one">Likely starts in about %1$d week</item>
+        <item quantity="other">Likely starts in about %1$d weeks</item>
+    </plurals>
+    <string name="seat_estimate_month">Likely starts in over a month</string>
+
+    <!-- Open tab, after the crew's name: how many seats are still free. Keep short. -->
+    <string name="seat_seats_none">No seats left</string>
+    <!-- %1$d is the free seats (the number that picks the form), %2$d all seats in a crew. -->
+    <plurals name="seat_seats_left">
+        <item quantity="one">%1$d seat left</item>
+        <item quantity="other">%1$d of %2$d seats left</item>
+    </plurals>
+    <!-- %1$s is "9 of 15 seats left" or similar, shown right after the crew's name on the same line. -->
+    <string name="seat_open_seats_after_name">, %1$s</string>
+
+    <!-- Open tab, the steps still to do before you can join. Each step name is one short line. -->
+    <string name="seat_step_group">Join the testers group</string>
+    <string name="seat_step_app">Add an app in a closed test</string>
+    <!-- The same step on the button, shorter. -->
+    <string name="seat_step_app_next">Add an app</string>
+    <plurals name="seat_step_tix">
+        <item quantity="one">Have %1$d tix</item>
+        <item quantity="other">Have %1$d tix</item>
+    </plurals>
+    <!-- Button. Circle is the app's review feed, where reviews earn tix. -->
+    <string name="seat_step_tix_next">Earn tix in Circle</string>
+    <string name="seat_join_before">Before you can join</string>
+    <plurals name="seat_join_steps">
+        <item quantity="one">%1$d step before you can join</item>
+        <item quantity="other">%1$d steps before you can join</item>
+    </plurals>
+    <!-- A quiet word on the button, ahead of the name of the next step. -->
+    <string name="seat_join_next">Next:</string>
+    <!-- One line under the step being done. -->
+    <string name="seat_join_line_sign_in">Use the Google account you test apps with.</string>
+    <string name="seat_join_line_group">Your account joins it, so you can install the other apps in your crew from Play.</string>
+    <string name="seat_join_line_app">Add the app you want tested, from your phone or from Play. It has to be in a closed test.</string>
+    <!-- %1$s is the price, such as "100 tix"; %2$d is the tix you have now. -->
+    <string name="seat_join_line_tix">A seat is [b]%1$s[/b]. You have [b]%2$d[/b]. Review apps in Circle to earn the rest.</string>
+
+    <!-- Open tab, the row asking for two Android permissions. Title, line and button, each one line. -->
+    <string name="seat_open_first_night">Before your first night</string>
+    <string name="seat_open_allow_line">Allow usage access and the timer</string>
+    <string name="seat_open_allow">Allow</string>
+
+    <!-- Open tab, the crew card. -->
+    <string name="seat_open_in_crew">You are in this crew</string>
+    <!-- Lobby is the name of the tab with crews waiting to start. -->
+    <string name="seat_open_in_lobby">See it in your Lobby</string>
+    <string name="seat_open_another_later">Take another seat once it is full</string>
+    <string name="seat_open_waiting">Your app is waiting</string>
+    <string name="seat_take_seat_start">Take a seat and start one</string>
+    <!-- In place of a crew's name when none is open. -->
+    <string name="seat_open_no_crew">No crew is filling</string>
+    <string name="seat_open_new_crew">Your seat starts a new one</string>
+
+    <!-- What a seat costs and what comes back. -->
+    <!-- Read out for the info icon. -->
+    <string name="seat_terms_info_alt">Info</string>
+    <plurals name="seat_terms_cost">
+        <item quantity="one">[i]A seat costs [b]%1$d tix[/b]. You get all %1$d back if:</item>
+        <item quantity="other">[i]A seat costs [b]%1$d tix[/b]. You get all %1$d back if:</item>
+    </plurals>
+    <string name="seat_terms_leave">[b]Leave early:[/b] take your app out before the crew is full.</string>
+    <string name="seat_terms_finish">[b]Finish the run:[/b] open every app on your list, every night, until the run ends.</string>
+    <plurals name="seat_terms_start">
+        <item quantity="one">[b]Start:[/b] the run begins at midnight, your local time, once all %1$d app is checked in.</item>
+        <item quantity="other">[b]Start:[/b] the run begins at midnight, your local time, once all %1$d apps are checked in.</item>
+    </plurals>
+
+    <!-- Open tab guide: what a crew is. -->
+    <string name="seat_guide_what">What a crew is</string>
+    <plurals name="seat_guide_developers">
+        <item quantity="one">%1$d developer</item>
+        <item quantity="other">%1$d developers</item>
+    </plurals>
+    <!-- %1$s is "15 developers", %2$s is "14 days". -->
+    <string name="seat_guide_story">[b]%1$s[/b] put their apps in and open each other\'s [b]every day for %2$s[/b]. Everyone gets real testers on real phones.</string>
+    <plurals name="seat_guide_testers">
+        <item quantity="one">%1$d tester</item>
+        <item quantity="other">%1$d testers</item>
+    </plurals>
+    <!-- %1$s is "12 testers", %2$s is "14 days", %3$d is the size of a crew. -->
+    <string name="seat_guide_google">Google asks for %1$s over %2$s before production. A crew is %3$d, so it still counts if a couple drop out.</string>
+
+    <!-- Open tab guide: four steps. Each title and each line under it must fit on one line. -->
+    <string name="seat_guide_how">How it goes</string>
+    <string name="seat_guide_fill">Fill up</string>
+    <!-- %1$d is the size of a crew. -->
+    <string name="seat_guide_fill_line">Wait in the Lobby until all %1$d are in</string>
+    <!-- %1$d is how many other apps are in your crew. -->
+    <string name="seat_guide_install">Install the other %1$d</string>
+    <string name="seat_guide_install_line">From Play, while the crew fills</string>
+    <string name="seat_guide_open">Open them every day</string>
+    <plurals name="seat_seconds">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <!-- %1$s is "20 seconds", %2$s is "14 days". -->
+    <string name="seat_guide_open_line">%1$s each, for %2$s</string>
+    <!-- Apply to Google Play for production access. -->
+    <string name="seat_guide_apply">Apply for production</string>
+    <string name="seat_guide_apply_line">Your app has its testers</string>
+
+    <!-- Rules card: six small tiles. Each tile is a big number, a unit word beside it and a label under it.
+         The number is drawn apart, so the unit has no number in it. Keep units and labels very short. -->
+    <string name="seat_rules_heading">The rules</string>
+    <!-- "15 apps / in a crew" -->
+    <plurals name="seat_fact_apps">
+        <item quantity="one">app</item>
+        <item quantity="other">apps</item>
+    </plurals>
+    <string name="seat_fact_apps_label">in a crew</string>
+    <!-- "14 nights / from your midnight" and "7 nights / to send Play feedback" -->
+    <plurals name="seat_fact_nights">
+        <item quantity="one">night</item>
+        <item quantity="other">nights</item>
+    </plurals>
+    <string name="seat_fact_nights_label">from your midnight</string>
+    <!-- "100 tix / a seat" -->
+    <plurals name="seat_fact_tix">
+        <item quantity="one">tix</item>
+        <item quantity="other">tix</item>
+    </plurals>
+    <string name="seat_fact_tix_label">a seat</string>
+    <!-- "20 s / each app, each night". The short sign for seconds. -->
+    <string name="seat_fact_seconds">s</string>
+    <string name="seat_fact_seconds_label">each app, each night</string>
+    <string name="seat_fact_feedback_label">to send Play feedback</string>
+    <!-- "2 misses / in a row and you\'re out": missed days. -->
+    <plurals name="seat_fact_misses">
+        <item quantity="one">miss</item>
+        <item quantity="other">misses</item>
+    </plurals>
+    <string name="seat_fact_misses_label">in a row and you\'re out</string>
+    <!-- Buttons that close and open the full list of rules. -->
+    <string name="seat_rules_less">Show less</string>
+    <string name="seat_rules_all">All rules</string>
+
+    <!-- Full rules: the run. -->
+    <string name="seat_rules_run">The run</string>
+    <plurals name="seat_rule_starts">
+        <item quantity="one">Starts at each member\'s first midnight after all [b]%1$d[/b] app is checked in. Each day runs midnight to midnight, your time.</item>
+        <item quantity="other">Starts at each member\'s first midnight after all [b]%1$d[/b] apps are checked in. Each day runs midnight to midnight, your time.</item>
+    </plurals>
+    <string name="seat_rule_sent_back">An app sent back puts the crew back to filling.</string>
+
+    <!-- Full rules: each night. -->
+    <string name="seat_rules_night">Each night</string>
+    <!-- The first number picks the form. %2$d is the seconds it must be in front. -->
+    <plurals name="seat_rule_open">
+        <item quantity="one">Each app is open [b]%1$d[/b] second. It counts with [b]%2$d[/b] in front and its picture.</item>
+        <item quantity="other">Each app is open [b]%1$d[/b] seconds. It counts with [b]%2$d[/b] in front and its picture.</item>
+    </plurals>
+    <string name="seat_rule_play_only">Only installs from Google Play count. A copy from anywhere else doesn\'t.</string>
+    <plurals name="seat_rule_old_version">
+        <item quantity="one">An old version stops counting [b]%1$d[/b] hour after the owner\'s update.</item>
+        <item quantity="other">An old version stops counting [b]%1$d[/b] hours after the owner\'s update.</item>
+    </plurals>
+    <!-- %1$d is which night, not how many. -->
+    <string name="seat_rule_feedback">Send private feedback on Play by night [b]%1$d[/b] with each app, or its opens stop counting.</string>
+
+    <!-- Full rules: missed days. -->
+    <string name="seat_rules_missed">Missed days</string>
+    <!-- %1$d is a number of apps. -->
+    <plurals name="seat_rule_missed_day">
+        <item quantity="one">Only apps you owed that night count. A day is missed when [b]%1$d[/b] or more of them stay unopened, or you open none.</item>
+        <item quantity="other">Only apps you owed that night count. A day is missed when [b]%1$d[/b] or more of them stay unopened, or you open none.</item>
+    </plurals>
+    <!-- %1$d is a number of missed days. -->
+    <plurals name="seat_rule_warning">
+        <item quantity="one">[b]One[/b] missed day is a warning. [b]%1$d[/b] in a row and your app leaves the run.</item>
+        <item quantity="other">[b]One[/b] missed day is a warning. [b]%1$d[/b] in a row and your app leaves the run.</item>
+    </plurals>
+
+    <!-- Full rules: the seat\'s price and when it comes back. "All back" is all the tix. -->
+    <plurals name="seat_rules_tix">
+        <item quantity="one">Your %1$d tix</item>
+        <item quantity="other">Your %1$d tix</item>
+    </plurals>
+    <string name="seat_rule_back_leave">All back if you leave while the crew fills.</string>
+    <plurals name="seat_rule_back_reports">
+        <item quantity="one">All back if [b]%1$d[/b] member can\'t install it before the run starts.</item>
+        <item quantity="other">All back if [b]%1$d[/b] members can\'t install it before the run starts.</item>
+    </plurals>
+    <string name="seat_rule_back_check">All back if the Play check fails, or the crew starts before Play could check it.</string>
+    <string name="seat_rule_back_team">All back if the team takes it out before the run.</string>
+    <string name="seat_rule_back_finish">All back if you open every app on your list, every night until the end.</string>
+    <string name="seat_rule_kept">Otherwise they are kept, even for one app on your list left unopened on one night.</string>
+
+    <!-- Crew page. -->
+    <string name="seat_crews_not_loaded">Crews didn\'t load</string>
+
+    <!-- Report dialog, about an app in your crew. -->
+    <!-- Dialog title when answering whether an app installed. %1$s is the app\'s name. -->
+    <string name="seat_report_title_install">%1$s didn\'t install?</string>
+    <!-- Dialog title. %1$s is the app\'s name. -->
+    <string name="seat_report_title">Report %1$s?</string>
+    <!-- %1$s is the app owner\'s first name. -->
+    <string name="seat_report_unnamed">%1$s sees what you write, not your name.</string>
+    <string name="seat_report_two_members">Two members saying it send it back to be fixed.</string>
+    <string name="seat_report_volunteer_night">You don\'t have to open it tonight, but open at least one app or you\'re out.</string>
+    <string name="seat_report_night_off">If you can\'t open it, tonight won\'t count against you.</string>
+    <plurals name="seat_report_sends_back">
+        <item quantity="one">%1$d report sends it back to be fixed. If it still won\'t work once the run starts, report it that night.</item>
+        <item quantity="other">%1$d reports send it back to be fixed. If it still won\'t work once the run starts, report it that night.</item>
+    </plurals>
+    <plurals name="seat_report_volunteer_limit">
+        <item quantity="one">Reporting more than %1$d app in one night pays no tix.</item>
+        <item quantity="other">Reporting more than %1$d apps in one night pays no tix.</item>
+    </plurals>
+    <!-- Button, when answering that an app did not install. -->
+    <string name="seat_report_send">Send</string>
+    <!-- Button. -->
+    <string name="seat_report_confirm">Report</string>
+    <!-- Label of the list of reasons. -->
+    <string name="seat_report_reason">What\'s wrong</string>
+    <!-- Text field label, its hint inside, and the small note under it. -->
+    <string name="seat_report_details">Details</string>
+    <string name="seat_report_details_hint">Anything that helps them fix it</string>
+    <string name="seat_report_optional">Optional</string>
+
+    <!-- Run tab (tonight\'s apps). Empty pages: a title and one or two lines. -->
+    <string name="seat_run_signed_out_title">Sign in to see tonight\'s apps</string>
+    <string name="seat_run_signed_out_line">Hold a seat and fourteen nights of testing start here, one night at a time.</string>
+    <string name="seat_run_none_title">Nothing running</string>
+    <string name="seat_run_none_line">When a crew of yours fills up it starts that night, and what you owe shows up here.</string>
+    <!-- Heading over your running crews. -->
+    <string name="seat_run_yours">Your runs</string>
+
+    <!-- Lobby tab (crews waiting to start). -->
+    <string name="seat_lobby_signed_out_title">Sign in to see your crew</string>
+    <string name="seat_lobby_signed_out_line">A crew you have joined waits here until all fifteen apps are in.</string>
+    <string name="seat_lobby_none_title">No crew waiting to start</string>
+    <string name="seat_lobby_none_line">Put an app in the open crew and it waits here until the crew is full.</string>
+    <!-- Button, after your app was sent back. -->
+    <string name="seat_lobby_again">Put an app in again</string>
+
+    <!-- Record tab (finished crews). -->
+    <string name="seat_record_signed_out_title">Sign in to see your record</string>
+    <string name="seat_record_signed_out_line">A crew lands here the day its last night is over, and stays for good.</string>
+    <string name="seat_record_not_loaded">Your record didn\'t load</string>
+    <string name="seat_record_none_title">Nothing finished yet</string>
+    <string name="seat_record_none_line">A crew lands here the day its last night is over, and stays.</string>
+    <!-- Button. -->
+    <string name="seat_record_see_open">See open crews</string>
+    <!-- Heading over your finished volunteer spots. -->
+    <string name="seat_record_volunteering">Volunteering</string>
+
+    <!-- Sheet where you pick the app that takes the seat. -->
+    <string name="seat_sheet_title">Which app goes in?</string>
+    <string name="seat_sheet_getting">Getting your apps.</string>
+    <string name="seat_sheet_load_failed">Couldn\'t load your apps.</string>
+    <string name="seat_sheet_no_apps">You haven\'t added an app yet.</string>
+    <!-- Line under the sheet title. %1$s is the crew\'s name. -->
+    <string name="seat_sheet_in_crew">Take a seat in %1$s</string>
+    <string name="seat_sheet_new_crew">Start a new crew</string>
+    <string name="seat_sheet_offline">Check your connection, then try again.</string>
+    <string name="seat_sheet_add_first">Add the app you want tested. It needs a closed test on Play.</string>
+    <!-- Heading over the apps that cannot take a seat. -->
+    <string name="seat_sheet_blocked">Can\'t go in now</string>
+    <!-- Button. -->
+    <string name="seat_sheet_add_new">Add a new app</string>
+
+    <!-- Take a seat page. -->
+    <!-- Title in the top bar. -->
+    <string name="seat_page_title">Take a seat</string>
+    <string name="seat_page_app_failed">Couldn\'t load your app</string>
+    <!-- Read out while the page loads. -->
+    <string name="seat_page_loading">Loading the seat page</string>
+    <!-- Screen reader: what tapping the app\'s name does. -->
+    <string name="seat_head_rename">Change the name the crew sees</string>
+    <!-- Read out for the tick button that saves the new name. -->
+    <string name="seat_head_save">Save the name</string>
+
+    <!-- Take a seat page: details. -->
+    <string name="seat_details_heading">Seat details</string>
+    <!-- Beside the heading, very short. -->
+    <plurals name="seat_details_short">
+        <item quantity="one">%1$d tix short</item>
+        <item quantity="other">%1$d tix short</item>
+    </plurals>
+    <string name="seat_details_not_enough">Not enough tix</string>
+    <string name="seat_details_refused">Couldn\'t take the seat</string>
+    <string name="seat_details_wait_next">Take the next seat once that crew is full.</string>
+    <!-- Link. -->
+    <string name="seat_details_open_crew">Open the crew</string>
+    <!-- %1$s is the app\'s name, %2$s the crew\'s name. -->
+    <string name="seat_details_held">You asked to get %1$s back into %2$s. You can take a new seat once the team answers.</string>
+    <!-- A row with a tick: a title and one line under it. -->
+    <string name="seat_details_group_added">Testers group added</string>
+    <string name="seat_details_group_seen">Play shows your app to the group</string>
+    <!-- Button. %1$s is the crew\'s name. -->
+    <string name="seat_take_seat_in">Take a seat in %1$s</string>
+    <plurals name="seat_price_title">
+        <item quantity="one">A seat is %1$d tix</item>
+        <item quantity="other">A seat is %1$d tix</item>
+    </plurals>
+    <plurals name="seat_price_have">
+        <item quantity="one">You have %1$d tix</item>
+        <item quantity="other">You have %1$d tix</item>
+    </plurals>
+    <!-- %1$s is what you have, such as "60 tix"; %2$d is how many tix are missing. -->
+    <string name="seat_price_have_short">You have %1$s, %2$d short</string>
+    <!-- Button. Circle is the app\'s review feed. -->
+    <string name="seat_price_open_circle">Open Circle</string>
+    <plurals name="seat_price_back">
+        <item quantity="one">All [b]%1$d tix[/b] come back if you take it out while the crew fills, or open every app every night to the end.</item>
+        <item quantity="other">All [b]%1$d tix[/b] come back if you take it out while the crew fills, or open every app every night to the end.</item>
+    </plurals>
+    <!-- %1$s is "14 apps", %2$s is "14 days", with the numbers in bold. -->
+    <string name="seat_price_open_others">You open the other %1$s every day for %2$s, and they open yours.</string>
+    <!-- Goes into seat_price_open_others. -->
+    <plurals name="seat_price_other_apps">
+        <item quantity="one">[b]%1$d[/b] app</item>
+        <item quantity="other">[b]%1$d[/b] apps</item>
+    </plurals>
+    <!-- Goes into seat_price_open_others. -->
+    <plurals name="seat_price_days">
+        <item quantity="one">[b]%1$d[/b] day</item>
+        <item quantity="other">[b]%1$d[/b] days</item>
+    </plurals>
+    <plurals name="seat_price_nightly">
+        <item quantity="one">That puts you on [b]%1$d[/b] app a night.</item>
+        <item quantity="other">That puts you on [b]%1$d[/b] apps a night.</item>
+    </plurals>
+
+    <!-- Picking an app: why it cannot take a seat. One short line under the app\'s name. -->
+    <string name="seat_block_live">Live on Play, so it can\'t go in</string>
+    <!-- %1$s is the crew\'s name. -->
+    <string name="seat_block_waits">Waits in %1$s</string>
+    <string name="seat_block_waits_own">Waits in its crew</string>
+    <string name="seat_block_appeal">Taken out of %1$s, appeal open</string>
+    <string name="seat_block_appeal_own">Taken out of its crew, appeal open</string>
+    <!-- What an app still needs. One short line. "Closed track" is Play Console\'s closed testing track. -->
+    <string name="seat_need_group">Add the group to its closed track</string>
+    <string name="seat_need_ready">Ready to go in</string>
+
+    <!-- Two boxes to tick on the Take a seat page, each with a help bubble. In the "how" lines the bold
+         words are names inside Play Console: use the names Play Console shows in your language. -->
+    <string name="seat_box_countries">Available in all countries</string>
+    <string name="seat_box_devices">Not limited to some devices</string>
+    <string name="seat_box_countries_why">Members in other countries can\'t install it. If two of them report that, you lose your seat.</string>
+    <string name="seat_box_devices_why">Members on excluded phones can\'t install it. If two of them report that, you lose your seat.</string>
+    <string name="seat_box_countries_how">In Play Console, open [b]Closed testing[/b], then [b]Countries/regions[/b], and add all countries.</string>
+    <string name="seat_box_devices_how">In Play Console, open [b]Device catalog[/b] and remove excluded devices.</string>
+
+    <!-- The one line over the Take a seat button: the first thing still missing. It must fit on one line. -->
+    <string name="seat_hint_checking">Checking it on Play the way the crew will see it</string>
+    <string name="seat_hint_not_shown">Play doesn\'t show it to the group yet</string>
+    <string name="seat_hint_verify">Verify the testers group first</string>
+    <string name="seat_hint_name">Give it a name the crew sees</string>
+    <string name="seat_hint_username">Add the test account\'s username</string>
+    <string name="seat_hint_password">Add the test account\'s password</string>
+    <plurals name="seat_hint_more_tix">
+        <item quantity="one">You need %1$d more tix</item>
+        <item quantity="other">You need %1$d more tix</item>
+    </plurals>
+    <string name="seat_hint_appeal">Wait for the team to answer your appeal</string>
+    <string name="seat_hint_boxes">Tick both Play Console boxes</string>
+    <!-- %1$d is the seat\'s price, %2$d your tix balance. -->
+    <plurals name="seat_hint_take">
+        <item quantity="one">%1$d tix come off your %2$d</item>
+        <item quantity="other">%1$d tix come off your %2$d</item>
+    </plurals>
+    <!-- The same before the balance is known. -->
+    <plurals name="seat_hint_take_balance">
+        <item quantity="one">%1$d tix come off your balance</item>
+        <item quantity="other">%1$d tix come off your balance</item>
+    </plurals>
+
+    <!-- Under the testers group address, when the check on Play failed. -->
+    <string name="seat_check_stock">Play doesn\'t show it to the group yet. A new rollout can take a few hours to show.</string>
+    <!-- %1$s is how long ago it was checked, such as "4 min ago". -->
+    <string name="seat_check_stock_at">Checked %1$s: Play doesn\'t show it to the group yet. A new rollout can take a few hours to show.</string>
+    <string name="seat_ago_now">just now</string>
+    <plurals name="seat_ago_minutes">
+        <item quantity="one">%1$d min ago</item>
+        <item quantity="other">%1$d min ago</item>
+    </plurals>
+    <plurals name="seat_ago_hours">
+        <item quantity="one">%1$d h ago</item>
+        <item quantity="other">%1$d h ago</item>
+    </plurals>
+    <plurals name="seat_ago_days">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+
+    <!-- Take a seat page: the testers group. -->
+    <!-- The check button: while checking, after a failed check, and before the first. Short. -->
+    <string name="seat_group_asking">Asking Play</string>
+    <string name="seat_group_again">Check again</string>
+    <string name="seat_group_verify">Verify on Play</string>
+    <!-- Heading. -->
+    <string name="seat_group_heading">Testers group</string>
+    <string name="seat_group_not_shown">Play doesn\'t show your app to the group yet</string>
+    <!-- Button that opens the steps. Short. -->
+    <string name="seat_group_how">How to add it</string>
+    <!-- Screen reader: what tapping the address row does. -->
+    <string name="seat_group_copy_action">Copy the testers group address</string>
+    <!-- Label under the group\'s email address. -->
+    <string name="seat_group_address">Testers group address</string>
+    <!-- Read out for the copy icon. -->
+    <string name="seat_group_copy">Copy the address</string>
+
+    <!-- Take a seat page: the last part before the button. -->
+    <string name="seat_confirm_heading">Before you submit</string>
+    <string name="seat_confirm_line">You set both in Play Console. Every member needs them to install your app.</string>
+
+    <!-- Sign-in details of the app, so the crew can test it. -->
+    <string name="seat_signin_question">Does your app need a sign-in?</string>
+    <!-- Two buttons side by side. Short. -->
+    <string name="seat_signin_no">No sign-in</string>
+    <string name="seat_signin_yes">Needs a sign-in</string>
+    <!-- "App access" is a page in Play Console. -->
+    <string name="seat_signin_why">A test account the crew can use, as Play Console\'s App access asks for. Fourteen testers see it, so never your own.</string>
+    <!-- Text field labels and the hints inside them. -->
+    <string name="seat_signin_user_field">Username, email or phone</string>
+    <string name="seat_signin_password">Password</string>
+    <string name="seat_signin_password_hint">The test account\'s password</string>
+    <string name="seat_signin_also">Anything else needed (optional)</string>
+    <string name="seat_signin_also_hint">A one-time code, or which screen to skip</string>
+    <!-- Row label before the username itself, at most 10 characters if possible. -->
+    <string name="seat_signin_username">Username</string>
+    <!-- Read out for the copy icons. -->
+    <string name="seat_signin_copy_username">Copy Username</string>
+    <string name="seat_signin_copy_password">Copy Password</string>
+
+    <!-- Error when Android gives no device identifier. -->
+    <string name="seat_error_no_fingerprint">This phone will not identify itself, so it cannot hold a seat.</string>
 </resources>

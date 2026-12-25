@@ -43,11 +43,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Check
@@ -57,6 +54,8 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.Config
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
 
@@ -104,7 +103,7 @@ private fun BoxRow(
     label: String,
     on: Boolean,
     why: String,
-    how: Array<String>,
+    how: Int,
     open: Boolean,
     onInfo: (Boolean) -> Unit,
     onChange: (Boolean) -> Unit,
@@ -161,18 +160,7 @@ private fun BoxRow(
             spacing = 6.dp,
         ) {
             Text(why, style = BodyLine, color = t.warn)
-            Text(inkParts(how), style = BodyLine, color = t.text2)
-        }
-    }
-}
-
-/** Plain and bold in turn, starting plain, with the bold parts in the main ink. */
-@Composable
-private fun inkParts(parts: Array<String>): AnnotatedString {
-    val bold = SpanStyle(fontWeight = FontWeight.SemiBold, color = Tt.colors.text)
-    return buildAnnotatedString {
-        parts.forEachIndexed { index, part ->
-            if (index % 2 == 1) withStyle(bold) { append(part) } else append(part)
+            Text(strong(how), style = BodyLine, color = t.text2)
         }
     }
 }
@@ -196,9 +184,9 @@ internal class SeatGroupState(
     val verifyLabel: String
         get() =
             when {
-                checking -> "Asking Play"
-                checkFailed -> "Check again"
-                else -> "Verify on Play"
+                checking -> tr(R.string.seat_group_asking)
+                checkFailed -> tr(R.string.seat_group_again)
+                else -> tr(R.string.seat_group_verify)
             }
 }
 
@@ -214,9 +202,9 @@ internal fun CrewSeatGroup(
 ) {
     val t = Tt.colors
     var howTo by rememberSaveable { mutableStateOf(false) }
-    SectionHeading("Testers group", bottom = 8.dp, oneLine = true)
+    SectionHeading(tr(R.string.seat_group_heading), bottom = 8.dp, oneLine = true)
     // Once Play was asked and said no, the last check's own words take the plain line's place.
-    val line = state.checkLine.takeIf { state.checkFailed } ?: "Play doesn't show your app to the group yet"
+    val line = state.checkLine.takeIf { state.checkFailed } ?: tr(R.string.seat_group_not_shown)
     IconLine(Lucide.TriangleAlert, t.warn, AnnotatedString(line), SmallLine, t.warn)
     Spacer(Modifier.height(6.dp))
     SeatAddressRow()
@@ -224,7 +212,7 @@ internal fun CrewSeatGroup(
     val pill = RoundedCornerShape(10.dp)
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         RowPill(
-            "How to add it",
+            tr(R.string.seat_group_how),
             PillKind.SOFT,
             modifier = Modifier.weight(1f),
             leading = Lucide.CircleHelp,
@@ -273,7 +261,7 @@ internal fun SeatAddressRow(info: String? = null) {
         Modifier
             .fillMaxWidth()
             .heightIn(min = 40.dp)
-            .clickable(onClickLabel = "Copy the testers group address") { copy() },
+            .clickable(onClickLabel = tr(R.string.seat_group_copy_action)) { copy() },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -286,7 +274,7 @@ internal fun SeatAddressRow(info: String? = null) {
             Spacer(Modifier.height(2.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "Testers group address",
+                    tr(R.string.seat_group_address),
                     Modifier.weight(1f, fill = false),
                     style = AddressLabelStyle,
                     color = t.text3,
@@ -294,7 +282,7 @@ internal fun SeatAddressRow(info: String? = null) {
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (info != null) {
-                    InfoDot("Testers group address", t.text3, Modifier.padding(start = 2.dp)) { CalloutLine(AnnotatedString(info)) }
+                    InfoDot(tr(R.string.seat_group_address), t.text3, Modifier.padding(start = 2.dp)) { CalloutLine(AnnotatedString(info)) }
                 }
             }
         }
@@ -302,7 +290,7 @@ internal fun SeatAddressRow(info: String? = null) {
         IconButton(onClick = { copy() }, modifier = Modifier.size(40.dp)) {
             Icon(
                 if (copied) Lucide.Check else Lucide.Copy,
-                if (copied) "Copied" else "Copy the address",
+                if (copied) tr(R.string.seat_copied) else tr(R.string.seat_group_copy),
                 Modifier.size(18.dp),
                 tint = if (copied) t.ok else t.accentInk,
             )
@@ -318,9 +306,9 @@ internal fun CrewSeatConfirm(
     onBoxes: (SeatBoxes) -> Unit,
 ) {
     val t = Tt.colors
-    SectionHeading("Before you submit", bottom = 8.dp, oneLine = true)
+    SectionHeading(tr(R.string.seat_confirm_heading), bottom = 8.dp, oneLine = true)
     Text(
-        "You set both in Play Console. Every member needs them to install your app.",
+        tr(R.string.seat_confirm_line),
         style = BodyLine,
         color = t.text2,
     )

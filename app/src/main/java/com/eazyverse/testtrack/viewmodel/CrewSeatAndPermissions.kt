@@ -6,9 +6,11 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.Device
 import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.data.UsageRepo
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.SeatIn
@@ -42,7 +44,7 @@ fun CrewViewModel.takeSeat(
 ) {
     val fingerprint = Device.fingerprint(context)
     if (fingerprint == null) {
-        seatError = "This phone will not identify itself, so it cannot hold a seat."
+        seatError = tr(R.string.seat_error_no_fingerprint)
         return
     }
     if (seating) return

@@ -15,16 +15,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Armchair
 import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Play
 import com.composables.icons.lucide.Trophy
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -52,21 +53,25 @@ private fun GuideRow(content: @Composable () -> Unit) {
 
 @Composable
 private fun CrewStory() {
-    SmallHeading("What a crew is", top = 0.dp)
+    SmallHeading(tr(R.string.seat_guide_what), top = 0.dp)
     val strong = SpanStyle(fontWeight = FontWeight.SemiBold, color = Tt.colors.accentInk)
     Text(
-        buildAnnotatedString {
-            withStyle(strong) { append("${CrewRules.SEATS} developers") }
-            append(" put their apps in and open each other's ")
-            withStyle(strong) { append("every day for ${CrewRules.RUN_DAYS} days") }
-            append(". Everyone gets real testers on real phones.")
-        },
+        styled(
+            R.string.seat_guide_story,
+            trn(R.plurals.seat_guide_developers, CrewRules.SEATS),
+            trn(R.plurals.common_days, CrewRules.RUN_DAYS),
+            b = strong,
+        ),
         style = MaterialTheme.typography.bodyMedium,
         color = Tt.colors.text2,
     )
     Text(
-        "Google asks for ${CrewRules.FLOOR} testers over ${CrewRules.RUN_DAYS} days before production. A crew is " +
-            "${CrewRules.SEATS}, so it still counts if a couple drop out.",
+        tr(
+            R.string.seat_guide_google,
+            trn(R.plurals.seat_guide_testers, CrewRules.FLOOR),
+            trn(R.plurals.common_days, CrewRules.RUN_DAYS),
+            CrewRules.SEATS,
+        ),
         Modifier.padding(top = 8.dp),
         style = MaterialTheme.typography.bodyMedium,
         color = Tt.colors.text2,
@@ -84,13 +89,21 @@ private class Step(
 /** Four steps, each one line under its name beside a 40dp tile, so the text is never taller than the icon. */
 @Composable
 private fun CrewJourney() {
-    SmallHeading("How it goes", top = 0.dp)
+    SmallHeading(tr(R.string.seat_guide_how), top = 0.dp)
     val steps =
         listOf(
-            Step(Lucide.Armchair, "Fill up", "Wait in the Lobby until all ${CrewRules.SEATS} are in"),
-            Step(Lucide.Download, "Install the other ${CrewRules.NIGHTLY}", "From Play, while the crew fills"),
-            Step(Lucide.Play, "Open them every day", "${CrewRules.OPEN_SECONDS} seconds each, for ${CrewRules.RUN_DAYS} days"),
-            Step(Lucide.Trophy, "Apply for production", "Your app has its testers"),
+            Step(Lucide.Armchair, tr(R.string.seat_guide_fill), tr(R.string.seat_guide_fill_line, CrewRules.SEATS)),
+            Step(Lucide.Download, tr(R.string.seat_guide_install, CrewRules.NIGHTLY), tr(R.string.seat_guide_install_line)),
+            Step(
+                Lucide.Play,
+                tr(R.string.seat_guide_open),
+                tr(
+                    R.string.seat_guide_open_line,
+                    trn(R.plurals.seat_seconds, CrewRules.OPEN_SECONDS),
+                    trn(R.plurals.common_days, CrewRules.RUN_DAYS),
+                ),
+            ),
+            Step(Lucide.Trophy, tr(R.string.seat_guide_apply), tr(R.string.seat_guide_apply_line)),
         )
     steps.forEachIndexed { index, step -> JourneyRow(step, first = index == 0) }
 }

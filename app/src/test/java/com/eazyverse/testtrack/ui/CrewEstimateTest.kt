@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -10,6 +11,7 @@ import java.time.Instant
 import java.time.ZoneId
 
 class CrewEstimateTest {
+    private val words = EnglishWords()
     private val utc = ZoneId.of("UTC")
 
     // A Friday, ten in the morning. The coming midnight is the start of the 14th.

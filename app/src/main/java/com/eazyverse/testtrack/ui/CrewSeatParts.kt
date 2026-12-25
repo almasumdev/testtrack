@@ -68,6 +68,8 @@ import com.composables.icons.lucide.Coins
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
 import com.composables.icons.lucide.TriangleAlert
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -140,7 +142,7 @@ internal fun SeatAppHead(
                 if (open) {
                     Modifier
                 } else {
-                    Modifier.clickable(onClickLabel = "Change the name the crew sees") {
+                    Modifier.clickable(onClickLabel = tr(R.string.seat_head_rename)) {
                         editing = true
                         wantFocus = true
                     }
@@ -222,7 +224,7 @@ internal fun SeatAppHead(
         Spacer(Modifier.width(4.dp))
         if (open) {
             IconButton(onClick = done, modifier = Modifier.size(40.dp)) {
-                Icon(Lucide.Check, "Save the name", Modifier.size(20.dp), tint = t.accentInk)
+                Icon(Lucide.Check, tr(R.string.seat_head_save), Modifier.size(20.dp), tint = t.accentInk)
             }
         } else {
             Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
@@ -374,7 +376,8 @@ internal fun MarkedLine(
  */
 @Composable
 internal fun SeatPageSkeleton(modifier: Modifier = Modifier) {
-    BoxWithConstraints(modifier.clipToBounds().semantics { contentDescription = "Loading the seat page" }) {
+    val loading = tr(R.string.seat_page_loading)
+    BoxWithConstraints(modifier.clipToBounds().semantics { contentDescription = loading }) {
         val extra = ((maxHeight - SkeletonPageHeight) / SkeletonRowStep).toInt().coerceAtLeast(0) + 1
         Column(Modifier.fillMaxWidth().wrapContentHeight(Alignment.Top, unbounded = true)) {
             AppHeadSkeleton(name = 130.dp, sub = 90.dp)

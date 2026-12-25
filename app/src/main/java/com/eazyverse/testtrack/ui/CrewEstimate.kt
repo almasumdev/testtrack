@@ -1,6 +1,9 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import java.time.Instant
 import java.time.ZoneId
 import kotlin.math.roundToLong
@@ -32,7 +35,7 @@ fun startEstimate(
     now: Instant = Instant.now(),
     zone: ZoneId = ZoneId.systemDefault(),
 ): StartEstimate? {
-    if (likelyBasis == "new") return StartEstimate("No start estimate yet", known = false)
+    if (likelyBasis == "new") return StartEstimate(tr(R.string.seat_estimate_none), known = false)
     val full = instantOf(likelyFullAt) ?: return null
 
     val coming =
@@ -50,14 +53,14 @@ fun startEstimate(
     val text =
         when {
             // Already full, or full before the coming midnight: it starts at that one.
-            !start.isAfter(coming) -> "Likely starts tonight"
-            start == coming.toLocalDate().plusDays(1).atStartOfDay(zone) -> "Likely starts tomorrow night"
+            !start.isAfter(coming) -> tr(R.string.seat_estimate_tonight)
+            start == coming.toLocalDate().plusDays(1).atStartOfDay(zone) -> tr(R.string.seat_estimate_tomorrow_night)
             else -> {
                 val days = ((start.toEpochSecond() - now.epochSecond) / DAY_SECONDS).roundToLong().coerceAtLeast(2L)
                 when {
-                    days < 14L -> "Likely starts in about $days days"
-                    days < 35L -> "Likely starts in about ${(days / 7.0).roundToLong()} weeks"
-                    else -> "Likely starts in over a month"
+                    days < 14L -> trn(R.plurals.seat_estimate_days, days.toInt())
+                    days < 35L -> trn(R.plurals.seat_estimate_weeks, (days / 7.0).roundToLong().toInt())
+                    else -> tr(R.string.seat_estimate_month)
                 }
             }
         }
@@ -69,7 +72,6 @@ private const val DAY_SECONDS = 86_400.0
 /** "9 of 15 seats left", "1 seat left", or "No seats left" for the open crew's name line. */
 fun seatsLeftText(free: Int): String =
     when {
-        free <= 0 -> "No seats left"
-        free == 1 -> "1 seat left"
-        else -> "$free of ${CrewRules.SEATS} seats left"
+        free <= 0 -> tr(R.string.seat_seats_none)
+        else -> trn(R.plurals.seat_seats_left, free, free, CrewRules.SEATS)
     }

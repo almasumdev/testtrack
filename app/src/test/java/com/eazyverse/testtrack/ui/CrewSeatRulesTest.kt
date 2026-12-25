@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.ApiApp
 import com.eazyverse.testtrack.viewmodel.toSeatFacts
 import org.junit.Assert.assertEquals
@@ -11,6 +12,7 @@ import org.junit.Test
 
 /** What the seat sheet decides: who can go in, what an app still needs, and what the check line says. */
 class CrewSeatRulesTest {
+    private val words = EnglishWords()
     private fun app(
         live: Boolean = false,
         verifiedBy: String? = "play",

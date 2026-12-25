@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
-import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,14 +27,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Check
@@ -47,6 +45,8 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Users
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -87,12 +87,12 @@ fun CrewOpenTab(
         if (!vm.firstLoad && !guide.join.signedOut && !guide.join.permissions) {
             item(key = "allow") {
                 AskRow(
-                    "Before your first night",
-                    "Allow usage access and the timer",
+                    tr(R.string.seat_open_first_night),
+                    tr(R.string.seat_open_allow_line),
                     guide.onAllow,
                     Modifier.padding(horizontal = Gutter),
                     icon = Lucide.Moon,
-                    trailing = { RowPill("Allow", PillKind.SOFT, touchTarget = false, onClick = guide.onAllow) },
+                    trailing = { RowPill(tr(R.string.seat_open_allow), PillKind.SOFT, touchTarget = false, onClick = guide.onAllow) },
                 )
             }
         }
@@ -127,11 +127,21 @@ private fun OpenCrewCard(
         Spacer(Modifier.height(14.dp))
         val steps = guide.join.missing
         when {
-            vm.inOpen -> OpenStatusRow(ok = true, "You are in this crew", "See it in your Lobby", onClick = { vm.showTab(CrewPhase.LOBBY) })
+            vm.inOpen ->
+                OpenStatusRow(
+                    ok = true,
+                    tr(R.string.seat_open_in_crew),
+                    tr(R.string.seat_open_in_lobby),
+                    onClick = { vm.showTab(CrewPhase.LOBBY) },
+                )
             vm.blockedCrew != null ->
-                OpenStatusRow(ok = false, "Your app waits in ${vm.blockedCrew}", "Take another seat once it is full")
+                OpenStatusRow(
+                    ok = false,
+                    tr(R.string.seat_waits_in, vm.blockedCrew.orEmpty()),
+                    tr(R.string.seat_open_another_later),
+                )
             // An older server sends only its sentence, which can run long, so it gets three lines.
-            vm.blocked != null -> OpenStatusRow(ok = false, "Your app is waiting", vm.blocked.orEmpty(), noteLines = 3)
+            vm.blocked != null -> OpenStatusRow(ok = false, tr(R.string.seat_open_waiting), vm.blocked.orEmpty(), noteLines = 3)
             steps.isNotEmpty() ->
                 CrewJoinChecklist(steps, guide.join.signedOut, guide.join.tix) { step ->
                     when (step) {
@@ -145,7 +155,7 @@ private fun OpenCrewCard(
                 CrewSeatTerms()
                 Spacer(Modifier.height(14.dp))
                 FloatingActionBar(
-                    label = if (crew != null) "Take a seat" else "Take a seat and start one",
+                    label = if (crew != null) tr(R.string.seat_take_seat) else tr(R.string.seat_take_seat_start),
                     onClick = actions.onTakeSeat,
                     icon = rememberVectorPainter(Lucide.Plus),
                     gutter = 0.dp,
@@ -170,7 +180,7 @@ internal fun CrewOpenHeader(crew: Crew?) {
             // Only the name gives way to an ellipsis; the seats left are the answer and stay whole.
             Row {
                 Text(
-                    crew?.name ?: "No crew is filling",
+                    crew?.name ?: tr(R.string.seat_open_no_crew),
                     Modifier.weight(1f, fill = false),
                     style = AppTileName,
                     color = t.text,
@@ -179,7 +189,7 @@ internal fun CrewOpenHeader(crew: Crew?) {
                 )
                 if (crew != null) {
                     Text(
-                        ", ${seatsLeftText(CrewRules.SEATS - crew.taken)}",
+                        tr(R.string.seat_open_seats_after_name, seatsLeftText(CrewRules.SEATS - crew.taken)),
                         style = AppTileName,
                         color = t.text,
                         maxLines = 1,
@@ -189,7 +199,7 @@ internal fun CrewOpenHeader(crew: Crew?) {
             }
             if (crew == null || estimate != null) Spacer(Modifier.height(2.dp))
             when {
-                crew == null -> QuietLine("Your seat starts a new one")
+                crew == null -> QuietLine(tr(R.string.seat_open_new_crew))
                 estimate == null -> Unit
                 !estimate.known -> QuietLine(estimate.text)
                 else ->
@@ -231,23 +241,15 @@ internal fun CrewSeatTerms(modifier: Modifier = Modifier) {
     val cost = CrewRules.SEAT_COST
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(
-            buildAnnotatedString {
-                appendInlineContent(INFO_MARK, "Info")
-                append("A seat costs ")
-                withStyle(bold) { append("$cost tix") }
-                append(". You get all $cost back if:")
-            },
+            styledN(R.plurals.seat_terms_cost, cost, b = bold, inline = INFO_MARK, alt = tr(R.string.seat_terms_info_alt)),
             style = TermsStyle,
             color = t.text2,
             inlineContent = icon,
         )
-        TermsBullet(bold, "Leave early:", " take your app out before the crew is full.")
-        TermsBullet(bold, "Finish the run:", " open every app on your list, every night, until the run ends.")
+        TermsBullet(styled(R.string.seat_terms_leave, b = bold))
+        TermsBullet(styled(R.string.seat_terms_finish, b = bold))
         Text(
-            buildAnnotatedString {
-                withStyle(bold) { append("Start:") }
-                append(" the run begins at midnight, your local time, once all ${CrewRules.SEATS} apps are checked in.")
-            },
+            styledN(R.plurals.seat_terms_start, CrewRules.SEATS, b = bold),
             style = TermsStyle,
             color = t.text2,
         )
@@ -256,21 +258,14 @@ internal fun CrewSeatTerms(modifier: Modifier = Modifier) {
 
 /** A small indented row: a 4dp dot in the quiet ink, then the line. Lines up under the text, not the icon. */
 @Composable
-private fun TermsBullet(
-    bold: SpanStyle,
-    lead: String,
-    rest: String,
-) {
+private fun TermsBullet(line: AnnotatedString) {
     val t = Tt.colors
     Row(Modifier.padding(start = 22.dp)) {
         // Centred on the first 18sp line: (18 - 4) / 2 from its top.
         Box(Modifier.padding(top = 7.dp).size(4.dp).background(t.text3, CircleShape))
         Spacer(Modifier.width(8.dp))
         Text(
-            buildAnnotatedString {
-                withStyle(bold) { append(lead) }
-                append(rest)
-            },
+            line,
             style = TermsStyle,
             color = t.text2,
         )

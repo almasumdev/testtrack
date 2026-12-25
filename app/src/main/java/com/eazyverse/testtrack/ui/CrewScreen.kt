@@ -37,8 +37,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.domain.WireReason
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.viewmodel.FeedbackUpload
 import com.eazyverse.testtrack.viewmodel.PrivateState
 import com.eazyverse.testtrack.viewmodel.PrivateTestsViewModel
@@ -147,7 +150,7 @@ fun CrewScreen(
                 when ((shown as? CrewPane.Tab)?.phase) {
                     null ->
                         if (shown == CrewPane.Offline) {
-                            RobotOffline("Crews didn't load", onRetry = { vm.load(context) })
+                            RobotOffline(tr(R.string.seat_crews_not_loaded), onRetry = { vm.load(context) })
                         } else {
                             CrewTabLoading()
                         }
@@ -356,25 +359,26 @@ fun CrewReportDialog(
     val owner = seat.owner.substringBefore(' ')
     // Answering that an app did not install: only the install reasons.
     val options = (if (answering) WireReason.INSTALL else WireReason.REPORT) + WireReason.OTHER
+    val consequence =
+        when {
+            answering -> tr(R.string.seat_report_two_members)
+            // A volunteer's night is every app, so only this one is let off, and reporting them all ends the spot.
+            running && volunteer -> tr(R.string.seat_report_volunteer_night)
+            running -> tr(R.string.seat_report_night_off)
+            else -> trn(R.plurals.seat_report_sends_back, CrewRules.REPORTS_TO_RETURN)
+        }
+    val told = tr(R.string.common_join_sentences, tr(R.string.seat_report_unnamed, owner), consequence)
+    val body =
+        if (volunteer && !answering) {
+            val limit = trn(R.plurals.seat_report_volunteer_limit, CrewRules.VOLUNTEER_FREE_REPORTS)
+            tr(R.string.common_join_sentences, told, limit)
+        } else {
+            told
+        }
     Ask(
-        title = if (answering) "${seat.appName} didn't install?" else "Report ${seat.appName}?",
-        body =
-            "$owner sees what you write, not your name. " +
-                when {
-                    answering -> "Two members saying it send it back to be fixed."
-                    // A volunteer's night is every app, so only this one is let off, and reporting them all ends the spot.
-                    running && volunteer -> "You don't have to open it tonight, but open at least one app or you're out."
-                    running -> "If you can't open it, tonight won't count against you."
-                    else ->
-                        "${CrewRules.REPORTS_TO_RETURN} reports send it back to be fixed. " +
-                            "If it still won't work once the run starts, report it that night."
-                } +
-                if (volunteer && !answering) {
-                    " Reporting more than ${CrewRules.VOLUNTEER_FREE_REPORTS} apps in one night pays no tix."
-                } else {
-                    ""
-                },
-        confirm = if (answering) "Send" else "Report",
+        title = tr(if (answering) R.string.seat_report_title_install else R.string.seat_report_title, seat.appName),
+        body = body,
+        confirm = tr(if (answering) R.string.seat_report_send else R.string.seat_report_confirm),
         confirmEnabled = ready,
         onConfirm = {
             val picked = reason ?: return@Ask
@@ -388,18 +392,18 @@ fun CrewReportDialog(
         },
         onDismiss = onDismiss,
     ) {
-        DropdownField("What's wrong", options.map { it.wire to it.label }, reason, onPick = { reason = it })
+        DropdownField(tr(R.string.seat_report_reason), options.map { it.wire to it.label }, reason, onPick = { reason = it })
         Spacer(Modifier.height(14.dp))
         OutlinedField(
             value = details,
             onValueChange = { details = it.take(DETAILS_MAX) },
-            label = "Details",
-            placeholder = "Anything that helps them fix it",
+            label = tr(R.string.seat_report_details),
+            placeholder = tr(R.string.seat_report_details_hint),
             singleLine = false,
             minLines = 3,
             maxLines = 6,
             maxLength = DETAILS_MAX,
-            hint = if (other) null else "Optional",
+            hint = if (other) null else tr(R.string.seat_report_optional),
             imeAction = ImeAction.Default,
         )
     }

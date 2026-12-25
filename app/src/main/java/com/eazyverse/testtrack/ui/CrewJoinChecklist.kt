@@ -24,11 +24,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -36,6 +34,9 @@ import com.composables.icons.lucide.ArrowRight
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.LogIn
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -52,15 +53,20 @@ internal const val CREW_JOIN_TAG = "crew-join"
 
 /** The account steps, in the order they are listed and done. */
 enum class JoinStep(
-    val title: String,
-    /** What the bar says after "Next:". */
-    val next: String,
+    private val titled: () -> String,
+    private val nextSaid: () -> String,
     val icon: ImageVector,
 ) {
-    SIGN_IN("Sign in", "Sign in", Lucide.LogIn),
-    GROUP("Join the testers group", "Join the testers group", Lucide.ArrowRight),
-    APP("Add an app in a closed test", "Add an app", Lucide.ArrowRight),
-    TIX("Have ${CrewRules.SEAT_COST} tix", "Earn tix in Circle", Lucide.ArrowRight),
+    SIGN_IN({ tr(R.string.seat_sign_in) }, { tr(R.string.seat_sign_in) }, Lucide.LogIn),
+    GROUP({ tr(R.string.seat_step_group) }, { tr(R.string.seat_step_group) }, Lucide.ArrowRight),
+    APP({ tr(R.string.seat_step_app) }, { tr(R.string.seat_step_app_next) }, Lucide.ArrowRight),
+    TIX({ trn(R.plurals.seat_step_tix, CrewRules.SEAT_COST) }, { tr(R.string.seat_step_tix_next) }, Lucide.ArrowRight),
+    ;
+
+    val title: String get() = titled()
+
+    /** What the bar says after "Next:". */
+    val next: String get() = nextSaid()
 }
 
 /**
@@ -96,9 +102,8 @@ internal fun joinHeading(
     signedOut: Boolean,
 ): String =
     when {
-        signedOut -> "Before you can join"
-        count == 1 -> "1 step before you can join"
-        else -> "$count steps before you can join"
+        signedOut -> tr(R.string.seat_join_before)
+        else -> trn(R.plurals.seat_join_steps, count)
     }
 
 private val HeadingStyle = TextStyle(fontFamily = Barlow, fontSize = 16.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold)
@@ -136,7 +141,7 @@ internal fun CrewJoinChecklist(
             onClick = { onNext(steps.first()) },
             icon = rememberVectorPainter(steps.first().icon),
             gutter = 0.dp,
-            lead = "Next:",
+            lead = tr(R.string.seat_join_next),
         )
     }
 }
@@ -207,19 +212,12 @@ private fun StepLine(
     val t = Tt.colors
     val bold = SpanStyle(fontWeight = FontWeight.SemiBold, color = t.text)
     val text =
-        buildAnnotatedString {
-            when (step) {
-                JoinStep.SIGN_IN -> append("Use the Google account you test apps with.")
-                JoinStep.GROUP -> append("Your account joins it, so you can install the other apps in your crew from Play.")
-                JoinStep.APP -> append("Add the app you want tested, from your phone or from Play. It has to be in a closed test.")
-                JoinStep.TIX -> {
-                    append("A seat is ")
-                    withStyle(bold) { append("${CrewRules.SEAT_COST} tix") }
-                    append(". You have ")
-                    withStyle(bold) { append("${tix ?: 0}") }
-                    append(". Review apps in Circle to earn the rest.")
-                }
-            }
+        when (step) {
+            JoinStep.SIGN_IN -> AnnotatedString(tr(R.string.seat_join_line_sign_in))
+            JoinStep.GROUP -> AnnotatedString(tr(R.string.seat_join_line_group))
+            JoinStep.APP -> AnnotatedString(tr(R.string.seat_join_line_app))
+            JoinStep.TIX ->
+                styled(R.string.seat_join_line_tix, trn(R.plurals.common_tix, CrewRules.SEAT_COST), tix ?: 0, b = bold)
         }
     Text(text, Modifier.padding(top = 2.dp, bottom = if (more) 6.dp else 0.dp), style = BodyStyle, color = t.text2)
 }
