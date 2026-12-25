@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- P5: My apps, adding an app, updates, install reports. -->
+
+    <!-- ===== Words used on several of these screens. ===== -->
+    <string name="apps_save">저장</string>
+    <string name="apps_name">이름</string>
+    <string name="apps_optional">선택</string>
+    <string name="apps_about_title">앱 소개</string>
+    <string name="apps_short_description">간단한 설명</string>
+    <string name="apps_full_description">자세한 설명</string>
+    <string name="apps_closed_test">비공개 테스트</string>
+    <string name="apps_live">출시됨</string>
+    <string name="apps_how_to_add">추가 방법</string>
+    <string name="apps_waiting_play">Play 응답 대기</string>
+    <string name="apps_crew_test">크루 테스트</string>
+    <string name="apps_your_app">내 앱</string>
+
+    <!-- ===== My apps list. ===== -->
+    <string name="apps_signed_out_title">로그인하고 내 앱 보기</string>
+    <string name="apps_signed_out_body">내 앱과 진행 상황은 내 계정에 저장돼요.</string>
+    <string name="apps_sign_in">로그인</string>
+    <string name="apps_offline_title">앱을 불러오지 못했어요</string>
+    <string name="apps_empty_title">아직 추가한 앱이 없어요</string>
+    <string name="apps_empty_body">앱은 한 번만 추가하면 돼요. 그다음 앱 페이지에서 Play 비공개 테스트용 크루에 올리거나, 다른 개발자에게 피드백을 요청하세요.</string>
+    <string name="apps_empty_add">앱 추가</string>
+    <string name="apps_loading_list">내 앱 불러오는 중</string>
+    <string name="apps_loading_one">앱 불러오는 중</string>
+    <string name="apps_load_failed">앱을 불러오지 못했어요</string>
+    <string name="apps_gone_title">\'내 앱\' 목록에 없는 앱이에요</string>
+    <string name="apps_gone_body">다른 휴대전화에서 삭제했을 수 있어요.</string>
+    <string name="apps_live_on_play">Google Play에 출시됨</string>
+    <plurals name="apps_status_to_check">
+        <item quantity="other">리뷰 %1$s개 확인 대기</item>
+    </plurals>
+    <string name="apps_status_day">%2$d일 중 %1$d일째, %3$s</string>
+    <string name="apps_status_all_days">%1$d일 모두 완료</string>
+    <string name="apps_status_starts_tonight">오늘 밤 시작, %1$s</string>
+    <string name="apps_status_being_checked">확인 중, %1$s</string>
+    <string name="apps_status_waiting_in">대기 중, %1$s</string>
+    <plurals name="apps_status_reviews_in">
+        <item quantity="other">리뷰 %2$d개 중 %1$d개 도착</item>
+    </plurals>
+    <string name="apps_status_collecting">피드백 받는 중</string>
+    <plurals name="apps_crew_tests_done">
+        <item quantity="other">크루 테스트 %1$d회 완료</item>
+    </plurals>
+    <plurals name="apps_status_all_reviews_in">
+        <item quantity="other">리뷰 %1$d개 모두 도착</item>
+    </plurals>
+    <string name="apps_status_feedback_closed">피드백 마감</string>
+    <string name="apps_status_not_in_crew">크루에 없음</string>
+    <string name="apps_status_ready_feedback">피드백 요청 가능</string>
+    <string name="apps_status_add_group">트랙에 그룹 추가 필요</string>
+    <string name="apps_status_ready_crew">크루 참여 가능</string>
+
+    <!-- ===== The mark for a problem on an app. ===== -->
+    <string name="apps_problem_show">문제 보기</string>
+    <string name="apps_problems_pair">%1$s. %2$s</string>
+    <string name="apps_problem_pane">%1$s의 문제</string>
+    <string name="apps_problem_open_app">앱 열기</string>
+    <string name="apps_problem_unlisted_title">설치할 수 없음</string>
+    <string name="apps_problem_unverified_title">아직 확인 안 됨</string>
+    <string name="apps_problem_sent_back_title">%1$s에서 반려됨</string>
+    <string name="apps_problem_sent_back_title_noname">크루에서 반려됨</string>
+    <string name="apps_problem_taken_out_title">%1$s에서 제외됨</string>
+    <string name="apps_problem_taken_out_title_noname">크루에서 제외됨</string>
+    <string name="apps_problem_unlisted_body">테스터가 설치하지 못해서 지금은 Circle에서 내렸어요.</string>
+    <string name="apps_problem_unverified_body">비공개 테스트에 테스터 그룹을 추가한 뒤 \'지금 확인\'을 눌러 주세요.</string>
+    <string name="apps_problem_sent_back_body">크루가 발견한 문제를 고친 뒤 다시 올려 주세요.</string>
+    <string name="apps_problem_taken_out_body">이번 크루에서는 더 이상 테스트하지 않아요.</string>
+
+    <!-- ===== One app's page. ===== -->
+    <string name="apps_delete_app">앱 삭제</string>
+    <string name="apps_cant_delete">삭제할 수 없어요.</string>
+    <string name="apps_action_failed">처리하지 못했어요</string>
+    <string name="apps_change_icon">아이콘 바꾸기</string>
+    <string name="apps_rename">이름 바꾸기</string>
+    <string name="apps_verified_play">Play에서 확인됨</string>
+    <string name="apps_verified_crew">크루가 확인함</string>
+    <string name="apps_verified_review">리뷰로 확인됨</string>
+    <string name="apps_not_verified">확인 안 됨</string>
+    <string name="apps_checking_play">Play 확인 중</string>
+    <string name="apps_its_live">Play에 출시했어요</string>
+    <string name="apps_mark_live_title">%1$s 앱을 출시됨으로 바꿀까요?</string>
+    <string name="apps_mark_live_body">Play 페이지를 확인해요. 출시됨이 되면 크루에 다시 올릴 수 없어요.</string>
+    <string name="apps_mark_live_confirm">출시됨으로 변경</string>
+    <string name="apps_delete_title">%1$s 앱을 삭제할까요?</string>
+    <string name="apps_delete_body">\'내 앱\' 목록에서 사라져요.</string>
+    <string name="apps_delete_confirm">삭제</string>
+    <string name="apps_edit_title">정보 수정</string>
+    <string name="apps_edit_failed">저장하지 못했어요</string>
+    <string name="apps_about_from_play">Play에서 가져옴</string>
+    <string name="apps_verify_add_group">TestTrack 테스터 그룹 추가</string>
+    <string name="apps_verify_live_body">추가할 때 Google Play가 응답하지 않았어요. 계속 다시 확인하고 있고, 지금 직접 확인할 수도 있어요.</string>
+    <string name="apps_verify_closed_body">비공개 테스트 트랙의 테스터에 이 주소를 추가한 뒤 \'지금 확인\'을 눌러 주세요.</string>
+    <string name="apps_verify_other_title">다른 확인 방법</string>
+    <string name="apps_verify_other_body">크루원 2명이 설치하거나 리뷰를 승인해도 확인돼요.</string>
+    <string name="apps_verify_now">지금 확인</string>
+
+    <!-- ===== Crew block on an app's page. ===== -->
+    <string name="apps_crew_when">프로덕션 전</string>
+    <string name="apps_crew_start_line">Google이 요구하는 테스트 기간</string>
+    <string name="apps_find_crew">크루 찾기</string>
+    <string name="apps_put_in">올리기</string>
+    <string name="apps_crew_reports_footer">크루원이 남긴 내용이에요. 최신순이며 작성자는 안 보여요.</string>
+    <string name="apps_crew_live_apps">출시 앱은 크루 대신 피드백</string>
+    <string name="apps_crew_not_yet">아직 크루에 없음</string>
+    <string name="apps_crew_filling">%1$s에서 모집 중</string>
+    <string name="apps_crew_checking">%1$s에서 크루원 확인 중</string>
+    <string name="apps_crew_starts">%1$s, 내 시간 기준 자정 시작</string>
+    <string name="apps_crew_nights_done">%1$s의 내 테스트 완료</string>
+    <string name="apps_crew_sent_back">%1$s에서 반려됨</string>
+    <string name="apps_crew_left">빠진 날이 있어 %1$s에서 제외됨</string>
+
+    <!-- ===== Feedback block on an app's page. ===== -->
+    <string name="apps_feedback_heading">피드백</string>
+    <string name="apps_feedback_when">언제든</string>
+    <string name="apps_feedback_start_line">실제 사람이 써 보고 리뷰해요</string>
+    <string name="apps_feedback_get_reviews">리뷰 받기</string>
+    <string name="apps_feedback_ask">요청</string>
+    <string name="apps_feedback_ask_again">다시 요청</string>
+    <string name="apps_feedback_earlier">이전 요청</string>
+    <string name="apps_request_on_circle">Circle 게시 중</string>
+    <string name="apps_request_off_circle">Circle에서 내림</string>
+    <string name="apps_request_done">완료</string>
+    <string name="apps_request_closed">마감</string>
+    <string name="apps_request_on_circle_on">%1$s Circle 게시</string>
+    <string name="apps_request_off_circle_on">%1$s Circle에서 내림</string>
+    <string name="apps_request_done_on">%1$s 완료</string>
+    <string name="apps_request_closed_on">%1$s 마감</string>
+    <plurals name="apps_request_all_in">
+        <item quantity="other">리뷰 %1$d개 모두 도착</item>
+    </plurals>
+    <string name="apps_request_none_in">아직 온 리뷰 없음</string>
+    <plurals name="apps_request_some_in">
+        <item quantity="other">리뷰 %2$d개 중 %1$d개 도착</item>
+    </plurals>
+    <string name="apps_faces_word_done">완료</string>
+    <string name="apps_faces_word_to_check">확인 대기</string>
+    <string name="apps_faces_word_under_way">진행 중</string>
+    <string name="apps_faces_word_open">빈자리</string>
+    <plurals name="apps_faces_spoken_done">
+        <item quantity="other">%1$d개 완료</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_to_check">
+        <item quantity="other">%1$d개 확인 대기</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_under_way">
+        <item quantity="other">%1$d개 진행 중</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_open">
+        <item quantity="other">빈자리 %1$d개</item>
+    </plurals>
+    <string name="apps_faces_none">리뷰 없음</string>
+    <string name="apps_feedback_cant_install">테스터가 설치할 수 없어요</string>
+    <string name="apps_feedback_fix">해결하기</string>
+    <plurals name="apps_feedback_waiting">
+        <item quantity="other">내 확인을 기다리는 리뷰 %1$d개</item>
+    </plurals>
+    <string name="apps_feedback_check">확인</string>
+    <plurals name="apps_feedback_tix_back">
+        <item quantity="other">%1$d tix 돌려받음</item>
+    </plurals>
+    <string name="apps_feedback_on_it">테스터가 진행 중</string>
+
+    <!-- ===== Picking an app to ask feedback on. ===== -->
+    <string name="apps_picker_title">어떤 앱의 피드백을 받을까요?</string>
+    <string name="apps_picker_can_go">지금 피드백을 요청할 수 있는 내 앱이에요.</string>
+    <string name="apps_picker_none">아직 추가한 앱이 없어요.</string>
+    <string name="apps_picker_all_open">모든 앱에 이미 진행 중인 요청이 있어요.</string>
+    <string name="apps_picker_add">새 앱 추가</string>
+
+    <!-- ===== Add an app. ===== -->
+    <string name="apps_add_title">앱 추가</string>
+    <string name="apps_add_group_heading">먼저 TestTrack 테스터 그룹을 추가해 주세요</string>
+    <string name="apps_add_pick_from_phone">이 휴대전화에서 고르기</string>
+    <string name="apps_add_pick_line">Play에 올라오기 전에도 돼요</string>
+    <string name="apps_add_pick">고르기</string>
+    <string name="apps_add_or">또는</string>
+    <string name="apps_add_link_field">Play 링크 또는 패키지 이름</string>
+    <string name="apps_add_finding">앱 찾는 중</string>
+    <string name="apps_add_find">내 앱 찾기</string>
+    <string name="apps_add_to_mine">내 앱에 추가</string>
+    <string name="apps_add_found">Play에서 찾음</string>
+    <string name="apps_pick_title">내 앱 고르기</string>
+    <string name="apps_pick_search">이름 또는 패키지로 검색</string>
+    <string name="apps_pick_none">이 휴대전화에 고를 수 있는 앱이 없어요.</string>
+    <string name="apps_pick_no_match">이 휴대전화에 \"%1$s\" 검색 결과가 없어요.</string>
+    <string name="apps_pick_picked">선택됨</string>
+    <string name="apps_app_icon">앱 아이콘</string>
+    <string name="apps_testbuild_title">테스트 빌드예요</string>
+    <string name="apps_testbuild_why">Play에서 설치한 앱이 아니라서 테스터가 찾을 수 없어요.</string>
+    <string name="apps_testbuild_step_install">1. Play에서 내 앱을 설치해 주세요.</string>
+    <string name="apps_testbuild_step_pick_here">2. 여기에서 골라 주세요.</string>
+    <string name="apps_testbuild_step_choose_another">2. \'다른 앱 고르기\'를 누르고 골라 주세요.</string>
+    <string name="apps_choose_another">다른 앱 고르기</string>
+    <string name="apps_not_checked">아직 확인 안 함</string>
+    <string name="apps_rename_title">앱 이름</string>
+    <string name="apps_rename_hint">Play에 표시되는 그대로</string>
+    <string name="apps_picked_live_note">추가할 때 Google Play의 공개 페이지에서 찾아봐요.</string>
+    <string name="apps_picked_closed_note">비공개 테스트 트랙에 테스터 그룹이 추가되면 Play에서 확인해요. 그전에도 크루에 올릴 수 있어요.</string>
+    <string name="apps_lookup_offline_title">연결하지 못했어요</string>
+    <string name="apps_lookup_offline_body">인터넷 연결을 확인하고 다시 시도해 주세요. 앱 링크는 그대로 남아 있어요.</string>
+    <string name="apps_lookup_link_title">앱 링크를 확인해 주세요</string>
+    <string name="apps_lookup_link_body">com.eazyverse.timelapse 같은 패키지 이름이나 전체 Play 링크를 입력해 주세요.</string>
+    <string name="apps_lookup_not_found_title">앱을 찾지 못했어요</string>
+    <string name="apps_lookup_not_found_body">패키지 이름을 확인해 주세요. 아직 공개 전인 앱이라면 비공개 테스트를 골라 주세요.</string>
+    <string name="apps_lookup_hidden_title">스토어 페이지에 접근할 수 없어요</string>
+    <string name="apps_lookup_hidden_body">비공개 테스트 트랙에 TestTrack 테스터 그룹이 있고 버전이 출시됐는지 확인해 주세요. 방금 추가했다면 Play에 반영되기까지 몇 시간 걸릴 수 있어요. 대신 이 휴대전화에서 고를 수도 있어요.</string>
+    <string name="apps_lookup_down_title">저희 쪽 Play 확인에 문제가 있어요</string>
+    <string name="apps_lookup_down_body">내 앱은 문제없어요. 다시 시도하거나 이 휴대전화에서 골라 주세요.</string>
+    <string name="apps_lookup_unavailable_title">지금은 앱 검색을 할 수 없어요</string>
+    <string name="apps_lookup_other_title">앱을 찾지 못했어요</string>
+    <string name="apps_bad_picture">이 사진은 사용할 수 없어요. 다른 사진으로 해 주세요.</string>
+    <string name="apps_unreachable">TestTrack에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.</string>
+
+    <!-- ===== What members wrote about your app. ===== -->
+    <plurals name="apps_reports_count">
+        <item quantity="other">신고 %1$d건</item>
+    </plurals>
+    <string name="apps_reports_show_less">접기</string>
+    <string name="apps_reports_show_all">%1$d건 모두 보기</string>
+
+    <!-- ===== Updating TestTrack. ===== -->
+    <string name="apps_update_needed">업데이트 필요</string>
+    <string name="apps_update_title">업데이트하고 계속하기</string>
+    <string name="apps_update_body">지금 TestTrack은 이전 버전이에요. 크루 테스트를 계속하고 tix를 모으려면 업데이트해 주세요.</string>
+    <string name="apps_update_restart_now">지금 다시 시작</string>
+    <string name="apps_update_open_store">Play 스토어 열기</string>
+    <string name="apps_update_starting">다운로드 시작 중</string>
+    <string name="apps_update_button">업데이트</string>
+    <string name="apps_update_ask_title">다시 시작하고 업데이트할까요?</string>
+    <string name="apps_update_version_ready">%1$s 버전이 준비됐어요.</string>
+    <string name="apps_update_ready">업데이트가 준비됐어요.</string>
+    <string name="apps_update_restarts">몇 초 후 TestTrack이 다시 시작돼요.</string>
+    <string name="apps_update_restart">다시 시작</string>
+    <string name="apps_update_later">나중에</string>
+    <string name="apps_update_restart_to">다시 시작하고 업데이트</string>
+    <string name="apps_update_downloading">다운로드 중</string>
+    <string name="apps_update_downloading_label">업데이트 다운로드 중</string>
+    <string name="apps_update_app">TestTrack 업데이트</string>
+    <string name="apps_update_available">업데이트 있음</string>
+
+    <!-- ===== Reporting that an app won't install. ===== -->
+    <string name="apps_report_title">%1$s 앱이 설치되지 않나요?</string>
+    <string name="apps_report_body_slot">개발자에게는 이유만 보이고 내 이름은 안 보여요. 내 자리는 다른 사람에게 열리고 불이익은 없어요.</string>
+    <string name="apps_report_body_time">개발자에게는 이유만 보이고 내 이름은 안 보여요. 고칠 때까지 내 시간은 멈추고 불이익은 없어요.</string>
+    <string name="apps_report_send">보내기</string>
+    <string name="apps_report_why">이유</string>
+    <string name="apps_report_note">개발자에게 남길 말</string>
+    <string name="apps_report_note_example">20분째 \'대기 중\'이다가 멈춰요</string>
+    <string name="apps_report_say_what">무슨 일인지 적어 주세요</string>
+    <string name="apps_report_not_in_group">참여 링크로 들어갈 수 없어요</string>
+    <string name="apps_report_no_install_button">참여했는데 Play에 설치 버튼이 없어요</string>
+    <string name="apps_report_not_in_country">내 국가에서 사용할 수 없어요</string>
+    <string name="apps_report_not_for_phone">내 휴대전화에서 사용할 수 없어요</string>
+    <string name="apps_report_not_found">Play에서 앱을 찾을 수 없다고 나와요</string>
+    <string name="apps_report_old_android">더 높은 Android 버전이 필요해요</string>
+    <string name="apps_report_stuck">설치 버튼이 비활성화되거나 \'대기 중\'에서 멈춰요</string>
+    <string name="apps_report_crashes">설치는 되는데 열면 튕겨요</string>
+
+    <!-- ===== Install reports, as the developer sees them. ===== -->
+    <string name="apps_reports_address_info">이 주소가 비공개 테스트의 테스터에 있고 버전이 출시됐는지 확인해 주세요.</string>
+    <plurals name="apps_reports_testers_cant">
+        <item quantity="other">테스터 %1$d명이 설치하지 못해요</item>
+    </plurals>
+    <plurals name="apps_reports_paused_testers_cant">
+        <item quantity="other">일시 중지: 테스터 %1$d명이 설치하지 못해요</item>
+    </plurals>
+    <string name="apps_reports_hide_reasons">이유 숨기기</string>
+    <string name="apps_reports_show_reasons">이유 보기</string>
+    <string name="apps_reports_blocked">고칠 때까지 새 테스터는 맡을 수 없어요.</string>
+    <plurals name="apps_reports_cleared">
+        <item quantity="other">이전 신고 %1$d건 해제됨.</item>
+    </plurals>
+    <string name="apps_reports_fixed">고쳤어요</string>
+
+    <!-- ===== A review held because the app won't install. ===== -->
+    <string name="apps_hold_cant_install">설치 안 됨</string>
+    <string name="apps_hold_waiting">개발자 대기 중</string>
+    <string name="apps_hold_slot_open">내 자리는 다른 사람에게 열려 있어요. [b]불이익은 없어요[/b].</string>
+    <string name="apps_hold_time_paused">내 시간은 [b]멈춰 있고[/b] 불이익은 없어요.</string>
+    <string name="apps_hold_info">설치가 안 된다고 개발자에게 알렸어요. 고쳐지면 알려 드릴게요.</string>
+    <string name="apps_hold_fixed">개발자가 고쳤다고 해요.</string>
+    <string name="apps_hold_start_again">다시 시작해서 자리를 잡아 주세요.</string>
+    <string name="apps_hold_try_again">다시 설치해 보세요.</string>
+    <string name="apps_sideload_old">계속하려면 Google Play 버전을 설치해 주세요.</string>
+    <string name="apps_sideload">Google Play에서 받은 앱이 아니에요. 삭제한 뒤 Play에서 설치해 주세요.</string>
+    <string name="apps_drop_title">이 리뷰를 그만둘까요?</string>
+    <string name="apps_drop_body">불이익은 없고, 문제가 고쳐지면 다시 맡을 수 있어요.</string>
+    <string name="apps_drop_confirm">그만두기</string>
+    <string name="apps_drop_keep">계속 기다리기</string>
+
+    <!-- ===== No review option on Play. ===== -->
+    <string name="apps_noplay_title_fixes">Play에 리뷰 칸가 없나요?</string>
+    <string name="apps_noplay_title_send">여기로 의견 보내기</string>
+    <string name="apps_noplay_why_send">의견은 여기서 개발자에게 전달돼요. Play에는 리뷰가 게시되지 않아요.</string>
+    <plurals name="apps_noplay_pays">
+        <item quantity="other">승인되면 [b]%1$d tix[/b]([b]보상의 절반[/b])가 지급돼요.</item>
+    </plurals>
+    <string name="apps_noplay_screenshot">스크린샷</string>
+    <string name="apps_noplay_screenshot_how">Play가 열리면 카메라 버튼이 떠요. 리뷰 칸이 없는 화면을 캡처해 주세요.</string>
+    <string name="apps_noplay_written">글 피드백</string>
+    <plurals name="apps_noplay_written_how">
+        <item quantity="other">개발자에게 %1$d자 이상 작성해 주세요.</item>
+    </plurals>
+    <string name="apps_noplay_capture">Play에서 캡처</string>
+    <string name="apps_noplay_back">해결 방법으로</string>
+    <string name="apps_noplay_try_first">여기로 의견을 보내기 전에 아래 방법을 먼저 해 보세요.</string>
+    <string name="apps_noplay_account">Google 계정</string>
+    <string name="apps_noplay_account_how">이 앱을 설치할 때 쓴 계정을 사용해 주세요.</string>
+    <string name="apps_noplay_tester">테스터 상태</string>
+    <string name="apps_noplay_tester_how">Play에 테스터로 표시되면 테스트에서 나간 뒤 몇 분 기다려 주세요.</string>
+    <string name="apps_noplay_existing">기존 리뷰</string>
+    <string name="apps_noplay_existing_how">\"리뷰 수정\"이 보이면 이미 리뷰한 앱이에요. 새 리뷰로 인정되지 않아요.</string>
+    <string name="apps_noplay_update">Play 스토어 업데이트</string>
+    <string name="apps_noplay_update_how">Play 스토어를 업데이트한 뒤 앱 페이지를 다시 열어 주세요.</string>
+    <string name="apps_noplay_still_none">그래도 리뷰 칸가 없어요</string>
+    <string name="apps_noplay_keep_trying">Play에서 더 시도하기</string>
+</resources>

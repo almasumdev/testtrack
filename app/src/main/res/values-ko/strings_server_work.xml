@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ===== Feedback requests (Circle). ===== -->
+    <string name="srv_post_gone">이제 없는 요청이에요.</string>
+    <string name="srv_post_full_of_reviews">요청한 리뷰가 모두 모였어요.</string>
+    <string name="srv_post_paused_unlisted">테스터가 설치하지 못해서 개발자가 고칠 때까지 일시 중지됐어요.</string>
+    <string name="srv_post_you_reported_wait">설치가 안 된다고 알린 앱이에요. 개발자가 고쳐서 다시 올릴 때까지 기다려 주세요.</string>
+    <string name="srv_post_not_yours">내 요청이 아니에요.</string>
+    <string name="srv_post_question_too_long">살펴볼 점은 200자 미만으로 적어 주세요.</string>
+    <string name="srv_post_which_app">어떤 앱인가요? 설치했는지 확인하려면 패키지 이름이 필요해요.</string>
+    <string name="srv_post_already_closed">이미 마감된 요청이에요.</string>
+    <string name="srv_post_request_already_open">이 앱에는 이미 진행 중인 피드백 요청이 있어요. 끝나길 기다리거나 먼저 마감해 주세요.</string>
+    <string name="srv_post_request_id_reused">이미 다른 피드백 요청에 사용된 요청 ID예요.</string>
+    <string name="srv_post_choose_feedback_kind">별점, 글 피드백, 상세 피드백 중에서 골라 주세요.</string>
+    <string name="srv_post_ready_needs_detailed">리뷰 초안은 상세 피드백에만 넣을 수 있어요.</string>
+    <string name="srv_post_ready_must_differ">리뷰 초안은 서로 달라야 해요.</string>
+    <string name="srv_post_already_on_feed">이미 Circle에 올라가 있어요.</string>
+    <string name="srv_post_request_closed">마감된 요청이에요.</string>
+    <string name="srv_post_nothing_to_fix">이 요청에는 고칠 문제가 없어요.</string>
+    <plurals name="srv_post_reward_range">
+        <item quantity="other">리뷰당 %1$d~%2$d tix로 정해 주세요.</item>
+    </plurals>
+    <plurals name="srv_post_reviews_range">
+        <item quantity="other">리뷰는 %1$d~%2$d개 중에서 골라 주세요.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_stars">
+        <item quantity="other">별점은 리뷰당 최소 %1$d tix예요.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_written">
+        <item quantity="other">글 피드백은 리뷰당 최소 %1$d tix예요.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_detailed">
+        <item quantity="other">상세 피드백은 리뷰당 최소 %1$d tix예요.</item>
+    </plurals>
+    <string name="srv_post_ready_too_many">리뷰 초안은 최대 %1$d개, 리뷰 하나당 하나씩만 쓸 수 있어요.</string>
+    <string name="srv_post_ready_repeats">리뷰 초안 %1$d번에 같은 말이 반복돼요. 실제 리뷰처럼 써 주세요.</string>
+    <plurals name="srv_post_ready_too_short">
+        <item quantity="other">리뷰 초안 %1$d번은 %2$d자 이상이어야 해요.</item>
+    </plurals>
+    <plurals name="srv_post_ready_too_long">
+        <item quantity="other">리뷰 초안 %1$d번은 %2$d자 미만으로 줄여 주세요.</item>
+    </plurals>
+
+    <!-- ===== Private testers. ===== -->
+    <string name="srv_private_owner_only">앱 개발자만 테스터를 초대할 수 있어요.</string>
+    <string name="srv_private_run_not_begun">아직 크루가 시작되지 않았어요. 시작된 뒤 테스터를 초대할 수 있어요.</string>
+    <string name="srv_private_no_account">이 이메일을 쓰는 TestTrack 계정이 없어요.</string>
+    <string name="srv_private_own_account">내 계정이에요.</string>
+    <string name="srv_private_already_testing">이미 이 크루에서 테스트하고 있는 사람이에요.</string>
+    <string name="srv_private_declined_before">초대를 거절한 사람이라 이번 크루에서는 다시 초대할 수 없어요.</string>
+    <string name="srv_private_no_ask">초대를 찾을 수 없어요.</string>
+    <string name="srv_private_remove_asker_only">초대한 사람만 테스터를 삭제할 수 있어요.</string>
+    <string name="srv_private_ask_over">이미 끝난 초대예요.</string>
+    <string name="srv_private_ask_not_yours">나에게 온 초대가 아니에요.</string>
+    <string name="srv_private_ask_over_app_left">앱이 크루에서 빠져서 초대가 끝났어요.</string>
+    <string name="srv_private_already_said_yes">이미 수락한 초대예요. 그만하려면 테스트 그만두기를 이용해 주세요.</string>
+    <string name="srv_private_answer_first">먼저 초대를 수락하거나 거절해 주세요.</string>
+    <string name="srv_private_visit_not_yours">나에게 온 초대가 아니에요.</string>
+    <string name="srv_private_accept_first">먼저 초대를 수락해 주세요.</string>
+    <string name="srv_private_results_owner_only">앱 개발자만 진행 상황을 볼 수 있어요.</string>
+
+    <!-- ===== Why somebody stopped testing privately: a short line under their name. ===== -->
+    <string name="srv_private_end_removed_by_owner">앱 개발자가 삭제했어요.</string>
+    <string name="srv_private_end_left">테스트를 그만뒀어요.</string>
+    <string name="srv_private_end_app_changed_hands">앱이 다른 계정으로 옮겨졌어요.</string>
+    <string name="srv_private_end_crew_over">크루가 끝났어요.</string>
+    <string name="srv_private_end_app_out">앱이 크루에서 제외됐어요.</string>
+    <string name="srv_private_end_joined_volunteer">도우미로 크루에 참여했어요.</string>
+    <string name="srv_private_end_account_deleted">계정이 삭제됐어요.</string>
+    <string name="srv_private_end_owner_left">앱 개발자가 TestTrack을 떠났어요.</string>
+
+    <!-- ===== Why an app or a volunteer was taken out: a short line on their card. ===== -->
+    <string name="srv_reason_account_deleted">계정 삭제됨</string>
+    <string name="srv_reason_seat_removed">TestTrack 팀이 제외했어요.</string>
+    <string name="srv_reason_appeal_refused">TestTrack 팀이 확인한 결과, 앱은 재참여할 수 없어요.</string>
+    <string name="srv_reason_volunteer_removed">저희 팀이 결정한 일이에요.</string>
+
+    <!-- ===== Reporting an app. ===== -->
+    <string name="srv_report_pick_reason">앱에 나온 이유 중 하나를 골라 주세요.</string>
+    <string name="srv_report_own_app">내 앱은 신고할 수 없어요.</string>
+    <string name="srv_report_say_what_developer">개발자가 고칠 수 있게 무엇이 문제인지 한 문장으로 적어 주세요.</string>
+    <string name="srv_report_already">이미 신고한 앱이에요.</string>
+    <string name="srv_report_already_twice">이미 두 번 신고한 앱이에요.</string>
+    <string name="srv_report_only_while_reviewing">리뷰를 진행하는 동안에만 신고할 수 있어요. 먼저 리뷰를 맡고, 설치가 안 되면 신고해 주세요.</string>
+    <string name="srv_report_night_over">이미 지난 날의 신고라 그대로 남아요.</string>
+    <string name="srv_report_nobody_own_app">내 앱은 신고할 수 없어요.</string>
+    <string name="srv_report_crew_finished">이미 끝난 크루라 신고는 그대로 남아요.</string>
+    <string name="srv_report_none_to_withdraw">이 앱에는 취소할 신고가 없어요.</string>
+    <string name="srv_report_app_left_stays">이제 크루에 없는 앱이라 신고는 그대로 남아요.</string>
+    <string name="srv_report_near_midnight">자정이 얼마 남지 않았어요. 오늘 기록이 집계된 뒤 다시 시도해 주세요.</string>
+    <string name="srv_report_whole_run">전체 기간에 적용되는 신고라 그대로 남아요.</string>
+    <string name="srv_report_your_nights_done_stays">이 크루에서 내 테스트 기간이 끝나서 신고는 그대로 남아요.</string>
+    <string name="srv_report_night_counted_stays">그날 기록은 이미 집계돼서 신고는 그대로 남아요.</string>
+    <string name="srv_report_installed_report_at_night">설치됐다고 답한 앱이에요. 시작 후에 안 되면 그날 신고해 주세요.</string>
+    <string name="srv_report_already_that_one">이미 신고한 앱이에요.</string>
+    <string name="srv_report_already_again_at_night">이미 신고한 앱이에요. 시작 후에도 안 되면 그날 다시 신고해 주세요.</string>
+    <string name="srv_report_your_nights_done">이 크루에서 내 테스트 기간이 끝났어요.</string>
+    <string name="srv_report_already_tonight">오늘 이미 신고한 앱이에요.</string>
+    <string name="srv_report_members_only">크루원만 이 크루의 앱을 신고할 수 있어요.</string>
+    <string name="srv_report_after_first_night">내 첫날이 시작된 뒤 신고할 수 있어요.</string>
+    <string name="srv_report_night_counted">그날 기록은 이미 집계됐어요.</string>
+    <plurals name="srv_report_note_too_long">
+        <item quantity="other">메모는 %1$d자 미만으로 적어 주세요.</item>
+    </plurals>
+
+    <!-- ===== Any request. ===== -->
+    <string name="srv_request_check_input">입력한 내용을 확인해 주세요.</string>
+    <string name="srv_request_too_large">보내는 내용이 너무 커요.</string>
+
+    <!-- ===== Reviewing an app. ===== -->
+    <string name="srv_review_not_found">리뷰를 찾을 수 없어요.</string>
+    <string name="srv_review_own_app">내 앱은 리뷰할 수 없어요.</string>
+    <string name="srv_review_update_for_written">글 피드백을 요청한 앱이에요. 맡으려면 TestTrack을 업데이트해 주세요.</string>
+    <string name="srv_review_phone_unknown">이 휴대전화는 기기 식별이 안 돼서 여기서 남긴 리뷰는 인정되지 않아요.</string>
+    <string name="srv_review_phone_already">이 휴대전화로 이미 리뷰한 앱이에요.</string>
+    <string name="srv_review_already_earlier">이전 요청에서 이미 리뷰한 앱이에요.</string>
+    <string name="srv_review_phone_owns_app">이 휴대전화 주인의 앱이라 리뷰할 수 없어요.</string>
+    <string name="srv_review_full_right_now">지금은 마감됐어요. 1시간 안에 자리가 날 수 있으니 나중에 다시 시도해 주세요.</string>
+    <string name="srv_review_started_twice">설치하지 않고 두 번 시작했어요. 내일 다시 시도하거나 다른 앱을 골라 주세요.</string>
+    <string name="srv_review_ended_before_install">설치하기 전에 끝난 리뷰예요. Circle에서 다시 시작해 주세요.</string>
+    <string name="srv_review_step_behind">이미 지난 단계예요.</string>
+    <string name="srv_review_last_slot_taken">설치가 확인되기 전에 다른 사람이 마지막 자리를 잡았어요. 다른 앱을 골라 주세요. 이 앱은 목록에서 자동으로 사라져요.</string>
+    <string name="srv_review_already_taken">이미 맡은 리뷰예요.</string>
+    <string name="srv_review_join_group_first">먼저 테스터 그룹에 가입해 주세요. 비공개 테스트 앱은 그룹에 가입해야 설치할 수 있어요.</string>
+    <string name="srv_review_every_slot_taken">모든 자리가 찼어요.</string>
+    <string name="srv_review_not_yours">내 리뷰가 아니에요.</string>
+    <string name="srv_review_nothing_to_answer">답변할 내용이 없는 리뷰예요.</string>
+    <string name="srv_review_answered_once">이미 답변했어요. 답변은 한 번만 할 수 있어요.</string>
+    <string name="srv_review_team_decided">TestTrack 팀이 이미 결정했어요.</string>
+    <string name="srv_review_answer_time_over">답변 기한이 끝났어요.</string>
+    <string name="srv_review_answer_empty">답변을 쓰거나 스크린샷을 추가해 주세요. 둘 다 보내도 돼요.</string>
+    <string name="srv_review_reviewer_gone">리뷰어의 계정이 이제 없어요.</string>
+    <string name="srv_review_install_first">먼저 앱을 설치해 주세요.</string>
+    <string name="srv_review_with_developer">이미 개발자에게 전달된 리뷰예요.</string>
+    <string name="srv_review_with_owner">이미 앱 개발자에게 전달됐어요.</string>
+    <string name="srv_review_gone">이제 없는 리뷰예요.</string>
+    <string name="srv_review_private_feedback_for_all">비공개 의견은 테스터라면 누구나 보낼 수 있어요. Google Play에서 보내 주세요.</string>
+    <string name="srv_review_text_repeats">같은 말이 반복돼요. Google Play에 남긴 피드백을 붙여넣어 주세요.</string>
+    <string name="srv_review_not_waiting_on_you">내 확인을 기다리는 리뷰가 아니에요.</string>
+    <string name="srv_review_reject_say_what">무엇이 문제인지 적어 주세요. TestTrack 팀이 읽어요.</string>
+    <string name="srv_review_recheck_once">새 스크린샷은 이미 한 번 요청했어요. 이제 승인하거나 거절해 주세요.</string>
+    <string name="srv_review_no_review_box">리뷰어의 Play에 리뷰 칸이 안 보여서 Play에는 리뷰가 없어요. 승인하거나 거절해 주세요.</string>
+    <string name="srv_review_recheck_not_waiting">새 스크린샷을 기다리는 리뷰가 아니에요.</string>
+    <string name="srv_review_recheck_time_over">새 스크린샷을 보낼 기한이 끝났어요.</string>
+    <string name="srv_review_recheck_take_new">지금 Google Play에 보이는 내 리뷰를 새로 찍어 주세요.</string>
+    <string name="srv_review_update_asked_instead">개발자가 새 스크린샷을 요청했어요. 리뷰 화면에서 보내 주세요.</string>
+    <string name="srv_review_developer_answered">개발자가 이미 답한 리뷰예요.</string>
+    <string name="srv_review_update_already">수정본은 이미 보냈어요.</string>
+    <string name="srv_review_recheck_already_sent">개발자가 요청한 새 스크린샷은 이미 보냈어요.</string>
+    <string name="srv_review_screenshot_same">이전과 같은 스크린샷이에요. 새로 찍어 주세요.</string>
+    <plurals name="srv_review_too_many_holds">
+        <item quantity="other">설치를 기다리는 앱이 %1$d개 있어요. 먼저 하나를 설치한 뒤 새로 시작해 주세요.</item>
+    </plurals>
+    <string name="srv_review_request_closed">설치하기 전에 개발자가 요청을 마감했어요. 다른 앱을 골라 주세요.</string>
+    <plurals name="srv_review_use_first">
+        <item quantity="other">먼저 앱을 %1$d분 사용해 주세요.</item>
+    </plurals>
+    <string name="srv_review_come_back">처음 %2$s 사용한 뒤 %1$s이 지나면 다시 와서 %3$d분 더 사용해 주세요.</string>
+    <string name="srv_review_opens_after">처음 %2$s 사용한 뒤 %1$s이 지나면 리뷰를 남길 수 있어요.</string>
+    <string name="srv_review_use_another_day">먼저 다른 날에 앱을 한 번 더 사용해 주세요.</string>
+    <plurals name="srv_review_spend_minutes">
+        <item quantity="other">먼저 앱을 %1$d분 이상 사용해 주세요.</item>
+    </plurals>
+    <string name="srv_review_add_screenshot_review">Google Play에 남긴 리뷰의 스크린샷을 추가해 주세요.</string>
+    <string name="srv_review_add_screenshot_feedback">Google Play에 남긴 피드백의 스크린샷을 추가해 주세요.</string>
+    <plurals name="srv_review_text_too_short">
+        <item quantity="other">Google Play에 남긴 피드백을 붙여넣어 주세요. %1$d자 이상이어야 하는데 지금은 %2$d자예요.</item>
+    </plurals>
+    <plurals name="srv_review_refuse_short_tix">
+        <item quantity="other">거절하면 결정될 때까지 %1$d tix가 보류되는데, 지금 %2$d tix 있어요.</item>
+    </plurals>
+    <plurals name="srv_review_recheck_short_tix">
+        <item quantity="other">새로 요청하면 %1$d tix가 보류되는데, 지금 %2$d tix 있어요.</item>
+    </plurals>
+
+    <!-- ===== Why a review was not paid, shown with the review. ===== -->
+    <string name="srv_review_not_found_on_play">Google Play에서 리뷰를 찾지 못했고, 새 스크린샷도 기한 안에 오지 않았어요.</string>
+
+    <!-- ===== Taking a seat in a crew. ===== -->
+    <string name="srv_seat_confirm_boxes">모든 국가에 배포했고 기기 제한이 없는지 확인해 주세요.</string>
+    <string name="srv_seat_appeal_run_over">이미 끝난 크루라 재참여할 수 없어요.</string>
+    <string name="srv_seat_not_out_of_run">크루에서 제외된 앱이 아니에요.</string>
+    <string name="srv_seat_appeal_owner_only">앱 개발자만 재참여를 요청할 수 있어요.</string>
+    <string name="srv_seat_appeal_say_what">저희 팀이 결정할 수 있게 무슨 일이 있었는지 적어 주세요.</string>
+    <string name="srv_seat_appeal_already">이미 이 앱의 재참여를 요청했어요.</string>
+    <string name="srv_seat_app_moving">다른 계정으로 옮기는 중인 앱이라 크루에 참여할 수 없어요.</string>
+    <string name="srv_seat_not_found">자리를 찾을 수 없어요.</string>
+    <string name="srv_seat_not_yours">내 자리가 아니에요.</string>
+    <string name="srv_seat_moved_crew">자리가 다른 크루로 옮겨졌어요. 내 자리를 다시 확인해 주세요.</string>
+    <string name="srv_seat_already_out">이미 크루에서 빠진 자리예요.</string>
+    <string name="srv_seat_crew_full_admin_only">크루가 다 차서 일정이 정해졌어요. 지금 나가면 14명의 2주가 헛수고가 돼서 관리자만 뺄 수 있어요.</string>
+    <string name="srv_seat_phone_unknown">이 휴대전화는 기기 식별이 안 돼서 크루에 참여할 수 없어요.</string>
+    <string name="srv_seat_same_phone">이 휴대전화로 이미 이 크루에 참여 중이에요. 크루마다 휴대전화 한 대로 앱 하나만 올릴 수 있어요.</string>
+    <string name="srv_seat_app_moved_refresh">다른 크루로 옮겨진 앱이에요. 새로고침한 뒤 다시 시도해 주세요.</string>
+    <string name="srv_seat_app_left_crew">이제 크루에 없는 앱이에요.</string>
+    <string name="srv_seat_waiting_on_answers">크루원의 답을 기다리는 앱이에요. 신고 대신 설치가 됐는지 답해 주세요.</string>
+    <string name="srv_seat_app_not_in_crew">크루에 없는 앱이에요.</string>
+    <string name="srv_seat_live_app_feedback">이미 Play에 출시된 앱이에요. 크루는 Play 비공개 테스트를 통과하기 위한 곳이니, 대신 피드백을 요청해 보세요.</string>
+    <string name="srv_seat_app_already_in_crew">이미 크루에 있는 앱이에요. 같은 2주를 두 번 테스트해도 한 번만 인정돼서, 앱마다 한 크루에만 참여할 수 있어요.</string>
+    <string name="srv_seat_app_in_crew_other_account">다른 계정으로 이미 크루에 참여 중인 앱이에요. 내 앱이 맞다면 고객지원에 문의해 주세요.</string>
+    <string name="srv_seat_app_public_feedback">이미 Play에 공개된 앱이에요. 크루는 Play 비공개 테스트를 통과하기 위한 곳이니, 대신 피드백을 요청해 보세요.</string>
+    <string name="srv_seat_appeal_waiting">%1$s 앱의 %2$s 재참여를 요청했어요. 저희 팀이 답하면 새로 참여할 수 있어요.</string>
+    <string name="srv_seat_appeal_waiting_unnamed">내 앱의 크루 재참여를 요청했어요. 저희 팀이 답하면 새로 참여할 수 있어요.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_app">내 앱의 %1$s 재참여를 요청했어요. 저희 팀이 답하면 새로 참여할 수 있어요.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_crew">%1$s 앱의 크루 재참여를 요청했어요. 저희 팀이 답하면 새로 참여할 수 있어요.</string>
+    <string name="srv_seat_appeal_app_moved">다른 계정으로 옮겨진 앱이라 %1$s에 재참여할 수 없어요.</string>
+    <string name="srv_seat_appeal_app_elsewhere">이 앱은 지금 %1$s에 있어서 %2$s에 재참여할 수 없어요.</string>
+    <string name="srv_seat_appeal_app_elsewhere_unnamed">이 앱은 지금 다른 크루에 있어서 %1$s에 재참여할 수 없어요.</string>
+    <plurals name="srv_seat_short_tix">
+        <item quantity="other">크루 참여에는 %1$d tix가 필요한데 지금 %2$d tix 있어요. Circle에서 앱을 리뷰해 더 모아 보세요.</item>
+    </plurals>
+    <string name="srv_seat_not_visible">Play에서 아직 테스터 그룹에 앱이 안 보여요. 비공개 테스트 트랙의 테스터에 %1$s 주소를 추가하고 버전을 출시한 뒤 다시 시도해 주세요.</string>
+    <string name="srv_seat_already_waiting">이미 %1$s에서 대기 중인 앱이 있어요. 그 크루가 다 차면 다시 참여할 수 있어요.</string>
+    <string name="srv_seat_already_waiting_unnamed">이미 크루에서 대기 중인 앱이 있어요. 그 크루가 다 차면 다시 참여할 수 있어요.</string>
+
+    <!-- ===== Why an app was taken out of a crew: a short line on the owner's card. ===== -->
+    <string name="srv_seat_out_missed_days">%1$d일째와 %2$d일째에 빠졌어요.</string>
+    <string name="srv_seat_out_two_reports">크루원 2명이 설치하지 못했어요.</string>
+    <string name="srv_seat_out_not_checked">Play 확인이 끝나기 전에 크루가 시작됐어요.</string>
+    <string name="srv_seat_out_app_deleted">앱 삭제됨</string>
+    <string name="srv_seat_out_crew_cancelled">크루가 취소됐어요</string>
+    <string name="srv_seat_out_handed">TestTrack 팀이 다른 계정으로 옮겼어요</string>
+
+    <!-- ===== Tix, the app's own credit. The word stays "tix". ===== -->
+    <plurals name="srv_tix_not_enough">
+        <item quantity="other">%1$d tix가 필요한데 지금 %2$d tix 있어요.</item>
+    </plurals>
+
+    <!-- ===== Sending a picture. ===== -->
+    <string name="srv_upload_too_large">사진이 너무 커요.</string>
+    <string name="srv_upload_icon_unreadable">이 이미지는 쓸 수 없어요. 다른 이미지로 해 주세요.</string>
+    <string name="srv_upload_photo_unreadable">이 사진은 쓸 수 없어요. 다른 사진으로 해 주세요.</string>
+    <string name="srv_upload_image_on_another_review">이미 다른 리뷰에 첨부한 이미지예요.</string>
+    <string name="srv_upload_unreadable_picture">사진을 읽을 수 없어요. JPEG, PNG, WebP 중 하나로 보내 주세요.</string>
+    <string name="srv_upload_review_not_yours">리뷰 사진은 리뷰어나 리뷰를 확인하는 앱 개발자만 보낼 수 있어요.</string>
+    <string name="srv_upload_unknown_kind">저장할 수 없는 종류의 사진이에요.</string>
+    <string name="srv_upload_wrong_format">JPEG, PNG, WebP 사진으로 보내 주세요.</string>
+    <string name="srv_upload_empty">내용이 없는 사진이에요.</string>
+    <string name="srv_upload_storage_full">지금은 새 사진을 저장할 수 없어요. 나중에 자동으로 다시 보낼게요.</string>
+    <string name="srv_upload_id_taken">이미 사용된 사진 ID예요. 새로 보내 주세요.</string>
+    <string name="srv_upload_too_many_waiting">대기 중인 사진이 너무 많아요. 보낸 사진부터 마무리한 뒤 더 보내 주세요.</string>
+    <string name="srv_upload_daily_limit">오늘 사진을 너무 많이 보냈어요. 내일 다시 시도해 주세요.</string>
+    <string name="srv_upload_say_which_app">어떤 앱의 사진인지 알려 주세요.</string>
+    <string name="srv_upload_crew_ended">끝난 지 오래된 크루라 사진을 더 저장하지 않아요.</string>
+    <string name="srv_upload_not_arrived">사진이 아직 도착하지 않았어요. 다시 보내 주세요.</string>
+    <string name="srv_upload_choose_own">내가 보낸 사진을 골라 주세요.</string>
+    <string name="srv_upload_other_purpose">다른 용도로 보낸 사진이에요.</string>
+    <string name="srv_upload_other_crew">다른 크루에서 찍은 캡처예요.</string>
+    <string name="srv_upload_no_file">파일을 찾을 수 없어요.</string>
+    <string name="srv_upload_file_gone">파일이 더 이상 남아 있지 않아요.</string>
+    <string name="srv_upload_file_not_yours">볼 수 없는 파일이에요.</string>
+    <string name="srv_upload_members_only_see">크루원만 이 크루의 캡처를 볼 수 있어요.</string>
+    <string name="srv_upload_pictures_gone">끝난 지 오래된 크루라 캡처가 삭제됐어요.</string>
+    <string name="srv_upload_night_no_picture">캡처를 추가할 수 없는 날이에요.</string>
+    <string name="srv_upload_open_app_first">먼저 앱을 열어 주세요. 캡처는 앱을 연 기록에 함께 저장돼요.</string>
+    <string name="srv_upload_picture_already_attached">이미 다른 곳에 첨부한 사진이에요.</string>
+
+    <!-- ===== Volunteering in a crew. ===== -->
+    <string name="srv_volunteer_phone_unknown">이 휴대전화는 기기 식별이 안 돼서 도우미로 참여할 수 없어요.</string>
+    <string name="srv_volunteer_not_started">아직 시작하지 않은 크루예요. 도우미는 첫날이 시작된 뒤 참여할 수 있어요.</string>
+    <string name="srv_volunteer_too_late">오늘이 마지막 날인 크루라 참여하기에 늦었어요.</string>
+    <string name="srv_volunteer_has_seat">내 앱으로 참여 중인 크루라 도우미로는 참여할 수 없어요.</string>
+    <string name="srv_volunteer_same_phone">이 휴대전화로 이미 이 크루에 참여 중이에요. 크루마다 휴대전화 한 대로 한 자리만 참여할 수 있어요.</string>
+    <string name="srv_volunteer_no_room">지금은 이 크루에 빈자리가 없어요.</string>
+    <string name="srv_volunteer_no_place">도우미 자리를 찾을 수 없어요.</string>
+    <string name="srv_volunteer_not_active">더 이상 이 크루의 도우미가 아니에요.</string>
+    <string name="srv_volunteer_just_joined_this">내 계정이나 이 휴대전화로 방금 이 크루에 도우미로 참여했어요.</string>
+    <string name="srv_volunteer_just_joined_another">내 계정이나 이 휴대전화로 방금 다른 크루에 도우미로 참여했어요.</string>
+    <string name="srv_volunteer_already_in_crew">이미 이 크루의 도우미예요.</string>
+    <string name="srv_volunteer_gone_left">이 크루에서 나가서 다시 도우미로 참여할 수 없어요.</string>
+    <string name="srv_volunteer_gone_out">이 크루에서 제외돼서 다시 도우미로 참여할 수 없어요.</string>
+    <string name="srv_volunteer_gone_released">이 크루의 내 도우미 자리가 마감돼서 다시 참여할 수 없어요.</string>
+    <string name="srv_volunteer_gone_removed">저희 팀이 이 크루에서 제외해서 다시 참여할 수 없어요.</string>
+    <string name="srv_volunteer_gone_done">이미 도우미로 참여했던 크루예요.</string>
+    <string name="srv_volunteer_already_other">이미 %1$s에서 도우미로 참여 중이에요. 그 크루를 먼저 마치거나 나가 주세요.</string>
+    <string name="srv_volunteer_already_other_unnamed">이미 다른 크루에서 도우미로 참여 중이에요. 그 크루를 먼저 마치거나 나가 주세요.</string>
+    <string name="srv_volunteer_already_one_unnamed">이미 도우미로 참여 중인 크루가 있어요. 그 크루를 먼저 마치거나 나가 주세요.</string>
+    <plurals name="srv_volunteer_account_full">
+        <item quantity="other">도우미는 한 번에 크루 %1$d개까지 참여할 수 있어요. 먼저 하나를 마치거나 나가 주세요.</item>
+    </plurals>
+    <plurals name="srv_volunteer_phone_full">
+        <item quantity="other">이 휴대전화로 이미 크루 %1$d개에 도우미로 참여 중이에요. 먼저 하나를 마치거나 나가 주세요.</item>
+    </plurals>
+
+    <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
+    <string name="srv_volunteer_end_app_back">앱 하나가 크루에 다시 들어왔어요.</string>
+    <string name="srv_volunteer_end_missed_night">%1$d일째에 빠졌어요.</string>
+</resources>

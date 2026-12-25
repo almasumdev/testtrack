@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- P9: crew page, members, record, uninstall. -->
+
+    <!-- The four tabs of the Crew screen. -->
+    <string name="cpage_tab_open">모집</string>
+    <string name="cpage_tab_lobby">대기실</string>
+    <string name="cpage_tab_run">진행</string>
+    <string name="cpage_tab_record">기록</string>
+
+    <!-- Where a crew stands. -->
+    <string name="cpage_standing_volunteer_out">제외됐어요</string>
+    <string name="cpage_standing_starts_in">%1$s 후 시작</string>
+    <string name="cpage_standing_starts_any_moment">곧 시작해요</string>
+    <string name="cpage_your_app_is_out">내 앱이 제외됐어요</string>
+    <plurals name="cpage_standing_seats_left">
+        <item quantity="other">%1$d자리 남음</item>
+    </plurals>
+    <string name="cpage_standing_filling">모집 중, %2$d명 중 %1$d명</string>
+    <string name="cpage_standing_nights_done">내 테스트 완료</string>
+    <string name="cpage_standing_day">%2$d일 중 %1$d일째</string>
+    <plurals name="cpage_standing_finished">
+        <item quantity="other">%1$d일 진행 후 종료</item>
+    </plurals>
+    <string name="cpage_wait_hours_minutes">%1$d시간 %2$d분</string>
+
+    <!-- Tonight is finished. -->
+    <string name="cpage_done_title">오늘 테스트 완료</string>
+    <string name="cpage_done_day">%1$d/%2$d일</string>
+
+    <!-- Private feedback on Google Play. -->
+    <string name="cpage_feedback_title">비공개 의견</string>
+    <string name="cpage_feedback_note">크루 기간 동안 앱마다 한 번만 하면 돼요. 캡처는 저희 팀만 봐요.</string>
+    <string name="cpage_feedback_start">시작</string>
+    <string name="cpage_not_now">나중에</string>
+    <string name="cpage_feedback_use_saved">갤러리에서 선택</string>
+    <string name="cpage_feedback_step_start">\'시작\'을 누르고 화면 공유를 허용해 주세요.</string>
+    <string name="cpage_feedback_step_write">Play의 \'개발자에게 비공개 의견 전달\'에서 의견을 작성해 주세요.</string>
+    <string name="cpage_feedback_step_camera">보내기 전에 동그란 카메라 버튼을 눌러 주세요.</string>
+    <string name="cpage_feedback_hide">다시 보지 않기</string>
+    <string name="cpage_send">보내기</string>
+    <string name="cpage_feedback_edit_failed">편집한 캡처를 저장하지 못했어요. 다시 시도해 주세요.</string>
+
+    <!-- Update cannot be sent yet. -->
+    <string name="cpage_update_blocked_title">아직 크루에 알릴 수 없어요</string>
+    <string name="cpage_ok">확인</string>
+    <string name="cpage_update_not_installed">먼저 이 휴대전화의 Google Play에서 내 앱을 설치해 주세요. 내 앱의 비공개 테스트에 참여 중이라 Play에서 받을 수 있어요.</string>
+    <string name="cpage_update_sideloaded">먼저 이 휴대전화의 Google Play에서 새 버전을 설치해 주세요. Android Studio나 파일로 설치한 앱은 인정되지 않아요.</string>
+    <string name="cpage_update_not_newer">크루에는 이미 이 버전으로 알렸어요. Play에 더 높은 버전을 출시하고 이 휴대전화의 Play에서 설치한 뒤 \'업데이트\'를 눌러 주세요.</string>
+    <string name="cpage_update_told">크루에 알렸어요. 24시간 안에 업데이트하면 돼요.</string>
+    <string name="cpage_feedback_already">이 앱은 이미 피드백 캡처가 있어요.</string>
+
+    <!-- Mark the app down tonight. -->
+    <string name="cpage_down_title">내 앱을 \'오늘 점검 중\'으로 표시할까요?</string>
+    <string name="cpage_down_body">오늘은 아무도 열지 않아도 돼요. 대신 Google의 14일 중 하루가 빠져요. 크루마다 %1$d회 쓸 수 있어요.</string>
+    <string name="cpage_down_confirm">점검 중으로 표시</string>
+    <string name="cpage_down_keep">그대로 두기</string>
+
+    <!-- Ask the team to put a removed app back. -->
+    <string name="cpage_appeal_title">%1$s 재참여 요청</string>
+    <string name="cpage_appeal_subtitle">빠진 날에 무슨 일이 있었는지 저희 팀에 알려 주세요. 보통 하루 안에 답해요.</string>
+    <string name="cpage_appeal_field">무슨 일이 있었나요?</string>
+    <string name="cpage_out_again_chip">다시 제외됨</string>
+    <string name="cpage_out_asked_chip">재참여 요청함</string>
+    <string name="cpage_out_refused_chip">요청 거절됨</string>
+    <string name="cpage_out_missed_two">이틀 연속으로 빠졌어요.</string>
+    <string name="cpage_out_again_title">내 앱이 이 크루에서 다시 제외됐어요</string>
+    <string name="cpage_out_again_line">저희 팀이 이미 한 번 다시 넣었어요. %1$s 재참여는 두 번 요청할 수 없어요.</string>
+    <string name="cpage_out_new_crew">새 크루에 올리기</string>
+    <string name="cpage_out_title">내 앱이 이 크루에서 제외됐어요</string>
+    <string name="cpage_out_cannot_ask">지금은 재참여를 요청할 수 없어요.</string>
+    <string name="cpage_out_can_ask_line">%1$s 이제 아무도 이 앱을 열지 않고, 나도 여기서 더 열 앱이 없어요.</string>
+    <string name="cpage_out_ask">재참여 요청하기</string>
+    <string name="cpage_out_waiting_title">저희 팀이 확인하고 있어요</string>
+    <string name="cpage_out_waiting_line">답이 오면 알림으로 알려 드려요. 보통 하루 안이에요. 그때까지는 새 크루에 앱을 올릴 수 없어요.</string>
+    <string name="cpage_out_refused_title">내 앱은 재참여할 수 없어요</string>
+    <string name="cpage_out_unanswered">저희 팀이 답하기 전에 크루가 끝났어요.</string>
+    <string name="cpage_out_team_said">저희 팀 답변: %1$s</string>
+    <string name="cpage_out_hint">휴대전화 고장처럼 문제가 있었나요? 저희 팀에 알려 주세요. 거절되면 새 크루에 올릴 수 있어요.</string>
+    <string name="cpage_out_you_wrote">내가 쓴 내용: %1$s</string>
+
+    <!-- TalkBack while loading. -->
+    <string name="cpage_loading_open">모집 중인 크루 불러오는 중</string>
+    <string name="cpage_loading_tonight">오늘 정보 불러오는 중</string>
+    <string name="cpage_loading_crews">내 크루 불러오는 중</string>
+    <string name="cpage_loading_finished">완료한 크루 불러오는 중</string>
+    <string name="cpage_loading_crew">크루 불러오는 중</string>
+    <string name="cpage_loading_testers">테스터 불러오는 중</string>
+    <string name="cpage_your_runs">진행 중</string>
+
+    <!-- A crew's own page. -->
+    <string name="cpage_page_title">크루</string>
+    <string name="cpage_page_failed">크루를 불러오지 못했어요</string>
+    <string name="cpage_page_gone_title">이 크루에 참여하고 있지 않아요</string>
+    <string name="cpage_page_gone_body">앱이 빠졌거나 반려돼서 이 크루는 더 볼 수 없어요.</string>
+    <plurals name="cpage_page_members_button">
+        <item quantity="other">크루원 %1$d명</item>
+    </plurals>
+    <string name="cpage_quote">“%1$s”</string>
+    <string name="cpage_withdraw_title">신고를 취소할까요?</string>
+    <string name="cpage_withdraw_body">%1$s 앱이 오늘 테스트 목록에 다시 올라와요.</string>
+    <string name="cpage_withdraw_confirm">신고 취소</string>
+    <string name="cpage_takeout_title">%1$s 앱을 뺄까요?</string>
+    <string name="cpage_takeout_free">무료로 배정된 자리라 돌려받는 tix는 없어요. 언제든 다시 크루에 올릴 수 있어요.</string>
+    <plurals name="cpage_takeout_refund">
+        <item quantity="other">%1$d tix를 돌려받아요. 언제든 다시 크루에 올릴 수 있어요.</item>
+    </plurals>
+    <string name="cpage_takeout_confirm">앱 빼기</string>
+    <string name="cpage_takeout_keep">그대로 두기</string>
+    <string name="cpage_leave_title">%1$s에서 나갈까요?</string>
+    <string name="cpage_leave_waiting">이 크루에는 다시 도우미로 참여할 수 없어요.</string>
+    <plurals name="cpage_leave_keep">
+        <item quantity="other">받은 %1$d tix는 그대로 남아요.</item>
+    </plurals>
+    <string name="cpage_leave_running">오늘 몫은 받지 못하고, 이 크루에는 다시 도우미로 참여할 수 없어요.</string>
+    <string name="cpage_leave_confirm">나가기</string>
+    <string name="cpage_leave_stay">계속 있기</string>
+    <string name="cpage_timer_title">타이머를 화면에 띄울까요?</string>
+    <plurals name="cpage_timer_body">
+        <item quantity="other">앱 위에 로그인 정보가 담긴 작은 타이머가 떠서 %1$d초가 언제 지나는지 알 수 있어요.</item>
+    </plurals>
+    <string name="cpage_timer_allow">허용</string>
+    <string name="cpage_usage_title">TestTrack이 사용 시간을 볼 수 있게 해 주세요</string>
+    <string name="cpage_usage_body">사용 정보 접근(사용 기록 액세스) 권한이 없으면 Android가 %1$s 앱을 얼마나 열었는지 알려 주지 않아서 인정되지 않아요.</string>
+    <string name="cpage_usage_open">설정 열기</string>
+
+    <!-- A tester's profile popup. -->
+    <string name="cpage_profile_report">신고</string>
+    <string name="cpage_profile_block">차단</string>
+    <string name="cpage_profile_unblock">차단 해제</string>
+    <string name="cpage_profile_you">나</string>
+    <string name="cpage_profile_volunteer">도우미</string>
+    <string name="cpage_profile_out_night">%1$d일째 제외</string>
+    <string name="cpage_profile_out">크루에서 제외</string>
+    <string name="cpage_profile_missed">%1$d일 빠짐</string>
+    <string name="cpage_profile_since_night">%1$d일째부터</string>
+    <string name="cpage_profile_night">%1$d일째</string>
+
+    <!-- The testers page of a crew. -->
+    <string name="cpage_members_title">%1$s 테스터</string>
+    <string name="cpage_testers">테스터</string>
+    <string name="cpage_members">크루원</string>
+    <string name="cpage_volunteers">도우미</string>
+    <string name="cpage_cleared_on">%1$s에 상세 정보 삭제됨</string>
+    <string name="cpage_cleared">상세 정보 삭제됨</string>
+    <string name="cpage_members_cleared_body">크루가 끝나고 3일 뒤에 테스터와 캡처가 삭제돼요. 결과는 크루 페이지에 남아요.</string>
+    <string name="cpage_back_to">%1$s 화면으로 돌아가기</string>
+    <string name="cpage_back_to_crew">크루로 돌아가기</string>
+    <string name="cpage_members_refused">여기서는 테스터를 볼 수 없어요</string>
+    <string name="cpage_members_failed">테스터를 불러오지 못했어요</string>
+    <string name="cpage_summary_every_night">%2$d명 중 %1$d명이 %3$s 앱을 매일 열었어요</string>
+    <string name="cpage_summary_every_night_your_app">%2$d명 중 %1$d명이 내 앱을 매일 열었어요</string>
+    <string name="cpage_summary_tonight">%2$d명 중 %1$d명이 오늘 %3$s 앱을 열었어요</string>
+    <string name="cpage_summary_tonight_your_app">%2$d명 중 %1$d명이 오늘 내 앱을 열었어요</string>
+    <string name="cpage_note_pictures_until">최근 3일 캡처는 %1$s까지 보관돼요. 누르면 크게 볼 수 있어요.</string>
+    <string name="cpage_note_pictures">최근 3일 캡처예요. 누르면 크게 볼 수 있어요.</string>
+    <string name="cpage_note_in_and_left">%1$d명 참여 중, %2$d명 나감. %3$d명은 매일 계속 열어야 해요.</string>
+    <string name="cpage_note_in">%1$d명 참여 중. %2$d명은 매일 계속 열어야 해요.</string>
+    <string name="cpage_note_volunteer">손 표시는 도우미예요. 여기에 올린 앱은 없지만 Google 기준에는 크루원처럼 포함돼요.</string>
+    <string name="cpage_line_taken_out_day">%1$d일째 제외</string>
+    <string name="cpage_line_left_run">나감</string>
+    <plurals name="cpage_line_all_days">
+        <item quantity="other">%1$d일 모두</item>
+    </plurals>
+    <plurals name="cpage_line_of_days">
+        <item quantity="other">%2$d일 중 %1$d일</item>
+    </plurals>
+    <string name="cpage_not_joined">참여 전</string>
+    <string name="cpage_line_reported">신고함</string>
+    <string name="cpage_line_opened_at_by_hand">%1$s에 내 앱 열었음, 직접 고른 사진</string>
+    <string name="cpage_line_opened_by_hand">내 앱 열었음, 직접 고른 사진</string>
+    <string name="cpage_line_opened_at">%1$s에 내 앱 열었음</string>
+    <string name="cpage_line_opened_tonight">오늘 내 앱 열었음</string>
+    <string name="cpage_line_waiting_long">캡처가 몇 시간째 대기 중</string>
+    <string name="cpage_line_on_its_way">캡처 전송 중</string>
+    <string name="cpage_line_missed_yesterday">어제 빠짐</string>
+    <string name="cpage_line_not_owed">오늘은 대상 아님</string>
+    <string name="cpage_line_not_yet">오늘은 아직</string>
+    <string name="cpage_line_with_days">%1$s, %2$s</string>
+
+    <!-- A tester's card. -->
+    <string name="cpage_tile_see_who">누구인지 보기</string>
+    <string name="cpage_tile_their_day">상대 %1$d일째</string>
+    <string name="cpage_tile_remove">%1$s 빼기</string>
+    <plurals name="cpage_tile_ring">
+        <item quantity="other">%1$s, %2$d일 동안 내 앱 열었음</item>
+    </plurals>
+
+    <!-- The reader's own app on a running crew. -->
+    <string name="cpage_card_opened_tonight">오늘 %1$d/%2$d명 열었음</string>
+    <string name="cpage_card_not_installed">이 휴대전화에 없음</string>
+    <string name="cpage_card_reports">크루원이 남긴 내용이에요. 최신순이며 작성자는 안 보여요.</string>
+    <string name="cpage_card_see_testers">테스트한 사람 보기</string>
+    <string name="cpage_card_day">%1$d일째</string>
+    <string name="cpage_card_keep_counting">%1$d명 유지 필요</string>
+    <string name="cpage_card_counting_info">Google 기준 유지하기</string>
+    <string name="cpage_card_google_asks">Google은 최소 %1$s이 %2$s 내내 내 앱을 열기를 요구해요.</string>
+    <plurals name="cpage_card_google_asks_nights">
+        <item quantity="other">%1$d일</item>
+    </plurals>
+    <plurals name="cpage_count_testers">
+        <item quantity="other">테스터 %1$d명</item>
+    </plurals>
+
+    <!-- The grid of squares. -->
+    <string name="cpage_grid_tap_face">얼굴을 누르면 누구인지 보여요</string>
+    <plurals name="cpage_nights_done">
+        <item quantity="other">%1$d일 완료</item>
+    </plurals>
+    <string name="cpage_grid_on_track">Google 기준 충족 중</string>
+    <plurals name="cpage_grid_short_on">
+        <item quantity="other">%1$s일째 인원 부족</item>
+    </plurals>
+    <string name="cpage_key_title">칸 색상 안내</string>
+    <string name="cpage_key_intro_finished">칸 하나는 테스터 한 명의 하루예요. 날짜 아래 숫자는 앱을 연 인원이에요.</string>
+    <string name="cpage_key_intro">칸 하나는 테스터 한 명의 하루예요. 날짜 아래 숫자는 인정된 인원이에요. Google 기준은 %1$d명이에요.</string>
+    <string name="cpage_square_picture_kept">캡처 보관 중</string>
+    <string name="cpage_square_picture_in">캡처 도착</string>
+    <string name="cpage_square_by_hand">직접 고름</string>
+    <string name="cpage_square_opened">열었음</string>
+    <string name="cpage_square_on_its_way">전송 중</string>
+    <string name="cpage_square_waiting_long">몇 시간째 대기</string>
+    <string name="cpage_square_missed">빠짐</string>
+    <string name="cpage_square_not_owed">대상 아님</string>
+    <string name="cpage_square_tonight">오늘</string>
+    <string name="cpage_square_after_left">나간 뒤</string>
+    <string name="cpage_square_to_come">예정</string>
+    <string name="cpage_grid_face_volunteer">%1$s, 도우미</string>
+    <string name="cpage_heard_picture">%1$s, %2$d일째: 캡처 도착</string>
+    <string name="cpage_heard_by_hand">%1$s, %2$d일째: 직접 고름</string>
+    <string name="cpage_heard_opened">%1$s, %2$d일째: 열었음</string>
+    <string name="cpage_heard_on_its_way">%1$s, %2$d일째: 전송 중</string>
+    <string name="cpage_heard_waiting_long">%1$s, %2$d일째: 몇 시간째 대기</string>
+    <string name="cpage_heard_missed">%1$s, %2$d일째: 빠짐</string>
+    <string name="cpage_heard_not_owed">%1$s, %2$d일째: 대상 아님</string>
+    <string name="cpage_heard_tonight">%1$s, %2$d일째: 오늘</string>
+    <string name="cpage_heard_to_come">%1$s, %2$d일째: 예정</string>
+    <string name="cpage_heard_not_joined">%1$s, %2$d일째: 참여 전</string>
+
+    <!-- A finished crew. -->
+    <plurals name="cpage_record_finished_with">
+        <item quantity="other">테스터 %1$d명으로 완료</item>
+    </plurals>
+    <string name="cpage_record_left_on_day">%1$d일째에 나감</string>
+    <string name="cpage_record_left">중간에 나감</string>
+    <string name="cpage_record_out_day_reason">%1$d일째 제외: %2$s</string>
+    <string name="cpage_record_out_team_reason">TestTrack 팀이 제외함: %1$s</string>
+    <string name="cpage_record_out_team">TestTrack 팀이 제외함</string>
+    <string name="cpage_record_moved_to">이동한 크루: %1$s</string>
+    <string name="cpage_record_moved_elsewhere">다른 크루로 이동</string>
+    <string name="cpage_record_crew_cancelled">크루 취소됨</string>
+    <string name="cpage_record_dates_same_month">%1$s~%2$s</string>
+    <string name="cpage_record_dates">%1$s~%2$s</string>
+    <string name="cpage_record_clear_tonight">오늘 상세 정보 삭제</string>
+    <plurals name="cpage_record_clear_in">
+        <item quantity="other">%1$d일 후 상세 정보 삭제</item>
+    </plurals>
+    <string name="cpage_record_opens_today">오늘 열려요</string>
+    <plurals name="cpage_record_opens_in">
+        <item quantity="other">%1$s에 열려요, %2$d일 후</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_left">
+        <item quantity="other">%1$d일 테스트 후 나감</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_out">
+        <item quantity="other">%1$d일 테스트 후 제외</item>
+    </plurals>
+    <string name="cpage_record_every_night">매일 연 테스터 %1$d명</string>
+    <string name="cpage_record_taken_out">제외됨</string>
+    <string name="cpage_record_every_kept">매일 다 채움</string>
+    <string name="cpage_record_kept_of">%2$d일 중 %1$d일 채움</string>
+    <plurals name="cpage_night_count_kept">
+        <item quantity="other">%1$d일 완료</item>
+    </plurals>
+    <plurals name="cpage_night_count_short">
+        <item quantity="other">%1$d일 일부만</item>
+    </plurals>
+    <plurals name="cpage_night_count_missed">
+        <item quantity="other">%1$d일 빠짐</item>
+    </plurals>
+    <plurals name="cpage_night_count_let_off">
+        <item quantity="other">%1$d일 면제</item>
+    </plurals>
+    <plurals name="cpage_night_count_reported">
+        <item quantity="other">%1$d일 신고</item>
+    </plurals>
+    <string name="cpage_night_after_out">앱이 제외된 뒤</string>
+    <string name="cpage_night_after_left">내가 나간 뒤</string>
+    <string name="cpage_night_not_in">내 기간 아님</string>
+    <string name="cpage_night_said_kept">%1$d일째 완료</string>
+    <string name="cpage_night_said_short">%1$d일째 일부만</string>
+    <string name="cpage_night_said_missed">%1$d일째 빠짐</string>
+    <string name="cpage_night_said_let_off">%1$d일째 면제</string>
+    <string name="cpage_night_said_reported">%1$d일째 신고</string>
+    <string name="cpage_night_said_after_left">%1$d일째 내가 나간 뒤</string>
+    <string name="cpage_night_said_not_in">%1$d일째 내 기간 아님</string>
+    <string name="cpage_record_you_left">나감</string>
+    <string name="cpage_record_moved_on_day">%1$d일째 이동</string>
+    <string name="cpage_record_moved">이동함</string>
+    <string name="cpage_record_cancelled">취소됨</string>
+
+    <!-- Reward for a run with no missed night. -->
+    <string name="cpage_record_perfect_title">개근 달성</string>
+    <string name="cpage_record_perfect_hint">하루도 빠짐없이 채웠어요.</string>
+    <plurals name="cpage_record_claim">
+        <item quantity="other">%1$d tix 받기</item>
+    </plurals>
+    <string name="cpage_record_prod_title">프로덕션 액세스를 받았나요?</string>
+    <string name="cpage_record_prod_hint">Google의 신청 결과가 나오면 알려 주세요.</string>
+    <plurals name="cpage_record_reward">
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <string name="cpage_record_yes">예</string>
+    <string name="cpage_record_no">아니요</string>
+    <string name="cpage_record_open_crew">%1$s 열기</string>
+    <string name="cpage_record_seat_moved">자리도 함께 옮겨져서 tix가 두 번 쓰이지 않았어요.</string>
+    <plurals name="cpage_record_tix_back">
+        <item quantity="other">%1$d tix를 돌려받았어요.</item>
+    </plurals>
+    <plurals name="cpage_record_cleared_after">
+        <item quantity="other">크루가 끝나고 %1$d일 뒤에 날짜별 기록, 테스터, 캡처가 삭제돼요. 결과와 앱 목록은 남아요.</item>
+    </plurals>
+    <string name="cpage_record_cleared_after_some">크루가 끝나고 며칠 뒤에 날짜별 기록, 테스터, 캡처가 삭제돼요. 결과와 앱 목록은 남아요.</string>
+    <string name="cpage_record_new_crew">새 크루에 올리기</string>
+    <plurals name="cpage_record_claimed">
+        <item quantity="other">%1$d tix 받음</item>
+    </plurals>
+    <string name="cpage_record_prod_yes">프로덕션 액세스 받음</string>
+    <string name="cpage_record_prod_no">프로덕션 액세스 아직 없음</string>
+    <string name="cpage_record_prod_missed">답변 안 함</string>
+
+    <!-- Uninstall all. -->
+    <plurals name="cpage_uninstall_on_phone">
+        <item quantity="other">이 휴대전화에 앱 %1$d개</item>
+    </plurals>
+    <string name="cpage_uninstall_all">모두 삭제 (%1$d)</string>
+    <string name="cpage_uninstall_asks">앱마다 Android가 확인해요</string>
+    <string name="cpage_uninstall_removing">앱 삭제 중</string>
+    <string name="cpage_uninstall_progress">%2$d개 중 %1$d개 삭제</string>
+    <string name="cpage_uninstall_stop">중지</string>
+    <string name="cpage_uninstall_kept">%1$s 앱은 남겼어요</string>
+    <string name="cpage_uninstall_kept_this">이 앱은 남겼어요</string>
+    <string name="cpage_uninstall_next">다음 앱</string>
+    <string name="cpage_uninstall_partial">%1$d개 삭제, %2$d개 남음</string>
+    <string name="cpage_uninstall_partial_line">일부를 남겼거나 중지했어요</string>
+    <string name="cpage_uninstall_rest">나머지 삭제 (%1$d)</string>
+    <plurals name="cpage_uninstall_all_removed">
+        <item quantity="other">앱 %1$d개 모두 삭제했어요</item>
+    </plurals>
+    <string name="cpage_uninstall_nothing_left">%1$s의 앱은 이 휴대전화에 남아 있지 않아요.</string>
+    <string name="cpage_uninstall_nothing_left_this">이 크루의 앱은 이 휴대전화에 남아 있지 않아요.</string>
+    <string name="cpage_uninstall_none_title">남은 앱 없음</string>
+    <string name="cpage_uninstall_none_line">이 크루의 앱은 이미 모두 삭제했어요.</string>
+    <plurals name="cpage_uninstall_locked">
+        <item quantity="other">크루 전체가 끝나고 %1$d일 뒤에 열려요. 그때까지는 앱을 삭제하지 마세요.</item>
+    </plurals>
+    <string name="cpage_uninstall_why_locked">잠긴 이유</string>
+    <string name="cpage_uninstall_gone_heading">이미 삭제됨, 개수에서 제외</string>
+    <string name="cpage_uninstall_row_asking">Android 확인 중</string>
+    <string name="cpage_uninstall_row_removed">삭제함</string>
+    <string name="cpage_uninstall_row_kept">남겨 둠</string>
+    <string name="cpage_uninstall_row_left">크루에서 나감</string>
+    <string name="cpage_uninstall_row_button">삭제</string>
+</resources>

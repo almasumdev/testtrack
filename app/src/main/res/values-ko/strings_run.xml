@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- P8: a crew's run tonight. -->
+
+    <!-- Buttons on an app's tile. -->
+    <string name="run_action_update">업데이트</string>
+    <string name="run_action_uninstall">삭제</string>
+    <string name="run_action_withdraw">신고 취소</string>
+    <string name="run_action_write">작성</string>
+    <string name="run_action_add_screenshot">스크린샷 추가</string>
+    <string name="run_action_report">신고</string>
+
+    <!-- The status line on an app's tile. -->
+    <string name="run_tile_left">제외된 앱</string>
+    <string name="run_tile_left_why">이 앱은 더 이상 테스트하지 않아도 돼요.</string>
+    <string name="run_tile_reported_not_installed">신고함, 설치 안 됨</string>
+    <string name="run_tile_reported_needs_play">신고함, Play 버전 필요</string>
+    <string name="run_tile_reported_needs_update">신고함, 업데이트 필요</string>
+    <string name="run_tile_reported_tonight">오늘 신고함</string>
+    <string name="run_tile_play_required">Play 버전 필요</string>
+    <string name="run_tile_not_installed">설치 안 됨</string>
+    <string name="run_tile_outside_play">Google Play가 아닌 곳에서 설치한 앱이에요. Play 버전을 설치해야 테스트가 인정돼요.</string>
+    <string name="run_tile_update_required">업데이트 필수</string>
+    <string name="run_tile_update_available">업데이트 있음</string>
+    <string name="run_tile_upload_waiting">업로드 대기 중</string>
+    <string name="run_tile_upload_failed">업로드 실패</string>
+    <string name="run_tile_uploading_shot">스크린샷 업로드 중</string>
+    <string name="run_tile_upload_late_why">스크린샷이 이 휴대전화에 저장된 채 3시간 넘게 대기 중이에요. 다시 업로드해야 테스트가 완료돼요.</string>
+    <string name="run_tile_upload_failed_why">스크린샷은 이 휴대전화에 저장돼 있어요. 다시 시도해야 테스트가 완료돼요.</string>
+    <string name="run_tile_upload_going_why">업로드가 끝나면 테스트가 인정돼요.</string>
+    <string name="run_tile_shot_needed">스크린샷 필요</string>
+    <string name="run_shot_saved_why">앱 사용 시간은 저장했어요. 앱 스크린샷을 추가해야 테스트가 인정돼요.</string>
+    <string name="run_tile_opened">오늘 열었음</string>
+    <string name="run_tile_optional">오늘은 선택 사항</string>
+    <string name="run_tile_ready">테스트 가능</string>
+    <string name="run_tile_feedback_overdue">피드백 기한 지남</string>
+    <string name="run_tile_feedback_why">Google Play에 비공개 의견을 보내야 테스트가 인정돼요.</string>
+    <string name="run_tile_feedback_sent">피드백 보냄</string>
+    <string name="run_tile_picture_not_sent">캡처 전송 안 됨</string>
+    <string name="run_tile_picture_retry_why">피드백 캡처는 이 휴대전화에 저장돼 있어요. 다시 보내 주세요.</string>
+    <string name="run_tile_uploading_picture">캡처 업로드 중</string>
+    <string name="run_tile_private_overdue">비공개 의견 기한 지남</string>
+    <string name="run_tile_private_by">비공개 의견 [b]%1$d일째까지[/b]</string>
+    <string name="run_icons_said">오늘 앱: %1$s, %2$s, %3$s.</string>
+    <string name="run_icons_said_out">오늘 앱: %1$s, %2$s, %3$s, %4$s.</string>
+    <plurals name="run_icons_opened">
+        <item quantity="other">%1$d개 열었음</item>
+    </plurals>
+    <plurals name="run_icons_reported">
+        <item quantity="other">%1$d개 신고함</item>
+    </plurals>
+    <plurals name="run_icons_left">
+        <item quantity="other">%1$d개 남음</item>
+    </plurals>
+    <plurals name="run_icons_out">
+        <item quantity="other">%1$d개 제외</item>
+    </plurals>
+    <string name="run_update_named_now">%1$s 님이 %2$s 버전을 출시했어요. 이전 버전은 열어도 인정되지 않으니 업데이트한 뒤에 열어 주세요.</string>
+    <string name="run_update_new_now">%1$s 님이 새 버전을 출시했어요. 이전 버전은 열어도 인정되지 않으니 업데이트한 뒤에 열어 주세요.</string>
+    <string name="run_update_named_until">%1$s 님이 %2$s 버전을 출시했어요. 지금 버전은 %3$s까지 인정되고, 그 뒤에는 새 버전만 인정돼요.</string>
+    <string name="run_update_new_until">%1$s 님이 새 버전을 출시했어요. 지금 버전은 %2$s까지 인정되고, 그 뒤에는 새 버전만 인정돼요.</string>
+    <string name="run_view_crew">크루 보기</string>
+    <string name="run_open_app">%1$s 열기</string>
+    <string name="run_nights_done">내 테스트 기간이 끝났어요</string>
+    <string name="run_miss_tonight_too">오늘도 빠지면 내 앱이 이 크루에서 제외돼요.</string>
+    <string name="run_no_need_tonight">오늘은 안 열어도 돼요.</string>
+    <plurals name="run_tix_earned">
+        <item quantity="other">%1$d tix 받음</item>
+    </plurals>
+
+    <!-- Run tab, the top card about tonight. -->
+    <string name="run_summary_tonight">오늘</string>
+    <string name="run_summary_guide">테스트 안내</string>
+    <plurals name="run_summary_left_caption">
+        <item quantity="other">개 남음</item>
+    </plurals>
+    <string name="run_summary_completed">완료</string>
+    <string name="run_summary_opened">열었음</string>
+    <string name="run_summary_nothing_more">더 열 앱 없음</string>
+    <plurals name="run_summary_apps_left">
+        <item quantity="other">앱 %1$d개 남음</item>
+    </plurals>
+    <string name="run_summary_nothing_tonight">오늘 열 앱 없음</string>
+    <string name="run_summary_done_tonight">오늘 테스트 완료</string>
+    <string name="run_summary_closes">모든 크루원이 끝나면 크루가 종료돼요.</string>
+    <string name="run_summary_out">내 앱은 더 이상 이 크루들에 없어요.</string>
+    <string name="run_summary_crews_to_go">%1$s, %2$s 남음</string>
+    <string name="run_summary_per_app">앱당 %1$d초</string>
+    <plurals name="run_summary_nights_left">
+        <item quantity="other">%1$d일 남음</item>
+    </plurals>
+    <string name="run_summary_run_all">모두 열기</string>
+    <plurals name="run_summary_run_all_ready">
+        <item quantity="other">%1$d개 모두 열기</item>
+    </plurals>
+    <string name="run_guide_open">앱마다 [b]%1$s[/b] 동안 열어요. [b]%2$s[/b] 이상 화면에 떠 있고 [b]캡처[/b]가 있어야 인정돼요.</string>
+    <plurals name="run_guide_seconds">
+        <item quantity="other">%1$d초</item>
+    </plurals>
+    <string name="run_guide_setup">[b]Google Play[/b]에서 설치하고 [b]사용 정보 접근[/b] 권한을 켜 주세요. 테스트를 시작할 때 [b]화면 공유[/b]를 허용해 주세요.</string>
+    <string name="run_guide_midnight">[b]내 시간 기준 자정[/b] 전에 오늘 앱을 모두 열어 주세요. 대기 중인 캡처는 자동으로 다시 보내요.</string>
+    <string name="run_guide_done">확인</string>
+    <string name="run_updates_heading">확인할 것</string>
+    <plurals name="run_updates_to_install">
+        <item quantity="other">설치할 앱 %1$d개</item>
+    </plurals>
+    <plurals name="run_updates_get_copy">
+        <item quantity="other">Google Play 버전을 설치해 주세요</item>
+    </plurals>
+    <string name="run_updates_view">보기</string>
+    <string name="run_updates_missed">어제 빠짐</string>
+    <string name="run_updates_missed_in">어제 %1$s에서 빠짐</string>
+    <plurals name="run_updates_left">
+        <item quantity="other">[b]자정 전[/b]에 열 앱 %1$d개</item>
+    </plurals>
+    <plurals name="run_updates_left_in">
+        <item quantity="other">%2$s에서 [b]자정 전[/b]에 열 앱 %1$d개</item>
+    </plurals>
+    <string name="run_updates_finish">내 시간 기준 자정 전에 열어야 할 앱을 모두 열어 주세요.</string>
+    <string name="run_shots_missing">스크린샷 없음</string>
+    <string name="run_shots_time_saved">%1$s 테스트 시간은 저장했어요</string>
+    <string name="run_shots_retake_or_saved">다시 찍거나 저장해 둔 스크린샷을 쓸 수 있어요.</string>
+    <string name="run_shots_add">추가</string>
+    <string name="run_shots_waiting">업로드 3시간 넘게 대기 중</string>
+    <plurals name="run_shots_failed">
+        <item quantity="other">업로드 %1$d건 실패</item>
+    </plurals>
+    <plurals name="run_shots_uploading">
+        <item quantity="other">스크린샷 %1$d장 업로드 중</item>
+    </plurals>
+    <plurals name="run_shots_saved">
+        <item quantity="other">스크린샷 %1$d장이 이 휴대전화에 저장돼 있어요</item>
+    </plurals>
+    <string name="run_shots_late_why">스크린샷이 3시간 넘게 대기 중이에요. 업로드가 끝나야 테스트가 인정돼요. 인터넷 연결을 확인하고 다시 시도해 주세요.</string>
+    <string name="run_shots_failed_why">스크린샷은 이 휴대전화에 저장돼 있어요. 다시 시도해서 테스트를 마쳐 주세요.</string>
+    <plurals name="run_shots_counts_once">
+        <item quantity="other">스크린샷이 전송되면 인정돼요. 인터넷 연결을 확인해 주세요.</item>
+    </plurals>
+    <string name="run_choice_title">스크린샷 추가</string>
+    <string name="run_choice_body">사용 시간은 저장했어요. 스크린샷을 추가해야 테스트가 인정돼요.</string>
+    <string name="run_choice_retake">다시 찍기</string>
+    <string name="run_choice_use_saved">갤러리에서 선택</string>
+    <plurals name="run_attention_feedback">
+        <item quantity="other">피드백이 필요한 앱 %1$d개</item>
+    </plurals>
+    <plurals name="run_attention_update">
+        <item quantity="other">업데이트가 필요한 앱 %1$d개</item>
+    </plurals>
+    <plurals name="run_attention_mixed">
+        <item quantity="other">확인이 필요한 앱 %1$d개</item>
+    </plurals>
+    <string name="run_attention_feedback_why">이 앱들은 Google Play에 비공개 의견을 보내야 테스트가 인정돼요.</string>
+    <string name="run_attention_update_why">설치된 버전이 필요한 버전보다 낮아요. Google Play에서 업데이트한 뒤 테스트해 주세요.</string>
+    <string name="run_attention_mixed_why">비공개 의견이 필요한 앱도 있고, Google Play 업데이트가 필요한 앱도 있어요. 목록에서 앱별로 할 일을 확인해 주세요.</string>
+    <string name="run_attention_feedback_title">피드백이 필요한 앱</string>
+    <string name="run_attention_update_title">업데이트할 앱</string>
+    <string name="run_attention_mixed_title">확인이 필요한 앱</string>
+    <string name="run_attention_ready">이제 테스트할 수 있는 앱이에요.</string>
+    <string name="run_installs_title">설치할 앱</string>
+    <string name="run_installs_ready">모두 준비됐어요. 오늘 테스트를 이어서 하세요.</string>
+    <string name="run_installs_get_play">Google Play 버전을 설치해 주세요</string>
+    <string name="run_installs_missing">아직 설치 안 됨</string>
+
+    <!-- A crew's card in the list of runs. -->
+    <string name="run_row_night">%2$d일 중 %1$d일째</string>
+    <string name="run_row_out">제외됐어요</string>
+    <string name="run_row_starts_in">%1$s 후 시작</string>
+    <string name="run_row_starts_any_moment">곧 시작해요</string>
+    <string name="run_row_app_out">내 앱이 제외됐어요</string>
+    <string name="run_row_done_tonight">오늘 완료</string>
+    <plurals name="run_row_apps_left">
+        <item quantity="other">오늘 %1$d개 남음</item>
+    </plurals>
+    <plurals name="run_row_opened_yours">
+        <item quantity="other">%2$d명 중 %1$d명이 내 앱을 열었어요</item>
+    </plurals>
+    <string name="run_row_missed">어제 빠졌어요. 내 앱이 남으려면 오늘은 다 열어 주세요.</string>
+
+    <!-- A crew's page, the big card at the top about tonight. -->
+    <string name="run_hero_was_last">마지막 날이었어요.</string>
+    <string name="run_hero_day_begins">%1$d일째는 내 시간 기준 자정에 시작해요.</string>
+    <string name="run_hero_nothing_tonight">오늘은 열 앱이 없어요.</string>
+    <string name="run_hero_no_misses">빠진 날이 없어요.</string>
+    <string name="run_hero_owe_nothing">오늘은 열어야 할 앱이 없어서 빠진 날로 처리되지 않아요.</string>
+    <plurals name="run_hero_all_opened">
+        <item quantity="other">%1$d개 모두 열었어요.</item>
+    </plurals>
+    <string name="run_hero_not_from_play">%1$s 앱은 Google Play에서 설치한 게 아니에요. 먼저 Play에서 설치해 주세요.</string>
+    <string name="run_hero_needs_update">%1$s 앱은 업데이트해야 인정돼요.</string>
+    <plurals name="run_hero_need_play">
+        <item quantity="other">앱 %1$d개는 먼저 업데이트하거나 Google Play 버전을 설치해야 해요.</item>
+    </plurals>
+    <plurals name="run_hero_volunteer_rule">
+        <item quantity="other">내 시간 기준 자정까지 %1$d개를 모두 열어 주세요. 하나라도 안 열면 제외돼요.</item>
+    </plurals>
+    <string name="run_hero_last_tonight">오늘이 마지막 날이에요.</string>
+    <plurals name="run_hero_chip_missed">
+        <item quantity="other">%1$d일째, %2$d일 빠짐</item>
+    </plurals>
+    <string name="run_hero_chip_day">%2$d일 중 %1$d일째</string>
+    <string name="run_hero_optional">오늘은 선택 사항이에요</string>
+    <string name="run_hero_done">오늘 테스트 완료</string>
+    <plurals name="run_hero_left_tonight">
+        <item quantity="other">오늘 %1$d개 남음</item>
+    </plurals>
+    <plurals name="run_hero_nights_done">
+        <item quantity="other">%1$d일 완료</item>
+    </plurals>
+    <plurals name="run_hero_days_done">
+        <item quantity="other">%1$d일 완료</item>
+    </plurals>
+    <plurals name="run_hero_to_go">
+        <item quantity="other">%1$d일 남음</item>
+    </plurals>
+    <plurals name="run_hero_open_all">
+        <item quantity="other">%1$d개 모두 열기</item>
+    </plurals>
+    <plurals name="run_hero_open_other">
+        <item quantity="other">나머지 %1$d개 열기</item>
+    </plurals>
+    <plurals name="run_hero_open_on_phone">
+        <item quantity="other">설치된 %1$d개 열기</item>
+    </plurals>
+    <plurals name="run_hero_chip_nights">
+        <item quantity="other">%2$d일 중 %1$d일</item>
+    </plurals>
+    <string name="run_hero_finished">내 테스트 완료</string>
+    <string name="run_hero_finished_why">내 테스트 기간은 끝났어요. 다른 크루원이 모두 끝나면 크루가 종료돼요.</string>
+    <string name="run_hero_nothing_to_open">열 앱 없음</string>
+
+    <!-- The app owner's card on a crew's page. -->
+    <string name="run_tools_downs_left">%2$d회 중 %1$d회 남음</string>
+    <string name="run_tools_title">크루에 알리기</string>
+    <string name="run_tools_new_version">Play에 새 버전</string>
+    <string name="run_tools_play_has">Play 버전 %1$s</string>
+    <string name="run_tools_play_and_crew">Play %1$s, 크루 안내 %2$s</string>
+    <string name="run_tools_update">업데이트</string>
+    <string name="run_tools_notify">알리기</string>
+    <string name="run_tools_down">오늘 점검 중</string>
+    <string name="run_tools_down_on">오늘 적용 중</string>
+    <string name="run_tools_down_none">남은 횟수 없음</string>
+    <string name="run_tools_down_turn_on">켜기</string>
+    <string name="run_tools_update_explain">업데이트 알리기를 누르면 Google Play에 새 버전이 나왔다고 크루에 알려요. 크루원은 24시간 안에 설치하면 돼요.</string>
+    <plurals name="run_tools_down_explain">
+        <item quantity="other">\'오늘 점검 중\'을 켜면 오늘은 아무도 내 앱을 열지 않아도 돼요. 크루마다 %1$d회 쓸 수 있어요.</item>
+    </plurals>
+
+    <!-- The sheet of one app in a crew. -->
+    <string name="run_sheet_by">개발자 %1$s, %2$s</string>
+    <string name="run_sheet_sign_in">테스터용 로그인 정보</string>
+    <string name="run_sheet_no_sign_in">로그인 없이 바로 열려요.</string>
+    <string name="run_sheet_update_play">Google Play에서 업데이트</string>
+    <string name="run_sheet_not_from_play">Google Play에서 설치한 앱이 아니라서 열어도 인정되지 않아요. 삭제한 뒤 Play에서 설치해 주세요.</string>
+    <string name="run_sheet_install_play">Play에서 설치</string>
+    <string name="run_sheet_open_again">%1$s 다시 열기</string>
+    <string name="run_sheet_open_page">Play 페이지 열기</string>
+    <string name="run_sheet_wont_install">설치가 안 돼요</string>
+    <plurals name="run_sheet_say_why">
+        <item quantity="other">이유를 적어 주세요. 아니요가 %1$d건이면 앱이 %2$s 님에게 반려돼요.</item>
+    </plurals>
+    <string name="run_sheet_reported">신고했어요</string>
+    <string name="run_sheet_reported_before_run">작성한 내용은 앱 개발자에게 전달됐어요. 시작 후에도 안 되면 그날 신고해 주세요.</string>
+    <string name="run_sheet_owner_has">작성한 내용은 앱 개발자에게 전달됐어요.</string>
+    <string name="run_sheet_not_against">오늘은 불이익이 없어요.</string>
+    <string name="run_sheet_report_problem">문제 신고</string>
+    <string name="run_sheet_problem_install">설치가 안 되거나, 튕기거나, 로그인이 안 돼요</string>
+    <string name="run_sheet_problem_run">열리지 않거나 로그인이 안 돼요.</string>
+    <string name="run_sheet_stops_counting">오늘은 빠진 날로 치지 않아요.</string>
+
+    <!-- The card about opened apps whose picture has not arrived. -->
+    <plurals name="run_due_sending">
+        <item quantity="other">캡처 %1$d장 전송 중</item>
+    </plurals>
+    <string name="run_due_waiting_long">3시간 넘게 대기 중이에요.</string>
+    <string name="run_due_waiting_long_offline">3시간 넘게 대기 중이에요. 캡처가 전송되면 인정돼요. 인터넷 연결을 확인해 주세요.</string>
+    <plurals name="run_due_opened_timed">
+        <item quantity="other">앱을 열었고 시간도 기록됐어요. 캡처가 전송되면 인정돼요.</item>
+    </plurals>
+    <plurals name="run_due_missing">
+        <item quantity="other">캡처 %1$d장 없음</item>
+    </plurals>
+    <string name="run_due_needs">%1$s 캡처가 필요해요</string>
+    <string name="run_due_needs_why">앱은 열었지만 캡처가 저장되지 않았어요. 지금 찍거나 휴대전화에서 골라야 오늘 테스트가 인정돼요.</string>
+    <string name="run_due_open_again">다시 열기</string>
+    <string name="run_due_pick">사진 고르기</string>
+    <string name="run_due_picked_note">직접 고른 사진은 앱 개발자에게 직접 추가한 것으로 표시돼요.</string>
+
+    <!-- The dialog before a night's round starts. -->
+    <string name="run_asks_title">앱마다 캡처 1장</string>
+    <plurals name="run_asks_body">
+        <item quantity="other">앱마다 %1$d초 동안 열리고, 앱 개발자에게 캡처가 전달돼요. Android에서 화면 공유를 한 번 물어봐요.</item>
+    </plurals>
+    <string name="run_asks_start">시작</string>
+    <string name="run_asks_not_now">나중에</string>
+    <string name="run_asks_dont_show">다시 보지 않기</string>
+    <string name="run_picture_open">캡처 열기</string>
+    <string name="run_picture_title">%1$d일째, %2$s</string>
+    <plurals name="run_picture_opened_at_for">
+        <item quantity="other">%1$s 앱을 %2$s에 열고 %3$d초 사용했어요.</item>
+    </plurals>
+    <string name="run_picture_opened_at">%1$s 앱을 %2$s에 열었어요.</string>
+    <plurals name="run_picture_opened_for">
+        <item quantity="other">%1$s 앱을 열고 %2$d초 사용했어요.</item>
+    </plurals>
+    <string name="run_picture_opened">%1$s 앱을 열었어요.</string>
+    <string name="run_picture_by_hand">직접 고른 사진이에요.</string>
+    <string name="run_picture_by_app">TestTrack이 캡처했어요.</string>
+    <string name="run_round_cant_open">%1$s 앱은 여기서 열 수 없어요. 휴대전화의 앱 목록에서 열어 주세요.</string>
+    <string name="run_pictures_unreachable">TestTrack에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.</string>
+    <string name="run_vote_play_first">먼저 Google Play에서 %1$s 앱을 설치해 주세요. 다른 곳에서 받은 앱은 인정되지 않아요.</string>
+    <string name="run_withdraw_unavailable">아직 신고를 취소할 수 없어요.</string>
+    <plurals name="run_taken_out">
+        <item quantity="other">%1$s 앱을 뺐어요. %2$d tix를 돌려받았어요.</item>
+    </plurals>
+</resources>
