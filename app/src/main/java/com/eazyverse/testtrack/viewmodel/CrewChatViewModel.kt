@@ -19,6 +19,7 @@ import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.domain.ChatState
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.DraftProblem
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiChatLeft
@@ -357,7 +358,7 @@ class CrewChatViewModel : ViewModel() {
         limits = page.limits.toLimits()
         // A poll that leaves the allowance out keeps what is held rather than resetting it.
         if (fresh || page.left.messages >= 0) left(page.left)
-        botName = page.bot.name.ifBlank { botName }
+        botName = serverText(page.bot.name, page.bot.nameKey).ifBlank { botName }
         // A short poll may leave the rules out: it can ask for them, never take the ask back.
         if (fresh || page.rulesNeeded) rulesNeeded = page.rulesNeeded
         if (page.rulesVersion > 0) rulesVersion = page.rulesVersion

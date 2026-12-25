@@ -13,6 +13,7 @@ import com.eazyverse.testtrack.domain.ChatState
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.SendState
 import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiChatBot
 import com.eazyverse.testtrack.net.ApiChatLeft
@@ -256,7 +257,8 @@ private fun ChatQuote.from(source: ApiChatMessage) =
     if (source.deleted || source.blocked || source.held) {
         copy(excerpt = "", picture = false, deleted = true)
     } else {
-        copy(authorSeatId = source.authorSeatId, excerpt = source.text, picture = source.picture != null, deleted = false)
+        val said = serverText(source.text, source.textKey, source.textArgs)
+        copy(authorSeatId = source.authorSeatId, excerpt = said, picture = source.picture != null, deleted = false)
     }
 
 /** A read answered: back online if it had been said to be offline, and what waits in the queue goes. */
@@ -361,7 +363,8 @@ private fun ChatPerson.toWire() =
     ApiChatPerson(
         seatId = seatId,
         userId = userId,
-        ownerName = name,
+        ownerName = sentName,
+        ownerNameKey = nameKey,
         ownerPhoto = photo,
         ownerEmail = email,
         appName = appName,
