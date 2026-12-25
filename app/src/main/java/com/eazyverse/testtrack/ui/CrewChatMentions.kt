@@ -28,7 +28,9 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupPositionProvider
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.MentionOption
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** Room kept round the list inside its window, so its shadow is not cut off. */
@@ -78,7 +80,7 @@ private fun MentionRow(
         Modifier
             .fillMaxWidth()
             .heightIn(min = MentionRow)
-            .clickable(onClickLabel = "Mention ${option.name}", onClick = onClick)
+            .clickable(onClickLabel = tr(R.string.chat_mention_row, option.name), onClick = onClick)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

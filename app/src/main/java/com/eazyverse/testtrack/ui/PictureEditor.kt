@@ -42,6 +42,8 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.ProofEditing
 import kotlinx.coroutines.CancellationException
@@ -94,7 +96,7 @@ internal fun PictureEditor(
     tools: Set<PictureTool>,
     onClose: () -> Unit,
     onUnreadable: (() -> Unit)? = null,
-    unreadable: String = "That picture couldn't be opened. Try another one.",
+    unreadable: String = tr(R.string.chat_editor_unreadable),
     footer: @Composable (PictureFooter) -> Unit,
 ) {
     val context = LocalContext.current
@@ -248,7 +250,8 @@ private fun Editor(
                         canUndo = history.steps > toolMark,
                         onUndo = { history.undoSince(toolMark) },
                         onDone = { mode = EditMode.NONE },
-                        doneLabel = if (bars.top == TopBar.HIDE) "Done hiding" else "Done drawing",
+                        doneLabel =
+                            tr(if (bars.top == TopBar.HIDE) R.string.chat_editor_done_hiding else R.string.chat_editor_done_drawing),
                     )
                 TopBar.CROP -> CropTopBar(onCancel = ::cancelCrop, onDone = { mode = EditMode.NONE })
                 // The words' own top bar covers this; the room stays so the picture holds its place.

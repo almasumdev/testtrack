@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.ui.text.input.TextFieldValue
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatDraft
 import com.eazyverse.testtrack.domain.ChatKind
 import com.eazyverse.testtrack.domain.ChatLimits
@@ -13,6 +14,7 @@ import com.eazyverse.testtrack.domain.ChatRow
 import com.eazyverse.testtrack.domain.ChatState
 import com.eazyverse.testtrack.domain.ChatText
 import com.eazyverse.testtrack.domain.DraftProblem
+import com.eazyverse.testtrack.domain.tr
 
 // What the chat page draws and what it can do, as plain values the page and the gallery share.
 
@@ -44,7 +46,8 @@ internal data class ChatView(
     val messagesLeft: Int = 0,
     val picturesLeft: Int = 0,
     val limits: ChatLimits = ChatLimits(),
-    val botName: String = "Crew bot",
+    /** As the server says it; blank for the app's own name for the bot. */
+    val botName: String = "",
     val draft: ChatDraft = ChatDraft(),
     val replyTo: ChatLine? = null,
     val problem: DraftProblem = DraftProblem.NONE,
@@ -71,10 +74,12 @@ internal data class ChatView(
     /** The stub is from someone the reader blocked (not from someone who blocked them, which says nothing of why). */
     fun blockedBy(line: ChatLine): Boolean = line.authorId?.let { it in blockedIds } == true
 
-    fun name(seatId: String?): String = seatId?.let { people[it]?.name }?.ifBlank { null } ?: "Someone"
+    fun name(seatId: String?): String = seatId?.let { people[it]?.name }?.ifBlank { null } ?: tr(R.string.chat_someone)
+
+    private val bot: String get() = botName.ifBlank { tr(R.string.chat_bot_name) }
 
     /** Who wrote [line]: the bot's name for the bot's news and the team's posts, else the member's. */
-    fun authorName(line: ChatLine): String = if (line.kind == ChatKind.USER) name(line.authorSeatId) else botName
+    fun authorName(line: ChatLine): String = if (line.kind == ChatKind.USER) name(line.authorSeatId) else bot
 
     fun mentionLabel(
         line: ChatLine,
@@ -86,11 +91,13 @@ internal data class ChatView(
             ?.label
             ?.ifBlank { null }
             ?: people[seatId]?.let { if (app) it.appName else it.name }?.ifBlank { null }
-            ?: if (app) "an app" else "someone"
+            ?: tr(if (app) R.string.chat_mention_app else R.string.chat_mention_someone)
 
     /** Words with each mention as "@Label", for a quote, a bot line or the clipboard. */
     fun plain(text: String): String =
-        ChatText.plain(text) { app, id -> people[id]?.let { if (app) shortAppName(it.appName) else it.name } ?: "someone" }
+        ChatText.plain(text) { app, id ->
+            people[id]?.let { if (app) shortAppName(it.appName) else it.name } ?: tr(R.string.chat_mention_someone)
+        }
 
     /** The message names the reader, or the reader's app. */
     fun mentionsMe(line: ChatLine): Boolean =
@@ -102,14 +109,14 @@ internal data class ChatView(
             // Only the bot and the team write with no seat, so a quote with none is theirs.
             who =
                 when (quote.authorSeatId) {
-                    null -> botName
-                    mySeat -> "You"
+                    null -> bot
+                    mySeat -> tr(R.string.chat_you)
                     else -> name(quote.authorSeatId)
                 },
             text =
                 when {
-                    quote.deleted -> "Message deleted"
-                    quote.excerpt.isBlank() && quote.picture -> "Picture"
+                    quote.deleted -> tr(R.string.chat_message_deleted)
+                    quote.excerpt.isBlank() && quote.picture -> tr(R.string.chat_quote_picture)
                     else -> plain(quote.excerpt)
                 },
             deleted = quote.deleted,

@@ -19,6 +19,8 @@ import com.eazyverse.testtrack.domain.closeTo
 import com.eazyverse.testtrack.domain.grouped
 import com.eazyverse.testtrack.domain.pays
 import com.eazyverse.testtrack.domain.timeLeft
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -41,15 +43,15 @@ fun WaitingBody(
     if (signedOut) {
         RobotState(
             Prop.Lock,
-            "Sign in to see your feedback",
-            "Reviews of your apps arrive here.",
-            action = "Sign in",
+            tr(R.string.chat_waiting_signin_title),
+            tr(R.string.chat_waiting_signin_line),
+            action = tr(R.string.chat_waiting_signin),
             onAction = onSignIn,
         )
         return
     }
     if (offline && reviews.isEmpty()) {
-        RobotOffline("What's waiting didn't load", onRetry)
+        RobotOffline(tr(R.string.chat_waiting_failed), onRetry)
         return
     }
     if (DebugLooks.holdLoading || (loading && reviews.isEmpty())) {
@@ -59,9 +61,9 @@ fun WaitingBody(
     if (reviews.isEmpty()) {
         RobotState(
             Prop.IceCream,
-            "Nothing to check",
-            "Reviews of your apps show up here.",
-            action = "Ask for feedback",
+            tr(R.string.chat_waiting_empty_title),
+            tr(R.string.chat_waiting_empty_line),
+            action = tr(R.string.chat_waiting_ask_feedback),
             onAction = onAsk,
         )
         return
@@ -75,15 +77,15 @@ fun WaitingBody(
         contentPadding = PaddingValues(top = HeadedListTop, bottom = Gutter + dockRoom()),
     ) {
         val now = System.currentTimeMillis()
-        item(key = "h-reviews") { CrewHeading("Reviews of your apps", "${reviews.size}", top = 0.dp) }
+        item(key = "h-reviews") { CrewHeading(tr(R.string.chat_waiting_heading), "${reviews.size}", top = 0.dp) }
         items(reviews, key = { "review-${it.id}" }) { review ->
             val until = review.decideBy
-            val who = review.reviewerName.ifBlank { "A reviewer" }
-            val kind = if (review.isLive) "live app" else "closed test"
+            val who = review.reviewerName.ifBlank { tr(R.string.chat_waiting_reviewer) }
+            val left = until?.let { timeLeft(it, now, R.string.common_time_left) }
             CheckCard(
                 Modifier.animateItem(),
                 review.appName,
-                if (until != null) "$who, $kind, ${timeLeft(until, now, R.string.common_time_left)}" else "$who, $kind",
+                waitingNote(who, review.isLive, left),
                 onClick = { onOpenReview(review) },
                 packageName = review.packageName,
                 icon = review.icon,
@@ -92,14 +94,26 @@ fun WaitingBody(
                 noteTone = if (until != null && closeTo(until, now)) Tt.colors.warn else Tt.colors.text3,
             ) {
                 if (review.pays > 0) {
-                    TicketStubFigure(grouped(review.pays), "${review.pays} tix")
+                    TicketStubFigure(grouped(review.pays), trn(R.plurals.common_tix, review.pays))
                 } else {
-                    TicketStubIcon(Lucide.Clock, "Waiting for you")
+                    TicketStubIcon(Lucide.Clock, tr(R.string.chat_waiting_for_you))
                 }
             }
         }
     }
 }
+
+/** Who reviewed and what kind of app, then the time left to decide when there is a deadline. */
+private fun waitingNote(
+    who: String,
+    live: Boolean,
+    left: String?,
+): String =
+    if (left == null) {
+        tr(if (live) R.string.chat_waiting_note_live else R.string.chat_waiting_note_test, who)
+    } else {
+        tr(if (live) R.string.chat_waiting_note_live_time else R.string.chat_waiting_note_test_time, who, left)
+    }
 
 /** One thing waiting on this account, as a ticket with the stub's figure chosen by the caller. */
 @Composable

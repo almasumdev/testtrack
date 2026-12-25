@@ -22,8 +22,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatReport
 import com.eazyverse.testtrack.domain.ChatReportReason
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -45,9 +47,9 @@ internal fun ChatReportDialog(
     var alsoBlock by rememberSaveable { mutableStateOf(false) }
     val other = reason == ChatReportReason.OTHER
     Ask(
-        title = if (person) "Report $name" else "Report this message",
-        body = "The team reads every report, usually within a day. The member isn't told who reported them.",
-        confirm = "Report",
+        title = if (person) tr(R.string.chat_report_title_person, name) else tr(R.string.chat_report_title_message),
+        body = tr(R.string.chat_report_body),
+        confirm = tr(R.string.chat_report),
         confirmEnabled = ChatReport.ready(reason, note),
         onConfirm = { reason?.let { onSend(it, ChatReport.note(note), offerBlock && alsoBlock) } },
         onDismiss = onDismiss,
@@ -60,7 +62,7 @@ internal fun ChatReportDialog(
             OutlinedField(
                 value = note,
                 onValueChange = { note = it.take(ChatReport.NOTE_MAX) },
-                label = if (other) "What happened" else "Add a note (optional)",
+                label = tr(if (other) R.string.chat_report_note_required else R.string.chat_report_note_optional),
                 singleLine = false,
                 minLines = if (other) 3 else 2,
                 maxLines = 6,
@@ -70,7 +72,7 @@ internal fun ChatReportDialog(
         }
         if (offerBlock) {
             Spacer(Modifier.height(4.dp))
-            AskCheck("Block $name too", alsoBlock) { alsoBlock = it }
+            AskCheck(tr(R.string.chat_report_block_too, name), alsoBlock) { alsoBlock = it }
         }
     }
 }

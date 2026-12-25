@@ -1,7 +1,9 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.runtime.Composable
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatLine
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.CrewChatViewModel
 import com.eazyverse.testtrack.viewmodel.acceptRules
 import com.eazyverse.testtrack.viewmodel.block
@@ -43,11 +45,9 @@ internal fun ChatSafetyAsks(
             )
         ChatSafetyAsk.Kind.BLOCK ->
             Ask(
-                title = "Block ${ask.name}?",
-                body =
-                    "You won't see their messages in any crew chat, and their mentions won't reach you. " +
-                        "They aren't told. You can unblock them on the You tab.",
-                confirm = "Block",
+                title = tr(R.string.chat_block_title, ask.name),
+                body = tr(R.string.chat_block_body),
+                confirm = tr(R.string.chat_block),
                 onConfirm = {
                     onClose()
                     vm.block(ask.userId)

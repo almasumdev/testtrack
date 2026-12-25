@@ -70,6 +70,8 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Search
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.launch
 
@@ -327,9 +329,9 @@ internal fun SearchField(
                             .size(26.dp)
                             .clip(CircleShape)
                             .background(t.glass2)
-                            .clickable(onClickLabel = "Clear search") { onValueChange("") },
+                            .clickable(onClickLabel = tr(R.string.chat_clear_search)) { onValueChange("") },
                         contentAlignment = Alignment.Center,
-                    ) { Icon(Lucide.X, "Clear search", Modifier.size(14.dp), tint = t.text2) }
+                    ) { Icon(Lucide.X, tr(R.string.chat_clear_search), Modifier.size(14.dp), tint = t.text2) }
                 }
             }
         },

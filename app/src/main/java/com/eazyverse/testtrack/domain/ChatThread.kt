@@ -98,6 +98,29 @@ data class ChatPicture(
  */
 enum class SendState { SENT, SENDING, QUEUED, FAILED }
 
+/**
+ * Why a message did not go, where the app says it itself. The line and the outbox file keep [kept],
+ * in English whatever language the phone is in; the bubble shows [shown] of it. What the server
+ * said is kept and shown as it was written.
+ */
+enum class SendFault(
+    val kept: String,
+    private val words: Int,
+) {
+    NO_PICTURES("No pictures left today.", R.string.chat_fault_no_pictures),
+    NO_MESSAGES("No messages left today.", R.string.chat_fault_no_messages),
+    NO_LINKS("Links can't be sent here.", R.string.chat_fault_no_links),
+    NOT_IN_CREW("You're no longer in this crew.", R.string.chat_fault_not_in_crew),
+    PICTURE_LOST("That picture is no longer on this phone. Send it again.", R.string.chat_fault_picture_lost),
+    RULES_DECLINED("Agree to the chat rules to send.", R.string.chat_fault_rules_declined),
+    ;
+
+    companion object {
+        /** [kept] in this phone's words where it is one of these, otherwise as it stands. */
+        fun shown(kept: String): String = entries.firstOrNull { it.kept == kept }?.let { tr(it.words) } ?: kept
+    }
+}
+
 /** One line of the chat as the phone holds it. */
 data class ChatLine(
     val id: String,
@@ -341,6 +364,10 @@ object ChatThread {
     ): String {
         if (expiresAt == null || !expiresAt.isAfter(now)) return ""
         val minutes = Duration.between(now, expiresAt).toMinutes()
-        return if (minutes >= 60) "Gone in ${minutes / 60} h" else "Gone in ${minutes.coerceAtLeast(1)} min"
+        return if (minutes >= 60) {
+            tr(R.string.chat_picture_gone_hours, minutes / 60)
+        } else {
+            tr(R.string.chat_picture_gone_minutes, minutes.coerceAtLeast(1))
+        }
     }
 }

@@ -46,11 +46,13 @@ import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.HandHeart
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.UserX
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatKind
 import com.eazyverse.testtrack.domain.ChatLine
 import com.eazyverse.testtrack.domain.ChatRow
 import com.eazyverse.testtrack.domain.ChatSelect
 import com.eazyverse.testtrack.domain.SendState
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -121,8 +123,8 @@ internal class QuoteTap(
 @OptIn(ExperimentalFoundationApi::class)
 internal fun Modifier.quoteTap(tap: QuoteTap): Modifier =
     combinedClickable(
-        onClickLabel = "Go to the message",
-        onLongClickLabel = "Select",
+        onClickLabel = tr(R.string.chat_go_to_message),
+        onLongClickLabel = tr(R.string.chat_select),
         onClick = tap.onTap,
         onLongClick = tap.onHold,
     )
@@ -198,7 +200,7 @@ internal fun ChatMessage(
                     Box(
                         Modifier
                             .clip(CircleShape)
-                            .clickable(onClickLabel = "See who this is") {
+                            .clickable(onClickLabel = tr(R.string.chat_see_who)) {
                                 if (picking) actions.onSelect(line) else line.authorSeatId?.let(actions.onFace)
                             },
                     ) { Avatar(person?.photo.orEmpty(), initialOf(person?.name ?: "?"), size = 28.dp) }
@@ -222,13 +224,13 @@ internal fun ChatMessage(
                         .combinedClickable(
                             onClickLabel =
                                 when {
-                                    picking -> if (picked) "Unselect" else "Select"
-                                    line.send == SendState.FAILED -> "Try again"
-                                    opens -> "Open the picture"
-                                    !row.stamped -> "Show the time"
+                                    picking -> if (picked) tr(R.string.chat_unselect) else tr(R.string.chat_select)
+                                    line.send == SendState.FAILED -> tr(R.string.common_try_again)
+                                    opens -> tr(R.string.chat_open_picture)
+                                    !row.stamped -> tr(R.string.chat_show_time)
                                     else -> null
                                 },
-                            onLongClickLabel = "Select",
+                            onLongClickLabel = tr(R.string.chat_select),
                             onClick = {
                                 when {
                                     picking -> hold()
@@ -241,13 +243,13 @@ internal fun ChatMessage(
                         ),
                 ) {
                     when {
-                        line.deleted -> NoteStub(line, first, last, Lucide.Ban, "Message deleted")
+                        line.deleted -> NoteStub(line, first, last, Lucide.Ban, tr(R.string.chat_message_deleted))
                         line.blocked -> {
-                            val note = if (view.blockedBy(line)) "You blocked this member." else "Message hidden."
+                            val note = if (view.blockedBy(line)) tr(R.string.chat_you_blocked) else tr(R.string.chat_message_hidden)
                             NoteStub(line, first, last, Lucide.UserX, note)
                         }
                         // Its author still reads their own words; everyone else gets the stub.
-                        line.held && !line.mine -> NoteStub(line, first, last, Lucide.Clock, "Held for the team to check.")
+                        line.held && !line.mine -> NoteStub(line, first, last, Lucide.Clock, tr(R.string.chat_message_held))
                         picture != null -> ChatPictureBubble(line, picture, first, last, view, quoteTap)
                         else -> TextBubble(line, first, last, view, quoteTap, team)
                     }
@@ -291,11 +293,11 @@ internal fun AuthorName(
         )
         if (team) {
             Spacer(Modifier.width(3.dp))
-            Icon(Lucide.BadgeCheck, "TestTrack team", Modifier.size(12.dp), tint = t.accentInk)
+            Icon(Lucide.BadgeCheck, tr(R.string.chat_team_badge), Modifier.size(12.dp), tint = t.accentInk)
         }
         if (volunteer) {
             Spacer(Modifier.width(6.dp))
-            StatusChip("Volunteer", Tone.TILE, Lucide.HandHeart, size = ChipSize.SMALL)
+            StatusChip(tr(R.string.chat_volunteer_tag), Tone.TILE, Lucide.HandHeart, size = ChipSize.SMALL)
         }
     }
 }

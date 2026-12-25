@@ -1,4 +1,390 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- P2: chat, pictures, waiting. Keys start with chat_. -->
 <resources>
+    <!-- The crew chat page. A crew is a small group of members who test each other's apps. -->
+    <!-- Page title. %1$s is the crew's name. -->
+    <string name="chat_page_title">%1$s chat</string>
+    <!-- Stands in for the crew's name while it is not known, in this title and in sentences that name the crew. -->
+    <string name="chat_page_crew">Crew</string>
+    <!-- TalkBack, the struck bell beside the title: this chat's notifications are off. -->
+    <string name="chat_page_muted">Muted</string>
+    <string name="chat_page_removed_title">You\'re no longer in this crew</string>
+    <string name="chat_page_removed_line">Its chat is closed to you.</string>
+    <string name="chat_page_failed">Chat didn\'t load</string>
+
+    <!-- In place of the typing box, when the chat cannot be written in. -->
+    <string name="chat_closed_removed">This chat is closed to you.</string>
+    <string name="chat_closed_gone">This chat was deleted with the crew\'s details.</string>
+    <string name="chat_closed_out">Your app is out of this run, so you can read the chat but not post.</string>
+    <!-- Also said when sending a picture is refused. -->
+    <string name="chat_paused">The team has paused your messages in this chat.</string>
+    <!-- %1$s is the crew's name. The next sentence may follow it. -->
+    <string name="chat_closed_ended">%1$s has ended, so this chat is read only.</string>
+    <!-- %1$s is a date, such as "Nov 9". -->
+    <string name="chat_closed_goes">It goes with the crew\'s details on %1$s.</string>
+
+    <!-- The line under a member\'s name on their profile, opened from the chat. A run is the crew\'s 14 days of testing. -->
+    <string name="chat_member_crew_finished">The crew has finished</string>
+    <string name="chat_member_waiting">Waiting for the run</string>
+    <string name="chat_member_done">Done tonight</string>
+    <!-- Apps opened tonight: %1$d of %2$d. -->
+    <string name="chat_member_opened">%1$d of %2$d opened tonight</string>
+
+    <!-- Asked before deleting your own messages. -->
+    <plurals name="chat_delete_title">
+        <item quantity="one">Delete this message?</item>
+        <item quantity="other">Delete %1$d messages?</item>
+    </plurals>
+    <!-- %1$s is the crew\'s name. A deleted message still counts against today\'s message limit. -->
+    <plurals name="chat_delete_body">
+        <item quantity="one">Gone for everyone in %1$s. It still counts for today.</item>
+        <item quantity="other">Gone for everyone in %1$s. They still count for today.</item>
+    </plurals>
+    <!-- Button that closes the question and keeps the messages. -->
+    <plurals name="chat_delete_keep">
+        <item quantity="one">Keep it</item>
+        <item quantity="other">Keep them</item>
+    </plurals>
+    <!-- Button: delete the picked messages. -->
+    <string name="chat_delete">Delete</string>
+
+    <!-- The reader, as the author of a quoted message or of a picture. -->
+    <string name="chat_you">You</string>
+    <!-- The author of the crew\'s own news, when the server has not named it. -->
+    <string name="chat_bot_name">Crew bot</string>
+    <!-- Stands in for a member\'s name that is not known, at the start of a line. -->
+    <string name="chat_someone">Someone</string>
+    <!-- Stand in for an unknown mention, shown right after an @ sign. -->
+    <string name="chat_mention_someone">someone</string>
+    <string name="chat_mention_app">an app</string>
+    <!-- A quoted message that is only a picture. -->
+    <string name="chat_quote_picture">Picture</string>
+
+    <!-- A message. -->
+    <string name="chat_message_deleted">Message deleted</string>
+    <string name="chat_you_blocked">You blocked this member.</string>
+    <string name="chat_message_hidden">Message hidden.</string>
+    <string name="chat_message_held">Held for the team to check.</string>
+    <!-- TalkBack, the check mark after the team\'s name. -->
+    <string name="chat_team_badge">TestTrack team</string>
+    <!-- A small tag after the name of a member who helps a crew without an app of their own. -->
+    <string name="chat_volunteer_tag">Volunteer</string>
+    <!-- TalkBack names for what a tap or a hold on a message does. -->
+    <string name="chat_go_to_message">Go to the message</string>
+    <string name="chat_select">Select</string>
+    <string name="chat_unselect">Unselect</string>
+    <string name="chat_see_who">See who this is</string>
+    <string name="chat_open_picture">Open the picture</string>
+    <string name="chat_show_time">Show the time</string>
+
+    <!-- Under your own message. -->
+    <string name="chat_not_sent">Not sent. Tap to retry</string>
+    <string name="chat_send_queued">Sends when you\'re back online</string>
+    <string name="chat_sending">Sending</string>
+    <!-- Also TalkBack for the double check beside the time in a review thread. -->
+    <string name="chat_sent">Sent</string>
+
+    <!-- A chat nobody has written in. -->
+    <string name="chat_empty_title">No messages yet</string>
+    <string name="chat_empty_write">Say hi to your crew.</string>
+    <string name="chat_empty_read">Nobody wrote in this chat.</string>
+
+    <!-- Over the thread. -->
+    <!-- A line over the first unread message, and a pill that jumps to the newest. The number is new messages. -->
+    <plurals name="chat_new_count">
+        <item quantity="one">%1$d new</item>
+        <item quantity="other">%1$d new</item>
+    </plurals>
+    <string name="chat_offline">Offline, showing saved messages</string>
+    <string name="chat_go_newest">Go to the newest message</string>
+    <string name="chat_finding">Finding the message</string>
+    <!-- Said when a quoted message is tapped and it was deleted or is no longer kept. -->
+    <string name="chat_gone_message">That message is gone.</string>
+
+    <!-- A picture in a message. -->
+    <string name="chat_picture_waiting">Waiting to send</string>
+    <string name="chat_picture_yours">Your picture</string>
+    <string name="chat_picture_theirs">A picture</string>
+    <string name="chat_picture_load_failed">Couldn\'t load</string>
+    <!-- Chat pictures are kept one day. -->
+    <string name="chat_picture_expired">Picture expired</string>
+    <!-- How long a picture is still kept: h is hours, min is minutes. Keep short. -->
+    <string name="chat_picture_gone_hours">Gone in %1$d h</string>
+    <string name="chat_picture_gone_minutes">Gone in %1$d min</string>
+
+    <!-- The typing box. -->
+    <!-- Over the box while answering a message. %1$s is a name, "You" or the bot\'s name. -->
+    <string name="chat_replying_to">Replying to %1$s</string>
+    <string name="chat_stop_replying">Stop replying</string>
+    <!-- Hint in the empty box. %1$s is the crew\'s name. One line, cut if long. -->
+    <string name="chat_field_hint">Message %1$s</string>
+    <!-- Hint in the box once today\'s messages are used up. One line. -->
+    <string name="chat_field_none_left">No messages left today</string>
+    <!-- A small counter inside the box: messages left today. Keep very short. -->
+    <plurals name="chat_field_left">
+        <item quantity="one">%1$d left</item>
+        <item quantity="other">%1$d left</item>
+    </plurals>
+    <!-- TalkBack for that counter. -->
+    <plurals name="chat_field_left_spoken">
+        <item quantity="one">%1$d message left today</item>
+        <item quantity="other">%1$d messages left today</item>
+    </plurals>
+    <!-- TalkBack, the @ button. -->
+    <string name="chat_mention_button">Mention someone</string>
+    <!-- TalkBack, a row in the list of people and apps to mention. %1$s is its name. -->
+    <string name="chat_mention_row">Mention %1$s</string>
+    <!-- Send button, in the chat and under a picture being sent. -->
+    <string name="chat_send">Send</string>
+
+    <!-- Why what is written cannot be sent. -->
+    <!-- "type @ and pick it" means typing the @ sign to mention an app. -->
+    <string name="chat_draft_link">Links can\'t be sent here. Take it out to send. To point at an app, type @ and pick it.</string>
+    <!-- The same, under a picture\'s caption. -->
+    <string name="chat_draft_link_caption">Links can\'t be sent here. Take it out to send.</string>
+    <!-- %1$d is the longest a message may be. -->
+    <plurals name="chat_draft_too_long">
+        <item quantity="one">That\'s over %1$d character. Make it shorter to send.</item>
+        <item quantity="other">That\'s over %1$d characters. Make it shorter to send.</item>
+    </plurals>
+    <plurals name="chat_draft_mentions">
+        <item quantity="one">You can mention up to %1$d person or app in one message.</item>
+        <item quantity="other">You can mention up to %1$d people or apps in one message.</item>
+    </plurals>
+
+    <!-- The picture button in the typing box. -->
+    <!-- TalkBack. -->
+    <string name="chat_send_picture">Send a picture</string>
+    <!-- TalkBack, the button when today\'s pictures are used up. -->
+    <string name="chat_no_pictures_button">No pictures left today</string>
+    <!-- Also said when sending a picture before the chat has loaded. -->
+    <string name="chat_still_loading">Still loading the chat. Try again in a moment.</string>
+    <string name="chat_tip_no_messages">No messages left today. More after midnight.</string>
+    <!-- %1$d is how many pictures a day allows. -->
+    <plurals name="chat_tip_no_pictures">
+        <item quantity="one">No pictures left today. You get %1$d more after midnight.</item>
+        <item quantity="other">No pictures left today. You get %1$d more after midnight.</item>
+    </plurals>
+
+    <!-- A message or picture that did not send: a popup line, or the line under the message. -->
+    <string name="chat_fault_no_pictures">No pictures left today.</string>
+    <string name="chat_fault_no_messages">No messages left today.</string>
+    <string name="chat_fault_no_links">Links can\'t be sent here.</string>
+    <string name="chat_fault_not_in_crew">You\'re no longer in this crew.</string>
+    <string name="chat_fault_picture_lost">That picture is no longer on this phone. Send it again.</string>
+    <string name="chat_fault_rules_declined">Agree to the chat rules to send.</string>
+    <string name="chat_send_out">Your app is out of this run, so you can\'t post.</string>
+    <string name="chat_send_closed">You can\'t post in this chat right now.</string>
+    <string name="chat_send_fix_caption">Fix the caption first.</string>
+
+    <!-- The Chat button on a crew\'s page, and the chat mark on a crew\'s card. -->
+    <!-- The button\'s word, and its TalkBack name. -->
+    <string name="chat_entry">Chat</string>
+    <!-- TalkBack. -->
+    <string name="chat_entry_read_only">Chat, read only</string>
+    <!-- TalkBack. The number is unread messages. -->
+    <plurals name="chat_entry_unread">
+        <item quantity="one">Chat, %1$d unread</item>
+        <item quantity="other">Chat, %1$d unread</item>
+    </plurals>
+    <!-- TalkBack. -->
+    <string name="chat_tile_open">Open chat</string>
+    <plurals name="chat_tile_open_unread">
+        <item quantity="one">Open chat, %1$d unread</item>
+        <item quantity="other">Open chat, %1$d unread</item>
+    </plurals>
+    <plurals name="chat_tile_open_muted">
+        <item quantity="one">Open chat, muted, %1$d unread</item>
+        <item quantity="other">Open chat, muted, %1$d unread</item>
+    </plurals>
+
+    <!-- The chat\'s menu. -->
+    <!-- TalkBack, the three dots button. -->
+    <string name="chat_menu_options">Chat options</string>
+    <string name="chat_menu_mute">Mute chat</string>
+    <string name="chat_menu_unmute">Unmute chat</string>
+    <!-- Small line under "Mute chat": you are still told when someone mentions you. -->
+    <string name="chat_menu_mute_hint">Mentions still reach you</string>
+    <string name="chat_menu_members">Members</string>
+
+    <!-- The bar while messages are picked. -->
+    <!-- The bar\'s title: how many messages are picked. -->
+    <plurals name="chat_picked">
+        <item quantity="one">%1$d selected</item>
+        <item quantity="other">%1$d selected</item>
+    </plurals>
+    <string name="chat_reply">Reply</string>
+
+    <!-- Reporting a message or a member. -->
+    <!-- %1$s is the member\'s name. -->
+    <string name="chat_report_title_person">Report %1$s</string>
+    <string name="chat_report_title_message">Report this message</string>
+    <string name="chat_report_body">The team reads every report, usually within a day. The member isn\'t told who reported them.</string>
+    <!-- Button, in the dialog and in the bar over a picked message. -->
+    <string name="chat_report">Report</string>
+    <!-- Label of the text box when "Something else" is picked. -->
+    <string name="chat_report_note_required">What happened</string>
+    <string name="chat_report_note_optional">Add a note (optional)</string>
+    <!-- A checkbox. %1$s is the member\'s name. -->
+    <string name="chat_report_block_too">Block %1$s too</string>
+    <!-- The reasons to pick from. The last one, "Something else", is in the common strings. -->
+    <string name="chat_report_reason_spam">Spam or ads</string>
+    <string name="chat_report_reason_abuse">Rude, bullying or hateful</string>
+    <string name="chat_report_reason_sexual">Sexual or violent content</string>
+    <string name="chat_report_reason_private">Shares someone\'s private details</string>
+    <!-- tix is the app\'s own credit and stays "tix". -->
+    <string name="chat_report_reason_scam">A scam or a trick to get tix</string>
+    <string name="chat_report_thanks">Thanks. The team will look at it.</string>
+    <string name="chat_report_not_blocked">We got your report. Blocking them didn\'t work, try again.</string>
+
+    <!-- Blocking a member, asked first. -->
+    <!-- %1$s is the member\'s name. -->
+    <string name="chat_block_title">Block %1$s?</string>
+    <!-- "the You tab" is the app\'s own tab for the reader\'s profile. -->
+    <string name="chat_block_body">You won\'t see their messages in any crew chat, and their mentions won\'t reach you. They aren\'t told. You can unblock them on the You tab.</string>
+    <string name="chat_block">Block</string>
+
+    <!-- The chat rules, asked before a first message. -->
+    <string name="chat_rules_title">Chat rules</string>
+    <string name="chat_rules_note">The team can remove messages and stop members from chatting.</string>
+    <string name="chat_rules_agree">I agree</string>
+    <string name="chat_rules_not_now">Not now</string>
+    <!-- A link to the rules on the website. -->
+    <string name="chat_rules_full">Read the full rules</string>
+    <string name="chat_rules_kind">Be kind. No insults, bullying or hate.</string>
+    <string name="chat_rules_testing">Keep it about testing. No spam or ads.</string>
+    <string name="chat_rules_content">No sexual or violent content.</string>
+    <string name="chat_rules_private">Don\'t share anyone\'s private details.</string>
+    <string name="chat_rules_report">Report anything that breaks these rules.</string>
+
+    <!-- The Blocked members page, from the You tab. -->
+    <string name="chat_blocked_title">Blocked members</string>
+    <string name="chat_blocked_failed">Blocked members didn\'t load</string>
+    <!-- TalkBack while the list loads. -->
+    <string name="chat_blocked_loading">Loading blocked members</string>
+    <string name="chat_blocked_empty">You haven\'t blocked anyone.</string>
+    <string name="chat_blocked_empty_line">A member you block in a crew chat shows up here, so you can unblock them.</string>
+    <!-- %1$s is a date, such as "Nov 9". -->
+    <string name="chat_blocked_since">Blocked %1$s</string>
+    <!-- Stands in for a member\'s name that is not known. -->
+    <string name="chat_blocked_member">A member</string>
+    <string name="chat_unblock">Unblock</string>
+
+    <!-- The picture editor: a full screen over a picture before it is sent or kept. Most are TalkBack names of round icon buttons. -->
+    <string name="chat_editor_crop_turn">Crop and turn</string>
+    <string name="chat_editor_draw">Draw</string>
+    <string name="chat_editor_add_words">Add words</string>
+    <!-- Covering names and other private things with boxes. A button in the editor, and a small chip on a screenshot: keep short. -->
+    <string name="chat_hide_details">Hide details</string>
+    <string name="chat_editor_undo">Undo</string>
+    <string name="chat_editor_done">Done</string>
+    <string name="chat_editor_done_drawing">Done drawing</string>
+    <string name="chat_editor_done_hiding">Done hiding</string>
+    <string name="chat_editor_cancel_crop">Cancel cropping</string>
+    <string name="chat_editor_done_crop">Done cropping</string>
+    <!-- Rotate the picture by 90 degrees. -->
+    <string name="chat_editor_turn">Turn a quarter</string>
+    <!-- A chip for cropping to any shape, beside chips such as "1:1". Keep short. -->
+    <string name="chat_editor_crop_free">Free</string>
+    <string name="chat_editor_pick_colour">Pick this colour</string>
+    <!-- Hint in the empty box under a picture. One line. -->
+    <string name="chat_editor_caption_hint">Add a caption...</string>
+    <string name="chat_editor_not_ready">That picture couldn\'t be made ready. Try again.</string>
+    <string name="chat_editor_unreadable">That picture couldn\'t be opened. Try another one.</string>
+    <string name="chat_editor_hide_help">Drag a box over names, emails and photos. Pinch to zoom in.</string>
+    <string name="chat_editor_hidden_none">Nothing hidden yet</string>
+    <plurals name="chat_editor_hidden">
+        <item quantity="one">%1$d hidden area</item>
+        <item quantity="other">%1$d hidden areas</item>
+    </plurals>
+
+    <!-- Cropping a profile photo. -->
+    <string name="chat_crop_title">Move and pinch to fit</string>
+    <string name="chat_crop_failed">That photo could not be opened. Choose another one.</string>
+    <string name="chat_crop_circle">Your photo shows in a circle.</string>
+    <!-- Button, half the screen wide. -->
+    <string name="chat_crop_use">Use photo</string>
+
+    <!-- A picture opened full screen. -->
+    <!-- TalkBack. %1$s is the title over the picture: a name, "You", "Developer" or what the picture is of. -->
+    <string name="chat_viewer_from">Picture from %1$s</string>
+    <!-- TalkBack, a picture with no title. -->
+    <string name="chat_viewer_picture">The picture</string>
+    <string name="chat_viewer_load_failed">Couldn\'t load the picture</string>
+
+    <!-- TalkBack, the cross in a search box. -->
+    <string name="chat_clear_search">Clear search</string>
+
+    <!-- The box for a review screenshot. "Play" is Google Play. -->
+    <!-- TalkBack for the main action. -->
+    <string name="chat_proof_capture">Capture on Play</string>
+    <!-- TalkBack for the camera mark. -->
+    <string name="chat_proof_none">No screenshot yet</string>
+    <!-- One line. -->
+    <string name="chat_proof_take">Take it on Google Play</string>
+    <!-- One line under the one above, cut if long. -->
+    <string name="chat_proof_play_hint">Play opens with a camera button on top</string>
+    <string name="chat_proof_gallery">Pick from gallery</string>
+    <string name="chat_proof_yours">Your review screenshot</string>
+    <string name="chat_open_screenshot">Open the screenshot</string>
+    <string name="chat_proof_remove">Remove the screenshot</string>
+    <!-- Three small chips sit side by side over the picture on a narrow phone: keep this one and "Retake" very short. -->
+    <string name="chat_proof_gallery_chip">Gallery</string>
+    <string name="chat_proof_replace">Replace from the gallery</string>
+    <!-- Take the screenshot again. -->
+    <string name="chat_proof_retake">Retake</string>
+    <string name="chat_proof_retake_play">Retake on Play</string>
+
+    <!-- A review shown as a thread between the reviewer and the app\'s developer. -->
+    <!-- The developer, who stays unnamed. -->
+    <string name="chat_thread_developer">Developer</string>
+    <!-- Under a review\'s text: its length. -->
+    <plurals name="chat_thread_characters">
+        <item quantity="one">%1$d character</item>
+        <item quantity="other">%1$d characters</item>
+    </plurals>
+    <string name="chat_thread_picture_removed">Picture removed</string>
+    <!-- Title of the small card an (i) opens. -->
+    <string name="chat_thread_more">More about this</string>
+
+    <!-- Feedback waiting for you: reviews of your apps to accept or refuse. -->
+    <string name="chat_waiting_signin_title">Sign in to see your feedback</string>
+    <string name="chat_waiting_signin_line">Reviews of your apps arrive here.</string>
+    <string name="chat_waiting_signin">Sign in</string>
+    <string name="chat_waiting_failed">What\'s waiting didn\'t load</string>
+    <string name="chat_waiting_empty_title">Nothing to check</string>
+    <string name="chat_waiting_empty_line">Reviews of your apps show up here.</string>
+    <string name="chat_waiting_ask_feedback">Ask for feedback</string>
+    <!-- Heading over the list. -->
+    <string name="chat_waiting_heading">Reviews of your apps</string>
+    <!-- Stands in for a reviewer\'s name that is not known. -->
+    <string name="chat_waiting_reviewer">A reviewer</string>
+    <!-- The line under an app\'s name on its ticket. %1$s is the reviewer\'s name; "live app" and "closed test" say what kind of app was reviewed; %2$s is the time left, such as "6h left". One narrow line. -->
+    <string name="chat_waiting_note_live">%1$s, live app</string>
+    <string name="chat_waiting_note_test">%1$s, closed test</string>
+    <string name="chat_waiting_note_live_time">%1$s, live app, %2$s</string>
+    <string name="chat_waiting_note_test_time">%1$s, closed test, %2$s</string>
+    <!-- TalkBack for the mark on a ticket that pays nothing. -->
+    <string name="chat_waiting_for_you">Waiting for you</string>
+
+    <!-- One review\'s page. -->
+    <string name="chat_waiting_load_failed">Couldn\'t load this</string>
+    <!-- Stands in for a reviewer\'s name that is not known, inside a later message about them. -->
+    <string name="chat_waiting_the_reviewer">The reviewer</string>
+    <string name="chat_waiting_ask_again_title">Ask for a new screenshot?</string>
+    <!-- %1$s is a number of hours from the plural below, %2$s an amount such as "5 tix". -->
+    <string name="chat_waiting_ask_again_body">They get %1$s to show it on Play again. %2$s are held until then. You can ask once.</string>
+    <plurals name="chat_waiting_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <string name="chat_waiting_ask">Ask</string>
+    <string name="chat_waiting_accept_title">Accept it after all?</string>
+    <string name="chat_waiting_accept">Accept and pay</string>
+
+    <!-- Popup lines at the bottom of the screen, used across the app. -->
+    <string name="chat_snack_offline">Couldn\'t reach TestTrack. Check your connection.</string>
+    <string name="chat_snack_picture_unreadable">Couldn\'t open that picture. Try another.</string>
+    <!-- TalkBack action that closes a popup line. -->
+    <string name="chat_snack_dismiss">Dismiss</string>
 </resources>

@@ -48,6 +48,8 @@ import com.composables.icons.lucide.EyeOff
 import com.composables.icons.lucide.Image
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.X
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -107,12 +109,12 @@ private fun EmptyProofBox(
             Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .clickable(role = Role.Button, onClickLabel = "Capture on Play", onClick = onCapture)
+                .clickable(role = Role.Button, onClickLabel = tr(R.string.chat_proof_capture), onClick = onCapture)
                 .padding(horizontal = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Box(Modifier.semantics { contentDescription = "No screenshot yet" }) {
+            Box(Modifier.semantics { contentDescription = tr(R.string.chat_proof_none) }) {
                 Box(Modifier.size(48.dp).background(t.accent, CircleShape), contentAlignment = Alignment.Center) {
                     Icon(Lucide.Camera, null, Modifier.size(22.dp), tint = t.onAccent)
                 }
@@ -130,7 +132,7 @@ private fun EmptyProofBox(
             }
             Spacer(Modifier.height(8.dp))
             Text(
-                "Take it on Google Play",
+                tr(R.string.chat_proof_take),
                 style = MaterialTheme.typography.titleSmall,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
@@ -139,7 +141,7 @@ private fun EmptyProofBox(
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                "Play opens with a camera button on top",
+                tr(R.string.chat_proof_play_hint),
                 style = MaterialTheme.typography.bodySmall,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
@@ -162,7 +164,7 @@ private fun EmptyProofBox(
                 Icon(Lucide.Image, null, Modifier.size(16.dp), tint = t.accentInk)
                 Spacer(Modifier.width(7.dp))
                 Text(
-                    "Pick from gallery",
+                    tr(R.string.chat_proof_gallery),
                     style = MaterialTheme.typography.labelLarge,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
@@ -199,12 +201,18 @@ private fun FilledProofBox(
         } else {
             SubcomposeAsyncImage(
                 model = picture,
-                contentDescription = "Your review screenshot",
+                contentDescription = tr(R.string.chat_proof_yours),
                 loading = { Skeleton(height = BoxHeight, corner = 14.dp) },
                 modifier =
                     Modifier
                         .fillMaxSize()
-                        .then(if (onOpen != null) Modifier.clickable(onClickLabel = "Open the screenshot", onClick = onOpen) else Modifier),
+                        .then(
+                            if (onOpen != null) {
+                                Modifier.clickable(onClickLabel = tr(R.string.chat_open_screenshot), onClick = onOpen)
+                            } else {
+                                Modifier
+                            },
+                        ),
                 contentScale = ContentScale.Crop,
                 alignment = alignment,
             )
@@ -217,13 +225,13 @@ private fun FilledProofBox(
                     .size(28.dp)
                     .clip(CircleShape)
                     .background(t.photoScrim)
-                    .clickable(role = Role.Button, onClickLabel = "Remove the screenshot", onClick = onRemove),
+                    .clickable(role = Role.Button, onClickLabel = tr(R.string.chat_proof_remove), onClick = onRemove),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Lucide.X, "Remove", Modifier.size(14.dp), tint = t.onPhoto)
+                Icon(Lucide.X, tr(R.string.common_remove), Modifier.size(14.dp), tint = t.onPhoto)
             }
             PhotoChip(
-                "Hide details",
+                tr(R.string.chat_hide_details),
                 Modifier.align(Alignment.BottomStart).padding(8.dp),
                 icon = Lucide.EyeOff,
                 size = PartSize.SMALL,
@@ -237,23 +245,23 @@ private fun FilledProofBox(
             ) {
                 if (onGallery != null) {
                     PhotoChip(
-                        "Gallery",
+                        tr(R.string.chat_proof_gallery_chip),
                         icon = Lucide.Image,
                         size = PartSize.SMALL,
                         showLabel = false,
-                        clickLabel = "Replace from the gallery",
+                        clickLabel = tr(R.string.chat_proof_replace),
                         onClick = onGallery,
                     )
                 }
                 PhotoChip(
-                    if (onGallery != null) "Retake" else "Retake on Play",
+                    tr(if (onGallery != null) R.string.chat_proof_retake else R.string.chat_proof_retake_play),
                     size = PartSize.SMALL,
                     leading = {
                         Box(Modifier.size(16.dp).background(t.onPhoto, CircleShape), contentAlignment = Alignment.Center) {
                             Image(rememberPlayLogo(), null, Modifier.size(10.dp))
                         }
                     },
-                    clickLabel = "Retake on Play",
+                    clickLabel = tr(R.string.chat_proof_retake_play),
                     onClick = onRetake,
                 )
             }

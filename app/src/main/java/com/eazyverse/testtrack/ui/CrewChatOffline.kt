@@ -21,6 +21,9 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.ArrowDown
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.WifiOff
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -41,7 +44,7 @@ internal fun OfflineStrip(modifier: Modifier = Modifier) {
     ) {
         Icon(Lucide.WifiOff, null, Modifier.size(14.dp), tint = t.warn)
         Text(
-            "Offline, showing saved messages",
+            tr(R.string.chat_offline),
             Modifier.padding(start = 7.dp),
             style = chatStyle(12.5f, 17f),
             fontWeight = FontWeight.Medium,
@@ -64,12 +67,18 @@ internal fun JumpPill(
             .shadow(4.dp, shape)
             .clip(shape)
             .background(t.primary)
-            .clickable(onClickLabel = "Go to the newest message", onClick = onClick)
+            .clickable(onClickLabel = tr(R.string.chat_go_newest), onClick = onClick)
             .height(36.dp)
             .padding(start = 12.dp, end = 15.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Lucide.ArrowDown, null, Modifier.size(17.dp), tint = t.onPrimary)
-        Text("$count new", Modifier.padding(start = 6.dp), style = chatStyle(14f, 19f), fontWeight = FontWeight.Bold, color = t.onPrimary)
+        Text(
+            trn(R.plurals.chat_new_count, count),
+            Modifier.padding(start = 6.dp),
+            style = chatStyle(14f, 19f),
+            fontWeight = FontWeight.Bold,
+            color = t.onPrimary,
+        )
     }
 }

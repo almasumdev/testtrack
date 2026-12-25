@@ -1,19 +1,24 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.R
+
 /**
- * Why a message or a person is reported. The codes are the server's and fixed; the words may be
- * reworded here. [OTHER] needs a note.
+ * Why a message or a person is reported. The codes are what the server is sent: fixed, and never
+ * translated. The words are this phone's. [OTHER] needs a note.
  */
 enum class ChatReportReason(
     val code: String,
-    val label: String,
+    private val shown: Int,
 ) {
-    SPAM("spam", "Spam or ads"),
-    ABUSE("abuse", "Rude, bullying or hateful"),
-    SEXUAL("sexual", "Sexual or violent content"),
-    PRIVATE("private", "Shares someone's private details"),
-    SCAM("scam", "A scam or a trick to get tix"),
-    OTHER("other", "Something else"),
+    SPAM("spam", R.string.chat_report_reason_spam),
+    ABUSE("abuse", R.string.chat_report_reason_abuse),
+    SEXUAL("sexual", R.string.chat_report_reason_sexual),
+    PRIVATE("private", R.string.chat_report_reason_private),
+    SCAM("scam", R.string.chat_report_reason_scam),
+    OTHER("other", R.string.common_reason_other),
+    ;
+
+    val label: String get() = tr(shown)
 }
 
 /** The rules for the note that goes with a report. */

@@ -194,8 +194,10 @@ private fun ViewerPage(
         ) {
             when (state) {
                 is AsyncImagePainter.State.Error -> ViewerMissing(expired = state.result.throwable.isRefused())
-                is AsyncImagePainter.State.Success ->
-                    ZoomableImage(painter, if (title.isNotBlank()) "Picture from $title" else "The picture", Modifier.fillMaxSize())
+                is AsyncImagePainter.State.Success -> {
+                    val said = if (title.isNotBlank()) tr(R.string.chat_viewer_from, title) else tr(R.string.chat_viewer_picture)
+                    ZoomableImage(painter, said, Modifier.fillMaxSize())
+                }
                 else -> BoxWithConstraints(Modifier.fillMaxSize()) { Skeleton(maxWidth, maxHeight, 0.dp) }
             }
         }
@@ -221,7 +223,7 @@ private fun ViewerBar(
             .padding(start = 4.dp, end = 16.dp, top = 4.dp, bottom = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(onClick = onDismiss) { Icon(Lucide.X, "Close", Modifier.size(24.dp), tint = t.onPhoto) }
+        IconButton(onClick = onDismiss) { Icon(Lucide.X, tr(R.string.common_close), Modifier.size(24.dp), tint = t.onPhoto) }
         Spacer(Modifier.width(4.dp))
         Column(Modifier.weight(1f)) {
             if (title.isNotBlank()) {
@@ -278,7 +280,7 @@ private fun ViewerMissing(expired: Boolean) {
     Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(Lucide.ImageOff, null, Modifier.size(28.dp), tint = t.onPhoto.copy(alpha = 0.75f))
         Spacer(Modifier.height(8.dp))
-        val words = if (expired) "Picture expired" else "Couldn't load the picture"
+        val words = tr(if (expired) R.string.chat_picture_expired else R.string.chat_viewer_load_failed)
         Text(words, style = chatStyle(14f, 19f), color = t.onPhoto.copy(alpha = 0.75f))
     }
 }

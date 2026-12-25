@@ -64,3 +64,11 @@ ui/ReviewModels.kt | General feedback on the app experience. | sent to the serve
 ui/ReviewViewModel.kt | No review to keep it for | exception text nobody sees: the editor shows its own line
 viewmodel/ProofGate.kt | Review already sent | exception text nobody sees
 viewmodel/ProofGate.kt | Unreadable | exception text nobody sees
+ui/ChatImageRender.kt | That picture is too big to edit. | exception text nobody sees: the editor catches it and says its own line
+ui/ChatImageRender.kt | That picture is too big to send. | exception text nobody sees: the editor catches it and says its own line
+domain/ChatThread.kt | No pictures left today. | kept in the outbox file in English; the bubble translates it through SendFault.shown
+domain/ChatThread.kt | No messages left today. | kept in the outbox file in English; the bubble translates it through SendFault.shown
+domain/ChatThread.kt | Links can't be sent here. | kept in the outbox file in English; the bubble translates it through SendFault.shown
+domain/ChatThread.kt | You're no longer in this crew. | kept in the outbox file in English; the bubble translates it through SendFault.shown
+domain/ChatThread.kt | That picture is no longer on this phone. Send it again. | kept in the outbox file in English; the bubble translates it through SendFault.shown
+domain/ChatThread.kt | Agree to the chat rules to send. | kept in the outbox file in English; the bubble translates it through SendFault.shown

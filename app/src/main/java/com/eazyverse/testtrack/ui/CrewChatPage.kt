@@ -35,6 +35,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.BellOff
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatLine
 import com.eazyverse.testtrack.domain.ChatPerson
 import com.eazyverse.testtrack.domain.ChatSelect
@@ -43,6 +44,8 @@ import com.eazyverse.testtrack.domain.ChatState
 import com.eazyverse.testtrack.domain.ChatThread
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.shortDate
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.CrewChatViewModel
 import com.eazyverse.testtrack.viewmodel.delete
@@ -103,7 +106,7 @@ fun CrewChatScreen(
     LaunchedEffect(picks.ids) { if (picks.ids != picked) picked = picks.ids }
     BackHandler(enabled = picks.active) { picked = emptySet() }
 
-    val name = crew?.name ?: "Crew"
+    val name = crew?.name ?: tr(R.string.chat_page_crew)
     val view =
         ChatView(
             crewName = name,
@@ -116,7 +119,7 @@ fun CrewChatScreen(
             failed = vm.failed && !vm.fromCache,
             state = vm.state,
             canPost = vm.canPost,
-            closedLine = if (vm.removed) REMOVED_LINE else closedLine(vm.state, vm.whyNot, name, crew?.detailsUntil),
+            closedLine = if (vm.removed) tr(R.string.chat_closed_removed) else closedLine(vm.state, vm.whyNot, name, crew?.detailsUntil),
             rows =
                 remember(vm.lines, vm.newFromRev, vm.newToRev, hour24) {
                     ChatThread.rows(vm.lines, vm.newFromRev, vm.newToRev, hour24 = hour24)
@@ -205,17 +208,11 @@ fun CrewChatScreen(
     CrewChatBody(view, actions, field)
 
     if (deleting.isNotEmpty()) {
-        val many = deleting.size > 1
         Ask(
-            title = if (many) "Delete ${deleting.size} messages?" else "Delete this message?",
-            body =
-                if (many) {
-                    "Gone for everyone in $name. They still count for today."
-                } else {
-                    "Gone for everyone in $name. It still counts for today."
-                },
-            confirm = "Delete",
-            dismiss = "Keep ${if (many) "them" else "it"}",
+            title = trn(R.plurals.chat_delete_title, deleting.size),
+            body = trn(R.plurals.chat_delete_body, deleting.size, name),
+            confirm = tr(R.string.chat_delete),
+            dismiss = trn(R.plurals.chat_delete_keep, deleting.size),
             destructive = true,
             onConfirm = {
                 val gone = deleting
@@ -251,7 +248,7 @@ fun CrewChatScreen(
     ChatSafetyAsks(vm, safety) { safety = null }
     picture?.let { line ->
         val shown = line.picture ?: return@let
-        val who = if (line.mine) "You" else view.authorName(line)
+        val who = if (line.mine) tr(R.string.chat_you) else view.authorName(line)
         PictureViewer(
             shown.source(),
             title = who,
@@ -279,13 +276,13 @@ internal fun CrewChatBody(
                     PickBar(view.picks, actions)
                 } else {
                     PageBar(
-                        "${view.crewName} chat",
+                        tr(R.string.chat_page_title, view.crewName),
                         actions.onBack,
                         titleEnd =
                             if (view.muted) {
                                 {
                                     Spacer(Modifier.size(6.dp))
-                                    Icon(Lucide.BellOff, "Muted", Modifier.size(16.dp), tint = Tt.colors.text3)
+                                    Icon(Lucide.BellOff, tr(R.string.chat_page_muted), Modifier.size(16.dp), tint = Tt.colors.text3)
                                 }
                             } else {
                                 null
@@ -310,8 +307,9 @@ internal fun CrewChatBody(
         Box(Modifier.fillMaxSize().padding(padding)) {
             when {
                 !view.checked -> Unit
-                view.removed -> RobotState(Prop.Chat, "You're no longer in this crew", "Its chat is closed to you.")
-                view.failed -> RobotOffline("Chat didn't load", onRetry = actions.onRetry)
+                view.removed ->
+                    RobotState(Prop.Chat, tr(R.string.chat_page_removed_title), tr(R.string.chat_page_removed_line))
+                view.failed -> RobotOffline(tr(R.string.chat_page_failed), onRetry = actions.onRetry)
                 view.loading -> ChatSkeleton()
                 !view.talk -> ChatEmpty(view, actions)
                 else -> ChatThreadList(view, actions)
@@ -343,9 +341,6 @@ private fun ChatEmpty(
     }
 }
 
-/** Said in place of the composer for a reader who is out of the crew. */
-private const val REMOVED_LINE = "This chat is closed to you."
-
 /** Why the composer is not there, in words. */
 internal fun closedLine(
     state: ChatState,
@@ -354,12 +349,13 @@ internal fun closedLine(
     detailsUntil: String?,
 ): String =
     when {
-        state == ChatState.GONE -> "This chat was deleted with the crew's details."
-        whyNot == "out" -> "Your app is out of this run, so you can read the chat but not post."
-        whyNot == "paused" -> "The team has paused your messages in this chat."
+        state == ChatState.GONE -> tr(R.string.chat_closed_gone)
+        whyNot == "out" -> tr(R.string.chat_closed_out)
+        whyNot == "paused" -> tr(R.string.chat_paused)
         else -> {
+            val ended = tr(R.string.chat_closed_ended, crewName)
             val day = instantOf(detailsUntil)?.let { shortDate(it) }
-            "$crewName has ended, so this chat is read only." + (day?.let { " It goes with the crew's details on $it." } ?: "")
+            day?.let { tr(R.string.common_join_sentences, ended, tr(R.string.chat_closed_goes, it)) } ?: ended
         }
     }
 
@@ -375,10 +371,10 @@ internal fun chatProfileOf(
     val over = phase != CrewPhase.RUN || (member?.day ?: 0) <= 0
     val (line, tone) =
         when {
-            phase == CrewPhase.RECORD -> "The crew has finished" to Tone.QUIET
-            phase == CrewPhase.LOBBY || member == null -> "Waiting for the run" to Tone.QUIET
-            member.nightDone -> "Done tonight" to Tone.OK
-            else -> "${member.doneToday} of ${member.owedToday} opened tonight" to Tone.ACCENT
+            phase == CrewPhase.RECORD -> tr(R.string.chat_member_crew_finished) to Tone.QUIET
+            phase == CrewPhase.LOBBY || member == null -> tr(R.string.chat_member_waiting) to Tone.QUIET
+            member.nightDone -> tr(R.string.chat_member_done) to Tone.OK
+            else -> tr(R.string.chat_member_opened, member.doneToday, member.owedToday) to Tone.ACCENT
         }
     return CrewTester(
         id = seatId,
