@@ -261,7 +261,7 @@
         <item quantity="many">Il reste environ %1$d heures pour le terminer. Ensuite la place est rendue.</item>
         <item quantity="other">Il reste environ %1$d heures pour le terminer. Ensuite la place est rendue.</item>
     </plurals>
-    <string name="srv_push_second_visit_title">%1$s : place à votre 2e visite</string>
+    <string name="srv_push_second_visit_title">%1$s : c\'est l\'heure de votre 2e visite</string>
     <string name="srv_push_second_visit_title_unnamed">C\'est l\'heure de votre 2e visite de l\'app</string>
     <string name="srv_push_second_visit_body">Rouvrez-la depuis TestTrack pour continuer votre avis.</string>
     <string name="srv_push_accepts_soon_title">%1$s : un avis vous attend</string>
