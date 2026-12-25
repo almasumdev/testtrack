@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_action_sign_in">Đăng nhập</string>
+    <string name="you_action_sign_out">Đăng xuất</string>
+    <string name="you_action_not_now">Để sau</string>
+    <string name="you_action_send_feedback">Gửi góp ý</string>
+    <string name="you_edit_profile">Sửa hồ sơ</string>
+    <string name="you_rating_question">Bạn thấy TestTrack ổn không?</string>
+    <string name="you_invite_title">Mời lập trình viên</string>
+
+    <!-- Bottom bar. Four short tab names, each under an icon: about 10 characters at most. -->
+    <string name="you_tab_crew">Nhóm</string>
+    <string name="you_tab_apps">App của tôi</string>
+    <string name="you_tab_you">Cá nhân</string>
+    <plurals name="you_tab_to_do">
+        <item quantity="other">%1$s, %2$d việc cần làm</item>
+    </plurals>
+    <string name="you_back_again_to_leave">Nhấn quay lại lần nữa để thoát TestTrack.</string>
+
+    <!-- The Add button in the middle of the bottom bar, and the menu it opens. -->
+    <string name="you_add_menu_title">Thêm</string>
+    <string name="you_add_menu_open">Mở menu Thêm</string>
+    <string name="you_add_menu_close">Đóng menu Thêm</string>
+    <string name="you_add_feedback">Xin góp ý</string>
+    <string name="you_add_app">Thêm app</string>
+    <string name="you_add_take_seat">Vào nhóm</string>
+    <string name="you_add_feedback_description">Xin góp ý</string>
+    <string name="you_add_app_description">Thêm app</string>
+    <string name="you_add_take_seat_description">Vào nhóm</string>
+
+    <!-- The header over every tab. -->
+    <string name="you_badge_sign_in">Đăng nhập TestTrack</string>
+    <string name="you_badge_robot">Robot TestTrack</string>
+    <string name="you_badge_level">Cấp %1$d, %2$d trên %3$d điểm kinh nghiệm</string>
+    <string name="you_hud_level">Cấp %1$d</string>
+    <string name="you_hud_filling">%1$s đang tuyển</string>
+    <string name="you_hud_exp_to_level">Còn %1$d exp nữa lên cấp %2$d</string>
+    <string name="you_hud_exp">%1$d exp</string>
+    <string name="you_hud_signed_in">Đã đăng nhập</string>
+    <plurals name="you_hud_seats_taken">
+        <item quantity="other">Đã có %1$d/%2$d chỗ</item>
+    </plurals>
+    <string name="you_hud_open_you">Mở trang của bạn</string>
+    <plurals name="you_hud_tix">
+        <item quantity="other">%1$s tix</item>
+    </plurals>
+    <string name="you_hud_tix_loading">Đang tải số dư tix</string>
+
+    <!-- The You page. -->
+    <string name="you_record_heading">Thành tích của bạn</string>
+    <string name="you_record_failed">Chưa tải được thành tích</string>
+    <string name="you_signed_out_title">Đăng nhập để xem hồ sơ</string>
+    <string name="you_signed_out_body">Điểm, thứ hạng và mọi app bạn đã mở đều được lưu cho bạn.</string>
+    <string name="you_sign_out_title">Đăng xuất?</string>
+    <string name="you_sign_out_body">Nhóm, đánh giá và tix vẫn còn trong tài khoản.</string>
+    <string name="you_member_since">Từ %1$s</string>
+    <string name="you_local_time">Giờ %1$s</string>
+
+    <!-- The figures on the You page: small cards, a number over a label of one or two lines. -->
+    <string name="you_record_new">Mới</string>
+    <string name="you_record_rank">Hạng</string>
+    <string name="you_record_not_ranked">Chưa có hạng</string>
+    <string name="you_record_ranks_later">Bảng xếp hạng sẽ trở lại ở bản cập nhật sau.</string>
+    <string name="you_record_points">Điểm</string>
+    <plurals name="you_record_apps_opened">
+        <item quantity="other">App đã mở</item>
+    </plurals>
+    <plurals name="you_record_reviews_accepted">
+        <item quantity="other">Đánh giá được duyệt</item>
+    </plurals>
+    <plurals name="you_record_crews_running">
+        <item quantity="other">Nhóm đang chạy</item>
+    </plurals>
+    <string name="you_record_apps_opened_loading">App đã mở</string>
+    <string name="you_record_reviews_accepted_loading">Đánh giá được duyệt</string>
+    <string name="you_record_crews_running_loading">Nhóm đang chạy</string>
+    <string name="you_record_apps_a_night">App mỗi tối</string>
+    <string name="you_record_empty">Mở app trong nhóm, hoặc có đánh giá được duyệt ở Circle, là bắt đầu được tính.</string>
+    <string name="you_record_loading">Đang tải thành tích</string>
+
+    <!-- Edit profile dialog. -->
+    <string name="you_edit_name">Tên</string>
+    <string name="you_edit_name_example">Minh</string>
+    <string name="you_edit_name_only_spaces">Tên chỉ toàn dấu cách.</string>
+    <string name="you_edit_name_hint">Ai cũng thấy tên này. Đặt gì cũng được.</string>
+    <string name="you_edit_save">Lưu</string>
+    <string name="you_edit_saving">Đang lưu</string>
+    <string name="you_edit_saving_photo">Đang lưu ảnh</string>
+    <string name="you_edit_change_photo">Đổi ảnh</string>
+    <string name="you_edit_add_photo">Thêm ảnh</string>
+    <string name="you_edit_from_gallery">Từ thư viện ảnh</string>
+    <string name="you_edit_unreachable">Chưa kết nối được TestTrack. Kiểm tra mạng nhé.</string>
+
+    <!-- Settings on the You page: group headings. -->
+    <string name="you_settings_testing">Test</string>
+    <string name="you_settings_appearance">Giao diện</string>
+    <string name="you_settings_support">Hỗ trợ</string>
+    <string name="you_settings_account">Tài khoản</string>
+    <string name="you_theme_title">Chủ đề</string>
+    <string name="you_theme_system">Hệ thống</string>
+    <string name="you_theme_light">Sáng</string>
+    <string name="you_theme_dark">Tối</string>
+    <string name="you_group_title">Google Group tester</string>
+    <string name="you_group_joined_line">Chủ app thêm được bạn vào đợt test</string>
+    <string name="you_group_join_line">Tham gia để chủ app thêm được bạn</string>
+    <string name="you_group_joined">Đã tham gia</string>
+    <string name="you_group_join">Tham gia</string>
+    <string name="you_notifications_title">Thông báo</string>
+    <string name="you_notifications_on_line">Tin từ nhóm và nhắc việc</string>
+    <string name="you_notifications_off_line">Không nhận tin nhóm hay nhắc việc</string>
+    <string name="you_notifications_on">Bật</string>
+    <string name="you_notifications_turn_on">Bật</string>
+    <string name="you_about_row_title">Giới thiệu TestTrack</string>
+    <string name="you_about_row_line">Ai làm ra, và các app khác</string>
+    <string name="you_rate_row_line">Đánh giá 5 sao trên Google Play</string>
+    <string name="you_rate_row_stars">Đánh giá [b]★★★★★[/b] trên Google Play</string>
+    <string name="you_invite_row_share">Chia sẻ cho lập trình viên khác</string>
+    <string name="you_feedback_row_line">Chỗ bị lỗi, hoặc còn thiếu</string>
+    <string name="you_account_edit_line">Tên và ảnh của bạn</string>
+    <string name="you_account_blocked">Thành viên đã chặn</string>
+    <string name="you_account_blocked_line">Những người bạn ẩn trong chat nhóm</string>
+    <string name="you_account_delete">Yêu cầu xóa tài khoản</string>
+    <string name="you_account_delete_line">Xóa gì, giữ gì</string>
+
+    <!-- The app update row under About, shown only while there is an update. -->
+    <string name="you_update_version">Phiên bản %1$s</string>
+    <string name="you_update_available">Có bản cập nhật</string>
+    <string name="you_update_new_tag">Mới</string>
+    <string name="you_update_ready">Sẵn sàng tải về</string>
+    <string name="you_update_downloading">Đang tải</string>
+    <string name="you_update_restart_to_finish">Khởi động lại để cập nhật xong</string>
+    <string name="you_update_action">Cập nhật</string>
+    <string name="you_update_restart">Khởi động lại</string>
+
+    <!-- About page. -->
+    <string name="you_about_title">Giới thiệu</string>
+    <string name="you_about_line">Mở app của nhau trong 14 ngày để qua vòng closed testing của Play, và góp ý thật cho nhau để đổi tix.</string>
+    <string name="you_about_maker_role">Lập trình viên mobile tại EazyVerse Studio</string>
+    <string name="you_about_studio_pitch">EazyVerse Studio thiết kế và làm app cho Android và iOS. TestTrack là một trong số đó, còn nhiều app khác trên Google Play. Bạn có ý tưởng làm app thì cứ nói với studio.</string>
+    <string name="you_about_start_project">Đặt làm app</string>
+    <string name="you_about_more_apps">Thêm app trên Google Play</string>
+    <string name="you_about_privacy">Quyền riêng tư</string>
+    <string name="you_about_terms">Điều khoản</string>
+
+    <!-- About page: the community block. -->
+    <string name="you_community_title">Tham gia cộng đồng</string>
+    <string name="you_community_whatsapp_group">Nhóm WhatsApp</string>
+    <string name="you_community_whatsapp_channel">Kênh WhatsApp</string>
+    <string name="you_community_website">Website</string>
+    <string name="you_community_facebook_group">Nhóm Facebook</string>
+    <string name="you_community_line_ask_code">Hỏi thành viên khác hoặc đọc mã nguồn.</string>
+
+    <!-- Asking for a rating, and after a low star for feedback. -->
+    <string name="you_rating_body">Đánh giá trên Google Play nhé.</string>
+    <string name="you_rating_never">Không hỏi lại</string>
+    <string name="you_feedback_title">Theo bạn nên cải thiện gì?</string>
+    <string name="you_feedback_body">Tin nhắn nào cũng được đọc.</string>
+    <string name="you_mail_chooser">Gửi bằng</string>
+
+    <!-- What a member shares with friends. It is sent from their phone, in their name. -->
+    <string name="you_invite_text_reward">Mình đang dùng TestTrack để chạy closed testing trên Google Play cùng các lập trình viên khác. Tham gia bằng link của mình, xong nhóm đầu tiên bạn nhận %1$s: %2$s</string>
+    <string name="you_invite_text_plain">Mình đang dùng TestTrack để chạy closed testing trên Google Play cùng các lập trình viên khác. Tải ở đây: %1$s</string>
+    <string name="you_invite_link_failed">Chưa tải được link mời. Thử lại nhé.</string>
+
+    <!-- Invite a developer: the row on the You page and how invites pay. -->
+    <string name="you_invite_row_line">Cả hai cùng nhận %1$s</string>
+    <string name="you_invite_term_share">Gửi link cho lập trình viên chưa dùng TestTrack.</string>
+    <plurals name="you_invite_term_join">
+        <item quantity="other">Họ đăng ký trên máy mới và vào nhóm đầu tiên trong %1$d ngày.</item>
+    </plurals>
+    <string name="you_invite_term_pay">Khi nhóm đó kết thúc mà app của họ vẫn còn trong nhóm, cả hai cùng nhận %1$s.</string>
+
+    <!-- Invite a developer: the page. -->
+    <string name="you_invites_failed">Chưa tải được lời mời</string>
+    <string name="you_invites_share">Chia sẻ link</string>
+    <string name="you_invites_people">Người bạn đã mời</string>
+    <string name="you_invites_loading">Đang tải lời mời</string>
+    <string name="you_invites_empty_title">Chưa có ai</string>
+    <string name="you_invites_empty_body">Lập trình viên nào đăng ký bằng link của bạn sẽ hiện ở đây.</string>
+    <string name="you_invites_newest">Đang hiện 50 người mới nhất.</string>
+    <string name="you_invites_terms">Cách tính thưởng mời</string>
+    <string name="you_invites_earned">Kiếm từ lời mời</string>
+    <string name="you_invites_invited">Đã mời</string>
+    <string name="you_invites_deleted_account">Tài khoản đã xóa</string>
+    <string name="you_invites_no_name">Một lập trình viên</string>
+
+    <!-- One line under each invited person\'s name, saying where the invite stands. The words
+         between [b] and [/b] are drawn in the state\'s colour: keep both marks. -->
+    <string name="you_invited_waiting">[b]Chờ vào nhóm[/b]</string>
+    <string name="you_invited_waiting_last_day">[b]Chờ vào nhóm[/b], hôm nay là ngày cuối</string>
+    <plurals name="you_invited_waiting_days">
+        <item quantity="other">[b]Chờ vào nhóm[/b], còn %1$d ngày</item>
+    </plurals>
+    <string name="you_invited_in_crew">[b]Đã vào nhóm[/b]</string>
+    <string name="you_invited_in_crew_day">[b]Đã vào nhóm[/b], ngày %1$d/%2$d</string>
+    <string name="you_invited_paid">[b]Đã trả thưởng[/b]. Bạn nhận %1$s</string>
+    <string name="you_invited_them_only">[b]Chỉ họ được tix[/b]</string>
+    <string name="you_invited_not_finished">[b]Nhóm không chạy xong[/b]</string>
+    <plurals name="you_invited_expired">
+        <item quantity="other">[b]Hết hạn[/b]. Không vào nhóm trong %1$d ngày</item>
+    </plurals>
+    <string name="you_invited_not_counted">[b]Không được tính[/b]. Không trả tix</string>
+    <string name="you_invited_gone">[b]Đã rời TestTrack[/b]</string>
+    <string name="you_invited_other">[b]Vào từ link của bạn[/b]</string>
+
+    <!-- Ranks: the board. -->
+    <string name="you_ranks_standings">Bảng xếp hạng</string>
+    <string name="you_ranks_top">Top %1$d</string>
+    <string name="you_ranks_you">Bạn</string>
+    <string name="you_ranks_not_on_board">Chưa có trên bảng</string>
+    <string name="you_ranks_jump">Tới</string>
+    <string name="you_ranks_points_unit">điểm</string>
+    <plurals name="you_ranks_apps_opened">
+        <item quantity="other">Đã mở %1$d app</item>
+    </plurals>
+    <string name="you_ranks_work_both">%1$s, %2$s</string>
+    <string name="you_ranks_failed">Chưa tải được bảng xếp hạng</string>
+    <string name="you_ranks_empty_title">Chưa ai bắt đầu</string>
+    <string name="you_ranks_empty_body">Mở app trong nhóm, hoặc có đánh giá được duyệt ở Circle, là bạn đứng đầu bảng.</string>
+    <string name="you_ranks_loading">Đang tải bảng xếp hạng</string>
+
+    <!-- Parts used on many screens. -->
+    <string name="you_offline_body">Kiểm tra mạng rồi thử lại.</string>
+    <string name="you_dialog_warning">"Cảnh báo: "</string>
+    <string name="you_dropdown_choose">Chọn một mục</string>
+    <string name="you_more_about">Giải thích thêm</string>
+    <string name="you_password_show">Hiện mật khẩu</string>
+    <string name="you_password_hide">Ẩn mật khẩu</string>
+    <plurals name="you_segment_waiting">
+        <item quantity="other">%1$d đang chờ</item>
+    </plurals>
+    <string name="you_segment_new_chat">có tin nhắn mới</string>
+    <string name="you_ticket_yours">Của bạn</string>
+    <plurals name="you_kit_stars">
+        <item quantity="other">%1$d sao</item>
+    </plurals>
+</resources>

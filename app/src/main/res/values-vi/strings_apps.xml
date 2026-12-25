@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- A button that saves what was typed. -->
+    <string name="apps_save">Lưu</string>
+    <string name="apps_name">Tên</string>
+    <string name="apps_optional">Không bắt buộc</string>
+    <string name="apps_about_title">Giới thiệu app</string>
+    <string name="apps_short_description">Mô tả ngắn</string>
+    <string name="apps_full_description">Mô tả đầy đủ</string>
+    <string name="apps_closed_test">Closed testing</string>
+    <string name="apps_live">Đã phát hành</string>
+    <string name="apps_how_to_add">Cách thêm</string>
+    <string name="apps_waiting_play">Đang chờ Play</string>
+    <string name="apps_crew_test">Test theo nhóm</string>
+    <string name="apps_your_app">App của bạn</string>
+
+    <!-- ===== My apps list. ===== -->
+    <string name="apps_signed_out_title">Đăng nhập để xem app của bạn</string>
+    <string name="apps_signed_out_body">App của bạn và tình hình từng app được lưu theo tài khoản.</string>
+    <string name="apps_sign_in">Đăng nhập</string>
+    <string name="apps_offline_title">Chưa tải được app của bạn</string>
+    <string name="apps_empty_title">Chưa có app nào</string>
+    <string name="apps_empty_body">Thêm app một lần thôi. Sau đó từ trang app, bạn gửi vào nhóm để chạy closed testing, hoặc xin lập trình viên khác góp ý.</string>
+    <string name="apps_empty_add">Thêm app</string>
+    <string name="apps_loading_list">Đang tải app của bạn</string>
+    <string name="apps_loading_one">Đang tải app</string>
+    <string name="apps_load_failed">Chưa tải được app của bạn</string>
+    <string name="apps_gone_title">App này không còn trong danh sách</string>
+    <string name="apps_gone_body">Có thể bạn đã xóa nó trên máy khác.</string>
+    <string name="apps_live_on_play">Đã phát hành trên Google Play</string>
+
+    <!-- The one line under an app\'s name on My apps. It must fit on one narrow line. -->
+    <plurals name="apps_status_to_check">
+        <item quantity="other">%1$s đánh giá chờ duyệt</item>
+    </plurals>
+    <string name="apps_status_day">Ngày %1$d/%2$d ở %3$s</string>
+    <string name="apps_status_all_days">Đã đủ %1$d ngày</string>
+    <string name="apps_status_starts_tonight">Tối nay bắt đầu ở %1$s</string>
+    <string name="apps_status_being_checked">Đang kiểm tra ở %1$s</string>
+    <string name="apps_status_waiting_in">Đang chờ ở %1$s</string>
+    <plurals name="apps_status_reviews_in">
+        <item quantity="other">Đã có %1$d/%2$d đánh giá</item>
+    </plurals>
+    <string name="apps_status_collecting">Đang nhận góp ý</string>
+    <plurals name="apps_crew_tests_done">
+        <item quantity="other">Đã xong %1$d đợt test nhóm</item>
+    </plurals>
+    <plurals name="apps_status_all_reviews_in">
+        <item quantity="other">Đã đủ %1$d đánh giá</item>
+    </plurals>
+    <string name="apps_status_feedback_closed">Đã đóng góp ý</string>
+    <string name="apps_status_not_in_crew">Chưa vào nhóm</string>
+    <string name="apps_status_ready_feedback">Sẵn sàng nhận góp ý</string>
+    <string name="apps_status_add_group">Cần thêm Google Group vào closed testing</string>
+    <string name="apps_status_ready_crew">Sẵn sàng vào nhóm</string>
+
+    <!-- ===== The mark for a problem on an app, and the card it opens. ===== -->
+
+    <!-- Screen reader action on the red mark. -->
+    <string name="apps_problem_show">Xem lỗi gì</string>
+    <string name="apps_problems_pair">%1$s. %2$s</string>
+    <string name="apps_problem_pane">%1$s đang gặp vấn đề gì</string>
+    <string name="apps_problem_open_app">Mở app</string>
+    <string name="apps_problem_unlisted_title">Không cài được</string>
+    <string name="apps_problem_unverified_title">Chưa xác minh</string>
+    <string name="apps_problem_sent_back_title">Bị %1$s trả về</string>
+    <string name="apps_problem_sent_back_title_noname">Bị nhóm trả về</string>
+    <string name="apps_problem_taken_out_title">Bị loại khỏi %1$s</string>
+    <string name="apps_problem_taken_out_title_noname">Bị loại khỏi nhóm</string>
+    <string name="apps_problem_unlisted_body">Tester không cài được nên app tạm ẩn khỏi Circle.</string>
+    <string name="apps_problem_unverified_body">Thêm Google Group tester vào closed testing rồi nhấn Xác minh ngay.</string>
+    <string name="apps_problem_sent_back_body">Sửa những lỗi nhóm đã báo rồi gửi lại.</string>
+    <string name="apps_problem_taken_out_body">App không còn trong đợt test này.</string>
+
+    <!-- ===== One app\'s page. ===== -->
+
+    <!-- Screen reader label of the bin in the top bar. -->
+    <string name="apps_delete_app">Xóa app</string>
+    <string name="apps_cant_delete">Chưa xóa được.</string>
+    <string name="apps_action_failed">Chưa làm được</string>
+    <string name="apps_change_icon">Đổi biểu tượng</string>
+    <string name="apps_rename">Đổi tên</string>
+    <string name="apps_verified_play">Đã xác minh trên Play</string>
+    <string name="apps_verified_crew">Nhóm đã xác minh</string>
+    <string name="apps_verified_review">Xác minh qua đánh giá</string>
+    <string name="apps_not_verified">Chưa xác minh</string>
+    <string name="apps_checking_play">Đang kiểm tra Play</string>
+    <string name="apps_its_live">App đã lên Play</string>
+    <string name="apps_mark_live_title">Đánh dấu %1$s đã phát hành?</string>
+    <string name="apps_mark_live_body">TestTrack sẽ kiểm tra trang app trên Play. Đã đánh dấu phát hành thì không vào nhóm được nữa.</string>
+    <string name="apps_mark_live_confirm">Đánh dấu</string>
+    <string name="apps_delete_title">Xóa %1$s?</string>
+    <string name="apps_delete_body">App sẽ không còn trong App của tôi.</string>
+    <string name="apps_delete_confirm">Xóa</string>
+
+    <!-- Edit details sheet. -->
+    <string name="apps_edit_title">Sửa thông tin</string>
+    <string name="apps_edit_failed">Chưa lưu được</string>
+    <string name="apps_about_from_play">Lấy từ Play</string>
+
+    <!-- The card for an app nothing has verified. -->
+    <string name="apps_verify_add_group">Thêm Google Group tester</string>
+    <string name="apps_verify_live_body">Lúc bạn thêm app, Google Play chưa phản hồi. TestTrack vẫn đang kiểm tra lại, bạn cũng có thể kiểm tra ngay.</string>
+    <string name="apps_verify_closed_body">Thêm địa chỉ này vào danh sách tester của closed testing rồi nhấn Xác minh ngay.</string>
+    <string name="apps_verify_other_title">Các cách xác minh khác</string>
+    <string name="apps_verify_other_body">App cũng được xác minh khi hai thành viên trong nhóm cài được, hoặc khi bạn duyệt một đánh giá.</string>
+    <string name="apps_verify_now">Xác minh ngay</string>
+
+    <!-- ===== Crew block on an app\'s page. ===== -->
+
+    <!-- Tag after the Crew test heading: when this is for. -->
+    <string name="apps_crew_when">Trước production</string>
+    <string name="apps_crew_start_line">Đủ ngày test Google yêu cầu</string>
+    <string name="apps_find_crew">Tìm nhóm</string>
+    <string name="apps_put_in">Gửi vào</string>
+    <string name="apps_crew_reports_footer">Thành viên viết gì, mới nhất ở trên. Người viết được giấu tên.</string>
+
+    <!-- Where the app is with crews, one line of its row. %1$s is the crew\'s name. -->
+    <string name="apps_crew_live_apps">App đã phát hành nhận góp ý, không vào nhóm</string>
+    <string name="apps_crew_not_yet">Chưa vào nhóm nào</string>
+    <string name="apps_crew_filling">Ở %1$s, đang tuyển người</string>
+    <string name="apps_crew_checking">Ở %1$s, thành viên đang kiểm tra</string>
+    <string name="apps_crew_starts">%1$s bắt đầu lúc 0 giờ, giờ của bạn</string>
+    <string name="apps_crew_nights_done">Bạn đã test đủ ngày ở %1$s</string>
+    <string name="apps_crew_sent_back">%1$s đã trả app về</string>
+    <string name="apps_crew_left">Bị loại khỏi %1$s vì lỡ ngày</string>
+
+    <!-- ===== Feedback block on an app\'s page. ===== -->
+    <string name="apps_feedback_heading">Góp ý</string>
+    <string name="apps_feedback_when">Lúc nào cũng được</string>
+    <string name="apps_feedback_start_line">Người thật dùng thử rồi đánh giá</string>
+    <string name="apps_feedback_get_reviews">Nhận đánh giá</string>
+    <string name="apps_feedback_ask">Xin góp ý</string>
+    <string name="apps_feedback_ask_again">Xin tiếp</string>
+    <string name="apps_feedback_earlier">Trước đó</string>
+    <string name="apps_request_on_circle">Trên Circle</string>
+    <string name="apps_request_off_circle">Ẩn khỏi Circle</string>
+    <string name="apps_request_done">Đã xong</string>
+    <string name="apps_request_closed">Đã đóng</string>
+    <string name="apps_request_on_circle_on">Lên Circle %1$s</string>
+    <string name="apps_request_off_circle_on">Ẩn từ %1$s</string>
+    <string name="apps_request_done_on">Xong %1$s</string>
+    <string name="apps_request_closed_on">Đóng %1$s</string>
+    <plurals name="apps_request_all_in">
+        <item quantity="other">Đã đủ %1$d đánh giá</item>
+    </plurals>
+    <string name="apps_request_none_in">Chưa có đánh giá</string>
+    <plurals name="apps_request_some_in">
+        <item quantity="other">Đã có %1$d/%2$d đánh giá</item>
+    </plurals>
+    <string name="apps_faces_word_done">đã xong</string>
+    <string name="apps_faces_word_to_check">chờ duyệt</string>
+    <string name="apps_faces_word_under_way">đang làm</string>
+    <string name="apps_faces_word_open">còn trống</string>
+    <plurals name="apps_faces_spoken_done">
+        <item quantity="other">%1$d đã xong</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_to_check">
+        <item quantity="other">%1$d chờ duyệt</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_under_way">
+        <item quantity="other">%1$d đang làm</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_open">
+        <item quantity="other">%1$d còn trống</item>
+    </plurals>
+    <string name="apps_faces_none">Chưa có đánh giá</string>
+    <string name="apps_feedback_cant_install">Tester không cài được</string>
+    <string name="apps_feedback_fix">Sửa ngay</string>
+    <plurals name="apps_feedback_waiting">
+        <item quantity="other">%1$d bài chờ bạn</item>
+    </plurals>
+    <string name="apps_feedback_check">Duyệt</string>
+    <plurals name="apps_feedback_tix_back">
+        <item quantity="other">Đã hoàn %1$d tix</item>
+    </plurals>
+    <string name="apps_feedback_on_it">Tester đang làm</string>
+
+    <!-- ===== Picking an app to ask feedback on. ===== -->
+    <string name="apps_picker_title">Xin góp ý cho app nào?</string>
+    <string name="apps_picker_can_go">Các app có thể gửi lúc này.</string>
+    <string name="apps_picker_none">Bạn chưa thêm app nào.</string>
+    <string name="apps_picker_all_open">App nào của bạn cũng đang có yêu cầu mở.</string>
+    <string name="apps_picker_add">Thêm app mới</string>
+
+    <!-- ===== Add an app. ===== -->
+
+    <!-- Title of the page. -->
+    <string name="apps_add_title">Thêm app</string>
+    <string name="apps_add_group_heading">Trước hết, thêm Google Group tester</string>
+    <string name="apps_add_pick_from_phone">Chọn từ máy này</string>
+    <string name="apps_add_pick_line">Dùng được cả khi Play chưa sẵn sàng</string>
+    <string name="apps_add_pick">Chọn</string>
+    <string name="apps_add_or">hoặc</string>
+    <string name="apps_add_link_field">Link Play hoặc tên gói</string>
+    <string name="apps_add_finding">Đang tìm app</string>
+    <string name="apps_add_find">Tìm app</string>
+    <string name="apps_add_to_mine">Thêm vào App của tôi</string>
+    <string name="apps_add_found">Tìm thấy trên Play</string>
+
+    <!-- The sheet of apps on this phone. -->
+    <string name="apps_pick_title">Chọn app của bạn</string>
+    <string name="apps_pick_search">Tìm theo tên hoặc tên gói</string>
+    <string name="apps_pick_none">Máy này không có app nào để chọn.</string>
+    <string name="apps_pick_no_match">Không có app nào trên máy khớp với \"%1$s\".</string>
+    <string name="apps_pick_picked">Đã chọn</string>
+    <string name="apps_app_icon">Biểu tượng app</string>
+    <string name="apps_testbuild_title">Đây là bản build thử</string>
+    <string name="apps_testbuild_why">Đây không phải bản cài từ Play nên tester sẽ không tìm ra.</string>
+    <string name="apps_testbuild_step_install">1. Cài app của bạn từ Play.</string>
+    <string name="apps_testbuild_step_pick_here">2. Chọn app ở đây.</string>
+    <string name="apps_testbuild_step_choose_another">2. Nhấn Chọn app khác rồi chọn lại.</string>
+    <string name="apps_choose_another">Chọn app khác</string>
+    <string name="apps_not_checked">Chưa kiểm tra</string>
+    <string name="apps_rename_title">Tên app</string>
+    <string name="apps_rename_hint">Đúng như trên Play</string>
+    <string name="apps_picked_live_note">Khi bạn thêm, TestTrack sẽ tra trang công khai của app trên Google Play.</string>
+    <string name="apps_picked_closed_note">TestTrack sẽ kiểm tra trên Play sau khi Google Group tester có trong closed testing của bạn. Trước đó vẫn gửi app vào nhóm được.</string>
+
+    <!-- Why Google Play would not show the app: a title, then what to do. -->
+    <string name="apps_lookup_offline_title">Không kết nối được</string>
+    <string name="apps_lookup_offline_body">Kiểm tra mạng rồi thử lại. Link app của bạn vẫn còn đây.</string>
+    <string name="apps_lookup_link_title">Kiểm tra lại link app</string>
+    <string name="apps_lookup_link_body">Nhập đầy đủ link Play hoặc tên gói, ví dụ com.eazyverse.timelapse.</string>
+    <string name="apps_lookup_not_found_title">Không tìm thấy app này</string>
+    <string name="apps_lookup_not_found_body">Kiểm tra lại tên gói. Nếu app chưa công khai, hãy chọn Closed testing.</string>
+    <string name="apps_lookup_hidden_title">Không truy cập được trang app này</string>
+    <string name="apps_lookup_hidden_body">Kiểm tra xem closed testing đã có Google Group tester và bạn đã phát hành bản nào lên đó chưa. Vừa thêm xong? Play có thể mất vài giờ. Bạn cũng có thể chọn app từ máy này.</string>
+    <string name="apps_lookup_down_title">Phần kiểm tra Play của TestTrack đang lỗi</string>
+    <string name="apps_lookup_down_body">App của bạn không sao. Thử lại, hoặc chọn app từ máy này.</string>
+    <string name="apps_lookup_unavailable_title">Tạm thời chưa tra được app</string>
+    <string name="apps_lookup_other_title">Chưa tìm được app của bạn</string>
+
+    <!-- Messages on an app\'s page when an action failed. -->
+    <string name="apps_bad_picture">Không dùng được ảnh này. Chọn ảnh khác nhé.</string>
+    <string name="apps_unreachable">Chưa kết nối được TestTrack. Kiểm tra mạng nhé.</string>
+
+    <!-- ===== What members wrote about your app. ===== -->
+    <plurals name="apps_reports_count">
+        <item quantity="other">%1$d lượt báo lỗi</item>
+    </plurals>
+    <string name="apps_reports_show_less">Thu gọn</string>
+    <string name="apps_reports_show_all">Xem cả %1$d</string>
+
+    <!-- ===== Updating TestTrack. ===== -->
+    <string name="apps_update_needed">Cần cập nhật</string>
+    <string name="apps_update_title">Cập nhật để dùng tiếp</string>
+    <string name="apps_update_body">Bản TestTrack này đã cũ. Cập nhật để tiếp tục test cùng nhóm và kiếm tix.</string>
+    <string name="apps_update_restart_now">Khởi động lại ngay</string>
+    <string name="apps_update_open_store">Mở Play Store</string>
+    <string name="apps_update_starting">Đang bắt đầu tải</string>
+    <string name="apps_update_button">Cập nhật</string>
+    <string name="apps_update_ask_title">Khởi động lại để cập nhật?</string>
+    <string name="apps_update_version_ready">Bản %1$s đã sẵn sàng.</string>
+    <string name="apps_update_ready">Bản cập nhật đã sẵn sàng.</string>
+    <string name="apps_update_restarts">TestTrack sẽ khởi động lại sau vài giây.</string>
+    <string name="apps_update_restart">Khởi động lại</string>
+    <string name="apps_update_later">Để sau</string>
+    <string name="apps_update_restart_to">Khởi động lại để cập nhật</string>
+    <string name="apps_update_downloading">Đang tải</string>
+    <string name="apps_update_downloading_label">Đang tải bản cập nhật</string>
+    <string name="apps_update_app">Cập nhật TestTrack</string>
+    <string name="apps_update_available">Có bản cập nhật</string>
+
+    <!-- ===== Reporting that an app won\'t install (the tester). ===== -->
+
+    <!-- %1$s is the app\'s name. -->
+    <string name="apps_report_title">Không cài được %1$s?</string>
+    <string name="apps_report_body_slot">Chủ app thấy lý do, không thấy tên bạn. Suất của bạn sẽ về người khác, và bạn không bị ảnh hưởng gì.</string>
+    <string name="apps_report_body_time">Chủ app thấy lý do, không thấy tên bạn. Thời gian của bạn tạm dừng đến khi họ sửa xong, và bạn không bị ảnh hưởng gì.</string>
+    <string name="apps_report_send">Gửi</string>
+    <string name="apps_report_why">Lý do</string>
+    <string name="apps_report_note">Nhắn cho chủ app</string>
+    <string name="apps_report_note_example">Chờ 20 phút rồi dừng luôn</string>
+    <string name="apps_report_say_what">Mô tả lỗi bạn gặp</string>
+    <string name="apps_report_not_in_group">Link tester không cho vào</string>
+    <string name="apps_report_no_install_button">Đã tham gia nhưng Play không có nút \"Cài đặt\"</string>
+    <string name="apps_report_not_in_country">Không có ở quốc gia của mình</string>
+    <string name="apps_report_not_for_phone">Không hỗ trợ máy của mình</string>
+    <string name="apps_report_not_found">Play báo không tìm thấy app</string>
+    <string name="apps_report_old_android">Cần bản Android mới hơn</string>
+    <string name="apps_report_stuck">Nút \"Cài đặt\" bị mờ hoặc cứ báo đang chờ mãi</string>
+    <string name="apps_report_crashes">Cài được nhưng mở lên là crash</string>
+
+    <!-- ===== Install reports, as the developer sees them. ===== -->
+    <string name="apps_reports_address_info">Kiểm tra xem địa chỉ này đã có trong danh sách tester của closed testing và bạn đã phát hành bản nào lên đó chưa.</string>
+    <plurals name="apps_reports_testers_cant">
+        <item quantity="other">%1$d tester không cài được</item>
+    </plurals>
+    <plurals name="apps_reports_paused_testers_cant">
+        <item quantity="other">Tạm dừng: %1$d tester không cài được</item>
+    </plurals>
+    <string name="apps_reports_hide_reasons">Ẩn lý do</string>
+    <string name="apps_reports_show_reasons">Xem lý do</string>
+    <string name="apps_reports_blocked">Khi bạn chưa sửa xong, tester mới chưa nhận app này được.</string>
+    <plurals name="apps_reports_cleared">
+        <item quantity="other">Đã xóa %1$d báo lỗi trước đó.</item>
+    </plurals>
+    <string name="apps_reports_fixed">Đã sửa</string>
+
+    <!-- ===== A review held because the app won\'t install (the tester). ===== -->
+
+    <!-- Button. -->
+    <string name="apps_hold_cant_install">Không cài được</string>
+    <string name="apps_hold_waiting">Đang chờ chủ app</string>
+    <string name="apps_hold_slot_open">Suất của bạn đã mở cho người khác. [b]Bạn không bị ảnh hưởng gì[/b].</string>
+    <string name="apps_hold_time_paused">Thời gian của bạn đang [b]tạm dừng[/b] và bạn không bị ảnh hưởng gì.</string>
+    <string name="apps_hold_info">Bạn đã báo là không cài được. Khi nào sửa xong TestTrack sẽ báo.</string>
+    <string name="apps_hold_fixed">Chủ app báo đã sửa xong.</string>
+    <string name="apps_hold_start_again">Làm lại để giữ suất.</string>
+    <string name="apps_hold_try_again">Thử cài lại nhé.</string>
+    <string name="apps_sideload_old">Cài bản trên Google Play để tiếp tục.</string>
+    <string name="apps_sideload">Bản này không phải từ Google Play. Gỡ ra rồi cài lại từ Play.</string>
+    <string name="apps_drop_title">Bỏ bài này?</string>
+    <string name="apps_drop_body">Bạn không bị ảnh hưởng gì, và khi app sửa xong vẫn nhận lại được.</string>
+    <string name="apps_drop_confirm">Bỏ bài</string>
+    <string name="apps_drop_keep">Chờ tiếp</string>
+
+    <!-- ===== No review option on Play. ===== -->
+    <string name="apps_noplay_title_fixes">Play không có ô đánh giá?</string>
+    <string name="apps_noplay_title_send">Gửi góp ý ở đây</string>
+    <string name="apps_noplay_why_send">Góp ý của bạn được gửi cho chủ app ngay tại đây. Không có gì được đăng lên Play.</string>
+    <plurals name="apps_noplay_pays">
+        <item quantity="other">Trả [b]%1$d tix[/b] ([b]một nửa mức thường[/b]), nếu được duyệt.</item>
+    </plurals>
+    <string name="apps_noplay_screenshot">Ảnh chụp màn hình</string>
+    <string name="apps_noplay_screenshot_how">Play mở ra kèm nút máy ảnh. Chụp trang cho thấy không có ô đánh giá.</string>
+    <string name="apps_noplay_written">Góp ý bằng chữ</string>
+    <plurals name="apps_noplay_written_how">
+        <item quantity="other">Viết cho chủ app ít nhất %1$d ký tự.</item>
+    </plurals>
+    <string name="apps_noplay_capture">Chụp trên Play</string>
+    <string name="apps_noplay_back">Quay lại cách khắc phục</string>
+    <string name="apps_noplay_try_first">Thử các cách này trước khi gửi góp ý ở đây.</string>
+    <string name="apps_noplay_account">Tài khoản Google</string>
+    <string name="apps_noplay_account_how">Dùng đúng tài khoản bạn đã cài app này.</string>
+    <string name="apps_noplay_tester">Trạng thái tester</string>
+    <string name="apps_noplay_tester_how">Nếu Play ghi bạn là tester, hãy rời chương trình thử nghiệm rồi đợi vài phút.</string>
+    <string name="apps_noplay_existing">Đánh giá cũ</string>
+    <string name="apps_noplay_existing_how">Thấy \"Chỉnh sửa bài đánh giá của bạn\" nghĩa là bạn đã đánh giá trước đó. Không tính là đánh giá mới.</string>
+    <string name="apps_noplay_update">Cập nhật Play Store</string>
+    <string name="apps_noplay_update_how">Cập nhật Play Store rồi mở lại trang app.</string>
+    <string name="apps_noplay_still_none">Vẫn không có ô đánh giá</string>
+    <string name="apps_noplay_keep_trying">Thử tiếp trên Play</string>
+</resources>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language_tag">vi</string>
+
+    <!-- Buttons and plain words. -->
+    <string name="common_try_again">Thử lại</string>
+    <string name="common_retry">Thử lại</string>
+    <string name="common_install">Cài app</string>
+    <string name="common_open">Mở</string>
+    <string name="common_cancel">Hủy</string>
+    <string name="common_remove">Bỏ</string>
+    <string name="common_copy">Sao chép</string>
+    <string name="common_close">Đóng</string>
+    <string name="common_back">Quay lại</string>
+    <string name="common_loading">Đang tải</string>
+
+    <!-- A crew that has only a number. %1$s is the number, such as 07. -->
+    <string name="crew_number">Nhóm %1$s</string>
+
+    <!-- Counts. tix is the app's own credit and stays "tix". -->
+    <plurals name="common_tix">
+        <item quantity="other">%1$d tix</item>
+    </plurals>
+    <plurals name="common_nights">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
+    <plurals name="common_days">
+        <item quantity="other">%1$d ngày</item>
+    </plurals>
+    <plurals name="common_apps">
+        <item quantity="other">%1$d app</item>
+    </plurals>
+    <plurals name="common_crews">
+        <item quantity="other">%1$d nhóm</item>
+    </plurals>
+    <plurals name="common_reviews">
+        <item quantity="other">%1$d đánh giá</item>
+    </plurals>
+
+    <!-- Two names: "A and B". -->
+    <string name="common_list_pair">%1$s và %2$s</string>
+    <string name="common_list_sep">%1$s, %2$s</string>
+    <string name="common_list_end">%1$s và %2$s</string>
+    <string name="common_join_sentences">%1$s %2$s</string>
+
+    <!-- Date and clock patterns, in java.time letters. -->
+    <string name="common_date_month_day">d/M</string>
+    <string name="common_date_weekday">EEE</string>
+    <string name="common_date_weekday_full">EEEE</string>
+    <string name="common_date_weekday_month_day">EEE, d/M</string>
+    <string name="common_date_month_day_year">d/M/yyyy</string>
+    <string name="common_date_month_year">M/yyyy</string>
+    <!-- "6 đến 19/10": the first day, then the last with the month. -->
+    <string name="common_date_range_from">d</string>
+    <string name="common_date_range_to">d/M</string>
+    <string name="common_clock_12">h:mm a</string>
+    <string name="common_clock_24">HH:mm</string>
+
+    <!-- Time left, in short units: d days, h hours, m minutes. Keep short, it sits in a chip. -->
+    <string name="common_due_now">Đến hạn</string>
+    <string name="common_time_days">%1$d ngày</string>
+    <string name="common_time_days_hours">%1$d ngày %2$d giờ</string>
+    <string name="common_time_hours">%1$d giờ</string>
+    <string name="common_time_minutes">%1$d phút</string>
+    <string name="common_time_left">Còn %1$s</string>
+    <string name="common_time_left_to_answer">Còn %1$s để trả lời</string>
+
+    <!-- Days by name, as a heading over chat messages. -->
+    <string name="common_today">Hôm nay</string>
+    <string name="common_yesterday">Hôm qua</string>
+    <string name="common_day_at_time">%1$s lúc %2$s</string>
+    <string name="common_day_at_time_caps">%1$s LÚC %2$s</string>
+
+    <!-- A moment still to come, used inside sentences such as "Opens tomorrow at 2:10 PM".
+         %1$s is the time, except in the two with a day, where %1$s is the weekday and %2$s the time. -->
+    <string name="common_when_today">lúc %1$s hôm nay</string>
+    <string name="common_when_tomorrow">lúc %1$s ngày mai</string>
+    <string name="common_when_day">lúc %2$s %1$s</string>
+    <string name="common_when_time">lúc %1$s</string>
+    <string name="common_when_today_short">%1$s hôm nay</string>
+    <string name="common_when_tomorrow_short">%1$s mai</string>
+    <string name="common_when_day_short">%2$s %1$s</string>
+
+    <!-- The fixed reasons a member picks. The server is always sent the English; these are what a
+         phone shows, to the one picking and to the one reading. -->
+    <string name="common_reason_no_review">Không có đánh giá trên Google Play</string>
+    <string name="common_reason_wrong_screenshot">Ảnh chụp nhầm thứ khác</string>
+    <string name="common_reason_text_differs">Nội dung không khớp với trên Play</string>
+    <string name="common_reason_text_weak">Nội dung quá ngắn hoặc lạc đề</string>
+    <string name="common_reason_wont_install">Không cài được từ Play</string>
+    <string name="common_reason_unavailable">Play báo app không có sẵn</string>
+    <string name="common_reason_empty_link">Mở link tester không thấy gì</string>
+    <string name="common_reason_old_android">Cần Android mới hơn</string>
+    <string name="common_reason_crashes">Mở lên là crash</string>
+    <string name="common_reason_sign_in">Tài khoản đăng nhập không dùng được</string>
+    <string name="common_reason_freezes">Bị đơ hoặc tải mãi không xong</string>
+    <string name="common_reason_wrong_app">Không đúng app đã đăng</string>
+    <string name="common_reason_other">Lý do khác</string>
+    <string name="common_reason_with_note">%1$s: %2$s</string>
+    <string name="common_reason_then">%1$s. %2$s</string>
+</resources>

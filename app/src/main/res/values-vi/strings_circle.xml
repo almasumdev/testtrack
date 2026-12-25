@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="circle_kind_live">App đã phát hành</string>
+    <string name="circle_kind_closed">Closed testing</string>
+    <string name="circle_ask_for_feedback">Xin góp ý</string>
+    <string name="circle_sign_in">Đăng nhập</string>
+    <string name="circle_reviewer_name">Người đánh giá</string>
+    <string name="circle_the_reviewer">Người đánh giá</string>
+    <string name="circle_accepted">Đã duyệt</string>
+    <string name="circle_refused">Bị từ chối</string>
+    <string name="circle_ran_out">Hết hạn</string>
+    <string name="circle_given_up">Đã bỏ</string>
+    <string name="circle_refused_deciding">Bị từ chối, admin đang phân xử</string>
+    <string name="circle_open_on_play">Mở %1$s trên Google Play</string>
+    <string name="circle_accept_and_pay">Duyệt và trả tix</string>
+    <plurals name="circle_hours">
+        <item quantity="other">%1$d giờ</item>
+    </plurals>
+    <string name="circle_step_of">Bước %1$d/%2$d</string>
+    <string name="circle_first_screenshot">Ảnh đầu tiên</string>
+    <string name="circle_first_screenshot_at">Ảnh đầu tiên, %1$s</string>
+    <string name="circle_updated">Đã cập nhật</string>
+    <string name="circle_updated_at">Cập nhật lúc %1$s</string>
+    <string name="circle_new_when_asked">Ảnh mới, chụp trên Play theo yêu cầu</string>
+
+    <!-- The tabs of Circle. Narrow: at most about 12 characters each. -->
+    <string name="circle_tab_feedback">Góp ý</string>
+    <string name="circle_tab_mine">Bài của tôi</string>
+    <string name="circle_tab_check">Chờ duyệt</string>
+
+    <!-- The Feedback list. -->
+    <string name="circle_loading_content">Đang tải Circle</string>
+    <string name="circle_feed_ask_note">Để người khác đánh giá app của bạn</string>
+    <string name="circle_feed_full">Đang hết suất</string>
+    <string name="circle_feed_live_written">App đã phát hành, viết đánh giá</string>
+    <string name="circle_feed_live_detailed">App đã phát hành, đánh giá chi tiết</string>
+    <string name="circle_feed_closed_written">Closed testing, viết góp ý</string>
+    <string name="circle_feed_closed_detailed">Closed testing, góp ý chi tiết</string>
+    <string name="circle_notify_title">Bật thông báo?</string>
+    <string name="circle_notify_body">TestTrack báo khi app của bạn có đánh giá mới, hoặc bài của bạn được duyệt.</string>
+    <string name="circle_notify_allow">Cho phép</string>
+    <string name="circle_notify_not_now">Để sau</string>
+    <string name="circle_feed_offline">Chưa tải được Circle</string>
+    <string name="circle_feed_empty_title">Chưa ai cần góp ý</string>
+    <string name="circle_feed_empty_body">Ai cần góp ý cho app sẽ hiện ở đây. Bạn cũng có thể tự đăng xin góp ý.</string>
+    <string name="circle_proof_picture">Ảnh chụp gửi làm bằng chứng</string>
+    <string name="circle_your_app">App của bạn</string>
+    <plurals name="circle_snack_closed">
+        <item quantity="other">Đã đóng. Bạn được hoàn %1$d tix.</item>
+    </plurals>
+    <string name="circle_snack_fixed">Xong. Đã báo cho các tester.</string>
+
+    <!-- My reviews tab: empty and signed out states, and section headings. -->
+    <string name="circle_mine_signed_out_title">Các bài bạn đánh giá nằm ở đây</string>
+    <string name="circle_mine_signed_out_body">Đăng nhập để đánh giá app và theo dõi từng bài đến khi được trả tix.</string>
+    <string name="circle_mine_offline">Chưa tải được bài của bạn</string>
+    <string name="circle_mine_empty_title">Chưa có bài nào</string>
+    <string name="circle_mine_empty_body">Chọn một app ở tab Góp ý. Bài nào bạn nhận sẽ được theo dõi ở đây.</string>
+    <string name="circle_mine_find">Tìm app để đánh giá</string>
+    <string name="circle_mine_in_progress">Đang làm</string>
+    <string name="circle_mine_waiting">Chờ chủ app</string>
+    <string name="circle_mine_history">Lịch sử</string>
+
+    <!-- My reviews tickets. The next step must fit on one line: at most about 24 characters. -->
+    <plurals name="circle_next_use_minutes">
+        <item quantity="other">Dùng app %1$d phút</item>
+    </plurals>
+    <string name="circle_next_review_on_play">Đánh giá trên Play</string>
+    <string name="circle_next_feedback_on_play">Gửi góp ý trên Play</string>
+    <string name="circle_next_retake">Chụp lại ảnh</string>
+    <string name="circle_next_paused">Tạm dừng: không cài được</string>
+    <string name="circle_next_install_by">Cài trước %1$s</string>
+    <string name="circle_next_start_again">Làm lại để lấy suất</string>
+    <string name="circle_next_no_slots">Hết suất</string>
+    <string name="circle_next_try_at">Thử lại lúc %1$s</string>
+    <string name="circle_next_try_tomorrow">Mai thử lại</string>
+    <string name="circle_next_install">Cài từ Play</string>
+    <string name="circle_next_opens">Mở lúc %1$s</string>
+    <string name="circle_next_ready">Viết đánh giá được rồi</string>
+    <string name="circle_next_use_longer">Dùng thêm chút nữa</string>
+    <string name="circle_next_another_day">Mở lại vào hôm khác</string>
+    <string name="circle_next_two_days">Dùng app trong hai ngày</string>
+    <string name="circle_next_back">Vào lại lúc %1$s</string>
+    <plurals name="circle_next_use_more">
+        <item quantity="other">Dùng thêm %1$d phút</item>
+    </plurals>
+    <string name="circle_with_developer">Chủ app đang xem</string>
+    <string name="circle_with_you">Bị từ chối, bạn trả lời được</string>
+    <string name="circle_with_team">Admin đang phân xử</string>
+    <string name="circle_note_answer_once">Bạn được trả lời một lần</string>
+    <string name="circle_note_answer_in">Đã gửi câu trả lời</string>
+    <string name="circle_note_answer_over">Đã hết hạn trả lời</string>
+    <string name="circle_note_half">Gửi ở đây nên nhận một nửa</string>
+    <string name="circle_note_sent_on">Đã gửi ngày %1$s</string>
+    <string name="circle_note_sent">Đã gửi</string>
+    <string name="circle_history_paid_on">Đã trả tix ngày %1$s</string>
+    <string name="circle_history_paid">Đã trả tix</string>
+    <string name="circle_history_refused_why">Bị từ chối. %1$s</string>
+    <string name="circle_history_ran_out_on">Hết hạn ngày %1$s</string>
+    <string name="circle_history_closed">Yêu cầu đã đóng</string>
+    <string name="circle_history_closed_on">Yêu cầu đóng ngày %1$s</string>
+    <string name="circle_history_given_up_on">Đã bỏ ngày %1$s</string>
+    <plurals name="circle_stub_held">
+        <item quantity="other">Đang tạm giữ %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent">
+        <item quantity="other">Đã gửi, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent_half">
+        <item quantity="other">Đã gửi, %1$d tix, bằng một nửa mức thường</item>
+    </plurals>
+    <plurals name="circle_stub_paid">
+        <item quantity="other">Đã trả %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_to_earn">
+        <item quantity="other">Sẽ nhận %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_refused">
+        <item quantity="other">Bị từ chối, không được trả %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_ran_out">
+        <item quantity="other">Hết hạn, không được trả %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_closed">
+        <item quantity="other">Đã đóng, không được trả %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_given_up">
+        <item quantity="other">Đã bỏ, không được trả %1$d tix</item>
+    </plurals>
+    <string name="circle_stub_word_half">một nửa</string>
+    <string name="circle_stub_word_earn">sẽ nhận</string>
+    <plurals name="circle_steps_all_done">
+        <item quantity="other">Đã xong cả %1$d bước</item>
+    </plurals>
+
+    <!-- Refusing a review: the sheet. -->
+    <string name="circle_refuse_title">Từ chối bài này?</string>
+    <plurals name="circle_refuse_held">
+        <item quantity="other">[b]%1$d tix[/b] của bạn bị tạm giữ đến khi admin TestTrack quyết định.</item>
+    </plurals>
+    <string name="circle_refuse_info">Người đánh giá có [b]%1$s[/b] để trả lời, sau đó admin quyết định. Nếu admin đồng ý với bạn, tix được hoàn và suất mở lại. Nếu không, người đánh giá được trả tix và bạn mất tối đa %2$s.</string>
+    <string name="circle_refuse_info_title">Từ chối rồi thì sao</string>
+    <string name="circle_refuse_missing">Thiếu gì</string>
+    <string name="circle_refuse_what_wrong">Bài này sai ở đâu</string>
+    <string name="circle_refuse_anything_else">Còn gì nữa không</string>
+    <string name="circle_refuse_words_hint">Ghi vài chữ. Người đánh giá cũng đọc được.</string>
+    <string name="circle_refuse_optional_hint">Không bắt buộc. Người đánh giá cũng đọc được.</string>
+    <string name="circle_refuse_add_picture">Thêm ảnh chụp của bạn</string>
+    <string name="circle_refuse_change_picture">Đổi ảnh chụp của bạn</string>
+    <string name="circle_refuse_picture_note">Người đánh giá sẽ thấy ảnh. Nhớ che tên và email.</string>
+    <plurals name="circle_refuse_button">
+        <item quantity="other">Từ chối, tạm giữ %1$d tix</item>
+    </plurals>
+
+    <!-- Checking one review of your app. -->
+    <string name="circle_check_title">Duyệt bài</string>
+    <string name="circle_check_title_named">Bài của %1$s</string>
+    <string name="circle_check_pager">%1$d/%2$d</string>
+    <string name="circle_done">Xong</string>
+    <plurals name="circle_check_accept_pay">
+        <item quantity="other">Duyệt và trả %1$d tix</item>
+    </plurals>
+    <string name="circle_check_accept">Duyệt</string>
+    <string name="circle_check_ask_again">Xin ảnh mới</string>
+    <string name="circle_check_refuse">Từ chối</string>
+    <plurals name="circle_check_accepted_paid">
+        <item quantity="other">Đã duyệt, trả %1$d tix</item>
+    </plurals>
+    <string name="circle_check_refused_left">Đã từ chối, còn %1$s để trả lời</string>
+    <string name="circle_check_refused_can_answer">Đã từ chối, họ được trả lời</string>
+    <plurals name="circle_check_left_pays">
+        <item quantity="other">%1$s, trả %2$d tix</item>
+    </plurals>
+    <plurals name="circle_pays">
+        <item quantity="other">Trả %1$d tix</item>
+    </plurals>
+    <string name="circle_check_auto_accepts">Bạn không làm gì thì bài tự được duyệt.</string>
+    <string name="circle_check_nothing_title">Nếu bạn không làm gì</string>
+    <string name="circle_check_auto_in">Bài tự duyệt sau [b]%1$s[/b] và họ được trả tix.</string>
+    <string name="circle_check_auto_day">Sau một ngày, bài tự duyệt và họ được trả tix.</string>
+    <string name="circle_check_refuse_info">Nếu bạn từ chối, họ có [b]%1$s[/b] để trả lời. Sau đó admin TestTrack quyết định, bên nào sai mất tối đa [b]%2$s[/b].</string>
+    <plurals name="circle_accept_reviewer_gets">
+        <item quantity="other">Người đánh giá nhận %1$d tix.</item>
+    </plurals>
+    <plurals name="circle_accept_held_back">
+        <item quantity="other">%1$d tix đang tạm giữ được hoàn cho bạn, trừ phí đã phát sinh (nếu có).</item>
+    </plurals>
+    <string name="circle_refused_by_mistake">Từ chối nhầm?</string>
+    <string name="circle_accept_after_all">Vẫn duyệt</string>
+
+    <!-- The thread on the check page. Notes are one line across the middle. -->
+    <string name="circle_thread_asked_again">Mình không thấy bài trên Play. Bạn gửi ảnh chụp mới nhé.</string>
+    <plurals name="circle_thread_asked_chars">
+        <item quantity="other">Bạn yêu cầu [b]%1$d+[/b] ký tự</item>
+    </plurals>
+    <string name="circle_thread_no_box">Không có ô đánh giá, trả một nửa</string>
+    <string name="circle_thread_no_box_more">Play không hiện ô đánh giá cho họ nên họ gửi ở đây. Bài này trả [b]%1$s[/b], còn %2$s được hoàn cho bạn.</string>
+    <string name="circle_thread_half_pay_title">Trả một nửa</string>
+    <string name="circle_thread_uninstalled">Đã gỡ app trong vòng một ngày</string>
+    <string name="circle_thread_uninstalled_more">Google có thể nghi ngờ đánh giá này. Kiểm tra trước khi nó tự duyệt.</string>
+    <string name="circle_thread_uninstalled_title">Vì sao cần để ý</string>
+    <string name="circle_thread_refused_answer">Đã từ chối. Người đánh giá được trả lời</string>
+    <string name="circle_thread_refused_more_left">Họ còn %1$s để trả lời, sau đó admin TestTrack quyết định. [b]%2$s[/b] của bạn bị tạm giữ đến lúc đó.</string>
+    <string name="circle_thread_refused_more_once">Họ được trả lời một lần, sau đó admin TestTrack quyết định. [b]%1$s[/b] của bạn bị tạm giữ đến lúc đó.</string>
+    <string name="circle_thread_next_title">Tiếp theo thế nào</string>
+    <string name="circle_thread_team_deciding">Admin TestTrack đang phân xử</string>
+    <string name="circle_thread_held_until">[b]%1$s[/b] của bạn bị tạm giữ đến khi có quyết định.</string>
+    <string name="circle_thread_no_answer_held">Người đánh giá không trả lời kịp. [b]%1$s[/b] của bạn bị tạm giữ đến khi có quyết định.</string>
+    <string name="circle_thread_accepted_paid">Đã duyệt, trả %1$s</string>
+
+    <!-- What the request asked each reviewer to write. %1$s is a figure such as "100+ characters". -->
+    <plurals name="circle_needs_characters">
+        <item quantity="other">%1$d+ ký tự</item>
+    </plurals>
+    <string name="circle_needed_text">Yêu cầu viết [b]%1$s[/b].</string>
+    <string name="circle_asked_written">Bạn yêu cầu góp ý bằng chữ, [b]%1$s[/b].</string>
+    <string name="circle_asked_detailed">Bạn yêu cầu góp ý chi tiết, [b]%1$s[/b].</string>
+    <string name="circle_feedback_stars">Chấm sao</string>
+    <string name="circle_feedback_written">Góp ý bằng chữ</string>
+    <string name="circle_feedback_detailed">Góp ý chi tiết</string>
+
+    <!-- Ask for feedback page. -->
+    <string name="circle_ask_title">Xin góp ý</string>
+    <string name="circle_ask_sign_in_title">Đăng nhập để tiếp tục</string>
+    <string name="circle_ask_sign_in_body">Phiên đăng nhập đã hết. Đăng nhập lại để gửi yêu cầu.</string>
+    <string name="circle_ask_each_has">Mỗi đánh giá gồm</string>
+    <string name="circle_ask_for_testers">Cho tester</string>
+    <string name="circle_ask_optional">Không bắt buộc</string>
+    <string name="circle_ask_look_label">Nên xem phần nào</string>
+    <string name="circle_ask_look_example">Ví dụ: tổng chi theo tháng có dễ đọc không?</string>
+    <string name="circle_ask_loading">Đang tải trang yêu cầu</string>
+    <string name="circle_level_stars">Sao</string>
+    <string name="circle_level_written">Có chữ</string>
+    <string name="circle_level_detailed">Chi tiết</string>
+    <string name="circle_level_line_stars">Chỉ chấm sao.</string>
+    <plurals name="circle_level_line_chars">
+        <item quantity="other">Chấm sao và viết ít nhất %1$d ký tự.</item>
+    </plurals>
+    <plurals name="circle_level_from">
+        <item quantity="other">Từ %1$d tix</item>
+    </plurals>
+    <string name="circle_ready_intro">Bài mẫu giúp người đánh giá có sẵn chữ để bắt đầu.</string>
+    <string name="circle_ready_info">Người đánh giá không bắt buộc dùng bài mẫu. Mỗi bài chỉ đưa cho [b]một người[/b], họ có thể dùng, sửa hoặc tự viết.</string>
+    <string name="circle_ready_info_title">Về bài mẫu</string>
+    <string name="circle_ready_label">Bài mẫu %1$d</string>
+    <plurals name="circle_ready_placeholder">
+        <item quantity="other">Ít nhất %1$d ký tự</item>
+    </plurals>
+    <string name="circle_ready_remove">Xóa bài mẫu %1$d</string>
+    <string name="circle_ready_over">Xóa bớt %1$d bài. Mỗi đánh giá bạn yêu cầu chỉ được một bài mẫu.</string>
+    <string name="circle_ready_add">Thêm bài mẫu</string>
+    <string name="circle_ready_count">%1$d/%2$d</string>
+    <string name="circle_ready_full">Mỗi đánh giá bạn yêu cầu được một bài mẫu.</string>
+    <plurals name="circle_ready_short">
+        <item quantity="other">%1$d ký tự, cần ít nhất %2$d</item>
+    </plurals>
+    <string name="circle_ready_same">Trùng với bài mẫu %1$d</string>
+    <string name="circle_ask_where">Người khác dùng thử app của bạn ở đâu?</string>
+    <string name="circle_ask_where_live">Đã lên Play</string>
+    <string name="circle_ask_where_closed">Closed testing</string>
+    <string name="circle_track_live">Tester dùng app hai lần, cách nhau %1$s, rồi chấm sao và đánh giá trên Google Play khi đã qua %2$s kể từ lần mở đầu tiên.</string>
+    <string name="circle_track_google_warning">Google không cho phép thưởng để lấy đánh giá và có thể xóa đánh giá bị nghi ngờ.</string>
+    <string name="circle_track_slow_info">Vì vậy đánh giá về từ từ, giống người dùng thật. Có xin đánh giá hay không [b]là do bạn[/b].</string>
+    <string name="circle_track_slow_title">Vì sao đánh giá về chậm</string>
+    <plurals name="circle_track_closed">
+        <item quantity="other">Tester dùng app %1$d phút rồi gửi góp ý riêng trên Google Play. Bạn nhận ảnh chụp góp ý ở đây.</item>
+    </plurals>
+    <string name="circle_track_waiting_play">Đang chờ Play.</string>
+    <string name="circle_track_waiting_info">Lúc bạn thêm app, Google Play chưa phản hồi. TestTrack vẫn đang kiểm tra lại.</string>
+    <string name="circle_track_waiting_title">Đang chờ Play</string>
+    <string name="circle_track_unchecked">Chưa kiểm tra trên Play. [a]Cách thêm[/a]</string>
+    <string name="circle_price_total">%1$s, %2$s</string>
+    <plurals name="circle_price_short">
+        <item quantity="other">Bạn có %1$s, thiếu %2$d</item>
+    </plurals>
+    <plurals name="circle_price_have">
+        <item quantity="other">Bạn có %1$d tix</item>
+    </plurals>
+    <string name="circle_open_circle">Mở Circle</string>
+    <string name="circle_price_paid_now">Trừ tix ngay. Đóng yêu cầu sớm thì được hoàn tix của các suất còn trống.</string>
+    <plurals name="circle_hint_short">
+        <item quantity="other">Thiếu %1$d tix</item>
+    </plurals>
+    <string name="circle_hint_ready">Sửa lại bài mẫu</string>
+    <string name="circle_ask_sign_in_failed">Chưa đăng nhập xong. Yêu cầu của bạn vẫn còn đây.</string>
+    <string name="circle_ask_no_written">Chưa hỗ trợ góp ý bằng chữ và góp ý chi tiết. Chọn Sao để xin chấm sao.</string>
+    <plurals name="circle_ask_no_custom_count">
+        <item quantity="other">Chưa tự nhập số lượng được. Tạm thời chọn %1$d đánh giá nhé.</item>
+    </plurals>
+    <plurals name="circle_ask_bad_count">
+        <item quantity="other">Chưa hỗ trợ số lượng này. Chọn từ %1$d đến %2$d đánh giá.</item>
+    </plurals>
+    <string name="circle_ask_failed">Chưa gửi được yêu cầu.</string>
+    <string name="circle_check_connection">Kiểm tra mạng nhé.</string>
+
+    <!-- One of your own requests for feedback. -->
+    <string name="circle_request_title">Yêu cầu của bạn</string>
+    <string name="circle_request_fixed_button">Đã sửa xong</string>
+    <plurals name="circle_request_close_refund">
+        <item quantity="other">Đóng và nhận lại %1$d tix</item>
+    </plurals>
+    <string name="circle_request_close">Đóng yêu cầu</string>
+    <string name="circle_request_done">Xong %1$d/%2$d</string>
+    <string name="circle_request_closed_chip">Đã đóng</string>
+    <plurals name="circle_request_open_slots">
+        <item quantity="other">Còn %1$d suất</item>
+    </plurals>
+    <plurals name="circle_request_ready_note">
+        <item quantity="other">%1$d bài mẫu, mỗi bài cho một người. Không ai bắt buộc phải dùng.</item>
+    </plurals>
+    <string name="circle_request_reviews">Đánh giá</string>
+    <string name="circle_request_none_closed">Yêu cầu đóng khi chưa có ai đánh giá.</string>
+    <string name="circle_request_none_yet">Chưa có gì. Ai nhận đánh giá sẽ hiện ở đây.</string>
+    <string name="circle_request_close_title">Đóng yêu cầu này?</string>
+    <string name="circle_request_close_body">Không ai nhận mới được nữa. Bài đang làm vẫn làm tiếp được.</string>
+    <plurals name="circle_request_close_body_refund">
+        <item quantity="other">Không ai nhận mới được nữa. Bạn được hoàn ngay %1$s của %2$d suất còn trống. Bài đang làm vẫn làm tiếp được.</item>
+    </plurals>
+    <string name="circle_request_close_confirm">Đóng luôn</string>
+    <string name="circle_request_fixed_title">Sửa xong chưa?</string>
+    <string name="circle_request_fixed_body">TestTrack sẽ báo các tester không cài được thử lại.</string>
+    <string name="circle_request_fixed_yes">Sửa xong rồi</string>
+    <string name="circle_request_fixed_no">Chưa</string>
+    <string name="circle_request_accept_title">Vẫn duyệt bài này?</string>
+    <string name="circle_request_a_reviewer">Một người đánh giá</string>
+    <string name="circle_request_you_said">Bạn đã viết: %1$s</string>
+
+    <!-- Short status of one review, on a chip. -->
+    <string name="circle_status_in_progress">Đang làm</string>
+    <string name="circle_status_new_picture">Chờ ảnh mới</string>
+    <string name="circle_status_on_you">Chờ bạn</string>
+    <string name="circle_status_paid_dispute">Đã trả sau khiếu nại</string>
+    <string name="circle_status_accepted_late">Đã đổi sang duyệt</string>
+    <string name="circle_status_their_answer">Chờ họ trả lời</string>
+    <string name="circle_status_no_picture">Không có ảnh mới</string>
+    <string name="circle_status_upheld">Vẫn bị từ chối</string>
+    <string name="circle_text_used">Đã dùng bài mẫu của bạn</string>
+    <string name="circle_text_changed">Đã sửa bài mẫu của bạn</string>
+    <string name="circle_text_own">Tự viết</string>
+
+    <!-- Why a tester could not install an app, on a small chip. Keep short. -->
+    <string name="circle_install_not_in_group">Link tester không cho vào</string>
+    <string name="circle_install_no_button">Play không có nút \"Cài đặt\"</string>
+    <string name="circle_install_country">Không có ở nước mình</string>
+    <string name="circle_install_phone">Không hỗ trợ máy mình</string>
+    <string name="circle_install_not_found">Play không tìm thấy app</string>
+    <string name="circle_install_android">Cần Android mới hơn</string>
+    <string name="circle_install_stuck">Cứ báo đang chờ mãi</string>
+    <string name="circle_install_crashes">Mở lên là crash</string>
+    <string name="circle_install_sign_in">Không đăng nhập được</string>
+    <string name="circle_install_unavailable">Không có trên Play</string>
+
+    <!-- Messages after deciding a review. -->
+    <string name="circle_snack_accepted">Đã duyệt. %1$s đã được trả tix.</string>
+    <plurals name="circle_snack_refused">
+        <item quantity="other">Đã từ chối. Họ có %1$d giờ để trả lời, rồi admin quyết định.</item>
+    </plurals>
+    <plurals name="circle_snack_asked">
+        <item quantity="other">Đã xin ảnh mới. Họ có %1$d giờ.</item>
+    </plurals>
+</resources>

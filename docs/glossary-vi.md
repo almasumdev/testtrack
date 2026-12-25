@@ -38,7 +38,7 @@ Google's screen.
 | review (Google checks an app) | duyệt; "chờ duyệt" | "đánh giá" (reads as a star rating) | [voz][voz1] |
 | approve | duyệt; button "Duyệt" | "phê duyệt" (office paperwork), "chấp thuận" | [Play app][app] |
 | refuse | từ chối | "bác bỏ" (court) | our choice |
-| dispute | khiếu nại; the team "phân xử" | "tranh chấp" (legal or land dispute) | "phân xử": [Play app][app] |
+| dispute | khiếu nại; the admins "phân xử". Asking to come back into a run is "xin quay lại", not khiếu nại | "tranh chấp" (legal or land dispute) | "phân xử": [Play app][app] |
 | warning | cảnh báo; "bị cảnh báo" | "lời cảnh cáo" (a scolding) | our choice |
 | missed day | ngày bị lỡ; verb "lỡ một ngày" | "ngày mất tích" (missing person), "ngày bỏ lỡ" (a lost chance) | our choice |
 | streak | chuỗi ngày; "chuỗi 14 ngày" | "vệt", "kỷ lục" (a record) | [Play app][app] |
@@ -56,16 +56,44 @@ Google's screen.
 | Record (finished runs) | Lịch sử test. While the app is in English, quote "Record" | "Kỷ lục" (best score), "Ghi lại" (to record), "Hồ sơ" (reads as Profile) | our choice |
 | invite | mời; button "Mời bạn bè" | "thư mời" for a link | our choice |
 | member | thành viên | "hội viên" (club or paid membership) | [Play app][app] |
-| team (TestTrack) | đội ngũ TestTrack | "nhóm TestTrack" (clashes with nhóm, a crew) | our choice |
+| team (TestTrack) | admin TestTrack; "admin" once it is clear, always the full name in chat | "đội ngũ" (corporate, translated), "nhóm TestTrack" (clashes with nhóm, a crew) | our choice |
+| tap | nhấn | "chạm" (Google Help says "nhấn vào") | [Google][g3] |
+| held (tix) | tạm giữ | "giữ" alone (reads as keep) | our choice |
+| half pay | một nửa; "trả một nửa" | "nửa giá" (a sale price) | our choice |
+| accept after all | vẫn duyệt | "duyệt lại" (reads as review it again) | our choice |
+| nothing counts against you | bạn không bị ảnh hưởng gì | "không bị tính gì" (unclear) | our choice |
+| filling (a crew) | đang tuyển | "gom người" | our choice |
+| app down tonight | tạm ngưng tối nay | "báo lỗi" (that is a member's report) | our choice |
+| by day 7 | chậm nhất ngày 7 | "trước hết ngày 7" (also reads as "first of all") | our choice |
+| upload (a picture) | gửi ảnh | "tải ảnh" (reads as download) | our choice |
 | team (a small company) | team nhỏ | "đội nhỏ" | our choice |
 | retry | Thử lại | "Tái thử" | [Android][aosp] |
 | report an app | báo lỗi | "báo cáo" for this. On social apps it means reporting abuse, so keep it for chat | our choice |
+| slot (Circle), spot (volunteer) | suất; "còn 2 suất" | "chỗ" (that is a crew seat) | our choice |
+| volunteer in a crew (verb, chip) | test giúp | "tình nguyện" as a button | "test giúp": [voz][voz2] |
+| run (a crew's 14 days) | đợt test | "lượt chạy" | our choice |
+| round (Open all) | lượt mở | "vòng" | our choice |
+| report an app (button, count) | báo lỗi; "lượt báo lỗi" | "báo cáo" (chat only) | our choice |
+| the testers group (Google Group) | Google Group tester | "nhóm tester" (reads as a crew) | our choice |
+| ready review | bài mẫu | "đánh giá soạn sẵn" (long) | our choice |
+| app owner | chủ app | "người sở hữu" | our choice |
+| app is live | đã phát hành; "đã lên Play" | "trực tiếp" | our choice |
+| sign-in details of a tested app | tài khoản đăng nhập | "thông tin đăng nhập" (long) | our choice |
+| level, exp, rank | cấp, exp, hạng | "trình độ" | our choice |
+| You tab, My apps tab | Cá nhân, App của tôi | "Bạn" as a tab name | our choice |
+| crew tabs Open, Lobby, Run, Record | Còn chỗ, Phòng chờ, Đang test, Lịch sử | "Mở" (reads as a button) | our choice |
+| private feedback on Play | section "Phản hồi riêng cho nhà phát triển", button "Viết phản hồi" | "Gửi ý kiến phản hồi riêng tư" (not found on any Google page) | [Google][g3] |
+| Edit your review (on Play) | "Chỉnh sửa bài đánh giá của bạn" | | [Google][g4] |
+| Join group (Google Groups) | "Tham gia nhóm" | | [Google][g5] |
+| App access (Play Console) | "Thông tin đăng nhập", the name the Help page uses now | "Quyền truy cập vào ứng dụng" (older name) | [Google][g6] |
+| Display over other apps | "Hiện trên các ứng dụng khác" | "Hiển thị trên các ứng dụng khác" (older Android) | [Android][aosp] |
+| Play Console: testers tab, countries, device catalog | "Người thử nghiệm", "Quốc gia/khu vực", "Danh mục thiết bị" | | [Google][g2] |
 
 Two clashes to keep in mind:
 
 - **Cài đặt** is both Install and Settings in Android's own Vietnamese. We split them: "Cài app" and
   "Cài đặt".
-- **Nhóm** is a crew. TestTrack's staff are "đội ngũ TestTrack", and Google's group is "Google Group".
+- **Nhóm** is a crew. A crew with only a number is "Nhóm 07", so never write "nhóm" before a crew name. TestTrack's staff are "admin TestTrack", and Google's group is "Google Group".
 
 ## Voice
 
@@ -87,7 +115,9 @@ Two clashes to keep in mind:
 - **Numbers:** digits for counts (14 app, 20 tix). Dot for thousands (1.000), comma for decimals (4,5).
   No space before %. Vietnamese has no plural form, so one string serves every number.
 - **Time and date:** 24 hour clock, "20:00"; midnight is "0 giờ". Dates "25/12/2026", short
-  "25/12". "Ngày 3/14" can be read as a date, so write "Ngày 3 trên 14".
+  "25/12". A range inside one month is "6 đến 19/10". Progress is "Ngày 3/14". For one day of the run in a
+  sentence write "ngày 6 của đợt test"; never "ngày thứ 6", which is Friday. Time left is "5 giờ", "14 phút"; only a
+  countdown with two units is short, "9h 14p".
 - **Length:** no em dashes. Two short sentences, or a comma.
 
 ## Ten lines, natural against literal
@@ -127,3 +157,7 @@ Forum posts are written casually. We take the nouns and verbs from them, not the
 [tc]: https://www.testerscommunity.com/blog/dich-vu-12-tester-google-play
 [aosp]: https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/main/res/values-vi/strings.xml
 [sysui]: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/SystemUI/res/values-vi/strings.xml
+[g3]: https://support.google.com/googleplay/answer/7003180?hl=vi
+[g4]: https://support.google.com/googleplay/answer/4346705?hl=vi
+[g5]: https://support.google.com/groups/answer/1067205?hl=vi
+[g6]: https://support.google.com/googleplay/android-developer/answer/9859455?hl=vi

@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_page_review">Đánh giá</string>
+    <string name="review_page_feedback">Góp ý</string>
+    <plurals name="review_reward_plus">
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <plurals name="review_page_half_reward">
+        <item quantity="other">Một nửa, +%1$d tix</item>
+    </plurals>
+
+    <!-- Under the app's name at the top. -->
+    <string name="review_app_offline">Ngoại tuyến</string>
+    <string name="review_app_by">của %1$s</string>
+
+    <!-- The step names. The long ones name a step. -->
+    <string name="review_step_label_install">Cài app</string>
+    <string name="review_step_label_use">Dùng app</string>
+    <string name="review_step_label_leave">Viết trên Google Play</string>
+    <string name="review_step_label_prove">Gửi bằng chứng</string>
+    <string name="review_step_label_wait">Chờ chủ app</string>
+    <string name="review_step_install">Cài app</string>
+    <string name="review_step_use">Dùng app</string>
+    <string name="review_step_review">Đánh giá</string>
+    <string name="review_step_feedback">Góp ý</string>
+    <string name="review_step_prove">Gửi ảnh</string>
+    <string name="review_progress_label">%1$d. %2$s</string>
+    <string name="review_progress_done">Bước %1$d, %2$s, đã xong</string>
+    <string name="review_progress_current">Bước %1$d, %2$s, đang làm</string>
+    <string name="review_progress_not_started">Bước %1$d, %2$s, chưa làm</string>
+
+    <!-- The one big button at the foot of the page. -->
+    <string name="review_start">Bắt đầu đánh giá</string>
+    <string name="review_open_google_play">Mở Google Play</string>
+    <string name="review_get_on_play">Tải trên Play</string>
+    <string name="review_open_app">Mở app</string>
+    <string name="review_review_on_play">Đánh giá trên Play</string>
+    <string name="review_feedback_on_play">Gửi góp ý trên Play</string>
+    <string name="review_send_new_screenshot">Gửi ảnh mới</string>
+    <string name="review_send_proof">Gửi bằng chứng</string>
+    <string name="review_uploading">Đang gửi ảnh</string>
+    <string name="review_send_update">Gửi bản cập nhật</string>
+    <string name="review_find_another">Tìm app khác</string>
+    <string name="review_read_and_agree">Đọc và đồng ý để bắt đầu</string>
+    <string name="review_start_again">Làm lại</string>
+    <string name="review_allow_usage">Cấp quyền dữ liệu sử dụng</string>
+    <string name="review_try_play_again">Thử Google Play lại</string>
+    <string name="review_button_back">Quay lại %1$s</string>
+    <string name="review_button_opens">Mở %1$s</string>
+    <string name="review_continue">Tiếp tục đánh giá</string>
+    <string name="review_saving">Đang lưu ảnh</string>
+
+    <!-- The (i) next to a line: screen reader and popup title. -->
+    <string name="review_more_about">Giải thích thêm</string>
+
+    <!-- What to do on each step: headings. -->
+    <string name="review_task_installed">Đã cài sẵn</string>
+    <string name="review_task_install">Cài để tiếp tục</string>
+    <string name="review_task_usage_access">Quyền truy cập dữ liệu sử dụng</string>
+    <string name="review_task_return">Lần mở thứ hai</string>
+    <string name="review_task_use">Thời gian dùng</string>
+    <string name="review_task_leave">Việc cần làm</string>
+    <string name="review_task_tap_start">Nhấn [b]Bắt đầu đánh giá[/b] để làm.</string>
+    <plurals name="review_task_tap_start_timer">
+        <item quantity="other">Nhấn [b]Bắt đầu đánh giá[/b], bạn có [b]%1$d giờ[/b] để hoàn thành.</item>
+    </plurals>
+    <string name="review_task_install_play">Cài bản trên [b]Google Play[/b]. Tiến độ của bạn vẫn được lưu.</string>
+    <string name="review_task_leave_private">Gửi [b]góp ý riêng[/b] trên [b]Google Play[/b].</string>
+    <string name="review_task_leave_review">Chấm [b]5 sao và viết đánh giá[/b] trên [b]Google Play[/b].</string>
+    <string name="review_task_leave_rating">Chấm [b]5 sao[/b] trên [b]Google Play[/b].</string>
+    <string name="review_task_capture">[b]Chụp lại bài bạn đã gửi[/b] trước khi quay về đây.</string>
+    <string name="review_task_enable">[b]Bật TestTrack[/b] trong mục Truy cập dữ liệu sử dụng của Android.</string>
+    <string name="review_task_usage_done">[b]Đủ thời gian dùng[/b]. Đang kiểm tra tiến độ.</string>
+    <string name="review_task_foreground">Để app [b]mở trên màn hình[/b].</string>
+
+    <!-- The bar that counts app use. -->
+    <string name="review_usage_used">Đã dùng [b]%1$s[/b]</string>
+    <string name="review_usage_left">Còn [b]%1$s[/b]</string>
+    <string name="review_usage_required">Cần dùng app %1$s</string>
+    <string name="review_usage_a11y">Thời gian dùng app, đã dùng %1$s, còn %2$s</string>
+    <plurals name="review_seconds">
+        <item quantity="other">%1$d giây</item>
+    </plurals>
+    <plurals name="review_minutes">
+        <item quantity="other">%1$d phút</item>
+    </plurals>
+    <string name="review_minutes_seconds">%1$d phút %2$d giây</string>
+
+    <!-- Waiting for the second visit of a live app's review. -->
+    <string name="review_return_come_back_in">Quay lại sau</string>
+    <string name="review_return_opens_in">Mở đánh giá sau</string>
+    <string name="review_return_both">Đã đủ hai lần mở</string>
+    <string name="review_return_ready">Mở lần hai được rồi</string>
+    <string name="review_return_needed">Cần mở lần hai</string>
+    <string name="review_return_value_ready">Sẵn sàng</string>
+    <string name="review_return_value_now">Ngay</string>
+    <string name="review_return_value_later">Lát nữa</string>
+    <string name="review_return_value_another_day">Hôm khác</string>
+    <string name="review_time_h_m">%1$dh %2$dp</string>
+    <string name="review_time_m_s">%1$dp %2$ds</string>
+    <string name="review_time_s">%1$ds</string>
+    <string name="review_time_tile_a11y">%1$s %2$s</string>
+    <string name="review_return_from">Từ %1$s</string>
+    <string name="review_return_opens">Mở %1$s</string>
+    <string name="review_return_done">Đã đủ hai lần mở. [b]Không cần dùng app thêm[/b].</string>
+    <plurals name="review_return_use_minutes">
+        <item quantity="other">Mở app và dùng [b]thêm %1$d phút[/b].</item>
+    </plurals>
+    <string name="review_return_then_use">Sau đó dùng app [b]%1$s[/b]. Bạn được đánh giá khi đã qua [b]%2$s[/b] kể từ lần mở đầu.</string>
+    <plurals name="review_more_minutes">
+        <item quantity="other">thêm %1$d phút</item>
+    </plurals>
+    <plurals name="review_hours">
+        <item quantity="other">%1$d giờ</item>
+    </plurals>
+    <string name="review_return_today">[b]Hôm nay mở app lần nữa[/b] để được tính lần hai.</string>
+    <string name="review_return_timer">Mở lại app [b]khi hết giờ đếm ngược[/b].</string>
+
+    <!-- Before you start: the numbered rules and the agreement. -->
+    <string name="review_rules_title">Trước khi bắt đầu</string>
+    <plurals name="review_rules_hold">
+        <item quantity="other">Cài app từ Google Play trong [b]%1$d giờ[/b].</item>
+    </plurals>
+    <plurals name="review_rules_use">
+        <item quantity="other">Dùng app ít nhất [b]%1$d phút[/b].</item>
+    </plurals>
+    <string name="review_rules_come_back">Sau [b]%1$s[/b] quay lại dùng [b]%2$s[/b].</string>
+    <plurals name="review_minutes_more">
+        <item quantity="other">thêm %1$d phút</item>
+    </plurals>
+    <plurals name="review_rules_another_day">
+        <item quantity="other">Quay lại vào [b]một ngày khác[/b], cách ít nhất [b]%1$d giờ[/b].</item>
+    </plurals>
+    <string name="review_rules_half">Play không có ô đánh giá? Góp ý gửi ở đây được trả [b]một nửa[/b].</string>
+    <string name="review_rules_half_title">Play không có ô đánh giá</string>
+    <plurals name="review_rules_after_open">
+        <item quantity="other">Sau [b]%1$d giờ[/b], [b]đánh giá 5 sao[/b] trên Play.</item>
+    </plurals>
+    <string name="review_rules_give_review">[b]Đánh giá 5 sao[/b] trên Play.</string>
+    <string name="review_rules_private">Gửi [b]góp ý riêng[/b] hữu ích cho [b]chủ app[/b].</string>
+    <plurals name="review_rules_send_days">
+        <item quantity="other">Gửi ảnh chụp trong [b]%1$d ngày[/b] kể từ lần dùng đầu.</item>
+    </plurals>
+    <plurals name="review_rules_send_hours">
+        <item quantity="other">Gửi ảnh chụp trong [b]%1$d giờ[/b] kể từ lúc cài.</item>
+    </plurals>
+    <string name="review_rules_keep">Giữ app trên máy đến lần kiểm tra sau.</string>
+    <plurals name="review_rules_earn">
+        <item quantity="other">Nhận [b]%1$d tix[/b] sau khi được duyệt.</item>
+    </plurals>
+    <plurals name="review_rules_lost">
+        <item quantity="other">Thua khiếu nại: [b]không được trả[/b], bị trừ tối đa [b]%1$d tix[/b].</item>
+    </plurals>
+    <plurals name="review_dispute_note">
+        <item quantity="other">[b]Thua khiếu nại:[/b] [b]không được trả[/b]; bị trừ tối đa [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_rules_agree">Tôi đồng ý với luật và yêu cầu này.</string>
+
+    <!-- The hour's hold on a review slot. -->
+    <string name="review_slot_full_title">Đang hết suất</string>
+    <string name="review_slot_full_body">Trong vòng một giờ có thể có suất trống. [b]Khoan cài app.[/b]</string>
+    <string name="review_slot_held_title">Đang giữ suất cho bạn</string>
+    <string name="review_slot_install_by_label">Cài trước</string>
+    <string name="review_slot_install_body">Cài trước [b]%1$s[/b], không thì suất sẽ về người khác.</string>
+    <string name="review_slot_none_title">Hết suất</string>
+    <string name="review_slot_taken_after">Hết một giờ giữ suất, các suất đã có người nhận hết.</string>
+    <string name="review_slot_taken">Suất đã có người nhận hết.</string>
+    <string name="review_slot_try_again_at">Thử lại %1$s</string>
+    <string name="review_slot_try_again_tomorrow">Mai thử lại</string>
+    <string name="review_slot_twice_tomorrow">Bạn đã nhận bài này hai lần mà chưa cài. Mai thử lại hoặc chọn app khác.</string>
+    <string name="review_slot_twice_meanwhile">Bạn đã nhận bài này hai lần mà chưa cài. Tạm chọn app khác nhé.</string>
+    <string name="review_slot_installed_yours">[a]Đã cài.[/a] [b]Suất này là của bạn.[/b]</string>
+    <string name="review_slot_yours">[b]Suất này là của bạn.[/b]</string>
+    <string name="review_hour_up_title">Hết một giờ giữ suất</string>
+    <string name="review_hour_up_body">Làm lại để giữ suất, nếu còn.</string>
+    <string name="review_holdcap_title">Cài bớt một app đã</string>
+    <string name="review_holdcap_install_by">Cài trước %1$s</string>
+
+    <!-- Giving a review up. -->
+    <string name="review_giveup_title">Bỏ bài đánh giá này?</string>
+    <string name="review_giveup_confirm">Bỏ bài</string>
+    <string name="review_giveup_released">Bạn sẽ mất suất này và không nhận tix.</string>
+    <string name="review_giveup_slot_opens">Suất sẽ về người khác. Bạn không bị ảnh hưởng gì.</string>
+    <string name="review_giveup_nothing">Bạn không bị ảnh hưởng gì.</string>
+
+    <!-- The quiet question and its way out under the big button. -->
+    <string name="review_help_update_cancel_ask">Đổi ý?</string>
+    <string name="review_help_update_cancel">Giữ bản đã gửi</string>
+    <string name="review_help_update_ask_live">Đánh giá chưa hiện?</string>
+    <string name="review_help_update_ask">Gửi nhầm ảnh?</string>
+    <string name="review_help_update">Gửi bản mới</string>
+    <string name="review_help_drop_ask_held">Không muốn chờ?</string>
+    <string name="review_help_drop_ask">Vẫn không cài được?</string>
+    <string name="review_help_drop">Bỏ bài này</string>
+    <string name="review_help_giveup_ask">Không làm tiếp được?</string>
+    <string name="review_help_giveup">Bỏ bài</string>
+
+    <!-- A review that is over without being sent: heading beside the robot, then one line. -->
+    <string name="review_end_given_up">Đã bỏ</string>
+    <string name="review_end_ran_out">Hết hạn</string>
+    <string name="review_closed_title">Yêu cầu đã đóng</string>
+    <string name="review_closed_used">Yêu cầu của %1$s đã đóng. [b]Bạn không bị ảnh hưởng gì[/b].</string>
+    <string name="review_closed_unused">Yêu cầu của %1$s đã đóng. Bạn không cần cài app nữa. [b]Bạn không bị ảnh hưởng gì[/b].</string>
+    <string name="review_end_you_gave_up">Bạn đã bỏ bài này</string>
+    <plurals name="review_end_not_sent_days">
+        <item quantity="other">Chưa gửi trong %1$d ngày kể từ lần mở đầu</item>
+    </plurals>
+    <string name="review_end_not_finished_three">Không làm xong trong ba ngày</string>
+    <string name="review_end_not_finished_day">Không làm xong trong một ngày</string>
+    <string name="review_end_slot_back">Suất đã trả lại cho người khác</string>
+    <string name="review_not_paid">Không được trả</string>
+
+    <!-- What happened to a review, in a line or two. -->
+    <string name="review_outcome_reported">Bạn đã báo chủ app là không cài được. Bạn không bị ảnh hưởng gì, suất đã được trả lại.</string>
+    <string name="review_outcome_request_removed">Yêu cầu đã bị gỡ nên bài này dừng lại. Bạn không bị ảnh hưởng gì.</string>
+    <string name="review_outcome_member_removed">Tài khoản chủ app đã bị xóa nên bài này dừng lại. Bạn không bị ảnh hưởng gì.</string>
+    <string name="review_outcome_team">Admin TestTrack đã dừng bài này. Bạn không bị ảnh hưởng gì.</string>
+    <string name="review_outcome_gave_up">Bạn đã bỏ bài này. Suất đã về người khác.</string>
+    <string name="review_outcome_submitted_live">Chủ app đang xem và có thể duyệt bất cứ lúc nào. Nếu họ không trả lời, bạn cứ giữ app trên máy: sau một ngày TestTrack kiểm tra rồi trả tix.</string>
+    <string name="review_outcome_submitted">Chủ app đang xem. Họ có một ngày, sau đó bài tự duyệt.</string>
+    <string name="review_outcome_approved_live">Đã duyệt, bạn đã nhận tix. Giữ app thêm vài ngày để đánh giá được tính trên Google Play.</string>
+    <string name="review_outcome_approved">Đã duyệt, bạn đã nhận tix.</string>
+    <string name="review_outcome_disputed">Chủ app đã từ chối. Bạn được trả lời một lần, sau đó admin TestTrack quyết định.</string>
+    <string name="review_outcome_rejected">Admin TestTrack đứng về phía chủ app. Bạn không được trả tix.</string>
+    <plurals name="review_outcome_expired_visit">
+        <item quantity="other">Không gửi trong %1$d ngày kể từ lần mở đầu nên suất đã được trả lại.</item>
+    </plurals>
+    <string name="review_outcome_expired_live">Bài để dở ba ngày nên suất đã được trả lại.</string>
+    <string name="review_outcome_expired">Bài để dở một ngày nên suất đã được trả lại.</string>
+
+    <!-- Under a sent or refused review: a hint, then a button. -->
+    <string name="review_wait_left">%1$s. Sau đó admin TestTrack quyết định.</string>
+    <string name="review_wait_once">Bạn được trả lời một lần. Sau đó admin TestTrack quyết định.</string>
+    <string name="review_wait_answer_in">Đã nhận câu trả lời của bạn. Có kết quả TestTrack sẽ báo.</string>
+    <string name="review_wait_time_over">Đã hết hạn trả lời. Có kết quả TestTrack sẽ báo.</string>
+    <string name="review_wait_keep">Giữ app trên máy nhé. Nếu họ không trả lời, sau một ngày TestTrack kiểm tra rồi trả tix.</string>
+    <plurals name="review_wait_tix_once">
+        <item quantity="other">Được duyệt là bạn nhận %1$d tix.</item>
+    </plurals>
+    <string name="review_answer_button">Trả lời chủ app</string>
+    <string name="review_done">Xong</string>
+    <string name="review_failed_title">Không mở được bài này</string>
+
+    <!-- A sent review, shown as a chat thread. -->
+    <string name="review_thread_first">Ảnh đầu tiên</string>
+    <string name="review_thread_first_sent">Ảnh đầu tiên, đã gửi</string>
+    <string name="review_thread_first_sent_at">Ảnh đầu tiên, gửi lúc %1$s</string>
+    <string name="review_thread_updated">Bản cập nhật, đã gửi</string>
+    <string name="review_thread_updated_at">Bản cập nhật, gửi lúc %1$s</string>
+    <string name="review_thread_new">Ảnh mới, đã gửi</string>
+    <string name="review_thread_new_at">Ảnh mới, gửi lúc %1$s</string>
+    <string name="review_thread_sent">Đã gửi</string>
+    <string name="review_thread_sent_at">Gửi lúc %1$s</string>
+    <plurals name="review_thread_stake">
+        <item quantity="other">Nếu admin đứng về phía chủ app, bạn không được trả và bị trừ tối đa [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_refused">Bị từ chối</string>
+    <string name="review_thread_refused_answer">Bị từ chối. Bạn được trả lời một lần</string>
+    <string name="review_thread_next_title">Tiếp theo thế nào</string>
+    <string name="review_thread_deciding">Admin TestTrack đang phân xử</string>
+    <plurals name="review_thread_approved">
+        <item quantity="other">Đã duyệt, [b]+%1$d tix[/b]</item>
+    </plurals>
+    <string name="review_thread_keep">Giữ app thêm vài ngày</string>
+    <string name="review_thread_keep_more">Để đánh giá được tính trên Google Play.</string>
+    <string name="review_thread_keep_title">Vì sao nên giữ</string>
+    <string name="review_thread_no_new_shot">Không gửi ảnh mới kịp hạn nên không được trả.</string>
+    <plurals name="review_thread_fee">
+        <item quantity="other">Admin TestTrack đứng về phía chủ app. Phí tối đa [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_why">Lý do</string>
+    <string name="review_thread_sent_half">Gửi ở đây, trả một nửa</string>
+    <plurals name="review_thread_half_more">
+        <item quantity="other">Play không hiện ô đánh giá cho bạn nên bài này trả [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_half_pay_title">Trả một nửa</string>
+    <string name="review_thread_with_developer">Chủ app đang xem</string>
+    <string name="review_thread_any_time">Họ có thể duyệt bất cứ lúc nào.</string>
+    <string name="review_thread_now_title">Giờ thì sao</string>
+    <string name="review_thread_with_developer_day">Chủ app đang xem, tối đa một ngày</string>
+    <string name="review_thread_accepts_itself">Họ không trả lời thì bài tự được duyệt.</string>
+
+    <!-- The sheet where the reviewer answers a refusal. -->
+    <string name="review_answer_title">Trả lời chủ app</string>
+    <string name="review_answer_once">Bạn chỉ trả lời được một lần. Chủ app và admin TestTrack sẽ đọc.</string>
+    <string name="review_answer_label">Câu trả lời của bạn</string>
+    <string name="review_answer_hint">Mình đã gửi góp ý trên Google Play.</string>
+    <string name="review_answer_add_picture">Thêm ảnh chụp</string>
+    <string name="review_answer_change_picture">Đổi ảnh chụp</string>
+    <string name="review_answer_send">Gửi trả lời</string>
+
+    <!-- Popup before Google Play opens for the first time, with three numbered steps. -->
+    <string name="review_guide_title_live">Đánh giá trên Google Play</string>
+    <string name="review_guide_title_closed">Gửi góp ý trên Google Play</string>
+    <string name="review_guide_note">Android sẽ hỏi quyền chụp màn hình một lần. Nút vướng thì kéo sang bên.</string>
+    <string name="review_guide_ok">Đã hiểu</string>
+    <string name="review_guide_opens">Trang app trên Play mở ra.</string>
+    <string name="review_guide_rate">Chấm sao và viết đánh giá.</string>
+    <string name="review_guide_posted">Đăng xong, nhấn nút máy ảnh màu xanh.</string>
+    <string name="review_guide_testing">App đang test thì gửi góp ý riêng cho chủ app.</string>
+    <string name="review_guide_sent">Gửi xong, nhấn nút máy ảnh màu xanh.</string>
+    <string name="review_overlay_title">Cho phép nút máy ảnh</string>
+    <string name="review_overlay_body">Nút này nổi trên Google Play. Bật \"Hiện trên các ứng dụng khác\" rồi quay lại.</string>
+    <string name="review_overlay_open">Mở cài đặt</string>
+
+    <!-- The picture editor for the screenshot. -->
+    <string name="review_editor_use">Dùng ảnh này</string>
+    <string name="review_editor_failed">Chưa lưu được ảnh đã sửa. Thử lại nhé.</string>
+    <string name="review_editor_unreadable">Không mở được ảnh này. Chọn ảnh khác nhé.</string>
+
+    <!-- The Send page: the screenshot and the text. -->
+    <string name="review_send_what_you_sent">Bản bạn đã gửi</string>
+    <string name="review_send_no_box_note">Không có ô đánh giá, trả một nửa</string>
+    <string name="review_send_no_box_more">Play không hiện ô đánh giá nên bạn gửi ở đây. Bài này trả [b]%1$s[/b] và cần %2$s.</string>
+    <plurals name="review_chars_or_more">
+        <item quantity="other">%1$d+ ký tự</item>
+    </plurals>
+    <string name="review_send_heading_new">Ảnh chụp mới</string>
+    <string name="review_send_heading">Bài đánh giá của bạn</string>
+    <string name="review_send_one_update">Bạn được gửi cập nhật một lần.</string>
+    <string name="review_send_one_update_more">Chủ app thấy cả hai ảnh. Nếu họ từ chối, bạn vẫn được trả lời một lần.</string>
+    <string name="review_send_one_update_title">Cập nhật một lần</string>
+    <string name="review_send_sees">Chủ app sẽ thấy ảnh này. Nhớ che thông tin cá nhân.</string>
+    <string name="review_send_sees_more">Nếu họ từ chối, admin TestTrack cũng xem ảnh.</string>
+    <string name="review_send_sees_title">Ai xem được</string>
+    <string name="review_proof_update_live">Chụp khi đánh giá đã hiện trên Google Play.</string>
+    <string name="review_proof_recheck">Chụp ngay trên Google Play. Ảnh chọn từ thư viện không được.</string>
+    <string name="review_proof_no_box">Ảnh chụp trang app trên Google Play, cho thấy không có ô đánh giá.</string>
+    <string name="review_proof_live">Ảnh chụp phần chấm sao và đánh giá của bạn trên Google Play.</string>
+    <string name="review_proof_closed">Ảnh chụp góp ý riêng bạn đã gửi trên Google Play.</string>
+    <plurals name="review_note_enough">
+        <item quantity="other">%1$d ký tự, đủ rồi</item>
+    </plurals>
+    <plurals name="review_note_count">
+        <item quantity="other">%1$d/%2$d ký tự</item>
+    </plurals>
+    <string name="review_note_put_ready">Chèn bài mẫu</string>
+    <string name="review_note_label_optional">Lời nhắn cho chủ app (không bắt buộc)</string>
+    <string name="review_note_label_live">Nội dung đánh giá</string>
+    <string name="review_note_label_closed">Góp ý cho chủ app</string>
+    <string name="review_note_hint_update_live">Đánh giá của mình đã hiện trên Play.</string>
+    <string name="review_note_hint_update">Ảnh này thấy rõ rồi.</string>
+    <string name="review_note_hint_no_box">Cái gì ổn, cái gì nên sửa</string>
+    <string name="review_note_hint_live">Đúng nội dung bạn đã đăng trên Play</string>
+    <string name="review_note_hint_closed">Đúng góp ý bạn đã gửi trên Play</string>
+
+    <!-- The developer could not find the review on Play. -->
+    <string name="review_recheck_first">Ảnh đầu tiên của bạn</string>
+    <string name="review_recheck_asked">Mình không thấy đánh giá của bạn trên Play. Bạn gửi ảnh chụp mới nhé.</string>
+    <string name="review_recheck_send_by">Gửi trước [b]%1$s[/b]</string>
+    <string name="review_recheck_day_time">%1$s, %2$s</string>
+
+    <!-- What the developer asks for. -->
+    <string name="review_asks_heading">Chủ app yêu cầu</string>
+    <string name="review_asks_private">[b]Góp ý riêng cho chủ app[/b].</string>
+    <string name="review_asks_detailed">[b]Chấm sao + góp ý chi tiết[/b].</string>
+    <string name="review_asks_written">[b]Chấm sao + viết góp ý[/b].</string>
+    <string name="review_asks_stars">[b]Chỉ chấm sao[/b].</string>
+    <string name="review_asks_describe">Nêu [b]điểm ổn[/b] và [b]điểm cần cải thiện[/b].</string>
+    <plurals name="review_asks_min_chars">
+        <item quantity="other">Ít nhất [b]%1$d ký tự[/b].</item>
+    </plurals>
+    <string name="review_asks_focus">[b]Chú ý:[/b] %1$s</string>
+    <string name="review_asks_bubbles_heading">Chủ app nhờ</string>
+    <string name="review_ready_label">Bài mẫu</string>
+    <string name="review_ready_optional">Không bắt buộc</string>
+    <string name="review_loading_a11y">Đang chuẩn bị bài đánh giá</string>
+    <string name="review_self_shot">Tôi tự chụp màn hình</string>
+
+    <!-- Suggested wording on the Play step, and the way out when Play shows no review box. -->
+    <string name="review_suggested_title">Nội dung gợi ý</string>
+    <string name="review_suggested_body">[b]Không bắt buộc[/b]. Sửa cho đúng [b]trải nghiệm của bạn[/b].</string>
+    <string name="review_nobox_title">Play không có ô đánh giá?</string>
+    <plurals name="review_nobox_body">
+        <item quantity="other">Góp ý gửi ở đây được [b]%1$d tix[/b] ([b]một nửa mức thường[/b]), nếu được duyệt.</item>
+    </plurals>
+    <string name="review_nobox_check">Thử cách khắc phục</string>
+
+    <!-- The Ask page: how many reviews and what each pays. -->
+    <string name="review_ask_count_heading">Số đánh giá</string>
+    <string name="review_ask_fewer">Bớt đánh giá</string>
+    <string name="review_ask_more">Thêm đánh giá</string>
+    <string name="review_ask_pay_heading">Mỗi đánh giá trả</string>
+    <string name="review_ask_pay_a11y">Số tix cho mỗi đánh giá</string>
+
+    <!-- Errors and short messages. -->
+    <string name="review_no_identity">Máy này không cung cấp mã nhận dạng nên đánh giá từ máy này không được tính.</string>
+    <string name="review_offline_saved">Đang mất mạng. Ảnh chụp và lời nhắn đã được lưu.</string>
+    <string name="review_save_failed">Chưa lưu được bài. Lát nữa thử lại nhé.</string>
+    <string name="review_refresh_failed">Chưa cập nhật được bài này. Mở lại để thử lần nữa.</string>
+    <string name="review_missing_screenshot">Thiếu ảnh chụp. Thêm lại nhé.</string>
+    <string name="review_answer_over">Đã hết hạn trả lời. Giờ admin TestTrack quyết định.</string>
+    <string name="review_report_sent">Đã gửi. Khi nào sửa xong TestTrack sẽ báo.</string>
+    <string name="review_install_play_version">Cài bản trên Google Play để tiếp tục.</string>
+    <string name="review_answered_first">Chủ app đã trả lời trước nên bản cập nhật của bạn chưa được gửi.</string>
+</resources>
