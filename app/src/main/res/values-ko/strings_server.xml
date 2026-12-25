@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="srv_count_hours">
+        <item quantity="other">%1$d시간</item>
+    </plurals>
+    <plurals name="srv_count_minutes">
+        <item quantity="other">%1$d분</item>
+    </plurals>
+    <string name="srv_report_not_available">Play에서 내 휴대전화나 국가에서는 사용할 수 없다고 나와요</string>
+
+    <!-- ===== Account. ===== -->
+    <string name="srv_account_no_photo">사진을 찾을 수 없어요.</string>
+    <string name="srv_account_deleted">삭제된 계정이에요. 복구하려면 고객지원에 문의해 주세요.</string>
+    <string name="srv_account_gone">이제 없는 계정이에요.</string>
+    <string name="srv_account_no_member">멤버를 찾을 수 없어요.</string>
+    <string name="srv_account_not_found">계정을 찾을 수 없어요.</string>
+
+    <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
+    <string name="srv_app_update_testtrack">Google Play에서 TestTrack을 업데이트한 뒤 다시 시도해 주세요.</string>
+    <string name="srv_app_no_icon">아이콘을 찾을 수 없어요.</string>
+    <string name="srv_app_owned_elsewhere">이미 다른 계정으로 TestTrack에 등록된 앱이에요. 내 앱이 맞다면 고객지원에 문의해 주세요.</string>
+    <string name="srv_app_name_needed_give">앱 이름이 무엇인가요? Play에 표시되는 이름을 입력해 주세요.</string>
+    <string name="srv_app_not_found">앱을 찾을 수 없어요.</string>
+    <string name="srv_app_taken_off">저희 팀이 TestTrack에서 내린 앱이에요. 다시 올리려면 고객지원에 문의해 주세요.</string>
+    <string name="srv_app_not_yours">내 앱이 아니에요.</string>
+    <string name="srv_app_icon_missing">앱 아이콘을 받지 못했어요. 앱을 다시 골라 주세요.</string>
+    <string name="srv_app_no_public_listing_yet">아직 Play에 공개된 페이지가 없어요. 프로덕션에 출시된 뒤 다시 시도해 주세요.</string>
+    <string name="srv_app_name_needed_type">앱 이름이 무엇인가요? Play에 표시되는 그대로 입력해 주세요.</string>
+    <string name="srv_app_no_public_page">Play에 이 앱의 공개 페이지가 없어요. 아직 출시 전이라면 비공개 테스트를 골라 주세요.</string>
+    <string name="srv_app_update_then_open">Google Play에서 TestTrack을 업데이트한 뒤 앱을 다시 열어 주세요.</string>
+    <string name="srv_app_not_a_package">패키지 이름이나 Play 링크가 아닌 것 같아요. Play Console의 링크나 com.example.myapp 같은 패키지 이름을 붙여넣어 주세요.</string>
+    <string name="srv_app_gone">이제 없는 앱이에요.</string>
+    <string name="srv_app_install_from_play">Google Play에서 %1$s 앱을 설치해 주세요. 다른 곳에서 받은 앱은 인정되지 않아요.</string>
+    <string name="srv_app_delete_tested">크루에서 테스트한 앱이라 기록이 남아요.</string>
+    <string name="srv_app_delete_in_crew">크루에서 대기 중이에요. 먼저 크루에서 빼 주세요.</string>
+    <string name="srv_app_delete_open_request">진행 중인 피드백 요청이 있어요. 먼저 마감해 주세요.</string>
+    <string name="srv_app_delete_had_feedback">피드백을 받은 앱이라 기록이 남아요.</string>
+
+    <!-- ===== Signing in and the session. ===== -->
+    <string name="srv_auth_sign_in">로그인이 필요해요.</string>
+    <string name="srv_auth_token_invalid">로그인 정보가 올바르지 않아요.</string>
+    <string name="srv_auth_no_account_in_sign_in">로그인 정보에 계정이 없어요.</string>
+    <string name="srv_auth_need_verified_google">인증된 Google 계정으로 로그인해 주세요.</string>
+    <string name="srv_auth_session_invalid">로그인 상태가 올바르지 않아요.</string>
+    <string name="srv_auth_wrong_token_kind">이 요청에는 쓸 수 없는 토큰이에요.</string>
+    <string name="srv_auth_sign_in_unverified">로그인을 확인하지 못했어요.</string>
+    <string name="srv_auth_session_expired">로그인이 만료됐어요.</string>
+    <string name="srv_auth_test_server_not_listed">테스트 서버예요. 내 계정은 허용 목록에 없어요.</string>
+    <string name="srv_auth_sign_in_again">다시 로그인해 주세요.</string>
+    <string name="srv_auth_token_not_for_api">이 API에는 쓸 수 없는 토큰이에요.</string>
+
+    <!-- ===== Blocking a member. ===== -->
+    <string name="srv_block_yourself">나를 차단할 수는 없어요.</string>
+
+    <!-- ===== Why an app that left a crew can't be appealed: a short line on the owner's card, with no full stop. ===== -->
+    <string name="srv_blocked_run_over">크루가 이미 끝났어요</string>
+    <string name="srv_blocked_app_moved">다른 계정으로 옮겨진 앱이에요</string>
+    <string name="srv_blocked_crew_full">%1$s에 빈자리가 없어요</string>
+    <string name="srv_blocked_app_elsewhere">이 앱은 지금 %1$s에 있어요</string>
+    <string name="srv_blocked_app_elsewhere_unnamed">이 앱은 지금 다른 크루에 있어요</string>
+    <string name="srv_blocked_already_asked">이미 재참여를 요청했어요</string>
+    <string name="srv_blocked_owner_has_seat">앱 개발자가 이 크루에 이미 다른 자리를 잡았어요</string>
+    <string name="srv_blocked_phone_has_seat">앱 개발자의 휴대전화로 잡은 다른 자리가 이 크루에 있어요</string>
+    <string name="srv_case_somebody_gone">관련된 계정 중 하나가 이제 없어요.</string>
+    <string name="srv_case_no_dispute">해당 건을 찾을 수 없어요.</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_chat_off">지금은 채팅을 사용할 수 없어요.</string>
+    <string name="srv_chat_members_only_post">크루원만 채팅을 쓸 수 있어요.</string>
+    <string name="srv_chat_stopped_by_team">저희 팀이 크루 채팅에서 메시지 보내기를 막았어요.</string>
+    <string name="srv_chat_agree_rules">메시지를 보내려면 먼저 채팅 규칙에 동의해 주세요.</string>
+    <string name="srv_chat_members_only_pictures">크루원만 사진을 보낼 수 있어요.</string>
+    <string name="srv_chat_finished_read_only">끝난 크루라서 채팅은 읽기만 할 수 있어요.</string>
+    <string name="srv_chat_paused_by_team">저희 팀이 이 채팅에서 메시지 보내기를 일시 정지했어요.</string>
+    <string name="srv_chat_deleted_with_crew">크루 상세 정보와 함께 삭제된 채팅이에요.</string>
+    <string name="srv_chat_mention_not_in_crew">이 크루에 없는 사람이나 앱이에요.</string>
+    <string name="srv_chat_report_say_more">저희 팀이 확인할 수 있게 무엇이 문제인지 한 문장으로 적어 주세요.</string>
+    <string name="srv_chat_members_only_report">크루원만 이 채팅에서 신고할 수 있어요.</string>
+    <string name="srv_chat_no_message">메시지를 찾을 수 없어요.</string>
+    <string name="srv_chat_report_team_line">크루원이 아니라 저희 팀이 쓴 메시지예요.</string>
+    <string name="srv_chat_report_own_message">내 메시지는 신고할 수 없어요.</string>
+    <string name="srv_chat_report_already_deleted">이미 삭제된 메시지예요.</string>
+    <string name="srv_chat_report_yourself">나를 신고할 수는 없어요.</string>
+    <string name="srv_chat_no_person">이 채팅에 없는 사람이에요.</string>
+    <string name="srv_chat_members_only_read">크루원만 채팅을 볼 수 있어요.</string>
+    <string name="srv_chat_finished_no_post">끝난 크루예요. 채팅은 볼 수만 있어요.</string>
+    <string name="srv_chat_write_something">보낼 내용을 입력해 주세요.</string>
+    <string name="srv_chat_no_links">크루 채팅에는 링크를 보낼 수 없어요. 웹 주소를 지우고 다시 시도해 주세요.</string>
+    <string name="srv_chat_members_only_delete">크루원만 이 채팅의 메시지를 삭제할 수 있어요.</string>
+    <string name="srv_chat_delete_own_only">내 메시지만 삭제할 수 있어요.</string>
+    <string name="srv_chat_message_id_taken">이미 사용된 메시지 ID예요. 새로 보내 주세요.</string>
+    <string name="srv_chat_no_reply_target">답장할 메시지를 찾을 수 없어요.</string>
+    <string name="srv_chat_limit_messages">오늘 보낼 수 있는 메시지를 다 썼어요. 자정 이후에 다시 보낼 수 있어요.</string>
+    <string name="srv_chat_limit_pictures">오늘 보낼 수 있는 사진을 다 썼어요. 자정 이후에 다시 보낼 수 있어요.</string>
+    <plurals name="srv_chat_too_many_mentions">
+        <item quantity="other">메시지 하나에 사람이나 앱은 %1$d개까지 멘션할 수 있어요.</item>
+    </plurals>
+    <string name="srv_chat_rules_version">채팅 규칙 버전 %1$d에 동의해야 해요.</string>
+    <plurals name="srv_chat_too_long">
+        <item quantity="other">메시지가 너무 길어요. %1$d자까지 보낼 수 있어요.</item>
+    </plurals>
+
+    <!-- ===== In place of a quoted message that is hidden. ===== -->
+    <string name="srv_chat_hidden_reply">가려진 메시지</string>
+
+    <!-- ===== Lines the crew bot posts in the chat. ===== -->
+    <string name="srv_chat_bot_cancelled">저희 팀이 이 크루를 중단했어요. 이제 채팅은 읽기만 할 수 있어요.</string>
+    <string name="srv_chat_bot_ended">크루가 끝났어요. 이제 채팅은 읽기만 할 수 있어요.</string>
+    <plurals name="srv_chat_bot_ended_deletes">
+        <item quantity="other">크루가 끝났어요. 이제 채팅은 읽기만 할 수 있고, %1$d일 뒤 삭제돼요.</item>
+    </plurals>
+    <string name="srv_chat_bot_app_out">%1$s 앱이 크루에서 제외됐어요.</string>
+    <string name="srv_chat_bot_app_left">%1$s 앱이 크루에서 나갔어요.</string>
+    <string name="srv_chat_bot_app_joined_run">%1$s 앱이 진행 중인 크루에 합류했어요.</string>
+    <plurals name="srv_chat_bot_app_joined">
+        <item quantity="other">%1$s 앱이 참여했어요. 지금 앱 %3$d개 중 %2$d개가 모였어요.</item>
+    </plurals>
+    <string name="srv_chat_bot_started">%1$s 모집이 끝났어요. 각자 현지 시간 자정에 1일째가 시작돼요.</string>
+    <string name="srv_chat_bot_first_night">1일째가 시작됐어요. 목록의 모든 앱을 하루에 한 번씩 열어 주세요.</string>
+    <string name="srv_chat_bot_halfway">벌써 절반이에요. %2$d일 중 %1$d일째예요.</string>
+    <string name="srv_chat_bot_last_night">마지막 날이에요. 모든 앱을 한 번씩만 더 열어 주세요.</string>
+
+    <!-- ===== Inside a crew: visits, updates, feedback, votes. ===== -->
+    <string name="srv_crew_not_found">크루를 찾을 수 없어요.</string>
+    <string name="srv_crew_gone">이제 없는 크루예요.</string>
+    <string name="srv_crew_members_only_see">크루원만 크루 안을 볼 수 있어요.</string>
+    <string name="srv_crew_no_record">이 크루에 참여한 기록이 없어요.</string>
+    <string name="srv_crew_perfect_only">끝난 크루에서 하루도 빠짐없이 채워야 참여 비용을 돌려받을 수 있어요.</string>
+    <string name="srv_crew_price_already_paid_back">참여 비용은 크루가 끝날 때 이미 돌려받았어요.</string>
+    <string name="srv_crew_already_claimed">이미 받았어요.</string>
+    <string name="srv_crew_finished_apps_only">크루를 끝까지 마친 앱만 답할 수 있어요.</string>
+    <string name="srv_crew_already_answered">이미 답했어요.</string>
+    <string name="srv_crew_answer_time_passed">답변 기한이 지났어요.</string>
+    <string name="srv_crew_update_owner_only">앱 개발자만 크루에 업데이트를 알릴 수 있어요.</string>
+    <string name="srv_crew_app_not_in_run">지금 크루에 없는 앱이에요.</string>
+    <string name="srv_crew_run_over">이미 끝난 크루예요.</string>
+    <string name="srv_crew_update_not_from_play">먼저 이 휴대전화의 Google Play에서 새 버전을 설치해 주세요. Android Studio나 파일로 설치한 앱은 인정되지 않아요.</string>
+    <string name="srv_crew_update_already_has">크루에는 이미 이 버전으로 알렸어요. 먼저 Play에서 더 높은 버전을 설치해 주세요.</string>
+    <string name="srv_crew_members_only_feedback">크루원만 이 크루의 앱에 피드백을 보낼 수 있어요.</string>
+    <string name="srv_crew_feedback_own_app">내 앱에는 피드백을 보낼 수 없어요.</string>
+    <string name="srv_crew_app_not_part_of_run">이 크루에서 테스트하는 앱이 아니에요.</string>
+    <string name="srv_crew_down_owner_only">앱 개발자만 점검 중으로 표시할 수 있어요.</string>
+    <string name="srv_crew_app_not_in_a_run">진행 중인 크루에 없는 앱이에요.</string>
+    <string name="srv_crew_run_not_started_or_over">내 테스트 기간이 아직 시작되지 않았거나 이미 끝났어요.</string>
+    <string name="srv_crew_report_say_what">앱 개발자가 고칠 수 있게 무엇이 문제인지 한 문장으로 적어 주세요.</string>
+    <string name="srv_crew_finished">이미 끝난 크루예요.</string>
+    <string name="srv_crew_seat_decided">이미 결정된 앱이에요.</string>
+    <string name="srv_crew_vote_own_app">내 앱에는 투표할 수 없어요.</string>
+    <string name="srv_crew_vote_members_only">크루원만 이 크루의 앱에 투표할 수 있어요.</string>
+    <string name="srv_crew_vote_own_first">내 앱이 먼저 등록돼야 해요. 그래야 내 설정에 문제가 없는지 알 수 있어요.</string>
+    <string name="srv_crew_vote_already">이미 답한 앱이에요.</string>
+    <string name="srv_crew_not_filling">모집 중인 크루가 아니에요.</string>
+    <string name="srv_crew_needs_two_apps">확인된 앱이 2개 이상 있어야 크루를 시작할 수 있어요.</string>
+    <string name="srv_crew_not_started_for_you">아직 내 첫날이 시작되지 않았어요.</string>
+    <string name="srv_crew_this_run_over">이미 끝난 크루예요.</string>
+    <string name="srv_crew_details_deleted">이 크루의 상세 정보는 크루가 끝나면서 삭제됐어요.</string>
+    <string name="srv_crew_members_only_test">크루원만 이 크루의 앱을 테스트할 수 있어요.</string>
+    <string name="srv_crew_not_running">진행 중인 크루가 아니에요.</string>
+    <string name="srv_crew_app_not_here">이 크루에 없는 앱이에요.</string>
+    <string name="srv_crew_own_app_tonight">내 앱은 오늘 열 앱에 포함되지 않아요.</string>
+    <plurals name="srv_crew_update_first">
+        <item quantity="other">먼저 Google Play에서 %1$s 앱을 업데이트해 주세요. 업데이트가 나온 지 %2$d시간이 지나 이전 버전은 인정되지 않아요.</item>
+    </plurals>
+    <plurals name="srv_crew_down_limit">
+        <item quantity="other">점검 중 표시는 크루마다 %1$d일까지만 할 수 있는데, 이미 다 썼어요.</item>
+    </plurals>
+    <string name="srv_crew_feedback_needed">먼저 Play에서 %1$s 앱에 비공개 의견을 보내 주세요. %2$d일째부터는 의견을 보내야 앱을 연 것이 인정돼요.</string>
+    <string name="srv_crew_finished_apps_stay">이미 끝난 %1$s의 앱은 바꿀 수 없어요.</string>
+    <plurals name="srv_crew_stay_seconds">
+        <item quantity="other">앱을 %1$d초 이상 열어 두어야 인정돼요.</item>
+    </plurals>
+
+    <!-- ===== Circle, the feed. ===== -->
+    <string name="srv_feed_bad_page_marker">목록을 이어서 불러오지 못했어요. 피드를 새로 불러와 주세요.</string>
+    <string name="srv_feed_page_marker_no_seed">목록 정보가 빠져서 이어서 불러오지 못했어요. 피드를 새로 불러와 주세요.</string>
+
+    <!-- ===== The testers group check. ===== -->
+    <string name="srv_group_check_failed_retry">그룹 가입 여부를 확인하지 못했어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="srv_group_check_failed">그룹 가입 여부를 확인하지 못했어요.</string>
+    <string name="srv_group_not_configured">그룹 확인 기능이 아직 설정되지 않았어요.</string>
+    <string name="srv_group_list_unreadable">그룹 목록을 읽지 못했어요.</string>
+    <string name="srv_group_check_timeout">그룹 가입 여부를 제때 확인하지 못했어요.</string>
+    <string name="srv_group_own_only">내 그룹 가입만 관리할 수 있어요.</string>
+
+    <!-- ===== Too many requests. ===== -->
+    <string name="srv_limit_reading">짧은 시간에 너무 많이 불러왔어요. 로그인하거나 잠시 후 다시 시도해 주세요.</string>
+    <string name="srv_limit_sign_in">로그인 시도가 너무 많아요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="srv_limit_play">최근 1시간 동안 Google Play에서 앱을 너무 많이 찾았어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="srv_limit_upload">최근 1시간 동안 사진을 너무 많이 보냈어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="srv_limit_visit">최근 1시간 동안 앱을 연 기록을 너무 많이 보냈어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="srv_limit_private_invite">최근 1시간 동안 너무 많은 사람을 초대했어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="srv_limit_private_invite_day">오늘 너무 많은 사람을 초대했어요. 내일 다시 시도해 주세요.</string>
+    <string name="srv_limit_install_report_day">오늘 앱을 너무 많이 신고했어요. 내일 다시 시도해 주세요.</string>
+    <string name="srv_limit_changes">최근 1시간 동안 너무 많이 변경했어요. 잠시 후 다시 시도해 주세요.</string>
+
+    <!-- ===== Names the server gives where there is nobody's own. ===== -->
+    <string name="srv_name_deleted_account">삭제된 계정</string>
+    <string name="srv_name_developer">개발자</string>
+    <string name="srv_name_crew_bot">크루 봇</string>
+    <string name="srv_name_hidden_member">멤버</string>
+    <string name="srv_name_hidden_app">앱</string>
+
+    <!-- ===== Looking an app up on Google Play. ===== -->
+    <string name="srv_play_no_such_package">Play에 이 패키지 이름의 앱이 없어요. 이름을 확인하거나, 아직 공개 전이라면 비공개 테스트를 골라 주세요.</string>
+    <string name="srv_play_closed_lookup_not_set_up">비공개 테스트 앱 찾기는 아직 준비되지 않았어요.</string>
+    <string name="srv_play_no_answer">Play가 이 앱에 대해 응답하지 않았어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="srv_play_unreachable">지금 Play에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="srv_play_lookup_failed">지금은 앱을 찾아보지 못했어요.</string>
+    <string name="srv_play_signing_in_again">저희 쪽 Play 확인이 다시 로그인하는 중이에요. 몇 분 뒤 다시 시도해 주세요.</string>
+    <string name="srv_play_listing_not_visible">Play에서 이 앱이 보이지 않아요. 비공개 테스트 트랙에 테스터 그룹 %1$s 주소를 추가하고 버전이 출시됐는지 확인한 뒤 다시 시도해 주세요.</string>
+</resources>

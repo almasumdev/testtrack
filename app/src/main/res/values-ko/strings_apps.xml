@@ -28,7 +28,7 @@
     <string name="apps_loading_list">내 앱 불러오는 중</string>
     <string name="apps_loading_one">앱 불러오는 중</string>
     <string name="apps_load_failed">앱을 불러오지 못했어요</string>
-    <string name="apps_gone_title">내 앱에 없는 앱이에요</string>
+    <string name="apps_gone_title">\'내 앱\' 목록에 없는 앱이에요</string>
     <string name="apps_gone_body">다른 휴대전화에서 삭제했을 수 있어요.</string>
     <string name="apps_live_on_play">Google Play에 출시됨</string>
     <plurals name="apps_status_to_check">
@@ -87,7 +87,7 @@
     <string name="apps_mark_live_body">Play 페이지를 확인해요. 출시됨이 되면 크루에 다시 올릴 수 없어요.</string>
     <string name="apps_mark_live_confirm">출시됨으로 변경</string>
     <string name="apps_delete_title">%1$s 앱을 삭제할까요?</string>
-    <string name="apps_delete_body">내 앱에서 사라져요.</string>
+    <string name="apps_delete_body">\'내 앱\' 목록에서 사라져요.</string>
     <string name="apps_delete_confirm">삭제</string>
     <string name="apps_edit_title">정보 수정</string>
     <string name="apps_edit_failed">저장하지 못했어요</string>

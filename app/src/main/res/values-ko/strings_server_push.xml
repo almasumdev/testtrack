@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="srv_push_chat_named_line">%1$s: %2$s</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_push_chat_warning_title">크루 채팅 안내</string>
+    <string name="srv_push_chat_warning_body">%1$s에서 보낸 메시지가 채팅 규칙을 어겼어요. 규칙을 지키지 않으면 메시지 보내기가 막힐 수 있어요.</string>
+    <string name="srv_push_chat_mention_title">%1$s 님이 %2$s에서 나를 멘션했어요</string>
+    <string name="srv_push_chat_mention_title_developer">개발자가 %1$s에서 나를 멘션했어요</string>
+    <string name="srv_push_chat_mention_title_deleted">삭제된 계정이 %1$s에서 나를 멘션했어요</string>
+    <string name="srv_push_chat_picture_body">%1$s 님이 사진을 보냈어요</string>
+    <string name="srv_push_chat_picture_body_developer">개발자가 사진을 보냈어요</string>
+    <string name="srv_push_chat_picture_body_deleted">삭제된 계정이 사진을 보냈어요</string>
+    <plurals name="srv_push_chat_many_picture_body">
+        <item quantity="other">새 메시지 %1$d개. %2$s 님이 사진을 보냈어요</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_developer">
+        <item quantity="other">새 메시지 %1$d개. 개발자가 사진을 보냈어요</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_deleted">
+        <item quantity="other">새 메시지 %1$d개. 삭제된 계정이 사진을 보냈어요</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body">
+        <item quantity="other">새 메시지 %1$d개. %2$s: %3$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_developer">
+        <item quantity="other">새 메시지 %1$d개. 개발자: %2$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_deleted">
+        <item quantity="other">새 메시지 %1$d개. 삭제된 계정: %2$s</item>
+    </plurals>
+
+    <!-- ===== The team took down or put back an app or a request. ===== -->
+    <string name="srv_push_relisted_title">%1$s 요청이 다시 올라왔어요</string>
+    <string name="srv_push_relisted_body">TestTrack 팀이 Circle에 다시 올렸어요. 테스터가 다시 맡을 수 있어요.</string>
+    <string name="srv_push_app_taken_off_title">%1$s 앱이 TestTrack에서 내려갔어요</string>
+    <string name="srv_push_app_taken_off_body">저희 팀이 \'내 앱\' 목록에서 삭제했어요.</string>
+    <plurals name="srv_push_app_taken_off_refunded_body">
+        <item quantity="other">저희 팀이 \'내 앱\' 목록에서 삭제했어요. %1$d tix를 돌려받았어요.</item>
+    </plurals>
+    <string name="srv_push_app_back_title">%1$s 앱이 복구됐어요</string>
+    <string name="srv_push_app_back_body">저희 팀이 \'내 앱\' 목록에 다시 올렸어요.</string>
+    <string name="srv_push_app_removed_title">%1$s 앱이 \'내 앱\' 목록에서 삭제됐어요</string>
+    <string name="srv_push_app_removed_body">저희 팀이 완전히 삭제했어요.</string>
+    <string name="srv_push_request_down_title">%1$s 요청이 내려갔어요</string>
+    <string name="srv_push_request_down_body">저희 팀이 Circle에서 내렸어요.</string>
+    <plurals name="srv_push_request_down_refunded_body">
+        <item quantity="other">저희 팀이 Circle에서 내렸어요. 쓰이지 않은 %1$d tix를 돌려받았어요.</item>
+    </plurals>
+    <string name="srv_push_request_back_title">%1$s 요청이 복구됐어요</string>
+    <string name="srv_push_request_back_body">저희 팀이 복구했어요. 요청은 마감된 상태예요.</string>
+    <string name="srv_push_request_removed_title">%1$s 요청이 삭제됐어요</string>
+    <string name="srv_push_request_removed_body">저희 팀이 완전히 삭제했어요.</string>
+    <plurals name="srv_push_request_removed_refunded_body">
+        <item quantity="other">저희 팀이 완전히 삭제했어요. 쓰이지 않은 %1$d tix를 돌려받았어요.</item>
+    </plurals>
+
+    <!-- ===== The team changed a crew or a seat. ===== -->
+    <string name="srv_push_crew_cancelled_title">%1$s 취소됨</string>
+    <string name="srv_push_crew_cancelled_body">저희 팀이 크루를 중단해서 내 앱도 빠졌어요.</string>
+    <plurals name="srv_push_crew_cancelled_refunded_body">
+        <item quantity="other">저희 팀이 크루를 중단해서 내 앱도 빠졌어요. 참여 비용 %1$d tix를 돌려받았어요.</item>
+    </plurals>
+    <string name="srv_push_extended_title">%1$s 기간이 늘어났어요</string>
+    <plurals name="srv_push_extended_body">
+        <item quantity="other">%1$s 기간이 %2$d일 늘어나 %3$d일째에 끝나요.</item>
+    </plurals>
+    <string name="srv_push_seat_in_title">%1$s 앱이 %2$s에 등록됐어요</string>
+    <string name="srv_push_placed_free_body">TestTrack 팀이 배정했어요. 비용은 없어요.</string>
+    <plurals name="srv_push_placed_charged_body">
+        <item quantity="other">TestTrack 팀이 배정했어요. 참여 비용 %1$d tix를 냈어요.</item>
+    </plurals>
+    <string name="srv_push_placed_free_running_body">TestTrack 팀이 배정했어요. 비용은 없어요. 이미 진행 중인 크루예요. 내 첫날은 %2$d일 중 %1$d일째이고 내 시간 기준 자정부터예요. 그전에 다른 앱을 설치해 주세요.</string>
+    <plurals name="srv_push_placed_charged_running_body">
+        <item quantity="other">TestTrack 팀이 배정했어요. 참여 비용 %1$d tix를 냈어요. 이미 진행 중인 크루예요. 내 첫날은 %3$d일 중 %2$d일째이고 내 시간 기준 자정부터예요. 그전에 다른 앱을 설치해 주세요.</item>
+    </plurals>
+    <string name="srv_push_moved_title">%1$s 앱이 %2$s에 옮겨졌어요</string>
+    <string name="srv_push_moved_same_body">TestTrack 팀이 %1$s에서 옮겼어요. 그 외에 바뀐 것은 없어요.</string>
+    <string name="srv_push_moved_running_body">TestTrack 팀이 %1$s에서 옮겼어요. 이미 진행 중인 크루예요. 내 첫날은 %3$d일 중 %2$d일째이고 내 시간 기준 자정부터예요. 그전에 다른 앱을 설치해 주세요.</string>
+    <string name="srv_push_moved_kept_running_body">TestTrack 팀이 %1$s에서 옮겼어요. 그 크루의 기록은 그대로 남아요. 이미 진행 중인 크루예요. 내 첫날은 %3$d일 중 %2$d일째이고 내 시간 기준 자정부터예요. 그전에 다른 앱을 설치해 주세요.</string>
+    <string name="srv_push_moved_kept_restarts_body">TestTrack 팀이 %1$s에서 옮겼어요. 그 크루의 기록은 그대로 남아요. 새 크루가 시작되면 처음부터 다시 진행돼요.</string>
+    <string name="srv_push_joined_title">%1$s 앱이 %2$s에 합류했어요</string>
+    <string name="srv_push_joined_body">TestTrack 팀이 진행 중인 크루에 추가했어요. 오늘 설치해 주세요. 내 시간 기준 %1$d일째부터 열면 돼요.</string>
+    <string name="srv_push_volunteer_out_title">%1$s에서 제외됐어요</string>
+    <string name="srv_push_volunteer_removed_body">TestTrack 팀이 크루에서 제외했어요. %1$s 마친 날의 tix는 지급돼요.</string>
+    <string name="srv_push_volunteer_removed_team_body">TestTrack 팀이 크루에서 제외했어요. 저희 팀이 결정한 일이에요. 마친 날의 tix는 지급돼요.</string>
+
+    <!-- ===== An app moved to another account. ===== -->
+    <string name="srv_push_account_moved_title">%1$s 앱이 다른 계정으로 옮겨졌어요</string>
+    <string name="srv_push_account_moved_body">TestTrack 팀이 옮겨서 \'내 앱\' 목록에서 빠졌고, 이 앱 때문에 열어야 할 앱도 이제 없어요. 지금까지의 활동은 내 기록에 남아요.</string>
+    <plurals name="srv_push_account_moved_refunded_body">
+        <item quantity="other">TestTrack 팀이 옮겨서 \'내 앱\' 목록에서 빠졌고, 이 앱 때문에 열어야 할 앱도 이제 없어요. 지금까지의 활동은 내 기록에 남아요. 진행 중이던 요청은 마감됐고 %1$d tix를 돌려받았어요.</item>
+    </plurals>
+    <string name="srv_push_yours_now_title">%1$s 앱이 내 계정으로 왔어요</string>
+    <string name="srv_push_yours_now_body">TestTrack 팀이 내 계정으로 옮겼어요.</string>
+    <string name="srv_push_yours_now_crew_body">TestTrack 팀이 내 계정으로 옮겼어요. %1$s에 참여 중인 앱이니 크루의 다른 앱을 설치해 주세요.</string>
+    <string name="srv_push_yours_now_running_body">TestTrack 팀이 내 계정으로 옮겼어요. 오늘부터 크루의 앱을 열어 주세요. 오늘은 빠져도 불이익이 없고, 내일부터는 평소처럼 매일 열어야 해요.</string>
+    <string name="srv_push_yours_now_crew_running_body">TestTrack 팀이 내 계정으로 옮겼어요. %1$s에 참여 중인 앱이니 크루의 다른 앱을 설치하고 오늘부터 열어 주세요. 오늘은 빠져도 불이익이 없고, 내일부터는 평소처럼 매일 열어야 해요.</string>
+
+    <!-- ===== Circle and crew: requests closed, apps put back, appeals. ===== -->
+    <string name="srv_push_request_closed_title">%1$s 요청이 마감됐어요</string>
+    <string name="srv_push_request_closed_title_unnamed">앱의 요청이 마감됐어요</string>
+    <string name="srv_push_request_closed_body">설치하지 않아도 돼요. 불이익은 없어요.</string>
+    <string name="srv_push_put_back_title">%1$s 앱이 %2$s에 재참여했어요</string>
+    <string name="srv_push_put_back_body">저희 팀이 앱을 다시 넣었고 경고도 사라졌어요. 오늘은 나도 다른 크루원도 꼭 열지 않아도 돼요. 내일부터는 평소와 같아요.</string>
+    <string name="srv_push_appeal_refused_title">%1$s 앱의 %2$s 재참여가 거절됐어요</string>
+    <string name="srv_push_appeal_refused_body">%1$s 이제 새 크루에 올릴 수 있어요.</string>
+    <string name="srv_push_appeal_refused_team_body">TestTrack 팀이 확인한 결과, 앱은 재참여할 수 없어요. 이제 새 크루에 올릴 수 있어요.</string>
+    <string name="srv_push_crew_finished_title">%1$s 종료</string>
+    <string name="srv_push_appeal_closed_body">저희 팀이 답하기 전에 크루가 끝났어요. 이제 새 크루에 앱을 올릴 수 있어요.</string>
+
+    <!-- ===== During a crew's run. ===== -->
+    <string name="srv_push_update_title">%1$s 업데이트가 나왔어요</string>
+    <plurals name="srv_push_update_body">
+        <item quantity="other">%1$d시간 안에 Google Play에서 설치해 주세요. 그 뒤에는 이전 버전을 열어도 인정되지 않아요.</item>
+    </plurals>
+    <string name="srv_push_down_title">%1$s 앱은 오늘 점검 중이에요</string>
+    <string name="srv_push_down_body">앱 개발자가 오늘은 앱이 안 된다고 알렸어요. 안 열어도 되고 불이익도 없어요.</string>
+    <string name="srv_push_excused_title">%2$s %1$d일째 면제</string>
+    <string name="srv_push_excused_body">TestTrack 팀이 그날을 면제했어요. 그날 못 연 앱이 있어도 불이익은 없어요.</string>
+    <string name="srv_push_seat_refused_title">%1$s 앱을 크루에 올리지 못했어요</string>
+    <string name="srv_push_seat_in_play_body">Play에서 테스터 그룹에 앱이 보여서 15개 중 하나로 등록됐어요.</string>
+
+    <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
+    <string name="srv_push_finished_refunded_body">%1$s 동안 매일 모든 앱을 열어서 %2$s를 돌려받았어요.</string>
+    <string name="srv_push_finished_claim_body">%1$s 동안 매일 모든 앱을 열었어요. 기록 탭에서 %2$s를 받아 주세요.</string>
+    <plurals name="srv_push_finished_body">
+        <item quantity="other">%1$d일을 모두 마쳤어요. 이제 기록 탭에서 볼 수 있어요.</item>
+    </plurals>
+    <string name="srv_push_seat_left_title">%1$s 앱이 %2$s에서 제외됐어요</string>
+    <string name="srv_push_left_missed_two_body">이틀 연속 빠져서 내 앱이 크루에서 제외됐어요. 이제 아무도 이 앱을 열지 않아요.</string>
+    <string name="srv_push_left_missed_and_bare_body">하루는 빠졌고 다른 하루는 캡처가 도착하지 않아서 내 앱이 크루에서 제외됐어요. 이제 아무도 이 앱을 열지 않아요.</string>
+    <string name="srv_push_left_bare_body">캡처가 도착하지 않아서 내 앱이 크루에서 제외됐어요. 이제 아무도 이 앱을 열지 않아요.</string>
+    <string name="srv_push_bare_day_title">%2$s %1$d일째 캡처가 없어요</string>
+    <string name="srv_push_missed_day_title">%2$s %1$d일째에 빠졌어요</string>
+    <string name="srv_push_bare_day_body">%1$d일째 캡처가 도착하지 않았어요. 오늘 캡처를 보내지 않으면 %2$s 앱이 크루에서 제외돼요.</string>
+    <string name="srv_push_missed_day_body">앱 %2$d개 중 %1$d개만 열었어요. 오늘도 빠지면 %3$s 앱이 크루에서 제외돼요.</string>
+    <string name="srv_push_missed_day_pictures_body">앱 %2$d개 중 %1$d개만 열었어요. 오늘도 빠지면 %3$s 앱이 크루에서 제외돼요. 오늘 캡처도 보내 주세요.</string>
+    <plurals name="srv_push_apps_left_title">
+        <item quantity="other">아직 안 연 앱이 %1$d개 있어요</item>
+    </plurals>
+    <string name="srv_push_apps_left_body">자정 전에 열어야 오늘이 인정돼요.</string>
+
+    <!-- ===== Install checks and reports in a crew. ===== -->
+    <string name="srv_push_two_installed_body">크루원 2명이 설치해서 15개 중 하나로 등록됐어요.</string>
+    <string name="srv_push_came_back_title">%1$s 앱이 반려됐어요</string>
+    <string name="srv_push_came_back_body">크루원 2명이 설치하지 못했어요. 문제를 고친 뒤 크루에 다시 올려 주세요.</string>
+    <string name="srv_push_help_check_title">%1$s 앱 확인을 도와주세요</string>
+    <string name="srv_push_help_check_body">저희 쪽 Play 확인이 안 됐어요. 설치가 되나요? 답 2개가 모이면 결정돼요.</string>
+    <string name="srv_push_reported_title">%1$s 앱에 신고가 들어왔어요</string>
+    <string name="srv_push_reported_again_title">%1$s 앱에 신고가 또 들어왔어요</string>
+    <string name="srv_push_reported_body">%1$s: %2$s</string>
+    <string name="srv_push_reported_again_body">%1$s, %2$d일째: %3$s</string>
+    <string name="srv_push_needs_app_title">%1$s에 앱이 하나 더 필요해요</string>
+    <string name="srv_push_needs_app_body">%1$s 앱은 설치가 안 돼서 개발자에게 반려됐어요. 크루가 다시 다 차면 시작해요.</string>
+
+    <!-- ===== A crew fills. ===== -->
+    <string name="srv_push_crew_full_title">%1$s 모집 완료</string>
+    <plurals name="srv_push_crew_full_body">
+        <item quantity="other">내 시간 기준 자정에 첫날이 시작돼요. 그전에 나머지 앱 %1$d개를 설치해 주세요.</item>
+    </plurals>
+
+    <!-- ===== Reviews: answers and decisions. ===== -->
+    <string name="srv_push_answered_title">%1$s: 리뷰어가 답변했어요</string>
+    <string name="srv_push_answered_title_unnamed">내 앱: 리뷰어가 답변했어요</string>
+    <string name="srv_push_answered_body">내가 거절한 리뷰에 답변이 왔어요. TestTrack 팀이 양쪽 의견을 모두 확인해요.</string>
+    <string name="srv_push_accepted_after_title">거절됐던 %1$s 리뷰가 승인됐어요</string>
+    <plurals name="srv_push_tix_yours_body">
+        <item quantity="other">+%1$d tix를 받았어요.</item>
+    </plurals>
+    <string name="srv_push_sided_with_you_title">TestTrack 팀이 내 손을 들어 줬어요</string>
+    <plurals name="srv_push_review_stands_body">
+        <item quantity="other">%1$s 리뷰가 인정됐어요. +%2$d tix를 받았어요.</item>
+    </plurals>
+    <string name="srv_push_sided_with_reviewer_title">TestTrack 팀이 리뷰어 손을 들어 줬어요</string>
+    <string name="srv_push_stands_fee_body">%1$s 리뷰가 인정됐고, 보류된 내 tix에서 차감됐어요.</string>
+    <string name="srv_push_stands_stake_back_body">%1$s 리뷰가 인정됐고, 보류된 내 tix는 돌려받았어요.</string>
+    <string name="srv_push_sided_with_developer_title">TestTrack 팀이 개발자 손을 들어 줬어요</string>
+    <string name="srv_push_not_paid_fee_body">%1$s 리뷰는 지급되지 않았고, 내 tix에서 차감됐어요.</string>
+    <string name="srv_push_not_paid_body">%1$s 리뷰는 지급되지 않았어요.</string>
+    <string name="srv_push_refusal_stands_body">%1$s 리뷰 거절이 확정됐고, 보류된 내 tix를 돌려받았어요.</string>
+
+    <!-- ===== Reviews: waiting, running out and installs. ===== -->
+    <string name="srv_push_new_review_title">%1$s의 새 리뷰</string>
+    <string name="srv_push_new_review_title_unnamed">내 앱의 새 리뷰</string>
+    <string name="srv_push_new_review_no_box_body">Play에 리뷰 칸이 안 보여서 TestTrack으로 보냈어요. 하루 안에 확인해 주세요.</string>
+    <string name="srv_push_new_review_live_body">하루 안에 Google Play에서 확인해 주세요. 그냥 두면 자동 승인되고 지급돼요.</string>
+    <string name="srv_push_new_review_body">하루 안에 확인해 주세요. 그냥 두면 자동 승인되고 지급돼요.</string>
+    <string name="srv_push_ran_out_title">%1$s 리뷰의 기한이 끝났어요</string>
+    <string name="srv_push_ran_out_title_unnamed">내 리뷰의 기한이 끝났어요</string>
+    <string name="srv_push_ran_out_three_days_body">3일 동안 마치지 않아서 자리가 반납됐어요.</string>
+    <string name="srv_push_ran_out_day_body">하루 동안 마치지 않아서 자리가 반납됐어요.</string>
+    <string name="srv_push_ran_out_late_body">처음 %2$s 사용한 뒤 %1$s 안에 보내지 않아서 자리가 반납됐어요.</string>
+    <string name="srv_push_ready_title">이제 %1$s 리뷰를 남길 수 있어요</string>
+    <string name="srv_push_ready_title_unnamed">이제 리뷰를 남길 수 있어요</string>
+    <string name="srv_push_ready_body">Google Play에 남기고 스크린샷을 보내 주세요.</string>
+    <string name="srv_push_uninstalled_title">리뷰어가 %1$s 앱을 삭제했어요</string>
+    <string name="srv_push_uninstalled_title_unnamed">리뷰어가 내 앱을 삭제했어요</string>
+    <string name="srv_push_uninstalled_body">리뷰한 지 하루 안에 삭제했어요. 자동 승인되기 전에 리뷰를 확인해 주세요.</string>
+    <string name="srv_push_fixed_title">이제 %1$s 앱을 설치해 보세요</string>
+    <string name="srv_push_fixed_title_unnamed">이제 앱을 설치해 보세요</string>
+    <string name="srv_push_fixed_review_body">개발자가 문제를 고쳤어요. 리뷰를 열어 이어서 진행해 주세요.</string>
+    <string name="srv_push_fixed_circle_body">개발자가 문제를 고쳤어요. Circle에 다시 올라왔으니 원하면 다시 해 보세요.</string>
+    <string name="srv_push_hold_ended_title">%1$s 리뷰가 종료됐어요</string>
+    <string name="srv_push_hold_ended_title_unnamed">맡은 리뷰가 종료됐어요</string>
+    <string name="srv_push_hold_closed_body">개발자가 요청을 마감했어요. 불이익은 없어요.</string>
+    <plurals name="srv_push_hold_unfixed_body">
+        <item quantity="other">개발자가 %1$d일 안에 문제를 고치지 않았어요. 불이익은 없어요.</item>
+    </plurals>
+
+    <!-- ===== Invites. ===== -->
+    <plurals name="srv_push_invite_reward_title">
+        <item quantity="other">초대 보상 %1$d tix</item>
+    </plurals>
+    <string name="srv_push_invite_reward_body">첫 크루가 끝나서 초대 보상 tix가 들어왔어요.</string>
+    <string name="srv_push_invite_thanks_body">%1$s 님이 첫 크루를 마쳤어요. 초대해 주셔서 고마워요.</string>
+    <string name="srv_push_invite_thanks_body_unnamed">초대한 분이 첫 크루를 마쳤어요. 초대해 주셔서 고마워요.</string>
+    <string name="srv_push_invite_joined_title">%1$s 님이 내 초대로 가입했어요</string>
+    <string name="srv_push_invite_joined_title_unnamed">내 초대로 가입한 사람이 있어요</string>
+    <plurals name="srv_push_invite_both_body">
+        <item quantity="other">상대의 첫 크루가 끝나면 둘 다 %1$d tix를 받아요.</item>
+    </plurals>
+    <plurals name="srv_push_invite_split_body">
+        <item quantity="other">상대의 첫 크루가 끝나면 상대는 %1$d tix, 나는 %2$d tix를 받아요.</item>
+    </plurals>
+
+    <!-- ===== Reviews: accepted, refused, problems installing. ===== -->
+    <string name="srv_push_review_accepted_title">%1$s 리뷰가 승인됐어요</string>
+    <string name="srv_push_review_refused_title">%1$s 리뷰가 거절됐어요</string>
+    <plurals name="srv_push_review_refused_body">
+        <item quantity="other">%1$d시간 안에 답변할 수 있어요. 그다음 TestTrack 팀이 결정해요.</item>
+    </plurals>
+    <string name="srv_push_self_accepted_title">%1$s 리뷰가 자동 승인됐어요</string>
+    <string name="srv_push_self_accepted_title_unnamed">내 앱의 리뷰가 자동 승인됐어요</string>
+    <plurals name="srv_push_self_accepted_body">
+        <item quantity="other">기한 안에 확인하지 않아 %1$d tix가 지급됐어요.</item>
+    </plurals>
+    <string name="srv_push_cannot_install_title">테스터가 %1$s 앱을 설치하지 못해요</string>
+    <string name="srv_push_cannot_install_title_unnamed">테스터가 내 앱을 설치하지 못해요</string>
+    <string name="srv_push_cannot_install_note_body">%1$s: %2$s</string>
+    <string name="srv_push_cannot_install_body">%1$s</string>
+    <string name="srv_push_cannot_install_list_body">%1$s. 테스터 목록을 확인해 주세요.</string>
+    <string name="srv_push_paused_title">%1$s 요청이 일시 중지됐어요</string>
+    <string name="srv_push_paused_title_unnamed">내 앱의 요청이 일시 중지됐어요</string>
+    <plurals name="srv_push_paused_body">
+        <item quantity="other">테스터 %1$d명이 설치하지 못해요. 문제를 고치고 \'고쳤어요\'를 눌러야 새 테스터가 맡을 수 있어요.</item>
+    </plurals>
+
+    <!-- ===== Private testing. ===== -->
+    <string name="srv_push_stopped_testing_title">%1$s 님이 %2$s 테스트를 그만뒀어요</string>
+    <string name="srv_push_stopped_testing_title_unnamed">%1$s 님이 앱 테스트를 그만뒀어요</string>
+    <string name="srv_push_not_testing_title">%1$s 테스트가 끝났어요</string>
+    <string name="srv_push_not_testing_title_unnamed">앱 테스트가 끝났어요</string>
+    <string name="srv_push_ask_title">%1$s 님이 %2$s 테스트에 초대했어요</string>
+    <string name="srv_push_ask_title_unnamed">개발자가 %1$s 테스트에 초대했어요</string>
+    <string name="srv_push_ask_body">TestTrack을 열어 수락하거나 거절해 주세요.</string>
+    <string name="srv_push_took_off_body">%1$s 님이 테스터에서 삭제했어요.</string>
+    <string name="srv_push_took_off_body_unnamed">개발자가 테스터에서 삭제했어요.</string>
+    <string name="srv_push_will_test_title">%1$s 님이 %2$s 테스트를 수락했어요</string>
+    <string name="srv_push_will_test_body">이제 언제 앱을 열었는지 날짜별로 볼 수 있어요.</string>
+    <string name="srv_push_declined_title">%1$s 님이 %2$s 테스트를 거절했어요</string>
+    <string name="srv_push_declined_body">이번 크루에서는 다시 초대할 수 없어요.</string>
+    <string name="srv_push_tester_left_body">앱을 연 날의 기록은 목록에 그대로 남아요.</string>
+
+    <!-- ===== Reports and new screenshots. ===== -->
+    <string name="srv_push_withdrawn_title">%1$s 신고가 취소됐어요</string>
+    <string name="srv_push_withdrawn_body">%1$s: 크루원이 신고를 취소했어요.</string>
+    <string name="srv_push_recheck_title">%1$s 리뷰를 다시 보여 주세요</string>
+    <string name="srv_push_recheck_title_unnamed">리뷰를 다시 보여 주세요</string>
+    <plurals name="srv_push_recheck_body">
+        <item quantity="other">개발자가 Google Play에서 리뷰를 찾지 못했어요. %1$d시간 안에 새 스크린샷을 보내야 지급돼요.</item>
+    </plurals>
+    <string name="srv_push_rechecked_title">%1$s 리뷰의 새 스크린샷이 왔어요</string>
+    <string name="srv_push_rechecked_title_unnamed">내 앱 리뷰의 새 스크린샷이 왔어요</string>
+    <string name="srv_push_rechecked_body">Google이 리뷰를 공개하지 않았을 수 있어요. 하루 안에 확인해 주세요. 그냥 두면 자동 승인되고 지급돼요.</string>
+    <string name="srv_push_recheck_reminder_title">아직 새 스크린샷이 필요해요</string>
+    <plurals name="srv_push_recheck_reminder_body">
+        <item quantity="other">약 %1$d시간 남았어요. TestTrack에서 리뷰를 열고 Google Play에서 찍어 주세요.</item>
+    </plurals>
+    <string name="srv_push_unproven_owner_title">%1$s 리뷰의 새 스크린샷이 안 왔어요</string>
+    <string name="srv_push_unproven_owner_title_unnamed">내 앱 리뷰의 새 스크린샷이 안 왔어요</string>
+    <string name="srv_push_unproven_owner_body">리뷰는 지급되지 않았고 보류된 tix를 돌려받았어요. 자리도 다시 열렸어요.</string>
+    <string name="srv_push_unproven_title">내 리뷰가 지급되지 않았어요</string>
+    <string name="srv_push_unproven_body">개발자가 Play에서 리뷰를 찾지 못했는데, 새 스크린샷이 기한 안에 오지 않았어요.</string>
+    <string name="srv_push_updated_title">%1$s 리뷰의 스크린샷이 바뀌었어요</string>
+    <string name="srv_push_updated_title_unnamed">내 앱 리뷰의 스크린샷이 바뀌었어요</string>
+    <string name="srv_push_updated_body">리뷰어가 새 스크린샷을 보냈어요. 자동 승인되기 전에 확인해 주세요.</string>
+
+    <!-- ===== The team, and gifts. ===== -->
+    <string name="srv_push_taken_out_title">%1$s 앱이 %2$s에서 제외됐어요</string>
+    <string name="srv_push_taken_out_body">TestTrack 팀이 제외했어요.</string>
+    <string name="srv_push_request_stopped_title">%1$s 리뷰가 중단됐어요</string>
+    <string name="srv_push_request_stopped_body">저희 팀이 요청을 내려서 리뷰가 끝났어요. 다른 앱을 골라 주세요.</string>
+    <plurals name="srv_push_gift_title">
+        <item quantity="other">TestTrack 팀이 %1$d tix를 드려요</item>
+    </plurals>
+    <string name="srv_push_gift_body">지금 내 잔액에 들어 있어요.</string>
+
+    <!-- ===== Volunteers. ===== -->
+    <string name="srv_push_bare_volunteer_title">%1$s에 보낸 캡처가 없어요</string>
+    <string name="srv_push_bare_volunteer_body">어제 캡처가 도착하지 않았어요. 오늘 캡처를 보내지 않으면 내 자리가 다른 사람에게 열려요.</string>
+    <string name="srv_push_volunteer_bare_body">%1$d일째까지 캡처가 도착하지 않아서 내 자리가 다른 사람에게 열렸어요.</string>
+    <string name="srv_push_volunteer_missed_body">%1$d일째에 앱을 모두 열지 않아서 내 자리가 다른 사람에게 열렸어요.</string>
+    <string name="srv_push_volunteer_closed_title">%1$s의 도우미 자리가 마감됐어요</string>
+    <string name="srv_push_volunteer_closed_body">앱 하나가 크루에 다시 들어왔어요. 마친 날의 tix는 지급돼요.</string>
+</resources>
