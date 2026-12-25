@@ -90,7 +90,7 @@
     <string name="srv_push_joined_title">%1$sが%2$sに参加しました</string>
     <string name="srv_push_joined_body">TestTrack運営が途中から追加しました。今日のうちにインストールしてください。現地時間の%1$d日目から毎日開きます。</string>
     <string name="srv_push_volunteer_out_title">%1$sから外れました</string>
-    <string name="srv_push_volunteer_removed_body">TestTrack運営がクルーから外しました。%1$s達成した日の分のtixは支払われます。</string>
+    <string name="srv_push_volunteer_removed_body">TestTrack運営がクルーから外しました。\n%1$s\n達成した日の分のtixは支払われます。</string>
     <string name="srv_push_volunteer_removed_team_body">TestTrack運営がクルーから外しました。運営の判断によるものです。達成した日の分のtixは支払われます。</string>
 
     <!-- ===== An app moved to another account. ===== -->
@@ -112,7 +112,7 @@
     <string name="srv_push_put_back_title">%1$sが%2$sに復帰しました</string>
     <string name="srv_push_put_back_body">運営がアプリをクルーに戻し、警告も消えました。今日は自分もほかのメンバーも任意です。明日からは通常どおりです。</string>
     <string name="srv_push_appeal_refused_title">%1$sは%2$sに復帰できません</string>
-    <string name="srv_push_appeal_refused_body">%1$s新しいクルーには今すぐ参加できます。</string>
+    <string name="srv_push_appeal_refused_body">%1$s\n新しいクルーには今すぐ参加できます。</string>
     <string name="srv_push_appeal_refused_team_body">TestTrack運営が確認した結果、アプリは復帰できません。新しいクルーには今すぐ参加できます。</string>
     <string name="srv_push_crew_finished_title">%1$sが終了しました</string>
     <string name="srv_push_appeal_closed_body">運営が回答する前に終了しました。新しいクルーには今すぐ参加できます。</string>

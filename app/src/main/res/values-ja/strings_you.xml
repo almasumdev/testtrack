@@ -149,19 +149,7 @@
     <string name="you_community_whatsapp_channel">WhatsAppチャンネル</string>
     <string name="you_community_website">ウェブサイト</string>
     <string name="you_community_facebook_group">Facebookグループ</string>
-    <string name="you_community_line_one">%1$sができます。</string>
-    <string name="you_community_line_two">%1$sや%2$sができます。</string>
-    <string name="you_community_line_more">%1$s、%2$sができます。</string>
-    <string name="you_community_use_ask">メンバーへの質問</string>
-    <string name="you_community_use_ask_first">メンバーへの質問</string>
-    <string name="you_community_use_news">チャンネルでの情報チェック</string>
-    <string name="you_community_use_news_first">チャンネルでの情報チェック</string>
-    <string name="you_community_use_visit">ウェブサイトの閲覧</string>
-    <string name="you_community_use_visit_first">ウェブサイトの閲覧</string>
-    <string name="you_community_use_code">コードの閲覧</string>
-    <string name="you_community_use_code_first">コードの閲覧</string>
-    <string name="you_community_use_videos">動画の視聴</string>
-    <string name="you_community_use_videos_first">動画の視聴</string>
+    <string name="you_community_line_ask_code">ほかのメンバーに質問したり、ソースコードを見たりできます。</string>
 
     <!-- Asking for a rating. -->
     <string name="you_rating_body">Google Playで評価をお願いします。</string>

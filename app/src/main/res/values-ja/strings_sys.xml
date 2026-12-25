@@ -121,11 +121,6 @@
     <string name="sys_emulator_tell_us">実機をお使いですか？　お知らせください</string>
 
     <!-- Error lines. -->
-    <string name="sys_error_no_connection">TestTrackに接続できません。接続を確認してください。</string>
-    <string name="sys_error_signin_not_completed">ログインが完了しませんでした。</string>
-    <string name="sys_error_google_no_account">Googleアカウントの準備ができていませんでした。もう一度お試しください。</string>
-    <string name="sys_error_google_unfinished">Googleでログインを完了できませんでした。もう一度お試しください。</string>
-    <string name="sys_error_google_refused">Googleがログインを受け付けませんでした。少し待ってからもう一度お試しください。</string>
     <string name="sys_error_generic">うまくいきませんでした。少し待ってからもう一度お試しください。</string>
     <string name="sys_error_server_unreachable">サーバーに接続できませんでした。少し待ってからもう一度お試しください。</string>
     <string name="sys_error_session_ended">ログインの有効期限が切れました。もう一度ログインしてください。</string>

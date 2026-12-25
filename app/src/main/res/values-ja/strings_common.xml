@@ -14,6 +14,8 @@
     <string name="common_back">戻る</string>
     <string name="common_loading">読み込み中</string>
 
+    <string name="crew_number">クルー%1$s</string>
+
     <!-- Counts. -->
     <plurals name="common_tix">
         <item quantity="other">%1$d tix</item>
@@ -29,9 +31,6 @@
     </plurals>
     <plurals name="common_crews">
         <item quantity="other">%1$d組のクルー</item>
-    </plurals>
-    <plurals name="common_members">
-        <item quantity="other">メンバー%1$d人</item>
     </plurals>
     <plurals name="common_reviews">
         <item quantity="other">フィードバック%1$d件</item>
@@ -49,6 +48,8 @@
     <string name="common_date_weekday_month_day">M月d日（EEE）</string>
     <string name="common_date_month_day_year">yyyy年M月d日</string>
     <string name="common_date_month_year">yyyy年M月</string>
+    <string name="common_date_range_from">M月d日</string>
+    <string name="common_date_range_to">d日</string>
     <string name="common_clock_12">a h:mm</string>
     <string name="common_clock_24">H:mm</string>
 

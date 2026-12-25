@@ -25,7 +25,7 @@
     <plurals name="seat_seats_left">
         <item quantity="other">残り%1$d/%2$d枠</item>
     </plurals>
-    <string name="seat_open_seats_after_name">、%1$s</string>
+    <string name="seat_open_seats_after_name">%2$s、%1$s</string>
 
     <!-- Open tab, the steps still to do before you can join. -->
     <string name="seat_step_group">テスターグループに参加</string>
@@ -39,7 +39,7 @@
     <plurals name="seat_join_steps">
         <item quantity="other">参加まであと%1$dステップ</item>
     </plurals>
-    <string name="seat_join_next">次：</string>
+    <string name="seat_join_next">[b]次：[/b]%1$s</string>
     <string name="seat_join_line_sign_in">アプリのテストに使うGoogleアカウントを使ってください。</string>
     <string name="seat_join_line_group">グループに参加すると、クルーのほかのアプリをPlayからインストールできます。</string>
     <string name="seat_join_line_app">テストしてほしいアプリを、この端末かPlayから追加します。クローズドテスト中である必要があります。</string>

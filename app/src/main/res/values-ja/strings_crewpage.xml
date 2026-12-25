@@ -20,7 +20,6 @@
     <plurals name="cpage_standing_finished">
         <item quantity="other">%1$d日間で終了</item>
     </plurals>
-    <string name="cpage_wait_any_moment">あとわずか</string>
     <string name="cpage_wait_hours_minutes">%1$d時間%2$d分</string>
 
     <!-- Card at the top of a running crew once tonight is finished. -->
@@ -66,11 +65,11 @@
     <string name="cpage_out_refused_chip">復帰は不可</string>
     <string name="cpage_out_missed_two">2日続けて未達成でした。</string>
     <string name="cpage_out_again_title">アプリが再びクルーから外れました</string>
-    <string name="cpage_out_again_line">運営が一度戻しました。%1$s復帰の依頼は2回できません。</string>
+    <string name="cpage_out_again_line">運営が一度戻しました。\n%1$s\n復帰の依頼は2回できません。</string>
     <string name="cpage_out_new_crew">新しいクルーに入れる</string>
     <string name="cpage_out_title">アプリがクルーから外れました</string>
     <string name="cpage_out_cannot_ask">今は復帰を依頼できません。</string>
-    <string name="cpage_out_can_ask_line">%1$sこのアプリは誰も開かなくなり、あなたがここで開くアプリもありません。</string>
+    <string name="cpage_out_can_ask_line">%1$s\nこのアプリは誰も開かなくなり、あなたがここで開くアプリもありません。</string>
     <string name="cpage_out_ask">復帰を依頼</string>
     <string name="cpage_out_waiting_title">運営が確認中です</string>
     <string name="cpage_out_waiting_line">回答があると通知が届きます（通常1日以内）。それまで新しいクルーにアプリを入れることはできません。</string>
@@ -199,9 +198,12 @@
     <string name="cpage_card_day">%1$d日目</string>
     <string name="cpage_card_keep_counting">必要なのは%1$d人</string>
     <string name="cpage_card_counting_info">カウントを保つ条件</string>
-    <string name="cpage_card_google_asks">Googleは、%1$s以上が%2$sすべての日にアプリを開くことを求めています。</string>
+    <string name="cpage_card_google_asks">Googleは、%1$s以上が%2$s毎日アプリを開くことを求めています。</string>
     <plurals name="cpage_count_testers">
         <item quantity="other">テスター%1$d人</item>
+    </plurals>
+    <plurals name="cpage_card_google_asks_nights">
+        <item quantity="other">%1$d日間</item>
     </plurals>
 
     <!-- The grid of squares. -->
@@ -251,7 +253,7 @@
     <string name="cpage_record_moved_to">%1$sに移動</string>
     <string name="cpage_record_moved_elsewhere">別のクルーに移動</string>
     <string name="cpage_record_crew_cancelled">クルーは中止</string>
-    <string name="cpage_record_dates_same_month">%1$s～%2$d日</string>
+    <string name="cpage_record_dates_same_month">%1$s～%2$s</string>
     <string name="cpage_record_dates">%1$s～%2$s</string>
     <string name="cpage_record_clear_tonight">詳細は今日削除</string>
     <plurals name="cpage_record_clear_in">

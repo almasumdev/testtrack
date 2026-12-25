@@ -227,9 +227,9 @@
     <string name="srv_seat_out_missed_days">%1$d日目と%2$d日目が未達成でした。</string>
     <string name="srv_seat_out_two_reports">メンバー2人がインストールできませんでした。</string>
     <string name="srv_seat_out_not_checked">Playで確認できる前にクルーが始まりました。</string>
-    <string name="srv_seat_out_app_deleted">アプリ削除</string>
-    <string name="srv_seat_out_crew_cancelled">クルーは中止されました</string>
-    <string name="srv_seat_out_handed">TestTrack運営が別のアカウントに移しました</string>
+    <string name="srv_seat_out_app_deleted">アプリが削除されました。</string>
+    <string name="srv_seat_out_crew_cancelled">クルーは中止されました。</string>
+    <string name="srv_seat_out_handed">TestTrack運営が別のアカウントに移しました。</string>
 
     <!-- ===== Tix, the app's own credit. The word stays "tix". ===== -->
     <plurals name="srv_tix_not_enough">

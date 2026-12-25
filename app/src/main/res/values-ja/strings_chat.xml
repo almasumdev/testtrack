@@ -276,7 +276,6 @@
 
     <!-- One review's page. -->
     <string name="chat_waiting_load_failed">読み込めませんでした</string>
-    <string name="chat_waiting_the_reviewer">テスター</string>
     <string name="chat_waiting_ask_again_title">撮り直しを依頼しますか？</string>
     <string name="chat_waiting_ask_again_body">相手は%1$s以内にPlayの画面をもう一度送る必要があります。それまで%2$sが保留されます。依頼できるのは1回です。</string>
     <plurals name="chat_waiting_hours">

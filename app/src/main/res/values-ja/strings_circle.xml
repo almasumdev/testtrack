@@ -63,7 +63,6 @@
     <string name="circle_mine_history">履歴</string>
 
     <!-- My reviews tickets. -->
-    <string name="circle_an_app">アプリ</string>
     <plurals name="circle_next_use_minutes">
         <item quantity="other">%1$d分間使う</item>
     </plurals>
@@ -193,7 +192,7 @@
     <!-- The thread on the check page. -->
     <string name="circle_thread_asked_again">Playで見つかりません。新しいスクリーンショットを送ってください。</string>
     <plurals name="circle_thread_asked_chars">
-        <item quantity="other">指定は%1$d+文字です</item>
+        <item quantity="other">指定は[b]%1$d+[/b]文字です</item>
     </plurals>
     <string name="circle_thread_no_box">レビュー欄なし、報酬は半額</string>
     <string name="circle_thread_no_box_more">Playにレビュー欄が表示されなかったため、アプリ内で送られました。支払いは[b]%1$s[/b]で、残りの%2$sは戻ります。</string>
@@ -214,9 +213,9 @@
     <plurals name="circle_needs_characters">
         <item quantity="other">%1$d文字以上</item>
     </plurals>
-    <string name="circle_needed_text">コメントは%1$s必要でした。</string>
-    <string name="circle_asked_written">コメント付き（%1$s）で依頼しました。</string>
-    <string name="circle_asked_detailed">詳しいコメント（%1$s）で依頼しました。</string>
+    <string name="circle_needed_text">コメントは[b]%1$s[/b]必要でした。</string>
+    <string name="circle_asked_written">コメント付き（[b]%1$s[/b]）で依頼しました。</string>
+    <string name="circle_asked_detailed">詳しいコメント（[b]%1$s[/b]）で依頼しました。</string>
     <string name="circle_feedback_stars">星評価</string>
     <string name="circle_feedback_written">コメント付き</string>
     <string name="circle_feedback_detailed">詳しいコメント</string>
