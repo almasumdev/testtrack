@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.data
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.ApiError
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -15,6 +16,8 @@ import org.junit.Test
  * night 5 could never count; and one picture refused for good stopped every picture after it.
  */
 class PictureQueueTest {
+    private val words = EnglishWords()
+
     private fun pic(
         seat: String,
         day: Int,

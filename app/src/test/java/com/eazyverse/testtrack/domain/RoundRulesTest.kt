@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -12,6 +13,8 @@ import org.junit.Test
  * and could even record last night's use as today's.
  */
 class RoundRulesTest {
+    private val words = EnglishWords()
+
     private val today = 1_000_000_000L
 
     @Test

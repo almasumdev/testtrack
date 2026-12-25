@@ -38,6 +38,7 @@ import com.composables.icons.lucide.UserPlus
 import com.composables.icons.lucide.UserX
 import com.composables.icons.lucide.WifiOff
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AuthViewModel
@@ -58,13 +59,12 @@ data class SignInReason(
 )
 
 /** From the header, where nobody was turned away and nothing is being withheld. */
-val StartReason =
-    SignInReason(
-        title = "Sign in to TestTrack",
-        why =
-            "Your crews, apps and tix are saved to your account, so they are there on any " +
-                "phone you sign in on.",
-    )
+val StartReason: SignInReason
+    get() =
+        SignInReason(
+            title = tr(R.string.sys_signin_start_title),
+            why = tr(R.string.sys_signin_start_why),
+        )
 
 /**
  * Signing in, over whatever asked for it.
@@ -166,12 +166,12 @@ internal fun signInTitle(
 ): String =
     when (ui) {
         SignInUi.Idle -> reason.title
-        SignInUi.Working -> "Signing you in"
-        SignInUi.Cancelled -> "Sign-in was cancelled"
-        SignInUi.Offline -> "No internet connection"
-        SignInUi.NoAccount -> "No Google account found"
-        is SignInUi.Failed -> "Sign-in didn't work"
-        is SignInUi.SignedIn -> "You're signed in"
+        SignInUi.Working -> tr(R.string.sys_signin_working_title)
+        SignInUi.Cancelled -> tr(R.string.sys_signin_cancelled_title)
+        SignInUi.Offline -> tr(R.string.sys_signin_offline_title)
+        SignInUi.NoAccount -> tr(R.string.sys_signin_no_account_title)
+        is SignInUi.Failed -> tr(R.string.sys_signin_failed_title)
+        is SignInUi.SignedIn -> tr(R.string.sys_signin_done_title)
     }
 
 /**
@@ -254,41 +254,51 @@ fun SignInSheetBody(
                 when (state) {
                     SignInUi.Idle -> {
                         Why(reason.why)
-                        Actions { GoogleButton("Continue with Google", onClick = onPress) }
-                        QuietNote("Google Play links testers by their Google account.", Modifier.padding(top = 12.dp))
+                        Actions { GoogleButton(tr(R.string.sys_continue_google), onClick = onPress) }
+                        QuietNote(tr(R.string.sys_signin_testers_note), Modifier.padding(top = 12.dp))
                     }
 
                     SignInUi.Working -> {
-                        Why("This takes a few seconds.")
+                        Why(tr(R.string.sys_signin_working_why))
                         Actions { AccountSkeleton() }
                     }
 
                     SignInUi.Cancelled -> {
-                        Why("You can try again or keep looking around.")
-                        Actions { GoogleButton("Continue with Google", onClick = onPress) }
-                        InlineAction("Keep looking around", Modifier.padding(top = 6.dp), fullWidth = true, onClick = onClose)
+                        Why(tr(R.string.sys_signin_cancelled_why))
+                        Actions { GoogleButton(tr(R.string.sys_continue_google), onClick = onPress) }
+                        InlineAction(
+                            tr(R.string.sys_signin_keep_looking),
+                            Modifier.padding(top = 6.dp),
+                            fullWidth = true,
+                            onClick = onClose,
+                        )
                     }
 
                     SignInUi.Offline -> {
-                        Why("Sign-in needs the internet. Check your Wi-Fi or mobile data, then try again.")
-                        Actions { GoogleButton("Continue with Google", onClick = onPress) }
+                        Why(tr(R.string.sys_signin_offline_why))
+                        Actions { GoogleButton(tr(R.string.sys_continue_google), onClick = onPress) }
                     }
 
                     SignInUi.NoAccount -> {
-                        Why("Add a Google account to this phone, then come back and try again.")
+                        Why(tr(R.string.sys_signin_no_account_why))
                         Actions {
                             Primary(
-                                "Add a Google account",
+                                tr(R.string.sys_signin_add_account),
                                 mark = rememberVectorPainter(Lucide.UserPlus),
                                 onClick = onAddAccount,
                             )
                         }
-                        InlineAction("Try again", Modifier.padding(top = 6.dp), fullWidth = true, onClick = onPress)
+                        InlineAction(
+                            tr(R.string.common_try_again),
+                            Modifier.padding(top = 6.dp),
+                            fullWidth = true,
+                            onClick = onPress,
+                        )
                     }
 
                     is SignInUi.Failed -> {
                         Why(state.body ?: DEFAULT_FAILURE)
-                        Actions { GoogleButton("Continue with Google", onClick = onPress) }
+                        Actions { GoogleButton(tr(R.string.sys_continue_google), onClick = onPress) }
                     }
 
                     is SignInUi.SignedIn -> SignedIn(state, onOk)

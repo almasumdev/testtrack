@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.viewmodel
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.data.RoundStore
 import com.eazyverse.testtrack.domain.StopEnd
 import com.eazyverse.testtrack.domain.StopResult
@@ -13,6 +14,8 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 
 class NightRoundWordsTest {
+    private val words = EnglishWords()
+
     private val zone = ZoneId.of("Asia/Dhaka")
 
     private fun at(

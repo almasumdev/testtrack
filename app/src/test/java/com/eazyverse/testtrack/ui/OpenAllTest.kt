@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.data.InstalledApps
 import com.eazyverse.testtrack.domain.RoundRules
 import org.junit.Assert.assertEquals
@@ -14,6 +15,8 @@ import org.junit.Test
  * server refused that open, the whole round stopped there, and it stopped there again every time.
  */
 class OpenAllTest {
+    private val words = EnglishWords()
+
     private fun app(
         id: String,
         versionCode: Long? = null,

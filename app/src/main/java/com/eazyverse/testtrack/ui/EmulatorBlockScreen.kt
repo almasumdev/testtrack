@@ -19,6 +19,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
 
@@ -37,16 +39,16 @@ fun EmulatorBlockScreen(signs: List<String>) {
             Modifier.fillMaxWidth().padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            RobotHolding(Prop.Gears, size = 140.dp, description = "Real phone needed")
+            RobotHolding(Prop.Gears, size = 140.dp, description = tr(R.string.sys_emulator_robot))
             Text(
-                text = "TestTrack needs a real phone",
+                text = tr(R.string.sys_emulator_title),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 20.dp),
             )
             Text(
-                text = "Testers have to be real people on real phones, so TestTrack doesn't run on emulators.",
+                text = tr(R.string.sys_emulator_body),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Tt.colors.text2,
                 textAlign = TextAlign.Center,
@@ -54,7 +56,7 @@ fun EmulatorBlockScreen(signs: List<String>) {
             )
             Spacer(Modifier.height(24.dp))
             Text(
-                text = "This is a real phone? Tell us",
+                text = tr(R.string.sys_emulator_tell_us),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = Tt.colors.accent,

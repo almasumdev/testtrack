@@ -34,6 +34,7 @@ import com.eazyverse.testtrack.domain.DockEdge
 import com.eazyverse.testtrack.domain.DockSpot
 import com.eazyverse.testtrack.domain.dockCorner
 import com.eazyverse.testtrack.domain.stickTo
+import com.eazyverse.testtrack.domain.tr
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.io.File
@@ -197,7 +198,7 @@ class ReviewCaptureService : Service() {
                 runCatching { wm.updateViewLayout(v, params) }
             }.apply {
                 setImageResource(R.drawable.review_capture_button)
-                contentDescription = "Take the review screenshot. Drag to move it."
+                contentDescription = tr(R.string.sys_capture_button)
                 setOnClickListener { capture() }
             }
         view.setOnTouchListener { v, e ->
@@ -392,7 +393,7 @@ class ReviewCaptureService : Service() {
             Notification
                 .Builder(this, CHANNEL)
                 .setContentTitle("TestTrack")
-                .setContentText("Tap the camera button to take your review screenshot")
+                .setContentText(tr(R.string.sys_capture_notification))
                 .setSmallIcon(R.drawable.ic_notification)
                 .build()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -446,7 +447,9 @@ class ReviewCaptureService : Service() {
         internal fun ensureChannel(context: Context) {
             context
                 .getSystemService(NotificationManager::class.java)
-                ?.createNotificationChannel(NotificationChannel(CHANNEL, "Review screenshot", NotificationManager.IMPORTANCE_LOW))
+                ?.createNotificationChannel(
+                    NotificationChannel(CHANNEL, tr(R.string.sys_capture_channel), NotificationManager.IMPORTANCE_LOW),
+                )
         }
 
         /** The camera is up for a crew's Play feedback rather than a Circle review. */

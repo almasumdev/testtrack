@@ -1,11 +1,14 @@
 package com.eazyverse.testtrack.net
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ReportWithdrawalTest {
+    private val words = EnglishWords()
+
     private fun refusal(
         status: Int,
         code: String,

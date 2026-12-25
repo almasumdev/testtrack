@@ -7,6 +7,8 @@ import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.NoCredentialException
 import com.eazyverse.testtrack.Config
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
@@ -85,7 +87,8 @@ sealed interface GateResult {
 }
 
 /** What a dropped connection says. */
-const val GROUP_OFFLINE = "Couldn't check the testers group. Check your connection and try again."
+val GROUP_OFFLINE: String
+    get() = tr(R.string.sys_group_offline)
 
 /** The address the service resolved from the token, or empty when it did not name one. */
 fun GateResult.address(): String =
@@ -269,7 +272,7 @@ object GroupGate {
                 // address, which reads like the deployment is broken rather than the network.
                 GateResult.Failed(GROUP_OFFLINE, offline = true)
             } catch (e: Exception) {
-                GateResult.Failed(e.message ?: "Couldn't check the testers group. Try again.")
+                GateResult.Failed(e.message ?: tr(R.string.sys_group_check_failed))
             }
         }
 }

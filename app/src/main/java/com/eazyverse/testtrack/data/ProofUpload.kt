@@ -2,6 +2,8 @@ package com.eazyverse.testtrack.data
 
 import android.content.Context
 import android.net.Uri
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.ApiError
 
 /**
@@ -55,7 +57,7 @@ object ProofUpload {
         uri: Uri,
     ): ByteArray = runCatching { ProofImages.bytes(app, uri) }.getOrElse { throw unreadable() }
 
-    private fun unreadable() = ApiError(400, "unreadable", "That image could not be read.")
+    private fun unreadable() = ApiError(400, "unreadable", tr(R.string.sys_picture_unreadable))
 
     private const val JPEG = "image/jpeg"
 }

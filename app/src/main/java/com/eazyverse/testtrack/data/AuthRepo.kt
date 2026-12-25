@@ -5,6 +5,8 @@ import android.content.Context
 import android.util.Log
 import coil.imageLoader
 import coil.request.ImageRequest
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.CancellationException
@@ -65,11 +67,7 @@ object AuthRepo {
     suspend fun signIn(activity: Activity): GoogleAccount {
         var account =
             withTimeoutOrNull(GOOGLE_LIMIT) { GroupGate.signIn(activity) }
-                ?: throw StalledException(
-                    "Google didn't answer. Close TestTrack from your recent apps, open it again and " +
-                        "tap Continue with Google. If it happens again, restart your phone. Your " +
-                        "account is fine.",
-                )
+                ?: throw StalledException(tr(R.string.sys_signin_google_silent))
         // Started now, while the Firebase and server round trips run, so the face is already
         // there when the sheet shows the account.
         preloadPhoto(activity, account.photo)

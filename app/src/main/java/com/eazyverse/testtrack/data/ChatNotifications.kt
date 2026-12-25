@@ -10,6 +10,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.eazyverse.testtrack.MainActivity
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
@@ -32,13 +34,13 @@ object ChatNotifications {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         // Made again on a phone that has them, this only renames them in the app's language.
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL, "Crew chat", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                description = "New messages in your crews' chats."
+            NotificationChannel(CHANNEL, tr(R.string.sys_chat_channel), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                description = tr(R.string.sys_chat_channel_about)
             },
         )
         manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_MENTIONS, "Crew chat mentions", NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "When someone in a crew chat mentions you."
+            NotificationChannel(CHANNEL_MENTIONS, tr(R.string.sys_chat_mentions_channel), NotificationManager.IMPORTANCE_HIGH).apply {
+                description = tr(R.string.sys_chat_mentions_channel_about)
             },
         )
     }
@@ -61,7 +63,7 @@ object ChatNotifications {
         val count = data["count"]?.toIntOrNull() ?: 1
         val mention = data["mention"] == "1"
         // "Crew 81" and "5 new messages. Sofia: ..." from the server read as one line here.
-        val heading = if (count > 1 && !mention) "$count new in $title" else title
+        val heading = if (count > 1 && !mention) trn(R.plurals.sys_chat_new_in, count, count, title) else title
         val body = chatBody(data, count)
         ensureChannels(context)
         val intent =
@@ -113,10 +115,10 @@ object ChatNotifications {
         val newest =
             when (data["body_key"]) {
                 "push.chat_many_body" -> arg("line")
-                "push.chat_many_picture_body" -> arg("name")?.let { "$it sent a picture" }
+                "push.chat_many_picture_body" -> arg("name")?.let { tr(R.string.sys_chat_sent_picture, it) }
                 else -> null
             }
-        return newest ?: data["body"].orEmpty().removePrefix("$count new messages. ")
+        return newest ?: data["body"].orEmpty().removePrefix("$count new messages.").removePrefix(" ")
     }
 
     /** Gone from the shade: the chat it was about is open. */

@@ -46,6 +46,8 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
 import com.composables.icons.lucide.WifiOff
 import com.eazyverse.testtrack.Config
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.GroupUi
@@ -175,11 +177,11 @@ internal fun groupLink(
 /** The sheet's title for a state. */
 internal fun groupTitle(ui: GroupUi): String =
     when (ui) {
-        GroupUi.Checking -> "Checking the testers group"
-        is GroupUi.Join, GroupUi.Rechecking -> "Join the testers group"
-        GroupUi.Joined -> "You're in the testers group"
-        GroupUi.StillOut -> "Not in the group yet"
-        is GroupUi.Failed -> "Couldn't check the group"
+        GroupUi.Checking -> tr(R.string.sys_group_title_checking)
+        is GroupUi.Join, GroupUi.Rechecking -> tr(R.string.sys_group_title_join)
+        GroupUi.Joined -> tr(R.string.sys_group_title_joined)
+        GroupUi.StillOut -> tr(R.string.sys_group_title_still_out)
+        is GroupUi.Failed -> tr(R.string.sys_group_title_failed)
     }
 
 /** What sits before the title: a toned tile, neutral until there is something to say. */
@@ -241,61 +243,69 @@ private fun Face(
     val link = rememberVectorPainter(Lucide.ExternalLink)
     when (state) {
         GroupUi.Checking -> {
-            Why("Reviews and crew testing need it. This takes a few seconds.")
-            Account(email, "Checking now", t.text3, running = true)
+            Why(tr(R.string.sys_group_checking_why))
+            Account(email, tr(R.string.sys_group_status_checking), t.text3, running = true)
             Actions {}
-            InlineAction("Not now", Modifier.padding(top = 6.dp), fullWidth = true, onClick = onClose)
+            InlineAction(tr(R.string.sys_not_now), Modifier.padding(top = 6.dp), fullWidth = true, onClick = onClose)
         }
 
         is GroupUi.Join, GroupUi.Rechecking -> {
             val checking = state == GroupUi.Rechecking
-            Why(JOIN_WHY)
-            Account(email, if (checking) "Checking now" else "Not in the group yet", t.text3, running = checking)
+            Why(tr(R.string.sys_group_join_why))
+            val status = if (checking) R.string.sys_group_status_checking else R.string.sys_group_status_out
+            Account(email, tr(status), t.text3, running = checking)
             Spacer(Modifier.height(12.dp))
             GroupSteps(opened = checking || (state as? GroupUi.Join)?.opened == true)
             Actions {
                 if (checking) {
-                    Primary("Checking", busy = true, busyKeepsFill = true) {}
+                    Primary(tr(R.string.sys_group_button_checking), busy = true, busyKeepsFill = true) {}
                 } else {
-                    Primary("Open the group", mark = link, onClick = onOpenGroup)
+                    Primary(tr(R.string.sys_group_open), mark = link, onClick = onOpenGroup)
                 }
             }
-            InlineAction("I already joined", Modifier.padding(top = 6.dp), enabled = !checking, fullWidth = true, onClick = onCheck)
+            InlineAction(
+                tr(R.string.sys_group_already_joined),
+                Modifier.padding(top = 6.dp),
+                enabled = !checking,
+                fullWidth = true,
+                onClick = onCheck,
+            )
         }
 
         GroupUi.Joined -> {
-            Why("Reviews and crew testing are open to you.")
-            Account(email, "In the testers group", t.ok, icon = Lucide.Check)
+            Why(tr(R.string.sys_group_joined_why))
+            Account(email, tr(R.string.sys_group_status_in), t.ok, icon = Lucide.Check)
             Spacer(Modifier.height(14.dp))
             JoinedLine()
         }
 
         GroupUi.StillOut -> {
-            Why("Google can take a minute or two after you tap Join group. If it still says no, check these two things.")
-            Account(email, "Checked just now", t.warn)
+            Why(tr(R.string.sys_group_still_out_why))
+            Account(email, tr(R.string.sys_group_status_checked), t.warn)
             Spacer(Modifier.height(14.dp))
             GroupHints()
-            Actions { Primary("Check again", onClick = onCheck) }
-            InlineAction("Open the group again", Modifier.padding(top = 6.dp), fullWidth = true, onClick = onOpenGroup)
+            Actions { Primary(tr(R.string.sys_group_check_again), onClick = onCheck) }
+            InlineAction(tr(R.string.sys_group_open_again), Modifier.padding(top = 6.dp), fullWidth = true, onClick = onOpenGroup)
         }
 
         is GroupUi.Failed -> {
-            Why("${state.reason} If you already joined, you're still in.")
+            Why(tr(R.string.common_join_sentences, state.reason, tr(R.string.sys_group_still_in)))
             if (state.retrying) {
-                Account(email, "Checking now", t.text3, running = true)
+                Account(email, tr(R.string.sys_group_status_checking), t.text3, running = true)
             } else {
-                Account(email, "Couldn't check", t.bad, icon = Lucide.CircleAlert)
+                Account(email, tr(R.string.sys_group_status_failed), t.bad, icon = Lucide.CircleAlert)
             }
             Actions {
-                if (state.retrying) Primary("Checking", busy = true, busyKeepsFill = true) {} else Primary("Try again", onClick = onCheck)
+                if (state.retrying) {
+                    Primary(tr(R.string.sys_group_button_checking), busy = true, busyKeepsFill = true) {}
+                } else {
+                    Primary(tr(R.string.common_try_again), onClick = onCheck)
+                }
             }
-            InlineAction("Not now", Modifier.padding(top = 6.dp), fullWidth = true, onClick = onClose)
+            InlineAction(tr(R.string.sys_not_now), Modifier.padding(top = 6.dp), fullWidth = true, onClick = onClose)
         }
     }
 }
-
-private const val JOIN_WHY =
-    "App owners share their closed tests with this group. Join it once and you can install them from Play."
 
 /** The account row, 16 under the line above it. */
 @Composable

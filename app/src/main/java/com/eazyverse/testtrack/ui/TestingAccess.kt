@@ -5,6 +5,8 @@ import androidx.compose.ui.Modifier
 import com.composables.icons.lucide.Bell
 import com.composables.icons.lucide.BellOff
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.NotifySwitch
 
 /**
@@ -20,21 +22,21 @@ fun TestingNotifications(modifier: Modifier = Modifier) {
     if (NotifySwitch.on) return
     if (notify.canAsk) {
         AskRow(
-            "Turn on reminders",
-            "When apps are left at 8 pm",
+            tr(R.string.sys_remind_turn_on_title),
+            tr(R.string.sys_remind_turn_on_why),
             notify.tap,
             modifier,
             icon = Lucide.Bell,
-            trailing = { RowPill("Turn on", PillKind.SOFT, touchTarget = false, onClick = notify.tap) },
+            trailing = { RowPill(tr(R.string.sys_remind_turn_on), PillKind.SOFT, touchTarget = false, onClick = notify.tap) },
         )
     } else {
         AskRow(
-            "Reminders are off",
-            "Off in Android settings",
+            tr(R.string.sys_remind_off_title),
+            tr(R.string.sys_remind_off_why),
             notify.tap,
             modifier,
             icon = Lucide.BellOff,
-            trailing = { RowPill("Settings", PillKind.GHOST, touchTarget = false, onClick = notify.tap) },
+            trailing = { RowPill(tr(R.string.sys_remind_settings), PillKind.GHOST, touchTarget = false, onClick = notify.tap) },
         )
     }
 }

@@ -22,6 +22,8 @@ import com.eazyverse.testtrack.TappedNote
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.afterRefusalOf
 import com.eazyverse.testtrack.domain.timeLeft
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiReview
@@ -88,18 +90,7 @@ class FeedbackWatch(
 
         if (!first) {
             ensureChannel(context)
-            waiting.filter { it.id !in seenWaiting }.forEach { review ->
-                post(
-                    context,
-                    "New review of ${review.appName.ifBlank { "your app" }}",
-                    "${review.reviewerName.ifBlank { "A reviewer" }} sent theirs. " +
-                        if (review.isLive) {
-                            "Check it on Google Play. It accepts itself in a few days if you don't."
-                        } else {
-                            "It accepts itself in a day if you don't check it."
-                        },
-                )
-            }
+            waiting.filter { it.id !in seenWaiting }.forEach { review -> post(context, newTitle(review), newBody(review)) }
             waiting.forEach { review ->
                 val until = review.decideBy?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() } ?: return@forEach
                 val left = until - now
@@ -107,42 +98,48 @@ class FeedbackWatch(
                     nowWarned += review.id
                     post(
                         context,
-                        "${review.appName.ifBlank { "Your app" }}'s review accepts itself soon",
-                        "In about ${left / HOUR + 1}h it's accepted and paid. Check it now if anything's wrong.",
+                        about(review, R.string.sys_feedback_soon_title, R.string.sys_feedback_soon_title_yours),
+                        tr(R.string.sys_feedback_soon_body, left / HOUR + 1),
                     )
                 }
             }
             mine.forEach { review ->
                 val before = states[review.id] ?: return@forEach
                 if (before == review.state) return@forEach
-                val app = review.appName.ifBlank { "the app" }
                 when (review.state) {
                     "approved" ->
                         post(
                             context,
-                            "Your review of $app was accepted",
-                            "+${review.reward} tix are yours.",
+                            about(review, R.string.sys_feedback_accepted, R.string.sys_feedback_accepted_unnamed),
+                            trn(R.plurals.sys_feedback_tix_yours, review.reward),
                         )
-                    "disputed" -> post(context, "Your review of $app was refused", refusedBody(review))
-                    "rejected" ->
+                    "disputed" ->
                         post(
                             context,
-                            if (unproven(review)) "Your review of $app wasn't paid" else "The TestTrack team sided with the developer",
-                            if (unproven(review)) "No new screenshot came in time." else "Your review of $app wasn't paid.",
+                            about(review, R.string.sys_feedback_refused, R.string.sys_feedback_refused_unnamed),
+                            refusedBody(review),
                         )
+                    "rejected" ->
+                        if (unproven(review)) {
+                            post(
+                                context,
+                                about(review, R.string.sys_feedback_unpaid, R.string.sys_feedback_unpaid_unnamed),
+                                tr(R.string.sys_feedback_no_screenshot),
+                            )
+                        } else {
+                            post(
+                                context,
+                                tr(R.string.sys_feedback_sided),
+                                about(review, R.string.sys_feedback_unpaid_line, R.string.sys_feedback_unpaid_line_unnamed),
+                            )
+                        }
                     // Only opened, never installed: nothing was started, so nothing to tell.
                     "expired" ->
                         if (before != "claimed") {
                             post(
                                 context,
-                                "Your review of $app ran out",
-                                when {
-                                    // Timing 2 after its first visit: four days from that visit.
-                                    review.timing >= 2 && review.step1DoneAt != null ->
-                                        "It wasn't sent within four days of your first visit, so the slot went back."
-                                    review.isLive -> "It sat unfinished for three days, so the slot went back."
-                                    else -> "It sat unfinished for a day, so the slot went back."
-                                },
+                                about(review, R.string.sys_feedback_ran_out, R.string.sys_feedback_ran_out_unnamed),
+                                ranOutBody(review),
                             )
                         }
                 }
@@ -160,15 +157,47 @@ class FeedbackWatch(
         }
     }
 
+    /** A title or line about [review]'s app, in its own words when the app has no name. */
+    private fun about(
+        review: ApiReview,
+        named: Int,
+        unnamed: Int,
+    ): String = if (review.appName.isBlank()) tr(unnamed) else tr(named, review.appName)
+
+    /** The heading for a review of your app that is new. */
+    private fun newTitle(review: ApiReview) = about(review, R.string.sys_feedback_new_review, R.string.sys_feedback_new_review_yours)
+
+    /** Who sent the new review, and how long the owner has. */
+    private fun newBody(review: ApiReview): String {
+        val who =
+            if (review.reviewerName.isBlank()) {
+                tr(R.string.sys_feedback_sent_theirs_unnamed)
+            } else {
+                tr(R.string.sys_feedback_sent_theirs, review.reviewerName)
+            }
+        val next = if (review.isLive) R.string.sys_feedback_check_on_play else R.string.sys_feedback_accepts_in_day
+        return tr(R.string.common_join_sentences, who, tr(next))
+    }
+
+    /** Why the slot of a review that ran out went back. */
+    private fun ranOutBody(review: ApiReview): String =
+        when {
+            // Timing 2 after its first visit: four days from that visit.
+            review.timing >= 2 && review.step1DoneAt != null -> tr(R.string.sys_feedback_ran_out_visit)
+            review.isLive -> tr(R.string.sys_feedback_ran_out_three_days)
+            else -> tr(R.string.sys_feedback_ran_out_day)
+        }
+
     /** How long they have to answer a refusal, or that it is already with the team. */
     private fun refusedBody(review: ApiReview): String {
         val now = Instant.now()
         return when (val after = afterRefusalOf(review.state, review.repliedAt != null, review.answerUntil, now)) {
             is AfterRefusal.Answering -> {
                 val left = after.until?.let { timeLeft(it.toEpochMilli(), now.toEpochMilli()) }
-                (if (left != null) "You have $left to answer." else "You can answer once.") + " Then the TestTrack team decides."
+                val answer = if (left != null) tr(R.string.sys_feedback_answer_left, left) else tr(R.string.sys_feedback_answer_once)
+                tr(R.string.common_join_sentences, answer, tr(R.string.sys_feedback_then_team))
             }
-            else -> "The TestTrack team is deciding."
+            else -> tr(R.string.sys_feedback_team_deciding)
         }
     }
 
@@ -247,8 +276,8 @@ class FeedbackWatch(
             val manager = context.getSystemService(NotificationManager::class.java) ?: return
             // Made again on a phone that has it, this only updates the description.
             manager.createNotificationChannel(
-                NotificationChannel(CHANNEL, "Feedback", NotificationManager.IMPORTANCE_DEFAULT).apply {
-                    description = "Reviews to check, and your reviews accepted or refused."
+                NotificationChannel(CHANNEL, tr(R.string.sys_feedback_channel), NotificationManager.IMPORTANCE_DEFAULT).apply {
+                    description = tr(R.string.sys_feedback_channel_about)
                 },
             )
         }

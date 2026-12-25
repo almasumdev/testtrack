@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Column
@@ -36,6 +37,7 @@ import androidx.core.view.WindowCompat
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.TextStyles.HintStyle
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -47,17 +49,19 @@ import com.eazyverse.testtrack.ui.theme.Tt
 
 /** One step of adding the testers group in Play Console, and its picture. */
 internal class PlayStep(
-    val text: String,
+    @param:StringRes private val textRes: Int,
     @param:DrawableRes val picture: Int,
-)
+) {
+    val text: String get() = tr(textRes)
+}
 
 /** The four steps, in order. The pictures keep these names when they are replaced. */
 internal val PlaySteps =
     listOf(
-        PlayStep("Open Closed testing in Play Console", R.drawable.play_step1),
-        PlayStep("Open your track, then its Testers tab", R.drawable.play_step2),
-        PlayStep("Pick Google Groups, paste the address and save", R.drawable.play_step3),
-        PlayStep("Roll out a release to that track", R.drawable.play_step4),
+        PlayStep(R.string.sys_howto_step_open, R.drawable.play_step1),
+        PlayStep(R.string.sys_howto_step_track, R.drawable.play_step2),
+        PlayStep(R.string.sys_howto_step_paste, R.drawable.play_step3),
+        PlayStep(R.string.sys_howto_step_rollout, R.drawable.play_step4),
     )
 
 /**
@@ -80,7 +84,7 @@ internal fun GroupHowToDialog(
         DialogSystemBars(t.isDark)
         val scroll = rememberScrollState()
         Column(Modifier.fillMaxSize().background(t.bg).safeDrawingPadding()) {
-            PageBar("Add the testers group", onDismiss, close = true)
+            PageBar(tr(R.string.sys_howto_title), onDismiss, close = true)
             Column(
                 Modifier
                     .weight(1f)
@@ -96,7 +100,7 @@ internal fun GroupHowToDialog(
                     StepPicture(step) { hintSeen = true }
                     if (index == 0 && !hintSeen) {
                         Spacer(Modifier.height(8.dp))
-                        Text("Pinch or double-tap to zoom", style = HintStyle, color = t.text3)
+                        Text(tr(R.string.sys_howto_zoom), style = HintStyle, color = t.text3)
                     }
                 }
                 Spacer(Modifier.height(28.dp))
