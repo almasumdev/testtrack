@@ -344,3 +344,16 @@ The full description stays the same everywhere this round.
   - line 48: يمكنك قبولها أو رفضها. وإذا اعترض المختبر على الرفض، يحسم فريق TestTrack الأمر.
   - line 61: مرة واحدة كل يوم
   - line 64: قرار منح إذن الإصدار العلني يعود إلى Google Play.
+
+### Same change for pt-BR, id, es-419, fr, ru and bn (app 2.8.7, 12 languages)
+
+When 2.8.7 or later is public, and not before, in store/listing:
+
+- Every language: take out the line saying the app is only in English, and give buttons and tabs the names the app shows
+  ("Open all": pt "Abrir todos", es "Abrir todas", fr "Tout ouvrir", ru "Открыть все"; "Record": pt and es
+  "Histórico" / "Historial", ru "Архив"). The words are in docs/glossary-<lang>.md.
+- pt-BR and es-419: "nossa equipe" / "nuestro equipo" settles a dispute reads as the user's crew. Say "a moderação do
+  TestTrack" and "TestTrack". ru: "наша команда" becomes "поддержка TestTrack".
+- es-419: "foto" is "captura", "acceso de uso" is "acceso a datos de uso", the nightly round is "recorrido".
+- pt-BR: "captura de tela" is "print". fr: "photo" is "capture".
+- ru: the nightly round is "прогон", and "ночь" is "день". bn: "সদস্যরা" is "মেম্বার", "মাঝরাতে" is "রাত 12টা".
