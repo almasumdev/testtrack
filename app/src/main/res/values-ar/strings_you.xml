@@ -131,6 +131,8 @@
     <string name="you_theme_system">النظام</string>
     <string name="you_theme_light">فاتح</string>
     <string name="you_theme_dark">داكن</string>
+    <string name="you_language_title">اللغة</string>
+    <string name="you_language_phone">لغة الهاتف</string>
     <string name="you_group_title">مجموعة Google</string>
     <string name="you_group_joined_line">يمكن لأصحاب التطبيقات إضافتك للاختبار</string>
     <string name="you_group_join_line">انضم إليها ليتمكن أصحاب التطبيقات من إضافتك</string>

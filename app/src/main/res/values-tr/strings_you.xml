@@ -110,6 +110,8 @@
     <string name="you_theme_system">Sistem</string>
     <string name="you_theme_light">Açık</string>
     <string name="you_theme_dark">Koyu</string>
+    <string name="you_language_title">Dil</string>
+    <string name="you_language_phone">Telefonun dili</string>
     <string name="you_group_title">Testçi grubu</string>
     <string name="you_group_joined_line">Uygulama sahipleri seni teste ekleyebilir</string>
     <string name="you_group_join_line">Sahipler seni ekleyebilsin diye katıl</string>

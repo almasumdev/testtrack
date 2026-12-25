@@ -100,6 +100,8 @@
     <string name="you_theme_system">Hệ thống</string>
     <string name="you_theme_light">Sáng</string>
     <string name="you_theme_dark">Tối</string>
+    <string name="you_language_title">Ngôn ngữ</string>
+    <string name="you_language_phone">Ngôn ngữ điện thoại</string>
     <string name="you_group_title">Google Group tester</string>
     <string name="you_group_joined_line">Chủ app thêm được bạn vào đợt test</string>
     <string name="you_group_join_line">Tham gia để chủ app thêm được bạn</string>

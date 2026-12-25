@@ -102,6 +102,8 @@
     <string name="you_theme_system">시스템</string>
     <string name="you_theme_light">밝게</string>
     <string name="you_theme_dark">어둡게</string>
+    <string name="you_language_title">언어</string>
+    <string name="you_language_phone">휴대전화 언어</string>
     <string name="you_group_title">테스터 그룹</string>
     <string name="you_group_joined_line">앱 개발자가 나를 테스트에 추가할 수 있어요</string>
     <string name="you_group_join_line">가입하면 테스트에 추가될 수 있어요</string>

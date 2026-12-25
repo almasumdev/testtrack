@@ -101,6 +101,8 @@
     <string name="you_theme_system">システム</string>
     <string name="you_theme_light">ライト</string>
     <string name="you_theme_dark">ダーク</string>
+    <string name="you_language_title">言語</string>
+    <string name="you_language_phone">スマートフォンの言語</string>
     <string name="you_group_title">テスターグループ</string>
     <string name="you_group_joined_line">開発者があなたをテストに追加できます</string>
     <string name="you_group_join_line">参加すると開発者が追加できます</string>
