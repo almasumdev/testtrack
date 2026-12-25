@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.EnglishWords
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -7,6 +8,8 @@ import org.junit.Test
 
 /** The About page's community block says only what its links hold, and its stars go where the studio's rule says. */
 class CommunityLinksTest {
+    private val words = EnglishWords()
+
     private fun link(use: String) =
         CommunityLink(null, null, "", "https://example.com", use, useFirst = use.replaceFirstChar(Char::uppercase))
 

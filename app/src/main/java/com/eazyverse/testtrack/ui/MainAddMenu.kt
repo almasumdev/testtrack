@@ -53,6 +53,8 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.SquarePlus
 import com.composables.icons.lucide.Users
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** Three small actions grow out of the centre button, above the bar rather than in a sheet. */
@@ -101,7 +103,7 @@ internal fun MainAddMenu(
                 .clickable(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
-                    onClickLabel = "Close Add menu",
+                    onClickLabel = tr(R.string.you_add_menu_close),
                     onClick = onDismiss,
                 ),
         )
@@ -129,7 +131,7 @@ internal fun MainAddMenu(
                 .fillMaxWidth()
                 .padding(horizontal = Gutter)
                 .semantics {
-                    paneTitle = "Add"
+                    paneTitle = tr(R.string.you_add_menu_title)
                     isTraversalGroup = true
                 },
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -137,9 +139,9 @@ internal fun MainAddMenu(
         ) {
             val actions =
                 listOf(
-                    Triple(Lucide.MessageSquare, "Feedback", onAsk),
-                    Triple(Lucide.SquarePlus, "Add app", onAddApp),
-                    Triple(Lucide.Users, "Take seat", onTakeSeat),
+                    Triple(Lucide.MessageSquare, tr(R.string.you_add_feedback), onAsk),
+                    Triple(Lucide.SquarePlus, tr(R.string.you_add_app), onAddApp),
+                    Triple(Lucide.Users, tr(R.string.you_add_take_seat), onTakeSeat),
                 )
             actions.forEachIndexed { index, (icon, label, action) ->
                 MainAddAction(
@@ -147,9 +149,9 @@ internal fun MainAddMenu(
                     label = label,
                     description =
                         when (index) {
-                            0 -> "Ask for feedback"
-                            1 -> "Add an app"
-                            else -> "Take a seat"
+                            0 -> tr(R.string.you_add_feedback_description)
+                            1 -> tr(R.string.you_add_app_description)
+                            else -> tr(R.string.you_add_take_seat_description)
                         },
                     enabled = visible && pending == null,
                     onClick = { choose(action) },

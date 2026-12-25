@@ -20,6 +20,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.Density
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
 import com.eazyverse.testtrack.domain.inviteRow
 import com.eazyverse.testtrack.net.ApiProfile
@@ -58,6 +59,8 @@ private const val SMALL = "w320dp-h4000dp-port-xxhdpi"
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [Phone.SDK], qualifiers = NORMAL, application = Application::class)
 class YouShotsTest {
+    private val words = EnglishWords()
+
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

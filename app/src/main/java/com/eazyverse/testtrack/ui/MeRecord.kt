@@ -39,7 +39,9 @@ import com.composables.icons.lucide.Smartphone
 import com.composables.icons.lucide.Star
 import com.composables.icons.lucide.Trophy
 import com.composables.icons.lucide.Users
-import com.eazyverse.testtrack.domain.pluralOf
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -72,26 +74,25 @@ internal fun RecordGrid(
         StatPair {
             StatCard(
                 Lucide.Trophy,
-                if (ranked) "#$place" else "New",
-                if (ranked) "Rank" else "Not ranked yet",
+                if (ranked) "#$place" else tr(R.string.you_record_new),
+                tr(if (ranked) R.string.you_record_rank else R.string.you_record_not_ranked),
                 tint = t.gold,
-                onClick = { Snacks.info("Ranks are coming back in a later update.") },
+                onClick = { Snacks.info(tr(R.string.you_record_ranks_later)) },
                 chevron = false,
             )
-            StatCard(Lucide.Star, "$points", "Points")
+            StatCard(Lucide.Star, "$points", tr(R.string.you_record_points))
         }
         StatPair {
-            StatCard(Lucide.Smartphone, "$opens", "${pluralOf(opens, "App")} opened")
-            StatCard(Lucide.MessageSquareText, "$reviews", "${pluralOf(reviews, "Review")} accepted")
+            StatCard(Lucide.Smartphone, "$opens", trn(R.plurals.you_record_apps_opened, opens))
+            StatCard(Lucide.MessageSquareText, "$reviews", trn(R.plurals.you_record_reviews_accepted, reviews))
         }
         StatPair {
-            StatCard(Lucide.Users, "$crewsRunning", "${pluralOf(crewsRunning, "Crew")} running")
-            StatCard(Lucide.Moon, "${CrewRules.nightly(crewsFilled)}", "Apps a night")
+            StatCard(Lucide.Users, "$crewsRunning", trn(R.plurals.you_record_crews_running, crewsRunning))
+            StatCard(Lucide.Moon, "${CrewRules.nightly(crewsFilled)}", tr(R.string.you_record_apps_a_night))
         }
         if (!ranked) {
             Text(
-                "Open the apps in your crew, or get a review accepted in Circle, and this starts " +
-                    "counting.",
+                tr(R.string.you_record_empty),
                 Modifier.padding(top = 4.dp, start = 2.dp),
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.5.sp),
                 color = t.text3,
@@ -108,20 +109,20 @@ internal fun RecordGrid(
 internal fun RecordGridLoading() {
     val t = Tt.colors
     Column(
-        Modifier.semantics(mergeDescendants = true) { contentDescription = "Loading your record" },
+        Modifier.semantics(mergeDescendants = true) { contentDescription = tr(R.string.you_record_loading) },
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         StatPair {
-            StatCard(Lucide.Trophy, null, "Rank", tint = t.gold)
-            StatCard(Lucide.Star, null, "Points")
+            StatCard(Lucide.Trophy, null, tr(R.string.you_record_rank), tint = t.gold)
+            StatCard(Lucide.Star, null, tr(R.string.you_record_points))
         }
         StatPair {
-            StatCard(Lucide.Smartphone, null, "Apps opened")
-            StatCard(Lucide.MessageSquareText, null, "Reviews accepted")
+            StatCard(Lucide.Smartphone, null, tr(R.string.you_record_apps_opened_loading))
+            StatCard(Lucide.MessageSquareText, null, tr(R.string.you_record_reviews_accepted_loading))
         }
         StatPair {
-            StatCard(Lucide.Users, null, "Crews running")
-            StatCard(Lucide.Moon, null, "Apps a night")
+            StatCard(Lucide.Users, null, tr(R.string.you_record_crews_running_loading))
+            StatCard(Lucide.Moon, null, tr(R.string.you_record_apps_a_night))
         }
     }
 }
@@ -178,7 +179,7 @@ private fun RowScope.StatCard(
         }
         if (chevron) {
             Spacer(Modifier.width(4.dp))
-            Icon(Lucide.ChevronRight, "Open", Modifier.size(18.dp), tint = t.text4)
+            Icon(Lucide.ChevronRight, tr(R.string.common_open), Modifier.size(18.dp), tint = t.text4)
         }
     }
 }

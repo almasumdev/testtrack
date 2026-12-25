@@ -53,6 +53,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.launch
 
@@ -238,8 +241,15 @@ private fun Segment(
                 role = Role.Tab,
                 onClick = onSelect,
             ).semantics {
-                val said = listOfNotNull(label, "$count waiting".takeIf { count > 0 }, "new chat".takeIf { dot })
-                if (said.size > 1) contentDescription = said.joinToString(", ")
+                val said =
+                    listOfNotNull(
+                        label,
+                        if (count > 0) trn(R.plurals.you_segment_waiting, count) else null,
+                        if (dot) tr(R.string.you_segment_new_chat) else null,
+                    )
+                if (said.size > 1) {
+                    contentDescription = said.reduce { all, next -> tr(R.string.common_list_sep, all, next) }
+                }
             },
         contentAlignment = Alignment.Center,
     ) {

@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.composables.icons.lucide.Globe
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 
 /**
  * One link in the About page's community grid. A brand mark is a [logo] drawable that keeps its own
@@ -25,36 +26,85 @@ data class CommunityLink(
     val tintWithInk: Boolean = false,
 )
 
-/** Every group's use, so two groups are said once. */
-private const val ASK = "ask other members"
-private const val ASK_FIRST = "Ask other members"
+/* Each link is made when asked for, so its words are the current language's. */
 
-private val WHATSAPP_GROUP_LINK =
-    CommunityLink(R.drawable.ic_brand_whatsapp, null, "WhatsApp group", WHATSAPP_GROUP, ASK, ASK_FIRST)
-private val WHATSAPP_CHANNEL_LINK =
-    CommunityLink(
-        R.drawable.ic_brand_whatsapp_channel,
-        null,
-        "WhatsApp channel",
-        WHATSAPP_CHANNEL,
-        "get news from the channel",
-        "Get news from the channel",
-    )
-private val TELEGRAM_LINK = CommunityLink(R.drawable.ic_brand_telegram, null, "Telegram", TELEGRAM_GROUP, ASK, ASK_FIRST)
-private val WEBSITE_LINK = CommunityLink(null, Lucide.Globe, "Website", APP_SITE, "visit the website", "Visit the website")
-private val GITHUB_LINK =
-    CommunityLink(R.drawable.ic_brand_github, null, "GitHub", SOURCE_REPO, "read the code", "Read the code", tintWithInk = true)
-private val YOUTUBE_LINK =
-    CommunityLink(R.drawable.ic_brand_youtube, null, "YouTube", YOUTUBE, "watch the videos", "Watch the videos")
+/** Every group's use, so two groups are said once. */
+private val askUse get() = tr(R.string.you_community_use_ask)
+private val askUseFirst get() = tr(R.string.you_community_use_ask_first)
+
+private val whatsappGroupLink
+    get() =
+        CommunityLink(
+            R.drawable.ic_brand_whatsapp,
+            null,
+            tr(R.string.you_community_whatsapp_group),
+            WHATSAPP_GROUP,
+            askUse,
+            askUseFirst,
+        )
+private val whatsappChannelLink
+    get() =
+        CommunityLink(
+            R.drawable.ic_brand_whatsapp_channel,
+            null,
+            tr(R.string.you_community_whatsapp_channel),
+            WHATSAPP_CHANNEL,
+            tr(R.string.you_community_use_news),
+            tr(R.string.you_community_use_news_first),
+        )
+private val telegramLink
+    get() = CommunityLink(R.drawable.ic_brand_telegram, null, "Telegram", TELEGRAM_GROUP, askUse, askUseFirst)
+private val websiteLink
+    get() =
+        CommunityLink(
+            null,
+            Lucide.Globe,
+            tr(R.string.you_community_website),
+            APP_SITE,
+            tr(R.string.you_community_use_visit),
+            tr(R.string.you_community_use_visit_first),
+        )
+private val githubLink
+    get() =
+        CommunityLink(
+            R.drawable.ic_brand_github,
+            null,
+            "GitHub",
+            SOURCE_REPO,
+            tr(R.string.you_community_use_code),
+            tr(R.string.you_community_use_code_first),
+            tintWithInk = true,
+        )
+private val youtubeLink
+    get() =
+        CommunityLink(
+            R.drawable.ic_brand_youtube,
+            null,
+            "YouTube",
+            YOUTUBE,
+            tr(R.string.you_community_use_videos),
+            tr(R.string.you_community_use_videos_first),
+        )
 
 /** Defined, but not in [COMMUNITY] yet. */
-internal val FACEBOOK_LINK =
-    CommunityLink(R.drawable.ic_brand_facebook, null, "Facebook group", FACEBOOK_GROUP, ASK, ASK_FIRST)
+@Suppress("ktlint:standard:property-naming")
+internal val FACEBOOK_LINK: CommunityLink
+    get() =
+        CommunityLink(
+            R.drawable.ic_brand_facebook,
+            null,
+            tr(R.string.you_community_facebook_group),
+            FACEBOOK_GROUP,
+            askUse,
+            askUseFirst,
+        )
 
 /** The grid's links, in order. A link with no address yet is left out. */
-internal val COMMUNITY: List<CommunityLink> =
-    listOf(WHATSAPP_GROUP_LINK, WHATSAPP_CHANNEL_LINK, TELEGRAM_LINK, WEBSITE_LINK, GITHUB_LINK, YOUTUBE_LINK)
-        .filter { it.url.isNotBlank() }
+@Suppress("ktlint:standard:property-naming")
+internal val COMMUNITY: List<CommunityLink>
+    get() =
+        listOf(whatsappGroupLink, whatsappChannelLink, telegramLink, websiteLink, githubLink, youtubeLink)
+            .filter { it.url.isNotBlank() }
 
 /**
  * The line above the grid, made from the [links] shown, so it never promises one that is not there:
@@ -63,6 +113,15 @@ internal val COMMUNITY: List<CommunityLink> =
 internal fun communityLine(links: List<CommunityLink>): String {
     val told = links.distinctBy { it.use }
     val uses = told.mapIndexed { i, link -> if (i == 0) link.useFirst else link.use }
-    val said = if (uses.size < 3) uses.joinToString(" or ") else uses.dropLast(1).joinToString(", ") + ", or " + uses.last()
-    return "$said."
+    return when (uses.size) {
+        0 -> ""
+        1 -> tr(R.string.you_community_line_one, uses[0])
+        2 -> tr(R.string.you_community_line_two, uses[0], uses[1])
+        else ->
+            tr(
+                R.string.you_community_line_more,
+                uses.dropLast(1).reduce { said, next -> tr(R.string.common_list_sep, said, next) },
+                uses.last(),
+            )
+    }
 }

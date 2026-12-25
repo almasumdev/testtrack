@@ -11,6 +11,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import mkit.ui.AboutApp
@@ -42,13 +43,11 @@ fun AboutScreen(onBack: () -> Unit) {
                 // The launcher's own art with its transparent safe-zone margin cropped off, so the art is
                 // what gets measured. Its colours read on both grounds, so it needs no tile.
                 mark = painterResource(R.drawable.testtrack_mark),
-                line =
-                    "Open each other's apps for fourteen days to get through Play's closed testing, and trade " +
-                        "real feedback for tix.",
+                line = tr(R.string.you_about_line),
             ),
         rating =
             AboutRating(
-                question = "Enjoying TestTrack?",
+                question = tr(R.string.you_rating_question),
                 onRated = { stars ->
                     if (ratingOpensPlay(stars, canMail(context))) {
                         ReviewMoment.markRated(context)
@@ -61,16 +60,14 @@ fun AboutScreen(onBack: () -> Unit) {
         studio =
             AboutStudio(
                 makerName = "Nurullah Al-Masum",
-                makerRole = "Mobile app developer at EazyVerse Studio",
+                makerRole = tr(R.string.you_about_maker_role),
                 photo = painterResource(R.drawable.dev_masum),
-                ask =
-                    "We design and build mobile apps, for Android and iOS. TestTrack is one of ours, and there " +
-                        "are more on Google Play. If you have one in mind, tell us about it.",
-                startProject = "Start a project",
+                ask = tr(R.string.you_about_studio_pitch),
+                startProject = tr(R.string.you_about_start_project),
                 onStartProject = { mail(context, "A project, from TestTrack") },
                 website = "eazyverse.com",
                 onWebsite = { openUrl(context, STUDIO_SITE) },
-                moreApps = "More apps on Google Play",
+                moreApps = tr(R.string.you_about_more_apps),
                 onMoreApps = { openDeveloperPage(context) },
                 playMark = painterResource(R.drawable.ic_google_play),
                 onMaker = { openUrl(context, PORTFOLIO) },
@@ -81,13 +78,13 @@ fun AboutScreen(onBack: () -> Unit) {
                     listOf(
                         // TestTrack's own policy, not the studio's: this app has accounts and keeps data
                         // the studio's general page does not describe.
-                        "Privacy" to { openUrl(context, APP_PRIVACY) },
-                        "Terms" to { openUrl(context, STUDIO_TERMS) },
+                        tr(R.string.you_about_privacy) to { openUrl(context, APP_PRIVACY) },
+                        tr(R.string.you_about_terms) to { openUrl(context, STUDIO_TERMS) },
                     ),
                 // The year comes from the clock, so it cannot rot.
                 note = "© ${Calendar.getInstance().get(Calendar.YEAR)} EazyVerse Studio",
             ),
-        title = "About",
+        title = tr(R.string.you_about_title),
         onBack = onBack,
         extra = if (COMMUNITY.isEmpty()) null else ({ CommunityBlock(COMMUNITY) }),
     )

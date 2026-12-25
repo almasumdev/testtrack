@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Crown
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 
@@ -205,7 +207,7 @@ fun Points(
         )
         Spacer(Modifier.width(3.dp))
         Text(
-            "pts",
+            tr(R.string.you_ranks_points_unit),
             Modifier.alignByBaseline(),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Medium,
@@ -231,7 +233,7 @@ fun RanksLoading() {
                 MaterialTheme.typography.bodySmall.lineHeight
                     .toDp() + 1.dp
         }
-    Column(Modifier.fillMaxSize().semantics(mergeDescendants = true) { contentDescription = "Loading the board" }) {
+    Column(Modifier.fillMaxSize().semantics(mergeDescendants = true) { contentDescription = tr(R.string.you_ranks_loading) }) {
         Box(Modifier.padding(start = Gutter, end = Gutter, top = 4.dp, bottom = 8.dp)) {
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.Bottom) {
                 LoadingStep(2, Medal.silver, seat = 62.dp, face = 54.dp)
@@ -242,7 +244,7 @@ fun RanksLoading() {
             }
         }
         Spacer(Modifier.height(4.dp))
-        CrewHeading("Standings")
+        CrewHeading(tr(R.string.you_ranks_standings))
         val t = Tt.colors
         repeat(SKELETON_ROWS) { i ->
             val shape =

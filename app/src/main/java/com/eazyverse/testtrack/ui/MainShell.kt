@@ -41,7 +41,9 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.User
 import com.composables.icons.lucide.Users
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.Session
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.HudViewModel
@@ -65,13 +67,16 @@ import kotlinx.coroutines.flow.first
  * which is the whole community and which is your own fourteen.
  */
 enum class MainTab(
-    val label: String,
+    private val labelRes: Int,
     val icon: ImageVector,
 ) {
-    CIRCLE("Circle", Lucide.MessageSquare),
-    GROUPS("Crew", Lucide.Users),
-    APPS("My apps", Lucide.LayoutGrid),
-    PROFILE("You", Lucide.User),
+    CIRCLE(R.string.you_tab_circle, Lucide.MessageSquare),
+    GROUPS(R.string.you_tab_crew, Lucide.Users),
+    APPS(R.string.you_tab_apps, Lucide.LayoutGrid),
+    PROFILE(R.string.you_tab_you, Lucide.User),
+    ;
+
+    val label: String get() = tr(labelRes)
 }
 
 /**
@@ -185,7 +190,7 @@ fun MainShell(
     BackHandler(enabled = tab == MainTab.CIRCLE && !leaving) { leaving = true }
     LaunchedEffect(leaving) {
         if (!leaving) return@LaunchedEffect
-        Snacks.show(Snack("Press back again to leave TestTrack.", key = LEAVE_KEY, millis = LEAVE_WINDOW_MS))
+        Snacks.show(Snack(tr(R.string.you_back_again_to_leave), key = LEAVE_KEY, millis = LEAVE_WINDOW_MS))
         try {
             delay(LEAVE_WINDOW_MS)
             leaving = false

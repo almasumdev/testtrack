@@ -8,3 +8,25 @@ domain/EmulatorSigns.kt | * | names of emulator hardware, sent to the team
 viewmodel/VisitDockWindow.kt | Sign-in | the clipboard entry's own name, never shown
 * | TestTrack | the brand name, the same in every language
 domain/Words.kt | Words not installed | exception text nobody sees
+ui/AboutScreen.kt | Nurullah Al-Masum | a person's name
+ui/AboutScreen.kt | © ${Calendar.getInstance().get(Calendar.YEAR)} EazyVerse Studio | the year and the studio's name
+ui/AboutScreen.kt | A project, from TestTrack | the subject of a mail the studio reads and sorts by
+ui/AboutScreen.kt | Light | a preview's name, only the IDE shows it
+ui/AboutScreen.kt | Dark | a preview's name, only the IDE shows it
+ui/AboutScreen.kt | Text 1.5 | a preview's name, only the IDE shows it
+ui/CommunityLinks.kt | Telegram | a brand name
+ui/CommunityLinks.kt | GitHub | a brand name
+ui/CommunityLinks.kt | YouTube | a brand name
+ui/InvitesPage.kt | tix | our own credit's name, the same in every language
+ui/MeScreen.kt | Sam Taylor | sample data of a preview
+ui/MeScreen.kt | Asia/Dhaka | sample data of a preview
+ui/MeScreen.kt | You, 360dp | a preview's name, only the IDE shows it
+ui/MeScreen.kt | You, needs you, font 1.5 | a preview's name, only the IDE shows it
+ui/MeScreen.kt | You, dark, signed out | a preview's name, only the IDE shows it
+ui/MeSettings.kt | testersGroup | an animation's label for the tools, never shown
+ui/MeSettings.kt | notifications | an animation's label for the tools, never shown
+ui/CommonDialogs.kt | A dialog needs a title or a lead | exception text nobody sees
+ui/StudioLinks.kt | TestTrack ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})\n | support mail body, read by the team
+ui/StudioLinks.kt | Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n | support mail body, read by the team
+ui/StudioLinks.kt | \nRating tapped: $it/5 | support mail body, read by the team
+ui/StudioLinks.kt | TestTrack feedback | the subject of a mail the team reads and sorts by

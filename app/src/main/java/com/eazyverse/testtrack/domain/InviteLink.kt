@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.R
 import java.net.URLDecoder
 import java.net.URLEncoder
 
@@ -67,11 +68,9 @@ private fun decodeOnce(text: String): String? =
 fun inviteShareText(
     link: String,
     rewardNew: Int?,
-): String {
-    val intro = "I use TestTrack to run Google Play closed tests with other developers."
-    return if (rewardNew != null) {
-        "$intro Join with my link and you get $rewardNew tix when your first crew finishes: $link"
+): String =
+    if (rewardNew != null) {
+        tr(R.string.you_invite_text_reward, trn(R.plurals.common_tix, rewardNew), link)
     } else {
-        "$intro Get it here: $link"
+        tr(R.string.you_invite_text_plain, link)
     }
-}

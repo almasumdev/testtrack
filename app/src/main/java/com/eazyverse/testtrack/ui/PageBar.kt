@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.X
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import mkit.ui.TapBox
 
@@ -112,7 +113,7 @@ fun PageBar(
         contents =
             listOf(
                 {
-                    BarButton(if (close) "Close" else "Back", onBack, Modifier.padding(start = BarStart)) {
+                    BarButton(tr(if (close) R.string.common_close else R.string.common_back), onBack, Modifier.padding(start = BarStart)) {
                         if (close) {
                             Icon(Lucide.X, null, Modifier.size(BarGlyph), tint = t.text)
                         } else {

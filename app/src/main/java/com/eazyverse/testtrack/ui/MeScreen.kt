@@ -48,6 +48,7 @@ import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.Config
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.dateFormat
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.ApiProfile
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -149,9 +150,9 @@ internal fun MeScreen(
     if (editing) EditProfile(vm, onClose = { editing = false })
     if (signingOut) {
         Ask(
-            title = "Sign out?",
-            body = "Your crews, reviews and tix stay on your account.",
-            confirm = "Sign out",
+            title = tr(R.string.you_sign_out_title),
+            body = tr(R.string.you_sign_out_body),
+            confirm = tr(R.string.you_action_sign_out),
             destructive = true,
             onConfirm = {
                 signingOut = false
@@ -207,20 +208,20 @@ internal fun MeBody(
                     item(key = "sign-in") {
                         RobotState(
                             Prop.Lock,
-                            "Sign in to see your profile",
-                            "Your points, your place on the board and every app you have opened, kept for you.",
-                            action = "Sign in",
+                            tr(R.string.you_signed_out_title),
+                            tr(R.string.you_signed_out_body),
+                            action = tr(R.string.you_action_sign_in),
                             onAction = onSignIn,
                             fill = false,
                         )
                     }
                 // The robot, like every other tab that could not load.
-                unreached -> item(key = "offline") { RobotOffline("Your record didn't load", onRetry = onRetry, fill = false) }
+                unreached -> item(key = "offline") { RobotOffline(tr(R.string.you_record_failed), onRetry = onRetry, fill = false) }
                 else -> {
                     item(key = "who") { LoadSwap(shown == null) { if (it) WhoLoading() else shown?.let { p -> Who(p, actions.onEdit) } } }
                     item(key = "record") {
                         Column {
-                            KitHeading("Your record")
+                            KitHeading(tr(R.string.you_record_heading))
                             LoadSwap(shown == null) { waiting ->
                                 if (waiting || shown == null) return@LoadSwap RecordGridLoading()
                                 RecordGrid(
@@ -264,7 +265,7 @@ private fun Who(
                 Modifier
                     .size(FaceSize)
                     .clip(CircleShape)
-                    .clickableRole("Edit profile", onEdit)
+                    .clickableRole(tr(R.string.you_edit_profile), onEdit)
                     .background(t.glass)
                     .border(1.dp, t.glassBorder, CircleShape)
                     .padding(3.dp),
@@ -288,7 +289,7 @@ private fun Who(
                     .background(t.accent),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Lucide.Pencil, "Edit profile", Modifier.size(10.dp), tint = t.onAccent)
+                Icon(Lucide.Pencil, tr(R.string.you_edit_profile), Modifier.size(10.dp), tint = t.onAccent)
             }
         }
         Spacer(Modifier.width(WhoGap))
@@ -327,7 +328,7 @@ internal val WhoGap = 14.dp
 /** "Since Sep 2026", from the server's timestamp, or null if it cannot be read. */
 private fun memberSince(joinedAt: String): String? =
     runCatching {
-        "Since " + OffsetDateTime.parse(joinedAt).format(dateFormat(R.string.common_date_month_year))
+        tr(R.string.you_member_since, OffsetDateTime.parse(joinedAt).format(dateFormat(R.string.common_date_month_year)))
     }.getOrNull()
 
 /** "Dhaka time", from the account's zone id, which is when its testing nights fall. */
@@ -336,7 +337,7 @@ private fun localTime(zone: String): String? =
         .substringAfterLast('/')
         .replace('_', ' ')
         .takeIf { it.isNotBlank() && zone.contains('/') }
-        ?.let { "$it time" }
+        ?.let { tr(R.string.you_local_time, it) }
 
 /** The space over and under each heading on the You page. */
 internal val MeHeadingTop = 22.dp

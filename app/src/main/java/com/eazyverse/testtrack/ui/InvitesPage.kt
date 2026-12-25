@@ -39,10 +39,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.UserPlus
 import com.composables.icons.lucide.UserX
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.InviteStatus
 import com.eazyverse.testtrack.domain.InvitedPerson
 import com.eazyverse.testtrack.domain.invitedMarked
 import com.eazyverse.testtrack.domain.shortDate
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.InviteViewModel
 import com.eazyverse.testtrack.viewmodel.InvitesViewModel
@@ -104,12 +106,12 @@ fun InvitesBody(
     Scaffold(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        topBar = { PageBar("Invite a developer", onBack) },
+        topBar = { PageBar(tr(R.string.you_invite_title), onBack) },
     ) { padding ->
         val page = Modifier.fillMaxSize().padding(padding)
         val navBar = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         if (people == null && failed != null) {
-            Box(page) { RobotOffline("Your invites didn't load", onRetry = onRetry) }
+            Box(page) { RobotOffline(tr(R.string.you_invites_failed), onRetry = onRetry) }
             return@Scaffold
         }
         LazyColumn(
@@ -120,11 +122,11 @@ fun InvitesBody(
             if (earned != null || people == null) item { Figures(earned, invited) }
             item {
                 Spacer(Modifier.height(12.dp))
-                Primary("Share my link", onClick = onShare)
+                Primary(tr(R.string.you_invites_share), onClick = onShare)
             }
             item {
                 SectionHeading(
-                    "People you invited",
+                    tr(R.string.you_invites_people),
                     // The server's total, not the list's size: the list is cut at the newest 50.
                     count = if (people.isNullOrEmpty()) null else invited ?: people.size,
                     top = MeHeadingTop,
@@ -132,14 +134,14 @@ fun InvitesBody(
                 )
             }
             when {
-                people == null -> item { PeopleRowsLoading("Loading your invites", rows = 5) }
+                people == null -> item { PeopleRowsLoading(tr(R.string.you_invites_loading), rows = 5) }
                 people.isEmpty() ->
                     item {
                         CrewCard {
                             RobotState(
                                 Prop.Letter,
-                                "No one yet",
-                                "When a developer signs up with your link, they show up here.",
+                                tr(R.string.you_invites_empty_title),
+                                tr(R.string.you_invites_empty_body),
                                 fill = false,
                                 compact = true,
                                 pad = PaddingValues(0.dp),
@@ -154,7 +156,7 @@ fun InvitesBody(
             if (more) {
                 item {
                     Text(
-                        "Showing your newest 50.",
+                        tr(R.string.you_invites_newest),
                         Modifier.padding(top = 4.dp, start = 2.dp),
                         style = TextStyles.PageLine,
                         color = t.text3,
@@ -162,7 +164,7 @@ fun InvitesBody(
                 }
             }
             if (terms.isNotEmpty()) {
-                item { SectionHeading("How invites pay", top = MeHeadingTop, bottom = MeHeadingBottom) }
+                item { SectionHeading(tr(R.string.you_invites_terms), top = MeHeadingTop, bottom = MeHeadingBottom) }
                 items(terms.size) { i ->
                     Text(
                         terms[i],
@@ -185,9 +187,9 @@ private fun Figures(
     val t = Tt.colors
     CrewCard {
         Row(Modifier.height(IntrinsicSize.Min)) {
-            Figure(earned?.toString(), "tix", "Earned from invites", Modifier.weight(1f))
+            Figure(earned?.toString(), "tix", tr(R.string.you_invites_earned), Modifier.weight(1f))
             Box(Modifier.width(1.dp).fillMaxHeight().background(t.cardLine))
-            Figure(invited?.toString(), null, "Invited", Modifier.weight(1f).padding(start = 16.dp))
+            Figure(invited?.toString(), null, tr(R.string.you_invites_invited), Modifier.weight(1f).padding(start = 16.dp))
         }
     }
 }
@@ -228,7 +230,7 @@ private fun PersonRow(
 ) {
     val t = Tt.colors
     val gone = p.status == InviteStatus.GONE
-    val name = p.name.ifBlank { if (gone) "Deleted account" else "A developer" }
+    val name = p.name.ifBlank { tr(if (gone) R.string.you_invites_deleted_account else R.string.you_invites_no_name) }
     val ink =
         when (p.status) {
             // The accent as ink in both themes: accentInk is near the text colour in light.

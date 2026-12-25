@@ -59,6 +59,8 @@ import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Eye
 import com.composables.icons.lucide.EyeOff
 import com.composables.icons.lucide.Lucide
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.awaitCancellation
 
@@ -305,7 +307,8 @@ internal fun OutlinedField(
                                         ) {
                                             Icon(
                                                 if (shown) Lucide.EyeOff else Lucide.Eye,
-                                                contentDescription = if (shown) "Hide password" else "Show password",
+                                                contentDescription =
+                                                    tr(if (shown) R.string.you_password_hide else R.string.you_password_show),
                                                 modifier = Modifier.size(20.dp),
                                                 tint = t.text4,
                                             )

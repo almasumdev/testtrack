@@ -22,6 +22,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
 import com.eazyverse.testtrack.ui.AboutScreen
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
@@ -50,6 +51,8 @@ private const val ASK = "Tell us what could be better"
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [Phone.SDK], qualifiers = "w360dp-h800dp-port-xxhdpi", application = Application::class)
 class AboutTest {
+    private val words = EnglishWords()
+
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 

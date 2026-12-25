@@ -43,6 +43,8 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.TextStyles.DialogBody
 import com.eazyverse.testtrack.ui.TextStyles.DialogNote
 import com.eazyverse.testtrack.ui.TextStyles.DialogTitle
@@ -85,7 +87,7 @@ fun Ask(
     onConfirm: () -> Unit = {},
     confirmEnabled: Boolean = true,
     busy: Boolean = false,
-    dismiss: String? = "Cancel",
+    dismiss: String? = tr(R.string.common_cancel),
     alt: String? = null,
     onAlt: () -> Unit = {},
     /** The [alt] in the quiet ink, for a way out rather than an answer, such as "Don't ask again". */
@@ -166,7 +168,7 @@ private fun AskTitle(
     val density = LocalDensity.current
     val (width, height) = with(density) { (TitleIcon + TitleIconGap).toSp() to TitleIcon.toSp() }
     // Compose throws on an empty alternate text, and TalkBack reads it before the title.
-    val alt = if (tone == Tone.WARN) "Warning: " else " "
+    val alt = if (tone == Tone.WARN) tr(R.string.you_dialog_warning) else " "
     val text =
         buildAnnotatedString {
             appendInlineContent(ICON_ID, alt)

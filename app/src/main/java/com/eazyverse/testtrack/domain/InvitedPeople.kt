@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.R
 import java.time.Instant
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -67,20 +68,19 @@ fun invitedMarked(
     when (p.status) {
         InviteStatus.WAITING ->
             when (val days = p.deadline?.let { daysLeft(it, now, zone) }) {
-                null -> "[b]Waiting for a crew[/b]"
-                0 -> "[b]Waiting for a crew[/b], last day"
-                1 -> "[b]Waiting for a crew[/b], 1 day left"
-                else -> "[b]Waiting for a crew[/b], $days days left"
+                null -> tr(R.string.you_invited_waiting)
+                0 -> tr(R.string.you_invited_waiting_last_day)
+                else -> trn(R.plurals.you_invited_waiting_days, days)
             }
         InviteStatus.IN_CREW ->
-            p.crewDay?.let { "[b]In a crew[/b], day $it of ${p.crewDays}" } ?: "[b]In a crew[/b]"
-        InviteStatus.PAID -> "[b]Paid[/b]. You got ${p.youGot} tix"
-        InviteStatus.THEM_ONLY -> "[b]Only they got tix[/b]"
-        InviteStatus.NOT_FINISHED -> "[b]Crew didn't finish[/b]"
-        InviteStatus.EXPIRED -> "[b]Expired[/b]. No crew in $startDays days"
-        InviteStatus.NOT_COUNTED -> "[b]Didn't count[/b]. No tix were paid"
-        InviteStatus.GONE -> "[b]Left TestTrack[/b]"
-        InviteStatus.OTHER -> "[b]Joined from your link[/b]"
+            p.crewDay?.let { tr(R.string.you_invited_in_crew_day, it, p.crewDays) } ?: tr(R.string.you_invited_in_crew)
+        InviteStatus.PAID -> tr(R.string.you_invited_paid, trn(R.plurals.common_tix, p.youGot))
+        InviteStatus.THEM_ONLY -> tr(R.string.you_invited_them_only)
+        InviteStatus.NOT_FINISHED -> tr(R.string.you_invited_not_finished)
+        InviteStatus.EXPIRED -> trn(R.plurals.you_invited_expired, startDays)
+        InviteStatus.NOT_COUNTED -> tr(R.string.you_invited_not_counted)
+        InviteStatus.GONE -> tr(R.string.you_invited_gone)
+        InviteStatus.OTHER -> tr(R.string.you_invited_other)
     }
 
 /** [invitedMarked] as it reads, with no marks. */

@@ -38,6 +38,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -100,8 +102,8 @@ fun MeEditDialog(
 
     val choose = rememberImagePicker { uri -> if (uri != null) framing = uri }
     Ask(
-        title = "Edit profile",
-        confirm = if (busy) "Saving" else "Save",
+        title = tr(R.string.you_edit_profile),
+        confirm = tr(if (busy) R.string.you_edit_saving else R.string.you_edit_save),
         confirmEnabled = typed.trim().isNotBlank(),
         busy = busy,
         onConfirm = { onSave(typed, picked) },
@@ -127,10 +129,10 @@ fun MeEditDialog(
         OutlinedField(
             value = typed,
             onValueChange = { typed = it.take(NAME_MAX) },
-            label = "Name",
-            placeholder = "Rafiul",
-            error = if (typed.isNotEmpty() && typed.isBlank()) "That is only spaces." else null,
-            hint = "Shown to everyone. Any name works.",
+            label = tr(R.string.you_edit_name),
+            placeholder = tr(R.string.you_edit_name_example),
+            error = if (typed.isNotEmpty() && typed.isBlank()) tr(R.string.you_edit_name_only_spaces) else null,
+            hint = tr(R.string.you_edit_name_hint),
             maxLength = NAME_MAX,
         )
     }
@@ -190,14 +192,14 @@ private fun PhotoRow(
         Column(Modifier.weight(1f)) {
             Text(
                 when {
-                    saving -> "Saving photo"
-                    picked != null || photo.isNotBlank() -> "Change photo"
-                    else -> "Add a photo"
+                    saving -> tr(R.string.you_edit_saving_photo)
+                    picked != null || photo.isNotBlank() -> tr(R.string.you_edit_change_photo)
+                    else -> tr(R.string.you_edit_add_photo)
                 },
                 style = PhotoLabel,
                 color = if (saving) t.text3 else t.accentInk,
             )
-            Text("From your gallery", Modifier.padding(top = 1.dp), style = PhotoFrom, color = t.text3)
+            Text(tr(R.string.you_edit_from_gallery), Modifier.padding(top = 1.dp), style = PhotoFrom, color = t.text3)
         }
     }
 }

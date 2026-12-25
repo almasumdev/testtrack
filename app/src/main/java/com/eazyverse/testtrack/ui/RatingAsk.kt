@@ -8,6 +8,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import mkit.ui.RatingStars
 
@@ -44,11 +46,11 @@ fun RatingAsk(onClose: () -> Unit) {
 
     if (low == 0) {
         Ask(
-            title = "Enjoying TestTrack?",
-            body = "Rate it on Google Play.",
-            dismiss = "Not now",
+            title = tr(R.string.you_rating_question),
+            body = tr(R.string.you_rating_body),
+            dismiss = tr(R.string.you_action_not_now),
             onDismiss = ::later,
-            alt = "Don't ask again",
+            alt = tr(R.string.you_rating_never),
             onAlt = ::never,
             altQuiet = true,
         ) {
@@ -87,10 +89,10 @@ internal fun FeedbackAsk(
     onSend: () -> Unit,
     onLater: () -> Unit,
 ) = Ask(
-    title = "Tell us what could be better",
-    body = "We read every message.",
-    confirm = "Send feedback",
+    title = tr(R.string.you_feedback_title),
+    body = tr(R.string.you_feedback_body),
+    confirm = tr(R.string.you_action_send_feedback),
     onConfirm = onSend,
-    dismiss = "Not now",
+    dismiss = tr(R.string.you_action_not_now),
     onDismiss = onLater,
 )

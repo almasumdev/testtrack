@@ -58,6 +58,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Plus
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** The bar starts at its top line; lists reserve its entire measured height. */
@@ -157,7 +160,7 @@ fun MainBar(
                                     interactionSource = source,
                                     indication = null,
                                     role = Role.Button,
-                                    onClickLabel = if (addExpanded) "Close Add menu" else "Open Add menu",
+                                    onClickLabel = tr(if (addExpanded) R.string.you_add_menu_close else R.string.you_add_menu_open),
                                     onClick = onAdd,
                                 ),
                             contentAlignment = Alignment.Center,
@@ -174,7 +177,7 @@ fun MainBar(
                             ) {
                                 Icon(
                                     Lucide.Plus,
-                                    if (addExpanded) "Close Add menu" else "Add",
+                                    tr(if (addExpanded) R.string.you_add_menu_close else R.string.you_add_menu_title),
                                     Modifier.size(24.dp).graphicsLayer { rotationZ = rotation },
                                     tint = t.onAccent,
                                 )
@@ -212,7 +215,8 @@ fun MainBar(
                                         }
                                     },
                                 ).semantics(mergeDescendants = true) {
-                                    contentDescription = if (count > 0) "${tab.label}, $count to do" else tab.label
+                                    contentDescription =
+                                        if (count > 0) trn(R.plurals.you_tab_to_do, count, tab.label, count) else tab.label
                                 }.padding(vertical = 6.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -272,7 +276,7 @@ private fun TabIcon(
     Box {
         Icon(
             tab.icon,
-            description?.let { if (count > 0) "$it, $count to do" else it },
+            description?.let { if (count > 0) trn(R.plurals.you_tab_to_do, count, it, count) else it },
             Modifier.size(22.dp),
             tint = tint,
         )

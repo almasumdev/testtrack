@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.domain
 
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.InviteInfo
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -8,6 +9,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class InviteTermsTest {
+    private val words = EnglishWords()
+
     private val row = inviteRow(rewardNew = 50, startDays = 60)
 
     @Test
