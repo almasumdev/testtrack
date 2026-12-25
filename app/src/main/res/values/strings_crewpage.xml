@@ -49,9 +49,9 @@
     <string name="cpage_not_now">Not now</string>
     <!-- Dialog button: pick a picture already on the phone. -->
     <string name="cpage_feedback_use_saved">Use saved</string>
-    <!-- Three numbered steps. "Send private feedback" is the button on Google Play. -->
+    <!-- Three numbered steps. "Private feedback to developer" and its button "Write feedback" are on Google Play. -->
     <string name="cpage_feedback_step_start">Tap Start and allow screen sharing.</string>
-    <string name="cpage_feedback_step_write">On Play, tap Send private feedback and write it.</string>
+    <string name="cpage_feedback_step_write">On Play, under Private feedback to developer, tap Write feedback.</string>
     <string name="cpage_feedback_step_camera">Before sending, tap the round camera button.</string>
     <!-- Tick box. -->
     <string name="cpage_feedback_hide">Don\'t show again</string>

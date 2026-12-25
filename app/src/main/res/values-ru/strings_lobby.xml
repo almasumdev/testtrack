@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lobby_heading_your_app">Ваше приложение</string>
+    <string name="lobby_heading_your_part">Ваша роль</string>
+    <string name="lobby_heading_apps">Приложения</string>
+    <string name="lobby_heading_your_nights">По дням</string>
+    <string name="lobby_heading_does_it_install">У вас устанавливается?</string>
+
+    <!-- A finished crew's page, when it cannot be read. -->
+    <string name="lobby_record_load_failed">Команда не загрузилась</string>
+
+    <!-- How many answers decide an app. -->
+    <plurals name="lobby_decides">
+        <item quantity="one">Всё решает %1$d ответ «Да» или %1$d ответ «Нет».</item>
+        <item quantity="few">Всё решают %1$d ответа «Да» или %1$d ответа «Нет».</item>
+        <item quantity="many">Всё решают %1$d ответов «Да» или %1$d ответов «Нет».</item>
+        <item quantity="other">Всё решают %1$d ответов «Да» или %1$d ответов «Нет».</item>
+    </plurals>
+    <string name="lobby_asked_why">Play не смог их проверить, поэтому решают участники.</string>
+    <string name="lobby_asked_step_install">1. Установите приложение: кнопка есть в его строке.</string>
+    <string name="lobby_asked_step_answer">2. После установки в строке появится вопрос, работает ли приложение. Ответьте «Да» или «Нет».</string>
+    <string name="lobby_asked_step_wont">3. Не устанавливается? Нажмите на строку и сообщите об этом.</string>
+
+    <!-- Small chip. -->
+    <string name="lobby_chip_filling">Набор, %1$d из %2$d</string>
+    <plurals name="lobby_more_and_starts">
+        <item quantity="one">Ещё %1$d, и старт</item>
+        <item quantity="few">Ещё %1$d, и старт</item>
+        <item quantity="many">Ещё %1$d, и старт</item>
+        <item quantity="other">Ещё %1$d, и старт</item>
+    </plurals>
+    <string name="lobby_filling_line">Старт в полночь по вашему времени в день, когда команда наберётся. Установите чужие приложения сейчас, чтобы в первый день только открыть их.</string>
+    <plurals name="lobby_meter_in">
+        <item quantity="one">принято: %1$d</item>
+        <item quantity="few">принято: %1$d</item>
+        <item quantity="many">принято: %1$d</item>
+        <item quantity="other">принято: %1$d</item>
+    </plurals>
+    <plurals name="lobby_meter_checked">
+        <item quantity="one">на проверке: %1$d</item>
+        <item quantity="few">на проверке: %1$d</item>
+        <item quantity="many">на проверке: %1$d</item>
+        <item quantity="other">на проверке: %1$d</item>
+    </plurals>
+    <string name="lobby_meter_in_and_checked">%1$s, %2$s</string>
+    <plurals name="lobby_meter_seats">
+        <item quantity="one">%1$d место</item>
+        <item quantity="few">%1$d места</item>
+        <item quantity="many">%1$d мест</item>
+        <item quantity="other">%1$d мест</item>
+    </plurals>
+    <string name="lobby_chip_volunteer_from">Волонтёр со дня %1$d</string>
+    <string name="lobby_starts_in">Старт через %1$s</string>
+    <string name="lobby_starts_in_any_moment">Вот-вот стартует</string>
+    <plurals name="lobby_volunteer_wait_line">
+        <item quantity="one">Установите %1$d приложение до полуночи по вашему времени. До этого ничего не считается.</item>
+        <item quantity="few">Установите %1$d приложения до полуночи по вашему времени. До этого ничего не считается.</item>
+        <item quantity="many">Установите %1$d приложений до полуночи по вашему времени. До этого ничего не считается.</item>
+        <item quantity="other">Установите %1$d приложений до полуночи по вашему времени. До этого ничего не считается.</item>
+    </plurals>
+    <string name="lobby_you_join_night">Вы вступаете со дня %1$d</string>
+    <plurals name="lobby_nights_for_you">
+        <item quantity="one">%1$d день для вас</item>
+        <item quantity="few">%1$d дня для вас</item>
+        <item quantity="many">%1$d дней для вас</item>
+        <item quantity="other">%1$d дней для вас</item>
+    </plurals>
+    <string name="lobby_chip_joining_day">Вступление со дня %1$d</string>
+    <string name="lobby_joining_line">Круг уже идёт. Ваш первый день: %1$d, с полуночи по вашему времени. Установите остальные приложения до этого, и ни один день не пойдёт вам в минус.</string>
+    <string name="lobby_you_join_day">Вы вступаете со дня %1$d</string>
+    <plurals name="lobby_days_for_you">
+        <item quantity="one">%1$d день для вас</item>
+        <item quantity="few">%1$d дня для вас</item>
+        <item quantity="many">%1$d дней для вас</item>
+        <item quantity="other">%1$d дней для вас</item>
+    </plurals>
+    <string name="lobby_chip_full">Набрана, %1$d из %2$d</string>
+    <plurals name="lobby_full_line">
+        <item quantity="one">День 1 начнётся в полночь по вашему времени. Установите остальные (%1$d) до этого, и ни один день не пойдёт вам в минус.</item>
+        <item quantity="few">День 1 начнётся в полночь по вашему времени. Установите остальные (%1$d) до этого, и ни один день не пойдёт вам в минус.</item>
+        <item quantity="many">День 1 начнётся в полночь по вашему времени. Установите остальные (%1$d) до этого, и ни один день не пойдёт вам в минус.</item>
+        <item quantity="other">День 1 начнётся в полночь по вашему времени. Установите остальные (%1$d) до этого, и ни один день не пойдёт вам в минус.</item>
+    </plurals>
+    <string name="lobby_everyone_in">Все в сборе</string>
+    <string name="lobby_day_one_midnight">День 1 в полночь по вашему времени</string>
+
+    <!-- Your app's card before the start -->
+    <string name="lobby_chip_checking">Проверка</string>
+    <string name="lobby_chip_in">Принято</string>
+    <string name="lobby_app_checking">Play не смог проверить приложение, поэтому его пробуют участники.</string>
+    <string name="lobby_app_reported">Play показывает его группе тестировщиков, но у участника возникла проблема.</string>
+    <string name="lobby_app_shown_full">Play показывает его группе тестировщиков. Команда набрана, так что оно остаётся.</string>
+    <string name="lobby_app_shown">Play показывает его группе тестировщиков.</string>
+    <string name="lobby_votes_so_far">Пока ответов «Да»: %1$d, «Нет»: %2$d.</string>
+    <string name="lobby_check_sign_in">Проверьте, что вход работает.</string>
+    <string name="lobby_one_more_report">Ещё одна жалоба, и приложение вернётся. Проверьте, что вход всё ещё работает.</string>
+    <string name="lobby_take_back_out">Забрать приложение</string>
+    <string name="lobby_taking_out">Забираем</string>
+    <plurals name="lobby_tix_come_back">
+        <item quantity="one">Вам вернётся %1$d tix полностью.</item>
+        <item quantity="few">Вам вернутся %1$d tix полностью.</item>
+        <item quantity="many">Вам вернётся %1$d tix полностью.</item>
+        <item quantity="other">Вам вернётся %1$d tix полностью.</item>
+    </plurals>
+    <plurals name="lobby_reports">
+        <item quantity="one">%1$d жалоба</item>
+        <item quantity="few">%1$d жалобы</item>
+        <item quantity="many">%1$d жалоб</item>
+        <item quantity="other">%1$d жалоб</item>
+    </plurals>
+
+    <!-- Your app was sent back, or taken out, before the run. -->
+    <string name="lobby_chip_sent_back">Возвращено</string>
+    <string name="lobby_chip_taken_out">Исключено</string>
+    <string name="lobby_not_in_any_more">%1$s: приложения там больше нет.</string>
+    <string name="lobby_team_took_app_out">Поддержка TestTrack убрала ваше приложение</string>
+    <string name="lobby_your_app_came_back">Приложение вернулось к вам</string>
+    <string name="lobby_it_is_not_in">%1$s: его там больше нет.</string>
+    <string name="lobby_came_back_before_run">Оно вернулось к вам до старта круга.</string>
+    <string name="lobby_members_wrote">Что написали участники. Авторы не показываются.</string>
+    <string name="lobby_put_in_again">Добавить в команду снова</string>
+    <string name="lobby_fix_then_put_in">Исправьте и добавьте снова</string>
+    <string name="lobby_fix_whats_wrong">Исправьте проблему и снова добавьте в команду.</string>
+
+    <!-- What happened to the tix of a seat that left. -->
+    <plurals name="lobby_tix_are_back">
+        <item quantity="one">Вам вернулся %1$d tix.</item>
+        <item quantity="few">Вам вернулись %1$d tix.</item>
+        <item quantity="many">Вам вернулось %1$d tix.</item>
+        <item quantity="other">Вам вернулось %1$d tix.</item>
+    </plurals>
+    <plurals name="lobby_tix_on_way_back">
+        <item quantity="one">Вам возвращается %1$d tix.</item>
+        <item quantity="few">Вам возвращаются %1$d tix.</item>
+        <item quantity="many">Вам возвращается %1$d tix.</item>
+        <item quantity="other">Вам возвращается %1$d tix.</item>
+    </plurals>
+    <string name="lobby_placed_free">Поддержка TestTrack добавила его бесплатно, так что возвращать нечего.</string>
+    <plurals name="lobby_its_tix_refunded">
+        <item quantity="one">За это место вернули %1$d tix.</item>
+        <item quantity="few">За это место вернули %1$d tix.</item>
+        <item quantity="many">За это место вернули %1$d tix.</item>
+        <item quantity="other">За это место вернули %1$d tix.</item>
+    </plurals>
+    <string name="lobby_seats_kept">После старта места не освобождаются, поэтому tix за это место не возвращаются.</string>
+
+    <!-- %1$d places taken of %2$d. -->
+    <string name="lobby_row_count_in">Принято %1$d из %2$d</string>
+    <string name="lobby_row_taken_out">Исключено поддержкой TestTrack</string>
+    <string name="lobby_row_needs_fix">Приложению нужна правка</string>
+    <string name="lobby_row_checking">Участники проверяют приложение</string>
+    <string name="lobby_row_starts_any_moment">Вот-вот стартует</string>
+    <string name="lobby_row_seat_held">Место за вами</string>
+    <string name="lobby_row_votes">Да: %1$d, нет: %2$d</string>
+    <plurals name="lobby_row_check_reports">
+        <item quantity="one">Посмотрите жалобу</item>
+        <item quantity="few">Посмотрите жалобы</item>
+        <item quantity="many">Посмотрите жалобы</item>
+        <item quantity="other">Посмотрите жалобы</item>
+    </plurals>
+    <string name="lobby_row_your_day">Ваш день %1$d</string>
+    <string name="lobby_row_at_midnight">В полночь</string>
+    <plurals name="lobby_row_more_to_start">
+        <item quantity="one">Ещё %1$d до старта</item>
+        <item quantity="few">Ещё %1$d до старта</item>
+        <item quantity="many">Ещё %1$d до старта</item>
+        <item quantity="other">Ещё %1$d до старта</item>
+    </plurals>
+    <plurals name="lobby_row_tix_returned">
+        <item quantity="one">Возвращено %1$d tix</item>
+        <item quantity="few">Возвращено %1$d tix</item>
+        <item quantity="many">Возвращено %1$d tix</item>
+        <item quantity="other">Возвращено %1$d tix</item>
+    </plurals>
+    <string name="lobby_row_no_tix_charged">Tix не списывались</string>
+    <string name="lobby_row_no_tix_returned">Tix не возвращены</string>
+    <string name="lobby_row_see_refund">Подробнее о возврате</string>
+
+    <!-- Read out by TalkBack for the strip of app icons on a crew's card. -->
+    <plurals name="lobby_icons_confirmed">
+        <item quantity="one">подтверждено: %1$d</item>
+        <item quantity="few">подтверждено: %1$d</item>
+        <item quantity="many">подтверждено: %1$d</item>
+        <item quantity="other">подтверждено: %1$d</item>
+    </plurals>
+    <plurals name="lobby_icons_checking">
+        <item quantity="one">на проверке: %1$d</item>
+        <item quantity="few">на проверке: %1$d</item>
+        <item quantity="many">на проверке: %1$d</item>
+        <item quantity="other">на проверке: %1$d</item>
+    </plurals>
+    <plurals name="lobby_icons_open">
+        <item quantity="one">свободных мест: %1$d</item>
+        <item quantity="few">свободных мест: %1$d</item>
+        <item quantity="many">свободных мест: %1$d</item>
+        <item quantity="other">свободных мест: %1$d</item>
+    </plurals>
+    <string name="lobby_icons_summary">%1$s, %2$s, %3$s.</string>
+    <string name="lobby_icons_your_dot">Точкой отмечено ваше приложение.</string>
+
+    <!-- The line under an app's name in a crew's page. -->
+    <string name="lobby_owner_by">Автор: %1$s</string>
+    <string name="lobby_owner_by_sign_in">Автор: %1$s, [b]есть логин[/b]</string>
+    <string name="lobby_owner_by_not_from_play">Автор: %1$s, установлено не из Google Play</string>
+    <string name="lobby_owner_by_votes">Автор: %1$s, «Да»: %2$d, «Нет»: %3$d</string>
+    <string name="lobby_owner_by_sign_in_votes">Автор: %1$s, [b]есть логин[/b], «Да»: %2$d, «Нет»: %3$d</string>
+    <string name="lobby_owner_by_on_phone">Автор: %1$s, на вашем телефоне</string>
+    <string name="lobby_owner_by_yes_so_far">Автор: %1$s, пока «Да»: %2$d</string>
+    <string name="lobby_owner_by_sign_in_yes_so_far">Автор: %1$s, [b]есть логин[/b], пока «Да»: %2$d</string>
+    <string name="lobby_owner_by_nobody_answered">Автор: %1$s, пока никто не ответил</string>
+    <string name="lobby_owner_by_sign_in_nobody_answered">Автор: %1$s, [b]есть логин[/b], пока никто не ответил</string>
+    <string name="lobby_chip_reported">Есть жалоба</string>
+    <string name="lobby_chip_being_checked">Проверяется</string>
+    <string name="lobby_chip_installed">Установлено</string>
+    <string name="lobby_chip_said_yes">Ваш ответ: Да</string>
+    <string name="lobby_chip_said_no">Ваш ответ: Нет</string>
+    <string name="lobby_button_it_installed">Установилось</string>
+
+    <!-- The owner's private testers -->
+    <string name="lobby_private_testers">Личные тестировщики</string>
+    <string name="lobby_private_cancel_invite_title">Отменить приглашение (%1$s)?</string>
+    <string name="lobby_private_remove_title">Убрать: %1$s?</string>
+    <string name="lobby_private_ask_again">Позже можно пригласить снова.</string>
+    <string name="lobby_private_remove_body">%1$s больше не тестирует приложение %2$s, а эти дни пропадут из списка.</string>
+    <string name="lobby_private_cancel_invite">Отменить приглашение</string>
+    <string name="lobby_private_keep">Оставить</string>
+    <string name="lobby_private_load_failed">Личные тестировщики не загрузились</string>
+    <string name="lobby_private_none_title">Личных тестировщиков пока нет</string>
+    <string name="lobby_private_none_body">Добавляйте людей по почте их аккаунта TestTrack. Они открывают %1$s, когда захотят, а видите это только вы.</string>
+    <string name="lobby_private_add_tester">Добавить тестировщика</string>
+    <string name="lobby_private_testers_heading">Тестировщики</string>
+    <string name="lobby_private_only_you">Это видите только вы.</string>
+    <string name="lobby_private_grid_note">Открыто или нет, по дням участия</string>
+    <string name="lobby_private_ends_tonight">%1$s: сегодня последний день тестирования.</string>
+    <plurals name="lobby_private_ends_in">
+        <item quantity="one">%1$s: тестирование закончится вместе с кругом через %2$d день.</item>
+        <item quantity="few">%1$s: тестирование закончится вместе с кругом через %2$d дня.</item>
+        <item quantity="many">%1$s: тестирование закончится вместе с кругом через %2$d дней.</item>
+        <item quantity="other">%1$s: тестирование закончится вместе с кругом через %2$d дней.</item>
+    </plurals>
+
+    <!-- The line on the way into private testers. -->
+    <plurals name="lobby_private_count_testing">
+        <item quantity="one">тестируют: %1$d</item>
+        <item quantity="few">тестируют: %1$d</item>
+        <item quantity="many">тестируют: %1$d</item>
+        <item quantity="other">тестируют: %1$d</item>
+    </plurals>
+    <plurals name="lobby_private_count_invited">
+        <item quantity="one">приглашено: %1$d</item>
+        <item quantity="few">приглашено: %1$d</item>
+        <item quantity="many">приглашено: %1$d</item>
+        <item quantity="other">приглашено: %1$d</item>
+    </plurals>
+    <string name="lobby_private_counts_one">%1$s. Это видите только вы.</string>
+    <string name="lobby_private_counts_two">%1$s, %2$s. Это видите только вы.</string>
+    <string name="lobby_private_counts_none">Приглашайте людей по почте. Видите их только вы.</string>
+
+    <!-- A tester's state, under their name. -->
+    <string name="lobby_tester_invited">Приглашение без ответа</string>
+    <string name="lobby_tester_declined">Приглашение отклонено</string>
+    <string name="lobby_tester_left">Больше не тестирует</string>
+    <string name="lobby_tester_ended">Тестирование закончено</string>
+    <string name="lobby_tester_removed">Убрано</string>
+    <string name="lobby_opened_tonight">Открыто сегодня</string>
+    <string name="lobby_not_opened_tonight">Сегодня не открыто</string>
+    <string name="lobby_tester_nobody">Сейчас никто не тестирует</string>
+    <string name="lobby_tester_opened_of">Сегодня открыли %1$d из %2$d</string>
+
+    <!-- The sheet that invites a tester by email. -->
+    <string name="lobby_add_title">Добавить личного тестировщика</string>
+    <string name="lobby_add_until">%1$s: до конца круга</string>
+    <string name="lobby_add_email">Эл. почта</string>
+    <string name="lobby_add_hint">Точный адрес их аккаунта TestTrack.</string>
+    <string name="lobby_add_check_spelling">Проверьте написание или попросите сначала войти в TestTrack с этим адресом.</string>
+    <string name="lobby_add_send">Отправить приглашение</string>
+    <string name="lobby_add_chip_you">Это вы</string>
+    <string name="lobby_add_chip_testing">Тестирует</string>
+    <string name="lobby_add_chip_declined">Отказ</string>
+    <string name="lobby_add_already_tests">%1$s уже тестирует.</string>
+    <string name="lobby_add_already_invited">%1$s: приглашение уже отправлено.</string>
+
+    <!-- %1$s is the owner's name. -->
+    <string name="lobby_invite_from">Приглашение: %1$s</string>
+    <string name="lobby_invite_row_line">Тестируйте %1$s. Без tix и правил.</string>
+    <string name="lobby_invite_see">Открыть</string>
+    <string name="lobby_invite_title">Тестировать %1$s?</string>
+    <string name="lobby_invite_subtitle_from">От: %1$s</string>
+    <string name="lobby_invite_open_when">Открывайте из TestTrack, когда удобно.</string>
+    <string name="lobby_invite_only_owner">[b]Дни, когда вы его открывали, видит только %1$s[/b].</string>
+    <string name="lobby_invite_no_rules">Без tix и без правил. Можно прекратить в любой момент.</string>
+    <string name="lobby_invite_ends_when">%1$s: тест закончится вместе с кругом.</string>
+    <string name="lobby_invite_decline">Отклонить</string>
+    <string name="lobby_invite_accept">Принять</string>
+
+    <!-- Testing someone's app -->
+    <string name="lobby_private_testing">Личное тестирование</string>
+    <string name="lobby_private_testing_note">Здесь нет ни tix, ни правил. Когда вы открываете приложение, видит только его автор.</string>
+    <string name="lobby_band_starts_midnight">Старт в полночь по вашему времени</string>
+    <string name="lobby_band_not_installed">Не установлено</string>
+    <string name="lobby_tile_for_owner">Для: %1$s</string>
+    <string name="lobby_page_for_owner">Личное тестирование, автор: %1$s</string>
+    <string name="lobby_page_gone_title">Это сейчас не тестируется</string>
+    <string name="lobby_page_gone_body">На приглашение уже ответили или тест закончился.</string>
+    <string name="lobby_page_open_app">Открыть %1$s</string>
+    <string name="lobby_page_install_app">Установить %1$s</string>
+    <string name="lobby_page_stop_title">Прекратить тестировать %1$s?</string>
+    <string name="lobby_page_stop_body">%1$s сохранит дни, когда вы открывали приложение. Начать заново можно только по новому приглашению.</string>
+    <string name="lobby_page_stop">Прекратить</string>
+    <string name="lobby_page_keep_testing">Тестировать дальше</string>
+    <string name="lobby_page_stopped">Прекращено</string>
+    <string name="lobby_night_of">День %1$d из %2$d</string>
+    <plurals name="lobby_page_ends_in">
+        <item quantity="one">Закончится через %1$d день</item>
+        <item quantity="few">Закончится через %1$d дня</item>
+        <item quantity="many">Закончится через %1$d дней</item>
+        <item quantity="other">Закончится через %1$d дней</item>
+    </plurals>
+    <string name="lobby_page_ends_tonight">Сегодня последний день</string>
+    <plurals name="lobby_page_counts_after">
+        <item quantity="one">Открытие засчитывается после %1$d секунды на экране, как в команде. Скриншот не делается.</item>
+        <item quantity="few">Открытие засчитывается после %1$d секунд на экране, как в команде. Скриншот не делается.</item>
+        <item quantity="many">Открытие засчитывается после %1$d секунд на экране, как в команде. Скриншот не делается.</item>
+        <item quantity="other">Открытие засчитывается после %1$d секунд на экране, как в команде. Скриншот не делается.</item>
+    </plurals>
+    <string name="lobby_stopped_crew_ended">%1$s: круг закончен, тест завершён</string>
+    <string name="lobby_stopped_owner">Тестирование для %1$s прекращено</string>
+    <string name="lobby_stopped_crew_ended_sentence">%1$s: круг закончен, поэтому тестирование прекращено.</string>
+    <string name="lobby_stopped_owner_sentence">Тестирование для %1$s прекращено.</string>
+    <string name="lobby_opened_none">Откройте сегодня, и это увидит %1$s. Больше никто.</string>
+    <plurals name="lobby_opened_of">
+        <item quantity="one">Дней с открытием: %1$d из %2$d. Это видит %3$s и больше никто.</item>
+        <item quantity="few">Дней с открытием: %1$d из %2$d. Это видит %3$s и больше никто.</item>
+        <item quantity="many">Дней с открытием: %1$d из %2$d. Это видит %3$s и больше никто.</item>
+        <item quantity="other">Дней с открытием: %1$d из %2$d. Это видит %3$s и больше никто.</item>
+    </plurals>
+
+    <!-- Volunteers -->
+    <string name="lobby_vol_heading">Волонтёрство: круг уже идёт</string>
+    <string name="lobby_vol_no_app_needed">Своё приложение не нужно. [b]%1$s[/b] за день</string>
+    <plurals name="lobby_vol_spots">
+        <item quantity="one">%1$d место</item>
+        <item quantity="few">%1$d места</item>
+        <item quantity="many">%1$d мест</item>
+        <item quantity="other">%1$d мест</item>
+    </plurals>
+    <string name="lobby_vol_you_here">Вы здесь волонтёр</string>
+    <plurals name="lobby_vol_up_to">
+        <item quantity="one">До %1$d tix</item>
+        <item quantity="few">До %1$d tix</item>
+        <item quantity="many">До %1$d tix</item>
+        <item quantity="other">До %1$d tix</item>
+    </plurals>
+    <string name="lobby_vol_button">Вступить</string>
+    <string name="lobby_vol_no_spots">Свободных мест нет</string>
+
+    <!-- The sheet that takes a volunteer place. -->
+    <string name="lobby_join_title">Волонтёрство: %1$s</string>
+    <string name="lobby_join_subtitle">%1$s, %2$s</string>
+    <plurals name="lobby_join_open_all">
+        <item quantity="one">[b]Открывайте каждый день %1$d приложение[/b], как все участники, тоже со скриншотами.</item>
+        <item quantity="few">[b]Открывайте каждый день все %1$d приложения[/b], как все участники, тоже со скриншотами.</item>
+        <item quantity="many">[b]Открывайте каждый день все %1$d приложений[/b], как все участники, тоже со скриншотами.</item>
+        <item quantity="other">[b]Открывайте каждый день все %1$d приложений[/b], как все участники, тоже со скриншотами.</item>
+    </plurals>
+    <plurals name="lobby_join_pay">
+        <item quantity="one">[b]%1$d tix за каждый полный день.[/b] %2$s</item>
+        <item quantity="few">[b]%1$d tix за каждый полный день.[/b] %2$s</item>
+        <item quantity="many">[b]%1$d tix за каждый полный день.[/b] %2$s</item>
+        <item quantity="other">[b]%1$d tix за каждый полный день.[/b] %2$s</item>
+    </plurals>
+    <plurals name="lobby_join_most">
+        <item quantity="one">В этой команде можно получить до %1$d tix.</item>
+        <item quantity="few">В этой команде можно получить до %1$d tix.</item>
+        <item quantity="many">В этой команде можно получить до %1$d tix.</item>
+        <item quantity="other">В этой команде можно получить до %1$d tix.</item>
+    </plurals>
+    <string name="lobby_join_miss">[b]Пропустите один день, и вы выбываете.[/b] Даже одно неоткрытое приложение считается пропуском.</string>
+    <string name="lobby_join_chat">Есть чат команды. Жалобы и голосования только для участников.</string>
+    <string name="lobby_join_leave">Выйти можно в любой момент. Заработанные tix останутся у вас.</string>
+    <string name="lobby_join_first_night">Ваш первый день: [b]день %1$d[/b], с полуночи по вашему времени. Установите приложения заранее.</string>
+
+    <!-- A volunteer's card while the crew runs. -->
+    <string name="lobby_vol_card_title">Волонтёрство</string>
+    <plurals name="lobby_vol_card_pay">
+        <item quantity="one">%1$d tix за каждый полный день</item>
+        <item quantity="few">%1$d tix за каждый полный день</item>
+        <item quantity="many">%1$d tix за каждый полный день</item>
+        <item quantity="other">%1$d tix за каждый полный день</item>
+    </plurals>
+    <string name="lobby_vol_leave">Выйти</string>
+    <plurals name="lobby_vol_stat_nights_done">
+        <item quantity="one">день пройден</item>
+        <item quantity="few">дня пройдено</item>
+        <item quantity="many">дней пройдено</item>
+        <item quantity="other">дней пройдено</item>
+    </plurals>
+    <plurals name="lobby_vol_stat_nights_to_go">
+        <item quantity="one">день впереди</item>
+        <item quantity="few">дня впереди</item>
+        <item quantity="many">дней впереди</item>
+        <item quantity="other">дней впереди</item>
+    </plurals>
+    <string name="lobby_vol_stat_earned">заработано</string>
+    <string name="lobby_vol_stat_earned_kept">заработано и ваше</string>
+
+    <!-- A volunteer's place that is over -->
+    <string name="lobby_vol_out_chip">Выбыли</string>
+    <string name="lobby_vol_out_title">Вы выбыли: %1$s</string>
+    <string name="lobby_vol_night_missed">День %1$d неполный.</string>
+    <string name="lobby_vol_a_night_missed">Один день неполный.</string>
+    <string name="lobby_vol_closed_chip">Место закрыто</string>
+    <string name="lobby_vol_closed_title">%1$s: ваше место волонтёра закрыто</string>
+    <string name="lobby_vol_closed_line">В круг вернулось приложение. Полные дни оплачены.</string>
+    <string name="lobby_vol_removed_title">%1$s: поддержка TestTrack убрала вас</string>
+    <string name="lobby_vol_left_chip">Вышли</string>
+    <string name="lobby_vol_left_title">Вы вышли: %1$s</string>
+    <string name="lobby_vol_nights_paid">Полные дни оплачены.</string>
+    <string name="lobby_vol_find_another">Найти другую команду</string>
+    <string name="lobby_vol_one_miss">%1$s: вернуться нельзя, волонтёр выбывает после одного пропущенного дня.</string>
+    <string name="lobby_vol_not_again">%1$s: снова стать волонтёром нельзя.</string>
+    <string name="lobby_vol_tile_ended">Волонтёрство здесь окончено</string>
+    <plurals name="lobby_vol_tile_paid">
+        <item quantity="one">Волонтёрство, %1$d tix за день</item>
+        <item quantity="few">Волонтёрство, %1$d tix за день</item>
+        <item quantity="many">Волонтёрство, %1$d tix за день</item>
+        <item quantity="other">Волонтёрство, %1$d tix за день</item>
+    </plurals>
+
+    <!-- Finished volunteer places, in the record list. -->
+    <string name="lobby_stint_out">Вы выбыли</string>
+    <string name="lobby_stint_removed">Поддержка TestTrack убрала вас</string>
+    <string name="lobby_stint_released">Место закрылось: вернулось приложение</string>
+    <string name="lobby_stint_done">Вы прошли всё до конца</string>
+    <string name="lobby_stint_left_early">Вы вышли до первого дня</string>
+    <string name="lobby_stint_left_after">Вы вышли после дня %1$d</string>
+    <string name="lobby_stint_dates_same_month">%1$s–%2$s</string>
+    <string name="lobby_stint_dates">%1$s – %2$s</string>
+
+    <!-- Messages about taking a volunteer place. -->
+    <string name="lobby_vol_cant_now">Сейчас стать волонтёром нельзя.</string>
+    <string name="lobby_vol_no_phone_id">Этот телефон не даёт себя определить, поэтому волонтёрство с него недоступно.</string>
+    <string name="lobby_vol_one_at_a_time">Пока можно быть волонтёром только в одной команде за раз.</string>
+</resources>

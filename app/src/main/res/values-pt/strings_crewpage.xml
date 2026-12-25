@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The four tabs of the Crew screen. -->
+    <string name="cpage_tab_open">Abertas</string>
+    <string name="cpage_tab_lobby">Lobby</string>
+    <string name="cpage_tab_run">Rodada</string>
+    <string name="cpage_tab_record">Histórico</string>
+
+    <!-- Where a crew stands. -->
+    <string name="cpage_standing_volunteer_out">Você está fora</string>
+    <string name="cpage_standing_starts_in">Começa em %1$s</string>
+    <string name="cpage_standing_starts_any_moment">Começa a qualquer momento</string>
+    <string name="cpage_your_app_is_out">Seu app saiu</string>
+    <plurals name="cpage_standing_seats_left">
+        <item quantity="one">%1$d vaga livre</item>
+        <item quantity="many">%1$d vagas livres</item>
+        <item quantity="other">%1$d vagas livres</item>
+    </plurals>
+    <string name="cpage_standing_filling">Enchendo, %1$d de %2$d</string>
+    <string name="cpage_standing_nights_done">Seus dias acabaram</string>
+    <string name="cpage_standing_day">Dia %1$d de %2$d</string>
+    <plurals name="cpage_standing_finished">
+        <item quantity="one">Encerrada após %1$d dia</item>
+        <item quantity="many">Encerrada após %1$d dias</item>
+        <item quantity="other">Encerrada após %1$d dias</item>
+    </plurals>
+    <string name="cpage_wait_hours_minutes">%1$dh %2$dmin</string>
+
+    <!-- Card once tonight is finished. -->
+    <string name="cpage_done_title">Tudo feito por hoje</string>
+    <string name="cpage_done_day">Dia %1$d/%2$d</string>
+
+    <!-- Private feedback dialog. -->
+    <string name="cpage_feedback_title">Feedback privado</string>
+    <string name="cpage_feedback_note">Uma vez por rodada em cada app. Só a moderação vê a imagem.</string>
+    <string name="cpage_feedback_start">Começar</string>
+    <string name="cpage_not_now">Agora não</string>
+    <string name="cpage_feedback_use_saved">Usar salvo</string>
+    <string name="cpage_feedback_step_start">Toque em Começar e permita o compartilhamento de tela.</string>
+    <string name="cpage_feedback_step_write">No Play, em Feedback privado para o desenvolvedor, toque em Envie feedback e escreva.</string>
+    <string name="cpage_feedback_step_camera">Antes de enviar, toque no botão redondo da câmera.</string>
+    <string name="cpage_feedback_hide">Não mostrar de novo</string>
+    <string name="cpage_send">Enviar</string>
+    <string name="cpage_feedback_edit_failed">Não deu para salvar a imagem editada. Tente de novo.</string>
+
+    <!-- The owner's Update cannot be sent yet. -->
+    <string name="cpage_update_blocked_title">Ainda não dá para avisar a equipe</string>
+    <string name="cpage_ok">OK</string>
+    <string name="cpage_update_not_installed">Primeiro instale seu app pelo Google Play neste celular. Você está no teste fechado dele, então o app aparece no Play para você.</string>
+    <string name="cpage_update_sideloaded">Primeiro instale a versão nova pelo Google Play neste celular. Cópia do Android Studio ou de arquivo não conta.</string>
+    <string name="cpage_update_not_newer">A equipe já tem esta versão. Publique uma mais nova no Play, instale pelo Play neste celular e toque em Atualização.</string>
+    <string name="cpage_update_told">A equipe foi avisada. Eles têm 24 horas para atualizar.</string>
+    <string name="cpage_feedback_already">Este app já tem uma imagem de feedback.</string>
+
+    <!-- Mark the app down for one night. -->
+    <string name="cpage_down_title">Marcar seu app como fora do ar hoje?</string>
+    <string name="cpage_down_body">Ninguém precisa abrir o app hoje. Isso gasta um dos 14 dias do Google. Você tem %1$d por rodada.</string>
+    <string name="cpage_down_confirm">Marcar</string>
+    <string name="cpage_down_keep">Deixar assim</string>
+
+    <!-- Appeal sheet. -->
+    <string name="cpage_appeal_title">Pedir %1$s de volta</string>
+    <string name="cpage_appeal_subtitle">Conte à moderação o que aconteceu nos dias que você perdeu. A resposta costuma sair em até um dia.</string>
+    <string name="cpage_appeal_field">O que aconteceu</string>
+
+    <!-- The owner's card when the app was taken out. -->
+    <string name="cpage_out_again_chip">Saiu de novo</string>
+    <string name="cpage_out_asked_chip">Volta pedida</string>
+    <string name="cpage_out_refused_chip">Volta recusada</string>
+    <string name="cpage_out_missed_two">Você perdeu dois dias seguidos.</string>
+    <string name="cpage_out_again_title">Seu app saiu desta rodada de novo</string>
+    <string name="cpage_out_again_line">A moderação já trouxe o app de volta uma vez. %1$s Não dá para pedir de novo.</string>
+    <string name="cpage_out_new_crew">Colocar em outra equipe</string>
+    <string name="cpage_out_title">Seu app saiu desta rodada</string>
+    <string name="cpage_out_cannot_ask">Não dá mais para pedir a volta.</string>
+    <string name="cpage_out_can_ask_line">%1$s Ninguém abre o app agora, e não há mais nada para você abrir aqui.</string>
+    <string name="cpage_out_ask">Pedir a volta</string>
+    <string name="cpage_out_waiting_title">Em análise pela moderação</string>
+    <string name="cpage_out_waiting_line">Você recebe uma notificação quando responderem, em geral em até um dia. Até lá, não dá para colocar um app em uma equipe nova.</string>
+    <string name="cpage_out_refused_title">Seu app continua fora</string>
+    <string name="cpage_out_unanswered">A rodada acabou antes de a moderação responder.</string>
+    <string name="cpage_out_team_said">Resposta da moderação: %1$s</string>
+    <string name="cpage_out_hint">Deu algo errado, tipo celular quebrado? Conte à moderação. Se a resposta for não, você pode colocar o app em uma equipe nova.</string>
+    <string name="cpage_out_you_wrote">Você escreveu: %1$s</string>
+
+    <!-- Read aloud while loading. -->
+    <string name="cpage_loading_open">Carregando a equipe aberta</string>
+    <string name="cpage_loading_tonight">Carregando o dia de hoje</string>
+    <string name="cpage_loading_crews">Carregando suas equipes</string>
+    <string name="cpage_loading_finished">Carregando equipes encerradas</string>
+    <string name="cpage_loading_crew">Carregando a equipe</string>
+    <string name="cpage_loading_testers">Carregando os testadores</string>
+    <string name="cpage_your_runs">Suas rodadas</string>
+
+    <!-- A crew's own page. -->
+    <string name="cpage_page_title">Equipe</string>
+    <string name="cpage_page_failed">Esta equipe não carregou</string>
+    <string name="cpage_page_gone_title">Você não está nesta equipe</string>
+    <string name="cpage_page_gone_body">Seu app foi retirado ou devolvido, então você não tem mais acesso a esta equipe.</string>
+    <plurals name="cpage_page_members_button">
+        <item quantity="one">%1$d membro</item>
+        <item quantity="many">%1$d membros</item>
+        <item quantity="other">%1$d membros</item>
+    </plurals>
+    <string name="cpage_quote">“%1$s”</string>
+
+    <!-- Dialogs on the crew page. -->
+    <string name="cpage_withdraw_title">Retirar seu relato?</string>
+    <string name="cpage_withdraw_body">%1$s volta para a sua lista de testes de hoje.</string>
+    <string name="cpage_withdraw_confirm">Retirar</string>
+    <string name="cpage_takeout_title">Tirar %1$s da equipe?</string>
+    <string name="cpage_takeout_free">A vaga foi de graça, então nenhum tix volta. Você pode colocar o app em uma equipe de novo quando quiser.</string>
+    <plurals name="cpage_takeout_refund">
+        <item quantity="one">Seu %1$d tix volta. Você pode colocar o app em uma equipe de novo quando quiser.</item>
+        <item quantity="many">Seus %1$d tix voltam. Você pode colocar o app em uma equipe de novo quando quiser.</item>
+        <item quantity="other">Seus %1$d tix voltam. Você pode colocar o app em uma equipe de novo quando quiser.</item>
+    </plurals>
+    <string name="cpage_takeout_confirm">Tirar app</string>
+    <string name="cpage_takeout_keep">Manter</string>
+    <string name="cpage_leave_title">Sair da %1$s?</string>
+    <string name="cpage_leave_waiting">Depois de sair, não dá para voltar a esta equipe como voluntário.</string>
+    <plurals name="cpage_leave_keep">
+        <item quantity="one">Você fica com o %1$d tix que ganhou.</item>
+        <item quantity="many">Você fica com os %1$d tix que ganhou.</item>
+        <item quantity="other">Você fica com os %1$d tix que ganhou.</item>
+    </plurals>
+    <string name="cpage_leave_running">Hoje não paga, e depois de sair não dá para voltar a esta equipe como voluntário.</string>
+    <string name="cpage_leave_confirm">Sair</string>
+    <string name="cpage_leave_stay">Ficar</string>
+    <string name="cpage_timer_title">Manter o timer na tela?</string>
+    <plurals name="cpage_timer_body">
+        <item quantity="one">Um timer pequeno fica sobre cada app, com o login dele, para você saber quando der %1$d segundo.</item>
+        <item quantity="many">Um timer pequeno fica sobre cada app, com o login dele, para você saber quando derem %1$d segundos.</item>
+        <item quantity="other">Um timer pequeno fica sobre cada app, com o login dele, para você saber quando derem %1$d segundos.</item>
+    </plurals>
+    <string name="cpage_timer_allow">Permitir</string>
+    <string name="cpage_usage_title">Deixe o TestTrack ver o tempo</string>
+    <string name="cpage_usage_body">Sem o acesso ao uso, o Android não informa quanto tempo %1$s ficou aberto, então a visita não pode contar.</string>
+    <string name="cpage_usage_open">Abrir configurações</string>
+
+    <!-- A tester's profile popup. -->
+    <string name="cpage_profile_report">Denunciar</string>
+    <string name="cpage_profile_block">Bloquear</string>
+    <string name="cpage_profile_unblock">Desbloquear</string>
+    <string name="cpage_profile_you">Você</string>
+    <string name="cpage_profile_volunteer">Voluntário</string>
+    <string name="cpage_profile_out_night">Saiu no dia %1$d</string>
+    <string name="cpage_profile_out">Fora da rodada</string>
+    <string name="cpage_profile_missed">Dias perdidos: %1$d</string>
+    <string name="cpage_profile_since_night">Desde o dia %1$d</string>
+    <string name="cpage_profile_night">Dia %1$d</string>
+
+    <!-- The testers page. -->
+    <string name="cpage_members_title">Testadores da %1$s</string>
+    <string name="cpage_testers">Testadores</string>
+    <string name="cpage_members">Membros</string>
+    <string name="cpage_volunteers">Voluntários</string>
+    <string name="cpage_cleared_on">Detalhes apagados em %1$s</string>
+    <string name="cpage_cleared">Detalhes apagados</string>
+    <string name="cpage_members_cleared_body">Testadores e fotos são apagados 3 dias depois do fim da equipe. O resultado fica na página da equipe.</string>
+    <string name="cpage_back_to">Voltar para a %1$s</string>
+    <string name="cpage_back_to_crew">Voltar para a equipe</string>
+    <string name="cpage_members_refused">Os testadores não aparecem aqui</string>
+    <string name="cpage_members_failed">Os testadores não carregaram</string>
+    <string name="cpage_summary_every_night">%1$d de %2$d abriram %3$s todos os dias</string>
+    <string name="cpage_summary_every_night_your_app">%1$d de %2$d abriram seu app todos os dias</string>
+    <string name="cpage_summary_tonight">%1$d de %2$d abriram %3$s hoje</string>
+    <string name="cpage_summary_tonight_your_app">%1$d de %2$d abriram seu app hoje</string>
+    <string name="cpage_note_pictures_until">As fotos dos últimos 3 dias ficam guardadas até %1$s. Toque em uma para ver inteira.</string>
+    <string name="cpage_note_pictures">Fotos dos últimos 3 dias. Toque em uma para ver inteira.</string>
+    <string name="cpage_note_in_and_left">Continuam: %1$d. Saíram: %2$d. O mínimo é %3$d abrindo todo dia.</string>
+    <string name="cpage_note_in">Continuam: %1$d. O mínimo é %2$d abrindo todo dia.</string>
+    <string name="cpage_note_volunteer">A mãozinha marca quem é voluntário. Não tem app aqui, mas conta para o Google como os membros.</string>
+
+    <!-- The line under a tester's name. -->
+    <string name="cpage_line_taken_out_day">Retirado no dia %1$d</string>
+    <string name="cpage_line_left_run">Saiu da rodada</string>
+    <plurals name="cpage_line_all_days">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="many">Todos os %1$d dias</item>
+        <item quantity="other">Todos os %1$d dias</item>
+    </plurals>
+    <plurals name="cpage_line_of_days">
+        <item quantity="one">%1$d de %2$d dia</item>
+        <item quantity="many">%1$d de %2$d dias</item>
+        <item quantity="other">%1$d de %2$d dias</item>
+    </plurals>
+    <string name="cpage_not_joined">Ainda não entrou</string>
+    <string name="cpage_line_reported">Reportou</string>
+    <string name="cpage_line_opened_at_by_hand">Abriu o seu às %1$s, foto manual</string>
+    <string name="cpage_line_opened_by_hand">Abriu o seu, foto manual</string>
+    <string name="cpage_line_opened_at">Abriu o seu às %1$s</string>
+    <string name="cpage_line_opened_tonight">Abriu o seu hoje</string>
+    <string name="cpage_line_waiting_long">Foto pendente há horas</string>
+    <string name="cpage_line_on_its_way">Foto a caminho</string>
+    <string name="cpage_line_missed_yesterday">Perdeu o dia ontem</string>
+    <string name="cpage_line_not_owed">Hoje não precisa</string>
+    <string name="cpage_line_not_yet">Hoje ainda não</string>
+    <string name="cpage_line_with_days">%1$s, %2$s</string>
+
+    <!-- A tester's card. -->
+    <string name="cpage_tile_see_who">Ver quem é</string>
+    <string name="cpage_tile_their_day">Está no dia %1$d</string>
+    <string name="cpage_tile_remove">Remover %1$s</string>
+    <plurals name="cpage_tile_ring">
+        <item quantity="one">%1$s, abriu o seu em %2$d dia</item>
+        <item quantity="many">%1$s, abriu o seu em %2$d dias</item>
+        <item quantity="other">%1$s, abriu o seu em %2$d dias</item>
+    </plurals>
+
+    <!-- Your own app on a running crew. -->
+    <string name="cpage_card_opened_tonight">%1$d/%2$d abriram hoje</string>
+    <string name="cpage_card_not_installed">Não está no celular</string>
+    <string name="cpage_card_reports">O que os membros escreveram, do mais novo ao mais antigo. O autor não aparece.</string>
+    <string name="cpage_card_see_testers">Ver quem testou</string>
+    <string name="cpage_card_day">Dia %1$d</string>
+    <string name="cpage_card_keep_counting">mínimo de %1$d testadores</string>
+    <string name="cpage_card_counting_info">Por que esse mínimo</string>
+    <string name="cpage_card_google_asks">O Google pede pelo menos %1$s abrindo seu app em todos os %2$s.</string>
+    <plurals name="cpage_count_testers">
+        <item quantity="one">%1$d testador</item>
+        <item quantity="many">%1$d testadores</item>
+        <item quantity="other">%1$d testadores</item>
+    </plurals>
+    <plurals name="cpage_card_google_asks_nights">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="many">%1$d dias</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
+
+    <!-- The grid. -->
+    <string name="cpage_grid_tap_face">Toque em um rosto para ver quem é</string>
+    <plurals name="cpage_nights_done">
+        <item quantity="one">%1$d dia feito</item>
+        <item quantity="many">%1$d dias feitos</item>
+        <item quantity="other">%1$d dias feitos</item>
+    </plurals>
+    <string name="cpage_grid_on_track">Em dia com o Google</string>
+    <plurals name="cpage_grid_short_on">
+        <item quantity="one">Faltou gente no dia %1$s</item>
+        <item quantity="many">Faltou gente nos dias %1$s</item>
+        <item quantity="other">Faltou gente nos dias %1$s</item>
+    </plurals>
+    <string name="cpage_key_title">O que os quadrados significam</string>
+    <string name="cpage_key_intro_finished">Cada quadrado é um testador em um dia. O número embaixo é quantos abriram naquele dia.</string>
+    <string name="cpage_key_intro">Cada quadrado é um testador em um dia. O número embaixo é quantos testadores contaram naquele dia. O Google pede %1$d.</string>
+    <string name="cpage_square_picture_kept">Foto guardada</string>
+    <string name="cpage_square_picture_in">Foto enviada</string>
+    <string name="cpage_square_by_hand">Foto manual</string>
+    <string name="cpage_square_opened">Aberto</string>
+    <string name="cpage_square_on_its_way">A caminho</string>
+    <string name="cpage_square_waiting_long">Pendente há horas</string>
+    <string name="cpage_square_missed">Perdido</string>
+    <string name="cpage_square_not_owed">Não precisava</string>
+    <string name="cpage_square_tonight">Hoje</string>
+    <string name="cpage_square_after_left">Depois da saída</string>
+    <string name="cpage_square_to_come">Por vir</string>
+    <string name="cpage_grid_face_volunteer">%1$s, voluntário</string>
+    <string name="cpage_heard_picture">%1$s, dia %2$d: foto enviada</string>
+    <string name="cpage_heard_by_hand">%1$s, dia %2$d: foto manual</string>
+    <string name="cpage_heard_opened">%1$s, dia %2$d: aberto</string>
+    <string name="cpage_heard_on_its_way">%1$s, dia %2$d: a caminho</string>
+    <string name="cpage_heard_waiting_long">%1$s, dia %2$d: pendente há horas</string>
+    <string name="cpage_heard_missed">%1$s, dia %2$d: perdido</string>
+    <string name="cpage_heard_not_owed">%1$s, dia %2$d: não precisava</string>
+    <string name="cpage_heard_tonight">%1$s, dia %2$d: hoje</string>
+    <string name="cpage_heard_to_come">%1$s, dia %2$d: por vir</string>
+    <string name="cpage_heard_not_joined">%1$s, dia %2$d: ainda não tinha entrado</string>
+
+    <!-- A finished crew. -->
+    <plurals name="cpage_record_finished_with">
+        <item quantity="one">Terminou com %1$d testador</item>
+        <item quantity="many">Terminou com %1$d testadores</item>
+        <item quantity="other">Terminou com %1$d testadores</item>
+    </plurals>
+    <string name="cpage_record_left_on_day">Você saiu no dia %1$d</string>
+    <string name="cpage_record_left">Você saiu da rodada</string>
+    <string name="cpage_record_out_day_reason">Retirado no dia %1$d: %2$s</string>
+    <string name="cpage_record_out_team_reason">Retirado pela moderação: %1$s</string>
+    <string name="cpage_record_out_team">Retirado pela moderação</string>
+    <string name="cpage_record_moved_to">Movido para a %1$s</string>
+    <string name="cpage_record_moved_elsewhere">Movido para outra equipe</string>
+    <string name="cpage_record_crew_cancelled">Equipe cancelada</string>
+    <string name="cpage_record_dates_same_month">%1$s a %2$s</string>
+    <string name="cpage_record_dates">%1$s a %2$s</string>
+    <string name="cpage_record_clear_tonight">Detalhes somem hoje</string>
+    <plurals name="cpage_record_clear_in">
+        <item quantity="one">Detalhes somem em %1$d dia</item>
+        <item quantity="many">Detalhes somem em %1$d dias</item>
+        <item quantity="other">Detalhes somem em %1$d dias</item>
+    </plurals>
+    <string name="cpage_record_opens_today">Libera hoje</string>
+    <plurals name="cpage_record_opens_in">
+        <item quantity="one">Libera %1$s, em %2$d dia</item>
+        <item quantity="many">Libera %1$s, em %2$d dias</item>
+        <item quantity="other">Libera %1$s, em %2$d dias</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_left">
+        <item quantity="one">%1$d dia, depois você saiu</item>
+        <item quantity="many">%1$d dias, depois você saiu</item>
+        <item quantity="other">%1$d dias, depois você saiu</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_out">
+        <item quantity="one">%1$d dia, depois foi retirado</item>
+        <item quantity="many">%1$d dias, depois foi retirado</item>
+        <item quantity="other">%1$d dias, depois foi retirado</item>
+    </plurals>
+    <string name="cpage_record_every_night">%1$d todo dia</string>
+    <string name="cpage_record_taken_out">Retirado</string>
+    <string name="cpage_record_every_kept">Todos os dias completos</string>
+    <string name="cpage_record_kept_of">%1$d de %2$d completos</string>
+    <plurals name="cpage_night_count_kept">
+        <item quantity="one">%1$d completo</item>
+        <item quantity="many">%1$d completos</item>
+        <item quantity="other">%1$d completos</item>
+    </plurals>
+    <plurals name="cpage_night_count_short">
+        <item quantity="one">%1$d parcial</item>
+        <item quantity="many">%1$d parciais</item>
+        <item quantity="other">%1$d parciais</item>
+    </plurals>
+    <plurals name="cpage_night_count_missed">
+        <item quantity="one">%1$d perdido</item>
+        <item quantity="many">%1$d perdidos</item>
+        <item quantity="other">%1$d perdidos</item>
+    </plurals>
+    <plurals name="cpage_night_count_let_off">
+        <item quantity="one">%1$d perdoado</item>
+        <item quantity="many">%1$d perdoados</item>
+        <item quantity="other">%1$d perdoados</item>
+    </plurals>
+    <plurals name="cpage_night_count_reported">
+        <item quantity="one">%1$d reportado</item>
+        <item quantity="many">%1$d reportados</item>
+        <item quantity="other">%1$d reportados</item>
+    </plurals>
+    <string name="cpage_night_after_out">depois de o app sair</string>
+    <string name="cpage_night_after_left">depois de você sair</string>
+    <string name="cpage_night_not_in">fora da sua rodada</string>
+    <string name="cpage_night_said_kept">Dia %1$d completo</string>
+    <string name="cpage_night_said_short">Dia %1$d parcial</string>
+    <string name="cpage_night_said_missed">Dia %1$d perdido</string>
+    <string name="cpage_night_said_let_off">Dia %1$d perdoado</string>
+    <string name="cpage_night_said_reported">Dia %1$d reportado</string>
+    <string name="cpage_night_said_after_left">Dia %1$d depois de você sair</string>
+    <string name="cpage_night_said_not_in">Dia %1$d fora da sua rodada</string>
+    <string name="cpage_record_you_left">Você saiu</string>
+    <string name="cpage_record_moved_on_day">Movido no dia %1$d</string>
+    <string name="cpage_record_moved">Movido</string>
+    <string name="cpage_record_cancelled">Cancelada</string>
+    <string name="cpage_record_perfect_title">Rodada perfeita</string>
+    <string name="cpage_record_perfect_hint">Você não perdeu nenhum dia.</string>
+    <plurals name="cpage_record_claim">
+        <item quantity="one">Resgatar %1$d tix</item>
+        <item quantity="many">Resgatar %1$d tix</item>
+        <item quantity="other">Resgatar %1$d tix</item>
+    </plurals>
+    <string name="cpage_record_prod_title">Conseguiu acesso à produção?</string>
+    <string name="cpage_record_prod_hint">Responda quando o Google responder ao seu pedido.</string>
+    <plurals name="cpage_record_reward">
+        <item quantity="one">+%1$d tix</item>
+        <item quantity="many">+%1$d tix</item>
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <string name="cpage_record_yes">Sim</string>
+    <string name="cpage_record_no">Não</string>
+    <string name="cpage_record_open_crew">Abrir %1$s</string>
+    <string name="cpage_record_seat_moved">Sua vaga foi junto, então você não gastou tix duas vezes.</string>
+    <plurals name="cpage_record_tix_back">
+        <item quantity="one">Seu %1$d tix voltou.</item>
+        <item quantity="many">Seus %1$d tix voltaram.</item>
+        <item quantity="other">Seus %1$d tix voltaram.</item>
+    </plurals>
+    <plurals name="cpage_record_cleared_after">
+        <item quantity="one">Dias, testadores e fotos são apagados %1$d dia depois do fim da equipe. O resultado e a lista de apps ficam.</item>
+        <item quantity="many">Dias, testadores e fotos são apagados %1$d dias depois do fim da equipe. O resultado e a lista de apps ficam.</item>
+        <item quantity="other">Dias, testadores e fotos são apagados %1$d dias depois do fim da equipe. O resultado e a lista de apps ficam.</item>
+    </plurals>
+    <string name="cpage_record_cleared_after_some">Dias, testadores e fotos são apagados alguns dias depois do fim da equipe. O resultado e a lista de apps ficam.</string>
+    <string name="cpage_record_new_crew">Colocar em outra equipe</string>
+    <plurals name="cpage_record_claimed">
+        <item quantity="one">%1$d tix resgatado</item>
+        <item quantity="many">%1$d tix resgatados</item>
+        <item quantity="other">%1$d tix resgatados</item>
+    </plurals>
+    <string name="cpage_record_prod_yes">Com acesso à produção</string>
+    <string name="cpage_record_prod_no">Ainda sem acesso à produção</string>
+    <string name="cpage_record_prod_missed">Sem resposta</string>
+
+    <!-- Uninstall all. -->
+    <plurals name="cpage_uninstall_on_phone">
+        <item quantity="one">%1$d app neste celular</item>
+        <item quantity="many">%1$d apps neste celular</item>
+        <item quantity="other">%1$d apps neste celular</item>
+    </plurals>
+    <string name="cpage_uninstall_all">Desinstalar todos (%1$d)</string>
+    <string name="cpage_uninstall_asks">O Android confirma um por um</string>
+    <string name="cpage_uninstall_removing">Removendo apps</string>
+    <string name="cpage_uninstall_progress">%1$d de %2$d removidos</string>
+    <string name="cpage_uninstall_stop">Parar</string>
+    <string name="cpage_uninstall_kept">Você manteve %1$s</string>
+    <string name="cpage_uninstall_kept_this">Você manteve este app</string>
+    <string name="cpage_uninstall_next">Próximo app</string>
+    <string name="cpage_uninstall_partial">Removidos: %1$d, ainda aqui: %2$d</string>
+    <string name="cpage_uninstall_partial_line">Você manteve alguns ou parou</string>
+    <string name="cpage_uninstall_rest">Desinstalar o resto (%1$d)</string>
+    <plurals name="cpage_uninstall_all_removed">
+        <item quantity="one">%1$d app removido</item>
+        <item quantity="many">Todos os %1$d apps removidos</item>
+        <item quantity="other">Todos os %1$d apps removidos</item>
+    </plurals>
+    <string name="cpage_uninstall_nothing_left">Não sobrou nada da %1$s neste celular.</string>
+    <string name="cpage_uninstall_nothing_left_this">Não sobrou nada desta equipe neste celular.</string>
+    <string name="cpage_uninstall_none_title">Nada sobrou neste celular</string>
+    <string name="cpage_uninstall_none_line">Todos os apps desta equipe já foram removidos.</string>
+    <plurals name="cpage_uninstall_locked">
+        <item quantity="one">Libera %1$d dia depois que a equipe toda terminar. Até lá, mantenha os apps neste celular.</item>
+        <item quantity="many">Libera %1$d dias depois que a equipe toda terminar. Até lá, mantenha os apps neste celular.</item>
+        <item quantity="other">Libera %1$d dias depois que a equipe toda terminar. Até lá, mantenha os apps neste celular.</item>
+    </plurals>
+    <string name="cpage_uninstall_why_locked">Por que está bloqueado</string>
+    <string name="cpage_uninstall_gone_heading">Já removidos, fora da conta</string>
+    <string name="cpage_uninstall_row_asking">Android perguntando</string>
+    <string name="cpage_uninstall_row_removed">Removido</string>
+    <string name="cpage_uninstall_row_kept">Você manteve</string>
+    <string name="cpage_uninstall_row_left">Saiu da equipe</string>
+    <string name="cpage_uninstall_row_button">Desinstalar</string>
+</resources>

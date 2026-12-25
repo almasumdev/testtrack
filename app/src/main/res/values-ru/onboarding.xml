@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_brand">TestTrack</string>
+    <string name="intro_skip">Пропустить</string>
+    <string name="intro_next">Далее</string>
+    <string name="intro_start">Посмотреть TestTrack</string>
+    <string name="intro_sign_in">Уже с нами? Войти</string>
+    <string name="intro_page">Страница %1$d из %2$d</string>
+    <string name="intro_together_label">ТЕСТИРОВЩИКИ ДЛЯ ВАШЕГО ПРИЛОЖЕНИЯ</string>
+    <string name="intro_together_title">12 тестировщиков бесплатно</string>
+    <string name="intro_together_body">Google Play требует от новых разработчиков 12 тестировщиков на 14 дней. Здесь вы тестируете чужие приложения, а их авторы тестируют ваше. Без денег.</string>
+    <string name="intro_feedback_label">ОТЗЫВЫ</string>
+    <string name="intro_feedback_title">Настоящие отзывы бесплатно</string>
+    <string name="intro_feedback_body">Живые люди пользуются вашим приложением и пишут отзыв в Google Play о том, что вас интересует. Платите tix, а не деньгами.</string>
+    <string name="intro_progress_label">14 ДНЕЙ В КОМАНДЕ</string>
+    <string name="intro_progress_title">Несколько минут в день, бесплатно</string>
+    <string name="intro_progress_body">В команде 15 человек, и каждый 14 дней подряд открывает приложения остальных.</string>
+    <string name="intro_share_label">ДОБАВЬТЕ ПРИЛОЖЕНИЕ</string>
+    <string name="intro_share_title">Хватит одной ссылки</string>
+    <string name="intro_share_body">Вставьте ссылку из Play или имя пакета, потом займите место в команде или попросите отзывы.</string>
+    <string name="intro_explore_label">БЕЗ АККАУНТА</string>
+    <string name="intro_explore_title">Сначала осмотритесь</string>
+    <string name="intro_explore_body">Посмотрите, как устроены команды и отзывы. Аккаунт не нужен, платить не за что.</string>
+</resources>

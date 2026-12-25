@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- A button that saves what was typed. -->
+    <string name="apps_save">Simpan</string>
+    <string name="apps_name">Nama</string>
+    <string name="apps_optional">Opsional</string>
+    <string name="apps_about_title">Tentang aplikasi</string>
+    <string name="apps_short_description">Deskripsi singkat</string>
+    <string name="apps_full_description">Deskripsi lengkap</string>
+    <string name="apps_closed_test">Closed test</string>
+    <string name="apps_live">Rilis</string>
+    <string name="apps_how_to_add">Cara menambahkan</string>
+    <string name="apps_waiting_play">Menunggu Play</string>
+    <string name="apps_crew_test">Test di crew</string>
+    <string name="apps_your_app">Aplikasi kamu</string>
+
+    <!-- ===== My apps list. ===== -->
+    <string name="apps_signed_out_title">Login untuk lihat aplikasi kamu</string>
+    <string name="apps_signed_out_body">Aplikasi kamu dan perkembangannya tersimpan di akun kamu.</string>
+    <string name="apps_sign_in">Login</string>
+    <string name="apps_offline_title">Aplikasi kamu tidak bisa dimuat</string>
+    <string name="apps_empty_title">Belum ada yang ditambahkan</string>
+    <string name="apps_empty_body">Cukup tambahkan aplikasi sekali. Setelah itu, dari halamannya, kamu bisa masukkan ke crew untuk closed test di Play, atau minta feedback dari developer lain.</string>
+    <string name="apps_empty_add">Tambah aplikasi</string>
+    <string name="apps_loading_list">Memuat aplikasi kamu</string>
+    <string name="apps_loading_one">Memuat aplikasi</string>
+    <string name="apps_load_failed">Aplikasi kamu tidak bisa dimuat</string>
+    <string name="apps_gone_title">Aplikasi ini tidak ada di Aplikasiku</string>
+    <string name="apps_gone_body">Mungkin sudah dihapus dari HP lain.</string>
+    <string name="apps_live_on_play">Sudah rilis di Google Play</string>
+
+    <!-- The one line under an app\'s name on My apps. It must fit on one narrow line. -->
+    <plurals name="apps_status_to_check">
+        <item quantity="other">%1$s review perlu dicek</item>
+    </plurals>
+    <string name="apps_status_day">Hari ke-%1$d dari %2$d di %3$s</string>
+    <string name="apps_status_all_days">Semua %1$d hari selesai</string>
+    <string name="apps_status_starts_tonight">Mulai malam ini di %1$s</string>
+    <string name="apps_status_being_checked">Sedang dicek di %1$s</string>
+    <string name="apps_status_waiting_in">Menunggu di %1$s</string>
+    <plurals name="apps_status_reviews_in">
+        <item quantity="other">%1$d dari %2$d review masuk</item>
+    </plurals>
+    <string name="apps_status_collecting">Mengumpulkan feedback</string>
+    <plurals name="apps_crew_tests_done">
+        <item quantity="other">%1$d test crew selesai</item>
+    </plurals>
+    <plurals name="apps_status_all_reviews_in">
+        <item quantity="other">Semua %1$d review masuk</item>
+    </plurals>
+    <string name="apps_status_feedback_closed">Feedback ditutup</string>
+    <string name="apps_status_not_in_crew">Belum ikut crew</string>
+    <string name="apps_status_ready_feedback">Siap untuk feedback</string>
+    <string name="apps_status_add_group">Tambahkan grup ke track-nya</string>
+    <string name="apps_status_ready_crew">Siap masuk crew</string>
+
+    <!-- ===== The mark for a problem on an app, and the card it opens. ===== -->
+
+    <!-- Screen reader action on the red mark. -->
+    <string name="apps_problem_show">Lihat masalahnya</string>
+    <string name="apps_problems_pair">%1$s. %2$s</string>
+    <string name="apps_problem_pane">Masalah di %1$s</string>
+    <string name="apps_problem_open_app">Buka aplikasi</string>
+    <string name="apps_problem_unlisted_title">Tidak bisa di-install</string>
+    <string name="apps_problem_unverified_title">Belum terverifikasi</string>
+    <string name="apps_problem_sent_back_title">Dikembalikan oleh %1$s</string>
+    <string name="apps_problem_sent_back_title_noname">Dikembalikan oleh crew-nya</string>
+    <string name="apps_problem_taken_out_title">Dikeluarkan dari %1$s</string>
+    <string name="apps_problem_taken_out_title_noname">Dikeluarkan dari crew-nya</string>
+    <string name="apps_problem_unlisted_body">Tester tidak bisa install, jadi sementara tidak tampil di Circle.</string>
+    <string name="apps_problem_unverified_body">Tambahkan grup tester ke closed test, lalu ketuk Verifikasi.</string>
+    <string name="apps_problem_sent_back_body">Perbaiki yang ditemukan crew, lalu masukkan lagi.</string>
+    <string name="apps_problem_taken_out_body">Sudah tidak ikut test ini.</string>
+
+    <!-- ===== One app\'s page. ===== -->
+
+    <!-- Screen reader label of the bin in the top bar. -->
+    <string name="apps_delete_app">Hapus aplikasi</string>
+    <string name="apps_cant_delete">Tidak bisa dihapus.</string>
+    <string name="apps_action_failed">Belum berhasil</string>
+    <string name="apps_change_icon">Ganti ikon</string>
+    <string name="apps_rename">Ganti nama</string>
+    <string name="apps_verified_play">Terverifikasi di Play</string>
+    <string name="apps_verified_crew">Diverifikasi crew-nya</string>
+    <string name="apps_verified_review">Diverifikasi lewat review</string>
+    <string name="apps_not_verified">Belum terverifikasi</string>
+    <string name="apps_checking_play">Mengecek Play</string>
+    <string name="apps_its_live">Sudah rilis di Play</string>
+    <string name="apps_mark_live_title">Tandai %1$s sudah rilis?</string>
+    <string name="apps_mark_live_body">Kami cek halaman Play-nya. Setelah rilis, tidak bisa masuk crew lagi.</string>
+    <string name="apps_mark_live_confirm">Tandai rilis</string>
+    <string name="apps_delete_title">Hapus %1$s?</string>
+    <string name="apps_delete_body">Aplikasi ini hilang dari Aplikasiku.</string>
+    <string name="apps_delete_confirm">Hapus</string>
+
+    <!-- Edit details sheet. -->
+    <string name="apps_edit_title">Edit detail</string>
+    <string name="apps_edit_failed">Belum tersimpan</string>
+    <string name="apps_about_from_play">Dari Play</string>
+
+    <!-- The card for an app nothing has verified. -->
+    <string name="apps_verify_add_group">Tambahkan grup tester kami</string>
+    <string name="apps_verify_live_body">Google Play tidak merespons saat kamu menambahkannya. Kami terus mengecek, atau kamu bisa cek sekarang.</string>
+    <string name="apps_verify_closed_body">Tambahkan alamat ini ke tester di track tertutup, lalu ketuk Verifikasi sekarang.</string>
+    <string name="apps_verify_other_title">Cara verifikasi lainnya</string>
+    <string name="apps_verify_other_body">Terverifikasi juga kalau dua anggota crew berhasil install, atau kamu menyetujui sebuah review.</string>
+    <string name="apps_verify_now">Verifikasi sekarang</string>
+
+    <!-- ===== Crew block on an app\'s page. ===== -->
+
+    <!-- Tag after the Crew test heading: when this is for. -->
+    <string name="apps_crew_when">Sebelum produksi</string>
+    <string name="apps_crew_start_line">Hari test yang diminta Google</string>
+    <string name="apps_find_crew">Cari crew</string>
+    <string name="apps_put_in">Masukkan</string>
+    <string name="apps_crew_reports_footer">Tulisan anggota, terbaru di atas. Nama penulisnya tidak ditampilkan.</string>
+
+    <!-- Where the app is with crews, one line of its row. %1$s is the crew\'s name. -->
+    <string name="apps_crew_live_apps">Aplikasi rilis untuk feedback, bukan crew</string>
+    <string name="apps_crew_not_yet">Belum ikut crew</string>
+    <string name="apps_crew_filling">Di %1$s, sedang terisi</string>
+    <string name="apps_crew_checking">Di %1$s, anggota mengecek</string>
+    <string name="apps_crew_starts">%1$s mulai tengah malam waktu kamu</string>
+    <string name="apps_crew_nights_done">Hari test kamu di %1$s sudah selesai</string>
+    <string name="apps_crew_sent_back">Dikembalikan oleh %1$s</string>
+    <string name="apps_crew_left">Keluar dari %1$s karena bolong</string>
+
+    <!-- ===== Feedback block on an app\'s page. ===== -->
+    <string name="apps_feedback_heading">Feedback</string>
+    <string name="apps_feedback_when">Kapan saja</string>
+    <string name="apps_feedback_start_line">Orang asli mencoba, lalu mereview</string>
+    <string name="apps_feedback_get_reviews">Dapatkan review</string>
+    <string name="apps_feedback_ask">Minta</string>
+    <string name="apps_feedback_ask_again">Minta lagi</string>
+    <string name="apps_feedback_earlier">Sebelumnya</string>
+    <string name="apps_request_on_circle">Di Circle</string>
+    <string name="apps_request_off_circle">Tidak di Circle</string>
+    <string name="apps_request_done">Selesai</string>
+    <string name="apps_request_closed">Ditutup</string>
+    <string name="apps_request_on_circle_on">Di Circle %1$s</string>
+    <string name="apps_request_off_circle_on">Turun dari Circle %1$s</string>
+    <string name="apps_request_done_on">Selesai %1$s</string>
+    <string name="apps_request_closed_on">Ditutup %1$s</string>
+    <plurals name="apps_request_all_in">
+        <item quantity="other">Semua %1$d review masuk</item>
+    </plurals>
+    <string name="apps_request_none_in">Belum ada review masuk</string>
+    <plurals name="apps_request_some_in">
+        <item quantity="other">%1$d dari %2$d review masuk</item>
+    </plurals>
+    <string name="apps_faces_word_done">selesai</string>
+    <string name="apps_faces_word_to_check">perlu dicek</string>
+    <string name="apps_faces_word_under_way">berjalan</string>
+    <string name="apps_faces_word_open">kosong</string>
+    <plurals name="apps_faces_spoken_done">
+        <item quantity="other">%1$d selesai</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_to_check">
+        <item quantity="other">%1$d perlu dicek</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_under_way">
+        <item quantity="other">%1$d berjalan</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_open">
+        <item quantity="other">%1$d kosong</item>
+    </plurals>
+    <string name="apps_faces_none">Belum ada review</string>
+    <string name="apps_feedback_cant_install">Tester tidak bisa install</string>
+    <string name="apps_feedback_fix">Perbaiki</string>
+    <plurals name="apps_feedback_waiting">
+        <item quantity="other">%1$d menunggu kamu</item>
+    </plurals>
+    <string name="apps_feedback_check">Cek</string>
+    <plurals name="apps_feedback_tix_back">
+        <item quantity="other">%1$d tix kembali</item>
+    </plurals>
+    <string name="apps_feedback_on_it">Tester sedang mencobanya</string>
+
+    <!-- ===== Picking an app to ask feedback on. ===== -->
+    <string name="apps_picker_title">Feedback untuk aplikasi yang mana?</string>
+    <string name="apps_picker_can_go">Aplikasi kamu yang bisa sekarang.</string>
+    <string name="apps_picker_none">Kamu belum menambah aplikasi.</string>
+    <string name="apps_picker_all_open">Semua aplikasi kamu sudah punya permintaan terbuka.</string>
+    <string name="apps_picker_add">Tambah aplikasi baru</string>
+
+    <!-- ===== Add an app. ===== -->
+
+    <!-- Title of the page. -->
+    <string name="apps_add_title">Tambah aplikasi</string>
+    <string name="apps_add_group_heading">Pertama, tambahkan grup tester kami</string>
+    <string name="apps_add_pick_from_phone">Pilih dari HP ini</string>
+    <string name="apps_add_pick_line">Bisa walau Play belum siap</string>
+    <string name="apps_add_pick">Pilih</string>
+    <string name="apps_add_or">atau</string>
+    <string name="apps_add_link_field">Link Play atau nama paket</string>
+    <string name="apps_add_finding">Mencari aplikasi kamu</string>
+    <string name="apps_add_find">Cari aplikasi saya</string>
+    <string name="apps_add_to_mine">Tambah ke Aplikasiku</string>
+    <string name="apps_add_found">Ada di Play</string>
+
+    <!-- The sheet of apps on this phone. -->
+    <string name="apps_pick_title">Pilih aplikasi kamu</string>
+    <string name="apps_pick_search">Cari nama atau paket</string>
+    <string name="apps_pick_none">Tidak ada aplikasi yang bisa dipilih di HP ini.</string>
+    <string name="apps_pick_no_match">Tidak ada aplikasi di HP ini yang cocok dengan \"%1$s\".</string>
+    <string name="apps_pick_picked">Dipilih</string>
+    <string name="apps_app_icon">Ikon aplikasi</string>
+    <string name="apps_testbuild_title">Ini test build</string>
+    <string name="apps_testbuild_why">Bukan versi yang di-install dari Play, jadi tester tidak akan menemukannya.</string>
+    <string name="apps_testbuild_step_install">1. Install aplikasi kamu dari Play.</string>
+    <string name="apps_testbuild_step_pick_here">2. Pilih di sini.</string>
+    <string name="apps_testbuild_step_choose_another">2. Ketuk Pilih aplikasi lain, lalu pilih itu.</string>
+    <string name="apps_choose_another">Pilih aplikasi lain</string>
+    <string name="apps_not_checked">Belum dicek</string>
+    <string name="apps_rename_title">Nama aplikasi</string>
+    <string name="apps_rename_hint">Sama seperti di Play</string>
+    <string name="apps_picked_live_note">Kami mencarinya di halaman publik Google Play saat kamu menambahkannya.</string>
+    <string name="apps_picked_closed_note">Kami cek di Play setelah grup tester kami ada di track tertutup. Sebelum itu pun sudah bisa masuk crew.</string>
+
+    <!-- Why Google Play would not show the app: a title, then what to do. -->
+    <string name="apps_lookup_offline_title">Tidak bisa terhubung</string>
+    <string name="apps_lookup_offline_body">Cek koneksi internet, lalu coba lagi. Link aplikasi kamu masih ada di sini.</string>
+    <string name="apps_lookup_link_title">Cek link aplikasi</string>
+    <string name="apps_lookup_link_body">Masukkan link Play lengkap atau nama paket, misalnya com.eazyverse.timelapse.</string>
+    <string name="apps_lookup_not_found_title">Aplikasi ini tidak ditemukan</string>
+    <string name="apps_lookup_not_found_body">Cek nama paketnya. Kalau aplikasinya belum rilis, pilih Closed testing.</string>
+    <string name="apps_lookup_hidden_title">Halaman Play ini tidak bisa kami akses</string>
+    <string name="apps_lookup_hidden_body">Cek apakah grup tester kami ada di track tertutup dan rilisnya sudah keluar. Baru saja ditambahkan? Play bisa butuh beberapa jam. Kamu juga bisa pilih dari HP ini.</string>
+    <string name="apps_lookup_down_title">Cek Play sedang gangguan di pihak kami</string>
+    <string name="apps_lookup_down_body">Aplikasi kamu tidak bermasalah. Coba lagi, atau pilih dari HP ini.</string>
+    <string name="apps_lookup_unavailable_title">Pencarian aplikasi belum tersedia</string>
+    <string name="apps_lookup_other_title">Aplikasi kamu tidak ditemukan</string>
+
+    <!-- Messages on an app\'s page when an action failed. -->
+    <string name="apps_bad_picture">Gambar itu tidak bisa dipakai. Coba yang lain.</string>
+    <string name="apps_unreachable">TestTrack tidak bisa dihubungi. Cek koneksi.</string>
+
+    <!-- ===== What members wrote about your app. ===== -->
+    <plurals name="apps_reports_count">
+        <item quantity="other">%1$d laporan</item>
+    </plurals>
+    <string name="apps_reports_show_less">Ringkas</string>
+    <string name="apps_reports_show_all">Lihat semua (%1$d)</string>
+
+    <!-- ===== Updating TestTrack. ===== -->
+    <string name="apps_update_needed">Perlu update</string>
+    <string name="apps_update_title">Update untuk lanjut</string>
+    <string name="apps_update_body">Versi TestTrack ini sudah usang. Update supaya bisa terus test bersama crew dan mengumpulkan tix.</string>
+    <string name="apps_update_restart_now">Mulai ulang sekarang</string>
+    <string name="apps_update_open_store">Buka Play Store</string>
+    <string name="apps_update_starting">Memulai download</string>
+    <string name="apps_update_button">Update</string>
+    <string name="apps_update_ask_title">Mulai ulang untuk update?</string>
+    <string name="apps_update_version_ready">Versi %1$s sudah siap.</string>
+    <string name="apps_update_ready">Update sudah siap.</string>
+    <string name="apps_update_restarts">TestTrack mulai ulang dalam beberapa detik.</string>
+    <string name="apps_update_restart">Mulai ulang</string>
+    <string name="apps_update_later">Nanti</string>
+    <string name="apps_update_restart_to">Mulai ulang untuk update</string>
+    <string name="apps_update_downloading">Mendownload</string>
+    <string name="apps_update_downloading_label">Update sedang di-download</string>
+    <string name="apps_update_app">Update TestTrack</string>
+    <string name="apps_update_available">Ada update</string>
+
+    <!-- ===== Reporting that an app won\'t install (the tester). ===== -->
+
+    <!-- %1$s is the app\'s name. -->
+    <string name="apps_report_title">Tidak bisa install %1$s?</string>
+    <string name="apps_report_body_slot">Developer melihat alasannya, bukan nama kamu. Kuota kamu dibuka untuk orang lain, dan tidak ada yang merugikan kamu.</string>
+    <string name="apps_report_body_time">Developer melihat alasannya, bukan nama kamu. Waktu kamu berhenti sampai diperbaiki, dan tidak ada yang merugikan kamu.</string>
+    <string name="apps_report_send">Kirim</string>
+    <string name="apps_report_why">Alasan</string>
+    <string name="apps_report_note">Catatan untuk developer</string>
+    <string name="apps_report_note_example">Tertunda 20 menit, lalu berhenti</string>
+    <string name="apps_report_say_what">Ceritakan apa yang terjadi</string>
+    <string name="apps_report_not_in_group">Link tester tidak bisa saya akses</string>
+    <string name="apps_report_no_install_button">Saya sudah ikut test, tapi tidak ada tombol Instal di Play</string>
+    <string name="apps_report_not_in_country">Tidak tersedia di negara saya</string>
+    <string name="apps_report_not_for_phone">Tidak tersedia untuk HP saya</string>
+    <string name="apps_report_not_found">Di Play tertulis aplikasinya tidak ditemukan</string>
+    <string name="apps_report_old_android">Butuh versi Android lebih baru</string>
+    <string name="apps_report_stuck">Tombol Instal abu-abu atau macet di \"Tertunda\"</string>
+    <string name="apps_report_crashes">Bisa di-install, tapi crash saat dibuka</string>
+
+    <!-- ===== Install reports, as the developer sees them. ===== -->
+    <string name="apps_reports_address_info">Cek alamat ini ada di daftar tester closed test dan rilisnya sudah diluncurkan.</string>
+    <plurals name="apps_reports_testers_cant">
+        <item quantity="other">%1$d tester tidak bisa install</item>
+    </plurals>
+    <plurals name="apps_reports_paused_testers_cant">
+        <item quantity="other">Dijeda: %1$d tester tidak bisa install</item>
+    </plurals>
+    <string name="apps_reports_hide_reasons">Sembunyikan alasan</string>
+    <string name="apps_reports_show_reasons">Lihat alasan</string>
+    <string name="apps_reports_blocked">Tester baru tidak bisa ambil sampai kamu perbaiki.</string>
+    <plurals name="apps_reports_cleared">
+        <item quantity="other">%1$d laporan sebelumnya sudah dibersihkan.</item>
+    </plurals>
+    <string name="apps_reports_fixed">Sudah diperbaiki</string>
+
+    <!-- ===== A review held because the app won\'t install (the tester). ===== -->
+
+    <!-- Button. -->
+    <string name="apps_hold_cant_install">Gagal install</string>
+    <string name="apps_hold_waiting">Menunggu developer</string>
+    <string name="apps_hold_slot_open">Kuota kamu dibuka untuk orang lain. [b]Tidak ada yang merugikan kamu[/b].</string>
+    <string name="apps_hold_time_paused">Waktu kamu [b]dijeda[/b] dan tidak ada yang merugikan kamu.</string>
+    <string name="apps_hold_info">Kamu sudah memberi tahu bahwa tidak bisa di-install. Kami kabari kalau sudah diperbaiki.</string>
+    <string name="apps_hold_fixed">Menurut developer, sudah diperbaiki.</string>
+    <string name="apps_hold_start_again">Mulai lagi untuk dapat kuota.</string>
+    <string name="apps_hold_try_again">Coba install lagi.</string>
+    <string name="apps_sideload_old">Install versi Google Play untuk lanjut.</string>
+    <string name="apps_sideload">Versi ini bukan dari Google Play. Hapus, lalu install dari Play.</string>
+    <string name="apps_drop_title">Batalkan review ini?</string>
+    <string name="apps_drop_body">Tidak ada yang merugikan kamu, dan bisa diambil lagi setelah diperbaiki.</string>
+    <string name="apps_drop_confirm">Batalkan saja</string>
+    <string name="apps_drop_keep">Tetap tunggu</string>
+
+    <!-- ===== No review option on Play. ===== -->
+    <string name="apps_noplay_title_fixes">Tidak ada opsi ulasan di Play?</string>
+    <string name="apps_noplay_title_send">Kirim feedback di sini</string>
+    <string name="apps_noplay_why_send">Feedback kamu dikirim ke developer di sini. Tidak ada ulasan yang diposting di Play.</string>
+    <plurals name="apps_noplay_pays">
+        <item quantity="other">Bayaran [b]%1$d tix[/b] ([b]separuh[/b]), kalau disetujui.</item>
+    </plurals>
+    <string name="apps_noplay_screenshot">Screenshot</string>
+    <string name="apps_noplay_screenshot_how">Play terbuka dengan tombol kamera. Ambil halaman yang memperlihatkan tidak ada opsi ulasan.</string>
+    <string name="apps_noplay_written">Feedback tertulis</string>
+    <plurals name="apps_noplay_written_how">
+        <item quantity="other">Tulis minimal %1$d karakter untuk developer.</item>
+    </plurals>
+    <string name="apps_noplay_capture">Screenshot di Play</string>
+    <string name="apps_noplay_back">Kembali ke solusi</string>
+    <string name="apps_noplay_try_first">Coba solusi ini dulu sebelum kirim feedback di sini.</string>
+    <string name="apps_noplay_account">Akun Google</string>
+    <string name="apps_noplay_account_how">Pakai akun yang kamu gunakan untuk install aplikasi ini.</string>
+    <string name="apps_noplay_tester">Status tester</string>
+    <string name="apps_noplay_tester_how">Kalau di Play kamu terdaftar sebagai tester, keluar dari test lalu tunggu beberapa menit.</string>
+    <string name="apps_noplay_existing">Ulasan lama</string>
+    <string name="apps_noplay_existing_how">\"Edit ulasan\" berarti kamu sudah pernah mengulas. Ini tidak dihitung sebagai ulasan baru.</string>
+    <string name="apps_noplay_update">Update Play Store</string>
+    <string name="apps_noplay_update_how">Update Play Store, lalu buka lagi halaman aplikasinya.</string>
+    <string name="apps_noplay_still_none">Masih tidak ada opsi ulasan</string>
+    <string name="apps_noplay_keep_trying">Coba lagi di Play</string>
+</resources>

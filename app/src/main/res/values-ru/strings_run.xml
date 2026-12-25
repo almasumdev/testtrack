@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_action_update">Обновить</string>
+    <string name="run_action_uninstall">Удалить</string>
+    <string name="run_action_withdraw">Отозвать</string>
+    <string name="run_action_write">Написать</string>
+    <string name="run_action_add_screenshot">Скриншот</string>
+    <string name="run_action_report">Пожаловаться</string>
+
+    <!-- The app was taken out of the run. -->
+    <string name="run_tile_left">Выбыло из круга</string>
+    <string name="run_tile_left_why">Это приложение больше не нужно тестировать.</string>
+    <string name="run_tile_reported_not_installed">Жалоба, не установлено</string>
+    <string name="run_tile_reported_needs_play">Жалоба, нужна копия из Play</string>
+    <string name="run_tile_reported_needs_update">Жалоба, нужно обновить</string>
+    <string name="run_tile_reported_tonight">Жалоба на сегодня</string>
+    <string name="run_tile_play_required">Нужна копия из Play</string>
+    <string name="run_tile_not_installed">Не установлено</string>
+    <string name="run_tile_outside_play">Эта копия установлена не из Google Play. Установите версию из Play, чтобы тесты засчитывались.</string>
+    <string name="run_tile_update_required">Нужно обновление</string>
+    <string name="run_tile_update_available">Есть обновление</string>
+    <string name="run_tile_upload_waiting">Ждёт загрузки</string>
+    <string name="run_tile_upload_failed">Не загрузилось</string>
+    <string name="run_tile_uploading_shot">Загружаем скриншот</string>
+    <string name="run_tile_upload_late_why">Скриншот сохранён на телефоне и ждёт больше 3 часов. Повторите загрузку, чтобы завершить тест.</string>
+    <string name="run_tile_upload_failed_why">Скриншот сохранён на телефоне. Повторите, чтобы завершить тест.</string>
+    <string name="run_tile_upload_going_why">Тест засчитается после загрузки.</string>
+    <string name="run_tile_shot_needed">Нужен скриншот</string>
+    <string name="run_shot_saved_why">Время в приложении сохранено. Добавьте его скриншот, чтобы тест засчитался.</string>
+    <string name="run_tile_opened">Открыто сегодня</string>
+    <string name="run_tile_optional">Сегодня по желанию</string>
+    <string name="run_tile_ready">Можно тестировать</string>
+    <string name="run_tile_feedback_overdue">Отзыв просрочен</string>
+    <string name="run_tile_feedback_why">Отправьте личный отзыв в Google Play, чтобы тесты засчитывались.</string>
+    <string name="run_tile_feedback_sent">Отзыв отправлен</string>
+    <string name="run_tile_picture_not_sent">Скриншот не отправлен</string>
+    <string name="run_tile_picture_retry_why">Скриншот отзыва сохранён на телефоне. Повторите отправку.</string>
+    <string name="run_tile_uploading_picture">Загружаем скриншот отзыва</string>
+    <string name="run_tile_private_overdue">Личный отзыв просрочен</string>
+    <string name="run_tile_private_by">Личный отзыв [b]до конца дня %1$d[/b]</string>
+
+    <!-- The row of small app icons, read out by TalkBack. -->
+    <string name="run_icons_said">Приложения на сегодня: %1$s, %2$s, %3$s.</string>
+    <string name="run_icons_said_out">Приложения на сегодня: %1$s, %2$s, %3$s, %4$s.</string>
+    <plurals name="run_icons_opened">
+        <item quantity="one">открыто: %1$d</item>
+        <item quantity="few">открыто: %1$d</item>
+        <item quantity="many">открыто: %1$d</item>
+        <item quantity="other">открыто: %1$d</item>
+    </plurals>
+    <plurals name="run_icons_reported">
+        <item quantity="one">с жалобой: %1$d</item>
+        <item quantity="few">с жалобой: %1$d</item>
+        <item quantity="many">с жалобой: %1$d</item>
+        <item quantity="other">с жалобой: %1$d</item>
+    </plurals>
+    <plurals name="run_icons_left">
+        <item quantity="one">осталось: %1$d</item>
+        <item quantity="few">осталось: %1$d</item>
+        <item quantity="many">осталось: %1$d</item>
+        <item quantity="other">осталось: %1$d</item>
+    </plurals>
+    <plurals name="run_icons_out">
+        <item quantity="one">выбыло: %1$d</item>
+        <item quantity="few">выбыло: %1$d</item>
+        <item quantity="many">выбыло: %1$d</item>
+        <item quantity="other">выбыло: %1$d</item>
+    </plurals>
+
+    <!-- %2$s is the version number. -->
+    <string name="run_update_named_now">%1$s: вышла версия %2$s. Открытия старой копии больше не считаются, обновите приложение перед запуском.</string>
+    <string name="run_update_new_now">%1$s: вышла новая версия. Открытия старой копии больше не считаются, обновите приложение перед запуском.</string>
+    <string name="run_update_named_until">%1$s: вышла версия %2$s. Ваша копия засчитывается, пока не наступит срок (%3$s). Потом только новая.</string>
+    <string name="run_update_new_until">%1$s: вышла новая версия. Ваша копия засчитывается, пока не наступит срок (%2$s). Потом только новая.</string>
+
+    <!-- Button that opens the crew\'s page. -->
+    <string name="run_view_crew">К команде</string>
+    <string name="run_open_app">Открыть приложение %1$s</string>
+    <string name="run_nights_done">Ваш круг пройден</string>
+    <string name="run_miss_tonight_too">Пропустите и сегодня, и приложение выбудет из команды.</string>
+    <string name="run_no_need_tonight">Сегодня его можно не открывать.</string>
+    <plurals name="run_tix_earned">
+        <item quantity="one">Заработано %1$d tix</item>
+        <item quantity="few">Заработано %1$d tix</item>
+        <item quantity="many">Заработано %1$d tix</item>
+        <item quantity="other">Заработано %1$d tix</item>
+    </plurals>
+
+    <!-- Run tab, the top card about tonight. -->
+    <string name="run_summary_tonight">Сегодня</string>
+    <string name="run_summary_guide">Памятка</string>
+    <plurals name="run_summary_left_caption">
+        <item quantity="one">приложение осталось сегодня</item>
+        <item quantity="few">приложения осталось сегодня</item>
+        <item quantity="many">приложений осталось сегодня</item>
+        <item quantity="other">приложений осталось сегодня</item>
+    </plurals>
+    <string name="run_summary_completed">готово</string>
+    <string name="run_summary_opened">открыто</string>
+    <string name="run_summary_nothing_more">Больше ничего не нужно</string>
+    <plurals name="run_summary_apps_left">
+        <item quantity="one">Осталось %1$d приложение</item>
+        <item quantity="few">Осталось %1$d приложения</item>
+        <item quantity="many">Осталось %1$d приложений</item>
+        <item quantity="other">Осталось %1$d приложений</item>
+    </plurals>
+    <string name="run_summary_nothing_tonight">Сегодня ничего не нужно</string>
+    <string name="run_summary_done_tonight">На сегодня всё</string>
+    <string name="run_summary_closes">Команда закроется, когда закончат все участники.</string>
+    <string name="run_summary_out">Ваше приложение больше не участвует в этих кругах.</string>
+    <string name="run_summary_crews_to_go">%1$s, впереди %2$s</string>
+    <string name="run_summary_per_app">%1$d с на приложение</string>
+    <plurals name="run_summary_nights_left">
+        <item quantity="one">Остался %1$d день</item>
+        <item quantity="few">Осталось %1$d дня</item>
+        <item quantity="many">Осталось %1$d дней</item>
+        <item quantity="other">Осталось %1$d дней</item>
+    </plurals>
+    <string name="run_summary_run_all">Открыть все</string>
+    <plurals name="run_summary_run_all_ready">
+        <item quantity="one">Открыть %1$d приложение</item>
+        <item quantity="few">Открыть все (%1$d)</item>
+        <item quantity="many">Открыть все (%1$d)</item>
+        <item quantity="other">Открыть все (%1$d)</item>
+    </plurals>
+
+    <!-- %1$s and %2$s are lengths of time from run_guide_seconds. -->
+    <string name="run_guide_open">Открывайте каждое приложение на [b]%1$s[/b]. Чтобы засчиталось, нужно [b]%2$s[/b] на экране и [b]скриншот[/b].</string>
+    <plurals name="run_guide_seconds">
+        <item quantity="one">%1$d секунду</item>
+        <item quantity="few">%1$d секунды</item>
+        <item quantity="many">%1$d секунд</item>
+        <item quantity="other">%1$d секунд</item>
+    </plurals>
+    <string name="run_guide_setup">Установите из [b]Google Play[/b], разрешите [b]доступ к данным об использовании[/b] и подтвердите [b]показ экрана[/b] на весь прогон.</string>
+    <string name="run_guide_midnight">Откройте нужные приложения до [b]вашей полуночи[/b]. Неотправленные скриншоты уйдут сами.</string>
+    <string name="run_guide_done">Понятно</string>
+
+    <!-- Run tab, the "Updates" section under the top card. -->
+    <string name="run_updates_heading">Что нового</string>
+    <plurals name="run_updates_to_install">
+        <item quantity="one">Установить %1$d приложение</item>
+        <item quantity="few">Установить %1$d приложения</item>
+        <item quantity="many">Установить %1$d приложений</item>
+        <item quantity="other">Установить %1$d приложений</item>
+    </plurals>
+    <plurals name="run_updates_get_copy">
+        <item quantity="one">Нужна версия из Google Play</item>
+        <item quantity="few">Нужна версия из Google Play</item>
+        <item quantity="many">Нужна версия из Google Play</item>
+        <item quantity="other">Нужна версия из Google Play</item>
+    </plurals>
+    <string name="run_updates_view">Смотреть</string>
+    <string name="run_updates_missed">Вчера пропуск</string>
+    <string name="run_updates_missed_in">%1$s: вчера пропуск</string>
+    <plurals name="run_updates_left">
+        <item quantity="one">Осталось %1$d приложение [b]до полуночи[/b]</item>
+        <item quantity="few">Осталось %1$d приложения [b]до полуночи[/b]</item>
+        <item quantity="many">Осталось %1$d приложений [b]до полуночи[/b]</item>
+        <item quantity="other">Осталось %1$d приложений [b]до полуночи[/b]</item>
+    </plurals>
+    <plurals name="run_updates_left_in">
+        <item quantity="one">%2$s: осталось %1$d приложение [b]до полуночи[/b]</item>
+        <item quantity="few">%2$s: осталось %1$d приложения [b]до полуночи[/b]</item>
+        <item quantity="many">%2$s: осталось %1$d приложений [b]до полуночи[/b]</item>
+        <item quantity="other">%2$s: осталось %1$d приложений [b]до полуночи[/b]</item>
+    </plurals>
+    <string name="run_updates_finish">Откройте все нужные приложения до вашей полуночи.</string>
+
+    <!-- Screenshots that are missing or not sent yet, under "Updates". -->
+    <string name="run_shots_missing">Нет скриншота</string>
+    <string name="run_shots_time_saved">%1$s: время теста сохранено</string>
+    <string name="run_shots_retake_or_saved">Можно переснять или взять сохранённый скриншот.</string>
+    <string name="run_shots_add">Добавить</string>
+    <string name="run_shots_waiting">Загрузка ждёт больше 3 часов</string>
+    <plurals name="run_shots_failed">
+        <item quantity="one">Не загрузился %1$d скриншот</item>
+        <item quantity="few">Не загрузились %1$d скриншота</item>
+        <item quantity="many">Не загрузились %1$d скриншотов</item>
+        <item quantity="other">Не загрузились %1$d скриншотов</item>
+    </plurals>
+    <plurals name="run_shots_uploading">
+        <item quantity="one">Загружаем %1$d скриншот</item>
+        <item quantity="few">Загружаем %1$d скриншота</item>
+        <item quantity="many">Загружаем %1$d скриншотов</item>
+        <item quantity="other">Загружаем %1$d скриншотов</item>
+    </plurals>
+    <plurals name="run_shots_saved">
+        <item quantity="one">%1$d скриншот сохранён на телефоне</item>
+        <item quantity="few">%1$d скриншота сохранены на телефоне</item>
+        <item quantity="many">%1$d скриншотов сохранено на телефоне</item>
+        <item quantity="other">%1$d скриншотов сохранено на телефоне</item>
+    </plurals>
+    <string name="run_shots_late_why">Эти скриншоты ждут больше 3 часов. Тесты засчитаются после загрузки. Проверьте интернет и повторите.</string>
+    <string name="run_shots_failed_why">Скриншоты сохранены на телефоне. Повторите, чтобы завершить тесты.</string>
+    <plurals name="run_shots_counts_once">
+        <item quantity="one">Засчитается после отправки скриншотов. Проверьте, есть ли интернет.</item>
+        <item quantity="few">Засчитается после отправки скриншотов. Проверьте, есть ли интернет.</item>
+        <item quantity="many">Засчитается после отправки скриншотов. Проверьте, есть ли интернет.</item>
+        <item quantity="other">Засчитается после отправки скриншотов. Проверьте, есть ли интернет.</item>
+    </plurals>
+
+    <!-- Dialog for adding a missing screenshot. -->
+    <string name="run_choice_title">Добавьте скриншот</string>
+    <string name="run_choice_body">Время сохранено. Добавьте скриншот, чтобы тест засчитался.</string>
+    <string name="run_choice_retake">Переснять</string>
+    <string name="run_choice_use_saved">Из сохранённых</string>
+
+    <!-- Apps that "Run all" leaves out -->
+    <plurals name="run_attention_feedback">
+        <item quantity="one">%1$d приложение ждёт отзыва</item>
+        <item quantity="few">%1$d приложения ждут отзыва</item>
+        <item quantity="many">%1$d приложений ждут отзыва</item>
+        <item quantity="other">%1$d приложений ждут отзыва</item>
+    </plurals>
+    <plurals name="run_attention_update">
+        <item quantity="one">%1$d приложению нужно обновление</item>
+        <item quantity="few">%1$d приложениям нужно обновление</item>
+        <item quantity="many">%1$d приложениям нужно обновление</item>
+        <item quantity="other">%1$d приложениям нужно обновление</item>
+    </plurals>
+    <plurals name="run_attention_mixed">
+        <item quantity="one">%1$d приложение требует внимания</item>
+        <item quantity="few">%1$d приложения требуют внимания</item>
+        <item quantity="many">%1$d приложений требуют внимания</item>
+        <item quantity="other">%1$d приложений требуют внимания</item>
+    </plurals>
+    <string name="run_attention_feedback_why">Отправьте личные отзывы об этих приложениях в Google Play, чтобы тесты засчитывались.</string>
+    <string name="run_attention_update_why">Установленные копии старее нужных версий. Обновите их из Google Play перед тестированием.</string>
+    <string name="run_attention_mixed_why">Одним приложениям нужен личный отзыв, другим обновление из Google Play. Что сделать с каждым, смотрите в списке.</string>
+    <string name="run_attention_feedback_title">Ждут отзыва</string>
+    <string name="run_attention_update_title">Нужно обновить</string>
+    <string name="run_attention_mixed_title">Требуют внимания</string>
+    <string name="run_attention_ready">Эти приложения можно тестировать.</string>
+
+    <!-- The sheet listing apps to install. -->
+    <string name="run_installs_title">Нужно установить</string>
+    <string name="run_installs_ready">Всё готово, можно продолжать тестирование.</string>
+    <string name="run_installs_get_play">Установите копию из Google Play</string>
+    <string name="run_installs_missing">Ещё не на телефоне</string>
+
+    <!-- %1$d is tonight\'s night, %2$d how many the run has. -->
+    <string name="run_row_night">День %1$d из %2$d</string>
+    <string name="run_row_out">Вы выбыли</string>
+    <string name="run_row_starts_in">Старт через %1$s</string>
+    <string name="run_row_starts_any_moment">Вот-вот стартует</string>
+    <string name="run_row_app_out">Приложение выбыло</string>
+    <string name="run_row_done_tonight">На сегодня всё</string>
+    <plurals name="run_row_apps_left">
+        <item quantity="one">Осталось %1$d приложение сегодня</item>
+        <item quantity="few">Осталось %1$d приложения сегодня</item>
+        <item quantity="many">Осталось %1$d приложений сегодня</item>
+        <item quantity="other">Осталось %1$d приложений сегодня</item>
+    </plurals>
+    <plurals name="run_row_opened_yours">
+        <item quantity="one">Ваше открыли: %1$d из %2$d</item>
+        <item quantity="few">Ваше открыли: %1$d из %2$d</item>
+        <item quantity="many">Ваше открыли: %1$d из %2$d</item>
+        <item quantity="other">Ваше открыли: %1$d из %2$d</item>
+    </plurals>
+    <string name="run_row_missed">Вчера пропуск. Закончите сегодня, чтобы приложение осталось.</string>
+
+    <!-- A crew\'s page, the big card at the top about tonight. -->
+    <string name="run_hero_was_last">Это был последний день.</string>
+    <string name="run_hero_day_begins">День %1$d начнётся в полночь по вашему времени.</string>
+    <string name="run_hero_nothing_tonight">Сегодня открывать нечего.</string>
+    <string name="run_hero_no_misses">Пропусков нет.</string>
+    <string name="run_hero_owe_nothing">Сегодня ничего не нужно, так что пропустить нечего.</string>
+    <plurals name="run_hero_all_opened">
+        <item quantity="one">Открыто: %1$d.</item>
+        <item quantity="few">Открыты все %1$d.</item>
+        <item quantity="many">Открыты все %1$d.</item>
+        <item quantity="other">Открыты все %1$d.</item>
+    </plurals>
+    <string name="run_hero_not_from_play">%1$s: копия не из Google Play, сначала установите из Play.</string>
+    <string name="run_hero_needs_update">%1$s: сначала обновите, иначе не засчитается.</string>
+    <plurals name="run_hero_need_play">
+        <item quantity="one">Сначала %1$d приложению нужно обновление или копия из Google Play.</item>
+        <item quantity="few">Сначала %1$d приложениям нужно обновление или копия из Google Play.</item>
+        <item quantity="many">Сначала %1$d приложениям нужно обновление или копия из Google Play.</item>
+        <item quantity="other">Сначала %1$d приложениям нужно обновление или копия из Google Play.</item>
+    </plurals>
+    <plurals name="run_hero_volunteer_rule">
+        <item quantity="one">Откройте %1$d приложение до полуночи по вашему времени. Не откроете, и вы выбываете.</item>
+        <item quantity="few">Откройте все %1$d до полуночи по вашему времени. Пропустите хоть одно, и вы выбываете.</item>
+        <item quantity="many">Откройте все %1$d до полуночи по вашему времени. Пропустите хоть одно, и вы выбываете.</item>
+        <item quantity="other">Откройте все %1$d до полуночи по вашему времени. Пропустите хоть одно, и вы выбываете.</item>
+    </plurals>
+    <string name="run_hero_last_tonight">Сегодня последний день.</string>
+    <plurals name="run_hero_chip_missed">
+        <item quantity="one">День %1$d, пропусков: %2$d</item>
+        <item quantity="few">День %1$d, пропусков: %2$d</item>
+        <item quantity="many">День %1$d, пропусков: %2$d</item>
+        <item quantity="other">День %1$d, пропусков: %2$d</item>
+    </plurals>
+    <string name="run_hero_chip_day">День %1$d из %2$d</string>
+    <string name="run_hero_optional">Сегодня по желанию</string>
+    <string name="run_hero_done">На сегодня всё</string>
+    <plurals name="run_hero_left_tonight">
+        <item quantity="one">Осталось: %1$d</item>
+        <item quantity="few">Осталось: %1$d</item>
+        <item quantity="many">Осталось: %1$d</item>
+        <item quantity="other">Осталось: %1$d</item>
+    </plurals>
+    <plurals name="run_hero_nights_done">
+        <item quantity="one">Пройден %1$d день</item>
+        <item quantity="few">Пройдено %1$d дня</item>
+        <item quantity="many">Пройдено %1$d дней</item>
+        <item quantity="other">Пройдено %1$d дней</item>
+    </plurals>
+    <plurals name="run_hero_days_done">
+        <item quantity="one">Пройден %1$d день</item>
+        <item quantity="few">Пройдено %1$d дня</item>
+        <item quantity="many">Пройдено %1$d дней</item>
+        <item quantity="other">Пройдено %1$d дней</item>
+    </plurals>
+    <plurals name="run_hero_to_go">
+        <item quantity="one">Впереди: %1$d</item>
+        <item quantity="few">Впереди: %1$d</item>
+        <item quantity="many">Впереди: %1$d</item>
+        <item quantity="other">Впереди: %1$d</item>
+    </plurals>
+    <plurals name="run_hero_open_all">
+        <item quantity="one">Открыть все (%1$d)</item>
+        <item quantity="few">Открыть все (%1$d)</item>
+        <item quantity="many">Открыть все (%1$d)</item>
+        <item quantity="other">Открыть все (%1$d)</item>
+    </plurals>
+    <plurals name="run_hero_open_other">
+        <item quantity="one">Открыть остальные (%1$d)</item>
+        <item quantity="few">Открыть остальные (%1$d)</item>
+        <item quantity="many">Открыть остальные (%1$d)</item>
+        <item quantity="other">Открыть остальные (%1$d)</item>
+    </plurals>
+    <plurals name="run_hero_open_on_phone">
+        <item quantity="one">Открыть установленные (%1$d)</item>
+        <item quantity="few">Открыть установленные (%1$d)</item>
+        <item quantity="many">Открыть установленные (%1$d)</item>
+        <item quantity="other">Открыть установленные (%1$d)</item>
+    </plurals>
+    <plurals name="run_hero_chip_nights">
+        <item quantity="one">%1$d из %2$d дня</item>
+        <item quantity="few">%1$d из %2$d дней</item>
+        <item quantity="many">%1$d из %2$d дней</item>
+        <item quantity="other">%1$d из %2$d дней</item>
+    </plurals>
+    <string name="run_hero_finished">Вы закончили</string>
+    <string name="run_hero_finished_why">Ваш круг пройден. Команда закроется, когда закончат остальные.</string>
+    <string name="run_hero_nothing_to_open">Открывать нечего</string>
+
+    <!-- "Down nights" left of how many a run has, such as "1/2 left". -->
+    <string name="run_tools_downs_left">Осталось %1$d/%2$d</string>
+    <string name="run_tools_title">Сообщите команде</string>
+    <string name="run_tools_new_version">Новая версия в Play</string>
+    <string name="run_tools_play_has">В Play: %1$s</string>
+    <string name="run_tools_play_and_crew">В Play %1$s, у команды %2$s</string>
+    <string name="run_tools_update">Обновление</string>
+    <string name="run_tools_notify">Сообщить</string>
+    <string name="run_tools_down">Сегодня не работает</string>
+    <string name="run_tools_down_on">Отмечено</string>
+    <string name="run_tools_down_none">Не осталось</string>
+    <string name="run_tools_down_turn_on">Отметить</string>
+    <string name="run_tools_update_explain">«Обновление» сообщает команде, что в Google Play есть новая версия. На установку у них 24 часа.</string>
+    <plurals name="run_tools_down_explain">
+        <item quantity="one">«Сегодня не работает» значит, что сегодня никому не нужно открывать ваше приложение. За круг можно отметить %1$d раз.</item>
+        <item quantity="few">«Сегодня не работает» значит, что сегодня никому не нужно открывать ваше приложение. За круг можно отметить %1$d раза.</item>
+        <item quantity="many">«Сегодня не работает» значит, что сегодня никому не нужно открывать ваше приложение. За круг можно отметить %1$d раз.</item>
+        <item quantity="other">«Сегодня не работает» значит, что сегодня никому не нужно открывать ваше приложение. За круг можно отметить %1$d раз.</item>
+    </plurals>
+
+    <!-- %1$s is the owner\'s name, %2$s the crew\'s name. -->
+    <string name="run_sheet_by">Автор: %1$s. %2$s</string>
+    <string name="run_sheet_sign_in">Данные для входа</string>
+    <string name="run_sheet_no_sign_in">Вход не нужен, открывается сразу.</string>
+    <string name="run_sheet_update_play">Обновить в Google Play</string>
+    <string name="run_sheet_not_from_play">Эта копия установлена не из Google Play, и открытие не считается. Удалите её и установите из Play.</string>
+    <string name="run_sheet_install_play">Установить из Play</string>
+    <string name="run_sheet_open_again">Открыть %1$s снова</string>
+    <string name="run_sheet_open_page">Открыть страницу в Play</string>
+    <string name="run_sheet_wont_install">Не устанавливается</string>
+    <plurals name="run_sheet_say_why">
+        <item quantity="one">Напишите почему. После %1$d ответа «Нет» приложение вернётся к автору (%2$s).</item>
+        <item quantity="few">Напишите почему. После %1$d ответов «Нет» приложение вернётся к автору (%2$s).</item>
+        <item quantity="many">Напишите почему. После %1$d ответов «Нет» приложение вернётся к автору (%2$s).</item>
+        <item quantity="other">Напишите почему. После %1$d ответов «Нет» приложение вернётся к автору (%2$s).</item>
+    </plurals>
+    <string name="run_sheet_reported">Ваша жалоба отправлена</string>
+    <string name="run_sheet_reported_before_run">Автор получил ваш текст. Если после старта всё ещё не работает, пожалуйтесь в тот же день.</string>
+    <string name="run_sheet_owner_has">Автор получил ваш текст.</string>
+    <string name="run_sheet_not_against">Сегодняшний день не идёт вам в минус.</string>
+    <string name="run_sheet_report_problem">Сообщить о проблеме</string>
+    <string name="run_sheet_problem_install">Не ставится, вылетает или не работает вход</string>
+    <string name="run_sheet_problem_run">Не открывается или не работает вход.</string>
+    <string name="run_sheet_stops_counting">Сегодняшний день больше не идёт вам в минус.</string>
+
+    <!-- Small label. -->
+    <plurals name="run_due_sending">
+        <item quantity="one">Отправляется %1$d скриншот</item>
+        <item quantity="few">Отправляются %1$d скриншота</item>
+        <item quantity="many">Отправляются %1$d скриншотов</item>
+        <item quantity="other">Отправляются %1$d скриншотов</item>
+    </plurals>
+    <string name="run_due_waiting_long">Ждёт больше 3 часов.</string>
+    <string name="run_due_waiting_long_offline">Ждёт больше 3 часов. Засчитается после отправки скриншота. Проверьте, есть ли интернет.</string>
+    <plurals name="run_due_opened_timed">
+        <item quantity="one">Открытие и время записаны. Засчитается после отправки скриншотов.</item>
+        <item quantity="few">Открытие и время записаны. Засчитается после отправки скриншотов.</item>
+        <item quantity="many">Открытие и время записаны. Засчитается после отправки скриншотов.</item>
+        <item quantity="other">Открытие и время записаны. Засчитается после отправки скриншотов.</item>
+    </plurals>
+    <plurals name="run_due_missing">
+        <item quantity="one">Не хватает %1$d скриншота</item>
+        <item quantity="few">Не хватает %1$d скриншотов</item>
+        <item quantity="many">Не хватает %1$d скриншотов</item>
+        <item quantity="other">Не хватает %1$d скриншотов</item>
+    </plurals>
+    <string name="run_due_needs">%1$s: нужен скриншот</string>
+    <string name="run_due_needs_why">Приложение открыто, но скриншот не сохранился. Сделайте новый или выберите из телефона, чтобы сегодняшний день засчитался.</string>
+    <string name="run_due_open_again">Открыть снова</string>
+    <string name="run_due_pick">Выбрать скриншот</string>
+    <string name="run_due_picked_note">Выбранный вами скриншот автор увидит с пометкой «добавлен вручную».</string>
+
+    <!-- The dialog before a night\'s round starts. -->
+    <string name="run_asks_title">Скриншот каждого приложения</string>
+    <plurals name="run_asks_body">
+        <item quantity="one">Каждое приложение открыто %1$d секунду, а его автор получает скриншот. Android один раз спросит про показ экрана.</item>
+        <item quantity="few">Каждое приложение открыто %1$d секунды, а его автор получает скриншот. Android один раз спросит про показ экрана.</item>
+        <item quantity="many">Каждое приложение открыто %1$d секунд, а его автор получает скриншот. Android один раз спросит про показ экрана.</item>
+        <item quantity="other">Каждое приложение открыто %1$d секунд, а его автор получает скриншот. Android один раз спросит про показ экрана.</item>
+    </plurals>
+    <string name="run_asks_start">Начать</string>
+    <string name="run_asks_not_now">Не сейчас</string>
+    <string name="run_asks_dont_show">Больше не показывать</string>
+
+    <!-- Read out by TalkBack on the small picture. -->
+    <string name="run_picture_open">Открыть скриншот</string>
+    <string name="run_picture_title">День %1$d, %2$s</string>
+    <plurals name="run_picture_opened_at_for">
+        <item quantity="one">Приложение: %1$s, открыто в %2$s, %3$d секунда на экране.</item>
+        <item quantity="few">Приложение: %1$s, открыто в %2$s, %3$d секунды на экране.</item>
+        <item quantity="many">Приложение: %1$s, открыто в %2$s, %3$d секунд на экране.</item>
+        <item quantity="other">Приложение: %1$s, открыто в %2$s, %3$d секунд на экране.</item>
+    </plurals>
+    <string name="run_picture_opened_at">Приложение: %1$s, открыто в %2$s.</string>
+    <plurals name="run_picture_opened_for">
+        <item quantity="one">Приложение: %1$s, %2$d секунда на экране.</item>
+        <item quantity="few">Приложение: %1$s, %2$d секунды на экране.</item>
+        <item quantity="many">Приложение: %1$s, %2$d секунд на экране.</item>
+        <item quantity="other">Приложение: %1$s, %2$d секунд на экране.</item>
+    </plurals>
+    <string name="run_picture_opened">Приложение: %1$s, открыто.</string>
+    <string name="run_picture_by_hand">Выбран вручную.</string>
+    <string name="run_picture_by_app">Снят в TestTrack.</string>
+
+    <!-- %1$s is the app\'s name. -->
+    <string name="run_round_cant_open">%1$s: отсюда не открыть. Запустите из списка приложений телефона.</string>
+    <string name="run_pictures_unreachable">Не удалось связаться с TestTrack. Проверьте интернет.</string>
+    <string name="run_vote_play_first">Сначала установите %1$s из Google Play. Копия из другого источника не считается.</string>
+    <string name="run_withdraw_unavailable">Отозвать жалобу пока нельзя.</string>
+    <plurals name="run_taken_out">
+        <item quantity="one">%1$s: приложение убрано. Вам вернулся %2$d tix.</item>
+        <item quantity="few">%1$s: приложение убрано. Вам вернулись %2$d tix.</item>
+        <item quantity="many">%1$s: приложение убрано. Вам вернулось %2$d tix.</item>
+        <item quantity="other">%1$s: приложение убрано. Вам вернулось %2$d tix.</item>
+    </plurals>
+</resources>

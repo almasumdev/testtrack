@@ -1,0 +1,481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="circle_kind_live">В продакшене</string>
+    <string name="circle_kind_closed">Закрытый тест</string>
+    <string name="circle_ask_for_feedback">Попросить отзывы</string>
+    <string name="circle_sign_in">Войти</string>
+    <string name="circle_reviewer_name">Тестировщик</string>
+    <string name="circle_the_reviewer">Тестировщик</string>
+    <string name="circle_accepted">Принят</string>
+    <string name="circle_refused">Отклонён</string>
+    <string name="circle_ran_out">Время вышло</string>
+    <string name="circle_given_up">Отменён</string>
+    <string name="circle_refused_deciding">Отклонён, решает поддержка</string>
+    <string name="circle_open_on_play">Открыть %1$s в Google Play</string>
+    <string name="circle_accept_and_pay">Принять и оплатить</string>
+    <plurals name="circle_hours">
+        <item quantity="one">%1$d час</item>
+        <item quantity="few">%1$d часа</item>
+        <item quantity="many">%1$d часов</item>
+        <item quantity="other">%1$d часов</item>
+    </plurals>
+    <string name="circle_step_of">Шаг %1$d из %2$d</string>
+    <string name="circle_first_screenshot">Первый скриншот</string>
+    <string name="circle_first_screenshot_at">Первый скриншот, %1$s</string>
+    <string name="circle_updated">Обновлён</string>
+    <string name="circle_updated_at">Обновлён, %1$s</string>
+    <string name="circle_new_when_asked">Новый, снят в Play по запросу</string>
+
+    <!-- Requests from developers who want their app reviewed. -->
+    <string name="circle_tab_feedback">Отзывы</string>
+    <string name="circle_tab_mine">Мои отзывы</string>
+    <string name="circle_tab_check">Проверить</string>
+
+    <!-- Screen reader label of a row that is still loading. -->
+    <string name="circle_loading_content">Загружается Circle</string>
+    <string name="circle_feed_ask_note">Получите отзывы о своём приложении</string>
+    <string name="circle_feed_full">Сейчас мест нет</string>
+    <string name="circle_feed_live_written">В продакшене, отзыв с текстом</string>
+    <string name="circle_feed_live_detailed">В продакшене, подробный отзыв</string>
+    <string name="circle_feed_closed_written">Закрытый тест, отзыв с текстом</string>
+    <string name="circle_feed_closed_detailed">Закрытый тест, подробный отзыв</string>
+    <string name="circle_notify_title">Включить уведомления?</string>
+    <string name="circle_notify_body">Сообщим, когда придёт отзыв о вашем приложении или когда примут ваш отзыв.</string>
+    <string name="circle_notify_allow">Разрешить</string>
+    <string name="circle_notify_not_now">Не сейчас</string>
+    <string name="circle_feed_offline">Circle не загрузился</string>
+    <string name="circle_feed_empty_title">Пока никто не просит отзывы</string>
+    <string name="circle_feed_empty_body">Когда кто-то захочет отзыв о приложении, он появится здесь. Можно и самим попросить.</string>
+    <string name="circle_proof_picture">Скриншот, присланный как подтверждение</string>
+    <string name="circle_your_app">Ваше приложение</string>
+    <plurals name="circle_snack_closed">
+        <item quantity="one">Запрос закрыт. Вам вернулся %1$d tix.</item>
+        <item quantity="few">Запрос закрыт. Вам вернулись %1$d tix.</item>
+        <item quantity="many">Запрос закрыт. Вам вернулось %1$d tix.</item>
+        <item quantity="other">Запрос закрыт. Вам вернулось %1$d tix.</item>
+    </plurals>
+    <string name="circle_snack_fixed">Готово. Тестировщикам сообщили.</string>
+
+    <!-- My reviews tab -->
+    <string name="circle_mine_signed_out_title">Здесь будут ваши отзывы</string>
+    <string name="circle_mine_signed_out_body">Войдите, чтобы писать отзывы и следить за каждым до оплаты.</string>
+    <string name="circle_mine_offline">Не удалось загрузить ваши отзывы</string>
+    <string name="circle_mine_empty_title">Отзывов пока нет</string>
+    <string name="circle_mine_empty_body">Выберите приложение во вкладке «Отзывы». Каждый взятый отзыв будет здесь.</string>
+    <string name="circle_mine_find">Найти приложение для отзыва</string>
+    <string name="circle_mine_in_progress">В работе</string>
+    <string name="circle_mine_waiting">Ждут разработчика</string>
+    <string name="circle_mine_history">История</string>
+
+    <!-- Name shown when the app's name is unknown. -->
+    <plurals name="circle_next_use_minutes">
+        <item quantity="one">Пользуйтесь %1$d минуту</item>
+        <item quantity="few">Пользуйтесь %1$d минуты</item>
+        <item quantity="many">Пользуйтесь %1$d минут</item>
+        <item quantity="other">Пользуйтесь %1$d минут</item>
+    </plurals>
+    <string name="circle_next_review_on_play">Оставьте отзыв в Play</string>
+    <string name="circle_next_feedback_on_play">Отправьте отзыв в Play</string>
+    <string name="circle_next_retake">Переснимите скриншот</string>
+    <string name="circle_next_paused">Пауза: не ставится</string>
+    <string name="circle_next_install_by">Установите до %1$s</string>
+    <string name="circle_next_start_again">Начните заново</string>
+    <string name="circle_next_no_slots">Мест не осталось</string>
+    <string name="circle_next_try_at">Попробуйте снова в %1$s</string>
+    <string name="circle_next_try_tomorrow">Попробуйте завтра</string>
+    <string name="circle_next_install">Установите из Play</string>
+    <string name="circle_next_opens">Открытие: %1$s</string>
+    <string name="circle_next_ready">Можно писать отзыв</string>
+    <string name="circle_next_use_longer">Попользуйтесь ещё</string>
+    <string name="circle_next_another_day">Откройте в другой день</string>
+    <string name="circle_next_two_days">Зайдите в два разных дня</string>
+    <string name="circle_next_back">Вернитесь: %1$s</string>
+    <plurals name="circle_next_use_more">
+        <item quantity="one">Ещё %1$d минуту в приложении</item>
+        <item quantity="few">Ещё %1$d минуты в приложении</item>
+        <item quantity="many">Ещё %1$d минут в приложении</item>
+        <item quantity="other">Ещё %1$d минут в приложении</item>
+    </plurals>
+    <string name="circle_with_developer">У разработчика</string>
+    <string name="circle_with_you">Отклонён, можно ответить</string>
+    <string name="circle_with_team">Решает поддержка TestTrack</string>
+    <string name="circle_note_answer_once">Ответить можно один раз</string>
+    <string name="circle_note_answer_in">Ваш ответ получен</string>
+    <string name="circle_note_answer_over">Время на ответ вышло</string>
+    <string name="circle_note_half">Отправлен здесь, оплата 50%</string>
+    <string name="circle_note_sent_on">Отправлен %1$s</string>
+    <string name="circle_note_sent">Отправлен</string>
+    <string name="circle_history_paid_on">Оплачен %1$s</string>
+    <string name="circle_history_paid">Оплачен</string>
+    <string name="circle_history_refused_why">Отклонён. %1$s</string>
+    <string name="circle_history_ran_out_on">Время вышло %1$s</string>
+    <string name="circle_history_closed">Запрос закрыт</string>
+    <string name="circle_history_closed_on">Запрос закрыт %1$s</string>
+    <string name="circle_history_given_up_on">Отменён %1$s</string>
+    <plurals name="circle_stub_held">
+        <item quantity="one">Забронировано, %1$d tix</item>
+        <item quantity="few">Забронировано, %1$d tix</item>
+        <item quantity="many">Забронировано, %1$d tix</item>
+        <item quantity="other">Забронировано, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent">
+        <item quantity="one">Отправлено, %1$d tix</item>
+        <item quantity="few">Отправлено, %1$d tix</item>
+        <item quantity="many">Отправлено, %1$d tix</item>
+        <item quantity="other">Отправлено, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent_half">
+        <item quantity="one">Отправлено, %1$d tix, половина оплаты</item>
+        <item quantity="few">Отправлено, %1$d tix, половина оплаты</item>
+        <item quantity="many">Отправлено, %1$d tix, половина оплаты</item>
+        <item quantity="other">Отправлено, %1$d tix, половина оплаты</item>
+    </plurals>
+    <plurals name="circle_stub_paid">
+        <item quantity="one">Оплачено, %1$d tix</item>
+        <item quantity="few">Оплачено, %1$d tix</item>
+        <item quantity="many">Оплачено, %1$d tix</item>
+        <item quantity="other">Оплачено, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_to_earn">
+        <item quantity="one">Можно заработать %1$d tix</item>
+        <item quantity="few">Можно заработать %1$d tix</item>
+        <item quantity="many">Можно заработать %1$d tix</item>
+        <item quantity="other">Можно заработать %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_refused">
+        <item quantity="one">Отклонён, не оплачен, %1$d tix</item>
+        <item quantity="few">Отклонён, не оплачен, %1$d tix</item>
+        <item quantity="many">Отклонён, не оплачен, %1$d tix</item>
+        <item quantity="other">Отклонён, не оплачен, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_ran_out">
+        <item quantity="one">Время вышло, не оплачен, %1$d tix</item>
+        <item quantity="few">Время вышло, не оплачен, %1$d tix</item>
+        <item quantity="many">Время вышло, не оплачен, %1$d tix</item>
+        <item quantity="other">Время вышло, не оплачен, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_closed">
+        <item quantity="one">Закрыт, не оплачен, %1$d tix</item>
+        <item quantity="few">Закрыт, не оплачен, %1$d tix</item>
+        <item quantity="many">Закрыт, не оплачен, %1$d tix</item>
+        <item quantity="other">Закрыт, не оплачен, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_given_up">
+        <item quantity="one">Отменён, не оплачен, %1$d tix</item>
+        <item quantity="few">Отменён, не оплачен, %1$d tix</item>
+        <item quantity="many">Отменён, не оплачен, %1$d tix</item>
+        <item quantity="other">Отменён, не оплачен, %1$d tix</item>
+    </plurals>
+    <string name="circle_stub_word_half">50%</string>
+    <string name="circle_stub_word_earn">награда</string>
+    <plurals name="circle_steps_all_done">
+        <item quantity="one">Пройден %1$d шаг из %1$d</item>
+        <item quantity="few">Пройдены все %1$d шага</item>
+        <item quantity="many">Пройдены все %1$d шагов</item>
+        <item quantity="other">Пройдены все %1$d шагов</item>
+    </plurals>
+
+    <!-- Refusing a review -->
+    <string name="circle_refuse_title">Отклонить этот отзыв?</string>
+    <plurals name="circle_refuse_held">
+        <item quantity="one">[b]%1$d tix[/b] с вашего баланса удерживается до решения поддержки TestTrack.</item>
+        <item quantity="few">[b]%1$d tix[/b] с вашего баланса удерживаются до решения поддержки TestTrack.</item>
+        <item quantity="many">[b]%1$d tix[/b] с вашего баланса удерживается до решения поддержки TestTrack.</item>
+        <item quantity="other">[b]%1$d tix[/b] с вашего баланса удерживается до решения поддержки TestTrack.</item>
+    </plurals>
+    <string name="circle_refuse_info">Срок на ответ у тестировщика: [b]%1$s[/b]. Потом решает поддержка TestTrack. Если решение в вашу пользу, tix вернутся и место снова откроется. Если нет, тестировщик получит оплату, а вы заплатите до %2$s.</string>
+    <string name="circle_refuse_info_title">Что будет после отклонения</string>
+    <string name="circle_refuse_missing">Чего не хватило</string>
+    <string name="circle_refuse_what_wrong">Что с ним не так</string>
+    <string name="circle_refuse_anything_else">Что-то ещё</string>
+    <string name="circle_refuse_words_hint">Пара слов. Тестировщик тоже это увидит.</string>
+    <string name="circle_refuse_optional_hint">Необязательно. Тестировщик тоже это увидит.</string>
+    <string name="circle_refuse_add_picture">Добавить свой скриншот</string>
+    <string name="circle_refuse_change_picture">Заменить свой скриншот</string>
+    <string name="circle_refuse_picture_note">Тестировщик его увидит. Скройте своё имя и почту.</string>
+    <plurals name="circle_refuse_button">
+        <item quantity="one">Отклонить и удержать %1$d tix</item>
+        <item quantity="few">Отклонить и удержать %1$d tix</item>
+        <item quantity="many">Отклонить и удержать %1$d tix</item>
+        <item quantity="other">Отклонить и удержать %1$d tix</item>
+    </plurals>
+
+    <!-- Page title when the reviewer's name is unknown. -->
+    <string name="circle_check_title">Проверка отзыва</string>
+    <string name="circle_check_title_named">Отзыв: %1$s</string>
+    <string name="circle_check_pager">%1$d из %2$d</string>
+    <string name="circle_done">Готово</string>
+    <plurals name="circle_check_accept_pay">
+        <item quantity="one">Принять и заплатить %1$d tix</item>
+        <item quantity="few">Принять и заплатить %1$d tix</item>
+        <item quantity="many">Принять и заплатить %1$d tix</item>
+        <item quantity="other">Принять и заплатить %1$d tix</item>
+    </plurals>
+    <string name="circle_check_accept">Принять</string>
+    <string name="circle_check_ask_again">Попросить новый</string>
+    <string name="circle_check_refuse">Отклонить</string>
+    <plurals name="circle_check_accepted_paid">
+        <item quantity="one">Принят, оплачено %1$d tix</item>
+        <item quantity="few">Принят, оплачено %1$d tix</item>
+        <item quantity="many">Принят, оплачено %1$d tix</item>
+        <item quantity="other">Принят, оплачено %1$d tix</item>
+    </plurals>
+    <string name="circle_check_refused_left">Отклонён, на ответ %1$s</string>
+    <string name="circle_check_refused_can_answer">Отклонён, можно ответить</string>
+    <plurals name="circle_check_left_pays">
+        <item quantity="one">%1$s, оплата %2$d tix</item>
+        <item quantity="few">%1$s, оплата %2$d tix</item>
+        <item quantity="many">%1$s, оплата %2$d tix</item>
+        <item quantity="other">%1$s, оплата %2$d tix</item>
+    </plurals>
+    <plurals name="circle_pays">
+        <item quantity="one">Оплата %1$d tix</item>
+        <item quantity="few">Оплата %1$d tix</item>
+        <item quantity="many">Оплата %1$d tix</item>
+        <item quantity="other">Оплата %1$d tix</item>
+    </plurals>
+    <string name="circle_check_auto_accepts">Без вашего решения примется сам.</string>
+    <string name="circle_check_nothing_title">Если ничего не делать</string>
+    <string name="circle_check_auto_in">Отзыв примется сам через [b]%1$s[/b], и тестировщик получит оплату.</string>
+    <string name="circle_check_auto_day">Отзыв примется сам через сутки, и тестировщик получит оплату.</string>
+    <string name="circle_check_refuse_info">Если отклонить, срок на ответ: [b]%1$s[/b]. Потом решает поддержка TestTrack, и проигравшая сторона платит до [b]%2$s[/b].</string>
+    <plurals name="circle_accept_reviewer_gets">
+        <item quantity="one">Тестировщик получит %1$d tix.</item>
+        <item quantity="few">Тестировщик получит %1$d tix.</item>
+        <item quantity="many">Тестировщик получит %1$d tix.</item>
+        <item quantity="other">Тестировщик получит %1$d tix.</item>
+    </plurals>
+    <plurals name="circle_accept_held_back">
+        <item quantity="one">Удержанный %1$d tix вернётся за вычетом уже начисленных сборов.</item>
+        <item quantity="few">Удержанные %1$d tix вернутся за вычетом уже начисленных сборов.</item>
+        <item quantity="many">Удержанные %1$d tix вернутся за вычетом уже начисленных сборов.</item>
+        <item quantity="other">Удержанные %1$d tix вернутся за вычетом уже начисленных сборов.</item>
+    </plurals>
+    <string name="circle_refused_by_mistake">Отклонили по ошибке?</string>
+    <string name="circle_accept_after_all">Всё-таки принять</string>
+
+    <!-- Message shown as the owner's words when they asked for a new screenshot. -->
+    <string name="circle_thread_asked_again">Не нахожу отзыв в Play. Пришлите, пожалуйста, новый скриншот.</string>
+    <plurals name="circle_thread_asked_chars">
+        <item quantity="one">Вы просили от [b]%1$d+[/b] символа</item>
+        <item quantity="few">Вы просили от [b]%1$d+[/b] символов</item>
+        <item quantity="many">Вы просили от [b]%1$d+[/b] символов</item>
+        <item quantity="other">Вы просили от [b]%1$d+[/b] символов</item>
+    </plurals>
+    <string name="circle_thread_no_box">Нет поля отзыва, оплата 50%</string>
+    <string name="circle_thread_no_box_more">Play не показал поле отзыва, поэтому текст прислали сюда. Оплата [b]%1$s[/b], остальные %2$s вернутся вам.</string>
+    <string name="circle_thread_half_pay_title">Половина оплаты</string>
+    <string name="circle_thread_uninstalled">Удалено в первые сутки</string>
+    <string name="circle_thread_uninstalled_more">Google может усомниться в отзыве. Проверьте его, пока он не принялся сам.</string>
+    <string name="circle_thread_uninstalled_title">Почему это важно</string>
+    <string name="circle_thread_refused_answer">Отклонён. Тестировщик может ответить</string>
+    <string name="circle_thread_refused_more_left">Срок на ответ: %1$s. Потом решает поддержка TestTrack. До тех пор у вас удерживается [b]%2$s[/b].</string>
+    <string name="circle_thread_refused_more_once">Ответить можно один раз. Потом решает поддержка TestTrack. До тех пор у вас удерживается [b]%1$s[/b].</string>
+    <string name="circle_thread_next_title">Что будет дальше</string>
+    <string name="circle_thread_team_deciding">Решает поддержка TestTrack</string>
+    <string name="circle_thread_held_until">До решения у вас удерживается [b]%1$s[/b].</string>
+    <string name="circle_thread_no_answer_held">Тестировщик не успел ответить. До решения у вас удерживается [b]%1$s[/b].</string>
+    <string name="circle_thread_accepted_paid">Принят, оплачено %1$s</string>
+
+    <!-- What the request asked each reviewer to write. -->
+    <plurals name="circle_needs_characters">
+        <item quantity="one">%1$d+ символ</item>
+        <item quantity="few">%1$d+ символа</item>
+        <item quantity="many">%1$d+ символов</item>
+        <item quantity="other">%1$d+ символов</item>
+    </plurals>
+    <string name="circle_needed_text">Требовался текст: [b]%1$s[/b].</string>
+    <string name="circle_asked_written">Вы просили отзыв с текстом, [b]%1$s[/b].</string>
+    <string name="circle_asked_detailed">Вы просили подробный отзыв, [b]%1$s[/b].</string>
+    <string name="circle_feedback_stars">Оценка звёздами</string>
+    <string name="circle_feedback_written">Отзыв с текстом</string>
+    <string name="circle_feedback_detailed">Подробный отзыв</string>
+
+    <!-- Title in the page's top bar. -->
+    <string name="circle_ask_title">Попросить отзывы</string>
+    <string name="circle_ask_sign_in_title">Войдите, чтобы продолжить</string>
+    <string name="circle_ask_sign_in_body">Сессия истекла. Войдите снова, чтобы отправить запрос.</string>
+    <string name="circle_ask_each_has">В каждом отзыве</string>
+    <string name="circle_ask_for_testers">Тестировщикам</string>
+    <string name="circle_ask_optional">Необязательно</string>
+    <string name="circle_ask_look_label">На что обратить внимание</string>
+    <string name="circle_ask_look_example">Например: легко ли читается сумма за месяц?</string>
+    <string name="circle_ask_loading">Загружается страница запроса</string>
+    <string name="circle_level_stars">Оценка</string>
+    <string name="circle_level_written">Текст</string>
+    <string name="circle_level_detailed">Подробно</string>
+    <string name="circle_level_line_stars">Только оценка звёздами.</string>
+    <plurals name="circle_level_line_chars">
+        <item quantity="one">Оценка звёздами и минимум %1$d символ.</item>
+        <item quantity="few">Оценка звёздами и минимум %1$d символа.</item>
+        <item quantity="many">Оценка звёздами и минимум %1$d символов.</item>
+        <item quantity="other">Оценка звёздами и минимум %1$d символов.</item>
+    </plurals>
+    <plurals name="circle_level_from">
+        <item quantity="one">От %1$d tix</item>
+        <item quantity="few">От %1$d tix</item>
+        <item quantity="many">От %1$d tix</item>
+        <item quantity="other">От %1$d tix</item>
+    </plurals>
+    <string name="circle_ready_intro">Готовые отзывы дают тестировщику текст, с которого можно начать.</string>
+    <string name="circle_ready_info">Использовать их не обязательно. Каждый достаётся [b]только одному тестировщику[/b]: можно взять как есть, поправить или написать свой.</string>
+    <string name="circle_ready_info_title">О готовых отзывах</string>
+    <string name="circle_ready_label">Готовый отзыв %1$d</string>
+    <plurals name="circle_ready_placeholder">
+        <item quantity="one">Минимум %1$d символ</item>
+        <item quantity="few">Минимум %1$d символа</item>
+        <item quantity="many">Минимум %1$d символов</item>
+        <item quantity="other">Минимум %1$d символов</item>
+    </plurals>
+    <string name="circle_ready_remove">Убрать готовый отзыв %1$d</string>
+    <string name="circle_ready_over">Уберите лишние (%1$d). Не больше одного на каждый отзыв в запросе.</string>
+    <string name="circle_ready_add">Добавить готовый отзыв</string>
+    <string name="circle_ready_count">%1$d из %2$d</string>
+    <string name="circle_ready_full">По одному на каждый отзыв из запроса.</string>
+    <plurals name="circle_ready_short">
+        <item quantity="one">%1$d из минимум %2$d символа</item>
+        <item quantity="few">%1$d из минимум %2$d символов</item>
+        <item quantity="many">%1$d из минимум %2$d символов</item>
+        <item quantity="other">%1$d из минимум %2$d символов</item>
+    </plurals>
+    <string name="circle_ready_same">Совпадает с готовым отзывом %1$d</string>
+    <string name="circle_ask_where">Где можно попробовать приложение?</string>
+    <string name="circle_ask_where_live">Уже в Play</string>
+    <string name="circle_ask_where_closed">Закрытый тест</string>
+    <string name="circle_track_live">Тестировщики заходят дважды с перерывом %1$s, а через %2$s после первого визита ставят оценку и пишут отзыв в Google Play.</string>
+    <string name="circle_track_google_warning">Google не разрешает вознаграждать за отзывы и может удалять сомнительные.</string>
+    <string name="circle_track_slow_info">Поэтому отзывы появляются постепенно, как у настоящих пользователей. Просить ли их, [b]решать вам[/b].</string>
+    <string name="circle_track_slow_title">Почему отзывы приходят не сразу</string>
+    <plurals name="circle_track_closed">
+        <item quantity="one">Тестировщики пользуются приложением %1$d минуту, потом отправляют личный отзыв в Google Play. Здесь вы получите его скриншот.</item>
+        <item quantity="few">Тестировщики пользуются приложением %1$d минуты, потом отправляют личный отзыв в Google Play. Здесь вы получите его скриншот.</item>
+        <item quantity="many">Тестировщики пользуются приложением %1$d минут, потом отправляют личный отзыв в Google Play. Здесь вы получите его скриншот.</item>
+        <item quantity="other">Тестировщики пользуются приложением %1$d минут, потом отправляют личный отзыв в Google Play. Здесь вы получите его скриншот.</item>
+    </plurals>
+    <string name="circle_track_waiting_play">Ждём Play.</string>
+    <string name="circle_track_waiting_info">Google Play не ответил, когда вы добавляли приложение. Мы продолжаем спрашивать.</string>
+    <string name="circle_track_waiting_title">Ждём Play</string>
+    <string name="circle_track_unchecked">В Play ещё не проверено. [a]Как добавить[/a]</string>
+    <string name="circle_price_total">%1$s, %2$s</string>
+    <plurals name="circle_price_short">
+        <item quantity="one">У вас %1$s, не хватает %2$d</item>
+        <item quantity="few">У вас %1$s, не хватает %2$d</item>
+        <item quantity="many">У вас %1$s, не хватает %2$d</item>
+        <item quantity="other">У вас %1$s, не хватает %2$d</item>
+    </plurals>
+    <plurals name="circle_price_have">
+        <item quantity="one">У вас %1$d tix</item>
+        <item quantity="few">У вас %1$d tix</item>
+        <item quantity="many">У вас %1$d tix</item>
+        <item quantity="other">У вас %1$d tix</item>
+    </plurals>
+    <string name="circle_open_circle">Открыть Circle</string>
+    <string name="circle_price_paid_now">Оплата списывается сейчас. Если закрыть запрос раньше, tix за невзятые отзывы вернутся.</string>
+    <plurals name="circle_hint_short">
+        <item quantity="one">Не хватает %1$d tix</item>
+        <item quantity="few">Не хватает %1$d tix</item>
+        <item quantity="many">Не хватает %1$d tix</item>
+        <item quantity="other">Не хватает %1$d tix</item>
+    </plurals>
+    <string name="circle_hint_ready">Исправьте готовые отзывы</string>
+    <string name="circle_ask_sign_in_failed">Вход не завершён. Запрос остался на месте.</string>
+    <string name="circle_ask_no_written">Отзывы с текстом и подробные пока недоступны. Выберите «Оценка», чтобы просить только звёзды.</string>
+    <plurals name="circle_ask_no_custom_count">
+        <item quantity="one">Своё количество отзывов пока не поддерживается. Выберите %1$d отзыв.</item>
+        <item quantity="few">Своё количество отзывов пока не поддерживается. Выберите %1$d отзыва.</item>
+        <item quantity="many">Своё количество отзывов пока не поддерживается. Выберите %1$d отзывов.</item>
+        <item quantity="other">Своё количество отзывов пока не поддерживается. Выберите %1$d отзывов.</item>
+    </plurals>
+    <plurals name="circle_ask_bad_count">
+        <item quantity="one">Такое количество отзывов пока не поддерживается. Выберите от %1$d до %2$d отзыва.</item>
+        <item quantity="few">Такое количество отзывов пока не поддерживается. Выберите от %1$d до %2$d отзывов.</item>
+        <item quantity="many">Такое количество отзывов пока не поддерживается. Выберите от %1$d до %2$d отзывов.</item>
+        <item quantity="other">Такое количество отзывов пока не поддерживается. Выберите от %1$d до %2$d отзывов.</item>
+    </plurals>
+    <string name="circle_ask_failed">Не удалось отправить запрос.</string>
+    <string name="circle_check_connection">Проверьте интернет.</string>
+
+    <!-- One of your own requests for feedback. -->
+    <string name="circle_request_title">Ваш запрос</string>
+    <string name="circle_request_fixed_button">Проблема решена</string>
+    <plurals name="circle_request_close_refund">
+        <item quantity="one">Закрыть и вернуть %1$d tix</item>
+        <item quantity="few">Закрыть и вернуть %1$d tix</item>
+        <item quantity="many">Закрыть и вернуть %1$d tix</item>
+        <item quantity="other">Закрыть и вернуть %1$d tix</item>
+    </plurals>
+    <string name="circle_request_close">Закрыть запрос</string>
+    <string name="circle_request_done">Готово %1$d из %2$d</string>
+    <string name="circle_request_closed_chip">Закрыт</string>
+    <plurals name="circle_request_open_slots">
+        <item quantity="one">%1$d свободное место</item>
+        <item quantity="few">%1$d свободных места</item>
+        <item quantity="many">%1$d свободных мест</item>
+        <item quantity="other">%1$d свободных мест</item>
+    </plurals>
+    <plurals name="circle_request_ready_note">
+        <item quantity="one">%1$d готовый отзыв, для одного тестировщика. Использовать не обязательно.</item>
+        <item quantity="few">%1$d готовых отзыва, каждый для одного тестировщика. Использовать не обязательно.</item>
+        <item quantity="many">%1$d готовых отзывов, каждый для одного тестировщика. Использовать не обязательно.</item>
+        <item quantity="other">%1$d готовых отзывов, каждый для одного тестировщика. Использовать не обязательно.</item>
+    </plurals>
+    <string name="circle_request_reviews">Отзывы</string>
+    <string name="circle_request_none_closed">Запрос закрылся без единого отзыва.</string>
+    <string name="circle_request_none_yet">Пока пусто. Отзывы появятся здесь, когда их начнут брать.</string>
+    <string name="circle_request_close_title">Закрыть запрос?</string>
+    <string name="circle_request_close_body">Новые тестировщики его не возьмут. Начатые отзывы можно закончить.</string>
+    <plurals name="circle_request_close_body_refund">
+        <item quantity="one">Новые тестировщики его не возьмут. За свободные места (%2$d) вам сразу вернётся %1$s. Начатые отзывы можно закончить.</item>
+        <item quantity="few">Новые тестировщики его не возьмут. За свободные места (%2$d) вам сразу вернётся %1$s. Начатые отзывы можно закончить.</item>
+        <item quantity="many">Новые тестировщики его не возьмут. За свободные места (%2$d) вам сразу вернётся %1$s. Начатые отзывы можно закончить.</item>
+        <item quantity="other">Новые тестировщики его не возьмут. За свободные места (%2$d) вам сразу вернётся %1$s. Начатые отзывы можно закончить.</item>
+    </plurals>
+    <string name="circle_request_close_confirm">Закрыть</string>
+    <string name="circle_request_fixed_title">Исправили?</string>
+    <string name="circle_request_fixed_body">Мы напишем тестировщикам, у которых не устанавливалось, чтобы попробовали снова.</string>
+    <string name="circle_request_fixed_yes">Да, исправлено</string>
+    <string name="circle_request_fixed_no">Ещё нет</string>
+    <string name="circle_request_accept_title">Всё-таки принять?</string>
+    <string name="circle_request_a_reviewer">Тестировщик</string>
+    <string name="circle_request_you_said">Ваша причина: %1$s</string>
+
+    <!-- Short status of one review, on a chip. -->
+    <string name="circle_status_in_progress">В работе</string>
+    <string name="circle_status_new_picture">Ждём новый скриншот</string>
+    <string name="circle_status_on_you">Ждёт вас</string>
+    <string name="circle_status_paid_dispute">Оплачен после спора</string>
+    <string name="circle_status_accepted_late">Всё-таки принят</string>
+    <string name="circle_status_their_answer">Ждём ответ тестировщика</string>
+    <string name="circle_status_no_picture">Новый скриншот не пришёл</string>
+    <string name="circle_status_upheld">Отклонён окончательно</string>
+    <string name="circle_text_used">Взят ваш готовый отзыв</string>
+    <string name="circle_text_changed">Ваш готовый отзыв с правками</string>
+    <string name="circle_text_own">Своими словами</string>
+
+    <!-- Why a tester could not install an app, on a small chip. -->
+    <string name="circle_install_not_in_group">Ссылка для тестировщиков не пускает</string>
+    <string name="circle_install_no_button">В Play нет кнопки «Установить»</string>
+    <string name="circle_install_country">Недоступно в моей стране</string>
+    <string name="circle_install_phone">Недоступно для моего телефона</string>
+    <string name="circle_install_not_found">Play не находит приложение</string>
+    <string name="circle_install_android">Нужна новая версия Android</string>
+    <string name="circle_install_stuck">Зависло в ожидании</string>
+    <string name="circle_install_crashes">Вылетает при запуске</string>
+    <string name="circle_install_sign_in">Вход не работает</string>
+    <string name="circle_install_unavailable">Недоступно в Play</string>
+
+    <!-- %1$s is the reviewer's first name, or the words for "The reviewer". -->
+    <string name="circle_snack_accepted">Принято. %1$s получает оплату.</string>
+    <plurals name="circle_snack_refused">
+        <item quantity="one">Отклонён. Срок на ответ: %1$d час, потом решает поддержка TestTrack.</item>
+        <item quantity="few">Отклонён. Срок на ответ: %1$d часа, потом решает поддержка TestTrack.</item>
+        <item quantity="many">Отклонён. Срок на ответ: %1$d часов, потом решает поддержка TestTrack.</item>
+        <item quantity="other">Отклонён. Срок на ответ: %1$d часов, потом решает поддержка TestTrack.</item>
+    </plurals>
+    <plurals name="circle_snack_asked">
+        <item quantity="one">Новый скриншот запрошен. Срок: %1$d час.</item>
+        <item quantity="few">Новый скриншот запрошен. Срок: %1$d часа.</item>
+        <item quantity="many">Новый скриншот запрошен. Срок: %1$d часов.</item>
+        <item quantity="other">Новый скриншот запрошен. Срок: %1$d часов.</item>
+    </plurals>
+</resources>

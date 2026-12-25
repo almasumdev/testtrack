@@ -441,8 +441,8 @@
     <!-- Two buttons side by side. Short. -->
     <string name="seat_signin_no">No sign-in</string>
     <string name="seat_signin_yes">Needs a sign-in</string>
-    <!-- "App access" is a page in Play Console. -->
-    <string name="seat_signin_why">A test account the crew can use, as Play Console\'s App access asks for. Fourteen testers see it, so never your own.</string>
+    <!-- "Sign-in details" is a section in Play Console, called App access before. -->
+    <string name="seat_signin_why">A test account the crew can use, as Play Console\'s Sign-in details asks for. Fourteen testers see it, so never your own.</string>
     <!-- Text field labels and the hints inside them. -->
     <string name="seat_signin_user_field">Username, email or phone</string>
     <string name="seat_signin_password">Password</string>

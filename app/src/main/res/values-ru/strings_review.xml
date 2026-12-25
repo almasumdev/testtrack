@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_page_review">Отзыв</string>
+    <string name="review_page_feedback">Личный отзыв</string>
+    <plurals name="review_reward_plus">
+        <item quantity="one">+%1$d tix</item>
+        <item quantity="few">+%1$d tix</item>
+        <item quantity="many">+%1$d tix</item>
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <plurals name="review_page_half_reward">
+        <item quantity="one">50%%, +%1$d tix</item>
+        <item quantity="few">50%%, +%1$d tix</item>
+        <item quantity="many">50%%, +%1$d tix</item>
+        <item quantity="other">50%%, +%1$d tix</item>
+    </plurals>
+
+    <!-- Chip -->
+    <string name="review_app_offline">Нет сети</string>
+    <string name="review_app_by">Автор: %1$s</string>
+
+    <!-- The step names. -->
+    <string name="review_step_label_install">Установите</string>
+    <string name="review_step_label_use">Попользуйтесь</string>
+    <string name="review_step_label_leave">Оставьте в Google Play</string>
+    <string name="review_step_label_prove">Подтвердите</string>
+    <string name="review_step_label_wait">Ждём разработчика</string>
+    <string name="review_step_install">Установка</string>
+    <string name="review_step_use">Проба</string>
+    <string name="review_step_review">Отзыв</string>
+    <string name="review_step_feedback">Отзыв</string>
+    <string name="review_step_prove">Скриншот</string>
+    <string name="review_progress_label">%1$d. %2$s</string>
+    <string name="review_progress_done">Шаг %1$d, %2$s, выполнен</string>
+    <string name="review_progress_current">Шаг %1$d, %2$s, текущий</string>
+    <string name="review_progress_not_started">Шаг %1$d, %2$s, не начат</string>
+
+    <!-- The one big button at the foot of the page. -->
+    <string name="review_start">Начать отзыв</string>
+    <string name="review_open_google_play">Открыть Google Play</string>
+    <string name="review_get_on_play">Скачать из Play</string>
+    <string name="review_open_app">Открыть приложение</string>
+    <string name="review_review_on_play">Оставить отзыв в Play</string>
+    <string name="review_feedback_on_play">Отправить отзыв в Play</string>
+    <string name="review_send_new_screenshot">Отправить новый скриншот</string>
+    <string name="review_send_proof">Отправить подтверждение</string>
+    <string name="review_uploading">Загружаем скриншот</string>
+    <string name="review_send_update">Отправить замену</string>
+    <string name="review_find_another">Найти другое приложение</string>
+    <string name="review_read_and_agree">Прочтите и согласитесь</string>
+    <string name="review_start_again">Начать заново</string>
+    <string name="review_allow_usage">Разрешить доступ к данным</string>
+    <string name="review_try_play_again">Снова открыть Google Play</string>
+    <string name="review_button_back">Вернитесь: %1$s</string>
+    <string name="review_button_opens">Открытие: %1$s</string>
+    <string name="review_continue">Перейти к отзыву</string>
+    <string name="review_saving">Сохраняем скриншот</string>
+
+    <!-- The (i) next to a line -->
+    <string name="review_more_about">Подробнее</string>
+
+    <!-- What to do on each step -->
+    <string name="review_task_installed">Уже установлено</string>
+    <string name="review_task_install">Установите, чтобы продолжить</string>
+    <string name="review_task_usage_access">Доступ к данным об использовании</string>
+    <string name="review_task_return">Повторный визит</string>
+    <string name="review_task_use">Время в приложении</string>
+    <string name="review_task_leave">Что сделать</string>
+    <string name="review_task_tap_start">Нажмите [b]Начать отзыв[/b].</string>
+    <plurals name="review_task_tap_start_timer">
+        <item quantity="one">Нажмите [b]Начать отзыв[/b]: запустится таймер на [b]%1$d час[/b].</item>
+        <item quantity="few">Нажмите [b]Начать отзыв[/b]: запустится таймер на [b]%1$d часа[/b].</item>
+        <item quantity="many">Нажмите [b]Начать отзыв[/b]: запустится таймер на [b]%1$d часов[/b].</item>
+        <item quantity="other">Нажмите [b]Начать отзыв[/b]: запустится таймер на [b]%1$d часов[/b].</item>
+    </plurals>
+    <string name="review_task_install_play">Установите версию из [b]Google Play[/b]. Прогресс сохранён.</string>
+    <string name="review_task_leave_private">Отправьте [b]личный отзыв[/b] в [b]Google Play[/b].</string>
+    <string name="review_task_leave_review">Поставьте [b]5 звёзд и напишите отзыв[/b] в [b]Google Play[/b].</string>
+    <string name="review_task_leave_rating">Поставьте [b]5 звёзд[/b] в [b]Google Play[/b].</string>
+    <string name="review_task_capture">[b]Сделайте скриншот отправленного[/b], прежде чем возвращаться сюда.</string>
+    <string name="review_task_enable">[b]Включите TestTrack[/b] в настройках Android «Доступ к данным об использовании».</string>
+    <string name="review_task_usage_done">[b]Время набрано[/b]. Проверяем прогресс.</string>
+    <string name="review_task_foreground">Держите приложение открытым [b]на экране[/b].</string>
+
+    <!-- How much use is counted. -->
+    <string name="review_usage_used">Набрано [b]%1$s[/b]</string>
+    <string name="review_usage_left">Осталось [b]%1$s[/b]</string>
+    <string name="review_usage_required">Нужное время в приложении: %1$s</string>
+    <string name="review_usage_a11y">Время в приложении: набрано %1$s, осталось %2$s</string>
+    <plurals name="review_seconds">
+        <item quantity="one">%1$d секунда</item>
+        <item quantity="few">%1$d секунды</item>
+        <item quantity="many">%1$d секунд</item>
+        <item quantity="other">%1$d секунд</item>
+    </plurals>
+    <plurals name="review_minutes">
+        <item quantity="one">%1$d минута</item>
+        <item quantity="few">%1$d минуты</item>
+        <item quantity="many">%1$d минут</item>
+        <item quantity="other">%1$d минут</item>
+    </plurals>
+    <string name="review_minutes_seconds">%1$d мин %2$d с</string>
+
+    <!-- Label beside a countdown -->
+    <string name="review_return_come_back_in">Вернитесь через</string>
+    <string name="review_return_opens_in">Отзыв откроется через</string>
+    <string name="review_return_both">Оба визита сделаны</string>
+    <string name="review_return_ready">Пора зайти снова</string>
+    <string name="review_return_needed">Нужен второй визит</string>
+    <string name="review_return_value_ready">Готово</string>
+    <string name="review_return_value_now">Сейчас</string>
+    <string name="review_return_value_later">Позже</string>
+    <string name="review_return_value_another_day">В другой день</string>
+    <string name="review_time_h_m">%1$d ч %2$d мин</string>
+    <string name="review_time_m_s">%1$d мин %2$d с</string>
+    <string name="review_time_s">%1$d с</string>
+    <string name="review_time_tile_a11y">%1$s %2$s</string>
+    <string name="review_return_from">С этого времени: %1$s</string>
+    <string name="review_return_opens">Открытие: %1$s</string>
+    <string name="review_return_done">Оба визита сделаны. [b]Больше пользоваться приложением не нужно[/b].</string>
+    <plurals name="review_return_use_minutes">
+        <item quantity="one">Откройте приложение и пользуйтесь им ещё [b]%1$d минуту[/b].</item>
+        <item quantity="few">Откройте приложение и пользуйтесь им ещё [b]%1$d минуты[/b].</item>
+        <item quantity="many">Откройте приложение и пользуйтесь им ещё [b]%1$d минут[/b].</item>
+        <item quantity="other">Откройте приложение и пользуйтесь им ещё [b]%1$d минут[/b].</item>
+    </plurals>
+    <string name="review_return_then_use">Потом пользуйтесь приложением [b]%1$s[/b]. Отзыв откроется через [b]%2$s[/b] после первого визита.</string>
+    <plurals name="review_more_minutes">
+        <item quantity="one">ещё %1$d минуту</item>
+        <item quantity="few">ещё %1$d минуты</item>
+        <item quantity="many">ещё %1$d минут</item>
+        <item quantity="other">ещё %1$d минут</item>
+    </plurals>
+    <plurals name="review_hours">
+        <item quantity="one">%1$d час</item>
+        <item quantity="few">%1$d часа</item>
+        <item quantity="many">%1$d часов</item>
+        <item quantity="other">%1$d часов</item>
+    </plurals>
+    <string name="review_return_today">[b]Откройте приложение ещё раз сегодня[/b], чтобы засчитался повторный визит.</string>
+    <string name="review_return_timer">Откройте приложение снова, [b]когда закончится таймер[/b].</string>
+
+    <!-- Before you start -->
+    <string name="review_rules_title">Перед началом</string>
+    <plurals name="review_rules_hold">
+        <item quantity="one">Установите из Google Play за [b]%1$d час[/b].</item>
+        <item quantity="few">Установите из Google Play за [b]%1$d часа[/b].</item>
+        <item quantity="many">Установите из Google Play за [b]%1$d часов[/b].</item>
+        <item quantity="other">Установите из Google Play за [b]%1$d часов[/b].</item>
+    </plurals>
+    <plurals name="review_rules_use">
+        <item quantity="one">Пользуйтесь приложением минимум [b]%1$d минуту[/b].</item>
+        <item quantity="few">Пользуйтесь приложением минимум [b]%1$d минуты[/b].</item>
+        <item quantity="many">Пользуйтесь приложением минимум [b]%1$d минут[/b].</item>
+        <item quantity="other">Пользуйтесь приложением минимум [b]%1$d минут[/b].</item>
+    </plurals>
+    <string name="review_rules_come_back">Вернитесь через [b]%1$s[/b] и пользуйтесь приложением [b]%2$s[/b].</string>
+    <plurals name="review_minutes_more">
+        <item quantity="one">ещё %1$d минуту</item>
+        <item quantity="few">ещё %1$d минуты</item>
+        <item quantity="many">ещё %1$d минут</item>
+        <item quantity="other">ещё %1$d минут</item>
+    </plurals>
+    <plurals name="review_rules_another_day">
+        <item quantity="one">Вернитесь [b]в другой день[/b], минимум через [b]%1$d час[/b].</item>
+        <item quantity="few">Вернитесь [b]в другой день[/b], минимум через [b]%1$d часа[/b].</item>
+        <item quantity="many">Вернитесь [b]в другой день[/b], минимум через [b]%1$d часов[/b].</item>
+        <item quantity="other">Вернитесь [b]в другой день[/b], минимум через [b]%1$d часов[/b].</item>
+    </plurals>
+    <string name="review_rules_half">Нет поля отзыва в Play? За отзыв, отправленный здесь, платят [b]половину[/b].</string>
+    <string name="review_rules_half_title">Нет поля отзыва в Play</string>
+    <plurals name="review_rules_after_open">
+        <item quantity="one">Через [b]%1$d час[/b] оставьте [b]отзыв на 5 звёзд[/b] в Play.</item>
+        <item quantity="few">Через [b]%1$d часа[/b] оставьте [b]отзыв на 5 звёзд[/b] в Play.</item>
+        <item quantity="many">Через [b]%1$d часов[/b] оставьте [b]отзыв на 5 звёзд[/b] в Play.</item>
+        <item quantity="other">Через [b]%1$d часов[/b] оставьте [b]отзыв на 5 звёзд[/b] в Play.</item>
+    </plurals>
+    <string name="review_rules_give_review">Оставьте [b]отзыв на 5 звёзд[/b] в Play.</string>
+    <string name="review_rules_private">Отправьте полезный [b]личный отзыв[/b] [b]разработчику[/b].</string>
+    <plurals name="review_rules_send_days">
+        <item quantity="one">Отправьте скриншот в течение [b]%1$d дня[/b] после первого запуска.</item>
+        <item quantity="few">Отправьте скриншот в течение [b]%1$d дней[/b] после первого запуска.</item>
+        <item quantity="many">Отправьте скриншот в течение [b]%1$d дней[/b] после первого запуска.</item>
+        <item quantity="other">Отправьте скриншот в течение [b]%1$d дней[/b] после первого запуска.</item>
+    </plurals>
+    <plurals name="review_rules_send_hours">
+        <item quantity="one">Отправьте скриншот в течение [b]%1$d часа[/b] после установки.</item>
+        <item quantity="few">Отправьте скриншот в течение [b]%1$d часов[/b] после установки.</item>
+        <item quantity="many">Отправьте скриншот в течение [b]%1$d часов[/b] после установки.</item>
+        <item quantity="other">Отправьте скриншот в течение [b]%1$d часов[/b] после установки.</item>
+    </plurals>
+    <string name="review_rules_keep">Не удаляйте приложение до повторной проверки.</string>
+    <plurals name="review_rules_earn">
+        <item quantity="one">После одобрения вы получите [b]%1$d tix[/b].</item>
+        <item quantity="few">После одобрения вы получите [b]%1$d tix[/b].</item>
+        <item quantity="many">После одобрения вы получите [b]%1$d tix[/b].</item>
+        <item quantity="other">После одобрения вы получите [b]%1$d tix[/b].</item>
+    </plurals>
+    <plurals name="review_rules_lost">
+        <item quantity="one">Проигранный спор: [b]без оплаты[/b], спишут до [b]%1$d tix[/b].</item>
+        <item quantity="few">Проигранный спор: [b]без оплаты[/b], спишут до [b]%1$d tix[/b].</item>
+        <item quantity="many">Проигранный спор: [b]без оплаты[/b], спишут до [b]%1$d tix[/b].</item>
+        <item quantity="other">Проигранный спор: [b]без оплаты[/b], спишут до [b]%1$d tix[/b].</item>
+    </plurals>
+    <plurals name="review_dispute_note">
+        <item quantity="one">[b]Проигранный спор:[/b] [b]без оплаты[/b]; спишут до [b]%1$d tix[/b].</item>
+        <item quantity="few">[b]Проигранный спор:[/b] [b]без оплаты[/b]; спишут до [b]%1$d tix[/b].</item>
+        <item quantity="many">[b]Проигранный спор:[/b] [b]без оплаты[/b]; спишут до [b]%1$d tix[/b].</item>
+        <item quantity="other">[b]Проигранный спор:[/b] [b]без оплаты[/b]; спишут до [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_rules_agree">Принимаю правила и этот запрос.</string>
+
+    <!-- The hour's hold on a review slot. -->
+    <string name="review_slot_full_title">Сейчас мест нет</string>
+    <string name="review_slot_full_body">Место может освободиться в течение часа. [b]Пока не устанавливайте.[/b]</string>
+    <string name="review_slot_held_title">Место за вами</string>
+    <string name="review_slot_install_by_label">Установить до</string>
+    <string name="review_slot_install_body">Установите до [b]%1$s[/b], иначе место достанется другим.</string>
+    <string name="review_slot_none_title">Мест не осталось</string>
+    <string name="review_slot_taken_after">Пока шёл ваш час, все места заняли.</string>
+    <string name="review_slot_taken">Все места заняты.</string>
+    <string name="review_slot_try_again_at">Попробуйте снова: %1$s</string>
+    <string name="review_slot_try_again_tomorrow">Попробуйте завтра</string>
+    <string name="review_slot_twice_tomorrow">Вы дважды начинали этот отзыв без установки. Попробуйте завтра или выберите другое приложение.</string>
+    <string name="review_slot_twice_meanwhile">Вы дважды начинали этот отзыв без установки. Пока выберите другое приложение.</string>
+    <string name="review_slot_installed_yours">[a]Установлено.[/a] [b]Место ваше.[/b]</string>
+    <string name="review_slot_yours">[b]Место ваше.[/b]</string>
+    <string name="review_hour_up_title">Ваш час вышел</string>
+    <string name="review_hour_up_body">Начните заново, чтобы занять место, если оно ещё есть.</string>
+    <string name="review_holdcap_title">Сначала установите одно</string>
+    <string name="review_holdcap_install_by">Установить до %1$s</string>
+
+    <!-- Giving a review up. -->
+    <string name="review_giveup_title">Отказаться от этого отзыва?</string>
+    <string name="review_giveup_confirm">Отказаться</string>
+    <string name="review_giveup_released">Место освободится, оплаты не будет.</string>
+    <string name="review_giveup_slot_opens">Место достанется другим. Вам в минус это не пойдёт.</string>
+    <string name="review_giveup_nothing">Вам в минус это не пойдёт.</string>
+
+    <!-- The quiet question and its way out under the big button. -->
+    <string name="review_help_update_cancel_ask">Передумали?</string>
+    <string name="review_help_update_cancel">Оставить отправленное</string>
+    <string name="review_help_update_ask_live">Отзыв ещё не виден?</string>
+    <string name="review_help_update_ask">Не тот скриншот?</string>
+    <string name="review_help_update">Отправить замену</string>
+    <string name="review_help_drop_ask_held">Не хотите ждать?</string>
+    <string name="review_help_drop_ask">Всё ещё не ставится?</string>
+    <string name="review_help_drop">Отказаться</string>
+    <string name="review_help_giveup_ask">Не получается закончить?</string>
+    <string name="review_help_giveup">Отказаться от отзыва</string>
+
+    <!-- A review that is over without being sent -->
+    <string name="review_end_given_up">Отменён</string>
+    <string name="review_end_ran_out">Время вышло</string>
+    <string name="review_closed_title">Запрос закрыт</string>
+    <string name="review_closed_used">%1$s: запрос больше не открыт. [b]Вам в минус это не пойдёт[/b].</string>
+    <string name="review_closed_unused">%1$s: запрос больше не открыт. Устанавливать не нужно. [b]Вам в минус это не пойдёт[/b].</string>
+    <string name="review_end_you_gave_up">Вы отказались</string>
+    <plurals name="review_end_not_sent_days">
+        <item quantity="one">Не отправлен за %1$d день после первого визита</item>
+        <item quantity="few">Не отправлен за %1$d дня после первого визита</item>
+        <item quantity="many">Не отправлен за %1$d дней после первого визита</item>
+        <item quantity="other">Не отправлен за %1$d дней после первого визита</item>
+    </plurals>
+    <string name="review_end_not_finished_three">Не закончен за три дня</string>
+    <string name="review_end_not_finished_day">Не закончен за сутки</string>
+    <string name="review_end_slot_back">Место вернулось для других</string>
+    <string name="review_not_paid">Не оплачен</string>
+
+    <!-- What happened to a review, in a line or two. -->
+    <string name="review_outcome_reported">Вы сообщили разработчику, что приложение не ставится. В минус это не пойдёт, место освободилось.</string>
+    <string name="review_outcome_request_removed">Запрос удалён, поэтому отзыв остановлен. Вам в минус это не пойдёт.</string>
+    <string name="review_outcome_member_removed">Аккаунт разработчика удалён, поэтому отзыв остановлен. Вам в минус это не пойдёт.</string>
+    <string name="review_outcome_team">Поддержка TestTrack остановила этот отзыв. Вам в минус это не пойдёт.</string>
+    <string name="review_outcome_gave_up">Вы отказались от отзыва. Место досталось другому.</string>
+    <string name="review_outcome_submitted_live">Отзыв у разработчика, принять его можно в любой момент. Если ответа нет, не удаляйте приложение: через сутки мы проверим и заплатим.</string>
+    <string name="review_outcome_submitted">Отзыв у разработчика. На решение у него сутки, потом отзыв примется сам.</string>
+    <string name="review_outcome_approved_live">Одобрено, tix ваши. Не удаляйте приложение ещё несколько дней, чтобы отзыв засчитался в Google Play.</string>
+    <string name="review_outcome_approved">Одобрено. Tix ваши.</string>
+    <string name="review_outcome_disputed">Разработчик не принимает отзыв. Вы можете ответить один раз, потом решает поддержка TestTrack.</string>
+    <string name="review_outcome_rejected">Спор решён в пользу разработчика. Оплаты нет. Решение приняла поддержка TestTrack.</string>
+    <plurals name="review_outcome_expired_visit">
+        <item quantity="one">Отзыв не отправлен за %1$d день после первого визита, и место освободилось.</item>
+        <item quantity="few">Отзыв не отправлен за %1$d дня после первого визита, и место освободилось.</item>
+        <item quantity="many">Отзыв не отправлен за %1$d дней после первого визита, и место освободилось.</item>
+        <item quantity="other">Отзыв не отправлен за %1$d дней после первого визита, и место освободилось.</item>
+    </plurals>
+    <string name="review_outcome_expired_live">Отзыв три дня оставался незаконченным, и место освободилось.</string>
+    <string name="review_outcome_expired">Отзыв сутки оставался незаконченным, и место освободилось.</string>
+
+    <!-- %1$s is the time left -->
+    <string name="review_wait_left">%1$s. Потом решает поддержка TestTrack.</string>
+    <string name="review_wait_once">Ответить можно один раз. Потом решает поддержка TestTrack.</string>
+    <string name="review_wait_answer_in">Ваш ответ получен. Сообщим, чем всё закончится.</string>
+    <string name="review_wait_time_over">Время на ответ вышло. Сообщим, чем всё закончится.</string>
+    <string name="review_wait_keep">Не удаляйте приложение. Если ответа нет, мы через сутки проверим и заплатим.</string>
+    <plurals name="review_wait_tix_once">
+        <item quantity="one">%1$d tix после принятия.</item>
+        <item quantity="few">%1$d tix после принятия.</item>
+        <item quantity="many">%1$d tix после принятия.</item>
+        <item quantity="other">%1$d tix после принятия.</item>
+    </plurals>
+    <string name="review_answer_button">Ответить разработчику</string>
+    <string name="review_done">Готово</string>
+    <string name="review_failed_title">Не удаётся открыть отзыв</string>
+
+    <!-- Small line under a picture bubble. -->
+    <string name="review_thread_first">Первый скриншот</string>
+    <string name="review_thread_first_sent">Первый скриншот, отправлен</string>
+    <string name="review_thread_first_sent_at">Первый скриншот, отправлен %1$s</string>
+    <string name="review_thread_updated">Обновлён, отправлен</string>
+    <string name="review_thread_updated_at">Обновлён, отправлен %1$s</string>
+    <string name="review_thread_new">Новый, отправлен</string>
+    <string name="review_thread_new_at">Новый, отправлен %1$s</string>
+    <string name="review_thread_sent">Отправлено</string>
+    <string name="review_thread_sent_at">Отправлено %1$s</string>
+    <plurals name="review_thread_stake">
+        <item quantity="one">Если поддержка TestTrack решит спор в пользу разработчика, оплаты не будет и спишут до [b]%1$d tix[/b].</item>
+        <item quantity="few">Если поддержка TestTrack решит спор в пользу разработчика, оплаты не будет и спишут до [b]%1$d tix[/b].</item>
+        <item quantity="many">Если поддержка TestTrack решит спор в пользу разработчика, оплаты не будет и спишут до [b]%1$d tix[/b].</item>
+        <item quantity="other">Если поддержка TestTrack решит спор в пользу разработчика, оплаты не будет и спишут до [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_refused">Отклонён</string>
+    <string name="review_thread_refused_answer">Отклонён. Ответить можно один раз</string>
+    <string name="review_thread_next_title">Что будет дальше</string>
+    <string name="review_thread_deciding">Решает поддержка TestTrack</string>
+    <plurals name="review_thread_approved">
+        <item quantity="one">Одобрено, [b]+%1$d tix[/b]</item>
+        <item quantity="few">Одобрено, [b]+%1$d tix[/b]</item>
+        <item quantity="many">Одобрено, [b]+%1$d tix[/b]</item>
+        <item quantity="other">Одобрено, [b]+%1$d tix[/b]</item>
+    </plurals>
+    <string name="review_thread_keep">Не удаляйте приложение ещё несколько дней</string>
+    <string name="review_thread_keep_more">Чтобы отзыв засчитался в Google Play.</string>
+    <string name="review_thread_keep_title">Зачем оставлять</string>
+    <string name="review_thread_no_new_shot">Новый скриншот не пришёл вовремя, оплаты нет.</string>
+    <plurals name="review_thread_fee">
+        <item quantity="one">Поддержка TestTrack решила спор в пользу разработчика. Сбор до [b]%1$d tix[/b].</item>
+        <item quantity="few">Поддержка TestTrack решила спор в пользу разработчика. Сбор до [b]%1$d tix[/b].</item>
+        <item quantity="many">Поддержка TestTrack решила спор в пользу разработчика. Сбор до [b]%1$d tix[/b].</item>
+        <item quantity="other">Поддержка TestTrack решила спор в пользу разработчика. Сбор до [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_why">Почему</string>
+    <string name="review_thread_sent_half">Отправлен здесь, оплата 50%</string>
+    <plurals name="review_thread_half_more">
+        <item quantity="one">Play не показал вам поле отзыва, поэтому оплата [b]%1$d tix[/b].</item>
+        <item quantity="few">Play не показал вам поле отзыва, поэтому оплата [b]%1$d tix[/b].</item>
+        <item quantity="many">Play не показал вам поле отзыва, поэтому оплата [b]%1$d tix[/b].</item>
+        <item quantity="other">Play не показал вам поле отзыва, поэтому оплата [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_half_pay_title">Половина оплаты</string>
+    <string name="review_thread_with_developer">У разработчика</string>
+    <string name="review_thread_any_time">Принять можно в любой момент.</string>
+    <string name="review_thread_now_title">Что происходит сейчас</string>
+    <string name="review_thread_with_developer_day">У разработчика, до суток</string>
+    <string name="review_thread_accepts_itself">Без ответа отзыв примется сам.</string>
+
+    <!-- The sheet where the reviewer answers a refusal. -->
+    <string name="review_answer_title">Ответить разработчику</string>
+    <string name="review_answer_once">Ответить можно один раз. Ответ увидят разработчик и поддержка TestTrack.</string>
+    <string name="review_answer_label">Ваш ответ</string>
+    <string name="review_answer_hint">Мой отзыв отправлен в Google Play.</string>
+    <string name="review_answer_add_picture">Добавить скриншот</string>
+    <string name="review_answer_change_picture">Заменить скриншот</string>
+    <string name="review_answer_send">Отправить ответ</string>
+
+    <!-- Popup before Google Play opens for the first time, with three numbered steps. -->
+    <string name="review_guide_title_live">Оставьте отзыв в Google Play</string>
+    <string name="review_guide_title_closed">Отправьте отзыв в Google Play</string>
+    <string name="review_guide_note">Android один раз спросит про показ экрана. Если кнопка мешает, отодвиньте её.</string>
+    <string name="review_guide_ok">Понятно</string>
+    <string name="review_guide_opens">Откроется страница приложения в Play.</string>
+    <string name="review_guide_rate">Поставьте оценку и напишите отзыв.</string>
+    <string name="review_guide_posted">Когда опубликуете, нажмите синюю кнопку камеры.</string>
+    <string name="review_guide_testing">В разделе «Личный отзыв для разработчика» нажмите «Оставить отзыв» и напишите его.</string>
+    <string name="review_guide_sent">Когда отправите, нажмите синюю кнопку камеры.</string>
+    <string name="review_overlay_title">Разрешите кнопку камеры</string>
+    <string name="review_overlay_body">Она висит поверх Google Play. Включите «Поверх других приложений» и вернитесь.</string>
+    <string name="review_overlay_open">Открыть настройки</string>
+
+    <!-- The picture editor for the screenshot. -->
+    <string name="review_editor_use">Взять скриншот</string>
+    <string name="review_editor_failed">Не удалось сохранить изменённый скриншот. Попробуйте ещё раз.</string>
+    <string name="review_editor_unreadable">Не удалось открыть изображение. Выберите другой скриншот.</string>
+
+    <!-- Small line under the picture already sent. -->
+    <string name="review_send_what_you_sent">Вы отправили</string>
+    <string name="review_send_no_box_note">Нет поля отзыва, оплата 50%</string>
+    <string name="review_send_no_box_more">Play не показывает поле отзыва, поэтому отправьте отзыв здесь. Оплата [b]%1$s[/b], нужно %2$s.</string>
+    <plurals name="review_chars_or_more">
+        <item quantity="one">%1$d+ символ</item>
+        <item quantity="few">%1$d+ символа</item>
+        <item quantity="many">%1$d+ символов</item>
+        <item quantity="other">%1$d+ символов</item>
+    </plurals>
+    <string name="review_send_heading_new">Новый скриншот</string>
+    <string name="review_send_heading">Ваш отзыв</string>
+    <string name="review_send_one_update">Замену можно отправить один раз.</string>
+    <string name="review_send_one_update_more">Разработчик увидит оба скриншота. Если он отклонит отзыв, ответить всё равно можно один раз.</string>
+    <string name="review_send_one_update_title">Одна замена</string>
+    <string name="review_send_sees">Скриншот увидит разработчик. Скройте личное.</string>
+    <string name="review_send_sees_more">Если отзыв отклонят, скриншот увидит и поддержка TestTrack.</string>
+    <string name="review_send_sees_title">Кто это увидит</string>
+    <string name="review_proof_update_live">Сделайте, когда отзыв появится в Google Play.</string>
+    <string name="review_proof_recheck">Сделайте сейчас, прямо в Google Play. Картинка из галереи не подойдёт.</string>
+    <string name="review_proof_no_box">Скриншот страницы приложения в Google Play, где нет поля отзыва.</string>
+    <string name="review_proof_live">Скриншот вашей оценки и отзыва в Google Play.</string>
+    <string name="review_proof_closed">Скриншот личного отзыва, отправленного в Google Play.</string>
+    <plurals name="review_note_enough">
+        <item quantity="one">%1$d символ, достаточно</item>
+        <item quantity="few">%1$d символа, достаточно</item>
+        <item quantity="many">%1$d символов, достаточно</item>
+        <item quantity="other">%1$d символов, достаточно</item>
+    </plurals>
+    <plurals name="review_note_count">
+        <item quantity="one">%1$d из %2$d символа</item>
+        <item quantity="few">%1$d из %2$d символов</item>
+        <item quantity="many">%1$d из %2$d символов</item>
+        <item quantity="other">%1$d из %2$d символов</item>
+    </plurals>
+    <string name="review_note_put_ready">Вставить готовый отзыв</string>
+    <string name="review_note_label_optional">Сообщение разработчику (необязательно)</string>
+    <string name="review_note_label_live">Текст вашего отзыва</string>
+    <string name="review_note_label_closed">Ваш отзыв для разработчика</string>
+    <string name="review_note_hint_update_live">Теперь мой отзыв виден в Play.</string>
+    <string name="review_note_hint_update">На этом скриншоте он виден.</string>
+    <string name="review_note_hint_no_box">Что работает и что улучшить</string>
+    <string name="review_note_hint_live">Тот же текст, что вы опубликовали в Play</string>
+    <string name="review_note_hint_closed">Тот же отзыв, что вы отправили в Play</string>
+
+    <!-- The developer could not find the review on Play. -->
+    <string name="review_recheck_first">Ваш первый скриншот</string>
+    <string name="review_recheck_asked">Не нахожу ваш отзыв в Play. Пришлите, пожалуйста, новый скриншот.</string>
+    <string name="review_recheck_send_by">Отправьте до [b]%1$s[/b]</string>
+    <string name="review_recheck_day_time">%1$s, %2$s</string>
+
+    <!-- What the developer asks for. -->
+    <string name="review_asks_heading">Что просит разработчик</string>
+    <string name="review_asks_private">[b]Личный отзыв для разработчика[/b].</string>
+    <string name="review_asks_detailed">[b]Оценка звёздами + подробный отзыв[/b].</string>
+    <string name="review_asks_written">[b]Оценка звёздами + отзыв с текстом[/b].</string>
+    <string name="review_asks_stars">[b]Только оценка звёздами[/b].</string>
+    <string name="review_asks_describe">Опишите, [b]что работает[/b] и [b]что улучшить[/b].</string>
+    <plurals name="review_asks_min_chars">
+        <item quantity="one">Минимум [b]%1$d символ[/b].</item>
+        <item quantity="few">Минимум [b]%1$d символа[/b].</item>
+        <item quantity="many">Минимум [b]%1$d символов[/b].</item>
+        <item quantity="other">Минимум [b]%1$d символов[/b].</item>
+    </plurals>
+    <string name="review_asks_focus">[b]На что смотреть:[/b] %1$s</string>
+    <string name="review_asks_bubbles_heading">Разработчик просит</string>
+    <string name="review_ready_label">Готовый отзыв</string>
+    <string name="review_ready_optional">Необязательно</string>
+    <string name="review_loading_a11y">Готовим ваш отзыв</string>
+    <string name="review_self_shot">Сделаю скриншот самостоятельно</string>
+
+    <!-- Suggested wording on the Play step, and the way out when Play shows no review box. -->
+    <string name="review_suggested_title">Вариант текста</string>
+    <string name="review_suggested_body">[b]Необязательно[/b]. Подправьте под [b]свои впечатления[/b].</string>
+    <string name="review_nobox_title">В Play нет кнопки отзыва?</string>
+    <plurals name="review_nobox_body">
+        <item quantity="one">Отзыв, отправленный здесь, даст [b]%1$d tix[/b] ([b]половину награды[/b]), если его примут.</item>
+        <item quantity="few">Отзыв, отправленный здесь, даст [b]%1$d tix[/b] ([b]половину награды[/b]), если его примут.</item>
+        <item quantity="many">Отзыв, отправленный здесь, даст [b]%1$d tix[/b] ([b]половину награды[/b]), если его примут.</item>
+        <item quantity="other">Отзыв, отправленный здесь, даст [b]%1$d tix[/b] ([b]половину награды[/b]), если его примут.</item>
+    </plurals>
+    <string name="review_nobox_check">Что проверить</string>
+
+    <!-- The Ask page -->
+    <string name="review_ask_count_heading">Отзывы</string>
+    <string name="review_ask_fewer">Меньше отзывов</string>
+    <string name="review_ask_more">Больше отзывов</string>
+    <string name="review_ask_pay_heading">Оплата за отзыв</string>
+    <string name="review_ask_pay_a11y">Tix за каждый отзыв</string>
+
+    <!-- Errors and short messages. -->
+    <string name="review_no_identity">Этот телефон не даёт себя определить, поэтому отзыв с него не засчитается.</string>
+    <string name="review_offline_saved">Нет сети. Скриншот и заметка сохранены.</string>
+    <string name="review_save_failed">Не удалось сохранить отзыв. Попробуйте чуть позже.</string>
+    <string name="review_refresh_failed">Не удалось обновить отзыв. Откройте его снова.</string>
+    <string name="review_missing_screenshot">Скриншот пропал. Добавьте его снова.</string>
+    <string name="review_answer_over">Время на ответ вышло. Теперь решает поддержка TestTrack.</string>
+    <string name="review_report_sent">Отправлено. Сообщим, когда исправят.</string>
+    <string name="review_install_play_version">Чтобы продолжить, установите версию из Google Play.</string>
+    <string name="review_answered_first">Разработчик ответил раньше, поэтому замена не отправлена.</string>
+</resources>

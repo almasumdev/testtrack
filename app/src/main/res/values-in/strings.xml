@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TestTrack</string>
+    <string name="dock_wait">Tunggu sebentar</string>
+    <string name="dock_open_it">Buka</string>
+    <string name="dock_next">Berikutnya</string>
+    <string name="dock_finish">Selesai</string>
+    <string name="dock_back">Kembali ke TestTrack</string>
+    <string name="dock_play">Lanjutkan</string>
+    <string name="dock_pause">Jeda</string>
+    <string name="dock_cancel_run">Batalkan test</string>
+    <string name="dock_counted">Sudah dihitung</string>
+    <string name="dock_has_sign_in">Ada akun login</string>
+    <string name="dock_make_smaller">Kecilkan</string>
+    <string name="dock_away">Keluar aplikasi</string>
+    <string name="dock_come_back">Kembali</string>
+    <string name="dock_come_back_to">Kembali ke %1$s</string>
+    <plurals name="crew_missing_installs">
+        <item quantity="other">%1$d aplikasi belum ada di HP kamu</item>
+    </plurals>
+    <string name="crew_install">Install</string>
+    <string name="crew_show_all">Lihat semua (%1$d)</string>
+    <string name="crew_show_fewer">Ringkas</string>
+    <string name="crew_install_to_open_all">Install %1$d untuk buka semua</string>
+    <plurals name="crew_open_all_locked">
+        <item quantity="other">Install dulu untuk memakai Buka semua. Tidak bisa di-install? Laporkan.</item>
+    </plurals>
+    <plurals name="crew_open_all_locked_volunteer">
+        <item quantity="other">Install dulu untuk memakai Buka semua. Aplikasi lain tetap bisa dibuka satu per satu.</item>
+    </plurals>
+    <string name="crew_install_these">Install ini dulu</string>
+    <string name="crew_not_installed">%1$d belum di-install</string>
+    <string name="crew_install_from_play">%1$d perlu di-install dari Play</string>
+    <string name="volunteer_load_failed">Crew tidak bisa dimuat</string>
+    <string name="volunteer_load_failed_body">Cek koneksi, lalu coba lagi</string>
+    <string name="volunteer_retry">Coba lagi</string>
+    <string name="volunteer_none_body">Belum ada crew yang punya tempat kosong. Cek lagi nanti.</string>
+</resources>

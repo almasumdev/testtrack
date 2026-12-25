@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by several places on these screens. -->
+    <string name="seat_sign_in">Entrar</string>
+    <string name="seat_take_seat">Pegar vaga</string>
+    <string name="seat_waits_in">Seu app está esperando na %1$s</string>
+    <string name="seat_waits_in_a_crew">Seu app está esperando em uma equipe</string>
+    <string name="seat_not_enough_for_seat">Faltam tix para uma vaga</string>
+    <string name="seat_copied">Copiado</string>
+
+    <!-- Open tab: start estimate. -->
+    <string name="seat_estimate_none">Ainda sem previsão de início</string>
+    <string name="seat_estimate_tonight">Deve começar hoje à noite</string>
+    <string name="seat_estimate_tomorrow_night">Deve começar amanhã à noite</string>
+    <plurals name="seat_estimate_days">
+        <item quantity="one">Deve começar em cerca de %1$d dia</item>
+        <item quantity="many">Deve começar em cerca de %1$d dias</item>
+        <item quantity="other">Deve começar em cerca de %1$d dias</item>
+    </plurals>
+    <plurals name="seat_estimate_weeks">
+        <item quantity="one">Deve começar em cerca de %1$d semana</item>
+        <item quantity="many">Deve começar em cerca de %1$d semanas</item>
+        <item quantity="other">Deve começar em cerca de %1$d semanas</item>
+    </plurals>
+    <string name="seat_estimate_month">Deve levar mais de um mês para começar</string>
+
+    <!-- Free seats. -->
+    <string name="seat_seats_none">Sem vagas</string>
+    <plurals name="seat_seats_left">
+        <item quantity="one">%1$d vaga livre</item>
+        <item quantity="many">%1$d de %2$d vagas livres</item>
+        <item quantity="other">%1$d de %2$d vagas livres</item>
+    </plurals>
+    <string name="seat_open_seats_after_name">%2$s, %1$s</string>
+
+    <!-- Open tab: steps before joining. -->
+    <string name="seat_step_group">Entrar no grupo de testadores</string>
+    <string name="seat_step_app">Adicionar um app em teste fechado</string>
+    <string name="seat_step_app_next">Adicionar app</string>
+    <plurals name="seat_step_tix">
+        <item quantity="one">Ter %1$d tix</item>
+        <item quantity="many">Ter %1$d tix</item>
+        <item quantity="other">Ter %1$d tix</item>
+    </plurals>
+    <string name="seat_step_tix_next">Ganhar tix no Circle</string>
+    <string name="seat_join_before">Antes de entrar</string>
+    <plurals name="seat_join_steps">
+        <item quantity="one">%1$d passo antes de entrar</item>
+        <item quantity="many">%1$d passos antes de entrar</item>
+        <item quantity="other">%1$d passos antes de entrar</item>
+    </plurals>
+    <string name="seat_join_next">[b]Próximo: [/b]%1$s</string>
+    <string name="seat_join_line_sign_in">Use a conta do Google com que você testa apps.</string>
+    <string name="seat_join_line_group">Sua conta entra no grupo, e aí você pode instalar pelo Play os outros apps da equipe.</string>
+    <string name="seat_join_line_app">Adicione o seu app, do celular ou do Play. Ele precisa estar em teste fechado.</string>
+    <string name="seat_join_line_tix">Uma vaga custa [b]%1$s[/b]. Você tem [b]%2$d[/b]. Avalie apps no Circle para ganhar o resto.</string>
+
+    <!-- Open tab: permissions. -->
+    <string name="seat_open_first_night">Antes do primeiro dia</string>
+    <string name="seat_open_allow_line">Permita o acesso ao uso e o timer</string>
+    <string name="seat_open_allow">Permitir</string>
+
+    <!-- Open tab: the crew card. -->
+    <string name="seat_open_in_crew">Você está nesta equipe</string>
+    <string name="seat_open_in_lobby">Veja no seu Lobby</string>
+    <string name="seat_open_another_later">Pegue outra vaga quando ela lotar</string>
+    <string name="seat_open_waiting">Seu app está esperando</string>
+    <string name="seat_take_seat_start">Pegue uma vaga e abra uma equipe</string>
+    <string name="seat_open_no_crew">Nenhuma equipe enchendo</string>
+    <string name="seat_open_new_crew">Sua vaga abre uma nova</string>
+
+    <!-- What a seat costs and what comes back. -->
+    <string name="seat_terms_info_alt">Informações</string>
+    <plurals name="seat_terms_cost">
+        <item quantity="one">[i]Uma vaga custa [b]%1$d tix[/b]. Você recebe todos os %1$d de volta se:</item>
+        <item quantity="many">[i]Uma vaga custa [b]%1$d tix[/b]. Você recebe todos os %1$d de volta se:</item>
+        <item quantity="other">[i]Uma vaga custa [b]%1$d tix[/b]. Você recebe todos os %1$d de volta se:</item>
+    </plurals>
+    <string name="seat_terms_leave">[b]Sair antes:[/b] tirar seu app antes de a equipe lotar.</string>
+    <string name="seat_terms_finish">[b]Terminar a rodada:[/b] abrir todos os apps da sua lista, todo dia, até a rodada acabar.</string>
+    <plurals name="seat_terms_start">
+        <item quantity="one">[b]Início:[/b] a rodada começa à meia-noite, no seu horário, quando %1$d app estiver confirmado.</item>
+        <item quantity="many">[b]Início:[/b] a rodada começa à meia-noite, no seu horário, quando todos os %1$d apps estiverem confirmados.</item>
+        <item quantity="other">[b]Início:[/b] a rodada começa à meia-noite, no seu horário, quando todos os %1$d apps estiverem confirmados.</item>
+    </plurals>
+
+    <!-- Guide: what a crew is. -->
+    <string name="seat_guide_what">O que é uma equipe</string>
+    <plurals name="seat_guide_developers">
+        <item quantity="one">%1$d desenvolvedor</item>
+        <item quantity="many">%1$d desenvolvedores</item>
+        <item quantity="other">%1$d desenvolvedores</item>
+    </plurals>
+    <string name="seat_guide_story">[b]%1$s[/b] colocam seus apps e abrem os apps uns dos outros [b]todo dia por %2$s[/b]. Todo mundo ganha testadores reais em celulares de verdade.</string>
+    <plurals name="seat_guide_testers">
+        <item quantity="one">%1$d testador</item>
+        <item quantity="many">%1$d testadores</item>
+        <item quantity="other">%1$d testadores</item>
+    </plurals>
+    <string name="seat_guide_google">O Google pede %1$s por %2$s antes da produção. Uma equipe tem %3$d, então ainda vale se um ou dois desistirem.</string>
+
+    <!-- Guide: four steps. -->
+    <string name="seat_guide_how">Como funciona</string>
+    <string name="seat_guide_fill">A equipe enche</string>
+    <string name="seat_guide_fill_line">Espere no Lobby até os %1$d entrarem</string>
+    <string name="seat_guide_install">Instale os outros %1$d</string>
+    <string name="seat_guide_install_line">Pelo Play, enquanto a equipe enche</string>
+    <string name="seat_guide_open">Abra todo dia</string>
+    <plurals name="seat_seconds">
+        <item quantity="one">%1$d segundo</item>
+        <item quantity="many">%1$d segundos</item>
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
+    <string name="seat_guide_open_line">%1$s cada, por %2$s</string>
+    <string name="seat_guide_apply">Peça a produção</string>
+    <string name="seat_guide_apply_line">Seu app já teve os testadores</string>
+
+    <!-- Rules card. -->
+    <string name="seat_rules_heading">As regras</string>
+    <plurals name="seat_fact_apps">
+        <item quantity="one">app</item>
+        <item quantity="many">apps</item>
+        <item quantity="other">apps</item>
+    </plurals>
+    <string name="seat_fact_apps_label">por equipe</string>
+    <plurals name="seat_fact_nights">
+        <item quantity="one">dia</item>
+        <item quantity="many">dias</item>
+        <item quantity="other">dias</item>
+    </plurals>
+    <string name="seat_fact_nights_label">da sua meia-noite</string>
+    <plurals name="seat_fact_tix">
+        <item quantity="one">tix</item>
+        <item quantity="many">tix</item>
+        <item quantity="other">tix</item>
+    </plurals>
+    <string name="seat_fact_tix_label">a vaga</string>
+    <string name="seat_fact_seconds">s</string>
+    <string name="seat_fact_seconds_label">cada app, por dia</string>
+    <string name="seat_fact_feedback_label">para o feedback no Play</string>
+    <plurals name="seat_fact_misses">
+        <item quantity="one">dia</item>
+        <item quantity="many">dias</item>
+        <item quantity="other">dias</item>
+    </plurals>
+    <string name="seat_fact_misses_label">perdidos em seguida e você sai</string>
+    <string name="seat_rules_less">Mostrar menos</string>
+    <string name="seat_rules_all">Todas as regras</string>
+
+    <!-- Full rules: the run. -->
+    <string name="seat_rules_run">A rodada</string>
+    <plurals name="seat_rule_starts">
+        <item quantity="one">Começa na primeira meia-noite de cada membro depois que [b]%1$d[/b] app estiver confirmado. Cada dia vai de meia-noite a meia-noite, no seu horário.</item>
+        <item quantity="many">Começa na primeira meia-noite de cada membro depois que todos os [b]%1$d[/b] apps estiverem confirmados. Cada dia vai de meia-noite a meia-noite, no seu horário.</item>
+        <item quantity="other">Começa na primeira meia-noite de cada membro depois que todos os [b]%1$d[/b] apps estiverem confirmados. Cada dia vai de meia-noite a meia-noite, no seu horário.</item>
+    </plurals>
+    <string name="seat_rule_sent_back">Se um app é devolvido, a equipe volta a encher.</string>
+
+    <!-- Full rules: each day. -->
+    <string name="seat_rules_night">Todo dia</string>
+    <plurals name="seat_rule_open">
+        <item quantity="one">Cada app fica aberto por [b]%1$d[/b] segundo. Conta com [b]%2$d[/b] em primeiro plano e a foto.</item>
+        <item quantity="many">Cada app fica aberto por [b]%1$d[/b] segundos. Conta com [b]%2$d[/b] em primeiro plano e a foto.</item>
+        <item quantity="other">Cada app fica aberto por [b]%1$d[/b] segundos. Conta com [b]%2$d[/b] em primeiro plano e a foto.</item>
+    </plurals>
+    <string name="seat_rule_play_only">Só valem instalações pelo Google Play. Cópia de outro lugar não conta.</string>
+    <plurals name="seat_rule_old_version">
+        <item quantity="one">Uma versão antiga deixa de contar [b]%1$d[/b] hora depois da atualização do dono.</item>
+        <item quantity="many">Uma versão antiga deixa de contar [b]%1$d[/b] horas depois da atualização do dono.</item>
+        <item quantity="other">Uma versão antiga deixa de contar [b]%1$d[/b] horas depois da atualização do dono.</item>
+    </plurals>
+    <string name="seat_rule_feedback">Envie feedback privado no Play de cada app até o dia [b]%1$d[/b], ou as aberturas dele deixam de contar.</string>
+
+    <!-- Full rules: missed days. -->
+    <string name="seat_rules_missed">Dias perdidos</string>
+    <plurals name="seat_rule_missed_day">
+        <item quantity="one">Só contam os apps que você tinha para abrir naquele dia. O dia é perdido quando [b]%1$d[/b] ou mais ficam sem abrir, ou quando você não abre nenhum.</item>
+        <item quantity="many">Só contam os apps que você tinha para abrir naquele dia. O dia é perdido quando [b]%1$d[/b] ou mais ficam sem abrir, ou quando você não abre nenhum.</item>
+        <item quantity="other">Só contam os apps que você tinha para abrir naquele dia. O dia é perdido quando [b]%1$d[/b] ou mais ficam sem abrir, ou quando você não abre nenhum.</item>
+    </plurals>
+    <plurals name="seat_rule_warning">
+        <item quantity="one">[b]Um[/b] dia perdido é um aviso. Com [b]%1$d[/b] seguido, seu app sai da rodada.</item>
+        <item quantity="many">[b]Um[/b] dia perdido é um aviso. Com [b]%1$d[/b] seguidos, seu app sai da rodada.</item>
+        <item quantity="other">[b]Um[/b] dia perdido é um aviso. Com [b]%1$d[/b] seguidos, seu app sai da rodada.</item>
+    </plurals>
+
+    <!-- Full rules: the seat's price and when it comes back. -->
+    <plurals name="seat_rules_tix">
+        <item quantity="one">Seu %1$d tix</item>
+        <item quantity="many">Seus %1$d tix</item>
+        <item quantity="other">Seus %1$d tix</item>
+    </plurals>
+    <string name="seat_rule_back_leave">Voltam todos se você sair enquanto a equipe enche.</string>
+    <plurals name="seat_rule_back_reports">
+        <item quantity="one">Voltam todos se [b]%1$d[/b] membro não conseguir instalar antes de a rodada começar.</item>
+        <item quantity="many">Voltam todos se [b]%1$d[/b] membros não conseguirem instalar antes de a rodada começar.</item>
+        <item quantity="other">Voltam todos se [b]%1$d[/b] membros não conseguirem instalar antes de a rodada começar.</item>
+    </plurals>
+    <string name="seat_rule_back_check">Voltam todos se a verificação no Play falhar, ou se a equipe começar antes de o Play conseguir verificar.</string>
+    <string name="seat_rule_back_team">Voltam todos se a moderação tirar o app antes da rodada.</string>
+    <string name="seat_rule_back_finish">Voltam todos se você abrir todos os apps da sua lista, todo dia, até o fim.</string>
+    <string name="seat_rule_kept">Caso contrário, os tix não voltam, mesmo que só um app da sua lista fique sem abrir em um único dia.</string>
+
+    <!-- Crew page. -->
+    <string name="seat_crews_not_loaded">As equipes não carregaram</string>
+
+    <!-- Report dialog. -->
+    <string name="seat_report_title_install">%1$s não instalou?</string>
+    <string name="seat_report_title">Reportar %1$s?</string>
+    <string name="seat_report_unnamed">%1$s vê o que você escrever, mas não o seu nome.</string>
+    <string name="seat_report_two_members">Se dois membros reportarem, o app volta para correção.</string>
+    <string name="seat_report_volunteer_night">Você não precisa abrir este hoje, mas abra pelo menos um app, ou você sai.</string>
+    <string name="seat_report_night_off">Se não conseguir abrir, hoje não conta contra você.</string>
+    <plurals name="seat_report_sends_back">
+        <item quantity="one">%1$d relato devolve o app para correção. Se ainda não funcionar quando a rodada começar, reporte no dia.</item>
+        <item quantity="many">%1$d relatos devolvem o app para correção. Se ainda não funcionar quando a rodada começar, reporte no dia.</item>
+        <item quantity="other">%1$d relatos devolvem o app para correção. Se ainda não funcionar quando a rodada começar, reporte no dia.</item>
+    </plurals>
+    <plurals name="seat_report_volunteer_limit">
+        <item quantity="one">Reportar mais de %1$d app no mesmo dia não rende tix.</item>
+        <item quantity="many">Reportar mais de %1$d apps no mesmo dia não rende tix.</item>
+        <item quantity="other">Reportar mais de %1$d apps no mesmo dia não rende tix.</item>
+    </plurals>
+    <string name="seat_report_send">Enviar</string>
+    <string name="seat_report_confirm">Reportar</string>
+    <string name="seat_report_reason">Qual é o problema</string>
+    <string name="seat_report_details">Detalhes</string>
+    <string name="seat_report_details_hint">O que ajudar o dono a corrigir</string>
+    <string name="seat_report_optional">Opcional</string>
+
+    <!-- Run tab. -->
+    <string name="seat_run_signed_out_title">Entre para ver os apps de hoje</string>
+    <string name="seat_run_signed_out_line">Pegue uma vaga e aqui começam catorze dias de teste, um de cada vez.</string>
+    <string name="seat_run_none_title">Nada em andamento</string>
+    <string name="seat_run_none_line">Quando uma equipe sua lotar, ela começa na mesma noite, à meia-noite, e os apps para abrir aparecem aqui.</string>
+    <string name="seat_run_yours">Suas rodadas</string>
+
+    <!-- Lobby tab. -->
+    <string name="seat_lobby_signed_out_title">Entre para ver sua equipe</string>
+    <string name="seat_lobby_signed_out_line">A equipe em que você entrou espera aqui até os quinze apps entrarem.</string>
+    <string name="seat_lobby_none_title">Nenhuma equipe esperando para começar</string>
+    <string name="seat_lobby_none_line">Coloque um app na equipe aberta e ele espera aqui até ela lotar.</string>
+    <string name="seat_lobby_again">Colocar app de novo</string>
+
+    <!-- Record tab. -->
+    <string name="seat_record_signed_out_title">Entre para ver seu histórico</string>
+    <string name="seat_record_signed_out_line">A equipe vem para cá quando o último dia dela termina, e fica para sempre.</string>
+    <string name="seat_record_not_loaded">Seu histórico não carregou</string>
+    <string name="seat_record_none_title">Nada concluído ainda</string>
+    <string name="seat_record_none_line">A equipe vem para cá quando o último dia dela termina, e fica.</string>
+    <string name="seat_record_see_open">Ver equipes abertas</string>
+    <string name="seat_record_volunteering">Como voluntário</string>
+
+    <!-- Sheet: picking the app. -->
+    <string name="seat_sheet_title">Qual app vai entrar?</string>
+    <string name="seat_sheet_getting">Buscando seus apps.</string>
+    <string name="seat_sheet_load_failed">Não deu para carregar seus apps.</string>
+    <string name="seat_sheet_no_apps">Você ainda não adicionou nenhum app.</string>
+    <string name="seat_sheet_in_crew">Pegar uma vaga na %1$s</string>
+    <string name="seat_sheet_new_crew">Começar uma equipe nova</string>
+    <string name="seat_sheet_offline">Verifique sua conexão e tente de novo.</string>
+    <string name="seat_sheet_add_first">Adicione o seu app. Ele precisa de um teste fechado no Play.</string>
+    <string name="seat_sheet_blocked">Não podem entrar agora</string>
+    <string name="seat_sheet_add_new">Adicionar app novo</string>
+
+    <!-- Take a seat page. -->
+    <string name="seat_page_title">Pegar vaga</string>
+    <string name="seat_page_app_failed">Não deu para carregar seu app</string>
+    <string name="seat_page_loading">Carregando a página da vaga</string>
+    <string name="seat_head_rename">Mudar o nome que a equipe vê</string>
+    <string name="seat_head_save">Salvar o nome</string>
+
+    <!-- Take a seat page: details. -->
+    <string name="seat_details_heading">Detalhes da vaga</string>
+    <plurals name="seat_details_short">
+        <item quantity="one">Falta %1$d tix</item>
+        <item quantity="many">Faltam %1$d tix</item>
+        <item quantity="other">Faltam %1$d tix</item>
+    </plurals>
+    <string name="seat_details_not_enough">Tix insuficientes</string>
+    <string name="seat_details_refused">Não deu para pegar a vaga</string>
+    <string name="seat_details_wait_next">Pegue a próxima vaga quando essa equipe lotar.</string>
+    <string name="seat_details_open_crew">Abrir a equipe</string>
+    <string name="seat_details_held">Você pediu para %1$s voltar à %2$s. Dá para pegar uma vaga nova quando a moderação responder.</string>
+    <string name="seat_details_group_added">Grupo de testadores adicionado</string>
+    <string name="seat_details_group_seen">O Play mostra seu app para o grupo</string>
+    <string name="seat_take_seat_in">Pegar vaga na %1$s</string>
+    <plurals name="seat_price_title">
+        <item quantity="one">A vaga custa %1$d tix</item>
+        <item quantity="many">A vaga custa %1$d tix</item>
+        <item quantity="other">A vaga custa %1$d tix</item>
+    </plurals>
+    <plurals name="seat_price_have">
+        <item quantity="one">Você tem %1$d tix</item>
+        <item quantity="many">Você tem %1$d tix</item>
+        <item quantity="other">Você tem %1$d tix</item>
+    </plurals>
+    <string name="seat_price_have_short">Você tem %1$s, faltam %2$d</string>
+    <string name="seat_price_open_circle">Abrir o Circle</string>
+    <plurals name="seat_price_back">
+        <item quantity="one">Todos os [b]%1$d tix[/b] voltam se você tirar o app enquanto a equipe enche, ou se abrir todos os apps, todo dia, até o fim.</item>
+        <item quantity="many">Todos os [b]%1$d tix[/b] voltam se você tirar o app enquanto a equipe enche, ou se abrir todos os apps, todo dia, até o fim.</item>
+        <item quantity="other">Todos os [b]%1$d tix[/b] voltam se você tirar o app enquanto a equipe enche, ou se abrir todos os apps, todo dia, até o fim.</item>
+    </plurals>
+    <string name="seat_price_open_others">Você abre os outros %1$s todo dia por %2$s, e eles abrem o seu.</string>
+    <plurals name="seat_price_other_apps">
+        <item quantity="one">[b]%1$d[/b] app</item>
+        <item quantity="many">[b]%1$d[/b] apps</item>
+        <item quantity="other">[b]%1$d[/b] apps</item>
+    </plurals>
+    <plurals name="seat_price_days">
+        <item quantity="one">[b]%1$d[/b] dia</item>
+        <item quantity="many">[b]%1$d[/b] dias</item>
+        <item quantity="other">[b]%1$d[/b] dias</item>
+    </plurals>
+    <plurals name="seat_price_nightly">
+        <item quantity="one">Com isso, você fica com [b]%1$d[/b] app por dia.</item>
+        <item quantity="many">Com isso, você fica com [b]%1$d[/b] apps por dia.</item>
+        <item quantity="other">Com isso, você fica com [b]%1$d[/b] apps por dia.</item>
+    </plurals>
+
+    <!-- Why an app cannot take a seat. -->
+    <string name="seat_block_live">Já publicado no Play, não pode entrar</string>
+    <string name="seat_block_waits">Esperando na %1$s</string>
+    <string name="seat_block_waits_own">Esperando na equipe dele</string>
+    <string name="seat_block_appeal">Fora da %1$s, contestação aberta</string>
+    <string name="seat_block_appeal_own">Fora da equipe, contestação aberta</string>
+    <string name="seat_need_group">Adicione o grupo à faixa fechada</string>
+    <string name="seat_need_ready">Pronto para entrar</string>
+
+    <!-- Play Console boxes. -->
+    <string name="seat_box_countries">Disponível em todos os países</string>
+    <string name="seat_box_devices">Sem restrição de dispositivos</string>
+    <string name="seat_box_countries_why">Membros de outros países não conseguem instalar. Se dois deles reportarem isso, você perde a vaga.</string>
+    <string name="seat_box_devices_why">Membros com celulares excluídos não conseguem instalar. Se dois deles reportarem isso, você perde a vaga.</string>
+    <string name="seat_box_countries_how">No Play Console, abra [b]Teste fechado[/b], depois [b]Países/regiões[/b], e adicione todos os países.</string>
+    <string name="seat_box_devices_how">No Play Console, abra o [b]Catálogo de dispositivos[/b] e remova os dispositivos excluídos.</string>
+
+    <!-- The line over the Take a seat button. -->
+    <string name="seat_hint_checking">Verificando no Play como a equipe vai ver</string>
+    <string name="seat_hint_not_shown">O Play ainda não mostra o app ao grupo</string>
+    <string name="seat_hint_verify">Primeiro verifique o grupo de testadores</string>
+    <string name="seat_hint_name">Dê um nome para a equipe ver</string>
+    <string name="seat_hint_username">Informe o usuário da conta de teste</string>
+    <string name="seat_hint_password">Informe a senha da conta de teste</string>
+    <plurals name="seat_hint_more_tix">
+        <item quantity="one">Falta %1$d tix</item>
+        <item quantity="many">Faltam %1$d tix</item>
+        <item quantity="other">Faltam %1$d tix</item>
+    </plurals>
+    <string name="seat_hint_appeal">Espere a resposta da sua contestação</string>
+    <string name="seat_hint_boxes">Marque as duas caixas do Play Console</string>
+    <plurals name="seat_hint_take">
+        <item quantity="one">%1$d tix sai dos seus %2$d</item>
+        <item quantity="many">%1$d tix saem dos seus %2$d</item>
+        <item quantity="other">%1$d tix saem dos seus %2$d</item>
+    </plurals>
+    <plurals name="seat_hint_take_balance">
+        <item quantity="one">%1$d tix sai do seu saldo</item>
+        <item quantity="many">%1$d tix saem do seu saldo</item>
+        <item quantity="other">%1$d tix saem do seu saldo</item>
+    </plurals>
+
+    <!-- Play check. -->
+    <string name="seat_check_stock">O Play ainda não mostra o app ao grupo. Uma versão nova pode levar algumas horas para aparecer.</string>
+    <string name="seat_check_stock_at">Verificado %1$s: o Play ainda não mostra o app ao grupo. Uma versão nova pode levar algumas horas para aparecer.</string>
+    <string name="seat_ago_now">agora mesmo</string>
+    <plurals name="seat_ago_minutes">
+        <item quantity="one">há %1$d min</item>
+        <item quantity="many">há %1$d min</item>
+        <item quantity="other">há %1$d min</item>
+    </plurals>
+    <plurals name="seat_ago_hours">
+        <item quantity="one">há %1$d h</item>
+        <item quantity="many">há %1$d h</item>
+        <item quantity="other">há %1$d h</item>
+    </plurals>
+    <plurals name="seat_ago_days">
+        <item quantity="one">há %1$d dia</item>
+        <item quantity="many">há %1$d dias</item>
+        <item quantity="other">há %1$d dias</item>
+    </plurals>
+
+    <!-- Testers group. -->
+    <string name="seat_group_asking">Consultando</string>
+    <string name="seat_group_again">Verificar de novo</string>
+    <string name="seat_group_verify">Verificar no Play</string>
+    <string name="seat_group_heading">Grupo de testadores</string>
+    <string name="seat_group_not_shown">O Play ainda não mostra seu app ao grupo</string>
+    <string name="seat_group_how">Como adicionar</string>
+    <string name="seat_group_copy_action">Copiar o endereço do grupo de testadores</string>
+    <string name="seat_group_address">Endereço do grupo de testadores</string>
+    <string name="seat_group_copy">Copiar o endereço</string>
+
+    <!-- Before you submit. -->
+    <string name="seat_confirm_heading">Antes de enviar</string>
+    <string name="seat_confirm_line">Você configura os dois no Play Console. Todo membro precisa disso para instalar seu app.</string>
+
+    <!-- Sign-in details. -->
+    <string name="seat_signin_question">Seu app precisa de login?</string>
+    <string name="seat_signin_no">Sem login</string>
+    <string name="seat_signin_yes">Precisa de login</string>
+    <string name="seat_signin_why">Uma conta de teste para a equipe usar, como o Play Console pede em Detalhes de login. Catorze testadores veem esses dados, então nunca use a sua.</string>
+    <string name="seat_signin_user_field">Usuário, e-mail ou telefone</string>
+    <string name="seat_signin_password">Senha</string>
+    <string name="seat_signin_password_hint">A senha da conta de teste</string>
+    <string name="seat_signin_also">Algo mais necessário (opcional)</string>
+    <string name="seat_signin_also_hint">Um código de uso único, ou que tela pular</string>
+    <string name="seat_signin_username">Usuário</string>
+    <string name="seat_signin_copy_username">Copiar usuário</string>
+    <string name="seat_signin_copy_password">Copiar senha</string>
+    <string name="seat_error_no_fingerprint">Não dá para identificar este celular, então ele não pode ficar com uma vaga.</string>
+</resources>

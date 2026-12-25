@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language_tag">fr</string>
+
+    <!-- Buttons and plain words. -->
+    <string name="common_try_again">Réessayer</string>
+    <string name="common_retry">Réessayer</string>
+    <string name="common_install">Installer</string>
+    <string name="common_open">Ouvrir</string>
+    <string name="common_cancel">Annuler</string>
+    <string name="common_remove">Retirer</string>
+    <string name="common_copy">Copier</string>
+    <string name="common_close">Fermer</string>
+    <string name="common_back">Retour</string>
+    <string name="common_loading">Chargement</string>
+    <string name="crew_number">Équipe %1$s</string>
+
+    <!-- Counts. -->
+    <plurals name="common_tix">
+        <item quantity="one">%1$d tix</item>
+        <item quantity="many">%1$d tix</item>
+        <item quantity="other">%1$d tix</item>
+    </plurals>
+    <plurals name="common_nights">
+        <item quantity="one">%1$d soir</item>
+        <item quantity="many">%1$d soirs</item>
+        <item quantity="other">%1$d soirs</item>
+    </plurals>
+    <plurals name="common_days">
+        <item quantity="one">%1$d jour</item>
+        <item quantity="many">%1$d jours</item>
+        <item quantity="other">%1$d jours</item>
+    </plurals>
+    <plurals name="common_apps">
+        <item quantity="one">%1$d app</item>
+        <item quantity="many">%1$d apps</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="common_crews">
+        <item quantity="one">%1$d équipe</item>
+        <item quantity="many">%1$d équipes</item>
+        <item quantity="other">%1$d équipes</item>
+    </plurals>
+    <plurals name="common_reviews">
+        <item quantity="one">%1$d avis</item>
+        <item quantity="many">%1$d avis</item>
+        <item quantity="other">%1$d avis</item>
+    </plurals>
+
+    <!-- Two names: "A and B". -->
+    <string name="common_list_pair">%1$s et %2$s</string>
+    <string name="common_list_sep">%1$s, %2$s</string>
+    <string name="common_list_end">%1$s et %2$s</string>
+    <string name="common_join_sentences">%1$s %2$s</string>
+
+    <!-- Date and clock patterns, in java.time letters. -->
+    <string name="common_date_month_day">d MMM</string>
+    <string name="common_date_weekday">EEE</string>
+    <string name="common_date_weekday_full">EEEE</string>
+    <string name="common_date_weekday_month_day">EEE d MMM</string>
+    <string name="common_date_month_day_year">d MMM yyyy</string>
+    <string name="common_date_month_year">MMM yyyy</string>
+    <string name="common_date_range_from">d</string>
+    <string name="common_date_range_to">d MMM</string>
+    <string name="common_clock_12">h:mm a</string>
+    <string name="common_clock_24">HH:mm</string>
+
+    <!-- Time left, in short units: d days, h hours, m minutes. -->
+    <string name="common_due_now">Échéance</string>
+    <string name="common_time_days">%1$dj</string>
+    <string name="common_time_days_hours">%1$dj %2$dh</string>
+    <string name="common_time_hours">%1$dh</string>
+    <string name="common_time_minutes">%1$dmin</string>
+    <string name="common_time_left">Reste %1$s</string>
+    <string name="common_time_left_to_answer">%1$s pour répondre</string>
+
+    <!-- Days by name, as a heading over chat messages. -->
+    <string name="common_today">Aujourd\'hui</string>
+    <string name="common_yesterday">Hier</string>
+    <string name="common_day_at_time">%1$s à %2$s</string>
+    <string name="common_day_at_time_caps">%1$s À %2$s</string>
+    <string name="common_when_today">aujourd\'hui à %1$s</string>
+    <string name="common_when_tomorrow">demain à %1$s</string>
+    <string name="common_when_day">%1$s à %2$s</string>
+    <string name="common_when_time">à %1$s</string>
+    <string name="common_when_today_short">auj. %1$s</string>
+    <string name="common_when_tomorrow_short">demain %1$s</string>
+    <string name="common_when_day_short">%1$s %2$s</string>
+
+    <!-- The fixed reasons a member picks. -->
+    <string name="common_reason_no_review">Aucun avis sur Google Play</string>
+    <string name="common_reason_wrong_screenshot">La capture montre autre chose</string>
+    <string name="common_reason_text_differs">Le texte n\'est pas celui publié sur Play</string>
+    <string name="common_reason_text_weak">Le texte est trop court ou hors sujet</string>
+    <string name="common_reason_wont_install">Impossible de l\'installer depuis Play</string>
+    <string name="common_reason_unavailable">Play indique qu\'elle n\'est pas disponible</string>
+    <string name="common_reason_empty_link">Le lien testeurs n\'affiche rien</string>
+    <string name="common_reason_old_android">Elle demande un Android plus récent</string>
+    <string name="common_reason_crashes">Elle plante à l\'ouverture</string>
+    <string name="common_reason_sign_in">Les identifiants ne marchent pas</string>
+    <string name="common_reason_freezes">Elle se fige ou ne charge jamais</string>
+    <string name="common_reason_wrong_app">Ce n\'est pas l\'app annoncée</string>
+    <string name="common_reason_other">Autre chose</string>
+    <string name="common_reason_with_note">%1$s : %2$s</string>
+    <string name="common_reason_then">%1$s. %2$s</string>
+</resources>

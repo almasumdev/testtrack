@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Page bar title and chip. -->
+    <string name="review_page_review">Avaliação</string>
+    <string name="review_page_feedback">Feedback</string>
+    <plurals name="review_reward_plus">
+        <item quantity="one">+%1$d tix</item>
+        <item quantity="many">+%1$d tix</item>
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <plurals name="review_page_half_reward">
+        <item quantity="one">Metade, +%1$d tix</item>
+        <item quantity="many">Metade, +%1$d tix</item>
+        <item quantity="other">Metade, +%1$d tix</item>
+    </plurals>
+
+    <!-- Under the app's name. -->
+    <string name="review_app_offline">Sem conexão</string>
+    <string name="review_app_by">de %1$s</string>
+
+    <!-- Step names. -->
+    <string name="review_step_label_install">Instale</string>
+    <string name="review_step_label_use">Use o app</string>
+    <string name="review_step_label_leave">Deixe no Google Play</string>
+    <string name="review_step_label_prove">Envie o print</string>
+    <string name="review_step_label_wait">Aguardando o desenvolvedor</string>
+    <string name="review_step_install">Instalar</string>
+    <string name="review_step_use">Usar app</string>
+    <string name="review_step_review">Avaliar</string>
+    <string name="review_step_feedback">Feedback</string>
+    <string name="review_step_prove">Enviar print</string>
+    <string name="review_progress_label">%1$d. %2$s</string>
+    <string name="review_progress_done">Passo %1$d, %2$s, concluído</string>
+    <string name="review_progress_current">Passo %1$d, %2$s, atual</string>
+    <string name="review_progress_not_started">Passo %1$d, %2$s, não iniciado</string>
+
+    <!-- The big button. -->
+    <string name="review_start">Começar</string>
+    <string name="review_open_google_play">Abrir o Google Play</string>
+    <string name="review_get_on_play">Baixar no Play</string>
+    <string name="review_open_app">Abrir o app</string>
+    <string name="review_review_on_play">Avaliar no Play</string>
+    <string name="review_feedback_on_play">Enviar feedback no Play</string>
+    <string name="review_send_new_screenshot">Enviar o novo print</string>
+    <string name="review_send_proof">Enviar o print</string>
+    <string name="review_uploading">Enviando imagem</string>
+    <string name="review_send_update">Enviar atualização</string>
+    <string name="review_find_another">Achar outro app</string>
+    <string name="review_read_and_agree">Leia e aceite para começar</string>
+    <string name="review_start_again">Recomeçar</string>
+    <string name="review_allow_usage">Permitir acesso ao uso</string>
+    <string name="review_try_play_again">Tentar o Google Play de novo</string>
+    <string name="review_button_back">Volte %1$s</string>
+    <string name="review_button_opens">Abre %1$s</string>
+    <string name="review_continue">Continuar para avaliar</string>
+    <string name="review_saving">Salvando imagem</string>
+    <string name="review_more_about">Saiba mais</string>
+
+    <!-- Step headings. -->
+    <string name="review_task_installed">Já instalado</string>
+    <string name="review_task_install">Instale para continuar</string>
+    <string name="review_task_usage_access">Acesso ao uso</string>
+    <string name="review_task_return">Segunda visita</string>
+    <string name="review_task_use">Tempo de uso</string>
+    <string name="review_task_leave">O que fazer</string>
+    <string name="review_task_tap_start">Toque em [b]Começar[/b].</string>
+    <plurals name="review_task_tap_start_timer">
+        <item quantity="one">Toque em [b]Começar[/b] para iniciar seu prazo de [b]%1$d hora[/b].</item>
+        <item quantity="many">Toque em [b]Começar[/b] para iniciar seu prazo de [b]%1$d horas[/b].</item>
+        <item quantity="other">Toque em [b]Começar[/b] para iniciar seu prazo de [b]%1$d horas[/b].</item>
+    </plurals>
+    <string name="review_task_install_play">Instale a versão do [b]Google Play[/b]. Seu progresso fica salvo.</string>
+    <string name="review_task_leave_private">Deixe [b]feedback privado[/b] no [b]Google Play[/b].</string>
+    <string name="review_task_leave_review">Deixe [b]nota 5 estrelas e avaliação[/b] no [b]Google Play[/b].</string>
+    <string name="review_task_leave_rating">Deixe [b]nota 5 estrelas[/b] no [b]Google Play[/b].</string>
+    <string name="review_task_capture">[b]Tire print do que publicou[/b] antes de voltar para cá.</string>
+    <string name="review_task_enable">[b]Ative o TestTrack[/b] em Acesso ao uso, nas configurações do Android.</string>
+    <string name="review_task_usage_done">[b]Uso concluído[/b]. Conferindo seu progresso.</string>
+    <string name="review_task_foreground">Mantenha o app aberto em [b]primeiro plano[/b].</string>
+
+    <!-- App use bar. -->
+    <string name="review_usage_used">[b]%1$s[/b] de uso</string>
+    <string name="review_usage_left">Faltam [b]%1$s[/b]</string>
+    <string name="review_usage_required">É preciso usar o app por %1$s</string>
+    <string name="review_usage_a11y">Uso do app: %1$s usados, %2$s restantes</string>
+    <plurals name="review_seconds">
+        <item quantity="one">%1$d segundo</item>
+        <item quantity="many">%1$d segundos</item>
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
+    <plurals name="review_minutes">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d minutos</item>
+        <item quantity="other">%1$d minutos</item>
+    </plurals>
+    <string name="review_minutes_seconds">%1$d min %2$d s</string>
+
+    <!-- Second visit. -->
+    <string name="review_return_come_back_in">Volte em</string>
+    <string name="review_return_opens_in">Avaliação abre em</string>
+    <string name="review_return_both">As duas visitas feitas</string>
+    <string name="review_return_ready">Segunda visita liberada</string>
+    <string name="review_return_needed">Falta a segunda visita</string>
+    <string name="review_return_value_ready">Liberado</string>
+    <string name="review_return_value_now">Agora</string>
+    <string name="review_return_value_later">Depois</string>
+    <string name="review_return_value_another_day">Outro dia</string>
+    <string name="review_time_h_m">%1$dh %2$dmin</string>
+    <string name="review_time_m_s">%1$dmin %2$ds</string>
+    <string name="review_time_s">%1$ds</string>
+    <string name="review_time_tile_a11y">%1$s %2$s</string>
+    <string name="review_return_from">A partir de %1$s</string>
+    <string name="review_return_opens">Abre %1$s</string>
+    <string name="review_return_done">As duas visitas estão feitas. [b]Não precisa usar mais o app[/b].</string>
+    <plurals name="review_return_use_minutes">
+        <item quantity="one">Abra o app e use por [b]mais %1$d minuto[/b].</item>
+        <item quantity="many">Abra o app e use por [b]mais %1$d minutos[/b].</item>
+        <item quantity="other">Abra o app e use por [b]mais %1$d minutos[/b].</item>
+    </plurals>
+    <string name="review_return_then_use">Depois use o app por [b]%1$s[/b]. A avaliação abre [b]%2$s[/b] depois da primeira visita.</string>
+    <plurals name="review_more_minutes">
+        <item quantity="one">mais %1$d minuto</item>
+        <item quantity="many">mais %1$d minutos</item>
+        <item quantity="other">mais %1$d minutos</item>
+    </plurals>
+    <plurals name="review_hours">
+        <item quantity="one">%1$d hora</item>
+        <item quantity="many">%1$d horas</item>
+        <item quantity="other">%1$d horas</item>
+    </plurals>
+    <string name="review_return_today">[b]Abra o app de novo hoje[/b] para contar a segunda visita.</string>
+    <string name="review_return_timer">Abra o app de novo [b]quando o tempo acabar[/b].</string>
+
+    <!-- Rules and agreement. -->
+    <string name="review_rules_title">Antes de começar</string>
+    <plurals name="review_rules_hold">
+        <item quantity="one">Instale pelo Google Play em até [b]%1$d hora[/b].</item>
+        <item quantity="many">Instale pelo Google Play em até [b]%1$d horas[/b].</item>
+        <item quantity="other">Instale pelo Google Play em até [b]%1$d horas[/b].</item>
+    </plurals>
+    <plurals name="review_rules_use">
+        <item quantity="one">Use o app por pelo menos [b]%1$d minuto[/b].</item>
+        <item quantity="many">Use o app por pelo menos [b]%1$d minutos[/b].</item>
+        <item quantity="other">Use o app por pelo menos [b]%1$d minutos[/b].</item>
+    </plurals>
+    <string name="review_rules_come_back">Volte depois de [b]%1$s[/b] para usar [b]%2$s[/b].</string>
+    <plurals name="review_minutes_more">
+        <item quantity="one">mais %1$d minuto</item>
+        <item quantity="many">mais %1$d minutos</item>
+        <item quantity="other">mais %1$d minutos</item>
+    </plurals>
+    <plurals name="review_rules_another_day">
+        <item quantity="one">Volte em [b]outro dia[/b], pelo menos [b]%1$d hora[/b] depois.</item>
+        <item quantity="many">Volte em [b]outro dia[/b], pelo menos [b]%1$d horas[/b] depois.</item>
+        <item quantity="other">Volte em [b]outro dia[/b], pelo menos [b]%1$d horas[/b] depois.</item>
+    </plurals>
+    <string name="review_rules_half">Sem caixa de avaliação no Play? O feedback enviado por aqui paga [b]metade da recompensa[/b].</string>
+    <string name="review_rules_half_title">Sem caixa de avaliação no Play</string>
+    <plurals name="review_rules_after_open">
+        <item quantity="one">Depois de [b]%1$d hora[/b], deixe uma [b]avaliação 5 estrelas[/b] no Play.</item>
+        <item quantity="many">Depois de [b]%1$d horas[/b], deixe uma [b]avaliação 5 estrelas[/b] no Play.</item>
+        <item quantity="other">Depois de [b]%1$d horas[/b], deixe uma [b]avaliação 5 estrelas[/b] no Play.</item>
+    </plurals>
+    <string name="review_rules_give_review">Deixe uma [b]avaliação 5 estrelas[/b] no Play.</string>
+    <string name="review_rules_private">Envie um [b]feedback privado[/b] útil ao [b]desenvolvedor[/b].</string>
+    <plurals name="review_rules_send_days">
+        <item quantity="one">Envie um print em até [b]%1$d dia[/b] após o primeiro uso.</item>
+        <item quantity="many">Envie um print em até [b]%1$d dias[/b] após o primeiro uso.</item>
+        <item quantity="other">Envie um print em até [b]%1$d dias[/b] após o primeiro uso.</item>
+    </plurals>
+    <plurals name="review_rules_send_hours">
+        <item quantity="one">Envie um print em até [b]%1$d hora[/b] após a instalação.</item>
+        <item quantity="many">Envie um print em até [b]%1$d horas[/b] após a instalação.</item>
+        <item quantity="other">Envie um print em até [b]%1$d horas[/b] após a instalação.</item>
+    </plurals>
+    <string name="review_rules_keep">Deixe o app instalado até a conferência final.</string>
+    <plurals name="review_rules_earn">
+        <item quantity="one">Ganhe [b]%1$d tix[/b] após a aprovação.</item>
+        <item quantity="many">Ganhe [b]%1$d tix[/b] após a aprovação.</item>
+        <item quantity="other">Ganhe [b]%1$d tix[/b] após a aprovação.</item>
+    </plurals>
+    <plurals name="review_rules_lost">
+        <item quantity="one">Contestação perdida: [b]sem recompensa[/b] e até [b]%1$d tix[/b] a menos.</item>
+        <item quantity="many">Contestação perdida: [b]sem recompensa[/b] e até [b]%1$d tix[/b] a menos.</item>
+        <item quantity="other">Contestação perdida: [b]sem recompensa[/b] e até [b]%1$d tix[/b] a menos.</item>
+    </plurals>
+    <plurals name="review_dispute_note">
+        <item quantity="one">[b]Contestação perdida:[/b] [b]sem recompensa[/b] e desconto de até [b]%1$d tix[/b].</item>
+        <item quantity="many">[b]Contestação perdida:[/b] [b]sem recompensa[/b] e desconto de até [b]%1$d tix[/b].</item>
+        <item quantity="other">[b]Contestação perdida:[/b] [b]sem recompensa[/b] e desconto de até [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_rules_agree">Aceito as regras e este pedido.</string>
+
+    <!-- Slot hold. -->
+    <string name="review_slot_full_title">Lotado no momento</string>
+    <string name="review_slot_full_body">Uma vaga pode abrir em até uma hora. [b]Não instale ainda.[/b]</string>
+    <string name="review_slot_held_title">Vaga reservada para você</string>
+    <string name="review_slot_install_by_label">Instale até</string>
+    <string name="review_slot_install_body">Instale até [b]%1$s[/b], ou a vaga é liberada para outros.</string>
+    <string name="review_slot_none_title">Sem vagas</string>
+    <string name="review_slot_taken_after">Todas as vagas foram ocupadas depois que sua hora acabou.</string>
+    <string name="review_slot_taken">Todas as vagas estão ocupadas.</string>
+    <string name="review_slot_try_again_at">Tente de novo %1$s</string>
+    <string name="review_slot_try_again_tomorrow">Tente de novo amanhã</string>
+    <string name="review_slot_twice_tomorrow">Você começou este duas vezes sem instalar. Tente de novo amanhã ou escolha outro app.</string>
+    <string name="review_slot_twice_meanwhile">Você começou este duas vezes sem instalar. Enquanto isso, escolha outro app.</string>
+    <string name="review_slot_installed_yours">[a]Instalado.[/a] [b]A vaga é sua.[/b]</string>
+    <string name="review_slot_yours">[b]A vaga é sua.[/b]</string>
+    <string name="review_hour_up_title">Sua hora acabou</string>
+    <string name="review_hour_up_body">Recomece para reservar uma vaga, se ainda houver.</string>
+    <string name="review_holdcap_title">Instale um primeiro</string>
+    <string name="review_holdcap_install_by">Instale até %1$s</string>
+
+    <!-- Giving up. -->
+    <string name="review_giveup_title">Desistir deste feedback?</string>
+    <string name="review_giveup_confirm">Desistir</string>
+    <string name="review_giveup_released">Sua vaga é liberada e nenhuma recompensa é paga.</string>
+    <string name="review_giveup_slot_opens">Sua vaga é liberada para outros. Nada conta contra você.</string>
+    <string name="review_giveup_nothing">Nada conta contra você.</string>
+
+    <!-- Question under the big button. -->
+    <string name="review_help_update_cancel_ask">Mudou de ideia?</string>
+    <string name="review_help_update_cancel">Manter o que enviei</string>
+    <string name="review_help_update_ask_live">A avaliação ainda não apareceu?</string>
+    <string name="review_help_update_ask">Print errado?</string>
+    <string name="review_help_update">Enviar atualização</string>
+    <string name="review_help_drop_ask_held">Não quer esperar?</string>
+    <string name="review_help_drop_ask">Ainda não instala?</string>
+    <string name="review_help_drop">Abandonar</string>
+    <string name="review_help_giveup_ask">Não vai conseguir terminar?</string>
+    <string name="review_help_giveup">Desistir</string>
+
+    <!-- Over without being sent. -->
+    <string name="review_end_given_up">Desistência</string>
+    <string name="review_end_ran_out">Expirou</string>
+    <string name="review_closed_title">Pedido encerrado</string>
+    <string name="review_closed_used">O pedido de %1$s não está mais aberto. [b]Nada conta contra você[/b].</string>
+    <string name="review_closed_unused">O pedido de %1$s não está mais aberto. Você não precisa instalar. [b]Nada conta contra você[/b].</string>
+    <string name="review_end_you_gave_up">Você desistiu</string>
+    <plurals name="review_end_not_sent_days">
+        <item quantity="one">Não enviado em até %1$d dia da primeira visita</item>
+        <item quantity="many">Não enviado em até %1$d dias da primeira visita</item>
+        <item quantity="other">Não enviado em até %1$d dias da primeira visita</item>
+    </plurals>
+    <string name="review_end_not_finished_three">Não concluído em três dias</string>
+    <string name="review_end_not_finished_day">Não concluído em um dia</string>
+    <string name="review_end_slot_back">A vaga foi liberada para outra pessoa</string>
+    <string name="review_not_paid">Não pago</string>
+
+    <!-- What happened. -->
+    <string name="review_outcome_reported">Você avisou o desenvolvedor que não instalava. Nada conta contra você, e a vaga foi liberada.</string>
+    <string name="review_outcome_request_removed">O pedido foi removido, então este feedback foi interrompido. Nada conta contra você.</string>
+    <string name="review_outcome_member_removed">A conta do desenvolvedor foi removida, então este feedback foi interrompido. Nada conta contra você.</string>
+    <string name="review_outcome_team">A moderação do TestTrack interrompeu este feedback. Nada conta contra você.</string>
+    <string name="review_outcome_gave_up">Você desistiu deste. A vaga foi para outra pessoa.</string>
+    <string name="review_outcome_submitted_live">Está com o desenvolvedor, que pode aceitar quando quiser. Se não responder, deixe o app instalado: conferimos depois de um dia e aí pagamos você.</string>
+    <string name="review_outcome_submitted">Está com o desenvolvedor. Ele tem um dia para responder. Depois disso, o feedback é aprovado automaticamente.</string>
+    <string name="review_outcome_approved_live">Aprovado. Os tix são seus. Deixe o app mais alguns dias para sua avaliação contar no Google Play.</string>
+    <string name="review_outcome_approved">Aprovado. Os tix são seus.</string>
+    <string name="review_outcome_disputed">O desenvolvedor recusou. Você pode responder uma vez, depois a moderação do TestTrack decide.</string>
+    <string name="review_outcome_rejected">A moderação do TestTrack deu razão ao desenvolvedor. Nada foi pago.</string>
+    <plurals name="review_outcome_expired_visit">
+        <item quantity="one">Não foi enviado em até %1$d dia da primeira visita, então a vaga foi liberada.</item>
+        <item quantity="many">Não foi enviado em até %1$d dias da primeira visita, então a vaga foi liberada.</item>
+        <item quantity="other">Não foi enviado em até %1$d dias da primeira visita, então a vaga foi liberada.</item>
+    </plurals>
+    <string name="review_outcome_expired_live">Ficou três dias sem concluir, então a vaga foi liberada.</string>
+    <string name="review_outcome_expired">Ficou um dia sem concluir, então a vaga foi liberada.</string>
+
+    <!-- Under a sent or refused review. -->
+    <string name="review_wait_left">%1$s. Depois a moderação do TestTrack decide.</string>
+    <string name="review_wait_once">Você pode responder uma vez. Depois a moderação do TestTrack decide.</string>
+    <string name="review_wait_answer_in">Sua resposta foi enviada. Vamos avisar o resultado.</string>
+    <string name="review_wait_time_over">O prazo de resposta acabou. Vamos avisar o resultado.</string>
+    <string name="review_wait_keep">Deixe o app instalado. Se não houver resposta, conferimos depois de um dia e pagamos você.</string>
+    <plurals name="review_wait_tix_once">
+        <item quantity="one">%1$d tix quando for aceito.</item>
+        <item quantity="many">%1$d tix quando for aceito.</item>
+        <item quantity="other">%1$d tix quando for aceito.</item>
+    </plurals>
+    <string name="review_answer_button">Responder ao desenvolvedor</string>
+    <string name="review_done">Pronto</string>
+    <string name="review_failed_title">Não deu para abrir este feedback</string>
+
+    <!-- Chat thread. -->
+    <string name="review_thread_first">Primeiro print</string>
+    <string name="review_thread_first_sent">Primeiro print, enviado</string>
+    <string name="review_thread_first_sent_at">Primeiro print, enviado %1$s</string>
+    <string name="review_thread_updated">Atualizado, enviado</string>
+    <string name="review_thread_updated_at">Atualizado, enviado %1$s</string>
+    <string name="review_thread_new">Novo, enviado</string>
+    <string name="review_thread_new_at">Novo, enviado %1$s</string>
+    <string name="review_thread_sent">Enviado</string>
+    <string name="review_thread_sent_at">Enviado %1$s</string>
+    <plurals name="review_thread_stake">
+        <item quantity="one">Se a moderação der razão ao desenvolvedor, você não recebe e perde até [b]%1$d tix[/b].</item>
+        <item quantity="many">Se a moderação der razão ao desenvolvedor, você não recebe e perde até [b]%1$d tix[/b].</item>
+        <item quantity="other">Se a moderação der razão ao desenvolvedor, você não recebe e perde até [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_refused">Recusado</string>
+    <string name="review_thread_refused_answer">Recusado. Você pode responder uma vez</string>
+    <string name="review_thread_next_title">O que acontece agora</string>
+    <string name="review_thread_deciding">A moderação do TestTrack está decidindo</string>
+    <plurals name="review_thread_approved">
+        <item quantity="one">Aprovado, [b]+%1$d tix[/b]</item>
+        <item quantity="many">Aprovado, [b]+%1$d tix[/b]</item>
+        <item quantity="other">Aprovado, [b]+%1$d tix[/b]</item>
+    </plurals>
+    <string name="review_thread_keep">Deixe o app mais alguns dias</string>
+    <string name="review_thread_keep_more">Assim sua avaliação conta no Google Play.</string>
+    <string name="review_thread_keep_title">Por que manter</string>
+    <string name="review_thread_no_new_shot">Nenhum print novo chegou a tempo, então não foi pago.</string>
+    <plurals name="review_thread_fee">
+        <item quantity="one">A moderação do TestTrack deu razão ao desenvolvedor. A taxa é de até [b]%1$d tix[/b].</item>
+        <item quantity="many">A moderação do TestTrack deu razão ao desenvolvedor. A taxa é de até [b]%1$d tix[/b].</item>
+        <item quantity="other">A moderação do TestTrack deu razão ao desenvolvedor. A taxa é de até [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_why">Motivo</string>
+    <string name="review_thread_sent_half">Enviado aqui, metade</string>
+    <plurals name="review_thread_half_more">
+        <item quantity="one">O Play não mostrou a caixa de avaliação, então paga [b]%1$d tix[/b].</item>
+        <item quantity="many">O Play não mostrou a caixa de avaliação, então paga [b]%1$d tix[/b].</item>
+        <item quantity="other">O Play não mostrou a caixa de avaliação, então paga [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_half_pay_title">Metade do valor</string>
+    <string name="review_thread_with_developer">Com o desenvolvedor</string>
+    <string name="review_thread_any_time">Pode ser aceito a qualquer momento.</string>
+    <string name="review_thread_now_title">O que acontece agora</string>
+    <string name="review_thread_with_developer_day">Com o desenvolvedor, até um dia</string>
+    <string name="review_thread_accepts_itself">Se não houver resposta, é aceito automaticamente.</string>
+
+    <!-- Answer sheet. -->
+    <string name="review_answer_title">Responder ao desenvolvedor</string>
+    <string name="review_answer_once">Você responde uma vez só. O desenvolvedor e a moderação do TestTrack veem.</string>
+    <string name="review_answer_label">Sua resposta</string>
+    <string name="review_answer_hint">Meu feedback foi enviado no Google Play.</string>
+    <string name="review_answer_add_picture">Adicionar um print</string>
+    <string name="review_answer_change_picture">Trocar o print</string>
+    <string name="review_answer_send">Enviar resposta</string>
+
+    <!-- Steps before Google Play opens. -->
+    <string name="review_guide_title_live">Avalie no Google Play</string>
+    <string name="review_guide_title_closed">Envie feedback no Google Play</string>
+    <string name="review_guide_note">O Android pede uma vez para capturar a tela. Se o botão atrapalhar, arraste para o lado.</string>
+    <string name="review_guide_ok">Entendi</string>
+    <string name="review_guide_opens">A página do app no Play abre.</string>
+    <string name="review_guide_rate">Dê a nota e escreva sua avaliação.</string>
+    <string name="review_guide_posted">Depois de publicar, toque no botão azul da câmera.</string>
+    <string name="review_guide_testing">Na parte de teste, envie feedback privado ao desenvolvedor.</string>
+    <string name="review_guide_sent">Depois de enviar, toque no botão azul da câmera.</string>
+    <string name="review_overlay_title">Permita o botão da câmera</string>
+    <string name="review_overlay_body">Ele fica por cima do Google Play. Ative Sobrepor a outros apps e volte.</string>
+    <string name="review_overlay_open">Abrir configurações</string>
+
+    <!-- Picture editor. -->
+    <string name="review_editor_use">Usar print</string>
+    <string name="review_editor_failed">Não deu para salvar o print editado. Tente de novo.</string>
+    <string name="review_editor_unreadable">Não deu para abrir essa imagem. Escolha outro print.</string>
+
+    <!-- Send page. -->
+    <string name="review_send_what_you_sent">O que você enviou</string>
+    <string name="review_send_no_box_note">Sem caixa de avaliação, metade</string>
+    <string name="review_send_no_box_more">O Play não mostra a caixa de avaliação, então você envia por aqui. Paga [b]%1$s[/b] e exige %2$s.</string>
+    <plurals name="review_chars_or_more">
+        <item quantity="one">%1$d+ caractere</item>
+        <item quantity="many">%1$d+ caracteres</item>
+        <item quantity="other">%1$d+ caracteres</item>
+    </plurals>
+    <string name="review_send_heading_new">Seu novo print</string>
+    <string name="review_send_heading">Sua avaliação</string>
+    <string name="review_send_one_update">Você pode enviar uma atualização.</string>
+    <string name="review_send_one_update_more">O desenvolvedor vê os dois prints. Se recusar, você ainda pode responder uma vez.</string>
+    <string name="review_send_one_update_title">Uma atualização</string>
+    <string name="review_send_sees">O desenvolvedor vê esta imagem. Esconda o que for pessoal.</string>
+    <string name="review_send_sees_more">Se houver recusa, a moderação do TestTrack também vê.</string>
+    <string name="review_send_sees_title">Quem vê</string>
+    <string name="review_proof_update_live">Tire quando sua avaliação aparecer no Google Play.</string>
+    <string name="review_proof_recheck">Tire agora, no Google Play. Imagem da galeria não serve.</string>
+    <string name="review_proof_no_box">Um print da página do app no Google Play, sem caixa de avaliação.</string>
+    <string name="review_proof_live">Um print da sua nota e avaliação no Google Play.</string>
+    <string name="review_proof_closed">Um print do feedback privado que você enviou no Google Play.</string>
+    <plurals name="review_note_enough">
+        <item quantity="one">%1$d caractere, já basta</item>
+        <item quantity="many">%1$d caracteres, já basta</item>
+        <item quantity="other">%1$d caracteres, já basta</item>
+    </plurals>
+    <plurals name="review_note_count">
+        <item quantity="one">%1$d de %2$d caractere</item>
+        <item quantity="many">%1$d de %2$d caracteres</item>
+        <item quantity="other">%1$d de %2$d caracteres</item>
+    </plurals>
+    <string name="review_note_put_ready">Inserir o texto pronto</string>
+    <string name="review_note_label_optional">Recado para o desenvolvedor (opcional)</string>
+    <string name="review_note_label_live">Texto da sua avaliação</string>
+    <string name="review_note_label_closed">Seu feedback para o desenvolvedor</string>
+    <string name="review_note_hint_update_live">Minha avaliação já aparece no Play.</string>
+    <string name="review_note_hint_update">Este aqui mostra.</string>
+    <string name="review_note_hint_no_box">O que funcionou e o que melhorar</string>
+    <string name="review_note_hint_live">O mesmo texto que você publicou no Play</string>
+    <string name="review_note_hint_closed">O mesmo feedback que você enviou no Play</string>
+
+    <!-- The developer could not find the review. -->
+    <string name="review_recheck_first">Seu primeiro print</string>
+    <string name="review_recheck_asked">Não achei sua avaliação no Play. Pode enviar um novo print?</string>
+    <string name="review_recheck_send_by">Envie até [b]%1$s[/b]</string>
+    <string name="review_recheck_day_time">%1$s, %2$s</string>
+
+    <!-- What the developer asks for. -->
+    <string name="review_asks_heading">O dev pede</string>
+    <string name="review_asks_private">[b]Feedback privado para o desenvolvedor[/b].</string>
+    <string name="review_asks_detailed">[b]Nota em estrelas + feedback detalhado[/b].</string>
+    <string name="review_asks_written">[b]Nota em estrelas + feedback escrito[/b].</string>
+    <string name="review_asks_stars">[b]Só a nota em estrelas[/b].</string>
+    <string name="review_asks_describe">Conte [b]o que funcionou[/b] e [b]o que precisa melhorar[/b].</string>
+    <plurals name="review_asks_min_chars">
+        <item quantity="one">Pelo menos [b]%1$d caractere[/b].</item>
+        <item quantity="many">Pelo menos [b]%1$d caracteres[/b].</item>
+        <item quantity="other">Pelo menos [b]%1$d caracteres[/b].</item>
+    </plurals>
+    <string name="review_asks_focus">[b]Foco:[/b] %1$s</string>
+    <string name="review_asks_bubbles_heading">O desenvolvedor pede</string>
+    <string name="review_ready_label">Um texto pronto</string>
+    <string name="review_ready_optional">Opcional</string>
+    <string name="review_loading_a11y">Preparando seu feedback</string>
+    <string name="review_self_shot">Prefiro tirar o print por conta própria</string>
+
+    <!-- Suggested wording. -->
+    <string name="review_suggested_title">Sugestão de texto</string>
+    <string name="review_suggested_body">[b]Opcional[/b]. Ajuste para refletir [b]sua experiência[/b].</string>
+    <string name="review_nobox_title">Sem opção de avaliar no Play?</string>
+    <plurals name="review_nobox_body">
+        <item quantity="one">O feedback enviado aqui paga [b]%1$d tix[/b] ([b]metade da recompensa[/b]), se for aceito.</item>
+        <item quantity="many">O feedback enviado aqui paga [b]%1$d tix[/b] ([b]metade da recompensa[/b]), se for aceito.</item>
+        <item quantity="other">O feedback enviado aqui paga [b]%1$d tix[/b] ([b]metade da recompensa[/b]), se for aceito.</item>
+    </plurals>
+    <string name="review_nobox_check">Ver soluções</string>
+
+    <!-- Ask page. -->
+    <string name="review_ask_count_heading">Feedbacks</string>
+    <string name="review_ask_fewer">Menos feedbacks</string>
+    <string name="review_ask_more">Mais feedbacks</string>
+    <string name="review_ask_pay_heading">Cada feedback paga</string>
+    <string name="review_ask_pay_a11y">Tix que cada feedback paga</string>
+
+    <!-- Errors and short messages. -->
+    <string name="review_no_identity">Não dá para identificar este celular, então um feedback feito nele não pode contar.</string>
+    <string name="review_offline_saved">Você está sem conexão. Seu print e seu recado estão salvos.</string>
+    <string name="review_save_failed">Não deu para salvar seu feedback. Tente de novo daqui a pouco.</string>
+    <string name="review_refresh_failed">Não deu para atualizar este feedback. Abra de novo para tentar mais uma vez.</string>
+    <string name="review_missing_screenshot">Seu print sumiu. Adicione de novo.</string>
+    <string name="review_answer_over">O prazo de resposta acabou. Agora a moderação do TestTrack decide.</string>
+    <string name="review_report_sent">Enviado. Avisamos quando for corrigido.</string>
+    <string name="review_install_play_version">Instale a versão do Google Play para continuar.</string>
+    <string name="review_answered_first">O desenvolvedor respondeu antes, então sua atualização não foi enviada.</string>
+</resources>

@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Feedback requests. ===== -->
+    <string name="srv_post_gone">Esa publicación ya no está.</string>
+    <string name="srv_post_full_of_reviews">Esa publicación ya tiene las reseñas que pidió.</string>
+    <string name="srv_post_paused_unlisted">Los testers no pudieron instalarla, así que está en pausa hasta que su desarrollador la arregle.</string>
+    <string name="srv_post_you_reported_wait">Dijiste que no se instalaba, así que espera a que su desarrollador la arregle y la vuelva a publicar.</string>
+    <string name="srv_post_not_yours">Esa publicación no es tuya.</string>
+    <string name="srv_post_question_too_long">Tu pregunta debe tener menos de 200 caracteres.</string>
+    <string name="srv_post_which_app">¿Qué app? Necesitamos el nombre del paquete para comprobar que se instaló.</string>
+    <string name="srv_post_already_closed">Esa ya está cerrada.</string>
+    <string name="srv_post_request_already_open">Esa app ya tiene una solicitud de comentarios abierta. Deja que termine o ciérrala primero.</string>
+    <string name="srv_post_request_id_reused">Ese ID ya corresponde a otra solicitud de comentarios.</string>
+    <string name="srv_post_choose_feedback_kind">Elige estrellas, comentarios escritos o detallados.</string>
+    <string name="srv_post_ready_needs_detailed">Las reseñas preparadas van con comentarios detallados.</string>
+    <string name="srv_post_ready_must_differ">Cada reseña preparada tiene que ser distinta.</string>
+    <string name="srv_post_already_on_feed">Esa ya está en la lista.</string>
+    <string name="srv_post_request_closed">Esa solicitud está cerrada.</string>
+    <string name="srv_post_nothing_to_fix">Aquí no hay nada que arreglar.</string>
+    <plurals name="srv_post_reward_range">
+        <item quantity="one">Una reseña tiene que valer entre %1$d y %2$d tix.</item>
+        <item quantity="many">Una reseña tiene que valer entre %1$d y %2$d tix.</item>
+        <item quantity="other">Una reseña tiene que valer entre %1$d y %2$d tix.</item>
+    </plurals>
+    <plurals name="srv_post_reviews_range">
+        <item quantity="one">Elige entre %1$d y %2$d reseña.</item>
+        <item quantity="many">Elige entre %1$d y %2$d reseñas.</item>
+        <item quantity="other">Elige entre %1$d y %2$d reseñas.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_stars">
+        <item quantity="one">La calificación con estrellas paga al menos %1$d tix por reseña.</item>
+        <item quantity="many">La calificación con estrellas paga al menos %1$d tix por reseña.</item>
+        <item quantity="other">La calificación con estrellas paga al menos %1$d tix por reseña.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_written">
+        <item quantity="one">Los comentarios escritos pagan al menos %1$d tix por reseña.</item>
+        <item quantity="many">Los comentarios escritos pagan al menos %1$d tix por reseña.</item>
+        <item quantity="other">Los comentarios escritos pagan al menos %1$d tix por reseña.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_detailed">
+        <item quantity="one">Los comentarios detallados pagan al menos %1$d tix por reseña.</item>
+        <item quantity="many">Los comentarios detallados pagan al menos %1$d tix por reseña.</item>
+        <item quantity="other">Los comentarios detallados pagan al menos %1$d tix por reseña.</item>
+    </plurals>
+    <string name="srv_post_ready_too_many">Escribe máximo %1$d, una por cada reseña.</string>
+    <string name="srv_post_ready_repeats">La reseña preparada %1$d se repite. Escríbela como una reseña real.</string>
+    <plurals name="srv_post_ready_too_short">
+        <item quantity="one">La reseña preparada %1$d necesita al menos %2$d carácter.</item>
+        <item quantity="many">La reseña preparada %1$d necesita al menos %2$d caracteres.</item>
+        <item quantity="other">La reseña preparada %1$d necesita al menos %2$d caracteres.</item>
+    </plurals>
+    <plurals name="srv_post_ready_too_long">
+        <item quantity="one">La reseña preparada %1$d debe tener menos de %2$d carácter.</item>
+        <item quantity="many">La reseña preparada %1$d debe tener menos de %2$d caracteres.</item>
+        <item quantity="other">La reseña preparada %1$d debe tener menos de %2$d caracteres.</item>
+    </plurals>
+
+    <!-- ===== Private testers. ===== -->
+    <string name="srv_private_owner_only">Solo el dueño de la app puede invitar testers.</string>
+    <string name="srv_private_run_not_begun">La ronda aún no empieza. Podrás invitar testers cuando empiece.</string>
+    <string name="srv_private_no_account">Ninguna cuenta de TestTrack usa ese correo.</string>
+    <string name="srv_private_own_account">Esa es tu propia cuenta.</string>
+    <string name="srv_private_already_testing">Esa persona ya prueba en este equipo.</string>
+    <string name="srv_private_declined_before">No aceptó, así que no puedes volver a invitar en esta ronda.</string>
+    <string name="srv_private_no_ask">Esa invitación no existe.</string>
+    <string name="srv_private_remove_asker_only">Solo quien invitó puede quitar a alguien.</string>
+    <string name="srv_private_ask_over">Esa invitación ya terminó.</string>
+    <string name="srv_private_ask_not_yours">No te toca a ti responder esa invitación.</string>
+    <string name="srv_private_ask_over_app_left">Esa invitación terminó: la app ya no está en la ronda.</string>
+    <string name="srv_private_already_said_yes">Ya aceptaste. Mejor deja de probarla.</string>
+    <string name="srv_private_answer_first">Primero responde la invitación: acéptala o recházala.</string>
+    <string name="srv_private_visit_not_yours">Esa invitación no es tuya.</string>
+    <string name="srv_private_accept_first">Primero acepta la invitación.</string>
+    <string name="srv_private_results_owner_only">Solo el dueño de la app ve cómo va.</string>
+
+    <!-- ===== Why private testing stopped. ===== -->
+    <string name="srv_private_end_removed_by_owner">El dueño de la app terminó la prueba.</string>
+    <string name="srv_private_end_left">Dejó de probar.</string>
+    <string name="srv_private_end_app_changed_hands">La app cambió de dueño.</string>
+    <string name="srv_private_end_crew_over">El equipo terminó.</string>
+    <string name="srv_private_end_app_out">La app salió de la ronda.</string>
+    <string name="srv_private_end_joined_volunteer">Entró al equipo como voluntario.</string>
+    <string name="srv_private_end_account_deleted">Se eliminó su cuenta.</string>
+    <string name="srv_private_end_owner_left">El dueño de la app dejó TestTrack.</string>
+
+    <!-- ===== Why something was taken out. ===== -->
+    <string name="srv_reason_account_deleted">Cuenta eliminada</string>
+    <string name="srv_reason_seat_removed">TestTrack la sacó.</string>
+    <string name="srv_reason_appeal_refused">TestTrack revisó el caso y la app se queda fuera.</string>
+    <string name="srv_reason_volunteer_removed">Fue una decisión de TestTrack.</string>
+
+    <!-- ===== Reporting an app. ===== -->
+    <string name="srv_report_pick_reason">Elige uno de los motivos que ofrece la app.</string>
+    <string name="srv_report_own_app">No puedes reportar tu propia app.</string>
+    <string name="srv_report_say_what_developer">Di qué falló, en una frase sobre la que el desarrollador pueda actuar.</string>
+    <string name="srv_report_already">Ya reportaste esta.</string>
+    <string name="srv_report_already_twice">Ya reportaste esta dos veces.</string>
+    <string name="srv_report_only_while_reviewing">Solo puedes reportar una app mientras la reseñas. Primero tómala y repórtala si no se instala.</string>
+    <string name="srv_report_night_over">Ese reporte era de una noche que ya pasó, así que se queda.</string>
+    <string name="srv_report_nobody_own_app">Nadie reporta su propia app.</string>
+    <string name="srv_report_crew_finished">Ese equipo ya terminó, así que sus reportes se quedan.</string>
+    <string name="srv_report_none_to_withdraw">No tienes ningún reporte de esa app que retirar.</string>
+    <string name="srv_report_app_left_stays">Esa app ya no está en el equipo, así que el reporte se queda.</string>
+    <string name="srv_report_near_midnight">Falta muy poco para medianoche. Intenta cuando se haya contado la noche.</string>
+    <string name="srv_report_whole_run">Ese reporte vale para toda la ronda, así que se queda.</string>
+    <string name="srv_report_your_nights_done_stays">Ya cumpliste tus noches en este equipo, así que el reporte se queda.</string>
+    <string name="srv_report_night_counted_stays">Esa noche ya se contó, así que el reporte se queda.</string>
+    <string name="srv_report_installed_report_at_night">Dijiste que se instaló. Si deja de funcionar cuando empiece tu ronda, repórtala esa noche.</string>
+    <string name="srv_report_already_that_one">Ya reportaste esa.</string>
+    <string name="srv_report_already_again_at_night">Ya reportaste esa. Si sigue sin funcionar cuando empiece tu ronda, repórtala esa noche.</string>
+    <string name="srv_report_your_nights_done">Ya cumpliste tus noches en este equipo.</string>
+    <string name="srv_report_already_tonight">Ya reportaste esa esta noche.</string>
+    <string name="srv_report_members_only">Solo los miembros de un equipo reportan sus apps.</string>
+    <string name="srv_report_after_first_night">Puedes reportarla cuando empiece tu primera noche.</string>
+    <string name="srv_report_night_counted">Esa noche ya se contó.</string>
+    <plurals name="srv_report_note_too_long">
+        <item quantity="one">La nota debe tener menos de %1$d carácter.</item>
+        <item quantity="many">La nota debe tener menos de %1$d caracteres.</item>
+        <item quantity="other">La nota debe tener menos de %1$d caracteres.</item>
+    </plurals>
+
+    <!-- ===== Any request. ===== -->
+    <string name="srv_request_check_input">Revisa los datos que escribiste.</string>
+    <string name="srv_request_too_large">La solicitud es demasiado grande.</string>
+
+    <!-- ===== Reviewing an app. ===== -->
+    <string name="srv_review_not_found">Esa reseña no existe.</string>
+    <string name="srv_review_own_app">No puedes reseñar tu propia app.</string>
+    <string name="srv_review_update_for_written">Esta pide comentarios escritos. Actualiza TestTrack para tomarla.</string>
+    <string name="srv_review_phone_unknown">Este teléfono no se identifica, así que una reseña desde él no puede contar.</string>
+    <string name="srv_review_phone_already">Este teléfono ya reseñó esa app.</string>
+    <string name="srv_review_already_earlier">Ya reseñaste esta app en una solicitud anterior.</string>
+    <string name="srv_review_phone_owns_app">Esa app es del dueño de este teléfono.</string>
+    <string name="srv_review_full_right_now">Lleno por ahora. Puede liberarse un lugar en menos de una hora, así que intenta más tarde.</string>
+    <string name="srv_review_started_twice">Empezaste esta dos veces sin instalarla. Intenta de nuevo mañana o elige otra app.</string>
+    <string name="srv_review_ended_before_install">Esta reseña terminó antes de la instalación. Empiézala de nuevo desde Circle.</string>
+    <string name="srv_review_step_behind">Ese paso ya quedó atrás.</string>
+    <string name="srv_review_last_slot_taken">Alguien tomó el último lugar antes de que nos llegara tu instalación. Elige otra app. Esta se quita sola de tu lista.</string>
+    <string name="srv_review_already_taken">Ya tomaste esta.</string>
+    <string name="srv_review_join_group_first">Primero únete al grupo de testers. Una prueba cerrada solo se instala para sus miembros.</string>
+    <string name="srv_review_every_slot_taken">Todos los lugares de esta están ocupados.</string>
+    <string name="srv_review_not_yours">Esa reseña no es tuya.</string>
+    <string name="srv_review_nothing_to_answer">Ahí no hay nada que responder.</string>
+    <string name="srv_review_answered_once">Ya respondiste. Solo se puede una vez.</string>
+    <string name="srv_review_team_decided">TestTrack ya decidió eso.</string>
+    <string name="srv_review_answer_time_over">Se acabó el tiempo de responder.</string>
+    <string name="srv_review_answer_empty">Escribe tu respuesta, agrega una captura o las dos cosas.</string>
+    <string name="srv_review_reviewer_gone">Ese tester ya no está.</string>
+    <string name="srv_review_install_first">Primero instálala.</string>
+    <string name="srv_review_with_developer">Esa reseña ya la tiene el desarrollador.</string>
+    <string name="srv_review_with_owner">Esa ya la tiene el dueño.</string>
+    <string name="srv_review_gone">Esa reseña ya no está.</string>
+    <string name="srv_review_private_feedback_for_all">Todos los testers pueden enviar comentarios privados. Envíalos en Google Play.</string>
+    <string name="srv_review_text_repeats">Ese texto se repite. Pega los comentarios que dejaste en Google Play.</string>
+    <string name="srv_review_not_waiting_on_you">Esa reseña no está esperando tu respuesta.</string>
+    <string name="srv_review_reject_say_what">Di qué estuvo mal. TestTrack lo lee.</string>
+    <string name="srv_review_recheck_once">Ya pediste otra captura una vez. Ahora acéptala o recházala.</string>
+    <string name="srv_review_no_review_box">Play no le mostró el cuadro de reseña, así que no está en Play. Acéptala o recházala.</string>
+    <string name="srv_review_recheck_not_waiting">Nadie está esperando otra captura de esa.</string>
+    <string name="srv_review_recheck_time_over">Se acabó el tiempo para enviar otra captura.</string>
+    <string name="srv_review_recheck_take_new">Toma una captura nueva de tu reseña en Google Play, como está ahora.</string>
+    <string name="srv_review_update_asked_instead">El desarrollador pidió otra captura. Envíala desde la reseña.</string>
+    <string name="srv_review_developer_answered">El desarrollador ya respondió esta.</string>
+    <string name="srv_review_update_already">Ya enviaste una actualización.</string>
+    <string name="srv_review_recheck_already_sent">Ya enviaste otra captura cuando el desarrollador la pidió.</string>
+    <string name="srv_review_screenshot_same">Toma una captura nueva. Esta es la misma de antes.</string>
+    <plurals name="srv_review_too_many_holds">
+        <item quantity="one">Tienes %1$d app esperando instalación. Primero instala una y después empieza otra.</item>
+        <item quantity="many">Tienes %1$d apps esperando instalación. Primero instala una y después empieza otra.</item>
+        <item quantity="other">Tienes %1$d apps esperando instalación. Primero instala una y después empieza otra.</item>
+    </plurals>
+    <string name="srv_review_request_closed">El desarrollador cerró esta solicitud antes de que la instalaras. Elige otra app.</string>
+    <plurals name="srv_review_use_first">
+        <item quantity="one">Primero usa la app %1$d minuto.</item>
+        <item quantity="many">Primero usa la app %1$d minutos.</item>
+        <item quantity="other">Primero usa la app %1$d minutos.</item>
+    </plurals>
+    <string name="srv_review_come_back">Vuelve %1$s después de tus primeros %2$s y úsala %3$d min más.</string>
+    <string name="srv_review_opens_after">La reseña se habilita %1$s después de tus primeros %2$s.</string>
+    <string name="srv_review_use_another_day">Primero usa la app otra vez en otro día.</string>
+    <plurals name="srv_review_spend_minutes">
+        <item quantity="one">Primero pasa %1$d minuto en la app.</item>
+        <item quantity="many">Primero pasa %1$d minutos en la app.</item>
+        <item quantity="other">Primero pasa %1$d minutos en la app.</item>
+    </plurals>
+    <string name="srv_review_add_screenshot_review">Agrega la captura de tu reseña en Google Play.</string>
+    <string name="srv_review_add_screenshot_feedback">Agrega la captura de tus comentarios en Google Play.</string>
+    <plurals name="srv_review_text_too_short">
+        <item quantity="one">Pega los comentarios que dejaste en Google Play. Se necesita al menos %1$d carácter y este tiene %2$d.</item>
+        <item quantity="many">Pega los comentarios que dejaste en Google Play. Se necesitan al menos %1$d caracteres y este tiene %2$d.</item>
+        <item quantity="other">Pega los comentarios que dejaste en Google Play. Se necesitan al menos %1$d caracteres y este tiene %2$d.</item>
+    </plurals>
+    <plurals name="srv_review_refuse_short_tix">
+        <item quantity="one">Rechazar cuesta %1$d tix hasta que se resuelva, y tienes %2$d.</item>
+        <item quantity="many">Rechazar cuesta %1$d tix hasta que se resuelva, y tienes %2$d.</item>
+        <item quantity="other">Rechazar cuesta %1$d tix hasta que se resuelva, y tienes %2$d.</item>
+    </plurals>
+    <plurals name="srv_review_recheck_short_tix">
+        <item quantity="one">Pedirla retiene %1$d tix, y tienes %2$d.</item>
+        <item quantity="many">Pedirla retiene %1$d tix, y tienes %2$d.</item>
+        <item quantity="other">Pedirla retiene %1$d tix, y tienes %2$d.</item>
+    </plurals>
+
+    <string name="srv_review_not_found_on_play">No apareció en Google Play y no llegó otra captura a tiempo.</string>
+
+    <!-- ===== Taking a seat. ===== -->
+    <string name="srv_seat_confirm_boxes">Confirma que la app está disponible en todos los países y sin dispositivos excluidos.</string>
+    <string name="srv_seat_appeal_run_over">La ronda de ese equipo ya terminó, así que no hay a dónde volver.</string>
+    <string name="srv_seat_not_out_of_run">Esa app no está fuera de su ronda.</string>
+    <string name="srv_seat_appeal_owner_only">Solo el dueño de la app puede pedir que vuelva.</string>
+    <string name="srv_seat_appeal_say_what">Di qué pasó, para que TestTrack pueda decidir.</string>
+    <string name="srv_seat_appeal_already">Ya pediste que esta app vuelva.</string>
+    <string name="srv_seat_app_moving">Esa app se está pasando a otra cuenta, así que no puede ocupar un lugar.</string>
+    <string name="srv_seat_not_found">Ese lugar no existe.</string>
+    <string name="srv_seat_not_yours">Ese lugar no es tuyo.</string>
+    <string name="srv_seat_moved_crew">Ese lugar pasó a otro equipo. Revisa tu lugar otra vez.</string>
+    <string name="srv_seat_already_out">Ese lugar ya está fuera del equipo.</string>
+    <string name="srv_seat_crew_full_admin_only">Ese equipo está completo y su ronda ya está fijada. Salir ahora les cuesta las dos semanas a catorce personas, así que solo puede hacerlo un admin.</string>
+    <string name="srv_seat_phone_unknown">Este teléfono no se identifica, así que no puede ocupar un lugar.</string>
+    <string name="srv_seat_same_phone">Este teléfono ya ocupa un lugar en ese equipo. Una app por teléfono en cada equipo.</string>
+    <string name="srv_seat_app_moved_refresh">Esa app pasó a otro equipo. Actualiza e intenta de nuevo.</string>
+    <string name="srv_seat_app_left_crew">Esa app ya no está en el equipo.</string>
+    <string name="srv_seat_waiting_on_answers">Esa espera las respuestas de los miembros. Mejor di si se instaló.</string>
+    <string name="srv_seat_app_not_in_crew">Esa app no está en el equipo.</string>
+    <string name="srv_seat_live_app_feedback">Esa app ya está publicada en Play, y los equipos son para pasar la prueba cerrada. Mejor pide comentarios.</string>
+    <string name="srv_seat_app_already_in_crew">Esa app ya está en un equipo. Un equipo a la vez por app, o las mismas dos semanas se prueban dos veces y cuentan una.</string>
+    <string name="srv_seat_app_in_crew_other_account">Esa app ya está en un equipo en otra cuenta. Si es tuya, escribe a soporte.</string>
+    <string name="srv_seat_app_public_feedback">Esa app ya es pública en Play, y los equipos son para pasar la prueba cerrada. Mejor pide comentarios.</string>
+    <string name="srv_seat_appeal_waiting">Pediste que %1$s vuelva a %2$s. Podrás ocupar otro lugar cuando TestTrack responda.</string>
+    <string name="srv_seat_appeal_waiting_unnamed">Pediste que tu app vuelva a su equipo. Podrás ocupar otro lugar cuando TestTrack responda.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_app">Pediste que tu app vuelva a %1$s. Podrás ocupar otro lugar cuando TestTrack responda.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_crew">Pediste que %1$s vuelva a su equipo. Podrás ocupar otro lugar cuando TestTrack responda.</string>
+    <string name="srv_seat_appeal_app_moved">Esta app pasó a otra cuenta, así que no puede volver a %1$s.</string>
+    <string name="srv_seat_appeal_app_elsewhere">Esta app ahora está en %1$s, así que no puede volver a %2$s.</string>
+    <string name="srv_seat_appeal_app_elsewhere_unnamed">Esta app ahora está en otro equipo, así que no puede volver a %1$s.</string>
+    <plurals name="srv_seat_short_tix">
+        <item quantity="one">Un lugar cuesta %1$d tix y tienes %2$d. Reseña apps de otros en Circle para ganar más.</item>
+        <item quantity="many">Un lugar cuesta %1$d tix y tienes %2$d. Reseña apps de otros en Circle para ganar más.</item>
+        <item quantity="other">Un lugar cuesta %1$d tix y tienes %2$d. Reseña apps de otros en Circle para ganar más.</item>
+    </plurals>
+    <string name="srv_seat_not_visible">Play aún no muestra esta app a nuestro grupo de testers. Agrega %1$s como testers en su prueba cerrada, publica una versión e intenta de nuevo.</string>
+    <string name="srv_seat_already_waiting">Ya tienes una app esperando en %1$s. Ocupa el siguiente lugar cuando ese equipo se llene.</string>
+    <string name="srv_seat_already_waiting_unnamed">Ya tienes una app esperando en un equipo. Ocupa el siguiente lugar cuando ese equipo se llene.</string>
+
+    <!-- ===== Why an app was taken out. ===== -->
+    <string name="srv_seat_out_missed_days">Falló el día %1$d y el día %2$d.</string>
+    <string name="srv_seat_out_two_reports">Dos miembros no pudieron instalarla.</string>
+    <string name="srv_seat_out_not_checked">El equipo empezó antes de que se pudiera verificar en Play.</string>
+    <string name="srv_seat_out_app_deleted">App eliminada</string>
+    <string name="srv_seat_out_crew_cancelled">Se canceló el equipo</string>
+    <string name="srv_seat_out_handed">TestTrack la pasó a otra cuenta</string>
+
+    <!-- ===== Tix. ===== -->
+    <plurals name="srv_tix_not_enough">
+        <item quantity="one">Eso cuesta %1$d tix y tienes %2$d.</item>
+        <item quantity="many">Eso cuesta %1$d tix y tienes %2$d.</item>
+        <item quantity="other">Eso cuesta %1$d tix y tienes %2$d.</item>
+    </plurals>
+
+    <!-- ===== Sending a picture. ===== -->
+    <string name="srv_upload_too_large">Esa imagen es demasiado pesada.</string>
+    <string name="srv_upload_icon_unreadable">No se pudo usar esa imagen. Prueba con otra.</string>
+    <string name="srv_upload_photo_unreadable">No se pudo usar esa foto. Prueba con otra.</string>
+    <string name="srv_upload_image_on_another_review">Esa imagen ya está en otra reseña.</string>
+    <string name="srv_upload_unreadable_picture">No se pudo leer esa imagen. Envía un JPEG, PNG o WebP.</string>
+    <string name="srv_upload_review_not_yours">Las imágenes de una reseña las envía el tester, o el dueño que la evalúa.</string>
+    <string name="srv_upload_unknown_kind">No guardamos ese tipo de imagen.</string>
+    <string name="srv_upload_wrong_format">Envía una imagen JPEG, PNG o WebP.</string>
+    <string name="srv_upload_empty">Esa imagen está vacía.</string>
+    <string name="srv_upload_storage_full">Ahora no podemos guardar imágenes nuevas. La tuya se enviará de nuevo más tarde.</string>
+    <string name="srv_upload_id_taken">Ese ID de imagen ya está en uso. Envíala con uno nuevo.</string>
+    <string name="srv_upload_too_many_waiting">Tienes muchas imágenes pendientes. Termina lo que enviaste antes de mandar más.</string>
+    <string name="srv_upload_daily_limit">Enviaste muchas imágenes hoy. Intenta de nuevo mañana.</string>
+    <string name="srv_upload_say_which_app">Di de qué app es la imagen.</string>
+    <string name="srv_upload_crew_ended">Ese equipo terminó hace tiempo, así que ya no guarda imágenes.</string>
+    <string name="srv_upload_not_arrived">Esa imagen no nos ha llegado. Envíala de nuevo.</string>
+    <string name="srv_upload_choose_own">Elige una imagen que hayas enviado tú.</string>
+    <string name="srv_upload_other_purpose">Esa imagen se envió para otra cosa.</string>
+    <string name="srv_upload_other_crew">Esa imagen se tomó en otro equipo.</string>
+    <string name="srv_upload_no_file">Ese archivo no existe.</string>
+    <string name="srv_upload_file_gone">Ese archivo ya no está en el disco.</string>
+    <string name="srv_upload_file_not_yours">No puedes ver ese archivo.</string>
+    <string name="srv_upload_members_only_see">Solo los miembros de un equipo ven sus imágenes.</string>
+    <string name="srv_upload_pictures_gone">Ese equipo terminó hace tiempo, así que sus imágenes ya no están.</string>
+    <string name="srv_upload_night_no_picture">A esa noche no se le puede agregar una imagen.</string>
+    <string name="srv_upload_open_app_first">Primero abre la app. Su captura va con la visita.</string>
+    <string name="srv_upload_picture_already_attached">Esa imagen ya está adjunta en otro lado.</string>
+
+    <!-- ===== Volunteering. ===== -->
+    <string name="srv_volunteer_phone_unknown">Este teléfono no se identifica, así que no puedes ser voluntario con él.</string>
+    <string name="srv_volunteer_not_started">Ese equipo aún no empieza. Los voluntarios entran cuando ya empezó la primera noche.</string>
+    <string name="srv_volunteer_too_late">Ese equipo está en su última noche, así que ya es tarde para entrar.</string>
+    <string name="srv_volunteer_has_seat">Tienes un lugar en este equipo con tu propia app, así que no puedes ser voluntario en él.</string>
+    <string name="srv_volunteer_same_phone">Este teléfono ya tiene un lugar en ese equipo. Uno por teléfono en cada equipo.</string>
+    <string name="srv_volunteer_no_room">Ese equipo ya no tiene lugares libres.</string>
+    <string name="srv_volunteer_no_place">Ese lugar de voluntario no existe.</string>
+    <string name="srv_volunteer_not_active">Ya no eres voluntario en ese equipo.</string>
+    <string name="srv_volunteer_just_joined_this">Tú o este teléfono acaban de entrar a este equipo como voluntario.</string>
+    <string name="srv_volunteer_just_joined_another">Tú o este teléfono acaban de entrar a otro equipo como voluntario.</string>
+    <string name="srv_volunteer_already_in_crew">Ya eres voluntario en este equipo.</string>
+    <string name="srv_volunteer_gone_left">Saliste de este equipo, así que no puedes volver a ser voluntario en él.</string>
+    <string name="srv_volunteer_gone_out">Quedaste fuera de este equipo, así que no puedes volver a ser voluntario en él.</string>
+    <string name="srv_volunteer_gone_released">Se cerró tu lugar en este equipo, así que no se puede volver a tomar.</string>
+    <string name="srv_volunteer_gone_removed">TestTrack te sacó de este equipo, así que no puedes volver.</string>
+    <string name="srv_volunteer_gone_done">Ya fuiste voluntario en este equipo.</string>
+    <string name="srv_volunteer_already_other">Ya eres voluntario en %1$s. Primero termina o sal de ese equipo.</string>
+    <string name="srv_volunteer_already_other_unnamed">Ya eres voluntario en otro equipo. Primero termina o sal de ese.</string>
+    <string name="srv_volunteer_already_one_unnamed">Ya eres voluntario en un equipo. Primero termina o sal de ese.</string>
+    <plurals name="srv_volunteer_account_full">
+        <item quantity="one">Puedes ser voluntario en %1$d equipo a la vez. Primero termina o sal de uno.</item>
+        <item quantity="many">Puedes ser voluntario en %1$d equipos a la vez. Primero termina o sal de uno.</item>
+        <item quantity="other">Puedes ser voluntario en %1$d equipos a la vez. Primero termina o sal de uno.</item>
+    </plurals>
+    <plurals name="srv_volunteer_phone_full">
+        <item quantity="one">Este teléfono ya se usa como voluntario en %1$d equipo. Primero termina o sal de uno.</item>
+        <item quantity="many">Este teléfono ya se usa como voluntario en %1$d equipos. Primero termina o sal de uno.</item>
+        <item quantity="other">Este teléfono ya se usa como voluntario en %1$d equipos. Primero termina o sal de uno.</item>
+    </plurals>
+
+    <string name="srv_volunteer_end_app_back">Una app volvió a la ronda.</string>
+    <string name="srv_volunteer_end_missed_night">Falló la noche %1$d.</string>
+</resources>

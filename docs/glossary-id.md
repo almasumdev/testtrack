@@ -66,6 +66,51 @@ screen.
 | settings | Pengaturan; "Setelan" when pointing at Android's own page | "Setting" on a screen (fine in speech) | "Setelan": [Android][aosp], [Google][g3]. "Pengaturan" is our choice |
 | report an app | laporkan; "lapor tidak bisa di-install" | "adukan" (complain to the police or a ministry) | our choice |
 
+## Added with the app strings
+
+The words for our own ideas are our choice. The Google and Android labels at the end were checked on Google's
+Indonesian pages on 25 December 2026, except where the note says otherwise.
+
+| English | Use | Note |
+|---|---|---|
+| run (a crew's 14 days) | masa test; "test" in short lines | "Left the run": "keluar dari test" |
+| night (counting) | hari, "hari ke-4" | "tonight": "hari ini"; "malam ini" only for a start time |
+| owed (apps) | wajib, "aplikasi wajib" | "not owed": "tidak wajib" |
+| miss, missed day | bolong, hari bolong | |
+| down (app marked for a day) | down, "Down hari ini" | developers say it |
+| let off | dibebaskan | |
+| kept / short night | penuh / kurang | |
+| slot (a review place) | kuota | never "slot", and never for a crew seat, which is "tempat" |
+| withdraw a report | cabut laporan | "tarik" is not used |
+| take an app out of a crew | keluarkan | "tarik" is not used |
+| an open (one time an app is opened) | test kamu, or the verb "membuka" | not "bukaan" (an opening, or a stage of labour) |
+| picture of an app | screenshot | "gambar" only for chat pictures, icons and general uploads |
+| perfect run | test sempurna | not "tanpa bolong": one app left unopened is no missed day, yet the tix are kept |
+| nothing counts against you | tidak ada yang merugikan kamu | not "dihitung melawan kamu" (literal), and not "tidak dihitung bolong" (promises less) |
+| your nights are done | hari test kamu sudah selesai | |
+| standings | Peringkat, papan peringkat | not "Klasemen" (a football league table) |
+| the team sided with X | tim setuju dengan X | not "memihak" (sounds biased) |
+| request (for feedback) | permintaan | |
+| review (the job in Circle) | review | "ulasan" only for the public one on Play |
+| ready review | teks siap pakai | |
+| half pay | bayaran separuh | "separuh" alone only on the narrow ticket |
+| appeal | banding ("banding masih diproses") | asking is "minta dikembalikan" |
+| held tix | tix ditahan | |
+| record / My apps / You (tabs) | Riwayat / Aplikasiku / Profil | crew tabs: Terbuka, Lobby, Berjalan, Riwayat |
+| sign in / sign out | login / logout | |
+| screenshot as a button or chip | screenshot, "Screenshot" on the narrow tile | not "SS" |
+| Closed testing, Testers, Google Groups | Pengujian tertutup, Penguji, Google Grup | Play Console: [set up a test][g2]. Not "Grup Google" |
+| Countries/regions | Negara/wilayah | Play Console: [distribution][g4] |
+| Device catalog | Katalog perangkat | Play Console: [device catalog][g5] |
+| App access | Detail login | Play Console's present name for it: [app content][g6] |
+| Join group | Gabung ke grup | Google Groups: [join a group][g7] |
+| Send private feedback | section "Masukan pribadi untuk developer", button "Tulis masukan" | Play: [beta apps][g8] |
+| Write a review, Edit your review | Tulis ulasan, Edit ulasan | Play: [ratings][g9] |
+| Install (Play's button) | Instal | Play: [beta apps][g8]. Our own button is "Install" |
+| Continue with Google | Lanjutkan dengan Google | [Google sign-in branding][g10] |
+| Display over other apps | Tampilkan di atas aplikasi lain | [Android][aosp] |
+| Stuck on pending (Play) | Tertunda | not confirmed, needs a look on a phone |
+
 ## Voice
 
 - **Address:** always "kamu", lower case, in the listing, app, emails and notifications. Google and paid
@@ -135,6 +180,13 @@ people talk. All of these are for research only and are never named in the listi
 [g1]: https://support.google.com/googleplay/android-developer/answer/14151465?hl=id
 [g2]: https://support.google.com/googleplay/android-developer/answer/9845334?hl=id
 [g3]: https://support.google.com/android/answer/9079646?hl=id
+[g4]: https://support.google.com/googleplay/android-developer/answer/7550024?hl=id
+[g5]: https://support.google.com/googleplay/android-developer/answer/7353455?hl=id
+[g6]: https://support.google.com/googleplay/android-developer/answer/9859455?hl=id
+[g7]: https://support.google.com/groups/answer/1067205?hl=id
+[g8]: https://support.google.com/googleplay/answer/7003180?hl=id
+[g9]: https://support.google.com/googleplay/answer/4346705?hl=id
+[g10]: https://developers.google.com/identity/branding-guidelines?hl=id
 [jtg]: https://www.jasatestergoogleplay.com/artikel/apa-itu-closed-testing-google-play
 [clo]: https://www.testclo.com/
 [ctp]: https://closedtestpro.com/id

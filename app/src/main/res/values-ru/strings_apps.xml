@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A button that saves what was typed. -->
+    <string name="apps_save">Сохранить</string>
+    <string name="apps_name">Название</string>
+    <string name="apps_optional">Необязательно</string>
+    <string name="apps_about_title">О приложении</string>
+    <string name="apps_short_description">Краткое описание</string>
+    <string name="apps_full_description">Полное описание</string>
+    <string name="apps_closed_test">Закрытый тест</string>
+    <string name="apps_live">В проде</string>
+    <string name="apps_how_to_add">Как добавить</string>
+    <string name="apps_waiting_play">Ждём Play</string>
+    <string name="apps_crew_test">Тест в команде</string>
+    <string name="apps_your_app">Ваше приложение</string>
+
+    <!-- ===== My apps list. -->
+    <string name="apps_signed_out_title">Войдите, чтобы увидеть свои приложения</string>
+    <string name="apps_signed_out_body">Ваши приложения и их прогресс привязаны к аккаунту.</string>
+    <string name="apps_sign_in">Войти</string>
+    <string name="apps_offline_title">Приложения не загрузились</string>
+    <string name="apps_empty_title">Пока ничего не добавлено</string>
+    <string name="apps_empty_body">Добавьте приложение один раз. Потом с его страницы отправьте в команду на закрытый тест Play или попросите отзывы у других разработчиков.</string>
+    <string name="apps_empty_add">Добавить приложение</string>
+    <string name="apps_loading_list">Загружаем ваши приложения</string>
+    <string name="apps_loading_one">Загружаем приложение</string>
+    <string name="apps_load_failed">Не удалось загрузить ваши приложения</string>
+    <string name="apps_gone_title">Этого приложения нет в «Приложениях»</string>
+    <string name="apps_gone_body">Возможно, его удалили на другом телефоне.</string>
+    <string name="apps_live_on_play">Опубликовано в Google Play</string>
+
+    <!-- The one line under an app\'s name on My apps. -->
+    <plurals name="apps_status_to_check">
+        <item quantity="one">Проверить %1$s отзыв</item>
+        <item quantity="few">Проверить %1$s отзыва</item>
+        <item quantity="many">Проверить %1$s отзывов</item>
+        <item quantity="other">Проверить %1$s отзывов</item>
+    </plurals>
+    <string name="apps_status_day">День %1$d из %2$d: %3$s</string>
+    <string name="apps_status_all_days">Все дни пройдены: %1$d</string>
+    <string name="apps_status_starts_tonight">%1$s: старт сегодня ночью</string>
+    <string name="apps_status_being_checked">%1$s: проверка</string>
+    <string name="apps_status_waiting_in">%1$s: ждёт старта</string>
+    <plurals name="apps_status_reviews_in">
+        <item quantity="one">%1$d из %2$d отзыва получено</item>
+        <item quantity="few">%1$d из %2$d отзывов получено</item>
+        <item quantity="many">%1$d из %2$d отзывов получено</item>
+        <item quantity="other">%1$d из %2$d отзывов получено</item>
+    </plurals>
+    <string name="apps_status_collecting">Собираем отзывы</string>
+    <plurals name="apps_crew_tests_done">
+        <item quantity="one">Пройден %1$d тест в команде</item>
+        <item quantity="few">Пройдено %1$d теста в команде</item>
+        <item quantity="many">Пройдено %1$d тестов в команде</item>
+        <item quantity="other">Пройдено %1$d тестов в команде</item>
+    </plurals>
+    <plurals name="apps_status_all_reviews_in">
+        <item quantity="one">Получен %1$d отзыв</item>
+        <item quantity="few">Получены все %1$d отзыва</item>
+        <item quantity="many">Получены все %1$d отзывов</item>
+        <item quantity="other">Получены все %1$d отзывов</item>
+    </plurals>
+    <string name="apps_status_feedback_closed">Сбор отзывов закрыт</string>
+    <string name="apps_status_not_in_crew">Не в команде</string>
+    <string name="apps_status_ready_feedback">Можно просить отзывы</string>
+    <string name="apps_status_add_group">Добавьте группу в канал</string>
+    <string name="apps_status_ready_crew">Можно в команду</string>
+
+    <!-- Screen reader action on the red mark. -->
+    <string name="apps_problem_show">Показать, что не так</string>
+    <string name="apps_problems_pair">%1$s. %2$s</string>
+    <string name="apps_problem_pane">Что не так с приложением %1$s</string>
+    <string name="apps_problem_open_app">Открыть приложение</string>
+    <string name="apps_problem_unlisted_title">Не устанавливается</string>
+    <string name="apps_problem_unverified_title">Ещё не проверено</string>
+    <string name="apps_problem_sent_back_title">Возвращено: %1$s</string>
+    <string name="apps_problem_sent_back_title_noname">Команда вернула приложение</string>
+    <string name="apps_problem_taken_out_title">Исключено: %1$s</string>
+    <string name="apps_problem_taken_out_title_noname">Исключено из команды</string>
+    <string name="apps_problem_unlisted_body">Тестировщики не смогли его установить, поэтому пока оно убрано из Circle.</string>
+    <string name="apps_problem_unverified_body">Добавьте группу тестировщиков в закрытый тест и нажмите «Проверить сейчас».</string>
+    <string name="apps_problem_sent_back_body">Исправьте то, что нашла команда, и добавьте снова.</string>
+    <string name="apps_problem_taken_out_body">Его больше нет в этом круге.</string>
+
+    <!-- Screen reader label of the bin in the top bar. -->
+    <string name="apps_delete_app">Удалить приложение</string>
+    <string name="apps_cant_delete">Удалить нельзя.</string>
+    <string name="apps_action_failed">Не получилось</string>
+    <string name="apps_change_icon">Сменить иконку</string>
+    <string name="apps_rename">Переименовать</string>
+    <string name="apps_verified_play">Проверено в Play</string>
+    <string name="apps_verified_crew">Проверено командой</string>
+    <string name="apps_verified_review">Проверено отзывом</string>
+    <string name="apps_not_verified">Не проверено</string>
+    <string name="apps_checking_play">Проверяем Play</string>
+    <string name="apps_its_live">Уже опубликовано</string>
+    <string name="apps_mark_live_title">Отметить %1$s как опубликованное?</string>
+    <string name="apps_mark_live_body">Мы проверим страницу в Play. После этой отметки в команду его больше не добавить.</string>
+    <string name="apps_mark_live_confirm">Отметить</string>
+    <string name="apps_delete_title">Удалить %1$s?</string>
+    <string name="apps_delete_body">Оно пропадёт из «Приложений».</string>
+    <string name="apps_delete_confirm">Удалить</string>
+
+    <!-- Edit details sheet. -->
+    <string name="apps_edit_title">Изменить данные</string>
+    <string name="apps_edit_failed">Не удалось сохранить</string>
+    <string name="apps_about_from_play">Из Play</string>
+
+    <!-- The card for an app nothing has verified. -->
+    <string name="apps_verify_add_group">Добавьте нашу группу тестировщиков</string>
+    <string name="apps_verify_live_body">Google Play не ответил, когда вы добавляли приложение. Мы продолжаем спрашивать, а ещё можно проверить сейчас.</string>
+    <string name="apps_verify_closed_body">Добавьте этот адрес в список тестировщиков закрытого канала и нажмите «Проверить сейчас».</string>
+    <string name="apps_verify_other_title">Другие способы проверки</string>
+    <string name="apps_verify_other_body">Проверка также засчитывается, когда двое из команды установят приложение или вы примете отзыв.</string>
+    <string name="apps_verify_now">Проверить сейчас</string>
+
+    <!-- Tag after the Crew test heading -->
+    <string name="apps_crew_when">До продакшена</string>
+    <string name="apps_crew_start_line">Дни тестирования, которые требует Google</string>
+    <string name="apps_find_crew">Найти команду</string>
+    <string name="apps_put_in">Добавить</string>
+    <string name="apps_crew_reports_footer">Что написали участники, сначала новое. Авторы не показываются.</string>
+
+    <!-- Where the app is with crews, one line of its row. -->
+    <string name="apps_crew_live_apps">Опубликованным нужны отзывы, а не команда</string>
+    <string name="apps_crew_not_yet">Пока не в команде</string>
+    <string name="apps_crew_filling">%1$s: идёт набор</string>
+    <string name="apps_crew_checking">%1$s: участники проверяют</string>
+    <string name="apps_crew_starts">%1$s: старт в полночь по вашему времени</string>
+    <string name="apps_crew_nights_done">%1$s: ваш круг пройден</string>
+    <string name="apps_crew_sent_back">%1$s: вернули приложение</string>
+    <string name="apps_crew_left">%1$s: выбыло из-за пропусков</string>
+
+    <!-- ===== Feedback block on an app\'s page. -->
+    <string name="apps_feedback_heading">Отзывы</string>
+    <string name="apps_feedback_when">В любое время</string>
+    <string name="apps_feedback_start_line">Живые люди пробуют и пишут отзыв</string>
+    <string name="apps_feedback_get_reviews">Получить отзывы</string>
+    <string name="apps_feedback_ask">Запросить</string>
+    <string name="apps_feedback_ask_again">Запросить снова</string>
+    <string name="apps_feedback_earlier">Раньше</string>
+    <string name="apps_request_on_circle">В Circle</string>
+    <string name="apps_request_off_circle">Не в Circle</string>
+    <string name="apps_request_done">Готово</string>
+    <string name="apps_request_closed">Закрыт</string>
+    <string name="apps_request_on_circle_on">В Circle %1$s</string>
+    <string name="apps_request_off_circle_on">Не в Circle %1$s</string>
+    <string name="apps_request_done_on">Готово %1$s</string>
+    <string name="apps_request_closed_on">Закрыт %1$s</string>
+    <plurals name="apps_request_all_in">
+        <item quantity="one">Получен %1$d отзыв</item>
+        <item quantity="few">Получены все %1$d отзыва</item>
+        <item quantity="many">Получены все %1$d отзывов</item>
+        <item quantity="other">Получены все %1$d отзывов</item>
+    </plurals>
+    <string name="apps_request_none_in">Отзывов пока нет</string>
+    <plurals name="apps_request_some_in">
+        <item quantity="one">%1$d из %2$d отзыва получено</item>
+        <item quantity="few">%1$d из %2$d отзывов получено</item>
+        <item quantity="many">%1$d из %2$d отзывов получено</item>
+        <item quantity="other">%1$d из %2$d отзывов получено</item>
+    </plurals>
+    <string name="apps_faces_word_done">готово</string>
+    <string name="apps_faces_word_to_check">проверить</string>
+    <string name="apps_faces_word_under_way">в работе</string>
+    <string name="apps_faces_word_open">свободно</string>
+    <plurals name="apps_faces_spoken_done">
+        <item quantity="one">готово: %1$d</item>
+        <item quantity="few">готово: %1$d</item>
+        <item quantity="many">готово: %1$d</item>
+        <item quantity="other">готово: %1$d</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_to_check">
+        <item quantity="one">проверить: %1$d</item>
+        <item quantity="few">проверить: %1$d</item>
+        <item quantity="many">проверить: %1$d</item>
+        <item quantity="other">проверить: %1$d</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_under_way">
+        <item quantity="one">в работе: %1$d</item>
+        <item quantity="few">в работе: %1$d</item>
+        <item quantity="many">в работе: %1$d</item>
+        <item quantity="other">в работе: %1$d</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_open">
+        <item quantity="one">свободно: %1$d</item>
+        <item quantity="few">свободно: %1$d</item>
+        <item quantity="many">свободно: %1$d</item>
+        <item quantity="other">свободно: %1$d</item>
+    </plurals>
+    <string name="apps_faces_none">Отзывов нет</string>
+    <string name="apps_feedback_cant_install">У тестировщиков не ставится</string>
+    <string name="apps_feedback_fix">Исправить</string>
+    <plurals name="apps_feedback_waiting">
+        <item quantity="one">Вас ждёт %1$d</item>
+        <item quantity="few">Вас ждут %1$d</item>
+        <item quantity="many">Вас ждут %1$d</item>
+        <item quantity="other">Вас ждут %1$d</item>
+    </plurals>
+    <string name="apps_feedback_check">Проверить</string>
+    <plurals name="apps_feedback_tix_back">
+        <item quantity="one">Вернулся %1$d tix</item>
+        <item quantity="few">Вернулись %1$d tix</item>
+        <item quantity="many">Вернулось %1$d tix</item>
+        <item quantity="other">Вернулось %1$d tix</item>
+    </plurals>
+    <string name="apps_feedback_on_it">Тестировщики работают</string>
+
+    <!-- ===== Picking an app to ask feedback on. -->
+    <string name="apps_picker_title">Отзывы о каком приложении?</string>
+    <string name="apps_picker_can_go">Приложения, которые можно отправить сейчас.</string>
+    <string name="apps_picker_none">Вы ещё не добавили ни одного приложения.</string>
+    <string name="apps_picker_all_open">По каждому вашему приложению уже есть открытый запрос.</string>
+    <string name="apps_picker_add">Добавить новое приложение</string>
+
+    <!-- Title of the page. -->
+    <string name="apps_add_title">Добавить приложение</string>
+    <string name="apps_add_group_heading">Сначала добавьте нашу группу тестировщиков</string>
+    <string name="apps_add_pick_from_phone">Выбрать на телефоне</string>
+    <string name="apps_add_pick_line">Работает и до готовности Play</string>
+    <string name="apps_add_pick">Выбрать</string>
+    <string name="apps_add_or">или</string>
+    <string name="apps_add_link_field">Ссылка из Play или имя пакета</string>
+    <string name="apps_add_finding">Ищем приложение</string>
+    <string name="apps_add_find">Найти приложение</string>
+    <string name="apps_add_to_mine">Добавить в «Приложения»</string>
+    <string name="apps_add_found">Найдено в Play</string>
+
+    <!-- The sheet of apps on this phone. -->
+    <string name="apps_pick_title">Выберите своё приложение</string>
+    <string name="apps_pick_search">Поиск по названию или пакету</string>
+    <string name="apps_pick_none">На этом телефоне нет подходящих приложений.</string>
+    <string name="apps_pick_no_match">На этом телефоне нет приложений по запросу «%1$s».</string>
+    <string name="apps_pick_picked">Выбрано</string>
+    <string name="apps_app_icon">Иконка приложения</string>
+    <string name="apps_testbuild_title">Это тестовая сборка</string>
+    <string name="apps_testbuild_why">Это не копия из Play, поэтому тестировщики его не найдут.</string>
+    <string name="apps_testbuild_step_install">1. Установите своё приложение из Play.</string>
+    <string name="apps_testbuild_step_pick_here">2. Выберите его здесь.</string>
+    <string name="apps_testbuild_step_choose_another">2. Нажмите «Выбрать другое приложение» и выберите его.</string>
+    <string name="apps_choose_another">Выбрать другое приложение</string>
+    <string name="apps_not_checked">Ещё не проверено</string>
+    <string name="apps_rename_title">Название приложения</string>
+    <string name="apps_rename_hint">Как в Play</string>
+    <string name="apps_picked_live_note">При добавлении мы найдём его на открытой странице Google Play.</string>
+    <string name="apps_picked_closed_note">Мы проверим его в Play, когда наша группа тестировщиков будет в вашем закрытом канале. Добавить в команду можно и раньше.</string>
+
+    <!-- Why Google Play would not show the app -->
+    <string name="apps_lookup_offline_title">Нет соединения</string>
+    <string name="apps_lookup_offline_body">Проверьте интернет и попробуйте ещё раз. Ссылка на приложение сохранена.</string>
+    <string name="apps_lookup_link_title">Проверьте ссылку</string>
+    <string name="apps_lookup_link_body">Введите полную ссылку из Play или имя пакета, например com.eazyverse.timelapse.</string>
+    <string name="apps_lookup_not_found_title">Приложение не найдено</string>
+    <string name="apps_lookup_not_found_body">Проверьте имя пакета. Если приложение ещё не опубликовано, выберите «Закрытый тест».</string>
+    <string name="apps_lookup_hidden_title">Нет доступа к странице</string>
+    <string name="apps_lookup_hidden_body">Проверьте, что наша группа тестировщиков добавлена в закрытый канал и версия выпущена. Только что добавили? Play может понадобиться несколько часов. Пока можно выбрать приложение на телефоне.</string>
+    <string name="apps_lookup_down_title">Проверка в Play сейчас не работает с нашей стороны</string>
+    <string name="apps_lookup_down_body">С приложением всё в порядке. Попробуйте ещё раз или выберите его на телефоне.</string>
+    <string name="apps_lookup_unavailable_title">Поиск приложений недоступен</string>
+    <string name="apps_lookup_other_title">Не удалось найти приложение</string>
+
+    <!-- Messages on an app\'s page when an action failed. -->
+    <string name="apps_bad_picture">Эту картинку использовать нельзя. Выберите другую.</string>
+    <string name="apps_unreachable">Не удалось связаться с TestTrack. Проверьте интернет.</string>
+
+    <!-- ===== What members wrote about your app. -->
+    <plurals name="apps_reports_count">
+        <item quantity="one">%1$d жалоба</item>
+        <item quantity="few">%1$d жалобы</item>
+        <item quantity="many">%1$d жалоб</item>
+        <item quantity="other">%1$d жалоб</item>
+    </plurals>
+    <string name="apps_reports_show_less">Свернуть</string>
+    <string name="apps_reports_show_all">Показать все (%1$d)</string>
+
+    <!-- ===== Updating TestTrack. -->
+    <string name="apps_update_needed">Нужно обновление</string>
+    <string name="apps_update_title">Обновите, чтобы продолжить</string>
+    <string name="apps_update_body">Эта версия TestTrack устарела. Обновите её, чтобы дальше тестировать с командами и копить tix.</string>
+    <string name="apps_update_restart_now">Перезапустить сейчас</string>
+    <string name="apps_update_open_store">Открыть Play Маркет</string>
+    <string name="apps_update_starting">Начинаем скачивание</string>
+    <string name="apps_update_button">Обновить</string>
+    <string name="apps_update_ask_title">Перезапустить для обновления?</string>
+    <string name="apps_update_version_ready">Версия %1$s готова.</string>
+    <string name="apps_update_ready">Обновление готово.</string>
+    <string name="apps_update_restarts">TestTrack перезапустится через несколько секунд.</string>
+    <string name="apps_update_restart">Перезапустить</string>
+    <string name="apps_update_later">Позже</string>
+    <string name="apps_update_restart_to">Перезапустить и обновить</string>
+    <string name="apps_update_downloading">Скачиваем</string>
+    <string name="apps_update_downloading_label">Скачивается обновление</string>
+    <string name="apps_update_app">Обновить TestTrack</string>
+    <string name="apps_update_available">Есть обновление</string>
+
+    <!-- %1$s is the app\'s name. -->
+    <string name="apps_report_title">%1$s не устанавливается?</string>
+    <string name="apps_report_body_slot">Разработчик увидит причину, но не ваше имя. Место достанется другим, а вам в минус это не пойдёт.</string>
+    <string name="apps_report_body_time">Разработчик увидит причину, но не ваше имя. Отсчёт времени остановится до исправления, а вам в минус это не пойдёт.</string>
+    <string name="apps_report_send">Отправить</string>
+    <string name="apps_report_why">Почему</string>
+    <string name="apps_report_note">Сообщение разработчику</string>
+    <string name="apps_report_note_example">20 минут в ожидании, потом останавливается</string>
+    <string name="apps_report_say_what">Опишите, что случилось</string>
+    <string name="apps_report_not_in_group">Ссылка для тестировщиков меня не пускает</string>
+    <string name="apps_report_no_install_button">Я в тесте, но в Play нет кнопки «Установить»</string>
+    <string name="apps_report_not_in_country">Недоступно в моей стране</string>
+    <string name="apps_report_not_for_phone">Недоступно для моего телефона</string>
+    <string name="apps_report_not_found">Play пишет, что приложение не найдено</string>
+    <string name="apps_report_old_android">Нужна новая версия Android</string>
+    <string name="apps_report_stuck">Кнопка «Установить» серая или загрузка висит в ожидании</string>
+    <string name="apps_report_crashes">Устанавливается, но вылетает при запуске</string>
+
+    <!-- ===== Install reports, as the developer sees them. -->
+    <string name="apps_reports_address_info">Проверьте, что этот адрес есть в списке тестировщиков закрытого теста и версия выпущена.</string>
+    <plurals name="apps_reports_testers_cant">
+        <item quantity="one">У %1$d тестировщика не устанавливается</item>
+        <item quantity="few">У %1$d тестировщиков не устанавливается</item>
+        <item quantity="many">У %1$d тестировщиков не устанавливается</item>
+        <item quantity="other">У %1$d тестировщиков не устанавливается</item>
+    </plurals>
+    <plurals name="apps_reports_paused_testers_cant">
+        <item quantity="one">Пауза: не устанавливается у %1$d тестировщика</item>
+        <item quantity="few">Пауза: не устанавливается у %1$d тестировщиков</item>
+        <item quantity="many">Пауза: не устанавливается у %1$d тестировщиков</item>
+        <item quantity="other">Пауза: не устанавливается у %1$d тестировщиков</item>
+    </plurals>
+    <string name="apps_reports_hide_reasons">Скрыть причины</string>
+    <string name="apps_reports_show_reasons">Показать причины</string>
+    <string name="apps_reports_blocked">Новые тестировщики не смогут взять его, пока вы не исправите.</string>
+    <plurals name="apps_reports_cleared">
+        <item quantity="one">Снята %1$d прошлая жалоба.</item>
+        <item quantity="few">Сняты %1$d прошлые жалобы.</item>
+        <item quantity="many">Снято %1$d прошлых жалоб.</item>
+        <item quantity="other">Снято %1$d прошлых жалоб.</item>
+    </plurals>
+    <string name="apps_reports_fixed">Исправлено</string>
+
+    <!-- Button. -->
+    <string name="apps_hold_cant_install">Не ставится</string>
+    <string name="apps_hold_waiting">Ждём разработчика</string>
+    <string name="apps_hold_slot_open">Ваше место открыто для других. [b]Вам в минус это не пойдёт[/b].</string>
+    <string name="apps_hold_time_paused">Отсчёт времени [b]на паузе[/b], вам в минус это не пойдёт.</string>
+    <string name="apps_hold_info">Вы сообщили, что приложение не ставится. Напишем, когда исправят.</string>
+    <string name="apps_hold_fixed">Разработчик говорит, что всё исправлено.</string>
+    <string name="apps_hold_start_again">Начните заново, чтобы занять место.</string>
+    <string name="apps_hold_try_again">Попробуйте установить ещё раз.</string>
+    <string name="apps_sideload_old">Чтобы продолжить, установите версию из Google Play.</string>
+    <string name="apps_sideload">Эта копия не из Google Play. Удалите её и установите из Play.</string>
+    <string name="apps_drop_title">Отказаться от этого отзыва?</string>
+    <string name="apps_drop_body">Вам в минус это не пойдёт, а после исправления отзыв можно взять снова.</string>
+    <string name="apps_drop_confirm">Отказаться</string>
+    <string name="apps_drop_keep">Подождать</string>
+
+    <!-- ===== No review option on Play. -->
+    <string name="apps_noplay_title_fixes">В Play нет кнопки отзыва?</string>
+    <string name="apps_noplay_title_send">Отправьте отзыв здесь</string>
+    <string name="apps_noplay_why_send">Отзыв уйдёт разработчику отсюда. В Play ничего не публикуется.</string>
+    <plurals name="apps_noplay_pays">
+        <item quantity="one">Награда [b]%1$d tix[/b] ([b]половина обычной[/b]), если отзыв примут.</item>
+        <item quantity="few">Награда [b]%1$d tix[/b] ([b]половина обычной[/b]), если отзыв примут.</item>
+        <item quantity="many">Награда [b]%1$d tix[/b] ([b]половина обычной[/b]), если отзыв примут.</item>
+        <item quantity="other">Награда [b]%1$d tix[/b] ([b]половина обычной[/b]), если отзыв примут.</item>
+    </plurals>
+    <string name="apps_noplay_screenshot">Скриншот</string>
+    <string name="apps_noplay_screenshot_how">Play откроется с кнопкой камеры. Снимите страницу, где нет кнопки отзыва.</string>
+    <string name="apps_noplay_written">Текст отзыва</string>
+    <plurals name="apps_noplay_written_how">
+        <item quantity="one">Напишите разработчику минимум %1$d символ.</item>
+        <item quantity="few">Напишите разработчику минимум %1$d символа.</item>
+        <item quantity="many">Напишите разработчику минимум %1$d символов.</item>
+        <item quantity="other">Напишите разработчику минимум %1$d символов.</item>
+    </plurals>
+    <string name="apps_noplay_capture">Снять в Play</string>
+    <string name="apps_noplay_back">Назад к советам</string>
+    <string name="apps_noplay_try_first">Прежде чем отправлять отзыв здесь, попробуйте эти советы.</string>
+    <string name="apps_noplay_account">Аккаунт Google</string>
+    <string name="apps_noplay_account_how">Используйте аккаунт, с которым устанавливали приложение.</string>
+    <string name="apps_noplay_tester">Статус тестировщика</string>
+    <string name="apps_noplay_tester_how">Если Play показывает вас тестировщиком, выйдите из теста и подождите несколько минут.</string>
+    <string name="apps_noplay_existing">Старый отзыв</string>
+    <string name="apps_noplay_existing_how">«Изменить отзыв» значит, что вы уже оценивали приложение. Это не считается новым отзывом.</string>
+    <string name="apps_noplay_update">Обновление Play Маркета</string>
+    <string name="apps_noplay_update_how">Обновите Play Маркет и снова откройте страницу приложения.</string>
+    <string name="apps_noplay_still_none">Кнопки отзыва всё нет</string>
+    <string name="apps_noplay_keep_trying">Ещё попробовать в Play</string>
+</resources>

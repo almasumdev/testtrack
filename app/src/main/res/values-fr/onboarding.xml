@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_brand">TestTrack</string>
+    <string name="intro_skip">Passer</string>
+    <string name="intro_next">Suivant</string>
+    <string name="intro_start">Découvrir TestTrack</string>
+    <string name="intro_sign_in">Déjà un compte ? Se connecter</string>
+    <string name="intro_page">Page %1$d sur %2$d</string>
+    <string name="intro_together_label">DES TESTEURS POUR VOTRE APP</string>
+    <string name="intro_together_title">Vos 12 testeurs, gratuitement</string>
+    <string name="intro_together_body">Google Play demande aux nouveaux développeurs 12 testeurs pendant 14 jours. Ici, vous testez les apps des autres et ils testent la vôtre. Aucun argent en jeu.</string>
+    <string name="intro_feedback_label">RETOURS</string>
+    <string name="intro_feedback_title">De vrais retours, gratuitement</string>
+    <string name="intro_feedback_body">De vraies personnes utilisent votre app et donnent leur retour sur Google Play, sur les points que vous demandez. On paie en tix, jamais en argent.</string>
+    <string name="intro_progress_label">14 JOURS EN ÉQUIPE</string>
+    <string name="intro_progress_title">Quelques minutes par soir, gratuit</string>
+    <string name="intro_progress_body">Votre équipe de 15 ouvre les apps des autres chaque soir pendant 14 soirs.</string>
+    <string name="intro_share_label">AJOUTEZ VOTRE APP</string>
+    <string name="intro_share_title">Un lien suffit</string>
+    <string name="intro_share_body">Collez votre lien Play ou le nom du package, puis prenez une place en équipe ou demandez des retours.</string>
+    <string name="intro_explore_label">SANS COMPTE</string>
+    <string name="intro_explore_title">Jetez d\'abord un œil</string>
+    <string name="intro_explore_body">Voyez comment marchent les équipes et les retours. Sans compte, et rien à payer.</string>
+</resources>

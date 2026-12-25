@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_page_title">Чат: %1$s</string>
+    <string name="chat_page_crew">Команда</string>
+    <string name="chat_page_muted">Без звука</string>
+    <string name="chat_page_removed_title">Вы больше не в этой команде</string>
+    <string name="chat_page_removed_line">Её чат для вас закрыт.</string>
+    <string name="chat_page_failed">Чат не загрузился</string>
+
+    <!-- In place of the typing box, when the chat cannot be written in. -->
+    <string name="chat_closed_removed">Этот чат для вас закрыт.</string>
+    <string name="chat_closed_gone">Этот чат удалён вместе с данными команды.</string>
+    <string name="chat_closed_out">Ваше приложение выбыло из круга: чат можно читать, но не писать.</string>
+    <string name="chat_paused">Поддержка TestTrack приостановила ваши сообщения в этом чате.</string>
+    <string name="chat_closed_ended">%1$s: команда закончила, чат только для чтения.</string>
+    <string name="chat_closed_goes">Он будет удалён вместе с данными команды %1$s.</string>
+
+    <!-- The line under a member\'s name on their profile, opened from the chat. -->
+    <string name="chat_member_crew_finished">Команда закончила</string>
+    <string name="chat_member_waiting">Ждёт старта круга</string>
+    <string name="chat_member_done">На сегодня всё</string>
+    <string name="chat_member_opened">Сегодня открыто %1$d из %2$d</string>
+
+    <!-- Asked before deleting your own messages. -->
+    <plurals name="chat_delete_title">
+        <item quantity="one">Удалить %1$d сообщение?</item>
+        <item quantity="few">Удалить %1$d сообщения?</item>
+        <item quantity="many">Удалить %1$d сообщений?</item>
+        <item quantity="other">Удалить %1$d сообщений?</item>
+    </plurals>
+    <plurals name="chat_delete_body">
+        <item quantity="one">%1$s: удаляется у всех. В сегодняшнем лимите всё равно учитывается.</item>
+        <item quantity="few">%1$s: удаляется у всех. В сегодняшнем лимите всё равно учитывается.</item>
+        <item quantity="many">%1$s: удаляется у всех. В сегодняшнем лимите всё равно учитывается.</item>
+        <item quantity="other">%1$s: удаляется у всех. В сегодняшнем лимите всё равно учитывается.</item>
+    </plurals>
+    <plurals name="chat_delete_keep">
+        <item quantity="one">Оставить</item>
+        <item quantity="few">Оставить</item>
+        <item quantity="many">Оставить</item>
+        <item quantity="other">Оставить</item>
+    </plurals>
+    <string name="chat_delete">Удалить</string>
+
+    <!-- The reader, as the author of a quoted message or of a picture. -->
+    <string name="chat_you">Вы</string>
+    <string name="chat_bot_name">Бот команды</string>
+    <string name="chat_someone">Кто-то</string>
+    <string name="chat_mention_someone">кого-то</string>
+    <string name="chat_mention_app">приложение</string>
+    <string name="chat_quote_picture">Картинка</string>
+
+    <!-- A message. -->
+    <string name="chat_message_deleted">Сообщение удалено</string>
+    <string name="chat_you_blocked">Вы заблокировали этого участника.</string>
+    <string name="chat_message_hidden">Сообщение скрыто.</string>
+    <string name="chat_message_held">Отложено: проверит поддержка TestTrack.</string>
+    <string name="chat_team_badge">Поддержка TestTrack</string>
+    <string name="chat_volunteer_tag">Волонтёр</string>
+    <string name="chat_go_to_message">Перейти к сообщению</string>
+    <string name="chat_select">Выбрать</string>
+    <string name="chat_unselect">Снять выбор</string>
+    <string name="chat_see_who">Посмотреть, кто это</string>
+    <string name="chat_open_picture">Открыть картинку</string>
+    <string name="chat_show_time">Показать время</string>
+
+    <!-- Under your own message. -->
+    <string name="chat_not_sent">Не отправлено. Нажмите, чтобы повторить</string>
+    <string name="chat_send_queued">Отправится, когда появится сеть</string>
+    <string name="chat_sending">Отправка</string>
+    <string name="chat_sent">Отправлено</string>
+
+    <!-- A chat nobody has written in. -->
+    <string name="chat_empty_title">Сообщений пока нет</string>
+    <string name="chat_empty_write">Поздоровайтесь с командой.</string>
+    <string name="chat_empty_read">В этом чате никто не писал.</string>
+
+    <!-- A line over the first unread message, and a pill that jumps to the newest. -->
+    <plurals name="chat_new_count">
+        <item quantity="one">новых: %1$d</item>
+        <item quantity="few">новых: %1$d</item>
+        <item quantity="many">новых: %1$d</item>
+        <item quantity="other">новых: %1$d</item>
+    </plurals>
+    <string name="chat_offline">Нет сети, показаны сохранённые сообщения</string>
+    <string name="chat_go_newest">К последнему сообщению</string>
+    <string name="chat_finding">Ищем сообщение</string>
+    <string name="chat_gone_message">Этого сообщения больше нет.</string>
+
+    <!-- A picture in a message. -->
+    <string name="chat_picture_waiting">Ждёт отправки</string>
+    <string name="chat_picture_yours">Ваша картинка</string>
+    <string name="chat_picture_theirs">Картинка</string>
+    <string name="chat_picture_load_failed">Не загрузилось</string>
+    <string name="chat_picture_expired">Картинка удалена по сроку</string>
+    <string name="chat_picture_gone_hours">Удалится через %1$d ч</string>
+    <string name="chat_picture_gone_minutes">Удалится через %1$d мин</string>
+
+    <!-- Over the box while answering a message. -->
+    <string name="chat_replying_to">Ответ: %1$s</string>
+    <string name="chat_stop_replying">Отменить ответ</string>
+    <string name="chat_field_hint">Сообщение: %1$s</string>
+    <string name="chat_field_none_left">На сегодня сообщения кончились</string>
+    <plurals name="chat_field_left">
+        <item quantity="one">ещё %1$d</item>
+        <item quantity="few">ещё %1$d</item>
+        <item quantity="many">ещё %1$d</item>
+        <item quantity="other">ещё %1$d</item>
+    </plurals>
+    <plurals name="chat_field_left_spoken">
+        <item quantity="one">%1$d сообщение осталось на сегодня</item>
+        <item quantity="few">%1$d сообщения осталось на сегодня</item>
+        <item quantity="many">%1$d сообщений осталось на сегодня</item>
+        <item quantity="other">%1$d сообщений осталось на сегодня</item>
+    </plurals>
+    <string name="chat_mention_button">Упомянуть</string>
+    <string name="chat_mention_row">Упомянуть: %1$s</string>
+    <string name="chat_send">Отправить</string>
+
+    <!-- "type @ and pick it" means typing the @ sign to mention an app. -->
+    <string name="chat_draft_link">Ссылки здесь отправлять нельзя. Уберите её, чтобы отправить. Чтобы указать на приложение, введите @ и выберите его.</string>
+    <string name="chat_draft_link_caption">Ссылки здесь отправлять нельзя. Уберите её, чтобы отправить.</string>
+    <plurals name="chat_draft_too_long">
+        <item quantity="one">Больше %1$d символа. Сократите, чтобы отправить.</item>
+        <item quantity="few">Больше %1$d символов. Сократите, чтобы отправить.</item>
+        <item quantity="many">Больше %1$d символов. Сократите, чтобы отправить.</item>
+        <item quantity="other">Больше %1$d символов. Сократите, чтобы отправить.</item>
+    </plurals>
+    <plurals name="chat_draft_mentions">
+        <item quantity="one">В одном сообщении можно упомянуть не больше %1$d человека или приложения.</item>
+        <item quantity="few">В одном сообщении можно упомянуть не больше %1$d людей или приложений.</item>
+        <item quantity="many">В одном сообщении можно упомянуть не больше %1$d людей или приложений.</item>
+        <item quantity="other">В одном сообщении можно упомянуть не больше %1$d людей или приложений.</item>
+    </plurals>
+
+    <!-- TalkBack. -->
+    <string name="chat_send_picture">Отправить картинку</string>
+    <string name="chat_no_pictures_button">Картинки на сегодня кончились</string>
+    <string name="chat_still_loading">Чат ещё загружается. Попробуйте чуть позже.</string>
+    <string name="chat_tip_no_messages">Сообщения на сегодня кончились. Новые после полуночи.</string>
+    <plurals name="chat_tip_no_pictures">
+        <item quantity="one">Картинки на сегодня кончились. После полуночи будет ещё %1$d.</item>
+        <item quantity="few">Картинки на сегодня кончились. После полуночи будет ещё %1$d.</item>
+        <item quantity="many">Картинки на сегодня кончились. После полуночи будет ещё %1$d.</item>
+        <item quantity="other">Картинки на сегодня кончились. После полуночи будет ещё %1$d.</item>
+    </plurals>
+
+    <!-- A message or picture that did not send -->
+    <string name="chat_fault_no_pictures">Картинки на сегодня кончились.</string>
+    <string name="chat_fault_no_messages">Сообщения на сегодня кончились.</string>
+    <string name="chat_fault_no_links">Ссылки здесь отправлять нельзя.</string>
+    <string name="chat_fault_not_in_crew">Вы больше не в этой команде.</string>
+    <string name="chat_fault_picture_lost">Этой картинки больше нет на телефоне. Отправьте заново.</string>
+    <string name="chat_fault_rules_declined">Чтобы писать, примите правила чата.</string>
+    <string name="chat_send_out">Ваше приложение выбыло из круга, писать нельзя.</string>
+    <string name="chat_send_closed">Сейчас в этот чат писать нельзя.</string>
+    <string name="chat_send_fix_caption">Сначала исправьте подпись.</string>
+
+    <!-- The button\'s word, and its TalkBack name. -->
+    <string name="chat_entry">Чат</string>
+    <string name="chat_entry_read_only">Чат, только чтение</string>
+    <plurals name="chat_entry_unread">
+        <item quantity="one">Чат, непрочитанных: %1$d</item>
+        <item quantity="few">Чат, непрочитанных: %1$d</item>
+        <item quantity="many">Чат, непрочитанных: %1$d</item>
+        <item quantity="other">Чат, непрочитанных: %1$d</item>
+    </plurals>
+    <string name="chat_tile_open">Открыть чат</string>
+    <plurals name="chat_tile_open_unread">
+        <item quantity="one">Открыть чат, непрочитанных: %1$d</item>
+        <item quantity="few">Открыть чат, непрочитанных: %1$d</item>
+        <item quantity="many">Открыть чат, непрочитанных: %1$d</item>
+        <item quantity="other">Открыть чат, непрочитанных: %1$d</item>
+    </plurals>
+    <plurals name="chat_tile_open_muted">
+        <item quantity="one">Открыть чат без звука, непрочитанных: %1$d</item>
+        <item quantity="few">Открыть чат без звука, непрочитанных: %1$d</item>
+        <item quantity="many">Открыть чат без звука, непрочитанных: %1$d</item>
+        <item quantity="other">Открыть чат без звука, непрочитанных: %1$d</item>
+    </plurals>
+
+    <!-- TalkBack, the three dots button. -->
+    <string name="chat_menu_options">Настройки чата</string>
+    <string name="chat_menu_mute">Отключить звук</string>
+    <string name="chat_menu_unmute">Включить звук</string>
+    <string name="chat_menu_mute_hint">Упоминания всё равно придут</string>
+    <string name="chat_menu_members">Участники</string>
+
+    <!-- The bar\'s title -->
+    <plurals name="chat_picked">
+        <item quantity="one">Выбрано: %1$d</item>
+        <item quantity="few">Выбрано: %1$d</item>
+        <item quantity="many">Выбрано: %1$d</item>
+        <item quantity="other">Выбрано: %1$d</item>
+    </plurals>
+    <string name="chat_reply">Ответить</string>
+
+    <!-- %1$s is the member\'s name. -->
+    <string name="chat_report_title_person">Пожаловаться: %1$s</string>
+    <string name="chat_report_title_message">Пожаловаться на сообщение</string>
+    <string name="chat_report_body">Поддержка TestTrack читает каждую жалобу, обычно в течение дня. Участник не узнает, кто пожаловался.</string>
+    <string name="chat_report">Пожаловаться</string>
+    <string name="chat_report_note_required">Что случилось</string>
+    <string name="chat_report_note_optional">Комментарий (необязательно)</string>
+    <string name="chat_report_block_too">И заблокировать: %1$s</string>
+    <string name="chat_report_reason_spam">Спам или реклама</string>
+    <string name="chat_report_reason_abuse">Грубость, травля или ненависть</string>
+    <string name="chat_report_reason_sexual">Сексуальный или жестокий контент</string>
+    <string name="chat_report_reason_private">Чужие личные данные</string>
+    <string name="chat_report_reason_scam">Мошенничество или уловка ради tix</string>
+    <string name="chat_report_thanks">Спасибо. Поддержка TestTrack посмотрит.</string>
+    <string name="chat_report_not_blocked">Жалоба получена. Заблокировать не удалось, попробуйте ещё раз.</string>
+
+    <!-- %1$s is the member\'s name. -->
+    <string name="chat_block_title">Заблокировать: %1$s?</string>
+    <string name="chat_block_body">Сообщения этого участника пропадут для вас во всех чатах команд, упоминания тоже не будут приходить. Уведомления о блокировке не будет. Разблокировать можно во вкладке «Профиль».</string>
+    <string name="chat_block">Блокировать</string>
+
+    <!-- The chat rules, asked before a first message. -->
+    <string name="chat_rules_title">Правила чата</string>
+    <string name="chat_rules_note">Поддержка TestTrack может удалять сообщения и запрещать писать в чат.</string>
+    <string name="chat_rules_agree">Принимаю</string>
+    <string name="chat_rules_not_now">Не сейчас</string>
+    <string name="chat_rules_full">Читать правила целиком</string>
+    <string name="chat_rules_kind">Будьте вежливы. Без оскорблений, травли и ненависти.</string>
+    <string name="chat_rules_testing">Пишите о тестировании. Без спама и рекламы.</string>
+    <string name="chat_rules_content">Без сексуального и жестокого контента.</string>
+    <string name="chat_rules_private">Не публикуйте чужие личные данные.</string>
+    <string name="chat_rules_report">Жалуйтесь на всё, что нарушает эти правила.</string>
+
+    <!-- The Blocked members page, from the You tab. -->
+    <string name="chat_blocked_title">Заблокированные</string>
+    <string name="chat_blocked_failed">Список не загрузился</string>
+    <string name="chat_blocked_loading">Загружаем заблокированных</string>
+    <string name="chat_blocked_empty">Вы никого не блокировали.</string>
+    <string name="chat_blocked_empty_line">Кого вы заблокируете в чате команды, появится здесь, чтобы можно было разблокировать.</string>
+    <string name="chat_blocked_since">Блокировка с %1$s</string>
+    <string name="chat_blocked_member">Участник</string>
+    <string name="chat_unblock">Разблокировать</string>
+
+    <!-- The picture editor -->
+    <string name="chat_editor_crop_turn">Обрезать и повернуть</string>
+    <string name="chat_editor_draw">Рисовать</string>
+    <string name="chat_editor_add_words">Добавить текст</string>
+    <string name="chat_hide_details">Скрыть данные</string>
+    <string name="chat_editor_undo">Отменить</string>
+    <string name="chat_editor_done">Готово</string>
+    <string name="chat_editor_done_drawing">Закончить рисование</string>
+    <string name="chat_editor_done_hiding">Закончить скрытие</string>
+    <string name="chat_editor_cancel_crop">Отменить обрезку</string>
+    <string name="chat_editor_done_crop">Применить обрезку</string>
+    <string name="chat_editor_turn">Повернуть на 90°</string>
+    <string name="chat_editor_crop_free">Любая</string>
+    <string name="chat_editor_pick_colour">Выбрать этот цвет</string>
+    <string name="chat_editor_caption_hint">Добавьте подпись...</string>
+    <string name="chat_editor_not_ready">Не удалось подготовить картинку. Попробуйте ещё раз.</string>
+    <string name="chat_editor_unreadable">Не удалось открыть картинку. Выберите другую.</string>
+    <string name="chat_editor_hide_help">Закройте рамкой имена, почту и фото. Щипком можно увеличить.</string>
+    <string name="chat_editor_hidden_none">Пока ничего не скрыто</string>
+    <plurals name="chat_editor_hidden">
+        <item quantity="one">%1$d скрытая область</item>
+        <item quantity="few">%1$d скрытые области</item>
+        <item quantity="many">%1$d скрытых областей</item>
+        <item quantity="other">%1$d скрытых областей</item>
+    </plurals>
+
+    <!-- Cropping a profile photo. -->
+    <string name="chat_crop_title">Двигайте и масштабируйте щипком</string>
+    <string name="chat_crop_failed">Не удалось открыть фото. Выберите другое.</string>
+    <string name="chat_crop_circle">Фото показывается в круге.</string>
+    <string name="chat_crop_use">Выбрать фото</string>
+
+    <!-- TalkBack. -->
+    <string name="chat_viewer_from">Картинка: %1$s</string>
+    <string name="chat_viewer_picture">Картинка</string>
+    <string name="chat_viewer_load_failed">Не удалось загрузить картинку</string>
+
+    <!-- TalkBack, the cross in a search box. -->
+    <string name="chat_clear_search">Очистить поиск</string>
+
+    <!-- TalkBack for the main action. -->
+    <string name="chat_proof_capture">Снять в Play</string>
+    <string name="chat_proof_none">Скриншота пока нет</string>
+    <string name="chat_proof_take">Сделайте его в Google Play</string>
+    <string name="chat_proof_play_hint">Play откроется с кнопкой камеры сверху</string>
+    <string name="chat_proof_gallery">Выбрать из галереи</string>
+    <string name="chat_proof_yours">Скриншот вашего отзыва</string>
+    <string name="chat_open_screenshot">Открыть скриншот</string>
+    <string name="chat_proof_remove">Убрать скриншот</string>
+    <string name="chat_proof_gallery_chip">Галерея</string>
+    <string name="chat_proof_replace">Заменить из галереи</string>
+    <string name="chat_proof_retake">Переснять</string>
+    <string name="chat_proof_retake_play">Переснять в Play</string>
+
+    <!-- The developer, who stays unnamed. -->
+    <string name="chat_thread_developer">Разработчик</string>
+    <plurals name="chat_thread_characters">
+        <item quantity="one">%1$d символ</item>
+        <item quantity="few">%1$d символа</item>
+        <item quantity="many">%1$d символов</item>
+        <item quantity="other">%1$d символов</item>
+    </plurals>
+    <string name="chat_thread_picture_removed">Картинка удалена</string>
+    <string name="chat_thread_more">Подробнее</string>
+
+    <!-- Feedback waiting for you -->
+    <string name="chat_waiting_signin_title">Войдите, чтобы увидеть отзывы</string>
+    <string name="chat_waiting_signin_line">Сюда приходят отзывы о ваших приложениях.</string>
+    <string name="chat_waiting_signin">Войти</string>
+    <string name="chat_waiting_failed">Ожидающее не загрузилось</string>
+    <string name="chat_waiting_empty_title">Проверять нечего</string>
+    <string name="chat_waiting_empty_line">Здесь появятся отзывы о ваших приложениях.</string>
+    <string name="chat_waiting_ask_feedback">Попросить отзывы</string>
+    <string name="chat_waiting_heading">Отзывы о ваших приложениях</string>
+    <string name="chat_waiting_reviewer">Тестировщик</string>
+    <string name="chat_waiting_note_live">%1$s, в проде</string>
+    <string name="chat_waiting_note_test">%1$s, закрытый тест</string>
+    <string name="chat_waiting_note_live_time">%1$s, в проде, %2$s</string>
+    <string name="chat_waiting_note_test_time">%1$s, закрытый тест, %2$s</string>
+    <string name="chat_waiting_for_you">Ждёт вас</string>
+
+    <!-- One review\'s page. -->
+    <string name="chat_waiting_load_failed">Не удалось загрузить</string>
+    <string name="chat_waiting_ask_again_title">Попросить новый скриншот?</string>
+    <string name="chat_waiting_ask_again_body">Срок, чтобы снова показать отзыв в Play: %1$s. До тех пор удерживается %2$s. Попросить можно один раз.</string>
+    <plurals name="chat_waiting_hours">
+        <item quantity="one">%1$d час</item>
+        <item quantity="few">%1$d часа</item>
+        <item quantity="many">%1$d часов</item>
+        <item quantity="other">%1$d часов</item>
+    </plurals>
+    <string name="chat_waiting_ask">Попросить</string>
+    <string name="chat_waiting_accept_title">Всё-таки принять?</string>
+    <string name="chat_waiting_accept">Принять и оплатить</string>
+
+    <!-- Popup lines at the bottom of the screen, used across the app. -->
+    <string name="chat_snack_offline">Не удалось связаться с TestTrack. Проверьте интернет.</string>
+    <string name="chat_snack_picture_unreadable">Не удалось открыть картинку. Выберите другую.</string>
+    <string name="chat_snack_dismiss">Закрыть</string>
+</resources>

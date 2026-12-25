@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TestTrack</string>
+    <string name="dock_wait">Patientez</string>
+    <string name="dock_open_it">Ouvrez-la</string>
+    <string name="dock_next">App suivante</string>
+    <string name="dock_finish">Terminer</string>
+    <string name="dock_back">Revenir à TestTrack</string>
+    <string name="dock_play">Reprendre</string>
+    <string name="dock_pause">Pause</string>
+    <string name="dock_cancel_run">Annuler le tour</string>
+    <string name="dock_counted">Compté</string>
+    <string name="dock_has_sign_in">Avec connexion</string>
+    <string name="dock_make_smaller">Réduire</string>
+    <string name="dock_away">Ailleurs</string>
+    <string name="dock_come_back">Revenez</string>
+    <string name="dock_come_back_to">Revenez sur %1$s</string>
+    <plurals name="crew_missing_installs">
+        <item quantity="one">%1$d app n\'est pas encore sur votre téléphone</item>
+        <item quantity="many">%1$d apps ne sont pas encore sur votre téléphone</item>
+        <item quantity="other">%1$d apps ne sont pas encore sur votre téléphone</item>
+    </plurals>
+    <string name="crew_install">Installer</string>
+    <string name="crew_show_all">Tout afficher (%1$d)</string>
+    <string name="crew_show_fewer">Afficher moins</string>
+    <string name="crew_install_to_open_all">Installez-en %1$d pour tout ouvrir</string>
+    <plurals name="crew_open_all_locked">
+        <item quantity="one">Installez-la pour utiliser Tout ouvrir. Ça bloque ? Signalez-la.</item>
+        <item quantity="many">Installez-les pour utiliser Tout ouvrir. Ça bloque ? Signalez-la.</item>
+        <item quantity="other">Installez-les pour utiliser Tout ouvrir. Ça bloque ? Signalez-la.</item>
+    </plurals>
+    <plurals name="crew_open_all_locked_volunteer">
+        <item quantity="one">Installez-la pour utiliser Tout ouvrir. Les autres apps s\'ouvrent une par une.</item>
+        <item quantity="many">Installez-les pour utiliser Tout ouvrir. Les autres apps s\'ouvrent une par une.</item>
+        <item quantity="other">Installez-les pour utiliser Tout ouvrir. Les autres apps s\'ouvrent une par une.</item>
+    </plurals>
+    <string name="crew_install_these">À installer</string>
+    <string name="crew_not_installed">%1$d encore à installer</string>
+    <string name="crew_install_from_play">%1$d à installer depuis Play</string>
+    <string name="volunteer_load_failed">Équipes non chargées</string>
+    <string name="volunteer_load_failed_body">Vérifiez votre connexion et réessayez</string>
+    <string name="volunteer_retry">Réessayer</string>
+    <string name="volunteer_none_body">Aucune équipe n\'a de place libre pour l\'instant. Revenez plus tard.</string>
+</resources>

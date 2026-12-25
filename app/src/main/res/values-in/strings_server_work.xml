@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the server says about feedback requests, private testers, reports, reviews, seats,
+     pictures and volunteers: error snacks and lines on cards. Keys start with srv_. -->
+<resources>
+
+    <!-- ===== Feedback requests (Circle). ===== -->
+    <string name="srv_post_gone">Postingan itu sudah tidak ada.</string>
+    <string name="srv_post_full_of_reviews">Postingan itu sudah dapat review sebanyak yang diminta.</string>
+    <string name="srv_post_paused_unlisted">Tester tidak bisa install yang ini, jadi dijeda sampai developer memperbaikinya.</string>
+    <string name="srv_post_you_reported_wait">Kamu melaporkan yang ini tidak bisa di-install, jadi menunggu sampai developer memperbaiki dan menampilkannya lagi.</string>
+    <string name="srv_post_not_yours">Itu bukan postingan kamu.</string>
+    <string name="srv_post_question_too_long">Pertanyaan feedback maksimal 200 karakter.</string>
+    <string name="srv_post_which_app">Aplikasi yang mana? Kami butuh nama paketnya untuk mengecek sudah ada yang install.</string>
+    <string name="srv_post_already_closed">Yang itu sudah ditutup.</string>
+    <string name="srv_post_request_already_open">Aplikasi itu masih punya permintaan feedback terbuka. Selesaikan atau tutup dulu.</string>
+    <string name="srv_post_request_id_reused">ID permintaan itu sudah dipakai permintaan feedback lain.</string>
+    <string name="srv_post_choose_feedback_kind">Pilih bintang, feedback tertulis, atau feedback detail.</string>
+    <string name="srv_post_ready_needs_detailed">Teks siap pakai hanya untuk feedback detail.</string>
+    <string name="srv_post_ready_must_differ">Tiap teks siap pakai harus berbeda.</string>
+    <string name="srv_post_already_on_feed">Yang itu sudah ada di feed.</string>
+    <string name="srv_post_request_closed">Permintaan itu sudah ditutup.</string>
+    <string name="srv_post_nothing_to_fix">Tidak ada yang perlu diperbaiki di sini.</string>
+    <plurals name="srv_post_reward_range">
+        <item quantity="other">Bayaran satu review harus antara %1$d dan %2$d tix.</item>
+    </plurals>
+    <plurals name="srv_post_reviews_range">
+        <item quantity="other">Pilih antara %1$d dan %2$d review.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_stars">
+        <item quantity="other">Rating bintang minimal %1$d tix per review.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_written">
+        <item quantity="other">Feedback tertulis minimal %1$d tix per review.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_detailed">
+        <item quantity="other">Feedback detail minimal %1$d tix per review.</item>
+    </plurals>
+    <string name="srv_post_ready_too_many">Tulis maksimal %1$d, satu untuk tiap review.</string>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <string name="srv_post_ready_repeats">Teks siap pakai %1$d berulang-ulang. Tulis seperti ulasan sungguhan.</string>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <plurals name="srv_post_ready_too_short">
+        <item quantity="other">Teks siap pakai %1$d butuh minimal %2$d karakter.</item>
+    </plurals>
+    <!-- %1$d is the number of one of the ready-written reviews. -->
+    <plurals name="srv_post_ready_too_long">
+        <item quantity="other">Teks siap pakai %1$d maksimal %2$d karakter.</item>
+    </plurals>
+
+    <!-- ===== Private testers. ===== -->
+    <string name="srv_private_owner_only">Hanya pemilik aplikasi yang bisa mengundang tester.</string>
+    <string name="srv_private_run_not_begun">Test belum mulai. Tester bisa diundang setelah test jalan.</string>
+    <string name="srv_private_no_account">Tidak ada akun TestTrack dengan email itu.</string>
+    <string name="srv_private_own_account">Itu akun kamu sendiri.</string>
+    <string name="srv_private_already_testing">Orang itu sudah jadi tester di crew ini.</string>
+    <string name="srv_private_declined_before">Dia sudah menolak, jadi tidak bisa diundang lagi di masa test ini.</string>
+    <string name="srv_private_no_ask">Undangan itu tidak ada.</string>
+    <string name="srv_private_remove_asker_only">Hanya pengundangnya yang bisa mengeluarkan.</string>
+    <string name="srv_private_ask_over">Undangan itu sudah berakhir.</string>
+    <string name="srv_private_ask_not_yours">Undangan itu bukan untuk kamu jawab.</string>
+    <string name="srv_private_ask_over_app_left">Undangan berakhir: aplikasinya sudah tidak ikut test.</string>
+    <string name="srv_private_already_said_yes">Kamu sudah terima. Pilih berhenti test saja.</string>
+    <string name="srv_private_answer_first">Jawab dulu undangannya: terima atau tolak.</string>
+    <string name="srv_private_visit_not_yours">Undangan itu bukan milik kamu.</string>
+    <string name="srv_private_accept_first">Terima undangannya dulu.</string>
+    <string name="srv_private_results_owner_only">Hanya pemilik aplikasi yang bisa melihat perkembangannya.</string>
+
+    <!-- ===== Why somebody stopped testing privately: a short line under their name. ===== -->
+    <string name="srv_private_end_removed_by_owner">Dikeluarkan pemilik aplikasi.</string>
+    <string name="srv_private_end_left">Berhenti test.</string>
+    <string name="srv_private_end_app_changed_hands">Aplikasinya ganti pemilik.</string>
+    <string name="srv_private_end_crew_over">Crew sudah selesai.</string>
+    <string name="srv_private_end_app_out">Aplikasinya dikeluarkan dari test.</string>
+    <string name="srv_private_end_joined_volunteer">Gabung ke crew sebagai volunteer.</string>
+    <string name="srv_private_end_account_deleted">Akunnya dihapus.</string>
+    <string name="srv_private_end_owner_left">Pemilik aplikasi keluar dari TestTrack.</string>
+
+    <!-- ===== Why an app or a volunteer was taken out: a short line on their card. ===== -->
+    <string name="srv_reason_account_deleted">Akun dihapus</string>
+    <string name="srv_reason_seat_removed">Dikeluarkan tim TestTrack.</string>
+    <!-- The team's answer to an appeal, where it wrote nothing of its own. -->
+    <string name="srv_reason_appeal_refused">Tim TestTrack sudah mengecek dan aplikasinya tidak masuk lagi.</string>
+    <string name="srv_reason_volunteer_removed">Ini keputusan tim.</string>
+
+    <!-- ===== Reporting an app. ===== -->
+    <string name="srv_report_pick_reason">Pilih salah satu alasan yang disediakan aplikasi.</string>
+    <string name="srv_report_own_app">Tidak bisa melaporkan aplikasi sendiri.</string>
+    <string name="srv_report_say_what_developer">Jelaskan masalahnya dalam satu kalimat yang bisa ditindaklanjuti developer.</string>
+    <string name="srv_report_already">Yang ini sudah kamu laporkan.</string>
+    <string name="srv_report_already_twice">Yang ini sudah kamu laporkan dua kali.</string>
+    <string name="srv_report_only_while_reviewing">Aplikasi hanya bisa dilaporkan saat sedang kamu review. Ambil dulu, lalu laporkan kalau tidak bisa di-install.</string>
+    <string name="srv_report_night_over">Laporan itu untuk hari yang sudah lewat, jadi tetap.</string>
+    <string name="srv_report_nobody_own_app">Aplikasi sendiri tidak bisa dilaporkan.</string>
+    <string name="srv_report_crew_finished">Crew itu sudah selesai, jadi laporannya tetap.</string>
+    <string name="srv_report_none_to_withdraw">Tidak ada laporan kamu untuk aplikasi itu yang bisa dicabut.</string>
+    <string name="srv_report_app_left_stays">Aplikasi itu sudah tidak di crew, jadi laporannya tetap.</string>
+    <string name="srv_report_near_midnight">Terlalu dekat tengah malam. Coba lagi setelah hari ini dihitung.</string>
+    <string name="srv_report_whole_run">Laporan itu berlaku untuk seluruh masa test, jadi tetap.</string>
+    <string name="srv_report_your_nights_done_stays">Hari test kamu di crew ini sudah selesai, jadi laporannya tetap.</string>
+    <string name="srv_report_night_counted_stays">Hari itu sudah dihitung, jadi laporannya tetap.</string>
+    <string name="srv_report_installed_report_at_night">Menurut jawaban kamu, aplikasinya berhasil di-install. Kalau error setelah test mulai, laporkan di hari itu.</string>
+    <string name="srv_report_already_that_one">Yang itu sudah kamu laporkan.</string>
+    <string name="srv_report_already_again_at_night">Yang itu sudah kamu laporkan. Kalau masih error setelah test mulai, laporkan di hari itu.</string>
+    <string name="srv_report_your_nights_done">Hari test kamu di crew ini sudah selesai.</string>
+    <string name="srv_report_already_tonight">Yang itu sudah kamu laporkan hari ini.</string>
+    <string name="srv_report_members_only">Hanya anggota crew yang bisa melaporkan aplikasinya.</string>
+    <string name="srv_report_after_first_night">Bisa dilaporkan setelah hari pertama kamu mulai.</string>
+    <string name="srv_report_night_counted">Hari itu sudah dihitung.</string>
+    <plurals name="srv_report_note_too_long">
+        <item quantity="other">Catatan maksimal %1$d karakter.</item>
+    </plurals>
+
+    <!-- ===== Any request. ===== -->
+    <string name="srv_request_check_input">Cek lagi data yang kamu isi.</string>
+    <string name="srv_request_too_large">Permintaan itu terlalu besar.</string>
+
+    <!-- ===== Reviewing an app. ===== -->
+    <string name="srv_review_not_found">Review itu tidak ada.</string>
+    <string name="srv_review_own_app">Tidak bisa mereview aplikasi sendiri.</string>
+    <string name="srv_review_update_for_written">Yang ini minta feedback tertulis. Update TestTrack untuk mengambilnya.</string>
+    <string name="srv_review_phone_unknown">HP ini tidak bisa diidentifikasi, jadi review dari sini tidak bisa dihitung.</string>
+    <string name="srv_review_phone_already">HP ini sudah pernah mereview aplikasi itu.</string>
+    <string name="srv_review_already_earlier">Aplikasi ini sudah kamu review di permintaan sebelumnya.</string>
+    <string name="srv_review_phone_owns_app">Aplikasi itu milik pemilik HP ini.</string>
+    <string name="srv_review_full_right_now">Sedang penuh. Kuota bisa terbuka dalam sejam, jadi coba lagi nanti.</string>
+    <string name="srv_review_started_twice">Kamu sudah dua kali mulai tanpa install. Coba lagi besok, atau pilih aplikasi lain.</string>
+    <string name="srv_review_ended_before_install">Review ini berakhir sebelum di-install. Mulai lagi dari Circle.</string>
+    <string name="srv_review_step_behind">Langkah itu sudah kamu lewati.</string>
+    <string name="srv_review_last_slot_taken">Orang lain mengambil kuota terakhir sebelum install kamu tercatat. Pilih aplikasi lain. Yang ini hilang sendiri dari daftar.</string>
+    <string name="srv_review_already_taken">Yang ini sudah kamu ambil.</string>
+    <string name="srv_review_join_group_first">Gabung grup tester dulu. Closed test hanya bisa di-install anggotanya.</string>
+    <string name="srv_review_every_slot_taken">Semua kuota di sini sudah diambil.</string>
+    <string name="srv_review_not_yours">Review itu bukan milik kamu.</string>
+    <string name="srv_review_nothing_to_answer">Tidak ada yang perlu dijawab di sini.</string>
+    <string name="srv_review_answered_once">Kamu sudah menjawab. Hanya bisa sekali.</string>
+    <string name="srv_review_team_decided">Tim TestTrack sudah memutuskan yang itu.</string>
+    <string name="srv_review_answer_time_over">Waktu untuk menjawab sudah habis.</string>
+    <string name="srv_review_answer_empty">Tulis jawaban, tambah screenshot, atau keduanya.</string>
+    <string name="srv_review_reviewer_gone">Reviewer itu sudah tidak ada.</string>
+    <string name="srv_review_install_first">Install dulu.</string>
+    <string name="srv_review_with_developer">Review itu sudah di tangan developer.</string>
+    <string name="srv_review_with_owner">Yang itu sudah di tangan pemilik.</string>
+    <string name="srv_review_gone">Review itu sudah tidak ada.</string>
+    <string name="srv_review_private_feedback_for_all">Feedback pribadi tersedia untuk semua tester. Kirim lewat Google Play.</string>
+    <string name="srv_review_text_repeats">Teks itu berulang-ulang. Tempel feedback yang kamu kirim di Google Play.</string>
+    <string name="srv_review_not_waiting_on_you">Review itu tidak sedang menunggu kamu.</string>
+    <string name="srv_review_reject_say_what">Jelaskan apa yang salah. Tim TestTrack akan membacanya.</string>
+    <string name="srv_review_recheck_once">Kamu sudah pernah minta screenshot baru. Sekarang setujui atau tolak.</string>
+    <string name="srv_review_no_review_box">Play tidak menampilkan kolom ulasan, jadi tidak ada di Play. Setujui atau tolak.</string>
+    <string name="srv_review_recheck_not_waiting">Tidak ada yang menunggu screenshot baru untuk yang itu.</string>
+    <string name="srv_review_recheck_time_over">Waktu untuk screenshot baru sudah habis.</string>
+    <string name="srv_review_recheck_take_new">Ambil screenshot baru ulasan kamu di Google Play, seperti kondisinya sekarang.</string>
+    <string name="srv_review_update_asked_instead">Developer minta screenshot baru. Kirim dari halaman review.</string>
+    <string name="srv_review_developer_answered">Developer sudah menjawab yang ini.</string>
+    <string name="srv_review_update_already">Kamu sudah mengirim pembaruan.</string>
+    <string name="srv_review_recheck_already_sent">Kamu sudah mengirim screenshot baru saat developer memintanya.</string>
+    <string name="srv_review_screenshot_same">Ambil screenshot baru. Yang ini sama dengan sebelumnya.</string>
+    <plurals name="srv_review_too_many_holds">
+        <item quantity="other">Ada %1$d aplikasi yang menunggu di-install. Install salah satu dulu, baru mulai yang lain.</item>
+    </plurals>
+    <string name="srv_review_request_closed">Developer menutup permintaan ini sebelum kamu install. Pilih aplikasi lain.</string>
+    <plurals name="srv_review_use_first">
+        <item quantity="other">Pakai aplikasinya %1$d menit dulu.</item>
+    </plurals>
+    <!-- %1$s is hours ("48 hours"), %2$s minutes ("5 minutes"), %3$d the same minutes as a bare number. -->
+    <string name="srv_review_come_back">Kembali %1$s setelah %2$s pertama, lalu pakai %3$d menit lagi.</string>
+    <!-- %1$s is hours ("48 hours"), %2$s minutes ("5 minutes"). -->
+    <string name="srv_review_opens_after">Ulasan baru bisa ditulis %1$s setelah %2$s pertama.</string>
+    <string name="srv_review_use_another_day">Pakai aplikasinya lagi di hari lain dulu.</string>
+    <plurals name="srv_review_spend_minutes">
+        <item quantity="other">Pakai aplikasinya %1$d menit dulu.</item>
+    </plurals>
+    <string name="srv_review_add_screenshot_review">Tambahkan screenshot ulasan kamu di Google Play.</string>
+    <string name="srv_review_add_screenshot_feedback">Tambahkan screenshot feedback kamu di Google Play.</string>
+    <plurals name="srv_review_text_too_short">
+        <item quantity="other">Tempel feedback yang kamu kirim di Google Play. Minimal %1$d karakter, ini baru %2$d.</item>
+    </plurals>
+    <plurals name="srv_review_refuse_short_tix">
+        <item quantity="other">Menolak menahan %1$d tix sampai selesai, dan kamu punya %2$d.</item>
+    </plurals>
+    <plurals name="srv_review_recheck_short_tix">
+        <item quantity="other">Meminta screenshot baru menahan %1$d tix, dan kamu punya %2$d.</item>
+    </plurals>
+
+    <!-- ===== Why a review was not paid, shown with the review. ===== -->
+    <string name="srv_review_not_found_on_play">Tidak ditemukan di Google Play, dan screenshot baru tidak masuk tepat waktu.</string>
+
+    <!-- ===== Taking a seat in a crew. ===== -->
+    <string name="srv_seat_confirm_boxes">Konfirmasi bahwa aplikasi tersedia di semua negara dan tidak dibatasi untuk perangkat tertentu.</string>
+    <string name="srv_seat_appeal_run_over">Masa test crew itu sudah selesai, jadi tidak ada yang bisa diikuti lagi.</string>
+    <string name="srv_seat_not_out_of_run">Aplikasi itu tidak keluar dari test.</string>
+    <string name="srv_seat_appeal_owner_only">Hanya pemilik aplikasi yang bisa minta dikembalikan.</string>
+    <string name="srv_seat_appeal_say_what">Ceritakan apa yang terjadi, supaya tim bisa memutuskan.</string>
+    <string name="srv_seat_appeal_already">Kamu sudah minta aplikasi ini dikembalikan.</string>
+    <string name="srv_seat_app_moving">Aplikasi itu sedang dipindah ke akun lain, jadi tidak bisa masuk crew.</string>
+    <string name="srv_seat_not_found">Tempat itu tidak ada.</string>
+    <string name="srv_seat_not_yours">Tempat itu bukan milik kamu.</string>
+    <string name="srv_seat_moved_crew">Tempat itu pindah ke crew lain. Cek lagi tempat kamu.</string>
+    <string name="srv_seat_already_out">Tempat itu sudah keluar dari crew.</string>
+    <string name="srv_seat_crew_full_admin_only">Crew itu sudah penuh dan test-nya sudah diatur. Keluar sekarang membuat 14 orang kehilangan dua minggu mereka, jadi harus lewat admin.</string>
+    <string name="srv_seat_phone_unknown">HP ini tidak bisa diidentifikasi, jadi tidak bisa gabung crew.</string>
+    <string name="srv_seat_same_phone">HP ini sudah punya tempat di crew itu. Satu aplikasi per HP per crew.</string>
+    <string name="srv_seat_app_moved_refresh">Aplikasi itu pindah ke crew lain. Muat ulang, lalu coba lagi.</string>
+    <string name="srv_seat_app_left_crew">Aplikasi itu sudah tidak di crew.</string>
+    <string name="srv_seat_waiting_on_answers">Yang itu sedang menunggu jawaban anggota. Jawab apakah bisa di-install.</string>
+    <string name="srv_seat_app_not_in_crew">Aplikasi itu tidak ada di crew.</string>
+    <string name="srv_seat_live_app_feedback">Aplikasi itu sudah rilis di Play, sedangkan crew dibuat untuk melewati closed test Play. Minta feedback saja untuk aplikasi itu.</string>
+    <string name="srv_seat_app_already_in_crew">Aplikasi itu sudah di crew. Satu aplikasi hanya bisa di satu crew sekaligus. Kalau tidak, dua minggu yang sama di-test dua kali tapi dihitung sekali.</string>
+    <string name="srv_seat_app_in_crew_other_account">Aplikasi itu sudah di crew di akun lain. Kalau itu milik kamu, hubungi tim bantuan.</string>
+    <string name="srv_seat_app_public_feedback">Aplikasi itu sudah publik di Play, sedangkan crew dibuat untuk melewati closed test Play. Minta feedback saja untuk aplikasi itu.</string>
+    <string name="srv_seat_appeal_waiting">Kamu sudah minta %1$s dikembalikan ke %2$s. Kamu bisa gabung crew baru setelah tim menjawab.</string>
+    <string name="srv_seat_appeal_waiting_unnamed">Kamu sudah minta aplikasi kamu dikembalikan ke crew-nya. Kamu bisa gabung crew baru setelah tim menjawab.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_app">Kamu sudah minta aplikasi kamu dikembalikan ke %1$s. Kamu bisa gabung crew baru setelah tim menjawab.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_crew">Kamu sudah minta %1$s dikembalikan ke crew-nya. Kamu bisa gabung crew baru setelah tim menjawab.</string>
+    <string name="srv_seat_appeal_app_moved">Aplikasi ini pindah ke akun lain, jadi tidak bisa kembali ke %1$s.</string>
+    <string name="srv_seat_appeal_app_elsewhere">Aplikasi ini sekarang di %1$s, jadi tidak bisa kembali ke %2$s.</string>
+    <string name="srv_seat_appeal_app_elsewhere_unnamed">Aplikasi ini sekarang di crew lain, jadi tidak bisa kembali ke %1$s.</string>
+    <plurals name="srv_seat_short_tix">
+        <item quantity="other">Gabung crew butuh %1$d tix dan kamu punya %2$d. Review aplikasi developer lain di Circle untuk menambah tix.</item>
+    </plurals>
+    <string name="srv_seat_not_visible">Play belum menampilkan aplikasi ini ke grup tester kami. Tambahkan %1$s sebagai tester di track tertutup dan luncurkan rilis, lalu coba lagi.</string>
+    <string name="srv_seat_already_waiting">Sudah ada aplikasi kamu yang menunggu di %1$s. Gabung crew berikutnya setelah crew itu penuh.</string>
+    <string name="srv_seat_already_waiting_unnamed">Sudah ada aplikasi kamu yang menunggu di crew. Gabung crew berikutnya setelah crew itu penuh.</string>
+
+    <!-- ===== Why an app was taken out of a crew: a short line on the owner's card. ===== -->
+    <!-- Both are night numbers: %1$d the night before, %2$d the night itself. -->
+    <string name="srv_seat_out_missed_days">Bolong di hari ke-%1$d dan ke-%2$d.</string>
+    <string name="srv_seat_out_two_reports">Dua anggota tidak bisa install.</string>
+    <string name="srv_seat_out_not_checked">Crew mulai sebelum Play sempat dicek.</string>
+    <string name="srv_seat_out_app_deleted">Aplikasi dihapus</string>
+    <string name="srv_seat_out_crew_cancelled">Crew dibatalkan</string>
+    <string name="srv_seat_out_handed">Dipindah ke akun lain oleh tim TestTrack</string>
+
+    <!-- ===== Tix, the app's own credit. The word stays "tix". ===== -->
+    <plurals name="srv_tix_not_enough">
+        <item quantity="other">Biayanya %1$d tix dan kamu punya %2$d.</item>
+    </plurals>
+
+    <!-- ===== Sending a picture. ===== -->
+    <string name="srv_upload_too_large">Gambar itu terlalu besar.</string>
+    <string name="srv_upload_icon_unreadable">Gambar itu tidak bisa dipakai. Coba yang lain.</string>
+    <string name="srv_upload_photo_unreadable">Foto itu tidak bisa dipakai. Coba yang lain.</string>
+    <string name="srv_upload_image_on_another_review">Gambar itu sudah dipakai di review lain.</string>
+    <string name="srv_upload_unreadable_picture">Gambar itu tidak bisa dibaca. Kirim JPEG, PNG, atau WebP.</string>
+    <string name="srv_upload_review_not_yours">Gambar untuk review dikirim oleh reviewer, atau pemilik yang menilainya.</string>
+    <string name="srv_upload_unknown_kind">Jenis gambar itu tidak kami simpan.</string>
+    <string name="srv_upload_wrong_format">Kirim gambar JPEG, PNG, atau WebP.</string>
+    <string name="srv_upload_empty">Gambar itu kosong.</string>
+    <string name="srv_upload_storage_full">Kami belum bisa menyimpan gambar baru sekarang. Gambar kamu akan dikirim lagi nanti.</string>
+    <string name="srv_upload_id_taken">ID gambar itu sudah dipakai. Kirim dengan ID baru.</string>
+    <string name="srv_upload_too_many_waiting">Banyak gambar kamu yang masih menunggu. Selesaikan dulu sebelum mengirim lagi.</string>
+    <string name="srv_upload_daily_limit">Kamu sudah mengirim banyak gambar hari ini. Coba lagi besok.</string>
+    <string name="srv_upload_say_which_app">Sebutkan gambar itu dari aplikasi mana.</string>
+    <string name="srv_upload_crew_ended">Crew itu sudah lama selesai, jadi tidak menerima screenshot lagi.</string>
+    <string name="srv_upload_not_arrived">Gambar itu belum sampai ke kami. Kirim lagi.</string>
+    <string name="srv_upload_choose_own">Pilih gambar yang kamu kirim sendiri.</string>
+    <string name="srv_upload_other_purpose">Gambar itu dikirim untuk hal lain.</string>
+    <string name="srv_upload_other_crew">Screenshot itu diambil di crew lain.</string>
+    <string name="srv_upload_no_file">File itu tidak ada.</string>
+    <string name="srv_upload_file_gone">File itu sudah tidak ada di penyimpanan.</string>
+    <string name="srv_upload_file_not_yours">File itu tidak boleh kamu lihat.</string>
+    <string name="srv_upload_members_only_see">Hanya anggota crew yang bisa melihat screenshot-nya.</string>
+    <string name="srv_upload_pictures_gone">Crew itu sudah lama selesai, jadi screenshot-nya sudah dihapus.</string>
+    <string name="srv_upload_night_no_picture">Hari itu tidak bisa ditambahi screenshot.</string>
+    <string name="srv_upload_open_app_first">Buka aplikasinya dulu. Screenshot-nya ikut dengan kunjungan itu.</string>
+    <string name="srv_upload_picture_already_attached">Gambar itu sudah dipakai untuk hal lain.</string>
+
+    <!-- ===== Volunteering in a crew. ===== -->
+    <string name="srv_volunteer_phone_unknown">HP ini tidak bisa diidentifikasi, jadi tidak bisa jadi volunteer.</string>
+    <string name="srv_volunteer_not_started">Crew itu belum mulai. Volunteer bisa gabung setelah hari pertama dimulai.</string>
+    <string name="srv_volunteer_too_late">Crew itu sudah di hari terakhir, jadi sudah terlambat untuk gabung.</string>
+    <string name="srv_volunteer_has_seat">Kamu sudah punya tempat di crew ini dengan aplikasi sendiri, jadi tidak bisa jadi volunteer di sini.</string>
+    <string name="srv_volunteer_same_phone">HP ini sudah punya tempat di crew itu. Satu per HP per crew.</string>
+    <string name="srv_volunteer_no_room">Crew itu sekarang tidak punya tempat kosong.</string>
+    <string name="srv_volunteer_no_place">Tempat volunteer itu tidak ada.</string>
+    <string name="srv_volunteer_not_active">Kamu sudah tidak jadi volunteer di crew itu.</string>
+    <string name="srv_volunteer_just_joined_this">Kamu atau HP ini baru saja gabung crew ini sebagai volunteer.</string>
+    <string name="srv_volunteer_just_joined_another">Kamu atau HP ini baru saja gabung crew lain sebagai volunteer.</string>
+    <string name="srv_volunteer_already_in_crew">Kamu sudah jadi volunteer di crew ini.</string>
+    <string name="srv_volunteer_gone_left">Kamu sudah keluar dari crew ini, jadi tidak bisa jadi volunteer di sini lagi.</string>
+    <string name="srv_volunteer_gone_out">Kamu pernah dikeluarkan dari crew ini, jadi tidak bisa jadi volunteer di sini lagi.</string>
+    <string name="srv_volunteer_gone_released">Tempat kamu di crew ini sudah ditutup, jadi tidak bisa diambil lagi.</string>
+    <string name="srv_volunteer_gone_removed">Tim mengeluarkan kamu dari crew ini, jadi tidak bisa kembali.</string>
+    <string name="srv_volunteer_gone_done">Kamu sudah pernah jadi volunteer di crew ini.</string>
+    <string name="srv_volunteer_already_other">Kamu sudah jadi volunteer di %1$s. Selesaikan atau keluar dari crew itu dulu.</string>
+    <string name="srv_volunteer_already_other_unnamed">Kamu sudah jadi volunteer di crew lain. Selesaikan atau keluar dari crew itu dulu.</string>
+    <string name="srv_volunteer_already_one_unnamed">Kamu sudah jadi volunteer di sebuah crew. Selesaikan atau keluar dari crew itu dulu.</string>
+    <plurals name="srv_volunteer_account_full">
+        <item quantity="other">Maksimal jadi volunteer di %1$d crew sekaligus. Selesaikan atau keluar dari salah satu dulu.</item>
+    </plurals>
+    <plurals name="srv_volunteer_phone_full">
+        <item quantity="other">HP ini sudah jadi volunteer di %1$d crew. Selesaikan atau keluar dari salah satu dulu.</item>
+    </plurals>
+
+    <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
+    <string name="srv_volunteer_end_app_back">Ada aplikasi yang masuk lagi ke test.</string>
+    <string name="srv_volunteer_end_missed_night">Bolong di hari ke-%1$d.</string>
+</resources>

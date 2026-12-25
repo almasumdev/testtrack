@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Under a notification heading that counts the messages -->
+    <string name="srv_push_chat_named_line">%1$s: %2$s</string>
+
+    <!-- ===== Crew chat. -->
+    <string name="srv_push_chat_warning_title">Замечание по чату команды</string>
+    <string name="srv_push_chat_warning_body">Одно из ваших сообщений (%1$s) нарушило правила чата. Соблюдайте их, иначе писать могут запретить.</string>
+    <string name="srv_push_chat_mention_title">%2$s: %1$s упоминает вас</string>
+    <string name="srv_push_chat_mention_title_developer">%1$s: вас упоминает разработчик</string>
+    <string name="srv_push_chat_mention_title_deleted">%1$s: вас упоминает удалённый аккаунт</string>
+    <string name="srv_push_chat_picture_body">%1$s: картинка</string>
+    <string name="srv_push_chat_picture_body_developer">Разработчик: картинка</string>
+    <string name="srv_push_chat_picture_body_deleted">Удалённый аккаунт: картинка</string>
+    <plurals name="srv_push_chat_many_picture_body">
+        <item quantity="one">%1$d новое сообщение. %2$s: картинка</item>
+        <item quantity="few">%1$d новых сообщения. %2$s: картинка</item>
+        <item quantity="many">%1$d новых сообщений. %2$s: картинка</item>
+        <item quantity="other">%1$d новых сообщений. %2$s: картинка</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_developer">
+        <item quantity="one">%1$d новое сообщение. Разработчик: картинка</item>
+        <item quantity="few">%1$d новых сообщения. Разработчик: картинка</item>
+        <item quantity="many">%1$d новых сообщений. Разработчик: картинка</item>
+        <item quantity="other">%1$d новых сообщений. Разработчик: картинка</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_deleted">
+        <item quantity="one">%1$d новое сообщение. Удалённый аккаунт: картинка</item>
+        <item quantity="few">%1$d новых сообщения. Удалённый аккаунт: картинка</item>
+        <item quantity="many">%1$d новых сообщений. Удалённый аккаунт: картинка</item>
+        <item quantity="other">%1$d новых сообщений. Удалённый аккаунт: картинка</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body">
+        <item quantity="one">%1$d новое сообщение. %2$s: %3$s</item>
+        <item quantity="few">%1$d новых сообщения. %2$s: %3$s</item>
+        <item quantity="many">%1$d новых сообщений. %2$s: %3$s</item>
+        <item quantity="other">%1$d новых сообщений. %2$s: %3$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_developer">
+        <item quantity="one">%1$d новое сообщение. Разработчик: %2$s</item>
+        <item quantity="few">%1$d новых сообщения. Разработчик: %2$s</item>
+        <item quantity="many">%1$d новых сообщений. Разработчик: %2$s</item>
+        <item quantity="other">%1$d новых сообщений. Разработчик: %2$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_deleted">
+        <item quantity="one">%1$d новое сообщение. Удалённый аккаунт: %2$s</item>
+        <item quantity="few">%1$d новых сообщения. Удалённый аккаунт: %2$s</item>
+        <item quantity="many">%1$d новых сообщений. Удалённый аккаунт: %2$s</item>
+        <item quantity="other">%1$d новых сообщений. Удалённый аккаунт: %2$s</item>
+    </plurals>
+
+    <!-- ===== The team took down or put back an app or a request. -->
+    <string name="srv_push_relisted_title">%1$s снова в ленте</string>
+    <string name="srv_push_relisted_body">Поддержка TestTrack вернула приложение. Тестировщики снова могут его брать.</string>
+    <string name="srv_push_app_taken_off_title">%1$s: убрано из TestTrack</string>
+    <string name="srv_push_app_taken_off_body">Поддержка TestTrack удалила его из «Приложений».</string>
+    <plurals name="srv_push_app_taken_off_refunded_body">
+        <item quantity="one">Поддержка TestTrack удалила его из «Приложений». Вам вернулся %1$d tix.</item>
+        <item quantity="few">Поддержка TestTrack удалила его из «Приложений». Вам вернулись %1$d tix.</item>
+        <item quantity="many">Поддержка TestTrack удалила его из «Приложений». Вам вернулось %1$d tix.</item>
+        <item quantity="other">Поддержка TestTrack удалила его из «Приложений». Вам вернулось %1$d tix.</item>
+    </plurals>
+    <string name="srv_push_app_back_title">%1$s снова в «Приложениях»</string>
+    <string name="srv_push_app_back_body">Поддержка TestTrack вернула его.</string>
+    <string name="srv_push_app_removed_title">%1$s: удалено из «Приложений»</string>
+    <string name="srv_push_app_removed_body">Поддержка TestTrack удалила его насовсем.</string>
+    <string name="srv_push_request_down_title">%1$s: ваш запрос снят</string>
+    <string name="srv_push_request_down_body">Поддержка TestTrack убрала его из Circle.</string>
+    <plurals name="srv_push_request_down_refunded_body">
+        <item quantity="one">Поддержка TestTrack убрала его из Circle. Вам вернулся %1$d неиспользованный tix.</item>
+        <item quantity="few">Поддержка TestTrack убрала его из Circle. Вам вернулись %1$d неиспользованных tix.</item>
+        <item quantity="many">Поддержка TestTrack убрала его из Circle. Вам вернулось %1$d неиспользованных tix.</item>
+        <item quantity="other">Поддержка TestTrack убрала его из Circle. Вам вернулось %1$d неиспользованных tix.</item>
+    </plurals>
+    <string name="srv_push_request_back_title">%1$s: запрос вернули</string>
+    <string name="srv_push_request_back_body">Поддержка TestTrack вернула его. Он остаётся закрытым.</string>
+    <string name="srv_push_request_removed_title">%1$s: запрос удалён</string>
+    <string name="srv_push_request_removed_body">Поддержка TestTrack удалила его насовсем.</string>
+    <plurals name="srv_push_request_removed_refunded_body">
+        <item quantity="one">Поддержка TestTrack удалила его насовсем. Вам вернулся %1$d неиспользованный tix.</item>
+        <item quantity="few">Поддержка TestTrack удалила его насовсем. Вам вернулись %1$d неиспользованных tix.</item>
+        <item quantity="many">Поддержка TestTrack удалила его насовсем. Вам вернулось %1$d неиспользованных tix.</item>
+        <item quantity="other">Поддержка TestTrack удалила его насовсем. Вам вернулось %1$d неиспользованных tix.</item>
+    </plurals>
+
+    <!-- ===== The team changed a crew or a seat. -->
+    <string name="srv_push_crew_cancelled_title">%1$s: отменена</string>
+    <string name="srv_push_crew_cancelled_body">Поддержка TestTrack остановила её, ваше приложение из неё выбыло.</string>
+    <plurals name="srv_push_crew_cancelled_refunded_body">
+        <item quantity="one">Поддержка TestTrack остановила её, ваше приложение из неё выбыло. Вам вернулся %1$d tix за место.</item>
+        <item quantity="few">Поддержка TestTrack остановила её, ваше приложение из неё выбыло. Вам вернулись %1$d tix за место.</item>
+        <item quantity="many">Поддержка TestTrack остановила её, ваше приложение из неё выбыло. Вам вернулось %1$d tix за место.</item>
+        <item quantity="other">Поддержка TestTrack остановила её, ваше приложение из неё выбыло. Вам вернулось %1$d tix за место.</item>
+    </plurals>
+    <string name="srv_push_extended_title">%1$s: круг продлён</string>
+    <plurals name="srv_push_extended_body">
+        <item quantity="one">%1$s: плюс %2$d день. Последний день теперь %3$d.</item>
+        <item quantity="few">%1$s: плюс %2$d дня. Последний день теперь %3$d.</item>
+        <item quantity="many">%1$s: плюс %2$d дней. Последний день теперь %3$d.</item>
+        <item quantity="other">%1$s: плюс %2$d дней. Последний день теперь %3$d.</item>
+    </plurals>
+    <string name="srv_push_seat_in_title">%2$s: приложение %1$s теперь в команде</string>
+    <string name="srv_push_placed_free_body">Поддержка TestTrack добавила приложение. Вам это ничего не стоило.</string>
+    <plurals name="srv_push_placed_charged_body">
+        <item quantity="one">Поддержка TestTrack добавила приложение. Списана цена места, %1$d tix.</item>
+        <item quantity="few">Поддержка TestTrack добавила приложение. Списана цена места, %1$d tix.</item>
+        <item quantity="many">Поддержка TestTrack добавила приложение. Списана цена места, %1$d tix.</item>
+        <item quantity="other">Поддержка TestTrack добавила приложение. Списана цена места, %1$d tix.</item>
+    </plurals>
+    <string name="srv_push_placed_free_running_body">Поддержка TestTrack добавила приложение. Вам это ничего не стоило. Круг уже идёт: ваш первый день %1$d из %2$d, с полуночи по вашему времени. Установите остальные приложения до этого.</string>
+    <plurals name="srv_push_placed_charged_running_body">
+        <item quantity="one">Поддержка TestTrack добавила приложение. Списана цена места, %1$d tix. Круг уже идёт: ваш первый день %2$d из %3$d, с полуночи по вашему времени. Установите остальные приложения до этого.</item>
+        <item quantity="few">Поддержка TestTrack добавила приложение. Списана цена места, %1$d tix. Круг уже идёт: ваш первый день %2$d из %3$d, с полуночи по вашему времени. Установите остальные приложения до этого.</item>
+        <item quantity="many">Поддержка TestTrack добавила приложение. Списана цена места, %1$d tix. Круг уже идёт: ваш первый день %2$d из %3$d, с полуночи по вашему времени. Установите остальные приложения до этого.</item>
+        <item quantity="other">Поддержка TestTrack добавила приложение. Списана цена места, %1$d tix. Круг уже идёт: ваш первый день %2$d из %3$d, с полуночи по вашему времени. Установите остальные приложения до этого.</item>
+    </plurals>
+    <string name="srv_push_moved_title">%1$s: перенос, теперь %2$s</string>
+    <string name="srv_push_moved_same_body">Поддержка TestTrack перенесла приложение. Откуда: %1$s. Больше ничего не изменилось.</string>
+    <string name="srv_push_moved_running_body">Поддержка TestTrack перенесла приложение. Откуда: %1$s. Круг уже идёт: ваш первый день %2$d из %3$d, с полуночи по вашему времени. Установите остальные приложения до этого.</string>
+    <string name="srv_push_moved_kept_running_body">Поддержка TestTrack перенесла приложение. Откуда: %1$s, прошлые дни там сохранены. Круг уже идёт: ваш первый день %2$d из %3$d, с полуночи по вашему времени. Установите остальные приложения до этого.</string>
+    <string name="srv_push_moved_kept_restarts_body">Поддержка TestTrack перенесла приложение. Откуда: %1$s, прошлые дни там сохранены. С этой командой круг начнётся заново.</string>
+    <string name="srv_push_joined_title">%2$s: приложение %1$s теперь в команде</string>
+    <string name="srv_push_joined_body">Поддержка TestTrack добавила его в круг. Установите сегодня: открывать нужно со дня %1$d по вашему времени.</string>
+    <string name="srv_push_volunteer_out_title">%1$s: вы выбыли</string>
+    <string name="srv_push_volunteer_removed_body">Поддержка TestTrack убрала вас из команды. %1$s Полные дни оплачены.</string>
+    <string name="srv_push_volunteer_removed_team_body">Поддержка TestTrack решила убрать вас из команды. Полные дни оплачены.</string>
+
+    <!-- ===== An app moved to another account. -->
+    <string name="srv_push_account_moved_title">%1$s: перенос на другой аккаунт</string>
+    <string name="srv_push_account_moved_body">Поддержка TestTrack перенесла приложение: в ваших «Приложениях» его нет, и открывать для него больше ничего не нужно. Всё сделанное остаётся в вашем архиве.</string>
+    <plurals name="srv_push_account_moved_refunded_body">
+        <item quantity="one">Поддержка TestTrack перенесла приложение: в ваших «Приложениях» его нет, и открывать для него больше ничего не нужно. Всё сделанное остаётся в вашем архиве. Открытый запрос закрыт, вам вернулся %1$d tix.</item>
+        <item quantity="few">Поддержка TestTrack перенесла приложение: в ваших «Приложениях» его нет, и открывать для него больше ничего не нужно. Всё сделанное остаётся в вашем архиве. Открытый запрос закрыт, вам вернулись %1$d tix.</item>
+        <item quantity="many">Поддержка TestTrack перенесла приложение: в ваших «Приложениях» его нет, и открывать для него больше ничего не нужно. Всё сделанное остаётся в вашем архиве. Открытый запрос закрыт, вам вернулось %1$d tix.</item>
+        <item quantity="other">Поддержка TestTrack перенесла приложение: в ваших «Приложениях» его нет, и открывать для него больше ничего не нужно. Всё сделанное остаётся в вашем архиве. Открытый запрос закрыт, вам вернулось %1$d tix.</item>
+    </plurals>
+    <string name="srv_push_yours_now_title">%1$s теперь ваше</string>
+    <string name="srv_push_yours_now_body">Поддержка TestTrack перенесла его на ваш аккаунт.</string>
+    <string name="srv_push_yours_now_crew_body">Поддержка TestTrack перенесла его на ваш аккаунт. У него есть место (%1$s), установите остальные приложения команды.</string>
+    <string name="srv_push_yours_now_running_body">Поддержка TestTrack перенесла его на ваш аккаунт. Открывайте приложения команды с сегодняшнего дня. Сегодня в минус не пойдёт, а с завтрашнего дня как обычно, каждый день.</string>
+    <string name="srv_push_yours_now_crew_running_body">Поддержка TestTrack перенесла его на ваш аккаунт. У него есть место (%1$s), установите остальные приложения команды и открывайте их с сегодняшнего дня. Сегодня в минус не пойдёт, а с завтрашнего дня как обычно, каждый день.</string>
+
+    <!-- ===== Circle and crew -->
+    <string name="srv_push_request_closed_title">%1$s: запрос закрыт</string>
+    <string name="srv_push_request_closed_title_unnamed">Запрос приложения закрыт</string>
+    <string name="srv_push_request_closed_body">Устанавливать не нужно. Вам в минус это не пойдёт.</string>
+    <string name="srv_push_put_back_title">%2$s: приложение %1$s снова в команде</string>
+    <string name="srv_push_put_back_body">Поддержка TestTrack вернула приложение в круг, предупреждение снято. Сегодня открывать не обязательно ни вам, ни остальным. С завтрашнего дня всё как обычно.</string>
+    <string name="srv_push_appeal_refused_title">%2$s: приложение %1$s не возвращается</string>
+    <string name="srv_push_appeal_refused_body">%1$s Теперь приложение можно добавить в новую команду.</string>
+    <string name="srv_push_appeal_refused_team_body">Поддержка TestTrack проверила: приложение не возвращается. Теперь его можно добавить в новую команду.</string>
+    <string name="srv_push_crew_finished_title">%1$s: финиш</string>
+    <string name="srv_push_appeal_closed_body">Команда закончила раньше, чем вам ответили. Теперь приложение можно добавить в новую команду.</string>
+
+    <!-- ===== During a crew's run. -->
+    <string name="srv_push_update_title">%1$s: есть обновление</string>
+    <plurals name="srv_push_update_body">
+        <item quantity="one">Установите из Google Play в течение %1$d часа. Потом открытия старой версии не считаются.</item>
+        <item quantity="few">Установите из Google Play в течение %1$d часов. Потом открытия старой версии не считаются.</item>
+        <item quantity="many">Установите из Google Play в течение %1$d часов. Потом открытия старой версии не считаются.</item>
+        <item quantity="other">Установите из Google Play в течение %1$d часов. Потом открытия старой версии не считаются.</item>
+    </plurals>
+    <string name="srv_push_down_title">%1$s сегодня не работает</string>
+    <string name="srv_push_down_body">По словам автора, сегодня приложение не работает. Открывать не нужно, в минус это не пойдёт.</string>
+    <string name="srv_push_excused_title">%2$s: день %1$d не в счёт</string>
+    <string name="srv_push_excused_body">Поддержка TestTrack освободила вас от приложений того дня. В минус это не идёт.</string>
+    <string name="srv_push_seat_refused_title">%1$s: не принято</string>
+    <string name="srv_push_seat_in_play_body">Play показывает его группе тестировщиков, так что оно входит в пятнадцать.</string>
+
+    <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
+    <string name="srv_push_finished_refunded_body">Вы открывали все приложения каждый день (%1$s), и вам вернули %2$s.</string>
+    <string name="srv_push_finished_claim_body">Вы открывали все приложения каждый день (%1$s). Заберите %2$s в «Архиве».</string>
+    <plurals name="srv_push_finished_body">
+        <item quantity="one">Пройден %1$d день. Команда теперь в «Архиве».</item>
+        <item quantity="few">Пройдены все %1$d дня. Команда теперь в «Архиве».</item>
+        <item quantity="many">Пройдены все %1$d дней. Команда теперь в «Архиве».</item>
+        <item quantity="other">Пройдены все %1$d дней. Команда теперь в «Архиве».</item>
+    </plurals>
+    <string name="srv_push_seat_left_title">%2$s: приложение %1$s выбыло</string>
+    <string name="srv_push_left_missed_two_body">Два пропущенных дня подряд, и ваше приложение выбыло из круга. Его больше никто не открывает.</string>
+    <string name="srv_push_left_missed_and_bare_body">Один день пропущен, а за другой скриншоты не дошли, поэтому приложение выбыло из круга. Его больше никто не открывает.</string>
+    <string name="srv_push_left_bare_body">Скриншоты до нас не дошли, поэтому приложение выбыло из круга. Его больше никто не открывает.</string>
+    <string name="srv_push_bare_day_title">%2$s: нет скриншотов за день %1$d</string>
+    <string name="srv_push_missed_day_title">%2$s: пропущен день %1$d</string>
+    <string name="srv_push_bare_day_body">Скриншоты за день %1$d не дошли. Отправьте сегодняшние, иначе приложение %2$s выбудет из команды.</string>
+    <string name="srv_push_missed_day_body">Открыто %1$d из %2$d. Пропустите и сегодня, и приложение %3$s выбудет из команды.</string>
+    <string name="srv_push_missed_day_pictures_body">Открыто %1$d из %2$d. Пропустите и сегодня, и приложение %3$s выбудет из команды. Отправьте и сегодняшние скриншоты.</string>
+    <plurals name="srv_push_apps_left_title">
+        <item quantity="one">Осталось %1$d приложение сегодня</item>
+        <item quantity="few">Осталось %1$d приложения сегодня</item>
+        <item quantity="many">Осталось %1$d приложений сегодня</item>
+        <item quantity="other">Осталось %1$d приложений сегодня</item>
+    </plurals>
+    <string name="srv_push_apps_left_body">Откройте до полуночи, чтобы день засчитался.</string>
+
+    <!-- ===== Install checks and reports in a crew. -->
+    <string name="srv_push_two_installed_body">Два участника установили приложение, так что оно входит в пятнадцать.</string>
+    <string name="srv_push_came_back_title">Приложение %1$s вернулось к вам</string>
+    <string name="srv_push_came_back_body">Два участника не смогли его установить. Исправьте и займите место снова.</string>
+    <string name="srv_push_help_check_title">Помогите проверить: %1$s</string>
+    <string name="srv_push_help_check_body">Наша проверка Play не смогла его посмотреть. У вас устанавливается? Решают два ответа.</string>
+    <string name="srv_push_reported_title">%1$s: есть жалоба</string>
+    <string name="srv_push_reported_again_title">%1$s: снова жалоба</string>
+    <string name="srv_push_reported_body">%1$s: %2$s</string>
+    <string name="srv_push_reported_again_body">%1$s, день %2$d: %3$s</string>
+    <string name="srv_push_needs_app_title">%1$s: нужно ещё приложение</string>
+    <string name="srv_push_needs_app_body">Приложение %1$s не устанавливалось и вернулось автору. Круг начнётся, когда команда снова наберётся.</string>
+
+    <!-- ===== A crew fills. -->
+    <string name="srv_push_crew_full_title">%1$s: все в сборе</string>
+    <plurals name="srv_push_crew_full_body">
+        <item quantity="one">День 1 начнётся в полночь по вашему времени. Установите %1$d приложение до этого.</item>
+        <item quantity="few">День 1 начнётся в полночь по вашему времени. Установите остальные %1$d приложения до этого.</item>
+        <item quantity="many">День 1 начнётся в полночь по вашему времени. Установите остальные %1$d приложений до этого.</item>
+        <item quantity="other">День 1 начнётся в полночь по вашему времени. Установите остальные %1$d приложений до этого.</item>
+    </plurals>
+
+    <!-- ===== Reviews -->
+    <string name="srv_push_answered_title">%1$s: тестировщик ответил</string>
+    <string name="srv_push_answered_title_unnamed">Ваше приложение: тестировщик ответил</string>
+    <string name="srv_push_answered_body">Пришёл ответ на ваше отклонение. Поддержка TestTrack увидит обе стороны.</string>
+    <string name="srv_push_accepted_after_title">%1$s: ваш отзыв всё-таки принят</string>
+    <plurals name="srv_push_tix_yours_body">
+        <item quantity="one">+%1$d tix ваш.</item>
+        <item quantity="few">+%1$d tix ваши.</item>
+        <item quantity="many">+%1$d tix ваши.</item>
+        <item quantity="other">+%1$d tix ваши.</item>
+    </plurals>
+    <string name="srv_push_sided_with_you_title">Спор решён в вашу пользу</string>
+    <plurals name="srv_push_review_stands_body">
+        <item quantity="one">Ваш отзыв о приложении %1$s в силе. +%2$d tix ваш.</item>
+        <item quantity="few">Ваш отзыв о приложении %1$s в силе. +%2$d tix ваши.</item>
+        <item quantity="many">Ваш отзыв о приложении %1$s в силе. +%2$d tix ваши.</item>
+        <item quantity="other">Ваш отзыв о приложении %1$s в силе. +%2$d tix ваши.</item>
+    </plurals>
+    <string name="srv_push_sided_with_reviewer_title">Спор решён в пользу тестировщика</string>
+    <string name="srv_push_stands_fee_body">%1$s: поддержка TestTrack оставила отзыв в силе, сбор списан из вашего залога.</string>
+    <string name="srv_push_stands_stake_back_body">%1$s: поддержка TestTrack оставила отзыв в силе, залог вам вернули.</string>
+    <string name="srv_push_sided_with_developer_title">Спор решён в пользу разработчика</string>
+    <string name="srv_push_not_paid_fee_body">%1$s: так решила поддержка TestTrack. Ваш отзыв не оплачен, сбор списан из ваших tix.</string>
+    <string name="srv_push_not_paid_body">%1$s: так решила поддержка TestTrack. Ваш отзыв не оплачен.</string>
+    <string name="srv_push_refusal_stands_body">%1$s: ваше отклонение отзыва в силе, залог вам вернули.</string>
+
+    <!-- ===== Reviews -->
+    <string name="srv_push_new_review_title">Новый отзыв о приложении %1$s</string>
+    <string name="srv_push_new_review_title_unnamed">Новый отзыв о вашем приложении</string>
+    <string name="srv_push_new_review_no_box_body">Play не показал тестировщику поле отзыва, поэтому отзыв прислан сюда. Проверьте в течение дня.</string>
+    <string name="srv_push_new_review_live_body">Проверьте его в Google Play в течение дня, иначе он примется сам и будет оплачен.</string>
+    <string name="srv_push_new_review_body">Проверьте в течение дня, иначе он примется сам и будет оплачен.</string>
+    <string name="srv_push_ran_out_title">%1$s: время на ваш отзыв вышло</string>
+    <string name="srv_push_ran_out_title_unnamed">Время на ваш отзыв вышло</string>
+    <string name="srv_push_ran_out_three_days_body">Отзыв три дня оставался незаконченным, и место освободилось.</string>
+    <string name="srv_push_ran_out_day_body">Отзыв сутки оставался незаконченным, и место освободилось.</string>
+    <string name="srv_push_ran_out_late_body">Отзыв не отправлен за %1$s после первого визита (%2$s), и место освободилось.</string>
+    <string name="srv_push_ready_title">%1$s: отзыв можно закончить</string>
+    <string name="srv_push_ready_title_unnamed">Ваш отзыв можно закончить</string>
+    <string name="srv_push_ready_body">Оставьте его в Google Play и отправьте скриншот.</string>
+    <string name="srv_push_uninstalled_title">%1$s: тестировщик удалил приложение</string>
+    <string name="srv_push_uninstalled_title_unnamed">Тестировщик удалил ваше приложение</string>
+    <string name="srv_push_uninstalled_body">Приложение удалено в первые сутки после отзыва. Проверьте отзыв, пока он не принялся сам.</string>
+    <string name="srv_push_fixed_title">%1$s: должно устанавливаться</string>
+    <string name="srv_push_fixed_title_unnamed">Приложение должно устанавливаться</string>
+    <string name="srv_push_fixed_review_body">Разработчик всё исправил. Откройте свой отзыв, чтобы продолжить.</string>
+    <string name="srv_push_fixed_circle_body">Разработчик всё исправил. Запрос снова в Circle, если хотите попробовать ещё.</string>
+    <string name="srv_push_hold_ended_title">%1$s: бронь на отзыв снята</string>
+    <string name="srv_push_hold_ended_title_unnamed">Бронь на ваш отзыв снята</string>
+    <string name="srv_push_hold_closed_body">Разработчик закрыл запрос. Вам в минус это не пойдёт.</string>
+    <plurals name="srv_push_hold_unfixed_body">
+        <item quantity="one">Разработчик не исправил за %1$d день. Вам в минус это не пойдёт.</item>
+        <item quantity="few">Разработчик не исправил за %1$d дня. Вам в минус это не пойдёт.</item>
+        <item quantity="many">Разработчик не исправил за %1$d дней. Вам в минус это не пойдёт.</item>
+        <item quantity="other">Разработчик не исправил за %1$d дней. Вам в минус это не пойдёт.</item>
+    </plurals>
+
+    <!-- ===== Invites. -->
+    <plurals name="srv_push_invite_reward_title">
+        <item quantity="one">Награда за приглашение: %1$d tix</item>
+        <item quantity="few">Награда за приглашение: %1$d tix</item>
+        <item quantity="many">Награда за приглашение: %1$d tix</item>
+        <item quantity="other">Награда за приглашение: %1$d tix</item>
+    </plurals>
+    <string name="srv_push_invite_reward_body">Ваша первая команда закончила, так что tix за приглашение у вас.</string>
+    <string name="srv_push_invite_thanks_body">%1$s: первая команда пройдена. Спасибо за приглашение.</string>
+    <string name="srv_push_invite_thanks_body_unnamed">По вашему приглашению пройдена первая команда. Спасибо за приглашение.</string>
+    <string name="srv_push_invite_joined_title">%1$s: вход по вашему приглашению</string>
+    <string name="srv_push_invite_joined_title_unnamed">По вашему приглашению пришёл новый участник</string>
+    <plurals name="srv_push_invite_both_body">
+        <item quantity="one">Когда первая команда друга закончит, вы оба получите %1$d tix.</item>
+        <item quantity="few">Когда первая команда друга закончит, вы оба получите %1$d tix.</item>
+        <item quantity="many">Когда первая команда друга закончит, вы оба получите %1$d tix.</item>
+        <item quantity="other">Когда первая команда друга закончит, вы оба получите %1$d tix.</item>
+    </plurals>
+    <plurals name="srv_push_invite_split_body">
+        <item quantity="one">Когда первая команда друга закончит, ему достанется %1$d tix, а вам %2$d.</item>
+        <item quantity="few">Когда первая команда друга закончит, ему достанется %1$d tix, а вам %2$d.</item>
+        <item quantity="many">Когда первая команда друга закончит, ему достанется %1$d tix, а вам %2$d.</item>
+        <item quantity="other">Когда первая команда друга закончит, ему достанется %1$d tix, а вам %2$d.</item>
+    </plurals>
+
+    <!-- ===== Reviews -->
+    <string name="srv_push_review_accepted_title">%1$s: ваш отзыв принят</string>
+    <string name="srv_push_review_refused_title">%1$s: ваш отзыв отклонён</string>
+    <plurals name="srv_push_review_refused_body">
+        <item quantity="one">Срок на ответ: %1$d час. Потом решает поддержка TestTrack.</item>
+        <item quantity="few">Срок на ответ: %1$d часа. Потом решает поддержка TestTrack.</item>
+        <item quantity="many">Срок на ответ: %1$d часов. Потом решает поддержка TestTrack.</item>
+        <item quantity="other">Срок на ответ: %1$d часов. Потом решает поддержка TestTrack.</item>
+    </plurals>
+    <string name="srv_push_self_accepted_title">%1$s: отзыв принялся сам</string>
+    <string name="srv_push_self_accepted_title_unnamed">Отзыв о вашем приложении принялся сам</string>
+    <plurals name="srv_push_self_accepted_body">
+        <item quantity="one">Его вовремя не проверили, поэтому он оплачен: %1$d tix.</item>
+        <item quantity="few">Его вовремя не проверили, поэтому он оплачен: %1$d tix.</item>
+        <item quantity="many">Его вовремя не проверили, поэтому он оплачен: %1$d tix.</item>
+        <item quantity="other">Его вовремя не проверили, поэтому он оплачен: %1$d tix.</item>
+    </plurals>
+    <string name="srv_push_cannot_install_title">%1$s: у тестировщика не ставится</string>
+    <string name="srv_push_cannot_install_title_unnamed">У тестировщика не ставится ваше приложение</string>
+    <string name="srv_push_cannot_install_note_body">%1$s: %2$s</string>
+    <string name="srv_push_cannot_install_body">%1$s</string>
+    <string name="srv_push_cannot_install_list_body">%1$s. Проверьте список тестировщиков.</string>
+    <string name="srv_push_paused_title">%1$s: на паузе</string>
+    <string name="srv_push_paused_title_unnamed">Ваше приложение на паузе</string>
+    <plurals name="srv_push_paused_body">
+        <item quantity="one">У %1$d тестировщика не устанавливается. Новые не смогут взять приложение, пока вы не исправите и не нажмёте «Исправлено».</item>
+        <item quantity="few">У %1$d тестировщиков не устанавливается. Новые не смогут взять приложение, пока вы не исправите и не нажмёте «Исправлено».</item>
+        <item quantity="many">У %1$d тестировщиков не устанавливается. Новые не смогут взять приложение, пока вы не исправите и не нажмёте «Исправлено».</item>
+        <item quantity="other">У %1$d тестировщиков не устанавливается. Новые не смогут взять приложение, пока вы не исправите и не нажмёте «Исправлено».</item>
+    </plurals>
+
+    <!-- ===== Private testing. -->
+    <string name="srv_push_stopped_testing_title">%1$s больше не тестирует %2$s</string>
+    <string name="srv_push_stopped_testing_title_unnamed">%1$s больше не тестирует приложение</string>
+    <string name="srv_push_not_testing_title">Вы больше не тестируете %1$s</string>
+    <string name="srv_push_not_testing_title_unnamed">Вы больше не тестируете приложение</string>
+    <string name="srv_push_ask_title">%1$s просит протестировать %2$s</string>
+    <string name="srv_push_ask_title_unnamed">Разработчик просит протестировать %1$s</string>
+    <string name="srv_push_ask_body">Откройте TestTrack, чтобы принять или отклонить.</string>
+    <string name="srv_push_took_off_body">%1$s убирает вас из тестирования.</string>
+    <string name="srv_push_took_off_body_unnamed">Разработчик убирает вас из тестирования.</string>
+    <string name="srv_push_will_test_title">%1$s будет тестировать %2$s</string>
+    <string name="srv_push_will_test_body">Приглашение принято. Вы будете видеть дни, когда приложение открывали.</string>
+    <string name="srv_push_declined_title">%1$s: приглашение отклонено (%2$s)</string>
+    <string name="srv_push_declined_body">Тестирования не будет. В этом круге пригласить снова нельзя.</string>
+    <string name="srv_push_tester_left_body">Дни с открытиями остаются в вашем списке.</string>
+
+    <!-- ===== Reports and new screenshots. -->
+    <string name="srv_push_withdrawn_title">%1$s: жалоба отозвана</string>
+    <string name="srv_push_withdrawn_body">%1$s: участник отозвал свою жалобу.</string>
+    <string name="srv_push_recheck_title">Покажите отзыв о приложении %1$s ещё раз</string>
+    <string name="srv_push_recheck_title_unnamed">Покажите свой отзыв о приложении ещё раз</string>
+    <plurals name="srv_push_recheck_body">
+        <item quantity="one">Разработчик не находит его в Google Play. Чтобы получить оплату, пришлите новый скриншот в течение %1$d часа.</item>
+        <item quantity="few">Разработчик не находит его в Google Play. Чтобы получить оплату, пришлите новый скриншот в течение %1$d часов.</item>
+        <item quantity="many">Разработчик не находит его в Google Play. Чтобы получить оплату, пришлите новый скриншот в течение %1$d часов.</item>
+        <item quantity="other">Разработчик не находит его в Google Play. Чтобы получить оплату, пришлите новый скриншот в течение %1$d часов.</item>
+    </plurals>
+    <string name="srv_push_rechecked_title">%1$s: новый скриншот отзыва</string>
+    <string name="srv_push_rechecked_title_unnamed">Новый скриншот отзыва о вашем приложении</string>
+    <string name="srv_push_rechecked_body">Возможно, Google скрывает его от других. Проверьте в течение дня, иначе он примется сам и будет оплачен.</string>
+    <string name="srv_push_recheck_reminder_title">Для отзыва всё ещё нужен новый скриншот</string>
+    <plurals name="srv_push_recheck_reminder_body">
+        <item quantity="one">Остался примерно %1$d час. Откройте отзыв в TestTrack и сделайте скриншот в Google Play.</item>
+        <item quantity="few">Осталось примерно %1$d часа. Откройте отзыв в TestTrack и сделайте скриншот в Google Play.</item>
+        <item quantity="many">Осталось примерно %1$d часов. Откройте отзыв в TestTrack и сделайте скриншот в Google Play.</item>
+        <item quantity="other">Осталось примерно %1$d часов. Откройте отзыв в TestTrack и сделайте скриншот в Google Play.</item>
+    </plurals>
+    <string name="srv_push_unproven_owner_title">%1$s: новый скриншот не пришёл</string>
+    <string name="srv_push_unproven_owner_title_unnamed">Ваше приложение: новый скриншот не пришёл</string>
+    <string name="srv_push_unproven_owner_body">Отзыв не оплачен, удержанные tix вернулись, место снова свободно.</string>
+    <string name="srv_push_unproven_title">Ваш отзыв не оплачен</string>
+    <string name="srv_push_unproven_body">Разработчик не нашёл отзыв в Play, а новый скриншот не пришёл вовремя.</string>
+    <string name="srv_push_updated_title">%1$s: скриншот обновлён</string>
+    <string name="srv_push_updated_title_unnamed">Ваше приложение: скриншот обновлён</string>
+    <string name="srv_push_updated_body">Тестировщик прислал новый скриншот отзыва. Проверьте, пока он не принялся сам.</string>
+
+    <!-- ===== The team, and gifts. -->
+    <string name="srv_push_taken_out_title">%2$s: приложение %1$s исключено</string>
+    <string name="srv_push_taken_out_body">Поддержка TestTrack убрала его.</string>
+    <string name="srv_push_request_stopped_title">%1$s: ваш отзыв остановлен</string>
+    <string name="srv_push_request_stopped_body">Поддержка TestTrack сняла тот запрос, и отзыв прекращён. Выберите другой.</string>
+    <plurals name="srv_push_gift_title">
+        <item quantity="one">%1$d tix от TestTrack</item>
+        <item quantity="few">%1$d tix от TestTrack</item>
+        <item quantity="many">%1$d tix от TestTrack</item>
+        <item quantity="other">%1$d tix от TestTrack</item>
+    </plurals>
+    <string name="srv_push_gift_body">Они уже на вашем балансе.</string>
+
+    <!-- ===== Volunteers. -->
+    <string name="srv_push_bare_volunteer_title">%1$s: от вас нет скриншотов</string>
+    <string name="srv_push_bare_volunteer_body">Скриншоты за вчера не дошли. Отправьте сегодняшние, иначе место снова откроется.</string>
+    <string name="srv_push_volunteer_bare_body">До конца дня %1$d скриншоты не дошли, ваше место снова открыто.</string>
+    <string name="srv_push_volunteer_missed_body">В день %1$d открыты не все приложения, ваше место снова открыто.</string>
+    <string name="srv_push_volunteer_closed_title">%1$s: ваше место волонтёра закрыто</string>
+    <string name="srv_push_volunteer_closed_body">В круг вернулось приложение. Полные дни оплачены.</string>
+</resources>

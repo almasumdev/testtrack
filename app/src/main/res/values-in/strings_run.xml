@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_action_update">Update</string>
+    <string name="run_action_uninstall">Uninstall</string>
+    <string name="run_action_withdraw">Cabut laporan</string>
+    <string name="run_action_write">Tulis</string>
+    <string name="run_action_add_screenshot">Screenshot</string>
+    <string name="run_action_report">Laporkan</string>
+
+    <!-- The status line on an app's tile, beside its button. Keep the short ones under 30 characters. -->
+    <string name="run_tile_left">Sudah keluar</string>
+    <string name="run_tile_left_why">Aplikasi ini tidak perlu di-test lagi.</string>
+    <string name="run_tile_reported_not_installed">Dilaporkan, belum di-install</string>
+    <string name="run_tile_reported_needs_play">Dilaporkan, perlu versi Play</string>
+    <string name="run_tile_reported_needs_update">Dilaporkan, perlu update</string>
+    <string name="run_tile_reported_tonight">Dilaporkan hari ini</string>
+    <string name="run_tile_play_required">Wajib versi Play</string>
+    <string name="run_tile_not_installed">Belum di-install</string>
+    <string name="run_tile_outside_play">Aplikasi ini di-install dari luar Google Play. Install versi Play supaya test kamu dihitung.</string>
+    <string name="run_tile_update_required">Wajib update</string>
+    <string name="run_tile_update_available">Ada update</string>
+    <string name="run_tile_upload_waiting">Menunggu upload</string>
+    <string name="run_tile_upload_failed">Upload gagal</string>
+    <string name="run_tile_uploading_shot">Mengupload screenshot</string>
+    <string name="run_tile_upload_late_why">Screenshot tersimpan di HP ini dan sudah menunggu lebih dari 3 jam. Coba upload lagi untuk menyelesaikan test.</string>
+    <string name="run_tile_upload_failed_why">Screenshot tersimpan di HP ini. Coba lagi untuk menyelesaikan test.</string>
+    <string name="run_tile_upload_going_why">Test ini dihitung setelah upload selesai.</string>
+    <string name="run_tile_shot_needed">Perlu screenshot</string>
+    <string name="run_shot_saved_why">Waktu pemakaian sudah tersimpan. Tambah screenshot aplikasinya supaya test ini dihitung.</string>
+    <string name="run_tile_opened">Sudah dibuka hari ini</string>
+    <string name="run_tile_optional">Opsional hari ini</string>
+    <string name="run_tile_ready">Siap di-test</string>
+    <string name="run_tile_feedback_overdue">Telat feedback</string>
+    <string name="run_tile_feedback_why">Kirim feedback pribadi di Google Play dulu supaya test bisa dihitung.</string>
+    <string name="run_tile_feedback_sent">Feedback terkirim</string>
+    <string name="run_tile_picture_not_sent">Belum terkirim</string>
+    <string name="run_tile_picture_retry_why">Screenshot feedback tersimpan di HP ini. Coba lagi untuk mengirimnya.</string>
+    <string name="run_tile_uploading_picture">Mengupload screenshot</string>
+    <string name="run_tile_private_overdue">Telat feedback pribadi</string>
+    <string name="run_tile_private_by">Feedback pribadi [b]maks. hari ke-%1$d[/b]</string>
+
+    <!-- The row of small app icons, read out by TalkBack. Each %s is one of the four counts below. -->
+    <string name="run_icons_said">Aplikasi hari ini: %1$s, %2$s, %3$s.</string>
+    <string name="run_icons_said_out">Aplikasi hari ini: %1$s, %2$s, %3$s, %4$s.</string>
+    <plurals name="run_icons_opened">
+        <item quantity="other">%1$d sudah dibuka</item>
+    </plurals>
+    <plurals name="run_icons_reported">
+        <item quantity="other">%1$d dilaporkan</item>
+    </plurals>
+    <plurals name="run_icons_left">
+        <item quantity="other">%1$d belum dibuka</item>
+    </plurals>
+    <plurals name="run_icons_out">
+        <item quantity="other">%1$d keluar</item>
+    </plurals>
+
+    <!-- A newer version of an app is out, said in the app\'s sheet and on its tile. %1$s is the owner\'s
+         name. -->
+    <string name="run_update_named_now">%1$s merilis versi %2$s. Versi lama sudah tidak dihitung, jadi update dulu sebelum dibuka.</string>
+    <string name="run_update_new_now">%1$s merilis versi baru. Versi lama sudah tidak dihitung, jadi update dulu sebelum dibuka.</string>
+    <string name="run_update_named_until">%1$s merilis versi %2$s. Versi di HP kamu masih dihitung sampai %3$s. Setelah itu hanya yang baru.</string>
+    <string name="run_update_new_until">%1$s merilis versi baru. Versi di HP kamu masih dihitung sampai %2$s. Setelah itu hanya yang baru.</string>
+
+    <!-- Used in more than one place below. -->
+    <string name="run_view_crew">Lihat crew</string>
+    <string name="run_open_app">Buka %1$s</string>
+    <string name="run_nights_done">Hari test kamu sudah selesai</string>
+    <string name="run_miss_tonight_too">Kalau hari ini bolong lagi, aplikasi kamu keluar dari crew ini.</string>
+    <string name="run_no_need_tonight">Hari ini tidak perlu dibuka.</string>
+    <plurals name="run_tix_earned">
+        <item quantity="other">Dapat %1$d tix</item>
+    </plurals>
+
+    <!-- Run tab, the top card about tonight. -->
+    <string name="run_summary_tonight">Hari ini</string>
+    <string name="run_summary_guide">Panduan harian</string>
+    <plurals name="run_summary_left_caption">
+        <item quantity="other">aplikasi belum dibuka</item>
+    </plurals>
+    <string name="run_summary_completed">selesai</string>
+    <string name="run_summary_opened">dibuka</string>
+    <string name="run_summary_nothing_more">Tidak ada lagi yang wajib</string>
+    <plurals name="run_summary_apps_left">
+        <item quantity="other">%1$d aplikasi lagi</item>
+    </plurals>
+    <string name="run_summary_nothing_tonight">Tidak ada yang wajib hari ini</string>
+    <string name="run_summary_done_tonight">Hari ini sudah beres</string>
+    <string name="run_summary_closes">Crew ditutup setelah semua anggota selesai.</string>
+    <string name="run_summary_out">Aplikasi kamu sudah tidak ikut di test ini.</string>
+    <string name="run_summary_crews_to_go">%1$s, %2$s lagi</string>
+    <string name="run_summary_per_app">%1$d dtk per app</string>
+    <plurals name="run_summary_nights_left">
+        <item quantity="other">%1$d hari lagi</item>
+    </plurals>
+    <string name="run_summary_run_all">Test semua</string>
+    <plurals name="run_summary_run_all_ready">
+        <item quantity="other">Test semua (%1$d)</item>
+    </plurals>
+
+    <!-- The "Nightly guide" sheet. The words in [b]..[/b] are bold. -->
+    <string name="run_guide_open">Buka tiap aplikasi selama [b]%1$s[/b]. Supaya dihitung, harus tampil di layar minimal [b]%2$s[/b] dan ada [b]screenshot[/b].</string>
+    <plurals name="run_guide_seconds">
+        <item quantity="other">%1$d detik</item>
+    </plurals>
+    <string name="run_guide_setup">Install dari [b]Google Play[/b], izinkan [b]akses penggunaan[/b], dan setujui [b]berbagi layar[/b] untuk satu putaran.</string>
+    <string name="run_guide_midnight">Selesaikan aplikasi wajib hari ini sebelum [b]tengah malam waktu kamu[/b]. Screenshot yang tertunda dikirim ulang otomatis.</string>
+    <string name="run_guide_done">Oke</string>
+
+    <!-- Run tab, the "Updates" section under the top card. -->
+    <string name="run_updates_heading">Update</string>
+    <plurals name="run_updates_to_install">
+        <item quantity="other">%1$d aplikasi perlu di-install</item>
+    </plurals>
+    <plurals name="run_updates_get_copy">
+        <item quantity="other">Install versi Google Play</item>
+    </plurals>
+    <string name="run_updates_view">Lihat</string>
+    <string name="run_updates_missed">Kemarin bolong</string>
+    <string name="run_updates_missed_in">Kemarin bolong di %1$s</string>
+    <plurals name="run_updates_left">
+        <item quantity="other">%1$d aplikasi lagi [b]sebelum tengah malam[/b]</item>
+    </plurals>
+    <plurals name="run_updates_left_in">
+        <item quantity="other">%1$d aplikasi lagi di %2$s [b]sebelum tengah malam[/b]</item>
+    </plurals>
+    <string name="run_updates_finish">Selesaikan semua aplikasi wajib sebelum tengah malam waktu kamu.</string>
+
+    <!-- Screenshots that are missing or not sent yet, under "Updates". -->
+    <string name="run_shots_missing">Screenshot belum ada</string>
+    <string name="run_shots_time_saved">Waktu test %1$s tersimpan</string>
+    <string name="run_shots_retake_or_saved">Bisa ambil ulang atau pakai screenshot yang tersimpan.</string>
+    <string name="run_shots_add">Tambah</string>
+    <string name="run_shots_waiting">Upload tertunda 3 jam lebih</string>
+    <plurals name="run_shots_failed">
+        <item quantity="other">%1$d upload gagal</item>
+    </plurals>
+    <plurals name="run_shots_uploading">
+        <item quantity="other">Mengupload %1$d screenshot</item>
+    </plurals>
+    <plurals name="run_shots_saved">
+        <item quantity="other">%1$d screenshot tersimpan di HP ini</item>
+    </plurals>
+    <string name="run_shots_late_why">Screenshot ini sudah menunggu lebih dari 3 jam. Test dihitung setelah upload selesai. Cek koneksi, lalu coba lagi.</string>
+    <string name="run_shots_failed_why">Screenshot tersimpan di HP ini. Coba lagi untuk menyelesaikan test.</string>
+    <plurals name="run_shots_counts_once">
+        <item quantity="other">Dihitung setelah screenshot terkirim. Pastikan kamu online.</item>
+    </plurals>
+
+    <!-- Dialog for adding a missing screenshot. -->
+    <string name="run_choice_title">Tambah screenshot</string>
+    <string name="run_choice_body">Waktu kamu sudah tersimpan. Tambah satu screenshot supaya test ini dihitung.</string>
+    <string name="run_choice_retake">Ambil ulang</string>
+    <string name="run_choice_use_saved">Pakai yang ada</string>
+
+    <!-- Apps that "Run all" leaves out: the line under "Updates" and the sheet its View button opens. -->
+    <plurals name="run_attention_feedback">
+        <item quantity="other">%1$d aplikasi butuh feedback</item>
+    </plurals>
+    <plurals name="run_attention_update">
+        <item quantity="other">%1$d aplikasi perlu update</item>
+    </plurals>
+    <plurals name="run_attention_mixed">
+        <item quantity="other">%1$d aplikasi perlu dicek</item>
+    </plurals>
+    <string name="run_attention_feedback_why">Kirim feedback pribadi di Google Play untuk aplikasi ini supaya test-nya bisa dihitung.</string>
+    <string name="run_attention_update_why">Versi di HP lebih lama dari yang diwajibkan. Update dari Google Play sebelum test.</string>
+    <string name="run_attention_mixed_why">Sebagian butuh feedback pribadi, sebagian perlu update dari Google Play. Lihat daftar untuk tiap tindakan.</string>
+    <string name="run_attention_feedback_title">Aplikasi yang butuh feedback</string>
+    <string name="run_attention_update_title">Aplikasi yang perlu update</string>
+    <string name="run_attention_mixed_title">Aplikasi yang perlu dicek</string>
+    <string name="run_attention_ready">Aplikasi ini sudah siap di-test.</string>
+
+    <!-- The sheet listing apps to install. -->
+    <string name="run_installs_title">Aplikasi yang perlu di-install</string>
+    <string name="run_installs_ready">Semua aplikasi sudah siap. Test hari ini bisa dilanjutkan.</string>
+    <string name="run_installs_get_play">Install versi Google Play</string>
+    <string name="run_installs_missing">Belum ada di HP kamu</string>
+
+    <!-- A crew\'s card in the list of runs. -->
+    <string name="run_row_night">Hari ke-%1$d dari %2$d</string>
+    <string name="run_row_out">Kamu sudah keluar</string>
+    <string name="run_row_starts_in">Mulai %1$s lagi</string>
+    <string name="run_row_starts_any_moment">Sebentar lagi mulai</string>
+    <string name="run_row_app_out">Aplikasi kamu keluar</string>
+    <string name="run_row_done_tonight">Hari ini beres</string>
+    <plurals name="run_row_apps_left">
+        <item quantity="other">%1$d aplikasi lagi hari ini</item>
+    </plurals>
+    <plurals name="run_row_opened_yours">
+        <item quantity="other">%1$d dari %2$d sudah buka aplikasi kamu</item>
+    </plurals>
+    <string name="run_row_missed">Kemarin bolong. Selesaikan hari ini supaya aplikasi kamu tetap ikut.</string>
+
+    <!-- A crew\'s page, the big card at the top about tonight. -->
+    <string name="run_hero_was_last">Tadi hari terakhir.</string>
+    <string name="run_hero_day_begins">Hari ke-%1$d mulai tengah malam waktu kamu.</string>
+    <string name="run_hero_nothing_tonight">Tidak ada yang perlu dibuka hari ini.</string>
+    <string name="run_hero_no_misses">Belum pernah bolong.</string>
+    <string name="run_hero_owe_nothing">Hari ini tidak ada yang wajib kamu buka, jadi tidak mungkin bolong.</string>
+    <plurals name="run_hero_all_opened">
+        <item quantity="other">Semua %1$d sudah dibuka.</item>
+    </plurals>
+    <string name="run_hero_not_from_play">%1$s tidak di-install dari Google Play, jadi install dari Play dulu.</string>
+    <string name="run_hero_needs_update">%1$s perlu di-update dulu supaya dihitung.</string>
+    <plurals name="run_hero_need_play">
+        <item quantity="other">%1$d aplikasi perlu update atau versi Google Play dulu.</item>
+    </plurals>
+    <plurals name="run_hero_volunteer_rule">
+        <item quantity="other">Selesaikan semua %1$d sebelum tengah malam waktu kamu. Satu saja tidak dibuka, kamu keluar.</item>
+    </plurals>
+    <string name="run_hero_last_tonight">Hari ini hari terakhir.</string>
+    <plurals name="run_hero_chip_missed">
+        <item quantity="other">Hari ke-%1$d, %2$d bolong</item>
+    </plurals>
+    <string name="run_hero_chip_day">Hari ke-%1$d dari %2$d</string>
+    <string name="run_hero_optional">Hari ini opsional</string>
+    <string name="run_hero_done">Hari ini beres</string>
+    <plurals name="run_hero_left_tonight">
+        <item quantity="other">%1$d lagi hari ini</item>
+    </plurals>
+    <plurals name="run_hero_nights_done">
+        <item quantity="other">%1$d hari selesai</item>
+    </plurals>
+    <plurals name="run_hero_days_done">
+        <item quantity="other">%1$d hari selesai</item>
+    </plurals>
+    <plurals name="run_hero_to_go">
+        <item quantity="other">%1$d lagi</item>
+    </plurals>
+    <plurals name="run_hero_open_all">
+        <item quantity="other">Buka semua (%1$d)</item>
+    </plurals>
+    <plurals name="run_hero_open_other">
+        <item quantity="other">Buka %1$d yang lain</item>
+    </plurals>
+    <plurals name="run_hero_open_on_phone">
+        <item quantity="other">Buka %1$d yang ada di HP</item>
+    </plurals>
+    <plurals name="run_hero_chip_nights">
+        <item quantity="other">%1$d dari %2$d hari</item>
+    </plurals>
+    <string name="run_hero_finished">Bagian kamu selesai</string>
+    <string name="run_hero_finished_why">Hari test kamu sudah selesai. Crew ditutup setelah yang lain selesai juga.</string>
+    <string name="run_hero_nothing_to_open">Tidak ada yang perlu dibuka</string>
+
+    <!-- The app owner\'s card on a crew\'s page. -->
+    <string name="run_tools_downs_left">sisa %1$d/%2$d</string>
+    <string name="run_tools_title">Kabari crew</string>
+    <string name="run_tools_new_version">Versi baru di Play</string>
+    <string name="run_tools_play_has">Di Play: %1$s</string>
+    <string name="run_tools_play_and_crew">Di Play %1$s, di crew %2$s</string>
+    <string name="run_tools_update">Info update</string>
+    <string name="run_tools_notify">Kabari</string>
+    <string name="run_tools_down">Down hari ini</string>
+    <string name="run_tools_down_on">Aktif hari ini</string>
+    <string name="run_tools_down_none">Sudah habis</string>
+    <string name="run_tools_down_turn_on">Aktifkan</string>
+    <string name="run_tools_update_explain">Info update memberi tahu crew bahwa ada versi baru di Google Play. Mereka punya 24 jam untuk install.</string>
+    <plurals name="run_tools_down_explain">
+        <item quantity="other">Down hari ini artinya tidak ada yang perlu membuka aplikasi kamu hari ini. Jatahnya %1$d kali per masa test.</item>
+    </plurals>
+
+    <!-- The sheet of one app in a crew. -->
+    <string name="run_sheet_by">oleh %1$s, di %2$s</string>
+    <string name="run_sheet_sign_in">Akun login untuk tester</string>
+    <string name="run_sheet_no_sign_in">Tidak perlu login. Langsung bisa dipakai.</string>
+    <string name="run_sheet_update_play">Update di Google Play</string>
+    <string name="run_sheet_not_from_play">Aplikasi ini tidak di-install dari Google Play, jadi membukanya tidak dihitung. Uninstall, lalu install dari Play.</string>
+    <string name="run_sheet_install_play">Install di Play</string>
+    <string name="run_sheet_open_again">Buka %1$s lagi</string>
+    <string name="run_sheet_open_page">Buka halaman Play</string>
+    <string name="run_sheet_wont_install">Tidak bisa di-install</string>
+    <plurals name="run_sheet_say_why">
+        <item quantity="other">Tulis alasannya. %1$d jawaban Tidak mengembalikan aplikasi ke %2$s.</item>
+    </plurals>
+    <string name="run_sheet_reported">Kamu sudah melaporkannya</string>
+    <string name="run_sheet_reported_before_run">Pemiliknya sudah menerima tulisan kamu. Kalau masih error saat test sudah mulai, laporkan di hari itu.</string>
+    <string name="run_sheet_owner_has">Pemiliknya sudah menerima tulisan kamu.</string>
+    <string name="run_sheet_not_against">Hari ini tidak merugikan kamu.</string>
+    <string name="run_sheet_report_problem">Laporkan masalah</string>
+    <string name="run_sheet_problem_install">Tidak bisa di-install, crash, atau gagal login</string>
+    <string name="run_sheet_problem_run">Tidak bisa dibuka atau gagal login.</string>
+    <string name="run_sheet_stops_counting">Hari ini jadi tidak merugikan kamu.</string>
+
+    <!-- The card about opened apps whose picture has not arrived. -->
+    <plurals name="run_due_sending">
+        <item quantity="other">Mengirim %1$d screenshot</item>
+    </plurals>
+    <string name="run_due_waiting_long">Sudah menunggu lebih dari 3 jam.</string>
+    <string name="run_due_waiting_long_offline">Sudah menunggu lebih dari 3 jam. Dihitung setelah screenshot terkirim. Pastikan kamu online.</string>
+    <plurals name="run_due_opened_timed">
+        <item quantity="other">Sudah dibuka dan waktunya tercatat. Dihitung setelah screenshot terkirim.</item>
+    </plurals>
+    <plurals name="run_due_missing">
+        <item quantity="other">%1$d screenshot belum ada</item>
+    </plurals>
+    <string name="run_due_needs">%1$s butuh screenshot</string>
+    <string name="run_due_needs_why">Sudah kamu buka, tapi screenshot-nya tidak tersimpan. Ambil sekarang atau pilih dari HP supaya hari ini dihitung.</string>
+    <string name="run_due_open_again">Buka lagi</string>
+    <string name="run_due_pick">Pilih screenshot</string>
+    <string name="run_due_picked_note">Screenshot yang kamu pilih terlihat oleh pemiliknya sebagai ditambahkan manual.</string>
+
+    <!-- The dialog before a night\'s round starts. -->
+    <string name="run_asks_title">Screenshot tiap aplikasi</string>
+    <plurals name="run_asks_body">
+        <item quantity="other">Tiap aplikasi terbuka %1$d detik dan pemiliknya dapat screenshot. Android minta izin berbagi layar satu kali.</item>
+    </plurals>
+    <string name="run_asks_start">Mulai</string>
+    <string name="run_asks_not_now">Nanti saja</string>
+    <string name="run_asks_dont_show">Jangan tampilkan lagi</string>
+
+    <!-- A crew member\'s picture, small and then whole. -->
+    <string name="run_picture_open">Buka screenshot</string>
+    <string name="run_picture_title">Hari ke-%1$d, %2$s</string>
+    <plurals name="run_picture_opened_at_for">
+        <item quantity="other">Membuka %1$s pukul %2$s, %3$d detik di aplikasi.</item>
+    </plurals>
+    <string name="run_picture_opened_at">Membuka %1$s pukul %2$s.</string>
+    <plurals name="run_picture_opened_for">
+        <item quantity="other">Membuka %1$s, %2$d detik di aplikasi.</item>
+    </plurals>
+    <string name="run_picture_opened">Membuka %1$s.</string>
+    <string name="run_picture_by_hand">Dipilih manual.</string>
+    <string name="run_picture_by_app">Diambil oleh TestTrack.</string>
+
+    <!-- Short messages after an action. -->
+    <string name="run_round_cant_open">%1$s tidak bisa dibuka dari sini. Buka lewat daftar aplikasi di HP.</string>
+    <string name="run_pictures_unreachable">TestTrack tidak bisa dihubungi. Cek koneksi.</string>
+    <string name="run_vote_play_first">Install %1$s dari Google Play dulu. Dari tempat lain tidak dihitung.</string>
+    <string name="run_withdraw_unavailable">Laporan belum bisa dicabut.</string>
+    <plurals name="run_taken_out">
+        <item quantity="other">%1$s sudah dikeluarkan. %2$d tix kamu kembali.</item>
+    </plurals>
+</resources>

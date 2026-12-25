@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Feedback requests (Circle). -->
+    <string name="srv_post_gone">Этого запроса больше нет.</string>
+    <string name="srv_post_full_of_reviews">По этому запросу уже набраны все отзывы.</string>
+    <string name="srv_post_paused_unlisted">Тестировщики не смогли установить приложение, поэтому запрос на паузе, пока разработчик не исправит.</string>
+    <string name="srv_post_you_reported_wait">Вы сообщили, что приложение не ставится, поэтому ждём, пока разработчик исправит и выложит запрос снова.</string>
+    <string name="srv_post_not_yours">Это не ваш запрос.</string>
+    <string name="srv_post_question_too_long">Вопрос для отзыва должен быть короче 200 символов.</string>
+    <string name="srv_post_which_app">Какое приложение? Нужно имя пакета, чтобы проверить установку.</string>
+    <string name="srv_post_already_closed">Он уже закрыт.</string>
+    <string name="srv_post_request_already_open">У этого приложения уже есть открытый запрос отзывов. Дождитесь его конца или закройте.</string>
+    <string name="srv_post_request_id_reused">Этот ID запроса уже занят другим запросом отзывов.</string>
+    <string name="srv_post_choose_feedback_kind">Выберите оценку, отзыв с текстом или подробный.</string>
+    <string name="srv_post_ready_needs_detailed">Готовые отзывы доступны только для подробных.</string>
+    <string name="srv_post_ready_must_differ">Готовые отзывы должны различаться.</string>
+    <string name="srv_post_already_on_feed">Он уже в ленте.</string>
+    <string name="srv_post_request_closed">Этот запрос закрыт.</string>
+    <string name="srv_post_nothing_to_fix">Здесь исправлять нечего.</string>
+    <plurals name="srv_post_reward_range">
+        <item quantity="one">За отзыв можно назначить от %1$d до %2$d tix.</item>
+        <item quantity="few">За отзыв можно назначить от %1$d до %2$d tix.</item>
+        <item quantity="many">За отзыв можно назначить от %1$d до %2$d tix.</item>
+        <item quantity="other">За отзыв можно назначить от %1$d до %2$d tix.</item>
+    </plurals>
+    <plurals name="srv_post_reviews_range">
+        <item quantity="one">Выберите от %1$d до %2$d отзыва.</item>
+        <item quantity="few">Выберите от %1$d до %2$d отзывов.</item>
+        <item quantity="many">Выберите от %1$d до %2$d отзывов.</item>
+        <item quantity="other">Выберите от %1$d до %2$d отзывов.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_stars">
+        <item quantity="one">Оценка звёздами стоит минимум %1$d tix за отзыв.</item>
+        <item quantity="few">Оценка звёздами стоит минимум %1$d tix за отзыв.</item>
+        <item quantity="many">Оценка звёздами стоит минимум %1$d tix за отзыв.</item>
+        <item quantity="other">Оценка звёздами стоит минимум %1$d tix за отзыв.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_written">
+        <item quantity="one">Отзыв с текстом стоит минимум %1$d tix.</item>
+        <item quantity="few">Отзыв с текстом стоит минимум %1$d tix.</item>
+        <item quantity="many">Отзыв с текстом стоит минимум %1$d tix.</item>
+        <item quantity="other">Отзыв с текстом стоит минимум %1$d tix.</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_detailed">
+        <item quantity="one">Подробный отзыв стоит минимум %1$d tix.</item>
+        <item quantity="few">Подробный отзыв стоит минимум %1$d tix.</item>
+        <item quantity="many">Подробный отзыв стоит минимум %1$d tix.</item>
+        <item quantity="other">Подробный отзыв стоит минимум %1$d tix.</item>
+    </plurals>
+    <string name="srv_post_ready_too_many">Напишите не больше %1$d, по одному на отзыв.</string>
+    <string name="srv_post_ready_repeats">Готовый отзыв %1$d повторяет сам себя. Напишите как настоящий отзыв.</string>
+    <plurals name="srv_post_ready_too_short">
+        <item quantity="one">Готовый отзыв %1$d: нужен минимум %2$d символ.</item>
+        <item quantity="few">Готовый отзыв %1$d: нужно минимум %2$d символа.</item>
+        <item quantity="many">Готовый отзыв %1$d: нужно минимум %2$d символов.</item>
+        <item quantity="other">Готовый отзыв %1$d: нужно минимум %2$d символов.</item>
+    </plurals>
+    <plurals name="srv_post_ready_too_long">
+        <item quantity="one">Готовый отзыв %1$d должен быть короче %2$d символа.</item>
+        <item quantity="few">Готовый отзыв %1$d должен быть короче %2$d символов.</item>
+        <item quantity="many">Готовый отзыв %1$d должен быть короче %2$d символов.</item>
+        <item quantity="other">Готовый отзыв %1$d должен быть короче %2$d символов.</item>
+    </plurals>
+
+    <!-- ===== Private testers. -->
+    <string name="srv_private_owner_only">Приглашать тестировщиков может только автор приложения.</string>
+    <string name="srv_private_run_not_begun">Круг ещё не начался. Приглашать тестировщиков можно после старта.</string>
+    <string name="srv_private_no_account">С этой почтой нет аккаунта TestTrack.</string>
+    <string name="srv_private_own_account">Это ваш собственный аккаунт.</string>
+    <string name="srv_private_already_testing">Этот человек уже тестирует в этой команде.</string>
+    <string name="srv_private_declined_before">Приглашение отклонено, и в этом круге пригласить снова нельзя.</string>
+    <string name="srv_private_no_ask">Такого приглашения нет.</string>
+    <string name="srv_private_remove_asker_only">Убрать человека может только тот, кто приглашал.</string>
+    <string name="srv_private_ask_over">Это приглашение уже не действует.</string>
+    <string name="srv_private_ask_not_yours">Это приглашение адресовано не вам.</string>
+    <string name="srv_private_ask_over_app_left">Приглашение не действует: приложения больше нет в круге.</string>
+    <string name="srv_private_already_said_yes">Вы уже согласились. Вместо этого прекратите тестирование.</string>
+    <string name="srv_private_answer_first">Сначала ответьте на приглашение: примите или отклоните.</string>
+    <string name="srv_private_visit_not_yours">Это не ваше приглашение.</string>
+    <string name="srv_private_accept_first">Сначала примите приглашение.</string>
+    <string name="srv_private_results_owner_only">Ход тестирования видит только автор приложения.</string>
+
+    <!-- ===== Why somebody stopped testing privately -->
+    <string name="srv_private_end_removed_by_owner">Автор приложения убрал тестировщика.</string>
+    <string name="srv_private_end_left">Тестирование прекращено.</string>
+    <string name="srv_private_end_app_changed_hands">Приложение сменило владельца.</string>
+    <string name="srv_private_end_crew_over">Команда закончила.</string>
+    <string name="srv_private_end_app_out">Приложение исключено из круга.</string>
+    <string name="srv_private_end_joined_volunteer">Теперь волонтёр в этой команде.</string>
+    <string name="srv_private_end_account_deleted">Аккаунт удалён.</string>
+    <string name="srv_private_end_owner_left">Автор приложения больше не в TestTrack.</string>
+
+    <!-- ===== Why an app or a volunteer was taken out -->
+    <string name="srv_reason_account_deleted">Аккаунт удалён</string>
+    <string name="srv_reason_seat_removed">Исключено поддержкой TestTrack.</string>
+    <string name="srv_reason_appeal_refused">Поддержка TestTrack проверила: приложение не возвращается.</string>
+    <string name="srv_reason_volunteer_removed">Это было решение поддержки TestTrack.</string>
+
+    <!-- ===== Reporting an app. -->
+    <string name="srv_report_pick_reason">Выберите одну из причин из списка.</string>
+    <string name="srv_report_own_app">На своё приложение пожаловаться нельзя.</string>
+    <string name="srv_report_say_what_developer">Опишите, что пошло не так, чтобы разработчик мог это исправить.</string>
+    <string name="srv_report_already">Вы уже пожаловались на него.</string>
+    <string name="srv_report_already_twice">Вы уже жаловались на него дважды.</string>
+    <string name="srv_report_only_while_reviewing">Пожаловаться можно, только пока вы пишете отзыв. Сначала возьмите приложение, а если не установится, пожалуйтесь.</string>
+    <string name="srv_report_night_over">Жалоба была за прошедший день и остаётся.</string>
+    <string name="srv_report_nobody_own_app">На своё приложение никто не жалуется.</string>
+    <string name="srv_report_crew_finished">Команда закончила, жалобы остаются.</string>
+    <string name="srv_report_none_to_withdraw">У вас нет жалобы на это приложение.</string>
+    <string name="srv_report_app_left_stays">Приложения больше нет в команде, жалоба остаётся.</string>
+    <string name="srv_report_near_midnight">Слишком близко к полуночи. Попробуйте после подсчёта дня.</string>
+    <string name="srv_report_whole_run">Эта жалоба действует на весь круг и остаётся.</string>
+    <string name="srv_report_your_nights_done_stays">Ваш круг в этой команде пройден, жалоба остаётся.</string>
+    <string name="srv_report_night_counted_stays">Этот день уже подсчитан, жалоба остаётся.</string>
+    <string name="srv_report_installed_report_at_night">Вы ответили, что приложение установилось. Если после старта оно перестанет работать, пожалуйтесь в тот же день.</string>
+    <string name="srv_report_already_that_one">Вы уже пожаловались на него.</string>
+    <string name="srv_report_already_again_at_night">Вы уже пожаловались на него. Если после старта всё ещё не работает, пожалуйтесь в тот же день.</string>
+    <string name="srv_report_your_nights_done">Ваш круг в этой команде пройден.</string>
+    <string name="srv_report_already_tonight">Сегодня вы уже пожаловались на него.</string>
+    <string name="srv_report_members_only">Жаловаться на приложения команды могут только участники.</string>
+    <string name="srv_report_after_first_night">Пожаловаться можно после начала вашего первого дня.</string>
+    <string name="srv_report_night_counted">Этот день уже подсчитан.</string>
+    <plurals name="srv_report_note_too_long">
+        <item quantity="one">Комментарий должен быть короче %1$d символа.</item>
+        <item quantity="few">Комментарий должен быть короче %1$d символов.</item>
+        <item quantity="many">Комментарий должен быть короче %1$d символов.</item>
+        <item quantity="other">Комментарий должен быть короче %1$d символов.</item>
+    </plurals>
+
+    <!-- ===== Any request. -->
+    <string name="srv_request_check_input">Проверьте введённые данные.</string>
+    <string name="srv_request_too_large">Запрос слишком большой.</string>
+
+    <!-- ===== Reviewing an app. -->
+    <string name="srv_review_not_found">Такого отзыва нет.</string>
+    <string name="srv_review_own_app">Своё приложение оценивать нельзя.</string>
+    <string name="srv_review_update_for_written">Здесь нужен отзыв с текстом. Обновите TestTrack, чтобы взять его.</string>
+    <string name="srv_review_phone_unknown">Этот телефон не даёт себя определить, поэтому отзыв с него не засчитается.</string>
+    <string name="srv_review_phone_already">С этого телефона на это приложение уже писали отзыв.</string>
+    <string name="srv_review_already_earlier">Вы уже писали отзыв об этом приложении по прошлому запросу.</string>
+    <string name="srv_review_phone_owns_app">Это приложение принадлежит владельцу этого телефона.</string>
+    <string name="srv_review_full_right_now">Сейчас мест нет. Место может освободиться в течение часа, попробуйте позже.</string>
+    <string name="srv_review_started_twice">Вы дважды начинали этот отзыв без установки. Попробуйте завтра или выберите другое приложение.</string>
+    <string name="srv_review_ended_before_install">Отзыв закончился до установки. Начните снова из Circle.</string>
+    <string name="srv_review_step_behind">Этот шаг уже пройден.</string>
+    <string name="srv_review_last_slot_taken">Последнее место заняли раньше, чем мы получили вашу установку. Выберите другое приложение. Это само пропадёт из списка.</string>
+    <string name="srv_review_already_taken">Вы уже брали этот отзыв.</string>
+    <string name="srv_review_join_group_first">Сначала вступите в группу тестировщиков. Закрытый тест ставится только участникам.</string>
+    <string name="srv_review_every_slot_taken">Здесь все места заняты.</string>
+    <string name="srv_review_not_yours">Это не ваш отзыв.</string>
+    <string name="srv_review_nothing_to_answer">Здесь отвечать не на что.</string>
+    <string name="srv_review_answered_once">Вы уже ответили. Ответить можно один раз.</string>
+    <string name="srv_review_team_decided">Поддержка TestTrack уже приняла решение.</string>
+    <string name="srv_review_answer_time_over">Время на ответ вышло.</string>
+    <string name="srv_review_answer_empty">Напишите ответ, добавьте скриншот или и то и другое.</string>
+    <string name="srv_review_reviewer_gone">Этого тестировщика больше нет.</string>
+    <string name="srv_review_install_first">Сначала установите.</string>
+    <string name="srv_review_with_developer">Отзыв уже у разработчика.</string>
+    <string name="srv_review_with_owner">Он уже у автора приложения.</string>
+    <string name="srv_review_gone">Этого отзыва больше нет.</string>
+    <string name="srv_review_private_feedback_for_all">Личный отзыв доступен каждому тестировщику. Отправьте его в Google Play.</string>
+    <string name="srv_review_text_repeats">Текст повторяется. Вставьте отзыв, который вы оставили в Google Play.</string>
+    <string name="srv_review_not_waiting_on_you">Этот отзыв не ждёт вашего решения.</string>
+    <string name="srv_review_reject_say_what">Напишите, что не так. Это читает поддержка TestTrack.</string>
+    <string name="srv_review_recheck_once">Новый скриншот уже запрошен один раз. Теперь примите или отклоните отзыв.</string>
+    <string name="srv_review_no_review_box">Play не показал поле отзыва, поэтому в Play его нет. Примите или отклоните.</string>
+    <string name="srv_review_recheck_not_waiting">Новый скриншот по нему никто не ждёт.</string>
+    <string name="srv_review_recheck_time_over">Время на новый скриншот вышло.</string>
+    <string name="srv_review_recheck_take_new">Сделайте новый скриншот своего отзыва в Google Play, как он выглядит сейчас.</string>
+    <string name="srv_review_update_asked_instead">Разработчик просит новый скриншот. Отправьте его из отзыва.</string>
+    <string name="srv_review_developer_answered">Разработчик уже ответил.</string>
+    <string name="srv_review_update_already">Замена уже отправлена.</string>
+    <string name="srv_review_recheck_already_sent">Вы уже отправляли новый скриншот по просьбе разработчика.</string>
+    <string name="srv_review_screenshot_same">Сделайте новый скриншот. Этот такой же, как прежний.</string>
+    <plurals name="srv_review_too_many_holds">
+        <item quantity="one">У вас %1$d приложение ждёт установки. Сначала установите одно, потом начинайте следующее.</item>
+        <item quantity="few">У вас %1$d приложения ждут установки. Сначала установите одно, потом начинайте следующее.</item>
+        <item quantity="many">У вас %1$d приложений ждут установки. Сначала установите одно, потом начинайте следующее.</item>
+        <item quantity="other">У вас %1$d приложений ждут установки. Сначала установите одно, потом начинайте следующее.</item>
+    </plurals>
+    <string name="srv_review_request_closed">Разработчик закрыл запрос раньше, чем вы установили приложение. Выберите другое.</string>
+    <plurals name="srv_review_use_first">
+        <item quantity="one">Сначала попользуйтесь приложением %1$d минуту.</item>
+        <item quantity="few">Сначала попользуйтесь приложением %1$d минуты.</item>
+        <item quantity="many">Сначала попользуйтесь приложением %1$d минут.</item>
+        <item quantity="other">Сначала попользуйтесь приложением %1$d минут.</item>
+    </plurals>
+    <string name="srv_review_come_back">Вернитесь через %1$s после первого визита (%2$s) и пользуйтесь приложением ещё %3$d мин.</string>
+    <string name="srv_review_opens_after">Отзыв откроется через %1$s после первого визита (%2$s).</string>
+    <string name="srv_review_use_another_day">Сначала зайдите в приложение в другой день.</string>
+    <plurals name="srv_review_spend_minutes">
+        <item quantity="one">Сначала проведите в приложении %1$d минуту.</item>
+        <item quantity="few">Сначала проведите в приложении %1$d минуты.</item>
+        <item quantity="many">Сначала проведите в приложении %1$d минут.</item>
+        <item quantity="other">Сначала проведите в приложении %1$d минут.</item>
+    </plurals>
+    <string name="srv_review_add_screenshot_review">Добавьте скриншот вашего отзыва в Google Play.</string>
+    <string name="srv_review_add_screenshot_feedback">Добавьте скриншот вашего личного отзыва в Google Play.</string>
+    <plurals name="srv_review_text_too_short">
+        <item quantity="one">Вставьте отзыв, оставленный в Google Play. Нужен минимум %1$d символ, а здесь %2$d.</item>
+        <item quantity="few">Вставьте отзыв, оставленный в Google Play. Нужно минимум %1$d символа, а здесь %2$d.</item>
+        <item quantity="many">Вставьте отзыв, оставленный в Google Play. Нужно минимум %1$d символов, а здесь %2$d.</item>
+        <item quantity="other">Вставьте отзыв, оставленный в Google Play. Нужно минимум %1$d символов, а здесь %2$d.</item>
+    </plurals>
+    <plurals name="srv_review_refuse_short_tix">
+        <item quantity="one">Отклонение замораживает %1$d tix до решения, а у вас %2$d.</item>
+        <item quantity="few">Отклонение замораживает %1$d tix до решения, а у вас %2$d.</item>
+        <item quantity="many">Отклонение замораживает %1$d tix до решения, а у вас %2$d.</item>
+        <item quantity="other">Отклонение замораживает %1$d tix до решения, а у вас %2$d.</item>
+    </plurals>
+    <plurals name="srv_review_recheck_short_tix">
+        <item quantity="one">Запрос удерживает %1$d tix, а у вас %2$d.</item>
+        <item quantity="few">Запрос удерживает %1$d tix, а у вас %2$d.</item>
+        <item quantity="many">Запрос удерживает %1$d tix, а у вас %2$d.</item>
+        <item quantity="other">Запрос удерживает %1$d tix, а у вас %2$d.</item>
+    </plurals>
+
+    <!-- ===== Why a review was not paid, shown with the review. -->
+    <string name="srv_review_not_found_on_play">В Google Play отзыв не найден, а новый скриншот не пришёл вовремя.</string>
+
+    <!-- ===== Taking a seat in a crew. -->
+    <string name="srv_seat_confirm_boxes">Подтвердите, что приложение доступно во всех странах и не ограничено по устройствам.</string>
+    <string name="srv_seat_appeal_run_over">Круг этой команды закончен, возвращаться некуда.</string>
+    <string name="srv_seat_not_out_of_run">Это приложение не выбывало из круга.</string>
+    <string name="srv_seat_appeal_owner_only">Попросить вернуть может только автор приложения.</string>
+    <string name="srv_seat_appeal_say_what">Расскажите, что случилось, чтобы поддержка TestTrack могла решить.</string>
+    <string name="srv_seat_appeal_already">Вы уже просили вернуть это приложение.</string>
+    <string name="srv_seat_app_moving">Приложение переносится на другой аккаунт и не может занять место.</string>
+    <string name="srv_seat_not_found">Такого места нет.</string>
+    <string name="srv_seat_not_yours">Это не ваше место.</string>
+    <string name="srv_seat_moved_crew">Место переехало в другую команду. Проверьте своё место ещё раз.</string>
+    <string name="srv_seat_already_out">Это место уже освобождено.</string>
+    <string name="srv_seat_crew_full_admin_only">Команда набрана, и круг назначен. Если уйти сейчас, четырнадцать человек потеряют две недели, поэтому убрать приложение может только поддержка TestTrack.</string>
+    <string name="srv_seat_phone_unknown">Этот телефон не даёт себя определить, поэтому занять место с него нельзя.</string>
+    <string name="srv_seat_same_phone">С этого телефона уже занято место в этой команде. Одно приложение с телефона на команду.</string>
+    <string name="srv_seat_app_moved_refresh">Приложение переехало в другую команду. Обновите и попробуйте снова.</string>
+    <string name="srv_seat_app_left_crew">Этого приложения больше нет в команде.</string>
+    <string name="srv_seat_waiting_on_answers">Это приложение ждёт ответов участников. Вместо этого ответьте, установилось ли оно.</string>
+    <string name="srv_seat_app_not_in_crew">Этого приложения нет в команде.</string>
+    <string name="srv_seat_live_app_feedback">Приложение уже в Play, а команды нужны для закрытого теста Play. Лучше попросите о нём отзывы.</string>
+    <string name="srv_seat_app_already_in_crew">Приложение уже в команде. Только одна команда за раз, иначе одни и те же две недели тестируют дважды, а засчитывают один раз.</string>
+    <string name="srv_seat_app_in_crew_other_account">Это приложение уже в команде на другом аккаунте. Если оно ваше, напишите в поддержку.</string>
+    <string name="srv_seat_app_public_feedback">Приложение уже открыто в Play, а команды нужны для закрытого теста Play. Лучше попросите о нём отзывы.</string>
+    <string name="srv_seat_appeal_waiting">Вы просите вернуть приложение %1$s (%2$s). Новое место можно занять после ответа поддержки TestTrack.</string>
+    <string name="srv_seat_appeal_waiting_unnamed">Вы просите вернуть приложение в его команду. Новое место можно занять после ответа поддержки TestTrack.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_app">Вы просите вернуть своё приложение (%1$s). Новое место можно занять после ответа поддержки TestTrack.</string>
+    <string name="srv_seat_appeal_waiting_unnamed_crew">Вы просите вернуть приложение %1$s в его команду. Новое место можно занять после ответа поддержки TestTrack.</string>
+    <string name="srv_seat_appeal_app_moved">%1$s: вернуть нельзя, приложение перенесено на другой аккаунт.</string>
+    <string name="srv_seat_appeal_app_elsewhere">%2$s: вернуть нельзя, приложение теперь здесь: %1$s.</string>
+    <string name="srv_seat_appeal_app_elsewhere_unnamed">%1$s: вернуть нельзя, приложение теперь в другой команде.</string>
+    <plurals name="srv_seat_short_tix">
+        <item quantity="one">Место стоит %1$d tix, а у вас %2$d. Напишите отзыв о чужом приложении в Circle, чтобы заработать ещё.</item>
+        <item quantity="few">Место стоит %1$d tix, а у вас %2$d. Напишите отзыв о чужом приложении в Circle, чтобы заработать ещё.</item>
+        <item quantity="many">Место стоит %1$d tix, а у вас %2$d. Напишите отзыв о чужом приложении в Circle, чтобы заработать ещё.</item>
+        <item quantity="other">Место стоит %1$d tix, а у вас %2$d. Напишите отзыв о чужом приложении в Circle, чтобы заработать ещё.</item>
+    </plurals>
+    <string name="srv_seat_not_visible">Play пока не показывает это приложение нашей группе тестировщиков. Добавьте группу %1$s в закрытый канал, выпустите версию и попробуйте снова.</string>
+    <string name="srv_seat_already_waiting">У вас уже есть приложение в ожидании: %1$s. Следующее место можно занять, когда эта команда наберётся.</string>
+    <string name="srv_seat_already_waiting_unnamed">У вас уже есть приложение в ожидании в команде. Следующее место можно занять, когда она наберётся.</string>
+
+    <!-- Both are night numbers -->
+    <string name="srv_seat_out_missed_days">Пропущены день %1$d и день %2$d.</string>
+    <string name="srv_seat_out_two_reports">Два участника не смогли его установить.</string>
+    <string name="srv_seat_out_not_checked">Команда стартовала раньше, чем удалось проверить в Play.</string>
+    <string name="srv_seat_out_app_deleted">Приложение удалено</string>
+    <string name="srv_seat_out_crew_cancelled">Команда отменена</string>
+    <string name="srv_seat_out_handed">Перенесено на другой аккаунт поддержкой TestTrack</string>
+
+    <!-- ===== Tix, the app's own credit. -->
+    <plurals name="srv_tix_not_enough">
+        <item quantity="one">Это стоит %1$d tix, а у вас %2$d.</item>
+        <item quantity="few">Это стоит %1$d tix, а у вас %2$d.</item>
+        <item quantity="many">Это стоит %1$d tix, а у вас %2$d.</item>
+        <item quantity="other">Это стоит %1$d tix, а у вас %2$d.</item>
+    </plurals>
+
+    <!-- ===== Sending a picture. -->
+    <string name="srv_upload_too_large">Картинка слишком большая.</string>
+    <string name="srv_upload_icon_unreadable">Эту картинку использовать нельзя. Выберите другую.</string>
+    <string name="srv_upload_photo_unreadable">Это фото использовать нельзя. Выберите другое.</string>
+    <string name="srv_upload_image_on_another_review">Это изображение уже прикреплено к другому отзыву.</string>
+    <string name="srv_upload_unreadable_picture">Не удалось прочитать картинку. Отправьте JPEG, PNG или WebP.</string>
+    <string name="srv_upload_review_not_yours">Картинки к отзыву добавляет тестировщик или автор приложения, который его проверяет.</string>
+    <string name="srv_upload_unknown_kind">Такие картинки мы не храним.</string>
+    <string name="srv_upload_wrong_format">Отправьте картинку в формате JPEG, PNG или WebP.</string>
+    <string name="srv_upload_empty">Картинка пустая.</string>
+    <string name="srv_upload_storage_full">Сейчас мы не можем сохранять новые картинки. Ваша отправится позже.</string>
+    <string name="srv_upload_id_taken">Такой id картинки уже занят. Отправьте с новым.</string>
+    <string name="srv_upload_too_many_waiting">Накопилось много картинок в ожидании. Дождитесь отправки, прежде чем добавлять ещё.</string>
+    <string name="srv_upload_daily_limit">Сегодня вы отправили слишком много картинок. Попробуйте завтра.</string>
+    <string name="srv_upload_say_which_app">Укажите, какого приложения эта картинка.</string>
+    <string name="srv_upload_crew_ended">Команда давно закончила и больше не принимает картинки.</string>
+    <string name="srv_upload_not_arrived">Картинка до нас не дошла. Отправьте ещё раз.</string>
+    <string name="srv_upload_choose_own">Выберите картинку, которую отправляли вы.</string>
+    <string name="srv_upload_other_purpose">Эта картинка была отправлена для другого.</string>
+    <string name="srv_upload_other_crew">Эта картинка снята в другой команде.</string>
+    <string name="srv_upload_no_file">Такого файла нет.</string>
+    <string name="srv_upload_file_gone">Этого файла больше нет на диске.</string>
+    <string name="srv_upload_file_not_yours">У вас нет доступа к этому файлу.</string>
+    <string name="srv_upload_members_only_see">Картинки команды видят только участники.</string>
+    <string name="srv_upload_pictures_gone">Команда давно закончила, её картинки удалены.</string>
+    <string name="srv_upload_night_no_picture">За этот день картинку добавить нельзя.</string>
+    <string name="srv_upload_open_app_first">Сначала откройте приложение. Скриншот прикрепляется к визиту.</string>
+    <string name="srv_upload_picture_already_attached">Эта картинка уже прикреплена в другом месте.</string>
+
+    <!-- ===== Volunteering in a crew. -->
+    <string name="srv_volunteer_phone_unknown">Этот телефон не даёт себя определить, поэтому волонтёрство с него недоступно.</string>
+    <string name="srv_volunteer_not_started">Эта команда ещё не стартовала. Волонтёры вступают после начала первого дня.</string>
+    <string name="srv_volunteer_too_late">У этой команды последний день, вступать уже поздно.</string>
+    <string name="srv_volunteer_has_seat">У вас в этой команде есть место со своим приложением, поэтому волонтёром стать нельзя.</string>
+    <string name="srv_volunteer_same_phone">С этого телефона уже занято место в этой команде. Одно с телефона на команду.</string>
+    <string name="srv_volunteer_no_room">В этой команде сейчас нет свободных мест.</string>
+    <string name="srv_volunteer_no_place">Такого места волонтёра нет.</string>
+    <string name="srv_volunteer_not_active">Вы больше не волонтёр в этой команде.</string>
+    <string name="srv_volunteer_just_joined_this">Вы или этот телефон только что вступили в эту команду волонтёром.</string>
+    <string name="srv_volunteer_just_joined_another">Вы или этот телефон только что вступили в другую команду волонтёром.</string>
+    <string name="srv_volunteer_already_in_crew">Вы уже волонтёр в этой команде.</string>
+    <string name="srv_volunteer_gone_left">Вы вышли из этой команды и снова стать в ней волонтёром не можете.</string>
+    <string name="srv_volunteer_gone_out">Вы выбыли из этой команды и снова стать в ней волонтёром не можете.</string>
+    <string name="srv_volunteer_gone_released">Ваше место в этой команде закрылось, занять его снова нельзя.</string>
+    <string name="srv_volunteer_gone_removed">Поддержка TestTrack убрала вас из этой команды, вернуться нельзя.</string>
+    <string name="srv_volunteer_gone_done">Вы уже были волонтёром в этой команде.</string>
+    <string name="srv_volunteer_already_other">Вы уже волонтёр (%1$s). Сначала закончите там круг или выйдите.</string>
+    <string name="srv_volunteer_already_other_unnamed">Вы уже волонтёр в другой команде. Сначала закончите там круг или выйдите.</string>
+    <string name="srv_volunteer_already_one_unnamed">Вы уже волонтёр в одной команде. Сначала закончите там круг или выйдите.</string>
+    <plurals name="srv_volunteer_account_full">
+        <item quantity="one">Одновременно можно быть волонтёром в %1$d команде. Сначала закончите или выйдите.</item>
+        <item quantity="few">Одновременно можно быть волонтёром в %1$d командах. Сначала закончите или выйдите.</item>
+        <item quantity="many">Одновременно можно быть волонтёром в %1$d командах. Сначала закончите или выйдите.</item>
+        <item quantity="other">Одновременно можно быть волонтёром в %1$d командах. Сначала закончите или выйдите.</item>
+    </plurals>
+    <plurals name="srv_volunteer_phone_full">
+        <item quantity="one">С этого телефона уже волонтёрят в %1$d команде. Сначала закончите или выйдите.</item>
+        <item quantity="few">С этого телефона уже волонтёрят в %1$d командах. Сначала закончите или выйдите.</item>
+        <item quantity="many">С этого телефона уже волонтёрят в %1$d командах. Сначала закончите или выйдите.</item>
+        <item quantity="other">С этого телефона уже волонтёрят в %1$d командах. Сначала закончите или выйдите.</item>
+    </plurals>
+
+    <!-- ===== Why a volunteer spot ended -->
+    <string name="srv_volunteer_end_app_back">В круг вернулось приложение.</string>
+    <string name="srv_volunteer_end_missed_night">Пропущен день %1$d.</string>
+</resources>

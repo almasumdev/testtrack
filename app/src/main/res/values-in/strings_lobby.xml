@@ -1,0 +1,340 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lobby_heading_your_app">Aplikasi kamu</string>
+    <string name="lobby_heading_your_part">Bagian kamu</string>
+    <string name="lobby_heading_apps">Aplikasi</string>
+    <string name="lobby_heading_your_nights">Hari test kamu</string>
+    <string name="lobby_heading_does_it_install">Bisa di-install di HP kamu?</string>
+
+    <!-- A finished crew's page, when it cannot be read. -->
+    <string name="lobby_record_load_failed">Crew ini tidak bisa dimuat</string>
+
+    <!-- How many answers decide an app. %1$d is the number of answers needed. -->
+    <plurals name="lobby_decides">
+        <item quantity="other">%1$d jawaban Ya atau %1$d jawaban Tidak menentukan hasilnya.</item>
+    </plurals>
+    <string name="lobby_asked_why">Play tidak bisa mengecek aplikasi ini, jadi anggota yang menentukan.</string>
+    <string name="lobby_asked_step_install">1. Install aplikasi dari barisnya.</string>
+    <string name="lobby_asked_step_answer">2. Setelah ada di HP, baris itu menanyakan apakah aplikasinya jalan. Jawab Ya atau Tidak.</string>
+    <string name="lobby_asked_step_wont">3. Tidak bisa di-install? Ketuk barisnya dan beri tahu.</string>
+
+    <!-- The card at the top of a crew that has not started yet. -->
+    <string name="lobby_chip_filling">Terisi %1$d dari %2$d</string>
+    <plurals name="lobby_more_and_starts">
+        <item quantity="other">Kurang %1$d lagi, langsung mulai</item>
+    </plurals>
+    <string name="lobby_filling_line">Mulai tengah malam waktu kamu, di hari crew ini penuh. Install aplikasi lain sekarang, jadi di hari pertama tinggal membukanya.</string>
+    <plurals name="lobby_meter_in">
+        <item quantity="other">%1$d masuk</item>
+    </plurals>
+    <plurals name="lobby_meter_checked">
+        <item quantity="other">%1$d sedang dicek</item>
+    </plurals>
+    <string name="lobby_meter_in_and_checked">%1$s, %2$s</string>
+    <plurals name="lobby_meter_seats">
+        <item quantity="other">%1$d tempat</item>
+    </plurals>
+    <string name="lobby_chip_volunteer_from">Volunteer mulai hari ke-%1$d</string>
+    <string name="lobby_starts_in">Mulai %1$s lagi</string>
+    <string name="lobby_starts_in_any_moment">Sebentar lagi mulai</string>
+    <plurals name="lobby_volunteer_wait_line">
+        <item quantity="other">Install %1$d aplikasi sebelum tengah malam waktu kamu. Belum ada yang dihitung sebelum itu.</item>
+    </plurals>
+    <string name="lobby_you_join_night">Kamu gabung di hari ke-%1$d</string>
+    <plurals name="lobby_nights_for_you">
+        <item quantity="other">%1$d hari buat kamu</item>
+    </plurals>
+    <string name="lobby_chip_joining_day">Gabung di hari ke-%1$d</string>
+    <string name="lobby_joining_line">Crew ini sudah jalan. Hari pertama kamu adalah hari ke-%1$d, mulai tengah malam waktu kamu. Install yang lain sebelum itu, dan tidak ada hari yang merugikan kamu.</string>
+    <string name="lobby_you_join_day">Kamu gabung di hari ke-%1$d</string>
+    <plurals name="lobby_days_for_you">
+        <item quantity="other">%1$d hari buat kamu</item>
+    </plurals>
+    <string name="lobby_chip_full">Penuh, %1$d dari %2$d</string>
+    <plurals name="lobby_full_line">
+        <item quantity="other">Hari pertama mulai tengah malam waktu kamu. Install %1$d yang lain sebelum itu, dan tidak ada hari yang merugikan kamu.</item>
+    </plurals>
+    <string name="lobby_everyone_in">Semua sudah masuk</string>
+    <string name="lobby_day_one_midnight">Hari pertama mulai tengah malam waktu kamu</string>
+
+    <!-- Your app's card before the start: the chip, then one sentence on where it stands. -->
+    <string name="lobby_chip_checking">Dicek</string>
+    <string name="lobby_chip_in">Masuk</string>
+    <string name="lobby_app_checking">Play tidak bisa mengeceknya, jadi anggota sedang mencobanya.</string>
+    <string name="lobby_app_reported">Play menampilkannya ke grup tester, tapi ada anggota yang mengalami masalah.</string>
+    <string name="lobby_app_shown_full">Play menampilkannya ke grup tester. Crew sudah penuh, jadi aplikasi ini tetap di dalam.</string>
+    <string name="lobby_app_shown">Play menampilkannya ke grup tester.</string>
+    <string name="lobby_votes_so_far">Sejauh ini %1$d Ya dan %2$d Tidak.</string>
+    <string name="lobby_check_sign_in">Pastikan akun loginnya bisa dipakai.</string>
+    <string name="lobby_one_more_report">Satu laporan lagi dan aplikasinya dikembalikan. Pastikan akun loginnya masih bisa dipakai.</string>
+    <string name="lobby_take_back_out">Keluarkan lagi</string>
+    <string name="lobby_taking_out">Sedang dikeluarkan</string>
+    <plurals name="lobby_tix_come_back">
+        <item quantity="other">%1$d tix kamu kembali penuh.</item>
+    </plurals>
+    <plurals name="lobby_reports">
+        <item quantity="other">%1$d laporan</item>
+    </plurals>
+
+    <!-- Your app was sent back, or taken out, before the run. %1$s is the crew's name. -->
+    <string name="lobby_chip_sent_back">Dikembalikan</string>
+    <string name="lobby_chip_taken_out">Dikeluarkan</string>
+    <string name="lobby_not_in_any_more">Sudah tidak ada di %1$s.</string>
+    <string name="lobby_team_took_app_out">Tim TestTrack mengeluarkan aplikasi kamu</string>
+    <string name="lobby_your_app_came_back">Aplikasi kamu dikembalikan</string>
+    <string name="lobby_it_is_not_in">Sudah tidak ada di %1$s.</string>
+    <string name="lobby_came_back_before_run">Dikembalikan ke kamu sebelum test mulai.</string>
+    <string name="lobby_members_wrote">Tulisan anggota. Nama penulisnya tidak ditampilkan.</string>
+    <string name="lobby_put_in_again">Masukkan ke crew lagi</string>
+    <string name="lobby_fix_then_put_in">Perbaiki, lalu masukkan lagi</string>
+    <string name="lobby_fix_whats_wrong">Perbaiki masalahnya, lalu masukkan ke crew lagi.</string>
+
+    <!-- What happened to the tix of a seat that left. -->
+    <plurals name="lobby_tix_are_back">
+        <item quantity="other">%1$d tix kamu sudah kembali.</item>
+    </plurals>
+    <plurals name="lobby_tix_on_way_back">
+        <item quantity="other">%1$d tix kamu sedang dikembalikan.</item>
+    </plurals>
+    <string name="lobby_placed_free">Dimasukkan gratis oleh tim TestTrack, jadi tidak ada yang perlu dikembalikan.</string>
+    <plurals name="lobby_its_tix_refunded">
+        <item quantity="other">%1$d tix-nya sudah dikembalikan.</item>
+    </plurals>
+    <string name="lobby_seats_kept">Begitu test mulai, tempat sudah terkunci, jadi tix untuk tempat ini tidak dikembalikan.</string>
+
+    <!-- A crew's card in the list of crews. Short: it shares a line with another text. -->
+    <string name="lobby_row_count_in">%1$d dari %2$d masuk</string>
+    <string name="lobby_row_taken_out">Dikeluarkan tim</string>
+    <string name="lobby_row_needs_fix">Aplikasi kamu perlu diperbaiki</string>
+    <string name="lobby_row_checking">Anggota sedang mengecek aplikasi kamu</string>
+    <string name="lobby_row_starts_any_moment">Sebentar lagi mulai</string>
+    <string name="lobby_row_seat_held">Tempat kamu aman</string>
+    <string name="lobby_row_votes">%1$d Ya, %2$d Tidak</string>
+    <plurals name="lobby_row_check_reports">
+        <item quantity="other">Cek laporannya</item>
+    </plurals>
+    <string name="lobby_row_your_day">Hari ke-%1$d untuk kamu</string>
+    <string name="lobby_row_at_midnight">Tengah malam</string>
+    <plurals name="lobby_row_more_to_start">
+        <item quantity="other">%1$d lagi untuk mulai</item>
+    </plurals>
+    <plurals name="lobby_row_tix_returned">
+        <item quantity="other">%1$d tix dikembalikan</item>
+    </plurals>
+    <string name="lobby_row_no_tix_charged">Tidak ada tix terpotong</string>
+    <string name="lobby_row_no_tix_returned">Tix tidak dikembalikan</string>
+    <string name="lobby_row_see_refund">Lihat detail pengembalian</string>
+
+    <!-- Read out by TalkBack for the strip of app icons on a crew's card. -->
+    <plurals name="lobby_icons_confirmed">
+        <item quantity="other">%1$d terkonfirmasi</item>
+    </plurals>
+    <plurals name="lobby_icons_checking">
+        <item quantity="other">%1$d sedang dicek</item>
+    </plurals>
+    <plurals name="lobby_icons_open">
+        <item quantity="other">%1$d tempat kosong</item>
+    </plurals>
+    <string name="lobby_icons_summary">%1$s, %2$s, %3$s.</string>
+    <string name="lobby_icons_your_dot">Titik menandai aplikasi kamu.</string>
+
+    <!-- The line under an app's name in a crew's page. %1$s is its owner's name. [b]..[/b] is
+         coloured: the app has a sign-in to copy. -->
+    <string name="lobby_owner_by">oleh %1$s</string>
+    <string name="lobby_owner_by_sign_in">oleh %1$s, [b]ada akun login[/b]</string>
+    <string name="lobby_owner_by_not_from_play">oleh %1$s, bukan dari Google Play</string>
+    <string name="lobby_owner_by_votes">oleh %1$s, %2$d Ya dan %3$d Tidak</string>
+    <string name="lobby_owner_by_sign_in_votes">oleh %1$s, [b]ada akun login[/b], %2$d Ya dan %3$d Tidak</string>
+    <string name="lobby_owner_by_on_phone">oleh %1$s, ada di HP kamu</string>
+    <string name="lobby_owner_by_yes_so_far">oleh %1$s, sejauh ini %2$d Ya</string>
+    <string name="lobby_owner_by_sign_in_yes_so_far">oleh %1$s, [b]ada akun login[/b], sejauh ini %2$d Ya</string>
+    <string name="lobby_owner_by_nobody_answered">oleh %1$s, belum ada yang jawab</string>
+    <string name="lobby_owner_by_sign_in_nobody_answered">oleh %1$s, [b]ada akun login[/b], belum ada yang jawab</string>
+    <string name="lobby_chip_reported">Dilaporkan</string>
+    <string name="lobby_chip_being_checked">Sedang dicek</string>
+    <string name="lobby_chip_installed">Ter-install</string>
+    <string name="lobby_chip_said_yes">Jawaban kamu Ya</string>
+    <string name="lobby_chip_said_no">Jawaban kamu Tidak</string>
+    <string name="lobby_button_it_installed">Berhasil di-install</string>
+
+    <!-- The owner's private testers: people asked by email who open the app when they like. -->
+    <string name="lobby_private_testers">Tester privat</string>
+    <string name="lobby_private_cancel_invite_title">Batalkan undangan %1$s?</string>
+    <string name="lobby_private_remove_title">Hapus %1$s?</string>
+    <string name="lobby_private_ask_again">Bisa diundang lagi nanti.</string>
+    <string name="lobby_private_remove_body">%1$s berhenti test %2$s, dan riwayat harinya hilang dari daftar ini.</string>
+    <string name="lobby_private_cancel_invite">Batalkan undangan</string>
+    <string name="lobby_private_keep">Biarkan</string>
+    <string name="lobby_private_load_failed">Tester privat tidak bisa dimuat</string>
+    <string name="lobby_private_none_title">Belum ada tester privat</string>
+    <string name="lobby_private_none_body">Tambah orang lewat email akun TestTrack mereka. Mereka membuka %1$s kapan saja, dan hanya kamu yang melihatnya.</string>
+    <string name="lobby_private_add_tester">Tambah tester</string>
+    <string name="lobby_private_testers_heading">Tester</string>
+    <string name="lobby_private_only_you">Hanya kamu yang melihat ini.</string>
+    <string name="lobby_private_grid_note">Dibuka atau tidak, di setiap hari mereka ikut</string>
+    <string name="lobby_private_ends_tonight">Test berakhir bersama %1$s setelah hari ini.</string>
+    <plurals name="lobby_private_ends_in">
+        <item quantity="other">Test berakhir bersama %1$s dalam %2$d hari.</item>
+    </plurals>
+
+    <!-- The line on the way into private testers. -->
+    <plurals name="lobby_private_count_testing">
+        <item quantity="other">%1$d sedang test</item>
+    </plurals>
+    <plurals name="lobby_private_count_invited">
+        <item quantity="other">%1$d diundang</item>
+    </plurals>
+    <string name="lobby_private_counts_one">%1$s. Hanya kamu yang melihatnya.</string>
+    <string name="lobby_private_counts_two">%1$s, %2$s. Hanya kamu yang melihatnya.</string>
+    <string name="lobby_private_counts_none">Tambah orang lewat email. Hanya kamu yang melihatnya.</string>
+
+    <!-- A tester's state, under their name. -->
+    <string name="lobby_tester_invited">Diundang, belum dijawab</string>
+    <string name="lobby_tester_declined">Menolak undangan kamu</string>
+    <string name="lobby_tester_left">Berhenti test</string>
+    <string name="lobby_tester_ended">Test selesai</string>
+    <string name="lobby_tester_removed">Dihapus</string>
+    <string name="lobby_opened_tonight">Dibuka hari ini</string>
+    <string name="lobby_not_opened_tonight">Belum dibuka hari ini</string>
+    <string name="lobby_tester_nobody">Tidak ada yang sedang test</string>
+    <string name="lobby_tester_opened_of">%1$d dari %2$d sudah buka hari ini</string>
+
+    <!-- The sheet that invites a tester by email. -->
+    <string name="lobby_add_title">Tambah tester privat</string>
+    <string name="lobby_add_until">Sampai %1$s selesai</string>
+    <string name="lobby_add_email">Email</string>
+    <string name="lobby_add_hint">Email akun TestTrack mereka, harus persis.</string>
+    <string name="lobby_add_check_spelling">Cek ejaannya, atau minta mereka login ke TestTrack dengan email itu dulu.</string>
+    <string name="lobby_add_send">Kirim undangan</string>
+    <string name="lobby_add_chip_you">Kamu</string>
+    <string name="lobby_add_chip_testing">Sedang test</string>
+    <string name="lobby_add_chip_declined">Menolak</string>
+    <string name="lobby_add_already_tests">%1$s sudah jadi tester aplikasi ini.</string>
+    <string name="lobby_add_already_invited">%1$s sudah diundang.</string>
+
+    <!-- An invite to test someone's app, and the sheet that answers it. -->
+    <string name="lobby_invite_from">Undangan dari %1$s</string>
+    <string name="lobby_invite_row_line">Test %1$s. Tanpa tix, tanpa aturan.</string>
+    <string name="lobby_invite_see">Lihat</string>
+    <string name="lobby_invite_title">Test %1$s?</string>
+    <string name="lobby_invite_subtitle_from">Dari %1$s</string>
+    <string name="lobby_invite_open_when">Buka dari TestTrack kapan saja.</string>
+    <string name="lobby_invite_only_owner">[b]Hanya %1$s yang melihat[/b] hari kamu membukanya.</string>
+    <string name="lobby_invite_no_rules">Tanpa tix dan tanpa aturan. Bisa berhenti kapan saja.</string>
+    <string name="lobby_invite_ends_when">Berakhir saat %1$s selesai.</string>
+    <string name="lobby_invite_decline">Tolak</string>
+    <string name="lobby_invite_accept">Terima</string>
+
+    <!-- Testing someone's app: the list on the run tab, and the app's own page. -->
+    <string name="lobby_private_testing">Test privat</string>
+    <string name="lobby_private_testing_note">Tidak ada tix dan aturan di sini. Hanya pemilik aplikasi yang melihat kapan kamu membukanya.</string>
+    <string name="lobby_band_starts_midnight">Mulai tengah malam waktu kamu</string>
+    <string name="lobby_band_not_installed">Belum di-install</string>
+    <string name="lobby_tile_for_owner">Untuk %1$s</string>
+    <string name="lobby_page_for_owner">Test privat untuk %1$s</string>
+    <string name="lobby_page_gone_title">Sudah tidak test ini</string>
+    <string name="lobby_page_gone_body">Undangannya sudah dijawab atau test-nya sudah selesai.</string>
+    <string name="lobby_page_open_app">Buka %1$s</string>
+    <string name="lobby_page_install_app">Install %1$s</string>
+    <string name="lobby_page_stop_title">Berhenti test %1$s?</string>
+    <string name="lobby_page_stop_body">%1$s tetap menyimpan hari kamu membukanya. Hanya undangan baru yang bisa memulainya lagi.</string>
+    <string name="lobby_page_stop">Berhenti test</string>
+    <string name="lobby_page_keep_testing">Lanjut test</string>
+    <string name="lobby_page_stopped">Berhenti</string>
+    <string name="lobby_night_of">Hari ke-%1$d dari %2$d</string>
+    <plurals name="lobby_page_ends_in">
+        <item quantity="other">Berakhir %1$d hari lagi</item>
+    </plurals>
+    <string name="lobby_page_ends_tonight">Berakhir setelah hari ini</string>
+    <plurals name="lobby_page_counts_after">
+        <item quantity="other">Dihitung setelah tampil di layar %1$d detik, seperti di crew. Tidak ada screenshot.</item>
+    </plurals>
+    <string name="lobby_stopped_crew_ended">%1$s selesai, jadi test berhenti</string>
+    <string name="lobby_stopped_owner">Test untuk %1$s berhenti</string>
+    <string name="lobby_stopped_crew_ended_sentence">%1$s selesai, jadi test berhenti.</string>
+    <string name="lobby_stopped_owner_sentence">Test untuk %1$s berhenti.</string>
+    <string name="lobby_opened_none">Buka hari ini dan %1$s akan melihatnya. Orang lain tidak.</string>
+    <plurals name="lobby_opened_of">
+        <item quantity="other">Kamu membukanya di %1$d dari %2$d hari. %3$s melihat tiap harinya, orang lain tidak.</item>
+    </plurals>
+
+    <!-- Volunteers: people with no app in a crew who open its apps every night for tix. -->
+    <string name="lobby_vol_heading">Jadi volunteer di crew yang sudah jalan</string>
+    <string name="lobby_vol_no_app_needed">Tidak perlu aplikasi. Dapat [b]%1$s[/b] per hari</string>
+    <plurals name="lobby_vol_spots">
+        <item quantity="other">%1$d tempat</item>
+    </plurals>
+    <string name="lobby_vol_you_here">Kamu volunteer di sini</string>
+    <plurals name="lobby_vol_up_to">
+        <item quantity="other">Sampai %1$d tix</item>
+    </plurals>
+    <string name="lobby_vol_button">Volunteer</string>
+    <string name="lobby_vol_no_spots">Tidak ada tempat kosong</string>
+
+    <!-- The sheet that takes a volunteer place. %1$s is the crew's name. -->
+    <string name="lobby_join_title">Jadi volunteer di %1$s</string>
+    <string name="lobby_join_subtitle">%1$s, %2$s</string>
+    <plurals name="lobby_join_open_all">
+        <item quantity="other">[b]Buka semua %1$d aplikasi setiap hari[/b], putaran yang sama dengan anggota, termasuk screenshot.</item>
+    </plurals>
+    <plurals name="lobby_join_pay">
+        <item quantity="other">[b]%1$d tix untuk tiap hari yang kamu selesaikan.[/b] %2$s</item>
+    </plurals>
+    <plurals name="lobby_join_most">
+        <item quantity="other">Maksimal %1$d tix di crew ini.</item>
+    </plurals>
+    <string name="lobby_join_miss">[b]Bolong sehari, kamu keluar.[/b] Satu aplikasi saja tidak dibuka sudah dihitung bolong.</string>
+    <string name="lobby_join_chat">Bisa chat dengan crew. Laporan dan voting hanya untuk anggota.</string>
+    <string name="lobby_join_leave">Bisa keluar kapan saja. Tix yang sudah didapat tetap milik kamu.</string>
+    <string name="lobby_join_first_night">Hari pertama kamu adalah [b]hari ke-%1$d[/b], mulai tengah malam waktu kamu. Install aplikasinya sebelum itu.</string>
+
+    <!-- A volunteer's card while the crew runs. -->
+    <string name="lobby_vol_card_title">Sebagai volunteer</string>
+    <plurals name="lobby_vol_card_pay">
+        <item quantity="other">%1$d tix untuk tiap hari yang kamu selesaikan</item>
+    </plurals>
+    <string name="lobby_vol_leave">Keluar</string>
+    <plurals name="lobby_vol_stat_nights_done">
+        <item quantity="other">hari selesai</item>
+    </plurals>
+    <plurals name="lobby_vol_stat_nights_to_go">
+        <item quantity="other">hari lagi</item>
+    </plurals>
+    <string name="lobby_vol_stat_earned">didapat</string>
+    <string name="lobby_vol_stat_earned_kept">didapat, tetap milik kamu</string>
+
+    <!-- A volunteer's place that is over: chip, headline, one line. %1$s is the crew's name. -->
+    <string name="lobby_vol_out_chip">Keluar</string>
+    <string name="lobby_vol_out_title">Kamu keluar dari %1$s</string>
+    <string name="lobby_vol_night_missed">Hari ke-%1$d tidak selesai.</string>
+    <string name="lobby_vol_a_night_missed">Ada satu hari yang tidak selesai.</string>
+    <string name="lobby_vol_closed_chip">Tempat ditutup</string>
+    <string name="lobby_vol_closed_title">Tempat volunteer kamu di %1$s ditutup</string>
+    <string name="lobby_vol_closed_line">Ada aplikasi yang masuk lagi ke test. Hari yang sudah kamu selesaikan tetap dibayar.</string>
+    <string name="lobby_vol_removed_title">Tim TestTrack mengeluarkan kamu dari %1$s</string>
+    <string name="lobby_vol_left_chip">Keluar</string>
+    <string name="lobby_vol_left_title">Kamu keluar dari %1$s</string>
+    <string name="lobby_vol_nights_paid">Hari yang sudah kamu selesaikan tetap dibayar.</string>
+    <string name="lobby_vol_find_another">Cari crew lain</string>
+    <string name="lobby_vol_one_miss">Volunteer keluar setelah bolong sehari, jadi kamu tidak bisa masuk lagi ke %1$s.</string>
+    <string name="lobby_vol_not_again">Kamu tidak bisa jadi volunteer di %1$s lagi.</string>
+    <string name="lobby_vol_tile_ended">Sudah tidak volunteer di sini</string>
+    <plurals name="lobby_vol_tile_paid">
+        <item quantity="other">Volunteer, %1$d tix per hari</item>
+    </plurals>
+
+    <!-- Finished volunteer places, in the record list. -->
+    <string name="lobby_stint_out">Kamu dikeluarkan</string>
+    <string name="lobby_stint_removed">Tim TestTrack mengeluarkan kamu</string>
+    <string name="lobby_stint_released">Tempat ditutup saat ada aplikasi masuk lagi</string>
+    <string name="lobby_stint_done">Kamu volunteer sampai selesai</string>
+    <string name="lobby_stint_left_early">Kamu keluar sebelum hari pertama</string>
+    <string name="lobby_stint_left_after">Kamu keluar setelah hari ke-%1$d</string>
+    <string name="lobby_stint_dates_same_month">%1$s sampai %2$s</string>
+    <string name="lobby_stint_dates">%1$s sampai %2$s</string>
+
+    <!-- Messages about taking a volunteer place. -->
+    <string name="lobby_vol_cant_now">Sekarang belum bisa jadi volunteer.</string>
+    <string name="lobby_vol_no_phone_id">HP ini tidak bisa diidentifikasi, jadi tidak bisa jadi volunteer.</string>
+    <string name="lobby_vol_one_at_a_time">Untuk sekarang, volunteer hanya bisa di satu crew.</string>
+</resources>

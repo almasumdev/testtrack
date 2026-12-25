@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used on several Circle pages. -->
+    <string name="circle_kind_live">লাইভ অ্যাপ</string>
+    <string name="circle_kind_closed">Closed test</string>
+    <string name="circle_ask_for_feedback">ফিডব্যাক নিন</string>
+    <string name="circle_sign_in">সাইন-ইন করুন</string>
+    <string name="circle_reviewer_name">রিভিউয়ার</string>
+    <string name="circle_the_reviewer">রিভিউয়ার</string>
+    <string name="circle_accepted">Approve হয়েছে</string>
+    <string name="circle_refused">Reject হয়েছে</string>
+    <string name="circle_ran_out">সময় শেষ</string>
+    <string name="circle_given_up">ছেড়ে দেওয়া</string>
+    <string name="circle_refused_deciding">Reject, টিম দেখছে</string>
+    <string name="circle_open_on_play">Google Play-তে %1$s খুলুন</string>
+    <string name="circle_accept_and_pay">Approve করে tix দিন</string>
+    <plurals name="circle_hours">
+        <item quantity="one">%1$d ঘণ্টা</item>
+        <item quantity="other">%1$d ঘণ্টা</item>
+    </plurals>
+    <string name="circle_step_of">ধাপ %1$d/%2$d</string>
+    <string name="circle_first_screenshot">প্রথম স্ক্রিনশট</string>
+    <string name="circle_first_screenshot_at">প্রথম স্ক্রিনশট, %1$s</string>
+    <string name="circle_updated">আপডেট করা</string>
+    <string name="circle_updated_at">আপডেট করা, %1$s</string>
+    <string name="circle_new_when_asked">নতুন, বলার পর Play থেকে তোলা</string>
+
+    <!-- The tabs of Circle. -->
+    <string name="circle_tab_feedback">ফিডব্যাক</string>
+    <string name="circle_tab_mine">আমার রিভিউ</string>
+    <string name="circle_tab_check">চেক বাকি</string>
+
+    <!-- The Feedback list. -->
+    <string name="circle_loading_content">Circle লোড হচ্ছে</string>
+    <string name="circle_feed_ask_note">নিজের অ্যাপের রিভিউ নিন</string>
+    <string name="circle_feed_full">এখন ভর্তি</string>
+    <string name="circle_feed_live_written">লাইভ অ্যাপ, লিখিত রিভিউ</string>
+    <string name="circle_feed_live_detailed">লাইভ অ্যাপ, বিস্তারিত রিভিউ</string>
+    <string name="circle_feed_closed_written">Closed test, লিখিত রিভিউ</string>
+    <string name="circle_feed_closed_detailed">Closed test, বিস্তারিত রিভিউ</string>
+    <string name="circle_notify_title">নোটিফিকেশন চালু করবেন?</string>
+    <string name="circle_notify_body">আপনার অ্যাপের রিভিউ এলে বা আপনার রিভিউ approve হলে জানাব।</string>
+    <string name="circle_notify_allow">অনুমতি দিন</string>
+    <string name="circle_notify_not_now">এখন থাক</string>
+    <string name="circle_feed_offline">Circle লোড হয়নি</string>
+    <string name="circle_feed_empty_title">এখন কেউ ফিডব্যাক চাইছেন না</string>
+    <string name="circle_feed_empty_body">কেউ নিজের অ্যাপের ফিডব্যাক চাইলে এখানে দেখাবে। আপনিও চাইতে পারেন।</string>
+    <string name="circle_proof_picture">প্রমাণ হিসেবে পাঠানো স্ক্রিনশট</string>
+    <string name="circle_your_app">আপনার অ্যাপ</string>
+    <plurals name="circle_snack_closed">
+        <item quantity="one">বন্ধ হয়েছে। আপনার %1$d tix ফেরত এসেছে।</item>
+        <item quantity="other">বন্ধ হয়েছে। আপনার %1$d tix ফেরত এসেছে।</item>
+    </plurals>
+    <string name="circle_snack_fixed">হয়ে গেছে। টেস্টারদের জানানো হয়েছে।</string>
+
+    <!-- My reviews tab. -->
+    <string name="circle_mine_signed_out_title">আপনার রিভিউগুলো এখানে থাকে</string>
+    <string name="circle_mine_signed_out_body">অ্যাপ রিভিউ করতে, আর tix পাওয়া পর্যন্ত কোনটা কোথায় আছে দেখতে সাইন-ইন করুন।</string>
+    <string name="circle_mine_offline">আপনার রিভিউ লোড করা যায়নি</string>
+    <string name="circle_mine_empty_title">এখনো কোনো রিভিউ নেই</string>
+    <string name="circle_mine_empty_body">ফিডব্যাক ট্যাব থেকে একটা অ্যাপ বেছে নিন। যে রিভিউই নেবেন, এখানে দেখতে পাবেন।</string>
+    <string name="circle_mine_find">রিভিউ করার অ্যাপ খুঁজুন</string>
+    <string name="circle_mine_in_progress">চলছে</string>
+    <string name="circle_mine_waiting">ডেভেলপারের অপেক্ষায়</string>
+    <string name="circle_mine_history">আগেরগুলো</string>
+
+    <!-- My reviews tickets. -->
+    <plurals name="circle_next_use_minutes">
+        <item quantity="one">%1$d মিনিট চালান</item>
+        <item quantity="other">%1$d মিনিট চালান</item>
+    </plurals>
+    <string name="circle_next_review_on_play">Play-তে রিভিউ দিন</string>
+    <string name="circle_next_feedback_on_play">Play-তে ফিডব্যাক দিন</string>
+    <string name="circle_next_retake">স্ক্রিনশট আবার তুলুন</string>
+    <string name="circle_next_paused">বন্ধ: ইনস্টল হচ্ছে না</string>
+    <string name="circle_next_install_by">%1$s-এর মধ্যে ইনস্টল</string>
+    <string name="circle_next_start_again">স্লট পেতে আবার শুরু</string>
+    <string name="circle_next_no_slots">আর স্লট নেই</string>
+    <string name="circle_next_try_at">%1$s-এ আবার চেষ্টা</string>
+    <string name="circle_next_try_tomorrow">কাল আবার চেষ্টা করুন</string>
+    <string name="circle_next_install">Play থেকে ইনস্টল</string>
+    <string name="circle_next_opens">খুলবে %1$s</string>
+    <string name="circle_next_ready">রিভিউ দেওয়ার জন্য রেডি</string>
+    <string name="circle_next_use_longer">আরেকটু চালান</string>
+    <string name="circle_next_another_day">অন্য আরেক দিন খুলুন</string>
+    <string name="circle_next_two_days">দুই দিন চালান</string>
+    <string name="circle_next_back">আবার আসুন %1$s</string>
+    <plurals name="circle_next_use_more">
+        <item quantity="one">আরও %1$d মিনিট চালান</item>
+        <item quantity="other">আরও %1$d মিনিট চালান</item>
+    </plurals>
+    <string name="circle_with_developer">ডেভেলপারের কাছে</string>
+    <string name="circle_with_you">Reject, উত্তর দিতে পারেন</string>
+    <string name="circle_with_team">টিম সিদ্ধান্ত নিচ্ছে</string>
+    <string name="circle_note_answer_once">একবারই উত্তর দেওয়া যায়</string>
+    <string name="circle_note_answer_in">আপনার উত্তর পৌঁছেছে</string>
+    <string name="circle_note_answer_over">উত্তর দেওয়ার সময় শেষ</string>
+    <string name="circle_note_half">এখানে পাঠানো, তাই অর্ধেক tix</string>
+    <string name="circle_note_sent_on">%1$s তারিখে পাঠানো</string>
+    <string name="circle_note_sent">পাঠানো হয়েছে</string>
+    <string name="circle_history_paid_on">%1$s তারিখে tix পেয়েছেন</string>
+    <string name="circle_history_paid">tix পেয়েছেন</string>
+    <string name="circle_history_refused_why">Reject। %1$s</string>
+    <string name="circle_history_ran_out_on">%1$s তারিখে সময় শেষ</string>
+    <string name="circle_history_closed">রিকোয়েস্ট বন্ধ</string>
+    <string name="circle_history_closed_on">%1$s তারিখে রিকোয়েস্ট বন্ধ</string>
+    <string name="circle_history_given_up_on">%1$s তারিখে ছেড়ে দেওয়া</string>
+    <plurals name="circle_stub_held">
+        <item quantity="one">আটকে আছে, %1$d tix</item>
+        <item quantity="other">আটকে আছে, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent">
+        <item quantity="one">পাঠানো, %1$d tix</item>
+        <item quantity="other">পাঠানো, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent_half">
+        <item quantity="one">পাঠানো, %1$d tix, অর্ধেক</item>
+        <item quantity="other">পাঠানো, %1$d tix, অর্ধেক</item>
+    </plurals>
+    <plurals name="circle_stub_paid">
+        <item quantity="one">পেয়েছেন, %1$d tix</item>
+        <item quantity="other">পেয়েছেন, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_to_earn">
+        <item quantity="one">আয় করা যাবে %1$d tix</item>
+        <item quantity="other">আয় করা যাবে %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_refused">
+        <item quantity="one">Reject, পাননি, %1$d tix</item>
+        <item quantity="other">Reject, পাননি, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_ran_out">
+        <item quantity="one">সময় শেষ, পাননি, %1$d tix</item>
+        <item quantity="other">সময় শেষ, পাননি, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_closed">
+        <item quantity="one">বন্ধ, পাননি, %1$d tix</item>
+        <item quantity="other">বন্ধ, পাননি, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_given_up">
+        <item quantity="one">ছেড়ে দেওয়া, পাননি, %1$d tix</item>
+        <item quantity="other">ছেড়ে দেওয়া, পাননি, %1$d tix</item>
+    </plurals>
+    <string name="circle_stub_word_half">অর্ধেক</string>
+    <string name="circle_stub_word_earn">আয় হবে</string>
+    <plurals name="circle_steps_all_done">
+        <item quantity="one">%1$dটা ধাপ শেষ</item>
+        <item quantity="other">সব %1$dটা ধাপ শেষ</item>
+    </plurals>
+
+    <!-- Refusing a review: the sheet. -->
+    <string name="circle_refuse_title">এই রিভিউ reject করবেন?</string>
+    <plurals name="circle_refuse_held">
+        <item quantity="one">TestTrack টিম সিদ্ধান্ত না নেওয়া পর্যন্ত আপনার [b]%1$d tix[/b] আটকে থাকবে।</item>
+        <item quantity="other">TestTrack টিম সিদ্ধান্ত না নেওয়া পর্যন্ত আপনার [b]%1$d tix[/b] আটকে থাকবে।</item>
+    </plurals>
+    <string name="circle_refuse_info">উত্তর দিতে রিভিউয়ার [b]%1$s[/b] পাবেন। তারপর টিম সিদ্ধান্ত নেবে। আপনার পক্ষে গেলে tix ফেরত আসবে আর স্লট আবার খুলবে। না হলে রিভিউয়ার tix পাবেন, আর আপনার সর্বোচ্চ %2$s কাটা যাবে।</string>
+    <string name="circle_refuse_info_title">Reject করলে যা হয়</string>
+    <string name="circle_refuse_missing">কী বাদ ছিল</string>
+    <string name="circle_refuse_what_wrong">সমস্যাটা কী</string>
+    <string name="circle_refuse_anything_else">আর কিছু</string>
+    <string name="circle_refuse_words_hint">অল্প কথায় লিখুন। রিভিউয়ারও এটা দেখবেন।</string>
+    <string name="circle_refuse_optional_hint">অপশনাল। রিভিউয়ারও এটা দেখবেন।</string>
+    <string name="circle_refuse_add_picture">আপনার স্ক্রিনশট দিন</string>
+    <string name="circle_refuse_change_picture">স্ক্রিনশট বদলান</string>
+    <string name="circle_refuse_picture_note">রিভিউয়ার এটা দেখবেন। আপনার নাম আর ইমেইল ঢেকে দিন।</string>
+    <plurals name="circle_refuse_button">
+        <item quantity="one">Reject, %1$d tix আটকান</item>
+        <item quantity="other">Reject, %1$d tix আটকান</item>
+    </plurals>
+
+    <!-- Checking one review of your app. -->
+    <string name="circle_check_title">রিভিউ চেক করুন</string>
+    <string name="circle_check_title_named">%1$s-এর রিভিউ</string>
+    <string name="circle_check_pager">%1$d/%2$d</string>
+    <string name="circle_done">ঠিক আছে</string>
+    <plurals name="circle_check_accept_pay">
+        <item quantity="one">Approve, %1$d tix দিন</item>
+        <item quantity="other">Approve, %1$d tix দিন</item>
+    </plurals>
+    <string name="circle_check_accept">Approve</string>
+    <string name="circle_check_ask_again">নতুন একটা চেয়ে পাঠান</string>
+    <string name="circle_check_refuse">Reject</string>
+    <plurals name="circle_check_accepted_paid">
+        <item quantity="one">Approved, %1$d tix দিয়েছেন</item>
+        <item quantity="other">Approved, %1$d tix দিয়েছেন</item>
+    </plurals>
+    <string name="circle_check_refused_left">Reject, উত্তর দিতে %1$s বাকি</string>
+    <string name="circle_check_refused_can_answer">Reject, উনি উত্তর দিতে পারবেন</string>
+    <plurals name="circle_check_left_pays">
+        <item quantity="one">%1$s, পাবেন %2$d tix</item>
+        <item quantity="other">%1$s, পাবেন %2$d tix</item>
+    </plurals>
+    <plurals name="circle_pays">
+        <item quantity="one">পাবেন %1$d tix</item>
+        <item quantity="other">পাবেন %1$d tix</item>
+    </plurals>
+    <string name="circle_check_auto_accepts">কিছু না করলে নিজে থেকেই approve হবে।</string>
+    <string name="circle_check_nothing_title">কিছু না করলে</string>
+    <string name="circle_check_auto_in">[b]%1$s[/b] পর নিজে থেকে approve হবে আর রিভিউয়ার tix পাবেন।</string>
+    <string name="circle_check_auto_day">এক দিন পর নিজে থেকে approve হবে আর রিভিউয়ার tix পাবেন।</string>
+    <string name="circle_check_refuse_info">Reject করলে রিভিউয়ার উত্তর দিতে [b]%1$s[/b] পাবেন। তারপর TestTrack টিম সিদ্ধান্ত নেবে, আর যার বিপক্ষে যাবে তার সর্বোচ্চ [b]%2$s[/b] কাটা যাবে।</string>
+    <plurals name="circle_accept_reviewer_gets">
+        <item quantity="one">রিভিউয়ার %1$d tix পাবেন।</item>
+        <item quantity="other">রিভিউয়ার %1$d tix পাবেন।</item>
+    </plurals>
+    <plurals name="circle_accept_held_back">
+        <item quantity="one">আটকে থাকা %1$d tix ফেরত আসবে। আগের কোনো ফি বাকি থাকলে সেটা কেটে রাখা হবে।</item>
+        <item quantity="other">আটকে থাকা %1$d tix ফেরত আসবে। আগের কোনো ফি বাকি থাকলে সেটা কেটে রাখা হবে।</item>
+    </plurals>
+    <string name="circle_refused_by_mistake">ভুলে reject করেছেন?</string>
+    <string name="circle_accept_after_all">এখন approve করুন</string>
+
+    <!-- The thread on the check page. -->
+    <string name="circle_thread_asked_again">Play-তে খুঁজে পাচ্ছি না। একটা নতুন স্ক্রিনশট পাঠান।</string>
+    <plurals name="circle_thread_asked_chars">
+        <item quantity="one">আপনি [b]%1$d+[/b] অক্ষর চেয়েছিলেন</item>
+        <item quantity="other">আপনি [b]%1$d+[/b] অক্ষর চেয়েছিলেন</item>
+    </plurals>
+    <string name="circle_thread_no_box">রিভিউ বক্স নেই, অর্ধেক tix</string>
+    <string name="circle_thread_no_box_more">Play তাকে রিভিউ বক্স দেখায়নি, তাই এখানে পাঠিয়েছেন। এতে [b]%1$s[/b] যাবে, বাকি %2$s আপনার কাছে ফেরত আসবে।</string>
+    <string name="circle_thread_half_pay_title">অর্ধেক tix</string>
+    <string name="circle_thread_uninstalled">এক দিনের মধ্যে আনইনস্টল</string>
+    <string name="circle_thread_uninstalled_more">Google এই রিভিউ সন্দেহ করতে পারে। নিজে থেকে approve হওয়ার আগে চেক করুন।</string>
+    <string name="circle_thread_uninstalled_title">কেন এটা দেখা দরকার</string>
+    <string name="circle_thread_refused_answer">Reject। রিভিউয়ার উত্তর দিতে পারবেন</string>
+    <string name="circle_thread_refused_more_left">উত্তর দিতে তার %1$s বাকি। তারপর TestTrack টিম সিদ্ধান্ত নেবে। ততক্ষণ আপনার [b]%2$s[/b] আটকে থাকবে।</string>
+    <string name="circle_thread_refused_more_once">তিনি একবার উত্তর দিতে পারবেন। তারপর TestTrack টিম সিদ্ধান্ত নেবে। ততক্ষণ আপনার [b]%1$s[/b] আটকে থাকবে।</string>
+    <string name="circle_thread_next_title">এরপর কী হবে</string>
+    <string name="circle_thread_team_deciding">TestTrack টিম সিদ্ধান্ত নিচ্ছে</string>
+    <string name="circle_thread_held_until">টিম সিদ্ধান্ত না নেওয়া পর্যন্ত আপনার [b]%1$s[/b] আটকে থাকবে।</string>
+    <string name="circle_thread_no_answer_held">রিভিউয়ার সময়মতো উত্তর দেননি। টিম সিদ্ধান্ত না নেওয়া পর্যন্ত আপনার [b]%1$s[/b] আটকে থাকবে।</string>
+    <string name="circle_thread_accepted_paid">Approved, %1$s দেওয়া হয়েছে</string>
+
+    <!-- What the request asked each reviewer to write. -->
+    <plurals name="circle_needs_characters">
+        <item quantity="one">%1$d+ অক্ষর</item>
+        <item quantity="other">%1$d+ অক্ষর</item>
+    </plurals>
+    <string name="circle_needed_text">লেখা দরকার ছিল [b]%1$s[/b]।</string>
+    <string name="circle_asked_written">আপনি লিখিত ফিডব্যাক চেয়েছিলেন, [b]%1$s[/b]।</string>
+    <string name="circle_asked_detailed">আপনি বিস্তারিত ফিডব্যাক চেয়েছিলেন, [b]%1$s[/b]।</string>
+    <string name="circle_feedback_stars">স্টার রেটিং</string>
+    <string name="circle_feedback_written">লিখিত ফিডব্যাক</string>
+    <string name="circle_feedback_detailed">বিস্তারিত ফিডব্যাক</string>
+
+    <!-- Ask for feedback page. -->
+    <string name="circle_ask_title">ফিডব্যাক নিন</string>
+    <string name="circle_ask_sign_in_title">চালিয়ে যেতে সাইন-ইন করুন</string>
+    <string name="circle_ask_sign_in_body">আপনার সেশন শেষ হয়ে গেছে। রিকোয়েস্ট পাঠাতে আবার সাইন-ইন করুন।</string>
+    <string name="circle_ask_each_has">প্রতিটা রিভিউতে থাকবে</string>
+    <string name="circle_ask_for_testers">টেস্টারদের জন্য</string>
+    <string name="circle_ask_optional">অপশনাল</string>
+    <string name="circle_ask_look_label">কী খেয়াল করবেন</string>
+    <string name="circle_ask_look_example">যেমন: মাসের মোট খরচটা কি সহজে পড়া যায়?</string>
+    <string name="circle_ask_loading">রিকোয়েস্ট পেজ লোড হচ্ছে</string>
+    <string name="circle_level_stars">স্টার</string>
+    <string name="circle_level_written">লিখিত</string>
+    <string name="circle_level_detailed">বিস্তারিত</string>
+    <string name="circle_level_line_stars">শুধু স্টার রেটিং।</string>
+    <plurals name="circle_level_line_chars">
+        <item quantity="one">স্টার রেটিং আর অন্তত %1$d অক্ষর।</item>
+        <item quantity="other">স্টার রেটিং আর অন্তত %1$d অক্ষর।</item>
+    </plurals>
+    <plurals name="circle_level_from">
+        <item quantity="one">%1$d tix থেকে</item>
+        <item quantity="other">%1$d tix থেকে</item>
+    </plurals>
+    <string name="circle_ready_intro">রেডি রিভিউ থাকলে রিভিউয়ার একটা লেখা দিয়ে শুরু করতে পারেন।</string>
+    <string name="circle_ready_info">রিভিউয়ারদের এগুলো ব্যবহার করতেই হবে এমন না। প্রতিটা যায় [b]শুধু একজন রিভিউয়ারের[/b] কাছে, তিনি এটা ব্যবহার করতে, বদলাতে বা নিজের মতো লিখতে পারেন।</string>
+    <string name="circle_ready_info_title">রেডি রিভিউ কী</string>
+    <string name="circle_ready_label">রেডি রিভিউ %1$d</string>
+    <plurals name="circle_ready_placeholder">
+        <item quantity="one">অন্তত %1$d অক্ষর</item>
+        <item quantity="other">অন্তত %1$d অক্ষর</item>
+    </plurals>
+    <string name="circle_ready_remove">রেডি রিভিউ %1$d সরান</string>
+    <string name="circle_ready_over">%1$dটা সরান। যতগুলো রিভিউ চাইছেন, ততগুলোই রাখা যায়।</string>
+    <string name="circle_ready_add">রেডি রিভিউ যোগ করুন</string>
+    <string name="circle_ready_count">%1$d/%2$d</string>
+    <string name="circle_ready_full">চাওয়া প্রতিটা রিভিউয়ের জন্য একটা হয়ে গেছে।</string>
+    <plurals name="circle_ready_short">
+        <item quantity="one">অন্তত %2$d অক্ষরের %1$d</item>
+        <item quantity="other">অন্তত %2$d অক্ষরের %1$d</item>
+    </plurals>
+    <string name="circle_ready_same">রেডি রিভিউ %1$d-এর মতো হয়ে গেছে</string>
+    <string name="circle_ask_where">সবাই আপনার অ্যাপ কোথায় পাবে?</string>
+    <string name="circle_ask_where_live">Play-তে লাইভ</string>
+    <string name="circle_ask_where_closed">Closed testing</string>
+    <string name="circle_track_live">টেস্টাররা অ্যাপটা দুবার ব্যবহার করেন, %1$s ব্যবধানে, তারপর প্রথমবার খোলার %2$s পর Google Play-তে রেটিং আর রিভিউ দেন।</string>
+    <string name="circle_track_google_warning">রিভিউয়ের বদলে রিওয়ার্ড দেওয়া Google অনুমোদন করে না, আর সন্দেহ হলে রিভিউ সরিয়ে দিতে পারে।</string>
+    <string name="circle_track_slow_info">তাই রিভিউ ধীরে ধীরে আসে, আসল ইউজাররা যেভাবে দেন। রিভিউ নেবেন কি না, সেটা [b]আপনার সিদ্ধান্ত[/b]।</string>
+    <string name="circle_track_slow_title">রিভিউ কেন ধীরে আসে</string>
+    <plurals name="circle_track_closed">
+        <item quantity="one">টেস্টাররা %1$d মিনিট অ্যাপ চালান, তারপর Google Play-তে প্রাইভেট ফিডব্যাক পাঠান। তার একটা ছবি আপনি এখানে পাবেন।</item>
+        <item quantity="other">টেস্টাররা %1$d মিনিট অ্যাপ চালান, তারপর Google Play-তে প্রাইভেট ফিডব্যাক পাঠান। তার একটা ছবি আপনি এখানে পাবেন।</item>
+    </plurals>
+    <string name="circle_track_waiting_play">Play-এর অপেক্ষায়।</string>
+    <string name="circle_track_waiting_info">যোগ করার সময় Google Play সাড়া দেয়নি। আমরা চেষ্টা করে যাচ্ছি।</string>
+    <string name="circle_track_waiting_title">Play-এর অপেক্ষায়</string>
+    <string name="circle_track_unchecked">Play-তে এখনো চেক হয়নি। [a]কীভাবে যোগ করবেন[/a]</string>
+    <string name="circle_price_total">%1$s, %2$s</string>
+    <plurals name="circle_price_short">
+        <item quantity="one">আপনার আছে %1$s, আরও %2$d লাগবে</item>
+        <item quantity="other">আপনার আছে %1$s, আরও %2$d লাগবে</item>
+    </plurals>
+    <plurals name="circle_price_have">
+        <item quantity="one">আপনার আছে %1$d tix</item>
+        <item quantity="other">আপনার আছে %1$d tix</item>
+    </plurals>
+    <string name="circle_open_circle">Circle খুলুন</string>
+    <string name="circle_price_paid_now">tix এখনই কাটা হবে। আগে রিকোয়েস্ট বন্ধ করলে যে রিভিউগুলো কেউ নেয়নি, সেগুলোর tix ফেরত আসবে।</string>
+    <plurals name="circle_hint_short">
+        <item quantity="one">%1$d tix কম</item>
+        <item quantity="other">%1$d tix কম</item>
+    </plurals>
+    <string name="circle_hint_ready">রেডি রিভিউগুলো ঠিক করুন</string>
+    <string name="circle_ask_sign_in_failed">সাইন-ইন শেষ হয়নি। আপনার রিকোয়েস্ট এখানেই আছে।</string>
+    <string name="circle_ask_no_written">লিখিত আর বিস্তারিত ফিডব্যাক এখনো চালু হয়নি। স্টার রেটিং নিতে \"স্টার\" বেছে নিন।</string>
+    <plurals name="circle_ask_no_custom_count">
+        <item quantity="one">ইচ্ছামতো রিভিউ সংখ্যা এখনো চালু হয়নি। আপাতত %1$dটা রিভিউ বেছে নিন।</item>
+        <item quantity="other">ইচ্ছামতো রিভিউ সংখ্যা এখনো চালু হয়নি। আপাতত %1$dটা রিভিউ বেছে নিন।</item>
+    </plurals>
+    <plurals name="circle_ask_bad_count">
+        <item quantity="one">এতগুলো রিভিউ এখনো নেওয়া যায় না। %1$d থেকে %2$dটা রিভিউয়ের মধ্যে বেছে নিন।</item>
+        <item quantity="other">এতগুলো রিভিউ এখনো নেওয়া যায় না। %1$d থেকে %2$dটা রিভিউয়ের মধ্যে বেছে নিন।</item>
+    </plurals>
+    <string name="circle_ask_failed">রিকোয়েস্ট পাঠানো যায়নি।</string>
+    <string name="circle_check_connection">কানেকশন চেক করুন।</string>
+
+    <!-- One of your own requests for feedback. -->
+    <string name="circle_request_title">আপনার রিকোয়েস্ট</string>
+    <string name="circle_request_fixed_button">ঠিক করেছি</string>
+    <plurals name="circle_request_close_refund">
+        <item quantity="one">বন্ধ করে %1$d tix ফেরত নিন</item>
+        <item quantity="other">বন্ধ করে %1$d tix ফেরত নিন</item>
+    </plurals>
+    <string name="circle_request_close">রিকোয়েস্ট বন্ধ করুন</string>
+    <string name="circle_request_done">%2$dটার %1$dটা শেষ</string>
+    <string name="circle_request_closed_chip">বন্ধ</string>
+    <plurals name="circle_request_open_slots">
+        <item quantity="one">%1$dটা স্লট খালি</item>
+        <item quantity="other">%1$dটা স্লট খালি</item>
+    </plurals>
+    <plurals name="circle_request_ready_note">
+        <item quantity="one">%1$dটা রেডি রিভিউ, একজন রিভিউয়ারের জন্য। ব্যবহার করতেই হবে এমন না।</item>
+        <item quantity="other">%1$dটা রেডি রিভিউ, প্রতিটা একজন রিভিউয়ারের জন্য। ব্যবহার করতেই হবে এমন না।</item>
+    </plurals>
+    <string name="circle_request_reviews">রিভিউ</string>
+    <string name="circle_request_none_closed">বন্ধ হওয়ার আগে কেউ রিভিউ দেননি।</string>
+    <string name="circle_request_none_yet">এখনো কিছু আসেনি। কেউ অ্যাপটা নিলে তার রিভিউ এখানে দেখাবে।</string>
+    <string name="circle_request_close_title">রিকোয়েস্ট বন্ধ করবেন?</string>
+    <string name="circle_request_close_body">নতুন কেউ আর নিতে পারবেন না। যেগুলো চলছে সেগুলো শেষ করা যাবে।</string>
+    <plurals name="circle_request_close_body_refund">
+        <item quantity="one">নতুন কেউ আর নিতে পারবেন না। খালি স্লটের %1$s এখনই ফেরত আসবে। যেগুলো চলছে সেগুলো শেষ করা যাবে।</item>
+        <item quantity="other">নতুন কেউ আর নিতে পারবেন না। %2$dটা খালি স্লটের %1$s এখনই ফেরত আসবে। যেগুলো চলছে সেগুলো শেষ করা যাবে।</item>
+    </plurals>
+    <string name="circle_request_close_confirm">বন্ধ করুন</string>
+    <string name="circle_request_fixed_title">ঠিক করেছেন?</string>
+    <string name="circle_request_fixed_body">যারা ইনস্টল করতে পারেননি, তাদের আবার চেষ্টা করতে বলব।</string>
+    <string name="circle_request_fixed_yes">হ্যাঁ, ঠিক হয়েছে</string>
+    <string name="circle_request_fixed_no">এখনো না</string>
+    <string name="circle_request_accept_title">এখন approve করবেন?</string>
+    <string name="circle_request_a_reviewer">একজন রিভিউয়ার</string>
+    <string name="circle_request_you_said">আপনি বলেছিলেন: %1$s</string>
+
+    <!-- Short status of one review, on a chip. -->
+    <string name="circle_status_in_progress">চলছে</string>
+    <string name="circle_status_new_picture">নতুন স্ক্রিনশটের অপেক্ষায়</string>
+    <string name="circle_status_on_you">আপনার অপেক্ষায়</string>
+    <string name="circle_status_paid_dispute">Dispute-এর পর tix দেওয়া</string>
+    <string name="circle_status_accepted_late">পরে approve করা</string>
+    <string name="circle_status_their_answer">তার উত্তরের অপেক্ষায়</string>
+    <string name="circle_status_no_picture">নতুন স্ক্রিনশট আসেনি</string>
+    <string name="circle_status_upheld">Reject-ই থাকল</string>
+    <string name="circle_text_used">আপনার রেডি রিভিউ ব্যবহার করেছেন</string>
+    <string name="circle_text_changed">আপনার রেডি রিভিউ বদলে নিয়েছেন</string>
+    <string name="circle_text_own">নিজের ভাষায় লিখেছেন</string>
+
+    <!-- Why a tester could not install an app. -->
+    <string name="circle_install_not_in_group">টেস্টার লিংকে ঢুকতে পারছি না</string>
+    <string name="circle_install_no_button">Play-তে ইনস্টল বাটন নেই</string>
+    <string name="circle_install_country">আমার দেশে নেই</string>
+    <string name="circle_install_phone">আমার ফোনে নেই</string>
+    <string name="circle_install_not_found">Play অ্যাপটা খুঁজে পায় না</string>
+    <string name="circle_install_android">নতুন Android লাগবে</string>
+    <string name="circle_install_stuck">pending-এ আটকে আছে</string>
+    <string name="circle_install_crashes">খুললেই ক্র্যাশ করে</string>
+    <string name="circle_install_sign_in">সাইন-ইন হয় না</string>
+    <string name="circle_install_unavailable">Play-তে পাওয়া যাচ্ছে না</string>
+
+    <!-- Messages after deciding a review. -->
+    <string name="circle_snack_accepted">Approve হয়েছে। %1$s tix পেয়ে গেছেন।</string>
+    <plurals name="circle_snack_refused">
+        <item quantity="one">Reject হয়েছে। তিনি উত্তর দিতে %1$d ঘণ্টা পাবেন, তারপর আমাদের টিম সিদ্ধান্ত নেবে।</item>
+        <item quantity="other">Reject হয়েছে। তিনি উত্তর দিতে %1$d ঘণ্টা পাবেন, তারপর আমাদের টিম সিদ্ধান্ত নেবে।</item>
+    </plurals>
+    <plurals name="circle_snack_asked">
+        <item quantity="one">নতুন স্ক্রিনশট চাওয়া হয়েছে। তার হাতে %1$d ঘণ্টা।</item>
+        <item quantity="other">নতুন স্ক্রিনশট চাওয়া হয়েছে। তার হাতে %1$d ঘণ্টা।</item>
+    </plurals>
+</resources>

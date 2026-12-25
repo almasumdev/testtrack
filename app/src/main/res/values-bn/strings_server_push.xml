@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="srv_push_chat_named_line">%1$s: %2$s</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_push_chat_warning_title">Crew চ্যাট নিয়ে একটা কথা</string>
+    <string name="srv_push_chat_warning_body">%1$s-এ আপনার একটা মেসেজ চ্যাটের নিয়ম ভেঙেছে। নিয়ম মেনে চলুন, না হলে আপনার মেসেজ বন্ধ করা হতে পারে।</string>
+    <string name="srv_push_chat_mention_title">%1$s আপনাকে %2$s-এ মেনশন করেছেন</string>
+    <string name="srv_push_chat_mention_title_developer">একজন ডেভেলপার %1$s-এ আপনাকে মেনশন করেছেন</string>
+    <string name="srv_push_chat_mention_title_deleted">ডিলিট করা অ্যাকাউন্ট %1$s-এ আপনাকে মেনশন করেছে</string>
+    <string name="srv_push_chat_picture_body">%1$s একটা ছবি পাঠিয়েছেন</string>
+    <string name="srv_push_chat_picture_body_developer">একজন ডেভেলপার একটা ছবি পাঠিয়েছেন</string>
+    <string name="srv_push_chat_picture_body_deleted">ডিলিট করা অ্যাকাউন্ট একটা ছবি পাঠিয়েছে</string>
+    <plurals name="srv_push_chat_many_picture_body">
+        <item quantity="one">%1$dটা নতুন মেসেজ। %2$s একটা ছবি পাঠিয়েছেন</item>
+        <item quantity="other">%1$dটা নতুন মেসেজ। %2$s একটা ছবি পাঠিয়েছেন</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_developer">
+        <item quantity="one">%1$dটা নতুন মেসেজ। একজন ডেভেলপার একটা ছবি পাঠিয়েছেন</item>
+        <item quantity="other">%1$dটা নতুন মেসেজ। একজন ডেভেলপার একটা ছবি পাঠিয়েছেন</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_deleted">
+        <item quantity="one">%1$dটা নতুন মেসেজ। ডিলিট করা অ্যাকাউন্ট একটা ছবি পাঠিয়েছে</item>
+        <item quantity="other">%1$dটা নতুন মেসেজ। ডিলিট করা অ্যাকাউন্ট একটা ছবি পাঠিয়েছে</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body">
+        <item quantity="one">%1$dটা নতুন মেসেজ। %2$s: %3$s</item>
+        <item quantity="other">%1$dটা নতুন মেসেজ। %2$s: %3$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_developer">
+        <item quantity="one">%1$dটা নতুন মেসেজ। একজন ডেভেলপার: %2$s</item>
+        <item quantity="other">%1$dটা নতুন মেসেজ। একজন ডেভেলপার: %2$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_deleted">
+        <item quantity="one">%1$dটা নতুন মেসেজ। ডিলিট করা অ্যাকাউন্ট: %2$s</item>
+        <item quantity="other">%1$dটা নতুন মেসেজ। ডিলিট করা অ্যাকাউন্ট: %2$s</item>
+    </plurals>
+
+    <!-- ===== The team took down or put back an app or a request. ===== -->
+    <string name="srv_push_relisted_title">%1$s আবার ফিডে এসেছে</string>
+    <string name="srv_push_relisted_body">TestTrack টিম ফিরিয়ে এনেছে। টেস্টাররা আবার নিতে পারবেন।</string>
+    <string name="srv_push_app_taken_off_title">%1$s TestTrack থেকে সরানো হয়েছে</string>
+    <string name="srv_push_app_taken_off_body">টিম \"আমার অ্যাপ\" থেকে সরিয়ে দিয়েছে।</string>
+    <plurals name="srv_push_app_taken_off_refunded_body">
+        <item quantity="one">টিম \"আমার অ্যাপ\" থেকে সরিয়ে দিয়েছে। %1$d tix ফেরত এসেছে।</item>
+        <item quantity="other">টিম \"আমার অ্যাপ\" থেকে সরিয়ে দিয়েছে। %1$d tix ফেরত এসেছে।</item>
+    </plurals>
+    <string name="srv_push_app_back_title">%1$s আবার \"আমার অ্যাপ\"-এ এসেছে</string>
+    <string name="srv_push_app_back_body">টিম ফিরিয়ে দিয়েছে।</string>
+    <string name="srv_push_app_removed_title">%1$s \"আমার অ্যাপ\" থেকে সরানো হয়েছে</string>
+    <string name="srv_push_app_removed_body">টিম একেবারে সরিয়ে দিয়েছে।</string>
+    <string name="srv_push_request_down_title">%1$s-এর রিকোয়েস্ট সরানো হয়েছে</string>
+    <string name="srv_push_request_down_body">টিম Circle থেকে সরিয়ে দিয়েছে।</string>
+    <plurals name="srv_push_request_down_refunded_body">
+        <item quantity="one">টিম Circle থেকে সরিয়ে দিয়েছে। ব্যবহার না হওয়া %1$d tix ফেরত এসেছে।</item>
+        <item quantity="other">টিম Circle থেকে সরিয়ে দিয়েছে। ব্যবহার না হওয়া %1$d tix ফেরত এসেছে।</item>
+    </plurals>
+    <string name="srv_push_request_back_title">%1$s-এর রিকোয়েস্ট ফেরত এসেছে</string>
+    <string name="srv_push_request_back_body">টিম ফিরিয়ে দিয়েছে। তবে বন্ধই থাকবে।</string>
+    <string name="srv_push_request_removed_title">%1$s-এর রিকোয়েস্ট সরানো হয়েছে</string>
+    <string name="srv_push_request_removed_body">টিম একেবারে সরিয়ে দিয়েছে।</string>
+    <plurals name="srv_push_request_removed_refunded_body">
+        <item quantity="one">টিম একেবারে সরিয়ে দিয়েছে। ব্যবহার না হওয়া %1$d tix ফেরত এসেছে।</item>
+        <item quantity="other">টিম একেবারে সরিয়ে দিয়েছে। ব্যবহার না হওয়া %1$d tix ফেরত এসেছে।</item>
+    </plurals>
+
+    <!-- ===== The team changed a crew or a seat. ===== -->
+    <string name="srv_push_crew_cancelled_title">%1$s বাতিল হয়েছে</string>
+    <string name="srv_push_crew_cancelled_body">টিম বন্ধ করেছে, তাই আপনার অ্যাপ এখান থেকে বাদ।</string>
+    <plurals name="srv_push_crew_cancelled_refunded_body">
+        <item quantity="one">টিম বন্ধ করেছে, তাই আপনার অ্যাপ এখান থেকে বাদ। সিটের %1$d tix ফেরত এসেছে।</item>
+        <item quantity="other">টিম বন্ধ করেছে, তাই আপনার অ্যাপ এখান থেকে বাদ। সিটের %1$d tix ফেরত এসেছে।</item>
+    </plurals>
+    <string name="srv_push_extended_title">%1$s আরও কিছুদিন চলবে</string>
+    <plurals name="srv_push_extended_body">
+        <item quantity="one">%1$s-এ আরও %2$d রাত যোগ হয়েছে। এখন শেষ হবে %3$d নম্বর রাতে।</item>
+        <item quantity="other">%1$s-এ আরও %2$d রাত যোগ হয়েছে। এখন শেষ হবে %3$d নম্বর রাতে।</item>
+    </plurals>
+    <string name="srv_push_seat_in_title">%1$s এখন %2$s-এ</string>
+    <string name="srv_push_placed_free_body">TestTrack টিম বসিয়েছে। আপনার কিছু খরচ হয়নি।</string>
+    <plurals name="srv_push_placed_charged_body">
+        <item quantity="one">TestTrack টিম বসিয়েছে। সিটের দাম %1$d tix কাটা হয়েছে।</item>
+        <item quantity="other">TestTrack টিম বসিয়েছে। সিটের দাম %1$d tix কাটা হয়েছে।</item>
+    </plurals>
+    <string name="srv_push_placed_free_running_body">TestTrack টিম বসিয়েছে। আপনার কিছু খরচ হয়নি। Run শুরু হয়ে গেছে: আপনার প্রথম রাত %1$d/%2$d, আপনার সময়ে রাত 12টা থেকে। তার আগে বাকি অ্যাপ ইনস্টল করুন।</string>
+    <plurals name="srv_push_placed_charged_running_body">
+        <item quantity="one">TestTrack টিম বসিয়েছে। সিটের দাম %1$d tix কাটা হয়েছে। Run শুরু হয়ে গেছে: আপনার প্রথম রাত %2$d/%3$d, আপনার সময়ে রাত 12টা থেকে। তার আগে বাকি অ্যাপ ইনস্টল করুন।</item>
+        <item quantity="other">TestTrack টিম বসিয়েছে। সিটের দাম %1$d tix কাটা হয়েছে। Run শুরু হয়ে গেছে: আপনার প্রথম রাত %2$d/%3$d, আপনার সময়ে রাত 12টা থেকে। তার আগে বাকি অ্যাপ ইনস্টল করুন।</item>
+    </plurals>
+    <string name="srv_push_moved_title">%1$s %2$s-এ সরানো হয়েছে</string>
+    <string name="srv_push_moved_same_body">TestTrack টিম %1$s থেকে সরিয়েছে। আর কিছু বদলায়নি।</string>
+    <string name="srv_push_moved_running_body">TestTrack টিম %1$s থেকে সরিয়েছে। Run শুরু হয়ে গেছে: আপনার প্রথম রাত %2$d/%3$d, আপনার সময়ে রাত 12টা থেকে। তার আগে বাকি অ্যাপ ইনস্টল করুন।</string>
+    <string name="srv_push_moved_kept_running_body">TestTrack টিম %1$s থেকে সরিয়েছে, ওখানকার রাতগুলো Record-এ থাকবে। Run শুরু হয়ে গেছে: আপনার প্রথম রাত %2$d/%3$d, আপনার সময়ে রাত 12টা থেকে। তার আগে বাকি অ্যাপ ইনস্টল করুন।</string>
+    <string name="srv_push_moved_kept_restarts_body">TestTrack টিম %1$s থেকে সরিয়েছে, ওখানকার রাতগুলো Record-এ থাকবে। এই crew-এর run-এর সাথে নতুন করে শুরু হবে।</string>
+    <string name="srv_push_joined_title">%1$s %2$s-এ জয়েন করেছে</string>
+    <string name="srv_push_joined_body">TestTrack টিম এটা run-এ যোগ করেছে। আজই ইনস্টল করুন: আপনার সময়ে %1$d নম্বর রাত থেকে খুলবেন।</string>
+    <string name="srv_push_volunteer_out_title">আপনি %1$s থেকে বাদ</string>
+    <string name="srv_push_volunteer_removed_body">TestTrack টিম আপনাকে crew থেকে বাদ দিয়েছে। %1$s শেষ করা রাতগুলোর tix পেয়েছেন।</string>
+    <string name="srv_push_volunteer_removed_team_body">TestTrack টিম আপনাকে crew থেকে বাদ দিয়েছে। এটা টিমের সিদ্ধান্ত। শেষ করা রাতগুলোর tix পেয়েছেন।</string>
+
+    <!-- ===== An app moved to another account. ===== -->
+    <string name="srv_push_account_moved_title">%1$s অন্য অ্যাকাউন্টে গেছে</string>
+    <string name="srv_push_account_moved_body">TestTrack টিম সরিয়েছে, তাই এটা আর \"আমার অ্যাপ\"-এ নেই, আর এর জন্য আপনার আর কিছু খুলতে হবে না। এটা নিয়ে যা করেছেন তা আপনার Record-এ থাকবে।</string>
+    <plurals name="srv_push_account_moved_refunded_body">
+        <item quantity="one">TestTrack টিম সরিয়েছে, তাই এটা আর \"আমার অ্যাপ\"-এ নেই, আর এর জন্য আপনার আর কিছু খুলতে হবে না। এটা নিয়ে যা করেছেন তা আপনার Record-এ থাকবে। খোলা রিকোয়েস্ট বন্ধ হয়েছে আর %1$d tix আপনার কাছে ফেরত এসেছে।</item>
+        <item quantity="other">TestTrack টিম সরিয়েছে, তাই এটা আর \"আমার অ্যাপ\"-এ নেই, আর এর জন্য আপনার আর কিছু খুলতে হবে না। এটা নিয়ে যা করেছেন তা আপনার Record-এ থাকবে। খোলা রিকোয়েস্ট বন্ধ হয়েছে আর %1$d tix আপনার কাছে ফেরত এসেছে।</item>
+    </plurals>
+    <string name="srv_push_yours_now_title">%1$s এখন আপনার</string>
+    <string name="srv_push_yours_now_body">TestTrack টিম আপনার অ্যাকাউন্টে এনেছে।</string>
+    <string name="srv_push_yours_now_crew_body">TestTrack টিম আপনার অ্যাকাউন্টে এনেছে। %1$s-এ এর সিট আছে, তাই crew-এর বাকি অ্যাপ ইনস্টল করুন।</string>
+    <string name="srv_push_yours_now_running_body">TestTrack টিম আপনার অ্যাকাউন্টে এনেছে। আজ থেকেই crew-এর অ্যাপগুলো খুলুন। আজকের দিন মিস ধরা হবে না, কাল থেকে অন্য সবার মতো প্রতি রাতে।</string>
+    <string name="srv_push_yours_now_crew_running_body">TestTrack টিম আপনার অ্যাকাউন্টে এনেছে। %1$s-এ এর সিট আছে, তাই crew-এর বাকি অ্যাপ ইনস্টল করুন। আজ থেকেই খুলুন। আজকের দিন মিস ধরা হবে না, কাল থেকে অন্য সবার মতো প্রতি রাতে।</string>
+
+    <!-- ===== Requests closed, apps put back, appeals. ===== -->
+    <string name="srv_push_request_closed_title">%1$s রিকোয়েস্ট বন্ধ করেছে</string>
+    <string name="srv_push_request_closed_title_unnamed">অ্যাপটার রিকোয়েস্ট বন্ধ হয়েছে</string>
+    <string name="srv_push_request_closed_body">ইনস্টল করতে হবে না। এতে আপনার কোনো ক্ষতি নেই।</string>
+    <string name="srv_push_put_back_title">%1$s আবার %2$s-এ</string>
+    <string name="srv_push_put_back_body">টিম run-এ ফিরিয়ে দিয়েছে, আপনার warning-ও মুছে গেছে। আজ রাতে আপনি বা অন্যরা কেউ না খুললেও চলে। কাল থেকে সব আগের মতো।</string>
+    <string name="srv_push_appeal_refused_title">%1$s %2$s থেকে বাদই থাকছে</string>
+    <string name="srv_push_appeal_refused_body">%1$s এখন নতুন crew-তে দিতে পারবেন।</string>
+    <string name="srv_push_appeal_refused_team_body">TestTrack টিম দেখেছে, অ্যাপটা বাদই থাকছে। এখন নতুন crew-তে দিতে পারবেন।</string>
+    <string name="srv_push_crew_finished_title">%1$s শেষ হয়েছে</string>
+    <string name="srv_push_appeal_closed_body">টিম উত্তর দেওয়ার আগেই শেষ হয়ে গেছে। এখন নতুন crew-তে অ্যাপ দিতে পারবেন।</string>
+
+    <!-- ===== During a crew's run. ===== -->
+    <string name="srv_push_update_title">%1$s-এর আপডেট এসেছে</string>
+    <plurals name="srv_push_update_body">
+        <item quantity="one">%1$d ঘণ্টার মধ্যে Google Play থেকে ইনস্টল করুন। এরপর পুরোনো ভার্সন খুললে কাউন্ট হবে না।</item>
+        <item quantity="other">%1$d ঘণ্টার মধ্যে Google Play থেকে ইনস্টল করুন। এরপর পুরোনো ভার্সন খুললে কাউন্ট হবে না।</item>
+    </plurals>
+    <string name="srv_push_down_title">আজ রাতে %1$s ডাউন</string>
+    <string name="srv_push_down_body">মালিক বলছেন আজ রাতে এটা কাজ করছে না। খুলতে হবে না, মিসও ধরা হবে না।</string>
+    <string name="srv_push_excused_title">%2$s-এ %1$d নম্বর রাত মাফ</string>
+    <string name="srv_push_excused_body">TestTrack টিম ওই রাতটা মাফ করে দিয়েছে। সেদিন যা খোলার কথা ছিল, কিছুই মিস ধরা হবে না।</string>
+    <string name="srv_push_seat_refused_title">%1$s crew-তে ঢুকতে পারেনি</string>
+    <string name="srv_push_seat_in_play_body">Play টেস্টার গ্রুপকে অ্যাপটা দেখাচ্ছে, তাই এটা 15টার একটা হিসেবে কাউন্ট হচ্ছে।</string>
+
+    <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
+    <string name="srv_push_finished_refunded_body">পুরো %1$s সব অ্যাপ খুলেছেন, তাই আপনার %2$s ফেরত এসেছে।</string>
+    <string name="srv_push_finished_claim_body">পুরো %1$s সব অ্যাপ খুলেছেন, তাই আপনার %2$s Record-এ জমা আছে, গিয়ে নিয়ে নিন।</string>
+    <plurals name="srv_push_finished_body">
+        <item quantity="one">%1$d দিন পুরো হয়েছে। এখন আপনার Record-এ আছে।</item>
+        <item quantity="other">সব %1$d দিন পুরো হয়েছে। এখন আপনার Record-এ আছে।</item>
+    </plurals>
+    <string name="srv_push_seat_left_title">%1$s %2$s থেকে বাদ পড়েছে</string>
+    <string name="srv_push_left_missed_two_body">আপনি টানা দুই দিন মিস করেছেন, তাই আপনার অ্যাপ run থেকে বাদ, আর কেউ এটা খুলবে না।</string>
+    <string name="srv_push_left_missed_and_bare_body">এক দিন মিস করেছেন, আরেক দিনের কোনো স্ক্রিনশট আমাদের কাছে পৌঁছায়নি। তাই আপনার অ্যাপ run থেকে বাদ, আর কেউ এটা খুলবে না।</string>
+    <string name="srv_push_left_bare_body">কোনো স্ক্রিনশট আমাদের কাছে পৌঁছায়নি, তাই আপনার অ্যাপ run থেকে বাদ, আর কেউ এটা খুলবে না।</string>
+    <string name="srv_push_bare_day_title">%2$s-এ %1$d নম্বর দিনের স্ক্রিনশট নেই</string>
+    <string name="srv_push_missed_day_title">%2$s-এ %1$d নম্বর দিন মিস করেছেন</string>
+    <string name="srv_push_bare_day_body">%1$d নম্বর দিনের কোনো স্ক্রিনশট আসেনি। আজ রাতেরগুলো পাঠান, না হলে %2$s crew থেকে বাদ পড়বে।</string>
+    <string name="srv_push_missed_day_body">%2$dটার %1$dটা খুলেছেন। আজও মিস করলে %3$s crew থেকে বাদ পড়বে।</string>
+    <string name="srv_push_missed_day_pictures_body">%2$dটার %1$dটা খুলেছেন। আজও মিস করলে %3$s crew থেকে বাদ পড়বে। আজ রাতের স্ক্রিনশটও পাঠান।</string>
+    <plurals name="srv_push_apps_left_title">
+        <item quantity="one">আজ %1$dটা অ্যাপ বাকি</item>
+        <item quantity="other">আজ %1$dটা অ্যাপ বাকি</item>
+    </plurals>
+    <string name="srv_push_apps_left_body">রাত 12টার আগে খুলুন, তাহলে আজকের দিন কাউন্ট হবে।</string>
+
+    <!-- ===== Install checks and reports in a crew. ===== -->
+    <string name="srv_push_two_installed_body">দুজন মেম্বার ইনস্টল করেছেন, তাই এটা 15টার একটা হিসেবে কাউন্ট হচ্ছে।</string>
+    <string name="srv_push_came_back_title">%1$s আপনার কাছে ফেরত এসেছে</string>
+    <string name="srv_push_came_back_body">দুজন মেম্বার ইনস্টল করতে পারেননি। ঠিক করে আবার সিট নিন।</string>
+    <string name="srv_push_help_check_title">%1$s চেক করতে সাহায্য করুন</string>
+    <string name="srv_push_help_check_body">আমাদের Play চেক এটা দেখতে পারেনি। আপনার ফোনে ইনস্টল হয়েছে? দুটো উত্তরেই সিদ্ধান্ত হবে।</string>
+    <string name="srv_push_reported_title">%1$s নিয়ে রিপোর্ট এসেছে</string>
+    <string name="srv_push_reported_again_title">%1$s নিয়ে আবার রিপোর্ট এসেছে</string>
+    <string name="srv_push_reported_body">%1$s: %2$s</string>
+    <string name="srv_push_reported_again_body">%1$s, রাত %2$d: %3$s</string>
+    <string name="srv_push_needs_app_title">%1$s-এ আর একটা অ্যাপ লাগবে</string>
+    <string name="srv_push_needs_app_body">%1$s ইনস্টল করা যায়নি, তাই মালিকের কাছে ফেরত গেছে। Crew আবার ভরলে run শুরু হবে।</string>
+
+    <!-- ===== A crew fills. ===== -->
+    <string name="srv_push_crew_full_title">%1$s ভরে গেছে</string>
+    <plurals name="srv_push_crew_full_body">
+        <item quantity="one">আপনার সময়ে রাত 12টায় প্রথম দিন শুরু। তার আগে বাকি %1$dটা অ্যাপ ইনস্টল করুন।</item>
+        <item quantity="other">আপনার সময়ে রাত 12টায় প্রথম দিন শুরু। তার আগে বাকি %1$dটা অ্যাপ ইনস্টল করুন।</item>
+    </plurals>
+
+    <!-- ===== Reviews: answers and decisions. ===== -->
+    <string name="srv_push_answered_title">%1$s: রিভিউয়ার উত্তর দিয়েছেন</string>
+    <string name="srv_push_answered_title_unnamed">আপনার অ্যাপ: রিভিউয়ার উত্তর দিয়েছেন</string>
+    <string name="srv_push_answered_body">আপনার reject-এর উত্তর দিয়েছেন। TestTrack টিম দুই পক্ষের কথাই দেখবে।</string>
+    <string name="srv_push_accepted_after_title">%1$s-এর রিভিউ শেষ পর্যন্ত approve হয়েছে</string>
+    <plurals name="srv_push_tix_yours_body">
+        <item quantity="one">+%1$d tix আপনার।</item>
+        <item quantity="other">+%1$d tix আপনার।</item>
+    </plurals>
+    <string name="srv_push_sided_with_you_title">TestTrack টিম আপনার পক্ষে সিদ্ধান্ত দিয়েছে</string>
+    <plurals name="srv_push_review_stands_body">
+        <item quantity="one">%1$s-এর রিভিউ টিকে গেছে। +%2$d tix আপনার।</item>
+        <item quantity="other">%1$s-এর রিভিউ টিকে গেছে। +%2$d tix আপনার।</item>
+    </plurals>
+    <string name="srv_push_sided_with_reviewer_title">TestTrack টিম রিভিউয়ারের পক্ষে সিদ্ধান্ত দিয়েছে</string>
+    <string name="srv_push_stands_fee_body">%1$s-এর রিভিউ টিকে গেছে, আর আটকে রাখা tix থেকে ফি কাটা হয়েছে।</string>
+    <string name="srv_push_stands_stake_back_body">%1$s-এর রিভিউ টিকে গেছে, আর আটকে রাখা tix ফেরত এসেছে।</string>
+    <string name="srv_push_sided_with_developer_title">TestTrack টিম ডেভেলপারের পক্ষে সিদ্ধান্ত দিয়েছে</string>
+    <string name="srv_push_not_paid_fee_body">%1$s-এর রিভিউয়ের tix পাননি, আর আপনার tix থেকে ফি কাটা হয়েছে।</string>
+    <string name="srv_push_not_paid_body">%1$s-এর রিভিউয়ের tix পাননি।</string>
+    <string name="srv_push_refusal_stands_body">%1$s-এর রিভিউয়ে আপনার reject-ই থাকল, আর আটকে রাখা tix ফেরত এসেছে।</string>
+
+    <!-- ===== Reviews: waiting, running out and installs. ===== -->
+    <string name="srv_push_new_review_title">%1$s-এর নতুন রিভিউ</string>
+    <string name="srv_push_new_review_title_unnamed">আপনার অ্যাপের নতুন রিভিউ</string>
+    <string name="srv_push_new_review_no_box_body">Play তাকে রিভিউ বক্স দেখায়নি, তাই এখানে পাঠিয়েছেন। এক দিনের মধ্যে চেক করুন।</string>
+    <string name="srv_push_new_review_live_body">এক দিনের মধ্যে Google Play-তে চেক করুন, না হলে নিজে থেকেই approve হয়ে tix চলে যাবে।</string>
+    <string name="srv_push_new_review_body">এক দিনের মধ্যে চেক করুন, না হলে নিজে থেকেই approve হয়ে tix চলে যাবে।</string>
+    <string name="srv_push_ran_out_title">%1$s-এর রিভিউয়ের সময় শেষ</string>
+    <string name="srv_push_ran_out_title_unnamed">অ্যাপের রিভিউয়ের সময় শেষ</string>
+    <string name="srv_push_ran_out_three_days_body">তিন দিনেও শেষ হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</string>
+    <string name="srv_push_ran_out_day_body">এক দিনেও শেষ হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</string>
+    <string name="srv_push_ran_out_late_body">অ্যাপটা প্রথম %2$s চালানোর পর %1$s পার হলেও পাঠানো হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</string>
+    <string name="srv_push_ready_title">%1$s-এর রিভিউ শেষ করার সময় হয়েছে</string>
+    <string name="srv_push_ready_title_unnamed">অ্যাপের রিভিউ শেষ করার সময় হয়েছে</string>
+    <string name="srv_push_ready_body">Google Play-তে দিয়ে স্ক্রিনশট পাঠান।</string>
+    <string name="srv_push_uninstalled_title">একজন রিভিউয়ার %1$s আনইনস্টল করেছেন</string>
+    <string name="srv_push_uninstalled_title_unnamed">একজন রিভিউয়ার আপনার অ্যাপ আনইনস্টল করেছেন</string>
+    <string name="srv_push_uninstalled_body">রিভিউ দেওয়ার এক দিনের মধ্যে সরিয়েছেন। নিজে থেকে approve হওয়ার আগে রিভিউটা চেক করুন।</string>
+    <string name="srv_push_fixed_title">%1$s এখন ইনস্টল হওয়ার কথা</string>
+    <string name="srv_push_fixed_title_unnamed">অ্যাপটা এখন ইনস্টল হওয়ার কথা</string>
+    <string name="srv_push_fixed_review_body">ডেভেলপার ঠিক করেছেন। চালিয়ে যেতে রিভিউ খুলুন।</string>
+    <string name="srv_push_fixed_circle_body">ডেভেলপার ঠিক করেছেন। আবার চেষ্টা করতে চাইলে Circle-এ আছে।</string>
+    <string name="srv_push_hold_ended_title">%1$s-এর রিভিউ আমরা ছেড়ে দিয়েছি</string>
+    <string name="srv_push_hold_ended_title_unnamed">অ্যাপের রিভিউটা আমরা ছেড়ে দিয়েছি</string>
+    <string name="srv_push_hold_closed_body">ডেভেলপার রিকোয়েস্ট বন্ধ করেছেন। এতে আপনার কোনো ক্ষতি নেই।</string>
+    <plurals name="srv_push_hold_unfixed_body">
+        <item quantity="one">ডেভেলপার %1$d দিনের মধ্যে ঠিক করেননি। এতে আপনার কোনো ক্ষতি নেই।</item>
+        <item quantity="other">ডেভেলপার %1$d দিনের মধ্যে ঠিক করেননি। এতে আপনার কোনো ক্ষতি নেই।</item>
+    </plurals>
+
+    <!-- ===== Invites. ===== -->
+    <plurals name="srv_push_invite_reward_title">
+        <item quantity="one">ইনভাইট রিওয়ার্ড: %1$d tix</item>
+        <item quantity="other">ইনভাইট রিওয়ার্ড: %1$d tix</item>
+    </plurals>
+    <string name="srv_push_invite_reward_body">আপনার প্রথম crew শেষ হয়েছে, তাই ইনভাইটের tix চলে এসেছে।</string>
+    <string name="srv_push_invite_thanks_body">%1$s প্রথম crew শেষ করেছেন। ইনভাইট করার জন্য ধন্যবাদ।</string>
+    <string name="srv_push_invite_thanks_body_unnamed">একজন প্রথম crew শেষ করেছেন। ইনভাইট করার জন্য ধন্যবাদ।</string>
+    <string name="srv_push_invite_joined_title">%1$s আপনার ইনভাইটে জয়েন করেছেন</string>
+    <string name="srv_push_invite_joined_title_unnamed">কেউ আপনার ইনভাইটে জয়েন করেছেন</string>
+    <plurals name="srv_push_invite_both_body">
+        <item quantity="one">তার প্রথম crew শেষ হলে দুজনেই %1$d tix পাবেন।</item>
+        <item quantity="other">তার প্রথম crew শেষ হলে দুজনেই %1$d tix পাবেন।</item>
+    </plurals>
+    <plurals name="srv_push_invite_split_body">
+        <item quantity="one">তার প্রথম crew শেষ হলে তিনি পাবেন %1$d tix আর আপনি %2$d।</item>
+        <item quantity="other">তার প্রথম crew শেষ হলে তিনি পাবেন %1$d tix আর আপনি %2$d।</item>
+    </plurals>
+
+    <!-- ===== Reviews: accepted, refused, problems installing. ===== -->
+    <string name="srv_push_review_accepted_title">%1$s-এর রিভিউ approve হয়েছে</string>
+    <string name="srv_push_review_refused_title">%1$s-এর রিভিউ reject হয়েছে</string>
+    <plurals name="srv_push_review_refused_body">
+        <item quantity="one">উত্তর দিতে %1$d ঘণ্টা আছে। তারপর TestTrack টিম সিদ্ধান্ত নেবে।</item>
+        <item quantity="other">উত্তর দিতে %1$d ঘণ্টা আছে। তারপর TestTrack টিম সিদ্ধান্ত নেবে।</item>
+    </plurals>
+    <string name="srv_push_self_accepted_title">%1$s-এর একটা রিভিউ নিজে থেকেই approve হয়েছে</string>
+    <string name="srv_push_self_accepted_title_unnamed">আপনার অ্যাপের একটা রিভিউ নিজে থেকেই approve হয়েছে</string>
+    <plurals name="srv_push_self_accepted_body">
+        <item quantity="one">সময়মতো কেউ চেক করেননি, তাই %1$d tix দিয়ে দেওয়া হয়েছে।</item>
+        <item quantity="other">সময়মতো কেউ চেক করেননি, তাই %1$d tix দিয়ে দেওয়া হয়েছে।</item>
+    </plurals>
+    <string name="srv_push_cannot_install_title">একজন টেস্টার %1$s ইনস্টল করতে পারছেন না</string>
+    <string name="srv_push_cannot_install_title_unnamed">একজন টেস্টার আপনার অ্যাপ ইনস্টল করতে পারছেন না</string>
+    <string name="srv_push_cannot_install_note_body">%1$s: %2$s</string>
+    <string name="srv_push_cannot_install_body">%1$s</string>
+    <string name="srv_push_cannot_install_list_body">%1$s। আপনার টেস্টার লিস্ট চেক করুন।</string>
+    <string name="srv_push_paused_title">%1$s বন্ধ রাখা হয়েছে</string>
+    <string name="srv_push_paused_title_unnamed">আপনার অ্যাপ বন্ধ রাখা হয়েছে</string>
+    <plurals name="srv_push_paused_body">
+        <item quantity="one">%1$d জন টেস্টার ইনস্টল করতে পারছেন না। ঠিক করে \"ঠিক করেছি\"-তে ট্যাপ না করা পর্যন্ত নতুন টেস্টার নিতে পারবেন না।</item>
+        <item quantity="other">%1$d জন টেস্টার ইনস্টল করতে পারছেন না। ঠিক করে \"ঠিক করেছি\"-তে ট্যাপ না করা পর্যন্ত নতুন টেস্টার নিতে পারবেন না।</item>
+    </plurals>
+
+    <!-- ===== Private testing. ===== -->
+    <string name="srv_push_stopped_testing_title">%1$s %2$s টেস্ট করা বন্ধ করেছেন</string>
+    <string name="srv_push_stopped_testing_title_unnamed">%1$s অ্যাপটা টেস্ট করা বন্ধ করেছেন</string>
+    <string name="srv_push_not_testing_title">আপনি আর %1$s টেস্ট করছেন না</string>
+    <string name="srv_push_not_testing_title_unnamed">আপনি আর অ্যাপটা টেস্ট করছেন না</string>
+    <string name="srv_push_ask_title">%1$s আপনাকে %2$s টেস্ট করতে বলেছেন</string>
+    <string name="srv_push_ask_title_unnamed">একজন ডেভেলপার আপনাকে %1$s টেস্ট করতে বলেছেন</string>
+    <string name="srv_push_ask_body">রাজি হতে বা না করতে TestTrack খুলুন।</string>
+    <string name="srv_push_took_off_body">%1$s আপনাকে সরিয়ে দিয়েছেন।</string>
+    <string name="srv_push_took_off_body_unnamed">একজন ডেভেলপার আপনাকে সরিয়ে দিয়েছেন।</string>
+    <string name="srv_push_will_test_title">%1$s %2$s টেস্ট করবেন</string>
+    <string name="srv_push_will_test_body">তিনি রাজি। যে রাতে খুলবেন, আপনি দেখবেন।</string>
+    <string name="srv_push_declined_title">%1$s %2$s টেস্ট করতে রাজি হননি</string>
+    <string name="srv_push_declined_body">তিনি টেস্ট করবেন না। এই run-এ তাকে আর ইনভাইট করতে পারবেন না।</string>
+    <string name="srv_push_tester_left_body">যে রাতগুলোতে খুলেছিলেন সেগুলো আপনার লিস্টে থাকবে।</string>
+
+    <!-- ===== Reports and new screenshots. ===== -->
+    <string name="srv_push_withdrawn_title">%1$s-এর রিপোর্ট তুলে নেওয়া হয়েছে</string>
+    <string name="srv_push_withdrawn_body">%1$s: একজন মেম্বার তার রিপোর্ট তুলে নিয়েছেন।</string>
+    <string name="srv_push_recheck_title">%1$s-এর রিভিউ আবার দেখান</string>
+    <string name="srv_push_recheck_title_unnamed">অ্যাপের রিভিউটা আবার দেখান</string>
+    <plurals name="srv_push_recheck_body">
+        <item quantity="one">ডেভেলপার Google Play-তে খুঁজে পাচ্ছেন না। tix পেতে %1$d ঘণ্টার মধ্যে নতুন স্ক্রিনশট পাঠান।</item>
+        <item quantity="other">ডেভেলপার Google Play-তে খুঁজে পাচ্ছেন না। tix পেতে %1$d ঘণ্টার মধ্যে নতুন স্ক্রিনশট পাঠান।</item>
+    </plurals>
+    <string name="srv_push_rechecked_title">%1$s-এর রিভিউয়ের নতুন স্ক্রিনশট</string>
+    <string name="srv_push_rechecked_title_unnamed">আপনার অ্যাপের রিভিউয়ের নতুন স্ক্রিনশট</string>
+    <string name="srv_push_rechecked_body">Google হয়তো এটা সবার কাছ থেকে লুকিয়ে রেখেছে। এক দিনের মধ্যে চেক করুন, না হলে নিজে থেকেই approve হয়ে tix চলে যাবে।</string>
+    <string name="srv_push_recheck_reminder_title">আপনার রিভিউয়ে এখনো নতুন স্ক্রিনশট লাগবে</string>
+    <plurals name="srv_push_recheck_reminder_body">
+        <item quantity="one">প্রায় %1$d ঘণ্টা বাকি। TestTrack-এ খুলে Google Play থেকে তুলুন।</item>
+        <item quantity="other">প্রায় %1$d ঘণ্টা বাকি। TestTrack-এ খুলে Google Play থেকে তুলুন।</item>
+    </plurals>
+    <string name="srv_push_unproven_owner_title">%1$s-এর নতুন স্ক্রিনশট আসেনি</string>
+    <string name="srv_push_unproven_owner_title_unnamed">আপনার অ্যাপের নতুন স্ক্রিনশট আসেনি</string>
+    <string name="srv_push_unproven_owner_body">tix দেওয়া হয়নি, আপনার আটকে থাকা tix ফেরত এসেছে, আর স্লট আবার খোলা।</string>
+    <string name="srv_push_unproven_title">আপনার রিভিউয়ের tix পাননি</string>
+    <string name="srv_push_unproven_body">ডেভেলপার Play-তে খুঁজে না পাওয়ার পর সময়মতো নতুন স্ক্রিনশট আসেনি।</string>
+    <string name="srv_push_updated_title">%1$s-এর আপডেট করা স্ক্রিনশট</string>
+    <string name="srv_push_updated_title_unnamed">আপনার অ্যাপের আপডেট করা স্ক্রিনশট</string>
+    <string name="srv_push_updated_body">রিভিউয়ার তার রিভিউয়ের নতুন স্ক্রিনশট পাঠিয়েছেন। নিজে থেকে approve হওয়ার আগে চেক করুন।</string>
+
+    <!-- ===== The team, and gifts. ===== -->
+    <string name="srv_push_taken_out_title">%1$s %2$s থেকে বাদ</string>
+    <string name="srv_push_taken_out_body">টিম বাদ দিয়েছে।</string>
+    <string name="srv_push_request_stopped_title">%1$s-এর রিভিউ বন্ধ করা হয়েছে</string>
+    <string name="srv_push_request_stopped_body">টিম রিকোয়েস্টটা সরিয়েছে, তাই রিভিউ শেষ। অন্য একটা বেছে নিন।</string>
+    <plurals name="srv_push_gift_title">
+        <item quantity="one">TestTrack টিমের কাছ থেকে %1$d tix</item>
+        <item quantity="other">TestTrack টিমের কাছ থেকে %1$d tix</item>
+    </plurals>
+    <string name="srv_push_gift_body">এখন আপনার ব্যালেন্সে আছে।</string>
+
+    <!-- ===== Volunteers. ===== -->
+    <string name="srv_push_bare_volunteer_title">%1$s-এ আপনার স্ক্রিনশট আসেনি</string>
+    <string name="srv_push_bare_volunteer_body">গত রাতের কোনো স্ক্রিনশট আসেনি। আজ রাতেরগুলো পাঠান, না হলে আপনার জায়গা অন্যদের জন্য খুলে যাবে।</string>
+    <string name="srv_push_volunteer_bare_body">%1$d নম্বর রাত পর্যন্ত কোনো স্ক্রিনশট আসেনি, তাই আপনার জায়গা অন্যদের জন্য খুলে গেছে।</string>
+    <string name="srv_push_volunteer_missed_body">%1$d নম্বর রাতে সব অ্যাপ খোলেননি, তাই আপনার জায়গা অন্যদের জন্য খুলে গেছে।</string>
+    <string name="srv_push_volunteer_closed_title">%1$s-এ আপনার volunteer-এর জায়গা আর নেই</string>
+    <string name="srv_push_volunteer_closed_body">একটা অ্যাপ run-এ ফিরে এসেছে। শেষ করা রাতগুলোর tix পেয়েছেন।</string>
+</resources>

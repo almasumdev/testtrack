@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language_tag">id</string>
+
+    <!-- Buttons and plain words. -->
+    <string name="common_try_again">Coba lagi</string>
+    <string name="common_retry">Coba lagi</string>
+    <string name="common_install">Install</string>
+    <string name="common_open">Buka</string>
+    <string name="common_cancel">Batal</string>
+    <string name="common_remove">Hapus</string>
+    <string name="common_copy">Salin</string>
+    <string name="common_close">Tutup</string>
+    <string name="common_back">Kembali</string>
+    <string name="common_loading">Memuat</string>
+
+    <!-- A crew that has only a number. %1$s is the number, such as 07. -->
+    <string name="crew_number">Crew %1$s</string>
+
+    <!-- Counts. tix is the app's own credit and stays "tix". -->
+    <plurals name="common_tix">
+        <item quantity="other">%1$d tix</item>
+    </plurals>
+    <plurals name="common_nights">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <plurals name="common_days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <plurals name="common_apps">
+        <item quantity="other">%1$d aplikasi</item>
+    </plurals>
+    <plurals name="common_crews">
+        <item quantity="other">%1$d crew</item>
+    </plurals>
+    <plurals name="common_reviews">
+        <item quantity="other">%1$d review</item>
+    </plurals>
+
+    <!-- Two names: "A and B". -->
+    <string name="common_list_pair">%1$s dan %2$s</string>
+    <string name="common_list_sep">%1$s, %2$s</string>
+    <string name="common_list_end">%1$s, dan %2$s</string>
+    <string name="common_join_sentences">%1$s %2$s</string>
+
+    <!-- Date and clock patterns, in java.time letters. -->
+    <string name="common_date_month_day">d MMM</string>
+    <string name="common_date_weekday">EEE</string>
+    <string name="common_date_weekday_full">EEEE</string>
+    <string name="common_date_weekday_month_day">EEE, d MMM</string>
+    <string name="common_date_month_day_year">d MMM yyyy</string>
+    <string name="common_date_month_year">MMM yyyy</string>
+    <string name="common_date_range_from">d</string>
+    <string name="common_date_range_to">d MMM</string>
+    <string name="common_clock_12">h.mm a</string>
+    <string name="common_clock_24">HH.mm</string>
+
+    <!-- Time left, in short units: d days, h hours, m minutes. Keep short, it sits in a chip. -->
+    <string name="common_due_now">Batasnya sekarang</string>
+    <string name="common_time_days">%1$d hari</string>
+    <string name="common_time_days_hours">%1$d hr %2$d jam</string>
+    <string name="common_time_hours">%1$d jam</string>
+    <string name="common_time_minutes">%1$d mnt</string>
+    <string name="common_time_left">%1$s lagi</string>
+    <string name="common_time_left_to_answer">Sisa %1$s untuk jawab</string>
+
+    <!-- Days by name, as a heading over chat messages. -->
+    <string name="common_today">Hari ini</string>
+    <string name="common_yesterday">Kemarin</string>
+    <string name="common_day_at_time">%1$s pukul %2$s</string>
+    <string name="common_day_at_time_caps">%1$s PUKUL %2$s</string>
+
+    <!-- A moment still to come, used inside sentences such as "Opens tomorrow at 2:10 PM".
+         %1$s is the time, except in the two with a day, where %1$s is the weekday and %2$s the time. -->
+    <string name="common_when_today">hari ini pukul %1$s</string>
+    <string name="common_when_tomorrow">besok pukul %1$s</string>
+    <string name="common_when_day">hari %1$s pukul %2$s</string>
+    <string name="common_when_time">pukul %1$s</string>
+    <string name="common_when_today_short">hari ini %1$s</string>
+    <string name="common_when_tomorrow_short">besok %1$s</string>
+    <string name="common_when_day_short">%1$s %2$s</string>
+
+    <!-- The fixed reasons a member picks. The server is always sent the English; these are what a
+         phone shows, to the one picking and to the one reading. -->
+    <string name="common_reason_no_review">Tidak ada ulasan di Google Play</string>
+    <string name="common_reason_wrong_screenshot">Isi screenshot-nya bukan yang diminta</string>
+    <string name="common_reason_text_differs">Teksnya beda dengan yang di Play</string>
+    <string name="common_reason_text_weak">Teksnya terlalu pendek atau tidak nyambung</string>
+    <string name="common_reason_wont_install">Tidak bisa di-install dari Play</string>
+    <string name="common_reason_unavailable">Di Play tertulis tidak tersedia</string>
+    <string name="common_reason_empty_link">Link tester tidak menampilkan apa-apa</string>
+    <string name="common_reason_old_android">Butuh Android yang lebih baru</string>
+    <string name="common_reason_crashes">Crash saat dibuka</string>
+    <string name="common_reason_sign_in">Akun loginnya tidak bisa dipakai</string>
+    <string name="common_reason_freezes">Macet atau loading terus</string>
+    <string name="common_reason_wrong_app">Bukan aplikasi yang didaftarkan</string>
+    <string name="common_reason_other">Lainnya</string>
+    <string name="common_reason_with_note">%1$s: %2$s</string>
+    <string name="common_reason_then">%1$s. %2$s</string>
+</resources>

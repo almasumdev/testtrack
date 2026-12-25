@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Page bar title and chip. -->
+    <string name="review_page_review">রিভিউ</string>
+    <string name="review_page_feedback">ফিডব্যাক</string>
+    <plurals name="review_reward_plus">
+        <item quantity="one">+%1$d tix</item>
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <plurals name="review_page_half_reward">
+        <item quantity="one">অর্ধেক, +%1$d tix</item>
+        <item quantity="other">অর্ধেক, +%1$d tix</item>
+    </plurals>
+
+    <!-- Under the app's name at the top. -->
+    <string name="review_app_offline">অফলাইন</string>
+    <string name="review_app_by">%1$s-এর</string>
+
+    <!-- The step names. -->
+    <string name="review_step_label_install">ইনস্টল করুন</string>
+    <string name="review_step_label_use">চালিয়ে দেখুন</string>
+    <string name="review_step_label_leave">Google Play-তে দিন</string>
+    <string name="review_step_label_prove">প্রমাণ দিন</string>
+    <string name="review_step_label_wait">ডেভেলপারের অপেক্ষায়</string>
+    <string name="review_step_install">ইনস্টল</string>
+    <string name="review_step_use">অ্যাপ চালান</string>
+    <string name="review_step_review">রিভিউ</string>
+    <string name="review_step_feedback">ফিডব্যাক</string>
+    <string name="review_step_prove">প্রমাণ দিন</string>
+    <string name="review_progress_label">%1$d. %2$s</string>
+    <string name="review_progress_done">ধাপ %1$d, %2$s, শেষ</string>
+    <string name="review_progress_current">ধাপ %1$d, %2$s, এখন চলছে</string>
+    <string name="review_progress_not_started">ধাপ %1$d, %2$s, শুরু হয়নি</string>
+
+    <!-- The one big button at the foot of the page. -->
+    <string name="review_start">রিভিউ শুরু করুন</string>
+    <string name="review_open_google_play">Google Play খুলুন</string>
+    <string name="review_get_on_play">Play থেকে নিন</string>
+    <string name="review_open_app">অ্যাপ খুলুন</string>
+    <string name="review_review_on_play">Play-তে রিভিউ দিন</string>
+    <string name="review_feedback_on_play">Play-তে ফিডব্যাক দিন</string>
+    <string name="review_send_new_screenshot">নতুন স্ক্রিনশট পাঠান</string>
+    <string name="review_send_proof">প্রমাণ পাঠান</string>
+    <string name="review_uploading">ছবি আপলোড হচ্ছে</string>
+    <string name="review_send_update">আপডেট পাঠান</string>
+    <string name="review_find_another">অন্য অ্যাপ খুঁজুন</string>
+    <string name="review_read_and_agree">শুরু করতে নিয়মে রাজি হোন</string>
+    <string name="review_start_again">আবার শুরু করুন</string>
+    <string name="review_allow_usage">Usage access চালু করুন</string>
+    <string name="review_try_play_again">Google Play আবার ট্রাই করুন</string>
+    <string name="review_button_back">আবার আসুন %1$s</string>
+    <string name="review_button_opens">খুলবে %1$s</string>
+    <string name="review_continue">রিভিউতে যান</string>
+    <string name="review_saving">ছবি সেভ হচ্ছে</string>
+
+    <string name="review_more_about">এ নিয়ে আরও জানুন</string>
+
+    <!-- What to do on each step. -->
+    <string name="review_task_installed">আগেই ইনস্টল করা</string>
+    <string name="review_task_install">চালিয়ে যেতে ইনস্টল করুন</string>
+    <string name="review_task_usage_access">Usage access</string>
+    <string name="review_task_return">দ্বিতীয় ভিজিট</string>
+    <string name="review_task_use">ব্যবহারের সময়</string>
+    <string name="review_task_leave">যা করবেন</string>
+    <string name="review_task_tap_start">শুরু করতে [b]রিভিউ শুরু করুন[/b]-এ ট্যাপ করুন।</string>
+    <plurals name="review_task_tap_start_timer">
+        <item quantity="one">[b]রিভিউ শুরু করুন[/b]-এ ট্যাপ করলে শেষ করার [b]%1$d ঘণ্টার[/b] টাইমার চালু হবে।</item>
+        <item quantity="other">[b]রিভিউ শুরু করুন[/b]-এ ট্যাপ করলে শেষ করার [b]%1$d ঘণ্টার[/b] টাইমার চালু হবে।</item>
+    </plurals>
+    <string name="review_task_install_play">[b]Google Play[/b] ভার্সন ইনস্টল করুন। যতটুকু করেছেন, সেভ আছে।</string>
+    <string name="review_task_leave_private">[b]Google Play[/b]-তে [b]প্রাইভেট ফিডব্যাক[/b] দিন।</string>
+    <string name="review_task_leave_review">[b]Google Play[/b]-তে [b]5 স্টার রেটিং আর রিভিউ[/b] দিন।</string>
+    <string name="review_task_leave_rating">[b]Google Play[/b]-তে [b]5 স্টার রেটিং[/b] দিন।</string>
+    <string name="review_task_capture">এখানে ফেরার আগে [b]যা পোস্ট করলেন তার ছবি তুলুন[/b]।</string>
+    <string name="review_task_enable">Android-এর \"ব্যবহারের তথ্যে অ্যাক্সেস\" (Usage access) সেটিংসে [b]TestTrack চালু করুন[/b]।</string>
+    <string name="review_task_usage_done">[b]সময় পূর্ণ হয়েছে[/b]। চেক করা হচ্ছে।</string>
+    <string name="review_task_foreground">অ্যাপটা [b]সামনে[/b] খোলা রাখুন।</string>
+
+    <!-- The bar that counts app use. -->
+    <string name="review_usage_used">[b]%1$s[/b] হয়েছে</string>
+    <string name="review_usage_left">[b]%1$s[/b] বাকি</string>
+    <string name="review_usage_required">অ্যাপ %1$s চালাতে হবে</string>
+    <string name="review_usage_a11y">অ্যাপ ব্যবহার, %1$s হয়েছে, %2$s বাকি</string>
+    <plurals name="review_seconds">
+        <item quantity="one">%1$d সেকেন্ড</item>
+        <item quantity="other">%1$d সেকেন্ড</item>
+    </plurals>
+    <plurals name="review_minutes">
+        <item quantity="one">%1$d মিনিট</item>
+        <item quantity="other">%1$d মিনিট</item>
+    </plurals>
+    <string name="review_minutes_seconds">%1$d মি. %2$d সে.</string>
+
+    <!-- Waiting for the second visit of a live app's review. -->
+    <string name="review_return_come_back_in">আবার আসুন</string>
+    <string name="review_return_opens_in">রিভিউ খুলবে</string>
+    <string name="review_return_both">দুটো ভিজিটই হয়েছে</string>
+    <string name="review_return_ready">দ্বিতীয় ভিজিটের সময় হয়েছে</string>
+    <string name="review_return_needed">দ্বিতীয় ভিজিট বাকি</string>
+    <string name="review_return_value_ready">রেডি</string>
+    <string name="review_return_value_now">এখনই</string>
+    <string name="review_return_value_later">পরে</string>
+    <string name="review_return_value_another_day">অন্য দিন</string>
+    <string name="review_time_h_m">%1$d ঘ. %2$d মি.</string>
+    <string name="review_time_m_s">%1$d মি. %2$d সে.</string>
+    <string name="review_time_s">%1$d সে.</string>
+    <string name="review_time_tile_a11y">%1$s %2$s</string>
+    <string name="review_return_from">%1$s থেকে</string>
+    <string name="review_return_opens">খুলবে %1$s</string>
+    <string name="review_return_done">দুটো ভিজিট শেষ। [b]আর অ্যাপ চালাতে হবে না[/b]।</string>
+    <plurals name="review_return_use_minutes">
+        <item quantity="one">অ্যাপটা খুলে [b]আরও %1$d মিনিট[/b] চালান।</item>
+        <item quantity="other">অ্যাপটা খুলে [b]আরও %1$d মিনিট[/b] চালান।</item>
+    </plurals>
+    <string name="review_return_then_use">তারপর অ্যাপটা [b]%1$s[/b] চালান। প্রথম ভিজিটের [b]%2$s[/b] পর রিভিউ খুলবে।</string>
+    <plurals name="review_more_minutes">
+        <item quantity="one">আরও %1$d মিনিট</item>
+        <item quantity="other">আরও %1$d মিনিট</item>
+    </plurals>
+    <plurals name="review_hours">
+        <item quantity="one">%1$d ঘণ্টা</item>
+        <item quantity="other">%1$d ঘণ্টা</item>
+    </plurals>
+    <string name="review_return_today">[b]আজই অ্যাপটা আবার খুলুন[/b], তাহলে দ্বিতীয় ভিজিট কাউন্ট হবে।</string>
+    <string name="review_return_timer">[b]টাইমার শেষ হলে[/b] অ্যাপটা আবার খুলুন।</string>
+
+    <!-- Before you start: the numbered rules and the agreement. -->
+    <string name="review_rules_title">শুরুর আগে</string>
+    <plurals name="review_rules_hold">
+        <item quantity="one">[b]%1$d ঘণ্টার[/b] মধ্যে Google Play থেকে ইনস্টল করুন।</item>
+        <item quantity="other">[b]%1$d ঘণ্টার[/b] মধ্যে Google Play থেকে ইনস্টল করুন।</item>
+    </plurals>
+    <plurals name="review_rules_use">
+        <item quantity="one">অ্যাপটা অন্তত [b]%1$d মিনিট[/b] চালান।</item>
+        <item quantity="other">অ্যাপটা অন্তত [b]%1$d মিনিট[/b] চালান।</item>
+    </plurals>
+    <string name="review_rules_come_back">[b]%1$s[/b] পর ফিরে এসে [b]%2$s[/b] চালান।</string>
+    <plurals name="review_minutes_more">
+        <item quantity="one">আরও %1$d মিনিট</item>
+        <item quantity="other">আরও %1$d মিনিট</item>
+    </plurals>
+    <plurals name="review_rules_another_day">
+        <item quantity="one">[b]অন্য আরেক দিন[/b] ফিরে আসুন, অন্তত [b]%1$d ঘণ্টা[/b] পর।</item>
+        <item quantity="other">[b]অন্য আরেক দিন[/b] ফিরে আসুন, অন্তত [b]%1$d ঘণ্টা[/b] পর।</item>
+    </plurals>
+    <string name="review_rules_half">Play-তে রিভিউ বক্স নেই? এখানে ফিডব্যাক পাঠালে [b]অর্ধেক রিওয়ার্ড[/b] পাবেন।</string>
+    <string name="review_rules_half_title">Play-তে রিভিউ বক্স নেই</string>
+    <plurals name="review_rules_after_open">
+        <item quantity="one">[b]%1$d ঘণ্টা[/b] পর Play-তে [b]5 স্টার রিভিউ[/b] দিন।</item>
+        <item quantity="other">[b]%1$d ঘণ্টা[/b] পর Play-তে [b]5 স্টার রিভিউ[/b] দিন।</item>
+    </plurals>
+    <string name="review_rules_give_review">Play-তে [b]5 স্টার রিভিউ[/b] দিন।</string>
+    <string name="review_rules_private">[b]ডেভেলপারকে[/b] কাজে লাগার মতো [b]প্রাইভেট ফিডব্যাক[/b] পাঠান।</string>
+    <plurals name="review_rules_send_days">
+        <item quantity="one">প্রথম ব্যবহারের [b]%1$d দিনের[/b] মধ্যে স্ক্রিনশট পাঠান।</item>
+        <item quantity="other">প্রথম ব্যবহারের [b]%1$d দিনের[/b] মধ্যে স্ক্রিনশট পাঠান।</item>
+    </plurals>
+    <plurals name="review_rules_send_hours">
+        <item quantity="one">ইনস্টল করার [b]%1$d ঘণ্টার[/b] মধ্যে স্ক্রিনশট পাঠান।</item>
+        <item quantity="other">ইনস্টল করার [b]%1$d ঘণ্টার[/b] মধ্যে স্ক্রিনশট পাঠান।</item>
+    </plurals>
+    <string name="review_rules_keep">পরের চেক পর্যন্ত অ্যাপটা আনইনস্টল করবেন না।</string>
+    <plurals name="review_rules_earn">
+        <item quantity="one">Approve হলে [b]%1$d tix[/b] পাবেন।</item>
+        <item quantity="other">Approve হলে [b]%1$d tix[/b] পাবেন।</item>
+    </plurals>
+    <plurals name="review_rules_lost">
+        <item quantity="one">Dispute-এ হারলে: [b]কোনো রিওয়ার্ড নেই[/b], সাথে সর্বোচ্চ [b]%1$d tix[/b] কাটা।</item>
+        <item quantity="other">Dispute-এ হারলে: [b]কোনো রিওয়ার্ড নেই[/b], সাথে সর্বোচ্চ [b]%1$d tix[/b] কাটা।</item>
+    </plurals>
+    <plurals name="review_dispute_note">
+        <item quantity="one">[b]Dispute-এ হারলে:[/b] [b]কোনো রিওয়ার্ড নেই[/b]; সর্বোচ্চ [b]%1$d tix[/b] কাটা যাবে।</item>
+        <item quantity="other">[b]Dispute-এ হারলে:[/b] [b]কোনো রিওয়ার্ড নেই[/b]; সর্বোচ্চ [b]%1$d tix[/b] কাটা যাবে।</item>
+    </plurals>
+    <string name="review_rules_agree">নিয়ম আর এই রিকোয়েস্টে আমি রাজি।</string>
+
+    <!-- The hour's hold on a review slot. -->
+    <string name="review_slot_full_title">এখন ভর্তি</string>
+    <string name="review_slot_full_body">এক ঘণ্টার মধ্যে স্লট খুলতে পারে। [b]এখনই ইনস্টল করবেন না।[/b]</string>
+    <string name="review_slot_held_title">আপনার জন্য স্লট রাখা হয়েছে</string>
+    <string name="review_slot_install_by_label">ইনস্টলের শেষ সময়</string>
+    <string name="review_slot_install_body">[b]%1$s[/b]-এর মধ্যে ইনস্টল করুন, নইলে স্লট অন্যদের জন্য খুলে যাবে।</string>
+    <string name="review_slot_none_title">আর স্লট নেই</string>
+    <string name="review_slot_taken_after">আপনার এক ঘণ্টা শেষ হওয়ার পর সব স্লট ভরে গেছে।</string>
+    <string name="review_slot_taken">সব স্লট ভরে গেছে।</string>
+    <string name="review_slot_try_again_at">%1$s আবার চেষ্টা করুন</string>
+    <string name="review_slot_try_again_tomorrow">কাল আবার চেষ্টা করুন</string>
+    <string name="review_slot_twice_tomorrow">দুবার শুরু করেও ইনস্টল করেননি। কাল আবার চেষ্টা করুন, বা অন্য অ্যাপ বেছে নিন।</string>
+    <string name="review_slot_twice_meanwhile">দুবার শুরু করেও ইনস্টল করেননি। আপাতত অন্য অ্যাপ বেছে নিন।</string>
+    <string name="review_slot_installed_yours">[a]ইনস্টল হয়েছে।[/a] [b]স্লটটা আপনার।[/b]</string>
+    <string name="review_slot_yours">[b]স্লটটা আপনার।[/b]</string>
+    <string name="review_hour_up_title">আপনার এক ঘণ্টা শেষ</string>
+    <string name="review_hour_up_body">স্লট খালি থাকলে আবার শুরু করে ধরে রাখুন।</string>
+    <string name="review_holdcap_title">আগে একটা ইনস্টল করুন</string>
+    <string name="review_holdcap_install_by">%1$s-এর মধ্যে ইনস্টল</string>
+
+    <!-- Giving a review up. -->
+    <string name="review_giveup_title">এই রিভিউ ছেড়ে দেবেন?</string>
+    <string name="review_giveup_confirm">ছেড়ে দিন</string>
+    <string name="review_giveup_released">আপনার স্লট ছেড়ে দেওয়া হবে, কোনো রিওয়ার্ড পাবেন না।</string>
+    <string name="review_giveup_slot_opens">আপনার স্লট অন্যদের জন্য খুলে যাবে। এতে আপনার কোনো ক্ষতি নেই।</string>
+    <string name="review_giveup_nothing">এতে আপনার কোনো ক্ষতি নেই।</string>
+
+    <!-- The quiet question and its way out. -->
+    <string name="review_help_update_cancel_ask">মত বদলেছেন?</string>
+    <string name="review_help_update_cancel">যা পাঠিয়েছি তাই থাক</string>
+    <string name="review_help_update_ask_live">রিভিউ এখনো দেখাচ্ছে না?</string>
+    <string name="review_help_update_ask">ভুল স্ক্রিনশট?</string>
+    <string name="review_help_update">আপডেট পাঠান</string>
+    <string name="review_help_drop_ask_held">অপেক্ষা করতে চান না?</string>
+    <string name="review_help_drop_ask">এখনো ইনস্টল হচ্ছে না?</string>
+    <string name="review_help_drop">বাদ দিন</string>
+    <string name="review_help_giveup_ask">শেষ করতে পারছেন না?</string>
+    <string name="review_help_giveup">রিভিউ ছেড়ে দিন</string>
+
+    <!-- A review that is over without being sent. -->
+    <string name="review_end_given_up">ছেড়ে দেওয়া</string>
+    <string name="review_end_ran_out">সময় শেষ</string>
+    <string name="review_closed_title">রিকোয়েস্ট বন্ধ</string>
+    <string name="review_closed_used">%1$s-এর রিকোয়েস্ট আর খোলা নেই। [b]এতে আপনার কোনো ক্ষতি নেই[/b]।</string>
+    <string name="review_closed_unused">%1$s-এর রিকোয়েস্ট আর খোলা নেই। ইনস্টল করতে হবে না। [b]এতে আপনার কোনো ক্ষতি নেই[/b]।</string>
+    <string name="review_end_you_gave_up">আপনি ছেড়ে দিয়েছেন</string>
+    <plurals name="review_end_not_sent_days">
+        <item quantity="one">প্রথম ভিজিটের %1$d দিনের মধ্যে পাঠানো হয়নি</item>
+        <item quantity="other">প্রথম ভিজিটের %1$d দিনের মধ্যে পাঠানো হয়নি</item>
+    </plurals>
+    <string name="review_end_not_finished_three">তিন দিনের মধ্যে শেষ হয়নি</string>
+    <string name="review_end_not_finished_day">এক দিনের মধ্যে শেষ হয়নি</string>
+    <string name="review_end_slot_back">স্লটটা অন্যদের জন্য খুলে গেছে</string>
+    <string name="review_not_paid">tix পাননি</string>
+
+    <!-- What happened to a review. -->
+    <string name="review_outcome_reported">আপনি ডেভেলপারকে জানিয়েছেন যে ইনস্টল হচ্ছে না। এতে আপনার কোনো ক্ষতি নেই, স্লটটা ছেড়ে দেওয়া হয়েছে।</string>
+    <string name="review_outcome_request_removed">রিকোয়েস্ট সরিয়ে ফেলা হয়েছে, তাই এই রিভিউ বন্ধ হলো। এতে আপনার কোনো ক্ষতি নেই।</string>
+    <string name="review_outcome_member_removed">ডেভেলপারের অ্যাকাউন্ট সরিয়ে ফেলা হয়েছে, তাই এই রিভিউ বন্ধ হলো। এতে আপনার কোনো ক্ষতি নেই।</string>
+    <string name="review_outcome_team">TestTrack টিম এই রিভিউ বন্ধ করেছে। এতে আপনার কোনো ক্ষতি নেই।</string>
+    <string name="review_outcome_gave_up">আপনি এটা ছেড়ে দিয়েছেন। স্লট অন্য কেউ পেয়েছেন।</string>
+    <string name="review_outcome_submitted_live">ডেভেলপারের কাছে গেছে, তিনি যেকোনো সময় approve করতে পারেন। অ্যাপটা আনইনস্টল করবেন না: তিনি উত্তর না দিলে আমরা এক দিন পর চেক করে আপনাকে tix দেব।</string>
+    <string name="review_outcome_submitted">ডেভেলপারের কাছে গেছে। তার হাতে এক দিন, তারপর নিজে থেকেই approve হবে।</string>
+    <string name="review_outcome_approved_live">Approve হয়েছে। tix আপনার। অ্যাপটা আরও কয়েক দিন রাখুন, তাহলে Google Play-তে রিভিউটা কাউন্ট হবে।</string>
+    <string name="review_outcome_approved">Approve হয়েছে। tix আপনার।</string>
+    <string name="review_outcome_disputed">ডেভেলপার reject করেছেন। আপনি একবার উত্তর দিতে পারবেন, তারপর TestTrack টিম সিদ্ধান্ত নেবে।</string>
+    <string name="review_outcome_rejected">TestTrack টিম ডেভেলপারের পক্ষে সিদ্ধান্ত দিয়েছে। কোনো tix দেওয়া হয়নি।</string>
+    <plurals name="review_outcome_expired_visit">
+        <item quantity="one">প্রথম ভিজিটের %1$d দিনের মধ্যে পাঠানো হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</item>
+        <item quantity="other">প্রথম ভিজিটের %1$d দিনের মধ্যে পাঠানো হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</item>
+    </plurals>
+    <string name="review_outcome_expired_live">তিন দিনেও শেষ হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</string>
+    <string name="review_outcome_expired">এক দিনেও শেষ হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</string>
+
+    <!-- Under a sent or refused review. -->
+    <string name="review_wait_left">%1$s। তারপর TestTrack টিম সিদ্ধান্ত নেবে।</string>
+    <string name="review_wait_once">আপনি একবার উত্তর দিতে পারবেন। তারপর TestTrack টিম সিদ্ধান্ত নেবে।</string>
+    <string name="review_wait_answer_in">আপনার উত্তর পৌঁছেছে। শেষে কী হলো জানাব।</string>
+    <string name="review_wait_time_over">উত্তর দেওয়ার সময় শেষ। শেষে কী হলো জানাব।</string>
+    <string name="review_wait_keep">অ্যাপটা আনইনস্টল করবেন না। ডেভেলপার উত্তর না দিলে আমরা এক দিন পর চেক করে আপনাকে tix দেব।</string>
+    <plurals name="review_wait_tix_once">
+        <item quantity="one">Approve হলে %1$d tix।</item>
+        <item quantity="other">Approve হলে %1$d tix।</item>
+    </plurals>
+    <string name="review_answer_button">ডেভেলপারকে উত্তর দিন</string>
+    <string name="review_done">ঠিক আছে</string>
+    <string name="review_failed_title">এই রিভিউ খোলা যাচ্ছে না</string>
+
+    <!-- A sent review, shown as a chat thread. -->
+    <string name="review_thread_first">প্রথম স্ক্রিনশট</string>
+    <string name="review_thread_first_sent">প্রথম স্ক্রিনশট, পাঠানো</string>
+    <string name="review_thread_first_sent_at">প্রথম স্ক্রিনশট, পাঠানো %1$s</string>
+    <string name="review_thread_updated">আপডেট, পাঠানো</string>
+    <string name="review_thread_updated_at">আপডেট, পাঠানো %1$s</string>
+    <string name="review_thread_new">নতুনটা, পাঠানো</string>
+    <string name="review_thread_new_at">নতুনটা, পাঠানো %1$s</string>
+    <string name="review_thread_sent">পাঠানো</string>
+    <string name="review_thread_sent_at">পাঠানো %1$s</string>
+    <plurals name="review_thread_stake">
+        <item quantity="one">টিম ডেভেলপারের পক্ষে গেলে আপনি কিছু পাবেন না, আর সর্বোচ্চ [b]%1$d tix[/b] কাটা যাবে।</item>
+        <item quantity="other">টিম ডেভেলপারের পক্ষে গেলে আপনি কিছু পাবেন না, আর সর্বোচ্চ [b]%1$d tix[/b] কাটা যাবে।</item>
+    </plurals>
+    <string name="review_thread_refused">Reject হয়েছে</string>
+    <string name="review_thread_refused_answer">Reject। আপনি একবার উত্তর দিতে পারবেন</string>
+    <string name="review_thread_next_title">এরপর কী হবে</string>
+    <string name="review_thread_deciding">TestTrack টিম সিদ্ধান্ত নিচ্ছে</string>
+    <plurals name="review_thread_approved">
+        <item quantity="one">Approved, [b]+%1$d tix[/b]</item>
+        <item quantity="other">Approved, [b]+%1$d tix[/b]</item>
+    </plurals>
+    <string name="review_thread_keep">অ্যাপটা আরও কয়েক দিন রাখুন</string>
+    <string name="review_thread_keep_more">তাহলে Google Play-তে রিভিউটা কাউন্ট হবে।</string>
+    <string name="review_thread_keep_title">কেন রাখবেন</string>
+    <string name="review_thread_no_new_shot">সময়মতো নতুন স্ক্রিনশট আসেনি, তাই tix দেওয়া হয়নি।</string>
+    <plurals name="review_thread_fee">
+        <item quantity="one">TestTrack টিম ডেভেলপারের পক্ষে সিদ্ধান্ত দিয়েছে। ফি সর্বোচ্চ [b]%1$d tix[/b]।</item>
+        <item quantity="other">TestTrack টিম ডেভেলপারের পক্ষে সিদ্ধান্ত দিয়েছে। ফি সর্বোচ্চ [b]%1$d tix[/b]।</item>
+    </plurals>
+    <string name="review_thread_why">কেন</string>
+    <string name="review_thread_sent_half">এখানে পাঠানো, অর্ধেক tix</string>
+    <plurals name="review_thread_half_more">
+        <item quantity="one">Play আপনাকে রিভিউ বক্স দেখায়নি, তাই পাবেন [b]%1$d tix[/b]।</item>
+        <item quantity="other">Play আপনাকে রিভিউ বক্স দেখায়নি, তাই পাবেন [b]%1$d tix[/b]।</item>
+    </plurals>
+    <string name="review_half_pay_title">অর্ধেক tix</string>
+    <string name="review_thread_with_developer">ডেভেলপারের কাছে</string>
+    <string name="review_thread_any_time">তিনি যেকোনো সময় approve করতে পারেন।</string>
+    <string name="review_thread_now_title">এখন কী হবে</string>
+    <string name="review_thread_with_developer_day">ডেভেলপারের কাছে, এক দিন পর্যন্ত</string>
+    <string name="review_thread_accepts_itself">তিনি উত্তর না দিলে নিজে থেকেই approve হবে।</string>
+
+    <!-- The sheet where the reviewer answers a refusal. -->
+    <string name="review_answer_title">ডেভেলপারকে উত্তর দিন</string>
+    <string name="review_answer_once">একবারই উত্তর দিতে পারবেন। ডেভেলপার আর TestTrack টিম এটা দেখবে।</string>
+    <string name="review_answer_label">আপনার উত্তর</string>
+    <string name="review_answer_hint">আমার ফিডব্যাক Google Play-তে পাঠানো হয়েছে।</string>
+    <string name="review_answer_add_picture">স্ক্রিনশট দিন</string>
+    <string name="review_answer_change_picture">স্ক্রিনশট বদলান</string>
+    <string name="review_answer_send">উত্তর পাঠান</string>
+
+    <!-- Popup before Google Play opens for the first time. -->
+    <string name="review_guide_title_live">Google Play-তে রিভিউ দিন</string>
+    <string name="review_guide_title_closed">Google Play-তে ফিডব্যাক পাঠান</string>
+    <string name="review_guide_note">Android একবার স্ক্রিন ক্যাপচারের অনুমতি চাইবে। বাটনটা সামনে পড়লে টেনে সরিয়ে দিন।</string>
+    <string name="review_guide_ok">বুঝেছি</string>
+    <string name="review_guide_opens">অ্যাপের Play পেজ খুলবে।</string>
+    <string name="review_guide_rate">রেটিং দিন আর রিভিউ লিখুন।</string>
+    <string name="review_guide_posted">পোস্ট হলে নীল ক্যামেরা বাটনে ট্যাপ করুন।</string>
+    <string name="review_guide_testing">যে অ্যাপ টেস্টিংয়ে আছে, তার ডেভেলপারকে প্রাইভেট ফিডব্যাক পাঠান।</string>
+    <string name="review_guide_sent">পাঠানো হলে নীল ক্যামেরা বাটনে ট্যাপ করুন।</string>
+    <string name="review_overlay_title">ক্যামেরা বাটনের অনুমতি দিন</string>
+    <string name="review_overlay_body">বাটনটা Google Play-এর ওপর ভাসে। \"অন্য অ্যাপের উপরে দেখানো\" (Display over other apps) চালু করে ফিরে আসুন।</string>
+    <string name="review_overlay_open">সেটিংস খুলুন</string>
+
+    <!-- The picture editor. -->
+    <string name="review_editor_use">এই স্ক্রিনশট দিন</string>
+    <string name="review_editor_failed">এডিট করা স্ক্রিনশট সেভ করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="review_editor_unreadable">ছবিটা খোলা যায়নি। অন্য স্ক্রিনশট বেছে নিন।</string>
+
+    <!-- The Send page. -->
+    <string name="review_send_what_you_sent">আপনি যা পাঠিয়েছেন</string>
+    <string name="review_send_no_box_note">রিভিউ বক্স নেই, অর্ধেক tix</string>
+    <string name="review_send_no_box_more">Play আপনাকে রিভিউ বক্স দেখাচ্ছে না, তাই এখানে পাঠান। পাবেন [b]%1$s[/b], লিখতে হবে %2$s।</string>
+    <plurals name="review_chars_or_more">
+        <item quantity="one">%1$d+ অক্ষর</item>
+        <item quantity="other">%1$d+ অক্ষর</item>
+    </plurals>
+    <string name="review_send_heading_new">আপনার নতুন স্ক্রিনশট</string>
+    <string name="review_send_heading">আপনার রিভিউ</string>
+    <string name="review_send_one_update">একবার আপডেট পাঠাতে পারবেন।</string>
+    <string name="review_send_one_update_more">ডেভেলপার দুটো স্ক্রিনশটই দেখেন। Reject করলেও একবার উত্তর দিতে পারবেন।</string>
+    <string name="review_send_one_update_title">একটাই আপডেট</string>
+    <string name="review_send_sees">ডেভেলপার এই ছবি দেখবেন। ব্যক্তিগত কিছু থাকলে ঢেকে দিন।</string>
+    <string name="review_send_sees_more">Reject করলে TestTrack টিমও দেখবে।</string>
+    <string name="review_send_sees_title">কে দেখবে</string>
+    <string name="review_proof_update_live">Google Play-তে রিভিউ দেখালে তুলুন।</string>
+    <string name="review_proof_recheck">এখনই Google Play থেকে তুলুন। গ্যালারির ছবি চলবে না।</string>
+    <string name="review_proof_no_box">Google Play-তে অ্যাপের পেজের স্ক্রিনশট, যেখানে রিভিউ বক্স নেই।</string>
+    <string name="review_proof_live">Google Play-তে আপনার রেটিং আর রিভিউয়ের স্ক্রিনশট।</string>
+    <string name="review_proof_closed">Google Play-তে পাঠানো প্রাইভেট ফিডব্যাকের স্ক্রিনশট।</string>
+    <plurals name="review_note_enough">
+        <item quantity="one">%1$d অক্ষর, যথেষ্ট</item>
+        <item quantity="other">%1$d অক্ষর, যথেষ্ট</item>
+    </plurals>
+    <plurals name="review_note_count">
+        <item quantity="one">%2$d অক্ষরের %1$d</item>
+        <item quantity="other">%2$d অক্ষরের %1$d</item>
+    </plurals>
+    <string name="review_note_put_ready">রেডি রিভিউটা বসান</string>
+    <string name="review_note_label_optional">ডেভেলপারের জন্য নোট (অপশনাল)</string>
+    <string name="review_note_label_live">আপনার রিভিউয়ের লেখা</string>
+    <string name="review_note_label_closed">ডেভেলপারের জন্য আপনার ফিডব্যাক</string>
+    <string name="review_note_hint_update_live">আমার রিভিউ এখন Play-তে দেখাচ্ছে।</string>
+    <string name="review_note_hint_update">এটাতে দেখা যাচ্ছে।</string>
+    <string name="review_note_hint_no_box">কী ভালো লেগেছে আর কী ঠিক করা দরকার</string>
+    <string name="review_note_hint_live">Play-তে যা লিখেছেন, হুবহু সেটাই</string>
+    <string name="review_note_hint_closed">Play-তে যে ফিডব্যাক পাঠিয়েছেন সেটাই</string>
+
+    <!-- The developer could not find the review on Play. -->
+    <string name="review_recheck_first">আপনার প্রথম স্ক্রিনশট</string>
+    <string name="review_recheck_asked">Play-তে আপনার রিভিউ খুঁজে পাচ্ছি না। একটা নতুন স্ক্রিনশট পাঠান।</string>
+    <string name="review_recheck_send_by">[b]%1$s[/b]-এর মধ্যে পাঠান</string>
+    <string name="review_recheck_day_time">%1$s, %2$s</string>
+
+    <!-- What the developer asks for. -->
+    <string name="review_asks_heading">ডেভেলপার যা চান</string>
+    <string name="review_asks_private">[b]ডেভেলপারকে প্রাইভেট ফিডব্যাক[/b]।</string>
+    <string name="review_asks_detailed">[b]স্টার রেটিং + বিস্তারিত ফিডব্যাক[/b]।</string>
+    <string name="review_asks_written">[b]স্টার রেটিং + লিখিত ফিডব্যাক[/b]।</string>
+    <string name="review_asks_stars">[b]শুধু স্টার রেটিং[/b]।</string>
+    <string name="review_asks_describe">[b]কী ভালো লেগেছে[/b] আর [b]কী ঠিক করা দরকার[/b], লিখুন।</string>
+    <plurals name="review_asks_min_chars">
+        <item quantity="one">অন্তত [b]%1$d অক্ষর[/b]।</item>
+        <item quantity="other">অন্তত [b]%1$d অক্ষর[/b]।</item>
+    </plurals>
+    <string name="review_asks_focus">[b]খেয়াল করুন:[/b] %1$s</string>
+    <string name="review_asks_bubbles_heading">ডেভেলপার যা চান</string>
+    <string name="review_ready_label">একটা রেডি রিভিউ</string>
+    <string name="review_ready_optional">অপশনাল</string>
+    <string name="review_loading_a11y">আপনার রিভিউ রেডি হচ্ছে</string>
+    <string name="review_self_shot">স্ক্রিনশট আমি নিজে তুলব</string>
+
+    <!-- Suggested wording. -->
+    <string name="review_suggested_title">সাজেস্ট করা লেখা</string>
+    <string name="review_suggested_body">[b]অপশনাল[/b]। [b]আপনার অভিজ্ঞতা[/b] অনুযায়ী বদলে নিন।</string>
+    <string name="review_nobox_title">Play-তে রিভিউ দেওয়ার অপশন নেই?</string>
+    <plurals name="review_nobox_body">
+        <item quantity="one">এখানে পাঠানো ফিডব্যাক approve হলে [b]%1$d tix[/b] ([b]অর্ধেক রিওয়ার্ড[/b]) পাবেন।</item>
+        <item quantity="other">এখানে পাঠানো ফিডব্যাক approve হলে [b]%1$d tix[/b] ([b]অর্ধেক রিওয়ার্ড[/b]) পাবেন।</item>
+    </plurals>
+    <string name="review_nobox_check">সমাধান দেখুন</string>
+
+    <!-- The Ask page. -->
+    <string name="review_ask_count_heading">রিভিউ</string>
+    <string name="review_ask_fewer">রিভিউ কমান</string>
+    <string name="review_ask_more">রিভিউ বাড়ান</string>
+    <string name="review_ask_pay_heading">প্রতি রিভিউতে দেবেন</string>
+    <string name="review_ask_pay_a11y">প্রতি রিভিউতে কত tix</string>
+
+    <!-- Errors and short messages. -->
+    <string name="review_no_identity">এই ফোনের আইডি পাওয়া যাচ্ছে না, তাই এটা থেকে দেওয়া রিভিউ কাউন্ট হবে না।</string>
+    <string name="review_offline_saved">আপনি অফলাইনে। আপনার স্ক্রিনশট আর নোট সেভ আছে।</string>
+    <string name="review_save_failed">আপনার রিভিউ সেভ করা যায়নি। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="review_refresh_failed">রিভিউটা রিফ্রেশ করা যায়নি। আবার খুলে চেষ্টা করুন।</string>
+    <string name="review_missing_screenshot">আপনার স্ক্রিনশট পাওয়া যাচ্ছে না। আবার দিন।</string>
+    <string name="review_answer_over">উত্তর দেওয়ার সময় শেষ। এখন TestTrack টিম সিদ্ধান্ত নেবে।</string>
+    <string name="review_report_sent">পাঠানো হয়েছে। ঠিক হলে আপনাকে জানাব।</string>
+    <string name="review_install_play_version">চালিয়ে যেতে Google Play ভার্সন ইনস্টল করুন।</string>
+    <string name="review_answered_first">ডেভেলপার আগেই উত্তর দিয়েছেন, তাই আপনার আপডেট যায়নি।</string>
+</resources>

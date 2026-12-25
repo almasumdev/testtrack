@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sys_ok">OK</string>
+    <string name="sys_account_deleted_title">Ce compte a été supprimé</string>
+    <string name="sys_account_deleted_body">Écrivez au support pour le récupérer.</string>
+    <string name="sys_not_configured">Non configuré. Copiez local.properties.example en local.properties, renseignez les clés et recompilez.</string>
+    <string name="sys_request_on_circle">Votre demande est sur Circle.</string>
+
+    <!-- Sign-in sheet: titles, one for each state. -->
+    <string name="sys_signin_start_title">Connexion à TestTrack</string>
+    <string name="sys_signin_working_title">Connexion en cours</string>
+    <string name="sys_signin_cancelled_title">Connexion annulée</string>
+    <string name="sys_signin_offline_title">Pas de connexion internet</string>
+    <string name="sys_signin_no_account_title">Aucun compte Google trouvé</string>
+    <string name="sys_signin_failed_title">La connexion a échoué</string>
+    <string name="sys_signin_done_title">Connexion réussie</string>
+
+    <!-- Sign-in sheet: the lines under the title and the buttons. -->
+    <string name="sys_signin_start_why">Vos équipes, apps et tix sont liés à votre compte : vous les retrouvez sur tout téléphone où vous vous connectez.</string>
+    <string name="sys_continue_google">Continuer avec Google</string>
+    <string name="sys_signin_testers_note">Google Play identifie les testeurs par leur compte Google.</string>
+    <string name="sys_signin_working_why">Ça prend quelques secondes.</string>
+    <string name="sys_signin_cancelled_why">Réessayez ou continuez à visiter.</string>
+    <string name="sys_signin_keep_looking">Continuer à visiter</string>
+    <string name="sys_signin_offline_why">La connexion demande internet. Vérifiez le Wi-Fi ou les données mobiles, puis réessayez.</string>
+    <string name="sys_signin_no_account_why">Ajoutez un compte Google à ce téléphone, puis revenez réessayer.</string>
+    <string name="sys_signin_add_account">Ajouter un compte Google</string>
+    <string name="sys_signin_failed_default">Connexion impossible. Votre compte n\'est pas en cause. Réessayez dans un instant.</string>
+    <string name="sys_signin_unreachable">TestTrack est injoignable. Réessayez dans un instant.</string>
+    <string name="sys_signin_google_silent">Google n\'a pas répondu. Fermez TestTrack depuis les applis récentes, rouvrez-la et touchez « Continuer avec Google ». Si ça recommence, redémarrez le téléphone. Votre compte n\'est pas en cause.</string>
+
+    <!-- Sign-in sheet: cards shown once after signing in. -->
+    <string name="sys_starter_title">Tix de départ déjà utilisés</string>
+    <plurals name="sys_starter_body">
+        <item quantity="one">Chaque téléphone reçoit %1$d tix de départ une seule fois, et c\'est déjà fait ici. Vous commencez à 0 et gagnez des tix en donnant des avis.</item>
+        <item quantity="many">Chaque téléphone reçoit %1$d tix de départ une seule fois, et c\'est déjà fait ici. Vous commencez à 0 et gagnez des tix en donnant des avis.</item>
+        <item quantity="other">Chaque téléphone reçoit %1$d tix de départ une seule fois, et c\'est déjà fait ici. Vous commencez à 0 et gagnez des tix en donnant des avis.</item>
+    </plurals>
+    <string name="sys_invited_title">Vous avez une invitation</string>
+    <plurals name="sys_invited_body">
+        <item quantity="one">Vous recevez %1$d tix à la fin de votre première équipe.</item>
+        <item quantity="many">Vous recevez %1$d tix à la fin de votre première équipe.</item>
+        <item quantity="other">Vous recevez %1$d tix à la fin de votre première équipe.</item>
+    </plurals>
+    <string name="sys_reason_feedback_title">Connectez-vous pour demander des retours</string>
+    <string name="sys_reason_feedback_why">Vous demandez des retours sur une de vos apps et les payez en tix : il faut d\'abord vous connecter.</string>
+    <string name="sys_reason_review_title">Connectez-vous pour donner des avis</string>
+    <string name="sys_reason_review_why">Chaque avis terminé vous rapporte des tix, gardés sur votre compte. Circle se visite sans connexion.</string>
+    <string name="sys_reason_waiting_title">Connectez-vous pour voir ce qui attend</string>
+    <string name="sys_reason_waiting_why">Ici arrivent les avis sur vos apps. Le reste de Circle se visite sans connexion.</string>
+    <string name="sys_reason_crew_title">Connectez-vous pour rejoindre une équipe</string>
+    <string name="sys_reason_crew_why">Votre place, les apps à ouvrir chaque soir et vos équipes terminées sont liées à votre compte. L\'onglet Ouvertes se consulte sans connexion.</string>
+    <string name="sys_reason_apps_title">Connectez-vous pour voir vos apps</string>
+    <string name="sys_reason_apps_why">Ici, vos apps ajoutées et l\'avancement de leurs tests. Le reste de TestTrack se visite sans connexion.</string>
+    <string name="sys_reason_record_title">Connectez-vous pour voir votre bilan</string>
+    <string name="sys_reason_record_why">Ici, votre niveau, vos tix et ce que vous avez fait. Le reste de TestTrack se visite sans connexion.</string>
+    <string name="sys_reason_add_title">Connectez-vous pour ajouter une app</string>
+    <string name="sys_reason_add_why">Les apps ajoutées sont liées à votre compte : il faut d\'abord vous connecter.</string>
+
+    <!-- Row above the crew tabs while notifications are off. -->
+    <string name="sys_remind_turn_on_title">Activez les rappels</string>
+    <string name="sys_remind_turn_on_why">S\'il reste des apps à 20 h</string>
+    <string name="sys_remind_turn_on">Activer</string>
+    <string name="sys_remind_off_title">Rappels désactivés</string>
+    <string name="sys_remind_off_why">Désactivés dans Android</string>
+    <string name="sys_remind_settings">Paramètres</string>
+
+    <!-- Testers group sheet: titles. -->
+    <string name="sys_group_title_checking">Vérification du groupe de testeurs</string>
+    <string name="sys_group_title_join">Rejoignez le groupe de testeurs</string>
+    <string name="sys_group_title_joined">Vous êtes dans le groupe de testeurs</string>
+    <string name="sys_group_title_still_out">Pas encore dans le groupe</string>
+    <string name="sys_group_title_failed">Impossible de vérifier le groupe</string>
+
+    <!-- Testers group sheet: the lines under the title. -->
+    <string name="sys_group_checking_why">Les avis et les tests en équipe l\'exigent. Quelques secondes.</string>
+    <string name="sys_group_join_why">Les développeurs partagent leurs tests fermés avec ce groupe. Rejoignez-le une fois pour installer leurs apps depuis Play.</string>
+    <string name="sys_group_joined_why">Les avis et les tests en équipe vous sont ouverts.</string>
+    <string name="sys_group_still_out_why">Après « Rejoindre le groupe », Google peut mettre une ou deux minutes. Si c\'est toujours non, vérifiez ces deux points.</string>
+    <string name="sys_group_still_in">Si vous l\'avez déjà rejoint, vous y êtes toujours.</string>
+    <string name="sys_group_this_account">Ce compte Google</string>
+    <string name="sys_group_status_checking">Vérification</string>
+    <string name="sys_group_status_out">Pas encore dans le groupe</string>
+    <string name="sys_group_status_in">Dans le groupe de testeurs</string>
+    <string name="sys_group_status_checked">Vérifié à l\'instant</string>
+    <string name="sys_group_status_failed">Vérification échouée</string>
+
+    <!-- Testers group sheet: buttons. -->
+    <string name="sys_not_now">Plus tard</string>
+    <string name="sys_group_button_checking">Vérification</string>
+    <string name="sys_group_open">Ouvrir le groupe</string>
+    <string name="sys_group_already_joined">Je l\'ai déjà rejoint</string>
+    <string name="sys_group_check_again">Revérifier</string>
+    <string name="sys_group_open_again">Rouvrir le groupe</string>
+    <string name="sys_group_step_open">Ouvrez le groupe avec ce compte</string>
+    <string name="sys_group_step_join">Touchez [b]Rejoindre le groupe[/b]</string>
+    <string name="sys_group_step_join_note">Ensuite, Google peut dire que vous ne pouvez pas voir les messages. C\'est normal, vous y êtes.</string>
+    <string name="sys_group_step_return">Revenez ici, nous revérifions</string>
+    <string name="sys_group_hint_account">Un autre compte affiché ?</string>
+    <string name="sys_group_hint_account_answer">Choisissez celui-ci en haut, puis rejoignez</string>
+
+    <!-- Testers group check: why it failed. -->
+    <string name="sys_group_offline">Impossible de vérifier le groupe de testeurs. Vérifiez votre connexion et réessayez.</string>
+    <string name="sys_group_check_failed">Impossible de vérifier le groupe de testeurs. Réessayez.</string>
+
+    <!-- Full page: how to add the testers group in Play Console. -->
+    <string name="sys_howto_title">Ajouter le groupe de testeurs</string>
+    <string name="sys_howto_step_open">Ouvrez « Tests fermés » dans la Play Console</string>
+    <string name="sys_howto_step_track">Ouvrez votre canal, puis l\'onglet « Testeurs »</string>
+    <string name="sys_howto_step_paste">Choisissez « Google Groupes », collez l\'adresse et enregistrez</string>
+    <string name="sys_howto_step_rollout">Déployez une version sur ce canal</string>
+    <string name="sys_howto_zoom">Pincez ou touchez deux fois pour zoomer</string>
+
+    <!-- The screen an emulator gets instead of the app. -->
+    <string name="sys_emulator_robot">Vrai téléphone requis</string>
+    <string name="sys_emulator_title">TestTrack demande un vrai téléphone</string>
+    <string name="sys_emulator_body">Les testeurs doivent être de vraies personnes sur de vrais téléphones : TestTrack ne tourne pas sur émulateur.</string>
+    <string name="sys_emulator_tell_us">C\'est un vrai téléphone ? Dites-le-nous</string>
+
+    <!-- Error lines, shown wherever something failed. -->
+    <string name="sys_error_generic">Un problème est survenu. Réessayez dans un instant.</string>
+    <string name="sys_error_server_unreachable">Serveur injoignable. Réessayez dans un instant.</string>
+    <string name="sys_error_session_ended">Votre connexion a expiré. Reconnectez-vous.</string>
+    <string name="sys_chat_channel">Chat d\'équipe</string>
+    <string name="sys_chat_channel_about">Nouveaux messages dans les chats de vos équipes.</string>
+    <string name="sys_chat_mentions_channel">Mentions dans le chat d\'équipe</string>
+    <string name="sys_chat_mentions_channel_about">Quand on vous mentionne dans un chat d\'équipe.</string>
+    <plurals name="sys_chat_new_in">
+        <item quantity="one">%1$d nouveau dans %2$s</item>
+        <item quantity="many">%1$d nouveaux dans %2$s</item>
+        <item quantity="other">%1$d nouveaux dans %2$s</item>
+    </plurals>
+    <string name="sys_chat_sent_picture">%1$s a envoyé une image</string>
+
+    <!-- Feedback notifications: the category in Android\'s settings. -->
+    <string name="sys_feedback_channel">Retours</string>
+    <string name="sys_feedback_channel_about">Avis à vérifier, et vos avis acceptés ou refusés.</string>
+
+    <!-- Notification to an app\'s owner: somebody reviewed it. -->
+    <string name="sys_feedback_new_review">Nouvel avis sur %1$s</string>
+    <string name="sys_feedback_new_review_yours">Nouvel avis sur votre app</string>
+    <string name="sys_feedback_sent_theirs">%1$s a envoyé le sien.</string>
+    <string name="sys_feedback_sent_theirs_unnamed">Un testeur a envoyé le sien.</string>
+    <string name="sys_feedback_check_on_play">Vérifiez sur Google Play. Sans action, il sera accepté tout seul dans quelques jours.</string>
+    <string name="sys_feedback_accepts_in_day">Sans vérification, il sera accepté tout seul dans un jour.</string>
+    <string name="sys_feedback_soon_title">%1$s : un avis bientôt accepté d\'office</string>
+    <string name="sys_feedback_soon_title_yours">Un avis sur votre app sera bientôt accepté d\'office</string>
+    <string name="sys_feedback_soon_body">Dans environ %1$d h, il sera accepté et payé. Vérifiez-le maintenant si quelque chose cloche.</string>
+
+    <!-- Notifications to a reviewer about their own review. -->
+    <string name="sys_feedback_accepted">Votre avis sur %1$s est accepté</string>
+    <string name="sys_feedback_accepted_unnamed">Votre avis sur l\'app est accepté</string>
+    <plurals name="sys_feedback_tix_yours">
+        <item quantity="one">+%1$d tix pour vous.</item>
+        <item quantity="many">+%1$d tix pour vous.</item>
+        <item quantity="other">+%1$d tix pour vous.</item>
+    </plurals>
+    <string name="sys_feedback_refused">Votre avis sur %1$s est refusé</string>
+    <string name="sys_feedback_refused_unnamed">Votre avis sur l\'app est refusé</string>
+    <string name="sys_feedback_answer_left">Vous avez %1$s pour répondre.</string>
+    <string name="sys_feedback_answer_once">Vous pouvez répondre une fois.</string>
+    <string name="sys_feedback_then_team">Ensuite l\'équipe TestTrack tranche.</string>
+    <string name="sys_feedback_team_deciding">L\'équipe TestTrack tranche.</string>
+    <string name="sys_feedback_unpaid">Votre avis sur %1$s n\'a pas été payé</string>
+    <string name="sys_feedback_unpaid_unnamed">Votre avis sur l\'app n\'a pas été payé</string>
+    <string name="sys_feedback_no_screenshot">Aucune nouvelle capture à temps.</string>
+    <string name="sys_feedback_sided">L\'équipe TestTrack a donné raison au développeur</string>
+    <string name="sys_feedback_unpaid_line">Votre avis sur %1$s n\'a pas été payé.</string>
+    <string name="sys_feedback_unpaid_line_unnamed">Votre avis sur l\'app n\'a pas été payé.</string>
+    <string name="sys_feedback_ran_out">Votre avis sur %1$s a expiré</string>
+    <string name="sys_feedback_ran_out_unnamed">Votre avis sur l\'app a expiré</string>
+    <string name="sys_feedback_ran_out_visit">Non envoyé dans les quatre jours après votre première visite : la place a été rendue.</string>
+    <string name="sys_feedback_ran_out_three_days">Resté inachevé trois jours : la place a été rendue.</string>
+    <string name="sys_feedback_ran_out_day">Resté inachevé un jour : la place a été rendue.</string>
+
+    <!-- Notification ten minutes before a held review slot ends. -->
+    <string name="sys_hold_title">10 minutes pour installer %1$s</string>
+    <string name="sys_hold_body">Ensuite, votre place peut aller à quelqu\'un d\'autre.</string>
+
+    <!-- Crew notifications: the category in Android\'s settings. -->
+    <string name="sys_crews_channel">Équipes</string>
+    <string name="sys_crews_channel_about">Vos équipes : remplissage, départ, apps à ouvrir ce soir, signalements et jours manqués.</string>
+
+    <!-- Sending a picture: why it did not go. -->
+    <string name="sys_picture_full_later">Impossible d\'enregistrer les images pour l\'instant. Elles partiront toutes seules plus tard.</string>
+    <string name="sys_picture_full_now">Impossible d\'enregistrer les images pour l\'instant. Réessayez plus tard.</string>
+    <string name="sys_picture_update">Mettez TestTrack à jour pour envoyer cette image.</string>
+    <string name="sys_picture_too_big">Image trop lourde. Choisissez-en une plus petite.</string>
+    <string name="sys_picture_not_usable">Image inutilisable. Choisissez-en une autre.</string>
+    <string name="sys_picture_try_later">Image non envoyée. Réessayez dans un instant.</string>
+    <string name="sys_picture_unreadable">Image illisible.</string>
+    <string name="sys_picture_account_changed">Le compte a changé. Ces images attendent le compte qui les a prises.</string>
+    <string name="sys_picture_offline">Impossible de joindre TestTrack. Les images partiront seules à votre retour en ligne.</string>
+
+    <!-- The floating camera button for a review\'s screenshot. -->
+    <string name="sys_capture_button">Prendre la capture de l\'avis. Faites glisser pour déplacer.</string>
+    <string name="sys_capture_notification">Touchez le bouton photo pour capturer votre avis</string>
+    <string name="sys_capture_channel">Capture d\'avis</string>
+    <string name="sys_camera_notification">Une capture de chaque app ouverte ce soir</string>
+    <string name="sys_camera_channel">Captures du soir</string>
+
+    <!-- Taking back a report of an app: why it was not possible. -->
+    <string name="sys_withdraw_none">Aucun signalement à retirer.</string>
+    <string name="sys_withdraw_night_over">Ce soir-là est passé, le signalement reste.</string>
+    <string name="sys_withdraw_whole_run">Ce signalement couvre toute la session, il reste.</string>
+    <string name="sys_withdraw_app_out">Cette app a quitté l\'équipe, le signalement reste.</string>
+    <plurals name="sys_round_skipped">
+        <item quantity="one">%1$d app ignorée.</item>
+        <item quantity="many">%1$d apps ignorées.</item>
+        <item quantity="other">%1$d apps ignorées.</item>
+    </plurals>
+    <string name="sys_round_short">%1$s est restée ouverte %2$d s. Il en faut %3$d s pour compter.</string>
+    <string name="sys_round_not_installed">%1$s n\'est pas sur ce téléphone.</string>
+    <string name="sys_round_not_opened">%1$s ne s\'est pas ouverte.</string>
+    <string name="sys_round_not_saved">%1$s non enregistrée. Rouvrez-la quand vous serez en ligne.</string>
+    <string name="sys_round_you_skipped">Vous avez passé %1$s.</string>
+    <string name="sys_round_broke">Un problème avec %1$s. Elle a été passée.</string>
+    <string name="sys_round_stopped_at">Arrêt à %1$s. Touchez « Tout ouvrir » pour continuer.</string>
+    <string name="sys_round_sharing_stopped">Partage d\'écran arrêté. Touchez « Tout ouvrir » pour continuer.</string>
+    <string name="sys_round_usage_off">Accès aux données d\'utilisation désactivé. Activez-le, puis touchez « Tout ouvrir ».</string>
+    <string name="sys_round_not_opening">Les apps ne s\'ouvrent pas depuis le minuteur. Touchez « Tout ouvrir » pour réessayer.</string>
+    <string name="sys_round_offline">TestTrack injoignable, le tour s\'est arrêté. Touchez « Tout ouvrir » quand vous serez en ligne.</string>
+    <string name="sys_round_new_night">Nouveau soir. Touchez de nouveau « Tout ouvrir ».</string>
+    <plurals name="sys_round_missing">
+        <item quantity="one">%1$d capture manque. Ajoutez-la depuis sa ligne.</item>
+        <item quantity="many">%1$d captures manquent. Ajoutez-les depuis leurs lignes.</item>
+        <item quantity="other">%1$d captures manquent. Ajoutez-les depuis leurs lignes.</item>
+    </plurals>
+    <plurals name="sys_round_counted_missing">
+        <item quantity="one">Compté, mais %1$d capture manque. Ajoutez-la depuis sa ligne.</item>
+        <item quantity="many">Compté, mais %1$d captures manquent. Ajoutez-les depuis leurs lignes.</item>
+        <item quantity="other">Compté, mais %1$d captures manquent. Ajoutez-les depuis leurs lignes.</item>
+    </plurals>
+    <string name="sys_dock_sign_in">Connexion</string>
+    <string name="sys_dock_username">Login</string>
+    <string name="sys_dock_password">Mdp</string>
+    <string name="sys_dock_also">Aussi</string>
+    <string name="sys_dock_filled">Rempli</string>
+    <string name="sys_dock_copied">Copié</string>
+    <string name="sys_dock_copy_part">Copier : %1$s</string>
+</resources>

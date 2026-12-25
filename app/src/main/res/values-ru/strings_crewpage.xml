@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cpage_tab_open">Набор</string>
+    <string name="cpage_tab_lobby">Лобби</string>
+    <string name="cpage_tab_run">Круг</string>
+    <string name="cpage_tab_record">Архив</string>
+
+    <!-- The reader was a volunteer and their spot ended. -->
+    <string name="cpage_standing_volunteer_out">Вы выбыли</string>
+    <string name="cpage_standing_starts_in">Старт через %1$s</string>
+    <string name="cpage_standing_starts_any_moment">Вот-вот стартует</string>
+    <string name="cpage_your_app_is_out">Приложение выбыло</string>
+    <plurals name="cpage_standing_seats_left">
+        <item quantity="one">Осталось %1$d место</item>
+        <item quantity="few">Осталось %1$d места</item>
+        <item quantity="many">Осталось %1$d мест</item>
+        <item quantity="other">Осталось %1$d мест</item>
+    </plurals>
+    <string name="cpage_standing_filling">Набор, %1$d из %2$d</string>
+    <string name="cpage_standing_nights_done">Ваш круг пройден</string>
+    <string name="cpage_standing_day">День %1$d из %2$d</string>
+    <plurals name="cpage_standing_finished">
+        <item quantity="one">Завершено за %1$d день</item>
+        <item quantity="few">Завершено за %1$d дня</item>
+        <item quantity="many">Завершено за %1$d дней</item>
+        <item quantity="other">Завершено за %1$d дней</item>
+    </plurals>
+    <string name="cpage_wait_hours_minutes">%1$d ч %2$d мин</string>
+
+    <!-- Card at the top of a running crew once tonight is finished. -->
+    <string name="cpage_done_title">На сегодня всё</string>
+    <string name="cpage_done_day">День %1$d/%2$d</string>
+
+    <!-- Dialog asking a member to send private feedback on Google Play. -->
+    <string name="cpage_feedback_title">Личный отзыв</string>
+    <string name="cpage_feedback_note">Один раз за круг на приложение. Скриншот видит только поддержка TestTrack.</string>
+    <string name="cpage_feedback_start">Начать</string>
+    <string name="cpage_not_now">Не сейчас</string>
+    <string name="cpage_feedback_use_saved">Из сохранённых</string>
+    <string name="cpage_feedback_step_start">Нажмите «Начать» и разрешите показ экрана.</string>
+    <string name="cpage_feedback_step_write">В Play найдите «Личный отзыв для разработчика», нажмите «Оставить отзыв» и напишите его.</string>
+    <string name="cpage_feedback_step_camera">Перед отправкой нажмите круглую кнопку камеры.</string>
+    <string name="cpage_feedback_hide">Больше не показывать</string>
+    <string name="cpage_send">Отправить</string>
+    <string name="cpage_feedback_edit_failed">Не удалось сохранить изменённый скриншот. Попробуйте ещё раз.</string>
+
+    <!-- Dialog -->
+    <string name="cpage_update_blocked_title">Пока нельзя сообщить команде</string>
+    <string name="cpage_ok">ОК</string>
+    <string name="cpage_update_not_installed">Сначала установите своё приложение из Google Play на этот телефон. Вы участвуете в его закрытом тесте, так что в Play оно вам доступно.</string>
+    <string name="cpage_update_sideloaded">Сначала установите новую версию из Google Play на этот телефон. Копия из Android Studio или из файла не считается.</string>
+    <string name="cpage_update_not_newer">Эта версия у команды уже есть. Выпустите в Play более новую, установите её из Play на этот телефон и нажмите «Обновление».</string>
+    <string name="cpage_update_told">Команда в курсе. На обновление у них 24 часа.</string>
+    <string name="cpage_feedback_already">У этого приложения уже есть скриншот отзыва.</string>
+
+    <!-- Dialog -->
+    <string name="cpage_down_title">Отметить, что сегодня приложение не работает?</string>
+    <string name="cpage_down_body">Сегодня его никому не нужно открывать. Вы теряете один из 14 дней, которые требует Google. За круг так можно отметить дней: %1$d.</string>
+    <string name="cpage_down_confirm">Отметить</string>
+    <string name="cpage_down_keep">Не отмечать</string>
+
+    <!-- Sheet -->
+    <string name="cpage_appeal_title">Попросить вернуть %1$s</string>
+    <string name="cpage_appeal_subtitle">Расскажите поддержке TestTrack, что случилось в пропущенные дни. Обычно отвечают в течение дня.</string>
+    <string name="cpage_appeal_field">Что случилось</string>
+
+    <!-- The owner\'s card when their app was taken out of a run. -->
+    <string name="cpage_out_again_chip">Снова выбыло</string>
+    <string name="cpage_out_asked_chip">Просьба отправлена</string>
+    <string name="cpage_out_refused_chip">Не вернули</string>
+    <string name="cpage_out_missed_two">Два пропущенных дня подряд.</string>
+    <string name="cpage_out_again_title">Приложение снова выбыло из круга</string>
+    <string name="cpage_out_again_line">Поддержка TestTrack уже возвращала его один раз. %1$s Второй раз попросить нельзя.</string>
+    <string name="cpage_out_new_crew">Добавить в новую команду</string>
+    <string name="cpage_out_title">Приложение выбыло из круга</string>
+    <string name="cpage_out_cannot_ask">Сейчас попросить вернуть нельзя.</string>
+    <string name="cpage_out_can_ask_line">%1$s Теперь его никто не открывает, и вам здесь тоже больше ничего открывать не нужно.</string>
+    <string name="cpage_out_ask">Попросить вернуть</string>
+    <string name="cpage_out_waiting_title">Поддержка TestTrack разбирается</string>
+    <string name="cpage_out_waiting_line">Когда ответят (обычно в течение дня), придёт уведомление. До тех пор добавить приложение в новую команду нельзя.</string>
+    <string name="cpage_out_refused_title">Приложение не возвращается</string>
+    <string name="cpage_out_unanswered">Круг закончился раньше, чем поддержка TestTrack ответила.</string>
+    <string name="cpage_out_team_said">Ответ поддержки TestTrack: %1$s</string>
+    <string name="cpage_out_hint">Что-то пошло не так, например сломался телефон? Расскажите поддержке TestTrack. Если откажут, приложение можно добавить в новую команду.</string>
+    <string name="cpage_out_you_wrote">Ваше сообщение: %1$s</string>
+
+    <!-- Read aloud by TalkBack while a crew screen loads. -->
+    <string name="cpage_loading_open">Загружаем открытую команду</string>
+    <string name="cpage_loading_tonight">Загружаем сегодняшний день</string>
+    <string name="cpage_loading_crews">Загружаем ваши команды</string>
+    <string name="cpage_loading_finished">Загружаем завершённые команды</string>
+    <string name="cpage_loading_crew">Загружаем команду</string>
+    <string name="cpage_loading_testers">Загружаем тестировщиков</string>
+    <string name="cpage_your_runs">Ваши круги</string>
+
+    <!-- Title bar while the crew has no name yet. -->
+    <string name="cpage_page_title">Команда</string>
+    <string name="cpage_page_failed">Команда не загрузилась</string>
+    <string name="cpage_page_gone_title">Вы не в этой команде</string>
+    <string name="cpage_page_gone_body">Приложение исключили или вернули вам, поэтому эта команда вам больше не видна.</string>
+    <plurals name="cpage_page_members_button">
+        <item quantity="one">%1$d участник</item>
+        <item quantity="few">%1$d участника</item>
+        <item quantity="many">%1$d участников</item>
+        <item quantity="other">%1$d участников</item>
+    </plurals>
+    <string name="cpage_quote">«%1$s»</string>
+
+    <!-- Dialogs on the crew page. -->
+    <string name="cpage_withdraw_title">Отозвать жалобу?</string>
+    <string name="cpage_withdraw_body">%1$s снова появится в вашем списке на сегодня.</string>
+    <string name="cpage_withdraw_confirm">Отозвать</string>
+    <string name="cpage_takeout_title">Забрать приложение %1$s?</string>
+    <string name="cpage_takeout_free">Его добавили бесплатно, поэтому tix не вернутся. В команду его можно добавить снова в любое время.</string>
+    <plurals name="cpage_takeout_refund">
+        <item quantity="one">Вам вернётся %1$d tix. Добавить в команду можно снова в любое время.</item>
+        <item quantity="few">Вам вернутся %1$d tix. Добавить в команду можно снова в любое время.</item>
+        <item quantity="many">Вам вернётся %1$d tix. Добавить в команду можно снова в любое время.</item>
+        <item quantity="other">Вам вернётся %1$d tix. Добавить в команду можно снова в любое время.</item>
+    </plurals>
+    <string name="cpage_takeout_confirm">Забрать</string>
+    <string name="cpage_takeout_keep">Оставить</string>
+    <string name="cpage_leave_title">Выйти: %1$s?</string>
+    <string name="cpage_leave_waiting">Стать здесь волонтёром снова будет нельзя.</string>
+    <plurals name="cpage_leave_keep">
+        <item quantity="one">Заработанные tix (%1$d) останутся у вас.</item>
+        <item quantity="few">Заработанные tix (%1$d) останутся у вас.</item>
+        <item quantity="many">Заработанные tix (%1$d) останутся у вас.</item>
+        <item quantity="other">Заработанные tix (%1$d) останутся у вас.</item>
+    </plurals>
+    <string name="cpage_leave_running">За сегодняшний день tix не начислят, и стать здесь волонтёром снова будет нельзя.</string>
+    <string name="cpage_leave_confirm">Выйти</string>
+    <string name="cpage_leave_stay">Остаться</string>
+    <string name="cpage_timer_title">Показывать таймер на экране?</string>
+    <plurals name="cpage_timer_body">
+        <item quantity="one">Поверх каждого приложения висит маленький таймер с данными для входа, чтобы было видно, когда пройдёт %1$d секунда.</item>
+        <item quantity="few">Поверх каждого приложения висит маленький таймер с данными для входа, чтобы было видно, когда пройдёт %1$d секунды.</item>
+        <item quantity="many">Поверх каждого приложения висит маленький таймер с данными для входа, чтобы было видно, когда пройдёт %1$d секунд.</item>
+        <item quantity="other">Поверх каждого приложения висит маленький таймер с данными для входа, чтобы было видно, когда пройдёт %1$d секунд.</item>
+    </plurals>
+    <string name="cpage_timer_allow">Разрешить</string>
+    <string name="cpage_usage_title">Разрешите TestTrack видеть время</string>
+    <string name="cpage_usage_body">Без доступа к данным об использовании Android не сообщит, сколько было открыто приложение %1$s, и визит не засчитается.</string>
+    <string name="cpage_usage_open">Открыть настройки</string>
+
+    <!-- A tester\'s profile popup. -->
+    <string name="cpage_profile_report">Пожаловаться</string>
+    <string name="cpage_profile_block">Блокировать</string>
+    <string name="cpage_profile_unblock">Разблокировать</string>
+    <string name="cpage_profile_you">Вы</string>
+    <string name="cpage_profile_volunteer">Волонтёр</string>
+    <string name="cpage_profile_out_night">Вне круга со дня %1$d</string>
+    <string name="cpage_profile_out">Вне круга</string>
+    <string name="cpage_profile_missed">Пропуски: %1$d</string>
+    <string name="cpage_profile_since_night">Со дня %1$d</string>
+    <string name="cpage_profile_night">День %1$d</string>
+
+    <!-- Title bar. -->
+    <string name="cpage_members_title">Тестировщики: %1$s</string>
+    <string name="cpage_testers">Тестировщики</string>
+    <string name="cpage_members">Участники</string>
+    <string name="cpage_volunteers">Волонтёры</string>
+    <string name="cpage_cleared_on">Данные удалены %1$s</string>
+    <string name="cpage_cleared">Данные удалены</string>
+    <string name="cpage_members_cleared_body">Тестировщики и скриншоты удаляются через 3 дня после завершения команды. Результат остаётся на странице команды.</string>
+    <string name="cpage_back_to">Назад: %1$s</string>
+    <string name="cpage_back_to_crew">Назад к команде</string>
+    <string name="cpage_members_refused">Тестировщики здесь не показаны</string>
+    <string name="cpage_members_failed">Тестировщики не загрузились</string>
+    <string name="cpage_summary_every_night">Приложение %3$s открывали каждый день: %1$d из %2$d</string>
+    <string name="cpage_summary_every_night_your_app">Ваше приложение открывали каждый день: %1$d из %2$d</string>
+    <string name="cpage_summary_tonight">Приложение %3$s сегодня открыли: %1$d из %2$d</string>
+    <string name="cpage_summary_tonight_your_app">Ваше приложение сегодня открыли: %1$d из %2$d</string>
+    <string name="cpage_note_pictures_until">Скриншоты за последние 3 дня, хранятся до: %1$s. Нажмите, чтобы увидеть целиком.</string>
+    <string name="cpage_note_pictures">Скриншоты за последние 3 дня. Нажмите, чтобы увидеть целиком.</string>
+    <string name="cpage_note_in_and_left">Ещё в круге: %1$d, выбыло: %2$d. Каждый день его должны открывать минимум %3$d.</string>
+    <string name="cpage_note_in">Ещё в круге: %1$d. Каждый день его должны открывать минимум %2$d.</string>
+    <string name="cpage_note_volunteer">Волонтёр отмечен значком руки. Своего приложения здесь нет, но для Google он считается как участник.</string>
+
+    <!-- The line under a tester\'s name. -->
+    <string name="cpage_line_taken_out_day">Исключение в день %1$d</string>
+    <string name="cpage_line_left_run">Вне круга</string>
+    <plurals name="cpage_line_all_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">Все %1$d дня</item>
+        <item quantity="many">Все %1$d дней</item>
+        <item quantity="other">Все %1$d дней</item>
+    </plurals>
+    <plurals name="cpage_line_of_days">
+        <item quantity="one">%1$d из %2$d дня</item>
+        <item quantity="few">%1$d из %2$d дней</item>
+        <item quantity="many">%1$d из %2$d дней</item>
+        <item quantity="other">%1$d из %2$d дней</item>
+    </plurals>
+    <string name="cpage_not_joined">Ещё не в команде</string>
+    <string name="cpage_line_reported">Есть жалоба</string>
+    <string name="cpage_line_opened_at_by_hand">Ваше открыто в %1$s, выбрано вручную</string>
+    <string name="cpage_line_opened_by_hand">Ваше открыто, выбрано вручную</string>
+    <string name="cpage_line_opened_at">Ваше открыто в %1$s</string>
+    <string name="cpage_line_opened_tonight">Ваше открыто сегодня</string>
+    <string name="cpage_line_waiting_long">Скриншот давно ждёт</string>
+    <string name="cpage_line_on_its_way">Скриншот в пути</string>
+    <string name="cpage_line_missed_yesterday">Вчера пропуск</string>
+    <string name="cpage_line_not_owed">Сегодня не нужно</string>
+    <string name="cpage_line_not_yet">Сегодня ещё нет</string>
+    <string name="cpage_line_with_days">%1$s, %2$s</string>
+
+    <!-- Read aloud for tapping a face. -->
+    <string name="cpage_tile_see_who">Посмотреть, кто это</string>
+    <string name="cpage_tile_their_day">День участника: %1$d</string>
+    <string name="cpage_tile_remove">Убрать: %1$s</string>
+    <plurals name="cpage_tile_ring">
+        <item quantity="one">%1$s, открытия вашего приложения: %2$d день</item>
+        <item quantity="few">%1$s, открытия вашего приложения: %2$d дня</item>
+        <item quantity="many">%1$s, открытия вашего приложения: %2$d дней</item>
+        <item quantity="other">%1$s, открытия вашего приложения: %2$d дней</item>
+    </plurals>
+
+    <!-- %1$d testers of %2$d. -->
+    <string name="cpage_card_opened_tonight">Сегодня открыли %1$d/%2$d</string>
+    <string name="cpage_card_not_installed">Нет на этом телефоне</string>
+    <string name="cpage_card_reports">Что написали участники, сначала новое. Авторы не показываются.</string>
+    <string name="cpage_card_see_testers">Посмотреть, кто тестировал</string>
+    <string name="cpage_card_day">День %1$d</string>
+    <string name="cpage_card_keep_counting">Нужно минимум %1$d</string>
+    <string name="cpage_card_counting_info">Что нужно для зачёта</string>
+    <string name="cpage_card_google_asks">Google требует, чтобы ваше приложение открывали минимум %1$s все %2$s.</string>
+    <plurals name="cpage_count_testers">
+        <item quantity="one">%1$d тестировщик</item>
+        <item quantity="few">%1$d тестировщика</item>
+        <item quantity="many">%1$d тестировщиков</item>
+        <item quantity="other">%1$d тестировщиков</item>
+    </plurals>
+    <plurals name="cpage_card_google_asks_nights">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дней</item>
+    </plurals>
+
+    <!-- The line under the grid. -->
+    <string name="cpage_grid_tap_face">Нажмите на лицо, чтобы узнать, кто это</string>
+    <plurals name="cpage_nights_done">
+        <item quantity="one">Пройден %1$d день</item>
+        <item quantity="few">Пройдено %1$d дня</item>
+        <item quantity="many">Пройдено %1$d дней</item>
+        <item quantity="other">Пройдено %1$d дней</item>
+    </plurals>
+    <string name="cpage_grid_on_track">Для Google всё в порядке</string>
+    <plurals name="cpage_grid_short_on">
+        <item quantity="one">Недобор в день %1$s</item>
+        <item quantity="few">Недобор в дни %1$s</item>
+        <item quantity="many">Недобор в дни %1$s</item>
+        <item quantity="other">Недобор в дни %1$s</item>
+    </plurals>
+    <string name="cpage_key_title">Что значат квадраты</string>
+    <string name="cpage_key_intro_finished">Один квадрат означает одного тестировщика за один день. Число под днём показывает, сколько людей открыли приложение.</string>
+    <string name="cpage_key_intro">Один квадрат означает одного тестировщика за один день. Число под днём показывает, скольких засчитали. Google требует %1$d.</string>
+    <string name="cpage_square_picture_kept">Скриншот сохранён</string>
+    <string name="cpage_square_picture_in">Скриншот есть</string>
+    <string name="cpage_square_by_hand">Выбран вручную</string>
+    <string name="cpage_square_opened">Открыто</string>
+    <string name="cpage_square_on_its_way">В пути</string>
+    <string name="cpage_square_waiting_long">Давно ждёт</string>
+    <string name="cpage_square_missed">Пропуск</string>
+    <string name="cpage_square_not_owed">Не нужно было</string>
+    <string name="cpage_square_tonight">Сегодня</string>
+    <string name="cpage_square_after_left">После выхода</string>
+    <string name="cpage_square_to_come">Впереди</string>
+    <string name="cpage_grid_face_volunteer">%1$s, волонтёр</string>
+    <string name="cpage_heard_picture">%1$s, день %2$d: скриншот есть</string>
+    <string name="cpage_heard_by_hand">%1$s, день %2$d: выбран вручную</string>
+    <string name="cpage_heard_opened">%1$s, день %2$d: открыто</string>
+    <string name="cpage_heard_on_its_way">%1$s, день %2$d: в пути</string>
+    <string name="cpage_heard_waiting_long">%1$s, день %2$d: давно ждёт</string>
+    <string name="cpage_heard_missed">%1$s, день %2$d: пропуск</string>
+    <string name="cpage_heard_not_owed">%1$s, день %2$d: не нужно было</string>
+    <string name="cpage_heard_tonight">%1$s, день %2$d: сегодня</string>
+    <string name="cpage_heard_to_come">%1$s, день %2$d: впереди</string>
+    <string name="cpage_heard_not_joined">%1$s, день %2$d: ещё не в команде</string>
+
+    <!-- Headline. -->
+    <plurals name="cpage_record_finished_with">
+        <item quantity="one">Финиш: %1$d тестировщик</item>
+        <item quantity="few">Финиш: %1$d тестировщика</item>
+        <item quantity="many">Финиш: %1$d тестировщиков</item>
+        <item quantity="other">Финиш: %1$d тестировщиков</item>
+    </plurals>
+    <string name="cpage_record_left_on_day">Вы вышли в день %1$d</string>
+    <string name="cpage_record_left">Вы вышли из круга</string>
+    <string name="cpage_record_out_day_reason">Исключение в день %1$d: %2$s</string>
+    <string name="cpage_record_out_team_reason">Исключено поддержкой TestTrack: %1$s</string>
+    <string name="cpage_record_out_team">Исключено поддержкой TestTrack</string>
+    <string name="cpage_record_moved_to">Перенос: %1$s</string>
+    <string name="cpage_record_moved_elsewhere">Перенесено в другую команду</string>
+    <string name="cpage_record_crew_cancelled">Команда отменена</string>
+    <string name="cpage_record_dates_same_month">%1$s–%2$s</string>
+    <string name="cpage_record_dates">%1$s – %2$s</string>
+    <string name="cpage_record_clear_tonight">Данные удалятся сегодня</string>
+    <plurals name="cpage_record_clear_in">
+        <item quantity="one">Данные удалятся через %1$d день</item>
+        <item quantity="few">Данные удалятся через %1$d дня</item>
+        <item quantity="many">Данные удалятся через %1$d дней</item>
+        <item quantity="other">Данные удалятся через %1$d дней</item>
+    </plurals>
+    <string name="cpage_record_opens_today">Откроется сегодня</string>
+    <plurals name="cpage_record_opens_in">
+        <item quantity="one">Открытие %1$s, через %2$d день</item>
+        <item quantity="few">Открытие %1$s, через %2$d дня</item>
+        <item quantity="many">Открытие %1$s, через %2$d дней</item>
+        <item quantity="other">Открытие %1$s, через %2$d дней</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_left">
+        <item quantity="one">%1$d день, потом вы вышли</item>
+        <item quantity="few">%1$d дня, потом вы вышли</item>
+        <item quantity="many">%1$d дней, потом вы вышли</item>
+        <item quantity="other">%1$d дней, потом вы вышли</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_out">
+        <item quantity="one">%1$d день, потом исключение</item>
+        <item quantity="few">%1$d дня, потом исключение</item>
+        <item quantity="many">%1$d дней, потом исключение</item>
+        <item quantity="other">%1$d дней, потом исключение</item>
+    </plurals>
+    <string name="cpage_record_every_night">Каждый день: %1$d</string>
+    <string name="cpage_record_taken_out">Исключено</string>
+    <string name="cpage_record_every_kept">Все дни полные</string>
+    <string name="cpage_record_kept_of">Полных дней: %1$d из %2$d</string>
+    <plurals name="cpage_night_count_kept">
+        <item quantity="one">полных: %1$d</item>
+        <item quantity="few">полных: %1$d</item>
+        <item quantity="many">полных: %1$d</item>
+        <item quantity="other">полных: %1$d</item>
+    </plurals>
+    <plurals name="cpage_night_count_short">
+        <item quantity="one">неполных: %1$d</item>
+        <item quantity="few">неполных: %1$d</item>
+        <item quantity="many">неполных: %1$d</item>
+        <item quantity="other">неполных: %1$d</item>
+    </plurals>
+    <plurals name="cpage_night_count_missed">
+        <item quantity="one">пропущено: %1$d</item>
+        <item quantity="few">пропущено: %1$d</item>
+        <item quantity="many">пропущено: %1$d</item>
+        <item quantity="other">пропущено: %1$d</item>
+    </plurals>
+    <plurals name="cpage_night_count_let_off">
+        <item quantity="one">не в счёт: %1$d</item>
+        <item quantity="few">не в счёт: %1$d</item>
+        <item quantity="many">не в счёт: %1$d</item>
+        <item quantity="other">не в счёт: %1$d</item>
+    </plurals>
+    <plurals name="cpage_night_count_reported">
+        <item quantity="one">с жалобой: %1$d</item>
+        <item quantity="few">с жалобой: %1$d</item>
+        <item quantity="many">с жалобой: %1$d</item>
+        <item quantity="other">с жалобой: %1$d</item>
+    </plurals>
+    <string name="cpage_night_after_out">после исключения</string>
+    <string name="cpage_night_after_left">после вашего выхода</string>
+    <string name="cpage_night_not_in">не в вашем круге</string>
+    <string name="cpage_night_said_kept">День %1$d полный</string>
+    <string name="cpage_night_said_short">День %1$d неполный</string>
+    <string name="cpage_night_said_missed">День %1$d пропущен</string>
+    <string name="cpage_night_said_let_off">День %1$d не в счёт</string>
+    <string name="cpage_night_said_reported">День %1$d с жалобой</string>
+    <string name="cpage_night_said_after_left">День %1$d после вашего выхода</string>
+    <string name="cpage_night_said_not_in">День %1$d не в вашем круге</string>
+    <string name="cpage_record_you_left">Вы вышли</string>
+    <string name="cpage_record_moved_on_day">Перенос в день %1$d</string>
+    <string name="cpage_record_moved">Перенесено</string>
+    <string name="cpage_record_cancelled">Отменено</string>
+    <string name="cpage_record_perfect_title">Идеальный круг</string>
+    <string name="cpage_record_perfect_hint">Все дни полные, без пропусков.</string>
+    <plurals name="cpage_record_claim">
+        <item quantity="one">Забрать %1$d tix</item>
+        <item quantity="few">Забрать %1$d tix</item>
+        <item quantity="many">Забрать %1$d tix</item>
+        <item quantity="other">Забрать %1$d tix</item>
+    </plurals>
+    <string name="cpage_record_prod_title">Дали доступ к продакшену?</string>
+    <string name="cpage_record_prod_hint">Отметьте, когда Google ответит на вашу заявку.</string>
+    <plurals name="cpage_record_reward">
+        <item quantity="one">+%1$d tix</item>
+        <item quantity="few">+%1$d tix</item>
+        <item quantity="many">+%1$d tix</item>
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <string name="cpage_record_yes">Да</string>
+    <string name="cpage_record_no">Нет</string>
+    <string name="cpage_record_open_crew">Открыть: %1$s</string>
+    <string name="cpage_record_seat_moved">Место переехало вместе с приложением, так что tix дважды не списаны.</string>
+    <plurals name="cpage_record_tix_back">
+        <item quantity="one">Вам вернулся %1$d tix.</item>
+        <item quantity="few">Вам вернулись %1$d tix.</item>
+        <item quantity="many">Вам вернулось %1$d tix.</item>
+        <item quantity="other">Вам вернулось %1$d tix.</item>
+    </plurals>
+    <plurals name="cpage_record_cleared_after">
+        <item quantity="one">Ночи, тестировщики и скриншоты удаляются через %1$d день после завершения команды. Результат и список приложений остаются.</item>
+        <item quantity="few">Ночи, тестировщики и скриншоты удаляются через %1$d дня после завершения команды. Результат и список приложений остаются.</item>
+        <item quantity="many">Ночи, тестировщики и скриншоты удаляются через %1$d дней после завершения команды. Результат и список приложений остаются.</item>
+        <item quantity="other">Ночи, тестировщики и скриншоты удаляются через %1$d дней после завершения команды. Результат и список приложений остаются.</item>
+    </plurals>
+    <string name="cpage_record_cleared_after_some">Ночи, тестировщики и скриншоты удаляются через несколько дней после завершения команды. Результат и список приложений остаются.</string>
+    <string name="cpage_record_new_crew">В новую команду</string>
+    <plurals name="cpage_record_claimed">
+        <item quantity="one">Получено %1$d tix</item>
+        <item quantity="few">Получено %1$d tix</item>
+        <item quantity="many">Получено %1$d tix</item>
+        <item quantity="other">Получено %1$d tix</item>
+    </plurals>
+    <string name="cpage_record_prod_yes">Доступ к продакшену есть</string>
+    <string name="cpage_record_prod_no">Доступа к продакшену пока нет</string>
+    <string name="cpage_record_prod_missed">Без ответа</string>
+
+    <!-- Uninstall all, on a finished crew. -->
+    <plurals name="cpage_uninstall_on_phone">
+        <item quantity="one">%1$d приложение на телефоне</item>
+        <item quantity="few">%1$d приложения на телефоне</item>
+        <item quantity="many">%1$d приложений на телефоне</item>
+        <item quantity="other">%1$d приложений на телефоне</item>
+    </plurals>
+    <string name="cpage_uninstall_all">Удалить все (%1$d)</string>
+    <string name="cpage_uninstall_asks">Android спросит про каждое</string>
+    <string name="cpage_uninstall_removing">Удаляем приложения</string>
+    <string name="cpage_uninstall_progress">Удалено %1$d из %2$d</string>
+    <string name="cpage_uninstall_stop">Стоп</string>
+    <string name="cpage_uninstall_kept">Вы оставили %1$s</string>
+    <string name="cpage_uninstall_kept_this">Вы оставили это приложение</string>
+    <string name="cpage_uninstall_next">Дальше</string>
+    <string name="cpage_uninstall_partial">Удалено: %1$d, осталось: %2$d</string>
+    <string name="cpage_uninstall_partial_line">Вы что-то оставили или нажали «Стоп»</string>
+    <string name="cpage_uninstall_rest">Удалить остальные (%1$d)</string>
+    <plurals name="cpage_uninstall_all_removed">
+        <item quantity="one">Удалено %1$d приложение</item>
+        <item quantity="few">Удалены все %1$d приложения</item>
+        <item quantity="many">Удалены все %1$d приложений</item>
+        <item quantity="other">Удалены все %1$d приложений</item>
+    </plurals>
+    <string name="cpage_uninstall_nothing_left">%1$s: на телефоне ничего не осталось.</string>
+    <string name="cpage_uninstall_nothing_left_this">От этой команды на телефоне ничего не осталось.</string>
+    <string name="cpage_uninstall_none_title">На телефоне ничего не осталось</string>
+    <string name="cpage_uninstall_none_line">Все приложения этой команды уже удалены.</string>
+    <plurals name="cpage_uninstall_locked">
+        <item quantity="one">Откроется через %1$d день после того, как закончит вся команда. До этого держите приложения на телефоне.</item>
+        <item quantity="few">Откроется через %1$d дня после того, как закончит вся команда. До этого держите приложения на телефоне.</item>
+        <item quantity="many">Откроется через %1$d дней после того, как закончит вся команда. До этого держите приложения на телефоне.</item>
+        <item quantity="other">Откроется через %1$d дней после того, как закончит вся команда. До этого держите приложения на телефоне.</item>
+    </plurals>
+    <string name="cpage_uninstall_why_locked">Почему закрыто</string>
+    <string name="cpage_uninstall_gone_heading">Уже удалены, не считаются</string>
+    <string name="cpage_uninstall_row_asking">Android спрашивает</string>
+    <string name="cpage_uninstall_row_removed">Удалено</string>
+    <string name="cpage_uninstall_row_kept">Вы оставили</string>
+    <string name="cpage_uninstall_row_left">Выбыло из команды</string>
+    <string name="cpage_uninstall_row_button">Удалить</string>
+</resources>

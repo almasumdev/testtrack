@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_language_tag">ru</string>
+
+    <!-- Buttons and plain words. -->
+    <string name="common_try_again">Повторить попытку</string>
+    <string name="common_retry">Повторить</string>
+    <string name="common_install">Установить</string>
+    <string name="common_open">Открыть</string>
+    <string name="common_cancel">Отмена</string>
+    <string name="common_remove">Убрать</string>
+    <string name="common_copy">Копировать</string>
+    <string name="common_close">Закрыть</string>
+    <string name="common_back">Назад</string>
+    <string name="common_loading">Загрузка</string>
+    <string name="crew_number">Команда %1$s</string>
+
+    <!-- Counts. -->
+    <plurals name="common_tix">
+        <item quantity="one">%1$d tix</item>
+        <item quantity="few">%1$d tix</item>
+        <item quantity="many">%1$d tix</item>
+        <item quantity="other">%1$d tix</item>
+    </plurals>
+    <plurals name="common_nights">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дней</item>
+    </plurals>
+    <plurals name="common_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дней</item>
+    </plurals>
+    <plurals name="common_apps">
+        <item quantity="one">%1$d приложение</item>
+        <item quantity="few">%1$d приложения</item>
+        <item quantity="many">%1$d приложений</item>
+        <item quantity="other">%1$d приложений</item>
+    </plurals>
+    <plurals name="common_crews">
+        <item quantity="one">%1$d команда</item>
+        <item quantity="few">%1$d команды</item>
+        <item quantity="many">%1$d команд</item>
+        <item quantity="other">%1$d команд</item>
+    </plurals>
+    <plurals name="common_reviews">
+        <item quantity="one">%1$d отзыв</item>
+        <item quantity="few">%1$d отзыва</item>
+        <item quantity="many">%1$d отзывов</item>
+        <item quantity="other">%1$d отзывов</item>
+    </plurals>
+
+    <!-- Two names -->
+    <string name="common_list_pair">%1$s и %2$s</string>
+    <string name="common_list_sep">%1$s, %2$s</string>
+    <string name="common_list_end">%1$s и %2$s</string>
+    <string name="common_join_sentences">%1$s %2$s</string>
+
+    <!-- Date and clock patterns, in java.time letters. -->
+    <string name="common_date_month_day">d MMM</string>
+    <string name="common_date_weekday">EEE</string>
+    <string name="common_date_weekday_full">EEEE</string>
+    <string name="common_date_weekday_month_day">EEE, d MMM</string>
+    <string name="common_date_month_day_year">d MMM yyyy</string>
+    <string name="common_date_month_year">LLL yyyy</string>
+    <string name="common_date_range_from">d</string>
+    <string name="common_date_range_to">d MMM</string>
+    <string name="common_clock_12">h:mm a</string>
+    <string name="common_clock_24">HH:mm</string>
+
+    <!-- Time left, in short units -->
+    <string name="common_due_now">Пора</string>
+    <string name="common_time_days">%1$d д</string>
+    <string name="common_time_days_hours">%1$d д %2$d ч</string>
+    <string name="common_time_hours">%1$d ч</string>
+    <string name="common_time_minutes">%1$d мин</string>
+    <string name="common_time_left">Ещё %1$s</string>
+    <string name="common_time_left_to_answer">%1$s на ответ</string>
+
+    <!-- Days by name, as a heading over chat messages. -->
+    <string name="common_today">Сегодня</string>
+    <string name="common_yesterday">Вчера</string>
+    <string name="common_day_at_time">%1$s в %2$s</string>
+    <string name="common_day_at_time_caps">%1$s В %2$s</string>
+
+    <!-- A moment still to come, used inside sentences such as "Opens tomorrow at 2:10 PM". -->
+    <string name="common_when_today">сегодня в %1$s</string>
+    <string name="common_when_tomorrow">завтра в %1$s</string>
+    <string name="common_when_day">%1$s в %2$s</string>
+    <string name="common_when_time">в %1$s</string>
+    <string name="common_when_today_short">сегодня %1$s</string>
+    <string name="common_when_tomorrow_short">завтра %1$s</string>
+    <string name="common_when_day_short">%1$s %2$s</string>
+
+    <!-- The fixed reasons a member picks. -->
+    <string name="common_reason_no_review">Отзыва в Google Play нет</string>
+    <string name="common_reason_wrong_screenshot">На скриншоте что-то другое</string>
+    <string name="common_reason_text_differs">Текст не совпадает с тем, что в Play</string>
+    <string name="common_reason_text_weak">Текст слишком короткий или не по теме</string>
+    <string name="common_reason_wont_install">Не устанавливается из Play</string>
+    <string name="common_reason_unavailable">Play пишет, что приложение недоступно</string>
+    <string name="common_reason_empty_link">Ссылка для тестировщиков ничего не показывает</string>
+    <string name="common_reason_old_android">Нужна более новая версия Android</string>
+    <string name="common_reason_crashes">Вылетает при запуске</string>
+    <string name="common_reason_sign_in">Данные для входа не работают</string>
+    <string name="common_reason_freezes">Зависает или не загружается</string>
+    <string name="common_reason_wrong_app">Это не то приложение, что было заявлено</string>
+    <string name="common_reason_other">Другое</string>
+    <string name="common_reason_with_note">%1$s: %2$s</string>
+    <string name="common_reason_then">%1$s. %2$s</string>
+</resources>

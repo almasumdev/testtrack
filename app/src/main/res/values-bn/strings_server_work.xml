@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ===== Feedback requests (Circle). ===== -->
+    <string name="srv_post_gone">পোস্টটা আর নেই।</string>
+    <string name="srv_post_full_of_reviews">এই পোস্টে যত রিভিউ চাওয়া হয়েছিল, এসে গেছে।</string>
+    <string name="srv_post_paused_unlisted">টেস্টাররা এটা ইনস্টল করতে পারেননি, তাই ডেভেলপার ঠিক না করা পর্যন্ত বন্ধ আছে।</string>
+    <string name="srv_post_you_reported_wait">আপনি বলেছেন এটা ইনস্টল হচ্ছে না, তাই ডেভেলপার ঠিক করে আবার লিস্ট না করা পর্যন্ত অপেক্ষায় থাকবে।</string>
+    <string name="srv_post_not_yours">পোস্টটা আপনার না।</string>
+    <string name="srv_post_question_too_long">ফিডব্যাকের প্রশ্ন 200 অক্ষরের কম রাখুন।</string>
+    <string name="srv_post_which_app">কোন অ্যাপ? কেউ ইনস্টল করল কি না চেক করতে প্যাকেজ নেম লাগে।</string>
+    <string name="srv_post_already_closed">এটা আগেই বন্ধ হয়ে গেছে।</string>
+    <string name="srv_post_request_already_open">এই অ্যাপের একটা ফিডব্যাক রিকোয়েস্ট খোলা আছে। আগে ওটা শেষ হতে দিন বা বন্ধ করুন।</string>
+    <string name="srv_post_request_id_reused">এই রিকোয়েস্ট আইডি আগে থেকেই আরেকটা ফিডব্যাক রিকোয়েস্টের।</string>
+    <string name="srv_post_choose_feedback_kind">স্টার, লিখিত বা বিস্তারিত ফিডব্যাক বেছে নিন।</string>
+    <string name="srv_post_ready_needs_detailed">রেডি রিভিউ শুধু বিস্তারিত ফিডব্যাকের সাথে যায়।</string>
+    <string name="srv_post_ready_must_differ">প্রতিটা রেডি রিভিউ আলাদা হতে হবে।</string>
+    <string name="srv_post_already_on_feed">এটা আগে থেকেই ফিডে আছে।</string>
+    <string name="srv_post_request_closed">রিকোয়েস্টটা বন্ধ।</string>
+    <string name="srv_post_nothing_to_fix">এটাতে ঠিক করার কিছু নেই।</string>
+    <plurals name="srv_post_reward_range">
+        <item quantity="one">একটা রিভিউয়ের দাম %1$d থেকে %2$d tix-এর মধ্যে হতে হবে।</item>
+        <item quantity="other">একটা রিভিউয়ের দাম %1$d থেকে %2$d tix-এর মধ্যে হতে হবে।</item>
+    </plurals>
+    <plurals name="srv_post_reviews_range">
+        <item quantity="one">%1$d থেকে %2$dটা রিভিউ বেছে নিন।</item>
+        <item quantity="other">%1$d থেকে %2$dটা রিভিউ বেছে নিন।</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_stars">
+        <item quantity="one">স্টার রেটিংয়ে প্রতি রিভিউয়ে কমপক্ষে %1$d tix দিতে হয়।</item>
+        <item quantity="other">স্টার রেটিংয়ে প্রতি রিভিউয়ে কমপক্ষে %1$d tix দিতে হয়।</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_written">
+        <item quantity="one">লিখিত ফিডব্যাকে প্রতি রিভিউয়ে কমপক্ষে %1$d tix দিতে হয়।</item>
+        <item quantity="other">লিখিত ফিডব্যাকে প্রতি রিভিউয়ে কমপক্ষে %1$d tix দিতে হয়।</item>
+    </plurals>
+    <plurals name="srv_post_min_tix_detailed">
+        <item quantity="one">বিস্তারিত ফিডব্যাকে প্রতি রিভিউয়ে কমপক্ষে %1$d tix দিতে হয়।</item>
+        <item quantity="other">বিস্তারিত ফিডব্যাকে প্রতি রিভিউয়ে কমপক্ষে %1$d tix দিতে হয়।</item>
+    </plurals>
+    <string name="srv_post_ready_too_many">সর্বোচ্চ %1$dটা লিখুন, প্রতি রিভিউয়ের জন্য একটা।</string>
+    <string name="srv_post_ready_repeats">%1$d নম্বর রেডি রিভিউতে একই কথা বারবার আছে। আসল রিভিউয়ের মতো লিখুন।</string>
+    <plurals name="srv_post_ready_too_short">
+        <item quantity="one">%1$d নম্বর রেডি রিভিউতে কমপক্ষে %2$d অক্ষর লাগবে।</item>
+        <item quantity="other">%1$d নম্বর রেডি রিভিউতে কমপক্ষে %2$d অক্ষর লাগবে।</item>
+    </plurals>
+    <plurals name="srv_post_ready_too_long">
+        <item quantity="one">%1$d নম্বর রেডি রিভিউ %2$d অক্ষরের কম রাখুন।</item>
+        <item quantity="other">%1$d নম্বর রেডি রিভিউ %2$d অক্ষরের কম রাখুন।</item>
+    </plurals>
+
+    <!-- ===== Private testers. ===== -->
+    <string name="srv_private_owner_only">শুধু অ্যাপের মালিকই টেস্টার ইনভাইট করতে পারেন।</string>
+    <string name="srv_private_run_not_begun">Run এখনো শুরু হয়নি। শুরু হলে টেস্টার ইনভাইট করতে পারবেন।</string>
+    <string name="srv_private_no_account">এই ইমেইলে কোনো TestTrack অ্যাকাউন্ট নেই।</string>
+    <string name="srv_private_own_account">এটা আপনার নিজের অ্যাকাউন্ট।</string>
+    <string name="srv_private_already_testing">তিনি আগে থেকেই এই crew-তে টেস্ট করছেন।</string>
+    <string name="srv_private_declined_before">তিনি রাজি হননি, তাই এই run-এ আর ইনভাইট করতে পারবেন না।</string>
+    <string name="srv_private_no_ask">এমন কোনো ইনভাইট নেই।</string>
+    <string name="srv_private_remove_asker_only">যিনি ইনভাইট করেছিলেন, শুধু তিনিই সরাতে পারেন।</string>
+    <string name="srv_private_ask_over">ইনভাইটটা শেষ হয়ে গেছে।</string>
+    <string name="srv_private_ask_not_yours">এই ইনভাইট আপনার জন্য না।</string>
+    <string name="srv_private_ask_over_app_left">ইনভাইটটা শেষ: অ্যাপটা আর run-এ নেই।</string>
+    <string name="srv_private_already_said_yes">আপনি আগেই রাজি হয়েছেন। এখন চাইলে টেস্ট করা বন্ধ করুন।</string>
+    <string name="srv_private_answer_first">আগে ইনভাইটের উত্তর দিন: রাজি হোন বা না করে দিন।</string>
+    <string name="srv_private_visit_not_yours">ইনভাইটটা আপনার না।</string>
+    <string name="srv_private_accept_first">আগে ইনভাইটে রাজি হোন।</string>
+    <string name="srv_private_results_owner_only">কেমন চলছে তা শুধু অ্যাপের মালিক দেখেন।</string>
+
+    <!-- ===== Why somebody stopped testing privately: a short line under their name. ===== -->
+    <string name="srv_private_end_removed_by_owner">অ্যাপের মালিক সরিয়ে দিয়েছেন।</string>
+    <string name="srv_private_end_left">টেস্ট করা বন্ধ করেছেন।</string>
+    <string name="srv_private_end_app_changed_hands">অ্যাপটার মালিক বদলে গেছে।</string>
+    <string name="srv_private_end_crew_over">Crew শেষ।</string>
+    <string name="srv_private_end_app_out">অ্যাপটা run থেকে বাদ পড়েছে।</string>
+    <string name="srv_private_end_joined_volunteer">Volunteer হিসেবে crew-তে জয়েন করেছেন।</string>
+    <string name="srv_private_end_account_deleted">তার অ্যাকাউন্ট ডিলিট হয়েছে।</string>
+    <string name="srv_private_end_owner_left">অ্যাপের মালিক TestTrack ছেড়ে গেছেন।</string>
+
+    <!-- ===== Why an app or a volunteer was taken out: a short line on their card. ===== -->
+    <string name="srv_reason_account_deleted">অ্যাকাউন্ট ডিলিট হয়েছে</string>
+    <string name="srv_reason_seat_removed">TestTrack টিম বাদ দিয়েছে।</string>
+    <string name="srv_reason_appeal_refused">TestTrack টিম দেখেছে, অ্যাপটা বাদই থাকছে।</string>
+    <string name="srv_reason_volunteer_removed">এটা টিমের সিদ্ধান্ত।</string>
+
+    <!-- ===== Reporting an app. ===== -->
+    <string name="srv_report_pick_reason">অ্যাপে দেওয়া কারণগুলোর একটা বেছে নিন।</string>
+    <string name="srv_report_own_app">নিজের অ্যাপ রিপোর্ট করা যায় না।</string>
+    <string name="srv_report_say_what_developer">কী সমস্যা হয়েছে, এক বাক্যে লিখুন যাতে ডেভেলপার ঠিক করতে পারেন।</string>
+    <string name="srv_report_already">এটা আগেই রিপোর্ট করেছেন।</string>
+    <string name="srv_report_already_twice">এটা দুবার রিপোর্ট করা হয়ে গেছে।</string>
+    <string name="srv_report_only_while_reviewing">শুধু রিভিউ করার সময়ই অ্যাপ রিপোর্ট করা যায়। আগে রিভিউটা নিন, ইনস্টল না হলে রিপোর্ট করুন।</string>
+    <string name="srv_report_night_over">রিপোর্টটা এমন রাতের যা শেষ, তাই থেকে যাবে।</string>
+    <string name="srv_report_nobody_own_app">নিজের অ্যাপ কেউ রিপোর্ট করতে পারে না।</string>
+    <string name="srv_report_crew_finished">Crew-টা শেষ, তাই এর রিপোর্টগুলো থেকে যাবে।</string>
+    <string name="srv_report_none_to_withdraw">তুলে নেওয়ার মতো এই অ্যাপের কোনো রিপোর্ট আপনার নেই।</string>
+    <string name="srv_report_app_left_stays">অ্যাপটা আর crew-তে নেই, তাই রিপোর্টটা থাকবে।</string>
+    <string name="srv_report_near_midnight">রাত 12টা প্রায় বেজে গেছে। এই রাত কাউন্ট হওয়ার পর আবার চেষ্টা করুন।</string>
+    <string name="srv_report_whole_run">রিপোর্টটা পুরো run-এর, তাই থাকবে।</string>
+    <string name="srv_report_your_nights_done_stays">এই crew-তে আপনার রাতগুলো শেষ, তাই রিপোর্টটা থাকবে।</string>
+    <string name="srv_report_night_counted_stays">ওই রাত আগেই কাউন্ট হয়ে গেছে, তাই রিপোর্টটা থাকবে।</string>
+    <string name="srv_report_installed_report_at_night">আপনি বলেছিলেন ইনস্টল হয়েছে। Run শুরুর পর কাজ না করলে সেই রাতে রিপোর্ট করুন।</string>
+    <string name="srv_report_already_that_one">ওটা আগেই রিপোর্ট করেছেন।</string>
+    <string name="srv_report_already_again_at_night">ওটা আগেই রিপোর্ট করেছেন। Run শুরুর পরও কাজ না করলে সেই রাতে রিপোর্ট করুন।</string>
+    <string name="srv_report_your_nights_done">এই crew-তে আপনার রাতগুলো শেষ।</string>
+    <string name="srv_report_already_tonight">আজ রাতে ওটা আগেই রিপোর্ট করেছেন।</string>
+    <string name="srv_report_members_only">শুধু crew-এর মেম্বাররাই এর অ্যাপ রিপোর্ট করেন।</string>
+    <string name="srv_report_after_first_night">আপনার প্রথম রাত শুরু হলে রিপোর্ট করতে পারবেন।</string>
+    <string name="srv_report_night_counted">ওই রাত আগেই কাউন্ট হয়ে গেছে।</string>
+    <plurals name="srv_report_note_too_long">
+        <item quantity="one">নোট %1$d অক্ষরের কম রাখুন।</item>
+        <item quantity="other">নোট %1$d অক্ষরের কম রাখুন।</item>
+    </plurals>
+
+    <!-- ===== Any request. ===== -->
+    <string name="srv_request_check_input">যে তথ্য দিয়েছেন সেটা চেক করুন।</string>
+    <string name="srv_request_too_large">রিকোয়েস্টটা অনেক বড়।</string>
+
+    <!-- ===== Reviewing an app. ===== -->
+    <string name="srv_review_not_found">এমন কোনো রিভিউ নেই।</string>
+    <string name="srv_review_own_app">নিজের অ্যাপ রিভিউ করা যায় না।</string>
+    <string name="srv_review_update_for_written">এটাতে লিখিত ফিডব্যাক চায়। এটা নিতে TestTrack আপডেট করুন।</string>
+    <string name="srv_review_phone_unknown">এই ফোনের আইডি পাওয়া যাচ্ছে না, তাই এখান থেকে দেওয়া রিভিউ কাউন্ট হবে না।</string>
+    <string name="srv_review_phone_already">এই ফোন থেকে অ্যাপটা আগেই রিভিউ করা হয়েছে।</string>
+    <string name="srv_review_already_earlier">আগের একটা রিকোয়েস্টে এই অ্যাপ রিভিউ করেছেন।</string>
+    <string name="srv_review_phone_owns_app">অ্যাপটা এই ফোনের মালিকের।</string>
+    <string name="srv_review_full_right_now">এখন ভর্তি। এক ঘণ্টার মধ্যে স্লট খালি হতে পারে, তাই পরে আবার চেষ্টা করুন।</string>
+    <string name="srv_review_started_twice">এটা দুবার শুরু করে ইনস্টল করেননি। কাল আবার চেষ্টা করুন, বা অন্য অ্যাপ বেছে নিন।</string>
+    <string name="srv_review_ended_before_install">ইনস্টলের আগেই রিভিউটা শেষ হয়ে গেছে। Circle থেকে আবার শুরু করুন।</string>
+    <string name="srv_review_step_behind">এই ধাপ আগেই পার করে এসেছেন।</string>
+    <string name="srv_review_last_slot_taken">আপনার ইনস্টলের খবর আমাদের কাছে আসার আগেই শেষ স্লটটা আরেকজন নিয়ে নিয়েছেন। অন্য অ্যাপ বেছে নিন। এটা আপনার লিস্ট থেকে নিজে থেকেই চলে যাবে।</string>
+    <string name="srv_review_already_taken">এটা আগেই নিয়েছেন।</string>
+    <string name="srv_review_join_group_first">আগে টেস্টার গ্রুপে জয়েন করুন। Closed test শুধু গ্রুপের মেম্বারদের ফোনে ইনস্টল হয়।</string>
+    <string name="srv_review_every_slot_taken">এটার সব স্লট ভরে গেছে।</string>
+    <string name="srv_review_not_yours">রিভিউটা আপনার না।</string>
+    <string name="srv_review_nothing_to_answer">এটাতে উত্তর দেওয়ার কিছু নেই।</string>
+    <string name="srv_review_answered_once">আগেই উত্তর দিয়েছেন। একবারই উত্তর দেওয়া যায়।</string>
+    <string name="srv_review_team_decided">TestTrack টিম আগেই এটার সিদ্ধান্ত দিয়েছে।</string>
+    <string name="srv_review_answer_time_over">উত্তর দেওয়ার সময় শেষ।</string>
+    <string name="srv_review_answer_empty">উত্তর লিখুন, স্ক্রিনশট দিন, বা দুটোই।</string>
+    <string name="srv_review_reviewer_gone">রিভিউয়ার আর নেই।</string>
+    <string name="srv_review_install_first">আগে ইনস্টল করুন।</string>
+    <string name="srv_review_with_developer">রিভিউটা আগেই ডেভেলপারের কাছে চলে গেছে।</string>
+    <string name="srv_review_with_owner">এটা আগেই মালিকের কাছে চলে গেছে।</string>
+    <string name="srv_review_gone">রিভিউটা আর নেই।</string>
+    <string name="srv_review_private_feedback_for_all">প্রাইভেট ফিডব্যাক সব টেস্টারের জন্যই আছে। Google Play-তে পাঠান।</string>
+    <string name="srv_review_text_repeats">লেখায় একই কথা বারবার আছে। Google Play-তে যে ফিডব্যাক দিয়েছেন সেটা পেস্ট করুন।</string>
+    <string name="srv_review_not_waiting_on_you">রিভিউটা আপনার জন্য অপেক্ষায় নেই।</string>
+    <string name="srv_review_reject_say_what">কী সমস্যা ছিল লিখুন। TestTrack টিম এটা পড়বে।</string>
+    <string name="srv_review_recheck_once">নতুন স্ক্রিনশট একবার চেয়েছেন। এখন approve বা reject করুন।</string>
+    <string name="srv_review_no_review_box">Play তাকে রিভিউ বক্স দেখায়নি, তাই এটা Play-তে নেই। Approve বা reject করুন।</string>
+    <string name="srv_review_recheck_not_waiting">এটার নতুন স্ক্রিনশটের জন্য কেউ অপেক্ষা করছেন না।</string>
+    <string name="srv_review_recheck_time_over">নতুন স্ক্রিনশট দেওয়ার সময় শেষ।</string>
+    <string name="srv_review_recheck_take_new">Google Play-তে আপনার রিভিউ এখন যেমন আছে তার নতুন স্ক্রিনশট তুলুন।</string>
+    <string name="srv_review_update_asked_instead">ডেভেলপার নতুন স্ক্রিনশট চেয়েছেন। রিভিউ থেকে পাঠান।</string>
+    <string name="srv_review_developer_answered">ডেভেলপার আগেই এটার উত্তর দিয়ে ফেলেছেন।</string>
+    <string name="srv_review_update_already">আপনি আগেই একটা আপডেট পাঠিয়েছেন।</string>
+    <string name="srv_review_recheck_already_sent">ডেভেলপার চাওয়ার পর আগেই নতুন স্ক্রিনশট পাঠিয়েছেন।</string>
+    <string name="srv_review_screenshot_same">নতুন স্ক্রিনশট তুলুন। এটা আগেরটার মতোই।</string>
+    <plurals name="srv_review_too_many_holds">
+        <item quantity="one">%1$dটা অ্যাপ ইনস্টলের অপেক্ষায় আছে। আগে একটা ইনস্টল করুন, তারপর আরেকটা শুরু করুন।</item>
+        <item quantity="other">%1$dটা অ্যাপ ইনস্টলের অপেক্ষায় আছে। আগে একটা ইনস্টল করুন, তারপর আরেকটা শুরু করুন।</item>
+    </plurals>
+    <string name="srv_review_request_closed">আপনি ইনস্টল করার আগেই ডেভেলপার রিকোয়েস্ট বন্ধ করেছেন। অন্য অ্যাপ বেছে নিন।</string>
+    <plurals name="srv_review_use_first">
+        <item quantity="one">আগে %1$d মিনিট অ্যাপটা ব্যবহার করুন।</item>
+        <item quantity="other">আগে %1$d মিনিট অ্যাপটা ব্যবহার করুন।</item>
+    </plurals>
+    <string name="srv_review_come_back">প্রথম %2$s চালানোর %1$s পর ফিরে এসে আরও %3$d মিনিট চালান।</string>
+    <string name="srv_review_opens_after">প্রথম %2$s চালানোর %1$s পর রিভিউ খুলবে।</string>
+    <string name="srv_review_use_another_day">আগে আরেক দিন অ্যাপটা ব্যবহার করুন।</string>
+    <plurals name="srv_review_spend_minutes">
+        <item quantity="one">আগে অ্যাপে %1$d মিনিট থাকুন।</item>
+        <item quantity="other">আগে অ্যাপে %1$d মিনিট থাকুন।</item>
+    </plurals>
+    <string name="srv_review_add_screenshot_review">Google Play-তে আপনার রিভিউয়ের স্ক্রিনশট দিন।</string>
+    <string name="srv_review_add_screenshot_feedback">Google Play-তে আপনার ফিডব্যাকের স্ক্রিনশট দিন।</string>
+    <plurals name="srv_review_text_too_short">
+        <item quantity="one">Google Play-তে যে ফিডব্যাক দিয়েছেন সেটা পেস্ট করুন। কমপক্ষে %1$d অক্ষর লাগবে, এখানে আছে %2$d।</item>
+        <item quantity="other">Google Play-তে যে ফিডব্যাক দিয়েছেন সেটা পেস্ট করুন। কমপক্ষে %1$d অক্ষর লাগবে, এখানে আছে %2$d।</item>
+    </plurals>
+    <plurals name="srv_review_refuse_short_tix">
+        <item quantity="one">Reject করলে সিদ্ধান্ত না হওয়া পর্যন্ত %1$d tix আটকে থাকে, আপনার আছে %2$d।</item>
+        <item quantity="other">Reject করলে সিদ্ধান্ত না হওয়া পর্যন্ত %1$d tix আটকে থাকে, আপনার আছে %2$d।</item>
+    </plurals>
+    <plurals name="srv_review_recheck_short_tix">
+        <item quantity="one">নতুন স্ক্রিনশট চাইলে %1$d tix আটকে থাকে, আপনার আছে %2$d।</item>
+        <item quantity="other">নতুন স্ক্রিনশট চাইলে %1$d tix আটকে থাকে, আপনার আছে %2$d।</item>
+    </plurals>
+
+    <!-- ===== Why a review was not paid, shown with the review. ===== -->
+    <string name="srv_review_not_found_on_play">Google Play-তে পাওয়া যায়নি, আর সময়মতো নতুন স্ক্রিনশটও আসেনি।</string>
+
+    <!-- ===== Taking a seat in a crew. ===== -->
+    <string name="srv_seat_confirm_boxes">কনফার্ম করুন যে অ্যাপটা সব দেশে পাওয়া যায় আর কোনো ডিভাইস বাদ দেওয়া নেই।</string>
+    <string name="srv_seat_appeal_run_over">Crew-এর run শেষ, তাই ফেরার আর কিছু নেই।</string>
+    <string name="srv_seat_not_out_of_run">অ্যাপটা run থেকে বাদ পড়েনি।</string>
+    <string name="srv_seat_appeal_owner_only">শুধু অ্যাপের মালিকই ফেরত চাইতে পারেন।</string>
+    <string name="srv_seat_appeal_say_what">কী হয়েছিল লিখুন, যাতে টিম সিদ্ধান্ত নিতে পারে।</string>
+    <string name="srv_seat_appeal_already">এই অ্যাপ আগেই ফেরত চেয়েছেন।</string>
+    <string name="srv_seat_app_moving">অ্যাপটা অন্য অ্যাকাউন্টে যাচ্ছে, তাই সিট নিতে পারবে না।</string>
+    <string name="srv_seat_not_found">এমন কোনো সিট নেই।</string>
+    <string name="srv_seat_not_yours">সিটটা আপনার না।</string>
+    <string name="srv_seat_moved_crew">সিটটা অন্য crew-তে সরে গেছে। আপনার সিট আবার দেখুন।</string>
+    <string name="srv_seat_already_out">সিটটা আগেই crew থেকে বাদ।</string>
+    <string name="srv_seat_crew_full_admin_only">Crew-টা ভরে গেছে আর run ঠিক হয়ে গেছে। এখন বের হলে 14 জনের দুই সপ্তাহ নষ্ট হবে, তাই এটা শুধু অ্যাডমিন করতে পারেন।</string>
+    <string name="srv_seat_phone_unknown">এই ফোনের আইডি পাওয়া যাচ্ছে না, তাই এটা দিয়ে সিট নেওয়া যাবে না।</string>
+    <string name="srv_seat_same_phone">এই crew-তে এই ফোনের আগেই একটা সিট আছে। এক crew-তে এক ফোনে একটাই অ্যাপ।</string>
+    <string name="srv_seat_app_moved_refresh">অ্যাপটা অন্য crew-তে সরে গেছে। রিফ্রেশ করে আবার চেষ্টা করুন।</string>
+    <string name="srv_seat_app_left_crew">অ্যাপটা আর crew-তে নেই।</string>
+    <string name="srv_seat_waiting_on_answers">এটা মেম্বারদের উত্তরের অপেক্ষায় আছে। বরং বলুন ইনস্টল হয়েছে কি না।</string>
+    <string name="srv_seat_app_not_in_crew">অ্যাপটা crew-তে নেই।</string>
+    <string name="srv_seat_live_app_feedback">অ্যাপটা Play-তে লাইভ, আর crew হলো Play-এর closed test পার হওয়ার জন্য। এটার জন্য বরং ফিডব্যাক নিন।</string>
+    <string name="srv_seat_app_already_in_crew">অ্যাপটা আগে থেকেই একটা crew-তে আছে। এক অ্যাপ এক সময়ে এক crew-তেই থাকে, না হলে একই দুই সপ্তাহ দুবার টেস্ট হয়ে একবার কাউন্ট হয়।</string>
+    <string name="srv_seat_app_in_crew_other_account">অ্যাপটা অন্য অ্যাকাউন্টে আগে থেকেই একটা crew-তে আছে। আপনার হলে সাপোর্টে লিখুন।</string>
+    <string name="srv_seat_app_public_feedback">অ্যাপটা Play-তে আগেই পাবলিক, আর crew হলো Play-এর closed test পার হওয়ার জন্য। এটার জন্য বরং ফিডব্যাক নিন।</string>
+    <string name="srv_seat_appeal_waiting">আপনি %1$s আবার %2$s-এ ফেরত চেয়েছেন। টিম উত্তর দিলে নতুন সিট নিতে পারবেন।</string>
+    <string name="srv_seat_appeal_waiting_unnamed">আপনি আপনার অ্যাপ তার crew-তে ফেরত চেয়েছেন। টিম উত্তর দিলে নতুন সিট নিতে পারবেন।</string>
+    <string name="srv_seat_appeal_waiting_unnamed_app">আপনি আপনার অ্যাপ %1$s-এ ফেরত চেয়েছেন। টিম উত্তর দিলে নতুন সিট নিতে পারবেন।</string>
+    <string name="srv_seat_appeal_waiting_unnamed_crew">আপনি %1$s আবার তার crew-তে ফেরত চেয়েছেন। টিম উত্তর দিলে নতুন সিট নিতে পারবেন।</string>
+    <string name="srv_seat_appeal_app_moved">অ্যাপটা অন্য অ্যাকাউন্টে চলে গেছে, তাই %1$s-এ ফিরতে পারবে না।</string>
+    <string name="srv_seat_appeal_app_elsewhere">অ্যাপটা এখন %1$s-এ আছে, তাই %2$s-এ ফিরতে পারবে না।</string>
+    <string name="srv_seat_appeal_app_elsewhere_unnamed">অ্যাপটা এখন অন্য crew-তে আছে, তাই %1$s-এ ফিরতে পারবে না।</string>
+    <plurals name="srv_seat_short_tix">
+        <item quantity="one">একটা সিটের দাম %1$d tix, আপনার আছে %2$d। আরও tix পেতে Circle-এ কারও অ্যাপ রিভিউ করুন।</item>
+        <item quantity="other">একটা সিটের দাম %1$d tix, আপনার আছে %2$d। আরও tix পেতে Circle-এ কারও অ্যাপ রিভিউ করুন।</item>
+    </plurals>
+    <string name="srv_seat_not_visible">Play এখনো আমাদের টেস্টার গ্রুপকে অ্যাপটা দেখাচ্ছে না। আপনার closed track-এর টেস্টার হিসেবে %1$s যোগ করে একটা রিলিজ রোলআউট করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="srv_seat_already_waiting">%1$s-এ আপনার একটা অ্যাপ আগেই অপেক্ষায় আছে। ওই crew ভরলে পরের সিট নিন।</string>
+    <string name="srv_seat_already_waiting_unnamed">একটা crew-তে আপনার অ্যাপ আগেই অপেক্ষায় আছে। ওই crew ভরলে পরের সিট নিন।</string>
+
+    <!-- ===== Why an app was taken out of a crew: a short line on the owner's card. ===== -->
+    <string name="srv_seat_out_missed_days">%1$d আর %2$d নম্বর দিন মিস হয়েছে।</string>
+    <string name="srv_seat_out_two_reports">দুজন মেম্বার ইনস্টল করতে পারেননি।</string>
+    <string name="srv_seat_out_not_checked">Play চেক করার আগেই crew শুরু হয়ে গেছে।</string>
+    <string name="srv_seat_out_app_deleted">অ্যাপ ডিলিট করা হয়েছে</string>
+    <string name="srv_seat_out_crew_cancelled">Crew বাতিল হয়েছে</string>
+    <string name="srv_seat_out_handed">TestTrack টিম অন্য অ্যাকাউন্টে সরিয়েছে</string>
+
+    <!-- ===== Tix, the app's own credit. The word stays "tix". ===== -->
+    <plurals name="srv_tix_not_enough">
+        <item quantity="one">এতে লাগে %1$d tix, আপনার আছে %2$d।</item>
+        <item quantity="other">এতে লাগে %1$d tix, আপনার আছে %2$d।</item>
+    </plurals>
+
+    <!-- ===== Sending a picture. ===== -->
+    <string name="srv_upload_too_large">ছবিটা অনেক বড়।</string>
+    <string name="srv_upload_icon_unreadable">ছবিটা ব্যবহার করা যায়নি। অন্য একটা দিয়ে চেষ্টা করুন।</string>
+    <string name="srv_upload_photo_unreadable">ছবিটা ব্যবহার করা যায়নি। অন্য একটা দিয়ে চেষ্টা করুন।</string>
+    <string name="srv_upload_image_on_another_review">এই ছবি আরেকটা রিভিউতে আগেই যুক্ত আছে।</string>
+    <string name="srv_upload_unreadable_picture">ছবিটা পড়া যায়নি। JPEG, PNG বা WebP পাঠান।</string>
+    <string name="srv_upload_review_not_yours">রিভিউয়ের ছবি দিতে পারেন শুধু রিভিউয়ার, বা যে মালিক রিভিউটা চেক করছেন।</string>
+    <string name="srv_upload_unknown_kind">এই ধরনের ছবি আমরা রাখি না।</string>
+    <string name="srv_upload_wrong_format">JPEG, PNG বা WebP ছবি পাঠান।</string>
+    <string name="srv_upload_empty">ছবিটা ফাঁকা।</string>
+    <string name="srv_upload_storage_full">এখন নতুন ছবি রাখা যাচ্ছে না। আপনারটা পরে আবার পাঠানো হবে।</string>
+    <string name="srv_upload_id_taken">ছবির আইডিটা আগে থেকেই ব্যবহার হচ্ছে। নতুন আইডি দিয়ে পাঠান।</string>
+    <string name="srv_upload_too_many_waiting">আপনার অনেক ছবি অপেক্ষায় আছে। আরও পাঠানোর আগে ওগুলোর কাজ শেষ করুন।</string>
+    <string name="srv_upload_daily_limit">আজ অনেক ছবি পাঠিয়েছেন। কাল আবার চেষ্টা করুন।</string>
+    <string name="srv_upload_say_which_app">ছবিটা কোন অ্যাপের, জানান।</string>
+    <string name="srv_upload_crew_ended">Crew-টা শেষ হয়েছে বেশ আগে, তাই আর ছবি নেয় না।</string>
+    <string name="srv_upload_not_arrived">ছবিটা আমাদের কাছে পৌঁছায়নি। আবার পাঠান।</string>
+    <string name="srv_upload_choose_own">নিজের পাঠানো ছবি বেছে নিন।</string>
+    <string name="srv_upload_other_purpose">ছবিটা অন্য কিছুর জন্য পাঠানো হয়েছিল।</string>
+    <string name="srv_upload_other_crew">ছবিটা অন্য crew-তে তোলা।</string>
+    <string name="srv_upload_no_file">এমন কোনো ফাইল নেই।</string>
+    <string name="srv_upload_file_gone">ফাইলটা আর ডিস্কে নেই।</string>
+    <string name="srv_upload_file_not_yours">ফাইলটা দেখার অনুমতি আপনার নেই।</string>
+    <string name="srv_upload_members_only_see">শুধু crew-এর মেম্বাররাই এর ছবি দেখেন।</string>
+    <string name="srv_upload_pictures_gone">Crew-টা শেষ হয়েছে বেশ আগে, তাই এর ছবিগুলো আর নেই।</string>
+    <string name="srv_upload_night_no_picture">ওই রাতে ছবি যোগ করা যায় না।</string>
+    <string name="srv_upload_open_app_first">আগে অ্যাপটা খুলুন। ভিজিটের সাথে ছবি যায়।</string>
+    <string name="srv_upload_picture_already_attached">ছবিটা আগেই অন্য কিছুর সাথে যুক্ত।</string>
+
+    <!-- ===== Volunteering in a crew. ===== -->
+    <string name="srv_volunteer_phone_unknown">এই ফোনের আইডি পাওয়া যাচ্ছে না, তাই volunteer হওয়া যাবে না।</string>
+    <string name="srv_volunteer_not_started">Crew-টা এখনো শুরু হয়নি। প্রথম রাত শুরু হলে volunteer-রা জয়েন করেন।</string>
+    <string name="srv_volunteer_too_late">Crew-টার শেষ রাত চলছে, তাই জয়েন করার সময় আর নেই।</string>
+    <string name="srv_volunteer_has_seat">এই crew-তে আপনার নিজের অ্যাপের সিট আছে, তাই এখানে volunteer হতে পারবেন না।</string>
+    <string name="srv_volunteer_same_phone">এই crew-তে এই ফোনের আগেই একটা জায়গা আছে। এক crew-তে এক ফোনে একটাই।</string>
+    <string name="srv_volunteer_no_room">Crew-টাতে এখন কোনো খালি জায়গা নেই।</string>
+    <string name="srv_volunteer_no_place">এমন কোনো volunteer জায়গা নেই।</string>
+    <string name="srv_volunteer_not_active">আপনি আর এই crew-তে volunteer না।</string>
+    <string name="srv_volunteer_just_joined_this">আপনি বা এই ফোন এইমাত্র এই crew-তে volunteer হিসেবে জয়েন করেছে।</string>
+    <string name="srv_volunteer_just_joined_another">আপনি বা এই ফোন এইমাত্র অন্য একটা crew-তে volunteer হিসেবে জয়েন করেছে।</string>
+    <string name="srv_volunteer_already_in_crew">এই crew-তে আপনি আগে থেকেই volunteer।</string>
+    <string name="srv_volunteer_gone_left">আপনি এই crew ছেড়ে গেছেন, তাই আর volunteer হতে পারবেন না।</string>
+    <string name="srv_volunteer_gone_out">আপনি এই crew থেকে বাদ পড়েছিলেন, তাই আর volunteer হতে পারবেন না।</string>
+    <string name="srv_volunteer_gone_released">এই crew-তে আপনার জায়গা বন্ধ হয়ে গেছে, তাই আবার নেওয়া যাবে না।</string>
+    <string name="srv_volunteer_gone_removed">টিম আপনাকে এই crew থেকে বাদ দিয়েছে, তাই আর ফিরতে পারবেন না।</string>
+    <string name="srv_volunteer_gone_done">এই crew-তে আপনি আগেই volunteer ছিলেন।</string>
+    <string name="srv_volunteer_already_other">আপনি %1$s-এ আগে থেকেই volunteer। আগে ওই crew শেষ করুন বা ছাড়ুন।</string>
+    <string name="srv_volunteer_already_other_unnamed">আপনি অন্য একটা crew-তে আগে থেকেই volunteer। আগে ওই crew শেষ করুন বা ছাড়ুন।</string>
+    <string name="srv_volunteer_already_one_unnamed">আপনি একটা crew-তে আগে থেকেই volunteer। আগে ওই crew শেষ করুন বা ছাড়ুন।</string>
+    <plurals name="srv_volunteer_account_full">
+        <item quantity="one">একসাথে %1$dটা crew-তে volunteer হওয়া যায়। আগে একটা শেষ করুন বা ছাড়ুন।</item>
+        <item quantity="other">একসাথে %1$dটা crew-তে volunteer হওয়া যায়। আগে একটা শেষ করুন বা ছাড়ুন।</item>
+    </plurals>
+    <plurals name="srv_volunteer_phone_full">
+        <item quantity="one">এই ফোন থেকে আগেই %1$dটা crew-তে volunteer হওয়া আছে। আগে একটা শেষ করুন বা ছাড়ুন।</item>
+        <item quantity="other">এই ফোন থেকে আগেই %1$dটা crew-তে volunteer হওয়া আছে। আগে একটা শেষ করুন বা ছাড়ুন।</item>
+    </plurals>
+
+    <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
+    <string name="srv_volunteer_end_app_back">একটা অ্যাপ run-এ ফিরে এসেছে।</string>
+    <string name="srv_volunteer_end_missed_night">%1$d নম্বর রাত মিস হয়েছে।</string>
+</resources>

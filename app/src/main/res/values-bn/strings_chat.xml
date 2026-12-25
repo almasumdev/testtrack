@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The crew chat page. -->
+    <string name="chat_page_title">%1$s চ্যাট</string>
+    <string name="chat_page_crew">Crew</string>
+    <string name="chat_page_muted">মিউট করা</string>
+    <string name="chat_page_removed_title">আপনি আর এই crew-তে নেই</string>
+    <string name="chat_page_removed_line">এর চ্যাট আপনার জন্য বন্ধ।</string>
+    <string name="chat_page_failed">চ্যাট লোড হয়নি</string>
+
+    <!-- In place of the typing box. -->
+    <string name="chat_closed_removed">এই চ্যাট আপনার জন্য বন্ধ।</string>
+    <string name="chat_closed_gone">Crew-এর তথ্যের সাথে এই চ্যাটও মুছে গেছে।</string>
+    <string name="chat_closed_out">আপনার অ্যাপ এই run থেকে বাদ, তাই চ্যাট পড়তে পারবেন কিন্তু লিখতে পারবেন না।</string>
+    <string name="chat_paused">টিম এই চ্যাটে আপনার মেসেজ আপাতত বন্ধ রেখেছে।</string>
+    <string name="chat_closed_ended">%1$s শেষ হয়ে গেছে, তাই এই চ্যাট শুধু পড়া যাবে।</string>
+    <string name="chat_closed_goes">%1$s তারিখে crew-এর তথ্যের সাথে এটাও মুছে যাবে।</string>
+
+    <!-- The line under a member's name on their profile. -->
+    <string name="chat_member_crew_finished">Crew শেষ হয়ে গেছে</string>
+    <string name="chat_member_waiting">Run শুরুর অপেক্ষায়</string>
+    <string name="chat_member_done">আজ রাতে শেষ</string>
+    <string name="chat_member_opened">আজ রাতে %1$d/%2$d খুলেছেন</string>
+
+    <plurals name="chat_delete_title">
+        <item quantity="one">মেসেজটা ডিলিট করবেন?</item>
+        <item quantity="other">%1$dটা মেসেজ ডিলিট করবেন?</item>
+    </plurals>
+    <plurals name="chat_delete_body">
+        <item quantity="one">%1$s-এর সবার কাছ থেকে মুছে যাবে। তবে আজকের মেসেজ লিমিটে এটা ধরা হবে।</item>
+        <item quantity="other">%1$s-এর সবার কাছ থেকে মুছে যাবে। তবে আজকের মেসেজ লিমিটে এগুলো ধরা হবে।</item>
+    </plurals>
+    <plurals name="chat_delete_keep">
+        <item quantity="one">থাক</item>
+        <item quantity="other">থাক</item>
+    </plurals>
+    <string name="chat_delete">ডিলিট</string>
+
+    <string name="chat_you">আপনি</string>
+    <string name="chat_bot_name">Crew বট</string>
+    <string name="chat_someone">কেউ একজন</string>
+    <string name="chat_mention_someone">কেউ</string>
+    <string name="chat_mention_app">একটা অ্যাপ</string>
+    <string name="chat_quote_picture">ছবি</string>
+
+    <!-- A message. -->
+    <string name="chat_message_deleted">মেসেজ ডিলিট করা হয়েছে</string>
+    <string name="chat_you_blocked">আপনি এই মেম্বারকে ব্লক করেছেন।</string>
+    <string name="chat_message_hidden">মেসেজ লুকানো।</string>
+    <string name="chat_message_held">আটকে রাখা হয়েছে, টিম চেক করবে।</string>
+    <string name="chat_team_badge">TestTrack টিম</string>
+    <string name="chat_volunteer_tag">Volunteer</string>
+    <string name="chat_go_to_message">মেসেজে যান</string>
+    <string name="chat_select">সিলেক্ট করুন</string>
+    <string name="chat_unselect">সিলেক্ট বাতিল করুন</string>
+    <string name="chat_see_who">ইনি কে দেখুন</string>
+    <string name="chat_open_picture">ছবিটা খুলুন</string>
+    <string name="chat_show_time">সময় দেখুন</string>
+
+    <!-- Under your own message. -->
+    <string name="chat_not_sent">যায়নি। আবার পাঠাতে ট্যাপ করুন</string>
+    <string name="chat_send_queued">অনলাইনে ফিরলে যাবে</string>
+    <string name="chat_sending">পাঠানো হচ্ছে</string>
+    <string name="chat_sent">পাঠানো হয়েছে</string>
+
+    <!-- A chat nobody has written in. -->
+    <string name="chat_empty_title">এখনো কোনো মেসেজ নেই</string>
+    <string name="chat_empty_write">আপনার crew-কে হাই বলুন।</string>
+    <string name="chat_empty_read">এই চ্যাটে কেউ কিছু লেখেননি।</string>
+
+    <!-- Over the thread. -->
+    <plurals name="chat_new_count">
+        <item quantity="one">%1$dটা নতুন</item>
+        <item quantity="other">%1$dটা নতুন</item>
+    </plurals>
+    <string name="chat_offline">অফলাইন, সেভ করা মেসেজ দেখাচ্ছে</string>
+    <string name="chat_go_newest">সবচেয়ে নতুন মেসেজে যান</string>
+    <string name="chat_finding">মেসেজ খোঁজা হচ্ছে</string>
+    <string name="chat_gone_message">ওই মেসেজটা আর নেই।</string>
+
+    <!-- A picture in a message. -->
+    <string name="chat_picture_waiting">পাঠানোর অপেক্ষায়</string>
+    <string name="chat_picture_yours">আপনার ছবি</string>
+    <string name="chat_picture_theirs">একটা ছবি</string>
+    <string name="chat_picture_load_failed">লোড হয়নি</string>
+    <string name="chat_picture_expired">ছবির মেয়াদ শেষ</string>
+    <string name="chat_picture_gone_hours">%1$d ঘ. পর মুছবে</string>
+    <string name="chat_picture_gone_minutes">%1$d মি. পর মুছবে</string>
+
+    <!-- The typing box. -->
+    <string name="chat_replying_to">%1$s-কে রিপ্লাই</string>
+    <string name="chat_stop_replying">রিপ্লাই বাতিল</string>
+    <string name="chat_field_hint">%1$s-এ মেসেজ দিন</string>
+    <string name="chat_field_none_left">আজকের মেসেজ শেষ</string>
+    <plurals name="chat_field_left">
+        <item quantity="one">%1$d বাকি</item>
+        <item quantity="other">%1$d বাকি</item>
+    </plurals>
+    <plurals name="chat_field_left_spoken">
+        <item quantity="one">আজ আর %1$dটা মেসেজ বাকি</item>
+        <item quantity="other">আজ আর %1$dটা মেসেজ বাকি</item>
+    </plurals>
+    <string name="chat_mention_button">কাউকে মেনশন করুন</string>
+    <string name="chat_mention_row">%1$s-কে মেনশন করুন</string>
+    <string name="chat_send">পাঠান</string>
+
+    <!-- Why what is written cannot be sent. -->
+    <string name="chat_draft_link">এখানে লিংক পাঠানো যায় না। লিংক সরিয়ে পাঠান। কোনো অ্যাপ দেখাতে @ লিখে সেটা বেছে নিন।</string>
+    <string name="chat_draft_link_caption">এখানে লিংক পাঠানো যায় না। লিংক সরিয়ে পাঠান।</string>
+    <plurals name="chat_draft_too_long">
+        <item quantity="one">%1$d অক্ষরের বেশি হয়ে গেছে। ছোট করে পাঠান।</item>
+        <item quantity="other">%1$d অক্ষরের বেশি হয়ে গেছে। ছোট করে পাঠান।</item>
+    </plurals>
+    <plurals name="chat_draft_mentions">
+        <item quantity="one">এক মেসেজে সর্বোচ্চ %1$dটা মেনশন দেওয়া যায়, মেম্বার বা অ্যাপ।</item>
+        <item quantity="other">এক মেসেজে সর্বোচ্চ %1$dটা মেনশন দেওয়া যায়, মেম্বার বা অ্যাপ।</item>
+    </plurals>
+
+    <!-- The picture button. -->
+    <string name="chat_send_picture">ছবি পাঠান</string>
+    <string name="chat_no_pictures_button">আজকের ছবি শেষ</string>
+    <string name="chat_still_loading">চ্যাট এখনো লোড হচ্ছে। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="chat_tip_no_messages">আজকের মেসেজ শেষ। রাত 12টার পর আবার পাবেন।</string>
+    <plurals name="chat_tip_no_pictures">
+        <item quantity="one">আজকের ছবি শেষ। রাত 12টার পর আরও %1$dটা পাবেন।</item>
+        <item quantity="other">আজকের ছবি শেষ। রাত 12টার পর আরও %1$dটা পাবেন।</item>
+    </plurals>
+
+    <!-- A message or picture that did not send. -->
+    <string name="chat_fault_no_pictures">আজকের ছবি শেষ।</string>
+    <string name="chat_fault_no_messages">আজকের মেসেজ শেষ।</string>
+    <string name="chat_fault_no_links">এখানে লিংক পাঠানো যায় না।</string>
+    <string name="chat_fault_not_in_crew">আপনি আর এই crew-তে নেই।</string>
+    <string name="chat_fault_picture_lost">ছবিটা আর এই ফোনে নেই। আবার পাঠান।</string>
+    <string name="chat_fault_rules_declined">মেসেজ পাঠাতে চ্যাটের নিয়মে রাজি হোন।</string>
+    <string name="chat_send_out">আপনার অ্যাপ এই run থেকে বাদ, তাই লিখতে পারবেন না।</string>
+    <string name="chat_send_closed">এখন এই চ্যাটে লিখতে পারবেন না।</string>
+    <string name="chat_send_fix_caption">আগে ক্যাপশন ঠিক করুন।</string>
+
+    <!-- The Chat button. -->
+    <string name="chat_entry">চ্যাট</string>
+    <string name="chat_entry_read_only">চ্যাট, শুধু পড়া যাবে</string>
+    <plurals name="chat_entry_unread">
+        <item quantity="one">চ্যাট, %1$dটা না পড়া</item>
+        <item quantity="other">চ্যাট, %1$dটা না পড়া</item>
+    </plurals>
+    <string name="chat_tile_open">চ্যাট খুলুন</string>
+    <plurals name="chat_tile_open_unread">
+        <item quantity="one">চ্যাট খুলুন, %1$dটা না পড়া</item>
+        <item quantity="other">চ্যাট খুলুন, %1$dটা না পড়া</item>
+    </plurals>
+    <plurals name="chat_tile_open_muted">
+        <item quantity="one">চ্যাট খুলুন, মিউট করা, %1$dটা না পড়া</item>
+        <item quantity="other">চ্যাট খুলুন, মিউট করা, %1$dটা না পড়া</item>
+    </plurals>
+
+    <!-- The chat's menu. -->
+    <string name="chat_menu_options">চ্যাট অপশন</string>
+    <string name="chat_menu_mute">চ্যাট মিউট করুন</string>
+    <string name="chat_menu_unmute">চ্যাট আনমিউট করুন</string>
+    <string name="chat_menu_mute_hint">মেনশন করলে তবুও জানবেন</string>
+    <string name="chat_menu_members">মেম্বার</string>
+
+    <plurals name="chat_picked">
+        <item quantity="one">%1$dটা সিলেক্ট করা</item>
+        <item quantity="other">%1$dটা সিলেক্ট করা</item>
+    </plurals>
+    <string name="chat_reply">রিপ্লাই</string>
+
+    <!-- Reporting a message or a member. -->
+    <string name="chat_report_title_person">%1$s-কে রিপোর্ট করুন</string>
+    <string name="chat_report_title_message">এই মেসেজ রিপোর্ট করুন</string>
+    <string name="chat_report_body">টিম প্রতিটা রিপোর্ট পড়ে, সাধারণত এক দিনের মধ্যে। কে রিপোর্ট করেছেন, ওই মেম্বারকে জানানো হয় না।</string>
+    <string name="chat_report">রিপোর্ট</string>
+    <string name="chat_report_note_required">কী হয়েছিল</string>
+    <string name="chat_report_note_optional">নোট লিখুন (অপশনাল)</string>
+    <string name="chat_report_block_too">%1$s-কে ব্লকও করুন</string>
+    <string name="chat_report_reason_spam">স্প্যাম বা বিজ্ঞাপন</string>
+    <string name="chat_report_reason_abuse">খারাপ ভাষা, বুলিং বা ঘৃণা</string>
+    <string name="chat_report_reason_sexual">যৌন বা সহিংস কনটেন্ট</string>
+    <string name="chat_report_reason_private">কারও ব্যক্তিগত তথ্য শেয়ার করেছে</string>
+    <string name="chat_report_reason_scam">স্ক্যাম, বা ঠকিয়ে tix নেওয়ার চেষ্টা</string>
+    <string name="chat_report_thanks">ধন্যবাদ। টিম দেখবে।</string>
+    <string name="chat_report_not_blocked">রিপোর্ট পেয়েছি। তবে ব্লক করা যায়নি, আবার চেষ্টা করুন।</string>
+
+    <!-- Blocking a member. -->
+    <string name="chat_block_title">%1$s-কে ব্লক করবেন?</string>
+    <string name="chat_block_body">কোনো crew চ্যাটে তার মেসেজ আর দেখবেন না, তার মেনশনও আপনার কাছে আসবে না। তাকে জানানো হয় না। \"আপনি\" ট্যাব থেকে আনব্লক করতে পারবেন।</string>
+    <string name="chat_block">ব্লক করুন</string>
+
+    <!-- The chat rules. -->
+    <string name="chat_rules_title">চ্যাটের নিয়ম</string>
+    <string name="chat_rules_note">টিম মেসেজ মুছে দিতে পারে, আর মেম্বারের চ্যাট বন্ধও করতে পারে।</string>
+    <string name="chat_rules_agree">রাজি আছি</string>
+    <string name="chat_rules_not_now">এখন থাক</string>
+    <string name="chat_rules_full">পুরো নিয়ম পড়ুন</string>
+    <string name="chat_rules_kind">ভদ্র থাকুন। গালি, বুলিং বা ঘৃণা চলবে না।</string>
+    <string name="chat_rules_testing">টেস্টিং নিয়েই কথা বলুন। স্প্যাম বা বিজ্ঞাপন চলবে না।</string>
+    <string name="chat_rules_content">যৌন বা সহিংস কনটেন্ট দেওয়া যাবে না।</string>
+    <string name="chat_rules_private">কারও ব্যক্তিগত তথ্য শেয়ার করবেন না।</string>
+    <string name="chat_rules_report">এই নিয়ম ভাঙে এমন কিছু দেখলে রিপোর্ট করুন।</string>
+
+    <!-- The Blocked members page. -->
+    <string name="chat_blocked_title">ব্লক করা মেম্বার</string>
+    <string name="chat_blocked_failed">ব্লক করা মেম্বার লোড হয়নি</string>
+    <string name="chat_blocked_loading">ব্লক করা মেম্বার লোড হচ্ছে</string>
+    <string name="chat_blocked_empty">আপনি কাউকে ব্লক করেননি।</string>
+    <string name="chat_blocked_empty_line">Crew চ্যাটে যাকে ব্লক করবেন তিনি এখানে থাকবেন, এখান থেকেই আনব্লক করতে পারবেন।</string>
+    <string name="chat_blocked_since">ব্লক করেছেন %1$s</string>
+    <string name="chat_blocked_member">একজন মেম্বার</string>
+    <string name="chat_unblock">আনব্লক</string>
+
+    <!-- The picture editor. -->
+    <string name="chat_editor_crop_turn">ক্রপ ও ঘোরানো</string>
+    <string name="chat_editor_draw">আঁকুন</string>
+    <string name="chat_editor_add_words">লেখা যোগ করুন</string>
+    <string name="chat_hide_details">তথ্য ঢাকুন</string>
+    <string name="chat_editor_undo">আনডু</string>
+    <string name="chat_editor_done">ঠিক আছে</string>
+    <string name="chat_editor_done_drawing">আঁকা শেষ</string>
+    <string name="chat_editor_done_hiding">ঢাকা শেষ</string>
+    <string name="chat_editor_cancel_crop">ক্রপ বাতিল</string>
+    <string name="chat_editor_done_crop">ক্রপ শেষ</string>
+    <string name="chat_editor_turn">90 ডিগ্রি ঘোরান</string>
+    <string name="chat_editor_crop_free">ফ্রি</string>
+    <string name="chat_editor_pick_colour">এই রং নিন</string>
+    <string name="chat_editor_caption_hint">ক্যাপশন লিখুন...</string>
+    <string name="chat_editor_not_ready">ছবিটা রেডি করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="chat_editor_unreadable">ছবিটা খোলা যায়নি। আরেকটা দিয়ে দেখুন।</string>
+    <string name="chat_editor_hide_help">নাম, ইমেইল আর ছবির ওপর বক্স টানুন। জুম করতে পিঞ্চ করুন।</string>
+    <string name="chat_editor_hidden_none">এখনো কিছু ঢাকা হয়নি</string>
+    <plurals name="chat_editor_hidden">
+        <item quantity="one">%1$dটা জায়গা ঢাকা</item>
+        <item quantity="other">%1$dটা জায়গা ঢাকা</item>
+    </plurals>
+
+    <!-- Cropping a profile photo. -->
+    <string name="chat_crop_title">সরিয়ে আর পিঞ্চ করে বসান</string>
+    <string name="chat_crop_failed">ছবিটা খোলা যায়নি। অন্য একটা বেছে নিন।</string>
+    <string name="chat_crop_circle">আপনার ছবি গোল আকারে দেখাবে।</string>
+    <string name="chat_crop_use">এই ছবি দিন</string>
+
+    <!-- A picture opened full screen. -->
+    <string name="chat_viewer_from">%1$s-এর ছবি</string>
+    <string name="chat_viewer_picture">ছবিটা</string>
+    <string name="chat_viewer_load_failed">ছবিটা লোড হয়নি</string>
+
+    <string name="chat_clear_search">সার্চ মুছুন</string>
+
+    <!-- The box for a review screenshot. -->
+    <string name="chat_proof_capture">Play-তে ছবি তুলুন</string>
+    <string name="chat_proof_none">এখনো স্ক্রিনশট নেই</string>
+    <string name="chat_proof_take">Google Play থেকে তুলুন</string>
+    <string name="chat_proof_play_hint">ওপরে ক্যামেরা বাটনসহ Play খুলবে</string>
+    <string name="chat_proof_gallery">গ্যালারি থেকে নিন</string>
+    <string name="chat_proof_yours">আপনার রিভিউ স্ক্রিনশট</string>
+    <string name="chat_open_screenshot">স্ক্রিনশট খুলুন</string>
+    <string name="chat_proof_remove">স্ক্রিনশট সরান</string>
+    <string name="chat_proof_gallery_chip">গ্যালারি</string>
+    <string name="chat_proof_replace">গ্যালারি থেকে বদলান</string>
+    <string name="chat_proof_retake">আবার তুলুন</string>
+    <string name="chat_proof_retake_play">Play-তে আবার তুলুন</string>
+
+    <!-- A review shown as a thread. -->
+    <string name="chat_thread_developer">ডেভেলপার</string>
+    <plurals name="chat_thread_characters">
+        <item quantity="one">%1$d অক্ষর</item>
+        <item quantity="other">%1$d অক্ষর</item>
+    </plurals>
+    <string name="chat_thread_picture_removed">ছবি সরানো হয়েছে</string>
+    <string name="chat_thread_more">এ নিয়ে আরও জানুন</string>
+
+    <!-- Feedback waiting for you. -->
+    <string name="chat_waiting_signin_title">ফিডব্যাক দেখতে সাইন-ইন করুন</string>
+    <string name="chat_waiting_signin_line">আপনার অ্যাপের রিভিউ এখানে আসে।</string>
+    <string name="chat_waiting_signin">সাইন-ইন করুন</string>
+    <string name="chat_waiting_failed">অপেক্ষায় থাকা রিভিউ লোড হয়নি</string>
+    <string name="chat_waiting_empty_title">চেক করার কিছু নেই</string>
+    <string name="chat_waiting_empty_line">আপনার অ্যাপের রিভিউ এখানে দেখাবে।</string>
+    <string name="chat_waiting_ask_feedback">ফিডব্যাক নিন</string>
+    <string name="chat_waiting_heading">আপনার অ্যাপের রিভিউ</string>
+    <string name="chat_waiting_reviewer">একজন রিভিউয়ার</string>
+    <string name="chat_waiting_note_live">%1$s, লাইভ অ্যাপ</string>
+    <string name="chat_waiting_note_test">%1$s, closed test</string>
+    <string name="chat_waiting_note_live_time">%1$s, লাইভ অ্যাপ, %2$s</string>
+    <string name="chat_waiting_note_test_time">%1$s, closed test, %2$s</string>
+    <string name="chat_waiting_for_you">আপনার অপেক্ষায়</string>
+
+    <!-- One review's page. -->
+    <string name="chat_waiting_load_failed">এটা লোড করা যায়নি</string>
+    <string name="chat_waiting_ask_again_title">নতুন স্ক্রিনশট চাইবেন?</string>
+    <string name="chat_waiting_ask_again_body">Play-তে আবার দেখানোর জন্য তিনি %1$s পাবেন। ততক্ষণ %2$s আটকে থাকবে। একবারই চাইতে পারবেন।</string>
+    <plurals name="chat_waiting_hours">
+        <item quantity="one">%1$d ঘণ্টা</item>
+        <item quantity="other">%1$d ঘণ্টা</item>
+    </plurals>
+    <string name="chat_waiting_ask">চেয়ে পাঠান</string>
+    <string name="chat_waiting_accept_title">এখন approve করবেন?</string>
+    <string name="chat_waiting_accept">Approve করে tix দিন</string>
+
+    <!-- Popup lines. -->
+    <string name="chat_snack_offline">TestTrack-এ পৌঁছানো যায়নি। কানেকশন চেক করুন।</string>
+    <string name="chat_snack_picture_unreadable">ছবিটা খোলা যায়নি। আরেকটা দিয়ে দেখুন।</string>
+    <string name="chat_snack_dismiss">সরান</string>
+</resources>

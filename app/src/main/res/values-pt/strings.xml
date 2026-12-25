@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TestTrack</string>
+    <string name="dock_wait">Aguarde</string>
+    <string name="dock_open_it">Abrir o app</string>
+    <string name="dock_next">Próximo app</string>
+    <string name="dock_finish">Concluir</string>
+    <string name="dock_back">Voltar ao TestTrack</string>
+    <string name="dock_play">Retomar</string>
+    <string name="dock_pause">Pausar</string>
+    <string name="dock_cancel_run">Parar testes</string>
+    <string name="dock_counted">Contou</string>
+    <string name="dock_has_sign_in">Tem login</string>
+    <string name="dock_make_smaller">Diminuir</string>
+    <string name="dock_away">Fora do app</string>
+    <string name="dock_come_back">Voltar</string>
+    <string name="dock_come_back_to">Voltar para %1$s</string>
+    <plurals name="crew_missing_installs">
+        <item quantity="one">%1$d app ainda não está no seu celular</item>
+        <item quantity="many">%1$d apps ainda não estão no seu celular</item>
+        <item quantity="other">%1$d apps ainda não estão no seu celular</item>
+    </plurals>
+    <string name="crew_install">Instalar</string>
+    <string name="crew_show_all">Mostrar todos (%1$d)</string>
+    <string name="crew_show_fewer">Mostrar menos</string>
+    <string name="crew_install_to_open_all">Instale %1$d para abrir todos</string>
+    <plurals name="crew_open_all_locked">
+        <item quantity="one">Instale o app para usar o Abrir todos. Não instala? Reporte.</item>
+        <item quantity="many">Instale os apps para usar o Abrir todos. Algum não instala? Reporte.</item>
+        <item quantity="other">Instale os apps para usar o Abrir todos. Algum não instala? Reporte.</item>
+    </plurals>
+    <plurals name="crew_open_all_locked_volunteer">
+        <item quantity="one">Instale o app para usar o Abrir todos. Os outros continuam abrindo um por vez.</item>
+        <item quantity="many">Instale os apps para usar o Abrir todos. Os outros continuam abrindo um por vez.</item>
+        <item quantity="other">Instale os apps para usar o Abrir todos. Os outros continuam abrindo um por vez.</item>
+    </plurals>
+    <string name="crew_install_these">Instale estes</string>
+    <string name="crew_not_installed">%1$d sem instalar</string>
+    <string name="crew_install_from_play">%1$d para instalar pelo Play</string>
+    <string name="volunteer_load_failed">Não deu para carregar as equipes</string>
+    <string name="volunteer_load_failed_body">Verifique sua conexão e tente de novo</string>
+    <string name="volunteer_retry">Tentar de novo</string>
+    <string name="volunteer_none_body">Nenhuma equipe tem vaga livre agora. Volte mais tarde.</string>
+</resources>

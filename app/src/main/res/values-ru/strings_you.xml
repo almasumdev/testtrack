@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_action_sign_in">Войти</string>
+    <string name="you_action_sign_out">Выйти</string>
+    <string name="you_action_not_now">Не сейчас</string>
+    <string name="you_action_send_feedback">Написать нам</string>
+    <string name="you_edit_profile">Изменить профиль</string>
+    <string name="you_rating_question">Нравится TestTrack?</string>
+    <string name="you_invite_title">Пригласить разработчика</string>
+    <string name="you_tab_crew">Команды</string>
+    <string name="you_tab_apps">Приложения</string>
+    <string name="you_tab_you">Профиль</string>
+    <plurals name="you_tab_to_do">
+        <item quantity="one">%1$s, дел: %2$d</item>
+        <item quantity="few">%1$s, дел: %2$d</item>
+        <item quantity="many">%1$s, дел: %2$d</item>
+        <item quantity="other">%1$s, дел: %2$d</item>
+    </plurals>
+    <string name="you_back_again_to_leave">Нажмите «Назад» ещё раз, чтобы выйти из TestTrack.</string>
+
+    <!-- TalkBack name of the plus button and of the menu. -->
+    <string name="you_add_menu_title">Добавить</string>
+    <string name="you_add_menu_open">Открыть меню добавления</string>
+    <string name="you_add_menu_close">Закрыть меню добавления</string>
+    <string name="you_add_feedback">Отзывы</string>
+    <string name="you_add_app">Приложение</string>
+    <string name="you_add_take_seat">Место</string>
+    <string name="you_add_feedback_description">Попросить отзывы</string>
+    <string name="you_add_app_description">Добавить приложение</string>
+    <string name="you_add_take_seat_description">Занять место</string>
+
+    <!-- TalkBack for the robot badge while signed out. -->
+    <string name="you_badge_sign_in">Войти в TestTrack</string>
+    <string name="you_badge_robot">Робот TestTrack</string>
+    <string name="you_badge_level">Уровень %1$d, опыт %2$d из %3$d</string>
+    <string name="you_hud_level">Уровень %1$d</string>
+    <string name="you_hud_filling">%1$s: идёт набор</string>
+    <string name="you_hud_exp_to_level">%1$d XP до уровня %2$d</string>
+    <string name="you_hud_exp">%1$d XP</string>
+    <string name="you_hud_signed_in">Вы вошли</string>
+    <plurals name="you_hud_seats_taken">
+        <item quantity="one">Занято %1$d из %2$d места</item>
+        <item quantity="few">Занято %1$d из %2$d мест</item>
+        <item quantity="many">Занято %1$d из %2$d мест</item>
+        <item quantity="other">Занято %1$d из %2$d мест</item>
+    </plurals>
+    <string name="you_hud_open_you">Открыть профиль</string>
+    <plurals name="you_hud_tix">
+        <item quantity="one">%1$s tix</item>
+        <item quantity="few">%1$s tix</item>
+        <item quantity="many">%1$s tix</item>
+        <item quantity="other">%1$s tix</item>
+    </plurals>
+    <string name="you_hud_tix_loading">Загружаем баланс tix</string>
+
+    <!-- Heading over the member\'s figures. -->
+    <string name="you_record_heading">Ваши результаты</string>
+    <string name="you_record_failed">Результаты не загрузились</string>
+    <string name="you_signed_out_title">Войдите, чтобы увидеть профиль</string>
+    <string name="you_signed_out_body">Баллы, место в рейтинге и все открытые вами приложения будут сохраняться.</string>
+    <string name="you_sign_out_title">Выйти?</string>
+    <string name="you_sign_out_body">Команды, отзывы и tix останутся в аккаунте.</string>
+    <string name="you_member_since">С нами: %1$s</string>
+    <string name="you_local_time">Время: %1$s</string>
+
+    <!-- Shown where the rank number goes, for somebody who has no rank yet. -->
+    <string name="you_record_new">Новичок</string>
+    <string name="you_record_rank">Место</string>
+    <string name="you_record_not_ranked">Пока не в рейтинге</string>
+    <string name="you_record_ranks_later">Рейтинг вернётся в одном из обновлений.</string>
+    <string name="you_record_points">Баллы</string>
+    <plurals name="you_record_apps_opened">
+        <item quantity="one">Приложение открыто</item>
+        <item quantity="few">Приложения открыто</item>
+        <item quantity="many">Приложений открыто</item>
+        <item quantity="other">Приложений открыто</item>
+    </plurals>
+    <plurals name="you_record_reviews_accepted">
+        <item quantity="one">Отзыв принят</item>
+        <item quantity="few">Отзыва принято</item>
+        <item quantity="many">Отзывов принято</item>
+        <item quantity="other">Отзывов принято</item>
+    </plurals>
+    <plurals name="you_record_crews_running">
+        <item quantity="one">Команда в круге</item>
+        <item quantity="few">Команды в круге</item>
+        <item quantity="many">Команд в круге</item>
+        <item quantity="other">Команд в круге</item>
+    </plurals>
+    <string name="you_record_apps_opened_loading">Открыто приложений</string>
+    <string name="you_record_reviews_accepted_loading">Принято отзывов</string>
+    <string name="you_record_crews_running_loading">Команд в круге</string>
+    <string name="you_record_apps_a_night">Приложений в день</string>
+    <string name="you_record_empty">Открывайте приложения в команде или получите принятый отзыв в Circle, и счёт пойдёт.</string>
+    <string name="you_record_loading">Загружаем результаты</string>
+
+    <!-- Field label. -->
+    <string name="you_edit_name">Имя</string>
+    <string name="you_edit_name_example">Саша</string>
+    <string name="you_edit_name_only_spaces">Здесь одни пробелы.</string>
+    <string name="you_edit_name_hint">Видно всем. Подойдёт любое имя.</string>
+    <string name="you_edit_save">Сохранить</string>
+    <string name="you_edit_saving">Сохраняем</string>
+    <string name="you_edit_saving_photo">Сохраняем фото</string>
+    <string name="you_edit_change_photo">Сменить фото</string>
+    <string name="you_edit_add_photo">Добавить фото</string>
+    <string name="you_edit_from_gallery">Из галереи</string>
+    <string name="you_edit_unreachable">Не удалось связаться с TestTrack. Проверьте интернет.</string>
+
+    <!-- Settings on the You page -->
+    <string name="you_settings_testing">Тестирование</string>
+    <string name="you_settings_appearance">Оформление</string>
+    <string name="you_settings_support">Поддержка</string>
+    <string name="you_settings_account">Аккаунт</string>
+    <string name="you_theme_title">Тема</string>
+    <string name="you_theme_system">Системная</string>
+    <string name="you_theme_light">Светлая</string>
+    <string name="you_theme_dark">Тёмная</string>
+    <string name="you_language_title">Язык</string>
+    <string name="you_language_phone">Язык телефона</string>
+    <string name="you_group_title">Группа тестировщиков</string>
+    <string name="you_group_joined_line">Авторы могут добавлять вас в тесты</string>
+    <string name="you_group_join_line">Вступите, чтобы вас добавляли</string>
+    <string name="you_group_joined">Вы в группе</string>
+    <string name="you_group_join">Вступить</string>
+    <string name="you_notifications_title">Уведомления</string>
+    <string name="you_notifications_on_line">Новости команд и напоминания</string>
+    <string name="you_notifications_off_line">Без новостей и напоминаний</string>
+    <string name="you_notifications_on">Вкл.</string>
+    <string name="you_notifications_turn_on">Включить</string>
+    <string name="you_about_row_title">О TestTrack</string>
+    <string name="you_about_row_line">Кто сделал и другие приложения</string>
+    <string name="you_rate_row_line">Поставьте нам 5 звёзд в Google Play</string>
+    <string name="you_rate_row_stars">Поставьте нам [b]★★★★★[/b] в Google Play</string>
+    <string name="you_invite_row_share">Поделитесь с другими разработчиками</string>
+    <string name="you_feedback_row_line">Что сломалось или чего не хватает</string>
+    <string name="you_account_edit_line">Имя и фото</string>
+    <string name="you_account_blocked">Заблокированные</string>
+    <string name="you_account_blocked_line">Кого вы скрыли в чатах команд</string>
+    <string name="you_account_delete">Запросить удаление аккаунта</string>
+    <string name="you_account_delete_line">Что удаляется и что остаётся</string>
+
+    <!-- %1$s is a version name, such as 2.8.3. -->
+    <string name="you_update_version">Версия %1$s</string>
+    <string name="you_update_available">Есть обновление</string>
+    <string name="you_update_new_tag">Новое</string>
+    <string name="you_update_ready">Можно скачать</string>
+    <string name="you_update_downloading">Скачиваем</string>
+    <string name="you_update_restart_to_finish">Перезапустите, чтобы обновиться</string>
+    <string name="you_update_action">Обновить</string>
+    <string name="you_update_restart">Перезапуск</string>
+
+    <!-- About page. -->
+    <string name="you_about_title">О приложении</string>
+    <string name="you_about_line">Открывайте приложения друг друга четырнадцать дней, чтобы пройти закрытое тестирование Play, и меняйте настоящие отзывы на tix.</string>
+    <string name="you_about_maker_role">Мобильный разработчик в EazyVerse Studio</string>
+    <string name="you_about_studio_pitch">Мы проектируем и делаем мобильные приложения для Android и iOS. Среди них и TestTrack, а в Google Play есть и другие. Если у вас есть идея, напишите нам.</string>
+    <string name="you_about_start_project">Обсудить проект</string>
+    <string name="you_about_more_apps">Другие приложения в Google Play</string>
+    <string name="you_about_privacy">Конфиденциальность</string>
+    <string name="you_about_terms">Условия</string>
+
+    <!-- About page -->
+    <string name="you_community_title">Присоединяйтесь</string>
+    <string name="you_community_whatsapp_group">Группа WhatsApp</string>
+    <string name="you_community_whatsapp_channel">Канал WhatsApp</string>
+    <string name="you_community_website">Сайт</string>
+    <string name="you_community_facebook_group">Группа Facebook</string>
+    <string name="you_community_line_ask_code">Спросите участников или почитайте код.</string>
+
+    <!-- Asking for a rating, and after a low star for feedback. -->
+    <string name="you_rating_body">Оцените в Google Play.</string>
+    <string name="you_rating_never">Больше не спрашивать</string>
+    <string name="you_feedback_title">Что можно улучшить?</string>
+    <string name="you_feedback_body">Мы читаем каждое сообщение.</string>
+    <string name="you_mail_chooser">Отправить через</string>
+
+    <!-- %1$s is a number of tix, such as "50 tix", %2$s the link. -->
+    <string name="you_invite_text_reward">Я пользуюсь TestTrack, чтобы проходить закрытые тесты Google Play вместе с другими разработчиками. Вступай по моей ссылке и получи %1$s, когда закончится твоя первая команда: %2$s</string>
+    <string name="you_invite_text_plain">Я пользуюсь TestTrack, чтобы проходить закрытые тесты Google Play вместе с другими разработчиками. Скачать: %1$s</string>
+    <string name="you_invite_link_failed">Ссылка-приглашение не загрузилась. Попробуйте ещё раз.</string>
+
+    <!-- One short line under "Invite a developer". -->
+    <string name="you_invite_row_line">Вы оба получите %1$s</string>
+    <string name="you_invite_term_share">Отправьте ссылку разработчику, которого ещё нет в TestTrack.</string>
+    <plurals name="you_invite_term_join">
+        <item quantity="one">Друг регистрируется на новом телефоне и вступает в первую команду за %1$d день.</item>
+        <item quantity="few">Друг регистрируется на новом телефоне и вступает в первую команду за %1$d дня.</item>
+        <item quantity="many">Друг регистрируется на новом телефоне и вступает в первую команду за %1$d дней.</item>
+        <item quantity="other">Друг регистрируется на новом телефоне и вступает в первую команду за %1$d дней.</item>
+    </plurals>
+    <string name="you_invite_term_pay">Когда эта команда закончит, а его приложение останется в ней, вы оба получите %1$s.</string>
+
+    <!-- Invite a developer -->
+    <string name="you_invites_failed">Приглашения не загрузились</string>
+    <string name="you_invites_share">Поделиться ссылкой</string>
+    <string name="you_invites_people">Кого вы пригласили</string>
+    <string name="you_invites_loading">Загружаем приглашения</string>
+    <string name="you_invites_empty_title">Пока никого</string>
+    <string name="you_invites_empty_body">Когда разработчик зарегистрируется по вашей ссылке, он появится здесь.</string>
+    <string name="you_invites_newest">Показаны 50 последних.</string>
+    <string name="you_invites_terms">Как платят за приглашения</string>
+    <string name="you_invites_earned">Получено за приглашения</string>
+    <string name="you_invites_invited">Приглашено</string>
+    <string name="you_invites_deleted_account">Удалённый аккаунт</string>
+    <string name="you_invites_no_name">Разработчик</string>
+
+    <!-- One line under each invited person\'s name, saying where the invite stands. -->
+    <string name="you_invited_waiting">[b]Ждёт команду[/b]</string>
+    <string name="you_invited_waiting_last_day">[b]Ждёт команду[/b], последний день</string>
+    <plurals name="you_invited_waiting_days">
+        <item quantity="one">[b]Ждёт команду[/b], остался %1$d день</item>
+        <item quantity="few">[b]Ждёт команду[/b], осталось %1$d дня</item>
+        <item quantity="many">[b]Ждёт команду[/b], осталось %1$d дней</item>
+        <item quantity="other">[b]Ждёт команду[/b], осталось %1$d дней</item>
+    </plurals>
+    <string name="you_invited_in_crew">[b]В команде[/b]</string>
+    <string name="you_invited_in_crew_day">[b]В команде[/b], день %1$d из %2$d</string>
+    <string name="you_invited_paid">[b]Выплачено[/b]. Вам: %1$s</string>
+    <string name="you_invited_them_only">[b]Tix достались только другу[/b]</string>
+    <string name="you_invited_not_finished">[b]Команда не дошла до конца[/b]</string>
+    <plurals name="you_invited_expired">
+        <item quantity="one">[b]Срок истёк[/b]. Без команды за %1$d день</item>
+        <item quantity="few">[b]Срок истёк[/b]. Без команды за %1$d дня</item>
+        <item quantity="many">[b]Срок истёк[/b]. Без команды за %1$d дней</item>
+        <item quantity="other">[b]Срок истёк[/b]. Без команды за %1$d дней</item>
+    </plurals>
+    <string name="you_invited_not_counted">[b]Не засчитано[/b]. Tix не начислены</string>
+    <string name="you_invited_gone">[b]Больше не в TestTrack[/b]</string>
+    <string name="you_invited_other">[b]По вашей ссылке[/b]</string>
+
+    <!-- Heading over the list under the top three. -->
+    <string name="you_ranks_standings">Таблица</string>
+    <string name="you_ranks_top">Топ %1$d</string>
+    <string name="you_ranks_you">Вы</string>
+    <string name="you_ranks_not_on_board">Пока не в таблице</string>
+    <string name="you_ranks_jump">Найти</string>
+    <string name="you_ranks_points_unit">б.</string>
+    <plurals name="you_ranks_apps_opened">
+        <item quantity="one">%1$d приложение открыто</item>
+        <item quantity="few">%1$d приложения открыто</item>
+        <item quantity="many">%1$d приложений открыто</item>
+        <item quantity="other">%1$d приложений открыто</item>
+    </plurals>
+    <string name="you_ranks_work_both">%1$s, %2$s</string>
+    <string name="you_ranks_failed">Таблица не загрузилась</string>
+    <string name="you_ranks_empty_title">Пока никто не начал</string>
+    <string name="you_ranks_empty_body">Открывайте приложения в команде или получите принятый отзыв в Circle, и будете здесь первыми.</string>
+    <string name="you_ranks_loading">Загружаем таблицу</string>
+
+    <!-- Under the robot when something did not load. -->
+    <string name="you_offline_body">Проверьте интернет и попробуйте ещё раз.</string>
+    <string name="you_dialog_warning">"Внимание: "</string>
+    <string name="you_dropdown_choose">Выберите</string>
+    <string name="you_more_about">Подробнее</string>
+    <string name="you_password_show">Показать пароль</string>
+    <string name="you_password_hide">Скрыть пароль</string>
+    <plurals name="you_segment_waiting">
+        <item quantity="one">ждёт: %1$d</item>
+        <item quantity="few">ждёт: %1$d</item>
+        <item quantity="many">ждёт: %1$d</item>
+        <item quantity="other">ждёт: %1$d</item>
+    </plurals>
+    <string name="you_segment_new_chat">новое в чате</string>
+    <string name="you_ticket_yours">Ваше</string>
+    <plurals name="you_kit_stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звёзд</item>
+    </plurals>
+</resources>

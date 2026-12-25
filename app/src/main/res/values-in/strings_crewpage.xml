@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cpage_tab_open">Terbuka</string>
+    <string name="cpage_tab_lobby">Lobby</string>
+    <string name="cpage_tab_run">Berjalan</string>
+    <string name="cpage_tab_record">Riwayat</string>
+
+    <!-- One line on a crew's row saying where it stands. Keep short, about 25 characters. -->
+    <string name="cpage_standing_volunteer_out">Kamu sudah keluar</string>
+    <string name="cpage_standing_starts_in">Mulai %1$s lagi</string>
+    <string name="cpage_standing_starts_any_moment">Sebentar lagi mulai</string>
+    <string name="cpage_your_app_is_out">Aplikasi kamu keluar</string>
+    <plurals name="cpage_standing_seats_left">
+        <item quantity="other">sisa %1$d tempat</item>
+    </plurals>
+    <string name="cpage_standing_filling">Terisi %1$d dari %2$d</string>
+    <string name="cpage_standing_nights_done">Hari test kamu selesai</string>
+    <string name="cpage_standing_day">Hari ke-%1$d dari %2$d</string>
+    <plurals name="cpage_standing_finished">
+        <item quantity="other">Selesai setelah %1$d hari</item>
+    </plurals>
+    <string name="cpage_wait_hours_minutes">%1$d jam %2$d mnt</string>
+
+    <!-- Card at the top of a running crew once tonight is finished. -->
+    <string name="cpage_done_title">Hari ini beres</string>
+    <string name="cpage_done_day">Hari ke-%1$d/%2$d</string>
+
+    <!-- Dialog asking a member to send private feedback on Google Play. -->
+    <string name="cpage_feedback_title">Feedback pribadi</string>
+    <string name="cpage_feedback_note">Sekali per aplikasi dalam satu masa test. Hanya tim kami yang melihat screenshot-nya.</string>
+    <string name="cpage_feedback_start">Mulai</string>
+    <string name="cpage_not_now">Nanti saja</string>
+    <string name="cpage_feedback_use_saved">Pakai yang ada</string>
+    <string name="cpage_feedback_step_start">Ketuk Mulai dan izinkan berbagi layar.</string>
+    <string name="cpage_feedback_step_write">Di Play, cari \"Masukan pribadi untuk developer\", ketuk Tulis masukan, lalu tulis feedback kamu.</string>
+    <string name="cpage_feedback_step_camera">Sebelum mengirim, ketuk tombol kamera bulat.</string>
+    <string name="cpage_feedback_hide">Jangan tampilkan lagi</string>
+    <string name="cpage_send">Kirim</string>
+    <string name="cpage_feedback_edit_failed">Screenshot yang diedit belum tersimpan. Coba lagi.</string>
+
+    <!-- Dialog: the owner\'s Update cannot be sent yet. The reason is under the title. -->
+    <string name="cpage_update_blocked_title">Crew belum bisa dikabari</string>
+    <string name="cpage_ok">Oke</string>
+    <string name="cpage_update_not_installed">Install dulu aplikasi kamu dari Google Play di HP ini. Kamu ikut closed test-nya, jadi aplikasinya ada di Play untuk kamu.</string>
+    <string name="cpage_update_sideloaded">Install dulu versi baru dari Google Play di HP ini. Versi dari Android Studio atau file tidak dihitung.</string>
+    <string name="cpage_update_not_newer">Crew sudah punya versi ini. Rilis versi yang lebih baru di Play, install dari Play di HP ini, lalu ketuk Info update.</string>
+    <string name="cpage_update_told">Crew sudah dikabari. Mereka punya 24 jam untuk update.</string>
+    <string name="cpage_feedback_already">Aplikasi ini sudah punya screenshot feedback.</string>
+
+    <!-- Dialog: the owner marks their app as broken for one night, so nobody has to open it. -->
+    <string name="cpage_down_title">Tandai aplikasi kamu down hari ini?</string>
+    <string name="cpage_down_body">Hari ini tidak ada yang wajib membukanya. Kamu kehilangan satu dari 14 hari yang diminta Google. Jatahnya %1$d kali per masa test.</string>
+    <string name="cpage_down_confirm">Tandai down</string>
+    <string name="cpage_down_keep">Tidak jadi</string>
+
+    <!-- Sheet: the owner asks the team to put a removed app back. %1$s is the app\'s name. -->
+    <string name="cpage_appeal_title">Minta %1$s dikembalikan</string>
+    <string name="cpage_appeal_subtitle">Ceritakan ke tim apa yang terjadi di hari yang bolong. Biasanya dijawab dalam sehari.</string>
+    <string name="cpage_appeal_field">Apa yang terjadi</string>
+
+    <!-- The owner\'s card when their app was taken out of a run. The first five are chips, at most 24 characters. -->
+    <string name="cpage_out_again_chip">Keluar lagi</string>
+    <string name="cpage_out_asked_chip">Minta dikembalikan</string>
+    <string name="cpage_out_refused_chip">Tidak dikembalikan</string>
+    <string name="cpage_out_missed_two">Bolong dua hari berturut-turut.</string>
+    <string name="cpage_out_again_title">Aplikasi kamu keluar lagi dari test ini</string>
+    <string name="cpage_out_again_line">Tim sudah pernah mengembalikannya sekali. %1$s Tidak bisa diminta kembali untuk kedua kalinya.</string>
+    <string name="cpage_out_new_crew">Masukkan ke crew baru</string>
+    <string name="cpage_out_title">Aplikasi kamu keluar dari test ini</string>
+    <string name="cpage_out_cannot_ask">Sekarang tidak bisa diminta kembali.</string>
+    <string name="cpage_out_can_ask_line">%1$s Sekarang tidak ada yang membukanya, dan kamu juga tidak perlu membuka apa-apa lagi di sini.</string>
+    <string name="cpage_out_ask">Minta dikembalikan</string>
+    <string name="cpage_out_waiting_title">Tim sedang mengeceknya</string>
+    <string name="cpage_out_waiting_line">Kamu akan dapat notifikasi begitu tim menjawab, biasanya dalam sehari. Sampai saat itu kamu tidak bisa memasukkan aplikasi ke crew baru.</string>
+    <string name="cpage_out_refused_title">Aplikasi kamu tidak masuk lagi</string>
+    <string name="cpage_out_unanswered">Test selesai sebelum tim menjawab.</string>
+    <string name="cpage_out_team_said">Jawaban tim: %1$s</string>
+    <string name="cpage_out_hint">Ada kejadian, misalnya HP rusak? Ceritakan ke tim. Kalau ditolak, kamu bisa memasukkannya ke crew baru.</string>
+    <string name="cpage_out_you_wrote">Kamu menulis: %1$s</string>
+
+    <!-- Read aloud by TalkBack while a crew screen loads. -->
+    <string name="cpage_loading_open">Memuat crew yang masih buka</string>
+    <string name="cpage_loading_tonight">Memuat hari ini</string>
+    <string name="cpage_loading_crews">Memuat crew kamu</string>
+    <string name="cpage_loading_finished">Memuat crew yang sudah selesai</string>
+    <string name="cpage_loading_crew">Memuat crew</string>
+    <string name="cpage_loading_testers">Memuat tester</string>
+    <string name="cpage_your_runs">Test kamu</string>
+
+    <!-- A crew\'s own page. -->
+    <string name="cpage_page_title">Crew</string>
+    <string name="cpage_page_failed">Crew ini tidak bisa dimuat</string>
+    <string name="cpage_page_gone_title">Kamu tidak ada di crew ini</string>
+    <string name="cpage_page_gone_body">Aplikasi kamu sudah dikeluarkan atau dikembalikan, jadi crew ini tidak bisa kamu lihat lagi.</string>
+    <plurals name="cpage_page_members_button">
+        <item quantity="other">%1$d anggota</item>
+    </plurals>
+    <string name="cpage_quote">“%1$s”</string>
+
+    <!-- Dialogs on the crew page. -->
+    <string name="cpage_withdraw_title">Cabut laporan kamu?</string>
+    <string name="cpage_withdraw_body">%1$s masuk lagi ke daftar yang harus kamu test hari ini.</string>
+    <string name="cpage_withdraw_confirm">Cabut</string>
+    <string name="cpage_takeout_title">Keluarkan %1$s?</string>
+    <string name="cpage_takeout_free">Aplikasi ini dimasukkan gratis, jadi tidak ada tix yang kembali. Bisa dimasukkan ke crew lagi kapan saja.</string>
+    <plurals name="cpage_takeout_refund">
+        <item quantity="other">%1$d tix kamu kembali. Aplikasinya bisa dimasukkan ke crew lagi kapan saja.</item>
+    </plurals>
+    <string name="cpage_takeout_confirm">Keluarkan</string>
+    <string name="cpage_takeout_keep">Tetap ikut</string>
+    <string name="cpage_leave_title">Keluar dari %1$s?</string>
+    <string name="cpage_leave_waiting">Kamu tidak bisa jadi volunteer di sini lagi.</string>
+    <plurals name="cpage_leave_keep">
+        <item quantity="other">%1$d tix yang sudah kamu dapat tetap jadi milik kamu.</item>
+    </plurals>
+    <string name="cpage_leave_running">Hari ini tidak dibayar, dan kamu tidak bisa jadi volunteer di sini lagi.</string>
+    <string name="cpage_leave_confirm">Keluar</string>
+    <string name="cpage_leave_stay">Tetap di sini</string>
+    <string name="cpage_timer_title">Tampilkan timer di layar?</string>
+    <plurals name="cpage_timer_body">
+        <item quantity="other">Timer kecil melayang di atas tiap aplikasi beserta akun loginnya, supaya kamu tahu kapan sudah %1$d detik.</item>
+    </plurals>
+    <string name="cpage_timer_allow">Izinkan</string>
+    <string name="cpage_usage_title">Izinkan TestTrack melihat waktunya</string>
+    <string name="cpage_usage_body">Tanpa akses penggunaan, Android tidak memberi tahu berapa lama %1$s dibuka, jadi tidak bisa dihitung.</string>
+    <string name="cpage_usage_open">Buka setelan</string>
+
+    <!-- A tester\'s profile popup. -->
+    <string name="cpage_profile_report">Laporkan</string>
+    <string name="cpage_profile_block">Blokir</string>
+    <string name="cpage_profile_unblock">Buka blokir</string>
+    <string name="cpage_profile_you">Kamu</string>
+    <string name="cpage_profile_volunteer">Volunteer</string>
+    <string name="cpage_profile_out_night">Keluar di hari ke-%1$d</string>
+    <string name="cpage_profile_out">Sudah keluar</string>
+    <string name="cpage_profile_missed">Bolong %1$d</string>
+    <string name="cpage_profile_since_night">Sejak hari ke-%1$d</string>
+    <string name="cpage_profile_night">Hari ke-%1$d</string>
+
+    <!-- The testers page of a crew. -->
+    <string name="cpage_members_title">Tester %1$s</string>
+    <string name="cpage_testers">Tester</string>
+    <string name="cpage_members">Anggota</string>
+    <string name="cpage_volunteers">Volunteer</string>
+    <string name="cpage_cleared_on">Detail dihapus %1$s</string>
+    <string name="cpage_cleared">Detail sudah dihapus</string>
+    <string name="cpage_members_cleared_body">Tester dan screenshot dihapus 3 hari setelah crew berakhir. Hasilnya tetap ada di halaman crew.</string>
+    <string name="cpage_back_to">Kembali ke %1$s</string>
+    <string name="cpage_back_to_crew">Kembali ke crew</string>
+    <string name="cpage_members_refused">Tester tidak ditampilkan di sini</string>
+    <string name="cpage_members_failed">Tester tidak bisa dimuat</string>
+    <string name="cpage_summary_every_night">%1$d dari %2$d membuka %3$s setiap hari</string>
+    <string name="cpage_summary_every_night_your_app">%1$d dari %2$d membuka aplikasi kamu setiap hari</string>
+    <string name="cpage_summary_tonight">%1$d dari %2$d membuka %3$s hari ini</string>
+    <string name="cpage_summary_tonight_your_app">%1$d dari %2$d membuka aplikasi kamu hari ini</string>
+    <string name="cpage_note_pictures_until">Screenshot 3 hari terakhir disimpan sampai %1$s. Ketuk untuk melihat penuh.</string>
+    <string name="cpage_note_pictures">Screenshot 3 hari terakhir. Ketuk untuk melihat penuh.</string>
+    <string name="cpage_note_in_and_left">%1$d masih ikut, %2$d keluar. Minimal %3$d harus terus membukanya setiap hari.</string>
+    <string name="cpage_note_in">%1$d masih ikut. Minimal %2$d harus terus membukanya setiap hari.</string>
+    <string name="cpage_note_volunteer">Ikon tangan menandai volunteer. Mereka tidak punya aplikasi di sini dan tetap dihitung Google seperti anggota.</string>
+
+    <!-- The line under a tester\'s name. One line, about 35 characters. -->
+    <string name="cpage_line_taken_out_day">Dikeluarkan hari ke-%1$d</string>
+    <string name="cpage_line_left_run">Sudah keluar</string>
+    <plurals name="cpage_line_all_days">
+        <item quantity="other">Semua %1$d hari</item>
+    </plurals>
+    <plurals name="cpage_line_of_days">
+        <item quantity="other">%1$d dari %2$d hari</item>
+    </plurals>
+    <string name="cpage_not_joined">Belum gabung</string>
+    <string name="cpage_line_reported">Melaporkannya</string>
+    <string name="cpage_line_opened_at_by_hand">Buka aplikasi kamu %1$s, dipilih manual</string>
+    <string name="cpage_line_opened_by_hand">Buka aplikasi kamu, dipilih manual</string>
+    <string name="cpage_line_opened_at">Buka aplikasi kamu pukul %1$s</string>
+    <string name="cpage_line_opened_tonight">Buka aplikasi kamu hari ini</string>
+    <string name="cpage_line_waiting_long">Screenshot tertunda berjam-jam</string>
+    <string name="cpage_line_on_its_way">Screenshot sedang dikirim</string>
+    <string name="cpage_line_missed_yesterday">Kemarin bolong</string>
+    <string name="cpage_line_not_owed">Hari ini tidak wajib</string>
+    <string name="cpage_line_not_yet">Hari ini belum</string>
+    <string name="cpage_line_with_days">%1$s, %2$s</string>
+
+    <!-- A tester\'s card. -->
+    <string name="cpage_tile_see_who">Lihat siapa ini</string>
+    <string name="cpage_tile_their_day">Hari ke-%1$d untuk dia</string>
+    <string name="cpage_tile_remove">Hapus %1$s</string>
+    <plurals name="cpage_tile_ring">
+        <item quantity="other">%1$s, buka aplikasi kamu %2$d hari</item>
+    </plurals>
+
+    <!-- The reader\'s own app on a running crew. -->
+    <string name="cpage_card_opened_tonight">%1$d/%2$d sudah buka hari ini</string>
+    <string name="cpage_card_not_installed">Belum ada di HP ini</string>
+    <string name="cpage_card_reports">Tulisan anggota, terbaru di atas. Nama penulisnya tidak ditampilkan.</string>
+    <string name="cpage_card_see_testers">Lihat siapa testernya</string>
+    <string name="cpage_card_day">Hari ke-%1$d</string>
+    <string name="cpage_card_keep_counting">Butuh %1$d supaya dihitung</string>
+    <string name="cpage_card_counting_info">Supaya tetap dihitung</string>
+    <string name="cpage_card_google_asks">Google mewajibkan minimal %1$s membuka aplikasi kamu selama %2$s penuh.</string>
+    <plurals name="cpage_count_testers">
+        <item quantity="other">%1$d tester</item>
+    </plurals>
+    <plurals name="cpage_card_google_asks_nights">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+
+    <!-- The grid of squares, one per tester per night. -->
+    <string name="cpage_grid_tap_face">Ketuk wajah untuk lihat orangnya</string>
+    <plurals name="cpage_nights_done">
+        <item quantity="other">%1$d hari selesai</item>
+    </plurals>
+    <string name="cpage_grid_on_track">Aman untuk Google</string>
+    <plurals name="cpage_grid_short_on">
+        <item quantity="other">Kurang di hari ke-%1$s</item>
+    </plurals>
+    <string name="cpage_key_title">Arti kotak-kotaknya</string>
+    <string name="cpage_key_intro_finished">Tiap kotak adalah satu tester di satu hari. Angka di bawah hari menunjukkan berapa yang membukanya.</string>
+    <string name="cpage_key_intro">Tiap kotak adalah satu tester di satu hari. Angka di bawah hari menunjukkan berapa yang dihitung. Google minta %1$d.</string>
+    <string name="cpage_square_picture_kept">Screenshot tersimpan</string>
+    <string name="cpage_square_picture_in">Screenshot masuk</string>
+    <string name="cpage_square_by_hand">Dipilih manual</string>
+    <string name="cpage_square_opened">Dibuka</string>
+    <string name="cpage_square_on_its_way">Sedang dikirim</string>
+    <string name="cpage_square_waiting_long">Tertunda lama</string>
+    <string name="cpage_square_missed">Bolong</string>
+    <string name="cpage_square_not_owed">Tidak wajib</string>
+    <string name="cpage_square_tonight">Hari ini</string>
+    <string name="cpage_square_after_left">Setelah keluar</string>
+    <string name="cpage_square_to_come">Belum tiba</string>
+    <string name="cpage_grid_face_volunteer">%1$s, volunteer</string>
+    <string name="cpage_heard_picture">%1$s, hari ke-%2$d: screenshot masuk</string>
+    <string name="cpage_heard_by_hand">%1$s, hari ke-%2$d: dipilih manual</string>
+    <string name="cpage_heard_opened">%1$s, hari ke-%2$d: dibuka</string>
+    <string name="cpage_heard_on_its_way">%1$s, hari ke-%2$d: sedang dikirim</string>
+    <string name="cpage_heard_waiting_long">%1$s, hari ke-%2$d: tertunda berjam-jam</string>
+    <string name="cpage_heard_missed">%1$s, hari ke-%2$d: bolong</string>
+    <string name="cpage_heard_not_owed">%1$s, hari ke-%2$d: tidak wajib</string>
+    <string name="cpage_heard_tonight">%1$s, hari ke-%2$d: hari ini</string>
+    <string name="cpage_heard_to_come">%1$s, hari ke-%2$d: belum tiba</string>
+    <string name="cpage_heard_not_joined">%1$s, hari ke-%2$d: belum gabung</string>
+
+    <!-- A finished crew: the Record tab and the crew\'s page. -->
+    <plurals name="cpage_record_finished_with">
+        <item quantity="other">Selesai dengan %1$d tester</item>
+    </plurals>
+    <string name="cpage_record_left_on_day">Kamu keluar di hari ke-%1$d</string>
+    <string name="cpage_record_left">Kamu keluar dari test ini</string>
+    <string name="cpage_record_out_day_reason">Dikeluarkan di hari ke-%1$d: %2$s</string>
+    <string name="cpage_record_out_team_reason">Dikeluarkan tim: %1$s</string>
+    <string name="cpage_record_out_team">Dikeluarkan tim</string>
+    <string name="cpage_record_moved_to">Dipindahkan ke %1$s</string>
+    <string name="cpage_record_moved_elsewhere">Dipindahkan ke crew lain</string>
+    <string name="cpage_record_crew_cancelled">Crew dibatalkan</string>
+    <string name="cpage_record_dates_same_month">%1$s sampai %2$s</string>
+    <string name="cpage_record_dates">%1$s sampai %2$s</string>
+    <string name="cpage_record_clear_tonight">Detail dihapus malam ini</string>
+    <plurals name="cpage_record_clear_in">
+        <item quantity="other">Detail dihapus %1$d hari lagi</item>
+    </plurals>
+    <string name="cpage_record_opens_today">Bisa dibuka hari ini</string>
+    <plurals name="cpage_record_opens_in">
+        <item quantity="other">Bisa dibuka %1$s, %2$d hari lagi</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_left">
+        <item quantity="other">%1$d hari, lalu kamu keluar</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_out">
+        <item quantity="other">%1$d hari, lalu dikeluarkan</item>
+    </plurals>
+    <string name="cpage_record_every_night">%1$d tiap hari</string>
+    <string name="cpage_record_taken_out">Dikeluarkan</string>
+    <string name="cpage_record_every_kept">Semua hari penuh</string>
+    <string name="cpage_record_kept_of">%1$d dari %2$d penuh</string>
+    <plurals name="cpage_night_count_kept">
+        <item quantity="other">%1$d penuh</item>
+    </plurals>
+    <plurals name="cpage_night_count_short">
+        <item quantity="other">%1$d kurang</item>
+    </plurals>
+    <plurals name="cpage_night_count_missed">
+        <item quantity="other">%1$d bolong</item>
+    </plurals>
+    <plurals name="cpage_night_count_let_off">
+        <item quantity="other">%1$d dibebaskan</item>
+    </plurals>
+    <plurals name="cpage_night_count_reported">
+        <item quantity="other">%1$d dilaporkan</item>
+    </plurals>
+    <string name="cpage_night_after_out">setelah dikeluarkan</string>
+    <string name="cpage_night_after_left">setelah kamu keluar</string>
+    <string name="cpage_night_not_in">di luar masa test kamu</string>
+    <string name="cpage_night_said_kept">Hari ke-%1$d penuh</string>
+    <string name="cpage_night_said_short">Hari ke-%1$d kurang</string>
+    <string name="cpage_night_said_missed">Hari ke-%1$d bolong</string>
+    <string name="cpage_night_said_let_off">Hari ke-%1$d dibebaskan</string>
+    <string name="cpage_night_said_reported">Hari ke-%1$d dilaporkan</string>
+    <string name="cpage_night_said_after_left">Hari ke-%1$d setelah kamu keluar</string>
+    <string name="cpage_night_said_not_in">Hari ke-%1$d di luar masa test kamu</string>
+    <string name="cpage_record_you_left">Kamu keluar</string>
+    <string name="cpage_record_moved_on_day">Pindah di hari ke-%1$d</string>
+    <string name="cpage_record_moved">Dipindahkan</string>
+    <string name="cpage_record_cancelled">Dibatalkan</string>
+    <string name="cpage_record_perfect_title">Test sempurna</string>
+    <string name="cpage_record_perfect_hint">Semua hari kamu jalani penuh.</string>
+    <plurals name="cpage_record_claim">
+        <item quantity="other">Klaim %1$d tix</item>
+    </plurals>
+    <string name="cpage_record_prod_title">Dapat akses produksi?</string>
+    <string name="cpage_record_prod_hint">Jawab setelah Google membalas pengajuan kamu.</string>
+    <plurals name="cpage_record_reward">
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <string name="cpage_record_yes">Ya</string>
+    <string name="cpage_record_no">Tidak</string>
+    <string name="cpage_record_open_crew">Buka %1$s</string>
+    <string name="cpage_record_seat_moved">Tempat kamu ikut pindah, jadi tix tidak terpotong dua kali.</string>
+    <plurals name="cpage_record_tix_back">
+        <item quantity="other">%1$d tix kamu sudah kembali.</item>
+    </plurals>
+    <plurals name="cpage_record_cleared_after">
+        <item quantity="other">Data harian, tester, dan screenshot dihapus %1$d hari setelah crew berakhir. Hasil dan daftar aplikasi tetap ada.</item>
+    </plurals>
+    <string name="cpage_record_cleared_after_some">Data harian, tester, dan screenshot dihapus beberapa hari setelah crew berakhir. Hasil dan daftar aplikasi tetap ada.</string>
+    <string name="cpage_record_new_crew">Masukkan ke crew baru</string>
+    <plurals name="cpage_record_claimed">
+        <item quantity="other">%1$d tix sudah diklaim</item>
+    </plurals>
+    <string name="cpage_record_prod_yes">Dapat akses produksi</string>
+    <string name="cpage_record_prod_no">Belum dapat akses produksi</string>
+    <string name="cpage_record_prod_missed">Belum dijawab</string>
+
+    <!-- Uninstall all, on a finished crew. Card titles and lines are one line each, about 30 characters. -->
+    <plurals name="cpage_uninstall_on_phone">
+        <item quantity="other">%1$d aplikasi di HP ini</item>
+    </plurals>
+    <string name="cpage_uninstall_all">Uninstall semua (%1$d)</string>
+    <string name="cpage_uninstall_asks">Android bertanya untuk tiap aplikasi</string>
+    <string name="cpage_uninstall_removing">Menghapus aplikasi</string>
+    <string name="cpage_uninstall_progress">%1$d dari %2$d terhapus</string>
+    <string name="cpage_uninstall_stop">Berhenti</string>
+    <string name="cpage_uninstall_kept">Kamu menyimpan %1$s</string>
+    <string name="cpage_uninstall_kept_this">Kamu menyimpan aplikasi ini</string>
+    <string name="cpage_uninstall_next">Berikutnya</string>
+    <string name="cpage_uninstall_partial">%1$d terhapus, %2$d masih ada</string>
+    <string name="cpage_uninstall_partial_line">Ada yang disimpan, atau dihentikan</string>
+    <string name="cpage_uninstall_rest">Uninstall sisanya (%1$d)</string>
+    <plurals name="cpage_uninstall_all_removed">
+        <item quantity="other">Semua %1$d aplikasi terhapus</item>
+    </plurals>
+    <string name="cpage_uninstall_nothing_left">Tidak ada lagi aplikasi dari %1$s di HP ini.</string>
+    <string name="cpage_uninstall_nothing_left_this">Tidak ada lagi aplikasi dari crew ini di HP ini.</string>
+    <string name="cpage_uninstall_none_title">Sudah tidak ada di HP ini</string>
+    <string name="cpage_uninstall_none_line">Semua aplikasi dari crew ini sudah tidak ada.</string>
+    <plurals name="cpage_uninstall_locked">
+        <item quantity="other">Bisa dibuka %1$d hari setelah seluruh crew selesai. Sampai saat itu, biarkan aplikasinya di HP ini.</item>
+    </plurals>
+    <string name="cpage_uninstall_why_locked">Kenapa terkunci</string>
+    <string name="cpage_uninstall_gone_heading">Sudah tidak ada, tidak dihitung</string>
+    <string name="cpage_uninstall_row_asking">Android sedang bertanya</string>
+    <string name="cpage_uninstall_row_removed">Terhapus</string>
+    <string name="cpage_uninstall_row_kept">Kamu simpan</string>
+    <string name="cpage_uninstall_row_left">Keluar dari crew</string>
+    <string name="cpage_uninstall_row_button">Uninstall</string>
+</resources>

@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sys_ok">ОК</string>
+    <string name="sys_account_deleted_title">Этот аккаунт удалён</string>
+    <string name="sys_account_deleted_body">Напишите в поддержку, чтобы вернуть его.</string>
+    <string name="sys_not_configured">Не настроено. Скопируйте local.properties.example в local.properties, впишите ключи и пересоберите.</string>
+    <string name="sys_request_on_circle">Ваш запрос в Circle.</string>
+
+    <!-- Sign-in sheet -->
+    <string name="sys_signin_start_title">Войти в TestTrack</string>
+    <string name="sys_signin_working_title">Выполняем вход</string>
+    <string name="sys_signin_cancelled_title">Вход отменён</string>
+    <string name="sys_signin_offline_title">Нет подключения к интернету</string>
+    <string name="sys_signin_no_account_title">Аккаунт Google не найден</string>
+    <string name="sys_signin_failed_title">Не удалось войти</string>
+    <string name="sys_signin_done_title">Вы вошли</string>
+
+    <!-- Sign-in sheet -->
+    <string name="sys_signin_start_why">Команды, приложения и tix сохраняются в аккаунте и доступны на любом телефоне, где вы войдёте.</string>
+    <string name="sys_continue_google">Продолжить с аккаунтом Google</string>
+    <string name="sys_signin_testers_note">Google Play связывает тестировщиков по аккаунту Google.</string>
+    <string name="sys_signin_working_why">Это займёт несколько секунд.</string>
+    <string name="sys_signin_cancelled_why">Можно попробовать снова или просто посмотреть дальше.</string>
+    <string name="sys_signin_keep_looking">Смотреть дальше</string>
+    <string name="sys_signin_offline_why">Для входа нужен интернет. Проверьте Wi-Fi или мобильный интернет и попробуйте ещё раз.</string>
+    <string name="sys_signin_no_account_why">Добавьте на телефон аккаунт Google, вернитесь и попробуйте снова.</string>
+    <string name="sys_signin_add_account">Добавить аккаунт Google</string>
+    <string name="sys_signin_failed_default">Не получилось войти. С аккаунтом всё в порядке. Попробуйте чуть позже.</string>
+    <string name="sys_signin_unreachable">TestTrack сейчас недоступен. Попробуйте чуть позже.</string>
+    <string name="sys_signin_google_silent">Google не ответил. Закройте TestTrack в списке недавних приложений, откройте снова и нажмите «Продолжить с аккаунтом Google». Если повторится, перезагрузите телефон. С аккаунтом всё в порядке.</string>
+
+    <!-- Sign-in sheet -->
+    <string name="sys_starter_title">Стартовые tix уже использованы</string>
+    <plurals name="sys_starter_body">
+        <item quantity="one">Каждый телефон получает %1$d стартовый tix один раз, и этот уже получил. Вы начинаете с 0 и зарабатываете tix отзывами о чужих приложениях.</item>
+        <item quantity="few">Каждый телефон получает %1$d стартовых tix один раз, и этот уже получил. Вы начинаете с 0 и зарабатываете tix отзывами о чужих приложениях.</item>
+        <item quantity="many">Каждый телефон получает %1$d стартовых tix один раз, и этот уже получил. Вы начинаете с 0 и зарабатываете tix отзывами о чужих приложениях.</item>
+        <item quantity="other">Каждый телефон получает %1$d стартовых tix один раз, и этот уже получил. Вы начинаете с 0 и зарабатываете tix отзывами о чужих приложениях.</item>
+    </plurals>
+    <string name="sys_invited_title">Вас пригласили</string>
+    <plurals name="sys_invited_body">
+        <item quantity="one">Вы получите %1$d tix, когда закончится ваша первая команда.</item>
+        <item quantity="few">Вы получите %1$d tix, когда закончится ваша первая команда.</item>
+        <item quantity="many">Вы получите %1$d tix, когда закончится ваша первая команда.</item>
+        <item quantity="other">Вы получите %1$d tix, когда закончится ваша первая команда.</item>
+    </plurals>
+
+    <!-- Sign-in sheet -->
+    <string name="sys_reason_feedback_title">Войдите, чтобы попросить отзывы</string>
+    <string name="sys_reason_feedback_why">Отзывы просят о своих приложениях и платят за них tix, поэтому сначала нужно войти.</string>
+    <string name="sys_reason_review_title">Войдите, чтобы писать отзывы</string>
+    <string name="sys_reason_review_why">Каждый законченный отзыв приносит tix на ваш аккаунт. Смотреть Circle можно и без входа.</string>
+    <string name="sys_reason_waiting_title">Войдите, чтобы увидеть, что вас ждёт</string>
+    <string name="sys_reason_waiting_why">Здесь отзывы о ваших приложениях. Остальной Circle можно смотреть без входа.</string>
+    <string name="sys_reason_crew_title">Войдите, чтобы вступить в команду</string>
+    <string name="sys_reason_crew_why">Место, приложения на каждый день и завершённые команды привязаны к аккаунту. Вкладку «Набор» можно смотреть без входа.</string>
+    <string name="sys_reason_apps_title">Войдите, чтобы увидеть свои приложения</string>
+    <string name="sys_reason_apps_why">Здесь добавленные вами приложения и ход их тестов. Остальной TestTrack можно смотреть без входа.</string>
+    <string name="sys_reason_record_title">Войдите, чтобы увидеть свои результаты</string>
+    <string name="sys_reason_record_why">Здесь ваш уровень, tix и всё, что сделано. Остальной TestTrack можно смотреть без входа.</string>
+    <string name="sys_reason_add_title">Войдите, чтобы добавить приложение</string>
+    <string name="sys_reason_add_why">Добавленные приложения привязаны к аккаунту, поэтому сначала нужно войти.</string>
+
+    <!-- Row above the crew tabs while notifications are off. -->
+    <string name="sys_remind_turn_on_title">Включите напоминания</string>
+    <string name="sys_remind_turn_on_why">Если в 20:00 остались приложения</string>
+    <string name="sys_remind_turn_on">Включить</string>
+    <string name="sys_remind_off_title">Напоминания выключены</string>
+    <string name="sys_remind_off_why">Отключены в настройках Android</string>
+    <string name="sys_remind_settings">Настройки</string>
+
+    <!-- Testers group sheet -->
+    <string name="sys_group_title_checking">Проверяем группу тестировщиков</string>
+    <string name="sys_group_title_join">Вступите в группу тестировщиков</string>
+    <string name="sys_group_title_joined">Вы в группе тестировщиков</string>
+    <string name="sys_group_title_still_out">Вы пока не в группе</string>
+    <string name="sys_group_title_failed">Не удалось проверить группу</string>
+
+    <!-- Testers group sheet -->
+    <string name="sys_group_checking_why">Это нужно для отзывов и тестов в команде. Займёт несколько секунд.</string>
+    <string name="sys_group_join_why">Авторы приложений открывают закрытые тесты для этой группы. Вступите один раз и сможете устанавливать их из Play.</string>
+    <string name="sys_group_joined_why">Отзывы и тесты в команде вам доступны.</string>
+    <string name="sys_group_still_out_why">После нажатия «Присоединиться к группе» у Google может уйти минута-две. Если вы всё ещё не в группе, проверьте две вещи.</string>
+    <string name="sys_group_still_in">Если вы уже вступили, вы по-прежнему в группе.</string>
+
+    <!-- Stands where the email address would, when there is none. -->
+    <string name="sys_group_this_account">Этот аккаунт Google</string>
+    <string name="sys_group_status_checking">Проверяем</string>
+    <string name="sys_group_status_out">Пока не в группе</string>
+    <string name="sys_group_status_in">В группе тестировщиков</string>
+    <string name="sys_group_status_checked">Только что проверено</string>
+    <string name="sys_group_status_failed">Не удалось проверить</string>
+
+    <!-- Testers group sheet -->
+    <string name="sys_not_now">Не сейчас</string>
+    <string name="sys_group_button_checking">Проверяем</string>
+    <string name="sys_group_open">Открыть группу</string>
+    <string name="sys_group_already_joined">Я уже в группе</string>
+    <string name="sys_group_check_again">Проверить снова</string>
+    <string name="sys_group_open_again">Открыть группу ещё раз</string>
+
+    <!-- Testers group sheet -->
+    <string name="sys_group_step_open">Откройте группу под этим аккаунтом</string>
+    <string name="sys_group_step_join">Нажмите [b]Вступить в группу[/b], потом «Присоединиться к группе»</string>
+    <string name="sys_group_step_join_note">После вступления Google может написать, что сообщения вам не видны. Это нормально, вы в группе.</string>
+    <string name="sys_group_step_return">Вернитесь сюда, и мы проверим снова</string>
+    <string name="sys_group_hint_account">Открылся другой аккаунт?</string>
+    <string name="sys_group_hint_account_answer">Переключитесь на этот вверху и вступите</string>
+
+    <!-- Testers group check -->
+    <string name="sys_group_offline">Не удалось проверить группу тестировщиков. Проверьте интернет и попробуйте ещё раз.</string>
+    <string name="sys_group_check_failed">Не удалось проверить группу тестировщиков. Попробуйте ещё раз.</string>
+
+    <!-- Full page -->
+    <string name="sys_howto_title">Добавьте группу тестировщиков</string>
+    <string name="sys_howto_step_open">Откройте «Закрытое тестирование» в Play Console</string>
+    <string name="sys_howto_step_track">Откройте канал и вкладку «Тестировщики»</string>
+    <string name="sys_howto_step_paste">Выберите «Google Группы», вставьте адрес и сохраните</string>
+    <string name="sys_howto_step_rollout">Выпустите версию в этом канале</string>
+    <string name="sys_howto_zoom">Увеличьте щипком или двойным нажатием</string>
+
+    <!-- Read out for the robot picture. -->
+    <string name="sys_emulator_robot">Нужен настоящий телефон</string>
+    <string name="sys_emulator_title">TestTrack нужен настоящий телефон</string>
+    <string name="sys_emulator_body">Тестировщики должны быть живыми людьми с настоящими телефонами, поэтому на эмуляторах TestTrack не работает.</string>
+    <string name="sys_emulator_tell_us">Это настоящий телефон? Напишите нам</string>
+
+    <!-- Error lines, shown wherever something failed. -->
+    <string name="sys_error_generic">Что-то пошло не так. Попробуйте чуть позже.</string>
+    <string name="sys_error_server_unreachable">Не удалось связаться с сервером. Попробуйте чуть позже.</string>
+    <string name="sys_error_session_ended">Сессия закончилась. Войдите снова.</string>
+
+    <!-- Chat notifications -->
+    <string name="sys_chat_channel">Чат команды</string>
+    <string name="sys_chat_channel_about">Новые сообщения в чатах ваших команд.</string>
+    <string name="sys_chat_mentions_channel">Упоминания в чате команды</string>
+    <string name="sys_chat_mentions_channel_about">Когда вас упоминают в чате команды.</string>
+    <plurals name="sys_chat_new_in">
+        <item quantity="one">%2$s: %1$d новое</item>
+        <item quantity="few">%2$s: %1$d новых</item>
+        <item quantity="many">%2$s: %1$d новых</item>
+        <item quantity="other">%2$s: %1$d новых</item>
+    </plurals>
+    <string name="sys_chat_sent_picture">%1$s: картинка</string>
+
+    <!-- Feedback notifications -->
+    <string name="sys_feedback_channel">Отзывы</string>
+    <string name="sys_feedback_channel_about">Отзывы на проверку и решения по вашим отзывам.</string>
+
+    <!-- Notification to an app\'s owner -->
+    <string name="sys_feedback_new_review">Новый отзыв о приложении %1$s</string>
+    <string name="sys_feedback_new_review_yours">Новый отзыв о вашем приложении</string>
+    <string name="sys_feedback_sent_theirs">%1$s: отзыв отправлен.</string>
+    <string name="sys_feedback_sent_theirs_unnamed">Тестировщик отправил отзыв.</string>
+    <string name="sys_feedback_check_on_play">Проверьте его в Google Play. Без проверки он примется сам через несколько дней.</string>
+    <string name="sys_feedback_accepts_in_day">Без проверки он примется сам через сутки.</string>
+    <string name="sys_feedback_soon_title">%1$s: отзыв скоро примется сам</string>
+    <string name="sys_feedback_soon_title_yours">Отзыв о вашем приложении скоро примется сам</string>
+    <string name="sys_feedback_soon_body">Примерно через %1$d ч его примут и оплатят. Если что-то не так, проверьте сейчас.</string>
+
+    <!-- Notifications to a reviewer about their own review. -->
+    <string name="sys_feedback_accepted">Ваш отзыв о приложении %1$s принят</string>
+    <string name="sys_feedback_accepted_unnamed">Ваш отзыв о приложении принят</string>
+    <plurals name="sys_feedback_tix_yours">
+        <item quantity="one">+%1$d tix ваш.</item>
+        <item quantity="few">+%1$d tix ваши.</item>
+        <item quantity="many">+%1$d tix ваши.</item>
+        <item quantity="other">+%1$d tix ваши.</item>
+    </plurals>
+    <string name="sys_feedback_refused">Ваш отзыв о приложении %1$s отклонён</string>
+    <string name="sys_feedback_refused_unnamed">Ваш отзыв о приложении отклонён</string>
+    <string name="sys_feedback_answer_left">Срок на ответ: %1$s.</string>
+    <string name="sys_feedback_answer_once">Ответить можно один раз.</string>
+    <string name="sys_feedback_then_team">Потом решает поддержка TestTrack.</string>
+    <string name="sys_feedback_team_deciding">Решает поддержка TestTrack.</string>
+    <string name="sys_feedback_unpaid">Ваш отзыв о приложении %1$s не оплачен</string>
+    <string name="sys_feedback_unpaid_unnamed">Ваш отзыв о приложении не оплачен</string>
+    <string name="sys_feedback_no_screenshot">Новый скриншот не пришёл вовремя.</string>
+    <string name="sys_feedback_sided">Спор решён в пользу разработчика</string>
+    <string name="sys_feedback_unpaid_line">Ваш отзыв о приложении %1$s не оплачен.</string>
+    <string name="sys_feedback_unpaid_line_unnamed">Ваш отзыв о приложении не оплачен.</string>
+    <string name="sys_feedback_ran_out">%1$s: время на ваш отзыв вышло</string>
+    <string name="sys_feedback_ran_out_unnamed">Время на ваш отзыв вышло</string>
+    <string name="sys_feedback_ran_out_visit">Отзыв не отправлен за четыре дня после первого визита, и место освободилось.</string>
+    <string name="sys_feedback_ran_out_three_days">Отзыв три дня оставался незаконченным, и место освободилось.</string>
+    <string name="sys_feedback_ran_out_day">Отзыв сутки оставался незаконченным, и место освободилось.</string>
+
+    <!-- Notification ten minutes before a held review slot ends. -->
+    <string name="sys_hold_title">%1$s: 10 минут на установку</string>
+    <string name="sys_hold_body">Потом место может достаться другому.</string>
+
+    <!-- Crew notifications -->
+    <string name="sys_crews_channel">Команды</string>
+    <string name="sys_crews_channel_about">Ваши команды: набор, старт, приложения на сегодня, жалобы и пропуски.</string>
+
+    <!-- This one waits on the phone and is sent later by itself. -->
+    <string name="sys_picture_full_later">Сейчас картинки не сохраняются. Они отправятся сами позже.</string>
+    <string name="sys_picture_full_now">Сейчас картинки не сохраняются. Попробуйте позже.</string>
+    <string name="sys_picture_update">Обновите TestTrack, чтобы отправить эту картинку.</string>
+    <string name="sys_picture_too_big">Картинка слишком большая. Выберите поменьше.</string>
+    <string name="sys_picture_not_usable">Эту картинку использовать нельзя. Выберите другую.</string>
+    <string name="sys_picture_try_later">Не удалось отправить картинку. Попробуйте чуть позже.</string>
+    <string name="sys_picture_unreadable">Не удалось прочитать изображение.</string>
+    <string name="sys_picture_account_changed">Аккаунт сменился. Эти картинки ждут аккаунт, с которого сделаны.</string>
+    <string name="sys_picture_offline">Не удалось связаться с TestTrack. Картинки отправятся сами, когда появится сеть.</string>
+
+    <!-- Read out for the button. -->
+    <string name="sys_capture_button">Сделать скриншот отзыва. Перетащите, чтобы передвинуть.</string>
+    <string name="sys_capture_notification">Нажмите кнопку камеры, чтобы сделать скриншот отзыва</string>
+    <string name="sys_capture_channel">Скриншот отзыва</string>
+
+    <!-- The camera that takes a picture of each app opened in the night\'s round. -->
+    <string name="sys_camera_notification">Делаем по одному скриншоту каждого открытого сегодня приложения</string>
+    <string name="sys_camera_channel">Скриншоты за сегодня</string>
+
+    <!-- Taking back a report of an app -->
+    <string name="sys_withdraw_none">Отзывать нечего: жалобы нет.</string>
+    <string name="sys_withdraw_night_over">Тот день прошёл, жалоба остаётся.</string>
+    <string name="sys_withdraw_whole_run">Эта жалоба действует на весь круг и остаётся.</string>
+    <string name="sys_withdraw_app_out">Это приложение выбыло из команды, жалоба остаётся.</string>
+
+    <!-- %1$d is how many apps were left out. -->
+    <plurals name="sys_round_skipped">
+        <item quantity="one">Пропущено %1$d приложение.</item>
+        <item quantity="few">Пропущено %1$d приложения.</item>
+        <item quantity="many">Пропущено %1$d приложений.</item>
+        <item quantity="other">Пропущено %1$d приложений.</item>
+    </plurals>
+    <string name="sys_round_short">%1$s: открыто %2$d с. Чтобы засчиталось, нужно %3$d с.</string>
+    <string name="sys_round_not_installed">%1$s: нет на этом телефоне.</string>
+    <string name="sys_round_not_opened">%1$s: не открылось.</string>
+    <string name="sys_round_not_saved">%1$s: не сохранено. Откройте снова, когда будет сеть.</string>
+    <string name="sys_round_you_skipped">Вы пропустили приложение %1$s.</string>
+    <string name="sys_round_broke">%1$s: что-то пошло не так, приложение пропущено.</string>
+    <string name="sys_round_stopped_at">Остановка на приложении %1$s. Нажмите «Открыть все», чтобы продолжить.</string>
+    <string name="sys_round_sharing_stopped">Показ экрана остановлен. Нажмите «Открыть все», чтобы продолжить.</string>
+    <string name="sys_round_usage_off">Доступ к данным об использовании выключен. Включите его и нажмите «Открыть все».</string>
+    <string name="sys_round_not_opening">Приложения не открываются из таймера. Нажмите «Открыть все», чтобы повторить.</string>
+    <string name="sys_round_offline">Нет связи с TestTrack, прогон остановлен. Нажмите «Открыть все», когда будет сеть.</string>
+    <string name="sys_round_new_night">Начался новый день. Нажмите «Открыть все» ещё раз.</string>
+    <plurals name="sys_round_missing">
+        <item quantity="one">Не хватает %1$d скриншота. Добавьте его из строки приложения.</item>
+        <item quantity="few">Не хватает %1$d скриншотов. Добавьте их из строк приложений.</item>
+        <item quantity="many">Не хватает %1$d скриншотов. Добавьте их из строк приложений.</item>
+        <item quantity="other">Не хватает %1$d скриншотов. Добавьте их из строк приложений.</item>
+    </plurals>
+    <plurals name="sys_round_counted_missing">
+        <item quantity="one">Засчитано, но не хватает %1$d скриншота. Добавьте его из строки приложения.</item>
+        <item quantity="few">Засчитано, но не хватает %1$d скриншотов. Добавьте их из строк приложений.</item>
+        <item quantity="many">Засчитано, но не хватает %1$d скриншотов. Добавьте их из строк приложений.</item>
+        <item quantity="other">Засчитано, но не хватает %1$d скриншотов. Добавьте их из строк приложений.</item>
+    </plurals>
+
+    <!-- For a note with no separate parts. -->
+    <string name="sys_dock_sign_in">Вход</string>
+    <string name="sys_dock_username">Логин</string>
+    <string name="sys_dock_password">Пароль</string>
+    <string name="sys_dock_also">Ещё</string>
+    <string name="sys_dock_filled">Вставлено</string>
+    <string name="sys_dock_copied">В буфере</string>
+    <string name="sys_dock_copy_part">Скопировать: %1$s</string>
+</resources>

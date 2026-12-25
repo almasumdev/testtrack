@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A count inside a longer sentence. -->
+    <plurals name="srv_count_hours">
+        <item quantity="one">%1$d hora</item>
+        <item quantity="many">%1$d horas</item>
+        <item quantity="other">%1$d horas</item>
+    </plurals>
+    <plurals name="srv_count_minutes">
+        <item quantity="one">%1$d minuto</item>
+        <item quantity="many">%1$d minutos</item>
+        <item quantity="other">%1$d minutos</item>
+    </plurals>
+    <string name="srv_report_not_available">O Play diz que não está disponível para meu celular ou país</string>
+
+    <!-- ===== Account. ===== -->
+    <string name="srv_account_no_photo">Essa foto não existe.</string>
+    <string name="srv_account_deleted">Esta conta foi excluída. Fale com o suporte para recuperar.</string>
+    <string name="srv_account_gone">Essa conta não existe mais.</string>
+    <string name="srv_account_no_member">Esse membro não existe.</string>
+    <string name="srv_account_not_found">Essa conta não existe.</string>
+
+    <!-- ===== Adding and editing an app. ===== -->
+    <string name="srv_app_update_testtrack">Atualize o TestTrack pelo Google Play e tente de novo.</string>
+    <string name="srv_app_no_icon">Esse ícone não existe.</string>
+    <string name="srv_app_owned_elsewhere">Este app já está no TestTrack em outra conta. Se for seu, fale com o suporte.</string>
+    <string name="srv_app_name_needed_give">Qual é o nome do app? Use o nome que aparece no Play.</string>
+    <string name="srv_app_not_found">Esse app não existe.</string>
+    <string name="srv_app_taken_off">A moderação retirou esse app do TestTrack. Fale com o suporte para recuperar.</string>
+    <string name="srv_app_not_yours">Esse app não é seu.</string>
+    <string name="srv_app_icon_missing">O ícone do app não chegou. Escolha o app de novo.</string>
+    <string name="srv_app_no_public_listing_yet">O Play ainda não tem página pública dele. Quando o app chegar à produção, tente de novo.</string>
+    <string name="srv_app_name_needed_type">Qual é o nome do app? Digite como aparece no Play.</string>
+    <string name="srv_app_no_public_page">O Play não tem página pública deste app. Se ele ainda não foi lançado, escolha Teste fechado.</string>
+    <string name="srv_app_update_then_open">Atualize o TestTrack pelo Google Play e abra o app de novo.</string>
+    <string name="srv_app_not_a_package">Isso não parece um nome de pacote nem um link do Play. Cole o link do Play Console ou o nome do pacote, como com.example.myapp.</string>
+    <string name="srv_app_gone">Esse app não existe mais.</string>
+    <string name="srv_app_install_from_play">Instale %1$s pelo Google Play. Cópia de outro lugar não conta.</string>
+    <string name="srv_app_delete_tested">Ele já foi testado em uma equipe, então o histórico fica.</string>
+    <string name="srv_app_delete_in_crew">Ele está esperando em uma equipe. Tire de lá primeiro.</string>
+    <string name="srv_app_delete_open_request">Ele tem um pedido de feedback aberto. Encerre primeiro.</string>
+    <string name="srv_app_delete_had_feedback">Ele já recebeu feedback, então o histórico fica.</string>
+
+    <!-- ===== Signing in and the session. ===== -->
+    <string name="srv_auth_sign_in">Entre para fazer isso.</string>
+    <string name="srv_auth_token_invalid">Esse token de login é inválido.</string>
+    <string name="srv_auth_no_account_in_sign_in">Esse login veio sem conta.</string>
+    <string name="srv_auth_need_verified_google">Entre com uma conta do Google verificada.</string>
+    <string name="srv_auth_session_invalid">Sua sessão é inválida.</string>
+    <string name="srv_auth_wrong_token_kind">Tipo de token errado para este endpoint.</string>
+    <string name="srv_auth_sign_in_unverified">Não deu para verificar esse login.</string>
+    <string name="srv_auth_session_expired">Sua sessão expirou.</string>
+    <string name="srv_auth_test_server_not_listed">Este é um servidor de testes, e sua conta não está na lista.</string>
+    <string name="srv_auth_sign_in_again">Entre de novo.</string>
+    <string name="srv_auth_token_not_for_api">Esse token não serve para esta API.</string>
+
+    <!-- ===== Blocking a member. ===== -->
+    <string name="srv_block_yourself">Você não pode se bloquear.</string>
+
+    <!-- ===== Why an app can't be appealed. ===== -->
+    <string name="srv_blocked_run_over">A rodada acabou</string>
+    <string name="srv_blocked_app_moved">Este app passou para outra conta</string>
+    <string name="srv_blocked_crew_full">A %1$s está lotada</string>
+    <string name="srv_blocked_app_elsewhere">Este app está na %1$s agora</string>
+    <string name="srv_blocked_app_elsewhere_unnamed">Este app está em outra equipe agora</string>
+    <string name="srv_blocked_already_asked">Você já pediu o app de volta</string>
+    <string name="srv_blocked_owner_has_seat">O dono já tem outra vaga nesta equipe</string>
+    <string name="srv_blocked_phone_has_seat">O celular do dono já ocupa outra vaga nesta equipe</string>
+    <string name="srv_case_somebody_gone">Uma das pessoas dessa contestação não está mais aqui.</string>
+    <string name="srv_case_no_dispute">Essa contestação não existe.</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_chat_off">O chat está desativado.</string>
+    <string name="srv_chat_members_only_post">Só membros da equipe podem escrever no chat dela.</string>
+    <string name="srv_chat_stopped_by_team">A moderação bloqueou suas mensagens nos chats de equipe.</string>
+    <string name="srv_chat_agree_rules">Aceite as regras do chat antes de enviar mensagem.</string>
+    <string name="srv_chat_members_only_pictures">Só membros da equipe enviam imagens nela.</string>
+    <string name="srv_chat_finished_read_only">Esta equipe terminou, então o chat é só para leitura.</string>
+    <string name="srv_chat_paused_by_team">A moderação pausou suas mensagens neste chat.</string>
+    <string name="srv_chat_deleted_with_crew">Este chat foi apagado junto com os detalhes da equipe.</string>
+    <string name="srv_chat_mention_not_in_crew">Essa pessoa ou app não está nesta equipe.</string>
+    <string name="srv_chat_report_say_more">Diga o que está errado em uma frase que ajude a moderação a agir.</string>
+    <string name="srv_chat_members_only_report">Só membros da equipe podem denunciar no chat dela.</string>
+    <string name="srv_chat_no_message">Essa mensagem não existe.</string>
+    <string name="srv_chat_report_team_line">Essa é uma mensagem da moderação, não de um membro.</string>
+    <string name="srv_chat_report_own_message">Você não pode denunciar sua própria mensagem.</string>
+    <string name="srv_chat_report_already_deleted">Essa mensagem já foi apagada.</string>
+    <string name="srv_chat_report_yourself">Você não pode se denunciar.</string>
+    <string name="srv_chat_no_person">Essa pessoa não está neste chat.</string>
+    <string name="srv_chat_members_only_read">Só membros da equipe podem ler o chat dela.</string>
+    <string name="srv_chat_finished_no_post">Esta equipe terminou. Dá para ler o chat, mas não escrever.</string>
+    <string name="srv_chat_write_something">Escreva algo para enviar.</string>
+    <string name="srv_chat_no_links">Não dá para enviar links no chat da equipe. Tire o endereço e tente de novo.</string>
+    <string name="srv_chat_members_only_delete">Só membros da equipe podem apagar no chat dela.</string>
+    <string name="srv_chat_delete_own_only">Você só pode apagar suas próprias mensagens.</string>
+    <string name="srv_chat_message_id_taken">Esse id de mensagem já está em uso. Envie com um novo.</string>
+    <string name="srv_chat_no_reply_target">A mensagem a responder não existe.</string>
+    <string name="srv_chat_limit_messages">Você usou todas as mensagens de hoje. Libera mais depois da meia-noite.</string>
+    <string name="srv_chat_limit_pictures">Você usou todas as imagens de hoje. Libera mais depois da meia-noite.</string>
+    <plurals name="srv_chat_too_many_mentions">
+        <item quantity="one">Dá para mencionar no máximo %1$d pessoa ou app por mensagem.</item>
+        <item quantity="many">Dá para mencionar no máximo %1$d pessoas ou apps por mensagem.</item>
+        <item quantity="other">Dá para mencionar no máximo %1$d pessoas ou apps por mensagem.</item>
+    </plurals>
+    <string name="srv_chat_rules_version">As regras a aceitar são da versão %1$d.</string>
+    <plurals name="srv_chat_too_long">
+        <item quantity="one">Essa mensagem é longa demais. O limite é de %1$d caractere.</item>
+        <item quantity="many">Essa mensagem é longa demais. O limite é de %1$d caracteres.</item>
+        <item quantity="other">Essa mensagem é longa demais. O limite é de %1$d caracteres.</item>
+    </plurals>
+
+    <!-- ===== Hidden quoted message. ===== -->
+    <string name="srv_chat_hidden_reply">Oculta</string>
+
+    <!-- ===== Crew bot lines. ===== -->
+    <string name="srv_chat_bot_cancelled">A moderação encerrou esta equipe. Este chat agora é só para leitura.</string>
+    <string name="srv_chat_bot_ended">A rodada acabou. Este chat agora é só para leitura.</string>
+    <plurals name="srv_chat_bot_ended_deletes">
+        <item quantity="one">A rodada acabou. Este chat agora é só para leitura. Será apagado em %1$d dia.</item>
+        <item quantity="many">A rodada acabou. Este chat agora é só para leitura. Será apagado em %1$d dias.</item>
+        <item quantity="other">A rodada acabou. Este chat agora é só para leitura. Será apagado em %1$d dias.</item>
+    </plurals>
+    <string name="srv_chat_bot_app_out">%1$s saiu da rodada.</string>
+    <string name="srv_chat_bot_app_left">%1$s saiu da equipe.</string>
+    <string name="srv_chat_bot_app_joined_run">%1$s entrou na rodada.</string>
+    <plurals name="srv_chat_bot_app_joined">
+        <item quantity="one">%1$s entrou. %2$d de %3$d app confirmado.</item>
+        <item quantity="many">%1$s entrou. %2$d de %3$d apps confirmados.</item>
+        <item quantity="other">%1$s entrou. %2$d de %3$d apps confirmados.</item>
+    </plurals>
+    <string name="srv_chat_bot_started">A %1$s lotou. O dia 1 começa à meia-noite, no seu horário.</string>
+    <string name="srv_chat_bot_first_night">O dia 1 começou. Abra cada app da sua lista uma vez por dia.</string>
+    <string name="srv_chat_bot_halfway">Metade do caminho: dia %1$d de %2$d.</string>
+    <string name="srv_chat_bot_last_night">Último dia da rodada. Abra todos os apps mais uma vez.</string>
+
+    <!-- ===== Inside a crew. ===== -->
+    <string name="srv_crew_not_found">Essa equipe não existe.</string>
+    <string name="srv_crew_gone">Essa equipe não existe mais.</string>
+    <string name="srv_crew_members_only_see">Só membros da equipe podem ver esta página.</string>
+    <string name="srv_crew_no_record">Você não tem histórico dessa equipe.</string>
+    <string name="srv_crew_perfect_only">Só uma rodada perfeita, em uma equipe concluída, devolve os tix da vaga.</string>
+    <string name="srv_crew_price_already_paid_back">O preço da sua vaga foi devolvido quando a equipe fechou.</string>
+    <string name="srv_crew_already_claimed">Você já resgatou isso.</string>
+    <string name="srv_crew_finished_apps_only">Essa pergunta é só para apps que concluíram uma equipe.</string>
+    <string name="srv_crew_already_answered">Você já respondeu isso.</string>
+    <string name="srv_crew_answer_time_passed">O prazo de resposta passou.</string>
+    <string name="srv_crew_update_owner_only">Só o dono do app pode avisar a equipe sobre uma atualização.</string>
+    <string name="srv_crew_app_not_in_run">Esse app não está na rodada.</string>
+    <string name="srv_crew_run_over">A rodada dessa equipe acabou.</string>
+    <string name="srv_crew_update_not_from_play">Primeiro instale a versão nova pelo Google Play neste celular. Cópia do Android Studio ou de arquivo não conta.</string>
+    <string name="srv_crew_update_already_has">A equipe já tem esta versão. Primeiro instale uma mais nova pelo Play.</string>
+    <string name="srv_crew_members_only_feedback">Só membros da equipe enviam feedback dos apps dela.</string>
+    <string name="srv_crew_feedback_own_app">Você não envia feedback do seu próprio app.</string>
+    <string name="srv_crew_app_not_part_of_run">Esse app não faz parte da rodada.</string>
+    <string name="srv_crew_down_owner_only">Só o dono do app pode marcá-lo como fora do ar.</string>
+    <string name="srv_crew_app_not_in_a_run">Esse app não está em uma rodada.</string>
+    <string name="srv_crew_run_not_started_or_over">Sua rodada não começou ou já acabou.</string>
+    <string name="srv_crew_report_say_what">Diga o que deu errado em uma frase que ajude o dono a agir.</string>
+    <string name="srv_crew_finished">Essa equipe já terminou.</string>
+    <string name="srv_crew_seat_decided">Esse já foi decidido.</string>
+    <string name="srv_crew_vote_own_app">Você não pode votar no seu próprio app.</string>
+    <string name="srv_crew_vote_members_only">Só membros desta equipe votam nos apps dela.</string>
+    <string name="srv_crew_vote_own_first">Seu app precisa entrar primeiro. A verificação dele mostra que sua configuração funciona.</string>
+    <string name="srv_crew_vote_already">Você já respondeu sobre esse.</string>
+    <string name="srv_crew_not_filling">Essa equipe não está mais enchendo.</string>
+    <string name="srv_crew_needs_two_apps">Uma equipe precisa de pelo menos dois apps verificados para rodar.</string>
+    <string name="srv_crew_not_started_for_you">Esta equipe ainda não começou para você.</string>
+    <string name="srv_crew_this_run_over">Esta rodada acabou.</string>
+    <string name="srv_crew_details_deleted">Os detalhes dessa equipe foram apagados quando ela terminou.</string>
+    <string name="srv_crew_members_only_test">Só membros da equipe testam os apps dela.</string>
+    <string name="srv_crew_not_running">Essa equipe não está ativa.</string>
+    <string name="srv_crew_app_not_here">Esse app não está nesta equipe.</string>
+    <string name="srv_crew_own_app_tonight">Seu próprio app não entra nos de hoje.</string>
+    <plurals name="srv_crew_update_first">
+        <item quantity="one">Primeiro atualize %1$s pelo Google Play. A versão antiga deixou de contar %2$d hora depois que saiu a atualização.</item>
+        <item quantity="many">Primeiro atualize %1$s pelo Google Play. A versão antiga deixou de contar %2$d horas depois que saiu a atualização.</item>
+        <item quantity="other">Primeiro atualize %1$s pelo Google Play. A versão antiga deixou de contar %2$d horas depois que saiu a atualização.</item>
+    </plurals>
+    <plurals name="srv_crew_down_limit">
+        <item quantity="one">Um app pode ficar fora do ar %1$d dia por rodada, e o seu já ficou.</item>
+        <item quantity="many">Um app pode ficar fora do ar %1$d dias por rodada, e o seu já ficou.</item>
+        <item quantity="other">Um app pode ficar fora do ar %1$d dias por rodada, e o seu já ficou.</item>
+    </plurals>
+    <string name="srv_crew_feedback_needed">Primeiro envie seu feedback privado no Play sobre %1$s. A partir do seu dia %2$d com o app, as aberturas só contam depois disso.</string>
+    <string name="srv_crew_finished_apps_stay">A %1$s terminou, então os apps ficam como terminaram.</string>
+    <plurals name="srv_crew_stay_seconds">
+        <item quantity="one">Fique no app por %1$d segundo para contar.</item>
+        <item quantity="many">Fique no app por %1$d segundos para contar.</item>
+        <item quantity="other">Fique no app por %1$d segundos para contar.</item>
+    </plurals>
+
+    <!-- ===== Circle, the feed. ===== -->
+    <string name="srv_feed_bad_page_marker">Esse marcador de página não foi gerado por nós. Carregue o feed de novo.</string>
+    <string name="srv_feed_page_marker_no_seed">Esse marcador de página precisa do seed que veio com ele. Carregue o feed de novo.</string>
+
+    <!-- ===== Testers group check. ===== -->
+    <string name="srv_group_check_failed_retry">Não deu para verificar a participação no grupo. Tente daqui a pouco.</string>
+    <string name="srv_group_check_failed">Não deu para verificar a participação no grupo.</string>
+    <string name="srv_group_not_configured">A participação em grupo não está configurada.</string>
+    <string name="srv_group_list_unreadable">Não deu para ler a lista do grupo.</string>
+    <string name="srv_group_check_timeout">Não deu para verificar a participação no grupo a tempo.</string>
+    <string name="srv_group_own_only">Você só pode gerenciar sua própria participação no grupo.</string>
+
+    <!-- ===== Too many requests. ===== -->
+    <string name="srv_limit_reading">Muita leitura de uma vez. Entre ou tente daqui a pouco.</string>
+    <string name="srv_limit_sign_in">Muitas tentativas de login. Tente daqui a pouco.</string>
+    <string name="srv_limit_play">Você consultou muitos apps no Google Play na última hora. Tente daqui a pouco.</string>
+    <string name="srv_limit_upload">Você enviou muitas imagens na última hora. Tente daqui a pouco.</string>
+    <string name="srv_limit_visit">Você registrou muitas visitas na última hora. Tente daqui a pouco.</string>
+    <string name="srv_limit_private_invite">Você convidou muita gente na última hora. Tente daqui a pouco.</string>
+    <string name="srv_limit_private_invite_day">Você convidou muita gente hoje. Tente de novo amanhã.</string>
+    <string name="srv_limit_install_report_day">Você reportou muitos apps hoje. Tente de novo amanhã.</string>
+    <string name="srv_limit_changes">Você fez muitas alterações na última hora. Tente daqui a pouco.</string>
+
+    <!-- ===== Names the server gives. ===== -->
+    <string name="srv_name_deleted_account">Conta excluída</string>
+    <string name="srv_name_developer">Um desenvolvedor</string>
+    <string name="srv_name_crew_bot">Bot da equipe</string>
+    <string name="srv_name_hidden_member">membro</string>
+    <string name="srv_name_hidden_app">app</string>
+
+    <!-- ===== Looking an app up on Google Play. ===== -->
+    <string name="srv_play_no_such_package">O Play não tem app com esse nome de pacote. Confira, ou escolha teste fechado se ele ainda não é público.</string>
+    <string name="srv_play_closed_lookup_not_set_up">A busca de apps em teste fechado ainda não está configurada.</string>
+    <string name="srv_play_no_answer">O Play não respondeu sobre esse app. Tente daqui a pouco.</string>
+    <string name="srv_play_unreachable">Não deu para acessar o Play agora. Tente daqui a pouco.</string>
+    <string name="srv_play_lookup_failed">Não deu para consultar esse app agora.</string>
+    <string name="srv_play_signing_in_again">Nossa verificação do Play está fazendo login de novo. Tente em alguns minutos.</string>
+    <string name="srv_play_listing_not_visible">O Play não mostra esse app para nós. Adicione nosso grupo de testadores, %1$s, à sua faixa fechada, confira se há uma versão lançada nela e tente de novo.</string>
+</resources>

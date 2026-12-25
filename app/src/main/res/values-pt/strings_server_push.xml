@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="srv_push_chat_named_line">%1$s: %2$s</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_push_chat_warning_title">Um aviso sobre o chat da equipe</string>
+    <string name="srv_push_chat_warning_body">Uma mensagem sua na %1$s descumpriu as regras do chat. Siga as regras, ou a moderação pode bloquear suas mensagens.</string>
+    <string name="srv_push_chat_mention_title">%1$s mencionou você na %2$s</string>
+    <string name="srv_push_chat_mention_title_developer">Um dev mencionou você na %1$s</string>
+    <string name="srv_push_chat_mention_title_deleted">Conta excluída mencionou você na %1$s</string>
+    <string name="srv_push_chat_picture_body">%1$s enviou uma imagem</string>
+    <string name="srv_push_chat_picture_body_developer">Um dev enviou uma imagem</string>
+    <string name="srv_push_chat_picture_body_deleted">Conta excluída enviou uma imagem</string>
+    <plurals name="srv_push_chat_many_picture_body">
+        <item quantity="one">%1$d mensagem nova. %2$s enviou uma imagem</item>
+        <item quantity="many">%1$d mensagens novas. %2$s enviou uma imagem</item>
+        <item quantity="other">%1$d mensagens novas. %2$s enviou uma imagem</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_developer">
+        <item quantity="one">%1$d mensagem nova. Um dev enviou uma imagem</item>
+        <item quantity="many">%1$d mensagens novas. Um dev enviou uma imagem</item>
+        <item quantity="other">%1$d mensagens novas. Um dev enviou uma imagem</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_deleted">
+        <item quantity="one">%1$d mensagem nova. Conta excluída enviou uma imagem</item>
+        <item quantity="many">%1$d mensagens novas. Conta excluída enviou uma imagem</item>
+        <item quantity="other">%1$d mensagens novas. Conta excluída enviou uma imagem</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body">
+        <item quantity="one">%1$d mensagem nova. %2$s: %3$s</item>
+        <item quantity="many">%1$d mensagens novas. %2$s: %3$s</item>
+        <item quantity="other">%1$d mensagens novas. %2$s: %3$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_developer">
+        <item quantity="one">%1$d mensagem nova. Um dev: %2$s</item>
+        <item quantity="many">%1$d mensagens novas. Um dev: %2$s</item>
+        <item quantity="other">%1$d mensagens novas. Um dev: %2$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_deleted">
+        <item quantity="one">%1$d mensagem nova. Conta excluída: %2$s</item>
+        <item quantity="many">%1$d mensagens novas. Conta excluída: %2$s</item>
+        <item quantity="other">%1$d mensagens novas. Conta excluída: %2$s</item>
+    </plurals>
+
+    <!-- ===== The team took down or put back an app or a request. ===== -->
+    <string name="srv_push_relisted_title">%1$s voltou ao feed</string>
+    <string name="srv_push_relisted_body">A moderação do TestTrack trouxe o app de volta. Os testadores já podem pegar de novo.</string>
+    <string name="srv_push_app_taken_off_title">%1$s foi removido do TestTrack</string>
+    <string name="srv_push_app_taken_off_body">A moderação removeu o app de Meus apps.</string>
+    <plurals name="srv_push_app_taken_off_refunded_body">
+        <item quantity="one">A moderação removeu o app de Meus apps. %1$d tix voltou.</item>
+        <item quantity="many">A moderação removeu o app de Meus apps. %1$d tix voltaram.</item>
+        <item quantity="other">A moderação removeu o app de Meus apps. %1$d tix voltaram.</item>
+    </plurals>
+    <string name="srv_push_app_back_title">%1$s voltou para Meus apps</string>
+    <string name="srv_push_app_back_body">A moderação trouxe o app de volta.</string>
+    <string name="srv_push_app_removed_title">%1$s foi removido de Meus apps</string>
+    <string name="srv_push_app_removed_body">A moderação removeu o app de vez.</string>
+    <string name="srv_push_request_down_title">Seu pedido de %1$s foi retirado</string>
+    <string name="srv_push_request_down_body">A moderação removeu o pedido do Circle.</string>
+    <plurals name="srv_push_request_down_refunded_body">
+        <item quantity="one">A moderação removeu o pedido do Circle. %1$d tix sem uso voltou.</item>
+        <item quantity="many">A moderação removeu o pedido do Circle. %1$d tix sem uso voltaram.</item>
+        <item quantity="other">A moderação removeu o pedido do Circle. %1$d tix sem uso voltaram.</item>
+    </plurals>
+    <string name="srv_push_request_back_title">Seu pedido de %1$s voltou</string>
+    <string name="srv_push_request_back_body">A moderação trouxe o pedido de volta. Ele continua encerrado.</string>
+    <string name="srv_push_request_removed_title">Seu pedido de %1$s foi removido</string>
+    <string name="srv_push_request_removed_body">A moderação removeu o pedido de vez.</string>
+    <plurals name="srv_push_request_removed_refunded_body">
+        <item quantity="one">A moderação removeu o pedido de vez. %1$d tix sem uso voltou.</item>
+        <item quantity="many">A moderação removeu o pedido de vez. %1$d tix sem uso voltaram.</item>
+        <item quantity="other">A moderação removeu o pedido de vez. %1$d tix sem uso voltaram.</item>
+    </plurals>
+
+    <!-- ===== The team changed a crew or a seat. ===== -->
+    <string name="srv_push_crew_cancelled_title">A %1$s foi cancelada</string>
+    <string name="srv_push_crew_cancelled_body">A moderação encerrou a equipe, então seu app saiu dela.</string>
+    <plurals name="srv_push_crew_cancelled_refunded_body">
+        <item quantity="one">A moderação encerrou a equipe, então seu app saiu dela. Seu %1$d tix da vaga voltou.</item>
+        <item quantity="many">A moderação encerrou a equipe, então seu app saiu dela. Seus %1$d tix da vaga voltaram.</item>
+        <item quantity="other">A moderação encerrou a equipe, então seu app saiu dela. Seus %1$d tix da vaga voltaram.</item>
+    </plurals>
+    <string name="srv_push_extended_title">A %1$s vai durar mais</string>
+    <plurals name="srv_push_extended_body">
+        <item quantity="one">A %1$s ganhou mais %2$d dia. Agora termina no dia %3$d.</item>
+        <item quantity="many">A %1$s ganhou mais %2$d dias. Agora termina no dia %3$d.</item>
+        <item quantity="other">A %1$s ganhou mais %2$d dias. Agora termina no dia %3$d.</item>
+    </plurals>
+    <string name="srv_push_seat_in_title">%1$s entrou na %2$s</string>
+    <string name="srv_push_placed_free_body">A moderação do TestTrack colocou o app nessa equipe. Você não pagou nada.</string>
+    <plurals name="srv_push_placed_charged_body">
+        <item quantity="one">A moderação do TestTrack colocou o app nessa equipe. Custou o preço da vaga, %1$d tix.</item>
+        <item quantity="many">A moderação do TestTrack colocou o app nessa equipe. Custou o preço da vaga, %1$d tix.</item>
+        <item quantity="other">A moderação do TestTrack colocou o app nessa equipe. Custou o preço da vaga, %1$d tix.</item>
+    </plurals>
+    <string name="srv_push_placed_free_running_body">A moderação do TestTrack colocou o app nessa equipe. Você não pagou nada. A rodada já começou: seu primeiro dia é o dia %1$d de %2$d, a partir da meia-noite no seu horário. Instale os outros apps antes disso.</string>
+    <plurals name="srv_push_placed_charged_running_body">
+        <item quantity="one">A moderação do TestTrack colocou o app nessa equipe. Custou o preço da vaga, %1$d tix. A rodada já começou: seu primeiro dia é o dia %2$d de %3$d, a partir da meia-noite no seu horário. Instale os outros apps antes disso.</item>
+        <item quantity="many">A moderação do TestTrack colocou o app nessa equipe. Custou o preço da vaga, %1$d tix. A rodada já começou: seu primeiro dia é o dia %2$d de %3$d, a partir da meia-noite no seu horário. Instale os outros apps antes disso.</item>
+        <item quantity="other">A moderação do TestTrack colocou o app nessa equipe. Custou o preço da vaga, %1$d tix. A rodada já começou: seu primeiro dia é o dia %2$d de %3$d, a partir da meia-noite no seu horário. Instale os outros apps antes disso.</item>
+    </plurals>
+    <string name="srv_push_moved_title">%1$s foi para a %2$s</string>
+    <string name="srv_push_moved_same_body">A moderação do TestTrack moveu o app da %1$s. Nada mais mudou.</string>
+    <string name="srv_push_moved_running_body">A moderação do TestTrack moveu o app da %1$s. A rodada já começou: seu primeiro dia é o dia %2$d de %3$d, a partir da meia-noite no seu horário. Instale os outros apps antes disso.</string>
+    <string name="srv_push_moved_kept_running_body">A moderação do TestTrack moveu o app da %1$s, onde os dias dele continuam no histórico. A rodada já começou: seu primeiro dia é o dia %2$d de %3$d, a partir da meia-noite no seu horário. Instale os outros apps antes disso.</string>
+    <string name="srv_push_moved_kept_restarts_body">A moderação do TestTrack moveu o app da %1$s, onde os dias dele continuam no histórico. Ele recomeça com a rodada desta equipe.</string>
+    <string name="srv_push_joined_title">%1$s entrou na %2$s</string>
+    <string name="srv_push_joined_body">A moderação do TestTrack colocou o app na rodada. Instale hoje: você abre a partir do dia %1$d, no seu horário.</string>
+    <string name="srv_push_volunteer_out_title">Você está fora da %1$s</string>
+    <string name="srv_push_volunteer_removed_body">A moderação do TestTrack removeu você da equipe. %1$s Os dias que você concluiu estão pagos.</string>
+    <string name="srv_push_volunteer_removed_team_body">A moderação do TestTrack removeu você da equipe. Foi uma decisão da moderação. Os dias que você concluiu estão pagos.</string>
+
+    <!-- ===== An app moved to another account. ===== -->
+    <string name="srv_push_account_moved_title">%1$s passou para outra conta</string>
+    <string name="srv_push_account_moved_body">A moderação do TestTrack passou o app para outra conta, então ele saiu de Meus apps e você não precisa abrir mais nada por ele. O que você fez com ele continua no seu histórico.</string>
+    <plurals name="srv_push_account_moved_refunded_body">
+        <item quantity="one">A moderação do TestTrack passou o app para outra conta, então ele saiu de Meus apps e você não precisa abrir mais nada por ele. O que você fez com ele continua no seu histórico. O pedido aberto foi encerrado e %1$d tix voltou para você.</item>
+        <item quantity="many">A moderação do TestTrack passou o app para outra conta, então ele saiu de Meus apps e você não precisa abrir mais nada por ele. O que você fez com ele continua no seu histórico. O pedido aberto foi encerrado e %1$d tix voltaram para você.</item>
+        <item quantity="other">A moderação do TestTrack passou o app para outra conta, então ele saiu de Meus apps e você não precisa abrir mais nada por ele. O que você fez com ele continua no seu histórico. O pedido aberto foi encerrado e %1$d tix voltaram para você.</item>
+    </plurals>
+    <string name="srv_push_yours_now_title">%1$s agora é seu</string>
+    <string name="srv_push_yours_now_body">A moderação do TestTrack passou o app para sua conta.</string>
+    <string name="srv_push_yours_now_crew_body">A moderação do TestTrack passou o app para sua conta. Ele tem vaga na %1$s, então instale os outros apps da equipe.</string>
+    <string name="srv_push_yours_now_running_body">A moderação do TestTrack passou o app para sua conta. Abra os outros apps da equipe a partir de hoje. Hoje não conta contra você, e a partir de amanhã é todo dia, como sempre.</string>
+    <string name="srv_push_yours_now_crew_running_body">A moderação do TestTrack passou o app para sua conta. Ele tem vaga na %1$s, então instale os outros apps da equipe e abra a partir de hoje. Hoje não conta contra você, e a partir de amanhã é todo dia, como sempre.</string>
+
+    <!-- ===== Requests closed, apps put back, appeals. ===== -->
+    <string name="srv_push_request_closed_title">%1$s encerrou o pedido</string>
+    <string name="srv_push_request_closed_title_unnamed">O app encerrou o pedido</string>
+    <string name="srv_push_request_closed_body">Você não precisa instalar. Nada conta contra você.</string>
+    <string name="srv_push_put_back_title">%1$s voltou para a %2$s</string>
+    <string name="srv_push_put_back_body">A moderação trouxe o app de volta para a rodada e retirou seu aviso. Hoje é opcional, para você e para os outros. A partir de amanhã, tudo normal.</string>
+    <string name="srv_push_appeal_refused_title">%1$s continua fora da %2$s</string>
+    <string name="srv_push_appeal_refused_body">%1$s Agora você pode colocar o app em uma equipe nova.</string>
+    <string name="srv_push_appeal_refused_team_body">A moderação do TestTrack analisou e o app continua fora. Agora você pode colocar em uma equipe nova.</string>
+    <string name="srv_push_crew_finished_title">A %1$s terminou</string>
+    <string name="srv_push_appeal_closed_body">A rodada acabou antes de a moderação responder. Agora você pode colocar seu app em uma equipe nova.</string>
+
+    <!-- ===== During a crew's run. ===== -->
+    <string name="srv_push_update_title">%1$s tem uma atualização</string>
+    <plurals name="srv_push_update_body">
+        <item quantity="one">Instale pelo Google Play em até %1$d hora. Depois disso, abrir a versão antiga não conta.</item>
+        <item quantity="many">Instale pelo Google Play em até %1$d horas. Depois disso, abrir a versão antiga não conta.</item>
+        <item quantity="other">Instale pelo Google Play em até %1$d horas. Depois disso, abrir a versão antiga não conta.</item>
+    </plurals>
+    <string name="srv_push_down_title">%1$s está fora do ar hoje</string>
+    <string name="srv_push_down_body">O dono diz que o app não está funcionando hoje. Você não precisa abrir, e isso não conta contra você.</string>
+    <string name="srv_push_excused_title">Dia %1$d na %2$s perdoado</string>
+    <string name="srv_push_excused_body">A moderação do TestTrack perdoou esse dia. Nada do que você tinha para abrir nele conta contra você.</string>
+    <string name="srv_push_seat_refused_title">%1$s não pôde entrar</string>
+    <string name="srv_push_seat_in_play_body">O Play mostra o app ao grupo de testadores, então ele conta para os quinze.</string>
+
+    <!-- ===== End of a run, leaving a crew and missed days. ===== -->
+    <string name="srv_push_finished_refunded_body">Você abriu todos os apps em todos os %1$s, então seus %2$s voltaram.</string>
+    <string name="srv_push_finished_claim_body">Você abriu todos os apps em todos os %1$s. Resgate seus %2$s no Histórico.</string>
+    <plurals name="srv_push_finished_body">
+        <item quantity="one">%1$d dia concluído. Já está no seu Histórico.</item>
+        <item quantity="many">Todos os %1$d dias concluídos. Já está no seu Histórico.</item>
+        <item quantity="other">Todos os %1$d dias concluídos. Já está no seu Histórico.</item>
+    </plurals>
+    <string name="srv_push_seat_left_title">%1$s saiu da %2$s</string>
+    <string name="srv_push_left_missed_two_body">Você perdeu dois dias seguidos, então seu app saiu da rodada e ninguém mais abre.</string>
+    <string name="srv_push_left_missed_and_bare_body">Você perdeu um dia e nenhuma foto chegou no outro, então seu app saiu da rodada e ninguém mais abre.</string>
+    <string name="srv_push_left_bare_body">Nenhuma foto chegou, então seu app saiu da rodada e ninguém mais abre.</string>
+    <string name="srv_push_bare_day_title">Sem fotos no dia %1$d na %2$s</string>
+    <string name="srv_push_missed_day_title">Você perdeu o dia %1$d na %2$s</string>
+    <string name="srv_push_bare_day_body">Nenhuma foto chegou no dia %1$d. Envie as de hoje, ou %2$s sai da equipe.</string>
+    <string name="srv_push_missed_day_body">Você abriu %1$d de %2$d. Se perder hoje também, %3$s sai da equipe.</string>
+    <string name="srv_push_missed_day_pictures_body">Você abriu %1$d de %2$d. Se perder hoje também, %3$s sai da equipe. Envie também as fotos de hoje.</string>
+    <plurals name="srv_push_apps_left_title">
+        <item quantity="one">Falta %1$d app hoje</item>
+        <item quantity="many">Faltam %1$d apps hoje</item>
+        <item quantity="other">Faltam %1$d apps hoje</item>
+    </plurals>
+    <string name="srv_push_apps_left_body">Abra antes da meia-noite para o dia contar.</string>
+
+    <!-- ===== Install checks and reports. ===== -->
+    <string name="srv_push_two_installed_body">Dois membros instalaram, então ele conta para os quinze.</string>
+    <string name="srv_push_came_back_title">%1$s voltou para você</string>
+    <string name="srv_push_came_back_body">Dois membros não conseguiram instalar. Corrija e pegue uma vaga de novo.</string>
+    <string name="srv_push_help_check_title">Ajude a verificar %1$s</string>
+    <string name="srv_push_help_check_body">Nossa verificação no Play não conseguiu olhar o app. Ele instalou para você? Duas respostas decidem.</string>
+    <string name="srv_push_reported_title">%1$s foi reportado</string>
+    <string name="srv_push_reported_again_title">%1$s foi reportado de novo</string>
+    <string name="srv_push_reported_body">%1$s: %2$s</string>
+    <string name="srv_push_reported_again_body">%1$s, dia %2$d: %3$s</string>
+    <string name="srv_push_needs_app_title">A %1$s precisa de mais um app</string>
+    <string name="srv_push_needs_app_body">Não deu para instalar %1$s, que voltou para o dono. A rodada começa quando a equipe lotar de novo.</string>
+
+    <!-- ===== A crew fills. ===== -->
+    <string name="srv_push_crew_full_title">A %1$s lotou</string>
+    <plurals name="srv_push_crew_full_body">
+        <item quantity="one">O dia 1 começa à meia-noite, no seu horário. Instale o outro app (%1$d) antes disso.</item>
+        <item quantity="many">O dia 1 começa à meia-noite, no seu horário. Instale os outros %1$d apps antes disso.</item>
+        <item quantity="other">O dia 1 começa à meia-noite, no seu horário. Instale os outros %1$d apps antes disso.</item>
+    </plurals>
+
+    <!-- ===== Reviews: answers and decisions. ===== -->
+    <string name="srv_push_answered_title">%1$s: o avaliador respondeu</string>
+    <string name="srv_push_answered_title_unnamed">Seu app: o avaliador respondeu</string>
+    <string name="srv_push_answered_body">Chegou a resposta à sua recusa. A moderação do TestTrack vai ver os dois lados.</string>
+    <string name="srv_push_accepted_after_title">Seu feedback sobre %1$s acabou aceito</string>
+    <plurals name="srv_push_tix_yours_body">
+        <item quantity="one">+%1$d tix é seu.</item>
+        <item quantity="many">+%1$d tix são seus.</item>
+        <item quantity="other">+%1$d tix são seus.</item>
+    </plurals>
+    <string name="srv_push_sided_with_you_title">A moderação decidiu a seu favor</string>
+    <plurals name="srv_push_review_stands_body">
+        <item quantity="one">Seu feedback sobre %1$s está mantido. +%2$d tix é seu.</item>
+        <item quantity="many">Seu feedback sobre %1$s está mantido. +%2$d tix são seus.</item>
+        <item quantity="other">Seu feedback sobre %1$s está mantido. +%2$d tix são seus.</item>
+    </plurals>
+    <string name="srv_push_sided_with_reviewer_title">A moderação deu razão ao avaliador</string>
+    <string name="srv_push_stands_fee_body">O feedback sobre %1$s está mantido, e a taxa saiu dos seus tix retidos.</string>
+    <string name="srv_push_stands_stake_back_body">O feedback sobre %1$s está mantido, e seus tix retidos voltaram.</string>
+    <string name="srv_push_sided_with_developer_title">A moderação deu razão ao desenvolvedor</string>
+    <string name="srv_push_not_paid_fee_body">Seu feedback sobre %1$s não foi pago, e a taxa saiu dos seus tix.</string>
+    <string name="srv_push_not_paid_body">Seu feedback sobre %1$s não foi pago.</string>
+    <string name="srv_push_refusal_stands_body">Sua recusa do feedback sobre %1$s está mantida, e seus tix retidos voltaram.</string>
+
+    <!-- ===== Reviews: waiting, running out and installs. ===== -->
+    <string name="srv_push_new_review_title">Novo feedback sobre %1$s</string>
+    <string name="srv_push_new_review_title_unnamed">Novo feedback sobre seu app</string>
+    <string name="srv_push_new_review_no_box_body">O Play não mostrou a caixa de avaliação, então o envio foi por aqui. Analise em até um dia.</string>
+    <string name="srv_push_new_review_live_body">Confira no Google Play em até um dia, ou ele é aceito automaticamente e pago.</string>
+    <string name="srv_push_new_review_body">Analise em até um dia, ou ele é aceito automaticamente e pago.</string>
+    <string name="srv_push_ran_out_title">Seu feedback sobre %1$s expirou</string>
+    <string name="srv_push_ran_out_title_unnamed">Seu feedback sobre o app expirou</string>
+    <string name="srv_push_ran_out_three_days_body">Ficou três dias sem concluir, então a vaga foi liberada.</string>
+    <string name="srv_push_ran_out_day_body">Ficou um dia sem concluir, então a vaga foi liberada.</string>
+    <string name="srv_push_ran_out_late_body">Não foi enviado em até %1$s depois do primeiro uso de %2$s, então a vaga foi liberada.</string>
+    <string name="srv_push_ready_title">Seu feedback sobre %1$s já pode ser concluído</string>
+    <string name="srv_push_ready_title_unnamed">Seu feedback já pode ser concluído</string>
+    <string name="srv_push_ready_body">Deixe no Google Play e envie o print.</string>
+    <string name="srv_push_uninstalled_title">Um avaliador desinstalou %1$s</string>
+    <string name="srv_push_uninstalled_title_unnamed">Um avaliador desinstalou seu app</string>
+    <string name="srv_push_uninstalled_body">O app foi removido menos de um dia depois da avaliação. Confira antes que ela seja aceita automaticamente.</string>
+    <string name="srv_push_fixed_title">Já dá para instalar %1$s</string>
+    <string name="srv_push_fixed_title_unnamed">Já dá para instalar o app</string>
+    <string name="srv_push_fixed_review_body">O desenvolvedor corrigiu. Abra seu feedback para continuar.</string>
+    <string name="srv_push_fixed_circle_body">O desenvolvedor corrigiu. Voltou ao Circle, se quiser tentar de novo.</string>
+    <string name="srv_push_hold_ended_title">Liberamos sua vaga de %1$s</string>
+    <string name="srv_push_hold_ended_title_unnamed">Liberamos sua vaga de feedback</string>
+    <string name="srv_push_hold_closed_body">O desenvolvedor encerrou o pedido. Nada conta contra você.</string>
+    <plurals name="srv_push_hold_unfixed_body">
+        <item quantity="one">O desenvolvedor não corrigiu em até %1$d dia. Nada conta contra você.</item>
+        <item quantity="many">O desenvolvedor não corrigiu em até %1$d dias. Nada conta contra você.</item>
+        <item quantity="other">O desenvolvedor não corrigiu em até %1$d dias. Nada conta contra você.</item>
+    </plurals>
+
+    <!-- ===== Invites. ===== -->
+    <plurals name="srv_push_invite_reward_title">
+        <item quantity="one">Prêmio do convite: %1$d tix</item>
+        <item quantity="many">Prêmio do convite: %1$d tix</item>
+        <item quantity="other">Prêmio do convite: %1$d tix</item>
+    </plurals>
+    <string name="srv_push_invite_reward_body">Sua primeira equipe terminou, então os tix do convite chegaram.</string>
+    <string name="srv_push_invite_thanks_body">%1$s terminou a primeira equipe. Valeu pelo convite.</string>
+    <string name="srv_push_invite_thanks_body_unnamed">Alguém terminou a primeira equipe. Valeu pelo convite.</string>
+    <string name="srv_push_invite_joined_title">%1$s entrou pelo seu convite</string>
+    <string name="srv_push_invite_joined_title_unnamed">Alguém entrou pelo seu convite</string>
+    <plurals name="srv_push_invite_both_body">
+        <item quantity="one">Quando a primeira equipe dessa pessoa terminar, vocês dois ganham %1$d tix.</item>
+        <item quantity="many">Quando a primeira equipe dessa pessoa terminar, vocês dois ganham %1$d tix.</item>
+        <item quantity="other">Quando a primeira equipe dessa pessoa terminar, vocês dois ganham %1$d tix.</item>
+    </plurals>
+    <plurals name="srv_push_invite_split_body">
+        <item quantity="one">Quando a primeira equipe dessa pessoa terminar, ela ganha %1$d tix e você, %2$d.</item>
+        <item quantity="many">Quando a primeira equipe dessa pessoa terminar, ela ganha %1$d tix e você, %2$d.</item>
+        <item quantity="other">Quando a primeira equipe dessa pessoa terminar, ela ganha %1$d tix e você, %2$d.</item>
+    </plurals>
+
+    <!-- ===== Reviews: accepted, refused, problems installing. ===== -->
+    <string name="srv_push_review_accepted_title">Seu feedback sobre %1$s foi aceito</string>
+    <string name="srv_push_review_refused_title">Seu feedback sobre %1$s foi recusado</string>
+    <plurals name="srv_push_review_refused_body">
+        <item quantity="one">Você tem %1$d hora para responder. Depois a moderação do TestTrack decide.</item>
+        <item quantity="many">Você tem %1$d horas para responder. Depois a moderação do TestTrack decide.</item>
+        <item quantity="other">Você tem %1$d horas para responder. Depois a moderação do TestTrack decide.</item>
+    </plurals>
+    <string name="srv_push_self_accepted_title">Aceite automático: feedback de %1$s</string>
+    <string name="srv_push_self_accepted_title_unnamed">Aceite automático: feedback do seu app</string>
+    <plurals name="srv_push_self_accepted_body">
+        <item quantity="one">Ninguém analisou a tempo, então %1$d tix foram pagos.</item>
+        <item quantity="many">Ninguém analisou a tempo, então %1$d tix foram pagos.</item>
+        <item quantity="other">Ninguém analisou a tempo, então %1$d tix foram pagos.</item>
+    </plurals>
+    <string name="srv_push_cannot_install_title">Um testador não consegue instalar %1$s</string>
+    <string name="srv_push_cannot_install_title_unnamed">Um testador não consegue instalar seu app</string>
+    <string name="srv_push_cannot_install_note_body">%1$s: %2$s</string>
+    <string name="srv_push_cannot_install_body">%1$s</string>
+    <string name="srv_push_cannot_install_list_body">%1$s. Confira sua lista de testadores.</string>
+    <string name="srv_push_paused_title">%1$s está pausado</string>
+    <string name="srv_push_paused_title_unnamed">Seu app está pausado</string>
+    <plurals name="srv_push_paused_body">
+        <item quantity="one">%1$d testador não consegue instalar. Novos testadores não podem pegar até você corrigir e tocar em Corrigi.</item>
+        <item quantity="many">%1$d testadores não conseguem instalar. Novos testadores não podem pegar até você corrigir e tocar em Corrigi.</item>
+        <item quantity="other">%1$d testadores não conseguem instalar. Novos testadores não podem pegar até você corrigir e tocar em Corrigi.</item>
+    </plurals>
+
+    <!-- ===== Private testing. ===== -->
+    <string name="srv_push_stopped_testing_title">%1$s parou de testar %2$s</string>
+    <string name="srv_push_stopped_testing_title_unnamed">%1$s parou de testar o app</string>
+    <string name="srv_push_not_testing_title">Você não testa mais %1$s</string>
+    <string name="srv_push_not_testing_title_unnamed">Você não testa mais o app</string>
+    <string name="srv_push_ask_title">%1$s convidou você a testar %2$s</string>
+    <string name="srv_push_ask_title_unnamed">Um dev convidou você a testar %1$s</string>
+    <string name="srv_push_ask_body">Abra o TestTrack para aceitar ou recusar.</string>
+    <string name="srv_push_took_off_body">%1$s tirou você do teste.</string>
+    <string name="srv_push_took_off_body_unnamed">Um desenvolvedor tirou você do teste.</string>
+    <string name="srv_push_will_test_title">%1$s vai testar %2$s</string>
+    <string name="srv_push_will_test_body">A resposta foi sim. Você vai ver cada dia em que o app for aberto.</string>
+    <string name="srv_push_declined_title">%1$s recusou testar %2$s</string>
+    <string name="srv_push_declined_body">Essa pessoa não vai testar. Não dá para convidar de novo nesta rodada.</string>
+    <string name="srv_push_tester_left_body">Os dias em que o app foi aberto continuam na sua lista.</string>
+
+    <!-- ===== Reports and new screenshots. ===== -->
+    <string name="srv_push_withdrawn_title">Relato sobre %1$s retirado</string>
+    <string name="srv_push_withdrawn_body">%1$s: um membro retirou o relato.</string>
+    <string name="srv_push_recheck_title">Mostre de novo sua avaliação de %1$s</string>
+    <string name="srv_push_recheck_title_unnamed">Mostre sua avaliação do app de novo</string>
+    <plurals name="srv_push_recheck_body">
+        <item quantity="one">O desenvolvedor não achou a avaliação no Google Play. Envie um novo print em até %1$d hora para receber.</item>
+        <item quantity="many">O desenvolvedor não achou a avaliação no Google Play. Envie um novo print em até %1$d horas para receber.</item>
+        <item quantity="other">O desenvolvedor não achou a avaliação no Google Play. Envie um novo print em até %1$d horas para receber.</item>
+    </plurals>
+    <string name="srv_push_rechecked_title">Novo print do feedback sobre %1$s</string>
+    <string name="srv_push_rechecked_title_unnamed">Novo print do feedback sobre seu app</string>
+    <string name="srv_push_rechecked_body">O Google pode estar ocultando a avaliação do público. Confira em até um dia, ou ela é aceita automaticamente e paga.</string>
+    <string name="srv_push_recheck_reminder_title">Sua avaliação ainda precisa de um novo print</string>
+    <plurals name="srv_push_recheck_reminder_body">
+        <item quantity="one">Falta cerca de %1$d hora. Abra no TestTrack e tire o print no Google Play.</item>
+        <item quantity="many">Faltam cerca de %1$d horas. Abra no TestTrack e tire o print no Google Play.</item>
+        <item quantity="other">Faltam cerca de %1$d horas. Abra no TestTrack e tire o print no Google Play.</item>
+    </plurals>
+    <string name="srv_push_unproven_owner_title">Sem novo print para %1$s</string>
+    <string name="srv_push_unproven_owner_title_unnamed">Sem novo print para seu app</string>
+    <string name="srv_push_unproven_owner_body">Não foi pago, seus tix retidos voltaram e a vaga está aberta de novo.</string>
+    <string name="srv_push_unproven_title">Seu feedback não foi pago</string>
+    <string name="srv_push_unproven_body">Nenhum print novo chegou a tempo depois que o desenvolvedor não achou a avaliação no Play.</string>
+    <string name="srv_push_updated_title">Print atualizado de %1$s</string>
+    <string name="srv_push_updated_title_unnamed">Print atualizado do seu app</string>
+    <string name="srv_push_updated_body">O avaliador enviou um novo print da avaliação. Confira antes que seja aceita automaticamente.</string>
+
+    <!-- ===== The team, and gifts. ===== -->
+    <string name="srv_push_taken_out_title">%1$s foi retirado da %2$s</string>
+    <string name="srv_push_taken_out_body">A moderação retirou o app.</string>
+    <string name="srv_push_request_stopped_title">Seu feedback sobre %1$s foi interrompido</string>
+    <string name="srv_push_request_stopped_body">A moderação retirou esse pedido, então o feedback acabou. Escolha outro.</string>
+    <plurals name="srv_push_gift_title">
+        <item quantity="one">%1$d tix de presente do TestTrack</item>
+        <item quantity="many">%1$d tix de presente do TestTrack</item>
+        <item quantity="other">%1$d tix de presente do TestTrack</item>
+    </plurals>
+    <string name="srv_push_gift_body">Já estão no seu saldo.</string>
+
+    <!-- ===== Volunteers. ===== -->
+    <string name="srv_push_bare_volunteer_title">Nenhuma foto sua na %1$s</string>
+    <string name="srv_push_bare_volunteer_body">Nenhuma foto chegou ontem. Envie as de hoje, ou sua vaga reabre.</string>
+    <string name="srv_push_volunteer_bare_body">Nenhuma foto chegou até o dia %1$d, então sua vaga reabriu.</string>
+    <string name="srv_push_volunteer_missed_body">Você não abriu todos os apps no dia %1$d, então sua vaga reabriu.</string>
+    <string name="srv_push_volunteer_closed_title">Sua vaga de voluntário na %1$s encerrou</string>
+    <string name="srv_push_volunteer_closed_body">Um app voltou para a rodada. Os dias que você concluiu estão pagos.</string>
+</resources>

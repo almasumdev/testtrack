@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App shell. -->
+    <string name="sys_ok">ঠিক আছে</string>
+    <string name="sys_account_deleted_title">এই অ্যাকাউন্ট ডিলিট করা হয়েছে</string>
+    <string name="sys_account_deleted_body">ফেরত পেতে সাপোর্টে লিখুন।</string>
+    <string name="sys_not_configured">কনফিগার করা নেই। local.properties.example কপি করে local.properties বানান, key-গুলো বসিয়ে আবার বিল্ড করুন।</string>
+    <string name="sys_request_on_circle">আপনার রিকোয়েস্ট Circle-এ গেছে।</string>
+
+    <!-- Sign-in sheet titles. -->
+    <string name="sys_signin_start_title">TestTrack-এ সাইন-ইন করুন</string>
+    <string name="sys_signin_working_title">সাইন-ইন হচ্ছে</string>
+    <string name="sys_signin_cancelled_title">সাইন-ইন বাতিল হয়েছে</string>
+    <string name="sys_signin_offline_title">ইন্টারনেট কানেকশন নেই</string>
+    <string name="sys_signin_no_account_title">কোনো Google অ্যাকাউন্ট পাওয়া যায়নি</string>
+    <string name="sys_signin_failed_title">সাইন-ইন হয়নি</string>
+    <string name="sys_signin_done_title">সাইন-ইন হয়ে গেছে</string>
+
+    <string name="sys_signin_start_why">আপনার crew, অ্যাপ আর tix অ্যাকাউন্টে সেভ থাকে, তাই যেকোনো ফোনে সাইন-ইন করলেই পাবেন।</string>
+    <string name="sys_continue_google">Google দিয়ে চালিয়ে যান</string>
+    <string name="sys_signin_testers_note">Google Play টেস্টারদের Google অ্যাকাউন্ট দিয়ে চেনে।</string>
+    <string name="sys_signin_working_why">কয়েক সেকেন্ড লাগবে।</string>
+    <string name="sys_signin_cancelled_why">আবার চেষ্টা করতে পারেন, বা ঘুরে দেখতে থাকুন।</string>
+    <string name="sys_signin_keep_looking">ঘুরে দেখুন</string>
+    <string name="sys_signin_offline_why">সাইন-ইন করতে ইন্টারনেট লাগে। Wi-Fi বা মোবাইল ডাটা চেক করে আবার চেষ্টা করুন।</string>
+    <string name="sys_signin_no_account_why">এই ফোনে একটা Google অ্যাকাউন্ট যোগ করে ফিরে এসে আবার চেষ্টা করুন।</string>
+    <string name="sys_signin_add_account">Google অ্যাকাউন্ট যোগ করুন</string>
+    <string name="sys_signin_failed_default">সাইন-ইন করানো যায়নি। আপনার অ্যাকাউন্ট ঠিক আছে। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="sys_signin_unreachable">এখন TestTrack-এ পৌঁছানো যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="sys_signin_google_silent">Google সাড়া দেয়নি। রিসেন্ট অ্যাপ থেকে TestTrack বন্ধ করে আবার খুলুন আর \"Google দিয়ে চালিয়ে যান\"-এ ট্যাপ করুন। আবার হলে ফোন রিস্টার্ট দিন। আপনার অ্যাকাউন্ট ঠিক আছে।</string>
+
+    <!-- Cards shown once after signing in. -->
+    <string name="sys_starter_title">শুরুর tix আগেই নেওয়া হয়ে গেছে</string>
+    <plurals name="sys_starter_body">
+        <item quantity="one">প্রতিটা ফোন একবারই শুরুর %1$d tix পায়, আর এই ফোন আগেই পেয়ে গেছে। আপনি 0 থেকে শুরু করবেন, অন্যদের অ্যাপ রিভিউ করে tix আয় করুন।</item>
+        <item quantity="other">প্রতিটা ফোন একবারই শুরুর %1$d tix পায়, আর এই ফোন আগেই পেয়ে গেছে। আপনি 0 থেকে শুরু করবেন, অন্যদের অ্যাপ রিভিউ করে tix আয় করুন।</item>
+    </plurals>
+    <string name="sys_invited_title">আপনাকে ইনভাইট করা হয়েছিল</string>
+    <plurals name="sys_invited_body">
+        <item quantity="one">প্রথম crew শেষ হলে %1$d tix পাবেন।</item>
+        <item quantity="other">প্রথম crew শেষ হলে %1$d tix পাবেন।</item>
+    </plurals>
+
+    <!-- Title and reason for each place that asks for a sign-in. -->
+    <string name="sys_reason_feedback_title">ফিডব্যাক নিতে সাইন-ইন করুন</string>
+    <string name="sys_reason_feedback_why">নিজের একটা অ্যাপের জন্য tix দিয়ে ফিডব্যাক নেবেন, তাই আগে সাইন-ইন লাগবে।</string>
+    <string name="sys_reason_review_title">অ্যাপ রিভিউ করতে সাইন-ইন করুন</string>
+    <string name="sys_reason_review_why">প্রতিটা রিভিউ শেষ করলে tix পাবেন, সেটা অ্যাকাউন্টে জমা থাকে। সাইন-ইন ছাড়াও Circle ঘুরে দেখতে পারেন।</string>
+    <string name="sys_reason_waiting_title">কী কী চেক বাকি দেখতে সাইন-ইন করুন</string>
+    <string name="sys_reason_waiting_why">এখানে আপনার অ্যাপের রিভিউ দেখবেন। সাইন-ইন ছাড়াও Circle-এর বাকিটা ঘুরে দেখতে পারেন।</string>
+    <string name="sys_reason_crew_title">Crew-তে জয়েন করতে সাইন-ইন করুন</string>
+    <string name="sys_reason_crew_why">সিট, প্রতি রাতের অ্যাপ আর শেষ করা crew, সবই আপনার অ্যাকাউন্টে থাকে। সাইন-ইন ছাড়াও \"খোলা\" ট্যাব দেখতে পারেন।</string>
+    <string name="sys_reason_apps_title">আপনার অ্যাপ দেখতে সাইন-ইন করুন</string>
+    <string name="sys_reason_apps_why">এখানে আপনার যোগ করা অ্যাপ আর সেগুলোর টেস্ট কেমন চলছে দেখবেন। সাইন-ইন ছাড়াও TestTrack-এর বাকিটা ঘুরে দেখতে পারেন।</string>
+    <string name="sys_reason_record_title">আপনার Record দেখতে সাইন-ইন করুন</string>
+    <string name="sys_reason_record_why">এখানে আপনার লেভেল, tix আর কী কী করেছেন দেখবেন। সাইন-ইন ছাড়াও TestTrack-এর বাকিটা ঘুরে দেখতে পারেন।</string>
+    <string name="sys_reason_add_title">অ্যাপ যোগ করতে সাইন-ইন করুন</string>
+    <string name="sys_reason_add_why">যোগ করা অ্যাপ আপনার অ্যাকাউন্টে থাকে, তাই আগে সাইন-ইন লাগে।</string>
+
+    <!-- Reminders row. -->
+    <string name="sys_remind_turn_on_title">রিমাইন্ডার চালু করুন</string>
+    <string name="sys_remind_turn_on_why">রাত 8টায় অ্যাপ বাকি থাকলে</string>
+    <string name="sys_remind_turn_on">চালু করুন</string>
+    <string name="sys_remind_off_title">রিমাইন্ডার বন্ধ</string>
+    <string name="sys_remind_off_why">Android সেটিংসে বন্ধ</string>
+    <string name="sys_remind_settings">সেটিংস</string>
+
+    <!-- Testers group sheet. -->
+    <string name="sys_group_title_checking">টেস্টার গ্রুপ চেক হচ্ছে</string>
+    <string name="sys_group_title_join">টেস্টার গ্রুপে জয়েন করুন</string>
+    <string name="sys_group_title_joined">আপনি টেস্টার গ্রুপে আছেন</string>
+    <string name="sys_group_title_still_out">এখনো গ্রুপে নেই</string>
+    <string name="sys_group_title_failed">গ্রুপ চেক করা যায়নি</string>
+
+    <string name="sys_group_checking_why">রিভিউ আর crew টেস্টিংয়ে এটা লাগে। কয়েক সেকেন্ড লাগবে।</string>
+    <string name="sys_group_join_why">অ্যাপের মালিকরা এই গ্রুপের সাথে তাদের closed test শেয়ার করেন। একবার জয়েন করলেই Play থেকে ইনস্টল করতে পারবেন।</string>
+    <string name="sys_group_joined_why">রিভিউ আর crew টেস্টিং আপনার জন্য খোলা।</string>
+    <string name="sys_group_still_out_why">\"Join group\"-এ ট্যাপ করার পর Google-এর এক-দুই মিনিট লাগতে পারে। তারপরও গ্রুপে না দেখালে এই দুটো জিনিস চেক করুন।</string>
+    <string name="sys_group_still_in">আগেই জয়েন করে থাকলে আপনি গ্রুপেই আছেন।</string>
+
+    <string name="sys_group_this_account">এই Google অ্যাকাউন্ট</string>
+    <string name="sys_group_status_checking">এখন চেক হচ্ছে</string>
+    <string name="sys_group_status_out">এখনো গ্রুপে নেই</string>
+    <string name="sys_group_status_in">টেস্টার গ্রুপে আছে</string>
+    <string name="sys_group_status_checked">এইমাত্র চেক করা</string>
+    <string name="sys_group_status_failed">চেক করা যায়নি</string>
+
+    <string name="sys_not_now">এখন থাক</string>
+    <string name="sys_group_button_checking">চেক হচ্ছে</string>
+    <string name="sys_group_open">গ্রুপ খুলুন</string>
+    <string name="sys_group_already_joined">আমি আগেই জয়েন করেছি</string>
+    <string name="sys_group_check_again">আবার চেক করুন</string>
+    <string name="sys_group_open_again">গ্রুপ আবার খুলুন</string>
+
+    <string name="sys_group_step_open">এই অ্যাকাউন্ট দিয়ে গ্রুপ খুলুন</string>
+    <string name="sys_group_step_join">[b]\"Join group\"[/b]-এ ট্যাপ করুন</string>
+    <string name="sys_group_step_join_note">জয়েনের পর Google বলতে পারে পোস্ট দেখতে পারবেন না। এটা স্বাভাবিক, আপনি গ্রুপে ঢুকে গেছেন।</string>
+    <string name="sys_group_step_return">এখানে ফিরে আসুন, আমরা আবার চেক করব</string>
+    <string name="sys_group_hint_account">অন্য অ্যাকাউন্ট দেখাচ্ছে?</string>
+    <string name="sys_group_hint_account_answer">ওপরে এই অ্যাকাউন্টে বদলে তারপর জয়েন করুন</string>
+
+    <string name="sys_group_offline">টেস্টার গ্রুপ চেক করা যায়নি। কানেকশন চেক করে আবার চেষ্টা করুন।</string>
+    <string name="sys_group_check_failed">টেস্টার গ্রুপ চেক করা যায়নি। আবার চেষ্টা করুন।</string>
+
+    <!-- How to add the testers group in Play Console. -->
+    <string name="sys_howto_title">টেস্টার গ্রুপ যোগ করুন</string>
+    <string name="sys_howto_step_open">Play Console-এ Closed testing খুলুন</string>
+    <string name="sys_howto_step_track">আপনার track খুলে তার Testers ট্যাবে যান</string>
+    <string name="sys_howto_step_paste">Google Groups বেছে ঠিকানা পেস্ট করে সেভ করুন</string>
+    <string name="sys_howto_step_rollout">ওই track-এ একটা রিলিজ রোলআউট করুন</string>
+    <string name="sys_howto_zoom">জুম করতে পিঞ্চ বা ডাবল ট্যাপ করুন</string>
+
+    <!-- The screen an emulator gets. -->
+    <string name="sys_emulator_robot">আসল ফোন লাগবে</string>
+    <string name="sys_emulator_title">TestTrack চালাতে আসল ফোন লাগে</string>
+    <string name="sys_emulator_body">টেস্টারদের আসল ফোনে আসল মানুষ হতে হয়, তাই TestTrack এমুলেটরে চলে না।</string>
+    <string name="sys_emulator_tell_us">এটা আসল ফোন? আমাদের জানান</string>
+
+    <!-- Error lines. -->
+    <string name="sys_error_generic">কিছু একটা সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="sys_error_server_unreachable">সার্ভারে পৌঁছানো যায়নি। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="sys_error_session_ended">আপনার সেশন শেষ হয়েছে। আবার সাইন-ইন করুন।</string>
+
+    <!-- Chat notifications. -->
+    <string name="sys_chat_channel">Crew চ্যাট</string>
+    <string name="sys_chat_channel_about">আপনার crew চ্যাটের নতুন মেসেজ।</string>
+    <string name="sys_chat_mentions_channel">Crew চ্যাটে মেনশন</string>
+    <string name="sys_chat_mentions_channel_about">Crew চ্যাটে কেউ আপনাকে মেনশন করলে।</string>
+    <plurals name="sys_chat_new_in">
+        <item quantity="one">%2$s-এ %1$dটা নতুন</item>
+        <item quantity="other">%2$s-এ %1$dটা নতুন</item>
+    </plurals>
+    <string name="sys_chat_sent_picture">%1$s একটা ছবি পাঠিয়েছেন</string>
+
+    <!-- Feedback notifications. -->
+    <string name="sys_feedback_channel">ফিডব্যাক</string>
+    <string name="sys_feedback_channel_about">চেক করার রিভিউ, আর আপনার রিভিউ approve বা reject হলে।</string>
+
+    <string name="sys_feedback_new_review">%1$s-এর নতুন রিভিউ</string>
+    <string name="sys_feedback_new_review_yours">আপনার অ্যাপের নতুন রিভিউ</string>
+    <string name="sys_feedback_sent_theirs">%1$s রিভিউ পাঠিয়েছেন।</string>
+    <string name="sys_feedback_sent_theirs_unnamed">একজন রিভিউয়ার রিভিউ পাঠিয়েছেন।</string>
+    <string name="sys_feedback_check_on_play">Google Play-তে চেক করুন। না করলে কয়েক দিন পর নিজে থেকেই approve হবে।</string>
+    <string name="sys_feedback_accepts_in_day">চেক না করলে এক দিন পর নিজে থেকেই approve হবে।</string>
+    <string name="sys_feedback_soon_title">%1$s-এর রিভিউ শিগগিরই নিজে থেকে approve হবে</string>
+    <string name="sys_feedback_soon_title_yours">আপনার অ্যাপের রিভিউ শিগগিরই নিজে থেকে approve হবে</string>
+    <string name="sys_feedback_soon_body">প্রায় %1$d ঘণ্টা পর এটা approve হয়ে tix চলে যাবে। কিছু ভুল থাকলে এখনই চেক করুন।</string>
+
+    <string name="sys_feedback_accepted">%1$s-এর রিভিউ approve হয়েছে</string>
+    <string name="sys_feedback_accepted_unnamed">অ্যাপের রিভিউটা approve হয়েছে</string>
+    <plurals name="sys_feedback_tix_yours">
+        <item quantity="one">+%1$d tix আপনার।</item>
+        <item quantity="other">+%1$d tix আপনার।</item>
+    </plurals>
+    <string name="sys_feedback_refused">%1$s-এর রিভিউ reject হয়েছে</string>
+    <string name="sys_feedback_refused_unnamed">অ্যাপের রিভিউটা reject হয়েছে</string>
+    <string name="sys_feedback_answer_left">উত্তর দিতে %1$s বাকি।</string>
+    <string name="sys_feedback_answer_once">একবার উত্তর দিতে পারবেন।</string>
+    <string name="sys_feedback_then_team">তারপর TestTrack টিম সিদ্ধান্ত নেবে।</string>
+    <string name="sys_feedback_team_deciding">TestTrack টিম সিদ্ধান্ত নিচ্ছে।</string>
+    <string name="sys_feedback_unpaid">%1$s-এর রিভিউয়ের tix পাননি</string>
+    <string name="sys_feedback_unpaid_unnamed">অ্যাপের রিভিউয়ের tix পাননি</string>
+    <string name="sys_feedback_no_screenshot">সময়মতো নতুন স্ক্রিনশট আসেনি।</string>
+    <string name="sys_feedback_sided">TestTrack টিম ডেভেলপারের পক্ষে সিদ্ধান্ত দিয়েছে</string>
+    <string name="sys_feedback_unpaid_line">%1$s-এর রিভিউয়ের জন্য tix দেওয়া হয়নি।</string>
+    <string name="sys_feedback_unpaid_line_unnamed">অ্যাপের রিভিউয়ের জন্য tix দেওয়া হয়নি।</string>
+    <string name="sys_feedback_ran_out">%1$s-এর রিভিউয়ের সময় শেষ</string>
+    <string name="sys_feedback_ran_out_unnamed">অ্যাপের রিভিউয়ের সময় শেষ</string>
+    <string name="sys_feedback_ran_out_visit">প্রথম ভিজিটের চার দিনের মধ্যে পাঠানো হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</string>
+    <string name="sys_feedback_ran_out_three_days">তিন দিনেও শেষ হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</string>
+    <string name="sys_feedback_ran_out_day">এক দিনেও শেষ হয়নি, তাই স্লট ছেড়ে দেওয়া হয়েছে।</string>
+
+    <string name="sys_hold_title">%1$s ইনস্টল করতে আর 10 মিনিট</string>
+    <string name="sys_hold_body">এরপর আপনার স্লট অন্য কেউ পেতে পারেন।</string>
+
+    <string name="sys_crews_channel">Crew</string>
+    <string name="sys_crews_channel_about">আপনার crew: ভরছে, শুরু হচ্ছে, আজ রাতের অ্যাপ, রিপোর্ট আর মিস হওয়া দিন।</string>
+
+    <!-- Sending a picture: why it did not go. -->
+    <string name="sys_picture_full_later">এখন ছবি সেভ করা যাচ্ছে না। পরে নিজে থেকেই যাবে।</string>
+    <string name="sys_picture_full_now">এখন ছবি সেভ করা যাচ্ছে না। পরে আবার চেষ্টা করুন।</string>
+    <string name="sys_picture_update">ছবিটা পাঠাতে TestTrack আপডেট করুন।</string>
+    <string name="sys_picture_too_big">ছবিটা অনেক বড়। ছোট একটা বেছে নিন।</string>
+    <string name="sys_picture_not_usable">ছবিটা ব্যবহার করা যাবে না। অন্য একটা বেছে নিন।</string>
+    <string name="sys_picture_try_later">ছবিটা পাঠানো যায়নি। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="sys_picture_unreadable">ছবিটা পড়া যায়নি।</string>
+    <string name="sys_picture_account_changed">অ্যাকাউন্ট বদলে গেছে। যে অ্যাকাউন্ট থেকে ছবিগুলো তোলা, সেটায় ফিরলে যাবে।</string>
+    <string name="sys_picture_offline">TestTrack-এ পৌঁছানো যায়নি। অনলাইনে ফিরলে ছবিগুলো নিজে থেকেই যাবে।</string>
+
+    <!-- The floating camera button. -->
+    <string name="sys_capture_button">রিভিউয়ের স্ক্রিনশট তুলুন। সরাতে টেনে নিন।</string>
+    <string name="sys_capture_notification">রিভিউ স্ক্রিনশট তুলতে ক্যামেরা বাটনে ট্যাপ করুন</string>
+    <string name="sys_capture_channel">রিভিউ স্ক্রিনশট</string>
+
+    <string name="sys_camera_notification">আজ রাতে যে অ্যাপ খুলছেন, প্রতিটার একটা ছবি তোলা হচ্ছে</string>
+    <string name="sys_camera_channel">আজ রাতের ছবি</string>
+
+    <!-- Taking back a report. -->
+    <string name="sys_withdraw_none">তুলে নেওয়ার মতো কোনো রিপোর্ট নেই।</string>
+    <string name="sys_withdraw_night_over">ওই রাত শেষ, তাই রিপোর্টটা থাকবে।</string>
+    <string name="sys_withdraw_whole_run">রিপোর্টটা পুরো run-এর, তাই থাকবে।</string>
+    <string name="sys_withdraw_app_out">অ্যাপটা crew থেকে বাদ, তাই রিপোর্টটা থাকবে।</string>
+
+    <!-- The night's round of opening apps. -->
+    <plurals name="sys_round_skipped">
+        <item quantity="one">%1$dটা অ্যাপ স্কিপ হয়েছে।</item>
+        <item quantity="other">%1$dটা অ্যাপ স্কিপ হয়েছে।</item>
+    </plurals>
+    <string name="sys_round_short">%1$s খোলা ছিল %2$d সেকেন্ড। কাউন্ট হতে %3$d সেকেন্ড লাগে।</string>
+    <string name="sys_round_not_installed">%1$s এই ফোনে নেই।</string>
+    <string name="sys_round_not_opened">%1$s খোলেনি।</string>
+    <string name="sys_round_not_saved">%1$s সেভ হয়নি। অনলাইনে এলে আবার খুলুন।</string>
+    <string name="sys_round_you_skipped">আপনি %1$s স্কিপ করেছেন।</string>
+    <string name="sys_round_broke">%1$s-এ কিছু সমস্যা হয়েছে। স্কিপ করা হলো।</string>
+    <string name="sys_round_stopped_at">%1$s-এ থেমে গেছে। চালিয়ে যেতে Open all-এ ট্যাপ করুন।</string>
+    <string name="sys_round_sharing_stopped">স্ক্রিন শেয়ার বন্ধ হয়ে গেছে। চালিয়ে যেতে Open all-এ ট্যাপ করুন।</string>
+    <string name="sys_round_usage_off">Usage access বন্ধ। চালু করে Open all-এ ট্যাপ করুন।</string>
+    <string name="sys_round_not_opening">টাইমার থেকে অ্যাপ খুলছে না। আবার চেষ্টা করতে Open all-এ ট্যাপ করুন।</string>
+    <string name="sys_round_offline">TestTrack-এ পৌঁছানো যায়নি, তাই রাউন্ড থেমে গেছে। অনলাইনে এলে Open all-এ ট্যাপ করুন।</string>
+    <string name="sys_round_new_night">নতুন রাত শুরু হয়েছে। আবার Open all-এ ট্যাপ করুন।</string>
+    <plurals name="sys_round_missing">
+        <item quantity="one">%1$dটা ছবি নেই। লিস্টে অ্যাপটার পাশ থেকে দিন।</item>
+        <item quantity="other">%1$dটা ছবি নেই। লিস্টে অ্যাপগুলোর পাশ থেকে দিন।</item>
+    </plurals>
+    <plurals name="sys_round_counted_missing">
+        <item quantity="one">কাউন্ট হয়েছে, কিন্তু %1$dটা ছবি নেই। লিস্টে অ্যাপটার পাশ থেকে দিন।</item>
+        <item quantity="other">কাউন্ট হয়েছে, কিন্তু %1$dটা ছবি নেই। লিস্টে অ্যাপগুলোর পাশ থেকে দিন।</item>
+    </plurals>
+
+    <!-- The small floating control. -->
+    <string name="sys_dock_sign_in">সাইন-ইন</string>
+    <string name="sys_dock_username">ইউজার</string>
+    <string name="sys_dock_password">পাসওয়ার্ড</string>
+    <string name="sys_dock_also">আরও</string>
+    <string name="sys_dock_filled">বসানো হয়েছে</string>
+    <string name="sys_dock_copied">কপি হয়েছে</string>
+    <string name="sys_dock_copy_part">%1$s কপি করুন</string>
+</resources>

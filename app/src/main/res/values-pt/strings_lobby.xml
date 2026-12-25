@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Headings on a crew's page. -->
+    <string name="lobby_heading_your_app">Seu app</string>
+    <string name="lobby_heading_your_part">Sua parte</string>
+    <string name="lobby_heading_apps">Apps</string>
+    <string name="lobby_heading_your_nights">Seus dias</string>
+    <string name="lobby_heading_does_it_install">Instala no seu celular?</string>
+    <string name="lobby_record_load_failed">Esta equipe não carregou</string>
+
+    <!-- Deciding an app. -->
+    <plurals name="lobby_decides">
+        <item quantity="one">%1$d resposta Sim ou %1$d resposta Não decide.</item>
+        <item quantity="many">%1$d respostas Sim ou %1$d respostas Não decidem.</item>
+        <item quantity="other">%1$d respostas Sim ou %1$d respostas Não decidem.</item>
+    </plurals>
+    <string name="lobby_asked_why">O Play não conseguiu verificar estes, então os membros decidem.</string>
+    <string name="lobby_asked_step_install">1. Instale o app pela linha dele.</string>
+    <string name="lobby_asked_step_answer">2. Depois de instalado, a linha pergunta se funciona. Responda Sim ou Não.</string>
+    <string name="lobby_asked_step_wont">3. Não instala? Toque na linha e avise.</string>
+
+    <!-- Card of a crew that has not started. -->
+    <string name="lobby_chip_filling">Enchendo, %1$d de %2$d</string>
+    <plurals name="lobby_more_and_starts">
+        <item quantity="one">Mais %1$d e começa</item>
+        <item quantity="many">Mais %1$d e começa</item>
+        <item quantity="other">Mais %1$d e começa</item>
+    </plurals>
+    <string name="lobby_filling_line">Começa à meia-noite, no seu horário, no dia em que a equipe lotar. Já instale os outros apps, e no dia 1 é só abrir.</string>
+    <plurals name="lobby_meter_in">
+        <item quantity="one">%1$d confirmado</item>
+        <item quantity="many">%1$d confirmados</item>
+        <item quantity="other">%1$d confirmados</item>
+    </plurals>
+    <plurals name="lobby_meter_checked">
+        <item quantity="one">%1$d em verificação</item>
+        <item quantity="many">%1$d em verificação</item>
+        <item quantity="other">%1$d em verificação</item>
+    </plurals>
+    <string name="lobby_meter_in_and_checked">%1$s, %2$s</string>
+    <plurals name="lobby_meter_seats">
+        <item quantity="one">%1$d vaga</item>
+        <item quantity="many">%1$d vagas</item>
+        <item quantity="other">%1$d vagas</item>
+    </plurals>
+    <string name="lobby_chip_volunteer_from">Voluntário a partir do dia %1$d</string>
+    <string name="lobby_starts_in">Começa em %1$s</string>
+    <string name="lobby_starts_in_any_moment">Começa a qualquer momento</string>
+    <plurals name="lobby_volunteer_wait_line">
+        <item quantity="one">Instale o app antes da meia-noite, no seu horário. Até lá, nada conta.</item>
+        <item quantity="many">Instale os %1$d apps antes da meia-noite, no seu horário. Até lá, nada conta.</item>
+        <item quantity="other">Instale os %1$d apps antes da meia-noite, no seu horário. Até lá, nada conta.</item>
+    </plurals>
+    <string name="lobby_you_join_night">Você entra no dia %1$d</string>
+    <plurals name="lobby_nights_for_you">
+        <item quantity="one">%1$d dia para você</item>
+        <item quantity="many">%1$d dias para você</item>
+        <item quantity="other">%1$d dias para você</item>
+    </plurals>
+    <string name="lobby_chip_joining_day">Entrando no dia %1$d</string>
+    <string name="lobby_joining_line">Esta equipe já está rodando. Seu primeiro dia é o dia %1$d, a partir da meia-noite no seu horário. Instale os outros antes disso e nenhum dia conta contra você.</string>
+    <string name="lobby_you_join_day">Você entra no dia %1$d</string>
+    <plurals name="lobby_days_for_you">
+        <item quantity="one">%1$d dia para você</item>
+        <item quantity="many">%1$d dias para você</item>
+        <item quantity="other">%1$d dias para você</item>
+    </plurals>
+    <string name="lobby_chip_full">Lotada, %1$d de %2$d</string>
+    <plurals name="lobby_full_line">
+        <item quantity="one">O dia 1 começa à meia-noite, no seu horário. Instale o outro (%1$d) antes disso e nenhum dia conta contra você.</item>
+        <item quantity="many">O dia 1 começa à meia-noite, no seu horário. Instale os outros %1$d antes disso e nenhum dia conta contra você.</item>
+        <item quantity="other">O dia 1 começa à meia-noite, no seu horário. Instale os outros %1$d antes disso e nenhum dia conta contra você.</item>
+    </plurals>
+    <string name="lobby_everyone_in">Todo mundo entrou</string>
+    <string name="lobby_day_one_midnight">Dia 1 à meia-noite, no seu horário</string>
+
+    <!-- Your app's card before the start. -->
+    <string name="lobby_chip_checking">Verificando</string>
+    <string name="lobby_chip_in">Confirmado</string>
+    <string name="lobby_app_checking">O Play não conseguiu verificar, então os membros estão testando.</string>
+    <string name="lobby_app_reported">O Play mostra o app ao grupo de testadores, mas um membro teve problema.</string>
+    <string name="lobby_app_shown_full">O Play mostra o app ao grupo de testadores. A equipe lotou, então agora ele não sai mais.</string>
+    <string name="lobby_app_shown">O Play mostra o app ao grupo de testadores.</string>
+    <string name="lobby_votes_so_far">Até agora: Sim %1$d, Não %2$d.</string>
+    <string name="lobby_check_sign_in">Confira se o login funciona.</string>
+    <string name="lobby_one_more_report">Mais um relato e ele volta para você. Confira se o login ainda funciona.</string>
+    <string name="lobby_take_back_out">Tirar o app</string>
+    <string name="lobby_taking_out">Tirando</string>
+    <plurals name="lobby_tix_come_back">
+        <item quantity="one">Seu %1$d tix volta por inteiro.</item>
+        <item quantity="many">Seus %1$d tix voltam por inteiro.</item>
+        <item quantity="other">Seus %1$d tix voltam por inteiro.</item>
+    </plurals>
+    <plurals name="lobby_reports">
+        <item quantity="one">%1$d relato</item>
+        <item quantity="many">%1$d relatos</item>
+        <item quantity="other">%1$d relatos</item>
+    </plurals>
+
+    <!-- Sent back or taken out before the run. -->
+    <string name="lobby_chip_sent_back">Devolvido</string>
+    <string name="lobby_chip_taken_out">Retirado</string>
+    <string name="lobby_not_in_any_more">Não está mais na %1$s.</string>
+    <string name="lobby_team_took_app_out">A moderação do TestTrack retirou seu app</string>
+    <string name="lobby_your_app_came_back">Seu app voltou para você</string>
+    <string name="lobby_it_is_not_in">Ele não está mais na %1$s.</string>
+    <string name="lobby_came_back_before_run">Voltou para você antes da rodada.</string>
+    <string name="lobby_members_wrote">O que os membros escreveram. O autor não aparece.</string>
+    <string name="lobby_put_in_again">Colocar em uma equipe de novo</string>
+    <string name="lobby_fix_then_put_in">Corrija e coloque de novo</string>
+    <string name="lobby_fix_whats_wrong">Corrija o problema e coloque em uma equipe de novo.</string>
+
+    <!-- What happened to the tix. -->
+    <plurals name="lobby_tix_are_back">
+        <item quantity="one">Seu %1$d tix voltou.</item>
+        <item quantity="many">Seus %1$d tix voltaram.</item>
+        <item quantity="other">Seus %1$d tix voltaram.</item>
+    </plurals>
+    <plurals name="lobby_tix_on_way_back">
+        <item quantity="one">Seu %1$d tix está voltando.</item>
+        <item quantity="many">Seus %1$d tix estão voltando.</item>
+        <item quantity="other">Seus %1$d tix estão voltando.</item>
+    </plurals>
+    <string name="lobby_placed_free">A vaga foi dada de graça pela moderação do TestTrack, então não havia o que devolver.</string>
+    <plurals name="lobby_its_tix_refunded">
+        <item quantity="one">O %1$d tix dele foi devolvido.</item>
+        <item quantity="many">Os %1$d tix dele foram devolvidos.</item>
+        <item quantity="other">Os %1$d tix dele foram devolvidos.</item>
+    </plurals>
+    <string name="lobby_seats_kept">Depois que a rodada começa, a vaga não é devolvida, então os tix dela não voltam.</string>
+
+    <!-- Crew card in the list. -->
+    <string name="lobby_row_count_in">%1$d de %2$d apps</string>
+    <string name="lobby_row_taken_out">Retirado pela moderação</string>
+    <string name="lobby_row_needs_fix">Seu app precisa de correção</string>
+    <string name="lobby_row_checking">Membros verificando seu app</string>
+    <string name="lobby_row_starts_any_moment">Começa a qualquer momento</string>
+    <string name="lobby_row_seat_held">Sua vaga está garantida</string>
+    <string name="lobby_row_votes">Sim %1$d, Não %2$d</string>
+    <plurals name="lobby_row_check_reports">
+        <item quantity="one">Ver o relato</item>
+        <item quantity="many">Ver os relatos</item>
+        <item quantity="other">Ver os relatos</item>
+    </plurals>
+    <string name="lobby_row_your_day">Seu dia %1$d</string>
+    <string name="lobby_row_at_midnight">À meia-noite</string>
+    <plurals name="lobby_row_more_to_start">
+        <item quantity="one">Falta %1$d para começar</item>
+        <item quantity="many">Faltam %1$d para começar</item>
+        <item quantity="other">Faltam %1$d para começar</item>
+    </plurals>
+    <plurals name="lobby_row_tix_returned">
+        <item quantity="one">%1$d tix devolvido</item>
+        <item quantity="many">%1$d tix devolvidos</item>
+        <item quantity="other">%1$d tix devolvidos</item>
+    </plurals>
+    <string name="lobby_row_no_tix_charged">Nenhum tix cobrado</string>
+    <string name="lobby_row_no_tix_returned">Nenhum tix devolvido</string>
+    <string name="lobby_row_see_refund">Ver a devolução</string>
+
+    <!-- Strip of app icons, TalkBack. -->
+    <plurals name="lobby_icons_confirmed">
+        <item quantity="one">%1$d confirmado</item>
+        <item quantity="many">%1$d confirmados</item>
+        <item quantity="other">%1$d confirmados</item>
+    </plurals>
+    <plurals name="lobby_icons_checking">
+        <item quantity="one">%1$d em verificação</item>
+        <item quantity="many">%1$d em verificação</item>
+        <item quantity="other">%1$d em verificação</item>
+    </plurals>
+    <plurals name="lobby_icons_open">
+        <item quantity="one">%1$d vaga livre</item>
+        <item quantity="many">%1$d vagas livres</item>
+        <item quantity="other">%1$d vagas livres</item>
+    </plurals>
+    <string name="lobby_icons_summary">%1$s, %2$s, %3$s.</string>
+    <string name="lobby_icons_your_dot">O ponto marca o seu app.</string>
+
+    <!-- Line under an app's name. -->
+    <string name="lobby_owner_by">de %1$s</string>
+    <string name="lobby_owner_by_sign_in">de %1$s, [b]tem login[/b]</string>
+    <string name="lobby_owner_by_not_from_play">de %1$s, não instalado pelo Google Play</string>
+    <string name="lobby_owner_by_votes">de %1$s, Sim %2$d, Não %3$d</string>
+    <string name="lobby_owner_by_sign_in_votes">de %1$s, [b]tem login[/b], Sim %2$d, Não %3$d</string>
+    <string name="lobby_owner_by_on_phone">de %1$s, no seu celular</string>
+    <string name="lobby_owner_by_yes_so_far">de %1$s, Sim até agora: %2$d</string>
+    <string name="lobby_owner_by_sign_in_yes_so_far">de %1$s, [b]tem login[/b], Sim até agora: %2$d</string>
+    <string name="lobby_owner_by_nobody_answered">de %1$s, ninguém respondeu ainda</string>
+    <string name="lobby_owner_by_sign_in_nobody_answered">de %1$s, [b]tem login[/b], ninguém respondeu ainda</string>
+    <string name="lobby_chip_reported">Reportado</string>
+    <string name="lobby_chip_being_checked">Em verificação</string>
+    <string name="lobby_chip_installed">Instalado</string>
+    <string name="lobby_chip_said_yes">Você disse Sim</string>
+    <string name="lobby_chip_said_no">Você disse Não</string>
+    <string name="lobby_button_it_installed">Instalou</string>
+
+    <!-- Private testers. -->
+    <string name="lobby_private_testers">Testadores privados</string>
+    <string name="lobby_private_cancel_invite_title">Cancelar o convite de %1$s?</string>
+    <string name="lobby_private_remove_title">Remover %1$s?</string>
+    <string name="lobby_private_ask_again">Você pode convidar de novo depois.</string>
+    <string name="lobby_private_remove_body">%1$s para de testar %2$s, e os dias dessa pessoa saem desta lista.</string>
+    <string name="lobby_private_cancel_invite">Cancelar convite</string>
+    <string name="lobby_private_keep">Manter</string>
+    <string name="lobby_private_load_failed">Os testadores privados não carregaram</string>
+    <string name="lobby_private_none_title">Nenhum testador privado ainda</string>
+    <string name="lobby_private_none_body">Adicione pessoas pelo e-mail da conta delas no TestTrack. Elas abrem %1$s quando quiserem, e só você vê.</string>
+    <string name="lobby_private_add_tester">Adicionar testador</string>
+    <string name="lobby_private_testers_heading">Testadores</string>
+    <string name="lobby_private_only_you">Só você vê isto.</string>
+    <string name="lobby_private_grid_note">Se o app foi aberto ou não, em cada dia do teste</string>
+    <string name="lobby_private_ends_tonight">Os testes terminam com a %1$s depois de hoje.</string>
+    <plurals name="lobby_private_ends_in">
+        <item quantity="one">Os testes terminam com a %1$s em %2$d dia.</item>
+        <item quantity="many">Os testes terminam com a %1$s em %2$d dias.</item>
+        <item quantity="other">Os testes terminam com a %1$s em %2$d dias.</item>
+    </plurals>
+    <plurals name="lobby_private_count_testing">
+        <item quantity="one">%1$d testando</item>
+        <item quantity="many">%1$d testando</item>
+        <item quantity="other">%1$d testando</item>
+    </plurals>
+    <plurals name="lobby_private_count_invited">
+        <item quantity="one">%1$d convidado</item>
+        <item quantity="many">%1$d convidados</item>
+        <item quantity="other">%1$d convidados</item>
+    </plurals>
+    <string name="lobby_private_counts_one">%1$s. Só você vê.</string>
+    <string name="lobby_private_counts_two">%1$s, %2$s. Só você vê.</string>
+    <string name="lobby_private_counts_none">Adicione pessoas por e-mail. Só você vê.</string>
+
+    <!-- A tester's state. -->
+    <string name="lobby_tester_invited">Convite enviado, sem resposta ainda</string>
+    <string name="lobby_tester_declined">Recusou seu convite</string>
+    <string name="lobby_tester_left">Parou de testar</string>
+    <string name="lobby_tester_ended">Teste encerrado</string>
+    <string name="lobby_tester_removed">Removido</string>
+    <string name="lobby_opened_tonight">Abriu hoje</string>
+    <string name="lobby_not_opened_tonight">Não abriu hoje</string>
+    <string name="lobby_tester_nobody">Ninguém testando agora</string>
+    <string name="lobby_tester_opened_of">%1$d de %2$d abriram hoje</string>
+
+    <!-- Invite sheet. -->
+    <string name="lobby_add_title">Adicionar testador privado</string>
+    <string name="lobby_add_until">Até o fim da %1$s</string>
+    <string name="lobby_add_email">E-mail</string>
+    <string name="lobby_add_hint">O e-mail exato da conta no TestTrack.</string>
+    <string name="lobby_add_check_spelling">Confira a grafia, ou peça para a pessoa entrar no TestTrack com esse e-mail primeiro.</string>
+    <string name="lobby_add_send">Enviar convite</string>
+    <string name="lobby_add_chip_you">Você</string>
+    <string name="lobby_add_chip_testing">Testando</string>
+    <string name="lobby_add_chip_declined">Recusou</string>
+    <string name="lobby_add_already_tests">%1$s já testa este app.</string>
+    <string name="lobby_add_already_invited">%1$s já recebeu convite.</string>
+
+    <!-- Answering an invite. -->
+    <string name="lobby_invite_from">Convite de %1$s</string>
+    <string name="lobby_invite_row_line">Teste %1$s. Sem tix, sem regras.</string>
+    <string name="lobby_invite_see">Ver</string>
+    <string name="lobby_invite_title">Testar %1$s?</string>
+    <string name="lobby_invite_subtitle_from">De %1$s</string>
+    <string name="lobby_invite_open_when">Abra pelo TestTrack quando quiser.</string>
+    <string name="lobby_invite_only_owner">[b]Só %1$s vê[/b] os dias em que você abre.</string>
+    <string name="lobby_invite_no_rules">Sem tix e sem regras. Pare quando quiser.</string>
+    <string name="lobby_invite_ends_when">Termina junto com a %1$s.</string>
+    <string name="lobby_invite_decline">Recusar</string>
+    <string name="lobby_invite_accept">Aceitar</string>
+
+    <!-- Testing someone's app. -->
+    <string name="lobby_private_testing">Testes privados</string>
+    <string name="lobby_private_testing_note">Aqui não há tix nem regras. Só o dono de cada app vê quando você abre.</string>
+    <string name="lobby_band_starts_midnight">Começa à meia-noite, no seu horário</string>
+    <string name="lobby_band_not_installed">Não instalado</string>
+    <string name="lobby_tile_for_owner">Para %1$s</string>
+    <string name="lobby_page_for_owner">Teste privado para %1$s</string>
+    <string name="lobby_page_gone_title">Você não está testando este app</string>
+    <string name="lobby_page_gone_body">O convite já foi respondido ou o teste acabou.</string>
+    <string name="lobby_page_open_app">Abrir %1$s</string>
+    <string name="lobby_page_install_app">Instalar %1$s</string>
+    <string name="lobby_page_stop_title">Parar de testar %1$s?</string>
+    <string name="lobby_page_stop_body">%1$s continua vendo os dias em que você abriu. Só um convite novo recomeça.</string>
+    <string name="lobby_page_stop">Parar de testar</string>
+    <string name="lobby_page_keep_testing">Continuar testando</string>
+    <string name="lobby_page_stopped">Encerrado</string>
+    <string name="lobby_night_of">Dia %1$d de %2$d</string>
+    <plurals name="lobby_page_ends_in">
+        <item quantity="one">Termina em %1$d dia</item>
+        <item quantity="many">Termina em %1$d dias</item>
+        <item quantity="other">Termina em %1$d dias</item>
+    </plurals>
+    <string name="lobby_page_ends_tonight">Termina depois de hoje</string>
+    <plurals name="lobby_page_counts_after">
+        <item quantity="one">A abertura conta após %1$d segundo em primeiro plano, como em uma equipe. Nenhuma foto é tirada.</item>
+        <item quantity="many">A abertura conta após %1$d segundos em primeiro plano, como em uma equipe. Nenhuma foto é tirada.</item>
+        <item quantity="other">A abertura conta após %1$d segundos em primeiro plano, como em uma equipe. Nenhuma foto é tirada.</item>
+    </plurals>
+    <string name="lobby_stopped_crew_ended">%1$s terminou e o teste parou</string>
+    <string name="lobby_stopped_owner">O teste para %1$s parou</string>
+    <string name="lobby_stopped_crew_ended_sentence">%1$s terminou e o teste parou.</string>
+    <string name="lobby_stopped_owner_sentence">O teste para %1$s parou.</string>
+    <string name="lobby_opened_none">Abra hoje e %1$s vê. Mais ninguém.</string>
+    <plurals name="lobby_opened_of">
+        <item quantity="one">Você abriu em %1$d de %2$d dia. %3$s vê cada um, mais ninguém.</item>
+        <item quantity="many">Você abriu em %1$d de %2$d dias. %3$s vê cada um, mais ninguém.</item>
+        <item quantity="other">Você abriu em %1$d de %2$d dias. %3$s vê cada um, mais ninguém.</item>
+    </plurals>
+
+    <!-- Volunteers. -->
+    <string name="lobby_vol_heading">Ajude uma equipe ativa como voluntário</string>
+    <string name="lobby_vol_no_app_needed">Não precisa de app. Ganhe [b]%1$s[/b] por dia</string>
+    <plurals name="lobby_vol_spots">
+        <item quantity="one">%1$d vaga</item>
+        <item quantity="many">%1$d vagas</item>
+        <item quantity="other">%1$d vagas</item>
+    </plurals>
+    <string name="lobby_vol_you_here">Você já ajuda aqui</string>
+    <plurals name="lobby_vol_up_to">
+        <item quantity="one">Até %1$d tix</item>
+        <item quantity="many">Até %1$d tix</item>
+        <item quantity="other">Até %1$d tix</item>
+    </plurals>
+    <string name="lobby_vol_button">Ser voluntário</string>
+    <string name="lobby_vol_no_spots">Sem vagas</string>
+
+    <!-- Sheet to volunteer. -->
+    <string name="lobby_join_title">Vaga de voluntário na %1$s</string>
+    <string name="lobby_join_subtitle">%1$s, %2$s</string>
+    <plurals name="lobby_join_open_all">
+        <item quantity="one">[b]Abra o app todo dia[/b], igual aos membros, com foto também.</item>
+        <item quantity="many">[b]Abra os %1$d apps todo dia[/b], igual aos membros, com fotos também.</item>
+        <item quantity="other">[b]Abra os %1$d apps todo dia[/b], igual aos membros, com fotos também.</item>
+    </plurals>
+    <plurals name="lobby_join_pay">
+        <item quantity="one">[b]%1$d tix por cada dia concluído.[/b] %2$s</item>
+        <item quantity="many">[b]%1$d tix por cada dia concluído.[/b] %2$s</item>
+        <item quantity="other">[b]%1$d tix por cada dia concluído.[/b] %2$s</item>
+    </plurals>
+    <plurals name="lobby_join_most">
+        <item quantity="one">Até %1$d tix nesta equipe.</item>
+        <item quantity="many">Até %1$d tix nesta equipe.</item>
+        <item quantity="other">Até %1$d tix nesta equipe.</item>
+    </plurals>
+    <string name="lobby_join_miss">[b]Perdeu um dia, você sai.[/b] Um app sem abrir já perde o dia.</string>
+    <string name="lobby_join_chat">Converse no chat com a equipe. Relatos e votos ficam com os membros.</string>
+    <string name="lobby_join_leave">Saia quando quiser. Os tix que você ganhou continuam seus.</string>
+    <string name="lobby_join_first_night">Seu primeiro dia é o [b]dia %1$d[/b], a partir da meia-noite no seu horário. Instale os apps antes disso.</string>
+
+    <!-- A volunteer's card. -->
+    <string name="lobby_vol_card_title">Como voluntário</string>
+    <plurals name="lobby_vol_card_pay">
+        <item quantity="one">%1$d tix por dia concluído</item>
+        <item quantity="many">%1$d tix por dia concluído</item>
+        <item quantity="other">%1$d tix por dia concluído</item>
+    </plurals>
+    <string name="lobby_vol_leave">Sair</string>
+    <plurals name="lobby_vol_stat_nights_done">
+        <item quantity="one">dia feito</item>
+        <item quantity="many">dias feitos</item>
+        <item quantity="other">dias feitos</item>
+    </plurals>
+    <plurals name="lobby_vol_stat_nights_to_go">
+        <item quantity="one">dia pela frente</item>
+        <item quantity="many">dias pela frente</item>
+        <item quantity="other">dias pela frente</item>
+    </plurals>
+    <string name="lobby_vol_stat_earned">ganhos</string>
+    <string name="lobby_vol_stat_earned_kept">ganhos e mantidos</string>
+
+    <!-- A volunteer spot that is over. -->
+    <string name="lobby_vol_out_chip">Fora</string>
+    <string name="lobby_vol_out_title">Você está fora da %1$s</string>
+    <string name="lobby_vol_night_missed">O dia %1$d não foi concluído.</string>
+    <string name="lobby_vol_a_night_missed">Um dia não foi concluído.</string>
+    <string name="lobby_vol_closed_chip">Vaga encerrada</string>
+    <string name="lobby_vol_closed_title">Sua vaga de voluntário na %1$s encerrou</string>
+    <string name="lobby_vol_closed_line">Um app voltou para a rodada. Os dias que você concluiu estão pagos.</string>
+    <string name="lobby_vol_removed_title">A moderação do TestTrack removeu você da %1$s</string>
+    <string name="lobby_vol_left_chip">Saiu</string>
+    <string name="lobby_vol_left_title">Você saiu da %1$s</string>
+    <string name="lobby_vol_nights_paid">Os dias que você concluiu estão pagos.</string>
+    <string name="lobby_vol_find_another">Procurar outra equipe</string>
+    <string name="lobby_vol_one_miss">Voluntário sai depois de um dia perdido, então não dá para voltar à %1$s.</string>
+    <string name="lobby_vol_not_again">Não dá para voltar à %1$s como voluntário.</string>
+    <string name="lobby_vol_tile_ended">Sua vaga de voluntário aqui acabou</string>
+    <plurals name="lobby_vol_tile_paid">
+        <item quantity="one">Vaga de voluntário, %1$d tix por dia</item>
+        <item quantity="many">Vaga de voluntário, %1$d tix por dia</item>
+        <item quantity="other">Vaga de voluntário, %1$d tix por dia</item>
+    </plurals>
+
+    <!-- Finished volunteer spots. -->
+    <string name="lobby_stint_out">Você saiu por perder um dia</string>
+    <string name="lobby_stint_removed">A moderação do TestTrack removeu você</string>
+    <string name="lobby_stint_released">Sua vaga fechou quando um app voltou</string>
+    <string name="lobby_stint_done">Você ajudou como voluntário até o fim</string>
+    <string name="lobby_stint_left_early">Você saiu antes do primeiro dia</string>
+    <string name="lobby_stint_left_after">Você saiu depois do dia %1$d</string>
+    <string name="lobby_stint_dates_same_month">%1$s a %2$s</string>
+    <string name="lobby_stint_dates">%1$s a %2$s</string>
+
+    <!-- Messages about volunteering. -->
+    <string name="lobby_vol_cant_now">Agora não dá para entrar como voluntário.</string>
+    <string name="lobby_vol_no_phone_id">Não dá para identificar este celular, então ele não pode ter vaga de voluntário.</string>
+    <string name="lobby_vol_one_at_a_time">Por enquanto, só dá para ter vaga de voluntário em uma equipe por vez.</string>
+</resources>

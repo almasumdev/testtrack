@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <plurals name="srv_count_hours">
+        <item quantity="one">%1$d ঘণ্টা</item>
+        <item quantity="other">%1$d ঘণ্টা</item>
+    </plurals>
+    <plurals name="srv_count_minutes">
+        <item quantity="one">%1$d মিনিট</item>
+        <item quantity="other">%1$d মিনিট</item>
+    </plurals>
+    <string name="srv_report_not_available">Play বলছে আমার ফোন বা দেশে পাওয়া যায় না</string>
+
+    <!-- ===== Account. ===== -->
+    <string name="srv_account_no_photo">এমন কোনো ছবি নেই।</string>
+    <string name="srv_account_deleted">এই অ্যাকাউন্ট ডিলিট করা হয়েছে। ফেরত পেতে সাপোর্টে লিখুন।</string>
+    <string name="srv_account_gone">অ্যাকাউন্টটা আর নেই।</string>
+    <string name="srv_account_no_member">এমন কোনো মেম্বার নেই।</string>
+    <string name="srv_account_not_found">এমন কোনো অ্যাকাউন্ট নেই।</string>
+
+    <!-- ===== Adding and editing an app. ===== -->
+    <string name="srv_app_update_testtrack">Google Play থেকে TestTrack আপডেট করে আবার চেষ্টা করুন।</string>
+    <string name="srv_app_no_icon">এমন কোনো আইকন নেই।</string>
+    <string name="srv_app_owned_elsewhere">অ্যাপটা অন্য অ্যাকাউন্টে আগে থেকেই TestTrack-এ আছে। আপনার হলে সাপোর্টে লিখুন।</string>
+    <string name="srv_app_name_needed_give">অ্যাপের নাম কী? Play-তে যে নাম দেখায় সেটা দিন।</string>
+    <string name="srv_app_not_found">এমন কোনো অ্যাপ নেই।</string>
+    <string name="srv_app_taken_off">টিম অ্যাপটা TestTrack থেকে সরিয়ে দিয়েছে। ফেরত পেতে সাপোর্টে লিখুন।</string>
+    <string name="srv_app_not_yours">অ্যাপটা আপনার না।</string>
+    <string name="srv_app_icon_missing">অ্যাপের আইকন আসেনি। অ্যাপটা আবার বেছে নিন।</string>
+    <string name="srv_app_no_public_listing_yet">Play-তে এখনো এর পাবলিক লিস্টিং নেই। Production-এ গেলে আবার চেষ্টা করুন।</string>
+    <string name="srv_app_name_needed_type">অ্যাপের নাম কী? Play-তে যেমন দেখায় তেমন টাইপ করুন।</string>
+    <string name="srv_app_no_public_page">Play-তে এই অ্যাপের পাবলিক পেজ নেই। এখনো পাবলিশ না হলে Closed testing বেছে নিন।</string>
+    <string name="srv_app_update_then_open">Google Play থেকে TestTrack আপডেট করে অ্যাপটা আবার খুলুন।</string>
+    <string name="srv_app_not_a_package">এটা প্যাকেজ নেম বা Play লিংক বলে মনে হচ্ছে না। Play Console থেকে লিংকটা পেস্ট করুন, বা com.example.myapp-এর মতো প্যাকেজ নেম দিন।</string>
+    <string name="srv_app_gone">অ্যাপটা আর নেই।</string>
+    <string name="srv_app_install_from_play">Google Play থেকে %1$s ইনস্টল করুন। অন্য কোথাও থেকে নেওয়া কপি কাউন্ট হয় না।</string>
+    <string name="srv_app_delete_tested">এটা একটা crew-তে টেস্ট হয়েছে, তাই এর Record থেকে যায়।</string>
+    <string name="srv_app_delete_in_crew">এটা একটা crew-তে অপেক্ষায় আছে। আগে তুলে নিন।</string>
+    <string name="srv_app_delete_open_request">এর একটা ফিডব্যাক রিকোয়েস্ট খোলা আছে। আগে বন্ধ করুন।</string>
+    <string name="srv_app_delete_had_feedback">এটার ফিডব্যাক এসেছে, তাই এর Record থেকে যায়।</string>
+
+    <!-- ===== Signing in and the session. ===== -->
+    <string name="srv_auth_sign_in">এটা করতে সাইন-ইন করুন।</string>
+    <string name="srv_auth_token_invalid">সাইন-ইন টোকেনটা ঠিক না।</string>
+    <string name="srv_auth_no_account_in_sign_in">সাইন-ইনে কোনো অ্যাকাউন্ট পাওয়া যায়নি।</string>
+    <string name="srv_auth_need_verified_google">ভেরিফাই করা Google অ্যাকাউন্ট দিয়ে সাইন-ইন করুন।</string>
+    <string name="srv_auth_session_invalid">আপনার সেশন ঠিক নেই।</string>
+    <string name="srv_auth_wrong_token_kind">এই endpoint-এর জন্য টোকেনের ধরন ভুল।</string>
+    <string name="srv_auth_sign_in_unverified">সাইন-ইনটা ভেরিফাই করা যায়নি।</string>
+    <string name="srv_auth_session_expired">আপনার সেশনের মেয়াদ শেষ।</string>
+    <string name="srv_auth_test_server_not_listed">এটা টেস্ট সার্ভার, আর আপনার অ্যাকাউন্ট এর লিস্টে নেই।</string>
+    <string name="srv_auth_sign_in_again">আবার সাইন-ইন করুন।</string>
+    <string name="srv_auth_token_not_for_api">টোকেনটা এই API-এর জন্য না।</string>
+
+    <!-- ===== Blocking a member. ===== -->
+    <string name="srv_block_yourself">নিজেকে ব্লক করা যায় না।</string>
+
+    <!-- ===== Why an app can't be appealed. ===== -->
+    <string name="srv_blocked_run_over">Run শেষ হয়ে গেছে</string>
+    <string name="srv_blocked_app_moved">অ্যাপটা অন্য অ্যাকাউন্টে চলে গেছে</string>
+    <string name="srv_blocked_crew_full">%1$s ভরে গেছে</string>
+    <string name="srv_blocked_app_elsewhere">অ্যাপটা এখন %1$s-এ আছে</string>
+    <string name="srv_blocked_app_elsewhere_unnamed">অ্যাপটা এখন অন্য crew-তে আছে</string>
+    <string name="srv_blocked_already_asked">আপনি আগেই ফেরত চেয়েছেন</string>
+    <string name="srv_blocked_owner_has_seat">এর মালিকের এই crew-তে আরেকটা সিট আছে</string>
+    <string name="srv_blocked_phone_has_seat">এর মালিকের ফোনে এই crew-তে আরেকটা সিট আছে</string>
+    <string name="srv_case_somebody_gone">Dispute-এর একজন আর নেই।</string>
+    <string name="srv_case_no_dispute">এমন কোনো dispute নেই।</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_chat_off">চ্যাট বন্ধ রাখা হয়েছে।</string>
+    <string name="srv_chat_members_only_post">শুধু crew-এর মেম্বাররাই এর চ্যাটে লিখতে পারেন।</string>
+    <string name="srv_chat_stopped_by_team">টিম crew চ্যাটে আপনার মেসেজ বন্ধ করে দিয়েছে।</string>
+    <string name="srv_chat_agree_rules">মেসেজ পাঠানোর আগে চ্যাটের নিয়মে রাজি হোন।</string>
+    <string name="srv_chat_members_only_pictures">শুধু crew-এর মেম্বাররাই ছবি পাঠাতে পারেন।</string>
+    <string name="srv_chat_finished_read_only">এই crew শেষ, তাই চ্যাট শুধু পড়া যাবে।</string>
+    <string name="srv_chat_paused_by_team">টিম এই চ্যাটে আপনার মেসেজ আপাতত বন্ধ রেখেছে।</string>
+    <string name="srv_chat_deleted_with_crew">Crew-এর তথ্যের সাথে এই চ্যাটও মুছে গেছে।</string>
+    <string name="srv_chat_mention_not_in_crew">ওই মেম্বার বা অ্যাপ এই crew-তে নেই।</string>
+    <string name="srv_chat_report_say_more">কী সমস্যা, এক বাক্যে লিখুন, যাতে টিম বুঝে কিছু করতে পারে।</string>
+    <string name="srv_chat_members_only_report">শুধু crew-এর মেম্বাররাই চ্যাটে রিপোর্ট করতে পারেন।</string>
+    <string name="srv_chat_no_message">এমন কোনো মেসেজ নেই।</string>
+    <string name="srv_chat_report_team_line">এটা টিমের লেখা, কোনো মেম্বারের না।</string>
+    <string name="srv_chat_report_own_message">নিজের মেসেজ রিপোর্ট করা যায় না।</string>
+    <string name="srv_chat_report_already_deleted">মেসেজটা আগেই ডিলিট করা হয়েছে।</string>
+    <string name="srv_chat_report_yourself">নিজেকে রিপোর্ট করা যায় না।</string>
+    <string name="srv_chat_no_person">এই চ্যাটে এমন কেউ নেই।</string>
+    <string name="srv_chat_members_only_read">শুধু crew-এর মেম্বাররাই চ্যাট পড়তে পারেন।</string>
+    <string name="srv_chat_finished_no_post">এই crew শেষ। চ্যাট পড়তে পারবেন, লিখতে পারবেন না।</string>
+    <string name="srv_chat_write_something">পাঠানোর জন্য কিছু লিখুন।</string>
+    <string name="srv_chat_no_links">Crew চ্যাটে লিংক পাঠানো যায় না। ওয়েব ঠিকানাটা সরিয়ে আবার চেষ্টা করুন।</string>
+    <string name="srv_chat_members_only_delete">শুধু crew-এর মেম্বাররাই চ্যাটে ডিলিট করতে পারেন।</string>
+    <string name="srv_chat_delete_own_only">শুধু নিজের মেসেজ ডিলিট করতে পারেন।</string>
+    <string name="srv_chat_message_id_taken">মেসেজ আইডিটা আগে থেকেই ব্যবহার হচ্ছে। নতুন আইডি দিয়ে পাঠান।</string>
+    <string name="srv_chat_no_reply_target">যে মেসেজে রিপ্লাই দিচ্ছেন সেটা নেই।</string>
+    <string name="srv_chat_limit_messages">আজকের সব মেসেজ শেষ। রাত 12টার পর আবার পাবেন।</string>
+    <string name="srv_chat_limit_pictures">আজকের সব ছবি শেষ। রাত 12টার পর আবার পাবেন।</string>
+    <plurals name="srv_chat_too_many_mentions">
+        <item quantity="one">এক মেসেজে সর্বোচ্চ %1$dটা মেনশন দেওয়া যায়, মেম্বার বা অ্যাপ।</item>
+        <item quantity="other">এক মেসেজে সর্বোচ্চ %1$dটা মেনশন দেওয়া যায়, মেম্বার বা অ্যাপ।</item>
+    </plurals>
+    <string name="srv_chat_rules_version">যে নিয়মে রাজি হতে হবে তার ভার্সন %1$d।</string>
+    <plurals name="srv_chat_too_long">
+        <item quantity="one">মেসেজটা অনেক বড়। সর্বোচ্চ %1$d অক্ষর।</item>
+        <item quantity="other">মেসেজটা অনেক বড়। সর্বোচ্চ %1$d অক্ষর।</item>
+    </plurals>
+
+    <!-- ===== In place of a hidden quoted message. ===== -->
+    <string name="srv_chat_hidden_reply">লুকানো</string>
+
+    <!-- ===== Lines the crew bot posts. ===== -->
+    <string name="srv_chat_bot_cancelled">টিম এই crew বন্ধ করেছে। এখন চ্যাট শুধু পড়া যাবে।</string>
+    <string name="srv_chat_bot_ended">Run শেষ। এখন চ্যাট শুধু পড়া যাবে।</string>
+    <plurals name="srv_chat_bot_ended_deletes">
+        <item quantity="one">Run শেষ। এখন চ্যাট শুধু পড়া যাবে। %1$d দিন পর এটা ডিলিট হবে।</item>
+        <item quantity="other">Run শেষ। এখন চ্যাট শুধু পড়া যাবে। %1$d দিন পর এটা ডিলিট হবে।</item>
+    </plurals>
+    <string name="srv_chat_bot_app_out">%1$s run থেকে বাদ।</string>
+    <string name="srv_chat_bot_app_left">%1$s crew ছেড়ে গেছে।</string>
+    <string name="srv_chat_bot_app_joined_run">%1$s run-এ জয়েন করেছে।</string>
+    <plurals name="srv_chat_bot_app_joined">
+        <item quantity="one">%1$s জয়েন করেছে। %3$dটার %2$dটা অ্যাপ এসেছে।</item>
+        <item quantity="other">%1$s জয়েন করেছে। %3$dটার %2$dটা অ্যাপ এসেছে।</item>
+    </plurals>
+    <string name="srv_chat_bot_started">%1$s ভরে গেছে। আপনার সময়ে রাত 12টায় প্রথম রাত শুরু।</string>
+    <string name="srv_chat_bot_first_night">প্রথম রাত শুরু হয়েছে। লিস্টের প্রতিটা অ্যাপ দিনে একবার খুলুন।</string>
+    <string name="srv_chat_bot_halfway">অর্ধেক হয়ে গেছে: রাত %1$d/%2$d।</string>
+    <string name="srv_chat_bot_last_night">Run-এর শেষ রাত। প্রতিটা অ্যাপ আরেকবার খুলুন।</string>
+
+    <!-- ===== Inside a crew. ===== -->
+    <string name="srv_crew_not_found">এমন কোনো crew নেই।</string>
+    <string name="srv_crew_gone">Crew-টা আর নেই।</string>
+    <string name="srv_crew_members_only_see">শুধু crew-এর মেম্বাররাই ভেতরে দেখতে পারেন।</string>
+    <string name="srv_crew_no_record">আপনার Record-এ এই crew নেই।</string>
+    <string name="srv_crew_perfect_only">শুধু শেষ হওয়া crew-তে পারফেক্ট run-ই সিটের tix ফেরত দেয়।</string>
+    <string name="srv_crew_price_already_paid_back">Crew বন্ধ হওয়ার সময়ই আপনার সিটের দাম ফেরত দেওয়া হয়েছে।</string>
+    <string name="srv_crew_already_claimed">এটা আগেই নিয়েছেন।</string>
+    <string name="srv_crew_finished_apps_only">শুধু crew শেষ করা অ্যাপকেই এটা জিজ্ঞেস করা হয়।</string>
+    <string name="srv_crew_already_answered">এটার উত্তর আগেই দিয়েছেন।</string>
+    <string name="srv_crew_answer_time_passed">উত্তর দেওয়ার সময় পার হয়ে গেছে।</string>
+    <string name="srv_crew_update_owner_only">শুধু অ্যাপের মালিকই crew-কে আপডেটের কথা জানাতে পারেন।</string>
+    <string name="srv_crew_app_not_in_run">অ্যাপটা run-এ নেই।</string>
+    <string name="srv_crew_run_over">ওই crew-এর run শেষ।</string>
+    <string name="srv_crew_update_not_from_play">আগে এই ফোনে Google Play থেকে নতুন ভার্সন ইনস্টল করুন। Android Studio বা ফাইল থেকে নেওয়া কপি কাউন্ট হয় না।</string>
+    <string name="srv_crew_update_already_has">এই ভার্সন crew-এর কাছে আগেই আছে। আগে Play থেকে আরও নতুন ভার্সন ইনস্টল করুন।</string>
+    <string name="srv_crew_members_only_feedback">শুধু crew-এর মেম্বাররাই এর অ্যাপে ফিডব্যাক পাঠান।</string>
+    <string name="srv_crew_feedback_own_app">নিজের অ্যাপে ফিডব্যাক পাঠানো যায় না।</string>
+    <string name="srv_crew_app_not_part_of_run">অ্যাপটা এই run-এর অংশ না।</string>
+    <string name="srv_crew_down_owner_only">শুধু অ্যাপের মালিকই অ্যাপ ডাউন করতে পারেন।</string>
+    <string name="srv_crew_app_not_in_a_run">অ্যাপটা কোনো run-এ নেই।</string>
+    <string name="srv_crew_run_not_started_or_over">আপনার run শুরু হয়নি, বা শেষ হয়ে গেছে।</string>
+    <string name="srv_crew_report_say_what">কী সমস্যা হয়েছে, এক বাক্যে লিখুন যাতে মালিক ঠিক করতে পারেন।</string>
+    <string name="srv_crew_finished">Crew-টা শেষ হয়ে গেছে।</string>
+    <string name="srv_crew_seat_decided">এটার সিদ্ধান্ত আগেই হয়ে গেছে।</string>
+    <string name="srv_crew_vote_own_app">নিজের অ্যাপে ভোট দেওয়া যায় না।</string>
+    <string name="srv_crew_vote_members_only">শুধু এই crew-এর মেম্বাররাই অ্যাপগুলোতে ভোট দেন।</string>
+    <string name="srv_crew_vote_own_first">আগে আপনার অ্যাপ crew-তে ঢুকতে হবে। ওটার চেক থেকেই বোঝা যায় আপনার সেটআপ ঠিক আছে।</string>
+    <string name="srv_crew_vote_already">এটার উত্তর আগেই দিয়েছেন।</string>
+    <string name="srv_crew_not_filling">Crew-টা এখন ভরছে না।</string>
+    <string name="srv_crew_needs_two_apps">Crew চালাতে অন্তত দুটো চেক হওয়া অ্যাপ লাগে।</string>
+    <string name="srv_crew_not_started_for_you">এই crew আপনার জন্য এখনো শুরু হয়নি।</string>
+    <string name="srv_crew_this_run_over">এই run শেষ।</string>
+    <string name="srv_crew_details_deleted">ওই crew শেষ হওয়ার পর তার তথ্য মুছে ফেলা হয়েছে।</string>
+    <string name="srv_crew_members_only_test">শুধু crew-এর মেম্বাররাই এর অ্যাপ টেস্ট করেন।</string>
+    <string name="srv_crew_not_running">Crew-টা এখন চলছে না।</string>
+    <string name="srv_crew_app_not_here">অ্যাপটা এই crew-তে নেই।</string>
+    <string name="srv_crew_own_app_tonight">আপনার নিজের অ্যাপ আজ রাতের লিস্টে থাকে না।</string>
+    <plurals name="srv_crew_update_first">
+        <item quantity="one">আগে Google Play থেকে %1$s আপডেট করুন। আপডেট আসার %2$d ঘণ্টা পর পুরোনো ভার্সন আর কাউন্ট হয় না।</item>
+        <item quantity="other">আগে Google Play থেকে %1$s আপডেট করুন। আপডেট আসার %2$d ঘণ্টা পর পুরোনো ভার্সন আর কাউন্ট হয় না।</item>
+    </plurals>
+    <plurals name="srv_crew_down_limit">
+        <item quantity="one">প্রতি run-এ একটা অ্যাপ সর্বোচ্চ %1$d রাত ডাউন থাকতে পারে, আপনারটার তা হয়ে গেছে।</item>
+        <item quantity="other">প্রতি run-এ একটা অ্যাপ সর্বোচ্চ %1$d রাত ডাউন থাকতে পারে, আপনারটার তা হয়ে গেছে।</item>
+    </plurals>
+    <string name="srv_crew_feedback_needed">আগে Play-তে %1$s-এর প্রাইভেট ফিডব্যাক পাঠান। এই অ্যাপে আপনার %2$d নম্বর রাত থেকে ফিডব্যাক না পাঠালে খুললেও কাউন্ট হয় না।</string>
+    <string name="srv_crew_finished_apps_stay">%1$s শেষ, তাই অ্যাপগুলো যেমন ছিল তেমনই থাকবে।</string>
+    <plurals name="srv_crew_stay_seconds">
+        <item quantity="one">কাউন্ট হতে অ্যাপে %1$d সেকেন্ড থাকুন।</item>
+        <item quantity="other">কাউন্ট হতে অ্যাপে %1$d সেকেন্ড থাকুন।</item>
+    </plurals>
+
+    <!-- ===== Circle, the feed. ===== -->
+    <string name="srv_feed_bad_page_marker">এই পেজ মার্কারটা আমাদের দেওয়া না। ফিড আবার লোড করুন।</string>
+    <string name="srv_feed_page_marker_no_seed">পেজ মার্কারের সাথে তার seed লাগে। ফিড আবার লোড করুন।</string>
+
+    <!-- ===== The testers group check. ===== -->
+    <string name="srv_group_check_failed_retry">মেম্বারশিপ চেক করা যায়নি। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="srv_group_check_failed">গ্রুপ মেম্বারশিপ চেক করা যায়নি।</string>
+    <string name="srv_group_not_configured">গ্রুপ মেম্বারশিপ কনফিগার করা নেই।</string>
+    <string name="srv_group_list_unreadable">গ্রুপ লিস্ট পড়া যায়নি।</string>
+    <string name="srv_group_check_timeout">সময়মতো গ্রুপ মেম্বারশিপ চেক করা যায়নি।</string>
+    <string name="srv_group_own_only">শুধু নিজের গ্রুপ মেম্বারশিপ ম্যানেজ করতে পারবেন।</string>
+
+    <!-- ===== Too many requests. ===== -->
+    <string name="srv_limit_reading">অল্প সময়ে অনেক কিছু দেখেছেন। সাইন-ইন করুন, বা একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="srv_limit_sign_in">অনেকবার সাইন-ইনের চেষ্টা হয়েছে। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="srv_limit_play">গত এক ঘণ্টায় Google Play-তে অনেক অ্যাপ খুঁজেছেন। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="srv_limit_upload">গত এক ঘণ্টায় অনেক ছবি পাঠিয়েছেন। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="srv_limit_visit">গত এক ঘণ্টায় অনেক ভিজিট পাঠিয়েছেন। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="srv_limit_private_invite">গত এক ঘণ্টায় অনেককে ইনভাইট করেছেন। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="srv_limit_private_invite_day">আজ অনেককে ইনভাইট করেছেন। কাল আবার চেষ্টা করুন।</string>
+    <string name="srv_limit_install_report_day">আজ অনেক অ্যাপ রিপোর্ট করেছেন। কাল আবার চেষ্টা করুন।</string>
+    <string name="srv_limit_changes">গত এক ঘণ্টায় অনেক কিছু বদলেছেন। একটু পরে আবার চেষ্টা করুন।</string>
+
+    <!-- ===== Names the server gives. ===== -->
+    <string name="srv_name_deleted_account">ডিলিট করা অ্যাকাউন্ট</string>
+    <string name="srv_name_developer">একজন ডেভেলপার</string>
+    <string name="srv_name_crew_bot">Crew বট</string>
+    <string name="srv_name_hidden_member">মেম্বার</string>
+    <string name="srv_name_hidden_app">অ্যাপ</string>
+
+    <!-- ===== Looking an app up on Google Play. ===== -->
+    <string name="srv_play_no_such_package">Play-তে এই প্যাকেজ নেমের কোনো অ্যাপ নেই। চেক করুন, বা এখনো পাবলিক না হলে closed testing বেছে নিন।</string>
+    <string name="srv_play_closed_lookup_not_set_up">Closed testing অ্যাপ খোঁজার ব্যবস্থা এখনো চালু হয়নি।</string>
+    <string name="srv_play_no_answer">Play এই অ্যাপের ব্যাপারে সাড়া দেয়নি। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="srv_play_unreachable">এইমাত্র Play-তে পৌঁছানো যায়নি। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="srv_play_lookup_failed">এইমাত্র অ্যাপটা খোঁজা যায়নি।</string>
+    <string name="srv_play_signing_in_again">আমাদের Play চেক আবার সাইন-ইন করছে। দু-এক মিনিট পর চেষ্টা করুন।</string>
+    <string name="srv_play_listing_not_visible">Play আমাদের অ্যাপটা দেখাচ্ছে না। Closed track-এ আমাদের টেস্টার গ্রুপ %1$s যোগ করুন, সেখানে রিলিজ রোলআউট করা আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।</string>
+</resources>

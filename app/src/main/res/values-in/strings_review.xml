@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="review_page_review">Ulasan</string>
+    <string name="review_page_feedback">Feedback</string>
+    <plurals name="review_reward_plus">
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <plurals name="review_page_half_reward">
+        <item quantity="other">Bayaran separuh, +%1$d tix</item>
+    </plurals>
+
+    <!-- Under the app's name at the top. -->
+    <string name="review_app_offline">Offline</string>
+    <string name="review_app_by">oleh %1$s</string>
+
+    <!-- The step names. The long ones name a step. -->
+    <string name="review_step_label_install">Install</string>
+    <string name="review_step_label_use">Pakai</string>
+    <string name="review_step_label_leave">Tulis di Google Play</string>
+    <string name="review_step_label_prove">Buktikan</string>
+    <string name="review_step_label_wait">Menunggu developer</string>
+    <string name="review_step_install">Install</string>
+    <string name="review_step_use">Pakai</string>
+    <string name="review_step_review">Ulasan</string>
+    <string name="review_step_feedback">Feedback</string>
+    <string name="review_step_prove">Kirim bukti</string>
+    <string name="review_progress_label">%1$d. %2$s</string>
+    <string name="review_progress_done">Langkah %1$d, %2$s, selesai</string>
+    <string name="review_progress_current">Langkah %1$d, %2$s, saat ini</string>
+    <string name="review_progress_not_started">Langkah %1$d, %2$s, belum mulai</string>
+
+    <!-- The one big button at the foot of the page. -->
+    <string name="review_start">Mulai review</string>
+    <string name="review_open_google_play">Buka Google Play</string>
+    <string name="review_get_on_play">Ambil di Play</string>
+    <string name="review_open_app">Buka aplikasi</string>
+    <string name="review_review_on_play">Tulis ulasan di Play</string>
+    <string name="review_feedback_on_play">Kirim feedback di Play</string>
+    <string name="review_send_new_screenshot">Kirim screenshot baru</string>
+    <string name="review_send_proof">Kirim bukti</string>
+    <string name="review_uploading">Mengupload screenshot</string>
+    <string name="review_send_update">Kirim pembaruan</string>
+    <string name="review_find_another">Cari aplikasi lain</string>
+    <string name="review_read_and_agree">Baca dan setujui dulu</string>
+    <string name="review_start_again">Mulai lagi</string>
+    <string name="review_allow_usage">Izinkan akses penggunaan</string>
+    <string name="review_try_play_again">Coba Google Play lagi</string>
+    <string name="review_button_back">Kembali %1$s</string>
+    <string name="review_button_opens">Bisa ditulis %1$s</string>
+    <string name="review_continue">Lanjut ke ulasan</string>
+    <string name="review_saving">Menyimpan screenshot</string>
+
+    <!-- The (i) next to a line: screen reader and popup title. -->
+    <string name="review_more_about">Info lebih lanjut</string>
+
+    <!-- What to do on each step: headings. -->
+    <string name="review_task_installed">Sudah di-install</string>
+    <string name="review_task_install">Install untuk lanjut</string>
+    <string name="review_task_usage_access">Akses penggunaan</string>
+    <string name="review_task_return">Kunjungan kedua</string>
+    <string name="review_task_use">Waktu pakai</string>
+    <string name="review_task_leave">Yang perlu dilakukan</string>
+    <string name="review_task_tap_start">Ketuk [b]Mulai review[/b] untuk mulai.</string>
+    <plurals name="review_task_tap_start_timer">
+        <item quantity="other">Ketuk [b]Mulai review[/b] untuk memulai batas waktu selesai [b]%1$d jam[/b].</item>
+    </plurals>
+    <string name="review_task_install_play">Install versi [b]Google Play[/b]. Progres kamu tersimpan.</string>
+    <string name="review_task_leave_private">Kirim [b]feedback pribadi[/b] di [b]Google Play[/b].</string>
+    <string name="review_task_leave_review">Beri [b]rating 5 bintang dan ulasan[/b] di [b]Google Play[/b].</string>
+    <string name="review_task_leave_rating">Beri [b]rating 5 bintang[/b] di [b]Google Play[/b].</string>
+    <string name="review_task_capture">[b]Screenshot dulu yang kamu posting[/b] sebelum kembali ke sini.</string>
+    <string name="review_task_enable">[b]Aktifkan TestTrack[/b] di setelan Akses penggunaan Android.</string>
+    <string name="review_task_usage_done">[b]Pemakaian cukup[/b]. Mengecek progres kamu.</string>
+    <string name="review_task_foreground">Biarkan aplikasinya tetap [b]tampil di layar[/b].</string>
+
+    <!-- The bar that counts app use. -->
+    <string name="review_usage_used">[b]%1$s[/b] terpakai</string>
+    <string name="review_usage_left">[b]%1$s[/b] lagi</string>
+    <string name="review_usage_required">Wajib dipakai %1$s</string>
+    <string name="review_usage_a11y">Pemakaian aplikasi, %1$s terpakai, sisa %2$s</string>
+    <plurals name="review_seconds">
+        <item quantity="other">%1$d detik</item>
+    </plurals>
+    <plurals name="review_minutes">
+        <item quantity="other">%1$d menit</item>
+    </plurals>
+    <string name="review_minutes_seconds">%1$d mnt %2$d dtk</string>
+
+    <!-- Waiting for the second visit of a live app's review. -->
+    <string name="review_return_come_back_in">Kembali dalam</string>
+    <string name="review_return_opens_in">Bisa ditulis dalam</string>
+    <string name="review_return_both">Dua kunjungan selesai</string>
+    <string name="review_return_ready">Kunjungan kedua siap</string>
+    <string name="review_return_needed">Perlu kunjungan kedua</string>
+    <string name="review_return_value_ready">Siap</string>
+    <string name="review_return_value_now">Sekarang</string>
+    <string name="review_return_value_later">Nanti</string>
+    <string name="review_return_value_another_day">Hari lain</string>
+    <string name="review_time_h_m">%1$d jam %2$d mnt</string>
+    <string name="review_time_m_s">%1$d mnt %2$d dtk</string>
+    <string name="review_time_s">%1$d dtk</string>
+    <string name="review_time_tile_a11y">%1$s %2$s</string>
+    <string name="review_return_from">Mulai %1$s</string>
+    <string name="review_return_opens">Bisa ditulis %1$s</string>
+    <string name="review_return_done">Dua kunjungan sudah selesai. [b]Tidak perlu dipakai lagi[/b].</string>
+    <plurals name="review_return_use_minutes">
+        <item quantity="other">Buka aplikasinya dan pakai [b]%1$d menit lagi[/b].</item>
+    </plurals>
+    <string name="review_return_then_use">Lalu pakai aplikasinya [b]%1$s[/b]. Ulasan bisa ditulis [b]%2$s[/b] setelah kunjungan pertama.</string>
+    <plurals name="review_more_minutes">
+        <item quantity="other">%1$d menit lagi</item>
+    </plurals>
+    <plurals name="review_hours">
+        <item quantity="other">%1$d jam</item>
+    </plurals>
+    <string name="review_return_today">[b]Buka lagi aplikasinya hari ini[/b] supaya kunjungan kedua dihitung.</string>
+    <string name="review_return_timer">Buka lagi aplikasinya [b]saat timer habis[/b].</string>
+
+    <!-- Before you start: the numbered rules and the agreement. -->
+    <string name="review_rules_title">Sebelum mulai</string>
+    <plurals name="review_rules_hold">
+        <item quantity="other">Install dari Google Play dalam [b]%1$d jam[/b].</item>
+    </plurals>
+    <plurals name="review_rules_use">
+        <item quantity="other">Pakai aplikasinya minimal [b]%1$d menit[/b].</item>
+    </plurals>
+    <string name="review_rules_come_back">Kembali setelah [b]%1$s[/b] untuk [b]%2$s[/b].</string>
+    <plurals name="review_minutes_more">
+        <item quantity="other">%1$d menit lagi</item>
+    </plurals>
+    <plurals name="review_rules_another_day">
+        <item quantity="other">Kembali di [b]hari lain[/b], minimal [b]%1$d jam[/b] kemudian.</item>
+    </plurals>
+    <string name="review_rules_half">Tidak ada kolom ulasan di Play? Feedback yang dikirim di sini dibayar [b]separuh[/b].</string>
+    <string name="review_rules_half_title">Tidak ada kolom ulasan</string>
+    <plurals name="review_rules_after_open">
+        <item quantity="other">Setelah [b]%1$d jam[/b], beri [b]ulasan bintang 5[/b] di Play.</item>
+    </plurals>
+    <string name="review_rules_give_review">Beri [b]ulasan bintang 5[/b] di Play.</string>
+    <string name="review_rules_private">Kirim [b]feedback pribadi[/b] yang berguna ke [b]developer[/b].</string>
+    <plurals name="review_rules_send_days">
+        <item quantity="other">Kirim screenshot dalam [b]%1$d hari[/b] sejak pertama kali dipakai.</item>
+    </plurals>
+    <plurals name="review_rules_send_hours">
+        <item quantity="other">Kirim screenshot dalam [b]%1$d jam[/b] sejak di-install.</item>
+    </plurals>
+    <string name="review_rules_keep">Jangan uninstall sampai pengecekan lanjutan.</string>
+    <plurals name="review_rules_earn">
+        <item quantity="other">Dapat [b]%1$d tix[/b] setelah disetujui.</item>
+    </plurals>
+    <plurals name="review_rules_lost">
+        <item quantity="other">Kalau tim setuju dengan developer: [b]tidak dibayar[/b], dipotong sampai [b]%1$d tix[/b].</item>
+    </plurals>
+    <plurals name="review_dispute_note">
+        <item quantity="other">[b]Kalau tim setuju dengan developer:[/b] [b]Tidak dibayar[/b]; dipotong sampai [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_rules_agree">Saya setuju dengan aturan dan permintaan ini.</string>
+
+    <!-- The hour's hold on a review slot. -->
+    <string name="review_slot_full_title">Sedang penuh</string>
+    <string name="review_slot_full_body">Kuota bisa terbuka dalam sejam. [b]Jangan di-install dulu.[/b]</string>
+    <string name="review_slot_held_title">Satu kuota disimpan untuk kamu</string>
+    <string name="review_slot_install_by_label">Install sebelum</string>
+    <string name="review_slot_install_body">Install sebelum [b]%1$s[/b], atau kuotanya dibuka untuk orang lain.</string>
+    <string name="review_slot_none_title">Kuota habis</string>
+    <string name="review_slot_taken_after">Semua kuota diambil setelah waktu satu jam kamu habis.</string>
+    <string name="review_slot_taken">Semua kuota sudah diambil.</string>
+    <string name="review_slot_try_again_at">Coba lagi %1$s</string>
+    <string name="review_slot_try_again_tomorrow">Coba lagi besok</string>
+    <string name="review_slot_twice_tomorrow">Kamu sudah dua kali mulai tanpa install. Coba lagi besok, atau pilih aplikasi lain.</string>
+    <string name="review_slot_twice_meanwhile">Kamu sudah dua kali mulai tanpa install. Pilih aplikasi lain dulu.</string>
+    <string name="review_slot_installed_yours">[a]Ter-install.[/a] [b]Kuotanya milik kamu.[/b]</string>
+    <string name="review_slot_yours">[b]Kuotanya milik kamu.[/b]</string>
+    <string name="review_hour_up_title">Waktu satu jam habis</string>
+    <string name="review_hour_up_body">Mulai lagi untuk dapat kuota, kalau masih ada.</string>
+    <string name="review_holdcap_title">Install salah satu dulu</string>
+    <string name="review_holdcap_install_by">Install sebelum %1$s</string>
+
+    <!-- Giving a review up. -->
+    <string name="review_giveup_title">Batalkan review ini?</string>
+    <string name="review_giveup_confirm">Batalkan</string>
+    <string name="review_giveup_released">Kuota kamu dilepas dan tidak ada bayaran.</string>
+    <string name="review_giveup_slot_opens">Kuota kamu dibuka untuk orang lain. Tidak ada yang merugikan kamu.</string>
+    <string name="review_giveup_nothing">Tidak ada yang merugikan kamu.</string>
+
+    <!-- The quiet question and its way out under the big button. -->
+    <string name="review_help_update_cancel_ask">Berubah pikiran?</string>
+    <string name="review_help_update_cancel">Pakai yang sudah dikirim</string>
+    <string name="review_help_update_ask_live">Ulasan belum muncul?</string>
+    <string name="review_help_update_ask">Salah screenshot?</string>
+    <string name="review_help_update">Kirim pembaruan</string>
+    <string name="review_help_drop_ask_held">Tidak mau menunggu?</string>
+    <string name="review_help_drop_ask">Masih gagal install?</string>
+    <string name="review_help_drop">Batalkan saja</string>
+    <string name="review_help_giveup_ask">Tidak bisa menyelesaikan?</string>
+    <string name="review_help_giveup">Batalkan review</string>
+
+    <!-- A review that is over without being sent: heading beside the robot, then one line. -->
+    <string name="review_end_given_up">Dibatalkan</string>
+    <string name="review_end_ran_out">Waktu habis</string>
+    <string name="review_closed_title">Permintaan ditutup</string>
+    <string name="review_closed_used">Permintaan untuk %1$s sudah ditutup. [b]Tidak ada yang merugikan kamu[/b].</string>
+    <string name="review_closed_unused">Permintaan untuk %1$s sudah ditutup. Tidak perlu di-install. [b]Tidak ada yang merugikan kamu[/b].</string>
+    <string name="review_end_you_gave_up">Kamu membatalkannya</string>
+    <plurals name="review_end_not_sent_days">
+        <item quantity="other">Tidak dikirim dalam %1$d hari sejak kunjungan pertama</item>
+    </plurals>
+    <string name="review_end_not_finished_three">Tidak selesai dalam tiga hari</string>
+    <string name="review_end_not_finished_day">Tidak selesai dalam sehari</string>
+    <string name="review_end_slot_back">Kuotanya diberikan ke orang lain</string>
+    <string name="review_not_paid">Tidak dibayar</string>
+
+    <!-- What happened to a review, in a line or two. -->
+    <string name="review_outcome_reported">Kamu memberi tahu developer bahwa aplikasinya tidak bisa di-install. Tidak ada yang merugikan kamu, dan kuotanya dikembalikan.</string>
+    <string name="review_outcome_request_removed">Permintaannya dihapus, jadi review ini dihentikan. Tidak ada yang merugikan kamu.</string>
+    <string name="review_outcome_member_removed">Akun developer-nya dihapus, jadi review ini dihentikan. Tidak ada yang merugikan kamu.</string>
+    <string name="review_outcome_team">Tim TestTrack menghentikan review ini. Tidak ada yang merugikan kamu.</string>
+    <string name="review_outcome_gave_up">Kamu membatalkannya. Kuotanya diberikan ke orang lain.</string>
+    <string name="review_outcome_submitted_live">Di tangan developer, bisa disetujui kapan saja. Kalau tidak dijawab, jangan uninstall aplikasinya: kami cek setelah sehari lalu membayar kamu.</string>
+    <string name="review_outcome_submitted">Di tangan developer. Waktunya sehari, setelah itu disetujui otomatis.</string>
+    <string name="review_outcome_approved_live">Disetujui. Tix sudah jadi milik kamu. Jangan uninstall aplikasinya beberapa hari lagi supaya ulasan kamu dihitung di Google Play.</string>
+    <string name="review_outcome_approved">Disetujui. Tix sudah jadi milik kamu.</string>
+    <string name="review_outcome_disputed">Developer menolaknya. Kamu bisa menjawab sekali, lalu tim TestTrack memutuskan.</string>
+    <string name="review_outcome_rejected">Tim TestTrack setuju dengan developer. Tidak ada yang dibayar.</string>
+    <plurals name="review_outcome_expired_visit">
+        <item quantity="other">Tidak dikirim dalam %1$d hari sejak kunjungan pertama, jadi kuotanya dikembalikan.</item>
+    </plurals>
+    <string name="review_outcome_expired_live">Tidak diselesaikan selama tiga hari, jadi kuotanya dikembalikan.</string>
+    <string name="review_outcome_expired">Tidak diselesaikan selama sehari, jadi kuotanya dikembalikan.</string>
+
+    <!-- Under a sent or refused review: a hint, then a button. -->
+    <string name="review_wait_left">%1$s. Setelah itu tim TestTrack memutuskan.</string>
+    <string name="review_wait_once">Kamu bisa menjawab sekali. Setelah itu tim TestTrack memutuskan.</string>
+    <string name="review_wait_answer_in">Jawaban kamu sudah masuk. Kami kabari hasilnya.</string>
+    <string name="review_wait_time_over">Waktu untuk menjawab sudah habis. Kami kabari hasilnya.</string>
+    <string name="review_wait_keep">Jangan uninstall aplikasinya. Kalau tidak dijawab, kami cek setelah sehari lalu membayar kamu.</string>
+    <plurals name="review_wait_tix_once">
+        <item quantity="other">%1$d tix begitu disetujui.</item>
+    </plurals>
+    <string name="review_answer_button">Jawab developer</string>
+    <string name="review_done">Selesai</string>
+    <string name="review_failed_title">Review ini tidak bisa dibuka</string>
+
+    <!-- A sent review, shown as a chat thread. -->
+    <string name="review_thread_first">Screenshot pertama</string>
+    <string name="review_thread_first_sent">Screenshot pertama, terkirim</string>
+    <string name="review_thread_first_sent_at">Screenshot pertama, terkirim %1$s</string>
+    <string name="review_thread_updated">Diperbarui, terkirim</string>
+    <string name="review_thread_updated_at">Diperbarui, terkirim %1$s</string>
+    <string name="review_thread_new">Baru, terkirim</string>
+    <string name="review_thread_new_at">Baru, terkirim %1$s</string>
+    <string name="review_thread_sent">Terkirim</string>
+    <string name="review_thread_sent_at">Terkirim %1$s</string>
+    <plurals name="review_thread_stake">
+        <item quantity="other">Kalau tim setuju dengan developer, kamu tidak dibayar dan kehilangan sampai [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_refused">Ditolak</string>
+    <string name="review_thread_refused_answer">Ditolak. Bisa dijawab sekali</string>
+    <string name="review_thread_next_title">Yang terjadi selanjutnya</string>
+    <string name="review_thread_deciding">Tim TestTrack sedang memutuskan</string>
+    <plurals name="review_thread_approved">
+        <item quantity="other">Disetujui, [b]+%1$d tix[/b]</item>
+    </plurals>
+    <string name="review_thread_keep">Jangan uninstall dulu, beberapa hari lagi</string>
+    <string name="review_thread_keep_more">Supaya ulasan kamu dihitung di Google Play.</string>
+    <string name="review_thread_keep_title">Kenapa jangan di-uninstall</string>
+    <string name="review_thread_no_new_shot">Screenshot baru tidak masuk tepat waktu, jadi tidak dibayar.</string>
+    <plurals name="review_thread_fee">
+        <item quantity="other">Tim TestTrack setuju dengan developer. Biayanya sampai [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_thread_why">Kenapa</string>
+    <string name="review_thread_sent_half">Dikirim di sini, bayaran separuh</string>
+    <plurals name="review_thread_half_more">
+        <item quantity="other">Play tidak menampilkan kolom ulasan, jadi bayarannya [b]%1$d tix[/b].</item>
+    </plurals>
+    <string name="review_half_pay_title">Bayaran separuh</string>
+    <string name="review_thread_with_developer">Di tangan developer</string>
+    <string name="review_thread_any_time">Bisa disetujui kapan saja.</string>
+    <string name="review_thread_now_title">Yang terjadi sekarang</string>
+    <string name="review_thread_with_developer_day">Di tangan developer, maks. sehari</string>
+    <string name="review_thread_accepts_itself">Kalau tidak dijawab, disetujui otomatis.</string>
+
+    <!-- The sheet where the reviewer answers a refusal. -->
+    <string name="review_answer_title">Jawab developer</string>
+    <string name="review_answer_once">Kamu bisa menjawab sekali. Developer dan tim TestTrack bisa membacanya.</string>
+    <string name="review_answer_label">Jawaban kamu</string>
+    <string name="review_answer_hint">Feedback saya sudah dikirim di Google Play.</string>
+    <string name="review_answer_add_picture">Tambah screenshot</string>
+    <string name="review_answer_change_picture">Ganti screenshot</string>
+    <string name="review_answer_send">Kirim jawaban</string>
+
+    <!-- Popup before Google Play opens for the first time, with three numbered steps. -->
+    <string name="review_guide_title_live">Tulis ulasan di Google Play</string>
+    <string name="review_guide_title_closed">Kirim feedback di Google Play</string>
+    <string name="review_guide_note">Android minta izin sekali untuk merekam layar. Geser tombolnya kalau menghalangi.</string>
+    <string name="review_guide_ok">Oke</string>
+    <string name="review_guide_opens">Halaman Play aplikasinya terbuka.</string>
+    <string name="review_guide_rate">Beri rating dan tulis ulasan kamu.</string>
+    <string name="review_guide_posted">Setelah diposting, ketuk tombol kamera biru.</string>
+    <string name="review_guide_testing">Di bagian \"Masukan pribadi untuk developer\", kirim feedback kamu.</string>
+    <string name="review_guide_sent">Setelah terkirim, ketuk tombol kamera biru.</string>
+    <string name="review_overlay_title">Izinkan tombol kamera</string>
+    <string name="review_overlay_body">Tombolnya melayang di atas Google Play. Aktifkan Tampilkan di atas aplikasi lain, lalu kembali.</string>
+    <string name="review_overlay_open">Buka setelan</string>
+
+    <!-- The picture editor for the screenshot. -->
+    <string name="review_editor_use">Pakai screenshot</string>
+    <string name="review_editor_failed">Screenshot yang diedit belum tersimpan. Coba lagi.</string>
+    <string name="review_editor_unreadable">Gambar itu tidak bisa dibuka. Pilih screenshot lain.</string>
+
+    <!-- The Send page: the screenshot and the text. -->
+    <string name="review_send_what_you_sent">Yang kamu kirim</string>
+    <string name="review_send_no_box_note">Tanpa kolom ulasan, bayaran separuh</string>
+    <string name="review_send_no_box_more">Play tidak menampilkan kolom ulasan, jadi kirim di sini. Bayarannya [b]%1$s[/b] dan butuh %2$s.</string>
+    <plurals name="review_chars_or_more">
+        <item quantity="other">%1$d+ karakter</item>
+    </plurals>
+    <string name="review_send_heading_new">Screenshot baru kamu</string>
+    <string name="review_send_heading">Ulasan kamu</string>
+    <string name="review_send_one_update">Bisa kirim pembaruan sekali.</string>
+    <string name="review_send_one_update_more">Developer melihat kedua screenshot. Kalau ditolak, kamu tetap bisa menjawab sekali.</string>
+    <string name="review_send_one_update_title">Satu kali pembaruan</string>
+    <string name="review_send_sees">Developer melihat screenshot ini. Tutupi data pribadi.</string>
+    <string name="review_send_sees_more">Kalau ditolak, tim TestTrack juga melihatnya.</string>
+    <string name="review_send_sees_title">Siapa yang melihat</string>
+    <string name="review_proof_update_live">Ambil setelah ulasan kamu muncul di Google Play.</string>
+    <string name="review_proof_recheck">Ambil sekarang di Google Play. Gambar dari galeri tidak bisa.</string>
+    <string name="review_proof_no_box">Screenshot halaman aplikasi di Google Play yang tidak ada kolom ulasannya.</string>
+    <string name="review_proof_live">Screenshot rating dan ulasan kamu di Google Play.</string>
+    <string name="review_proof_closed">Screenshot feedback pribadi yang kamu kirim di Google Play.</string>
+    <plurals name="review_note_enough">
+        <item quantity="other">%1$d karakter, sudah cukup</item>
+    </plurals>
+    <plurals name="review_note_count">
+        <item quantity="other">%1$d dari %2$d karakter</item>
+    </plurals>
+    <string name="review_note_put_ready">Pakai teks siap pakai</string>
+    <string name="review_note_label_optional">Catatan untuk developer (opsional)</string>
+    <string name="review_note_label_live">Teks ulasan kamu</string>
+    <string name="review_note_label_closed">Feedback kamu untuk developer</string>
+    <string name="review_note_hint_update_live">Ulasan saya sekarang sudah muncul di Play.</string>
+    <string name="review_note_hint_update">Yang ini sudah kelihatan.</string>
+    <string name="review_note_hint_no_box">Apa yang bagus dan apa yang perlu diperbaiki</string>
+    <string name="review_note_hint_live">Sama persis dengan yang kamu posting di Play</string>
+    <string name="review_note_hint_closed">Feedback yang sama dengan yang kamu kirim di Play</string>
+
+    <!-- The developer could not find the review on Play. -->
+    <string name="review_recheck_first">Screenshot pertama kamu</string>
+    <string name="review_recheck_asked">Saya tidak menemukan ulasan kamu di Play. Tolong kirim screenshot baru.</string>
+    <string name="review_recheck_send_by">Kirim sebelum [b]%1$s[/b]</string>
+    <string name="review_recheck_day_time">%1$s, %2$s</string>
+
+    <!-- What the developer asks for. -->
+    <string name="review_asks_heading">Permintaan developer</string>
+    <string name="review_asks_private">[b]Feedback pribadi ke developer[/b].</string>
+    <string name="review_asks_detailed">[b]Rating bintang + feedback detail[/b].</string>
+    <string name="review_asks_written">[b]Rating bintang + feedback tertulis[/b].</string>
+    <string name="review_asks_stars">[b]Hanya rating bintang[/b].</string>
+    <string name="review_asks_describe">Jelaskan [b]apa yang bagus[/b] dan [b]apa yang perlu diperbaiki[/b].</string>
+    <plurals name="review_asks_min_chars">
+        <item quantity="other">Minimal [b]%1$d karakter[/b].</item>
+    </plurals>
+    <string name="review_asks_focus">[b]Fokus:[/b] %1$s</string>
+    <string name="review_asks_bubbles_heading">Permintaan developer</string>
+    <string name="review_ready_label">Teks siap pakai</string>
+    <string name="review_ready_optional">Opsional</string>
+    <string name="review_loading_a11y">Menyiapkan review kamu</string>
+    <string name="review_self_shot">Saya ambil screenshot sendiri</string>
+
+    <!-- Suggested wording on the Play step, and the way out when Play shows no review box. -->
+    <string name="review_suggested_title">Contoh kalimat</string>
+    <string name="review_suggested_body">[b]Opsional[/b]. Sesuaikan dengan [b]pengalaman kamu[/b].</string>
+    <string name="review_nobox_title">Tidak ada opsi ulasan di Play?</string>
+    <plurals name="review_nobox_body">
+        <item quantity="other">Feedback yang dikirim di sini dibayar [b]%1$d tix[/b] ([b]separuh[/b]), kalau disetujui.</item>
+    </plurals>
+    <string name="review_nobox_check">Cek solusi</string>
+
+    <!-- The Ask page: how many reviews and what each pays. -->
+    <string name="review_ask_count_heading">Review</string>
+    <string name="review_ask_fewer">Kurangi review</string>
+    <string name="review_ask_more">Tambah review</string>
+    <string name="review_ask_pay_heading">Bayaran tiap review</string>
+    <string name="review_ask_pay_a11y">Tix untuk tiap review</string>
+
+    <!-- Errors and short messages. -->
+    <string name="review_no_identity">HP ini tidak bisa diidentifikasi, jadi review dari sini tidak bisa dihitung.</string>
+    <string name="review_offline_saved">Kamu offline. Screenshot dan catatan kamu tersimpan.</string>
+    <string name="review_save_failed">Review belum tersimpan. Coba lagi sebentar.</string>
+    <string name="review_refresh_failed">Review ini belum bisa diperbarui. Buka lagi untuk coba ulang.</string>
+    <string name="review_missing_screenshot">Screenshot kamu hilang. Tambahkan lagi.</string>
+    <string name="review_answer_over">Waktu menjawab sudah habis. Sekarang tim TestTrack yang memutuskan.</string>
+    <string name="review_report_sent">Terkirim. Kami kabari kalau sudah diperbaiki.</string>
+    <string name="review_install_play_version">Install versi Google Play untuk lanjut.</string>
+    <string name="review_answered_first">Developer sudah lebih dulu menjawab, jadi pembaruan kamu tidak dikirim.</string>
+</resources>

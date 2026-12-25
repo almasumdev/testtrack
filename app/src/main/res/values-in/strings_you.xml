@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="you_action_sign_in">Login</string>
+    <string name="you_action_sign_out">Logout</string>
+    <string name="you_action_not_now">Nanti saja</string>
+    <string name="you_action_send_feedback">Kirim feedback</string>
+    <string name="you_edit_profile">Edit profil</string>
+    <string name="you_rating_question">Suka pakai TestTrack?</string>
+    <string name="you_invite_title">Undang developer</string>
+
+    <!-- Bottom bar. Four short tab names, each under an icon: about 10 characters at most. -->
+    <string name="you_tab_crew">Crew</string>
+    <string name="you_tab_apps">Aplikasiku</string>
+    <string name="you_tab_you">Profil</string>
+    <plurals name="you_tab_to_do">
+        <item quantity="other">%1$s, %2$d perlu dikerjakan</item>
+    </plurals>
+    <string name="you_back_again_to_leave">Tekan kembali sekali lagi untuk keluar dari TestTrack.</string>
+
+    <!-- The Add button in the middle of the bottom bar, and the menu it opens. -->
+    <string name="you_add_menu_title">Tambah</string>
+    <string name="you_add_menu_open">Buka menu Tambah</string>
+    <string name="you_add_menu_close">Tutup menu Tambah</string>
+    <string name="you_add_feedback">Feedback</string>
+    <string name="you_add_app">Tambah app</string>
+    <string name="you_add_take_seat">Gabung crew</string>
+    <string name="you_add_feedback_description">Minta feedback</string>
+    <string name="you_add_app_description">Tambah aplikasi</string>
+    <string name="you_add_take_seat_description">Gabung crew</string>
+
+    <!-- The header over every tab. -->
+    <string name="you_badge_sign_in">Login ke TestTrack</string>
+    <string name="you_badge_robot">Robot TestTrack</string>
+    <string name="you_badge_level">Level %1$d, %2$d dari %3$d exp</string>
+    <string name="you_hud_level">Level %1$d</string>
+    <string name="you_hud_filling">%1$s sedang terisi</string>
+    <string name="you_hud_exp_to_level">%1$d exp lagi ke level %2$d</string>
+    <string name="you_hud_exp">%1$d exp</string>
+    <string name="you_hud_signed_in">Sudah login</string>
+    <plurals name="you_hud_seats_taken">
+        <item quantity="other">%1$d dari %2$d tempat terisi</item>
+    </plurals>
+    <string name="you_hud_open_you">Buka profil</string>
+    <plurals name="you_hud_tix">
+        <item quantity="other">%1$s tix</item>
+    </plurals>
+    <string name="you_hud_tix_loading">Memuat saldo tix</string>
+
+    <!-- The You page. -->
+    <string name="you_record_heading">Riwayat kamu</string>
+    <string name="you_record_failed">Riwayat kamu tidak bisa dimuat</string>
+    <string name="you_signed_out_title">Login untuk lihat profil</string>
+    <string name="you_signed_out_body">Poin, posisi di peringkat, dan semua aplikasi yang sudah kamu buka, tersimpan untuk kamu.</string>
+    <string name="you_sign_out_title">Logout?</string>
+    <string name="you_sign_out_body">Crew, review, dan tix tetap ada di akun kamu.</string>
+    <string name="you_member_since">Sejak %1$s</string>
+    <string name="you_local_time">Waktu %1$s</string>
+
+    <!-- The figures on the You page: small cards, a number over a label of one or two lines. -->
+    <string name="you_record_new">Baru</string>
+    <string name="you_record_rank">Peringkat</string>
+    <string name="you_record_not_ranked">Belum ada peringkat</string>
+    <string name="you_record_ranks_later">Peringkat akan kembali di update berikutnya.</string>
+    <string name="you_record_points">Poin</string>
+    <plurals name="you_record_apps_opened">
+        <item quantity="other">Aplikasi dibuka</item>
+    </plurals>
+    <plurals name="you_record_reviews_accepted">
+        <item quantity="other">Review disetujui</item>
+    </plurals>
+    <plurals name="you_record_crews_running">
+        <item quantity="other">Crew berjalan</item>
+    </plurals>
+    <string name="you_record_apps_opened_loading">Aplikasi dibuka</string>
+    <string name="you_record_reviews_accepted_loading">Review disetujui</string>
+    <string name="you_record_crews_running_loading">Crew berjalan</string>
+    <string name="you_record_apps_a_night">Aplikasi per hari</string>
+    <string name="you_record_empty">Buka aplikasi di crew, atau kirim review di Circle sampai disetujui, lalu angkanya mulai terisi.</string>
+    <string name="you_record_loading">Memuat riwayat kamu</string>
+
+    <!-- Edit profile dialog. -->
+    <string name="you_edit_name">Nama</string>
+    <string name="you_edit_name_example">Budi</string>
+    <string name="you_edit_name_only_spaces">Isinya hanya spasi.</string>
+    <string name="you_edit_name_hint">Dilihat semua orang. Nama apa saja boleh.</string>
+    <string name="you_edit_save">Simpan</string>
+    <string name="you_edit_saving">Menyimpan</string>
+    <string name="you_edit_saving_photo">Menyimpan foto</string>
+    <string name="you_edit_change_photo">Ganti foto</string>
+    <string name="you_edit_add_photo">Tambah foto</string>
+    <string name="you_edit_from_gallery">Dari galeri</string>
+    <string name="you_edit_unreachable">TestTrack tidak bisa dihubungi. Cek koneksi.</string>
+
+    <!-- Settings on the You page: group headings. -->
+    <string name="you_settings_testing">Testing</string>
+    <string name="you_settings_appearance">Tampilan</string>
+    <string name="you_settings_support">Bantuan</string>
+    <string name="you_settings_account">Akun</string>
+    <string name="you_theme_title">Tema</string>
+    <string name="you_theme_system">Sistem</string>
+    <string name="you_theme_light">Terang</string>
+    <string name="you_theme_dark">Gelap</string>
+    <string name="you_language_title">Bahasa</string>
+    <string name="you_language_phone">Bahasa HP</string>
+    <string name="you_group_title">Grup tester</string>
+    <string name="you_group_joined_line">Pemilik bisa menambahkan kamu ke test</string>
+    <string name="you_group_join_line">Gabung supaya pemilik bisa menambahkan kamu</string>
+    <string name="you_group_joined">Tergabung</string>
+    <string name="you_group_join">Gabung</string>
+    <string name="you_notifications_title">Notifikasi</string>
+    <string name="you_notifications_on_line">Kabar crew dan pengingat</string>
+    <string name="you_notifications_off_line">Tanpa kabar crew dan pengingat</string>
+    <string name="you_notifications_on">Aktif</string>
+    <string name="you_notifications_turn_on">Aktifkan</string>
+    <string name="you_about_row_title">Tentang TestTrack</string>
+    <string name="you_about_row_line">Pembuatnya dan aplikasi lain</string>
+    <string name="you_rate_row_line">Beri kami bintang 5 di Google Play</string>
+    <string name="you_rate_row_stars">Beri [b]★★★★★[/b] di Google Play</string>
+    <string name="you_invite_row_share">Bagikan ke developer lain</string>
+    <string name="you_feedback_row_line">Ada yang error atau kurang</string>
+    <string name="you_account_edit_line">Nama dan foto kamu</string>
+    <string name="you_account_blocked">Anggota diblokir</string>
+    <string name="you_account_blocked_line">Anggota yang kamu sembunyikan di chat crew</string>
+    <string name="you_account_delete">Minta hapus akun</string>
+    <string name="you_account_delete_line">Apa yang dihapus dan apa yang disimpan</string>
+
+    <!-- The app update row under About, shown only while there is an update. -->
+    <string name="you_update_version">Versi %1$s</string>
+    <string name="you_update_available">Ada update</string>
+    <string name="you_update_new_tag">Baru</string>
+    <string name="you_update_ready">Siap di-download</string>
+    <string name="you_update_downloading">Mendownload</string>
+    <string name="you_update_restart_to_finish">Mulai ulang untuk menyelesaikan update</string>
+    <string name="you_update_action">Update</string>
+    <string name="you_update_restart">Mulai ulang</string>
+
+    <!-- About page. -->
+    <string name="you_about_title">Tentang</string>
+    <string name="you_about_line">Saling buka aplikasi selama 14 hari untuk melewati closed testing Play, dan beri feedback jujur untuk dapat tix.</string>
+    <string name="you_about_maker_role">Developer aplikasi mobile di EazyVerse Studio</string>
+    <string name="you_about_studio_pitch">Kami merancang dan membuat aplikasi mobile untuk Android dan iOS. TestTrack salah satunya, dan masih ada lagi di Google Play. Punya ide aplikasi? Ceritakan ke kami.</string>
+    <string name="you_about_start_project">Mulai proyek</string>
+    <string name="you_about_more_apps">Aplikasi lain di Google Play</string>
+    <string name="you_about_privacy">Privasi</string>
+    <string name="you_about_terms">Ketentuan</string>
+
+    <!-- About page: the community block. -->
+    <string name="you_community_title">Gabung komunitas</string>
+    <string name="you_community_whatsapp_group">Grup WhatsApp</string>
+    <string name="you_community_whatsapp_channel">Saluran WhatsApp</string>
+    <string name="you_community_website">Website</string>
+    <string name="you_community_facebook_group">Grup Facebook</string>
+    <string name="you_community_line_ask_code">Tanya anggota lain atau baca kodenya.</string>
+
+    <!-- Asking for a rating, and after a low star for feedback. -->
+    <string name="you_rating_body">Beri rating di Google Play.</string>
+    <string name="you_rating_never">Jangan tanya lagi</string>
+    <string name="you_feedback_title">Apa yang bisa lebih baik?</string>
+    <string name="you_feedback_body">Semua pesan kami baca.</string>
+    <string name="you_mail_chooser">Kirim dengan</string>
+
+    <!-- What a member shares with friends. It is sent from their phone, in their name. -->
+    <string name="you_invite_text_reward">Saya pakai TestTrack untuk closed test Google Play bersama developer lain. Gabung lewat link saya, kamu dapat %1$s begitu crew pertama kamu selesai: %2$s</string>
+    <string name="you_invite_text_plain">Saya pakai TestTrack untuk closed test Google Play bersama developer lain. Download di sini: %1$s</string>
+    <string name="you_invite_link_failed">Link undangan kamu tidak bisa dimuat. Coba lagi.</string>
+
+    <!-- Invite a developer: the row on the You page and how invites pay. -->
+    <string name="you_invite_row_line">Kalian berdua dapat %1$s</string>
+    <string name="you_invite_term_share">Bagikan link kamu ke developer yang belum pernah pakai TestTrack.</string>
+    <plurals name="you_invite_term_join">
+        <item quantity="other">Mereka daftar di HP baru dan gabung crew pertama dalam %1$d hari.</item>
+    </plurals>
+    <string name="you_invite_term_pay">Begitu crew itu selesai dan aplikasi mereka masih ikut, kalian berdua dapat %1$s.</string>
+
+    <!-- Invite a developer: the page. -->
+    <string name="you_invites_failed">Undangan kamu tidak bisa dimuat</string>
+    <string name="you_invites_share">Bagikan link saya</string>
+    <string name="you_invites_people">Orang yang kamu undang</string>
+    <string name="you_invites_loading">Memuat undangan kamu</string>
+    <string name="you_invites_empty_title">Belum ada</string>
+    <string name="you_invites_empty_body">Kalau ada developer daftar lewat link kamu, muncul di sini.</string>
+    <string name="you_invites_newest">Menampilkan 50 terbaru.</string>
+    <string name="you_invites_terms">Cara kerja bonus undangan</string>
+    <string name="you_invites_earned">Tix dari undangan</string>
+    <string name="you_invites_invited">Diundang</string>
+    <string name="you_invites_deleted_account">Akun terhapus</string>
+    <string name="you_invites_no_name">Seorang developer</string>
+
+    <!-- One line under each invited person\'s name, saying where the invite stands. The words
+         between [b] and [/b] are drawn in the state\'s colour: keep both marks. -->
+    <string name="you_invited_waiting">[b]Menunggu crew[/b]</string>
+    <string name="you_invited_waiting_last_day">[b]Menunggu crew[/b], hari terakhir</string>
+    <plurals name="you_invited_waiting_days">
+        <item quantity="other">[b]Menunggu crew[/b], sisa %1$d hari</item>
+    </plurals>
+    <string name="you_invited_in_crew">[b]Di crew[/b]</string>
+    <string name="you_invited_in_crew_day">[b]Di crew[/b], hari ke-%1$d dari %2$d</string>
+    <string name="you_invited_paid">[b]Dibayar[/b]. Kamu dapat %1$s</string>
+    <string name="you_invited_them_only">[b]Hanya mereka yang dapat tix[/b]</string>
+    <string name="you_invited_not_finished">[b]Crew tidak selesai[/b]</string>
+    <plurals name="you_invited_expired">
+        <item quantity="other">[b]Kedaluwarsa[/b]. Tidak ada crew dalam %1$d hari</item>
+    </plurals>
+    <string name="you_invited_not_counted">[b]Tidak dihitung[/b]. Tidak ada tix dibayar</string>
+    <string name="you_invited_gone">[b]Keluar dari TestTrack[/b]</string>
+    <string name="you_invited_other">[b]Gabung lewat link kamu[/b]</string>
+
+    <!-- Ranks: the board. -->
+    <string name="you_ranks_standings">Peringkat</string>
+    <string name="you_ranks_top">%1$d teratas</string>
+    <string name="you_ranks_you">Kamu</string>
+    <string name="you_ranks_not_on_board">Belum masuk papan peringkat</string>
+    <string name="you_ranks_jump">Lompat</string>
+    <string name="you_ranks_points_unit">poin</string>
+    <plurals name="you_ranks_apps_opened">
+        <item quantity="other">%1$d aplikasi dibuka</item>
+    </plurals>
+    <string name="you_ranks_work_both">%1$s, %2$s</string>
+    <string name="you_ranks_failed">Papan peringkat tidak bisa dimuat</string>
+    <string name="you_ranks_empty_title">Belum ada yang mulai</string>
+    <string name="you_ranks_empty_body">Buka aplikasi di crew, atau kirim review di Circle sampai disetujui, dan kamu jadi yang pertama di sini.</string>
+    <string name="you_ranks_loading">Memuat papan peringkat</string>
+
+    <!-- Parts used on many screens. -->
+    <string name="you_offline_body">Cek koneksi, lalu coba lagi.</string>
+    <string name="you_dialog_warning">"Peringatan: "</string>
+    <string name="you_dropdown_choose">Pilih satu</string>
+    <string name="you_more_about">Info lebih lanjut</string>
+    <string name="you_password_show">Tampilkan password</string>
+    <string name="you_password_hide">Sembunyikan password</string>
+    <plurals name="you_segment_waiting">
+        <item quantity="other">%1$d menunggu</item>
+    </plurals>
+    <string name="you_segment_new_chat">chat baru</string>
+    <string name="you_ticket_yours">Kamu</string>
+    <plurals name="you_kit_stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+</resources>

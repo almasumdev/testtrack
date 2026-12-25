@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="circle_kind_live">Aplikasi rilis</string>
+    <string name="circle_kind_closed">Closed test</string>
+    <string name="circle_ask_for_feedback">Minta feedback</string>
+    <string name="circle_sign_in">Login</string>
+    <string name="circle_reviewer_name">Reviewer</string>
+    <string name="circle_the_reviewer">Reviewer-nya</string>
+    <string name="circle_accepted">Disetujui</string>
+    <string name="circle_refused">Ditolak</string>
+    <string name="circle_ran_out">Waktu habis</string>
+    <string name="circle_given_up">Dibatalkan</string>
+    <string name="circle_refused_deciding">Ditolak, tim memutuskan</string>
+    <string name="circle_open_on_play">Buka %1$s di Google Play</string>
+    <string name="circle_accept_and_pay">Setujui dan bayar</string>
+    <plurals name="circle_hours">
+        <item quantity="other">%1$d jam</item>
+    </plurals>
+    <string name="circle_step_of">Langkah %1$d dari %2$d</string>
+    <string name="circle_first_screenshot">Screenshot pertama</string>
+    <string name="circle_first_screenshot_at">Screenshot pertama, %1$s</string>
+    <string name="circle_updated">Diperbarui</string>
+    <string name="circle_updated_at">Diperbarui, %1$s</string>
+    <string name="circle_new_when_asked">Baru, diambil di Play saat diminta</string>
+
+    <!-- The tabs of Circle. Narrow: at most about 12 characters each. -->
+    <string name="circle_tab_feedback">Feedback</string>
+    <string name="circle_tab_mine">Review saya</string>
+    <string name="circle_tab_check">Perlu dicek</string>
+
+    <!-- The Feedback list. -->
+    <string name="circle_loading_content">Memuat isi Circle</string>
+    <string name="circle_feed_ask_note">Dapatkan review untuk aplikasi kamu</string>
+    <string name="circle_feed_full">Sedang penuh</string>
+    <string name="circle_feed_live_written">Aplikasi rilis, ulasan tertulis</string>
+    <string name="circle_feed_live_detailed">Aplikasi rilis, ulasan detail</string>
+    <string name="circle_feed_closed_written">Closed test, feedback tertulis</string>
+    <string name="circle_feed_closed_detailed">Closed test, feedback detail</string>
+    <string name="circle_notify_title">Aktifkan notifikasi?</string>
+    <string name="circle_notify_body">Kami kabari kalau ada review masuk untuk aplikasi kamu atau review kamu disetujui.</string>
+    <string name="circle_notify_allow">Izinkan</string>
+    <string name="circle_notify_not_now">Nanti saja</string>
+    <string name="circle_feed_offline">Circle tidak bisa dimuat</string>
+    <string name="circle_feed_empty_title">Belum ada yang minta</string>
+    <string name="circle_feed_empty_body">Kalau ada yang minta feedback untuk aplikasinya, muncul di sini. Kamu juga bisa minta.</string>
+    <string name="circle_proof_picture">Screenshot yang dikirim sebagai bukti</string>
+    <string name="circle_your_app">Aplikasi kamu</string>
+    <plurals name="circle_snack_closed">
+        <item quantity="other">Ditutup. %1$d tix kamu kembali.</item>
+    </plurals>
+    <string name="circle_snack_fixed">Selesai. Tester sudah dikabari.</string>
+
+    <!-- My reviews tab: empty and signed out states, and section headings. -->
+    <string name="circle_mine_signed_out_title">Review kamu ada di sini</string>
+    <string name="circle_mine_signed_out_body">Login untuk mereview aplikasi dan memantau tiap review sampai dibayar.</string>
+    <string name="circle_mine_offline">Review kamu tidak bisa dimuat</string>
+    <string name="circle_mine_empty_title">Belum ada review</string>
+    <string name="circle_mine_empty_body">Pilih aplikasi di Feedback. Semua review yang kamu ambil bisa dipantau di sini.</string>
+    <string name="circle_mine_find">Cari aplikasi untuk direview</string>
+    <string name="circle_mine_in_progress">Sedang berjalan</string>
+    <string name="circle_mine_waiting">Menunggu developer</string>
+    <string name="circle_mine_history">Riwayat</string>
+
+    <!-- My reviews tickets. The next step must fit on one line: at most about 24 characters. -->
+    <plurals name="circle_next_use_minutes">
+        <item quantity="other">Pakai selama %1$d menit</item>
+    </plurals>
+    <string name="circle_next_review_on_play">Tulis ulasan di Play</string>
+    <string name="circle_next_feedback_on_play">Kirim feedback di Play</string>
+    <string name="circle_next_retake">Ambil ulang screenshot</string>
+    <string name="circle_next_paused">Dijeda: gagal install</string>
+    <string name="circle_next_install_by">Install sebelum %1$s</string>
+    <string name="circle_next_start_again">Mulai lagi untuk dapat kuota</string>
+    <string name="circle_next_no_slots">Kuota habis</string>
+    <string name="circle_next_try_at">Coba lagi pukul %1$s</string>
+    <string name="circle_next_try_tomorrow">Coba lagi besok</string>
+    <string name="circle_next_install">Install dari Play</string>
+    <string name="circle_next_opens">Bisa ditulis %1$s</string>
+    <string name="circle_next_ready">Siap direview</string>
+    <string name="circle_next_use_longer">Pakai sedikit lagi</string>
+    <string name="circle_next_another_day">Buka lagi di hari lain</string>
+    <string name="circle_next_two_days">Pakai di dua hari</string>
+    <string name="circle_next_back">Kembali %1$s</string>
+    <plurals name="circle_next_use_more">
+        <item quantity="other">Pakai %1$d menit lagi</item>
+    </plurals>
+    <string name="circle_with_developer">Di tangan developer</string>
+    <string name="circle_with_you">Ditolak, bisa dijawab</string>
+    <string name="circle_with_team">Tim sedang memutuskan</string>
+    <string name="circle_note_answer_once">Kamu bisa menjawab sekali</string>
+    <string name="circle_note_answer_in">Jawaban kamu sudah masuk</string>
+    <string name="circle_note_answer_over">Waktu menjawab sudah habis</string>
+    <string name="circle_note_half">Dikirim di sini, bayaran separuh</string>
+    <string name="circle_note_sent_on">Dikirim %1$s</string>
+    <string name="circle_note_sent">Terkirim</string>
+    <string name="circle_history_paid_on">Dibayar %1$s</string>
+    <string name="circle_history_paid">Dibayar</string>
+    <string name="circle_history_refused_why">Ditolak. %1$s</string>
+    <string name="circle_history_ran_out_on">Waktu habis %1$s</string>
+    <string name="circle_history_closed">Permintaan ditutup</string>
+    <string name="circle_history_closed_on">Permintaan ditutup %1$s</string>
+    <string name="circle_history_given_up_on">Dibatalkan %1$s</string>
+    <plurals name="circle_stub_held">
+        <item quantity="other">Ditahan, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent">
+        <item quantity="other">Terkirim, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent_half">
+        <item quantity="other">Terkirim, %1$d tix, separuh</item>
+    </plurals>
+    <plurals name="circle_stub_paid">
+        <item quantity="other">Dibayar, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_to_earn">
+        <item quantity="other">Bisa dapat %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_refused">
+        <item quantity="other">Ditolak, tidak dibayar, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_ran_out">
+        <item quantity="other">Waktu habis, tidak dibayar, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_closed">
+        <item quantity="other">Ditutup, tidak dibayar, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_given_up">
+        <item quantity="other">Dibatalkan, tidak dibayar, %1$d tix</item>
+    </plurals>
+    <string name="circle_stub_word_half">separuh</string>
+    <string name="circle_stub_word_earn">bisa dapat</string>
+    <plurals name="circle_steps_all_done">
+        <item quantity="other">Semua %1$d langkah selesai</item>
+    </plurals>
+
+    <!-- Refusing a review: the sheet. -->
+    <string name="circle_refuse_title">Tolak review ini?</string>
+    <plurals name="circle_refuse_held">
+        <item quantity="other">[b]%1$d tix[/b] kamu ditahan sampai tim TestTrack memutuskan.</item>
+    </plurals>
+    <string name="circle_refuse_info">Reviewer punya waktu [b]%1$s[/b] untuk menjawab. Setelah itu tim memutuskan. Kalau tim setuju dengan kamu, tix kembali dan kuotanya dibuka lagi. Kalau tidak, reviewer dibayar dan kamu membayar sampai %2$s.</string>
+    <string name="circle_refuse_info_title">Kalau kamu menolak</string>
+    <string name="circle_refuse_missing">Apa yang kurang</string>
+    <string name="circle_refuse_what_wrong">Apa yang salah</string>
+    <string name="circle_refuse_anything_else">Ada lagi</string>
+    <string name="circle_refuse_words_hint">Beberapa kata saja. Reviewer juga bisa membacanya.</string>
+    <string name="circle_refuse_optional_hint">Opsional. Reviewer juga bisa membacanya.</string>
+    <string name="circle_refuse_add_picture">Tambah screenshot kamu</string>
+    <string name="circle_refuse_change_picture">Ganti screenshot kamu</string>
+    <string name="circle_refuse_picture_note">Reviewer bisa melihatnya. Tutupi nama dan email kamu.</string>
+    <plurals name="circle_refuse_button">
+        <item quantity="other">Tolak dan tahan %1$d tix</item>
+    </plurals>
+
+    <!-- Checking one review of your app. -->
+    <string name="circle_check_title">Cek review</string>
+    <string name="circle_check_title_named">Review dari %1$s</string>
+    <string name="circle_check_pager">%1$d dari %2$d</string>
+    <string name="circle_done">Selesai</string>
+    <plurals name="circle_check_accept_pay">
+        <item quantity="other">Setujui dan bayar %1$d tix</item>
+    </plurals>
+    <string name="circle_check_accept">Setujui</string>
+    <string name="circle_check_ask_again">Minta yang baru</string>
+    <string name="circle_check_refuse">Tolak</string>
+    <plurals name="circle_check_accepted_paid">
+        <item quantity="other">Disetujui, dibayar %1$d tix</item>
+    </plurals>
+    <string name="circle_check_refused_left">Ditolak, sisa %1$s untuk jawab</string>
+    <string name="circle_check_refused_can_answer">Ditolak, bisa dijawab</string>
+    <plurals name="circle_check_left_pays">
+        <item quantity="other">%1$s, bayaran %2$d tix</item>
+    </plurals>
+    <plurals name="circle_pays">
+        <item quantity="other">Bayaran %1$d tix</item>
+    </plurals>
+    <string name="circle_check_auto_accepts">Disetujui otomatis kalau kamu diam saja.</string>
+    <string name="circle_check_nothing_title">Kalau kamu diam saja</string>
+    <string name="circle_check_auto_in">Disetujui otomatis dalam [b]%1$s[/b] dan reviewer dibayar.</string>
+    <string name="circle_check_auto_day">Disetujui otomatis setelah sehari dan reviewer dibayar.</string>
+    <string name="circle_check_refuse_info">Kalau kamu tolak, reviewer punya [b]%1$s[/b] untuk menjawab. Lalu tim TestTrack memutuskan, dan pihak yang kalah membayar sampai [b]%2$s[/b].</string>
+    <plurals name="circle_accept_reviewer_gets">
+        <item quantity="other">Reviewer dapat %1$d tix.</item>
+    </plurals>
+    <plurals name="circle_accept_held_back">
+        <item quantity="other">%1$d tix kamu yang ditahan kembali, dikurangi biaya yang sudah jatuh tempo.</item>
+    </plurals>
+    <string name="circle_refused_by_mistake">Salah tolak?</string>
+    <string name="circle_accept_after_all">Setujui saja</string>
+
+    <!-- The thread on the check page. Notes are one line across the middle. -->
+    <string name="circle_thread_asked_again">Tidak ditemukan di Play. Tolong kirim screenshot baru.</string>
+    <plurals name="circle_thread_asked_chars">
+        <item quantity="other">Kamu minta [b]%1$d+[/b] karakter</item>
+    </plurals>
+    <string name="circle_thread_no_box">Tidak ada kolom ulasan, bayaran separuh</string>
+    <string name="circle_thread_no_box_more">Play tidak menampilkan kolom ulasan, jadi dikirim di sini. Bayarannya [b]%1$s[/b] dan %2$s sisanya kembali ke kamu.</string>
+    <string name="circle_thread_half_pay_title">Bayaran separuh</string>
+    <string name="circle_thread_uninstalled">Di-uninstall dalam sehari</string>
+    <string name="circle_thread_uninstalled_more">Google bisa meragukan ulasannya. Cek sebelum disetujui otomatis.</string>
+    <string name="circle_thread_uninstalled_title">Kenapa ini penting</string>
+    <string name="circle_thread_refused_answer">Ditolak. Reviewer bisa menjawab</string>
+    <string name="circle_thread_refused_more_left">Sisa %1$s untuk menjawab. Lalu tim TestTrack memutuskan. [b]%2$s[/b] kamu ditahan sampai saat itu.</string>
+    <string name="circle_thread_refused_more_once">Reviewer bisa menjawab sekali. Lalu tim TestTrack memutuskan. [b]%1$s[/b] kamu ditahan sampai saat itu.</string>
+    <string name="circle_thread_next_title">Yang terjadi selanjutnya</string>
+    <string name="circle_thread_team_deciding">Tim TestTrack sedang memutuskan</string>
+    <string name="circle_thread_held_until">[b]%1$s[/b] kamu ditahan sampai ada keputusan.</string>
+    <string name="circle_thread_no_answer_held">Reviewer tidak menjawab tepat waktu. [b]%1$s[/b] kamu ditahan sampai ada keputusan.</string>
+    <string name="circle_thread_accepted_paid">Disetujui, %1$s dibayar</string>
+
+    <!-- What the request asked each reviewer to write. %1$s is a figure such as "100+ characters". -->
+    <plurals name="circle_needs_characters">
+        <item quantity="other">%1$d+ karakter</item>
+    </plurals>
+    <string name="circle_needed_text">Teksnya harus [b]%1$s[/b].</string>
+    <string name="circle_asked_written">Kamu minta feedback tertulis, [b]%1$s[/b].</string>
+    <string name="circle_asked_detailed">Kamu minta feedback detail, [b]%1$s[/b].</string>
+    <string name="circle_feedback_stars">Rating bintang</string>
+    <string name="circle_feedback_written">Feedback tertulis</string>
+    <string name="circle_feedback_detailed">Feedback detail</string>
+
+    <!-- Ask for feedback page. -->
+    <string name="circle_ask_title">Minta feedback</string>
+    <string name="circle_ask_sign_in_title">Login untuk lanjut</string>
+    <string name="circle_ask_sign_in_body">Sesi kamu sudah habis. Login lagi untuk mengirim permintaan.</string>
+    <string name="circle_ask_each_has">Isi tiap review</string>
+    <string name="circle_ask_for_testers">Untuk tester</string>
+    <string name="circle_ask_optional">Opsional</string>
+    <string name="circle_ask_look_label">Apa yang perlu dilihat</string>
+    <string name="circle_ask_look_example">Contoh: apakah total bulanannya mudah dibaca?</string>
+    <string name="circle_ask_loading">Memuat halaman permintaan</string>
+    <string name="circle_level_stars">Bintang</string>
+    <string name="circle_level_written">Tertulis</string>
+    <string name="circle_level_detailed">Detail</string>
+    <string name="circle_level_line_stars">Hanya rating bintang.</string>
+    <plurals name="circle_level_line_chars">
+        <item quantity="other">Rating bintang dan minimal %1$d karakter.</item>
+    </plurals>
+    <plurals name="circle_level_from">
+        <item quantity="other">Mulai %1$d tix</item>
+    </plurals>
+    <string name="circle_ready_intro">Teks siap pakai memberi reviewer bahan awal.</string>
+    <string name="circle_ready_info">Reviewer tidak wajib memakainya. Tiap teks hanya untuk [b]satu reviewer[/b], yang boleh memakainya, mengubahnya, atau menulis sendiri.</string>
+    <string name="circle_ready_info_title">Tentang teks siap pakai</string>
+    <string name="circle_ready_label">Teks siap pakai %1$d</string>
+    <plurals name="circle_ready_placeholder">
+        <item quantity="other">Minimal %1$d karakter</item>
+    </plurals>
+    <string name="circle_ready_remove">Hapus teks siap pakai %1$d</string>
+    <string name="circle_ready_over">Hapus %1$d. Maksimal satu untuk tiap review yang kamu minta.</string>
+    <string name="circle_ready_add">Tambah teks siap pakai</string>
+    <string name="circle_ready_count">%1$d dari %2$d</string>
+    <string name="circle_ready_full">Sudah satu untuk tiap review yang kamu minta.</string>
+    <plurals name="circle_ready_short">
+        <item quantity="other">%1$d dari minimal %2$d karakter</item>
+    </plurals>
+    <string name="circle_ready_same">Sama dengan teks siap pakai %1$d</string>
+    <string name="circle_ask_where">Di mana orang bisa mencoba aplikasi kamu?</string>
+    <string name="circle_ask_where_live">Rilis di Play</string>
+    <string name="circle_ask_where_closed">Closed testing</string>
+    <string name="circle_track_live">Tester memakainya dua kali, berjarak %1$s, lalu memberi rating dan ulasan di Google Play %2$s setelah kunjungan pertama.</string>
+    <string name="circle_track_google_warning">Google tidak mengizinkan imbalan untuk ulasan dan bisa menghapus ulasan yang diragukan.</string>
+    <string name="circle_track_slow_info">Karena itu ulasan masuk pelan-pelan, seperti dari pengguna asli. Minta atau tidak, itu [b]keputusan kamu[/b].</string>
+    <string name="circle_track_slow_title">Kenapa ulasan masuk pelan-pelan</string>
+    <plurals name="circle_track_closed">
+        <item quantity="other">Tester memakainya %1$d menit, lalu mengirim feedback pribadi di Google Play. Kamu dapat screenshot-nya di sini.</item>
+    </plurals>
+    <string name="circle_track_waiting_play">Menunggu Play.</string>
+    <string name="circle_track_waiting_info">Google Play tidak merespons saat kamu menambahkannya. Kami terus mengecek.</string>
+    <string name="circle_track_waiting_title">Menunggu Play</string>
+    <string name="circle_track_unchecked">Belum dicek di Play. [a]Cara menambahkan[/a]</string>
+    <string name="circle_price_total">%1$s, %2$s</string>
+    <plurals name="circle_price_short">
+        <item quantity="other">Kamu punya %1$s, kurang %2$d</item>
+    </plurals>
+    <plurals name="circle_price_have">
+        <item quantity="other">Kamu punya %1$d tix</item>
+    </plurals>
+    <string name="circle_open_circle">Buka Circle</string>
+    <string name="circle_price_paid_now">Dibayar sekarang. Kalau permintaan ditutup lebih awal, tix untuk review yang belum diambil kembali.</string>
+    <plurals name="circle_hint_short">
+        <item quantity="other">Kurang %1$d tix</item>
+    </plurals>
+    <string name="circle_hint_ready">Perbaiki teks siap pakai</string>
+    <string name="circle_ask_sign_in_failed">Login belum selesai. Permintaan kamu masih di sini.</string>
+    <string name="circle_ask_no_written">Feedback tertulis dan detail belum tersedia. Pilih Bintang untuk minta rating bintang.</string>
+    <plurals name="circle_ask_no_custom_count">
+        <item quantity="other">Jumlah review sendiri belum tersedia. Pilih %1$d review dulu.</item>
+    </plurals>
+    <plurals name="circle_ask_bad_count">
+        <item quantity="other">Jumlah review ini belum didukung. Pilih antara %1$d dan %2$d review.</item>
+    </plurals>
+    <string name="circle_ask_failed">Permintaan belum terkirim.</string>
+    <string name="circle_check_connection">Cek koneksi.</string>
+
+    <!-- One of your own requests for feedback. -->
+    <string name="circle_request_title">Permintaan kamu</string>
+    <string name="circle_request_fixed_button">Sudah diperbaiki</string>
+    <plurals name="circle_request_close_refund">
+        <item quantity="other">Tutup dan ambil %1$d tix</item>
+    </plurals>
+    <string name="circle_request_close">Tutup permintaan</string>
+    <string name="circle_request_done">%1$d dari %2$d selesai</string>
+    <string name="circle_request_closed_chip">Ditutup</string>
+    <plurals name="circle_request_open_slots">
+        <item quantity="other">%1$d kuota kosong</item>
+    </plurals>
+    <plurals name="circle_request_ready_note">
+        <item quantity="other">%1$d teks siap pakai, masing-masing untuk satu reviewer. Tidak wajib dipakai.</item>
+    </plurals>
+    <string name="circle_request_reviews">Review</string>
+    <string name="circle_request_none_closed">Tidak ada yang mereview sebelum ditutup.</string>
+    <string name="circle_request_none_yet">Belum ada. Review muncul di sini begitu ada yang mengambilnya.</string>
+    <string name="circle_request_close_title">Tutup permintaan ini?</string>
+    <string name="circle_request_close_body">Tidak ada orang baru yang bisa mengambilnya. Review yang sedang jalan tetap bisa selesai.</string>
+    <plurals name="circle_request_close_body_refund">
+        <item quantity="other">Tidak ada orang baru yang bisa mengambilnya. %1$s untuk %2$d kuota kosong kembali sekarang. Review yang sedang jalan tetap bisa selesai.</item>
+    </plurals>
+    <string name="circle_request_close_confirm">Tutup</string>
+    <string name="circle_request_fixed_title">Sudah diperbaiki?</string>
+    <string name="circle_request_fixed_body">Kami akan minta tester yang tadi gagal install untuk coba lagi.</string>
+    <string name="circle_request_fixed_yes">Ya, sudah</string>
+    <string name="circle_request_fixed_no">Belum</string>
+    <string name="circle_request_accept_title">Setujui saja?</string>
+    <string name="circle_request_a_reviewer">Seorang reviewer</string>
+    <string name="circle_request_you_said">Alasan kamu: %1$s</string>
+
+    <!-- Short status of one review, on a chip. -->
+    <string name="circle_status_in_progress">Berjalan</string>
+    <string name="circle_status_new_picture">Menunggu screenshot baru</string>
+    <string name="circle_status_on_you">Giliran kamu</string>
+    <string name="circle_status_paid_dispute">Dibayar setelah keputusan tim</string>
+    <string name="circle_status_accepted_late">Akhirnya disetujui</string>
+    <string name="circle_status_their_answer">Menunggu jawabannya</string>
+    <string name="circle_status_no_picture">Screenshot baru tidak datang</string>
+    <string name="circle_status_upheld">Penolakan dikuatkan</string>
+    <string name="circle_text_used">Memakai teks siap pakai kamu</string>
+    <string name="circle_text_changed">Mengubah teks siap pakai kamu</string>
+    <string name="circle_text_own">Memakai kata-kata sendiri</string>
+
+    <!-- Why a tester could not install an app, on a small chip. Keep short. -->
+    <string name="circle_install_not_in_group">Link tester tidak bisa diakses</string>
+    <string name="circle_install_no_button">Tidak ada tombol Instal di Play</string>
+    <string name="circle_install_country">Tidak tersedia di negara saya</string>
+    <string name="circle_install_phone">Tidak tersedia untuk HP saya</string>
+    <string name="circle_install_not_found">Play tidak menemukan aplikasinya</string>
+    <string name="circle_install_android">Butuh Android lebih baru</string>
+    <string name="circle_install_stuck">Macet di \"Tertunda\"</string>
+    <string name="circle_install_crashes">Crash saat dibuka</string>
+    <string name="circle_install_sign_in">Tidak bisa login</string>
+    <string name="circle_install_unavailable">Tidak tersedia di Play</string>
+
+    <!-- Messages after deciding a review. -->
+    <string name="circle_snack_accepted">Disetujui. %1$s sudah dibayar.</string>
+    <plurals name="circle_snack_refused">
+        <item quantity="other">Ditolak. Reviewer punya %1$d jam untuk menjawab, lalu tim kami memutuskan.</item>
+    </plurals>
+    <plurals name="circle_snack_asked">
+        <item quantity="other">Screenshot baru sudah diminta. Batasnya %1$d jam.</item>
+    </plurals>
+</resources>

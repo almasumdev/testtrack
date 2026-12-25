@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Headings over the parts of one crew's page. -->
+    <string name="lobby_heading_your_app">আপনার অ্যাপ</string>
+    <string name="lobby_heading_your_part">আপনার কাজ</string>
+    <string name="lobby_heading_apps">অ্যাপগুলো</string>
+    <string name="lobby_heading_your_nights">আপনার রাতগুলো</string>
+    <string name="lobby_heading_does_it_install">আপনার ফোনে ইনস্টল হয়?</string>
+
+    <string name="lobby_record_load_failed">এই crew লোড হয়নি</string>
+
+    <!-- How many answers decide an app. -->
+    <plurals name="lobby_decides">
+        <item quantity="one">%1$dটা \"হ্যাঁ\" বা %1$dটা \"না\" হলেই সিদ্ধান্ত হয়ে যায়।</item>
+        <item quantity="other">%1$dটা \"হ্যাঁ\" বা %1$dটা \"না\" হলেই সিদ্ধান্ত হয়ে যায়।</item>
+    </plurals>
+    <string name="lobby_asked_why">Play এগুলো চেক করতে পারেনি, তাই মেম্বাররাই সিদ্ধান্ত নেবেন।</string>
+    <string name="lobby_asked_step_install">1. নিচের লিস্ট থেকে অ্যাপটা ইনস্টল করুন।</string>
+    <string name="lobby_asked_step_answer">2. ফোনে এলে লিস্টেই জিজ্ঞেস করবে অ্যাপটা কাজ করে কি না। হ্যাঁ বা না বলুন।</string>
+    <string name="lobby_asked_step_wont">3. ইনস্টল হচ্ছে না? লিস্টে অ্যাপটায় ট্যাপ করে জানান।</string>
+
+    <!-- The card at the top of a crew that has not started yet. -->
+    <string name="lobby_chip_filling">ভরছে, %1$d/%2$d</string>
+    <plurals name="lobby_more_and_starts">
+        <item quantity="one">আর %1$dটা হলেই শুরু</item>
+        <item quantity="other">আর %1$dটা হলেই শুরু</item>
+    </plurals>
+    <string name="lobby_filling_line">যেদিন ভরবে, সেদিন আপনার সময়ে রাত 12টায় শুরু। বাকিগুলো এখনই ইনস্টল করে রাখুন, তাহলে প্রথম দিনে শুধু খুললেই হবে।</string>
+    <plurals name="lobby_meter_in">
+        <item quantity="one">%1$dটা ঢুকেছে</item>
+        <item quantity="other">%1$dটা ঢুকেছে</item>
+    </plurals>
+    <plurals name="lobby_meter_checked">
+        <item quantity="one">%1$dটা চেক হচ্ছে</item>
+        <item quantity="other">%1$dটা চেক হচ্ছে</item>
+    </plurals>
+    <string name="lobby_meter_in_and_checked">%1$s, %2$s</string>
+    <plurals name="lobby_meter_seats">
+        <item quantity="one">%1$dটা সিট</item>
+        <item quantity="other">%1$dটা সিট</item>
+    </plurals>
+    <string name="lobby_chip_volunteer_from">%1$d নম্বর রাত থেকে volunteer</string>
+    <string name="lobby_starts_in">শুরু হতে %1$s বাকি</string>
+    <string name="lobby_starts_in_any_moment">যেকোনো সময় শুরু হবে</string>
+    <plurals name="lobby_volunteer_wait_line">
+        <item quantity="one">আপনার সময়ে রাত 12টার আগে অ্যাপটা ইনস্টল করুন। তার আগে কিছু কাউন্ট হয় না।</item>
+        <item quantity="other">আপনার সময়ে রাত 12টার আগে %1$dটা অ্যাপ ইনস্টল করুন। তার আগে কিছু কাউন্ট হয় না।</item>
+    </plurals>
+    <string name="lobby_you_join_night">আপনি %1$d নম্বর রাতে জয়েন করছেন</string>
+    <plurals name="lobby_nights_for_you">
+        <item quantity="one">আপনার জন্য %1$d রাত</item>
+        <item quantity="other">আপনার জন্য %1$d রাত</item>
+    </plurals>
+    <string name="lobby_chip_joining_day">%1$d নম্বর দিনে জয়েন করছেন</string>
+    <string name="lobby_joining_line">এই crew আগেই চালু হয়ে গেছে। আপনার প্রথম দিন হলো %1$d নম্বর দিন, আপনার সময়ে রাত 12টা থেকে। তার আগে বাকিগুলো ইনস্টল করুন, তাহলে কোনো দিন মিস ধরা হবে না।</string>
+    <string name="lobby_you_join_day">আপনি %1$d নম্বর দিনে জয়েন করছেন</string>
+    <plurals name="lobby_days_for_you">
+        <item quantity="one">আপনার জন্য %1$d দিন</item>
+        <item quantity="other">আপনার জন্য %1$d দিন</item>
+    </plurals>
+    <string name="lobby_chip_full">ভরে গেছে, %1$d/%2$d</string>
+    <plurals name="lobby_full_line">
+        <item quantity="one">আপনার সময়ে রাত 12টায় প্রথম দিন শুরু। তার আগে বাকি %1$dটা ইনস্টল করুন, তাহলে কোনো দিন মিস ধরা হবে না।</item>
+        <item quantity="other">আপনার সময়ে রাত 12টায় প্রথম দিন শুরু। তার আগে বাকি %1$dটা ইনস্টল করুন, তাহলে কোনো দিন মিস ধরা হবে না।</item>
+    </plurals>
+    <string name="lobby_everyone_in">সবাই চলে এসেছে</string>
+    <string name="lobby_day_one_midnight">আপনার সময়ে রাত 12টায় প্রথম দিন</string>
+
+    <!-- Your app's card before the start. -->
+    <string name="lobby_chip_checking">চেক হচ্ছে</string>
+    <string name="lobby_chip_in">ঢুকেছে</string>
+    <string name="lobby_app_checking">Play চেক করতে পারেনি, তাই মেম্বাররা ট্রাই করে দেখছেন।</string>
+    <string name="lobby_app_reported">Play টেস্টার গ্রুপকে অ্যাপটা দেখাচ্ছে, কিন্তু একজন মেম্বারের সমস্যা হয়েছে।</string>
+    <string name="lobby_app_shown_full">Play টেস্টার গ্রুপকে অ্যাপটা দেখাচ্ছে। Crew ভরে গেছে, তাই এটা এখন থাকছেই।</string>
+    <string name="lobby_app_shown">Play টেস্টার গ্রুপকে অ্যাপটা দেখাচ্ছে।</string>
+    <string name="lobby_votes_so_far">এখন পর্যন্ত %1$d জন হ্যাঁ, %2$d জন না।</string>
+    <string name="lobby_check_sign_in">সাইন-ইন কাজ করছে কি না দেখে নিন।</string>
+    <string name="lobby_one_more_report">আর একটা রিপোর্ট হলে ফেরত যাবে। সাইন-ইন এখনো কাজ করছে কি না দেখুন।</string>
+    <string name="lobby_take_back_out">তুলে নিন</string>
+    <string name="lobby_taking_out">তুলে নেওয়া হচ্ছে</string>
+    <plurals name="lobby_tix_come_back">
+        <item quantity="one">আপনার %1$d tix পুরোটা ফেরত আসবে।</item>
+        <item quantity="other">আপনার %1$d tix পুরোটা ফেরত আসবে।</item>
+    </plurals>
+    <plurals name="lobby_reports">
+        <item quantity="one">%1$dটা রিপোর্ট</item>
+        <item quantity="other">%1$dটা রিপোর্ট</item>
+    </plurals>
+
+    <!-- Your app was sent back, or taken out, before the run. -->
+    <string name="lobby_chip_sent_back">ফেরত এসেছে</string>
+    <string name="lobby_chip_taken_out">বাদ পড়েছে</string>
+    <string name="lobby_not_in_any_more">%1$s-এ আর নেই।</string>
+    <string name="lobby_team_took_app_out">TestTrack টিম আপনার অ্যাপ বাদ দিয়েছে</string>
+    <string name="lobby_your_app_came_back">আপনার অ্যাপ ফেরত এসেছে</string>
+    <string name="lobby_it_is_not_in">এটা %1$s-এ আর নেই।</string>
+    <string name="lobby_came_back_before_run">Run শুরুর আগেই এটা আপনার কাছে ফেরত এসেছে।</string>
+    <string name="lobby_members_wrote">মেম্বাররা যা লিখেছেন। কে লিখেছেন তা দেখানো হয় না।</string>
+    <string name="lobby_put_in_again">আবার crew-তে দিন</string>
+    <string name="lobby_fix_then_put_in">ঠিক করে আবার দিন</string>
+    <string name="lobby_fix_whats_wrong">সমস্যা ঠিক করে আবার কোনো crew-তে দিন।</string>
+
+    <!-- What happened to the tix of a seat that left. -->
+    <plurals name="lobby_tix_are_back">
+        <item quantity="one">আপনার %1$d tix ফেরত এসেছে।</item>
+        <item quantity="other">আপনার %1$d tix ফেরত এসেছে।</item>
+    </plurals>
+    <plurals name="lobby_tix_on_way_back">
+        <item quantity="one">আপনার %1$d tix ফেরত আসছে।</item>
+        <item quantity="other">আপনার %1$d tix ফেরত আসছে।</item>
+    </plurals>
+    <string name="lobby_placed_free">TestTrack টিম এটা ফ্রিতে বসিয়েছিল, তাই ফেরত দেওয়ার কিছু ছিল না।</string>
+    <plurals name="lobby_its_tix_refunded">
+        <item quantity="one">এর %1$d tix ফেরত দেওয়া হয়েছে।</item>
+        <item quantity="other">এর %1$d tix ফেরত দেওয়া হয়েছে।</item>
+    </plurals>
+    <string name="lobby_seats_kept">Run শুরু হলে সিট থেকে যায়, তাই এটার tix ফেরত দেওয়া হয়নি।</string>
+
+    <!-- A crew's card in the list of crews. -->
+    <string name="lobby_row_count_in">%1$d/%2$d ঢুকেছে</string>
+    <string name="lobby_row_taken_out">টিম বাদ দিয়েছে</string>
+    <string name="lobby_row_needs_fix">আপনার অ্যাপ ঠিক করতে হবে</string>
+    <string name="lobby_row_checking">মেম্বাররা আপনার অ্যাপ চেক করছেন</string>
+    <string name="lobby_row_starts_any_moment">যেকোনো সময় শুরু হবে</string>
+    <string name="lobby_row_seat_held">আপনার সিট রাখা আছে</string>
+    <string name="lobby_row_votes">%1$d হ্যাঁ, %2$d না</string>
+    <plurals name="lobby_row_check_reports">
+        <item quantity="one">রিপোর্টটা দেখুন</item>
+        <item quantity="other">রিপোর্টগুলো দেখুন</item>
+    </plurals>
+    <string name="lobby_row_your_day">আপনার দিন %1$d</string>
+    <string name="lobby_row_at_midnight">রাত 12টায়</string>
+    <plurals name="lobby_row_more_to_start">
+        <item quantity="one">শুরু হতে আর %1$dটা</item>
+        <item quantity="other">শুরু হতে আর %1$dটা</item>
+    </plurals>
+    <plurals name="lobby_row_tix_returned">
+        <item quantity="one">%1$d tix ফেরত</item>
+        <item quantity="other">%1$d tix ফেরত</item>
+    </plurals>
+    <string name="lobby_row_no_tix_charged">কোনো tix কাটেনি</string>
+    <string name="lobby_row_no_tix_returned">tix ফেরত আসেনি</string>
+    <string name="lobby_row_see_refund">ফেরতের বিস্তারিত দেখুন</string>
+
+    <!-- Read out by TalkBack for the strip of app icons. -->
+    <plurals name="lobby_icons_confirmed">
+        <item quantity="one">%1$dটা কনফার্ম</item>
+        <item quantity="other">%1$dটা কনফার্ম</item>
+    </plurals>
+    <plurals name="lobby_icons_checking">
+        <item quantity="one">%1$dটা চেক হচ্ছে</item>
+        <item quantity="other">%1$dটা চেক হচ্ছে</item>
+    </plurals>
+    <plurals name="lobby_icons_open">
+        <item quantity="one">%1$dটা সিট খালি</item>
+        <item quantity="other">%1$dটা সিট খালি</item>
+    </plurals>
+    <string name="lobby_icons_summary">%1$s, %2$s, %3$s।</string>
+    <string name="lobby_icons_your_dot">ডট দেওয়াটা আপনার অ্যাপ।</string>
+
+    <!-- The line under an app's name in a crew's page. -->
+    <string name="lobby_owner_by">%1$s-এর</string>
+    <string name="lobby_owner_by_sign_in">%1$s-এর, [b]সাইন-ইন আছে[/b]</string>
+    <string name="lobby_owner_by_not_from_play">%1$s-এর, Google Play থেকে ইনস্টল করা না</string>
+    <string name="lobby_owner_by_votes">%1$s-এর, %2$d হ্যাঁ আর %3$d না</string>
+    <string name="lobby_owner_by_sign_in_votes">%1$s-এর, [b]সাইন-ইন আছে[/b], %2$d হ্যাঁ আর %3$d না</string>
+    <string name="lobby_owner_by_on_phone">%1$s-এর, আপনার ফোনে আছে</string>
+    <string name="lobby_owner_by_yes_so_far">%1$s-এর, এখন পর্যন্ত %2$d হ্যাঁ</string>
+    <string name="lobby_owner_by_sign_in_yes_so_far">%1$s-এর, [b]সাইন-ইন আছে[/b], এখন পর্যন্ত %2$d হ্যাঁ</string>
+    <string name="lobby_owner_by_nobody_answered">%1$s-এর, এখনো কেউ উত্তর দেননি</string>
+    <string name="lobby_owner_by_sign_in_nobody_answered">%1$s-এর, [b]সাইন-ইন আছে[/b], এখনো কেউ উত্তর দেননি</string>
+    <string name="lobby_chip_reported">রিপোর্ট করা</string>
+    <string name="lobby_chip_being_checked">চেক হচ্ছে</string>
+    <string name="lobby_chip_installed">ইনস্টল করা</string>
+    <string name="lobby_chip_said_yes">আপনি হ্যাঁ বলেছেন</string>
+    <string name="lobby_chip_said_no">আপনি না বলেছেন</string>
+    <string name="lobby_button_it_installed">ইনস্টল হয়েছে</string>
+
+    <!-- The owner's private testers. -->
+    <string name="lobby_private_testers">প্রাইভেট টেস্টার</string>
+    <string name="lobby_private_cancel_invite_title">%1$s-এর ইনভাইট বাতিল করবেন?</string>
+    <string name="lobby_private_remove_title">%1$s-কে সরাবেন?</string>
+    <string name="lobby_private_ask_again">পরে আবার ইনভাইট করতে পারবেন।</string>
+    <string name="lobby_private_remove_body">%1$s আর %2$s টেস্ট করবেন না, আর তার রাতগুলো এই লিস্ট থেকে চলে যাবে।</string>
+    <string name="lobby_private_cancel_invite">ইনভাইট বাতিল</string>
+    <string name="lobby_private_keep">থাক</string>
+    <string name="lobby_private_load_failed">প্রাইভেট টেস্টার লোড হয়নি</string>
+    <string name="lobby_private_none_title">এখনো কোনো প্রাইভেট টেস্টার নেই</string>
+    <string name="lobby_private_none_body">TestTrack অ্যাকাউন্টের ইমেইল দিয়ে টেস্টার যোগ করুন। তারা নিজের সুবিধামতো %1$s খুলবেন, আর সেটা শুধু আপনি দেখবেন।</string>
+    <string name="lobby_private_add_tester">টেস্টার যোগ করুন</string>
+    <string name="lobby_private_testers_heading">টেস্টার</string>
+    <string name="lobby_private_only_you">এটা শুধু আপনি দেখেন।</string>
+    <string name="lobby_private_grid_note">যে কয় রাত ছিলেন, খুলেছেন কি না</string>
+    <string name="lobby_private_ends_tonight">আজ রাতের পর %1$s-এর সাথে টেস্টিং শেষ।</string>
+    <plurals name="lobby_private_ends_in">
+        <item quantity="one">%2$d দিন পর %1$s-এর সাথে টেস্টিং শেষ।</item>
+        <item quantity="other">%2$d দিন পর %1$s-এর সাথে টেস্টিং শেষ।</item>
+    </plurals>
+
+    <!-- The line on the way into private testers. -->
+    <plurals name="lobby_private_count_testing">
+        <item quantity="one">%1$d জন টেস্ট করছেন</item>
+        <item quantity="other">%1$d জন টেস্ট করছেন</item>
+    </plurals>
+    <plurals name="lobby_private_count_invited">
+        <item quantity="one">%1$d জনকে ইনভাইট করা</item>
+        <item quantity="other">%1$d জনকে ইনভাইট করা</item>
+    </plurals>
+    <string name="lobby_private_counts_one">%1$s। শুধু আপনি দেখেন।</string>
+    <string name="lobby_private_counts_two">%1$s, %2$s। শুধু আপনি দেখেন।</string>
+    <string name="lobby_private_counts_none">ইমেইল দিয়ে টেস্টার যোগ করুন। শুধু আপনি দেখবেন।</string>
+
+    <!-- A tester's state, under their name. -->
+    <string name="lobby_tester_invited">ইনভাইট করা, এখনো উত্তর নেই</string>
+    <string name="lobby_tester_declined">ইনভাইট নেননি</string>
+    <string name="lobby_tester_left">টেস্ট বন্ধ করেছেন</string>
+    <string name="lobby_tester_ended">টেস্টিং শেষ</string>
+    <string name="lobby_tester_removed">সরানো হয়েছে</string>
+    <string name="lobby_opened_tonight">আজ রাতে খুলেছেন</string>
+    <string name="lobby_not_opened_tonight">আজ রাতে খোলেননি</string>
+    <string name="lobby_tester_nobody">এখন কেউ টেস্ট করছেন না</string>
+    <string name="lobby_tester_opened_of">আজ রাতে %1$d/%2$d জন খুলেছেন</string>
+
+    <!-- The sheet that invites a tester by email. -->
+    <string name="lobby_add_title">প্রাইভেট টেস্টার যোগ করুন</string>
+    <string name="lobby_add_until">%1$s শেষ হওয়া পর্যন্ত</string>
+    <string name="lobby_add_email">ইমেইল</string>
+    <string name="lobby_add_hint">তার TestTrack অ্যাকাউন্টের ইমেইল, হুবহু।</string>
+    <string name="lobby_add_check_spelling">বানান চেক করুন, বা আগে ওই ইমেইল দিয়ে TestTrack-এ সাইন-ইন করতে বলুন।</string>
+    <string name="lobby_add_send">ইনভাইট পাঠান</string>
+    <string name="lobby_add_chip_you">আপনি</string>
+    <string name="lobby_add_chip_testing">টেস্ট করছেন</string>
+    <string name="lobby_add_chip_declined">নেননি</string>
+    <string name="lobby_add_already_tests">%1$s আগে থেকেই টেস্ট করছেন।</string>
+    <string name="lobby_add_already_invited">%1$s-কে আগেই ইনভাইট করা হয়েছে।</string>
+
+    <!-- An invite to test someone's app. -->
+    <string name="lobby_invite_from">%1$s ইনভাইট করেছেন</string>
+    <string name="lobby_invite_row_line">%1$s টেস্ট করুন। tix নেই, নিয়ম নেই।</string>
+    <string name="lobby_invite_see">দেখুন</string>
+    <string name="lobby_invite_title">%1$s টেস্ট করবেন?</string>
+    <string name="lobby_invite_subtitle_from">পাঠিয়েছেন %1$s</string>
+    <string name="lobby_invite_open_when">নিজের সুবিধামতো TestTrack থেকে খুলুন।</string>
+    <string name="lobby_invite_only_owner">আপনি কোন রাতে খুললেন, তা [b]শুধু %1$s দেখবেন[/b]।</string>
+    <string name="lobby_invite_no_rules">tix নেই, নিয়মও নেই। যখন খুশি বন্ধ করতে পারবেন।</string>
+    <string name="lobby_invite_ends_when">%1$s শেষ হলে এটাও শেষ।</string>
+    <string name="lobby_invite_decline">না, থাক</string>
+    <string name="lobby_invite_accept">রাজি</string>
+
+    <!-- Testing someone's app. -->
+    <string name="lobby_private_testing">প্রাইভেট টেস্টিং</string>
+    <string name="lobby_private_testing_note">এখানে tix বা নিয়ম নেই। কখন খুললেন, শুধু ওই অ্যাপের মালিক দেখেন।</string>
+    <string name="lobby_band_starts_midnight">আপনার সময়ে রাত 12টায় শুরু</string>
+    <string name="lobby_band_not_installed">ইনস্টল করা নেই</string>
+    <string name="lobby_tile_for_owner">%1$s-এর জন্য</string>
+    <string name="lobby_page_for_owner">%1$s-এর জন্য প্রাইভেট টেস্টিং</string>
+    <string name="lobby_page_gone_title">এটা এখন আর টেস্ট করছেন না</string>
+    <string name="lobby_page_gone_body">ইনভাইটের উত্তর দেওয়া হয়ে গেছে বা টেস্ট শেষ।</string>
+    <string name="lobby_page_open_app">%1$s খুলুন</string>
+    <string name="lobby_page_install_app">%1$s ইনস্টল করুন</string>
+    <string name="lobby_page_stop_title">%1$s টেস্ট করা বন্ধ করবেন?</string>
+    <string name="lobby_page_stop_body">আপনার খোলা রাতগুলো %1$s-এর কাছে থেকে যাবে। আবার শুরু করতে নতুন ইনভাইট লাগবে।</string>
+    <string name="lobby_page_stop">টেস্ট বন্ধ করুন</string>
+    <string name="lobby_page_keep_testing">টেস্ট চালিয়ে যান</string>
+    <string name="lobby_page_stopped">বন্ধ</string>
+    <string name="lobby_night_of">রাত %1$d/%2$d</string>
+    <plurals name="lobby_page_ends_in">
+        <item quantity="one">%1$d দিন পর শেষ</item>
+        <item quantity="other">%1$d দিন পর শেষ</item>
+    </plurals>
+    <string name="lobby_page_ends_tonight">আজ রাতের পর শেষ</string>
+    <plurals name="lobby_page_counts_after">
+        <item quantity="one">Crew-এর মতোই %1$d সেকেন্ড সামনে থাকলে খোলা কাউন্ট হয়। কোনো ছবি তোলা হয় না।</item>
+        <item quantity="other">Crew-এর মতোই %1$d সেকেন্ড সামনে থাকলে খোলা কাউন্ট হয়। কোনো ছবি তোলা হয় না।</item>
+    </plurals>
+    <string name="lobby_stopped_crew_ended">%1$s শেষ, তাই টেস্টিং বন্ধ</string>
+    <string name="lobby_stopped_owner">%1$s-এর জন্য টেস্টিং বন্ধ হয়েছে</string>
+    <string name="lobby_stopped_crew_ended_sentence">%1$s শেষ, তাই টেস্টিং বন্ধ হয়েছে।</string>
+    <string name="lobby_stopped_owner_sentence">%1$s-এর জন্য টেস্টিং বন্ধ হয়েছে।</string>
+    <string name="lobby_opened_none">আজ রাতে খুললে শুধু %1$s দেখবেন, আর কেউ না।</string>
+    <plurals name="lobby_opened_of">
+        <item quantity="one">আপনি %2$d রাতের %1$d রাতে খুলেছেন। প্রতিটা %3$s দেখেন, আর কেউ না।</item>
+        <item quantity="other">আপনি %2$d রাতের %1$d রাতে খুলেছেন। প্রতিটা %3$s দেখেন, আর কেউ না।</item>
+    </plurals>
+
+    <!-- Volunteers. -->
+    <string name="lobby_vol_heading">চালু crew-তে volunteer হোন</string>
+    <string name="lobby_vol_no_app_needed">অ্যাপ লাগবে না। প্রতি রাতে [b]%1$s[/b] আয় করুন</string>
+    <plurals name="lobby_vol_spots">
+        <item quantity="one">%1$dটা জায়গা</item>
+        <item quantity="other">%1$dটা জায়গা</item>
+    </plurals>
+    <string name="lobby_vol_you_here">আপনি এখানে volunteer</string>
+    <plurals name="lobby_vol_up_to">
+        <item quantity="one">সর্বোচ্চ %1$d tix</item>
+        <item quantity="other">সর্বোচ্চ %1$d tix</item>
+    </plurals>
+    <string name="lobby_vol_button">Volunteer হোন</string>
+    <string name="lobby_vol_no_spots">জায়গা নেই</string>
+
+    <!-- The sheet that takes a volunteer place. -->
+    <string name="lobby_join_title">%1$s-এ volunteer হোন</string>
+    <string name="lobby_join_subtitle">%1$s, %2$s</string>
+    <plurals name="lobby_join_open_all">
+        <item quantity="one">[b]প্রতি রাতে অ্যাপটা খুলুন[/b], মেম্বারদের মতো একই রাউন্ডে, ছবিসহ।</item>
+        <item quantity="other">[b]প্রতি রাতে সব %1$dটা অ্যাপ খুলুন[/b], মেম্বারদের মতো একই রাউন্ডে, ছবিসহ।</item>
+    </plurals>
+    <plurals name="lobby_join_pay">
+        <item quantity="one">[b]যে রাত শেষ করবেন, প্রতিটার জন্য %1$d tix।[/b] %2$s</item>
+        <item quantity="other">[b]যে রাত শেষ করবেন, প্রতিটার জন্য %1$d tix।[/b] %2$s</item>
+    </plurals>
+    <plurals name="lobby_join_most">
+        <item quantity="one">এই crew-তে সর্বোচ্চ %1$d tix।</item>
+        <item quantity="other">এই crew-তে সর্বোচ্চ %1$d tix।</item>
+    </plurals>
+    <string name="lobby_join_miss">[b]এক রাত মিস করলেই আপনি বাদ।[/b] একটা অ্যাপ না খুললেও মিস।</string>
+    <string name="lobby_join_chat">Crew-এর সাথে চ্যাট করতে পারবেন। রিপোর্ট আর ভোট শুধু মেম্বারদের।</string>
+    <string name="lobby_join_leave">যখন খুশি ছেড়ে দিতে পারেন। আয় করা tix আপনারই থাকবে।</string>
+    <string name="lobby_join_first_night">আপনার প্রথম রাত [b]%1$d নম্বর রাত[/b], আপনার সময়ে রাত 12টা থেকে। তার আগে অ্যাপগুলো ইনস্টল করুন।</string>
+
+    <!-- A volunteer's card while the crew runs. -->
+    <string name="lobby_vol_card_title">Volunteer হিসেবে</string>
+    <plurals name="lobby_vol_card_pay">
+        <item quantity="one">যে রাত শেষ করবেন, প্রতিটার জন্য %1$d tix</item>
+        <item quantity="other">যে রাত শেষ করবেন, প্রতিটার জন্য %1$d tix</item>
+    </plurals>
+    <string name="lobby_vol_leave">ছেড়ে দিন</string>
+    <plurals name="lobby_vol_stat_nights_done">
+        <item quantity="one">রাত হয়েছে</item>
+        <item quantity="other">রাত হয়েছে</item>
+    </plurals>
+    <plurals name="lobby_vol_stat_nights_to_go">
+        <item quantity="one">রাত বাকি</item>
+        <item quantity="other">রাত বাকি</item>
+    </plurals>
+    <string name="lobby_vol_stat_earned">আয়</string>
+    <string name="lobby_vol_stat_earned_kept">আয়, আপনারই</string>
+
+    <!-- A volunteer's place that is over. -->
+    <string name="lobby_vol_out_chip">বাদ</string>
+    <string name="lobby_vol_out_title">আপনি %1$s থেকে বাদ</string>
+    <string name="lobby_vol_night_missed">%1$d নম্বর রাত শেষ হয়নি।</string>
+    <string name="lobby_vol_a_night_missed">একটা রাত শেষ হয়নি।</string>
+    <string name="lobby_vol_closed_chip">জায়গা বন্ধ</string>
+    <string name="lobby_vol_closed_title">%1$s-এ আপনার volunteer-এর জায়গা আর নেই</string>
+    <string name="lobby_vol_closed_line">একটা অ্যাপ run-এ ফিরে এসেছে। শেষ করা রাতগুলোর tix পেয়েছেন।</string>
+    <string name="lobby_vol_removed_title">TestTrack টিম আপনাকে %1$s থেকে বাদ দিয়েছে</string>
+    <string name="lobby_vol_left_chip">ছেড়েছেন</string>
+    <string name="lobby_vol_left_title">আপনি %1$s ছেড়ে দিয়েছেন</string>
+    <string name="lobby_vol_nights_paid">শেষ করা রাতগুলোর tix পেয়েছেন।</string>
+    <string name="lobby_vol_find_another">অন্য crew খুঁজুন</string>
+    <string name="lobby_vol_one_miss">এক রাত মিস করলেই volunteer বাদ, তাই %1$s আপনাকে আর নিতে পারবে না।</string>
+    <string name="lobby_vol_not_again">%1$s-এ আর volunteer হতে পারবেন না।</string>
+    <string name="lobby_vol_tile_ended">এখানে আর volunteer না</string>
+    <plurals name="lobby_vol_tile_paid">
+        <item quantity="one">Volunteer, রাতে %1$d tix</item>
+        <item quantity="other">Volunteer, রাতে %1$d tix</item>
+    </plurals>
+
+    <!-- Finished volunteer places. -->
+    <string name="lobby_stint_out">আপনি বাদ পড়েছিলেন</string>
+    <string name="lobby_stint_removed">TestTrack টিম আপনাকে বাদ দিয়েছে</string>
+    <string name="lobby_stint_released">একটা অ্যাপ ফিরে আসায় আপনার জায়গা আর নেই</string>
+    <string name="lobby_stint_done">আপনি শেষ পর্যন্ত volunteer ছিলেন</string>
+    <string name="lobby_stint_left_early">প্রথম রাতের আগেই ছেড়ে দিয়েছিলেন</string>
+    <string name="lobby_stint_left_after">%1$d নম্বর রাতের পর ছেড়ে দিয়েছেন</string>
+    <string name="lobby_stint_dates_same_month">%1$s থেকে %2$s</string>
+    <string name="lobby_stint_dates">%1$s থেকে %2$s</string>
+
+    <!-- Messages about taking a volunteer place. -->
+    <string name="lobby_vol_cant_now">আপনি এখন volunteer হতে পারবেন না।</string>
+    <string name="lobby_vol_no_phone_id">এই ফোনের আইডি পাওয়া যাচ্ছে না, তাই এটা দিয়ে volunteer হওয়া যাবে না।</string>
+    <string name="lobby_vol_one_at_a_time">আপাতত একবারে একটা crew-তেই volunteer হতে পারবেন।</string>
+</resources>

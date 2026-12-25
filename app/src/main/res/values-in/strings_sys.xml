@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sys_ok">Oke</string>
+    <string name="sys_account_deleted_title">Akun ini sudah dihapus</string>
+    <string name="sys_account_deleted_body">Hubungi tim bantuan untuk memulihkannya.</string>
+    <string name="sys_not_configured">Belum dikonfigurasi. Salin local.properties.example ke local.properties, isi key-nya, lalu build ulang.</string>
+    <string name="sys_request_on_circle">Permintaan kamu sudah ada di Circle.</string>
+
+    <!-- Sign-in sheet: titles, one for each state. -->
+    <string name="sys_signin_start_title">Login ke TestTrack</string>
+    <string name="sys_signin_working_title">Sedang login</string>
+    <string name="sys_signin_cancelled_title">Login dibatalkan</string>
+    <string name="sys_signin_offline_title">Tidak ada koneksi internet</string>
+    <string name="sys_signin_no_account_title">Akun Google tidak ditemukan</string>
+    <string name="sys_signin_failed_title">Login belum berhasil</string>
+    <string name="sys_signin_done_title">Sudah login</string>
+
+    <!-- Sign-in sheet: the lines under the title and the buttons. -->
+    <string name="sys_signin_start_why">Crew, aplikasi, dan tix tersimpan di akun kamu, jadi ikut di HP mana pun kamu login.</string>
+    <string name="sys_continue_google">Lanjutkan dengan Google</string>
+    <string name="sys_signin_testers_note">Google Play mengenali tester dari akun Google-nya.</string>
+    <string name="sys_signin_working_why">Butuh beberapa detik.</string>
+    <string name="sys_signin_cancelled_why">Bisa coba lagi atau lanjut lihat-lihat.</string>
+    <string name="sys_signin_keep_looking">Lihat-lihat dulu</string>
+    <string name="sys_signin_offline_why">Login butuh internet. Cek Wi-Fi atau data seluler, lalu coba lagi.</string>
+    <string name="sys_signin_no_account_why">Tambahkan akun Google di HP ini, lalu kembali dan coba lagi.</string>
+    <string name="sys_signin_add_account">Tambah akun Google</string>
+    <string name="sys_signin_failed_default">Belum bisa login. Akun kamu aman. Coba lagi sebentar.</string>
+    <string name="sys_signin_unreachable">TestTrack sedang tidak bisa dihubungi. Coba lagi sebentar.</string>
+    <string name="sys_signin_google_silent">Google tidak merespons. Tutup TestTrack dari aplikasi terbaru, buka lagi, lalu ketuk Lanjutkan dengan Google. Kalau masih terjadi, restart HP. Akun kamu aman.</string>
+
+    <!-- Sign-in sheet: cards shown once after signing in. -->
+    <string name="sys_starter_title">Tix awal sudah terpakai</string>
+    <plurals name="sys_starter_body">
+        <item quantity="other">Tiap HP dapat %1$d tix awal satu kali, dan HP ini sudah pernah. Kamu mulai dari 0 dan bisa kumpulkan tix dengan mereview aplikasi lain.</item>
+    </plurals>
+    <string name="sys_invited_title">Kamu diundang</string>
+    <plurals name="sys_invited_body">
+        <item quantity="other">Kamu dapat %1$d tix begitu crew pertama kamu selesai.</item>
+    </plurals>
+
+    <!-- Sign-in sheet: title and reason for each place that asks for a sign-in. "Circle" and "Open" are names of tabs. -->
+    <string name="sys_reason_feedback_title">Login untuk minta feedback</string>
+    <string name="sys_reason_feedback_why">Minta feedback untuk aplikasi kamu dibayar pakai tix, jadi perlu login dulu.</string>
+    <string name="sys_reason_review_title">Login untuk mereview aplikasi</string>
+    <string name="sys_reason_review_why">Tiap review yang selesai dibayar tix, tersimpan di akun kamu. Circle bisa dilihat-lihat tanpa login.</string>
+    <string name="sys_reason_waiting_title">Login untuk lihat yang menunggu</string>
+    <string name="sys_reason_waiting_why">Di sini tampil review untuk aplikasi kamu. Bagian Circle lainnya bisa dilihat tanpa login.</string>
+    <string name="sys_reason_crew_title">Login untuk gabung crew</string>
+    <string name="sys_reason_crew_why">Tempat di crew, aplikasi yang dibuka tiap hari, dan crew yang sudah selesai semuanya tersimpan di akun kamu. Tab Terbuka bisa dilihat tanpa login.</string>
+    <string name="sys_reason_apps_title">Login untuk lihat aplikasi kamu</string>
+    <string name="sys_reason_apps_why">Di sini tampil aplikasi yang kamu tambahkan dan perkembangan test-nya. Bagian TestTrack lainnya bisa dilihat tanpa login.</string>
+    <string name="sys_reason_record_title">Login untuk lihat riwayat</string>
+    <string name="sys_reason_record_why">Di sini tampil level, tix, dan yang sudah kamu kerjakan. Bagian TestTrack lainnya bisa dilihat tanpa login.</string>
+    <string name="sys_reason_add_title">Login untuk tambah aplikasi</string>
+    <string name="sys_reason_add_why">Aplikasi yang ditambahkan tersimpan di akun kamu, jadi perlu login dulu.</string>
+
+    <!-- Row above the crew tabs while notifications are off. -->
+    <string name="sys_remind_turn_on_title">Aktifkan pengingat</string>
+    <string name="sys_remind_turn_on_why">Kalau pukul 20.00 masih ada yang belum dibuka</string>
+    <string name="sys_remind_turn_on">Aktifkan</string>
+    <string name="sys_remind_off_title">Pengingat mati</string>
+    <string name="sys_remind_off_why">Dimatikan di setelan Android</string>
+    <string name="sys_remind_settings">Setelan</string>
+
+    <!-- Testers group sheet: titles. -->
+    <string name="sys_group_title_checking">Mengecek grup tester</string>
+    <string name="sys_group_title_join">Gabung grup tester</string>
+    <string name="sys_group_title_joined">Kamu sudah di grup tester</string>
+    <string name="sys_group_title_still_out">Belum masuk grup</string>
+    <string name="sys_group_title_failed">Grup belum bisa dicek</string>
+
+    <!-- Testers group sheet: the lines under the title. -->
+    <string name="sys_group_checking_why">Diperlukan untuk review dan test di crew. Butuh beberapa detik.</string>
+    <string name="sys_group_join_why">Pemilik aplikasi membagikan closed test mereka ke grup ini. Cukup gabung sekali, lalu kamu bisa install dari Play.</string>
+    <string name="sys_group_joined_why">Review dan test di crew sudah terbuka untuk kamu.</string>
+    <string name="sys_group_still_out_why">Google bisa butuh satu dua menit setelah kamu ketuk Gabung ke grup. Kalau masih belum, cek dua hal ini.</string>
+    <string name="sys_group_still_in">Kalau kamu sudah gabung, kamu tetap anggota.</string>
+
+    <!-- Testers group sheet: the account row, a short status under the email address. -->
+    <string name="sys_group_this_account">Akun Google ini</string>
+    <string name="sys_group_status_checking">Sedang dicek</string>
+    <string name="sys_group_status_out">Belum masuk grup</string>
+    <string name="sys_group_status_in">Sudah di grup tester</string>
+    <string name="sys_group_status_checked">Baru saja dicek</string>
+    <string name="sys_group_status_failed">Belum bisa dicek</string>
+
+    <!-- Testers group sheet: buttons. -->
+    <string name="sys_not_now">Nanti saja</string>
+    <string name="sys_group_button_checking">Mengecek</string>
+    <string name="sys_group_open">Buka grup</string>
+    <string name="sys_group_already_joined">Saya sudah gabung</string>
+    <string name="sys_group_check_again">Cek lagi</string>
+    <string name="sys_group_open_again">Buka grup lagi</string>
+
+    <!-- Testers group sheet: the three numbered steps and the hint after a second no. -->
+    <string name="sys_group_step_open">Buka grup dengan akun ini</string>
+    <string name="sys_group_step_join">Ketuk [b]Gabung ke grup[/b]</string>
+    <string name="sys_group_step_join_note">Setelah gabung, Google mungkin menampilkan bahwa kamu tidak bisa melihat postingan. Itu normal, kamu sudah masuk.</string>
+    <string name="sys_group_step_return">Kembali ke sini, kami cek lagi</string>
+    <string name="sys_group_hint_account">Yang muncul akun lain?</string>
+    <string name="sys_group_hint_account_answer">Ganti ke akun ini di bagian atas, lalu gabung</string>
+
+    <!-- Testers group check: why it failed. -->
+    <string name="sys_group_offline">Grup tester belum bisa dicek. Cek koneksi, lalu coba lagi.</string>
+    <string name="sys_group_check_failed">Grup tester belum bisa dicek. Coba lagi.</string>
+
+    <!-- Full page: how to add the testers group in Play Console. Use the words Play Console itself
+         shows for "Closed testing", "Testers" and "Google Groups". -->
+    <string name="sys_howto_title">Tambahkan grup tester</string>
+    <string name="sys_howto_step_open">Buka Pengujian tertutup di Play Console</string>
+    <string name="sys_howto_step_track">Buka track kamu, lalu tab Penguji</string>
+    <string name="sys_howto_step_paste">Pilih Google Grup, tempel alamatnya, lalu simpan</string>
+    <string name="sys_howto_step_rollout">Luncurkan rilis ke track itu</string>
+    <string name="sys_howto_zoom">Cubit atau ketuk dua kali untuk memperbesar</string>
+
+    <!-- The screen an emulator gets instead of the app. -->
+    <string name="sys_emulator_robot">Perlu HP asli</string>
+    <string name="sys_emulator_title">TestTrack perlu HP asli</string>
+    <string name="sys_emulator_body">Tester harus orang asli dengan HP asli, jadi TestTrack tidak jalan di emulator.</string>
+    <string name="sys_emulator_tell_us">Ini HP asli? Kabari kami</string>
+
+    <!-- Error lines, shown wherever something failed. -->
+    <string name="sys_error_generic">Terjadi kesalahan. Coba lagi sebentar.</string>
+    <string name="sys_error_server_unreachable">Server tidak bisa dihubungi. Coba lagi sebentar.</string>
+    <string name="sys_error_session_ended">Sesi kamu sudah berakhir. Login lagi.</string>
+
+    <!-- Chat notifications: the two categories in Android\'s settings, name and description. -->
+    <string name="sys_chat_channel">Chat crew</string>
+    <string name="sys_chat_channel_about">Pesan baru di chat crew kamu.</string>
+    <string name="sys_chat_mentions_channel">Mention di chat crew</string>
+    <string name="sys_chat_mentions_channel_about">Saat ada yang mention kamu di chat crew.</string>
+    <plurals name="sys_chat_new_in">
+        <item quantity="other">%1$d pesan baru di %2$s</item>
+    </plurals>
+    <string name="sys_chat_sent_picture">%1$s mengirim gambar</string>
+
+    <!-- Feedback notifications: the category in Android\'s settings. -->
+    <string name="sys_feedback_channel">Feedback</string>
+    <string name="sys_feedback_channel_about">Review yang perlu dicek, serta review kamu yang disetujui atau ditolak.</string>
+
+    <!-- Notification to an app\'s owner: somebody reviewed it. %1$s is the app\'s name. The second
+         title is for an app with no name. -->
+    <string name="sys_feedback_new_review">Review baru untuk %1$s</string>
+    <string name="sys_feedback_new_review_yours">Review baru untuk aplikasi kamu</string>
+    <string name="sys_feedback_sent_theirs">%1$s sudah mengirim review.</string>
+    <string name="sys_feedback_sent_theirs_unnamed">Seorang reviewer sudah mengirim review.</string>
+    <string name="sys_feedback_check_on_play">Cek di Google Play. Kalau tidak, disetujui otomatis dalam beberapa hari.</string>
+    <string name="sys_feedback_accepts_in_day">Disetujui otomatis dalam sehari kalau tidak kamu cek.</string>
+    <string name="sys_feedback_soon_title">Review %1$s sebentar lagi disetujui otomatis</string>
+    <string name="sys_feedback_soon_title_yours">Review aplikasi kamu sebentar lagi disetujui otomatis</string>
+    <string name="sys_feedback_soon_body">Sekitar %1$d jam lagi disetujui dan dibayar. Cek sekarang kalau ada yang salah.</string>
+
+    <!-- Notifications to a reviewer about their own review. %1$s is the app\'s name; each "unnamed"
+         one is for an app with no name. -->
+    <string name="sys_feedback_accepted">Review kamu untuk %1$s disetujui</string>
+    <string name="sys_feedback_accepted_unnamed">Review kamu untuk aplikasi itu disetujui</string>
+    <plurals name="sys_feedback_tix_yours">
+        <item quantity="other">+%1$d tix jadi milik kamu.</item>
+    </plurals>
+    <string name="sys_feedback_refused">Review kamu untuk %1$s ditolak</string>
+    <string name="sys_feedback_refused_unnamed">Review kamu untuk aplikasi itu ditolak</string>
+    <string name="sys_feedback_answer_left">Sisa %1$s untuk menjawab.</string>
+    <string name="sys_feedback_answer_once">Kamu bisa menjawab sekali.</string>
+    <string name="sys_feedback_then_team">Setelah itu tim TestTrack memutuskan.</string>
+    <string name="sys_feedback_team_deciding">Tim TestTrack sedang memutuskan.</string>
+    <string name="sys_feedback_unpaid">Review kamu untuk %1$s tidak dibayar</string>
+    <string name="sys_feedback_unpaid_unnamed">Review kamu untuk aplikasi itu tidak dibayar</string>
+    <string name="sys_feedback_no_screenshot">Screenshot baru tidak masuk tepat waktu.</string>
+    <string name="sys_feedback_sided">Tim TestTrack setuju dengan developer</string>
+    <string name="sys_feedback_unpaid_line">Review kamu untuk %1$s tidak dibayar.</string>
+    <string name="sys_feedback_unpaid_line_unnamed">Review kamu untuk aplikasi itu tidak dibayar.</string>
+    <string name="sys_feedback_ran_out">Waktu review %1$s habis</string>
+    <string name="sys_feedback_ran_out_unnamed">Waktu review aplikasi itu habis</string>
+    <string name="sys_feedback_ran_out_visit">Tidak dikirim dalam empat hari sejak kunjungan pertama, jadi kuotanya dikembalikan.</string>
+    <string name="sys_feedback_ran_out_three_days">Tidak diselesaikan selama tiga hari, jadi kuotanya dikembalikan.</string>
+    <string name="sys_feedback_ran_out_day">Tidak diselesaikan selama sehari, jadi kuotanya dikembalikan.</string>
+
+    <!-- Notification ten minutes before a held review slot ends. %1$s is the app\'s name. -->
+    <string name="sys_hold_title">Sisa 10 menit untuk install %1$s</string>
+    <string name="sys_hold_body">Setelah itu kuota kamu bisa diberikan ke orang lain.</string>
+
+    <!-- Crew notifications: the category in Android\'s settings. -->
+    <string name="sys_crews_channel">Crew</string>
+    <string name="sys_crews_channel_about">Crew kamu: terisi, mulai, aplikasi yang belum dibuka hari ini, laporan, dan hari bolong.</string>
+
+    <!-- Sending a picture: why it did not go. -->
+    <string name="sys_picture_full_later">Gambar belum bisa disimpan sekarang. Nanti terkirim sendiri.</string>
+    <string name="sys_picture_full_now">Gambar belum bisa disimpan sekarang. Coba lagi nanti.</string>
+    <string name="sys_picture_update">Update TestTrack untuk mengirim gambar ini.</string>
+    <string name="sys_picture_too_big">Gambar itu terlalu besar. Pilih yang lebih kecil.</string>
+    <string name="sys_picture_not_usable">Gambar itu tidak bisa dipakai. Pilih yang lain.</string>
+    <string name="sys_picture_try_later">Gambar itu belum terkirim. Coba lagi sebentar.</string>
+    <string name="sys_picture_unreadable">Gambar itu tidak bisa dibaca.</string>
+    <string name="sys_picture_account_changed">Akunnya berganti. Screenshot ini menunggu akun yang mengambilnya.</string>
+    <string name="sys_picture_offline">TestTrack tidak bisa dihubungi. Screenshot terkirim sendiri begitu kamu online lagi.</string>
+
+    <!-- The floating camera button for a review\'s screenshot. -->
+    <string name="sys_capture_button">Ambil screenshot ulasan. Geser untuk memindahkan.</string>
+    <string name="sys_capture_notification">Ketuk tombol kamera untuk ambil screenshot ulasan</string>
+    <string name="sys_capture_channel">Screenshot ulasan</string>
+
+    <!-- The camera that takes a picture of each app opened in the night\'s round. -->
+    <string name="sys_camera_notification">Mengambil satu screenshot tiap aplikasi yang kamu buka hari ini</string>
+    <string name="sys_camera_channel">Screenshot hari ini</string>
+
+    <!-- Taking back a report of an app: why it was not possible. -->
+    <string name="sys_withdraw_none">Tidak ada laporan yang bisa dicabut.</string>
+    <string name="sys_withdraw_night_over">Hari itu sudah lewat, jadi laporannya tetap.</string>
+    <string name="sys_withdraw_whole_run">Laporan itu berlaku untuk seluruh masa test, jadi tetap.</string>
+    <string name="sys_withdraw_app_out">Aplikasi itu sudah keluar dari crew, jadi laporannya tetap.</string>
+
+    <!-- The night\'s round of opening apps: short messages at the foot of the crew page. -->
+    <plurals name="sys_round_skipped">
+        <item quantity="other">%1$d aplikasi dilewati.</item>
+    </plurals>
+    <string name="sys_round_short">%1$s hanya terbuka %2$d dtk. Butuh %3$d dtk supaya dihitung.</string>
+    <string name="sys_round_not_installed">%1$s tidak ada di HP ini.</string>
+    <string name="sys_round_not_opened">%1$s tidak terbuka.</string>
+    <string name="sys_round_not_saved">%1$s belum tersimpan. Buka lagi saat online.</string>
+    <string name="sys_round_you_skipped">Kamu melewati %1$s.</string>
+    <string name="sys_round_broke">Ada masalah di %1$s. Dilewati.</string>
+    <string name="sys_round_stopped_at">Berhenti di %1$s. Ketuk Buka semua untuk lanjut.</string>
+    <string name="sys_round_sharing_stopped">Berbagi layar berhenti. Ketuk Buka semua untuk lanjut.</string>
+    <string name="sys_round_usage_off">Akses penggunaan mati. Aktifkan, lalu ketuk Buka semua.</string>
+    <string name="sys_round_not_opening">Aplikasi tidak bisa dibuka dari timer. Ketuk Buka semua untuk coba lagi.</string>
+    <string name="sys_round_offline">TestTrack tidak bisa dihubungi, jadi putarannya berhenti. Ketuk Buka semua saat online.</string>
+    <string name="sys_round_new_night">Sudah ganti hari. Ketuk Buka semua lagi.</string>
+    <plurals name="sys_round_missing">
+        <item quantity="other">%1$d screenshot belum ada. Tambahkan dari barisnya.</item>
+    </plurals>
+    <plurals name="sys_round_counted_missing">
+        <item quantity="other">Sudah dihitung, tapi %1$d screenshot belum ada. Tambahkan dari barisnya.</item>
+    </plurals>
+
+    <!-- The small floating control over a tested app: the sign-in the app\'s owner gave. -->
+    <string name="sys_dock_sign_in">Login</string>
+    <string name="sys_dock_username">Username</string>
+    <string name="sys_dock_password">Password</string>
+    <string name="sys_dock_also">Lainnya</string>
+    <string name="sys_dock_filled">Terisi</string>
+    <string name="sys_dock_copied">Disalin</string>
+    <string name="sys_dock_copy_part">Salin %1$s</string>
+</resources>

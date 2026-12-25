@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_brand">TestTrack</string>
+    <string name="intro_skip">স্কিপ</string>
+    <string name="intro_next">পরেরটা</string>
+    <string name="intro_start">TestTrack ঘুরে দেখুন</string>
+    <string name="intro_sign_in">অ্যাকাউন্ট আছে? সাইন-ইন করুন</string>
+    <string name="intro_page">পেজ %1$d/%2$d</string>
+    <string name="intro_together_label">আপনার অ্যাপের জন্য টেস্টার</string>
+    <string name="intro_together_title">ফ্রিতে পান আপনার 12 জন টেস্টার</string>
+    <string name="intro_together_body">নতুন ডেভেলপারদের কাছে Google Play 14 দিনের জন্য 12 জন টেস্টার চায়। এখানে আপনি অন্যদের অ্যাপ টেস্ট করেন, তারাও আপনারটা করেন। কোনো টাকার লেনদেন নেই।</string>
+    <string name="intro_feedback_label">ফিডব্যাক</string>
+    <string name="intro_feedback_title">ফ্রিতে আসল ইউজার ফিডব্যাক</string>
+    <string name="intro_feedback_body">আসল মানুষ আপনার অ্যাপ ব্যবহার করে Google Play-তে ফিডব্যাক দেয়, আপনি যা জানতে চান তা নিয়ে। খরচ হয় tix, টাকা না।</string>
+    <string name="intro_progress_label">CREW-তে 14 দিন</string>
+    <string name="intro_progress_title">রাতে কয়েক মিনিট, কোনো খরচ নেই</string>
+    <string name="intro_progress_body">আপনার 15 জনের crew 14 রাত ধরে প্রতি রাতে একে অপরের অ্যাপ খোলে।</string>
+    <string name="intro_share_label">আপনার অ্যাপ যোগ করুন</string>
+    <string name="intro_share_title">একটা লিংকই যথেষ্ট</string>
+    <string name="intro_share_body">আপনার Play লিংক বা প্যাকেজ নেম পেস্ট করুন, তারপর crew-তে সিট নিন বা অন্যদের ফিডব্যাক নিন।</string>
+    <string name="intro_explore_label">অ্যাকাউন্ট লাগবে না</string>
+    <string name="intro_explore_title">আগে ঘুরে দেখুন</string>
+    <string name="intro_explore_body">Crew আর ফিডব্যাক কীভাবে কাজ করে দেখে নিন। অ্যাকাউন্ট লাগে না, কোনো টাকাও না।</string>
+</resources>

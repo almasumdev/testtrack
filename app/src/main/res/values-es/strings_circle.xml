@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used on several Circle pages. -->
+    <string name="circle_kind_live">App publicada</string>
+    <string name="circle_kind_closed">Prueba cerrada</string>
+    <string name="circle_ask_for_feedback">Pedir comentarios</string>
+    <string name="circle_sign_in">Iniciar sesión</string>
+    <string name="circle_reviewer_name">Tester</string>
+    <string name="circle_the_reviewer">El tester</string>
+    <string name="circle_accepted">Aceptada</string>
+    <string name="circle_refused">Rechazada</string>
+    <string name="circle_ran_out">Venció</string>
+    <string name="circle_given_up">Abandonada</string>
+    <string name="circle_refused_deciding">Rechazada, decide TestTrack</string>
+    <string name="circle_open_on_play">Abrir %1$s en Google Play</string>
+    <string name="circle_accept_and_pay">Aceptar y pagar</string>
+    <plurals name="circle_hours">
+        <item quantity="one">%1$d hora</item>
+        <item quantity="many">%1$d horas</item>
+        <item quantity="other">%1$d horas</item>
+    </plurals>
+    <string name="circle_step_of">Paso %1$d de %2$d</string>
+    <string name="circle_first_screenshot">Primera captura</string>
+    <string name="circle_first_screenshot_at">Primera captura, %1$s</string>
+    <string name="circle_updated">Actualizada</string>
+    <string name="circle_updated_at">Actualizada, %1$s</string>
+    <string name="circle_new_when_asked">Nueva, tomada en Play cuando se pidió</string>
+
+    <!-- Circle tabs. -->
+    <string name="circle_tab_feedback">Comentarios</string>
+    <string name="circle_tab_mine">Mis reseñas</string>
+    <string name="circle_tab_check">Por revisar</string>
+
+    <!-- Feedback list. -->
+    <string name="circle_loading_content">Cargando Circle</string>
+    <string name="circle_feed_ask_note">Consigue reseñas para tu app</string>
+    <string name="circle_feed_full">Lleno por ahora</string>
+    <string name="circle_feed_live_written">App publicada, reseña escrita</string>
+    <string name="circle_feed_live_detailed">App publicada, reseña detallada</string>
+    <string name="circle_feed_closed_written">Prueba cerrada, reseña escrita</string>
+    <string name="circle_feed_closed_detailed">Prueba cerrada, reseña detallada</string>
+    <string name="circle_notify_title">¿Activar las notificaciones?</string>
+    <string name="circle_notify_body">Te avisamos cuando llegue una reseña de tu app o se acepte la tuya.</string>
+    <string name="circle_notify_allow">Permitir</string>
+    <string name="circle_notify_not_now">Ahora no</string>
+    <string name="circle_feed_offline">No cargó Circle</string>
+    <string name="circle_feed_empty_title">Nadie pide comentarios por ahora</string>
+    <string name="circle_feed_empty_body">Cuando alguien quiera comentarios sobre su app, aparecerá aquí. Tú también puedes pedirlos.</string>
+    <string name="circle_proof_picture">La captura enviada como prueba</string>
+    <string name="circle_your_app">Tu app</string>
+    <plurals name="circle_snack_closed">
+        <item quantity="one">Cerrada. Recuperaste %1$d tix.</item>
+        <item quantity="many">Cerrada. Recuperaste tus %1$d tix.</item>
+        <item quantity="other">Cerrada. Recuperaste tus %1$d tix.</item>
+    </plurals>
+    <string name="circle_snack_fixed">Listo. Avisamos a los testers.</string>
+
+    <!-- My reviews tab. -->
+    <string name="circle_mine_signed_out_title">Aquí van tus reseñas</string>
+    <string name="circle_mine_signed_out_body">Inicia sesión para reseñar apps y seguir cada una hasta que te paguen.</string>
+    <string name="circle_mine_offline">No cargaron tus reseñas</string>
+    <string name="circle_mine_empty_title">Aún no tienes reseñas</string>
+    <string name="circle_mine_empty_body">Elige una app en Comentarios. Aquí podrás seguir cada reseña que tomes.</string>
+    <string name="circle_mine_find">Buscar una app para reseñar</string>
+    <string name="circle_mine_in_progress">En proceso</string>
+    <string name="circle_mine_waiting">Esperando al desarrollador</string>
+    <string name="circle_mine_history">Historial</string>
+
+    <!-- My reviews tickets. -->
+    <plurals name="circle_next_use_minutes">
+        <item quantity="one">Úsala %1$d minuto</item>
+        <item quantity="many">Úsala %1$d minutos</item>
+        <item quantity="other">Úsala %1$d minutos</item>
+    </plurals>
+    <string name="circle_next_review_on_play">Reséñala en Play</string>
+    <string name="circle_next_feedback_on_play">Comenta en Play</string>
+    <string name="circle_next_retake">Repite tu captura</string>
+    <string name="circle_next_paused">En pausa: no se instala</string>
+    <string name="circle_next_install_by">Instala antes: %1$s</string>
+    <string name="circle_next_start_again">Reserva otro lugar</string>
+    <string name="circle_next_no_slots">No quedan lugares</string>
+    <string name="circle_next_try_at">Reintenta: %1$s</string>
+    <string name="circle_next_try_tomorrow">Intenta de nuevo mañana</string>
+    <string name="circle_next_install">Instalar desde Play</string>
+    <string name="circle_next_opens">Abre: %1$s</string>
+    <string name="circle_next_ready">Lista para tu reseña</string>
+    <string name="circle_next_use_longer">Úsala un poco más</string>
+    <string name="circle_next_another_day">Ábrela otro día</string>
+    <string name="circle_next_two_days">Úsala en dos días</string>
+    <string name="circle_next_back">Vuelve: %1$s</string>
+    <plurals name="circle_next_use_more">
+        <item quantity="one">Úsala %1$d minuto más</item>
+        <item quantity="many">Úsala %1$d minutos más</item>
+        <item quantity="other">Úsala %1$d minutos más</item>
+    </plurals>
+    <string name="circle_with_developer">La tiene el desarrollador</string>
+    <string name="circle_with_you">Rechazada, responde</string>
+    <string name="circle_with_team">TestTrack decide</string>
+    <string name="circle_note_answer_once">Puedes responder una vez</string>
+    <string name="circle_note_answer_in">Tu respuesta ya llegó</string>
+    <string name="circle_note_answer_over">Se acabó el tiempo de responder</string>
+    <string name="circle_note_half">Enviada aquí, paga la mitad</string>
+    <string name="circle_note_sent_on">Enviada el %1$s</string>
+    <string name="circle_note_sent">Enviada</string>
+    <string name="circle_history_paid_on">Pagada el %1$s</string>
+    <string name="circle_history_paid">Pagada</string>
+    <string name="circle_history_refused_why">Rechazada. %1$s</string>
+    <string name="circle_history_ran_out_on">Venció el %1$s</string>
+    <string name="circle_history_closed">Solicitud cerrada</string>
+    <string name="circle_history_closed_on">Solicitud cerrada el %1$s</string>
+    <string name="circle_history_given_up_on">Abandonada el %1$s</string>
+    <plurals name="circle_stub_held">
+        <item quantity="one">Retenido, %1$d tix</item>
+        <item quantity="many">Retenidos, %1$d tix</item>
+        <item quantity="other">Retenidos, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent">
+        <item quantity="one">Enviada, %1$d tix</item>
+        <item quantity="many">Enviada, %1$d tix</item>
+        <item quantity="other">Enviada, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_sent_half">
+        <item quantity="one">Enviada, %1$d tix, paga la mitad</item>
+        <item quantity="many">Enviada, %1$d tix, paga la mitad</item>
+        <item quantity="other">Enviada, %1$d tix, paga la mitad</item>
+    </plurals>
+    <plurals name="circle_stub_paid">
+        <item quantity="one">Pagada, %1$d tix</item>
+        <item quantity="many">Pagada, %1$d tix</item>
+        <item quantity="other">Pagada, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_to_earn">
+        <item quantity="one">%1$d tix por ganar</item>
+        <item quantity="many">%1$d tix por ganar</item>
+        <item quantity="other">%1$d tix por ganar</item>
+    </plurals>
+    <plurals name="circle_stub_void_refused">
+        <item quantity="one">Rechazada, sin pago, %1$d tix</item>
+        <item quantity="many">Rechazada, sin pago, %1$d tix</item>
+        <item quantity="other">Rechazada, sin pago, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_ran_out">
+        <item quantity="one">Vencida, sin pago, %1$d tix</item>
+        <item quantity="many">Vencida, sin pago, %1$d tix</item>
+        <item quantity="other">Vencida, sin pago, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_closed">
+        <item quantity="one">Cerrada, sin pago, %1$d tix</item>
+        <item quantity="many">Cerrada, sin pago, %1$d tix</item>
+        <item quantity="other">Cerrada, sin pago, %1$d tix</item>
+    </plurals>
+    <plurals name="circle_stub_void_given_up">
+        <item quantity="one">Abandonada, sin pago, %1$d tix</item>
+        <item quantity="many">Abandonada, sin pago, %1$d tix</item>
+        <item quantity="other">Abandonada, sin pago, %1$d tix</item>
+    </plurals>
+    <string name="circle_stub_word_half">la mitad</string>
+    <string name="circle_stub_word_earn">por ganar</string>
+    <plurals name="circle_steps_all_done">
+        <item quantity="one">%1$d paso completado</item>
+        <item quantity="many">Los %1$d pasos completados</item>
+        <item quantity="other">Los %1$d pasos completados</item>
+    </plurals>
+
+    <!-- Refusing a review. -->
+    <string name="circle_refuse_title">¿Rechazar esta reseña?</string>
+    <plurals name="circle_refuse_held">
+        <item quantity="one">Se te retiene [b]%1$d tix[/b] hasta que TestTrack decida.</item>
+        <item quantity="many">Se te retienen [b]%1$d tix[/b] hasta que TestTrack decida.</item>
+        <item quantity="other">Se te retienen [b]%1$d tix[/b] hasta que TestTrack decida.</item>
+    </plurals>
+    <string name="circle_refuse_info">El tester tiene [b]%1$s[/b] para responder. Después decide TestTrack. Si te da la razón, los tix vuelven y el lugar se abre de nuevo. Si no, se le paga al tester y tú pagas hasta %2$s.</string>
+    <string name="circle_refuse_info_title">Qué pasa al rechazar</string>
+    <string name="circle_refuse_missing">Qué faltó</string>
+    <string name="circle_refuse_what_wrong">Qué tiene de malo</string>
+    <string name="circle_refuse_anything_else">Algo más</string>
+    <string name="circle_refuse_words_hint">Unas palabras. El tester también lo ve.</string>
+    <string name="circle_refuse_optional_hint">Opcional. El tester también lo ve.</string>
+    <string name="circle_refuse_add_picture">Agregar tu captura</string>
+    <string name="circle_refuse_change_picture">Cambiar tu captura</string>
+    <string name="circle_refuse_picture_note">El tester la ve. Oculta tu nombre y correo.</string>
+    <plurals name="circle_refuse_button">
+        <item quantity="one">Rechazar y retener %1$d tix</item>
+        <item quantity="many">Rechazar y retener %1$d tix</item>
+        <item quantity="other">Rechazar y retener %1$d tix</item>
+    </plurals>
+
+    <!-- Checking one review. -->
+    <string name="circle_check_title">Revisar reseña</string>
+    <string name="circle_check_title_named">Reseña de %1$s</string>
+    <string name="circle_check_pager">%1$d de %2$d</string>
+    <string name="circle_done">Listo</string>
+    <plurals name="circle_check_accept_pay">
+        <item quantity="one">Aceptar y pagar %1$d tix</item>
+        <item quantity="many">Aceptar y pagar %1$d tix</item>
+        <item quantity="other">Aceptar y pagar %1$d tix</item>
+    </plurals>
+    <string name="circle_check_accept">Aceptar</string>
+    <string name="circle_check_ask_again">Pedir otra captura</string>
+    <string name="circle_check_refuse">Rechazar</string>
+    <plurals name="circle_check_accepted_paid">
+        <item quantity="one">Aceptada, pagaste %1$d tix</item>
+        <item quantity="many">Aceptada, pagaste %1$d tix</item>
+        <item quantity="other">Aceptada, pagaste %1$d tix</item>
+    </plurals>
+    <string name="circle_check_refused_left">Rechazada, %1$s para responder</string>
+    <string name="circle_check_refused_can_answer">Rechazada, puede responder</string>
+    <plurals name="circle_check_left_pays">
+        <item quantity="one">%1$s, paga %2$d tix</item>
+        <item quantity="many">%1$s, paga %2$d tix</item>
+        <item quantity="other">%1$s, paga %2$d tix</item>
+    </plurals>
+    <plurals name="circle_pays">
+        <item quantity="one">Paga %1$d tix</item>
+        <item quantity="many">Paga %1$d tix</item>
+        <item quantity="other">Paga %1$d tix</item>
+    </plurals>
+    <string name="circle_check_auto_accepts">Si no haces nada, se acepta sola.</string>
+    <string name="circle_check_nothing_title">Si no haces nada</string>
+    <string name="circle_check_auto_in">Se acepta sola en [b]%1$s[/b] y se le paga.</string>
+    <string name="circle_check_auto_day">Se acepta sola después de un día y se le paga.</string>
+    <string name="circle_check_refuse_info">Si la rechazas, tiene [b]%1$s[/b] para responder. Después decide TestTrack, y quien pierda paga hasta [b]%2$s[/b].</string>
+    <plurals name="circle_accept_reviewer_gets">
+        <item quantity="one">El tester recibe %1$d tix.</item>
+        <item quantity="many">El tester recibe %1$d tix.</item>
+        <item quantity="other">El tester recibe %1$d tix.</item>
+    </plurals>
+    <plurals name="circle_accept_held_back">
+        <item quantity="one">Recuperas %1$d tix retenido, menos los cargos que ya debas.</item>
+        <item quantity="many">Recuperas tus %1$d tix retenidos, menos los cargos que ya debas.</item>
+        <item quantity="other">Recuperas tus %1$d tix retenidos, menos los cargos que ya debas.</item>
+    </plurals>
+    <string name="circle_refused_by_mistake">¿La rechazaste por error?</string>
+    <string name="circle_accept_after_all">Aceptarla</string>
+
+    <!-- Thread on the check page. -->
+    <string name="circle_thread_asked_again">No la encuentro en Play. Envía una captura nueva, por favor.</string>
+    <plurals name="circle_thread_asked_chars">
+        <item quantity="one">Pediste [b]%1$d+[/b] caracteres</item>
+        <item quantity="many">Pediste [b]%1$d+[/b] caracteres</item>
+        <item quantity="other">Pediste [b]%1$d+[/b] caracteres</item>
+    </plurals>
+    <string name="circle_thread_no_box">Sin cuadro de reseña, paga la mitad</string>
+    <string name="circle_thread_no_box_more">Play no le mostró el cuadro de reseña, así que la envió aquí. Paga [b]%1$s[/b] y los otros %2$s vuelven a ti.</string>
+    <string name="circle_thread_half_pay_title">Paga la mitad</string>
+    <string name="circle_thread_uninstalled">La desinstaló antes de un día</string>
+    <string name="circle_thread_uninstalled_more">Google podría dudar de la reseña. Revísala antes de que se acepte sola.</string>
+    <string name="circle_thread_uninstalled_title">Por qué importa</string>
+    <string name="circle_thread_refused_answer">Rechazada. El tester puede responder</string>
+    <string name="circle_thread_refused_more_left">Le quedan %1$s para responder. Después decide TestTrack. Hasta entonces se te retienen [b]%2$s[/b].</string>
+    <string name="circle_thread_refused_more_once">Puede responder una vez. Después decide TestTrack. Hasta entonces se te retienen [b]%1$s[/b].</string>
+    <string name="circle_thread_next_title">Qué sigue</string>
+    <string name="circle_thread_team_deciding">TestTrack está decidiendo</string>
+    <string name="circle_thread_held_until">Se te retienen [b]%1$s[/b] hasta que TestTrack decida.</string>
+    <string name="circle_thread_no_answer_held">El tester no respondió a tiempo. Se te retienen [b]%1$s[/b] hasta que TestTrack decida.</string>
+    <string name="circle_thread_accepted_paid">Aceptada, pagaste %1$s</string>
+
+    <!-- What the request asked for. -->
+    <plurals name="circle_needs_characters">
+        <item quantity="one">%1$d+ caracteres</item>
+        <item quantity="many">%1$d+ caracteres</item>
+        <item quantity="other">%1$d+ caracteres</item>
+    </plurals>
+    <string name="circle_needed_text">Necesitaba [b]%1$s[/b] de texto.</string>
+    <string name="circle_asked_written">Pediste comentarios escritos, [b]%1$s[/b].</string>
+    <string name="circle_asked_detailed">Pediste comentarios detallados, [b]%1$s[/b].</string>
+    <string name="circle_feedback_stars">Calificación con estrellas</string>
+    <string name="circle_feedback_written">Comentarios escritos</string>
+    <string name="circle_feedback_detailed">Comentarios detallados</string>
+
+    <!-- Ask for feedback page. -->
+    <string name="circle_ask_title">Pedir comentarios</string>
+    <string name="circle_ask_sign_in_title">Inicia sesión para continuar</string>
+    <string name="circle_ask_sign_in_body">Tu sesión venció. Inicia sesión otra vez para enviar tu solicitud.</string>
+    <string name="circle_ask_each_has">Cada reseña incluye</string>
+    <string name="circle_ask_for_testers">Para los testers</string>
+    <string name="circle_ask_optional">Opcional</string>
+    <string name="circle_ask_look_label">Qué deben mirar</string>
+    <string name="circle_ask_look_example">Ejemplo: ¿se lee bien el total del mes?</string>
+    <string name="circle_ask_loading">Cargando la solicitud</string>
+    <string name="circle_level_stars">Estrellas</string>
+    <string name="circle_level_written">Escrita</string>
+    <string name="circle_level_detailed">Detallada</string>
+    <string name="circle_level_line_stars">Solo calificación con estrellas.</string>
+    <plurals name="circle_level_line_chars">
+        <item quantity="one">Estrellas y al menos %1$d carácter.</item>
+        <item quantity="many">Estrellas y al menos %1$d caracteres.</item>
+        <item quantity="other">Estrellas y al menos %1$d caracteres.</item>
+    </plurals>
+    <plurals name="circle_level_from">
+        <item quantity="one">Desde %1$d tix</item>
+        <item quantity="many">Desde %1$d tix</item>
+        <item quantity="other">Desde %1$d tix</item>
+    </plurals>
+    <string name="circle_ready_intro">Las reseñas preparadas le dan al tester un texto de partida.</string>
+    <string name="circle_ready_info">Nadie está obligado a usarlas. Cada una le llega a [b]un solo tester[/b], que puede usarla, cambiarla o escribir la suya.</string>
+    <string name="circle_ready_info_title">Sobre las reseñas preparadas</string>
+    <string name="circle_ready_label">Reseña preparada %1$d</string>
+    <plurals name="circle_ready_placeholder">
+        <item quantity="one">Al menos %1$d carácter</item>
+        <item quantity="many">Al menos %1$d caracteres</item>
+        <item quantity="other">Al menos %1$d caracteres</item>
+    </plurals>
+    <string name="circle_ready_remove">Quitar la reseña preparada %1$d</string>
+    <string name="circle_ready_over">Quita %1$d. Solo puede haber una por cada reseña que pidas.</string>
+    <string name="circle_ready_add">Agregar una reseña preparada</string>
+    <string name="circle_ready_count">%1$d de %2$d</string>
+    <string name="circle_ready_full">Una por cada reseña que pediste.</string>
+    <plurals name="circle_ready_short">
+        <item quantity="one">%1$d de al menos %2$d carácter</item>
+        <item quantity="many">%1$d de al menos %2$d caracteres</item>
+        <item quantity="other">%1$d de al menos %2$d caracteres</item>
+    </plurals>
+    <string name="circle_ready_same">Igual a la reseña preparada %1$d</string>
+    <string name="circle_ask_where">¿Dónde pueden probar tu app?</string>
+    <string name="circle_ask_where_live">Publicada en Play</string>
+    <string name="circle_ask_where_closed">Prueba cerrada</string>
+    <string name="circle_track_live">Los testers la usan dos veces, con %1$s de diferencia, y la califican y reseñan en Google Play %2$s después de su primera visita.</string>
+    <string name="circle_track_google_warning">Google no permite recompensar reseñas y puede borrar las que le parezcan dudosas.</string>
+    <string name="circle_track_slow_info">Por eso las reseñas llegan poco a poco, como las dejan los usuarios reales. Pedirlas o no es [b]tu decisión[/b].</string>
+    <string name="circle_track_slow_title">Por qué llegan poco a poco</string>
+    <plurals name="circle_track_closed">
+        <item quantity="one">Los testers la usan %1$d minuto y envían comentarios privados en Google Play. Aquí recibes una captura.</item>
+        <item quantity="many">Los testers la usan %1$d minutos y envían comentarios privados en Google Play. Aquí recibes una captura.</item>
+        <item quantity="other">Los testers la usan %1$d minutos y envían comentarios privados en Google Play. Aquí recibes una captura.</item>
+    </plurals>
+    <string name="circle_track_waiting_play">Esperando a Play.</string>
+    <string name="circle_track_waiting_info">Google Play no respondió cuando la agregaste. Seguimos consultando.</string>
+    <string name="circle_track_waiting_title">Esperando a Play</string>
+    <string name="circle_track_unchecked">Aún sin verificar en Play. [a]Cómo agregarlo[/a]</string>
+    <string name="circle_price_total">%1$s, %2$s</string>
+    <plurals name="circle_price_short">
+        <item quantity="one">Tienes %1$s, falta %2$d</item>
+        <item quantity="many">Tienes %1$s, faltan %2$d</item>
+        <item quantity="other">Tienes %1$s, faltan %2$d</item>
+    </plurals>
+    <plurals name="circle_price_have">
+        <item quantity="one">Tienes %1$d tix</item>
+        <item quantity="many">Tienes %1$d tix</item>
+        <item quantity="other">Tienes %1$d tix</item>
+    </plurals>
+    <string name="circle_open_circle">Abrir Circle</string>
+    <string name="circle_price_paid_now">Se paga ahora. Si cierras la solicitud antes, vuelven los tix de las reseñas que nadie tomó.</string>
+    <plurals name="circle_hint_short">
+        <item quantity="one">Falta %1$d tix</item>
+        <item quantity="many">Faltan %1$d tix</item>
+        <item quantity="other">Faltan %1$d tix</item>
+    </plurals>
+    <string name="circle_hint_ready">Corrige las reseñas preparadas</string>
+    <string name="circle_ask_sign_in_failed">No se completó el inicio de sesión. Tu solicitud sigue aquí.</string>
+    <string name="circle_ask_no_written">Los comentarios escritos y detallados aún no están disponibles. Elige Estrellas para pedir calificaciones.</string>
+    <plurals name="circle_ask_no_custom_count">
+        <item quantity="one">Aún no se puede elegir otra cantidad de reseñas. Por ahora elige %1$d reseña.</item>
+        <item quantity="many">Aún no se puede elegir otra cantidad de reseñas. Por ahora elige %1$d reseñas.</item>
+        <item quantity="other">Aún no se puede elegir otra cantidad de reseñas. Por ahora elige %1$d reseñas.</item>
+    </plurals>
+    <plurals name="circle_ask_bad_count">
+        <item quantity="one">Esa cantidad de reseñas aún no se admite. Elige entre %1$d y %2$d reseña.</item>
+        <item quantity="many">Esa cantidad de reseñas aún no se admite. Elige entre %1$d y %2$d reseñas.</item>
+        <item quantity="other">Esa cantidad de reseñas aún no se admite. Elige entre %1$d y %2$d reseñas.</item>
+    </plurals>
+    <string name="circle_ask_failed">No se pudo enviar tu solicitud.</string>
+    <string name="circle_check_connection">Revisa tu conexión.</string>
+
+    <!-- One of your requests. -->
+    <string name="circle_request_title">Tu solicitud</string>
+    <string name="circle_request_fixed_button">Ya lo arreglé</string>
+    <plurals name="circle_request_close_refund">
+        <item quantity="one">Cerrar y recuperar %1$d tix</item>
+        <item quantity="many">Cerrar y recuperar %1$d tix</item>
+        <item quantity="other">Cerrar y recuperar %1$d tix</item>
+    </plurals>
+    <string name="circle_request_close">Cerrar solicitud</string>
+    <string name="circle_request_done">%1$d de %2$d hechas</string>
+    <string name="circle_request_closed_chip">Cerrada</string>
+    <plurals name="circle_request_open_slots">
+        <item quantity="one">%1$d lugar libre</item>
+        <item quantity="many">%1$d lugares libres</item>
+        <item quantity="other">%1$d lugares libres</item>
+    </plurals>
+    <plurals name="circle_request_ready_note">
+        <item quantity="one">%1$d reseña preparada, para un tester. Nadie está obligado a usarla.</item>
+        <item quantity="many">%1$d reseñas preparadas, cada una para un tester. Nadie está obligado a usarlas.</item>
+        <item quantity="other">%1$d reseñas preparadas, cada una para un tester. Nadie está obligado a usarlas.</item>
+    </plurals>
+    <string name="circle_request_reviews">Reseñas</string>
+    <string name="circle_request_none_closed">Nadie la reseñó antes de que se cerrara.</string>
+    <string name="circle_request_none_yet">Nada todavía. Las reseñas aparecen aquí conforme las van tomando.</string>
+    <string name="circle_request_close_title">¿Cerrar esta solicitud?</string>
+    <string name="circle_request_close_body">Nadie nuevo podrá tomarla. Las reseñas en proceso se pueden terminar.</string>
+    <plurals name="circle_request_close_body_refund">
+        <item quantity="one">Nadie nuevo podrá tomarla. Ahora recuperas %1$s del lugar libre. Las reseñas en proceso se pueden terminar.</item>
+        <item quantity="many">Nadie nuevo podrá tomarla. Ahora recuperas %1$s de los %2$d lugares libres. Las reseñas en proceso se pueden terminar.</item>
+        <item quantity="other">Nadie nuevo podrá tomarla. Ahora recuperas %1$s de los %2$d lugares libres. Las reseñas en proceso se pueden terminar.</item>
+    </plurals>
+    <string name="circle_request_close_confirm">Cerrarla</string>
+    <string name="circle_request_fixed_title">¿Ya lo arreglaste?</string>
+    <string name="circle_request_fixed_body">Les diremos a los testers que no pudieron instalarla que lo intenten de nuevo.</string>
+    <string name="circle_request_fixed_yes">Sí, ya está</string>
+    <string name="circle_request_fixed_no">Todavía no</string>
+    <string name="circle_request_accept_title">¿Aceptarla al final?</string>
+    <string name="circle_request_a_reviewer">Un tester</string>
+    <string name="circle_request_you_said">Dijiste: %1$s</string>
+
+    <!-- Status chips. -->
+    <string name="circle_status_in_progress">En proceso</string>
+    <string name="circle_status_new_picture">Esperando otra captura</string>
+    <string name="circle_status_on_you">Te toca</string>
+    <string name="circle_status_paid_dispute">Pagada tras disputa</string>
+    <string name="circle_status_accepted_late">Aceptada al final</string>
+    <string name="circle_status_their_answer">Esperando su respuesta</string>
+    <string name="circle_status_no_picture">No llegó otra captura</string>
+    <string name="circle_status_upheld">Rechazo confirmado</string>
+    <string name="circle_text_used">Usó tu reseña preparada</string>
+    <string name="circle_text_changed">Cambió tu reseña preparada</string>
+    <string name="circle_text_own">Con sus palabras</string>
+
+    <!-- Why a tester could not install. -->
+    <string name="circle_install_not_in_group">El enlace de testers no me deja</string>
+    <string name="circle_install_no_button">No hay botón Instalar en Play</string>
+    <string name="circle_install_country">No disponible en mi país</string>
+    <string name="circle_install_phone">No disponible en mi teléfono</string>
+    <string name="circle_install_not_found">Play no encuentra la app</string>
+    <string name="circle_install_android">Pide un Android más nuevo</string>
+    <string name="circle_install_stuck">Se queda en pendiente</string>
+    <string name="circle_install_crashes">Se cierra al abrirla</string>
+    <string name="circle_install_sign_in">No funciona el inicio de sesión</string>
+    <string name="circle_install_unavailable">No disponible en Play</string>
+
+    <!-- Messages after deciding. -->
+    <string name="circle_snack_accepted">Aceptada. %1$s ya recibió su pago.</string>
+    <plurals name="circle_snack_refused">
+        <item quantity="one">Rechazada. Tiene %1$d hora para responder y después decide TestTrack.</item>
+        <item quantity="many">Rechazada. Tiene %1$d horas para responder y después decide TestTrack.</item>
+        <item quantity="other">Rechazada. Tiene %1$d horas para responder y después decide TestTrack.</item>
+    </plurals>
+    <plurals name="circle_snack_asked">
+        <item quantity="one">Pediste otra captura. Tiene %1$d hora.</item>
+        <item quantity="many">Pediste otra captura. Tiene %1$d horas.</item>
+        <item quantity="other">Pediste otra captura. Tiene %1$d horas.</item>
+    </plurals>
+</resources>

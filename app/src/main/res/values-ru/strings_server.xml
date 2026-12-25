@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A count inside a longer sentence that has two of them. -->
+    <plurals name="srv_count_hours">
+        <item quantity="one">%1$d час</item>
+        <item quantity="few">%1$d часа</item>
+        <item quantity="many">%1$d часов</item>
+        <item quantity="other">%1$d часов</item>
+    </plurals>
+    <plurals name="srv_count_minutes">
+        <item quantity="one">%1$d минута</item>
+        <item quantity="few">%1$d минуты</item>
+        <item quantity="many">%1$d минут</item>
+        <item quantity="other">%1$d минут</item>
+    </plurals>
+    <string name="srv_report_not_available">Play пишет, что приложение недоступно для моего телефона или страны</string>
+
+    <!-- ===== Account. -->
+    <string name="srv_account_no_photo">Такого фото нет.</string>
+    <string name="srv_account_deleted">Этот аккаунт удалён. Напишите в поддержку, чтобы вернуть его.</string>
+    <string name="srv_account_gone">Этого аккаунта больше нет.</string>
+    <string name="srv_account_no_member">Такого участника нет.</string>
+    <string name="srv_account_not_found">Такого аккаунта нет.</string>
+
+    <!-- ===== Adding and editing an app (My apps). -->
+    <string name="srv_app_update_testtrack">Обновите TestTrack из Google Play и попробуйте снова.</string>
+    <string name="srv_app_no_icon">Такой иконки нет.</string>
+    <string name="srv_app_owned_elsewhere">Это приложение уже есть в TestTrack на другом аккаунте. Если оно ваше, напишите в поддержку.</string>
+    <string name="srv_app_name_needed_give">Как называется приложение? Укажите название, как в Play.</string>
+    <string name="srv_app_not_found">Такого приложения нет.</string>
+    <string name="srv_app_taken_off">Мы убрали это приложение из TestTrack. Напишите в поддержку, чтобы вернуть его.</string>
+    <string name="srv_app_not_yours">Это не ваше приложение.</string>
+    <string name="srv_app_icon_missing">Иконка приложения не дошла. Выберите приложение ещё раз.</string>
+    <string name="srv_app_no_public_listing_yet">У него пока нет открытой страницы в Play. Попробуйте после выхода в продакшен.</string>
+    <string name="srv_app_name_needed_type">Как называется приложение? Введите название, как в Play.</string>
+    <string name="srv_app_no_public_page">У этого приложения нет открытой страницы в Play. Если оно ещё не вышло, выберите «Закрытый тест».</string>
+    <string name="srv_app_update_then_open">Обновите TestTrack из Google Play и снова откройте приложение.</string>
+    <string name="srv_app_not_a_package">Это не похоже на имя пакета или ссылку Play. Вставьте ссылку из Play Console или имя пакета вроде com.example.myapp.</string>
+    <string name="srv_app_gone">Этого приложения больше нет.</string>
+    <string name="srv_app_install_from_play">Установите %1$s из Google Play. Копия из другого источника не считается.</string>
+    <string name="srv_app_delete_tested">Оно проходило тест в команде, поэтому история о нём остаётся.</string>
+    <string name="srv_app_delete_in_crew">Оно ждёт в команде. Сначала заберите его.</string>
+    <string name="srv_app_delete_open_request">По нему открыт запрос отзывов. Сначала закройте его.</string>
+    <string name="srv_app_delete_had_feedback">О нём были отзывы, поэтому история остаётся.</string>
+
+    <!-- ===== Signing in and the session. -->
+    <string name="srv_auth_sign_in">Для этого нужно войти.</string>
+    <string name="srv_auth_token_invalid">Токен входа недействителен.</string>
+    <string name="srv_auth_no_account_in_sign_in">При входе не передан аккаунт.</string>
+    <string name="srv_auth_need_verified_google">Войдите с подтверждённым аккаунтом Google.</string>
+    <string name="srv_auth_session_invalid">Сессия недействительна.</string>
+    <string name="srv_auth_wrong_token_kind">Неверный тип токена для этого адреса.</string>
+    <string name="srv_auth_sign_in_unverified">Не удалось проверить этот вход.</string>
+    <string name="srv_auth_session_expired">Сессия истекла.</string>
+    <string name="srv_auth_test_server_not_listed">Это тестовый сервер, и вашего аккаунта нет в списке.</string>
+    <string name="srv_auth_sign_in_again">Войдите снова.</string>
+    <string name="srv_auth_token_not_for_api">Этот токен не для этого API.</string>
+
+    <!-- ===== Blocking a member. -->
+    <string name="srv_block_yourself">Себя заблокировать нельзя.</string>
+
+    <!-- ===== Why an app that left a crew can't be appealed -->
+    <string name="srv_blocked_run_over">Круг закончен</string>
+    <string name="srv_blocked_app_moved">Приложение перенесено на другой аккаунт</string>
+    <string name="srv_blocked_crew_full">%1$s: мест нет</string>
+    <string name="srv_blocked_app_elsewhere">Приложение теперь здесь: %1$s</string>
+    <string name="srv_blocked_app_elsewhere_unnamed">Приложение теперь в другой команде</string>
+    <string name="srv_blocked_already_asked">Вы уже просили вернуть его</string>
+    <string name="srv_blocked_owner_has_seat">У автора уже есть место в этой команде</string>
+    <string name="srv_blocked_phone_has_seat">Телефон автора уже занимает другое место в этой команде</string>
+    <string name="srv_case_somebody_gone">Одного из участников спора больше нет.</string>
+    <string name="srv_case_no_dispute">Такого спора нет.</string>
+
+    <!-- ===== Crew chat. -->
+    <string name="srv_chat_off">Чат отключён.</string>
+    <string name="srv_chat_members_only_post">Писать в чат могут только участники команды.</string>
+    <string name="srv_chat_stopped_by_team">Поддержка TestTrack запретила вам писать в чатах команд.</string>
+    <string name="srv_chat_agree_rules">Прежде чем писать, примите правила чата.</string>
+    <string name="srv_chat_members_only_pictures">Картинки в чат отправляют только участники команды.</string>
+    <string name="srv_chat_finished_read_only">Команда закончила, чат только для чтения.</string>
+    <string name="srv_chat_paused_by_team">Поддержка TestTrack приостановила ваши сообщения в этом чате.</string>
+    <string name="srv_chat_deleted_with_crew">Этот чат удалён вместе с данными команды.</string>
+    <string name="srv_chat_mention_not_in_crew">Этого человека или приложения нет в команде.</string>
+    <string name="srv_chat_report_say_more">Напишите, что не так, чтобы поддержка TestTrack могла разобраться.</string>
+    <string name="srv_chat_members_only_report">Жаловаться в чате могут только участники команды.</string>
+    <string name="srv_chat_no_message">Такого сообщения нет.</string>
+    <string name="srv_chat_report_team_line">Это сообщение от TestTrack, а не от участника.</string>
+    <string name="srv_chat_report_own_message">На своё сообщение пожаловаться нельзя.</string>
+    <string name="srv_chat_report_already_deleted">Это сообщение уже удалено.</string>
+    <string name="srv_chat_report_yourself">На себя пожаловаться нельзя.</string>
+    <string name="srv_chat_no_person">Такого человека в чате нет.</string>
+    <string name="srv_chat_members_only_read">Читать чат могут только участники команды.</string>
+    <string name="srv_chat_finished_no_post">Команда закончила. Чат можно читать, но не писать.</string>
+    <string name="srv_chat_write_something">Напишите что-нибудь перед отправкой.</string>
+    <string name="srv_chat_no_links">Ссылки в чат команды отправлять нельзя. Уберите веб-адрес и попробуйте снова.</string>
+    <string name="srv_chat_members_only_delete">Удалять в чате могут только участники команды.</string>
+    <string name="srv_chat_delete_own_only">Удалять можно только свои сообщения.</string>
+    <string name="srv_chat_message_id_taken">Такой id сообщения уже занят. Отправьте с новым.</string>
+    <string name="srv_chat_no_reply_target">Сообщения, на которое вы отвечаете, нет.</string>
+    <string name="srv_chat_limit_messages">Сообщения на сегодня кончились. Новые после полуночи.</string>
+    <string name="srv_chat_limit_pictures">Картинки на сегодня кончились. Новые после полуночи.</string>
+    <plurals name="srv_chat_too_many_mentions">
+        <item quantity="one">В сообщении можно упомянуть не больше %1$d человека или приложения.</item>
+        <item quantity="few">В сообщении можно упомянуть не больше %1$d людей или приложений.</item>
+        <item quantity="many">В сообщении можно упомянуть не больше %1$d людей или приложений.</item>
+        <item quantity="other">В сообщении можно упомянуть не больше %1$d людей или приложений.</item>
+    </plurals>
+    <string name="srv_chat_rules_version">Нужно принять правила версии %1$d.</string>
+    <plurals name="srv_chat_too_long">
+        <item quantity="one">Сообщение слишком длинное. Лимит: %1$d символ.</item>
+        <item quantity="few">Сообщение слишком длинное. Лимит: %1$d символа.</item>
+        <item quantity="many">Сообщение слишком длинное. Лимит: %1$d символов.</item>
+        <item quantity="other">Сообщение слишком длинное. Лимит: %1$d символов.</item>
+    </plurals>
+
+    <!-- ===== In place of a quoted message that is hidden. -->
+    <string name="srv_chat_hidden_reply">Скрыто</string>
+
+    <!-- ===== Lines the crew bot posts in the chat. -->
+    <string name="srv_chat_bot_cancelled">Поддержка TestTrack остановила эту команду. Чат теперь только для чтения.</string>
+    <string name="srv_chat_bot_ended">Круг закончен. Чат теперь только для чтения.</string>
+    <plurals name="srv_chat_bot_ended_deletes">
+        <item quantity="one">Круг закончен. Чат теперь только для чтения и удалится через %1$d день.</item>
+        <item quantity="few">Круг закончен. Чат теперь только для чтения и удалится через %1$d дня.</item>
+        <item quantity="many">Круг закончен. Чат теперь только для чтения и удалится через %1$d дней.</item>
+        <item quantity="other">Круг закончен. Чат теперь только для чтения и удалится через %1$d дней.</item>
+    </plurals>
+    <string name="srv_chat_bot_app_out">%1$s: приложение выбыло из круга.</string>
+    <string name="srv_chat_bot_app_left">%1$s: приложение вышло из команды.</string>
+    <string name="srv_chat_bot_app_joined_run">%1$s: приложение теперь в круге.</string>
+    <plurals name="srv_chat_bot_app_joined">
+        <item quantity="one">%1$s в команде. Принято %2$d из %3$d приложения.</item>
+        <item quantity="few">%1$s в команде. Принято %2$d из %3$d приложений.</item>
+        <item quantity="many">%1$s в команде. Принято %2$d из %3$d приложений.</item>
+        <item quantity="other">%1$s в команде. Принято %2$d из %3$d приложений.</item>
+    </plurals>
+    <string name="srv_chat_bot_started">%1$s: все в сборе. День 1 начнётся в полночь по вашему времени.</string>
+    <string name="srv_chat_bot_first_night">Начался день 1. Открывайте все приложения из списка раз в день.</string>
+    <string name="srv_chat_bot_halfway">Половина пройдена: день %1$d из %2$d.</string>
+    <string name="srv_chat_bot_last_night">Последний день круга. Откройте все приложения ещё раз.</string>
+
+    <!-- ===== Inside a crew -->
+    <string name="srv_crew_not_found">Такой команды нет.</string>
+    <string name="srv_crew_gone">Этой команды больше нет.</string>
+    <string name="srv_crew_members_only_see">Команду изнутри видят только участники.</string>
+    <string name="srv_crew_no_record">У вас нет записи об этой команде.</string>
+    <string name="srv_crew_perfect_only">Место возвращается только за идеальный круг в завершённой команде.</string>
+    <string name="srv_crew_price_already_paid_back">Стоимость места вернули, когда команда закрылась.</string>
+    <string name="srv_crew_already_claimed">Вы это уже забрали.</string>
+    <string name="srv_crew_finished_apps_only">Об этом спрашивают только по приложениям, прошедшим команду.</string>
+    <string name="srv_crew_already_answered">Вы уже ответили.</string>
+    <string name="srv_crew_answer_time_passed">Время на ответ прошло.</string>
+    <string name="srv_crew_update_owner_only">Сообщить команде об обновлении может только автор приложения.</string>
+    <string name="srv_crew_app_not_in_run">Этого приложения нет в круге.</string>
+    <string name="srv_crew_run_over">Круг этой команды закончен.</string>
+    <string name="srv_crew_update_not_from_play">Сначала установите новую версию из Google Play на этот телефон. Копия из Android Studio или из файла не считается.</string>
+    <string name="srv_crew_update_already_has">Эта версия у команды уже есть. Сначала установите более новую из Play.</string>
+    <string name="srv_crew_members_only_feedback">Отзывы о приложениях команды отправляют только её участники.</string>
+    <string name="srv_crew_feedback_own_app">О своём приложении отзыв не отправляют.</string>
+    <string name="srv_crew_app_not_part_of_run">Это приложение не участвует в круге.</string>
+    <string name="srv_crew_down_owner_only">Отметить, что приложение не работает, может только автор.</string>
+    <string name="srv_crew_app_not_in_a_run">Это приложение не участвует в круге.</string>
+    <string name="srv_crew_run_not_started_or_over">Ваш круг ещё не начался или уже закончен.</string>
+    <string name="srv_crew_report_say_what">Опишите, что пошло не так, чтобы автор мог это исправить.</string>
+    <string name="srv_crew_finished">Эта команда уже закончила.</string>
+    <string name="srv_crew_seat_decided">По нему уже принято решение.</string>
+    <string name="srv_crew_vote_own_app">За своё приложение голосовать нельзя.</string>
+    <string name="srv_crew_vote_members_only">За приложения команды голосуют только её участники.</string>
+    <string name="srv_crew_vote_own_first">Сначала должно быть принято ваше приложение. Его проверка показывает, что у вас всё настроено.</string>
+    <string name="srv_crew_vote_already">Вы уже ответили по этому приложению.</string>
+    <string name="srv_crew_not_filling">В эту команду набора нет.</string>
+    <string name="srv_crew_needs_two_apps">Для круга нужны хотя бы два проверенных приложения.</string>
+    <string name="srv_crew_not_started_for_you">Для вас эта команда ещё не стартовала.</string>
+    <string name="srv_crew_this_run_over">Этот круг закончен.</string>
+    <string name="srv_crew_details_deleted">Данные этой команды удалены после её завершения.</string>
+    <string name="srv_crew_members_only_test">Приложения команды тестируют только участники.</string>
+    <string name="srv_crew_not_running">Эта команда сейчас не в круге.</string>
+    <string name="srv_crew_app_not_here">Этого приложения нет в команде.</string>
+    <string name="srv_crew_own_app_tonight">Своего приложения нет среди сегодняшних.</string>
+    <plurals name="srv_crew_update_first">
+        <item quantity="one">Сначала обновите %1$s из Google Play. Старая версия перестала считаться через %2$d час после выхода обновления.</item>
+        <item quantity="few">Сначала обновите %1$s из Google Play. Старая версия перестала считаться через %2$d часа после выхода обновления.</item>
+        <item quantity="many">Сначала обновите %1$s из Google Play. Старая версия перестала считаться через %2$d часов после выхода обновления.</item>
+        <item quantity="other">Сначала обновите %1$s из Google Play. Старая версия перестала считаться через %2$d часов после выхода обновления.</item>
+    </plurals>
+    <plurals name="srv_crew_down_limit">
+        <item quantity="one">За круг отметить, что приложение не работает, можно %1$d раз, и лимит уже исчерпан.</item>
+        <item quantity="few">За круг отметить, что приложение не работает, можно %1$d раза, и лимит уже исчерпан.</item>
+        <item quantity="many">За круг отметить, что приложение не работает, можно %1$d раз, и лимит уже исчерпан.</item>
+        <item quantity="other">За круг отметить, что приложение не работает, можно %1$d раз, и лимит уже исчерпан.</item>
+    </plurals>
+    <string name="srv_crew_feedback_needed">%1$s: сначала отправьте личный отзыв в Play. Начиная с вашего дня %2$d с этим приложением, открытия засчитываются только после отзыва.</string>
+    <string name="srv_crew_finished_apps_stay">%1$s: команда закончила, приложения остаются как есть.</string>
+    <plurals name="srv_crew_stay_seconds">
+        <item quantity="one">Чтобы засчиталось, пробудьте в приложении %1$d секунду.</item>
+        <item quantity="few">Чтобы засчиталось, пробудьте в приложении %1$d секунды.</item>
+        <item quantity="many">Чтобы засчиталось, пробудьте в приложении %1$d секунд.</item>
+        <item quantity="other">Чтобы засчиталось, пробудьте в приложении %1$d секунд.</item>
+    </plurals>
+
+    <!-- ===== Circle, the feed. -->
+    <string name="srv_feed_bad_page_marker">Такого маркера страницы мы не выдавали. Загрузите ленту заново.</string>
+    <string name="srv_feed_page_marker_no_seed">Этому маркеру страницы нужен его seed. Загрузите ленту заново.</string>
+
+    <!-- ===== The testers group check. -->
+    <string name="srv_group_check_failed_retry">Не удалось проверить участие в группе. Попробуйте чуть позже.</string>
+    <string name="srv_group_check_failed">Не удалось проверить участие в группе.</string>
+    <string name="srv_group_not_configured">Проверка участия в группе не настроена.</string>
+    <string name="srv_group_list_unreadable">Не удалось прочитать список группы.</string>
+    <string name="srv_group_check_timeout">Проверка участия в группе не уложилась по времени.</string>
+    <string name="srv_group_own_only">Управлять можно только своим участием в группе.</string>
+
+    <!-- ===== Too many requests. -->
+    <string name="srv_limit_reading">Слишком много запросов на чтение. Войдите или попробуйте чуть позже.</string>
+    <string name="srv_limit_sign_in">Слишком много попыток входа. Попробуйте чуть позже.</string>
+    <string name="srv_limit_play">За последний час вы искали в Google Play слишком много приложений. Попробуйте чуть позже.</string>
+    <string name="srv_limit_upload">За последний час вы отправили слишком много картинок. Попробуйте чуть позже.</string>
+    <string name="srv_limit_visit">За последний час вы отправили слишком много визитов. Попробуйте чуть позже.</string>
+    <string name="srv_limit_private_invite">За последний час вы пригласили слишком много людей. Попробуйте чуть позже.</string>
+    <string name="srv_limit_private_invite_day">Сегодня вы пригласили слишком много людей. Попробуйте завтра.</string>
+    <string name="srv_limit_install_report_day">Сегодня вы отправили слишком много жалоб. Попробуйте завтра.</string>
+    <string name="srv_limit_changes">За последний час слишком много изменений. Попробуйте чуть позже.</string>
+
+    <!-- ===== Names the server gives where there is nobody's own. -->
+    <string name="srv_name_deleted_account">Удалённый аккаунт</string>
+    <string name="srv_name_developer">Разработчик</string>
+    <string name="srv_name_crew_bot">Бот команды</string>
+    <string name="srv_name_hidden_member">участник</string>
+    <string name="srv_name_hidden_app">приложение</string>
+
+    <!-- ===== Looking an app up on Google Play. -->
+    <string name="srv_play_no_such_package">В Play нет приложения с таким именем пакета. Проверьте его или выберите «Закрытый тест», если приложение ещё не опубликовано.</string>
+    <string name="srv_play_closed_lookup_not_set_up">Поиск приложений в закрытом тесте пока не настроен.</string>
+    <string name="srv_play_no_answer">Play не ответил нам про это приложение. Попробуйте чуть позже.</string>
+    <string name="srv_play_unreachable">Сейчас не удалось связаться с Play. Попробуйте чуть позже.</string>
+    <string name="srv_play_lookup_failed">Сейчас не удалось найти это приложение.</string>
+    <string name="srv_play_signing_in_again">Наша проверка Play заново входит в аккаунт. Попробуйте через пару минут.</string>
+    <string name="srv_play_listing_not_visible">Play не показывает нам это приложение. Добавьте нашу группу тестировщиков %1$s в закрытый канал, убедитесь, что версия выпущена, и попробуйте снова.</string>
+</resources>

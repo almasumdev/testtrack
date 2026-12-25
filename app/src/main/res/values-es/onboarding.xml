@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_brand">TestTrack</string>
+    <string name="intro_skip">Omitir</string>
+    <string name="intro_next">Siguiente</string>
+    <string name="intro_start">Explorar TestTrack</string>
+    <string name="intro_sign_in">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="intro_page">Página %1$d de %2$d</string>
+    <string name="intro_together_label">TESTERS PARA TU APP</string>
+    <string name="intro_together_title">Consigue tus 12 testers gratis</string>
+    <string name="intro_together_body">Google Play pide a los desarrolladores nuevos 12 testers durante 14 días. Aquí tú pruebas las apps de otros y ellos prueban la tuya. Sin dinero de por medio.</string>
+    <string name="intro_feedback_label">COMENTARIOS</string>
+    <string name="intro_feedback_title">Comentarios de usuarios reales, gratis</string>
+    <string name="intro_feedback_body">Gente real usa tu app y te deja su opinión en Google Play, enfocada en lo que pidas. Pagas con tix, nunca con dinero.</string>
+    <string name="intro_progress_label">14 DÍAS EN UN EQUIPO</string>
+    <string name="intro_progress_title">Unos minutos cada noche, sin costo</string>
+    <string name="intro_progress_body">Tu equipo de 15 abre las apps de los demás cada noche durante 14 noches.</string>
+    <string name="intro_share_label">AGREGA TU APP</string>
+    <string name="intro_share_title">Solo necesitas un enlace</string>
+    <string name="intro_share_body">Pega tu enlace de Play o el nombre del paquete. Después ocupa un lugar en un equipo o pide comentarios.</string>
+    <string name="intro_explore_label">SIN CUENTA</string>
+    <string name="intro_explore_title">Primero echa un vistazo</string>
+    <string name="intro_explore_body">Mira cómo funcionan los equipos y los comentarios. No necesitas cuenta ni pagar nada.</string>
+</resources>

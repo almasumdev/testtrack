@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chat_page_title">Chat %1$s</string>
+    <string name="chat_page_crew">Crew</string>
+    <string name="chat_page_muted">Dibisukan</string>
+    <string name="chat_page_removed_title">Kamu sudah tidak di crew ini</string>
+    <string name="chat_page_removed_line">Chat-nya sudah ditutup untuk kamu.</string>
+    <string name="chat_page_failed">Chat tidak bisa dimuat</string>
+
+    <!-- In place of the typing box, when the chat cannot be written in. -->
+    <string name="chat_closed_removed">Chat ini sudah ditutup untuk kamu.</string>
+    <string name="chat_closed_gone">Chat ini sudah dihapus bersama detail crew.</string>
+    <string name="chat_closed_out">Aplikasi kamu sudah keluar dari test ini, jadi kamu bisa membaca chat tapi tidak bisa mengirim pesan.</string>
+    <string name="chat_paused">Tim menjeda pesan kamu di chat ini.</string>
+    <string name="chat_closed_ended">%1$s sudah selesai, jadi chat ini hanya bisa dibaca.</string>
+    <string name="chat_closed_goes">Chat ini terhapus bersama detail crew pada %1$s.</string>
+
+    <!-- The line under a member\'s name on their profile, opened from the chat. A run is the crew\'s 14 days of testing. -->
+    <string name="chat_member_crew_finished">Crew sudah selesai</string>
+    <string name="chat_member_waiting">Menunggu test mulai</string>
+    <string name="chat_member_done">Hari ini beres</string>
+    <string name="chat_member_opened">%1$d dari %2$d dibuka hari ini</string>
+
+    <!-- Asked before deleting your own messages. -->
+    <plurals name="chat_delete_title">
+        <item quantity="other">Hapus %1$d pesan?</item>
+    </plurals>
+    <plurals name="chat_delete_body">
+        <item quantity="other">Hilang untuk semua orang di %1$s. Tetap dihitung ke batas hari ini.</item>
+    </plurals>
+    <plurals name="chat_delete_keep">
+        <item quantity="other">Batal</item>
+    </plurals>
+    <string name="chat_delete">Hapus</string>
+
+    <!-- The reader, as the author of a quoted message or of a picture. -->
+    <string name="chat_you">Kamu</string>
+    <string name="chat_bot_name">Bot crew</string>
+    <string name="chat_someone">Seseorang</string>
+    <string name="chat_mention_someone">seseorang</string>
+    <string name="chat_mention_app">sebuah aplikasi</string>
+    <string name="chat_quote_picture">Gambar</string>
+
+    <!-- A message. -->
+    <string name="chat_message_deleted">Pesan dihapus</string>
+    <string name="chat_you_blocked">Kamu memblokir anggota ini.</string>
+    <string name="chat_message_hidden">Pesan disembunyikan.</string>
+    <string name="chat_message_held">Ditahan untuk dicek tim.</string>
+    <string name="chat_team_badge">Tim TestTrack</string>
+    <string name="chat_volunteer_tag">Volunteer</string>
+    <string name="chat_go_to_message">Ke pesannya</string>
+    <string name="chat_select">Pilih</string>
+    <string name="chat_unselect">Batal pilih</string>
+    <string name="chat_see_who">Lihat siapa ini</string>
+    <string name="chat_open_picture">Buka gambar</string>
+    <string name="chat_show_time">Tampilkan waktu</string>
+
+    <!-- Under your own message. -->
+    <string name="chat_not_sent">Belum terkirim. Ketuk untuk coba lagi</string>
+    <string name="chat_send_queued">Dikirim begitu kamu online lagi</string>
+    <string name="chat_sending">Mengirim</string>
+    <string name="chat_sent">Terkirim</string>
+
+    <!-- A chat nobody has written in. -->
+    <string name="chat_empty_title">Belum ada pesan</string>
+    <string name="chat_empty_write">Sapa crew kamu.</string>
+    <string name="chat_empty_read">Tidak ada yang menulis di chat ini.</string>
+
+    <!-- Over the thread. -->
+    <plurals name="chat_new_count">
+        <item quantity="other">%1$d baru</item>
+    </plurals>
+    <string name="chat_offline">Offline, menampilkan pesan tersimpan</string>
+    <string name="chat_go_newest">Ke pesan terbaru</string>
+    <string name="chat_finding">Mencari pesannya</string>
+    <string name="chat_gone_message">Pesan itu sudah tidak ada.</string>
+
+    <!-- A picture in a message. -->
+    <string name="chat_picture_waiting">Menunggu dikirim</string>
+    <string name="chat_picture_yours">Gambar kamu</string>
+    <string name="chat_picture_theirs">Gambar</string>
+    <string name="chat_picture_load_failed">Tidak bisa dimuat</string>
+    <string name="chat_picture_expired">Gambar kedaluwarsa</string>
+    <string name="chat_picture_gone_hours">Hilang %1$d jam lagi</string>
+    <string name="chat_picture_gone_minutes">Hilang %1$d mnt lagi</string>
+
+    <!-- The typing box. -->
+    <string name="chat_replying_to">Membalas %1$s</string>
+    <string name="chat_stop_replying">Batal balas</string>
+    <string name="chat_field_hint">Pesan ke %1$s</string>
+    <string name="chat_field_none_left">Jatah pesan hari ini habis</string>
+    <plurals name="chat_field_left">
+        <item quantity="other">sisa %1$d</item>
+    </plurals>
+    <plurals name="chat_field_left_spoken">
+        <item quantity="other">Sisa %1$d pesan hari ini</item>
+    </plurals>
+    <string name="chat_mention_button">Mention seseorang</string>
+    <string name="chat_mention_row">Mention %1$s</string>
+    <string name="chat_send">Kirim</string>
+
+    <!-- Why what is written cannot be sent. -->
+    <string name="chat_draft_link">Link tidak bisa dikirim di sini. Hapus dulu, lalu kirim. Untuk menunjuk aplikasi, ketik @ lalu pilih.</string>
+    <string name="chat_draft_link_caption">Link tidak bisa dikirim di sini. Hapus dulu, lalu kirim.</string>
+    <plurals name="chat_draft_too_long">
+        <item quantity="other">Lebih dari %1$d karakter. Persingkat dulu, lalu kirim.</item>
+    </plurals>
+    <plurals name="chat_draft_mentions">
+        <item quantity="other">Maksimal %1$d mention orang atau aplikasi dalam satu pesan.</item>
+    </plurals>
+
+    <!-- The picture button in the typing box. -->
+    <string name="chat_send_picture">Kirim gambar</string>
+    <string name="chat_no_pictures_button">Jatah gambar hari ini habis</string>
+    <string name="chat_still_loading">Chat masih dimuat. Coba lagi sebentar.</string>
+    <string name="chat_tip_no_messages">Jatah pesan hari ini habis. Dapat lagi setelah tengah malam.</string>
+    <plurals name="chat_tip_no_pictures">
+        <item quantity="other">Jatah gambar hari ini habis. Dapat %1$d lagi setelah tengah malam.</item>
+    </plurals>
+
+    <!-- A message or picture that did not send: a popup line, or the line under the message. -->
+    <string name="chat_fault_no_pictures">Jatah gambar hari ini habis.</string>
+    <string name="chat_fault_no_messages">Jatah pesan hari ini habis.</string>
+    <string name="chat_fault_no_links">Link tidak bisa dikirim di sini.</string>
+    <string name="chat_fault_not_in_crew">Kamu sudah tidak di crew ini.</string>
+    <string name="chat_fault_picture_lost">Gambar itu sudah tidak ada di HP ini. Kirim lagi.</string>
+    <string name="chat_fault_rules_declined">Setujui aturan chat dulu untuk mengirim.</string>
+    <string name="chat_send_out">Aplikasi kamu sudah keluar dari test ini, jadi kamu tidak bisa mengirim pesan.</string>
+    <string name="chat_send_closed">Sekarang belum bisa mengirim pesan di chat ini.</string>
+    <string name="chat_send_fix_caption">Perbaiki caption-nya dulu.</string>
+
+    <!-- The Chat button on a crew\'s page, and the chat mark on a crew\'s card. -->
+    <string name="chat_entry">Chat</string>
+    <string name="chat_entry_read_only">Chat, hanya baca</string>
+    <plurals name="chat_entry_unread">
+        <item quantity="other">Chat, %1$d belum dibaca</item>
+    </plurals>
+    <string name="chat_tile_open">Buka chat</string>
+    <plurals name="chat_tile_open_unread">
+        <item quantity="other">Buka chat, %1$d belum dibaca</item>
+    </plurals>
+    <plurals name="chat_tile_open_muted">
+        <item quantity="other">Buka chat, dibisukan, %1$d belum dibaca</item>
+    </plurals>
+
+    <!-- The chat\'s menu. -->
+    <string name="chat_menu_options">Opsi chat</string>
+    <string name="chat_menu_mute">Bisukan chat</string>
+    <string name="chat_menu_unmute">Bunyikan chat</string>
+    <string name="chat_menu_mute_hint">Mention tetap masuk</string>
+    <string name="chat_menu_members">Anggota</string>
+
+    <!-- The bar while messages are picked. -->
+    <plurals name="chat_picked">
+        <item quantity="other">%1$d dipilih</item>
+    </plurals>
+    <string name="chat_reply">Balas</string>
+
+    <!-- Reporting a message or a member. -->
+    <string name="chat_report_title_person">Laporkan %1$s</string>
+    <string name="chat_report_title_message">Laporkan pesan ini</string>
+    <string name="chat_report_body">Tim membaca setiap laporan, biasanya dalam sehari. Anggota yang dilaporkan tidak diberi tahu siapa pelapornya.</string>
+    <string name="chat_report">Laporkan</string>
+    <string name="chat_report_note_required">Apa yang terjadi</string>
+    <string name="chat_report_note_optional">Tambah catatan (opsional)</string>
+    <string name="chat_report_block_too">Blokir %1$s juga</string>
+    <string name="chat_report_reason_spam">Spam atau iklan</string>
+    <string name="chat_report_reason_abuse">Kasar, merundung, atau penuh kebencian</string>
+    <string name="chat_report_reason_sexual">Konten seksual atau kekerasan</string>
+    <string name="chat_report_reason_private">Membagikan data pribadi orang</string>
+    <string name="chat_report_reason_scam">Penipuan atau akal-akalan untuk dapat tix</string>
+    <string name="chat_report_thanks">Terima kasih. Tim akan mengeceknya.</string>
+    <string name="chat_report_not_blocked">Laporan kamu sudah masuk. Blokirnya belum berhasil, coba lagi.</string>
+
+    <!-- Blocking a member, asked first. -->
+    <string name="chat_block_title">Blokir %1$s?</string>
+    <string name="chat_block_body">Kamu tidak akan melihat pesannya di chat crew mana pun, dan mention dari dia tidak masuk. Dia tidak diberi tahu. Blokir bisa dibuka di tab Profil.</string>
+    <string name="chat_block">Blokir</string>
+
+    <!-- The chat rules, asked before a first message. -->
+    <string name="chat_rules_title">Aturan chat</string>
+    <string name="chat_rules_note">Tim bisa menghapus pesan dan melarang anggota chat.</string>
+    <string name="chat_rules_agree">Saya setuju</string>
+    <string name="chat_rules_not_now">Nanti saja</string>
+    <string name="chat_rules_full">Baca aturan lengkap</string>
+    <string name="chat_rules_kind">Bersikap baik. Tanpa hinaan, perundungan, atau kebencian.</string>
+    <string name="chat_rules_testing">Bahas seputar testing saja. Tanpa spam atau iklan.</string>
+    <string name="chat_rules_content">Tanpa konten seksual atau kekerasan.</string>
+    <string name="chat_rules_private">Jangan bagikan data pribadi siapa pun.</string>
+    <string name="chat_rules_report">Laporkan apa pun yang melanggar aturan ini.</string>
+
+    <!-- The Blocked members page, from the You tab. -->
+    <string name="chat_blocked_title">Anggota diblokir</string>
+    <string name="chat_blocked_failed">Daftar blokir tidak bisa dimuat</string>
+    <string name="chat_blocked_loading">Memuat anggota yang diblokir</string>
+    <string name="chat_blocked_empty">Kamu belum memblokir siapa pun.</string>
+    <string name="chat_blocked_empty_line">Anggota yang kamu blokir di chat crew muncul di sini, supaya bisa kamu buka blokirnya.</string>
+    <string name="chat_blocked_since">Diblokir %1$s</string>
+    <string name="chat_blocked_member">Seorang anggota</string>
+    <string name="chat_unblock">Buka blokir</string>
+
+    <!-- The picture editor: a full screen over a picture before it is sent or kept. Most are TalkBack names of round icon buttons. -->
+    <string name="chat_editor_crop_turn">Potong dan putar</string>
+    <string name="chat_editor_draw">Coret</string>
+    <string name="chat_editor_add_words">Tambah teks</string>
+    <string name="chat_hide_details">Tutupi data</string>
+    <string name="chat_editor_undo">Urungkan</string>
+    <string name="chat_editor_done">Selesai</string>
+    <string name="chat_editor_done_drawing">Selesai mencoret</string>
+    <string name="chat_editor_done_hiding">Selesai menutupi</string>
+    <string name="chat_editor_cancel_crop">Batal potong</string>
+    <string name="chat_editor_done_crop">Selesai potong</string>
+    <string name="chat_editor_turn">Putar 90 derajat</string>
+    <string name="chat_editor_crop_free">Bebas</string>
+    <string name="chat_editor_pick_colour">Pakai warna ini</string>
+    <string name="chat_editor_caption_hint">Tambah caption...</string>
+    <string name="chat_editor_not_ready">Gambar itu belum bisa disiapkan. Coba lagi.</string>
+    <string name="chat_editor_unreadable">Gambar itu tidak bisa dibuka. Coba yang lain.</string>
+    <string name="chat_editor_hide_help">Geser kotak di atas nama, email, dan foto. Cubit untuk memperbesar.</string>
+    <string name="chat_editor_hidden_none">Belum ada yang ditutupi</string>
+    <plurals name="chat_editor_hidden">
+        <item quantity="other">%1$d area ditutupi</item>
+    </plurals>
+
+    <!-- Cropping a profile photo. -->
+    <string name="chat_crop_title">Geser dan cubit supaya pas</string>
+    <string name="chat_crop_failed">Foto itu tidak bisa dibuka. Pilih yang lain.</string>
+    <string name="chat_crop_circle">Foto kamu tampil dalam lingkaran.</string>
+    <string name="chat_crop_use">Pakai foto</string>
+
+    <!-- A picture opened full screen. -->
+    <string name="chat_viewer_from">Gambar dari %1$s</string>
+    <string name="chat_viewer_picture">Gambar</string>
+    <string name="chat_viewer_load_failed">Gambar tidak bisa dimuat</string>
+
+    <!-- TalkBack, the cross in a search box. -->
+    <string name="chat_clear_search">Hapus pencarian</string>
+
+    <!-- The box for a review screenshot. "Play" is Google Play. -->
+    <string name="chat_proof_capture">Screenshot di Play</string>
+    <string name="chat_proof_none">Belum ada screenshot</string>
+    <string name="chat_proof_take">Ambil di Google Play</string>
+    <string name="chat_proof_play_hint">Play terbuka dengan tombol kamera di atasnya</string>
+    <string name="chat_proof_gallery">Pilih dari galeri</string>
+    <string name="chat_proof_yours">Screenshot ulasan kamu</string>
+    <string name="chat_open_screenshot">Buka screenshot</string>
+    <string name="chat_proof_remove">Hapus screenshot</string>
+    <string name="chat_proof_gallery_chip">Galeri</string>
+    <string name="chat_proof_replace">Ganti dari galeri</string>
+    <string name="chat_proof_retake">Ambil ulang</string>
+    <string name="chat_proof_retake_play">Ambil ulang di Play</string>
+
+    <!-- A review shown as a thread between the reviewer and the app\'s developer. -->
+    <string name="chat_thread_developer">Developer</string>
+    <plurals name="chat_thread_characters">
+        <item quantity="other">%1$d karakter</item>
+    </plurals>
+    <string name="chat_thread_picture_removed">Gambar dihapus</string>
+    <string name="chat_thread_more">Info lebih lanjut</string>
+
+    <!-- Feedback waiting for you: reviews of your apps to accept or refuse. -->
+    <string name="chat_waiting_signin_title">Login untuk lihat feedback kamu</string>
+    <string name="chat_waiting_signin_line">Review aplikasi kamu masuk ke sini.</string>
+    <string name="chat_waiting_signin">Login</string>
+    <string name="chat_waiting_failed">Yang menunggu tidak bisa dimuat</string>
+    <string name="chat_waiting_empty_title">Tidak ada yang perlu dicek</string>
+    <string name="chat_waiting_empty_line">Review aplikasi kamu muncul di sini.</string>
+    <string name="chat_waiting_ask_feedback">Minta feedback</string>
+    <string name="chat_waiting_heading">Review aplikasi kamu</string>
+    <string name="chat_waiting_reviewer">Seorang reviewer</string>
+    <string name="chat_waiting_note_live">%1$s, aplikasi rilis</string>
+    <string name="chat_waiting_note_test">%1$s, closed test</string>
+    <string name="chat_waiting_note_live_time">%1$s, aplikasi rilis, %2$s</string>
+    <string name="chat_waiting_note_test_time">%1$s, closed test, %2$s</string>
+    <string name="chat_waiting_for_you">Menunggu kamu</string>
+
+    <!-- One review\'s page. -->
+    <string name="chat_waiting_load_failed">Tidak bisa dimuat</string>
+    <string name="chat_waiting_ask_again_title">Minta screenshot baru?</string>
+    <string name="chat_waiting_ask_again_body">Reviewer punya %1$s untuk menampilkannya lagi di Play. %2$s ditahan sampai saat itu. Kamu hanya bisa minta sekali.</string>
+    <plurals name="chat_waiting_hours">
+        <item quantity="other">%1$d jam</item>
+    </plurals>
+    <string name="chat_waiting_ask">Minta</string>
+    <string name="chat_waiting_accept_title">Setujui saja?</string>
+    <string name="chat_waiting_accept">Setujui dan bayar</string>
+
+    <!-- Popup lines at the bottom of the screen, used across the app. -->
+    <string name="chat_snack_offline">TestTrack tidak bisa dihubungi. Cek koneksi.</string>
+    <string name="chat_snack_picture_unreadable">Gambar itu tidak bisa dibuka. Coba yang lain.</string>
+    <string name="chat_snack_dismiss">Tutup</string>
+</resources>

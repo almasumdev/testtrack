@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Buttons on an app's tile. -->
+    <string name="run_action_update">Atualizar</string>
+    <string name="run_action_uninstall">Desinstalar</string>
+    <string name="run_action_withdraw">Retirar</string>
+    <string name="run_action_write">Escrever</string>
+    <string name="run_action_add_screenshot">Enviar foto</string>
+    <string name="run_action_report">Reportar</string>
+
+    <!-- Status line on an app's tile. -->
+    <string name="run_tile_left">Saiu da rodada</string>
+    <string name="run_tile_left_why">Você não precisa mais testar este app.</string>
+    <string name="run_tile_reported_not_installed">Reportado, não instalado</string>
+    <string name="run_tile_reported_needs_play">Reportado, precisa ser do Play</string>
+    <string name="run_tile_reported_needs_update">Reportado, precisa atualizar</string>
+    <string name="run_tile_reported_tonight">Reportado hoje</string>
+    <string name="run_tile_play_required">Exige versão do Play</string>
+    <string name="run_tile_not_installed">Não instalado</string>
+    <string name="run_tile_outside_play">Esta cópia foi instalada fora do Google Play. Instale a versão do Play para seus testes contarem.</string>
+    <string name="run_tile_update_required">Atualização obrigatória</string>
+    <string name="run_tile_update_available">Atualização disponível</string>
+    <string name="run_tile_upload_waiting">Envio pendente</string>
+    <string name="run_tile_upload_failed">Falha no envio</string>
+    <string name="run_tile_uploading_shot">Enviando foto</string>
+    <string name="run_tile_upload_late_why">Sua foto está salva neste celular e espera há mais de 3 horas. Tente enviar de novo para concluir este teste.</string>
+    <string name="run_tile_upload_failed_why">Sua foto está salva neste celular. Tente de novo para concluir este teste.</string>
+    <string name="run_tile_upload_going_why">Este teste conta quando o envio terminar.</string>
+    <string name="run_tile_shot_needed">Falta a foto</string>
+    <string name="run_shot_saved_why">Seu tempo no app foi salvo. Envie uma foto da tela do app para este teste contar.</string>
+    <string name="run_tile_opened">Aberto hoje</string>
+    <string name="run_tile_optional">Opcional hoje</string>
+    <string name="run_tile_ready">Pronto para testar</string>
+    <string name="run_tile_feedback_overdue">Feedback atrasado</string>
+    <string name="run_tile_feedback_why">Envie feedback privado no Google Play para o teste poder contar.</string>
+    <string name="run_tile_feedback_sent">Feedback enviado</string>
+    <string name="run_tile_picture_not_sent">Imagem não enviada</string>
+    <string name="run_tile_picture_retry_why">A imagem do seu feedback está salva neste celular. Tente enviar de novo.</string>
+    <string name="run_tile_uploading_picture">Enviando imagem</string>
+    <string name="run_tile_private_overdue">Feedback privado atrasado</string>
+    <string name="run_tile_private_by">Feedback privado [b]até o dia %1$d[/b]</string>
+
+    <!-- Row of small app icons, read by TalkBack. -->
+    <string name="run_icons_said">Apps de hoje: %1$s, %2$s, %3$s.</string>
+    <string name="run_icons_said_out">Apps de hoje: %1$s, %2$s, %3$s, %4$s.</string>
+    <plurals name="run_icons_opened">
+        <item quantity="one">%1$d aberto</item>
+        <item quantity="many">%1$d abertos</item>
+        <item quantity="other">%1$d abertos</item>
+    </plurals>
+    <plurals name="run_icons_reported">
+        <item quantity="one">%1$d reportado</item>
+        <item quantity="many">%1$d reportados</item>
+        <item quantity="other">%1$d reportados</item>
+    </plurals>
+    <plurals name="run_icons_left">
+        <item quantity="one">falta %1$d</item>
+        <item quantity="many">faltam %1$d</item>
+        <item quantity="other">faltam %1$d</item>
+    </plurals>
+    <plurals name="run_icons_out">
+        <item quantity="one">%1$d fora</item>
+        <item quantity="many">%1$d fora</item>
+        <item quantity="other">%1$d fora</item>
+    </plurals>
+
+    <!-- A newer version of an app is out. -->
+    <string name="run_update_named_now">%1$s lançou a versão %2$s. Abrir a cópia antiga não conta mais, então atualize antes de abrir.</string>
+    <string name="run_update_new_now">%1$s lançou uma versão nova. Abrir a cópia antiga não conta mais, então atualize antes de abrir.</string>
+    <string name="run_update_named_until">%1$s lançou a versão %2$s. Sua cópia ainda conta até %3$s. Depois disso, só a nova vale.</string>
+    <string name="run_update_new_until">%1$s lançou uma versão nova. Sua cópia ainda conta até %2$s. Depois disso, só a nova vale.</string>
+
+    <!-- Used in more than one place. -->
+    <string name="run_view_crew">Ver equipe</string>
+    <string name="run_open_app">Abrir %1$s</string>
+    <string name="run_nights_done">Seus dias acabaram</string>
+    <string name="run_miss_tonight_too">Se perder hoje também, seu app sai desta equipe.</string>
+    <string name="run_no_need_tonight">Você não precisa abrir o app hoje.</string>
+    <plurals name="run_tix_earned">
+        <item quantity="one">%1$d tix ganho</item>
+        <item quantity="many">%1$d tix ganhos</item>
+        <item quantity="other">%1$d tix ganhos</item>
+    </plurals>
+
+    <!-- Run tab, top card. -->
+    <string name="run_summary_tonight">Hoje</string>
+    <string name="run_summary_guide">Guia do dia</string>
+    <plurals name="run_summary_left_caption">
+        <item quantity="one">app para abrir hoje</item>
+        <item quantity="many">apps para abrir hoje</item>
+        <item quantity="other">apps para abrir hoje</item>
+    </plurals>
+    <string name="run_summary_completed">feitos</string>
+    <string name="run_summary_opened">abertos</string>
+    <string name="run_summary_nothing_more">Nada mais pendente</string>
+    <plurals name="run_summary_apps_left">
+        <item quantity="one">Falta %1$d app</item>
+        <item quantity="many">Faltam %1$d apps</item>
+        <item quantity="other">Faltam %1$d apps</item>
+    </plurals>
+    <string name="run_summary_nothing_tonight">Nada pendente hoje</string>
+    <string name="run_summary_done_tonight">Você terminou por hoje</string>
+    <string name="run_summary_closes">A equipe encerra quando todos os membros terminarem.</string>
+    <string name="run_summary_out">Seu app não está mais nestas rodadas.</string>
+    <string name="run_summary_crews_to_go">%1$s, %2$s pela frente</string>
+    <string name="run_summary_per_app">%1$ds por app</string>
+    <plurals name="run_summary_nights_left">
+        <item quantity="one">%1$d dia restante</item>
+        <item quantity="many">%1$d dias restantes</item>
+        <item quantity="other">%1$d dias restantes</item>
+    </plurals>
+    <string name="run_summary_run_all">Abrir todos</string>
+    <plurals name="run_summary_run_all_ready">
+        <item quantity="one">Abrir %1$d app</item>
+        <item quantity="many">Abrir todos (%1$d)</item>
+        <item quantity="other">Abrir todos (%1$d)</item>
+    </plurals>
+
+    <!-- Daily guide sheet. -->
+    <string name="run_guide_open">Abra cada app por [b]%1$s[/b]. Para contar, são pelo menos [b]%2$s[/b] em primeiro plano e [b]uma foto[/b].</string>
+    <plurals name="run_guide_seconds">
+        <item quantity="one">%1$d segundo</item>
+        <item quantity="many">%1$d segundos</item>
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
+    <string name="run_guide_setup">Instale pelo [b]Google Play[/b], permita o [b]acesso ao uso[/b] e aprove o [b]compartilhamento de tela[/b] quando for testar.</string>
+    <string name="run_guide_midnight">Termine os apps de hoje antes da [b]meia-noite no seu horário[/b]. Fotos pendentes são reenviadas automaticamente.</string>
+    <string name="run_guide_done">Entendi</string>
+
+    <!-- Updates section. -->
+    <string name="run_updates_heading">Pendências</string>
+    <plurals name="run_updates_to_install">
+        <item quantity="one">%1$d app para instalar</item>
+        <item quantity="many">%1$d apps para instalar</item>
+        <item quantity="other">%1$d apps para instalar</item>
+    </plurals>
+    <plurals name="run_updates_get_copy">
+        <item quantity="one">Baixe a versão do Google Play</item>
+        <item quantity="many">Baixe as versões do Google Play</item>
+        <item quantity="other">Baixe as versões do Google Play</item>
+    </plurals>
+    <string name="run_updates_view">Ver</string>
+    <string name="run_updates_missed">Você perdeu o dia ontem</string>
+    <string name="run_updates_missed_in">Dia perdido ontem na %1$s</string>
+    <plurals name="run_updates_left">
+        <item quantity="one">Falta %1$d app [b]antes da meia-noite[/b]</item>
+        <item quantity="many">Faltam %1$d apps [b]antes da meia-noite[/b]</item>
+        <item quantity="other">Faltam %1$d apps [b]antes da meia-noite[/b]</item>
+    </plurals>
+    <plurals name="run_updates_left_in">
+        <item quantity="one">Falta %1$d app na %2$s [b]antes da meia-noite[/b]</item>
+        <item quantity="many">Faltam %1$d apps na %2$s [b]antes da meia-noite[/b]</item>
+        <item quantity="other">Faltam %1$d apps na %2$s [b]antes da meia-noite[/b]</item>
+    </plurals>
+    <string name="run_updates_finish">Abra todos os apps pendentes antes da meia-noite no seu horário.</string>
+
+    <!-- Missing or unsent screenshots. -->
+    <string name="run_shots_missing">Falta a foto</string>
+    <string name="run_shots_time_saved">Tempo de teste salvo de %1$s</string>
+    <string name="run_shots_retake_or_saved">Você pode tirar de novo ou usar uma foto salva.</string>
+    <string name="run_shots_add">Enviar</string>
+    <string name="run_shots_waiting">Envio parado há mais de 3 horas</string>
+    <plurals name="run_shots_failed">
+        <item quantity="one">%1$d envio falhou</item>
+        <item quantity="many">%1$d envios falharam</item>
+        <item quantity="other">%1$d envios falharam</item>
+    </plurals>
+    <plurals name="run_shots_uploading">
+        <item quantity="one">Enviando %1$d foto</item>
+        <item quantity="many">Enviando %1$d fotos</item>
+        <item quantity="other">Enviando %1$d fotos</item>
+    </plurals>
+    <plurals name="run_shots_saved">
+        <item quantity="one">%1$d foto salva neste celular</item>
+        <item quantity="many">%1$d fotos salvas neste celular</item>
+        <item quantity="other">%1$d fotos salvas neste celular</item>
+    </plurals>
+    <string name="run_shots_late_why">Estas fotos esperam há mais de 3 horas. Os testes contam quando o envio terminar. Verifique sua conexão e tente de novo.</string>
+    <string name="run_shots_failed_why">Suas fotos estão salvas neste celular. Tente de novo para concluir os testes.</string>
+    <plurals name="run_shots_counts_once">
+        <item quantity="one">Conta quando a foto for enviada. Veja se você está online.</item>
+        <item quantity="many">Contam quando as fotos forem enviadas. Veja se você está online.</item>
+        <item quantity="other">Contam quando as fotos forem enviadas. Veja se você está online.</item>
+    </plurals>
+
+    <!-- Dialog for a missing screenshot. -->
+    <string name="run_choice_title">Enviar uma foto</string>
+    <string name="run_choice_body">Seu tempo foi salvo. Envie uma foto para este teste contar.</string>
+    <string name="run_choice_retake">Tirar de novo</string>
+    <string name="run_choice_use_saved">Usar salva</string>
+
+    <!-- Apps that Open all leaves out. -->
+    <plurals name="run_attention_feedback">
+        <item quantity="one">%1$d app precisa de feedback</item>
+        <item quantity="many">%1$d apps precisam de feedback</item>
+        <item quantity="other">%1$d apps precisam de feedback</item>
+    </plurals>
+    <plurals name="run_attention_update">
+        <item quantity="one">%1$d app precisa de atualização</item>
+        <item quantity="many">%1$d apps precisam de atualização</item>
+        <item quantity="other">%1$d apps precisam de atualização</item>
+    </plurals>
+    <plurals name="run_attention_mixed">
+        <item quantity="one">%1$d app precisa de atenção</item>
+        <item quantity="many">%1$d apps precisam de atenção</item>
+        <item quantity="other">%1$d apps precisam de atenção</item>
+    </plurals>
+    <string name="run_attention_feedback_why">Envie feedback privado no Google Play sobre estes apps para os testes poderem contar.</string>
+    <string name="run_attention_update_why">As versões instaladas são mais antigas que as exigidas. Atualize pelo Google Play antes de testar.</string>
+    <string name="run_attention_mixed_why">Alguns apps precisam de feedback privado, outros de atualização pelo Google Play. Veja na lista o que fazer em cada um.</string>
+    <string name="run_attention_feedback_title">Apps sem seu feedback</string>
+    <string name="run_attention_update_title">Apps para atualizar</string>
+    <string name="run_attention_mixed_title">Apps que precisam de atenção</string>
+    <string name="run_attention_ready">Estes apps estão prontos para testar.</string>
+
+    <!-- Apps to install sheet. -->
+    <string name="run_installs_title">Apps para instalar</string>
+    <string name="run_installs_ready">Todos estes apps estão prontos. Pode continuar os testes de hoje.</string>
+    <string name="run_installs_get_play">Instale a versão do Google Play</string>
+    <string name="run_installs_missing">Ainda não está no celular</string>
+
+    <!-- A crew's card in the list of runs. -->
+    <string name="run_row_night">Dia %1$d de %2$d</string>
+    <string name="run_row_out">Você está fora</string>
+    <string name="run_row_starts_in">Começa em %1$s</string>
+    <string name="run_row_starts_any_moment">Começa a qualquer momento</string>
+    <string name="run_row_app_out">Seu app saiu</string>
+    <string name="run_row_done_tonight">Feito por hoje</string>
+    <plurals name="run_row_apps_left">
+        <item quantity="one">Falta %1$d app hoje</item>
+        <item quantity="many">Faltam %1$d apps hoje</item>
+        <item quantity="other">Faltam %1$d apps hoje</item>
+    </plurals>
+    <plurals name="run_row_opened_yours">
+        <item quantity="one">%1$d de %2$d abriu o seu</item>
+        <item quantity="many">%1$d de %2$d abriram o seu</item>
+        <item quantity="other">%1$d de %2$d abriram o seu</item>
+    </plurals>
+    <string name="run_row_missed">Você perdeu o dia ontem. Termine hoje para seu app continuar.</string>
+
+    <!-- Crew page, top card. -->
+    <string name="run_hero_was_last">Esse foi o último dia.</string>
+    <string name="run_hero_day_begins">O dia %1$d começa à meia-noite, no seu horário.</string>
+    <string name="run_hero_nothing_tonight">Nada para abrir hoje.</string>
+    <string name="run_hero_no_misses">Nenhum dia perdido.</string>
+    <string name="run_hero_owe_nothing">Hoje você não tem nada para abrir, então não tem como perder o dia.</string>
+    <plurals name="run_hero_all_opened">
+        <item quantity="one">%1$d aberto.</item>
+        <item quantity="many">Todos os %1$d abertos.</item>
+        <item quantity="other">Todos os %1$d abertos.</item>
+    </plurals>
+    <string name="run_hero_not_from_play">%1$s não foi instalado pelo Google Play, então primeiro instale pelo Play.</string>
+    <string name="run_hero_needs_update">%1$s precisa ser atualizado para contar.</string>
+    <plurals name="run_hero_need_play">
+        <item quantity="one">%1$d app precisa primeiro de atualização ou da versão do Google Play.</item>
+        <item quantity="many">%1$d apps precisam primeiro de atualização ou da versão do Google Play.</item>
+        <item quantity="other">%1$d apps precisam primeiro de atualização ou da versão do Google Play.</item>
+    </plurals>
+    <plurals name="run_hero_volunteer_rule">
+        <item quantity="one">Termine até meia-noite, no seu horário. Se ficar sem abrir, você sai.</item>
+        <item quantity="many">Abra todos os %1$d até meia-noite, no seu horário. Um sem abrir e você sai.</item>
+        <item quantity="other">Abra todos os %1$d até meia-noite, no seu horário. Um sem abrir e você sai.</item>
+    </plurals>
+    <string name="run_hero_last_tonight">Hoje é o último dia.</string>
+    <plurals name="run_hero_chip_missed">
+        <item quantity="one">Dia %1$d, %2$d perdido</item>
+        <item quantity="many">Dia %1$d, %2$d perdidos</item>
+        <item quantity="other">Dia %1$d, %2$d perdidos</item>
+    </plurals>
+    <string name="run_hero_chip_day">Dia %1$d de %2$d</string>
+    <string name="run_hero_optional">Hoje é opcional</string>
+    <string name="run_hero_done">Tudo feito por hoje</string>
+    <plurals name="run_hero_left_tonight">
+        <item quantity="one">Falta %1$d hoje</item>
+        <item quantity="many">Faltam %1$d hoje</item>
+        <item quantity="other">Faltam %1$d hoje</item>
+    </plurals>
+    <plurals name="run_hero_nights_done">
+        <item quantity="one">%1$d dia feito</item>
+        <item quantity="many">%1$d dias feitos</item>
+        <item quantity="other">%1$d dias feitos</item>
+    </plurals>
+    <plurals name="run_hero_days_done">
+        <item quantity="one">%1$d dia feito</item>
+        <item quantity="many">%1$d dias feitos</item>
+        <item quantity="other">%1$d dias feitos</item>
+    </plurals>
+    <plurals name="run_hero_to_go">
+        <item quantity="one">falta %1$d</item>
+        <item quantity="many">faltam %1$d</item>
+        <item quantity="other">faltam %1$d</item>
+    </plurals>
+    <plurals name="run_hero_open_all">
+        <item quantity="one">Abrir o %1$d</item>
+        <item quantity="many">Abrir todos (%1$d)</item>
+        <item quantity="other">Abrir todos (%1$d)</item>
+    </plurals>
+    <plurals name="run_hero_open_other">
+        <item quantity="one">Abrir o outro (%1$d)</item>
+        <item quantity="many">Abrir os outros %1$d</item>
+        <item quantity="other">Abrir os outros %1$d</item>
+    </plurals>
+    <plurals name="run_hero_open_on_phone">
+        <item quantity="one">Abrir o %1$d do celular</item>
+        <item quantity="many">Abrir os %1$d do celular</item>
+        <item quantity="other">Abrir os %1$d do celular</item>
+    </plurals>
+    <plurals name="run_hero_chip_nights">
+        <item quantity="one">%1$d de %2$d dia</item>
+        <item quantity="many">%1$d de %2$d dias</item>
+        <item quantity="other">%1$d de %2$d dias</item>
+    </plurals>
+    <string name="run_hero_finished">Sua parte acabou</string>
+    <string name="run_hero_finished_why">Seus dias acabaram. A equipe encerra quando os outros terminarem.</string>
+    <string name="run_hero_nothing_to_open">Nada para abrir</string>
+
+    <!-- The app owner's card. -->
+    <string name="run_tools_downs_left">Restam %1$d/%2$d</string>
+    <string name="run_tools_title">Avisar a equipe</string>
+    <string name="run_tools_new_version">Versão nova no Play</string>
+    <string name="run_tools_play_has">O Play tem a %1$s</string>
+    <string name="run_tools_play_and_crew">Play: %1$s, equipe: %2$s</string>
+    <string name="run_tools_update">Atualização</string>
+    <string name="run_tools_notify">Avisar</string>
+    <string name="run_tools_down">Fora do ar hoje</string>
+    <string name="run_tools_down_on">Ativado hoje</string>
+    <string name="run_tools_down_none">Acabou</string>
+    <string name="run_tools_down_turn_on">Ativar</string>
+    <string name="run_tools_update_explain">A opção Atualização avisa a equipe que há uma versão mais nova no Google Play. Eles têm 24 horas para instalar.</string>
+    <plurals name="run_tools_down_explain">
+        <item quantity="one">Com Fora do ar hoje, ninguém precisa abrir seu app hoje. Você tem %1$d por rodada.</item>
+        <item quantity="many">Com Fora do ar hoje, ninguém precisa abrir seu app hoje. Você tem %1$d por rodada.</item>
+        <item quantity="other">Com Fora do ar hoje, ninguém precisa abrir seu app hoje. Você tem %1$d por rodada.</item>
+    </plurals>
+
+    <!-- Sheet of one app in a crew. -->
+    <string name="run_sheet_by">de %1$s, na %2$s</string>
+    <string name="run_sheet_sign_in">Login para testadores</string>
+    <string name="run_sheet_no_sign_in">Não precisa de login. Abre direto.</string>
+    <string name="run_sheet_update_play">Atualizar no Google Play</string>
+    <string name="run_sheet_not_from_play">Esta cópia não foi instalada pelo Google Play, então abrir não conta. Desinstale e instale pelo Play.</string>
+    <string name="run_sheet_install_play">Instalar pelo Play</string>
+    <string name="run_sheet_open_again">Abrir %1$s de novo</string>
+    <string name="run_sheet_open_page">Abrir a página no Play</string>
+    <string name="run_sheet_wont_install">Não instala</string>
+    <plurals name="run_sheet_say_why">
+        <item quantity="one">Diga o motivo. %1$d resposta Não devolve o app para %2$s.</item>
+        <item quantity="many">Diga o motivo. %1$d respostas Não devolvem o app para %2$s.</item>
+        <item quantity="other">Diga o motivo. %1$d respostas Não devolvem o app para %2$s.</item>
+    </plurals>
+    <string name="run_sheet_reported">Você reportou</string>
+    <string name="run_sheet_reported_before_run">O dono recebeu o que você escreveu. Se ainda não funcionar quando a rodada começar, reporte no dia.</string>
+    <string name="run_sheet_owner_has">O dono recebeu o que você escreveu.</string>
+    <string name="run_sheet_not_against">Hoje não conta contra você.</string>
+    <string name="run_sheet_report_problem">Reportar um problema</string>
+    <string name="run_sheet_problem_install">Não instala, fecha sozinho ou o login falha</string>
+    <string name="run_sheet_problem_run">Não abre ou o login falha.</string>
+    <string name="run_sheet_stops_counting">Hoje deixa de contar contra você.</string>
+
+    <!-- Opened apps whose picture has not arrived. -->
+    <plurals name="run_due_sending">
+        <item quantity="one">Enviando %1$d foto</item>
+        <item quantity="many">Enviando %1$d fotos</item>
+        <item quantity="other">Enviando %1$d fotos</item>
+    </plurals>
+    <string name="run_due_waiting_long">Esperando há mais de 3 horas.</string>
+    <string name="run_due_waiting_long_offline">Esperando há mais de 3 horas. Conta quando a foto for enviada. Veja se você está online.</string>
+    <plurals name="run_due_opened_timed">
+        <item quantity="one">Aberto e cronometrado. Conta quando a foto for enviada.</item>
+        <item quantity="many">Abertos e cronometrados. Contam quando as fotos forem enviadas.</item>
+        <item quantity="other">Abertos e cronometrados. Contam quando as fotos forem enviadas.</item>
+    </plurals>
+    <plurals name="run_due_missing">
+        <item quantity="one">Falta %1$d foto</item>
+        <item quantity="many">Faltam %1$d fotos</item>
+        <item quantity="other">Faltam %1$d fotos</item>
+    </plurals>
+    <string name="run_due_needs">%1$s está sem foto</string>
+    <string name="run_due_needs_why">Você abriu o app, mas a foto não foi salva. Tire uma agora ou escolha uma do celular para o dia de hoje contar.</string>
+    <string name="run_due_open_again">Abrir de novo</string>
+    <string name="run_due_pick">Escolher imagem</string>
+    <string name="run_due_picked_note">Uma imagem que você escolher aparece para o dono como adicionada manualmente.</string>
+
+    <!-- Dialog before the round starts. -->
+    <string name="run_asks_title">Uma foto de cada app</string>
+    <plurals name="run_asks_body">
+        <item quantity="one">Cada app fica aberto por %1$d segundo e o dono recebe uma foto. O Android pede uma vez para compartilhar a tela.</item>
+        <item quantity="many">Cada app fica aberto por %1$d segundos e o dono recebe uma foto. O Android pede uma vez para compartilhar a tela.</item>
+        <item quantity="other">Cada app fica aberto por %1$d segundos e o dono recebe uma foto. O Android pede uma vez para compartilhar a tela.</item>
+    </plurals>
+    <string name="run_asks_start">Começar</string>
+    <string name="run_asks_not_now">Agora não</string>
+    <string name="run_asks_dont_show">Não mostrar de novo</string>
+
+    <!-- A crew member's picture. -->
+    <string name="run_picture_open">Abrir a imagem</string>
+    <string name="run_picture_title">Dia %1$d, %2$s</string>
+    <plurals name="run_picture_opened_at_for">
+        <item quantity="one">Abriu %1$s às %2$s, %3$d segundo no app.</item>
+        <item quantity="many">Abriu %1$s às %2$s, %3$d segundos no app.</item>
+        <item quantity="other">Abriu %1$s às %2$s, %3$d segundos no app.</item>
+    </plurals>
+    <string name="run_picture_opened_at">Abriu %1$s às %2$s.</string>
+    <plurals name="run_picture_opened_for">
+        <item quantity="one">Abriu %1$s, %2$d segundo no app.</item>
+        <item quantity="many">Abriu %1$s, %2$d segundos no app.</item>
+        <item quantity="other">Abriu %1$s, %2$d segundos no app.</item>
+    </plurals>
+    <string name="run_picture_opened">Abriu %1$s.</string>
+    <string name="run_picture_by_hand">Escolhida manualmente.</string>
+    <string name="run_picture_by_app">Tirada pelo TestTrack.</string>
+
+    <!-- Short messages after an action. -->
+    <string name="run_round_cant_open">Não dá para abrir %1$s por aqui. Use a lista de apps do celular.</string>
+    <string name="run_pictures_unreachable">Não deu para acessar o TestTrack. Verifique sua conexão.</string>
+    <string name="run_vote_play_first">Primeiro instale %1$s pelo Google Play. Cópia de outro lugar não conta.</string>
+    <string name="run_withdraw_unavailable">Ainda não dá para retirar um relato.</string>
+    <plurals name="run_taken_out">
+        <item quantity="one">%1$s retirado. Seu %2$d tix voltou.</item>
+        <item quantity="many">%1$s retirado. Seus %2$d tix voltaram.</item>
+        <item quantity="other">%1$s retirado. Seus %2$d tix voltaram.</item>
+    </plurals>
+</resources>

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the server says in the app: error snacks, lines on cards, chat bot lines. Keys start with srv_.
+     Each name is srv_ and the server's key. Text in %1$s or %1$d is a name or a number: keep them all.
+     This file has account, apps, chat, crews and Google Play; strings_server_work.xml has the rest. -->
+<resources>
+
+    <!-- A count inside a longer sentence that has two of them. -->
+    <plurals name="srv_count_hours">
+        <item quantity="other">%1$d jam</item>
+    </plurals>
+    <plurals name="srv_count_minutes">
+        <item quantity="other">%1$d menit</item>
+    </plurals>
+    <!-- A problem only an older version of the app still reports. -->
+    <string name="srv_report_not_available">Di Play tertulis tidak tersedia untuk HP atau negara saya</string>
+
+    <!-- ===== Account. ===== -->
+    <string name="srv_account_no_photo">Foto itu tidak ada.</string>
+    <string name="srv_account_deleted">Akun ini sudah dihapus. Hubungi tim bantuan untuk memulihkannya.</string>
+    <string name="srv_account_gone">Akun itu sudah tidak ada.</string>
+    <string name="srv_account_no_member">Anggota itu tidak ada.</string>
+    <string name="srv_account_not_found">Akun itu tidak ada.</string>
+
+    <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
+    <string name="srv_app_update_testtrack">Update TestTrack dari Google Play, lalu coba lagi.</string>
+    <string name="srv_app_no_icon">Ikon itu tidak ada.</string>
+    <string name="srv_app_owned_elsewhere">Aplikasi ini sudah ada di TestTrack di akun lain. Kalau itu milik kamu, hubungi tim bantuan.</string>
+    <string name="srv_app_name_needed_give">Apa nama aplikasinya? Isi nama yang tampil di Play.</string>
+    <string name="srv_app_not_found">Aplikasi itu tidak ada.</string>
+    <string name="srv_app_taken_off">Tim menghapus aplikasi itu dari TestTrack. Hubungi tim bantuan untuk memulihkannya.</string>
+    <string name="srv_app_not_yours">Aplikasi itu bukan milik kamu.</string>
+    <string name="srv_app_icon_missing">Ikon aplikasinya tidak terkirim. Pilih aplikasinya lagi.</string>
+    <string name="srv_app_no_public_listing_yet">Play belum punya halaman publiknya. Coba lagi setelah rilis produksi keluar.</string>
+    <string name="srv_app_name_needed_type">Apa nama aplikasinya? Ketik nama yang tampil di Play.</string>
+    <string name="srv_app_no_public_page">Play tidak punya halaman publik untuk aplikasi ini. Kalau belum rilis, pilih Closed testing.</string>
+    <string name="srv_app_update_then_open">Update TestTrack dari Google Play, lalu buka aplikasinya lagi.</string>
+    <string name="srv_app_not_a_package">Itu tidak seperti nama paket atau link Play. Tempel link dari Play Console, atau nama paket seperti com.example.myapp.</string>
+    <string name="srv_app_gone">Aplikasi itu sudah tidak ada.</string>
+    <!-- %1$s is the app. -->
+    <string name="srv_app_install_from_play">Install %1$s dari Google Play. Dari tempat lain tidak dihitung.</string>
+    <string name="srv_app_delete_tested">Sudah pernah di-test di crew, jadi riwayatnya disimpan.</string>
+    <string name="srv_app_delete_in_crew">Sedang menunggu di crew. Keluarkan dulu.</string>
+    <string name="srv_app_delete_open_request">Masih ada permintaan feedback terbuka. Tutup dulu.</string>
+    <string name="srv_app_delete_had_feedback">Sudah pernah dapat feedback, jadi riwayatnya disimpan.</string>
+
+    <!-- ===== Signing in and the session. ===== -->
+    <string name="srv_auth_sign_in">Login dulu.</string>
+    <string name="srv_auth_token_invalid">Token login itu tidak valid.</string>
+    <string name="srv_auth_no_account_in_sign_in">Login itu tidak membawa akun.</string>
+    <string name="srv_auth_need_verified_google">Login dengan akun Google yang terverifikasi.</string>
+    <string name="srv_auth_session_invalid">Sesi kamu tidak valid.</string>
+    <string name="srv_auth_wrong_token_kind">Jenis token salah untuk endpoint ini.</string>
+    <string name="srv_auth_sign_in_unverified">Login itu tidak bisa diverifikasi.</string>
+    <string name="srv_auth_session_expired">Sesi kamu sudah habis.</string>
+    <string name="srv_auth_test_server_not_listed">Ini server test, dan akun kamu tidak ada di daftarnya.</string>
+    <string name="srv_auth_sign_in_again">Login lagi.</string>
+    <string name="srv_auth_token_not_for_api">Token itu bukan untuk API ini.</string>
+
+    <!-- ===== Blocking a member. ===== -->
+    <string name="srv_block_yourself">Tidak bisa memblokir diri sendiri.</string>
+
+    <!-- ===== Why an app that left a crew can't be appealed: a short line on the owner's card, with no full stop. ===== -->
+    <string name="srv_blocked_run_over">Masa test sudah selesai</string>
+    <string name="srv_blocked_app_moved">Aplikasi ini pindah ke akun lain</string>
+    <string name="srv_blocked_crew_full">%1$s sudah penuh</string>
+    <string name="srv_blocked_app_elsewhere">Aplikasi ini sekarang di %1$s</string>
+    <string name="srv_blocked_app_elsewhere_unnamed">Aplikasi ini sekarang di crew lain</string>
+    <string name="srv_blocked_already_asked">Kamu sudah minta dikembalikan</string>
+    <string name="srv_blocked_owner_has_seat">Pemiliknya punya tempat lain di crew ini</string>
+    <string name="srv_blocked_phone_has_seat">HP pemiliknya sudah punya tempat lain di crew ini</string>
+    <string name="srv_case_somebody_gone">Salah satu pihak dalam keberatan itu sudah tidak ada.</string>
+    <string name="srv_case_no_dispute">Keberatan itu tidak ada.</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_chat_off">Chat sedang dimatikan.</string>
+    <string name="srv_chat_members_only_post">Hanya anggota crew yang bisa menulis di chat-nya.</string>
+    <string name="srv_chat_stopped_by_team">Tim menghentikan pesan kamu di chat crew.</string>
+    <string name="srv_chat_agree_rules">Setujui aturan chat dulu sebelum mengirim pesan.</string>
+    <string name="srv_chat_members_only_pictures">Hanya anggota crew yang bisa mengirim gambar.</string>
+    <string name="srv_chat_finished_read_only">Crew ini sudah selesai, jadi chat-nya hanya bisa dibaca.</string>
+    <string name="srv_chat_paused_by_team">Tim menjeda pesan kamu di chat ini.</string>
+    <string name="srv_chat_deleted_with_crew">Chat ini sudah dihapus bersama detail crew.</string>
+    <string name="srv_chat_mention_not_in_crew">Orang atau aplikasi itu tidak ada di crew ini.</string>
+    <string name="srv_chat_report_say_more">Jelaskan masalahnya dalam satu kalimat yang bisa ditindaklanjuti tim.</string>
+    <string name="srv_chat_members_only_report">Hanya anggota crew yang bisa melapor di chat-nya.</string>
+    <string name="srv_chat_no_message">Pesan itu tidak ada.</string>
+    <string name="srv_chat_report_team_line">Itu pesan dari tim, bukan anggota.</string>
+    <string name="srv_chat_report_own_message">Tidak bisa melaporkan pesan sendiri.</string>
+    <string name="srv_chat_report_already_deleted">Pesan itu sudah dihapus.</string>
+    <string name="srv_chat_report_yourself">Tidak bisa melaporkan diri sendiri.</string>
+    <string name="srv_chat_no_person">Orang itu tidak ada di chat ini.</string>
+    <string name="srv_chat_members_only_read">Hanya anggota crew yang bisa membaca chat-nya.</string>
+    <string name="srv_chat_finished_no_post">Crew ini sudah selesai. Kamu bisa membaca chat tapi tidak bisa mengirim pesan.</string>
+    <string name="srv_chat_write_something">Tulis dulu sesuatu untuk dikirim.</string>
+    <string name="srv_chat_no_links">Link tidak bisa dikirim di chat crew. Hapus alamat webnya, lalu coba lagi.</string>
+    <string name="srv_chat_members_only_delete">Hanya anggota crew yang bisa menghapus di chat-nya.</string>
+    <string name="srv_chat_delete_own_only">Hanya bisa menghapus pesan sendiri.</string>
+    <string name="srv_chat_message_id_taken">ID pesan itu sudah dipakai. Kirim dengan ID baru.</string>
+    <string name="srv_chat_no_reply_target">Pesan yang mau dibalas tidak ada.</string>
+    <string name="srv_chat_limit_messages">Jatah pesan hari ini sudah habis. Dapat lagi setelah tengah malam.</string>
+    <string name="srv_chat_limit_pictures">Jatah gambar hari ini sudah habis. Dapat lagi setelah tengah malam.</string>
+    <plurals name="srv_chat_too_many_mentions">
+        <item quantity="other">Maksimal %1$d mention orang atau aplikasi dalam satu pesan.</item>
+    </plurals>
+    <string name="srv_chat_rules_version">Aturan yang harus disetujui adalah versi %1$d.</string>
+    <plurals name="srv_chat_too_long">
+        <item quantity="other">Pesannya terlalu panjang. Batasnya %1$d karakter.</item>
+    </plurals>
+
+    <!-- ===== In place of a quoted message that is hidden. ===== -->
+    <string name="srv_chat_hidden_reply">Disembunyikan</string>
+
+    <!-- ===== Lines the crew bot posts in the chat. ===== -->
+    <string name="srv_chat_bot_cancelled">Tim menghentikan crew ini. Chat sekarang hanya bisa dibaca.</string>
+    <string name="srv_chat_bot_ended">Masa test selesai. Chat sekarang hanya bisa dibaca.</string>
+    <plurals name="srv_chat_bot_ended_deletes">
+        <item quantity="other">Masa test selesai. Chat sekarang hanya bisa dibaca dan akan dihapus %1$d hari lagi.</item>
+    </plurals>
+    <string name="srv_chat_bot_app_out">%1$s keluar dari test.</string>
+    <string name="srv_chat_bot_app_left">%1$s keluar dari crew.</string>
+    <string name="srv_chat_bot_app_joined_run">%1$s ikut test.</string>
+    <!-- %1$s is the app, %2$d how many apps are in, %3$d how many the crew takes. -->
+    <plurals name="srv_chat_bot_app_joined">
+        <item quantity="other">%1$s bergabung. %2$d dari %3$d aplikasi sudah masuk.</item>
+    </plurals>
+    <!-- %1$s is the crew. -->
+    <string name="srv_chat_bot_started">%1$s sudah penuh. Hari ke-1 mulai tengah malam waktu masing-masing.</string>
+    <string name="srv_chat_bot_first_night">Hari ke-1 sudah mulai. Buka semua aplikasi di daftar kamu sekali sehari.</string>
+    <!-- %1$d is tonight's number, %2$d how many nights the run has. -->
+    <string name="srv_chat_bot_halfway">Sudah setengah jalan: hari ke-%1$d dari %2$d.</string>
+    <string name="srv_chat_bot_last_night">Hari terakhir. Buka semua aplikasi sekali lagi.</string>
+
+    <!-- ===== Inside a crew: visits, updates, feedback, votes. ===== -->
+    <string name="srv_crew_not_found">Crew itu tidak ada.</string>
+    <string name="srv_crew_gone">Crew itu sudah tidak ada.</string>
+    <string name="srv_crew_members_only_see">Hanya anggota crew yang bisa melihat isinya.</string>
+    <string name="srv_crew_no_record">Kamu tidak punya riwayat di crew itu.</string>
+    <string name="srv_crew_perfect_only">Tix hanya kembali untuk test sempurna, di crew yang sudah selesai.</string>
+    <string name="srv_crew_price_already_paid_back">Biaya gabung sudah dikembalikan saat crew ditutup.</string>
+    <string name="srv_crew_already_claimed">Sudah pernah kamu klaim.</string>
+    <string name="srv_crew_finished_apps_only">Hanya aplikasi yang sudah selesai di crew yang ditanyai ini.</string>
+    <string name="srv_crew_already_answered">Sudah pernah kamu jawab.</string>
+    <string name="srv_crew_answer_time_passed">Waktu untuk menjawab sudah lewat.</string>
+    <string name="srv_crew_update_owner_only">Hanya pemilik aplikasi yang bisa mengabari crew tentang update.</string>
+    <string name="srv_crew_app_not_in_run">Aplikasi itu tidak ikut test.</string>
+    <string name="srv_crew_run_over">Masa test crew itu sudah selesai.</string>
+    <string name="srv_crew_update_not_from_play">Install dulu versi baru dari Google Play di HP ini. Versi dari Android Studio atau file tidak dihitung.</string>
+    <string name="srv_crew_update_already_has">Crew sudah punya versi ini. Install versi yang lebih baru dari Play dulu.</string>
+    <string name="srv_crew_members_only_feedback">Hanya anggota crew yang mengirim feedback untuk aplikasinya.</string>
+    <string name="srv_crew_feedback_own_app">Tidak bisa kirim feedback untuk aplikasi sendiri.</string>
+    <string name="srv_crew_app_not_part_of_run">Aplikasi itu bukan bagian dari test.</string>
+    <string name="srv_crew_down_owner_only">Hanya pemilik aplikasi yang bisa menandainya down.</string>
+    <string name="srv_crew_app_not_in_a_run">Aplikasi itu tidak sedang di-test.</string>
+    <string name="srv_crew_run_not_started_or_over">Masa test kamu belum mulai, atau sudah selesai.</string>
+    <string name="srv_crew_report_say_what">Jelaskan masalahnya dalam satu kalimat yang bisa ditindaklanjuti pemiliknya.</string>
+    <string name="srv_crew_finished">Crew itu sudah selesai.</string>
+    <string name="srv_crew_seat_decided">Yang itu sudah diputuskan.</string>
+    <string name="srv_crew_vote_own_app">Tidak bisa memberi suara untuk aplikasi sendiri.</string>
+    <string name="srv_crew_vote_members_only">Hanya anggota crew ini yang memberi suara untuk aplikasinya.</string>
+    <string name="srv_crew_vote_own_first">Aplikasi kamu harus masuk dulu. Pengecekannya membuktikan setup kamu sudah benar.</string>
+    <string name="srv_crew_vote_already">Kamu sudah menjawab untuk yang itu.</string>
+    <string name="srv_crew_not_filling">Crew itu tidak sedang diisi.</string>
+    <string name="srv_crew_needs_two_apps">Crew butuh minimal dua aplikasi yang sudah dicek untuk jalan.</string>
+    <string name="srv_crew_not_started_for_you">Crew ini belum mulai untuk kamu.</string>
+    <string name="srv_crew_this_run_over">Masa test ini sudah selesai.</string>
+    <string name="srv_crew_details_deleted">Detail crew itu dihapus saat berakhir.</string>
+    <string name="srv_crew_members_only_test">Hanya anggota crew yang bisa test aplikasinya.</string>
+    <string name="srv_crew_not_running">Crew itu tidak sedang jalan.</string>
+    <string name="srv_crew_app_not_here">Aplikasi itu tidak ada di crew ini.</string>
+    <string name="srv_crew_own_app_tonight">Aplikasi kamu sendiri tidak termasuk yang dibuka hari ini.</string>
+    <plurals name="srv_crew_update_first">
+        <item quantity="other">Update %1$s dari Google Play dulu. Versi lamanya berhenti dihitung %2$d jam setelah update keluar.</item>
+    </plurals>
+    <plurals name="srv_crew_down_limit">
+        <item quantity="other">Aplikasi bisa down %1$d hari per masa test, dan jatah kamu sudah terpakai.</item>
+    </plurals>
+    <!-- %2$d is the number of a night of the run. -->
+    <string name="srv_crew_feedback_needed">Kirim dulu feedback pribadi di Play untuk %1$s. Mulai hari ke-%2$d kamu dengan aplikasi itu, test kamu baru dihitung setelah feedback terkirim.</string>
+    <string name="srv_crew_finished_apps_stay">%1$s sudah selesai, jadi daftar aplikasinya tetap seperti saat selesai.</string>
+    <plurals name="srv_crew_stay_seconds">
+        <item quantity="other">Tetap di aplikasi selama %1$d detik supaya dihitung.</item>
+    </plurals>
+
+    <!-- ===== Circle, the feed. ===== -->
+    <string name="srv_feed_bad_page_marker">Penanda halaman itu bukan dari kami. Muat ulang daftarnya.</string>
+    <string name="srv_feed_page_marker_no_seed">Penanda halaman itu butuh seed bawaannya. Muat ulang daftarnya.</string>
+
+    <!-- ===== The testers group check. ===== -->
+    <string name="srv_group_check_failed_retry">Keanggotaan belum bisa dicek. Coba lagi sebentar.</string>
+    <string name="srv_group_check_failed">Keanggotaan grup belum bisa dicek.</string>
+    <string name="srv_group_not_configured">Keanggotaan grup belum dikonfigurasi.</string>
+    <string name="srv_group_list_unreadable">Daftar grup tidak bisa dibaca.</string>
+    <string name="srv_group_check_timeout">Keanggotaan grup tidak selesai dicek tepat waktu.</string>
+    <string name="srv_group_own_only">Hanya bisa mengatur keanggotaan grup sendiri.</string>
+
+    <!-- ===== Too many requests. ===== -->
+    <string name="srv_limit_reading">Kamu memuat terlalu banyak. Login, atau coba lagi sebentar.</string>
+    <string name="srv_limit_sign_in">Terlalu sering mencoba login. Coba lagi sebentar.</string>
+    <string name="srv_limit_play">Kamu sudah mencari banyak aplikasi di Google Play dalam sejam terakhir. Coba lagi sebentar.</string>
+    <string name="srv_limit_upload">Kamu sudah mengirim banyak gambar dalam sejam terakhir. Coba lagi sebentar.</string>
+    <string name="srv_limit_visit">Kamu sudah mengirim banyak kunjungan dalam sejam terakhir. Coba lagi sebentar.</string>
+    <string name="srv_limit_private_invite">Kamu sudah mengundang banyak orang dalam sejam terakhir. Coba lagi sebentar.</string>
+    <string name="srv_limit_private_invite_day">Kamu sudah mengundang banyak orang hari ini. Coba lagi besok.</string>
+    <string name="srv_limit_install_report_day">Kamu sudah melaporkan banyak aplikasi hari ini. Coba lagi besok.</string>
+    <string name="srv_limit_changes">Kamu sudah membuat banyak perubahan dalam sejam terakhir. Coba lagi sebentar.</string>
+
+    <!-- ===== Names the server gives where there is nobody's own. ===== -->
+    <string name="srv_name_deleted_account">Akun terhapus</string>
+    <!-- Stands where a name would: a developer with no name. -->
+    <string name="srv_name_developer">Seorang developer</string>
+    <!-- The name the crew's automatic messages are posted under. -->
+    <string name="srv_name_crew_bot">Bot crew</string>
+    <!-- Stand in a chat mention for a person the reader hid, after the @: "@member", "@app". -->
+    <string name="srv_name_hidden_member">anggota</string>
+    <string name="srv_name_hidden_app">aplikasi</string>
+
+    <!-- ===== Looking an app up on Google Play. ===== -->
+    <string name="srv_play_no_such_package">Play tidak punya aplikasi dengan nama paket itu. Cek lagi, atau pilih closed testing kalau belum rilis.</string>
+    <string name="srv_play_closed_lookup_not_set_up">Pencarian aplikasi closed testing belum disiapkan.</string>
+    <string name="srv_play_no_answer">Play tidak merespons untuk aplikasi itu. Coba lagi sebentar.</string>
+    <string name="srv_play_unreachable">Play sedang tidak bisa dihubungi. Coba lagi sebentar.</string>
+    <string name="srv_play_lookup_failed">Aplikasi itu belum bisa dicari sekarang.</string>
+    <string name="srv_play_signing_in_again">Cek Play kami sedang login ulang. Coba lagi beberapa menit lagi.</string>
+    <string name="srv_play_listing_not_visible">Play tidak menampilkan aplikasi itu ke kami. Tambahkan grup tester kami, %1$s, ke track tertutup, pastikan sudah ada rilis di sana, lalu coba lagi.</string>
+</resources>

@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The four tabs of the Crew screen. -->
+    <string name="cpage_tab_open">খোলা</string>
+    <string name="cpage_tab_lobby">Lobby</string>
+    <string name="cpage_tab_run">Run</string>
+    <string name="cpage_tab_record">Record</string>
+
+    <!-- One line on a crew's row saying where it stands. -->
+    <string name="cpage_standing_volunteer_out">আপনি বাদ</string>
+    <string name="cpage_standing_starts_in">শুরু হতে %1$s বাকি</string>
+    <string name="cpage_standing_starts_any_moment">যেকোনো সময় শুরু হবে</string>
+    <string name="cpage_your_app_is_out">আপনার অ্যাপ বাদ পড়েছে</string>
+    <plurals name="cpage_standing_seats_left">
+        <item quantity="one">%1$dটা সিট খালি</item>
+        <item quantity="other">%1$dটা সিট খালি</item>
+    </plurals>
+    <string name="cpage_standing_filling">ভরছে, %1$d/%2$d</string>
+    <string name="cpage_standing_nights_done">আপনার সব রাত শেষ</string>
+    <string name="cpage_standing_day">দিন %1$d/%2$d</string>
+    <plurals name="cpage_standing_finished">
+        <item quantity="one">%1$d দিন পর শেষ</item>
+        <item quantity="other">%1$d দিন পর শেষ</item>
+    </plurals>
+    <string name="cpage_wait_hours_minutes">%1$d ঘ. %2$d মি.</string>
+
+    <!-- Card at the top of a running crew once tonight is finished. -->
+    <string name="cpage_done_title">আজ রাতের কাজ শেষ</string>
+    <string name="cpage_done_day">দিন %1$d/%2$d</string>
+
+    <!-- Dialog asking a member to send private feedback on Google Play. -->
+    <string name="cpage_feedback_title">প্রাইভেট ফিডব্যাক</string>
+    <string name="cpage_feedback_note">প্রতি run-এ প্রতি অ্যাপে একবার। ছবিটা শুধু আমাদের টিম দেখে।</string>
+    <string name="cpage_feedback_start">শুরু করুন</string>
+    <string name="cpage_not_now">এখন থাক</string>
+    <string name="cpage_feedback_use_saved">সেভ করাটা দিন</string>
+    <string name="cpage_feedback_step_start">\"শুরু করুন\"-এ ট্যাপ করে স্ক্রিন শেয়ারের অনুমতি দিন।</string>
+    <string name="cpage_feedback_step_write">Play-তে \"Private feedback to developer\"-এর নিচে \"Write feedback\"-এ ট্যাপ করুন।</string>
+    <string name="cpage_feedback_step_camera">পাঠানোর আগে গোল ক্যামেরা বাটনে ট্যাপ করুন।</string>
+    <string name="cpage_feedback_hide">আর দেখাবেন না</string>
+    <string name="cpage_send">পাঠান</string>
+    <string name="cpage_feedback_edit_failed">এডিট করা ছবিটা সেভ করা যায়নি। আবার চেষ্টা করুন।</string>
+
+    <!-- Dialog: the owner's Update cannot be sent yet. -->
+    <string name="cpage_update_blocked_title">এখনো crew-কে জানানো যাচ্ছে না</string>
+    <string name="cpage_ok">ঠিক আছে</string>
+    <string name="cpage_update_not_installed">আগে এই ফোনে Google Play থেকে আপনার অ্যাপ ইনস্টল করুন। আপনি এর closed test-এ আছেন, তাই Play-তে পাবেন।</string>
+    <string name="cpage_update_sideloaded">আগে এই ফোনে Google Play থেকে নতুন ভার্সনটা ইনস্টল করুন। Android Studio বা ফাইল থেকে নেওয়া কপি কাউন্ট হয় না।</string>
+    <string name="cpage_update_not_newer">এই ভার্সন crew-এর কাছে আগে থেকেই আছে। Play-তে আরও নতুন ভার্সন পাবলিশ করুন, এই ফোনে Play থেকে ইনস্টল করুন, তারপর \"আপডেট\"-এ ট্যাপ করুন।</string>
+    <string name="cpage_update_told">Crew-কে জানানো হয়েছে। আপডেট করতে তারা 24 ঘণ্টা পাবেন।</string>
+    <string name="cpage_feedback_already">এই অ্যাপের ফিডব্যাকের ছবি আগেই দেওয়া আছে।</string>
+
+    <!-- Dialog: the owner marks their app as broken for one night. -->
+    <string name="cpage_down_title">আজ রাতে অ্যাপ ডাউন রাখবেন?</string>
+    <string name="cpage_down_body">আজ রাতে কাউকে এটা খুলতে হবে না। এতে Google-এর 14 রাতের একটা কমে যাবে। প্রতি run-এ %1$d বার পাবেন।</string>
+    <string name="cpage_down_confirm">ডাউন করুন</string>
+    <string name="cpage_down_keep">থাক</string>
+
+    <!-- Sheet: the owner asks the team to put a removed app back. -->
+    <string name="cpage_appeal_title">%1$s ফেরত পেতে আপিল</string>
+    <string name="cpage_appeal_subtitle">যে রাতগুলো মিস হয়েছে, তখন কী হয়েছিল টিমকে লিখুন। সাধারণত এক দিনের মধ্যে উত্তর আসে।</string>
+    <string name="cpage_appeal_field">কী হয়েছিল</string>
+
+    <!-- The owner's card when their app was taken out of a run. -->
+    <string name="cpage_out_again_chip">আবার বাদ</string>
+    <string name="cpage_out_asked_chip">ফেরত চাওয়া হয়েছে</string>
+    <string name="cpage_out_refused_chip">ফেরত নেওয়া হয়নি</string>
+    <string name="cpage_out_missed_two">টানা দুই দিন মিস হয়েছে।</string>
+    <string name="cpage_out_again_title">অ্যাপ আবার run থেকে বাদ</string>
+    <string name="cpage_out_again_line">টিম একবার ফেরত দিয়েছিল। %1$s দ্বিতীয়বার আর ফেরত চাওয়া যায় না।</string>
+    <string name="cpage_out_new_crew">নতুন crew-তে দিন</string>
+    <string name="cpage_out_title">আপনার অ্যাপ এই run থেকে বাদ পড়েছে</string>
+    <string name="cpage_out_cannot_ask">এখন আর ফেরত চাওয়া যাবে না।</string>
+    <string name="cpage_out_can_ask_line">%1$s এখন কেউ এটা খুলছে না, আর এখানে আপনারও আর কিছু খোলার নেই।</string>
+    <string name="cpage_out_ask">ফেরত পেতে আপিল</string>
+    <string name="cpage_out_waiting_title">টিম দেখছে</string>
+    <string name="cpage_out_waiting_line">উত্তর এলে নোটিফিকেশন পাবেন, সাধারণত এক দিনের মধ্যে। ততক্ষণ নতুন crew-তে অ্যাপ দিতে পারবেন না।</string>
+    <string name="cpage_out_refused_title">আপনার অ্যাপ বাদই থাকছে</string>
+    <string name="cpage_out_unanswered">টিম উত্তর দেওয়ার আগেই run শেষ হয়ে গেছে।</string>
+    <string name="cpage_out_team_said">টিম জানিয়েছে: %1$s</string>
+    <string name="cpage_out_hint">কোনো ঝামেলা হয়েছিল, যেমন ফোন নষ্ট? কী হয়েছিল টিমকে জানান। টিম রাজি না হলে নতুন crew-তে দিতে পারবেন।</string>
+    <string name="cpage_out_you_wrote">আপনি লিখেছিলেন: %1$s</string>
+
+    <!-- Read aloud by TalkBack while a crew screen loads. -->
+    <string name="cpage_loading_open">খোলা crew লোড হচ্ছে</string>
+    <string name="cpage_loading_tonight">আজ রাতের তথ্য লোড হচ্ছে</string>
+    <string name="cpage_loading_crews">আপনার crew লোড হচ্ছে</string>
+    <string name="cpage_loading_finished">শেষ হওয়া crew লোড হচ্ছে</string>
+    <string name="cpage_loading_crew">Crew লোড হচ্ছে</string>
+    <string name="cpage_loading_testers">টেস্টার লোড হচ্ছে</string>
+    <string name="cpage_your_runs">আপনার run</string>
+
+    <!-- A crew's own page. -->
+    <string name="cpage_page_title">Crew</string>
+    <string name="cpage_page_failed">এই crew লোড হয়নি</string>
+    <string name="cpage_page_gone_title">আপনি এই crew-তে নেই</string>
+    <string name="cpage_page_gone_body">আপনার অ্যাপ বাদ পড়েছে বা ফেরত পাঠানো হয়েছে, তাই এই crew আর দেখতে পারবেন না।</string>
+    <plurals name="cpage_page_members_button">
+        <item quantity="one">%1$d জন মেম্বার</item>
+        <item quantity="other">%1$d জন মেম্বার</item>
+    </plurals>
+    <string name="cpage_quote">“%1$s”</string>
+
+    <!-- Dialogs on the crew page. -->
+    <string name="cpage_withdraw_title">রিপোর্ট তুলে নেবেন?</string>
+    <string name="cpage_withdraw_body">%1$s আবার আপনার আজ রাতের টেস্ট লিস্টে আসবে।</string>
+    <string name="cpage_withdraw_confirm">তুলে নিন</string>
+    <string name="cpage_takeout_title">%1$s তুলে নেবেন?</string>
+    <string name="cpage_takeout_free">এটা ফ্রিতে বসানো হয়েছিল, তাই কোনো tix ফেরত আসবে না। যেকোনো সময় আবার crew-তে দিতে পারবেন।</string>
+    <plurals name="cpage_takeout_refund">
+        <item quantity="one">আপনার %1$d tix ফেরত আসবে। যেকোনো সময় আবার crew-তে দিতে পারবেন।</item>
+        <item quantity="other">আপনার %1$d tix ফেরত আসবে। যেকোনো সময় আবার crew-তে দিতে পারবেন।</item>
+    </plurals>
+    <string name="cpage_takeout_confirm">তুলে নিন</string>
+    <string name="cpage_takeout_keep">রেখে দিন</string>
+    <string name="cpage_leave_title">%1$s ছেড়ে দেবেন?</string>
+    <string name="cpage_leave_waiting">এখানে আর volunteer হতে পারবেন না।</string>
+    <plurals name="cpage_leave_keep">
+        <item quantity="one">আয় করা %1$d tix আপনারই থাকবে।</item>
+        <item quantity="other">আয় করা %1$d tix আপনারই থাকবে।</item>
+    </plurals>
+    <string name="cpage_leave_running">আজ রাতের tix পাবেন না, আর এখানে আর volunteer হতে পারবেন না।</string>
+    <string name="cpage_leave_confirm">ছেড়ে দিন</string>
+    <string name="cpage_leave_stay">ছাড়ব না</string>
+    <string name="cpage_timer_title">টাইমার স্ক্রিনে রাখবেন?</string>
+    <plurals name="cpage_timer_body">
+        <item quantity="one">প্রতিটা অ্যাপের ওপর সাইন-ইনের তথ্যসহ একটা ছোট টাইমার ভাসে, তাই %1$d সেকেন্ড হলে বুঝতে পারবেন।</item>
+        <item quantity="other">প্রতিটা অ্যাপের ওপর সাইন-ইনের তথ্যসহ একটা ছোট টাইমার ভাসে, তাই %1$d সেকেন্ড হলে বুঝতে পারবেন।</item>
+    </plurals>
+    <string name="cpage_timer_allow">অনুমতি দিন</string>
+    <string name="cpage_usage_title">TestTrack-কে সময় দেখতে দিন</string>
+    <string name="cpage_usage_body">Usage access ছাড়া %1$s কতক্ষণ খোলা ছিল Android জানায় না, তাই ভিজিটটা কাউন্ট হয় না।</string>
+    <string name="cpage_usage_open">সেটিংস খুলুন</string>
+
+    <!-- A tester's profile popup. -->
+    <string name="cpage_profile_report">রিপোর্ট করুন</string>
+    <string name="cpage_profile_block">ব্লক করুন</string>
+    <string name="cpage_profile_unblock">আনব্লক করুন</string>
+    <string name="cpage_profile_you">আপনি</string>
+    <string name="cpage_profile_volunteer">Volunteer</string>
+    <string name="cpage_profile_out_night">%1$d নম্বর রাতে বাদ</string>
+    <string name="cpage_profile_out">Run থেকে বাদ</string>
+    <string name="cpage_profile_missed">%1$d দিন মিস</string>
+    <string name="cpage_profile_since_night">%1$d নম্বর রাত থেকে</string>
+    <string name="cpage_profile_night">রাত %1$d</string>
+
+    <!-- The testers page of a crew. -->
+    <string name="cpage_members_title">%1$s-এর টেস্টার</string>
+    <string name="cpage_testers">টেস্টার</string>
+    <string name="cpage_members">মেম্বার</string>
+    <string name="cpage_volunteers">Volunteer</string>
+    <string name="cpage_cleared_on">তথ্য মোছা হয়েছে %1$s</string>
+    <string name="cpage_cleared">তথ্য মোছা হয়েছে</string>
+    <string name="cpage_members_cleared_body">Crew শেষ হওয়ার 3 দিন পর টেস্টার আর ছবি মুছে ফেলা হয়। রেজাল্ট crew পেজে থেকে যায়।</string>
+    <string name="cpage_back_to">%1$s-এ ফিরুন</string>
+    <string name="cpage_back_to_crew">Crew-তে ফিরুন</string>
+    <string name="cpage_members_refused">এখানে টেস্টার দেখানো হয় না</string>
+    <string name="cpage_members_failed">টেস্টার লোড হয়নি</string>
+    <string name="cpage_summary_every_night">%2$d জনের %1$d জন প্রতি রাতে %3$s খুলেছেন</string>
+    <string name="cpage_summary_every_night_your_app">%2$d জনের %1$d জন প্রতি রাতে আপনার অ্যাপ খুলেছেন</string>
+    <string name="cpage_summary_tonight">%2$d জনের %1$d জন আজ রাতে %3$s খুলেছেন</string>
+    <string name="cpage_summary_tonight_your_app">%2$d জনের %1$d জন আজ রাতে আপনার অ্যাপ খুলেছেন</string>
+    <string name="cpage_note_pictures_until">শেষ 3 রাতের ছবি %1$s পর্যন্ত রাখা হবে। পুরোটা দেখতে ছবিতে ট্যাপ করুন।</string>
+    <string name="cpage_note_pictures">শেষ 3 রাতের ছবি। পুরোটা দেখতে ছবিতে ট্যাপ করুন।</string>
+    <string name="cpage_note_in_and_left">%1$d জন আছেন, %2$d জন চলে গেছেন। %3$d জনকে প্রতিদিন খুলতে থাকতে হবে।</string>
+    <string name="cpage_note_in">%1$d জন আছেন। %2$d জনকে প্রতিদিন খুলতে থাকতে হবে।</string>
+    <string name="cpage_note_volunteer">নামের পাশে হাতের আইকন মানে volunteer। এখানে তাদের কোনো অ্যাপ নেই, তবে Google-এর 12 জনে মেম্বারদের মতোই কাউন্ট হন।</string>
+
+    <!-- The line under a tester's name. -->
+    <string name="cpage_line_taken_out_day">%1$d নম্বর দিনে বাদ</string>
+    <string name="cpage_line_left_run">Run থেকে বাদ</string>
+    <plurals name="cpage_line_all_days">
+        <item quantity="one">%1$d দিন</item>
+        <item quantity="other">সব %1$d দিন</item>
+    </plurals>
+    <plurals name="cpage_line_of_days">
+        <item quantity="one">%2$d দিনের %1$d দিন</item>
+        <item quantity="other">%2$d দিনের %1$d দিন</item>
+    </plurals>
+    <string name="cpage_not_joined">এখনো জয়েন করেননি</string>
+    <string name="cpage_line_reported">রিপোর্ট করেছেন</string>
+    <string name="cpage_line_opened_at_by_hand">আপনারটা খুলেছেন %1$s-এ, ছবি গ্যালারি থেকে</string>
+    <string name="cpage_line_opened_by_hand">আপনারটা খুলেছেন, ছবি গ্যালারি থেকে</string>
+    <string name="cpage_line_opened_at">আপনারটা খুলেছেন %1$s-এ</string>
+    <string name="cpage_line_opened_tonight">আজ রাতে আপনারটা খুলেছেন</string>
+    <string name="cpage_line_waiting_long">ছবি অনেকক্ষণ আটকে আছে</string>
+    <string name="cpage_line_on_its_way">ছবি আসছে</string>
+    <string name="cpage_line_missed_yesterday">গতকাল মিস করেছেন</string>
+    <string name="cpage_line_not_owed">আজ রাতে খুলতে হবে না</string>
+    <string name="cpage_line_not_yet">আজ রাতে এখনো খোলেননি</string>
+    <string name="cpage_line_with_days">%1$s, %2$s</string>
+
+    <!-- A tester's card. -->
+    <string name="cpage_tile_see_who">ইনি কে দেখুন</string>
+    <string name="cpage_tile_their_day">তার দিন %1$d</string>
+    <string name="cpage_tile_remove">%1$s-কে সরান</string>
+    <plurals name="cpage_tile_ring">
+        <item quantity="one">%1$s, %2$d রাত আপনারটা খুলেছেন</item>
+        <item quantity="other">%1$s, %2$d রাত আপনারটা খুলেছেন</item>
+    </plurals>
+
+    <!-- The reader's own app on a running crew. -->
+    <string name="cpage_card_opened_tonight">আজ রাতে %1$d/%2$d জন খুলেছেন</string>
+    <string name="cpage_card_not_installed">এই ফোনে নেই</string>
+    <string name="cpage_card_reports">মেম্বাররা যা লিখেছেন, নতুনটা আগে। কে লিখেছেন তা দেখানো হয় না।</string>
+    <string name="cpage_card_see_testers">কারা টেস্ট করেছেন দেখুন</string>
+    <string name="cpage_card_day">দিন %1$d</string>
+    <string name="cpage_card_keep_counting">কাউন্ট চালু রাখতে %1$d জন</string>
+    <string name="cpage_card_counting_info">কাউন্ট চালু রাখা</string>
+    <string name="cpage_card_google_asks">Google চায় অন্তত %1$s পুরো %2$s আপনার অ্যাপ খুলুক।</string>
+    <plurals name="cpage_count_testers">
+        <item quantity="one">%1$d জন টেস্টার</item>
+        <item quantity="other">%1$d জন টেস্টার</item>
+    </plurals>
+    <plurals name="cpage_card_google_asks_nights">
+        <item quantity="one">%1$d রাত</item>
+        <item quantity="other">%1$d রাত</item>
+    </plurals>
+
+    <!-- The grid of squares, one per tester per night. -->
+    <string name="cpage_grid_tap_face">কে জানতে মুখে ট্যাপ করুন</string>
+    <plurals name="cpage_nights_done">
+        <item quantity="one">%1$d রাত হয়েছে</item>
+        <item quantity="other">%1$d রাত হয়েছে</item>
+    </plurals>
+    <string name="cpage_grid_on_track">Google-এর শর্তে সব ঠিক আছে</string>
+    <plurals name="cpage_grid_short_on">
+        <item quantity="one">%1$s নম্বর রাতে টেস্টার কম</item>
+        <item quantity="other">%1$s নম্বর রাতে টেস্টার কম</item>
+    </plurals>
+    <string name="cpage_key_title">ঘরগুলোর মানে</string>
+    <string name="cpage_key_intro_finished">প্রতিটা ঘর এক রাতে একজন টেস্টার। রাতের নিচের সংখ্যা হলো কতজন খুলেছেন।</string>
+    <string name="cpage_key_intro">প্রতিটা ঘর এক রাতে একজন টেস্টার। রাতের নিচের সংখ্যা হলো কতজনেরটা কাউন্ট হয়েছে। Google চায় %1$d জন।</string>
+    <string name="cpage_square_picture_kept">ছবি রাখা আছে</string>
+    <string name="cpage_square_picture_in">ছবি এসেছে</string>
+    <string name="cpage_square_by_hand">গ্যালারির ছবি</string>
+    <string name="cpage_square_opened">খুলেছেন</string>
+    <string name="cpage_square_on_its_way">আসছে</string>
+    <string name="cpage_square_waiting_long">অনেকক্ষণ আটকে আছে</string>
+    <string name="cpage_square_missed">মিস</string>
+    <string name="cpage_square_not_owed">খুলতে হয়নি</string>
+    <string name="cpage_square_tonight">আজ রাত</string>
+    <string name="cpage_square_after_left">ছেড়ে যাওয়ার পর</string>
+    <string name="cpage_square_to_come">সামনে</string>
+    <string name="cpage_grid_face_volunteer">%1$s, volunteer</string>
+    <string name="cpage_heard_picture">%1$s, রাত %2$d: ছবি এসেছে</string>
+    <string name="cpage_heard_by_hand">%1$s, রাত %2$d: গ্যালারির ছবি</string>
+    <string name="cpage_heard_opened">%1$s, রাত %2$d: খুলেছেন</string>
+    <string name="cpage_heard_on_its_way">%1$s, রাত %2$d: আসছে</string>
+    <string name="cpage_heard_waiting_long">%1$s, রাত %2$d: অনেকক্ষণ আটকে আছে</string>
+    <string name="cpage_heard_missed">%1$s, রাত %2$d: মিস</string>
+    <string name="cpage_heard_not_owed">%1$s, রাত %2$d: খুলতে হয়নি</string>
+    <string name="cpage_heard_tonight">%1$s, রাত %2$d: আজ রাত</string>
+    <string name="cpage_heard_to_come">%1$s, রাত %2$d: সামনে</string>
+    <string name="cpage_heard_not_joined">%1$s, রাত %2$d: এখনো জয়েন করেননি</string>
+
+    <!-- A finished crew. -->
+    <plurals name="cpage_record_finished_with">
+        <item quantity="one">%1$d জন টেস্টার নিয়ে শেষ</item>
+        <item quantity="other">%1$d জন টেস্টার নিয়ে শেষ</item>
+    </plurals>
+    <string name="cpage_record_left_on_day">আপনি %1$d নম্বর দিনে ছেড়ে দিয়েছেন</string>
+    <string name="cpage_record_left">আপনি run ছেড়ে দিয়েছেন</string>
+    <string name="cpage_record_out_day_reason">%1$d নম্বর দিনে বাদ: %2$s</string>
+    <string name="cpage_record_out_team_reason">টিম বাদ দিয়েছে: %1$s</string>
+    <string name="cpage_record_out_team">টিম বাদ দিয়েছে</string>
+    <string name="cpage_record_moved_to">%1$s-এ সরানো হয়েছে</string>
+    <string name="cpage_record_moved_elsewhere">অন্য crew-তে সরানো হয়েছে</string>
+    <string name="cpage_record_crew_cancelled">Crew বাতিল হয়েছে</string>
+    <string name="cpage_record_dates_same_month">%1$s থেকে %2$s</string>
+    <string name="cpage_record_dates">%1$s থেকে %2$s</string>
+    <string name="cpage_record_clear_tonight">আজ রাতে তথ্য মুছে যাবে</string>
+    <plurals name="cpage_record_clear_in">
+        <item quantity="one">%1$d দিন পর তথ্য মুছে যাবে</item>
+        <item quantity="other">%1$d দিন পর তথ্য মুছে যাবে</item>
+    </plurals>
+    <string name="cpage_record_opens_today">আজ খুলবে</string>
+    <plurals name="cpage_record_opens_in">
+        <item quantity="one">খুলবে %1$s, %2$d দিন পর</item>
+        <item quantity="other">খুলবে %1$s, %2$d দিন পর</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_left">
+        <item quantity="one">%1$d রাত, তারপর আপনি ছেড়ে যান</item>
+        <item quantity="other">%1$d রাত, তারপর আপনি ছেড়ে যান</item>
+    </plurals>
+    <plurals name="cpage_record_tested_then_out">
+        <item quantity="one">%1$d রাত, তারপর বাদ</item>
+        <item quantity="other">%1$d রাত, তারপর বাদ</item>
+    </plurals>
+    <string name="cpage_record_every_night">%1$d জন প্রতি রাতে</string>
+    <string name="cpage_record_taken_out">বাদ পড়েছে</string>
+    <string name="cpage_record_every_kept">সব রাত পুরো</string>
+    <string name="cpage_record_kept_of">%2$d রাতের %1$d পুরো</string>
+    <plurals name="cpage_night_count_kept">
+        <item quantity="one">%1$d পুরো</item>
+        <item quantity="other">%1$d পুরো</item>
+    </plurals>
+    <plurals name="cpage_night_count_short">
+        <item quantity="one">%1$d আংশিক</item>
+        <item quantity="other">%1$d আংশিক</item>
+    </plurals>
+    <plurals name="cpage_night_count_missed">
+        <item quantity="one">%1$d মিস</item>
+        <item quantity="other">%1$d মিস</item>
+    </plurals>
+    <plurals name="cpage_night_count_let_off">
+        <item quantity="one">%1$d মাফ</item>
+        <item quantity="other">%1$d মাফ</item>
+    </plurals>
+    <plurals name="cpage_night_count_reported">
+        <item quantity="one">%1$d রিপোর্ট</item>
+        <item quantity="other">%1$d রিপোর্ট</item>
+    </plurals>
+    <string name="cpage_night_after_out">বাদ পড়ার পর</string>
+    <string name="cpage_night_after_left">আপনি ছাড়ার পর</string>
+    <string name="cpage_night_not_in">আপনার run-এ ছিল না</string>
+    <string name="cpage_night_said_kept">রাত %1$d পুরো</string>
+    <string name="cpage_night_said_short">রাত %1$d আংশিক</string>
+    <string name="cpage_night_said_missed">রাত %1$d মিস</string>
+    <string name="cpage_night_said_let_off">রাত %1$d মাফ</string>
+    <string name="cpage_night_said_reported">রাত %1$d রিপোর্ট করা</string>
+    <string name="cpage_night_said_after_left">রাত %1$d, আপনি ছাড়ার পর</string>
+    <string name="cpage_night_said_not_in">রাত %1$d আপনার run-এ ছিল না</string>
+    <string name="cpage_record_you_left">আপনি ছেড়ে দিয়েছেন</string>
+    <string name="cpage_record_moved_on_day">%1$d নম্বর দিনে সরানো</string>
+    <string name="cpage_record_moved">সরানো হয়েছে</string>
+    <string name="cpage_record_cancelled">বাতিল হয়েছে</string>
+    <string name="cpage_record_perfect_title">পারফেক্ট run</string>
+    <string name="cpage_record_perfect_hint">প্রতিটা রাত পুরো করেছেন।</string>
+    <plurals name="cpage_record_claim">
+        <item quantity="one">%1$d tix নিন</item>
+        <item quantity="other">%1$d tix নিন</item>
+    </plurals>
+    <string name="cpage_record_prod_title">Production access পেয়েছেন?</string>
+    <string name="cpage_record_prod_hint">Apply করার পর Google উত্তর দিলে জানান।</string>
+    <plurals name="cpage_record_reward">
+        <item quantity="one">+%1$d tix</item>
+        <item quantity="other">+%1$d tix</item>
+    </plurals>
+    <string name="cpage_record_yes">হ্যাঁ</string>
+    <string name="cpage_record_no">না</string>
+    <string name="cpage_record_open_crew">%1$s খুলুন</string>
+    <string name="cpage_record_seat_moved">আপনার সিটও সাথে সরেছে, তাই tix দুবার কাটেনি।</string>
+    <plurals name="cpage_record_tix_back">
+        <item quantity="one">আপনার %1$d tix ফেরত এসেছে।</item>
+        <item quantity="other">আপনার %1$d tix ফেরত এসেছে।</item>
+    </plurals>
+    <plurals name="cpage_record_cleared_after">
+        <item quantity="one">Crew শেষ হওয়ার %1$d দিন পর রাতগুলো, টেস্টার আর ছবি মুছে ফেলা হয়। রেজাল্ট আর অ্যাপের লিস্ট থেকে যায়।</item>
+        <item quantity="other">Crew শেষ হওয়ার %1$d দিন পর রাতগুলো, টেস্টার আর ছবি মুছে ফেলা হয়। রেজাল্ট আর অ্যাপের লিস্ট থেকে যায়।</item>
+    </plurals>
+    <string name="cpage_record_cleared_after_some">Crew শেষ হওয়ার কয়েক দিন পর রাতগুলো, টেস্টার আর ছবি মুছে ফেলা হয়। রেজাল্ট আর অ্যাপের লিস্ট থেকে যায়।</string>
+    <string name="cpage_record_new_crew">নতুন crew-তে দিন</string>
+    <plurals name="cpage_record_claimed">
+        <item quantity="one">%1$d tix নেওয়া হয়েছে</item>
+        <item quantity="other">%1$d tix নেওয়া হয়েছে</item>
+    </plurals>
+    <string name="cpage_record_prod_yes">Production access পেয়েছেন</string>
+    <string name="cpage_record_prod_no">এখনো production access পাননি</string>
+    <string name="cpage_record_prod_missed">উত্তর দেননি</string>
+
+    <!-- Uninstall all, on a finished crew. -->
+    <plurals name="cpage_uninstall_on_phone">
+        <item quantity="one">এই ফোনে %1$dটা অ্যাপ</item>
+        <item quantity="other">এই ফোনে %1$dটা অ্যাপ</item>
+    </plurals>
+    <string name="cpage_uninstall_all">সব আনইনস্টল (%1$d)</string>
+    <string name="cpage_uninstall_asks">প্রতিটার আগে Android জিজ্ঞেস করবে</string>
+    <string name="cpage_uninstall_removing">অ্যাপ সরানো হচ্ছে</string>
+    <string name="cpage_uninstall_progress">%2$dটার %1$dটা সরানো হয়েছে</string>
+    <string name="cpage_uninstall_stop">থামান</string>
+    <string name="cpage_uninstall_kept">আপনি %1$s রেখে দিয়েছেন</string>
+    <string name="cpage_uninstall_kept_this">আপনি এই অ্যাপ রেখে দিয়েছেন</string>
+    <string name="cpage_uninstall_next">পরের অ্যাপ</string>
+    <string name="cpage_uninstall_partial">%1$dটা সরানো, %2$dটা রয়ে গেছে</string>
+    <string name="cpage_uninstall_partial_line">কয়েকটা রেখেছেন, বা থামিয়েছেন</string>
+    <string name="cpage_uninstall_rest">বাকিগুলো আনইনস্টল (%1$d)</string>
+    <plurals name="cpage_uninstall_all_removed">
+        <item quantity="one">%1$dটা অ্যাপ সরানো হয়েছে</item>
+        <item quantity="other">সব %1$dটা অ্যাপ সরানো হয়েছে</item>
+    </plurals>
+    <string name="cpage_uninstall_nothing_left">%1$s-এর কোনো অ্যাপ এই ফোনে আর নেই।</string>
+    <string name="cpage_uninstall_nothing_left_this">এই crew-এর কোনো অ্যাপ এই ফোনে আর নেই।</string>
+    <string name="cpage_uninstall_none_title">এই ফোনে আর কিছু নেই</string>
+    <string name="cpage_uninstall_none_line">এই crew-এর সব অ্যাপ আগেই সরানো হয়ে গেছে।</string>
+    <plurals name="cpage_uninstall_locked">
+        <item quantity="one">পুরো crew শেষ হওয়ার %1$d দিন পর খুলবে। ততদিন অ্যাপগুলো ফোনে রাখুন।</item>
+        <item quantity="other">পুরো crew শেষ হওয়ার %1$d দিন পর খুলবে। ততদিন অ্যাপগুলো ফোনে রাখুন।</item>
+    </plurals>
+    <string name="cpage_uninstall_why_locked">কেন লক করা</string>
+    <string name="cpage_uninstall_gone_heading">আগেই সরানো, কাউন্টে নেই</string>
+    <string name="cpage_uninstall_row_asking">Android জিজ্ঞেস করছে</string>
+    <string name="cpage_uninstall_row_removed">সরানো হয়েছে</string>
+    <string name="cpage_uninstall_row_kept">আপনি রেখেছেন</string>
+    <string name="cpage_uninstall_row_left">Crew ছেড়ে গেছে</string>
+    <string name="cpage_uninstall_row_button">আনইনস্টল</string>
+</resources>

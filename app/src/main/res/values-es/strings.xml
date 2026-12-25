@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TestTrack</string>
+    <!-- The testing control over the app being tested. -->
+    <string name="dock_wait">Espera</string>
+    <string name="dock_open_it">Abrirla</string>
+    <string name="dock_next">Siguiente app</string>
+    <string name="dock_finish">Terminar</string>
+    <string name="dock_back">Volver a TestTrack</string>
+    <string name="dock_play">Reanudar</string>
+    <string name="dock_pause">Pausar</string>
+    <string name="dock_cancel_run">Cancelar recorrido</string>
+    <string name="dock_counted">Ya cuenta</string>
+    <string name="dock_has_sign_in">Pide iniciar sesión</string>
+    <string name="dock_make_smaller">Achicar</string>
+    <string name="dock_away">Saliste</string>
+    <string name="dock_come_back">Vuelve</string>
+    <string name="dock_come_back_to">Vuelve a %1$s</string>
+    <plurals name="crew_missing_installs">
+        <item quantity="one">Falta %1$d app en tu teléfono</item>
+        <item quantity="many">Faltan %1$d apps en tu teléfono</item>
+        <item quantity="other">Faltan %1$d apps en tu teléfono</item>
+    </plurals>
+    <string name="crew_install">Instalar</string>
+    <string name="crew_show_all">Ver las %1$d</string>
+    <string name="crew_show_fewer">Ver menos</string>
+    <string name="crew_install_to_open_all">Instala %1$d para abrir todas</string>
+    <plurals name="crew_open_all_locked">
+        <item quantity="one">Instálala para usar Abrir todas. ¿No se instala? Repórtala.</item>
+        <item quantity="many">Instálalas para usar Abrir todas. ¿Alguna no se instala? Repórtala.</item>
+        <item quantity="other">Instálalas para usar Abrir todas. ¿Alguna no se instala? Repórtala.</item>
+    </plurals>
+    <plurals name="crew_open_all_locked_volunteer">
+        <item quantity="one">Instálala para usar Abrir todas. Las demás apps se pueden abrir una por una.</item>
+        <item quantity="many">Instálalas para usar Abrir todas. Las demás apps se pueden abrir una por una.</item>
+        <item quantity="other">Instálalas para usar Abrir todas. Las demás apps se pueden abrir una por una.</item>
+    </plurals>
+    <string name="crew_install_these">Instala estas</string>
+    <string name="crew_not_installed">Sin instalar: %1$d</string>
+    <string name="crew_install_from_play">Por instalar desde Play: %1$d</string>
+    <string name="volunteer_load_failed">No cargaron los equipos</string>
+    <string name="volunteer_load_failed_body">Revisa tu conexión e intenta de nuevo</string>
+    <string name="volunteer_retry">Reintentar</string>
+    <string name="volunteer_none_body">Ningún equipo tiene un lugar libre ahora. Vuelve más tarde.</string>
+</resources>

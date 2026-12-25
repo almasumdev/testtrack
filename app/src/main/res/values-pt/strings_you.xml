@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used by more than one screen here. -->
+    <string name="you_action_sign_in">Entrar</string>
+    <string name="you_action_sign_out">Sair da conta</string>
+    <string name="you_action_not_now">Agora não</string>
+    <string name="you_action_send_feedback">Enviar feedback</string>
+    <string name="you_edit_profile">Editar perfil</string>
+    <string name="you_rating_question">Curtindo o TestTrack?</string>
+    <string name="you_invite_title">Convidar um dev</string>
+
+    <!-- Bottom bar. -->
+    <string name="you_tab_crew">Equipe</string>
+    <string name="you_tab_apps">Meus apps</string>
+    <string name="you_tab_you">Você</string>
+    <plurals name="you_tab_to_do">
+        <item quantity="one">%1$s, %2$d pendência</item>
+        <item quantity="many">%1$s, %2$d pendências</item>
+        <item quantity="other">%1$s, %2$d pendências</item>
+    </plurals>
+    <string name="you_back_again_to_leave">Toque em voltar de novo para sair do TestTrack.</string>
+
+    <!-- The Add button and its menu. -->
+    <string name="you_add_menu_title">Adicionar</string>
+    <string name="you_add_menu_open">Abrir o menu Adicionar</string>
+    <string name="you_add_menu_close">Fechar o menu Adicionar</string>
+    <string name="you_add_feedback">Feedback</string>
+    <string name="you_add_app">Novo app</string>
+    <string name="you_add_take_seat">Pegar vaga</string>
+    <string name="you_add_feedback_description">Pedir feedback</string>
+    <string name="you_add_app_description">Adicionar um app</string>
+    <string name="you_add_take_seat_description">Pegar uma vaga</string>
+
+    <!-- Header over every tab. -->
+    <string name="you_badge_sign_in">Entrar no TestTrack</string>
+    <string name="you_badge_robot">Robô do TestTrack</string>
+    <string name="you_badge_level">Nível %1$d, %2$d de %3$d de experiência</string>
+    <string name="you_hud_level">Nível %1$d</string>
+    <string name="you_hud_filling">%1$s está enchendo</string>
+    <string name="you_hud_exp_to_level">%1$d XP para o nível %2$d</string>
+    <string name="you_hud_exp">%1$d XP</string>
+    <string name="you_hud_signed_in">Conta conectada</string>
+    <plurals name="you_hud_seats_taken">
+        <item quantity="one">%1$d de %2$d vaga ocupada</item>
+        <item quantity="many">%1$d de %2$d vagas ocupadas</item>
+        <item quantity="other">%1$d de %2$d vagas ocupadas</item>
+    </plurals>
+    <string name="you_hud_open_you">Abrir sua página</string>
+    <plurals name="you_hud_tix">
+        <item quantity="one">%1$s tix</item>
+        <item quantity="many">%1$s tix</item>
+        <item quantity="other">%1$s tix</item>
+    </plurals>
+    <string name="you_hud_tix_loading">Carregando saldo de tix</string>
+
+    <!-- The You page. -->
+    <string name="you_record_heading">Seu desempenho</string>
+    <string name="you_record_failed">Seu desempenho não carregou</string>
+    <string name="you_signed_out_title">Entre para ver seu perfil</string>
+    <string name="you_signed_out_body">Seus pontos, sua posição no ranking e cada app que você abriu, tudo guardado para você.</string>
+    <string name="you_sign_out_title">Sair da conta?</string>
+    <string name="you_sign_out_body">Suas equipes, feedbacks e tix continuam na sua conta.</string>
+    <string name="you_member_since">Desde %1$s</string>
+    <string name="you_local_time">Horário de %1$s</string>
+
+    <!-- The figures. -->
+    <string name="you_record_new">Novo</string>
+    <string name="you_record_rank">Posição</string>
+    <string name="you_record_not_ranked">Sem posição ainda</string>
+    <string name="you_record_ranks_later">O ranking volta em uma próxima atualização.</string>
+    <string name="you_record_points">Pontos</string>
+    <plurals name="you_record_apps_opened">
+        <item quantity="one">App aberto</item>
+        <item quantity="many">Apps abertos</item>
+        <item quantity="other">Apps abertos</item>
+    </plurals>
+    <plurals name="you_record_reviews_accepted">
+        <item quantity="one">Feedback aceito</item>
+        <item quantity="many">Feedbacks aceitos</item>
+        <item quantity="other">Feedbacks aceitos</item>
+    </plurals>
+    <plurals name="you_record_crews_running">
+        <item quantity="one">Equipe ativa</item>
+        <item quantity="many">Equipes ativas</item>
+        <item quantity="other">Equipes ativas</item>
+    </plurals>
+    <string name="you_record_apps_opened_loading">Apps abertos</string>
+    <string name="you_record_reviews_accepted_loading">Feedbacks aceitos</string>
+    <string name="you_record_crews_running_loading">Equipes ativas</string>
+    <string name="you_record_apps_a_night">Apps por dia</string>
+    <string name="you_record_empty">Abra os apps da sua equipe ou tenha um feedback aceito no Circle, e a contagem começa.</string>
+    <string name="you_record_loading">Carregando seu desempenho</string>
+
+    <!-- Edit profile. -->
+    <string name="you_edit_name">Nome</string>
+    <string name="you_edit_name_example">Rafael</string>
+    <string name="you_edit_name_only_spaces">Só tem espaços.</string>
+    <string name="you_edit_name_hint">Aparece para todos. Qualquer nome vale.</string>
+    <string name="you_edit_save">Salvar</string>
+    <string name="you_edit_saving">Salvando</string>
+    <string name="you_edit_saving_photo">Salvando foto</string>
+    <string name="you_edit_change_photo">Trocar foto</string>
+    <string name="you_edit_add_photo">Adicionar foto</string>
+    <string name="you_edit_from_gallery">Da sua galeria</string>
+    <string name="you_edit_unreachable">Não deu para acessar o TestTrack. Verifique sua conexão.</string>
+
+    <!-- Settings. -->
+    <string name="you_settings_testing">Testes</string>
+    <string name="you_settings_appearance">Aparência</string>
+    <string name="you_settings_support">Suporte</string>
+    <string name="you_settings_account">Conta</string>
+    <string name="you_theme_title">Tema</string>
+    <string name="you_theme_system">Sistema</string>
+    <string name="you_theme_light">Claro</string>
+    <string name="you_theme_dark">Escuro</string>
+    <string name="you_language_title">Idioma</string>
+    <string name="you_language_phone">Idioma do celular</string>
+    <string name="you_group_title">Grupo de testadores</string>
+    <string name="you_group_joined_line">Os donos podem adicionar você</string>
+    <string name="you_group_join_line">Entre para poderem adicionar você</string>
+    <string name="you_group_joined">No grupo</string>
+    <string name="you_group_join">Entrar</string>
+    <string name="you_notifications_title">Notificações</string>
+    <string name="you_notifications_on_line">Novidades da equipe e lembretes</string>
+    <string name="you_notifications_off_line">Sem novidades nem lembretes</string>
+    <string name="you_notifications_on">Ativadas</string>
+    <string name="you_notifications_turn_on">Ativar</string>
+    <string name="you_about_row_title">Sobre o TestTrack</string>
+    <string name="you_about_row_line">Quem fez, e mais apps</string>
+    <string name="you_rate_row_line">Dê 5 estrelas no Google Play</string>
+    <string name="you_rate_row_stars">Dê [b]★★★★★[/b] no Google Play</string>
+    <string name="you_invite_row_share">Compartilhe com outros devs</string>
+    <string name="you_feedback_row_line">Algo quebrado ou faltando</string>
+    <string name="you_account_edit_line">Seu nome e sua foto</string>
+    <string name="you_account_blocked">Membros bloqueados</string>
+    <string name="you_account_blocked_line">Quem você ocultou nos chats de equipe</string>
+    <string name="you_account_delete">Pedir exclusão da conta</string>
+    <string name="you_account_delete_line">O que é removido e o que fica</string>
+
+    <!-- App update row. -->
+    <string name="you_update_version">Versão %1$s</string>
+    <string name="you_update_available">Atualização disponível</string>
+    <string name="you_update_new_tag">Nova</string>
+    <string name="you_update_ready">Pronta para baixar</string>
+    <string name="you_update_downloading">Baixando</string>
+    <string name="you_update_restart_to_finish">Reinicie para concluir</string>
+    <string name="you_update_action">Atualizar</string>
+    <string name="you_update_restart">Reiniciar</string>
+
+    <!-- About page. -->
+    <string name="you_about_title">Sobre</string>
+    <string name="you_about_line">Devs abrem os apps uns dos outros por catorze dias para passar pelo teste fechado do Play e trocam feedback de verdade por tix.</string>
+    <string name="you_about_maker_role">Desenvolvedor de apps mobile na EazyVerse Studio</string>
+    <string name="you_about_studio_pitch">Criamos apps mobile, para Android e iOS. O TestTrack é um dos nossos, e há outros no Google Play. Se você tem uma ideia, conte para a gente.</string>
+    <string name="you_about_start_project">Começar um projeto</string>
+    <string name="you_about_more_apps">Mais apps no Google Play</string>
+    <string name="you_about_privacy">Privacidade</string>
+    <string name="you_about_terms">Termos</string>
+
+    <!-- Community block. -->
+    <string name="you_community_title">Entre na comunidade</string>
+    <string name="you_community_whatsapp_group">Grupo do WhatsApp</string>
+    <string name="you_community_whatsapp_channel">Canal do WhatsApp</string>
+    <string name="you_community_website">Site</string>
+    <string name="you_community_facebook_group">Grupo do Facebook</string>
+    <string name="you_community_line_ask_code">Tire dúvidas com outros membros ou leia o código.</string>
+
+    <!-- Asking for a rating. -->
+    <string name="you_rating_body">Avalie no Google Play.</string>
+    <string name="you_rating_never">Não perguntar de novo</string>
+    <string name="you_feedback_title">Conte o que pode melhorar</string>
+    <string name="you_feedback_body">Lemos todas as mensagens.</string>
+    <string name="you_mail_chooser">Enviar com</string>
+
+    <!-- What a member shares. -->
+    <string name="you_invite_text_reward">Uso o TestTrack para fazer testes fechados do Google Play com outros devs. Entre pelo meu link e você ganha %1$s quando sua primeira equipe terminar: %2$s</string>
+    <string name="you_invite_text_plain">Uso o TestTrack para fazer testes fechados do Google Play com outros devs. Baixe aqui: %1$s</string>
+    <string name="you_invite_link_failed">Seu link de convite não carregou. Tente de novo.</string>
+
+    <!-- How invites pay. -->
+    <string name="you_invite_row_line">Vocês dois ganham %1$s</string>
+    <string name="you_invite_term_share">Compartilhe seu link com um desenvolvedor que ainda não usa o TestTrack.</string>
+    <plurals name="you_invite_term_join">
+        <item quantity="one">A pessoa se cadastra em um celular novo e entra na primeira equipe em até %1$d dia.</item>
+        <item quantity="many">A pessoa se cadastra em um celular novo e entra na primeira equipe em até %1$d dias.</item>
+        <item quantity="other">A pessoa se cadastra em um celular novo e entra na primeira equipe em até %1$d dias.</item>
+    </plurals>
+    <string name="you_invite_term_pay">Quando essa equipe terminar com o app dela ainda na rodada, vocês dois ganham %1$s.</string>
+
+    <!-- Invites page. -->
+    <string name="you_invites_failed">Seus convites não carregaram</string>
+    <string name="you_invites_share">Compartilhar meu link</string>
+    <string name="you_invites_people">Quem você convidou</string>
+    <string name="you_invites_loading">Carregando seus convites</string>
+    <string name="you_invites_empty_title">Ninguém ainda</string>
+    <string name="you_invites_empty_body">Quando um desenvolvedor se cadastrar pelo seu link, ele aparece aqui.</string>
+    <string name="you_invites_newest">Mostrando os 50 mais recentes.</string>
+    <string name="you_invites_terms">Como o convite paga</string>
+    <string name="you_invites_earned">Ganho com convites</string>
+    <string name="you_invites_invited">Convidados</string>
+    <string name="you_invites_deleted_account">Conta excluída</string>
+    <string name="you_invites_no_name">Um desenvolvedor</string>
+
+    <!-- Where each invite stands. -->
+    <string name="you_invited_waiting">[b]Aguardando equipe[/b]</string>
+    <string name="you_invited_waiting_last_day">[b]Aguardando equipe[/b], último dia</string>
+    <plurals name="you_invited_waiting_days">
+        <item quantity="one">[b]Aguardando equipe[/b], resta %1$d dia</item>
+        <item quantity="many">[b]Aguardando equipe[/b], restam %1$d dias</item>
+        <item quantity="other">[b]Aguardando equipe[/b], restam %1$d dias</item>
+    </plurals>
+    <string name="you_invited_in_crew">[b]Em uma equipe[/b]</string>
+    <string name="you_invited_in_crew_day">[b]Em uma equipe[/b], dia %1$d de %2$d</string>
+    <string name="you_invited_paid">[b]Pago[/b]. Você ganhou %1$s</string>
+    <string name="you_invited_them_only">[b]Só a outra pessoa ganhou tix[/b]</string>
+    <string name="you_invited_not_finished">[b]A equipe não terminou[/b]</string>
+    <plurals name="you_invited_expired">
+        <item quantity="one">[b]Expirou[/b]. Sem equipe em %1$d dia</item>
+        <item quantity="many">[b]Expirou[/b]. Sem equipe em %1$d dias</item>
+        <item quantity="other">[b]Expirou[/b]. Sem equipe em %1$d dias</item>
+    </plurals>
+    <string name="you_invited_not_counted">[b]Não contou[/b]. Nenhum tix foi pago</string>
+    <string name="you_invited_gone">[b]Saiu do TestTrack[/b]</string>
+    <string name="you_invited_other">[b]Entrou pelo seu link[/b]</string>
+
+    <!-- Ranks. -->
+    <string name="you_ranks_standings">Classificação</string>
+    <string name="you_ranks_top">Top %1$d</string>
+    <string name="you_ranks_you">Você</string>
+    <string name="you_ranks_not_on_board">Ainda fora do ranking</string>
+    <string name="you_ranks_jump">Ir</string>
+    <string name="you_ranks_points_unit">pts</string>
+    <plurals name="you_ranks_apps_opened">
+        <item quantity="one">%1$d app aberto</item>
+        <item quantity="many">%1$d apps abertos</item>
+        <item quantity="other">%1$d apps abertos</item>
+    </plurals>
+    <string name="you_ranks_work_both">%1$s, %2$s</string>
+    <string name="you_ranks_failed">O ranking não carregou</string>
+    <string name="you_ranks_empty_title">Ninguém começou ainda</string>
+    <string name="you_ranks_empty_body">Abra os apps da sua equipe ou tenha um feedback aceito no Circle, e o primeiro lugar é seu.</string>
+    <string name="you_ranks_loading">Carregando o ranking</string>
+
+    <!-- Parts used on many screens. -->
+    <string name="you_offline_body">Verifique sua conexão e tente de novo.</string>
+    <string name="you_dialog_warning">"Aviso: "</string>
+    <string name="you_dropdown_choose">Escolha uma opção</string>
+    <string name="you_more_about">Saiba mais</string>
+    <string name="you_password_show">Mostrar senha</string>
+    <string name="you_password_hide">Ocultar senha</string>
+    <plurals name="you_segment_waiting">
+        <item quantity="one">%1$d esperando</item>
+        <item quantity="many">%1$d esperando</item>
+        <item quantity="other">%1$d esperando</item>
+    </plurals>
+    <string name="you_segment_new_chat">conversa nova</string>
+    <string name="you_ticket_yours">Seu</string>
+    <plurals name="you_kit_stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="many">%1$d estrelas</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="intro_brand">TestTrack</string>
+    <string name="intro_skip">Lewati</string>
+    <string name="intro_next">Lanjut</string>
+    <string name="intro_start">Jelajahi TestTrack</string>
+    <string name="intro_sign_in">Sudah punya akun? Login</string>
+    <string name="intro_page">Halaman %1$d dari %2$d</string>
+    <string name="intro_together_label">TESTER UNTUK APLIKASI KAMU</string>
+    <string name="intro_together_title">Dapat 12 tester, gratis</string>
+    <string name="intro_together_body">Google Play mewajibkan developer baru punya 12 tester selama 14 hari. Di sini kamu test aplikasi developer lain, dan mereka test aplikasi kamu. Tanpa uang.</string>
+    <string name="intro_feedback_label">FEEDBACK</string>
+    <string name="intro_feedback_title">Feedback pengguna asli, gratis</string>
+    <string name="intro_feedback_body">Orang sungguhan memakai aplikasi kamu dan memberi feedback di Google Play, sesuai yang kamu tanyakan. Bayarnya pakai tix, bukan uang.</string>
+    <string name="intro_progress_label">14 HARI DALAM CREW</string>
+    <string name="intro_progress_title">Beberapa menit sehari, tanpa biaya</string>
+    <string name="intro_progress_body">Crew kamu yang berisi 15 developer saling membuka aplikasi setiap hari selama 14 hari.</string>
+    <string name="intro_share_label">TAMBAH APLIKASI</string>
+    <string name="intro_share_title">Cukup satu link</string>
+    <string name="intro_share_body">Tempel link Play atau nama paketnya, lalu gabung crew atau minta feedback.</string>
+    <string name="intro_explore_label">TANPA AKUN</string>
+    <string name="intro_explore_title">Lihat-lihat dulu</string>
+    <string name="intro_explore_body">Lihat cara kerja crew dan feedback. Tidak perlu akun dan tidak perlu bayar.</string>
+</resources>

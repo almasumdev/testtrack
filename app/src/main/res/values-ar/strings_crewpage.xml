@@ -43,7 +43,7 @@
     <string name="cpage_not_now">ليس الآن</string>
     <string name="cpage_feedback_use_saved">لقطة محفوظة</string>
     <string name="cpage_feedback_step_start">اضغط على «بدء» واسمح بمشاركة الشاشة.</string>
-    <string name="cpage_feedback_step_write">في Google Play، اضغط على زر إرسال الملاحظات الخاصة إلى المطوّر واكتبها.</string>
+    <string name="cpage_feedback_step_write">في Google Play، ضمن الملاحظات الخاصة إلى المطوّر، اضغط على «كتابة ملاحظات وآراء».</string>
     <string name="cpage_feedback_step_camera">قبل الإرسال، اضغط على زر الكاميرا المستدير.</string>
     <string name="cpage_feedback_hide">عدم العرض مرة أخرى</string>
     <string name="cpage_send">إرسال</string>

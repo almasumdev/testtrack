@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Push notifications from the server. Keys start with srv_push_.
+     A name ending _title is a notification title: keep it under about 45 characters.
+     A name ending _body is the notification's text. -->
+<resources>
+
+    <!-- Under a notification heading that counts the messages: who wrote the newest, then its words. -->
+    <string name="srv_push_chat_named_line">%1$s: %2$s</string>
+
+    <!-- ===== Crew chat. ===== -->
+    <string name="srv_push_chat_warning_title">Catatan tentang chat crew</string>
+    <string name="srv_push_chat_warning_body">Salah satu pesan kamu di %1$s melanggar aturan chat. Ikuti aturannya, atau pesan kamu bisa dihentikan.</string>
+    <!-- %1$s is who wrote, %2$s the crew. -->
+    <string name="srv_push_chat_mention_title">%1$s mention kamu di %2$s</string>
+    <string name="srv_push_chat_mention_title_developer">Seorang developer mention kamu di %1$s</string>
+    <string name="srv_push_chat_mention_title_deleted">Akun terhapus mention kamu di %1$s</string>
+    <string name="srv_push_chat_picture_body">%1$s mengirim gambar</string>
+    <string name="srv_push_chat_picture_body_developer">Seorang developer mengirim gambar</string>
+    <string name="srv_push_chat_picture_body_deleted">Akun terhapus mengirim gambar</string>
+    <plurals name="srv_push_chat_many_picture_body">
+        <item quantity="other">%1$d pesan baru. %2$s mengirim gambar</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_developer">
+        <item quantity="other">%1$d pesan baru. Seorang developer mengirim gambar</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_picture_body_deleted">
+        <item quantity="other">%1$d pesan baru. Akun terhapus mengirim gambar</item>
+    </plurals>
+    <!-- %1$d is how many messages, %2$s who wrote the newest, %3$s its words. -->
+    <plurals name="srv_push_chat_many_body">
+        <item quantity="other">%1$d pesan baru. %2$s: %3$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_developer">
+        <item quantity="other">%1$d pesan baru. Seorang developer: %2$s</item>
+    </plurals>
+    <plurals name="srv_push_chat_many_body_deleted">
+        <item quantity="other">%1$d pesan baru. Akun terhapus: %2$s</item>
+    </plurals>
+
+    <!-- ===== The team took down or put back an app or a request. ===== -->
+    <string name="srv_push_relisted_title">%1$s tampil lagi di feed</string>
+    <string name="srv_push_relisted_body">Tim TestTrack menampilkannya lagi. Tester bisa mengambilnya lagi.</string>
+    <string name="srv_push_app_taken_off_title">%1$s dihapus dari TestTrack</string>
+    <string name="srv_push_app_taken_off_body">Tim menghapusnya dari Aplikasiku.</string>
+    <plurals name="srv_push_app_taken_off_refunded_body">
+        <item quantity="other">Tim menghapusnya dari Aplikasiku. %1$d tix kembali.</item>
+    </plurals>
+    <string name="srv_push_app_back_title">%1$s kembali di Aplikasiku</string>
+    <string name="srv_push_app_back_body">Tim mengembalikannya.</string>
+    <string name="srv_push_app_removed_title">%1$s dihapus dari Aplikasiku</string>
+    <string name="srv_push_app_removed_body">Tim menghapusnya permanen.</string>
+    <string name="srv_push_request_down_title">Permintaan untuk %1$s diturunkan</string>
+    <string name="srv_push_request_down_body">Tim menghapusnya dari Circle.</string>
+    <plurals name="srv_push_request_down_refunded_body">
+        <item quantity="other">Tim menghapusnya dari Circle. %1$d tix yang belum terpakai kembali.</item>
+    </plurals>
+    <string name="srv_push_request_back_title">Permintaan untuk %1$s kembali</string>
+    <string name="srv_push_request_back_body">Tim mengembalikannya. Statusnya tetap ditutup.</string>
+    <string name="srv_push_request_removed_title">Permintaan untuk %1$s dihapus</string>
+    <string name="srv_push_request_removed_body">Tim menghapusnya permanen.</string>
+    <plurals name="srv_push_request_removed_refunded_body">
+        <item quantity="other">Tim menghapusnya permanen. %1$d tix yang belum terpakai kembali.</item>
+    </plurals>
+
+    <!-- ===== The team changed a crew or a seat. ===== -->
+    <string name="srv_push_crew_cancelled_title">%1$s dibatalkan</string>
+    <string name="srv_push_crew_cancelled_body">Tim menghentikannya, jadi aplikasi kamu keluar.</string>
+    <plurals name="srv_push_crew_cancelled_refunded_body">
+        <item quantity="other">Tim menghentikannya, jadi aplikasi kamu keluar. %1$d tix biaya gabung sudah kembali.</item>
+    </plurals>
+    <string name="srv_push_extended_title">%1$s diperpanjang</string>
+    <!-- %1$s is the crew, %2$d how many nights more, %3$d the last night's number. -->
+    <plurals name="srv_push_extended_body">
+        <item quantity="other">%1$s tambah %2$d hari. Sekarang berakhir di hari ke-%3$d.</item>
+    </plurals>
+    <string name="srv_push_seat_in_title">%1$s masuk %2$s</string>
+    <string name="srv_push_placed_free_body">Tim TestTrack yang memasukkannya. Gratis untuk kamu.</string>
+    <plurals name="srv_push_placed_charged_body">
+        <item quantity="other">Tim TestTrack yang memasukkannya. Biayanya sama dengan gabung crew, %1$d tix.</item>
+    </plurals>
+    <string name="srv_push_placed_free_running_body">Tim TestTrack yang memasukkannya. Gratis. Test sudah jalan: hari pertama kamu hari ke-%1$d dari %2$d, mulai tengah malam waktu kamu. Install aplikasi lain sebelum itu.</string>
+    <plurals name="srv_push_placed_charged_running_body">
+        <item quantity="other">Tim TestTrack yang memasukkannya. Biayanya %1$d tix. Test sudah jalan: hari pertama kamu hari ke-%2$d dari %3$d, mulai tengah malam waktu kamu. Install aplikasi lain sebelum itu.</item>
+    </plurals>
+    <string name="srv_push_moved_title">%1$s dipindah ke %2$s</string>
+    <string name="srv_push_moved_same_body">Tim TestTrack memindahkannya dari %1$s. Yang lain tidak berubah.</string>
+    <string name="srv_push_moved_running_body">Tim TestTrack memindahkannya dari %1$s. Test sudah jalan: hari pertama kamu hari ke-%2$d dari %3$d, mulai tengah malam waktu kamu. Install aplikasi lain sebelum itu.</string>
+    <string name="srv_push_moved_kept_running_body">Tim TestTrack memindahkannya dari %1$s, riwayat harinya di sana tetap ada. Test sudah jalan: hari pertama kamu hari ke-%2$d dari %3$d, mulai tengah malam waktu kamu. Install aplikasi lain sebelum itu.</string>
+    <string name="srv_push_moved_kept_restarts_body">Tim TestTrack memindahkannya dari %1$s, riwayat harinya di sana tetap ada. Di crew ini test dimulai dari awal.</string>
+    <string name="srv_push_joined_title">%1$s bergabung ke %2$s</string>
+    <string name="srv_push_joined_body">Tim TestTrack menambahkannya ke test. Install hari ini: kamu membukanya mulai hari ke-%1$d, waktu kamu.</string>
+    <string name="srv_push_volunteer_out_title">Kamu keluar dari %1$s</string>
+    <string name="srv_push_volunteer_removed_body">Tim TestTrack mengeluarkan kamu dari crew. %1$s Hari yang sudah kamu selesaikan tetap dibayar.</string>
+    <string name="srv_push_volunteer_removed_team_body">Tim TestTrack mengeluarkan kamu dari crew. Ini keputusan tim. Hari yang sudah kamu selesaikan tetap dibayar.</string>
+
+    <!-- ===== An app moved to another account. ===== -->
+    <string name="srv_push_account_moved_title">%1$s pindah ke akun lain</string>
+    <string name="srv_push_account_moved_body">Tim TestTrack memindahkannya, jadi sudah tidak ada di Aplikasiku dan kamu tidak perlu membuka apa-apa untuk itu. Yang sudah kamu kerjakan tetap ada di riwayat.</string>
+    <plurals name="srv_push_account_moved_refunded_body">
+        <item quantity="other">Tim TestTrack memindahkannya, jadi sudah tidak ada di Aplikasiku dan kamu tidak perlu membuka apa-apa untuk itu. Yang sudah kamu kerjakan tetap ada di riwayat. Permintaan yang terbuka ditutup dan %1$d tix kembali ke kamu.</item>
+    </plurals>
+    <string name="srv_push_yours_now_title">%1$s sekarang milik kamu</string>
+    <string name="srv_push_yours_now_body">Tim TestTrack memindahkannya ke akun kamu.</string>
+    <string name="srv_push_yours_now_crew_body">Tim TestTrack memindahkannya ke akun kamu. Aplikasi ini punya tempat di %1$s, jadi install aplikasi lain di crew itu.</string>
+    <string name="srv_push_yours_now_running_body">Tim TestTrack memindahkannya ke akun kamu. Buka aplikasi lain mulai hari ini. Hari ini tidak akan merugikan kamu, dan mulai besok wajib setiap hari seperti biasa.</string>
+    <string name="srv_push_yours_now_crew_running_body">Tim TestTrack memindahkannya ke akun kamu. Aplikasi ini punya tempat di %1$s, jadi install aplikasi lain di crew itu. Buka mulai hari ini. Hari ini tidak akan merugikan kamu, dan mulai besok wajib setiap hari seperti biasa.</string>
+
+    <!-- ===== Circle and crew: requests closed, apps put back, appeals. ===== -->
+    <string name="srv_push_request_closed_title">%1$s menutup permintaannya</string>
+    <string name="srv_push_request_closed_title_unnamed">Aplikasinya menutup permintaan</string>
+    <string name="srv_push_request_closed_body">Tidak perlu di-install. Tidak ada yang merugikan kamu.</string>
+    <string name="srv_push_put_back_title">%1$s kembali ke %2$s</string>
+    <string name="srv_push_put_back_body">Tim mengembalikannya ke test dan peringatannya hilang. Hari ini opsional, untuk kamu dan yang lain. Mulai besok seperti biasa.</string>
+    <string name="srv_push_appeal_refused_title">%1$s tidak masuk lagi ke %2$s</string>
+    <string name="srv_push_appeal_refused_body">%1$s Sekarang bisa dimasukkan ke crew baru.</string>
+    <string name="srv_push_appeal_refused_team_body">Tim TestTrack sudah mengecek dan aplikasinya tidak masuk lagi. Sekarang bisa dimasukkan ke crew baru.</string>
+    <string name="srv_push_crew_finished_title">%1$s selesai</string>
+    <string name="srv_push_appeal_closed_body">Crew selesai sebelum tim menjawab. Sekarang aplikasi kamu bisa dimasukkan ke crew baru.</string>
+
+    <!-- ===== During a crew's run. ===== -->
+    <string name="srv_push_update_title">Ada update untuk %1$s</string>
+    <plurals name="srv_push_update_body">
+        <item quantity="other">Install dari Google Play dalam %1$d jam. Setelah itu, membuka versi lama tidak dihitung.</item>
+    </plurals>
+    <string name="srv_push_down_title">%1$s down hari ini</string>
+    <string name="srv_push_down_body">Menurut pemiliknya, aplikasi ini sedang bermasalah hari ini. Tidak perlu dibuka, dan itu tidak merugikan kamu.</string>
+    <string name="srv_push_excused_title">Hari ke-%1$d di %2$s dibebaskan</string>
+    <string name="srv_push_excused_body">Tim TestTrack membebaskan kamu untuk hari itu. Aplikasi yang wajib dibuka hari itu tidak merugikan kamu.</string>
+    <string name="srv_push_seat_refused_title">%1$s tidak bisa masuk</string>
+    <string name="srv_push_seat_in_play_body">Play menampilkannya ke grup tester, jadi dihitung sebagai salah satu dari 15 aplikasi.</string>
+
+    <!-- ===== The end of a run, leaving a crew and missed days. ===== -->
+    <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
+    <string name="srv_push_finished_refunded_body">Kamu membuka semua aplikasi selama %1$s penuh, jadi %2$s kamu kembali.</string>
+    <!-- %1$s is days ("14 days"), %2$s the credit ("10 tix"). -->
+    <string name="srv_push_finished_claim_body">Kamu membuka semua aplikasi selama %1$s penuh, jadi %2$s menunggu kamu klaim di Riwayat.</string>
+    <plurals name="srv_push_finished_body">
+        <item quantity="other">Semua %1$d hari selesai. Sekarang ada di Riwayat.</item>
+    </plurals>
+    <string name="srv_push_seat_left_title">%1$s keluar dari %2$s</string>
+    <string name="srv_push_left_missed_two_body">Kamu bolong dua hari berturut-turut, jadi aplikasi kamu keluar dari test dan tidak dibuka lagi.</string>
+    <string name="srv_push_left_missed_and_bare_body">Satu hari bolong dan hari satunya tidak ada screenshot yang masuk, jadi aplikasi kamu keluar dari test dan tidak dibuka lagi.</string>
+    <string name="srv_push_left_bare_body">Tidak ada screenshot yang masuk, jadi aplikasi kamu keluar dari test dan tidak dibuka lagi.</string>
+    <string name="srv_push_bare_day_title">Tidak ada screenshot hari ke-%1$d di %2$s</string>
+    <string name="srv_push_missed_day_title">Kamu bolong di hari ke-%1$d di %2$s</string>
+    <string name="srv_push_bare_day_body">Tidak ada screenshot yang masuk untuk hari ke-%1$d. Kirim yang hari ini, atau %2$s keluar dari crew.</string>
+    <!-- %1$d apps opened of %2$d owed. %3$s is the reader's app. -->
+    <string name="srv_push_missed_day_body">Kamu membuka %1$d dari %2$d. Kalau hari ini bolong lagi, %3$s keluar dari crew.</string>
+    <string name="srv_push_missed_day_pictures_body">Kamu membuka %1$d dari %2$d. Kalau hari ini bolong lagi, %3$s keluar dari crew. Kirim juga screenshot hari ini.</string>
+    <plurals name="srv_push_apps_left_title">
+        <item quantity="other">%1$d aplikasi belum dibuka hari ini</item>
+    </plurals>
+    <string name="srv_push_apps_left_body">Buka sebelum tengah malam supaya hari ini dihitung.</string>
+
+    <!-- ===== Install checks and reports in a crew. ===== -->
+    <string name="srv_push_two_installed_body">Dua anggota berhasil install, jadi dihitung sebagai salah satu dari 15 aplikasi.</string>
+    <string name="srv_push_came_back_title">%1$s dikembalikan ke kamu</string>
+    <string name="srv_push_came_back_body">Dua anggota tidak bisa install. Perbaiki, lalu gabung crew lagi.</string>
+    <string name="srv_push_help_check_title">Bantu cek %1$s</string>
+    <string name="srv_push_help_check_body">Cek Play kami tidak bisa melihatnya. Bisa di-install di HP kamu? Dua jawaban menentukan.</string>
+    <string name="srv_push_reported_title">%1$s dilaporkan</string>
+    <string name="srv_push_reported_again_title">%1$s dilaporkan lagi</string>
+    <!-- %1$s is the crew, %2$s the reason picked. -->
+    <string name="srv_push_reported_body">%1$s: %2$s</string>
+    <string name="srv_push_reported_again_body">%1$s, hari ke-%2$d: %3$s</string>
+    <string name="srv_push_needs_app_title">%1$s kurang satu aplikasi</string>
+    <string name="srv_push_needs_app_body">%1$s tidak bisa di-install dan dikembalikan ke pemiliknya. Test mulai setelah crew penuh lagi.</string>
+
+    <!-- ===== A crew fills. ===== -->
+    <string name="srv_push_crew_full_title">%1$s sudah penuh</string>
+    <plurals name="srv_push_crew_full_body">
+        <item quantity="other">Hari ke-1 mulai tengah malam waktu kamu. Install %1$d aplikasi lain sebelum itu.</item>
+    </plurals>
+
+    <!-- ===== Reviews: answers and decisions. ===== -->
+    <string name="srv_push_answered_title">%1$s: reviewer menjawab</string>
+    <string name="srv_push_answered_title_unnamed">Aplikasi kamu: reviewer menjawab</string>
+    <string name="srv_push_answered_body">Reviewer menjawab penolakan kamu. Tim TestTrack akan melihat penjelasan kedua pihak.</string>
+    <string name="srv_push_accepted_after_title">Review kamu untuk %1$s akhirnya disetujui</string>
+    <plurals name="srv_push_tix_yours_body">
+        <item quantity="other">+%1$d tix jadi milik kamu.</item>
+    </plurals>
+    <string name="srv_push_sided_with_you_title">Tim TestTrack setuju dengan kamu</string>
+    <plurals name="srv_push_review_stands_body">
+        <item quantity="other">Review kamu untuk %1$s tetap sah. +%2$d tix jadi milik kamu.</item>
+    </plurals>
+    <string name="srv_push_sided_with_reviewer_title">Tim TestTrack setuju dengan reviewer</string>
+    <string name="srv_push_stands_fee_body">Review untuk %1$s tetap sah, dan biayanya diambil dari tix kamu yang ditahan.</string>
+    <string name="srv_push_stands_stake_back_body">Review untuk %1$s tetap sah, dan tix kamu yang ditahan kembali.</string>
+    <string name="srv_push_sided_with_developer_title">Tim TestTrack setuju dengan developer</string>
+    <string name="srv_push_not_paid_fee_body">Review kamu untuk %1$s tidak dibayar, dan biayanya diambil dari tix kamu.</string>
+    <string name="srv_push_not_paid_body">Review kamu untuk %1$s tidak dibayar.</string>
+    <string name="srv_push_refusal_stands_body">Penolakan kamu atas review %1$s tetap sah, dan tix kamu yang ditahan kembali.</string>
+
+    <!-- ===== Reviews: waiting, running out and installs. ===== -->
+    <string name="srv_push_new_review_title">Review baru untuk %1$s</string>
+    <string name="srv_push_new_review_title_unnamed">Review baru untuk aplikasi kamu</string>
+    <string name="srv_push_new_review_no_box_body">Play tidak menampilkan kolom ulasan, jadi dikirim di sini. Cek dalam sehari.</string>
+    <string name="srv_push_new_review_live_body">Cek di Google Play dalam sehari, atau disetujui otomatis dan dibayar.</string>
+    <string name="srv_push_new_review_body">Cek dalam sehari, atau disetujui otomatis dan dibayar.</string>
+    <string name="srv_push_ran_out_title">Waktu review %1$s habis</string>
+    <string name="srv_push_ran_out_title_unnamed">Waktu review aplikasi itu habis</string>
+    <string name="srv_push_ran_out_three_days_body">Tidak diselesaikan selama tiga hari, jadi kuotanya dikembalikan.</string>
+    <string name="srv_push_ran_out_day_body">Tidak diselesaikan selama sehari, jadi kuotanya dikembalikan.</string>
+    <!-- %1$s is days ("4 days"), %2$s minutes ("5 minutes"). -->
+    <string name="srv_push_ran_out_late_body">Tidak dikirim dalam %1$s sejak %2$s pertama, jadi kuotanya dikembalikan.</string>
+    <string name="srv_push_ready_title">Review %1$s siap diselesaikan</string>
+    <string name="srv_push_ready_title_unnamed">Review aplikasi itu siap diselesaikan</string>
+    <string name="srv_push_ready_body">Tulis di Google Play, lalu kirim screenshot-nya.</string>
+    <string name="srv_push_uninstalled_title">Reviewer meng-uninstall %1$s</string>
+    <string name="srv_push_uninstalled_title_unnamed">Reviewer meng-uninstall aplikasi kamu</string>
+    <string name="srv_push_uninstalled_body">Aplikasinya di-uninstall dalam sehari setelah mereview. Cek review-nya sebelum disetujui otomatis.</string>
+    <string name="srv_push_fixed_title">%1$s sekarang seharusnya bisa di-install</string>
+    <string name="srv_push_fixed_title_unnamed">Aplikasinya sekarang seharusnya bisa di-install</string>
+    <string name="srv_push_fixed_review_body">Developer sudah memperbaikinya. Buka review kamu untuk lanjut.</string>
+    <string name="srv_push_fixed_circle_body">Developer sudah memperbaikinya. Sudah kembali di Circle kalau mau coba lagi.</string>
+    <string name="srv_push_hold_ended_title">Review kamu untuk %1$s kami lepas</string>
+    <string name="srv_push_hold_ended_title_unnamed">Review aplikasi itu kami lepas</string>
+    <string name="srv_push_hold_closed_body">Developer menutup permintaannya. Tidak ada yang merugikan kamu.</string>
+    <plurals name="srv_push_hold_unfixed_body">
+        <item quantity="other">Developer tidak memperbaikinya dalam %1$d hari. Tidak ada yang merugikan kamu.</item>
+    </plurals>
+
+    <!-- ===== Invites. ===== -->
+    <plurals name="srv_push_invite_reward_title">
+        <item quantity="other">Bonus undangan: %1$d tix</item>
+    </plurals>
+    <string name="srv_push_invite_reward_body">Crew pertama kamu selesai, jadi tix undangan sudah masuk.</string>
+    <string name="srv_push_invite_thanks_body">%1$s menyelesaikan crew pertamanya. Terima kasih sudah mengundang.</string>
+    <string name="srv_push_invite_thanks_body_unnamed">Seseorang menyelesaikan crew pertamanya. Terima kasih sudah mengundang.</string>
+    <string name="srv_push_invite_joined_title">%1$s bergabung dari undangan kamu</string>
+    <string name="srv_push_invite_joined_title_unnamed">Ada yang bergabung dari undangan kamu</string>
+    <plurals name="srv_push_invite_both_body">
+        <item quantity="other">Begitu crew pertamanya selesai, kalian berdua dapat %1$d tix.</item>
+    </plurals>
+    <!-- %1$d is their tix, %2$d yours. -->
+    <plurals name="srv_push_invite_split_body">
+        <item quantity="other">Begitu crew pertamanya selesai, dia dapat %1$d tix dan kamu dapat %2$d.</item>
+    </plurals>
+
+    <!-- ===== Reviews: accepted, refused, problems installing. ===== -->
+    <string name="srv_push_review_accepted_title">Review kamu untuk %1$s disetujui</string>
+    <string name="srv_push_review_refused_title">Review kamu untuk %1$s ditolak</string>
+    <plurals name="srv_push_review_refused_body">
+        <item quantity="other">Kamu punya %1$d jam untuk menjawab. Setelah itu tim TestTrack memutuskan.</item>
+    </plurals>
+    <string name="srv_push_self_accepted_title">Review untuk %1$s disetujui otomatis</string>
+    <string name="srv_push_self_accepted_title_unnamed">Review aplikasi kamu disetujui otomatis</string>
+    <plurals name="srv_push_self_accepted_body">
+        <item quantity="other">Tidak ada yang mengecek tepat waktu, jadi dibayar %1$d tix.</item>
+    </plurals>
+    <string name="srv_push_cannot_install_title">Tester tidak bisa install %1$s</string>
+    <string name="srv_push_cannot_install_title_unnamed">Tester tidak bisa install aplikasi kamu</string>
+    <!-- %1$s is the problem picked, %2$s what the tester wrote. -->
+    <string name="srv_push_cannot_install_note_body">%1$s: %2$s</string>
+    <!-- Only the problem picked. -->
+    <string name="srv_push_cannot_install_body">%1$s</string>
+    <string name="srv_push_cannot_install_list_body">%1$s. Cek daftar tester kamu.</string>
+    <string name="srv_push_paused_title">%1$s dijeda</string>
+    <string name="srv_push_paused_title_unnamed">Aplikasi kamu dijeda</string>
+    <plurals name="srv_push_paused_body">
+        <item quantity="other">%1$d tester tidak bisa install. Tester baru tidak bisa ambil sampai kamu perbaiki dan ketuk Sudah diperbaiki.</item>
+    </plurals>
+
+    <!-- ===== Private testing. ===== -->
+    <string name="srv_push_stopped_testing_title">%1$s berhenti test %2$s</string>
+    <string name="srv_push_stopped_testing_title_unnamed">%1$s berhenti test aplikasinya</string>
+    <string name="srv_push_not_testing_title">Kamu sudah tidak test %1$s</string>
+    <string name="srv_push_not_testing_title_unnamed">Kamu sudah tidak test aplikasi itu</string>
+    <string name="srv_push_ask_title">%1$s minta kamu test %2$s</string>
+    <string name="srv_push_ask_title_unnamed">Developer minta kamu test %1$s</string>
+    <string name="srv_push_ask_body">Buka TestTrack untuk terima atau tolak.</string>
+    <string name="srv_push_took_off_body">%1$s mengeluarkan kamu.</string>
+    <string name="srv_push_took_off_body_unnamed">Developer mengeluarkan kamu.</string>
+    <string name="srv_push_will_test_title">%1$s akan test %2$s</string>
+    <string name="srv_push_will_test_body">Undangan diterima. Kamu bisa lihat tiap hari dia membukanya.</string>
+    <!-- %1$s is an email address. -->
+    <string name="srv_push_declined_title">%1$s menolak %2$s</string>
+    <string name="srv_push_declined_body">Dia tidak mau test. Tidak bisa diundang lagi di masa test ini.</string>
+    <string name="srv_push_tester_left_body">Hari saat dia membukanya masih ada di daftar.</string>
+
+    <!-- ===== Reports and new screenshots. ===== -->
+    <string name="srv_push_withdrawn_title">Laporan %1$s dicabut</string>
+    <string name="srv_push_withdrawn_body">%1$s: seorang anggota mencabut laporannya.</string>
+    <string name="srv_push_recheck_title">Tunjukkan lagi ulasan kamu untuk %1$s</string>
+    <string name="srv_push_recheck_title_unnamed">Tunjukkan lagi ulasan kamu untuk aplikasi itu</string>
+    <plurals name="srv_push_recheck_body">
+        <item quantity="other">Developer tidak menemukannya di Google Play. Kirim screenshot baru dalam %1$d jam supaya dibayar.</item>
+    </plurals>
+    <string name="srv_push_rechecked_title">Screenshot baru review %1$s</string>
+    <string name="srv_push_rechecked_title_unnamed">Screenshot baru review aplikasi kamu</string>
+    <string name="srv_push_rechecked_body">Bisa jadi Google menyembunyikannya dari publik. Cek dalam sehari, atau disetujui otomatis dan dibayar.</string>
+    <string name="srv_push_recheck_reminder_title">Review kamu masih butuh screenshot baru</string>
+    <plurals name="srv_push_recheck_reminder_body">
+        <item quantity="other">Sisa sekitar %1$d jam. Buka di TestTrack dan ambil di Google Play.</item>
+    </plurals>
+    <string name="srv_push_unproven_owner_title">Tidak ada screenshot baru untuk %1$s</string>
+    <string name="srv_push_unproven_owner_title_unnamed">Tidak ada screenshot baru untuk aplikasi kamu</string>
+    <string name="srv_push_unproven_owner_body">Tidak dibayar, tix kamu yang ditahan kembali, dan kuotanya terbuka lagi.</string>
+    <string name="srv_push_unproven_title">Review kamu tidak dibayar</string>
+    <string name="srv_push_unproven_body">Screenshot baru tidak masuk tepat waktu setelah developer tidak menemukannya di Play.</string>
+    <string name="srv_push_updated_title">Screenshot terbaru untuk %1$s</string>
+    <string name="srv_push_updated_title_unnamed">Screenshot terbaru untuk aplikasi kamu</string>
+    <string name="srv_push_updated_body">Reviewer mengirim screenshot baru ulasannya. Cek sebelum disetujui otomatis.</string>
+
+    <!-- ===== The team, and gifts. ===== -->
+    <string name="srv_push_taken_out_title">%1$s dikeluarkan dari %2$s</string>
+    <string name="srv_push_taken_out_body">Tim mengeluarkannya.</string>
+    <string name="srv_push_request_stopped_title">Review kamu untuk %1$s dihentikan</string>
+    <string name="srv_push_request_stopped_body">Tim menurunkan permintaan itu, jadi review berakhir. Pilih yang lain.</string>
+    <plurals name="srv_push_gift_title">
+        <item quantity="other">%1$d tix dari tim TestTrack</item>
+    </plurals>
+    <string name="srv_push_gift_body">Sudah masuk saldo kamu.</string>
+
+    <!-- ===== Volunteers. ===== -->
+    <string name="srv_push_bare_volunteer_title">Tidak ada screenshot dari kamu di %1$s</string>
+    <string name="srv_push_bare_volunteer_body">Tidak ada screenshot yang masuk kemarin. Kirim yang hari ini, atau tempat kamu dibuka untuk orang lain.</string>
+    <string name="srv_push_volunteer_bare_body">Sampai hari ke-%1$d tidak ada screenshot yang masuk, jadi tempat kamu dibuka untuk orang lain.</string>
+    <string name="srv_push_volunteer_missed_body">Kamu tidak membuka semua aplikasi di hari ke-%1$d, jadi tempat kamu dibuka untuk orang lain.</string>
+    <string name="srv_push_volunteer_closed_title">Tempat volunteer kamu di %1$s ditutup</string>
+    <string name="srv_push_volunteer_closed_body">Ada aplikasi yang masuk lagi ke test. Hari yang sudah kamu selesaikan tetap dibayar.</string>
+</resources>

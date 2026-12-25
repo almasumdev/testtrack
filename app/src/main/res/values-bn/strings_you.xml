@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used by more than one screen here. -->
+    <string name="you_action_sign_in">সাইন-ইন করুন</string>
+    <string name="you_action_sign_out">সাইন-আউট</string>
+    <string name="you_action_not_now">এখন থাক</string>
+    <string name="you_action_send_feedback">ফিডব্যাক পাঠান</string>
+    <string name="you_edit_profile">প্রোফাইল এডিট</string>
+    <string name="you_rating_question">TestTrack ভালো লাগছে?</string>
+    <string name="you_invite_title">ডেভেলপার ইনভাইট করুন</string>
+
+    <!-- Bottom bar. -->
+    <string name="you_tab_crew">Crew</string>
+    <string name="you_tab_apps">আমার অ্যাপ</string>
+    <string name="you_tab_you">আপনি</string>
+    <plurals name="you_tab_to_do">
+        <item quantity="one">%1$s, %2$dটা কাজ বাকি</item>
+        <item quantity="other">%1$s, %2$dটা কাজ বাকি</item>
+    </plurals>
+    <string name="you_back_again_to_leave">TestTrack থেকে বের হতে আবার ব্যাক চাপুন।</string>
+
+    <!-- The Add button. -->
+    <string name="you_add_menu_title">যোগ করুন</string>
+    <string name="you_add_menu_open">যোগ করার মেনু খুলুন</string>
+    <string name="you_add_menu_close">যোগ করার মেনু বন্ধ করুন</string>
+    <string name="you_add_feedback">ফিডব্যাক</string>
+    <string name="you_add_app">অ্যাপ যোগ</string>
+    <string name="you_add_take_seat">সিট নিন</string>
+    <string name="you_add_feedback_description">ফিডব্যাক নিন</string>
+    <string name="you_add_app_description">অ্যাপ যোগ করুন</string>
+    <string name="you_add_take_seat_description">সিট নিন</string>
+
+    <!-- The header over every tab. -->
+    <string name="you_badge_sign_in">TestTrack-এ সাইন-ইন করুন</string>
+    <string name="you_badge_robot">TestTrack রোবট</string>
+    <string name="you_badge_level">লেভেল %1$d, %3$d-এর মধ্যে %2$d এক্সপেরিয়েন্স</string>
+    <string name="you_hud_level">লেভেল %1$d</string>
+    <string name="you_hud_filling">%1$s ভরছে</string>
+    <string name="you_hud_exp_to_level">আর %1$d exp হলে লেভেল %2$d</string>
+    <string name="you_hud_exp">%1$d exp</string>
+    <string name="you_hud_signed_in">সাইন-ইন করা</string>
+    <plurals name="you_hud_seats_taken">
+        <item quantity="one">%2$dটার %1$dটা সিট ভরা</item>
+        <item quantity="other">%2$dটার %1$dটা সিট ভরা</item>
+    </plurals>
+    <string name="you_hud_open_you">আপনার পেজ খুলুন</string>
+    <plurals name="you_hud_tix">
+        <item quantity="one">%1$s tix</item>
+        <item quantity="other">%1$s tix</item>
+    </plurals>
+    <string name="you_hud_tix_loading">tix ব্যালেন্স লোড হচ্ছে</string>
+
+    <!-- The You page. -->
+    <string name="you_record_heading">আপনার Record</string>
+    <string name="you_record_failed">আপনার Record লোড হয়নি</string>
+    <string name="you_signed_out_title">প্রোফাইল দেখতে সাইন-ইন করুন</string>
+    <string name="you_signed_out_body">আপনার পয়েন্ট, বোর্ডে আপনার জায়গা আর যত অ্যাপ খুলেছেন, সব এখানে জমা থাকে।</string>
+    <string name="you_sign_out_title">সাইন-আউট করবেন?</string>
+    <string name="you_sign_out_body">আপনার crew, রিভিউ আর tix অ্যাকাউন্টে থেকে যাবে।</string>
+    <string name="you_member_since">%1$s থেকে</string>
+    <string name="you_local_time">%1$s সময়</string>
+
+    <!-- The figures on the You page. -->
+    <string name="you_record_new">নতুন</string>
+    <string name="you_record_rank">র‍্যাঙ্ক</string>
+    <string name="you_record_not_ranked">এখনো র‍্যাঙ্ক নেই</string>
+    <string name="you_record_ranks_later">র‍্যাঙ্ক পরের কোনো আপডেটে ফিরবে।</string>
+    <string name="you_record_points">পয়েন্ট</string>
+    <plurals name="you_record_apps_opened">
+        <item quantity="one">অ্যাপ খুলেছেন</item>
+        <item quantity="other">অ্যাপ খুলেছেন</item>
+    </plurals>
+    <plurals name="you_record_reviews_accepted">
+        <item quantity="one">রিভিউ approved</item>
+        <item quantity="other">রিভিউ approved</item>
+    </plurals>
+    <plurals name="you_record_crews_running">
+        <item quantity="one">চালু crew</item>
+        <item quantity="other">চালু crew</item>
+    </plurals>
+    <string name="you_record_apps_opened_loading">অ্যাপ খুলেছেন</string>
+    <string name="you_record_reviews_accepted_loading">রিভিউ approved</string>
+    <string name="you_record_crews_running_loading">চালু crew</string>
+    <string name="you_record_apps_a_night">প্রতি রাতে অ্যাপ</string>
+    <string name="you_record_empty">Crew-এর অ্যাপ খুলুন, বা Circle-এ একটা রিভিউ approve করান। তাহলেই কাউন্ট শুরু হবে।</string>
+    <string name="you_record_loading">আপনার Record লোড হচ্ছে</string>
+
+    <!-- Edit profile dialog. -->
+    <string name="you_edit_name">নাম</string>
+    <string name="you_edit_name_example">রাফিউল</string>
+    <string name="you_edit_name_only_spaces">এখানে শুধু স্পেস আছে।</string>
+    <string name="you_edit_name_hint">সবাই দেখবে। যেকোনো নাম চলে।</string>
+    <string name="you_edit_save">সেভ</string>
+    <string name="you_edit_saving">সেভ হচ্ছে</string>
+    <string name="you_edit_saving_photo">ছবি সেভ হচ্ছে</string>
+    <string name="you_edit_change_photo">ছবি বদলান</string>
+    <string name="you_edit_add_photo">ছবি যোগ করুন</string>
+    <string name="you_edit_from_gallery">আপনার গ্যালারি থেকে</string>
+    <string name="you_edit_unreachable">TestTrack-এ পৌঁছানো যায়নি। কানেকশন চেক করুন।</string>
+
+    <!-- Settings. -->
+    <string name="you_settings_testing">টেস্টিং</string>
+    <string name="you_settings_appearance">ডিসপ্লে</string>
+    <string name="you_settings_support">সাপোর্ট</string>
+    <string name="you_settings_account">অ্যাকাউন্ট</string>
+    <string name="you_theme_title">থিম</string>
+    <string name="you_theme_system">সিস্টেম</string>
+    <string name="you_theme_light">লাইট</string>
+    <string name="you_theme_dark">ডার্ক</string>
+    <string name="you_language_title">ভাষা</string>
+    <string name="you_language_phone">ফোনের ভাষা</string>
+    <string name="you_group_title">টেস্টার গ্রুপ</string>
+    <string name="you_group_joined_line">মালিকরা আপনাকে টেস্টে যোগ করতে পারেন</string>
+    <string name="you_group_join_line">জয়েন করুন, যাতে মালিকরা যোগ করতে পারেন</string>
+    <string name="you_group_joined">জয়েন করা</string>
+    <string name="you_group_join">জয়েন</string>
+    <string name="you_notifications_title">নোটিফিকেশন</string>
+    <string name="you_notifications_on_line">Crew-এর খবর আর রিমাইন্ডার</string>
+    <string name="you_notifications_off_line">Crew-এর খবর বা রিমাইন্ডার আসবে না</string>
+    <string name="you_notifications_on">চালু</string>
+    <string name="you_notifications_turn_on">চালু করুন</string>
+    <string name="you_about_row_title">TestTrack সম্পর্কে</string>
+    <string name="you_about_row_line">কারা বানিয়েছে, আর অন্য অ্যাপ</string>
+    <string name="you_rate_row_line">Google Play-তে 5 স্টার দিন</string>
+    <string name="you_rate_row_stars">Google Play-তে [b]★★★★★[/b] দিন</string>
+    <string name="you_invite_row_share">অন্য ডেভেলপারদের সাথে শেয়ার করুন</string>
+    <string name="you_feedback_row_line">কিছু কাজ করছে না, বা কিছু দরকার</string>
+    <string name="you_account_edit_line">আপনার নাম আর ছবি</string>
+    <string name="you_account_blocked">ব্লক করা মেম্বার</string>
+    <string name="you_account_blocked_line">Crew চ্যাটে যাদের লুকিয়েছেন</string>
+    <string name="you_account_delete">অ্যাকাউন্ট ডিলিটের রিকোয়েস্ট</string>
+    <string name="you_account_delete_line">কী মুছে যায়, কী থাকে</string>
+
+    <!-- The app update row. -->
+    <string name="you_update_version">ভার্সন %1$s</string>
+    <string name="you_update_available">নতুন আপডেট আছে</string>
+    <string name="you_update_new_tag">নতুন</string>
+    <string name="you_update_ready">ডাউনলোডের জন্য রেডি</string>
+    <string name="you_update_downloading">ডাউনলোড হচ্ছে</string>
+    <string name="you_update_restart_to_finish">আপডেট শেষ করতে রিস্টার্ট করুন</string>
+    <string name="you_update_action">আপডেট</string>
+    <string name="you_update_restart">রিস্টার্ট</string>
+
+    <!-- About page. -->
+    <string name="you_about_title">সম্পর্কে</string>
+    <string name="you_about_line">Play-এর closed testing পার হতে 14 দিন একে অপরের অ্যাপ খুলুন, আর আসল ফিডব্যাক দিয়ে tix আয় করুন।</string>
+    <string name="you_about_maker_role">EazyVerse Studio-র মোবাইল অ্যাপ ডেভেলপার</string>
+    <string name="you_about_studio_pitch">আমরা Android আর iOS-এর মোবাইল অ্যাপ ডিজাইন করি আর বানাই। TestTrack আমাদেরই বানানো, Google Play-তে আরও আছে। মাথায় কোনো অ্যাপের আইডিয়া থাকলে জানান।</string>
+    <string name="you_about_start_project">প্রজেক্ট শুরু করুন</string>
+    <string name="you_about_more_apps">Google Play-তে আরও অ্যাপ</string>
+    <string name="you_about_privacy">প্রাইভেসি</string>
+    <string name="you_about_terms">টার্মস</string>
+
+    <!-- Community block. -->
+    <string name="you_community_title">কমিউনিটিতে জয়েন করুন</string>
+    <string name="you_community_whatsapp_group">WhatsApp গ্রুপ</string>
+    <string name="you_community_whatsapp_channel">WhatsApp চ্যানেল</string>
+    <string name="you_community_website">ওয়েবসাইট</string>
+    <string name="you_community_facebook_group">Facebook গ্রুপ</string>
+    <string name="you_community_line_ask_code">অন্য মেম্বারদের জিজ্ঞেস করুন বা কোড দেখুন।</string>
+
+    <!-- Asking for a rating. -->
+    <string name="you_rating_body">Google Play-তে রেটিং দিন।</string>
+    <string name="you_rating_never">আর জিজ্ঞেস করবেন না</string>
+    <string name="you_feedback_title">কী আরও ভালো করা যায়, বলুন</string>
+    <string name="you_feedback_body">আমরা প্রতিটা মেসেজ পড়ি।</string>
+    <string name="you_mail_chooser">যেটা দিয়ে পাঠাবেন</string>
+
+    <!-- What a member shares with friends. -->
+    <string name="you_invite_text_reward">আমি TestTrack দিয়ে অন্য ডেভেলপারদের সাথে Google Play closed test চালাই। আমার লিংক দিয়ে জয়েন করুন, প্রথম crew শেষ হলে %1$s পাবেন: %2$s</string>
+    <string name="you_invite_text_plain">আমি TestTrack দিয়ে অন্য ডেভেলপারদের সাথে Google Play closed test চালাই। এখান থেকে নিন: %1$s</string>
+    <string name="you_invite_link_failed">আপনার ইনভাইট লিংক লোড হয়নি। আবার চেষ্টা করুন।</string>
+
+    <!-- Invite a developer. -->
+    <string name="you_invite_row_line">দুজনেই পাবেন %1$s</string>
+    <string name="you_invite_term_share">TestTrack-এ নতুন এমন কোনো ডেভেলপারকে আপনার লিংক দিন।</string>
+    <plurals name="you_invite_term_join">
+        <item quantity="one">তিনি %1$d দিনের মধ্যে নতুন ফোনে সাইন আপ করে প্রথম crew-তে জয়েন করবেন।</item>
+        <item quantity="other">তিনি %1$d দিনের মধ্যে নতুন ফোনে সাইন আপ করে প্রথম crew-তে জয়েন করবেন।</item>
+    </plurals>
+    <string name="you_invite_term_pay">তার অ্যাপ শেষ পর্যন্ত থাকলে, সেই crew শেষ হলে দুজনেই পাবেন %1$s।</string>
+
+    <!-- The invite page. -->
+    <string name="you_invites_failed">আপনার ইনভাইট লোড হয়নি</string>
+    <string name="you_invites_share">আমার লিংক শেয়ার করুন</string>
+    <string name="you_invites_people">আপনি যাদের ইনভাইট করেছেন</string>
+    <string name="you_invites_loading">আপনার ইনভাইট লোড হচ্ছে</string>
+    <string name="you_invites_empty_title">এখনো কেউ নেই</string>
+    <string name="you_invites_empty_body">কোনো ডেভেলপার আপনার লিংকে সাইন আপ করলে এখানে দেখাবে।</string>
+    <string name="you_invites_newest">সবচেয়ে নতুন 50 জন দেখাচ্ছে।</string>
+    <string name="you_invites_terms">ইনভাইটে যেভাবে tix পাবেন</string>
+    <string name="you_invites_earned">ইনভাইট থেকে আয়</string>
+    <string name="you_invites_invited">ইনভাইট করা</string>
+    <string name="you_invites_deleted_account">ডিলিট করা অ্যাকাউন্ট</string>
+    <string name="you_invites_no_name">একজন ডেভেলপার</string>
+
+    <string name="you_invited_waiting">[b]Crew-এর অপেক্ষায়[/b]</string>
+    <string name="you_invited_waiting_last_day">[b]Crew-এর অপেক্ষায়[/b], শেষ দিন</string>
+    <plurals name="you_invited_waiting_days">
+        <item quantity="one">[b]Crew-এর অপেক্ষায়[/b], %1$d দিন বাকি</item>
+        <item quantity="other">[b]Crew-এর অপেক্ষায়[/b], %1$d দিন বাকি</item>
+    </plurals>
+    <string name="you_invited_in_crew">[b]Crew-তে আছেন[/b]</string>
+    <string name="you_invited_in_crew_day">[b]Crew-তে আছেন[/b], দিন %1$d/%2$d</string>
+    <string name="you_invited_paid">[b]tix এসেছে[/b]। আপনি পেয়েছেন %1$s</string>
+    <string name="you_invited_them_only">[b]শুধু তিনি tix পেয়েছেন[/b]</string>
+    <string name="you_invited_not_finished">[b]Crew শেষ হয়নি[/b]</string>
+    <plurals name="you_invited_expired">
+        <item quantity="one">[b]মেয়াদ শেষ[/b]। %1$d দিনে crew হয়নি</item>
+        <item quantity="other">[b]মেয়াদ শেষ[/b]। %1$d দিনে crew হয়নি</item>
+    </plurals>
+    <string name="you_invited_not_counted">[b]কাউন্ট হয়নি[/b]। কোনো tix দেওয়া হয়নি</string>
+    <string name="you_invited_gone">[b]TestTrack ছেড়ে গেছেন[/b]</string>
+    <string name="you_invited_other">[b]আপনার লিংকে জয়েন করেছেন[/b]</string>
+
+    <!-- Ranks. -->
+    <string name="you_ranks_standings">র‍্যাঙ্কিং</string>
+    <string name="you_ranks_top">টপ %1$d</string>
+    <string name="you_ranks_you">আপনি</string>
+    <string name="you_ranks_not_on_board">এখনো বোর্ডে নেই</string>
+    <string name="you_ranks_jump">যান</string>
+    <string name="you_ranks_points_unit">pts</string>
+    <plurals name="you_ranks_apps_opened">
+        <item quantity="one">%1$dটা অ্যাপ খুলেছেন</item>
+        <item quantity="other">%1$dটা অ্যাপ খুলেছেন</item>
+    </plurals>
+    <string name="you_ranks_work_both">%1$s, %2$s</string>
+    <string name="you_ranks_failed">বোর্ড লোড হয়নি</string>
+    <string name="you_ranks_empty_title">এখনো কেউ শুরু করেননি</string>
+    <string name="you_ranks_empty_body">Crew-এর অ্যাপ খুলুন, বা Circle-এ একটা রিভিউ approve করান। তাহলে আপনিই এখানে প্রথম হবেন।</string>
+    <string name="you_ranks_loading">বোর্ড লোড হচ্ছে</string>
+
+    <!-- Parts used on many screens. -->
+    <string name="you_offline_body">ইন্টারনেট কানেকশন চেক করে আবার চেষ্টা করুন।</string>
+    <string name="you_dialog_warning">"Warning: "</string>
+    <string name="you_dropdown_choose">একটা বেছে নিন</string>
+    <string name="you_more_about">এ নিয়ে আরও জানুন</string>
+    <string name="you_password_show">পাসওয়ার্ড দেখান</string>
+    <string name="you_password_hide">পাসওয়ার্ড লুকান</string>
+    <plurals name="you_segment_waiting">
+        <item quantity="one">%1$dটা অপেক্ষায়</item>
+        <item quantity="other">%1$dটা অপেক্ষায়</item>
+    </plurals>
+    <string name="you_segment_new_chat">নতুন চ্যাট</string>
+    <string name="you_ticket_yours">আপনার</string>
+    <plurals name="you_kit_stars">
+        <item quantity="one">%1$d স্টার</item>
+        <item quantity="other">%1$d স্টার</item>
+    </plurals>
+</resources>

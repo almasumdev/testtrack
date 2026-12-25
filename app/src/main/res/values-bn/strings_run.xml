@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Buttons on an app's tile, in the run and in its sheets. -->
+    <string name="run_action_update">আপডেট</string>
+    <string name="run_action_uninstall">আনইনস্টল</string>
+    <string name="run_action_withdraw">তুলে নিন</string>
+    <string name="run_action_write">লিখুন</string>
+    <string name="run_action_add_screenshot">স্ক্রিনশট দিন</string>
+    <string name="run_action_report">রিপোর্ট</string>
+
+    <!-- The status line on an app's tile. -->
+    <string name="run_tile_left">Run থেকে বাদ</string>
+    <string name="run_tile_left_why">এই অ্যাপ আর টেস্ট করতে হবে না।</string>
+    <string name="run_tile_reported_not_installed">রিপোর্ট করা, ইনস্টল হয়নি</string>
+    <string name="run_tile_reported_needs_play">রিপোর্ট করা, Play কপি লাগবে</string>
+    <string name="run_tile_reported_needs_update">রিপোর্ট করা, আপডেট লাগবে</string>
+    <string name="run_tile_reported_tonight">আজ রাতের জন্য রিপোর্ট করা</string>
+    <string name="run_tile_play_required">Play কপি লাগবে</string>
+    <string name="run_tile_not_installed">ইনস্টল করা নেই</string>
+    <string name="run_tile_outside_play">এই কপিটা Google Play-এর বাইরে থেকে ইনস্টল করা। Play থেকে ইনস্টল করলে তবেই টেস্ট কাউন্ট হবে।</string>
+    <string name="run_tile_update_required">আপডেট করতে হবে</string>
+    <string name="run_tile_update_available">নতুন আপডেট আছে</string>
+    <string name="run_tile_upload_waiting">আপলোড আটকে আছে</string>
+    <string name="run_tile_upload_failed">আপলোড হয়নি</string>
+    <string name="run_tile_uploading_shot">স্ক্রিনশট আপলোড হচ্ছে</string>
+    <string name="run_tile_upload_late_why">আপনার স্ক্রিনশট এই ফোনে সেভ আছে, 3 ঘণ্টার বেশি ধরে আটকে আছে। টেস্টটা শেষ করতে আবার আপলোড দিন।</string>
+    <string name="run_tile_upload_failed_why">আপনার স্ক্রিনশট এই ফোনে সেভ আছে। টেস্টটা শেষ করতে রিট্রাই করুন।</string>
+    <string name="run_tile_upload_going_why">আপলোড শেষ হলে টেস্টটা কাউন্ট হবে।</string>
+    <string name="run_tile_shot_needed">স্ক্রিনশট লাগবে</string>
+    <string name="run_shot_saved_why">অ্যাপে কাটানো সময় সেভ হয়েছে। অ্যাপের একটা স্ক্রিনশট দিলে টেস্টটা কাউন্ট হবে।</string>
+    <string name="run_tile_opened">আজ রাতে খোলা হয়েছে</string>
+    <string name="run_tile_optional">আজ রাতে না খুললেও চলে</string>
+    <string name="run_tile_ready">টেস্টের জন্য রেডি</string>
+    <string name="run_tile_feedback_overdue">ফিডব্যাকের সময় পার</string>
+    <string name="run_tile_feedback_why">আগে Google Play-তে প্রাইভেট ফিডব্যাক দিন, তারপর টেস্ট কাউন্ট হবে।</string>
+    <string name="run_tile_feedback_sent">ফিডব্যাক পাঠানো হয়েছে</string>
+    <string name="run_tile_picture_not_sent">ছবি যায়নি</string>
+    <string name="run_tile_picture_retry_why">আপনার ফিডব্যাকের ছবি এই ফোনে সেভ আছে। পাঠাতে রিট্রাই করুন।</string>
+    <string name="run_tile_uploading_picture">ছবি আপলোড হচ্ছে</string>
+    <string name="run_tile_private_overdue">প্রাইভেট ফিডব্যাকের সময় পার</string>
+    <string name="run_tile_private_by">প্রাইভেট ফিডব্যাক [b]%1$d নম্বর রাতের মধ্যে[/b]</string>
+
+    <!-- The row of small app icons, read out by TalkBack. -->
+    <string name="run_icons_said">আজ রাতের অ্যাপ: %1$s, %2$s, %3$s।</string>
+    <string name="run_icons_said_out">আজ রাতের অ্যাপ: %1$s, %2$s, %3$s, %4$s।</string>
+    <plurals name="run_icons_opened">
+        <item quantity="one">%1$dটা খোলা হয়েছে</item>
+        <item quantity="other">%1$dটা খোলা হয়েছে</item>
+    </plurals>
+    <plurals name="run_icons_reported">
+        <item quantity="one">%1$dটা রিপোর্ট করা</item>
+        <item quantity="other">%1$dটা রিপোর্ট করা</item>
+    </plurals>
+    <plurals name="run_icons_left">
+        <item quantity="one">%1$dটা বাকি</item>
+        <item quantity="other">%1$dটা বাকি</item>
+    </plurals>
+    <plurals name="run_icons_out">
+        <item quantity="one">%1$dটা বাদ</item>
+        <item quantity="other">%1$dটা বাদ</item>
+    </plurals>
+
+    <!-- A newer version of an app is out. -->
+    <string name="run_update_named_now">%1$s ভার্সন %2$s ছেড়েছেন। পুরোনো কপি খুললে আর কাউন্ট হবে না, তাই খোলার আগে আপডেট করুন।</string>
+    <string name="run_update_new_now">%1$s নতুন ভার্সন ছেড়েছেন। পুরোনো কপি খুললে আর কাউন্ট হবে না, তাই খোলার আগে আপডেট করুন।</string>
+    <string name="run_update_named_until">%1$s ভার্সন %2$s ছেড়েছেন। আপনার কপি %3$s পর্যন্ত কাউন্ট হবে। এরপর শুধু নতুনটা।</string>
+    <string name="run_update_new_until">%1$s নতুন ভার্সন ছেড়েছেন। আপনার কপি %2$s পর্যন্ত কাউন্ট হবে। এরপর শুধু নতুনটা।</string>
+
+    <!-- Used in more than one place below. -->
+    <string name="run_view_crew">Crew দেখুন</string>
+    <string name="run_open_app">%1$s খুলুন</string>
+    <string name="run_nights_done">আপনার সব রাত শেষ</string>
+    <string name="run_miss_tonight_too">আজ রাতেও মিস করলে আপনার অ্যাপ এই crew থেকে বাদ পড়বে।</string>
+    <string name="run_no_need_tonight">আজ রাতে এটা খুলতে হবে না।</string>
+    <plurals name="run_tix_earned">
+        <item quantity="one">%1$d tix আয় হয়েছে</item>
+        <item quantity="other">%1$d tix আয় হয়েছে</item>
+    </plurals>
+
+    <!-- Run tab, the top card about tonight. -->
+    <string name="run_summary_tonight">আজ রাত</string>
+    <string name="run_summary_guide">রাতের গাইড</string>
+    <plurals name="run_summary_left_caption">
+        <item quantity="one">অ্যাপ আজ রাতে বাকি</item>
+        <item quantity="other">অ্যাপ আজ রাতে বাকি</item>
+    </plurals>
+    <string name="run_summary_completed">শেষ</string>
+    <string name="run_summary_opened">খোলা</string>
+    <string name="run_summary_nothing_more">আর কিছু বাকি নেই</string>
+    <plurals name="run_summary_apps_left">
+        <item quantity="one">%1$dটা অ্যাপ বাকি</item>
+        <item quantity="other">%1$dটা অ্যাপ বাকি</item>
+    </plurals>
+    <string name="run_summary_nothing_tonight">আজ রাতে কিছু খোলার নেই</string>
+    <string name="run_summary_done_tonight">আজ রাতের কাজ শেষ</string>
+    <string name="run_summary_closes">সব মেম্বার শেষ করলে crew বন্ধ হয়।</string>
+    <string name="run_summary_out">আপনার অ্যাপ এই run-গুলোতে আর নেই।</string>
+    <string name="run_summary_crews_to_go">%1$s, আর %2$s বাকি</string>
+    <string name="run_summary_per_app">প্রতি অ্যাপ %1$d সে.</string>
+    <plurals name="run_summary_nights_left">
+        <item quantity="one">%1$d রাত বাকি</item>
+        <item quantity="other">%1$d রাত বাকি</item>
+    </plurals>
+    <string name="run_summary_run_all">সব চালান</string>
+    <plurals name="run_summary_run_all_ready">
+        <item quantity="one">%1$dটা অ্যাপ চালান</item>
+        <item quantity="other">সব %1$dটা চালান</item>
+    </plurals>
+
+    <!-- The "Nightly guide" sheet. -->
+    <string name="run_guide_open">প্রতিটা অ্যাপ [b]%1$s[/b] খোলা রাখুন। অন্তত [b]%2$s[/b] সামনে থাকলে আর [b]একটা ছবি[/b] উঠলে কাউন্ট হয়।</string>
+    <plurals name="run_guide_seconds">
+        <item quantity="one">%1$d সেকেন্ড</item>
+        <item quantity="other">%1$d সেকেন্ড</item>
+    </plurals>
+    <string name="run_guide_setup">[b]Google Play[/b] থেকে ইনস্টল করুন, [b]usage access[/b] চালু করুন, আর রাউন্ডের জন্য [b]স্ক্রিন শেয়ার[/b]-এর অনুমতি দিন।</string>
+    <string name="run_guide_midnight">[b]আপনার সময়ে রাত 12টার[/b] আগে আজ রাতের অ্যাপগুলো শেষ করুন। বাকি থাকা ছবি নিজে থেকেই আবার যায়।</string>
+    <string name="run_guide_done">ঠিক আছে</string>
+
+    <!-- Run tab, the "Updates" section. -->
+    <string name="run_updates_heading">আপডেট</string>
+    <plurals name="run_updates_to_install">
+        <item quantity="one">%1$dটা অ্যাপ ইনস্টল করতে হবে</item>
+        <item quantity="other">%1$dটা অ্যাপ ইনস্টল করতে হবে</item>
+    </plurals>
+    <plurals name="run_updates_get_copy">
+        <item quantity="one">Google Play কপিটা নিন</item>
+        <item quantity="other">Google Play কপিগুলো নিন</item>
+    </plurals>
+    <string name="run_updates_view">দেখুন</string>
+    <string name="run_updates_missed">গতকাল মিস হয়েছে</string>
+    <string name="run_updates_missed_in">%1$s-এ গতকাল মিস হয়েছে</string>
+    <plurals name="run_updates_left">
+        <item quantity="one">[b]রাত 12টার আগে[/b] %1$dটা অ্যাপ বাকি</item>
+        <item quantity="other">[b]রাত 12টার আগে[/b] %1$dটা অ্যাপ বাকি</item>
+    </plurals>
+    <plurals name="run_updates_left_in">
+        <item quantity="one">%2$s-এ [b]রাত 12টার আগে[/b] %1$dটা অ্যাপ বাকি</item>
+        <item quantity="other">%2$s-এ [b]রাত 12টার আগে[/b] %1$dটা অ্যাপ বাকি</item>
+    </plurals>
+    <string name="run_updates_finish">আপনার সময়ে রাত 12টার আগে বাকি সব অ্যাপ শেষ করুন।</string>
+
+    <!-- Screenshots that are missing or not sent yet. -->
+    <string name="run_shots_missing">স্ক্রিনশট নেই</string>
+    <string name="run_shots_time_saved">%1$s-এর টেস্টের সময় সেভ হয়েছে</string>
+    <string name="run_shots_retake_or_saved">আবার তুলতে পারেন বা আগে সেভ করা স্ক্রিনশট দিতে পারেন।</string>
+    <string name="run_shots_add">দিন</string>
+    <string name="run_shots_waiting">3 ঘণ্টার বেশি আপলোড আটকে আছে</string>
+    <plurals name="run_shots_failed">
+        <item quantity="one">%1$dটা আপলোড হয়নি</item>
+        <item quantity="other">%1$dটা আপলোড হয়নি</item>
+    </plurals>
+    <plurals name="run_shots_uploading">
+        <item quantity="one">%1$dটা স্ক্রিনশট আপলোড হচ্ছে</item>
+        <item quantity="other">%1$dটা স্ক্রিনশট আপলোড হচ্ছে</item>
+    </plurals>
+    <plurals name="run_shots_saved">
+        <item quantity="one">%1$dটা স্ক্রিনশট এই ফোনে সেভ আছে</item>
+        <item quantity="other">%1$dটা স্ক্রিনশট এই ফোনে সেভ আছে</item>
+    </plurals>
+    <string name="run_shots_late_why">এই স্ক্রিনশটগুলো 3 ঘণ্টার বেশি ধরে আটকে আছে। আপলোড শেষ হলে টেস্ট কাউন্ট হবে। কানেকশন চেক করে রিট্রাই করুন।</string>
+    <string name="run_shots_failed_why">আপনার স্ক্রিনশটগুলো এই ফোনে সেভ আছে। টেস্ট শেষ করতে রিট্রাই করুন।</string>
+    <plurals name="run_shots_counts_once">
+        <item quantity="one">স্ক্রিনশট পৌঁছালে কাউন্ট হবে। ইন্টারনেট চালু আছে কি না দেখুন।</item>
+        <item quantity="other">স্ক্রিনশটগুলো পৌঁছালে কাউন্ট হবে। ইন্টারনেট চালু আছে কি না দেখুন।</item>
+    </plurals>
+
+    <!-- Dialog for adding a missing screenshot. -->
+    <string name="run_choice_title">স্ক্রিনশট দিন</string>
+    <string name="run_choice_body">আপনার সময় সেভ হয়েছে। একটা স্ক্রিনশট দিলে টেস্টটা কাউন্ট হবে।</string>
+    <string name="run_choice_retake">আবার তুলুন</string>
+    <string name="run_choice_use_saved">সেভ করাটা দিন</string>
+
+    <!-- Apps that "Run all" leaves out. -->
+    <plurals name="run_attention_feedback">
+        <item quantity="one">%1$dটা অ্যাপে ফিডব্যাক লাগবে</item>
+        <item quantity="other">%1$dটা অ্যাপে ফিডব্যাক লাগবে</item>
+    </plurals>
+    <plurals name="run_attention_update">
+        <item quantity="one">%1$dটা অ্যাপে আপডেট লাগবে</item>
+        <item quantity="other">%1$dটা অ্যাপে আপডেট লাগবে</item>
+    </plurals>
+    <plurals name="run_attention_mixed">
+        <item quantity="one">%1$dটা অ্যাপে কাজ বাকি</item>
+        <item quantity="other">%1$dটা অ্যাপে কাজ বাকি</item>
+    </plurals>
+    <string name="run_attention_feedback_why">এই অ্যাপগুলোর জন্য আগে Google Play-তে প্রাইভেট ফিডব্যাক দিন, তারপর টেস্ট কাউন্ট হবে।</string>
+    <string name="run_attention_update_why">ফোনের কপিগুলো পুরোনো ভার্সনের। টেস্টের আগে Google Play থেকে আপডেট করুন।</string>
+    <string name="run_attention_mixed_why">কিছু অ্যাপে প্রাইভেট ফিডব্যাক লাগবে, কিছুতে Google Play থেকে আপডেট। কোনটায় কী করতে হবে লিস্টে দেখুন।</string>
+    <string name="run_attention_feedback_title">ফিডব্যাক বাকি</string>
+    <string name="run_attention_update_title">আপডেট বাকি</string>
+    <string name="run_attention_mixed_title">যেসব অ্যাপে কাজ বাকি</string>
+    <string name="run_attention_ready">এই অ্যাপগুলো টেস্টের জন্য রেডি।</string>
+
+    <!-- The sheet listing apps to install. -->
+    <string name="run_installs_title">যেগুলো ইনস্টল করতে হবে</string>
+    <string name="run_installs_ready">সব অ্যাপ রেডি। আজ রাতের টেস্টিং চালিয়ে যেতে পারেন।</string>
+    <string name="run_installs_get_play">Google Play কপি ইনস্টল করুন</string>
+    <string name="run_installs_missing">এখনো ফোনে নেই</string>
+
+    <!-- A crew's card in the list of runs. -->
+    <string name="run_row_night">রাত %1$d/%2$d</string>
+    <string name="run_row_out">আপনি বাদ</string>
+    <string name="run_row_starts_in">শুরু হতে %1$s বাকি</string>
+    <string name="run_row_starts_any_moment">যেকোনো সময় শুরু হবে</string>
+    <string name="run_row_app_out">আপনার অ্যাপ বাদ পড়েছে</string>
+    <string name="run_row_done_tonight">আজ রাতের কাজ শেষ</string>
+    <plurals name="run_row_apps_left">
+        <item quantity="one">আজ রাতে %1$dটা অ্যাপ বাকি</item>
+        <item quantity="other">আজ রাতে %1$dটা অ্যাপ বাকি</item>
+    </plurals>
+    <plurals name="run_row_opened_yours">
+        <item quantity="one">%2$d জনের %1$d জন আপনারটা খুলেছেন</item>
+        <item quantity="other">%2$d জনের %1$d জন আপনারটা খুলেছেন</item>
+    </plurals>
+    <string name="run_row_missed">গতকাল মিস হয়েছে। অ্যাপ রাখতে আজ রাতে শেষ করুন।</string>
+
+    <!-- A crew's page, the big card at the top. -->
+    <string name="run_hero_was_last">ওটাই ছিল শেষ রাত।</string>
+    <string name="run_hero_day_begins">আপনার সময়ে রাত 12টায় %1$d নম্বর দিন শুরু।</string>
+    <string name="run_hero_nothing_tonight">আজ রাতে কিছু খোলার নেই।</string>
+    <string name="run_hero_no_misses">কোনো দিন মিস হয়নি।</string>
+    <string name="run_hero_owe_nothing">আজ রাতে কিছু খোলার নেই, তাই মিস হওয়ারও ভয় নেই।</string>
+    <plurals name="run_hero_all_opened">
+        <item quantity="one">%1$dটা খোলা হয়েছে।</item>
+        <item quantity="other">সব %1$dটা খোলা হয়েছে।</item>
+    </plurals>
+    <string name="run_hero_not_from_play">%1$s Google Play থেকে ইনস্টল করা না, তাই আগে Play থেকে ইনস্টল করুন।</string>
+    <string name="run_hero_needs_update">%1$s আগে আপডেট করুন, তারপর কাউন্ট হবে।</string>
+    <plurals name="run_hero_need_play">
+        <item quantity="one">%1$dটা অ্যাপে আগে আপডেট বা Google Play কপি লাগবে।</item>
+        <item quantity="other">%1$dটা অ্যাপে আগে আপডেট বা Google Play কপি লাগবে।</item>
+    </plurals>
+    <plurals name="run_hero_volunteer_rule">
+        <item quantity="one">আপনার সময়ে রাত 12টার আগে এটা শেষ করুন। না খুললে আপনি বাদ।</item>
+        <item quantity="other">আপনার সময়ে রাত 12টার আগে সব %1$dটা শেষ করুন। একটাও না খোলা থাকলে আপনি বাদ।</item>
+    </plurals>
+    <string name="run_hero_last_tonight">আজই শেষ রাত।</string>
+    <plurals name="run_hero_chip_missed">
+        <item quantity="one">দিন %1$d, %2$d মিস</item>
+        <item quantity="other">দিন %1$d, %2$d মিস</item>
+    </plurals>
+    <string name="run_hero_chip_day">দিন %1$d/%2$d</string>
+    <string name="run_hero_optional">আজ রাতে না খুললেও চলে</string>
+    <string name="run_hero_done">আজ রাতের কাজ শেষ</string>
+    <plurals name="run_hero_left_tonight">
+        <item quantity="one">আজ রাতে %1$dটা বাকি</item>
+        <item quantity="other">আজ রাতে %1$dটা বাকি</item>
+    </plurals>
+    <plurals name="run_hero_nights_done">
+        <item quantity="one">%1$d রাত হয়েছে</item>
+        <item quantity="other">%1$d রাত হয়েছে</item>
+    </plurals>
+    <plurals name="run_hero_days_done">
+        <item quantity="one">%1$d দিন হয়েছে</item>
+        <item quantity="other">%1$d দিন হয়েছে</item>
+    </plurals>
+    <plurals name="run_hero_to_go">
+        <item quantity="one">আর %1$d বাকি</item>
+        <item quantity="other">আর %1$d বাকি</item>
+    </plurals>
+    <plurals name="run_hero_open_all">
+        <item quantity="one">Open all (%1$dটা)</item>
+        <item quantity="other">Open all (%1$dটা)</item>
+    </plurals>
+    <plurals name="run_hero_open_other">
+        <item quantity="one">বাকি %1$dটা খুলুন</item>
+        <item quantity="other">বাকি %1$dটা খুলুন</item>
+    </plurals>
+    <plurals name="run_hero_open_on_phone">
+        <item quantity="one">ফোনে থাকা %1$dটা খুলুন</item>
+        <item quantity="other">ফোনে থাকা %1$dটা খুলুন</item>
+    </plurals>
+    <plurals name="run_hero_chip_nights">
+        <item quantity="one">%1$d/%2$d রাত</item>
+        <item quantity="other">%1$d/%2$d রাত</item>
+    </plurals>
+    <string name="run_hero_finished">আপনার পালা শেষ</string>
+    <string name="run_hero_finished_why">আপনার সব রাত শেষ। বাকিরা শেষ করলে crew বন্ধ হবে।</string>
+    <string name="run_hero_nothing_to_open">খোলার কিছু নেই</string>
+
+    <!-- The app owner's card on a crew's page. -->
+    <string name="run_tools_downs_left">%1$d/%2$d বাকি</string>
+    <string name="run_tools_title">Crew-কে জানান</string>
+    <string name="run_tools_new_version">Play-তে নতুন ভার্সন</string>
+    <string name="run_tools_play_has">Play-তে আছে %1$s</string>
+    <string name="run_tools_play_and_crew">Play-তে %1$s, crew জানে %2$s</string>
+    <string name="run_tools_update">আপডেট</string>
+    <string name="run_tools_notify">জানান</string>
+    <string name="run_tools_down">আজ রাতে ডাউন</string>
+    <string name="run_tools_down_on">আজ রাতে চালু</string>
+    <string name="run_tools_down_none">আর বাকি নেই</string>
+    <string name="run_tools_down_turn_on">চালু করুন</string>
+    <string name="run_tools_update_explain">\"আপডেট\" চাপলে crew জানবে Google Play-তে নতুন ভার্সন এসেছে। ইনস্টল করতে তারা 24 ঘণ্টা পাবেন।</string>
+    <plurals name="run_tools_down_explain">
+        <item quantity="one">ডাউন মানে আজ রাতে কাউকে আপনার অ্যাপ খুলতে হবে না। প্রতি run-এ %1$d বার পাবেন।</item>
+        <item quantity="other">ডাউন মানে আজ রাতে কাউকে আপনার অ্যাপ খুলতে হবে না। প্রতি run-এ %1$d বার পাবেন।</item>
+    </plurals>
+
+    <!-- The sheet of one app in a crew. -->
+    <string name="run_sheet_by">%1$s-এর অ্যাপ, %2$s-এ</string>
+    <string name="run_sheet_sign_in">টেস্টারদের জন্য সাইন-ইন</string>
+    <string name="run_sheet_no_sign_in">সাইন-ইন লাগে না। সোজা খুলে যায়।</string>
+    <string name="run_sheet_update_play">Google Play-তে আপডেট করুন</string>
+    <string name="run_sheet_not_from_play">এই কপিটা Google Play থেকে ইনস্টল করা না, তাই খুললেও কাউন্ট হবে না। আনইনস্টল করে Play থেকে ইনস্টল করুন।</string>
+    <string name="run_sheet_install_play">Play থেকে ইনস্টল করুন</string>
+    <string name="run_sheet_open_again">%1$s আবার খুলুন</string>
+    <string name="run_sheet_open_page">Play পেজ খুলুন</string>
+    <string name="run_sheet_wont_install">ইনস্টল হচ্ছে না</string>
+    <plurals name="run_sheet_say_why">
+        <item quantity="one">কারণ লিখুন। %1$dটা \"না\" হলে অ্যাপটা %2$s-এর কাছে ফেরত যায়।</item>
+        <item quantity="other">কারণ লিখুন। %1$dটা \"না\" হলে অ্যাপটা %2$s-এর কাছে ফেরত যায়।</item>
+    </plurals>
+    <string name="run_sheet_reported">আপনি রিপোর্ট করেছেন</string>
+    <string name="run_sheet_reported_before_run">আপনার লেখা মালিকের কাছে গেছে। Run শুরুর পরেও কাজ না করলে সেই রাতে রিপোর্ট করুন।</string>
+    <string name="run_sheet_owner_has">আপনার লেখা মালিকের কাছে গেছে।</string>
+    <string name="run_sheet_not_against">আজ রাত মিস ধরা হবে না।</string>
+    <string name="run_sheet_report_problem">সমস্যা রিপোর্ট করুন</string>
+    <string name="run_sheet_problem_install">ইনস্টল হচ্ছে না, ক্র্যাশ করে, বা সাইন-ইন হয় না</string>
+    <string name="run_sheet_problem_run">খুলছে না বা সাইন-ইন হচ্ছে না।</string>
+    <string name="run_sheet_stops_counting">আজ রাত আর মিস ধরা হবে না।</string>
+
+    <!-- The card about opened apps whose picture has not arrived. -->
+    <plurals name="run_due_sending">
+        <item quantity="one">%1$dটা ছবি যাচ্ছে</item>
+        <item quantity="other">%1$dটা ছবি যাচ্ছে</item>
+    </plurals>
+    <string name="run_due_waiting_long">3 ঘণ্টার বেশি আটকে আছে।</string>
+    <string name="run_due_waiting_long_offline">3 ঘণ্টার বেশি আটকে আছে। ছবি পৌঁছালে কাউন্ট হবে। ইন্টারনেট চালু আছে কি না দেখুন।</string>
+    <plurals name="run_due_opened_timed">
+        <item quantity="one">খোলা হয়েছে, সময়ও ধরা হয়েছে। ছবি পৌঁছালে কাউন্ট হবে।</item>
+        <item quantity="other">খোলা হয়েছে, সময়ও ধরা হয়েছে। ছবিগুলো পৌঁছালে কাউন্ট হবে।</item>
+    </plurals>
+    <plurals name="run_due_missing">
+        <item quantity="one">%1$dটা ছবি নেই</item>
+        <item quantity="other">%1$dটা ছবি নেই</item>
+    </plurals>
+    <string name="run_due_needs">%1$s-এর ছবি লাগবে</string>
+    <string name="run_due_needs_why">আপনি খুলেছেন, কিন্তু ছবি সেভ হয়নি। এখন একটা তুলুন, বা ফোন থেকে বেছে দিন, তাহলে আজ রাত কাউন্ট হবে।</string>
+    <string name="run_due_open_again">আবার খুলুন</string>
+    <string name="run_due_pick">ছবি বেছে নিন</string>
+    <string name="run_due_picked_note">ফোন থেকে বেছে দিলে মালিক দেখবেন ছবিটা গ্যালারি থেকে দেওয়া।</string>
+
+    <!-- The dialog before a night's round starts. -->
+    <string name="run_asks_title">প্রতিটা অ্যাপের একটা ছবি</string>
+    <plurals name="run_asks_body">
+        <item quantity="one">প্রতিটা অ্যাপ %1$d সেকেন্ড খোলা থাকে আর মালিক একটা ছবি পান। Android একবার স্ক্রিন শেয়ারের অনুমতি চাইবে।</item>
+        <item quantity="other">প্রতিটা অ্যাপ %1$d সেকেন্ড খোলা থাকে আর মালিক একটা ছবি পান। Android একবার স্ক্রিন শেয়ারের অনুমতি চাইবে।</item>
+    </plurals>
+    <string name="run_asks_start">শুরু করুন</string>
+    <string name="run_asks_not_now">এখন থাক</string>
+    <string name="run_asks_dont_show">আর দেখাবেন না</string>
+
+    <!-- A crew member's picture. -->
+    <string name="run_picture_open">ছবিটা খুলুন</string>
+    <string name="run_picture_title">রাত %1$d, %2$s</string>
+    <plurals name="run_picture_opened_at_for">
+        <item quantity="one">%1$s খুলেছেন %2$s-এ, অ্যাপে ছিলেন %3$d সেকেন্ড।</item>
+        <item quantity="other">%1$s খুলেছেন %2$s-এ, অ্যাপে ছিলেন %3$d সেকেন্ড।</item>
+    </plurals>
+    <string name="run_picture_opened_at">%1$s খুলেছেন %2$s-এ।</string>
+    <plurals name="run_picture_opened_for">
+        <item quantity="one">%1$s খুলেছেন, অ্যাপে ছিলেন %2$d সেকেন্ড।</item>
+        <item quantity="other">%1$s খুলেছেন, অ্যাপে ছিলেন %2$d সেকেন্ড।</item>
+    </plurals>
+    <string name="run_picture_opened">%1$s খুলেছেন।</string>
+    <string name="run_picture_by_hand">গ্যালারি থেকে দেওয়া।</string>
+    <string name="run_picture_by_app">TestTrack-এর তোলা।</string>
+
+    <!-- Short messages after an action. -->
+    <string name="run_round_cant_open">%1$s এখান থেকে খোলা যাচ্ছে না। ফোনের অ্যাপ লিস্ট থেকে খুলুন।</string>
+    <string name="run_pictures_unreachable">TestTrack-এ পৌঁছানো যায়নি। কানেকশন চেক করুন।</string>
+    <string name="run_vote_play_first">আগে Google Play থেকে %1$s ইনস্টল করুন। অন্য কোথাও থেকে নেওয়া কপি কাউন্ট হয় না।</string>
+    <string name="run_withdraw_unavailable">রিপোর্ট তুলে নেওয়ার অপশন এখনো চালু হয়নি।</string>
+    <plurals name="run_taken_out">
+        <item quantity="one">%1$s তুলে নেওয়া হয়েছে। আপনার %2$d tix ফেরত এসেছে।</item>
+        <item quantity="other">%1$s তুলে নেওয়া হয়েছে। আপনার %2$d tix ফেরত এসেছে।</item>
+    </plurals>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TestTrack</string>
+    <!-- The testing control over the app being tested. -->
+    <string name="dock_wait">একটু অপেক্ষা করুন</string>
+    <string name="dock_open_it">খুলুন</string>
+    <string name="dock_next">পরের অ্যাপ</string>
+    <string name="dock_finish">শেষ করুন</string>
+    <string name="dock_back">TestTrack-এ ফিরুন</string>
+    <string name="dock_play">চালু করুন</string>
+    <string name="dock_pause">পজ করুন</string>
+    <string name="dock_cancel_run">রাউন্ড বাতিল</string>
+    <string name="dock_counted">কাউন্ট হয়েছে</string>
+    <string name="dock_has_sign_in">সাইন-ইন আছে</string>
+    <string name="dock_make_smaller">ছোট করুন</string>
+    <string name="dock_away">অ্যাপের বাইরে</string>
+    <string name="dock_come_back">ফিরে আসুন</string>
+    <string name="dock_come_back_to">%1$s-এ ফিরে আসুন</string>
+    <plurals name="crew_missing_installs">
+        <item quantity="one">%1$dটা অ্যাপ এখনো আপনার ফোনে নেই</item>
+        <item quantity="other">%1$dটা অ্যাপ এখনো আপনার ফোনে নেই</item>
+    </plurals>
+    <string name="crew_install">ইনস্টল</string>
+    <string name="crew_show_all">সব %1$dটা দেখুন</string>
+    <string name="crew_show_fewer">কম দেখুন</string>
+    <string name="crew_install_to_open_all">Open all করতে %1$dটা ইনস্টল করুন</string>
+    <plurals name="crew_open_all_locked">
+        <item quantity="one">Open all করতে এটা ইনস্টল করুন। ইনস্টল হচ্ছে না? রিপোর্ট করুন।</item>
+        <item quantity="other">Open all করতে এগুলো ইনস্টল করুন। কোনোটা ইনস্টল হচ্ছে না? রিপোর্ট করুন।</item>
+    </plurals>
+    <plurals name="crew_open_all_locked_volunteer">
+        <item quantity="one">Open all করতে এটা ইনস্টল করুন। বাকি অ্যাপ একটা একটা করে খোলা যাবে।</item>
+        <item quantity="other">Open all করতে এগুলো ইনস্টল করুন। বাকি অ্যাপ একটা একটা করে খোলা যাবে।</item>
+    </plurals>
+    <string name="crew_install_these">এগুলো ইনস্টল করুন</string>
+    <string name="crew_not_installed">%1$dটা এখনো ইনস্টল হয়নি</string>
+    <string name="crew_install_from_play">%1$dটা Play থেকে ইনস্টল করতে হবে</string>
+    <string name="volunteer_load_failed">Crew লোড হয়নি</string>
+    <string name="volunteer_load_failed_body">ইন্টারনেট কানেকশন চেক করে আবার চেষ্টা করুন</string>
+    <string name="volunteer_retry">রিট্রাই</string>
+    <string name="volunteer_none_body">এখন কোনো crew-তে খালি জায়গা নেই। পরে আবার দেখুন।</string>
+</resources>

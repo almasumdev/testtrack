@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by several places on these screens. -->
+    <string name="seat_sign_in">সাইন-ইন করুন</string>
+    <string name="seat_take_seat">সিট নিন</string>
+    <string name="seat_waits_in">আপনার অ্যাপ %1$s-এ অপেক্ষা করছে</string>
+    <string name="seat_waits_in_a_crew">আপনার অ্যাপ একটা crew-তে অপেক্ষা করছে</string>
+    <string name="seat_not_enough_for_seat">সিট নেওয়ার মতো tix নেই</string>
+    <string name="seat_copied">কপি হয়েছে</string>
+
+    <!-- Open tab, under the crew's name. -->
+    <string name="seat_estimate_none">কবে শুরু হবে এখনো বলা যাচ্ছে না</string>
+    <string name="seat_estimate_tonight">সম্ভবত আজ রাতে শুরু হবে</string>
+    <string name="seat_estimate_tomorrow_night">সম্ভবত কাল রাতে শুরু হবে</string>
+    <plurals name="seat_estimate_days">
+        <item quantity="one">সম্ভবত প্রায় %1$d দিন পর শুরু হবে</item>
+        <item quantity="other">সম্ভবত প্রায় %1$d দিন পর শুরু হবে</item>
+    </plurals>
+    <plurals name="seat_estimate_weeks">
+        <item quantity="one">সম্ভবত প্রায় %1$d সপ্তাহ পর শুরু হবে</item>
+        <item quantity="other">সম্ভবত প্রায় %1$d সপ্তাহ পর শুরু হবে</item>
+    </plurals>
+    <string name="seat_estimate_month">সম্ভবত শুরু হতে এক মাসের বেশি লাগবে</string>
+
+    <!-- Open tab, after the crew's name. -->
+    <string name="seat_seats_none">কোনো সিট খালি নেই</string>
+    <plurals name="seat_seats_left">
+        <item quantity="one">%1$dটা সিট খালি</item>
+        <item quantity="other">%2$dটার মধ্যে %1$dটা সিট খালি</item>
+    </plurals>
+    <string name="seat_open_seats_after_name">%2$s, %1$s</string>
+
+    <!-- Open tab, the steps still to do before you can join. -->
+    <string name="seat_step_group">টেস্টার গ্রুপে জয়েন করুন</string>
+    <string name="seat_step_app">Closed test-এ থাকা অ্যাপ যোগ করুন</string>
+    <string name="seat_step_app_next">অ্যাপ যোগ করুন</string>
+    <plurals name="seat_step_tix">
+        <item quantity="one">%1$d tix থাকতে হবে</item>
+        <item quantity="other">%1$d tix থাকতে হবে</item>
+    </plurals>
+    <string name="seat_step_tix_next">Circle থেকে tix আয় করুন</string>
+    <string name="seat_join_before">জয়েন করার আগে</string>
+    <plurals name="seat_join_steps">
+        <item quantity="one">জয়েন করার আগে %1$dটা কাজ বাকি</item>
+        <item quantity="other">জয়েন করার আগে %1$dটা কাজ বাকি</item>
+    </plurals>
+    <string name="seat_join_next">[b]এরপর: [/b]%1$s</string>
+    <string name="seat_join_line_sign_in">যে Google অ্যাকাউন্ট দিয়ে অ্যাপ টেস্ট করেন, সেটা দিন।</string>
+    <string name="seat_join_line_group">আপনার অ্যাকাউন্ট গ্রুপে যোগ হবে, তাহলে crew-এর বাকি অ্যাপ Play থেকে ইনস্টল করতে পারবেন।</string>
+    <string name="seat_join_line_app">যে অ্যাপটা টেস্ট করাতে চান সেটা যোগ করুন, ফোন থেকে বা Play থেকে। অ্যাপটা closed test-এ থাকতে হবে।</string>
+    <string name="seat_join_line_tix">একটা সিটের দাম [b]%1$s[/b]। আপনার আছে [b]%2$d[/b]। বাকিটা Circle-এ অ্যাপ রিভিউ করে আয় করুন।</string>
+
+    <!-- Open tab, the row asking for two Android permissions. -->
+    <string name="seat_open_first_night">প্রথম রাতের আগে</string>
+    <string name="seat_open_allow_line">Usage access আর টাইমার চালু করুন</string>
+    <string name="seat_open_allow">অনুমতি দিন</string>
+
+    <!-- Open tab, the crew card. -->
+    <string name="seat_open_in_crew">আপনি এই crew-তে আছেন</string>
+    <string name="seat_open_in_lobby">Lobby-তে গিয়ে দেখুন</string>
+    <string name="seat_open_another_later">এটা ভরে গেলে আরেকটা সিট নিতে পারবেন</string>
+    <string name="seat_open_waiting">আপনার অ্যাপ অপেক্ষায় আছে</string>
+    <string name="seat_take_seat_start">সিট নিয়ে নতুন crew শুরু করুন</string>
+    <string name="seat_open_no_crew">এখন কোনো crew ভরছে না</string>
+    <string name="seat_open_new_crew">আপনার সিট দিয়েই নতুন crew শুরু হবে</string>
+
+    <!-- What a seat costs and what comes back. -->
+    <string name="seat_terms_info_alt">তথ্য</string>
+    <plurals name="seat_terms_cost">
+        <item quantity="one">[i]একটা সিটের দাম [b]%1$d tix[/b]। পুরো %1$d ফেরত পাবেন যদি:</item>
+        <item quantity="other">[i]একটা সিটের দাম [b]%1$d tix[/b]। পুরো %1$d ফেরত পাবেন যদি:</item>
+    </plurals>
+    <string name="seat_terms_leave">[b]আগে বের হলে:[/b] crew ভরার আগে অ্যাপ তুলে নেন।</string>
+    <string name="seat_terms_finish">[b]Run শেষ করলে:[/b] run শেষ হওয়া পর্যন্ত প্রতি রাতে লিস্টের সব অ্যাপ খোলেন।</string>
+    <plurals name="seat_terms_start">
+        <item quantity="one">[b]শুরু:[/b] %1$dটা অ্যাপ চেক-ইন হলে আপনার সময়ে রাত 12টায় run শুরু হয়।</item>
+        <item quantity="other">[b]শুরু:[/b] %1$dটা অ্যাপের সবগুলো চেক-ইন হলে আপনার সময়ে রাত 12টায় run শুরু হয়।</item>
+    </plurals>
+
+    <!-- Open tab guide: what a crew is. -->
+    <string name="seat_guide_what">Crew কী</string>
+    <plurals name="seat_guide_developers">
+        <item quantity="one">%1$d জন ডেভেলপার</item>
+        <item quantity="other">%1$d জন ডেভেলপার</item>
+    </plurals>
+    <string name="seat_guide_story">[b]%1$s[/b] নিজেদের অ্যাপ দেন আর [b]%2$s ধরে প্রতিদিন[/b] একে অপরের অ্যাপ খোলেন। সবাই পান আসল ফোনে আসল টেস্টার।</string>
+    <plurals name="seat_guide_testers">
+        <item quantity="one">%1$d জন টেস্টার</item>
+        <item quantity="other">%1$d জন টেস্টার</item>
+    </plurals>
+    <string name="seat_guide_google">Production-এ যাওয়ার আগে Google চায় %2$s ধরে %1$s। একটা crew-তে %3$d জন, তাই দু-একজন ছেড়ে দিলেও শর্ত পূরণ হয়।</string>
+
+    <!-- Open tab guide: four steps. -->
+    <string name="seat_guide_how">যেভাবে চলে</string>
+    <string name="seat_guide_fill">Crew ভরা</string>
+    <string name="seat_guide_fill_line">%1$d জন হওয়া পর্যন্ত Lobby-তে থাকুন</string>
+    <string name="seat_guide_install">বাকি %1$dটা ইনস্টল করুন</string>
+    <string name="seat_guide_install_line">Crew ভরার সময়, Play থেকে</string>
+    <string name="seat_guide_open">প্রতিদিন খুলুন</string>
+    <plurals name="seat_seconds">
+        <item quantity="one">%1$d সেকেন্ড</item>
+        <item quantity="other">%1$d সেকেন্ড</item>
+    </plurals>
+    <string name="seat_guide_open_line">প্রতিটা %1$s, মোট %2$s</string>
+    <string name="seat_guide_apply">Production-এর জন্য apply</string>
+    <string name="seat_guide_apply_line">আপনার অ্যাপের টেস্টার হয়ে গেছে</string>
+
+    <!-- Rules card: six small tiles. -->
+    <string name="seat_rules_heading">নিয়ম</string>
+    <plurals name="seat_fact_apps">
+        <item quantity="one">অ্যাপ</item>
+        <item quantity="other">অ্যাপ</item>
+    </plurals>
+    <string name="seat_fact_apps_label">এক crew-তে</string>
+    <plurals name="seat_fact_nights">
+        <item quantity="one">রাত</item>
+        <item quantity="other">রাত</item>
+    </plurals>
+    <string name="seat_fact_nights_label">আপনার রাত 12টা থেকে</string>
+    <plurals name="seat_fact_tix">
+        <item quantity="one">tix</item>
+        <item quantity="other">tix</item>
+    </plurals>
+    <string name="seat_fact_tix_label">প্রতি সিট</string>
+    <string name="seat_fact_seconds">সে.</string>
+    <string name="seat_fact_seconds_label">প্রতি অ্যাপ, প্রতি রাত</string>
+    <string name="seat_fact_feedback_label">Play ফিডব্যাক পাঠাতে</string>
+    <plurals name="seat_fact_misses">
+        <item quantity="one">মিস</item>
+        <item quantity="other">মিস</item>
+    </plurals>
+    <string name="seat_fact_misses_label">টানা হলে আপনি বাদ</string>
+    <string name="seat_rules_less">কম দেখুন</string>
+    <string name="seat_rules_all">সব নিয়ম</string>
+
+    <!-- Full rules: the run. -->
+    <string name="seat_rules_run">Run</string>
+    <plurals name="seat_rule_starts">
+        <item quantity="one">[b]%1$d[/b]টা অ্যাপ চেক-ইন হওয়ার পর প্রত্যেক মেম্বারের প্রথম রাত 12টায় শুরু হয়। প্রতিটা দিন আপনার সময়ে রাত 12টা থেকে রাত 12টা।</item>
+        <item quantity="other">[b]%1$d[/b]টা অ্যাপের সবগুলো চেক-ইন হওয়ার পর প্রত্যেক মেম্বারের প্রথম রাত 12টায় শুরু হয়। প্রতিটা দিন আপনার সময়ে রাত 12টা থেকে রাত 12টা।</item>
+    </plurals>
+    <string name="seat_rule_sent_back">কোনো অ্যাপ ফেরত গেলে crew আবার ভরা শুরু হয়।</string>
+
+    <!-- Full rules: each night. -->
+    <string name="seat_rules_night">প্রতি রাতে</string>
+    <plurals name="seat_rule_open">
+        <item quantity="one">প্রতিটা অ্যাপ [b]%1$d[/b] সেকেন্ড খোলা থাকে। [b]%2$d[/b] সেকেন্ড সামনে থাকলে আর ছবি উঠলে কাউন্ট হয়।</item>
+        <item quantity="other">প্রতিটা অ্যাপ [b]%1$d[/b] সেকেন্ড খোলা থাকে। [b]%2$d[/b] সেকেন্ড সামনে থাকলে আর ছবি উঠলে কাউন্ট হয়।</item>
+    </plurals>
+    <string name="seat_rule_play_only">শুধু Google Play থেকে ইনস্টল করা অ্যাপ কাউন্ট হয়। অন্য কোথাও থেকে নেওয়া কপি কাউন্ট হয় না।</string>
+    <plurals name="seat_rule_old_version">
+        <item quantity="one">মালিক আপডেট দেওয়ার [b]%1$d[/b] ঘণ্টা পর পুরোনো ভার্সন আর কাউন্ট হয় না।</item>
+        <item quantity="other">মালিক আপডেট দেওয়ার [b]%1$d[/b] ঘণ্টা পর পুরোনো ভার্সন আর কাউন্ট হয় না।</item>
+    </plurals>
+    <string name="seat_rule_feedback">প্রতিটা অ্যাপের জন্য [b]%1$d[/b] নম্বর রাতের মধ্যে Play-তে প্রাইভেট ফিডব্যাক পাঠান, নইলে ওই অ্যাপ খুললেও আর কাউন্ট হবে না।</string>
+
+    <!-- Full rules: missed days. -->
+    <string name="seat_rules_missed">মিস হওয়া দিন</string>
+    <plurals name="seat_rule_missed_day">
+        <item quantity="one">শুধু সেই রাতে যেসব অ্যাপ খোলার কথা ছিল সেগুলোই কাউন্ট হয়। [b]%1$d[/b]টা বা তার বেশি না খুললে, কিংবা একটাও না খুললে, দিনটা মিস।</item>
+        <item quantity="other">শুধু সেই রাতে যেসব অ্যাপ খোলার কথা ছিল সেগুলোই কাউন্ট হয়। [b]%1$d[/b]টা বা তার বেশি না খুললে, কিংবা একটাও না খুললে, দিনটা মিস।</item>
+    </plurals>
+    <plurals name="seat_rule_warning">
+        <item quantity="one">[b]একটা[/b] দিন মিস হলে warning। টানা [b]%1$d[/b]টা হলে আপনার অ্যাপ run থেকে বাদ পড়ে।</item>
+        <item quantity="other">[b]একটা[/b] দিন মিস হলে warning। টানা [b]%1$d[/b]টা হলে আপনার অ্যাপ run থেকে বাদ পড়ে।</item>
+    </plurals>
+
+    <!-- Full rules: the seat's price and when it comes back. -->
+    <plurals name="seat_rules_tix">
+        <item quantity="one">আপনার %1$d tix</item>
+        <item quantity="other">আপনার %1$d tix</item>
+    </plurals>
+    <string name="seat_rule_back_leave">Crew ভরার সময় বের হয়ে গেলে পুরোটা ফেরত।</string>
+    <plurals name="seat_rule_back_reports">
+        <item quantity="one">Run শুরুর আগে [b]%1$d[/b] জন মেম্বার ইনস্টল করতে না পারলে পুরোটা ফেরত।</item>
+        <item quantity="other">Run শুরুর আগে [b]%1$d[/b] জন মেম্বার ইনস্টল করতে না পারলে পুরোটা ফেরত।</item>
+    </plurals>
+    <string name="seat_rule_back_check">Play চেক ফেল করলে, বা Play চেক করার আগেই crew শুরু হয়ে গেলে পুরোটা ফেরত।</string>
+    <string name="seat_rule_back_team">Run শুরুর আগে টিম অ্যাপটা সরিয়ে দিলে পুরোটা ফেরত।</string>
+    <string name="seat_rule_back_finish">শেষ পর্যন্ত প্রতি রাতে লিস্টের সব অ্যাপ খুললে পুরোটা ফেরত।</string>
+    <string name="seat_rule_kept">না হলে tix কেটে রাখা হয়, এমনকি এক রাতে লিস্টের একটা অ্যাপ না খুললেও।</string>
+
+    <!-- Crew page. -->
+    <string name="seat_crews_not_loaded">Crew লোড হয়নি</string>
+
+    <!-- Report dialog. -->
+    <string name="seat_report_title_install">%1$s ইনস্টল হয়নি?</string>
+    <string name="seat_report_title">%1$s রিপোর্ট করবেন?</string>
+    <string name="seat_report_unnamed">%1$s আপনার লেখা দেখবেন, আপনার নাম না।</string>
+    <string name="seat_report_two_members">দুজন মেম্বার একই কথা বললে অ্যাপটা ঠিক করার জন্য ফেরত যায়।</string>
+    <string name="seat_report_volunteer_night">আজ রাতে এটা খুলতে হবে না, তবে অন্তত একটা অ্যাপ খুলুন, নইলে আপনি বাদ।</string>
+    <string name="seat_report_night_off">এটা খুলতে না পারলে আজ রাত মিস ধরা হবে না।</string>
+    <plurals name="seat_report_sends_back">
+        <item quantity="one">%1$dটা রিপোর্ট হলে অ্যাপটা ঠিক করার জন্য ফেরত যায়। Run শুরুর পরেও কাজ না করলে সেই রাতে রিপোর্ট করুন।</item>
+        <item quantity="other">%1$dটা রিপোর্ট হলে অ্যাপটা ঠিক করার জন্য ফেরত যায়। Run শুরুর পরেও কাজ না করলে সেই রাতে রিপোর্ট করুন।</item>
+    </plurals>
+    <plurals name="seat_report_volunteer_limit">
+        <item quantity="one">এক রাতে %1$dটার বেশি অ্যাপ রিপোর্ট করলে কোনো tix পাবেন না।</item>
+        <item quantity="other">এক রাতে %1$dটার বেশি অ্যাপ রিপোর্ট করলে কোনো tix পাবেন না।</item>
+    </plurals>
+    <string name="seat_report_send">পাঠান</string>
+    <string name="seat_report_confirm">রিপোর্ট করুন</string>
+    <string name="seat_report_reason">সমস্যা কী</string>
+    <string name="seat_report_details">বিস্তারিত</string>
+    <string name="seat_report_details_hint">যা জানলে ঠিক করতে সুবিধা হবে</string>
+    <string name="seat_report_optional">অপশনাল</string>
+
+    <!-- Run tab. -->
+    <string name="seat_run_signed_out_title">আজ রাতের অ্যাপ দেখতে সাইন-ইন করুন</string>
+    <string name="seat_run_signed_out_line">একটা সিট নিলে এখানে 14 রাতের টেস্টিং শুরু হয়, এক রাত করে।</string>
+    <string name="seat_run_none_title">কিছু চলছে না</string>
+    <string name="seat_run_none_line">আপনার কোনো crew ভরে গেলে সেই রাতেই শুরু হয়, আর আপনার কাজ এখানে দেখা যায়।</string>
+    <string name="seat_run_yours">আপনার run</string>
+
+    <!-- Lobby tab. -->
+    <string name="seat_lobby_signed_out_title">আপনার crew দেখতে সাইন-ইন করুন</string>
+    <string name="seat_lobby_signed_out_line">আপনি যে crew-তে জয়েন করেছেন, 15টা অ্যাপ না আসা পর্যন্ত সেটা এখানে থাকে।</string>
+    <string name="seat_lobby_none_title">শুরুর অপেক্ষায় কোনো crew নেই</string>
+    <string name="seat_lobby_none_line">খোলা crew-তে একটা অ্যাপ দিন, crew না ভরা পর্যন্ত সেটা এখানে থাকবে।</string>
+    <string name="seat_lobby_again">আবার অ্যাপ দিন</string>
+
+    <!-- Record tab. -->
+    <string name="seat_record_signed_out_title">আপনার Record দেখতে সাইন-ইন করুন</string>
+    <string name="seat_record_signed_out_line">কোনো crew-এর শেষ রাত পার হলে সেটা এখানে আসে, আর সবসময় থেকে যায়।</string>
+    <string name="seat_record_not_loaded">আপনার Record লোড হয়নি</string>
+    <string name="seat_record_none_title">এখনো কিছু শেষ হয়নি</string>
+    <string name="seat_record_none_line">কোনো crew-এর শেষ রাত পার হলে সেটা এখানে আসে, আর থেকে যায়।</string>
+    <string name="seat_record_see_open">খোলা crew দেখুন</string>
+    <string name="seat_record_volunteering">Volunteer হিসেবে</string>
+
+    <!-- Sheet where you pick the app that takes the seat. -->
+    <string name="seat_sheet_title">কোন অ্যাপ দেবেন?</string>
+    <string name="seat_sheet_getting">আপনার অ্যাপ আনা হচ্ছে।</string>
+    <string name="seat_sheet_load_failed">আপনার অ্যাপ লোড করা যায়নি।</string>
+    <string name="seat_sheet_no_apps">আপনি এখনো কোনো অ্যাপ যোগ করেননি।</string>
+    <string name="seat_sheet_in_crew">%1$s-এ সিট নিন</string>
+    <string name="seat_sheet_new_crew">নতুন crew শুরু করুন</string>
+    <string name="seat_sheet_offline">ইন্টারনেট কানেকশন চেক করে আবার চেষ্টা করুন।</string>
+    <string name="seat_sheet_add_first">যে অ্যাপটা টেস্ট করাতে চান সেটা যোগ করুন। Play-তে অ্যাপটার closed test থাকতে হবে।</string>
+    <string name="seat_sheet_blocked">এখন দেওয়া যাবে না</string>
+    <string name="seat_sheet_add_new">নতুন অ্যাপ যোগ করুন</string>
+
+    <!-- Take a seat page. -->
+    <string name="seat_page_title">সিট নিন</string>
+    <string name="seat_page_app_failed">আপনার অ্যাপ লোড করা যায়নি</string>
+    <string name="seat_page_loading">সিট পেজ লোড হচ্ছে</string>
+    <string name="seat_head_rename">Crew যে নাম দেখবে সেটা বদলান</string>
+    <string name="seat_head_save">নাম সেভ করুন</string>
+
+    <!-- Take a seat page: details. -->
+    <string name="seat_details_heading">সিটের বিস্তারিত</string>
+    <plurals name="seat_details_short">
+        <item quantity="one">%1$d tix কম</item>
+        <item quantity="other">%1$d tix কম</item>
+    </plurals>
+    <string name="seat_details_not_enough">যথেষ্ট tix নেই</string>
+    <string name="seat_details_refused">সিট নেওয়া যায়নি</string>
+    <string name="seat_details_wait_next">ওই crew ভরে গেলে পরের সিট নিন।</string>
+    <string name="seat_details_open_crew">Crew খুলুন</string>
+    <string name="seat_details_held">আপনি %1$s আবার %2$s-এ ফেরত চেয়েছেন। টিম উত্তর দিলে নতুন সিট নিতে পারবেন।</string>
+    <string name="seat_details_group_added">টেস্টার গ্রুপ যোগ হয়েছে</string>
+    <string name="seat_details_group_seen">গ্রুপ Play-তে আপনার অ্যাপ দেখতে পাচ্ছে</string>
+    <string name="seat_take_seat_in">%1$s-এ সিট নিন</string>
+    <plurals name="seat_price_title">
+        <item quantity="one">একটা সিট %1$d tix</item>
+        <item quantity="other">একটা সিট %1$d tix</item>
+    </plurals>
+    <plurals name="seat_price_have">
+        <item quantity="one">আপনার আছে %1$d tix</item>
+        <item quantity="other">আপনার আছে %1$d tix</item>
+    </plurals>
+    <string name="seat_price_have_short">আপনার আছে %1$s, আরও %2$d লাগবে</string>
+    <string name="seat_price_open_circle">Circle খুলুন</string>
+    <plurals name="seat_price_back">
+        <item quantity="one">পুরো [b]%1$d tix[/b] ফেরত পাবেন যদি crew ভরার সময় অ্যাপ তুলে নেন, বা শেষ পর্যন্ত প্রতি রাতে সব অ্যাপ খোলেন।</item>
+        <item quantity="other">পুরো [b]%1$d tix[/b] ফেরত পাবেন যদি crew ভরার সময় অ্যাপ তুলে নেন, বা শেষ পর্যন্ত প্রতি রাতে সব অ্যাপ খোলেন।</item>
+    </plurals>
+    <string name="seat_price_open_others">আপনি %2$s ধরে প্রতিদিন বাকি %1$s খুলবেন, তারাও আপনারটা খুলবেন।</string>
+    <plurals name="seat_price_other_apps">
+        <item quantity="one">[b]%1$d[/b]টা অ্যাপ</item>
+        <item quantity="other">[b]%1$d[/b]টা অ্যাপ</item>
+    </plurals>
+    <plurals name="seat_price_days">
+        <item quantity="one">[b]%1$d[/b] দিন</item>
+        <item quantity="other">[b]%1$d[/b] দিন</item>
+    </plurals>
+    <plurals name="seat_price_nightly">
+        <item quantity="one">তাহলে আপনাকে প্রতি রাতে [b]%1$d[/b]টা অ্যাপ খুলতে হবে।</item>
+        <item quantity="other">তাহলে আপনাকে প্রতি রাতে [b]%1$d[/b]টা অ্যাপ খুলতে হবে।</item>
+    </plurals>
+
+    <!-- Picking an app: why it cannot take a seat. -->
+    <string name="seat_block_live">Play-তে লাইভ, তাই দেওয়া যাবে না</string>
+    <string name="seat_block_waits">%1$s-এ অপেক্ষায় আছে</string>
+    <string name="seat_block_waits_own">নিজের crew-তে অপেক্ষায় আছে</string>
+    <string name="seat_block_appeal">%1$s থেকে বাদ, আপিল চলছে</string>
+    <string name="seat_block_appeal_own">Crew থেকে বাদ, আপিল চলছে</string>
+    <string name="seat_need_group">Closed track-এ গ্রুপটা যোগ করুন</string>
+    <string name="seat_need_ready">দেওয়ার জন্য রেডি</string>
+
+    <!-- Two boxes to tick on the Take a seat page. -->
+    <string name="seat_box_countries">সব দেশে পাওয়া যায়</string>
+    <string name="seat_box_devices">কোনো ডিভাইস বাদ দেওয়া নেই</string>
+    <string name="seat_box_countries_why">অন্য দেশের মেম্বাররা এটা ইনস্টল করতে পারবেন না। দুজন সেটা রিপোর্ট করলে আপনি সিট হারাবেন।</string>
+    <string name="seat_box_devices_why">বাদ দেওয়া ফোনের মেম্বাররা এটা ইনস্টল করতে পারবেন না। দুজন সেটা রিপোর্ট করলে আপনি সিট হারাবেন।</string>
+    <string name="seat_box_countries_how">Play Console-এ [b]Closed testing[/b] খুলুন, তারপর [b]Countries/regions[/b], আর সব দেশ যোগ করুন।</string>
+    <string name="seat_box_devices_how">Play Console-এ [b]Device catalog[/b] খুলে বাদ দেওয়া ডিভাইসগুলো সরান।</string>
+
+    <!-- The one line over the Take a seat button. -->
+    <string name="seat_hint_checking">Crew যেভাবে দেখবে সেভাবে Play-তে চেক হচ্ছে</string>
+    <string name="seat_hint_not_shown">Play এখনো গ্রুপকে অ্যাপটা দেখাচ্ছে না</string>
+    <string name="seat_hint_verify">আগে টেস্টার গ্রুপ ভেরিফাই করুন</string>
+    <string name="seat_hint_name">Crew দেখবে এমন একটা নাম দিন</string>
+    <string name="seat_hint_username">টেস্ট অ্যাকাউন্টের ইউজারনেম দিন</string>
+    <string name="seat_hint_password">টেস্ট অ্যাকাউন্টের পাসওয়ার্ড দিন</string>
+    <plurals name="seat_hint_more_tix">
+        <item quantity="one">আরও %1$d tix লাগবে</item>
+        <item quantity="other">আরও %1$d tix লাগবে</item>
+    </plurals>
+    <string name="seat_hint_appeal">আপিলের উত্তরের জন্য অপেক্ষা করুন</string>
+    <string name="seat_hint_boxes">Play Console-এর দুটো বক্সেই টিক দিন</string>
+    <plurals name="seat_hint_take">
+        <item quantity="one">আপনার %2$d থেকে %1$d tix কাটা যাবে</item>
+        <item quantity="other">আপনার %2$d থেকে %1$d tix কাটা যাবে</item>
+    </plurals>
+    <plurals name="seat_hint_take_balance">
+        <item quantity="one">আপনার ব্যালেন্স থেকে %1$d tix কাটা যাবে</item>
+        <item quantity="other">আপনার ব্যালেন্স থেকে %1$d tix কাটা যাবে</item>
+    </plurals>
+
+    <!-- Under the testers group address, when the check on Play failed. -->
+    <string name="seat_check_stock">Play এখনো গ্রুপকে অ্যাপটা দেখাচ্ছে না। নতুন রোলআউট দেখাতে কয়েক ঘণ্টা লাগতে পারে।</string>
+    <string name="seat_check_stock_at">%1$s চেক করা হয়েছে: Play এখনো গ্রুপকে অ্যাপটা দেখাচ্ছে না। নতুন রোলআউট দেখাতে কয়েক ঘণ্টা লাগতে পারে।</string>
+    <string name="seat_ago_now">এইমাত্র</string>
+    <plurals name="seat_ago_minutes">
+        <item quantity="one">%1$d মিনিট আগে</item>
+        <item quantity="other">%1$d মিনিট আগে</item>
+    </plurals>
+    <plurals name="seat_ago_hours">
+        <item quantity="one">%1$d ঘণ্টা আগে</item>
+        <item quantity="other">%1$d ঘণ্টা আগে</item>
+    </plurals>
+    <plurals name="seat_ago_days">
+        <item quantity="one">%1$d দিন আগে</item>
+        <item quantity="other">%1$d দিন আগে</item>
+    </plurals>
+
+    <!-- Take a seat page: the testers group. -->
+    <string name="seat_group_asking">Play-তে চেক হচ্ছে</string>
+    <string name="seat_group_again">আবার চেক করুন</string>
+    <string name="seat_group_verify">Play-তে ভেরিফাই করুন</string>
+    <string name="seat_group_heading">টেস্টার গ্রুপ</string>
+    <string name="seat_group_not_shown">Play এখনো গ্রুপকে আপনার অ্যাপ দেখাচ্ছে না</string>
+    <string name="seat_group_how">যোগ করার নিয়ম</string>
+    <string name="seat_group_copy_action">টেস্টার গ্রুপের ঠিকানা কপি করুন</string>
+    <string name="seat_group_address">টেস্টার গ্রুপের ঠিকানা</string>
+    <string name="seat_group_copy">ঠিকানা কপি করুন</string>
+
+    <!-- Take a seat page: the last part before the button. -->
+    <string name="seat_confirm_heading">সাবমিট করার আগে</string>
+    <string name="seat_confirm_line">দুটোই Play Console-এ ঠিক করতে হয়। না হলে মেম্বাররা আপনার অ্যাপ ইনস্টল করতে পারবেন না।</string>
+
+    <!-- Sign-in details of the app. -->
+    <string name="seat_signin_question">আপনার অ্যাপে কি সাইন-ইন লাগে?</string>
+    <string name="seat_signin_no">সাইন-ইন লাগে না</string>
+    <string name="seat_signin_yes">সাইন-ইন লাগে</string>
+    <string name="seat_signin_why">Play Console-এর \"Sign-in details\"-এ যেমন চায়, তেমন একটা টেস্ট অ্যাকাউন্ট দিন যেটা crew ব্যবহার করতে পারবে। 14 জন টেস্টার এটা দেখবেন, তাই কখনো নিজেরটা দেবেন না।</string>
+    <string name="seat_signin_user_field">ইউজারনেম, ইমেইল বা ফোন</string>
+    <string name="seat_signin_password">পাসওয়ার্ড</string>
+    <string name="seat_signin_password_hint">টেস্ট অ্যাকাউন্টের পাসওয়ার্ড</string>
+    <string name="seat_signin_also">আর কিছু লাগলে (অপশনাল)</string>
+    <string name="seat_signin_also_hint">একটা ওয়ান-টাইম কোড, বা কোন স্ক্রিন স্কিপ করতে হবে</string>
+    <string name="seat_signin_username">ইউজারনেম</string>
+    <string name="seat_signin_copy_username">ইউজারনেম কপি করুন</string>
+    <string name="seat_signin_copy_password">পাসওয়ার্ড কপি করুন</string>
+
+    <string name="seat_error_no_fingerprint">এই ফোনের আইডি পাওয়া যাচ্ছে না, তাই এটা দিয়ে সিট নেওয়া যাবে না।</string>
+</resources>

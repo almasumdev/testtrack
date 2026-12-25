@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="seat_sign_in">Войти</string>
+    <string name="seat_take_seat">Занять место</string>
+    <string name="seat_waits_in">%1$s: ваше приложение ждёт старта</string>
+    <string name="seat_waits_in_a_crew">Ваше приложение ждёт старта в команде</string>
+    <string name="seat_not_enough_for_seat">Не хватает tix на место</string>
+    <string name="seat_copied">Скопировано</string>
+
+    <!-- Open tab, under the crew's name -->
+    <string name="seat_estimate_none">Прогноза старта пока нет</string>
+    <string name="seat_estimate_tonight">Вероятно, старт сегодня ночью</string>
+    <string name="seat_estimate_tomorrow_night">Вероятно, старт завтра ночью</string>
+    <plurals name="seat_estimate_days">
+        <item quantity="one">Старт примерно через %1$d день</item>
+        <item quantity="few">Старт примерно через %1$d дня</item>
+        <item quantity="many">Старт примерно через %1$d дней</item>
+        <item quantity="other">Старт примерно через %1$d дней</item>
+    </plurals>
+    <plurals name="seat_estimate_weeks">
+        <item quantity="one">Старт примерно через %1$d неделю</item>
+        <item quantity="few">Старт примерно через %1$d недели</item>
+        <item quantity="many">Старт примерно через %1$d недель</item>
+        <item quantity="other">Старт примерно через %1$d недель</item>
+    </plurals>
+    <string name="seat_estimate_month">Старт, вероятно, более чем через месяц</string>
+
+    <!-- Open tab, after the crew's name -->
+    <string name="seat_seats_none">Мест нет</string>
+    <plurals name="seat_seats_left">
+        <item quantity="one">Свободно %1$d место из %2$d</item>
+        <item quantity="few">Свободно %1$d места из %2$d</item>
+        <item quantity="many">Свободно %1$d мест из %2$d</item>
+        <item quantity="other">Свободно %1$d мест из %2$d</item>
+    </plurals>
+    <string name="seat_open_seats_after_name">%2$s, %1$s</string>
+
+    <!-- Open tab, the steps still to do before you can join. -->
+    <string name="seat_step_group">Вступите в группу тестировщиков</string>
+    <string name="seat_step_app">Добавьте приложение в закрытом тесте</string>
+    <string name="seat_step_app_next">Добавить приложение</string>
+    <plurals name="seat_step_tix">
+        <item quantity="one">Накопите %1$d tix</item>
+        <item quantity="few">Накопите %1$d tix</item>
+        <item quantity="many">Накопите %1$d tix</item>
+        <item quantity="other">Накопите %1$d tix</item>
+    </plurals>
+    <string name="seat_step_tix_next">Заработать tix в Circle</string>
+    <string name="seat_join_before">Что нужно перед вступлением</string>
+    <plurals name="seat_join_steps">
+        <item quantity="one">%1$d шаг до вступления</item>
+        <item quantity="few">%1$d шага до вступления</item>
+        <item quantity="many">%1$d шагов до вступления</item>
+        <item quantity="other">%1$d шагов до вступления</item>
+    </plurals>
+    <string name="seat_join_next">[b]Дальше: [/b]%1$s</string>
+    <string name="seat_join_line_sign_in">Используйте тот аккаунт Google, с которым тестируете приложения.</string>
+    <string name="seat_join_line_group">Ваш аккаунт вступит в группу, и вы сможете устанавливать приложения команды из Play.</string>
+    <string name="seat_join_line_app">Добавьте приложение для тестирования с телефона или из Play. Оно должно быть в закрытом тесте.</string>
+    <string name="seat_join_line_tix">Место стоит [b]%1$s[/b]. У вас [b]%2$d[/b]. Остальное заработайте отзывами в Circle.</string>
+
+    <!-- Open tab, the row asking for two Android permissions. -->
+    <string name="seat_open_first_night">До первого дня</string>
+    <string name="seat_open_allow_line">Разрешите доступ к данным и таймер</string>
+    <string name="seat_open_allow">Разрешить</string>
+
+    <!-- Open tab, the crew card. -->
+    <string name="seat_open_in_crew">Вы в этой команде</string>
+    <string name="seat_open_in_lobby">Смотрите в Лобби</string>
+    <string name="seat_open_another_later">Следующее место, когда команда наберётся</string>
+    <string name="seat_open_waiting">Ваше приложение ждёт</string>
+    <string name="seat_take_seat_start">Занять место и открыть новую</string>
+    <string name="seat_open_no_crew">Набора в команду нет</string>
+    <string name="seat_open_new_crew">С вашего места начнётся новая</string>
+
+    <!-- Read out for the info icon. -->
+    <string name="seat_terms_info_alt">Информация</string>
+    <plurals name="seat_terms_cost">
+        <item quantity="one">[i]Место стоит [b]%1$d tix[/b]. Все %1$d tix вернутся, если:</item>
+        <item quantity="few">[i]Место стоит [b]%1$d tix[/b]. Все %1$d tix вернутся, если:</item>
+        <item quantity="many">[i]Место стоит [b]%1$d tix[/b]. Все %1$d tix вернутся, если:</item>
+        <item quantity="other">[i]Место стоит [b]%1$d tix[/b]. Все %1$d tix вернутся, если:</item>
+    </plurals>
+    <string name="seat_terms_leave">[b]Уйти заранее:[/b] забрать приложение, пока команда не набрана.</string>
+    <string name="seat_terms_finish">[b]Пройти круг:[/b] каждый день открывать все приложения из списка до конца круга.</string>
+    <plurals name="seat_terms_start">
+        <item quantity="one">[b]Старт:[/b] круг начнётся в полночь по вашему времени, когда пройдёт проверку %1$d приложение.</item>
+        <item quantity="few">[b]Старт:[/b] круг начнётся в полночь по вашему времени, когда пройдут проверку все %1$d приложения.</item>
+        <item quantity="many">[b]Старт:[/b] круг начнётся в полночь по вашему времени, когда пройдут проверку все %1$d приложений.</item>
+        <item quantity="other">[b]Старт:[/b] круг начнётся в полночь по вашему времени, когда пройдут проверку все %1$d приложений.</item>
+    </plurals>
+
+    <!-- Open tab guide -->
+    <string name="seat_guide_what">Что такое команда</string>
+    <plurals name="seat_guide_developers">
+        <item quantity="one">%1$d разработчик</item>
+        <item quantity="few">%1$d разработчика</item>
+        <item quantity="many">%1$d разработчиков</item>
+        <item quantity="other">%1$d разработчиков</item>
+    </plurals>
+    <string name="seat_guide_story">В команде [b]%1$s[/b]. Каждый добавляет своё приложение и открывает чужие [b]каждый день, %2$s подряд[/b]. У всех настоящие тестировщики на настоящих телефонах.</string>
+    <plurals name="seat_guide_testers">
+        <item quantity="one">%1$d тестировщик</item>
+        <item quantity="few">%1$d тестировщика</item>
+        <item quantity="many">%1$d тестировщиков</item>
+        <item quantity="other">%1$d тестировщиков</item>
+    </plurals>
+    <string name="seat_guide_google">Чтобы пустить в продакшен, Google требует %1$s на %2$s. В команде %3$d мест, так что пара выбывших не помеха.</string>
+
+    <!-- Open tab guide -->
+    <string name="seat_guide_how">Как всё проходит</string>
+    <string name="seat_guide_fill">Набор</string>
+    <string name="seat_guide_fill_line">Ждите в Лобби, пока не наберётся %1$d</string>
+    <string name="seat_guide_install">Установите остальные %1$d</string>
+    <string name="seat_guide_install_line">Из Play, пока идёт набор</string>
+    <string name="seat_guide_open">Открывайте их каждый день</string>
+    <plurals name="seat_seconds">
+        <item quantity="one">%1$d секунду</item>
+        <item quantity="few">%1$d секунды</item>
+        <item quantity="many">%1$d секунд</item>
+        <item quantity="other">%1$d секунд</item>
+    </plurals>
+    <string name="seat_guide_open_line">По %1$s, %2$s подряд</string>
+    <string name="seat_guide_apply">Подайте заявку на продакшен</string>
+    <string name="seat_guide_apply_line">Тестировщики у приложения есть</string>
+
+    <!-- Rules card -->
+    <string name="seat_rules_heading">Правила</string>
+    <plurals name="seat_fact_apps">
+        <item quantity="one">приложение</item>
+        <item quantity="few">приложения</item>
+        <item quantity="many">приложений</item>
+        <item quantity="other">приложений</item>
+    </plurals>
+    <string name="seat_fact_apps_label">в команде</string>
+    <plurals name="seat_fact_nights">
+        <item quantity="one">день</item>
+        <item quantity="few">дня</item>
+        <item quantity="many">дней</item>
+        <item quantity="other">дней</item>
+    </plurals>
+    <string name="seat_fact_nights_label">с вашей полуночи</string>
+    <plurals name="seat_fact_tix">
+        <item quantity="one">tix</item>
+        <item quantity="few">tix</item>
+        <item quantity="many">tix</item>
+        <item quantity="other">tix</item>
+    </plurals>
+    <string name="seat_fact_tix_label">за место</string>
+    <string name="seat_fact_seconds">с</string>
+    <string name="seat_fact_seconds_label">на приложение за день</string>
+    <string name="seat_fact_feedback_label">на отзыв в Play</string>
+    <plurals name="seat_fact_misses">
+        <item quantity="one">пропуск</item>
+        <item quantity="few">пропуска</item>
+        <item quantity="many">пропусков</item>
+        <item quantity="other">пропусков</item>
+    </plurals>
+    <string name="seat_fact_misses_label">подряд, и вы выбываете</string>
+    <string name="seat_rules_less">Свернуть</string>
+    <string name="seat_rules_all">Все правила</string>
+
+    <!-- Full rules -->
+    <string name="seat_rules_run">Круг</string>
+    <plurals name="seat_rule_starts">
+        <item quantity="one">Начинается в первую полночь каждого участника после проверки [b]%1$d[/b] приложения. День длится от полуночи до полуночи по вашему времени.</item>
+        <item quantity="few">Начинается в первую полночь каждого участника после проверки всех [b]%1$d[/b] приложений. День длится от полуночи до полуночи по вашему времени.</item>
+        <item quantity="many">Начинается в первую полночь каждого участника после проверки всех [b]%1$d[/b] приложений. День длится от полуночи до полуночи по вашему времени.</item>
+        <item quantity="other">Начинается в первую полночь каждого участника после проверки всех [b]%1$d[/b] приложений. День длится от полуночи до полуночи по вашему времени.</item>
+    </plurals>
+    <string name="seat_rule_sent_back">Если приложение возвращают автору, команда снова набирается.</string>
+
+    <!-- Full rules -->
+    <string name="seat_rules_night">Каждый день</string>
+    <plurals name="seat_rule_open">
+        <item quantity="one">Каждое приложение открыто [b]%1$d[/b] секунду. Засчитывается, если на экране оно [b]%2$d[/b] с и есть скриншот.</item>
+        <item quantity="few">Каждое приложение открыто [b]%1$d[/b] секунды. Засчитывается, если на экране оно [b]%2$d[/b] с и есть скриншот.</item>
+        <item quantity="many">Каждое приложение открыто [b]%1$d[/b] секунд. Засчитывается, если на экране оно [b]%2$d[/b] с и есть скриншот.</item>
+        <item quantity="other">Каждое приложение открыто [b]%1$d[/b] секунд. Засчитывается, если на экране оно [b]%2$d[/b] с и есть скриншот.</item>
+    </plurals>
+    <string name="seat_rule_play_only">Считаются только установки из Google Play. Копия из другого источника не в счёт.</string>
+    <plurals name="seat_rule_old_version">
+        <item quantity="one">Старая версия перестаёт засчитываться через [b]%1$d[/b] час после обновления от автора.</item>
+        <item quantity="few">Старая версия перестаёт засчитываться через [b]%1$d[/b] часа после обновления от автора.</item>
+        <item quantity="many">Старая версия перестаёт засчитываться через [b]%1$d[/b] часов после обновления от автора.</item>
+        <item quantity="other">Старая версия перестаёт засчитываться через [b]%1$d[/b] часов после обновления от автора.</item>
+    </plurals>
+    <string name="seat_rule_feedback">Отправьте личный отзыв в Play о каждом приложении до конца дня [b]%1$d[/b], иначе его открытия перестанут засчитываться.</string>
+
+    <!-- Full rules -->
+    <string name="seat_rules_missed">Пропущенные дни</string>
+    <plurals name="seat_rule_missed_day">
+        <item quantity="one">Считаются только приложения, которые вы должны были открыть в тот день. День пропущен, если не открыто [b]%1$d[/b] из них или больше либо не открыто ни одного.</item>
+        <item quantity="few">Считаются только приложения, которые вы должны были открыть в тот день. День пропущен, если не открыто [b]%1$d[/b] из них или больше либо не открыто ни одного.</item>
+        <item quantity="many">Считаются только приложения, которые вы должны были открыть в тот день. День пропущен, если не открыто [b]%1$d[/b] из них или больше либо не открыто ни одного.</item>
+        <item quantity="other">Считаются только приложения, которые вы должны были открыть в тот день. День пропущен, если не открыто [b]%1$d[/b] из них или больше либо не открыто ни одного.</item>
+    </plurals>
+    <plurals name="seat_rule_warning">
+        <item quantity="one">За [b]один[/b] пропущенный день будет предупреждение. Пропустите [b]%1$d[/b] подряд, и ваше приложение выбудет из круга.</item>
+        <item quantity="few">За [b]один[/b] пропущенный день будет предупреждение. Пропустите [b]%1$d[/b] подряд, и ваше приложение выбудет из круга.</item>
+        <item quantity="many">За [b]один[/b] пропущенный день будет предупреждение. Пропустите [b]%1$d[/b] подряд, и ваше приложение выбудет из круга.</item>
+        <item quantity="other">За [b]один[/b] пропущенный день будет предупреждение. Пропустите [b]%1$d[/b] подряд, и ваше приложение выбудет из круга.</item>
+    </plurals>
+
+    <!-- Full rules -->
+    <plurals name="seat_rules_tix">
+        <item quantity="one">Ваши %1$d tix</item>
+        <item quantity="few">Ваши %1$d tix</item>
+        <item quantity="many">Ваши %1$d tix</item>
+        <item quantity="other">Ваши %1$d tix</item>
+    </plurals>
+    <string name="seat_rule_back_leave">Вернутся полностью, если уйти, пока идёт набор.</string>
+    <plurals name="seat_rule_back_reports">
+        <item quantity="one">Вернутся полностью, если до старта у [b]%1$d[/b] участника приложение не устанавливается.</item>
+        <item quantity="few">Вернутся полностью, если до старта у [b]%1$d[/b] участников приложение не устанавливается.</item>
+        <item quantity="many">Вернутся полностью, если до старта у [b]%1$d[/b] участников приложение не устанавливается.</item>
+        <item quantity="other">Вернутся полностью, если до старта у [b]%1$d[/b] участников приложение не устанавливается.</item>
+    </plurals>
+    <string name="seat_rule_back_check">Вернутся полностью, если проверка в Play не пройдена или команда стартовала раньше, чем Play удалось проверить.</string>
+    <string name="seat_rule_back_team">Вернутся полностью, если поддержка TestTrack уберёт приложение до старта.</string>
+    <string name="seat_rule_back_finish">Вернутся полностью, если вы открываете все приложения из списка каждый день до конца.</string>
+    <string name="seat_rule_kept">Иначе они не возвращаются, даже если за один день не открыто всего одно приложение из списка.</string>
+
+    <!-- Crew page. -->
+    <string name="seat_crews_not_loaded">Команды не загрузились</string>
+
+    <!-- Dialog title when answering whether an app installed. -->
+    <string name="seat_report_title_install">%1$s не устанавливается?</string>
+    <string name="seat_report_title">Пожаловаться на приложение %1$s?</string>
+    <string name="seat_report_unnamed">%1$s увидит ваш текст, но не ваше имя.</string>
+    <string name="seat_report_two_members">После двух таких жалоб приложение вернётся на доработку.</string>
+    <string name="seat_report_volunteer_night">Сегодня его можно не открывать, но откройте хотя бы одно, иначе вы выбываете.</string>
+    <string name="seat_report_night_off">Если открыть не получается, сегодняшний день не пойдёт вам в минус.</string>
+    <plurals name="seat_report_sends_back">
+        <item quantity="one">После %1$d жалобы приложение вернётся на доработку. Если после старта оно всё ещё не работает, пожалуйтесь в тот же день.</item>
+        <item quantity="few">После %1$d жалоб приложение вернётся на доработку. Если после старта оно всё ещё не работает, пожалуйтесь в тот же день.</item>
+        <item quantity="many">После %1$d жалоб приложение вернётся на доработку. Если после старта оно всё ещё не работает, пожалуйтесь в тот же день.</item>
+        <item quantity="other">После %1$d жалоб приложение вернётся на доработку. Если после старта оно всё ещё не работает, пожалуйтесь в тот же день.</item>
+    </plurals>
+    <plurals name="seat_report_volunteer_limit">
+        <item quantity="one">Если жалоб за день больше чем на %1$d приложение, tix за этот день не начисляются.</item>
+        <item quantity="few">Если жалоб за день больше чем на %1$d приложения, tix за этот день не начисляются.</item>
+        <item quantity="many">Если жалоб за день больше чем на %1$d приложений, tix за этот день не начисляются.</item>
+        <item quantity="other">Если жалоб за день больше чем на %1$d приложений, tix за этот день не начисляются.</item>
+    </plurals>
+    <string name="seat_report_send">Отправить</string>
+    <string name="seat_report_confirm">Пожаловаться</string>
+    <string name="seat_report_reason">Что не так</string>
+    <string name="seat_report_details">Подробности</string>
+    <string name="seat_report_details_hint">Всё, что поможет это исправить</string>
+    <string name="seat_report_optional">Необязательно</string>
+
+    <!-- Run tab (tonight\'s apps). -->
+    <string name="seat_run_signed_out_title">Войдите, чтобы увидеть сегодняшние приложения</string>
+    <string name="seat_run_signed_out_line">Займите место, и здесь начнутся четырнадцать дней тестирования, день за днём.</string>
+    <string name="seat_run_none_title">Кругов пока нет</string>
+    <string name="seat_run_none_line">Когда ваша команда наберётся, круг начнётся в ближайшую полночь, а приложения на день появятся здесь.</string>
+    <string name="seat_run_yours">Ваши круги</string>
+
+    <!-- Lobby tab (crews waiting to start). -->
+    <string name="seat_lobby_signed_out_title">Войдите, чтобы увидеть свою команду</string>
+    <string name="seat_lobby_signed_out_line">Ваша команда ждёт здесь, пока не соберутся все пятнадцать приложений.</string>
+    <string name="seat_lobby_none_title">Нет команд в ожидании старта</string>
+    <string name="seat_lobby_none_line">Добавьте приложение в открытую команду, и оно будет ждать здесь, пока не наберутся все.</string>
+    <string name="seat_lobby_again">Добавить приложение снова</string>
+
+    <!-- Record tab (finished crews). -->
+    <string name="seat_record_signed_out_title">Войдите, чтобы увидеть свой архив</string>
+    <string name="seat_record_signed_out_line">Команда попадает сюда, когда закончится её последний день, и остаётся навсегда.</string>
+    <string name="seat_record_not_loaded">Архив не загрузился</string>
+    <string name="seat_record_none_title">Пока ничего не завершено</string>
+    <string name="seat_record_none_line">Команда попадает сюда, когда закончится её последний день, и остаётся здесь.</string>
+    <string name="seat_record_see_open">Открытые команды</string>
+    <string name="seat_record_volunteering">Волонтёрство</string>
+
+    <!-- Sheet where you pick the app that takes the seat. -->
+    <string name="seat_sheet_title">Какое приложение добавить?</string>
+    <string name="seat_sheet_getting">Загружаем ваши приложения.</string>
+    <string name="seat_sheet_load_failed">Не удалось загрузить ваши приложения.</string>
+    <string name="seat_sheet_no_apps">Вы ещё не добавили ни одного приложения.</string>
+    <string name="seat_sheet_in_crew">Занять место: %1$s</string>
+    <string name="seat_sheet_new_crew">Открыть новую команду</string>
+    <string name="seat_sheet_offline">Проверьте интернет и попробуйте ещё раз.</string>
+    <string name="seat_sheet_add_first">Добавьте приложение для тестирования. Ему нужен закрытый тест в Play.</string>
+    <string name="seat_sheet_blocked">Сейчас добавить нельзя</string>
+    <string name="seat_sheet_add_new">Добавить новое приложение</string>
+
+    <!-- Title in the top bar. -->
+    <string name="seat_page_title">Занять место</string>
+    <string name="seat_page_app_failed">Не удалось загрузить приложение</string>
+    <string name="seat_page_loading">Загружается страница места</string>
+    <string name="seat_head_rename">Изменить название, которое видит команда</string>
+    <string name="seat_head_save">Сохранить название</string>
+
+    <!-- Take a seat page -->
+    <string name="seat_details_heading">О месте</string>
+    <plurals name="seat_details_short">
+        <item quantity="one">Не хватает %1$d tix</item>
+        <item quantity="few">Не хватает %1$d tix</item>
+        <item quantity="many">Не хватает %1$d tix</item>
+        <item quantity="other">Не хватает %1$d tix</item>
+    </plurals>
+    <string name="seat_details_not_enough">Не хватает tix</string>
+    <string name="seat_details_refused">Не удалось занять место</string>
+    <string name="seat_details_wait_next">Следующее место можно занять, когда эта команда наберётся.</string>
+    <string name="seat_details_open_crew">Открыть команду</string>
+    <string name="seat_details_held">Вы просите вернуть приложение %1$s (%2$s). Новое место можно занять после ответа поддержки TestTrack.</string>
+    <string name="seat_details_group_added">Группа тестировщиков добавлена</string>
+    <string name="seat_details_group_seen">Play показывает приложение группе</string>
+    <string name="seat_take_seat_in">Занять место: %1$s</string>
+    <plurals name="seat_price_title">
+        <item quantity="one">Место стоит %1$d tix</item>
+        <item quantity="few">Место стоит %1$d tix</item>
+        <item quantity="many">Место стоит %1$d tix</item>
+        <item quantity="other">Место стоит %1$d tix</item>
+    </plurals>
+    <plurals name="seat_price_have">
+        <item quantity="one">У вас %1$d tix</item>
+        <item quantity="few">У вас %1$d tix</item>
+        <item quantity="many">У вас %1$d tix</item>
+        <item quantity="other">У вас %1$d tix</item>
+    </plurals>
+    <string name="seat_price_have_short">У вас %1$s, не хватает %2$d</string>
+    <string name="seat_price_open_circle">Открыть Circle</string>
+    <plurals name="seat_price_back">
+        <item quantity="one">Все [b]%1$d tix[/b] вернутся, если забрать приложение, пока идёт набор, или открывать все приложения каждый день до конца.</item>
+        <item quantity="few">Все [b]%1$d tix[/b] вернутся, если забрать приложение, пока идёт набор, или открывать все приложения каждый день до конца.</item>
+        <item quantity="many">Все [b]%1$d tix[/b] вернутся, если забрать приложение, пока идёт набор, или открывать все приложения каждый день до конца.</item>
+        <item quantity="other">Все [b]%1$d tix[/b] вернутся, если забрать приложение, пока идёт набор, или открывать все приложения каждый день до конца.</item>
+    </plurals>
+    <string name="seat_price_open_others">Вы открываете остальные %1$s каждый день, %2$s подряд, а остальные открывают ваше.</string>
+    <plurals name="seat_price_other_apps">
+        <item quantity="one">[b]%1$d[/b] приложение</item>
+        <item quantity="few">[b]%1$d[/b] приложения</item>
+        <item quantity="many">[b]%1$d[/b] приложений</item>
+        <item quantity="other">[b]%1$d[/b] приложений</item>
+    </plurals>
+    <plurals name="seat_price_days">
+        <item quantity="one">[b]%1$d[/b] день</item>
+        <item quantity="few">[b]%1$d[/b] дня</item>
+        <item quantity="many">[b]%1$d[/b] дней</item>
+        <item quantity="other">[b]%1$d[/b] дней</item>
+    </plurals>
+    <plurals name="seat_price_nightly">
+        <item quantity="one">Итого у вас [b]%1$d[/b] приложение в день.</item>
+        <item quantity="few">Итого у вас [b]%1$d[/b] приложения в день.</item>
+        <item quantity="many">Итого у вас [b]%1$d[/b] приложений в день.</item>
+        <item quantity="other">Итого у вас [b]%1$d[/b] приложений в день.</item>
+    </plurals>
+
+    <!-- Picking an app -->
+    <string name="seat_block_live">Уже опубликовано в Play, добавить нельзя</string>
+    <string name="seat_block_waits">Ждёт старта: %1$s</string>
+    <string name="seat_block_waits_own">Ждёт старта в своей команде</string>
+    <string name="seat_block_appeal">%1$s: исключено, апелляция на рассмотрении</string>
+    <string name="seat_block_appeal_own">Исключено из команды, апелляция на рассмотрении</string>
+    <string name="seat_need_group">Добавьте группу в закрытый канал</string>
+    <string name="seat_need_ready">Можно добавлять</string>
+
+    <!-- Two boxes to tick on the Take a seat page, each with a help bubble. -->
+    <string name="seat_box_countries">Доступно во всех странах</string>
+    <string name="seat_box_devices">Нет ограничений по устройствам</string>
+    <string name="seat_box_countries_why">Участники из других стран не смогут его установить. Две такие жалобы, и вы теряете место.</string>
+    <string name="seat_box_devices_why">Участники с исключёнными телефонами не смогут его установить. Две такие жалобы, и вы теряете место.</string>
+    <string name="seat_box_countries_how">В Play Console откройте [b]Закрытое тестирование[/b], затем [b]Страны/регионы[/b] и добавьте все страны.</string>
+    <string name="seat_box_devices_how">В Play Console откройте [b]Каталог устройств[/b] и уберите исключённые устройства.</string>
+
+    <!-- The one line over the Take a seat button -->
+    <string name="seat_hint_checking">Проверяем в Play, как увидит команда</string>
+    <string name="seat_hint_not_shown">Play пока не показывает его группе</string>
+    <string name="seat_hint_verify">Сначала проверьте группу тестировщиков</string>
+    <string name="seat_hint_name">Дайте название, которое увидит команда</string>
+    <string name="seat_hint_username">Добавьте логин тестового аккаунта</string>
+    <string name="seat_hint_password">Добавьте пароль тестового аккаунта</string>
+    <plurals name="seat_hint_more_tix">
+        <item quantity="one">Нужно ещё %1$d tix</item>
+        <item quantity="few">Нужно ещё %1$d tix</item>
+        <item quantity="many">Нужно ещё %1$d tix</item>
+        <item quantity="other">Нужно ещё %1$d tix</item>
+    </plurals>
+    <string name="seat_hint_appeal">Дождитесь ответа на апелляцию</string>
+    <string name="seat_hint_boxes">Отметьте оба пункта про Play Console</string>
+    <plurals name="seat_hint_take">
+        <item quantity="one">Спишется %1$d tix из ваших %2$d</item>
+        <item quantity="few">Спишется %1$d tix из ваших %2$d</item>
+        <item quantity="many">Спишется %1$d tix из ваших %2$d</item>
+        <item quantity="other">Спишется %1$d tix из ваших %2$d</item>
+    </plurals>
+    <plurals name="seat_hint_take_balance">
+        <item quantity="one">Спишется %1$d tix с баланса</item>
+        <item quantity="few">Спишется %1$d tix с баланса</item>
+        <item quantity="many">Спишется %1$d tix с баланса</item>
+        <item quantity="other">Спишется %1$d tix с баланса</item>
+    </plurals>
+
+    <!-- Under the testers group address, when the check on Play failed. -->
+    <string name="seat_check_stock">Play пока не показывает приложение группе. Новый выпуск может появиться только через несколько часов.</string>
+    <string name="seat_check_stock_at">Проверено %1$s: Play пока не показывает приложение группе. Новый выпуск может появиться только через несколько часов.</string>
+    <string name="seat_ago_now">только что</string>
+    <plurals name="seat_ago_minutes">
+        <item quantity="one">%1$d мин назад</item>
+        <item quantity="few">%1$d мин назад</item>
+        <item quantity="many">%1$d мин назад</item>
+        <item quantity="other">%1$d мин назад</item>
+    </plurals>
+    <plurals name="seat_ago_hours">
+        <item quantity="one">%1$d ч назад</item>
+        <item quantity="few">%1$d ч назад</item>
+        <item quantity="many">%1$d ч назад</item>
+        <item quantity="other">%1$d ч назад</item>
+    </plurals>
+    <plurals name="seat_ago_days">
+        <item quantity="one">%1$d день назад</item>
+        <item quantity="few">%1$d дня назад</item>
+        <item quantity="many">%1$d дней назад</item>
+        <item quantity="other">%1$d дней назад</item>
+    </plurals>
+
+    <!-- The check button -->
+    <string name="seat_group_asking">Спрашиваем Play</string>
+    <string name="seat_group_again">Проверить снова</string>
+    <string name="seat_group_verify">Проверить в Play</string>
+    <string name="seat_group_heading">Группа тестировщиков</string>
+    <string name="seat_group_not_shown">Play пока не показывает приложение группе</string>
+    <string name="seat_group_how">Как добавить</string>
+    <string name="seat_group_copy_action">Скопировать адрес группы тестировщиков</string>
+    <string name="seat_group_address">Адрес группы тестировщиков</string>
+    <string name="seat_group_copy">Скопировать адрес</string>
+
+    <!-- Take a seat page -->
+    <string name="seat_confirm_heading">Перед отправкой</string>
+    <string name="seat_confirm_line">Оба пункта настраиваются в Play Console. Без них участники не смогут установить приложение.</string>
+
+    <!-- Sign-in details of the app, so the crew can test it. -->
+    <string name="seat_signin_question">Нужен вход в приложении?</string>
+    <string name="seat_signin_no">Без входа</string>
+    <string name="seat_signin_yes">Нужен вход</string>
+    <string name="seat_signin_why">Тестовый аккаунт для команды, как в разделе «Учетные данные» в Play Console. Его увидят четырнадцать тестировщиков, поэтому не указывайте свой личный.</string>
+    <string name="seat_signin_user_field">Логин, почта или телефон</string>
+    <string name="seat_signin_password">Пароль</string>
+    <string name="seat_signin_password_hint">Пароль тестового аккаунта</string>
+    <string name="seat_signin_also">Что ещё нужно (необязательно)</string>
+    <string name="seat_signin_also_hint">Одноразовый код или какой экран пропустить</string>
+    <string name="seat_signin_username">Логин</string>
+    <string name="seat_signin_copy_username">Скопировать логин</string>
+    <string name="seat_signin_copy_password">Скопировать пароль</string>
+
+    <!-- Error when Android gives no device identifier. -->
+    <string name="seat_error_no_fingerprint">Этот телефон не даёт себя определить, поэтому занять место с него нельзя.</string>
+</resources>

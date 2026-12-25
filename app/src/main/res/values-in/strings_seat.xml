@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="seat_sign_in">Login</string>
+    <string name="seat_take_seat">Gabung crew</string>
+    <string name="seat_waits_in">Aplikasi kamu menunggu di %1$s</string>
+    <string name="seat_waits_in_a_crew">Aplikasi kamu sedang menunggu di sebuah crew</string>
+    <string name="seat_not_enough_for_seat">Tix belum cukup untuk gabung</string>
+    <string name="seat_copied">Disalin</string>
+
+    <!-- Open tab, under the crew's name: about when it will start. One short line. -->
+    <string name="seat_estimate_none">Belum ada perkiraan mulai</string>
+    <string name="seat_estimate_tonight">Kemungkinan mulai malam ini</string>
+    <string name="seat_estimate_tomorrow_night">Kemungkinan mulai besok malam</string>
+    <plurals name="seat_estimate_days">
+        <item quantity="other">Kemungkinan mulai sekitar %1$d hari lagi</item>
+    </plurals>
+    <plurals name="seat_estimate_weeks">
+        <item quantity="other">Kemungkinan mulai sekitar %1$d minggu lagi</item>
+    </plurals>
+    <string name="seat_estimate_month">Mungkin baru mulai lebih dari sebulan lagi</string>
+
+    <!-- Open tab, after the crew's name: how many seats are still free. Keep short. -->
+    <string name="seat_seats_none">Sudah penuh</string>
+    <plurals name="seat_seats_left">
+        <item quantity="other">sisa %1$d dari %2$d tempat</item>
+    </plurals>
+    <string name="seat_open_seats_after_name">%2$s, %1$s</string>
+
+    <!-- Open tab, the steps still to do before you can join. Each step name is one short line. -->
+    <string name="seat_step_group">Gabung grup tester</string>
+    <string name="seat_step_app">Tambah aplikasi yang sedang closed test</string>
+    <string name="seat_step_app_next">Tambah aplikasi</string>
+    <plurals name="seat_step_tix">
+        <item quantity="other">Punya %1$d tix</item>
+    </plurals>
+    <string name="seat_step_tix_next">Kumpulkan tix di Circle</string>
+    <string name="seat_join_before">Sebelum bisa gabung</string>
+    <plurals name="seat_join_steps">
+        <item quantity="other">%1$d langkah lagi sebelum bisa gabung</item>
+    </plurals>
+    <string name="seat_join_next">[b]Lanjut: [/b]%1$s</string>
+    <string name="seat_join_line_sign_in">Pakai akun Google yang kamu gunakan untuk test aplikasi.</string>
+    <string name="seat_join_line_group">Akun kamu masuk grup itu, jadi aplikasi lain di crew bisa di-install dari Play.</string>
+    <string name="seat_join_line_app">Tambah aplikasi yang mau di-test, dari HP atau dari Play. Harus sedang closed test.</string>
+    <string name="seat_join_line_tix">Gabung crew butuh [b]%1$s[/b]. Kamu punya [b]%2$d[/b]. Kurangnya bisa dikumpulkan dengan review aplikasi di Circle.</string>
+
+    <!-- Open tab, the row asking for two Android permissions. Title, line and button, each one line. -->
+    <string name="seat_open_first_night">Sebelum hari pertama</string>
+    <string name="seat_open_allow_line">Izinkan akses penggunaan dan timer</string>
+    <string name="seat_open_allow">Izinkan</string>
+
+    <!-- Open tab, the crew card. -->
+    <string name="seat_open_in_crew">Kamu ada di crew ini</string>
+    <string name="seat_open_in_lobby">Lihat di Lobby</string>
+    <string name="seat_open_another_later">Bisa gabung lagi setelah crew ini penuh</string>
+    <string name="seat_open_waiting">Aplikasi kamu sedang menunggu</string>
+    <string name="seat_take_seat_start">Gabung dan buka crew baru</string>
+    <string name="seat_open_no_crew">Belum ada crew yang sedang terisi</string>
+    <string name="seat_open_new_crew">Kalau kamu gabung, crew baru dimulai</string>
+
+    <!-- What a seat costs and what comes back. -->
+    <string name="seat_terms_info_alt">Info</string>
+    <plurals name="seat_terms_cost">
+        <item quantity="other">[i]Gabung crew butuh [b]%1$d tix[/b]. Semua %1$d tix kembali kalau:</item>
+    </plurals>
+    <string name="seat_terms_leave">[b]Keluar lebih awal:[/b] keluarkan aplikasi kamu sebelum crew penuh.</string>
+    <string name="seat_terms_finish">[b]Selesai sampai akhir:[/b] buka semua aplikasi di daftar kamu, setiap hari, sampai test selesai.</string>
+    <plurals name="seat_terms_start">
+        <item quantity="other">[b]Mulai:[/b] test dimulai tengah malam waktu kamu, setelah semua %1$d aplikasi lolos cek.</item>
+    </plurals>
+
+    <!-- Open tab guide: what a crew is. -->
+    <string name="seat_guide_what">Apa itu crew</string>
+    <plurals name="seat_guide_developers">
+        <item quantity="other">%1$d developer</item>
+    </plurals>
+    <string name="seat_guide_story">[b]%1$s[/b] memasukkan aplikasi dan saling membukanya [b]setiap hari selama %2$s[/b]. Semua dapat tester asli di HP asli.</string>
+    <plurals name="seat_guide_testers">
+        <item quantity="other">%1$d tester</item>
+    </plurals>
+    <string name="seat_guide_google">Google mewajibkan %1$s selama %2$s sebelum produksi. Satu crew berisi %3$d, jadi tetap aman kalau ada satu dua yang berhenti.</string>
+
+    <!-- Open tab guide: four steps. Each title and each line under it must fit on one line. -->
+    <string name="seat_guide_how">Cara jalannya</string>
+    <string name="seat_guide_fill">Tunggu penuh</string>
+    <string name="seat_guide_fill_line">Tunggu di Lobby sampai %1$d terisi</string>
+    <string name="seat_guide_install">Install %1$d yang lain</string>
+    <string name="seat_guide_install_line">Dari Play, sambil menunggu penuh</string>
+    <string name="seat_guide_open">Buka setiap hari</string>
+    <plurals name="seat_seconds">
+        <item quantity="other">%1$d detik</item>
+    </plurals>
+    <string name="seat_guide_open_line">%1$s per aplikasi, selama %2$s</string>
+    <string name="seat_guide_apply">Ajukan akses produksi</string>
+    <string name="seat_guide_apply_line">Tester aplikasi kamu sudah cukup</string>
+
+    <!-- Rules card: six small tiles. Each tile is a big number, a unit word beside it and a label under it.
+         The number is drawn apart, so the unit has no number in it. Keep units and labels very short. -->
+    <string name="seat_rules_heading">Aturannya</string>
+    <plurals name="seat_fact_apps">
+        <item quantity="other">aplikasi</item>
+    </plurals>
+    <string name="seat_fact_apps_label">dalam satu crew</string>
+    <plurals name="seat_fact_nights">
+        <item quantity="other">hari</item>
+    </plurals>
+    <string name="seat_fact_nights_label">mulai tengah malam</string>
+    <plurals name="seat_fact_tix">
+        <item quantity="other">tix</item>
+    </plurals>
+    <string name="seat_fact_tix_label">untuk gabung</string>
+    <string name="seat_fact_seconds">dtk</string>
+    <string name="seat_fact_seconds_label">per aplikasi, tiap hari</string>
+    <string name="seat_fact_feedback_label">batas feedback Play</string>
+    <plurals name="seat_fact_misses">
+        <item quantity="other">bolong</item>
+    </plurals>
+    <string name="seat_fact_misses_label">beruntun, kamu keluar</string>
+    <string name="seat_rules_less">Ringkas</string>
+    <string name="seat_rules_all">Semua aturan</string>
+
+    <!-- Full rules: the run. -->
+    <string name="seat_rules_run">Masa test</string>
+    <plurals name="seat_rule_starts">
+        <item quantity="other">Mulai pada tengah malam pertama tiap anggota setelah semua [b]%1$d[/b] aplikasi lolos cek. Satu hari dihitung dari tengah malam ke tengah malam, waktu kamu.</item>
+    </plurals>
+    <string name="seat_rule_sent_back">Kalau ada aplikasi yang dikembalikan, crew kembali menunggu sampai penuh.</string>
+
+    <!-- Full rules: each night. -->
+    <string name="seat_rules_night">Setiap hari</string>
+    <plurals name="seat_rule_open">
+        <item quantity="other">Tiap aplikasi dibuka [b]%1$d[/b] detik. Dihitung kalau tampil di layar minimal [b]%2$d[/b] detik dan screenshot-nya ada.</item>
+    </plurals>
+    <string name="seat_rule_play_only">Hanya install dari Google Play yang dihitung. Yang dari tempat lain tidak.</string>
+    <plurals name="seat_rule_old_version">
+        <item quantity="other">Versi lama berhenti dihitung [b]%1$d[/b] jam setelah pemiliknya merilis update.</item>
+    </plurals>
+    <string name="seat_rule_feedback">Kirim feedback pribadi di Play paling lambat hari ke-[b]%1$d[/b] untuk tiap aplikasi. Kalau tidak, test kamu di aplikasi itu tidak dihitung lagi.</string>
+
+    <!-- Full rules: missed days. -->
+    <string name="seat_rules_missed">Hari bolong</string>
+    <plurals name="seat_rule_missed_day">
+        <item quantity="other">Hanya aplikasi yang wajib dibuka hari itu yang dihitung. Hari dianggap bolong kalau [b]%1$d[/b] atau lebih tidak dibuka, atau tidak ada yang kamu buka sama sekali.</item>
+    </plurals>
+    <plurals name="seat_rule_warning">
+        <item quantity="other">Bolong [b]satu[/b] hari dapat peringatan. Bolong [b]%1$d[/b] hari berturut-turut, aplikasi kamu keluar dari crew.</item>
+    </plurals>
+
+    <!-- Full rules: the seat\'s price and when it comes back. "All back" is all the tix. -->
+    <plurals name="seat_rules_tix">
+        <item quantity="other">%1$d tix kamu</item>
+    </plurals>
+    <string name="seat_rule_back_leave">Kembali semua kalau kamu keluar sebelum crew penuh.</string>
+    <plurals name="seat_rule_back_reports">
+        <item quantity="other">Kembali semua kalau [b]%1$d[/b] anggota tidak bisa install aplikasi kamu sebelum test mulai.</item>
+    </plurals>
+    <string name="seat_rule_back_check">Kembali semua kalau cek di Play gagal, atau crew mulai sebelum Play bisa mengeceknya.</string>
+    <string name="seat_rule_back_team">Kembali semua kalau tim TestTrack mengeluarkan aplikasinya sebelum test mulai.</string>
+    <string name="seat_rule_back_finish">Kembali semua kalau kamu buka semua aplikasi di daftar, setiap hari sampai selesai.</string>
+    <string name="seat_rule_kept">Selain itu, tix tidak kembali, bahkan kalau hanya satu aplikasi di daftar tidak dibuka di satu hari.</string>
+
+    <!-- Crew page. -->
+    <string name="seat_crews_not_loaded">Daftar crew tidak bisa dimuat</string>
+
+    <!-- Report dialog, about an app in your crew. -->
+    <string name="seat_report_title_install">%1$s tidak bisa di-install?</string>
+    <string name="seat_report_title">Laporkan %1$s?</string>
+    <string name="seat_report_unnamed">%1$s bisa membaca tulisan kamu, tapi tidak tahu nama kamu.</string>
+    <string name="seat_report_two_members">Kalau dua anggota melaporkannya, aplikasi dikembalikan untuk diperbaiki.</string>
+    <string name="seat_report_volunteer_night">Tidak perlu dibuka hari ini, tapi buka minimal satu aplikasi atau kamu keluar.</string>
+    <string name="seat_report_night_off">Kalau tidak bisa dibuka, hari ini tidak merugikan kamu.</string>
+    <plurals name="seat_report_sends_back">
+        <item quantity="other">%1$d laporan mengembalikannya untuk diperbaiki. Kalau masih error saat test sudah mulai, laporkan di hari itu.</item>
+    </plurals>
+    <plurals name="seat_report_volunteer_limit">
+        <item quantity="other">Melaporkan lebih dari %1$d aplikasi dalam sehari, tidak dapat tix.</item>
+    </plurals>
+    <string name="seat_report_send">Kirim</string>
+    <string name="seat_report_confirm">Laporkan</string>
+    <string name="seat_report_reason">Masalahnya apa</string>
+    <string name="seat_report_details">Detail</string>
+    <string name="seat_report_details_hint">Apa saja yang bisa bantu mereka memperbaikinya</string>
+    <string name="seat_report_optional">Opsional</string>
+
+    <!-- Run tab (tonight\'s apps). Empty pages: a title and one or two lines. -->
+    <string name="seat_run_signed_out_title">Login untuk lihat aplikasi hari ini</string>
+    <string name="seat_run_signed_out_line">Gabung crew, lalu 14 hari test dimulai di sini, hari demi hari.</string>
+    <string name="seat_run_none_title">Belum ada yang jalan</string>
+    <string name="seat_run_none_line">Begitu crew kamu penuh, test mulai malam itu juga, dan daftar aplikasi yang harus dibuka muncul di sini.</string>
+    <string name="seat_run_yours">Test kamu</string>
+
+    <!-- Lobby tab (crews waiting to start). -->
+    <string name="seat_lobby_signed_out_title">Login untuk lihat crew kamu</string>
+    <string name="seat_lobby_signed_out_line">Crew yang kamu ikuti menunggu di sini sampai 15 aplikasi terkumpul.</string>
+    <string name="seat_lobby_none_title">Tidak ada crew yang menunggu</string>
+    <string name="seat_lobby_none_line">Masukkan aplikasi ke crew yang masih buka, lalu tunggu di sini sampai penuh.</string>
+    <string name="seat_lobby_again">Masukkan aplikasi lagi</string>
+
+    <!-- Record tab (finished crews). -->
+    <string name="seat_record_signed_out_title">Login untuk lihat riwayat</string>
+    <string name="seat_record_signed_out_line">Crew masuk ke sini setelah hari terakhirnya selesai, dan tetap tersimpan.</string>
+    <string name="seat_record_not_loaded">Riwayat tidak bisa dimuat</string>
+    <string name="seat_record_none_title">Belum ada yang selesai</string>
+    <string name="seat_record_none_line">Crew masuk ke sini setelah hari terakhirnya selesai, dan tetap tersimpan.</string>
+    <string name="seat_record_see_open">Lihat crew yang masih buka</string>
+    <string name="seat_record_volunteering">Sebagai volunteer</string>
+
+    <!-- Sheet where you pick the app that takes the seat. -->
+    <string name="seat_sheet_title">Aplikasi mana yang masuk?</string>
+    <string name="seat_sheet_getting">Mengambil daftar aplikasi.</string>
+    <string name="seat_sheet_load_failed">Aplikasi kamu tidak bisa dimuat.</string>
+    <string name="seat_sheet_no_apps">Kamu belum menambah aplikasi.</string>
+    <string name="seat_sheet_in_crew">Gabung %1$s</string>
+    <string name="seat_sheet_new_crew">Buka crew baru</string>
+    <string name="seat_sheet_offline">Cek koneksi, lalu coba lagi.</string>
+    <string name="seat_sheet_add_first">Tambah aplikasi yang mau di-test. Harus sedang closed test di Play.</string>
+    <string name="seat_sheet_blocked">Belum bisa masuk</string>
+    <string name="seat_sheet_add_new">Tambah aplikasi baru</string>
+
+    <!-- Take a seat page. -->
+    <string name="seat_page_title">Gabung crew</string>
+    <string name="seat_page_app_failed">Aplikasi kamu tidak bisa dimuat</string>
+    <string name="seat_page_loading">Memuat halaman gabung crew</string>
+    <string name="seat_head_rename">Ubah nama yang dilihat crew</string>
+    <string name="seat_head_save">Simpan nama</string>
+
+    <!-- Take a seat page: details. -->
+    <string name="seat_details_heading">Detail gabung</string>
+    <plurals name="seat_details_short">
+        <item quantity="other">Kurang %1$d tix</item>
+    </plurals>
+    <string name="seat_details_not_enough">Tix belum cukup</string>
+    <string name="seat_details_refused">Gagal gabung crew</string>
+    <string name="seat_details_wait_next">Gabung crew berikutnya setelah crew itu penuh.</string>
+    <string name="seat_details_open_crew">Buka crew</string>
+    <string name="seat_details_held">Kamu sudah minta %1$s dikembalikan ke %2$s. Kamu bisa gabung crew baru setelah tim menjawab.</string>
+    <string name="seat_details_group_added">Grup tester sudah ditambahkan</string>
+    <string name="seat_details_group_seen">Play menampilkan aplikasi kamu ke grup</string>
+    <string name="seat_take_seat_in">Gabung %1$s</string>
+    <plurals name="seat_price_title">
+        <item quantity="other">Gabung crew: %1$d tix</item>
+    </plurals>
+    <plurals name="seat_price_have">
+        <item quantity="other">Kamu punya %1$d tix</item>
+    </plurals>
+    <string name="seat_price_have_short">Kamu punya %1$s, kurang %2$d</string>
+    <string name="seat_price_open_circle">Buka Circle</string>
+    <plurals name="seat_price_back">
+        <item quantity="other">Semua [b]%1$d tix[/b] kembali kalau aplikasinya kamu keluarkan sebelum crew penuh, atau kamu buka semua aplikasi setiap hari sampai selesai.</item>
+    </plurals>
+    <string name="seat_price_open_others">Kamu buka %1$s lain setiap hari selama %2$s, dan mereka buka aplikasi kamu.</string>
+    <plurals name="seat_price_other_apps">
+        <item quantity="other">[b]%1$d[/b] aplikasi</item>
+    </plurals>
+    <plurals name="seat_price_days">
+        <item quantity="other">[b]%1$d[/b] hari</item>
+    </plurals>
+    <plurals name="seat_price_nightly">
+        <item quantity="other">Jadinya kamu membuka [b]%1$d[/b] aplikasi per hari.</item>
+    </plurals>
+
+    <!-- Picking an app: why it cannot take a seat. One short line under the app\'s name. -->
+    <string name="seat_block_live">Sudah rilis di Play, jadi tidak bisa masuk</string>
+    <string name="seat_block_waits">Menunggu di %1$s</string>
+    <string name="seat_block_waits_own">Menunggu di crew-nya</string>
+    <string name="seat_block_appeal">Dikeluarkan dari %1$s, banding masih diproses</string>
+    <string name="seat_block_appeal_own">Dikeluarkan dari crew, banding masih diproses</string>
+    <string name="seat_need_group">Tambahkan grup ke track closed testing-nya</string>
+    <string name="seat_need_ready">Siap masuk</string>
+
+    <!-- Two boxes to tick on the Take a seat page, each with a help bubble. In the "how" lines the bold
+         words are names inside Play Console: use the names Play Console shows in your language. -->
+    <string name="seat_box_countries">Tersedia di semua negara</string>
+    <string name="seat_box_devices">Tidak dibatasi untuk perangkat tertentu</string>
+    <string name="seat_box_countries_why">Anggota di negara lain tidak bisa install. Kalau dua orang melaporkannya, kamu kehilangan tempat di crew.</string>
+    <string name="seat_box_devices_why">Anggota dengan HP yang dikecualikan tidak bisa install. Kalau dua orang melaporkannya, kamu kehilangan tempat di crew.</string>
+    <string name="seat_box_countries_how">Di Play Console, buka [b]Pengujian tertutup[/b], lalu [b]Negara/wilayah[/b], dan tambahkan semua negara.</string>
+    <string name="seat_box_devices_how">Di Play Console, buka [b]Katalog perangkat[/b] dan hapus semua pengecualian perangkat.</string>
+
+    <!-- The one line over the Take a seat button: the first thing still missing. It must fit on one line. -->
+    <string name="seat_hint_checking">Mengecek di Play seperti yang akan dilihat crew</string>
+    <string name="seat_hint_not_shown">Play belum menampilkannya ke grup</string>
+    <string name="seat_hint_verify">Verifikasi grup tester dulu</string>
+    <string name="seat_hint_name">Beri nama yang dilihat crew</string>
+    <string name="seat_hint_username">Isi username akun test</string>
+    <string name="seat_hint_password">Isi password akun test</string>
+    <plurals name="seat_hint_more_tix">
+        <item quantity="other">Butuh %1$d tix lagi</item>
+    </plurals>
+    <string name="seat_hint_appeal">Tunggu tim menjawab banding kamu</string>
+    <string name="seat_hint_boxes">Centang dua kotak Play Console</string>
+    <plurals name="seat_hint_take">
+        <item quantity="other">%1$d tix dipotong dari %2$d tix kamu</item>
+    </plurals>
+    <plurals name="seat_hint_take_balance">
+        <item quantity="other">%1$d tix dipotong dari saldo kamu</item>
+    </plurals>
+
+    <!-- Under the testers group address, when the check on Play failed. -->
+    <string name="seat_check_stock">Play belum menampilkannya ke grup. Rilis baru bisa butuh beberapa jam untuk muncul.</string>
+    <string name="seat_check_stock_at">Dicek %1$s: Play belum menampilkannya ke grup. Rilis baru bisa butuh beberapa jam untuk muncul.</string>
+    <string name="seat_ago_now">baru saja</string>
+    <plurals name="seat_ago_minutes">
+        <item quantity="other">%1$d mnt lalu</item>
+    </plurals>
+    <plurals name="seat_ago_hours">
+        <item quantity="other">%1$d jam lalu</item>
+    </plurals>
+    <plurals name="seat_ago_days">
+        <item quantity="other">%1$d hari lalu</item>
+    </plurals>
+
+    <!-- Take a seat page: the testers group. -->
+    <string name="seat_group_asking">Mengecek ke Play</string>
+    <string name="seat_group_again">Cek lagi</string>
+    <string name="seat_group_verify">Cek di Play</string>
+    <string name="seat_group_heading">Grup tester</string>
+    <string name="seat_group_not_shown">Play belum menampilkan aplikasi kamu ke grup</string>
+    <string name="seat_group_how">Cara menambahkan</string>
+    <string name="seat_group_copy_action">Salin alamat grup tester</string>
+    <string name="seat_group_address">Alamat grup tester</string>
+    <string name="seat_group_copy">Salin alamat</string>
+
+    <!-- Take a seat page: the last part before the button. -->
+    <string name="seat_confirm_heading">Sebelum dikirim</string>
+    <string name="seat_confirm_line">Keduanya diatur di Play Console. Semua anggota butuh ini supaya bisa install aplikasi kamu.</string>
+
+    <!-- Sign-in details of the app, so the crew can test it. -->
+    <string name="seat_signin_question">Aplikasi kamu perlu login?</string>
+    <string name="seat_signin_no">Tanpa login</string>
+    <string name="seat_signin_yes">Perlu login</string>
+    <string name="seat_signin_why">Akun test yang bisa dipakai crew, seperti yang diminta di Detail login di Play Console. Dilihat 14 tester, jadi jangan pakai akun pribadi kamu.</string>
+    <string name="seat_signin_user_field">Username, email, atau nomor HP</string>
+    <string name="seat_signin_password">Password</string>
+    <string name="seat_signin_password_hint">Password akun test</string>
+    <string name="seat_signin_also">Info lain yang perlu (opsional)</string>
+    <string name="seat_signin_also_hint">Kode sekali pakai, atau layar mana yang dilewati</string>
+    <string name="seat_signin_username">Username</string>
+    <string name="seat_signin_copy_username">Salin username</string>
+    <string name="seat_signin_copy_password">Salin password</string>
+
+    <!-- Error when Android gives no device identifier. -->
+    <string name="seat_error_no_fingerprint">HP ini tidak bisa diidentifikasi, jadi tidak bisa gabung crew.</string>
+</resources>

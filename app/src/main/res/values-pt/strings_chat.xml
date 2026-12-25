@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The crew chat page. -->
+    <string name="chat_page_title">Chat da %1$s</string>
+    <string name="chat_page_crew">Equipe</string>
+    <string name="chat_page_muted">Silenciado</string>
+    <string name="chat_page_removed_title">Você não está mais nesta equipe</string>
+    <string name="chat_page_removed_line">O chat dela está fechado para você.</string>
+    <string name="chat_page_failed">O chat não carregou</string>
+
+    <!-- In place of the typing box. -->
+    <string name="chat_closed_removed">Este chat está fechado para você.</string>
+    <string name="chat_closed_gone">Este chat foi apagado junto com os detalhes da equipe.</string>
+    <string name="chat_closed_out">Seu app saiu desta rodada. Você pode ler o chat, mas não escrever.</string>
+    <string name="chat_paused">A moderação pausou suas mensagens neste chat.</string>
+    <string name="chat_closed_ended">A %1$s terminou, então este chat é só para leitura.</string>
+    <string name="chat_closed_goes">Ele some com os detalhes da equipe em %1$s.</string>
+
+    <!-- The line under a member's name. -->
+    <string name="chat_member_crew_finished">A equipe terminou</string>
+    <string name="chat_member_waiting">Aguardando a rodada</string>
+    <string name="chat_member_done">Feito por hoje</string>
+    <string name="chat_member_opened">%1$d de %2$d abertos hoje</string>
+
+    <!-- Deleting your own messages. -->
+    <plurals name="chat_delete_title">
+        <item quantity="one">Excluir esta mensagem?</item>
+        <item quantity="many">Excluir %1$d mensagens?</item>
+        <item quantity="other">Excluir %1$d mensagens?</item>
+    </plurals>
+    <plurals name="chat_delete_body">
+        <item quantity="one">Vai sumir para todos na %1$s. Ainda conta no limite de hoje.</item>
+        <item quantity="many">Vão sumir para todos na %1$s. Ainda contam no limite de hoje.</item>
+        <item quantity="other">Vão sumir para todos na %1$s. Ainda contam no limite de hoje.</item>
+    </plurals>
+    <plurals name="chat_delete_keep">
+        <item quantity="one">Manter</item>
+        <item quantity="many">Manter</item>
+        <item quantity="other">Manter</item>
+    </plurals>
+    <string name="chat_delete">Excluir</string>
+
+    <!-- Names. -->
+    <string name="chat_you">Você</string>
+    <string name="chat_bot_name">Bot da equipe</string>
+    <string name="chat_someone">Alguém</string>
+    <string name="chat_mention_someone">alguém</string>
+    <string name="chat_mention_app">um app</string>
+    <string name="chat_quote_picture">Imagem</string>
+
+    <!-- A message. -->
+    <string name="chat_message_deleted">Mensagem apagada</string>
+    <string name="chat_you_blocked">Você bloqueou este membro.</string>
+    <string name="chat_message_hidden">Mensagem oculta.</string>
+    <string name="chat_message_held">Em análise pela moderação.</string>
+    <string name="chat_team_badge">Moderação do TestTrack</string>
+    <string name="chat_volunteer_tag">Voluntário</string>
+    <string name="chat_go_to_message">Ir para a mensagem</string>
+    <string name="chat_select">Selecionar</string>
+    <string name="chat_unselect">Desmarcar</string>
+    <string name="chat_see_who">Ver quem é</string>
+    <string name="chat_open_picture">Abrir a imagem</string>
+    <string name="chat_show_time">Mostrar o horário</string>
+
+    <!-- Under your own message. -->
+    <string name="chat_not_sent">Não enviada. Toque para tentar de novo</string>
+    <string name="chat_send_queued">Será enviada quando a conexão voltar</string>
+    <string name="chat_sending">Enviando</string>
+    <string name="chat_sent">Enviada</string>
+
+    <!-- Empty chat. -->
+    <string name="chat_empty_title">Nenhuma mensagem ainda</string>
+    <string name="chat_empty_write">Dê um oi para a equipe.</string>
+    <string name="chat_empty_read">Ninguém escreveu neste chat.</string>
+
+    <!-- Over the thread. -->
+    <plurals name="chat_new_count">
+        <item quantity="one">%1$d nova</item>
+        <item quantity="many">%1$d novas</item>
+        <item quantity="other">%1$d novas</item>
+    </plurals>
+    <string name="chat_offline">Sem conexão, mostrando mensagens salvas</string>
+    <string name="chat_go_newest">Ir para a mensagem mais recente</string>
+    <string name="chat_finding">Procurando a mensagem</string>
+    <string name="chat_gone_message">Essa mensagem não existe mais.</string>
+
+    <!-- A picture in a message. -->
+    <string name="chat_picture_waiting">Aguardando envio</string>
+    <string name="chat_picture_yours">Sua imagem</string>
+    <string name="chat_picture_theirs">Uma imagem</string>
+    <string name="chat_picture_load_failed">Não carregou</string>
+    <string name="chat_picture_expired">Imagem expirada</string>
+    <string name="chat_picture_gone_hours">Some em %1$d h</string>
+    <string name="chat_picture_gone_minutes">Some em %1$d min</string>
+
+    <!-- The typing box. -->
+    <string name="chat_replying_to">Respondendo a %1$s</string>
+    <string name="chat_stop_replying">Parar de responder</string>
+    <string name="chat_field_hint">Mensagem para %1$s</string>
+    <string name="chat_field_none_left">Sem mensagens por hoje</string>
+    <plurals name="chat_field_left">
+        <item quantity="one">resta %1$d</item>
+        <item quantity="many">restam %1$d</item>
+        <item quantity="other">restam %1$d</item>
+    </plurals>
+    <plurals name="chat_field_left_spoken">
+        <item quantity="one">Resta %1$d mensagem hoje</item>
+        <item quantity="many">Restam %1$d mensagens hoje</item>
+        <item quantity="other">Restam %1$d mensagens hoje</item>
+    </plurals>
+    <string name="chat_mention_button">Mencionar alguém</string>
+    <string name="chat_mention_row">Mencionar %1$s</string>
+    <string name="chat_send">Enviar</string>
+
+    <!-- Why it cannot be sent. -->
+    <string name="chat_draft_link">Não dá para enviar links aqui. Tire o link para enviar. Para citar um app, digite @ e escolha.</string>
+    <string name="chat_draft_link_caption">Não dá para enviar links aqui. Tire o link para enviar.</string>
+    <plurals name="chat_draft_too_long">
+        <item quantity="one">Passou de %1$d caractere. Encurte para enviar.</item>
+        <item quantity="many">Passou de %1$d caracteres. Encurte para enviar.</item>
+        <item quantity="other">Passou de %1$d caracteres. Encurte para enviar.</item>
+    </plurals>
+    <plurals name="chat_draft_mentions">
+        <item quantity="one">Dá para mencionar no máximo %1$d pessoa ou app por mensagem.</item>
+        <item quantity="many">Dá para mencionar no máximo %1$d pessoas ou apps por mensagem.</item>
+        <item quantity="other">Dá para mencionar no máximo %1$d pessoas ou apps por mensagem.</item>
+    </plurals>
+
+    <!-- The picture button. -->
+    <string name="chat_send_picture">Enviar imagem</string>
+    <string name="chat_no_pictures_button">Sem imagens por hoje</string>
+    <string name="chat_still_loading">O chat ainda está carregando. Tente daqui a pouco.</string>
+    <string name="chat_tip_no_messages">Sem mensagens por hoje. Libera mais depois da meia-noite.</string>
+    <plurals name="chat_tip_no_pictures">
+        <item quantity="one">Sem imagens por hoje. Depois da meia-noite libera mais %1$d.</item>
+        <item quantity="many">Sem imagens por hoje. Depois da meia-noite liberam mais %1$d.</item>
+        <item quantity="other">Sem imagens por hoje. Depois da meia-noite liberam mais %1$d.</item>
+    </plurals>
+
+    <!-- Did not send. -->
+    <string name="chat_fault_no_pictures">Sem imagens por hoje.</string>
+    <string name="chat_fault_no_messages">Sem mensagens por hoje.</string>
+    <string name="chat_fault_no_links">Não dá para enviar links aqui.</string>
+    <string name="chat_fault_not_in_crew">Você não está mais nesta equipe.</string>
+    <string name="chat_fault_picture_lost">Essa imagem não está mais neste celular. Envie de novo.</string>
+    <string name="chat_fault_rules_declined">Aceite as regras do chat para enviar.</string>
+    <string name="chat_send_out">Seu app saiu desta rodada, então você não pode escrever.</string>
+    <string name="chat_send_closed">Não dá para escrever neste chat agora.</string>
+    <string name="chat_send_fix_caption">Corrija a legenda primeiro.</string>
+
+    <!-- Chat button and mark. -->
+    <string name="chat_entry">Chat</string>
+    <string name="chat_entry_read_only">Chat, só leitura</string>
+    <plurals name="chat_entry_unread">
+        <item quantity="one">Chat, %1$d não lida</item>
+        <item quantity="many">Chat, %1$d não lidas</item>
+        <item quantity="other">Chat, %1$d não lidas</item>
+    </plurals>
+    <string name="chat_tile_open">Abrir chat</string>
+    <plurals name="chat_tile_open_unread">
+        <item quantity="one">Abrir chat, %1$d não lida</item>
+        <item quantity="many">Abrir chat, %1$d não lidas</item>
+        <item quantity="other">Abrir chat, %1$d não lidas</item>
+    </plurals>
+    <plurals name="chat_tile_open_muted">
+        <item quantity="one">Abrir chat, silenciado, %1$d não lida</item>
+        <item quantity="many">Abrir chat, silenciado, %1$d não lidas</item>
+        <item quantity="other">Abrir chat, silenciado, %1$d não lidas</item>
+    </plurals>
+
+    <!-- Menu. -->
+    <string name="chat_menu_options">Opções do chat</string>
+    <string name="chat_menu_mute">Silenciar chat</string>
+    <string name="chat_menu_unmute">Reativar som do chat</string>
+    <string name="chat_menu_mute_hint">Menções continuam chegando</string>
+    <string name="chat_menu_members">Membros</string>
+
+    <!-- Selected messages. -->
+    <plurals name="chat_picked">
+        <item quantity="one">%1$d selecionada</item>
+        <item quantity="many">%1$d selecionadas</item>
+        <item quantity="other">%1$d selecionadas</item>
+    </plurals>
+    <string name="chat_reply">Responder</string>
+
+    <!-- Reporting. -->
+    <string name="chat_report_title_person">Denunciar %1$s</string>
+    <string name="chat_report_title_message">Denunciar esta mensagem</string>
+    <string name="chat_report_body">A moderação lê todas as denúncias, em geral em até um dia. O membro não fica sabendo quem denunciou.</string>
+    <string name="chat_report">Denunciar</string>
+    <string name="chat_report_note_required">O que aconteceu</string>
+    <string name="chat_report_note_optional">Adicionar um comentário (opcional)</string>
+    <string name="chat_report_block_too">Bloquear %1$s também</string>
+    <string name="chat_report_reason_spam">Spam ou propaganda</string>
+    <string name="chat_report_reason_abuse">Grosseria, bullying ou ódio</string>
+    <string name="chat_report_reason_sexual">Conteúdo sexual ou violento</string>
+    <string name="chat_report_reason_private">Expõe dados pessoais de alguém</string>
+    <string name="chat_report_reason_scam">Golpe ou truque para ganhar tix</string>
+    <string name="chat_report_thanks">Denúncia recebida. A moderação vai analisar.</string>
+    <string name="chat_report_not_blocked">Recebemos sua denúncia. O bloqueio não funcionou, tente de novo.</string>
+
+    <!-- Blocking. -->
+    <string name="chat_block_title">Bloquear %1$s?</string>
+    <string name="chat_block_body">Você não verá as mensagens dessa pessoa em nenhum chat de equipe, e as menções dela não chegam até você. Ela não é avisada. Dá para desbloquear na aba Você.</string>
+    <string name="chat_block">Bloquear</string>
+
+    <!-- Chat rules. -->
+    <string name="chat_rules_title">Regras do chat</string>
+    <string name="chat_rules_note">A moderação pode remover mensagens e impedir membros de usar o chat.</string>
+    <string name="chat_rules_agree">Concordo</string>
+    <string name="chat_rules_not_now">Agora não</string>
+    <string name="chat_rules_full">Ler as regras completas</string>
+    <string name="chat_rules_kind">Respeite os outros. Sem insultos, bullying ou ódio.</string>
+    <string name="chat_rules_testing">Fale sobre testes. Sem spam nem propaganda.</string>
+    <string name="chat_rules_content">Nada de conteúdo sexual ou violento.</string>
+    <string name="chat_rules_private">Não compartilhe dados pessoais de ninguém.</string>
+    <string name="chat_rules_report">Denuncie o que descumprir estas regras.</string>
+
+    <!-- Blocked members page. -->
+    <string name="chat_blocked_title">Membros bloqueados</string>
+    <string name="chat_blocked_failed">Os membros bloqueados não carregaram</string>
+    <string name="chat_blocked_loading">Carregando membros bloqueados</string>
+    <string name="chat_blocked_empty">Você não bloqueou ninguém.</string>
+    <string name="chat_blocked_empty_line">Quem você bloquear em um chat de equipe aparece aqui, para você poder desbloquear.</string>
+    <string name="chat_blocked_since">Bloqueado em %1$s</string>
+    <string name="chat_blocked_member">Um membro</string>
+    <string name="chat_unblock">Desbloquear</string>
+
+    <!-- Picture editor. -->
+    <string name="chat_editor_crop_turn">Cortar e girar</string>
+    <string name="chat_editor_draw">Desenhar</string>
+    <string name="chat_editor_add_words">Adicionar texto</string>
+    <string name="chat_hide_details">Ocultar dados</string>
+    <string name="chat_editor_undo">Desfazer</string>
+    <string name="chat_editor_done">Concluir</string>
+    <string name="chat_editor_done_drawing">Terminar desenho</string>
+    <string name="chat_editor_done_hiding">Terminar de ocultar</string>
+    <string name="chat_editor_cancel_crop">Cancelar corte</string>
+    <string name="chat_editor_done_crop">Concluir corte</string>
+    <string name="chat_editor_turn">Girar 90 graus</string>
+    <string name="chat_editor_crop_free">Livre</string>
+    <string name="chat_editor_pick_colour">Usar esta cor</string>
+    <string name="chat_editor_caption_hint">Adicione uma legenda...</string>
+    <string name="chat_editor_not_ready">Não deu para preparar essa imagem. Tente de novo.</string>
+    <string name="chat_editor_unreadable">Não deu para abrir essa imagem. Tente outra.</string>
+    <string name="chat_editor_hide_help">Arraste caixas sobre nomes, e-mails e fotos. Use dois dedos para dar zoom.</string>
+    <string name="chat_editor_hidden_none">Nada oculto ainda</string>
+    <plurals name="chat_editor_hidden">
+        <item quantity="one">%1$d área oculta</item>
+        <item quantity="many">%1$d áreas ocultas</item>
+        <item quantity="other">%1$d áreas ocultas</item>
+    </plurals>
+
+    <!-- Cropping a profile photo. -->
+    <string name="chat_crop_title">Mova e ajuste com dois dedos</string>
+    <string name="chat_crop_failed">Não deu para abrir essa foto. Escolha outra.</string>
+    <string name="chat_crop_circle">Sua foto aparece em um círculo.</string>
+    <string name="chat_crop_use">Usar foto</string>
+
+    <!-- Full screen picture. -->
+    <string name="chat_viewer_from">Imagem de %1$s</string>
+    <string name="chat_viewer_picture">A imagem</string>
+    <string name="chat_viewer_load_failed">Não deu para carregar a imagem</string>
+    <string name="chat_clear_search">Limpar busca</string>
+
+    <!-- Review screenshot box. -->
+    <string name="chat_proof_capture">Capturar no Play</string>
+    <string name="chat_proof_none">Nenhum print ainda</string>
+    <string name="chat_proof_take">Tire no Google Play</string>
+    <string name="chat_proof_play_hint">O Play abre com um botão de câmera por cima</string>
+    <string name="chat_proof_gallery">Escolher da galeria</string>
+    <string name="chat_proof_yours">Seu print da avaliação</string>
+    <string name="chat_open_screenshot">Abrir o print</string>
+    <string name="chat_proof_remove">Remover o print</string>
+    <string name="chat_proof_gallery_chip">Galeria</string>
+    <string name="chat_proof_replace">Trocar por um da galeria</string>
+    <string name="chat_proof_retake">Refazer</string>
+    <string name="chat_proof_retake_play">Refazer no Play</string>
+
+    <!-- Review thread. -->
+    <string name="chat_thread_developer">Desenvolvedor</string>
+    <plurals name="chat_thread_characters">
+        <item quantity="one">%1$d caractere</item>
+        <item quantity="many">%1$d caracteres</item>
+        <item quantity="other">%1$d caracteres</item>
+    </plurals>
+    <string name="chat_thread_picture_removed">Imagem removida</string>
+    <string name="chat_thread_more">Saiba mais</string>
+
+    <!-- Feedback waiting for you. -->
+    <string name="chat_waiting_signin_title">Entre para ver seus feedbacks</string>
+    <string name="chat_waiting_signin_line">Os feedbacks dos seus apps chegam aqui.</string>
+    <string name="chat_waiting_signin">Entrar</string>
+    <string name="chat_waiting_failed">As pendências não carregaram</string>
+    <string name="chat_waiting_empty_title">Nada para analisar</string>
+    <string name="chat_waiting_empty_line">Os feedbacks dos seus apps aparecem aqui.</string>
+    <string name="chat_waiting_ask_feedback">Pedir feedback</string>
+    <string name="chat_waiting_heading">Feedbacks dos seus apps</string>
+    <string name="chat_waiting_reviewer">Um avaliador</string>
+    <string name="chat_waiting_note_live">%1$s, app publicado</string>
+    <string name="chat_waiting_note_test">%1$s, teste fechado</string>
+    <string name="chat_waiting_note_live_time">%1$s, app publicado, %2$s</string>
+    <string name="chat_waiting_note_test_time">%1$s, teste fechado, %2$s</string>
+    <string name="chat_waiting_for_you">Esperando você</string>
+
+    <!-- One review's page. -->
+    <string name="chat_waiting_load_failed">Não deu para carregar</string>
+    <string name="chat_waiting_ask_again_title">Pedir um novo print?</string>
+    <string name="chat_waiting_ask_again_body">O avaliador tem %1$s para mostrar no Play de novo. Até lá, %2$s ficam retidos. Você só pode pedir uma vez.</string>
+    <plurals name="chat_waiting_hours">
+        <item quantity="one">%1$d hora</item>
+        <item quantity="many">%1$d horas</item>
+        <item quantity="other">%1$d horas</item>
+    </plurals>
+    <string name="chat_waiting_ask">Pedir</string>
+    <string name="chat_waiting_accept_title">Aceitar mesmo assim?</string>
+    <string name="chat_waiting_accept">Aceitar e pagar</string>
+
+    <!-- Popup lines. -->
+    <string name="chat_snack_offline">Não deu para acessar o TestTrack. Verifique sua conexão.</string>
+    <string name="chat_snack_picture_unreadable">Não deu para abrir essa imagem. Tente outra.</string>
+    <string name="chat_snack_dismiss">Dispensar</string>
+</resources>

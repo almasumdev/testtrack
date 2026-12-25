@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ===== Shared words. ===== -->
+    <string name="apps_save">Guardar</string>
+    <string name="apps_name">Nombre</string>
+    <string name="apps_optional">Opcional</string>
+    <string name="apps_about_title">Sobre la app</string>
+    <string name="apps_short_description">Descripción breve</string>
+    <string name="apps_full_description">Descripción completa</string>
+    <string name="apps_closed_test">Prueba cerrada</string>
+    <string name="apps_live">Publicada</string>
+    <string name="apps_how_to_add">Cómo agregarlo</string>
+    <string name="apps_waiting_play">Esperando a Play</string>
+    <string name="apps_crew_test">Prueba en equipo</string>
+    <string name="apps_your_app">Tu app</string>
+
+    <!-- ===== My apps list. ===== -->
+    <string name="apps_signed_out_title">Inicia sesión y mira tus apps</string>
+    <string name="apps_signed_out_body">Tus apps y cómo le va a cada una pertenecen a tu cuenta.</string>
+    <string name="apps_sign_in">Iniciar sesión</string>
+    <string name="apps_offline_title">No cargaron tus apps</string>
+    <string name="apps_empty_title">Todavía no has agregado nada</string>
+    <string name="apps_empty_body">Agrega tu app una vez. Luego, desde su página, métela en un equipo para la prueba cerrada de Play o pide comentarios a otros desarrolladores.</string>
+    <string name="apps_empty_add">Agregar una app</string>
+    <string name="apps_loading_list">Cargando tus apps</string>
+    <string name="apps_loading_one">Cargando la app</string>
+    <string name="apps_load_failed">No se pudieron cargar tus apps</string>
+    <string name="apps_gone_title">Esta app no está en Mis apps</string>
+    <string name="apps_gone_body">Puede que se haya eliminado en otro teléfono.</string>
+    <string name="apps_live_on_play">Publicada en Google Play</string>
+
+    <!-- Line under an app's name. -->
+    <plurals name="apps_status_to_check">
+        <item quantity="one">%1$s reseña por revisar</item>
+        <item quantity="many">%1$s reseñas por revisar</item>
+        <item quantity="other">%1$s reseñas por revisar</item>
+    </plurals>
+    <string name="apps_status_day">Día %1$d de %2$d en %3$s</string>
+    <string name="apps_status_all_days">Los %1$d días completos</string>
+    <string name="apps_status_starts_tonight">Empieza hoy en %1$s</string>
+    <string name="apps_status_being_checked">En revisión en %1$s</string>
+    <string name="apps_status_waiting_in">Esperando en %1$s</string>
+    <plurals name="apps_status_reviews_in">
+        <item quantity="one">%1$d de %2$d reseña recibida</item>
+        <item quantity="many">%1$d de %2$d reseñas recibidas</item>
+        <item quantity="other">%1$d de %2$d reseñas recibidas</item>
+    </plurals>
+    <string name="apps_status_collecting">Juntando comentarios</string>
+    <plurals name="apps_crew_tests_done">
+        <item quantity="one">Prueba en equipo hecha</item>
+        <item quantity="many">%1$d pruebas en equipo hechas</item>
+        <item quantity="other">%1$d pruebas en equipo hechas</item>
+    </plurals>
+    <plurals name="apps_status_all_reviews_in">
+        <item quantity="one">%1$d reseña recibida</item>
+        <item quantity="many">Las %1$d reseñas recibidas</item>
+        <item quantity="other">Las %1$d reseñas recibidas</item>
+    </plurals>
+    <string name="apps_status_feedback_closed">Solicitud cerrada</string>
+    <string name="apps_status_not_in_crew">Sin equipo</string>
+    <string name="apps_status_ready_feedback">Lista para comentarios</string>
+    <string name="apps_status_add_group">Agrega el grupo a su prueba</string>
+    <string name="apps_status_ready_crew">Lista para un equipo</string>
+
+    <!-- ===== Problems. ===== -->
+    <string name="apps_problem_show">Ver qué pasa</string>
+    <string name="apps_problems_pair">%1$s. %2$s</string>
+    <string name="apps_problem_pane">Qué pasa con %1$s</string>
+    <string name="apps_problem_open_app">Abrir app</string>
+    <string name="apps_problem_unlisted_title">No se puede instalar</string>
+    <string name="apps_problem_unverified_title">Aún sin verificar</string>
+    <string name="apps_problem_sent_back_title">Devuelta por %1$s</string>
+    <string name="apps_problem_sent_back_title_noname">Devuelta por su equipo</string>
+    <string name="apps_problem_taken_out_title">Sacada de %1$s</string>
+    <string name="apps_problem_taken_out_title_noname">Sacada de su equipo</string>
+    <string name="apps_problem_unlisted_body">Los testers no pudieron instalarla, así que está fuera de Circle por ahora.</string>
+    <string name="apps_problem_unverified_body">Agrega el grupo de testers a tu prueba cerrada y toca Verificar.</string>
+    <string name="apps_problem_sent_back_body">Arregla lo que encontró el equipo y vuelve a meterla.</string>
+    <string name="apps_problem_taken_out_body">Ya no está en esta ronda.</string>
+
+    <!-- ===== One app's page. ===== -->
+    <string name="apps_delete_app">Eliminar app</string>
+    <string name="apps_cant_delete">No se puede eliminar.</string>
+    <string name="apps_action_failed">No funcionó</string>
+    <string name="apps_change_icon">Cambiar ícono</string>
+    <string name="apps_rename">Cambiar nombre</string>
+    <string name="apps_verified_play">Verificada en Play</string>
+    <string name="apps_verified_crew">Verificada por su equipo</string>
+    <string name="apps_verified_review">Verificada por una reseña</string>
+    <string name="apps_not_verified">Sin verificar</string>
+    <string name="apps_checking_play">Consultando Play</string>
+    <string name="apps_its_live">Ya está publicada</string>
+    <string name="apps_mark_live_title">¿Marcar %1$s como publicada?</string>
+    <string name="apps_mark_live_body">Revisamos su página de Play. Una vez publicada, no puede volver a entrar en un equipo.</string>
+    <string name="apps_mark_live_confirm">Marcar publicada</string>
+    <string name="apps_delete_title">¿Eliminar %1$s?</string>
+    <string name="apps_delete_body">Se quita de Mis apps.</string>
+    <string name="apps_delete_confirm">Eliminar</string>
+
+    <string name="apps_edit_title">Editar detalles</string>
+    <string name="apps_edit_failed">No se pudo guardar</string>
+    <string name="apps_about_from_play">De Play</string>
+
+    <!-- Unverified card. -->
+    <string name="apps_verify_add_group">Agrega nuestro grupo de testers</string>
+    <string name="apps_verify_live_body">Google Play no respondió cuando la agregaste. Seguimos consultando, o puedes revisar ahora.</string>
+    <string name="apps_verify_closed_body">Agrega esta dirección a los testers de tu prueba cerrada y toca Verificar ahora.</string>
+    <string name="apps_verify_other_title">Otras formas de verificarla</string>
+    <string name="apps_verify_other_body">También se verifica cuando dos miembros de un equipo la instalan, o cuando aceptas una reseña.</string>
+    <string name="apps_verify_now">Verificar ahora</string>
+
+    <!-- ===== Crew block. ===== -->
+    <string name="apps_crew_when">Antes de producción</string>
+    <string name="apps_crew_start_line">Los días de prueba que pide Google</string>
+    <string name="apps_find_crew">Buscar un equipo</string>
+    <string name="apps_put_in">Meter</string>
+    <string name="apps_crew_reports_footer">Lo que escribieron los miembros, lo más nuevo primero. No se muestra quién lo escribió.</string>
+    <string name="apps_crew_live_apps">Publicadas: comentarios, no equipos</string>
+    <string name="apps_crew_not_yet">Aún sin equipo</string>
+    <string name="apps_crew_filling">En %1$s, llenándose</string>
+    <string name="apps_crew_checking">En %1$s, la están revisando</string>
+    <string name="apps_crew_starts">%1$s empieza a medianoche, tu hora</string>
+    <string name="apps_crew_nights_done">Ya cumpliste tus noches en %1$s</string>
+    <string name="apps_crew_sent_back">%1$s la devolvió</string>
+    <string name="apps_crew_left">Salió de %1$s por días perdidos</string>
+
+    <!-- ===== Feedback block. ===== -->
+    <string name="apps_feedback_heading">Comentarios</string>
+    <string name="apps_feedback_when">Cuando quieras</string>
+    <string name="apps_feedback_start_line">Gente real la prueba y la reseña</string>
+    <string name="apps_feedback_get_reviews">Conseguir reseñas</string>
+    <string name="apps_feedback_ask">Pedir</string>
+    <string name="apps_feedback_ask_again">Pedir de nuevo</string>
+    <string name="apps_feedback_earlier">Anteriores</string>
+    <string name="apps_request_on_circle">En Circle</string>
+    <string name="apps_request_off_circle">Fuera de Circle</string>
+    <string name="apps_request_done">Terminada</string>
+    <string name="apps_request_closed">Cerrada</string>
+    <string name="apps_request_on_circle_on">En Circle %1$s</string>
+    <string name="apps_request_off_circle_on">Fuera %1$s</string>
+    <string name="apps_request_done_on">Terminada %1$s</string>
+    <string name="apps_request_closed_on">Cerrada %1$s</string>
+    <plurals name="apps_request_all_in">
+        <item quantity="one">Ya llegó la reseña</item>
+        <item quantity="many">Llegaron las %1$d reseñas</item>
+        <item quantity="other">Llegaron las %1$d reseñas</item>
+    </plurals>
+    <string name="apps_request_none_in">Aún sin reseñas</string>
+    <plurals name="apps_request_some_in">
+        <item quantity="one">%1$d de %2$d reseña recibida</item>
+        <item quantity="many">%1$d de %2$d reseñas recibidas</item>
+        <item quantity="other">%1$d de %2$d reseñas recibidas</item>
+    </plurals>
+    <string name="apps_faces_word_done">hechas</string>
+    <string name="apps_faces_word_to_check">por revisar</string>
+    <string name="apps_faces_word_under_way">en proceso</string>
+    <string name="apps_faces_word_open">libres</string>
+    <plurals name="apps_faces_spoken_done">
+        <item quantity="one">%1$d hecha</item>
+        <item quantity="many">%1$d hechas</item>
+        <item quantity="other">%1$d hechas</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_to_check">
+        <item quantity="one">%1$d por revisar</item>
+        <item quantity="many">%1$d por revisar</item>
+        <item quantity="other">%1$d por revisar</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_under_way">
+        <item quantity="one">%1$d en proceso</item>
+        <item quantity="many">%1$d en proceso</item>
+        <item quantity="other">%1$d en proceso</item>
+    </plurals>
+    <plurals name="apps_faces_spoken_open">
+        <item quantity="one">%1$d libre</item>
+        <item quantity="many">%1$d libres</item>
+        <item quantity="other">%1$d libres</item>
+    </plurals>
+    <string name="apps_faces_none">Sin reseñas</string>
+    <string name="apps_feedback_cant_install">Los testers no pueden instalarla</string>
+    <string name="apps_feedback_fix">Arreglar</string>
+    <plurals name="apps_feedback_waiting">
+        <item quantity="one">%1$d te espera</item>
+        <item quantity="many">%1$d te esperan</item>
+        <item quantity="other">%1$d te esperan</item>
+    </plurals>
+    <string name="apps_feedback_check">Revisar</string>
+    <plurals name="apps_feedback_tix_back">
+        <item quantity="one">Volvió %1$d tix</item>
+        <item quantity="many">Volvieron %1$d tix</item>
+        <item quantity="other">Volvieron %1$d tix</item>
+    </plurals>
+    <string name="apps_feedback_on_it">Los testers están en eso</string>
+
+    <!-- ===== Picker. ===== -->
+    <string name="apps_picker_title">¿Comentarios sobre qué app?</string>
+    <string name="apps_picker_can_go">Las apps con las que puedes pedir ahora.</string>
+    <string name="apps_picker_none">Todavía no has agregado ninguna app.</string>
+    <string name="apps_picker_all_open">Cada una de tus apps ya tiene una solicitud abierta.</string>
+    <string name="apps_picker_add">Agregar app nueva</string>
+
+    <!-- ===== Add an app. ===== -->
+    <string name="apps_add_title">Agregar una app</string>
+    <string name="apps_add_group_heading">Primero, agrega nuestro grupo de testers</string>
+    <string name="apps_add_pick_from_phone">Elegir de este teléfono</string>
+    <string name="apps_add_pick_line">Sirve aunque Play aún no esté listo</string>
+    <string name="apps_add_pick">Elegir</string>
+    <string name="apps_add_or">o</string>
+    <string name="apps_add_link_field">Enlace de Play o nombre del paquete</string>
+    <string name="apps_add_finding">Buscando tu app</string>
+    <string name="apps_add_find">Buscar mi app</string>
+    <string name="apps_add_to_mine">Agregar a Mis apps</string>
+    <string name="apps_add_found">Encontrada en Play</string>
+
+    <string name="apps_pick_title">Elige tu app</string>
+    <string name="apps_pick_search">Busca por nombre o paquete</string>
+    <string name="apps_pick_none">No hay apps para elegir en este teléfono.</string>
+    <string name="apps_pick_no_match">Ninguna app de este teléfono coincide con \"%1$s\".</string>
+    <string name="apps_pick_picked">Elegida</string>
+    <string name="apps_app_icon">Ícono de la app</string>
+    <string name="apps_testbuild_title">Esta es una build de prueba</string>
+    <string name="apps_testbuild_why">No es la copia instalada desde Play, así que los testers no podrían encontrarla.</string>
+    <string name="apps_testbuild_step_install">1. Instala tu app desde Play.</string>
+    <string name="apps_testbuild_step_pick_here">2. Elígela aquí.</string>
+    <string name="apps_testbuild_step_choose_another">2. Toca Elegir otra app y selecciónala.</string>
+    <string name="apps_choose_another">Elegir otra app</string>
+    <string name="apps_not_checked">Aún sin revisar</string>
+    <string name="apps_rename_title">El nombre de la app</string>
+    <string name="apps_rename_hint">Como aparece en Play</string>
+    <string name="apps_picked_live_note">La buscamos en la página pública de Google Play mientras la agregas.</string>
+    <string name="apps_picked_closed_note">La verificamos en Play cuando nuestro grupo de testers esté en tu prueba cerrada. Puedes meterla en un equipo antes.</string>
+
+    <!-- Lookup errors. -->
+    <string name="apps_lookup_offline_title">No se pudo conectar</string>
+    <string name="apps_lookup_offline_body">Revisa tu conexión a internet e intenta de nuevo. Tu enlace sigue aquí.</string>
+    <string name="apps_lookup_link_title">Revisa el enlace</string>
+    <string name="apps_lookup_link_body">Escribe un enlace completo de Play o el nombre del paquete, como com.eazyverse.timelapse.</string>
+    <string name="apps_lookup_not_found_title">No encontramos esta app</string>
+    <string name="apps_lookup_not_found_body">Revisa el nombre del paquete. Si tu app aún no es pública, elige Prueba cerrada.</string>
+    <string name="apps_lookup_hidden_title">No podemos ver esta ficha</string>
+    <string name="apps_lookup_hidden_body">Revisa que nuestro grupo de testers esté en tu prueba cerrada y que la versión ya esté publicada. ¿Lo acabas de agregar? Play puede tardar unas horas. También puedes elegirla de este teléfono.</string>
+    <string name="apps_lookup_down_title">La consulta a Play falla de nuestro lado</string>
+    <string name="apps_lookup_down_body">Tu app está bien. Intenta de nuevo o elígela de este teléfono.</string>
+    <string name="apps_lookup_unavailable_title">La búsqueda de apps no está disponible</string>
+    <string name="apps_lookup_other_title">No se pudo encontrar tu app</string>
+
+    <string name="apps_bad_picture">No se pudo usar esa imagen. Prueba con otra.</string>
+    <string name="apps_unreachable">No pudimos conectar con TestTrack. Revisa tu conexión.</string>
+
+    <!-- ===== Reports. ===== -->
+    <plurals name="apps_reports_count">
+        <item quantity="one">%1$d reporte</item>
+        <item quantity="many">%1$d reportes</item>
+        <item quantity="other">%1$d reportes</item>
+    </plurals>
+    <string name="apps_reports_show_less">Ver menos</string>
+    <string name="apps_reports_show_all">Ver los %1$d</string>
+
+    <!-- ===== Updating TestTrack. ===== -->
+    <string name="apps_update_needed">Hay que actualizar</string>
+    <string name="apps_update_title">Actualiza para seguir</string>
+    <string name="apps_update_body">Esta versión de TestTrack ya está vieja. Actualiza para seguir probando con tus equipos y juntando tix.</string>
+    <string name="apps_update_restart_now">Reiniciar ahora</string>
+    <string name="apps_update_open_store">Abrir Play Store</string>
+    <string name="apps_update_starting">Iniciando la descarga</string>
+    <string name="apps_update_button">Actualizar</string>
+    <string name="apps_update_ask_title">¿Reiniciar para actualizar?</string>
+    <string name="apps_update_version_ready">La versión %1$s está lista.</string>
+    <string name="apps_update_ready">La actualización está lista.</string>
+    <string name="apps_update_restarts">TestTrack se reinicia en unos segundos.</string>
+    <string name="apps_update_restart">Reiniciar</string>
+    <string name="apps_update_later">Después</string>
+    <string name="apps_update_restart_to">Reiniciar para actualizar</string>
+    <string name="apps_update_downloading">Descargando</string>
+    <string name="apps_update_downloading_label">Descargando actualización</string>
+    <string name="apps_update_app">Actualizar TestTrack</string>
+    <string name="apps_update_available">Actualización disponible</string>
+
+    <!-- ===== Reporting an install problem. ===== -->
+    <string name="apps_report_title">¿No puedes instalar %1$s?</string>
+    <string name="apps_report_body_slot">El desarrollador ve el motivo, no tu nombre. Tu lugar queda libre para otros y nada cuenta en tu contra.</string>
+    <string name="apps_report_body_time">El desarrollador ve el motivo, no tu nombre. Tu tiempo se detiene hasta que lo arregle y nada cuenta en tu contra.</string>
+    <string name="apps_report_send">Enviar</string>
+    <string name="apps_report_why">Motivo</string>
+    <string name="apps_report_note">Nota para el desarrollador</string>
+    <string name="apps_report_note_example">Queda pendiente 20 minutos y se detiene</string>
+    <string name="apps_report_say_what">Cuenta qué pasó</string>
+    <string name="apps_report_not_in_group">El enlace de testers no me deja entrar</string>
+    <string name="apps_report_no_install_button">Me uní, pero Play no muestra el botón Instalar</string>
+    <string name="apps_report_not_in_country">No está disponible en mi país</string>
+    <string name="apps_report_not_for_phone">No está disponible para mi teléfono</string>
+    <string name="apps_report_not_found">Play dice que no encuentra la app</string>
+    <string name="apps_report_old_android">Necesita un Android más nuevo</string>
+    <string name="apps_report_stuck">Instalar sale en gris o queda en pendiente</string>
+    <string name="apps_report_crashes">Se instala, pero se cierra al abrirla</string>
+
+    <!-- ===== Install reports, developer side. ===== -->
+    <string name="apps_reports_address_info">Revisa que esta dirección esté en los testers de tu prueba cerrada y que haya una versión publicada.</string>
+    <plurals name="apps_reports_testers_cant">
+        <item quantity="one">%1$d tester no puede instalarla</item>
+        <item quantity="many">%1$d testers no pueden instalarla</item>
+        <item quantity="other">%1$d testers no pueden instalarla</item>
+    </plurals>
+    <plurals name="apps_reports_paused_testers_cant">
+        <item quantity="one">En pausa: %1$d tester no puede instalarla</item>
+        <item quantity="many">En pausa: %1$d testers no pueden instalarla</item>
+        <item quantity="other">En pausa: %1$d testers no pueden instalarla</item>
+    </plurals>
+    <string name="apps_reports_hide_reasons">Ocultar los motivos</string>
+    <string name="apps_reports_show_reasons">Ver los motivos</string>
+    <string name="apps_reports_blocked">No pueden tomarla testers nuevos hasta que la arregles.</string>
+    <plurals name="apps_reports_cleared">
+        <item quantity="one">%1$d reporte anterior resuelto.</item>
+        <item quantity="many">%1$d reportes anteriores resueltos.</item>
+        <item quantity="other">%1$d reportes anteriores resueltos.</item>
+    </plurals>
+    <string name="apps_reports_fixed">Ya lo arreglé</string>
+
+    <!-- ===== Held review. ===== -->
+    <string name="apps_hold_cant_install">No se instala</string>
+    <string name="apps_hold_waiting">Esperando al desarrollador</string>
+    <string name="apps_hold_slot_open">Tu lugar quedó libre para otros. [b]Nada cuenta en tu contra[/b].</string>
+    <string name="apps_hold_time_paused">Tu tiempo está [b]en pausa[/b] y nada cuenta en tu contra.</string>
+    <string name="apps_hold_info">Le avisaste que no se instala. Te diremos cuando esté arreglado.</string>
+    <string name="apps_hold_fixed">El desarrollador dice que ya está arreglado.</string>
+    <string name="apps_hold_start_again">Empieza de nuevo para reservar un lugar.</string>
+    <string name="apps_hold_try_again">Intenta instalarla otra vez.</string>
+    <string name="apps_sideload_old">Instala la versión de Google Play para seguir.</string>
+    <string name="apps_sideload">Esta copia no es de Google Play. Desinstálala e instálala desde Play.</string>
+    <string name="apps_drop_title">¿Soltar esta reseña?</string>
+    <string name="apps_drop_body">Nada cuenta en tu contra y puedes volver a tomarla cuando esté arreglada.</string>
+    <string name="apps_drop_confirm">Soltarla</string>
+    <string name="apps_drop_keep">Seguir esperando</string>
+
+    <!-- ===== No review option on Play. ===== -->
+    <string name="apps_noplay_title_fixes">¿No sale la opción de reseña en Play?</string>
+    <string name="apps_noplay_title_send">Envía tus comentarios aquí</string>
+    <string name="apps_noplay_why_send">Tus comentarios le llegan al desarrollador aquí. No se publica ninguna reseña en Play.</string>
+    <plurals name="apps_noplay_pays">
+        <item quantity="one">Paga [b]%1$d tix[/b] ([b]la mitad de la recompensa[/b]), si se acepta.</item>
+        <item quantity="many">Paga [b]%1$d tix[/b] ([b]la mitad de la recompensa[/b]), si se acepta.</item>
+        <item quantity="other">Paga [b]%1$d tix[/b] ([b]la mitad de la recompensa[/b]), si se acepta.</item>
+    </plurals>
+    <string name="apps_noplay_screenshot">Captura</string>
+    <string name="apps_noplay_screenshot_how">Play se abre con un botón de cámara. Captura la página donde no sale la opción de reseña.</string>
+    <string name="apps_noplay_written">Comentarios escritos</string>
+    <plurals name="apps_noplay_written_how">
+        <item quantity="one">Escribe al menos %1$d carácter para el desarrollador.</item>
+        <item quantity="many">Escribe al menos %1$d caracteres para el desarrollador.</item>
+        <item quantity="other">Escribe al menos %1$d caracteres para el desarrollador.</item>
+    </plurals>
+    <string name="apps_noplay_capture">Capturar en Play</string>
+    <string name="apps_noplay_back">Volver a las soluciones</string>
+    <string name="apps_noplay_try_first">Prueba estas soluciones antes de enviar tus comentarios aquí.</string>
+    <string name="apps_noplay_account">Cuenta de Google</string>
+    <string name="apps_noplay_account_how">Usa la cuenta con la que instalaste esta app.</string>
+    <string name="apps_noplay_tester">Estado de tester</string>
+    <string name="apps_noplay_tester_how">Si Play te muestra como tester, sal de la prueba y espera unos minutos.</string>
+    <string name="apps_noplay_existing">Reseña anterior</string>
+    <string name="apps_noplay_existing_how">\"Editar tu opinión\" significa que ya la reseñaste. No cuenta como reseña nueva.</string>
+    <string name="apps_noplay_update">Actualización de Play Store</string>
+    <string name="apps_noplay_update_how">Actualiza Play Store y vuelve a abrir la página de la app.</string>
+    <string name="apps_noplay_still_none">Sigue sin salir la opción</string>
+    <string name="apps_noplay_keep_trying">Seguir intentando en Play</string>
+</resources>
