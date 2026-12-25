@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.AppIconData
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiApp
@@ -370,7 +371,7 @@ fun ApiApp.toEntry(): AppEntry =
         canCrew = canCrew,
         canFeedback = canFeedback,
         canDelete = canDelete,
-        whyNotDelete = whyNotDelete,
+        whyNotDelete = serverText(whyNotDelete, whyNotDeleteKey, whyNotDeleteArgs),
     )
 
 /** What the server says about an app beyond its entry: its boxes, its last check, and why it can't go in. */

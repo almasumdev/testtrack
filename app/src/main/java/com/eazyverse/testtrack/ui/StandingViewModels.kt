@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiAuth
@@ -92,8 +93,8 @@ class RanksViewModel : ViewModel() {
         val kept = withContext(Dispatchers.IO) { Api.lastBoard(afterFailure) }
         if (answered) return
         kept?.takeIf { it.rows.isNotEmpty() }?.let {
-            rows = it.rows
-            mine = it.mine
+            rows = it.rows.map(::worded)
+            mine = it.mine?.let(::worded)
             loading = false
         }
     }
@@ -127,8 +128,8 @@ class RanksViewModel : ViewModel() {
                 val answer = Api.board()
                 if (thisLoad != loads) return@launch
                 answered = true
-                rows = answer.rows
-                mine = answer.mine
+                rows = answer.rows.map(::worded)
+                mine = answer.mine?.let(::worded)
                 offline = false
             } catch (_: ApiError) {
                 // A 401 here is no longer the ordinary signed-out case, so it is a real fault.
@@ -287,3 +288,6 @@ class MeViewModel : ViewModel() {
         }
     }
 }
+
+/** A board row with a name the server gave (a developer, a deleted account) in the phone's words. */
+private fun worded(row: BoardRow) = row.copy(name = serverText(row.name, row.nameKey))

@@ -53,7 +53,7 @@ class PrivateRunSection(
 
 /** A private test opened through the round, as a crew's app is: no picture, its own ask. */
 internal fun PrivateTest.asCrewApp() =
-    CrewApp(seatId, appName, packageName, ownerName, crewName, day = day, privateTestId = id, notes = notes)
+    CrewApp(seatId, appName, packageName, ownerName, crewName, day = day, privateTestId = id, notes = notes, ownerKey = ownerNameKey)
 
 /** The section for the Crew tab, wired to the round and the testers group. */
 @Composable

@@ -13,7 +13,12 @@ class ApiError(
     override val message: String,
     /** What else the server said about the refusal, such as `crew_name` or `have`; empty when nothing. */
     val details: Map<String, String> = emptyMap(),
+    /** The server's own English, where [message] is in the phone's language. */
+    val english: String = message,
 ) : Exception(message) {
+    /** What logs and crash reports print: English, whatever the phone's language. */
+    override fun getLocalizedMessage(): String = english
+
     /** The session is gone or was never valid. The one case worth handling everywhere. */
     val isAuth: Boolean get() = status == 401 || code == "unauthenticated" || code == AccountGone.CODE
 }

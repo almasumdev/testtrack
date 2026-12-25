@@ -21,6 +21,7 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.TappedNote
 import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.afterRefusalOf
+import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.timeLeft
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
@@ -173,7 +174,7 @@ class FeedbackWatch(
             if (review.reviewerName.isBlank()) {
                 tr(R.string.sys_feedback_sent_theirs_unnamed)
             } else {
-                tr(R.string.sys_feedback_sent_theirs, review.reviewerName)
+                tr(R.string.sys_feedback_sent_theirs, serverText(review.reviewerName, review.reviewerNameKey))
             }
         val next = if (review.isLive) R.string.sys_feedback_check_on_play else R.string.sys_feedback_accepts_in_day
         return tr(R.string.common_join_sentences, who, tr(next))

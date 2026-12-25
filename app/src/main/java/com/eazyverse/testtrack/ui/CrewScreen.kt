@@ -40,6 +40,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.domain.WireReason
+import com.eazyverse.testtrack.domain.firstWord
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.viewmodel.FeedbackUpload
@@ -356,7 +357,7 @@ fun CrewReportDialog(
     val other = reason == WireReason.OTHER.wire
     val said = details.trim()
     val ready = reason != null && (!other || said.length >= CrewRules.REPORT_MIN_CHARS)
-    val owner = seat.owner.substringBefore(' ')
+    val owner = firstWord(seat.owner, seat.ownerKey)
     // Answering that an app did not install: only the install reasons.
     val options = (if (answering) WireReason.INSTALL else WireReason.REPORT) + WireReason.OTHER
     val consequence =

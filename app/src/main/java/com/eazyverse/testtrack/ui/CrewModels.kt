@@ -201,6 +201,8 @@ data class CrewSeat(
     /** Whether its owner may ask to get it back, and the server's words when not. */
     val canAppeal: Boolean = true,
     val appealBlocked: String = "",
+    /** Set when [owner] is a name the server gave itself. */
+    val ownerKey: String = "",
 ) {
     /** Reports newest first: [reportNotes], or from an older server [reasons] reversed. */
     val reportList: List<SeatReport>
@@ -338,6 +340,8 @@ data class CrewApp(
     val notes: String = "",
     /** The reader's own app, added last to Open all as a reminder: nothing is sent for it. */
     val own: Boolean = false,
+    /** Set when [owner] is a name the server gave itself. */
+    val ownerKey: String = "",
 )
 
 /**
