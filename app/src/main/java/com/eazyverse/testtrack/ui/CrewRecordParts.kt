@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -87,7 +86,7 @@ internal fun RecordHero(
     val (chip, icon) =
         when (record.outcome) {
             RecordOutcome.FINISHED -> trn(R.plurals.cpage_nights_done, record.runDays) to Lucide.CalendarCheck
-            RecordOutcome.LEFT -> tr(R.string.cpage_record_you_left) to Lucide.LogOut
+            RecordOutcome.LEFT -> tr(R.string.cpage_record_you_left) to Lucide.LogOut.mirrored()
             RecordOutcome.REMOVED -> tr(R.string.cpage_record_taken_out) to Lucide.UserX
             RecordOutcome.MOVED -> {
                 val moved = record.leftDay?.let { tr(R.string.cpage_record_moved_on_day, it) } ?: tr(R.string.cpage_record_moved)
@@ -198,7 +197,7 @@ internal fun YourAppRow(
             }
             if (onOpen != null) {
                 Spacer(Modifier.width(8.dp))
-                Icon(Lucide.ChevronRight, null, Modifier.size(18.dp), tint = Tt.colors.text4)
+                Icon(Lucide.ChevronRight.mirrored(), null, Modifier.size(18.dp), tint = Tt.colors.text4)
             }
         }
     }
@@ -216,7 +215,7 @@ internal fun NightsCard(
     val (summary, tone) = nightsSummary(record)
     val icon =
         when {
-            record.outcome == RecordOutcome.LEFT -> Lucide.LogOut
+            record.outcome == RecordOutcome.LEFT -> Lucide.LogOut.mirrored()
             record.outcome == RecordOutcome.REMOVED -> Lucide.UserX
             tone == Tone.OK -> Lucide.CircleCheck
             else -> null

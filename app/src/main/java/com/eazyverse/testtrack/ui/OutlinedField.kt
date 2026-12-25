@@ -23,7 +23,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -226,13 +225,14 @@ internal fun OutlinedField(
                     .heightIn(min = 48.dp)
                     .then(if (picker) Modifier.focusProperties { canFocus = false } else Modifier),
             textStyle =
-                typography.bodyLarge.copy(
-                    fontSize = 15.sp,
-                    lineHeight = 20.sp,
-                    fontWeight = FontWeight.Medium,
-                    letterSpacing = 0.sp,
-                    color = t.text,
-                ),
+                typography.bodyLarge
+                    .copy(
+                        fontSize = 15.sp,
+                        lineHeight = 20.sp,
+                        fontWeight = FontWeight.Medium,
+                        letterSpacing = 0.sp,
+                        color = t.text,
+                    ).let { if (password || keyboardType in LatinKeys) it.asWritten() else it.typed() },
             cursorBrush = SolidColor(t.primary),
             singleLine = singleLine,
             minLines = minLines,
@@ -436,6 +436,9 @@ private fun PickerValue(
 
 /** What a [trailing] action keeps clear at the box's end: its 36dp, 5dp to the edge and 0 to the text. */
 private val TrailingRoom = 41.dp
+
+/** What these keyboards type reads left to right in every language. */
+private val LatinKeys = setOf(KeyboardType.Email, KeyboardType.Uri, KeyboardType.Password)
 
 /** How faded a field is while it takes no typing, as the page's other controls are. */
 internal const val DISABLED_ALPHA = 0.45f

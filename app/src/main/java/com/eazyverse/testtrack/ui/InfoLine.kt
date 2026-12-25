@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -105,7 +104,7 @@ internal fun TintedNote(
         verticalAlignment = Alignment.Top,
     ) {
         // Centred on the first line, whatever the font size.
-        val lineHeight = with(LocalDensity.current) { TextStyles.PageLine.lineHeight.toDp() }
+        val lineHeight = with(LocalDensity.current) { TextStyles.PageLine.lineOf(text).toDp() }
         Icon(icon, null, Modifier.padding(top = ((lineHeight - 16.dp) / 2).coerceAtLeast(0.dp)).size(16.dp), tint = t.accentInk)
         Spacer(Modifier.width(8.dp))
         Text(

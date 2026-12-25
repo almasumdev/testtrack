@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -130,7 +129,9 @@ internal class MentionAnchor(
         popupContentSize: IntSize,
     ): IntOffset =
         IntOffset(
-            (anchorBounds.left - edge).coerceAtMost(windowSize.width - popupContentSize.width).coerceAtLeast(0),
+            (if (layoutDirection == LayoutDirection.Rtl) anchorBounds.right + edge - popupContentSize.width else anchorBounds.left - edge)
+                .coerceAtMost(windowSize.width - popupContentSize.width)
+                .coerceAtLeast(0),
             (anchorBounds.top - popupContentSize.height - gap + edge).coerceAtLeast(0),
         )
 }

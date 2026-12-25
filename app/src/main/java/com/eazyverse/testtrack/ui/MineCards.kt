@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +29,7 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageSquare
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.AfterRefusal
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Barlow
@@ -98,7 +98,7 @@ internal fun MineCard(
     ) {
         Column(Modifier.testTag(MINE_TEXT_TAG)) {
             Text(
-                review.shownAppName,
+                review.shownAppName.isolated(),
                 style = MineName,
                 color = if (unpaid) t.text2 else t.text,
                 maxLines = 1,

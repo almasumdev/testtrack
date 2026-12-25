@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,6 +26,7 @@ import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Mail
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.InviteRefusal
@@ -139,7 +139,7 @@ private fun FoundRow(
             Avatar("", initialOf(email), size = 40.dp)
             Spacer(Modifier.width(12.dp))
             Text(
-                email,
+                email.isolated(),
                 Modifier.weight(1f),
                 style = TextStyles.ListName,
                 fontWeight = FontWeight.SemiBold,

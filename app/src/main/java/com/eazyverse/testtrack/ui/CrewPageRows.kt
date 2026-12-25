@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
@@ -127,7 +127,8 @@ internal fun RowPill(
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = ink,
-                    maxLines = 1,
+                    textAlign = if (labelLines(1) > 1) TextAlign.Center else null,
+                    maxLines = labelLines(1),
                 )
                 if (trailing != null) {
                     Spacer(Modifier.width(4.dp))
@@ -199,7 +200,7 @@ internal fun CrewPageRow(
         onClick = if (out) null else onOpen,
         trailing = {
             trailing()
-            if (!out) Icon(Lucide.ChevronRight, null, Modifier.padding(start = 2.dp).size(18.dp), tint = Tt.colors.text4)
+            if (!out) Icon(Lucide.ChevronRight.mirrored(), null, Modifier.padding(start = 2.dp).size(18.dp), tint = Tt.colors.text4)
         },
     )
 }

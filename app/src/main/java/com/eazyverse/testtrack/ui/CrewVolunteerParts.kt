@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -98,7 +97,7 @@ internal fun VolunteerCard(
             }
             InlineAction(
                 tr(R.string.lobby_vol_leave),
-                leading = Lucide.LogOut,
+                leading = Lucide.LogOut.mirrored(),
                 color = Tt.colors.bad,
                 busy = actions.busySeat == spot.id,
             ) { actions.onLeaveVolunteer(crew) }
@@ -153,7 +152,7 @@ internal fun VolunteerEndedHero(
         CrewHero(
             chip = chip,
             tone = if (spot.state == "out" || spot.state == "removed") Tone.BAD else Tone.QUIET,
-            icon = if (spot.state == "left") Lucide.LogOut else Lucide.UserX,
+            icon = if (spot.state == "left") Lucide.LogOut.mirrored() else Lucide.UserX,
             headline = headline,
             line = line,
             extra = {

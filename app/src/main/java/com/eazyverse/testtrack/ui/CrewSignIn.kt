@@ -13,7 +13,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -195,7 +194,7 @@ internal fun SignInDetails(
     val signIn = readSignIn(notes)
     if (signIn == null) {
         SelectionContainer {
-            Text(notes, modifier, style = MaterialTheme.typography.bodySmall, color = Tt.colors.text)
+            Text(notes, modifier, style = MaterialTheme.typography.bodySmall.typed(), color = Tt.colors.text)
         }
         return
     }
@@ -211,7 +210,7 @@ internal fun SignInDetails(
                 Text(
                     signIn.also,
                     Modifier.padding(top = 2.dp),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodySmall.typed(),
                     color = Tt.colors.text,
                 )
             }
@@ -237,7 +236,7 @@ private fun CopyRow(
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.width(72.dp), style = MaterialTheme.typography.bodySmall, color = Tt.colors.text3)
         SelectionContainer(Modifier.weight(1f)) {
-            Text(value, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold, color = Tt.colors.text)
+            Text(value, style = MaterialTheme.typography.bodySmall.asWritten(), fontWeight = FontWeight.SemiBold, color = Tt.colors.text)
         }
         IconButton(
             onClick = {

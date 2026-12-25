@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -44,6 +43,7 @@ import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.PlayBlue
@@ -273,7 +273,7 @@ internal fun AppStartRow(
                     style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 20.sp),
                     fontWeight = FontWeight.SemiBold,
                     color = t.text,
-                    maxLines = 1,
+                    maxLines = labelLines(1),
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(

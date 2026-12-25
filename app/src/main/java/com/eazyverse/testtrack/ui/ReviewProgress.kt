@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -29,6 +28,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Camera
 import com.composables.icons.lucide.Check
@@ -56,7 +56,7 @@ internal fun ReviewProgress(job: ReviewJob) {
         animationSpec = tween(durationMillis = 550, easing = FastOutSlowInEasing),
         label = "review-path",
     )
-    // The first step starts on the page gutter and the last one ends on the right edge, each circle
+    // The first step starts on the page gutter and the last one ends on the end edge, each circle
     // centred over its label. The ones between are spread evenly, and the line runs circle to circle.
     val ends = remember { FloatArray(2) }
     val half = with(LocalDensity.current) { 24.dp.toPx() }
@@ -67,12 +67,13 @@ internal fun ReviewProgress(job: ReviewJob) {
         },
         modifier =
             Modifier.fillMaxWidth().drawBehind {
-                val start = Offset(ends[0], 24.dp.toPx())
+                // Measured from the start, as the circles are placed.
+                fun at(x: Float) = Offset(if (layoutDirection == LayoutDirection.Rtl) size.width - x else x, 24.dp.toPx())
                 val stroke = 3.dp.toPx()
                 val gap = (ends[1] - ends[0]) / (steps.size - 1)
-                drawLine(t.hair, start, Offset(ends[1], start.y), stroke, StrokeCap.Round)
+                drawLine(t.hair, at(ends[0]), at(ends[1]), stroke, StrokeCap.Round)
                 if (reached > 0f) {
-                    drawLine(t.accentInk, start, Offset(start.x + gap * reached, start.y), stroke, StrokeCap.Round)
+                    drawLine(t.accentInk, at(ends[0]), at(ends[0] + gap * reached), stroke, StrokeCap.Round)
                 }
             },
     ) { measurables, constraints ->

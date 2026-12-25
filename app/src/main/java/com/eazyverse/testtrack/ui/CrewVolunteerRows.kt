@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
@@ -37,6 +36,7 @@ import com.composables.icons.lucide.Ticket
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.crewShown
+import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -131,11 +131,11 @@ internal fun VolunteerSpotRow(
                 style = TextStyles.NoteLine,
                 color = Tt.colors.text3,
                 textAlign = TextAlign.End,
-                maxLines = 1,
+                maxLines = labelLines(1),
                 overflow = TextOverflow.Ellipsis,
             )
             if (mine) {
-                Icon(Lucide.ChevronRight, null, Modifier.size(18.dp), tint = Tt.colors.text4)
+                Icon(Lucide.ChevronRight.mirrored(), null, Modifier.size(18.dp), tint = Tt.colors.text4)
             } else {
                 RowPill(tr(R.string.lobby_vol_button), PillKind.SOFT, leading = Lucide.HandHeart) { onVolunteer(spot) }
             }

@@ -28,7 +28,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -51,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eazyverse.testtrack.R
@@ -182,7 +182,7 @@ fun SegmentedTabs(
                         if (pillAlpha > 0f) {
                             drawRoundRect(
                                 pill.copy(alpha = pill.alpha * pillAlpha),
-                                Offset(slide.left, 0f),
+                                Offset(if (layoutDirection == LayoutDirection.Rtl) size.width - slide.left - slide.width else slide.left, 0f),
                                 Size(slide.width, size.height),
                                 CornerRadius(size.height / 2f),
                             )

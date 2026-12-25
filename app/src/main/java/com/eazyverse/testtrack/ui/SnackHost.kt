@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,7 +32,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -209,6 +209,7 @@ private fun SwipeAway(
     content: @Composable () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
+    // The finger's own left and right, whichever way the page runs.
     val dx = remember(item.id) { Animatable(0f) }
     var width by remember { mutableFloatStateOf(1f) }
     val onPressNow by rememberUpdatedState(onPress)
@@ -218,7 +219,7 @@ private fun SwipeAway(
             .onSizeChanged {
                 width = it.width.toFloat().coerceAtLeast(1f)
                 SnackPlace.height = it.height.toFloat()
-            }.offset { IntOffset(dx.value.roundToInt(), 0) }
+            }.absoluteOffset { IntOffset(dx.value.roundToInt(), 0) }
             .graphicsLayer { alpha = 1f - (abs(dx.value) / width).coerceIn(0f, 1f) }
             .pointerInput(item.id) {
                 awaitEachGesture {
@@ -295,7 +296,7 @@ private fun SnackView(
                     .align(Alignment.CenterVertically)
                     // 40 to look at, 48 to touch: the 4 each side the padding gave is now touchable.
                     .minimumInteractiveComponentSize()
-                    .height(40.dp)
+                    .heightIn(min = 40.dp)
                     .clip(RoundedCornerShape(percent = 50))
                     .clickable(role = Role.Button, onClick = onAction)
                     .padding(horizontal = 12.dp),

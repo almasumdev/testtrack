@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -179,7 +178,7 @@ private fun RowScope.StatCard(
         }
         if (chevron) {
             Spacer(Modifier.width(4.dp))
-            Icon(Lucide.ChevronRight, tr(R.string.common_open), Modifier.size(18.dp), tint = t.text4)
+            Icon(Lucide.ChevronRight.mirrored(), tr(R.string.common_open), Modifier.size(18.dp), tint = t.text4)
         }
     }
 }

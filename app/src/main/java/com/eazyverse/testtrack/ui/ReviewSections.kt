@@ -14,7 +14,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -119,7 +118,7 @@ private fun RuleMarkedLine(
     info: AnnotatedString?,
     infoTitle: String,
 ) {
-    val firstLine = with(LocalDensity.current) { TextStyles.PageLine.lineHeight.toDp() }
+    val firstLine = with(LocalDensity.current) { TextStyles.PageLine.lineOf(text).toDp() }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
         Box(Modifier.width(RuleMarkSlot).height(firstLine), contentAlignment = Alignment.Center) { mark() }
         Spacer(Modifier.width(RuleMarkGap))

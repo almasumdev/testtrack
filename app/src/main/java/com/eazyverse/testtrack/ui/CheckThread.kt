@@ -72,7 +72,7 @@ internal fun ReviewThread(
         sent?.let { ThreadDay(ChatThread.dayLabel(it.atZone(zone).toLocalDate(), today)) }
         if (review.needsChars > 0) {
             val figure = SpanStyle(fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum")
-            ThreadNote(styledN(R.plurals.circle_thread_asked_chars, review.needsChars, b = figure), icon = Lucide.Text)
+            ThreadNote(styledN(R.plurals.circle_thread_asked_chars, review.needsChars, b = figure), icon = Lucide.Text.mirrored())
         }
         val sentTime = ChatThread.clock(sent, hour24 = hour24)
         ThreadGroup(
