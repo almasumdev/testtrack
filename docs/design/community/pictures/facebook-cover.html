@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- TestTrack Facebook group cover, 1640 x 856. The 3D scene is traced in WebGL2, the words are HTML.
+     Open in Edge or Chrome, wait for the title "done", then screenshot at 1640 x 856, scale 1.
+     Light samples per pixel: ?spp=400 is the default, ?spp=8 is a quick look. Fonts come from store/art/fonts. -->
+<html lang="en"><head><meta charset="utf-8"><title>rendering</title>
+<style>
+@font-face{font-family:Barlow;font-weight:700;src:url(../../../../store/art/fonts/Barlow-Bold.ttf)}
+@font-face{font-family:Barlow;font-weight:600;src:url(../../../../store/art/fonts/Barlow-SemiBold.ttf)}
+*{margin:0;box-sizing:border-box}
+html,body{width:1640px;height:856px;overflow:hidden;background:#1B5376}
+body{position:relative;font-family:Barlow,sans-serif;color:#fff}
+canvas{position:absolute;inset:0;width:1640px;height:856px}
+.w{position:absolute;left:170px;white-space:nowrap;line-height:1}
+.h{font-weight:700;font-size:160px;letter-spacing:-.022em;margin-left:-7px}
+.h1{top:140px}.h2{top:285px;color:#FFD05A}
+.s1{top:473px;font-weight:600;font-size:46px}
+.s2{top:530px;font-weight:600;font-size:44px;color:#CDE8F8}
+</style></head><body>
+<canvas id="c" width="1640" height="856"></canvas>
+<div class="w h h1">12 testers.</div>
+<div class="w h h2">14 days.</div>
+<div class="w s1">Closed testing for Android apps</div>
+<div class="w s2">TestTrack, free on Google Play</div>
+<script>
+const W=1640,H=856,D=2600,SPP=+(new URLSearchParams(location.search).get('spp')||400);
+// ---------- the scene, placed in cover pixels ----------
+const CORAL='#F58A70',MINT='#52C6AC',GOLD='#FFB62E',ICE='#E4F2FA',WAIT='#2C6C96',ARROW='#32729B';
+const T_PHONE=0,T_SLAB=1,T_ARROWS=2, X_BUG=0,X_CHECK=1,X_NONE=7;
+const lin=h=>[1,3,5].map(i=>{const v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+const mul=(a,b)=>{const r=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)r.push(a[i*3]*b[j]+a[i*3+1]*b[3+j]+a[i*3+2]*b[6+j]);return r};
+const rx=a=>{const c=Math.cos(a),s=Math.sin(a);return[1,0,0,0,c,-s,0,s,c]},ry=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,0,s,0,1,0,-s,0,c]},rz=a=>{const c=Math.cos(a),s=Math.sin(a);return[c,-s,0,s,c,0,0,0,1]};
+const R=Math.PI/180,objs=[];
+const add=(type,px,py,z,rot,half,scale,round,col,tex,turn=0)=>{const m=(D-z)/D;objs.push({type,c:[(px-820)*m,(428-py)*m,z],rot,half,scale,round,col:lin(col),tex,turn})};
+// turn keeps the bug and the check upright on a phone that leans far over
+const phone=(px,py,z,rot,s,coral,turn)=>add(T_PHONE,px,py,z,rot,[10.3,15.85,1.9],s,3.8,coral?CORAL:MINT,coral?X_BUG:X_CHECK,turn);
+const FX=1163,FY=474;
+[-84,-56,-28,0,28,56,84].forEach((a,i)=>phone(FX+236*Math.sin(a*R),FY-236*Math.cos(a*R),i%2?28:0,mul(rz(-a*R),mul(ry(-15*R),rx(-9*R))),4.55,i%2,a*R));
+[-64,-32,0,32,64].forEach((a,i)=>phone(FX+141*Math.sin(a*R),FY-141*Math.cos(a*R),i%2?108:84,mul(rz(-a*R),mul(ry(-15*R),rx(-9*R))),3.8,i%2,a*R));
+const HR=mul(ry(-7*R),rx(-8*R)),HZ=190,HS=2.42; // the app everybody tests: the icon, built in relief
+add(T_SLAB,FX,FY,HZ,HR,[84,84,15],1,38,ICE,X_NONE);
+const onHero=(x,y,z)=>{const v=[x,y,z];return[0,1,2].map(i=>HR[i*3]*v[0]+HR[i*3+1]*v[1]+HR[i*3+2]*v[2])};
+[[-16.5,9.9,1],[16.5,-9.9,0]].forEach(([x,a,coral])=>{phone(FX,FY,HZ,mul(HR,rz(a*R)),HS,coral);const o=objs.at(-1),d=onHero(x*HS,0,15+1.9*HS);o.c=o.c.map((v,i)=>v+d[i])});
+add(T_ARROWS,FX,FY,HZ,HR,[28,32,1.3],HS,1,ARROW,X_NONE);{const o=objs.at(-1),d=onHero(0,0,15+1.2*HS);o.c=o.c.map((v,i)=>v+d[i])}
+for(let i=0;i<14;i++){const n=i+1,done=n<=10;add(T_SLAB,209+i*(1222/13),654,270,rx(-14*R),[36,36,9],1,17,done?MINT:n===14?GOLD:WAIT,done?X_CHECK:n-8)}
+const N=objs.length;
+// ---------- glyphs ----------
+const atlas=document.createElement('canvas');atlas.width=2048;atlas.height=256;
+function drawAtlas(){const g=atlas.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,2048,256);g.lineCap=g.lineJoin='round';
+ const cell=(i,f)=>{g.save();g.beginPath();g.rect(i*256,0,256,256);g.clip();g.translate(i*256+128,128);f();g.restore()};
+ const st=(d,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke(new Path2D(d))};
+ cell(0,()=>{g.scale(16*.86,16*.86);['M-2.5 -.4L-4.6 -1.8','M2.5 -.4L4.6 -1.8','M-3 1.7L-5.1 1.9','M3 1.7L5.1 1.9','M-2.5 3.8L-4.3 5.3','M2.5 3.8L4.3 5.3'].forEach(d=>st(d,1.3,'#fff'));
+  st('M-.8 -3.7Q-1.3 -5.6 -2.7 -6M.8 -3.7Q1.3 -5.6 2.7 -6',.9,'#fff');g.fillStyle='#fff';g.beginPath();g.roundRect(-3.4,-1.1,6.8,7.3,3.4);g.fill();
+  g.beginPath();g.arc(0,-2.8,2.05,0,7);g.fill();g.strokeStyle='#000';g.lineWidth=.6;g.stroke();st('M0 .1V5.6',.55,'#000')});
+ cell(1,()=>{g.scale(16*1.08,16*1.08);st('M-4.14 .88L-1.26 3.67L3.96 -2.27',2.4,'#fff')});
+ for(let n=11;n<=14;n++)cell(n-8,()=>{g.fillStyle='#fff';g.font='700 150px Barlow';g.textAlign='center';g.textBaseline='alphabetic';g.fillText(n,-4,53)});
+}
+// ---------- tracer ----------
+const FS=`#version 300 es
+precision highp float;precision highp int;
+#define N ${N}
+uniform vec4 C[N],E[N],K[N];uniform vec2 S[N];uniform mat3 M[N];
+uniform sampler2D prev,atlas;uniform int pass;out vec4 o;
+uint sd;float rnd(){sd=sd*747796405u+2891336453u;uint w=((sd>>((sd>>28u)+4u))^sd)*277803737u;return float((w>>22u)^w)/4294967296.;}
+const vec3 L=normalize(vec3(-.50,.74,.72));
+const vec3 FN=vec3(0.,.9135,.4067);const float FH=-120.; // floor, seen from 24 degrees above
+float rr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.)+length(max(q,0.))-r;}
+float ex(float d,float z,float h){vec2 w=vec2(d,abs(z)-h);return min(max(w.x,w.y),0.)+length(max(w,0.));}
+float tri(vec2 p,vec2 a,vec2 b,vec2 c){vec2 e0=b-a,e1=c-b,e2=a-c,v0=p-a,v1=p-b,v2=p-c;
+ vec2 q0=v0-e0*clamp(dot(v0,e0)/dot(e0,e0),0.,1.),q1=v1-e1*clamp(dot(v1,e1)/dot(e1,e1),0.,1.),q2=v2-e2*clamp(dot(v2,e2)/dot(e2,e2),0.,1.);
+ float s=sign(e0.x*e2.y-e0.y*e2.x);vec2 d=min(min(vec2(dot(q0,q0),s*(v0.x*e0.y-v0.y*e0.x)),vec2(dot(q1,q1),s*(v1.x*e1.y-v1.y*e1.x))),vec2(dot(q2,q2),s*(v2.x*e2.y-v2.y*e2.x)));return -sqrt(d.x)*sign(d.y);}
+float arrow(vec2 p){ // the icon's top arrow, y up, centre of the icon at 0
+ vec2 q=p-vec2(0.,7.8);float a=atan(q.x,q.y),ac=clamp(a,-.843,.56);
+ float d=length(q-17.97*vec2(sin(ac),cos(ac)))-1.7;
+ return min(d,tri(p,vec2(14.32,18.93),vec2(11.25,25.31),vec2(6.48,19.01))-1.1);}
+float sdf(int i,vec3 p){int t=int(C[i].w);vec3 h=E[i].xyz;float r=S[i].y;
+ if(t==2){float d=min(arrow(p.xy),arrow(-p.xy));return ex(d+.45,p.z,h.z-.45)-.45;}
+ float f=t==0?.75:4.;float b=ex(rr(p.xy,h.xy-f,r-f),p.z,h.z-f)-f;
+ if(t==0){float s=rr(p.xy-vec2(0.,.3),vec2(7.9,10.95),1.9);b=max(b,-max(s,h.z-.4-p.z));}
+ return b;}
+bool one(int i,vec3 ro,vec3 rd,float tm,out float t){
+ vec3 oc=ro-C[i].xyz;float s=S[i].x,b=dot(oc,rd),R2=dot(E[i].xyz,E[i].xyz)*s*s;if(b*b-dot(oc,oc)+R2<0.)return false;
+ vec3 p=(oc*M[i])/s,d=rd*M[i];vec3 iv=1./d,n=iv*p,k=abs(iv)*E[i].xyz,a=-n-k,c=-n+k;
+ float t0=max(max(a.x,a.y),a.z),t1=min(min(c.x,c.y),c.z);if(t0>t1||t1<0.)return false;t=max(t0,0.);t1=min(t1,tm/s);
+ for(int j=0;j<48;j++){if(t>t1)return false;float e=sdf(i,p+d*t);if(e<.004*(1.+E[i].z*.3)){t*=s;return t<tm;}t+=e;}
+ return false;}
+int trace(vec3 ro,vec3 rd,out float t){t=1e6;int id=-1;float u;
+ float dn=dot(rd,FN);if(dn<-1e-4){u=(FH-dot(ro,FN))/dn;if(u>0.){t=u;id=100;}}
+ for(int i=0;i<N;i++)if(one(i,ro,rd,t,u)){t=u;id=i;}return id;}
+bool blocked(vec3 ro,vec3 rd){float u;for(int i=0;i<N;i++)if(one(i,ro,rd,1e6,u))return true;return false;}
+vec3 floorCol(vec3 p){vec2 s=p.xy*${D}./(${D}.-p.z);float g=exp(-dot((s-vec2(343.,40.))*vec2(1.,1.15),(s-vec2(343.,40.))*vec2(1.,1.15))/(400.*400.));
+ vec3 a=mix(vec3(.010,.078,.165),vec3(.007,.046,.100),smoothstep(-900.,900.,s.x-s.y*.9));a=mix(a,vec3(.045,.285,.49),g);
+ float v=smoothstep(420.,980.,length(s*vec2(1.,1.35)));return a*(1.-.42*v);}
+void surf(int i,vec3 p,out vec3 n,out vec3 al,out float gl){
+ if(i==100){n=FN;al=floorCol(p);gl=.10;return;}
+ float s=S[i].x;vec3 q=((p-C[i].xyz)*M[i])/s;float e=.02;vec2 k=vec2(1.,-1.);
+ vec3 g=k.xyy*sdf(i,q+k.xyy*e)+k.yyx*sdf(i,q+k.yyx*e)+k.yxy*sdf(i,q+k.yxy*e)+k.xxx*sdf(i,q+k.xxx*e);n=M[i]*normalize(g);
+ int t=int(C[i].w);al=K[i].rgb;gl=t==1&&K[i].w<6.5?.3:.8;float tx=K[i].w;const vec3 ink=vec3(.0086,.0185,.0437),cream=vec3(1.,.973,.877);
+ if(t==0&&q.z>0.){vec2 u=q.xy-vec2(0.,.3);
+  if(rr(u,vec2(7.9,10.95),1.9)<.02){al=cream;gl=.25;float w=E[i].w,cw=cos(w),sw=sin(w);vec2 v=vec2(cw*u.x+sw*u.y,-sw*u.x+cw*u.y)/16.;if(abs(v.x)<.5&&abs(v.y)<.5)al=mix(al,ink,texture(atlas,vec2((tx+.5+v.x)/8.,.5-v.y)).r);}
+  else if(rr(q.xy-vec2(0.,13.5),vec2(2.8,.6),.6)<0.||length(q.xy+vec2(0.,13.25))<1.2)al=cream;}
+ if(t==1&&tx<6.5&&q.z>E[i].z-4.){vec2 v=q.xy/(tx<1.5?66.:74.);if(abs(v.x)<.49&&abs(v.y)<.49){float c=texture(atlas,vec2((tx+.5+v.x)/8.,.5-v.y)).r;al=mix(al,(tx<1.5||tx>5.5)?ink:vec3(.93,.97,1.),c);}}
+}
+vec3 sky(vec3 d){vec3 c=mix(vec3(.20,.40,.58),vec3(.92,1.02,1.12),smoothstep(-.5,.9,d.y));
+ c+=vec3(1.9,1.85,1.75)*smoothstep(.80,.93,dot(d,normalize(vec3(-.55,.62,.55)))); // big soft box
+ c+=vec3(.62,.40,.30)*smoothstep(.55,.95,dot(d,normalize(vec3(.92,.05,.40))));   // warm fill, right
+ return c;}
+const vec3 KEY=vec3(1.02,.99,.93)*.86;
+vec3 quick(int i,vec3 p,vec3 d){if(i<0)return sky(d);vec3 n,a;float g;surf(i,p,n,a,g);return a*(.5*sky(n)+KEY*.6*max(dot(n,L),0.));}
+vec3 basis(vec3 n,vec3 v){float s=n.z>=0.?1.:-1.,a=-1./(s+n.z),b=n.x*n.y*a;return v.x*vec3(1.+s*n.x*n.x*a,s*b,-s*n.x)+v.y*vec3(b,s+n.y*n.y*a,-n.y)+v.z*n;}
+void main(){ivec2 ip=ivec2(gl_FragCoord.xy);sd=uint(ip.x)*1973u+uint(ip.y)*9277u*2048u+uint(pass)*26699u;sd=sd*747796405u+1u;rnd();rnd();
+ vec2 px=gl_FragCoord.xy-.5+vec2(rnd(),rnd())*1.1-.05-vec2(820.,428.);vec3 ro=vec3(0.,0.,${D}.),rd=normalize(vec3(px,-${D}.));
+ float t;int i=trace(ro,rd,t);vec3 c=vec3(0.);
+ if(i>=0){vec3 p=ro+rd*t,n,a;float g;surf(i,p,n,a,g);vec3 q=p+n*.25;
+  vec3 l=normalize(L+.17*(vec3(rnd(),rnd(),rnd())*2.-1.));float nl=dot(n,l);
+  if(nl>0.&&!blocked(q,l)){vec3 h=normalize(l-rd);c+=KEY*nl*(a+g*.10*pow(max(dot(n,h),0.),70.)*4.);}
+  float z=rnd(),ph=6.2831853*rnd(),sr=sqrt(z);vec3 d=basis(n,vec3(sr*cos(ph),sr*sin(ph),sqrt(1.-z)));float u;int j=trace(q,d,u);c+=a*.62*quick(j,q+d*u,d);
+  vec3 rl=reflect(rd,n);rl=normalize(rl+(i==100?.13:.05)*(vec3(rnd(),rnd(),rnd())*2.-1.));if(dot(rl,n)>0.){float fr=.022+.5*pow(1.-max(dot(n,-rd),0.),5.);if(i==100)fr=.05;j=trace(q,rl,u);c+=fr*g*quick(j,q+rl*u,rl);}
+ }
+ o=vec4(texelFetch(prev,ip,0).rgb+min(c,vec3(4.)),1.);}`;
+const SHOW=`#version 300 es
+precision highp float;uniform sampler2D prev;uniform float n;out vec4 o;
+void main(){vec3 c=texelFetch(prev,ivec2(gl_FragCoord.xy),0).rgb/n;c*=1.06;vec3 k=max(c-.72,0.);c=min(c,.72)+.28*(1.-exp(-k/.28));
+ c=mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));o=vec4(c,1.);}`;
+(async()=>{try{
+ await Promise.all([document.fonts.load('700 150px Barlow'),document.fonts.load('600 40px Barlow')]);drawAtlas();
+ const gl=c.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false,alpha:false});if(!gl.getExtension('EXT_color_buffer_float'))throw'no float buffer';
+ const mk=fs=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1);gl_Position=vec4(p,0,1);}'],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(h);gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);return p};
+ const P=mk(FS),Q=mk(SHOW),u=(p,n)=>gl.getUniformLocation(p,n);
+ const at=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,at);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
+ for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);
+ gl.activeTexture(gl.TEXTURE0);const fb=[0,1].map(()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32F,W,H);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.clear(gl.COLOR_BUFFER_BIT);return{t,f}});
+ gl.useProgram(P);const f=k=>new Float32Array(objs.flatMap(k));
+ gl.uniform4fv(u(P,'C'),f(o=>[...o.c,o.type]));gl.uniform4fv(u(P,'E'),f(o=>[...o.half,o.turn]));gl.uniform4fv(u(P,'K'),f(o=>[...o.col,o.tex]));gl.uniform2fv(u(P,'S'),f(o=>[o.scale,o.round]));
+ gl.uniformMatrix3fv(u(P,'M'),true,f(o=>o.rot));gl.uniform1i(u(P,'atlas'),1);gl.uniform1i(u(P,'prev'),0);
+ gl.viewport(0,0,W,H);gl.enable(gl.SCISSOR_TEST);const px=new Float32Array(4);
+ for(let s=0;s<SPP;s++){gl.useProgram(P);gl.uniform1i(u(P,'pass'),s);gl.bindTexture(gl.TEXTURE_2D,fb[s&1].t);gl.bindFramebuffer(gl.FRAMEBUFFER,fb[1-(s&1)].f);
+  for(let y=0;y<H;y+=214){gl.scissor(0,y,W,214);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,y,1,1,gl.RGBA,gl.FLOAT,px)}
+  if(s%4===3)await new Promise(r=>setTimeout(r,0));}
+ gl.disable(gl.SCISSOR_TEST);gl.useProgram(Q);gl.uniform1i(u(Q,'prev'),0);gl.uniform1f(u(Q,'n'),SPP);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,fb[SPP&1].t);gl.drawArrays(gl.TRIANGLES,0,3);gl.finish();
+ document.title='done'}catch(e){document.title='error '+e}})();
+</script></body></html>
