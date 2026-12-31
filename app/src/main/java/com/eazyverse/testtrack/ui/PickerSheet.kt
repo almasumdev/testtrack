@@ -55,6 +55,10 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.layout.FirstBaseline
+import androidx.compose.ui.layout.LastBaseline
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.MultiContentMeasurePolicy
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -224,40 +228,7 @@ internal fun PickerSheet(
                     .navigationBarsPadding()
                     .imePadding(),
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (leading != null) {
-                        leading()
-                        Spacer(Modifier.width(12.dp))
-                    }
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            title,
-                            modifier =
-                                if (titleLiveRegion) {
-                                    Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-                                } else {
-                                    Modifier
-                                },
-                            style =
-                                MaterialTheme.typography.titleMedium.copy(
-                                    fontSize = 17.sp,
-                                    lineHeight = PickerTitleLineHeight,
-                                ),
-                            fontWeight = FontWeight.Bold,
-                            color = Tt.colors.text,
-                        )
-                        if (subtitle != null) {
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                subtitle,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = Tt.colors.text3,
-                                maxLines = if (subtitleSingleLine) 1 else Int.MAX_VALUE,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                }
+                SheetHeader(title, subtitle, subtitleSingleLine, leading, titleLiveRegion)
                 Spacer(Modifier.height(headerGap))
                 content(close)
             }
@@ -265,6 +236,71 @@ internal fun PickerSheet(
         }
     }
 }
+
+/**
+ * The sheet's tile and title. The tile is centred on the words while the title is one line, and stays
+ * by the first line once the title wraps, so a long title in big text never leaves it mid-air.
+ */
+@Composable
+private fun SheetHeader(
+    title: String,
+    subtitle: String?,
+    subtitleSingleLine: Boolean,
+    leading: (@Composable () -> Unit)?,
+    titleLiveRegion: Boolean,
+) {
+    Layout(
+        contents =
+            listOf(
+                { if (leading != null) Row(Modifier.padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) { leading() } },
+                {
+                    Text(
+                        title,
+                        modifier = if (titleLiveRegion) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier,
+                        style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp, lineHeight = PickerTitleLineHeight),
+                        fontWeight = FontWeight.Bold,
+                        color = Tt.colors.text,
+                    )
+                },
+                {
+                    if (subtitle != null) {
+                        Text(
+                            subtitle,
+                            Modifier.padding(top = 4.dp),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Tt.colors.text3,
+                            maxLines = if (subtitleSingleLine) 1 else Int.MAX_VALUE,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                },
+            ),
+        modifier = Modifier.fillMaxWidth(),
+        measurePolicy = HeaderPolicy,
+    )
+}
+
+private val HeaderPolicy =
+    MultiContentMeasurePolicy { (leads, titles, subtitles), constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val lead = leads.firstOrNull()?.measure(loose)
+        val start = lead?.width ?: 0
+        val room = loose.copy(maxWidth = (constraints.maxWidth - start).coerceAtLeast(0))
+        val words = titles.first().measure(room)
+        val under = subtitles.firstOrNull()?.measure(room)
+        val text = words.height + (under?.height ?: 0)
+        val tile = lead?.height ?: 0
+        // The first line's height: the title's less what is from its first baseline to its last.
+        val wrapped = words[LastBaseline] - words[FirstBaseline]
+        val beside = if (wrapped > 0) words.height - wrapped else text
+        val textTop = ((tile - beside) / 2).coerceAtLeast(0)
+        val height = maxOf(tile, textTop + text)
+        layout(constraints.maxWidth, height) {
+            lead?.placeRelative(0, ((beside - tile) / 2).coerceAtLeast(0))
+            words.placeRelative(start, textTop)
+            under?.placeRelative(start, textTop + words.height)
+        }
+    }
 
 /** The room over a full sheet's top edge, under the status bar. */
 private val FullSheetGap = 10.dp

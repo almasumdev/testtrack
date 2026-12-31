@@ -337,4 +337,13 @@
     <string name="srv_push_volunteer_missed_body">%1$d일째에 앱을 모두 열지 않아서 내 자리가 다른 사람에게 열렸어요.</string>
     <string name="srv_push_volunteer_closed_title">%1$s의 도우미 자리가 마감됐어요</string>
     <string name="srv_push_volunteer_closed_body">앱 하나가 크루에 다시 들어왔어요. 마친 날의 tix는 지급돼요.</string>
+
+    <!-- ===== The Google account was changed, or changed back. ===== -->
+    <string name="srv_push_signin_changed_title">Google 계정이 변경됐어요</string>
+    <string name="srv_push_signin_changed_body">이 휴대전화에서 로그아웃됐어요. 본인이 아닌가요? 이전 Google 계정으로 로그인해서 되돌리세요.</string>
+    <string name="srv_push_signin_undone_title">이전 Google 계정으로 되돌렸어요</string>
+    <string name="srv_push_signin_undone_body">이 휴대전화에서 로그아웃됐어요. 이전 계정으로 로그인하세요.</string>
+    <string name="srv_push_staff_signin_title">TestTrack 팀원의 Google 계정이 변경됐어요</string>
+    <string name="srv_push_staff_signin_body">%1$s 님이 로그인하는 Google 계정을 변경했어요.</string>
+    <string name="srv_push_staff_signin_undone_body">%1$s 님이 이전 Google 계정으로 되돌렸어요.</string>
 </resources>

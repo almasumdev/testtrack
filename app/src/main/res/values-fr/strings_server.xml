@@ -19,6 +19,21 @@
     <string name="srv_account_gone">Ce compte n\'existe plus.</string>
     <string name="srv_account_no_member">Membre introuvable.</string>
     <string name="srv_account_not_found">Compte introuvable.</string>
+    <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
+    <string name="srv_account_moved">La connexion à ce compte TestTrack se fait maintenant avec %1$s. Utilisez ce compte Google ou écrivez au support.</string>
+    <string name="srv_account_change_off">Le changement de compte Google n\'est pas disponible pour le moment.</string>
+    <string name="srv_account_change_fresh">C\'était trop long. Confirmez à nouveau votre compte Google.</string>
+    <string name="srv_account_change_wrong">Ce n\'est pas le compte Google utilisé par ce compte TestTrack.</string>
+    <string name="srv_account_change_fixed">Le compte Google de ce compte TestTrack ne peut pas être changé. Écrivez au support.</string>
+    <string name="srv_account_change_same">Choisissez un autre compte Google.</string>
+    <string name="srv_account_change_in_use">Ce compte Google est déjà utilisé sur TestTrack. Choisissez-en un autre.</string>
+    <plurals name="srv_account_change_wait">
+        <item quantity="one">Vous pouvez changer de compte Google une fois tous les %1$d jour.</item>
+        <item quantity="many">Vous pouvez changer de compte Google une fois tous les %1$d de jours.</item>
+        <item quantity="other">Vous pouvez changer de compte Google une fois tous les %1$d jours.</item>
+    </plurals>
+    <string name="srv_account_undo_over">Il n\'est plus possible d\'annuler ce changement. Écrivez au support.</string>
+    <string name="srv_limit_account_change">Vous avez essayé trop de fois de changer de compte Google aujourd\'hui. Réessayez demain.</string>
 
     <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
     <string name="srv_app_update_testtrack">Mettez TestTrack à jour depuis Google Play, puis réessayez.</string>

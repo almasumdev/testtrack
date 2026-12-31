@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.SystemClock
 import android.util.Log
 import androidx.compose.runtime.getValue
@@ -9,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.AccountChangeStore
 import com.eazyverse.testtrack.data.AccountGoogle
 import com.eazyverse.testtrack.data.AppScope
@@ -20,9 +22,11 @@ import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.data.sizedGooglePhoto
 import com.eazyverse.testtrack.domain.ChangeRefusal
+import com.eazyverse.testtrack.domain.FIXED_STAFF
 import com.eazyverse.testtrack.domain.changeRefusal
 import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.sameEmail
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.AccountChangeIn
 import com.eazyverse.testtrack.net.AccountProofsIn
 import com.eazyverse.testtrack.net.AccountTokens
@@ -73,11 +77,12 @@ class AccountChangeViewModel : ViewModel() {
     private var unsure = false
     private var job: Job? = null
     private var gone = false
+    private val lock = LockAsk()
 
     fun start(context: Context) {
         if (ui != null) return
         val app = context.applicationContext
-        val opened = currentFace() ?: return run { ui = AccountChangeUi.NotPossible }
+        val opened = currentFace() ?: return run { ui = AccountChangeUi.NotPossible() }
         from = opened
         ui = AccountChangeUi.Loading(opened)
         job =
@@ -89,7 +94,7 @@ class AccountChangeViewModel : ViewModel() {
 
     private suspend fun opening(context: Context): AccountChangeUi {
         val news = AccountSwitch.takeNews()
-        val me = currentFace()?.also { from = it } ?: return AccountChangeUi.NotPossible
+        val me = currentFace()?.also { from = it } ?: return AccountChangeUi.NotPossible()
         // Fresh, so a page that would only end in a refusal says so before any sign-in.
         val profile =
             try {
@@ -112,18 +117,32 @@ class AccountChangeViewModel : ViewModel() {
                 when {
                     // Not reached, or not said: the steps, and the check answers.
                     profile == null -> AccountChangeUi.Confirm(me)
-                    !profile.canChangeAccount || profile.accountFixed != null -> AccountChangeUi.NotPossible
+                    !profile.canChangeAccount || profile.accountFixed != null ->
+                        AccountChangeUi.NotPossible(team = profile.accountFixed == FIXED_STAFF)
                     next != null -> AccountChangeUi.TooSoon(next, openUndo)
                     else -> AccountChangeUi.Confirm(me)
                 }
         }
     }
 
-    /** The main button of the step that is showing, also as "Try again". */
-    fun next(activity: Activity) {
+    /**
+     * The main button of the step that is showing, also as "Try again". Confirming the current account
+     * takes the phone's own lock first: [askLock] shows it and [lockAnswered] goes on from there.
+     */
+    fun next(
+        activity: Activity,
+        askLock: (Intent) -> Unit,
+    ) {
         if (job?.isActive == true) return
         when (val now = ui) {
-            is AccountChangeUi.Confirm -> confirmCurrent(activity, now)
+            is AccountChangeUi.Confirm -> {
+                val screen = phoneLock(activity, tr(R.string.account_lock_title))
+                if (screen == null) {
+                    confirmCurrent(activity, now)
+                } else if (lock.begin()) {
+                    askLock(screen)
+                }
+            }
             is AccountChangeUi.Choose -> {
                 val retry = now.note is AccountNote.Offline || now.note is AccountNote.Failed
                 val account = chosen
@@ -136,6 +155,16 @@ class AccountChangeViewModel : ViewModel() {
             is AccountChangeUi.Review -> change(activity.applicationContext)
             else -> Unit
         }
+    }
+
+    /** The phone's lock was passed, or put away, which leaves the page as it was. */
+    fun lockAnswered(
+        activity: Activity,
+        passed: Boolean,
+    ) {
+        val on = lock.answered(passed)
+        val step = ui as? AccountChangeUi.Confirm ?: return
+        if (on && job?.isActive != true) confirmCurrent(activity, step)
     }
 
     /** The page was left. Ignored while the change is on its way. */
@@ -369,7 +398,7 @@ class AccountChangeViewModel : ViewModel() {
         ui =
             when (changeRefusal(e.status, e.code)) {
                 ChangeRefusal.TOO_SOON -> AccountChangeUi.TooSoon(instantOf(e.details["next_at"])?.toEpochMilli(), openUndo)
-                ChangeRefusal.NOT_POSSIBLE -> AccountChangeUi.NotPossible
+                ChangeRefusal.NOT_POSSIBLE -> AccountChangeUi.NotPossible(team = e.details["reason"] == FIXED_STAFF)
                 ChangeRefusal.SAME_ACCOUNT -> {
                     chosen = null
                     chosenProof = null

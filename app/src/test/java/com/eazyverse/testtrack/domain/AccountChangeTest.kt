@@ -62,4 +62,11 @@ class AccountChangeTest {
         assertEquals(mapOf("a@x.com" to "c@x.com", "b@x.com" to "c@x.com"), twice)
         assertEquals(mapOf("b@x.com" to "a@x.com"), renamedAccounts(once, "b@x.com", "a@x.com"))
     }
+
+    @Test
+    fun `the day of a change is two weeks before it can no longer be changed back`() {
+        assertEquals(instantOf("2026-12-20T09:00:00Z")!!.toEpochMilli(), accountChangedAt("2027-01-03T09:00:00+00:00", now))
+        assertNull(accountChangedAt("2027-01-01T11:59:59Z", now))
+        assertNull(accountChangedAt(null, now))
+    }
 }

@@ -23,8 +23,9 @@ object ApiFeatures {
      * `slot-hold`: a review taken holds its slot for an hour, and a request full only of holds stays
      * in the feed to say so.
      * `tester_groups`: this build asks for the group of each app, rather than one group for all.
+     * `account_change`: this build can change the Google account, and knows a team account that can't.
      */
-    val LIST = listOf("multi-crew", "chat", "install-hold", "chat-read2", "slot-hold", "tester_groups")
+    val LIST = listOf("multi-crew", "chat", "install-hold", "chat-read2", "slot-hold", "tester_groups", "account_change")
 
     val VALUE: String = LIST.joinToString(",")
 

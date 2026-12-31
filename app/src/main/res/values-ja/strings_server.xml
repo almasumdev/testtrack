@@ -20,6 +20,19 @@
     <string name="srv_account_gone">このアカウントはもう存在しません。</string>
     <string name="srv_account_no_member">このメンバーは見つかりません。</string>
     <string name="srv_account_not_found">このアカウントは見つかりません。</string>
+    <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
+    <string name="srv_account_moved">このTestTrackアカウントのログインは%1$sに変わりました。そのGoogleアカウントを使うか、サポートにご連絡ください。</string>
+    <string name="srv_account_change_off">現在、Googleアカウントの変更はできません。</string>
+    <string name="srv_account_change_fresh">時間がかかりすぎました。Googleアカウントをもう一度確認してください。</string>
+    <string name="srv_account_change_wrong">このTestTrackアカウントで使っているGoogleアカウントではありません。</string>
+    <string name="srv_account_change_fixed">このTestTrackアカウントのGoogleアカウントは変更できません。サポートにご連絡ください。</string>
+    <string name="srv_account_change_same">別のGoogleアカウントを選んでください。</string>
+    <string name="srv_account_change_in_use">そのGoogleアカウントはすでにTestTrackで使われています。別のアカウントを選んでください。</string>
+    <plurals name="srv_account_change_wait">
+        <item quantity="other">Googleアカウントを変更できるのは%1$d日に1回です。</item>
+    </plurals>
+    <string name="srv_account_undo_over">この変更はもう元に戻せません。サポートにご連絡ください。</string>
+    <string name="srv_limit_account_change">今日はGoogleアカウントの変更を試した回数が多すぎます。明日もう一度お試しください。</string>
 
     <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
     <string name="srv_app_update_testtrack">Google PlayでTestTrackを更新してから、もう一度お試しください。</string>

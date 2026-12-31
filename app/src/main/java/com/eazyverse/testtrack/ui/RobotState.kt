@@ -39,7 +39,7 @@ import com.eazyverse.testtrack.viewmodel.ReviewMoment
  *
  * The rest set a page's own look where it was drawn that way: [robotGap] under the robot,
  * [titleStyle] and [titleColor], [titleGap] under the title, [lineColor] and [lineMax] for the line,
- * [footerGap] over the footer. [soft] draws the way out as a soft pill, such as a quiet "Try again".
+ * [footerGap] over the footer. An empty [line] is left out, for a page whose words are in the footer. [soft] draws the way out as a soft pill, such as a quiet "Try again".
  *
  * [compact] is the small one in a list's place, such as no free spots: a 56dp robot 10dp over a
  * section heading's words, 4dp over a page line.
@@ -78,14 +78,16 @@ fun RobotState(
             color = titleColor,
             textAlign = TextAlign.Center,
         )
-        Spacer(Modifier.height(if (compact) 4.dp else titleGap))
-        Text(
-            line,
-            Modifier.widthIn(max = lineMax),
-            style = if (compact) TextStyles.PageLine else MaterialTheme.typography.bodyMedium,
-            color = lineColor,
-            textAlign = TextAlign.Center,
-        )
+        if (line.isNotEmpty()) {
+            Spacer(Modifier.height(if (compact) 4.dp else titleGap))
+            Text(
+                line,
+                Modifier.widthIn(max = lineMax),
+                style = if (compact) TextStyles.PageLine else MaterialTheme.typography.bodyMedium,
+                color = lineColor,
+                textAlign = TextAlign.Center,
+            )
+        }
         if (action.isNotEmpty()) {
             Spacer(Modifier.height(18.dp))
             when {

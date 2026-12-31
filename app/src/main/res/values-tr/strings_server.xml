@@ -22,6 +22,20 @@
     <string name="srv_account_gone">Bu hesap artık yok.</string>
     <string name="srv_account_no_member">Üye bulunamadı.</string>
     <string name="srv_account_not_found">Hesap bulunamadı.</string>
+    <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
+    <string name="srv_account_moved">Bu TestTrack hesabına artık %1$s ile giriş yapılıyor. O Google hesabını kullan veya desteğe yaz.</string>
+    <string name="srv_account_change_off">Google hesabı şu anda değiştirilemiyor.</string>
+    <string name="srv_account_change_fresh">Çok uzun sürdü. Google hesabını tekrar onayla.</string>
+    <string name="srv_account_change_wrong">Bu TestTrack hesabı o Google hesabını kullanmıyor.</string>
+    <string name="srv_account_change_fixed">Bu TestTrack hesabının Google hesabı değiştirilemiyor. Desteğe yaz.</string>
+    <string name="srv_account_change_same">Başka bir Google hesabı seç.</string>
+    <string name="srv_account_change_in_use">O Google hesabı TestTrack\'te zaten kullanılıyor. Başka bir hesap seç.</string>
+    <plurals name="srv_account_change_wait">
+        <item quantity="one">Google hesabını %1$d günde bir değiştirebilirsin.</item>
+        <item quantity="other">Google hesabını %1$d günde bir değiştirebilirsin.</item>
+    </plurals>
+    <string name="srv_account_undo_over">Bu değişiklik artık geri alınamıyor. Desteğe yaz.</string>
+    <string name="srv_limit_account_change">Bugün Google hesabını değiştirmeyi çok fazla denedin. Yarın tekrar dene.</string>
 
     <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
     <string name="srv_app_update_testtrack">TestTrack\'i Google Play\'den güncelle, sonra tekrar dene.</string>

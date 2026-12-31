@@ -1,5 +1,7 @@
 package com.eazyverse.testtrack.domain
 
+import java.time.temporal.ChronoUnit
+
 /*
  * The rules of changing the Google account that need no phone: what an answer to a change, a check
  * or an undo means, and what a sign-in refused with account_moved may still offer.
@@ -38,6 +40,25 @@ fun changeRefusal(
         "undo_over" -> ChangeRefusal.UNDO_OVER
         else -> if (status == 404) ChangeRefusal.NOT_POSSIBLE else ChangeRefusal.OTHER
     }
+
+/** The server's reason for an account that can't be changed here because it is a team one. */
+const val FIXED_STAFF = "staff"
+
+/** How long a change can be changed back, as the server counts it. */
+private const val UNDO_DAYS = 14L
+
+/**
+ * When the last change was made, epoch milliseconds, from the profile's [undoUntil], which is all it
+ * says. Null once that time is over at [now], or with nothing to change back.
+ */
+fun accountChangedAt(
+    undoUntil: String?,
+    now: Long,
+): Long? =
+    instantOf(undoUntil)
+        ?.takeIf { it.toEpochMilli() > now }
+        ?.minus(UNDO_DAYS, ChronoUnit.DAYS)
+        ?.toEpochMilli()
 
 /** What a refused sign-in of a changed account says. */
 data class MovedFacts(

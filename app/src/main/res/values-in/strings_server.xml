@@ -20,6 +20,19 @@
     <string name="srv_account_gone">Akun itu sudah tidak ada.</string>
     <string name="srv_account_no_member">Anggota itu tidak ada.</string>
     <string name="srv_account_not_found">Akun itu tidak ada.</string>
+    <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
+    <string name="srv_account_moved">Akun TestTrack ini sekarang login dengan %1$s. Pakai akun Google itu, atau hubungi tim bantuan.</string>
+    <string name="srv_account_change_off">Ganti akun Google belum bisa dilakukan saat ini.</string>
+    <string name="srv_account_change_fresh">Terlalu lama. Konfirmasi akun Google kamu sekali lagi.</string>
+    <string name="srv_account_change_wrong">Itu bukan akun Google yang dipakai akun TestTrack ini.</string>
+    <string name="srv_account_change_fixed">Akun Google untuk akun TestTrack ini tidak bisa diganti. Hubungi tim bantuan.</string>
+    <string name="srv_account_change_same">Pilih akun Google lain.</string>
+    <string name="srv_account_change_in_use">Akun Google itu sudah dipakai di TestTrack. Pilih yang lain.</string>
+    <plurals name="srv_account_change_wait">
+        <item quantity="other">Kamu bisa ganti akun Google sekali setiap %1$d hari.</item>
+    </plurals>
+    <string name="srv_account_undo_over">Penggantian itu sudah tidak bisa dibatalkan. Hubungi tim bantuan.</string>
+    <string name="srv_limit_account_change">Kamu sudah terlalu sering mencoba ganti akun Google hari ini. Coba lagi besok.</string>
 
     <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
     <string name="srv_app_update_testtrack">Update TestTrack dari Google Play, lalu coba lagi.</string>

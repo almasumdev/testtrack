@@ -11,6 +11,7 @@ import com.eazyverse.testtrack.data.AppScope
 import com.eazyverse.testtrack.data.Device
 import com.eazyverse.testtrack.data.GoogleAccount
 import com.eazyverse.testtrack.data.PushRepo
+import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.sizedGooglePhoto
 import com.eazyverse.testtrack.domain.ChangeRefusal
 import com.eazyverse.testtrack.domain.changeRefusal
@@ -72,6 +73,16 @@ object MovedAccount {
             }
     }
 
+    /**
+     * "Change it back" on a phone that is still signed in, until [undoUntil]. The old account is not
+     * known here, so its address is left empty and Google is asked for it.
+     */
+    fun ask(undoUntil: Long) {
+        if (ui != null || job?.isActive == true) return
+        google = null
+        ui = MovedUi.CanChangeBack(AccountFace(""), movedTo = "", undoUntil)
+    }
+
     /** The sheet was put away, or another account signed in. */
     fun dismiss() {
         if (job?.isActive == true) return
@@ -113,7 +124,12 @@ object MovedAccount {
         while (true) {
             if (account == null || proof == null) {
                 val picked = AccountGoogle.choose(activity)
-                if (!sameEmail(picked.email, step.account.email)) {
+                if (step.account.email.isEmpty()) {
+                    if (sameEmail(picked.email, Session.email)) {
+                        ui = step.copy(busy = false, note = AccountNote.SameAccount)
+                        return
+                    }
+                } else if (!sameEmail(picked.email, step.account.email)) {
                     ui = step.copy(busy = false, note = AccountNote.WrongAccount(picked.email, step.account.email))
                     return
                 }
@@ -125,16 +141,22 @@ object MovedAccount {
             try {
                 val body = AccountUndoIn(proof, Device.fingerprint(context).orEmpty(), PushRepo.token())
                 sent = true
-                val tokens = askAgain { Api.accountUndo(body) }
-                AccountSwitch.apply(context, tokens, account)
-                done(step)
+                if (ApiSession.signedIn) {
+                    // This phone's own session ends with the undo: nothing may notice before the new one is in.
+                    ApiAuth.changing {
+                        AccountSwitch.apply(context, askAgain { Api.accountUndo(body) }, account)
+                    }
+                } else {
+                    AccountSwitch.apply(context, askAgain { Api.accountUndo(body) }, account)
+                }
+                done(step, account)
                 return
             } catch (e: ApiError) {
                 if (lost(e)) throw e
                 when {
                     changeRefusal(e.status, e.code) == ChangeRefusal.TOOK_TOO_LONG && !askedAgain -> proof = null
                     // The answer that was lost may have been a yes: the old account signs in if so.
-                    unsure && signsIn(context, account) -> return done(step)
+                    unsure && signsIn(context, account) -> return done(step, account)
                     else -> throw e
                 }
             }
@@ -156,10 +178,13 @@ object MovedAccount {
             false
         }
 
-    private fun done(step: MovedUi.CanChangeBack) {
+    private fun done(
+        step: MovedUi.CanChangeBack,
+        account: GoogleAccount,
+    ) {
         google = null
         unsure = false
-        ui = MovedUi.ChangedBack(step.account)
+        ui = MovedUi.ChangedBack(if (step.account.email.isEmpty()) account.face() else step.account)
         AccountMoved.seen()
     }
 
@@ -168,11 +193,15 @@ object MovedAccount {
         step: MovedUi.CanChangeBack,
         e: Exception,
     ) {
+        // Held while the undo was on its way from a signed-in phone. If it did go through, the next
+        // request finds out, and signs this phone out.
+        ApiAuth.release()
         val note =
             when {
                 e is ApiError && !lost(e) ->
                     when (changeRefusal(e.status, e.code)) {
-                        ChangeRefusal.UNDO_OVER -> null
+                        ChangeRefusal.UNDO_OVER ->
+                            if (step.account.email.isEmpty()) AccountNote.NotTheOldAccount.also { google = null } else null
                         ChangeRefusal.TOOK_TOO_LONG -> AccountNote.TookTooLong.also { google = null }
                         else -> AccountNote.Failed(e.message)
                     }

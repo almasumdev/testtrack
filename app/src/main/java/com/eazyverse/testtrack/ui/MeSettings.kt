@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
+import com.composables.icons.lucide.ArrowLeftRight
 import com.composables.icons.lucide.Bell
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.Languages
@@ -60,6 +61,9 @@ internal class SettingsActions(
     val onFeedback: () -> Unit = {},
     val onInvite: () -> Unit = {},
     val onEdit: () -> Unit = {},
+    val onChangeAccount: () -> Unit = {},
+    /** The last change of Google account back again, possible until the time given. */
+    val onUndoAccount: (Long) -> Unit = {},
     val onBlocked: () -> Unit = {},
     val onDelete: () -> Unit = {},
     val onSignOut: () -> Unit = {},
@@ -86,7 +90,8 @@ internal data class SettingsView(
 
 /**
  * The groups, each an item of the You page's list. Signed out only what works without an account is
- * here. [canEdit] is false while there is no profile to change and none on its way.
+ * here. [canEdit] is false while there is no profile to change and none on its way. [canChange] is the
+ * server's word that this account may move to another Google account.
  */
 internal fun LazyListScope.settingsGroups(
     view: SettingsView,
@@ -94,11 +99,12 @@ internal fun LazyListScope.settingsGroups(
     update: UpdateOffer?,
     signedOut: Boolean,
     canEdit: Boolean,
+    canChange: Boolean,
 ) {
     if (!signedOut) item(key = "testing") { Column { Testing(view, actions) } }
     item(key = "appearance") { Column { Appearance(view, actions) } }
     item(key = "support") { Column { Support(view, actions, update, signedOut) } }
-    if (!signedOut) item(key = "account") { Column { Account(actions, canEdit) } }
+    if (!signedOut) item(key = "account") { Column { Account(actions, canEdit, canChange) } }
 }
 
 @Composable
@@ -284,6 +290,7 @@ private val UpdateWords: UpdateRowLabels
 private fun Account(
     actions: SettingsActions,
     canEdit: Boolean,
+    canChange: Boolean,
 ) {
     KitHeading(tr(R.string.you_settings_account))
     RowGroup {
@@ -294,6 +301,15 @@ private fun Account(
                 icon = Lucide.Pencil,
                 trailing = RowTrailing.Chevron,
                 onClick = actions.onEdit,
+            )
+        }
+        if (canChange) {
+            KitRow(
+                title = tr(R.string.account_change_title),
+                subtitle = tr(R.string.account_change_line),
+                icon = Lucide.ArrowLeftRight,
+                trailing = RowTrailing.Chevron,
+                onClick = actions.onChangeAccount,
             )
         }
         KitRow(

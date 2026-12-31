@@ -33,6 +33,9 @@ sealed interface AccountNote {
     /** The new account has its own TestTrack account with something in it. */
     data object AlreadyUsed : AccountNote
 
+    /** Changing back: the account chosen is not the one that was changed. */
+    data object NotTheOldAccount : AccountNote
+
     data object ChooserClosed : AccountNote
 
     data object NoGoogleAccount : AccountNote
@@ -105,7 +108,10 @@ sealed interface AccountChangeUi {
         val undoUntil: Long?,
     ) : AccountChangeUi
 
-    data object NotPossible : AccountChangeUi
+    data class NotPossible(
+        /** A team account, which a super admin changes. */
+        val team: Boolean = false,
+    ) : AccountChangeUi
 }
 
 /** What signing in with a changed account shows. */
@@ -113,6 +119,7 @@ sealed interface MovedUi {
     /** The Google account that was changed away from. */
     val account: AccountFace
 
+    /** [account] has no address where it was asked for on a phone still signed in: see [MovedAccount.ask]. */
     data class CanChangeBack(
         override val account: AccountFace,
         /** The new address, partly hidden. May be empty. */

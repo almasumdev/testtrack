@@ -354,4 +354,13 @@
     <string name="srv_push_volunteer_missed_body">Kamu tidak membuka semua aplikasi di hari ke-%1$d, jadi tempat kamu dibuka untuk orang lain.</string>
     <string name="srv_push_volunteer_closed_title">Tempat volunteer kamu di %1$s ditutup</string>
     <string name="srv_push_volunteer_closed_body">Ada aplikasi yang masuk lagi ke test. Hari yang sudah kamu selesaikan tetap dibayar.</string>
+
+    <!-- ===== The Google account was changed, or changed back. ===== -->
+    <string name="srv_push_signin_changed_title">Akun Google kamu sudah diganti</string>
+    <string name="srv_push_signin_changed_body">HP ini sudah logout. Bukan kamu? Login dengan akun Google lama untuk mengembalikannya.</string>
+    <string name="srv_push_signin_undone_title">Kembali ke akun Google lama</string>
+    <string name="srv_push_signin_undone_body">HP ini sudah logout. Login dengan akun kamu yang sebelumnya.</string>
+    <string name="srv_push_staff_signin_title">Akun Google anggota tim TestTrack diganti</string>
+    <string name="srv_push_staff_signin_body">%1$s mengganti akun Google untuk login.</string>
+    <string name="srv_push_staff_signin_undone_body">%1$s kembali ke akun Google lamanya.</string>
 </resources>

@@ -45,7 +45,9 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
 import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.accountChangedAt
 import com.eazyverse.testtrack.domain.dateFormat
+import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
@@ -56,6 +58,8 @@ import com.eazyverse.testtrack.viewmodel.DebugSwitches
 import com.eazyverse.testtrack.viewmodel.GroupAddresses
 import com.eazyverse.testtrack.viewmodel.InviteViewModel
 import com.eazyverse.testtrack.viewmodel.LanguageChoice
+import com.eazyverse.testtrack.viewmodel.MovedAccount
+import com.eazyverse.testtrack.viewmodel.MovedUi
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.ThemeChoice
 import com.eazyverse.testtrack.viewmodel.ThemeMode
@@ -76,6 +80,7 @@ internal fun MeScreen(
     onSignIn: () -> Unit = {},
     onAbout: () -> Unit = {},
     onBlocked: () -> Unit = {},
+    onChangeAccount: () -> Unit = {},
     onInvites: () -> Unit = {},
     vm: MeViewModel = viewModel(),
     invite: InviteViewModel = viewModel(),
@@ -93,7 +98,9 @@ internal fun MeScreen(
     var pickingLanguage by rememberSaveable { mutableStateOf(false) }
     // The phone's own settings can choose it too, while the app is behind them.
     WhileShown(onShow = { language = LanguageChoice.setting(context) }, onHide = {})
-    LaunchedEffect(Unit) { vm.load(context) }
+    // Changed back is another profile: its address, and nothing left to change back.
+    val changedBack = MovedAccount.ui is MovedUi.ChangedBack
+    LaunchedEffect(changedBack) { vm.load(context) }
     LaunchedEffect(signedOut) { if (!signedOut) invite.load(context) }
     WhileShown(onShow = { vm.startLive(context) }, onHide = vm::stopLive)
 
@@ -151,6 +158,9 @@ internal fun MeScreen(
                     }
                 },
                 onBlocked = onBlocked,
+                onChangeAccount = onChangeAccount,
+                // The sheet opens by itself, see MovedAccountHost.
+                onUndoAccount = MovedAccount::ask,
                 onDelete = { links.openUri(DELETE_ACCOUNT) },
                 // Asked first: one tap on the last row of the page should not end the session.
                 onSignOut = { signingOut = true },
@@ -255,6 +265,13 @@ internal fun MeBody(
                 unreached -> item(key = "offline") { RobotOffline(tr(R.string.you_record_failed), onRetry = onRetry, fill = false) }
                 else -> {
                     item(key = "who") { LoadSwap(shown == null) { if (it) WhoLoading() else shown?.let { p -> Who(p, actions.onEdit) } } }
+                    val undoUntil = instantOf(shown?.accountUndoUntil)?.toEpochMilli()
+                    val changed = accountChangedAt(shown?.accountUndoUntil, System.currentTimeMillis())
+                    if (undoUntil != null && changed != null) {
+                        item(key = "account-changed") {
+                            AccountChangedCard(day(changed), { actions.onUndoAccount(undoUntil) }, Modifier.padding(top = 16.dp))
+                        }
+                    }
                     item(key = "record") {
                         Column {
                             KitHeading(tr(R.string.you_record_heading))
@@ -273,7 +290,14 @@ internal fun MeBody(
                     }
                 }
             }
-            settingsGroups(settings, actions, update, signedOut = signedOut, canEdit = !unreached)
+            settingsGroups(
+                settings,
+                actions,
+                update,
+                signedOut = signedOut,
+                canEdit = !unreached,
+                canChange = profile?.canChangeAccount == true,
+            )
             if (!signedOut) item(key = "debug") { debug() }
             item(key = "version") { VersionLine("v${BuildConfig.VERSION_NAME}") }
         }
@@ -383,7 +407,7 @@ internal val MeHeadingBottom = 8.dp
 private val FootRoom = Gutter * 2
 
 /** The page stops getting wider here, so a tablet reads a column and not a stretched list. */
-private val PageMax = 600.dp
+internal val PageMax = 600.dp
 
 private val PreviewProfile =
     ApiProfile(

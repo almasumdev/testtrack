@@ -98,6 +98,8 @@ fun PageBar(
     titleEnd: (@Composable () -> Unit)? = null,
     /** An X in place of the back arrow: the bar closes something on the page rather than leaving it. */
     close: Boolean = false,
+    /** False while the page must stay open: the back mark fades and takes no taps. */
+    canLeave: Boolean = true,
     /** One quiet line under the title, such as how long is left; at normal text the bar stays 48. */
     subtitle: String? = null,
     subtitleTone: BarTone = BarTone.NORMAL,
@@ -112,11 +114,13 @@ fun PageBar(
         contents =
             listOf(
                 {
-                    BarButton(tr(if (close) R.string.common_close else R.string.common_back), onBack, Modifier.padding(start = BarStart)) {
+                    val label = tr(if (close) R.string.common_close else R.string.common_back)
+                    BarButton(label, onBack, Modifier.padding(start = BarStart), enabled = canLeave) {
+                        val ink = if (canLeave) t.text else t.text.copy(alpha = 0.38f)
                         if (close) {
-                            Icon(Lucide.X, null, Modifier.size(BarGlyph), tint = t.text)
+                            Icon(Lucide.X, null, Modifier.size(BarGlyph), tint = ink)
                         } else {
-                            Icon(painterResource(R.drawable.ic_arrow_back_ios_new), null, Modifier.size(BarGlyph), tint = t.text)
+                            Icon(painterResource(R.drawable.ic_arrow_back_ios_new), null, Modifier.size(BarGlyph), tint = ink)
                         }
                     }
                 },

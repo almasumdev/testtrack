@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Changing the Google account of a TestTrack account. Keys start with account_. "tix" and "crew" are the app's own words. -->
+<resources>
+    <!-- The row on the You page and the page's own title. The title is also its last button. -->
+    <string name="account_change_title">Google 계정 변경</string>
+    <string name="account_change_line">tix, 앱, 크루는 그대로예요</string>
+
+    <!-- The two accounts at the top of the page. -->
+    <string name="account_from">현재</string>
+    <string name="account_to">새 계정</string>
+    <string name="account_to_empty">아직 선택하지 않았어요</string>
+    <string name="account_stays">tix, 레벨, 크루, 앱, 리뷰, 채팅은 그대로 남아요</string>
+
+    <!-- The steps. %1$s is an email address. -->
+    <string name="account_confirm_hint">Google 화면이 뜨면 %1$s 계정을 선택하세요.</string>
+    <string name="account_confirm">현재 Google 계정 확인</string>
+    <string name="account_lock_title">본인 확인</string>
+    <string name="account_cannot_use">이 Google 계정을 쓸 수 없어요</string>
+    <string name="account_choose_hint">이 휴대전화에 없나요? Google 화면에서 추가할 수 있어요.</string>
+    <string name="account_choose">새 Google 계정 선택</string>
+    <string name="account_checking">확인하는 중</string>
+
+    <!-- What it means, before the change. Dates are %1$s, an email in account_closes_empty. The words in [b] open a mail to support. -->
+    <string name="account_what_changes">바뀌는 것</string>
+    <string name="account_phones_out">다른 휴대전화에서는 로그아웃돼요.</string>
+    <string name="account_undo_until">%1$s까지 이전 계정으로 되돌릴 수 있어요.</string>
+    <string name="account_next_from">%1$s부터 다시 변경할 수 있어요.</string>
+    <string name="account_keep_old">크루가 끝날 때까지 이전 Google 계정을 이 휴대전화와 테스터 그룹에 그대로 두세요.</string>
+    <string name="account_closes_empty">%1$s에 비어 있는 TestTrack 계정이 있어요. 그 계정은 닫히고 tix는 합쳐지지 않아요.</string>
+    <string name="account_shared">다른 사람이 이전 계정을 쓰고 있나요? 그 계정으로 14일 동안 되돌릴 수 있으니, 대신 [b]고객지원에 문의[/b]하세요.</string>
+
+    <!-- While it changes, and after. -->
+    <string name="account_working_hint">TestTrack을 열어 두세요. 몇 초면 끝나요.</string>
+    <string name="account_working">Google 계정 변경 중</string>
+    <string name="account_done_title">Google 계정을 변경했어요</string>
+    <string name="account_undo_how">되돌리려면 %1$s까지 이전 Google 계정으로 로그인하세요.</string>
+    <string name="account_yours">내 Google 계정</string>
+    <string name="account_need_group">이 Google 계정은 아직 테스터 그룹에 없어요. 새 크루에 참여하려면 가입해야 해요.</string>
+    <string name="account_join_group">테스터 그룹 가입</string>
+    <string name="account_later">나중에</string>
+
+    <!-- What went wrong, over the button. Both values of account_note_wrong are emails. -->
+    <string name="account_note_wrong">%1$s 계정을 선택했어요. %2$s 계정을 선택하세요.</string>
+    <string name="account_note_same">이미 쓰고 있는 Google 계정이에요. 다른 계정을 선택하세요.</string>
+    <string name="account_note_used">이 Google 계정에는 이미 다른 TestTrack 계정이 있어요. 다른 계정을 선택하세요.</string>
+    <string name="account_note_not_old">이전 Google 계정이 아니에요. 다른 계정을 선택하세요.</string>
+    <string name="account_note_closed">Google 계정을 선택하지 않았어요.</string>
+    <string name="account_note_none">이 휴대전화에 Google 계정이 없어요. 추가한 뒤 돌아와 주세요.</string>
+    <string name="account_note_slow">시간이 너무 오래 걸렸어요. Google 계정을 다시 확인해 주세요.</string>
+    <string name="account_note_offline">인터넷에 연결되어 있지 않아요. Wi-Fi나 모바일 데이터를 확인하고 다시 시도해 주세요.</string>
+    <string name="account_note_failed">Google 계정이 변경되지 않았어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="account_note_no_answer">응답이 없어서 Google 계정이 이미 변경됐을 수도 있어요. 다시 시도하면 확인할 수 있어요.</string>
+    <string name="account_note_no_answer_confirm">Google 계정이 이미 변경됐을 수도 있어요. 계정을 확인하면 알 수 있어요.</string>
+
+    <!-- It can't be changed now, or not at all. -->
+    <string name="account_soon_title">최근에 Google 계정을 변경했어요</string>
+    <string name="account_soon_from">[b]%1$s[/b]부터 다시 변경할 수 있어요.</string>
+    <string name="account_soon_later">나중에 다시 변경할 수 있어요.</string>
+    <string name="account_fixed_title">여기서는 Google 계정을 변경할 수 없어요</string>
+    <string name="account_fixed_line">문의해 주시면 도와드릴게요.</string>
+    <string name="account_fixed_team">TestTrack 팀 계정은 최고 관리자가 변경해요.</string>
+    <string name="account_support">고객지원에 문의</string>
+
+    <!-- The sheet for somebody whose Google account was changed. account_moved_to takes an email, partly hidden. -->
+    <string name="account_moved_title">이 Google 계정은 변경됐어요</string>
+    <string name="account_moved_line">%1$s까지 이 계정으로 되돌릴 수 있어요. 되돌리면 다른 휴대전화에서는 로그아웃돼요.</string>
+    <string name="account_moved_over">되돌릴 수 있는 기간이 %1$s에 끝났어요.</string>
+    <string name="account_moved_over_undated">여기서는 되돌릴 수 없어요.</string>
+    <string name="account_moved_to">변경된 계정: %1$s</string>
+    <string name="account_moved_back">이 계정으로 되돌리기</string>
+    <string name="account_moved_another">다른 Google 계정 사용</string>
+    <string name="account_moved_busy">되돌리는 중</string>
+    <string name="account_moved_slow">시간이 너무 오래 걸렸어요. 다시 시도해 주세요.</string>
+    <string name="account_moved_failed">되돌리지 못했어요. 잠시 후 다시 시도해 주세요.</string>
+    <string name="account_moved_no_answer">응답이 없어서 이미 되돌려졌을 수도 있어요. 다시 시도하면 확인할 수 있어요.</string>
+    <string name="account_back_title">이전 계정으로 되돌렸어요</string>
+    <string name="account_back_line">로그인됐고 모든 게 그대로 있어요.</string>
+
+    <!-- On the You page while the last change can be changed back, then the sheet it opens on a phone still signed in. -->
+    <string name="account_notice">%1$s에 Google 계정이 변경됐어요. 본인이 아닌가요?</string>
+    <string name="account_undo">되돌리기</string>
+    <string name="account_undo_title">이전 Google 계정을 선택하세요</string>
+    <string name="account_undo_line">%1$s까지 되돌릴 수 있어요. 되돌리면 다른 휴대전화에서는 로그아웃돼요.</string>
+</resources>

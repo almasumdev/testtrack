@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -12,7 +14,9 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.eazyverse.testtrack.data.AppUpdateService
 import com.eazyverse.testtrack.data.Session
+import com.eazyverse.testtrack.data.UpdateTier
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.ui.*
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
@@ -45,6 +49,7 @@ internal fun AppPages(
                 onSignOut = onSignOut,
                 onOpenAbout = { nav.push(Routes.ABOUT) },
                 onOpenBlocked = { nav.push(Routes.BLOCKED) },
+                onChangeAccount = { nav.push(Routes.CHANGE_ACCOUNT) },
                 onOpenInvites = { nav.push(Routes.INVITES) },
                 onOpenCrew = { nav.push(Routes.crew(it)) },
                 onOpenChat = { nav.push(Routes.crewChat(it)) },
@@ -142,7 +147,17 @@ internal fun AppPages(
         composable(Routes.ABOUT) {
             Inset { AboutScreen(onBack = { nav.popBackStack() }) }
         }
+
+        composable(Routes.CHANGE_ACCOUNT) { entry ->
+            // Only while this page is the one showing: a second tap on Later or the X during its exit
+            // transition would otherwise pop Home from under it.
+            Inset { AccountChangeScreen(onLeave = { if (nav.currentBackStackEntry == entry) nav.popBackStack() }) }
+        }
     }
+
+    // Over every page: another phone can change the account while any of them is showing.
+    val updateTier by AppUpdateService.tier.collectAsState()
+    MovedAccountHost(free = updateTier != UpdateTier.BLOCKED)
 }
 
 /** The safe drawing inset, for every screen that is not the tab shell. */

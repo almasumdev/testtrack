@@ -534,4 +534,13 @@
     <string name="srv_push_volunteer_missed_body">لم تفتح كل التطبيقات في اليوم %1$d، فأصبح مكانك متاحًا لغيرك.</string>
     <string name="srv_push_volunteer_closed_title">أُغلق مكانك التطوعي في %1$s</string>
     <string name="srv_push_volunteer_closed_body">عاد تطبيق إلى الجولة. ستحصل على مكافأة الأيام التي أكملتها.</string>
+
+    <!-- ===== The Google account was changed, or changed back. ===== -->
+    <string name="srv_push_signin_changed_title">تم تغيير حسابك على Google</string>
+    <string name="srv_push_signin_changed_body">سُجّل خروجك من هذا الهاتف. لم تكن أنت؟ سجّل الدخول بحساب Google القديم للتراجع عن التغيير.</string>
+    <string name="srv_push_signin_undone_title">تم التراجع عن تغيير حساب Google</string>
+    <string name="srv_push_signin_undone_body">سُجّل خروجك من هذا الهاتف. سجّل الدخول بحسابك السابق.</string>
+    <string name="srv_push_staff_signin_title">تغيّر حساب Google لعضو في فريق TestTrack</string>
+    <string name="srv_push_staff_signin_body">غيّر %1$s حساب Google المستخدم لتسجيل الدخول.</string>
+    <string name="srv_push_staff_signin_undone_body">تراجع %1$s عن تغيير حساب Google.</string>
 </resources>

@@ -20,6 +20,19 @@
     <string name="srv_account_gone">Tài khoản đó không còn nữa.</string>
     <string name="srv_account_no_member">Không tìm thấy thành viên này.</string>
     <string name="srv_account_not_found">Không tìm thấy tài khoản này.</string>
+    <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
+    <string name="srv_account_moved">Tài khoản TestTrack này giờ đăng nhập bằng %1$s. Hãy dùng tài khoản Google đó hoặc nhắn cho bộ phận hỗ trợ.</string>
+    <string name="srv_account_change_off">Hiện chưa đổi được tài khoản Google.</string>
+    <string name="srv_account_change_fresh">Lâu quá rồi. Hãy xác nhận lại tài khoản Google của bạn.</string>
+    <string name="srv_account_change_wrong">Đó không phải tài khoản Google mà tài khoản TestTrack này đang dùng.</string>
+    <string name="srv_account_change_fixed">Không đổi được tài khoản Google của tài khoản TestTrack này. Nhắn cho bộ phận hỗ trợ.</string>
+    <string name="srv_account_change_same">Hãy chọn tài khoản Google khác.</string>
+    <string name="srv_account_change_in_use">Tài khoản Google đó đã được dùng trên TestTrack. Hãy chọn tài khoản khác.</string>
+    <plurals name="srv_account_change_wait">
+        <item quantity="other">Bạn được đổi tài khoản Google %1$d ngày một lần.</item>
+    </plurals>
+    <string name="srv_account_undo_over">Không đổi lại được nữa. Nhắn cho bộ phận hỗ trợ.</string>
+    <string name="srv_limit_account_change">Hôm nay bạn đã thử đổi tài khoản Google quá nhiều lần. Mai thử lại nhé.</string>
 
     <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
     <string name="srv_app_update_testtrack">Cập nhật TestTrack từ Google Play rồi thử lại.</string>

@@ -30,6 +30,24 @@
     <string name="srv_account_gone">لم يعد هذا الحساب موجودًا.</string>
     <string name="srv_account_no_member">لا يوجد عضو كهذا.</string>
     <string name="srv_account_not_found">لا يوجد حساب كهذا.</string>
+    <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
+    <string name="srv_account_moved">أصبح تسجيل الدخول إلى حساب TestTrack هذا عبر %1$s. استخدم حساب Google ذاك، أو راسل الدعم.</string>
+    <string name="srv_account_change_off">تغيير حساب Google غير متاح حاليًا.</string>
+    <string name="srv_account_change_fresh">استغرق الأمر وقتًا طويلًا. أكّد حسابك على Google مرة أخرى.</string>
+    <string name="srv_account_change_wrong">ليس هذا حساب Google المرتبط بحسابك على TestTrack.</string>
+    <string name="srv_account_change_fixed">لا يمكن تغيير حساب Google المرتبط بحسابك على TestTrack. راسل الدعم.</string>
+    <string name="srv_account_change_same">اختر حساب Google آخر.</string>
+    <string name="srv_account_change_in_use">حساب Google هذا مستخدم بالفعل على TestTrack. اختر حسابًا آخر.</string>
+    <plurals name="srv_account_change_wait">
+        <item quantity="zero">لا يمكنك تغيير حسابك على Google الآن.</item>
+        <item quantity="one">يمكنك تغيير حسابك على Google مرة واحدة كل يوم.</item>
+        <item quantity="two">يمكنك تغيير حسابك على Google مرة واحدة كل يومين.</item>
+        <item quantity="few">يمكنك تغيير حسابك على Google مرة واحدة كل %1$d أيام.</item>
+        <item quantity="many">يمكنك تغيير حسابك على Google مرة واحدة كل %1$d يومًا.</item>
+        <item quantity="other">يمكنك تغيير حسابك على Google مرة واحدة كل %1$d يوم.</item>
+    </plurals>
+    <string name="srv_account_undo_over">لم يعد التراجع عن هذا التغيير ممكنًا. راسل الدعم.</string>
+    <string name="srv_limit_account_change">حاولت تغيير حسابك على Google مرات كثيرة اليوم. حاول مرة أخرى غدًا.</string>
 
     <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
     <string name="srv_app_update_testtrack">حدّث TestTrack من Google Play ثم حاول مرة أخرى.</string>

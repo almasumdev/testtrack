@@ -409,4 +409,13 @@
     <string name="srv_push_volunteer_missed_body">No abriste todas las apps en la noche %1$d, así que tu lugar quedó libre.</string>
     <string name="srv_push_volunteer_closed_title">Se cerró tu lugar de voluntario en %1$s</string>
     <string name="srv_push_volunteer_closed_body">Una app volvió a la ronda. Las noches que completaste se pagan.</string>
+
+    <!-- ===== The Google account was changed, or changed back. ===== -->
+    <string name="srv_push_signin_changed_title">Tu cuenta de Google se cambió</string>
+    <string name="srv_push_signin_changed_body">Se cerró la sesión en este teléfono. ¿No fuiste tú? Inicia sesión con tu cuenta de Google anterior para volver a ella.</string>
+    <string name="srv_push_signin_undone_title">Volviste a tu cuenta de Google anterior</string>
+    <string name="srv_push_signin_undone_body">Se cerró la sesión en este teléfono. Inicia sesión con tu cuenta anterior.</string>
+    <string name="srv_push_staff_signin_title">Cambió la cuenta de Google de alguien de TestTrack</string>
+    <string name="srv_push_staff_signin_body">%1$s cambió la cuenta de Google con la que inicia sesión.</string>
+    <string name="srv_push_staff_signin_undone_body">%1$s volvió a su cuenta de Google anterior.</string>
 </resources>

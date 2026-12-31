@@ -409,4 +409,13 @@
     <string name="srv_push_volunteer_missed_body">Você não abriu todos os apps no dia %1$d, então sua vaga reabriu.</string>
     <string name="srv_push_volunteer_closed_title">Sua vaga de voluntário na %1$s encerrou</string>
     <string name="srv_push_volunteer_closed_body">Um app voltou para a rodada. Os dias que você concluiu estão pagos.</string>
+
+    <!-- ===== The Google account was changed, or changed back. ===== -->
+    <string name="srv_push_signin_changed_title">Sua conta do Google foi trocada</string>
+    <string name="srv_push_signin_changed_body">Este celular saiu da conta. Não foi você? Entre com a conta do Google antiga para voltar para ela.</string>
+    <string name="srv_push_signin_undone_title">Sua conta do Google antiga voltou</string>
+    <string name="srv_push_signin_undone_body">Este celular saiu da conta. Entre com a sua conta anterior.</string>
+    <string name="srv_push_staff_signin_title">Mudou a conta do Google de um moderador</string>
+    <string name="srv_push_staff_signin_body">%1$s trocou a conta do Google que usa para entrar.</string>
+    <string name="srv_push_staff_signin_undone_body">%1$s voltou para a conta do Google antiga.</string>
 </resources>

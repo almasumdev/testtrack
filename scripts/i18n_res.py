@@ -95,6 +95,7 @@ PREFIXES = {
     "strings_review.xml": "review_",
     "strings_apps.xml": "apps_",
     "strings_you.xml": "you_",
+    "strings_account.xml": "account_",
     "strings_seat.xml": "seat_",
     "strings_run.xml": "run_",
     "strings_crewpage.xml": "cpage_",

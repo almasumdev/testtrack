@@ -354,4 +354,13 @@
     <string name="srv_push_volunteer_missed_body">%1$d日目に開いていないアプリがあったため、ボランティア枠はほかの人に開放されました。</string>
     <string name="srv_push_volunteer_closed_title">%1$sのボランティア枠が終了</string>
     <string name="srv_push_volunteer_closed_body">アプリがクルーに復帰しました。達成した日の分のtixは支払われます。</string>
+
+    <!-- ===== The Google account was changed, or changed back. ===== -->
+    <string name="srv_push_signin_changed_title">Googleアカウントが変更されました</string>
+    <string name="srv_push_signin_changed_body">この端末からログアウトしました。心当たりがない場合は、元のGoogleアカウントでログインして元に戻してください。</string>
+    <string name="srv_push_signin_undone_title">Googleアカウントが元に戻りました</string>
+    <string name="srv_push_signin_undone_body">この端末からログアウトしました。以前のアカウントでログインしてください。</string>
+    <string name="srv_push_staff_signin_title">運営メンバーのGoogleアカウントが変更されました</string>
+    <string name="srv_push_staff_signin_body">%1$sさんがログインに使うGoogleアカウントを変更しました。</string>
+    <string name="srv_push_staff_signin_undone_body">%1$sさんがGoogleアカウントを元に戻しました。</string>
 </resources>

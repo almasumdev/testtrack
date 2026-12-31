@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -42,6 +43,7 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AuthViewModel
+import com.eazyverse.testtrack.viewmodel.MovedUi
 import com.eazyverse.testtrack.viewmodel.SignInUi
 import kotlinx.coroutines.delay
 
@@ -90,7 +92,11 @@ fun SignInSheet(
     vm: AuthViewModel = viewModel(),
 ) {
     DisposableEffect(vm) {
-        onDispose { vm.resetResult() }
+        SignInPlace.open++
+        onDispose {
+            SignInPlace.open--
+            vm.resetResult()
+        }
     }
     val context = LocalContext.current
     val activity = context.findActivity()
@@ -104,17 +110,24 @@ fun SignInSheet(
         } else {
             vm.ui
         }
+    // The account signed in with was changed to another one. Any other state of a sign-in comes first.
+    val moved = vm.moved.takeIf { ui == SignInUi.Idle }
 
     PickerSheet(
-        title = signInTitle(reason, ui),
-        onDismiss = { if (done) onSignedIn() else onDismiss() },
-        leading = { SignInLead(ui) },
+        title = if (moved == null) signInTitle(reason, ui) else movedTitle(moved),
+        onDismiss = {
+            // Changed back is signed in, however the sheet is put away.
+            val back = moved is MovedUi.ChangedBack
+            if (vm.moved != null) vm.dismissMoved()
+            if (done || back) onSignedIn() else onDismiss()
+        },
+        leading = { if (moved == null) SignInLead(ui) else MovedLead(moved) },
         containerColor = Tt.colors.sheet,
         topLine = Tt.colors.sheetLine,
         handleGap = 16.dp,
         headerGap = 12.dp,
         titleLiveRegion = true,
-        dismissible = ui !is SignInUi.Working,
+        dismissible = ui !is SignInUi.Working && (moved as? MovedUi.CanChangeBack)?.busy != true,
     ) { close ->
         // Long enough to read which of three accounts was picked, short enough that nobody is
         // waiting on it. The sheet leaves on its own; there is nothing here to press once it has
@@ -131,24 +144,39 @@ fun SignInSheet(
         SignInSheetBody(
             reason = reason,
             ui = ui,
-            onPress = { vm.signIn(activity) },
+            // Still about a changed account: the next one picked must not be that one again.
+            onPress = { if (vm.moved == null) vm.signIn(activity) else vm.useAnotherAccount(activity) },
             onAddAccount = { addGoogleAccount(context) },
             onClose = { close {} },
             onOk = {
                 done = true
                 close {}
             },
+            moved = moved,
+            movedActions =
+                MovedActions(
+                    onChangeBack = { vm.changeBack(activity) },
+                    onAddAccount = { addGoogleAccount(context) },
+                    onAnother = { vm.useAnotherAccount(activity) },
+                    onSupport = { writeAboutAccount(context) },
+                    onOk = { close {} },
+                ),
         )
     }
+}
+
+/** How many sign-in sheets are up, so [MovedAccountHost] never opens a second one. */
+internal object SignInPlace {
+    var open by mutableIntStateOf(0)
 }
 
 /**
  * Opens the phone's own add account screen, for Google accounts only.
  *
  * Nothing starts signing in when the person comes back: they tap Try again, which is the one thing
- * on the sheet that says so.
+ * beside it that says so.
  */
-private fun addGoogleAccount(context: Context) {
+internal fun addGoogleAccount(context: Context) {
     val intent =
         Intent(Settings.ACTION_ADD_ACCOUNT)
             .putExtra(Settings.EXTRA_ACCOUNT_TYPES, arrayOf("com.google"))
@@ -206,13 +234,16 @@ internal fun SignInLead(ui: SignInUi) {
  * account has said yes, which is the half no emulator can reach.
  */
 @Composable
-fun SignInSheetBody(
+internal fun SignInSheetBody(
     reason: SignInReason,
     ui: SignInUi = SignInUi.Idle,
     onPress: () -> Unit = {},
     onAddAccount: () -> Unit = {},
     onClose: () -> Unit = {},
     onOk: () -> Unit = {},
+    /** Shown in place of [ui]: the account was changed to another one. */
+    moved: MovedUi? = null,
+    movedActions: MovedActions = MovedActions(),
 ) {
     Column(
         Modifier
@@ -235,8 +266,8 @@ fun SignInSheetBody(
          * the same panel and should not play the transition over again.
          */
         AnimatedContent(
-            targetState = ui,
-            contentKey = { it::class },
+            targetState = ui to moved,
+            contentKey = { (state, about) -> (about ?: state)::class },
             transitionSpec = {
                 (
                     fadeIn(tween(durationMillis = 240, delayMillis = 70)) +
@@ -247,10 +278,14 @@ fun SignInSheetBody(
                     .using(SizeTransform(clip = false))
             },
             label = "signin",
-        ) { state ->
+        ) { (state, about) ->
             // Its own Column: AnimatedContent lays its content out in a Box, so siblings emitted
             // directly would be drawn over one another rather than under.
             Column {
+                if (about != null) {
+                    MovedBody(about, movedActions)
+                    return@Column
+                }
                 when (state) {
                     SignInUi.Idle -> {
                         Why(reason.why)

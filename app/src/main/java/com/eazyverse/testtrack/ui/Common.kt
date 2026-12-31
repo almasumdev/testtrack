@@ -265,6 +265,8 @@ internal fun InlineAction(
     fullWidth: Boolean = false,
     /** A dialog's text button: 40 high with a 48dp touch target, 14.5sp words, 10dp corners. */
     dialog: Boolean = false,
+    /** The words' size where a page sets its own; they then wrap in full. */
+    words: TextStyle? = null,
     onClick: () -> Unit,
 ) {
     val dismissKeyboard = rememberDismissKeyboard()
@@ -293,11 +295,11 @@ internal fun InlineAction(
                 }
                 Text(
                     label,
-                    style = MaterialTheme.typography.labelLarge.copy(fontSize = if (dialog) 14.5.sp else 14.sp),
+                    style = words ?: MaterialTheme.typography.labelLarge.copy(fontSize = if (dialog) 14.5.sp else 14.sp),
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                     textDecoration = if (underline) TextDecoration.Underline else null,
-                    maxLines = 2,
+                    maxLines = if (words == null) 2 else Int.MAX_VALUE,
                 )
                 if (trailing != null) {
                     Spacer(Modifier.width(4.dp))

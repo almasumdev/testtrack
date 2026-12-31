@@ -48,13 +48,13 @@ class ApiFeaturesTest {
     }
 
     @Test fun valueIsTheCommaSeparatedList() {
-        assertEquals("multi-crew,chat,install-hold,chat-read2,slot-hold,tester_groups", ApiFeatures.VALUE)
+        assertEquals("multi-crew,chat,install-hold,chat-read2,slot-hold,tester_groups,account_change", ApiFeatures.VALUE)
         assertEquals(ApiFeatures.LIST.joinToString(","), ApiFeatures.VALUE)
     }
 
     @Test fun requestToOurApiCarriesTheHeader() {
         val request = sent(BuildConfig.API_BASE + "/volunteers/spots")
-        assertEquals("multi-crew,chat,install-hold,chat-read2,slot-hold,tester_groups", request.header("X-TT-Features"))
+        assertEquals("multi-crew,chat,install-hold,chat-read2,slot-hold,tester_groups,account_change", request.header("X-TT-Features"))
     }
 
     @Test fun otherHostsAreNotTold() {

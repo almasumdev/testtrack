@@ -446,4 +446,13 @@
     <string name="srv_push_volunteer_missed_body">В день %1$d открыты не все приложения, ваше место снова открыто.</string>
     <string name="srv_push_volunteer_closed_title">%1$s: ваше место волонтёра закрыто</string>
     <string name="srv_push_volunteer_closed_body">В круг вернулось приложение. Полные дни оплачены.</string>
+
+    <!-- ===== The Google account was changed, or changed back. ===== -->
+    <string name="srv_push_signin_changed_title">Ваш аккаунт Google изменён</string>
+    <string name="srv_push_signin_changed_body">На этом телефоне выполнен выход. Это были не вы? Войдите с прежним аккаунтом Google, чтобы вернуть его.</string>
+    <string name="srv_push_signin_undone_title">Прежний аккаунт Google возвращён</string>
+    <string name="srv_push_signin_undone_body">На этом телефоне выполнен выход. Войдите с прежним аккаунтом.</string>
+    <string name="srv_push_staff_signin_title">Сменился аккаунт Google в поддержке TestTrack</string>
+    <string name="srv_push_staff_signin_body">%1$s теперь входит с другим аккаунтом Google.</string>
+    <string name="srv_push_staff_signin_undone_body">%1$s снова входит с прежним аккаунтом Google.</string>
 </resources>

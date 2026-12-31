@@ -21,6 +21,22 @@
     <string name="srv_account_gone">Этого аккаунта больше нет.</string>
     <string name="srv_account_no_member">Такого участника нет.</string>
     <string name="srv_account_not_found">Такого аккаунта нет.</string>
+    <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
+    <string name="srv_account_moved">Теперь в этот аккаунт TestTrack входят через %1$s. Используйте этот аккаунт Google или напишите в поддержку.</string>
+    <string name="srv_account_change_off">Сейчас сменить аккаунт Google нельзя.</string>
+    <string name="srv_account_change_fresh">Прошло слишком много времени. Подтвердите свой аккаунт Google ещё раз.</string>
+    <string name="srv_account_change_wrong">Этот аккаунт TestTrack привязан к другому аккаунту Google.</string>
+    <string name="srv_account_change_fixed">Аккаунт Google для этого аккаунта TestTrack сменить нельзя. Напишите в поддержку.</string>
+    <string name="srv_account_change_same">Выберите другой аккаунт Google.</string>
+    <string name="srv_account_change_in_use">Этот аккаунт Google уже используется в TestTrack. Выберите другой.</string>
+    <plurals name="srv_account_change_wait">
+        <item quantity="one">Менять аккаунт Google можно раз в %1$d день.</item>
+        <item quantity="few">Менять аккаунт Google можно раз в %1$d дня.</item>
+        <item quantity="many">Менять аккаунт Google можно раз в %1$d дней.</item>
+        <item quantity="other">Менять аккаунт Google можно раз в %1$d дня.</item>
+    </plurals>
+    <string name="srv_account_undo_over">Отменить эту смену уже нельзя. Напишите в поддержку.</string>
+    <string name="srv_limit_account_change">Сегодня было слишком много попыток сменить аккаунт Google. Попробуйте завтра.</string>
 
     <!-- ===== Adding and editing an app (My apps). -->
     <string name="srv_app_update_testtrack">Обновите TestTrack из Google Play и попробуйте снова.</string>

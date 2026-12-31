@@ -42,6 +42,9 @@ object Routes {
     /** The members you blocked, from the You page. */
     const val BLOCKED = "blocked-members"
 
+    /** Changing the Google account you sign in with, from the You page. */
+    const val CHANGE_ACCOUNT = "change-account"
+
     /** Invite a developer, from the You page: the invite figures, the people invited and how invites pay. */
     const val INVITES = "invites"
 

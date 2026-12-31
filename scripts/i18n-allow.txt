@@ -54,6 +54,7 @@ ui/StudioLinks.kt | TestTrack ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION
 ui/StudioLinks.kt | Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})\n | support mail body, read by the team
 viewmodel/LanguageChoice.kt | App language: $app, phone language: $phone | support mail body, read by the team
 ui/StudioLinks.kt | \nRating tapped: $it/5 | support mail body, read by the team
+ui/AccountChangeParts.kt | TestTrack Google account | the subject of a mail the team reads and sorts by
 ui/StudioLinks.kt | TestTrack feedback | the subject of a mail the team reads and sorts by
 ui/GroupMoveDialog.kt | Daily Tasks | made-up data for the Android Studio previews
 ui/GroupMoveDialog.kt | Tester, 360dp | a preview's name, only the IDE shows it
@@ -88,3 +89,8 @@ ui/LanguageSheet.kt | Languages, 360dp | a preview's name, only the IDE shows it
 ui/LanguageSheet.kt | Languages, font 1.5 | a preview's name, only the IDE shows it
 ui/LanguageSheet.kt | Languages, dark | a preview's name, only the IDE shows it
 domain/PushRules.kt | " left today" | the end of the reminder title from a server that sends no keys, matched and never shown
+ui/AccountChangePage.kt | Light | a preview's name, only the IDE shows it
+ui/AccountChangePage.kt | Dark | a preview's name, only the IDE shows it
+ui/AccountChangePage.kt | Text 1.5 | a preview's name, only the IDE shows it
+ui/AccountChangePage.kt | Sam Taylor | sample data of a preview
+data/AuthRepo.kt | That account is not signed in here | an exception's words; the sheet says what to do

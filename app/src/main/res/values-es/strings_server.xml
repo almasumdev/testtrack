@@ -18,6 +18,21 @@
     <string name="srv_account_gone">Esa cuenta ya no existe.</string>
     <string name="srv_account_no_member">Ese miembro no existe.</string>
     <string name="srv_account_not_found">Esa cuenta no existe.</string>
+    <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
+    <string name="srv_account_moved">Ahora se entra a esta cuenta de TestTrack con %1$s. Usa esa cuenta de Google o escribe a soporte.</string>
+    <string name="srv_account_change_off">Por ahora no se puede cambiar la cuenta de Google.</string>
+    <string name="srv_account_change_fresh">Pasó demasiado tiempo. Confirma tu cuenta de Google otra vez.</string>
+    <string name="srv_account_change_wrong">Esa no es la cuenta de Google que usa esta cuenta de TestTrack.</string>
+    <string name="srv_account_change_fixed">La cuenta de Google de esta cuenta de TestTrack no se puede cambiar. Escribe a soporte.</string>
+    <string name="srv_account_change_same">Elige otra cuenta de Google.</string>
+    <string name="srv_account_change_in_use">Esa cuenta de Google ya se usa en TestTrack. Elige otra.</string>
+    <plurals name="srv_account_change_wait">
+        <item quantity="one">Puedes cambiar tu cuenta de Google una vez cada %1$d día.</item>
+        <item quantity="many">Puedes cambiar tu cuenta de Google una vez cada %1$d de días.</item>
+        <item quantity="other">Puedes cambiar tu cuenta de Google una vez cada %1$d días.</item>
+    </plurals>
+    <string name="srv_account_undo_over">Ese cambio ya no se puede deshacer. Escribe a soporte.</string>
+    <string name="srv_limit_account_change">Hoy intentaste cambiar tu cuenta de Google demasiadas veces. Intenta de nuevo mañana.</string>
 
     <!-- ===== Adding and editing an app. ===== -->
     <string name="srv_app_update_testtrack">Actualiza TestTrack desde Google Play e intenta de nuevo.</string>

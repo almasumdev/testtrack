@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Changing the Google account of a TestTrack account. Keys start with account_. "tix" and "crew" are the app's own words. -->
+<resources>
+    <!-- The row on the You page and the page's own title. The title is also its last button. -->
+    <string name="account_change_title">Changer de compte Google</string>
+    <string name="account_change_line">Gardez vos tix, apps et équipes</string>
+
+    <!-- The two accounts at the top of the page. -->
+    <string name="account_from">Actuel</string>
+    <string name="account_to">Nouveau</string>
+    <string name="account_to_empty">Pas encore choisi</string>
+    <string name="account_stays">Vous gardez vos tix, niveau, équipes, apps, avis et chats</string>
+
+    <!-- The steps. %1$s is an email address. -->
+    <string name="account_confirm_hint">Quand Google le demande, choisissez %1$s.</string>
+    <string name="account_confirm">Confirmer votre compte Google</string>
+    <string name="account_lock_title">Confirmez que c\'est vous</string>
+    <string name="account_cannot_use">Je n\'ai plus accès à ce compte Google</string>
+    <string name="account_choose_hint">Pas sur ce téléphone ? Vous pourrez l\'ajouter quand Google le demande.</string>
+    <string name="account_choose">Choisir le nouveau compte Google</string>
+    <string name="account_checking">Vérification</string>
+
+    <!-- What it means, before the change. Dates are %1$s, an email in account_closes_empty. The words in [b] open a mail to support. -->
+    <string name="account_what_changes">Ce qui change</string>
+    <string name="account_phones_out">Vos autres téléphones seront déconnectés.</string>
+    <string name="account_undo_until">Retour à l\'ancien compte possible jusqu\'au %1$s.</string>
+    <string name="account_next_from">Prochain changement possible à partir du %1$s.</string>
+    <string name="account_keep_old">Gardez votre ancien compte Google sur ce téléphone et dans le groupe de testeurs jusqu\'à la fin de vos équipes.</string>
+    <string name="account_closes_empty">%1$s a un compte TestTrack vide. Il sera fermé et ses tix ne seront pas ajoutés.</string>
+    <string name="account_shared">Quelqu\'un d\'autre a accès à votre ancien compte ? [b]Écrivez au support[/b] plutôt, car ce compte peut annuler le changement pendant 14 jours.</string>
+
+    <!-- While it changes, and after. -->
+    <string name="account_working_hint">Gardez TestTrack ouvert. Cela prend quelques secondes.</string>
+    <string name="account_working">Changement de compte Google</string>
+    <string name="account_done_title">Compte Google changé</string>
+    <string name="account_undo_how">Pour revenir en arrière, connectez-vous avec votre ancien compte Google au plus tard le %1$s.</string>
+    <string name="account_yours">Votre compte Google</string>
+    <string name="account_need_group">Ce compte Google n\'est pas encore dans le groupe de testeurs. C\'est nécessaire pour les nouvelles équipes.</string>
+    <string name="account_join_group">Rejoindre le groupe de testeurs</string>
+    <string name="account_later">Plus tard</string>
+
+    <!-- What went wrong, over the button. Both values of account_note_wrong are emails. -->
+    <string name="account_note_wrong">Vous avez choisi %1$s. Choisissez %2$s.</string>
+    <string name="account_note_same">Vous utilisez déjà ce compte Google. Choisissez-en un autre.</string>
+    <string name="account_note_used">Ce compte Google a déjà son propre compte TestTrack. Choisissez-en un autre.</string>
+    <string name="account_note_not_old">Ce n\'est pas votre ancien compte Google. Choisissez-en un autre.</string>
+    <string name="account_note_closed">Aucun compte Google choisi.</string>
+    <string name="account_note_none">Aucun compte Google sur ce téléphone. Ajoutez-en un, puis revenez.</string>
+    <string name="account_note_slow">C\'était trop long. Confirmez à nouveau votre compte Google.</string>
+    <string name="account_note_offline">Pas de connexion internet. Vérifiez le Wi-Fi ou les données mobiles, puis réessayez.</string>
+    <string name="account_note_failed">Votre compte Google n\'a pas été changé. Réessayez dans un instant.</string>
+    <string name="account_note_no_answer">Nous n\'avons pas reçu de réponse : votre compte Google est peut-être déjà changé. Réessayez pour vérifier.</string>
+    <string name="account_note_no_answer_confirm">Votre compte Google est peut-être déjà changé. Confirmez-le pour vérifier.</string>
+
+    <!-- It can't be changed now, or not at all. -->
+    <string name="account_soon_title">Vous avez changé de compte Google récemment</string>
+    <string name="account_soon_from">Prochain changement possible à partir du [b]%1$s[/b].</string>
+    <string name="account_soon_later">Vous pourrez en changer à nouveau plus tard.</string>
+    <string name="account_fixed_title">Votre compte Google ne peut pas être changé ici</string>
+    <string name="account_fixed_line">Écrivez-nous, nous vous aiderons.</string>
+    <string name="account_fixed_team">Les comptes de l\'équipe TestTrack sont changés par un super admin.</string>
+    <string name="account_support">Écrire au support</string>
+
+    <!-- The sheet for somebody whose Google account was changed. account_moved_to takes an email, partly hidden. -->
+    <string name="account_moved_title">Ce compte Google a été remplacé</string>
+    <string name="account_moved_line">Vous pouvez y revenir jusqu\'au %1$s. Vos autres téléphones seront alors déconnectés.</string>
+    <string name="account_moved_over">Le délai pour y revenir a pris fin le %1$s.</string>
+    <string name="account_moved_over_undated">Impossible d\'y revenir depuis cet écran.</string>
+    <string name="account_moved_to">Remplacé par %1$s</string>
+    <string name="account_moved_back">Revenir à ce compte</string>
+    <string name="account_moved_another">Utiliser un autre compte Google</string>
+    <string name="account_moved_busy">Retour à ce compte</string>
+    <string name="account_moved_slow">C\'était trop long. Réessayez.</string>
+    <string name="account_moved_failed">Le retour à ce compte n\'a pas abouti. Réessayez dans un instant.</string>
+    <string name="account_moved_no_answer">Nous n\'avons pas reçu de réponse : le retour à ce compte est peut-être déjà fait. Réessayez pour vérifier.</string>
+    <string name="account_back_title">Retour à ce compte effectué</string>
+    <string name="account_back_line">Connexion réussie, tout est encore là.</string>
+
+    <!-- On the You page while the last change can be changed back, then the sheet it opens on a phone still signed in. -->
+    <string name="account_notice">Le %1$s, votre compte Google a été changé. Ce n\'était pas vous ?</string>
+    <string name="account_undo">Revenir à l\'ancien</string>
+    <string name="account_undo_title">Choisissez votre ancien compte Google</string>
+    <string name="account_undo_line">Vous pouvez revenir à l\'ancien compte jusqu\'au %1$s. Vos autres téléphones seront alors déconnectés.</string>
+</resources>

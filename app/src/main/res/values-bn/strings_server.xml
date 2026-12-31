@@ -17,6 +17,20 @@
     <string name="srv_account_gone">অ্যাকাউন্টটা আর নেই।</string>
     <string name="srv_account_no_member">এমন কোনো মেম্বার নেই।</string>
     <string name="srv_account_not_found">এমন কোনো অ্যাকাউন্ট নেই।</string>
+    <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
+    <string name="srv_account_moved">এই TestTrack অ্যাকাউন্টে এখন %1$s দিয়ে সাইন-ইন করতে হয়। সেই Google অ্যাকাউন্ট ব্যবহার করুন, অথবা সাপোর্টে লিখুন।</string>
+    <string name="srv_account_change_off">এখন Google অ্যাকাউন্ট বদলানো যাচ্ছে না।</string>
+    <string name="srv_account_change_fresh">অনেক সময় লেগে গেছে। আপনার Google অ্যাকাউন্ট আবার কনফার্ম করুন।</string>
+    <string name="srv_account_change_wrong">এই TestTrack অ্যাকাউন্টে এই Google অ্যাকাউন্ট ব্যবহার হয় না।</string>
+    <string name="srv_account_change_fixed">এই TestTrack অ্যাকাউন্টের Google অ্যাকাউন্ট বদলানো যাবে না। সাপোর্টে লিখুন।</string>
+    <string name="srv_account_change_same">অন্য একটা Google অ্যাকাউন্ট বেছে নিন।</string>
+    <string name="srv_account_change_in_use">এই Google অ্যাকাউন্ট আগে থেকেই TestTrack-এ আছে। অন্য একটা বেছে নিন।</string>
+    <plurals name="srv_account_change_wait">
+        <item quantity="one">প্রতি %1$d দিনে একবার Google অ্যাকাউন্ট বদলাতে পারবেন।</item>
+        <item quantity="other">প্রতি %1$d দিনে একবার Google অ্যাকাউন্ট বদলাতে পারবেন।</item>
+    </plurals>
+    <string name="srv_account_undo_over">এখন আর আগেরটায় ফেরা যাবে না। সাপোর্টে লিখুন।</string>
+    <string name="srv_limit_account_change">আজ অনেকবার Google অ্যাকাউন্ট বদলানোর চেষ্টা করেছেন। কাল আবার চেষ্টা করুন।</string>
 
     <!-- ===== Adding and editing an app. ===== -->
     <string name="srv_app_update_testtrack">Google Play থেকে TestTrack আপডেট করে আবার চেষ্টা করুন।</string>

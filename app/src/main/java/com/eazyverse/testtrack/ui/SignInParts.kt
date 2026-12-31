@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -99,9 +100,14 @@ internal fun AccountRow(
     name: String?,
     email: String,
     photo: String?,
+    /** The ink of the line under the name. */
+    lineColor: Color = Tt.colors.text4,
+    /** Both lines whole on as many lines as they need, for an account the reader has to recognise. */
+    whole: Boolean = false,
 ) {
     val t = Tt.colors
     val letter = initialOf(name ?: email)
+    val lines = if (whole) Int.MAX_VALUE else 1
     AccountRowFrame {
         Box(Modifier.size(36.dp).border(1.dp, t.ring, CircleShape)) {
             Avatar(
@@ -112,21 +118,21 @@ internal fun AccountRow(
             )
         }
         Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f).padding(vertical = if (whole) 8.dp else 0.dp)) {
             Text(
                 (name ?: email).isolated(),
                 style = TextStyles.BodyLine,
                 fontWeight = FontWeight.SemiBold,
                 color = t.text,
-                maxLines = 1,
+                maxLines = lines,
                 overflow = TextOverflow.Ellipsis,
             )
-            if (name != null) {
+            if (name != null && email.isNotEmpty()) {
                 Text(
                     email.isolated(),
                     style = TextStyles.SmallBody,
-                    color = t.text4,
-                    maxLines = 1,
+                    color = lineColor,
+                    maxLines = lines,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
