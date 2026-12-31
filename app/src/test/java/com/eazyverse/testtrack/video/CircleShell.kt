@@ -61,6 +61,9 @@ internal fun CircleShell(feed: FeedViewModel) = TabShell(MainTab.CIRCLE) { FeedS
 @Composable
 internal fun TabShell(
     tab: MainTab,
+    /** The tabs with an amber mark. */
+    alerts: Set<MainTab> = emptySet(),
+    counts: Map<MainTab, Int> = emptyMap(),
     page: @Composable () -> Unit,
 ) {
     val density = LocalDensity.current
@@ -90,6 +93,8 @@ internal fun TabShell(
             Modifier
                 .align(Alignment.BottomCenter)
                 .onSizeChanged { dock = with(density) { it.height.toDp() } - DockTop },
+            alerts = alerts,
+            counts = counts,
         )
     }
 }

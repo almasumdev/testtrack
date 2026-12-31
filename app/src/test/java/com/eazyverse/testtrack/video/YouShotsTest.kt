@@ -134,7 +134,7 @@ class YouShotsTest {
         frame.show(idle = false) {
             TestTrackTheme(darkTheme = dark) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    Box(Modifier.fillMaxSize().exchangeBackground()) { TabShell(MainTab.PROFILE, page) }
+                    Box(Modifier.fillMaxSize().exchangeBackground()) { TabShell(MainTab.PROFILE, page = page) }
                 }
             }
         }
