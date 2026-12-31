@@ -55,7 +55,10 @@
     <string name="srv_app_delete_in_crew">App đang chờ trong một nhóm. Rút app ra trước đã.</string>
     <string name="srv_app_delete_open_request">App đang có yêu cầu góp ý chưa đóng. Đóng yêu cầu trước đã.</string>
     <string name="srv_app_delete_had_feedback">App đã nhận góp ý nên phải giữ lại lịch sử.</string>
-    <string name="srv_app_move_not_visible">Google Group %1$s chưa thấy app này trên Play. Thêm group đó vào danh sách tester của closed testing, phát hành một bản lên đó, rồi kiểm tra lại app trong mục App của tôi. Trong lúc đó app của bạn vẫn được xác minh.</string>
+    <string name="srv_app_move_not_visible">Google Group %1$s chưa thấy app này trên Play. Thêm group đó vào danh sách tester của closed testing, phát hành một bản lên đó, rồi nhấn Xác minh ngay. Trong lúc đó app của bạn vẫn được xác minh.</string>
+    <string name="srv_app_sync_not_verified">Xác minh app này trước. Sau đó bạn có thể đồng bộ với Play.</string>
+    <string name="srv_app_sync_wait">TestTrack vừa kiểm tra app này trên Play. Đợi một phút rồi nhấn Đồng bộ lần nữa.</string>
+    <string name="srv_app_sync_again">Nhấn Đồng bộ lần nữa. TestTrack cần kiểm tra lại Play trước.</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">Bạn cần đăng nhập trước.</string>

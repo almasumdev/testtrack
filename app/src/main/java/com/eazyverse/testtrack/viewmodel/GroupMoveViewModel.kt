@@ -14,16 +14,17 @@ import com.eazyverse.testtrack.data.GateResult
 import com.eazyverse.testtrack.data.GroupMoveStore
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.TesterGroups
+import com.eazyverse.testtrack.domain.GroupAnswer
 import com.eazyverse.testtrack.domain.JoinFact
 import com.eazyverse.testtrack.domain.MoveAppFacts
 import com.eazyverse.testtrack.domain.MoveMoment
 import com.eazyverse.testtrack.domain.MoveOpening
+import com.eazyverse.testtrack.domain.MoveStep
 import com.eazyverse.testtrack.domain.isNewOpen
 import com.eazyverse.testtrack.domain.moveList
 import com.eazyverse.testtrack.domain.moveMoment
 import com.eazyverse.testtrack.domain.moveOpening
 import com.eazyverse.testtrack.domain.moveTarget
-import com.eazyverse.testtrack.domain.needsMove
 import com.eazyverse.testtrack.domain.olderGroups
 import com.eazyverse.testtrack.domain.undoneSteps
 import com.eazyverse.testtrack.ui.AppEntry
@@ -32,59 +33,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-
-/** A verified closed app still on an older group: what the move card on its page asks about. */
-val AppEntry.needsGroupMove: Boolean get() = needsMove(verified, live, TesterGroups.isBehind(testerGroup))
-
-/** One line of the dialog's app step. */
-data class MoveApp(
-    val app: AppEntry,
-    val done: Boolean,
-)
-
-/** What the new testers group dialog shows. */
-sealed interface GroupMoveUi {
-    data object Hidden : GroupMoveUi
-
-    /**
-     * What is left to do. [apps] is empty before the switch and for somebody with no app to move.
-     * [onOlder] here and below: on an older group too, so the dialog may speak of it.
-     */
-    data class Ask(
-        val joinDone: Boolean,
-        val apps: List<MoveApp>,
-        val moment: MoveMoment,
-        val onOlder: Boolean,
-    ) : GroupMoveUi {
-        /** The first app not moved yet: where "Open app page" goes. */
-        val openAppId: String? get() = apps.firstOrNull { !it.done }?.app?.id
-    }
-
-    /** "Don't show again" was tapped and is not saved yet. [ask] says what would be silenced. */
-    data class ConfirmStop(
-        val ask: Ask,
-    ) : GroupMoveUi
-
-    /** Back from Google, asking the server. */
-    data class Checking(
-        val apps: List<MoveApp>,
-        val moment: MoveMoment,
-        val onOlder: Boolean,
-    ) : GroupMoveUi
-
-    data class NotFound(
-        val account: String,
-    ) : GroupMoveUi
-
-    data object CouldNotCheck : GroupMoveUi
-
-    /** Everything is done. Shown once. */
-    data class Done(
-        val apps: List<MoveApp>,
-        val moment: MoveMoment,
-        val onOlder: Boolean,
-    ) : GroupMoveUi
-}
 
 private enum class MovePhase { NONE, ASK, CONFIRM, AT_SHEET, CHECKING, NOT_FOUND, COULD_NOT, DONE }
 
@@ -148,6 +96,10 @@ class GroupMoveViewModel(
     private var watching = false
     private var checking: Job? = null
 
+    /** Whether this open knows yet if the dialog has something to ask. What else may come waits for it. */
+    var answer by mutableStateOf(GroupAnswer.SETTLED)
+        private set
+
     // ------------------------------------------------------------ what the screens read
 
     /** The group people are moved to, or null when there is nothing to ask. Its address is in [TesterGroups]. */
@@ -168,6 +120,26 @@ class GroupMoveViewModel(
             if (!Session.signedIn || moment != MoveMoment.AFTER) return emptyList()
             return apps?.apps.orEmpty().filter { facts(it).toMove }
         }
+
+    /** By what the phone remembers, the dialog may come in this open. Readable before [attach]. */
+    fun mayCome(
+        context: Context,
+        members: MembershipViewModel,
+    ): Boolean {
+        val group = target ?: return false
+        val email = Session.email ?: return false
+        if (answer != GroupAnswer.WAITING) return false
+        val memory = (store ?: GroupMoveStore(context).also { store = it }).read(email, group)
+        // On the group already: only its finished face, or an app still to be moved, is left.
+        return if (members.isOn(
+                group,
+            )
+        ) {
+            (memory.seen && !memory.finishedShown) || appsToMove.isNotEmpty()
+        } else {
+            !memory.silences(MoveStep.JOIN)
+        }
+    }
 
     val ui: GroupMoveUi
         get() {
@@ -190,18 +162,20 @@ class GroupMoveViewModel(
 
     // ------------------------------------------------------------ the activity
 
-    /** The activity came forward. A rotation and a quick return are not a new open. */
-    fun appStarted() {
+    /** The activity came forward. A rotation and a quick return are not a new open: whether this is one. */
+    fun appStarted(): Boolean {
         val now = SystemClock.elapsedRealtime()
         val fresh = isNewOpen(saved.get<Long>(SAVED_LEFT) ?: processLeftAt, now, begun)
         begun = true
         saved[SAVED_LEFT] = null
         processLeftAt = null
-        if (!fresh) return
+        if (!fresh) return false
         openedAt = monotonicMs()
         // Not in the same open as onboarding or signing in.
         mayOpenFor = Session.email.takeIf { Session.onboardingDone }
+        answer = if (mayOpenFor == null) GroupAnswer.SETTLED else GroupAnswer.WAITING
         opens++
+        return true
     }
 
     /** The activity is going away, or its state is about to be saved. */
@@ -240,6 +214,20 @@ class GroupMoveViewModel(
     }
 
     // ------------------------------------------------------------ what the dialog does
+
+    /** It is on the screen. Remembered only now: one that never had its turn is asked at the next open. */
+    fun shown() {
+        val group = target ?: return
+        val email = account ?: return
+        val before = memory(email, group) ?: return
+        val now =
+            when (phase) {
+                MovePhase.ASK -> before.shown(listed)
+                MovePhase.DONE -> before.finish()
+                else -> return
+            }
+        if (now != before) store?.write(email, group, now)
+    }
 
     /** "Join group" and "Join again": the Join sheet for [target], which hands back after Google. */
     fun join() {
@@ -344,32 +332,43 @@ class GroupMoveViewModel(
     /** One look at the group and the apps, for each app open and each account. */
     private suspend fun learn(email: String?) {
         if (account != null && account != email) drop()
-        if (email == null) return
+        if (email == null) {
+            answer = GroupAnswer.SETTLED
+            return
+        }
+        answer = look(email)
+    }
+
+    /** [learn] for somebody signed in. Says whether it found out. */
+    private suspend fun look(email: String): GroupAnswer {
         TesterGroups.refresh()
-        val group = target ?: return
-        val members = membership ?: return
+        val group = target ?: return GroupAnswer.SETTLED
+        val members = membership ?: return GroupAnswer.FAILED
         // The launch's own quiet check may have answered already.
         if (!members.isOn(group) && !members.knownOut(group, since = openedAt)) members.lookUp(group)
         if (moment == MoveMoment.AFTER) readApps(email)
 
-        if (mayOpenFor != email) return
+        val fact = joinFact(members, group)
+        val found = if (fact == JoinFact.UNKNOWN) GroupAnswer.FAILED else GroupAnswer.SETTLED
+        if (mayOpenFor != email) return found
         mayOpenFor = null
-        if (phase != MovePhase.NONE || members.asking) return
-        val moment = moment ?: return
-        val memory = memory(email, group) ?: return
+        if (phase != MovePhase.NONE || members.asking) return found
+        val moment = moment ?: return found
+        val memory = memory(email, group) ?: return found
         val pending = appsToMove.map { it.id }
         val readNow = moment == MoveMoment.BEFORE || (appsKnown && (apps?.answeredAt ?: 0L) >= openedAt)
-        when (moveOpening(moment, joinFact(members, group), readNow, pending.isNotEmpty(), memory)) {
+        when (moveOpening(moment, fact, readNow, pending.isNotEmpty(), memory)) {
             MoveOpening.ASK -> {
                 begin(email, group, members)
-                show(email, group)
+                show()
             }
             MoveOpening.FINISHED -> {
                 begin(email, group, members)
-                finish(email, group)
+                phase = MovePhase.DONE
             }
             MoveOpening.NOTHING -> Unit
         }
+        return found
     }
 
     /** The dialog is about to open for [email], with nothing of an earlier one. */
@@ -392,25 +391,12 @@ class GroupMoveViewModel(
         snapshotFlow { model.reading }.first { !it }
     }
 
-    private fun show(
-        email: String,
-        group: String,
-    ) {
-        val pending = appsToMove.map { it.id }
-        list(listed + pending)
-        store?.let { it.write(email, group, it.read(email, group).shown(pending)) }
+    private fun show() {
+        list(listed + appsToMove.map { it.id })
         phase = MovePhase.ASK
     }
 
-    private fun finish(
-        email: String,
-        group: String,
-    ) {
-        store?.let { it.write(email, group, it.read(email, group).finish()) }
-        phase = MovePhase.DONE
-    }
-
-    /** Joined: on to what is left, or to the finished face if it was never shown. */
+    /** Joined: on to what is left, or to the finished face once, for somebody who has seen the dialog. */
     private fun settle() {
         val group = target
         val email = account
@@ -420,8 +406,8 @@ class GroupMoveViewModel(
         }
         val memory = memory(email, group)
         when {
-            appsToMove.isNotEmpty() -> show(email, group)
-            appsKnown && memory?.finishedShown == false -> finish(email, group)
+            appsToMove.isNotEmpty() -> show()
+            appsKnown && memory?.seen == true && !memory.finishedShown -> phase = MovePhase.DONE
             else -> phase = MovePhase.NONE
         }
     }

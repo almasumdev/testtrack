@@ -10,7 +10,8 @@ import kotlinx.serialization.json.intOrNull
 
 /*
  * An owner's answer to a review, put into the copies kept on the phone, so a restart or a lost
- * connection never shows as waiting what the server has already accepted an answer for.
+ * connection never shows as waiting what the server has already accepted an answer for. And an
+ * app as a sync with Play left it, into the same copies.
  */
 
 /** What an owner's answer makes of a review: the server's [state] for it, and the states it can be given in. */
@@ -57,6 +58,19 @@ object KeptDecisions {
         ApiCache.write(path, text, generation)
     }
 
+    /** The server changed [app]: the kept lists show it too, as [keptWith] says. Writes to disk, so call it off the main thread. */
+    @Synchronized
+    fun synced(
+        app: ApiApp,
+        generation: Long,
+    ) {
+        made++
+        listOf(Api.APPS, Api.MY_POSTS, Api.CREWS).forEach { path ->
+            val kept = ApiCache.read(path) ?: return@forEach
+            runCatching { keptWith(kept, app) }.getOrNull()?.let { ApiCache.write(path, it, generation) }
+        }
+    }
+
     /** The server accepted [decided]: the kept copies say so too. Writes to disk, so call it off the main thread. */
     @Synchronized
     fun record(
@@ -70,6 +84,43 @@ object KeptDecisions {
         }
     }
 }
+
+/**
+ * The kept answer [text] with [app] in it; null when nothing changes. My apps' own row takes all of it.
+ * A seat or a request takes only the icon: a finished crew and a closed request keep the name they
+ * had, and which those are is the server's to say, so a new name there comes with the next answer.
+ */
+internal fun keptWith(
+    text: String,
+    app: ApiApp,
+): String? {
+    val before = Json.parseToJsonElement(text)
+    val after = before.with(app)
+    return if (after == before) null else after.toString()
+}
+
+private fun JsonElement.with(app: ApiApp): JsonElement =
+    when (this) {
+        is JsonArray -> JsonArray(map { it.with(app) })
+        is JsonObject -> {
+            val inside = JsonObject(mapValues { (_, value) -> value.with(app) })
+            val own = text("id") == app.id
+            if (text("package_name") != app.packageName) {
+                inside
+            } else {
+                val said =
+                    mapOf(
+                        "icon" to app.icon,
+                        "name" to app.name.takeIf { own },
+                        "developer" to app.developer.takeIf { own },
+                        "short_description" to app.shortDescription.takeIf { own },
+                        "full_description" to app.fullDescription.takeIf { own },
+                    )
+                JsonObject(inside + said.filter { (key, value) -> value != null && key in inside }.mapValues { JsonPrimitive(it.value) })
+            }
+        }
+        else -> this
+    }
 
 /** The kept answer [text] for [path] with [decided] in it, in the server's own shape; null when nothing changes. */
 internal fun keptAfter(

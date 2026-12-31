@@ -37,6 +37,8 @@ import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.CrewExtrasViewModel
 import com.eazyverse.testtrack.viewmodel.GroupAddresses
+import com.eazyverse.testtrack.viewmodel.PlaySyncViewModel
+import com.eazyverse.testtrack.viewmodel.SyncOpens
 import com.eazyverse.testtrack.viewmodel.needsGroupMove
 import kotlinx.coroutines.launch
 
@@ -46,7 +48,7 @@ import kotlinx.coroutines.launch
  * Crews and feedback start here and nowhere else, so the app is never typed twice. An app nothing
  * has verified says so first, with a way to ask Play again now. Going live is a soft pill under the
  * chips and deleting is the bin in the bar, each asked once: one ends crews for the app for good,
- * the other removes it. An app tested in a crew or reviewed cannot be removed, and the bin says why.
+ * the other removes it. Beside the bin a verified app is synced with Play, see [PlaySyncViewModel]. An app tested in a crew or reviewed cannot be removed, and the bin says why.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,6 +70,8 @@ fun AppPage(
     onSeat: (String) -> Unit = {},
     onOpenChat: (String) -> Unit = {},
     extras: CrewExtrasViewModel = viewModel(),
+    /** The one look at Play, which outlives this page. */
+    sync: PlaySyncViewModel = rememberPlaySync(),
 ) {
     val context = LocalContext.current
     // Putting it in a crew: on the testers group first, then the seat screen on this app.
@@ -91,14 +95,22 @@ fun AppPage(
             val target = app
             if (uri != null && target != null) vm.iconFromPicture(context, target.id, uri)
         }
+    PlaySyncPage(sync, id) {
+        // Led here by a snack's button: what it named opens over whatever is open, so nothing typed is lost.
+        if (it == SyncOpens.MARK_LIVE) askLive = true
+    }
 
     Scaffold(
         containerColor = Color.Transparent,
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        // The name is the page's own heading, so the bar is the way back and the bin.
+        // The name is the page's own heading, so the bar is the way back, the sync with Play and the bin.
         topBar = {
             PageBar("", onBack, actions = {
                 if (app != null) {
+                    // Only a verified app can be synced. Until then its card asks for that.
+                    if (app.verified) {
+                        PlaySyncAction(sync.working(app.id), enabled = !sync.busy && vm.acting != app.id) { sync.check(app.id) }
+                    }
                     val deleting = vm.acting == app.id && vm.actingOn == AppAction.DELETE
                     DeleteAction(app.canDelete, deleting) {
                         when {
@@ -187,13 +199,14 @@ fun AppPage(
                         onFix = { onOpenRequest(it.id) },
                         canAsk = app.canFeedback,
                     )
-                    Spacer(Modifier.height(16.dp))
+                    Spacer(Modifier.height(16.dp + snackRoom()))
                 }
             }
         }
     }
 
     SeatSignInHost(extras, crews)
+    if (app != null) PlaySyncSheetHost(sync, app)
     if (askLive && app != null) {
         Ask(
             title = tr(R.string.apps_mark_live_title, app.name),
@@ -227,6 +240,7 @@ fun AppPage(
                 askDelete = false
                 vm.delete(context, app.id) {
                     leaving = app
+                    sync.forget(app.id)
                     onBack()
                 }
             },

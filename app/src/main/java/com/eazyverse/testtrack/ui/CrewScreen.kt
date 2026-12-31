@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.CardPlace
 import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.domain.WireReason
 import com.eazyverse.testtrack.domain.firstWord
@@ -160,7 +161,9 @@ fun CrewScreen(
                 when ((shown as? CrewPane.Tab)?.phase) {
                     null ->
                         if (shown == CrewPane.Offline) {
-                            RobotOffline(tr(R.string.seat_crews_not_loaded), onRetry = { vm.load(context) })
+                            UnderTopCard(CardPlace.CREW) {
+                                RobotOffline(tr(R.string.seat_crews_not_loaded), onRetry = { vm.load(context) })
+                            }
                         } else {
                             CrewTabLoading()
                         }

@@ -75,14 +75,25 @@ class VolunteerSection(
     /** The reader has a spot, or is setting one up: see [myVolunteerSpots]. */
     val hasMine: Boolean get() = setup != null || spots.orEmpty().any { it.state == SpotState.VOLUNTEERING }
 
+    /** The crews under the heading; the reader's own stand at the top of the tab. */
+    val offered: List<VolunteerSpot>? get() = spots?.filter { it.state == SpotState.OPEN || it.state == SpotState.WAIT }
+
+    /** What a tap on [spot] does, for somebody who was sent here for it. Nothing while it only waits. */
+    fun open(spot: VolunteerSpot) {
+        when {
+            setup != null && setup.crewId == spot.crewId -> onContinue(setup.id)
+            spot.state == SpotState.VOLUNTEERING -> onOpen(spot)
+            spot.state == SpotState.OPEN && canTake -> onVolunteer(spot)
+        }
+    }
+
     /** Volunteer can be tapped at all: one setup at a time, and none during a wait. */
     val canTake: Boolean get() = setup == null && waitUntil == null
 }
 
 /** The heading, its one line, then a row for each crew to act on, or one card when there is none. */
 internal fun LazyListScope.volunteerSpots(section: VolunteerSection) {
-    // The ones that are the reader's already stand at the top of the tab.
-    val spots = section.spots?.filter { it.state == SpotState.OPEN || it.state == SpotState.WAIT }
+    val spots = section.offered
     if (section.signedOut && spots == null) return
     val open = spots.orEmpty().count { it.state == SpotState.OPEN }
     item(key = "volunteer-head") {

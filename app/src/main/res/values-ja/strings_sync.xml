@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_action">Playと同期</string>
+    <string name="sync_checking">Playを確認中です。1分ほどかかることがあります。</string>
+    <string name="sync_has_changes">Playに変更があります</string>
+    <string name="sync_see">見る</string>
+    <string name="sync_up_to_date">Playと同じ内容です</string>
+    <string name="sync_public_now">Playで一般公開されています</string>
+    <string name="sync_mark_live">公開中にする</string>
+    <string name="sync_updated">更新しました</string>
+    <string name="sync_updated_public">更新しました。Playで一般公開されています</string>
+    <string name="sync_kept">そのままにしました</string>
+    <string name="sync_no_answer">Playから応答がありません</string>
+    <string name="sync_not_visible">Playでテスターグループに表示されていません</string>
+    <string name="sync_how_to_fix">直し方</string>
+    <string name="sync_not_on_play">今はPlayで見つかりません</string>
+    <string name="sync_paused">Playの確認を一時停止しています。後でもう一度お試しください。</string>
+    <string name="sync_limit_hour">確認の回数が多すぎます。1時間後にもう一度お試しください。</string>
+    <plurals name="sync_limit_minutes">
+        <item quantity="other">確認の回数が多すぎます。%1$d分後にもう一度お試しください。</item>
+    </plurals>
+    <string name="sync_sheet_title">Playから更新</string>
+    <string name="sync_show_all">すべて表示</string>
+    <string name="sync_keep_mine">今のままにする</string>
+    <string name="sync_not_saved">保存できませんでした。接続を確認してください。</string>
+    <string name="sync_developer">開発者</string>
+    <string name="sync_heard_now">現在: %1$s</string>
+</resources>

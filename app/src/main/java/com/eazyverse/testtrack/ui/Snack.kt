@@ -71,9 +71,11 @@ object Snacks {
     internal var current by mutableStateOf<Shown?>(null)
         private set
 
-    /** The one that stays, such as offline. It steps aside for a passing one, then comes back. */
-    internal var standing by mutableStateOf<Shown?>(null)
-        private set
+    /** Those that stay, such as offline, the newest last. */
+    private var stays by mutableStateOf(emptyList<Shown>())
+
+    /** The newest that stays. It steps aside for a passing one, then comes back; an older one comes back after it. */
+    internal val standing: Shown? get() = stays.lastOrNull()
 
     internal val shown: Shown? get() = current ?: standing
 
@@ -83,10 +85,11 @@ object Snacks {
     fun show(s: Snack) {
         val item = Shown(++next, s)
         if (s.key != null) {
-            if (standing?.snack?.key == s.key) standing = null
             if (current?.snack?.key == s.key) current = null
         }
-        if (s.sticky) standing = item else current = item
+        // One without a key takes the place of another without one.
+        if (s.key != null || s.sticky) stays = stays.filterNot { it.snack.key == s.key }
+        if (s.sticky) stays = stays + item else current = item
     }
 
     fun info(t: String) = show(Snack(t, SnackTone.INFO))
@@ -108,19 +111,19 @@ object Snacks {
     /** Everything off: after a language change its words are in the old language. */
     fun clear() {
         current = null
-        standing = null
+        stays = emptyList()
     }
 
     /** Takes away whatever was posted under [key], showing or standing. */
     fun dismiss(key: String) {
         if (current?.snack?.key == key) current = null
-        if (standing?.snack?.key == key) standing = null
+        stays = stays.filterNot { it.snack.key == key }
     }
 
     /** The one with [id] is done: its time ran out. */
     internal fun gone(id: Long) {
         if (current?.id == id) current = null
-        if (standing?.id == id) standing = null
+        stays = stays.filterNot { it.id == id }
     }
 
     /**
@@ -129,7 +132,7 @@ object Snacks {
      */
     internal fun gone(item: Shown) {
         if (current?.id == item.id || current?.look == item.look) current = null
-        if (standing?.id == item.id || standing?.look == item.look) standing = null
+        stays = stays.filterNot { it.id == item.id || it.look == item.look }
     }
 
     // Getters, so each is said in the language in use when it is shown.

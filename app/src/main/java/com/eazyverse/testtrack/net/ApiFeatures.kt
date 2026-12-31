@@ -24,6 +24,7 @@ object ApiFeatures {
      * in the feed to say so.
      * `tester_groups`: this build asks for the group of each app, rather than one group for all.
      * `account_change`: this build can change the Google account, and knows a team account that can't.
+     * `top-card`: this build shows the team's notices and a free volunteer spot as a card.
      * `volunteer_today`: this build says that a volunteer's first night is the day they join, and
      * shows an optional one as optional.
      * `volunteer-setup`: this build can set a volunteer spot up, installing the apps before joining.
@@ -37,6 +38,7 @@ object ApiFeatures {
             "slot-hold",
             "tester_groups",
             "account_change",
+            "top-card",
             "volunteer_today",
             "volunteer-setup",
         )

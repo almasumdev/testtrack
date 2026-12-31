@@ -325,7 +325,7 @@ object Api {
     internal const val MY_POSTS = "/feed/posts/mine"
     private const val MY_REVIEWS = "/reviews/mine"
     internal const val WAITING = "/reviews/waiting"
-    private const val CREWS = "/crews"
+    internal const val CREWS = "/crews"
     private const val BOARD = "/board"
     internal const val PROFILE = "/me/profile"
     internal const val APPS = "/apps"

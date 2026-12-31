@@ -36,7 +36,7 @@ private const val CLEAR_MS = 300L
 
 /**
  * The dialog on the main screen. It waits for its turn: [free] is false while the main screen has a
- * question of its own up, and any other dialog, sheet, menu or Android prompt is a window of its own,
+ * question of its own up or this app open has brought something else, and any other dialog, sheet, menu or Android prompt is a window of its own,
  * so the page under it is not focused. Once up it stays until it is answered.
  */
 @Composable
@@ -44,6 +44,8 @@ internal fun GroupMoveHost(
     move: GroupMoveViewModel,
     free: Boolean,
     onOpenApp: (String) -> Unit,
+    /** It is up, on every composition while it is: what the app has brought in this open. */
+    onShown: () -> Unit = {},
 ) {
     val wanted = free && move.ui != GroupMoveUi.Hidden
     val clear = LocalWindowInfo.current.isWindowFocused
@@ -57,6 +59,7 @@ internal fun GroupMoveHost(
         }
     }
     if (!open || !wanted) return
+    SideEffect(onShown)
     GroupMoveDialog(
         move.ui,
         GroupMoveActions(

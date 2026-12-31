@@ -98,6 +98,13 @@ ui/CrewSignInEdit.kt | Pocket Budget | made-up data for the Android Studio previ
 ui/CrewSignInEdit.kt | Sign-in, 360dp | a preview's name, only the IDE shows it
 ui/CrewSignInEdit.kt | Sign-in, font 1.5 | a preview's name, only the IDE shows it
 ui/CrewSignInEdit.kt | Sign-in, dark | a preview's name, only the IDE shows it
+ui/PlaySyncSheet.kt | Daily Tasks | made-up data for the Android Studio previews
+ui/PlaySyncSheet.kt | Daily Tasks & Habits | made-up data for the Android Studio previews
+ui/PlaySyncSheet.kt | Example Studio | made-up data for the Android Studio previews
+ui/PlaySyncSheet.kt | Example Apps | made-up data for the Android Studio previews
+ui/PlaySyncSheet.kt | Update from Play, 360dp | a preview's name, only the IDE shows it
+ui/PlaySyncSheet.kt | Update from Play, font 1.5 | a preview's name, only the IDE shows it
+ui/PlaySyncSheet.kt | Update from Play, dark | a preview's name, only the IDE shows it
 ui/RequestNote.kt | Pocket Budget | made-up data for the Android Studio previews
 ui/RequestNote.kt | Sign in as test@example.com / budget-demo | made-up data for the Android Studio previews
 ui/RequestNote.kt | For testers, 360dp | a preview's name, only the IDE shows it
@@ -119,3 +126,16 @@ ui/AppRow.kt | Chess Clock | made-up data for the Android Studio previews
 ui/AppRow.kt | App rows, 360dp | a preview's name, only the IDE shows it
 ui/AppRow.kt | App rows, font 1.5 | a preview's name, only the IDE shows it
 ui/AppRow.kt | App rows, dark | a preview's name, only the IDE shows it
+ui/TopCardFaces.kt | Light | a preview's name, only the IDE shows it
+ui/TopCardFaces.kt | Dark | a preview's name, only the IDE shows it
+ui/TopCardFaces.kt | Text 1.5 | a preview's name, only the IDE shows it
+ui/CommunityAsk.kt | Light | a preview's name, only the IDE shows it
+ui/CommunityAsk.kt | Dark | a preview's name, only the IDE shows it
+ui/CommunityAsk.kt | Text 1.5 | a preview's name, only the IDE shows it
+ui/VolunteerRow.kt | Light | a preview's name, only the IDE shows it
+ui/VolunteerRow.kt | Dark | a preview's name, only the IDE shows it
+ui/VolunteerRow.kt | Text 1.5 | a preview's name, only the IDE shows it
+ui/TopCardFaces.kt | Crew 19 | made-up data for the Android Studio previews
+ui/TopCardFaces.kt | Short pause on Sunday | made-up data for the Android Studio previews
+ui/TopCardFaces.kt | See the crews | made-up data for the Android Studio previews
+ui/TopCardFaces.kt | The app may not load for a few minutes. | made-up data for the Android Studio previews

@@ -34,6 +34,7 @@ object ReviewMoment {
     private const val ASKS = "review_asks"
     private const val ASKED = "review_asked"
     private const val OPTED_OUT = "review_opted_out"
+    private const val OWED = "review_owed"
     private const val SEEN = "review_seen_finished"
     private const val SEEN_REFUNDED = "review_seen_refunded"
     private const val SEEN_ACCEPTED = "review_seen_accepted"
@@ -79,6 +80,23 @@ object ReviewMoment {
         store.edit { putInt(SESSIONS, store.getInt(SESSIONS, 0) + 1) }
         runCatching { config?.fetchAndActivate() }
     }
+
+    /**
+     * The moment's ask had to stand back for a card at the top of a list. It is kept over the end of
+     * the process, and [recall] brings it back.
+     */
+    fun standBack(context: Context) = prefs(context).edit { putBoolean(OWED, true) }
+
+    /** Once the session is known: an ask that stood back is due again, if the limits still allow it. */
+    fun recall(context: Context) {
+        val store = prefs(context)
+        if (!store.getBoolean(OWED, false)) return
+        store.edit { remove(OWED) }
+        if (allowed(context)) due.value = true
+    }
+
+    /** Whether the due ask may still be made. One that may not is dropped, so nothing waits behind it. */
+    fun stillDue(context: Context): Boolean = allowed(context).also { if (!it) due.value = false }
 
     /** A page could not load or an action failed: no ask for the rest of this session. */
     fun noteTrouble() {
@@ -197,6 +215,7 @@ object ReviewMoment {
         val store = prefs(context)
         val asks = store.getStringSet(ASKS, emptySet()).orEmpty().filter { (it.toLongOrNull() ?: 0) > now - 365 * DAY }
         store.edit {
+            remove(OWED)
             putLong(LAST_ASKED, now)
             putStringSet(ASKS, (asks + now.toString()).toSet())
         }
