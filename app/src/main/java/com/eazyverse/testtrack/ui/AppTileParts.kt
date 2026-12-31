@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -77,7 +78,8 @@ internal fun tileStyle(
     lineHeightStyle = TicketLineHeight,
 )
 
-internal val AppTileName = tileStyle(16f, 19f, FontWeight.SemiBold)
+/** A word too long for a line of its own breaks at a hyphen, not between any two letters. */
+internal val AppTileName = tileStyle(16f, 19f, FontWeight.SemiBold).copy(hyphens = Hyphens.Auto)
 private val AppTileStatus = tileStyle(12.5f, 14f, FontWeight.Medium)
 private val AppTileStatusBold = tileStyle(12.5f, 14f, FontWeight.SemiBold)
 

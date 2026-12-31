@@ -68,7 +68,7 @@ internal fun AppHead(
     modifier,
     note = AnnotatedString(sub).takeIf { sub.isNotEmpty() },
     noteCuts = true,
-    end = if (trailing == null) AppEnd.None else AppEnd.Own(trailing),
+    end = if (trailing == null) AppEnd.None else AppEnd.Own(content = trailing),
     onClick = onClick,
     onClickLabel = onClickLabel,
     opens = false,

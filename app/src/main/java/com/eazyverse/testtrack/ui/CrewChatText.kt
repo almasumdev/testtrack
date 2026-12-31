@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.runtime.Composable
@@ -42,7 +41,6 @@ import com.eazyverse.testtrack.ui.theme.Tt
 /** The app icon's height, in the text's own em: small enough that its line keeps its height. */
 private const val ICON_EM = 1.1f
 private val IconGap = 2.dp
-private val IconCorner = 4.dp
 
 /** A short name for an app mention: what comes before the colon in a store title. */
 internal fun shortAppName(name: String) = name.substringBefore(':').trim().ifBlank { name }
@@ -111,7 +109,7 @@ private fun MentionIcon(
     name: String,
 ) {
     Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-        BoxWithConstraints(Modifier.fillMaxHeight().aspectRatio(1f).clip(RoundedCornerShape(IconCorner))) {
+        BoxWithConstraints(Modifier.fillMaxHeight().aspectRatio(1f).clip(AppIconShape)) {
             AppMark(person?.packageName.orEmpty(), person?.appName ?: name, person?.appIcon.orEmpty(), size = maxHeight)
         }
         Spacer(Modifier.width(IconGap))
