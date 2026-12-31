@@ -105,7 +105,7 @@
 
     <!-- New testers group: the dialog that moves people to it. -->
     <string name="sys_move_mark">Action requise</string>
-    <string name="sys_move_title_join">Rejoignez notre nouveau groupe de testeurs</string>
+    <string name="sys_move_title_join">Rejoignez notre nouveau groupe</string>
     <string name="sys_move_title_app">Ajoutez le nouveau groupe à votre app</string>
     <string name="sys_move_title_apps">Ajoutez le nouveau groupe à vos apps</string>
     <string name="sys_move_sheet_why">Il vous faut ce groupe pour les apps des nouvelles équipes. Rejoignez-le une fois pour les installer depuis Play.</string>

@@ -90,7 +90,8 @@ fun CrewOpenTab(
                     Modifier.padding(horizontal = Gutter),
                     icon = Lucide.Users,
                     trailing = { RowPill(tr(R.string.you_group_join), PillKind.SOLID, touchTarget = false, onClick = guide.onMove) },
-                    lines = 2,
+                    // Our own words, so all of them, whatever the language and the text size.
+                    lines = Int.MAX_VALUE,
                     warn = true,
                 )
             }

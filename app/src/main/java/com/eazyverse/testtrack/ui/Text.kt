@@ -156,8 +156,8 @@ internal fun TextStyle.asWritten(): TextStyle =
 
 /**
  * One line of the app's words in a narrow place that cannot grow, such as a ticket's stub. In
- * English it is a plain [Text]; in a translation the words shrink, to 0.7 of their size at the
- * least, until they fit with [inset] free at each end.
+ * English it is a plain [Text]; in a translation the words shrink, to [least] of their size at the
+ * smallest, until they fit with [inset] free at each end.
  */
 @Composable
 internal fun FitText(
@@ -169,6 +169,7 @@ internal fun FitText(
     inset: Dp = 0.dp,
     /** What English does with words that do not fit; a translation always ends in an ellipsis. */
     overflow: TextOverflow = TextOverflow.Clip,
+    least: Float = 0.7f,
 ) {
     if (labelLines(1) == 1) {
         Text(text, modifier, style = style, fontWeight = fontWeight, color = color, overflow = overflow, maxLines = 1)
@@ -187,6 +188,6 @@ internal fun FitText(
             ),
         overflow = TextOverflow.Ellipsis,
         maxLines = 1,
-        autoSize = TextAutoSize.StepBased((most * 0.7f).sp, most.sp, (most * 0.025f).sp),
+        autoSize = TextAutoSize.StepBased((most * least).sp, most.sp, (most * 0.025f).sp),
     )
 }

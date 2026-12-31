@@ -29,10 +29,10 @@
     <!-- Open tab, after the crew's name -->
     <string name="seat_seats_none">Мест нет</string>
     <plurals name="seat_seats_left">
-        <item quantity="one">Свободно %1$d место из %2$d</item>
-        <item quantity="few">Свободно %1$d места из %2$d</item>
-        <item quantity="many">Свободно %1$d мест из %2$d</item>
-        <item quantity="other">Свободно %1$d мест из %2$d</item>
+        <item quantity="one">Свободно %1$d из %2$d</item>
+        <item quantity="few">Свободно %1$d из %2$d</item>
+        <item quantity="many">Свободно %1$d из %2$d</item>
+        <item quantity="other">Свободно %1$d из %2$d</item>
     </plurals>
     <string name="seat_open_seats_after_name">%2$s, %1$s</string>
 

@@ -239,14 +239,15 @@ fun MainBar(
                                     ),
                                 contentAlignment = Alignment.Center,
                             ) { TabIcon(tab, count, ink, null, dot = tab in dots, alert = alert) }
-                            Text(
-                                tab.label,
-                                Modifier.padding(horizontal = 2.dp),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontWeight = if (chosen) FontWeight.SemiBold else FontWeight.Medium,
-                                color = ink,
-                                textAlign = TextAlign.Center,
-                            )
+                            val style = MaterialTheme.typography.labelSmall
+                            val weight = if (chosen) FontWeight.SemiBold else FontWeight.Medium
+                            val room = Modifier.padding(horizontal = 2.dp)
+                            // Two words may take two lines. One long word has nowhere to break, so it shrinks.
+                            if (' ' in tab.label) {
+                                Text(tab.label, room, style = style, fontWeight = weight, color = ink, textAlign = TextAlign.Center)
+                            } else {
+                                FitText(tab.label, style, ink, room, fontWeight = weight, least = 0.5f)
+                            }
                         }
                     }
                 }

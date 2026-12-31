@@ -123,7 +123,7 @@
     <string name="sys_move_why">TestTrack-এর এখন নিজের গ্রুপ আছে।</string>
     <string name="sys_move_step_join">নতুন গ্রুপে জয়েন করুন</string>
     <string name="sys_move_step_join_note">Google Play-র একই Google অ্যাকাউন্ট ব্যবহার করুন।</string>
-    <string name="sys_move_step_app">%1$s অ্যাপে গ্রুপটা যোগ করুন</string>
+    <string name="sys_move_step_app">%1$s-এ গ্রুপটা যোগ করুন</string>
     <plurals name="sys_move_step_apps">
         <item quantity="one">আপনার %1$dটা অ্যাপে গ্রুপটা যোগ করুন</item>
         <item quantity="other">আপনার %1$dটা অ্যাপে গ্রুপটা যোগ করুন</item>

@@ -113,7 +113,7 @@
 
     <!-- New testers group: the dialog that moves people to it. -->
     <string name="sys_move_mark">Нужно действие</string>
-    <string name="sys_move_title_join">Вступите в нашу новую группу тестировщиков</string>
+    <string name="sys_move_title_join">Вступите в нашу новую группу</string>
     <string name="sys_move_title_app">Добавьте новую группу в приложение</string>
     <string name="sys_move_title_apps">Добавьте новую группу в приложения</string>
     <string name="sys_move_sheet_why">Эта группа нужна для приложений новых команд. Вступите один раз и сможете устанавливать их из Play.</string>
