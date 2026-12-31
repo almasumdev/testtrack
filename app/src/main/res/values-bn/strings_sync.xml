@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_action">Play-এর সাথে সিঙ্ক</string>
+    <string name="sync_checking">Play চেক হচ্ছে। এক মিনিট লাগতে পারে।</string>
+    <string name="sync_has_changes">Play-তে কিছু বদলেছে</string>
+    <string name="sync_see">দেখুন</string>
+    <string name="sync_up_to_date">Play-এর সাথে সব মিলে আছে</string>
+    <string name="sync_public_now">Play-তে এখন সবাই দেখতে পাচ্ছে</string>
+    <string name="sync_updated">আপডেট হয়েছে</string>
+    <string name="sync_updated_public">আপডেট হয়েছে। Play-তে এখন সবাই দেখতে পাচ্ছে</string>
+    <string name="sync_kept">আগের মতোই আছে</string>
+    <string name="sync_no_answer">Play সাড়া দেয়নি</string>
+    <string name="sync_not_visible">Play আমাদের টেস্টার গ্রুপকে অ্যাপটা দেখাচ্ছে না</string>
+    <string name="sync_how_to_fix">কীভাবে ঠিক করবেন</string>
+    <string name="sync_not_on_play">এখন Play-তে অ্যাপটা পাওয়া যাচ্ছে না</string>
+    <string name="sync_paused">Play চেক এখন বন্ধ আছে। পরে আবার চেষ্টা করুন।</string>
+    <string name="sync_limit_hour">অনেকবার চেক করেছেন। এক ঘণ্টা পরে আবার চেষ্টা করুন।</string>
+    <plurals name="sync_limit_minutes">
+        <item quantity="one">অনেকবার চেক করেছেন। %1$d মিনিট পরে আবার চেষ্টা করুন।</item>
+        <item quantity="other">অনেকবার চেক করেছেন। %1$d মিনিট পরে আবার চেষ্টা করুন।</item>
+    </plurals>
+    <string name="sync_sheet_title">Play থেকে আপডেট</string>
+    <string name="sync_show_all">সব দেখুন</string>
+    <string name="sync_keep_mine">আমারটাই থাকুক</string>
+    <string name="sync_not_saved">সেভ হয়নি। কানেকশন চেক করুন।</string>
+    <string name="sync_developer">ডেভেলপার</string>
+    <string name="sync_heard_now">আপনার: %1$s</string>
+</resources>

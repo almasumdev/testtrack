@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_action">Synchroniser avec Play</string>
+    <string name="sync_checking">Vérification sur Play. Cela peut prendre une minute.</string>
+    <string name="sync_has_changes">Play a des changements</string>
+    <string name="sync_see">Voir</string>
+    <string name="sync_up_to_date">À jour avec Play</string>
+    <string name="sync_public_now">Play la montre à tous maintenant</string>
+    <string name="sync_updated">Mise à jour</string>
+    <string name="sync_updated_public">Mise à jour. Play la montre à tous maintenant</string>
+    <string name="sync_kept">Rien n\'a changé</string>
+    <string name="sync_no_answer">Play n\'a pas répondu</string>
+    <string name="sync_not_visible">Play ne la montre pas à notre groupe de testeurs</string>
+    <string name="sync_how_to_fix">Comment corriger</string>
+    <string name="sync_not_on_play">Introuvable sur Play pour l\'instant</string>
+    <string name="sync_paused">Les vérifications Play sont en pause. Réessayez plus tard.</string>
+    <string name="sync_limit_hour">Beaucoup de vérifications. Réessayez dans 1 heure.</string>
+    <plurals name="sync_limit_minutes">
+        <item quantity="one">Beaucoup de vérifications. Réessayez dans %1$d minute.</item>
+        <item quantity="many">Beaucoup de vérifications. Réessayez dans %1$d minutes.</item>
+        <item quantity="other">Beaucoup de vérifications. Réessayez dans %1$d minutes.</item>
+    </plurals>
+    <string name="sync_sheet_title">Mettre à jour depuis Play</string>
+    <string name="sync_show_all">Tout afficher</string>
+    <string name="sync_keep_mine">Garder les miens</string>
+    <string name="sync_not_saved">Non enregistré. Vérifiez votre connexion.</string>
+    <string name="sync_developer">Développeur</string>
+    <string name="sync_heard_now">Chez vous : %1$s</string>
+</resources>

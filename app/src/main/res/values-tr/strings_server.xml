@@ -58,7 +58,10 @@
     <string name="srv_app_delete_in_crew">Bir ekipte bekliyor. Önce ekipten çıkar.</string>
     <string name="srv_app_delete_open_request">Açık bir geri bildirim isteği var. Önce onu kapat.</string>
     <string name="srv_app_delete_had_feedback">Geri bildirim aldı, bu yüzden geçmişi saklanır.</string>
-    <string name="srv_app_move_not_visible">Play bu uygulamayı %1$s grubuna henüz göstermiyor. Kapalı test kanalının testçilerine bu grubu ekle ve bir sürüm yayınla, sonra uygulamayı Uygulamalar bölümünden tekrar kontrol et. O zamana kadar uygulaman doğrulanmış kalır.</string>
+    <string name="srv_app_move_not_visible">Play bu uygulamayı %1$s grubuna henüz göstermiyor. Kapalı test kanalının testçilerine bu grubu ekle ve bir sürüm yayınla, sonra Şimdi doğrula\'ya dokun. O zamana kadar uygulaman doğrulanmış kalır.</string>
+    <string name="srv_app_sync_not_verified">Önce bu uygulamayı doğrula. Sonra Play ile eşitleyebilirsin.</string>
+    <string name="srv_app_sync_wait">Bu uygulamayı Play\'de az önce kontrol ettik. Bir dakika bekle, sonra tekrar Eşitle\'ye dokun.</string>
+    <string name="srv_app_sync_again">Tekrar Eşitle\'ye dokun. Önce Play\'e yeniden bakmamız gerekiyor.</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">Bunun için giriş yapman gerekiyor.</string>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sync with Play, on an app's page: compare the app with Google Play and take what changed. Keys start with sync_. -->
+<resources>
+    <!-- The icon in the bar of an app\'s page: ask Google Play what is different there. Screen reader label. -->
+    <string name="sync_action">Sync with Play</string>
+    <!-- Popup lines at the bottom of the screen. This one stays until Play answers. -->
+    <string name="sync_checking">Checking Play. This can take a minute.</string>
+    <!-- With the button below. Also said in the sheet when Play changed again before the save. -->
+    <string name="sync_has_changes">Play has changes</string>
+    <string name="sync_see">See</string>
+    <string name="sync_up_to_date">Up to date with Play</string>
+    <!-- A closed test that has a public page on Play now. Its button is Mark it live. -->
+    <string name="sync_public_now">Play shows it as public now</string>
+    <string name="sync_updated">Updated</string>
+    <string name="sync_updated_public">Updated. Play shows it as public now</string>
+    <!-- The owner kept their own name, texts and icon instead of Play\'s. -->
+    <string name="sync_kept">Kept as it is</string>
+    <string name="sync_no_answer">Play didn\'t answer</string>
+    <!-- With the button below, which opens the steps for adding the group. -->
+    <string name="sync_not_visible">Play isn\'t showing it to our testers group</string>
+    <string name="sync_how_to_fix">How to fix</string>
+    <!-- A published app whose page Play does not show at the moment. -->
+    <string name="sync_not_on_play">Can\'t find it on Play right now</string>
+    <string name="sync_paused">Play checks are paused. Try again later.</string>
+    <!-- Too many checks this hour. -->
+    <string name="sync_limit_hour">Lots of checks. Try again in 1 hour.</string>
+    <plurals name="sync_limit_minutes">
+        <item quantity="one">Lots of checks. Try again in %1$d minute.</item>
+        <item quantity="other">Lots of checks. Try again in %1$d minutes.</item>
+    </plurals>
+    <!-- The sheet of what Play shows differently: its title, a link under a long text, the button when nothing is ticked, and why a save failed. -->
+    <string name="sync_sheet_title">Update from Play</string>
+    <string name="sync_show_all">Show all</string>
+    <string name="sync_keep_mine">Keep mine</string>
+    <string name="sync_not_saved">Not saved. Check your connection.</string>
+    <!-- The developer\'s name as Play shows it. -->
+    <string name="sync_developer">Developer</string>
+    <!-- Screen reader: the app\'s own value, before Play\'s. %1$s is a name or a text. -->
+    <string name="sync_heard_now">Yours: %1$s</string>
+</resources>

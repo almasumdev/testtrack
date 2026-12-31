@@ -98,6 +98,13 @@ ui/CrewSignInEdit.kt | Pocket Budget | made-up data for the Android Studio previ
 ui/CrewSignInEdit.kt | Sign-in, 360dp | a preview's name, only the IDE shows it
 ui/CrewSignInEdit.kt | Sign-in, font 1.5 | a preview's name, only the IDE shows it
 ui/CrewSignInEdit.kt | Sign-in, dark | a preview's name, only the IDE shows it
+ui/PlaySyncSheet.kt | Daily Tasks | made-up data for the Android Studio previews
+ui/PlaySyncSheet.kt | Daily Tasks & Habits | made-up data for the Android Studio previews
+ui/PlaySyncSheet.kt | Example Studio | made-up data for the Android Studio previews
+ui/PlaySyncSheet.kt | Example Apps | made-up data for the Android Studio previews
+ui/PlaySyncSheet.kt | Update from Play, 360dp | a preview's name, only the IDE shows it
+ui/PlaySyncSheet.kt | Update from Play, font 1.5 | a preview's name, only the IDE shows it
+ui/PlaySyncSheet.kt | Update from Play, dark | a preview's name, only the IDE shows it
 ui/RequestNote.kt | Pocket Budget | made-up data for the Android Studio previews
 ui/RequestNote.kt | Sign in as test@example.com / budget-demo | made-up data for the Android Studio previews
 ui/RequestNote.kt | For testers, 360dp | a preview's name, only the IDE shows it

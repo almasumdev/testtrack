@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_action">Đồng bộ với Play</string>
+    <string name="sync_checking">Đang kiểm tra Play. Có thể mất một phút.</string>
+    <string name="sync_has_changes">Play có thay đổi</string>
+    <string name="sync_see">Xem</string>
+    <string name="sync_up_to_date">Đã khớp với Play</string>
+    <string name="sync_public_now">Play đang hiện app cho mọi người</string>
+    <string name="sync_updated">Đã cập nhật</string>
+    <string name="sync_updated_public">Đã cập nhật. Play đang hiện app cho mọi người</string>
+    <string name="sync_kept">Đã giữ nguyên</string>
+    <string name="sync_no_answer">Play chưa phản hồi</string>
+    <string name="sync_not_visible">Play chưa hiện app cho Google Group tester</string>
+    <string name="sync_how_to_fix">Cách sửa</string>
+    <string name="sync_not_on_play">Hiện chưa tìm thấy app trên Play</string>
+    <string name="sync_paused">Phần kiểm tra Play đang tạm dừng. Lát nữa thử lại nhé.</string>
+    <string name="sync_limit_hour">Bạn kiểm tra hơi nhiều. 1 giờ nữa thử lại nhé.</string>
+    <plurals name="sync_limit_minutes">
+        <item quantity="other">Bạn kiểm tra hơi nhiều. %1$d phút nữa thử lại nhé.</item>
+    </plurals>
+    <string name="sync_sheet_title">Cập nhật từ Play</string>
+    <string name="sync_show_all">Xem tất cả</string>
+    <string name="sync_keep_mine">Giữ của tôi</string>
+    <string name="sync_not_saved">Chưa lưu được. Kiểm tra mạng nhé.</string>
+    <string name="sync_developer">Nhà phát triển</string>
+    <string name="sync_heard_now">Của bạn: %1$s</string>
+</resources>

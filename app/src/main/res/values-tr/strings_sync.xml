@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_action">Play ile eşitle</string>
+    <string name="sync_checking">Play kontrol ediliyor. Bir dakika sürebilir.</string>
+    <string name="sync_has_changes">Play\'de değişiklik var</string>
+    <string name="sync_see">Bak</string>
+    <string name="sync_up_to_date">Play ile aynı</string>
+    <string name="sync_public_now">Play\'de artık herkese açık</string>
+    <string name="sync_updated">Güncellendi</string>
+    <string name="sync_updated_public">Güncellendi. Play\'de artık herkese açık</string>
+    <string name="sync_kept">Olduğu gibi kaldı</string>
+    <string name="sync_no_answer">Play yanıt vermedi</string>
+    <string name="sync_not_visible">Play onu testçi grubumuza göstermiyor</string>
+    <string name="sync_how_to_fix">Nasıl düzeltilir</string>
+    <string name="sync_not_on_play">Şu an Play\'de bulunamıyor</string>
+    <string name="sync_paused">Play kontrolleri duraklatıldı. Daha sonra tekrar dene.</string>
+    <string name="sync_limit_hour">Çok fazla kontrol yaptın. 1 saat sonra tekrar dene.</string>
+    <plurals name="sync_limit_minutes">
+        <item quantity="one">Çok fazla kontrol yaptın. %1$d dakika sonra tekrar dene.</item>
+        <item quantity="other">Çok fazla kontrol yaptın. %1$d dakika sonra tekrar dene.</item>
+    </plurals>
+    <string name="sync_sheet_title">Play\'den güncelle</string>
+    <string name="sync_show_all">Tümünü göster</string>
+    <string name="sync_keep_mine">Benimki kalsın</string>
+    <string name="sync_not_saved">Kaydedilmedi. Bağlantını kontrol et.</string>
+    <string name="sync_developer">Geliştirici</string>
+    <string name="sync_heard_now">Seninki: %1$s</string>
+</resources>
