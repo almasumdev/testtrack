@@ -416,13 +416,39 @@ ${ABOUT_BN}
 ${WA_RULES_BN}` },
   first: { l: 'First announcement', t: FIRST },
   help_name: { l: 'Group name', max: 100, t: 'TestTrack: Help' },
-  help_desc: { l: 'Description', max: 2048, t: `Ready answers for the TestTrack app. Only the TestTrack team posts here, so answers are easy to find.
+  help_desc: { l: 'Description', max: 2048, t: `Ready answers for the TestTrack app. Only the TestTrack team posts here.
 
-1. Read the posts here first.
-2. Still have a question? Ask in Developers' chat or বাংলা কমিউনিটি.
-3. Problem with your account or crew? In the app, open the You tab and tap Send feedback.
+START HERE
+1. Join the testers group: https://youtu.be/BSmBx1EicRE?t=59
+2. Add your app: https://youtu.be/BSmBx1EicRE?t=88
+3. Take a seat in a crew: https://youtu.be/BSmBx1EicRE?t=176
+4. Open the apps every night: https://youtu.be/BSmBx1EicRE?t=286
+5. Apply for production: https://youtu.be/BSmBx1EicRE?t=434
 
-TestTrack অ্যাপের সাধারণ প্রশ্নের উত্তর এখানে তৈরি আছে। এখানে শুধু TestTrack টিম পোস্ট করে। উত্তর না পেলে Developers' chat বা বাংলা কমিউনিটিতে লিখুন। অ্যাকাউন্ট বা crew নিয়ে সমস্যা হলে অ্যাপের You ট্যাব থেকে Send feedback চাপুন।` },
+APP DOES NOT OPEN ON PLAY
+Use the same Google account in the testers group and in Play. It can take a few hours. Still not working? Tap Report a problem.
+https://youtu.be/BSmBx1EicRE?t=358
+
+MY APP SHOWS "NOT VERIFIED"
+Add our testers group to your closed testing track, roll out a release, then tap Verify now.
+https://youtu.be/BSmBx1EicRE?t=115
+
+THE APP I OPENED DID NOT COUNT
+Install it from Google Play, allow usage access and screen sharing, and finish before midnight.
+https://youtu.be/BSmBx1EicRE?t=307
+
+I MISSED A DAY
+One missed day is a warning. Two in a row and your app leaves the crew. Had a real problem? Tap Ask to get it back.
+https://youtu.be/BSmBx1EicRE?t=220
+
+MY TIX
+Open every app, every night, and your seat's tix come back at the end. Earn more in Circle.
+https://youtu.be/BSmBx1EicRE?t=521
+
+STILL STUCK?
+Ask in Developers' chat or বাংলা কমিউনিটি. For your account or crew: You tab, then Send feedback.
+
+বাংলা: এখানে সাধারণ প্রশ্নের উত্তর আর ভিডিও লিংক তৈরি আছে, ভিডিওতে বাংলা সাবটাইটেল আছে। উত্তর না পেলে বাংলা কমিউনিটিতে লিখুন। অ্যাকাউন্ট বা crew নিয়ে সমস্যা হলে অ্যাপের You ট্যাব থেকে Send feedback চাপুন।` },
   help_pin: { l: 'Post 1: Start here, pin it', t: `Start here: TestTrack step by step
 
 1. Join the testers group
@@ -735,8 +761,8 @@ const inp = `<div class="inp wabg"><span>Message</span><i>${ic('mic', 19)}</i></
 const li = (img, n, s) => `<div class="li"><img class="av" style="width:44px;height:44px" src="${pic(img)}" alt=""><div class="n"><b>${n}</b><small>${s}</small></div></div>`;
 const talk = `${bub('A member', 'I opened every app, but my crew page still says 3 are left tonight.', '9:52')}${bub('Helper', 'Please send a screenshot of the crew page and your app version.', '9:55')}`;
 const wa = `<div class="grid"><div class="strip">
-${fr('The community', 'What people see when they join', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big" style="padding-top:0"><img class="sq" src="${pic('testtrack')}" alt=""><b>${T.wa_name.t}</b><small>Community, 6 groups</small></div><div class="gapb"></div><div class="li"><span class="meg">${ic('meg', 22)}</span><div class="n"><b>Announcements</b><small>Welcome to the TestTrack community.</small></div></div><div class="lab">Groups</div>${li('help', 'TestTrack: Help', 'Start here: TestTrack step by step')}${li('chat', "TestTrack: Developers' chat", "Welcome to the Developers' chat.")}${li('bangla', 'TestTrack: বাংলা কমিউনিটি', 'বাংলা কমিউনিটিতে স্বাগতম।')}<div class="lab">Private groups, you approve</div>${li('admin', T.admin_name.t, 'Ask to join')}${li('jury', T.jury_name.t, 'Ask to join')}`)))}
-${fr('Its description', 'English first, Bangla under it', phone(`<div class="bar">${ic('back')}<div class="n"><b>Community info</b></div></div>` + scr(`<div class="big"><img class="sq" src="${pic('testtrack')}" alt=""><b>${T.wa_name.t}</b><small>Community, 6 groups</small></div><div class="gapb"></div><div class="pad">${tx(T.wa_desc.t)}</div>`)))}
+${fr('The community', 'What people see when they join', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big" style="padding-top:0"><img class="sq" src="${pic('testtrack')}" alt=""><b>${T.wa_name.t}</b><small>Community, 4 groups</small></div><div class="gapb"></div><div class="li"><span class="meg">${ic('meg', 22)}</span><div class="n"><b>Announcements</b><small>Welcome to the TestTrack community.</small></div></div><div class="lab">Groups</div>${li('help', 'TestTrack: Help', 'Start here: TestTrack step by step')}${li('chat', "TestTrack: Developers' chat", "Welcome to the Developers' chat.")}${li('bangla', 'TestTrack: বাংলা কমিউনিটি', 'বাংলা কমিউনিটিতে স্বাগতম।')}`)))}
+${fr('Its description', 'English first, Bangla under it', phone(`<div class="bar">${ic('back')}<div class="n"><b>Community info</b></div></div>` + scr(`<div class="big"><img class="sq" src="${pic('testtrack')}" alt=""><b>${T.wa_name.t}</b><small>Community, 4 groups</small></div><div class="gapb"></div><div class="pad">${tx(T.wa_desc.t)}</div>`)))}
 ${fr('Announcements', 'Only you post here', phone(waHead('testtrack', T.wa_name.t, 'Announcements', 1) + scr(`<div class="chat">${bub('TestTrack team', T.first.t)}</div>`, 'wabg') + '<div class="foot">Only community admins can send messages</div>'))}
 ${fr('Help', 'Only you post here', phone(waHead('help', 'TestTrack: Help', T.wa_name.t) + pinb('Start here: TestTrack step by step') + scr(`<div class="chat">${['help_pin', 'help_p2', 'help_p3', 'help_p4', 'help_p5', 'help_p6', 'help_p7'].map(k => bub('TestTrack team', T[k].t)).join('')}</div>`, 'wabg') + '<div class="foot">Only admins can send messages</div>'))}
 ${fr("Developers' chat", 'Closed testing and Play Console', phone(waHead('chat', "TestTrack: Developers' chat", T.wa_name.t) + pinb("Welcome to the Developers' chat.") + scr(`<div class="chat">${bub('TestTrack team', T.chat_pin.t)}</div>`, 'wabg') + inp))}
@@ -807,7 +833,7 @@ const ST = [
   ['y', 'Turn on two-step login', 'WhatsApp, Telegram and Facebook.', ic('lock')],
   ['c', 'Build the web page', 'eazyverse.com/testtrack/community, with Telegram and GitHub on it.', ic('globe')],
   ['y', 'Make the WhatsApp community', 'Name, picture and description.', brand('wa')],
-  ['y', 'Add its five groups', `Help, Developers' chat, বাংলা কমিউনিটি, Admin and Jury. In Admin and Jury turn on "Approve new members".`, brand('wa')],
+  ['y', 'Add its groups', `Help, Developers' chat and বাংলা কমিউনিটি. Make Admin and Jury outside the community and turn on "Approve new members" in both.`, brand('wa')],
   ['y', 'Change the Telegram channel and bot', 'New picture on both. New channel name and description.', brand('tg')],
   ['y', 'Change the Telegram group', 'New name, picture and description.', brand('tg')],
   ['y', 'Link the group to the channel', 'Channel settings, then "Discussion", then pick the group. If it is linked already, leave it.', ic('link')],
@@ -822,7 +848,7 @@ const order = `<div class="lh"><span>You do it</span><span>Claude does it</span>
 
 const SECS = [
   ['pictures', 'Pictures', '', 'The main picture is the app icon. Each WhatsApp group gets one phone from it. The Telegram channel and group both use the main picture.', pictures],
-  ['whatsapp', 'WhatsApp', brand('wa', 36), 'One community with four groups for everyone, and two private groups for the team.', wa],
+  ['whatsapp', 'WhatsApp', brand('wa', 36), 'One community with four groups for everyone. Admin and Jury are separate groups outside it, so members never see them.', wa],
   ['telegram', 'Telegram', brand('tg', 36), 'One channel for news, where only you post, and one Discussion group linked to it. Every channel post shows up in the group too.', tg],
   ['facebook', 'Facebook', brand('fb', 36), 'One group for posts and questions. An admin approves each post first. Live chat is on WhatsApp and Telegram.', fb],
   ['web', 'Web page and app', '', 'One page lists every place. The app shows four.', own],
