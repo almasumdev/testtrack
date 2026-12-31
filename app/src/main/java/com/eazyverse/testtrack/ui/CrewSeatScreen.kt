@@ -30,13 +30,12 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
+import com.eazyverse.testtrack.net.CHECKS_PAUSED
+import com.eazyverse.testtrack.net.MOVE_NOT_VISIBLE
 import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.CrewAddViewModel
 import com.eazyverse.testtrack.viewmodel.takeSeat
-
-/** The server's sentence for a verified app that Play does not show to the current group yet. */
-private const val MOVE_NOT_VISIBLE = "app.move_not_visible"
 
 /**
  * Taking a seat, on one page with everything open: the app picked in [CrewSeatSheet], the testers
@@ -70,6 +69,9 @@ internal fun CrewSeatScreen(
     // The server's own words when Play could not see the app at the seat, and for unticked boxes.
     var notVisible by rememberSaveable { mutableStateOf<String?>(null) }
     var boxesMessage by rememberSaveable { mutableStateOf<String?>(null) }
+    // The server's words when a check from here met paused Play checks: nothing was asked, so they
+    // stand in for the last check's own line.
+    var paused by rememberSaveable { mutableStateOf<String?>(null) }
     // The other refusals that have a place in the details: short of tix, and another app already waiting.
     var shortTix by rememberSaveable { mutableStateOf(false) }
     var waitingName by rememberSaveable { mutableStateOf<String?>(null) }
@@ -192,18 +194,24 @@ internal fun CrewSeatScreen(
                     Column(Modifier.fillMaxWidth().bringIntoViewRequester(groupSpot)) {
                         CrewSeatGroup(
                             SeatGroupState(
-                                checkLine = lastCheckLine(checkedAt, checkedOk, System.currentTimeMillis(), notVisible),
-                                checkFailed = checkFailed,
+                                checkLine = paused ?: lastCheckLine(checkedAt, checkedOk, System.currentTimeMillis(), notVisible),
+                                checkFailed = checkFailed || paused != null,
                                 checking = apps.acting == app.id && apps.actingOn == AppAction.VERIFY,
-                                error = apps.actionError.takeIf { failedAt == null },
+                                error = apps.actionError.takeIf { failedAt == null && paused == null },
                             ),
                             onVerify = {
                                 if (apps.acting == null) {
+                                    paused = null
                                     apps.verify(
                                         context,
                                         app.id,
-                                        // It takes the line from the older refusal.
-                                        onRefused = { if (it.key == MOVE_NOT_VISIBLE) notVisible = it.message },
+                                        onRefused = {
+                                            when (it.key) {
+                                                // It takes the line from the older refusal.
+                                                MOVE_NOT_VISIBLE -> notVisible = it.message
+                                                CHECKS_PAUSED -> paused = it.message
+                                            }
+                                        },
                                     ) { notVisible = null }
                                 }
                             },
@@ -233,6 +241,7 @@ internal fun CrewSeatScreen(
                 }
                 val take = {
                     shortTix = false
+                    paused = null
                     waitingName = null
                     waitingId = null
                     crews.takeSeat(
@@ -243,6 +252,8 @@ internal fun CrewSeatScreen(
                         appId = app.id,
                         // A refused seat goes to what it is about, in the server's own words.
                         onRefused = { error ->
+                            // The pause shows in the details, so an older refusal gives up its place.
+                            if (error.key == CHECKS_PAUSED) notVisible = null
                             when (if (error.key == MOVE_NOT_VISIBLE) "not_visible" else error.code) {
                                 "not_visible" -> {
                                     notVisible = error.message

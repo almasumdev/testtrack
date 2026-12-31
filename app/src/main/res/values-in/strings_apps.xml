@@ -103,6 +103,7 @@
     <string name="apps_verify_add_group">Tambahkan grup tester kami</string>
     <string name="apps_verify_live_body">Google Play tidak merespons saat kamu menambahkannya. Kami terus mengecek, atau kamu bisa cek sekarang.</string>
     <string name="apps_verify_closed_body">Tambahkan alamat ini ke tester di track tertutup, lalu ketuk Verifikasi sekarang.</string>
+    <string name="apps_verify_move_body">Tambahkan alamat ini ke tester di track tertutup, di samping alamat lama, lalu ketuk Verifikasi sekarang.</string>
     <string name="apps_verify_other_title">Cara verifikasi lainnya</string>
     <string name="apps_verify_other_body">Terverifikasi juga kalau dua anggota crew berhasil install, atau kamu menyetujui sebuah review.</string>
     <string name="apps_verify_now">Verifikasi sekarang</string>

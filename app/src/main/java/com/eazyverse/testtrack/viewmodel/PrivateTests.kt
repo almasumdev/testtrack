@@ -116,7 +116,7 @@ data class PrivateResults(
 /** Why an invite was refused, said in the sheet beside the address it was refused for. */
 data class InviteRefusal(
     val email: String,
-    /** no_account, own_account, already_testing or declined_before. */
+    /** no_account, own_account, already_testing or declined_before; anything else is about the app. */
     val code: String,
     val message: String,
 ) {

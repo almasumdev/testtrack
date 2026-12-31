@@ -142,6 +142,7 @@
     <string name="apps_verify_add_group">Add our testers group</string>
     <string name="apps_verify_live_body">Google Play didn\'t answer when you added it. We keep asking, or you can check now.</string>
     <string name="apps_verify_closed_body">Add this address to your closed track\'s testers, then tap Verify now.</string>
+    <string name="apps_verify_move_body">Add this address to your closed track\'s testers, beside the old one, then tap Verify now.</string>
     <!-- Title of the (i). -->
     <string name="apps_verify_other_title">Other ways it gets verified</string>
     <string name="apps_verify_other_body">It\'s also verified when two crew members install it, or you accept a review.</string>

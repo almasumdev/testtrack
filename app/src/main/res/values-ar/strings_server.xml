@@ -52,7 +52,7 @@
     <string name="srv_app_delete_in_crew">ينتظر هذا التطبيق في مجموعة. اسحبه منها أولًا.</string>
     <string name="srv_app_delete_open_request">لهذا التطبيق طلب ملاحظات مفتوح. أغلقه أولًا.</string>
     <string name="srv_app_delete_had_feedback">وصلت ملاحظات على هذا التطبيق، لذلك يبقى سجله.</string>
-    <string name="srv_app_move_not_visible">لا يعرض Play هذا التطبيق لمجموعة %1$s بعد. أضف هذه المجموعة إلى مختبري مسار الاختبار المغلق واطرح إصدارًا، ثم حاول مرة أخرى. يبقى تطبيقك متحقَّقًا منه حتى ذلك الحين.</string>
+    <string name="srv_app_move_not_visible">لا يعرض Play هذا التطبيق لمجموعة %1$s بعد. أضف هذه المجموعة إلى مختبري مسار الاختبار المغلق واطرح إصدارًا، ثم تحقّق من التطبيق مرة أخرى في «تطبيقاتي». يبقى تطبيقك متحقَّقًا منه حتى ذلك الحين.</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">سجّل الدخول أولًا.</string>

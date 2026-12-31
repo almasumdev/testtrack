@@ -29,12 +29,14 @@ import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Trash2
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.AskFailure
+import kotlinx.coroutines.launch
 
 /**
  * One app on its own page: the app itself up top, then what is being done with it.
@@ -71,6 +73,8 @@ fun AppPage(
     var leaving by remember { mutableStateOf<AppEntry?>(null) }
     val app = vm.byId(id) ?: leaving
     LaunchedEffect(id) {
+        // A switch made since launch shows here, on the page that can act on it.
+        launch { TesterGroups.refresh() }
         vm.clearActionError()
         if (app == null) vm.load(context)
     }
@@ -135,9 +139,12 @@ fun AppPage(
                             }
                         },
                     )
-                    if (!app.verified) {
+                    // A verified closed app on an older group checks again here, to move to the current
+                    // one. It stays verified all along.
+                    val move = app.verified && !app.live && TesterGroups.isBehind(app.testerGroup)
+                    if (!app.verified || move) {
                         Spacer(Modifier.height(16.dp))
-                        AppVerifyCard(app.live, running == AppAction.VERIFY) { if (!busy) vm.verify(context, app.id) }
+                        AppVerifyCard(app.live, running == AppAction.VERIFY, move) { if (!busy) vm.verify(context, app.id) }
                     }
                     vm.actionError?.let {
                         Spacer(Modifier.height(10.dp))

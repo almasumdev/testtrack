@@ -90,7 +90,9 @@ internal fun PrivateAddSheet(
                         t.text4,
                         Modifier.padding(top = 12.dp),
                     )
-                refused != null -> FoundRow(refused.code, refused.email, refusedChip(refused.code), Modifier.padding(top = 12.dp))
+                // Only a refusal about the person has a row for them; one about the app is the hint.
+                refused != null && refused.code in InviteRefusal.INLINE ->
+                    FoundRow(refused.code, refused.email, refusedChip(refused.code), Modifier.padding(top = 12.dp))
             }
             Spacer(Modifier.height(14.dp))
             Primary(

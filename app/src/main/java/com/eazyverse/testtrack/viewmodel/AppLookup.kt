@@ -3,6 +3,7 @@ package com.eazyverse.testtrack.viewmodel
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.ApiError
+import com.eazyverse.testtrack.net.CHECKS_PAUSED
 import java.net.URI
 import java.net.URLDecoder
 
@@ -28,6 +29,10 @@ fun lookupFailure(
 ): AskFailure =
     when {
         error !is ApiError -> AskFailure(tr(R.string.apps_lookup_offline_title), tr(R.string.apps_lookup_offline_body))
+        // The pause says itself, whatever its code: it is not Play being down. Picking a closed app
+        // from the phone needs no Play, so that way stays open.
+        error.key == CHECKS_PAUSED ->
+            AskFailure(tr(R.string.apps_lookup_unavailable_title), error.message, pickInstead = closed, ours = true)
         error.code == "package_unreadable" ->
             AskFailure(
                 tr(R.string.apps_lookup_link_title),

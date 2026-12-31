@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.viewmodel.AskFailure
 import kotlinx.coroutines.launch
 
 /**
@@ -187,6 +188,10 @@ private fun ColumnScope.AskBody(
             Spacer(Modifier.height(10.dp))
         } else {
             Spacer(Modifier.height(SectionGap))
+        }
+        vm.moveFirst?.let {
+            FailureLine(AskFailure(tr(R.string.circle_ask_failed), it))
+            Spacer(Modifier.height(10.dp))
         }
         Primary(
             tr(R.string.circle_ask_for_feedback),

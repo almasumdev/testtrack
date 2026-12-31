@@ -13,6 +13,7 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.Listing
+import com.eazyverse.testtrack.net.MOVE_NOT_VISIBLE
 import com.eazyverse.testtrack.net.PostIn
 import com.eazyverse.testtrack.viewmodel.LiveReload
 import kotlinx.coroutines.CancellationException
@@ -174,10 +175,15 @@ class AskViewModel : ViewModel() {
         isLive = app.live
         found = Listing(`package` = app.pkg, name = app.name, icon = app.icon, developer = app.developer)
         unchecked = !app.verified
+        moveFirst = null
         Snacks.dismiss(SNACK)
     }
 
     private var pendingRequest: PostIn? = null
+
+    /** The server's sentence while this app has to move to the current group; a snack would cut it. */
+    var moveFirst by mutableStateOf<String?>(null)
+        private set
 
     fun post(onDone: () -> Unit) {
         val app = found
@@ -204,6 +210,7 @@ class AskViewModel : ViewModel() {
                                 .toString(),
                     ).also { pendingRequest = it }
         posting = true
+        moveFirst = null
         Snacks.dismiss(SNACK)
         viewModelScope.launch {
             runCatching {
@@ -239,6 +246,8 @@ class AskViewModel : ViewModel() {
                 if (it is CancellationException) throw it
                 if (it is ApiError && it.isAuth) {
                     requestSignIn()
+                } else if (it is ApiError && it.key == MOVE_NOT_VISIBLE) {
+                    moveFirst = it.message
                 } else {
                     // A refusal this version can't get past says so, with nothing to try again.
                     val stuck = it is IllegalStateException

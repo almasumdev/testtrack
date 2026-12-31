@@ -113,6 +113,7 @@
     <string name="apps_verify_add_group">Ajoutez notre groupe de testeurs</string>
     <string name="apps_verify_live_body">Google Play n\'a pas répondu à l\'ajout. Nous réessayons, ou vérifiez maintenant.</string>
     <string name="apps_verify_closed_body">Ajoutez cette adresse aux testeurs de votre canal de test fermé, puis touchez Vérifier.</string>
+    <string name="apps_verify_move_body">Ajoutez cette adresse aux testeurs de votre canal de test fermé, à côté de l\'ancienne, puis touchez Vérifier.</string>
     <string name="apps_verify_other_title">Autres moyens de vérification</string>
     <string name="apps_verify_other_body">Elle est aussi vérifiée quand deux membres d\'équipe l\'installent, ou quand vous acceptez un avis.</string>
     <string name="apps_verify_now">Vérifier</string>

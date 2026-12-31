@@ -17,6 +17,7 @@ import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.AppEditIn
 import com.eazyverse.testtrack.net.AppsOut
+import com.eazyverse.testtrack.net.CHECKS_PAUSED
 import com.eazyverse.testtrack.net.Decided
 import com.eazyverse.testtrack.net.IconIn
 import com.eazyverse.testtrack.net.deleteApp
@@ -331,7 +332,10 @@ class AppsViewModel : ViewModel() {
                 actionError = e.message
                 onRefused(e)
                 // Play was asked and said no: the sheet says when, even if the server does not keep it.
-                if (what == AppAction.VERIFY && !e.isAuth) failedChecks = failedChecks + (id to System.currentTimeMillis())
+                // Paused checks asked nothing.
+                if (what == AppAction.VERIFY && !e.isAuth && e.key != CHECKS_PAUSED) {
+                    failedChecks = failedChecks + (id to System.currentTimeMillis())
+                }
             } catch (_: UnusablePicture) {
                 actionError = tr(R.string.apps_bad_picture)
             } catch (_: Exception) {

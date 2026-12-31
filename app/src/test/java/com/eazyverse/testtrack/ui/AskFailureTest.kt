@@ -52,6 +52,16 @@ class AskFailureTest {
     }
 
     @Test
+    fun pausedChecksSayTheirOwnSentenceWhateverTheCode() {
+        val words = "Play checks are paused."
+        for (code in listOf("listing_unavailable", "listing_not_visible")) {
+            val failure = lookupFailure(ApiError(503, code, words, key = "play.checks_paused"), closed = true)
+            assertEquals(words, failure.detail)
+            assertTrue(failure.pickInstead)
+        }
+    }
+
+    @Test
     fun aHiddenClosedListingOffersThePhoneButStaysRed() {
         val failure = lookupFailure(ApiError(404, "listing_not_visible", "x"), closed = true)
         assertTrue(failure.pickInstead)

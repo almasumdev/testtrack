@@ -12,6 +12,7 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiMyPrivateTest
+import com.eazyverse.testtrack.net.MOVE_NOT_VISIBLE
 import com.eazyverse.testtrack.net.PrivateAcceptIn
 import com.eazyverse.testtrack.net.PrivateInviteIn
 import com.eazyverse.testtrack.net.acceptPrivate
@@ -163,7 +164,8 @@ class PrivateTestsViewModel : ViewModel() {
 
     /**
      * Ask the account with exactly [email] to test the app on [seatId]. A refusal about the address
-     * stays in the sheet; anything else is a snack. [onSent] closes the sheet.
+     * stays in the sheet, and so does "move to the current group first", too long for a snack;
+     * anything else is a snack. [onSent] closes the sheet.
      */
     fun invite(
         seatId: String,
@@ -190,7 +192,11 @@ class PrivateTestsViewModel : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ApiError) {
-                if (e.code in InviteRefusal.INLINE) refusal = InviteRefusal(address, e.code, e.message) else Snacks.error(e.message)
+                if (e.code in InviteRefusal.INLINE || e.key == MOVE_NOT_VISIBLE) {
+                    refusal = InviteRefusal(address, e.code, e.message)
+                } else {
+                    Snacks.error(e.message)
+                }
             } catch (_: Exception) {
                 Snacks.offline { invite(seatId, address, onSent) }
             } finally {

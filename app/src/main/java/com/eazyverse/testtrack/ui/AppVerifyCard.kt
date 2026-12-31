@@ -23,11 +23,15 @@ import com.eazyverse.testtrack.ui.theme.Tt
  * An app nothing has verified, as a plain card: what to do in one line, with the other ways it gets
  * verified behind the (i). A closed test gets the group's address and the steps; a live app only
  * waits for Play, so it has neither. Verify now asks Play again at once.
+ *
+ * With [move] the same card is for a verified closed app still on an older group: the current
+ * group's address, to add beside the old one.
  */
 @Composable
 internal fun AppVerifyCard(
     live: Boolean,
     busy: Boolean,
+    move: Boolean = false,
     onVerify: () -> Unit,
 ) {
     var how by remember { mutableStateOf(false) }
@@ -41,26 +45,29 @@ internal fun AppVerifyCard(
         Spacer(Modifier.height(4.dp))
         Row(verticalAlignment = Alignment.Top) {
             Text(
-                if (live) {
-                    tr(R.string.apps_verify_live_body)
-                } else {
-                    tr(R.string.apps_verify_closed_body)
+                when {
+                    live -> tr(R.string.apps_verify_live_body)
+                    move -> tr(R.string.apps_verify_move_body)
+                    else -> tr(R.string.apps_verify_closed_body)
                 },
                 Modifier.weight(1f, fill = false),
                 style = TextStyles.PageLine,
                 color = t.text2,
             )
-            // The (i) in a 24dp slot, 2dp after the words, its round 22dp.
-            InfoDot(
-                tr(R.string.apps_verify_other_title),
-                t.text3,
-                Modifier.padding(start = 2.dp),
-                iconInset = 5.dp,
-                look = InfoDotLook.ACCENT,
-                round = 22.dp,
-                slot = 24.dp,
-            ) {
-                Text(tr(R.string.apps_verify_other_body), style = TextStyles.PageLine, color = t.text2)
+            // The (i) in a 24dp slot, 2dp after the words, its round 22dp. The other ways verify an
+            // app; they do not move one, so a move has none.
+            if (!move) {
+                InfoDot(
+                    tr(R.string.apps_verify_other_title),
+                    t.text3,
+                    Modifier.padding(start = 2.dp),
+                    iconInset = 5.dp,
+                    look = InfoDotLook.ACCENT,
+                    round = 22.dp,
+                    slot = 24.dp,
+                ) {
+                    Text(tr(R.string.apps_verify_other_body), style = TextStyles.PageLine, color = t.text2)
+                }
             }
         }
         if (!live) {

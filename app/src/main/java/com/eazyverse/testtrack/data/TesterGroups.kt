@@ -64,6 +64,9 @@ object TesterGroups {
     /** The group new apps are checked against and new people are asked to join. */
     val current: String get() = listed?.current ?: FIRST_GROUP
 
+    /** The server listed its groups and [group], a closed app's, is not the current one. */
+    fun isBehind(group: String): Boolean = listed?.let { group != it.current } == true
+
     /** Every group that is not retired. */
     val inUse: List<String> get() = listed?.groups?.map { it.key } ?: listOf(FIRST_GROUP)
 

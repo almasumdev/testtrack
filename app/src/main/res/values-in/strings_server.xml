@@ -42,7 +42,7 @@
     <string name="srv_app_delete_in_crew">Sedang menunggu di crew. Keluarkan dulu.</string>
     <string name="srv_app_delete_open_request">Masih ada permintaan feedback terbuka. Tutup dulu.</string>
     <string name="srv_app_delete_had_feedback">Sudah pernah dapat feedback, jadi riwayatnya disimpan.</string>
-    <string name="srv_app_move_not_visible">Play belum menampilkan aplikasi ini ke grup %1$s. Tambahkan grup itu sebagai tester di track tertutup dan luncurkan rilis, lalu coba lagi. Sampai saat itu aplikasimu tetap terverifikasi.</string>
+    <string name="srv_app_move_not_visible">Play belum menampilkan aplikasi ini ke grup %1$s. Tambahkan grup itu sebagai tester di track tertutup dan luncurkan rilis, lalu cek lagi aplikasinya di Aplikasiku. Sampai saat itu aplikasimu tetap terverifikasi.</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">Login dulu.</string>
