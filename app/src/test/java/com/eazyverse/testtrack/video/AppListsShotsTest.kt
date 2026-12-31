@@ -38,6 +38,7 @@ import com.eazyverse.testtrack.domain.Words
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.ui.AppCard
+import com.eazyverse.testtrack.ui.AppGroupLabel
 import com.eazyverse.testtrack.ui.AppHero
 import com.eazyverse.testtrack.ui.AppIconSize
 import com.eazyverse.testtrack.ui.AppMark
@@ -206,6 +207,7 @@ abstract class AppListsShots(
                 val (ready, todo, busy, wait) = Samples.mine
                 SeatAppTile(ready, "Ready for a seat", SeatMark.READY, blocked = false)
                 SeatAppTile(todo, "Not checked on Google Play yet", SeatMark.TODO, blocked = false)
+                AppGroupLabel(tr(R.string.seat_sheet_blocked))
                 SeatAppTile(busy, "Already in Crew 64", SeatMark.LOCK, blocked = true)
                 SeatAppTile(wait, "Waiting for Google Play", SeatMark.WAIT, blocked = true)
             }
@@ -335,6 +337,10 @@ class AppListsSmallShotsTest : AppListsShots("small", scale = 1.3f)
 /** The biggest text Android offers, on a small phone: nothing may be cut. */
 @Config(qualifiers = "w360dp-h2000dp-port-320dpi")
 class AppListsHugeShotsTest : AppListsShots("huge", scale = 2f)
+
+/** Long words on a small phone at the usual text size. */
+@Config(qualifiers = "ru-w360dp-h1700dp-port-320dpi")
+class AppListsRussianShotsTest : AppListsShots("russian", translated = true)
 
 @Config(qualifiers = "ar-ldrtl-w411dp-h1500dp-port-320dpi")
 class AppListsArabicShotsTest : AppListsShots("arabic", translated = true)

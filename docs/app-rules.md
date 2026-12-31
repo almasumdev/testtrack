@@ -98,6 +98,8 @@ clip, round or tile an app icon by hand. A row's icon is 52dp and grows with the
 times (`rowIconSize`), so its words stay no taller than it: a name on up to two lines over one line,
 with no blank line between them. Every app in a list is an `AppRow`, `AppRowLoading` while it loads,
 and what still needs doing comes first, what waits next, what is done after.
+The Run page and private tests take that order when the page is entered and keep it while it is open
+(`KeptOrder`), so no row moves while somebody is testing, and Open all goes down the list as shown.
 Standalone action icons and small status badges keep their approved component sizes.
 
 This is a review convention for app UI and previews, not a mechanically enforced check.

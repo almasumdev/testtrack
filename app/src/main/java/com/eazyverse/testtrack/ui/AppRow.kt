@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -23,19 +24,17 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
@@ -55,7 +54,8 @@ import com.eazyverse.testtrack.ui.theme.Tt
  *  - Rows stand [AppRowGap] apart, each in its own hairline frame, with no lines between them.
  *  - What still needs doing comes first, what is waiting next, what is done after.
  *  - The words are never taller than the icon: a name of two lines over a line of one, or the other
- *    way round. Where the end would squeeze them past that, it goes under the words, on that row alone.
+ *    way round. Where the end would squeeze them past that, it goes under the words. On a narrow phone
+ *    at big text every row puts it there, so a list stays even. See [AppRowLayout].
  *  - A chevron only where a tap opens something, never where it only does what the pill does.
  */
 
@@ -67,17 +67,14 @@ internal const val APP_DIM = 0.45f
 
 internal val AppRowPadding = 12.dp
 internal val AppRowMinHeight = 76.dp
-private val IconGap = 12.dp
-private val EndGap = 8.dp
+internal val AppRowIconGap = 12.dp
+internal val AppRowEndGap = 8.dp
 private val ChevronSize = 18.dp
 private val MarkSize = 22.dp
 
 /** The words under a name: quiet, or in a tone's own ink and a little bolder. */
 internal val AppRowNote = tileStyle(12.5f, 14f, FontWeight.Normal)
 internal val AppRowNoteStrong = tileStyle(12.5f, 14f, FontWeight.SemiBold)
-
-/** Below this much room (width over text size) a name asks for its own line before the end does. */
-private const val ROOMY = 340f
 
 /** What stands at the end of an [AppRow]. */
 internal sealed interface AppEnd {
@@ -118,8 +115,12 @@ internal sealed interface AppEnd {
         val said: String? = null,
     ) : AppEnd
 
-    /** Anything else no wider than about 90dp, such as My apps' count. It always stays at the end. */
+    /**
+     * Anything else no wider than about 90dp, such as My apps' count. It stays at the end, or with
+     * [moves], for a bare action such as Report, it goes under the words as a pill does.
+     */
     class Own(
+        val moves: Boolean = false,
         val content: @Composable () -> Unit,
     ) : AppEnd
 }
@@ -161,6 +162,10 @@ internal fun AppRow(
     live: Boolean? = null,
     /** The owner's own screens, where the icon they chose wins over the copy on this phone. */
     ownIcon: Boolean = false,
+    /** One of a picker's choices, chosen or not, as a screen reader says it; null for a plain button. */
+    selected: Boolean? = null,
+    /** The tile's ground, such as a dialog's own for rows on one. */
+    ground: Color = Tt.colors.bg,
     /** The app's own name for its lettered tile, where the row's title says something else. */
     iconName: String = name,
     iconTag: String? = null,
@@ -179,24 +184,29 @@ internal fun AppRow(
                 Modifier
                     .heightIn(min = AppRowMinHeight)
                     .clip(shape)
-                    .background(if (lit) t.leafAccentSoft else t.bg)
+                    .background(if (lit) t.leafAccentSoft else ground)
                     .then(if (lit) Modifier else Modifier.border(1.dp, t.cardLine, shape))
-                    .appRowTap(tap, onClickLabel)
+                    .appRowTap(tap, onClickLabel, selected)
                     .padding(start = AppRowPadding, end = if (chevron) 8.dp else AppRowPadding, top = AppRowPadding, bottom = AppRowPadding)
             // The source mark hangs under the icon, so the press shape keeps room for it.
             tap != null ->
-                Modifier.clip(shape).appRowTap(tap, onClickLabel).padding(bottom = if (live != null) AppHeadMarkRoom else 0.dp)
+                Modifier.clip(shape).appRowTap(tap, onClickLabel, selected).padding(bottom = if (live != null) AppHeadMarkRoom else 0.dp)
             else -> Modifier
         }
+    // With no tap of its own a row is still one thing to a screen reader, unless the card round it is the tap.
+    val spoken = if (tap == null && !opens) Modifier.semantics(mergeDescendants = true) {} else Modifier
+    val bare = end is AppEnd.Own && end.moves
     AppRowLayout(
         nameText,
         note.takeIf { noteRow == null && !noteCuts },
         noteStyle,
         marked = noteMark != null,
         // A bare mark is small enough to stay where it is.
-        moves = end is AppEnd.Pill || end is AppEnd.Done || end is AppEnd.Chip,
-        touches = end is AppEnd.Pill,
-        modifier.fillMaxWidth().then(frame),
+        moves = end is AppEnd.Pill || end is AppEnd.Done || end is AppEnd.Chip || bare,
+        touches = end is AppEnd.Pill || bare,
+        bare = bare,
+        listed = framed || bare,
+        modifier.fillMaxWidth().then(spoken).then(frame),
     ) {
         val iconPart = Modifier.layoutId(RowPart.ICON).then(if (iconTag != null) Modifier.testTag(iconTag) else Modifier)
         if (mark != null) {
@@ -236,7 +246,13 @@ internal fun AppRow(
 private fun Modifier.appRowTap(
     onClick: (() -> Unit)?,
     label: String?,
-): Modifier = if (onClick == null) this else clickable(onClickLabel = label, onClick = onClick)
+    selected: Boolean?,
+): Modifier =
+    when {
+        onClick == null -> this
+        selected != null -> selectable(selected, role = Role.RadioButton, onClick = onClick)
+        else -> clickable(onClickLabel = label, role = Role.Button, onClick = onClick)
+    }
 
 /** The line under a name, its icon standing in the line like a letter. */
 @Composable
@@ -254,8 +270,8 @@ internal fun AppRowNoteLine(
     }
 }
 
-private val NoteMark = 12.dp
-private val NoteMarkGap = 4.dp
+internal val NoteMark = 12.dp
+internal val NoteMarkGap = 4.dp
 
 @Composable
 private fun AppRowEnd(
@@ -343,95 +359,17 @@ internal fun AppRowLoading(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Skeleton(size, size, appIconCorner(size))
-        Spacer(Modifier.width(IconGap))
+        Spacer(Modifier.width(AppRowIconGap))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Skeleton(name, 15.dp)
             Skeleton(note, 11.dp)
         }
         if (end != null) {
-            Spacer(Modifier.width(EndGap))
+            Spacer(Modifier.width(AppRowEndGap))
             Skeleton(end, 34.dp, 17.dp)
         }
     }
 }
-
-// ------------------------------------------------------------------ the layout
-
-private enum class RowPart { ICON, WORDS, END, CHEVRON }
-
-/**
- * The icon, the words and the end, side by side. Where the end would leave the words more than the
- * icon's height (three lines), or a name on a narrow row less than it needs, the end goes under the
- * words instead. The words are measured here first, so it is right from the first frame.
- */
-@Composable
-private fun AppRowLayout(
-    name: String,
-    note: AnnotatedString?,
-    noteStyle: TextStyle,
-    marked: Boolean,
-    moves: Boolean,
-    touches: Boolean,
-    modifier: Modifier,
-    content: @Composable () -> Unit,
-) {
-    val measurer = rememberTextMeasurer(cacheSize = 4)
-    Layout(content, modifier) { measurables, constraints ->
-        val loose = Constraints(maxWidth = constraints.maxWidth)
-
-        fun part(id: RowPart) = measurables.firstOrNull { it.layoutId == id }
-        val icon = requireNotNull(part(RowPart.ICON)).measure(loose)
-        val chevron = part(RowPart.CHEVRON)?.measure(loose)
-        val start = icon.width + IconGap.roundToPx()
-        val chevronRoom = chevron?.let { it.width + ChevronGap.roundToPx() } ?: 0
-        val full = (constraints.maxWidth - start - chevronRoom).coerceAtLeast(0)
-        val end = part(RowPart.END)?.measure(Constraints(maxWidth = full))
-        val beside = end?.let { (full - it.width - EndGap.roundToPx()).coerceAtLeast(0) } ?: full
-
-        fun lines(
-            text: AnnotatedString,
-            style: TextStyle,
-            width: Int,
-        ) = measurer.measure(text, style, maxLines = 4, constraints = Constraints(maxWidth = width.coerceAtLeast(1))).lineCount
-
-        fun squeezed(): Boolean {
-            val nameLines = lines(AnnotatedString(name), AppTileName, beside)
-            val noteLines = note?.let { lines(it, noteStyle, beside - if (marked) (NoteMark + NoteMarkGap).roundToPx() else 0) } ?: 1
-            val roomy = constraints.maxWidth / (density * fontScale) >= ROOMY - ROW_SIDES
-            return minOf(nameLines, 2) + noteLines > 3 || (!roomy && nameLines > 2)
-        }
-        val under = end != null && moves && squeezed()
-        val words = requireNotNull(part(RowPart.WORDS)).measure(Constraints(maxWidth = if (under) full else beside))
-
-        // A pill's touch area is taller than it is drawn: its own room is part of the gap.
-        val touch = if (touches) PillTouch.roundToPx() else 0
-        val top = maxOf(icon.height, words.height)
-        val tail = if (under) UnderGap.roundToPx() - touch + requireNotNull(end).height - touch else 0
-        val height = maxOf(top + tail, if (under) 0 else end?.height ?: 0, chevron?.height ?: 0, constraints.minHeight)
-        val lead = if (under) top else height
-        layout(constraints.maxWidth, height) {
-            icon.placeRelative(0, (lead - icon.height) / 2)
-            words.placeRelative(start, (lead - words.height) / 2)
-            chevron?.placeRelative(constraints.maxWidth - chevron.width, (height - chevron.height) / 2)
-            if (end != null) {
-                if (under) {
-                    end.placeRelative(start, top + UnderGap.roundToPx() - touch)
-                } else {
-                    end.placeRelative(constraints.maxWidth - chevronRoom - end.width, (height - end.height) / 2)
-                }
-            }
-        }
-    }
-}
-
-private val ChevronGap = 4.dp
-private val UnderGap = 10.dp
-
-/** A row's pill is drawn 34 and touched 48: this much of it, above and below, is not drawn. */
-private val PillTouch = 7.dp
-
-/** The gutters and padding round a row, so [ROOMY] can be read as the whole screen's. */
-private const val ROW_SIDES = 56f
 
 // ------------------------------------------------------------------ previews
 

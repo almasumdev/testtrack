@@ -153,14 +153,10 @@ private fun ColumnScope.CrewSeatList(
                             onClick = { onPick(row.app) },
                         )
                     }
-                }
-                if (blocked.isNotEmpty()) {
-                    AppGroupLabel(tr(R.string.seat_sheet_blocked))
-                    Column(verticalArrangement = Arrangement.spacedBy(AppRowGap)) {
-                        blocked.forEach { row ->
-                            val block = row.block ?: return@forEach
-                            SeatAppTile(app = row.app, line = block.line, mark = block.mark, blocked = true)
-                        }
+                    if (blocked.isNotEmpty()) AppGroupLabel(tr(R.string.seat_sheet_blocked))
+                    blocked.forEach { row ->
+                        val block = row.block ?: return@forEach
+                        SeatAppTile(app = row.app, line = block.line, mark = block.mark, blocked = true)
                     }
                 }
             }

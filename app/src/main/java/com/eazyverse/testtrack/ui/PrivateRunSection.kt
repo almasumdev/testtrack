@@ -57,12 +57,9 @@ internal fun rememberPrivateRun(
 ): PrivateRunSection {
     val context = LocalContext.current
     val membership = rememberMembership()
+    val tests = privates.mine.orEmpty().filter { it.state != PrivateState.INVITED }
     return PrivateRunSection(
-        tests =
-            privates.mine
-                .orEmpty()
-                .filter { it.state != PrivateState.INVITED }
-                .sortedBy { it.place },
+        tests = tests.inOrder(privateTestOrder(rememberKeptOrder(), tests)) { it.id },
         isInstalled = { vm.isInstalled(context, it) },
         onOpen = { test -> vm.openApp(context, test.asCrewApp()) },
         onInstall = { test ->
@@ -93,8 +90,11 @@ internal fun LazyListScope.privateTesting(section: PrivateRunSection) {
     }
 }
 
-/** Still to open first, then one that starts at midnight, one opened already, and last one that ended. */
-private val PrivateTest.place: Int
+/**
+ * Still to open first, then one that starts at midnight, one opened already, and last one that ended.
+ * Read when the tab is entered, see [KeptOrder].
+ */
+internal val PrivateTest.place: Int
     get() =
         when {
             state == PrivateState.ENDED -> 3

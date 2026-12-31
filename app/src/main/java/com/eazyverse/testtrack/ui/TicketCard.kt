@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -31,6 +30,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -75,20 +75,7 @@ internal fun TicketCard(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (noteIcon != null) {
-                Icon(noteIcon, null, Modifier.size(12.dp), tint = noteTone)
-                Spacer(Modifier.width(4.dp))
-            }
-            Text(
-                note,
-                style = AppRowNote,
-                fontWeight = noteWeight,
-                color = noteTone,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+        AppRowNoteLine(AnnotatedString(note), noteIcon, noteTone, AppRowNote.copy(fontWeight = noteWeight), maxLines = 3)
     }
 }
 

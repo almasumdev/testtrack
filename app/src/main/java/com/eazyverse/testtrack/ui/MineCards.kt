@@ -85,7 +85,7 @@ internal fun MineCard(
                 review.shownAppName.isolated(),
                 style = MineName,
                 color = if (unpaid) t.text3 else t.text,
-                maxLines = 1,
+                maxLines = bigTextLines(),
                 overflow = TextOverflow.Ellipsis,
             )
             when (review.state) {
@@ -115,6 +115,10 @@ internal fun MineCard(
     }
 }
 
+/** One line, so the three of them stay the icon's height, and two once the text is big. */
+@Composable
+private fun bigTextLines(): Int = if (LocalDensity.current.fontScale >= 1.3f) 2 else 1
+
 /** The second line: an optional 12dp icon and one line of text, two at big text, that then gives way with an ellipsis. */
 @Composable
 private fun MineLine2(
@@ -129,8 +133,7 @@ private fun MineLine2(
             Icon(icon, null, Modifier.size(12.dp), tint = iconTone)
             Spacer(Modifier.width(5.dp))
         }
-        val lines = if (LocalDensity.current.fontScale >= 1.3f) 2 else 1
-        Text(text, style = style, color = tone, maxLines = lines, overflow = TextOverflow.Ellipsis)
+        Text(text, style = style, color = tone, maxLines = bigTextLines(), overflow = TextOverflow.Ellipsis)
     }
 }
 

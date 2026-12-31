@@ -117,6 +117,7 @@ private fun PhoneAppTile(
         onClick = onClick,
         opens = false,
         lit = chosen,
+        selected = chosen,
     )
 }
 

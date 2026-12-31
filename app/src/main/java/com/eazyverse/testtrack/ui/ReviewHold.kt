@@ -183,6 +183,7 @@ internal fun HoldCapDialog(
                     app.post.icon,
                     note = AnnotatedString(tr(R.string.review_holdcap_install_by, phoneClock(app.until))),
                     onClick = { onOpen(app) },
+                    ground = Tt.colors.sheet,
                 )
             }
         }
