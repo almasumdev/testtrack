@@ -24,6 +24,8 @@ internal fun RunHero(
     /** How many apps still to install lock Open all, see [openAllBlockers]. */
     locking: Int,
     actions: CrewActions,
+    /** The app ids in the order the list below shows them, which Open all follows. */
+    order: List<String> = emptyList(),
 ) {
     val done = owed.isEmpty()
     val last = crew.day >= crew.runDays
@@ -107,7 +109,7 @@ internal fun RunHero(
                 else -> trn(R.plurals.run_hero_open_on_phone, here.size)
             },
         actionEnabled = locking == 0,
-        onAction = { actions.onOpenAll(crew.id) },
+        onAction = { actions.onOpenAllInOrder(crew.id, order) },
     )
 }
 

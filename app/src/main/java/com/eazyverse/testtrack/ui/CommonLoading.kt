@@ -26,7 +26,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -104,33 +103,6 @@ const val SKELETON_ROWS = 10
 private val Titles = listOf(118, 92, 140, 104, 126, 86, 132)
 
 private fun title(i: Int) = Titles[i % Titles.size].dp
-
-/**
- * An [AppHead] on its way: the icon's square, the name and the line under it. [name] and [sub] are
- * the two bars' widths.
- */
-@Composable
-fun AppHeadSkeleton(
-    modifier: Modifier = Modifier,
-    name: Dp = 140.dp,
-    sub: Dp = 80.dp,
-    /** The icon's size: [AppHead]'s, grown with the font, unless given. */
-    icon: Dp = AppTileIcon * LocalDensity.current.fontScale.coerceAtLeast(1f),
-    corner: Dp = icon * 0.3f,
-    nameHeight: Dp = 15.dp,
-    /** Between the two bars. */
-    gap: Dp = 7.dp,
-) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Skeleton(width = icon, height = icon, corner = corner)
-        Spacer(Modifier.width(12.dp))
-        Column {
-            Skeleton(width = name, height = nameHeight)
-            Spacer(Modifier.height(gap))
-            Skeleton(width = sub, height = 11.dp)
-        }
-    }
-}
 
 /**
  * A [SectionHeading] on its way: a bar [width] wide, and at the far end an [end] bar as tall as

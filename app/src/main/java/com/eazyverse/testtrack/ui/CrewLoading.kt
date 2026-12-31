@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -144,7 +143,18 @@ private fun CrewRowsLoading(what: String) {
         userScrollEnabled = false,
     ) {
         items(SKELETON_ROWS) { index ->
-            Box(Modifier.padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) { CrewRowLoading(index) }
+            Box(
+                Modifier.padding(
+                    start = Gutter,
+                    end = Gutter,
+                    top = if (index > 0) AppRowGap else 0.dp,
+                ),
+            ) {
+                AppRowLoading(
+                    name = if (index % 2 == 0) 110.dp else 88.dp,
+                    note = if (index % 2 == 0) 150.dp else 176.dp,
+                )
+            }
         }
     }
 }
@@ -184,38 +194,15 @@ private fun CrewCardSkeleton() {
     }
 }
 
-/** One crew row in a list: its mark, its name and its line, and the chevron's place. */
-@Composable
-private fun CrewRowLoading(index: Int) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 76.dp)
-            .tileFrame()
-            .padding(start = 12.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Skeleton(width = 52.dp, height = 52.dp, corner = 16.dp)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Skeleton(width = if (index % 2 == 0) 110.dp else 88.dp, height = 14.dp)
-            Spacer(Modifier.height(7.dp))
-            Skeleton(width = if (index % 2 == 0) 150.dp else 176.dp, height = 11.dp)
-        }
-    }
-}
-
 /** A new crew's seats, eight to a row like [SeatCountTiles]. An older crew's fifteen are two rows too, so nothing moves. */
 @Composable
 private fun SkeletonSeats() {
-    val perRow = 8
-    val gap = 5.dp
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val side = (maxWidth - gap * (perRow - 1)) / perRow
-        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
-            (0 until CrewRules.SEATS).chunked(perRow).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                    row.forEach { Skeleton(width = side, height = side, corner = 9.dp) }
+        val side = (maxWidth - SeatGap * (SEATS_IN_ROW - 1)) / SEATS_IN_ROW
+        Column(verticalArrangement = Arrangement.spacedBy(SeatGap)) {
+            (0 until CrewRules.SEATS).chunked(SEATS_IN_ROW).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(SeatGap)) {
+                    row.forEach { Skeleton(width = side, height = side, corner = appIconCorner(side)) }
                 }
             }
         }

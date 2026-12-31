@@ -178,4 +178,12 @@ class OpenAllTest {
         val b = crew(listOf(app("old")), seats = listOf(seat(id = "mineB")), id = "b")
         assertEquals(listOf("ok", "old", "mineA", "mineB"), openAllRoundOf(listOf(a, b), ::hereCopy).map { it.id })
     }
+
+    @Test
+    fun `a round goes down the list as its page shows it, the reader's own app still last`() {
+        val crew = crew(listOf(app("ok"), app("old")))
+        val round = openAllRoundOf(listOf(crew), ::hereCopy, order = listOf("old", "gone", "ok"))
+        assertEquals(listOf("old", "ok"), round.filter { !it.own }.map { it.id })
+        assertEquals(round.filter { it.own }, round.drop(2))
+    }
 }

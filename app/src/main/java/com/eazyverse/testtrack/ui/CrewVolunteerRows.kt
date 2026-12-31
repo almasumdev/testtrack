@@ -1,8 +1,6 @@
 package com.eazyverse.testtrack.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -13,13 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -36,7 +32,6 @@ import com.composables.icons.lucide.Ticket
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.crewShown
-import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -107,6 +102,11 @@ internal fun VolunteerSpotRow(
     onOpen: (VolunteerSpot) -> Unit,
 ) {
     val mine = spot.state == SpotState.VOLUNTEERING
+    // At big text the pill goes under the line, or it leaves no room for what the spot pays.
+    val largeText = LocalDensity.current.fontScale > 1.3f
+    val volunteer: @Composable (Modifier) -> Unit = {
+        RowPill(tr(R.string.lobby_vol_button), PillKind.SOFT, modifier = it, leading = Lucide.HandHeart) { onVolunteer(spot) }
+    }
     CrewCard(
         padding = PaddingValues(16.dp),
         onClick = if (mine) ({ onOpen(spot) }) else null,
@@ -132,15 +132,16 @@ internal fun VolunteerSpotRow(
                 style = TextStyles.NoteLine,
                 color = Tt.colors.text3,
                 textAlign = TextAlign.End,
-                maxLines = labelLines(1),
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             if (mine) {
                 Icon(Lucide.ChevronRight.mirrored(), null, Modifier.size(18.dp), tint = Tt.colors.text4)
-            } else {
-                RowPill(tr(R.string.lobby_vol_button), PillKind.SOFT, leading = Lucide.HandHeart) { onVolunteer(spot) }
+            } else if (!largeText) {
+                volunteer(Modifier)
             }
         }
+        if (!mine && largeText) volunteer(Modifier.align(Alignment.End))
     }
 }
 
@@ -150,11 +151,7 @@ internal fun SpotIcons(icons: List<String>) {
     CrewAppIconStrip(icons.size, trn(R.plurals.common_apps, icons.size)) { side ->
         icons.forEachIndexed { i, icon ->
             key(i) {
-                if (icon.isBlank()) {
-                    Box(Modifier.size(side).clip(RoundedCornerShape(side * 0.3f)).background(Tt.colors.tile))
-                } else {
-                    AppMark("", "", icon, size = side)
-                }
+                AppMark("", "", icon, size = side)
             }
         }
     }

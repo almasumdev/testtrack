@@ -110,3 +110,19 @@ ui/RequestNote.kt | Sign in as test@example.com / budget-demo | made-up data for
 ui/RequestNote.kt | For testers, 360dp | a preview's name, only the IDE shows it
 ui/RequestNote.kt | For testers, font 1.5, none left | a preview's name, only the IDE shows it
 ui/RequestNote.kt | For testers, dark | a preview's name, only the IDE shows it
+ui/AppRow.kt | by Nadia Karim | made-up data for the Android Studio previews
+ui/AppRow.kt | Pocket Recipes | made-up data for the Android Studio previews
+ui/AppRow.kt | Install | made-up data for the Android Studio previews
+ui/AppRow.kt | Neighbourhood Recycling and Bin Day | made-up data for the Android Studio previews
+ui/AppRow.kt | Habit Garden | made-up data for the Android Studio previews
+ui/AppRow.kt | Checking the install | made-up data for the Android Studio previews
+ui/AppRow.kt | Lift Log | made-up data for the Android Studio previews
+ui/AppRow.kt | Not from Google Play | made-up data for the Android Studio previews
+ui/AppRow.kt | Steps Daily | made-up data for the Android Studio previews
+ui/AppRow.kt | Installed | made-up data for the Android Studio previews
+ui/AppRow.kt | Quiet Timer | made-up data for the Android Studio previews
+ui/AppRow.kt | Removed | made-up data for the Android Studio previews
+ui/AppRow.kt | Chess Clock | made-up data for the Android Studio previews
+ui/AppRow.kt | App rows, 360dp | a preview's name, only the IDE shows it
+ui/AppRow.kt | App rows, font 1.5 | a preview's name, only the IDE shows it
+ui/AppRow.kt | App rows, dark | a preview's name, only the IDE shows it

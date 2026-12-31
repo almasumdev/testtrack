@@ -8,7 +8,6 @@ import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
-import androidx.core.graphics.drawable.toBitmap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -92,7 +91,7 @@ object InstalledApps {
     fun iconStamp(pkg: String): Int = iconStamps[pkg] ?: 0
 
     /**
-     * The launcher icon drawn into a [px] square, or null when the app is not on the phone or its
+     * The launcher icon drawn into a [px] square, never cut to the phone's own mask, or null when the app is not on the phone or its
      * icon cannot be drawn. Blocking: call it off the main thread.
      *
      * A drawable is asked for afresh each time rather than kept: a shared one is mutated by
@@ -103,7 +102,7 @@ object InstalledApps {
         context: Context,
         pkg: String,
         px: Int,
-    ): Bitmap? = runCatching { context.packageManager.getApplicationIcon(pkg).toBitmap(px, px) }.getOrNull()
+    ): Bitmap? = runCatching { context.packageManager.getApplicationIcon(pkg).toSquareBitmap(px) }.getOrNull()
 
     /**
      * The last known answer, for the UI: it never waits on a full read. A package never seen before

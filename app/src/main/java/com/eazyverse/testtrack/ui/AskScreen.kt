@@ -219,7 +219,7 @@ private fun AskPageSkeleton(modifier: Modifier = Modifier) {
     val loading = tr(R.string.circle_ask_loading)
     Box(modifier.clipToBounds().semantics { contentDescription = loading }) {
         Column(Modifier.fillMaxWidth().wrapContentHeight(Alignment.Top, unbounded = true)) {
-            AppHeadSkeleton(name = 170.dp, sub = 90.dp)
+            AppRowLoading(name = 170.dp, note = 90.dp, framed = false)
             Spacer(Modifier.height(18.dp))
             Skeleton(height = 12.dp)
             Spacer(Modifier.height(7.dp))

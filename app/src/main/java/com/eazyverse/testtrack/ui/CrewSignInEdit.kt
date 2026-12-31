@@ -91,7 +91,7 @@ internal fun SeatSignInSheet(
         onDismiss = onDismiss,
         skipHalf = true,
         fitMax = 0.92f,
-        leading = { AppMark(seat.packageName, seat.appName, seat.icon, size = 44.dp) },
+        leading = { AppMark(seat.packageName, seat.appName, seat.icon, size = AppIconSize.Head) },
     ) { close ->
         // From here rather than the save itself: a save can end after the phone was turned.
         LaunchedEffect(edit.saved) { if (edit.saved) close {} }

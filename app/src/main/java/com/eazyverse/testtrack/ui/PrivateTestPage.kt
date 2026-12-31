@@ -3,13 +3,11 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -24,8 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Calendar
 import com.composables.icons.lucide.CircleCheck
@@ -171,16 +167,7 @@ private fun PrivateTestDetails(test: PrivateTest) {
             .verticalScroll(rememberScrollState())
             .padding(start = Gutter, end = Gutter, top = 4.dp, bottom = 20.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            AppMark(test.packageName, test.appName, test.icon, size = 52.dp)
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(test.appName.isolated(), style = AppTileName, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (test.packageName.isNotBlank()) {
-                    Text(test.packageName.isolated(), style = tileStyle(12f, 14f, FontWeight.Normal), color = t.text3, maxLines = 1)
-                }
-            }
-        }
+        AppHead(test.packageName, test.appName, test.icon, live = null, sub = test.packageName.isolated())
         Spacer(Modifier.height(16.dp))
         CrewCard(padding = PaddingValues(16.dp)) {
             when {

@@ -258,6 +258,8 @@ class CrewActions(
     val onReport: (CrewSeat) -> Unit,
     val onLeave: (CrewSeat) -> Unit,
     val onTakeSeat: () -> Unit,
+    /** One crew's Open all from its own page, in the order the page shows its apps. */
+    val onOpenAllInOrder: (String, List<String>) -> Unit = { id, _ -> onOpenAll(id) },
     /** An answer for an app waiting on members. */
     val onVote: (CrewSeat, Boolean) -> Unit = { _, _ -> },
     /** Whether an app is on this phone, which decides whether its row offers Install or Open. */

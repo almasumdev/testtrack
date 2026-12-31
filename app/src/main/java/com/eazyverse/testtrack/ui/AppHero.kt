@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -44,7 +45,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
  */
 
 /** The icon's size in the hero; its box is 8dp wider, for the pencil on its corner. */
-internal val AppHeroIcon = 88.dp
+internal val AppHeroIcon = AppIconSize.Hero
 
 /**
  * The app, centred: its [icon] (drawn [AppHeroIcon] square), name, package and chips for where it
@@ -70,7 +71,7 @@ internal fun AppHero(
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(AppHeroIcon + 8.dp).then(if (onChangeIcon != null) Modifier.iconTap(onChangeIcon) else Modifier)) {
             // A new icon on its way: the icon's own shape, shimmering, and the pencil faded until it lands.
-            if (iconBusy) Skeleton(AppHeroIcon, AppHeroIcon, corner = AppHeroIcon * 0.3f) else icon()
+            if (iconBusy) Skeleton(AppHeroIcon, AppHeroIcon, corner = appIconCorner(AppHeroIcon)) else icon()
             if (onChangeIcon != null) EditBadge(Modifier.align(Alignment.BottomEnd).alpha(if (iconBusy) 0.45f else 1f))
         }
         Spacer(Modifier.height(12.dp))
@@ -83,7 +84,11 @@ internal fun AppHero(
             textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // At big text the chips go under each other rather than squeeze.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             StatusChip(
                 if (live) tr(R.string.apps_live) else tr(R.string.apps_closed_test),
                 Tone.QUIET,

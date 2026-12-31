@@ -18,79 +18,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.SubcomposeAsyncImage
-import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.ui.theme.Tt
 import androidx.compose.foundation.Image as ComposeImage
 
 // ---- marks -------------------------------------------------------------------------------
-
-/**
- * A launcher icon, or a lettered tile when the app is not installed.
- *
- * This is the single biggest thing separating a list of apps from a list of strings, and it costs
- * nothing: the launcher `<queries>` filter is already declared for the install streak, and an app
- * with a launcher icon to draw is by definition one that filter can see.
- */
-@Composable
-fun AppIcon(
-    pkg: String,
-    label: String,
-    size: Dp = 44.dp,
-    /**
-     * Overrides the square. A row that sets its own height wants the icon to match whatever the
-     * text beside it came out at, and [size] is then only the corner radius it is rounded by.
-     */
-    modifier: Modifier = Modifier.size(size),
-    outline: Color = Color.Unspecified,
-    /** Drawn when the app is not on the phone; the grey lettered square when not given. */
-    fallback: (@Composable () -> Unit)? = null,
-) {
-    val context = LocalContext.current
-    // The revision is a key here too. An app that was absent has no icon, and without this the row
-    // stays a grey placeholder for the rest of the session after it is installed.
-    val revision = IconLoader.revision
-    // Drawn at the size it is shown, so a list of rows holds small pictures rather than the
-    // launcher's full-size ones.
-    val px = with(LocalDensity.current) { size.roundToPx() }.coerceAtLeast(1)
-    // Decoded and measured off the main thread: the lettered square stands in until it is ready,
-    // and one seen before comes straight from memory. What is showing stays until the new answer
-    // is in, so a redraw of the list never flashes every icon back to its letter.
-    var icon by remember(pkg) { mutableStateOf(IconLoader.cachedIcon(pkg, px)) }
-    LaunchedEffect(pkg, revision, px) {
-        icon = IconLoader.cachedIcon(pkg, px) ?: IconLoader.icon(context, pkg, px)
-    }
-    val shape = RoundedCornerShape(size * 0.3f)
-
-    val loaded = icon
-    if (loaded != null) {
-        // A launcher icon that is already round or shaped keeps its own edge; a full square gets ours.
-        // One with a wide transparent border was cut down to its artwork so it fills the slot.
-        val fit = loaded.fit
-        ComposeImage(
-            bitmap = loaded.image,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = modifier.appIconOutline(outline, fit.contour).then(if (fit.fullSquare) Modifier.clip(shape) else Modifier),
-        )
-    } else if (fallback != null) {
-        fallback()
-    } else {
-        Box(
-            modifier.appIconOutline(outline).clip(shape).background(Status.neutralSoft),
-            contentAlignment = Alignment.Center,
-        ) {
-            AppInitial(label, size, Tt.colors.text2)
-        }
-    }
-}
 
 /**
  * The first letter of a name, capitalised, for a face or a tile with no picture: [fallback] when
@@ -213,7 +151,7 @@ fun ActionChip(
             style = MaterialTheme.typography.labelSmall.copy(fontSize = 14.sp),
             fontWeight = FontWeight.SemiBold,
             color = tone,
-            maxLines = labelLines(1),
+            textAlign = TextAlign.Center,
         )
     }
 }

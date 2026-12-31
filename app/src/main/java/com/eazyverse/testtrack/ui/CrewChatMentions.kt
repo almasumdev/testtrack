@@ -84,9 +84,9 @@ private fun MentionRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (option.app) {
-            AppMark(person.packageName, person.appName, person.appIcon, size = 30.dp)
+            AppMark(person.packageName, person.appName, person.appIcon, size = AppIconSize.Line)
         } else {
-            Avatar(person.photo, initialOf(person.name), size = 30.dp)
+            Avatar(person.photo, initialOf(person.name), size = AppIconSize.Line)
         }
         Spacer(Modifier.width(12.dp))
         Text(

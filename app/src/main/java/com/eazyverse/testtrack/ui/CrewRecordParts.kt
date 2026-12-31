@@ -32,9 +32,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -42,7 +42,6 @@ import com.composables.icons.lucide.ArrowLeftRight
 import com.composables.icons.lucide.Ban
 import com.composables.icons.lucide.CalendarCheck
 import com.composables.icons.lucide.Check
-import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Flag
@@ -176,35 +175,14 @@ internal fun CrewRecord.ran() = outcome == RecordOutcome.FINISHED || outcome == 
 internal fun YourAppRow(
     record: CrewRecord,
     onOpen: (() -> Unit)?,
-) {
-    CrewCard(padding = PaddingValues(horizontal = 16.dp, vertical = 14.dp), onClick = onOpen) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            AppMark(record.packageName, record.appName, record.appIcon, size = 40.dp, ownIcon = true)
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    record.appName,
-                    style = tileStyle(15f, 19f, FontWeight.SemiBold),
-                    color = Tt.colors.text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    yourAppLine(record),
-                    style = tileStyle(13f, 17f, FontWeight.Normal),
-                    color = Tt.colors.text3,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            if (onOpen != null) {
-                Spacer(Modifier.width(8.dp))
-                Icon(Lucide.ChevronRight.mirrored(), null, Modifier.size(18.dp), tint = Tt.colors.text4)
-            }
-        }
-    }
-}
+) = AppRow(
+    record.appName,
+    record.packageName,
+    record.appIcon,
+    note = AnnotatedString(yourAppLine(record)),
+    onClick = onOpen,
+    ownIcon = true,
+)
 
 /**
  * The reader's nights: a chip saying how they went, a square per night with its number under it,
@@ -426,17 +404,7 @@ internal fun RecordPageLoading() {
             Skeleton(width = 140.dp, height = 24.dp, corner = 12.dp)
         }
         SkeletonHead(80.dp)
-        CrewCard(padding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Skeleton(width = 40.dp, height = 40.dp, corner = 12.dp)
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Skeleton(width = 200.dp, height = 15.dp)
-                    Spacer(Modifier.height(6.dp))
-                    Skeleton(width = 140.dp, height = 12.dp)
-                }
-            }
-        }
+        AppRowLoading()
         SkeletonHead(90.dp)
         CrewCard(padding = PaddingValues(14.dp)) {
             Skeleton(width = 120.dp, height = 24.dp, corner = 12.dp)

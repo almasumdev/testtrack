@@ -133,12 +133,14 @@ fun openAllIn(
  * has something to open, last, so they do not forget to open it. Only an app of theirs that is in
  * the run, in a running crew and on this phone; one that is not here is left out without a word.
  * It is marked [CrewApp.own]: only opened, with no timer and nothing sent for it.
- * Another tester's app goes in only once its copy is known to be from Play.
+ * Another tester's app goes in only once its copy is known to be from Play. [order] is the app ids as the
+ * page that asked shows them; empty keeps each crew's own order.
  */
 fun openAllRoundOf(
     crews: List<Crew>,
     copy: (String) -> HereCopy,
     sendingTonight: (CrewApp) -> Boolean = { false },
+    order: List<String> = emptyList(),
 ): List<CrewApp> {
     val theirs =
         crews
@@ -152,7 +154,7 @@ fun openAllRoundOf(
             CrewApp(seat.id, seat.appName, seat.packageName, seat.owner, crew.name, day = crew.day, notes = seat.notes, own = true)
                 .copy(ownerKey = seat.ownerKey)
         }
-    return theirs.flatMap { it.second } + own.distinctBy { it.id }
+    return theirs.flatMap { it.second }.inOrder(order) { it.id } + own.distinctBy { it.id }
 }
 
 /**

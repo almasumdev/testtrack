@@ -99,22 +99,7 @@ internal fun TwoChoice(
  */
 @Composable
 internal fun AskAppHead(app: AppEntry) {
-    val t = Tt.colors
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        SourcedAppMark(app.pkg, app.name, app.icon, app.live, ownIcon = true)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(app.name.isolated(), style = AppTileName, color = t.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Spacer(Modifier.height(2.dp))
-            Text(
-                app.developer.ifBlank { app.pkg }.isolated(),
-                style = TextStyles.DeveloperStyle,
-                color = t.text3,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
+    AppHead(app.pkg, app.name, app.icon, app.live, app.developer.ifBlank { app.pkg }.isolated(), ownIcon = true)
 }
 
 /**

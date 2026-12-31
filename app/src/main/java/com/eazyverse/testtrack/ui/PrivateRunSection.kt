@@ -1,23 +1,17 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Calendar
 import com.composables.icons.lucide.CircleCheck
@@ -28,7 +22,6 @@ import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.PrivateState
@@ -64,8 +57,9 @@ internal fun rememberPrivateRun(
 ): PrivateRunSection {
     val context = LocalContext.current
     val membership = rememberMembership()
+    val tests = privates.mine.orEmpty().filter { it.state != PrivateState.INVITED }
     return PrivateRunSection(
-        tests = privates.mine.orEmpty().filter { it.state != PrivateState.INVITED },
+        tests = tests.inOrder(privateTestOrder(rememberKeptOrder(), tests)) { it.id },
         isInstalled = { vm.isInstalled(context, it) },
         onOpen = { test -> vm.openApp(context, test.asCrewApp()) },
         onInstall = { test ->
@@ -95,6 +89,19 @@ internal fun LazyListScope.privateTesting(section: PrivateRunSection) {
         )
     }
 }
+
+/**
+ * Still to open first, then one that starts at midnight, one opened already, and last one that ended.
+ * Read when the tab is entered, see [KeptOrder].
+ */
+internal val PrivateTest.place: Int
+    get() =
+        when {
+            state == PrivateState.ENDED -> 3
+            day < 1 || day < firstNight -> 1
+            openedToday -> 2
+            else -> 0
+        }
 
 /** Where a private test stands tonight, said on its tile's band, with the one thing to do. */
 internal data class PrivateBand(
@@ -134,21 +141,16 @@ internal fun PrivateTestTile(
     section: PrivateRunSection,
 ) {
     val band = privateBandOf(test, section.isInstalled(test.packageName))
-    CrewCard(padding = PaddingValues(14.dp), onClick = { section.onPage(test) }) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            AppMark(test.packageName, test.appName, test.icon, size = 44.dp)
-            Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
-                Text(test.appName.isolated(), style = AppTileName, color = Tt.colors.text, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(
-                    tr(R.string.lobby_tile_for_owner, test.ownerName),
-                    style = tileStyle(12f, 14f, FontWeight.Normal),
-                    color = Tt.colors.text3,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
+    CrewCard(padding = PaddingValues(AppRowPadding), onClick = { section.onPage(test) }) {
+        AppRow(
+            test.appName,
+            test.packageName,
+            test.icon,
+            note = AnnotatedString(tr(R.string.lobby_tile_for_owner, test.ownerName)),
+            // The tile is the tap; the row in it only shows where that goes.
+            opens = true,
+            framed = false,
+        )
         Spacer(Modifier.height(10.dp))
         StatusLine(
             band.icon,
