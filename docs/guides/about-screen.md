@@ -15,7 +15,9 @@ Privacy opens TestTrack's own policy, not the studio's, because this app has acc
 Community links on About use the real brand logos in brand colours on neutral tiles.
 
 - This replaces the shared guide's "one outline icon set, one colour" rule for these links only. Every other mark on the page (envelope, globe on `eazyverse.com`, chevron, stars) stays as the shared guide says.
-- The links sit in one block, "Join the community", set as the rating above it is: a centred heading in the same style (17, bold), one line (14 on 20), then the grid. Four across, a short last row centred, never a lone tile pushed to the left. Large text takes fewer across, so no word of a name is ever broken or cut.
+- The links sit in one block, "Join the community", set as the rating above it is: a centred heading in the same style (17, bold), one line (14 on 20), then the grid. Four across, a short last row centred, never a lone tile pushed to the left. Large text takes fewer across, so no word of a name is ever broken or cut, and four links then go two and two.
+- The four links are WhatsApp, Telegram, Facebook and GitHub, in that order. The names are the brands' own, one word, the same in every language.
+- WhatsApp, Telegram and Facebook open `https://eazyverse.com/testtrack/community/<place>`, and our website sends people on. A place's own invite never goes in the app, so a place can move without an app update.
 - Each link is a 56dp tile with 16dp corners, filled with the neutral surface (`sheet`) inside a 1dp `cardLine` edge, the logo at 28dp in the middle, and its name under it (12.5 on 16, semibold, `text2`, as many lines as it needs).
 - Logos are copied from the brands' own marks (simple-icons paths) as vector drawables, never redrawn or recoloured: WhatsApp green `#25D366`, Telegram blue `#26A5E4` with its white plane, YouTube red `#FF0000` with its white play mark, Facebook blue `#0866FF` with its white f.
 - GitHub's mark is one colour by its own rules: near-black in light, white in dark. It is the only logo tinted at runtime, with the page's text ink.

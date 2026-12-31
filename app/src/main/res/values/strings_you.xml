@@ -226,10 +226,8 @@
     <!-- About page: the community block. -->
     <string name="you_community_title">Join the community</string>
     <!-- Names under the icons of a grid, four across: short. -->
-    <string name="you_community_whatsapp_group">WhatsApp group</string>
     <string name="you_community_whatsapp_channel">WhatsApp channel</string>
     <string name="you_community_website">Website</string>
-    <string name="you_community_facebook_group">Facebook group</string>
     <!-- The line above the links, naming what people can do at the ones shown. -->
     <string name="you_community_line_ask_code">Ask other members or read the code.</string>
 

@@ -24,18 +24,20 @@ internal const val APP_PRIVACY = "https://eazyverse.com/apps/testtrack/privacy"
 internal const val PORTFOLIO = "https://almasum.dev"
 internal const val SOURCE_REPO = "https://github.com/almasumdev/testtrack"
 
-/** The members' WhatsApp group: WhatsApp opens it where it is installed, the browser elsewhere. */
-internal const val WHATSAPP_GROUP = "https://chat.whatsapp.com/LsRjKR99BJRJBII3Oaz0OS"
-
 /*
- * The community links the About page shows. A blank one is left out of the grid, so each stays ""
- * until its address exists.
+ * The community's places, each an address on our own website that sends people on to the real one, so
+ * a place can move without an app update. Never put a place's own invite here. Until a place exists
+ * the website shows the page that lists them all.
  */
+private const val COMMUNITY_SITE = "$STUDIO_SITE/testtrack/community"
+internal const val COMMUNITY_WHATSAPP = "$COMMUNITY_SITE/whatsapp"
+internal const val COMMUNITY_TELEGRAM = "$COMMUNITY_SITE/telegram"
+internal const val COMMUNITY_FACEBOOK = "$COMMUNITY_SITE/facebook"
+
+// Links with no address yet. A blank one is left out of the About page's grid.
 internal const val WHATSAPP_CHANNEL = ""
-internal const val TELEGRAM_GROUP = ""
 internal const val APP_SITE = ""
 internal const val YOUTUBE = ""
-internal const val FACEBOOK_GROUP = ""
 
 /** Google Play, as Android names it. */
 internal const val PLAY_STORE = "com.android.vending"

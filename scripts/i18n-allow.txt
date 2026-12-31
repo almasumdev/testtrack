@@ -36,7 +36,9 @@ ui/AboutScreen.kt | A project, from TestTrack | the subject of a mail the studio
 ui/AboutScreen.kt | Light | a preview's name, only the IDE shows it
 ui/AboutScreen.kt | Dark | a preview's name, only the IDE shows it
 ui/AboutScreen.kt | Text 1.5 | a preview's name, only the IDE shows it
+ui/CommunityLinks.kt | WhatsApp | a brand name
 ui/CommunityLinks.kt | Telegram | a brand name
+ui/CommunityLinks.kt | Facebook | a brand name
 ui/CommunityLinks.kt | GitHub | a brand name
 ui/CommunityLinks.kt | YouTube | a brand name
 ui/InvitesPage.kt | tix | our own credit's name, the same in every language

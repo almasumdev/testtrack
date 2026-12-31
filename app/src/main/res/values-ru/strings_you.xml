@@ -163,10 +163,8 @@
 
     <!-- About page -->
     <string name="you_community_title">Присоединяйтесь</string>
-    <string name="you_community_whatsapp_group">Группа WhatsApp</string>
     <string name="you_community_whatsapp_channel">Канал WhatsApp</string>
     <string name="you_community_website">Сайт</string>
-    <string name="you_community_facebook_group">Группа Facebook</string>
     <string name="you_community_line_ask_code">Спросите участников или почитайте код.</string>
 
     <!-- Asking for a rating, and after a low star for feedback. -->

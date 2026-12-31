@@ -154,10 +154,8 @@
 
     <!-- About page: the community block. -->
     <string name="you_community_title">Topluluğa katıl</string>
-    <string name="you_community_whatsapp_group">WhatsApp grubu</string>
     <string name="you_community_whatsapp_channel">WhatsApp kanalı</string>
     <string name="you_community_website">Web sitesi</string>
-    <string name="you_community_facebook_group">Facebook grubu</string>
     <string name="you_community_line_ask_code">Diğer üyelere sor veya kodu incele.</string>
 
     <!-- Asking for a rating. -->

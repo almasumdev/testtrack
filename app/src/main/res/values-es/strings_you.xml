@@ -159,10 +159,8 @@
 
     <!-- Community. -->
     <string name="you_community_title">Únete a la comunidad</string>
-    <string name="you_community_whatsapp_group">Grupo de WhatsApp</string>
     <string name="you_community_whatsapp_channel">Canal de WhatsApp</string>
     <string name="you_community_website">Sitio web</string>
-    <string name="you_community_facebook_group">Grupo de Facebook</string>
     <string name="you_community_line_ask_code">Pregunta a otros miembros o lee el código.</string>
 
     <!-- Rating. -->

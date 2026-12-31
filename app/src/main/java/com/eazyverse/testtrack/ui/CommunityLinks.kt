@@ -28,15 +28,8 @@ enum class CommunityUse { ASK, NEWS, VISIT, CODE, VIDEOS }
 
 // Each link is made when asked for, so its words are the current language's.
 
-private val whatsappGroupLink
-    get() =
-        CommunityLink(
-            R.drawable.ic_brand_whatsapp,
-            null,
-            tr(R.string.you_community_whatsapp_group),
-            WHATSAPP_GROUP,
-            CommunityUse.ASK,
-        )
+private val whatsappLink
+    get() = CommunityLink(R.drawable.ic_brand_whatsapp, null, "WhatsApp", COMMUNITY_WHATSAPP, CommunityUse.ASK)
 private val whatsappChannelLink
     get() =
         CommunityLink(
@@ -47,7 +40,9 @@ private val whatsappChannelLink
             CommunityUse.NEWS,
         )
 private val telegramLink
-    get() = CommunityLink(R.drawable.ic_brand_telegram, null, "Telegram", TELEGRAM_GROUP, CommunityUse.ASK)
+    get() = CommunityLink(R.drawable.ic_brand_telegram, null, "Telegram", COMMUNITY_TELEGRAM, CommunityUse.ASK)
+private val facebookLink
+    get() = CommunityLink(R.drawable.ic_brand_facebook, null, "Facebook", COMMUNITY_FACEBOOK, CommunityUse.ASK)
 private val websiteLink
     get() =
         CommunityLink(
@@ -77,23 +72,11 @@ private val youtubeLink
             CommunityUse.VIDEOS,
         )
 
-/** Defined, but not in [COMMUNITY] yet. */
-@Suppress("ktlint:standard:property-naming")
-internal val FACEBOOK_LINK: CommunityLink
-    get() =
-        CommunityLink(
-            R.drawable.ic_brand_facebook,
-            null,
-            tr(R.string.you_community_facebook_group),
-            FACEBOOK_GROUP,
-            CommunityUse.ASK,
-        )
-
 /** The grid's links, in order. A link with no address yet is left out. */
 @Suppress("ktlint:standard:property-naming")
 internal val COMMUNITY: List<CommunityLink>
     get() =
-        listOf(whatsappGroupLink, whatsappChannelLink, telegramLink, websiteLink, githubLink, youtubeLink)
+        listOf(whatsappLink, whatsappChannelLink, telegramLink, facebookLink, websiteLink, githubLink, youtubeLink)
             .filter { it.url.isNotBlank() }
 
 /**

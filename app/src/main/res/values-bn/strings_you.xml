@@ -154,10 +154,8 @@
 
     <!-- Community block. -->
     <string name="you_community_title">কমিউনিটিতে জয়েন করুন</string>
-    <string name="you_community_whatsapp_group">WhatsApp গ্রুপ</string>
     <string name="you_community_whatsapp_channel">WhatsApp চ্যানেল</string>
     <string name="you_community_website">ওয়েবসাইট</string>
-    <string name="you_community_facebook_group">Facebook গ্রুপ</string>
     <string name="you_community_line_ask_code">অন্য মেম্বারদের জিজ্ঞেস করুন বা কোড দেখুন।</string>
 
     <!-- Asking for a rating. -->

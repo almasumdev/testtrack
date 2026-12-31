@@ -157,10 +157,8 @@
 
     <!-- About page: the community block. -->
     <string name="you_community_title">Rejoignez la communauté</string>
-    <string name="you_community_whatsapp_group">Groupe WhatsApp</string>
     <string name="you_community_whatsapp_channel">Chaîne WhatsApp</string>
     <string name="you_community_website">Site web</string>
-    <string name="you_community_facebook_group">Groupe Facebook</string>
     <string name="you_community_line_ask_code">Posez vos questions aux membres ou lisez le code.</string>
 
     <!-- Asking for a rating, and after a low star for feedback. -->

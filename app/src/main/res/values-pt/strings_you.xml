@@ -160,10 +160,8 @@
 
     <!-- Community block. -->
     <string name="you_community_title">Entre na comunidade</string>
-    <string name="you_community_whatsapp_group">Grupo do WhatsApp</string>
     <string name="you_community_whatsapp_channel">Canal do WhatsApp</string>
     <string name="you_community_website">Site</string>
-    <string name="you_community_facebook_group">Grupo do Facebook</string>
     <string name="you_community_line_ask_code">Tire dúvidas com outros membros ou leia o código.</string>
 
     <!-- Asking for a rating. -->

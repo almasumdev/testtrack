@@ -67,7 +67,8 @@ internal fun ColumnScope.CommunityBlock(links: List<CommunityLink>) {
 
 /**
  * The links, four across, a short last row centred. Large text takes fewer across, so the longest word
- * of a name still fits its cell whole; a wide window keeps the cells [WidestCell], together in the middle.
+ * of a name still fits its cell whole, and never a number that leaves one link alone on the last row
+ * (four links go two and two). A wide window keeps the cells [WidestCell], together in the middle.
  */
 @Composable
 private fun CommunityGrid(links: List<CommunityLink>) {
@@ -77,7 +78,7 @@ private fun CommunityGrid(links: List<CommunityLink>) {
     val word = with(LocalDensity.current) { measurer.widestWord(links.map { it.label }, style).toDp() }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         fun cell(across: Int): Dp = (maxWidth - CellGap * (across - 1)) / across
-        val across = (ACROSS downTo 2).firstOrNull { cell(it) >= word } ?: 1
+        val across = (ACROSS downTo 2).firstOrNull { cell(it) >= word && links.size % it != 1 } ?: 1
         val width = cell(across).coerceAtMost(max(WidestCell, word))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             links.chunked(across).forEach { row ->

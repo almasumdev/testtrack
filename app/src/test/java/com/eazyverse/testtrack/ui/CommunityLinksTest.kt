@@ -14,8 +14,21 @@ class CommunityLinksTest {
 
     @Test
     fun `only links with an address are shown`() {
-        assertEquals(listOf("WhatsApp group", "GitHub"), COMMUNITY.map { it.label })
+        assertEquals(listOf("WhatsApp", "Telegram", "Facebook", "GitHub"), COMMUNITY.map { it.label })
         assertTrue(COMMUNITY.none { it.url.isBlank() })
+    }
+
+    @Test
+    fun `every place opens through our own website, only the code is on GitHub`() {
+        assertEquals(
+            listOf(
+                "https://eazyverse.com/testtrack/community/whatsapp",
+                "https://eazyverse.com/testtrack/community/telegram",
+                "https://eazyverse.com/testtrack/community/facebook",
+                "https://github.com/almasumdev/testtrack",
+            ),
+            COMMUNITY.map { it.url },
+        )
     }
 
     @Test

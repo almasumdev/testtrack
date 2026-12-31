@@ -93,7 +93,9 @@ class AboutTest {
     fun every_link_goes_where_it_says() {
         open()
         listOf(
-            "WhatsApp group" to "https://chat.whatsapp.com/LsRjKR99BJRJBII3Oaz0OS",
+            "WhatsApp" to "https://eazyverse.com/testtrack/community/whatsapp",
+            "Telegram" to "https://eazyverse.com/testtrack/community/telegram",
+            "Facebook" to "https://eazyverse.com/testtrack/community/facebook",
             "GitHub" to "https://github.com/almasumdev/testtrack",
             "Nurullah Al-Masum" to "https://almasum.dev",
             "eazyverse.com" to "https://eazyverse.com",
@@ -113,7 +115,7 @@ class AboutTest {
     @Config(qualifiers = "w320dp-h640dp-port-xhdpi")
     fun a_community_link_is_a_whole_touch_target_at_large_text() {
         open(scale = 2f)
-        listOf("WhatsApp group", "GitHub").forEach {
+        listOf("WhatsApp", "Telegram", "Facebook", "GitHub").forEach {
             compose
                 .onNodeWithText(it)
                 .performScrollTo()

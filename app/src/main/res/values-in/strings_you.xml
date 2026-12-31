@@ -146,10 +146,8 @@
 
     <!-- About page: the community block. -->
     <string name="you_community_title">Gabung komunitas</string>
-    <string name="you_community_whatsapp_group">Grup WhatsApp</string>
     <string name="you_community_whatsapp_channel">Saluran WhatsApp</string>
     <string name="you_community_website">Website</string>
-    <string name="you_community_facebook_group">Grup Facebook</string>
     <string name="you_community_line_ask_code">Tanya anggota lain atau baca kodenya.</string>
 
     <!-- Asking for a rating, and after a low star for feedback. -->
