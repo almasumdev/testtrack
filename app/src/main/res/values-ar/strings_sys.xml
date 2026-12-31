@@ -119,8 +119,8 @@
     <!-- New testers group: the dialog that moves people to it. -->
     <string name="sys_move_mark">إجراء مطلوب</string>
     <string name="sys_move_title_join">انضم إلى مجموعة Google الجديدة</string>
-    <string name="sys_move_title_app">أضف المجموعة الجديدة إلى تطبيقك</string>
-    <string name="sys_move_title_apps">أضف المجموعة الجديدة إلى تطبيقاتك</string>
+    <string name="sys_move_title_app">أضف مجموعة Google الجديدة إلى تطبيقك</string>
+    <string name="sys_move_title_apps">أضف مجموعة Google الجديدة إلى تطبيقاتك</string>
     <string name="sys_move_sheet_why">تحتاج إلى مجموعة Google هذه لتطبيقات المجموعات الجديدة. انضم مرة واحدة لتتمكن من تثبيتها من Play.</string>
     <string name="sys_move_lead_soon">ستحتاج إليها لتثبيت تطبيقات المجموعات الجديدة.</string>
     <string name="sys_move_lead_now">لا يمكنك تثبيت تطبيقات المجموعات الجديدة حتى تنضم.</string>
@@ -133,17 +133,17 @@
         <item quantity="many">لا يمكنك أنت وتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة حتى تنفّذ الخطوتين.</item>
         <item quantity="other">لا يمكنك أنت وتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة حتى تنفّذ الخطوتين.</item>
     </plurals>
-    <string name="sys_move_lead_app">لا يمكن لتطبيق %1$s الانضمام إلى مجموعة جديدة أو طلب ملاحظات جديدة حتى تضيفها.</string>
+    <string name="sys_move_lead_app">لا يمكن لتطبيق %1$s الانضمام إلى مجموعة جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google.</string>
     <plurals name="sys_move_lead_apps">
-        <item quantity="zero">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
-        <item quantity="one">لا يمكن لتطبيقك الانضمام إلى مجموعة جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
-        <item quantity="two">لا يمكن لتطبيقيك الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
-        <item quantity="few">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
-        <item quantity="many">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
-        <item quantity="other">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
+        <item quantity="zero">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google.</item>
+        <item quantity="one">لا يمكن لتطبيقك الانضمام إلى مجموعة جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google.</item>
+        <item quantity="two">لا يمكن لتطبيقيك الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google.</item>
+        <item quantity="few">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google.</item>
+        <item quantity="many">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google.</item>
+        <item quantity="other">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google.</item>
     </plurals>
     <string name="sys_move_why">أصبح لدى TestTrack مجموعة Google خاصة به.</string>
-    <string name="sys_move_step_join">انضم إلى المجموعة الجديدة</string>
+    <string name="sys_move_step_join">انضم إلى مجموعة Google الجديدة</string>
     <string name="sys_move_step_join_note">استخدم حساب Google نفسه الذي تستخدمه في Google Play.</string>
     <string name="sys_move_step_app">أضفها إلى %1$s</string>
     <plurals name="sys_move_step_apps">
@@ -167,8 +167,8 @@
     </plurals>
     <string name="sys_move_todo">مطلوب</string>
     <string name="sys_move_done">تم</string>
-    <string name="sys_move_stay">ابقَ في مجموعة Google القديمة حتى تنتهي مجموعاتك الجارية. مغادرتها مبكرًا تعطّل الاختبارات الجارية.</string>
-    <string name="sys_move_join">انضم للمجموعة</string>
+    <string name="sys_move_stay">ابقَ عضوًا في مجموعة Google القديمة حتى تنتهي كل اختباراتك الجارية. مغادرة مجموعة Google هذه مبكرًا تُفسد تلك الاختبارات.</string>
+    <string name="sys_move_join">الانضمام الآن</string>
     <string name="sys_move_join_again">انضم مجددًا</string>
     <string name="sys_move_later">لاحقًا</string>
     <string name="sys_move_hide">عدم العرض مرة أخرى</string>
