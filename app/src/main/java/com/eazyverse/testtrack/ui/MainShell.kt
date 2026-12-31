@@ -424,8 +424,13 @@ fun MainShell(
         move,
         // The update screen is drawn in this window, over everything, and a dialog would stand on it.
         free =
-            updateTier != UpdateTier.BLOCKED && !restart.open && !restart.covered && !ratingAsk &&
-                asking == null && !pickingFeedback && !seating,
+            updateTier != UpdateTier.BLOCKED &&
+                !restart.open &&
+                !restart.covered &&
+                !ratingAsk &&
+                asking == null &&
+                !pickingFeedback &&
+                !seating,
         onOpenApp = onOpenApp,
     )
     if (pickingFeedback) {

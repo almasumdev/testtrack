@@ -2,9 +2,9 @@ package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatState
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
-import com.eazyverse.testtrack.net.FIRST_GROUP
 
 /*
  * Crews, in the shape the screen needs them.

@@ -5,7 +5,7 @@ import android.content.SharedPreferences
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.eazyverse.testtrack.net.FIRST_GROUP
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import kotlinx.coroutines.launch
 
 /**

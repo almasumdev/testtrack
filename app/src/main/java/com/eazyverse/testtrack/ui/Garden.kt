@@ -240,13 +240,12 @@ fun Modifier.tileFrame(
     fill: Color = Tt.colors.bg,
     role: Role? = null,
     line: Color = Tt.colors.cardLine,
-): Modifier {
-    return this
+): Modifier =
+    this
         .clip(shape)
         .background(fill)
         .border(1.dp, line, shape)
         .then(if (onClick != null) Modifier.clickable(role = role, onClick = onClick) else Modifier)
-}
 
 /**
  * One answer of a few side by side, such as the Ask page's Stars, Written and Detailed: a hairline

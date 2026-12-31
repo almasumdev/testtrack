@@ -29,12 +29,12 @@ import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Trash2
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
+import com.eazyverse.testtrack.viewmodel.GroupAddresses
 import com.eazyverse.testtrack.viewmodel.needsGroupMove
 import kotlinx.coroutines.launch
 
@@ -74,7 +74,7 @@ fun AppPage(
     val app = vm.byId(id) ?: leaving
     LaunchedEffect(id) {
         // A switch made since launch shows here, on the page that can act on it.
-        launch { TesterGroups.refresh() }
+        launch { GroupAddresses.refresh() }
         vm.clearActionError()
         if (app == null) vm.load(context)
     }

@@ -6,12 +6,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.eazyverse.testtrack.data.DebugOverrides
 import com.eazyverse.testtrack.data.GateResult
-import com.eazyverse.testtrack.data.GroupGate
-import com.eazyverse.testtrack.data.Session
-import com.eazyverse.testtrack.data.TesterGroups
-import com.eazyverse.testtrack.net.FIRST_GROUP
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
@@ -19,92 +15,6 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
-
-/**
- * What the testers group sheet shows. One value, so the sheet is one window whose inside changes.
- *
- * A failed check is its own face and never a [Join] or a [StillOut]: telling somebody who joined
- * an hour ago that they are not in the group is the answer most likely to make them give up.
- */
-sealed interface GroupUi {
-    /** Asking the server, in front of an action that needs the group. */
-    data object Checking : GroupUi
-
-    /** Not in the group (or not known yet): the way to join. [opened] once the group page was opened. */
-    data class Join(
-        val opened: Boolean,
-    ) : GroupUi
-
-    /** The way to join is still up and a check is running behind it. */
-    data object Rechecking : GroupUi
-
-    /** The server said yes. The sheet shows it for a moment, then closes. */
-    data object Joined : GroupUi
-
-    /** Checked again after a no, and the answer was still no. */
-    data object StillOut : GroupUi
-
-    /** The server could not be asked. [retrying] while another try is running. */
-    data class Failed(
-        val reason: String,
-        val retrying: Boolean = false,
-        /** A dropped connection, not a message the server sent. */
-        val offline: Boolean = false,
-    ) : GroupUi
-}
-
-/** What the view model needs from the outside: the account, the groups, the answer and where a yes is kept. */
-internal interface GroupPort {
-    val email: String?
-
-    /** The key of the group new people are asked to join. */
-    val current: String
-
-    /** The keys of every group that is not retired. */
-    val inUse: List<String>
-
-    fun member(group: String): Boolean
-
-    /** Ask the server which groups there are, so [current] and the addresses are up to date. */
-    suspend fun refresh()
-
-    /** The address of [group] is known, so the way to join can be shown at once. */
-    fun hasAddress(group: String): Boolean
-
-    /** [afterJoin]: this look follows the person acting on the join steps (not a gate, launch or quiet look). */
-    suspend fun check(
-        afterJoin: Boolean,
-        group: String,
-    ): GateResult
-
-    fun saveMember(
-        group: String,
-        value: Boolean,
-    )
-}
-
-/** The real thing. A yes reads as a no while the debug switch "Force not in testers group" is on. */
-internal object LivePort : GroupPort {
-    override val email: String? get() = Session.email
-    override val current: String get() = TesterGroups.current
-    override val inUse: List<String> get() = TesterGroups.inUse
-
-    override fun member(group: String): Boolean = Session.isGroupMember(group)
-
-    override suspend fun refresh() = TesterGroups.refresh()
-
-    override fun hasAddress(group: String): Boolean = TesterGroups.emailOf(group).isNotEmpty()
-
-    override suspend fun check(
-        afterJoin: Boolean,
-        group: String,
-    ): GateResult = DebugOverrides.group(GroupGate.check(afterJoin, group))
-
-    override fun saveMember(
-        group: String,
-        value: Boolean,
-    ) = Session.updateMember(group, value)
-}
 
 /** The Checking face stays at least this long, so a fast answer does not flash by unread. */
 internal const val CHECKING_HOLD_MS = 600L
@@ -184,10 +94,8 @@ class MembershipViewModel internal constructor(
     var handedBack by mutableStateOf<String?>(null)
         private set
 
-    /** The groups the server said this account is not on, this run. A no is never kept on the phone. */
-    private var out by mutableStateOf(emptySet<String>())
-    private var outFor by mutableStateOf<String?>(null)
-    private val outAt = HashMap<String, Long>()
+    /** What the server's answers have said, this run. */
+    private val answers = GroupAnswers(port, clock)
 
     /** Sheetless looks on their way, so two askers of the same thing share one. */
     private val looks = HashMap<String, Deferred<GateResult>>()
@@ -289,14 +197,11 @@ class MembershipViewModel internal constructor(
     /** This account is remembered to be on [group]. */
     fun isOn(group: String): Boolean = port.member(group)
 
-    /**
-     * The server said this account is not on [group], at [since] or later on the model's clock, and
-     * no yes has come since.
-     */
+    /** See [GroupAnswers.knownOut]. */
     fun knownOut(
         group: String,
         since: Long = Long.MIN_VALUE,
-    ): Boolean = group in out && sameAccount(outFor, port.email) && !port.member(group) && (outAt[group] ?: since) >= since
+    ): Boolean = answers.knownOut(group, since)
 
     /**
      * Ask the server about [group] with no sheet. A yes is remembered, and a no is known for this
@@ -309,9 +214,9 @@ class MembershipViewModel internal constructor(
         val who = port.email ?: return null
         val answer = fetch(who, group, afterJoin).await()
         if (!sameAccount(who, port.email)) return null
-        keepOthers(answer)
+        answers.keepOthers(answer)
         if (answer is GateResult.Member) port.saveMember(group, true)
-        note(group, answer)
+        answers.note(group, answer)
         return answer
     }
 
@@ -329,30 +234,13 @@ class MembershipViewModel internal constructor(
         return look
     }
 
-    /** Keep what an answer for the signed in account says about who is outside. */
-    private fun note(
-        asked: String,
-        answer: GateResult,
-    ) {
-        if (!sameAccount(outFor, port.email)) {
-            outFor = port.email
-            out = emptySet()
-        }
-        if (answer is GateResult.NotMember) outAt[asked] = clock()
-        when (answer) {
-            is GateResult.NotMember -> out = out - answer.others + asked
-            is GateResult.Member -> out = out - answer.others - asked
-            is GateResult.Failed -> Unit
-        }
-    }
-
     /**
      * The server refused something because the account is not on [group]: the remembered yes is
      * forgotten and the way to join is shown, unless a sheet is up already.
      */
     fun refused(group: String) {
         port.saveMember(group, false)
-        note(group, GateResult.NotMember(email))
+        answers.note(group, GateResult.NotMember(email))
         if (ui == null) startJoin(listOf(group))
     }
 
@@ -391,8 +279,7 @@ class MembershipViewModel internal constructor(
         jobs.forEach { it.cancel() }
         jobs.clear()
         handedBack = null
-        out = emptySet()
-        outFor = null
+        answers.clear()
         close()
     }
 
@@ -517,16 +404,6 @@ class MembershipViewModel internal constructor(
     /** Those of [groups] this account is not remembered to be on, each once. */
     private fun missing(groups: List<String>): List<String> = groups.map { it.ifBlank { FIRST_GROUP } }.distinct().filterNot(port::member)
 
-    private fun keepOthers(answer: GateResult) {
-        val others =
-            when (answer) {
-                is GateResult.Member -> answer.others
-                is GateResult.NotMember -> answer.others
-                is GateResult.Failed -> emptySet()
-            }
-        others.forEach { port.saveMember(it, true) }
-    }
-
     private fun open(
         first: GroupUi,
         groups: List<String>,
@@ -581,8 +458,8 @@ class MembershipViewModel internal constructor(
             if (live) close()
             return
         }
-        keepOthers(answer)
-        note(asked, answer)
+        answers.keepOthers(answer)
+        answers.note(asked, answer)
         if (!live) {
             // Closed or replaced meanwhile. A yes is still true; nothing is shown for it.
             if (answer is GateResult.Member) port.saveMember(asked, true)

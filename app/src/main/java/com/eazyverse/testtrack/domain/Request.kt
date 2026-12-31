@@ -1,7 +1,6 @@
 package com.eazyverse.testtrack.domain
 
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.net.FIRST_GROUP
 import java.time.Instant
 
 /*

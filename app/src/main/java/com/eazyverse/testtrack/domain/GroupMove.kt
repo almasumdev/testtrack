@@ -1,7 +1,5 @@
 package com.eazyverse.testtrack.domain
 
-import com.eazyverse.testtrack.net.FIRST_GROUP
-
 /*
  * Moving people to TestTrack's own testers group: who is asked, for what, and when the dialog opens.
  * Plain functions; the view model brings the facts and keeps the memory on the phone.

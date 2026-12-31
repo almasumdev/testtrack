@@ -54,10 +54,10 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
+import com.eazyverse.testtrack.viewmodel.GroupAddresses
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -248,15 +248,15 @@ private val AddressLabelStyle = TextStyles.DeveloperStyle
 @Composable
 internal fun SeatAddressRow(
     info: String? = null,
-    group: String = TesterGroups.current,
+    group: String = GroupAddresses.current,
 ) {
     val t = Tt.colors
     val clipboard = LocalClipboardManager.current
     val scope = rememberCoroutineScope()
-    val address = TesterGroups.emailOf(group)
+    val address = GroupAddresses.emailOf(group)
     val missing = address.isEmpty()
     var copied by remember(address) { mutableStateOf(false) }
-    LaunchedEffect(Unit) { TesterGroups.refresh() }
+    LaunchedEffect(Unit) { GroupAddresses.refresh() }
     LaunchedEffect(copied) {
         if (copied) {
             delay(1_500)
@@ -265,13 +265,13 @@ internal fun SeatAddressRow(
     }
     val copy: () -> Unit = {
         if (missing) {
-            scope.launch { TesterGroups.refresh(force = true) }
+            scope.launch { GroupAddresses.refresh(force = true) }
         } else {
             clipboard.setText(AnnotatedString(address))
             copied = true
         }
     }
-    val waiting = tr(if (TesterGroups.asking) R.string.sys_group_status_checking else R.string.common_try_again)
+    val waiting = tr(if (GroupAddresses.asking) R.string.sys_group_status_checking else R.string.common_try_again)
     Row(
         Modifier
             .fillMaxWidth()

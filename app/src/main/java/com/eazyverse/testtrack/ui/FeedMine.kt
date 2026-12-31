@@ -12,11 +12,11 @@ import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ANSWER_TIME_UNKNOWN
 import com.eazyverse.testtrack.domain.AfterRefusal
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.afterRefusalOf
 import com.eazyverse.testtrack.domain.slotHoldOf
 import com.eazyverse.testtrack.domain.tr
-import com.eazyverse.testtrack.net.FIRST_GROUP
 import java.time.Instant
 
 /*

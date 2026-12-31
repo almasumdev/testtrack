@@ -49,13 +49,13 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
 import com.composables.icons.lucide.WifiOff
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.data.InstalledApps
-import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.ui.theme.Tt
+import com.eazyverse.testtrack.viewmodel.GroupAddresses
 import com.eazyverse.testtrack.viewmodel.GroupUi
 import com.eazyverse.testtrack.viewmodel.MembershipViewModel
+import com.eazyverse.testtrack.viewmodel.installedFromPlay
 import kotlinx.coroutines.delay
 import java.net.URLEncoder
 
@@ -75,7 +75,7 @@ internal fun MembershipViewModel.requireToInstall(
     packageName: String,
     group: String,
     action: () -> Unit,
-) = if (InstalledApps.info(context, packageName).fromPlay) action() else require(listOf(group), action)
+) = if (installedFromPlay(context, packageName)) action() else require(listOf(group), action)
 
 /**
  * The testers group, in one sheet whose inside changes as the answer comes in.
@@ -149,10 +149,10 @@ fun GroupSheet(vm: MembershipViewModel = rememberMembership()) {
             GroupSheetBody(
                 ui = ui,
                 email = vm.email,
-                address = TesterGroups.emailOf(vm.group),
+                address = GroupAddresses.emailOf(vm.group),
                 moving = moving,
                 onOpenGroup = {
-                    val page = TesterGroups.urlOf(vm.group)
+                    val page = GroupAddresses.urlOf(vm.group)
                     if (page.isEmpty()) {
                         // No address to open: the check ends on the failed face, with Try again.
                         vm.check()

@@ -145,8 +145,7 @@ private fun Appearance(
 
 /** The words of [id] as something that has to be done. */
 @Composable
-private fun amber(id: Int): AnnotatedString =
-    AnnotatedString(tr(id), SpanStyle(color = Tt.colors.warn, fontWeight = FontWeight.SemiBold))
+private fun amber(id: Int): AnnotatedString = AnnotatedString(tr(id), SpanStyle(color = Tt.colors.warn, fontWeight = FontWeight.SemiBold))
 
 /** What testing needs. Each row is amber, with its button, while it is not set. */
 @Composable

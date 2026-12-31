@@ -28,10 +28,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.CHECKS_PAUSED
+import com.eazyverse.testtrack.domain.MOVE_NOT_VISIBLE
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
-import com.eazyverse.testtrack.net.CHECKS_PAUSED
-import com.eazyverse.testtrack.net.MOVE_NOT_VISIBLE
 import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.CrewAddViewModel

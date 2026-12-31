@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.AppIconData
 import com.eazyverse.testtrack.data.Session
+import com.eazyverse.testtrack.domain.CHECKS_PAUSED
 import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
@@ -18,7 +19,6 @@ import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.AppEditIn
 import com.eazyverse.testtrack.net.AppsOut
-import com.eazyverse.testtrack.net.CHECKS_PAUSED
 import com.eazyverse.testtrack.net.Decided
 import com.eazyverse.testtrack.net.IconIn
 import com.eazyverse.testtrack.net.deleteApp

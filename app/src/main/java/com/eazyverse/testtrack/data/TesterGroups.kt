@@ -6,10 +6,12 @@ import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiTesterGroups
-import com.eazyverse.testtrack.net.FIRST_GROUP
+import com.eazyverse.testtrack.net.groupCheck
+import com.eazyverse.testtrack.net.testerGroups
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock

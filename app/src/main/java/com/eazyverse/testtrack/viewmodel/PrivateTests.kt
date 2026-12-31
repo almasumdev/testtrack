@@ -1,13 +1,13 @@
 package com.eazyverse.testtrack.viewmodel
 
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.ApiMyPrivateTest
 import com.eazyverse.testtrack.net.ApiPrivateResults
 import com.eazyverse.testtrack.net.ApiPrivateTester
-import com.eazyverse.testtrack.net.FIRST_GROUP
 
 /*
  * Private testers, as the screens draw them: an ask made of the reader, and the people the reader

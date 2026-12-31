@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.net
 
 import com.eazyverse.testtrack.domain.ANSWER_TIME_UNKNOWN
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
@@ -13,9 +14,6 @@ import kotlinx.serialization.json.JsonPrimitive
  * Hand written, and checked against the real API by ApiContractTest so the two sides cannot
  * drift apart unnoticed.
  */
-
-/** The first testers group: what a payload without `tester_group` means, and all an older server has. */
-const val FIRST_GROUP = "g1"
 
 /** One testers group, as `GET /tester-groups` lists it. */
 @Serializable

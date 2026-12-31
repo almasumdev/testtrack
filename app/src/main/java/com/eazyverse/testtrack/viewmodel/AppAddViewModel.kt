@@ -11,10 +11,10 @@ import androidx.lifecycle.viewModelScope
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.data.AppIconData
+import com.eazyverse.testtrack.domain.CHECKS_PAUSED
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.AppIn
-import com.eazyverse.testtrack.net.CHECKS_PAUSED
 import com.eazyverse.testtrack.net.Listing
 import com.eazyverse.testtrack.net.addApp
 import com.eazyverse.testtrack.net.lookupApp

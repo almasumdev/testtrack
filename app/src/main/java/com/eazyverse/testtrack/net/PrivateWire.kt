@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.net
 
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement

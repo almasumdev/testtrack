@@ -36,10 +36,10 @@ import androidx.core.view.WindowCompat
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.TextStyles.HintStyle
 import com.eazyverse.testtrack.ui.theme.Tt
+import com.eazyverse.testtrack.viewmodel.GroupAddresses
 
 /*
  * How to add the testers group, full screen, the one how-to every page opens: the address again,
@@ -74,7 +74,7 @@ internal fun GroupHowToDialog(
     verify: SeatGroupState? = null,
     onVerify: (() -> Unit)? = null,
     /** Whose address heads the steps. */
-    group: String = TesterGroups.current,
+    group: String = GroupAddresses.current,
 ) {
     val t = Tt.colors
     // The zoom hint sits under the first picture until a picture is zoomed once.

@@ -45,7 +45,6 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
 import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.dateFormat
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
@@ -54,6 +53,7 @@ import com.eazyverse.testtrack.net.ApiProfile
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.DebugSwitches
+import com.eazyverse.testtrack.viewmodel.GroupAddresses
 import com.eazyverse.testtrack.viewmodel.InviteViewModel
 import com.eazyverse.testtrack.viewmodel.LanguageChoice
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
@@ -123,8 +123,8 @@ internal fun MeScreen(
                         membership.startJoin(listOf(target))
                     } else if (membership.member) {
                         scope.launch {
-                            TesterGroups.refresh()
-                            val page = TesterGroups.urlOf(TesterGroups.current)
+                            GroupAddresses.refresh()
+                            val page = GroupAddresses.urlOf(GroupAddresses.current)
                             // No address yet: the sheet asks, and says if it could not.
                             if (page.isEmpty()) membership.startJoin() else links.openUri(page)
                         }

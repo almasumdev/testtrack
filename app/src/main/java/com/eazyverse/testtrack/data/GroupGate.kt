@@ -8,10 +8,11 @@ import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.NoCredentialException
 import com.eazyverse.testtrack.Config
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
-import com.eazyverse.testtrack.net.FIRST_GROUP
+import com.eazyverse.testtrack.net.groupCheck
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential

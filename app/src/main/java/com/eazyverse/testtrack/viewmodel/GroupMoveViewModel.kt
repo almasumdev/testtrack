@@ -306,8 +306,7 @@ class GroupMoveViewModel(
     /** After the switch the apps have to have been read, for this account, before anything is said. */
     private val appsKnown: Boolean get() = moment != MoveMoment.AFTER || (Session.email != null && apps?.answeredFor == Session.email)
 
-    private fun facts(app: AppEntry) =
-        MoveAppFacts(app.id, app.verified, app.live, TesterGroups.isBehind(app.testerGroup), app.crew?.state)
+    private fun facts(app: AppEntry) = MoveAppFacts(app.id, app.verified, app.live, TesterGroups.isBehind(app.testerGroup), app.crew?.state)
 
     private fun lines(ids: Set<String>): List<MoveApp> {
         val model = apps

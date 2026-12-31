@@ -1,11 +1,11 @@
 package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
-import com.eazyverse.testtrack.net.FIRST_GROUP
 
 /*
  * My apps as the screens draw it: each app added once, one status line and the problems it has.

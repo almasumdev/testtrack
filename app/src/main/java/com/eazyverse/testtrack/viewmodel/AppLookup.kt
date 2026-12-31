@@ -1,9 +1,9 @@
 package com.eazyverse.testtrack.viewmodel
 
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.CHECKS_PAUSED
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.ApiError
-import com.eazyverse.testtrack.net.CHECKS_PAUSED
 import java.net.URI
 import java.net.URLDecoder
 

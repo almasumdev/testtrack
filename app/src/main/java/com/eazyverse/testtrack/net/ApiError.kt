@@ -1,9 +1,5 @@
 package com.eazyverse.testtrack.net
 
-/** The server's sentence keys the app looks for, whatever code they come with. */
-const val MOVE_NOT_VISIBLE = "app.move_not_visible"
-const val CHECKS_PAUSED = "play.checks_paused"
-
 /**
  * Something the API refused, with the reason it gave.
  *

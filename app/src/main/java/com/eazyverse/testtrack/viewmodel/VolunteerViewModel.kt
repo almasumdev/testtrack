@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.Device
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import com.eazyverse.testtrack.domain.serverCrewName
 import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
@@ -15,7 +16,6 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiVolunteerSpot
 import com.eazyverse.testtrack.net.ApiVolunteerSpots
-import com.eazyverse.testtrack.net.FIRST_GROUP
 import com.eazyverse.testtrack.net.VolunteerIn
 import com.eazyverse.testtrack.net.leaveVolunteer
 import com.eazyverse.testtrack.net.volunteer

@@ -242,7 +242,15 @@ class GroupMoveShotsTest {
         val email = "lina@example.com"
         val testers =
             listOf(
-                PrivateTester("t1", "s1", "Omar Faruk", state = PrivateState.ACCEPTED, firstNight = 6, day = 6, nights = listOf(PrivateNight(6, true))),
+                PrivateTester(
+                    "t1",
+                    "s1",
+                    "Omar Faruk",
+                    state = PrivateState.ACCEPTED,
+                    firstNight = 6,
+                    day = 6,
+                    nights = listOf(PrivateNight(6, true)),
+                ),
             )
         shot("13-private-invite", typed = email) {
             Inset {

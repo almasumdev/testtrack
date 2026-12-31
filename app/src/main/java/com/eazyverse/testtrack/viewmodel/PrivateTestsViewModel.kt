@@ -8,11 +8,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.MOVE_NOT_VISIBLE
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiMyPrivateTest
-import com.eazyverse.testtrack.net.MOVE_NOT_VISIBLE
 import com.eazyverse.testtrack.net.PrivateAcceptIn
 import com.eazyverse.testtrack.net.PrivateInviteIn
 import com.eazyverse.testtrack.net.acceptPrivate
