@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_action">Sincronizar com o Play</string>
+    <string name="sync_checking">Consultando o Play. Pode levar um minuto.</string>
+    <string name="sync_has_changes">O Play tem mudanças</string>
+    <string name="sync_see">Ver</string>
+    <string name="sync_up_to_date">Igual ao Play</string>
+    <string name="sync_public_now">O Play já mostra para todos</string>
+    <string name="sync_mark_live">Marcar como publicado</string>
+    <string name="sync_updated">Atualizado</string>
+    <string name="sync_updated_public">Atualizado. O Play já mostra para todos</string>
+    <string name="sync_kept">Ficou como estava</string>
+    <string name="sync_no_answer">O Play não respondeu</string>
+    <string name="sync_not_visible">O Play não mostra o app ao nosso grupo de testadores</string>
+    <string name="sync_how_to_fix">Como resolver</string>
+    <string name="sync_not_on_play">Não aparece no Play agora</string>
+    <string name="sync_paused">As consultas ao Play estão pausadas. Tente mais tarde.</string>
+    <string name="sync_limit_hour">Muitas consultas. Tente de novo em 1 hora.</string>
+    <plurals name="sync_limit_minutes">
+        <item quantity="one">Muitas consultas. Tente de novo em %1$d minuto.</item>
+        <item quantity="many">Muitas consultas. Tente de novo em %1$d minutos.</item>
+        <item quantity="other">Muitas consultas. Tente de novo em %1$d minutos.</item>
+    </plurals>
+    <string name="sync_sheet_title">Atualizar pelo Play</string>
+    <string name="sync_show_all">Mostrar tudo</string>
+    <string name="sync_keep_mine">Manter o meu</string>
+    <string name="sync_not_saved">Não foi salvo. Verifique sua conexão.</string>
+    <string name="sync_developer">Desenvolvedor</string>
+    <string name="sync_heard_now">O seu: %1$s</string>
+</resources>

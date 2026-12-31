@@ -170,6 +170,16 @@ class AppsViewModel : ViewModel() {
         apps = listOf(app) + apps.filterNot { it.id == app.id }
     }
 
+    /** The server's newer [app], from outside this model: in its place at once, then the list is read again. */
+    fun land(
+        context: Context,
+        app: ApiApp,
+    ) {
+        apps = apps.map { if (it.id == app.id) app.toEntry() else it }
+        facts = facts + (app.id to app.toSeatFacts())
+        load(context)
+    }
+
     // The crews your apps are in and your own channel: seats, reviews, tix and apps all say so there.
     private val live =
         LiveReload("apps", viewModelScope) { event ->

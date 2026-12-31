@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_action">المزامنة مع Play</string>
+    <string name="sync_checking">جارٍ الفحص على Play. قد يستغرق ذلك دقيقة.</string>
+    <string name="sync_has_changes">توجد تغييرات على Play</string>
+    <string name="sync_see">عرض</string>
+    <string name="sync_up_to_date">مطابق لما على Play</string>
+    <string name="sync_public_now">يظهر على Play للجميع الآن</string>
+    <string name="sync_mark_live">تحديد كمنشور</string>
+    <string name="sync_updated">تم التحديث</string>
+    <string name="sync_updated_public">تم التحديث. يظهر على Play للجميع الآن</string>
+    <string name="sync_kept">بقي كما هو</string>
+    <string name="sync_no_answer">لم يرد Play</string>
+    <string name="sync_not_visible">لا يعرضه Play لمجموعة Google الخاصة بنا</string>
+    <string name="sync_how_to_fix">كيف أصلحه</string>
+    <string name="sync_not_on_play">لا نجده على Play حاليًا</string>
+    <string name="sync_paused">الفحص على Play متوقف مؤقتًا. حاول مرة أخرى لاحقًا.</string>
+    <string name="sync_limit_hour">أجريت فحوصات كثيرة. حاول بعد ساعة.</string>
+    <plurals name="sync_limit_minutes">
+        <item quantity="zero">أجريت فحوصات كثيرة. حاول بعد %1$d دقيقة.</item>
+        <item quantity="one">أجريت فحوصات كثيرة. حاول بعد دقيقة واحدة.</item>
+        <item quantity="two">أجريت فحوصات كثيرة. حاول بعد دقيقتين.</item>
+        <item quantity="few">أجريت فحوصات كثيرة. حاول بعد %1$d دقائق.</item>
+        <item quantity="many">أجريت فحوصات كثيرة. حاول بعد %1$d دقيقة.</item>
+        <item quantity="other">أجريت فحوصات كثيرة. حاول بعد %1$d دقيقة.</item>
+    </plurals>
+    <string name="sync_sheet_title">تحديث من Play</string>
+    <string name="sync_show_all">عرض الكل</string>
+    <string name="sync_keep_mine">إبقاء ما لديّ</string>
+    <string name="sync_not_saved">لم يُحفظ. تحقق من الاتصال.</string>
+    <string name="sync_developer">المطور</string>
+    <string name="sync_heard_now">لديك: %1$s</string>
+</resources>

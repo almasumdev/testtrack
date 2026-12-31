@@ -48,7 +48,10 @@
     <string name="srv_app_delete_in_crew">크루에서 대기 중이에요. 먼저 크루에서 빼 주세요.</string>
     <string name="srv_app_delete_open_request">진행 중인 피드백 요청이 있어요. 먼저 마감해 주세요.</string>
     <string name="srv_app_delete_had_feedback">피드백을 받은 앱이라 기록이 남아요.</string>
-    <string name="srv_app_move_not_visible">Play에서 아직 %1$s 그룹에 앱이 안 보여요. 비공개 테스트 트랙의 테스터에 그 그룹을 추가하고 버전을 출시한 뒤 \'내 앱\'에서 앱을 다시 확인해 주세요. 그때까지 앱은 확인된 상태로 유지돼요.</string>
+    <string name="srv_app_move_not_visible">Play에서 아직 %1$s 그룹에 앱이 안 보여요. 비공개 테스트 트랙의 테스터에 그 그룹을 추가하고 버전을 출시한 뒤 \'지금 확인\'을 눌러 주세요. 그때까지 앱은 확인된 상태로 유지돼요.</string>
+    <string name="srv_app_sync_not_verified">먼저 이 앱을 확인해 주세요. 그다음 Play와 동기화할 수 있어요.</string>
+    <string name="srv_app_sync_wait">방금 Play에서 이 앱을 확인했어요. 1분 뒤에 동기화를 다시 눌러 주세요.</string>
+    <string name="srv_app_sync_again">동기화를 다시 눌러 주세요. 먼저 Play를 새로 확인해야 해요.</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">로그인이 필요해요.</string>

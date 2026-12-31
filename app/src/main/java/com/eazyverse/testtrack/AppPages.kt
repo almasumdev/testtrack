@@ -160,6 +160,8 @@ internal fun AppPages(
     // Over every page: another phone can change the account while any of them is showing.
     val updateTier by AppUpdateService.tier.collectAsState()
     MovedAccountHost(free = updateTier != UpdateTier.BLOCKED)
+    // Play answers a sync wherever its owner has gone by then.
+    PlaySyncHost(nav)
 }
 
 /** The safe drawing inset, for every screen that is not the tab shell. */

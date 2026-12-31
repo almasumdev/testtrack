@@ -185,6 +185,8 @@ fun Primary(
     destructive: Boolean = false,
     /** Keeps its full colour while [busy], rather than greying out as a disabled button does. */
     busyKeepsFill: Boolean = false,
+    /** While [busy] the loader stands alone, centred, and the words only keep their room. */
+    loaderOnly: Boolean = false,
     /**
      * The dialog's answer: 40 high with 10dp corners, as wide as its words rather than the row.
      * Still a 48dp touch target.
@@ -223,24 +225,35 @@ fun Primary(
                 modifier.fillMaxWidth().heightIn(min = ButtonHeight)
             },
     ) {
-        if (busy) {
-            androidx.compose.material3.CircularProgressIndicator(
+        val alone = busy && loaderOnly
+        if (busy && !alone) {
+            CircularProgressIndicator(
                 Modifier.size(if (small) 15.dp else 16.dp),
                 strokeWidth = 2.dp,
                 color = if (destructive) Tt.colors.onBad else Tt.colors.onPrimary,
             )
             Spacer(Modifier.width(if (small) 8.dp else 10.dp))
-        } else if (mark != null) {
+        } else if (mark != null && !alone) {
             Icon(mark, null, Modifier.size(18.dp))
             Spacer(Modifier.width(10.dp))
         }
-        Text(
-            label,
-            style = if (small) MaterialTheme.typography.titleSmall.copy(fontSize = 14.5.sp) else TextStyles.ButtonWords,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-            maxLines = 2,
-        )
+        Box(contentAlignment = Alignment.Center) {
+            Text(
+                label,
+                Modifier.alpha(if (alone) 0f else 1f),
+                style = if (small) MaterialTheme.typography.titleSmall.copy(fontSize = 14.5.sp) else TextStyles.ButtonWords,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+            )
+            if (alone) {
+                CircularProgressIndicator(
+                    Modifier.size(if (small) 15.dp else 20.dp),
+                    strokeWidth = 2.dp,
+                    color = if (destructive) Tt.colors.onBad else Tt.colors.onPrimary,
+                )
+            }
+        }
     }
 }
 
