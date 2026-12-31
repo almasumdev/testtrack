@@ -20,7 +20,7 @@
     <string name="lobby_asked_step_wont">3. インストールできない場合は、行をタップして伝えます。</string>
 
     <!-- The card at the top of a crew that has not started yet. -->
-    <string name="lobby_chip_filling">募集中、%2$d枠中%1$d</string>
+    <string name="lobby_chip_filling">募集中</string>
     <plurals name="lobby_more_and_starts">
         <item quantity="other">あと%1$d個で開始</item>
     </plurals>

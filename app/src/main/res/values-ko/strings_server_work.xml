@@ -190,7 +190,7 @@
     <string name="srv_seat_not_yours">내 자리가 아니에요.</string>
     <string name="srv_seat_moved_crew">자리가 다른 크루로 옮겨졌어요. 내 자리를 다시 확인해 주세요.</string>
     <string name="srv_seat_already_out">이미 크루에서 빠진 자리예요.</string>
-    <string name="srv_seat_crew_full_admin_only">크루가 다 차서 일정이 정해졌어요. 지금 나가면 14명의 2주가 헛수고가 돼서 관리자만 뺄 수 있어요.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">크루가 다 차서 일정이 정해졌어요. 지금 나가면 나머지 모두의 2주가 헛수고가 돼서 관리자만 뺄 수 있어요.</string>
     <string name="srv_seat_phone_unknown">이 휴대전화는 기기 식별이 안 돼서 크루에 참여할 수 없어요.</string>
     <string name="srv_seat_same_phone">이 휴대전화로 이미 이 크루에 참여 중이에요. 크루마다 휴대전화 한 대로 앱 하나만 올릴 수 있어요.</string>
     <string name="srv_seat_app_moved_refresh">다른 크루로 옮겨진 앱이에요. 새로고침한 뒤 다시 시도해 주세요.</string>

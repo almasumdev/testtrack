@@ -128,7 +128,7 @@
     <string name="srv_push_excused_title">Hari ke-%1$d di %2$s dibebaskan</string>
     <string name="srv_push_excused_body">Tim TestTrack membebaskan kamu untuk hari itu. Aplikasi yang wajib dibuka hari itu tidak merugikan kamu.</string>
     <string name="srv_push_seat_refused_title">%1$s tidak bisa masuk</string>
-    <string name="srv_push_seat_in_play_body">Play menampilkannya ke grup tester, jadi dihitung sebagai salah satu dari 15 aplikasi.</string>
+    <string name="srv_push_seat_counts_body">Play menampilkannya ke grup tester, jadi dihitung sebagai salah satu aplikasi crew.</string>
     <string name="srv_push_started_without_body">%1$s dimulai sebelum aplikasi kamu dicek.</string>
     <plurals name="srv_push_started_without_refunded_body">
         <item quantity="other">%1$s dimulai sebelum aplikasi kamu dicek. %2$d tix kamu kembali.</item>
@@ -164,7 +164,7 @@
     <string name="srv_push_feedback_due_body">Tulis di Google Play dari halaman crew. Setelah hari ke-%1$d di suatu aplikasi, membukanya tidak dihitung sampai feedback kamu masuk.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
-    <string name="srv_push_two_installed_body">Dua anggota berhasil install, jadi dihitung sebagai salah satu dari 15 aplikasi.</string>
+    <string name="srv_push_two_installed_counts_body">Dua anggota berhasil install, jadi dihitung sebagai salah satu aplikasi crew.</string>
     <string name="srv_push_came_back_title">%1$s dikembalikan ke kamu</string>
     <string name="srv_push_came_back_body">Dua anggota tidak bisa install. Perbaiki, lalu gabung crew lagi.</string>
     <string name="srv_push_help_check_title">Bantu cek %1$s</string>

@@ -125,7 +125,7 @@ fun CrewOpenTab(
         }
 
         volunteers?.let { volunteerSpots(it) }
-        crewGuide(vm.open?.runDays ?: CrewRules.RUN_DAYS)
+        crewGuide(vm.open?.runDays ?: CrewRules.RUN_DAYS, nextSize(vm.open))
     }
 }
 
@@ -140,7 +140,7 @@ private fun OpenCrewCard(
     CrewCard(padding = PaddingValues(16.dp)) {
         CrewOpenHeader(crew)
         Spacer(Modifier.height(14.dp))
-        SeatCountTiles(filled = crew?.filled ?: 0, taken = crew?.taken ?: 0, icons = crew?.icons.orEmpty())
+        SeatCountTiles(crew?.filled ?: 0, crew?.taken ?: 0, nextSize(crew), icons = crew?.icons.orEmpty())
         Spacer(Modifier.height(14.dp))
         // The row at the top of the list already asks for the group.
         val steps = guide.join.missing.filter { it != JoinStep.GROUP || !guide.move }
@@ -170,7 +170,7 @@ private fun OpenCrewCard(
                     }
                 }
             else -> {
-                CrewSeatTerms()
+                CrewSeatTerms(nextSize(crew))
                 Spacer(Modifier.height(14.dp))
                 FloatingActionBar(
                     label = if (crew != null) tr(R.string.seat_take_seat) else tr(R.string.seat_take_seat_start),
@@ -198,7 +198,7 @@ internal fun CrewOpenHeader(crew: Crew?) {
             // Only the name gives way to an ellipsis; the seats left are the answer and stay whole.
             val line =
                 crew?.let {
-                    aroundCrew(R.string.seat_open_seats_after_name, crewShown(it.name), seatsLeftText(CrewRules.SEATS - it.taken))
+                    aroundCrew(R.string.seat_open_seats_after_name, crewShown(it.name), seatsLeftText(it.size - it.taken, it.size))
                 }
             Row {
                 if (!line?.text.isNullOrEmpty()) {
@@ -256,7 +256,11 @@ private const val INFO_MARK = "info"
  * the first one, so a wrapped line runs back to the left edge instead of hanging under the icon.
  */
 @Composable
-internal fun CrewSeatTerms(modifier: Modifier = Modifier) {
+internal fun CrewSeatTerms(
+    /** The size of the crew the seat is in. */
+    size: Int,
+    modifier: Modifier = Modifier,
+) {
     val t = Tt.colors
     val bold = SpanStyle(fontWeight = FontWeight.SemiBold, color = t.text)
     // 16dp of icon and 6dp of gap, as one inline slot at the start of the text.
@@ -280,7 +284,7 @@ internal fun CrewSeatTerms(modifier: Modifier = Modifier) {
         TermsBullet(styled(R.string.seat_terms_leave, b = bold))
         TermsBullet(styled(R.string.seat_terms_finish, b = bold))
         Text(
-            styledN(R.plurals.seat_terms_start, CrewRules.SEATS, b = bold),
+            styledN(R.plurals.seat_terms_start, size, b = bold),
             style = TermsStyle,
             color = t.text2,
         )

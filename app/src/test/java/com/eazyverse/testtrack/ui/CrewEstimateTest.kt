@@ -149,9 +149,10 @@ class CrewEstimateTest {
 
     @Test
     fun `seats left reads as a count, or one seat, or none`() {
-        assertEquals("9 of 15 seats left", seatsLeftText(9))
-        assertEquals("15 of 15 seats left", seatsLeftText(15))
-        assertEquals("1 seat left", seatsLeftText(1))
-        assertEquals("No seats left", seatsLeftText(0))
+        assertEquals("9 of 15 seats left", seatsLeftText(9, 15))
+        assertEquals("9 of 16 seats left", seatsLeftText(9, 16))
+        assertEquals("15 of 15 seats left", seatsLeftText(15, 15))
+        assertEquals("1 seat left", seatsLeftText(1, 16))
+        assertEquals("No seats left", seatsLeftText(0, 16))
     }
 }

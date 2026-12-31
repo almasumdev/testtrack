@@ -150,7 +150,7 @@
     <string name="srv_push_excused_title">Dia %1$d na %2$s perdoado</string>
     <string name="srv_push_excused_body">A moderação do TestTrack perdoou esse dia. Nada do que você tinha para abrir nele conta contra você.</string>
     <string name="srv_push_seat_refused_title">%1$s não pôde entrar</string>
-    <string name="srv_push_seat_in_play_body">O Play mostra o app ao grupo de testadores, então ele conta para os quinze.</string>
+    <string name="srv_push_seat_counts_body">O Play mostra o app ao grupo de testadores, então ele já conta para completar a equipe.</string>
     <string name="srv_push_started_without_body">A %1$s começou antes da análise do seu app.</string>
     <plurals name="srv_push_started_without_refunded_body">
         <item quantity="one">A %1$s começou antes da análise do seu app. Seu %2$d tix voltou.</item>
@@ -191,7 +191,7 @@
     <string name="srv_push_feedback_due_body">Escreva no Google Play pela página da equipe. Depois do dia %1$d com um app, abrir esse app não conta até você enviar o feedback.</string>
 
     <!-- ===== Install checks and reports. ===== -->
-    <string name="srv_push_two_installed_body">Dois membros instalaram, então ele conta para os quinze.</string>
+    <string name="srv_push_two_installed_counts_body">Dois membros instalaram, então ele já conta para completar a equipe.</string>
     <string name="srv_push_came_back_title">%1$s voltou para você</string>
     <string name="srv_push_came_back_body">Dois membros não conseguiram instalar. Corrija e pegue uma vaga de novo.</string>
     <string name="srv_push_help_check_title">Ajude a verificar %1$s</string>

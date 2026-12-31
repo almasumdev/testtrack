@@ -21,7 +21,7 @@
     <string name="lobby_asked_step_wont">3. ইনস্টল হচ্ছে না? লিস্টে অ্যাপটায় ট্যাপ করে জানান।</string>
 
     <!-- The card at the top of a crew that has not started yet. -->
-    <string name="lobby_chip_filling">ভরছে, %1$d/%2$d</string>
+    <string name="lobby_chip_filling">ভরছে</string>
     <plurals name="lobby_more_and_starts">
         <item quantity="one">আর %1$dটা হলেই শুরু</item>
         <item quantity="other">আর %1$dটা হলেই শুরু</item>

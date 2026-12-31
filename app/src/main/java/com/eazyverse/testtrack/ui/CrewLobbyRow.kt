@@ -19,7 +19,7 @@ import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
- * A crew's fifteen places first, the reader's app last. Opening the card still opens its crew; the
+ * A crew's places first, the reader's app last. Opening the card still opens its crew; the
  * chat mark opens its chat. Without [showApp] the app line is left out and the chat mark moves up
  * into the heading.
  */
@@ -34,7 +34,7 @@ internal fun CrewLobbyRow(
     CrewCard(padding = PaddingValues(16.dp), onClick = onOpen) {
         CrewTileHeading(
             crewShown(crew.name),
-            if (crew.out) tr(R.string.lobby_chip_sent_back) else tr(R.string.lobby_row_count_in, crew.filled, CrewRules.SEATS),
+            if (crew.out) tr(R.string.lobby_chip_sent_back) else tr(R.string.lobby_row_count_in, crew.filled, crew.size),
             if (crew.out) Tone.BAD else null,
             trailing = headingChat(crew, showApp, onChat),
         )
@@ -78,7 +78,7 @@ private fun LobbyStanding(crew: Crew) {
             reported -> trn(R.plurals.lobby_row_check_reports, mine?.reports ?: 1)
             !crew.filling ->
                 if (crew.firstNight > 1) tr(R.string.lobby_row_your_day, crew.firstNight) else tr(R.string.lobby_row_at_midnight)
-            else -> trn(R.plurals.lobby_row_more_to_start, (CrewRules.SEATS - crew.filled).coerceAtLeast(0))
+            else -> trn(R.plurals.lobby_row_more_to_start, (crew.size - crew.filled).coerceAtLeast(0))
         }
     val tone =
         when {
@@ -86,11 +86,12 @@ private fun LobbyStanding(crew: Crew) {
             checking || reported -> Tone.WARN
             else -> null
         }
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        Text(headline, Modifier.weight(1f), style = TextStyles.RowValue, color = tone?.ink() ?: Tt.colors.text)
+    Row(Modifier.fillMaxWidth()) {
+        Text(headline, Modifier.weight(1f).alignByBaseline(), style = TextStyles.RowValue, color = tone?.ink() ?: Tt.colors.text)
         Spacer(Modifier.width(12.dp))
         Text(
             detail,
+            Modifier.alignByBaseline(),
             style = TextStyles.SmallNote,
             color = Tt.colors.text3,
             textAlign = TextAlign.End,
@@ -107,16 +108,17 @@ private fun lobbyRefund(seat: CrewSeat): String =
         else -> tr(R.string.lobby_row_see_refund)
     }
 
+/** [places] is how many the strip will hold, as far as it is known. */
 @Composable
-internal fun CrewLobbyRowLoading() {
+internal fun CrewLobbyRowLoading(places: Int = CrewRules.SEATS) {
     CrewCard(padding = PaddingValues(16.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Skeleton(width = 78.dp, height = 23.dp)
             Skeleton(width = 62.dp, height = 17.dp)
         }
         Spacer(Modifier.height(14.dp))
-        CrewAppIconStrip(CrewRules.SEATS) { side ->
-            repeat(CrewRules.SEATS) { Skeleton(width = side, height = side, corner = side * 0.3f) }
+        CrewAppIconStrip(places) { side ->
+            repeat(places) { Skeleton(width = side, height = side, corner = side * 0.3f) }
         }
         Spacer(Modifier.height(9.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

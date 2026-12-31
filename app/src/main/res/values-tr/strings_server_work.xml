@@ -212,7 +212,7 @@
     <string name="srv_seat_not_yours">Bu yer senin değil.</string>
     <string name="srv_seat_moved_crew">Yerin başka bir ekibe taşındı. Yerine yeniden bak.</string>
     <string name="srv_seat_already_out">Bu uygulama zaten ekipten çıkmış.</string>
-    <string name="srv_seat_crew_full_admin_only">Ekip doldu ve turu belli oldu. Şimdi ayrılmak on dört kişinin iki haftasını boşa çıkarır, bu yüzden seni sadece TestTrack yönetimi çıkarabilir.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">Ekip doldu ve turu belli oldu. Şimdi ayrılmak diğer herkesin iki haftasını boşa çıkarır, bu yüzden seni sadece TestTrack yönetimi çıkarabilir.</string>
     <string name="srv_seat_phone_unknown">Android bu telefonun kimliğini vermiyor, bu yüzden bu telefonla ekibe katılamazsın.</string>
     <string name="srv_seat_same_phone">Bu telefonla o ekipte zaten bir yer alınmış. Her telefon bir ekibe tek uygulamayla katılabilir.</string>
     <string name="srv_seat_app_moved_refresh">Bu uygulama başka bir ekibe taşındı. Sayfayı yenileyip tekrar dene.</string>

@@ -192,7 +192,7 @@
 
     <!-- Lobby tab. -->
     <string name="seat_lobby_signed_out_title">Ekibini görmek için giriş yap</string>
-    <string name="seat_lobby_signed_out_line">Katıldığın ekip, on beş uygulama tamamlanana kadar burada bekler.</string>
+    <string name="seat_lobby_signed_out_line">Katıldığın ekip, on altı uygulama tamamlanana kadar burada bekler.</string>
     <string name="seat_lobby_none_title">Başlamayı bekleyen ekip yok</string>
     <string name="seat_lobby_none_line">Açık ekibe bir uygulama ekle, ekip dolana kadar burada beklesin.</string>
     <string name="seat_lobby_again">Tekrar uygulama ekle</string>
@@ -261,8 +261,12 @@
         <item quantity="other">[b]%1$d[/b] gün</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="one">Yani her gün [b]%1$d[/b] uygulama açarsın.</item>
-        <item quantity="other">Yani her gün [b]%1$d[/b] uygulama açarsın.</item>
+        <item quantity="one">günde [b]%1$d[/b] uygulama</item>
+        <item quantity="other">günde [b]%1$d[/b] uygulama</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="one">Süren ekibinle birlikte %1$s eder.</item>
+        <item quantity="other">Süren ekiplerinle birlikte %1$s eder.</item>
     </plurals>
 
     <!-- Why an app cannot take a seat. -->
@@ -333,7 +337,7 @@
     <string name="seat_signin_question">Uygulaman giriş istiyor mu?</string>
     <string name="seat_signin_no">Giriş yok</string>
     <string name="seat_signin_yes">Giriş var</string>
-    <string name="seat_signin_why">Play Console\'daki \"Oturum açma bilgileri\" bölümünün istediği gibi, ekibin kullanabileceği bir test hesabı. On dört testçi göreceği için asla kendi hesabını verme.</string>
+    <string name="seat_signin_why">Play Console\'daki \"Oturum açma bilgileri\" bölümünün istediği gibi, ekibin kullanabileceği bir test hesabı. Tüm ekip göreceği için asla kendi hesabını verme.</string>
     <string name="seat_signin_user_field">Kullanıcı adı, e-posta veya telefon</string>
     <string name="seat_signin_password">Şifre</string>
     <string name="seat_signin_password_hint">Test hesabının şifresi</string>

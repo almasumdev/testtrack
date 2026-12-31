@@ -217,7 +217,7 @@
     <string name="srv_seat_not_yours">Cette place n\'est pas à vous.</string>
     <string name="srv_seat_moved_crew">Cette place a changé d\'équipe. Consultez-la de nouveau.</string>
     <string name="srv_seat_already_out">Cette place n\'est déjà plus dans l\'équipe.</string>
-    <string name="srv_seat_crew_full_admin_only">Cette équipe est complète et sa session est fixée. Partir maintenant ferait perdre leurs deux semaines à quatorze personnes : il faut un admin.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">Cette équipe est complète et sa session est fixée. Partir maintenant ferait perdre leurs deux semaines à tous les autres : il faut un admin.</string>
     <string name="srv_seat_phone_unknown">Ce téléphone refuse de s\'identifier, il ne peut donc pas tenir de place.</string>
     <string name="srv_seat_same_phone">Ce téléphone tient déjà une place dans cette équipe. Une app par téléphone et par équipe.</string>
     <string name="srv_seat_app_moved_refresh">Cette app a changé d\'équipe. Actualisez et réessayez.</string>

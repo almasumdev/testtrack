@@ -27,8 +27,8 @@
     <string name="lobby_asked_step_wont">3. Won\'t install? Tap the row and say so.</string>
 
     <!-- The card at the top of a crew that has not started yet. -->
-    <!-- Small chip. %1$d is places taken, %2$d all places. -->
-    <string name="lobby_chip_filling">Filling, %1$d of %2$d</string>
+    <!-- Small chip: the crew is still filling. The headline and the meter have the numbers. -->
+    <string name="lobby_chip_filling">Filling</string>
     <!-- Headline. %1$d is how many more apps are needed. -->
     <plurals name="lobby_more_and_starts">
         <item quantity="one">%1$d more and it starts</item>
@@ -364,7 +364,7 @@
 
     <!-- The sheet that takes a volunteer place. %1$s is the crew's name. -->
     <string name="lobby_join_title">Volunteer in %1$s</string>
-    <!-- %1$s is "Night 6 of 14", %2$s is "14 apps". -->
+    <!-- %1$s is "Night 6 of 14", %2$s is "15 apps". -->
     <string name="lobby_join_subtitle">%1$s, %2$s</string>
     <!-- [b]..[/b] is bold in the lines of this sheet. -->
     <plurals name="lobby_join_open_all">

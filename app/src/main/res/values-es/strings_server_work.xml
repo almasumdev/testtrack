@@ -216,7 +216,7 @@
     <string name="srv_seat_not_yours">Ese lugar no es tuyo.</string>
     <string name="srv_seat_moved_crew">Ese lugar pasó a otro equipo. Revisa tu lugar otra vez.</string>
     <string name="srv_seat_already_out">Ese lugar ya está fuera del equipo.</string>
-    <string name="srv_seat_crew_full_admin_only">Ese equipo está completo y su ronda ya está fijada. Salir ahora les cuesta las dos semanas a catorce personas, así que solo puede hacerlo un admin.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">Ese equipo está completo y su ronda ya está fijada. Salir ahora les cuesta las dos semanas a todos los demás, así que solo puede hacerlo un admin.</string>
     <string name="srv_seat_phone_unknown">Este teléfono no se identifica, así que no puede ocupar un lugar.</string>
     <string name="srv_seat_same_phone">Este teléfono ya ocupa un lugar en ese equipo. Una app por teléfono en cada equipo.</string>
     <string name="srv_seat_app_moved_refresh">Esa app pasó a otro equipo. Actualiza e intenta de nuevo.</string>

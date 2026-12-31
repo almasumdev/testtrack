@@ -239,7 +239,7 @@
 
     <!-- Lobby tab. -->
     <string name="seat_lobby_signed_out_title">Entre para ver sua equipe</string>
-    <string name="seat_lobby_signed_out_line">A equipe em que você entrou espera aqui até os quinze apps entrarem.</string>
+    <string name="seat_lobby_signed_out_line">A equipe em que você entrou espera aqui até os dezesseis apps entrarem.</string>
     <string name="seat_lobby_none_title">Nenhuma equipe esperando para começar</string>
     <string name="seat_lobby_none_line">Coloque um app na equipe aberta e ele espera aqui até ela lotar.</string>
     <string name="seat_lobby_again">Colocar app de novo</string>
@@ -316,9 +316,14 @@
         <item quantity="other">[b]%1$d[/b] dias</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="one">Com isso, você fica com [b]%1$d[/b] app por dia.</item>
-        <item quantity="many">Com isso, você fica com [b]%1$d[/b] apps por dia.</item>
-        <item quantity="other">Com isso, você fica com [b]%1$d[/b] apps por dia.</item>
+        <item quantity="one">[b]%1$d[/b] app por dia</item>
+        <item quantity="many">[b]%1$d[/b] apps por dia</item>
+        <item quantity="other">[b]%1$d[/b] apps por dia</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="one">Com a sua equipe em andamento, são %1$s.</item>
+        <item quantity="many">Com as suas equipes em andamento, são %1$s.</item>
+        <item quantity="other">Com as suas equipes em andamento, são %1$s.</item>
     </plurals>
 
     <!-- Why an app cannot take a seat. -->
@@ -397,7 +402,7 @@
     <string name="seat_signin_question">Seu app precisa de login?</string>
     <string name="seat_signin_no">Sem login</string>
     <string name="seat_signin_yes">Precisa de login</string>
-    <string name="seat_signin_why">Uma conta de teste para a equipe usar, como o Play Console pede em Detalhes de login. Catorze testadores veem esses dados, então nunca use a sua.</string>
+    <string name="seat_signin_why">Uma conta de teste para a equipe usar, como o Play Console pede em Detalhes de login. A equipe toda vê esses dados, então nunca use a sua.</string>
     <string name="seat_signin_user_field">Usuário, e-mail ou telefone</string>
     <string name="seat_signin_password">Senha</string>
     <string name="seat_signin_password_hint">A senha da conta de teste</string>

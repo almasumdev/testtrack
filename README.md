@@ -58,15 +58,15 @@ A 16-minute walkthrough of the whole app, with English and Bangla audio and Engl
 
 ## How it works
 
-**Crews.** A crew is fifteen developers, each bringing one app that is in closed testing. While the
+**Crews.** A crew is sixteen developers, each bringing one app that is in closed testing. While the
 crew fills, members install each other's apps from Play, and an app that won't install for others
-is sent back to its owner to fix before anyone's fortnight starts. Once all fifteen seats are taken,
+is sent back to its owner to fix before anyone's fortnight starts. Once all sixteen seats are taken,
 the crew starts at midnight in each member's own time zone.
 
-For the next fourteen days, every member opens the other fourteen apps once a day. The visit is
+For the next fourteen days, every member opens the other fifteen apps once a day. The visit is
 proven by the phone's own usage records, not by a button anyone can tap, and it takes about ten
 seconds per app. Missing one day earns a warning; missing two in a row takes your app out of the
-crew. Fifteen seats for a requirement of twelve means a run still counts if a couple of people
+crew. Sixteen seats for a requirement of twelve means a run still counts if a couple of people
 drop away.
 
 **Feedback.** Opening an app every day satisfies Google, but it doesn't tell you whether the app

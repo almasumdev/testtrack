@@ -81,7 +81,7 @@ internal fun CrewRunAppIcons(
 }
 
 /**
- * A small round mark on an app's bottom-end corner, set 2dp past the icon, with a ring in the
+ * A small round mark on an app's bottom-end corner, set 3dp past the icon, with a ring in the
  * card's colour so it reads apart from the art under it.
  */
 @Composable
@@ -93,7 +93,7 @@ private fun BoxScope.Corner(
     Box(
         Modifier
             .align(Alignment.BottomEnd)
-            // The ring sits outside the mark, so the mark itself ends 2dp past the icon.
+            // The ring sits outside the mark, so the mark itself ends 3dp past the icon.
             .offset(x = MarkPast + MarkRing, y = MarkPast + MarkRing)
             .size(MarkSize + MarkRing * 2)
             .clip(CircleShape)
@@ -102,17 +102,19 @@ private fun BoxScope.Corner(
             .clip(CircleShape)
             .background(fill),
         contentAlignment = Alignment.Center,
-    ) { Icon(icon, null, Modifier.size(8.dp), tint = t.inkOn(fill)) }
+    ) { Icon(icon, null, Modifier.size(MarkGlyph), tint = t.inkOn(fill)) }
 }
 
 private const val FAINT = 0.45f
-private val MarkSize = 11.dp
+private val MarkSize = 9.dp
+private val MarkGlyph = 6.5.dp
 private val MarkRing = 1.5.dp
-private val MarkPast = 2.dp
+private val MarkPast = 3.dp
 
+/** [apps] is how many the strip will hold, as far as it is known. */
 @Composable
-internal fun CrewRunAppIconsLoading() {
-    CrewAppIconStrip(CrewRules.NIGHTLY) { side ->
-        repeat(CrewRules.NIGHTLY) { Skeleton(width = side, height = side, corner = side * 0.3f) }
+internal fun CrewRunAppIconsLoading(apps: Int = CrewRules.NIGHTLY) {
+    CrewAppIconStrip(apps) { side ->
+        repeat(apps) { Skeleton(width = side, height = side, corner = side * 0.3f) }
     }
 }

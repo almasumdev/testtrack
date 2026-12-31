@@ -331,7 +331,9 @@ internal val serverAnswerLines: Map<String, ServerLine> =
         "seat.not_yours" to line(R.string.srv_seat_not_yours),
         "seat.moved_crew" to line(R.string.srv_seat_moved_crew),
         "seat.already_out" to line(R.string.srv_seat_already_out),
-        "seat.crew_full_admin_only" to line(R.string.srv_seat_crew_full_admin_only),
+        "seat.crew_full_leave_admin_only" to line(R.string.srv_seat_crew_full_leave_admin_only),
+        // The old key said fourteen people: a server from before crews of sixteen still sends it.
+        "seat.crew_full_admin_only" to line(R.string.srv_seat_crew_full_leave_admin_only),
         "seat.phone_unknown" to line(R.string.srv_seat_phone_unknown),
         "seat.same_phone" to line(R.string.srv_seat_same_phone),
         "seat.app_moved_refresh" to line(R.string.srv_seat_app_moved_refresh),

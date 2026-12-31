@@ -306,6 +306,7 @@ class CrewViewModel : ViewModel() {
         warmer.warm(crews.packageNames())
         if (fromCache) return tabs.seeded(crews)
         freshSeen = true
+        keepStrips(crews)
         if (session != null && !signedOut) keepChatsOf(crews, session)
 
         // Only the first answer after arriving may move the tab, and only from Open to Run.

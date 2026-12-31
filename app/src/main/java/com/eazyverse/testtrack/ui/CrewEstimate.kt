@@ -69,9 +69,12 @@ fun startEstimate(
 
 private const val DAY_SECONDS = 86_400.0
 
-/** "9 of 15 seats left", "1 seat left", or "No seats left" for the open crew's name line. */
-fun seatsLeftText(free: Int): String =
+/** "9 of 15 seats left", "1 seat left", or "No seats left" for the open crew's name line, out of the crew's own [size]. */
+fun seatsLeftText(
+    free: Int,
+    size: Int,
+): String =
     when {
         free <= 0 -> tr(R.string.seat_seats_none)
-        else -> trn(R.plurals.seat_seats_left, free, free, CrewRules.SEATS)
+        else -> trn(R.plurals.seat_seats_left, free, free, size)
     }

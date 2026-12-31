@@ -14,7 +14,7 @@
     <string name="intro_feedback_body">실제 사용자가 내 앱을 써 보고, 내가 요청한 점을 중심으로 Google Play에 피드백을 남겨요. 비용은 돈 대신 tix로 내요.</string>
     <string name="intro_progress_label">크루와 함께 14일</string>
     <string name="intro_progress_title">하루 몇 분, 비용은 0원</string>
-    <string name="intro_progress_body">크루원 15명이 14일 동안 매일 서로의 앱을 열어요.</string>
+    <string name="intro_progress_body">크루원 16명이 14일 동안 매일 서로의 앱을 열어요.</string>
     <string name="intro_share_label">내 앱 추가</string>
     <string name="intro_share_title">링크 하나면 돼요</string>
     <string name="intro_share_body">Play 링크나 패키지 이름을 붙여넣고, 크루에 참여하거나 피드백을 요청해 보세요.</string>

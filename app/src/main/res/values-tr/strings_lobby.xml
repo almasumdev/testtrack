@@ -20,7 +20,7 @@
     <string name="lobby_asked_step_wont">3. Yüklenmiyor mu? Satıra dokunup bildir.</string>
 
     <!-- The card at the top of a crew that has not started yet. -->
-    <string name="lobby_chip_filling">Doluyor, %1$d/%2$d</string>
+    <string name="lobby_chip_filling">Doluyor</string>
     <plurals name="lobby_more_and_starts">
         <item quantity="one">%1$d uygulama daha, tur başlıyor</item>
         <item quantity="other">%1$d uygulama daha, tur başlıyor</item>
