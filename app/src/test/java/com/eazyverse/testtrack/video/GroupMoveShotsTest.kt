@@ -10,7 +10,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import com.eazyverse.testtrack.EnglishWords
@@ -36,11 +38,14 @@ import com.eazyverse.testtrack.ui.CrewPhase
 import com.eazyverse.testtrack.ui.CrewSeatScreen
 import com.eazyverse.testtrack.ui.CrewViewModel
 import com.eazyverse.testtrack.ui.GroupMoveActions
+import com.eazyverse.testtrack.ui.GroupMoveCard
 import com.eazyverse.testtrack.ui.GroupMoveDialog
 import com.eazyverse.testtrack.ui.GroupSheetBody
 import com.eazyverse.testtrack.ui.GroupSheetFrame
 import com.eazyverse.testtrack.ui.MainTab
 import com.eazyverse.testtrack.ui.MeBody
+import com.eazyverse.testtrack.ui.PrivateAddSheet
+import com.eazyverse.testtrack.ui.PrivateTestersBody
 import com.eazyverse.testtrack.ui.SettingsView
 import com.eazyverse.testtrack.ui.canMail
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
@@ -48,7 +53,12 @@ import com.eazyverse.testtrack.ui.theme.exchangeBackground
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.GroupMoveUi
 import com.eazyverse.testtrack.viewmodel.GroupUi
+import com.eazyverse.testtrack.viewmodel.InviteRefusal
 import com.eazyverse.testtrack.viewmodel.MoveApp
+import com.eazyverse.testtrack.viewmodel.PrivateNight
+import com.eazyverse.testtrack.viewmodel.PrivateResults
+import com.eazyverse.testtrack.viewmodel.PrivateState
+import com.eazyverse.testtrack.viewmodel.PrivateTester
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.RoborazziTaskType
 import com.github.takahirom.roborazzi.captureScreenRoboImage
@@ -121,7 +131,8 @@ class GroupMoveShotsTest {
         joined: Boolean = false,
         apps: List<MoveApp> = emptyList(),
         moment: MoveMoment = MoveMoment.AFTER,
-    ) = GroupMoveUi.Ask(joined, apps, moment)
+        onOlder: Boolean = true,
+    ) = GroupMoveUi.Ask(joined, apps, moment, onOlder)
 
     // ------------------------------------------------------------------ the dialog
 
@@ -139,13 +150,18 @@ class GroupMoveShotsTest {
         }
     }
 
-    @Test fun checking() = dialog("04-checking", GroupMoveUi.Checking(emptyList(), MoveMoment.BEFORE))
+    @Test fun checking() = dialog("04-checking", GroupMoveUi.Checking(emptyList(), MoveMoment.BEFORE, onOlder = true))
 
-    @Test fun done() = dialog("05-done", GroupMoveUi.Done(emptyList(), MoveMoment.AFTER))
+    @Test fun done() = dialog("05-done", GroupMoveUi.Done(emptyList(), MoveMoment.AFTER, onOlder = true))
 
     @Test fun notFound() = dialog("06-not-found", GroupMoveUi.NotFound(Sam.email))
 
     @Test fun couldNotCheck() = dialog("07-no-connection", GroupMoveUi.CouldNotCheck)
+
+    /** Never in the older group, so never told about it. */
+    @Test fun newTester() = dialog("09-new-tester", ask(onOlder = false))
+
+    @Test fun newTesterDone() = dialog("09-new-tester-done", GroupMoveUi.Done(emptyList(), MoveMoment.AFTER, onOlder = false))
 
     @Test fun stop() = dialog("08-stop", GroupMoveUi.ConfirmStop(ask()))
 
@@ -213,6 +229,31 @@ class GroupMoveShotsTest {
             TabShell(MainTab.APPS, alerts = setOf(MainTab.PROFILE, MainTab.APPS)) { AppsBody(list, toMove = setOf(tasks.id, water.id)) }
         }
 
+    /** After Send, for an app still on the older group: the address stays and the card says what to do. */
+    @Test fun privateInvite() {
+        val email = "lina@example.com"
+        val testers =
+            listOf(
+                PrivateTester("t1", "s1", "Omar Faruk", state = PrivateState.ACCEPTED, firstNight = 6, day = 6, nights = listOf(PrivateNight(6, true))),
+            )
+        shot("13-private-invite", typed = email) {
+            Inset {
+                PrivateTestersBody(tasks.name, "Crew 63", 6, 8, PrivateResults("s1", tasks.name, 14, testers), null, true, {}, {}, {}, {})
+            }
+            PrivateAddSheet(
+                appName = tasks.name,
+                packageName = tasks.pkg,
+                icon = tasks.icon,
+                crewName = "Crew 63",
+                busy = false,
+                refusal = InviteRefusal(email, "group_move", "", toMove = true),
+                onSend = { _, _ -> },
+                onDismiss = {},
+                moveCard = { GroupMoveCard(busy = false, failure = null) {} },
+            )
+        }
+    }
+
     @Test fun seat() {
         val crews = CrewViewModel().apply { preview(emptyList(), tab = CrewPhase.OPEN) }
         val apps =
@@ -258,6 +299,8 @@ class GroupMoveShotsTest {
         dark: Boolean = false,
         /** A second picture, of the end of the page. */
         thenEnd: String? = null,
+        /** Put in the page's one field before the picture. */
+        typed: String? = null,
         page: @Composable () -> Unit,
     ) {
         val frame = Frame(compose)
@@ -269,6 +312,10 @@ class GroupMoveShotsTest {
             }
         }
         frame.settle(1_200, idle = false)
+        if (typed != null) {
+            compose.onNode(hasSetTextAction()).performTextReplacement(typed)
+            frame.settle(800, idle = false)
+        }
         capture(name)
         if (thenEnd == null) return
         repeat(4) {
