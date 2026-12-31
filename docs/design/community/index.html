@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestTrack community</title>
+<link rel="icon" href="pictures/testtrack.png">
+<style>
+@font-face{font-family:"BarlowApp";font-weight:400;src:url("../../../app/src/main/res/font/barlow_regular.ttf")}
+@font-face{font-family:"BarlowApp";font-weight:500;src:url("../../../app/src/main/res/font/barlow_medium.ttf")}
+@font-face{font-family:"BarlowApp";font-weight:600;src:url("../../../app/src/main/res/font/barlow_semibold.ttf")}
+@font-face{font-family:"BarlowApp";font-weight:700;src:url("../../../app/src/main/res/font/barlow_bold.ttf")}
+:root{
+  --ice:#F7FCFF;--sky:#E4F0F7;--line:#C8DDEA;--ink:#142F43;--ink2:#3B566A;--ocean:#32729B;--deep:#1B4B69;
+  --coral:#F3917A;--mint:#66CEB7;--cream:#FFFCF1;--accent:#3A5B73;--tile:#DCE6EE;
+  --bn:"Nirmala UI","Noto Sans Bengali";--third:"Roboto","Segoe UI",var(--bn),system-ui,sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--ice);color:var(--ink);font:400 16px/1.5 "BarlowApp","Barlow",var(--bn),system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+svg{display:block;flex:none}
+.wrap{max-width:1368px;margin:0 auto;padding:0 32px}
+
+/* top */
+.hero{background:linear-gradient(160deg,#2A6C94,#143C57);color:#fff;padding:44px 0 56px}
+.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.04;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.hero .sub{font-size:19px;color:#D5EAF7;margin-top:10px}
+.tree{margin-top:36px}
+.root{display:flex;justify-content:center}
+.addr{display:flex;align-items:center;gap:14px;background:var(--cream);color:var(--ink);border-radius:999px;padding:8px 8px 8px 10px;font-weight:700;font-size:21px}
+.addr img{width:48px;height:48px;border-radius:50%}
+.addr span{overflow-wrap:anywhere;line-height:1.2}
+.trunk{height:44px;position:relative;margin:0 calc((100% - 72px)/8)}
+.trunk::before{content:"";position:absolute;left:50%;top:0;height:22px;width:3px;margin-left:-1.5px;background:#80BCDE}
+.trunk::after{content:"";position:absolute;left:-1.5px;right:-1.5px;top:22px;bottom:0;border:3px solid #80BCDE;border-bottom:0;border-radius:14px 14px 0 0}
+.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
+.fam::before,.fam::after{content:"";position:absolute;top:-22px;height:22px;width:3px;background:#80BCDE}
+.fam::before{left:calc(37.5% - 4.5px)}.fam::after{left:calc(62.5% + 1.5px)}
+.plat{background:var(--ice);color:var(--ink);border-radius:22px;padding:18px 18px 10px}
+.plat h3{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;padding-bottom:8px}
+.place{display:flex;gap:12px;align-items:center;padding:9px 0;min-height:62px}
+.place img{width:44px;height:44px;border-radius:50%}
+.place b{text-wrap:balance;display:block;font-weight:600;line-height:1.25}
+.place span{display:block;font-size:14px;line-height:1.35;color:var(--ink2)}
+
+/* jump bar */
+nav{position:sticky;top:0;z-index:5;background:var(--ice);border-bottom:1px solid var(--line)}
+nav div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:6px;padding-bottom:6px}
+nav a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:15px;min-height:44px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:8px;color:var(--ink2)}
+nav a:hover{background:var(--sky);color:var(--ink)}
+
+section{padding:64px 0 8px}
+section:last-of-type{padding-bottom:88px}
+h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:14px}
+.under{color:var(--ink2);font-size:18px;margin-top:6px;max-width:74ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,308px);gap:32px 24px;margin-top:28px;align-items:start}
+.strip{display:contents}
+.fr{min-width:0}
+.fr>h3{font-size:18px;line-height:1.25;font-weight:700}
+.fr>p{font-size:15px;line-height:1.35;color:var(--ink2);margin:2px 0 12px;min-height:21px}
+.wide{grid-column:1/-1}.pan{grid-column:1/-1}
+@media (min-width:1368px){.wide{grid-column:span 3}.pan{grid-column:span 2}.pan.one{grid-column:span 1}.pan.big3{grid-column:span 3;columns:2;column-gap:32px}.pan.big3 h3{column-span:all}.wide.tall{grid-row:span 2}.wide.tall .web{height:1369px}}
+
+/* devices */
+.phone{width:308px;height:640px;border:7px solid #14232F;border-radius:38px;background:#fff;overflow:hidden;display:flex;flex-direction:column;color:#111B21;font:400 14px/1.42 var(--third)}
+.scr{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;overflow-wrap:break-word}
+.scr::-webkit-scrollbar{display:none}
+.st{display:flex;justify-content:space-between;align-items:center;padding:8px 22px 2px;font-size:12.5px;font-weight:600;flex:none}
+.st i{width:22px;height:11px;border-radius:4px;background:currentColor;opacity:.75}
+.web{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;height:640px;display:flex;flex-direction:column;font:400 15px/1.45 var(--third);color:#050505}
+.url{flex:none;display:flex;align-items:center;gap:8px;background:var(--sky);padding:8px 12px;font-size:13px;color:var(--ink2)}
+.url span{flex:1;background:#fff;border-radius:999px;padding:5px 14px;min-width:0;overflow-wrap:anywhere}
+.tx{white-space:pre-wrap;overflow-wrap:break-word}
+.tx a,.lnk{color:#027EB5;text-decoration:none}
+
+/* chat apps */
+.bar{display:flex;align-items:center;gap:10px;padding:7px 12px;flex:none;min-height:56px}
+.bar .n{flex:1;min-width:0}.bar b{display:block;font-size:15.5px;font-weight:600;line-height:1.2}.bar small{display:block;font-size:12.5px;color:#5B6B74}
+.av{width:38px;height:38px;border-radius:50%;flex:none;object-fit:cover}.av.sq{border-radius:11px}
+.pin{display:flex;gap:9px;align-items:center;background:#fff;border-top:1px solid #E9EDEF;padding:8px 14px;font-size:13px;line-height:1.3;flex:none;color:#3B4A54}
+.chat{padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.bub{background:#fff;border-radius:4px 12px 12px 12px;padding:8px 10px;max-width:92%;align-self:flex-start;box-shadow:0 1px 0 rgba(11,20,26,.12)}
+.bub .w{font-size:13px;font-weight:600;color:#1F6E8C;margin-bottom:2px}
+.bub .t{float:right;font-size:11.5px;color:#5B6B74;margin:6px 0 -2px 10px}
+.foot{flex:none;background:#fff;border-top:1px solid #E9EDEF;padding:13px 14px 17px;text-align:center;font-size:13px;color:#3B4A54}
+.inp{flex:none;display:flex;gap:8px;align-items:center;padding:8px 10px 14px}
+.inp span{flex:1;background:#fff;border-radius:999px;padding:9px 16px;color:#5B6B74}
+.inp i{width:38px;height:38px;border-radius:50%;background:#1DAA61;color:#fff;display:grid;place-items:center}
+.wabg{background:#F1ECE4}
+.li{display:flex;gap:12px;align-items:center;padding:9px 16px;min-height:64px}
+.li .n{flex:1;min-width:0}.li b{display:block;font-size:15.5px;font-weight:600;line-height:1.25}.li small{display:block;font-size:13px;line-height:1.35;color:#5B6B74}
+.meg{width:44px;height:44px;border-radius:13px;background:#D9FDD3;color:#0B6B4F;display:grid;place-items:center;flex:none}
+.lab{padding:12px 16px 4px;font-size:13px;font-weight:600;color:#5B6B74}
+.big{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 16px 16px;gap:3px}
+.big img{width:104px;height:104px;border-radius:50%;margin-bottom:8px}.big img.sq{border-radius:28px}
+.big b{font-size:20px;line-height:1.2}.big small{font-size:13.5px;color:#5B6B74}
+.gapb{height:8px;background:#F0F2F5}
+.pad{padding:12px 16px 20px}
+.tgbg{background:linear-gradient(170deg,#D4E6C8,#B3D3B8 55%,#A9CDC9)}
+.tg .pin{border-left:3px solid #3390EC;margin:0;padding-left:11px}.tg .pin b{color:#2578C7;display:block}
+.cm{border-top:1px solid #E6EBEE;margin:8px -10px -8px;padding:9px 12px;color:#2578C7;font-weight:600;font-size:13.5px;clear:both}
+
+/* Facebook */
+.fb{background:#F0F2F5;container-type:inline-size}
+.fb .top{background:#fff}
+.cover{display:block;width:100%;aspect-ratio:2.6;object-fit:cover}
+.fbh{padding:16px 24px 0}
+.fbh h4{margin:0;font-size:26px;line-height:1.15;font-weight:700}
+.fbh .m{display:flex;align-items:center;gap:6px;color:#5A5E64;font-size:14px;margin-top:4px}
+.fbh .m b{color:#050505}
+.fbb{display:flex;gap:8px;padding:14px 0 12px;flex-wrap:wrap}
+.fbb span{background:#E4E6EB;border-radius:8px;padding:8px 16px;font-weight:600;font-size:14.5px}.fbb .p{background:#0866FF;color:#fff}
+.tabs{display:flex;gap:22px;border-top:1px solid #DADDE1;font-weight:600;font-size:14.5px;color:#5A5E64;overflow:hidden}
+.tabs span{padding:13px 0 11px}.tabs .on{color:#0064D1;border-bottom:3px solid #0866FF}
+.cols{align-items:start;display:grid;grid-template-columns:1fr 340px;gap:16px;padding:16px 24px}
+.card{background:#fff;border-radius:10px;padding:14px 16px;font-size:14.5px}
+.card h5{margin:0 0 8px;font-size:16px}
+.who{display:flex;gap:10px;align-items:center;margin-bottom:10px}.who b{display:block;line-height:1.25}.who small{color:#5A5E64;font-size:13px;display:flex;gap:4px;align-items:center}
+@container (max-width:720px){.cols{grid-template-columns:1fr;padding:12px}.fbh{padding:12px 14px 0}.fbh h4{font-size:21px}.cover{aspect-ratio:1640/856}}
+.fq{padding:12px 16px}.fq .tx{font-weight:600;font-size:14px}
+.fq div+div{margin-top:7px;border:1px solid #B9BEC4;border-radius:9px;padding:9px 12px;color:#5A5E64}
+.rl{display:grid;grid-template-columns:26px 1fr;padding:10px 16px}.rl b{font-size:15px}.rl .tx{grid-column:2;font-size:13.5px;color:#40454B}
+.blue{background:#0866FF;color:#fff;text-align:center;font-weight:600;border-radius:9px;padding:11px;margin:8px 16px 18px}
+.ms .bub{background:#F0F0F0;box-shadow:none;border-radius:18px}
+
+/* paste list */
+.pan{background:var(--sky);border-radius:22px;padding:18px 20px 12px}
+.pan h3{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.pan h4{break-after:avoid;margin:14px 0 2px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px}
+.pan h4 img{width:26px;height:26px;border-radius:50%}
+.cp{position:relative;border-top:1px solid var(--line);break-inside:avoid;--b:84px}.cp.two{--b:148px}
+.cp .bs{position:absolute;right:0;top:0;display:flex;gap:6px}
+.pan h3+.cp,.pan h4+.cp{border-top:0}
+.cp summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;list-style:none;padding:6px var(--b) 6px 0;font-weight:600;line-height:1.25}
+.cp summary::-webkit-details-marker{display:none}
+.cp summary span{min-width:0}
+.cp summary::before{content:"";flex:none;width:8px;height:8px;border:solid var(--ocean);border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);margin-right:2px;transition:transform .15s}
+.cp details[open] summary::before{transform:rotate(45deg)}
+.cp summary small{white-space:nowrap;margin-left:10px;font-size:13.5px;font-weight:400;color:var(--ink2)}
+.cp .tx{background:#fff;border-radius:12px;padding:12px 14px;margin:2px 0 12px;font-size:15px}
+.btn{flex:none;border:0;background:var(--ocean);color:#fff;font-weight:600;font-size:15px;border-radius:999px;min-height:36px;padding:0 16px;margin:6px 0;display:inline-flex;align-items:center;gap:7px;position:relative;text-decoration:none}
+.btn::after{content:"";position:absolute;inset:-6px 0}
+.btn:hover{background:var(--deep)}.btn.done{background:#1F7C67}
+.btn.tall{min-height:48px;margin:0;padding:0 20px}
+
+/* pictures */
+.pics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) ;gap:24px;margin-top:28px}
+.pic img{box-shadow:0 0 0 1px var(--line);width:100%;display:block;border-radius:50%}
+.pic h3,.cov h3{font-size:18px;margin-top:12px}
+.pic p,.cov p{font-size:15px;color:var(--ink2);line-height:1.35}
+.cov{margin-top:32px;display:grid;grid-template-columns:minmax(0,820px) 1fr;gap:24px;align-items:end}
+.cov img{width:100%;display:block;border-radius:16px}
+.cov h3{margin-top:0}
+
+/* our app */
+.app{background:var(--bg);color:var(--text);font-family:"BarlowApp","Barlow",var(--bn),sans-serif}
+.lt{--bg:#F7FCFF;--text:#142F43;--sub2:#59758A;--sh:#fff;--cl:#E1ECF3;--pr:#3A5B73;--on:#fff;--tl:#DCE6EE;--tk:#3A5B73;--gh:#142F43}
+.dk{--bg:#0F1011;--text:#ECEEF0;--sub2:#9DA3A9;--sh:#1C1E20;--cl:#2D3034;--pr:#93B3CA;--on:#0F1011;--tl:#2A2D31;--tk:#A2BED2;--gh:#ECEEF0}
+.app .pb{height:58px;display:flex;align-items:center;gap:8px;padding:0 4px;font-size:20px;font-weight:700;flex:none}
+.app .pb span{width:44px;height:48px;display:grid;place-items:center}
+.ab{padding:4px 16px 20px;text-align:center}
+.ab .mk{width:80px;height:80px;margin:0 auto;background:url(../../../branding/foreground.png) center/149px}
+.ab .nm{font-size:26px;line-height:30px;font-weight:700;margin-top:12px}
+.ab .v{font-size:13px;color:var(--sub2)}
+.ab .l{font-size:15px;line-height:21px;color:var(--sub2);margin-top:6px}
+.ab .q{font-size:17px;line-height:22px;font-weight:700;margin-top:24px}
+.ab .stars{display:flex;justify-content:center;color:var(--sub2);margin-top:6px}.ab .stars span{width:46px;height:44px;display:grid;place-items:center}
+.ab .c{font-size:14px;line-height:20px;color:var(--sub2);margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.tiles div{font-size:12.5px;font-weight:600;line-height:16px}
+.tiles i{width:56px;height:56px;border-radius:16px;background:var(--sh);border:1px solid var(--cl);display:grid;place-items:center;margin:0 auto 8px}
+.mkr{display:flex;align-items:center;gap:14px;text-align:left;margin-top:16px;min-height:64px}.mkr i{width:48px;height:48px;border-radius:50%;background:var(--tl);color:var(--tk);display:grid;place-items:center}.mkr b{display:block;font-size:16px;font-weight:600}.mkr small{font-size:13px;color:var(--sub2)}
+.pill{border-radius:999px;min-height:50px;display:flex;align-items:center;justify-content:center;font-weight:600;background:var(--pr);color:var(--on);margin-top:10px}.pill.q2{background:var(--tl);color:var(--tk)}
+
+/* our web page */
+.site{container-type:inline-size;color:#0F172A;font-family:"Inter","Segoe UI",var(--bn),sans-serif}
+.site .sh{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid #E2E8F0}
+.site .sh img{height:30px}.site .sh span{color:#475569;font-weight:500;font-size:14px}
+.sg{display:grid;grid-template-columns:300px 1fr;gap:44px;padding:36px 28px}
+.sg h4{margin:16px 0 8px;font-size:30px;line-height:1.12;letter-spacing:-.02em}
+.sg p{color:#475569;font-size:15.5px}
+.sg .hd>img{width:92px;border-radius:50%}
+.get{display:inline-flex;align-items:center;gap:9px;background:#0F172A;color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;margin-top:18px}
+.sr{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #E2E8F0}
+.sr:first-child{border-top:0;padding-top:4px}
+.sr .n{flex:1;min-width:0}.sr b{display:block;font-size:16.5px;line-height:1.25}.sr small{display:block;color:#475569;font-size:14px;line-height:1.35}
+.sr em{font-style:normal;font-weight:600;background:#2563EB;color:#fff;border-radius:999px;padding:9px 18px;font-size:14.5px}
+.sr em.s{background:#E8EEF9;color:#1D4ED8}
+@container (min-width:621px){.sr{padding:19px 0}.sr>svg{width:42px;height:42px}.sr b{font-size:18px}.sr small{font-size:15px}.sg h4{font-size:36px}.sg .hd>img{width:128px}}
+@container (max-width:620px){.sg{grid-template-columns:1fr;gap:20px;padding:22px 16px}.sg h4{font-size:26px}.sg .hd>img{width:72px}.site .sh{padding:12px 16px}.sr{gap:11px}.sr em{padding:9px 14px}}
+.maps{margin-top:6px}.maps div{display:flex;gap:12px;align-items:center;min-height:52px;border-top:1px solid var(--line);font-weight:600;overflow-wrap:anywhere}.maps div:first-child{border-top:0}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 40px;margin:30px 0 22px;padding:0;list-style:none}
+.rules li{display:flex;gap:16px}
+.rules i{width:56px;height:76px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--cream);border:6px solid var(--coral);border-width:9px 6px 11px;color:#17253B;transform:rotate(-6deg)}
+.rules li:nth-child(even) i{border-color:var(--mint);transform:rotate(6deg)}
+.rules b{display:block;font-size:19px;line-height:1.25;font-weight:700}
+.rules span{display:block;color:var(--ink2);margin-top:4px}
+
+/* switches */
+.ppl{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.ppl>div{display:flex;gap:18px;align-items:center;border-radius:22px;padding:22px 24px;color:var(--ink)}
+.ppl .o{background:var(--coral)}.ppl .h{background:var(--mint)}
+.ppl h3{font-size:24px;line-height:1.15}.ppl p{font-size:16.5px;line-height:1.4;margin-top:4px}
+.sws{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.sw{border:1px solid var(--line);border-radius:22px;padding:18px 20px 8px;background:#fff}
+.sw h3{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.2;padding-bottom:8px}
+.sw h3 img{width:34px;height:34px;border-radius:50%;margin-left:auto}
+.r{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center}
+.r b{font-weight:600}.r p{grid-column:1/-1;font-size:14.5px;line-height:1.4;color:var(--ink2);display:flex;gap:9px;align-items:flex-start}
+.tag{border-radius:999px;font-weight:600;font-size:14px;padding:3px 12px;background:var(--tile)}
+.tag.own{background:var(--ocean);color:#fff}.tag.all{background:#BFEBDF}
+.tog{width:32px;height:18px;border-radius:9px;background:#8DA3B2;flex:none;position:relative;margin-top:1px}
+.tog::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:3px;left:3px}
+.tog.on{background:#1F7C67}.tog.on::after{left:17px}
+.tog.x{visibility:hidden;width:0;margin-right:-9px}
+.sw.safe{background:var(--deep);border-color:var(--deep);color:#fff}.sw.safe .r{border-color:rgba(255,255,255,.22);grid-template-columns:auto 1fr}.sw.safe p{color:#D5EAF7}
+
+/* week */
+.tb{margin-top:28px;border-collapse:collapse;width:100%}
+.tb th,.tb td{border-top:1px solid var(--line);padding:12px 8px;text-align:center;font-weight:400}
+.tb thead th{border:0;font-size:14px;font-weight:600;line-height:1.2;vertical-align:bottom;width:14%}
+.tb thead th:first-child{width:auto}
+.tb thead svg{margin:0 auto 6px}
+.tb tbody th{text-align:left;font-size:19px;font-weight:700;line-height:1.25;padding-left:0}
+.tb tbody th span{display:block;font-size:16px;font-weight:400;color:var(--ink2)}
+.ok{width:34px;height:34px;border-radius:50%;background:var(--mint);color:#17253B;display:grid;place-items:center;margin:0 auto}
+.auto{font-size:13.5px;font-weight:600;background:var(--tile);border-radius:999px;padding:4px 10px;display:inline-block;line-height:1.2}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;align-items:start}
+.three .pan{grid-column:auto;padding:6px 18px}.three .cp{border-top:0}.three .tx{margin-bottom:10px}
+
+/* order */
+.lanes{list-style:none;margin:28px 0 0;padding:0;position:relative}
+.lh{display:grid;grid-template-columns:1fr 64px 1fr;font-size:22px;font-weight:700;padding-bottom:12px;margin-top:28px}
+.lh span:first-child{text-align:right}.lh span:last-child{grid-column:3}
+.lh+.lanes{margin-top:0}
+.lanes::before{content:"";position:absolute;left:50%;top:20px;bottom:20px;width:4px;margin-left:-2px;background:var(--line)}
+.lanes li{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;min-height:76px;position:relative}
+.lanes .no{grid-column:2;grid-row:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:19px;margin:0 auto;background:var(--coral)}
+.lanes .s{grid-column:1;grid-row:1;text-align:right;display:flex;flex-direction:row-reverse;align-items:center;gap:14px}
+.lanes .c .no{background:var(--mint)}.lanes .c .s{grid-column:3;text-align:left;flex-direction:row}
+.lanes b{display:block;font-size:18px;line-height:1.3;font-weight:600}
+.lanes small{display:block;font-size:15.5px;line-height:1.35;color:var(--ink2)}
+.lanes .by{display:none}
+.lanes .s>svg,.lanes .s>img{width:34px;height:34px;flex:none}.lanes .s>img{border-radius:50%}
+
+@media (max-width:1100px){
+  .fam{grid-template-columns:1fr 1fr}.trunk,.fam::before,.fam::after{display:none}.root{justify-content:flex-start;margin-bottom:24px}
+  .sws,.rules{grid-template-columns:1fr 1fr}.three{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .hero{padding:28px 0 32px}.hero .sub{font-size:17px}
+  .addr{font-size:17px;gap:10px;width:100%}.addr span{flex:1}.addr img{width:42px;height:42px}
+  .fam{grid-template-columns:1fr;gap:14px}
+  section{padding-top:48px}h2{font-size:28px}.under{font-size:17px}
+  .grid{display:block}
+  .grid>*{margin-bottom:26px}
+  .strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 26px;padding:0 16px 6px;scroll-padding:0 16px;scrollbar-width:none}
+  .strip .fr{flex:0 0 308px;scroll-snap-align:start}
+  .web{height:600px}
+  .pics{grid-template-columns:1fr 1fr;gap:22px 16px}
+  .cov{grid-template-columns:1fr;gap:12px}
+  .ppl,.sws,.rules{grid-template-columns:minmax(0,1fr)}.ppl,.sws{gap:16px}.rules{gap:22px}
+  .pan{padding:16px 14px 8px}
+  .tb th,.tb td{padding:12px 2px}.tb thead th{width:13.5%;font-size:12.5px}.tb tbody th{font-size:17px}.tb tbody th span{font-size:14.5px}.auto{font-size:12px;padding:4px 7px}.tb thead svg{width:22px;height:22px}
+  .lh{display:none}.lanes{margin-top:20px}.lanes::before{left:22px}
+  .lanes li{grid-template-columns:44px 1fr;gap:14px;padding:8px 0}
+  .lanes .no{grid-column:1}.lanes .s,.lanes .c .s{grid-column:2;text-align:left;flex-direction:row-reverse;justify-content:space-between}
+  .lanes .by{display:block;font-size:14px;font-weight:700;color:var(--ink2)}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>The TestTrack community</h1>
+  <p class="sub">One address leads to every place. All of them are yours.</p>
+  <div class="tree">
+    <div class="root"><div class="addr"><img src="pictures/testtrack.png" alt=""><span>eazyverse.com/<wbr>testtrack/<wbr>community</span><button class="btn tall" data-t="link">Copy</button></div></div>
+    <div class="trunk"></div>
+    <div class="fam" id="fam"></div>
+  </div>
+</div></header>
+<nav aria-label="Jump to"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<div aria-live="polite" id="say" style="position:absolute;left:-9999px"></div>
+<script>
+const WEB = 'https://eazyverse.com/testtrack/community';
+const PLAY = 'https://play.google.com/store/apps/details?id=com.eazyverse.testtrack';
+
+const RULES_EN = `1. Be kind.
+2. No spam and no paid testing offers.
+3. No fake reviews and no review swaps.
+4. Do not share passwords or personal data.
+5. Ask questions about the app in Help.
+6. The TestTrack team decides.`;
+const RULES_BN = `1. সবার সাথে ভালো ব্যবহার করুন।
+2. স্প্যাম আর টাকা নিয়ে টেস্ট করার অফার চলবে না।
+3. ফেক রিভিউ বা রিভিউ অদলবদল চলবে না।
+4. পাসওয়ার্ড বা ব্যক্তিগত তথ্য শেয়ার করবেন না।
+5. অ্যাপ নিয়ে প্রশ্ন থাকলে Help-এ লিখুন।
+6. সিদ্ধান্ত TestTrack টিমের।`;
+
+const FIRST = `Welcome to the TestTrack community.
+
+Here you will find:
+1. News from the TestTrack team.
+2. Help when something in the app does not work.
+3. Other Android developers who are in closed testing too.
+
+New here? TestTrack is a free app where developers test each other's apps. 15 developers make a crew. Each brings one app, and everyone opens the other 14 every day for 14 days.
+
+Get the app: ${PLAY}
+All our places: ${WEB}
+
+TestTrack কমিউনিটিতে স্বাগতম।
+
+এখানে পাবেন:
+1. TestTrack টিমের খবর।
+2. অ্যাপে কিছু কাজ না করলে হেল্প।
+3. closed testing করছেন এমন আরও Android ডেভেলপার।
+
+নতুন এসেছেন? TestTrack একটা ফ্রি অ্যাপ, এখানে ডেভেলপাররা একে অপরের অ্যাপ টেস্ট করেন। 15 জন ডেভেলপার মিলে একটা crew। প্রত্যেকে একটা করে অ্যাপ আনেন, আর 14 দিন ধরে প্রতিদিন বাকি 14টা অ্যাপ খোলেন।`;
+
+const GUIDE = `Start here: how TestTrack works
+
+1. Install TestTrack from Google Play.
+2. Sign in with Google.
+3. Take a seat in the open crew with one app that is in closed testing.
+4. Wait for all 15 seats to fill. The crew starts at midnight.
+5. Open the other 14 apps every day for 14 days.
+6. Then apply for production access in Play Console. Google Play decides.
+
+Get the app: ${PLAY}
+All our places: ${WEB}
+
+শুরু করুন এখান থেকে
+
+1. Google Play থেকে TestTrack ইনস্টল করুন।
+2. Google দিয়ে সাইন-ইন করুন।
+3. closed testing-এ আছে এমন একটা অ্যাপ নিয়ে খোলা crew-তে সিট নিন।
+4. 15টা সিট ভরা পর্যন্ত অপেক্ষা করুন। Crew শুরু হয় রাত 12টায়।
+5. 14 দিন ধরে প্রতিদিন বাকি 14টা অ্যাপ খুলুন।
+6. এরপর Play Console-এ production access-এর জন্য apply করুন। সিদ্ধান্ত Google Play-র।`;
+
+const ABOUT_EN = `TestTrack is a free Android app where developers test each other's apps.
+
+On a new personal developer account, Google Play asks for a closed test with at least 12 testers for 14 days in a row before you can apply for production access. In TestTrack, 15 developers make a crew. Each brings one app, and everyone opens the other 14 every day for 14 days.`;
+const ABOUT_BN = `TestTrack একটা ফ্রি Android অ্যাপ, এখানে ডেভেলপাররা একে অপরের অ্যাপ টেস্ট করেন।
+
+নতুন personal developer account-এ production access-এর জন্য apply করার আগে Google Play কমপক্ষে 12 জন টেস্টার নিয়ে টানা 14 দিনের একটা closed test চায়। TestTrack-এ 15 জন ডেভেলপার মিলে একটা crew হয়। প্রত্যেকে একটা করে অ্যাপ আনেন, আর 14 দিন ধরে প্রতিদিন বাকি 14টা অ্যাপ খোলেন।`;
+const LINKS = `Get the app: ${PLAY}
+All our places: ${WEB}
+
+TestTrack is an independent app. Google Play decides who gets production access.`;
+
+const T = {
+  wa_name: { l: 'Community name', max: 100, t: 'TestTrack' },
+  wa_desc: { l: 'Community description', max: 2048, t: `${ABOUT_EN}
+
+Our groups:
+1. Announcements: news from the TestTrack team.
+2. Help: questions about the app.
+3. Developers' chat: closed testing and Play Console talk.
+4. বাংলা আড্ডা: the same talk in Bangla.
+
+Rules:
+${RULES_EN}
+
+${LINKS}
+
+${ABOUT_BN}
+
+নিয়ম:
+${RULES_BN}` },
+  first: { l: 'First announcement', t: FIRST },
+  help_name: { l: 'Group name', max: 100, t: 'TestTrack: Help' },
+  help_desc: { l: 'Description', max: 2048, t: `Questions about the TestTrack app.
+TestTrack অ্যাপ নিয়ে প্রশ্ন করুন এখানে।` },
+  help_pin: { l: 'Welcome message, pin it', t: `Welcome to Help. Ask here when something in TestTrack does not work.
+
+Please send:
+1. What you tapped.
+2. What happened.
+3. A screenshot.
+4. Your app version, from the About page.
+
+Hide any password or email in the screenshot first.
+
+Help-এ স্বাগতম। TestTrack-এ কিছু কাজ না করলে এখানে লিখুন।
+
+সাথে দিন:
+1. কোথায় ট্যাপ করেছেন।
+2. তারপর কী হয়েছে।
+3. একটা স্ক্রিনশট।
+4. অ্যাপের ভার্সন, About পেজে আছে।
+
+স্ক্রিনশটে পাসওয়ার্ড বা ইমেইল থাকলে আগে ঢেকে দিন।` },
+  chat_name: { l: 'Group name', max: 100, t: "TestTrack: Developers' chat" },
+  chat_desc: { l: 'Description', max: 2048, t: `Closed testing, Play Console and building Android apps.
+closed testing, Play Console আর Android অ্যাপ বানানো নিয়ে কথা।` },
+  chat_pin: { l: 'Welcome message, pin it', t: `Welcome to the Developers' chat.
+
+1. Say hello and tell us what you are building.
+2. Ask anything about closed testing or Play Console.
+3. Need testers? Open TestTrack and take a seat in a crew.
+4. Is something wrong in the app? Write in Help.
+
+Developers' chat-এ স্বাগতম।
+
+1. কী বানাচ্ছেন, জানান।
+2. closed testing বা Play Console নিয়ে যেকোনো প্রশ্ন করুন।
+3. টেস্টার দরকার? TestTrack খুলে crew-তে সিট নিন।
+4. অ্যাপে সমস্যা? Help-এ লিখুন।` },
+  bn_name: { l: 'Group name', max: 100, t: 'TestTrack: বাংলা আড্ডা' },
+  bn_desc: { l: 'Description', max: 2048, t: 'closed testing, Play Console আর অ্যাপ বানানো নিয়ে বাংলায় আড্ডা।' },
+  bn_pin: { l: 'Welcome message, pin it', t: `বাংলা আড্ডায় স্বাগতম।
+
+1. কী বানাচ্ছেন, জানান।
+2. closed testing বা Play Console-এ কোথায় আটকে আছেন, লিখুন।
+3. টেস্টার দরকার? TestTrack খুলে crew-তে সিট নিন।
+4. অ্যাপে সমস্যা? Help-এ লিখুন।` },
+
+  fb_name: { l: 'Group name', max: 75, t: 'TestTrack: 12 Testers for 14 Days' },
+  fb_desc: { l: 'Description', max: 3000, t: `${ABOUT_EN}
+
+This group is for Android developers who are in closed testing or about to start.
+
+What to post here:
+1. Questions about closed testing and Play Console.
+2. What you are building, and where you are stuck.
+3. Questions about the TestTrack app.
+
+Need testers? Install TestTrack and take a seat in a crew. It is free.
+
+${LINKS}
+
+${ABOUT_BN}
+
+এখানে কী পোস্ট করবেন:
+1. closed testing আর Play Console নিয়ে প্রশ্ন।
+2. কী বানাচ্ছেন, কোথায় আটকে আছেন।
+3. TestTrack অ্যাপ নিয়ে প্রশ্ন।
+
+টেস্টার দরকার? TestTrack ইনস্টল করে crew-তে সিট নিন। এটা ফ্রি।` },
+  r1t: { l: 'Rule 1, title', max: 50, t: 'Be kind' },
+  r1d: { l: 'Rule 1, text', max: 200, t: `Everyone here is building something. Help each other.
+সবার সাথে ভালো ব্যবহার করুন।` },
+  r2t: { l: 'Rule 2, title', max: 50, t: 'No spam or paid testing offers' },
+  r2d: { l: 'Rule 2, text', max: 200, t: `Do not sell testers or post the same thing again and again.
+স্প্যাম আর টাকা নিয়ে টেস্ট করার অফার চলবে না।` },
+  r3t: { l: 'Rule 3, title', max: 50, t: 'No fake reviews or review swaps' },
+  r3d: { l: 'Rule 3, text', max: 200, t: `Do not ask for or offer Google Play ratings or reviews.
+ফেক রিভিউ বা রিভিউ অদলবদল চলবে না।` },
+  r4t: { l: 'Rule 4, title', max: 50, t: 'No passwords or personal data' },
+  r4d: { l: 'Rule 4, text', max: 200, t: `Test logins go in the TestTrack app, not in a post.
+পাসওয়ার্ড বা ব্যক্তিগত তথ্য শেয়ার করবেন না।` },
+  r5t: { l: 'Rule 5, title', max: 50, t: 'The TestTrack team decides' },
+  r5d: { l: 'Rule 5, text', max: 200, t: `The team can remove a post or a member who breaks a rule.
+সিদ্ধান্ত TestTrack টিমের।` },
+  q1: { l: 'Question 1', max: 250, t: `Do you make Android apps, or do you want to test them?
+আপনি কি Android অ্যাপ বানান, নাকি টেস্ট করতে চান?` },
+  q2: { l: 'Question 2', max: 250, t: `Is your app in closed testing now? Write its name, or "not yet".
+আপনার অ্যাপ কি এখন closed testing-এ আছে? নাম লিখুন, না থাকলে "এখনো না" লিখুন।` },
+  q3: { l: 'Question 3', max: 250, t: `Will you follow the rules? No paid testing offers and no review swaps.
+নিয়ম মানবেন তো? টাকা নিয়ে টেস্ট করার অফার আর রিভিউ অদলবদল চলবে না।` },
+  guide: { l: 'Start here post, pin it', t: GUIDE },
+  ms_name: { l: 'Chat name', t: 'TestTrack: Chat' },
+  ms_pin: { l: 'Welcome message', t: `Welcome. This is the quick chat of the TestTrack group.
+
+1. Say hello and tell us what you are building.
+2. For a longer question, post in the group so others can find the answer.
+
+স্বাগতম। কী বানাচ্ছেন, জানান। বড় প্রশ্ন হলে গ্রুপে পোস্ট করুন, তাহলে অন্যরাও উত্তরটা পাবেন।` },
+
+  tg_name: { l: 'Channel name', max: 128, t: 'TestTrack: News' },
+  tg_desc: { l: 'Channel description', max: 255, t: `News about TestTrack, the free app where Android developers test each other's apps. 12 testers for 14 days.
+
+ডেভেলপাররা একে অপরের অ্যাপ টেস্ট করেন, ফ্রি।
+
+All our places: eazyverse.com/testtrack/community` },
+  tgg_name: { l: 'Group name', max: 128, t: 'TestTrack: Help and chat' },
+  tgg_desc: { l: 'Group description', max: 255, t: `Questions about TestTrack, closed testing and Play Console. Be kind, no spam.
+
+TestTrack আর closed testing নিয়ে প্রশ্ন করুন এখানে।
+
+News: t.me/testtrackfree
+All our places: eazyverse.com/testtrack/community` },
+  tgg_pin: { l: 'Welcome message, pin it', t: `Welcome to TestTrack: Help and chat.
+
+1. Say hello and tell us what you are building.
+2. Something in the app does not work? Send a screenshot and your app version, from the About page.
+3. Need testers? Open TestTrack and take a seat in a crew.
+
+Rules:
+1. Be kind.
+2. No spam and no paid testing offers.
+3. No fake reviews and no review swaps.
+4. Do not share passwords or personal data.
+5. The TestTrack team decides.
+
+স্বাগতম।
+
+1. কী বানাচ্ছেন, জানান।
+2. অ্যাপে কিছু কাজ করছে না? স্ক্রিনশট আর অ্যাপের ভার্সন দিন, ভার্সন About পেজে আছে।
+3. টেস্টার দরকার? TestTrack খুলে crew-তে সিট নিন।` },
+
+  mon: { l: 'Monday: news', t: `This week in TestTrack
+
+[Write what is new, in one or two lines.]
+
+The next crew is open. Bring one app that is in closed testing and take a seat.
+
+${WEB}
+
+TestTrack-এ এই সপ্তাহে
+
+[নতুন কী আছে, এক-দুই লাইনে লিখুন।]
+
+পরের crew খোলা আছে। closed testing-এ আছে এমন একটা অ্যাপ নিয়ে সিট নিন।` },
+  wed: { l: 'Wednesday: one tip', t: `Tip: have a few more than 12 testers.
+
+Google Play counts testers who stay opted in for 14 days in a row. If you have exactly 12 and one leaves, you are short. This is why a TestTrack crew has 15 seats.
+
+টিপ: 12 জনের চেয়ে কয়েকজন বেশি টেস্টার রাখুন।
+
+টানা 14 দিন opt-in করা থাকলে তবেই Google Play টেস্টারকে কাউন্ট করে। ঠিক 12 জন থাকলে একজন চলে গেলেই কম পড়ে। তাই TestTrack-এর crew-তে 15টা সিট।` },
+  fri: { l: 'Friday: one question', t: `What are you building this week, and where are you stuck?
+
+এই সপ্তাহে কী বানাচ্ছেন, আর কোথায় আটকে আছেন?` },
+  rules: { l: 'The six rules', t: `${RULES_EN}
+
+${RULES_BN}` },
+  link: { l: 'Our one address', t: WEB },
+};
+
+const BR = {"wa": "<path fill=\"#25D366\" d=\"M17.472 14.382c-.297 -.149 -1.758 -.867 -2.03 -.967 -.273 -.099 -.471 -.148 -.67 .15 -.197 .297 -.767 .966 -.94 1.164 -.173 .199 -.347 .223 -.644 .075 -.297 -.15 -1.255 -.463 -2.39 -1.475 -.883 -.788 -1.48 -1.761 -1.653 -2.059 -.173 -.297 -.018 -.458 .13 -.606 .134 -.133 .298 -.347 .446 -.52 .149 -.174 .198 -.298 .298 -.497 .099 -.198 .05 -.371 -.025 -.52 -.075 -.149 -.669 -1.612 -.916 -2.207 -.242 -.579 -.487 -.5 -.669 -.51 -.173 -.008 -.371 -.01 -.57 -.01 -.198 0 -.52 .074 -.792 .372 -.272 .297 -1.04 1.016 -1.04 2.479 0 1.462 1.065 2.875 1.213 3.074 .149 .198 2.096 3.2 5.077 4.487 .709 .306 1.262 .489 1.694 .625 .712 .227 1.36 .195 1.871 .118 .571 -.085 1.758 -.719 2.006 -1.413 .248 -.694 .248 -1.289 .173 -1.413 -.074 -.124 -.272 -.198 -.57 -.347m-5.421 7.403h-.004a9.87 9.87 0 0 1 -5.031 -1.378l-.361 -.214 -3.741 .982 .998 -3.648 -.235 -.374a9.86 9.86 0 0 1 -1.51 -5.26c.001 -5.45 4.436 -9.884 9.888 -9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45 -4.437 9.884 -9.885 9.884m8.413 -18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335 .157 11.892c0 2.096 .547 4.142 1.588 5.945L.057 24l6.305 -1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89 -5.335 11.893 -11.893a11.821 11.821 0 0 0 -3.48 -8.413Z\"/>", "tg": "<path fill=\"#FFFFFF\" d=\"M0.5999999999999996,12 a11.4,11.4 0 1,0 22.8,0 a11.4,11.4 0 1,0 -22.8,0z\"/><path fill=\"#26A5E4\" d=\"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12 -12A12 12 0 0 0 12 0a12 12 0 0 0 -.056 0zm4.962 7.224c.1 -.002 .321 .023 .465 .14a.506 .506 0 0 1 .171 .325c.016 .093 .036 .306 .02 .472 -.18 1.898 -.962 6.502 -1.36 8.627 -.168 .9 -.499 1.201 -.82 1.23 -.696 .065 -1.225 -.46 -1.9 -.902 -1.056 -.693 -1.653 -1.124 -2.678 -1.8 -1.185 -.78 -.417 -1.21 .258 -1.91 .177 -.184 3.247 -2.977 3.307 -3.23 .007 -.032 .014 -.15 -.056 -.212s-.174 -.041 -.249 -.024c-.106 .024 -1.793 1.14 -5.061 3.345 -.48 .33 -.913 .49 -1.302 .48 -.428 -.008 -1.252 -.241 -1.865 -.44 -.752 -.245 -1.349 -.374 -1.297 -.789 .027 -.216 .325 -.437 .893 -.663 3.498 -1.524 5.83 -2.529 6.998 -3.014 3.332 -1.386 4.025 -1.627 4.476 -1.635z\"/>", "fb": "<path fill=\"#FFFFFF\" d=\"M0.5,12 a11.5,11.5 0 1,0 23.0,0 a11.5,11.5 0 1,0 -23.0,0z\"/><path fill=\"#0866FF\" d=\"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0 -4.085 1.848 -5.978 5.858 -5.978 .401 0 .955 .042 1.468 .103a8.68 8.68 0 0 1 1.141 .195v3.325a8.623 8.623 0 0 0 -.653 -.036 26.805 26.805 0 0 0 -.733 -.009c-.707 0 -1.259 .096 -1.675 .309a1.686 1.686 0 0 0 -.679 .622c-.258 .42 -.374 .995 -.374 1.752v1.297h3.919l-.386 2.103 -.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0 -6.627 -5.373 -12 -12 -12s-12 5.373 -12 12c0 5.628 3.874 10.35 9.101 11.647Z\"/>", "gh": "<path fill=\"var(--gh,#142F43)\" d=\"M12 .297c-6.63 0 -12 5.373 -12 12 0 5.303 3.438 9.8 8.205 11.385 .6 .113 .82 -.258 .82 -.577 0 -.285 -.01 -1.04 -.015 -2.04 -3.338 .724 -4.042 -1.61 -4.042 -1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087 -.744 .084 -.729 .084 -.729 1.205 .084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495 .998 .108 -.776 .417 -1.305 .76 -1.605 -2.665 -.3 -5.466 -1.332 -5.466 -5.93 0 -1.31 .465 -2.38 1.235 -3.22 -.135 -.303 -.54 -1.523 .105 -3.176 0 0 1.005 -.322 3.3 1.23 .96 -.267 1.98 -.399 3 -.405 1.02 .006 2.04 .138 3 .405 2.28 -1.552 3.285 -1.23 3.285 -1.23 .645 1.653 .24 2.873 .12 3.176 .765 .84 1.23 1.91 1.23 3.22 0 4.61 -2.805 5.625 -5.475 5.92 .42 .36 .81 1.096 .81 2.22 0 1.606 -.015 2.896 -.015 3.286 0 .315 .21 .69 .825 .57C20.565 22.092 24 17.592 24 12.297c0 -6.627 -5.373 -12 -12 -12\"/>", "play": "<g transform=\"translate(1 0) scale(.0469)\"><path fill=\"#EA4335\" d=\"M199.9 237.8 1.4 470.17c7.22 24.57 30.16 41.81 55.8 41.81 11.16 0 20.93-2.79 29.3-8.37l244.16-139.46-130.76-126.35z\"/><path fill=\"#FBBC04\" d=\"m433.91 205.1-104.65-60-111.61 110.22 113.01 108.83 104.64-58.6c18.14-9.77 30.7-29.3 30.7-50.23-1.4-20.93-13.95-40.46-32.09-50.22z\"/><path fill=\"#34A853\" d=\"M199.42 273.45 329.27 145.1 87.9 8.37C79.53 2.79 68.36 0 57.2 0 30.7 0 6.98 18.14 1.4 41.86l198.02 231.59z\"/><path fill=\"#4285F4\" d=\"M1.39 41.86C0 46.04 0 51.63 0 57.2v397.64c0 5.57 0 9.76 1.4 15.34L217.67 255.32 1.39 41.86z\"/></g>"};
+const EV = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%0A%3CradialGradient%20id%3D%22evSky%22%20cx%3D%2240%25%22%20cy%3D%2238%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231E3A8A%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%230F1B3D%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23070C1F%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22evAccent%22%20cx%3D%2235%25%22%20cy%3D%2230%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237DD3FC%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232563EB%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22evGlow%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233B82F6%22%20stop-opacity%3D%220.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233B82F6%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3C%2Fdefs%3E%0A%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22url%28%23evSky%29%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%228%22%20r%3D%220.35%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%229%22%20r%3D%220.3%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%220.35%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2239%22%20r%3D%220.3%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2233%22%20r%3D%220.25%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2218%22%20r%3D%220.22%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2212%22%20r%3D%220.22%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.3%22%2F%3E%3Cline%20x1%3D%2210.3%22%20y1%3D%2218.5%22%20x2%3D%2221.3%22%20y2%3D%2224.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2221.3%22%20y1%3D%2224.5%22%20x2%3D%2228.3%22%20y2%3D%2210.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2228.3%22%20y1%3D%2210.5%22%20x2%3D%2238.3%22%20y2%3D%2225.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2238.3%22%20y1%3D%2225.5%22%20x2%3D%2227.3%22%20y2%3D%2237.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2227.3%22%20y1%3D%2237.5%22%20x2%3D%2221.3%22%20y2%3D%2224.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%2210.3%22%20cy%3D%2218.5%22%20r%3D%226.5%22%20fill%3D%22url%28%23evGlow%29%22%2F%3E%3Ccircle%20cx%3D%2221.3%22%20cy%3D%2224.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2228.3%22%20cy%3D%2210.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2238.3%22%20cy%3D%2225.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2227.3%22%20cy%3D%2237.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2210.3%22%20cy%3D%2218.5%22%20r%3D%223.6%22%20fill%3D%22url%28%23evAccent%29%22%2F%3E%3C%2Fsvg%3E', EVL = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22212%22%20height%3D%2248%22%20viewBox%3D%220%200%20212%2048%22%20role%3D%22img%22%20aria-label%3D%22EazyVerse%22%3E%0A%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%0A%3CradialGradient%20id%3D%22evSky%22%20cx%3D%2240%25%22%20cy%3D%2238%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231E3A8A%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%230F1B3D%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23070C1F%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22evAccent%22%20cx%3D%2235%25%22%20cy%3D%2230%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237DD3FC%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232563EB%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22evGlow%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233B82F6%22%20stop-opacity%3D%220.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233B82F6%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3C%2Fdefs%3E%0A%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22url%28%23evSky%29%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%228%22%20r%3D%220.35%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%229%22%20r%3D%220.3%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%220.35%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2239%22%20r%3D%220.3%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2233%22%20r%3D%220.25%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2218%22%20r%3D%220.22%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2212%22%20r%3D%220.22%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.3%22%2F%3E%3Cline%20x1%3D%2210.3%22%20y1%3D%2218.5%22%20x2%3D%2221.3%22%20y2%3D%2224.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2221.3%22%20y1%3D%2224.5%22%20x2%3D%2228.3%22%20y2%3D%2210.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2228.3%22%20y1%3D%2210.5%22%20x2%3D%2238.3%22%20y2%3D%2225.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2238.3%22%20y1%3D%2225.5%22%20x2%3D%2227.3%22%20y2%3D%2237.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2227.3%22%20y1%3D%2237.5%22%20x2%3D%2221.3%22%20y2%3D%2224.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%2210.3%22%20cy%3D%2218.5%22%20r%3D%226.5%22%20fill%3D%22url%28%23evGlow%29%22%2F%3E%3Ccircle%20cx%3D%2221.3%22%20cy%3D%2224.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2228.3%22%20cy%3D%2210.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2238.3%22%20cy%3D%2225.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2227.3%22%20cy%3D%2237.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2210.3%22%20cy%3D%2218.5%22%20r%3D%223.6%22%20fill%3D%22url%28%23evAccent%29%22%2F%3E%3C%2Fsvg%3E%0A%3Ctext%20x%3D%2262%22%20y%3D%2232%22%20font-family%3D%22Inter%2C%20system-ui%2C%20-apple-system%2C%20%27Segoe%20UI%27%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2225%22%20letter-spacing%3D%22-0.6%22%3E%3Ctspan%20fill%3D%22%230F172A%22%3EEazy%3C%2Ftspan%3E%3Ctspan%20fill%3D%22%232563EB%22%3EVerse%3C%2Ftspan%3E%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A';
+const brand = (k, w = 24) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" aria-hidden="true">${BR[k]}</svg>`;
+const MSG = w => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866FF" d="M12 1C5.700 1 1 5.600 1 11.700c0 3.200 1.300 6 3.500 7.900v3.900l3.500-1.900c1.300.400 2.600.600 4 .600 6.300 0 11-4.600 11-10.700S18.300 1 12 1z"/><path d="m5.800 14 4-4.200 3.300 2.700 4.700-3.300" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const P = {
+  back:'<path d="m15 18-6-6 6-6"/>', dots:'<circle cx="12" cy="5" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="12" cy="19" r=".8"/>',
+  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>',
+  meg:'<path d="m3 11 15-6v14L3 13z"/><path d="M7 14.500V18a2 2 0 0 0 4 0v-2M21 10v4"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  pin:'<path d="M12 17v5M8 3h8l-1 7 3 4H6l3-4z"/>', lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  heart:'<path d="M12 20.500S3 15 3 8.800A4.800 4.800 0 0 1 12 6.500a4.800 4.800 0 0 1 9 2.300c0 6.200-9 11.700-9 11.700z"/>',
+  ban:'<circle cx="12" cy="12" r="9"/><path d="m5.800 5.800 12.400 12.400"/>', star:'<path d="m12 3 2.700 5.700 6.300.800-4.600 4.300 1.200 6.200-5.600-3-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/>',
+  staroff:'<path d="m12 3 2.700 5.700 6.300.800-4.600 4.300 1.200 6.200-5.600-3-5.600 3 1.200-6.200L3 9.500l6.300-.800z"/><path d="M3 3l18 18"/>',
+  ask:'<path d="M8.500 8.500a3.600 3.600 0 1 1 5.300 3.200c-1.200.700-1.800 1.300-1.800 2.600"/><path d="M12 18.500v.01"/>', check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+  users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4.200a4 4 0 0 1 0 7.600M22 21a7 7 0 0 0-4-6.300"/>', key:'<circle cx="7.500" cy="15.500" r="4.500"/><path d="m11 12 9-9M16 7l3 3"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.500 5 12.500 0 18-5-5.500-5-12.500 0-18"/>',
+  img:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 5-5 4 4 3-3 4 4"/>', switch:'<rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="17" cy="12" r="2"/>', send:'<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/>',
+  link:'<path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3A4.500 4.500 0 0 0 13 4.600L12 5.700M14 10a4.500 4.500 0 0 0-6.400 0l-3 3A4.500 4.500 0 0 0 11 19.400l1-1.100"/>',
+};
+const ic = (k, w = 20, s = 2) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const sl = s => s.replace(/([^\/:])\//g, '$1/<wbr>');
+const tx = s => `<div class="tx">${esc(s).replace(/((?:https:\/\/|t\.me\/|eazyverse\.com\/)[^\s]+)/g, m => `<span class="lnk">${sl(m)}</span>`)}</div>`;
+const pic = k => `pictures/${k}.png`;
+const st = '<div class="st"><span>9:41</span><i></i></div>';
+const fr = (h, p, body, cls = '') => `<div class="fr ${cls}"><h3>${h}</h3><p>${p}</p>${body}</div>`;
+const phone = (inner, cls = '') => `<div class="phone ${cls}">${st}${inner}</div>`;
+const scr = (html, cls = '') => `<div class="scr ${cls}" tabindex="0" role="group" aria-label="Screen, scroll to see all">${html}</div>`;
+const btn = (k, w = 'Copy') => `<button class="btn" data-t="${k}" aria-label="${w} ${esc(T[k].l)}">${w}</button>`;
+const cp = (k, open) => `<div class="cp"><details${open ? ' open' : ''}><summary><span>${T[k].l}${T[k].max ? ` <small>${T[k].t.length} of ${T[k].max}</small>` : ''}</span></summary>${tx(T[k].t)}</details><div class="bs">${btn(k)}</div></div>`;
+const rule = n => `<div class="cp two"><details><summary><span>Rule ${n}: ${T[`r${n}t`].t}</span></summary>${tx(T[`r${n}d`].t)}</details><div class="bs">${btn(`r${n}t`, 'Title')}${btn(`r${n}d`, 'Text')}</div></div>`;
+const pan = (body, cls = '') => `<div class="pan ${cls}"><h3>Copy and paste</h3>${body}</div>`;
+const ph = (img, name) => `<h4>${img ? `<img src="${pic(img)}" alt="">` : ''}${name}</h4>`;
+const sec = (id, h, p, body) => `<section id="${id}"><h2>${h}</h2>${p ? `<p class="under">${p}</p>` : ''}${body}</section>`;
+
+/* family */
+const FAM = [
+  ['wa', 'WhatsApp', [['testtrack', 'TestTrack', 'Announcements. Only you post.'], ['help', 'TestTrack: Help', 'Questions about the app.'], ['chat', "TestTrack: Developers' chat", 'Closed testing and Play Console.'], ['bangla', 'TestTrack: বাংলা আড্ডা', 'The same talk in Bangla.']]],
+  ['fb', 'Facebook', [['testtrack', 'TestTrack: 12 Testers for 14 Days', 'The group. Posts and questions.'], ['chat', 'TestTrack: Chat', 'One Messenger chat, opened from the group.']]],
+  ['tg', 'Telegram', [['testtrack', 'TestTrack: News', 'The channel. Only you post.'], ['chat', 'TestTrack: Help and chat', 'The group. Questions and talk.']]],
+  ['gh', 'GitHub', [['testtrack', 'TestTrack', 'The code of the app, open to read.']]],
+];
+document.getElementById('fam').innerHTML = FAM.map(([b, n, l]) => `<div class="plat"><h3>${brand(b, 28)}${n}</h3>${l.map(([i, a, c]) => `<div class="place"><img src="${pic(i)}" alt=""><div><b>${a}</b><span>${c}</span></div></div>`).join('')}</div>`).join('');
+
+/* pictures */
+const dl = (f, w) => `<a class="btn" href="pictures/${f}.png" download>Save ${w}</a>`;
+const pictures = `<div class="pics">${[['testtrack', 'TestTrack', 'News places and the bot'], ['help', 'Help', 'WhatsApp Help'], ['chat', 'Chat', 'WhatsApp, Messenger, Telegram group'], ['bangla', 'বাংলা আড্ডা', 'WhatsApp Bangla chat']].map(([f, n, w]) => `<div class="pic"><img src="${pic(f)}" alt="${n} picture"><h3>${n}</h3><p>${w}</p>${dl(f, 'picture')}</div>`).join('')}</div>
+<div class="cov"><img src="pictures/facebook-cover.png" alt="Cover: 12 testers for 14 days"><div><h3>Facebook cover</h3><p>The words stay inside the picture on a phone and on a computer.</p>${dl('facebook-cover', 'cover')}</div></div>`;
+
+/* WhatsApp */
+const waHead = (img, n, s, sq) => `<div class="bar">${ic('back')}<img class="av${sq ? ' sq' : ''}" src="${pic(img)}" alt=""><div class="n"><b>${n}</b>${s ? `<small>${s}</small>` : ''}</div>${ic('dots')}</div>`;
+const pinb = (s) => `<div class="pin">${ic('pin', 17)}<span>${s}</span></div>`;
+const bub = (w, t, time = '9:41') => `<div class="bub"><div class="w">${w}</div>${tx(t)}<span class="t">${time}</span></div>`;
+const inp = `<div class="inp wabg"><span>Message</span><i>${ic('mic', 19)}</i></div>`;
+const li = (img, n, s) => `<div class="li"><img class="av" style="width:44px;height:44px" src="${pic(img)}" alt=""><div class="n"><b>${n}</b><small>${s}</small></div></div>`;
+const wa = `<div class="grid"><div class="strip">
+${fr('The community', 'What people see when they join', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big" style="padding-top:0"><img class="sq" src="${pic('testtrack')}" alt=""><b>TestTrack</b><small>Community, 4 groups</small></div><div class="gapb"></div><div class="li"><span class="meg">${ic('meg', 22)}</span><div class="n"><b>Announcements</b><small>Welcome to the TestTrack community.</small></div></div><div class="lab">Groups</div>${li('help', 'TestTrack: Help', 'Welcome to Help.')}${li('chat', "TestTrack: Developers' chat", "Welcome to the Developers' chat.")}${li('bangla', 'TestTrack: বাংলা আড্ডা', 'বাংলা আড্ডায় স্বাগতম।')}`)))}
+${fr('Its description', 'English first, Bangla under it', phone(`<div class="bar">${ic('back')}<div class="n"><b>Community info</b></div></div>` + scr(`<div class="big"><img class="sq" src="${pic('testtrack')}" alt=""><b>TestTrack</b><small>Community, 4 groups</small></div><div class="gapb"></div><div class="pad">${tx(T.wa_desc.t)}</div>`)))}
+${fr('Announcements', 'Only you post here', phone(waHead('testtrack', 'TestTrack', 'Announcements', 1) + scr(`<div class="chat">${bub('TestTrack team', T.first.t)}</div>`, 'wabg') + '<div class="foot">Only community admins can send messages</div>'))}
+${fr('Help', 'Questions about the app', phone(waHead('help', 'TestTrack: Help', 'TestTrack') + pinb('Welcome to Help. Ask here when something in TestTrack does not work.') + scr(`<div class="chat">${bub('TestTrack team', T.help_pin.t)}${bub('A member', 'I opened every app, but my crew page still says 3 are left tonight.', '9:52')}${bub('Helper', 'Please send a screenshot of the crew page and your app version.', '9:55')}</div>`, 'wabg') + inp))}
+${fr("Developers' chat", 'Closed testing and Play Console', phone(waHead('chat', "TestTrack: Developers' chat", 'TestTrack') + pinb("Welcome to the Developers' chat.") + scr(`<div class="chat">${bub('TestTrack team', T.chat_pin.t)}</div>`, 'wabg') + inp))}
+${fr('বাংলা আড্ডা', 'Bangla only', phone(waHead('bangla', 'TestTrack: বাংলা আড্ডা', 'TestTrack') + pinb('বাংলা আড্ডায় স্বাগতম।') + scr(`<div class="chat">${bub('TestTrack team', T.bn_pin.t)}${bub('TestTrack team', 'এই সপ্তাহে কী বানাচ্ছেন, আর কোথায় আটকে আছেন?', '9:58')}</div>`, 'wabg') + inp))}
+</div>${pan(ph('testtrack', 'Community') + cp('wa_name') + cp('wa_desc') + cp('first') + ph('help', 'Help') + cp('help_name') + cp('help_desc') + cp('help_pin') + ph('chat', "Developers' chat") + cp('chat_name') + cp('chat_desc') + cp('chat_pin') + ph('bangla', 'বাংলা আড্ডা') + cp('bn_name') + cp('bn_desc') + cp('bn_pin'))}</div>`;
+
+/* Facebook */
+const evwho = s => `<div class="who"><img class="av" src="${EV}" alt=""><div><b>EazyVerse</b><small>${s}</small></div></div>`;
+const fb = `<div class="grid">
+${fr('The group', 'Cover, name and the pinned post', `<div class="web"><div class="url"><span>facebook.com</span></div>${scr(`<div class="top"><img class="cover" src="pictures/facebook-cover.png" alt=""><div class="fbh"><h4>${T.fb_name.t}</h4><div class="m">${ic('lock', 14)}Private group, by <b>EazyVerse</b></div><div class="fbb"><span class="p">Join group</span><span>Share</span></div><div class="tabs"><span>About</span><span class="on">Discussion</span><span>Chats</span><span>Files</span></div></div></div><div class="cols"><div class="card">${evwho(`${ic('pin', 13)} Pinned post`)}${tx(T.guide.t)}</div><div class="card" style="align-self:start"><h5>About this group</h5>${tx(T.fb_desc.t)}</div></div>`, 'fb')}</div>`, 'wide tall')}
+<div class="strip">
+${fr('Joining', 'Three questions, then you approve', phone(`<div class="bar">${ic('back')}<div class="n"><b>Answer questions</b></div></div>` + scr(`${['q1', 'q2', 'q3'].map(q => `<div class="fq">${tx(T[q].t)}<div>Write your answer</div></div>`).join('')}<div class="blue">Submit</div>`)))}
+${fr('Five rules', 'Facebook shows them to new members', phone(`<div class="bar">${ic('back')}<div class="n"><b>Group rules</b></div></div>` + scr([1, 2, 3, 4, 5].map(n => `<div class="rl"><b>${n}</b><b>${T[`r${n}t`].t}</b>${tx(T[`r${n}d`].t)}</div>`).join(''))))}
+${fr('Messenger chat', 'One chat, opened from the group', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('chat')}" alt=""><div class="n"><b>TestTrack: Chat</b><small>${T.fb_name.t}</small></div></div>` + scr(`<div class="chat ms">${bub('EazyVerse', T.ms_pin.t)}</div>`) + `<div class="inp"><span style="background:#F0F0F0">Aa</span><i style="background:#0866FF">${ic('send', 18)}</i></div>`))}
+</div>${pan(ph('testtrack', 'Group') + cp('fb_name') + cp('fb_desc') + cp('guide') + cp('first') + ph('', 'Rules') + [1, 2, 3, 4, 5].map(rule).join('') + ph('', 'Join questions') + cp('q1') + cp('q2') + cp('q3') + ph('chat', 'Messenger chat') + cp('ms_name') + cp('ms_pin'), 'big3')}</div>`;
+
+/* Telegram */
+const tgp = (t, s) => `<div class="pin"><span><b>${t}</b>${s}</span></div>`;
+const tg = `<div class="grid"><div class="strip">
+${fr('The channel', 'Only you post here', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('testtrack')}" alt=""><div class="n"><b>TestTrack: News</b><small>64 subscribers</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Start here: how TestTrack works') + scr(`<div class="chat"><div class="bub"><div class="w">TestTrack: News</div>${tx(T.guide.t)}<div class="cm">Leave a comment</div></div><div class="bub"><div class="w">TestTrack: News</div>${tx(T.first.t)}<div class="cm">Leave a comment</div></div></div>`, 'tgbg') + '<div class="foot" style="color:#2578C7;font-weight:600">Mute</div>', 'tg'))}
+${fr('Channel page', 'Same address as before', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big"><img src="${pic('testtrack')}" alt=""><b>TestTrack: News</b><small>64 subscribers</small></div><div class="gapb"></div><div class="pad"><span class="lnk">t.me/testtrackfree</span><br><small style="color:#5B6B74;font-size:13px">Link</small><br><br>${tx(T.tg_desc.t)}<small style="color:#5B6B74;font-size:13px">Description</small></div><div class="gapb"></div>${li('chat', 'TestTrack: Help and chat', 'Discussion group')}`), 'tg'))}
+${fr('The group', 'Questions and talk', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('chat')}" alt=""><div class="n"><b>TestTrack: Help and chat</b><small>16 members</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Welcome to TestTrack: Help and chat.') + scr(`<div class="chat">${bub('TestTrack team', T.tgg_pin.t)}</div>`, 'tgbg') + `<div class="inp"><span style="background:#F0F3F5">Message</span><i style="background:#3390EC">${ic('mic', 19)}</i></div>`, 'tg'))}
+</div>${pan(ph('testtrack', 'Channel') + cp('tg_name') + cp('tg_desc') + cp('guide') + cp('first') + ph('chat', 'Group') + cp('tgg_name') + cp('tgg_desc') + cp('tgg_pin'), 'one')}</div>`;
+
+/* app and web */
+const sr = (b, n, s, go = 'Join', soft) => `<div class="sr">${brand(b, 34)}<div class="n"><b>${n}</b><small>${s}</small></div><em class="${soft ? 's' : ''}">${go}</em></div>`;
+const site = `<div class="sh"><img src="${EVL}" alt="EazyVerse"><span>All apps</span></div><div class="sg"><div class="hd"><img src="${pic('testtrack')}" alt=""><h4>TestTrack community</h4><p>Android developers who test each other's apps. Pick the place you use most.</p><span class="get">${brand('play', 19)}Get the app</span></div><div>${sr('wa', 'WhatsApp', "News, Help, Developers' chat and বাংলা আড্ডা")}${sr('fb', 'Facebook group', 'Posts, questions and a Messenger chat')}${sr('tg', 'Telegram news', 'The channel')}${sr('tg', 'Telegram group', 'Help and chat')}${sr('gh', 'GitHub', 'Read the code of the app', 'Open', 1)}</div></div>`;
+const about = th => phone(`<div class="pb"><span>${ic('back', 24)}</span>About</div>` + scr(`<div class="ab"><div class="mk"></div><div class="nm">TestTrack</div><div class="v">v2.8.8</div><div class="l">Open each other's apps for fourteen days to get through Play's closed testing, and trade real feedback for tix.</div><div class="q">Enjoying TestTrack?</div><div class="stars">${`<span>${ic('star', 32, 1.6)}</span>`.repeat(5)}</div><div class="q" style="margin-top:14px">Join the community</div><div class="c">Ask other members or read the code.</div><div class="tiles">${[['wa', 'WhatsApp'], ['tg', 'Telegram'], ['fb', 'Facebook'], ['gh', 'GitHub']].map(([b, n]) => `<div><i>${brand(b, 28)}</i>${n}</div>`).join('')}</div><div class="mkr"><i>${ic('user', 24)}</i><div><b>EazyVerse Studio</b><small>Mobile app developer</small></div></div><div class="pill">Start a project</div><div class="pill q2">eazyverse.com</div></div>`), `app ${th}`);
+const own = `<div class="grid">
+${fr('The web page', 'The one address you share everywhere', `<div class="web"><div class="url"><span>eazyverse.com/testtrack/community</span></div>${scr(site, 'site')}</div>`, 'wide')}
+<div class="strip">${fr('On a phone', 'Same page', phone(scr(site, 'site')))}
+${fr('In the app, light', 'About page, four tiles', about('lt'))}${fr('In the app, dark', 'About page, four tiles', about('dk'))}</div>
+<div class="pan"><h3>Where each tile in the app goes</h3><div class="maps">${[['wa', 'whatsapp'], ['tg', 'telegram'], ['fb', 'facebook'], ['gh', 'github']].map(([b, n]) => `<div>${brand(b, 28)}<span>eazyverse.com/<wbr>testtrack/<wbr>community/<wbr>${n}</span></div>`).join('')}</div><p style="padding:10px 0 12px">Our own address sends people on to the right place. If a link changes, we change it once on the web page. The app needs no update.</p></div></div>`;
+
+/* rules */
+const RI = ['heart', 'ban', 'staroff', 'lock', 'ask', 'check'];
+const E = RULES_EN.split('\n').map(s => s.slice(3)), B = RULES_BN.split('\n').map(s => s.slice(3));
+const rules = `<ol class="rules">${E.map((e, i) => `<li><i>${ic(RI[i], 28, 2.4)}</i><div><b>${e}</b><span lang="bn">${B[i]}</span></div></li>`).join('')}</ol><button class="btn tall" data-t="rules">Copy the six rules</button>`;
+
+/* switches */
+const O = ['own', 'Owner only'], H = ['', 'Owner and helpers'], A = ['all', 'Everyone'];
+const r = (q, [c, a], how, sw) => `<div class="r"><b>${q}</b><span class="tag ${c}">${a}</span><p><span class="tog ${sw === undefined ? 'x' : sw ? 'on' : ''}"></span><span>${how}</span></p></div>`;
+const Q = ['Post', 'Add people', 'Change name and picture', 'Approve new members', 'Helpers'];
+const sw = (b, n, img, rows) => `<div class="sw"><h3>${brand(b, 26)}${n}<img src="${pic(img)}" alt=""></h3>${rows.map((x, i) => r(Q[i], ...x)).join('')}</div>`;
+const NONE = ['', 'None'], NO = ['', 'Off'], YES = ['all', 'On'];
+const perms = `<div class="ppl"><div class="o">${ic('key', 44, 2.2)}<div><h3>Owner: you, one person</h3><p>Makes every place from your own accounts. Nobody else becomes owner or full admin.</p></div></div><div class="h">${ic('users', 44, 2.2)}<div><h3>Helpers: people you trust</h3><p>They answer questions, delete bad messages and remove spammers. Start with one.</p></div></div></div>
+<div class="sws">
+${sw('wa', 'Announcements', 'testtrack', [[O, 'WhatsApp does this by itself.'], [O, 'In the community settings, let only admins add people. Others join by link.'], [O, 'Only community admins can.'], [NO, 'One tap on the link and they are in.', false], [NONE, 'Never make a helper a community admin.']])}
+${sw('wa', 'The three groups', 'chat', [[A, 'Members can send messages.', true], [H, '"Add other members"', false], [H, '"Edit group settings"', false], [NO, '"Approve new members". Turn it on if spam starts.', false], [['', 'Group admin'], 'A group admin can do almost everything in that group. Pick with care.']])}
+${sw('tg', 'News channel', 'testtrack', [[O, 'A channel works this way.'], [O, 'People join by link.'], [O, 'Only you, as the owner.'], [NO, 'The channel is public.', false], [NONE, 'Add no other admin.']])}
+${sw('tg', 'Help and chat group', 'chat', [[A, 'Members can send messages.', true], [H, '"Add Members"', false], [O, '"Change Group Info"', false], [NO, 'The group is public.', false], [['', 'Admin, two rights'], 'Turn on only "Delete Messages" and "Ban Users".']])}
+${sw('fb', 'Facebook group', 'testtrack', [[A, 'A helper approves each post first.', true], [A, 'Members can invite. You still approve.', true], [O, 'Only admins can.'], [YES, 'After the three questions.', true], [['', 'Moderator'], 'Never "Admin".']])}
+<div class="sw safe"><h3>${ic('lock', 26)}Keep it yours</h3>${[['wa', 'WhatsApp', 'Turn on "Two-step verification" and add your email.'], ['tg', 'Telegram', 'Turn on "Two-Step Verification" and add your email.'], ['fb', 'Facebook', 'Turn on "Two-factor authentication". Make your profile and the EazyVerse page the only admins.']].map(([b, n, s]) => `<div class="r">${brand(b, 28)}<b>${n}</b><p>${s}</p></div>`).join('')}</div>
+</div><p class="under" style="margin-top:18px;font-size:16px">Words in "quotes" are the words on the screen. The rest is in our own words, because the apps rename things.</p>`;
+
+/* week */
+const y = `<span class="ok" role="img" aria-label="Post here">${ic('check', 20, 3)}</span>`, au = '<span class="auto">By itself</span>', no = '';
+const week = `<table class="tb"><thead><tr><th></th>${[['wa', 'News'], ['wa', 'Chats'], ['fb', 'Group'], ['tg', 'News'], ['tg', 'Group']].map(([b, n]) => `<th scope="col">${brand(b, 28)}${n}</th>`).join('')}</tr></thead><tbody>
+${[['Monday', 'What is new', [y, no, y, y, au]], ['Wednesday', 'One tip', [no, y, y, y, au]], ['Friday', 'One question', [no, y, y, no, y]], ['Every day', 'Answer questions', [no, y, y, no, y]], ['First of the month', 'Pin the welcome again', [no, y, no, no, no]]].map(([d, w, c]) => `<tr><th scope="row">${d}<span>${w}</span></th>${c.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
+<p class="under">Write one text and paste it in every place with a tick. A WhatsApp pin lasts 30 days at most, so it needs a new one each month.</p>
+<div class="three">${['mon', 'wed', 'fri'].map(k => `<div class="pan">${cp(k, true)}</div>`).join('')}</div>`;
+
+/* order */
+const im = k => `<img src="${pic(k)}" alt="">`;
+const ST = [
+  ['c', 'Pictures and texts', 'Done. They are on this page.', ic('img')],
+  ['y', 'Turn on two-step login', 'WhatsApp, Telegram and Facebook.', ic('lock')],
+  ['c', 'Build the web page', 'eazyverse.com/testtrack/community, with Telegram and GitHub on it.', ic('globe')],
+  ['y', 'Make the WhatsApp community', 'Name, picture and description.', brand('wa')],
+  ['y', 'Add its three groups', "Help, Developers' chat and বাংলা আড্ডা.", brand('wa')],
+  ['y', 'Make the Facebook group from the EazyVerse page', 'Cover, description, five rules, three questions.', brand('fb')],
+  ['y', 'Start one Messenger chat in the group', 'Name, picture and welcome message.', MSG(24)],
+  ['y', 'Change the Telegram channel, group and bot', 'New picture on all three. New names and descriptions. Then set the group as the channel\'s "Discussion".', brand('tg')],
+  ['y', 'Set the switches', 'As in "Who can do what".', ic('switch')],
+  ['y', 'Send Claude the new links', 'WhatsApp community and Facebook group.', ic('link')],
+  ['c', 'Put the links on the web page', 'And open each one to check it.', ic('globe')],
+  ['y', 'Post the first announcement and pin the welcomes', 'Same text in WhatsApp, Facebook and Telegram.', ic('meg')],
+  ['c', 'Put the four tiles in the app', 'The About page. It goes out when you say so.', im('testtrack')],
+];
+const order = `<div class="lh"><span>You do it</span><span>Claude does it</span></div><ol class="lanes">${ST.map(([w, b, s, i], n) => `<li class="${w === 'c' ? 'c' : ''}"><span class="no">${n + 1}</span><div class="s">${i}<div><span class="by">${w === 'c' ? 'Claude does it' : 'You do it'}</span><b>${b}</b><small>${s}</small></div></div></li>`).join('')}</ol>`;
+
+const SECS = [
+  ['pictures', 'Pictures', '', 'The main picture is the app icon. Each chat gets one phone from it.', pictures],
+  ['whatsapp', 'WhatsApp', brand('wa', 36), 'One community with four groups.', wa],
+  ['facebook', 'Facebook', brand('fb', 36), 'One group of the EazyVerse page, and one Messenger chat.', fb],
+  ['telegram', 'Telegram', brand('tg', 36), 'The channel and group you have now, with a new look. The addresses stay the same.', tg],
+  ['web', 'Web page and app', '', 'One page lists every place. The app shows four.', own],
+  ['rules', 'Six rules for every place', '', '', rules],
+  ['who', 'Who can do what', '', '', perms],
+  ['week', 'Each week', '', '', week],
+  ['order', 'Set it up in this order', '', '', order],
+];
+const NAV = { rules: 'Rules', order: 'Set up' };
+document.getElementById('main').innerHTML = SECS.map(([id, h, i, p, b]) => sec(id, i + h, p, b)).join('');
+document.getElementById('nav').innerHTML = SECS.map(([id, h]) => `<a href="#${id}">${NAV[id] || h}</a>`).join('');
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-t]'); if (!b) return;
+  const s = T[b.dataset.t].t;
+  let ok = true;
+  try { await navigator.clipboard.writeText(s); } catch {
+    const a = document.createElement('textarea'); a.value = s; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); b.focus();
+  }
+  b.dataset.w ||= b.textContent;
+  b.textContent = ok ? 'Copied' : 'Try again'; b.classList.toggle('done', ok);
+  document.getElementById('say').textContent = b.textContent;
+  clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = b.dataset.w; b.classList.remove('done'); }, 1600);
+});
+</script>
+</body>
+</html>
