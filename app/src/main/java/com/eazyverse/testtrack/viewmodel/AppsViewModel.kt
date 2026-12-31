@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.AppIconData
+import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
@@ -64,6 +65,12 @@ class AppsViewModel : ViewModel() {
 
     /** Nobody is signed in. Not a fault, and not the same thing as being unable to reach us. */
     var signedOut by mutableStateOf(false)
+        private set
+
+    /** The account the server last answered the list for, and when ([monotonicMs]). */
+    var answeredFor by mutableStateOf<String?>(null)
+        private set
+    var answeredAt = 0L
         private set
 
     /** The app an action is running on, so its page can show it busy. */
@@ -232,6 +239,7 @@ class AppsViewModel : ViewModel() {
                     return@launch
                 }
                 signedOut = false
+                val who = Session.email
                 val answer = Api.apps()
                 val read = answer.apps.map(ApiApp::toEntry)
                 // An older answer landing after a newer one would bring back an app just deleted.
@@ -239,6 +247,8 @@ class AppsViewModel : ViewModel() {
                 apps = read
                 facts = answer.apps.associate { it.id to it.toSeatFacts() }
                 answered = true
+                answeredAt = monotonicMs()
+                answeredFor = who
                 live.channels(apps.mapNotNull { it.crew?.crewId }.map { "crew:$it" }.toSet())
                 offline = false
             } catch (e: ApiError) {
@@ -257,6 +267,7 @@ class AppsViewModel : ViewModel() {
     /** Nobody is signed in: the last account's apps, facts and ticked boxes go, so the next never sees them. */
     private fun forgetAccount() {
         signedOut = true
+        answeredFor = null
         apps = emptyList()
         facts = emptyMap()
         ticked = emptyMap()

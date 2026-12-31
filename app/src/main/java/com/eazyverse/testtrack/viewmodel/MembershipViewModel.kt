@@ -13,7 +13,9 @@ import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.net.FIRST_GROUP
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.concurrent.ConcurrentHashMap
@@ -119,6 +121,9 @@ private const val SAVED_WAITING = "group_sheet_waiting_for"
 /** And the group that sheet was about. */
 private const val SAVED_GROUP = "group_sheet_group"
 
+/** And whether whoever opened it takes over after the group page. */
+private const val SAVED_HAND_BACK = "group_sheet_hand_back"
+
 /**
  * Which testers groups this account is on, and the one sheet that gets it there.
  *
@@ -172,6 +177,21 @@ class MembershipViewModel internal constructor(
 
     private var pending: (() -> Unit)? = null
 
+    /** The open sheet ends at the group page: whoever opened it does the looking after that. */
+    private var handBack = false
+
+    /** The group of a sheet that ended that way, until [takeHandBack]. */
+    var handedBack by mutableStateOf<String?>(null)
+        private set
+
+    /** The groups the server said this account is not on, this run. A no is never kept on the phone. */
+    private var out by mutableStateOf(emptySet<String>())
+    private var outFor by mutableStateOf<String?>(null)
+    private val outAt = HashMap<String, Long>()
+
+    /** Sheetless looks on their way, so two askers of the same thing share one. */
+    private val looks = HashMap<String, Deferred<GateResult>>()
+
     /**
      * The group page was opened and nothing has looked since. Kept in the saved state too: the phone
      * may end this process while the browser is in front, and the sheet must still be there, on the
@@ -182,6 +202,7 @@ class MembershipViewModel internal constructor(
             field = value
             saved[SAVED_WAITING] = if (value) sheetFor else null
             saved[SAVED_GROUP] = if (value) group else null
+            saved[SAVED_HAND_BACK] = if (value) handBack else null
         }
 
     /** The app is in the background (paused), so a dismiss now was not somebody's hand. */
@@ -213,6 +234,7 @@ class MembershipViewModel internal constructor(
             sheetFor = waiting
             group = saved.get<String>(SAVED_GROUP) ?: FIRST_GROUP
             sawOut = true
+            handBack = saved.get<Boolean>(SAVED_HAND_BACK) == true
             visited = true
             ui = GroupUi.Join(opened = true)
         } else if (waiting != null) {
@@ -240,16 +262,87 @@ class MembershipViewModel internal constructor(
      * From the places about joining: straight to the way to join, with a check running behind it.
      * A yes moves the sheet on; a no or a failure leaves it as it is. With the group's address not
      * known yet there is no way to join to show, so it looks first.
+     *
+     * With [handBack] the sheet closes when the person acts on the join steps, and [handedBack]
+     * names the group for the caller to check.
      */
-    fun startJoin(groups: List<String> = listOf(port.current)) {
+    fun startJoin(
+        groups: List<String> = listOf(port.current),
+        handBack: Boolean = false,
+    ) {
         if (port.email == null) return
         val ask = missing(groups).ifEmpty { groups.take(1) }
         if (port.hasAddress(ask.first())) {
             open(GroupUi.Join(opened = false), ask, sawOutAlready = true)
+            this.handBack = handBack
             runCheck(quiet = true)
         } else {
             open(GroupUi.Checking, ask, sawOutAlready = false)
+            this.handBack = handBack
             runCheck(hold = true)
+        }
+    }
+
+    /** The group handed back, once. */
+    fun takeHandBack(): String? = handedBack.also { handedBack = null }
+
+    /** This account is remembered to be on [group]. */
+    fun isOn(group: String): Boolean = port.member(group)
+
+    /**
+     * The server said this account is not on [group], at [since] or later on the model's clock, and
+     * no yes has come since.
+     */
+    fun knownOut(
+        group: String,
+        since: Long = Long.MIN_VALUE,
+    ): Boolean = group in out && sameAccount(outFor, port.email) && !port.member(group) && (outAt[group] ?: since) >= since
+
+    /**
+     * Ask the server about [group] with no sheet. A yes is remembered, and a no is known for this
+     * run. Null with nobody signed in, or when the account changed meanwhile.
+     */
+    suspend fun lookUp(
+        group: String,
+        afterJoin: Boolean = false,
+    ): GateResult? {
+        val who = port.email ?: return null
+        val answer = fetch(who, group, afterJoin).await()
+        if (!sameAccount(who, port.email)) return null
+        keepOthers(answer)
+        if (answer is GateResult.Member) port.saveMember(group, true)
+        note(group, answer)
+        return answer
+    }
+
+    private fun fetch(
+        who: String,
+        group: String,
+        afterJoin: Boolean,
+    ): Deferred<GateResult> {
+        val key = "$who|$group|$afterJoin"
+        looks[key]?.takeIf { it.isActive }?.let { return it }
+        val look = scope.async { port.check(afterJoin, group) }
+        looks[key] = look
+        jobs += look
+        look.invokeOnCompletion { jobs -= look }
+        return look
+    }
+
+    /** Keep what an answer for the signed in account says about who is outside. */
+    private fun note(
+        asked: String,
+        answer: GateResult,
+    ) {
+        if (!sameAccount(outFor, port.email)) {
+            outFor = port.email
+            out = emptySet()
+        }
+        if (answer is GateResult.NotMember) outAt[asked] = clock()
+        when (answer) {
+            is GateResult.NotMember -> out = out - answer.others + asked
+            is GateResult.Member -> out = out - answer.others - asked
+            is GateResult.Failed -> Unit
         }
     }
 
@@ -259,6 +352,7 @@ class MembershipViewModel internal constructor(
      */
     fun refused(group: String) {
         port.saveMember(group, false)
+        note(group, GateResult.NotMember(email))
         if (ui == null) startJoin(listOf(group))
     }
 
@@ -277,12 +371,10 @@ class MembershipViewModel internal constructor(
                 port.refresh()
                 val asked = port.current
                 if (port.member(asked)) return@launch
-                val answer = port.check(afterJoin = false, group = asked)
                 // The answer belongs to whoever asked. If the account changed meanwhile, saying
-                // yes would hand the next account a membership it never proved.
-                if (!sameAccount(who, port.email)) return@launch
-                keepOthers(answer)
-                if (answer is GateResult.Member) port.saveMember(asked, true)
+                // yes would hand the next account a membership it never proved, and [lookUp]
+                // keeps nothing.
+                if (sameAccount(who, port.email)) lookUp(asked)
             }
     }
 
@@ -298,6 +390,9 @@ class MembershipViewModel internal constructor(
         cancelQuiet()
         jobs.forEach { it.cancel() }
         jobs.clear()
+        handedBack = null
+        out = emptySet()
+        outFor = null
         close()
     }
 
@@ -312,6 +407,12 @@ class MembershipViewModel internal constructor(
      * retry after a failure repeats the check that failed, with the same flag.
      */
     fun check() {
+        if (handBack && (ui is GroupUi.Join || ui == GroupUi.StillOut)) {
+            val about = group
+            close()
+            handedBack = about
+            return
+        }
         var afterJoin = true
         ui =
             when (val now = ui) {
@@ -408,6 +509,7 @@ class MembershipViewModel internal constructor(
         visited = false
         sawOut = false
         pending = null
+        handBack = false
         later = emptyList()
         sheetFor = null
     }
@@ -436,6 +538,7 @@ class MembershipViewModel internal constructor(
         later = groups.drop(1)
         sawOut = sawOutAlready
         pending = null
+        handBack = false
         sheetFor = port.email
         ui = first
     }
@@ -479,6 +582,7 @@ class MembershipViewModel internal constructor(
             return
         }
         keepOthers(answer)
+        note(asked, answer)
         if (!live) {
             // Closed or replaced meanwhile. A yes is still true; nothing is shown for it.
             if (answer is GateResult.Member) port.saveMember(asked, true)

@@ -10,6 +10,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -65,6 +66,7 @@ import com.eazyverse.testtrack.ui.theme.exchangeBackground
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.CrewFeedbackUploads
 import com.eazyverse.testtrack.viewmodel.CrewPicturesViewModel
+import com.eazyverse.testtrack.viewmodel.GroupMoveViewModel
 import com.eazyverse.testtrack.viewmodel.MembershipViewModel
 import com.eazyverse.testtrack.viewmodel.ThemeChoice
 import kotlinx.coroutines.launch
@@ -76,6 +78,9 @@ class MainActivity : ComponentActivity() {
 
     /** Set when a chat notification was tapped, to the crew it is about, until its chat is open. */
     private val openChat = mutableStateOf<String?>(null)
+
+    /** The new testers group dialog, told when the app comes and goes so it knows an open from a return. */
+    private val groupMove: GroupMoveViewModel by viewModels()
 
     /**
      * Play hands back an IntentSender rather than an Intent, so the update flow needs its own
@@ -246,6 +251,8 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
+        // Before super, which saves the view model's state on every Android version.
+        groupMove.appStopped()
         super.onSaveInstanceState(outState)
         tapped.save(outState)
     }
@@ -253,6 +260,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         AppUpdateService.registerInstallListener()
+        groupMove.appStarted()
         // Every time the app comes forward, because the answer changes without us: a rollout
         // reaches this device, an admin raises the floor, a download finishes while we were away.
         lifecycleScope.launch { AppUpdateService.refresh() }
@@ -261,6 +269,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         AppUpdateService.unregisterInstallListener()
+        groupMove.appStopped()
     }
 
     /** Where the update gate and button send somebody Play will not download for in the background. */
