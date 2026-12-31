@@ -313,14 +313,6 @@
     </plurals>
 
     <!-- Take a seat page: the testers group. -->
-    <string name="seat_group_asking">Mengecek ke Play</string>
-    <string name="seat_group_again">Cek lagi</string>
-    <string name="seat_group_verify">Cek di Play</string>
-    <string name="seat_group_heading">Grup tester</string>
-    <string name="seat_group_not_shown">Play belum menampilkan aplikasi kamu ke grup</string>
-    <string name="seat_group_move">Play belum menampilkan aplikasi kamu ke grup tester baru kami. Tambahkan grup itu di samping grup lama, luncurkan rilis, lalu ketuk Cek lagi.</string>
-    <string name="seat_group_move_first">Aplikasi ini masih perlu grup tester baru kami. Tambahkan grup itu di samping grup lama, luncurkan rilis, lalu ketuk Cek lagi.</string>
-    <string name="seat_group_how">Cara menambahkan</string>
     <string name="seat_group_copy_action">Salin alamat grup tester</string>
     <string name="seat_group_address">Alamat grup tester</string>
     <string name="seat_group_copy">Salin alamat</string>

@@ -385,14 +385,6 @@
     </plurals>
 
     <!-- Testers group. -->
-    <string name="seat_group_asking">Consultando</string>
-    <string name="seat_group_again">Verificar de novo</string>
-    <string name="seat_group_verify">Verificar no Play</string>
-    <string name="seat_group_heading">Grupo de testadores</string>
-    <string name="seat_group_not_shown">O Play ainda não mostra seu app ao grupo</string>
-    <string name="seat_group_move">O Play ainda não mostra seu app ao nosso novo grupo de testadores. Adicione-o junto do antigo, lance uma versão e toque em Verificar de novo.</string>
-    <string name="seat_group_move_first">Este app ainda precisa do nosso novo grupo de testadores. Adicione-o junto do antigo, lance uma versão e toque em Verificar de novo.</string>
-    <string name="seat_group_how">Como adicionar</string>
     <string name="seat_group_copy_action">Copiar o endereço do grupo de testadores</string>
     <string name="seat_group_address">Endereço do grupo de testadores</string>
     <string name="seat_group_copy">Copiar o endereço</string>

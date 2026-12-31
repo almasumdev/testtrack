@@ -105,7 +105,7 @@
     <string name="apps_verify_live_body">O Google Play não respondeu quando você adicionou o app. Continuamos tentando, ou você pode verificar agora.</string>
     <string name="apps_verify_closed_body">Adicione este endereço aos testadores da faixa fechada e toque em Verificar agora.</string>
     <string name="apps_verify_move_title">Adicione nosso novo grupo de testadores</string>
-    <string name="apps_verify_move_body">O TestTrack tem um novo grupo de testadores. Adicione-o à faixa fechada, junto do antigo, e toque em Verificar agora.</string>
+    <string name="apps_verify_move_body">Adicione-o à faixa fechada, junto do antigo, lance uma versão e toque em Verificar agora.</string>
     <string name="apps_verify_other_title">Outras formas de verificar</string>
     <string name="apps_verify_other_body">Também fica verificado quando dois membros da equipe instalam ou quando você aceita um feedback.</string>
     <string name="apps_verify_now">Verificar agora</string>

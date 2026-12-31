@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -33,8 +34,9 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowCompat
+import com.composables.icons.lucide.ChevronRight
+import com.composables.icons.lucide.CircleHelp
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.RefreshCw
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.TextStyles.HintStyle
@@ -64,15 +66,24 @@ internal val PlaySteps =
         PlayStep(R.string.sys_howto_step_rollout, R.drawable.play_step4),
     )
 
-/**
- * The steps. With [verify] and [onVerify], as from the seat page, the check sits at the end;
- * without them the page is only the address and the steps.
- */
+/** "How to add it", the way to the steps under a [SeatAddressRow]. It opens them itself. */
+@Composable
+internal fun GroupHowToLink() {
+    var open by rememberSaveable { mutableStateOf(false) }
+    InlineAction(
+        tr(R.string.apps_how_to_add),
+        // Its own padding comes off at the start, so its icon lines up with the address.
+        Modifier.offset(x = (-8).dp),
+        leading = Lucide.CircleHelp,
+        trailing = Lucide.ChevronRight.mirrored(),
+    ) { open = true }
+    if (open) GroupHowToDialog(onDismiss = { open = false })
+}
+
+/** The address and the steps. */
 @Composable
 internal fun GroupHowToDialog(
     onDismiss: () -> Unit,
-    verify: SeatGroupState? = null,
-    onVerify: (() -> Unit)? = null,
     /** Whose address heads the steps. */
     group: String = GroupAddresses.current,
 ) {
@@ -104,10 +115,6 @@ internal fun GroupHowToDialog(
                         Spacer(Modifier.height(8.dp))
                         Text(tr(R.string.sys_howto_zoom), style = HintStyle, color = t.text3)
                     }
-                }
-                Spacer(Modifier.height(28.dp))
-                if (verify != null && onVerify != null) {
-                    SeatBar(verify.verifyLabel, Lucide.RefreshCw, busy = verify.checking, enabled = !verify.checking, onClick = onVerify)
                 }
             }
         }

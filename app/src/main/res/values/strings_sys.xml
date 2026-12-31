@@ -194,8 +194,8 @@
     <string name="sys_move_join_again">Join again</string>
     <string name="sys_move_later">Later</string>
     <string name="sys_move_hide">Don\'t show again</string>
-    <!-- Opens the app\'s own page in TestTrack. -->
-    <string name="sys_move_open_app">Open app page</string>
+    <!-- Opens the app\'s own page in TestTrack. %1$s is the app\'s name. -->
+    <string name="sys_move_open_app">Open %1$s</string>
 
     <!-- Everything done, shown once. -->
     <string name="sys_move_done_title">You\'re all set</string>

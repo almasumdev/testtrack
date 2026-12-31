@@ -146,7 +146,7 @@
     <string name="apps_verify_closed_body">Add this address to your closed track\'s testers, then tap Verify now.</string>
     <!-- The same card on a verified app that is still on our older testers group: title and line. -->
     <string name="apps_verify_move_title">Add our new testers group</string>
-    <string name="apps_verify_move_body">TestTrack has a new testers group. Add it to your closed track beside the old one, then tap Verify now.</string>
+    <string name="apps_verify_move_body">Add it to your closed track beside the old one, roll out a release, then tap Verify now.</string>
     <!-- Title of the (i). -->
     <string name="apps_verify_other_title">Other ways it gets verified</string>
     <string name="apps_verify_other_body">It\'s also verified when two crew members install it, or you accept a review.</string>

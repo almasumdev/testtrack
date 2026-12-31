@@ -103,7 +103,7 @@
     <string name="apps_verify_live_body">Eklediğinde Google Play yanıt vermedi. Sormaya devam ediyoruz ya da şimdi sen kontrol edebilirsin.</string>
     <string name="apps_verify_closed_body">Bu adresi kapalı test kanalının testçilerine ekle, sonra Şimdi doğrula\'ya dokun.</string>
     <string name="apps_verify_move_title">Yeni testçi grubumuzu ekle</string>
-    <string name="apps_verify_move_body">TestTrack\'in yeni bir testçi grubu var. Kapalı test kanalına eskisinin yanına ekle, sonra Şimdi doğrula\'ya dokun.</string>
+    <string name="apps_verify_move_body">Kapalı test kanalına eskisinin yanına ekle, bir sürüm yayınla, sonra Şimdi doğrula\'ya dokun.</string>
     <string name="apps_verify_other_title">Doğrulanmanın diğer yolları</string>
     <string name="apps_verify_other_body">İki ekip üyesi yüklediğinde veya sen bir geri bildirimi onayladığında da doğrulanır.</string>
     <string name="apps_verify_now">Şimdi doğrula</string>

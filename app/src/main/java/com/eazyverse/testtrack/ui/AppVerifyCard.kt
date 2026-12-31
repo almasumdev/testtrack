@@ -5,13 +5,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -38,7 +33,6 @@ internal fun AppVerifyCard(
     move: Boolean = false,
     onVerify: () -> Unit,
 ) {
-    var how by remember { mutableStateOf(false) }
     val t = Tt.colors
     CrewCard(padding = PaddingValues(16.dp)) {
         Text(
@@ -82,27 +76,28 @@ internal fun AppVerifyCard(
             Spacer(Modifier.height(12.dp))
             SeatAddressRow()
             Spacer(Modifier.height(4.dp))
-            InlineAction(tr(R.string.apps_how_to_add), Modifier.offset(x = (-8).dp)) { how = true }
+            GroupHowToLink()
         }
         Spacer(Modifier.height(if (live) 16.dp else 10.dp))
         Primary(tr(R.string.apps_verify_now), busy = busy, onClick = onVerify)
     }
-    if (how) GroupHowToDialog(onDismiss = { how = false })
 }
 
 /**
  * [AppVerifyCard] for an app that has to be given our new testers group before it can go on, on the
- * pages that wait for it. [failure] is why the last Verify now did not do it.
+ * pages that wait for it; without [move], for one nothing has verified yet. [failure] is why the last
+ * Verify now did not do it.
  */
 @Composable
 internal fun GroupMoveCard(
     busy: Boolean,
     failure: AskFailure?,
     modifier: Modifier = Modifier,
+    move: Boolean = true,
     onVerify: () -> Unit,
 ) {
     Column(modifier) {
-        AppVerifyCard(live = false, busy = busy, move = true, onVerify = onVerify)
+        AppVerifyCard(live = false, busy = busy, move = move, onVerify = onVerify)
         failure?.let {
             Spacer(Modifier.height(10.dp))
             FailureLine(it)
