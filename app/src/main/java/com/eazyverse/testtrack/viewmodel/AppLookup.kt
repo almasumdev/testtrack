@@ -23,6 +23,19 @@ data class AskFailure(
     val ours: Boolean = pickInstead,
 )
 
+/** A refused action under [title], unless [key] says Play checks are paused, which has a title of its own. */
+fun actionFailure(
+    title: String,
+    message: String,
+    key: String,
+): AskFailure = if (key == CHECKS_PAUSED) pausedFailure(message) else AskFailure(title, message)
+
+/** Paused Play checks, in the server's words: amber under a neutral title, wherever they come up. */
+private fun pausedFailure(
+    message: String,
+    pickInstead: Boolean = false,
+) = AskFailure(tr(R.string.apps_play_paused_title), message, pickInstead = pickInstead, ours = true)
+
 fun lookupFailure(
     error: Throwable,
     closed: Boolean = false,
@@ -31,8 +44,7 @@ fun lookupFailure(
         error !is ApiError -> AskFailure(tr(R.string.apps_lookup_offline_title), tr(R.string.apps_lookup_offline_body))
         // The pause says itself, whatever its code: it is not Play being down. Picking a closed app
         // from the phone needs no Play, so that way stays open.
-        error.key == CHECKS_PAUSED ->
-            AskFailure(tr(R.string.apps_lookup_unavailable_title), error.message, pickInstead = closed, ours = true)
+        error.key == CHECKS_PAUSED -> pausedFailure(error.message, pickInstead = closed)
         error.code == "package_unreadable" ->
             AskFailure(
                 tr(R.string.apps_lookup_link_title),

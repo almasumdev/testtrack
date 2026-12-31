@@ -103,7 +103,8 @@
     <string name="apps_verify_add_group">Tambahkan grup tester kami</string>
     <string name="apps_verify_live_body">Google Play tidak merespons saat kamu menambahkannya. Kami terus mengecek, atau kamu bisa cek sekarang.</string>
     <string name="apps_verify_closed_body">Tambahkan alamat ini ke tester di track tertutup, lalu ketuk Verifikasi sekarang.</string>
-    <string name="apps_verify_move_body">Tambahkan alamat ini ke tester di track tertutup, di samping alamat lama, lalu ketuk Verifikasi sekarang.</string>
+    <string name="apps_verify_move_title">Tambahkan grup tester baru kami</string>
+    <string name="apps_verify_move_body">TestTrack punya grup tester baru. Tambahkan ke track tertutup di samping grup lama, lalu ketuk Verifikasi sekarang.</string>
     <string name="apps_verify_other_title">Cara verifikasi lainnya</string>
     <string name="apps_verify_other_body">Terverifikasi juga kalau dua anggota crew berhasil install, atau kamu menyetujui sebuah review.</string>
     <string name="apps_verify_now">Verifikasi sekarang</string>
@@ -231,6 +232,7 @@
     <string name="apps_lookup_down_title">Cek Play sedang gangguan di pihak kami</string>
     <string name="apps_lookup_down_body">Aplikasi kamu tidak bermasalah. Coba lagi, atau pilih dari HP ini.</string>
     <string name="apps_lookup_unavailable_title">Pencarian aplikasi belum tersedia</string>
+    <string name="apps_play_paused_title">Belum bisa cek di Play sekarang</string>
     <string name="apps_lookup_other_title">Aplikasi kamu tidak ditemukan</string>
 
     <!-- Messages on an app\'s page when an action failed. -->

@@ -136,6 +136,7 @@
     <string name="you_group_title">مجموعة Google</string>
     <string name="you_group_joined_line">يمكن لأصحاب التطبيقات إضافتك للاختبار</string>
     <string name="you_group_join_line">انضم إليها ليتمكن أصحاب التطبيقات من إضافتك</string>
+    <string name="you_group_new_line">توجد مجموعة Google جديدة للانضمام إليها</string>
     <string name="you_group_joined">منضم</string>
     <string name="you_group_join">انضمام</string>
     <string name="you_notifications_title">الإشعارات</string>

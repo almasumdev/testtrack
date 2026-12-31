@@ -115,6 +115,7 @@
     <string name="you_group_title">Testçi grubu</string>
     <string name="you_group_joined_line">Uygulama sahipleri seni teste ekleyebilir</string>
     <string name="you_group_join_line">Sahipler seni ekleyebilsin diye katıl</string>
+    <string name="you_group_new_line">Katılman gereken yeni bir grup var</string>
     <string name="you_group_joined">Katıldın</string>
     <string name="you_group_join">Katıl</string>
     <string name="you_notifications_title">Bildirimler</string>

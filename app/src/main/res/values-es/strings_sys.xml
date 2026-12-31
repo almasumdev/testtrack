@@ -77,7 +77,7 @@
     <string name="sys_group_checking_why">Las reseñas y los equipos lo necesitan. Son unos segundos.</string>
     <string name="sys_group_join_why">Los dueños comparten sus pruebas cerradas con este grupo. Únete una vez y podrás instalarlas desde Play.</string>
     <string name="sys_group_joined_why">Ya puedes hacer reseñas y pruebas en equipo.</string>
-    <string name="sys_group_still_out_why">Google puede tardar uno o dos minutos después de que tocas Unirse al grupo. Si sigue diciendo que no, revisa estas dos cosas.</string>
+    <string name="sys_group_still_out_why">Google puede tardar uno o dos minutos después de que tocas Unirse al grupo. Si sigue diciendo que no, revisa con qué cuenta te uniste.</string>
     <string name="sys_group_still_in">Si ya te uniste, sigues dentro.</string>
 
     <string name="sys_group_this_account">Esta cuenta de Google</string>

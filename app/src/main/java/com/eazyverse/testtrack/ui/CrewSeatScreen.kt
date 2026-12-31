@@ -66,7 +66,9 @@ internal fun CrewSeatScreen(
     val loading = apps.loading || apps.reading
     val app = apps.byId(appId)
 
-    // The server's own words when Play could not see the app at the seat, and for unticked boxes.
+    // Why Play could not see the app at the seat, and the server's own words for unticked boxes. An
+    // app still on an older group gets this page's own line: the server's sends people to My apps,
+    // and the check is right here.
     var notVisible by rememberSaveable { mutableStateOf<String?>(null) }
     var boxesMessage by rememberSaveable { mutableStateOf<String?>(null) }
     // The server's words when a check from here met paused Play checks: nothing was asked, so they
@@ -144,6 +146,7 @@ internal fun CrewSeatScreen(
                     crews.seatError.takeIf {
                         notVisible == null && boxesMessage == null && !shortTix && waiting == null
                     },
+                paused = crews.seatErrorKey == CHECKS_PAUSED,
                 shortTix = shortTix,
                 waiting = waiting,
                 onOpenCrew = onOpenCrew,
@@ -208,7 +211,7 @@ internal fun CrewSeatScreen(
                                         onRefused = {
                                             when (it.key) {
                                                 // It takes the line from the older refusal.
-                                                MOVE_NOT_VISIBLE -> notVisible = it.message
+                                                MOVE_NOT_VISIBLE -> notVisible = tr(R.string.seat_group_move)
                                                 CHECKS_PAUSED -> paused = it.message
                                             }
                                         },
@@ -256,7 +259,7 @@ internal fun CrewSeatScreen(
                             if (error.key == CHECKS_PAUSED) notVisible = null
                             when (if (error.key == MOVE_NOT_VISIBLE) "not_visible" else error.code) {
                                 "not_visible" -> {
-                                    notVisible = error.message
+                                    notVisible = if (error.key == MOVE_NOT_VISIBLE) tr(R.string.seat_group_move) else error.message
                                     jump = SeatSpot.GROUP
                                 }
                                 "boxes_unticked" -> {

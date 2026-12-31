@@ -98,7 +98,8 @@
     <string name="apps_verify_add_group">テスターグループを追加</string>
     <string name="apps_verify_live_body">追加時にGoogle Playから応答がありませんでした。引き続き確認しますが、今すぐ確認することもできます。</string>
     <string name="apps_verify_closed_body">このアドレスをクローズドテストのテスターに追加してから、「今すぐ確認」をタップしてください。</string>
-    <string name="apps_verify_move_body">古いアドレスは残したまま、このアドレスをクローズドテストのテスターに追加してから、「今すぐ確認」をタップしてください。</string>
+    <string name="apps_verify_move_title">新しいテスターグループを追加</string>
+    <string name="apps_verify_move_body">TestTrackのテスターグループが新しくなりました。古いグループは残したまま、クローズドテストに新しいグループを追加してから、「今すぐ確認」をタップしてください。</string>
     <string name="apps_verify_other_title">ほかの確認方法</string>
     <string name="apps_verify_other_body">クルーのメンバー2人がインストールするか、あなたがフィードバックを承認した場合も確認済みになります。</string>
     <string name="apps_verify_now">今すぐ確認</string>
@@ -220,6 +221,7 @@
     <string name="apps_lookup_down_title">こちらのPlay確認が停止中です</string>
     <string name="apps_lookup_down_body">アプリに問題はありません。もう一度試すか、この端末から選んでください。</string>
     <string name="apps_lookup_unavailable_title">アプリ検索は利用できません</string>
+    <string name="apps_play_paused_title">現在、Playで確認できません</string>
     <string name="apps_lookup_other_title">アプリが見つかりませんでした</string>
 
     <!-- Messages on an app's page. -->

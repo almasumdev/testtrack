@@ -423,6 +423,7 @@
     <string name="seat_group_verify">Проверить в Play</string>
     <string name="seat_group_heading">Группа тестировщиков</string>
     <string name="seat_group_not_shown">Play пока не показывает приложение группе</string>
+    <string name="seat_group_move">Play пока не показывает приложение нашей новой группе тестировщиков. Добавьте её рядом со старой, выпустите версию и нажмите «Проверить снова».</string>
     <string name="seat_group_how">Как добавить</string>
     <string name="seat_group_copy_action">Скопировать адрес группы тестировщиков</string>
     <string name="seat_group_address">Адрес группы тестировщиков</string>

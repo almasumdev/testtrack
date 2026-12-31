@@ -352,6 +352,7 @@
     <string name="seat_group_verify">Play-তে ভেরিফাই করুন</string>
     <string name="seat_group_heading">টেস্টার গ্রুপ</string>
     <string name="seat_group_not_shown">Play এখনো গ্রুপকে আপনার অ্যাপ দেখাচ্ছে না</string>
+    <string name="seat_group_move">Play এখনো আমাদের নতুন টেস্টার গ্রুপকে আপনার অ্যাপ দেখাচ্ছে না। পুরনোটার পাশে এটাও যোগ করে একটা রিলিজ রোলআউট করুন, তারপর \"আবার চেক করুন\"-এ ট্যাপ করুন।</string>
     <string name="seat_group_how">যোগ করার নিয়ম</string>
     <string name="seat_group_copy_action">টেস্টার গ্রুপের ঠিকানা কপি করুন</string>
     <string name="seat_group_address">টেস্টার গ্রুপের ঠিকানা</string>

@@ -77,9 +77,9 @@
 
     <!-- Lines under the title. -->
     <string name="sys_group_checking_why">Feedbacks e testes em equipe precisam dele. Leva alguns segundos.</string>
-    <string name="sys_group_join_why">Os donos dos apps compartilham os testes fechados com este grupo. Entre uma vez e você pode instalar pelo Play.</string>
+    <string name="sys_group_join_why">Os donos dos apps compartilham os testes fechados com este grupo. Entre uma vez e você pode instalar esses apps pelo Play.</string>
     <string name="sys_group_joined_why">Feedbacks e testes em equipe estão liberados para você.</string>
-    <string name="sys_group_still_out_why">O Google pode levar um ou dois minutos depois que você toca em Participar do grupo. Se continuar aparecendo que não, confira estas duas coisas.</string>
+    <string name="sys_group_still_out_why">O Google pode levar um ou dois minutos depois que você toca em Participar do grupo. Se continuar aparecendo que não, confira com qual conta você entrou.</string>
     <string name="sys_group_still_in">Se você já entrou, continua no grupo.</string>
 
     <!-- Account row. -->

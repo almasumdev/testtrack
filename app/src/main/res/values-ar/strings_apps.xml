@@ -118,7 +118,8 @@
     <string name="apps_verify_add_group">أضف مجموعة Google الخاصة بنا</string>
     <string name="apps_verify_live_body">لم يرد Google Play عندما أضفته. سنواصل السؤال، أو يمكنك الفحص الآن.</string>
     <string name="apps_verify_closed_body">أضف هذا العنوان إلى مختبري مسار الاختبار المغلق، ثم اضغط على «تحقق الآن».</string>
-    <string name="apps_verify_move_body">أضف هذا العنوان إلى مختبري مسار الاختبار المغلق بجانب العنوان القديم، ثم اضغط على «تحقق الآن».</string>
+    <string name="apps_verify_move_title">أضف مجموعة Google الجديدة</string>
+    <string name="apps_verify_move_body">لدى TestTrack مجموعة Google جديدة. أضفها إلى مختبري مسار الاختبار المغلق بجانب القديمة، ثم اضغط على «تحقق الآن».</string>
     <string name="apps_verify_other_title">طرق أخرى للتحقق منه</string>
     <string name="apps_verify_other_body">يتم التحقق منه أيضًا عندما يثبّته عضوان من المجموعة، أو عندما تقبل مراجعة.</string>
     <string name="apps_verify_now">تحقق الآن</string>
@@ -280,6 +281,7 @@
     <string name="apps_lookup_down_title">فحص Play متعطل من جهتنا</string>
     <string name="apps_lookup_down_body">لا مشكلة في تطبيقك. حاول مرة أخرى، أو اختره من هذا الهاتف بدلًا من ذلك.</string>
     <string name="apps_lookup_unavailable_title">البحث عن التطبيقات غير متاح</string>
+    <string name="apps_play_paused_title">يتعذّر التحقق من Play الآن</string>
     <string name="apps_lookup_other_title">تعذّر العثور على تطبيقك</string>
 
     <!-- Messages on an app's page. -->

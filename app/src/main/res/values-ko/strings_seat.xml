@@ -282,6 +282,7 @@
     <string name="seat_group_verify">Play에서 확인</string>
     <string name="seat_group_heading">테스터 그룹</string>
     <string name="seat_group_not_shown">Play에서 아직 그룹에 내 앱이 안 보여요</string>
+    <string name="seat_group_move">Play에서 아직 새 테스터 그룹에 내 앱이 안 보여요. 기존 그룹은 그대로 두고 새 그룹을 추가해 버전을 출시한 뒤 \'다시 확인\'을 눌러 주세요.</string>
     <string name="seat_group_how">추가 방법</string>
     <string name="seat_group_copy_action">테스터 그룹 주소 복사</string>
     <string name="seat_group_address">테스터 그룹 주소</string>

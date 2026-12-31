@@ -24,8 +24,8 @@ import com.eazyverse.testtrack.ui.theme.Tt
  * verified behind the (i). A closed test gets the group's address and the steps; a live app only
  * waits for Play, so it has neither. Verify now asks Play again at once.
  *
- * With [move] the same card is for a verified closed app still on an older group: the current
- * group's address, to add beside the old one.
+ * With [move] the same card is for a verified closed app still on an older group: it says there is
+ * a new one, with its address to add beside the old one.
  */
 @Composable
 internal fun AppVerifyCard(
@@ -38,7 +38,11 @@ internal fun AppVerifyCard(
     val t = Tt.colors
     CrewCard(padding = PaddingValues(16.dp)) {
         Text(
-            if (live) tr(R.string.apps_waiting_play) else tr(R.string.apps_verify_add_group),
+            when {
+                live -> tr(R.string.apps_waiting_play)
+                move -> tr(R.string.apps_verify_move_title)
+                else -> tr(R.string.apps_verify_add_group)
+            },
             style = tileStyle(18f, 23f, FontWeight.SemiBold),
             color = t.text,
         )

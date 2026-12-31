@@ -73,9 +73,9 @@
 
     <!-- Testers group sheet: lines. -->
     <string name="sys_group_checking_why">フィードバックとクルーテストに必要です。数秒かかります。</string>
-    <string name="sys_group_join_why">各アプリの開発者は、このグループにクローズドテストを公開しています。一度参加すれば、Playからインストールできます。</string>
+    <string name="sys_group_join_why">各アプリの開発者は、このグループにクローズドテストを公開しています。一度参加すれば、それらのアプリをPlayからインストールできます。</string>
     <string name="sys_group_joined_why">フィードバックとクルーテストが使えます。</string>
-    <string name="sys_group_still_out_why">「グループに参加」をタップしたあと、Googleに反映されるまで1～2分かかることがあります。それでも未参加の場合は、次の2点を確認してください。</string>
+    <string name="sys_group_still_out_why">「グループに参加」をタップしたあと、Googleに反映されるまで1～2分かかることがあります。それでも未参加の場合は、どのアカウントで参加したかを確認してください。</string>
     <string name="sys_group_still_in">すでに参加していれば、参加したままです。</string>
 
     <!-- Testers group sheet: the account row. -->

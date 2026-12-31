@@ -44,12 +44,13 @@ fun CrewViewModel.takeSeat(
 ) {
     val fingerprint = Device.fingerprint(context)
     if (fingerprint == null) {
+        seatErrorKey = ""
         seatError = tr(R.string.seat_error_no_fingerprint)
         return
     }
     if (seating) return
     seating = true
-    seatError = null
+    clearSeatError()
     viewModelScope.launch {
         try {
             val own = InstalledApps.read(context, packageName).takeIf { it.installed }
@@ -73,6 +74,7 @@ fun CrewViewModel.takeSeat(
             load(context)
             MyAppsChanged.tell()
         } catch (e: ApiError) {
+            seatErrorKey = e.key
             seatError = e.message.also { onRefused(e) }
         } catch (_: Exception) {
             seatError = Snacks.OFFLINE_LINE

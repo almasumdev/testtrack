@@ -116,6 +116,7 @@
     <string name="you_group_title">Groupe de testeurs</string>
     <string name="you_group_joined_line">Les développeurs peuvent vous ajouter</string>
     <string name="you_group_join_line">Rejoignez-le pour être ajouté</string>
+    <string name="you_group_new_line">Il y a un nouveau groupe à rejoindre</string>
     <string name="you_group_joined">Membre</string>
     <string name="you_group_join">Rejoindre</string>
     <string name="you_notifications_title">Notifications</string>

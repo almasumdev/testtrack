@@ -113,7 +113,8 @@
     <string name="apps_verify_add_group">Ajoutez notre groupe de testeurs</string>
     <string name="apps_verify_live_body">Google Play n\'a pas répondu à l\'ajout. Nous réessayons, ou vérifiez maintenant.</string>
     <string name="apps_verify_closed_body">Ajoutez cette adresse aux testeurs de votre canal de test fermé, puis touchez Vérifier.</string>
-    <string name="apps_verify_move_body">Ajoutez cette adresse aux testeurs de votre canal de test fermé, à côté de l\'ancienne, puis touchez Vérifier.</string>
+    <string name="apps_verify_move_title">Ajoutez notre nouveau groupe de testeurs</string>
+    <string name="apps_verify_move_body">TestTrack a un nouveau groupe de testeurs. Ajoutez-le à votre canal de test fermé, à côté de l\'ancien, puis touchez Vérifier.</string>
     <string name="apps_verify_other_title">Autres moyens de vérification</string>
     <string name="apps_verify_other_body">Elle est aussi vérifiée quand deux membres d\'équipe l\'installent, ou quand vous acceptez un avis.</string>
     <string name="apps_verify_now">Vérifier</string>
@@ -257,6 +258,7 @@
     <string name="apps_lookup_down_title">La vérification Play est en panne chez nous</string>
     <string name="apps_lookup_down_body">Votre app n\'y est pour rien. Réessayez, ou choisissez-la sur ce téléphone.</string>
     <string name="apps_lookup_unavailable_title">Recherche d\'app indisponible</string>
+    <string name="apps_play_paused_title">Vérification Play impossible pour l\'instant</string>
     <string name="apps_lookup_other_title">Impossible de trouver votre app</string>
 
     <!-- Messages on an app\'s page when an action failed. -->

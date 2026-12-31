@@ -113,6 +113,7 @@
     <string name="you_group_title">টেস্টার গ্রুপ</string>
     <string name="you_group_joined_line">মালিকরা আপনাকে টেস্টে যোগ করতে পারেন</string>
     <string name="you_group_join_line">জয়েন করুন, যাতে মালিকরা যোগ করতে পারেন</string>
+    <string name="you_group_new_line">জয়েন করার জন্য নতুন গ্রুপ আছে</string>
     <string name="you_group_joined">জয়েন করা</string>
     <string name="you_group_join">জয়েন</string>
     <string name="you_notifications_title">নোটিফিকেশন</string>

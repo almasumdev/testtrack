@@ -103,7 +103,8 @@
     <string name="apps_verify_add_group">Thêm Google Group tester</string>
     <string name="apps_verify_live_body">Lúc bạn thêm app, Google Play chưa phản hồi. TestTrack vẫn đang kiểm tra lại, bạn cũng có thể kiểm tra ngay.</string>
     <string name="apps_verify_closed_body">Thêm địa chỉ này vào danh sách tester của closed testing rồi nhấn Xác minh ngay.</string>
-    <string name="apps_verify_move_body">Thêm địa chỉ này vào danh sách tester của closed testing, bên cạnh địa chỉ cũ, rồi nhấn Xác minh ngay.</string>
+    <string name="apps_verify_move_title">Thêm Google Group tester mới</string>
+    <string name="apps_verify_move_body">TestTrack có Google Group tester mới. Thêm vào closed testing, bên cạnh group cũ, rồi nhấn Xác minh ngay.</string>
     <string name="apps_verify_other_title">Các cách xác minh khác</string>
     <string name="apps_verify_other_body">App cũng được xác minh khi hai thành viên trong nhóm cài được, hoặc khi bạn duyệt một đánh giá.</string>
     <string name="apps_verify_now">Xác minh ngay</string>
@@ -231,6 +232,7 @@
     <string name="apps_lookup_down_title">Phần kiểm tra Play của TestTrack đang lỗi</string>
     <string name="apps_lookup_down_body">App của bạn không sao. Thử lại, hoặc chọn app từ máy này.</string>
     <string name="apps_lookup_unavailable_title">Tạm thời chưa tra được app</string>
+    <string name="apps_play_paused_title">Hiện chưa kiểm tra được trên Play</string>
     <string name="apps_lookup_other_title">Chưa tìm được app của bạn</string>
 
     <!-- Messages on an app\'s page when an action failed. -->

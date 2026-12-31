@@ -326,6 +326,7 @@
     <string name="seat_group_verify">Play\'de doğrula</string>
     <string name="seat_group_heading">Testçi grubu</string>
     <string name="seat_group_not_shown">Play uygulamanı henüz gruba göstermiyor</string>
+    <string name="seat_group_move">Play uygulamanı yeni testçi grubumuza henüz göstermiyor. Grubu eskisinin yanına ekle, bir sürüm yayınla, sonra Tekrar kontrol et\'e dokun.</string>
     <string name="seat_group_how">Nasıl eklenir</string>
     <string name="seat_group_copy_action">Testçi grubu adresini kopyala</string>
     <string name="seat_group_address">Testçi grubu adresi</string>

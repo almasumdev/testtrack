@@ -168,6 +168,8 @@
     <string name="you_group_title">Testers group</string>
     <string name="you_group_joined_line">Owners can add you to tests</string>
     <string name="you_group_join_line">Join so owners can add you</string>
+    <!-- The second line for someone who is only in our older group. -->
+    <string name="you_group_new_line">There\'s a new group to join</string>
     <!-- Value at the end of the row once joined. -->
     <string name="you_group_joined">Joined</string>
     <!-- Small button at the end of the row. -->

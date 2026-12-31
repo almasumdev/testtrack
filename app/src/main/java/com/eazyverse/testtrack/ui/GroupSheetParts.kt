@@ -37,6 +37,19 @@ import com.eazyverse.testtrack.ui.theme.Tt
 // The pieces the testers group sheet is built from, kept apart from the sheet (GroupSheet.kt),
 // which decides which of them each state shows.
 
+/** Which group the sheet is about, under the line that says why. Nothing while its address is not known. */
+@Composable
+internal fun GroupAddress(address: String) {
+    if (address.isEmpty()) return
+    Text(
+        address.isolated(),
+        Modifier.padding(top = 8.dp),
+        style = TextStyles.BodyLine,
+        fontWeight = FontWeight.SemiBold,
+        color = Tt.colors.text,
+    )
+}
+
 /**
  * The account the check is about, in the same place in every state so the eye has an anchor.
  * 64 high, one hairline, the initial in a ringed circle, and under the address where things

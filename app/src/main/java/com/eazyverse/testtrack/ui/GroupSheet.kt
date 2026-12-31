@@ -144,6 +144,7 @@ fun GroupSheet(vm: MembershipViewModel = rememberMembership()) {
             GroupSheetBody(
                 ui = ui,
                 email = vm.email,
+                address = TesterGroups.emailOf(vm.group),
                 onOpenGroup = {
                     val page = TesterGroups.urlOf(vm.group)
                     if (page.isEmpty()) {
@@ -221,11 +222,13 @@ internal fun GroupLead(ui: GroupUi) {
 /**
  * The sheet's contents, given its state rather than holding it, so every face can be put in
  * front of a test. The title and tile are the frame's, from [groupTitle] and [GroupLead].
+ * [address] names the group in every face, since two can be asked about one after the other.
  */
 @Composable
 fun GroupSheetBody(
     ui: GroupUi,
     email: String,
+    address: String = "",
     onOpenGroup: () -> Unit = {},
     onCheck: () -> Unit = {},
     onClose: () -> Unit = {},
@@ -233,10 +236,11 @@ fun GroupSheetBody(
     Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
         // Crossed over rather than swapped, as in the sign-in sheet: the outgoing face goes first
         // and faster, the incoming one lifts a little, and the height follows. Keyed on the kind
-        // of state so a change inside one kind does not play it again.
+        // of state so a change inside one kind does not play it again. The address goes with the
+        // state, so a face on its way out keeps the group it was about.
         AnimatedContent(
-            targetState = ui,
-            contentKey = { it::class },
+            targetState = ui to address,
+            contentKey = { it.first::class },
             transitionSpec = {
                 (
                     fadeIn(tween(durationMillis = 240, delayMillis = 70)) +
@@ -245,9 +249,9 @@ fun GroupSheetBody(
                     .using(SizeTransform(clip = false))
             },
             label = "group",
-        ) { state ->
+        ) { (state, about) ->
             // Its own Column: AnimatedContent lays its content out in a Box.
-            Column { Face(state, email, onOpenGroup, onCheck, onClose) }
+            Column { Face(state, email, about, onOpenGroup, onCheck, onClose) }
         }
     }
 }
@@ -256,6 +260,7 @@ fun GroupSheetBody(
 private fun Face(
     state: GroupUi,
     email: String,
+    address: String,
     onOpenGroup: () -> Unit,
     onCheck: () -> Unit,
     onClose: () -> Unit,
@@ -265,6 +270,7 @@ private fun Face(
     when (state) {
         GroupUi.Checking -> {
             Why(tr(R.string.sys_group_checking_why))
+            GroupAddress(address)
             Account(email, tr(R.string.sys_group_status_checking), t.text3, running = true)
             Actions {}
             InlineAction(tr(R.string.sys_not_now), Modifier.padding(top = 6.dp), fullWidth = true, onClick = onClose)
@@ -273,6 +279,7 @@ private fun Face(
         is GroupUi.Join, GroupUi.Rechecking -> {
             val checking = state == GroupUi.Rechecking
             Why(tr(R.string.sys_group_join_why))
+            GroupAddress(address)
             val status = if (checking) R.string.sys_group_status_checking else R.string.sys_group_status_out
             Account(email, tr(status), t.text3, running = checking)
             Spacer(Modifier.height(12.dp))
@@ -295,6 +302,7 @@ private fun Face(
 
         GroupUi.Joined -> {
             Why(tr(R.string.sys_group_joined_why))
+            GroupAddress(address)
             Account(email, tr(R.string.sys_group_status_in), t.ok, icon = Lucide.Check)
             Spacer(Modifier.height(14.dp))
             JoinedLine()
@@ -302,6 +310,7 @@ private fun Face(
 
         GroupUi.StillOut -> {
             Why(tr(R.string.sys_group_still_out_why))
+            GroupAddress(address)
             Account(email, tr(R.string.sys_group_status_checked), t.warn)
             Spacer(Modifier.height(14.dp))
             GroupHints()
@@ -311,6 +320,7 @@ private fun Face(
 
         is GroupUi.Failed -> {
             Why(tr(R.string.common_join_sentences, state.reason, tr(R.string.sys_group_still_in)))
+            GroupAddress(address)
             if (state.retrying) {
                 Account(email, tr(R.string.sys_group_status_checking), t.text3, running = true)
             } else {

@@ -78,8 +78,13 @@ class AppsViewModel : ViewModel() {
     var actionError by mutableStateOf<String?>(null)
         private set
 
+    /** The server's key for [actionError]; blank where it sent none. */
+    var actionErrorKey by mutableStateOf("")
+        private set
+
     fun clearActionError() {
         actionError = null
+        actionErrorKey = ""
     }
 
     fun byId(id: String): AppEntry? = apps.firstOrNull { it.id == id }
@@ -319,7 +324,7 @@ class AppsViewModel : ViewModel() {
         if (acting != null) return
         acting = id
         actingOn = what
-        actionError = null
+        clearActionError()
         viewModelScope.launch {
             try {
                 // A pair the server stopped taking is traded for a new one here, not refused.
@@ -329,6 +334,7 @@ class AppsViewModel : ViewModel() {
                 onDone()
                 load(context)
             } catch (e: ApiError) {
+                actionErrorKey = e.key
                 actionError = e.message
                 onRefused(e)
                 // Play was asked and said no: the sheet says when, even if the server does not keep it.

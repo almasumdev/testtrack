@@ -105,7 +105,8 @@
     <string name="apps_verify_add_group">Agrega nuestro grupo de testers</string>
     <string name="apps_verify_live_body">Google Play no respondió cuando la agregaste. Seguimos consultando, o puedes revisar ahora.</string>
     <string name="apps_verify_closed_body">Agrega esta dirección a los testers de tu prueba cerrada y toca Verificar ahora.</string>
-    <string name="apps_verify_move_body">Agrega esta dirección a los testers de tu prueba cerrada, junto a la anterior, y toca Verificar ahora.</string>
+    <string name="apps_verify_move_title">Agrega nuestro nuevo grupo de testers</string>
+    <string name="apps_verify_move_body">TestTrack tiene un nuevo grupo de testers. Agrégalo a tu prueba cerrada, junto al anterior, y toca Verificar ahora.</string>
     <string name="apps_verify_other_title">Otras formas de verificarla</string>
     <string name="apps_verify_other_body">También se verifica cuando dos miembros de un equipo la instalan, o cuando aceptas una reseña.</string>
     <string name="apps_verify_now">Verificar ahora</string>
@@ -242,6 +243,7 @@
     <string name="apps_lookup_down_title">La consulta a Play falla de nuestro lado</string>
     <string name="apps_lookup_down_body">Tu app está bien. Intenta de nuevo o elígela de este teléfono.</string>
     <string name="apps_lookup_unavailable_title">La búsqueda de apps no está disponible</string>
+    <string name="apps_play_paused_title">Ahora no se puede consultar Play</string>
     <string name="apps_lookup_other_title">No se pudo encontrar tu app</string>
 
     <string name="apps_bad_picture">No se pudo usar esa imagen. Prueba con otra.</string>

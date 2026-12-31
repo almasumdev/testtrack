@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.ApiError
+import com.eazyverse.testtrack.viewmodel.actionFailure
 import com.eazyverse.testtrack.viewmodel.lookupFailure
 import com.eazyverse.testtrack.viewmodel.packageFrom
 import org.junit.Assert.assertEquals
@@ -59,6 +60,17 @@ class AskFailureTest {
             assertEquals(words, failure.detail)
             assertTrue(failure.pickInstead)
         }
+    }
+
+    @Test
+    fun aPausedCheckIsAmberUnderItsOwnTitleAndAnyOtherRefusalKeepsTheActionsTitle() {
+        val paused = actionFailure("That didn't work", "Play checks are paused.", key = "play.checks_paused")
+        assertTrue(paused.ours)
+        assertFalse(paused.pickInstead)
+        assertEquals(lookupFailure(ApiError(503, "listing_unavailable", "x", key = "play.checks_paused")).title, paused.title)
+        val other = actionFailure("That didn't work", "x", key = "app.move_not_visible")
+        assertFalse(other.ours)
+        assertEquals("That didn't work", other.title)
     }
 
     @Test

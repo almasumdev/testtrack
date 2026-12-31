@@ -101,7 +101,8 @@
     <string name="apps_verify_add_group">Testçi grubumuzu ekle</string>
     <string name="apps_verify_live_body">Eklediğinde Google Play yanıt vermedi. Sormaya devam ediyoruz ya da şimdi sen kontrol edebilirsin.</string>
     <string name="apps_verify_closed_body">Bu adresi kapalı test kanalının testçilerine ekle, sonra Şimdi doğrula\'ya dokun.</string>
-    <string name="apps_verify_move_body">Bu adresi kapalı test kanalının testçilerine eskisinin yanına ekle, sonra Şimdi doğrula\'ya dokun.</string>
+    <string name="apps_verify_move_title">Yeni testçi grubumuzu ekle</string>
+    <string name="apps_verify_move_body">TestTrack\'in yeni bir testçi grubu var. Kapalı test kanalına eskisinin yanına ekle, sonra Şimdi doğrula\'ya dokun.</string>
     <string name="apps_verify_other_title">Doğrulanmanın diğer yolları</string>
     <string name="apps_verify_other_body">İki ekip üyesi yüklediğinde veya sen bir geri bildirimi onayladığında da doğrulanır.</string>
     <string name="apps_verify_now">Şimdi doğrula</string>
@@ -227,6 +228,7 @@
     <string name="apps_lookup_down_title">Play kontrolü bizim tarafta çalışmıyor</string>
     <string name="apps_lookup_down_body">Uygulamanda sorun yok. Tekrar dene ya da bu telefondan seç.</string>
     <string name="apps_lookup_unavailable_title">Uygulama arama kullanılamıyor</string>
+    <string name="apps_play_paused_title">Şu anda Play\'de kontrol edilemiyor</string>
     <string name="apps_lookup_other_title">Uygulaman bulunamadı</string>
     <string name="apps_bad_picture">Bu görsel kullanılamadı. Başka bir tane dene.</string>
     <string name="apps_unreachable">TestTrack\'e ulaşamadık. Bağlantını kontrol et.</string>

@@ -76,7 +76,7 @@
     <string name="sys_group_checking_why">Les avis et les tests en équipe l\'exigent. Quelques secondes.</string>
     <string name="sys_group_join_why">Les développeurs partagent leurs tests fermés avec ce groupe. Rejoignez-le une fois pour installer leurs apps depuis Play.</string>
     <string name="sys_group_joined_why">Les avis et les tests en équipe vous sont ouverts.</string>
-    <string name="sys_group_still_out_why">Après « Rejoindre le groupe », Google peut mettre une ou deux minutes. Si c\'est toujours non, vérifiez ces deux points.</string>
+    <string name="sys_group_still_out_why">Après « Rejoindre le groupe », Google peut mettre une ou deux minutes. Si c\'est toujours non, vérifiez avec quel compte vous avez rejoint le groupe.</string>
     <string name="sys_group_still_in">Si vous l\'avez déjà rejoint, vous y êtes toujours.</string>
     <string name="sys_group_this_account">Ce compte Google</string>
     <string name="sys_group_status_checking">Vérification</string>

@@ -80,7 +80,7 @@
     <string name="sys_group_checking_why">Geri bildirim ve ekip testi için gerekli. Birkaç saniye sürer.</string>
     <string name="sys_group_join_why">Uygulama sahipleri kapalı testlerini bu grupla paylaşır. Bir kez katıl, uygulamalarını Play\'den yükleyebilirsin.</string>
     <string name="sys_group_joined_why">Geri bildirim ve ekip testi sana açık.</string>
-    <string name="sys_group_still_out_why">Gruba katıl\'a dokunduktan sonra Google\'ın güncellemesi bir iki dakika sürebilir. Hâlâ olmuyorsa şu ikisini kontrol et.</string>
+    <string name="sys_group_still_out_why">Gruba katıl\'a dokunduktan sonra Google\'ın güncellemesi bir iki dakika sürebilir. Hâlâ olmuyorsa hangi hesapla katıldığını kontrol et.</string>
     <string name="sys_group_still_in">Zaten katıldıysan grupta kalırsın.</string>
 
     <!-- Testers group sheet: the account row. -->

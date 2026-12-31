@@ -80,7 +80,7 @@
     <string name="sys_group_checking_why">Это нужно для отзывов и тестов в команде. Займёт несколько секунд.</string>
     <string name="sys_group_join_why">Авторы приложений открывают закрытые тесты для этой группы. Вступите один раз и сможете устанавливать их из Play.</string>
     <string name="sys_group_joined_why">Отзывы и тесты в команде вам доступны.</string>
-    <string name="sys_group_still_out_why">После нажатия «Присоединиться к группе» у Google может уйти минута-две. Если вы всё ещё не в группе, проверьте две вещи.</string>
+    <string name="sys_group_still_out_why">После нажатия «Присоединиться к группе» у Google может уйти минута-две. Если вы всё ещё не в группе, проверьте, с какого аккаунта вы вступили.</string>
     <string name="sys_group_still_in">Если вы уже вступили, вы по-прежнему в группе.</string>
 
     <!-- Stands where the email address would, when there is none. -->

@@ -85,7 +85,7 @@
     <string name="sys_group_checking_why">تحتاج إليها لكتابة المراجعات وللاختبار مع مجموعتك. يستغرق هذا ثوانيَ.</string>
     <string name="sys_group_join_why">يشارك أصحاب التطبيقات اختباراتهم المغلقة مع مجموعة Google هذه. انضم إليها مرة واحدة لتتمكن من تثبيت تطبيقاتهم من Google Play.</string>
     <string name="sys_group_joined_why">يمكنك الآن كتابة المراجعات والاختبار مع مجموعة من المطورين.</string>
-    <string name="sys_group_still_out_why">قد يستغرق Google دقيقة أو دقيقتين بعد ضغطك على «الانضمام إلى المجموعة». إذا ظلت النتيجة «لا»، فتحقق من هذين الأمرين.</string>
+    <string name="sys_group_still_out_why">قد يستغرق Google دقيقة أو دقيقتين بعد ضغطك على «الانضمام إلى المجموعة». إذا ظلت النتيجة «لا»، فتحقق من الحساب الذي انضممت به.</string>
     <string name="sys_group_still_in">إذا كنت قد انضممت، فما زلت عضوًا.</string>
 
     <!-- Testers group sheet: account row. -->

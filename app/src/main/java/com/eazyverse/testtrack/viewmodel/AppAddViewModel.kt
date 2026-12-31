@@ -8,10 +8,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.data.AppIconData
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.AppIn
+import com.eazyverse.testtrack.net.CHECKS_PAUSED
 import com.eazyverse.testtrack.net.Listing
 import com.eazyverse.testtrack.net.addApp
 import com.eazyverse.testtrack.net.lookupApp
@@ -333,7 +336,7 @@ class AppAddViewModel : ViewModel() {
                 MyAppsChanged.tell()
                 onAdded(added.app.toEntry(), added.existing)
             } catch (e: ApiError) {
-                say(e.message)
+                if (e.key == CHECKS_PAUSED) sayPaused(e.message) else say(e.message)
             } catch (_: Exception) {
                 say(Snacks.OFFLINE_LINE) { add(onAdded) }
             } finally {
@@ -348,6 +351,10 @@ class AppAddViewModel : ViewModel() {
         retry: (() -> Unit)? = null,
     ) = Snacks.show(Snack(text, SnackTone.ERROR, retry?.let { SnackAction(Snacks.TRY_AGAIN, it) }, key = SNACK))
 
+    /** Paused Play checks are nobody's fault: the server's words, in amber as everywhere. */
+    private fun sayPaused(text: String) =
+        Snacks.show(Snack(text, SnackTone.OFFLINE, key = SNACK, icon = Lucide.TriangleAlert, millis = PAUSED_MS))
+
     private fun clearLookup() {
         lookupJob?.cancel()
         looking = false
@@ -357,6 +364,9 @@ class AppAddViewModel : ViewModel() {
     private companion object {
         /** This page's snacks, taken away together. */
         const val SNACK = "app-add"
+
+        /** As long as an error stays. */
+        const val PAUSED_MS = 6_000L
 
         const val QUERY_MAX = 2048
 

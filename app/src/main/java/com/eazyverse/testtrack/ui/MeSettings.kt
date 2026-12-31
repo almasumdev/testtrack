@@ -68,8 +68,10 @@ internal data class SettingsView(
     val mode: ThemeMode = ThemeMode.SYSTEM,
     /** The language chosen for the app; null while it follows the phone. */
     val language: Language? = null,
-    /** On the testers group. */
+    /** On the testers group new people are asked to join. */
     val group: Boolean = false,
+    /** Only on an older group: the row says there is a new one. */
+    val newGroup: Boolean = false,
     /** Notifications are allowed for the app. */
     val notifications: Boolean = false,
     /** The invite line from the server; null until it answers, when the row shows its plain one. */
@@ -148,7 +150,14 @@ private fun Testing(
         KitCoverSwap(view.group, label = "testersGroup") { joined ->
             KitRow(
                 title = tr(R.string.you_group_title),
-                subtitle = tr(if (joined) R.string.you_group_joined_line else R.string.you_group_join_line),
+                subtitle =
+                    tr(
+                        when {
+                            joined -> R.string.you_group_joined_line
+                            view.newGroup -> R.string.you_group_new_line
+                            else -> R.string.you_group_join_line
+                        },
+                    ),
                 icon = Lucide.Users,
                 tone = if (joined) TileTone.Accent else TileTone.Warn,
                 trailing =

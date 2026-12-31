@@ -65,8 +65,13 @@ class CrewViewModel : ViewModel() {
     var seatError by mutableStateOf<String?>(null)
         internal set
 
+    /** The server's key for [seatError]; blank where it sent none. */
+    var seatErrorKey by mutableStateOf("")
+        internal set
+
     fun clearSeatError() {
         seatError = null
+        seatErrorKey = ""
     }
 
     /** Which tab is showing, whether it is known yet, and whether it moved like a tap: see [CrewTabState]. */

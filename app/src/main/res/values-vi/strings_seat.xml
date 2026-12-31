@@ -316,6 +316,7 @@
     <string name="seat_group_verify">Xác minh trên Play</string>
     <string name="seat_group_heading">Google Group tester</string>
     <string name="seat_group_not_shown">Google Group chưa thấy app của bạn trên Play</string>
+    <string name="seat_group_move">Google Group tester mới chưa thấy app của bạn trên Play. Thêm group này bên cạnh group cũ, phát hành một bản, rồi nhấn Kiểm tra lại.</string>
     <string name="seat_group_how">Cách thêm</string>
     <string name="seat_group_copy_action">Sao chép địa chỉ Google Group tester</string>
     <string name="seat_group_address">Địa chỉ Google Group tester</string>

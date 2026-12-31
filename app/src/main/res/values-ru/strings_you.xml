@@ -122,6 +122,7 @@
     <string name="you_group_title">Группа тестировщиков</string>
     <string name="you_group_joined_line">Авторы могут добавлять вас в тесты</string>
     <string name="you_group_join_line">Вступите, чтобы вас добавляли</string>
+    <string name="you_group_new_line">Есть новая группа, вступите</string>
     <string name="you_group_joined">Вы в группе</string>
     <string name="you_group_join">Вступить</string>
     <string name="you_notifications_title">Уведомления</string>

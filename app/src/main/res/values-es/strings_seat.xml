@@ -384,6 +384,7 @@
     <string name="seat_group_verify">Verificar en Play</string>
     <string name="seat_group_heading">Grupo de testers</string>
     <string name="seat_group_not_shown">Play aún no muestra tu app al grupo</string>
+    <string name="seat_group_move">Play aún no muestra tu app a nuestro nuevo grupo de testers. Agrégalo junto al anterior, publica una versión y toca Revisar de nuevo.</string>
     <string name="seat_group_how">Cómo agregarlo</string>
     <string name="seat_group_copy_action">Copiar la dirección del grupo de testers</string>
     <string name="seat_group_address">Dirección del grupo de testers</string>

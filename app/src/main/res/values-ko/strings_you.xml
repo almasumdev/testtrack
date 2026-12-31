@@ -107,6 +107,7 @@
     <string name="you_group_title">테스터 그룹</string>
     <string name="you_group_joined_line">앱 개발자가 나를 테스트에 추가할 수 있어요</string>
     <string name="you_group_join_line">가입하면 테스트에 추가될 수 있어요</string>
+    <string name="you_group_new_line">새로 가입할 그룹이 있어요</string>
     <string name="you_group_joined">가입됨</string>
     <string name="you_group_join">가입</string>
     <string name="you_notifications_title">알림</string>

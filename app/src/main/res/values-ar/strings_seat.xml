@@ -495,6 +495,7 @@
     <string name="seat_group_verify">التحقق على Play</string>
     <string name="seat_group_heading">مجموعة Google</string>
     <string name="seat_group_not_shown">لا يعرض Google Play تطبيقك لأعضاء مجموعة Google بعد</string>
+    <string name="seat_group_move">لا يعرض Play تطبيقك لمجموعة Google الجديدة بعد. أضفها بجانب القديمة واطرح إصدارًا، ثم اضغط على «إعادة الفحص».</string>
     <string name="seat_group_how">طريقة الإضافة</string>
     <string name="seat_group_copy_action">نسخ عنوان مجموعة Google</string>
     <string name="seat_group_address">عنوان مجموعة Google</string>

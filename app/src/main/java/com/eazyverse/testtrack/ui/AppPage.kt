@@ -35,7 +35,7 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
-import com.eazyverse.testtrack.viewmodel.AskFailure
+import com.eazyverse.testtrack.viewmodel.actionFailure
 import kotlinx.coroutines.launch
 
 /**
@@ -148,7 +148,7 @@ fun AppPage(
                     }
                     vm.actionError?.let {
                         Spacer(Modifier.height(10.dp))
-                        FailureLine(AskFailure(tr(R.string.apps_action_failed), it))
+                        FailureLine(actionFailure(tr(R.string.apps_action_failed), it, vm.actionErrorKey))
                     }
                     // A live app can never go into a crew, so it has no crew block unless it was in one.
                     if (!app.live || app.crew != null) {

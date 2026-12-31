@@ -74,7 +74,7 @@
     <string name="sys_group_checking_why">Cần có để đánh giá và test theo nhóm. Mất vài giây thôi.</string>
     <string name="sys_group_join_why">Chủ app chia sẻ bản closed testing cho Google Group này. Tham gia một lần là cài được app của họ từ Play.</string>
     <string name="sys_group_joined_why">Bạn đánh giá và test theo nhóm được rồi.</string>
-    <string name="sys_group_still_out_why">Sau khi bạn nhấn \"Tham gia nhóm\", Google có thể mất một hai phút mới cập nhật. Nếu vẫn chưa được, kiểm tra hai điều này.</string>
+    <string name="sys_group_still_out_why">Sau khi bạn nhấn \"Tham gia nhóm\", Google có thể mất một hai phút mới cập nhật. Nếu vẫn chưa được, kiểm tra xem bạn đã tham gia bằng tài khoản nào.</string>
     <string name="sys_group_still_in">Nếu bạn đã tham gia rồi thì vẫn còn trong nhóm.</string>
 
     <!-- Testers group sheet: the account row, a short status under the email address. -->

@@ -142,7 +142,9 @@
     <string name="apps_verify_add_group">Add our testers group</string>
     <string name="apps_verify_live_body">Google Play didn\'t answer when you added it. We keep asking, or you can check now.</string>
     <string name="apps_verify_closed_body">Add this address to your closed track\'s testers, then tap Verify now.</string>
-    <string name="apps_verify_move_body">Add this address to your closed track\'s testers, beside the old one, then tap Verify now.</string>
+    <!-- The same card on a verified app that is still on our older testers group: title and line. -->
+    <string name="apps_verify_move_title">Add our new testers group</string>
+    <string name="apps_verify_move_body">TestTrack has a new testers group. Add it to your closed track beside the old one, then tap Verify now.</string>
     <!-- Title of the (i). -->
     <string name="apps_verify_other_title">Other ways it gets verified</string>
     <string name="apps_verify_other_body">It\'s also verified when two crew members install it, or you accept a review.</string>
@@ -315,6 +317,8 @@
     <string name="apps_lookup_down_title">Play check is down on our side</string>
     <string name="apps_lookup_down_body">Your app is fine. Try again, or pick it from this phone instead.</string>
     <string name="apps_lookup_unavailable_title">App lookup is unavailable</string>
+    <!-- Over the server\'s line that Play checks are paused for a short time, wherever that comes up. -->
+    <string name="apps_play_paused_title">Can\'t check on Play right now</string>
     <string name="apps_lookup_other_title">Couldn\'t find your app</string>
 
     <!-- Messages on an app\'s page when an action failed. -->

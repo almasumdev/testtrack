@@ -110,7 +110,8 @@
     <string name="apps_verify_add_group">Добавьте нашу группу тестировщиков</string>
     <string name="apps_verify_live_body">Google Play не ответил, когда вы добавляли приложение. Мы продолжаем спрашивать, а ещё можно проверить сейчас.</string>
     <string name="apps_verify_closed_body">Добавьте этот адрес в список тестировщиков закрытого канала и нажмите «Проверить сейчас».</string>
-    <string name="apps_verify_move_body">Добавьте этот адрес в список тестировщиков закрытого канала рядом со старым и нажмите «Проверить сейчас».</string>
+    <string name="apps_verify_move_title">Добавьте нашу новую группу тестировщиков</string>
+    <string name="apps_verify_move_body">У TestTrack новая группа тестировщиков. Добавьте её в закрытый канал рядом со старой и нажмите «Проверить сейчас».</string>
     <string name="apps_verify_other_title">Другие способы проверки</string>
     <string name="apps_verify_other_body">Проверка также засчитывается, когда двое из команды установят приложение или вы примете отзыв.</string>
     <string name="apps_verify_now">Проверить сейчас</string>
@@ -258,6 +259,7 @@
     <string name="apps_lookup_down_title">Проверка в Play сейчас не работает с нашей стороны</string>
     <string name="apps_lookup_down_body">С приложением всё в порядке. Попробуйте ещё раз или выберите его на телефоне.</string>
     <string name="apps_lookup_unavailable_title">Поиск приложений недоступен</string>
+    <string name="apps_play_paused_title">Сейчас проверить в Play нельзя</string>
     <string name="apps_lookup_other_title">Не удалось найти приложение</string>
 
     <!-- Messages on an app\'s page when an action failed. -->

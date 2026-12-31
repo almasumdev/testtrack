@@ -423,6 +423,8 @@
     <!-- Heading. -->
     <string name="seat_group_heading">Testers group</string>
     <string name="seat_group_not_shown">Play doesn\'t show your app to the group yet</string>
+    <!-- The same line for an app still on our older testers group. Quotes the Check again button. -->
+    <string name="seat_group_move">Play doesn\'t show your app to our new testers group yet. Add it beside the old one, roll out a release, then tap Check again.</string>
     <!-- Button that opens the steps. Short. -->
     <string name="seat_group_how">How to add it</string>
     <!-- Screen reader: what tapping the address row does. -->

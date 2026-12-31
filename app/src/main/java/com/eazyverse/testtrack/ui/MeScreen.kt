@@ -104,7 +104,8 @@ internal fun MeScreen(
             SettingsView(
                 mode = ThemeChoice.mode,
                 language = language.chosen,
-                group = membership.memberOfAny,
+                group = membership.member,
+                newGroup = membership.memberOfAny && !membership.member,
                 notifications = notifications,
                 invite = invite.row,
                 mailable = remember { canMail(context) },
@@ -113,8 +114,7 @@ internal fun MeScreen(
             SettingsActions(
                 onMode = { ThemeChoice.choose(context, it) },
                 onLanguage = { pickingLanguage = true },
-                // On the current group, it opens the group itself; otherwise the way to join it,
-                // for a row that reads as joined on an older group too.
+                // On the current group, it opens the group itself; otherwise the way to join it.
                 onGroup = {
                     if (membership.member) {
                         scope.launch {
@@ -406,7 +406,9 @@ private fun MePreview() {
 @Preview(name = "You, needs you, font 1.5", widthDp = 360, heightDp = 2400, fontScale = 1.5f, showBackground = true)
 @Composable
 private fun MeLargePreview() {
-    TestTrackTheme(darkTheme = false) { MeBody(PreviewProfile, update = UpdateOffer(UpdateOffer.State.AVAILABLE, "2.8.3")) }
+    TestTrackTheme(darkTheme = false) {
+        MeBody(PreviewProfile, settings = SettingsView(newGroup = true), update = UpdateOffer(UpdateOffer.State.AVAILABLE, "2.8.3"))
+    }
 }
 
 @Preview(name = "You, dark, signed out", widthDp = 360, heightDp = 1200)

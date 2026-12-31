@@ -65,6 +65,8 @@ internal class SeatDetailsState(
     val held: Pair<String, String>?,
     /** The server's refusal, for the ones that are not about the group or the boxes. */
     val refusal: String?,
+    /** That refusal is only paused Play checks, which is nobody's fault: said in amber. */
+    val paused: Boolean = false,
     /** The server said tix are short, even if the balance on this phone did not. */
     val shortTix: Boolean = false,
     /** Another app of theirs already waits in a crew that has not started. */
@@ -116,9 +118,11 @@ internal fun CrewSeatDetails(
     // Each icon is the first glyph of its line, so a wrap runs back to the left edge.
     state.refusal?.let {
         Spacer(Modifier.height(16.dp))
-        val tone = Tt.colors.bad
+        val tone = if (state.paused) Tt.colors.warn else Tt.colors.bad
+        val icon = if (state.paused) Lucide.TriangleAlert else Lucide.CircleAlert
+        val title = tr(if (state.paused) R.string.apps_play_paused_title else R.string.seat_details_refused)
         Column(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }) {
-            IconLine(Lucide.CircleAlert, tone, AnnotatedString(tr(R.string.seat_details_refused)), TitleLine, tone, iconSize = 16.dp)
+            IconLine(icon, tone, AnnotatedString(title), TitleLine, tone, iconSize = 16.dp)
             Spacer(Modifier.height(4.dp))
             Text(it, style = MaterialTheme.typography.bodySmall, color = tone)
         }

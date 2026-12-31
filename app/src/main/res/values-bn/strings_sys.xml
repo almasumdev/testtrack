@@ -73,9 +73,9 @@
     <string name="sys_group_title_failed">গ্রুপ চেক করা যায়নি</string>
 
     <string name="sys_group_checking_why">রিভিউ আর crew টেস্টিংয়ে এটা লাগে। কয়েক সেকেন্ড লাগবে।</string>
-    <string name="sys_group_join_why">অ্যাপের মালিকরা এই গ্রুপের সাথে তাদের closed test শেয়ার করেন। একবার জয়েন করলেই Play থেকে ইনস্টল করতে পারবেন।</string>
+    <string name="sys_group_join_why">অ্যাপের মালিকরা এই গ্রুপের সাথে তাদের closed test শেয়ার করেন। একবার জয়েন করলেই সেগুলো Play থেকে ইনস্টল করতে পারবেন।</string>
     <string name="sys_group_joined_why">রিভিউ আর crew টেস্টিং আপনার জন্য খোলা।</string>
-    <string name="sys_group_still_out_why">\"Join group\"-এ ট্যাপ করার পর Google-এর এক-দুই মিনিট লাগতে পারে। তারপরও গ্রুপে না দেখালে এই দুটো জিনিস চেক করুন।</string>
+    <string name="sys_group_still_out_why">\"Join group\"-এ ট্যাপ করার পর Google-এর এক-দুই মিনিট লাগতে পারে। তারপরও গ্রুপে না দেখালে কোন অ্যাকাউন্টে জয়েন করেছেন সেটা দেখে নিন।</string>
     <string name="sys_group_still_in">আগেই জয়েন করে থাকলে আপনি গ্রুপেই আছেন।</string>
 
     <string name="sys_group_this_account">এই Google অ্যাকাউন্ট</string>

@@ -93,7 +93,7 @@
     <string name="sys_group_join_why">App owners share their closed tests with this group. Join it once and you can install them from Play.</string>
     <string name="sys_group_joined_why">Reviews and crew testing are open to you.</string>
     <!-- "Join group" is the button on Google\'s group page. -->
-    <string name="sys_group_still_out_why">Google can take a minute or two after you tap Join group. If it still says no, check these two things.</string>
+    <string name="sys_group_still_out_why">Google can take a minute or two after you tap Join group. If it still says no, check the account you joined with.</string>
     <!-- Follows the reason a check failed. -->
     <string name="sys_group_still_in">If you already joined, you\'re still in.</string>
 

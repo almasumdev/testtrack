@@ -153,7 +153,7 @@ class MembershipViewModel internal constructor(
     val member: Boolean get() = port.member(port.current)
     val email: String get() = port.email.orEmpty()
 
-    /** On any group in use, which is enough to read as joined on the You tab. */
+    /** On any group in use. Not [member] with this means only on an older group, which the You tab says. */
     val memberOfAny: Boolean get() = port.inUse.any(port::member)
 
     /** What the sheet shows; null while it is closed. */

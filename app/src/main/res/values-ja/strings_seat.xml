@@ -315,6 +315,7 @@
     <string name="seat_group_verify">Playで確認</string>
     <string name="seat_group_heading">テスターグループ</string>
     <string name="seat_group_not_shown">Playでまだグループにアプリが表示されていません</string>
+    <string name="seat_group_move">Playでまだ新しいテスターグループにアプリが表示されていません。古いグループは残したまま新しいグループを追加し、リリースを公開してから、「再確認」をタップしてください。</string>
     <string name="seat_group_how">追加方法</string>
     <string name="seat_group_copy_action">テスターグループのアドレスをコピー</string>
     <string name="seat_group_address">テスターグループのアドレス</string>

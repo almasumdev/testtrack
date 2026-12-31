@@ -118,6 +118,7 @@
     <string name="you_group_title">Grupo de testers</string>
     <string name="you_group_joined_line">Los dueños pueden agregarte</string>
     <string name="you_group_join_line">Únete para que te agreguen</string>
+    <string name="you_group_new_line">Hay un grupo nuevo, únete</string>
     <string name="you_group_joined">En el grupo</string>
     <string name="you_group_join">Unirme</string>
     <string name="you_notifications_title">Notificaciones</string>

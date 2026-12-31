@@ -72,9 +72,9 @@
 
     <!-- Testers group sheet: the lines under the title. -->
     <string name="sys_group_checking_why">Diperlukan untuk review dan test di crew. Butuh beberapa detik.</string>
-    <string name="sys_group_join_why">Pemilik aplikasi membagikan closed test mereka ke grup ini. Cukup gabung sekali, lalu kamu bisa install dari Play.</string>
+    <string name="sys_group_join_why">Pemilik aplikasi membagikan closed test mereka ke grup ini. Cukup gabung sekali, lalu kamu bisa install aplikasinya dari Play.</string>
     <string name="sys_group_joined_why">Review dan test di crew sudah terbuka untuk kamu.</string>
-    <string name="sys_group_still_out_why">Google bisa butuh satu dua menit setelah kamu ketuk Gabung ke grup. Kalau masih belum, cek dua hal ini.</string>
+    <string name="sys_group_still_out_why">Google bisa butuh satu dua menit setelah kamu ketuk Gabung ke grup. Kalau masih belum, cek akun yang kamu pakai untuk gabung.</string>
     <string name="sys_group_still_in">Kalau kamu sudah gabung, kamu tetap anggota.</string>
 
     <!-- Testers group sheet: the account row, a short status under the email address. -->
