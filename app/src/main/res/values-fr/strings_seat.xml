@@ -416,7 +416,6 @@
     <string name="seat_signin_edit_none">Pas de connexion requise</string>
     <string name="seat_signin_edit_change">Modifier</string>
     <string name="seat_signin_edit_add">Ajouter</string>
-    <string name="seat_signin_edit_now">Votre équipe voit le changement tout de suite.</string>
     <string name="seat_signin_edit_old">Ce texte est trop long pour être modifié ici. Ce que vous enregistrez le remplace.</string>
     <string name="seat_signin_edit_saved">Connexion de test enregistrée</string>
     <string name="seat_signin_edit_unavailable">Impossible de modifier la connexion pour le moment. Réessayez plus tard.</string>

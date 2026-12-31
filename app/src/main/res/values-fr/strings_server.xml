@@ -146,6 +146,12 @@
     <string name="srv_crew_already_answered">Vous avez déjà répondu.</string>
     <string name="srv_crew_answer_time_passed">Le délai de réponse est passé.</string>
     <string name="srv_crew_update_owner_only">Seul le développeur de l\'app peut annoncer une mise à jour à l\'équipe.</string>
+    <string name="srv_crew_sign_in_owner_only">Seul le développeur de l\'app peut modifier sa connexion de test.</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="one">Vous pouvez modifier la connexion de test %1$d fois par jour. Réessayez demain.</item>
+        <item quantity="many">Vous pouvez modifier la connexion de test %1$d fois par jour. Réessayez demain.</item>
+        <item quantity="other">Vous pouvez modifier la connexion de test %1$d fois par jour. Réessayez demain.</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">Cette app n\'est pas dans la session.</string>
     <string name="srv_crew_run_over">La session de cette équipe est terminée.</string>
     <string name="srv_crew_update_not_from_play">Installez d\'abord la nouvelle version depuis Google Play sur ce téléphone. Une copie d\'Android Studio ou d\'un fichier ne compte pas.</string>

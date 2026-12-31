@@ -7,6 +7,9 @@
     <string name="srv_post_paused_unlisted">테스터가 설치하지 못해서 개발자가 고칠 때까지 일시 중지됐어요.</string>
     <string name="srv_post_you_reported_wait">설치가 안 된다고 알린 앱이에요. 개발자가 고쳐서 다시 올릴 때까지 기다려 주세요.</string>
     <string name="srv_post_not_yours">내 요청이 아니에요.</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="other">테스터에게 남긴 메모는 하루에 %1$d번 바꿀 수 있어요. 내일 다시 시도해 주세요.</item>
+    </plurals>
     <string name="srv_post_question_too_long">살펴볼 점은 200자 미만으로 적어 주세요.</string>
     <string name="srv_post_which_app">어떤 앱인가요? 설치했는지 확인하려면 패키지 이름이 필요해요.</string>
     <string name="srv_post_already_closed">이미 마감된 요청이에요.</string>

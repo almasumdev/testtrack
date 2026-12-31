@@ -267,6 +267,8 @@ class ReviewViewModel : ViewModel() {
             keep(looked)
             restore(context, review.id)
             adoptPending()
+            // The page's copy of the request may be older than its text for testers now.
+            viewModelScope.launch { refreshPost() }
         }
     }
 
@@ -303,7 +305,11 @@ class ReviewViewModel : ViewModel() {
     fun startLive() {
         // No news is sent when a hold runs out, so a full request is also read on the timer.
         live.startBatched { if (it.isNotEmpty() || job?.fullNow == true) reloadReview() }
-        if (job?.fullNow == true) reloadReview()
+        // Back on the page: its text for testers may have changed meanwhile. A start under way reads it itself.
+        when {
+            job?.fullNow == true -> reloadReview()
+            !busy -> viewModelScope.launch { refreshPost() }
+        }
     }
 
     internal suspend fun fetchReview(id: String) = runCatching { Api.myReviews().firstOrNull { it.id == id } }.getOrNull()

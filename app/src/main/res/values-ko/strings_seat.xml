@@ -311,7 +311,6 @@
     <string name="seat_signin_edit_none">로그인이 필요 없어요</string>
     <string name="seat_signin_edit_change">수정</string>
     <string name="seat_signin_edit_add">추가</string>
-    <string name="seat_signin_edit_now">바뀐 내용은 크루에 바로 보여요.</string>
     <string name="seat_signin_edit_old">너무 길어서 여기서는 수정할 수 없어요. 저장하면 새 내용으로 바뀌어요.</string>
     <string name="seat_signin_edit_saved">테스트 로그인 정보를 저장했어요</string>
     <string name="seat_signin_edit_unavailable">지금은 로그인 정보를 바꿀 수 없어요. 나중에 다시 시도해 주세요.</string>

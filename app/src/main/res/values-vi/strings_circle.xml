@@ -311,6 +311,9 @@
     <string name="circle_request_reviews">Đánh giá</string>
     <string name="circle_request_none_closed">Yêu cầu đóng khi chưa có ai đánh giá.</string>
     <string name="circle_request_none_yet">Chưa có gì. Ai nhận đánh giá sẽ hiện ở đây.</string>
+    <string name="circle_note_none">Chưa viết gì</string>
+    <string name="circle_note_saved">Đã lưu ghi chú cho tester</string>
+    <string name="circle_note_unavailable">Hiện chưa đổi được ghi chú. Lát nữa thử lại nhé.</string>
     <string name="circle_request_close_title">Đóng yêu cầu này?</string>
     <string name="circle_request_close_body">Không ai nhận mới được nữa. Bài đang làm vẫn làm tiếp được.</string>
     <plurals name="circle_request_close_body_refund">

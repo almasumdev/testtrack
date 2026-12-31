@@ -9,6 +9,10 @@
     <string name="srv_post_paused_unlisted">Testçiler bu uygulamayı yükleyemedi, geliştiricisi düzeltene kadar durduruldu.</string>
     <string name="srv_post_you_reported_wait">Bu uygulamanın yüklenmediğini bildirdin. Geliştiricisi düzeltip yeniden açana kadar bekliyor.</string>
     <string name="srv_post_not_yours">Bu istek senin değil.</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="one">Testçilere notu günde %1$d kez değiştirebilirsin. Yarın tekrar dene.</item>
+        <item quantity="other">Testçilere notu günde %1$d kez değiştirebilirsin. Yarın tekrar dene.</item>
+    </plurals>
     <string name="srv_post_question_too_long">Sorunu 200 karakterden kısa tut.</string>
     <string name="srv_post_which_app">Hangi uygulama? Yüklendiğini kontrol edebilmemiz için paket adı gerekiyor.</string>
     <string name="srv_post_already_closed">Bu istek zaten kapalı.</string>

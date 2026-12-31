@@ -414,7 +414,6 @@
     <string name="seat_signin_edit_none">No pide iniciar sesión</string>
     <string name="seat_signin_edit_change">Editar</string>
     <string name="seat_signin_edit_add">Agregar</string>
-    <string name="seat_signin_edit_now">Tu equipo ve el cambio al instante.</string>
     <string name="seat_signin_edit_old">Es demasiado largo para editarlo aquí. Lo que guardes lo reemplaza.</string>
     <string name="seat_signin_edit_saved">Acceso de prueba guardado</string>
     <string name="seat_signin_edit_unavailable">Ahora no se pueden cambiar los datos de acceso. Intenta más tarde.</string>

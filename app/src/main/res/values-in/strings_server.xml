@@ -143,6 +143,10 @@
     <string name="srv_crew_already_answered">Sudah pernah kamu jawab.</string>
     <string name="srv_crew_answer_time_passed">Waktu untuk menjawab sudah lewat.</string>
     <string name="srv_crew_update_owner_only">Hanya pemilik aplikasi yang bisa mengabari crew tentang update.</string>
+    <string name="srv_crew_sign_in_owner_only">Hanya pemilik aplikasi yang bisa mengubah akun login test.</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="other">Akun login test bisa diubah %1$d kali sehari. Coba lagi besok.</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">Aplikasi itu tidak ikut test.</string>
     <string name="srv_crew_run_over">Masa test crew itu sudah selesai.</string>
     <string name="srv_crew_update_not_from_play">Install dulu versi baru dari Google Play di HP ini. Versi dari Android Studio atau file tidak dihitung.</string>

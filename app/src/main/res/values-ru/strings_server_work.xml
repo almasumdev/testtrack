@@ -6,6 +6,12 @@
     <string name="srv_post_paused_unlisted">Тестировщики не смогли установить приложение, поэтому запрос на паузе, пока разработчик не исправит.</string>
     <string name="srv_post_you_reported_wait">Вы сообщили, что приложение не ставится, поэтому ждём, пока разработчик исправит и выложит запрос снова.</string>
     <string name="srv_post_not_yours">Это не ваш запрос.</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="one">Заметку тестировщикам можно менять %1$d раз в день. Попробуйте завтра.</item>
+        <item quantity="few">Заметку тестировщикам можно менять %1$d раза в день. Попробуйте завтра.</item>
+        <item quantity="many">Заметку тестировщикам можно менять %1$d раз в день. Попробуйте завтра.</item>
+        <item quantity="other">Заметку тестировщикам можно менять %1$d раза в день. Попробуйте завтра.</item>
+    </plurals>
     <string name="srv_post_question_too_long">Вопрос для отзыва должен быть короче 200 символов.</string>
     <string name="srv_post_which_app">Какое приложение? Нужно имя пакета, чтобы проверить установку.</string>
     <string name="srv_post_already_closed">Он уже закрыт.</string>

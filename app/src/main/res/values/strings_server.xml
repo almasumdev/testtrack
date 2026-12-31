@@ -149,6 +149,11 @@
     <string name="srv_crew_already_answered">You have already answered that.</string>
     <string name="srv_crew_answer_time_passed">The time to answer has passed.</string>
     <string name="srv_crew_update_owner_only">Only the app\'s owner can tell the crew about an update.</string>
+    <string name="srv_crew_sign_in_owner_only">Only the app\'s owner can change its test sign-in.</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="one">You can change the test sign-in %1$d time a day. Try again tomorrow.</item>
+        <item quantity="other">You can change the test sign-in %1$d times a day. Try again tomorrow.</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">That app is not in the run.</string>
     <string name="srv_crew_run_over">That crew\'s run is over.</string>
     <string name="srv_crew_update_not_from_play">Install the new version from Google Play on this phone first. A copy from Android Studio or a file does not count.</string>

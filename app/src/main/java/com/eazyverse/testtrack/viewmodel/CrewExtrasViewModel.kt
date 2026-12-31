@@ -203,15 +203,22 @@ class CrewExtrasViewModel : ViewModel() {
      * refused, it stays open with what they typed.
      */
     fun saveSignIn(
-        changed: (seatId: String, notes: String) -> Unit,
+        changed: (seatId: String, notes: String, left: Int?) -> Unit,
         reload: () -> Unit,
     ) {
         val edit = signIn ?: return
         if (!edit.canSave) return
-        act(reload, failed = { edit.error = it }) {
+        act(
+            reload,
+            failed = {
+                edit.error = it
+                // Perhaps changed too often today on another phone: the page says so once read again.
+                reload()
+            },
+        ) {
             edit.error = null
             val seat = Api.changeSignIn(edit.seat.id, edit.draft.notes)
-            changed(seat.id, seat.notes)
+            changed(seat.id, seat.notes, seat.signInChangesLeft)
             edit.saved = true
             tr(R.string.seat_signin_edit_saved)
         }

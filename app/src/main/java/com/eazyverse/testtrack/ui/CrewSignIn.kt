@@ -162,7 +162,8 @@ internal fun SignInFields(
         tr(R.string.seat_signin_no),
         tr(R.string.seat_signin_yes),
         !needed,
-    ) { if (enabled) onNeeded(!it) }
+        enabled,
+    ) { onNeeded(!it) }
     if (!needed) return
     Spacer(Modifier.height(8.dp))
     Text(

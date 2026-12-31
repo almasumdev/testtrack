@@ -140,6 +140,11 @@
     <string name="srv_crew_already_answered">এটার উত্তর আগেই দিয়েছেন।</string>
     <string name="srv_crew_answer_time_passed">উত্তর দেওয়ার সময় পার হয়ে গেছে।</string>
     <string name="srv_crew_update_owner_only">শুধু অ্যাপের মালিকই crew-কে আপডেটের কথা জানাতে পারেন।</string>
+    <string name="srv_crew_sign_in_owner_only">শুধু অ্যাপের মালিকই টেস্ট সাইন-ইন বদলাতে পারেন।</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="one">টেস্ট সাইন-ইন দিনে %1$d বার বদলানো যায়। কাল আবার চেষ্টা করুন।</item>
+        <item quantity="other">টেস্ট সাইন-ইন দিনে %1$d বার বদলানো যায়। কাল আবার চেষ্টা করুন।</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">অ্যাপটা run-এ নেই।</string>
     <string name="srv_crew_run_over">ওই crew-এর run শেষ।</string>
     <string name="srv_crew_update_not_from_play">আগে এই ফোনে Google Play থেকে নতুন ভার্সন ইনস্টল করুন। Android Studio বা ফাইল থেকে নেওয়া কপি কাউন্ট হয় না।</string>

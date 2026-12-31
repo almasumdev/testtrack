@@ -125,6 +125,10 @@
     </plurals>
     <string name="srv_push_down_title">%1$s down hari ini</string>
     <string name="srv_push_down_body">Menurut pemiliknya, aplikasi ini sedang bermasalah hari ini. Tidak perlu dibuka, dan itu tidak merugikan kamu.</string>
+    <string name="srv_push_sign_in_title">%1$s: akun login test baru</string>
+    <string name="srv_push_sign_in_body">Mulai sekarang pakai username dan password yang baru.</string>
+    <string name="srv_push_sign_in_gone_title">%1$s: sekarang tanpa akun login test</string>
+    <string name="srv_push_sign_in_gone_body">Mulai sekarang buka tanpa login.</string>
     <string name="srv_push_excused_title">Hari ke-%1$d di %2$s dibebaskan</string>
     <string name="srv_push_excused_body">Tim TestTrack membebaskan kamu untuk hari itu. Aplikasi yang wajib dibuka hari itu tidak merugikan kamu.</string>
     <string name="srv_push_seat_refused_title">%1$s tidak bisa masuk</string>
@@ -244,6 +248,9 @@
     <string name="srv_push_fixed_title_unnamed">Aplikasinya sekarang seharusnya bisa di-install</string>
     <string name="srv_push_fixed_review_body">Developer sudah memperbaikinya. Buka review kamu untuk lanjut.</string>
     <string name="srv_push_fixed_circle_body">Developer sudah memperbaikinya. Sudah kembali di Circle kalau mau coba lagi.</string>
+    <string name="srv_push_request_text_title">%1$s mengubah catatan untuk tester</string>
+    <string name="srv_push_request_text_title_unnamed">Aplikasinya mengubah catatan untuk tester</string>
+    <string name="srv_push_request_text_body">Buka review kamu untuk membacanya.</string>
     <string name="srv_push_hold_ended_title">Review kamu untuk %1$s kami lepas</string>
     <string name="srv_push_hold_ended_title_unnamed">Review aplikasi itu kami lepas</string>
     <string name="srv_push_hold_closed_body">Developer menutup permintaannya. Tidak ada yang merugikan kamu.</string>

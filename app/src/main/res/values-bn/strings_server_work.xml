@@ -7,6 +7,10 @@
     <string name="srv_post_paused_unlisted">টেস্টাররা এটা ইনস্টল করতে পারেননি, তাই ডেভেলপার ঠিক না করা পর্যন্ত বন্ধ আছে।</string>
     <string name="srv_post_you_reported_wait">আপনি বলেছেন এটা ইনস্টল হচ্ছে না, তাই ডেভেলপার ঠিক করে আবার লিস্ট না করা পর্যন্ত অপেক্ষায় থাকবে।</string>
     <string name="srv_post_not_yours">পোস্টটা আপনার না।</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="one">টেস্টারদের নোট দিনে %1$d বার বদলানো যায়। কাল আবার চেষ্টা করুন।</item>
+        <item quantity="other">টেস্টারদের নোট দিনে %1$d বার বদলানো যায়। কাল আবার চেষ্টা করুন।</item>
+    </plurals>
     <string name="srv_post_question_too_long">ফিডব্যাকের প্রশ্ন 200 অক্ষরের কম রাখুন।</string>
     <string name="srv_post_which_app">কোন অ্যাপ? কেউ ইনস্টল করল কি না চেক করতে প্যাকেজ নেম লাগে।</string>
     <string name="srv_post_already_closed">এটা আগেই বন্ধ হয়ে গেছে।</string>

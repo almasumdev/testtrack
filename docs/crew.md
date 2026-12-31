@@ -99,7 +99,9 @@ A seat counts toward the fifteen only once other members confirm the app install
   open and no Open all.
 - **The test sign-in can change** (1 January 2027). The owner gives it with the seat and may change,
   add or remove it while the crew fills, waits or runs, from the crew's page or the app's page in My
-  apps. The crew sees the new one at once; a round already going picks it up within a minute.
+  apps. The crew sees the new one at once; a round already going picks it up within a minute. It can
+  be changed three times a day, and each change notifies everyone testing the app, except while the
+  crew is still filling. The sheet says how many are left; at none it only shows the sign-in.
 
 ## One device, two accounts
 

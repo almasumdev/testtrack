@@ -42,9 +42,14 @@ sealed interface TapTarget {
     ) : TapTarget
 
     data object Invites : TapTarget
+
+    /** The page of one of the reader's reviews, over Circle. */
+    data class Review(
+        val reviewId: String,
+    ) : TapTarget
 }
 
-/** Null for a note that only opens the app. Chat and feedback notes have their own way. */
+/** Null for a note that only opens the app. Chat notes have their own way. */
 internal fun tapTarget(
     kind: String?,
     ref: String?,
@@ -54,5 +59,7 @@ internal fun tapTarget(
         // A private test lives on the Crew tab too: an invite, an answer, or testing that stopped.
         "private" -> TapTarget.CrewTab()
         "invite" -> TapTarget.Invites
+        // Only the feedback notes that ask for a page carry this; the rest open Circle (FeedbackWatch).
+        "feedback" -> ref?.takeIf { it.isNotEmpty() }?.let { TapTarget.Review(it) }
         else -> null
     }

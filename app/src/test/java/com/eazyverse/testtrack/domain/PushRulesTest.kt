@@ -70,6 +70,8 @@ class PushRulesTest {
         assertEquals(TapTarget.CrewTab(), tapTarget("crew", ""))
         assertEquals(TapTarget.CrewTab(), tapTarget("private", "test7"))
         assertEquals(TapTarget.Invites, tapTarget("invite", "x"))
+        assertEquals(TapTarget.Review("review9"), tapTarget("feedback", "review9"))
+        assertNull(tapTarget("feedback", ""))
         assertNull(tapTarget("admin", "x"))
         assertNull(tapTarget(null, null))
     }

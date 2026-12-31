@@ -1,5 +1,7 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.domain.Request
+import com.eazyverse.testtrack.viewmodel.RequestNoteEdit
 import com.eazyverse.testtrack.viewmodel.SeatSignInEdit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -70,6 +72,33 @@ class CrewSignInTest {
         assertFalse(old.canSave)
         old.type(old.draft.copy(needed = false))
         assertTrue(old.canSave)
+    }
+
+    @Test
+    fun aRequestsNoteSavesOnlyAChangeAndStopsAtTheLimit() {
+        val edit = RequestNoteEdit(Request("r1", "Pocket Budget", ask = "Try the monthly total", askChangesLeft = 1))
+        assertFalse(edit.canSave)
+        edit.type("Try the monthly total ")
+        assertFalse(edit.canSave)
+        edit.type("x".repeat(300))
+        assertEquals(FeedRules.ASK_MAX, edit.text.length)
+        assertTrue(edit.canSave)
+        edit.type("")
+        assertTrue(edit.canSave)
+        assertEquals("", Request("r2", "Pocket Budget", ask = GENERAL_ASK).testersNote)
+    }
+
+    @Test
+    fun nothingIsSavedWithNoChangesLeftToday() {
+        val signIn = SeatSignInEdit(seat("").copy(signInChangesLeft = 0))
+        signIn.type(SignInDraft(true, "test@example.com", "budget-demo"))
+        assertTrue(signIn.locked)
+        assertFalse(signIn.canSave)
+        val note = RequestNoteEdit(Request("r1", "Pocket Budget", askChangesLeft = 0))
+        note.type("New")
+        assertFalse(note.canSave)
+        // An older server does not count them.
+        assertFalse(SeatSignInEdit(seat("")).locked)
     }
 
     private fun seat(notes: String) = CrewSeat("s1", "Pocket Budget", "Lina", notes = notes, mine = true)

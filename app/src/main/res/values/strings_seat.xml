@@ -470,8 +470,6 @@
     <!-- Small buttons on the card: change the sign-in, or give one. -->
     <string name="seat_signin_edit_change">Edit</string>
     <string name="seat_signin_edit_add">Add</string>
-    <!-- In the sheet, while the crew is testing. -->
-    <string name="seat_signin_edit_now">Your crew sees the change right away.</string>
     <!-- In the sheet, under an old note longer than the box. -->
     <string name="seat_signin_edit_old">This is too long to edit here. What you save replaces it.</string>
     <string name="seat_signin_edit_saved">Test sign-in saved</string>

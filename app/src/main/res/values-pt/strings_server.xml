@@ -146,6 +146,12 @@
     <string name="srv_crew_already_answered">Você já respondeu isso.</string>
     <string name="srv_crew_answer_time_passed">O prazo de resposta passou.</string>
     <string name="srv_crew_update_owner_only">Só o dono do app pode avisar a equipe sobre uma atualização.</string>
+    <string name="srv_crew_sign_in_owner_only">Só o dono do app pode mudar o login de teste.</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="one">Você pode mudar o login de teste %1$d vez por dia. Tente de novo amanhã.</item>
+        <item quantity="many">Você pode mudar o login de teste %1$d vezes por dia. Tente de novo amanhã.</item>
+        <item quantity="other">Você pode mudar o login de teste %1$d vezes por dia. Tente de novo amanhã.</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">Esse app não está na rodada.</string>
     <string name="srv_crew_run_over">A rodada dessa equipe acabou.</string>
     <string name="srv_crew_update_not_from_play">Primeiro instale a versão nova pelo Google Play neste celular. Cópia do Android Studio ou de arquivo não conta.</string>

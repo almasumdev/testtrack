@@ -87,9 +87,11 @@ fun CrewViewModel.withdrawReport(
 fun CrewViewModel.signInChanged(
     seatId: String,
     notes: String,
+    /** How often it can still be changed today, as the server answered. */
+    left: Int?,
 ) = showCrews(
     served.map { crew ->
-        crew.copy(seats = crew.seats.map { if (it.id == seatId) it.copy(notes = notes) else it })
+        crew.copy(seats = crew.seats.map { if (it.id == seatId) it.copy(notes = notes, signInChangesLeft = left) else it })
     },
 )
 

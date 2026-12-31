@@ -125,4 +125,15 @@
     <string name="common_reason_other">سبب آخر</string>
     <string name="common_reason_with_note">%1$s: %2$s</string>
     <string name="common_reason_then">%1$s. %2$s</string>
+
+    <string name="common_edit_told">سيصل إشعار إلى المختبرين.</string>
+    <plurals name="common_edits_left">
+        <item quantity="zero">لا تغييرات متبقية اليوم.</item>
+        <item quantity="one">بقي لك تغيير واحد اليوم.</item>
+        <item quantity="two">بقي لك تغييران اليوم.</item>
+        <item quantity="few">بقي لك %1$d تغييرات اليوم.</item>
+        <item quantity="many">بقي لك %1$d تغييرًا اليوم.</item>
+        <item quantity="other">بقي لك %1$d تغيير اليوم.</item>
+    </plurals>
+    <string name="common_edit_tomorrow">يمكنك تغييره مجددًا غدًا.</string>
 </resources>

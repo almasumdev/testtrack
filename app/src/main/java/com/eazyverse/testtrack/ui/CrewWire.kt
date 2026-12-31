@@ -70,6 +70,7 @@ fun ApiSeat.toSeat(crewName: String = "") =
         versionAt = versionAt.orEmpty(),
         offTonight = offTonight,
         downsLeft = downsLeft,
+        signInChangesLeft = signInChangesLeft,
         appeal = appeal?.let { SeatAppeal(it.state, it.text, serverText(it.answer, it.answerKey, it.answerArgs)) },
         canAppeal = canAppeal,
         appealBlocked = serverText(appealBlocked, appealBlockedKey, appealBlockedArgs),

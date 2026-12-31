@@ -6,6 +6,11 @@
     <string name="srv_post_paused_unlisted">Os testadores não conseguiram instalar este, então está pausado até o desenvolvedor corrigir.</string>
     <string name="srv_post_you_reported_wait">Você disse que este não instalava, então ele espera o desenvolvedor corrigir e colocar de volta.</string>
     <string name="srv_post_not_yours">Esse pedido não é seu.</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="one">Você pode mudar a nota para os testadores %1$d vez por dia. Tente de novo amanhã.</item>
+        <item quantity="many">Você pode mudar a nota para os testadores %1$d vezes por dia. Tente de novo amanhã.</item>
+        <item quantity="other">Você pode mudar a nota para os testadores %1$d vezes por dia. Tente de novo amanhã.</item>
+    </plurals>
     <string name="srv_post_question_too_long">Sua pergunta de feedback precisa ter menos de 200 caracteres.</string>
     <string name="srv_post_which_app">Qual app? Precisamos do nome do pacote para conferir se alguém instalou.</string>
     <string name="srv_post_already_closed">Esse já está encerrado.</string>

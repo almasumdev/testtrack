@@ -68,6 +68,13 @@ When a reviewer takes a post, a page opens and steps them through it. Each step 
 the screenshot key, and come back is three chances to lose them. A button that is already there
 while they are reading the Play page is one tap.
 
+## The note for testers
+
+"For testers" on Ask for feedback is optional, up to 200 characters, and often holds a test sign-in.
+While the request is open its owner can change, add or empty it on the request's own page, three
+times a day (1 January 2027). Testers with a review in progress are notified, a tap opens their
+review, and that page reads the note again each time it is shown.
+
 ## Whether the app is live
 
 Asked of the owner when they post, in their own words rather than as a dropdown of jargon:

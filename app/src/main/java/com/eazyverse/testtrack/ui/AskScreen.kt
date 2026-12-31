@@ -158,17 +158,7 @@ private fun ColumnScope.AskBody(
         Spacer(Modifier.height(SectionGap))
         SectionHeading(tr(R.string.circle_ask_for_testers), tag = tr(R.string.circle_ask_optional), tagTall = true)
         Spacer(Modifier.height(6.dp))
-        OutlinedField(
-            value = vm.ask,
-            onValueChange = { vm.ask = it.take(FeedRules.ASK_MAX) },
-            label = tr(R.string.circle_ask_look_label),
-            placeholder = tr(R.string.circle_ask_look_example),
-            singleLine = false,
-            minLines = 3,
-            maxLines = 6,
-            maxLength = FeedRules.ASK_MAX,
-            enabled = enabled,
-        )
+        TestersNoteField(vm.ask, { vm.ask = it }, enabled)
         if (detailed) {
             AskReadyTexts(
                 texts = vm.readyTexts,

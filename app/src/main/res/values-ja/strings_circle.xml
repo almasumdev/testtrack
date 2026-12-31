@@ -312,6 +312,9 @@
     <string name="circle_request_reviews">フィードバック</string>
     <string name="circle_request_none_closed">締め切りまでにフィードバックした人はいませんでした。</string>
     <string name="circle_request_none_yet">まだありません。引き受ける人が出ると、ここに表示されます。</string>
+    <string name="circle_note_none">まだ何も書かれていません</string>
+    <string name="circle_note_saved">テスター向けメモを保存しました</string>
+    <string name="circle_note_unavailable">今はメモを変更できません。後でもう一度お試しください。</string>
     <string name="circle_request_close_title">この依頼を締め切りますか？</string>
     <string name="circle_request_close_body">新しく引き受けることはできなくなります。対応中のフィードバックは完了できます。</string>
     <plurals name="circle_request_close_body_refund">

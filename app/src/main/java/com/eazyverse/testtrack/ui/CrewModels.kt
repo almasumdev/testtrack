@@ -72,9 +72,8 @@ enum class SeatState {
  * testers for the fortnight, so three members can drop and the run still counts.
  *
  * There is no limit on how many crews one person may be in, which is a decision with a number
- * attached: two crews is twenty-eight apps a night and three is forty-two. Since nothing stops
- * somebody taking on more than they can finish, the app's whole defence is saying the figure out
- * loud before they do. See [nightly].
+ * attached: two crews is twenty-eight apps a night and three is forty-two. The app's whole
+ * defence against taking on too much is saying the figure out loud first. See [nightly].
  */
 object CrewRules {
     /** The whole crew. It starts at this number and at no other. */
@@ -195,8 +194,9 @@ data class CrewSeat(
     val versionAt: String = "",
     /** Nobody owes this app the reader's tonight: marked down by its owner, or let off. */
     val offTonight: Boolean = false,
-    /** Nights its owner can still mark it down this run; on the reader's own seat only. */
+    /** On the reader's own seat only: nights left to mark it down, and changes of [notes] left today (null: not known). */
     val downsLeft: Int = 0,
+    val signInChangesLeft: Int? = null,
     /** Its owner's appeal to get it back into the run, on the reader's own seat only. */
     val appeal: SeatAppeal? = null,
     /** Whether its owner may ask to get it back, and the server's words when not. */

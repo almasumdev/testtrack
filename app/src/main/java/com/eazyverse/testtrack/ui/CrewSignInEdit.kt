@@ -4,10 +4,7 @@ import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,7 +18,6 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
-import com.eazyverse.testtrack.viewmodel.AskFailure
 import com.eazyverse.testtrack.viewmodel.CrewExtrasViewModel
 import com.eazyverse.testtrack.viewmodel.SeatSignInEdit
 import com.eazyverse.testtrack.viewmodel.signInChanged
@@ -79,8 +75,9 @@ internal fun SeatSignInHost(
     SeatSignInSheet(
         edit = edit,
         busy = extras.busy,
-        running = vm.crews.any { crew -> crew.phase == CrewPhase.RUN && crew.seats.any { it.id == edit.seat.id } },
-        onSave = { extras.saveSignIn(changed = { id, notes -> vm.signInChanged(id, notes) }, reload = { vm.load(context) }) },
+        // Nobody opens anything while the crew fills, so nobody is notified then.
+        told = vm.crews.any { crew -> !crew.filling && crew.seats.any { it.id == edit.seat.id } },
+        onSave = { extras.saveSignIn(changed = vm::signInChanged, reload = { vm.load(context) }) },
         onDismiss = extras::closeSignIn,
     )
 }
@@ -90,8 +87,8 @@ internal fun SeatSignInHost(
 internal fun SeatSignInSheet(
     edit: SeatSignInEdit,
     busy: Boolean,
-    /** The crew is testing now, so the change is said to reach them at once. */
-    running: Boolean,
+    /** The crew is notified of a change. */
+    told: Boolean,
     onSave: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -106,7 +103,7 @@ internal fun SeatSignInSheet(
     ) { close ->
         // From here rather than the save itself: a save can end after the phone was turned.
         LaunchedEffect(edit.saved) { if (edit.saved) close {} }
-        SeatSignInForm(edit, busy, running, onSave)
+        SeatSignInForm(edit, busy, told, onSave)
     }
 }
 
@@ -114,51 +111,47 @@ internal fun SeatSignInSheet(
 private fun ColumnScope.SeatSignInForm(
     edit: SeatSignInEdit,
     busy: Boolean,
-    running: Boolean,
+    told: Boolean,
     onSave: () -> Unit,
-) {
+) = TestersEditForm(edit, busy, told, onSave) {
     val draft = edit.draft
-    Column(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState())) {
-        edit.oldNote?.let { old ->
-            TintBox { SignInDetails(old) }
-            Spacer(Modifier.height(8.dp))
-            Text(tr(R.string.seat_signin_edit_old), style = TextStyles.SmallBody, color = Tt.colors.text2)
-            Spacer(Modifier.height(16.dp))
-        }
-        SignInFields(
-            needed = draft.needed,
-            onNeeded = { edit.type(edit.draft.copy(needed = it)) },
-            username = draft.username,
-            onUsername = { edit.type(edit.draft.copy(username = it)) },
-            password = draft.password,
-            onPassword = { edit.type(edit.draft.copy(password = it)) },
-            also = draft.also,
-            onAlso = { edit.type(edit.draft.copy(also = it)) },
-            enabled = !busy,
-        )
-        if (running) {
-            Spacer(Modifier.height(12.dp))
-            Text(tr(R.string.seat_signin_edit_now), style = TextStyles.SmallBody, color = Tt.colors.text2)
-        }
-        edit.error?.let {
-            Spacer(Modifier.height(12.dp))
-            FailureLine(AskFailure(tr(R.string.apps_edit_failed), it))
-        }
+    edit.oldNote?.let { old ->
+        TintBox { SignInDetails(old) }
+        // Nothing to type today, so only what the crew has.
+        if (edit.locked) return@TestersEditForm
+        Spacer(Modifier.height(8.dp))
+        Text(tr(R.string.seat_signin_edit_old), style = TextStyles.SmallBody, color = Tt.colors.text2)
+        Spacer(Modifier.height(16.dp))
     }
-    Spacer(Modifier.height(18.dp))
-    Primary(tr(R.string.apps_save), Modifier.fillMaxWidth(), busy = busy, enabled = edit.canSave, onClick = onSave)
-    Spacer(Modifier.height(16.dp))
+    SignInFields(
+        needed = draft.needed,
+        onNeeded = { edit.type(edit.draft.copy(needed = it)) },
+        username = draft.username,
+        onUsername = { edit.type(edit.draft.copy(username = it)) },
+        password = draft.password,
+        onPassword = { edit.type(edit.draft.copy(password = it)) },
+        also = draft.also,
+        onAlso = { edit.type(edit.draft.copy(also = it)) },
+        enabled = !busy && !edit.locked,
+    )
 }
 
 @Composable
 private fun SignInEditPreview(dark: Boolean) =
     TestTrackTheme(darkTheme = dark) {
         val seat =
-            CrewSeat("s1", "Pocket Budget", "", "com.example.budget", notes = signInNotes("test@example.com", "budget-demo", ""))
+            CrewSeat(
+                "s1",
+                "Pocket Budget",
+                "",
+                "com.example.budget",
+                notes = signInNotes("test@example.com", "budget-demo", ""),
+                signInChangesLeft = 2,
+            )
         Surface {
             Column {
                 SeatSignInCard(seat.notes) {}
-                SeatSignInForm(SeatSignInEdit(seat), busy = false, running = true) {}
+                SeatSignInForm(SeatSignInEdit(seat), busy = false, told = true) {}
             }
         }
     }

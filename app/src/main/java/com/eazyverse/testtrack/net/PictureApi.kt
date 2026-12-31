@@ -1,7 +1,6 @@
 package com.eazyverse.testtrack.net
 
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.domain.tr
 import kotlinx.serialization.Serializable
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
@@ -66,12 +65,7 @@ suspend fun Api.markDown(seatId: String): ApiSeat = post("/crews/seats/$seatId/d
 suspend fun Api.changeSignIn(
     seatId: String,
     notes: String,
-): ApiSeat =
-    try {
-        put("/crews/seats/$seatId/notes", SeatNotesIn(notes))
-    } catch (e: ApiError) {
-        throw if (e.isMissingRoute) ApiError(e.status, e.code, tr(R.string.seat_signin_edit_unavailable)) else e
-    }
+): ApiSeat = saidIfMissing(R.string.seat_signin_edit_unavailable) { put("/crews/seats/$seatId/notes", SeatNotesIn(notes)) }
 
 /** The owner of an app taken out of its run asks, once, to get it back. */
 suspend fun Api.appeal(

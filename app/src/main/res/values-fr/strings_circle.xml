@@ -385,6 +385,9 @@
     <string name="circle_request_reviews">Avis</string>
     <string name="circle_request_none_closed">Aucun avis avant la fermeture.</string>
     <string name="circle_request_none_yet">Rien pour l\'instant. Les avis s\'affichent ici dès qu\'on les prend en charge.</string>
+    <string name="circle_note_none">Rien d\'écrit pour l\'instant</string>
+    <string name="circle_note_saved">Note pour les testeurs enregistrée</string>
+    <string name="circle_note_unavailable">Impossible de modifier la note pour le moment. Réessayez plus tard.</string>
     <string name="circle_request_close_title">Fermer cette demande ?</string>
     <string name="circle_request_close_body">Plus personne ne pourra la prendre. Les avis en cours peuvent se terminer.</string>
     <plurals name="circle_request_close_body_refund">

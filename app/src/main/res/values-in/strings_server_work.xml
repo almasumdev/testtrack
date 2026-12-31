@@ -9,6 +9,9 @@
     <string name="srv_post_paused_unlisted">Tester tidak bisa install yang ini, jadi dijeda sampai developer memperbaikinya.</string>
     <string name="srv_post_you_reported_wait">Kamu melaporkan yang ini tidak bisa di-install, jadi menunggu sampai developer memperbaiki dan menampilkannya lagi.</string>
     <string name="srv_post_not_yours">Itu bukan postingan kamu.</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="other">Catatan untuk tester bisa diubah %1$d kali sehari. Coba lagi besok.</item>
+    </plurals>
     <string name="srv_post_question_too_long">Pertanyaan feedback maksimal 200 karakter.</string>
     <string name="srv_post_which_app">Aplikasi yang mana? Kami butuh nama paketnya untuk mengecek sudah ada yang install.</string>
     <string name="srv_post_already_closed">Yang itu sudah ditutup.</string>

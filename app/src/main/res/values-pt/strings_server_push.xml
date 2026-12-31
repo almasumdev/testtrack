@@ -147,6 +147,10 @@
     </plurals>
     <string name="srv_push_down_title">%1$s está fora do ar hoje</string>
     <string name="srv_push_down_body">O dono diz que o app não está funcionando hoje. Você não precisa abrir, e isso não conta contra você.</string>
+    <string name="srv_push_sign_in_title">%1$s: novo login de teste</string>
+    <string name="srv_push_sign_in_body">Use o novo usuário e a nova senha a partir de agora.</string>
+    <string name="srv_push_sign_in_gone_title">%1$s: sem login de teste agora</string>
+    <string name="srv_push_sign_in_gone_body">A partir de agora, abra sem fazer login.</string>
     <string name="srv_push_excused_title">Dia %1$d na %2$s perdoado</string>
     <string name="srv_push_excused_body">A moderação do TestTrack perdoou esse dia. Nada do que você tinha para abrir nele conta contra você.</string>
     <string name="srv_push_seat_refused_title">%1$s não pôde entrar</string>
@@ -281,6 +285,9 @@
     <string name="srv_push_fixed_title_unnamed">Já dá para instalar o app</string>
     <string name="srv_push_fixed_review_body">O desenvolvedor corrigiu. Abra seu feedback para continuar.</string>
     <string name="srv_push_fixed_circle_body">O desenvolvedor corrigiu. Voltou ao Circle, se quiser tentar de novo.</string>
+    <string name="srv_push_request_text_title">%1$s mudou a nota para os testadores</string>
+    <string name="srv_push_request_text_title_unnamed">O app mudou a nota para os testadores</string>
+    <string name="srv_push_request_text_body">Abra seu feedback para ler.</string>
     <string name="srv_push_hold_ended_title">Liberamos sua vaga de %1$s</string>
     <string name="srv_push_hold_ended_title_unnamed">Liberamos sua vaga de feedback</string>
     <string name="srv_push_hold_closed_body">O desenvolvedor encerrou o pedido. Nada conta contra você.</string>

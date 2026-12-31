@@ -347,7 +347,6 @@
     <string name="seat_signin_edit_none">Không cần đăng nhập</string>
     <string name="seat_signin_edit_change">Sửa</string>
     <string name="seat_signin_edit_add">Thêm</string>
-    <string name="seat_signin_edit_now">Nhóm thấy thay đổi ngay.</string>
     <string name="seat_signin_edit_old">Nội dung này quá dài để sửa ở đây. Nội dung bạn lưu sẽ thay thế nó.</string>
     <string name="seat_signin_edit_saved">Đã lưu tài khoản test</string>
     <string name="seat_signin_edit_unavailable">Hiện chưa đổi được tài khoản đăng nhập. Lát nữa thử lại nhé.</string>

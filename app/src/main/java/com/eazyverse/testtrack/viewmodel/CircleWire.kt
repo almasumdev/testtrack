@@ -43,6 +43,8 @@ fun requestOf(it: ApiMyPost) =
         createdAt = millis(it.createdAt),
         closedAt = millis(it.closedAt),
         refunded = it.refunded,
+        ask = it.ask,
+        askChangesLeft = it.noteChangesLeft,
         reviews =
             it.reviews.map { r ->
                 RequestReview(

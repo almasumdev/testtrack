@@ -9,6 +9,9 @@
     <string name="srv_post_paused_unlisted">テスターがインストールできなかったため、開発者が直すまで停止中です。</string>
     <string name="srv_post_you_reported_wait">インストールできないと報告したアプリです。開発者が直して再掲載するまでお待ちください。</string>
     <string name="srv_post_not_yours">これは自分の依頼ではありません。</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="other">テスター向けメモを変更できるのは1日%1$d回までです。明日もう一度お試しください。</item>
+    </plurals>
     <string name="srv_post_question_too_long">フィードバックしてほしい点は200文字未満で書いてください。</string>
     <string name="srv_post_which_app">どのアプリですか？　インストールを確認するため、パッケージ名が必要です。</string>
     <string name="srv_post_already_closed">この依頼はすでに締め切られています。</string>

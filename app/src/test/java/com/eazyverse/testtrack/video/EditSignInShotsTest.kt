@@ -14,6 +14,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
+import com.eazyverse.testtrack.domain.Request
+import com.eazyverse.testtrack.domain.RequestReview
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.ui.AppCrewStatus
 import com.eazyverse.testtrack.ui.AppEntry
@@ -25,10 +27,13 @@ import com.eazyverse.testtrack.ui.CrewPage
 import com.eazyverse.testtrack.ui.CrewPhase
 import com.eazyverse.testtrack.ui.CrewSeat
 import com.eazyverse.testtrack.ui.CrewViewModel
+import com.eazyverse.testtrack.ui.RequestCheck
+import com.eazyverse.testtrack.ui.RequestNoteSheet
 import com.eazyverse.testtrack.ui.signInNotes
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
+import com.eazyverse.testtrack.viewmodel.RequestNoteViewModel
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.RoborazziTaskType
 import com.github.takahirom.roborazzi.captureScreenRoboImage
@@ -78,9 +83,20 @@ class EditSignInShotsTest {
     private fun crew(
         notes: String,
         phase: CrewPhase,
+        left: Int = 2,
     ): Crew {
         val mine =
-            CrewSeat("mine", "Daily Tasks", "Sam", "com.example.dailytasks", ICON, notes = notes, mine = true, downsLeft = 2)
+            CrewSeat(
+                "mine",
+                "Daily Tasks",
+                "Sam",
+                "com.example.dailytasks",
+                ICON,
+                notes = notes,
+                mine = true,
+                downsLeft = 2,
+                signInChangesLeft = left,
+            )
         val others = names.mapIndexed { i, name -> CrewSeat("s$i", "Sample App ${i + 1}", name, "com.example.sample$i") }
         val apps = others.map { CrewApp(it.id, it.appName, it.packageName, it.owner, "Crew 63", day = 6, done = true) }
         return Crew(
@@ -97,7 +113,8 @@ class EditSignInShotsTest {
         )
     }
 
-    private val running = crew(signInNotes("test@example.com", "tasks-demo-1", "Tap Skip on the phone number screen."), CrewPhase.RUN)
+    private val signIn = signInNotes("test@example.com", "tasks-demo-1", "Tap Skip on the phone number screen.")
+    private val running = crew(signIn, CrewPhase.RUN)
 
     @Test fun crewPage() = onCrewPage("01-crew-page", open = false)
 
@@ -108,6 +125,13 @@ class EditSignInShotsTest {
     fun editSheetBigText() = onCrewPage("03-small-big-text")
 
     @Test fun editSheetDark() = onCrewPage("04-dark", dark = true)
+
+    /** Changed three times already today. */
+    @Test fun noneLeft() = onCrewPage("08-none-left", crew = crew(signIn, CrewPhase.RUN, left = 0))
+
+    @Test fun requestPage() = onRequestPage("06-request-page", open = false)
+
+    @Test fun requestSheet() = onRequestPage("07-request-sheet")
 
     /** My apps, for an app put in without a sign-in. */
     @Test fun appPage() {
@@ -135,13 +159,47 @@ class EditSignInShotsTest {
     private fun onCrewPage(
         name: String,
         dark: Boolean = false,
+        crew: Crew = running,
         /** Edit is tapped, as the owner would. */
         open: Boolean = true,
     ) {
-        val vm = CrewViewModel().apply { preview(listOf(running), tab = CrewPhase.RUN, installed = setOf("com.example.dailytasks")) }
-        val frame = show(dark) { CrewPage(vm = vm, id = running.id, onBack = {}, onSignIn = {}) }
+        val vm = CrewViewModel().apply { preview(listOf(crew), tab = CrewPhase.RUN, installed = setOf("com.example.dailytasks")) }
+        val frame = show(dark) { CrewPage(vm = vm, id = crew.id, onBack = {}, onSignIn = {}) }
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Test sign-in"))
         frame.settle(800, idle = false)
+        if (open) {
+            compose.onNode(hasText("Edit") and hasClickAction()).performClick()
+            frame.settle(1_200, idle = false)
+        }
+        capture(name)
+    }
+
+    private fun onRequestPage(
+        name: String,
+        open: Boolean = true,
+    ) {
+        val request =
+            Request(
+                "r1",
+                "Daily Tasks",
+                "com.example.dailytasks",
+                isLive = false,
+                reward = 20,
+                bought = 3,
+                done = 1,
+                open = 1,
+                refundable = 20,
+                icon = ICON,
+                ask = "Sign in with test@example.com and tasks-demo-1. Is adding a task quick enough?",
+                askChangesLeft = 2,
+                reviews = listOf(RequestReview("v1", "approved", "Sofia", written = "Adding a task is quick. The list is easy to read.")),
+            )
+        val notes = RequestNoteViewModel()
+        val frame =
+            show(dark = false) {
+                RequestCheck(request, onEditNote = { notes.open(request) })
+                notes.edit?.let { RequestNoteSheet(it, busy = false, onSave = {}, onDismiss = {}) }
+            }
         if (open) {
             compose.onNode(hasText("Edit") and hasClickAction()).performClick()
             frame.settle(1_200, idle = false)

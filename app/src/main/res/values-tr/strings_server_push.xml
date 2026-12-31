@@ -140,6 +140,10 @@
     </plurals>
     <string name="srv_push_down_title">%1$s bugün çalışmıyor</string>
     <string name="srv_push_down_body">Sahibi bugün çalışmadığını söylüyor. Açmana gerek yok, aleyhine sayılmaz.</string>
+    <string name="srv_push_sign_in_title">%1$s: yeni test giriş bilgileri</string>
+    <string name="srv_push_sign_in_body">Bundan sonra yeni kullanıcı adı ve şifreyi kullan.</string>
+    <string name="srv_push_sign_in_gone_title">%1$s: artık test girişi yok</string>
+    <string name="srv_push_sign_in_gone_body">Bundan sonra giriş yapmadan aç.</string>
     <string name="srv_push_excused_title">%2$s: %1$d. gün izinlisin</string>
     <string name="srv_push_excused_body">TestTrack yönetimi sana o gün için izin verdi. O gün açman gerekenler aleyhine sayılmaz.</string>
     <string name="srv_push_seat_refused_title">%1$s ekibe giremedi</string>
@@ -269,6 +273,9 @@
     <string name="srv_push_fixed_title_unnamed">Uygulama artık yüklenebilir</string>
     <string name="srv_push_fixed_review_body">Geliştirici düzeltti. Devam etmek için geri bildirimini aç.</string>
     <string name="srv_push_fixed_circle_body">Geliştirici düzeltti. Tekrar denemek istersen yeniden Circle\'da.</string>
+    <string name="srv_push_request_text_title">%1$s testçilere notunu değiştirdi</string>
+    <string name="srv_push_request_text_title_unnamed">Uygulama testçilere notunu değiştirdi</string>
+    <string name="srv_push_request_text_body">Okumak için geri bildirimini aç.</string>
     <string name="srv_push_hold_ended_title">%1$s için geri bildirimin kapandı</string>
     <string name="srv_push_hold_ended_title_unnamed">Geri bildirimin kapandı</string>
     <string name="srv_push_hold_closed_body">Geliştirici isteği kapattı. Aleyhine bir şey sayılmaz.</string>

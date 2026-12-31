@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.compose.runtime.Composable
@@ -13,7 +14,11 @@ import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.domain.TapTarget
 import com.eazyverse.testtrack.domain.tapTarget
 import com.eazyverse.testtrack.ui.CrewViewModel
+import com.eazyverse.testtrack.ui.FeedViewModel
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 
 /** Opened again from Recents, Android hands back the intent of a note that was already followed. */
 internal val Intent.fromRecents: Boolean get() = flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
@@ -35,17 +40,23 @@ class TappedNote {
         intent.removeExtra(EXTRA_NOTE_REF)
     }
 
-    /** A crew page still waited for when the screen is rotated is kept; one already opened is not. */
+    /** A page still waited for when the screen is rotated is kept; one already opened is not. */
     fun save(state: Bundle) {
         (target.value as? TapTarget.CrewTab)?.crewId?.let { state.putString(STATE_CREW, it) }
+        (target.value as? TapTarget.Review)?.let { state.putString(STATE_REVIEW, it.reviewId) }
     }
 
     fun restore(state: Bundle) {
         state.getString(STATE_CREW)?.let { target.value = TapTarget.CrewTab(it) }
+        state.getString(STATE_REVIEW)?.let { target.value = TapTarget.Review(it) }
     }
 
     companion object {
         private const val STATE_CREW = "tappedCrew"
+        private const val STATE_REVIEW = "tappedReview"
+
+        /** The longest a review waits for Circle to be the tab behind it. */
+        internal const val TAB_MS = 1_000L
 
         /** A push from our server was tapped: what it is about, and the id of the thing. */
         const val EXTRA_NOTE_KIND = "noteKind"
@@ -82,6 +93,7 @@ internal fun OpenNoteOnTap(
         val home = runCatching { nav.getBackStackEntry(Routes.HOME) }.getOrNull() ?: return@LaunchedEffect
         nav.popBackStack(Routes.HOME, false)
         when (target) {
+            is TapTarget.Review -> openReview(nav, ViewModelProvider(home)[FeedViewModel::class.java], note, context, target.reviewId)
             TapTarget.Invites -> if (Session.signedIn) nav.push(Routes.INVITES)
             is TapTarget.CrewTab -> {
                 note.crew.value = true
@@ -101,4 +113,24 @@ internal fun OpenNoteOnTap(
         // Last: clearing it ends this effect.
         note.target.value = null
     }
+}
+
+/** Circle, and over it the page of [reviewId]. One that is not theirs any more has no page: Circle it is. */
+private suspend fun openReview(
+    nav: NavHostController,
+    feed: FeedViewModel,
+    note: TappedNote,
+    context: Context,
+    reviewId: String,
+) {
+    // Circle first and waited for: asking for it closes whatever is over home, this page too.
+    note.circle.value = true
+    withTimeoutOrNull(TappedNote.TAB_MS) { snapshotFlow { note.circle.value }.first { !it } }
+    note.circle.value = false
+    if (feed.mine.none { it.id == reviewId }) {
+        feed.load(context)
+        val load = feed.loadsStarted
+        snapshotFlow { feed.loadsFinished }.first { it >= load }
+    }
+    feed.mine.firstOrNull { it.id == reviewId }?.let { nav.push(Routes.review(Json.encodeToString(feed.postFor(it)))) }
 }

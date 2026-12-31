@@ -526,7 +526,6 @@
     <string name="seat_signin_edit_none">لا حاجة إلى تسجيل الدخول</string>
     <string name="seat_signin_edit_change">تعديل</string>
     <string name="seat_signin_edit_add">إضافة</string>
-    <string name="seat_signin_edit_now">ترى مجموعتك التغيير فورًا.</string>
     <string name="seat_signin_edit_old">هذا النص أطول من أن يُعدَّل هنا. ما تحفظه سيحل محله.</string>
     <string name="seat_signin_edit_saved">تم حفظ بيانات الدخول التجريبية</string>
     <string name="seat_signin_edit_unavailable">لا يمكن تغيير بيانات الدخول الآن. حاول لاحقًا.</string>

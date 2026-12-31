@@ -9,6 +9,10 @@
     <string name="srv_post_paused_unlisted">Testers could not install this one, so it is paused until its developer fixes it.</string>
     <string name="srv_post_you_reported_wait">You said this one would not install, so it waits until its developer fixes it and relists it.</string>
     <string name="srv_post_not_yours">That is not your post.</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="one">You can change the note for testers %1$d time a day. Try again tomorrow.</item>
+        <item quantity="other">You can change the note for testers %1$d times a day. Try again tomorrow.</item>
+    </plurals>
     <string name="srv_post_question_too_long">Keep your feedback question under 200 characters.</string>
     <string name="srv_post_which_app">Which app? We need the package name to check anybody installed it.</string>
     <string name="srv_post_already_closed">That one is already closed.</string>

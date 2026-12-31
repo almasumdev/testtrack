@@ -9,6 +9,9 @@
     <string name="srv_post_paused_unlisted">Tester không cài được app này nên yêu cầu tạm dừng đến khi chủ app sửa xong.</string>
     <string name="srv_post_you_reported_wait">Bạn đã báo app này không cài được, nên phải chờ chủ app sửa rồi đăng lại.</string>
     <string name="srv_post_not_yours">Đây không phải yêu cầu của bạn.</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="other">Mỗi ngày đổi được ghi chú cho tester %1$d lần. Mai thử lại nhé.</item>
+    </plurals>
     <string name="srv_post_question_too_long">Câu hỏi góp ý phải dưới 200 ký tự.</string>
     <string name="srv_post_which_app">App nào? Cần có tên gói để kiểm tra tester đã cài hay chưa.</string>
     <string name="srv_post_already_closed">Yêu cầu này đã đóng rồi.</string>

@@ -347,7 +347,6 @@
     <string name="seat_signin_edit_none">Tidak perlu login</string>
     <string name="seat_signin_edit_change">Edit</string>
     <string name="seat_signin_edit_add">Tambah</string>
-    <string name="seat_signin_edit_now">Crew langsung melihat perubahannya.</string>
     <string name="seat_signin_edit_old">Teks ini terlalu panjang untuk diedit di sini. Yang kamu simpan akan menggantikannya.</string>
     <string name="seat_signin_edit_saved">Akun login test tersimpan</string>
     <string name="seat_signin_edit_unavailable">Akun login belum bisa diubah sekarang. Coba lagi nanti.</string>

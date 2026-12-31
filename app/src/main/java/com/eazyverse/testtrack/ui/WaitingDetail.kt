@@ -13,11 +13,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.Waiting
 import com.eazyverse.testtrack.domain.firstName
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
+import com.eazyverse.testtrack.viewmodel.RequestNoteViewModel
 import com.eazyverse.testtrack.viewmodel.acceptLater
 import com.eazyverse.testtrack.viewmodel.approve
 import com.eazyverse.testtrack.viewmodel.askAgain
@@ -43,6 +45,7 @@ fun CheckScreen(
     onClose: () -> Unit,
     /** Open another of these pages, by id: a request's review that is waiting on its owner. */
     onOpen: (String) -> Unit = {},
+    notes: RequestNoteViewModel = viewModel(),
 ) {
     val context = LocalContext.current
     // The page closes once. Accepting the last review closes it from the decision, and the reload
@@ -126,6 +129,7 @@ fun CheckScreen(
                     onClose = { feed.closeRequest(context, request.id) },
                     onFixed = { feed.fixRequest(context, request.id, request.unlisted) },
                     onOpenWaiting = onOpen,
+                    onEditNote = { notes.open(request) },
                     onAcceptLater = { reviewId ->
                         val name = request.reviews.firstOrNull { it.id == reviewId }?.let { settledCheck(request, it)?.first?.firstName }
                         feed.acceptLater(context, reviewId, name ?: tr(R.string.circle_the_reviewer))
@@ -138,6 +142,7 @@ fun CheckScreen(
             else -> CheckSkeleton(closeOnce)
         }
     }
+    RequestNoteHost(notes, feed)
     if (askingAgain && review != null && !step.finished) {
         Ask(
             title = tr(R.string.chat_waiting_ask_again_title),

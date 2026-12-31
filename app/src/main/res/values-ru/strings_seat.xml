@@ -454,7 +454,6 @@
     <string name="seat_signin_edit_none">Вход не нужен</string>
     <string name="seat_signin_edit_change">Изменить</string>
     <string name="seat_signin_edit_add">Добавить</string>
-    <string name="seat_signin_edit_now">Команда сразу увидит изменения.</string>
     <string name="seat_signin_edit_old">Текст слишком длинный, здесь его не изменить. Он заменится тем, что вы сохраните.</string>
     <string name="seat_signin_edit_saved">Тестовый вход сохранён</string>
     <string name="seat_signin_edit_unavailable">Сейчас данные для входа изменить нельзя. Попробуйте позже.</string>

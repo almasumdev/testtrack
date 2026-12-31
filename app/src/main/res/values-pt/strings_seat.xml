@@ -419,7 +419,6 @@
     <string name="seat_signin_edit_none">Não precisa de login</string>
     <string name="seat_signin_edit_change">Editar</string>
     <string name="seat_signin_edit_add">Adicionar</string>
-    <string name="seat_signin_edit_now">Sua equipe vê a mudança na hora.</string>
     <string name="seat_signin_edit_old">É longo demais para editar aqui. O que você salvar entra no lugar.</string>
     <string name="seat_signin_edit_saved">Login de teste salvo</string>
     <string name="seat_signin_edit_unavailable">Não dá para mudar o login agora. Tente mais tarde.</string>

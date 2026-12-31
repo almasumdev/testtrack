@@ -65,6 +65,8 @@ fun RequestCheck(
     onFixed: () -> Unit = {},
     /** Accept a review the owner refused, before the team has decided. */
     onAcceptLater: (String) -> Unit = {},
+    /** Change its text for testers; only asked for while it is open. */
+    onEditNote: () -> Unit = {},
 ) {
     val context = LocalContext.current
     var closing by remember { mutableStateOf(false) }
@@ -128,6 +130,7 @@ fun RequestCheck(
             Spacer(Modifier.height(6.dp))
             QuietNote(trn(R.plurals.circle_request_ready_note, request.readyTexts.size), center = false)
         }
+        RequestNoteCard(request.testersNote, Modifier.padding(top = 14.dp), onEditNote.takeUnless { request.closed })
         SectionHeading(tr(R.string.circle_request_reviews), count = request.reviews.size.takeIf { it > 0 }, top = 22.dp)
         if (request.reviews.isEmpty()) {
             QuietNote(

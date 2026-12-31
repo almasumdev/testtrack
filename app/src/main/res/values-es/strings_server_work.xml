@@ -6,6 +6,11 @@
     <string name="srv_post_paused_unlisted">Los testers no pudieron instalarla, así que está en pausa hasta que su desarrollador la arregle.</string>
     <string name="srv_post_you_reported_wait">Dijiste que no se instalaba, así que espera a que su desarrollador la arregle y la vuelva a publicar.</string>
     <string name="srv_post_not_yours">Esa publicación no es tuya.</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="one">Puedes cambiar la nota para los testers %1$d vez al día. Intenta de nuevo mañana.</item>
+        <item quantity="many">Puedes cambiar la nota para los testers %1$d veces al día. Intenta de nuevo mañana.</item>
+        <item quantity="other">Puedes cambiar la nota para los testers %1$d veces al día. Intenta de nuevo mañana.</item>
+    </plurals>
     <string name="srv_post_question_too_long">Tu pregunta debe tener menos de 200 caracteres.</string>
     <string name="srv_post_which_app">¿Qué app? Necesitamos el nombre del paquete para comprobar que se instaló.</string>
     <string name="srv_post_already_closed">Esa ya está cerrada.</string>

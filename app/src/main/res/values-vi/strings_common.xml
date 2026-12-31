@@ -98,4 +98,10 @@
     <string name="common_reason_other">Lý do khác</string>
     <string name="common_reason_with_note">%1$s: %2$s</string>
     <string name="common_reason_then">%1$s. %2$s</string>
+
+    <string name="common_edit_told">Tester sẽ nhận được thông báo.</string>
+    <plurals name="common_edits_left">
+        <item quantity="other">Hôm nay còn đổi được %1$d lần.</item>
+    </plurals>
+    <string name="common_edit_tomorrow">Mai bạn có thể đổi lại.</string>
 </resources>

@@ -355,7 +355,6 @@
     <string name="seat_signin_edit_none">Giriş gerekmiyor</string>
     <string name="seat_signin_edit_change">Düzenle</string>
     <string name="seat_signin_edit_add">Ekle</string>
-    <string name="seat_signin_edit_now">Ekibin değişikliği hemen görür.</string>
     <string name="seat_signin_edit_old">Bu metin burada düzenlemek için çok uzun. Kaydettiğin bilgiler onun yerini alır.</string>
     <string name="seat_signin_edit_saved">Test giriş bilgileri kaydedildi</string>
     <string name="seat_signin_edit_unavailable">Giriş bilgileri şu anda değiştirilemiyor. Daha sonra tekrar dene.</string>
