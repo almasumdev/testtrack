@@ -96,10 +96,8 @@ fun AppPage(
             if (uri != null && target != null) vm.iconFromPicture(context, target.id, uri)
         }
     PlaySyncPage(sync, id) {
-        // Led here by a snack's button: what it named opens, and nothing else stays over the page.
-        askDelete = false
-        editing = false
-        askLive = it == SyncOpens.MARK_LIVE
+        // Led here by a snack's button: what it named opens over whatever is open, so nothing typed is lost.
+        if (it == SyncOpens.MARK_LIVE) askLive = true
     }
 
     Scaffold(
@@ -111,9 +109,7 @@ fun AppPage(
                 if (app != null) {
                     // Only a verified app can be synced. Until then its card asks for that.
                     if (app.verified) {
-                        PlaySyncAction(sync.working(app.id), enabled = !sync.busy) {
-                            if (vm.acting != app.id) sync.check(app.id)
-                        }
+                        PlaySyncAction(sync.working(app.id), enabled = !sync.busy && vm.acting != app.id) { sync.check(app.id) }
                     }
                     val deleting = vm.acting == app.id && vm.actingOn == AppAction.DELETE
                     DeleteAction(app.canDelete, deleting) {

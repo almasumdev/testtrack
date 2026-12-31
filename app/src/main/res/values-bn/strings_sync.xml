@@ -6,6 +6,7 @@
     <string name="sync_see">দেখুন</string>
     <string name="sync_up_to_date">Play-এর সাথে সব মিলে আছে</string>
     <string name="sync_public_now">Play-তে এখন সবাই দেখতে পাচ্ছে</string>
+    <string name="sync_mark_live">লাইভ হিসেবে মার্ক করুন</string>
     <string name="sync_updated">আপডেট হয়েছে</string>
     <string name="sync_updated_public">আপডেট হয়েছে। Play-তে এখন সবাই দেখতে পাচ্ছে</string>
     <string name="sync_kept">আগের মতোই আছে</string>

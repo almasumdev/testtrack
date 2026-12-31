@@ -29,7 +29,7 @@ class PlaySyncWireTest {
 
     private val app = ApiApp(id = "one", packageName = "com.a", name = "New", icon = "https://new", developer = "Dev")
 
-    @Test fun `the kept lists show the new icon and name`() {
+    @Test fun `the app's own row takes everything, a seat only the icon`() {
         val apps = """{"apps":[{"id":"one","package_name":"com.a","name":"Old","icon":"https://old","developer":"D"},
             {"id":"two","package_name":"com.b","name":"Other","icon":"https://b"}]}"""
         val rows =
@@ -53,15 +53,10 @@ class PlaySyncWireTest {
                 .jsonArray[0]
                 .jsonObject
         assertEquals("Crew 63", crew.getValue("name").jsonPrimitive.content)
-        assertEquals(
-            "New",
-            crew
-                .getValue("seats")
-                .jsonArray[0]
-                .jsonObject
-                .getValue("app_name")
-                .jsonPrimitive.content,
-        )
+        val seat = crew.getValue("seats").jsonArray[0].jsonObject
+        // The server keeps the old name on a finished crew, so the phone does not guess.
+        assertEquals("Old", seat.getValue("app_name").jsonPrimitive.content)
+        assertEquals("https://new", seat.getValue("icon").jsonPrimitive.content)
         assertNull(keptWith("""{"mine":[]}""", app))
     }
 

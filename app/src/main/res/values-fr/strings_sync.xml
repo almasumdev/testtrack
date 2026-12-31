@@ -6,9 +6,10 @@
     <string name="sync_see">Voir</string>
     <string name="sync_up_to_date">À jour avec Play</string>
     <string name="sync_public_now">Play la montre à tous maintenant</string>
+    <string name="sync_mark_live">Marquer comme publiée</string>
     <string name="sync_updated">Mise à jour</string>
     <string name="sync_updated_public">Mise à jour. Play la montre à tous maintenant</string>
-    <string name="sync_kept">Rien n\'a changé</string>
+    <string name="sync_kept">Conservé tel quel</string>
     <string name="sync_no_answer">Play n\'a pas répondu</string>
     <string name="sync_not_visible">Play ne la montre pas à notre groupe de testeurs</string>
     <string name="sync_how_to_fix">Comment corriger</string>

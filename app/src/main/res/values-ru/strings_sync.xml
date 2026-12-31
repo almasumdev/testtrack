@@ -6,6 +6,7 @@
     <string name="sync_see">Открыть</string>
     <string name="sync_up_to_date">Всё как в Play</string>
     <string name="sync_public_now">В Play оно теперь видно всем</string>
+    <string name="sync_mark_live">Отметить как опубликованное</string>
     <string name="sync_updated">Обновлено</string>
     <string name="sync_updated_public">Обновлено. В Play оно теперь видно всем</string>
     <string name="sync_kept">Оставили как есть</string>

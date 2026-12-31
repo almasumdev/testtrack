@@ -55,7 +55,7 @@ internal class LiveSyncPort(
         signIn()
         val session = ApiSession.generation
         val app = Api.syncApp(appId, SyncIn(fields.map { it.wire }, kept.map { it.wire }))
-        withContext(Dispatchers.IO) { KeptDecisions.rename(app, session) }
+        withContext(Dispatchers.IO) { KeptDecisions.synced(app, session) }
         return app
     }
 

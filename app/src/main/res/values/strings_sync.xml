@@ -9,8 +9,9 @@
     <string name="sync_has_changes">Play has changes</string>
     <string name="sync_see">See</string>
     <string name="sync_up_to_date">Up to date with Play</string>
-    <!-- A closed test that has a public page on Play now. Its button is Mark it live. -->
+    <!-- A closed test that has a public page on Play now. The button under it opens a question before it does anything. -->
     <string name="sync_public_now">Play shows it as public now</string>
+    <string name="sync_mark_live">Mark it live</string>
     <string name="sync_updated">Updated</string>
     <string name="sync_updated_public">Updated. Play shows it as public now</string>
     <!-- The owner kept their own name, texts and icon instead of Play\'s. -->

@@ -21,6 +21,8 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.IOException
+import java.io.InterruptedIOException
+import java.net.SocketTimeoutException
 import java.time.Instant
 
 /** The sync with Play: every answer here is held open by the test, so the order things happen in is the test's. */
@@ -55,7 +57,9 @@ class PlaySyncViewModelTest {
     private val port = FakePort()
     private var saved = SavedStateHandle()
 
-    private fun model() = PlaySyncViewModel(port, saved, CoroutineScope(Dispatchers.Unconfined + SupervisorJob()))
+    private var clock = 1_000_000L
+
+    private fun model() = PlaySyncViewModel(port, saved, CoroutineScope(Dispatchers.Unconfined + SupervisorJob()), now = { clock })
 
     private val icon = SyncChange(SyncField.ICON, "https://a/old", "https://a/new")
     private val name = SyncChange(SyncField.NAME, "Daily Tasks", "Daily Tasks & Habits")
@@ -150,6 +154,36 @@ class PlaySyncViewModelTest {
         vm.arrived(place)
         assertNull(vm.goTo)
         assertTrue(vm.sheet!!.open)
+    }
+
+    @Test fun `the icon opens changes already found, once their snack has gone`() {
+        val vm = model()
+        vm.check("one")
+        port.looks[0].second.complete(both)
+        vm.deliver()
+        vm.check("one")
+        assertEquals(1, port.looks.size)
+        assertTrue(vm.sheet!!.open)
+        assertNull(Snacks.showing)
+        vm.close()
+        // Closed by its owner: that one is over, so Play is asked again.
+        vm.check("one")
+        assertEquals(2, port.looks.size)
+    }
+
+    @Test fun `the icon does not open another app's changes, or another account's`() {
+        val vm = model()
+        vm.check("one")
+        port.looks[0].second.complete(both)
+        vm.deliver()
+        vm.check("two")
+        assertEquals(listOf("one", "two"), port.looks.map { it.first })
+        port.looks[1].second.complete(both)
+        vm.deliver()
+        port.account = "b@example.com"
+        vm.check("two")
+        assertEquals(3, port.looks.size)
+        assertNull(vm.sheet)
     }
 
     @Test fun `another app's page in front does not get the sheet`() {
@@ -258,6 +292,35 @@ class PlaySyncViewModelTest {
         assertEquals("Updated", said())
     }
 
+    @Test fun `the icon opens a choice that was not saved behind a closed sheet`() {
+        val vm = opened()
+        vm.toggle(SyncField.NAME)
+        vm.save()
+        vm.close()
+        vm.sheetShown(false)
+        port.saves[0].answer.completeExceptionally(IOException())
+        vm.check("one")
+        assertEquals(1, port.looks.size)
+        val sheet = vm.sheet!!
+        assertTrue(sheet.open)
+        assertEquals("Not saved. Check your connection.", sheet.problem)
+        assertEquals(setOf(SyncField.ICON), sheet.ticked)
+    }
+
+    @Test fun `the icon opens newer changes found behind a closed sheet`() {
+        val vm = opened()
+        vm.save()
+        vm.close()
+        vm.sheetShown(false)
+        port.saves[0].answer.completeExceptionally(refusal(409, "sync_expired"))
+        port.looks[1].second.complete(SyncLook(listOf(icon)))
+        assertEquals("Play has changes", said())
+        vm.check("one")
+        assertEquals(2, port.looks.size)
+        assertTrue(vm.sheet!!.open)
+        assertTrue(vm.sheet!!.renewed)
+    }
+
     @Test fun `an expired look is asked again by itself and the same choice saved`() {
         val vm = opened()
         vm.save()
@@ -302,6 +365,10 @@ class PlaySyncViewModelTest {
     @Test fun `every refusal in its own words`() {
         answered(IOException())
         assertEquals("Couldn't reach TestTrack. Check your connection.", said())
+        answered(SocketTimeoutException())
+        assertEquals("Play didn't answer", said())
+        answered(InterruptedIOException("timeout"))
+        assertEquals("Play didn't answer", said())
         answered(refusal(503, "listing_unavailable"))
         assertEquals("Play didn't answer", said())
         assertEquals("Try again", Snacks.showing!!.action!!.label)
@@ -392,6 +459,19 @@ class PlaySyncViewModelTest {
         port.looks[1].second.complete(both)
         next.deliver()
         assertTrue(next.sheet!!.open)
+    }
+
+    @Test fun `a check from long ago is not asked again`() {
+        model().check("one")
+        Snacks.clear()
+        clock += 121_000
+        val next = model()
+        next.resume()
+        assertEquals(1, port.looks.size)
+        assertNull(next.checking)
+        assertNull(Snacks.showing)
+        // And the next process hears nothing of it either.
+        assertNull(model().checking)
     }
 
     @Test fun `process death with the sheet open brings it back with its ticks`() {

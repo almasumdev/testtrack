@@ -6,6 +6,7 @@
     <string name="sync_see">見る</string>
     <string name="sync_up_to_date">Playと同じ内容です</string>
     <string name="sync_public_now">Playで一般公開されています</string>
+    <string name="sync_mark_live">公開中にする</string>
     <string name="sync_updated">更新しました</string>
     <string name="sync_updated_public">更新しました。Playで一般公開されています</string>
     <string name="sync_kept">そのままにしました</string>

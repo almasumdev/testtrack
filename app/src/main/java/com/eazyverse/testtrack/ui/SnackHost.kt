@@ -58,6 +58,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -90,7 +91,8 @@ import kotlin.math.roundToInt
  *
  * It sits 8 above the highest [snackFloor] on screen, the keyboard or the navigation bar, whichever
  * is highest. When a page goes, it holds where it was until the next page reports its floor, then
- * moves there once, so it never drops and climbs back. Its time runs on across pages.
+ * moves there once, so it never drops and climbs back. Its time runs on across pages, and waits
+ * while its window is not in front.
  */
 @Composable
 fun SnackHost(
@@ -136,6 +138,7 @@ fun SnackHost(
     var pressed by remember { mutableStateOf(false) }
     val a11y = LocalAccessibilityManager.current
     val haptics = LocalHapticFeedback.current
+    val window = LocalWindowInfo.current
     LaunchedEffect(shown?.id, covered) {
         if (covered) return@LaunchedEffect
         val item = shown ?: return@LaunchedEffect
@@ -160,8 +163,9 @@ fun SnackHost(
         // With TalkBack on, one with a button waits for the reader.
         if (item.left == Long.MAX_VALUE) return@LaunchedEffect
         while (item.left > 0) {
-            if (pressed) {
-                snapshotFlow { pressed }.first { !it }
+            // Under a dialog, or behind the notification shade, it would run out unseen.
+            if (pressed || !window.isWindowFocused) {
+                snapshotFlow { pressed || !window.isWindowFocused }.first { !it }
                 continue
             }
             val step = minOf(item.left, TICK_MS)

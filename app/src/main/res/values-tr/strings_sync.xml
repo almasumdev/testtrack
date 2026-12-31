@@ -6,6 +6,7 @@
     <string name="sync_see">Bak</string>
     <string name="sync_up_to_date">Play ile aynı</string>
     <string name="sync_public_now">Play\'de artık herkese açık</string>
+    <string name="sync_mark_live">Yayında olarak işaretle</string>
     <string name="sync_updated">Güncellendi</string>
     <string name="sync_updated_public">Güncellendi. Play\'de artık herkese açık</string>
     <string name="sync_kept">Olduğu gibi kaldı</string>

@@ -11,7 +11,7 @@ import kotlinx.serialization.json.intOrNull
 /*
  * An owner's answer to a review, put into the copies kept on the phone, so a restart or a lost
  * connection never shows as waiting what the server has already accepted an answer for. And an
- * app's new icon and name after a sync with Play, into the same copies.
+ * app as a sync with Play left it, into the same copies.
  */
 
 /** What an owner's answer makes of a review: the server's [state] for it, and the states it can be given in. */
@@ -58,9 +58,9 @@ object KeptDecisions {
         ApiCache.write(path, text, generation)
     }
 
-    /** The server changed [app]: every kept list that shows it says so too. Writes to disk, so call it off the main thread. */
+    /** The server changed [app]: the kept lists show it too, as [keptWith] says. Writes to disk, so call it off the main thread. */
     @Synchronized
-    fun rename(
+    fun synced(
         app: ApiApp,
         generation: Long,
     ) {
@@ -85,7 +85,11 @@ object KeptDecisions {
     }
 }
 
-/** The kept answer [text] for [path] with [app]'s icon and name in it, wherever it is listed; null when nothing changes. */
+/**
+ * The kept answer [text] with [app] in it; null when nothing changes. My apps' own row takes all of it.
+ * A seat or a request takes only the icon: a finished crew and a closed request keep the name they
+ * had, and which those are is the server's to say, so a new name there comes with the next answer.
+ */
 internal fun keptWith(
     text: String,
     app: ApiApp,
@@ -95,7 +99,6 @@ internal fun keptWith(
     return if (after == before) null else after.toString()
 }
 
-/** My apps' own row has the words too; a seat and a request name the app `app_name`. */
 private fun JsonElement.with(app: ApiApp): JsonElement =
     when (this) {
         is JsonArray -> JsonArray(map { it.with(app) })
@@ -108,7 +111,6 @@ private fun JsonElement.with(app: ApiApp): JsonElement =
                 val said =
                     mapOf(
                         "icon" to app.icon,
-                        "app_name" to app.name,
                         "name" to app.name.takeIf { own },
                         "developer" to app.developer.takeIf { own },
                         "short_description" to app.shortDescription.takeIf { own },

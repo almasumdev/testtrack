@@ -11,6 +11,7 @@ import com.eazyverse.testtrack.ui.Snack
 import com.eazyverse.testtrack.ui.SnackAction
 import com.eazyverse.testtrack.ui.SnackTone
 import com.eazyverse.testtrack.ui.Snacks
+import java.io.InterruptedIOException
 
 /*
  * What a sync with Play says. Every line shares one key, so each takes the place of the one before,
@@ -40,7 +41,7 @@ internal fun publicNow(
     onMarkLive: () -> Unit,
 ) = line(
     tr(if (updated) R.string.sync_updated_public else R.string.sync_public_now),
-    action = SnackAction(tr(R.string.apps_mark_live_confirm), onMarkLive),
+    action = SnackAction(tr(R.string.sync_mark_live), onMarkLive),
 )
 
 internal fun synced(keptAll: Boolean) = line(tr(if (keptAll) R.string.sync_kept else R.string.sync_updated))
@@ -60,6 +61,8 @@ internal fun lookRefused(
     onRetry: () -> Unit,
     onHowTo: () -> Unit,
 ): Snack {
+    // Out of time, a socket's or the whole call's: we were reached, and it is Play that is slow.
+    if (error is InterruptedIOException) return syncFailed(tr(R.string.sync_no_answer), onRetry)
     if (error !is ApiError) return syncFailed(Snacks.OFFLINE_LINE, onRetry)
     return when (error.code) {
         "listing_not_visible" ->

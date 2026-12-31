@@ -6,6 +6,7 @@
     <string name="sync_see">Lihat</string>
     <string name="sync_up_to_date">Sudah sama dengan Play</string>
     <string name="sync_public_now">Sekarang tampil untuk umum di Play</string>
+    <string name="sync_mark_live">Tandai sudah rilis</string>
     <string name="sync_updated">Diperbarui</string>
     <string name="sync_updated_public">Diperbarui. Sekarang tampil untuk umum di Play</string>
     <string name="sync_kept">Tidak diubah</string>

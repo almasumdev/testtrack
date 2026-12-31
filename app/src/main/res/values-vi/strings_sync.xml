@@ -6,6 +6,7 @@
     <string name="sync_see">Xem</string>
     <string name="sync_up_to_date">Đã khớp với Play</string>
     <string name="sync_public_now">Play đang hiện app cho mọi người</string>
+    <string name="sync_mark_live">Đánh dấu đã phát hành</string>
     <string name="sync_updated">Đã cập nhật</string>
     <string name="sync_updated_public">Đã cập nhật. Play đang hiện app cho mọi người</string>
     <string name="sync_kept">Đã giữ nguyên</string>

@@ -22,8 +22,12 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 
 private const val SAVED_CHECKING = "play_sync_checking"
+private const val SAVED_ASKED = "play_sync_asked"
 private const val SAVED_ACCOUNT = "play_sync_account"
 private const val SAVED_SHEET = "play_sync_sheet"
+
+/** A check older than this is not asked again after the process died: nobody waits for it any more. */
+private const val CHECK_KEEPS_MS = 120_000L
 
 /** What a look came back with, kept until the app is in front to hear it. [refused] or [look], never both. */
 class SyncAnswer internal constructor(
@@ -63,6 +67,7 @@ class PlaySyncViewModel internal constructor(
     private val port: PlaySyncPort,
     private val saved: SavedStateHandle = SavedStateHandle(),
     private val injected: CoroutineScope? = null,
+    private val now: () -> Long = System::currentTimeMillis,
 ) : ViewModel() {
     private val scope: CoroutineScope get() = injected ?: viewModelScope
 
@@ -125,18 +130,30 @@ class PlaySyncViewModel internal constructor(
 
     // ------------------------------------------------------------------------------ the look
 
-    /** Ask Play about [appId]. A second tap, or another app before this one is answered, asks nothing. */
+    /**
+     * Ask Play about [appId]. A second tap, or another app before this one is answered, asks nothing.
+     * Changes found before and not dealt with yet open instead: their snack may be long gone.
+     */
     fun check(appId: String) {
         if (busy) return
+        val waiting = sheet?.takeIf { it.appId == appId && account == port.account }
+        if (waiting != null) {
+            sheet = waiting.copy(open = true)
+            Snacks.dismiss(PLAY_SYNC_KEY)
+            return
+        }
         sheet = null
         account = port.account
+        saved[SAVED_ASKED] = now()
         ask(appId)
     }
 
-    /** A look the last process did not live to hear: asked again. */
+    /** A look the last process did not live to hear: asked again, unless that was too long ago. */
     fun resume() {
         val appId = checking ?: return
-        if (job == null && answer == null) ask(appId)
+        if (job != null || answer != null) return
+        val age = saved.get<Long>(SAVED_ASKED)?.let { now() - it }
+        if (age != null && age in 0..CHECK_KEEPS_MS) ask(appId) else checking = null
     }
 
     private fun ask(appId: String) {

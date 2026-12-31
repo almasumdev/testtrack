@@ -81,17 +81,14 @@ private fun NavHostController.showsApp(appId: String): Boolean =
 
 private fun NavHostController.homeOrNull() = runCatching { getBackStackEntry(Routes.HOME) }.getOrNull()
 
-/** The synced [app] on its seats at once, then the crews are read again. */
+/** The synced [app]'s icon on its seats at once. A new name is the server's to give, as a finished crew keeps the old one. */
 private fun CrewViewModel.land(
     context: Context,
     app: ApiApp,
 ) {
     showCrews(
         served.map { crew ->
-            crew.copy(
-                seats = crew.seats.map { if (it.packageName == app.packageName) it.copy(appName = app.name, icon = app.icon) else it },
-                apps = crew.apps.map { if (it.packageName == app.packageName) it.copy(label = app.name) else it },
-            )
+            crew.copy(seats = crew.seats.map { if (it.packageName == app.packageName) it.copy(icon = app.icon) else it })
         },
     )
     load(context)

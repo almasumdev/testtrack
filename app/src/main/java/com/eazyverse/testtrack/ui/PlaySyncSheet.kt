@@ -149,11 +149,12 @@ internal fun PlaySyncSheet(
                 .softEdges(scroll)
                 .verticalScroll(scroll),
         ) {
+            Spacer(Modifier.height(6.dp))
             sheet.changes.forEach { change ->
                 ChangeRow(app, change, change.field in sheet.ticked, enabled = !sheet.saving && !over) { onToggle(change.field) }
             }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(6.dp))
         val problem = sheet.problem
         if (problem != null || sheet.renewed) {
             val t = Tt.colors
@@ -203,7 +204,9 @@ private fun ChangeRow(
                 .fillMaxWidth()
                 // The ripple is the box's own round; the whole row takes the tap.
                 .toggleable(ticked, source, indication = null, enabled = enabled, role = Role.Checkbox) { onToggle() }
-                .padding(top = 8.dp, bottom = if (folds) 0.dp else 8.dp),
+                // 16 from one field to the next. Nearly all of it under the words, as much as the
+                // fold's own touch room leaves under its words, so the gap is the same there.
+                .padding(top = 2.dp, bottom = if (folds) 0.dp else 14.dp),
         ) {
             TickBox(ticked, label, source)
             Spacer(Modifier.width(BoxGap))
@@ -221,7 +224,7 @@ private fun ChangeRow(
             InlineAction(
                 tr(if (all) R.string.apps_reports_show_less else R.string.sync_show_all),
                 // Its own padding comes off at the start, so its words line up with the text.
-                Modifier.padding(start = BoxSize + BoxGap, bottom = 5.dp).offset(x = (-8).dp),
+                Modifier.padding(start = BoxSize + BoxGap).offset(x = (-8).dp),
             ) { all = !all }
         }
     }
