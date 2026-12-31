@@ -387,7 +387,7 @@ Our groups:
 1. Announcements: news from the TestTrack team.
 2. Help: questions about the app.
 3. Developers' chat: closed testing and Play Console talk.
-4. বাংলা আড্ডা: the same talk in Bangla.
+4. বাংলা কমিউনিটি: the same talk in Bangla.
 
 Rules:
 ${RULES_EN}
@@ -437,9 +437,9 @@ Developers' chat-এ স্বাগতম।
 2. closed testing বা Play Console নিয়ে যেকোনো প্রশ্ন করুন।
 3. টেস্টার দরকার? TestTrack খুলে crew-তে সিট নিন।
 4. অ্যাপে সমস্যা? Help-এ লিখুন।` },
-  bn_name: { l: 'Group name', max: 100, t: 'TestTrack: বাংলা আড্ডা' },
-  bn_desc: { l: 'Description', max: 2048, t: 'closed testing, Play Console আর অ্যাপ বানানো নিয়ে বাংলায় আড্ডা।' },
-  bn_pin: { l: 'Welcome message, pin it', t: `বাংলা আড্ডায় স্বাগতম।
+  bn_name: { l: 'Group name', max: 100, t: 'TestTrack: বাংলা কমিউনিটি' },
+  bn_desc: { l: 'Description', max: 2048, t: 'closed testing, Play Console আর অ্যাপ বানানো নিয়ে বাংলায় কথা বলুন।' },
+  bn_pin: { l: 'Welcome message, pin it', t: `বাংলা কমিউনিটিতে স্বাগতম।
 
 1. কী বানাচ্ছেন, জানান।
 2. closed testing বা Play Console-এ কোথায় আটকে আছেন, লিখুন।
@@ -453,7 +453,7 @@ Our rooms:
 1. Announcements: posts in this group, from the TestTrack team.
 2. Help: questions about the app. A Messenger chat.
 3. Developers' chat: closed testing and Play Console talk. A Messenger chat.
-4. বাংলা আড্ডা: the same talk in Bangla. A Messenger chat.
+4. বাংলা কমিউনিটি: the same talk in Bangla. A Messenger chat.
 
 The links to the three chats are in the pinned post.
 
@@ -476,8 +476,8 @@ ${RULES_BN}` },
 2. Developers' chat: closed testing, Play Console and building Android apps.
 [Paste the Developers' chat link]
 
-3. বাংলা আড্ডা: closed testing, Play Console আর অ্যাপ বানানো নিয়ে বাংলায় আড্ডা।
-[Paste the বাংলা আড্ডা link]
+3. বাংলা কমিউনিটি: closed testing, Play Console আর অ্যাপ বানানো নিয়ে বাংলায় কথা বলুন।
+[Paste the বাংলা কমিউনিটি link]
 
 লিংকে ট্যাপ করে চ্যাটে জয়েন করুন।` },
   r1t: { l: 'Rule 1, title', max: 50, t: 'Be kind' },
@@ -520,7 +520,7 @@ ${RULES_EN}
 
 ${RULES_BN}` },
   tgg_name: { l: 'Group name', max: 128, t: 'TestTrack' },
-  tgg_desc: { l: 'Group description', max: 255, t: `Help, Developers' chat and বাংলা আড্ডা. Pick a topic and write there.
+  tgg_desc: { l: 'Group description', max: 255, t: `Help, Developers' chat and বাংলা কমিউনিটি. Pick a topic and write there.
 
 যেকোনো একটা topic বেছে নিয়ে সেখানে লিখুন।
 
@@ -528,7 +528,7 @@ News and rules: t.me/testtrackfree
 All our places: eazyverse.com/testtrack/community` },
   tp_help: { l: 'Topic name', max: 128, t: 'Help' },
   tp_chat: { l: 'Topic name', max: 128, t: "Developers' chat" },
-  tp_bn: { l: 'Topic name', max: 128, t: 'বাংলা আড্ডা' },
+  tp_bn: { l: 'Topic name', max: 128, t: 'বাংলা কমিউনিটি' },
 
   mon: { l: 'Monday: news', t: `This week in TestTrack
 
@@ -606,7 +606,7 @@ const ROOMS = [
   ['testtrack', 'Announcements', 'Only you post here.', ['TestTrack', 'Announcements group'], ['TestTrack: Announcements', 'Channel'], ['TestTrack: 12\u00a0Testers for\u00a014\u00a0Days', 'Posts in the group']],
   ['help', 'Help', 'Questions about the app.', ['TestTrack: Help', 'Group'], ['Help', 'Topic'], ['TestTrack: Help', 'Messenger chat']],
   ['chat', "Developers' chat", 'Closed testing and Play Console.', ["TestTrack: Developers' chat", 'Group'], ["Developers' chat", 'Topic'], ["TestTrack: Developers' chat", 'Messenger chat']],
-  ['bangla', 'বাংলা আড্ডা', 'The same talk in Bangla.', ['TestTrack: বাংলা আড্ডা', 'Group'], ['বাংলা আড্ডা', 'Topic'], ['TestTrack: বাংলা আড্ডা', 'Messenger chat']],
+  ['bangla', 'বাংলা কমিউনিটি', 'The same talk in Bangla.', ['TestTrack: বাংলা কমিউনিটি', 'Group'], ['বাংলা কমিউনিটি', 'Topic'], ['TestTrack: বাংলা কমিউনিটি', 'Messenger chat']],
 ];
 const PL = [['wa', 'WhatsApp', 'One community'], ['tg', 'Telegram', 'One channel, one group'], ['fb', 'Facebook', 'One group, three chats']];
 document.getElementById('fam').innerHTML = '<div class="rm h"></div>' + PL.map(([b, n, s]) => `<div class="pc h"><div>${brand(b, 34)}<div><b>${n}</b><span>${s}</span></div></div></div>`).join('') +
@@ -615,7 +615,7 @@ document.getElementById('also').innerHTML = `${brand('gh', 26)}<span>GitHub is o
 
 /* pictures */
 const dl = (f, w) => `<a class="btn" href="pictures/${f}.png" download>Save ${w}</a>`;
-const pictures = `<div class="pics">${[['testtrack', 'TestTrack', 'All announcements, the Telegram group and the bot'], ['help', 'Help', 'WhatsApp and Messenger'], ['chat', 'Chat', 'WhatsApp and Messenger'], ['bangla', 'বাংলা আড্ডা', 'WhatsApp and Messenger']].map(([f, n, w]) => `<div class="pic"><img src="${pic(f)}" alt="${n} picture"><h3>${n}</h3><p>${w}</p>${dl(f, 'picture')}</div>`).join('')}</div>
+const pictures = `<div class="pics">${[['testtrack', 'TestTrack', 'All announcements, the Telegram group and the bot'], ['help', 'Help', 'WhatsApp and Messenger'], ['chat', 'Chat', 'WhatsApp and Messenger'], ['bangla', 'বাংলা কমিউনিটি', 'WhatsApp and Messenger']].map(([f, n, w]) => `<div class="pic"><img src="${pic(f)}" alt="${n} picture"><h3>${n}</h3><p>${w}</p>${dl(f, 'picture')}</div>`).join('')}</div>
 <div class="cov"><img src="pictures/facebook-cover.png" alt="Cover: 12 testers for 14 days"><div><h3>Facebook cover</h3><p>The words stay inside the picture on a phone and on a computer.</p>${dl('facebook-cover', 'cover')}</div></div>`;
 
 /* WhatsApp */
@@ -625,26 +625,26 @@ const bub = (w, t, time = '9:41') => `<div class="bub"><div class="w">${w}</div>
 const inp = `<div class="inp wabg"><span>Message</span><i>${ic('mic', 19)}</i></div>`;
 const li = (img, n, s) => `<div class="li"><img class="av" style="width:44px;height:44px" src="${pic(img)}" alt=""><div class="n"><b>${n}</b><small>${s}</small></div></div>`;
 const wa = `<div class="grid"><div class="strip">
-${fr('The community', 'What people see when they join', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big" style="padding-top:0"><img class="sq" src="${pic('testtrack')}" alt=""><b>TestTrack</b><small>Community, 4 groups</small></div><div class="gapb"></div><div class="li"><span class="meg">${ic('meg', 22)}</span><div class="n"><b>Announcements</b><small>Welcome to the TestTrack community.</small></div></div><div class="lab">Groups</div>${li('help', 'TestTrack: Help', 'Welcome to Help.')}${li('chat', "TestTrack: Developers' chat", "Welcome to the Developers' chat.")}${li('bangla', 'TestTrack: বাংলা আড্ডা', 'বাংলা আড্ডায় স্বাগতম।')}`)))}
+${fr('The community', 'What people see when they join', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big" style="padding-top:0"><img class="sq" src="${pic('testtrack')}" alt=""><b>TestTrack</b><small>Community, 4 groups</small></div><div class="gapb"></div><div class="li"><span class="meg">${ic('meg', 22)}</span><div class="n"><b>Announcements</b><small>Welcome to the TestTrack community.</small></div></div><div class="lab">Groups</div>${li('help', 'TestTrack: Help', 'Welcome to Help.')}${li('chat', "TestTrack: Developers' chat", "Welcome to the Developers' chat.")}${li('bangla', 'TestTrack: বাংলা কমিউনিটি', 'বাংলা কমিউনিটিতে স্বাগতম।')}`)))}
 ${fr('Its description', 'English first, Bangla under it', phone(`<div class="bar">${ic('back')}<div class="n"><b>Community info</b></div></div>` + scr(`<div class="big"><img class="sq" src="${pic('testtrack')}" alt=""><b>TestTrack</b><small>Community, 4 groups</small></div><div class="gapb"></div><div class="pad">${tx(T.wa_desc.t)}</div>`)))}
 ${fr('Announcements', 'Only you post here', phone(waHead('testtrack', 'TestTrack', 'Announcements', 1) + scr(`<div class="chat">${bub('TestTrack team', T.first.t)}</div>`, 'wabg') + '<div class="foot">Only community admins can send messages</div>'))}
 ${fr('Help', 'Questions about the app', phone(waHead('help', 'TestTrack: Help', 'TestTrack') + pinb('Welcome to Help. Ask here when something in TestTrack does not work.') + scr(`<div class="chat">${bub('TestTrack team', T.help_pin.t)}${bub('A member', 'I opened every app, but my crew page still says 3 are left tonight.', '9:52')}${bub('Helper', 'Please send a screenshot of the crew page and your app version.', '9:55')}</div>`, 'wabg') + inp))}
 ${fr("Developers' chat", 'Closed testing and Play Console', phone(waHead('chat', "TestTrack: Developers' chat", 'TestTrack') + pinb("Welcome to the Developers' chat.") + scr(`<div class="chat">${bub('TestTrack team', T.chat_pin.t)}</div>`, 'wabg') + inp))}
-${fr('বাংলা আড্ডা', 'Bangla only', phone(waHead('bangla', 'TestTrack: বাংলা আড্ডা', 'TestTrack') + pinb('বাংলা আড্ডায় স্বাগতম।') + scr(`<div class="chat">${bub('TestTrack team', T.bn_pin.t)}${bub('TestTrack team', 'এই সপ্তাহে কী বানাচ্ছেন, আর কোথায় আটকে আছেন?', '9:58')}</div>`, 'wabg') + inp))}
-</div>${pan(ph('testtrack', 'Community') + cp('wa_name') + cp('wa_desc') + cp('first') + ph('help', 'Help') + cp('help_name') + cp('help_desc') + cp('help_pin') + ph('chat', "Developers' chat") + cp('chat_name') + cp('chat_desc') + cp('chat_pin') + ph('bangla', 'বাংলা আড্ডা') + cp('bn_name') + cp('bn_desc') + cp('bn_pin'))}</div>`;
+${fr('বাংলা কমিউনিটি', 'Bangla only', phone(waHead('bangla', 'TestTrack: বাংলা কমিউনিটি', 'TestTrack') + pinb('বাংলা কমিউনিটিতে স্বাগতম।') + scr(`<div class="chat">${bub('TestTrack team', T.bn_pin.t)}${bub('TestTrack team', 'এই সপ্তাহে কী বানাচ্ছেন, আর কোথায় আটকে আছেন?', '9:58')}</div>`, 'wabg') + inp))}
+</div>${pan(ph('testtrack', 'Community') + cp('wa_name') + cp('wa_desc') + cp('first') + ph('help', 'Help') + cp('help_name') + cp('help_desc') + cp('help_pin') + ph('chat', "Developers' chat") + cp('chat_name') + cp('chat_desc') + cp('chat_pin') + ph('bangla', 'বাংলা কমিউনিটি') + cp('bn_name') + cp('bn_desc') + cp('bn_pin'))}</div>`;
 
 /* Facebook */
 const evwho = s => `<div class="who"><img class="av" src="${EV}" alt=""><div><b>EazyVerse</b><small>${s}</small></div></div>`;
-const FC = [['help', 'help_name', 'Questions about the TestTrack app.'], ['chat', 'chat_name', 'Closed testing, Play Console and building Android apps.'], ['bangla', 'bn_name', 'closed testing আর Play Console নিয়ে বাংলায় আড্ডা।']];
+const FC = [['help', 'help_name', 'Questions about the TestTrack app.'], ['chat', 'chat_name', 'Closed testing, Play Console and building Android apps.'], ['bangla', 'bn_name', 'closed testing আর Play Console নিয়ে বাংলায় কথা বলুন।']];
 const fbChats = `<div class="tx">Our three chats on Messenger</div>${FC.map(([k, n, s]) => `<div class="jn"><img class="av" src="${pic(k)}" alt=""><div><b>${T[n].t}</b><small>${s}</small><span class="lnk">The chat link</span></div></div>`).join('')}<div class="tx">লিংকে ট্যাপ করে চ্যাটে জয়েন করুন।</div>`;
 const fb = `<div class="grid">
 ${fr('The group', 'Cover, name and the pinned post', `<div class="web"><div class="url"><span>facebook.com</span></div>${scr(`<div class="top"><img class="cover" src="pictures/facebook-cover.png" alt=""><div class="fbh"><h4>${T.fb_name.t}</h4><div class="m">${ic('lock', 14)}Private group, by <b>EazyVerse</b></div><div class="fbb"><span class="p">Join group</span><span>Share</span></div><div class="tabs"><span>About</span><span class="on">Discussion</span><span>People</span><span>Files</span></div></div></div><div class="cols"><div class="posts"><div class="card">${evwho(`${ic('pin', 13)} Pinned post`)}${fbChats}</div><div class="card">${evwho(`${ic('pin', 13)} Pinned post`)}${tx(T.guide.t)}</div></div><div class="card" style="align-self:start"><h5>About this group</h5>${tx(T.fb_desc.t)}</div></div>`, 'fb')}</div>`, 'wide tall')}
 <div class="strip">
 ${fr('Joining', 'Three questions, then you approve', phone(`<div class="bar">${ic('back')}<div class="n"><b>Answer questions</b></div></div>` + scr(`${['q1', 'q2', 'q3'].map(q => `<div class="fq">${tx(T[q].t)}<div>Write your answer</div></div>`).join('')}<div class="blue">Submit</div>`)))}
 ${fr('Six rules', 'The same six as everywhere', phone(`<div class="bar">${ic('back')}<div class="n"><b>Group rules</b></div></div>` + scr([1, 2, 3, 4, 5, 6].map(n => `<div class="rl"><b>${n}</b><b>${T[`r${n}t`].t}</b>${tx(T[`r${n}d`].t)}</div>`).join(''))))}
-${fr('The three chats', 'How they look in Messenger', phone(`<div class="bar"><div class="n" style="padding-left:6px"><b style="font-size:22px">Chats</b></div></div><div class="sfind">Search</div>` + scr(`${li('help', T.help_name.t, 'Welcome to Help. Ask here when something in TestTrack does not work.')}${li('chat', T.chat_name.t, "Welcome to the Developers' chat.")}${li('bangla', T.bn_name.t, 'বাংলা আড্ডায় স্বাগতম।')}`)))}
-${FC.map(([k, n], i) => fr(['Help', "Developers' chat", 'বাংলা আড্ডা'][i], 'Same welcome message as WhatsApp', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic(k)}" alt=""><div class="n"><b>${T[n].t}</b><small>Messenger</small></div></div>` + scr(`<div class="chat ms">${bub('TestTrack team', T[['help_pin', 'chat_pin', 'bn_pin'][i]].t)}</div>`) + `<div class="inp"><span style="background:#F0F0F0">Aa</span><i style="background:#0866FF">${ic('send', 18)}</i></div>`))).join('')}
-</div>${pan(ph('testtrack', 'Group') + cp('fb_name') + cp('fb_desc') + cp('fb_chats') + cp('guide') + cp('first') + ph('', 'Rules') + [1, 2, 3, 4, 5, 6].map(rule).join('') + ph('', 'Join questions') + cp('q1') + cp('q2') + cp('q3') + ph('help', 'Help chat') + cn('help_name') + cp('help_pin') + ph('chat', "Developers' chat") + cn('chat_name') + cp('chat_pin') + ph('bangla', 'বাংলা আড্ডা') + cn('bn_name') + cp('bn_pin'), 'all')}</div>`;
+${fr('The three chats', 'How they look in Messenger', phone(`<div class="bar"><div class="n" style="padding-left:6px"><b style="font-size:22px">Chats</b></div></div><div class="sfind">Search</div>` + scr(`${li('help', T.help_name.t, 'Welcome to Help. Ask here when something in TestTrack does not work.')}${li('chat', T.chat_name.t, "Welcome to the Developers' chat.")}${li('bangla', T.bn_name.t, 'বাংলা কমিউনিটিতে স্বাগতম।')}`)))}
+${FC.map(([k, n], i) => fr(['Help', "Developers' chat", 'বাংলা কমিউনিটি'][i], 'Same welcome message as WhatsApp', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic(k)}" alt=""><div class="n"><b>${T[n].t}</b><small>Messenger</small></div></div>` + scr(`<div class="chat ms">${bub('TestTrack team', T[['help_pin', 'chat_pin', 'bn_pin'][i]].t)}</div>`) + `<div class="inp"><span style="background:#F0F0F0">Aa</span><i style="background:#0866FF">${ic('send', 18)}</i></div>`))).join('')}
+</div>${pan(ph('testtrack', 'Group') + cp('fb_name') + cp('fb_desc') + cp('fb_chats') + cp('guide') + cp('first') + ph('', 'Rules') + [1, 2, 3, 4, 5, 6].map(rule).join('') + ph('', 'Join questions') + cp('q1') + cp('q2') + cp('q3') + ph('help', 'Help chat') + cn('help_name') + cp('help_pin') + ph('chat', "Developers' chat") + cn('chat_name') + cp('chat_pin') + ph('bangla', 'বাংলা কমিউনিটি') + cn('bn_name') + cp('bn_pin'), 'all')}</div>`;
 
 /* Telegram */
 const tgp = (t, s) => `<div class="pin"><span><b>${t}</b>${s}</span></div>`;
@@ -652,13 +652,13 @@ const tli = (k, n, s) => `<div class="li">${tpi(k)}<div class="n"><b>${n}</b><sm
 const tg = `<div class="grid"><div class="strip">
 ${fr('Announcements', 'The channel. Only you post', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('testtrack')}" alt=""><div class="n"><b>${T.tg_name.t}</b><small>64 subscribers</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Start here: how TestTrack works') + scr(`<div class="chat">${[T.guide.t, T.tg_rules.t, T.first.t].map(x => `<div class="bub"><div class="w">${T.tg_name.t}</div>${tx(x)}</div>`).join('')}</div>`, 'tgbg') + '<div class="foot" style="color:#2578C7;font-weight:600">Mute</div>', 'tg'))}
 ${fr('Channel page', 'Same address as before', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big"><img src="${pic('testtrack')}" alt=""><b>${T.tg_name.t}</b><small>64 subscribers</small></div><div class="gapb"></div><div class="pad"><span class="lnk">t.me/testtrackfree</span><br><small style="color:#5B6B74;font-size:13px">Link</small><br><br>${tx(T.tg_desc.t)}<small style="color:#5B6B74;font-size:13px">Description</small></div>`), 'tg'))}
-${fr('The group and its topics', 'Three topics, one for each room', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('testtrack')}" alt=""><div class="n"><b>${T.tgg_name.t}</b><small>16 members</small></div>${ic('dots')}</div>` + scr(`${tli('help', T.tp_help.t, 'Welcome to Help. Ask here when something in TestTrack does not work.')}${tli('chat', T.tp_chat.t, "Welcome to the Developers' chat.")}${tli('bangla', T.tp_bn.t, 'বাংলা আড্ডায় স্বাগতম।')}`), 'tg'))}
+${fr('The group and its topics', 'Three topics, one for each room', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('testtrack')}" alt=""><div class="n"><b>${T.tgg_name.t}</b><small>16 members</small></div>${ic('dots')}</div>` + scr(`${tli('help', T.tp_help.t, 'Welcome to Help. Ask here when something in TestTrack does not work.')}${tli('chat', T.tp_chat.t, "Welcome to the Developers' chat.")}${tli('bangla', T.tp_bn.t, 'বাংলা কমিউনিটিতে স্বাগতম।')}`), 'tg'))}
 ${fr('One topic open', 'Same welcome message as WhatsApp', phone(`<div class="bar">${ic('back')}${tpi('help', 38)}<div class="n"><b>${T.tp_help.t}</b><small>TestTrack</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Welcome to Help.') + scr(`<div class="chat">${bub('TestTrack team', T.help_pin.t)}</div>`, 'tgbg') + `<div class="inp"><span style="background:#F0F3F5">Message</span><i style="background:#3390EC">${ic('mic', 19)}</i></div>`, 'tg'))}
 </div>${pan(ph('testtrack', 'Channel') + cp('tg_name') + cp('tg_desc') + cp('guide') + cp('tg_rules') + cp('first') + ph('testtrack', 'Group') + cp('tgg_name') + cp('tgg_desc') + ph('help', 'Topic 1') + cp('tp_help') + cp('help_pin') + ph('chat', 'Topic 2') + cp('tp_chat') + cp('chat_pin') + ph('bangla', 'Topic 3') + cp('tp_bn') + cp('bn_pin'), 'all')}</div>`;
 
 /* app and web */
 const sr = (b, n, s, go = 'Join', soft) => `<div class="sr">${brand(b, 34)}<div class="n"><b>${n}</b><small>${s}</small></div><em class="${soft ? 's' : ''}">${go}</em></div>`;
-const site = `<div class="sh"><img src="${EVL}" alt="EazyVerse"><span>All apps</span></div><div class="sg"><div class="hd"><img src="${pic('testtrack')}" alt=""><h4>TestTrack community</h4><p>Android developers who test each other's apps. The rooms are the same everywhere, so pick the app you use most.</p><span class="get">${brand('play', 19)}Get the app</span></div><div>${sr('wa', 'WhatsApp', "Announcements, Help, Developers' chat and বাংলা আড্ডা")}${sr('tg', 'Telegram group', "Help, Developers' chat and বাংলা আড্ডা")}${sr('tg', 'Telegram channel', 'Announcements')}${sr('fb', 'Facebook group', "Announcements, with links to the three Messenger chats")}${sr('gh', 'GitHub', 'Read the code of the app', 'Open', 1)}</div></div>`;
+const site = `<div class="sh"><img src="${EVL}" alt="EazyVerse"><span>All apps</span></div><div class="sg"><div class="hd"><img src="${pic('testtrack')}" alt=""><h4>TestTrack community</h4><p>Android developers who test each other's apps. The rooms are the same everywhere, so pick the app you use most.</p><span class="get">${brand('play', 19)}Get the app</span></div><div>${sr('wa', 'WhatsApp', "Announcements, Help, Developers' chat and বাংলা কমিউনিটি")}${sr('tg', 'Telegram group', "Help, Developers' chat and বাংলা কমিউনিটি")}${sr('tg', 'Telegram channel', 'Announcements')}${sr('fb', 'Facebook group', "Announcements, with links to the three Messenger chats")}${sr('gh', 'GitHub', 'Read the code of the app', 'Open', 1)}</div></div>`;
 const about = th => phone(`<div class="pb"><span>${ic('back', 24)}</span>About</div>` + scr(`<div class="ab"><div class="mk"></div><div class="nm">TestTrack</div><div class="v">v2.8.8</div><div class="l">Open each other's apps for fourteen days to get through Play's closed testing, and trade real feedback for tix.</div><div class="q">Enjoying TestTrack?</div><div class="stars">${`<span>${ic('star', 32, 1.6)}</span>`.repeat(5)}</div><div class="q" style="margin-top:14px">Join the community</div><div class="c">Ask other members or read the code.</div><div class="tiles">${[['wa', 'WhatsApp'], ['tg', 'Telegram'], ['fb', 'Facebook'], ['gh', 'GitHub']].map(([b, n]) => `<div><i>${brand(b, 28)}</i>${n}</div>`).join('')}</div><div class="mkr"><i>${ic('user', 24)}</i><div><b>EazyVerse Studio</b><small>Mobile app developer</small></div></div><div class="pill">Start a project</div><div class="pill q2">eazyverse.com</div></div>`), `app ${th}`);
 const own = `<div class="grid">
 ${fr('The web page', 'The one address you share everywhere', `<div class="web"><div class="url"><span>eazyverse.com/testtrack/community</span></div>${scr(site, 'site')}</div>`, 'wide')}
@@ -692,7 +692,7 @@ ${sw('ms', 'Three Messenger chats', 'help chat bangla', [[A, 'Everyone in the ch
 const L3 = '<span class="aps" role="img" aria-label="Post in WhatsApp, Telegram and Facebook">' + ['wa', 'tg', 'fb'].map(b => brand(b, 28)).join('') + '</span>', L1 = `<span class="aps" role="img" aria-label="WhatsApp only">${brand('wa', 28)}</span>`;
 const week = `<table class="tb"><thead><tr><th></th>${ROOMS.map(([k, n]) => `<th scope="col"><img src="${pic(k)}" alt="">${n}</th>`).join('')}</tr></thead><tbody>
 ${[['Monday', 'What is new', [L3, '', '', '']], ['Wednesday', 'One tip', ['', '', L3, L3]], ['Friday', 'One question', ['', '', L3, L3]], ['Every day', 'Answer questions', ['', L3, L3, L3]], ['First of the month', 'Pin the welcome again', ['', L1, L1, L1]]].map(([d, w, c]) => `<tr><th scope="row">${d}<span>${w}</span></th>${c.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
-<p class="under">Write one text and paste it in every app you see. In বাংলা আড্ডা paste only the Bangla part. A WhatsApp pin lasts 30 days at most, so it needs a new one each month.</p>
+<p class="under">Write one text and paste it in every app you see. In বাংলা কমিউনিটি paste only the Bangla part. A WhatsApp pin lasts 30 days at most, so it needs a new one each month.</p>
 <div class="three">${cpw('mon')}${cpw('wed', 1)}${cpw('fri', 1)}</div>`;
 
 /* order */
@@ -702,10 +702,10 @@ const ST = [
   ['y', 'Turn on two-step login', 'WhatsApp, Telegram and Facebook.', ic('lock')],
   ['c', 'Build the web page', 'eazyverse.com/testtrack/community, with Telegram and GitHub on it.', ic('globe')],
   ['y', 'Make the WhatsApp community', 'Name, picture and description.', brand('wa')],
-  ['y', 'Add its three groups', "Help, Developers' chat and বাংলা আড্ডা.", brand('wa')],
+  ['y', 'Add its three groups', "Help, Developers' chat and বাংলা কমিউনিটি.", brand('wa')],
   ['y', 'Change the Telegram channel and bot', 'New picture on both. New channel name and description. If the channel has a "Discussion" group, unlink it, or Topics will not turn on.', brand('tg')],
   ['y', 'Turn on "Topics" in the Telegram group', 'Group settings, then "Topics". New name, picture and description too.', brand('tg')],
-  ['y', 'Make its three topics', 'Pick a red icon for Help, green for Developers\' chat, blue for বাংলা আড্ডা. The color cannot change later. Hide the topic called General.', tpi('help', 34)],
+  ['y', 'Make its three topics', 'Pick a red icon for Help, green for Developers\' chat, blue for বাংলা কমিউনিটি. The color cannot change later. Hide the topic called General.', tpi('help', 34)],
   ['y', 'Make the Facebook group from the EazyVerse page', 'Cover, description, six rules, three questions.', brand('fb')],
   ['y', 'Make three Messenger chats', 'Add two people you know to start each one. Set name and picture, then turn on "Invitation link".', MSG(24)],
   ['y', 'Pin the chats post in the Facebook group', 'Paste the three links into it.', ic('pin')],
