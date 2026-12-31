@@ -64,7 +64,7 @@ internal fun CrewRowSheet(
         onDismiss = onDismiss,
         subtitle = tr(R.string.run_sheet_by, seat.owner, crewShown(crewName)),
         skipHalf = true,
-        leading = { AppMark(seat.packageName, seat.appName, seat.icon, size = 44.dp) },
+        leading = { AppMark(seat.packageName, seat.appName, seat.icon, size = AppIconSize.Head) },
     ) { then ->
         Column(Modifier.fillMaxWidth().padding(bottom = 18.dp)) {
             Text(

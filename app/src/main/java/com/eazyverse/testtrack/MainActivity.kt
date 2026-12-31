@@ -62,6 +62,8 @@ import com.eazyverse.testtrack.viewmodel.CrewFeedbackUploads
 import com.eazyverse.testtrack.viewmodel.GroupMoveViewModel
 import com.eazyverse.testtrack.viewmodel.MembershipViewModel
 import com.eazyverse.testtrack.viewmodel.ThemeChoice
+import com.eazyverse.testtrack.viewmodel.TopCardViewModel
+import com.eazyverse.testtrack.viewmodel.forgetTopCards
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -73,6 +75,9 @@ class MainActivity : ComponentActivity() {
 
     /** The new testers group dialog, told when the app comes and goes so it knows an open from a return. */
     private val groupMove: GroupMoveViewModel by viewModels()
+
+    /** What the app brings by itself, one thing an open. */
+    private val topCards: TopCardViewModel by viewModels()
 
     /**
      * Play hands back an IntentSender rather than an Intent, so the update flow needs its own
@@ -118,6 +123,7 @@ class MainActivity : ComponentActivity() {
             Session.signOut()
             CrewFeedbackUploads.clear()
             VisitPictures.forget(this, deleted)
+            forgetTopCards(this, deleted, deleted = true)
         }
         // Changed to another Google account: signed out the same way, but the waiting pictures stay,
         // being the same member's. See [AccountMoved].
@@ -267,7 +273,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         AppUpdateService.registerInstallListener()
-        groupMove.appStarted()
+        if (groupMove.appStarted()) topCards.opened()
         // Every time the app comes forward, because the answer changes without us: a rollout
         // reaches this device, an admin raises the floor, a download finishes while we were away.
         lifecycleScope.launch { AppUpdateService.refresh() }
@@ -367,9 +373,11 @@ fun AppNav(
         scope.launch {
             // Before the session goes: the request needs it.
             PushRepo.forgetOnServer(app)
+            val left = Session.email
             AuthRepo.signOut()
             Session.signOut()
             CrewFeedbackUploads.clear()
+            forgetTopCards(app, left)
             // The pictures still waiting stay: they are that account's proof, and go when it signs back in.
             // Back to the app rather than out of it: there is something worth looking at signed out,
             // and a sign-in screen would be taking the app away as a punishment.

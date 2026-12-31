@@ -56,7 +56,10 @@
     <string name="srv_app_delete_in_crew">Elle attend dans une équipe. Retirez-la d\'abord.</string>
     <string name="srv_app_delete_open_request">Une demande de retours est ouverte. Fermez-la d\'abord.</string>
     <string name="srv_app_delete_had_feedback">Elle a reçu des retours : son historique reste.</string>
-    <string name="srv_app_move_not_visible">Play ne montre pas encore cette app au groupe %1$s. Ajoutez ce groupe aux testeurs de votre test fermé, déployez une version, puis revérifiez l\'app dans Mes apps. D\'ici là, votre app reste vérifiée.</string>
+    <string name="srv_app_move_not_visible">Play ne montre pas encore cette app au groupe %1$s. Ajoutez ce groupe aux testeurs de votre test fermé, déployez une version, puis touchez Vérifier. D\'ici là, votre app reste vérifiée.</string>
+    <string name="srv_app_sync_not_verified">Vérifiez d\'abord cette app. Vous pourrez ensuite la synchroniser avec Play.</string>
+    <string name="srv_app_sync_wait">Nous venons de consulter Play pour cette app. Attendez une minute, puis touchez à nouveau Synchroniser.</string>
+    <string name="srv_app_sync_again">Touchez à nouveau Synchroniser. Nous devons d\'abord consulter Play de nouveau.</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">Connectez-vous pour faire ça.</string>

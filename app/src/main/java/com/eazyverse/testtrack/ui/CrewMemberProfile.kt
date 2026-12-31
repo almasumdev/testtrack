@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -39,7 +40,6 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
-import com.eazyverse.testtrack.ui.theme.tabular
 
 /**
  * Who a tester is, from a tap on their face in the grid or on their tile: their face and name,
@@ -153,28 +153,14 @@ private fun ProfileApp(
             .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AppMark(member.packageName, member.appName, member.icon, size = 36.dp)
-        Spacer(Modifier.width(10.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                member.appName.isolated(),
-                style = AppNameStyle,
-                color = t.text,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (member.packageName.isNotBlank()) {
-                Text(
-                    member.packageName.isolated(),
-                    Modifier.padding(top = 2.dp),
-                    style =
-                        MaterialTheme.typography.labelSmall
-                            .tabular()
-                            .copy(fontSize = 11.5.sp, lineHeight = 15.sp),
-                    color = t.text4,
-                )
-            }
-        }
+        AppRow(
+            member.appName,
+            member.packageName,
+            member.icon,
+            note = AnnotatedString(member.packageName.isolated()).takeIf { member.packageName.isNotBlank() },
+            noteCuts = true,
+            framed = false,
+        )
     }
 }
 

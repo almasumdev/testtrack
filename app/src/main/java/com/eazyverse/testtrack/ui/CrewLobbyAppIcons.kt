@@ -5,8 +5,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
@@ -15,8 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.Smartphone
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
@@ -62,7 +58,6 @@ internal fun CrewLobbyAppIcons(crew: Crew) {
     CrewAppIconStrip(crew.size, said) { side ->
         places.forEachIndexed { index, place ->
             key(place.seat?.id ?: "place-$index") {
-                val shape = RoundedCornerShape(side * 0.3f)
                 val elevationTint =
                     when (place.state) {
                         SeatState.CHECKING -> Tone.WARN.ink()
@@ -70,18 +65,11 @@ internal fun CrewLobbyAppIcons(crew: Crew) {
                     }
                 Box(Modifier.size(side).crewIconElevation(elevationTint)) {
                     val seat = place.seat
-                    if (seat != null) {
-                        AppMark(seat.packageName, seat.appName, seat.icon, size = side, ownIcon = seat.mine)
-                    } else {
-                        Box(
-                            Modifier
-                                .size(side)
-                                .clip(shape)
-                                .background(Tt.colors.tile),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            if (place.state != null) Icon(Lucide.Smartphone, null, Modifier.size(side * 0.65f), tint = Tt.colors.text3)
-                        }
+                    when {
+                        seat != null -> AppMark(seat.packageName, seat.appName, seat.icon, size = side, ownIcon = seat.mine)
+                        // Taken, by an app this list has not told us of yet.
+                        place.state != null -> AppTile("", side)
+                        else -> FreeAppPlace(side)
                     }
                     if (seat?.mine == true) {
                         Box(

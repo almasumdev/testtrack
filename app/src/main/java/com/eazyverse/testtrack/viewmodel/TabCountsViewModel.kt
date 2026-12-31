@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.os.SystemClock
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -28,6 +29,10 @@ import kotlinx.coroutines.withContext
  */
 class TabCountsViewModel : ViewModel() {
     var actions by mutableStateOf<ApiActions?>(null)
+        private set
+
+    /** Counts our server's answers: one the same as the last does not change [actions]. */
+    var answers by mutableIntStateOf(0)
         private set
 
     /** Unread chat over this account's unmuted crews: a dot on Crew when it has nothing else to do. */
@@ -75,6 +80,7 @@ class TabCountsViewModel : ViewModel() {
                     val answer = Api.actions()
                     if (mine == asks) {
                         actions = answer
+                        answers++
                         answeredAt = SystemClock.elapsedRealtime()
                     }
                 } catch (e: CancellationException) {

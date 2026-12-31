@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The card at the top of the lists, the community dialog and the volunteer row. Keys start with card_.
+
+     A "crew" is a group of members who open each other's apps every night for two weeks. A volunteer
+     opens a running crew's apps without an app of their own there. "tix" is the app's own credit and
+     stays "tix". -->
+<resources>
+    <!-- Card title. %1$d is what one night pays. -->
+    <string name="card_volunteer_title">Earn %1$d tix a night</string>
+    <!-- Under it. %1$s is the crew's name, such as "Crew 19", %2$d the nights left to volunteer in. -->
+    <plurals name="card_volunteer_line">
+        <item quantity="one">%1$s, %2$d night left</item>
+        <item quantity="other">%1$s, %2$d nights left</item>
+    </plurals>
+    <!-- The same when the crew needs more than one volunteer: %3$d is how many. -->
+    <plurals name="card_volunteer_line_places">
+        <item quantity="one">%1$s needs %3$d, %2$d night left</item>
+        <item quantity="other">%1$s needs %3$d, %2$d nights left</item>
+    </plurals>
+    <!-- Button: opens the list where the crew is. -->
+    <string name="card_volunteer_see">See the crew</string>
+
+    <!-- A row where tix are short, and the line under it. -->
+    <string name="card_volunteer_row">Earn tix as a volunteer</string>
+    <string name="card_volunteer_row_note">Open a crew\'s apps, %1$d tix a night</string>
+
+    <!-- Opens the rest of a long notice. -->
+    <string name="card_notice_more">Show more</string>
+
+    <!-- Our groups on WhatsApp, Facebook and Telegram: the title of the card and of the dialog. -->
+    <string name="card_community_title">Join our community</string>
+    <string name="card_community_body">Get help, hear the news and meet other developers.</string>
+    <!-- Button on the card: opens the dialog. -->
+    <string name="card_community_join">Join</string>
+</resources>

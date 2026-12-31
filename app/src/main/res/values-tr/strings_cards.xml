@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="card_volunteer_title">Her gün %1$d tix kazan</string>
+    <plurals name="card_volunteer_line">
+        <item quantity="one">%1$s, %2$d gün kaldı</item>
+        <item quantity="other">%1$s, %2$d gün kaldı</item>
+    </plurals>
+    <plurals name="card_volunteer_line_places">
+        <item quantity="one">%1$s için %3$d kişi lazım, %2$d gün kaldı</item>
+        <item quantity="other">%1$s için %3$d kişi lazım, %2$d gün kaldı</item>
+    </plurals>
+    <string name="card_volunteer_see">Ekibi gör</string>
+    <string name="card_volunteer_row">Gönüllü olarak tix kazan</string>
+    <string name="card_volunteer_row_note">Bir ekibin uygulamalarını aç, her gün %1$d tix kazan</string>
+    <string name="card_notice_more">Devamını gör</string>
+    <string name="card_community_title">Topluluğumuza katıl</string>
+    <string name="card_community_body">Yardım al, haberleri takip et, diğer geliştiricilerle tanış.</string>
+    <string name="card_community_join">Katıl</string>
+</resources>

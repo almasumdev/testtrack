@@ -118,7 +118,7 @@ internal fun CrewLobbyRowLoading(places: Int = CrewRules.SEATS) {
         }
         Spacer(Modifier.height(14.dp))
         CrewAppIconStrip(places) { side ->
-            repeat(places) { Skeleton(width = side, height = side, corner = side * 0.3f) }
+            repeat(places) { Skeleton(width = side, height = side, corner = appIconCorner(side)) }
         }
         Spacer(Modifier.height(9.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

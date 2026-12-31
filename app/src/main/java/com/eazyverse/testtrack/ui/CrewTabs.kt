@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.CardPlace
 import com.eazyverse.testtrack.domain.tr
 
 /*
@@ -69,18 +71,28 @@ fun CrewRunTab(
         return
     }
     if (runs.isEmpty() && privates.tests.isEmpty()) {
-        RobotState(
-            Prop.Kite,
-            tr(R.string.seat_run_none_title),
-            tr(R.string.seat_run_none_line),
-        )
+        // Nothing to do tonight: a running crew that needs a volunteer is something to do.
+        val offer = rememberVolunteerOffer()
+        UnderTopCard(CardPlace.CREW) {
+            RobotState(
+                Prop.Kite,
+                tr(R.string.seat_run_none_title),
+                tr(R.string.seat_run_none_line),
+                footer = offer?.let { { VolunteerRow(it) } },
+                footerGap = 22.dp,
+            )
+        }
         return
     }
 
+    val list = rememberLazyListState()
+    val card = rememberTopCard(CardPlace.CREW, list)
     LazyColumn(
         Modifier.fillMaxSize(),
+        state = list,
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
     ) {
+        topCard(card)
         if (runs.isNotEmpty()) {
             item("hero") {
                 Box(Modifier.padding(horizontal = Gutter)) {
@@ -134,18 +146,24 @@ fun CrewLobbyTab(
         return
     }
     if (lobbies.isEmpty()) {
-        RobotState(
-            Prop.Blocks,
-            tr(R.string.seat_lobby_none_title),
-            tr(R.string.seat_lobby_none_line),
-        )
+        UnderTopCard(CardPlace.CREW) {
+            RobotState(
+                Prop.Blocks,
+                tr(R.string.seat_lobby_none_title),
+                tr(R.string.seat_lobby_none_line),
+            )
+        }
         return
     }
 
+    val list = rememberLazyListState()
+    val card = rememberTopCard(CardPlace.CREW, list)
     LazyColumn(
         Modifier.fillMaxSize(),
+        state = list,
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
     ) {
+        topCard(card)
         itemsIndexed(lobbies, key = { _, crew -> crew.id }) { index, crew ->
             // Fades in, fades out and glides to its new place when the list changes.
             Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = if (index > 0) 10.dp else 0.dp)) {
@@ -192,7 +210,7 @@ fun CrewRecordTab(
         return
     }
     if (records == null && vm.records.failed) {
-        RobotOffline(tr(R.string.seat_record_not_loaded), onRetry = { vm.load(context) })
+        UnderTopCard(CardPlace.CREW) { RobotOffline(tr(R.string.seat_record_not_loaded), onRetry = { vm.load(context) }) }
         return
     }
     if (vm.firstLoad || records == null) {
@@ -200,22 +218,28 @@ fun CrewRecordTab(
         return
     }
     if (records.isEmpty() && stints.isEmpty()) {
-        RobotState(
-            Prop.Calendar,
-            tr(R.string.seat_record_none_title),
-            tr(R.string.seat_record_none_line),
-            action = tr(R.string.seat_record_see_open),
-            onAction = { vm.showTab(CrewPhase.OPEN) },
-        )
+        UnderTopCard(CardPlace.CREW) {
+            RobotState(
+                Prop.Calendar,
+                tr(R.string.seat_record_none_title),
+                tr(R.string.seat_record_none_line),
+                action = tr(R.string.seat_record_see_open),
+                onAction = { vm.showTab(CrewPhase.OPEN) },
+            )
+        }
         return
     }
 
     // Only a crew still in the crew list can be opened; the others answer 403 now.
     val crews = vm.crews.filter { it.phase == CrewPhase.RECORD }.associateBy { it.id }
+    val list = rememberLazyListState()
+    val card = rememberTopCard(CardPlace.CREW, list)
     LazyColumn(
         Modifier.fillMaxSize(),
+        state = list,
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
     ) {
+        topCard(card)
         itemsIndexed(records, key = { _, record -> record.crewId }) { index, record ->
             RecordItem(record, crews[record.crewId], vm, if (index > 0) 8.dp else 0.dp, onOpenCrew, Modifier.animateItem())
         }

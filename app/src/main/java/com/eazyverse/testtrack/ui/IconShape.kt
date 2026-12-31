@@ -1,56 +1,64 @@
 package com.eazyverse.testtrack.ui
 
 import android.graphics.Bitmap
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.unit.Dp
-import androidx.core.graphics.drawable.toBitmap
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.RectF
 import coil.size.Size
 import coil.transform.Transformation
-import java.util.concurrent.ConcurrentHashMap
+import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.roundToInt
-import android.graphics.Color as AndroidColor
+import kotlin.math.sin
 
 /*
- * App icons come in two kinds. A full-square one (Play's usual 512 square, an adaptive icon drawn
- * unmasked) wants our rounded corner. One that is already round or shaped has transparent corners,
- * and clipping it again cuts into its own edge. So we look at the corners and clip only the square.
+ * Every app icon is drawn in one outline ([AppIconShape]), as Google Play draws them, so the picture
+ * inside it has to fill a square. Play's own already does. One that comes round, rounded or as loose
+ * artwork has clear corners, and is made square here first:
  *
- * Some shaped icons also sit inside a wide transparent border, so the artwork draws small next to
- * its neighbours. Those are cropped to their visible pixels and drawn to fill the slot.
+ *  - a plate of one colour (a disc, a rounded square) is cut to its edge and its colour is run out
+ *    to the corners, which is how the same icon looks on Play;
+ *  - anything else is set, a little smaller, on the quiet plate the icon is drawn over.
  */
 
 /** How far in from each edge the corner pixels are read, as a share of the width. */
 private const val CORNER_INSET = 0.03f
 
-/** A corner pixel this opaque or more counts as filled. */
+/** A pixel this opaque or more counts as filled. */
 private const val FILLED_ALPHA = 200
 
 /** A pixel more opaque than this is part of the artwork; fainter ones are shadow or fringe. */
 private const val VISIBLE_ALPHA = 24
 
-/** Margins up to this share of the size are left alone. */
+/** A plate's edge: past its shadow, so the shadow is cut away and never ends up inside the square. */
+private const val PLATE_ALPHA = 128
+
+/** Loose artwork with no more margin than this share of the size is drawn as it is. */
 private const val MARGIN_LIMIT = 0.04f
 
+/** The least of its own box a plate fills: a disc fills 0.79 of it, a rounded square more. */
+private const val PLATE_SHARE = 0.7f
+
+/** From here on only the corners are missing, so whatever colours the edge has can run out to them. */
+private const val NEARLY_SQUARE = 0.9f
+
+/** How alike the edge has to be, per channel, and how much of it, to be one colour. */
+private const val SAME_COLOR = 28
+private const val SAME_SHARE = 0.85f
+
+/** How many places round the edge are read, and how far inside it, past its soft rim. */
+private const val EDGE_POINTS = 32
+private const val EDGE_STEP = 0.03f
+
+/** Loose artwork keeps this share of the square, clear of the rounded corners. */
+private const val LOOSE_SHARE = 0.8f
+
 /** Network icons are decoded this big, so a cropped one still has pixels once scaled up. */
-private const val DECODE_SIZE = 320
+internal const val DECODE_SIZE = 320
 
 /**
- * True when all four corners are filled, so the icon is a full square and should be clipped.
- * The pixels are read through [alphaAt] (x, y) so this stays testable without a Bitmap.
+ * True when all four corners are filled, so the icon is a full square already. The pixels are read
+ * through [alphaAt] (x, y) so this stays testable without a Bitmap.
  */
 internal fun isFullSquare(
     width: Int,
@@ -73,21 +81,17 @@ internal data class CropBox(
     val bottom: Float,
 )
 
-/** What we know about one icon: whether it fills its square, and where to crop it (null for none). */
-internal data class IconFit(
-    val fullSquare: Boolean,
-    val crop: CropBox?,
-    val contour: IconContour? = null,
-)
-
 /**
- * The square around the visible pixels of an icon, or null when it needs no crop: nothing visible,
- * or no side has more than [MARGIN_LIMIT] of margin. The box takes the larger side of the content,
- * is centred on it and is kept inside the image. The pixels are read through [alphaAt] (x, y).
+ * The square around the pixels of an icon over [threshold], or null when it needs no crop: nothing
+ * there, or no side has more than [leave] of margin. The box takes the larger side of the
+ * content, is centred on it and is kept inside the image. The pixels are read through [alphaAt] (x, y).
  */
 internal fun cropBox(
     width: Int,
     height: Int,
+    threshold: Int = VISIBLE_ALPHA,
+    /** Margins up to this share of the size are left alone. */
+    leave: Float = MARGIN_LIMIT,
     alphaAt: (Int, Int) -> Int,
 ): CropBox? {
     if (width <= 0 || height <= 0) return null
@@ -97,7 +101,7 @@ internal fun cropBox(
     var maxY = -1
     for (y in 0 until height) {
         for (x in 0 until width) {
-            if (alphaAt(x, y) > VISIBLE_ALPHA) {
+            if (alphaAt(x, y) > threshold) {
                 if (x < minX) minX = x
                 if (x > maxX) maxX = x
                 if (y < minY) minY = y
@@ -113,13 +117,93 @@ internal fun cropBox(
             minY.toFloat() / height,
             (height - 1 - maxY).toFloat() / height,
         )
-    if (margin <= MARGIN_LIMIT) return null
+    if (margin <= leave) return null
     val limit = minOf(width, height)
     val side = minOf(maxOf(maxX - minX + 1, maxY - minY + 1), limit).toFloat()
-    if (side >= limit * (1f - MARGIN_LIMIT)) return null
+    if (side >= limit * (1f - leave)) return null
     val left = ((minX + maxX + 1) / 2f - side / 2f).coerceIn(0f, width - side)
     val top = ((minY + maxY + 1) / 2f - side / 2f).coerceIn(0f, height - side)
     return CropBox(left / width, top / height, (left + side) / width, (top + side) / height)
+}
+
+/**
+ * How one icon becomes a square: the part of it to draw ([crop], null for all of it), the share of
+ * the square it fills ([share]), and the colour run out behind it ([fill], null to leave it clear).
+ */
+internal data class ArtFit(
+    val crop: CropBox? = null,
+    val share: Float = 1f,
+    val fill: Int? = null,
+)
+
+private val Whole = CropBox(0f, 0f, 1f, 1f)
+
+/** Works out the [ArtFit] of an icon whose colours are read through [colorAt] (x, y), as ARGB. */
+internal fun artFit(
+    width: Int,
+    height: Int,
+    colorAt: (Int, Int) -> Int,
+): ArtFit {
+    val alphaAt = { x: Int, y: Int -> colorAt(x, y) ushr 24 }
+    if (isFullSquare(width, height, alphaAt)) return ArtFit()
+    val plate = cropBox(width, height, PLATE_ALPHA, leave = 0f, alphaAt)
+    val covered = covered(width, height, plate ?: Whole, alphaAt)
+    if (covered >= PLATE_SHARE) {
+        val (color, alike) = edgeColor(width, height, plate ?: Whole, colorAt)
+        if (color != null && (alike || covered >= NEARLY_SQUARE)) return ArtFit(plate, fill = color)
+    }
+    return ArtFit(cropBox(width, height, alphaAt = alphaAt), LOOSE_SHARE)
+}
+
+/** The share of [box] that is filled. */
+private fun covered(
+    width: Int,
+    height: Int,
+    box: CropBox,
+    alphaAt: (Int, Int) -> Int,
+): Float {
+    val xs = (box.left * width).toInt() until (box.right * width).roundToInt().coerceAtMost(width)
+    val ys = (box.top * height).toInt() until (box.bottom * height).roundToInt().coerceAtMost(height)
+    var filled = 0
+    for (y in ys) for (x in xs) if (alphaAt(x, y) > PLATE_ALPHA) filled++
+    return filled.toFloat() / (xs.count() * ys.count()).coerceAtLeast(1)
+}
+
+/**
+ * The colour just inside the edge of what [box] holds, read inwards from [EDGE_POINTS] places round
+ * it, and whether nearly all of them agree on it. Null when there is no edge to read.
+ */
+private fun edgeColor(
+    width: Int,
+    height: Int,
+    box: CropBox,
+    colorAt: (Int, Int) -> Int,
+): Pair<Int?, Boolean> {
+    val cx = (box.left + box.right) / 2f * width
+    val cy = (box.top + box.bottom) / 2f * height
+    val reach = maxOf(box.right - box.left, box.bottom - box.top) * maxOf(width, height)
+    val found = ArrayList<Int>(EDGE_POINTS)
+    repeat(EDGE_POINTS) { i ->
+        val angle = 2.0 * Math.PI * i / EDGE_POINTS
+        var r = reach * 0.71f
+
+        fun at(r: Float): Int? {
+            val x = (cx + cos(angle) * r).toInt()
+            val y = (cy + sin(angle) * r).toInt()
+            return if (x in 0 until width && y in 0 until height) colorAt(x, y) else null
+        }
+        while (r > 0f && (at(r)?.ushr(24) ?: 0) <= FILLED_ALPHA) r -= 1f
+        at(r - reach * EDGE_STEP)?.takeIf { it ushr 24 > FILLED_ALPHA }?.let { found += it }
+    }
+    if (found.isEmpty()) return null to false
+
+    fun middle(shift: Int) = found.map { (it ushr shift) and 0xFF }.sorted()[found.size / 2]
+    val color = (0xFF shl 24) or (middle(16) shl 16) or (middle(8) shl 8) or middle(0)
+    val alike =
+        found.count { seen ->
+            intArrayOf(16, 8, 0).all { abs(((seen ushr it) and 0xFF) - ((color ushr it) and 0xFF)) <= SAME_COLOR }
+        }
+    return color to (alike >= found.size * SAME_SHARE)
 }
 
 /** A copy of [bitmap] that pixels can be read from; null when a hardware bitmap cannot be copied. */
@@ -131,148 +215,41 @@ private fun readableCopy(bitmap: Bitmap): Bitmap? =
     }
 
 /**
- * Works out the corner check and the crop for [bitmap] with one read of its pixels. A full square
- * has nothing to crop. Unreadable pixels count as a square, which is the old behaviour.
+ * [bitmap] as a square ready for [AppIconShape], see the note at the top of this file. The same
+ * bitmap when it is one already, or when its pixels cannot be read. Slow: call it off the main thread.
  */
-internal fun iconFit(bitmap: Bitmap): IconFit {
-    val readable = readableCopy(bitmap) ?: return IconFit(true, null)
-    return try {
-        val w = readable.width
-        val h = readable.height
-        val pixels = IntArray(w * h)
-        readable.getPixels(pixels, 0, w, 0, 0, w, h)
-        val alphaAt = { x: Int, y: Int -> AndroidColor.alpha(pixels[y * w + x]) }
-        if (isFullSquare(w, h, alphaAt)) {
-            IconFit(true, null)
-        } else {
-            val crop = cropBox(w, h, alphaAt)
-            val x = crop?.let { (it.left * w).roundToInt().coerceIn(0, w - 1) } ?: 0
-            val y = crop?.let { (it.top * h).roundToInt().coerceIn(0, h - 1) } ?: 0
-            val cw = crop?.let { ((it.right - it.left) * w).roundToInt().coerceIn(1, w - x) } ?: w
-            val ch = crop?.let { ((it.bottom - it.top) * h).roundToInt().coerceIn(1, h - y) } ?: h
-            IconFit(false, crop, iconContour(cw, ch) { px, py -> alphaAt(x + px, y + py) })
-        }
-    } finally {
-        if (readable !== bitmap) readable.recycle()
-    }
-}
-
-/** [bitmap] cut down to [box]. */
-internal fun cropIcon(
-    bitmap: Bitmap,
-    box: CropBox,
-): Bitmap {
+internal fun squareArt(bitmap: Bitmap): Bitmap {
     val source = readableCopy(bitmap) ?: return bitmap
     val w = source.width
     val h = source.height
-    val x = (box.left * w).roundToInt().coerceIn(0, w - 1)
-    val y = (box.top * h).roundToInt().coerceIn(0, h - 1)
-    val cw = ((box.right - box.left) * w).roundToInt().coerceIn(1, w - x)
-    val ch = ((box.bottom - box.top) * h).roundToInt().coerceIn(1, h - y)
-    val cut = Bitmap.createBitmap(source, x, y, cw, ch)
+    val pixels = IntArray(w * h)
+    source.getPixels(pixels, 0, w, 0, 0, w, h)
+    val fit = artFit(w, h) { x, y -> pixels[y * w + x] }
+    if (fit == ArtFit()) return bitmap
+    val side = minOf(w, h)
+    val box = fit.crop ?: Whole
+    val out = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(out)
+    fit.fill?.let(canvas::drawColor)
+    val edge = side * (1f - fit.share) / 2f
+    val from =
+        android.graphics.Rect(
+            (box.left * w).roundToInt(),
+            (box.top * h).roundToInt(),
+            (box.right * w).roundToInt(),
+            (box.bottom * h).roundToInt(),
+        )
+    canvas.drawBitmap(source, from, RectF(edge, edge, side - edge, side - edge), Paint(Paint.FILTER_BITMAP_FLAG))
     if (source !== bitmap) source.recycle()
-    return cut
+    return out
 }
 
-/** What we already worked out per icon address, so a list does not redo it or flicker on scroll. */
-internal object IconShapes {
-    private val fits = ConcurrentHashMap<String, IconFit>()
-
-    /** Null until the icon has loaded once. */
-    fun fit(model: String): IconFit? = fits[model]
-
-    /** Null until the icon has loaded once. */
-    fun known(model: String): Boolean? = fits[model]?.fullSquare
-
-    fun remember(
-        model: String,
-        fit: IconFit,
-    ) {
-        fits[model] = fit
-    }
-
-    fun remember(
-        model: String,
-        isSquare: Boolean,
-    ) {
-        fits[model] = IconFit(isSquare, null)
-    }
-}
-
-/**
- * Looks at the icon as Coil decodes it: records the fit for [model] and hands back the bitmap
- * cropped to its artwork when it has a wide transparent border. The key is constant because the
- * request's own key already carries the address.
- */
-private class IconFitTransformation(
-    private val model: String,
-) : Transformation {
-    override val cacheKey: String = "icon-fit-2"
+/** Makes an icon square as Coil decodes it. The key is constant: the request's own carries the address. */
+internal object SquareArt : Transformation {
+    override val cacheKey: String = "icon-square-1"
 
     override suspend fun transform(
         input: Bitmap,
         size: Size,
-    ): Bitmap {
-        val fit = iconFit(input)
-        IconShapes.remember(model, fit)
-        val box = fit.crop ?: return input
-        return cropIcon(input, box)
-    }
-}
-
-/**
- * An icon fetched by address, rounded only when it is a full square, and cropped to its artwork
- * when it has a wide transparent border. Clipped until it is known, and from the first frame when
- * a known icon is shaped already. The loading and error tiles are the caller's and are always
- * drawn clipped by themselves.
- */
-@Composable
-internal fun ShapedIconImage(
-    model: String,
-    size: Dp,
-    loading: @Composable () -> Unit,
-    error: @Composable () -> Unit,
-    outline: Color = Color.Unspecified,
-) {
-    val context = LocalContext.current
-    var fit by remember(model) { mutableStateOf(IconShapes.fit(model)) }
-    var phase by remember(model) { mutableIntStateOf(0) }
-    // Hardware bitmaps cannot be read, so this request opts out of them.
-    val request =
-        remember(model) {
-            ImageRequest
-                .Builder(context)
-                .data(model)
-                .allowHardware(false)
-                .size(DECODE_SIZE)
-                .transformations(IconFitTransformation(model))
-                .build()
-        }
-    Box(Modifier.size(size).appIconOutline(outline, if (phase == 1) fit?.contour else null)) {
-        AsyncImage(
-            model = request,
-            contentDescription = null,
-            modifier =
-                Modifier.matchParentSize().then(
-                    if (fit?.fullSquare != false) Modifier.clip(RoundedCornerShape(size * 0.3f)) else Modifier,
-                ),
-            onLoading = { phase = 0 },
-            onError = { phase = 2 },
-            onSuccess = { state ->
-                val known = IconShapes.fit(model)
-                if (known != null) {
-                    fit = known
-                } else {
-                    runCatching { state.result.drawable.toBitmap() }.getOrNull()?.let { bitmap ->
-                        fit = iconFit(bitmap).also { IconShapes.remember(model, it) }
-                    }
-                }
-                phase = 1
-            },
-        )
-        when (phase) {
-            0 -> loading()
-            2 -> error()
-        }
-    }
+    ): Bitmap = squareArt(input)
 }

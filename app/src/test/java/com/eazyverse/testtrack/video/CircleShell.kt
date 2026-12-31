@@ -41,6 +41,7 @@ import com.eazyverse.testtrack.ui.LocalDockRoom
 import com.eazyverse.testtrack.ui.MainBar
 import com.eazyverse.testtrack.ui.MainTab
 import com.eazyverse.testtrack.ui.TopHud
+import com.eazyverse.testtrack.ui.snackFloor
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -92,6 +93,7 @@ internal fun TabShell(
             {},
             Modifier
                 .align(Alignment.BottomCenter)
+                .snackFloor()
                 .onSizeChanged { dock = with(density) { it.height.toDp() } - DockTop },
             alerts = alerts,
             counts = counts,

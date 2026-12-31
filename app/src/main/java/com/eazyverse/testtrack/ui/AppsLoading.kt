@@ -35,16 +35,10 @@ internal fun AppsLoading() {
             userScrollEnabled = false,
         ) {
             items(SKELETON_ROWS) { i ->
-                AppHeadSkeleton(
-                    Modifier
-                        .padding(horizontal = Gutter, vertical = 4.dp)
-                        .appTileFrame()
-                        .padding(AppTilePadding),
+                AppRowLoading(
+                    Modifier.padding(horizontal = Gutter, vertical = AppRowGap / 2),
                     name = RowNames[i % RowNames.size].dp,
-                    sub = RowLines[i % RowLines.size].dp,
-                    icon = AppTileIcon,
-                    nameHeight = 14.dp,
-                    gap = 8.dp,
+                    note = RowLines[i % RowLines.size].dp,
                 )
             }
         }
@@ -61,7 +55,7 @@ internal fun AppHeroLoading() {
             .semantics(mergeDescendants = true) { contentDescription = tr(R.string.apps_loading_one) },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Skeleton(width = 88.dp, height = 88.dp, corner = 26.dp)
+        Skeleton(width = AppHeroIcon, height = AppHeroIcon, corner = appIconCorner(AppHeroIcon))
         Spacer(Modifier.height(16.dp))
         Skeleton(width = 150.dp, height = 20.dp)
         Spacer(Modifier.height(8.dp))

@@ -66,7 +66,7 @@ internal fun CrewRunAppIcons(
                 // An app taken out takes the same single fade, so it stays legible under [quiet].
                 val faint = quiet || app.out || (!app.done && (app.reported || app.id !in owedIds))
                 Box(Modifier.size(side)) {
-                    Box(Modifier.alpha(if (faint) FAINT else 1f)) {
+                    Box(Modifier.alpha(if (faint) APP_DIM else 1f)) {
                         AppMark(app.packageName, app.label, seat?.icon.orEmpty(), size = side)
                     }
                     when {
@@ -105,7 +105,6 @@ private fun BoxScope.Corner(
     ) { Icon(icon, null, Modifier.size(MarkGlyph), tint = t.inkOn(fill)) }
 }
 
-private const val FAINT = 0.45f
 private val MarkSize = 9.dp
 private val MarkGlyph = 6.5.dp
 private val MarkRing = 1.5.dp
@@ -115,6 +114,6 @@ private val MarkPast = 3.dp
 @Composable
 internal fun CrewRunAppIconsLoading(apps: Int = CrewRules.NIGHTLY) {
     CrewAppIconStrip(apps) { side ->
-        repeat(apps) { Skeleton(width = side, height = side, corner = side * 0.3f) }
+        repeat(apps) { Skeleton(width = side, height = side, corner = appIconCorner(side)) }
     }
 }

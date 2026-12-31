@@ -14,7 +14,7 @@ class CommunityLinksTest {
 
     @Test
     fun `only links with an address are shown`() {
-        assertEquals(listOf("WhatsApp", "Telegram", "Facebook", "GitHub"), COMMUNITY.map { it.label })
+        assertEquals(listOf("WhatsApp", "Facebook", "Telegram", "GitHub"), COMMUNITY.map { it.label })
         assertTrue(COMMUNITY.none { it.url.isBlank() })
     }
 
@@ -23,8 +23,8 @@ class CommunityLinksTest {
         assertEquals(
             listOf(
                 "https://eazyverse.com/testtrack/community/whatsapp",
-                "https://eazyverse.com/testtrack/community/telegram",
                 "https://eazyverse.com/testtrack/community/facebook",
+                "https://eazyverse.com/testtrack/community/telegram",
                 "https://github.com/almasumdev/testtrack",
             ),
             COMMUNITY.map { it.url },

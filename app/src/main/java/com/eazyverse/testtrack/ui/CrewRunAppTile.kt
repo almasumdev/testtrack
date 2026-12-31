@@ -1,6 +1,5 @@
 package com.eazyverse.testtrack.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.*
@@ -30,7 +29,11 @@ internal data class CrewRunAppEntry(
     val kind: CrewRunAppKind,
 )
 
-/** One stable list, including optional apps and installed apps that left, with no repeated seats. */
+/**
+ * One list, including optional apps and installed apps that left, with no repeated seats: what still
+ * needs opening, then the optional ones, the ones reported, the ones done, and the ones that left.
+ * The page takes this order when it is entered and keeps it, see [KeptOrder].
+ */
 internal fun crewRunAppEntries(
     crew: Crew,
     installed: (String) -> Boolean,
@@ -39,7 +42,18 @@ internal fun crewRunAppEntries(
         crew.apps.map { CrewRunAppEntry(it, CrewRunAppKind.REQUIRED) } +
             crew.optional.map { CrewRunAppEntry(it, CrewRunAppKind.OPTIONAL) } +
             crew.left.filter { installed(it.packageName) }.map { CrewRunAppEntry(it, CrewRunAppKind.LEFT) }
-    ).distinctBy { it.app.id }
+    ).distinctBy { it.app.id }.sortedBy { it.place }
+
+/** Where an entry stands in the list; the crew's own order holds within each place. */
+private val CrewRunAppEntry.place: Int
+    get() =
+        when {
+            kind == CrewRunAppKind.LEFT -> 4
+            app.done -> 3
+            app.reported -> 2
+            kind == CrewRunAppKind.OPTIONAL -> 1
+            else -> 0
+        }
 
 /** Testing and feedback share one app tile; its header still opens the sign-in sheet. */
 @Composable
@@ -56,50 +70,36 @@ internal fun CrewRunAppTile(
 ) {
     val left = kind == CrewRunAppKind.LEFT
     val reports = !left && !app.reported && canReport
-    val largeText = LocalDensity.current.fontScale > 1.3f
     val status = crewRunAppState(app, seat, kind, actions, canReport)
     var screenshotChoice by remember(app.id) { mutableStateOf(false) }
     val feedbackLine = !volunteer && !app.feedbackSent && !app.reported && kind == CrewRunAppKind.REQUIRED && !status.feedbackAction
     // The feedback line's button keeps its 48dp touch target, which already leaves about 15dp under the
-    // words, so the card adds no bottom padding of its own there: the gap stays the tile's usual 14dp.
-    val padding = PaddingValues(start = 14.dp, top = 14.dp, end = 14.dp, bottom = if (feedbackLine) 0.dp else 14.dp)
+    // words, so the card adds no bottom padding of its own there: the gap stays about the tile's own.
+    val padding =
+        PaddingValues(start = AppRowPadding, top = AppRowPadding, end = AppRowPadding, bottom = if (feedbackLine) 0.dp else AppRowPadding)
     CrewCard(modifier = Modifier.testTag("crew-run-app-${app.id}"), padding = padding) {
-        AppHead(
-            app.packageName,
+        AppRow(
             app.label,
+            app.packageName,
             seat.icon,
-            live = null,
-            sub = app.packageName.isolated(),
-            modifier =
+            note = AnnotatedString(app.packageName.isolated()),
+            noteCuts = true,
+            end =
+                if (reports) {
+                    AppEnd.Own(moves = true) { ReportAction(app, seat, actions) }
+                } else {
+                    AppEnd.None
+                },
+            onClick =
                 if (left) {
-                    Modifier
-                } else {
-                    Modifier.clickable {
-                        onSheet(RowSheet(seat, if (app.done || app.reported) SheetKind.DONE else SheetKind.TONIGHT, app))
-                    }
-                },
-            trailing =
-                if (reports && !largeText) {
-                    {
-                        InlineAction(tr(R.string.run_action_report), leading = Lucide.Flag, enabled = !app.reported) {
-                            actions.onReport(seat)
-                        }
-                    }
-                } else {
                     null
+                } else {
+                    { onSheet(RowSheet(seat, if (app.done || app.reported) SheetKind.DONE else SheetKind.TONIGHT, app)) }
                 },
-            mark = 44.dp,
-            markTag = "crew-app-icon-${app.id}",
+            framed = false,
+            iconTag = "crew-app-icon-${app.id}",
             textTag = "crew-app-text-${app.id}",
         )
-        if (reports && largeText) {
-            InlineAction(
-                tr(R.string.run_action_report),
-                Modifier.align(Alignment.End),
-                leading = Lucide.Flag,
-                enabled = !app.reported,
-            ) { actions.onReport(seat) }
-        }
         Spacer(Modifier.height(10.dp))
         val band = if (status.does == RunAction.ADD_SCREENSHOT) status.copy(run = { screenshotChoice = true }) else status
         val busy = actions.busySeat == app.id || status.busy
@@ -125,6 +125,13 @@ internal fun CrewRunAppTile(
         CrewScreenshotChoice(app, actions) { screenshotChoice = false }
     }
 }
+
+@Composable
+private fun ReportAction(
+    app: CrewApp,
+    seat: CrewSeat,
+    actions: CrewActions,
+) = InlineAction(tr(R.string.run_action_report), leading = Lucide.Flag, enabled = !app.reported) { actions.onReport(seat) }
 
 @Composable
 private fun FeedbackAction(

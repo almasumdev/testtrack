@@ -176,7 +176,7 @@ class CrewUnifiedAppsFramesTest {
         control("app1", "Write").assertDoesNotExist()
         compose.onNodeWithContentDescription("Feedback sent for ${apps[1].label}", useUnmergedTree = true).assertDoesNotExist()
         control("app2", "Reported").assertDoesNotExist()
-        val iconSize = with(compose.density) { 44.dp.toPx() }
+        val iconSize = with(compose.density) { 52.dp.toPx() }
         apps.forEach { app ->
             compose.onNodeWithTag("crew-run-app-${app.id}").performScrollTo()
             val icon = compose.onNodeWithTag("crew-app-icon-${app.id}", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
@@ -184,7 +184,7 @@ class CrewUnifiedAppsFramesTest {
             assertEquals("Fixed icon height for ${app.id}", iconSize, icon.height, 1f)
             assertEquals(text.center.y, icon.center.y, 1f)
         }
-        compose.onNodeWithContentDescription("About Feedback overdue").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Feedback overdue").performScrollTo().performClick()
         frame.settle(300)
         compose.onNodeWithText("Give private feedback on Google Play before testing can count.").assertExists()
         frame.write("unifiedFeedbackCallout")
@@ -205,7 +205,7 @@ class CrewUnifiedAppsFramesTest {
         compose.onNodeWithText("Add a screenshot").assertDoesNotExist()
     }
 
-    @Test fun largeTextKeepsIconFixed() {
+    @Test fun largeTextGrowsTheIconOnlySoFar() {
         val app = apps[0]
         frame.show {
             Pushed {
@@ -218,7 +218,7 @@ class CrewUnifiedAppsFramesTest {
         frame.write("unifiedAppLargeText")
         val icon = compose.onNodeWithTag("crew-app-icon-${app.id}", true).fetchSemanticsNode().boundsInRoot
         val text = compose.onNodeWithTag("crew-app-text-${app.id}", true).fetchSemanticsNode().boundsInRoot
-        assertEquals(with(compose.density) { 44.dp.toPx() }, icon.height, 1f)
-        org.junit.Assert.assertTrue("Text grows for accessibility without enlarging the icon", text.height > icon.height)
+        assertEquals(with(compose.density) { 52.dp.toPx() } * 1.3f, icon.height, 1f)
+        org.junit.Assert.assertTrue("Text grows for accessibility past what the icon grows", text.height > icon.height)
     }
 }

@@ -71,7 +71,10 @@
     <string name="srv_app_delete_in_crew">ينتظر هذا التطبيق في مجموعة. اسحبه منها أولًا.</string>
     <string name="srv_app_delete_open_request">لهذا التطبيق طلب ملاحظات مفتوح. أغلقه أولًا.</string>
     <string name="srv_app_delete_had_feedback">وصلت ملاحظات على هذا التطبيق، لذلك يبقى سجله.</string>
-    <string name="srv_app_move_not_visible">لا يعرض Play هذا التطبيق لمجموعة %1$s بعد. أضف هذه المجموعة إلى مختبري مسار الاختبار المغلق واطرح إصدارًا، ثم تحقّق من التطبيق مرة أخرى في «تطبيقاتي». يبقى تطبيقك متحقَّقًا منه حتى ذلك الحين.</string>
+    <string name="srv_app_move_not_visible">لا يعرض Play هذا التطبيق لمجموعة %1$s بعد. أضف هذه المجموعة إلى مختبري مسار الاختبار المغلق واطرح إصدارًا، ثم اضغط على «تحقق الآن». يبقى تطبيقك متحقَّقًا منه حتى ذلك الحين.</string>
+    <string name="srv_app_sync_not_verified">تحقّق من هذا التطبيق أولًا. بعدها يمكنك مزامنته مع Play.</string>
+    <string name="srv_app_sync_wait">سألنا Play عن هذا التطبيق للتو. انتظر دقيقة، ثم اضغط على زر المزامنة مرة أخرى.</string>
+    <string name="srv_app_sync_again">اضغط على زر المزامنة مرة أخرى. نحتاج أولًا إلى فحص جديد على Play.</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">سجّل الدخول أولًا.</string>

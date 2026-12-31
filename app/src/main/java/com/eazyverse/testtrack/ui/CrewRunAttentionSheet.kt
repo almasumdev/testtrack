@@ -38,7 +38,7 @@ internal fun CrewRunAttentionSheet(
         LazyColumn(
             Modifier.weight(1f, fill = false).fillMaxWidth(),
             contentPadding = PaddingValues(bottom = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(AppRowGap),
         ) {
             if (attention.apps.isEmpty()) item { Text(tr(R.string.run_attention_ready)) }
             items(attention.apps, key = { it.id }) { app ->
@@ -48,15 +48,19 @@ internal fun CrewRunAttentionSheet(
                         ?: CrewSeat(app.id, app.label, app.owner, app.packageName, ownerKey = app.ownerKey)
                 val state = crewRunAppState(app, seat, CrewRunAppKind.REQUIRED, actions)
                 val act = { close { if (state.action != null) state.run() else crew?.let { onOpenCrew(it.id) } } }
-                HairlineRow(
-                    leading = { AppMark(app.packageName, app.label, seat.icon, size = 44.dp) },
-                    title = app.label,
+                AppRow(
+                    app.label,
+                    app.packageName,
+                    seat.icon,
                     note = AnnotatedString(state.text),
+                    end =
+                        AppEnd.Pill(
+                            state.action ?: tr(R.string.run_view_crew),
+                            busy = actions.busySeat == app.id || state.busy,
+                            onClick = act,
+                        ),
                     onClick = act,
-                    trailing = {
-                        val busy = actions.busySeat == app.id || state.busy
-                        RowPill(state.action ?: tr(R.string.run_view_crew), PillKind.SOFT, busy = busy, onClick = act)
-                    },
+                    opens = false,
                 )
             }
         }

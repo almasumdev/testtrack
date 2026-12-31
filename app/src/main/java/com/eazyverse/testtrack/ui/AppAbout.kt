@@ -117,9 +117,14 @@ internal fun AppDetailsSheet(
     onSave: (name: String, short: String, full: String, saved: () -> Unit) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var name by rememberSaveable(app.id) { mutableStateOf(app.name) }
-    var short by rememberSaveable(app.id) { mutableStateOf(app.shortDescription) }
-    var full by rememberSaveable(app.id) { mutableStateOf(app.fullDescription) }
+    // Only what was typed is kept here. An untouched field shows the app's own value, so it follows
+    // a sync with Play under the sheet, and a typed one stays as typed.
+    var typedName by rememberSaveable(app.id) { mutableStateOf<String?>(null) }
+    var typedShort by rememberSaveable(app.id) { mutableStateOf<String?>(null) }
+    var typedFull by rememberSaveable(app.id) { mutableStateOf<String?>(null) }
+    val name = typedName ?: app.name
+    val short = typedShort ?: app.shortDescription
+    val full = typedFull ?: app.fullDescription
     // A name from Play can be longer than one typed here; it is kept, not cut, until it is edited.
     val nameMax = maxOf(FeedRules.APP_NAME_MAX, app.name.length)
     val changed = name.trim() != app.name || short.trim() != app.shortDescription || full.trim() != app.fullDescription
@@ -128,7 +133,7 @@ internal fun AppDetailsSheet(
             Spacer(Modifier.height(6.dp))
             OutlinedField(
                 value = name,
-                onValueChange = { name = it.take(nameMax) },
+                onValueChange = { typedName = it.take(nameMax).unless(app.name) },
                 label = tr(R.string.apps_name),
                 maxLength = FeedRules.APP_NAME_MAX,
                 capitalization = KeyboardCapitalization.Words,
@@ -138,9 +143,9 @@ internal fun AppDetailsSheet(
             Spacer(Modifier.height(14.dp))
             AboutFields(
                 short = short,
-                onShort = { short = it.replace('\n', ' ').take(FeedRules.SHORT_DESC_MAX) },
+                onShort = { typedShort = it.replace('\n', ' ').take(FeedRules.SHORT_DESC_MAX).unless(app.shortDescription) },
                 full = full,
-                onFull = { full = it.take(FeedRules.FULL_DESC_MAX) },
+                onFull = { typedFull = it.take(FeedRules.FULL_DESC_MAX).unless(app.fullDescription) },
                 enabled = !busy,
             )
             error?.let {
@@ -155,3 +160,6 @@ internal fun AppDetailsSheet(
         Spacer(Modifier.height(16.dp))
     }
 }
+
+/** What was typed, or null when it is the app's own value again. */
+private fun String.unless(own: String): String? = takeIf { it != own }

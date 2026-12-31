@@ -93,9 +93,13 @@ Size a leading status icon to the primary text line and align it with that line.
 the small feedback icon sits beside the compact "Private feedback by night 7" line.
 Do not stretch a status icon to cover the title and subtitle together.
 
-Keep app artwork at its approved fixed size. Fit and align its title/ID block within the available
-space, allow up to two title lines and one ID line, and keep the title and ID tightly grouped.
-Do not enlarge app artwork to compensate for wrapping or add a blank line between the title and ID.
+Every app icon is `AppMark`, in the sizes of `AppIconSize` and the one outline `AppIconShape`. Never
+clip, round or tile an app icon by hand. A row's icon is 52dp and grows with the text up to 1.3
+times (`rowIconSize`), so its words stay no taller than it: a name on up to two lines over one line,
+with no blank line between them. Every app in a list is an `AppRow`, `AppRowLoading` while it loads,
+and what still needs doing comes first, what waits next, what is done after.
+The Run page and private tests take that order when the page is entered and keep it while it is open
+(`KeptOrder`), so no row moves while somebody is testing, and Open all goes down the list as shown.
 Standalone action icons and small status badges keep their approved component sizes.
 
 This is a review convention for app UI and previews, not a mechanically enforced check.

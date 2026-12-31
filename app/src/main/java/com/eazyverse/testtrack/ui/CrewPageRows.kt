@@ -35,16 +35,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.composables.icons.lucide.ChevronRight
-import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
- * The rows of a crew's page, all of one shape: icon, title, one short line, the action you do
- * often (or a chip saying where it stands), then a chevron. Tapping the pill does it; tapping the
+ * The rows of a crew's page, all of them an [AppRow]: icon, title, one short line, the action you
+ * do often (or a chip saying where it stands), then a chevron. Tapping the pill does it; tapping the
  * rest of the row opens that app's sheet, which holds what does not fit: its sign-in, and Report.
  * The line under the name says when the sheet has a sign-in, so nothing in it is a surprise.
  */
@@ -127,8 +124,7 @@ internal fun RowPill(
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = ink,
-                    textAlign = if (labelLines(1) > 1) TextAlign.Center else null,
-                    maxLines = labelLines(1),
+                    textAlign = TextAlign.Center,
                 )
                 if (trailing != null) {
                     Spacer(Modifier.width(4.dp))
@@ -163,7 +159,6 @@ private fun SmallPillContent(
             fontWeight = FontWeight.Bold,
             color = ink,
             textAlign = TextAlign.Center,
-            maxLines = 2,
         )
     }
 }
@@ -175,56 +170,6 @@ internal fun ownerLine(
     owner: String,
     vararg counts: Any,
 ): AnnotatedString = styled(line, owner, *counts, b = SpanStyle(color = Tt.colors.accentInk, fontWeight = FontWeight.SemiBold))
-
-/** One row of a crew's page. [trailing] is the pill or the chip; the chevron always follows. */
-@Composable
-internal fun CrewPageRow(
-    packageName: String,
-    title: String,
-    line: AnnotatedString,
-    onOpen: () -> Unit,
-    /** Play's icon, drawn when the app is not on this phone. */
-    icon: String = "",
-    /** Out of the run: faded, and nothing to open, so no chevron and no tap. */
-    out: Boolean = false,
-    /** A bare number after the name, quiet skips of it; nothing is drawn at 0. */
-    mark: Int = 0,
-    trailing: @Composable () -> Unit,
-) {
-    HairlineRow(
-        leading = { Box(if (out) Modifier.alpha(0.5f) else Modifier) { AppMark(packageName, title, icon, size = 52.dp) } },
-        title = title,
-        note = line,
-        titleTone = if (out) Tt.colors.text3 else Tt.colors.text,
-        titleMark = if (mark > 0) ({ QuietMark(mark) }) else null,
-        onClick = if (out) null else onOpen,
-        trailing = {
-            trailing()
-            if (!out) Icon(Lucide.ChevronRight.mirrored(), null, Modifier.padding(start = 2.dp).size(18.dp), tint = Tt.colors.text4)
-        },
-    )
-}
-
-/** The bare count after an app's name: quiet skips of it. Grey and small, and never explained. */
-@Composable
-private fun QuietMark(count: Int) {
-    Box(
-        Modifier
-            .padding(start = 6.dp)
-            .heightIn(min = 17.dp)
-            .clip(RoundedCornerShape(percent = 50))
-            .background(Tt.colors.glass2)
-            .padding(horizontal = 5.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            "$count",
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
-            fontWeight = FontWeight.Bold,
-            color = Tt.colors.text4,
-        )
-    }
-}
 
 // ------------------------------------------------------------------ the rows, by section
 
@@ -247,16 +192,20 @@ internal fun InstallRow(
             },
             seat.owner,
         )
-    CrewPageRow(seat.packageName, seat.appName, line, icon = seat.icon, onOpen = {
-        onSheet(RowSheet(seat, SheetKind.INSTALL))
-    }) {
-        when {
-            seat.reported -> StatusChip(tr(R.string.lobby_chip_reported), Tone.WARN)
-            seat.state == SeatState.CHECKING -> StatusChip(tr(R.string.lobby_chip_being_checked), Tone.QUIET)
-            installed && !notPlay -> StatusChip(tr(R.string.lobby_chip_installed), Tone.OK)
-            else -> RowPill(tr(R.string.common_install), PillKind.SOFT) { actions.onInstall(seat) }
-        }
-    }
+    AppRow(
+        seat.appName,
+        seat.packageName,
+        seat.icon,
+        note = line,
+        end =
+            when {
+                seat.reported -> AppEnd.Chip(tr(R.string.lobby_chip_reported), Tone.WARN)
+                seat.state == SeatState.CHECKING -> AppEnd.Chip(tr(R.string.lobby_chip_being_checked), Tone.QUIET)
+                installed && !notPlay -> AppEnd.Done(tr(R.string.lobby_chip_installed))
+                else -> AppEnd.Pill(tr(R.string.common_install)) { actions.onInstall(seat) }
+            },
+        onClick = { onSheet(RowSheet(seat, SheetKind.INSTALL)) },
+    )
 }
 
 /** Lobby: an app Play could not check, which this account is asked to try. Its row follows the steps. */
@@ -294,25 +243,25 @@ internal fun AskedRow(
                     seat.owner,
                 )
         }
-    CrewPageRow(
-        seat.packageName,
+    AppRow(
         seat.appName,
-        line,
-        onOpen = { onSheet(RowSheet(seat, SheetKind.ASKED)) },
-        icon = seat.icon,
-    ) {
-        when {
-            seat.myVote == true -> StatusChip(tr(R.string.lobby_chip_said_yes), Tone.OK)
-            seat.myVote == false -> StatusChip(tr(R.string.lobby_chip_said_no), Tone.WARN)
-            installed && !notPlay ->
-                RowPill(
-                    tr(R.string.lobby_button_it_installed),
-                    PillKind.OK,
-                    busy = actions.busySeat == seat.id,
-                    // Not until Play is read as the source, which takes a moment on a first look.
-                    enabled = actions.fromPlay(seat.packageName),
-                ) { actions.onVote(seat, true) }
-            else -> RowPill(tr(R.string.common_install), PillKind.SOFT) { actions.onInstall(seat) }
-        }
-    }
+        seat.packageName,
+        seat.icon,
+        note = line,
+        end =
+            when {
+                seat.myVote == true -> AppEnd.Done(tr(R.string.lobby_chip_said_yes))
+                seat.myVote == false -> AppEnd.Chip(tr(R.string.lobby_chip_said_no), Tone.WARN)
+                installed && !notPlay ->
+                    AppEnd.Pill(
+                        tr(R.string.lobby_button_it_installed),
+                        PillKind.OK,
+                        busy = actions.busySeat == seat.id,
+                        // Not until Play is read as the source, which takes a moment on a first look.
+                        enabled = actions.fromPlay(seat.packageName),
+                    ) { actions.onVote(seat, true) }
+                else -> AppEnd.Pill(tr(R.string.common_install)) { actions.onInstall(seat) }
+            },
+        onClick = { onSheet(RowSheet(seat, SheetKind.ASKED)) },
+    )
 }

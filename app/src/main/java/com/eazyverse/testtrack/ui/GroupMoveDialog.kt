@@ -272,7 +272,7 @@ private fun MoveAppLine(
     now: Boolean,
 ) {
     Row(Modifier.fillMaxWidth().padding(top = 6.dp).heightIn(min = 32.dp), verticalAlignment = Alignment.CenterVertically) {
-        AppMark(line.app.pkg, line.app.name, line.app.icon, size = 26.dp, ownIcon = true)
+        AppMark(line.app.pkg, line.app.name, line.app.icon, size = AppIconSize.Line, ownIcon = true)
         Spacer(Modifier.width(10.dp))
         Text(line.name, Modifier.weight(1f), style = MoveAppName, color = Tt.colors.text)
         Spacer(Modifier.width(10.dp))

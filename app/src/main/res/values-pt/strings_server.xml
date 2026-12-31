@@ -56,7 +56,10 @@
     <string name="srv_app_delete_in_crew">Ele está esperando em uma equipe. Tire de lá primeiro.</string>
     <string name="srv_app_delete_open_request">Ele tem um pedido de feedback aberto. Encerre primeiro.</string>
     <string name="srv_app_delete_had_feedback">Ele já recebeu feedback, então o histórico fica.</string>
-    <string name="srv_app_move_not_visible">O Play ainda não mostra este app ao grupo %1$s. Adicione esse grupo aos testadores da faixa fechada, lance uma versão e verifique o app de novo em Meus apps. Até lá, seu app continua verificado.</string>
+    <string name="srv_app_move_not_visible">O Play ainda não mostra este app ao grupo %1$s. Adicione esse grupo aos testadores da faixa fechada, lance uma versão e toque em Verificar agora. Até lá, seu app continua verificado.</string>
+    <string name="srv_app_sync_not_verified">Verifique este app primeiro. Depois você pode sincronizar com o Play.</string>
+    <string name="srv_app_sync_wait">Acabamos de consultar este app no Play. Espere um minuto e toque em Sincronizar de novo.</string>
+    <string name="srv_app_sync_again">Toque em Sincronizar de novo. Antes precisamos consultar o Play outra vez.</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">Entre para fazer isso.</string>

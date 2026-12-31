@@ -47,6 +47,9 @@ sealed interface TapTarget {
 
     data object Invites : TapTarget
 
+    /** Circle, with the team's notice at the top of its list. */
+    data object Notice : TapTarget
+
     /** The page of one of the reader's reviews, over Circle. */
     data class Review(
         val reviewId: String,
@@ -64,6 +67,7 @@ internal fun tapTarget(
         // A private test lives on the Crew tab too: an invite, an answer, or testing that stopped.
         "private" -> TapTarget.CrewTab()
         "invite" -> TapTarget.Invites
+        "notice" -> TapTarget.Notice
         // Only the feedback notes that ask for a page carry this; the rest open Circle (FeedbackWatch).
         "feedback" -> ref?.takeIf { it.isNotEmpty() }?.let { TapTarget.Review(it) }
         else -> null

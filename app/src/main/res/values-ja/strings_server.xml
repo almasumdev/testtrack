@@ -56,7 +56,10 @@
     <string name="srv_app_delete_in_crew">クルーで開始待ちです。先にクルーから外してください。</string>
     <string name="srv_app_delete_open_request">受付中のフィードバック依頼があります。先に締め切ってください。</string>
     <string name="srv_app_delete_had_feedback">フィードバックを受けたことがあるため、記録として残ります。</string>
-    <string name="srv_app_move_not_visible">Playでまだグループ%1$sにこのアプリが表示されていません。クローズドテストのトラックのテスターにそのグループを追加し、リリースを公開してから、「マイアプリ」でアプリをもう一度確認してください。それまでアプリは確認済みのままです。</string>
+    <string name="srv_app_move_not_visible">Playでまだグループ%1$sにこのアプリが表示されていません。クローズドテストのトラックのテスターにそのグループを追加し、リリースを公開してから、「今すぐ確認」をタップしてください。それまでアプリは確認済みのままです。</string>
+    <string name="srv_app_sync_not_verified">先にこのアプリを確認してください。その後、Playと同期できます。</string>
+    <string name="srv_app_sync_wait">このアプリは今Playで確認したばかりです。1分待ってから、もう一度同期をタップしてください。</string>
+    <string name="srv_app_sync_again">もう一度同期をタップしてください。先にPlayの最新の内容を確認する必要があります。</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">この操作にはログインが必要です。</string>

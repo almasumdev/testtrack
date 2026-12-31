@@ -284,6 +284,7 @@ internal fun crewActions(
             // Only installed apps are opened, so no group is asked about.
             onOpen = { app -> vm.openApp(context, app) },
             onOpenAll = { id -> vm.openAll(context, id) },
+            onOpenAllInOrder = { id, order -> vm.openAll(context, id, order) },
             onInstall = { seat ->
                 membership.requireToInstall(context, seat.packageName, seat.testerGroup) { openOnPlay(context, seat.packageName) }
             },
