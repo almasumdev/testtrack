@@ -466,6 +466,8 @@
     <string name="circle_request_none_yet">Nothing yet. Reviews show up here as people take it on.</string>
     <!-- The request's own card "For testers": under its name while it has no text. -->
     <string name="circle_note_none">Nothing written yet</string>
+    <!-- In the sheet that changes it: who hears of the change. -->
+    <string name="circle_note_told">Anyone reviewing it now gets a notification.</string>
     <string name="circle_note_saved">Note for testers saved</string>
     <!-- A save refused by a server that does not know it yet. -->
     <string name="circle_note_unavailable">The note can\'t be changed right now. Try again later.</string>

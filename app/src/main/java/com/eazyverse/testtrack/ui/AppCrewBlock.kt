@@ -85,7 +85,7 @@ internal fun AppCrewBlock(
     }
     // Not crew.mine: an owner can hold two seats in one crew, and this page is one app's.
     crew?.seats?.firstOrNull { it.mine && it.packageName == app.pkg }?.let {
-        if (canEditSignIn(crew, it)) SeatSignInCard(it.notes, Modifier.padding(top = 8.dp)) { onEditSignIn(it) }
+        if (canEditSignIn(crew, it)) SeatSignInCard(it, Modifier.padding(top = 8.dp)) { onEditSignIn(it) }
         SeatReports(it, tr(R.string.apps_crew_reports_footer), title = true)
     }
 }

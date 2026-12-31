@@ -148,7 +148,7 @@
     <string name="srv_push_down_title">%1$s está caída hoy</string>
     <string name="srv_push_down_body">Su dueño dice que hoy no funciona. No necesitas abrirla y no cuenta en tu contra.</string>
     <string name="srv_push_sign_in_title">%1$s: nuevo acceso de prueba</string>
-    <string name="srv_push_sign_in_body">Usa el nuevo usuario y la nueva contraseña desde ahora.</string>
+    <string name="srv_push_sign_in_body">Cambió su acceso. Revísalo antes de abrir la app.</string>
     <string name="srv_push_sign_in_gone_title">%1$s: ya no hay acceso de prueba</string>
     <string name="srv_push_sign_in_gone_body">Desde ahora ábrela sin iniciar sesión.</string>
     <string name="srv_push_excused_title">Justificada la noche %1$d en %2$s</string>

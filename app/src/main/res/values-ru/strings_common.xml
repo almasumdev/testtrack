@@ -119,5 +119,5 @@
         <item quantity="many">Сегодня можно изменить ещё %1$d раз.</item>
         <item quantity="other">Сегодня можно изменить ещё %1$d раза.</item>
     </plurals>
-    <string name="common_edit_tomorrow">Изменить снова можно будет завтра.</string>
+    <string name="common_edit_tomorrow">Изменить можно завтра</string>
 </resources>

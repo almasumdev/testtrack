@@ -349,6 +349,7 @@
     <string name="circle_request_none_closed">Kapanmadan önce kimse geri bildirim yazmadı.</string>
     <string name="circle_request_none_yet">Henüz bir şey yok. İnsanlar üstlendikçe geri bildirimler burada görünür.</string>
     <string name="circle_note_none">Henüz bir şey yazılmadı</string>
+    <string name="circle_note_told">Şu anda yorum yazanlara bildirim gider.</string>
     <string name="circle_note_saved">Testçilere not kaydedildi</string>
     <string name="circle_note_unavailable">Not şu anda değiştirilemiyor. Daha sonra tekrar dene.</string>
     <string name="circle_request_close_title">İstek kapatılsın mı?</string>

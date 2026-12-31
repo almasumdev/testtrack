@@ -89,16 +89,31 @@ class CrewSignInTest {
     }
 
     @Test
-    fun nothingIsSavedWithNoChangesLeftToday() {
-        val signIn = SeatSignInEdit(seat("").copy(signInChangesLeft = 0))
-        signIn.type(SignInDraft(true, "test@example.com", "budget-demo"))
-        assertTrue(signIn.locked)
-        assertFalse(signIn.canSave)
-        val note = RequestNoteEdit(Request("r1", "Pocket Budget", askChangesLeft = 0))
-        note.type("New")
-        assertFalse(note.canSave)
-        // An older server does not count them.
-        assertFalse(SeatSignInEdit(seat("")).locked)
+    fun addAsksForTheSignInAtOnce() {
+        val edit = SeatSignInEdit(seat(""))
+        assertTrue(edit.draft.needed)
+        edit.type(edit.draft.copy(username = "test@example.com"))
+        assertFalse(edit.canSave)
+        edit.type(edit.draft.copy(password = "budget-demo"))
+        assertTrue(edit.canSave)
+        edit.type(edit.draft.copy(needed = false))
+        assertFalse(edit.canSave)
+    }
+
+    @Test
+    fun aTappedNoteOpensTheSheetItsRowWould() {
+        val mine = seat("")
+        val other = CrewSeat("s2", "Sample App", "Kenji", state = SeatState.CONFIRMED)
+        val lobby = Crew("c1", "Crew 63", CrewPhase.LOBBY, seats = listOf(mine, other))
+        assertEquals(SheetKind.INSTALL, rowSheetOf(lobby, "s2")?.kind)
+        assertNull(rowSheetOf(lobby, "s1"))
+        assertNull(rowSheetOf(lobby, "gone"))
+
+        val app = CrewApp("s2", "Sample App", "com.example.sample", "Kenji", "Crew 63", day = 6)
+        val run = lobby.copy(phase = CrewPhase.RUN, day = 6, apps = listOf(app))
+        assertEquals(RowSheet(other, SheetKind.TONIGHT, app), rowSheetOf(run, "s2"))
+        assertEquals(SheetKind.DONE, rowSheetOf(run.copy(apps = listOf(app.copy(done = true))), "s2")?.kind)
+        assertNull(rowSheetOf(run.copy(apps = emptyList()), "s2"))
     }
 
     private fun seat(notes: String) = CrewSeat("s1", "Pocket Budget", "Lina", notes = notes, mine = true)

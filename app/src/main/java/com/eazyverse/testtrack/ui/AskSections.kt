@@ -87,7 +87,7 @@ internal fun TwoChoice(
                     .padding(horizontal = 8.dp, vertical = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(label, style = MaterialTheme.typography.labelLarge, color = if (selected) Tt.colors.tileInk else Tt.colors.text2)
+                Text(label, style = MaterialTheme.typography.labelLarge, color = if (selected) Tt.colors.text else Tt.colors.text2)
             }
         }
     }

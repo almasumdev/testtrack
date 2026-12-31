@@ -312,6 +312,7 @@
     <string name="circle_request_none_closed">Tidak ada yang mereview sebelum ditutup.</string>
     <string name="circle_request_none_yet">Belum ada. Review muncul di sini begitu ada yang mengambilnya.</string>
     <string name="circle_note_none">Belum ada catatan</string>
+    <string name="circle_note_told">Siapa pun yang sedang mengulasnya akan dapat notifikasi.</string>
     <string name="circle_note_saved">Catatan untuk tester tersimpan</string>
     <string name="circle_note_unavailable">Catatan belum bisa diubah sekarang. Coba lagi nanti.</string>
     <string name="circle_request_close_title">Tutup permintaan ini?</string>

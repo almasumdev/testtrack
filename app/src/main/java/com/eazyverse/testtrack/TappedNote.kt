@@ -35,24 +35,33 @@ class TappedNote {
         if (intent == null || intent.fromRecents) return
         if (intent.getBooleanExtra(EXTRA_OPEN_CREW, false)) crew.value = true
         if (intent.getBooleanExtra(EXTRA_OPEN_CIRCLE, false)) circle.value = true
-        tapTarget(intent.getStringExtra(EXTRA_NOTE_KIND), intent.getStringExtra(EXTRA_NOTE_REF))?.let { target.value = it }
+        tapTarget(
+            intent.getStringExtra(EXTRA_NOTE_KIND),
+            intent.getStringExtra(EXTRA_NOTE_REF),
+            intent.getStringExtra(EXTRA_NOTE_SEAT),
+        )?.let { target.value = it }
         intent.removeExtra(EXTRA_NOTE_KIND)
         intent.removeExtra(EXTRA_NOTE_REF)
+        intent.removeExtra(EXTRA_NOTE_SEAT)
     }
 
     /** A page still waited for when the screen is rotated is kept; one already opened is not. */
     fun save(state: Bundle) {
-        (target.value as? TapTarget.CrewTab)?.crewId?.let { state.putString(STATE_CREW, it) }
+        (target.value as? TapTarget.CrewTab)?.let {
+            state.putString(STATE_CREW, it.crewId)
+            state.putString(STATE_SEAT, it.seatId)
+        }
         (target.value as? TapTarget.Review)?.let { state.putString(STATE_REVIEW, it.reviewId) }
     }
 
     fun restore(state: Bundle) {
-        state.getString(STATE_CREW)?.let { target.value = TapTarget.CrewTab(it) }
+        state.getString(STATE_CREW)?.let { target.value = TapTarget.CrewTab(it, state.getString(STATE_SEAT)) }
         state.getString(STATE_REVIEW)?.let { target.value = TapTarget.Review(it) }
     }
 
     companion object {
         private const val STATE_CREW = "tappedCrew"
+        private const val STATE_SEAT = "tappedSeat"
         private const val STATE_REVIEW = "tappedReview"
 
         /** The longest a review waits for Circle to be the tab behind it. */
@@ -61,6 +70,9 @@ class TappedNote {
         /** A push from our server was tapped: what it is about, and the id of the thing. */
         const val EXTRA_NOTE_KIND = "noteKind"
         const val EXTRA_NOTE_REF = "noteRef"
+
+        /** The one app of the crew it is about, by its seat. */
+        const val EXTRA_NOTE_SEAT = "noteSeat"
 
         /** A crew notification was tapped: open the Crew tab. */
         const val EXTRA_OPEN_CREW = "openCrew"
@@ -106,7 +118,7 @@ internal fun OpenNoteOnTap(
                         snapshotFlow { crews.reloading }.first { !it }
                     }
                     // A crew they are no longer in has no page to show: the Crew tab it is.
-                    if (crews.crews.any { it.id == id }) nav.push(Routes.crew(id))
+                    if (crews.crews.any { it.id == id }) nav.push(Routes.crew(id, target.seatId))
                 }
             }
         }

@@ -1,14 +1,14 @@
 package com.eazyverse.testtrack.ui
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -237,7 +237,7 @@ internal fun SignInDetails(
         }
         return
     }
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+    Column(modifier) {
         if (signIn.username.isNotEmpty()) {
             CopyRow(tr(R.string.seat_signin_username), tr(R.string.seat_signin_copy_username), signIn.username)
         }
@@ -272,8 +272,8 @@ private fun CopyRow(
             copied = false
         }
     }
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, Modifier.width(72.dp), style = MaterialTheme.typography.bodySmall, color = Tt.colors.text3)
+    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.widthIn(min = 72.dp).padding(end = 8.dp), style = MaterialTheme.typography.bodySmall, color = Tt.colors.text3)
         SelectionContainer(Modifier.weight(1f)) {
             Text(value, style = MaterialTheme.typography.bodySmall.asWritten(), fontWeight = FontWeight.SemiBold, color = Tt.colors.text)
         }
@@ -282,7 +282,7 @@ private fun CopyRow(
                 clipboard.setText(AnnotatedString(value))
                 copied = true
             },
-            modifier = Modifier.size(36.dp),
+            modifier = Modifier.size(48.dp),
         ) {
             Icon(
                 if (copied) Lucide.Check else Lucide.Copy,

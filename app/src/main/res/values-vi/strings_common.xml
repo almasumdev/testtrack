@@ -103,5 +103,5 @@
     <plurals name="common_edits_left">
         <item quantity="other">Hôm nay còn đổi được %1$d lần.</item>
     </plurals>
-    <string name="common_edit_tomorrow">Mai bạn có thể đổi lại.</string>
+    <string name="common_edit_tomorrow">Mai sửa lại được</string>
 </resources>

@@ -13,6 +13,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -78,6 +79,8 @@ fun CrewPage(
     /** The owner's private testers for their app in this crew, by its seat. */
     onPrivateTesters: (String) -> Unit = {},
     privates: PrivateTestsViewModel = viewModel(),
+    /** The app whose sheet opens with the page, by its seat: a tapped note was about it. */
+    openSeat: String? = null,
 ) {
     val context = LocalContext.current
     val dialogs = rememberCrewDialogs()
@@ -203,6 +206,11 @@ fun CrewPage(
             }
         }
     }
+    var named by rememberSaveable { mutableStateOf(openSeat) }
+    // Once the page has read the crew, so the sheet never opens on what the note says has changed.
+    var read by remember { mutableStateOf(false) }
+    LaunchedEffect(asked, vm.reloading) { if (asked && !vm.reloading) read = true }
+    if (crew != null && read) named?.let { NamedSeatSheet(crew, it, actions) { named = null } }
     CrewDialogsHost(vm, dialogs)
     val pkg = crew?.mine?.packageName
     val startId = apps.apps.firstOrNull { it.pkg == pkg }?.id

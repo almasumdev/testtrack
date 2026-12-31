@@ -148,7 +148,7 @@
     <string name="srv_push_down_title">%1$s está fora do ar hoje</string>
     <string name="srv_push_down_body">O dono diz que o app não está funcionando hoje. Você não precisa abrir, e isso não conta contra você.</string>
     <string name="srv_push_sign_in_title">%1$s: novo login de teste</string>
-    <string name="srv_push_sign_in_body">Use o novo usuário e a nova senha a partir de agora.</string>
+    <string name="srv_push_sign_in_body">O login mudou. Confira antes de abrir o app.</string>
     <string name="srv_push_sign_in_gone_title">%1$s: sem login de teste agora</string>
     <string name="srv_push_sign_in_gone_body">A partir de agora, abra sem fazer login.</string>
     <string name="srv_push_excused_title">Dia %1$d na %2$s perdoado</string>

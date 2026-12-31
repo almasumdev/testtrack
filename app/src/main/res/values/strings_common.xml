@@ -130,6 +130,6 @@
         <item quantity="one">%1$d change left today.</item>
         <item quantity="other">%1$d changes left today.</item>
     </plurals>
-    <!-- In the same sheet, after the last change of the day. -->
-    <string name="common_edit_tomorrow">You can change it again tomorrow.</string>
+    <!-- On the card that opens the sheet, after the last change of the day. About 30 characters, no full stop. -->
+    <string name="common_edit_tomorrow">Edit again tomorrow</string>
 </resources>

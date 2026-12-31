@@ -6,16 +6,25 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.data.AppWords
 import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.RequestReview
+import com.eazyverse.testtrack.domain.Words
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.ui.AppCrewStatus
 import com.eazyverse.testtrack.ui.AppEntry
@@ -29,11 +38,14 @@ import com.eazyverse.testtrack.ui.CrewSeat
 import com.eazyverse.testtrack.ui.CrewViewModel
 import com.eazyverse.testtrack.ui.RequestCheck
 import com.eazyverse.testtrack.ui.RequestNoteSheet
+import com.eazyverse.testtrack.ui.SeatSignInSheet
+import com.eazyverse.testtrack.ui.SeatState
 import com.eazyverse.testtrack.ui.signInNotes
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.RequestNoteViewModel
+import com.eazyverse.testtrack.viewmodel.SeatSignInEdit
 import com.github.takahirom.roborazzi.RoborazziOptions
 import com.github.takahirom.roborazzi.RoborazziTaskType
 import com.github.takahirom.roborazzi.captureScreenRoboImage
@@ -59,11 +71,22 @@ import java.io.File
 class EditSignInShotsTest {
     private val words = EnglishWords()
 
+    /** The language of a picture whose name ends in it, such as cardRussian; null for English. */
+    private var language: String? = null
+
     @get:Rule(order = 0)
     val textSize =
         object : TestWatcher() {
             override fun starting(description: Description) {
-                if (description.methodName.endsWith("BigText")) RuntimeEnvironment.setFontScale(1.3f)
+                val name = description.methodName
+                language =
+                    when {
+                        name.endsWith("Russian") -> "ru"
+                        name.endsWith("Arabic") -> "ar"
+                        else -> null
+                    }
+                language?.let { RuntimeEnvironment.setQualifiers("+$it-w360dp-h800dp") }
+                if (name.endsWith("BigText") || language != null) RuntimeEnvironment.setFontScale(1.3f)
             }
         }
 
@@ -75,6 +98,7 @@ class EditSignInShotsTest {
     @Before
     fun onlyWhenAsked() {
         assumeTrue("set -PvideoFrames and UI_SHOTS_OUT", videoFramesOn && out != null)
+        if (language != null) Words.source = AppWords(compose.activity)
         ApiSession.load(compose.activity)
     }
 
@@ -122,16 +146,41 @@ class EditSignInShotsTest {
 
     @Test
     @Config(qualifiers = "w360dp-h640dp-port-xxhdpi")
-    fun editSheetBigText() = onCrewPage("03-small-big-text")
+    fun editSheetBigText() = onSheet("03-small-big-text", error = "You can change the test sign-in 3 times a day. Try again tomorrow.")
 
     @Test fun editSheetDark() = onCrewPage("04-dark", dark = true)
 
     /** Changed three times already today. */
-    @Test fun noneLeft() = onCrewPage("08-none-left", crew = crew(signIn, CrewPhase.RUN, left = 0))
+    @Test fun noneLeft() = onCrewPage("08-none-left", crew = crew(signIn, CrewPhase.RUN, left = 0), open = false)
+
+    @Test fun addSheet() = onSheet("09-add-sheet", crew = crew("", CrewPhase.RUN))
+
+    @Test fun cardRussian() = onCrewPage("10-russian-card", open = false)
+
+    @Test fun sheetRussian() = onSheet("11-russian-sheet")
+
+    @Test fun cardArabic() = onCrewPage("12-arabic-card", open = false)
+
+    @Test fun sheetArabic() = onSheet("13-arabic-sheet")
+
+    @Test fun crewPageDark() = onCrewPage("15-dark-card", dark = true, open = false)
 
     @Test fun requestPage() = onRequestPage("06-request-page", open = false)
 
     @Test fun requestSheet() = onRequestPage("07-request-sheet")
+
+    @Test fun requestEmpty() = onRequestPage("14-request-empty", open = false, ask = "")
+
+    @Test fun requestPageDark() = onRequestPage("16-dark-request", open = false, dark = true)
+
+    /** What the crew sees after a tap on the notification of a change. */
+    @Test fun tappedNote() = onCrewPage("17-tapped-note", crew = theirs(), open = false, openSeat = "s2")
+
+    private fun theirs() =
+        running.copy(
+            seats = running.seats.map { if (it.id == "s2") it.copy(notes = signIn, state = SeatState.CONFIRMED) else it },
+            apps = running.apps.map { if (it.id == "s2") it.copy(done = false) else it },
+        )
 
     /** My apps, for an app put in without a sign-in. */
     @Test fun appPage() {
@@ -162,21 +211,49 @@ class EditSignInShotsTest {
         crew: Crew = running,
         /** Edit is tapped, as the owner would. */
         open: Boolean = true,
+        openSeat: String? = null,
     ) {
-        val vm = CrewViewModel().apply { preview(listOf(crew), tab = CrewPhase.RUN, installed = setOf("com.example.dailytasks")) }
-        val frame = show(dark) { CrewPage(vm = vm, id = crew.id, onBack = {}, onSignIn = {}) }
-        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Test sign-in"))
-        frame.settle(800, idle = false)
+        val installed = setOf("com.example.dailytasks", "com.example.sample2")
+        val vm = CrewViewModel().apply { preview(listOf(crew), tab = CrewPhase.RUN, installed = installed) }
+        val frame = show(dark) { CrewPage(vm = vm, id = crew.id, onBack = {}, onSignIn = {}, openSeat = openSeat) }
+        if (openSeat == null) {
+            compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(tr(R.string.seat_signin_edit_title)))
+            frame.settle(800, idle = false)
+        }
         if (open) {
-            compose.onNode(hasText("Edit") and hasClickAction()).performClick()
+            compose.onNode(hasText(tr(R.string.seat_signin_edit_change)) and hasClickAction()).performClick()
             frame.settle(1_200, idle = false)
         }
+        capture(name)
+    }
+
+    /** The sheet alone over an empty page, with why a save failed. */
+    private fun onSheet(
+        name: String,
+        crew: Crew = running,
+        error: String? = null,
+    ) {
+        val edit = SeatSignInEdit(crew.seats.first { it.mine })
+        if (error != null) {
+            edit.type(edit.draft.copy(password = "tasks-demo-2"))
+            edit.error = error
+        }
+        val frame = show(dark = false) { SeatSignInSheet(edit, busy = false, told = true, onSave = {}, onDismiss = {}) }
+        // A test has no touch mode, so the first field takes the focus and scrolls the notice away.
+        val scrolls = SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)
+        val form = compose.onNode(scrolls and hasAnyDescendant(hasText(tr(R.string.common_edit_told), substring = true)))
+        // As far as it went and no further: the rest of a longer scroll would drag the sheet away.
+        val scrolled = form.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+        if (scrolled > 0f) form.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -scrolled) }
+        frame.settle(800, idle = false)
         capture(name)
     }
 
     private fun onRequestPage(
         name: String,
         open: Boolean = true,
+        dark: Boolean = false,
+        ask: String = "Sign in with test@example.com and tasks-demo-1. Is adding a task quick enough?",
     ) {
         val request =
             Request(
@@ -190,13 +267,13 @@ class EditSignInShotsTest {
                 open = 1,
                 refundable = 20,
                 icon = ICON,
-                ask = "Sign in with test@example.com and tasks-demo-1. Is adding a task quick enough?",
+                ask = ask,
                 askChangesLeft = 2,
                 reviews = listOf(RequestReview("v1", "approved", "Sofia", written = "Adding a task is quick. The list is easy to read.")),
             )
         val notes = RequestNoteViewModel()
         val frame =
-            show(dark = false) {
+            show(dark) {
                 RequestCheck(request, onEditNote = { notes.open(request) })
                 notes.edit?.let { RequestNoteSheet(it, busy = false, onSave = {}, onDismiss = {}) }
             }

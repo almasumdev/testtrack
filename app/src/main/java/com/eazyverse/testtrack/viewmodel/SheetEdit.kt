@@ -9,9 +9,6 @@ abstract class SheetEdit(
     /** How often it can still be changed today; null when the server does not say. */
     val left: Int?,
 ) {
-    /** Changed as often as today allows: shown, not editable. */
-    val locked: Boolean = left != null && left <= 0
-
     /** Why the last save did not happen; it goes once something is changed. */
     var error by mutableStateOf<String?>(null)
         internal set
@@ -23,5 +20,5 @@ abstract class SheetEdit(
     /** What is typed is a change worth sending. */
     protected abstract val changed: Boolean
 
-    val canSave: Boolean get() = !locked && !saved && changed
+    val canSave: Boolean get() = !saved && changed
 }

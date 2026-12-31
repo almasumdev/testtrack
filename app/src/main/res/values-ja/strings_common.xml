@@ -98,5 +98,5 @@
     <plurals name="common_edits_left">
         <item quantity="other">今日はあと%1$d回変更できます。</item>
     </plurals>
-    <string name="common_edit_tomorrow">明日また変更できます。</string>
+    <string name="common_edit_tomorrow">明日また編集できます</string>
 </resources>

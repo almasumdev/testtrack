@@ -51,31 +51,25 @@ internal fun TestersNoteField(
     enabled = enabled,
 )
 
-/** The text as testers see it, with Edit, or Add where there is none. A closed one only shows it. */
+/** The text as testers see it. A closed request only shows it, or nothing. See [TestersEditCard]. */
 @Composable
 internal fun RequestNoteCard(
-    note: String,
+    request: Request,
     modifier: Modifier = Modifier,
-    /** Null once the request is closed. */
-    onEdit: (() -> Unit)?,
+    onEdit: () -> Unit,
 ) {
-    val none = note.isBlank()
-    if (none && onEdit == null) return
-    CrewCard(modifier) {
-        ToolRow(
-            Lucide.MessageSquareText,
-            tr(R.string.circle_ask_for_testers),
-            tr(if (none) R.string.circle_note_none else R.string.seat_signin_edit_seen),
-        ) {
-            if (onEdit != null) {
-                RowPill(tr(if (none) R.string.seat_signin_edit_add else R.string.seat_signin_edit_change), PillKind.SOFT, onClick = onEdit)
-            }
-        }
-        if (!none) {
-            Spacer(Modifier.height(8.dp))
-            SelectionContainer {
-                Text(note, style = MaterialTheme.typography.bodySmall.typed(), color = Tt.colors.text)
-            }
+    val note = request.testersNote
+    if (note.isBlank() && request.closed) return
+    TestersEditCard(
+        Lucide.MessageSquareText,
+        tr(R.string.circle_ask_for_testers),
+        none = if (note.isBlank()) tr(R.string.circle_note_none) else null,
+        left = request.askChangesLeft,
+        modifier = modifier,
+        onEdit = onEdit.takeUnless { request.closed },
+    ) {
+        SelectionContainer {
+            Text(note, style = MaterialTheme.typography.bodySmall.typed(), color = Tt.colors.text)
         }
     }
 }
@@ -118,10 +112,10 @@ private fun ColumnScope.RequestNoteForm(
     edit: RequestNoteEdit,
     busy: Boolean,
     onSave: () -> Unit,
-) = TestersEditForm(edit, busy, told = true, onSave) {
+) = TestersEditForm(edit, busy, notified = tr(R.string.circle_note_told), onSave) {
     // Room for the label, which sits on the box's top line.
     Spacer(Modifier.height(6.dp))
-    TestersNoteField(edit.text, edit::type, enabled = !busy && !edit.locked)
+    TestersNoteField(edit.text, edit::type, enabled = !busy)
 }
 
 @Composable
@@ -139,9 +133,9 @@ private fun RequestNotePreview(
         )
     Surface {
         Column(Modifier.padding(16.dp)) {
-            RequestNoteCard(request.testersNote) {}
+            RequestNoteCard(request) {}
             Spacer(Modifier.height(16.dp))
-            RequestNoteForm(RequestNoteEdit(request), busy = false) {}
+            if (left > 0) RequestNoteForm(RequestNoteEdit(request), busy = false) {}
         }
     }
 }

@@ -164,7 +164,7 @@
     <string name="srv_push_down_title">%1$s сегодня не работает</string>
     <string name="srv_push_down_body">По словам автора, сегодня приложение не работает. Открывать не нужно, в минус это не пойдёт.</string>
     <string name="srv_push_sign_in_title">%1$s: новый тестовый вход</string>
-    <string name="srv_push_sign_in_body">Теперь используйте новые имя пользователя и пароль.</string>
+    <string name="srv_push_sign_in_body">Данные для входа изменились. Проверьте их, прежде чем открыть приложение.</string>
     <string name="srv_push_sign_in_gone_title">%1$s: тестовый вход больше не нужен</string>
     <string name="srv_push_sign_in_gone_body">Теперь открывайте без входа.</string>
     <string name="srv_push_excused_title">%2$s: день %1$d не в счёт</string>

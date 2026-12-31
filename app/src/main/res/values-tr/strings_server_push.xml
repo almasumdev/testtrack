@@ -141,7 +141,7 @@
     <string name="srv_push_down_title">%1$s bugün çalışmıyor</string>
     <string name="srv_push_down_body">Sahibi bugün çalışmadığını söylüyor. Açmana gerek yok, aleyhine sayılmaz.</string>
     <string name="srv_push_sign_in_title">%1$s: yeni test giriş bilgileri</string>
-    <string name="srv_push_sign_in_body">Bundan sonra yeni kullanıcı adı ve şifreyi kullan.</string>
+    <string name="srv_push_sign_in_body">Giriş bilgileri değişti. Uygulamayı açmadan önce kontrol et.</string>
     <string name="srv_push_sign_in_gone_title">%1$s: artık test girişi yok</string>
     <string name="srv_push_sign_in_gone_body">Bundan sonra giriş yapmadan aç.</string>
     <string name="srv_push_excused_title">%2$s: %1$d. gün izinlisin</string>

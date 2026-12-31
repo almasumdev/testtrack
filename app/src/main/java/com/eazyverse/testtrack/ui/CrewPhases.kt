@@ -409,7 +409,7 @@ private fun LazyListScope.signInCard(
     mine: CrewSeat,
     actions: CrewActions,
 ) {
-    if (canEditSignIn(crew, mine)) block { SeatSignInCard(mine.notes, Modifier.padding(top = 8.dp)) { actions.onEditSignIn(mine) } }
+    if (canEditSignIn(crew, mine)) block { SeatSignInCard(mine, Modifier.padding(top = 8.dp)) { actions.onEditSignIn(mine) } }
 }
 
 /** The way to the owner's private testers, under their testers card while the run goes. */

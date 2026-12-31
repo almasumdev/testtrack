@@ -110,5 +110,5 @@
         <item quantity="many">Encore %1$d modifications possibles aujourd\'hui.</item>
         <item quantity="other">Encore %1$d modifications possibles aujourd\'hui.</item>
     </plurals>
-    <string name="common_edit_tomorrow">Vous pourrez le modifier à nouveau demain.</string>
+    <string name="common_edit_tomorrow">Modifiable à nouveau demain</string>
 </resources>

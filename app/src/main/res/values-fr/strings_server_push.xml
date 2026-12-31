@@ -148,7 +148,7 @@
     <string name="srv_push_down_title">%1$s est en panne ce soir</string>
     <string name="srv_push_down_body">Son développeur dit qu\'elle ne marche pas ce soir. Pas besoin de l\'ouvrir, et rien ne comptera contre vous.</string>
     <string name="srv_push_sign_in_title">%1$s : nouvelle connexion de test</string>
-    <string name="srv_push_sign_in_body">Utilisez désormais le nouvel identifiant et le nouveau mot de passe.</string>
+    <string name="srv_push_sign_in_body">Sa connexion a changé. Vérifiez-la avant d\'ouvrir l\'app.</string>
     <string name="srv_push_sign_in_gone_title">%1$s : plus de connexion de test</string>
     <string name="srv_push_sign_in_gone_body">Ouvrez-la désormais sans vous connecter.</string>
     <string name="srv_push_excused_title">Soir %1$d dans %2$s : excusé</string>

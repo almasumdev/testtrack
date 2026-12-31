@@ -387,6 +387,7 @@
     <string name="circle_request_none_closed">Nadie la reseñó antes de que se cerrara.</string>
     <string name="circle_request_none_yet">Nada todavía. Las reseñas aparecen aquí conforme las van tomando.</string>
     <string name="circle_note_none">Todavía no hay nada escrito</string>
+    <string name="circle_note_told">Quien la esté reseñando ahora recibe una notificación.</string>
     <string name="circle_note_saved">Nota para los testers guardada</string>
     <string name="circle_note_unavailable">Ahora no se puede cambiar la nota. Intenta más tarde.</string>
     <string name="circle_request_close_title">¿Cerrar esta solicitud?</string>

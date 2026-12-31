@@ -19,8 +19,8 @@ class SeatSignInEdit(
     /** What the crew has now, as the fields would write it. */
     private val had = before?.notes ?: seat.notes
 
-    /** What the fields hold. */
-    var draft by mutableStateOf(before ?: SignInDraft(needed = true))
+    /** What the fields hold. The sheet of an app with no sign-in is opened to give one. */
+    var draft by mutableStateOf(before?.takeIf { it.needed } ?: SignInDraft(needed = true))
         private set
 
     /** Something changed, and it is a sign-in the crew can use, or none. */

@@ -387,6 +387,7 @@
     <string name="circle_request_none_closed">Ninguém avaliou antes do encerramento.</string>
     <string name="circle_request_none_yet">Nada ainda. Os feedbacks aparecem aqui conforme forem pegando o pedido.</string>
     <string name="circle_note_none">Nada escrito ainda</string>
+    <string name="circle_note_told">Quem está avaliando agora recebe uma notificação.</string>
     <string name="circle_note_saved">Nota para os testadores salva</string>
     <string name="circle_note_unavailable">Não dá para mudar a nota agora. Tente mais tarde.</string>
     <string name="circle_request_close_title">Encerrar este pedido?</string>

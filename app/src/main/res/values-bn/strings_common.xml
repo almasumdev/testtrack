@@ -104,5 +104,5 @@
         <item quantity="one">আজ আর %1$d বার বদলানো যাবে।</item>
         <item quantity="other">আজ আর %1$d বার বদলানো যাবে।</item>
     </plurals>
-    <string name="common_edit_tomorrow">কাল আবার বদলাতে পারবেন।</string>
+    <string name="common_edit_tomorrow">কাল আবার এডিট করুন</string>
 </resources>

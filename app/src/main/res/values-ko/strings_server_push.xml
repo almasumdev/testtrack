@@ -118,7 +118,7 @@
     <string name="srv_push_down_title">%1$s 앱은 오늘 점검 중이에요</string>
     <string name="srv_push_down_body">앱 개발자가 오늘은 앱이 안 된다고 알렸어요. 안 열어도 되고 불이익도 없어요.</string>
     <string name="srv_push_sign_in_title">%1$s: 새 테스트 로그인 정보</string>
-    <string name="srv_push_sign_in_body">이제부터 새 아이디와 비밀번호를 사용해 주세요.</string>
+    <string name="srv_push_sign_in_body">로그인 정보가 바뀌었어요. 앱을 열기 전에 확인해 주세요.</string>
     <string name="srv_push_sign_in_gone_title">%1$s: 이제 테스트 로그인이 필요 없어요</string>
     <string name="srv_push_sign_in_gone_body">이제부터 로그인 없이 열어 주세요.</string>
     <string name="srv_push_excused_title">%2$s %1$d일째 면제</string>

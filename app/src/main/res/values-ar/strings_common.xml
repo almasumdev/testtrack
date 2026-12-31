@@ -135,5 +135,5 @@
         <item quantity="many">بقي لك %1$d تغييرًا اليوم.</item>
         <item quantity="other">بقي لك %1$d تغيير اليوم.</item>
     </plurals>
-    <string name="common_edit_tomorrow">يمكنك تغييره مجددًا غدًا.</string>
+    <string name="common_edit_tomorrow">عدّل مجددًا غدًا</string>
 </resources>

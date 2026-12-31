@@ -126,7 +126,7 @@
     <string name="srv_push_down_title">%1$sは今日は停止中です</string>
     <string name="srv_push_down_body">開発者によると、今日は動作していません。開く必要はなく、未達成にもなりません。</string>
     <string name="srv_push_sign_in_title">%1$s：テスト用ログイン情報が新しくなりました</string>
-    <string name="srv_push_sign_in_body">これからは新しいユーザー名とパスワードを使ってください。</string>
+    <string name="srv_push_sign_in_body">ログイン情報が変わりました。アプリを開く前に確認してください。</string>
     <string name="srv_push_sign_in_gone_title">%1$s：テスト用ログインは不要になりました</string>
     <string name="srv_push_sign_in_gone_body">これからはログインせずに開いてください。</string>
     <string name="srv_push_excused_title">%2$sの%1$d日目は免除です</string>

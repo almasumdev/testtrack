@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -166,6 +167,41 @@ internal fun CrewRowSheet(
             }
         }
     }
+}
+
+/** The sheet of the app in [seatId], as its row would open it; none where that row is not on the page. */
+@Composable
+internal fun NamedSeatSheet(
+    crew: Crew,
+    seatId: String,
+    actions: CrewActions,
+    onDismiss: () -> Unit,
+) {
+    val sheet = rowSheetOf(crew, seatId)
+    if (sheet == null) {
+        LaunchedEffect(Unit) { onDismiss() }
+        return
+    }
+    CrewRowSheet(sheet, crew.name, actions, canReport = crew.canReport, volunteer = crew.volunteer != null, onDismiss)
+}
+
+/** What the row of somebody else's app opens, while the reader still has that app to install or open. */
+internal fun rowSheetOf(
+    crew: Crew,
+    seatId: String,
+): RowSheet? {
+    val seat = crew.seats.firstOrNull { it.id == seatId && !it.mine } ?: return null
+    if (crew.out || crew.nightsDone) return null
+    if (crew.phase == CrewPhase.LOBBY || crew.volunteerWaiting) {
+        return when (seat.state) {
+            SeatState.CHECKING -> RowSheet(seat, if (crew.mayVote) SheetKind.ASKED else SheetKind.INSTALL)
+            SeatState.CONFIRMED -> RowSheet(seat, SheetKind.INSTALL)
+            else -> null
+        }
+    }
+    if (crew.phase != CrewPhase.RUN) return null
+    val app = (crew.apps + crew.optional).firstOrNull { it.id == seatId } ?: return null
+    return RowSheet(seat, if (app.done || app.reported) SheetKind.DONE else SheetKind.TONIGHT, app)
 }
 
 /** The rarer thing a sheet offers, as one row with its icon and what it does. */

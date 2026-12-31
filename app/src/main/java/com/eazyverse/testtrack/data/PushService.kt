@@ -93,6 +93,7 @@ class PushService : FirebaseMessagingService() {
                 flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
                 putExtra(TappedNote.EXTRA_NOTE_KIND, data["kind"])
                 putExtra(TappedNote.EXTRA_NOTE_REF, data["ref"])
+                putExtra(TappedNote.EXTRA_NOTE_SEAT, data["seat_id"])
             }
         val slot = noteSlot(data)
         val pending =

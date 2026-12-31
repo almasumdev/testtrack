@@ -201,7 +201,7 @@
     <string name="srv_push_down_title">لا يعمل %1$s اليوم</string>
     <string name="srv_push_down_body">يقول صاحبه إنه لا يعمل اليوم. لا حاجة إلى فتحه، ولن يُحسب عليك.</string>
     <string name="srv_push_sign_in_title">%1$s: بيانات دخول تجريبية جديدة</string>
-    <string name="srv_push_sign_in_body">استخدم اسم المستخدم وكلمة المرور الجديدين من الآن.</string>
+    <string name="srv_push_sign_in_body">تغيّرت بيانات دخوله. تحقق منها قبل فتح التطبيق.</string>
     <string name="srv_push_sign_in_gone_title">%1$s: لا حاجة إلى تسجيل الدخول الآن</string>
     <string name="srv_push_sign_in_gone_body">افتحه من الآن دون تسجيل الدخول.</string>
     <string name="srv_push_excused_title">أُعفيت من اليوم %1$d في %2$s</string>

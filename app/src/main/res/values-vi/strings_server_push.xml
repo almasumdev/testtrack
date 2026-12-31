@@ -126,7 +126,7 @@
     <string name="srv_push_down_title">Tối nay %1$s tạm ngưng</string>
     <string name="srv_push_down_body">Chủ app báo tối nay app không chạy được. Bạn không cần mở và không bị tính lỡ.</string>
     <string name="srv_push_sign_in_title">%1$s: tài khoản test mới</string>
-    <string name="srv_push_sign_in_body">Từ giờ hãy dùng tên đăng nhập và mật khẩu mới.</string>
+    <string name="srv_push_sign_in_body">Thông tin đăng nhập đã đổi. Xem lại trước khi mở app nhé.</string>
     <string name="srv_push_sign_in_gone_title">%1$s: giờ không cần tài khoản test</string>
     <string name="srv_push_sign_in_gone_body">Từ giờ mở app mà không cần đăng nhập.</string>
     <string name="srv_push_excused_title">Bạn được miễn ngày %1$d ở %2$s</string>

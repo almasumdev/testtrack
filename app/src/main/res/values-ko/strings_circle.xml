@@ -310,6 +310,7 @@
     <string name="circle_request_none_closed">마감 전까지 리뷰한 사람이 없어요.</string>
     <string name="circle_request_none_yet">아직 없어요. 누가 맡으면 여기에 나와요.</string>
     <string name="circle_note_none">아직 적은 내용이 없어요</string>
+    <string name="circle_note_told">지금 리뷰 중인 사람에게 알림이 가요.</string>
     <string name="circle_note_saved">테스터에게 남긴 메모를 저장했어요</string>
     <string name="circle_note_unavailable">지금은 메모를 바꿀 수 없어요. 나중에 다시 시도해 주세요.</string>
     <string name="circle_request_close_title">이 요청을 마감할까요?</string>

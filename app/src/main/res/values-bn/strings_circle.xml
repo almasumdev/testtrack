@@ -350,6 +350,7 @@
     <string name="circle_request_none_closed">বন্ধ হওয়ার আগে কেউ রিভিউ দেননি।</string>
     <string name="circle_request_none_yet">এখনো কিছু আসেনি। কেউ অ্যাপটা নিলে তার রিভিউ এখানে দেখাবে।</string>
     <string name="circle_note_none">এখনো কিছু লেখা হয়নি</string>
+    <string name="circle_note_told">এখন যারা এটি রিভিউ করছেন, তারা নোটিফিকেশন পাবেন।</string>
     <string name="circle_note_saved">টেস্টারদের নোট সেভ হয়েছে</string>
     <string name="circle_note_unavailable">নোটটা এখন বদলানো যাচ্ছে না। পরে আবার চেষ্টা করুন।</string>
     <string name="circle_request_close_title">রিকোয়েস্ট বন্ধ করবেন?</string>

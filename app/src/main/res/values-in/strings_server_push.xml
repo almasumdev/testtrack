@@ -126,7 +126,7 @@
     <string name="srv_push_down_title">%1$s down hari ini</string>
     <string name="srv_push_down_body">Menurut pemiliknya, aplikasi ini sedang bermasalah hari ini. Tidak perlu dibuka, dan itu tidak merugikan kamu.</string>
     <string name="srv_push_sign_in_title">%1$s: akun login test baru</string>
-    <string name="srv_push_sign_in_body">Mulai sekarang pakai username dan password yang baru.</string>
+    <string name="srv_push_sign_in_body">Akun login-nya berubah. Cek dulu sebelum buka aplikasinya.</string>
     <string name="srv_push_sign_in_gone_title">%1$s: sekarang tanpa akun login test</string>
     <string name="srv_push_sign_in_gone_body">Mulai sekarang buka tanpa login.</string>
     <string name="srv_push_excused_title">Hari ke-%1$d di %2$s dibebaskan</string>

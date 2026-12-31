@@ -134,7 +134,7 @@
     <string name="srv_push_down_title">আজ রাতে %1$s ডাউন</string>
     <string name="srv_push_down_body">মালিক বলছেন আজ রাতে এটা কাজ করছে না। খুলতে হবে না, মিসও ধরা হবে না।</string>
     <string name="srv_push_sign_in_title">%1$s: নতুন টেস্ট সাইন-ইন</string>
-    <string name="srv_push_sign_in_body">এখন থেকে নতুন ইউজারনেম আর পাসওয়ার্ড ব্যবহার করুন।</string>
+    <string name="srv_push_sign_in_body">এর সাইন-ইন বদলেছে। অ্যাপ খোলার আগে দেখে নিন।</string>
     <string name="srv_push_sign_in_gone_title">%1$s: এখন টেস্ট সাইন-ইন লাগে না</string>
     <string name="srv_push_sign_in_gone_body">এখন থেকে সাইন-ইন ছাড়াই খুলুন।</string>
     <string name="srv_push_excused_title">%2$s-এ %1$d নম্বর রাত মাফ</string>

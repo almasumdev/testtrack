@@ -423,6 +423,7 @@
     <string name="circle_request_none_closed">Запрос закрылся без единого отзыва.</string>
     <string name="circle_request_none_yet">Пока пусто. Отзывы появятся здесь, когда их начнут брать.</string>
     <string name="circle_note_none">Пока ничего не написано</string>
+    <string name="circle_note_told">Все, кто сейчас пишет отзыв, получат уведомление.</string>
     <string name="circle_note_saved">Заметка тестировщикам сохранена</string>
     <string name="circle_note_unavailable">Сейчас заметку изменить нельзя. Попробуйте позже.</string>
     <string name="circle_request_close_title">Закрыть запрос?</string>

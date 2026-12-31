@@ -102,5 +102,5 @@
     <plurals name="common_edits_left">
         <item quantity="other">Sisa %1$d kali ubah hari ini.</item>
     </plurals>
-    <string name="common_edit_tomorrow">Kamu bisa mengubahnya lagi besok.</string>
+    <string name="common_edit_tomorrow">Edit lagi besok</string>
 </resources>

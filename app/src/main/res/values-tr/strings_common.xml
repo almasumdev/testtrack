@@ -106,5 +106,5 @@
         <item quantity="one">Bugün %1$d değişiklik hakkın kaldı.</item>
         <item quantity="other">Bugün %1$d değişiklik hakkın kaldı.</item>
     </plurals>
-    <string name="common_edit_tomorrow">Yarın tekrar değiştirebilirsin.</string>
+    <string name="common_edit_tomorrow">Yarın tekrar düzenle</string>
 </resources>

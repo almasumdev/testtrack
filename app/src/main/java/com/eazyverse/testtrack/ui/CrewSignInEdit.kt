@@ -41,28 +41,20 @@ internal fun canEditSignIn(
 internal fun RowSheet.withSignInOf(crew: Crew): RowSheet =
     crew.seats.firstOrNull { it.id == seat.id }?.let { copy(seat = seat.copy(notes = it.notes)) } ?: this
 
-/** The app's sign-in as its testers see it, with Edit, or that none is needed, with Add. */
+/** The app's sign-in as its testers see it, or that none is needed. See [TestersEditCard]. */
 @Composable
 internal fun SeatSignInCard(
-    notes: String,
+    seat: CrewSeat,
     modifier: Modifier = Modifier,
     onEdit: () -> Unit,
-) {
-    val none = notes.isBlank()
-    CrewCard(modifier) {
-        ToolRow(
-            Lucide.KeyRound,
-            tr(R.string.seat_signin_edit_title),
-            tr(if (none) R.string.seat_signin_edit_none else R.string.seat_signin_edit_seen),
-        ) {
-            RowPill(tr(if (none) R.string.seat_signin_edit_add else R.string.seat_signin_edit_change), PillKind.SOFT, onClick = onEdit)
-        }
-        if (!none) {
-            Spacer(Modifier.height(8.dp))
-            SignInDetails(notes)
-        }
-    }
-}
+) = TestersEditCard(
+    Lucide.KeyRound,
+    tr(R.string.seat_signin_edit_title),
+    none = if (seat.notes.isBlank()) tr(R.string.seat_signin_edit_none) else null,
+    left = seat.signInChangesLeft,
+    modifier = modifier,
+    onEdit = onEdit,
+) { SignInDetails(seat.notes) }
 
 /** The sheet for the sign-in being changed, wherever [SeatSignInCard] is shown. */
 @Composable
@@ -113,12 +105,10 @@ private fun ColumnScope.SeatSignInForm(
     busy: Boolean,
     told: Boolean,
     onSave: () -> Unit,
-) = TestersEditForm(edit, busy, told, onSave) {
+) = TestersEditForm(edit, busy, notified = if (told) tr(R.string.common_edit_told) else null, onSave) {
     val draft = edit.draft
     edit.oldNote?.let { old ->
         TintBox { SignInDetails(old) }
-        // Nothing to type today, so only what the crew has.
-        if (edit.locked) return@TestersEditForm
         Spacer(Modifier.height(8.dp))
         Text(tr(R.string.seat_signin_edit_old), style = TextStyles.SmallBody, color = Tt.colors.text2)
         Spacer(Modifier.height(16.dp))
@@ -132,7 +122,7 @@ private fun ColumnScope.SeatSignInForm(
         onPassword = { edit.type(edit.draft.copy(password = it)) },
         also = draft.also,
         onAlso = { edit.type(edit.draft.copy(also = it)) },
-        enabled = !busy && !edit.locked,
+        enabled = !busy,
     )
 }
 
@@ -150,7 +140,7 @@ private fun SignInEditPreview(dark: Boolean) =
             )
         Surface {
             Column {
-                SeatSignInCard(seat.notes) {}
+                SeatSignInCard(seat) {}
                 SeatSignInForm(SeatSignInEdit(seat), busy = false, told = true) {}
             }
         }

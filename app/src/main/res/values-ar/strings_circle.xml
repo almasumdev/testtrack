@@ -498,6 +498,7 @@
     <string name="circle_request_none_closed">لم يراجعه أحد قبل إغلاق الطلب.</string>
     <string name="circle_request_none_yet">لا شيء بعد. تظهر المراجعات هنا كلما أخذ أحدهم طلبك.</string>
     <string name="circle_note_none">لم تكتب شيئًا بعد</string>
+    <string name="circle_note_told">سيصل إشعار إلى كل من يراجعه الآن.</string>
     <string name="circle_note_saved">تم حفظ الملاحظة للمختبرين</string>
     <string name="circle_note_unavailable">لا يمكن تغيير الملاحظة الآن. حاول لاحقًا.</string>
     <string name="circle_request_close_title">إغلاق هذا الطلب؟</string>
