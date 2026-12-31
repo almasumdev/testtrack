@@ -30,23 +30,31 @@ svg{display:block;flex:none}
 .hero{background:linear-gradient(160deg,#2A6C94,#143C57);color:#fff;padding:44px 0 56px}
 .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.04;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
 .hero .sub{font-size:19px;color:#D5EAF7;margin-top:10px}
-.tree{margin-top:36px}
-.root{display:flex;justify-content:center}
+.tree{margin-top:34px;display:grid;grid-template-columns:1.12fr repeat(3,1fr);column-gap:24px}
+.root{grid-column:2/5;display:flex;justify-content:center}
 .addr{display:flex;align-items:center;gap:14px;background:var(--cream);color:var(--ink);border-radius:999px;padding:8px 8px 8px 10px;font-weight:700;font-size:21px}
 .addr img{width:48px;height:48px;border-radius:50%}
 .addr span{overflow-wrap:anywhere;line-height:1.2}
-.trunk{height:44px;position:relative;margin:0 calc((100% - 72px)/8)}
-.trunk::before{content:"";position:absolute;left:50%;top:0;height:22px;width:3px;margin-left:-1.5px;background:#80BCDE}
+.trunk{grid-column:2/5;height:44px;position:relative;margin:0 calc((100% - 48px)/6)}
+.trunk::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#80BCDE}
 .trunk::after{content:"";position:absolute;left:-1.5px;right:-1.5px;top:22px;bottom:0;border:3px solid #80BCDE;border-bottom:0;border-radius:14px 14px 0 0}
-.fam{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative}
-.fam::before,.fam::after{content:"";position:absolute;top:-22px;height:22px;width:3px;background:#80BCDE}
-.fam::before{left:calc(37.5% - 4.5px)}.fam::after{left:calc(62.5% + 1.5px)}
-.plat{background:var(--ice);color:var(--ink);border-radius:22px;padding:18px 18px 10px}
-.plat h3{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;padding-bottom:8px}
-.place{display:flex;gap:12px;align-items:center;padding:9px 0;min-height:62px}
-.place img{width:44px;height:44px;border-radius:50%}
-.place b{text-wrap:balance;display:block;font-weight:600;line-height:1.25}
-.place span{display:block;font-size:14px;line-height:1.35;color:var(--ink2)}
+.fam{display:contents}
+.rm{display:flex;align-items:center;gap:16px;border-top:1px solid rgba(255,255,255,.2);padding:14px 0}
+.rm.h{border:0}
+.rm img{width:72px;height:72px;border-radius:50%}
+.rm b{display:block;font-size:23px;line-height:1.15;font-weight:700}
+.rm span{display:block;font-size:16px;line-height:1.35;color:#D5EAF7;margin-top:3px}
+.pc{background:var(--ice);color:var(--ink);padding:0 18px;display:flex;align-items:center;min-height:100px}
+.pc>div{display:flex;align-items:center;gap:12px;width:100%;height:100%;border-top:1px solid var(--line);padding:10px 0}
+.pc.h{border-radius:22px 22px 0 0;min-height:84px}.pc.h>div{border:0}
+.pc.h b{font-size:21px;font-weight:700;line-height:1.15}.pc.z{border-radius:0 0 22px 22px}
+.pc .av{width:44px;height:44px}
+.pc b{display:block;font-weight:600;line-height:1.25;text-wrap:balance}
+.pc>div>div span{display:block;font-size:14.5px;line-height:1.35;color:var(--ink2)}
+.pc .m{display:none}
+.tpi{width:44px;height:44px;flex:none;position:relative;display:grid;place-items:center;color:#fff;font:700 19px/1 var(--third)}
+.tpi svg{position:absolute;inset:0;width:100%;height:100%}.tpi i{position:relative;font-style:normal;top:-1px}
+.also{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:17px;color:#D5EAF7}.also svg{--gh:#fff}
 
 /* jump bar */
 nav{position:sticky;top:0;z-index:5;background:var(--ice);border-bottom:1px solid var(--line)}
@@ -64,7 +72,7 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
 .fr>h3{font-size:18px;line-height:1.25;font-weight:700}
 .fr>p{font-size:15px;line-height:1.35;color:var(--ink2);margin:2px 0 12px;min-height:21px}
 .wide{grid-column:1/-1}.pan{grid-column:1/-1}
-@media (min-width:1368px){.wide{grid-column:span 3}.pan{grid-column:span 2}.pan.one{grid-column:span 1}.pan.big3{grid-column:span 3;columns:2;column-gap:32px}.pan.big3 h3{column-span:all}.wide.tall{grid-row:span 2}.wide.tall .web{height:1369px}}
+@media (min-width:1368px){.wide{grid-column:span 3}.pan{grid-column:span 2}.pan.one{grid-column:span 1}.pan.big3{grid-column:span 3;columns:2;column-gap:32px}.pan.big3 h3,.pan.all h3{column-span:all}.pan.all{grid-column:1/-1;columns:3;column-gap:32px}.wide.tall{grid-row:span 2}.wide.tall .web{height:1369px}}
 
 /* devices */
 .phone{width:308px;height:640px;border:7px solid #14232F;border-radius:38px;background:#fff;overflow:hidden;display:flex;flex-direction:column;color:#111B21;font:400 14px/1.42 var(--third)}
@@ -127,6 +135,12 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
 .rl{display:grid;grid-template-columns:26px 1fr;padding:10px 16px}.rl b{font-size:15px}.rl .tx{grid-column:2;font-size:13.5px;color:#40454B}
 .blue{background:#0866FF;color:#fff;text-align:center;font-weight:600;border-radius:9px;padding:11px;margin:8px 16px 18px}
 .ms .bub{background:#F0F0F0;box-shadow:none;border-radius:18px}
+
+/* pinned chats, Messenger list, topics */
+.posts{display:grid;gap:14px;min-width:0}
+.jn{display:flex;gap:12px;align-items:center;border:1px solid #DADDE1;border-radius:10px;padding:10px 12px;margin:10px 0}.jn b{display:block;line-height:1.25}.jn small{display:block;font-size:13.5px;line-height:1.35;color:#5A5E64}.jn .av{width:46px;height:46px}
+.sfind{margin:2px 16px 8px;background:#F0F2F5;border-radius:999px;padding:9px 16px;color:#5A5E64;flex:none}
+.li small.pv{color:#3B4A54}
 
 /* paste list */
 .pan{background:var(--sky);border-radius:22px;padding:18px 20px 12px}
@@ -211,7 +225,7 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
 .sws{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
 .sw{border:1px solid var(--line);border-radius:22px;padding:18px 20px 8px;background:#fff}
 .sw h3{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.2;padding-bottom:8px}
-.sw h3 img{width:34px;height:34px;border-radius:50%;margin-left:auto}
+.sw h3 img{width:34px;height:34px;border-radius:50%}.ims{display:flex;gap:4px;margin-left:auto}
 .r{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center}
 .r b{font-weight:600}.r p{grid-column:1/-1;font-size:14.5px;line-height:1.4;color:var(--ink2);display:flex;gap:9px;align-items:flex-start}
 .tag{border-radius:999px;font-weight:600;font-size:14px;padding:3px 12px;background:var(--tile)}
@@ -220,18 +234,17 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
 .tog::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:3px;left:3px}
 .tog.on{background:#1F7C67}.tog.on::after{left:17px}
 .tog.x{visibility:hidden;width:0;margin-right:-9px}
-.sw.safe{background:var(--deep);border-color:var(--deep);color:#fff}.sw.safe .r{border-color:rgba(255,255,255,.22);grid-template-columns:auto 1fr}.sw.safe p{color:#D5EAF7}
+.sw.safe{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;background:var(--deep);border-color:var(--deep);color:#fff}.sw.safe .r{border-color:rgba(255,255,255,.22);grid-template-columns:auto 1fr}.sw.safe h3{grid-column:1/-1}.sw.safe .r{align-content:start}.sw.safe p{color:#D5EAF7}
 
 /* week */
 .tb{margin-top:28px;border-collapse:collapse;width:100%}
 .tb th,.tb td{border-top:1px solid var(--line);padding:12px 8px;text-align:center;font-weight:400}
-.tb thead th{border:0;font-size:14px;font-weight:600;line-height:1.2;vertical-align:bottom;width:14%}
+.tb thead th{border:0;font-size:17px;font-weight:600;line-height:1.2;vertical-align:top;width:18%}
 .tb thead th:first-child{width:auto}
-.tb thead svg{margin:0 auto 6px}
+.tb thead img{display:block;width:60px;height:60px;border-radius:50%;margin:0 auto 8px}
+.aps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .tb tbody th{text-align:left;font-size:19px;font-weight:700;line-height:1.25;padding-left:0}
 .tb tbody th span{display:block;font-size:16px;font-weight:400;color:var(--ink2)}
-.ok{width:34px;height:34px;border-radius:50%;background:var(--mint);color:#17253B;display:grid;place-items:center;margin:0 auto}
-.auto{font-size:13.5px;font-weight:600;background:var(--tile);border-radius:999px;padding:4px 10px;display:inline-block;line-height:1.2}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;align-items:start}
 .three .pan{grid-column:auto;padding:6px 18px}.three .cp{border-top:0}.three .tx{margin-bottom:10px}
 
@@ -251,14 +264,19 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
 .lanes .s>svg,.lanes .s>img{width:34px;height:34px;flex:none}.lanes .s>img{border-radius:50%}
 
 @media (max-width:1100px){
-  .fam{grid-template-columns:1fr 1fr}.trunk,.fam::before,.fam::after{display:none}.root{justify-content:flex-start;margin-bottom:24px}
+  .tree{column-gap:12px}.pc{padding:0 12px}.pc .av,.pc .tpi{display:none}.rm img{width:56px;height:56px}.rm b{font-size:19px}
   .sws,.rules{grid-template-columns:1fr 1fr}.three{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
   .wrap{padding:0 16px}
   .hero{padding:28px 0 32px}.hero .sub{font-size:17px}
   .addr{font-size:17px;gap:10px;width:100%}.addr span{flex:1}.addr img{width:42px;height:42px}
-  .fam{grid-template-columns:1fr;gap:14px}
+  .tree{grid-template-columns:repeat(3,1fr);column-gap:0}
+  .root{grid-column:1/-1}.trunk{display:none}.rm.h,.pc.h{display:none}
+  .rm{grid-column:1/-1;border:0;padding:22px 0 10px}.rm img{width:60px;height:60px}.rm b{font-size:22px}
+  .pc,.pc.z{border-radius:0;padding:0 6px;min-height:0}.pc.f{border-radius:18px 0 0 18px}.pc.l{border-radius:0 18px 18px 0}
+  .pc>div{border:0;flex-direction:column;gap:7px;text-align:center;padding:14px 0;justify-content:flex-start}
+  .pc>div>div>b{display:none}.pc .m{display:block}
   section{padding-top:48px}h2{font-size:28px}.under{font-size:17px}
   .grid{display:block}
   .grid>*{margin-bottom:26px}
@@ -267,9 +285,9 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
   .web{height:600px}
   .pics{grid-template-columns:1fr 1fr;gap:22px 16px}
   .cov{grid-template-columns:1fr;gap:12px}
-  .ppl,.sws,.rules{grid-template-columns:minmax(0,1fr)}.ppl,.sws{gap:16px}.rules{gap:22px}
+  .ppl,.sws,.rules,.sw.safe{grid-template-columns:minmax(0,1fr)}.ppl,.sws{gap:16px}.rules{gap:22px}
   .pan{padding:16px 14px 8px}
-  .tb th,.tb td{padding:12px 2px}.tb thead th{width:13.5%;font-size:12.5px}.tb tbody th{font-size:17px}.tb tbody th span{font-size:14.5px}.auto{font-size:12px;padding:4px 7px}.tb thead svg{width:22px;height:22px}
+  .tb th,.tb td{padding:12px 2px}.tb{table-layout:fixed}.tb thead th{font-size:11.5px;width:auto}.tb thead th:first-child{width:88px}.tb thead th:nth-child(2){width:80px}.tb thead img{width:46px;height:46px}.aps{flex-direction:column;align-items:center;gap:5px}.tb tbody th{font-size:16px}.tb tbody th span{font-size:14.5px}
   .lh{display:none}.lanes{margin-top:20px}.lanes::before{left:22px}
   .lanes li{grid-template-columns:44px 1fr;gap:14px;padding:8px 0}
   .lanes .no{grid-column:1}.lanes .s,.lanes .c .s{grid-column:2;text-align:left;flex-direction:row-reverse;justify-content:space-between}
@@ -280,12 +298,13 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
 <body>
 <header class="hero"><div class="wrap">
   <h1>The TestTrack community</h1>
-  <p class="sub">One address leads to every place. All of them are yours.</p>
+  <p class="sub">Four rooms, the same on WhatsApp, Telegram and Facebook. One address leads to all of them.</p>
   <div class="tree">
     <div class="root"><div class="addr"><img src="pictures/testtrack.png" alt=""><span>eazyverse.com/<wbr>testtrack/<wbr>community</span><button class="btn tall" data-t="link">Copy</button></div></div>
     <div class="trunk"></div>
     <div class="fam" id="fam"></div>
   </div>
+  <p class="also" id="also"></p>
 </div></header>
 <nav aria-label="Jump to"><div class="wrap" id="nav"></div></nav>
 <main class="wrap" id="main"></main>
@@ -430,25 +449,37 @@ Developers' chat-এ স্বাগতম।
   fb_name: { l: 'Group name', max: 75, t: 'TestTrack: 12 Testers for 14 Days' },
   fb_desc: { l: 'Description', max: 3000, t: `${ABOUT_EN}
 
-This group is for Android developers who are in closed testing or about to start.
+Our rooms:
+1. Announcements: posts in this group, from the TestTrack team.
+2. Help: questions about the app. A Messenger chat.
+3. Developers' chat: closed testing and Play Console talk. A Messenger chat.
+4. বাংলা আড্ডা: the same talk in Bangla. A Messenger chat.
 
-What to post here:
-1. Questions about closed testing and Play Console.
-2. What you are building, and where you are stuck.
-3. Questions about the TestTrack app.
+The links to the three chats are in the pinned post.
 
-Need testers? Install TestTrack and take a seat in a crew. It is free.
+Rules:
+${RULES_EN}
 
 ${LINKS}
 
 ${ABOUT_BN}
 
-এখানে কী পোস্ট করবেন:
-1. closed testing আর Play Console নিয়ে প্রশ্ন।
-2. কী বানাচ্ছেন, কোথায় আটকে আছেন।
-3. TestTrack অ্যাপ নিয়ে প্রশ্ন।
+তিনটা চ্যাটের লিংক পিন করা পোস্টে আছে।
 
-টেস্টার দরকার? TestTrack ইনস্টল করে crew-তে সিট নিন। এটা ফ্রি।` },
+নিয়ম:
+${RULES_BN}` },
+  fb_chats: { l: 'Our chats post, pin it', t: `Our three chats on Messenger
+
+1. Help: questions about the TestTrack app.
+[Paste the Help link]
+
+2. Developers' chat: closed testing, Play Console and building Android apps.
+[Paste the Developers' chat link]
+
+3. বাংলা আড্ডা: closed testing, Play Console আর অ্যাপ বানানো নিয়ে বাংলায় আড্ডা।
+[Paste the বাংলা আড্ডা link]
+
+লিংকে ট্যাপ করে চ্যাটে জয়েন করুন।` },
   r1t: { l: 'Rule 1, title', max: 50, t: 'Be kind' },
   r1d: { l: 'Rule 1, text', max: 200, t: `Everyone here is building something. Help each other.
 সবার সাথে ভালো ব্যবহার করুন।` },
@@ -461,55 +492,43 @@ ${ABOUT_BN}
   r4t: { l: 'Rule 4, title', max: 50, t: 'No passwords or personal data' },
   r4d: { l: 'Rule 4, text', max: 200, t: `Test logins go in the TestTrack app, not in a post.
 পাসওয়ার্ড বা ব্যক্তিগত তথ্য শেয়ার করবেন না।` },
-  r5t: { l: 'Rule 5, title', max: 50, t: 'The TestTrack team decides' },
-  r5d: { l: 'Rule 5, text', max: 200, t: `The team can remove a post or a member who breaks a rule.
+  r5t: { l: 'Rule 5, title', max: 50, t: 'Ask questions about the app in Help' },
+  r5d: { l: 'Rule 5, text', max: 200, t: `The link to the Help chat is in the pinned post.
+অ্যাপ নিয়ে প্রশ্ন থাকলে Help-এ লিখুন।` },
+  r6t: { l: 'Rule 6, title', max: 50, t: 'The TestTrack team decides' },
+  r6d: { l: 'Rule 6, text', max: 200, t: `The team can remove a post or a member who breaks a rule.
 সিদ্ধান্ত TestTrack টিমের।` },
-  q1: { l: 'Question 1', max: 250, t: `Do you make Android apps, or do you want to test them?
+  q1: { l: 'Question 1', max: 200, t: `Do you make Android apps, or do you want to test them?
 আপনি কি Android অ্যাপ বানান, নাকি টেস্ট করতে চান?` },
-  q2: { l: 'Question 2', max: 250, t: `Is your app in closed testing now? Write its name, or "not yet".
+  q2: { l: 'Question 2', max: 200, t: `Is your app in closed testing now? Write its name, or "not yet".
 আপনার অ্যাপ কি এখন closed testing-এ আছে? নাম লিখুন, না থাকলে "এখনো না" লিখুন।` },
-  q3: { l: 'Question 3', max: 250, t: `Will you follow the rules? No paid testing offers and no review swaps.
+  q3: { l: 'Question 3', max: 200, t: `Will you follow the rules? No paid testing offers and no review swaps.
 নিয়ম মানবেন তো? টাকা নিয়ে টেস্ট করার অফার আর রিভিউ অদলবদল চলবে না।` },
   guide: { l: 'Start here post, pin it', t: GUIDE },
-  ms_name: { l: 'Chat name', t: 'TestTrack: Chat' },
-  ms_pin: { l: 'Welcome message', t: `Welcome. This is the quick chat of the TestTrack group.
-
-1. Say hello and tell us what you are building.
-2. For a longer question, post in the group so others can find the answer.
-
-স্বাগতম। কী বানাচ্ছেন, জানান। বড় প্রশ্ন হলে গ্রুপে পোস্ট করুন, তাহলে অন্যরাও উত্তরটা পাবেন।` },
-
-  tg_name: { l: 'Channel name', max: 128, t: 'TestTrack: News' },
+  tg_name: { l: 'Channel name', max: 128, t: 'TestTrack: Announcements' },
   tg_desc: { l: 'Channel description', max: 255, t: `News about TestTrack, the free app where Android developers test each other's apps. 12 testers for 14 days.
 
 ডেভেলপাররা একে অপরের অ্যাপ টেস্ট করেন, ফ্রি।
 
+Help and chat: t.me/testtrackstart
 All our places: eazyverse.com/testtrack/community` },
-  tgg_name: { l: 'Group name', max: 128, t: 'TestTrack: Help and chat' },
-  tgg_desc: { l: 'Group description', max: 255, t: `Questions about TestTrack, closed testing and Play Console. Be kind, no spam.
+  tg_rules: { l: 'The six rules, pin it', t: `Our six rules, in every room
 
-TestTrack আর closed testing নিয়ে প্রশ্ন করুন এখানে।
+${RULES_EN}
 
-News: t.me/testtrackfree
+আমাদের ছয়টা নিয়ম, সব জায়গায়
+
+${RULES_BN}` },
+  tgg_name: { l: 'Group name', max: 128, t: 'TestTrack' },
+  tgg_desc: { l: 'Group description', max: 255, t: `Help, Developers' chat and বাংলা আড্ডা. Pick a topic and write there.
+
+যেকোনো একটা topic বেছে নিয়ে সেখানে লিখুন।
+
+News and rules: t.me/testtrackfree
 All our places: eazyverse.com/testtrack/community` },
-  tgg_pin: { l: 'Welcome message, pin it', t: `Welcome to TestTrack: Help and chat.
-
-1. Say hello and tell us what you are building.
-2. Something in the app does not work? Send a screenshot and your app version, from the About page.
-3. Need testers? Open TestTrack and take a seat in a crew.
-
-Rules:
-1. Be kind.
-2. No spam and no paid testing offers.
-3. No fake reviews and no review swaps.
-4. Do not share passwords or personal data.
-5. The TestTrack team decides.
-
-স্বাগতম।
-
-1. কী বানাচ্ছেন, জানান।
-2. অ্যাপে কিছু কাজ করছে না? স্ক্রিনশট আর অ্যাপের ভার্সন দিন, ভার্সন About পেজে আছে।
-3. টেস্টার দরকার? TestTrack খুলে crew-তে সিট নিন।` },
+  tp_help: { l: 'Topic name', max: 128, t: 'Help' },
+  tp_chat: { l: 'Topic name', max: 128, t: "Developers' chat" },
+  tp_bn: { l: 'Topic name', max: 128, t: 'বাংলা আড্ডা' },
 
   mon: { l: 'Monday: news', t: `This week in TestTrack
 
@@ -534,11 +553,14 @@ Google Play counts testers who stay opted in for 14 days in a row. If you have e
   fri: { l: 'Friday: one question', t: `What are you building this week, and where are you stuck?
 
 এই সপ্তাহে কী বানাচ্ছেন, আর কোথায় আটকে আছেন?` },
+  wed_bn: { l: 'Wednesday tip in Bangla', t: '' },
+  fri_bn: { l: 'Friday question in Bangla', t: '' },
   rules: { l: 'The six rules', t: `${RULES_EN}
 
 ${RULES_BN}` },
   link: { l: 'Our one address', t: WEB },
 };
+for (const k of ['wed', 'fri']) T[k + '_bn'].t = T[k].t.slice(T[k].t.search(/[\u0980-\u09FF]/));
 
 const BR = {"wa": "<path fill=\"#25D366\" d=\"M17.472 14.382c-.297 -.149 -1.758 -.867 -2.03 -.967 -.273 -.099 -.471 -.148 -.67 .15 -.197 .297 -.767 .966 -.94 1.164 -.173 .199 -.347 .223 -.644 .075 -.297 -.15 -1.255 -.463 -2.39 -1.475 -.883 -.788 -1.48 -1.761 -1.653 -2.059 -.173 -.297 -.018 -.458 .13 -.606 .134 -.133 .298 -.347 .446 -.52 .149 -.174 .198 -.298 .298 -.497 .099 -.198 .05 -.371 -.025 -.52 -.075 -.149 -.669 -1.612 -.916 -2.207 -.242 -.579 -.487 -.5 -.669 -.51 -.173 -.008 -.371 -.01 -.57 -.01 -.198 0 -.52 .074 -.792 .372 -.272 .297 -1.04 1.016 -1.04 2.479 0 1.462 1.065 2.875 1.213 3.074 .149 .198 2.096 3.2 5.077 4.487 .709 .306 1.262 .489 1.694 .625 .712 .227 1.36 .195 1.871 .118 .571 -.085 1.758 -.719 2.006 -1.413 .248 -.694 .248 -1.289 .173 -1.413 -.074 -.124 -.272 -.198 -.57 -.347m-5.421 7.403h-.004a9.87 9.87 0 0 1 -5.031 -1.378l-.361 -.214 -3.741 .982 .998 -3.648 -.235 -.374a9.86 9.86 0 0 1 -1.51 -5.26c.001 -5.45 4.436 -9.884 9.888 -9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45 -4.437 9.884 -9.885 9.884m8.413 -18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335 .157 11.892c0 2.096 .547 4.142 1.588 5.945L.057 24l6.305 -1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89 -5.335 11.893 -11.893a11.821 11.821 0 0 0 -3.48 -8.413Z\"/>", "tg": "<path fill=\"#FFFFFF\" d=\"M0.5999999999999996,12 a11.4,11.4 0 1,0 22.8,0 a11.4,11.4 0 1,0 -22.8,0z\"/><path fill=\"#26A5E4\" d=\"M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12 -12A12 12 0 0 0 12 0a12 12 0 0 0 -.056 0zm4.962 7.224c.1 -.002 .321 .023 .465 .14a.506 .506 0 0 1 .171 .325c.016 .093 .036 .306 .02 .472 -.18 1.898 -.962 6.502 -1.36 8.627 -.168 .9 -.499 1.201 -.82 1.23 -.696 .065 -1.225 -.46 -1.9 -.902 -1.056 -.693 -1.653 -1.124 -2.678 -1.8 -1.185 -.78 -.417 -1.21 .258 -1.91 .177 -.184 3.247 -2.977 3.307 -3.23 .007 -.032 .014 -.15 -.056 -.212s-.174 -.041 -.249 -.024c-.106 .024 -1.793 1.14 -5.061 3.345 -.48 .33 -.913 .49 -1.302 .48 -.428 -.008 -1.252 -.241 -1.865 -.44 -.752 -.245 -1.349 -.374 -1.297 -.789 .027 -.216 .325 -.437 .893 -.663 3.498 -1.524 5.83 -2.529 6.998 -3.014 3.332 -1.386 4.025 -1.627 4.476 -1.635z\"/>", "fb": "<path fill=\"#FFFFFF\" d=\"M0.5,12 a11.5,11.5 0 1,0 23.0,0 a11.5,11.5 0 1,0 -23.0,0z\"/><path fill=\"#0866FF\" d=\"M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0 -4.085 1.848 -5.978 5.858 -5.978 .401 0 .955 .042 1.468 .103a8.68 8.68 0 0 1 1.141 .195v3.325a8.623 8.623 0 0 0 -.653 -.036 26.805 26.805 0 0 0 -.733 -.009c-.707 0 -1.259 .096 -1.675 .309a1.686 1.686 0 0 0 -.679 .622c-.258 .42 -.374 .995 -.374 1.752v1.297h3.919l-.386 2.103 -.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0 -6.627 -5.373 -12 -12 -12s-12 5.373 -12 12c0 5.628 3.874 10.35 9.101 11.647Z\"/>", "gh": "<path fill=\"var(--gh,#142F43)\" d=\"M12 .297c-6.63 0 -12 5.373 -12 12 0 5.303 3.438 9.8 8.205 11.385 .6 .113 .82 -.258 .82 -.577 0 -.285 -.01 -1.04 -.015 -2.04 -3.338 .724 -4.042 -1.61 -4.042 -1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087 -.744 .084 -.729 .084 -.729 1.205 .084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495 .998 .108 -.776 .417 -1.305 .76 -1.605 -2.665 -.3 -5.466 -1.332 -5.466 -5.93 0 -1.31 .465 -2.38 1.235 -3.22 -.135 -.303 -.54 -1.523 .105 -3.176 0 0 1.005 -.322 3.3 1.23 .96 -.267 1.98 -.399 3 -.405 1.02 .006 2.04 .138 3 .405 2.28 -1.552 3.285 -1.23 3.285 -1.23 .645 1.653 .24 2.873 .12 3.176 .765 .84 1.23 1.91 1.23 3.22 0 4.61 -2.805 5.625 -5.475 5.92 .42 .36 .81 1.096 .81 2.22 0 1.606 -.015 2.896 -.015 3.286 0 .315 .21 .69 .825 .57C20.565 22.092 24 17.592 24 12.297c0 -6.627 -5.373 -12 -12 -12\"/>", "play": "<g transform=\"translate(1 0) scale(.0469)\"><path fill=\"#EA4335\" d=\"M199.9 237.8 1.4 470.17c7.22 24.57 30.16 41.81 55.8 41.81 11.16 0 20.93-2.79 29.3-8.37l244.16-139.46-130.76-126.35z\"/><path fill=\"#FBBC04\" d=\"m433.91 205.1-104.65-60-111.61 110.22 113.01 108.83 104.64-58.6c18.14-9.77 30.7-29.3 30.7-50.23-1.4-20.93-13.95-40.46-32.09-50.22z\"/><path fill=\"#34A853\" d=\"M199.42 273.45 329.27 145.1 87.9 8.37C79.53 2.79 68.36 0 57.2 0 30.7 0 6.98 18.14 1.4 41.86l198.02 231.59z\"/><path fill=\"#4285F4\" d=\"M1.39 41.86C0 46.04 0 51.63 0 57.2v397.64c0 5.57 0 9.76 1.4 15.34L217.67 255.32 1.39 41.86z\"/></g>"};
 const EV = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%0A%3CradialGradient%20id%3D%22evSky%22%20cx%3D%2240%25%22%20cy%3D%2238%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231E3A8A%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%230F1B3D%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23070C1F%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22evAccent%22%20cx%3D%2235%25%22%20cy%3D%2230%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237DD3FC%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232563EB%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22evGlow%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233B82F6%22%20stop-opacity%3D%220.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233B82F6%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3C%2Fdefs%3E%0A%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22url%28%23evSky%29%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%228%22%20r%3D%220.35%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%229%22%20r%3D%220.3%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%220.35%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2239%22%20r%3D%220.3%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2233%22%20r%3D%220.25%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2218%22%20r%3D%220.22%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2212%22%20r%3D%220.22%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.3%22%2F%3E%3Cline%20x1%3D%2210.3%22%20y1%3D%2218.5%22%20x2%3D%2221.3%22%20y2%3D%2224.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2221.3%22%20y1%3D%2224.5%22%20x2%3D%2228.3%22%20y2%3D%2210.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2228.3%22%20y1%3D%2210.5%22%20x2%3D%2238.3%22%20y2%3D%2225.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2238.3%22%20y1%3D%2225.5%22%20x2%3D%2227.3%22%20y2%3D%2237.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2227.3%22%20y1%3D%2237.5%22%20x2%3D%2221.3%22%20y2%3D%2224.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%2210.3%22%20cy%3D%2218.5%22%20r%3D%226.5%22%20fill%3D%22url%28%23evGlow%29%22%2F%3E%3Ccircle%20cx%3D%2221.3%22%20cy%3D%2224.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2228.3%22%20cy%3D%2210.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2238.3%22%20cy%3D%2225.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2227.3%22%20cy%3D%2237.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2210.3%22%20cy%3D%2218.5%22%20r%3D%223.6%22%20fill%3D%22url%28%23evAccent%29%22%2F%3E%3C%2Fsvg%3E', EVL = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22212%22%20height%3D%2248%22%20viewBox%3D%220%200%20212%2048%22%20role%3D%22img%22%20aria-label%3D%22EazyVerse%22%3E%0A%3Csvg%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cdefs%3E%0A%3CradialGradient%20id%3D%22evSky%22%20cx%3D%2240%25%22%20cy%3D%2238%25%22%20r%3D%2275%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231E3A8A%22%2F%3E%3Cstop%20offset%3D%220.55%22%20stop-color%3D%22%230F1B3D%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23070C1F%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22evAccent%22%20cx%3D%2235%25%22%20cy%3D%2230%25%22%20r%3D%2270%25%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237DD3FC%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232563EB%22%2F%3E%3C%2FradialGradient%3E%0A%3CradialGradient%20id%3D%22evGlow%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233B82F6%22%20stop-opacity%3D%220.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233B82F6%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%0A%3C%2Fdefs%3E%0A%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2211%22%20fill%3D%22url%28%23evSky%29%22%2F%3E%3Ccircle%20cx%3D%227%22%20cy%3D%228%22%20r%3D%220.35%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%229%22%20r%3D%220.3%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%220.35%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2239%22%20r%3D%220.3%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2233%22%20r%3D%220.25%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2218%22%20r%3D%220.22%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2212%22%20r%3D%220.22%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.3%22%2F%3E%3Cline%20x1%3D%2210.3%22%20y1%3D%2218.5%22%20x2%3D%2221.3%22%20y2%3D%2224.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2221.3%22%20y1%3D%2224.5%22%20x2%3D%2228.3%22%20y2%3D%2210.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2228.3%22%20y1%3D%2210.5%22%20x2%3D%2238.3%22%20y2%3D%2225.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2238.3%22%20y1%3D%2225.5%22%20x2%3D%2227.3%22%20y2%3D%2237.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Cline%20x1%3D%2227.3%22%20y1%3D%2237.5%22%20x2%3D%2221.3%22%20y2%3D%2224.5%22%20stroke%3D%22%23CBD5E1%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%2210.3%22%20cy%3D%2218.5%22%20r%3D%226.5%22%20fill%3D%22url%28%23evGlow%29%22%2F%3E%3Ccircle%20cx%3D%2221.3%22%20cy%3D%2224.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2228.3%22%20cy%3D%2210.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2238.3%22%20cy%3D%2225.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2227.3%22%20cy%3D%2237.5%22%20r%3D%222.7%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%2210.3%22%20cy%3D%2218.5%22%20r%3D%223.6%22%20fill%3D%22url%28%23evAccent%29%22%2F%3E%3C%2Fsvg%3E%0A%3Ctext%20x%3D%2262%22%20y%3D%2232%22%20font-family%3D%22Inter%2C%20system-ui%2C%20-apple-system%2C%20%27Segoe%20UI%27%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2225%22%20letter-spacing%3D%22-0.6%22%3E%3Ctspan%20fill%3D%22%230F172A%22%3EEazy%3C%2Ftspan%3E%3Ctspan%20fill%3D%22%232563EB%22%3EVerse%3C%2Ftspan%3E%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A';
@@ -569,23 +591,31 @@ const phone = (inner, cls = '') => `<div class="phone ${cls}">${st}${inner}</div
 const scr = (html, cls = '') => `<div class="scr ${cls}" tabindex="0" role="group" aria-label="Screen, scroll to see all">${html}</div>`;
 const btn = (k, w = 'Copy') => `<button class="btn" data-t="${k}" aria-label="${w} ${esc(T[k].l)}">${w}</button>`;
 const cp = (k, open) => `<div class="cp"><details${open ? ' open' : ''}><summary><span>${T[k].l}${T[k].max ? ` <small>${T[k].t.length} of ${T[k].max}</small>` : ''}</span></summary>${tx(T[k].t)}</details><div class="bs">${btn(k)}</div></div>`;
+const cn = k => cp(k).replace('Group name', 'Chat name').replace(/ <small>.*?<\/small>/, '').replace('Copy Group name', 'Copy Chat name');
+const cpw = (k, bn) => `<div class="pan"><div class="cp${bn ? ' two' : ''}"><details open><summary><span>${T[k].l}</span></summary>${tx(T[k].t)}</details><div class="bs">${btn(k)}${bn ? btn(k + '_bn', 'বাংলা') : ''}</div></div></div>`;
 const rule = n => `<div class="cp two"><details><summary><span>Rule ${n}: ${T[`r${n}t`].t}</span></summary>${tx(T[`r${n}d`].t)}</details><div class="bs">${btn(`r${n}t`, 'Title')}${btn(`r${n}d`, 'Text')}</div></div>`;
 const pan = (body, cls = '') => `<div class="pan ${cls}"><h3>Copy and paste</h3>${body}</div>`;
 const ph = (img, name) => `<h4>${img ? `<img src="${pic(img)}" alt="">` : ''}${name}</h4>`;
 const sec = (id, h, p, body) => `<section id="${id}"><h2>${h}</h2>${p ? `<p class="under">${p}</p>` : ''}${body}</section>`;
 
 /* family */
-const FAM = [
-  ['wa', 'WhatsApp', [['testtrack', 'TestTrack', 'Announcements. Only you post.'], ['help', 'TestTrack: Help', 'Questions about the app.'], ['chat', "TestTrack: Developers' chat", 'Closed testing and Play Console.'], ['bangla', 'TestTrack: বাংলা আড্ডা', 'The same talk in Bangla.']]],
-  ['fb', 'Facebook', [['testtrack', 'TestTrack: 12 Testers for 14 Days', 'The group. Posts and questions.'], ['chat', 'TestTrack: Chat', 'One Messenger chat, opened from the group.']]],
-  ['tg', 'Telegram', [['testtrack', 'TestTrack: News', 'The channel. Only you post.'], ['chat', 'TestTrack: Help and chat', 'The group. Questions and talk.']]],
-  ['gh', 'GitHub', [['testtrack', 'TestTrack', 'The code of the app, open to read.']]],
+const TPC = { help: ['#FB6F5F', 'H'], chat: ['#4DB36A', 'D'], bangla: ['#4C9ED9', 'ব'] };
+const tpi = (k, w = 44) => `<span class="tpi" style="width:${w}px;height:${w}px;font-size:${w * .42}px"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="${TPC[k][0]}" d="M22 4c11 0 19 7 19 16.500S33 37 22 37c-1.600 0-3.200-.2-4.700-.5C14.500 39.500 10.500 41 6 41c2-2 3-4.500 3-7.500C5.200 30.500 3 26 3 20.500 3 11 11 4 22 4z"/></svg><i>${TPC[k][1]}</i></span>`;
+const avr = k => `<img class="av" src="${pic(k)}" alt="">`;
+const ROOMS = [
+  ['testtrack', 'Announcements', 'Only you post here.', ['TestTrack', 'Announcements group'], ['TestTrack: Announcements', 'Channel'], ['TestTrack: 12\u00a0Testers for\u00a014\u00a0Days', 'Posts in the group']],
+  ['help', 'Help', 'Questions about the app.', ['TestTrack: Help', 'Group'], ['Help', 'Topic'], ['TestTrack: Help', 'Messenger chat']],
+  ['chat', "Developers' chat", 'Closed testing and Play Console.', ["TestTrack: Developers' chat", 'Group'], ["Developers' chat", 'Topic'], ["TestTrack: Developers' chat", 'Messenger chat']],
+  ['bangla', 'বাংলা আড্ডা', 'The same talk in Bangla.', ['TestTrack: বাংলা আড্ডা', 'Group'], ['বাংলা আড্ডা', 'Topic'], ['TestTrack: বাংলা আড্ডা', 'Messenger chat']],
 ];
-document.getElementById('fam').innerHTML = FAM.map(([b, n, l]) => `<div class="plat"><h3>${brand(b, 28)}${n}</h3>${l.map(([i, a, c]) => `<div class="place"><img src="${pic(i)}" alt=""><div><b>${a}</b><span>${c}</span></div></div>`).join('')}</div>`).join('');
+const PL = [['wa', 'WhatsApp', 'One community'], ['tg', 'Telegram', 'One channel, one group'], ['fb', 'Facebook', 'One group, three chats']];
+document.getElementById('fam').innerHTML = '<div class="rm h"></div>' + PL.map(([b, n, s]) => `<div class="pc h"><div>${brand(b, 34)}<div><b>${n}</b><span>${s}</span></div></div></div>`).join('') +
+  ROOMS.map(([k, n, s, ...c], i) => `<div class="rm"><img src="${pic(k)}" alt=""><div><b>${n}</b><span>${s}</span></div></div>` + c.map(([a, w], j) => `<div class="pc${i === 3 ? ' z' : ''}${j === 0 ? ' f' : j === 2 ? ' l' : ''}"><div>${j === 1 && i ? tpi(k) : avr(k)}<span class="m">${brand(PL[j][0], 30)}</span><div><b>${a}</b><span>${w}</span></div></div></div>`).join('')).join('');
+document.getElementById('also').innerHTML = `${brand('gh', 26)}<span>GitHub is on the same address too, for people who want to read the code.</span>`;
 
 /* pictures */
 const dl = (f, w) => `<a class="btn" href="pictures/${f}.png" download>Save ${w}</a>`;
-const pictures = `<div class="pics">${[['testtrack', 'TestTrack', 'News places and the bot'], ['help', 'Help', 'WhatsApp Help'], ['chat', 'Chat', 'WhatsApp, Messenger, Telegram group'], ['bangla', 'বাংলা আড্ডা', 'WhatsApp Bangla chat']].map(([f, n, w]) => `<div class="pic"><img src="${pic(f)}" alt="${n} picture"><h3>${n}</h3><p>${w}</p>${dl(f, 'picture')}</div>`).join('')}</div>
+const pictures = `<div class="pics">${[['testtrack', 'TestTrack', 'All announcements, the Telegram group and the bot'], ['help', 'Help', 'WhatsApp and Messenger'], ['chat', 'Chat', 'WhatsApp and Messenger'], ['bangla', 'বাংলা আড্ডা', 'WhatsApp and Messenger']].map(([f, n, w]) => `<div class="pic"><img src="${pic(f)}" alt="${n} picture"><h3>${n}</h3><p>${w}</p>${dl(f, 'picture')}</div>`).join('')}</div>
 <div class="cov"><img src="pictures/facebook-cover.png" alt="Cover: 12 testers for 14 days"><div><h3>Facebook cover</h3><p>The words stay inside the picture on a phone and on a computer.</p>${dl('facebook-cover', 'cover')}</div></div>`;
 
 /* WhatsApp */
@@ -605,25 +635,30 @@ ${fr('বাংলা আড্ডা', 'Bangla only', phone(waHead('bangla', 'T
 
 /* Facebook */
 const evwho = s => `<div class="who"><img class="av" src="${EV}" alt=""><div><b>EazyVerse</b><small>${s}</small></div></div>`;
+const FC = [['help', 'help_name', 'Questions about the TestTrack app.'], ['chat', 'chat_name', 'Closed testing, Play Console and building Android apps.'], ['bangla', 'bn_name', 'closed testing আর Play Console নিয়ে বাংলায় আড্ডা।']];
+const fbChats = `<div class="tx">Our three chats on Messenger</div>${FC.map(([k, n, s]) => `<div class="jn"><img class="av" src="${pic(k)}" alt=""><div><b>${T[n].t}</b><small>${s}</small><span class="lnk">The chat link</span></div></div>`).join('')}<div class="tx">লিংকে ট্যাপ করে চ্যাটে জয়েন করুন।</div>`;
 const fb = `<div class="grid">
-${fr('The group', 'Cover, name and the pinned post', `<div class="web"><div class="url"><span>facebook.com</span></div>${scr(`<div class="top"><img class="cover" src="pictures/facebook-cover.png" alt=""><div class="fbh"><h4>${T.fb_name.t}</h4><div class="m">${ic('lock', 14)}Private group, by <b>EazyVerse</b></div><div class="fbb"><span class="p">Join group</span><span>Share</span></div><div class="tabs"><span>About</span><span class="on">Discussion</span><span>Chats</span><span>Files</span></div></div></div><div class="cols"><div class="card">${evwho(`${ic('pin', 13)} Pinned post`)}${tx(T.guide.t)}</div><div class="card" style="align-self:start"><h5>About this group</h5>${tx(T.fb_desc.t)}</div></div>`, 'fb')}</div>`, 'wide tall')}
+${fr('The group', 'Cover, name and the pinned post', `<div class="web"><div class="url"><span>facebook.com</span></div>${scr(`<div class="top"><img class="cover" src="pictures/facebook-cover.png" alt=""><div class="fbh"><h4>${T.fb_name.t}</h4><div class="m">${ic('lock', 14)}Private group, by <b>EazyVerse</b></div><div class="fbb"><span class="p">Join group</span><span>Share</span></div><div class="tabs"><span>About</span><span class="on">Discussion</span><span>People</span><span>Files</span></div></div></div><div class="cols"><div class="posts"><div class="card">${evwho(`${ic('pin', 13)} Pinned post`)}${fbChats}</div><div class="card">${evwho(`${ic('pin', 13)} Pinned post`)}${tx(T.guide.t)}</div></div><div class="card" style="align-self:start"><h5>About this group</h5>${tx(T.fb_desc.t)}</div></div>`, 'fb')}</div>`, 'wide tall')}
 <div class="strip">
 ${fr('Joining', 'Three questions, then you approve', phone(`<div class="bar">${ic('back')}<div class="n"><b>Answer questions</b></div></div>` + scr(`${['q1', 'q2', 'q3'].map(q => `<div class="fq">${tx(T[q].t)}<div>Write your answer</div></div>`).join('')}<div class="blue">Submit</div>`)))}
-${fr('Five rules', 'Facebook shows them to new members', phone(`<div class="bar">${ic('back')}<div class="n"><b>Group rules</b></div></div>` + scr([1, 2, 3, 4, 5].map(n => `<div class="rl"><b>${n}</b><b>${T[`r${n}t`].t}</b>${tx(T[`r${n}d`].t)}</div>`).join(''))))}
-${fr('Messenger chat', 'One chat, opened from the group', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('chat')}" alt=""><div class="n"><b>TestTrack: Chat</b><small>${T.fb_name.t}</small></div></div>` + scr(`<div class="chat ms">${bub('EazyVerse', T.ms_pin.t)}</div>`) + `<div class="inp"><span style="background:#F0F0F0">Aa</span><i style="background:#0866FF">${ic('send', 18)}</i></div>`))}
-</div>${pan(ph('testtrack', 'Group') + cp('fb_name') + cp('fb_desc') + cp('guide') + cp('first') + ph('', 'Rules') + [1, 2, 3, 4, 5].map(rule).join('') + ph('', 'Join questions') + cp('q1') + cp('q2') + cp('q3') + ph('chat', 'Messenger chat') + cp('ms_name') + cp('ms_pin'), 'big3')}</div>`;
+${fr('Six rules', 'The same six as everywhere', phone(`<div class="bar">${ic('back')}<div class="n"><b>Group rules</b></div></div>` + scr([1, 2, 3, 4, 5, 6].map(n => `<div class="rl"><b>${n}</b><b>${T[`r${n}t`].t}</b>${tx(T[`r${n}d`].t)}</div>`).join(''))))}
+${fr('The three chats', 'How they look in Messenger', phone(`<div class="bar"><div class="n" style="padding-left:6px"><b style="font-size:22px">Chats</b></div></div><div class="sfind">Search</div>` + scr(`${li('help', T.help_name.t, 'Welcome to Help. Ask here when something in TestTrack does not work.')}${li('chat', T.chat_name.t, "Welcome to the Developers' chat.")}${li('bangla', T.bn_name.t, 'বাংলা আড্ডায় স্বাগতম।')}`)))}
+${FC.map(([k, n], i) => fr(['Help', "Developers' chat", 'বাংলা আড্ডা'][i], 'Same welcome message as WhatsApp', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic(k)}" alt=""><div class="n"><b>${T[n].t}</b><small>Messenger</small></div></div>` + scr(`<div class="chat ms">${bub('TestTrack team', T[['help_pin', 'chat_pin', 'bn_pin'][i]].t)}</div>`) + `<div class="inp"><span style="background:#F0F0F0">Aa</span><i style="background:#0866FF">${ic('send', 18)}</i></div>`))).join('')}
+</div>${pan(ph('testtrack', 'Group') + cp('fb_name') + cp('fb_desc') + cp('fb_chats') + cp('guide') + cp('first') + ph('', 'Rules') + [1, 2, 3, 4, 5, 6].map(rule).join('') + ph('', 'Join questions') + cp('q1') + cp('q2') + cp('q3') + ph('help', 'Help chat') + cn('help_name') + cp('help_pin') + ph('chat', "Developers' chat") + cn('chat_name') + cp('chat_pin') + ph('bangla', 'বাংলা আড্ডা') + cn('bn_name') + cp('bn_pin'), 'all')}</div>`;
 
 /* Telegram */
 const tgp = (t, s) => `<div class="pin"><span><b>${t}</b>${s}</span></div>`;
+const tli = (k, n, s) => `<div class="li">${tpi(k)}<div class="n"><b>${n}</b><small>${s}</small></div></div>`;
 const tg = `<div class="grid"><div class="strip">
-${fr('The channel', 'Only you post here', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('testtrack')}" alt=""><div class="n"><b>TestTrack: News</b><small>64 subscribers</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Start here: how TestTrack works') + scr(`<div class="chat"><div class="bub"><div class="w">TestTrack: News</div>${tx(T.guide.t)}<div class="cm">Leave a comment</div></div><div class="bub"><div class="w">TestTrack: News</div>${tx(T.first.t)}<div class="cm">Leave a comment</div></div></div>`, 'tgbg') + '<div class="foot" style="color:#2578C7;font-weight:600">Mute</div>', 'tg'))}
-${fr('Channel page', 'Same address as before', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big"><img src="${pic('testtrack')}" alt=""><b>TestTrack: News</b><small>64 subscribers</small></div><div class="gapb"></div><div class="pad"><span class="lnk">t.me/testtrackfree</span><br><small style="color:#5B6B74;font-size:13px">Link</small><br><br>${tx(T.tg_desc.t)}<small style="color:#5B6B74;font-size:13px">Description</small></div><div class="gapb"></div>${li('chat', 'TestTrack: Help and chat', 'Discussion group')}`), 'tg'))}
-${fr('The group', 'Questions and talk', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('chat')}" alt=""><div class="n"><b>TestTrack: Help and chat</b><small>16 members</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Welcome to TestTrack: Help and chat.') + scr(`<div class="chat">${bub('TestTrack team', T.tgg_pin.t)}</div>`, 'tgbg') + `<div class="inp"><span style="background:#F0F3F5">Message</span><i style="background:#3390EC">${ic('mic', 19)}</i></div>`, 'tg'))}
-</div>${pan(ph('testtrack', 'Channel') + cp('tg_name') + cp('tg_desc') + cp('guide') + cp('first') + ph('chat', 'Group') + cp('tgg_name') + cp('tgg_desc') + cp('tgg_pin'), 'one')}</div>`;
+${fr('Announcements', 'The channel. Only you post', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('testtrack')}" alt=""><div class="n"><b>${T.tg_name.t}</b><small>64 subscribers</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Start here: how TestTrack works') + scr(`<div class="chat">${[T.guide.t, T.tg_rules.t, T.first.t].map(x => `<div class="bub"><div class="w">${T.tg_name.t}</div>${tx(x)}</div>`).join('')}</div>`, 'tgbg') + '<div class="foot" style="color:#2578C7;font-weight:600">Mute</div>', 'tg'))}
+${fr('Channel page', 'Same address as before', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big"><img src="${pic('testtrack')}" alt=""><b>${T.tg_name.t}</b><small>64 subscribers</small></div><div class="gapb"></div><div class="pad"><span class="lnk">t.me/testtrackfree</span><br><small style="color:#5B6B74;font-size:13px">Link</small><br><br>${tx(T.tg_desc.t)}<small style="color:#5B6B74;font-size:13px">Description</small></div>`), 'tg'))}
+${fr('The group and its topics', 'Three topics, one for each room', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('testtrack')}" alt=""><div class="n"><b>${T.tgg_name.t}</b><small>16 members</small></div>${ic('dots')}</div>` + scr(`${tli('help', T.tp_help.t, 'Welcome to Help. Ask here when something in TestTrack does not work.')}${tli('chat', T.tp_chat.t, "Welcome to the Developers' chat.")}${tli('bangla', T.tp_bn.t, 'বাংলা আড্ডায় স্বাগতম।')}`), 'tg'))}
+${fr('One topic open', 'Same welcome message as WhatsApp', phone(`<div class="bar">${ic('back')}${tpi('help', 38)}<div class="n"><b>${T.tp_help.t}</b><small>TestTrack</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Welcome to Help.') + scr(`<div class="chat">${bub('TestTrack team', T.help_pin.t)}</div>`, 'tgbg') + `<div class="inp"><span style="background:#F0F3F5">Message</span><i style="background:#3390EC">${ic('mic', 19)}</i></div>`, 'tg'))}
+</div>${pan(ph('testtrack', 'Channel') + cp('tg_name') + cp('tg_desc') + cp('guide') + cp('tg_rules') + cp('first') + ph('testtrack', 'Group') + cp('tgg_name') + cp('tgg_desc') + ph('help', 'Topic 1') + cp('tp_help') + cp('help_pin') + ph('chat', 'Topic 2') + cp('tp_chat') + cp('chat_pin') + ph('bangla', 'Topic 3') + cp('tp_bn') + cp('bn_pin'), 'all')}</div>`;
 
 /* app and web */
 const sr = (b, n, s, go = 'Join', soft) => `<div class="sr">${brand(b, 34)}<div class="n"><b>${n}</b><small>${s}</small></div><em class="${soft ? 's' : ''}">${go}</em></div>`;
-const site = `<div class="sh"><img src="${EVL}" alt="EazyVerse"><span>All apps</span></div><div class="sg"><div class="hd"><img src="${pic('testtrack')}" alt=""><h4>TestTrack community</h4><p>Android developers who test each other's apps. Pick the place you use most.</p><span class="get">${brand('play', 19)}Get the app</span></div><div>${sr('wa', 'WhatsApp', "News, Help, Developers' chat and বাংলা আড্ডা")}${sr('fb', 'Facebook group', 'Posts, questions and a Messenger chat')}${sr('tg', 'Telegram news', 'The channel')}${sr('tg', 'Telegram group', 'Help and chat')}${sr('gh', 'GitHub', 'Read the code of the app', 'Open', 1)}</div></div>`;
+const site = `<div class="sh"><img src="${EVL}" alt="EazyVerse"><span>All apps</span></div><div class="sg"><div class="hd"><img src="${pic('testtrack')}" alt=""><h4>TestTrack community</h4><p>Android developers who test each other's apps. The rooms are the same everywhere, so pick the app you use most.</p><span class="get">${brand('play', 19)}Get the app</span></div><div>${sr('wa', 'WhatsApp', "Announcements, Help, Developers' chat and বাংলা আড্ডা")}${sr('tg', 'Telegram group', "Help, Developers' chat and বাংলা আড্ডা")}${sr('tg', 'Telegram channel', 'Announcements')}${sr('fb', 'Facebook group', "Announcements, with links to the three Messenger chats")}${sr('gh', 'GitHub', 'Read the code of the app', 'Open', 1)}</div></div>`;
 const about = th => phone(`<div class="pb"><span>${ic('back', 24)}</span>About</div>` + scr(`<div class="ab"><div class="mk"></div><div class="nm">TestTrack</div><div class="v">v2.8.8</div><div class="l">Open each other's apps for fourteen days to get through Play's closed testing, and trade real feedback for tix.</div><div class="q">Enjoying TestTrack?</div><div class="stars">${`<span>${ic('star', 32, 1.6)}</span>`.repeat(5)}</div><div class="q" style="margin-top:14px">Join the community</div><div class="c">Ask other members or read the code.</div><div class="tiles">${[['wa', 'WhatsApp'], ['tg', 'Telegram'], ['fb', 'Facebook'], ['gh', 'GitHub']].map(([b, n]) => `<div><i>${brand(b, 28)}</i>${n}</div>`).join('')}</div><div class="mkr"><i>${ic('user', 24)}</i><div><b>EazyVerse Studio</b><small>Mobile app developer</small></div></div><div class="pill">Start a project</div><div class="pill q2">eazyverse.com</div></div>`), `app ${th}`);
 const own = `<div class="grid">
 ${fr('The web page', 'The one address you share everywhere', `<div class="web"><div class="url"><span>eazyverse.com/testtrack/community</span></div>${scr(site, 'site')}</div>`, 'wide')}
@@ -640,24 +675,25 @@ const rules = `<ol class="rules">${E.map((e, i) => `<li><i>${ic(RI[i], 28, 2.4)}
 const O = ['own', 'Owner only'], H = ['', 'Owner and helpers'], A = ['all', 'Everyone'];
 const r = (q, [c, a], how, sw) => `<div class="r"><b>${q}</b><span class="tag ${c}">${a}</span><p><span class="tog ${sw === undefined ? 'x' : sw ? 'on' : ''}"></span><span>${how}</span></p></div>`;
 const Q = ['Post', 'Add people', 'Change name and picture', 'Approve new members', 'Helpers'];
-const sw = (b, n, img, rows) => `<div class="sw"><h3>${brand(b, 26)}${n}<img src="${pic(img)}" alt=""></h3>${rows.map((x, i) => r(Q[i], ...x)).join('')}</div>`;
+const sw = (b, n, img, rows) => `<div class="sw"><h3>${b === 'ms' ? MSG(26) : brand(b, 26)}${n}<span class="ims">${img.split(' ').map(k => `<img src="${pic(k)}" alt="">`).join('')}</span></h3>${rows.map((x, i) => Array.isArray(x[0]) ? r(Q[i], ...x) : r(...x)).join('')}</div>`;
 const NONE = ['', 'None'], NO = ['', 'Off'], YES = ['all', 'On'];
 const perms = `<div class="ppl"><div class="o">${ic('key', 44, 2.2)}<div><h3>Owner: you, one person</h3><p>Makes every place from your own accounts. Nobody else becomes owner or full admin.</p></div></div><div class="h">${ic('users', 44, 2.2)}<div><h3>Helpers: people you trust</h3><p>They answer questions, delete bad messages and remove spammers. Start with one.</p></div></div></div>
 <div class="sws">
 ${sw('wa', 'Announcements', 'testtrack', [[O, 'WhatsApp does this by itself.'], [O, 'In the community settings, let only admins add people. Others join by link.'], [O, 'Only community admins can.'], [NO, 'One tap on the link and they are in.', false], [NONE, 'Never make a helper a community admin.']])}
-${sw('wa', 'The three groups', 'chat', [[A, 'Members can send messages.', true], [H, '"Add other members"', false], [H, '"Edit group settings"', false], [NO, '"Approve new members". Turn it on if spam starts.', false], [['', 'Group admin'], 'A group admin can do almost everything in that group. Pick with care.']])}
-${sw('tg', 'News channel', 'testtrack', [[O, 'A channel works this way.'], [O, 'People join by link.'], [O, 'Only you, as the owner.'], [NO, 'The channel is public.', false], [NONE, 'Add no other admin.']])}
-${sw('tg', 'Help and chat group', 'chat', [[A, 'Members can send messages.', true], [H, '"Add Members"', false], [O, '"Change Group Info"', false], [NO, 'The group is public.', false], [['', 'Admin, two rights'], 'Turn on only "Delete Messages" and "Ban Users".']])}
-${sw('fb', 'Facebook group', 'testtrack', [[A, 'A helper approves each post first.', true], [A, 'Members can invite. You still approve.', true], [O, 'Only admins can.'], [YES, 'After the three questions.', true], [['', 'Moderator'], 'Never "Admin".']])}
+${sw('tg', 'Channel', 'testtrack', [[O, 'A channel works this way.'], [O, 'People join by link.'], [O, 'Only you, as the owner.'], [NO, 'The channel is public.', false], [NONE, 'Add no other admin.']])}
+${sw('fb', 'Facebook group', 'testtrack', [[O, 'Let only admins post. Members can comment.'], [A, 'Members can invite. You still approve.', true], [O, 'Only admins can.'], [YES, 'After the three questions.', true], [['', 'Moderator'], 'They approve people and remove bad comments. Never "Admin".']])}
+${sw('wa', 'Three groups', 'help chat bangla', [[A, 'Members can send messages.', true], [H, '"Add other members"', false], [H, '"Edit group settings"', false], [NO, '"Approve new members". Turn it on if spam starts.', false], [['', 'Group admin'], 'A group admin can do almost everything in that group. Pick with care.']])}
+${sw('tg', 'Group with topics', 'help chat bangla', [[A, 'Members can send messages.', true], [H, '"Add Members"', false], [O, '"Change Group Info"', false], [NO, 'The group is public.', false], [['', 'Admin, two rights'], 'Turn on only "Delete Messages" and "Ban Users".'], ['Make new topics', O, 'Members cannot make topics.', false]])}
+${sw('ms', 'Three Messenger chats', 'help chat bangla', [[A, 'Everyone in the chat can write.'], [A, '"Invitation link"', true], [A, 'Messenger lets anyone in a chat do this. Put it back if someone does.'], [NO, 'Turn it on if spam starts.', false], [NONE, 'Another admin could take your admin role. Stay the only one.']])}
 <div class="sw safe"><h3>${ic('lock', 26)}Keep it yours</h3>${[['wa', 'WhatsApp', 'Turn on "Two-step verification" and add your email.'], ['tg', 'Telegram', 'Turn on "Two-Step Verification" and add your email.'], ['fb', 'Facebook', 'Turn on "Two-factor authentication". Make your profile and the EazyVerse page the only admins.']].map(([b, n, s]) => `<div class="r">${brand(b, 28)}<b>${n}</b><p>${s}</p></div>`).join('')}</div>
 </div><p class="under" style="margin-top:18px;font-size:16px">Words in "quotes" are the words on the screen. The rest is in our own words, because the apps rename things.</p>`;
 
 /* week */
-const y = `<span class="ok" role="img" aria-label="Post here">${ic('check', 20, 3)}</span>`, au = '<span class="auto">By itself</span>', no = '';
-const week = `<table class="tb"><thead><tr><th></th>${[['wa', 'News'], ['wa', 'Chats'], ['fb', 'Group'], ['tg', 'News'], ['tg', 'Group']].map(([b, n]) => `<th scope="col">${brand(b, 28)}${n}</th>`).join('')}</tr></thead><tbody>
-${[['Monday', 'What is new', [y, no, y, y, au]], ['Wednesday', 'One tip', [no, y, y, y, au]], ['Friday', 'One question', [no, y, y, no, y]], ['Every day', 'Answer questions', [no, y, y, no, y]], ['First of the month', 'Pin the welcome again', [no, y, no, no, no]]].map(([d, w, c]) => `<tr><th scope="row">${d}<span>${w}</span></th>${c.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
-<p class="under">Write one text and paste it in every place with a tick. A WhatsApp pin lasts 30 days at most, so it needs a new one each month.</p>
-<div class="three">${['mon', 'wed', 'fri'].map(k => `<div class="pan">${cp(k, true)}</div>`).join('')}</div>`;
+const L3 = '<span class="aps" role="img" aria-label="Post in WhatsApp, Telegram and Facebook">' + ['wa', 'tg', 'fb'].map(b => brand(b, 28)).join('') + '</span>', L1 = `<span class="aps" role="img" aria-label="WhatsApp only">${brand('wa', 28)}</span>`;
+const week = `<table class="tb"><thead><tr><th></th>${ROOMS.map(([k, n]) => `<th scope="col"><img src="${pic(k)}" alt="">${n}</th>`).join('')}</tr></thead><tbody>
+${[['Monday', 'What is new', [L3, '', '', '']], ['Wednesday', 'One tip', ['', '', L3, L3]], ['Friday', 'One question', ['', '', L3, L3]], ['Every day', 'Answer questions', ['', L3, L3, L3]], ['First of the month', 'Pin the welcome again', ['', L1, L1, L1]]].map(([d, w, c]) => `<tr><th scope="row">${d}<span>${w}</span></th>${c.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
+<p class="under">Write one text and paste it in every app you see. In বাংলা আড্ডা paste only the Bangla part. A WhatsApp pin lasts 30 days at most, so it needs a new one each month.</p>
+<div class="three">${cpw('mon')}${cpw('wed', 1)}${cpw('fri', 1)}</div>`;
 
 /* order */
 const im = k => `<img src="${pic(k)}" alt="">`;
@@ -667,22 +703,25 @@ const ST = [
   ['c', 'Build the web page', 'eazyverse.com/testtrack/community, with Telegram and GitHub on it.', ic('globe')],
   ['y', 'Make the WhatsApp community', 'Name, picture and description.', brand('wa')],
   ['y', 'Add its three groups', "Help, Developers' chat and বাংলা আড্ডা.", brand('wa')],
-  ['y', 'Make the Facebook group from the EazyVerse page', 'Cover, description, five rules, three questions.', brand('fb')],
-  ['y', 'Start one Messenger chat in the group', 'Name, picture and welcome message.', MSG(24)],
-  ['y', 'Change the Telegram channel, group and bot', 'New picture on all three. New names and descriptions. Then set the group as the channel\'s "Discussion".', brand('tg')],
+  ['y', 'Change the Telegram channel and bot', 'New picture on both. New channel name and description. If the channel has a "Discussion" group, unlink it, or Topics will not turn on.', brand('tg')],
+  ['y', 'Turn on "Topics" in the Telegram group', 'Group settings, then "Topics". New name, picture and description too.', brand('tg')],
+  ['y', 'Make its three topics', 'Pick a red icon for Help, green for Developers\' chat, blue for বাংলা আড্ডা. The color cannot change later. Hide the topic called General.', tpi('help', 34)],
+  ['y', 'Make the Facebook group from the EazyVerse page', 'Cover, description, six rules, three questions.', brand('fb')],
+  ['y', 'Make three Messenger chats', 'Add two people you know to start each one. Set name and picture, then turn on "Invitation link".', MSG(24)],
+  ['y', 'Pin the chats post in the Facebook group', 'Paste the three links into it.', ic('pin')],
   ['y', 'Set the switches', 'As in "Who can do what".', ic('switch')],
   ['y', 'Send Claude the new links', 'WhatsApp community and Facebook group.', ic('link')],
   ['c', 'Put the links on the web page', 'And open each one to check it.', ic('globe')],
-  ['y', 'Post the first announcement and pin the welcomes', 'Same text in WhatsApp, Facebook and Telegram.', ic('meg')],
+  ['y', 'Post the first announcement and pin the welcomes', 'Same texts in WhatsApp, Telegram and Facebook.', ic('meg')],
   ['c', 'Put the four tiles in the app', 'The About page. It goes out when you say so.', im('testtrack')],
 ];
 const order = `<div class="lh"><span>You do it</span><span>Claude does it</span></div><ol class="lanes">${ST.map(([w, b, s, i], n) => `<li class="${w === 'c' ? 'c' : ''}"><span class="no">${n + 1}</span><div class="s">${i}<div><span class="by">${w === 'c' ? 'Claude does it' : 'You do it'}</span><b>${b}</b><small>${s}</small></div></div></li>`).join('')}</ol>`;
 
 const SECS = [
-  ['pictures', 'Pictures', '', 'The main picture is the app icon. Each chat gets one phone from it.', pictures],
+  ['pictures', 'Pictures', '', 'The main picture is the app icon. Each room gets one phone from it. Telegram topics cannot hold a picture, so they get a letter in the same color.', pictures],
   ['whatsapp', 'WhatsApp', brand('wa', 36), 'One community with four groups.', wa],
-  ['facebook', 'Facebook', brand('fb', 36), 'One group of the EazyVerse page, and one Messenger chat.', fb],
-  ['telegram', 'Telegram', brand('tg', 36), 'The channel and group you have now, with a new look. The addresses stay the same.', tg],
+  ['telegram', 'Telegram', brand('tg', 36), 'The channel stays for announcements. The group turns on Topics and gets three.', tg],
+  ['facebook', 'Facebook', brand('fb', 36), 'Announcements are posts in the group. The other three rooms are Messenger chats, and the pinned post holds their links.', fb],
   ['web', 'Web page and app', '', 'One page lists every place. The app shows four.', own],
   ['rules', 'Six rules for every place', '', '', rules],
   ['who', 'Who can do what', '', '', perms],
