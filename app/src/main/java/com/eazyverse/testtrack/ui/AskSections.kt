@@ -215,6 +215,11 @@ internal fun AskPrice(
             RowPill(tr(R.string.circle_open_circle), PillKind.SOFT, size = PillSize.SMALL, touchTarget = false, onClick = onOpenCircle)
         }
     }
+    val offer = rememberVolunteerOffer()
+    if (short && offer != null) {
+        Spacer(Modifier.height(12.dp))
+        VolunteerRow(offer)
+    }
     Spacer(Modifier.height(14.dp))
     // The page's rule as drawn: a 4dp dot in text3, 10dp before the words.
     Row(Modifier.fillMaxWidth()) {

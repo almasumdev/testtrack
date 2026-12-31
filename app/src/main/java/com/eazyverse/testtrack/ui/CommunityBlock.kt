@@ -48,7 +48,11 @@ import mkit.ui.widestWord
  * is set as that is: a centred heading in the same style, one line, and the links centred under it.
  */
 @Composable
-internal fun ColumnScope.CommunityBlock(links: List<CommunityLink>) {
+internal fun ColumnScope.CommunityBlock(
+    links: List<CommunityLink>,
+    /** One of the links was opened. */
+    onOpen: (CommunityLink) -> Unit = {},
+) {
     val type = Kit.type
     val title = remember(type) { type.cardTitle.copy(lineHeight = 22.sp).kitText() }
     val line = remember(type) { type.dialogBody.copy(lineHeight = 20.sp).kitText() }
@@ -62,29 +66,32 @@ internal fun ColumnScope.CommunityBlock(links: List<CommunityLink>) {
     Spacer(Modifier.height(6.dp))
     Text(communityLine(links), style = line, color = Kit.colors.sub, textAlign = TextAlign.Center)
     Spacer(Modifier.height(12.dp))
-    CommunityGrid(links)
+    CommunityGrid(links, onOpen)
 }
 
 /**
- * The links, four across, a short last row centred. Large text takes fewer across, so the longest word
+ * The links, four across or all of fewer, a short last row centred. Large text takes fewer across, so the longest word
  * of a name still fits its cell whole, and never a number that leaves one link alone on the last row
  * (four links go two and two). A wide window keeps the cells [WidestCell], together in the middle.
  */
 @Composable
-private fun CommunityGrid(links: List<CommunityLink>) {
+internal fun CommunityGrid(
+    links: List<CommunityLink>,
+    onOpen: (CommunityLink) -> Unit = {},
+) {
     val type = Kit.type
     val style = remember(type) { type.subtitle.copy(fontWeight = FontWeight.SemiBold, lineHeight = 16.sp).kitText() }
     val measurer = rememberTextMeasurer()
     val word = with(LocalDensity.current) { measurer.widestWord(links.map { it.label }, style).toDp() }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         fun cell(across: Int): Dp = (maxWidth - CellGap * (across - 1)) / across
-        val across = (ACROSS downTo 2).firstOrNull { cell(it) >= word && links.size % it != 1 } ?: 1
+        val across = (minOf(ACROSS, links.size) downTo 2).firstOrNull { cell(it) >= word && links.size % it != 1 } ?: 1
         val width = cell(across).coerceAtMost(max(WidestCell, word))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             links.chunked(across).forEach { row ->
                 Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(CellGap, Alignment.CenterHorizontally)) {
                     row.forEach { link ->
-                        CommunityCell(link, Modifier.width(width)) { name ->
+                        CommunityCell(link, Modifier.width(width), onOpen = { onOpen(link) }) { name ->
                             Text(name, style = style, color = Tt.colors.text2, textAlign = TextAlign.Center)
                         }
                     }
@@ -103,13 +110,17 @@ private fun CommunityGrid(links: List<CommunityLink>) {
 private fun CommunityCell(
     link: CommunityLink,
     modifier: Modifier,
+    onOpen: () -> Unit,
     name: @Composable (String) -> Unit,
 ) {
     val context = LocalContext.current
     val t = Tt.colors
     val source = remember { MutableInteractionSource() }
     Column(
-        modifier.tapArea(source) { openUrl(context, link.url) },
+        modifier.tapArea(source) {
+            openUrl(context, link.url)
+            onOpen()
+        },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(

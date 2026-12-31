@@ -24,7 +24,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,14 +46,10 @@ import com.eazyverse.testtrack.data.AppUpdateService
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.UpdateTier
 import com.eazyverse.testtrack.domain.tr
-import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
-import com.eazyverse.testtrack.viewmodel.GroupMoveUi
 import com.eazyverse.testtrack.viewmodel.HudViewModel
-import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.TabCountsViewModel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 
 /**
  * The shell pages. Ranks is hidden for now and has no tab (see RanksScreen.kt).
@@ -221,25 +216,15 @@ fun MainShell(
     // the list the Crew tab last read.
     val crewChannels = crews.channelSet
     LaunchedEffect(crewChannels) { counts.watchCrews(crewChannels) }
-    var ratingAsk by remember { mutableStateOf(DebugLooks.showRatingAsk) }
-    if (ratingAsk) RatingAsk(onClose = { ratingAsk = false })
-
-    // A value moment earned an ask: a beat for the screen to settle,
-    // then Play's own card, and only if Play has none to show, the app's own dialog.
-    // Collected rather than keyed on: asking clears the flag, and a key change would cancel the very
-    // ask that cleared it.
-    val activity = context.findActivity()
-    LaunchedEffect(activity) {
-        ReviewMoment.askDue.collect { due ->
-            if (!due) return@collect
-            // Never over the restart or the new group dialog: the ask stays due until that one is closed.
-            val taken = { restart.open || move.ui != GroupMoveUi.Hidden }
-            do {
-                snapshotFlow { taken() }.first { !it }
-                delay(1_500)
-            } while (taken())
-            if (!ReviewMoment.askWithCard(activity)) ratingAsk = true
-        }
+    // What the app brings by itself: the card at the top of a list, or one dialog.
+    val cards = rememberTopCards()
+    val launch = rememberMainLaunch(cards, move, updateTier == UpdateTier.BLOCKED, onOpenTab = show)
+    LaunchedEffect(counts.actions, counts.answers) { cards.learn(counts.actions) }
+    // A volunteer spot is looked at on Crew's Open list, which brings it into view.
+    LaunchedEffect(cards.spotAsked) {
+        if (cards.spotAsked == null) return@LaunchedEffect
+        crews.showTab(CrewPhase.OPEN)
+        show(MainTab.GROUPS)
     }
     // And while the app is in front, whenever the server says the balance or the exp moved.
     WhileShown(onShow = { hudVm.startLive(context) }, onHide = hudVm::stopLive)
@@ -302,7 +287,7 @@ fun MainShell(
                     .fillMaxSize()
                     .padding(top = padding.calculateTopPadding()),
             ) {
-                CompositionLocalProvider(LocalDockRoom provides dockHeight) {
+                CompositionLocalProvider(LocalDockRoom provides dockHeight, LocalTopCard provides launch) {
                     // Fade through rather than cut or cross-fade: the old page goes first, then the new
                     // one comes in, so two pages' tabs and headings never sit on top of each other.
                     AnimatedContent(
@@ -423,19 +408,7 @@ fun MainShell(
         )
     }
 
-    GroupMoveHost(
-        move,
-        // The update screen is drawn in this window, over everything, and a dialog would stand on it.
-        free =
-            updateTier != UpdateTier.BLOCKED &&
-                !restart.open &&
-                !restart.covered &&
-                !ratingAsk &&
-                asking == null &&
-                !pickingFeedback &&
-                !seating,
-        onOpenApp = onOpenApp,
-    )
+    LaunchDialogs(launch, cards, move, free = asking == null && !pickingFeedback && !seating, onOpenApp = onOpenApp)
     if (pickingFeedback) {
         AppPickerSheet(
             apps = apps.apps,
