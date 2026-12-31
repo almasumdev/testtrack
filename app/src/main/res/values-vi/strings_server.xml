@@ -222,5 +222,6 @@
     <string name="srv_play_unreachable">Chưa kết nối được Play. Lát nữa thử lại nhé.</string>
     <string name="srv_play_lookup_failed">Lúc này chưa tra được app đó.</string>
     <string name="srv_play_signing_in_again">Phần kiểm tra Play của TestTrack đang đăng nhập lại. Vài phút nữa thử lại nhé.</string>
+    <string name="srv_play_checks_paused">Phần kiểm tra Play đang tạm dừng một lúc trong khi TestTrack thay đổi. Lát nữa thử lại nhé.</string>
     <string name="srv_play_listing_not_visible">TestTrack chưa thấy app này trên Play. Thêm Google Group tester, %1$s, vào closed testing, nhớ phát hành một bản lên đó, rồi thử lại.</string>
 </resources>

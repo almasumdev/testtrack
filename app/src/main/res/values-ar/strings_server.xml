@@ -267,5 +267,6 @@
     <string name="srv_play_unreachable">تعذّر الاتصال بـ Play الآن. حاول بعد قليل.</string>
     <string name="srv_play_lookup_failed">تعذّر البحث عن هذا التطبيق الآن.</string>
     <string name="srv_play_signing_in_again">يعيد فاحص Play لدينا تسجيل دخوله. حاول بعد دقيقتين.</string>
+    <string name="srv_play_checks_paused">عمليات التحقق من Play متوقفة لفترة قصيرة بينما نجري تغييرًا. حاول مرة أخرى لاحقًا.</string>
     <string name="srv_play_listing_not_visible">لا يعرض Play هذا التطبيق لنا. أضف مجموعة Google الخاصة بنا، %1$s، إلى مسار الاختبار المغلق، وتأكد من طرح إصدار عليه، ثم حاول مرة أخرى.</string>
 </resources>

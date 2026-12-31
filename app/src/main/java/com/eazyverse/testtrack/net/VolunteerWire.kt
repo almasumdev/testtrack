@@ -83,8 +83,8 @@ data class ApiVolunteerSpot(
     val tix: Int = 0,
     /** The reader and this crew: open, full, volunteering, member, or how their spot ended (left, out, released, removed). */
     val state: String = "open",
-    /** The testers group it takes to install this app. */
-    @SerialName("tester_group") val testerGroup: String = FIRST_GROUP,
+    /** The testers groups of the crew's closed apps; empty from an older server. */
+    @SerialName("tester_groups") val testerGroups: List<String> = emptyList(),
 )
 
 /**

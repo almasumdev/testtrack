@@ -231,5 +231,6 @@
     <string name="srv_play_unreachable">We could not reach Play just now. Try again in a moment.</string>
     <string name="srv_play_lookup_failed">We could not look that app up just now.</string>
     <string name="srv_play_signing_in_again">Our Play check is signing in again. Try again in a couple of minutes.</string>
+    <string name="srv_play_checks_paused">Play checks are paused for a short time while we make a change. Try again later.</string>
     <string name="srv_play_listing_not_visible">Play will not show us that app. Add our testers group, %1$s, to your closed track, make sure a release is rolled out there, then try again.</string>
 </resources>

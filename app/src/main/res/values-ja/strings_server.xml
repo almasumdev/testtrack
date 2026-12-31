@@ -222,5 +222,6 @@
     <string name="srv_play_unreachable">今はPlayに接続できませんでした。少し待ってからもう一度お試しください。</string>
     <string name="srv_play_lookup_failed">今はこのアプリを検索できませんでした。</string>
     <string name="srv_play_signing_in_again">Playの確認機能がログインし直しています。2～3分後にもう一度お試しください。</string>
+    <string name="srv_play_checks_paused">変更作業のため、Playの確認を一時的に停止しています。しばらくしてからもう一度お試しください。</string>
     <string name="srv_play_listing_not_visible">Playにこのアプリが表示されません。クローズドテストのトラックにテスターグループ（%1$s）を追加し、リリースが公開されていることを確認してから、もう一度お試しください。</string>
 </resources>

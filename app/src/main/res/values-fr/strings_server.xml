@@ -227,5 +227,6 @@
     <string name="srv_play_unreachable">Play est injoignable. Réessayez dans un instant.</string>
     <string name="srv_play_lookup_failed">Recherche de cette app impossible pour l\'instant.</string>
     <string name="srv_play_signing_in_again">Notre vérification Play se reconnecte. Réessayez dans quelques minutes.</string>
+    <string name="srv_play_checks_paused">Les vérifications Play sont en pause un court moment, le temps d\'un changement. Réessayez plus tard.</string>
     <string name="srv_play_listing_not_visible">Play ne nous montre pas cette app. Ajoutez notre groupe de testeurs, %1$s, à votre canal de test fermé, vérifiez qu\'une version y est déployée, puis réessayez.</string>
 </resources>

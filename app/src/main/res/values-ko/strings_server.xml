@@ -208,5 +208,6 @@
     <string name="srv_play_unreachable">지금 Play에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.</string>
     <string name="srv_play_lookup_failed">지금은 앱을 찾아보지 못했어요.</string>
     <string name="srv_play_signing_in_again">저희 쪽 Play 확인이 다시 로그인하는 중이에요. 몇 분 뒤 다시 시도해 주세요.</string>
+    <string name="srv_play_checks_paused">변경 작업을 하는 동안 Play 확인을 잠시 멈췄어요. 나중에 다시 시도해 주세요.</string>
     <string name="srv_play_listing_not_visible">Play에서 이 앱이 보이지 않아요. 비공개 테스트 트랙에 테스터 그룹 %1$s 주소를 추가하고 버전이 출시됐는지 확인한 뒤 다시 시도해 주세요.</string>
 </resources>

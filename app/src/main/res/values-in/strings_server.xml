@@ -222,5 +222,6 @@
     <string name="srv_play_unreachable">Play sedang tidak bisa dihubungi. Coba lagi sebentar.</string>
     <string name="srv_play_lookup_failed">Aplikasi itu belum bisa dicari sekarang.</string>
     <string name="srv_play_signing_in_again">Cek Play kami sedang login ulang. Coba lagi beberapa menit lagi.</string>
+    <string name="srv_play_checks_paused">Cek Play dijeda sebentar selagi kami melakukan perubahan. Coba lagi nanti.</string>
     <string name="srv_play_listing_not_visible">Play tidak menampilkan aplikasi itu ke kami. Tambahkan grup tester kami, %1$s, ke track tertutup, pastikan sudah ada rilis di sana, lalu coba lagi.</string>
 </resources>

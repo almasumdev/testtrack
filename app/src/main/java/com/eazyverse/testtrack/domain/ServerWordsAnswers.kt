@@ -164,6 +164,7 @@ internal val serverAnswerLines: Map<String, ServerLine> =
         "play.unreachable" to line(R.string.srv_play_unreachable),
         "play.lookup_failed" to line(R.string.srv_play_lookup_failed),
         "play.signing_in_again" to line(R.string.srv_play_signing_in_again),
+        "play.checks_paused" to line(R.string.srv_play_checks_paused),
         "play.listing_not_visible" to line(R.string.srv_play_listing_not_visible, txt("group")),
         "post.gone" to line(R.string.srv_post_gone),
         "post.full_of_reviews" to line(R.string.srv_post_full_of_reviews),

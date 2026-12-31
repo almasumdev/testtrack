@@ -218,5 +218,6 @@
     <string name="srv_play_unreachable">এইমাত্র Play-তে পৌঁছানো যায়নি। একটু পরে আবার চেষ্টা করুন।</string>
     <string name="srv_play_lookup_failed">এইমাত্র অ্যাপটা খোঁজা যায়নি।</string>
     <string name="srv_play_signing_in_again">আমাদের Play চেক আবার সাইন-ইন করছে। দু-এক মিনিট পর চেষ্টা করুন।</string>
+    <string name="srv_play_checks_paused">আমরা একটা পরিবর্তন করছি, তাই Play চেক অল্প সময়ের জন্য বন্ধ আছে। পরে আবার চেষ্টা করুন।</string>
     <string name="srv_play_listing_not_visible">Play আমাদের অ্যাপটা দেখাচ্ছে না। Closed track-এ আমাদের টেস্টার গ্রুপ %1$s যোগ করুন, সেখানে রিলিজ রোলআউট করা আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।</string>
 </resources>

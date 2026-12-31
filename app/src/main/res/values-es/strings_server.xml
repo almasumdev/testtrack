@@ -225,5 +225,6 @@
     <string name="srv_play_unreachable">No pudimos conectar con Play. Intenta de nuevo en un momento.</string>
     <string name="srv_play_lookup_failed">No pudimos buscar esa app en este momento.</string>
     <string name="srv_play_signing_in_again">Nuestra consulta a Play está iniciando sesión de nuevo. Intenta en un par de minutos.</string>
+    <string name="srv_play_checks_paused">Las consultas a Play están en pausa por un rato mientras hacemos un cambio. Intenta de nuevo más tarde.</string>
     <string name="srv_play_listing_not_visible">Play no nos muestra esa app. Agrega nuestro grupo de testers, %1$s, a tu prueba cerrada, revisa que haya una versión publicada ahí e intenta de nuevo.</string>
 </resources>

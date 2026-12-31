@@ -231,5 +231,6 @@
     <string name="srv_play_unreachable">Şu an Play\'e ulaşamadık. Birazdan tekrar dene.</string>
     <string name="srv_play_lookup_failed">Bu uygulamaya şu an bakamadık.</string>
     <string name="srv_play_signing_in_again">Play kontrolümüz yeniden giriş yapıyor. Birkaç dakika sonra tekrar dene.</string>
+    <string name="srv_play_checks_paused">Bir değişiklik yaparken Play kontrollerini kısa süreliğine durdurduk. Daha sonra tekrar dene.</string>
     <string name="srv_play_listing_not_visible">Play bu uygulamayı bize göstermiyor. Testçi grubumuzu (%1$s) kapalı test kanalına ekle, o kanalda bir sürüm yayınladığından emin ol, sonra tekrar dene.</string>
 </resources>

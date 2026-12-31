@@ -64,6 +64,9 @@ object TesterGroups {
     /** The group new apps are checked against and new people are asked to join. */
     val current: String get() = listed?.current ?: FIRST_GROUP
 
+    /** Every group that is not retired. */
+    val inUse: List<String> get() = listed?.groups?.map { it.key } ?: listOf(FIRST_GROUP)
+
     /** The address of [group], or empty while the server has not named it. */
     fun emailOf(group: String): String = listed?.groups?.firstOrNull { it.key == group }?.email ?: heard[group].orEmpty()
 
@@ -97,9 +100,11 @@ object TesterGroups {
                         trustedGroups(Api.testerGroups())?.also(::keep) != null
                     } catch (e: ApiError) {
                         if (e.status != 404) throw e
-                        // A server without tester groups: whatever a newer one listed is over.
-                        keep(null)
-                        askByCheck()
+                        // Only a 404 in our own error shape takes the stored list away. Any other (a
+                        // proxy, a route that is not there) leaves the last good answer, and with none
+                        // the group check still names the address.
+                        if (e.code != "unknown") keep(null)
+                        listed == null && askByCheck()
                     }
                 if (answered) askedAt = SystemClock.elapsedRealtime()
             } catch (e: CancellationException) {

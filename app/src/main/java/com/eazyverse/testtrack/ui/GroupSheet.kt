@@ -76,13 +76,6 @@ internal fun MembershipViewModel.requireToInstall(
 ) = if (InstalledApps.info(context, packageName).fromPlay) action() else require(listOf(group), action)
 
 /**
- * What putting an app of your own into a crew needs: the group new apps are checked against, and
- * the one [own] app is already checked on.
- */
-internal fun seatGroups(own: AppEntry? = null): List<String> =
-    listOfNotNull(TesterGroups.current, own?.takeIf { it.verified }?.testerGroup)
-
-/**
  * The testers group, in one sheet whose inside changes as the answer comes in.
  *
  * It used to be a window per state, so each change closed one window and opened the next. Now it

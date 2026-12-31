@@ -227,5 +227,6 @@
     <string name="srv_play_unreachable">Não deu para acessar o Play agora. Tente daqui a pouco.</string>
     <string name="srv_play_lookup_failed">Não deu para consultar esse app agora.</string>
     <string name="srv_play_signing_in_again">Nossa verificação do Play está fazendo login de novo. Tente em alguns minutos.</string>
+    <string name="srv_play_checks_paused">As verificações do Play estão pausadas por pouco tempo enquanto fazemos uma mudança. Tente de novo mais tarde.</string>
     <string name="srv_play_listing_not_visible">O Play não mostra esse app para nós. Adicione nosso grupo de testadores, %1$s, à sua faixa fechada, confira se há uma versão lançada nela e tente de novo.</string>
 </resources>

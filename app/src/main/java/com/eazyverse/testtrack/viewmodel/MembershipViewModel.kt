@@ -58,6 +58,9 @@ internal interface GroupPort {
     /** The key of the group new people are asked to join. */
     val current: String
 
+    /** The keys of every group that is not retired. */
+    val inUse: List<String>
+
     fun member(group: String): Boolean
 
     /** Ask the server which groups there are, so [current] and the addresses are up to date. */
@@ -82,6 +85,7 @@ internal interface GroupPort {
 internal object LivePort : GroupPort {
     override val email: String? get() = Session.email
     override val current: String get() = TesterGroups.current
+    override val inUse: List<String> get() = TesterGroups.inUse
 
     override fun member(group: String): Boolean = Session.isGroupMember(group)
 
@@ -148,6 +152,9 @@ class MembershipViewModel internal constructor(
     /** On the group new people are asked to join. */
     val member: Boolean get() = port.member(port.current)
     val email: String get() = port.email.orEmpty()
+
+    /** On any group in use, which is enough to read as joined on the You tab. */
+    val memberOfAny: Boolean get() = port.inUse.any(port::member)
 
     /** What the sheet shows; null while it is closed. */
     var ui by mutableStateOf<GroupUi?>(null)

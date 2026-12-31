@@ -243,7 +243,7 @@ private fun rememberVolunteerSection(
             when {
                 vm.signedOut -> onSignIn()
                 blocked != null -> Snacks.error(blocked)
-                else -> membership.require(listOf(spot.testerGroup)) { volunteers.pick(spot) }
+                else -> membership.require(spot.testerGroups) { volunteers.pick(spot) }
             }
         },
         onOpen = { onOpenCrew(it.crewId) },

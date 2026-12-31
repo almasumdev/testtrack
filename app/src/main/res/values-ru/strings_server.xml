@@ -236,5 +236,6 @@
     <string name="srv_play_unreachable">Сейчас не удалось связаться с Play. Попробуйте чуть позже.</string>
     <string name="srv_play_lookup_failed">Сейчас не удалось найти это приложение.</string>
     <string name="srv_play_signing_in_again">Наша проверка Play заново входит в аккаунт. Попробуйте через пару минут.</string>
+    <string name="srv_play_checks_paused">Проверки Play ненадолго приостановлены, пока мы вносим изменения. Попробуйте позже.</string>
     <string name="srv_play_listing_not_visible">Play не показывает нам это приложение. Добавьте нашу группу тестировщиков %1$s в закрытый канал, убедитесь, что версия выпущена, и попробуйте снова.</string>
 </resources>

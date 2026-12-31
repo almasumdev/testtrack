@@ -489,7 +489,8 @@ object Api {
             try {
                 val body = json.decodeFromString<ApiErrorOut>(text).error
                 GroupRefusal.from(body)
-                ApiError(status, body.code, serverText(body.message, body.key, body.args), body.plainDetails(), english = body.message)
+                val said = serverText(body.message, body.key, body.args)
+                ApiError(status, body.code, said, body.plainDetails(), english = body.message, key = body.key)
             } catch (_: Exception) {
                 ApiError(status, "unknown", tr(R.string.sys_error_generic))
             }

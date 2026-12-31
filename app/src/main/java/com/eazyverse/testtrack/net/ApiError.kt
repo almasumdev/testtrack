@@ -15,6 +15,8 @@ class ApiError(
     val details: Map<String, String> = emptyMap(),
     /** The server's own English, where [message] is in the phone's language. */
     val english: String = message,
+    /** The sentence's wording key; blank where the server sent none. */
+    val key: String = "",
 ) : Exception(message) {
     /** What logs and crash reports print: English, whatever the phone's language. */
     override fun getLocalizedMessage(): String = english

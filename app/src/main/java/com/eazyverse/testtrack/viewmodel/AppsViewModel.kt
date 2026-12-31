@@ -263,12 +263,16 @@ class AppsViewModel : ViewModel() {
         id: String,
     ) = act(context, id, AppAction.LIVE) { Api.goLive(id) }
 
-    /** Ask Play about an unverified app now. Play's refusal says what is still missing. */
+    /**
+     * Ask Play about an app now: an unverified one, or one to move to the current group. Play's
+     * refusal says what is still missing.
+     */
     fun verify(
         context: Context,
         id: String,
+        onRefused: (ApiError) -> Unit = {},
         onDone: () -> Unit = {},
-    ) = act(context, id, AppAction.VERIFY, onDone) { Api.verifyApp(id) }
+    ) = act(context, id, AppAction.VERIFY, onDone, onRefused) { Api.verifyApp(id) }
 
     fun delete(
         context: Context,
@@ -308,6 +312,7 @@ class AppsViewModel : ViewModel() {
         id: String,
         what: AppAction,
         onDone: () -> Unit = {},
+        onRefused: (ApiError) -> Unit = {},
         call: suspend () -> Unit,
     ) {
         if (acting != null) return
@@ -324,6 +329,7 @@ class AppsViewModel : ViewModel() {
                 load(context)
             } catch (e: ApiError) {
                 actionError = e.message
+                onRefused(e)
                 // Play was asked and said no: the sheet says when, even if the server does not keep it.
                 if (what == AppAction.VERIFY && !e.isAuth) failedChecks = failedChecks + (id to System.currentTimeMillis())
             } catch (_: UnusablePicture) {

@@ -23,6 +23,7 @@ class MembershipViewModelTest {
     private class FakePort : GroupPort {
         override var email: String? = "a@x.com"
         override var current = "g1"
+        override var inUse = listOf("g1")
 
         /** The groups remembered as joined. */
         val on = mutableSetOf<String>()
@@ -102,6 +103,18 @@ class MembershipViewModelTest {
         vm.proceed()
         assertNull(vm.ui)
         assertEquals(1, ran)
+    }
+
+    @Test
+    fun aYesOnAnyGroupInUseReadsAsJoinedButNotOneOnARetiredGroup() {
+        val vm = vm()
+        port.current = "g2"
+        port.inUse = listOf("g1", "g2")
+        port.on += "g1"
+        assertTrue(vm.memberOfAny)
+        assertFalse(vm.member)
+        port.inUse = listOf("g2")
+        assertFalse(vm.memberOfAny)
     }
 
     @Test

@@ -35,6 +35,9 @@ import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.CrewAddViewModel
 import com.eazyverse.testtrack.viewmodel.takeSeat
 
+/** The server's sentence for a verified app that Play does not show to the current group yet. */
+private const val MOVE_NOT_VISIBLE = "app.move_not_visible"
+
 /**
  * Taking a seat, on one page with everything open: the app picked in [CrewSeatSheet], the testers
  * group, the seat's details, and at the very end the two Play Console boxes right above the one
@@ -196,7 +199,12 @@ internal fun CrewSeatScreen(
                             ),
                             onVerify = {
                                 if (apps.acting == null) {
-                                    apps.verify(context, app.id) { notVisible = null }
+                                    apps.verify(
+                                        context,
+                                        app.id,
+                                        // It takes the line from the older refusal.
+                                        onRefused = { if (it.key == MOVE_NOT_VISIBLE) notVisible = it.message },
+                                    ) { notVisible = null }
                                 }
                             },
                         )
@@ -235,7 +243,7 @@ internal fun CrewSeatScreen(
                         appId = app.id,
                         // A refused seat goes to what it is about, in the server's own words.
                         onRefused = { error ->
-                            when (error.code) {
+                            when (if (error.key == MOVE_NOT_VISIBLE) "not_visible" else error.code) {
                                 "not_visible" -> {
                                     notVisible = error.message
                                     jump = SeatSpot.GROUP

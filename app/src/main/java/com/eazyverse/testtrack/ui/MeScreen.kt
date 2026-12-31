@@ -104,7 +104,7 @@ internal fun MeScreen(
             SettingsView(
                 mode = ThemeChoice.mode,
                 language = language.chosen,
-                group = membership.member,
+                group = membership.memberOfAny,
                 notifications = notifications,
                 invite = invite.row,
                 mailable = remember { canMail(context) },
@@ -113,7 +113,8 @@ internal fun MeScreen(
             SettingsActions(
                 onMode = { ThemeChoice.choose(context, it) },
                 onLanguage = { pickingLanguage = true },
-                // Joined, it opens the group itself; otherwise the check, and the way to join.
+                // On the current group, it opens the group itself; otherwise the way to join it,
+                // for a row that reads as joined on an older group too.
                 onGroup = {
                     if (membership.member) {
                         scope.launch {

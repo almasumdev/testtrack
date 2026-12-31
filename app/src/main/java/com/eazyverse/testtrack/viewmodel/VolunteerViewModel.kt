@@ -121,8 +121,8 @@ data class VolunteerSpot(
     /** The most tix the reader could earn here, one whole night at a time. */
     val tix: Int,
     val state: SpotState,
-    /** The testers group it takes to install it. */
-    val testerGroup: String = FIRST_GROUP,
+    /** The testers groups it takes to install the crew's apps. */
+    val testerGroups: List<String> = listOf(FIRST_GROUP),
 ) {
     /** "Night 6 of 14", never past the run's last night. */
     val nightLine: String get() = tr(R.string.lobby_night_of, if (runDays > 0) minOf(day, runDays) else day, runDays)
@@ -141,7 +141,7 @@ internal fun ApiVolunteerSpot.toSpot(): VolunteerSpot {
         firstNight = first,
         tix = if (tix > 0) tix else nights * CrewRules.VOLUNTEER_NIGHT_TIX,
         state = SpotState.of(state),
-        testerGroup = testerGroup,
+        testerGroups = testerGroups.ifEmpty { listOf(FIRST_GROUP) },
     )
 }
 
