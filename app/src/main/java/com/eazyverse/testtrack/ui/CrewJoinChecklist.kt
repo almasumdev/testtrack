@@ -2,8 +2,11 @@ package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,12 +16,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -110,6 +115,10 @@ private val HeadingStyle = TextStyle(fontFamily = Barlow, fontSize = 16.sp, line
 private val NowStyle = tileStyle(15f, 19f, FontWeight.SemiBold)
 private val TodoStyle = tileStyle(14f, 19f, FontWeight.Normal)
 private val BodyStyle = TextStyle(fontFamily = Barlow, fontSize = 13.sp, lineHeight = 18.sp)
+private val DetailedNowStyle = tileStyle(15f, 22f, FontWeight.SemiBold)
+private val DetailedStyle = tileStyle(14f, 22f, FontWeight.Medium)
+private val StepSubStyle = tileStyle(12.5f, 17f, FontWeight.Normal)
+private val StepStateStyle = tileStyle(12.5f, 17f, FontWeight.SemiBold)
 private val DotStyle =
     TextStyle(fontFamily = Barlow, fontSize = 12.sp, lineHeight = 14.sp, fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum")
 
@@ -169,36 +178,111 @@ internal fun StepRow(
     /** The row's least height: 36 in a checklist, 32 over a how-to's picture. */
     minHeight: Dp = 36.dp,
 ) {
-    val t = Tt.colors
     val current = now && !done
     Row(Modifier.fillMaxWidth().heightIn(min = minHeight), verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier
-                .size(22.dp)
-                .then(
-                    when {
-                        done -> Modifier.background(t.okBg, CircleShape)
-                        current -> Modifier.background(t.accent, CircleShape)
-                        else -> Modifier.border(1.5.dp, t.cardLine, CircleShape)
-                    },
-                ),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (done) {
-                Icon(Lucide.Check, null, Modifier.size(13.dp), tint = t.ok)
-            } else {
-                Text("$number", style = DotStyle, color = if (current) t.onAccent else t.text4, textAlign = TextAlign.Center)
-            }
-        }
+        StepDot(number, current, done)
         Spacer(Modifier.width(12.dp))
         Text(
             title,
             Modifier.weight(1f),
             style = if (current) NowStyle else TodoStyle,
-            color = if (current) t.text else t.text3,
+            color = if (current) Tt.colors.text else Tt.colors.text3,
             maxLines = labelLines(1),
             overflow = TextOverflow.Ellipsis,
         )
+    }
+}
+
+/**
+ * The same step with more to say: how it stands at the end of its line ([state], dropping under the
+ * title when the two do not fit), a quiet line under it ([sub]), and anything else it needs under
+ * that ([content]). The title and the lines wrap, so it holds at any font size.
+ */
+@Composable
+internal fun StepRow(
+    number: Int,
+    title: String,
+    now: Boolean,
+    state: StepState,
+    sub: String? = null,
+    content: (@Composable ColumnScope.() -> Unit)? = null,
+) {
+    val t = Tt.colors
+    val done = state == StepState.DONE
+    val current = now && !done
+    // The dot sits on the middle of the title's first line, which grows with the text.
+    val line = with(LocalDensity.current) { DetailedNowStyle.lineHeight.toDp() }
+    Row(Modifier.fillMaxWidth()) {
+        Box(Modifier.heightIn(min = line), contentAlignment = Alignment.Center) { StepDot(number, current, done) }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            FlowRow(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    title,
+                    // The least gap before the state, inside the title so the wrap counts it.
+                    Modifier.padding(end = 10.dp),
+                    style = if (current) DetailedNowStyle else DetailedStyle,
+                    color = if (current) t.text else t.text3,
+                )
+                StepStateLabel(state, current)
+            }
+            sub?.let { Text(it, style = StepSubStyle, color = t.text3) }
+            content?.invoke(this)
+        }
+    }
+}
+
+/** How a step with a state stands. */
+internal enum class StepState { TODO, CHECKING, DONE }
+
+/** The state's words: amber on the step to do now, green once done, quiet on one still to come. */
+@Composable
+internal fun StepStateLabel(
+    state: StepState,
+    now: Boolean,
+) {
+    val t = Tt.colors
+    when (state) {
+        StepState.CHECKING ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CircularProgressIndicator(Modifier.size(13.dp), color = t.accent, strokeWidth = 2.dp)
+                Spacer(Modifier.width(6.dp))
+                Text(tr(R.string.sys_group_button_checking), style = StepStateStyle, color = t.text4)
+            }
+        StepState.DONE -> Text(tr(R.string.sys_move_done), style = StepStateStyle, color = t.ok)
+        StepState.TODO -> Text(tr(R.string.sys_move_todo), style = StepStateStyle, color = if (now) t.warn else t.text4)
+    }
+}
+
+/** The numbered dot: filled on the [current] step, a green tick once [done], a ring before that. */
+@Composable
+private fun StepDot(
+    number: Int,
+    current: Boolean,
+    done: Boolean,
+) {
+    val t = Tt.colors
+    Box(
+        Modifier
+            .size(22.dp)
+            .then(
+                when {
+                    done -> Modifier.background(t.okBg, CircleShape)
+                    current -> Modifier.background(t.accent, CircleShape)
+                    else -> Modifier.border(1.5.dp, t.cardLine, CircleShape)
+                },
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (done) {
+            Icon(Lucide.Check, null, Modifier.size(13.dp), tint = t.ok)
+        } else {
+            Text("$number", style = DotStyle, color = if (current) t.onAccent else t.text4, textAlign = TextAlign.Center)
+        }
     }
 }
 

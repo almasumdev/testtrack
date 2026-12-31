@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -81,6 +82,8 @@ fun MainBar(
     counts: Map<MainTab, Int> = emptyMap(),
     /** Tabs with something new but nothing to do, such as unread crew chat: a dot, under any number. */
     dots: Set<MainTab> = emptySet(),
+    /** Tabs with something that has to be done: an amber dot, or an amber number. Not on the tab being looked at. */
+    alerts: Set<MainTab> = emptySet(),
     onAdd: () -> Unit = {},
     addExpanded: Boolean = false,
 ) {
@@ -186,6 +189,7 @@ fun MainBar(
                     } else {
                         val chosen = tab == selected
                         val count = counts[tab] ?: 0
+                        val alert = !chosen && tab in alerts
                         val source = remember { MutableInteractionSource() }
                         val pressed by source.collectIsPressedAsState()
                         val scale by animateFloatAsState(
@@ -217,6 +221,7 @@ fun MainBar(
                                 ).semantics(mergeDescendants = true) {
                                     contentDescription =
                                         if (count > 0) trn(R.plurals.you_tab_to_do, count, tab.label, count) else tab.label
+                                    if (alert) stateDescription = tr(R.string.sys_move_mark)
                                 }.padding(vertical = 6.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -233,7 +238,7 @@ fun MainBar(
                                         RoundedCornerShape(8.dp),
                                     ),
                                 contentAlignment = Alignment.Center,
-                            ) { TabIcon(tab, count, ink, null, dot = tab in dots) }
+                            ) { TabIcon(tab, count, ink, null, dot = tab in dots, alert = alert) }
                             Text(
                                 tab.label,
                                 Modifier.padding(horizontal = 2.dp),
@@ -272,7 +277,9 @@ private fun TabIcon(
     tint: Color,
     description: String?,
     dot: Boolean = false,
+    alert: Boolean = false,
 ) {
+    val t = Tt.colors
     Box {
         Icon(
             tab.icon,
@@ -287,10 +294,10 @@ private fun TabIcon(
                     .align(Alignment.TopEnd)
                     .offset(x = 10.dp, y = (-6).dp)
                     .clip(shape)
-                    .background(Tt.colors.bg)
+                    .background(t.bg)
                     .padding(1.5.dp)
                     .clip(shape)
-                    .background(Tt.colors.primary)
+                    .background(if (alert) t.warn else t.primary)
                     .padding(horizontal = 4.5.dp, vertical = 0.5.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -298,21 +305,21 @@ private fun TabIcon(
                     (if (count > 99) "99+" else "$count").isolated(),
                     style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp),
                     fontWeight = FontWeight.Bold,
-                    color = Tt.colors.onPrimary,
+                    color = if (alert) t.onWarn else t.onPrimary,
                 )
             }
-        } else if (dot) {
-            // Unread chat: the number above wins whenever there is something to do.
+        } else if (dot || alert) {
+            // Unread chat, or in amber something to do: the number above wins whenever there is one.
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
                     .offset(x = 4.dp, y = (-3).dp)
                     .size(13.dp)
                     .clip(CircleShape)
-                    .background(Tt.colors.bg)
+                    .background(t.bg)
                     .padding(2.dp)
                     .clip(CircleShape)
-                    .background(Tt.colors.primary),
+                    .background(if (alert) t.warn else t.primary),
             )
         }
     }

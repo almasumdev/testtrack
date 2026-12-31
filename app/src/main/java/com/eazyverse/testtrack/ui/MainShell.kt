@@ -17,6 +17,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -42,10 +43,13 @@ import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.User
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.data.AppUpdateService
 import com.eazyverse.testtrack.data.Session
+import com.eazyverse.testtrack.data.UpdateTier
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
+import com.eazyverse.testtrack.viewmodel.GroupMoveUi
 import com.eazyverse.testtrack.viewmodel.HudViewModel
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.TabCountsViewModel
@@ -131,6 +135,10 @@ fun MainShell(
         restart.covered = adding
         onDispose { restart.covered = false }
     }
+
+    // Moving to our new testers group: the dialog and the marks that stay after it.
+    val move = rememberGroupMove(apps)
+    val updateTier by AppUpdateService.tier.collectAsState()
 
     var pickingFeedback by remember { mutableStateOf(false) } // Which app, for Ask for feedback.
 
@@ -223,11 +231,12 @@ fun MainShell(
     LaunchedEffect(activity) {
         ReviewMoment.askDue.collect { due ->
             if (!due) return@collect
-            // Never over the restart dialog: the ask stays due until that one is closed.
+            // Never over the restart or the new group dialog: the ask stays due until that one is closed.
+            val taken = { restart.open || move.ui != GroupMoveUi.Hidden }
             do {
-                snapshotFlow { restart.open }.first { !it }
+                snapshotFlow { taken() }.first { !it }
                 delay(1_500)
-            } while (restart.open)
+            } while (taken())
             if (!ReviewMoment.askWithCard(activity)) ratingAsk = true
         }
     }
@@ -406,9 +415,19 @@ fun MainShell(
                     mapOf(MainTab.CIRCLE to it.circleHere, MainTab.GROUPS to it.crew, MainTab.APPS to it.apps)
                 } ?: emptyMap(),
             dots = if (counts.crewChat > 0) setOf(MainTab.GROUPS) else emptySet(),
+            // Crew's Open list says the same thing at its top, so You keeps quiet beside it.
+            alerts = move.alerts() - if (tab == MainTab.GROUPS && crews.tab == CrewPhase.OPEN) setOf(MainTab.PROFILE) else emptySet(),
         )
     }
 
+    GroupMoveHost(
+        move,
+        // The update screen is drawn in this window, over everything, and a dialog would stand on it.
+        free =
+            updateTier != UpdateTier.BLOCKED && !restart.open && !restart.covered && !ratingAsk &&
+                asking == null && !pickingFeedback && !seating,
+        onOpenApp = onOpenApp,
+    )
     if (pickingFeedback) {
         AppPickerSheet(
             apps = apps.apps,

@@ -5,6 +5,8 @@ import android.content.Intent
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -94,6 +96,8 @@ internal fun MembershipViewModel.requireToInstall(
 @Composable
 fun GroupSheet(vm: MembershipViewModel = rememberMembership()) {
     val ui = vm.ui ?: return
+    // Asked for the new group people are moved to, it says so.
+    val moving = vm.group == rememberGroupMove().target
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
@@ -127,6 +131,7 @@ fun GroupSheet(vm: MembershipViewModel = rememberMembership()) {
                     !vm.dismiss() -> rebuilt++
                 }
             },
+            moving = moving,
         ) { close ->
             LaunchedEffect(ui is GroupUi.Joined) {
                 if (ui is GroupUi.Joined) {
@@ -145,6 +150,7 @@ fun GroupSheet(vm: MembershipViewModel = rememberMembership()) {
                 ui = ui,
                 email = vm.email,
                 address = TesterGroups.emailOf(vm.group),
+                moving = moving,
                 onOpenGroup = {
                     val page = TesterGroups.urlOf(vm.group)
                     if (page.isEmpty()) {
@@ -170,10 +176,11 @@ fun GroupSheet(vm: MembershipViewModel = rememberMembership()) {
 internal fun GroupSheetFrame(
     ui: GroupUi,
     onDismiss: () -> Unit,
+    moving: Boolean = false,
     content: @Composable ColumnScope.(close: (() -> Unit) -> Unit) -> Unit,
 ) {
     PickerSheet(
-        title = groupTitle(ui),
+        title = groupTitle(ui, moving),
         onDismiss = onDismiss,
         leading = { GroupLead(ui) },
         containerColor = Tt.colors.sheet,
@@ -196,11 +203,14 @@ internal fun groupLink(
     email: String,
 ): String = if (email.isBlank()) base else base + (if ('?' in base) "&" else "?") + "authuser=" + URLEncoder.encode(email, "UTF-8")
 
-/** The sheet's title for a state. */
-internal fun groupTitle(ui: GroupUi): String =
+/** The sheet's title for a state; [moving] when it asks for the group people are being moved to. */
+internal fun groupTitle(
+    ui: GroupUi,
+    moving: Boolean = false,
+): String =
     when (ui) {
         GroupUi.Checking -> tr(R.string.sys_group_title_checking)
-        is GroupUi.Join, GroupUi.Rechecking -> tr(R.string.sys_group_title_join)
+        is GroupUi.Join, GroupUi.Rechecking -> tr(if (moving) R.string.sys_move_title_join else R.string.sys_group_title_join)
         GroupUi.Joined -> tr(R.string.sys_group_title_joined)
         GroupUi.StillOut -> tr(R.string.sys_group_title_still_out)
         is GroupUi.Failed -> tr(R.string.sys_group_title_failed)
@@ -229,6 +239,7 @@ fun GroupSheetBody(
     ui: GroupUi,
     email: String,
     address: String = "",
+    moving: Boolean = false,
     onOpenGroup: () -> Unit = {},
     onCheck: () -> Unit = {},
     onClose: () -> Unit = {},
@@ -241,26 +252,29 @@ fun GroupSheetBody(
         AnimatedContent(
             targetState = ui to address,
             contentKey = { it.first::class },
-            transitionSpec = {
-                (
-                    fadeIn(tween(durationMillis = 240, delayMillis = 70)) +
-                        slideInVertically(tween(durationMillis = 300, delayMillis = 110)) { it / 5 }
-                ).togetherWith(fadeOut(tween(durationMillis = 150)))
-                    .using(SizeTransform(clip = false))
-            },
+            transitionSpec = { faceSwap() },
             label = "group",
         ) { (state, about) ->
             // Its own Column: AnimatedContent lays its content out in a Box.
-            Column { Face(state, email, about, onOpenGroup, onCheck, onClose) }
+            Column { Face(state, email, about, moving, onOpenGroup, onCheck, onClose) }
         }
     }
 }
+
+/** One face for the next in a window that stays: the old goes first and faster, the new lifts a little into place. */
+internal fun <S> AnimatedContentTransitionScope<S>.faceSwap(): ContentTransform =
+    (
+        fadeIn(tween(durationMillis = 240, delayMillis = 70)) +
+            slideInVertically(tween(durationMillis = 300, delayMillis = 110)) { it / 5 }
+    ).togetherWith(fadeOut(tween(durationMillis = 150)))
+        .using(SizeTransform(clip = false))
 
 @Composable
 private fun Face(
     state: GroupUi,
     email: String,
     address: String,
+    moving: Boolean,
     onOpenGroup: () -> Unit,
     onCheck: () -> Unit,
     onClose: () -> Unit,
@@ -278,7 +292,7 @@ private fun Face(
 
         is GroupUi.Join, GroupUi.Rechecking -> {
             val checking = state == GroupUi.Rechecking
-            Why(tr(R.string.sys_group_join_why))
+            Why(tr(if (moving) R.string.sys_move_sheet_why else R.string.sys_group_join_why))
             GroupAddress(address)
             val status = if (checking) R.string.sys_group_status_checking else R.string.sys_group_status_out
             Account(email, tr(status), t.text3, running = checking)

@@ -129,6 +129,117 @@
     <string name="sys_group_offline">Couldn\'t check the testers group. Check your connection and try again.</string>
     <string name="sys_group_check_failed">Couldn\'t check the testers group. Try again.</string>
 
+    <!-- New testers group: people move from our older Google Group to our new one. Everything named
+         sys_move_ is one dialog, shown when the app opens. "Testers group" is the Google Group people
+         join so Play lets them install closed tests. A "crew" is a group of owners who test each
+         other\'s apps. Say "you" the way the rest of the app does. -->
+    <!-- Small amber mark over the title, two words at most. -->
+    <string name="sys_move_mark">Action needed</string>
+    <!-- Dialog title, also the title of the sheet and of the row on the Crew tab that do the same. -->
+    <string name="sys_move_title_join">Join our new testers group</string>
+    <!-- Dialog titles for an owner who joined already: the group is still to be added to the app, in Play Console. -->
+    <string name="sys_move_title_app">Add the new group to your app</string>
+    <string name="sys_move_title_apps">Add the new group to your apps</string>
+    <!-- The sheet where the group is joined: the line under its title. "Play" is the Google Play store. -->
+    <string name="sys_move_sheet_why">You need this group for apps from new crews. Join it once and you can install them from Play.</string>
+
+    <!-- Dialog, the first line. The first is said before the new group is in use, the second once it is. -->
+    <string name="sys_move_lead_soon">You\'ll need it to install apps from new crews.</string>
+    <string name="sys_move_lead_now">You can\'t install apps from new crews until you join.</string>
+    <!-- For an owner with both steps to do, joining and adding it to the app. %1$s is the app\'s name. -->
+    <string name="sys_move_lead_both">You and %1$s can\'t join new crews until you do both.</string>
+    <!-- The same with several apps. %1$d is how many apps are left. -->
+    <plurals name="sys_move_lead_both_apps">
+        <item quantity="one">You and your %1$d app can\'t join new crews until you do both.</item>
+        <item quantity="other">You and your %1$d apps can\'t join new crews until you do both.</item>
+    </plurals>
+    <!-- For an owner who joined and still has to add the group. %1$s is the app\'s name. -->
+    <string name="sys_move_lead_app">%1$s can\'t join a new crew or ask for new feedback until you add it.</string>
+    <!-- The same with several apps. %1$d is how many apps are left. -->
+    <plurals name="sys_move_lead_apps">
+        <item quantity="one">Your %1$d app can\'t join a new crew or ask for new feedback until you add it.</item>
+        <item quantity="other">Your %1$d apps can\'t join new crews or ask for new feedback until you add it.</item>
+    </plurals>
+    <!-- Dialog, the second line: why there is a new group. -->
+    <string name="sys_move_why">TestTrack has its own group now.</string>
+
+    <!-- Dialog, the numbered steps and the small line under each. -->
+    <string name="sys_move_step_join">Join the new group</string>
+    <string name="sys_move_step_join_note">Use the same Google account as in Google Play.</string>
+    <!-- %1$s is the app\'s name. "it" is the new group. -->
+    <string name="sys_move_step_app">Add it to %1$s</string>
+    <!-- %1$d is how many apps, 2 or more. "it" is the new group. -->
+    <plurals name="sys_move_step_apps">
+        <item quantity="one">Add it to your %1$d app</item>
+        <item quantity="other">Add it to your %1$d apps</item>
+    </plurals>
+    <!-- "the old one" is the older testers group, which stays. -->
+    <string name="sys_move_step_app_note">In Play Console, beside the old one.</string>
+    <!-- "Verify now" is the button on the app\'s page in TestTrack; use the same words as apps_verify_now. -->
+    <string name="sys_move_step_app_verify">In Play Console, beside the old one. Then tap Verify now on its page.</string>
+    <string name="sys_move_step_apps_verify">In Play Console, beside the old one. Then tap Verify now on each app\'s page.</string>
+    <!-- Under a list of three apps: how many more there are. -->
+    <plurals name="sys_move_more_apps">
+        <item quantity="one">and %1$d more</item>
+        <item quantity="other">and %1$d more</item>
+    </plurals>
+    <!-- How a step stands, one or two short words at the end of its line. -->
+    <string name="sys_move_todo">To do</string>
+    <string name="sys_move_done">Done</string>
+    <!-- Under the steps. Keep both sentences. -->
+    <string name="sys_move_stay">Stay in the old group until your running crews finish. Leaving early breaks running tests.</string>
+
+    <!-- Dialog buttons. "Join group" opens the new group; "Join again" does it once more with the right account. -->
+    <string name="sys_move_join">Join group</string>
+    <string name="sys_move_join_again">Join again</string>
+    <string name="sys_move_later">Later</string>
+    <string name="sys_move_hide">Don\'t show again</string>
+    <!-- Opens the app\'s own page in TestTrack. -->
+    <string name="sys_move_open_app">Open app page</string>
+
+    <!-- Everything done, shown once. -->
+    <string name="sys_move_done_title">You\'re all set</string>
+    <string name="sys_move_done_line">You\'re ready for new crews.</string>
+    <!-- %1$s is the app\'s name. -->
+    <string name="sys_move_done_app">You and %1$s are ready for new crews.</string>
+    <plurals name="sys_move_done_apps">
+        <item quantity="one">You and your %1$d app are ready for new crews.</item>
+        <item quantity="other">You and your %1$d apps are ready for new crews.</item>
+    </plurals>
+
+    <!-- After "Don\'t show again": what is lost, how to do it later, and the choice. -->
+    <string name="sys_move_stop_title">Stop showing this?</string>
+    <string name="sys_move_stop_soon">You\'ll need the new group to install apps from new crews.</string>
+    <!-- %1$s is the app\'s name. -->
+    <string name="sys_move_stop_app">%1$s can\'t join a new crew or ask for new feedback until you add the new group.</string>
+    <plurals name="sys_move_stop_apps">
+        <item quantity="one">Your %1$d app can\'t join a new crew or ask for new feedback until you add the new group.</item>
+        <item quantity="other">Your %1$d apps can\'t join new crews or ask for new feedback until you add the new group.</item>
+    </plurals>
+    <!-- Headings over the numbered steps for later: to join, to add the group to an app, or both. -->
+    <string name="sys_move_stop_join_later">To join later</string>
+    <string name="sys_move_stop_add_later">To add it later</string>
+    <string name="sys_move_stop_both_later">To do both later</string>
+    <!-- One tap each. [b]..[/b] makes the words bold. "You" and "My apps" are tabs, use you_tab_you and
+         you_tab_apps; "Join" is the button you_group_join and "Testers group" the row you_group_title. -->
+    <string name="sys_move_stop_open_you">Open the [b]You[/b] tab</string>
+    <string name="sys_move_stop_tap_join">Tap [b]Join[/b] beside Testers group</string>
+    <string name="sys_move_stop_open_apps">Open [b]My apps[/b]</string>
+    <!-- %1$s is the app\'s name. -->
+    <string name="sys_move_stop_tap_app">Tap [b]%1$s[/b]</string>
+    <string name="sys_move_stop_tap_apps">Tap each app marked in amber</string>
+    <string name="sys_move_stop_note_join">A small reminder stays in the app until you join.</string>
+    <string name="sys_move_stop_note_add">A small reminder stays in the app until you add it.</string>
+    <string name="sys_move_stop_note_both">A small reminder stays in the app until you do both.</string>
+    <string name="sys_move_stop">Stop showing</string>
+
+    <!-- Back from Google, and the group does not have this account. The email address stands under it. -->
+    <string name="sys_move_out_title">We can\'t see you in the group yet</string>
+    <string name="sys_move_out_line">You may have joined with another Google account. Join with this one.</string>
+    <string name="sys_move_out_note">Just joined? Google can take a minute or two.</string>
+    <!-- The group could not be checked; the title over it is sys_group_title_failed. -->
+    <string name="sys_move_offline_line">Check your connection and try again. If you already joined, you\'re still in.</string>
+
     <!-- Full page: how to add the testers group in Play Console. Use the words Play Console itself
          shows for "Closed testing", "Testers" and "Google Groups". -->
     <string name="sys_howto_title">Add the testers group</string>

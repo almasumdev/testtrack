@@ -38,6 +38,8 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -63,7 +65,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
  * member's profile, so [title] may be null only with a [lead].
  *
  * [icon] sits inline before the title, only on the asks for a permission and on warnings, in the
- * [tone]'s ink: the accent's, or [Tone.WARN]'s amber.
+ * [tone]'s ink: the accent's, [Tone.WARN]'s amber, or [Tone.OK]'s green on one that says it is done.
  *
  * Destructive actions are named rather than coloured red by default. "Sign out" is not a warning,
  * and a dialog where the answer is always alarming teaches people to ignore the alarm, so
@@ -72,6 +74,9 @@ import com.eazyverse.testtrack.ui.theme.Tt
  * A null [confirm] leaves only the way out, for a dialog that is waiting on something; [looking]
  * has the robot's eyes move while it does. [busy] shows a spinner in the answer and holds both
  * buttons until it is done. [alt] is a second, lesser answer, at the start of the button row.
+ *
+ * It is [AskFrame] with one [AskFace] in it. A dialog that changes its question without closing puts
+ * its faces in one frame itself.
  */
 @Composable
 fun Ask(
@@ -95,9 +100,37 @@ fun Ask(
     looking: Boolean = false,
     content: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
-    require(title != null || lead != null) { "A dialog needs a title or a lead" }
-    val t = Tt.colors
-    Dialog(onDismissRequest = { if (!busy) onDismiss() }, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    AskFrame(onDismiss = { if (!busy) onDismiss() }, looking = looking) {
+        AskFace(
+            title = title,
+            onDismiss = onDismiss,
+            icon = icon,
+            tone = tone,
+            destructive = destructive,
+            body = body,
+            note = note,
+            confirm = confirm,
+            onConfirm = onConfirm,
+            confirmEnabled = confirmEnabled,
+            busy = busy,
+            dismiss = dismiss,
+            alt = alt,
+            onAlt = onAlt,
+            altQuiet = altQuiet,
+            lead = lead,
+            content = content,
+        )
+    }
+}
+
+/** The dialog's window: the card, and the robot looking over it. [onDismiss] is Back and a tap outside. */
+@Composable
+internal fun AskFrame(
+    onDismiss: () -> Unit,
+    looking: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Box(
             Modifier
                 .padding(horizontal = 22.dp)
@@ -111,43 +144,82 @@ fun Ask(
                 Modifier
                     .fillMaxWidth()
                     .clip(DialogShape)
-                    .background(t.sheet)
+                    .background(Tt.colors.sheet)
                     // The buttons are 40 drawn in a 48 target; the 4 either side comes off here.
                     .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp - TargetSlack),
-            ) {
-                if (lead != null) lead() else AskTitle(title.orEmpty(), icon, tone)
-                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                    body?.let {
-                        Spacer(Modifier.height(6.dp))
-                        Text(it, style = DialogBody, color = t.text2)
-                    }
-                    content?.let {
-                        Spacer(Modifier.height(12.dp))
-                        it()
-                    }
-                    note?.let {
-                        Spacer(Modifier.height(8.dp))
-                        Text(it, style = DialogNote, color = t.text4)
-                    }
-                }
-                Spacer(Modifier.height(12.dp - TargetSlack))
-                AskButtons(
-                    confirm = confirm,
-                    onConfirm = onConfirm,
-                    confirmEnabled = confirmEnabled,
-                    destructive = destructive,
-                    busy = busy,
-                    dismiss = dismiss,
-                    onDismiss = onDismiss,
-                    alt = alt,
-                    onAlt = onAlt,
-                    altQuiet = altQuiet,
-                )
-            }
+                content = content,
+            )
             // In front of the card: the mitts over its edge.
             DialogRobotHands(Modifier.align(Alignment.TopEnd).padding(end = 10.dp).offset(y = -DialogRobotRise))
         }
     }
+}
+
+/** What stands in an [AskFrame]: the title, the middle that scrolls, and the buttons. See [Ask]. */
+@Composable
+internal fun ColumnScope.AskFace(
+    title: String?,
+    /** The way out's own button. */
+    onDismiss: () -> Unit,
+    icon: ImageVector? = null,
+    tone: Tone = Tone.ACCENT,
+    destructive: Boolean = false,
+    /** What stands over the title, such as a [StatusChip] that says the dialog matters. */
+    mark: (@Composable () -> Unit)? = null,
+    /** The first line of the words, in the title's ink, with [body] under it. */
+    opening: String? = null,
+    body: String? = null,
+    note: String? = null,
+    confirm: String? = null,
+    onConfirm: () -> Unit = {},
+    confirmEnabled: Boolean = true,
+    busy: Boolean = false,
+    dismiss: String? = tr(R.string.common_cancel),
+    alt: String? = null,
+    onAlt: () -> Unit = {},
+    altQuiet: Boolean = false,
+    lead: (@Composable () -> Unit)? = null,
+    content: (@Composable ColumnScope.() -> Unit)? = null,
+) {
+    require(title != null || lead != null) { "A dialog needs a title or a lead" }
+    val t = Tt.colors
+    mark?.let {
+        it()
+        Spacer(Modifier.height(8.dp))
+    }
+    if (lead != null) lead() else AskTitle(title.orEmpty(), icon, tone)
+    Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+        opening?.let {
+            Spacer(Modifier.height(6.dp))
+            // Evened out, so no word is left alone on the last line.
+            Text(it, style = DialogBody.copy(lineBreak = LineBreak.Heading), fontWeight = FontWeight.SemiBold, color = t.text)
+        }
+        body?.let {
+            Spacer(Modifier.height(if (opening != null) 4.dp else 6.dp))
+            Text(it, style = DialogBody, color = t.text2)
+        }
+        content?.let {
+            Spacer(Modifier.height(if (opening != null) 14.dp else 12.dp))
+            it()
+        }
+        note?.let {
+            Spacer(Modifier.height(8.dp))
+            Text(it, style = DialogNote, color = t.text4)
+        }
+    }
+    Spacer(Modifier.height(12.dp - TargetSlack))
+    AskButtons(
+        confirm = confirm,
+        onConfirm = onConfirm,
+        confirmEnabled = confirmEnabled,
+        destructive = destructive,
+        busy = busy,
+        dismiss = dismiss,
+        onDismiss = onDismiss,
+        alt = alt,
+        onAlt = onAlt,
+        altQuiet = altQuiet,
+    )
 }
 
 /** The title, with its [icon] inline before the first word so a second line starts under the icon. */
@@ -162,7 +234,12 @@ private fun AskTitle(
         Text(title, style = DialogTitle, color = t.text)
         return
     }
-    val ink = if (tone == Tone.WARN) t.warn else t.accentInk
+    val ink =
+        when (tone) {
+            Tone.WARN -> t.warn
+            Tone.OK -> t.ok
+            else -> t.accentInk
+        }
     // In dp, so the mark stays 18 at any font size, with 7 after it.
     val density = LocalDensity.current
     val (width, height) = with(density) { (TitleIcon + TitleIconGap).toSp() to TitleIcon.toSp() }
