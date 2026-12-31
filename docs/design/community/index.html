@@ -320,6 +320,19 @@ const RULES_BN = `1. সবার সাথে ভালো ব্যবহা�
 4. পাসওয়ার্ড বা ব্যক্তিগত তথ্য শেয়ার করবেন না।
 5. অ্যাপ নিয়ে প্রশ্ন থাকলে Help-এ লিখুন।
 6. সিদ্ধান্ত TestTrack টিমের।`;
+/* WhatsApp rules, January 2027: money deals and bad links, and testing stays in the app. */
+const WA_RULES_EN = `1. Be kind and respectful.
+2. No buying, selling or money deals of any kind in this group.
+3. No spam and no bad, fake or unrelated links.
+4. Testing and feedback happen in the TestTrack app, not in this group.
+5. Do not share passwords or personal data.
+6. The TestTrack team can remove any post or member that breaks a rule.`;
+const WA_RULES_BN = `1. সবার সাথে সম্মান রেখে কথা বলুন।
+2. এই গ্রুপে কোনো ধরনের কেনাবেচা বা টাকার লেনদেন করা যাবে না।
+3. স্প্যাম, খারাপ, ভুয়া বা অপ্রাসঙ্গিক লিংক দেওয়া যাবে না।
+4. টেস্টিং আর ফিডব্যাকের কাজ TestTrack অ্যাপে হয়, এই গ্রুপে নয়।
+5. পাসওয়ার্ড বা ব্যক্তিগত তথ্য শেয়ার করবেন না।
+6. নিয়ম ভাঙলে TestTrack টিম পোস্ট বা মেম্বার সরিয়ে দিতে পারে।`;
 /* Facebook has no Help room, so its rule 5 is another one. */
 const FB5_EN = 'Keep posts about Android apps and testing.', FB5_BN = 'পোস্ট Android অ্যাপ আর টেস্টিং নিয়েই রাখুন।';
 const FB_RULES_EN = RULES_EN.replace(/^5\. .*$/m, `5. ${FB5_EN}`), FB_RULES_BN = RULES_BN.replace(/^5\. .*$/m, `5. ${FB5_BN}`);
@@ -388,87 +401,161 @@ const T = {
 
 Our groups:
 1. Announcements: news from the TestTrack team.
-2. Help: questions about the app.
-3. Developers' chat: closed testing and Play Console talk.
-4. বাংলা কমিউনিটি: the same talk in Bangla.
+2. Help: ready answers about the app.
+3. Developers' chat: open talk and questions.
+4. বাংলা কমিউনিটি: open talk and questions in Bangla.
 
 Rules:
-${RULES_EN}
+${WA_RULES_EN}
 
 ${WA_LINKS}
 
 ${ABOUT_BN}
 
 নিয়ম:
-${RULES_BN}` },
+${WA_RULES_BN}` },
   first: { l: 'First announcement', t: FIRST },
   help_name: { l: 'Group name', max: 100, t: 'TestTrack: Help' },
-  help_desc: { l: 'Description', max: 2048, t: `Get help with the TestTrack app: crews, testing days, tix, feedback and your account.
+  help_desc: { l: 'Description', max: 2048, t: `Ready answers for the TestTrack app. Only the TestTrack team posts here, so answers are easy to find.
 
-When you ask, please include:
-1. What you were trying to do and what happened.
-2. Your phone model and the TestTrack version.
-3. A screenshot, with personal details hidden.
+1. Read the posts here first.
+2. Still have a question? Ask in Developers' chat or বাংলা কমিউনিটি.
+3. Problem with your account or crew? In the app, open the You tab and tap Send feedback.
 
-Please keep one question in one message. For general talk, use Developers' chat.
+TestTrack অ্যাপের সাধারণ প্রশ্নের উত্তর এখানে তৈরি আছে। এখানে শুধু TestTrack টিম পোস্ট করে। উত্তর না পেলে Developers' chat বা বাংলা কমিউনিটিতে লিখুন। অ্যাকাউন্ট বা crew নিয়ে সমস্যা হলে অ্যাপের You ট্যাব থেকে Send feedback চাপুন।` },
+  help_pin: { l: 'Post 1: Start here, pin it', t: `Start here: TestTrack step by step
 
-TestTrack অ্যাপ নিয়ে যেকোনো সমস্যায় এখানে লিখুন। কী করতে গিয়ে কী হয়েছে, ফোনের মডেল, অ্যাপের ভার্সন আর একটা স্ক্রিনশট দিন। স্ক্রিনশটে ব্যক্তিগত তথ্য ঢেকে দিন।` },
-  help_pin: { l: 'Welcome message, pin it', t: `Welcome to Help. Ask here when something in TestTrack does not work.
+1. Join the testers group
+https://youtu.be/BSmBx1EicRE?t=59 (0:59)
+2. Add your app
+https://youtu.be/BSmBx1EicRE?t=88 (1:28)
+3. Take a seat in a crew
+https://youtu.be/BSmBx1EicRE?t=176 (2:56)
+4. Open the apps every night
+https://youtu.be/BSmBx1EicRE?t=286 (4:46)
+5. Apply for production after the 14 days
+https://youtu.be/BSmBx1EicRE?t=434 (7:14)
 
-Please send:
-1. What you tapped.
-2. What happened.
-3. A screenshot.
-4. Your app version, from the About page.
+শুরু করুন এখান থেকে: টেস্টার গ্রুপে জয়েন করুন, অ্যাপ যোগ করুন, crew-তে সিট নিন, প্রতিদিন অ্যাপগুলো খুলুন, 14 দিন শেষে production-এর জন্য apply করুন। ভিডিওতে বাংলা সাবটাইটেল আছে।` },
+  help_p2: { l: 'Post 2: App does not open on Play', t: `An app does not open on Google Play
 
-Hide any password or email in the screenshot first.
+1. Join the testers group from the TestTrack app.
+2. Use the same Google account in the group and in Google Play.
+3. Just joined? It can take a few hours. Try again later.
+4. Still not working? Tap Report a problem on that app in TestTrack.
 
-Help-এ স্বাগতম। TestTrack-এ কিছু কাজ না করলে এখানে লিখুন।
+Video:
+0:59 Join the testers group
+https://youtu.be/BSmBx1EicRE?t=59
+5:58 Report an app that won't open
+https://youtu.be/BSmBx1EicRE?t=358
 
-সাথে দিন:
-1. কোথায় ট্যাপ করেছেন।
-2. তারপর কী হয়েছে।
-3. একটা স্ক্রিনশট।
-4. অ্যাপের ভার্সন, About পেজে আছে।
+Google Play-তে অ্যাপ না খুললে টেস্টার গ্রুপে জয়েন করুন, আর গ্রুপে ও Play-তে একই Google অ্যাকাউন্ট ব্যবহার করুন। কয়েক ঘণ্টা লাগতে পারে। তবুও না হলে ওই অ্যাপের Report a problem চাপুন।` },
+  help_p3: { l: 'Post 3: Not verified', t: `My app shows "Not verified"
 
-স্ক্রিনশটে পাসওয়ার্ড বা ইমেইল থাকলে আগে ঢেকে দিন।` },
+1. In Play Console, open Closed testing, then your track, then Testers.
+2. Pick Google Groups, paste our group's address and save.
+3. Roll out a release to that track.
+4. In TestTrack, tap Verify now.
+
+Video:
+1:55 Add our testers group to your track
+https://youtu.be/BSmBx1EicRE?t=115
+2:35 What "Verified on Play" means
+https://youtu.be/BSmBx1EicRE?t=155
+
+অ্যাপ "Not verified" দেখালে Play Console-এর Closed testing-এ Testers ট্যাবে আমাদের গ্রুপের ঠিকানা যোগ করে সেভ করুন, রিলিজ দিন, তারপর TestTrack-এ Verify now চাপুন।` },
+  help_p4: { l: 'Post 4: App did not count', t: `The app I opened did not count
+
+1. Install it from Google Play. A copy from anywhere else does not count.
+2. Allow usage access and screen sharing.
+3. Keep each app open until its time is up.
+4. Finish before midnight, your time.
+
+Video:
+4:58 Run all
+https://youtu.be/BSmBx1EicRE?t=298
+5:07 What makes an app count
+https://youtu.be/BSmBx1EicRE?t=307
+
+অ্যাপ খোলার পরও কাউন্ট না হলে দেখুন: অ্যাপটা Google Play থেকে ইনস্টল করা কি না, usage access আর screen sharing চালু কি না। সময় শেষ হওয়া পর্যন্ত অ্যাপ খোলা রাখুন, আর রাত 12টার আগে শেষ করুন।` },
+  help_p5: { l: 'Post 5: Missed a day', t: `I missed a day
+
+1. One missed day is a warning.
+2. Two missed days in a row and your app leaves the crew.
+3. Had a real problem, like a broken phone? Open your crew and tap Ask to get it back. The team usually answers within a day.
+
+Video:
+3:40 The missed day rule
+https://youtu.be/BSmBx1EicRE?t=220
+15:33 Turn on nightly reminders
+https://youtu.be/BSmBx1EicRE?t=933
+
+একদিন মিস হলে সতর্ক করা হয়। পরপর দুই দিন মিস হলে আপনার অ্যাপ crew থেকে বাদ যায়। সত্যিই সমস্যা হয়ে থাকলে crew খুলে Ask to get it back চাপুন।` },
+  help_p6: { l: 'Post 6: My tix', t: `My tix
+
+1. A crew seat costs tix.
+2. Open every app, every night, and the seat's tix come back at the end.
+3. Need more? Earn them in Circle.
+
+Video:
+0:45 What tix are
+https://youtu.be/BSmBx1EicRE?t=45
+3:50 When your seat's tix come back
+https://youtu.be/BSmBx1EicRE?t=230
+8:41 Earn tix in Circle
+https://youtu.be/BSmBx1EicRE?t=521
+10:49 Use tix to get feedback
+https://youtu.be/BSmBx1EicRE?t=649
+
+সিট নিতে tix লাগে। প্রতিদিন সব অ্যাপ খুললে শেষে সেই tix ফেরত পাবেন। আরও দরকার হলে Circle থেকে আয় করুন।` },
+  help_p7: { l: 'Post 7: After the 14 days', t: `After the 14 days
+
+1. Open Play Console and apply for production access.
+2. Answer Google's questions about your test honestly.
+3. Google Play decides, not TestTrack.
+
+Video:
+7:14 When a crew ends
+https://youtu.be/BSmBx1EicRE?t=434
+7:39 Apply for production
+https://youtu.be/BSmBx1EicRE?t=459
+
+14 দিন শেষ হলে Play Console-এ production access-এর জন্য apply করুন। টেস্ট নিয়ে প্রশ্নের সত্যি উত্তর দিন। সিদ্ধান্ত Google Play-র।` },
   chat_name: { l: 'Group name', max: 100, t: "TestTrack: Developers' chat" },
-  chat_desc: { l: 'Description', max: 2048, t: `A place for Android developers to talk about closed testing, production access, Play Console and building better apps.
+  chat_desc: { l: 'Description', max: 2048, t: `Open chat for Android developers: closed testing, production access, Play Console and building better apps.
 
-1. Share what you learned and ask what you want to know.
-2. Stay on topic and respect other developers.
-3. No spam, paid testing offers or review swaps.
+1. Ask, answer and share what you learned.
+2. Questions about the TestTrack app are welcome. Check Help first.
+3. No buying, selling or money deals, and no bad links.
 
-For questions about the TestTrack app, use Help.
-
-Closed testing, production access, Play Console আর Android অ্যাপ তৈরি নিয়ে ডেভেলপারদের আলোচনার জায়গা। TestTrack অ্যাপ নিয়ে প্রশ্ন থাকলে Help-এ লিখুন।` },
+Closed testing, production access, Play Console আর অ্যাপ তৈরি নিয়ে খোলামেলা আলোচনার জায়গা। TestTrack নিয়ে প্রশ্ন থাকলে আগে Help দেখুন, তারপর এখানে লিখুন। কোনো লেনদেন বা খারাপ লিংক দেওয়া যাবে না।` },
   chat_pin: { l: 'Welcome message, pin it', t: `Welcome to the Developers' chat.
 
 1. Say hello and tell us what you are building.
 2. Ask anything about closed testing or Play Console.
 3. Need testers? Open TestTrack and take a seat in a crew.
-4. Is something wrong in the app? Write in Help.
+4. Is something wrong in the app? Read Help first, then ask here.
 
 Developers' chat-এ স্বাগতম।
 
 1. কী বানাচ্ছেন, জানান।
 2. closed testing বা Play Console নিয়ে যেকোনো প্রশ্ন করুন।
 3. টেস্টার দরকার? TestTrack খুলে crew-তে সিট নিন।
-4. অ্যাপে সমস্যা? Help-এ লিখুন।` },
+4. অ্যাপে সমস্যা? আগে Help দেখুন, তারপর এখানে লিখুন।` },
   bn_name: { l: 'Group name', max: 100, t: 'TestTrack: বাংলা কমিউনিটি' },
-  bn_desc: { l: 'Description', max: 2048, t: `বাংলাভাষী Android ডেভেলপারদের জন্য TestTrack-এর নিজস্ব গ্রুপ।
+  bn_desc: { l: 'Description', max: 2048, t: `বাংলাভাষী Android ডেভেলপারদের খোলা আড্ডা আর প্রশ্নোত্তরের জায়গা।
 
-এখানে closed testing, production access, Play Console আর অ্যাপ তৈরি নিয়ে বাংলায় প্রশ্ন করুন, নিজের অভিজ্ঞতা জানান।
-
-1. সবার সাথে সম্মান রেখে কথা বলুন।
-2. স্প্যাম, টাকা নিয়ে টেস্ট করার অফার বা রিভিউ অদলবদল চলবে না।
-3. পাসওয়ার্ড বা ব্যক্তিগত তথ্য শেয়ার করবেন না।` },
+1. Closed testing, Play Console আর অ্যাপ তৈরি নিয়ে বাংলায় লিখুন।
+2. TestTrack নিয়ে প্রশ্ন থাকলে আগে Help দেখুন, তারপর এখানে লিখুন।
+3. এই গ্রুপে কোনো কেনাবেচা বা টাকার লেনদেন করা যাবে না।
+4. স্প্যাম বা খারাপ লিংক দেওয়া যাবে না।` },
   bn_pin: { l: 'Welcome message, pin it', t: `বাংলা কমিউনিটিতে স্বাগতম।
 
 1. কী বানাচ্ছেন, জানান।
 2. closed testing বা Play Console-এ কোথায় আটকে আছেন, লিখুন।
 3. টেস্টার দরকার? TestTrack খুলে crew-তে সিট নিন।
-4. অ্যাপে সমস্যা? Help-এ লিখুন।` },
+4. অ্যাপে সমস্যা? আগে Help দেখুন, তারপর এখানে লিখুন।` },
   admin_name: { l: 'Group name', max: 100, t: 'TestTrack: Admin' },
   admin_desc: { l: 'Description', max: 2048, t: `Private group for the TestTrack team, for running the app and the community.
 
@@ -626,7 +713,7 @@ const avr = k => `<img class="av" src="${pic(k)}" alt="">`;
 const MAIN = NAME.replace('12 ', '12\u00a0'), DISC = [T.tgg_name.t, 'One group for help and discussion'];
 const ROOMS = [
   ['testtrack', 'Announcements', 'Only you post here.', [MAIN, 'Announcements group'], [MAIN, 'Channel'], [MAIN, 'One group for posts and questions']],
-  ['help', 'Help', 'Questions about the app.', ['TestTrack: Help', 'Group'], DISC],
+  ['help', 'Help', 'Ready answers about the app.', ['TestTrack: Help', 'Group'], DISC],
   ['chat', "Developers' chat", 'Closed testing and Play Console.', ["TestTrack: Developers' chat", 'Group'], DISC],
   ['bangla', 'বাংলা কমিউনিটি', 'The same talk in Bangla.', ['TestTrack: বাংলা কমিউনিটি', 'Group'], DISC],
 ];
@@ -648,13 +735,13 @@ const inp = `<div class="inp wabg"><span>Message</span><i>${ic('mic', 19)}</i></
 const li = (img, n, s) => `<div class="li"><img class="av" style="width:44px;height:44px" src="${pic(img)}" alt=""><div class="n"><b>${n}</b><small>${s}</small></div></div>`;
 const talk = `${bub('A member', 'I opened every app, but my crew page still says 3 are left tonight.', '9:52')}${bub('Helper', 'Please send a screenshot of the crew page and your app version.', '9:55')}`;
 const wa = `<div class="grid"><div class="strip">
-${fr('The community', 'What people see when they join', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big" style="padding-top:0"><img class="sq" src="${pic('testtrack')}" alt=""><b>${T.wa_name.t}</b><small>Community, 6 groups</small></div><div class="gapb"></div><div class="li"><span class="meg">${ic('meg', 22)}</span><div class="n"><b>Announcements</b><small>Welcome to the TestTrack community.</small></div></div><div class="lab">Groups</div>${li('help', 'TestTrack: Help', 'Welcome to Help.')}${li('chat', "TestTrack: Developers' chat", "Welcome to the Developers' chat.")}${li('bangla', 'TestTrack: বাংলা কমিউনিটি', 'বাংলা কমিউনিটিতে স্বাগতম।')}<div class="lab">Private groups, you approve</div>${li('admin', T.admin_name.t, 'Ask to join')}${li('jury', T.jury_name.t, 'Ask to join')}`)))}
+${fr('The community', 'What people see when they join', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big" style="padding-top:0"><img class="sq" src="${pic('testtrack')}" alt=""><b>${T.wa_name.t}</b><small>Community, 6 groups</small></div><div class="gapb"></div><div class="li"><span class="meg">${ic('meg', 22)}</span><div class="n"><b>Announcements</b><small>Welcome to the TestTrack community.</small></div></div><div class="lab">Groups</div>${li('help', 'TestTrack: Help', 'Start here: TestTrack step by step')}${li('chat', "TestTrack: Developers' chat", "Welcome to the Developers' chat.")}${li('bangla', 'TestTrack: বাংলা কমিউনিটি', 'বাংলা কমিউনিটিতে স্বাগতম।')}<div class="lab">Private groups, you approve</div>${li('admin', T.admin_name.t, 'Ask to join')}${li('jury', T.jury_name.t, 'Ask to join')}`)))}
 ${fr('Its description', 'English first, Bangla under it', phone(`<div class="bar">${ic('back')}<div class="n"><b>Community info</b></div></div>` + scr(`<div class="big"><img class="sq" src="${pic('testtrack')}" alt=""><b>${T.wa_name.t}</b><small>Community, 6 groups</small></div><div class="gapb"></div><div class="pad">${tx(T.wa_desc.t)}</div>`)))}
 ${fr('Announcements', 'Only you post here', phone(waHead('testtrack', T.wa_name.t, 'Announcements', 1) + scr(`<div class="chat">${bub('TestTrack team', T.first.t)}</div>`, 'wabg') + '<div class="foot">Only community admins can send messages</div>'))}
-${fr('Help', 'Questions about the app', phone(waHead('help', 'TestTrack: Help', T.wa_name.t) + pinb('Welcome to Help. Ask here when something in TestTrack does not work.') + scr(`<div class="chat">${bub('TestTrack team', T.help_pin.t)}${talk}</div>`, 'wabg') + inp))}
+${fr('Help', 'Only you post here', phone(waHead('help', 'TestTrack: Help', T.wa_name.t) + pinb('Start here: TestTrack step by step') + scr(`<div class="chat">${['help_pin', 'help_p2', 'help_p3', 'help_p4', 'help_p5', 'help_p6', 'help_p7'].map(k => bub('TestTrack team', T[k].t)).join('')}</div>`, 'wabg') + '<div class="foot">Only admins can send messages</div>'))}
 ${fr("Developers' chat", 'Closed testing and Play Console', phone(waHead('chat', "TestTrack: Developers' chat", T.wa_name.t) + pinb("Welcome to the Developers' chat.") + scr(`<div class="chat">${bub('TestTrack team', T.chat_pin.t)}</div>`, 'wabg') + inp))}
 ${fr('বাংলা কমিউনিটি', 'Bangla only', phone(waHead('bangla', 'TestTrack: বাংলা কমিউনিটি', T.wa_name.t) + pinb('বাংলা কমিউনিটিতে স্বাগতম।') + scr(`<div class="chat">${bub('TestTrack team', T.bn_pin.t)}${bub('TestTrack team', 'এই সপ্তাহে কী বানাচ্ছেন, আর কোথায় আটকে আছেন?', '9:58')}</div>`, 'wabg') + inp))}
-</div>${pan(ph('testtrack', 'Community') + cp('wa_name') + cp('wa_desc') + cp('first') + ph('help', 'Help') + cp('help_name') + cp('help_desc') + cp('help_pin') + ph('chat', "Developers' chat") + cp('chat_name') + cp('chat_desc') + cp('chat_pin') + ph('bangla', 'বাংলা কমিউনিটি') + cp('bn_name') + cp('bn_desc') + cp('bn_pin') + ph('admin', 'Admin') + cp('admin_name') + cp('admin_desc') + ph('jury', 'Jury') + cp('jury_name') + cp('jury_desc'))}</div>`;
+</div>${pan(ph('testtrack', 'Community') + cp('wa_name') + cp('wa_desc') + cp('first') + ph('help', 'Help') + cp('help_name') + cp('help_desc') + cp('help_pin') + [2, 3, 4, 5, 6, 7].map(n => cp('help_p' + n)).join('') + ph('chat', "Developers' chat") + cp('chat_name') + cp('chat_desc') + cp('chat_pin') + ph('bangla', 'বাংলা কমিউনিটি') + cp('bn_name') + cp('bn_desc') + cp('bn_pin') + ph('admin', 'Admin') + cp('admin_name') + cp('admin_desc') + ph('jury', 'Jury') + cp('jury_name') + cp('jury_desc'))}</div>`;
 
 /* Facebook */
 const evwho = s => `<div class="who"><img class="av" src="${EV}" alt=""><div><b>EazyVerse</b><small>${s}</small></div></div>`;
