@@ -1,14 +1,18 @@
 <!doctype html>
 <!-- TestTrack Facebook group cover, 1640 x 856. The 3D scene is traced in WebGL2, the words are HTML.
      Open in Edge or Chrome, wait for the title "done", then screenshot at 1640 x 856, scale 1.
+     Behind it is a real photo, facebook-cover-bg.jpg: photo by Ruijia Wang, https://unsplash.com/photos/_cX76xaZB5A,
+     Unsplash License (https://unsplash.com/license). Changed by us: mirrored, blurred, graded blue, desk made deeper,
+     monitor picture and brand marks removed. The desk in the shader is only a shadow catcher: the canvas is see-through
+     and holds the objects, the shadow they drop and the light they throw on the photo's desk.
      Light samples per pixel: ?spp=400 is the default, ?spp=8 is a quick look. Fonts come from store/art/fonts. -->
 <html lang="en"><head><meta charset="utf-8"><title>rendering</title>
 <style>
 @font-face{font-family:Barlow;font-weight:700;src:url(../../../../store/art/fonts/Barlow-Bold.ttf)}
 @font-face{font-family:Barlow;font-weight:600;src:url(../../../../store/art/fonts/Barlow-SemiBold.ttf)}
 *{margin:0;box-sizing:border-box}
-html,body{width:1640px;height:856px;overflow:hidden;background:#1B5376}
-body{position:relative;font-family:Barlow,sans-serif;color:#fff}
+html,body{width:1640px;height:856px;overflow:hidden;background:#142F43}
+body{position:relative;background:url(facebook-cover-bg.jpg) 0 0/1640px 856px no-repeat;font-family:Barlow,sans-serif;color:#fff}
 canvas{position:absolute;inset:0;width:1640px;height:856px}
 .w{position:absolute;left:170px;white-space:nowrap;line-height:1}
 .h{font-weight:700;font-size:160px;letter-spacing:-.022em;margin-left:-7px}
@@ -59,10 +63,11 @@ const FS=`#version 300 es
 precision highp float;precision highp int;
 #define N ${N}
 uniform vec4 C[N],E[N],K[N];uniform vec2 S[N];uniform mat3 M[N];
-uniform sampler2D prev,atlas;uniform int pass;out vec4 o;
+uniform sampler2D prev,prev2,atlas;uniform int pass;
+layout(location=0)out vec4 o;layout(location=1)out vec4 o2; // objects + cover, light on the desk + how lit the desk still is
 uint sd;float rnd(){sd=sd*747796405u+2891336453u;uint w=((sd>>((sd>>28u)+4u))^sd)*277803737u;return float((w>>22u)^w)/4294967296.;}
-const vec3 L=normalize(vec3(-.50,.74,.72));
-const vec3 FN=vec3(0.,.9135,.4067);const float FH=-120.; // floor, seen from 24 degrees above
+const vec3 L=normalize(vec3(.50,.74,.72)),LF=normalize(vec3(.40,.86,.12)); // key from the lamp side, and the lamp itself for the desk
+const vec3 FN=vec3(0.,.9135,.4067);const float FH=-110.; // floor, seen from 24 degrees above
 float rr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.)+length(max(q,0.))-r;}
 float ex(float d,float z,float h){vec2 w=vec2(d,abs(z)-h);return min(max(w.x,w.y),0.)+length(max(w,0.));}
 float tri(vec2 p,vec2 a,vec2 b,vec2 c){vec2 e0=b-a,e1=c-b,e2=a-c,v0=p-a,v1=p-b,v2=p-c;
@@ -87,9 +92,7 @@ int trace(vec3 ro,vec3 rd,out float t){t=1e6;int id=-1;float u;
  float dn=dot(rd,FN);if(dn<-1e-4){u=(FH-dot(ro,FN))/dn;if(u>0.){t=u;id=100;}}
  for(int i=0;i<N;i++)if(one(i,ro,rd,t,u)){t=u;id=i;}return id;}
 bool blocked(vec3 ro,vec3 rd){float u;for(int i=0;i<N;i++)if(one(i,ro,rd,1e6,u))return true;return false;}
-vec3 floorCol(vec3 p){vec2 s=p.xy*${D}./(${D}.-p.z);float g=exp(-dot((s-vec2(343.,40.))*vec2(1.,1.15),(s-vec2(343.,40.))*vec2(1.,1.15))/(400.*400.));
- vec3 a=mix(vec3(.010,.078,.165),vec3(.007,.046,.100),smoothstep(-900.,900.,s.x-s.y*.9));a=mix(a,vec3(.045,.285,.49),g);
- float v=smoothstep(420.,980.,length(s*vec2(1.,1.35)));return a*(1.-.42*v);}
+vec3 floorCol(vec3 p){float x=p.x*${D}./(${D}.-p.z);return mix(vec3(.013,.085,.16),vec3(.050,.19,.34),smoothstep(-500.,600.,x));} // the photo's desk
 void surf(int i,vec3 p,out vec3 n,out vec3 al,out float gl){
  if(i==100){n=FN;al=floorCol(p);gl=.10;return;}
  float s=S[i].x;vec3 q=((p-C[i].xyz)*M[i])/s;float e=.02;vec2 k=vec2(1.,-1.);
@@ -100,8 +103,8 @@ void surf(int i,vec3 p,out vec3 n,out vec3 al,out float gl){
   else if(rr(q.xy-vec2(0.,13.5),vec2(2.8,.6),.6)<0.||length(q.xy+vec2(0.,13.25))<1.2)al=cream;}
  if(t==1&&tx<6.5&&q.z>E[i].z-4.){vec2 v=q.xy/(tx<1.5?66.:74.);if(abs(v.x)<.49&&abs(v.y)<.49){float c=texture(atlas,vec2((tx+.5+v.x)/8.,.5-v.y)).r;al=mix(al,(tx<1.5||tx>5.5)?ink:vec3(.93,.97,1.),c);}}
 }
-vec3 sky(vec3 d){vec3 c=mix(vec3(.20,.40,.58),vec3(.92,1.02,1.12),smoothstep(-.5,.9,d.y));
- c+=vec3(1.9,1.85,1.75)*smoothstep(.80,.93,dot(d,normalize(vec3(-.55,.62,.55)))); // big soft box
+vec3 sky(vec3 d){vec3 c=mix(vec3(.30,.46,.60),vec3(.92,1.02,1.12),smoothstep(-.5,.9,d.y));
+ c+=vec3(1.95,1.80,1.60)*smoothstep(.80,.93,dot(d,normalize(vec3(.55,.62,.55)))); // big soft box, lamp side
  c+=vec3(.62,.40,.30)*smoothstep(.55,.95,dot(d,normalize(vec3(.92,.05,.40))));   // warm fill, right
  return c;}
 const vec3 KEY=vec3(1.02,.99,.93)*.86;
@@ -109,33 +112,45 @@ vec3 quick(int i,vec3 p,vec3 d){if(i<0)return sky(d);vec3 n,a;float g;surf(i,p,n
 vec3 basis(vec3 n,vec3 v){float s=n.z>=0.?1.:-1.,a=-1./(s+n.z),b=n.x*n.y*a;return v.x*vec3(1.+s*n.x*n.x*a,s*b,-s*n.x)+v.y*vec3(b,s+n.y*n.y*a,-n.y)+v.z*n;}
 void main(){ivec2 ip=ivec2(gl_FragCoord.xy);sd=uint(ip.x)*1973u+uint(ip.y)*9277u*2048u+uint(pass)*26699u;sd=sd*747796405u+1u;rnd();rnd();
  vec2 px=gl_FragCoord.xy-.5+vec2(rnd(),rnd())*1.1-.05-vec2(820.,428.);vec3 ro=vec3(0.,0.,${D}.),rd=normalize(vec3(px,-${D}.));
- float t;int i=trace(ro,rd,t);vec3 c=vec3(0.);
- if(i>=0){vec3 p=ro+rd*t,n,a;float g;surf(i,p,n,a,g);vec3 q=p+n*.25;
-  vec3 l=normalize(L+.17*(vec3(rnd(),rnd(),rnd())*2.-1.));float nl=dot(n,l);
+ float t;int i=trace(ro,rd,t);vec3 c=vec3(0.);float lit=0.;
+ vec3 p=ro+rd*t,n,a;float g;surf(i,p,n,a,g);vec3 q=p+n*.25,jit=vec3(rnd(),rnd(),rnd())*2.-1.;
+ float z=rnd(),ph=6.2831853*rnd(),sr=sqrt(z);vec3 d=basis(n,vec3(sr*cos(ph),sr*sin(ph),sqrt(1.-z)));float u;int j=trace(q,d,u);
+ if(i==100){ // the desk: no colour of its own, only what the objects take away or add
+  lit=.62*(blocked(q,normalize(LF+.16*jit))?0.:1.)+.38*(j>=0&&j<100?0.:1.);
+  if(j>=0&&j<100)c+=a*.55*quick(j,q+d*u,d);
+  vec3 rl=normalize(reflect(rd,n)+.09*(vec3(rnd(),rnd(),rnd())*2.-1.));j=trace(q,rl,u);if(j>=0&&j<100)c+=.07*quick(j,q+rl*u,rl);
+  float on=smoothstep(270.,232.,gl_FragCoord.y);c*=on;lit=mix(1.,lit,.22+.78*on); // above this line the photo shows the shelf, not the desk
+ }else{
+  vec3 l=normalize(L+.17*jit);float nl=dot(n,l);
   if(nl>0.&&!blocked(q,l)){vec3 h=normalize(l-rd);c+=KEY*nl*(a+g*.10*pow(max(dot(n,h),0.),70.)*4.);}
-  float z=rnd(),ph=6.2831853*rnd(),sr=sqrt(z);vec3 d=basis(n,vec3(sr*cos(ph),sr*sin(ph),sqrt(1.-z)));float u;int j=trace(q,d,u);c+=a*.62*quick(j,q+d*u,d);
-  vec3 rl=reflect(rd,n);rl=normalize(rl+(i==100?.13:.05)*(vec3(rnd(),rnd(),rnd())*2.-1.));if(dot(rl,n)>0.){float fr=.022+.5*pow(1.-max(dot(n,-rd),0.),5.);if(i==100)fr=.05;j=trace(q,rl,u);c+=fr*g*quick(j,q+rl*u,rl);}
+  c+=a*.62*quick(j,q+d*u,d);
+  vec3 rl=reflect(rd,n);rl=normalize(rl+.05*(vec3(rnd(),rnd(),rnd())*2.-1.));if(dot(rl,n)>0.){float fr=.022+.5*pow(1.-max(dot(n,-rd),0.),5.);j=trace(q,rl,u);c+=fr*g*quick(j,q+rl*u,rl);}
  }
- o=vec4(texelFetch(prev,ip,0).rgb+min(c,vec3(4.)),1.);}`;
+ bool f=i==100;c=min(c,vec3(4.));
+ o=texelFetch(prev,ip,0)+(f?vec4(0.):vec4(c,1.));o2=texelFetch(prev2,ip,0)+(f?vec4(c,lit):vec4(0.));}`;
 const SHOW=`#version 300 es
-precision highp float;uniform sampler2D prev;uniform float n;out vec4 o;
-void main(){vec3 c=texelFetch(prev,ivec2(gl_FragCoord.xy),0).rgb/n;c*=1.06;vec3 k=max(c-.72,0.);c=min(c,.72)+.28*(1.-exp(-k/.28));
- c=mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));o=vec4(c,1.);}`;
+precision highp float;uniform sampler2D prev,prev2;uniform float n;out vec4 o;
+vec3 enc(vec3 c){c*=1.06;vec3 k=max(c-.72,0.);c=min(c,.72)+.28*(1.-exp(-k/.28));return mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
+void main(){ivec2 i=ivec2(gl_FragCoord.xy);vec4 a=texelFetch(prev,i,0)/n,b=texelFetch(prev2,i,0)/n;float desk=max(1.-a.a,0.);
+ vec3 c=a.a>0.?enc(a.rgb/a.a)*a.a:vec3(0.);float through=desk>0.?desk*pow(clamp(b.a/desk,0.,1.),.6):0.;
+ o=vec4(min(c+b.rgb*2.4,1.),1.-through);}`; // premultiplied: objects on top, shadow as black, thrown light added
 (async()=>{try{
  await Promise.all([document.fonts.load('700 150px Barlow'),document.fonts.load('600 40px Barlow')]);drawAtlas();
- const gl=c.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false,alpha:false});if(!gl.getExtension('EXT_color_buffer_float'))throw'no float buffer';
+ const gl=c.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false,alpha:true,premultipliedAlpha:true});if(!gl.getExtension('EXT_color_buffer_float'))throw'no float buffer';
  const mk=fs=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1);gl_Position=vec4(p,0,1);}'],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(h);gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);return p};
  const P=mk(FS),Q=mk(SHOW),u=(p,n)=>gl.getUniformLocation(p,n);
  const at=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,at);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas);
  for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);
- gl.activeTexture(gl.TEXTURE0);const fb=[0,1].map(()=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32F,W,H);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.clear(gl.COLOR_BUFFER_BIT);return{t,f}});
+ gl.activeTexture(gl.TEXTURE0);const fb=[0,1].map(()=>{const f=gl.createFramebuffer(),t=[0,1].map(k=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA32F,W,H);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+k,gl.TEXTURE_2D,t,0);return t});gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1]);gl.clear(gl.COLOR_BUFFER_BIT);return{t,f}});
+ const use=t=>t.forEach((x,k)=>{gl.activeTexture(k?gl.TEXTURE2:gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,x)});
  gl.useProgram(P);const f=k=>new Float32Array(objs.flatMap(k));
  gl.uniform4fv(u(P,'C'),f(o=>[...o.c,o.type]));gl.uniform4fv(u(P,'E'),f(o=>[...o.half,o.turn]));gl.uniform4fv(u(P,'K'),f(o=>[...o.col,o.tex]));gl.uniform2fv(u(P,'S'),f(o=>[o.scale,o.round]));
- gl.uniformMatrix3fv(u(P,'M'),true,f(o=>o.rot));gl.uniform1i(u(P,'atlas'),1);gl.uniform1i(u(P,'prev'),0);
+ gl.uniformMatrix3fv(u(P,'M'),true,f(o=>o.rot));gl.uniform1i(u(P,'atlas'),1);gl.uniform1i(u(P,'prev'),0);gl.uniform1i(u(P,'prev2'),2);
  gl.viewport(0,0,W,H);gl.enable(gl.SCISSOR_TEST);const px=new Float32Array(4);
- for(let s=0;s<SPP;s++){gl.useProgram(P);gl.uniform1i(u(P,'pass'),s);gl.bindTexture(gl.TEXTURE_2D,fb[s&1].t);gl.bindFramebuffer(gl.FRAMEBUFFER,fb[1-(s&1)].f);
+ for(let s=0;s<SPP;s++){gl.useProgram(P);gl.uniform1i(u(P,'pass'),s);use(fb[s&1].t);gl.bindFramebuffer(gl.FRAMEBUFFER,fb[1-(s&1)].f);
   for(let y=0;y<H;y+=214){gl.scissor(0,y,W,214);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(0,y,1,1,gl.RGBA,gl.FLOAT,px)}
   if(s%4===3)await new Promise(r=>setTimeout(r,0));}
- gl.disable(gl.SCISSOR_TEST);gl.useProgram(Q);gl.uniform1i(u(Q,'prev'),0);gl.uniform1f(u(Q,'n'),SPP);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,fb[SPP&1].t);gl.drawArrays(gl.TRIANGLES,0,3);gl.finish();
+ gl.disable(gl.SCISSOR_TEST);gl.useProgram(Q);gl.uniform1i(u(Q,'prev'),0);gl.uniform1i(u(Q,'prev2'),2);gl.uniform1f(u(Q,'n'),SPP);gl.bindFramebuffer(gl.FRAMEBUFFER,null);use(fb[SPP&1].t);gl.drawArrays(gl.TRIANGLES,0,3);gl.finish();
  document.title='done'}catch(e){document.title='error '+e}})();
 </script></body></html>
