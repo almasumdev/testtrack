@@ -111,6 +111,78 @@
     <string name="sys_group_offline">Testçi grubu kontrol edilemedi. Bağlantını kontrol edip tekrar dene.</string>
     <string name="sys_group_check_failed">Testçi grubu kontrol edilemedi. Tekrar dene.</string>
 
+    <!-- New testers group: the dialog that moves people to it. -->
+    <string name="sys_move_mark">İşlem gerekli</string>
+    <string name="sys_move_title_join">Yeni testçi grubumuza katıl</string>
+    <string name="sys_move_title_app">Yeni grubu uygulamana ekle</string>
+    <string name="sys_move_title_apps">Yeni grubu uygulamalarına ekle</string>
+    <string name="sys_move_sheet_why">Yeni ekiplerin uygulamaları için bu grup gerekli. Bir kez katıl, onları Play\'den yükleyebilirsin.</string>
+    <string name="sys_move_lead_soon">Yeni ekiplerin uygulamalarını yüklemek için gerekecek.</string>
+    <string name="sys_move_lead_now">Katılmadan yeni ekiplerin uygulamalarını yükleyemezsin.</string>
+    <string name="sys_move_lead_both">İkisini de yapmadan ne sen ne de %1$s yeni ekiplere katılabilir.</string>
+    <plurals name="sys_move_lead_both_apps">
+        <item quantity="one">İkisini de yapmadan ne sen ne de %1$d uygulaman yeni ekiplere katılabilir.</item>
+        <item quantity="other">İkisini de yapmadan ne sen ne de %1$d uygulaman yeni ekiplere katılabilir.</item>
+    </plurals>
+    <string name="sys_move_lead_app">Grubu eklemeden %1$s yeni bir ekibe katılamaz ve yeni geri bildirim isteyemez.</string>
+    <plurals name="sys_move_lead_apps">
+        <item quantity="one">Grubu eklemeden %1$d uygulaman yeni bir ekibe katılamaz ve yeni geri bildirim isteyemez.</item>
+        <item quantity="other">Grubu eklemeden %1$d uygulaman yeni ekiplere katılamaz ve yeni geri bildirim isteyemez.</item>
+    </plurals>
+    <string name="sys_move_why">TestTrack\'in artık kendi grubu var.</string>
+    <string name="sys_move_step_join">Yeni gruba katıl</string>
+    <string name="sys_move_step_join_note">Google Play\'de kullandığın Google hesabını kullan.</string>
+    <string name="sys_move_step_app">Grubu %1$s uygulamasına ekle</string>
+    <plurals name="sys_move_step_apps">
+        <item quantity="one">Grubu %1$d uygulamana ekle</item>
+        <item quantity="other">Grubu %1$d uygulamana ekle</item>
+    </plurals>
+    <string name="sys_move_step_app_note">Play Console\'da, eskisinin yanına.</string>
+    <string name="sys_move_step_app_verify">Play Console\'da, eskisinin yanına. Sonra uygulamanın sayfasında Şimdi doğrula\'ya dokun.</string>
+    <string name="sys_move_step_apps_verify">Play Console\'da, eskisinin yanına. Sonra her uygulamanın sayfasında Şimdi doğrula\'ya dokun.</string>
+    <plurals name="sys_move_more_apps">
+        <item quantity="one">ve %1$d tane daha</item>
+        <item quantity="other">ve %1$d tane daha</item>
+    </plurals>
+    <string name="sys_move_todo">Yapılacak</string>
+    <string name="sys_move_done">Tamam</string>
+    <string name="sys_move_stay">Süren ekiplerin bitene kadar eski grupta kal. Erken ayrılmak süren testleri bozar.</string>
+    <string name="sys_move_join">Gruba katıl</string>
+    <string name="sys_move_join_again">Tekrar katıl</string>
+    <string name="sys_move_later">Sonra</string>
+    <string name="sys_move_hide">Bir daha gösterme</string>
+    <string name="sys_move_open_app">Sayfayı aç</string>
+    <string name="sys_move_done_title">Her şey hazır</string>
+    <string name="sys_move_done_line">Yeni ekipler için hazırsın.</string>
+    <string name="sys_move_done_app">Sen ve %1$s yeni ekipler için hazırsınız.</string>
+    <plurals name="sys_move_done_apps">
+        <item quantity="one">Sen ve %1$d uygulaman yeni ekipler için hazırsınız.</item>
+        <item quantity="other">Sen ve %1$d uygulaman yeni ekipler için hazırsınız.</item>
+    </plurals>
+    <string name="sys_move_stop_title">Bu artık gösterilmesin mi?</string>
+    <string name="sys_move_stop_soon">Yeni ekiplerin uygulamalarını yüklemek için yeni grup gerekecek.</string>
+    <string name="sys_move_stop_app">Yeni grubu eklemeden %1$s yeni bir ekibe katılamaz ve yeni geri bildirim isteyemez.</string>
+    <plurals name="sys_move_stop_apps">
+        <item quantity="one">Yeni grubu eklemeden %1$d uygulaman yeni bir ekibe katılamaz ve yeni geri bildirim isteyemez.</item>
+        <item quantity="other">Yeni grubu eklemeden %1$d uygulaman yeni ekiplere katılamaz ve yeni geri bildirim isteyemez.</item>
+    </plurals>
+    <string name="sys_move_stop_join_later">Sonra katılmak için</string>
+    <string name="sys_move_stop_add_later">Sonra eklemek için</string>
+    <string name="sys_move_stop_both_later">İkisini sonra yapmak için</string>
+    <string name="sys_move_stop_open_you">[b]Profil[/b] sekmesini aç</string>
+    <string name="sys_move_stop_tap_join">Testçi grubu yanındaki [b]Katıl[/b]\'a dokun</string>
+    <string name="sys_move_stop_open_apps">[b]Uygulamalar[/b] sekmesini aç</string>
+    <string name="sys_move_stop_tap_app">[b]%1$s[/b] uygulamasına dokun</string>
+    <string name="sys_move_stop_tap_apps">Turuncu işaretli her uygulamaya dokun</string>
+    <string name="sys_move_stop_note_join">Katılana kadar uygulamada küçük bir hatırlatma kalır.</string>
+    <string name="sys_move_stop_note_add">Grubu ekleyene kadar uygulamada küçük bir hatırlatma kalır.</string>
+    <string name="sys_move_stop_note_both">İkisini de yapana kadar uygulamada küçük bir hatırlatma kalır.</string>
+    <string name="sys_move_stop">Gösterme</string>
+    <string name="sys_move_out_title">Seni henüz grupta göremiyoruz</string>
+    <string name="sys_move_out_line">Başka bir Google hesabıyla katılmış olabilirsin. Bu hesapla katıl.</string>
+    <string name="sys_move_out_note">Yeni mi katıldın? Google\'ın güncellemesi bir iki dakika sürebilir.</string>
+    <string name="sys_move_offline_line">Bağlantını kontrol edip tekrar dene. Zaten katıldıysan gruptasın.</string>
+
     <!-- Full page: how to add the testers group in Play Console. -->
     <string name="sys_howto_title">Testçi grubunu ekle</string>
     <string name="sys_howto_step_open">Play Console\'da Kapalı test\'i aç</string>

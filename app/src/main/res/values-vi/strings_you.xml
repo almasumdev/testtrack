@@ -106,6 +106,7 @@
     <string name="you_group_joined_line">Chủ app thêm được bạn vào đợt test</string>
     <string name="you_group_join_line">Tham gia để chủ app thêm được bạn</string>
     <string name="you_group_new_line">Có Google Group mới để tham gia</string>
+    <string name="you_group_move_line">Cần làm: vào group mới</string>
     <string name="you_group_joined">Đã tham gia</string>
     <string name="you_group_join">Tham gia</string>
     <string name="you_notifications_title">Thông báo</string>

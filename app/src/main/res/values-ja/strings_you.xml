@@ -107,6 +107,7 @@
     <string name="you_group_joined_line">開発者があなたをテストに追加できます</string>
     <string name="you_group_join_line">参加すると開発者が追加できます</string>
     <string name="you_group_new_line">新しいグループに参加してください</string>
+    <string name="you_group_move_line">要対応：新しいグループに参加</string>
     <string name="you_group_joined">参加済み</string>
     <string name="you_group_join">参加</string>
     <string name="you_notifications_title">通知</string>

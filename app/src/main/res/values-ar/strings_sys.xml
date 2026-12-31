@@ -116,6 +116,102 @@
     <string name="sys_group_offline">تعذّر فحص مجموعة Google. تحقق من اتصالك وحاول مرة أخرى.</string>
     <string name="sys_group_check_failed">تعذّر فحص مجموعة Google. حاول مرة أخرى.</string>
 
+    <!-- New testers group: the dialog that moves people to it. -->
+    <string name="sys_move_mark">إجراء مطلوب</string>
+    <string name="sys_move_title_join">انضم إلى مجموعة Google الجديدة</string>
+    <string name="sys_move_title_app">أضف المجموعة الجديدة إلى تطبيقك</string>
+    <string name="sys_move_title_apps">أضف المجموعة الجديدة إلى تطبيقاتك</string>
+    <string name="sys_move_sheet_why">تحتاج إلى مجموعة Google هذه لتطبيقات المجموعات الجديدة. انضم مرة واحدة لتتمكن من تثبيتها من Play.</string>
+    <string name="sys_move_lead_soon">ستحتاج إليها لتثبيت تطبيقات المجموعات الجديدة.</string>
+    <string name="sys_move_lead_now">لا يمكنك تثبيت تطبيقات المجموعات الجديدة حتى تنضم.</string>
+    <string name="sys_move_lead_both">لا يمكنك أنت و%1$s الانضمام إلى مجموعات جديدة حتى تنفّذ الخطوتين.</string>
+    <plurals name="sys_move_lead_both_apps">
+        <item quantity="zero">لا يمكنك أنت وتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة حتى تنفّذ الخطوتين.</item>
+        <item quantity="one">لا يمكنك أنت وتطبيقك الانضمام إلى مجموعات جديدة حتى تنفّذ الخطوتين.</item>
+        <item quantity="two">لا يمكنك أنت وتطبيقاك الانضمام إلى مجموعات جديدة حتى تنفّذ الخطوتين.</item>
+        <item quantity="few">لا يمكنك أنت وتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة حتى تنفّذ الخطوتين.</item>
+        <item quantity="many">لا يمكنك أنت وتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة حتى تنفّذ الخطوتين.</item>
+        <item quantity="other">لا يمكنك أنت وتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة حتى تنفّذ الخطوتين.</item>
+    </plurals>
+    <string name="sys_move_lead_app">لا يمكن لتطبيق %1$s الانضمام إلى مجموعة جديدة أو طلب ملاحظات جديدة حتى تضيفها.</string>
+    <plurals name="sys_move_lead_apps">
+        <item quantity="zero">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
+        <item quantity="one">لا يمكن لتطبيقك الانضمام إلى مجموعة جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
+        <item quantity="two">لا يمكن لتطبيقيك الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
+        <item quantity="few">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
+        <item quantity="many">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
+        <item quantity="other">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيفها.</item>
+    </plurals>
+    <string name="sys_move_why">أصبح لدى TestTrack مجموعة Google خاصة به.</string>
+    <string name="sys_move_step_join">انضم إلى المجموعة الجديدة</string>
+    <string name="sys_move_step_join_note">استخدم حساب Google نفسه الذي تستخدمه في Google Play.</string>
+    <string name="sys_move_step_app">أضفها إلى %1$s</string>
+    <plurals name="sys_move_step_apps">
+        <item quantity="zero">أضفها إلى تطبيقاتك (%1$d)</item>
+        <item quantity="one">أضفها إلى تطبيقك</item>
+        <item quantity="two">أضفها إلى تطبيقيك</item>
+        <item quantity="few">أضفها إلى تطبيقاتك (%1$d)</item>
+        <item quantity="many">أضفها إلى تطبيقاتك (%1$d)</item>
+        <item quantity="other">أضفها إلى تطبيقاتك (%1$d)</item>
+    </plurals>
+    <string name="sys_move_step_app_note">في Play Console، بجانب القديمة.</string>
+    <string name="sys_move_step_app_verify">في Play Console، بجانب القديمة. ثم اضغط على «تحقق الآن» في صفحة التطبيق.</string>
+    <string name="sys_move_step_apps_verify">في Play Console، بجانب القديمة. ثم اضغط على «تحقق الآن» في صفحة كل تطبيق.</string>
+    <plurals name="sys_move_more_apps">
+        <item quantity="zero">و%1$d غيرها</item>
+        <item quantity="one">وتطبيق آخر</item>
+        <item quantity="two">وتطبيقان آخران</item>
+        <item quantity="few">و%1$d تطبيقات أخرى</item>
+        <item quantity="many">و%1$d تطبيقًا آخر</item>
+        <item quantity="other">و%1$d تطبيق آخر</item>
+    </plurals>
+    <string name="sys_move_todo">مطلوب</string>
+    <string name="sys_move_done">تم</string>
+    <string name="sys_move_stay">ابقَ في مجموعة Google القديمة حتى تنتهي مجموعاتك الجارية. مغادرتها مبكرًا تعطّل الاختبارات الجارية.</string>
+    <string name="sys_move_join">انضم للمجموعة</string>
+    <string name="sys_move_join_again">انضم مجددًا</string>
+    <string name="sys_move_later">لاحقًا</string>
+    <string name="sys_move_hide">عدم العرض مرة أخرى</string>
+    <string name="sys_move_open_app">فتح صفحة التطبيق</string>
+    <string name="sys_move_done_title">كل شيء جاهز</string>
+    <string name="sys_move_done_line">أنت جاهز للمجموعات الجديدة.</string>
+    <string name="sys_move_done_app">أنت و%1$s جاهزان للمجموعات الجديدة.</string>
+    <plurals name="sys_move_done_apps">
+        <item quantity="zero">أنت وتطبيقاتك (%1$d) جاهزون للمجموعات الجديدة.</item>
+        <item quantity="one">أنت وتطبيقك جاهزان للمجموعات الجديدة.</item>
+        <item quantity="two">أنت وتطبيقاك جاهزون للمجموعات الجديدة.</item>
+        <item quantity="few">أنت وتطبيقاتك (%1$d) جاهزون للمجموعات الجديدة.</item>
+        <item quantity="many">أنت وتطبيقاتك (%1$d) جاهزون للمجموعات الجديدة.</item>
+        <item quantity="other">أنت وتطبيقاتك (%1$d) جاهزون للمجموعات الجديدة.</item>
+    </plurals>
+    <string name="sys_move_stop_title">إيقاف عرض هذا التنبيه؟</string>
+    <string name="sys_move_stop_soon">ستحتاج إلى مجموعة Google الجديدة لتثبيت تطبيقات المجموعات الجديدة.</string>
+    <string name="sys_move_stop_app">لا يمكن لتطبيق %1$s الانضمام إلى مجموعة جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google الجديدة.</string>
+    <plurals name="sys_move_stop_apps">
+        <item quantity="zero">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google الجديدة.</item>
+        <item quantity="one">لا يمكن لتطبيقك الانضمام إلى مجموعة جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google الجديدة.</item>
+        <item quantity="two">لا يمكن لتطبيقيك الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google الجديدة.</item>
+        <item quantity="few">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google الجديدة.</item>
+        <item quantity="many">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google الجديدة.</item>
+        <item quantity="other">لا يمكن لتطبيقاتك (%1$d) الانضمام إلى مجموعات جديدة أو طلب ملاحظات جديدة حتى تضيف مجموعة Google الجديدة.</item>
+    </plurals>
+    <string name="sys_move_stop_join_later">للانضمام لاحقًا</string>
+    <string name="sys_move_stop_add_later">لإضافتها لاحقًا</string>
+    <string name="sys_move_stop_both_later">لتنفيذ الخطوتين لاحقًا</string>
+    <string name="sys_move_stop_open_you">افتح علامة التبويب [b]حسابي[/b]</string>
+    <string name="sys_move_stop_tap_join">اضغط على [b]انضمام[/b] بجانب «مجموعة Google»</string>
+    <string name="sys_move_stop_open_apps">افتح [b]تطبيقاتي[/b]</string>
+    <string name="sys_move_stop_tap_app">اضغط على [b]%1$s[/b]</string>
+    <string name="sys_move_stop_tap_apps">اضغط على كل تطبيق عليه علامة برتقالية</string>
+    <string name="sys_move_stop_note_join">يبقى تذكير صغير في التطبيق حتى تنضم.</string>
+    <string name="sys_move_stop_note_add">يبقى تذكير صغير في التطبيق حتى تضيفها.</string>
+    <string name="sys_move_stop_note_both">يبقى تذكير صغير في التطبيق حتى تنفّذ الخطوتين.</string>
+    <string name="sys_move_stop">إيقاف العرض</string>
+    <string name="sys_move_out_title">لا نراك في مجموعة Google بعد</string>
+    <string name="sys_move_out_line">ربما انضممت بحساب Google آخر. انضم بهذا الحساب.</string>
+    <string name="sys_move_out_note">انضممت للتو؟ قد يستغرق Google دقيقة أو دقيقتين.</string>
+    <string name="sys_move_offline_line">تحقق من اتصالك وحاول مرة أخرى. إذا كنت قد انضممت، فما زلت عضوًا.</string>
+
     <!-- How to add the testers group in Play Console. -->
     <string name="sys_howto_title">إضافة مجموعة Google</string>
     <string name="sys_howto_step_open">افتح «الاختبار المغلق» في Play Console</string>

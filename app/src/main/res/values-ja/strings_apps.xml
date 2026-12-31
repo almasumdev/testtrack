@@ -52,6 +52,7 @@
     <string name="apps_status_not_in_crew">クルー未参加</string>
     <string name="apps_status_ready_feedback">フィードバックを依頼できます</string>
     <string name="apps_status_add_group">トラックにグループを追加</string>
+    <string name="apps_status_move">新しいテスターグループを追加</string>
     <string name="apps_status_ready_crew">クルーに入れられます</string>
 
     <!-- ===== The mark for a problem on an app. ===== -->

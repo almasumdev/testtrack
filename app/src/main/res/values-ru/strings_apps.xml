@@ -64,6 +64,7 @@
     <string name="apps_status_not_in_crew">Не в команде</string>
     <string name="apps_status_ready_feedback">Можно просить отзывы</string>
     <string name="apps_status_add_group">Добавьте группу в канал</string>
+    <string name="apps_status_move">Добавьте новую группу</string>
     <string name="apps_status_ready_crew">Можно в команду</string>
 
     <!-- Screen reader action on the red mark. -->

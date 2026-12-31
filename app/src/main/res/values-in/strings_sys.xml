@@ -105,6 +105,72 @@
     <string name="sys_group_offline">Grup tester belum bisa dicek. Cek koneksi, lalu coba lagi.</string>
     <string name="sys_group_check_failed">Grup tester belum bisa dicek. Coba lagi.</string>
 
+    <!-- New testers group: the dialog that moves people to it. -->
+    <string name="sys_move_mark">Perlu tindakan</string>
+    <string name="sys_move_title_join">Gabung grup tester baru kami</string>
+    <string name="sys_move_title_app">Tambahkan grup baru ke aplikasimu</string>
+    <string name="sys_move_title_apps">Tambahkan grup baru ke aplikasi-aplikasimu</string>
+    <string name="sys_move_sheet_why">Kamu perlu grup ini untuk aplikasi dari crew baru. Cukup gabung sekali, lalu kamu bisa install dari Play.</string>
+    <string name="sys_move_lead_soon">Kamu akan memerlukannya untuk install aplikasi dari crew baru.</string>
+    <string name="sys_move_lead_now">Kamu tidak bisa install aplikasi dari crew baru sebelum gabung.</string>
+    <string name="sys_move_lead_both">Kamu dan %1$s belum bisa gabung crew baru sebelum melakukan keduanya.</string>
+    <plurals name="sys_move_lead_both_apps">
+        <item quantity="other">Kamu dan %1$d aplikasimu belum bisa gabung crew baru sebelum melakukan keduanya.</item>
+    </plurals>
+    <string name="sys_move_lead_app">%1$s belum bisa gabung crew baru atau minta feedback baru sebelum kamu menambahkannya.</string>
+    <plurals name="sys_move_lead_apps">
+        <item quantity="other">%1$d aplikasimu belum bisa gabung crew baru atau minta feedback baru sebelum kamu menambahkannya.</item>
+    </plurals>
+    <string name="sys_move_why">TestTrack sekarang punya grup sendiri.</string>
+    <string name="sys_move_step_join">Gabung grup baru</string>
+    <string name="sys_move_step_join_note">Pakai akun Google yang sama dengan di Google Play.</string>
+    <string name="sys_move_step_app">Tambahkan ke %1$s</string>
+    <plurals name="sys_move_step_apps">
+        <item quantity="other">Tambahkan ke %1$d aplikasimu</item>
+    </plurals>
+    <string name="sys_move_step_app_note">Di Play Console, di samping grup lama.</string>
+    <string name="sys_move_step_app_verify">Di Play Console, di samping grup lama. Lalu ketuk Verifikasi sekarang di halamannya.</string>
+    <string name="sys_move_step_apps_verify">Di Play Console, di samping grup lama. Lalu ketuk Verifikasi sekarang di halaman tiap aplikasi.</string>
+    <plurals name="sys_move_more_apps">
+        <item quantity="other">dan %1$d lagi</item>
+    </plurals>
+    <string name="sys_move_todo">Belum</string>
+    <string name="sys_move_done">Selesai</string>
+    <string name="sys_move_stay">Tetap di grup lama sampai crew kamu yang sedang jalan selesai. Keluar lebih awal merusak test yang sedang jalan.</string>
+    <string name="sys_move_join">Gabung grup</string>
+    <string name="sys_move_join_again">Gabung lagi</string>
+    <string name="sys_move_later">Nanti</string>
+    <string name="sys_move_hide">Jangan tampilkan lagi</string>
+    <string name="sys_move_open_app">Buka halaman</string>
+    <string name="sys_move_done_title">Semua sudah siap</string>
+    <string name="sys_move_done_line">Kamu siap untuk crew baru.</string>
+    <string name="sys_move_done_app">Kamu dan %1$s siap untuk crew baru.</string>
+    <plurals name="sys_move_done_apps">
+        <item quantity="other">Kamu dan %1$d aplikasimu siap untuk crew baru.</item>
+    </plurals>
+    <string name="sys_move_stop_title">Berhenti tampilkan ini?</string>
+    <string name="sys_move_stop_soon">Kamu akan perlu grup baru untuk install aplikasi dari crew baru.</string>
+    <string name="sys_move_stop_app">%1$s belum bisa gabung crew baru atau minta feedback baru sebelum kamu menambahkan grup baru.</string>
+    <plurals name="sys_move_stop_apps">
+        <item quantity="other">%1$d aplikasimu belum bisa gabung crew baru atau minta feedback baru sebelum kamu menambahkan grup baru.</item>
+    </plurals>
+    <string name="sys_move_stop_join_later">Untuk gabung nanti</string>
+    <string name="sys_move_stop_add_later">Untuk menambahkan nanti</string>
+    <string name="sys_move_stop_both_later">Untuk melakukan keduanya nanti</string>
+    <string name="sys_move_stop_open_you">Buka tab [b]Profil[/b]</string>
+    <string name="sys_move_stop_tap_join">Ketuk [b]Gabung[/b] di samping Grup tester</string>
+    <string name="sys_move_stop_open_apps">Buka [b]Aplikasiku[/b]</string>
+    <string name="sys_move_stop_tap_app">Ketuk [b]%1$s[/b]</string>
+    <string name="sys_move_stop_tap_apps">Ketuk tiap aplikasi yang bertanda oranye</string>
+    <string name="sys_move_stop_note_join">Pengingat kecil tetap ada di aplikasi sampai kamu gabung.</string>
+    <string name="sys_move_stop_note_add">Pengingat kecil tetap ada di aplikasi sampai kamu menambahkannya.</string>
+    <string name="sys_move_stop_note_both">Pengingat kecil tetap ada di aplikasi sampai kamu melakukan keduanya.</string>
+    <string name="sys_move_stop">Jangan tampilkan</string>
+    <string name="sys_move_out_title">Kamu belum terlihat di grup</string>
+    <string name="sys_move_out_line">Mungkin kamu gabung pakai akun Google lain. Gabung pakai akun ini.</string>
+    <string name="sys_move_out_note">Baru saja gabung? Google bisa butuh satu dua menit.</string>
+    <string name="sys_move_offline_line">Cek koneksi, lalu coba lagi. Kalau kamu sudah gabung, kamu tetap anggota.</string>
+
     <!-- Full page: how to add the testers group in Play Console. Use the words Play Console itself
          shows for "Closed testing", "Testers" and "Google Groups". -->
     <string name="sys_howto_title">Tambahkan grup tester</string>

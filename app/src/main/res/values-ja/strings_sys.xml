@@ -106,6 +106,72 @@
     <string name="sys_group_offline">テスターグループを確認できませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="sys_group_check_failed">テスターグループを確認できませんでした。もう一度お試しください。</string>
 
+    <!-- New testers group: the dialog that moves people to it. -->
+    <string name="sys_move_mark">対応が必要</string>
+    <string name="sys_move_title_join">新しいテスターグループに参加</string>
+    <string name="sys_move_title_app">アプリに新しいグループを追加</string>
+    <string name="sys_move_title_apps">各アプリに新しいグループを追加</string>
+    <string name="sys_move_sheet_why">新しいクルーのアプリにはこのグループが必要です。一度参加すれば、Playからインストールできます。</string>
+    <string name="sys_move_lead_soon">新しいクルーのアプリをインストールするのに必要になります。</string>
+    <string name="sys_move_lead_now">参加するまで、新しいクルーのアプリはインストールできません。</string>
+    <string name="sys_move_lead_both">両方を済ませるまで、あなたも%1$sも新しいクルーに参加できません。</string>
+    <plurals name="sys_move_lead_both_apps">
+        <item quantity="other">両方を済ませるまで、あなたも%1$d個のアプリも新しいクルーに参加できません。</item>
+    </plurals>
+    <string name="sys_move_lead_app">グループを追加するまで、%1$sは新しいクルーに参加することも、新しいフィードバックを依頼することもできません。</string>
+    <plurals name="sys_move_lead_apps">
+        <item quantity="other">グループを追加するまで、%1$d個のアプリは新しいクルーに参加することも、新しいフィードバックを依頼することもできません。</item>
+    </plurals>
+    <string name="sys_move_why">TestTrack専用のグループができました。</string>
+    <string name="sys_move_step_join">新しいグループに参加</string>
+    <string name="sys_move_step_join_note">Google Playと同じGoogleアカウントを使ってください。</string>
+    <string name="sys_move_step_app">%1$sにグループを追加</string>
+    <plurals name="sys_move_step_apps">
+        <item quantity="other">%1$d個のアプリにグループを追加</item>
+    </plurals>
+    <string name="sys_move_step_app_note">Play Consoleで、古いグループと並べて追加します。</string>
+    <string name="sys_move_step_app_verify">Play Consoleで、古いグループと並べて追加し、アプリのページで「今すぐ確認」をタップします。</string>
+    <string name="sys_move_step_apps_verify">Play Consoleで、古いグループと並べて追加し、各アプリのページで「今すぐ確認」をタップします。</string>
+    <plurals name="sys_move_more_apps">
+        <item quantity="other">ほか%1$d件</item>
+    </plurals>
+    <string name="sys_move_todo">未完了</string>
+    <string name="sys_move_done">完了</string>
+    <string name="sys_move_stay">進行中のクルーが終わるまで、古いグループは抜けないでください。途中で抜けると、進行中のテストが壊れます。</string>
+    <string name="sys_move_join">グループに参加</string>
+    <string name="sys_move_join_again">もう一度参加</string>
+    <string name="sys_move_later">後で</string>
+    <string name="sys_move_hide">今後表示しない</string>
+    <string name="sys_move_open_app">アプリを開く</string>
+    <string name="sys_move_done_title">準備完了です</string>
+    <string name="sys_move_done_line">新しいクルーに参加できます。</string>
+    <string name="sys_move_done_app">あなたも%1$sも新しいクルーに参加できます。</string>
+    <plurals name="sys_move_done_apps">
+        <item quantity="other">あなたも%1$d個のアプリも新しいクルーに参加できます。</item>
+    </plurals>
+    <string name="sys_move_stop_title">今後表示しませんか？</string>
+    <string name="sys_move_stop_soon">新しいクルーのアプリをインストールするには、新しいグループが必要です。</string>
+    <string name="sys_move_stop_app">新しいグループを追加するまで、%1$sは新しいクルーに参加することも、新しいフィードバックを依頼することもできません。</string>
+    <plurals name="sys_move_stop_apps">
+        <item quantity="other">新しいグループを追加するまで、%1$d個のアプリは新しいクルーに参加することも、新しいフィードバックを依頼することもできません。</item>
+    </plurals>
+    <string name="sys_move_stop_join_later">後で参加するには</string>
+    <string name="sys_move_stop_add_later">後で追加するには</string>
+    <string name="sys_move_stop_both_later">後で両方を行うには</string>
+    <string name="sys_move_stop_open_you">[b]自分[/b]タブを開く</string>
+    <string name="sys_move_stop_tap_join">テスターグループの横の[b]参加[/b]をタップ</string>
+    <string name="sys_move_stop_open_apps">[b]マイアプリ[/b]を開く</string>
+    <string name="sys_move_stop_tap_app">[b]%1$s[/b]をタップ</string>
+    <string name="sys_move_stop_tap_apps">オレンジの印が付いたアプリをそれぞれタップ</string>
+    <string name="sys_move_stop_note_join">参加するまで、アプリ内に小さなお知らせが残ります。</string>
+    <string name="sys_move_stop_note_add">追加するまで、アプリ内に小さなお知らせが残ります。</string>
+    <string name="sys_move_stop_note_both">両方を済ませるまで、アプリ内に小さなお知らせが残ります。</string>
+    <string name="sys_move_stop">表示しない</string>
+    <string name="sys_move_out_title">グループでまだ確認できません</string>
+    <string name="sys_move_out_line">別のGoogleアカウントで参加したのかもしれません。このアカウントで参加してください。</string>
+    <string name="sys_move_out_note">参加したばかりですか？Googleの反映に1～2分かかることがあります。</string>
+    <string name="sys_move_offline_line">接続を確認して、もう一度お試しください。すでに参加していれば、参加したままです。</string>
+
     <!-- Full page: how to add the testers group in Play Console. -->
     <string name="sys_howto_title">テスターグループを追加</string>
     <string name="sys_howto_step_open">Play Consoleで「クローズド テスト」を開く</string>

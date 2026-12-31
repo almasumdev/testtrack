@@ -48,6 +48,7 @@
     <string name="seat_open_first_night">Sebelum hari pertama</string>
     <string name="seat_open_allow_line">Izinkan akses penggunaan dan timer</string>
     <string name="seat_open_allow">Izinkan</string>
+    <string name="seat_open_move_line">Perlu untuk crew baru</string>
 
     <!-- Open tab, the crew card. -->
     <string name="seat_open_in_crew">Kamu ada di crew ini</string>
@@ -280,6 +281,7 @@
     <!-- The one line over the Take a seat button: the first thing still missing. It must fit on one line. -->
     <string name="seat_hint_checking">Mengecek di Play seperti yang akan dilihat crew</string>
     <string name="seat_hint_not_shown">Play belum menampilkannya ke grup</string>
+    <string name="seat_hint_move">Tambahkan grup baru dulu</string>
     <string name="seat_hint_verify">Verifikasi grup tester dulu</string>
     <string name="seat_hint_name">Beri nama yang dilihat crew</string>
     <string name="seat_hint_username">Isi username akun test</string>
@@ -317,6 +319,7 @@
     <string name="seat_group_heading">Grup tester</string>
     <string name="seat_group_not_shown">Play belum menampilkan aplikasi kamu ke grup</string>
     <string name="seat_group_move">Play belum menampilkan aplikasi kamu ke grup tester baru kami. Tambahkan grup itu di samping grup lama, luncurkan rilis, lalu ketuk Cek lagi.</string>
+    <string name="seat_group_move_first">Aplikasi ini masih perlu grup tester baru kami. Tambahkan grup itu di samping grup lama, luncurkan rilis, lalu ketuk Cek lagi.</string>
     <string name="seat_group_how">Cara menambahkan</string>
     <string name="seat_group_copy_action">Salin alamat grup tester</string>
     <string name="seat_group_address">Alamat grup tester</string>

@@ -49,6 +49,7 @@
     <string name="seat_open_first_night">初日の前に</string>
     <string name="seat_open_allow_line">使用状況へのアクセスとタイマーを許可</string>
     <string name="seat_open_allow">許可</string>
+    <string name="seat_open_move_line">新しいクルーに必要です</string>
 
     <!-- Open tab, the crew card. -->
     <string name="seat_open_in_crew">このクルーに参加中です</string>
@@ -279,6 +280,7 @@
     <!-- The one line over the Take a seat button. -->
     <string name="seat_hint_checking">クルーからの見え方をPlayで確認中</string>
     <string name="seat_hint_not_shown">Playでまだグループに表示されていません</string>
+    <string name="seat_hint_move">先に新しいテスターグループを追加</string>
     <string name="seat_hint_verify">先にテスターグループを確認してください</string>
     <string name="seat_hint_name">クルーに表示する名前を入力してください</string>
     <string name="seat_hint_username">テスト用のユーザー名を入力してください</string>
@@ -316,6 +318,7 @@
     <string name="seat_group_heading">テスターグループ</string>
     <string name="seat_group_not_shown">Playでまだグループにアプリが表示されていません</string>
     <string name="seat_group_move">Playでまだ新しいテスターグループにアプリが表示されていません。古いグループは残したまま新しいグループを追加し、リリースを公開してから、「再確認」をタップしてください。</string>
+    <string name="seat_group_move_first">このアプリには新しいテスターグループがまだ必要です。古いグループは残したまま追加し、リリースを公開してから、「再確認」をタップしてください。</string>
     <string name="seat_group_how">追加方法</string>
     <string name="seat_group_copy_action">テスターグループのアドレスをコピー</string>
     <string name="seat_group_address">テスターグループのアドレス</string>

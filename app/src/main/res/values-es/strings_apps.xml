@@ -60,6 +60,7 @@
     <string name="apps_status_not_in_crew">Sin equipo</string>
     <string name="apps_status_ready_feedback">Lista para comentarios</string>
     <string name="apps_status_add_group">Agrega el grupo a su prueba</string>
+    <string name="apps_status_move">Agrega el grupo nuevo</string>
     <string name="apps_status_ready_crew">Lista para un equipo</string>
 
     <!-- ===== Problems. ===== -->

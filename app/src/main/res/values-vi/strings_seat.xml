@@ -48,6 +48,7 @@
     <string name="seat_open_first_night">Trước ngày đầu tiên</string>
     <string name="seat_open_allow_line">Cấp quyền dữ liệu sử dụng và đồng hồ nổi</string>
     <string name="seat_open_allow">Cho phép</string>
+    <string name="seat_open_move_line">Cần cho các nhóm mới</string>
 
     <!-- Open tab, the crew card. -->
     <string name="seat_open_in_crew">Bạn đang ở trong nhóm này</string>
@@ -280,6 +281,7 @@
     <!-- The one line over the Take a seat button: the first thing still missing. It must fit on one line. -->
     <string name="seat_hint_checking">Đang kiểm tra trên Play như thành viên sẽ thấy</string>
     <string name="seat_hint_not_shown">Google Group chưa thấy app trên Play</string>
+    <string name="seat_hint_move">Thêm group tester mới trước</string>
     <string name="seat_hint_verify">Xác minh Google Group tester trước</string>
     <string name="seat_hint_name">Đặt tên hiển thị cho nhóm thấy</string>
     <string name="seat_hint_username">Nhập tên đăng nhập của tài khoản test</string>
@@ -317,6 +319,7 @@
     <string name="seat_group_heading">Google Group tester</string>
     <string name="seat_group_not_shown">Google Group chưa thấy app của bạn trên Play</string>
     <string name="seat_group_move">Google Group tester mới chưa thấy app của bạn trên Play. Thêm group này bên cạnh group cũ, phát hành một bản, rồi nhấn Kiểm tra lại.</string>
+    <string name="seat_group_move_first">App này vẫn cần Google Group tester mới của chúng tôi. Thêm group này bên cạnh group cũ, phát hành một bản, rồi nhấn Kiểm tra lại.</string>
     <string name="seat_group_how">Cách thêm</string>
     <string name="seat_group_copy_action">Sao chép địa chỉ Google Group tester</string>
     <string name="seat_group_address">Địa chỉ Google Group tester</string>

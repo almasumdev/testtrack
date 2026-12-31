@@ -58,6 +58,7 @@
     <string name="seat_open_first_night">Antes de tu primera noche</string>
     <string name="seat_open_allow_line">Acceso a datos de uso y temporizador</string>
     <string name="seat_open_allow">Permitir</string>
+    <string name="seat_open_move_line">Necesario para equipos nuevos</string>
 
     <!-- Open tab, the crew card. -->
     <string name="seat_open_in_crew">Estás en este equipo</string>
@@ -337,6 +338,7 @@
     <!-- First thing still missing. -->
     <string name="seat_hint_checking">Revisando en Play cómo la verá el equipo</string>
     <string name="seat_hint_not_shown">Play aún no la muestra al grupo</string>
+    <string name="seat_hint_move">Primero agrega el grupo nuevo</string>
     <string name="seat_hint_verify">Primero verifica el grupo de testers</string>
     <string name="seat_hint_name">Ponle un nombre que vea el equipo</string>
     <string name="seat_hint_username">Agrega el usuario de la cuenta de prueba</string>
@@ -385,6 +387,7 @@
     <string name="seat_group_heading">Grupo de testers</string>
     <string name="seat_group_not_shown">Play aún no muestra tu app al grupo</string>
     <string name="seat_group_move">Play aún no muestra tu app a nuestro nuevo grupo de testers. Agrégalo junto al anterior, publica una versión y toca Revisar de nuevo.</string>
+    <string name="seat_group_move_first">Esta app todavía necesita nuestro nuevo grupo de testers. Agrégalo junto al anterior, publica una versión y toca Revisar de nuevo.</string>
     <string name="seat_group_how">Cómo agregarlo</string>
     <string name="seat_group_copy_action">Copiar la dirección del grupo de testers</string>
     <string name="seat_group_address">Dirección del grupo de testers</string>

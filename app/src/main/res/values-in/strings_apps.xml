@@ -53,6 +53,7 @@
     <string name="apps_status_not_in_crew">Belum ikut crew</string>
     <string name="apps_status_ready_feedback">Siap untuk feedback</string>
     <string name="apps_status_add_group">Tambahkan grup ke track-nya</string>
+    <string name="apps_status_move">Tambahkan grup tester baru</string>
     <string name="apps_status_ready_crew">Siap masuk crew</string>
 
     <!-- ===== The mark for a problem on an app, and the card it opens. ===== -->

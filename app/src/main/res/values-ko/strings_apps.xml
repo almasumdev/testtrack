@@ -53,6 +53,7 @@
     <string name="apps_status_not_in_crew">크루에 없음</string>
     <string name="apps_status_ready_feedback">피드백 요청 가능</string>
     <string name="apps_status_add_group">트랙에 그룹 추가 필요</string>
+    <string name="apps_status_move">새 테스터 그룹 추가 필요</string>
     <string name="apps_status_ready_crew">크루 참여 가능</string>
 
     <!-- ===== The mark for a problem on an app. ===== -->

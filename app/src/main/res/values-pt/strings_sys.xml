@@ -110,6 +110,84 @@
     <string name="sys_group_offline">Não deu para verificar o grupo de testadores. Verifique sua conexão e tente de novo.</string>
     <string name="sys_group_check_failed">Não deu para verificar o grupo de testadores. Tente de novo.</string>
 
+    <!-- New testers group: the dialog that moves people to it. -->
+    <string name="sys_move_mark">Ação necessária</string>
+    <string name="sys_move_title_join">Entre no nosso novo grupo de testadores</string>
+    <string name="sys_move_title_app">Adicione o grupo novo ao seu app</string>
+    <string name="sys_move_title_apps">Adicione o grupo novo aos seus apps</string>
+    <string name="sys_move_sheet_why">Você precisa deste grupo para os apps de equipes novas. Entre uma vez e poderá instalá-los pelo Play.</string>
+    <string name="sys_move_lead_soon">Você vai precisar dele para instalar apps de equipes novas.</string>
+    <string name="sys_move_lead_now">Você só consegue instalar apps de equipes novas depois de entrar.</string>
+    <string name="sys_move_lead_both">Você e %1$s só podem entrar em equipes novas depois de fazer as duas coisas.</string>
+    <plurals name="sys_move_lead_both_apps">
+        <item quantity="one">Você e seu %1$d app só podem entrar em equipes novas depois de fazer as duas coisas.</item>
+        <item quantity="many">Você e seus %1$d apps só podem entrar em equipes novas depois de fazer as duas coisas.</item>
+        <item quantity="other">Você e seus %1$d apps só podem entrar em equipes novas depois de fazer as duas coisas.</item>
+    </plurals>
+    <string name="sys_move_lead_app">%1$s não pode entrar em uma equipe nova nem pedir feedback novo até você adicioná-lo.</string>
+    <plurals name="sys_move_lead_apps">
+        <item quantity="one">Seu %1$d app não pode entrar em uma equipe nova nem pedir feedback novo até você adicioná-lo.</item>
+        <item quantity="many">Seus %1$d apps não podem entrar em equipes novas nem pedir feedback novo até você adicioná-lo.</item>
+        <item quantity="other">Seus %1$d apps não podem entrar em equipes novas nem pedir feedback novo até você adicioná-lo.</item>
+    </plurals>
+    <string name="sys_move_why">Agora o TestTrack tem o próprio grupo.</string>
+    <string name="sys_move_step_join">Entre no grupo novo</string>
+    <string name="sys_move_step_join_note">Use a mesma conta do Google do Google Play.</string>
+    <string name="sys_move_step_app">Adicione-o ao %1$s</string>
+    <plurals name="sys_move_step_apps">
+        <item quantity="one">Adicione-o ao seu %1$d app</item>
+        <item quantity="many">Adicione-o aos seus %1$d apps</item>
+        <item quantity="other">Adicione-o aos seus %1$d apps</item>
+    </plurals>
+    <string name="sys_move_step_app_note">No Play Console, junto do antigo.</string>
+    <string name="sys_move_step_app_verify">No Play Console, junto do antigo. Depois toque em Verificar agora na página dele.</string>
+    <string name="sys_move_step_apps_verify">No Play Console, junto do antigo. Depois toque em Verificar agora na página de cada app.</string>
+    <plurals name="sys_move_more_apps">
+        <item quantity="one">e mais %1$d</item>
+        <item quantity="many">e mais %1$d</item>
+        <item quantity="other">e mais %1$d</item>
+    </plurals>
+    <string name="sys_move_todo">Pendente</string>
+    <string name="sys_move_done">Feito</string>
+    <string name="sys_move_stay">Continue no grupo antigo até suas equipes em andamento terminarem. Sair antes quebra os testes em andamento.</string>
+    <string name="sys_move_join">Entrar no grupo</string>
+    <string name="sys_move_join_again">Entrar de novo</string>
+    <string name="sys_move_later">Depois</string>
+    <string name="sys_move_hide">Não mostrar de novo</string>
+    <string name="sys_move_open_app">Abrir o app</string>
+    <string name="sys_move_done_title">Tudo pronto</string>
+    <string name="sys_move_done_line">Você já pode entrar em equipes novas.</string>
+    <string name="sys_move_done_app">Você e %1$s já podem entrar em equipes novas.</string>
+    <plurals name="sys_move_done_apps">
+        <item quantity="one">Você e seu %1$d app já podem entrar em equipes novas.</item>
+        <item quantity="many">Você e seus %1$d apps já podem entrar em equipes novas.</item>
+        <item quantity="other">Você e seus %1$d apps já podem entrar em equipes novas.</item>
+    </plurals>
+    <string name="sys_move_stop_title">Parar de mostrar isto?</string>
+    <string name="sys_move_stop_soon">Você vai precisar do grupo novo para instalar apps de equipes novas.</string>
+    <string name="sys_move_stop_app">%1$s não pode entrar em uma equipe nova nem pedir feedback novo até você adicionar o grupo novo.</string>
+    <plurals name="sys_move_stop_apps">
+        <item quantity="one">Seu %1$d app não pode entrar em uma equipe nova nem pedir feedback novo até você adicionar o grupo novo.</item>
+        <item quantity="many">Seus %1$d apps não podem entrar em equipes novas nem pedir feedback novo até você adicionar o grupo novo.</item>
+        <item quantity="other">Seus %1$d apps não podem entrar em equipes novas nem pedir feedback novo até você adicionar o grupo novo.</item>
+    </plurals>
+    <string name="sys_move_stop_join_later">Para entrar depois</string>
+    <string name="sys_move_stop_add_later">Para adicionar depois</string>
+    <string name="sys_move_stop_both_later">Para fazer as duas coisas depois</string>
+    <string name="sys_move_stop_open_you">Abra a aba [b]Você[/b]</string>
+    <string name="sys_move_stop_tap_join">Toque em [b]Entrar[/b] ao lado de Grupo de testadores</string>
+    <string name="sys_move_stop_open_apps">Abra [b]Meus apps[/b]</string>
+    <string name="sys_move_stop_tap_app">Toque em [b]%1$s[/b]</string>
+    <string name="sys_move_stop_tap_apps">Toque em cada app marcado em laranja</string>
+    <string name="sys_move_stop_note_join">Um pequeno lembrete fica no app até você entrar.</string>
+    <string name="sys_move_stop_note_add">Um pequeno lembrete fica no app até você adicionar.</string>
+    <string name="sys_move_stop_note_both">Um pequeno lembrete fica no app até você fazer as duas coisas.</string>
+    <string name="sys_move_stop">Parar de mostrar</string>
+    <string name="sys_move_out_title">Ainda não vemos você no grupo</string>
+    <string name="sys_move_out_line">Talvez você tenha entrado com outra conta do Google. Entre com esta.</string>
+    <string name="sys_move_out_note">Acabou de entrar? O Google pode levar um ou dois minutos.</string>
+    <string name="sys_move_offline_line">Verifique sua conexão e tente de novo. Se você já entrou, continua no grupo.</string>
+
     <!-- How to add the group in Play Console. -->
     <string name="sys_howto_title">Adicione o grupo de testadores</string>
     <string name="sys_howto_step_open">Abra Teste fechado no Play Console</string>

@@ -63,6 +63,7 @@
     <string name="apps_status_not_in_crew">Hors équipe</string>
     <string name="apps_status_ready_feedback">Prête pour des retours</string>
     <string name="apps_status_add_group">Ajoutez le groupe à son canal</string>
+    <string name="apps_status_move">Ajoutez le nouveau groupe</string>
     <string name="apps_status_ready_crew">Prête pour une équipe</string>
 
     <!-- ===== The mark for a problem on an app, and the card it opens. ===== -->

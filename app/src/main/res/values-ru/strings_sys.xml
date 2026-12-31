@@ -111,6 +111,90 @@
     <string name="sys_group_offline">Не удалось проверить группу тестировщиков. Проверьте интернет и попробуйте ещё раз.</string>
     <string name="sys_group_check_failed">Не удалось проверить группу тестировщиков. Попробуйте ещё раз.</string>
 
+    <!-- New testers group: the dialog that moves people to it. -->
+    <string name="sys_move_mark">Нужно действие</string>
+    <string name="sys_move_title_join">Вступите в нашу новую группу тестировщиков</string>
+    <string name="sys_move_title_app">Добавьте новую группу в приложение</string>
+    <string name="sys_move_title_apps">Добавьте новую группу в приложения</string>
+    <string name="sys_move_sheet_why">Эта группа нужна для приложений новых команд. Вступите один раз и сможете устанавливать их из Play.</string>
+    <string name="sys_move_lead_soon">Она понадобится, чтобы устанавливать приложения новых команд.</string>
+    <string name="sys_move_lead_now">Пока вы не вступите, приложения новых команд не установить.</string>
+    <string name="sys_move_lead_both">Пока не сделаете оба шага, ни вы, ни %1$s не попадёте в новые команды.</string>
+    <plurals name="sys_move_lead_both_apps">
+        <item quantity="one">Пока не сделаете оба шага, ни вы, ни ваше %1$d приложение не попадёте в новые команды.</item>
+        <item quantity="few">Пока не сделаете оба шага, ни вы, ни ваши %1$d приложения не попадёте в новые команды.</item>
+        <item quantity="many">Пока не сделаете оба шага, ни вы, ни ваши %1$d приложений не попадёте в новые команды.</item>
+        <item quantity="other">Пока не сделаете оба шага, ни вы, ни ваши %1$d приложения не попадёте в новые команды.</item>
+    </plurals>
+    <string name="sys_move_lead_app">Пока вы не добавите группу, %1$s не попадёт в новую команду и не сможет просить новые отзывы.</string>
+    <plurals name="sys_move_lead_apps">
+        <item quantity="one">Пока вы не добавите группу, ваше %1$d приложение не попадёт в новую команду и не сможет просить новые отзывы.</item>
+        <item quantity="few">Пока вы не добавите группу, ваши %1$d приложения не попадут в новые команды и не смогут просить новые отзывы.</item>
+        <item quantity="many">Пока вы не добавите группу, ваши %1$d приложений не попадут в новые команды и не смогут просить новые отзывы.</item>
+        <item quantity="other">Пока вы не добавите группу, ваши %1$d приложения не попадут в новые команды и не смогут просить новые отзывы.</item>
+    </plurals>
+    <string name="sys_move_why">Теперь у TestTrack своя группа.</string>
+    <string name="sys_move_step_join">Вступите в новую группу</string>
+    <string name="sys_move_step_join_note">Используйте тот же аккаунт Google, что и в Google Play.</string>
+    <string name="sys_move_step_app">Добавьте её в %1$s</string>
+    <plurals name="sys_move_step_apps">
+        <item quantity="one">Добавьте её в %1$d приложение</item>
+        <item quantity="few">Добавьте её в %1$d приложения</item>
+        <item quantity="many">Добавьте её в %1$d приложений</item>
+        <item quantity="other">Добавьте её в %1$d приложения</item>
+    </plurals>
+    <string name="sys_move_step_app_note">В Play Console, рядом со старой.</string>
+    <string name="sys_move_step_app_verify">В Play Console, рядом со старой. Потом нажмите «Проверить сейчас» на странице приложения.</string>
+    <string name="sys_move_step_apps_verify">В Play Console, рядом со старой. Потом нажмите «Проверить сейчас» на странице каждого приложения.</string>
+    <plurals name="sys_move_more_apps">
+        <item quantity="one">и ещё %1$d</item>
+        <item quantity="few">и ещё %1$d</item>
+        <item quantity="many">и ещё %1$d</item>
+        <item quantity="other">и ещё %1$d</item>
+    </plurals>
+    <string name="sys_move_todo">Сделать</string>
+    <string name="sys_move_done">Готово</string>
+    <string name="sys_move_stay">Оставайтесь в старой группе, пока в ваших командах не закончатся текущие круги. Ранний выход ломает идущие тесты.</string>
+    <string name="sys_move_join">Вступить в группу</string>
+    <string name="sys_move_join_again">Вступить снова</string>
+    <string name="sys_move_later">Позже</string>
+    <string name="sys_move_hide">Больше не показывать</string>
+    <string name="sys_move_open_app">Открыть страницу</string>
+    <string name="sys_move_done_title">Всё готово</string>
+    <string name="sys_move_done_line">Вы готовы к новым командам.</string>
+    <string name="sys_move_done_app">Вы и %1$s готовы к новым командам.</string>
+    <plurals name="sys_move_done_apps">
+        <item quantity="one">Вы и ваше %1$d приложение готовы к новым командам.</item>
+        <item quantity="few">Вы и ваши %1$d приложения готовы к новым командам.</item>
+        <item quantity="many">Вы и ваши %1$d приложений готовы к новым командам.</item>
+        <item quantity="other">Вы и ваши %1$d приложения готовы к новым командам.</item>
+    </plurals>
+    <string name="sys_move_stop_title">Больше не показывать это?</string>
+    <string name="sys_move_stop_soon">Новая группа понадобится, чтобы устанавливать приложения новых команд.</string>
+    <string name="sys_move_stop_app">%1$s не попадёт в новую команду и не сможет просить новые отзывы, пока вы не добавите новую группу.</string>
+    <plurals name="sys_move_stop_apps">
+        <item quantity="one">Ваше %1$d приложение не попадёт в новую команду и не сможет просить новые отзывы, пока вы не добавите новую группу.</item>
+        <item quantity="few">Ваши %1$d приложения не попадут в новые команды и не смогут просить новые отзывы, пока вы не добавите новую группу.</item>
+        <item quantity="many">Ваши %1$d приложений не попадут в новые команды и не смогут просить новые отзывы, пока вы не добавите новую группу.</item>
+        <item quantity="other">Ваши %1$d приложения не попадут в новые команды и не смогут просить новые отзывы, пока вы не добавите новую группу.</item>
+    </plurals>
+    <string name="sys_move_stop_join_later">Как вступить позже</string>
+    <string name="sys_move_stop_add_later">Как добавить позже</string>
+    <string name="sys_move_stop_both_later">Как сделать оба шага позже</string>
+    <string name="sys_move_stop_open_you">Откройте вкладку [b]Профиль[/b]</string>
+    <string name="sys_move_stop_tap_join">Нажмите [b]Вступить[/b] в строке «Группа тестировщиков»</string>
+    <string name="sys_move_stop_open_apps">Откройте [b]Приложения[/b]</string>
+    <string name="sys_move_stop_tap_app">Нажмите [b]%1$s[/b]</string>
+    <string name="sys_move_stop_tap_apps">Нажмите на каждое приложение с оранжевой отметкой</string>
+    <string name="sys_move_stop_note_join">Небольшое напоминание останется в приложении, пока вы не вступите.</string>
+    <string name="sys_move_stop_note_add">Небольшое напоминание останется в приложении, пока вы не добавите группу.</string>
+    <string name="sys_move_stop_note_both">Небольшое напоминание останется в приложении, пока вы не сделаете оба шага.</string>
+    <string name="sys_move_stop">Не показывать</string>
+    <string name="sys_move_out_title">Мы пока не видим вас в группе</string>
+    <string name="sys_move_out_line">Возможно, вы вступили с другого аккаунта Google. Вступите с этого.</string>
+    <string name="sys_move_out_note">Только что вступили? Google может понадобиться минута-две.</string>
+    <string name="sys_move_offline_line">Проверьте интернет и попробуйте ещё раз. Если вы уже вступили, вы по-прежнему в группе.</string>
+
     <!-- Full page -->
     <string name="sys_howto_title">Добавьте группу тестировщиков</string>
     <string name="sys_howto_step_open">Откройте «Закрытое тестирование» в Play Console</string>

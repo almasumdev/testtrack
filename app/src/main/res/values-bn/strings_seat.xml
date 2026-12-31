@@ -55,6 +55,7 @@
     <string name="seat_open_first_night">প্রথম রাতের আগে</string>
     <string name="seat_open_allow_line">Usage access আর টাইমার চালু করুন</string>
     <string name="seat_open_allow">অনুমতি দিন</string>
+    <string name="seat_open_move_line">নতুন crew-র জন্য লাগবে</string>
 
     <!-- Open tab, the crew card. -->
     <string name="seat_open_in_crew">আপনি এই crew-তে আছেন</string>
@@ -310,6 +311,7 @@
     <!-- The one line over the Take a seat button. -->
     <string name="seat_hint_checking">Crew যেভাবে দেখবে সেভাবে Play-তে চেক হচ্ছে</string>
     <string name="seat_hint_not_shown">Play এখনো গ্রুপকে অ্যাপটা দেখাচ্ছে না</string>
+    <string name="seat_hint_move">আগে নতুন টেস্টার গ্রুপ যোগ করুন</string>
     <string name="seat_hint_verify">আগে টেস্টার গ্রুপ ভেরিফাই করুন</string>
     <string name="seat_hint_name">Crew দেখবে এমন একটা নাম দিন</string>
     <string name="seat_hint_username">টেস্ট অ্যাকাউন্টের ইউজারনেম দিন</string>
@@ -353,6 +355,7 @@
     <string name="seat_group_heading">টেস্টার গ্রুপ</string>
     <string name="seat_group_not_shown">Play এখনো গ্রুপকে আপনার অ্যাপ দেখাচ্ছে না</string>
     <string name="seat_group_move">Play এখনো আমাদের নতুন টেস্টার গ্রুপকে আপনার অ্যাপ দেখাচ্ছে না। পুরনোটার পাশে এটাও যোগ করে একটা রিলিজ রোলআউট করুন, তারপর \"আবার চেক করুন\"-এ ট্যাপ করুন।</string>
+    <string name="seat_group_move_first">এই অ্যাপে এখনো আমাদের নতুন টেস্টার গ্রুপ লাগবে। পুরনোটার পাশে এটাও যোগ করে একটা রিলিজ রোলআউট করুন, তারপর \"আবার চেক করুন\"-এ ট্যাপ করুন।</string>
     <string name="seat_group_how">যোগ করার নিয়ম</string>
     <string name="seat_group_copy_action">টেস্টার গ্রুপের ঠিকানা কপি করুন</string>
     <string name="seat_group_address">টেস্টার গ্রুপের ঠিকানা</string>

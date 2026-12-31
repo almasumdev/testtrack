@@ -53,6 +53,7 @@
     <string name="apps_status_not_in_crew">Chưa vào nhóm</string>
     <string name="apps_status_ready_feedback">Sẵn sàng nhận góp ý</string>
     <string name="apps_status_add_group">Cần thêm Google Group vào closed testing</string>
+    <string name="apps_status_move">Thêm group tester mới</string>
     <string name="apps_status_ready_crew">Sẵn sàng vào nhóm</string>
 
     <!-- ===== The mark for a problem on an app, and the card it opens. ===== -->

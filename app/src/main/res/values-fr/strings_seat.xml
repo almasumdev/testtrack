@@ -59,6 +59,7 @@
     <string name="seat_open_first_night">Avant votre premier soir</string>
     <string name="seat_open_allow_line">Autorisez les données d\'utilisation et le minuteur</string>
     <string name="seat_open_allow">Autoriser</string>
+    <string name="seat_open_move_line">Requis pour les nouvelles équipes</string>
 
     <!-- Open tab, the crew card. -->
     <string name="seat_open_in_crew">Vous êtes dans cette équipe</string>
@@ -337,6 +338,7 @@
     <string name="seat_box_devices_how">Dans la Play Console, ouvrez [b]Catalogue d\'appareils[/b] et retirez les appareils exclus.</string>
     <string name="seat_hint_checking">Vérification sur Play, comme l\'équipe la verra</string>
     <string name="seat_hint_not_shown">Play ne la montre pas encore au groupe</string>
+    <string name="seat_hint_move">Ajoutez d\'abord le nouveau groupe</string>
     <string name="seat_hint_verify">Vérifiez d\'abord le groupe de testeurs</string>
     <string name="seat_hint_name">Donnez-lui un nom pour l\'équipe</string>
     <string name="seat_hint_username">Ajoutez le login du compte test</string>
@@ -386,6 +388,7 @@
     <string name="seat_group_heading">Groupe de testeurs</string>
     <string name="seat_group_not_shown">Play ne montre pas encore votre app au groupe</string>
     <string name="seat_group_move">Play ne montre pas encore votre app à notre nouveau groupe de testeurs. Ajoutez-le à côté de l\'ancien, déployez une version, puis touchez Revérifier.</string>
+    <string name="seat_group_move_first">Cette app a encore besoin de notre nouveau groupe de testeurs. Ajoutez-le à côté de l\'ancien, déployez une version, puis touchez Revérifier.</string>
     <string name="seat_group_how">Comment l\'ajouter</string>
     <string name="seat_group_copy_action">Copier l\'adresse du groupe de testeurs</string>
     <string name="seat_group_address">Adresse du groupe de testeurs</string>

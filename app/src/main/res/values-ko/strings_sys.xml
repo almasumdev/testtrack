@@ -89,6 +89,72 @@
     <string name="sys_group_offline">테스터 그룹을 확인하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.</string>
     <string name="sys_group_check_failed">테스터 그룹을 확인하지 못했어요. 다시 시도해 주세요.</string>
 
+    <!-- New testers group: the dialog that moves people to it. -->
+    <string name="sys_move_mark">조치 필요</string>
+    <string name="sys_move_title_join">새 테스터 그룹에 가입해 주세요</string>
+    <string name="sys_move_title_app">내 앱에 새 그룹 추가하기</string>
+    <string name="sys_move_title_apps">내 앱들에 새 그룹 추가하기</string>
+    <string name="sys_move_sheet_why">새 크루의 앱에는 이 그룹이 필요해요. 한 번만 가입하면 Play에서 설치할 수 있어요.</string>
+    <string name="sys_move_lead_soon">새 크루의 앱을 설치하려면 필요해요.</string>
+    <string name="sys_move_lead_now">가입하기 전에는 새 크루의 앱을 설치할 수 없어요.</string>
+    <string name="sys_move_lead_both">두 가지를 모두 해야 나와 %1$s 앱이 새 크루에 들어갈 수 있어요.</string>
+    <plurals name="sys_move_lead_both_apps">
+        <item quantity="other">두 가지를 모두 해야 나와 내 앱 %1$d개가 새 크루에 들어갈 수 있어요.</item>
+    </plurals>
+    <string name="sys_move_lead_app">그룹을 추가하기 전에는 %1$s 앱이 새 크루에 들어가거나 새 피드백을 요청할 수 없어요.</string>
+    <plurals name="sys_move_lead_apps">
+        <item quantity="other">그룹을 추가하기 전에는 내 앱 %1$d개가 새 크루에 들어가거나 새 피드백을 요청할 수 없어요.</item>
+    </plurals>
+    <string name="sys_move_why">이제 TestTrack 전용 그룹이 생겼어요.</string>
+    <string name="sys_move_step_join">새 그룹 가입하기</string>
+    <string name="sys_move_step_join_note">Google Play와 같은 Google 계정을 사용하세요.</string>
+    <string name="sys_move_step_app">%1$s 앱에 그룹 추가</string>
+    <plurals name="sys_move_step_apps">
+        <item quantity="other">내 앱 %1$d개에 그룹 추가</item>
+    </plurals>
+    <string name="sys_move_step_app_note">Play Console에서 기존 그룹 옆에 추가해요.</string>
+    <string name="sys_move_step_app_verify">Play Console에서 기존 그룹 옆에 추가한 뒤, 앱 페이지에서 \'지금 확인\'을 누르세요.</string>
+    <string name="sys_move_step_apps_verify">Play Console에서 기존 그룹 옆에 추가한 뒤, 각 앱 페이지에서 \'지금 확인\'을 누르세요.</string>
+    <plurals name="sys_move_more_apps">
+        <item quantity="other">외 %1$d개</item>
+    </plurals>
+    <string name="sys_move_todo">할 일</string>
+    <string name="sys_move_done">완료</string>
+    <string name="sys_move_stay">진행 중인 크루가 끝날 때까지 기존 그룹에 남아 주세요. 일찍 나가면 진행 중인 테스트가 깨져요.</string>
+    <string name="sys_move_join">그룹 가입</string>
+    <string name="sys_move_join_again">다시 가입</string>
+    <string name="sys_move_later">나중에</string>
+    <string name="sys_move_hide">다시 보지 않기</string>
+    <string name="sys_move_open_app">앱 페이지 열기</string>
+    <string name="sys_move_done_title">모두 준비됐어요</string>
+    <string name="sys_move_done_line">이제 새 크루에 참여할 수 있어요.</string>
+    <string name="sys_move_done_app">나와 %1$s 앱 모두 새 크루에 참여할 준비가 됐어요.</string>
+    <plurals name="sys_move_done_apps">
+        <item quantity="other">나와 내 앱 %1$d개 모두 새 크루에 참여할 준비가 됐어요.</item>
+    </plurals>
+    <string name="sys_move_stop_title">이 안내를 그만 볼까요?</string>
+    <string name="sys_move_stop_soon">새 크루의 앱을 설치하려면 새 그룹이 필요해요.</string>
+    <string name="sys_move_stop_app">새 그룹을 추가하기 전에는 %1$s 앱이 새 크루에 들어가거나 새 피드백을 요청할 수 없어요.</string>
+    <plurals name="sys_move_stop_apps">
+        <item quantity="other">새 그룹을 추가하기 전에는 내 앱 %1$d개가 새 크루에 들어가거나 새 피드백을 요청할 수 없어요.</item>
+    </plurals>
+    <string name="sys_move_stop_join_later">나중에 가입하려면</string>
+    <string name="sys_move_stop_add_later">나중에 추가하려면</string>
+    <string name="sys_move_stop_both_later">나중에 둘 다 하려면</string>
+    <string name="sys_move_stop_open_you">[b]마이[/b] 탭 열기</string>
+    <string name="sys_move_stop_tap_join">테스터 그룹 옆의 [b]가입[/b] 누르기</string>
+    <string name="sys_move_stop_open_apps">[b]내 앱[/b] 열기</string>
+    <string name="sys_move_stop_tap_app">[b]%1$s[/b] 누르기</string>
+    <string name="sys_move_stop_tap_apps">주황색 표시가 있는 앱을 하나씩 누르기</string>
+    <string name="sys_move_stop_note_join">가입할 때까지 앱에 작은 알림 표시가 남아요.</string>
+    <string name="sys_move_stop_note_add">추가할 때까지 앱에 작은 알림 표시가 남아요.</string>
+    <string name="sys_move_stop_note_both">둘 다 할 때까지 앱에 작은 알림 표시가 남아요.</string>
+    <string name="sys_move_stop">그만 보기</string>
+    <string name="sys_move_out_title">아직 그룹에서 확인되지 않아요</string>
+    <string name="sys_move_out_line">다른 Google 계정으로 가입했을 수 있어요. 이 계정으로 가입해 주세요.</string>
+    <string name="sys_move_out_note">방금 가입했나요? Google에 반영되기까지 1~2분 걸릴 수 있어요.</string>
+    <string name="sys_move_offline_line">인터넷 연결을 확인하고 다시 시도해 주세요. 이미 가입했다면 그대로 가입 상태예요.</string>
+
     <!-- How to add the testers group in Play Console. -->
     <string name="sys_howto_title">테스터 그룹 추가</string>
     <string name="sys_howto_step_open">Play Console에서 비공개 테스트 열기</string>

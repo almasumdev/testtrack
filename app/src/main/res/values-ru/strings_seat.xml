@@ -64,6 +64,7 @@
     <string name="seat_open_first_night">До первого дня</string>
     <string name="seat_open_allow_line">Разрешите доступ к данным и таймер</string>
     <string name="seat_open_allow">Разрешить</string>
+    <string name="seat_open_move_line">Нужно для новых команд</string>
 
     <!-- Open tab, the crew card. -->
     <string name="seat_open_in_crew">Вы в этой команде</string>
@@ -369,6 +370,7 @@
     <!-- The one line over the Take a seat button -->
     <string name="seat_hint_checking">Проверяем в Play, как увидит команда</string>
     <string name="seat_hint_not_shown">Play пока не показывает его группе</string>
+    <string name="seat_hint_move">Сначала добавьте новую группу</string>
     <string name="seat_hint_verify">Сначала проверьте группу тестировщиков</string>
     <string name="seat_hint_name">Дайте название, которое увидит команда</string>
     <string name="seat_hint_username">Добавьте логин тестового аккаунта</string>
@@ -424,6 +426,7 @@
     <string name="seat_group_heading">Группа тестировщиков</string>
     <string name="seat_group_not_shown">Play пока не показывает приложение группе</string>
     <string name="seat_group_move">Play пока не показывает приложение нашей новой группе тестировщиков. Добавьте её рядом со старой, выпустите версию и нажмите «Проверить снова».</string>
+    <string name="seat_group_move_first">Этому приложению ещё нужна наша новая группа тестировщиков. Добавьте её рядом со старой, выпустите версию и нажмите «Проверить снова».</string>
     <string name="seat_group_how">Как добавить</string>
     <string name="seat_group_copy_action">Скопировать адрес группы тестировщиков</string>
     <string name="seat_group_address">Адрес группы тестировщиков</string>

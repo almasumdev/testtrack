@@ -72,6 +72,7 @@
     <string name="apps_status_not_in_crew">ليس في مجموعة</string>
     <string name="apps_status_ready_feedback">جاهز لتلقي الملاحظات</string>
     <string name="apps_status_add_group">أضف مجموعة Google إلى المسار</string>
+    <string name="apps_status_move">أضف مجموعة Google الجديدة</string>
     <string name="apps_status_ready_crew">جاهز للانضمام إلى مجموعة</string>
 
     <!-- ===== The mark for a problem on an app. ===== -->

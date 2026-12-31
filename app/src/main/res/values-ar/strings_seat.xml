@@ -74,6 +74,7 @@
     <string name="seat_open_first_night">قبل يومك الأول</string>
     <string name="seat_open_allow_line">اسمح ببيانات الاستخدام والمؤقت</string>
     <string name="seat_open_allow">سماح</string>
+    <string name="seat_open_move_line">مطلوبة للمجموعات الجديدة</string>
 
     <!-- Open tab: crew card. -->
     <string name="seat_open_in_crew">أنت في هذه المجموعة</string>
@@ -429,6 +430,7 @@
     <!-- The line over the Take a seat button. -->
     <string name="seat_hint_checking">نفحصه على Google Play كما ستراه المجموعة</string>
     <string name="seat_hint_not_shown">لا يعرضه Google Play لأعضاء مجموعة Google بعد</string>
+    <string name="seat_hint_move">أضف مجموعة Google الجديدة أولًا</string>
     <string name="seat_hint_verify">تحقق من مجموعة Google أولًا</string>
     <string name="seat_hint_name">اختر له اسمًا تراه المجموعة</string>
     <string name="seat_hint_username">أضف اسم مستخدم الحساب التجريبي</string>
@@ -496,6 +498,7 @@
     <string name="seat_group_heading">مجموعة Google</string>
     <string name="seat_group_not_shown">لا يعرض Google Play تطبيقك لأعضاء مجموعة Google بعد</string>
     <string name="seat_group_move">لا يعرض Play تطبيقك لمجموعة Google الجديدة بعد. أضفها بجانب القديمة واطرح إصدارًا، ثم اضغط على «إعادة الفحص».</string>
+    <string name="seat_group_move_first">لا يزال هذا التطبيق بحاجة إلى مجموعة Google الجديدة. أضفها بجانب القديمة واطرح إصدارًا، ثم اضغط على «إعادة الفحص».</string>
     <string name="seat_group_how">طريقة الإضافة</string>
     <string name="seat_group_copy_action">نسخ عنوان مجموعة Google</string>
     <string name="seat_group_address">عنوان مجموعة Google</string>

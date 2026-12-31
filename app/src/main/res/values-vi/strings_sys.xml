@@ -105,6 +105,72 @@
     <string name="sys_group_offline">Chưa kiểm tra được Google Group. Kiểm tra mạng rồi thử lại.</string>
     <string name="sys_group_check_failed">Chưa kiểm tra được Google Group. Thử lại nhé.</string>
 
+    <!-- New testers group: the dialog that moves people to it. -->
+    <string name="sys_move_mark">Cần xử lý</string>
+    <string name="sys_move_title_join">Tham gia Google Group tester mới</string>
+    <string name="sys_move_title_app">Thêm group mới vào app của bạn</string>
+    <string name="sys_move_title_apps">Thêm group mới vào các app của bạn</string>
+    <string name="sys_move_sheet_why">Cần group này để cài app từ các nhóm mới. Tham gia một lần là cài được từ Play.</string>
+    <string name="sys_move_lead_soon">Bạn sẽ cần group này để cài app từ các nhóm mới.</string>
+    <string name="sys_move_lead_now">Chưa tham gia thì bạn không cài được app từ các nhóm mới.</string>
+    <string name="sys_move_lead_both">Bạn và %1$s chưa vào được nhóm mới cho đến khi làm xong cả hai việc.</string>
+    <plurals name="sys_move_lead_both_apps">
+        <item quantity="other">Bạn và %1$d app của bạn chưa vào được nhóm mới cho đến khi làm xong cả hai việc.</item>
+    </plurals>
+    <string name="sys_move_lead_app">%1$s chưa vào được nhóm mới hay xin góp ý mới cho đến khi bạn thêm group.</string>
+    <plurals name="sys_move_lead_apps">
+        <item quantity="other">%1$d app của bạn chưa vào được nhóm mới hay xin góp ý mới cho đến khi bạn thêm group.</item>
+    </plurals>
+    <string name="sys_move_why">Giờ TestTrack đã có group riêng.</string>
+    <string name="sys_move_step_join">Tham gia group mới</string>
+    <string name="sys_move_step_join_note">Dùng đúng tài khoản Google bạn dùng trên Google Play.</string>
+    <string name="sys_move_step_app">Thêm group vào %1$s</string>
+    <plurals name="sys_move_step_apps">
+        <item quantity="other">Thêm group vào %1$d app của bạn</item>
+    </plurals>
+    <string name="sys_move_step_app_note">Trong Play Console, bên cạnh group cũ.</string>
+    <string name="sys_move_step_app_verify">Trong Play Console, bên cạnh group cũ. Rồi nhấn Xác minh ngay ở trang của app.</string>
+    <string name="sys_move_step_apps_verify">Trong Play Console, bên cạnh group cũ. Rồi nhấn Xác minh ngay ở trang của từng app.</string>
+    <plurals name="sys_move_more_apps">
+        <item quantity="other">và %1$d app nữa</item>
+    </plurals>
+    <string name="sys_move_todo">Cần làm</string>
+    <string name="sys_move_done">Xong</string>
+    <string name="sys_move_stay">Hãy ở lại group cũ cho đến khi các nhóm đang chạy của bạn kết thúc. Rời sớm sẽ làm hỏng các đợt test đang chạy.</string>
+    <string name="sys_move_join">Vào group</string>
+    <string name="sys_move_join_again">Vào lại</string>
+    <string name="sys_move_later">Để sau</string>
+    <string name="sys_move_hide">Không hiện lại</string>
+    <string name="sys_move_open_app">Mở trang app</string>
+    <string name="sys_move_done_title">Xong hết rồi</string>
+    <string name="sys_move_done_line">Bạn đã sẵn sàng cho các nhóm mới.</string>
+    <string name="sys_move_done_app">Bạn và %1$s đã sẵn sàng cho các nhóm mới.</string>
+    <plurals name="sys_move_done_apps">
+        <item quantity="other">Bạn và %1$d app của bạn đã sẵn sàng cho các nhóm mới.</item>
+    </plurals>
+    <string name="sys_move_stop_title">Không hiện thông báo này nữa?</string>
+    <string name="sys_move_stop_soon">Bạn sẽ cần group mới để cài app từ các nhóm mới.</string>
+    <string name="sys_move_stop_app">%1$s chưa vào được nhóm mới hay xin góp ý mới cho đến khi bạn thêm group mới.</string>
+    <plurals name="sys_move_stop_apps">
+        <item quantity="other">%1$d app của bạn chưa vào được nhóm mới hay xin góp ý mới cho đến khi bạn thêm group mới.</item>
+    </plurals>
+    <string name="sys_move_stop_join_later">Để tham gia sau</string>
+    <string name="sys_move_stop_add_later">Để thêm sau</string>
+    <string name="sys_move_stop_both_later">Để làm cả hai sau</string>
+    <string name="sys_move_stop_open_you">Mở tab [b]Cá nhân[/b]</string>
+    <string name="sys_move_stop_tap_join">Nhấn [b]Tham gia[/b] cạnh Google Group tester</string>
+    <string name="sys_move_stop_open_apps">Mở [b]App của tôi[/b]</string>
+    <string name="sys_move_stop_tap_app">Nhấn [b]%1$s[/b]</string>
+    <string name="sys_move_stop_tap_apps">Nhấn từng app có đánh dấu màu cam</string>
+    <string name="sys_move_stop_note_join">Một lời nhắc nhỏ vẫn còn trong app cho đến khi bạn tham gia.</string>
+    <string name="sys_move_stop_note_add">Một lời nhắc nhỏ vẫn còn trong app cho đến khi bạn thêm group.</string>
+    <string name="sys_move_stop_note_both">Một lời nhắc nhỏ vẫn còn trong app cho đến khi bạn làm xong cả hai.</string>
+    <string name="sys_move_stop">Không hiện nữa</string>
+    <string name="sys_move_out_title">Chưa thấy bạn trong group</string>
+    <string name="sys_move_out_line">Có thể bạn đã tham gia bằng tài khoản Google khác. Hãy tham gia bằng tài khoản này.</string>
+    <string name="sys_move_out_note">Vừa tham gia? Google có thể mất một hai phút.</string>
+    <string name="sys_move_offline_line">Kiểm tra mạng rồi thử lại. Nếu bạn đã tham gia rồi thì vẫn còn trong nhóm.</string>
+
     <!-- Full page: how to add the testers group in Play Console. Use the words Play Console itself
          shows for "Closed testing", "Testers" and "Google Groups". -->
     <string name="sys_howto_title">Thêm Google Group tester</string>

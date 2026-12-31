@@ -59,6 +59,7 @@
     <string name="apps_status_not_in_crew">Ekipte değil</string>
     <string name="apps_status_ready_feedback">Geri bildirime hazır</string>
     <string name="apps_status_add_group">Grubu test kanalına ekle</string>
+    <string name="apps_status_move">Yeni testçi grubunu ekle</string>
     <string name="apps_status_ready_crew">Ekibe hazır</string>
 
     <!-- ===== The mark for a problem on an app. ===== -->

@@ -57,6 +57,7 @@
     <string name="apps_status_not_in_crew">কোনো crew-তে নেই</string>
     <string name="apps_status_ready_feedback">ফিডব্যাকের জন্য রেডি</string>
     <string name="apps_status_add_group">গ্রুপটা track-এ যোগ করুন</string>
+    <string name="apps_status_move">নতুন টেস্টার গ্রুপ যোগ করুন</string>
     <string name="apps_status_ready_crew">Crew-এর জন্য রেডি</string>
 
     <!-- ===== The mark for a problem on an app. ===== -->

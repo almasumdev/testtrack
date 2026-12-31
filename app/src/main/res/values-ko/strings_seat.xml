@@ -42,6 +42,7 @@
     <string name="seat_open_first_night">첫날 전에 해 둘 일</string>
     <string name="seat_open_allow_line">사용 정보 접근과 타이머 허용</string>
     <string name="seat_open_allow">허용</string>
+    <string name="seat_open_move_line">새 크루에 필요해요</string>
     <string name="seat_open_in_crew">이 크루에 참여 중이에요</string>
     <string name="seat_open_in_lobby">대기실에서 확인하세요</string>
     <string name="seat_open_another_later">다 모이면 또 참여할 수 있어요</string>
@@ -248,6 +249,7 @@
     <string name="seat_box_devices_how">Play Console에서 [b]기기 카탈로그[/b]를 열고 제외된 기기를 모두 풀어 주세요.</string>
     <string name="seat_hint_checking">크루원에게 보이는 그대로 Play에서 확인 중</string>
     <string name="seat_hint_not_shown">Play에서 아직 그룹에 앱이 안 보여요</string>
+    <string name="seat_hint_move">먼저 새 테스터 그룹을 추가해 주세요</string>
     <string name="seat_hint_verify">먼저 테스터 그룹을 확인해 주세요</string>
     <string name="seat_hint_name">크루에 보일 이름을 정해 주세요</string>
     <string name="seat_hint_username">테스트 계정의 아이디를 입력해 주세요</string>
@@ -283,6 +285,7 @@
     <string name="seat_group_heading">테스터 그룹</string>
     <string name="seat_group_not_shown">Play에서 아직 그룹에 내 앱이 안 보여요</string>
     <string name="seat_group_move">Play에서 아직 새 테스터 그룹에 내 앱이 안 보여요. 기존 그룹은 그대로 두고 새 그룹을 추가해 버전을 출시한 뒤 \'다시 확인\'을 눌러 주세요.</string>
+    <string name="seat_group_move_first">이 앱에는 아직 새 테스터 그룹이 필요해요. 기존 그룹은 그대로 두고 새 그룹을 추가해 버전을 출시한 뒤 \'다시 확인\'을 눌러 주세요.</string>
     <string name="seat_group_how">추가 방법</string>
     <string name="seat_group_copy_action">테스터 그룹 주소 복사</string>
     <string name="seat_group_address">테스터 그룹 주소</string>

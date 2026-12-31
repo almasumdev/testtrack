@@ -51,6 +51,7 @@
     <string name="seat_open_first_night">İlk gününden önce</string>
     <string name="seat_open_allow_line">Kullanım erişimi ve sayaç için izin ver</string>
     <string name="seat_open_allow">İzin ver</string>
+    <string name="seat_open_move_line">Yeni ekipler için gerekli</string>
     <string name="seat_open_in_crew">Bu ekiptesin</string>
     <string name="seat_open_in_lobby">Lobide gör</string>
     <string name="seat_open_another_later">Ekip dolunca yeni bir yer alabilirsin</string>
@@ -286,6 +287,7 @@
     <!-- The one line over the button. -->
     <string name="seat_hint_checking">Ekibin göreceği gibi Play\'de kontrol ediliyor</string>
     <string name="seat_hint_not_shown">Play henüz gruba göstermiyor</string>
+    <string name="seat_hint_move">Önce yeni testçi grubunu ekle</string>
     <string name="seat_hint_verify">Önce testçi grubunu doğrula</string>
     <string name="seat_hint_name">Ekibin göreceği bir ad ver</string>
     <string name="seat_hint_username">Test hesabının kullanıcı adını ekle</string>
@@ -327,6 +329,7 @@
     <string name="seat_group_heading">Testçi grubu</string>
     <string name="seat_group_not_shown">Play uygulamanı henüz gruba göstermiyor</string>
     <string name="seat_group_move">Play uygulamanı yeni testçi grubumuza henüz göstermiyor. Grubu eskisinin yanına ekle, bir sürüm yayınla, sonra Tekrar kontrol et\'e dokun.</string>
+    <string name="seat_group_move_first">Bu uygulamaya yeni testçi grubumuz hâlâ gerekli. Grubu eskisinin yanına ekle, bir sürüm yayınla, sonra Tekrar kontrol et\'e dokun.</string>
     <string name="seat_group_how">Nasıl eklenir</string>
     <string name="seat_group_copy_action">Testçi grubu adresini kopyala</string>
     <string name="seat_group_address">Testçi grubu adresi</string>

@@ -102,6 +102,78 @@
     <string name="sys_group_offline">টেস্টার গ্রুপ চেক করা যায়নি। কানেকশন চেক করে আবার চেষ্টা করুন।</string>
     <string name="sys_group_check_failed">টেস্টার গ্রুপ চেক করা যায়নি। আবার চেষ্টা করুন।</string>
 
+    <!-- New testers group: the dialog that moves people to it. -->
+    <string name="sys_move_mark">কাজ বাকি</string>
+    <string name="sys_move_title_join">আমাদের নতুন টেস্টার গ্রুপে জয়েন করুন</string>
+    <string name="sys_move_title_app">আপনার অ্যাপে নতুন গ্রুপ যোগ করুন</string>
+    <string name="sys_move_title_apps">আপনার অ্যাপগুলোতে নতুন গ্রুপ যোগ করুন</string>
+    <string name="sys_move_sheet_why">নতুন crew-র অ্যাপের জন্য এই গ্রুপ লাগবে। একবার জয়েন করলেই সেগুলো Play থেকে ইনস্টল করতে পারবেন।</string>
+    <string name="sys_move_lead_soon">নতুন crew-র অ্যাপ ইনস্টল করতে এটা লাগবে।</string>
+    <string name="sys_move_lead_now">জয়েন না করলে নতুন crew-র অ্যাপ ইনস্টল করতে পারবেন না।</string>
+    <string name="sys_move_lead_both">দুটো কাজ না করা পর্যন্ত আপনি আর %1$s নতুন crew-তে যেতে পারবেন না।</string>
+    <plurals name="sys_move_lead_both_apps">
+        <item quantity="one">দুটো কাজ না করা পর্যন্ত আপনি আর আপনার %1$dটা অ্যাপ নতুন crew-তে যেতে পারবেন না।</item>
+        <item quantity="other">দুটো কাজ না করা পর্যন্ত আপনি আর আপনার %1$dটা অ্যাপ নতুন crew-তে যেতে পারবেন না।</item>
+    </plurals>
+    <string name="sys_move_lead_app">গ্রুপ যোগ না করা পর্যন্ত %1$s নতুন crew-তে যেতে বা নতুন ফিডব্যাক নিতে পারবে না।</string>
+    <plurals name="sys_move_lead_apps">
+        <item quantity="one">গ্রুপ যোগ না করা পর্যন্ত আপনার %1$dটা অ্যাপ নতুন crew-তে যেতে বা নতুন ফিডব্যাক নিতে পারবে না।</item>
+        <item quantity="other">গ্রুপ যোগ না করা পর্যন্ত আপনার %1$dটা অ্যাপ নতুন crew-তে যেতে বা নতুন ফিডব্যাক নিতে পারবে না।</item>
+    </plurals>
+    <string name="sys_move_why">TestTrack-এর এখন নিজের গ্রুপ আছে।</string>
+    <string name="sys_move_step_join">নতুন গ্রুপে জয়েন করুন</string>
+    <string name="sys_move_step_join_note">Google Play-র একই Google অ্যাকাউন্ট ব্যবহার করুন।</string>
+    <string name="sys_move_step_app">%1$s অ্যাপে গ্রুপটা যোগ করুন</string>
+    <plurals name="sys_move_step_apps">
+        <item quantity="one">আপনার %1$dটা অ্যাপে গ্রুপটা যোগ করুন</item>
+        <item quantity="other">আপনার %1$dটা অ্যাপে গ্রুপটা যোগ করুন</item>
+    </plurals>
+    <string name="sys_move_step_app_note">Play Console-এ, পুরনোটার পাশে।</string>
+    <string name="sys_move_step_app_verify">Play Console-এ, পুরনোটার পাশে। তারপর অ্যাপের পেজে \"এখনই ভেরিফাই\"-এ ট্যাপ করুন।</string>
+    <string name="sys_move_step_apps_verify">Play Console-এ, পুরনোটার পাশে। তারপর প্রতিটা অ্যাপের পেজে \"এখনই ভেরিফাই\"-এ ট্যাপ করুন।</string>
+    <plurals name="sys_move_more_apps">
+        <item quantity="one">আরও %1$dটা</item>
+        <item quantity="other">আরও %1$dটা</item>
+    </plurals>
+    <string name="sys_move_todo">বাকি</string>
+    <string name="sys_move_done">শেষ</string>
+    <string name="sys_move_stay">আপনার চালু crew-গুলো শেষ না হওয়া পর্যন্ত পুরনো গ্রুপে থাকুন। আগে বেরিয়ে গেলে চালু টেস্ট ভেঙে যায়।</string>
+    <string name="sys_move_join">গ্রুপে জয়েন</string>
+    <string name="sys_move_join_again">আবার জয়েন</string>
+    <string name="sys_move_later">পরে</string>
+    <string name="sys_move_hide">আর দেখাবেন না</string>
+    <string name="sys_move_open_app">অ্যাপের পেজ</string>
+    <string name="sys_move_done_title">সব হয়ে গেছে</string>
+    <string name="sys_move_done_line">আপনি নতুন crew-র জন্য রেডি।</string>
+    <string name="sys_move_done_app">আপনি আর %1$s নতুন crew-র জন্য রেডি।</string>
+    <plurals name="sys_move_done_apps">
+        <item quantity="one">আপনি আর আপনার %1$dটা অ্যাপ নতুন crew-র জন্য রেডি।</item>
+        <item quantity="other">আপনি আর আপনার %1$dটা অ্যাপ নতুন crew-র জন্য রেডি।</item>
+    </plurals>
+    <string name="sys_move_stop_title">এটা আর দেখাব না?</string>
+    <string name="sys_move_stop_soon">নতুন crew-র অ্যাপ ইনস্টল করতে নতুন গ্রুপটা লাগবে।</string>
+    <string name="sys_move_stop_app">নতুন গ্রুপ যোগ না করা পর্যন্ত %1$s নতুন crew-তে যেতে বা নতুন ফিডব্যাক নিতে পারবে না।</string>
+    <plurals name="sys_move_stop_apps">
+        <item quantity="one">নতুন গ্রুপ যোগ না করা পর্যন্ত আপনার %1$dটা অ্যাপ নতুন crew-তে যেতে বা নতুন ফিডব্যাক নিতে পারবে না।</item>
+        <item quantity="other">নতুন গ্রুপ যোগ না করা পর্যন্ত আপনার %1$dটা অ্যাপ নতুন crew-তে যেতে বা নতুন ফিডব্যাক নিতে পারবে না।</item>
+    </plurals>
+    <string name="sys_move_stop_join_later">পরে জয়েন করতে</string>
+    <string name="sys_move_stop_add_later">পরে যোগ করতে</string>
+    <string name="sys_move_stop_both_later">পরে দুটোই করতে</string>
+    <string name="sys_move_stop_open_you">[b]আপনি[/b] ট্যাব খুলুন</string>
+    <string name="sys_move_stop_tap_join">টেস্টার গ্রুপের পাশে [b]জয়েন[/b]-এ ট্যাপ করুন</string>
+    <string name="sys_move_stop_open_apps">[b]আমার অ্যাপ[/b] খুলুন</string>
+    <string name="sys_move_stop_tap_app">[b]%1$s[/b]-এ ট্যাপ করুন</string>
+    <string name="sys_move_stop_tap_apps">কমলা চিহ্ন দেওয়া প্রতিটা অ্যাপে ট্যাপ করুন</string>
+    <string name="sys_move_stop_note_join">জয়েন না করা পর্যন্ত অ্যাপে একটা ছোট রিমাইন্ডার থাকবে।</string>
+    <string name="sys_move_stop_note_add">যোগ না করা পর্যন্ত অ্যাপে একটা ছোট রিমাইন্ডার থাকবে।</string>
+    <string name="sys_move_stop_note_both">দুটো কাজ না করা পর্যন্ত অ্যাপে একটা ছোট রিমাইন্ডার থাকবে।</string>
+    <string name="sys_move_stop">আর দেখাবেন না</string>
+    <string name="sys_move_out_title">এখনো আপনাকে গ্রুপে দেখছি না</string>
+    <string name="sys_move_out_line">হয়তো অন্য Google অ্যাকাউন্টে জয়েন করেছেন। এই অ্যাকাউন্ট দিয়ে জয়েন করুন।</string>
+    <string name="sys_move_out_note">এইমাত্র জয়েন করলেন? Google-এর এক-দুই মিনিট লাগতে পারে।</string>
+    <string name="sys_move_offline_line">কানেকশন চেক করে আবার চেষ্টা করুন। আগেই জয়েন করে থাকলে আপনি গ্রুপেই আছেন।</string>
+
     <!-- How to add the testers group in Play Console. -->
     <string name="sys_howto_title">টেস্টার গ্রুপ যোগ করুন</string>
     <string name="sys_howto_step_open">Play Console-এ Closed testing খুলুন</string>
