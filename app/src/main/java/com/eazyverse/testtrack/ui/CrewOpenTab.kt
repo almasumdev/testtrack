@@ -25,6 +25,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -81,9 +86,9 @@ fun CrewOpenTab(
     volunteers: VolunteerSection? = null,
 ) {
     val notificationsOff = rememberNotificationsOff()
-    val card = rememberTopCard(CardPlace.CREW)
-    val carded = card.host != null
     val list = rememberLazyListState()
+    val card = rememberTopCard(CardPlace.CREW, list)
+    val carded = card.inList
     val allow = !vm.firstLoad && !guide.join.signedOut && !guide.join.permissions
     val notify = vm.running > 0 && notificationsOff
     // The volunteer heading comes after the items over it and the crew box.
@@ -95,7 +100,7 @@ fun CrewOpenTab(
         contentPadding = PaddingValues(top = if (carded) 4.dp else 12.dp, bottom = Gutter + dockRoom()),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        topCard(card, before = 8.dp, after = 0.dp)
+        topCard(card, before = 8.dp, after = 0.dp, shown = carded)
         // First of all, and it goes by itself once joined.
         if (guide.move) {
             item(key = "move") {
@@ -147,7 +152,8 @@ fun CrewOpenTab(
 
 /**
  * Brings the volunteer spot somebody asked to see into view, once the list of them is here. [head] is
- * where the volunteer heading stands in the list; the spots are the one item after it.
+ * where the volunteer heading stands in the list; the spots are the one item after it. A spot that is
+ * gone by the time the list has been read is said in one line, over the ones that are left.
  */
 @Composable
 private fun ShowSpot(
@@ -157,14 +163,27 @@ private fun ShowSpot(
 ) {
     val host = LocalTopCard.current ?: return
     val spots = volunteers?.spots
-    LaunchedEffect(host.spot, spots, volunteers?.failed) {
+    var inView by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(host.spot, spots, volunteers?.failed, volunteers?.loading) {
         val crewId = host.spot ?: return@LaunchedEffect
-        if (spots == null && volunteers?.failed != true) return@LaunchedEffect
-        list.animateScrollToItem(head)
+        val failed = volunteers?.failed == true
+        if (spots == null && !failed) return@LaunchedEffect
+        // The tab reads the list again as it shows: let that begin, so an older list is not taken for the answer.
+        repeat(2) { withFrameNanos {} }
         val at = spots.orEmpty().indexOfFirst { it.crewId == crewId }
-        val rows = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == head + 1 }
-        // The rows are of one height, so the crew's place among them says how far down it is.
-        if (at > 0 && rows != null) list.animateScrollBy(rows.size.toFloat() * at / spots.orEmpty().size)
+        val reading = volunteers?.loading == true
+        if (at < 0 && reading) return@LaunchedEffect
+        if (inView != crewId) {
+            list.animateScrollToItem(head)
+            val rows = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == head + 1 }
+            // The rows are of one height, so the crew's place among them says how far down it is.
+            if (at > 0 && rows != null) list.animateScrollBy(rows.size.toFloat() * at / spots.orEmpty().size)
+            inView = crewId
+        }
+        // From the list of before: whether it is still there is known once the new one is in.
+        if (reading) return@LaunchedEffect
+        if (at < 0 && !failed) Snacks.info(tr(R.string.srv_volunteer_no_room))
+        inView = null
         host.spotReached()
     }
     // Left before the list came: it is not asked for again.

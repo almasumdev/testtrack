@@ -15,6 +15,7 @@ import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.domain.TapTarget
 import com.eazyverse.testtrack.domain.tapTarget
 import com.eazyverse.testtrack.ui.CrewViewModel
+import com.eazyverse.testtrack.ui.FeedTab
 import com.eazyverse.testtrack.ui.FeedViewModel
 import com.eazyverse.testtrack.viewmodel.TopCardViewModel
 import kotlinx.coroutines.flow.first
@@ -110,6 +111,8 @@ internal fun OpenNoteOnTap(
             is TapTarget.Review -> openReview(nav, ViewModelProvider(home)[FeedViewModel::class.java], note, context, target.reviewId)
             TapTarget.Notice -> {
                 ViewModelProvider(context.findActivity() as ComponentActivity)[TopCardViewModel::class.java].expectNotice()
+                // The card is on Circle's Feedback, not on the reader's own two lists.
+                ViewModelProvider(home)[FeedViewModel::class.java].show(FeedTab.FEEDBACK)
                 note.circle.value = true
             }
             TapTarget.Invites -> if (Session.signedIn) nav.push(Routes.INVITES)

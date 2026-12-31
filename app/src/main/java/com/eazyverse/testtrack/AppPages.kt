@@ -35,11 +35,14 @@ internal fun AppPages(
 ) {
     // A running crew that needs a volunteer: a way to earn tix, on every page where they are short.
     val cards = rememberTopCards()
+    val need = cards.openNeed
     val offer =
-        cards.openNeed?.let { need ->
-            VolunteerOffer(need.nightTix) {
-                cards.askSpot(need.crewId)
-                nav.popBackStack(Routes.HOME, false)
+        remember(need?.crewId, need?.nightTix) {
+            need?.let {
+                VolunteerOffer(it.nightTix) {
+                    cards.askSpot(it.crewId)
+                    nav.popBackStack(Routes.HOME, false)
+                }
             }
         }
     CompositionLocalProvider(LocalVolunteerOffer provides offer) {

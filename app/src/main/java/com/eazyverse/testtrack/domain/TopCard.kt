@@ -159,9 +159,9 @@ private const val DAY_MS = 24 * 60 * 60_000L
 /** The latest ids kept, so the memory does not grow for good. */
 private const val KEPT_IDS = 40
 
-/** Whether [wait] has gone by since [from]. A clock turned back since then counts as gone by. */
+/** Whether [wait] has gone by since [from]. With the clock turned back since then, it has not. */
 private fun passed(
     from: Long,
     now: Long,
     wait: Long,
-): Boolean = now - from !in 0 until wait
+): Boolean = now - from >= wait

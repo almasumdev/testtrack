@@ -215,21 +215,23 @@ fun FeedScreen(
                                         )
                                     }
                                 } else {
-                                    val card = rememberTopCard(CardPlace.CIRCLE)
+                                    val rows = if (hold) rememberLazyListState() else feedbackList
+                                    val card = rememberTopCard(CardPlace.CIRCLE, rows)
+                                    val carded = card.inList
                                     LazyColumn(
                                         Modifier.fillMaxSize(),
-                                        state = if (hold) rememberLazyListState() else feedbackList,
+                                        state = rows,
                                         contentPadding =
                                             PaddingValues(
                                                 start = Gutter,
                                                 // The card's own item brings the gap under it, and its room above.
-                                                top = if (card.host != null) ListTop - ListGap else ListTop,
+                                                top = if (carded) ListTop - ListGap else ListTop,
                                                 end = Gutter,
                                                 bottom = Gutter + dockRoom(),
                                             ),
                                         verticalArrangement = Arrangement.spacedBy(ListGap),
                                     ) {
-                                        topCard(card, before = ListGap, after = 0.dp, gutter = 0.dp)
+                                        topCard(card, before = ListGap, after = 0.dp, gutter = 0.dp, shown = carded)
                                         if (hold) items(SKELETON_ROWS) { FeedRequestLoadingCard() }
                                         items(if (hold) emptyList() else vm.openPosts, key = { it.id }) { post ->
                                             // Fades in, fades out and glides to its new place when the list changes.

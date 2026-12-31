@@ -137,7 +137,7 @@ fun AppsBody(
         return
     }
 
-    val card = rememberTopCard(CardPlace.APPS)
+    val card = rememberTopCard(CardPlace.APPS, listState)
     LazyColumn(
         Modifier.fillMaxSize(),
         state = listState,

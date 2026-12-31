@@ -25,6 +25,10 @@ enum class LaunchItem {
 
     /** The community once more, as a card on Circle, after its dialog has been put off for good. */
     COMMUNITY_CARD,
+    ;
+
+    /** A card in a list. Everything else is a pop-up over the page. */
+    val isCard: Boolean get() = this == NOTICE || this == VOLUNTEER || this == COMMUNITY_CARD
 }
 
 /** Whether this open knows yet if the new testers group dialog has something to ask. */
@@ -46,6 +50,8 @@ data class LaunchFacts(
     /** By what the phone remembers, that dialog may well come once its answer is in. */
     val groupLikely: Boolean = false,
     val notice: Boolean = false,
+    /** Its notification was tapped: it shows whatever this open has had. */
+    val noticeAsked: Boolean = false,
     val rating: Boolean = false,
     /** The offer stood back for a card in the open before, so this one is kept for it. */
     val offer: Boolean = false,
@@ -70,6 +76,7 @@ fun cardTurn(
     closed: Boolean,
 ): LaunchItem? =
     when {
+        facts.notice && facts.noticeAsked -> LaunchItem.NOTICE
         closed -> null
         // One already up stays, whatever has come since.
         taken == LaunchItem.VOLUNTEER -> taken.takeIf { facts.volunteer }
@@ -83,17 +90,23 @@ fun cardTurn(
         else -> null
     }
 
-/** Whether the dialog [item] may open now. The restart dialog is not asked about: it follows the person's own download. */
+/**
+ * Whether the dialog [item] may open now. The restart dialog is not asked about: it follows the
+ * person's own download. [popUp] is the pop-up this open has had, which a card since does not undo.
+ */
 fun dialogTurn(
     item: LaunchItem,
     facts: LaunchFacts,
     taken: LaunchItem?,
     closed: Boolean,
+    popUp: LaunchItem? = taken?.takeUnless { it.isCard },
 ): Boolean {
     if (facts.forcedUpdate || facts.restart) return false
-    val free = taken == null || taken == item
+    val first = popUp == null || popUp == item
+    val free = first && (taken == null || taken == item)
     return when (item) {
-        LaunchItem.NEW_GROUP -> free || taken == LaunchItem.NOTICE
+        // Its answer may come after a card is up: a card does not hold it back, another pop-up does.
+        LaunchItem.NEW_GROUP -> first
         LaunchItem.RATING -> free && !closed && !facts.groupAhead && !facts.notice
         LaunchItem.OFFER -> free && !closed && !facts.groupAhead && !facts.notice && !facts.rating
         // Never on a guess about the group: without its answer, not in this open.

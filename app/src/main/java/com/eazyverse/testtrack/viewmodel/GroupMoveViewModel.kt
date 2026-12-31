@@ -215,6 +215,20 @@ class GroupMoveViewModel(
 
     // ------------------------------------------------------------ what the dialog does
 
+    /** It is on the screen. Remembered only now: one that never had its turn is asked at the next open. */
+    fun shown() {
+        val group = target ?: return
+        val email = account ?: return
+        val before = memory(email, group) ?: return
+        val now =
+            when (phase) {
+                MovePhase.ASK -> before.shown(listed)
+                MovePhase.DONE -> before.finish()
+                else -> return
+            }
+        if (now != before) store?.write(email, group, now)
+    }
+
     /** "Join group" and "Join again": the Join sheet for [target], which hands back after Google. */
     fun join() {
         if (phase != MovePhase.ASK && phase != MovePhase.CONFIRM && phase != MovePhase.NOT_FOUND) return
@@ -346,11 +360,11 @@ class GroupMoveViewModel(
         when (moveOpening(moment, fact, readNow, pending.isNotEmpty(), memory)) {
             MoveOpening.ASK -> {
                 begin(email, group, members)
-                show(email, group)
+                show()
             }
             MoveOpening.FINISHED -> {
                 begin(email, group, members)
-                finish(email, group)
+                phase = MovePhase.DONE
             }
             MoveOpening.NOTHING -> Unit
         }
@@ -377,25 +391,12 @@ class GroupMoveViewModel(
         snapshotFlow { model.reading }.first { !it }
     }
 
-    private fun show(
-        email: String,
-        group: String,
-    ) {
-        val pending = appsToMove.map { it.id }
-        list(listed + pending)
-        store?.let { it.write(email, group, it.read(email, group).shown(pending)) }
+    private fun show() {
+        list(listed + appsToMove.map { it.id })
         phase = MovePhase.ASK
     }
 
-    private fun finish(
-        email: String,
-        group: String,
-    ) {
-        store?.let { it.write(email, group, it.read(email, group).finish()) }
-        phase = MovePhase.DONE
-    }
-
-    /** Joined: on to what is left, or to the finished face if it was never shown. */
+    /** Joined: on to what is left, or to the finished face once, for somebody who has seen the dialog. */
     private fun settle() {
         val group = target
         val email = account
@@ -405,8 +406,8 @@ class GroupMoveViewModel(
         }
         val memory = memory(email, group)
         when {
-            appsToMove.isNotEmpty() -> show(email, group)
-            appsKnown && memory?.finishedShown == false -> finish(email, group)
+            appsToMove.isNotEmpty() -> show()
+            appsKnown && memory?.seen == true && !memory.finishedShown -> phase = MovePhase.DONE
             else -> phase = MovePhase.NONE
         }
     }

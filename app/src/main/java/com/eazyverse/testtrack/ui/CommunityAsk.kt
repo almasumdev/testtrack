@@ -6,6 +6,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
+import com.eazyverse.testtrack.ui.theme.Tt
 
 /** Which way the dialog was reached: it decides the ways out. */
 internal enum class CommunityFace {
@@ -40,6 +41,8 @@ internal fun CommunityAsk(
     alt = if (face == CommunityFace.OPENED) null else tr(R.string.sys_move_hide),
     onAlt = onNever,
     altQuiet = true,
+    // On the dark card the quiet ink is hard to read.
+    altInk = if (Tt.colors.isDark) Tt.colors.text3 else null,
 ) {
     CommunityGrid(COMMUNITY.filter { it.use == CommunityUse.ASK }) { onPlace() }
 }

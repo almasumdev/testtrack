@@ -168,7 +168,10 @@ internal fun LaunchDialogs(
     GroupMoveHost(
         move,
         free = clear && launch.may(LaunchItem.NEW_GROUP),
-        onShown = { cards.take(LaunchItem.NEW_GROUP) },
+        onShown = {
+            cards.take(LaunchItem.NEW_GROUP)
+            move.shown()
+        },
         onOpenApp = onOpenApp,
     )
 
@@ -179,6 +182,8 @@ internal fun LaunchDialogs(
         delay(COMMUNITY_CLEAR_MS)
         cards.askCommunity()
     }
+    // The forced update has the screen to itself; the dialog is there again once it is gone.
+    if (launch.facts.forcedUpdate) return
     if (cards.communityOpen) {
         CommunityAsk(
             face = if (cards.lastCommunityAsk) CommunityFace.LAST else CommunityFace.ASKED,

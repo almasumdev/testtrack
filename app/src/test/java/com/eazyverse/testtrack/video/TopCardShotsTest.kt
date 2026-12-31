@@ -83,7 +83,15 @@ class TopCardShotsTest {
         object : TestWatcher() {
             override fun starting(description: Description) {
                 if (description.methodName.endsWith("BigText")) RuntimeEnvironment.setFontScale(1.3f)
-                if (description.methodName.endsWith("Arabic")) RuntimeEnvironment.setQualifiers("+ar-w360dp-h800dp")
+                if (description.methodName.startsWith("small")) {
+                    RuntimeEnvironment.setQualifiers("+w320dp-h640dp")
+                    RuntimeEnvironment.setFontScale(1.5f)
+                }
+                if (description.methodName.startsWith("small") && description.methodName.endsWith("Arabic")) {
+                    RuntimeEnvironment.setQualifiers("+ar-w320dp-h640dp")
+                } else if (description.methodName.endsWith("Arabic")) {
+                    RuntimeEnvironment.setQualifiers("+ar-w360dp-h800dp")
+                }
             }
         }
 
@@ -115,6 +123,9 @@ class TopCardShotsTest {
                 button = NoticeButton("See the crews", NoticeTarget.Link("https://eazyverse.com/testtrack")),
             ),
         )
+
+    private val arabicNotice =
+        TopCard.Notice(TeamNotice("n", "توقف قصير يوم الأحد", "ننقل الخادم يوم الأحد. قد لا يفتح التطبيق لبضع دقائق."))
 
     // ------------------------------------------------------------------ on the tabs
 
@@ -197,6 +208,32 @@ class TopCardShotsTest {
             }
         }
 
+    // ------------------------------------------------------------------ the smallest phone, text 1.5
+
+    @Test fun smallCard() = circle("60-small-volunteer", volunteer)
+
+    @Test fun smallNotice() = circle("61-small-notice", notice)
+
+    @Test fun smallAsk() = dialog("62-small-community-dialog", CommunityFace.ASKED)
+
+    @Test
+    fun smallCardArabic() {
+        Words.source = AppWords(compose.activity)
+        circle("63-small-volunteer-arabic", volunteer)
+    }
+
+    @Test
+    fun smallNoticeArabic() {
+        Words.source = AppWords(compose.activity)
+        circle("64-small-notice-arabic", arabicNotice)
+    }
+
+    @Test
+    fun smallAskArabic() {
+        Words.source = AppWords(compose.activity)
+        dialog("65-small-community-dialog-arabic", CommunityFace.ASKED)
+    }
+
     // ------------------------------------------------------------------ every card in other words
 
     @Test fun cards() = cards("08-cards")
@@ -222,12 +259,7 @@ class TopCardShotsTest {
         dark: Boolean = false,
         arabic: Boolean = false,
     ) = shot(name, dark) {
-        val told =
-            if (arabic) {
-                TopCard.Notice(TeamNotice("n", "توقف قصير يوم الأحد", "ننقل الخادم يوم الأحد. قد لا يفتح التطبيق لبضع دقائق."))
-            } else {
-                notice
-            }
+        val told = if (arabic) arabicNotice else notice
         Offered {
             Inset {
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(Gutter), verticalArrangement = Arrangement.spacedBy(12.dp)) {

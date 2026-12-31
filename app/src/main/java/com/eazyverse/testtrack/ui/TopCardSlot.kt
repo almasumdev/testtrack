@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
@@ -62,44 +64,96 @@ internal interface TopCardHost {
 internal val LocalTopCard = staticCompositionLocalOf<TopCardHost?> { null }
 
 /**
- * The card's place in one list. Whether there is a card is decided when the list first shows and
- * each time the reader comes back to it, never in between, so nothing pushes the list down under
- * somebody reading it. A card heard of later is there at the next arrival.
+ * The card's place in one list. What stands there is decided when the list first shows and each time
+ * the reader comes back to it, never in between: nothing comes in over somebody reading, and a card
+ * whose reason went away meanwhile stays until the next arrival. Only its X takes it away at once.
  */
 @Stable
 internal class TopCardState(
     val host: TopCardHost?,
     val place: CardPlace,
 ) {
-    private var open by mutableStateOf(host?.card(place) != null)
+    /** The card of this arrival. */
+    private var held by mutableStateOf(host?.card(place))
 
-    val card: TopCard?
-        get() = host?.card(place)?.takeIf { open || (host.awaited && it is TopCard.Notice) }
+    /** How far the place has opened or closed. */
+    var view by mutableStateOf(MutableTransitionState(held != null))
+        private set
+
+    /** The notice whose notification was tapped, which does not wait for an arrival. */
+    private val asked: TopCard? get() = host?.takeIf { it.awaited }?.card(place)?.takeIf { it is TopCard.Notice }
+
+    val card: TopCard? get() = asked ?: held
+
+    /** Whether the list has an item for it: with a card, and while the place closes behind one. */
+    val inList: Boolean get() = card != null || view.currentState || view.targetState
+
+    /** The last card, for while its place closes behind it. */
+    var last: TopCard? = held
+        private set
+
+    /** What the host was told is up. */
+    private var told: TopCard? = null
+    private var wasInList = held != null
+
+    /** A tapped notification brought the reader here to see the card. */
+    private var toCard = false
 
     fun arrive() {
-        open = host?.card(place) != null
+        told = null
+        held = host?.card(place)
+        if (held == null) view = MutableTransitionState(false)
+        drawn()
     }
 
     /** Settles what the frame just drawn showed. */
     fun drawn() {
-        val now = card
-        if (now != null) host?.shown(now)
-        if (open != (now != null)) open = now != null
+        val now = card ?: return
+        val tapped = asked != null
+        if (now == told && !tapped) return
+        if (tapped) toCard = true
+        told = now
+        held = now
+        last = now
+        host?.shown(now)
     }
 
-    /** The last card, for while its place closes behind it. */
-    var last: TopCard? = null
+    /** The X. */
+    fun close(card: TopCard) {
+        held = null
+        host?.close(card)
+    }
+
+    /**
+     * A card put in over a list that stands at its top would be out of sight above the first row, so
+     * the list is taken up to it; for a tapped notification from wherever it stands.
+     */
+    fun bringIn(list: LazyListState?) {
+        val now = inList
+        if (list != null && now) {
+            val atTop = list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset == 0
+            if (toCard || (atTop && !wasInList)) list.requestScrollToItem(0)
+            toCard = false
+        }
+        wasInList = now
+    }
 }
 
 /** Called where the list itself is composed, so a list that was loading decides as its rows come in. */
 @Composable
-internal fun rememberTopCard(place: CardPlace): TopCardState {
+internal fun rememberTopCard(
+    place: CardPlace,
+    /** The list the card is an item of; null for a page without one. */
+    list: LazyListState? = null,
+): TopCardState {
     val host = LocalTopCard.current
     val state = remember(host, place) { TopCardState(host, place) }
+    // Read here, so this runs again, and before the list is laid out, when either changes.
     val card = state.card
+    state.inList
     SideEffect {
-        if (card != null) state.last = card
-        state.drawn()
+        if (card != null) state.drawn()
+        state.bringIn(list)
     }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner, state) {
@@ -118,16 +172,18 @@ internal fun rememberTopCard(place: CardPlace): TopCardState {
 }
 
 /**
- * The card as the first item of a list, with [before] and [after] around it only while it is there.
- * The item stays when there is no card, with no height, so closing one draws the list up smoothly.
+ * The card as the first item of a list, with [before] and [after] around it. Without a card there is
+ * no item: an empty one would hold the top of the list, and a new row would push the others down.
+ * [shown] is for a list whose own spacing depends on it, so both change in the same frame.
  */
 internal fun LazyListScope.topCard(
     state: TopCardState,
     before: Dp = 0.dp,
     after: Dp = 8.dp,
     gutter: Dp = Gutter,
+    shown: Boolean = state.inList,
 ) {
-    if (state.host != null) item(key = "top-card") { TopCardSlot(state, before, after, gutter) }
+    if (shown) item(key = "top-card") { TopCardSlot(state, before, after, gutter) }
 }
 
 @Composable
@@ -139,14 +195,16 @@ internal fun TopCardSlot(
 ) {
     val host = state.host ?: return
     val card = state.card
+    val view = state.view
+    view.targetState = card != null
     AnimatedVisibility(
-        visible = card != null,
+        visibleState = view,
         enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
         exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
     ) {
         (card ?: state.last)?.let {
             Box(Modifier.padding(start = gutter, end = gutter, top = before, bottom = after)) {
-                TopCardFace(it, onAct = { host.act(it) }, onClose = { host.close(it) }, place = state.place)
+                TopCardFace(it, onAct = { host.act(it) }, onClose = { state.close(it) }, place = state.place)
             }
         }
     }

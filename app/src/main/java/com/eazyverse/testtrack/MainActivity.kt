@@ -123,7 +123,7 @@ class MainActivity : ComponentActivity() {
             Session.signOut()
             CrewFeedbackUploads.clear()
             VisitPictures.forget(this, deleted)
-            forgetTopCards(this, deleted)
+            forgetTopCards(this, deleted, deleted = true)
         }
         // Changed to another Google account: signed out the same way, but the waiting pictures stay,
         // being the same member's. See [AccountMoved].

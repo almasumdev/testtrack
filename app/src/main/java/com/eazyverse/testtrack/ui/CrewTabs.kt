@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -84,9 +85,11 @@ fun CrewRunTab(
         return
     }
 
-    val card = rememberTopCard(CardPlace.CREW)
+    val list = rememberLazyListState()
+    val card = rememberTopCard(CardPlace.CREW, list)
     LazyColumn(
         Modifier.fillMaxSize(),
+        state = list,
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
     ) {
         topCard(card)
@@ -153,9 +156,11 @@ fun CrewLobbyTab(
         return
     }
 
-    val card = rememberTopCard(CardPlace.CREW)
+    val list = rememberLazyListState()
+    val card = rememberTopCard(CardPlace.CREW, list)
     LazyColumn(
         Modifier.fillMaxSize(),
+        state = list,
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
     ) {
         topCard(card)
@@ -227,9 +232,11 @@ fun CrewRecordTab(
 
     // Only a crew still in the crew list can be opened; the others answer 403 now.
     val crews = vm.crews.filter { it.phase == CrewPhase.RECORD }.associateBy { it.id }
-    val card = rememberTopCard(CardPlace.CREW)
+    val list = rememberLazyListState()
+    val card = rememberTopCard(CardPlace.CREW, list)
     LazyColumn(
         Modifier.fillMaxSize(),
+        state = list,
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
     ) {
         topCard(card)

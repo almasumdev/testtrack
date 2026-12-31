@@ -44,9 +44,10 @@ class TopCardTest {
     }
 
     @Test
-    fun `an account not seen before is not asked, and a clock set back does not silence it`() {
+    fun `an account not seen before is not asked, and a clock set back is no time gone by`() {
         assertFalse(CommunityMemory().dialogDue(start))
-        assertTrue(CommunityMemory(since = start).dialogDue(start - day))
+        assertFalse(CommunityMemory(since = start).dialogDue(start - day))
+        assertFalse(VolunteerMemory().close("a", start).due("b", start - 30 * day))
     }
 
     @Test

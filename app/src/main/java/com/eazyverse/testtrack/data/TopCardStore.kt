@@ -12,7 +12,8 @@ import kotlinx.serialization.json.Json
 /**
  * The cards at the top of the lists, per account: what our server last had, so a card is there with
  * the first frame, and what the account has closed or been asked. It moves with the account
- * ([AccountRekey]) and goes when the account signs out ([forget]).
+ * ([AccountRekey]). Signing out takes only the cards ([signedOut]): what was closed or answered
+ * holds when the account signs in again. A deleted account leaves nothing ([forget]).
  */
 class TopCardStore(
     context: Context,
@@ -48,7 +49,13 @@ class TopCardStore(
         tell()
     }
 
-    /** [account] signed out here. */
+    /** [account] signed out here: its cards go, its answers stay. */
+    fun signedOut(account: String) {
+        prefs.edit { remove("$account|$KEPT") }
+        tell()
+    }
+
+    /** [account] was deleted. */
     fun forget(account: String) {
         prefs.edit {
             remove("$account|$KEPT")

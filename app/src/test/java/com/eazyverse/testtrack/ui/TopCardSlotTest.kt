@@ -4,6 +4,7 @@ import com.eazyverse.testtrack.domain.CardPlace
 import com.eazyverse.testtrack.domain.TeamNotice
 import com.eazyverse.testtrack.domain.TopCard
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Test
 
@@ -50,11 +51,40 @@ class TopCardSlotTest {
         host.now = notice
         val state = TopCardState(host, CardPlace.CIRCLE)
         state.drawn()
-        host.now = null
+        state.close(notice)
+        assertEquals(notice, host.wasClosed)
         assertNull(state.card)
-        state.drawn()
         host.now = TopCard.Community
         assertNull(state.card)
+    }
+
+    @Test
+    fun `a card whose reason went away stays until the next arrival`() {
+        host.now = notice
+        val state = TopCardState(host, CardPlace.CIRCLE)
+        state.drawn()
+        host.now = null
+        state.drawn()
+        assertEquals(notice, state.card)
+        // Nor does another take its place under the reader.
+        host.now = TopCard.Community
+        assertEquals(notice, state.card)
+        host.now = null
+        state.arrive()
+        assertNull(state.card)
+        assertFalse(state.inList)
+    }
+
+    @Test
+    fun `a card still there at the next arrival is told of again`() {
+        host.now = notice
+        val state = TopCardState(host, CardPlace.CIRCLE)
+        state.drawn()
+        host.wasShown = null
+        state.drawn()
+        assertNull(host.wasShown)
+        state.arrive()
+        assertEquals(notice, host.wasShown)
     }
 }
 
@@ -72,7 +102,12 @@ internal class FakeTopCardHost(
         wasShown = card
     }
 
-    override fun close(card: TopCard) = Unit
+    var wasClosed: TopCard? = null
+
+    override fun close(card: TopCard) {
+        wasClosed = card
+        now = null
+    }
 
     override fun act(card: TopCard) = Unit
 

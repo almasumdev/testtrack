@@ -219,7 +219,7 @@ fun MainShell(
     // What the app brings by itself: the card at the top of a list, or one dialog.
     val cards = rememberTopCards()
     val launch = rememberMainLaunch(cards, move, updateTier == UpdateTier.BLOCKED, onOpenTab = show)
-    LaunchedEffect(counts.actions) { cards.learn(counts.actions) }
+    LaunchedEffect(counts.actions, counts.answers) { cards.learn(counts.actions) }
     // A volunteer spot is looked at on Crew's Open list, which brings it into view.
     LaunchedEffect(cards.spotAsked) {
         if (cards.spotAsked == null) return@LaunchedEffect

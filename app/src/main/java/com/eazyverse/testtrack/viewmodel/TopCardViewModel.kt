@@ -65,6 +65,16 @@ class TopCardViewModel(
             saved[TAKEN] = value?.name
         }
 
+    private var popUpState by mutableStateOf(LaunchItem.entries.firstOrNull { it.name == saved.get<String>(POP_UP) })
+
+    /** The pop-up this open has had, whatever card came after it. */
+    var popUp: LaunchItem?
+        get() = popUpState
+        private set(value) {
+            popUpState = value
+            saved[POP_UP] = value?.name
+        }
+
     private var closedState by mutableStateOf(saved.get<Boolean>(CLOSED) == true)
 
     /** A card was closed in this open: its place stays empty until the next one. */
@@ -85,7 +95,7 @@ class TopCardViewModel(
             saved[DIALOG] = value
         }
 
-    /** When this open began. Null after a restored process, which asks nothing new. */
+    /** When this open began. Null after a restored process and after signing in, which ask nothing new. */
     private var openedAt: Long? = null
 
     /** A value moment waits for its rating. */
@@ -102,7 +112,7 @@ class TopCardViewModel(
     var noticeAwaited by mutableStateOf(false)
         private set
 
-    /** Notices already sent again as closed in this run. */
+    /** Notices our server has been told are closed, or is being told, in this run. */
     private val told = mutableSetOf<String>()
 
     init {
@@ -122,6 +132,11 @@ class TopCardViewModel(
     private val mine: Boolean get() = account != null && account == Session.email
 
     private fun load(email: String?) {
+        if (email != account) {
+            told.clear()
+            // Somebody who has just signed in is in the middle of something: not in this open.
+            openedAt = null
+        }
         account = email
         if (email == null) {
             memory = TopCardMemory()
@@ -149,6 +164,7 @@ class TopCardViewModel(
     fun opened() {
         openedAt = SystemClock.elapsedRealtime()
         taken = if (communityOpen) LaunchItem.COMMUNITY else null
+        popUp = taken
         closed = false
         noticeAwaited = false
         offerHeld = memory.offerWaits
@@ -158,20 +174,18 @@ class TopCardViewModel(
     /** The notification of a notice was tapped: its card comes whatever this open has had, and as soon as it is known. */
     fun expectNotice() {
         noticeAwaited = true
-        closed = false
-        if (!communityOpen) taken = null
     }
 
     /** What our server has now. Null, before an answer, changes nothing. */
     fun learn(actions: ApiActions?) {
         if (actions == null || !mine) return
         val email = account ?: return
+        // Closed here, and our server has not heard: the call was lost.
+        actions.notices.filter { it.id in memory.closedNotices && it.id !in told }.forEach { tellClosed(it.id) }
         val next = KeptCards(System.currentTimeMillis(), actions.notices, actions.volunteerNeed)
         if (next.notices == kept.notices && next.need == kept.need && next.at - kept.at in 0 until KEEP_AGAIN_MS) return
         kept = next
         store.keep(email, next)
-        // Closed here, and our server has not heard: the call was lost.
-        actions.notices.filter { it.id in memory.closedNotices && told.add(it.id) }.forEach { tellClosed(it.id) }
     }
 
     // ------------------------------------------------------------ what there is
@@ -191,6 +205,7 @@ class TopCardViewModel(
         val early = openedAt?.let { SystemClock.elapsedRealtime() - it < LAUNCH_MS } == true
         return outside.copy(
             notice = notice != null,
+            noticeAsked = noticeAwaited,
             rating = ratingDue,
             offer = offerHeld,
             community = mine && early && memory.community.dialogDue(System.currentTimeMillis()),
@@ -214,12 +229,16 @@ class TopCardViewModel(
     fun mayOpen(
         item: LaunchItem,
         facts: LaunchFacts,
-    ): Boolean = dialogTurn(item, facts, taken, closed)
+    ): Boolean = dialogTurn(item, facts, taken, closed, popUp)
 
     // ------------------------------------------------------------ what was brought
 
-    /** [item] is on the screen: this open has had its one. A notice may follow the two dialogs before it. */
+    /**
+     * [item] is on the screen: this open has had its one. A notice may follow the two dialogs before
+     * it, and the group dialog a card.
+     */
     fun take(item: LaunchItem) {
+        if (popUp == null && !item.isCard) popUp = item
         if (taken == null || (item == LaunchItem.NOTICE && taken != item)) taken = item
     }
 
@@ -227,6 +246,8 @@ class TopCardViewModel(
         when (card) {
             is TopCard.Notice -> {
                 take(LaunchItem.NOTICE)
+                // Asked for by a tap: it is up again after a card closed earlier in this open.
+                if (noticeAwaited) closed = false
                 noticeAwaited = false
             }
             is TopCard.Volunteer -> take(LaunchItem.VOLUNTEER)
@@ -243,7 +264,6 @@ class TopCardViewModel(
         when (card) {
             is TopCard.Notice -> {
                 remember(memory.closeNotice(card.notice.id))
-                told += card.notice.id
                 tellClosed(card.notice.id)
             }
             is TopCard.Volunteer ->
@@ -253,13 +273,15 @@ class TopCardViewModel(
     }
 
     private fun tellClosed(id: String) {
+        told += id
         viewModelScope.launch {
             try {
                 Api.closeNotice(id)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                // Closed on this phone either way; told again the next time our server lists it.
+                // Closed on this phone either way; told again with the next answer that lists it.
+                told -= id
             }
         }
     }
@@ -312,6 +334,7 @@ class TopCardViewModel(
 
     private companion object {
         const val TAKEN = "launch_taken"
+        const val POP_UP = "launch_pop_up"
         const val CLOSED = "launch_closed"
         const val DIALOG = "launch_community"
 
@@ -336,12 +359,15 @@ fun noteCommunityOpened(context: Context) {
     TopCardStore.tell()
 }
 
-/** What the phone keeps about the cards goes with the account that signs out. */
+/** [account] signed out: its cards go from the phone. [deleted] takes what it closed and answered too. */
 fun forgetTopCards(
     context: Context,
     account: String?,
+    deleted: Boolean = false,
 ) {
-    if (account != null) TopCardStore(context).forget(account)
+    if (account == null) return
+    val store = TopCardStore(context)
+    if (deleted) store.forget(account) else store.signedOut(account)
 }
 
 private fun ApiNotice.toNotice(): TeamNotice? {

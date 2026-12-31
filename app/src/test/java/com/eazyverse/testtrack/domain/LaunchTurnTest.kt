@@ -91,7 +91,31 @@ class LaunchTurnTest {
             assertFalse(dialogTurn(LaunchItem.RATING, facts, taken, false))
             assertFalse(dialogTurn(LaunchItem.COMMUNITY, facts.copy(rating = false), taken, false))
         }
-        assertFalse(dialogTurn(LaunchItem.NEW_GROUP, facts, LaunchItem.VOLUNTEER, false))
+    }
+
+    @Test
+    fun `the group dialog may follow a card, never another pop-up`() {
+        val facts = LaunchFacts(newGroup = true)
+        for (card in listOf(LaunchItem.NOTICE, LaunchItem.VOLUNTEER, LaunchItem.COMMUNITY_CARD)) {
+            assertTrue(dialogTurn(LaunchItem.NEW_GROUP, facts, card, false))
+            assertTrue(dialogTurn(LaunchItem.NEW_GROUP, facts, card, closed = true))
+        }
+        for (popUp in listOf(LaunchItem.RESTART, LaunchItem.RATING, LaunchItem.OFFER, LaunchItem.COMMUNITY)) {
+            assertFalse(dialogTurn(LaunchItem.NEW_GROUP, facts, popUp, false))
+            // A notice taken since does not undo it.
+            assertFalse(dialogTurn(LaunchItem.NEW_GROUP, facts, LaunchItem.NOTICE, false, popUp = popUp))
+        }
+        // It stays up over the card it followed, and the card stays under it.
+        assertTrue(dialogTurn(LaunchItem.NEW_GROUP, facts, LaunchItem.VOLUNTEER, false, popUp = LaunchItem.NEW_GROUP))
+        assertEquals(LaunchItem.VOLUNTEER, cardTurn(facts.copy(volunteer = true), LaunchItem.VOLUNTEER, false))
+    }
+
+    @Test
+    fun `a notice whose notification was tapped shows whatever the open has had`() {
+        val facts = LaunchFacts(notice = true, noticeAsked = true, volunteer = true)
+        assertEquals(LaunchItem.NOTICE, cardTurn(facts, LaunchItem.RATING, false))
+        assertEquals(LaunchItem.NOTICE, cardTurn(facts, LaunchItem.VOLUNTEER, closed = true))
+        assertNull(cardTurn(facts.copy(notice = false), LaunchItem.RATING, false))
     }
 
     @Test

@@ -29,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layoutId
@@ -96,6 +97,8 @@ fun Ask(
     onAlt: () -> Unit = {},
     /** The [alt] in the quiet ink, for a way out rather than an answer, such as "Don't ask again". */
     altQuiet: Boolean = false,
+    /** Another ink for the [alt]. */
+    altInk: Color? = null,
     lead: (@Composable () -> Unit)? = null,
     looking: Boolean = false,
     content: (@Composable ColumnScope.() -> Unit)? = null,
@@ -117,6 +120,7 @@ fun Ask(
             alt = alt,
             onAlt = onAlt,
             altQuiet = altQuiet,
+            altInk = altInk,
             lead = lead,
             content = content,
         )
@@ -178,6 +182,7 @@ internal fun ColumnScope.AskFace(
     alt: String? = null,
     onAlt: () -> Unit = {},
     altQuiet: Boolean = false,
+    altInk: Color? = null,
     lead: (@Composable () -> Unit)? = null,
     content: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
@@ -219,6 +224,7 @@ internal fun ColumnScope.AskFace(
         alt = alt,
         onAlt = onAlt,
         altQuiet = altQuiet,
+        altInk = altInk,
     )
 }
 
@@ -282,6 +288,7 @@ internal fun AskButtons(
     alt: String? = null,
     onAlt: () -> Unit = {},
     altQuiet: Boolean = false,
+    altInk: Color? = null,
 ) {
     val t = Tt.colors
     Layout(
@@ -291,14 +298,7 @@ internal fun AskButtons(
                     it,
                     Modifier.layoutId(SLOT_ALT),
                     enabled = !busy,
-                    color =
-                        if (!altQuiet) {
-                            t.accentInk
-                        } else if (t.isDark) {
-                            t.text3
-                        } else {
-                            t.text4
-                        },
+                    color = altInk ?: if (altQuiet) t.text4 else t.accentInk,
                     weight = if (altQuiet) FontWeight.SemiBold else FontWeight.Bold,
                     dialog = true,
                     onClick = onAlt,
