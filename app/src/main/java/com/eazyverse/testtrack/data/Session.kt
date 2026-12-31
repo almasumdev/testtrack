@@ -229,6 +229,27 @@ object Session {
         onboardingDone = true
     }
 
+    /** The numbers kept under [list] by [keepStripCounts]; empty with none, or before [init]. */
+    fun stripCounts(list: String): List<Int> =
+        if (::prefs.isInitialized) {
+            prefs
+                .getString(KEY_STRIPS + list, null)
+                .orEmpty()
+                .split(',')
+                .mapNotNull { it.toIntOrNull() }
+        } else {
+            emptyList()
+        }
+
+    /** How many apps each crew in [list] showed at the last load. Goes with the account at [signOut]. */
+    fun keepStripCounts(
+        list: String,
+        counts: List<Int>,
+    ) {
+        if (::prefs.isInitialized) prefs.edit().putString(KEY_STRIPS + list, counts.joinToString(",")).apply()
+    }
+
+    private const val KEY_STRIPS = "crew_strips_"
     private const val KEY_ONBOARDED = "onboarding_done"
     private const val KEY_PICTURE_TIP_HIDDEN = "picture_tip_hidden"
     private const val KEY_FEEDBACK_TIP_HIDDEN = "feedback_tip_hidden"

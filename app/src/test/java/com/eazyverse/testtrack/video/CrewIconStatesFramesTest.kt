@@ -225,7 +225,7 @@ class CrewIconStatesFramesTest {
         title: String,
         condition: String,
         crew: Crew,
-    ) = StateRow(title, condition, CrewRules.SEATS) { CrewLobbyAppIcons(crew) }
+    ) = StateRow(title, condition, crew.size) { CrewLobbyAppIcons(crew) }
 
     private fun runRow(
         title: String,

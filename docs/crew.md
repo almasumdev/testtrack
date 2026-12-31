@@ -21,17 +21,20 @@ copy decision, not a schema one.
 
 ## Forming
 
-- **One open crew at a time, globally.** Not several. Fifteen people fill one lobby quickly; spread
+- **One open crew at a time, globally.** Not several. Sixteen people fill one lobby quickly; spread
   across three, none of them fill.
 - **Submitting takes a seat** in the open crew. There is no approval step and no admin in the loop.
-- **Fifteen members.** Nobody tests their own app, so every member opens **fourteen apps a night**
-  for fourteen nights. Google requires twelve testers, so fifteen carries three dropouts of slack.
-- **A crew starts when it reaches fifteen and not before.** There is no automatic start at a lower
-  number. A crew that stalls at thirteen is an admin problem, handled from the console.
+- **Sixteen members** (fifteen until January 2027). Nobody tests their own app, so every member
+  opens **fifteen apps a night** for fourteen nights. Google requires twelve testers, so sixteen
+  carries four dropouts of slack. A crew keeps the size it was made with: one that started at
+  fifteen stays fifteen until it finishes. The server sends each crew's size as `seats`, and the app
+  reads that (`Crew.size`); the figures in `CrewRules` are only for talk about new crews.
+- **A crew starts when it reaches its size and not before.** There is no automatic start at a lower
+  number. A crew that stalls at fourteen is an admin problem, handled from the console.
 - **One app per crew, and a person may be in several crews at once.** Built: only a crew still
   *filling* holds your next seat, so one app waits at a time and any number run. A developer with three apps
-  can have all three in flight. What that costs is nightly: each crew is fourteen apps, so two
-  crews is twenty-eight a night and three is forty-two. The number of crews somebody is in is the
+  can have all three in flight. What that costs is nightly: each crew is fifteen apps, so two
+  crews is thirty a night and three is forty-five. The number of crews somebody is in is the
   single biggest predictor of whether they miss a day, so the count needs a cap and the app has to
   say the nightly total out loud before somebody takes a second seat.
 
@@ -59,7 +62,7 @@ copy decision, not a schema one.
 > A waiting app is answered, not reported. The rest of this section is the original voting design
 > this is drawn from.
 
-A seat counts toward the fifteen only once other members confirm the app installs.
+A seat counts toward the crew only once other members confirm the app installs.
 
 - **Two greens confirm. Two reds reject.**
 - **A verdict only counts from someone who has already given a green to a different app in the same
@@ -97,6 +100,13 @@ A seat counts toward the fifteen only once other members confirm the app install
   14. A member whose own nights are over while the others finish theirs sees the crew as finished
   for them: "Your nights are done. The crew closes when everyone else finishes.", with nothing to
   open and no Open all.
+- **The test sign-in can change** (1 January 2027). The owner gives it with the seat and may change,
+  add or remove it while the crew fills, waits or runs, from the crew's page or the app's page in My
+  apps. The crew sees the new one at once; a round already going picks it up within a minute. It can
+  be changed three times a day, and each change notifies everyone testing the app, except while the
+  crew is still filling. The sheet says how many are left; at none
+  the card has no Edit and says "Edit again tomorrow". A tap on the notification opens the crew's
+  page with that app's sheet, which holds the sign-in.
 
 ## One device, two accounts
 
@@ -119,9 +129,9 @@ Only the third exists today.
 
 | Phase | What the screen is |
 | --- | --- |
-| **Open** | No app in. The crew accepting seats: how many are left, who is in it, what happens at fifteen, and one way in. |
+| **Open** | No app in. The crew accepting seats: how many are left, who is in it, what happens when it is full, and one way in. |
 | **Lobby** | Seat taken, crew filling. Your app's verification state, the apps waiting on your verdict, the fill, and the countdown to 12:01. |
-| **Run** | The day list. Fourteen rows. This is the app's actual value and is not being redesigned. |
+| **Run** | The day list. One row for each other app. This is the app's actual value and is not being redesigned. |
 | **Record** | Finished. What the crew did, what you did, and what it earned. |
 
 The lobby is the new screen and the interesting one. It is the only place in the product where
@@ -166,7 +176,7 @@ leaving or returning later changes no night already over. The team's Let a night
 deliberate exception: it can still change a night already judged.
 
 Quiet skips and this allowance add up. A member holding four skips can leave those four apps and
-two more unopened, opening eight of fourteen, with no miss. That is accepted: skips are only earned
+two more unopened, opening nine of fifteen, with no miss. That is accepted: skips are only earned
 when others left your app unopened.
 
 ## Taken out: appeal and put back

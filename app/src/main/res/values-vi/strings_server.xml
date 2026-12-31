@@ -156,6 +156,10 @@
     <string name="srv_crew_already_answered">Bạn đã trả lời rồi.</string>
     <string name="srv_crew_answer_time_passed">Đã hết hạn trả lời.</string>
     <string name="srv_crew_update_owner_only">Chỉ chủ app mới báo cập nhật cho nhóm được.</string>
+    <string name="srv_crew_sign_in_owner_only">Chỉ chủ app mới đổi được tài khoản test.</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="other">Mỗi ngày đổi được tài khoản test %1$d lần. Mai thử lại nhé.</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">App đó không có trong đợt test.</string>
     <string name="srv_crew_run_over">Đợt test của nhóm đó đã kết thúc.</string>
     <string name="srv_crew_update_not_from_play">Cài bản mới từ Google Play trên máy này trước. Bản cài từ Android Studio hoặc file không được tính.</string>

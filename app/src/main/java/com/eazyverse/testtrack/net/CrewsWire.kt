@@ -118,6 +118,12 @@ data class ApiCrewPictures(
     val volunteers: List<ApiTesterPictures> = emptyList(),
 )
 
+/** The owner's sign-in for testers, in full; empty for none needed. */
+@Serializable
+data class SeatNotesIn(
+    val notes: String,
+)
+
 @Serializable
 data class SeatVoteIn(
     val installed: Boolean,
@@ -204,6 +210,8 @@ data class ApiSeat(
     @SerialName("optional_tonight") val optionalTonight: Boolean = false,
     /** Nights its owner can still mark it down; on the owner's own seat only. */
     @SerialName("downs_left") val downsLeft: Int = 0,
+    /** How often its owner can still change [notes] today; on their own seat only, null when not known. */
+    @SerialName("sign_in_changes_left") val signInChangesLeft: Int? = null,
     /** Quiet skips this account has of this app, from nights its owner left this account's unopened. */
     val skips: Int = 0,
     /** The day this seat's own run starts on: 1 unless the team put it in part-way through. */
@@ -260,7 +268,8 @@ data class ApiCrew(
     val taken: Int,
     /** Those seats' app icons, confirmed first; empty where an app has none. Never names. */
     val icons: List<String> = emptyList(),
-    val seats: Int,
+    /** The crew's own size: 16 for a new one, 15 for one from before the server said. Never assumed. */
+    val seats: Int = 15,
     /** The crew's own length: 14 unless the team extended it. Never assumed. */
     @SerialName("run_days") val runDays: Int = 14,
     /** This account's own day of the fortnight. Zero before their own midnight. */

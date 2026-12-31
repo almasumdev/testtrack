@@ -12,7 +12,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** One width measurement for a strip of square app slots, shared by Lobby, Run and their loaders. */
+/**
+ * One width measurement for a strip of square app slots, shared by Lobby, Run and their loaders.
+ * Every icon is sized as if the strip held a full crew of [CrewRules.SEATS], so cards of crews of
+ * different sizes stack with equal icons and only the gaps differ.
+ */
 @Composable
 internal fun CrewAppIconStrip(
     count: Int,
@@ -20,6 +24,7 @@ internal fun CrewAppIconStrip(
     content: @Composable (Dp) -> Unit,
 ) {
     if (count <= 0) return
+    val slots = maxOf(count, CrewRules.SEATS)
     BoxWithConstraints(
         Modifier.fillMaxWidth().then(
             if (description == null) Modifier else Modifier.clearAndSetSemantics { contentDescription = description },
@@ -27,7 +32,7 @@ internal fun CrewAppIconStrip(
     ) {
         val side =
             with(LocalDensity.current) {
-                ((constraints.maxWidth - 4.dp.roundToPx() * (count - 1)) / count)
+                ((constraints.maxWidth - 4.dp.roundToPx() * (slots - 1)) / slots)
                     .coerceIn(1, 24.dp.roundToPx())
                     .toDp()
             }

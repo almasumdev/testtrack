@@ -146,6 +146,10 @@
     <string name="srv_crew_already_answered">이미 답했어요.</string>
     <string name="srv_crew_answer_time_passed">답변 기한이 지났어요.</string>
     <string name="srv_crew_update_owner_only">앱 개발자만 크루에 업데이트를 알릴 수 있어요.</string>
+    <string name="srv_crew_sign_in_owner_only">앱 개발자만 테스트 로그인 정보를 바꿀 수 있어요.</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="other">테스트 로그인 정보는 하루에 %1$d번 바꿀 수 있어요. 내일 다시 시도해 주세요.</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">지금 크루에 없는 앱이에요.</string>
     <string name="srv_crew_run_over">이미 끝난 크루예요.</string>
     <string name="srv_crew_update_not_from_play">먼저 이 휴대전화의 Google Play에서 새 버전을 설치해 주세요. Android Studio나 파일로 설치한 앱은 인정되지 않아요.</string>

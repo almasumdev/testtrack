@@ -339,16 +339,17 @@ class StandingScreensTest {
 
     @Test
     fun the_profile_says_what_tonight_will_cost() {
-        // Two runs is twenty-eight apps in one evening, and nobody is told that anywhere else.
-        compose.setContent { TestTrackTheme { MeBody(profile = profile(running = 2)) } }
-        compose.onNodeWithText("${CrewRules.nightly(2)}").assertIsDisplayed()
+        // A run of fifteen and one of sixteen: nobody is told what the two come to anywhere else.
+        val crews = listOf(15, 16).map { Crew("c$it", "Crew $it", CrewPhase.RUN, size = it) }
+        compose.setContent { TestTrackTheme { MeBody(profile = profile(running = 2), crews = crews) } }
+        compose.onNodeWithText("29").assertIsDisplayed()
         compose.onNodeWithText("Apps a night").assertIsDisplayed()
     }
 
     @Test
     fun a_crew_still_filling_costs_nothing_a_night_yet() {
         compose.setContent { TestTrackTheme { MeBody(profile = profile(running = 2, filled = 1)) } }
-        compose.onNodeWithText("${CrewRules.nightly(1)}").assertIsDisplayed()
+        compose.onNodeWithText("14").assertIsDisplayed()
     }
 
     @Test

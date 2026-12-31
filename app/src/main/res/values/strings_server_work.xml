@@ -9,6 +9,10 @@
     <string name="srv_post_paused_unlisted">Testers could not install this one, so it is paused until its developer fixes it.</string>
     <string name="srv_post_you_reported_wait">You said this one would not install, so it waits until its developer fixes it and relists it.</string>
     <string name="srv_post_not_yours">That is not your post.</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="one">You can change the note for testers %1$d time a day. Try again tomorrow.</item>
+        <item quantity="other">You can change the note for testers %1$d times a day. Try again tomorrow.</item>
+    </plurals>
     <string name="srv_post_question_too_long">Keep your feedback question under 200 characters.</string>
     <string name="srv_post_which_app">Which app? We need the package name to check anybody installed it.</string>
     <string name="srv_post_already_closed">That one is already closed.</string>
@@ -212,7 +216,7 @@
     <string name="srv_seat_not_yours">That seat is not yours.</string>
     <string name="srv_seat_moved_crew">That seat has moved to another crew. Look at your seat again.</string>
     <string name="srv_seat_already_out">That seat is already out of the crew.</string>
-    <string name="srv_seat_crew_full_admin_only">That crew is full and its run is set. Leaving now costs fourteen people their fortnight, so it takes an admin.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">That crew is full and its run is set. Leaving now costs everybody else their fortnight, so it takes an admin.</string>
     <string name="srv_seat_phone_unknown">This phone will not identify itself, so it cannot hold a seat.</string>
     <string name="srv_seat_same_phone">This phone already holds a seat in that crew. One app per phone per crew.</string>
     <string name="srv_seat_app_moved_refresh">That app has moved to another crew. Refresh and try again.</string>

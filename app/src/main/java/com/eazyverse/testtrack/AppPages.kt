@@ -105,7 +105,8 @@ internal fun AppPages(
             }
         }
 
-        composable(Routes.CREW, arguments = listOf(navArgument("id") { type = NavType.StringType })) { entry ->
+        val crewArguments = listOf(navArgument("id") { type = NavType.StringType }, navArgument("seat") { nullable = true })
+        composable(Routes.CREW, arguments = crewArguments) { entry ->
             // The Crew tab's own view model, borrowed from the home entry underneath, as a case
             // borrows Circle's: the crew is already loaded there and opens on the first frame.
             val home = remember(entry) { nav.getBackStackEntry(Routes.HOME) }
@@ -124,6 +125,7 @@ internal fun AppPages(
                     onSeat = { nav.push(Routes.crewSeat(it)) },
                     onMembers = { nav.push(Routes.crewMembers(id)) },
                     onOpenCrew = { nav.push(Routes.crew(it)) },
+                    openSeat = entry.arguments?.getString("seat"),
                     onChat = { nav.push(Routes.crewChat(id)) },
                     onPrivateTesters = { nav.push(PrivateRoutes.testers(it)) },
                     privates = viewModel(home),

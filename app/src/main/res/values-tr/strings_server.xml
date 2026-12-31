@@ -163,6 +163,11 @@
     <string name="srv_crew_already_answered">Bunu zaten yanıtladın.</string>
     <string name="srv_crew_answer_time_passed">Yanıt süresi doldu.</string>
     <string name="srv_crew_update_owner_only">Güncellemeyi ekibe sadece uygulamanın sahibi haber verebilir.</string>
+    <string name="srv_crew_sign_in_owner_only">Test giriş bilgilerini sadece uygulamanın sahibi değiştirebilir.</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="one">Test giriş bilgilerini günde %1$d kez değiştirebilirsin. Yarın tekrar dene.</item>
+        <item quantity="other">Test giriş bilgilerini günde %1$d kez değiştirebilirsin. Yarın tekrar dene.</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">Bu uygulama turda değil.</string>
     <string name="srv_crew_run_over">Bu ekibin turu bitti.</string>
     <string name="srv_crew_update_not_from_play">Önce yeni sürümü bu telefona Google Play\'den yükle. Android Studio\'dan veya dosyadan alınan kopya sayılmaz.</string>

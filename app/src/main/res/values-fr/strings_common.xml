@@ -103,4 +103,12 @@
     <string name="common_reason_other">Autre chose</string>
     <string name="common_reason_with_note">%1$s : %2$s</string>
     <string name="common_reason_then">%1$s. %2$s</string>
+
+    <string name="common_edit_told">Vos testeurs reçoivent une notification.</string>
+    <plurals name="common_edits_left">
+        <item quantity="one">Encore %1$d modification possible aujourd\'hui.</item>
+        <item quantity="many">Encore %1$d modifications possibles aujourd\'hui.</item>
+        <item quantity="other">Encore %1$d modifications possibles aujourd\'hui.</item>
+    </plurals>
+    <string name="common_edit_tomorrow">Modifiable à nouveau demain</string>
 </resources>

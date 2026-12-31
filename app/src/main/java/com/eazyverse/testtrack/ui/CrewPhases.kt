@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -59,7 +58,9 @@ private fun CrewList(
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = ListTop, bottom = Gutter + dockRoom())) {
         content { sheet = it }
     }
-    sheet?.let { CrewRowSheet(it, crew.name, actions, canReport = crew.canReport, volunteer = crew.volunteer != null) { sheet = null } }
+    sheet?.withSignInOf(crew)?.let {
+        CrewRowSheet(it, crew.name, actions, canReport = crew.canReport, volunteer = crew.volunteer != null) { sheet = null }
+    }
 }
 
 /**
@@ -102,6 +103,7 @@ fun CrewLobbyPhase(
         if (mine != null) {
             item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
             block { LobbyYourApp(crew, mine, actions) }
+            signInCard(crew, mine, actions)
         }
         if (asked.isNotEmpty()) {
             item { CrewHeading(tr(R.string.lobby_heading_does_it_install), "${asked.size}") }
@@ -145,14 +147,14 @@ private fun LobbyHero(crew: Crew) {
     val checking = (crew.taken - crew.filled).coerceAtLeast(0)
     if (crew.filling) {
         CrewHero(
-            chip = tr(R.string.lobby_chip_filling, crew.filled, CrewRules.SEATS),
+            chip = tr(R.string.lobby_chip_filling),
             tone = Tone.ACCENT,
             icon = Lucide.Users,
-            headline = trn(R.plurals.lobby_more_and_starts, CrewRules.SEATS - crew.filled),
+            headline = trn(R.plurals.lobby_more_and_starts, crew.size - crew.filled),
             line = tr(R.string.lobby_filling_line),
             meter = {
-                SeatMeter(crew.filled, checking)
-                MeterLabels(inLine(crew.filled, checking), trn(R.plurals.lobby_meter_seats, CrewRules.SEATS))
+                SeatMeter(crew.filled, checking, crew.size)
+                MeterLabels(inLine(crew.filled, checking), trn(R.plurals.lobby_meter_seats, crew.size))
             },
         )
     } else if (crew.volunteer != null) {
@@ -190,13 +192,13 @@ private fun LobbyHero(crew: Crew) {
         )
     } else {
         CrewHero(
-            chip = tr(R.string.lobby_chip_full, CrewRules.SEATS, CrewRules.SEATS),
+            chip = tr(R.string.lobby_chip_full, crew.size, crew.size),
             tone = Tone.OK,
             icon = Lucide.Clock,
             headline = startsInLine(crew.startsIn),
-            line = trn(R.plurals.lobby_full_line, CrewRules.NIGHTLY),
+            line = trn(R.plurals.lobby_full_line, crew.others),
             meter = {
-                SeatMeter(crew.filled, checking)
+                SeatMeter(crew.filled, checking, crew.size)
                 MeterLabels(tr(R.string.lobby_everyone_in), tr(R.string.lobby_day_one_midnight))
             },
         )
@@ -251,21 +253,22 @@ private fun LobbyYourApp(
         action =
             if (crew.filling) {
                 {
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(4.dp))
                     val leaving = actions.busySeat == mine.id
-                    Secondary(
+                    InlineAction(
                         if (leaving) tr(R.string.lobby_taking_out) else tr(R.string.lobby_take_back_out),
-                        Modifier.fillMaxWidth(),
-                        destructive = true,
+                        color = Tt.colors.bad,
+                        fullWidth = true,
                         busy = leaving,
                     ) { actions.onLeave(mine) }
-                    QuietNote(trn(R.plurals.lobby_tix_come_back, CrewRules.SEAT_COST), Modifier.padding(top = 10.dp))
+                    QuietNote(trn(R.plurals.lobby_tix_come_back, CrewRules.SEAT_COST))
                 }
             } else {
                 null
             },
         chipIcon = if (reported) Lucide.Flag else null,
         chipDescription = if (reported) trn(R.plurals.lobby_reports, mine.reports) else null,
+        showSignIn = false,
     )
 }
 
@@ -347,6 +350,7 @@ fun CrewRunPhase(
             crew.mine?.let { mine ->
                 item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
                 block { TestersCard(crew, mine, actions) }
+                signInCard(crew, mine, actions)
                 privateRow(mine, actions)
                 // The crew is still on its last night: Update can still go, but a down night cannot.
                 block { OwnerToolsCard(mine, actions, canMarkDown = false) }
@@ -373,6 +377,7 @@ fun CrewRunPhase(
         crew.mine?.let { mine ->
             item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
             block { TestersCard(crew, mine, actions) }
+            signInCard(crew, mine, actions)
             privateRow(mine, actions)
             block { OwnerToolsCard(mine, actions) }
         }
@@ -395,6 +400,15 @@ fun CrewRunPhase(
             }
         }
     }
+}
+
+/** The owner's sign-in for testers, with the way to change it, under their app's card. */
+private fun LazyListScope.signInCard(
+    crew: Crew,
+    mine: CrewSeat,
+    actions: CrewActions,
+) {
+    if (canEditSignIn(crew, mine)) block { SeatSignInCard(mine, Modifier.padding(top = 8.dp)) { actions.onEditSignIn(mine) } }
 }
 
 /** The way to the owner's private testers, under their testers card while the run goes. */

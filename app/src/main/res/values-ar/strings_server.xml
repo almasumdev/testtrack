@@ -191,6 +191,15 @@
     <string name="srv_crew_already_answered">أجبت عن هذا من قبل.</string>
     <string name="srv_crew_answer_time_passed">انتهت مهلة الإجابة.</string>
     <string name="srv_crew_update_owner_only">إخبار المجموعة بالتحديث لصاحب التطبيق فقط.</string>
+    <string name="srv_crew_sign_in_owner_only">تغيير بيانات الدخول التجريبية لصاحب التطبيق فقط.</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="zero">لا يمكن تغيير بيانات الدخول التجريبية اليوم (%1$d). حاول غدًا.</item>
+        <item quantity="one">يمكنك تغيير بيانات الدخول التجريبية مرة واحدة في اليوم. حاول غدًا.</item>
+        <item quantity="two">يمكنك تغيير بيانات الدخول التجريبية مرتين في اليوم. حاول غدًا.</item>
+        <item quantity="few">يمكنك تغيير بيانات الدخول التجريبية %1$d مرات في اليوم. حاول غدًا.</item>
+        <item quantity="many">يمكنك تغيير بيانات الدخول التجريبية %1$d مرة في اليوم. حاول غدًا.</item>
+        <item quantity="other">يمكنك تغيير بيانات الدخول التجريبية %1$d مرة في اليوم. حاول غدًا.</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">هذا التطبيق ليس في الجولة.</string>
     <string name="srv_crew_run_over">انتهت جولة هذه المجموعة.</string>
     <string name="srv_crew_update_not_from_play">ثبّت الإصدار الجديد من Google Play على هذا الهاتف أولًا. النسخة من Android Studio أو من ملف لا تُحتسب.</string>

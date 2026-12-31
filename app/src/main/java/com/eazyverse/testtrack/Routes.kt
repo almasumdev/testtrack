@@ -23,11 +23,14 @@ object Routes {
 
     fun check(id: String) = "check/${Uri.encode(id)}"
 
-    /** One crew on its own page. */
-    const val CREW = "crew/{id}"
+    /** One crew on its own page, with the sheet of one of its apps open where a seat is named. */
+    const val CREW = "crew/{id}?seat={seat}"
     const val CREW_MEMBERS = "crew/{id}/members"
 
-    fun crew(id: String) = "crew/${Uri.encode(id)}"
+    fun crew(
+        id: String,
+        seatId: String? = null,
+    ) = "crew/${Uri.encode(id)}" + if (seatId == null) "" else "?seat=${Uri.encode(seatId)}"
 
     fun crewMembers(id: String) = "crew/${Uri.encode(id)}/members"
 

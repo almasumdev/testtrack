@@ -36,23 +36,35 @@ internal fun pushIsForThisAccount(
 
 /** Where a tap on a note from our server leads, from home. */
 sealed interface TapTarget {
-    /** The Crew tab, and over it the page of [crewId] where one is named and the reader is still in it. */
+    /**
+     * The Crew tab, and over it the page of [crewId] where one is named and the reader is still in
+     * it, with the sheet of the app in [seatId] open where the note is about that one app.
+     */
     data class CrewTab(
         val crewId: String? = null,
+        val seatId: String? = null,
     ) : TapTarget
 
     data object Invites : TapTarget
+
+    /** The page of one of the reader's reviews, over Circle. */
+    data class Review(
+        val reviewId: String,
+    ) : TapTarget
 }
 
-/** Null for a note that only opens the app. Chat and feedback notes have their own way. */
+/** Null for a note that only opens the app. Chat notes have their own way. */
 internal fun tapTarget(
     kind: String?,
     ref: String?,
+    seatId: String? = null,
 ): TapTarget? =
     when (kind) {
-        "crew" -> TapTarget.CrewTab(ref?.takeIf { it.isNotEmpty() })
+        "crew" -> TapTarget.CrewTab(ref?.takeIf { it.isNotEmpty() }, seatId?.takeIf { it.isNotEmpty() })
         // A private test lives on the Crew tab too: an invite, an answer, or testing that stopped.
         "private" -> TapTarget.CrewTab()
         "invite" -> TapTarget.Invites
+        // Only the feedback notes that ask for a page carry this; the rest open Circle (FeedbackWatch).
+        "feedback" -> ref?.takeIf { it.isNotEmpty() }?.let { TapTarget.Review(it) }
         else -> null
     }

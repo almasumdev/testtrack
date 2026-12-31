@@ -6,6 +6,11 @@
     <string name="srv_post_paused_unlisted">Os testadores não conseguiram instalar este, então está pausado até o desenvolvedor corrigir.</string>
     <string name="srv_post_you_reported_wait">Você disse que este não instalava, então ele espera o desenvolvedor corrigir e colocar de volta.</string>
     <string name="srv_post_not_yours">Esse pedido não é seu.</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="one">Você pode mudar a nota para os testadores %1$d vez por dia. Tente de novo amanhã.</item>
+        <item quantity="many">Você pode mudar a nota para os testadores %1$d vezes por dia. Tente de novo amanhã.</item>
+        <item quantity="other">Você pode mudar a nota para os testadores %1$d vezes por dia. Tente de novo amanhã.</item>
+    </plurals>
     <string name="srv_post_question_too_long">Sua pergunta de feedback precisa ter menos de 200 caracteres.</string>
     <string name="srv_post_which_app">Qual app? Precisamos do nome do pacote para conferir se alguém instalou.</string>
     <string name="srv_post_already_closed">Esse já está encerrado.</string>
@@ -217,7 +222,7 @@
     <string name="srv_seat_not_yours">Essa vaga não é sua.</string>
     <string name="srv_seat_moved_crew">Essa vaga foi para outra equipe. Confira sua vaga de novo.</string>
     <string name="srv_seat_already_out">Esse app já saiu da equipe.</string>
-    <string name="srv_seat_crew_full_admin_only">Essa equipe está lotada e a rodada está fechada. Sair agora faz catorze pessoas perderem duas semanas, então só a moderação pode fazer isso.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">Essa equipe está lotada e a rodada está fechada. Sair agora faz todos os outros perderem duas semanas, então só a moderação pode fazer isso.</string>
     <string name="srv_seat_phone_unknown">Não dá para identificar este celular, então ele não pode ficar com uma vaga.</string>
     <string name="srv_seat_same_phone">Este celular já tem uma vaga nessa equipe. Um app por celular em cada equipe.</string>
     <string name="srv_seat_app_moved_refresh">Esse app foi para outra equipe. Atualize e tente de novo.</string>

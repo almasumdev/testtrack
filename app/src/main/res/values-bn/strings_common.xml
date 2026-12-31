@@ -98,4 +98,11 @@
     <string name="common_reason_other">অন্য কিছু</string>
     <string name="common_reason_with_note">%1$s: %2$s</string>
     <string name="common_reason_then">%1$s। %2$s</string>
+
+    <string name="common_edit_told">আপনার টেস্টাররা নোটিফিকেশন পাবেন।</string>
+    <plurals name="common_edits_left">
+        <item quantity="one">আজ আর %1$d বার বদলানো যাবে।</item>
+        <item quantity="other">আজ আর %1$d বার বদলানো যাবে।</item>
+    </plurals>
+    <string name="common_edit_tomorrow">কাল আবার এডিট করুন</string>
 </resources>

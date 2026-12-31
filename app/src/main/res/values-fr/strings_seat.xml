@@ -238,7 +238,7 @@
 
     <!-- Lobby tab (crews waiting to start). -->
     <string name="seat_lobby_signed_out_title">Connectez-vous pour voir votre équipe</string>
-    <string name="seat_lobby_signed_out_line">Une équipe rejointe attend ici que les quinze apps soient là.</string>
+    <string name="seat_lobby_signed_out_line">Une équipe rejointe attend ici que les seize apps soient là.</string>
     <string name="seat_lobby_none_title">Aucune équipe en attente</string>
     <string name="seat_lobby_none_line">Placez une app dans l\'équipe ouverte : elle attend ici que l\'équipe soit complète.</string>
     <string name="seat_lobby_again">Replacer une app</string>
@@ -315,9 +315,14 @@
         <item quantity="other">[b]%1$d[/b] jours</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="one">Cela vous fait [b]%1$d[/b] app par soir.</item>
-        <item quantity="many">Cela vous fait [b]%1$d[/b] apps par soir.</item>
-        <item quantity="other">Cela vous fait [b]%1$d[/b] apps par soir.</item>
+        <item quantity="one">[b]%1$d[/b] app par soir</item>
+        <item quantity="many">[b]%1$d[/b] apps par soir</item>
+        <item quantity="other">[b]%1$d[/b] apps par soir</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="one">Avec votre équipe en cours, cela fait %1$s.</item>
+        <item quantity="many">Avec vos équipes en cours, cela fait %1$s.</item>
+        <item quantity="other">Avec vos équipes en cours, cela fait %1$s.</item>
     </plurals>
 
     <!-- Picking an app: why it cannot take a seat. -->
@@ -382,14 +387,6 @@
     </plurals>
 
     <!-- Take a seat page: the testers group. -->
-    <string name="seat_group_asking">Vérification</string>
-    <string name="seat_group_again">Revérifier</string>
-    <string name="seat_group_verify">Vérifier sur Play</string>
-    <string name="seat_group_heading">Groupe de testeurs</string>
-    <string name="seat_group_not_shown">Play ne montre pas encore votre app au groupe</string>
-    <string name="seat_group_move">Play ne montre pas encore votre app à notre nouveau groupe de testeurs. Ajoutez-le à côté de l\'ancien, déployez une version, puis touchez Revérifier.</string>
-    <string name="seat_group_move_first">Cette app a encore besoin de notre nouveau groupe de testeurs. Ajoutez-le à côté de l\'ancien, déployez une version, puis touchez Revérifier.</string>
-    <string name="seat_group_how">Comment l\'ajouter</string>
     <string name="seat_group_copy_action">Copier l\'adresse du groupe de testeurs</string>
     <string name="seat_group_address">Adresse du groupe de testeurs</string>
     <string name="seat_group_copy">Copier l\'adresse</string>
@@ -402,7 +399,7 @@
     <string name="seat_signin_question">Votre app demande une connexion ?</string>
     <string name="seat_signin_no">Sans connexion</string>
     <string name="seat_signin_yes">Avec connexion</string>
-    <string name="seat_signin_why">Un compte test pour l\'équipe, comme le demande « Informations de connexion » dans la Play Console. Quatorze testeurs le voient : jamais votre compte perso.</string>
+    <string name="seat_signin_why">Un compte test pour l\'équipe, comme le demande « Informations de connexion » dans la Play Console. Toute l\'équipe le voit : jamais votre compte perso.</string>
     <string name="seat_signin_user_field">Login, e-mail ou téléphone</string>
     <string name="seat_signin_password">Mot de passe</string>
     <string name="seat_signin_password_hint">Le mot de passe du compte test</string>
@@ -411,6 +408,14 @@
     <string name="seat_signin_username">Login</string>
     <string name="seat_signin_copy_username">Copier le login</string>
     <string name="seat_signin_copy_password">Copier le mot de passe</string>
+    <string name="seat_signin_edit_title">Connexion de test</string>
+    <string name="seat_signin_edit_seen">Ce que voient vos testeurs</string>
+    <string name="seat_signin_edit_none">Pas de connexion requise</string>
+    <string name="seat_signin_edit_change">Modifier</string>
+    <string name="seat_signin_edit_add">Ajouter</string>
+    <string name="seat_signin_edit_old">Ce texte est trop long pour être modifié ici. Ce que vous enregistrez le remplace.</string>
+    <string name="seat_signin_edit_saved">Connexion de test enregistrée</string>
+    <string name="seat_signin_edit_unavailable">Impossible de modifier la connexion pour le moment. Réessayez plus tard.</string>
 
     <!-- Error when Android gives no device identifier. -->
     <string name="seat_error_no_fingerprint">Ce téléphone refuse de s\'identifier, il ne peut donc pas tenir de place.</string>

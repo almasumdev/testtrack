@@ -31,7 +31,7 @@ import java.util.TimeZone
  *
  * The crew is not named. The server checks the app on Play for the testers group and puts it
  * into whichever crew is nearest to starting; a client that picks its own crew is a client
- * picking which fourteen people test its app. [onRefused] gets a refusal's code and details.
+ * picking who tests its app. [onRefused] gets a refusal's code and details.
  */
 fun CrewViewModel.takeSeat(
     context: Context,

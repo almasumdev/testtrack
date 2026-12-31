@@ -307,7 +307,7 @@
 
     <!-- Lobby tab. -->
     <string name="seat_lobby_signed_out_title">سجّل الدخول لرؤية مجموعتك</string>
-    <string name="seat_lobby_signed_out_line">المجموعة التي انضممت إليها تنتظر هنا حتى تكتمل التطبيقات الخمسة عشر.</string>
+    <string name="seat_lobby_signed_out_line">المجموعة التي انضممت إليها تنتظر هنا حتى تكتمل التطبيقات الستة عشر.</string>
     <string name="seat_lobby_none_title">لا توجد مجموعة بانتظار البدء</string>
     <string name="seat_lobby_none_line">أضف تطبيقًا إلى المجموعة المفتوحة، وسينتظر هنا حتى تكتمل.</string>
     <string name="seat_lobby_again">إضافة تطبيق من جديد</string>
@@ -402,12 +402,20 @@
         <item quantity="other">[b]%1$d[/b] يوم</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="zero">بهذا يصبح عليك [b]%1$d[/b] تطبيق يوميًا.</item>
-        <item quantity="one">بهذا يصبح عليك [b]تطبيق واحد[/b] يوميًا.</item>
-        <item quantity="two">بهذا يصبح عليك [b]تطبيقان[/b] يوميًا.</item>
-        <item quantity="few">بهذا يصبح عليك [b]%1$d[/b] تطبيقات يوميًا.</item>
-        <item quantity="many">بهذا يصبح عليك [b]%1$d[/b] تطبيقًا يوميًا.</item>
-        <item quantity="other">بهذا يصبح عليك [b]%1$d[/b] تطبيق يوميًا.</item>
+        <item quantity="zero">[b]%1$d[/b] تطبيق يوميًا</item>
+        <item quantity="one">[b]تطبيق واحد[/b] يوميًا</item>
+        <item quantity="two">[b]تطبيقان[/b] يوميًا</item>
+        <item quantity="few">[b]%1$d[/b] تطبيقات يوميًا</item>
+        <item quantity="many">[b]%1$d[/b] تطبيقًا يوميًا</item>
+        <item quantity="other">[b]%1$d[/b] تطبيق يوميًا</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="zero">مع مجموعاتك الجارية، يصبح المجموع %1$s.</item>
+        <item quantity="one">مع مجموعتك الجارية، يصبح المجموع %1$s.</item>
+        <item quantity="two">مع مجموعتيك الجاريتين، يصبح المجموع %1$s.</item>
+        <item quantity="few">مع مجموعاتك الجارية، يصبح المجموع %1$s.</item>
+        <item quantity="many">مع مجموعاتك الجارية، يصبح المجموع %1$s.</item>
+        <item quantity="other">مع مجموعاتك الجارية، يصبح المجموع %1$s.</item>
     </plurals>
 
     <!-- Picking an app: why it cannot take a seat. -->
@@ -492,14 +500,6 @@
     </plurals>
 
     <!-- Take a seat page: the testers group. -->
-    <string name="seat_group_asking">جارٍ الفحص</string>
-    <string name="seat_group_again">إعادة الفحص</string>
-    <string name="seat_group_verify">التحقق على Play</string>
-    <string name="seat_group_heading">مجموعة Google</string>
-    <string name="seat_group_not_shown">لا يعرض Google Play تطبيقك لأعضاء مجموعة Google بعد</string>
-    <string name="seat_group_move">لا يعرض Play تطبيقك لمجموعة Google الجديدة بعد. أضفها بجانب القديمة واطرح إصدارًا، ثم اضغط على «إعادة الفحص».</string>
-    <string name="seat_group_move_first">لا يزال هذا التطبيق بحاجة إلى مجموعة Google الجديدة. أضفها بجانب القديمة واطرح إصدارًا، ثم اضغط على «إعادة الفحص».</string>
-    <string name="seat_group_how">طريقة الإضافة</string>
     <string name="seat_group_copy_action">نسخ عنوان مجموعة Google</string>
     <string name="seat_group_address">عنوان مجموعة Google</string>
     <string name="seat_group_copy">نسخ العنوان</string>
@@ -512,7 +512,7 @@
     <string name="seat_signin_question">هل يتطلب تطبيقك تسجيل الدخول؟</string>
     <string name="seat_signin_no">دون تسجيل دخول</string>
     <string name="seat_signin_yes">يتطلب الدخول</string>
-    <string name="seat_signin_why">حساب تجريبي تستخدمه المجموعة، كما يطلب قسم «تفاصيل تسجيل الدخول» في Play Console. سيراه 14 مختبرًا، فلا تضع حسابك الشخصي أبدًا.</string>
+    <string name="seat_signin_why">حساب تجريبي تستخدمه المجموعة، كما يطلب قسم «تفاصيل تسجيل الدخول» في Play Console. سيراه كل أعضاء المجموعة، فلا تضع حسابك الشخصي أبدًا.</string>
     <string name="seat_signin_user_field">اسم المستخدم أو البريد أو الهاتف</string>
     <string name="seat_signin_password">كلمة المرور</string>
     <string name="seat_signin_password_hint">كلمة مرور الحساب التجريبي</string>
@@ -521,6 +521,14 @@
     <string name="seat_signin_username">المستخدم</string>
     <string name="seat_signin_copy_username">نسخ اسم المستخدم</string>
     <string name="seat_signin_copy_password">نسخ كلمة المرور</string>
+    <string name="seat_signin_edit_title">بيانات الدخول التجريبية</string>
+    <string name="seat_signin_edit_seen">ما يراه المختبرون</string>
+    <string name="seat_signin_edit_none">لا حاجة إلى تسجيل الدخول</string>
+    <string name="seat_signin_edit_change">تعديل</string>
+    <string name="seat_signin_edit_add">إضافة</string>
+    <string name="seat_signin_edit_old">هذا النص أطول من أن يُعدَّل هنا. ما تحفظه سيحل محله.</string>
+    <string name="seat_signin_edit_saved">تم حفظ بيانات الدخول التجريبية</string>
+    <string name="seat_signin_edit_unavailable">لا يمكن تغيير بيانات الدخول الآن. حاول لاحقًا.</string>
 
     <string name="seat_error_no_fingerprint">لا يمكن التعرّف على هذا الهاتف، لذلك لا يمكنه حجز مقعد.</string>
 </resources>

@@ -159,7 +159,7 @@
     <string name="sys_move_join_again">Вступить снова</string>
     <string name="sys_move_later">Позже</string>
     <string name="sys_move_hide">Больше не показывать</string>
-    <string name="sys_move_open_app">Открыть страницу</string>
+    <string name="sys_move_open_app">Открыть %1$s</string>
     <string name="sys_move_done_title">Всё готово</string>
     <string name="sys_move_done_line">Вы готовы к новым командам.</string>
     <string name="sys_move_done_app">Вы и %1$s готовы к новым командам.</string>

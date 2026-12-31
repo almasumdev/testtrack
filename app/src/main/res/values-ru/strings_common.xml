@@ -111,4 +111,13 @@
     <string name="common_reason_other">Другое</string>
     <string name="common_reason_with_note">%1$s: %2$s</string>
     <string name="common_reason_then">%1$s. %2$s</string>
+
+    <string name="common_edit_told">Тестировщики получат уведомление.</string>
+    <plurals name="common_edits_left">
+        <item quantity="one">Сегодня можно изменить ещё %1$d раз.</item>
+        <item quantity="few">Сегодня можно изменить ещё %1$d раза.</item>
+        <item quantity="many">Сегодня можно изменить ещё %1$d раз.</item>
+        <item quantity="other">Сегодня можно изменить ещё %1$d раза.</item>
+    </plurals>
+    <string name="common_edit_tomorrow">Изменить можно завтра</string>
 </resources>

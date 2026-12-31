@@ -121,6 +121,7 @@ object NightRound {
         restoring?.cancel()
         end(app, camera = !pictures)
         home = app
+        NightRoundSignIn.clear()
         this.pictures = pictures
         val at = System.currentTimeMillis()
         round = RoundStore.Round(stops, 0, at, pictures = pictures, startedAt = at)
@@ -159,6 +160,7 @@ object NightRound {
                     RoundStore.save(context, round)
                     dropWindowIfDenied(context)
                     window?.show()
+                    if (window != null) NightRoundSignIn.read(scope, stop, ::publish)
                     val result =
                         try {
                             runStop(context, run)
@@ -247,7 +249,7 @@ object NightRound {
             }
         val takesPicture = pictures && run.stop.pictured
         window?.state(
-            run.stop,
+            NightRoundSignIn.on(run.stop),
             now.crewIndex,
             now.crewTotal,
             run.shownMs,

@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.ArrowUpRight
 import com.composables.icons.lucide.BadgeCheck
 import com.composables.icons.lucide.CircleAlert
@@ -34,6 +35,7 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
+import com.eazyverse.testtrack.viewmodel.CrewExtrasViewModel
 import com.eazyverse.testtrack.viewmodel.GroupAddresses
 import com.eazyverse.testtrack.viewmodel.needsGroupMove
 import kotlinx.coroutines.launch
@@ -65,6 +67,7 @@ fun AppPage(
     /** The seat screen for this app. */
     onSeat: (String) -> Unit = {},
     onOpenChat: (String) -> Unit = {},
+    extras: CrewExtrasViewModel = viewModel(),
 ) {
     val context = LocalContext.current
     // Putting it in a crew: on the testers group first, then the seat screen on this app.
@@ -159,7 +162,14 @@ fun AppPage(
                             tagTall = true,
                             style = TextStyles.BlockHeadingStyle,
                         )
-                        AppCrewBlock(app, crews, onOpenCrew, onOpenChat, onPutIn = { membership.require { onSeat(app.id) } })
+                        AppCrewBlock(
+                            app,
+                            crews,
+                            onOpenCrew,
+                            onOpenChat,
+                            onPutIn = { membership.require { onSeat(app.id) } },
+                            onEditSignIn = extras::editSignIn,
+                        )
                     }
                     SectionHeading(
                         tr(R.string.apps_feedback_heading),
@@ -183,6 +193,7 @@ fun AppPage(
         }
     }
 
+    SeatSignInHost(extras, crews)
     if (askLive && app != null) {
         Ask(
             title = tr(R.string.apps_mark_live_title, app.name),

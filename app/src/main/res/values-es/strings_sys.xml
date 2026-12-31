@@ -148,7 +148,7 @@
     <string name="sys_move_join_again">Unirme otra vez</string>
     <string name="sys_move_later">Después</string>
     <string name="sys_move_hide">No volver a mostrar</string>
-    <string name="sys_move_open_app">Abrir la app</string>
+    <string name="sys_move_open_app">Abrir %1$s</string>
     <string name="sys_move_done_title">Todo listo</string>
     <string name="sys_move_done_line">Ya puedes entrar a equipos nuevos.</string>
     <string name="sys_move_done_app">Tú y %1$s ya están listos para equipos nuevos.</string>

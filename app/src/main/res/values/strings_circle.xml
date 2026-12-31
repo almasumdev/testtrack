@@ -464,6 +464,13 @@
     <string name="circle_request_reviews">Reviews</string>
     <string name="circle_request_none_closed">Nobody reviewed it before it closed.</string>
     <string name="circle_request_none_yet">Nothing yet. Reviews show up here as people take it on.</string>
+    <!-- The request's own card "For testers": under its name while it has no text. -->
+    <string name="circle_note_none">Nothing written yet</string>
+    <!-- In the sheet that changes it: who hears of the change. -->
+    <string name="circle_note_told">Anyone reviewing it now gets a notification.</string>
+    <string name="circle_note_saved">Note for testers saved</string>
+    <!-- A save refused by a server that does not know it yet. -->
+    <string name="circle_note_unavailable">The note can\'t be changed right now. Try again later.</string>
     <string name="circle_request_close_title">Close this request?</string>
     <string name="circle_request_close_body">Nobody new can take it. Reviews under way can finish.</string>
     <!-- %1$s is the credit returned, such as "40 tix"; %2$d is how many places are unused. -->

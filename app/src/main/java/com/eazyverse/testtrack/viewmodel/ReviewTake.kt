@@ -140,15 +140,17 @@ fun ReviewViewModel.dismissHoldCap() {
 }
 
 /**
- * A request not taken yet, read again: what turns "Full right now" into Start by itself once a
- * slot opens. A failed read leaves the page as it was.
+ * The request read again. Its text for testers may have changed since the review was taken, and the
+ * page opened on a copy of it; for one not taken yet, it is also what turns "Full right now" into
+ * Start by itself once a slot opens. A failed read leaves the page as it was.
  */
 internal suspend fun ReviewViewModel.refreshPost() {
-    val id = job?.takeIf { it.review.id.isEmpty() }?.post?.id ?: return
+    val id = job?.post?.id ?: return
     val fresh = runCatching { Api.readPost(id) }.getOrNull() ?: return
     job =
         job?.let {
-            if (it.review.id.isNotEmpty() || it.post.id != id) return@let it
-            it.copy(post = it.post.copy(fullNow = fresh.fullNow, slotsOpen = fresh.slotsOpen))
+            if (it.post.id != id) return@let it
+            val post = it.post.copy(ask = fresh.ask)
+            it.copy(post = if (it.review.id.isEmpty()) post.copy(fullNow = fresh.fullNow, slotsOpen = fresh.slotsOpen) else post)
         }
 }

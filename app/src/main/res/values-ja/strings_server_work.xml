@@ -9,6 +9,9 @@
     <string name="srv_post_paused_unlisted">テスターがインストールできなかったため、開発者が直すまで停止中です。</string>
     <string name="srv_post_you_reported_wait">インストールできないと報告したアプリです。開発者が直して再掲載するまでお待ちください。</string>
     <string name="srv_post_not_yours">これは自分の依頼ではありません。</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="other">テスター向けメモを変更できるのは1日%1$d回までです。明日もう一度お試しください。</item>
+    </plurals>
     <string name="srv_post_question_too_long">フィードバックしてほしい点は200文字未満で書いてください。</string>
     <string name="srv_post_which_app">どのアプリですか？　インストールを確認するため、パッケージ名が必要です。</string>
     <string name="srv_post_already_closed">この依頼はすでに締め切られています。</string>
@@ -198,7 +201,7 @@
     <string name="srv_seat_not_yours">これは自分の枠ではありません。</string>
     <string name="srv_seat_moved_crew">この枠は別のクルーに移りました。もう一度確認してください。</string>
     <string name="srv_seat_already_out">この枠はすでにクルーから外れています。</string>
-    <string name="srv_seat_crew_full_admin_only">クルーが満員になり、開始が確定しています。今抜けるとほかの14人の2週間が無駄になるため、外せるのは運営だけです。</string>
+    <string name="srv_seat_crew_full_leave_admin_only">クルーが満員になり、開始が確定しています。今抜けるとほかの全員の2週間が無駄になるため、外せるのは運営だけです。</string>
     <string name="srv_seat_phone_unknown">この端末は識別情報を取得できないため、クルーに参加できません。</string>
     <string name="srv_seat_same_phone">この端末はすでにこのクルーに参加しています。1つのクルーに参加できるのは、端末1台につきアプリ1個です。</string>
     <string name="srv_seat_app_moved_refresh">このアプリは別のクルーに移りました。画面を更新して、もう一度お試しください。</string>

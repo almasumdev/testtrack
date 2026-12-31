@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -33,6 +34,7 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.InviteRefusal
 import com.eazyverse.testtrack.viewmodel.looksLikeEmail
+import kotlinx.coroutines.launch
 
 /*
  * Asking somebody to test, by the exact email of their TestTrack account. The server answers only
@@ -73,7 +75,9 @@ internal fun PrivateAddSheet(
         leading = { AppMark(packageName, appName, icon, size = 36.dp, ownIcon = true) },
     ) { close ->
         val send = { if (ready) onSend(email.trim()) { close {} } }
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 6.dp, bottom = 12.dp)) {
+        val scroll = rememberScrollState()
+        val scope = rememberCoroutineScope()
+        Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(top = 6.dp, bottom = 12.dp)) {
             OutlinedField(
                 value = email,
                 onValueChange = { email = it.take(EMAIL_MAX) },
@@ -105,6 +109,10 @@ internal fun PrivateAddSheet(
                     FoundRow(refused.code, refused.email, refusedChip(refused.code), Modifier.padding(top = 12.dp))
             }
             Spacer(Modifier.height(14.dp))
+            if (moving && !busy) {
+                AskHint(AskBlock.GROUP, shortBy = 0) { scope.launch { scroll.animateScrollTo(0) } }
+                Spacer(Modifier.height(8.dp))
+            }
             Primary(
                 tr(R.string.lobby_add_send),
                 Modifier.fillMaxWidth(),

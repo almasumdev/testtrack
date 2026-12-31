@@ -100,4 +100,11 @@
     <string name="common_reason_other">Başka bir şey</string>
     <string name="common_reason_with_note">%1$s: %2$s</string>
     <string name="common_reason_then">%1$s. %2$s</string>
+
+    <string name="common_edit_told">Testçilerine bildirim gider.</string>
+    <plurals name="common_edits_left">
+        <item quantity="one">Bugün %1$d değişiklik hakkın kaldı.</item>
+        <item quantity="other">Bugün %1$d değişiklik hakkın kaldı.</item>
+    </plurals>
+    <string name="common_edit_tomorrow">Yarın tekrar düzenle</string>
 </resources>

@@ -9,6 +9,14 @@
     <string name="srv_post_paused_unlisted">تعذّر على المختبرين تثبيته، فهو متوقف مؤقتًا حتى يصلحه مطوره.</string>
     <string name="srv_post_you_reported_wait">أبلغت بتعذّر تثبيته، فهو ينتظر حتى يصلحه مطوره ويعيد عرضه.</string>
     <string name="srv_post_not_yours">هذا الطلب ليس لك.</string>
+    <plurals name="srv_post_note_day_limit">
+        <item quantity="zero">لا يمكن تغيير الملاحظة للمختبرين اليوم (%1$d). حاول غدًا.</item>
+        <item quantity="one">يمكنك تغيير الملاحظة للمختبرين مرة واحدة في اليوم. حاول غدًا.</item>
+        <item quantity="two">يمكنك تغيير الملاحظة للمختبرين مرتين في اليوم. حاول غدًا.</item>
+        <item quantity="few">يمكنك تغيير الملاحظة للمختبرين %1$d مرات في اليوم. حاول غدًا.</item>
+        <item quantity="many">يمكنك تغيير الملاحظة للمختبرين %1$d مرة في اليوم. حاول غدًا.</item>
+        <item quantity="other">يمكنك تغيير الملاحظة للمختبرين %1$d مرة في اليوم. حاول غدًا.</item>
+    </plurals>
     <string name="srv_post_question_too_long">اجعل سؤالك للمختبرين أقل من 200 حرف.</string>
     <string name="srv_post_which_app">أي تطبيق؟ نحتاج إلى اسم الحزمة لنتحقق من تثبيته.</string>
     <string name="srv_post_already_closed">أُغلق هذا الطلب من قبل.</string>
@@ -268,7 +276,7 @@
     <string name="srv_seat_not_yours">هذا المقعد ليس لك.</string>
     <string name="srv_seat_moved_crew">انتقل هذا المقعد إلى مجموعة أخرى. راجع مقعدك من جديد.</string>
     <string name="srv_seat_already_out">خرج هذا المقعد من المجموعة من قبل.</string>
-    <string name="srv_seat_crew_full_admin_only">اكتملت هذه المجموعة وتحددت جولتها. مغادرتك الآن تضيّع 14 يومًا على 14 شخصًا، لذلك لا تتم إلا عن طريق فريق TestTrack.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">اكتملت هذه المجموعة وتحددت جولتها. مغادرتك الآن تضيّع 14 يومًا على بقية الأعضاء، لذلك لا تتم إلا عن طريق فريق TestTrack.</string>
     <string name="srv_seat_phone_unknown">لا يمكن التعرّف على هذا الهاتف، فلا يمكنه حجز مقعد.</string>
     <string name="srv_seat_same_phone">لهذا الهاتف مقعد في هذه المجموعة بالفعل. المسموح تطبيق واحد لكل هاتف في المجموعة.</string>
     <string name="srv_seat_app_moved_refresh">انتقل هذا التطبيق إلى مجموعة أخرى. حدّث الصفحة ثم حاول مرة أخرى.</string>

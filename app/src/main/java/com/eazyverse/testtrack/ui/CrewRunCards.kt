@@ -15,14 +15,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.RefreshCw
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -87,21 +86,22 @@ internal fun OwnerToolsCard(
     }
 }
 
-/** One action of the card: its tile, its name over a quiet line (up to two), and what to tap or read at the end. */
+/** One action of a card: its tile, its name over a quiet line, neither ever cut, and what to tap or read at the end. */
 @Composable
-private fun ToolRow(
+internal fun ToolRow(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
     line: String,
     modifier: Modifier = Modifier,
+    tile: Dp = 36.dp,
     end: @Composable () -> Unit,
 ) {
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        IconTile(icon, 36.dp)
+        IconTile(icon, tile, glyph = tile / 2)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, style = TextStyles.SettingTitle, color = Tt.colors.text, maxLines = labelLines(1), overflow = TextOverflow.Ellipsis)
-            Text(line, style = TextStyles.RowLine, color = Tt.colors.text3, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, style = TextStyles.SettingTitle, color = Tt.colors.text)
+            Text(line, style = TextStyles.RowLine, color = Tt.colors.text3)
         }
         Spacer(Modifier.width(8.dp))
         end()

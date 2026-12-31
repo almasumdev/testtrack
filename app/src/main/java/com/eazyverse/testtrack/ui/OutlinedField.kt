@@ -33,12 +33,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
@@ -203,7 +204,7 @@ internal fun OutlinedField(
         } else {
             editingValue.copy(text = value, selection = TextRange(value.length), composition = null)
         }
-    Column(modifier.fillMaxWidth().then(if (enabled) Modifier else Modifier.alpha(DISABLED_ALPHA))) {
+    Column(modifier.fillMaxWidth().then(if (enabled) Modifier else Faded)) {
         BasicTextField(
             // A picker draws its value itself, cut short, so the field under it holds nothing.
             value = if (picker) TextFieldValue("") else displayedValue,
@@ -442,3 +443,10 @@ private val LatinKeys = setOf(KeyboardType.Email, KeyboardType.Uri, KeyboardType
 
 /** How faded a field is while it takes no typing, as the page's other controls are. */
 internal const val DISABLED_ALPHA = 0.45f
+
+/** Fades a field without `alpha`'s clip, which cuts the top off the label sitting on its line. */
+private val Faded =
+    Modifier.graphicsLayer {
+        alpha = DISABLED_ALPHA
+        compositingStrategy = CompositingStrategy.ModulateAlpha
+    }

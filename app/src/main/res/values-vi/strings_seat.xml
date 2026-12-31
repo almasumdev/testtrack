@@ -192,7 +192,7 @@
 
     <!-- Lobby tab (crews waiting to start). -->
     <string name="seat_lobby_signed_out_title">Đăng nhập để xem nhóm của bạn</string>
-    <string name="seat_lobby_signed_out_line">Nhóm bạn đã vào sẽ chờ ở đây đến khi đủ 15 app.</string>
+    <string name="seat_lobby_signed_out_line">Nhóm bạn đã vào sẽ chờ ở đây đến khi đủ 16 app.</string>
     <string name="seat_lobby_none_title">Không có nhóm nào đang chờ</string>
     <string name="seat_lobby_none_line">Góp app vào nhóm đang tuyển, nhóm sẽ chờ ở đây đến khi đủ người.</string>
     <string name="seat_lobby_again">Gửi app vào lại</string>
@@ -257,7 +257,10 @@
         <item quantity="other">[b]%1$d[/b] ngày</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="other">Tổng cộng mỗi tối bạn mở [b]%1$d[/b] app.</item>
+        <item quantity="other">[b]%1$d[/b] app mỗi tối</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="other">Cộng với nhóm đang chạy của bạn, tổng là %1$s.</item>
     </plurals>
 
     <!-- Picking an app: why it cannot take a seat. One short line under the app\'s name. -->
@@ -313,14 +316,6 @@
     </plurals>
 
     <!-- Take a seat page: the testers group. -->
-    <string name="seat_group_asking">Đang hỏi Play</string>
-    <string name="seat_group_again">Kiểm tra lại</string>
-    <string name="seat_group_verify">Xác minh trên Play</string>
-    <string name="seat_group_heading">Google Group tester</string>
-    <string name="seat_group_not_shown">Google Group chưa thấy app của bạn trên Play</string>
-    <string name="seat_group_move">Google Group tester mới chưa thấy app của bạn trên Play. Thêm group này bên cạnh group cũ, phát hành một bản, rồi nhấn Kiểm tra lại.</string>
-    <string name="seat_group_move_first">App này vẫn cần Google Group tester mới của chúng tôi. Thêm group này bên cạnh group cũ, phát hành một bản, rồi nhấn Kiểm tra lại.</string>
-    <string name="seat_group_how">Cách thêm</string>
     <string name="seat_group_copy_action">Sao chép địa chỉ Google Group tester</string>
     <string name="seat_group_address">Địa chỉ Google Group tester</string>
     <string name="seat_group_copy">Sao chép địa chỉ</string>
@@ -333,7 +328,7 @@
     <string name="seat_signin_question">App có cần đăng nhập không?</string>
     <string name="seat_signin_no">Không cần</string>
     <string name="seat_signin_yes">Cần đăng nhập</string>
-    <string name="seat_signin_why">Tài khoản test cho cả nhóm dùng, như mục Thông tin đăng nhập trong Play Console yêu cầu. 14 tester sẽ thấy, nên đừng dùng tài khoản của bạn.</string>
+    <string name="seat_signin_why">Tài khoản test cho cả nhóm dùng, như mục Thông tin đăng nhập trong Play Console yêu cầu. Cả nhóm sẽ thấy, nên đừng dùng tài khoản của bạn.</string>
     <string name="seat_signin_user_field">Tên đăng nhập, email hoặc SĐT</string>
     <string name="seat_signin_password">Mật khẩu</string>
     <string name="seat_signin_password_hint">Mật khẩu của tài khoản test</string>
@@ -342,6 +337,14 @@
     <string name="seat_signin_username">Tài khoản</string>
     <string name="seat_signin_copy_username">Sao chép tên đăng nhập</string>
     <string name="seat_signin_copy_password">Sao chép mật khẩu</string>
+    <string name="seat_signin_edit_title">Tài khoản test</string>
+    <string name="seat_signin_edit_seen">Tester sẽ thấy như sau</string>
+    <string name="seat_signin_edit_none">Không cần đăng nhập</string>
+    <string name="seat_signin_edit_change">Sửa</string>
+    <string name="seat_signin_edit_add">Thêm</string>
+    <string name="seat_signin_edit_old">Nội dung này quá dài để sửa ở đây. Nội dung bạn lưu sẽ thay thế nó.</string>
+    <string name="seat_signin_edit_saved">Đã lưu tài khoản test</string>
+    <string name="seat_signin_edit_unavailable">Hiện chưa đổi được tài khoản đăng nhập. Lát nữa thử lại nhé.</string>
 
     <!-- Error when Android gives no device identifier. -->
     <string name="seat_error_no_fingerprint">Máy này không cung cấp mã nhận dạng nên không vào nhóm được.</string>

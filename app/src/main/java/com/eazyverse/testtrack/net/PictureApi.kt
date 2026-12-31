@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.net
 
+import com.eazyverse.testtrack.R
 import kotlinx.serialization.Serializable
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
@@ -56,6 +57,15 @@ suspend fun Api.sendFeedback(
 
 /** The owner marks their app down tonight, so nobody owes it. */
 suspend fun Api.markDown(seatId: String): ApiSeat = post("/crews/seats/$seatId/down", emptyMap<String, String>())
+
+/**
+ * The owner changes the sign-in their crew uses, or takes it away with an empty [notes]. An older
+ * server has no such route, which is said as not possible right now.
+ */
+suspend fun Api.changeSignIn(
+    seatId: String,
+    notes: String,
+): ApiSeat = saidIfMissing(R.string.seat_signin_edit_unavailable) { put("/crews/seats/$seatId/notes", SeatNotesIn(notes)) }
 
 /** The owner of an app taken out of its run asks, once, to get it back. */
 suspend fun Api.appeal(

@@ -227,6 +227,9 @@ class FeedbackWatch(
         internal const val CHANNEL = "feedback"
         private const val HOUR = 3_600_000L
 
+        /** News for a tester at work: the request's text for testers (or the sign-in in it) changed. */
+        private val OPENS_REVIEW = setOf("sign_in", "ask_changed")
+
         /** How close to accepting itself a review has to be before its owner is warned. */
         private const val SOON = 12 * HOUR
 
@@ -280,7 +283,7 @@ class FeedbackWatch(
                 }
             }
             ensureChannel(context)
-            post(context, ref, title, body, quiet)
+            post(context, ref, title, body, quiet, page = event in OPENS_REVIEW)
         }
 
         /** The reading kept for the address [from] is this account's still under [to]. */
@@ -317,6 +320,8 @@ class FeedbackWatch(
             title: String,
             body: String,
             quiet: Boolean = false,
+            /** A tap opens the review itself, not only Circle. */
+            page: Boolean = false,
         ) {
             val id = (ref + title + body).hashCode()
             val open =
@@ -326,7 +331,12 @@ class FeedbackWatch(
                     Intent(context, MainActivity::class.java).apply {
                         flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
                         // Whatever it is about, even something this build no longer has, it lives on Circle.
-                        putExtra(TappedNote.EXTRA_OPEN_CIRCLE, true)
+                        if (page && ref.isNotEmpty()) {
+                            putExtra(TappedNote.EXTRA_NOTE_KIND, CHANNEL)
+                            putExtra(TappedNote.EXTRA_NOTE_REF, ref)
+                        } else {
+                            putExtra(TappedNote.EXTRA_OPEN_CIRCLE, true)
+                        }
                     },
                     PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
                 )

@@ -141,7 +141,7 @@
     <string name="sys_move_join_again">Gabung lagi</string>
     <string name="sys_move_later">Nanti</string>
     <string name="sys_move_hide">Jangan tampilkan lagi</string>
-    <string name="sys_move_open_app">Buka halaman</string>
+    <string name="sys_move_open_app">Buka %1$s</string>
     <string name="sys_move_done_title">Semua sudah siap</string>
     <string name="sys_move_done_line">Kamu siap untuk crew baru.</string>
     <string name="sys_move_done_app">Kamu dan %1$s siap untuk crew baru.</string>

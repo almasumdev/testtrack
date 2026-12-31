@@ -159,6 +159,12 @@
     <string name="srv_crew_already_answered">Ya respondiste eso.</string>
     <string name="srv_crew_answer_time_passed">Ya pasó el tiempo para responder.</string>
     <string name="srv_crew_update_owner_only">Solo el dueño de la app puede avisar al equipo de una actualización.</string>
+    <string name="srv_crew_sign_in_owner_only">Solo el dueño de la app puede cambiar su acceso de prueba.</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="one">Puedes cambiar el acceso de prueba %1$d vez al día. Intenta de nuevo mañana.</item>
+        <item quantity="many">Puedes cambiar el acceso de prueba %1$d veces al día. Intenta de nuevo mañana.</item>
+        <item quantity="other">Puedes cambiar el acceso de prueba %1$d veces al día. Intenta de nuevo mañana.</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">Esa app no está en la ronda.</string>
     <string name="srv_crew_run_over">La ronda de ese equipo ya terminó.</string>
     <string name="srv_crew_update_not_from_play">Primero instala la versión nueva desde Google Play en este teléfono. Una copia de Android Studio o de un archivo no cuenta.</string>

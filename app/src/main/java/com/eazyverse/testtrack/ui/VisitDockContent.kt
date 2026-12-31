@@ -483,7 +483,7 @@ private fun MinimiseButton(
 /** The labelled parts of an app's sign-in note, or the whole note when it has none. */
 fun signInParts(notes: String): List<SignInPart> {
     if (notes.isBlank()) return emptyList()
-    val read = readSignIn(notes) ?: return listOf(SignInPart(tr(R.string.sys_dock_sign_in), notes.trim()))
+    val read = readSignIn(notes) ?: return listOf(SignInPart(tr(R.string.sys_dock_sign_in), plainNote(notes)))
     return listOfNotNull(
         read.username.takeIf { it.isNotBlank() }?.let { SignInPart(tr(R.string.sys_dock_username), it) },
         read.password.takeIf { it.isNotBlank() }?.let { SignInPart(tr(R.string.sys_dock_password), it, secret = true) },

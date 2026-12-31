@@ -97,4 +97,10 @@
     <string name="common_reason_other">Lainnya</string>
     <string name="common_reason_with_note">%1$s: %2$s</string>
     <string name="common_reason_then">%1$s. %2$s</string>
+
+    <string name="common_edit_told">Tester kamu akan dapat notifikasi.</string>
+    <plurals name="common_edits_left">
+        <item quantity="other">Sisa %1$d kali ubah hari ini.</item>
+    </plurals>
+    <string name="common_edit_tomorrow">Edit lagi besok</string>
 </resources>

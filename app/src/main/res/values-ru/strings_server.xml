@@ -168,6 +168,13 @@
     <string name="srv_crew_already_answered">Вы уже ответили.</string>
     <string name="srv_crew_answer_time_passed">Время на ответ прошло.</string>
     <string name="srv_crew_update_owner_only">Сообщить команде об обновлении может только автор приложения.</string>
+    <string name="srv_crew_sign_in_owner_only">Изменить тестовый вход может только автор приложения.</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="one">Тестовый вход можно менять %1$d раз в день. Попробуйте завтра.</item>
+        <item quantity="few">Тестовый вход можно менять %1$d раза в день. Попробуйте завтра.</item>
+        <item quantity="many">Тестовый вход можно менять %1$d раз в день. Попробуйте завтра.</item>
+        <item quantity="other">Тестовый вход можно менять %1$d раза в день. Попробуйте завтра.</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">Этого приложения нет в круге.</string>
     <string name="srv_crew_run_over">Круг этой команды закончен.</string>
     <string name="srv_crew_update_not_from_play">Сначала установите новую версию из Google Play на этот телефон. Копия из Android Studio или из файла не считается.</string>

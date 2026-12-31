@@ -94,3 +94,12 @@ ui/AccountChangePage.kt | Dark | a preview's name, only the IDE shows it
 ui/AccountChangePage.kt | Text 1.5 | a preview's name, only the IDE shows it
 ui/AccountChangePage.kt | Sam Taylor | sample data of a preview
 data/AuthRepo.kt | That account is not signed in here | an exception's words; the sheet says what to do
+ui/CrewSignInEdit.kt | Pocket Budget | made-up data for the Android Studio previews
+ui/CrewSignInEdit.kt | Sign-in, 360dp | a preview's name, only the IDE shows it
+ui/CrewSignInEdit.kt | Sign-in, font 1.5 | a preview's name, only the IDE shows it
+ui/CrewSignInEdit.kt | Sign-in, dark | a preview's name, only the IDE shows it
+ui/RequestNote.kt | Pocket Budget | made-up data for the Android Studio previews
+ui/RequestNote.kt | Sign in as test@example.com / budget-demo | made-up data for the Android Studio previews
+ui/RequestNote.kt | For testers, 360dp | a preview's name, only the IDE shows it
+ui/RequestNote.kt | For testers, font 1.5, none left | a preview's name, only the IDE shows it
+ui/RequestNote.kt | For testers, dark | a preview's name, only the IDE shows it

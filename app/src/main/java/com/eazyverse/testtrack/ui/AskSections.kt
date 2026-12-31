@@ -48,7 +48,7 @@ internal fun AskAvailability(
     tr(R.string.circle_ask_where_live),
     tr(R.string.circle_ask_where_closed),
     isLive,
-    onChange,
+    onChange = onChange,
 )
 
 /** A question with two answers side by side, the one chosen filled. True is the first answer. */
@@ -58,6 +58,7 @@ internal fun TwoChoice(
     first: String,
     second: String,
     firstChosen: Boolean,
+    enabled: Boolean = true,
     onChange: (Boolean) -> Unit,
 ) {
     Text(
@@ -75,6 +76,7 @@ internal fun TwoChoice(
                     .weight(1f)
                     .choiceTile(
                         selected,
+                        enabled = enabled,
                         shape = RoundedCornerShape(10.dp),
                         fill = Color.Transparent,
                         line = Tt.colors.glassBorderStrong,
@@ -85,7 +87,7 @@ internal fun TwoChoice(
                     .padding(horizontal = 8.dp, vertical = 12.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(label, style = MaterialTheme.typography.labelLarge, color = if (selected) Tt.colors.tileInk else Tt.colors.text2)
+                Text(label, style = MaterialTheme.typography.labelLarge, color = if (selected) Tt.colors.text else Tt.colors.text2)
             }
         }
     }

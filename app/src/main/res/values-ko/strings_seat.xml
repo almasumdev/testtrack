@@ -169,7 +169,7 @@
 
     <!-- Lobby tab. -->
     <string name="seat_lobby_signed_out_title">로그인하고 내 크루 보기</string>
-    <string name="seat_lobby_signed_out_line">참여한 크루는 앱 15개가 모두 모일 때까지 여기서 대기해요.</string>
+    <string name="seat_lobby_signed_out_line">참여한 크루는 앱 16개가 모두 모일 때까지 여기서 대기해요.</string>
     <string name="seat_lobby_none_title">대기 중인 크루 없음</string>
     <string name="seat_lobby_none_line">모집 중인 크루에 앱을 올리면 다 찰 때까지 여기서 대기해요.</string>
     <string name="seat_lobby_again">앱 다시 올리기</string>
@@ -232,7 +232,10 @@
         <item quantity="other">[b]%1$d[/b]일</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="other">참여하면 하루에 앱 [b]%1$d[/b]개를 열게 돼요.</item>
+        <item quantity="other">하루에 앱 [b]%1$d[/b]개</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="other">진행 중인 크루까지 더하면 %1$s를 열게 돼요.</item>
     </plurals>
     <string name="seat_block_live">Play에 출시된 앱이라 올릴 수 없어요</string>
     <string name="seat_block_waits">%1$s에서 대기 중</string>
@@ -279,14 +282,6 @@
     </plurals>
 
     <!-- Take a seat page: the testers group. -->
-    <string name="seat_group_asking">Play 확인 중</string>
-    <string name="seat_group_again">다시 확인</string>
-    <string name="seat_group_verify">Play에서 확인</string>
-    <string name="seat_group_heading">테스터 그룹</string>
-    <string name="seat_group_not_shown">Play에서 아직 그룹에 내 앱이 안 보여요</string>
-    <string name="seat_group_move">Play에서 아직 새 테스터 그룹에 내 앱이 안 보여요. 기존 그룹은 그대로 두고 새 그룹을 추가해 버전을 출시한 뒤 \'다시 확인\'을 눌러 주세요.</string>
-    <string name="seat_group_move_first">이 앱에는 아직 새 테스터 그룹이 필요해요. 기존 그룹은 그대로 두고 새 그룹을 추가해 버전을 출시한 뒤 \'다시 확인\'을 눌러 주세요.</string>
-    <string name="seat_group_how">추가 방법</string>
     <string name="seat_group_copy_action">테스터 그룹 주소 복사</string>
     <string name="seat_group_address">테스터 그룹 주소</string>
     <string name="seat_group_copy">주소 복사</string>
@@ -297,7 +292,7 @@
     <string name="seat_signin_question">로그인이 필요한 앱인가요?</string>
     <string name="seat_signin_no">로그인 없음</string>
     <string name="seat_signin_yes">로그인 필요</string>
-    <string name="seat_signin_why">크루가 쓸 테스트 계정이에요. Play Console의 \'로그인 세부정보\'에 적는 것과 같아요. 테스터 14명이 보게 되니 본인 계정은 절대 적지 마세요.</string>
+    <string name="seat_signin_why">크루가 쓸 테스트 계정이에요. Play Console의 \'로그인 세부정보\'에 적는 것과 같아요. 크루원 모두가 보게 되니 본인 계정은 절대 적지 마세요.</string>
     <string name="seat_signin_user_field">아이디, 이메일 또는 전화번호</string>
     <string name="seat_signin_password">비밀번호</string>
     <string name="seat_signin_password_hint">테스트 계정의 비밀번호</string>
@@ -306,5 +301,13 @@
     <string name="seat_signin_username">아이디</string>
     <string name="seat_signin_copy_username">아이디 복사</string>
     <string name="seat_signin_copy_password">비밀번호 복사</string>
+    <string name="seat_signin_edit_title">테스트 로그인 정보</string>
+    <string name="seat_signin_edit_seen">테스터에게 보이는 내용</string>
+    <string name="seat_signin_edit_none">로그인이 필요 없어요</string>
+    <string name="seat_signin_edit_change">수정</string>
+    <string name="seat_signin_edit_add">추가</string>
+    <string name="seat_signin_edit_old">너무 길어서 여기서는 수정할 수 없어요. 저장하면 새 내용으로 바뀌어요.</string>
+    <string name="seat_signin_edit_saved">테스트 로그인 정보를 저장했어요</string>
+    <string name="seat_signin_edit_unavailable">지금은 로그인 정보를 바꿀 수 없어요. 나중에 다시 시도해 주세요.</string>
     <string name="seat_error_no_fingerprint">이 휴대전화는 기기 식별이 안 돼서 크루에 참여할 수 없어요.</string>
 </resources>

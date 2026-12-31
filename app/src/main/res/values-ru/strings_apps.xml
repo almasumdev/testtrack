@@ -112,7 +112,7 @@
     <string name="apps_verify_live_body">Google Play не ответил, когда вы добавляли приложение. Мы продолжаем спрашивать, а ещё можно проверить сейчас.</string>
     <string name="apps_verify_closed_body">Добавьте этот адрес в список тестировщиков закрытого канала и нажмите «Проверить сейчас».</string>
     <string name="apps_verify_move_title">Добавьте нашу новую группу тестировщиков</string>
-    <string name="apps_verify_move_body">У TestTrack новая группа тестировщиков. Добавьте её в закрытый канал рядом со старой и нажмите «Проверить сейчас».</string>
+    <string name="apps_verify_move_body">Добавьте её в закрытый канал рядом со старой, выпустите версию и нажмите «Проверить сейчас».</string>
     <string name="apps_verify_other_title">Другие способы проверки</string>
     <string name="apps_verify_other_body">Проверка также засчитывается, когда двое из команды установят приложение или вы примете отзыв.</string>
     <string name="apps_verify_now">Проверить сейчас</string>

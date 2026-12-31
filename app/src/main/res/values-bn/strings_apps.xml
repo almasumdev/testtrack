@@ -105,7 +105,7 @@
     <string name="apps_verify_live_body">যোগ করার সময় Google Play সাড়া দেয়নি। আমরা চেষ্টা করে যাচ্ছি, আপনিও এখনই চেক করতে পারেন।</string>
     <string name="apps_verify_closed_body">আপনার closed track-এর টেস্টার লিস্টে এই ঠিকানা যোগ করে \"এখনই ভেরিফাই\"-তে ট্যাপ করুন।</string>
     <string name="apps_verify_move_title">আমাদের নতুন টেস্টার গ্রুপ যোগ করুন</string>
-    <string name="apps_verify_move_body">TestTrack-এর নতুন টেস্টার গ্রুপ হয়েছে। আপনার closed track-এ পুরনোটার পাশে এটাও যোগ করে \"এখনই ভেরিফাই\"-তে ট্যাপ করুন।</string>
+    <string name="apps_verify_move_body">আপনার closed track-এ পুরনোটার পাশে এটাও যোগ করে একটা রিলিজ রোলআউট করুন, তারপর \"এখনই ভেরিফাই\"-এ ট্যাপ করুন।</string>
     <string name="apps_verify_other_title">আর যেভাবে ভেরিফাই হয়</string>
     <string name="apps_verify_other_body">Crew-এর দুজন মেম্বার ইনস্টল করলে, বা আপনি একটা রিভিউ approve করলেও ভেরিফাই হয়।</string>
     <string name="apps_verify_now">এখনই ভেরিফাই</string>

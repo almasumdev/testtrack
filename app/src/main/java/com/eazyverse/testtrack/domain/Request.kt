@@ -46,6 +46,10 @@ data class Request(
     val refunded: Int? = null,
     /** The testers group its app is shared with. */
     val testerGroup: String = FIRST_GROUP,
+    /** Its text for testers: what to look at, and often how to sign in. Never logged. */
+    val ask: String = "",
+    /** How often [ask] can still be changed today; null when not known. */
+    val askChangesLeft: Int? = null,
 ) {
     /** The developer can tap Fixed: it is paused, or testers have told them it will not install. */
     val canFix: Boolean get() = !closed && (unlisted || openReports > 0)

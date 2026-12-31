@@ -373,6 +373,7 @@ fun MainShell(
                                         onBlocked = onOpenBlocked,
                                         onChangeAccount = onChangeAccount,
                                         onInvites = onOpenInvites,
+                                        crews = crews,
                                     )
                                 }
                             }

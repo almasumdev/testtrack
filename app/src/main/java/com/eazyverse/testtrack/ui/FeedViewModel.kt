@@ -155,7 +155,7 @@ class FeedViewModel : ViewModel() {
 
     /** This account's own requests for feedback, with what each has had. */
     var requests by mutableStateOf<List<Request>>(emptyList())
-        private set
+        internal set
 
     /** Where the next page of posts starts, or null when there is none. */
     private var cursor: String? = null

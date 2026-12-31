@@ -41,6 +41,7 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.SpotState
+import com.eazyverse.testtrack.viewmodel.StripList
 import com.eazyverse.testtrack.viewmodel.VolunteerSpot
 
 /*
@@ -88,7 +89,7 @@ internal fun LazyListScope.volunteerSpots(section: VolunteerSection) {
         LoadSwap(spots == null && !section.failed) { waiting ->
             Column(Modifier.padding(horizontal = Gutter), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 when {
-                    waiting -> repeat(2) { VolunteerSpotRowLoading() }
+                    waiting -> repeat(2) { VolunteerSpotRowLoading(knownStrip(StripList.VOLUNTEER, it, CrewRules.NIGHTLY)) }
                     spots == null -> SpotsFailed(section.loading, section.onRetry)
                     spots.isEmpty() -> NoSpotsCard()
                     else -> spots.forEach { spot -> key(spot.crewId) { VolunteerSpotRow(spot, section.onVolunteer, section.onOpen) } }
@@ -205,14 +206,14 @@ private fun SpotsFailed(
 }
 
 @Composable
-private fun VolunteerSpotRowLoading() {
+private fun VolunteerSpotRowLoading(apps: Int) {
     CrewCard(padding = PaddingValues(16.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Skeleton(width = 78.dp, height = 23.dp)
             Skeleton(width = 70.dp, height = 17.dp)
         }
         Spacer(Modifier.height(14.dp))
-        CrewRunAppIconsLoading()
+        CrewRunAppIconsLoading(apps)
         Spacer(Modifier.height(12.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Skeleton(width = 64.dp, height = 24.dp, corner = 12.dp)

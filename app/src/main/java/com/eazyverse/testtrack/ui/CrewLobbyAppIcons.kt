@@ -29,8 +29,8 @@ internal data class CrewLobbyPlace(
 
 /** Counts remain the server's; artwork fills only known live seats, with the reader first in its group. */
 internal fun crewLobbyPlaces(crew: Crew): List<CrewLobbyPlace> {
-    val confirmed = crew.filled.coerceIn(0, CrewRules.SEATS)
-    val taken = crew.taken.coerceIn(confirmed, CrewRules.SEATS)
+    val confirmed = crew.filled.coerceIn(0, crew.size)
+    val taken = crew.taken.coerceIn(confirmed, crew.size)
 
     fun members(state: SeatState) =
         crew.seats
@@ -41,13 +41,13 @@ internal fun crewLobbyPlaces(crew: Crew): List<CrewLobbyPlace> {
     val checking = members(SeatState.CHECKING)
     return List(confirmed) { CrewLobbyPlace(SeatState.CONFIRMED, accepted.getOrNull(it)) } +
         List(taken - confirmed) { CrewLobbyPlace(SeatState.CHECKING, checking.getOrNull(it)) } +
-        List(CrewRules.SEATS - taken) { CrewLobbyPlace(null) }
+        List(crew.size - taken) { CrewLobbyPlace(null) }
 }
 
 /** Plain accepted app icons; only seats still being checked retain an attention cue. */
 @Composable
 internal fun CrewLobbyAppIcons(crew: Crew) {
-    val places = remember(crew.filled, crew.taken, crew.seats) { crewLobbyPlaces(crew) }
+    val places = remember(crew.size, crew.filled, crew.taken, crew.seats) { crewLobbyPlaces(crew) }
     val accepted = places.count { it.state == SeatState.CONFIRMED }
     val checking = places.count { it.state == SeatState.CHECKING }
     val mine = places.any { it.seat?.mine == true }
@@ -56,10 +56,10 @@ internal fun CrewLobbyAppIcons(crew: Crew) {
             R.string.lobby_icons_summary,
             trn(R.plurals.lobby_icons_confirmed, accepted),
             trn(R.plurals.lobby_icons_checking, checking),
-            trn(R.plurals.lobby_icons_open, CrewRules.SEATS - accepted - checking),
+            trn(R.plurals.lobby_icons_open, crew.size - accepted - checking),
         )
     val said = if (mine) tr(R.string.common_join_sentences, counts, tr(R.string.lobby_icons_your_dot)) else counts
-    CrewAppIconStrip(CrewRules.SEATS, said) { side ->
+    CrewAppIconStrip(crew.size, said) { side ->
         places.forEachIndexed { index, place ->
             key(place.seat?.id ?: "place-$index") {
                 val shape = RoundedCornerShape(side * 0.3f)
@@ -87,7 +87,7 @@ internal fun CrewLobbyAppIcons(crew: Crew) {
                         Box(
                             Modifier
                                 .align(Alignment.BottomEnd)
-                                .size((side * 0.3f).coerceAtMost(6.dp))
+                                .size(6.dp)
                                 .clip(CircleShape)
                                 .background(Tt.colors.accentInk)
                                 .border(1.dp, Tt.colors.bg, CircleShape),

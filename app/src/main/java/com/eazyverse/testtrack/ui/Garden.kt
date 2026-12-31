@@ -268,11 +268,12 @@ fun Modifier.choiceTile(
     onClick: () -> Unit,
 ): Modifier =
     this
+        // First, so the ground and the line fade with what is on them.
+        .then(if (enabled) Modifier else Modifier.alpha(DISABLED_ALPHA))
         .clip(shape)
         .background(if (selected) chosenFill else fill)
         .border(1.dp, if (selected) chosenLine else line, shape)
         .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
-        .then(if (enabled) Modifier else Modifier.alpha(DISABLED_ALPHA))
 
 /**
  * One answer of a few side by side, drawn on [choiceTile]: an 18dp icon, the [name] and a quiet

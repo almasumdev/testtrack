@@ -1,5 +1,8 @@
 package com.eazyverse.testtrack.net
 
+import androidx.annotation.StringRes
+import com.eazyverse.testtrack.domain.tr
+
 /**
  * Something the API refused, with the reason it gave.
  *
@@ -23,4 +26,18 @@ class ApiError(
 
     /** The session is gone or was never valid. The one case worth handling everywhere. */
     val isAuth: Boolean get() = status == 401 || code == "unauthenticated" || code == AccountGone.CODE
+
+    /** An older server without this route: a 404 or 405 with no code of ours, which reads as "unknown". */
+    val isMissingRoute: Boolean get() = code == "unknown" && status in setOf(404, 405)
 }
+
+/** Runs [call]; an older server without its route is said in the words of [line] rather than its own. */
+internal suspend fun <T> saidIfMissing(
+    @StringRes line: Int,
+    call: suspend () -> T,
+): T =
+    try {
+        call()
+    } catch (e: ApiError) {
+        throw if (e.isMissingRoute) ApiError(e.status, e.code, tr(line)) else e
+    }

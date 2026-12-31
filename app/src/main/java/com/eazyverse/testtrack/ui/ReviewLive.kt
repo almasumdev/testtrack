@@ -17,6 +17,7 @@ internal fun ReviewViewModel.reloadReview() {
         return
     }
     val asked = keeps
+    viewModelScope.launch { refreshPost() }
     viewModelScope.launch {
         val fresh = fetchReview(id) ?: return@launch
         // Something was done to it while this was asking (a send, a give up): what that answered

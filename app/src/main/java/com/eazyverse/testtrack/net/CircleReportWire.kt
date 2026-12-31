@@ -47,6 +47,10 @@ data class ApiMyPost(
     @SerialName("closed_at") val closedAt: String? = null,
     /** The tix that came back when it closed; null while open, or from an older server. */
     val refunded: Int? = null,
+    /** Its text for testers. */
+    val ask: String = "",
+    /** How often [ask] can still be changed today; null from an older server. */
+    @SerialName("note_changes_left") val noteChangesLeft: Int? = null,
 )
 
 @Serializable

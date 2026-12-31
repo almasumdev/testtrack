@@ -156,6 +156,10 @@
     <string name="srv_crew_already_answered">すでに回答済みです。</string>
     <string name="srv_crew_answer_time_passed">回答期限が過ぎました。</string>
     <string name="srv_crew_update_owner_only">更新をクルーに知らせられるのは、アプリの開発者だけです。</string>
+    <string name="srv_crew_sign_in_owner_only">テスト用ログイン情報を変更できるのは、アプリの開発者だけです。</string>
+    <plurals name="srv_crew_sign_in_day_limit">
+        <item quantity="other">テスト用ログイン情報を変更できるのは1日%1$d回までです。明日もう一度お試しください。</item>
+    </plurals>
     <string name="srv_crew_app_not_in_run">このアプリはテストに参加していません。</string>
     <string name="srv_crew_run_over">このクルーのテスト期間は終了しました。</string>
     <string name="srv_crew_update_not_from_play">先にこの端末でGoogle Playから新しいバージョンをインストールしてください。Android Studioやファイルから入れたものは対象外です。</string>

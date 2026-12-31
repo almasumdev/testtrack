@@ -339,6 +339,8 @@ internal fun YourAppCard(
     action: (@Composable () -> Unit)? = null,
     chipIcon: ImageVector? = null,
     chipDescription: String? = null,
+    /** False where [SeatSignInCard] is under it with the same sign-in. */
+    showSignIn: Boolean = true,
 ) {
     CrewCard(
         padding =
@@ -362,7 +364,7 @@ internal fun YourAppCard(
             Spacer(Modifier.width(10.dp))
             StatusChip(chip, tone, chipIcon, description = chipDescription)
         }
-        if (seat.notes.isNotBlank()) {
+        if (showSignIn && seat.notes.isNotBlank()) {
             Spacer(Modifier.height(12.dp))
             TintBox { SignInDetails(seat.notes) }
         }

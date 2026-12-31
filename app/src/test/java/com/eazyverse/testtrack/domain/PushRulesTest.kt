@@ -68,8 +68,12 @@ class PushRulesTest {
     fun a_tap_leads_to_what_the_note_is_about() {
         assertEquals(TapTarget.CrewTab("crew81"), tapTarget("crew", "crew81"))
         assertEquals(TapTarget.CrewTab(), tapTarget("crew", ""))
+        assertEquals(TapTarget.CrewTab("crew81", "seat4"), tapTarget("crew", "crew81", "seat4"))
+        assertEquals(TapTarget.CrewTab("crew81"), tapTarget("crew", "crew81", ""))
         assertEquals(TapTarget.CrewTab(), tapTarget("private", "test7"))
         assertEquals(TapTarget.Invites, tapTarget("invite", "x"))
+        assertEquals(TapTarget.Review("review9"), tapTarget("feedback", "review9"))
+        assertNull(tapTarget("feedback", ""))
         assertNull(tapTarget("admin", "x"))
         assertNull(tapTarget(null, null))
     }

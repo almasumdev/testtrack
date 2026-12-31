@@ -123,4 +123,13 @@
     <string name="common_reason_with_note">%1$s: %2$s</string>
     <!-- A reason, then the next one or the writer\'s own words. -->
     <string name="common_reason_then">%1$s. %2$s</string>
+
+    <!-- In the sheet where an app's owner changes what testers were given (the test sign-in, the note for testers). -->
+    <string name="common_edit_told">Your testers get a notification.</string>
+    <plurals name="common_edits_left">
+        <item quantity="one">%1$d change left today.</item>
+        <item quantity="other">%1$d changes left today.</item>
+    </plurals>
+    <!-- On the card that opens the sheet, after the last change of the day. About 30 characters, no full stop. -->
+    <string name="common_edit_tomorrow">Edit again tomorrow</string>
 </resources>

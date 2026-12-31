@@ -196,11 +196,12 @@ internal fun StepRow(
 /**
  * The same step with more to say: how it stands at the end of its line ([state], dropping under the
  * title when the two do not fit), a quiet line under it ([sub]), and anything else it needs under
- * that ([content]). The title and the lines wrap, so it holds at any font size.
+ * that ([content]). The title and the lines wrap, so it holds at any font size. A step on its own has
+ * no [number], and shows a mark only once it is done.
  */
 @Composable
 internal fun StepRow(
-    number: Int,
+    number: Int?,
     title: String,
     now: Boolean,
     state: StepState,
@@ -213,8 +214,10 @@ internal fun StepRow(
     // The dot sits on the middle of the title's first line, which grows with the text.
     val line = with(LocalDensity.current) { DetailedNowStyle.lineHeight.toDp() }
     Row(Modifier.fillMaxWidth()) {
-        Box(Modifier.heightIn(min = line), contentAlignment = Alignment.Center) { StepDot(number, current, done) }
-        Spacer(Modifier.width(12.dp))
+        if (number != null || done) {
+            Box(Modifier.heightIn(min = line), contentAlignment = Alignment.Center) { StepDot(number ?: 1, current, done) }
+            Spacer(Modifier.width(12.dp))
+        }
         Column(Modifier.weight(1f)) {
             FlowRow(
                 Modifier.fillMaxWidth(),
@@ -239,7 +242,7 @@ internal fun StepRow(
 /** How a step with a state stands. */
 internal enum class StepState { TODO, CHECKING, DONE }
 
-/** The state's words: amber on the step to do now, green once done, quiet on one still to come. */
+/** The state's words: amber on the step to do now, green once done, none on one still to come. */
 @Composable
 internal fun StepStateLabel(
     state: StepState,
@@ -254,7 +257,7 @@ internal fun StepStateLabel(
                 Text(tr(R.string.sys_group_button_checking), style = StepStateStyle, color = t.text4)
             }
         StepState.DONE -> Text(tr(R.string.sys_move_done), style = StepStateStyle, color = t.ok)
-        StepState.TODO -> Text(tr(R.string.sys_move_todo), style = StepStateStyle, color = if (now) t.warn else t.text4)
+        StepState.TODO -> if (now) Text(tr(R.string.sys_move_todo), style = StepStateStyle, color = t.warn)
     }
 }
 
@@ -273,7 +276,7 @@ private fun StepDot(
                 when {
                     done -> Modifier.background(t.okBg, CircleShape)
                     current -> Modifier.background(t.accent, CircleShape)
-                    else -> Modifier.border(1.5.dp, t.cardLine, CircleShape)
+                    else -> Modifier.border(1.dp, t.text4, CircleShape)
                 },
             ),
         contentAlignment = Alignment.Center,

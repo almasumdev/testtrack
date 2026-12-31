@@ -1,8 +1,11 @@
 package com.eazyverse.testtrack.ui
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
@@ -26,6 +29,7 @@ internal fun AppCrewBlock(
     onOpenCrew: (String) -> Unit,
     onOpenChat: (String) -> Unit,
     onPutIn: () -> Unit,
+    onEditSignIn: (CrewSeat) -> Unit = {},
 ) {
     val context = LocalContext.current
     val seat = app.crew
@@ -81,6 +85,7 @@ internal fun AppCrewBlock(
     }
     // Not crew.mine: an owner can hold two seats in one crew, and this page is one app's.
     crew?.seats?.firstOrNull { it.mine && it.packageName == app.pkg }?.let {
+        if (canEditSignIn(crew, it)) SeatSignInCard(it, Modifier.padding(top = 8.dp)) { onEditSignIn(it) }
         SeatReports(it, tr(R.string.apps_crew_reports_footer), title = true)
     }
 }

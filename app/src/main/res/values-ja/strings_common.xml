@@ -93,4 +93,10 @@
     <string name="common_reason_other">その他</string>
     <string name="common_reason_with_note">%1$s：%2$s</string>
     <string name="common_reason_then">%1$s。%2$s</string>
+
+    <string name="common_edit_told">テスターに通知が届きます。</string>
+    <plurals name="common_edits_left">
+        <item quantity="other">今日はあと%1$d回変更できます。</item>
+    </plurals>
+    <string name="common_edit_tomorrow">明日また編集できます</string>
 </resources>
