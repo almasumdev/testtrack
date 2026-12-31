@@ -27,13 +27,20 @@
     <string name="account_next_from">يمكنك التغيير مرة أخرى بدءًا من %1$s.</string>
     <string name="account_keep_old">احتفظ بحساب Google القديم على هذا الهاتف وفي مجموعة Google حتى تنتهي مجموعاتك.</string>
     <string name="account_closes_empty">يوجد حساب TestTrack فارغ باسم %1$s. سنغلقه، ولن نضيف رصيده من tix إلى رصيدك.</string>
-    <string name="account_shared">هل يستخدم شخص آخر حسابك القديم؟ [b]راسل الدعم[/b] بدلًا من ذلك، لأنه يستطيع التراجع عن هذا التغيير لمدة 14 يومًا.</string>
+    <plurals name="account_shared">
+        <item quantity="zero">هل يستخدم شخص آخر حسابك القديم؟ يمكنه التراجع عن هذا التغيير لمدة %1$d يوم. [b]راسل الدعم[/b] بدلًا من ذلك.</item>
+        <item quantity="one">هل يستخدم شخص آخر حسابك القديم؟ يمكنه التراجع عن هذا التغيير لمدة %1$d يوم. [b]راسل الدعم[/b] بدلًا من ذلك.</item>
+        <item quantity="two">هل يستخدم شخص آخر حسابك القديم؟ يمكنه التراجع عن هذا التغيير لمدة %1$d يوم. [b]راسل الدعم[/b] بدلًا من ذلك.</item>
+        <item quantity="few">هل يستخدم شخص آخر حسابك القديم؟ يمكنه التراجع عن هذا التغيير لمدة %1$d أيام. [b]راسل الدعم[/b] بدلًا من ذلك.</item>
+        <item quantity="many">هل يستخدم شخص آخر حسابك القديم؟ يمكنه التراجع عن هذا التغيير لمدة %1$d يومًا. [b]راسل الدعم[/b] بدلًا من ذلك.</item>
+        <item quantity="other">هل يستخدم شخص آخر حسابك القديم؟ يمكنه التراجع عن هذا التغيير لمدة %1$d يوم. [b]راسل الدعم[/b] بدلًا من ذلك.</item>
+    </plurals>
 
     <!-- While it changes, and after. -->
     <string name="account_working_hint">أبقِ TestTrack مفتوحًا. يستغرق هذا بضع ثوانٍ.</string>
     <string name="account_working">جارٍ تغيير حساب Google</string>
     <string name="account_done_title">تم تغيير حساب Google</string>
-    <string name="account_undo_how">للتراجع عن التغيير، سجّل الدخول بحساب Google القديم في موعد أقصاه %1$s.</string>
+    <string name="account_undo_how">يمكنك التراجع عن التغيير حتى %1$s من تبويب «حسابي».</string>
     <string name="account_yours">حسابك على Google</string>
     <string name="account_need_group">لم ينضم هذا الحساب إلى مجموعة Google بعد. تحتاج إلى ذلك لحجز مقعد في مجموعة جديدة.</string>
     <string name="account_join_group">الانضمام إلى مجموعة Google</string>
@@ -50,7 +57,6 @@
     <string name="account_note_offline">لا يوجد اتصال بالإنترنت. تحقق من Wi-Fi أو بيانات الجوال، ثم حاول مرة أخرى.</string>
     <string name="account_note_failed">لم يتغيّر حسابك على Google. حاول مرة أخرى بعد قليل.</string>
     <string name="account_note_no_answer">لم يصلنا رد، وربما تغيّر حسابك على Google بالفعل. حاول مرة أخرى للتحقق.</string>
-    <string name="account_note_no_answer_confirm">ربما تغيّر حسابك على Google بالفعل. أكّده للتحقق.</string>
 
     <!-- It can't be changed now, or not at all. -->
     <string name="account_soon_title">غيّرت حسابك على Google مؤخرًا</string>
@@ -61,6 +67,10 @@
     <string name="account_fixed_team">حسابات فريق TestTrack يغيّرها المشرف العام.</string>
     <string name="account_support">مراسلة الدعم</string>
 
+    <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->
+    <string name="account_mail_now">حسابي على Google: %1$s</string>
+    <string name="account_mail_new">حساب Google الجديد:</string>
+
     <!-- The sheet for somebody whose Google account was changed. account_moved_to takes an email, partly hidden. -->
     <string name="account_moved_title">تم تغيير حساب Google هذا</string>
     <string name="account_moved_line">يمكنك التراجع عن التغيير حتى %1$s. وعندها يُسجَّل خروجك من هواتفك الأخرى.</string>
@@ -69,6 +79,7 @@
     <string name="account_moved_to">تغيّر إلى %1$s</string>
     <string name="account_moved_back">التراجع عن التغيير</string>
     <string name="account_moved_another">استخدام حساب Google آخر</string>
+    <string name="account_sign_in_with">تسجيل الدخول بحساب %1$s</string>
     <string name="account_moved_busy">جارٍ التراجع عن التغيير</string>
     <string name="account_moved_slow">استغرق الأمر وقتًا طويلًا. حاول مرة أخرى.</string>
     <string name="account_moved_failed">لم يتم التراجع عن التغيير. حاول مرة أخرى بعد قليل.</string>
@@ -76,9 +87,15 @@
     <string name="account_back_title">تم التراجع عن التغيير</string>
     <string name="account_back_line">تم تسجيل دخولك، وكل شيء ما زال في مكانه.</string>
 
+    <!-- The sheet for the account a change went to, once it was changed back. %1$s is the old address, partly hidden. -->
+    <string name="account_undone_title">تم التراجع عن تغيير هذا الحساب</string>
+    <string name="account_undone_line">سجّل الدخول بحساب %1$s.</string>
+    <string name="account_undone_plain">سجّل الدخول بحساب Google السابق.</string>
+
     <!-- On the You page while the last change can be changed back, then the sheet it opens on a phone still signed in. -->
     <string name="account_notice">تغيّر حساب Google في %1$s. لم تكن أنت؟</string>
     <string name="account_undo">التراجع عن التغيير</string>
     <string name="account_undo_title">اختر حساب Google القديم</string>
     <string name="account_undo_line">يمكنك التراجع عن التغيير حتى %1$s. وعندها يُسجَّل خروجك من هواتفك الأخرى.</string>
+    <string name="account_over_title">انتهت مهلة التراجع عن التغيير</string>
 </resources>

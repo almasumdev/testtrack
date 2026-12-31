@@ -20,6 +20,7 @@
     <string name="srv_account_not_found">Esa cuenta no existe.</string>
     <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
     <string name="srv_account_moved">Ahora se entra a esta cuenta de TestTrack con %1$s. Usa esa cuenta de Google o escribe a soporte.</string>
+    <string name="srv_account_moved_update">Ahora se entra a esta cuenta de TestTrack con %1$s. Actualiza TestTrack en Google Play para volver a la anterior.</string>
     <string name="srv_account_change_off">Por ahora no se puede cambiar la cuenta de Google.</string>
     <string name="srv_account_change_fresh">Pasó demasiado tiempo. Confirma tu cuenta de Google otra vez.</string>
     <string name="srv_account_change_wrong">Esa no es la cuenta de Google que usa esta cuenta de TestTrack.</string>

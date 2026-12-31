@@ -55,7 +55,8 @@ internal fun movedTitle(ui: MovedUi): String =
     tr(
         when {
             ui is MovedUi.ChangedBack -> R.string.account_back_title
-            ui.unnamed -> R.string.account_undo_title
+            ui is MovedUi.Undone -> R.string.account_undone_title
+            ui.unnamed -> if (ui is MovedUi.Over) R.string.account_over_title else R.string.account_undo_title
             else -> R.string.account_moved_title
         },
     )
@@ -67,7 +68,7 @@ private val MovedUi.unnamed: Boolean get() = account.email.isEmpty()
 internal fun MovedLead(ui: MovedUi) {
     val t = Tt.colors
     when (ui) {
-        is MovedUi.CanChangeBack -> IconTile(Lucide.ArrowLeftRight)
+        is MovedUi.CanChangeBack, is MovedUi.Undone -> IconTile(Lucide.ArrowLeftRight)
         is MovedUi.Over -> IconTile(Lucide.Hourglass, tone = Tone.WARN, ground = t.warnBg)
         is MovedUi.ChangedBack -> IconTile(Lucide.Check, tone = Tone.OK, ground = t.okBg)
     }
@@ -95,8 +96,26 @@ internal fun MovedBody(
         is MovedUi.CanChangeBack -> ChangeBack(ui, actions)
         is MovedUi.Over -> {
             Spacer(Modifier.height(20.dp))
-            Primary(tr(R.string.account_support), onClick = actions.onSupport)
-            AccountLink(tr(R.string.account_moved_another), onClick = actions.onAnother)
+            when {
+                ui.signInWith.isNotEmpty() -> {
+                    Primary(signInWith(ui.signInWith), onClick = actions.onAnother)
+                    AccountLink(tr(R.string.account_support), onClick = actions.onSupport)
+                }
+                // Still signed in here, so no other account is offered.
+                ui.unnamed -> {
+                    Primary(tr(R.string.account_support), onClick = actions.onSupport)
+                    AccountLink(tr(R.string.sys_ok), onClick = actions.onOk)
+                }
+                else -> {
+                    Primary(tr(R.string.account_support), onClick = actions.onSupport)
+                    AccountLink(tr(R.string.account_moved_another), onClick = actions.onAnother)
+                }
+            }
+        }
+        is MovedUi.Undone -> {
+            Spacer(Modifier.height(20.dp))
+            Primary(tr(R.string.account_moved_another), onClick = actions.onAnother)
+            AccountLink(tr(R.string.account_support), onClick = actions.onSupport)
         }
         is MovedUi.ChangedBack -> {
             Spacer(Modifier.height(20.dp))
@@ -117,6 +136,20 @@ private fun ChangeBack(
         Spacer(Modifier.height(12.dp))
         AccountNoteBox(note, movedNote(note, ui.unnamed))
         Spacer(Modifier.height(14.dp))
+    }
+    val limited = note is AccountNote.Limited
+    if (ui.signInWith.isNotEmpty() && (limited || note == null) && !ui.busy) {
+        // It was changed on this phone and only the answer was lost, so going on is the likely wish.
+        Primary(signInWith(ui.signInWith), onClick = actions.onAnother)
+        if (limited) AccountLink(tr(R.string.account_support), onClick = actions.onSupport)
+        if (!limited) AccountLink(tr(R.string.account_moved_back), onClick = actions.onChangeBack)
+        return
+    }
+    if (limited) {
+        // Nothing more to try today.
+        Primary(tr(R.string.sys_ok), onClick = actions.onOk)
+        AccountLink(tr(R.string.account_support), onClick = actions.onSupport)
+        return
     }
     val add = note == AccountNote.NoGoogleAccount
     // Another account was picked, or none: the button is still what it was.
@@ -155,16 +188,21 @@ private fun movedLine(ui: MovedUi): String =
             tr(if (ui.unnamed) R.string.account_undo_line else R.string.account_moved_line, dayAndYear(ui.undoUntil))
         is MovedUi.Over ->
             ui.undoUntil?.let { tr(R.string.account_moved_over, dayAndYear(it)) } ?: tr(R.string.account_moved_over_undated)
+        is MovedUi.Undone ->
+            if (ui.backTo.isBlank()) tr(R.string.account_undone_plain) else tr(R.string.account_undone_line, ui.backTo.isolated())
         is MovedUi.ChangedBack -> tr(R.string.account_back_line)
     }
 
 /** The line under the address: where it went, unless the server did not say. */
 private fun movedUnder(ui: MovedUi): String =
     when (ui) {
-        is MovedUi.CanChangeBack -> changedTo(ui.movedTo)
-        is MovedUi.Over -> changedTo(ui.movedTo)
+        is MovedUi.CanChangeBack -> changedTo(ui.signInWith.ifEmpty { ui.movedTo })
+        is MovedUi.Over -> changedTo(ui.signInWith.ifEmpty { ui.movedTo })
+        is MovedUi.Undone -> ""
         is MovedUi.ChangedBack -> tr(R.string.account_yours)
     }
+
+private fun signInWith(address: String) = tr(R.string.account_sign_in_with, address.isolated())
 
 private fun changedTo(address: String) = if (address.isBlank()) "" else tr(R.string.account_moved_to, address.isolated())
 

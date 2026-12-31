@@ -119,9 +119,11 @@ object PushRepo {
         runCatching { withTimeoutOrNull(4_000) { Api.dropPushToken(token) } }
     }
 
-    /** This phone's push token, or empty where Google will not give one in time. */
-    suspend fun token(): String =
-        withTimeoutOrNull(4_000) { runCatching { await(FirebaseMessaging.getInstance().token) }.getOrNull() }.orEmpty()
+    /** This phone's push token, asked for twice, or empty where Google will not give one in time. */
+    suspend fun token(): String = askToken() ?: askToken().orEmpty()
+
+    private suspend fun askToken(): String? =
+        withTimeoutOrNull(4_000) { runCatching { await(FirebaseMessaging.getInstance().token) }.getOrNull() }
 
     // ---- leaving the old version's push --------------------------------------------------
 

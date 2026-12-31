@@ -22,6 +22,7 @@
     <string name="srv_account_not_found">Không tìm thấy tài khoản này.</string>
     <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
     <string name="srv_account_moved">Tài khoản TestTrack này giờ đăng nhập bằng %1$s. Hãy dùng tài khoản Google đó hoặc nhắn cho bộ phận hỗ trợ.</string>
+    <string name="srv_account_moved_update">Tài khoản TestTrack này giờ đăng nhập bằng %1$s. Cập nhật TestTrack từ Google Play để đổi lại.</string>
     <string name="srv_account_change_off">Hiện chưa đổi được tài khoản Google.</string>
     <string name="srv_account_change_fresh">Lâu quá rồi. Hãy xác nhận lại tài khoản Google của bạn.</string>
     <string name="srv_account_change_wrong">Đó không phải tài khoản Google mà tài khoản TestTrack này đang dùng.</string>

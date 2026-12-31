@@ -49,6 +49,9 @@ class AuthViewModel : ViewModel() {
      */
     val moved: MovedUi? get() = MovedAccount.ui
 
+    /** For the mail to support: the account the sheet is about, or the one signed in here. */
+    val address: String get() = moved?.account?.email?.ifEmpty { null } ?: Session.email.orEmpty()
+
     fun changeBack(activity: Activity) = MovedAccount.changeBack(activity)
 
     /** The chooser again; the changed account is not signed in if picked. */

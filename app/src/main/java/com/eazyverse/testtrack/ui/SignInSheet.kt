@@ -16,6 +16,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -126,6 +128,9 @@ fun SignInSheet(
         topLine = Tt.colors.sheetLine,
         handleGap = 16.dp,
         headerGap = 12.dp,
+        // Whole at once: half open, a small phone with big text would hide the button.
+        skipHalf = true,
+        fitMax = 0.92f,
         titleLiveRegion = true,
         dismissible = ui !is SignInUi.Working && (moved as? MovedUi.CanChangeBack)?.busy != true,
     ) { close ->
@@ -158,7 +163,7 @@ fun SignInSheet(
                     onChangeBack = { vm.changeBack(activity) },
                     onAddAccount = { addGoogleAccount(context) },
                     onAnother = { vm.useAnotherAccount(activity) },
-                    onSupport = { writeAboutAccount(context) },
+                    onSupport = { writeAboutAccount(context, vm.address) },
                     onOk = { close {} },
                 ),
         )
@@ -248,6 +253,8 @@ internal fun SignInSheetBody(
     Column(
         Modifier
             .fillMaxWidth()
+            // Sideways, or with very big text, it is taller than the screen.
+            .verticalScroll(rememberScrollState())
             .padding(bottom = 20.dp),
     ) {
         /*

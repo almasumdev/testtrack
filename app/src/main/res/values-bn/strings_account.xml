@@ -27,13 +27,16 @@
     <string name="account_next_from">আবার বদলাতে পারবেন %1$s থেকে।</string>
     <string name="account_keep_old">আপনার crew শেষ না হওয়া পর্যন্ত পুরোনো Google অ্যাকাউন্ট এই ফোনে আর টেস্টার গ্রুপে রাখুন।</string>
     <string name="account_closes_empty">%1$s দিয়ে একটা খালি TestTrack অ্যাকাউন্ট আছে। সেটা বন্ধ হয়ে যাবে, আর তার tix যোগ হবে না।</string>
-    <string name="account_shared">পুরোনো অ্যাকাউন্ট কি অন্য কারও হাতে? তাহলে [b]সাপোর্টে লিখুন[/b], কারণ ওই অ্যাকাউন্ট দিয়ে 14 দিন পর্যন্ত এটা আগের মতো করে ফেলা যায়।</string>
+    <plurals name="account_shared">
+        <item quantity="one">পুরোনো অ্যাকাউন্ট কি অন্য কারও হাতে? তিনি %1$d দিন পর্যন্ত এটা আগের মতো করে ফেলতে পারবেন। তার বদলে [b]সাপোর্টে লিখুন[/b]।</item>
+        <item quantity="other">পুরোনো অ্যাকাউন্ট কি অন্য কারও হাতে? তিনি %1$d দিন পর্যন্ত এটা আগের মতো করে ফেলতে পারবেন। তার বদলে [b]সাপোর্টে লিখুন[/b]।</item>
+    </plurals>
 
     <!-- While it changes, and after. -->
     <string name="account_working_hint">TestTrack খোলা রাখুন। কয়েক সেকেন্ড লাগবে।</string>
     <string name="account_working">Google অ্যাকাউন্ট বদলানো হচ্ছে</string>
     <string name="account_done_title">Google অ্যাকাউন্ট বদলানো হয়েছে</string>
-    <string name="account_undo_how">আগেরটায় ফিরতে চাইলে %1$s-এর মধ্যে পুরোনো Google অ্যাকাউন্ট দিয়ে সাইন-ইন করুন।</string>
+    <string name="account_undo_how">%1$s পর্যন্ত \"আপনি\" ট্যাব থেকে আগেরটায় ফিরতে পারবেন।</string>
     <string name="account_yours">আপনার Google অ্যাকাউন্ট</string>
     <string name="account_need_group">এই Google অ্যাকাউন্ট এখনো টেস্টার গ্রুপে নেই। নতুন crew-তে ঢুকতে এটা লাগবে।</string>
     <string name="account_join_group">টেস্টার গ্রুপে জয়েন করুন</string>
@@ -50,7 +53,6 @@
     <string name="account_note_offline">ইন্টারনেট কানেকশন নেই। Wi-Fi বা মোবাইল ডাটা চেক করে আবার চেষ্টা করুন।</string>
     <string name="account_note_failed">আপনার Google অ্যাকাউন্ট বদলায়নি। একটু পরে আবার চেষ্টা করুন।</string>
     <string name="account_note_no_answer">কোনো উত্তর আসেনি, তাই Google অ্যাকাউন্ট হয়তো বদলে গেছে। আবার চেষ্টা করলে জানা যাবে।</string>
-    <string name="account_note_no_answer_confirm">আপনার Google অ্যাকাউন্ট হয়তো বদলে গেছে। কনফার্ম করলে জানা যাবে।</string>
 
     <!-- It can't be changed now, or not at all. -->
     <string name="account_soon_title">কিছুদিন আগেই Google অ্যাকাউন্ট বদলেছেন</string>
@@ -61,6 +63,10 @@
     <string name="account_fixed_team">TestTrack টিমের অ্যাকাউন্ট সুপার অ্যাডমিন বদলে দেন।</string>
     <string name="account_support">সাপোর্টে লিখুন</string>
 
+    <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->
+    <string name="account_mail_now">আমার Google অ্যাকাউন্ট: %1$s</string>
+    <string name="account_mail_new">নতুন Google অ্যাকাউন্ট:</string>
+
     <!-- The sheet for somebody whose Google account was changed. account_moved_to takes an email, partly hidden. -->
     <string name="account_moved_title">এই Google অ্যাকাউন্ট বদলানো হয়েছে</string>
     <string name="account_moved_line">%1$s পর্যন্ত এটায় ফিরতে পারবেন। ফিরলে আপনার অন্য ফোনগুলো সাইন-আউট হয়ে যাবে।</string>
@@ -69,6 +75,7 @@
     <string name="account_moved_to">এখন %1$s</string>
     <string name="account_moved_back">এটায় ফিরে যান</string>
     <string name="account_moved_another">অন্য Google অ্যাকাউন্ট ব্যবহার করুন</string>
+    <string name="account_sign_in_with">%1$s দিয়ে সাইন-ইন করুন</string>
     <string name="account_moved_busy">ফেরত আনা হচ্ছে</string>
     <string name="account_moved_slow">অনেক সময় লেগে গেছে। আবার চেষ্টা করুন।</string>
     <string name="account_moved_failed">এটায় ফেরা যায়নি। একটু পরে আবার চেষ্টা করুন।</string>
@@ -76,9 +83,15 @@
     <string name="account_back_title">আগের অ্যাকাউন্টে ফিরেছেন</string>
     <string name="account_back_line">সাইন-ইন হয়েছে, সবকিছু আগের মতোই আছে।</string>
 
+    <!-- The sheet for the account a change went to, once it was changed back. %1$s is the old address, partly hidden. -->
+    <string name="account_undone_title">এই অ্যাকাউন্ট আগেরটায় ফেরানো হয়েছে</string>
+    <string name="account_undone_line">%1$s দিয়ে সাইন-ইন করুন।</string>
+    <string name="account_undone_plain">আগের Google অ্যাকাউন্ট দিয়ে সাইন-ইন করুন।</string>
+
     <!-- On the You page while the last change can be changed back, then the sheet it opens on a phone still signed in. -->
     <string name="account_notice">%1$s তারিখে Google অ্যাকাউন্ট বদলানো হয়েছে। আপনি করেননি?</string>
     <string name="account_undo">আগেরটায় ফিরুন</string>
     <string name="account_undo_title">পুরোনো Google অ্যাকাউন্ট বেছে নিন</string>
     <string name="account_undo_line">%1$s পর্যন্ত আগেরটায় ফিরতে পারবেন। ফিরলে আপনার অন্য ফোনগুলো সাইন-আউট হয়ে যাবে।</string>
+    <string name="account_over_title">আগেরটায় ফেরার সময় শেষ</string>
 </resources>

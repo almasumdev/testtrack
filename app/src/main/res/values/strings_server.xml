@@ -24,6 +24,7 @@
     <string name="srv_account_not_found">No such account.</string>
     <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
     <string name="srv_account_moved">This TestTrack account now signs in with %1$s. Use that Google account, or write to support.</string>
+    <string name="srv_account_moved_update">This TestTrack account now signs in with %1$s. Update TestTrack from Google Play to change it back.</string>
     <string name="srv_account_change_off">Changing the Google account is not available right now.</string>
     <string name="srv_account_change_fresh">That took too long. Confirm your Google account again.</string>
     <string name="srv_account_change_wrong">That is not the Google account this TestTrack account uses.</string>

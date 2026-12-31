@@ -19,6 +19,7 @@
     <string name="srv_account_not_found">এমন কোনো অ্যাকাউন্ট নেই।</string>
     <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
     <string name="srv_account_moved">এই TestTrack অ্যাকাউন্টে এখন %1$s দিয়ে সাইন-ইন করতে হয়। সেই Google অ্যাকাউন্ট ব্যবহার করুন, অথবা সাপোর্টে লিখুন।</string>
+    <string name="srv_account_moved_update">এই TestTrack অ্যাকাউন্টে এখন %1$s দিয়ে সাইন-ইন করতে হয়। আগেরটায় ফিরতে Google Play থেকে TestTrack আপডেট করুন।</string>
     <string name="srv_account_change_off">এখন Google অ্যাকাউন্ট বদলানো যাচ্ছে না।</string>
     <string name="srv_account_change_fresh">অনেক সময় লেগে গেছে। আপনার Google অ্যাকাউন্ট আবার কনফার্ম করুন।</string>
     <string name="srv_account_change_wrong">এই TestTrack অ্যাকাউন্টে এই Google অ্যাকাউন্ট ব্যবহার হয় না।</string>

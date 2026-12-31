@@ -475,6 +475,8 @@ data class ApiProfile(
     @SerialName("next_at") val accountNextAt: String? = null,
     /** The last change can still be undone, from the old Google account, until then. */
     @SerialName("undo_until") val accountUndoUntil: String? = null,
+    /** When that change was made. */
+    @SerialName("account_changed_at") val accountChangedAt: String? = null,
     /** Why this account's Google sign-in cannot be changed (super_admin, banned); null when it can. */
     @SerialName("fixed") val accountFixed: String? = null,
 )

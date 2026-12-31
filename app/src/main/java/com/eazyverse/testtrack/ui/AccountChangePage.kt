@@ -24,6 +24,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.Calendar
 import com.composables.icons.lucide.Check
@@ -44,6 +45,8 @@ import com.eazyverse.testtrack.viewmodel.AccountChangeViewModel
 import com.eazyverse.testtrack.viewmodel.AccountFace
 import com.eazyverse.testtrack.viewmodel.AccountNote
 import com.eazyverse.testtrack.viewmodel.ChangeFacts
+import com.eazyverse.testtrack.viewmodel.MovedAccount
+import com.eazyverse.testtrack.viewmodel.MovedUi
 import mkit.ui.SectionHeading as KitHeading
 
 /** Everything the page can do. */
@@ -54,6 +57,8 @@ internal class AccountChangeActions(
     val onCannotUse: () -> Unit = {},
     val onJoinGroup: (List<String>) -> Unit = {},
     val onSupport: () -> Unit = {},
+    /** "Change it back", with until when it can be. */
+    val onUndo: (Long) -> Unit = {},
     /** Later, OK and the X on the last page. */
     val onLeave: () -> Unit = {},
 )
@@ -74,6 +79,13 @@ fun AccountChangeScreen(
     val activity = context.findActivity()
     val membership = rememberMembership()
     LaunchedEffect(vm) { vm.start(context) }
+    LifecycleStartEffect(vm) {
+        vm.shown(context)
+        onStopOrDispose { vm.hidden() }
+    }
+    // Signed out by the change, or changed back in the sheet: this page is about neither any more.
+    val over = vm.ui == AccountChangeUi.SignedOut || MovedAccount.ui is MovedUi.ChangedBack
+    LaunchedEffect(over) { if (over) onLeave() }
     val askLock = rememberPhoneLock { vm.lockAnswered(activity, it) }
 
     // "I can't use this Google account": what it leads to is the same page as an account that can't be
@@ -92,7 +104,8 @@ fun AccountChangeScreen(
                 onAddAccount = { addGoogleAccount(context) },
                 onCannotUse = { cannot = true },
                 onJoinGroup = { membership.startJoin(it) },
-                onSupport = { writeAboutAccount(context) },
+                onSupport = { writeAboutAccount(context, vm.address) },
+                onUndo = MovedAccount::ask,
                 onLeave = onLeave,
             ),
     )
@@ -117,16 +130,15 @@ internal fun AccountChangeBody(
         },
     ) { bar ->
         when (ui) {
-            null -> Unit
+            null, AccountChangeUi.SignedOut -> Unit
             is AccountChangeUi.Done -> {
                 val join = ui.needsGroup
-                FootedPage(bar, link = join, top = { DoneTop(ui) }, foot = { DoneFoot(ui, join, actions) })
+                FootedPage(bar, top = { DoneTop(ui) }, foot = { DoneFoot(ui, join, actions) })
             }
-            is AccountChangeUi.TooSoon -> FootedPage(bar, link = false, top = { TooSoonTop(ui) }, foot = {})
+            is AccountChangeUi.TooSoon -> FootedPage(bar, top = { TooSoonTop(ui) }, foot = { TooSoonFoot(ui, actions) })
             is AccountChangeUi.NotPossible ->
                 FootedPage(
                     bar,
-                    link = false,
                     top = {
                         AccountOutcome(
                             Prop.Lock,
@@ -134,11 +146,14 @@ internal fun AccountChangeBody(
                             listOf(AnnotatedString(tr(if (ui.team) R.string.account_fixed_team else R.string.account_fixed_line))),
                         )
                     },
-                    foot = { Primary(tr(R.string.account_support), onClick = actions.onSupport) },
+                    foot = {
+                        Primary(tr(R.string.account_support), onClick = actions.onSupport)
+                        AccountLinkRoom()
+                    },
                 )
             else -> {
                 val step = stepOf(ui)
-                FootedPage(bar, link = step.link != null, top = { StepTop(step, actions.onSupport) }, foot = { StepFoot(step, actions) })
+                FootedPage(bar, top = { StepTop(step, actions.onSupport) }, foot = { StepFoot(step, actions) })
             }
         }
     }
@@ -156,6 +171,7 @@ private enum class StepButton(
     CHANGE(R.string.account_change_title),
     AGAIN(R.string.common_try_again),
     ADD(R.string.sys_signin_add_account),
+    OK(R.string.sys_ok),
     CHECKING(R.string.account_checking, busy = true),
     CHANGING(R.string.account_working, busy = true),
 }
@@ -196,7 +212,7 @@ private fun stepOf(ui: AccountChangeUi): AccountStep =
             AccountStep(
                 ui.from,
                 ui.to,
-                if (ui.note == null) StepButton.CHANGE else StepButton.AGAIN,
+                button(ui.note, busy = false, StepButton.CHANGE),
                 SlotMark.OK,
                 SlotMark.OK,
                 ui.facts,
@@ -212,7 +228,8 @@ private fun stepOf(ui: AccountChangeUi): AccountStep =
                 ui.facts,
                 hint = tr(R.string.account_working_hint),
             )
-        is AccountChangeUi.Done, is AccountChangeUi.TooSoon, is AccountChangeUi.NotPossible -> error("not a step")
+        is AccountChangeUi.Done, is AccountChangeUi.TooSoon, is AccountChangeUi.NotPossible, AccountChangeUi.SignedOut ->
+            error("not a step")
     }
 
 private fun confirm(
@@ -249,7 +266,8 @@ private fun choose(
     // Ticked only once it is checked.
     toMark = SlotMark.WARN.takeIf { note == AccountNote.AlreadyUsed },
     note = note,
-    hint = tr(R.string.account_choose_hint),
+    // Nothing about finding an account under one that was found.
+    hint = if (to == null) tr(R.string.account_choose_hint) else null,
     link = StepLink.AGAIN.takeIf { note == AccountNote.NoGoogleAccount },
 )
 
@@ -261,7 +279,9 @@ private fun button(
     when {
         busy -> StepButton.CHECKING
         note == AccountNote.NoGoogleAccount -> StepButton.ADD
-        note == AccountNote.Offline || note is AccountNote.Failed -> StepButton.AGAIN
+        // Nothing more to try today.
+        note is AccountNote.Limited -> StepButton.OK
+        note == AccountNote.Offline || note is AccountNote.Failed || note == AccountNote.NoAnswer -> StepButton.AGAIN
         else -> usual
     }
 
@@ -294,7 +314,7 @@ private fun WhatChanges(
     Column(Modifier.fillMaxWidth().padding(top = 18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (facts.crewsRunning > 0) AccountNoteBox(Lucide.Users, Tone.WARN, tr(R.string.account_keep_old))
         if (facts.closesEmpty) AccountNoteBox(Lucide.Info, Tone.WARN, tr(R.string.account_closes_empty, to.email.isolated()))
-        SharedAccountNote(enabled = !changing, onSupport)
+        SharedAccountNote(facts.undoDays, enabled = !changing, onSupport)
     }
 }
 
@@ -304,9 +324,7 @@ private fun StepFoot(
     actions: AccountChangeActions,
 ) {
     if (step.note != null) {
-        // On the first step the button is not "Try again", so it says what to press.
-        val confirming = step.button == StepButton.CONFIRM && step.note == AccountNote.NoAnswer
-        AccountNoteBox(step.note, if (confirming) tr(R.string.account_note_no_answer_confirm) else noteWords(step.note))
+        AccountNoteBox(step.note, noteWords(step.note))
         Spacer(Modifier.height(14.dp))
     } else if (step.hint != null) {
         Text(step.hint, Modifier.fillMaxWidth(), style = AccountWords, color = Tt.colors.text2, textAlign = TextAlign.Center)
@@ -318,9 +336,16 @@ private fun StepFoot(
         busy = step.button.busy,
         busyKeepsFill = true,
         mark = if (add) rememberVectorPainter(Lucide.UserPlus) else null,
-        onClick = if (add) actions.onAddAccount else actions.onNext,
+        onClick =
+            when (step.button) {
+                StepButton.ADD -> actions.onAddAccount
+                StepButton.OK -> actions.onLeave
+                else -> actions.onNext
+            },
     )
-    if (step.link != null) {
+    if (step.link == null) {
+        AccountLinkRoom()
+    } else {
         val again = step.link == StepLink.AGAIN
         AccountLink(tr(step.link.label), enabled = !step.button.busy, onClick = if (again) actions.onNext else actions.onCannotUse)
     }
@@ -344,6 +369,7 @@ private fun DoneFoot(
 ) {
     if (!join) {
         Primary(tr(R.string.sys_ok), onClick = actions.onLeave)
+        AccountLinkRoom()
         return
     }
     AccountNoteBox(Lucide.Users, Tone.WARN, tr(R.string.account_need_group))
@@ -358,6 +384,21 @@ private fun TooSoonTop(ui: AccountChangeUi.TooSoon) {
         ui.nextAt?.let { strong(R.string.account_soon_from, dayAndYear(it)) }
             ?: AnnotatedString(tr(R.string.account_soon_later))
     AccountOutcome(Prop.Clock, tr(R.string.account_soon_title), listOfNotNull(next, ui.undoUntil?.let(::undoHow)))
+}
+
+/** Changed back from here while it can be; after that there is only having read it. */
+@Composable
+private fun TooSoonFoot(
+    ui: AccountChangeUi.TooSoon,
+    actions: AccountChangeActions,
+) {
+    val until = ui.undoUntil
+    if (until == null) {
+        Primary(tr(R.string.sys_ok), onClick = actions.onLeave)
+    } else {
+        Primary(tr(R.string.account_undo), onClick = { actions.onUndo(until) })
+    }
+    AccountLinkRoom()
 }
 
 private fun undoHow(until: Long) = AnnotatedString(tr(R.string.account_undo_how, dayAndYear(until)))

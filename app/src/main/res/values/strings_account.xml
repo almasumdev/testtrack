@@ -27,13 +27,16 @@
     <string name="account_next_from">You can change again from %1$s.</string>
     <string name="account_keep_old">Keep your old Google account on this phone and in the testers group until your crews finish.</string>
     <string name="account_closes_empty">%1$s has an empty TestTrack account. It will be closed, and its tix are not added.</string>
-    <string name="account_shared">Someone else has your old account? [b]Write to support[/b] instead, because it can undo this for 14 days.</string>
+    <plurals name="account_shared">
+        <item quantity="one">Someone else has your old account? They can undo this for %1$d day. [b]Write to support[/b] instead.</item>
+        <item quantity="other">Someone else has your old account? They can undo this for %1$d days. [b]Write to support[/b] instead.</item>
+    </plurals>
 
     <!-- While it changes, and after. -->
     <string name="account_working_hint">Keep TestTrack open. This takes a few seconds.</string>
     <string name="account_working">Changing Google account</string>
     <string name="account_done_title">Google account changed</string>
-    <string name="account_undo_how">To change back, sign in with your old Google account by %1$s.</string>
+    <string name="account_undo_how">You can change it back until %1$s on the You tab.</string>
     <string name="account_yours">Your Google account</string>
     <string name="account_need_group">This Google account isn\'t in the testers group yet. You need it for new crews.</string>
     <string name="account_join_group">Join the testers group</string>
@@ -50,7 +53,6 @@
     <string name="account_note_offline">No internet connection. Check your Wi-Fi or mobile data, then try again.</string>
     <string name="account_note_failed">Your Google account wasn\'t changed. Try again in a moment.</string>
     <string name="account_note_no_answer">We got no answer, so your Google account may already be changed. Try again to check.</string>
-    <string name="account_note_no_answer_confirm">Your Google account may already be changed. Confirm it to check.</string>
 
     <!-- It can't be changed now, or not at all. -->
     <string name="account_soon_title">You changed your Google account recently</string>
@@ -61,6 +63,10 @@
     <string name="account_fixed_team">Team accounts are changed by a super admin.</string>
     <string name="account_support">Write to support</string>
 
+    <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->
+    <string name="account_mail_now">My Google account: %1$s</string>
+    <string name="account_mail_new">New Google account:</string>
+
     <!-- The sheet for somebody whose Google account was changed. account_moved_to takes an email, partly hidden. -->
     <string name="account_moved_title">This Google account was changed</string>
     <string name="account_moved_line">You can change it back until %1$s. Changing back signs out your other phones.</string>
@@ -69,6 +75,7 @@
     <string name="account_moved_to">Changed to %1$s</string>
     <string name="account_moved_back">Change it back</string>
     <string name="account_moved_another">Use another Google account</string>
+    <string name="account_sign_in_with">Sign in with %1$s</string>
     <string name="account_moved_busy">Changing back</string>
     <string name="account_moved_slow">That took too long. Try again.</string>
     <string name="account_moved_failed">It wasn\'t changed back. Try again in a moment.</string>
@@ -76,9 +83,15 @@
     <string name="account_back_title">Changed back</string>
     <string name="account_back_line">You\'re signed in, and everything is still here.</string>
 
+    <!-- The sheet for the account a change went to, once it was changed back. %1$s is the old address, partly hidden. -->
+    <string name="account_undone_title">This account was changed back</string>
+    <string name="account_undone_line">Sign in with %1$s.</string>
+    <string name="account_undone_plain">Sign in with your earlier Google account.</string>
+
     <!-- On the You page while the last change can be changed back, then the sheet it opens on a phone still signed in. -->
     <string name="account_notice">Google account changed on %1$s. Not you?</string>
     <string name="account_undo">Change it back</string>
     <string name="account_undo_title">Choose your old Google account</string>
     <string name="account_undo_line">You can change it back until %1$s. Changing back signs out your other phones.</string>
+    <string name="account_over_title">It\'s too late to change it back</string>
 </resources>

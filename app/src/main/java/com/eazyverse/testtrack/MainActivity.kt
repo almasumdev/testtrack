@@ -171,7 +171,10 @@ class MainActivity : ComponentActivity() {
                         val membership: MembershipViewModel = viewModel()
                         var wasSignedIn by remember { mutableStateOf(Session.signedIn) }
                         // A change of Google account that the last process left unfinished.
-                        LaunchedEffect(Unit) { AccountSwitch.settle(applicationContext) }
+                        LaunchedEffect(Unit) {
+                            AccountSwitch.settle(applicationContext)
+                            AccountSwitch.followGoogle(applicationContext)
+                        }
                         // Keyed on the address: a change of Google account swaps it while signed in.
                         LaunchedEffect(Session.email) {
                             // First, so pictures waiting under an earlier address are this one's.

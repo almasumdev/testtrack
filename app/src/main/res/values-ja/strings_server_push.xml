@@ -365,9 +365,9 @@
     <!-- ===== The Google account was changed, or changed back. ===== -->
     <string name="srv_push_signin_changed_title">Googleアカウントが変更されました</string>
     <string name="srv_push_signin_changed_body">この端末からログアウトしました。心当たりがない場合は、元のGoogleアカウントでログインして元に戻してください。</string>
+    <string name="srv_push_signin_moved_body">運営が変更しました。この端末からログアウトしました。心当たりがない場合は、サポートにご連絡ください。</string>
     <string name="srv_push_signin_undone_title">Googleアカウントが元に戻りました</string>
     <string name="srv_push_signin_undone_body">この端末からログアウトしました。以前のアカウントでログインしてください。</string>
     <string name="srv_push_staff_signin_title">運営メンバーのGoogleアカウントが変更されました</string>
-    <string name="srv_push_staff_signin_body">%1$sさんがログインに使うGoogleアカウントを変更しました。</string>
-    <string name="srv_push_staff_signin_undone_body">%1$sさんがGoogleアカウントを元に戻しました。</string>
+    <string name="srv_push_staff_signin_moved_body">運営が%1$sさんのログインに使うGoogleアカウントを変更しました。</string>
 </resources>

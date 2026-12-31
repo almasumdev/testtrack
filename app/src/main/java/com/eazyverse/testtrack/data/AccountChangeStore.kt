@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.data
 
 import android.content.Context
 import androidx.core.content.edit
+import com.eazyverse.testtrack.domain.sameEmail
 
 /**
  * That a change of Google account was on its way, which must outlive the process. Addresses only,
@@ -36,6 +37,19 @@ object AccountChangeStore {
             prefs.getString(FROM, null) ?: return null,
             prefs.getString(TO, null) ?: return null,
         )
+    }
+
+    /**
+     * The new address of the pending change when it was made away from [email], whose sign-in was just
+     * refused as changed: that is the answer, so nothing is pending after.
+     */
+    fun answered(
+        context: Context,
+        email: String?,
+    ): String? {
+        val pending = pending(context)?.takeIf { sameEmail(it.from, email) } ?: return null
+        end(context)
+        return pending.to
     }
 
     /** How the change ended is known. */

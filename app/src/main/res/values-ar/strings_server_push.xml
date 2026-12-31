@@ -545,9 +545,9 @@
     <!-- ===== The Google account was changed, or changed back. ===== -->
     <string name="srv_push_signin_changed_title">تم تغيير حسابك على Google</string>
     <string name="srv_push_signin_changed_body">سُجّل خروجك من هذا الهاتف. لم تكن أنت؟ سجّل الدخول بحساب Google القديم للتراجع عن التغيير.</string>
+    <string name="srv_push_signin_moved_body">غيّره فريق TestTrack. سُجّل خروجك من هذا الهاتف. لم تطلب ذلك؟ راسل الدعم.</string>
     <string name="srv_push_signin_undone_title">تم التراجع عن تغيير حساب Google</string>
     <string name="srv_push_signin_undone_body">سُجّل خروجك من هذا الهاتف. سجّل الدخول بحسابك السابق.</string>
     <string name="srv_push_staff_signin_title">تغيّر حساب Google لعضو في فريق TestTrack</string>
-    <string name="srv_push_staff_signin_body">غيّر %1$s حساب Google المستخدم لتسجيل الدخول.</string>
-    <string name="srv_push_staff_signin_undone_body">تراجع %1$s عن تغيير حساب Google.</string>
+    <string name="srv_push_staff_signin_moved_body">غيّر فريق TestTrack حساب Google الذي يسجّل به %1$s الدخول.</string>
 </resources>

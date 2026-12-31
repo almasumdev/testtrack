@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.data
 
 import android.content.Context
 import com.eazyverse.testtrack.net.ApiReview
+import com.eazyverse.testtrack.net.ApiSession
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
@@ -13,7 +14,8 @@ import kotlinx.serialization.json.Json
  * offline is behind at worst, never ahead of the truth. Everything that changes a review still
  * goes to the server first and is saved here only from its answer.
  *
- * Keyed by account and post, so a second account on the phone never opens on the first one's.
+ * Keyed by our own account id and post, so a second account on the phone never opens on the first
+ * one's, and a change of Google account keeps them.
  */
 object ReviewKeep {
     private const val PREFS = "review_keep"
@@ -23,7 +25,7 @@ object ReviewKeep {
         context: Context,
         postId: String,
     ): ApiReview? {
-        val raw = prefs(context).getString(key(postId), null) ?: return null
+        val raw = prefs(context).getString(key(postId), null) ?: underGoogle(context, postId) ?: return null
         return runCatching { json.decodeFromString<ApiReview>(raw) }.getOrNull()
     }
 
@@ -36,7 +38,23 @@ object ReviewKeep {
     /** Signing out: the next account starts clean. */
     fun clear(context: Context) = prefs(context).edit().clear().apply()
 
-    private fun key(postId: String) = "${AuthRepo.uid.orEmpty()}:$postId"
+    private fun key(postId: String) = "${ApiSession.userId.orEmpty()}:$postId"
+
+    /** One kept by an older build, under Google's id, moved to its new key as it is read. */
+    private fun underGoogle(
+        context: Context,
+        postId: String,
+    ): String? {
+        val uid = AuthRepo.uid ?: return null
+        val old = "$uid:$postId"
+        val raw = prefs(context).getString(old, null) ?: return null
+        prefs(context)
+            .edit()
+            .remove(old)
+            .putString(key(postId), raw)
+            .apply()
+        return raw
+    }
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 }

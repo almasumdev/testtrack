@@ -27,13 +27,18 @@
     <string name="account_next_from">Сменить ещё раз можно с %1$s.</string>
     <string name="account_keep_old">Не удаляйте прежний аккаунт Google с этого телефона и из группы тестировщиков, пока ваши команды не закончат.</string>
     <string name="account_closes_empty">У %1$s есть пустой аккаунт TestTrack. Он будет закрыт, а его tix не добавятся к вашим.</string>
-    <string name="account_shared">Прежним аккаунтом пользуется кто-то ещё? Лучше [b]напишите в поддержку[/b]: с него 14 дней можно отменить эту смену.</string>
+    <plurals name="account_shared">
+        <item quantity="one">Прежним аккаунтом пользуется кто-то ещё? С него можно отменить эту смену в течение %1$d дня. Лучше [b]напишите в поддержку[/b].</item>
+        <item quantity="few">Прежним аккаунтом пользуется кто-то ещё? С него можно отменить эту смену в течение %1$d дней. Лучше [b]напишите в поддержку[/b].</item>
+        <item quantity="many">Прежним аккаунтом пользуется кто-то ещё? С него можно отменить эту смену в течение %1$d дней. Лучше [b]напишите в поддержку[/b].</item>
+        <item quantity="other">Прежним аккаунтом пользуется кто-то ещё? С него можно отменить эту смену в течение %1$d дня. Лучше [b]напишите в поддержку[/b].</item>
+    </plurals>
 
     <!-- While it changes, and after. -->
     <string name="account_working_hint">Не закрывайте TestTrack. Это займёт несколько секунд.</string>
     <string name="account_working">Меняем аккаунт Google</string>
     <string name="account_done_title">Аккаунт Google изменён</string>
-    <string name="account_undo_how">Чтобы вернуть прежний аккаунт Google, войдите с ним до %1$s.</string>
+    <string name="account_undo_how">Вернуть прежний аккаунт можно до %1$s во вкладке «Профиль».</string>
     <string name="account_yours">Ваш аккаунт Google</string>
     <string name="account_need_group">Этого аккаунта Google ещё нет в группе тестировщиков. Без неё не попасть в новые команды.</string>
     <string name="account_join_group">Вступить в группу тестировщиков</string>
@@ -50,7 +55,6 @@
     <string name="account_note_offline">Нет подключения к интернету. Проверьте Wi-Fi или мобильный интернет и попробуйте ещё раз.</string>
     <string name="account_note_failed">Аккаунт Google не изменён. Попробуйте ещё раз чуть позже.</string>
     <string name="account_note_no_answer">Ответа нет, поэтому аккаунт Google мог уже измениться. Попробуйте ещё раз, чтобы проверить.</string>
-    <string name="account_note_no_answer_confirm">Аккаунт Google мог уже измениться. Подтвердите его, чтобы проверить.</string>
 
     <!-- It can't be changed now, or not at all. -->
     <string name="account_soon_title">Вы недавно меняли аккаунт Google</string>
@@ -61,6 +65,10 @@
     <string name="account_fixed_team">Аккаунты поддержки TestTrack меняет главный администратор.</string>
     <string name="account_support">Написать в поддержку</string>
 
+    <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->
+    <string name="account_mail_now">Мой аккаунт Google: %1$s</string>
+    <string name="account_mail_new">Новый аккаунт Google:</string>
+
     <!-- The sheet for somebody whose Google account was changed. account_moved_to takes an email, partly hidden. -->
     <string name="account_moved_title">Этот аккаунт Google сменили на другой</string>
     <string name="account_moved_line">Вернуть его можно до %1$s. На других телефонах вы выйдете из аккаунта.</string>
@@ -69,6 +77,7 @@
     <string name="account_moved_to">Теперь %1$s</string>
     <string name="account_moved_back">Вернуть этот аккаунт</string>
     <string name="account_moved_another">Войти с другим аккаунтом Google</string>
+    <string name="account_sign_in_with">Войти через %1$s</string>
     <string name="account_moved_busy">Возвращаем аккаунт</string>
     <string name="account_moved_slow">Прошло слишком много времени. Попробуйте ещё раз.</string>
     <string name="account_moved_failed">Вернуть аккаунт не удалось. Попробуйте ещё раз чуть позже.</string>
@@ -76,9 +85,15 @@
     <string name="account_back_title">Прежний аккаунт возвращён</string>
     <string name="account_back_line">Вы вошли, и всё на месте.</string>
 
+    <!-- The sheet for the account a change went to, once it was changed back. %1$s is the old address, partly hidden. -->
+    <string name="account_undone_title">Прежний аккаунт вернули</string>
+    <string name="account_undone_line">Войдите через %1$s.</string>
+    <string name="account_undone_plain">Войдите с прежним аккаунтом Google.</string>
+
     <!-- On the You page while the last change can be changed back, then the sheet it opens on a phone still signed in. -->
     <string name="account_notice">%1$s сменили аккаунт Google. Это были не вы?</string>
     <string name="account_undo">Вернуть прежний</string>
     <string name="account_undo_title">Выберите прежний аккаунт Google</string>
     <string name="account_undo_line">Вернуть прежний аккаунт можно до %1$s. На других телефонах вы выйдете из аккаунта.</string>
+    <string name="account_over_title">Вернуть аккаунт уже нельзя</string>
 </resources>

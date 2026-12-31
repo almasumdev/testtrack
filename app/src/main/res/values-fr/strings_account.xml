@@ -27,13 +27,17 @@
     <string name="account_next_from">Prochain changement possible à partir du %1$s.</string>
     <string name="account_keep_old">Gardez votre ancien compte Google sur ce téléphone et dans le groupe de testeurs jusqu\'à la fin de vos équipes.</string>
     <string name="account_closes_empty">%1$s a un compte TestTrack vide. Il sera fermé et ses tix ne seront pas ajoutés.</string>
-    <string name="account_shared">Quelqu\'un d\'autre a accès à votre ancien compte ? [b]Écrivez au support[/b] plutôt, car ce compte peut annuler le changement pendant 14 jours.</string>
+    <plurals name="account_shared">
+        <item quantity="one">Quelqu\'un d\'autre a accès à votre ancien compte ? Cette personne peut annuler le changement pendant %1$d jour. [b]Écrivez plutôt au support[/b].</item>
+        <item quantity="many">Quelqu\'un d\'autre a accès à votre ancien compte ? Cette personne peut annuler le changement pendant %1$d de jours. [b]Écrivez plutôt au support[/b].</item>
+        <item quantity="other">Quelqu\'un d\'autre a accès à votre ancien compte ? Cette personne peut annuler le changement pendant %1$d jours. [b]Écrivez plutôt au support[/b].</item>
+    </plurals>
 
     <!-- While it changes, and after. -->
     <string name="account_working_hint">Gardez TestTrack ouvert. Cela prend quelques secondes.</string>
     <string name="account_working">Changement de compte Google</string>
     <string name="account_done_title">Compte Google changé</string>
-    <string name="account_undo_how">Pour revenir en arrière, connectez-vous avec votre ancien compte Google au plus tard le %1$s.</string>
+    <string name="account_undo_how">Vous pouvez revenir à l\'ancien compte jusqu\'au %1$s dans l\'onglet Profil.</string>
     <string name="account_yours">Votre compte Google</string>
     <string name="account_need_group">Ce compte Google n\'est pas encore dans le groupe de testeurs. C\'est nécessaire pour les nouvelles équipes.</string>
     <string name="account_join_group">Rejoindre le groupe de testeurs</string>
@@ -50,7 +54,6 @@
     <string name="account_note_offline">Pas de connexion internet. Vérifiez le Wi-Fi ou les données mobiles, puis réessayez.</string>
     <string name="account_note_failed">Votre compte Google n\'a pas été changé. Réessayez dans un instant.</string>
     <string name="account_note_no_answer">Nous n\'avons pas reçu de réponse : votre compte Google est peut-être déjà changé. Réessayez pour vérifier.</string>
-    <string name="account_note_no_answer_confirm">Votre compte Google est peut-être déjà changé. Confirmez-le pour vérifier.</string>
 
     <!-- It can't be changed now, or not at all. -->
     <string name="account_soon_title">Vous avez changé de compte Google récemment</string>
@@ -61,6 +64,10 @@
     <string name="account_fixed_team">Les comptes de l\'équipe TestTrack sont changés par un super admin.</string>
     <string name="account_support">Écrire au support</string>
 
+    <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->
+    <string name="account_mail_now">Mon compte Google : %1$s</string>
+    <string name="account_mail_new">Nouveau compte Google :</string>
+
     <!-- The sheet for somebody whose Google account was changed. account_moved_to takes an email, partly hidden. -->
     <string name="account_moved_title">Ce compte Google a été remplacé</string>
     <string name="account_moved_line">Vous pouvez y revenir jusqu\'au %1$s. Vos autres téléphones seront alors déconnectés.</string>
@@ -69,6 +76,7 @@
     <string name="account_moved_to">Remplacé par %1$s</string>
     <string name="account_moved_back">Revenir à ce compte</string>
     <string name="account_moved_another">Utiliser un autre compte Google</string>
+    <string name="account_sign_in_with">Se connecter avec %1$s</string>
     <string name="account_moved_busy">Retour à ce compte</string>
     <string name="account_moved_slow">C\'était trop long. Réessayez.</string>
     <string name="account_moved_failed">Le retour à ce compte n\'a pas abouti. Réessayez dans un instant.</string>
@@ -76,9 +84,15 @@
     <string name="account_back_title">Retour à ce compte effectué</string>
     <string name="account_back_line">Connexion réussie, tout est encore là.</string>
 
+    <!-- The sheet for the account a change went to, once it was changed back. %1$s is the old address, partly hidden. -->
+    <string name="account_undone_title">Retour à l\'ancien compte effectué</string>
+    <string name="account_undone_line">Connectez-vous avec %1$s.</string>
+    <string name="account_undone_plain">Connectez-vous avec votre ancien compte Google.</string>
+
     <!-- On the You page while the last change can be changed back, then the sheet it opens on a phone still signed in. -->
     <string name="account_notice">Le %1$s, votre compte Google a été changé. Ce n\'était pas vous ?</string>
     <string name="account_undo">Revenir à l\'ancien</string>
     <string name="account_undo_title">Choisissez votre ancien compte Google</string>
     <string name="account_undo_line">Vous pouvez revenir à l\'ancien compte jusqu\'au %1$s. Vos autres téléphones seront alors déconnectés.</string>
+    <string name="account_over_title">Le délai pour revenir en arrière est passé</string>
 </resources>

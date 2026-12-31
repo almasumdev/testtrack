@@ -273,7 +273,7 @@ internal fun MeBody(
                 else -> {
                     item(key = "who") { LoadSwap(shown == null) { if (it) WhoLoading() else shown?.let { p -> Who(p, actions.onEdit) } } }
                     val undoUntil = instantOf(shown?.accountUndoUntil)?.toEpochMilli()
-                    val changed = accountChangedAt(shown?.accountUndoUntil, System.currentTimeMillis())
+                    val changed = accountChangedAt(shown?.accountUndoUntil, System.currentTimeMillis(), shown?.accountChangedAt)
                     if (undoUntil != null && changed != null) {
                         item(key = "account-changed") {
                             AccountChangedCard(day(changed), { actions.onUndoAccount(undoUntil) }, Modifier.padding(top = 16.dp))

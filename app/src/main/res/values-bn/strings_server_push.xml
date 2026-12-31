@@ -385,9 +385,9 @@
     <!-- ===== The Google account was changed, or changed back. ===== -->
     <string name="srv_push_signin_changed_title">আপনার Google অ্যাকাউন্ট বদলানো হয়েছে</string>
     <string name="srv_push_signin_changed_body">এই ফোন সাইন-আউট হয়ে গেছে। আপনি করেননি? পুরোনো Google অ্যাকাউন্ট দিয়ে সাইন-ইন করে আগেরটায় ফিরুন।</string>
+    <string name="srv_push_signin_moved_body">TestTrack টিম এটা বদলেছে। এই ফোন সাইন-আউট হয়ে গেছে। আপনি বলেননি? সাপোর্টে লিখুন।</string>
     <string name="srv_push_signin_undone_title">আগের Google অ্যাকাউন্টে ফেরানো হয়েছে</string>
     <string name="srv_push_signin_undone_body">এই ফোন সাইন-আউট হয়ে গেছে। আগের অ্যাকাউন্ট দিয়ে সাইন-ইন করুন।</string>
     <string name="srv_push_staff_signin_title">TestTrack টিমের একজনের Google অ্যাকাউন্ট বদলেছে</string>
-    <string name="srv_push_staff_signin_body">%1$s সাইন-ইন করার Google অ্যাকাউন্ট বদলেছেন।</string>
-    <string name="srv_push_staff_signin_undone_body">%1$s আগের Google অ্যাকাউন্টে ফিরে গেছেন।</string>
+    <string name="srv_push_staff_signin_moved_body">%1$s যে Google অ্যাকাউন্ট দিয়ে সাইন-ইন করেন, টিম সেটা বদলেছে।</string>
 </resources>

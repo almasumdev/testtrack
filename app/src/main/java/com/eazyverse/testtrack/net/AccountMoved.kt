@@ -23,10 +23,14 @@ object AccountMoved {
         val email: String,
         val name: String,
         val photo: String?,
-        /** The refusal's details: `email` (the new one, partly hidden) and `undo_until`. */
+        /** The refusal's details: `email` (the one it is on now, partly hidden), `undo_until` and `undone`. */
         val details: Map<String, String>,
         /** The token that was refused, which is also what an undo is proven with while fresh. */
         val proof: String,
+        /** The TestTrack account it is about, where this phone was signed in to it. */
+        val userId: String? = null,
+        /** The new address in full, where the change was made on this phone and its answer lost. */
+        val changedTo: String? = null,
     )
 
     private val pending = MutableStateFlow<Notice?>(null)
@@ -48,6 +52,14 @@ object AccountMoved {
         // At once, so a second caller waiting to exchange finds nobody and does not ask again.
         FirebaseAuth.getInstance().signOut()
         main.post(teardown)
+    }
+
+    /** Signed out on this phone the same way, for a sign-in that turned out to be another account's. */
+    fun signOut() {
+        ApiSession.clear()
+        Live.reset()
+        FirebaseAuth.getInstance().signOut()
+        onMoved?.invoke()
     }
 
     /** Put away, or dealt with. */

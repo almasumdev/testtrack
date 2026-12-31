@@ -27,12 +27,12 @@ internal fun noteSlot(data: Map<String, String>): String {
 
 /**
  * Whether a push naming [uid] is for the account signed in here, whose id on our server is [mine].
- * A server that names nobody, or an id this phone cannot read, lets it through.
+ * [mine] is null while signed out, when none is. A server that names nobody lets it through.
  */
 internal fun pushIsForThisAccount(
     uid: String?,
     mine: String?,
-): Boolean = uid.isNullOrEmpty() || mine == null || uid == mine
+): Boolean = mine != null && (uid.isNullOrEmpty() || uid == mine)
 
 /** Where a tap on a note from our server leads, from home. */
 sealed interface TapTarget {

@@ -59,9 +59,9 @@ class PushService : FirebaseMessagingService() {
         val title = ServerWords.push(data, "title") ?: data["title"] ?: message.notification?.title ?: return
         val body = ServerWords.push(data, "body") ?: data["body"] ?: message.notification?.body.orEmpty()
 
-        // Nothing to show and nowhere to send them: a tester who has signed out has no crews.
-        if (AuthRepo.uid == null) return
-        // Sent for an account this phone has since left. See [ApiSession.userId].
+        // Signed out has no crews to hear about, and one sent for an account this phone has since left is
+        // not for it. By our own id: a change of Google account can leave Google's sign-in behind.
+        ApiSession.load(this)
         if (!pushIsForThisAccount(data["uid"], ApiSession.userId)) return
 
         // Ours carry a kind. Anything without one is the old Firestore-era version's sender, which

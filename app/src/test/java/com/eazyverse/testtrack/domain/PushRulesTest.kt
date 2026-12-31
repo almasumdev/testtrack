@@ -56,12 +56,13 @@ class PushRulesTest {
     }
 
     @Test
-    fun a_push_is_dropped_only_when_it_names_another_account() {
+    fun a_push_is_dropped_signed_out_or_when_it_names_another_account() {
         assertTrue(pushIsForThisAccount("u1", "u1"))
         assertFalse(pushIsForThisAccount("u2", "u1"))
         assertTrue(pushIsForThisAccount(null, "u1"))
         assertTrue(pushIsForThisAccount("", "u1"))
-        assertTrue(pushIsForThisAccount("u2", null))
+        assertFalse(pushIsForThisAccount("u2", null))
+        assertFalse(pushIsForThisAccount(null, null))
     }
 
     @Test

@@ -16,30 +16,57 @@ fun sameEmail(
 /**
  * Whether a call that failed with [status] and [code] may still have been carried out: no usable
  * word from our server, so nothing can be said about it and it is asked again. A missing route
- * (404) is an answer, from a server without this feature.
+ * (404) is an answer, from a server without this feature, and so is a refused proof (401).
  */
 fun answerLost(
     status: Int,
     code: String,
-): Boolean = status >= 500 || status == 408 || (code == "unknown" && status != 404)
+): Boolean = status >= 500 || status == 408 || (code == "unknown" && status != 404 && status != 401)
 
 /** Why the server said no. */
-enum class ChangeRefusal { TOO_SOON, NOT_POSSIBLE, SAME_ACCOUNT, IN_USE, TOOK_TOO_LONG, UNDO_OVER, OTHER }
+enum class ChangeRefusal {
+    TOO_SOON,
+    NOT_POSSIBLE,
+    SAME_ACCOUNT,
+    IN_USE,
+    WRONG_ACCOUNT,
+    TOOK_TOO_LONG,
+    UNDO_OVER,
 
-/** The refusal behind [status] and [code], for a failure that is not [answerLost]. */
+    /** No more tries today. */
+    LIMITED,
+    OTHER,
+}
+
+/**
+ * The refusal behind [status] and [code], for a failure that is not [answerLost]. [key] is its sentence's wording
+ * key, which tells the day's limit from a short one.
+ */
 fun changeRefusal(
     status: Int,
     code: String,
+    key: String = "",
 ): ChangeRefusal =
     when (code) {
         "account_change_wait" -> ChangeRefusal.TOO_SOON
         "account_fixed", "account_change_off" -> ChangeRefusal.NOT_POSSIBLE
         "same_account" -> ChangeRefusal.SAME_ACCOUNT
         "account_in_use" -> ChangeRefusal.IN_USE
+        "wrong_account" -> ChangeRefusal.WRONG_ACCOUNT
         "fresh_sign_in_needed" -> ChangeRefusal.TOOK_TOO_LONG
+        "rate_limited" -> if (key.isEmpty() || key == "limit.account_change") ChangeRefusal.LIMITED else ChangeRefusal.OTHER
         "undo_over" -> ChangeRefusal.UNDO_OVER
-        else -> if (status == 404) ChangeRefusal.NOT_POSSIBLE else ChangeRefusal.OTHER
+        else ->
+            when (status) {
+                404 -> ChangeRefusal.NOT_POSSIBLE
+                // These calls send no session, so what the server did not take is a Google sign-in, too old by now.
+                401 -> ChangeRefusal.TOOK_TOO_LONG
+                else -> ChangeRefusal.OTHER
+            }
     }
+
+/** The refusals the server only gives to a change that it has not made. */
+val NOT_CHANGED_CODES = setOf("account_in_use", "account_change_wait", "account_fixed")
 
 /** The server's reason for an account that can't be changed here because it is a team one. */
 const val FIXED_STAFF = "staff"
@@ -48,17 +75,18 @@ const val FIXED_STAFF = "staff"
 private const val UNDO_DAYS = 14L
 
 /**
- * When the last change was made, epoch milliseconds, from the profile's [undoUntil], which is all it
- * says. Null once that time is over at [now], or with nothing to change back.
+ * When the last change was made, epoch milliseconds: [changedAt] as the profile says it, or counted
+ * from its [undoUntil] where an older server does not. Null once that time is over at [now], or with
+ * nothing to change back.
  */
 fun accountChangedAt(
     undoUntil: String?,
     now: Long,
-): Long? =
-    instantOf(undoUntil)
-        ?.takeIf { it.toEpochMilli() > now }
-        ?.minus(UNDO_DAYS, ChronoUnit.DAYS)
-        ?.toEpochMilli()
+    changedAt: String? = null,
+): Long? {
+    val until = instantOf(undoUntil)?.takeIf { it.toEpochMilli() > now } ?: return null
+    return (instantOf(changedAt) ?: until.minus(UNDO_DAYS, ChronoUnit.DAYS)).toEpochMilli()
+}
 
 /** What a refused sign-in of a changed account says. */
 data class MovedFacts(
@@ -67,6 +95,8 @@ data class MovedFacts(
     /** Until when it could be changed back, epoch milliseconds; null where this account never could. */
     val undoUntil: Long?,
     val canChangeBack: Boolean,
+    /** This is the account a change went to and was taken back from; [movedTo] is where it went back to. */
+    val undone: Boolean = false,
 )
 
 /** The [details] of account_moved, read at [now]. Changing back is offered only up to the named time. */
@@ -75,7 +105,8 @@ fun movedFacts(
     now: Long,
 ): MovedFacts {
     val until = instantOf(details["undo_until"])?.toEpochMilli()
-    return MovedFacts(details["email"].orEmpty(), until, until != null && until > now)
+    val open = until != null && until > now
+    return MovedFacts(details["email"].orEmpty(), until, open, undone = !open && details["undone"] == "true")
 }
 
 /**

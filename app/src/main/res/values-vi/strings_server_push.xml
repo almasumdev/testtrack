@@ -365,9 +365,9 @@
     <!-- ===== The Google account was changed, or changed back. ===== -->
     <string name="srv_push_signin_changed_title">Tài khoản Google của bạn đã được đổi</string>
     <string name="srv_push_signin_changed_body">Máy này đã bị đăng xuất. Không phải bạn? Đăng nhập bằng tài khoản Google cũ để đổi lại.</string>
+    <string name="srv_push_signin_moved_body">Admin TestTrack đã đổi. Máy này đã bị đăng xuất. Không phải bạn yêu cầu? Hãy nhắn bộ phận hỗ trợ.</string>
     <string name="srv_push_signin_undone_title">Đã đổi lại tài khoản Google cũ</string>
     <string name="srv_push_signin_undone_body">Máy này đã bị đăng xuất. Hãy đăng nhập bằng tài khoản trước đó.</string>
     <string name="srv_push_staff_signin_title">Tài khoản Google của một admin TestTrack đã đổi</string>
-    <string name="srv_push_staff_signin_body">%1$s đã đổi tài khoản Google dùng để đăng nhập.</string>
-    <string name="srv_push_staff_signin_undone_body">%1$s đã đổi lại tài khoản Google cũ.</string>
+    <string name="srv_push_staff_signin_moved_body">Admin đã đổi tài khoản Google mà %1$s dùng để đăng nhập.</string>
 </resources>
