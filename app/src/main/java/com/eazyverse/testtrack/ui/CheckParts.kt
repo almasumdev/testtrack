@@ -99,7 +99,7 @@ internal fun CheckSkeleton(onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState(), enabled = false)
                 .padding(start = Gutter, end = Gutter, top = 4.dp),
         ) {
-            AppHeadSkeleton(icon = AppTileIcon, corner = 16.dp)
+            AppRowLoading(name = 140.dp, note = 80.dp, framed = false)
             Spacer(Modifier.height(22.dp))
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Skeleton(width = 44.dp, height = 12.dp) }
             Spacer(Modifier.height(16.dp))

@@ -22,9 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.RefreshCw
@@ -116,10 +114,10 @@ private fun ColumnScope.CrewSeatList(
             waiting ->
                 // Three tiles, not SKELETON_ROWS: this sheet sizes itself to its content, and ten
                 // would open it tall and then shrink it once the apps arrive.
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SeatTileSkeleton(120.dp, 160.dp)
-                    SeatTileSkeleton(96.dp, 182.dp)
-                    SeatTileSkeleton(134.dp, 146.dp)
+                Column(verticalArrangement = Arrangement.spacedBy(AppRowGap)) {
+                    AppRowLoading(name = 120.dp, note = 160.dp)
+                    AppRowLoading(name = 96.dp, note = 182.dp)
+                    AppRowLoading(name = 134.dp, note = 146.dp)
                 }
             failed ->
                 Row(Modifier.padding(horizontal = 2.dp), verticalAlignment = Alignment.Top) {
@@ -145,7 +143,7 @@ private fun ColumnScope.CrewSeatList(
                             )
                         }.sortedBy { it.rank }
                 val (blocked, ready) = rows.partition { it.block != null }
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(AppRowGap)) {
                     ready.forEach { row ->
                         SeatAppTile(
                             app = row.app,
@@ -157,14 +155,8 @@ private fun ColumnScope.CrewSeatList(
                     }
                 }
                 if (blocked.isNotEmpty()) {
-                    Text(
-                        tr(R.string.seat_sheet_blocked),
-                        Modifier.padding(start = 2.dp, top = 16.dp, bottom = 8.dp),
-                        style = TextStyles.PageLine.copy(fontSize = 13.sp, lineHeight = 16.sp),
-                        fontWeight = FontWeight.SemiBold,
-                        color = t.text3,
-                    )
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppGroupLabel(tr(R.string.seat_sheet_blocked))
+                    Column(verticalArrangement = Arrangement.spacedBy(AppRowGap)) {
                         blocked.forEach { row ->
                             val block = row.block ?: return@forEach
                             SeatAppTile(app = row.app, line = block.line, mark = block.mark, blocked = true)

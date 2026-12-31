@@ -10,18 +10,18 @@ class CrewRunAppEntriesTest {
     private val left = ready.copy(id = "left", packageName = "demo.left")
 
     @Test
-    fun completed_apps_keep_their_place_in_the_same_list() {
+    fun what_still_needs_opening_comes_before_what_is_done() {
         val crew = Crew("c", "Crew", CrewPhase.RUN, apps = listOf(done, ready))
-        assertEquals(listOf("done", "ready"), crewRunAppEntries(crew) { true }.map { it.app.id })
+        assertEquals(listOf("ready", "done"), crewRunAppEntries(crew) { true }.map { it.app.id })
     }
 
     @Test
     fun each_seat_appears_once_and_retains_its_obligation() {
         val crew = Crew("c", "Crew", CrewPhase.RUN, apps = listOf(ready, done), optional = listOf(ready, optional), left = listOf(left))
         val entries = crewRunAppEntries(crew) { true }
-        assertEquals(listOf("ready", "done", "optional", "left"), entries.map { it.app.id })
+        assertEquals(listOf("ready", "optional", "done", "left"), entries.map { it.app.id })
         assertEquals(
-            listOf(CrewRunAppKind.REQUIRED, CrewRunAppKind.REQUIRED, CrewRunAppKind.OPTIONAL, CrewRunAppKind.LEFT),
+            listOf(CrewRunAppKind.REQUIRED, CrewRunAppKind.OPTIONAL, CrewRunAppKind.REQUIRED, CrewRunAppKind.LEFT),
             entries.map {
                 it.kind
             },

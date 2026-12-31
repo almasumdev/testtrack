@@ -3,19 +3,14 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -27,10 +22,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -90,53 +85,39 @@ internal fun PhoneAppSheet(
     }
 }
 
-private val PhoneAppIcon = 44.dp
-
-/** One app on this phone: its own 14dp tile, the chosen one washed, with the check at the end. */
+/** One app on this phone: the chosen one on the accent wash, with the check at the end. */
 @Composable
 private fun PhoneAppTile(
     app: PhoneApp,
     chosen: Boolean,
     onClick: () -> Unit,
 ) {
-    val t = Tt.colors
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 68.dp)
-            .choiceTile(chosen, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        AppIcon(app.pkg, app.label, size = PhoneAppIcon)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                app.label.isolated(),
-                style = AppTileName,
-                fontWeight = if (chosen) FontWeight.Bold else FontWeight.SemiBold,
-                color = if (chosen) t.tabSelected else t.text,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(Modifier.height(2.dp))
-            Text(app.pkg.isolated(), style = TextStyles.AppSubLine, color = t.text3, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-        Spacer(Modifier.width(12.dp))
-        if (app.testBuild) {
-            // The mark's 40dp target reaches past the row's padding rather than making the tile taller.
-            TestBuildMark(
-                tr(R.string.apps_testbuild_step_pick_here),
-                Modifier.offset(x = 3.dp).size(width = 34.dp, height = 20.dp),
-                inset = 2.dp,
-            )
-        } else {
-            // The check's room is kept on every tile, so a name never shifts when it is chosen.
-            Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
-                if (chosen) Icon(Lucide.Check, tr(R.string.apps_pick_picked), Modifier.size(18.dp), tint = t.tabSelected)
-            }
-        }
-    }
+    AppRow(
+        app.label,
+        app.pkg,
+        icon = "",
+        note = AnnotatedString(app.pkg.isolated()),
+        noteCuts = true,
+        end =
+            AppEnd.Own {
+                if (app.testBuild) {
+                    // The mark's 40dp target reaches past the row's padding rather than making the tile taller.
+                    TestBuildMark(
+                        tr(R.string.apps_testbuild_step_pick_here),
+                        Modifier.offset(x = 3.dp).size(width = 34.dp, height = 20.dp),
+                        inset = 2.dp,
+                    )
+                } else {
+                    // The check's room is kept on every tile, so a name never shifts when it is chosen.
+                    Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
+                        if (chosen) Icon(Lucide.Check, tr(R.string.apps_pick_picked), Modifier.size(18.dp), tint = Tt.colors.tabSelected)
+                    }
+                }
+            },
+        onClick = onClick,
+        opens = false,
+        lit = chosen,
+    )
 }
 
 /**
@@ -181,22 +162,7 @@ private fun TestBuildMark(
 private fun PhoneAppsLoading(modifier: Modifier = Modifier) {
     LazyColumn(modifier, verticalArrangement = Arrangement.spacedBy(8.dp), userScrollEnabled = false) {
         items(LOADING_ROWS) { i ->
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 68.dp)
-                    .tileFrame()
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Skeleton(width = PhoneAppIcon, height = PhoneAppIcon, corner = 13.dp)
-                Spacer(Modifier.width(12.dp))
-                Column {
-                    Skeleton(width = NAMES[i % NAMES.size].dp, height = 14.dp)
-                    Spacer(Modifier.height(6.dp))
-                    Skeleton(width = PACKAGES[i % PACKAGES.size].dp, height = 11.dp)
-                }
-            }
+            AppRowLoading(name = NAMES[i % NAMES.size].dp, note = PACKAGES[i % PACKAGES.size].dp)
         }
     }
 }
@@ -229,11 +195,11 @@ internal fun PickedApp(
         onChangeIcon = onChangeIcon,
         onRename = { renaming = true },
         icon = {
-            val icon = Modifier.size(AppHeroIcon).clip(RoundedCornerShape(AppHeroIcon * 0.3f))
+            val icon = Modifier.size(AppHeroIcon).clip(AppIconShape)
             if (preview != null) {
                 Image(preview, tr(R.string.apps_app_icon), icon)
             } else {
-                Skeleton(width = AppHeroIcon, height = AppHeroIcon, corner = AppHeroIcon * 0.3f)
+                Skeleton(width = AppHeroIcon, height = AppHeroIcon, corner = appIconCorner(AppHeroIcon))
             }
         },
         chips = {

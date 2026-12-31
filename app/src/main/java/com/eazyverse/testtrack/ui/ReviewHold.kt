@@ -177,13 +177,12 @@ internal fun HoldCapDialog(
     val rows: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             cap.waiting.forEach { app ->
-                AskRow(
+                AppRow(
                     app.post.appName,
-                    tr(R.string.review_holdcap_install_by, phoneClock(app.until)),
+                    app.post.packageName,
+                    app.post.icon,
+                    note = AnnotatedString(tr(R.string.review_holdcap_install_by, phoneClock(app.until))),
                     onClick = { onOpen(app) },
-                    leading = { AppMark(app.post.packageName, app.post.appName, app.post.icon, size = 40.dp) },
-                    lines = 2,
-                    fill = Tt.colors.sheet,
                 )
             }
         }

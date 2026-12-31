@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -62,9 +61,6 @@ import com.eazyverse.testtrack.ui.theme.Tt
 internal const val APP_TILE_TAG = "app-tile"
 internal const val APP_TEXT_TAG = "app-text"
 
-internal val AppTileIcon = 52.dp
-internal val AppTilePadding = 12.dp
-
 // The text column is 19 + 19 + 14 = 52dp at most, the icon's height, with the font's own padding
 // trimmed the way Requests trims it, so a long name cannot make a tile taller than a short one.
 @Suppress("DEPRECATION")
@@ -84,14 +80,6 @@ internal fun tileStyle(
 internal val AppTileName = tileStyle(16f, 19f, FontWeight.SemiBold)
 private val AppTileStatus = tileStyle(12.5f, 14f, FontWeight.Medium)
 private val AppTileStatusBold = tileStyle(12.5f, 14f, FontWeight.SemiBold)
-
-/** The tile's outline: at least 76dp tall, on the page colour with a 1dp line. Click and padding go after it. */
-@Composable
-internal fun Modifier.appTileFrame(): Modifier =
-    this
-        .fillMaxWidth()
-        .heightIn(min = 76.dp)
-        .tileFrame()
 
 /**
  * Where people find the app, on the icon's bottom right corner: the Play logo for a live app, a
@@ -168,8 +156,8 @@ private const val FLASK_GLASS =
     "M10 3v6.5a2 2 0 0 1-.2.9L4.8 20.4a1 1 0 0 0 .9 1.4h12.6a1 1 0 0 0 .9-1.4L14.2 10.4a2 2 0 0 1-.2-.9V3M8.6 3h6.8"
 
 /**
- * The status line: an optional 12dp icon, the phrase, and in it a crew's name. The phrase never
- * gives way; only the crew's name ends in an ellipsis when the line is short of room.
+ * The status line: an optional 12dp icon, the phrase, and in it a crew's name. The phrase is
+ * never cut: alone it may take a second line, and before a crew's name only the name gives way.
  */
 @Composable
 internal fun StatusRow(status: AppStatusLine) {
@@ -191,6 +179,18 @@ internal fun StatusRow(status: AppStatusLine) {
             StatusMark.NONE -> Unit
         }
         if (status.mark != StatusMark.NONE) Spacer(Modifier.width(4.dp))
+        if (status.crew.isEmpty() && status.tail.isEmpty()) {
+            // Nothing after it to give way, so beside a mark at big text it wraps instead of being cut.
+            Text(
+                status.text,
+                Modifier.weight(1f, fill = false),
+                style = style,
+                color = tone,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            return@Row
+        }
         Text(status.text, style = style, color = tone, maxLines = 1, softWrap = false)
         if (status.crew.isNotEmpty()) {
             Text(

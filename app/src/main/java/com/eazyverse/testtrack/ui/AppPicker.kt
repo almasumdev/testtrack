@@ -3,13 +3,11 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -23,16 +21,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
-import com.composables.icons.lucide.ChevronRight
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Plus
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
-import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 
@@ -95,14 +90,14 @@ internal fun AppPickerSheet(
                     AppPickerPhase.LOADING -> {
                         // A short picker, not a whole page of placeholders that abruptly shrinks.
                         repeat(3) {
-                            Skeleton(height = AppTileIcon + AppTilePadding * 2, corner = TileRadius)
-                            Spacer(Modifier.height(8.dp))
+                            AppRowLoading()
+                            Spacer(Modifier.height(AppRowGap))
                         }
                     }
                     AppPickerPhase.READY -> {
                         fits.forEach { app ->
                             PickRow(app) { close { onPick(app) } }
-                            Spacer(Modifier.height(8.dp))
+                            Spacer(Modifier.height(AppRowGap))
                         }
                         Outlined(
                             tr(R.string.apps_picker_add),
@@ -123,21 +118,14 @@ private fun PickRow(
     app: AppEntry,
     onClick: () -> Unit,
 ) {
-    // Two 19sp title lines and one 14sp package line fit the icon, also at larger text sizes.
-    AppHead(
-        app.pkg,
+    AppRow(
         app.name,
+        app.pkg,
         app.icon,
-        app.live,
-        app.pkg.isolated(),
-        Modifier
-            .appTileFrame()
-            .clickable(role = Role.Button, onClick = onClick)
-            .semantics(mergeDescendants = true) {}
-            .padding(AppTilePadding),
+        note = AnnotatedString(app.pkg.isolated()),
+        noteCuts = true,
+        onClick = onClick,
+        live = app.live,
         ownIcon = true,
-        trailing = { Icon(Lucide.ChevronRight.mirrored(), null, Modifier.size(18.dp), tint = Tt.colors.text4) },
-        subGap = 0.dp,
-        subStyle = TextStyles.DeveloperStyle,
     )
 }

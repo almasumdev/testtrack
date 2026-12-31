@@ -133,7 +133,7 @@ private fun CheckCard(
     Box(modifier) {
         Box(Modifier.padding(horizontal = Gutter, vertical = 4.dp)) {
             TicketCard(
-                leading = { AppMark(packageName, appName, icon, size = 52.dp) },
+                leading = { AppMark(packageName, appName, icon, size = rowIconSize()) },
                 title = appName,
                 note = note,
                 noteIcon = noteIcon,

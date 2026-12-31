@@ -8,6 +8,7 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
@@ -156,7 +157,7 @@ internal fun TextStyle.asWritten(): TextStyle =
 
 /**
  * One line of the app's words in a narrow place that cannot grow, such as a ticket's stub. In
- * English it is a plain [Text]; in a translation the words shrink, to [least] of their size at the
+ * English at a usual text size it is a plain [Text]; in a translation, or at big text, the words shrink, to [least] of their size at the
  * smallest, until they fit with [inset] free at each end.
  */
 @Composable
@@ -171,7 +172,7 @@ internal fun FitText(
     overflow: TextOverflow = TextOverflow.Clip,
     least: Float = 0.7f,
 ) {
-    if (labelLines(1) == 1) {
+    if (labelLines(1) == 1 && LocalDensity.current.fontScale <= 1.3f) {
         Text(text, modifier, style = style, fontWeight = fontWeight, color = color, overflow = overflow, maxLines = 1)
         return
     }

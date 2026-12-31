@@ -72,7 +72,7 @@ internal fun PrivateAddSheet(
         subtitle = tr(R.string.lobby_add_until, crewName),
         subtitleSingleLine = true,
         skipHalf = true,
-        leading = { AppMark(packageName, appName, icon, size = 36.dp, ownIcon = true) },
+        leading = { AppMark(packageName, appName, icon, ownIcon = true) },
     ) { close ->
         val send = { if (ready) onSend(email.trim()) { close {} } }
         val scroll = rememberScrollState()

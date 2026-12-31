@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
@@ -200,26 +201,25 @@ internal fun CrewOpenHeader(crew: Crew?) {
                 crew?.let {
                     aroundCrew(R.string.seat_open_seats_after_name, crewShown(it.name), seatsLeftText(it.size - it.taken, it.size))
                 }
-            Row {
-                if (!line?.text.isNullOrEmpty()) {
-                    Text(line.text, style = AppTileName, color = t.text, maxLines = 1, softWrap = false)
-                }
-                Text(
-                    line?.crew ?: tr(R.string.seat_open_no_crew),
-                    Modifier.weight(1f, fill = false),
-                    style = AppTileName,
-                    color = t.text,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                if (line != null) {
+            if (line != null && LocalDensity.current.fontScale > 1.3f) {
+                // Two whole lines at big text, or the name would shrink to its dots.
+                Text(line.text + line.crew + line.tail, style = AppTileName, color = t.text)
+            } else {
+                Row {
+                    if (!line?.text.isNullOrEmpty()) {
+                        Text(line.text, style = AppTileName, color = t.text, maxLines = 1, softWrap = false)
+                    }
                     Text(
-                        line.tail,
+                        line?.crew ?: tr(R.string.seat_open_no_crew),
+                        Modifier.weight(1f, fill = false),
                         style = AppTileName,
                         color = t.text,
                         maxLines = 1,
-                        softWrap = false,
+                        overflow = TextOverflow.Ellipsis,
                     )
+                    if (line != null) {
+                        Text(line.tail, style = AppTileName, color = t.text, maxLines = 1, softWrap = false)
+                    }
                 }
             }
             if (crew == null || estimate != null) Spacer(Modifier.height(2.dp))

@@ -35,14 +35,18 @@ internal fun PrivateInviteRows(
     modifier: Modifier = Modifier,
 ) {
     if (invites.isEmpty()) return
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(AppRowGap)) {
         invites.forEach { invite ->
-            AskRow(
+            val see = { onOpen(invite) }
+            AppRow(
                 tr(R.string.lobby_invite_from, invite.ownerName),
-                tr(R.string.lobby_invite_row_line, invite.appName),
-                { onOpen(invite) },
-                leading = { AppMark(invite.packageName, invite.appName, invite.icon, size = 40.dp) },
-                trailing = { RowPill(tr(R.string.lobby_invite_see), PillKind.SOFT, touchTarget = false) { onOpen(invite) } },
+                invite.packageName,
+                invite.icon,
+                note = AnnotatedString(tr(R.string.lobby_invite_row_line, invite.appName)),
+                end = AppEnd.Pill(tr(R.string.lobby_invite_see), onClick = see),
+                onClick = see,
+                opens = false,
+                iconName = invite.appName,
             )
         }
     }
@@ -63,7 +67,7 @@ internal fun PrivateInviteSheet(
         subtitle = tr(R.string.lobby_invite_subtitle_from, invite.ownerName),
         subtitleSingleLine = true,
         skipHalf = true,
-        leading = { AppMark(invite.packageName, invite.appName, invite.icon, size = 36.dp) },
+        leading = { AppMark(invite.packageName, invite.appName, invite.icon) },
     ) { close ->
         Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {

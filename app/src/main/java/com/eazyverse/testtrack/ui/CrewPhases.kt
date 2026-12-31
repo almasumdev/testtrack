@@ -365,7 +365,7 @@ fun CrewRunPhase(
                     // The ones holding Open all first.
                     notHere.sortedBy { it.id !in blockers },
                     actions.onInstall,
-                    Modifier.padding(top = 8.dp),
+                    Modifier.padding(top = 20.dp),
                     locking = blockers.size,
                     canReport = crew.canReport,
                     onApp = { seat -> onSheet(RowSheet(seat, SheetKind.TONIGHT, crew.apps.firstOrNull { it.id == seat.id })) },

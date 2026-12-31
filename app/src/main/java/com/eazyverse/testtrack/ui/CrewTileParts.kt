@@ -57,7 +57,7 @@ internal fun CrewTileApp(
 ) {
     Spacer(Modifier.height(12.dp))
     Row(verticalAlignment = Alignment.CenterVertically) {
-        AppMark(packageName, appName, icon, size = 28.dp, ownIcon = true)
+        AppMark(packageName, appName, icon, size = AppIconSize.Line, ownIcon = true)
         Spacer(Modifier.width(8.dp))
         Text(
             appName.isolated(),

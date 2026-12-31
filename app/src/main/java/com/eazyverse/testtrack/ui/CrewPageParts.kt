@@ -29,16 +29,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
-import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -140,16 +139,13 @@ internal fun StatusChip(
                 }
             Icon(icon, null, Modifier.size(glyph), tint = ink)
             Spacer(Modifier.width(if (size == ChipSize.LARGE || size == ChipSize.FACT) 6.dp else 5.dp))
-            // The words sit in a box as tall as the line they had before, so the chip keeps its
-            // height, with the trimmed text centred in it: level with the mark, not hanging low.
+            // The words sit in a box at least as tall as the line they had before, so the chip keeps its
+            // height and grows when they wrap, with the trimmed text centred in it: level with the mark, not hanging low.
             // Barlow's figures (700/1000 tall) centre 0.05em under the middle of its line box, so
             // the words are lifted by that much.
             val lift = with(LocalDensity.current) { (style.fontSize.toPx() * 0.05f).toDp() }
             val line = with(LocalDensity.current) { style.lineOf(text).toDp() }
-            Box(
-                if (labelLines(1) > 1) Modifier.heightIn(min = line) else Modifier.height(line),
-                contentAlignment = Alignment.Center,
-            ) {
+            Box(Modifier.heightIn(min = line), contentAlignment = Alignment.Center) {
                 ChipText(text, style, size, ink, Modifier.offset(y = -lift))
             }
         } else {
@@ -158,7 +154,7 @@ internal fun StatusChip(
     }
 }
 
-/** The words of a [StatusChip]. */
+/** The words of a [StatusChip]: never cut, a chip with no room for them on one line grows. */
 @Composable
 private fun ChipText(
     text: String,
@@ -173,7 +169,6 @@ private fun ChipText(
         style = style,
         fontWeight = if (size == ChipSize.MEDIUM) FontWeight.Bold else FontWeight.SemiBold,
         color = ink,
-        maxLines = labelLines(1),
     )
 }
 
@@ -342,28 +337,15 @@ internal fun YourAppCard(
     /** False where [SeatSignInCard] is under it with the same sign-in. */
     showSignIn: Boolean = true,
 ) {
-    CrewCard(
-        padding =
-            androidx.compose.foundation.layout
-                .PaddingValues(horizontal = 16.dp, vertical = 14.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            AppMark(seat.packageName, seat.appName, seat.icon, size = 52.dp)
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    seat.appName,
-                    style = TextStyles.SeatName,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(status, style = MaterialTheme.typography.bodySmall, color = Tt.colors.text3)
-            }
-            Spacer(Modifier.width(10.dp))
-            StatusChip(chip, tone, chipIcon, description = chipDescription)
-        }
+    CrewCard(padding = PaddingValues(AppRowPadding)) {
+        AppRow(
+            seat.appName,
+            seat.packageName,
+            seat.icon,
+            note = AnnotatedString(status),
+            end = AppEnd.Chip(chip, tone, chipIcon, chipDescription),
+            framed = false,
+        )
         if (showSignIn && seat.notes.isNotBlank()) {
             Spacer(Modifier.height(12.dp))
             TintBox { SignInDetails(seat.notes) }
