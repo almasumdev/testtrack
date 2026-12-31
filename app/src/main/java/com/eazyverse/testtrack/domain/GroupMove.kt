@@ -36,6 +36,12 @@ fun moveTarget(
         listed.filter { groupNumber(it) > groupNumber(current) }.maxByOrNull(::groupNumber)
     }
 
+/** Those of [listed] that came before [target]: being on one is what makes somebody a mover. */
+fun olderGroups(
+    target: String,
+    listed: List<String>,
+): List<String> = listed.filter { groupNumber(it) < groupNumber(target) }
+
 private fun groupNumber(key: String): Int = key.removePrefix("g").toIntOrNull() ?: 0
 
 fun moveMoment(

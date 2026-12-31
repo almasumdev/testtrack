@@ -113,11 +113,11 @@ internal fun GroupMoveDialog(
                     GroupMoveUi.Hidden -> Unit
                     is GroupMoveUi.Ask -> StepsFace(state, checking = false, held)
                     is GroupMoveUi.Checking ->
-                        StepsFace(GroupMoveUi.Ask(joinDone = false, state.apps, state.moment), checking = true, held)
+                        StepsFace(GroupMoveUi.Ask(joinDone = false, state.apps, state.moment, state.onOlder), checking = true, held)
                     is GroupMoveUi.ConfirmStop -> StopFace(state.ask, held)
                     is GroupMoveUi.NotFound -> OutFace(state.account, held)
                     GroupMoveUi.CouldNotCheck -> OfflineFace(held)
-                    is GroupMoveUi.Done -> DoneFace(state.apps, held)
+                    is GroupMoveUi.Done -> DoneFace(state, held)
                 }
             }
         }
@@ -175,23 +175,21 @@ private fun ColumnScope.StepsFace(
                 ask.joinDone -> StepState.DONE
                 else -> StepState.TODO
             }
-        MoveSteps(join, ask.apps)
+        MoveSteps(join, ask.apps, ask.onOlder)
     }
 }
 
 private fun joinLead(moment: MoveMoment): String =
     tr(if (moment == MoveMoment.BEFORE) R.string.sys_move_lead_soon else R.string.sys_move_lead_now)
 
-/** Joining, then adding the group to the apps when there are any, then what not to do yet. */
+/** Joining, then adding the group to the apps when there are any, then for somebody [onOlder] what not to do yet. */
 @Composable
 private fun MoveSteps(
     join: StepState,
     apps: List<MoveApp>,
+    onOlder: Boolean,
 ) {
-    val t = Tt.colors
     val joined = join == StepState.DONE
-    // The how-to under the last step brings room of its own.
-    val howTo = joined && apps.left.isNotEmpty()
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         StepRow(
             1,
@@ -202,12 +200,15 @@ private fun MoveSteps(
         )
         if (apps.isNotEmpty()) AppsStep(apps, now = joined)
     }
+    if (!onOlder) return
+    // The how-to under the last step brings room of its own.
+    val howTo = joined && apps.left.isNotEmpty()
     IconLine(
         Lucide.Info,
-        t.accentInk,
+        Tt.colors.accentInk,
         AnnotatedString(tr(R.string.sys_move_stay)),
         TextStyles.DialogBody,
-        t.text2,
+        Tt.colors.text2,
         Modifier.padding(top = if (howTo) 4.dp else 14.dp),
         iconSize = 15.dp,
     )
@@ -385,24 +386,24 @@ private fun ColumnScope.OfflineFace(actions: GroupMoveActions) =
 
 @Composable
 private fun ColumnScope.DoneFace(
-    apps: List<MoveApp>,
+    done: GroupMoveUi.Done,
     actions: GroupMoveActions,
 ) = AskFace(
     title = tr(R.string.sys_move_done_title),
     icon = Lucide.CircleCheck,
     tone = Tone.OK,
     body =
-        when (apps.size) {
+        when (done.apps.size) {
             0 -> tr(R.string.sys_move_done_line)
-            1 -> tr(R.string.sys_move_done_app, apps.single().name)
-            else -> trn(R.plurals.sys_move_done_apps, apps.size)
+            1 -> tr(R.string.sys_move_done_app, done.apps.single().name)
+            else -> trn(R.plurals.sys_move_done_apps, done.apps.size)
         },
     confirm = tr(R.string.sys_ok),
     onConfirm = actions.onLater,
     dismiss = null,
     onDismiss = actions.onLater,
 ) {
-    MoveSteps(StepState.DONE, apps)
+    MoveSteps(StepState.DONE, done.apps, done.onOlder)
 }
 
 private val PreviewApps =
@@ -414,19 +415,19 @@ private val PreviewApps =
 @Composable
 private fun MoveAskPreview() =
     TestTrackTheme(darkTheme = false) {
-        GroupMoveDialog(GroupMoveUi.Ask(joinDone = false, emptyList(), MoveMoment.BEFORE), GroupMoveActions())
+        GroupMoveDialog(GroupMoveUi.Ask(joinDone = false, emptyList(), MoveMoment.BEFORE, onOlder = false), GroupMoveActions())
     }
 
 @Preview(name = "Owner, font 1.5", widthDp = 360, heightDp = 800, fontScale = 1.5f)
 @Composable
 private fun MoveOwnerPreview() =
     TestTrackTheme(darkTheme = false) {
-        GroupMoveDialog(GroupMoveUi.Ask(joinDone = false, PreviewApps, MoveMoment.AFTER), GroupMoveActions())
+        GroupMoveDialog(GroupMoveUi.Ask(joinDone = false, PreviewApps, MoveMoment.AFTER, onOlder = true), GroupMoveActions())
     }
 
 @Preview(name = "App left, dark", widthDp = 360, heightDp = 800, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun MoveAppLeftPreview() =
     TestTrackTheme(darkTheme = true) {
-        GroupMoveDialog(GroupMoveUi.Ask(joinDone = true, PreviewApps, MoveMoment.AFTER), GroupMoveActions())
+        GroupMoveDialog(GroupMoveUi.Ask(joinDone = true, PreviewApps, MoveMoment.AFTER, onOlder = true), GroupMoveActions())
     }

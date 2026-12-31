@@ -24,6 +24,7 @@ import com.eazyverse.testtrack.domain.moveMoment
 import com.eazyverse.testtrack.domain.moveOpening
 import com.eazyverse.testtrack.domain.moveTarget
 import com.eazyverse.testtrack.domain.needsMove
+import com.eazyverse.testtrack.domain.olderGroups
 import com.eazyverse.testtrack.domain.undoneSteps
 import com.eazyverse.testtrack.ui.AppEntry
 import kotlinx.coroutines.Job
@@ -45,11 +46,15 @@ data class MoveApp(
 sealed interface GroupMoveUi {
     data object Hidden : GroupMoveUi
 
-    /** What is left to do. [apps] is empty before the switch and for somebody with no app to move. */
+    /**
+     * What is left to do. [apps] is empty before the switch and for somebody with no app to move.
+     * [onOlder] here and below: on an older group too, so the dialog may speak of it.
+     */
     data class Ask(
         val joinDone: Boolean,
         val apps: List<MoveApp>,
         val moment: MoveMoment,
+        val onOlder: Boolean,
     ) : GroupMoveUi {
         /** The first app not moved yet: where "Open app page" goes. */
         val openAppId: String? get() = apps.firstOrNull { !it.done }?.app?.id
@@ -64,6 +69,7 @@ sealed interface GroupMoveUi {
     data class Checking(
         val apps: List<MoveApp>,
         val moment: MoveMoment,
+        val onOlder: Boolean,
     ) : GroupMoveUi
 
     data class NotFound(
@@ -76,6 +82,7 @@ sealed interface GroupMoveUi {
     data class Done(
         val apps: List<MoveApp>,
         val moment: MoveMoment,
+        val onOlder: Boolean,
     ) : GroupMoveUi
 }
 
@@ -84,6 +91,7 @@ private enum class MovePhase { NONE, ASK, CONFIRM, AT_SHEET, CHECKING, NOT_FOUND
 private const val SAVED_PHASE = "group_move_phase"
 private const val SAVED_ACCOUNT = "group_move_account"
 private const val SAVED_APPS = "group_move_apps"
+private const val SAVED_OLDER = "group_move_older"
 private const val SAVED_LEFT = "group_move_left"
 
 /**
@@ -122,6 +130,12 @@ class GroupMoveViewModel(
 
     /** The apps the open dialog has listed, so one that moves stays on it as done. */
     private var listed by mutableStateOf(saved.get<ArrayList<String>>(SAVED_APPS)?.toSet().orEmpty())
+
+    /**
+     * The server has said this account is on a group older than [target]. Read once as the dialog
+     * opens, so nothing comes or goes in it while it is up.
+     */
+    private var onOlder by mutableStateOf(saved.get<Boolean>(SAVED_OLDER) == true)
 
     /** Counts app opens, so each one is looked at once. */
     private var opens by mutableIntStateOf(0)
@@ -167,10 +181,10 @@ class GroupMoveViewModel(
                 MovePhase.NONE, MovePhase.AT_SHEET -> GroupMoveUi.Hidden
                 MovePhase.ASK -> askUi(members, group, moment)
                 MovePhase.CONFIRM -> GroupMoveUi.ConfirmStop(askUi(members, group, moment))
-                MovePhase.CHECKING -> GroupMoveUi.Checking(lines(listed), moment)
+                MovePhase.CHECKING -> GroupMoveUi.Checking(lines(listed), moment, onOlder)
                 MovePhase.NOT_FOUND -> GroupMoveUi.NotFound(email)
                 MovePhase.COULD_NOT -> GroupMoveUi.CouldNotCheck
-                MovePhase.DONE -> GroupMoveUi.Done(lines(listed + memory(email, group)?.apps.orEmpty()), moment)
+                MovePhase.DONE -> GroupMoveUi.Done(lines(listed + memory(email, group)?.apps.orEmpty()), moment, onOlder)
             }
         }
 
@@ -321,7 +335,7 @@ class GroupMoveViewModel(
         members: MembershipViewModel,
         group: String,
         moment: MoveMoment,
-    ) = GroupMoveUi.Ask(members.isOn(group), lines(listed), moment)
+    ) = GroupMoveUi.Ask(members.isOn(group), lines(listed), moment, onOlder)
 
     private fun list(ids: Set<String>) {
         listed = ids
@@ -348,17 +362,27 @@ class GroupMoveViewModel(
         val readNow = moment == MoveMoment.BEFORE || (appsKnown && (apps?.answeredAt ?: 0L) >= openedAt)
         when (moveOpening(moment, joinFact(members, group), readNow, pending.isNotEmpty(), memory)) {
             MoveOpening.ASK -> {
-                account = email
-                list(emptySet())
+                begin(email, group, members)
                 show(email, group)
             }
             MoveOpening.FINISHED -> {
-                account = email
-                list(emptySet())
+                begin(email, group, members)
                 finish(email, group)
             }
             MoveOpening.NOTHING -> Unit
         }
+    }
+
+    /** The dialog is about to open for [email], with nothing of an earlier one. */
+    private fun begin(
+        email: String,
+        group: String,
+        members: MembershipViewModel,
+    ) {
+        account = email
+        list(emptySet())
+        onOlder = olderGroups(group, TesterGroups.inUse).any(members::isOn)
+        saved[SAVED_OLDER] = onOlder
     }
 
     private suspend fun readApps(email: String) {

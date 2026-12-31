@@ -28,6 +28,14 @@ class GroupMoveTest {
     }
 
     @Test
+    fun onlyGroupsBeforeTheTargetAreOlder() {
+        assertEquals(listOf("g1"), olderGroups("g2", listOf("g1", "g2", "g3")))
+        assertEquals(listOf("g1", "g9"), olderGroups("g10", listOf("g1", "g9", "g10")))
+        // The first group retired: nobody is told about it.
+        assertEquals(emptyList<String>(), olderGroups("g2", listOf("g2")))
+    }
+
+    @Test
     fun onlyAFreshStartOrALongAbsenceIsAnOpen() {
         assertTrue(isNewOpen(leftAt = null, now = 5, begun = false))
         assertFalse(isNewOpen(leftAt = null, now = 5, begun = true))
