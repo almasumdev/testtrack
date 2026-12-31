@@ -103,7 +103,13 @@ fun VolunteerSetupPage(
         crews.showTab(CrewPhase.OPEN)
         onBack()
     }
-    val view = vm.view { pkg -> phoneCopy(context, pkg) }?.takeIf { it.setup.id == id }
+    // Sorted when the page opens and when the crew's apps change, never as each one is installed.
+    val kept = rememberKeptOrder()
+    val view =
+        vm.view { pkg -> phoneCopy(context, pkg) }?.takeIf { it.setup.id == id }?.let { fresh ->
+            val apps = fresh.setup.apps.map { it.seatId }.sorted()
+            fresh.copy(order = kept.of("$id $apps") { fresh.rows.map { it.app.seatId } })
+        }
     var reporting by rememberSaveable { mutableStateOf<String?>(null) }
     var givingBack by rememberSaveable { mutableStateOf(false) }
     val rows =

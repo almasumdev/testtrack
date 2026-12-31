@@ -46,7 +46,6 @@ import com.eazyverse.testtrack.domain.SetupRowState
 import com.eazyverse.testtrack.domain.SetupStep
 import com.eazyverse.testtrack.domain.SetupView
 import com.eazyverse.testtrack.domain.tr
-import com.eazyverse.testtrack.ui.theme.Status
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
 import java.time.Duration

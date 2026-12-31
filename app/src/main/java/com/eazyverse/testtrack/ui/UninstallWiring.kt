@@ -7,6 +7,9 @@ import androidx.compose.ui.platform.LocalContext
 import com.eazyverse.testtrack.viewmodel.UninstallPhone
 import kotlinx.coroutines.delay
 
+/** The short pause on a ticked-off app before the next confirm opens. */
+private const val UNINSTALL_TICK_MS = 400L
+
 /**
  * What Uninstall all does on a page about the crew [id], with its run in [vm]: a tick after an app
  * is gone, then Android's next confirm. The page holds a [CrewLifecycle] for the same crew, which

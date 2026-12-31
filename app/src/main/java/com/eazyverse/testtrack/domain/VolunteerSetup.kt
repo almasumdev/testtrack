@@ -217,16 +217,22 @@ data class SetupView(
     val answers: Int = 0,
     /** They have been through the way to join the group, and Google still did not have them. */
     val groupTried: Boolean = false,
+    /** The seats in the order the page shows them, once it has one; see `ui/KeptOrder.kt`. */
+    val order: List<String> = emptyList(),
 ) {
-    /** Still to do first, then reported, then in; each part in the server's order. */
+    /**
+     * Still to do first, then reported, then in, each part in the server's order; or as [order] has
+     * them, so no row moves while the page is open.
+     */
     val rows: List<SetupRow> =
         setup.apps
             .map { app -> SetupRow(app, stateOf(app), app.seatId in tried) }
-            .sortedBy {
-                when (it.state) {
-                    SetupRowState.TO_INSTALL, SetupRowState.NOT_FROM_PLAY, SetupRowState.NOT_COUNTED -> 0
-                    SetupRowState.REPORTED -> 1
-                    SetupRowState.IN -> 2
+            .sortedBy { row ->
+                when {
+                    order.isNotEmpty() -> order.indexOf(row.app.seatId).let { if (it < 0) order.size else it }
+                    row.state == SetupRowState.IN -> 2
+                    row.state == SetupRowState.REPORTED -> 1
+                    else -> 0
                 }
             }
 

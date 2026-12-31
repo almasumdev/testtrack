@@ -64,6 +64,12 @@ class VolunteerSetupTest {
         assertEquals(2, view.toGo)
     }
 
+    @Test fun anInstalledAppKeepsItsPlaceAndTheNextOneIsTheFirstNotIn() {
+        val view = SetupView(setup(app(1), app(2), app(3)), mapOf("p1" to PhoneCopy.FROM_PLAY), order = listOf("s1", "s2", "s3"))
+        assertEquals(listOf("s1", "s2", "s3"), view.rows.map { it.app.seatId })
+        assertEquals(SetupStep.Install(app(2)), view.step)
+    }
+
     @Test fun theGroupComesBeforeAnyInstall() {
         val view = SetupView(setup(app(1), group = GroupCheck.MISSING))
         assertEquals(SetupStep.JoinGroup, view.step)

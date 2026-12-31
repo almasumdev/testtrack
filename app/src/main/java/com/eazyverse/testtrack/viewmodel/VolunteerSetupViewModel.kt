@@ -139,12 +139,12 @@ class VolunteerSetupViewModel internal constructor(
         answers = 0
         groupTried = false
         setup = null
-        setTried(emptySet())
+        keepTried(emptySet())
         outFor = null
         backFrom = null
     }
 
-    private fun setTried(seats: Set<String>) {
+    private fun keepTried(seats: Set<String>) {
         tried = seats
         saved[SAVED_TRIED] = ArrayList(seats)
     }
@@ -259,7 +259,7 @@ class VolunteerSetupViewModel internal constructor(
     private fun settleReturn(seatsHere: List<String>) {
         val seat = backFrom ?: return
         backFrom = null
-        if (seat !in seatsHere) setTried(tried + seat)
+        if (seat !in seatsHere) keepTried(tried + seat)
     }
 
     /** They leave for Play to install [app]. */
