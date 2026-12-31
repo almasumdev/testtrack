@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="card_volunteer_title">اكسب %1$d tix كل يوم</string>
+    <plurals name="card_volunteer_line">
+        <item quantity="zero">%1$s، لم تبقَ أيام</item>
+        <item quantity="one">%1$s، بقي يوم واحد</item>
+        <item quantity="two">%1$s، بقي يومان</item>
+        <item quantity="few">%1$s، بقيت %2$d أيام</item>
+        <item quantity="many">%1$s، بقي %2$d يومًا</item>
+        <item quantity="other">%1$s، بقي %2$d يوم</item>
+    </plurals>
+    <plurals name="card_volunteer_line_places">
+        <item quantity="zero">%1$s تحتاج إلى %3$d، لم تبقَ أيام</item>
+        <item quantity="one">%1$s تحتاج إلى %3$d، بقي يوم واحد</item>
+        <item quantity="two">%1$s تحتاج إلى %3$d، بقي يومان</item>
+        <item quantity="few">%1$s تحتاج إلى %3$d، بقيت %2$d أيام</item>
+        <item quantity="many">%1$s تحتاج إلى %3$d، بقي %2$d يومًا</item>
+        <item quantity="other">%1$s تحتاج إلى %3$d، بقي %2$d يوم</item>
+    </plurals>
+    <string name="card_volunteer_see">عرض المجموعة</string>
+    <string name="card_volunteer_row">تطوّع واكسب tix</string>
+    <string name="card_volunteer_row_note">افتح تطبيقات مجموعة واكسب %1$d tix كل يوم</string>
+    <string name="card_notice_more">عرض المزيد</string>
+    <string name="card_community_title">انضم إلى مجتمعنا</string>
+    <string name="card_community_body">اطلب المساعدة وتابع الأخبار وتعرّف على مطورين آخرين.</string>
+    <string name="card_community_join">انضمام</string>
+</resources>

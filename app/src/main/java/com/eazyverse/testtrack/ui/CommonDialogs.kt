@@ -267,7 +267,8 @@ private fun AskTitle(
  * button, then the answer as a small filled block ([Primary] with `small`), red when [destructive].
  *
  * When the three do not fit on one line, [alt] takes a line of its own above the other two; when
- * those two still do not fit, everything stacks at the end, the answer on top.
+ * those two still do not fit, everything stacks at the end, the answer on top. An [alt] with neither
+ * beside it stands at the end itself.
  */
 @Composable
 internal fun AskButtons(
@@ -290,7 +291,14 @@ internal fun AskButtons(
                     it,
                     Modifier.layoutId(SLOT_ALT),
                     enabled = !busy,
-                    color = if (altQuiet) t.text4 else t.accentInk,
+                    color =
+                        if (!altQuiet) {
+                            t.accentInk
+                        } else if (t.isDark) {
+                            t.text3
+                        } else {
+                            t.text4
+                        },
                     weight = if (altQuiet) FontWeight.SemiBold else FontWeight.Bold,
                     dialog = true,
                     onClick = onAlt,
@@ -328,6 +336,8 @@ internal fun AskButtons(
         val pairHeight = pair.maxOfOrNull { it.height } ?: 0
         val oneLine = altP == null || altP.width - altShift + AltGap.roundToPx() + pairWidth <= width
         when {
+            // On its own it is the way out, so it stands where that does.
+            altP != null && pair.isEmpty() -> layout(width, altP.height) { altP.placeRelative(width - altP.width, 0) }
             oneLine -> {
                 val height = maxOf(pairHeight, altP?.height ?: 0)
                 layout(width, height) {

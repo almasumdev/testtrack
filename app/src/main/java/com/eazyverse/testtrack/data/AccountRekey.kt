@@ -41,6 +41,7 @@ object AccountRekey {
         }
         VisitPictures.rekey(context, before, email)
         GroupMoveStore(context).rekey(before, email)
+        TopCardStore(context).rekey(before, email)
         FeedbackWatch.rekey(context, before, email)
         ProfileCache.rekey(before, email)
         return before

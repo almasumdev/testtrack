@@ -3,6 +3,7 @@ package com.eazyverse.testtrack
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -26,6 +27,32 @@ import kotlinx.serialization.json.Json
 /** Every page, each handed what it needs from [AppNav]. */
 @Composable
 internal fun AppPages(
+    nav: NavHostController,
+    start: String,
+    openCrew: MutableState<Boolean>,
+    openCircle: MutableState<Boolean>,
+    onSignOut: () -> Unit,
+) {
+    // A running crew that needs a volunteer: a way to earn tix, on every page where they are short.
+    val cards = rememberTopCards()
+    val offer =
+        cards.openNeed?.let { need ->
+            VolunteerOffer(need.nightTix) {
+                cards.askSpot(need.crewId)
+                nav.popBackStack(Routes.HOME, false)
+            }
+        }
+    CompositionLocalProvider(LocalVolunteerOffer provides offer) {
+        PagesGraph(nav, start, openCrew, openCircle, onSignOut)
+    }
+
+    // Over every page: another phone can change the account while any of them is showing.
+    val updateTier by AppUpdateService.tier.collectAsState()
+    MovedAccountHost(free = updateTier != UpdateTier.BLOCKED)
+}
+
+@Composable
+private fun PagesGraph(
     nav: NavHostController,
     start: String,
     openCrew: MutableState<Boolean>,
@@ -156,10 +183,6 @@ internal fun AppPages(
             Inset { AccountChangeScreen(onLeave = { if (nav.currentBackStackEntry == entry) nav.popBackStack() }) }
         }
     }
-
-    // Over every page: another phone can change the account while any of them is showing.
-    val updateTier by AppUpdateService.tier.collectAsState()
-    MovedAccountHost(free = updateTier != UpdateTier.BLOCKED)
 }
 
 /** The safe drawing inset, for every screen that is not the tab shell. */

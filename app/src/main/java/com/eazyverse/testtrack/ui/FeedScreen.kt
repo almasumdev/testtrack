@@ -41,6 +41,7 @@ import coil.request.ImageRequest
 import com.composables.icons.lucide.Bell
 import com.composables.icons.lucide.Lucide
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.CardPlace
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.viewmodel.NotifySwitch
@@ -57,6 +58,9 @@ import kotlinx.serialization.json.Json
  * tab row, and the first card sits this far below the app bar.
  */
 private val ListTop = 12.dp
+
+/** The room between two cards of the list. */
+private val ListGap = 8.dp
 
 /**
  * Circle: the community front page.
@@ -108,12 +112,19 @@ fun FeedScreen(
     val notify = rememberTurnOnNotifications()
     val involved = vm.requests.isNotEmpty() || vm.mine.isNotEmpty()
     var offeringNotify by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(involved) {
+    // One thing by itself an app open: behind a card or another dialog the offer waits for the next one.
+    val launch = LocalTopCard.current
+    val offerMay = launch?.offerMay ?: true
+    LaunchedEffect(involved, offerMay) {
         if (!involved || !notify.canAsk) return@LaunchedEffect
         val prefs = context.getSharedPreferences("feedback_notify", Context.MODE_PRIVATE)
-        if (!NotifySwitch.on && !prefs.getBoolean("asked", false)) {
+        if (NotifySwitch.on || prefs.getBoolean("asked", false)) return@LaunchedEffect
+        if (offerMay) {
             prefs.edit().putBoolean("asked", true).apply()
+            launch?.offerCame()
             offeringNotify = true
+        } else {
+            launch?.offerStoodBack()
         }
     }
     if (offeringNotify) {
@@ -190,28 +201,35 @@ fun FeedScreen(
                                 val unreached = !hold && vm.offline && vm.posts.isEmpty()
                                 val none = !hold && !vm.postsLoading && !unreached && vm.openPosts.isEmpty()
                                 if (unreached) {
-                                    RobotOffline(tr(R.string.circle_feed_offline), onRetry = { vm.load(context) })
+                                    UnderTopCard(CardPlace.CIRCLE) {
+                                        RobotOffline(tr(R.string.circle_feed_offline), onRetry = { vm.load(context) })
+                                    }
                                 } else if (none) {
-                                    RobotState(
-                                        Prop.Music,
-                                        tr(R.string.circle_feed_empty_title),
-                                        tr(R.string.circle_feed_empty_body),
-                                        action = tr(R.string.circle_ask_for_feedback),
-                                        onAction = onAsk,
-                                    )
+                                    UnderTopCard(CardPlace.CIRCLE) {
+                                        RobotState(
+                                            Prop.Music,
+                                            tr(R.string.circle_feed_empty_title),
+                                            tr(R.string.circle_feed_empty_body),
+                                            action = tr(R.string.circle_ask_for_feedback),
+                                            onAction = onAsk,
+                                        )
+                                    }
                                 } else {
+                                    val card = rememberTopCard(CardPlace.CIRCLE)
                                     LazyColumn(
                                         Modifier.fillMaxSize(),
                                         state = if (hold) rememberLazyListState() else feedbackList,
                                         contentPadding =
                                             PaddingValues(
                                                 start = Gutter,
-                                                top = ListTop,
+                                                // The card's own item brings the gap under it, and its room above.
+                                                top = if (card.host != null) ListTop - ListGap else ListTop,
                                                 end = Gutter,
                                                 bottom = Gutter + dockRoom(),
                                             ),
-                                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalArrangement = Arrangement.spacedBy(ListGap),
                                     ) {
+                                        topCard(card, before = ListGap, after = 0.dp, gutter = 0.dp)
                                         if (hold) items(SKELETON_ROWS) { FeedRequestLoadingCard() }
                                         items(if (hold) emptyList() else vm.openPosts, key = { it.id }) { post ->
                                             // Fades in, fades out and glides to its new place when the list changes.

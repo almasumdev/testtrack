@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="card_volunteer_title">Gana %1$d tix por noche</string>
+    <plurals name="card_volunteer_line">
+        <item quantity="one">%1$s, queda %2$d noche</item>
+        <item quantity="many">%1$s, quedan %2$d noches</item>
+        <item quantity="other">%1$s, quedan %2$d noches</item>
+    </plurals>
+    <plurals name="card_volunteer_line_places">
+        <item quantity="one">%1$s necesita %3$d, queda %2$d noche</item>
+        <item quantity="many">%1$s necesita %3$d, quedan %2$d noches</item>
+        <item quantity="other">%1$s necesita %3$d, quedan %2$d noches</item>
+    </plurals>
+    <string name="card_volunteer_see">Ver el equipo</string>
+    <string name="card_volunteer_row">Gana tix como voluntario</string>
+    <string name="card_volunteer_row_note">Abre las apps de un equipo, %1$d tix por noche</string>
+    <string name="card_notice_more">Ver más</string>
+    <string name="card_community_title">Únete a nuestra comunidad</string>
+    <string name="card_community_body">Pide ayuda, entérate de las novedades y conoce a otros desarrolladores.</string>
+    <string name="card_community_join">Unirme</string>
+</resources>

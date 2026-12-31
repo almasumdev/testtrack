@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,11 +16,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,6 +50,7 @@ import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.CardPlace
 import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
@@ -75,11 +81,21 @@ fun CrewOpenTab(
     volunteers: VolunteerSection? = null,
 ) {
     val notificationsOff = rememberNotificationsOff()
+    val card = rememberTopCard(CardPlace.CREW)
+    val carded = card.host != null
+    val list = rememberLazyListState()
+    val allow = !vm.firstLoad && !guide.join.signedOut && !guide.join.permissions
+    val notify = vm.running > 0 && notificationsOff
+    // The volunteer heading comes after the items over it and the crew box.
+    ShowSpot(list, volunteers, head = listOf(carded, guide.move, notify, allow).count { it } + 1)
     LazyColumn(
         Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
+        state = list,
+        // The card's own item brings the gap under it, and its room above.
+        contentPadding = PaddingValues(top = if (carded) 4.dp else 12.dp, bottom = Gutter + dockRoom()),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        topCard(card, before = 8.dp, after = 0.dp)
         // First of all, and it goes by itself once joined.
         if (guide.move) {
             item(key = "move") {
@@ -97,11 +113,11 @@ fun CrewOpenTab(
             }
         }
         // The notification tile lives here, in the list, and only while it draws, so no empty item adds a gap.
-        if (vm.running > 0 && notificationsOff) {
+        if (notify) {
             item(key = "notifications") { TestingNotifications(Modifier.padding(horizontal = Gutter)) }
         }
         // A reminder, not a step: nothing stops a seat, but the first night needs both switches.
-        if (!vm.firstLoad && !guide.join.signedOut && !guide.join.permissions) {
+        if (allow) {
             item(key = "allow") {
                 AskRow(
                     tr(R.string.seat_open_first_night),
@@ -127,6 +143,32 @@ fun CrewOpenTab(
         volunteers?.let { volunteerSpots(it) }
         crewGuide(vm.open?.runDays ?: CrewRules.RUN_DAYS, nextSize(vm.open))
     }
+}
+
+/**
+ * Brings the volunteer spot somebody asked to see into view, once the list of them is here. [head] is
+ * where the volunteer heading stands in the list; the spots are the one item after it.
+ */
+@Composable
+private fun ShowSpot(
+    list: LazyListState,
+    volunteers: VolunteerSection?,
+    head: Int,
+) {
+    val host = LocalTopCard.current ?: return
+    val spots = volunteers?.spots
+    LaunchedEffect(host.spot, spots, volunteers?.failed) {
+        val crewId = host.spot ?: return@LaunchedEffect
+        if (spots == null && volunteers?.failed != true) return@LaunchedEffect
+        list.animateScrollToItem(head)
+        val at = spots.orEmpty().indexOfFirst { it.crewId == crewId }
+        val rows = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == head + 1 }
+        // The rows are of one height, so the crew's place among them says how far down it is.
+        if (at > 0 && rows != null) list.animateScrollBy(rows.size.toFloat() * at / spots.orEmpty().size)
+        host.spotReached()
+    }
+    // Left before the list came: it is not asked for again.
+    DisposableEffect(host) { onDispose { host.spotReached() } }
 }
 
 /** The card: the crew and when it likely starts, its seats, then what is still missing, or the terms and the way in. */
