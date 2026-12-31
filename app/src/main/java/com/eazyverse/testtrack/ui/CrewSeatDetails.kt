@@ -40,6 +40,7 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.CrewAddViewModel
+import com.eazyverse.testtrack.viewmodel.needsGroupMove
 
 /*
  * The seat page's details: the testers group once it is done, the crew, how they get past a sign-in,
@@ -243,6 +244,7 @@ internal fun CrewSeatSubmit(
             boxesReady = state.boxesReady,
             busy = state.seating,
             cost = CrewRules.SEAT_COST,
+            behind = state.app.needsGroupMove,
         )
     SeatHintRow(hint, onSpot)
     Spacer(Modifier.height(8.dp))

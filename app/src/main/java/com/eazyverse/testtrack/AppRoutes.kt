@@ -20,6 +20,8 @@ import com.eazyverse.testtrack.ui.CrewSeatScreen
 import com.eazyverse.testtrack.ui.CrewViewModel
 import com.eazyverse.testtrack.ui.FeedViewModel
 import com.eazyverse.testtrack.ui.Snacks
+import com.eazyverse.testtrack.ui.verifyFailure
+import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 
 /**
@@ -38,7 +40,11 @@ internal fun NavGraphBuilder.appRoutes(
         val feed: FeedViewModel = viewModel(home)
         val context = LocalContext.current
         val appId = requireNotNull(entry.arguments?.getString("app"))
-        LaunchedEffect(appId) { if (apps.byId(appId) == null) apps.load(context) }
+        LaunchedEffect(appId) {
+            // A failure from another page belongs to that page.
+            apps.clearActionError()
+            if (apps.byId(appId) == null) apps.load(context)
+        }
         Inset {
             AskScreen(
                 // Back to the app page, which lists the request under Feedback; the snack says it is up.
@@ -57,6 +63,9 @@ internal fun NavGraphBuilder.appRoutes(
                     openCircle.value = true
                     nav.popBackStack(Routes.HOME, false)
                 },
+                onVerify = { moved -> apps.verify(context, appId, onDone = moved) },
+                verifying = apps.acting == appId && apps.actingOn == AppAction.VERIFY,
+                verifyFailure = apps.verifyFailure(),
             )
         }
     }

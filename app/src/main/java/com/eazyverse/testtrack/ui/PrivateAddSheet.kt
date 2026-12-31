@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,12 +54,16 @@ internal fun PrivateAddSheet(
     /** The address, and a way to close the sheet once the invite is sent. */
     onSend: (String, () -> Unit) -> Unit,
     onDismiss: () -> Unit,
+    /** The card for an app that has to move to our new testers group first, in place of the server's words. */
+    moveCard: (@Composable () -> Unit)? = null,
 ) {
     val t = Tt.colors
     var email by rememberSaveable { mutableStateOf("") }
     // A refusal stands for the address it was given for: change it and the sheet asks afresh.
-    val refused = refusal?.takeIf { it.email.equals(email.trim(), ignoreCase = true) }
-    val ready = looksLikeEmail(email) && refused == null && !busy
+    // The app being on an older group stands for every address.
+    val moving = refusal?.toMove == true && moveCard != null
+    val refused = refusal?.takeIf { !moving && it.email.equals(email.trim(), ignoreCase = true) }
+    val ready = looksLikeEmail(email) && refused == null && !moving && !busy
     PickerSheet(
         title = tr(R.string.lobby_add_title),
         onDismiss = onDismiss,
@@ -67,7 +73,7 @@ internal fun PrivateAddSheet(
         leading = { AppMark(packageName, appName, icon, size = 36.dp, ownIcon = true) },
     ) { close ->
         val send = { if (ready) onSend(email.trim()) { close {} } }
-        Column(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 12.dp)) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = 6.dp, bottom = 12.dp)) {
             OutlinedField(
                 value = email,
                 onValueChange = { email = it.take(EMAIL_MAX) },
@@ -80,6 +86,10 @@ internal fun PrivateAddSheet(
                 hint = if (refused != null && !refused.noAccount) refused.message else tr(R.string.lobby_add_hint),
             )
             when {
+                moving && !busy -> {
+                    Spacer(Modifier.height(12.dp))
+                    moveCard?.invoke()
+                }
                 busy -> FoundRow(null, email.trim(), null, Modifier.padding(top = 12.dp))
                 refused?.noAccount == true ->
                     IconLine(

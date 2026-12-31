@@ -258,6 +258,7 @@ internal fun AskHint(
     val t = Tt.colors
     val (icon, tone, text) =
         when (block) {
+            AskBlock.GROUP -> Triple(Lucide.TriangleAlert, t.warn, tr(R.string.seat_hint_move))
             AskBlock.SHORT -> Triple(Lucide.TriangleAlert, t.warn, trn(R.plurals.circle_hint_short, shortBy))
             AskBlock.READY -> Triple(Lucide.CircleAlert, t.accentInk, tr(R.string.circle_hint_ready))
         }

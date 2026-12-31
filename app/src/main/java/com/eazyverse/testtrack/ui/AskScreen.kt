@@ -61,9 +61,14 @@ fun AskScreen(
     onRetry: () -> Unit = {},
     /** Short of tix: back to the shell on the Circle tab, where reviews earn them. */
     onOpenCircle: () -> Unit = {},
+    /** Asking Play about an app that has to move to our new testers group; what it is given runs once it has. */
+    onVerify: (moved: () -> Unit) -> Unit = {},
+    verifying: Boolean = false,
+    verifyFailure: AskFailure? = null,
     vm: AskViewModel = viewModel(),
 ) {
-    LaunchedEffect(app?.id) { app?.let(vm::useApp) }
+    // Again when the app itself changes: it may have been moved since.
+    LaunchedEffect(app) { app?.let(vm::useApp) }
     WhileShown(onShow = vm::startLive, onHide = vm::stopLive)
     Scaffold(
         containerColor = Color.Transparent,
@@ -87,7 +92,10 @@ fun AskScreen(
                             .padding(horizontal = Gutter)
                             .padding(top = 8.dp),
                     )
-                else -> AskBody(app, vm, onDone, onOpenCircle)
+                else ->
+                    AskBody(app, vm, onDone, onOpenCircle) { spot ->
+                        GroupMoveCard(verifying, verifyFailure, spot) { onVerify(vm::moved) }
+                    }
             }
         }
     }
@@ -107,9 +115,11 @@ private fun ColumnScope.AskBody(
     vm: AskViewModel,
     onDone: () -> Unit,
     onOpenCircle: () -> Unit,
+    moveCard: @Composable (Modifier) -> Unit,
 ) {
     val dismissKeyboard = rememberDismissKeyboard()
     val scope = rememberCoroutineScope()
+    val groupSpot = remember { BringIntoViewRequester() }
     val priceSpot = remember { BringIntoViewRequester() }
     // Goes up each time the hint asks for the ready reviews, which scrolls to the first problem.
     var readyAsk by remember { mutableIntStateOf(0) }
@@ -127,6 +137,12 @@ private fun ColumnScope.AskBody(
         Spacer(Modifier.height(8.dp))
         AskAppHead(app)
         Spacer(Modifier.height(16.dp))
+        if (vm.toMove) {
+            moveCard(Modifier.bringIntoViewRequester(groupSpot))
+            Spacer(Modifier.height(16.dp))
+            // Refused for it just now: the page goes up to the card.
+            LaunchedEffect(vm.moveFirst) { if (vm.moveFirst != null) groupSpot.bringIntoView() }
+        }
         AskTrackLines(live = vm.isLive, verified = !vm.unchecked)
 
         Spacer(Modifier.height(SectionGap))
@@ -181,6 +197,7 @@ private fun ColumnScope.AskBody(
             Spacer(Modifier.height(20.dp))
             AskHint(block, vm.shortBy) {
                 when (block) {
+                    AskBlock.GROUP -> scope.launch { groupSpot.bringIntoView() }
                     AskBlock.SHORT -> scope.launch { priceSpot.bringIntoView() }
                     AskBlock.READY -> readyAsk++
                 }
@@ -188,10 +205,6 @@ private fun ColumnScope.AskBody(
             Spacer(Modifier.height(10.dp))
         } else {
             Spacer(Modifier.height(SectionGap))
-        }
-        vm.moveFirst?.let {
-            FailureLine(AskFailure(tr(R.string.circle_ask_failed), it))
-            Spacer(Modifier.height(10.dp))
         }
         Primary(
             tr(R.string.circle_ask_for_feedback),

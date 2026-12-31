@@ -11,6 +11,7 @@ import androidx.navigation.navArgument
 import com.eazyverse.testtrack.ui.CrewViewModel
 import com.eazyverse.testtrack.ui.PrivateTestScreen
 import com.eazyverse.testtrack.ui.PrivateTestersScreen
+import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.PrivateTestsViewModel
 
 /** The two private testing pages: the owner's list for one app, and one test the reader runs. */
@@ -32,8 +33,9 @@ internal fun NavGraphBuilder.privateRoutes(nav: NavHostController) {
         val home = remember(entry) { runCatching { nav.getBackStackEntry(Routes.HOME) }.getOrNull() ?: entry }
         val crews: CrewViewModel = viewModel(home)
         val privates: PrivateTestsViewModel = viewModel(home)
+        val apps: AppsViewModel = viewModel(home)
         val seat = requireNotNull(entry.arguments?.getString("seat"))
-        Inset { PrivateTestersScreen(crews, privates, seat, onBack = { nav.popBackStack() }) }
+        Inset { PrivateTestersScreen(crews, privates, apps, seat, onBack = { nav.popBackStack() }) }
     }
 
     composable(PrivateRoutes.TEST, arguments = listOf(navArgument("id") { type = NavType.StringType })) { entry ->

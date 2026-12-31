@@ -193,7 +193,7 @@ class PrivateTestsViewModel : ViewModel() {
                 throw e
             } catch (e: ApiError) {
                 if (e.code in InviteRefusal.INLINE || e.key == MOVE_NOT_VISIBLE) {
-                    refusal = InviteRefusal(address, e.code, e.message)
+                    refusal = InviteRefusal(address, e.code, e.message, toMove = e.key == MOVE_NOT_VISIBLE)
                 } else {
                     Snacks.error(e.message)
                 }

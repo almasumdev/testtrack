@@ -16,6 +16,7 @@ import com.eazyverse.testtrack.net.Listing
 import com.eazyverse.testtrack.net.MOVE_NOT_VISIBLE
 import com.eazyverse.testtrack.net.PostIn
 import com.eazyverse.testtrack.viewmodel.LiveReload
+import com.eazyverse.testtrack.viewmodel.needsGroupMove
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -109,7 +110,7 @@ class AskViewModel : ViewModel() {
         private set
 
     /** What stops the request going up, for the hint over the button; null while the balance is unknown. */
-    val blockReason: AskBlock? get() = askBlock(tix, cost, readyOk)
+    val blockReason: AskBlock? get() = askBlock(tix, cost, readyOk, toMove)
 
     /** How many tix the request is short by, for the hint. */
     val shortBy: Int get() = tix?.let { (cost - it).coerceAtLeast(0) } ?: 0
@@ -170,6 +171,7 @@ class AskViewModel : ViewModel() {
 
     /** The app on My apps this is for: its track known, nothing to look up. */
     fun useApp(app: AppEntry) {
+        behind = app.needsGroupMove
         if (appId == app.id) return
         appId = app.id
         isLive = app.live
@@ -181,9 +183,21 @@ class AskViewModel : ViewModel() {
 
     private var pendingRequest: PostIn? = null
 
-    /** The server's sentence while this app has to move to the current group; a snack would cut it. */
+    /** The app is on an older testers group, as My apps has it. */
+    private var behind by mutableStateOf(false)
+
+    /** The server's sentence once it refused because this app has to move to the current group. */
     var moveFirst by mutableStateOf<String?>(null)
         private set
+
+    /** The app has to be given our new testers group before anything can be asked for it. */
+    val toMove: Boolean get() = behind || moveFirst != null
+
+    /** Play shows the app to the new group: what was typed is still here to send. */
+    fun moved() {
+        behind = false
+        moveFirst = null
+    }
 
     fun post(onDone: () -> Unit) {
         val app = found
@@ -279,6 +293,9 @@ class AskViewModel : ViewModel() {
 
 /** Why the button waits, for the hint over it. */
 enum class AskBlock {
+    /** The app still has to be given our new testers group. */
+    GROUP,
+
     /** A ready review is too short or the same as another, or there are more than reviews. */
     READY,
 
@@ -287,15 +304,18 @@ enum class AskBlock {
 }
 
 /**
- * What stops a request going up, the first one on the page first: the ready reviews sit above the
- * price. Nothing while the balance is still unknown, when the button simply waits.
+ * What stops a request going up, the first one on the page first: the app's testers group is at the
+ * top, and the ready reviews sit above the price. Nothing else while the balance is still unknown,
+ * when the button simply waits.
  */
 internal fun askBlock(
     tix: Int?,
     cost: Int,
     readyOk: Boolean,
+    toMove: Boolean = false,
 ): AskBlock? =
     when {
+        toMove -> AskBlock.GROUP
         tix == null -> null
         !readyOk -> AskBlock.READY
         cost > tix -> AskBlock.SHORT

@@ -35,6 +35,7 @@ import com.eazyverse.testtrack.net.MOVE_NOT_VISIBLE
 import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.CrewAddViewModel
+import com.eazyverse.testtrack.viewmodel.needsGroupMove
 import com.eazyverse.testtrack.viewmodel.takeSeat
 
 /**
@@ -122,14 +123,16 @@ internal fun CrewSeatScreen(
         }
         jump = null
     }
-    val groupOpen = app != null && (!app.verified || notVisible != null)
+    // Verified, but for an older group than the crew's: still to be added to the new one.
+    val behind = app?.needsGroupMove == true
+    val groupOpen = app != null && (!app.verified || behind || notVisible != null)
     val facts = app?.let { apps.facts[it.id] }
     val failedAt = app?.let { apps.failedChecks[it.id] }
     // The newer of what the server kept and what this run was told.
     val newestFailed = failedAt != null && (facts?.checkedAt == null || failedAt >= facts.checkedAt)
     val checkedAt = if (newestFailed) failedAt else facts?.checkedAt
     val checkedOk = if (newestFailed) false else facts?.checkedOk
-    val checkFailed = notVisible != null || checkedOk == false
+    val checkFailed = notVisible != null || behind || checkedOk == false
     val waiting = waitingName?.let { SeatWaiting(it, waitingId) }
     val details =
         app?.let {
@@ -197,7 +200,13 @@ internal fun CrewSeatScreen(
                     Column(Modifier.fillMaxWidth().bringIntoViewRequester(groupSpot)) {
                         CrewSeatGroup(
                             SeatGroupState(
-                                checkLine = paused ?: lastCheckLine(checkedAt, checkedOk, System.currentTimeMillis(), notVisible),
+                                // An older check was about the older group, so it does not speak for this one.
+                                checkLine =
+                                    paused ?: if (behind && notVisible == null) {
+                                        tr(R.string.seat_group_move_first)
+                                    } else {
+                                        lastCheckLine(checkedAt, checkedOk, System.currentTimeMillis(), notVisible)
+                                    },
                                 checkFailed = checkFailed || paused != null,
                                 checking = apps.acting == app.id && apps.actingOn == AppAction.VERIFY,
                                 error = apps.actionError.takeIf { failedAt == null && paused == null },
@@ -213,6 +222,8 @@ internal fun CrewSeatScreen(
                                                 // It takes the line from the older refusal.
                                                 MOVE_NOT_VISIBLE -> notVisible = tr(R.string.seat_group_move)
                                                 CHECKS_PAUSED -> paused = it.message
+                                                // Any other no to a move stands here too, in the server's words.
+                                                else -> if (behind && !it.isAuth) notVisible = it.message
                                             }
                                         },
                                     ) { notVisible = null }

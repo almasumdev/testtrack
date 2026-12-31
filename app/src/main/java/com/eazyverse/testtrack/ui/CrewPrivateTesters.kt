@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lock
 import com.composables.icons.lucide.Lucide
@@ -27,7 +28,9 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.firstWord
 import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppNights
+import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.PrivateResults
 import com.eazyverse.testtrack.viewmodel.PrivateState
 import com.eazyverse.testtrack.viewmodel.PrivateTester
@@ -54,9 +57,12 @@ internal fun PrivateTestersRow(
 fun PrivateTestersScreen(
     crews: CrewViewModel,
     privates: PrivateTestsViewModel,
+    /** My apps, for an app that has to move to our new testers group before anybody can be asked. */
+    apps: AppsViewModel,
     seatId: String,
     onBack: () -> Unit,
 ) {
+    val context = LocalContext.current
     val crew = crews.crews.firstOrNull { c -> c.seats.any { it.id == seatId && it.mine } }
     val seat = crew?.seats?.firstOrNull { it.id == seatId }
     // Read on arrival, and again whenever the crews reload, which a private.changed event does.
@@ -79,6 +85,11 @@ fun PrivateTestersScreen(
         onRemove = { removing = it },
     )
     if (adding && crew != null && seat != null) {
+        val app = apps.apps.firstOrNull { it.pkg == seat.packageName }
+        LaunchedEffect(Unit) {
+            apps.clearActionError()
+            if (app == null && !apps.reading) apps.load(context)
+        }
         PrivateAddSheet(
             appName = seat.appName,
             packageName = seat.packageName,
@@ -91,6 +102,15 @@ fun PrivateTestersScreen(
                 adding = false
                 privates.clearRefusal()
             },
+            moveCard =
+                app?.let {
+                    {
+                        GroupMoveCard(
+                            busy = apps.acting == it.id && apps.actingOn == AppAction.VERIFY,
+                            failure = apps.verifyFailure(),
+                        ) { apps.verify(context, it.id, onDone = privates::clearRefusal) }
+                    }
+                },
         )
     }
     removing?.let { tester ->

@@ -157,10 +157,13 @@ fun seatHint(
     boxesReady: Boolean,
     busy: Boolean,
     cost: Int,
+    /** The app is on an older testers group, which is why the group is not ready. */
+    behind: Boolean = false,
 ): SeatHint {
     val signInOpen = signInNeeded && also.isBlank()
     return when {
         busy -> SeatHint(SeatHintKind.BUSY, tr(R.string.seat_hint_checking), null)
+        !groupReady && behind -> SeatHint(SeatHintKind.WARN, tr(R.string.seat_hint_move), SeatSpot.GROUP)
         !groupReady && groupFailed -> SeatHint(SeatHintKind.WARN, tr(R.string.seat_hint_not_shown), SeatSpot.GROUP)
         !groupReady -> SeatHint(SeatHintKind.TODO, tr(R.string.seat_hint_verify), SeatSpot.GROUP)
         name.isBlank() -> SeatHint(SeatHintKind.TODO, tr(R.string.seat_hint_name), SeatSpot.NAME)

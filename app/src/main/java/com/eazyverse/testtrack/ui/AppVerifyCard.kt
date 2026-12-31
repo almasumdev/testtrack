@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,6 +19,9 @@ import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
+import com.eazyverse.testtrack.viewmodel.AppsViewModel
+import com.eazyverse.testtrack.viewmodel.AskFailure
+import com.eazyverse.testtrack.viewmodel.actionFailure
 
 /**
  * An app nothing has verified, as a plain card: what to do in one line, with the other ways it gets
@@ -85,3 +89,27 @@ internal fun AppVerifyCard(
     }
     if (how) GroupHowToDialog(onDismiss = { how = false })
 }
+
+/**
+ * [AppVerifyCard] for an app that has to be given our new testers group before it can go on, on the
+ * pages that wait for it. [failure] is why the last Verify now did not do it.
+ */
+@Composable
+internal fun GroupMoveCard(
+    busy: Boolean,
+    failure: AskFailure?,
+    modifier: Modifier = Modifier,
+    onVerify: () -> Unit,
+) {
+    Column(modifier) {
+        AppVerifyCard(live = false, busy = busy, move = true, onVerify = onVerify)
+        failure?.let {
+            Spacer(Modifier.height(10.dp))
+            FailureLine(it)
+        }
+    }
+}
+
+/** Why the last Verify now failed, as the card says it; null when nothing did. */
+internal fun AppsViewModel.verifyFailure(): AskFailure? =
+    actionError?.let { actionFailure(tr(R.string.apps_action_failed), it, actionErrorKey) }

@@ -119,6 +119,8 @@ data class InviteRefusal(
     /** no_account, own_account, already_testing or declined_before; anything else is about the app. */
     val code: String,
     val message: String,
+    /** The app itself has to move to our new testers group first, whoever is asked. */
+    val toMove: Boolean = false,
 ) {
     /** No account at all: the field itself is wrong. The rest are about a person who exists. */
     val noAccount: Boolean get() = code == NO_ACCOUNT

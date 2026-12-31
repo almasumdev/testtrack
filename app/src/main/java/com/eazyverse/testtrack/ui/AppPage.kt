@@ -35,7 +35,7 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
-import com.eazyverse.testtrack.viewmodel.actionFailure
+import com.eazyverse.testtrack.viewmodel.needsGroupMove
 import kotlinx.coroutines.launch
 
 /**
@@ -141,14 +141,14 @@ fun AppPage(
                     )
                     // A verified closed app on an older group checks again here, to move to the current
                     // one. It stays verified all along.
-                    val move = app.verified && !app.live && TesterGroups.isBehind(app.testerGroup)
+                    val move = app.needsGroupMove
                     if (!app.verified || move) {
                         Spacer(Modifier.height(16.dp))
                         AppVerifyCard(app.live, running == AppAction.VERIFY, move) { if (!busy) vm.verify(context, app.id) }
                     }
-                    vm.actionError?.let {
+                    vm.verifyFailure()?.let {
                         Spacer(Modifier.height(10.dp))
-                        FailureLine(actionFailure(tr(R.string.apps_action_failed), it, vm.actionErrorKey))
+                        FailureLine(it)
                     }
                     // A live app can never go into a crew, so it has no crew block unless it was in one.
                     if (!app.live || app.crew != null) {
