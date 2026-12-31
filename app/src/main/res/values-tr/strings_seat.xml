@@ -261,8 +261,12 @@
         <item quantity="other">[b]%1$d[/b] gün</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="one">Yani her gün [b]%1$d[/b] uygulama açarsın.</item>
-        <item quantity="other">Yani her gün [b]%1$d[/b] uygulama açarsın.</item>
+        <item quantity="one">günde [b]%1$d[/b] uygulama</item>
+        <item quantity="other">günde [b]%1$d[/b] uygulama</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="one">Süren ekibinle birlikte %1$s eder.</item>
+        <item quantity="other">Süren ekiplerinle birlikte %1$s eder.</item>
     </plurals>
 
     <!-- Why an app cannot take a seat. -->

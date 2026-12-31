@@ -1,6 +1,8 @@
 package com.eazyverse.testtrack.ui
 
 import com.eazyverse.testtrack.EnglishWords
+import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.ApiCrew
 import com.eazyverse.testtrack.net.CrewList
 import kotlinx.serialization.json.Json
@@ -81,5 +83,16 @@ class CrewSizeTest {
         assertEquals(14, appsANight(1, listOf(older, newer)))
         assertEquals(29, appsANight(2, listOf(started)))
         assertEquals(0, appsANight(0, listOf(newer)))
+    }
+
+    @Test
+    fun `only a run that still asks for a night adds to a new seat's`() {
+        val started = crew("66", "full", 16, 16)
+        val over = older.copy(day = older.runDays + 1)
+        val left = older.copy(volunteer = CrewVolunteer("spot", state = "left"))
+        assertEquals(listOf(older, started), askingIn(listOf(older, started, newer, over, left)))
+        val nightly = trn(R.plurals.seat_price_nightly, older.others + newer.others)
+        assertEquals("With your running crew, that is [b]29[/b] apps a night.", trn(R.plurals.seat_price_with_runs, 1, nightly))
+        assertEquals("With your running crews, that is [b]29[/b] apps a night.", trn(R.plurals.seat_price_with_runs, 2, nightly))
     }
 }

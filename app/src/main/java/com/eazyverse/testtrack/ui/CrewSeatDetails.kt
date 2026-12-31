@@ -114,7 +114,7 @@ internal fun CrewSeatDetails(
         onAlso = vm::typeAlso,
     )
     Spacer(Modifier.height(16.dp))
-    SeatPrice(vm.tix, short, nextSize(crews.open), crews.nightly, onOpenCircle)
+    SeatPrice(vm.tix, short, nextSize(crews.open), askingIn(crews.crews), onOpenCircle)
     // Every notice goes under the rules, 16dp apart.
     // Each icon is the first glyph of its line, so a wrap runs back to the left edge.
     state.refusal?.let {
@@ -274,8 +274,8 @@ private fun SeatPrice(
     short: Boolean,
     /** The size of the crew this seat goes into. */
     size: Int,
-    /** Apps a night the runs already going ask for. */
-    nightly: Int,
+    /** The runs already asking for a night. */
+    runs: List<Crew>,
     onOpenCircle: () -> Unit,
 ) {
     val t = Tt.colors
@@ -329,6 +329,10 @@ private fun SeatPrice(
                 bold,
             ),
         )
-        RuleLine(styledN(R.plurals.seat_price_nightly, nightly + size - 1, b = bold))
+        // Alone, this seat's apps are the line above; with a run going the two add up.
+        if (runs.isNotEmpty()) {
+            val nightly = trn(R.plurals.seat_price_nightly, runs.sumOf { it.others } + size - 1)
+            RuleLine(styledSaid(trn(R.plurals.seat_price_with_runs, runs.size, nightly), bold))
+        }
     }
 }

@@ -15,6 +15,10 @@ fun nextSize(open: Crew?): Int = open?.size ?: CrewRules.SEATS
 fun filledIn(crews: List<Crew>): List<Crew> =
     crews.filter { it.role == CrewRole.MEMBER && !it.out && !it.filling && (it.phase == CrewPhase.LOBBY || it.phase == CrewPhase.RUN) }
 
+/** Of [crews], the runs that still ask the reader for a night, as a member or a volunteer. */
+fun askingIn(crews: List<Crew>): List<Crew> =
+    crews.filter { it.phase == CrewPhase.RUN && !it.out && !it.nightsDone && it.volunteer?.ended != true }
+
 /**
  * Apps a night for an account with [filled] crews that have filled, which the profile counts
  * without their sizes. One of them not in [crews] yet counts as a crew that does not say.

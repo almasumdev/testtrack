@@ -257,7 +257,10 @@
         <item quantity="other">[b]%1$d[/b] hari</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="other">Jadinya kamu membuka [b]%1$d[/b] aplikasi per hari.</item>
+        <item quantity="other">[b]%1$d[/b] aplikasi per hari</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="other">Bersama crew kamu yang sedang berjalan, totalnya %1$s.</item>
     </plurals>
 
     <!-- Picking an app: why it cannot take a seat. One short line under the app\'s name. -->

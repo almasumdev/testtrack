@@ -316,9 +316,14 @@
         <item quantity="other">[b]%1$d[/b] dias</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="one">Com isso, você fica com [b]%1$d[/b] app por dia.</item>
-        <item quantity="many">Com isso, você fica com [b]%1$d[/b] apps por dia.</item>
-        <item quantity="other">Com isso, você fica com [b]%1$d[/b] apps por dia.</item>
+        <item quantity="one">[b]%1$d[/b] app por dia</item>
+        <item quantity="many">[b]%1$d[/b] apps por dia</item>
+        <item quantity="other">[b]%1$d[/b] apps por dia</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="one">Com a sua equipe em andamento, são %1$s.</item>
+        <item quantity="many">Com as suas equipes em andamento, são %1$s.</item>
+        <item quantity="other">Com as suas equipes em andamento, são %1$s.</item>
     </plurals>
 
     <!-- Why an app cannot take a seat. -->

@@ -86,11 +86,12 @@ private fun LobbyStanding(crew: Crew) {
             checking || reported -> Tone.WARN
             else -> null
         }
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        Text(headline, Modifier.weight(1f), style = TextStyles.RowValue, color = tone?.ink() ?: Tt.colors.text)
+    Row(Modifier.fillMaxWidth()) {
+        Text(headline, Modifier.weight(1f).alignByBaseline(), style = TextStyles.RowValue, color = tone?.ink() ?: Tt.colors.text)
         Spacer(Modifier.width(12.dp))
         Text(
             detail,
+            Modifier.alignByBaseline(),
             style = TextStyles.SmallNote,
             color = Tt.colors.text3,
             textAlign = TextAlign.End,
@@ -107,16 +108,17 @@ private fun lobbyRefund(seat: CrewSeat): String =
         else -> tr(R.string.lobby_row_see_refund)
     }
 
+/** [places] is how many the strip will hold, as far as it is known. */
 @Composable
-internal fun CrewLobbyRowLoading() {
+internal fun CrewLobbyRowLoading(places: Int = CrewRules.SEATS) {
     CrewCard(padding = PaddingValues(16.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Skeleton(width = 78.dp, height = 23.dp)
             Skeleton(width = 62.dp, height = 17.dp)
         }
         Spacer(Modifier.height(14.dp))
-        CrewAppIconStrip(CrewRules.SEATS) { side ->
-            repeat(CrewRules.SEATS) { Skeleton(width = side, height = side, corner = side * 0.3f) }
+        CrewAppIconStrip(places) { side ->
+            repeat(places) { Skeleton(width = side, height = side, corner = side * 0.3f) }
         }
         Spacer(Modifier.height(9.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

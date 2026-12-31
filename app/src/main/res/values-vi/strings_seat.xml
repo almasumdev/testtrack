@@ -257,7 +257,10 @@
         <item quantity="other">[b]%1$d[/b] ngày</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="other">Tổng cộng mỗi tối bạn mở [b]%1$d[/b] app.</item>
+        <item quantity="other">[b]%1$d[/b] app mỗi tối</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="other">Cộng với nhóm đang chạy của bạn, tổng là %1$s.</item>
     </plurals>
 
     <!-- Picking an app: why it cannot take a seat. One short line under the app\'s name. -->

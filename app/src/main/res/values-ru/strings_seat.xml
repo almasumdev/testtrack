@@ -344,10 +344,16 @@
         <item quantity="other">[b]%1$d[/b] дней</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="one">Итого у вас [b]%1$d[/b] приложение в день.</item>
-        <item quantity="few">Итого у вас [b]%1$d[/b] приложения в день.</item>
-        <item quantity="many">Итого у вас [b]%1$d[/b] приложений в день.</item>
-        <item quantity="other">Итого у вас [b]%1$d[/b] приложений в день.</item>
+        <item quantity="one">[b]%1$d[/b] приложение в день</item>
+        <item quantity="few">[b]%1$d[/b] приложения в день</item>
+        <item quantity="many">[b]%1$d[/b] приложений в день</item>
+        <item quantity="other">[b]%1$d[/b] приложений в день</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="one">Вместе с вашей текущей командой это %1$s.</item>
+        <item quantity="few">Вместе с вашими текущими командами это %1$s.</item>
+        <item quantity="many">Вместе с вашими текущими командами это %1$s.</item>
+        <item quantity="other">Вместе с вашими текущими командами это %1$s.</item>
     </plurals>
 
     <!-- Picking an app -->

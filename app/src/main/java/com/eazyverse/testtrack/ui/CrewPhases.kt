@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -145,7 +144,7 @@ private fun LobbyHero(crew: Crew) {
     val checking = (crew.taken - crew.filled).coerceAtLeast(0)
     if (crew.filling) {
         CrewHero(
-            chip = tr(R.string.lobby_chip_filling, crew.filled, crew.size),
+            chip = tr(R.string.lobby_chip_filling),
             tone = Tone.ACCENT,
             icon = Lucide.Users,
             headline = trn(R.plurals.lobby_more_and_starts, crew.size - crew.filled),
@@ -251,15 +250,15 @@ private fun LobbyYourApp(
         action =
             if (crew.filling) {
                 {
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(4.dp))
                     val leaving = actions.busySeat == mine.id
-                    Secondary(
+                    InlineAction(
                         if (leaving) tr(R.string.lobby_taking_out) else tr(R.string.lobby_take_back_out),
-                        Modifier.fillMaxWidth(),
-                        destructive = true,
+                        color = Tt.colors.bad,
+                        fullWidth = true,
                         busy = leaving,
                     ) { actions.onLeave(mine) }
-                    QuietNote(trn(R.plurals.lobby_tix_come_back, CrewRules.SEAT_COST), Modifier.padding(top = 10.dp))
+                    QuietNote(trn(R.plurals.lobby_tix_come_back, CrewRules.SEAT_COST))
                 }
             } else {
                 null

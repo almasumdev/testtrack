@@ -87,7 +87,7 @@ internal fun CrewLobbyAppIcons(crew: Crew) {
                         Box(
                             Modifier
                                 .align(Alignment.BottomEnd)
-                                .size((side * 0.3f).coerceAtMost(6.dp))
+                                .size(6.dp)
                                 .clip(CircleShape)
                                 .background(Tt.colors.accentInk)
                                 .border(1.dp, Tt.colors.bg, CircleShape),

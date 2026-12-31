@@ -402,12 +402,20 @@
         <item quantity="other">[b]%1$d[/b] يوم</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="zero">بهذا يصبح عليك [b]%1$d[/b] تطبيق يوميًا.</item>
-        <item quantity="one">بهذا يصبح عليك [b]تطبيق واحد[/b] يوميًا.</item>
-        <item quantity="two">بهذا يصبح عليك [b]تطبيقان[/b] يوميًا.</item>
-        <item quantity="few">بهذا يصبح عليك [b]%1$d[/b] تطبيقات يوميًا.</item>
-        <item quantity="many">بهذا يصبح عليك [b]%1$d[/b] تطبيقًا يوميًا.</item>
-        <item quantity="other">بهذا يصبح عليك [b]%1$d[/b] تطبيق يوميًا.</item>
+        <item quantity="zero">[b]%1$d[/b] تطبيق يوميًا</item>
+        <item quantity="one">[b]تطبيق واحد[/b] يوميًا</item>
+        <item quantity="two">[b]تطبيقان[/b] يوميًا</item>
+        <item quantity="few">[b]%1$d[/b] تطبيقات يوميًا</item>
+        <item quantity="many">[b]%1$d[/b] تطبيقًا يوميًا</item>
+        <item quantity="other">[b]%1$d[/b] تطبيق يوميًا</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="zero">مع مجموعاتك الجارية، يصبح المجموع %1$s.</item>
+        <item quantity="one">مع مجموعتك الجارية، يصبح المجموع %1$s.</item>
+        <item quantity="two">مع مجموعتيك الجاريتين، يصبح المجموع %1$s.</item>
+        <item quantity="few">مع مجموعاتك الجارية، يصبح المجموع %1$s.</item>
+        <item quantity="many">مع مجموعاتك الجارية، يصبح المجموع %1$s.</item>
+        <item quantity="other">مع مجموعاتك الجارية، يصبح المجموع %1$s.</item>
     </plurals>
 
     <!-- Picking an app: why it cannot take a seat. -->

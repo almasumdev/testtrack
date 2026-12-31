@@ -257,7 +257,10 @@
         <item quantity="other">[b]%1$d[/b]日間</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="other">参加すると、1日に開くアプリは[b]%1$d[/b]個になります。</item>
+        <item quantity="other">1日[b]%1$d[/b]個</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="other">進行中のクルーと合わせて、開くアプリは%1$sになります。</item>
     </plurals>
 
     <!-- Picking an app: why it cannot take a seat. -->

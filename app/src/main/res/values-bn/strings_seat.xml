@@ -287,8 +287,12 @@
         <item quantity="other">[b]%1$d[/b] দিন</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="one">তাহলে আপনাকে প্রতি রাতে [b]%1$d[/b]টা অ্যাপ খুলতে হবে।</item>
-        <item quantity="other">তাহলে আপনাকে প্রতি রাতে [b]%1$d[/b]টা অ্যাপ খুলতে হবে।</item>
+        <item quantity="one">প্রতি রাতে [b]%1$d[/b]টা অ্যাপ</item>
+        <item quantity="other">প্রতি রাতে [b]%1$d[/b]টা অ্যাপ</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="one">আপনার চলমান crew মিলিয়ে মোট %1$s।</item>
+        <item quantity="other">আপনার চলমান crew-গুলো মিলিয়ে মোট %1$s।</item>
     </plurals>
 
     <!-- Picking an app: why it cannot take a seat. -->

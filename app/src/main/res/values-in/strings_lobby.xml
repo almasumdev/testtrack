@@ -19,7 +19,7 @@
     <string name="lobby_asked_step_wont">3. Tidak bisa di-install? Ketuk barisnya dan beri tahu.</string>
 
     <!-- The card at the top of a crew that has not started yet. -->
-    <string name="lobby_chip_filling">Terisi %1$d dari %2$d</string>
+    <string name="lobby_chip_filling">Sedang terisi</string>
     <plurals name="lobby_more_and_starts">
         <item quantity="other">Kurang %1$d lagi, langsung mulai</item>
     </plurals>

@@ -1,7 +1,9 @@
 package com.eazyverse.testtrack.ui
 
 import android.content.Context
+import com.eazyverse.testtrack.viewmodel.CrewStrips
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
+import com.eazyverse.testtrack.viewmodel.StripList
 
 /*
  * What the Crew tab reads off its view model: counts and lists worked out from the crews it holds.
@@ -51,9 +53,11 @@ val CrewViewModel.sentBack: List<CrewSeat>
 val CrewViewModel.running: Int
     get() = crews.count { it.phase == CrewPhase.RUN }
 
-/** Apps a night those runs ask for, each by its own size. */
-val CrewViewModel.nightly: Int
-    get() = crews.filter { it.phase == CrewPhase.RUN }.sumOf { it.others }
+/** Each list's strips as drawn, kept so the next first load is drawn with as many. */
+internal fun keepStrips(crews: List<Crew>) {
+    CrewStrips.keep(StripList.LOBBY, crews.filter { it.phase == CrewPhase.LOBBY }.map { it.size })
+    CrewStrips.keep(StripList.RUN, crews.filter { it.phase == CrewPhase.RUN && it.strip.isNotEmpty() }.map { it.strip.size })
+}
 
 /** The value moments a fresh answer can show: only fresh answers count. */
 internal fun CrewViewModel.noteMoments(context: Context) {

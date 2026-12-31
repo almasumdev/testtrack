@@ -232,7 +232,10 @@
         <item quantity="other">[b]%1$d[/b]일</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="other">참여하면 하루에 앱 [b]%1$d[/b]개를 열게 돼요.</item>
+        <item quantity="other">하루에 앱 [b]%1$d[/b]개</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="other">진행 중인 크루까지 더하면 %1$s를 열게 돼요.</item>
     </plurals>
     <string name="seat_block_live">Play에 출시된 앱이라 올릴 수 없어요</string>
     <string name="seat_block_waits">%1$s에서 대기 중</string>

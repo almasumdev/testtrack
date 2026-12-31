@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
@@ -22,6 +23,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.viewmodel.CrewStrips
+import com.eazyverse.testtrack.viewmodel.StripList
 
 /*
  * The crew tabs' first load, each in the shape of what is coming.
@@ -104,7 +107,7 @@ fun CrewRunLoading() {
         }
         item { CrewHeading(tr(R.string.cpage_your_runs)) }
         items(SKELETON_ROWS) { index ->
-            Box(Modifier.padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) { CrewRunRowLoading() }
+            Box(Modifier.padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) { CrewRunRowLoading(index) }
         }
     }
 }
@@ -118,8 +121,8 @@ fun CrewLobbyLoading() {
         verticalArrangement = Arrangement.spacedBy(10.dp),
         userScrollEnabled = false,
     ) {
-        items(SKELETON_ROWS) {
-            Box(Modifier.padding(horizontal = Gutter)) { CrewLobbyRowLoading() }
+        items(SKELETON_ROWS) { index ->
+            Box(Modifier.padding(horizontal = Gutter)) { CrewLobbyRowLoading(knownStrip(StripList.LOBBY, index, CrewRules.SEATS)) }
         }
     }
 }
@@ -218,5 +221,13 @@ private fun SkeletonSeats() {
         }
     }
 }
+
+/** The apps in the strip at [index] of [list] at the last load, or [unknown] on a phone that has had none. */
+@Composable
+internal fun knownStrip(
+    list: StripList,
+    index: Int,
+    unknown: Int,
+): Int = remember(list, index) { CrewStrips.at(list, index) } ?: unknown
 
 private fun Modifier.loading(what: String) = semantics(mergeDescendants = true) { contentDescription = what }

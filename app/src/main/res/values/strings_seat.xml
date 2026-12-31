@@ -351,8 +351,13 @@
         <item quantity="other">[b]%1$d[/b] days</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="one">That puts you on [b]%1$d[/b] app a night.</item>
-        <item quantity="other">That puts you on [b]%1$d[/b] apps a night.</item>
+        <item quantity="one">[b]%1$d[/b] app a night</item>
+        <item quantity="other">[b]%1$d[/b] apps a night</item>
+    </plurals>
+    <!-- Shown only with a crew running. The quantity is how many of the reader's crews are running; %1$s is seat_price_nightly, the new crew's apps included. -->
+    <plurals name="seat_price_with_runs">
+        <item quantity="one">With your running crew, that is %1$s.</item>
+        <item quantity="other">With your running crews, that is %1$s.</item>
     </plurals>
 
     <!-- Picking an app: why it cannot take a seat. One short line under the app\'s name. -->

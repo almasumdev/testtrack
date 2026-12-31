@@ -19,7 +19,7 @@
     <string name="lobby_asked_step_wont">3. Không cài được? Nhấn vào dòng đó để báo.</string>
 
     <!-- The card at the top of a crew that has not started yet. -->
-    <string name="lobby_chip_filling">Đang tuyển, %1$d/%2$d</string>
+    <string name="lobby_chip_filling">Đang tuyển</string>
     <plurals name="lobby_more_and_starts">
         <item quantity="other">Thêm %1$d app nữa là chạy</item>
     </plurals>

@@ -17,6 +17,7 @@ import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
+import com.eazyverse.testtrack.viewmodel.StripList
 
 /**
  * A running crew: the reader's app, their work, and the testers opening their app. The chat mark
@@ -112,15 +113,16 @@ internal fun headingChat(
     onChat: () -> Unit,
 ): (@Composable () -> Unit)? = if (showApp || chatEntryOf(crew) == ChatEntry.NONE) null else ({ CrewChatTileButton(crew, onChat) })
 
+/** [index] is its place in the list, for how many apps the crew there had at the last load. */
 @Composable
-internal fun CrewRunRowLoading() {
+internal fun CrewRunRowLoading(index: Int = 0) {
     CrewCard(padding = PaddingValues(16.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Skeleton(width = 78.dp, height = 23.dp)
             Skeleton(width = 65.dp, height = 17.dp)
         }
         Spacer(Modifier.height(14.dp))
-        CrewRunAppIconsLoading()
+        CrewRunAppIconsLoading(knownStrip(StripList.RUN, index, CrewRules.NIGHTLY))
         Spacer(Modifier.height(9.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Skeleton(height = 20.dp, modifier = Modifier.weight(1f))
