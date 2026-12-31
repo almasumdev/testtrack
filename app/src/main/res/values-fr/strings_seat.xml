@@ -382,14 +382,6 @@
     </plurals>
 
     <!-- Take a seat page: the testers group. -->
-    <string name="seat_group_asking">Vérification</string>
-    <string name="seat_group_again">Revérifier</string>
-    <string name="seat_group_verify">Vérifier sur Play</string>
-    <string name="seat_group_heading">Groupe de testeurs</string>
-    <string name="seat_group_not_shown">Play ne montre pas encore votre app au groupe</string>
-    <string name="seat_group_move">Play ne montre pas encore votre app à notre nouveau groupe de testeurs. Ajoutez-le à côté de l\'ancien, déployez une version, puis touchez Revérifier.</string>
-    <string name="seat_group_move_first">Cette app a encore besoin de notre nouveau groupe de testeurs. Ajoutez-le à côté de l\'ancien, déployez une version, puis touchez Revérifier.</string>
-    <string name="seat_group_how">Comment l\'ajouter</string>
     <string name="seat_group_copy_action">Copier l\'adresse du groupe de testeurs</string>
     <string name="seat_group_address">Adresse du groupe de testeurs</string>
     <string name="seat_group_copy">Copier l\'adresse</string>

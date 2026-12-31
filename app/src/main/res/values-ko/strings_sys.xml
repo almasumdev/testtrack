@@ -125,7 +125,7 @@
     <string name="sys_move_join_again">다시 가입</string>
     <string name="sys_move_later">나중에</string>
     <string name="sys_move_hide">다시 보지 않기</string>
-    <string name="sys_move_open_app">앱 페이지 열기</string>
+    <string name="sys_move_open_app">%1$s 열기</string>
     <string name="sys_move_done_title">모두 준비됐어요</string>
     <string name="sys_move_done_line">이제 새 크루에 참여할 수 있어요.</string>
     <string name="sys_move_done_app">나와 %1$s 앱 모두 새 크루에 참여할 준비가 됐어요.</string>

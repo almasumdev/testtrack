@@ -107,7 +107,7 @@
     <string name="apps_verify_live_body">Google Play no respondió cuando la agregaste. Seguimos consultando, o puedes revisar ahora.</string>
     <string name="apps_verify_closed_body">Agrega esta dirección a los testers de tu prueba cerrada y toca Verificar ahora.</string>
     <string name="apps_verify_move_title">Agrega nuestro nuevo grupo de testers</string>
-    <string name="apps_verify_move_body">TestTrack tiene un nuevo grupo de testers. Agrégalo a tu prueba cerrada, junto al anterior, y toca Verificar ahora.</string>
+    <string name="apps_verify_move_body">Agrégalo a tu prueba cerrada, junto al anterior, publica una versión y toca Verificar ahora.</string>
     <string name="apps_verify_other_title">Otras formas de verificarla</string>
     <string name="apps_verify_other_body">También se verifica cuando dos miembros de un equipo la instalan, o cuando aceptas una reseña.</string>
     <string name="apps_verify_now">Verificar ahora</string>

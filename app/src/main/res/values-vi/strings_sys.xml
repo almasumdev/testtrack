@@ -141,7 +141,7 @@
     <string name="sys_move_join_again">Vào lại</string>
     <string name="sys_move_later">Để sau</string>
     <string name="sys_move_hide">Không hiện lại</string>
-    <string name="sys_move_open_app">Mở trang app</string>
+    <string name="sys_move_open_app">Mở %1$s</string>
     <string name="sys_move_done_title">Xong hết rồi</string>
     <string name="sys_move_done_line">Bạn đã sẵn sàng cho các nhóm mới.</string>
     <string name="sys_move_done_app">Bạn và %1$s đã sẵn sàng cho các nhóm mới.</string>

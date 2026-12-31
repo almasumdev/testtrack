@@ -290,7 +290,8 @@ internal fun AskButtons(
                     it,
                     Modifier.layoutId(SLOT_ALT),
                     enabled = !busy,
-                    color = if (altQuiet) t.text3 else t.accentInk,
+                    color = if (altQuiet) t.text4 else t.accentInk,
+                    weight = if (altQuiet) FontWeight.SemiBold else FontWeight.Bold,
                     dialog = true,
                     onClick = onAlt,
                 )

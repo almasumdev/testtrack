@@ -419,20 +419,7 @@
         <item quantity="other">%1$d days ago</item>
     </plurals>
 
-    <!-- Take a seat page: the testers group. -->
-    <!-- The check button: while checking, after a failed check, and before the first. Short. -->
-    <string name="seat_group_asking">Asking Play</string>
-    <string name="seat_group_again">Check again</string>
-    <string name="seat_group_verify">Verify on Play</string>
-    <!-- Heading. -->
-    <string name="seat_group_heading">Testers group</string>
-    <string name="seat_group_not_shown">Play doesn\'t show your app to the group yet</string>
-    <!-- The same line for an app still on our older testers group. Quotes the Check again button. -->
-    <string name="seat_group_move">Play doesn\'t show your app to our new testers group yet. Add it beside the old one, roll out a release, then tap Check again.</string>
-    <!-- The same app before a check has said so. Quotes the Check again button. -->
-    <string name="seat_group_move_first">This app still needs our new testers group. Add it beside the old one, roll out a release, then tap Check again.</string>
-    <!-- Button that opens the steps. Short. -->
-    <string name="seat_group_how">How to add it</string>
+    <!-- The testers group address, wherever it stands. -->
     <!-- Screen reader: what tapping the address row does. -->
     <string name="seat_group_copy_action">Copy the testers group address</string>
     <!-- Label under the group\'s email address. -->

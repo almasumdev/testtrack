@@ -120,7 +120,7 @@
     <string name="apps_verify_live_body">لم يرد Google Play عندما أضفته. سنواصل السؤال، أو يمكنك الفحص الآن.</string>
     <string name="apps_verify_closed_body">أضف هذا العنوان إلى مختبري مسار الاختبار المغلق، ثم اضغط على «تحقق الآن».</string>
     <string name="apps_verify_move_title">أضف مجموعة Google الجديدة</string>
-    <string name="apps_verify_move_body">لدى TestTrack مجموعة Google جديدة. أضفها إلى مختبري مسار الاختبار المغلق بجانب القديمة، ثم اضغط على «تحقق الآن».</string>
+    <string name="apps_verify_move_body">أضفها إلى مختبري مسار الاختبار المغلق بجانب القديمة واطرح إصدارًا، ثم اضغط على «تحقق الآن».</string>
     <string name="apps_verify_other_title">طرق أخرى للتحقق منه</string>
     <string name="apps_verify_other_body">يتم التحقق منه أيضًا عندما يثبّته عضوان من المجموعة، أو عندما تقبل مراجعة.</string>
     <string name="apps_verify_now">تحقق الآن</string>

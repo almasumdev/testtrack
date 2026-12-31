@@ -34,7 +34,9 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.AppAction
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
+import com.eazyverse.testtrack.viewmodel.AskFailure
 import com.eazyverse.testtrack.viewmodel.CrewAddViewModel
+import com.eazyverse.testtrack.viewmodel.actionFailure
 import com.eazyverse.testtrack.viewmodel.needsGroupMove
 import com.eazyverse.testtrack.viewmodel.takeSeat
 
@@ -198,19 +200,16 @@ internal fun CrewSeatScreen(
                 // Once Play shows the app to the group, the group is a tile row at the top of the details.
                 if (groupOpen) {
                     Column(Modifier.fillMaxWidth().bringIntoViewRequester(groupSpot)) {
-                        CrewSeatGroup(
-                            SeatGroupState(
-                                // An older check was about the older group, so it does not speak for this one.
-                                checkLine =
-                                    paused ?: if (behind && notVisible == null) {
-                                        tr(R.string.seat_group_move_first)
-                                    } else {
-                                        lastCheckLine(checkedAt, checkedOk, System.currentTimeMillis(), notVisible)
-                                    },
-                                checkFailed = checkFailed || paused != null,
-                                checking = apps.acting == app.id && apps.actingOn == AppAction.VERIFY,
-                                error = apps.actionError.takeIf { failedAt == null && paused == null },
-                            ),
+                        // An older check was about the older group, so it does not speak for this one.
+                        val lastCheck = lastCheckLine(checkedAt, checkedOk.takeUnless { behind }, System.currentTimeMillis(), notVisible)
+                        val failed = tr(R.string.apps_action_failed)
+                        GroupMoveCard(
+                            busy = apps.acting == app.id && apps.actingOn == AppAction.VERIFY,
+                            failure =
+                                paused?.let { actionFailure(failed, it, CHECKS_PAUSED) }
+                                    ?: lastCheck?.let { AskFailure(failed, it) }
+                                    ?: apps.verifyFailure(),
+                            move = behind,
                             onVerify = {
                                 if (apps.acting == null) {
                                     paused = null
@@ -220,7 +219,7 @@ internal fun CrewSeatScreen(
                                         onRefused = {
                                             when (it.key) {
                                                 // It takes the line from the older refusal.
-                                                MOVE_NOT_VISIBLE -> notVisible = tr(R.string.seat_group_move)
+                                                MOVE_NOT_VISIBLE -> notVisible = tr(R.string.seat_check_stock)
                                                 CHECKS_PAUSED -> paused = it.message
                                                 // Any other no to a move stands here too, in the server's words.
                                                 else -> if (behind && !it.isAuth) notVisible = it.message
@@ -270,7 +269,7 @@ internal fun CrewSeatScreen(
                             if (error.key == CHECKS_PAUSED) notVisible = null
                             when (if (error.key == MOVE_NOT_VISIBLE) "not_visible" else error.code) {
                                 "not_visible" -> {
-                                    notVisible = if (error.key == MOVE_NOT_VISIBLE) tr(R.string.seat_group_move) else error.message
+                                    notVisible = if (error.key == MOVE_NOT_VISIBLE) tr(R.string.seat_check_stock) else error.message
                                     jump = SeatSpot.GROUP
                                 }
                                 "boxes_unticked" -> {

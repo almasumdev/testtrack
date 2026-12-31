@@ -270,15 +270,29 @@ class GroupMoveShotsTest {
         }
     }
 
-    @Test fun seat() {
+    @Test fun seat() = takeASeat("25-take-a-seat", tasks, thenEnd = "26-take-a-seat-end")
+
+    @Test fun seatDark() = takeASeat("33-take-a-seat-dark", tasks, dark = true)
+
+    /** Never shown to any group: the same card, after a check that did not find it. */
+    @Test fun seatNotShown() = takeASeat("29-take-a-seat-not-shown", tasks.copy(verifiedBy = null), failed = true)
+
+    private fun takeASeat(
+        name: String,
+        app: AppEntry,
+        failed: Boolean = false,
+        dark: Boolean = false,
+        thenEnd: String? = null,
+    ) {
         val crews = CrewViewModel().apply { preview(emptyList(), tab = CrewPhase.OPEN) }
         val apps =
             AppsViewModel().apply {
-                setState("apps", listOf(tasks))
+                setState("apps", listOf(app))
                 setState("loading", false)
+                if (failed) setState("failedChecks", mapOf(app.id to System.currentTimeMillis() - 4 * 60_000L))
             }
-        shot("25-take-a-seat", thenEnd = "26-take-a-seat-end") {
-            Inset { CrewSeatScreen(crews, apps, tasks.id, onBack = {}, onDone = {}, onOpenCircle = {}, onOpenCrew = {}) }
+        shot(name, dark, thenEnd = thenEnd) {
+            Inset { CrewSeatScreen(crews, apps, app.id, onBack = {}, onDone = {}, onOpenCircle = {}, onOpenCrew = {}) }
         }
     }
 

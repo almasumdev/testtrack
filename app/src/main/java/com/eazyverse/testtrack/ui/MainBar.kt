@@ -314,11 +314,11 @@ private fun TabIcon(
             Box(
                 Modifier
                     .align(Alignment.TopEnd)
-                    .offset(x = 4.dp, y = (-3).dp)
-                    .size(13.dp)
+                    .offset(x = 3.5.dp, y = (-2.5).dp)
+                    .size(12.dp)
                     .clip(CircleShape)
                     .background(t.bg)
-                    .padding(2.dp)
+                    .padding(1.5.dp)
                     .clip(CircleShape)
                     .background(if (alert) t.warn else t.primary),
             )

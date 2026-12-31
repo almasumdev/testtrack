@@ -100,7 +100,7 @@
     <string name="apps_verify_live_body">追加時にGoogle Playから応答がありませんでした。引き続き確認しますが、今すぐ確認することもできます。</string>
     <string name="apps_verify_closed_body">このアドレスをクローズドテストのテスターに追加してから、「今すぐ確認」をタップしてください。</string>
     <string name="apps_verify_move_title">新しいテスターグループを追加</string>
-    <string name="apps_verify_move_body">TestTrackのテスターグループが新しくなりました。古いグループは残したまま、クローズドテストに新しいグループを追加してから、「今すぐ確認」をタップしてください。</string>
+    <string name="apps_verify_move_body">古いグループは残したまま、クローズドテストに新しいグループを追加し、リリースを公開してから、「今すぐ確認」をタップしてください。</string>
     <string name="apps_verify_other_title">ほかの確認方法</string>
     <string name="apps_verify_other_body">クルーのメンバー2人がインストールするか、あなたがフィードバックを承認した場合も確認済みになります。</string>
     <string name="apps_verify_now">今すぐ確認</string>
