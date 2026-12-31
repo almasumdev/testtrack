@@ -144,7 +144,7 @@
     <string name="srv_push_excused_title">Night %1$d in %2$s is let off</string>
     <string name="srv_push_excused_body">The TestTrack team let you off that night. Nothing you owed then counts against you.</string>
     <string name="srv_push_seat_refused_title">%1$s could not go in</string>
-    <string name="srv_push_seat_in_play_body">Play shows it to the testers group, so it counts toward the fifteen.</string>
+    <string name="srv_push_seat_counts_body">Play shows it to the testers group, so it counts in the crew.</string>
     <!-- The team started the crew while this app was still being checked. %1$s is the crew. -->
     <string name="srv_push_started_without_body">%1$s was started before your app was checked.</string>
     <!-- The same, with the seat price given back. %1$s is the crew, %2$d the tix. -->
@@ -190,7 +190,7 @@
     <string name="srv_push_feedback_due_body">Write it on Google Play from the crew\'s page. After night %1$d with an app, opening it does not count until your feedback is in.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
-    <string name="srv_push_two_installed_body">Two members installed it, so it counts toward the fifteen.</string>
+    <string name="srv_push_two_installed_counts_body">Two members installed it, so it counts in the crew.</string>
     <string name="srv_push_came_back_title">%1$s came back to you</string>
     <string name="srv_push_came_back_body">Two members could not install it. Fix it, then take a seat again.</string>
     <string name="srv_push_help_check_title">Help check %1$s</string>

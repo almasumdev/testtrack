@@ -192,7 +192,7 @@
 
     <!-- Lobby tab (crews waiting to start). -->
     <string name="seat_lobby_signed_out_title">Login untuk lihat crew kamu</string>
-    <string name="seat_lobby_signed_out_line">Crew yang kamu ikuti menunggu di sini sampai 15 aplikasi terkumpul.</string>
+    <string name="seat_lobby_signed_out_line">Crew yang kamu ikuti menunggu di sini sampai 16 aplikasi terkumpul.</string>
     <string name="seat_lobby_none_title">Tidak ada crew yang menunggu</string>
     <string name="seat_lobby_none_line">Masukkan aplikasi ke crew yang masih buka, lalu tunggu di sini sampai penuh.</string>
     <string name="seat_lobby_again">Masukkan aplikasi lagi</string>
@@ -333,7 +333,7 @@
     <string name="seat_signin_question">Aplikasi kamu perlu login?</string>
     <string name="seat_signin_no">Tanpa login</string>
     <string name="seat_signin_yes">Perlu login</string>
-    <string name="seat_signin_why">Akun test yang bisa dipakai crew, seperti yang diminta di Detail login di Play Console. Dilihat 14 tester, jadi jangan pakai akun pribadi kamu.</string>
+    <string name="seat_signin_why">Akun test yang bisa dipakai crew, seperti yang diminta di Detail login di Play Console. Dilihat semua anggota crew, jadi jangan pakai akun pribadi kamu.</string>
     <string name="seat_signin_user_field">Username, email, atau nomor HP</string>
     <string name="seat_signin_password">Password</string>
     <string name="seat_signin_password_hint">Password akun test</string>

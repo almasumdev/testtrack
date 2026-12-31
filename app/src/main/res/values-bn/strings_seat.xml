@@ -216,7 +216,7 @@
 
     <!-- Lobby tab. -->
     <string name="seat_lobby_signed_out_title">আপনার crew দেখতে সাইন-ইন করুন</string>
-    <string name="seat_lobby_signed_out_line">আপনি যে crew-তে জয়েন করেছেন, 15টা অ্যাপ না আসা পর্যন্ত সেটা এখানে থাকে।</string>
+    <string name="seat_lobby_signed_out_line">আপনি যে crew-তে জয়েন করেছেন, 16টা অ্যাপ না আসা পর্যন্ত সেটা এখানে থাকে।</string>
     <string name="seat_lobby_none_title">শুরুর অপেক্ষায় কোনো crew নেই</string>
     <string name="seat_lobby_none_line">খোলা crew-তে একটা অ্যাপ দিন, crew না ভরা পর্যন্ত সেটা এখানে থাকবে।</string>
     <string name="seat_lobby_again">আবার অ্যাপ দিন</string>
@@ -369,7 +369,7 @@
     <string name="seat_signin_question">আপনার অ্যাপে কি সাইন-ইন লাগে?</string>
     <string name="seat_signin_no">সাইন-ইন লাগে না</string>
     <string name="seat_signin_yes">সাইন-ইন লাগে</string>
-    <string name="seat_signin_why">Play Console-এর \"Sign-in details\"-এ যেমন চায়, তেমন একটা টেস্ট অ্যাকাউন্ট দিন যেটা crew ব্যবহার করতে পারবে। 14 জন টেস্টার এটা দেখবেন, তাই কখনো নিজেরটা দেবেন না।</string>
+    <string name="seat_signin_why">Play Console-এর \"Sign-in details\"-এ যেমন চায়, তেমন একটা টেস্ট অ্যাকাউন্ট দিন যেটা crew ব্যবহার করতে পারবে। Crew-এর সবাই এটা দেখবেন, তাই কখনো নিজেরটা দেবেন না।</string>
     <string name="seat_signin_user_field">ইউজারনেম, ইমেইল বা ফোন</string>
     <string name="seat_signin_password">পাসওয়ার্ড</string>
     <string name="seat_signin_password_hint">টেস্ট অ্যাকাউন্টের পাসওয়ার্ড</string>

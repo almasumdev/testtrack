@@ -143,7 +143,7 @@
     <string name="srv_push_excused_title">%2$s: %1$d. gün izinlisin</string>
     <string name="srv_push_excused_body">TestTrack yönetimi sana o gün için izin verdi. O gün açman gerekenler aleyhine sayılmaz.</string>
     <string name="srv_push_seat_refused_title">%1$s ekibe giremedi</string>
-    <string name="srv_push_seat_in_play_body">Play uygulamanı testçi grubuna gösteriyor, artık on beş uygulamadan biri sayılıyor.</string>
+    <string name="srv_push_seat_counts_body">Play uygulamanı testçi grubuna gösteriyor, artık ekibin uygulamalarından biri sayılıyor.</string>
     <string name="srv_push_started_without_body">Uygulaman kontrol edilmeden %1$s ekibi başlatıldı.</string>
     <plurals name="srv_push_started_without_refunded_body">
         <item quantity="one">Uygulaman kontrol edilmeden %1$s ekibi başlatıldı. %2$d tix\'in geri geldi.</item>
@@ -183,7 +183,7 @@
     <string name="srv_push_feedback_due_body">Ekip sayfasından Google Play\'de yaz. Bir uygulamada %1$d. günden sonra, geri bildirimin gelmeden onu açman sayılmaz.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
-    <string name="srv_push_two_installed_body">İki üye yükledi, artık on beş uygulamadan biri sayılıyor.</string>
+    <string name="srv_push_two_installed_counts_body">İki üye yükledi, artık ekibin uygulamalarından biri sayılıyor.</string>
     <string name="srv_push_came_back_title">%1$s sana geri döndü</string>
     <string name="srv_push_came_back_body">İki üye yükleyemedi. Sorunu düzelt, sonra yeniden ekibe katıl.</string>
     <string name="srv_push_help_check_title">%1$s için yardımın gerekiyor</string>

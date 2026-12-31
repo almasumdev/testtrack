@@ -32,7 +32,7 @@ import com.eazyverse.testtrack.domain.tr
  */
 
 /**
- * The open crew's card as a general shape: the icon tile and two lines, the fifteen seats and three
+ * The open crew's card as a general shape: the icon tile and two lines, the seats and three
  * text bars. Nothing about steps or the button, since which of them there will be is not known yet.
  */
 @Composable
@@ -202,7 +202,7 @@ private fun CrewRowLoading(index: Int) {
     }
 }
 
-/** Fifteen seats, eight to a row like [SeatTiles], so nothing moves when the real ones land. */
+/** A new crew's seats, eight to a row like [SeatCountTiles]. An older crew's fifteen are two rows too, so nothing moves. */
 @Composable
 private fun SkeletonSeats() {
     val perRow = 8

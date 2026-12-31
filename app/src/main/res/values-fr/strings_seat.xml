@@ -238,7 +238,7 @@
 
     <!-- Lobby tab (crews waiting to start). -->
     <string name="seat_lobby_signed_out_title">Connectez-vous pour voir votre équipe</string>
-    <string name="seat_lobby_signed_out_line">Une équipe rejointe attend ici que les quinze apps soient là.</string>
+    <string name="seat_lobby_signed_out_line">Une équipe rejointe attend ici que les seize apps soient là.</string>
     <string name="seat_lobby_none_title">Aucune équipe en attente</string>
     <string name="seat_lobby_none_line">Placez une app dans l\'équipe ouverte : elle attend ici que l\'équipe soit complète.</string>
     <string name="seat_lobby_again">Replacer une app</string>
@@ -402,7 +402,7 @@
     <string name="seat_signin_question">Votre app demande une connexion ?</string>
     <string name="seat_signin_no">Sans connexion</string>
     <string name="seat_signin_yes">Avec connexion</string>
-    <string name="seat_signin_why">Un compte test pour l\'équipe, comme le demande « Informations de connexion » dans la Play Console. Quatorze testeurs le voient : jamais votre compte perso.</string>
+    <string name="seat_signin_why">Un compte test pour l\'équipe, comme le demande « Informations de connexion » dans la Play Console. Toute l\'équipe le voit : jamais votre compte perso.</string>
     <string name="seat_signin_user_field">Login, e-mail ou téléphone</string>
     <string name="seat_signin_password">Mot de passe</string>
     <string name="seat_signin_password_hint">Le mot de passe du compte test</string>

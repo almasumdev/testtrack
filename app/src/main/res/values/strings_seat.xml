@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- P7: crews open tab, rules, taking a seat. Keys start with seat_.
-     A "crew" is a group of 15 developers who test each other's apps. A "seat" is one app's place in a crew.
+     A "crew" is a group of 16 developers who test each other's apps. A "seat" is one app's place in a crew.
      [b]..[/b] is bold, [i] is where a small info icon sits. Keep the markers. -->
 <resources>
     <!-- Shared by several places on these screens. -->
@@ -38,7 +38,7 @@
         <item quantity="one">%1$d seat left</item>
         <item quantity="other">%1$d of %2$d seats left</item>
     </plurals>
-    <!-- One line: %2$s is the crew\'s name, %1$s is "9 of 15 seats left" or similar. Put the name anywhere; only it may be cut short. -->
+    <!-- One line: %2$s is the crew\'s name, %1$s is "9 of 16 seats left" or similar. Put the name anywhere; only it may be cut short. -->
     <string name="seat_open_seats_after_name">%2$s, %1$s</string>
 
     <!-- Open tab, the steps still to do before you can join. Each step name is one short line. -->
@@ -104,7 +104,7 @@
         <item quantity="one">%1$d developer</item>
         <item quantity="other">%1$d developers</item>
     </plurals>
-    <!-- %1$s is "15 developers", %2$s is "14 days". -->
+    <!-- %1$s is "16 developers", %2$s is "14 days". -->
     <string name="seat_guide_story">[b]%1$s[/b] put their apps in and open each other\'s [b]every day for %2$s[/b]. Everyone gets real testers on real phones.</string>
     <plurals name="seat_guide_testers">
         <item quantity="one">%1$d tester</item>
@@ -135,7 +135,7 @@
     <!-- Rules card: six small tiles. Each tile is a big number, a unit word beside it and a label under it.
          The number is drawn apart, so the unit has no number in it. Keep units and labels very short. -->
     <string name="seat_rules_heading">The rules</string>
-    <!-- "15 apps / in a crew" -->
+    <!-- "16 apps / in a crew" -->
     <plurals name="seat_fact_apps">
         <item quantity="one">app</item>
         <item quantity="other">apps</item>
@@ -260,7 +260,7 @@
 
     <!-- Lobby tab (crews waiting to start). -->
     <string name="seat_lobby_signed_out_title">Sign in to see your crew</string>
-    <string name="seat_lobby_signed_out_line">A crew you have joined waits here until all fifteen apps are in.</string>
+    <string name="seat_lobby_signed_out_line">A crew you have joined waits here until all sixteen apps are in.</string>
     <string name="seat_lobby_none_title">No crew waiting to start</string>
     <string name="seat_lobby_none_line">Put an app in the open crew and it waits here until the crew is full.</string>
     <!-- Button, after your app was sent back. -->
@@ -338,7 +338,7 @@
         <item quantity="one">All [b]%1$d tix[/b] come back if you take it out while the crew fills, or open every app every night to the end.</item>
         <item quantity="other">All [b]%1$d tix[/b] come back if you take it out while the crew fills, or open every app every night to the end.</item>
     </plurals>
-    <!-- %1$s is "14 apps", %2$s is "14 days", with the numbers in bold. -->
+    <!-- %1$s is "15 apps", %2$s is "14 days", with the numbers in bold. -->
     <string name="seat_price_open_others">You open the other %1$s every day for %2$s, and they open yours.</string>
     <!-- Goes into seat_price_open_others. -->
     <plurals name="seat_price_other_apps">
@@ -450,7 +450,7 @@
     <string name="seat_signin_no">No sign-in</string>
     <string name="seat_signin_yes">Needs a sign-in</string>
     <!-- "Sign-in details" is a section in Play Console, called App access before. -->
-    <string name="seat_signin_why">A test account the crew can use, as Play Console\'s Sign-in details asks for. Fourteen testers see it, so never your own.</string>
+    <string name="seat_signin_why">A test account the crew can use, as Play Console\'s Sign-in details asks for. The whole crew sees it, so never your own.</string>
     <!-- Text field labels and the hints inside them. -->
     <string name="seat_signin_user_field">Username, email or phone</string>
     <string name="seat_signin_password">Password</string>

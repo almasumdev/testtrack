@@ -15,7 +15,7 @@
     <string name="intro_progress_label">14 DAYS IN A CREW</string>
     <string name="intro_progress_title">A few minutes a night, no cost</string>
     <!-- When crew chat ships, append " Chat with your crew along the way." to this body. -->
-    <string name="intro_progress_body">Your crew of 15 opens each other\'s apps every night for 14 nights.</string>
+    <string name="intro_progress_body">Your crew of 16 opens each other\'s apps every night for 14 nights.</string>
     <string name="intro_share_label">ADD YOUR APP</string>
     <string name="intro_share_title">One link is all it takes</string>
     <string name="intro_share_body">Paste your Play link or package name, then take a crew seat or ask for feedback.</string>

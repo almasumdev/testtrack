@@ -145,14 +145,14 @@ private fun LobbyHero(crew: Crew) {
     val checking = (crew.taken - crew.filled).coerceAtLeast(0)
     if (crew.filling) {
         CrewHero(
-            chip = tr(R.string.lobby_chip_filling, crew.filled, CrewRules.SEATS),
+            chip = tr(R.string.lobby_chip_filling, crew.filled, crew.size),
             tone = Tone.ACCENT,
             icon = Lucide.Users,
-            headline = trn(R.plurals.lobby_more_and_starts, CrewRules.SEATS - crew.filled),
+            headline = trn(R.plurals.lobby_more_and_starts, crew.size - crew.filled),
             line = tr(R.string.lobby_filling_line),
             meter = {
-                SeatMeter(crew.filled, checking)
-                MeterLabels(inLine(crew.filled, checking), trn(R.plurals.lobby_meter_seats, CrewRules.SEATS))
+                SeatMeter(crew.filled, checking, crew.size)
+                MeterLabels(inLine(crew.filled, checking), trn(R.plurals.lobby_meter_seats, crew.size))
             },
         )
     } else if (crew.volunteer != null) {
@@ -190,13 +190,13 @@ private fun LobbyHero(crew: Crew) {
         )
     } else {
         CrewHero(
-            chip = tr(R.string.lobby_chip_full, CrewRules.SEATS, CrewRules.SEATS),
+            chip = tr(R.string.lobby_chip_full, crew.size, crew.size),
             tone = Tone.OK,
             icon = Lucide.Clock,
             headline = startsInLine(crew.startsIn),
-            line = trn(R.plurals.lobby_full_line, CrewRules.NIGHTLY),
+            line = trn(R.plurals.lobby_full_line, crew.others),
             meter = {
-                SeatMeter(crew.filled, checking)
+                SeatMeter(crew.filled, checking, crew.size)
                 MeterLabels(tr(R.string.lobby_everyone_in), tr(R.string.lobby_day_one_midnight))
             },
         )

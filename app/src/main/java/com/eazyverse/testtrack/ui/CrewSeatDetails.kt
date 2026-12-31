@@ -114,7 +114,7 @@ internal fun CrewSeatDetails(
         onAlso = vm::typeAlso,
     )
     Spacer(Modifier.height(16.dp))
-    SeatPrice(vm.tix, short, crews.running, onOpenCircle)
+    SeatPrice(vm.tix, short, nextSize(crews.open), crews.nightly, onOpenCircle)
     // Every notice goes under the rules, 16dp apart.
     // Each icon is the first glyph of its line, so a wrap runs back to the left edge.
     state.refusal?.let {
@@ -266,13 +266,16 @@ internal fun CrewSeatSubmit(
 /**
  * What the seat costs and what there is to pay it from, said before the button rather than as a
  * refusal after it, then the rules in three short lines, ending on what it asks of the nights: every
- * crew somebody is in is fourteen apps a night. Short of tix puts Circle one tap away at the row's end.
+ * crew somebody is in is all its other apps, every night. Short of tix puts Circle one tap away at the row's end.
  */
 @Composable
 private fun SeatPrice(
     tix: Int?,
     short: Boolean,
-    running: Int,
+    /** The size of the crew this seat goes into. */
+    size: Int,
+    /** Apps a night the runs already going ask for. */
+    nightly: Int,
     onOpenCircle: () -> Unit,
 ) {
     val t = Tt.colors
@@ -320,12 +323,12 @@ private fun SeatPrice(
             styledSaid(
                 tr(
                     R.string.seat_price_open_others,
-                    trn(R.plurals.seat_price_other_apps, CrewRules.SEATS - 1),
+                    trn(R.plurals.seat_price_other_apps, size - 1),
                     trn(R.plurals.seat_price_days, CrewRules.RUN_DAYS),
                 ),
                 bold,
             ),
         )
-        RuleLine(styledN(R.plurals.seat_price_nightly, CrewRules.nightly(running + 1), b = bold))
+        RuleLine(styledN(R.plurals.seat_price_nightly, nightly + size - 1, b = bold))
     }
 }

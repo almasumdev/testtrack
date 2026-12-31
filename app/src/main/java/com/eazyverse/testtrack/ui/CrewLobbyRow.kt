@@ -19,7 +19,7 @@ import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
- * A crew's fifteen places first, the reader's app last. Opening the card still opens its crew; the
+ * A crew's places first, the reader's app last. Opening the card still opens its crew; the
  * chat mark opens its chat. Without [showApp] the app line is left out and the chat mark moves up
  * into the heading.
  */
@@ -34,7 +34,7 @@ internal fun CrewLobbyRow(
     CrewCard(padding = PaddingValues(16.dp), onClick = onOpen) {
         CrewTileHeading(
             crewShown(crew.name),
-            if (crew.out) tr(R.string.lobby_chip_sent_back) else tr(R.string.lobby_row_count_in, crew.filled, CrewRules.SEATS),
+            if (crew.out) tr(R.string.lobby_chip_sent_back) else tr(R.string.lobby_row_count_in, crew.filled, crew.size),
             if (crew.out) Tone.BAD else null,
             trailing = headingChat(crew, showApp, onChat),
         )
@@ -78,7 +78,7 @@ private fun LobbyStanding(crew: Crew) {
             reported -> trn(R.plurals.lobby_row_check_reports, mine?.reports ?: 1)
             !crew.filling ->
                 if (crew.firstNight > 1) tr(R.string.lobby_row_your_day, crew.firstNight) else tr(R.string.lobby_row_at_midnight)
-            else -> trn(R.plurals.lobby_row_more_to_start, (CrewRules.SEATS - crew.filled).coerceAtLeast(0))
+            else -> trn(R.plurals.lobby_row_more_to_start, (crew.size - crew.filled).coerceAtLeast(0))
         }
     val tone =
         when {

@@ -150,7 +150,7 @@
     <string name="srv_push_excused_title">Soir %1$d dans %2$s : excusé</string>
     <string name="srv_push_excused_body">L\'équipe TestTrack a excusé ce soir-là pour vous. Rien de ce que vous deviez alors ne compte contre vous.</string>
     <string name="srv_push_seat_refused_title">%1$s n\'a pas pu entrer</string>
-    <string name="srv_push_seat_in_play_body">Play la montre au groupe de testeurs : elle compte parmi les quinze.</string>
+    <string name="srv_push_seat_counts_body">Play la montre au groupe de testeurs : elle compte pour compléter l\'équipe.</string>
     <string name="srv_push_started_without_body">%1$s a démarré avant la vérification de votre app.</string>
     <plurals name="srv_push_started_without_refunded_body">
         <item quantity="one">%1$s a démarré avant la vérification de votre app. Votre %2$d tix est rendu.</item>
@@ -191,7 +191,7 @@
     <string name="srv_push_feedback_due_body">Rédigez-le sur Google Play depuis la page de l\'équipe. Après le soir %1$d avec une app, l\'ouvrir ne compte plus tant que votre retour n\'est pas envoyé.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
-    <string name="srv_push_two_installed_body">Deux membres l\'ont installée : elle compte parmi les quinze.</string>
+    <string name="srv_push_two_installed_counts_body">Deux membres l\'ont installée : elle compte pour compléter l\'équipe.</string>
     <string name="srv_push_came_back_title">%1$s vous est revenue</string>
     <string name="srv_push_came_back_body">Deux membres n\'ont pas pu l\'installer. Corrigez, puis reprenez une place.</string>
     <string name="srv_push_help_check_title">Aidez à vérifier %1$s</string>

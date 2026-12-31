@@ -307,7 +307,7 @@
 
     <!-- Lobby tab. -->
     <string name="seat_lobby_signed_out_title">سجّل الدخول لرؤية مجموعتك</string>
-    <string name="seat_lobby_signed_out_line">المجموعة التي انضممت إليها تنتظر هنا حتى تكتمل التطبيقات الخمسة عشر.</string>
+    <string name="seat_lobby_signed_out_line">المجموعة التي انضممت إليها تنتظر هنا حتى تكتمل التطبيقات الستة عشر.</string>
     <string name="seat_lobby_none_title">لا توجد مجموعة بانتظار البدء</string>
     <string name="seat_lobby_none_line">أضف تطبيقًا إلى المجموعة المفتوحة، وسينتظر هنا حتى تكتمل.</string>
     <string name="seat_lobby_again">إضافة تطبيق من جديد</string>
@@ -512,7 +512,7 @@
     <string name="seat_signin_question">هل يتطلب تطبيقك تسجيل الدخول؟</string>
     <string name="seat_signin_no">دون تسجيل دخول</string>
     <string name="seat_signin_yes">يتطلب الدخول</string>
-    <string name="seat_signin_why">حساب تجريبي تستخدمه المجموعة، كما يطلب قسم «تفاصيل تسجيل الدخول» في Play Console. سيراه 14 مختبرًا، فلا تضع حسابك الشخصي أبدًا.</string>
+    <string name="seat_signin_why">حساب تجريبي تستخدمه المجموعة، كما يطلب قسم «تفاصيل تسجيل الدخول» في Play Console. سيراه كل أعضاء المجموعة، فلا تضع حسابك الشخصي أبدًا.</string>
     <string name="seat_signin_user_field">اسم المستخدم أو البريد أو الهاتف</string>
     <string name="seat_signin_password">كلمة المرور</string>
     <string name="seat_signin_password_hint">كلمة مرور الحساب التجريبي</string>

@@ -128,7 +128,7 @@
     <string name="srv_push_excused_title">Bạn được miễn ngày %1$d ở %2$s</string>
     <string name="srv_push_excused_body">Admin TestTrack đã miễn cho bạn ngày đó. App chưa mở hôm đó không bị tính lỡ.</string>
     <string name="srv_push_seat_refused_title">%1$s chưa vào nhóm được</string>
-    <string name="srv_push_seat_in_play_body">Google Group tester đã thấy app trên Play, nên app được tính vào 15 app của nhóm.</string>
+    <string name="srv_push_seat_counts_body">Google Group tester đã thấy app trên Play, nên app được tính vào số app của nhóm.</string>
     <string name="srv_push_started_without_body">%1$s đã bắt đầu trước khi app của bạn được kiểm tra.</string>
     <plurals name="srv_push_started_without_refunded_body">
         <item quantity="other">%1$s đã bắt đầu trước khi app của bạn được kiểm tra. Bạn được hoàn %2$d tix.</item>
@@ -164,7 +164,7 @@
     <string name="srv_push_feedback_due_body">Vào trang nhóm để viết góp ý trên Google Play. Với mỗi app, sau ngày %1$d, mở app sẽ không được tính cho đến khi bạn gửi góp ý.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
-    <string name="srv_push_two_installed_body">Hai thành viên đã cài được, nên app được tính vào 15 app của nhóm.</string>
+    <string name="srv_push_two_installed_counts_body">Hai thành viên đã cài được, nên app được tính vào số app của nhóm.</string>
     <string name="srv_push_came_back_title">%1$s bị trả về</string>
     <string name="srv_push_came_back_body">Hai thành viên không cài được app. Sửa xong rồi vào nhóm lại nhé.</string>
     <string name="srv_push_help_check_title">Kiểm tra giúp %1$s</string>

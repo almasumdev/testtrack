@@ -38,10 +38,14 @@ import com.eazyverse.testtrack.ui.theme.Tt
  */
 
 /** The guide's parts, in the order somebody reads them. */
-internal fun LazyListScope.crewGuide(runDays: Int = CrewRules.RUN_DAYS) {
-    item(key = "story") { GuideRow { CrewCard(padding = PaddingValues(16.dp)) { CrewStory() } } }
-    item(key = "journey") { GuideRow { CrewCard(padding = PaddingValues(16.dp)) { CrewJourney() } } }
-    item(key = "rules") { GuideRow { CrewCard(padding = PaddingValues(16.dp)) { CrewRulesCard(runDays) } } }
+internal fun LazyListScope.crewGuide(
+    runDays: Int = CrewRules.RUN_DAYS,
+    /** The size of the crew a seat here goes into. */
+    size: Int = CrewRules.SEATS,
+) {
+    item(key = "story") { GuideRow { CrewCard(padding = PaddingValues(16.dp)) { CrewStory(size) } } }
+    item(key = "journey") { GuideRow { CrewCard(padding = PaddingValues(16.dp)) { CrewJourney(size) } } }
+    item(key = "rules") { GuideRow { CrewCard(padding = PaddingValues(16.dp)) { CrewRulesCard(runDays, size) } } }
 }
 
 @Composable
@@ -52,13 +56,13 @@ private fun GuideRow(content: @Composable () -> Unit) {
 // ------------------------------------------------------------------ what a crew is
 
 @Composable
-private fun CrewStory() {
+private fun CrewStory(size: Int) {
     SmallHeading(tr(R.string.seat_guide_what), top = 0.dp)
     val strong = SpanStyle(fontWeight = FontWeight.SemiBold, color = Tt.colors.accentInk)
     Text(
         styled(
             R.string.seat_guide_story,
-            trn(R.plurals.seat_guide_developers, CrewRules.SEATS),
+            trn(R.plurals.seat_guide_developers, size),
             trn(R.plurals.common_days, CrewRules.RUN_DAYS),
             b = strong,
         ),
@@ -70,7 +74,7 @@ private fun CrewStory() {
             R.string.seat_guide_google,
             trn(R.plurals.seat_guide_testers, CrewRules.FLOOR),
             trn(R.plurals.common_days, CrewRules.RUN_DAYS),
-            CrewRules.SEATS,
+            size,
         ),
         Modifier.padding(top = 8.dp),
         style = MaterialTheme.typography.bodyMedium,
@@ -88,12 +92,12 @@ private class Step(
 
 /** Four steps, each one line under its name beside a 40dp tile, so the text is never taller than the icon. */
 @Composable
-private fun CrewJourney() {
+private fun CrewJourney(size: Int) {
     SmallHeading(tr(R.string.seat_guide_how), top = 0.dp)
     val steps =
         listOf(
-            Step(Lucide.Armchair, tr(R.string.seat_guide_fill), tr(R.string.seat_guide_fill_line, CrewRules.SEATS)),
-            Step(Lucide.Download, tr(R.string.seat_guide_install, CrewRules.NIGHTLY), tr(R.string.seat_guide_install_line)),
+            Step(Lucide.Armchair, tr(R.string.seat_guide_fill), tr(R.string.seat_guide_fill_line, size)),
+            Step(Lucide.Download, tr(R.string.seat_guide_install, size - 1), tr(R.string.seat_guide_install_line)),
             Step(
                 Lucide.Play,
                 tr(R.string.seat_guide_open),

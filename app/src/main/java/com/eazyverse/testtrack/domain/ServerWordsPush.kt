@@ -83,7 +83,9 @@ internal val serverPushLines: Map<String, ServerLine> =
         "push.excused_title" to line(R.string.srv_push_excused_title, num("night"), txt("crew")),
         "push.excused_body" to line(R.string.srv_push_excused_body),
         "push.seat_refused_title" to line(R.string.srv_push_seat_refused_title, txt("app")),
-        "push.seat_in_play_body" to line(R.string.srv_push_seat_in_play_body),
+        "push.seat_counts_body" to line(R.string.srv_push_seat_counts_body),
+        // The two old keys said fifteen: a server from before crews of sixteen still sends them.
+        "push.seat_in_play_body" to line(R.string.srv_push_seat_counts_body),
         "push.started_without_body" to line(R.string.srv_push_started_without_body, txt("crew")),
         "push.started_without_refunded_body" to counted(R.plurals.srv_push_started_without_refunded_body, "tix", txt("crew"), num("tix")),
         "push.finished_refunded_body" to
@@ -106,7 +108,8 @@ internal val serverPushLines: Map<String, ServerLine> =
         "push.apps_left_spot_body" to line(R.string.srv_push_apps_left_spot_body, txt("crew")),
         "push.feedback_due_title" to counted(R.plurals.srv_push_feedback_due_title, "count", num("count")),
         "push.feedback_due_body" to line(R.string.srv_push_feedback_due_body, num("nights")),
-        "push.two_installed_body" to line(R.string.srv_push_two_installed_body),
+        "push.two_installed_counts_body" to line(R.string.srv_push_two_installed_counts_body),
+        "push.two_installed_body" to line(R.string.srv_push_two_installed_counts_body),
         "push.came_back_title" to line(R.string.srv_push_came_back_title, txt("app")),
         "push.came_back_body" to line(R.string.srv_push_came_back_body),
         "push.help_check_title" to line(R.string.srv_push_help_check_title, txt("app")),

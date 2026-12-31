@@ -37,7 +37,7 @@ import com.composables.icons.lucide.Plus
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
- * A crew's fifteen places, drawn: as tiles with the apps in them, as tiles counted from outside,
+ * A crew's places, drawn: as tiles with the apps in them, as tiles counted from outside,
  * and as one bar of how full it is.
  */
 
@@ -47,18 +47,20 @@ import com.eazyverse.testtrack.ui.theme.Tt
  * Apps seen on Play only. One still waiting for the check is drawn behind the fill in a fainter
  * tone rather than counted into it, because the crew does not start until Play has shown it.
  *
- * Fifteen ticks rather than a smooth bar. A crew is a countable number of people and the number is
+ * A tick a seat rather than a smooth bar. A crew is a countable number of people and the number is
  * small enough to see, so counting the gaps answers "how many more" without reading the sentence.
  */
 @Composable
 fun SeatMeter(
     confirmed: Int,
     checking: Int,
+    /** The crew's own size: one tick each. */
+    size: Int,
     modifier: Modifier = Modifier,
 ) {
     val lit by animateFloatAsState(confirmed.toFloat(), tween(450), label = "seats")
     Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        repeat(CrewRules.SEATS) { index ->
+        repeat(size) { index ->
             val filled = index < lit
             val held = !filled && index < confirmed + checking
             Box(
@@ -79,20 +81,22 @@ fun SeatMeter(
 }
 
 /**
- * The crew as fifteen boxes when there are no names to put in them: the open crew, seen from
+ * The crew as boxes, eight to a row, when there are no names to put in them: the open crew, seen from
  * outside. Seen on Play is solid, still waiting is faint, free is empty.
  */
 @Composable
 fun SeatCountTiles(
     filled: Int,
     taken: Int,
+    /** The crew's own size: one box each. */
+    size: Int,
     modifier: Modifier = Modifier,
     /** The taken seats' app icons, confirmed first. A seat without one stays a coloured square. */
     icons: List<String> = emptyList(),
 ) {
     val perRow = 8
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        (0 until CrewRules.SEATS).chunked(perRow).forEach { row ->
+        (0 until size).chunked(perRow).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 row.forEach { index ->
                     if (index >= taken) {

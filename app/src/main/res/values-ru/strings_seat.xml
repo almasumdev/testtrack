@@ -261,7 +261,7 @@
 
     <!-- Lobby tab (crews waiting to start). -->
     <string name="seat_lobby_signed_out_title">Войдите, чтобы увидеть свою команду</string>
-    <string name="seat_lobby_signed_out_line">Ваша команда ждёт здесь, пока не соберутся все пятнадцать приложений.</string>
+    <string name="seat_lobby_signed_out_line">Ваша команда ждёт здесь, пока не соберутся все шестнадцать приложений.</string>
     <string name="seat_lobby_none_title">Нет команд в ожидании старта</string>
     <string name="seat_lobby_none_line">Добавьте приложение в открытую команду, и оно будет ждать здесь, пока не наберутся все.</string>
     <string name="seat_lobby_again">Добавить приложение снова</string>
@@ -440,7 +440,7 @@
     <string name="seat_signin_question">Нужен вход в приложении?</string>
     <string name="seat_signin_no">Без входа</string>
     <string name="seat_signin_yes">Нужен вход</string>
-    <string name="seat_signin_why">Тестовый аккаунт для команды, как в разделе «Учетные данные» в Play Console. Его увидят четырнадцать тестировщиков, поэтому не указывайте свой личный.</string>
+    <string name="seat_signin_why">Тестовый аккаунт для команды, как в разделе «Учетные данные» в Play Console. Его увидит вся команда, поэтому не указывайте свой личный.</string>
     <string name="seat_signin_user_field">Логин, почта или телефон</string>
     <string name="seat_signin_password">Пароль</string>
     <string name="seat_signin_password_hint">Пароль тестового аккаунта</string>

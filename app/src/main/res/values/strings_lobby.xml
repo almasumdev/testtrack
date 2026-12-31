@@ -364,7 +364,7 @@
 
     <!-- The sheet that takes a volunteer place. %1$s is the crew's name. -->
     <string name="lobby_join_title">Volunteer in %1$s</string>
-    <!-- %1$s is "Night 6 of 14", %2$s is "14 apps". -->
+    <!-- %1$s is "Night 6 of 14", %2$s is "15 apps". -->
     <string name="lobby_join_subtitle">%1$s, %2$s</string>
     <!-- [b]..[/b] is bold in the lines of this sheet. -->
     <plurals name="lobby_join_open_all">

@@ -260,7 +260,8 @@ data class ApiCrew(
     val taken: Int,
     /** Those seats' app icons, confirmed first; empty where an app has none. Never names. */
     val icons: List<String> = emptyList(),
-    val seats: Int,
+    /** The crew's own size: 16 for a new one, 15 for one from before the server said. Never assumed. */
+    val seats: Int = 15,
     /** The crew's own length: 14 unless the team extended it. Never assumed. */
     @SerialName("run_days") val runDays: Int = 14,
     /** This account's own day of the fortnight. Zero before their own midnight. */

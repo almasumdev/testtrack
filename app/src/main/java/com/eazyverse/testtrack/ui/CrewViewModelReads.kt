@@ -47,9 +47,13 @@ val CrewViewModel.toAnswer: Int
 val CrewViewModel.sentBack: List<CrewSeat>
     get() = sentBackIn(crews)
 
-/** How many runs are going, which is what the nightly figure is made of. */
+/** How many runs are going. */
 val CrewViewModel.running: Int
     get() = crews.count { it.phase == CrewPhase.RUN }
+
+/** Apps a night those runs ask for, each by its own size. */
+val CrewViewModel.nightly: Int
+    get() = crews.filter { it.phase == CrewPhase.RUN }.sumOf { it.others }
 
 /** The value moments a fresh answer can show: only fresh answers count. */
 internal fun CrewViewModel.noteMoments(context: Context) {

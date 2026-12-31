@@ -14,7 +14,7 @@
     <string name="intro_feedback_body">実際のユーザーがアプリを使い、あなたが知りたい点についてGoogle Playでフィードバックします。使うのはtixだけで、お金はかかりません。</string>
     <string name="intro_progress_label">クルーで14日間</string>
     <string name="intro_progress_title">1日数分、無料</string>
-    <string name="intro_progress_body">15人1組のクルーで、14日間毎日お互いのアプリを開きます。</string>
+    <string name="intro_progress_body">16人1組のクルーで、14日間毎日お互いのアプリを開きます。</string>
     <string name="intro_share_label">アプリを追加</string>
     <string name="intro_share_title">リンク1つでOK</string>
     <string name="intro_share_body">Playのリンクかパッケージ名を貼り付けて、クルーに参加するか、フィードバックを依頼します。</string>

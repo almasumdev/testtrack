@@ -117,7 +117,8 @@ class CrewJourneyTest {
             // people's crews on it, and a test that assumes it is alone in the world passes only
             // until somebody else uses the thing it is testing.
             val crew = mineNow(seat.id)
-            assertEquals(CrewRules.SEATS, crew.seats)
+            // A new crew's size, or one still filling from before it grew.
+            assertTrue(crew.seats == CrewRules.SEATS || crew.seats == CrewRules.OLD_SEATS)
             assertEquals(CrewRules.RUN_DAYS, crew.runDays)
             assertEquals("filling", crew.state)
             // Taken but not counted: a seat nobody has installed is somebody's intention.

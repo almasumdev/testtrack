@@ -230,7 +230,7 @@ object Api {
      *
      * Slow on purpose: the server opens the listing in a signed-in browser before it answers.
      * Which crew it lands in stays the server's decision. A client that names its own crew is a
-     * client picking which fourteen people test its app.
+     * client picking who tests its app.
      */
     suspend fun takeSeat(body: SeatIn): ApiSeat = post("/crews/seats", body)
 

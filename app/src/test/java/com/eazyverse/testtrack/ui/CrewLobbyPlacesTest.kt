@@ -42,6 +42,6 @@ class CrewLobbyPlacesTest {
                 seats = listOf(mine.copy(state = SeatState.REJECTED), other, other.copy(id = "old", state = SeatState.REMOVED)),
             )
         assertEquals(listOf(other), crewLobbyPlaces(crew).mapNotNull { it.seat })
-        assertEquals(CrewRules.SEATS, crewLobbyPlaces(crew).size)
+        assertEquals(crew.size, crewLobbyPlaces(crew).size)
     }
 }
