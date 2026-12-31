@@ -65,12 +65,25 @@ class GroupMoveTest {
     @Test
     fun anUnknownAnswerOpensNothing() {
         assertEquals(MoveOpening.NOTHING, opening(join = JoinFact.UNKNOWN, appsToMove = true))
-        assertEquals(MoveOpening.NOTHING, opening(appsKnown = false))
         // Before the switch there is no app step to wait for.
         assertEquals(MoveOpening.ASK, opening(moment = MoveMoment.BEFORE, appsKnown = false))
         assertEquals(MoveOpening.ASK, opening())
         assertEquals(MoveOpening.ASK, opening(join = JoinFact.IN, appsToMove = true))
         assertEquals(MoveOpening.NOTHING, opening(moment = MoveMoment.BEFORE, join = JoinFact.IN, appsToMove = true))
+    }
+
+    @Test
+    fun appsThatCouldNotBeReadLeaveOnlyTheJoinToAskFor() {
+        assertEquals(MoveOpening.ASK, opening(appsKnown = false))
+        assertEquals(MoveOpening.ASK, opening(appsKnown = false, appsToMove = true))
+        assertEquals(MoveOpening.NOTHING, opening(join = JoinFact.UNKNOWN, appsKnown = false))
+        // Joined: what is left is not known, so the apps are not asked about and nothing is finished.
+        val seen = MoveMemory().shown(listOf("a"))
+        assertEquals(MoveOpening.NOTHING, opening(join = JoinFact.IN, appsKnown = false, appsToMove = true, memory = seen))
+        assertEquals(MoveOpening.NOTHING, opening(join = JoinFact.IN, appsKnown = false, memory = seen))
+        // A stop of the join holds, whatever the apps are.
+        val stopped = seen.stop(setOf(MoveStep.JOIN), MoveMoment.AFTER)
+        assertEquals(MoveOpening.NOTHING, opening(appsKnown = false, appsToMove = true, memory = stopped))
     }
 
     @Test

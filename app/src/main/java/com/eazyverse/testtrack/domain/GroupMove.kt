@@ -124,8 +124,9 @@ fun undoneSteps(
     }
 
 /**
- * What this open shows. Nothing while the server has not answered about the group, or after the
- * switch about the apps: a failed or unknown read never counts as undone.
+ * What this open shows. Nothing while the server has not answered about the group: a failed or
+ * unknown read never counts as undone. Apps that could not be read do not hide a needed join, but
+ * they are never asked about, and nothing is called finished without them.
  */
 fun moveOpening(
     moment: MoveMoment,
@@ -134,10 +135,12 @@ fun moveOpening(
     appsToMove: Boolean,
     memory: MoveMemory,
 ): MoveOpening {
-    if (join == JoinFact.UNKNOWN || (moment == MoveMoment.AFTER && !appsKnown)) return MoveOpening.NOTHING
-    val undone = undoneSteps(moment, join, appsToMove)
+    if (join == JoinFact.UNKNOWN) return MoveOpening.NOTHING
+    // Before the switch there is no app step to know about.
+    val known = appsKnown || moment == MoveMoment.BEFORE
+    val undone = undoneSteps(moment, join, appsToMove && known)
     return when {
-        undone.isEmpty() -> if (memory.seen && !memory.finishedShown) MoveOpening.FINISHED else MoveOpening.NOTHING
+        undone.isEmpty() -> if (known && memory.seen && !memory.finishedShown) MoveOpening.FINISHED else MoveOpening.NOTHING
         undone.all(memory::silences) -> MoveOpening.NOTHING
         else -> MoveOpening.ASK
     }
