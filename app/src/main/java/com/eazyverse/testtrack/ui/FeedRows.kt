@@ -151,7 +151,8 @@ fun FeedAskRow(
  * A row that is about something other than adding passes its own [icon], and a [trailing] pill in
  * place of the chevron. The pill is only a look; the whole row is the target. A [leading] mark,
  * such as the app an invite is about, takes the icon tile's place. In a dialog the words may take
- * more [lines], and the [fill] is the dialog's own colour.
+ * more [lines], and the [fill] is the dialog's own colour. With [warn] it is something that has to
+ * be done: an amber edge, tile and [note].
  */
 @Composable
 fun AskRow(
@@ -164,16 +165,21 @@ fun AskRow(
     leading: (@Composable () -> Unit)? = null,
     lines: Int = 1,
     fill: Color = Tt.colors.bg,
+    warn: Boolean = false,
 ) {
     val t = Tt.colors
     Row(
         modifier
             .fillMaxWidth()
-            .tileFrame(onClick = onClick, fill = fill)
+            .tileFrame(onClick = onClick, fill = fill, line = if (warn) t.warn.copy(alpha = 0.42f) else t.cardLine)
             .padding(start = 10.dp, end = if (trailing != null) 10.dp else 12.dp, top = 9.dp, bottom = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (leading != null) leading() else IconTile(icon, 40.dp, glyph = 20.dp)
+        if (leading != null) {
+            leading()
+        } else {
+            IconTile(icon, 40.dp, glyph = 20.dp, tint = t.warn.takeIf { warn }, ground = t.warnBg.takeIf { warn })
+        }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
@@ -187,7 +193,8 @@ fun AskRow(
             Text(
                 note,
                 style = RowNote,
-                color = t.text3,
+                fontWeight = if (warn) FontWeight.Medium else null,
+                color = if (warn) t.warn else t.text3,
                 maxLines = lines,
                 overflow = TextOverflow.Ellipsis,
             )

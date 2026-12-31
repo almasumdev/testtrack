@@ -42,6 +42,7 @@ import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.labelLines
 import com.eazyverse.testtrack.domain.tr
@@ -179,12 +180,14 @@ internal fun StatusRow(status: AppStatusLine) {
             StatusTone.BODY -> t.text2
             StatusTone.QUIET -> t.text3
             StatusTone.FAINT -> t.text4
+            StatusTone.WARN -> t.warn
         }
-    val style = if (status.tone == StatusTone.ACCENT) AppTileStatusBold else AppTileStatus
+    val style = if (status.tone == StatusTone.ACCENT || status.tone == StatusTone.WARN) AppTileStatusBold else AppTileStatus
     Row(verticalAlignment = Alignment.CenterVertically) {
         when (status.mark) {
             StatusMark.DONE -> Icon(Lucide.CircleCheck, null, Modifier.size(12.dp), tint = t.ok)
             StatusMark.WAITING -> Icon(Lucide.Hourglass, null, Modifier.size(12.dp), tint = tone)
+            StatusMark.WARN -> Icon(Lucide.TriangleAlert, null, Modifier.size(12.dp), tint = tone)
             StatusMark.NONE -> Unit
         }
         if (status.mark != StatusMark.NONE) Spacer(Modifier.width(4.dp))

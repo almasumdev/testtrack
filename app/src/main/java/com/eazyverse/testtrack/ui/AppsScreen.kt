@@ -46,6 +46,7 @@ fun AppsScreen(
     vm: AppsViewModel = viewModel(),
 ) {
     val context = LocalContext.current
+    val move = rememberGroupMove()
     LaunchedEffect(Unit) { vm.load(context) }
     // A crew filling or a review arriving shows up without leaving the tab.
     WhileShown(onShow = { vm.startLive(context) }, onHide = vm::stopLive)
@@ -64,6 +65,7 @@ fun AppsScreen(
                 } else {
                     AppsBody(
                         apps = vm.apps,
+                        toMove = move.appsToMove.map { it.id }.toSet(),
                         offline = vm.offline,
                         signedOut = vm.signedOut,
                         onSignIn = onSignIn,
@@ -82,6 +84,8 @@ fun AppsScreen(
 @Composable
 fun AppsBody(
     apps: List<AppEntry>,
+    /** The ids of those still to be given our new testers group. */
+    toMove: Set<String> = emptySet(),
     loading: Boolean = false,
     offline: Boolean = false,
     signedOut: Boolean = false,
@@ -149,6 +153,7 @@ fun AppsBody(
                             openProblemFor = null
                         }
                     },
+                    toMove = app.id in toMove,
                     onOpen = { onOpen(app) },
                 )
             }

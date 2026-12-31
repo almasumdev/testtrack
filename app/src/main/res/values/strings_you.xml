@@ -170,6 +170,8 @@
     <string name="you_group_join_line">Join so owners can add you</string>
     <!-- The second line for someone who is only in our older group. -->
     <string name="you_group_new_line">There\'s a new group to join</string>
+    <!-- The second line, in amber, for someone who still has to join our new group. It must fit on one line. -->
+    <string name="you_group_move_line">Action needed. Join the new group</string>
     <!-- Value at the end of the row once joined. -->
     <string name="you_group_joined">Joined</string>
     <!-- Small button at the end of the row. -->

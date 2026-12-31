@@ -84,6 +84,7 @@ internal fun MeScreen(
     val links = LocalUriHandler.current
     val scope = rememberCoroutineScope()
     val membership = rememberMembership()
+    val move = rememberGroupMove()
     val notify = rememberTurnOnNotifications()
     val signedOut = !signedIn || vm.signedOut
     var editing by rememberSaveable { mutableStateOf(false) }
@@ -106,6 +107,7 @@ internal fun MeScreen(
                 language = language.chosen,
                 group = membership.member,
                 newGroup = membership.memberOfAny && !membership.member,
+                moveGroup = move.joinNeeded,
                 notifications = notifications,
                 invite = invite.row,
                 mailable = remember { canMail(context) },
@@ -116,7 +118,10 @@ internal fun MeScreen(
                 onLanguage = { pickingLanguage = true },
                 // On the current group, it opens the group itself; otherwise the way to join it.
                 onGroup = {
-                    if (membership.member) {
+                    val target = move.target
+                    if (target != null && move.joinNeeded) {
+                        membership.startJoin(listOf(target))
+                    } else if (membership.member) {
                         scope.launch {
                             TesterGroups.refresh()
                             val page = TesterGroups.urlOf(TesterGroups.current)

@@ -80,6 +80,21 @@ fun CrewOpenTab(
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        // First of all, and it goes by itself once joined.
+        if (guide.move) {
+            item(key = "move") {
+                AskRow(
+                    tr(R.string.sys_move_title_join),
+                    tr(R.string.seat_open_move_line),
+                    guide.onMove,
+                    Modifier.padding(horizontal = Gutter),
+                    icon = Lucide.Users,
+                    trailing = { RowPill(tr(R.string.you_group_join), PillKind.SOLID, touchTarget = false, onClick = guide.onMove) },
+                    lines = 2,
+                    warn = true,
+                )
+            }
+        }
         // The notification tile lives here, in the list, and only while it draws, so no empty item adds a gap.
         if (vm.running > 0 && notificationsOff) {
             item(key = "notifications") { TestingNotifications(Modifier.padding(horizontal = Gutter)) }
@@ -126,7 +141,8 @@ private fun OpenCrewCard(
         Spacer(Modifier.height(14.dp))
         SeatCountTiles(filled = crew?.filled ?: 0, taken = crew?.taken ?: 0, icons = crew?.icons.orEmpty())
         Spacer(Modifier.height(14.dp))
-        val steps = guide.join.missing
+        // The row at the top of the list already asks for the group.
+        val steps = guide.join.missing.filter { it != JoinStep.GROUP || !guide.move }
         when {
             vm.inOpen ->
                 OpenStatusRow(
@@ -350,4 +366,7 @@ class CrewGuide(
     /** Circle, where reviews earn tix. */
     val onCircle: () -> Unit = {},
     val onAllow: () -> Unit = {},
+    /** Still to join our new testers group: an amber row over the list, and what it does. */
+    val move: Boolean = false,
+    val onMove: () -> Unit = {},
 )

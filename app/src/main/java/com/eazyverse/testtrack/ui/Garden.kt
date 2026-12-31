@@ -230,7 +230,8 @@ val TileRadius = 14.dp
  * whole tile is the press shape, read out as [role]. Size and padding go before and after it as usual.
  *
  * [fill] is the ground inside the line: the page colour unless given, such as none at all
- * ([Color.Transparent]) for a frame drawn on a card, or the sheet's surface.
+ * ([Color.Transparent]) for a frame drawn on a card, or the sheet's surface. [line] is the hairline,
+ * in another ink where the tile warns.
  */
 @Composable
 fun Modifier.tileFrame(
@@ -238,12 +239,12 @@ fun Modifier.tileFrame(
     onClick: (() -> Unit)? = null,
     fill: Color = Tt.colors.bg,
     role: Role? = null,
+    line: Color = Tt.colors.cardLine,
 ): Modifier {
-    val t = Tt.colors
     return this
         .clip(shape)
         .background(fill)
-        .border(1.dp, t.cardLine, shape)
+        .border(1.dp, line, shape)
         .then(if (onClick != null) Modifier.clickable(role = role, onClick = onClick) else Modifier)
 }
 

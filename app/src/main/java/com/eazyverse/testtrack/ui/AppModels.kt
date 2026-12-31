@@ -69,10 +69,10 @@ data class AppEntry(
 }
 
 /** What the status line under an app's name is coloured and weighted as. */
-enum class StatusTone { ACCENT, BODY, QUIET, FAINT }
+enum class StatusTone { ACCENT, BODY, QUIET, FAINT, WARN }
 
 /** The small icon that may lead the status line. */
-enum class StatusMark { NONE, DONE, WAITING }
+enum class StatusMark { NONE, DONE, WAITING, WARN }
 
 /**
  * The one line under an app's name: [text], then [crew] the crew's name, then [tail] for a language
@@ -328,13 +328,15 @@ fun AppProblem.sentence(): String =
 /**
  * What an app is doing, in one line. The first that applies wins; problems are never here, they
  * have their own mark. The crew's length comes from the server, never from a number written here.
+ * [toMove] is an app its owner has to give our new testers group, which comes before all of it.
  */
-fun AppEntry.statusLine(): AppStatusLine {
+fun AppEntry.statusLine(toMove: Boolean = false): AppStatusLine {
     val crew = crew
     val feedback = feedback
     val state = crew?.state
     val name = crewShown(crew?.crewName.orEmpty())
     return when {
+        toMove -> AppStatusLine(tr(R.string.apps_status_move), tone = StatusTone.WARN, mark = StatusMark.WARN)
         toCheck > 0 ->
             AppStatusLine(trn(R.plurals.apps_status_to_check, toCheck, cappedCount(toCheck)), tone = StatusTone.ACCENT)
         crew != null && state == "testing" && crew.day <= crew.runDays ->

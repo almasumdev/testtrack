@@ -70,6 +70,8 @@
     <string name="seat_open_first_night">Before your first night</string>
     <string name="seat_open_allow_line">Allow usage access and the timer</string>
     <string name="seat_open_allow">Allow</string>
+    <!-- Open tab, the amber row asking to join our new testers group, under sys_move_title_join. One line. -->
+    <string name="seat_open_move_line">Needed for new crews</string>
 
     <!-- Open tab, the crew card. -->
     <string name="seat_open_in_crew">You are in this crew</string>
@@ -376,6 +378,8 @@
     <!-- The one line over the Take a seat button: the first thing still missing. It must fit on one line. -->
     <string name="seat_hint_checking">Checking it on Play the way the crew will see it</string>
     <string name="seat_hint_not_shown">Play doesn\'t show it to the group yet</string>
+    <!-- For an app still on our older testers group. Also over the Ask for feedback button. -->
+    <string name="seat_hint_move">Add the new testers group first</string>
     <string name="seat_hint_verify">Verify the testers group first</string>
     <string name="seat_hint_name">Give it a name the crew sees</string>
     <string name="seat_hint_username">Add the test account\'s username</string>
@@ -425,6 +429,8 @@
     <string name="seat_group_not_shown">Play doesn\'t show your app to the group yet</string>
     <!-- The same line for an app still on our older testers group. Quotes the Check again button. -->
     <string name="seat_group_move">Play doesn\'t show your app to our new testers group yet. Add it beside the old one, roll out a release, then tap Check again.</string>
+    <!-- The same app before a check has said so. Quotes the Check again button. -->
+    <string name="seat_group_move_first">This app still needs our new testers group. Add it beside the old one, roll out a release, then tap Check again.</string>
     <!-- Button that opens the steps. Short. -->
     <string name="seat_group_how">How to add it</string>
     <!-- Screen reader: what tapping the address row does. -->

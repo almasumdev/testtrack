@@ -3,7 +3,9 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
 import com.composables.icons.lucide.Bell
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.Languages
@@ -72,6 +74,8 @@ internal data class SettingsView(
     val group: Boolean = false,
     /** Only on an older group: the row says there is a new one. */
     val newGroup: Boolean = false,
+    /** Asked to join our new group, whatever else is joined: the row says it has to be done. */
+    val moveGroup: Boolean = false,
     /** Notifications are allowed for the app. */
     val notifications: Boolean = false,
     /** The invite line from the server; null until it answers, when the row shows its plain one. */
@@ -139,6 +143,11 @@ private fun Appearance(
     }
 }
 
+/** The words of [id] as something that has to be done. */
+@Composable
+private fun amber(id: Int): AnnotatedString =
+    AnnotatedString(tr(id), SpanStyle(color = Tt.colors.warn, fontWeight = FontWeight.SemiBold))
+
 /** What testing needs. Each row is amber, with its button, while it is not set. */
 @Composable
 private fun Testing(
@@ -147,17 +156,20 @@ private fun Testing(
 ) {
     KitHeading(tr(R.string.you_settings_testing))
     RowGroup {
-        KitCoverSwap(view.group, label = "testersGroup") { joined ->
+        KitCoverSwap(view.group && !view.moveGroup, label = "testersGroup") { joined ->
+            val move = !joined && view.moveGroup
             KitRow(
                 title = tr(R.string.you_group_title),
                 subtitle =
                     tr(
                         when {
                             joined -> R.string.you_group_joined_line
+                            move -> R.string.you_group_move_line
                             view.newGroup -> R.string.you_group_new_line
                             else -> R.string.you_group_join_line
                         },
                     ),
+                subtitleAnnotated = if (move) amber(R.string.you_group_move_line) else null,
                 icon = Lucide.Users,
                 tone = if (joined) TileTone.Accent else TileTone.Warn,
                 trailing =

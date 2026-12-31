@@ -34,6 +34,7 @@ internal fun rememberCrewGuide(
 ): CrewGuide {
     val context = LocalContext.current
     val membership = rememberMembership()
+    val move = rememberGroupMove()
     var resumes by remember { mutableIntStateOf(0) }
     val owner = LocalLifecycleOwner.current
     DisposableEffect(owner) {
@@ -60,5 +61,7 @@ internal fun rememberCrewGuide(
         onAddApp = onAddApp,
         onCircle = onOpenCircle,
         onAllow = { vm.allowPermissions(activity) },
+        move = move.joinNeeded,
+        onMove = { move.target?.let { membership.startJoin(listOf(it)) } },
     )
 }

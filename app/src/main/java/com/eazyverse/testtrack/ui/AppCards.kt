@@ -78,10 +78,12 @@ internal fun AppCard(
     /** Whether this tile's problem callout is open, and how its mark opens or closes it. */
     problemOpen: Boolean = false,
     onProblemOpenChange: (Boolean) -> Unit = {},
+    /** Its owner still has to give it our new testers group. */
+    toMove: Boolean = false,
     onOpen: () -> Unit,
 ) {
     val t = Tt.colors
-    val status = app.statusLine()
+    val status = app.statusLine(toMove)
     val problems = app.problems()
     val toCheck = app.toCheck
     // Scales with the text, but only up to 1.3x, so the column beside it keeps fitting.
