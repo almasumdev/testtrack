@@ -614,7 +614,7 @@ const fr = (h, p, body, cls = '') => `<div class="fr ${cls}"><h3>${h}</h3><p>${p
 const phone = (inner, cls = '') => `<div class="phone ${cls}">${st}${inner}</div>`;
 const scr = (html, cls = '') => `<div class="scr ${cls}" tabindex="0" role="group" aria-label="Screen, scroll to see all">${html}</div>`;
 const btn = (k, w = 'Copy') => `<button class="btn" data-t="${k}" aria-label="${w} ${esc(T[k].l)}">${w}</button>`;
-const cp = (k, open) => `<div class="cp"><details${open ? ' open' : ''}><summary><span>${T[k].l}${T[k].max ? ` <small>${T[k].t.length} of ${T[k].max}</small>` : ''}</span></summary>${tx(T[k].t)}</details><div class="bs">${btn(k)}</div></div>`;
+const cp = (k, open) => `<div class="cp"><details${open || /_desc$/.test(k) ? " open" : ""}><summary><span>${T[k].l}${T[k].max ? ` <small>${T[k].t.length} of ${T[k].max}</small>` : ''}</span></summary>${tx(T[k].t)}</details><div class="bs">${btn(k)}</div></div>`;
 const cpw = (k, bn) => `<div class="pan"><div class="cp${bn ? ' two' : ''}"><details open><summary><span>${T[k].l}</span></summary>${tx(T[k].t)}</details><div class="bs">${btn(k)}${bn ? btn(k + '_bn', 'বাংলা') : ''}</div></div></div>`;
 const rule = n => `<div class="cp two"><details><summary><span>Rule ${n}: ${T[`r${n}t`].t}</span></summary>${tx(T[`r${n}d`].t)}</details><div class="bs">${btn(`r${n}t`, 'Title')}${btn(`r${n}d`, 'Text')}</div></div>`;
 const pan = (body, cls = '') => `<div class="pan ${cls}"><h3>Copy and paste</h3>${body}</div>`;
