@@ -16,6 +16,7 @@ import com.eazyverse.testtrack.domain.SlotHold
 import com.eazyverse.testtrack.domain.afterRefusalOf
 import com.eazyverse.testtrack.domain.slotHoldOf
 import com.eazyverse.testtrack.domain.tr
+import com.eazyverse.testtrack.net.FIRST_GROUP
 import java.time.Instant
 
 /*
@@ -70,6 +71,8 @@ data class MyReview(
     /** Refused: whether the reviewer has answered, and until when they can (see [afterRefusalOf]). */
     val answered: Boolean = false,
     val answerUntil: String? = ANSWER_TIME_UNKNOWN,
+    /** The testers group it takes to install it. */
+    val testerGroup: String = FIRST_GROUP,
 ) {
     /** Whose turn it is on a refused one. */
     fun afterRefusal(now: Instant = Instant.now()): AfterRefusal = afterRefusalOf(state, answered, answerUntil, now)

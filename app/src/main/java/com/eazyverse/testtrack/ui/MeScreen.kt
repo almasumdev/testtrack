@@ -44,8 +44,8 @@ import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pencil
 import com.eazyverse.testtrack.BuildConfig
-import com.eazyverse.testtrack.Config
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.dateFormat
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
@@ -114,7 +114,18 @@ internal fun MeScreen(
                 onMode = { ThemeChoice.choose(context, it) },
                 onLanguage = { pickingLanguage = true },
                 // Joined, it opens the group itself; otherwise the check, and the way to join.
-                onGroup = { if (membership.member) links.openUri(Config.GROUP_URL) else membership.startJoin() },
+                onGroup = {
+                    if (membership.member) {
+                        scope.launch {
+                            TesterGroups.refresh()
+                            val page = TesterGroups.urlOf(TesterGroups.current)
+                            // No address yet: the sheet asks, and says if it could not.
+                            if (page.isEmpty()) membership.startJoin() else links.openUri(page)
+                        }
+                    } else {
+                        membership.startJoin()
+                    }
+                },
                 onNotifications = notify.tap,
                 onAbout = onAbout,
                 onRate = {

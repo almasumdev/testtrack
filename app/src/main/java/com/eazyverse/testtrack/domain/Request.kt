@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.domain
 
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.net.FIRST_GROUP
 import java.time.Instant
 
 /*
@@ -44,6 +45,8 @@ data class Request(
     val closedAt: Long? = null,
     /** The tix that came back when it closed; null when not known. */
     val refunded: Int? = null,
+    /** The testers group its app is shared with. */
+    val testerGroup: String = FIRST_GROUP,
 ) {
     /** The developer can tap Fixed: it is paused, or testers have told them it will not install. */
     val canFix: Boolean get() = !closed && (unlisted || openReports > 0)

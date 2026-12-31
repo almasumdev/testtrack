@@ -10,6 +10,8 @@ import com.eazyverse.testtrack.data.DebugOverrides
 import com.eazyverse.testtrack.data.GateResult
 import com.eazyverse.testtrack.data.GroupGate
 import com.eazyverse.testtrack.data.Session
+import com.eazyverse.testtrack.data.TesterGroups
+import com.eazyverse.testtrack.net.FIRST_GROUP
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -49,25 +51,53 @@ sealed interface GroupUi {
     ) : GroupUi
 }
 
-/** What the view model needs from the outside: the account, the answer and where a yes is kept. */
+/** What the view model needs from the outside: the account, the groups, the answer and where a yes is kept. */
 internal interface GroupPort {
     val email: String?
-    val member: Boolean
+
+    /** The key of the group new people are asked to join. */
+    val current: String
+
+    fun member(group: String): Boolean
+
+    /** Ask the server which groups there are, so [current] and the addresses are up to date. */
+    suspend fun refresh()
+
+    /** The address of [group] is known, so the way to join can be shown at once. */
+    fun hasAddress(group: String): Boolean
 
     /** [afterJoin]: this look follows the person acting on the join steps (not a gate, launch or quiet look). */
-    suspend fun check(afterJoin: Boolean): GateResult
+    suspend fun check(
+        afterJoin: Boolean,
+        group: String,
+    ): GateResult
 
-    fun saveMember(value: Boolean)
+    fun saveMember(
+        group: String,
+        value: Boolean,
+    )
 }
 
 /** The real thing. A yes reads as a no while the debug switch "Force not in testers group" is on. */
 internal object LivePort : GroupPort {
     override val email: String? get() = Session.email
-    override val member: Boolean get() = Session.isGroupMember
+    override val current: String get() = TesterGroups.current
 
-    override suspend fun check(afterJoin: Boolean): GateResult = DebugOverrides.group(GroupGate.check(afterJoin))
+    override fun member(group: String): Boolean = Session.isGroupMember(group)
 
-    override fun saveMember(value: Boolean) = Session.updateMember(value)
+    override suspend fun refresh() = TesterGroups.refresh()
+
+    override fun hasAddress(group: String): Boolean = TesterGroups.emailOf(group).isNotEmpty()
+
+    override suspend fun check(
+        afterJoin: Boolean,
+        group: String,
+    ): GateResult = DebugOverrides.group(GroupGate.check(afterJoin, group))
+
+    override fun saveMember(
+        group: String,
+        value: Boolean,
+    ) = Session.updateMember(group, value)
 }
 
 /** The Checking face stays at least this long, so a fast answer does not flash by unread. */
@@ -82,14 +112,20 @@ internal const val DISMISS_GRACE_MS = 800L
 /** Saved with the activity: the account the sheet was left open for while the group page is in front. */
 private const val SAVED_WAITING = "group_sheet_waiting_for"
 
+/** And the group that sheet was about. */
+private const val SAVED_GROUP = "group_sheet_group"
+
 /**
- * Whether this account is on the testers group, and the one sheet that gets it there.
+ * Which testers groups this account is on, and the one sheet that gets it there.
  *
  * Being on the group is what lets an owner add somebody to a closed test, so a review or a crew
  * test from outside it cannot be done properly. Signing in never opens the sheet. It is asked in
  * front of every action that needs it (see [require]), and from the places that are about joining
  * (see [startJoin]). Once the server says yes it is remembered on the phone and nobody is asked
  * again; a no is never remembered, so joining takes effect the next time anything is tapped.
+ *
+ * Each app is shared with one group, so the yes is kept per group key. Where something needs two
+ * groups the sheet asks about one and then the other.
  *
  * Every check has an id. Only the newest check of the sheet that is open may change what it shows;
  * an older answer, or one that arrives after the sheet was closed, never lands in a sheet. A late
@@ -109,7 +145,8 @@ class MembershipViewModel internal constructor(
 
     private val scope: CoroutineScope get() = injected ?: viewModelScope
 
-    val member: Boolean get() = port.member
+    /** On the group new people are asked to join. */
+    val member: Boolean get() = port.member(port.current)
     val email: String get() = port.email.orEmpty()
 
     /** What the sheet shows; null while it is closed. */
@@ -118,6 +155,13 @@ class MembershipViewModel internal constructor(
 
     /** The sheet is up. */
     val asking: Boolean get() = ui != null
+
+    /** The key of the group the open sheet is about. */
+    var group by mutableStateOf(FIRST_GROUP)
+        private set
+
+    /** The groups the sheet asks about after [group]. */
+    private var later: List<String> = emptyList()
 
     private var pending: (() -> Unit)? = null
 
@@ -130,6 +174,7 @@ class MembershipViewModel internal constructor(
         set(value) {
             field = value
             saved[SAVED_WAITING] = if (value) sheetFor else null
+            saved[SAVED_GROUP] = if (value) group else null
         }
 
     /** The app is in the background (paused), so a dismiss now was not somebody's hand. */
@@ -159,6 +204,7 @@ class MembershipViewModel internal constructor(
         val waiting = saved.get<String>(SAVED_WAITING)
         if (waiting != null && sameAccount(waiting, port.email)) {
             sheetFor = waiting
+            group = saved.get<String>(SAVED_GROUP) ?: FIRST_GROUP
             sawOut = true
             visited = true
             ui = GroupUi.Join(opened = true)
@@ -167,31 +213,51 @@ class MembershipViewModel internal constructor(
         }
     }
 
-    /** Run [action] if this account is on the group; otherwise check, and run it once it is. */
-    fun require(action: () -> Unit) {
+    /** Run [action] if this account is on every one of [groups]; otherwise check, and run it once it is. */
+    fun require(
+        groups: List<String> = listOf(port.current),
+        action: () -> Unit,
+    ) {
+        val missing = missing(groups)
         // Signed out, the action leads to signing in first, and this runs again after that.
-        if (member || port.email == null) {
+        if (missing.isEmpty() || port.email == null) {
             action()
             return
         }
-        open(GroupUi.Checking, sawOutAlready = false)
+        open(GroupUi.Checking, missing, sawOutAlready = false)
         pending = action
         runCheck(hold = true)
     }
 
     /**
      * From the places about joining: straight to the way to join, with a check running behind it.
-     * A yes moves the sheet on; a no or a failure leaves it as it is.
+     * A yes moves the sheet on; a no or a failure leaves it as it is. With the group's address not
+     * known yet there is no way to join to show, so it looks first.
      */
-    fun startJoin() {
+    fun startJoin(groups: List<String> = listOf(port.current)) {
         if (port.email == null) return
-        open(GroupUi.Join(opened = false), sawOutAlready = true)
-        runCheck(quiet = true)
+        val ask = missing(groups).ifEmpty { groups.take(1) }
+        if (port.hasAddress(ask.first())) {
+            open(GroupUi.Join(opened = false), ask, sawOutAlready = true)
+            runCheck(quiet = true)
+        } else {
+            open(GroupUi.Checking, ask, sawOutAlready = false)
+            runCheck(hold = true)
+        }
+    }
+
+    /**
+     * The server refused something because the account is not on [group]: the remembered yes is
+     * forgotten and the way to join is shown, unless a sheet is up already.
+     */
+    fun refused(group: String) {
+        port.saveMember(group, false)
+        if (ui == null) startJoin(listOf(group))
     }
 
     /** On launch and after signing in, with no sheet: a yes is remembered, a no waits for the next action to say so. */
     fun quietly() {
-        if (member || ui != null || port.email == null) return
+        if (ui != null || port.email == null) return
         val who = port.email
         // One at a time, but a run for another account is dropped, not waited for.
         if (quietJob?.isActive == true) {
@@ -201,10 +267,15 @@ class MembershipViewModel internal constructor(
         quietFor = who
         quietJob =
             scope.launch {
-                val answer = port.check(afterJoin = false)
+                port.refresh()
+                val asked = port.current
+                if (port.member(asked)) return@launch
+                val answer = port.check(afterJoin = false, group = asked)
                 // The answer belongs to whoever asked. If the account changed meanwhile, saying
                 // yes would hand the next account a membership it never proved.
-                if (answer is GateResult.Member && sameAccount(who, port.email)) port.saveMember(true)
+                if (!sameAccount(who, port.email)) return@launch
+                keepOthers(answer)
+                if (answer is GateResult.Member) port.saveMember(asked, true)
             }
     }
 
@@ -294,11 +365,26 @@ class MembershipViewModel internal constructor(
     }
 
     /**
-     * The Joined face has had its moment: whatever was waiting on the check goes ahead. The sheet
-     * is already gone when this is called. Only a yes that was shown and not closed runs anything.
+     * The Joined face has had its moment. True when another group is still to be asked about: the
+     * same sheet goes on to it, and what was waiting goes on waiting.
+     */
+    fun advance(): Boolean {
+        if (ui != GroupUi.Joined) return false
+        val left = missing(later)
+        if (left.isEmpty()) return false
+        val then = pending
+        open(GroupUi.Checking, left, sawOutAlready = false)
+        pending = then
+        runCheck(hold = true)
+        return true
+    }
+
+    /**
+     * The sheet is through: whatever was waiting on the check goes ahead. The sheet is already
+     * gone when this is called. Only a yes that was shown and not closed runs anything.
      */
     fun proceed() {
-        val then = pending.takeIf { ui == GroupUi.Joined }
+        val then = pending.takeIf { ui == GroupUi.Joined && missing(later).isEmpty() }
         close()
         then?.invoke()
     }
@@ -315,15 +401,32 @@ class MembershipViewModel internal constructor(
         visited = false
         sawOut = false
         pending = null
+        later = emptyList()
         sheetFor = null
+    }
+
+    /** Those of [groups] this account is not remembered to be on, each once. */
+    private fun missing(groups: List<String>): List<String> = groups.map { it.ifBlank { FIRST_GROUP } }.distinct().filterNot(port::member)
+
+    private fun keepOthers(answer: GateResult) {
+        val others =
+            when (answer) {
+                is GateResult.Member -> answer.others
+                is GateResult.NotMember -> answer.others
+                is GateResult.Failed -> emptySet()
+            }
+        others.forEach { port.saveMember(it, true) }
     }
 
     private fun open(
         first: GroupUi,
+        groups: List<String>,
         sawOutAlready: Boolean,
     ) {
         checkId++
         visited = false
+        group = groups.first()
+        later = groups.drop(1)
         sawOut = sawOutAlready
         pending = null
         sheetFor = port.email
@@ -339,15 +442,16 @@ class MembershipViewModel internal constructor(
         lastAfterJoin = afterJoin
         val id = ++checkId
         val who = port.email
+        val asked = group
         val started = System.nanoTime()
         val job =
             scope.launch {
-                val answer = port.check(afterJoin)
+                val answer = port.check(afterJoin, asked)
                 if (hold && id == checkId) {
                     val left = holdMs - (System.nanoTime() - started) / 1_000_000
                     if (left > 0) delay(left)
                 }
-                land(id, who, answer, quiet)
+                land(id, who, asked, answer, quiet)
             }
         jobs += job
         job.invokeOnCompletion { jobs -= job }
@@ -357,6 +461,7 @@ class MembershipViewModel internal constructor(
     private fun land(
         id: Int,
         who: String?,
+        asked: String,
         answer: GateResult,
         quiet: Boolean,
     ) {
@@ -366,19 +471,20 @@ class MembershipViewModel internal constructor(
             if (live) close()
             return
         }
+        keepOthers(answer)
         if (!live) {
             // Closed or replaced meanwhile. A yes is still true; nothing is shown for it.
-            if (answer is GateResult.Member) port.saveMember(true)
+            if (answer is GateResult.Member) port.saveMember(asked, true)
             return
         }
         when (answer) {
             is GateResult.Member -> {
-                port.saveMember(true)
+                port.saveMember(asked, true)
                 ui = GroupUi.Joined
             }
             is GateResult.NotMember ->
                 if (!quiet) {
-                    port.saveMember(false)
+                    port.saveMember(asked, false)
                     ui = if (sawOut) GroupUi.StillOut else GroupUi.Join(opened = visited)
                     sawOut = true
                 }

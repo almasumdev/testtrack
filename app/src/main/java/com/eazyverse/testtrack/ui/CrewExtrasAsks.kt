@@ -74,9 +74,11 @@ internal fun withCrewExtras(
         localVersion = { pkg -> vm.copyOf(context, pkg).takeIf { it.installed }?.versionCode },
         fromPlay = { pkg -> vm.copyOf(context, pkg).let { !it.installed || it.fromPlay } },
         sideloaded = { pkg -> vm.copyOf(context, pkg).sideloaded },
-        onUpdateApp = { app -> membership.require { openOnPlay(context, app.packageName) } },
+        onUpdateApp = { app ->
+            membership.requireToInstall(context, app.packageName, app.testerGroup) { openOnPlay(context, app.packageName) }
+        },
         onFeedback = { app ->
-            membership.require {
+            membership.requireToInstall(context, app.packageName, app.testerGroup) {
                 if (extras.askHidden) {
                     extras.askFeedback(app.id, app.label, app.packageName, asking = false)
                     askCapture()

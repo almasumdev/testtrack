@@ -73,8 +73,10 @@ fun PrivateTestScreen(
         installed = test != null && crews.isInstalled(context, test.packageName),
         busy = privates.busy == id,
         onBack = onBack,
-        onOpen = { membership.require { crews.openApp(context, it.asCrewApp()) } },
-        onInstall = { membership.require { openOnPlay(context, it.packageName) } },
+        onOpen = { crews.openApp(context, it.asCrewApp()) },
+        onInstall = {
+            membership.requireToInstall(context, it.packageName, it.testerGroup) { openOnPlay(context, it.packageName) }
+        },
         onStop = { stopping = true },
     )
     CrewDialogsHost(crews, dialogs)

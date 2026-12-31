@@ -14,6 +14,26 @@ import kotlinx.serialization.json.JsonPrimitive
  * drift apart unnoticed.
  */
 
+/** The first testers group: what a payload without `tester_group` means, and all an older server has. */
+const val FIRST_GROUP = "g1"
+
+/** One testers group, as `GET /tester-groups` lists it. */
+@Serializable
+data class ApiTesterGroup(
+    val key: String,
+    val email: String,
+    val url: String,
+    /** current or active; retired ones are left out. */
+    val state: String = "",
+)
+
+@Serializable
+data class ApiTesterGroups(
+    /** The key of the group new apps are checked against. */
+    val current: String,
+    val groups: List<ApiTesterGroup> = emptyList(),
+)
+
 @Serializable
 data class SessionIn(
     @SerialName("id_token") val idToken: String,
@@ -73,6 +93,8 @@ data class GroupIn(
     // Only sent when true (the default is not encoded): this check follows the tester acting on
     // the join steps. Older servers ignore the field.
     @SerialName("after_join") val afterJoin: Boolean = false,
+    /** The key of the group asked about. Older servers ignore it. */
+    val group: String? = null,
 )
 
 /**
@@ -87,6 +109,9 @@ data class GroupOut(
     val email: String,
     @SerialName("is_member") val isMember: Boolean,
     val added: Boolean = false,
+    /** The key of the group that was read, and of every group the account is on; absent from an older server. */
+    val key: String? = null,
+    @SerialName("tester_groups") val testerGroups: List<String> = emptyList(),
 )
 
 @Serializable
@@ -152,6 +177,8 @@ data class ApiPost(
     @SerialName("needs_chars") val needsChars: Int = 0,
     /** Every slot is taken or held by others. Null from an older server, which holds no slots. */
     @SerialName("full_now") val fullNow: Boolean? = null,
+    /** The testers group it takes to install this app. */
+    @SerialName("tester_group") val testerGroup: String = FIRST_GROUP,
 )
 
 /** A review of one of the reader's own requests, as its owner sees it afterwards. */
@@ -350,6 +377,8 @@ data class ApiReview(
     @SerialName("restart_at") val restartAt: String? = null,
     @SerialName("reason_key") val reasonKey: String = "",
     @SerialName("reviewer_name_key") val reviewerNameKey: String = "",
+    /** The testers group it takes to install this app. */
+    @SerialName("tester_group") val testerGroup: String = FIRST_GROUP,
 )
 
 /**

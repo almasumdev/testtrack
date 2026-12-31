@@ -137,6 +137,7 @@
     <string name="srv_review_last_slot_taken">Yüklemen bize ulaşmadan son yeri başkası aldı. Başka bir uygulama seç. Bu, listenden kendiliğinden çıkar.</string>
     <string name="srv_review_already_taken">Bunu zaten üstlendin.</string>
     <string name="srv_review_join_group_first">Önce testçi grubuna katıl. Kapalı testteki uygulamayı sadece grup üyeleri yükleyebilir.</string>
+    <string name="srv_group_join_first">Önce %1$s testçi grubuna katıl. Kapalı testteki uygulamayı sadece grup üyeleri yükleyebilir.</string>
     <string name="srv_review_every_slot_taken">Bu istekte tüm yerler dolu.</string>
     <string name="srv_review_not_yours">Bu geri bildirim senin değil.</string>
     <string name="srv_review_nothing_to_answer">Burada itiraz edilecek bir şey yok.</string>

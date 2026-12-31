@@ -273,9 +273,12 @@ internal fun crewActions(
     return withCrewExtras(
         vm,
         CrewActions(
-            onOpen = { app -> membership.require { vm.openApp(context, app) } },
-            onOpenAll = { id -> membership.require { vm.openAll(context, id) } },
-            onInstall = { seat -> membership.require { openOnPlay(context, seat.packageName) } },
+            // Only installed apps are opened, so no group is asked about.
+            onOpen = { app -> vm.openApp(context, app) },
+            onOpenAll = { id -> vm.openAll(context, id) },
+            onInstall = { seat ->
+                membership.requireToInstall(context, seat.packageName, seat.testerGroup) { openOnPlay(context, seat.packageName) }
+            },
             onReport = { dialogs.reporting = it },
             onLeave = { dialogs.leaving = it },
             onVote = { seat, yes -> if (yes) vm.vote(context, seat, installed = true) else dialogs.refusing = seat },

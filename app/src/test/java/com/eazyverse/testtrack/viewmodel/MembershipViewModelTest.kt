@@ -22,23 +22,50 @@ import org.junit.Test
 class MembershipViewModelTest {
     private class FakePort : GroupPort {
         override var email: String? = "a@x.com"
-        override var member = false
+        override var current = "g1"
+
+        /** The groups remembered as joined. */
+        val on = mutableSetOf<String>()
+        var member: Boolean
+            get() = current in on
+            set(value) {
+                if (value) on += current else on -= current
+            }
+
+        /** Groups whose address is not known. */
+        val unnamed = mutableSetOf<String>()
+
+        /** The group of every check, in the order they were asked. */
+        val groups = mutableListOf<String>()
         val saved = mutableListOf<Boolean>()
         val asks = mutableListOf<CompletableDeferred<GateResult>>()
 
         /** The afterJoin flag of every check, in the order they were asked. */
         val flags = mutableListOf<Boolean>()
 
-        override suspend fun check(afterJoin: Boolean): GateResult {
+        override fun member(group: String) = group in on
+
+        override suspend fun refresh() = Unit
+
+        override fun hasAddress(group: String) = group !in unnamed
+
+        override suspend fun check(
+            afterJoin: Boolean,
+            group: String,
+        ): GateResult {
             flags += afterJoin
+            groups += group
             val ask = CompletableDeferred<GateResult>()
             asks += ask
             return ask.await()
         }
 
-        override fun saveMember(value: Boolean) {
+        override fun saveMember(
+            group: String,
+            value: Boolean,
+        ) {
             saved += value
-            member = value
+            if (value) on += group else on -= group
         }
 
         fun answer(
@@ -444,6 +471,83 @@ class MembershipViewModelTest {
         port.email = "b@x.com"
         port.answer(1, yes)
         assertTrue(port.saved.isEmpty())
+    }
+
+    // ---------------------------------------------------------------- more than one group
+
+    @Test
+    fun twoGroupsAreAskedOneAfterTheOtherAndTheActionRunsAfterTheLast() {
+        val vm = vm()
+        vm.require(listOf("g1", "g2")) { ran++ }
+        assertEquals("g1", vm.group)
+        port.answer(0, yes)
+        assertEquals(GroupUi.Joined, vm.ui)
+        assertTrue(vm.advance())
+        assertEquals(GroupUi.Checking, vm.ui)
+        assertEquals("g2", vm.group)
+        port.answer(1, no)
+        assertEquals(GroupUi.Join(opened = false), vm.ui)
+        vm.check()
+        port.answer(2, yes)
+        assertFalse(vm.advance())
+        vm.proceed()
+        assertEquals(1, ran)
+        assertEquals(listOf("g1", "g2", "g2"), port.groups)
+        assertEquals(setOf("g1", "g2"), port.on)
+    }
+
+    @Test
+    fun onlyTheGroupNotRememberedIsAskedAbout() {
+        val vm = vm()
+        port.on += "g1"
+        vm.require(listOf("g1", "g2", "g2")) { ran++ }
+        assertEquals(listOf("g2"), port.groups)
+        port.answer(0, yes)
+        assertFalse(vm.advance())
+        vm.require(listOf("g1", "g2")) { ran++ }
+        assertEquals(listOf("g2"), port.groups)
+    }
+
+    @Test
+    fun oneAnswerNamingBothGroupsAsksOnlyOnce() {
+        val vm = vm()
+        vm.require(listOf("g1", "g2")) { ran++ }
+        port.answer(0, GateResult.Member("a@x.com", others = setOf("g2")))
+        assertFalse(vm.advance())
+        vm.proceed()
+        assertEquals(1, ran)
+        assertEquals(1, port.asks.size)
+    }
+
+    @Test
+    fun closingBeforeTheSecondGroupRunsNothing() {
+        val vm = vm()
+        vm.require(listOf("g1", "g2")) { ran++ }
+        port.answer(0, yes)
+        vm.close()
+        assertFalse(vm.advance())
+        vm.proceed()
+        assertEquals(0, ran)
+    }
+
+    @Test
+    fun aJoinWithNoAddressYetLooksFirst() {
+        val vm = vm()
+        port.unnamed += "g1"
+        vm.startJoin()
+        assertEquals(GroupUi.Checking, vm.ui)
+        port.answer(0, no)
+        assertEquals(GroupUi.Join(opened = false), vm.ui)
+    }
+
+    @Test
+    fun aRefusalForgetsTheYesAndShowsTheWayToJoinThatGroup() {
+        val vm = vm()
+        port.on += listOf("g1", "g2")
+        vm.refused("g2")
+        assertEquals(setOf("g1"), port.on)
+        assertEquals("g2", vm.group)
+        assertEquals(GroupUi.Join(opened = false), vm.ui)
     }
 
     // ---------------------------------------------------------------- the after_join flag

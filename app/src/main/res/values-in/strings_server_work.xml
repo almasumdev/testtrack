@@ -129,6 +129,7 @@
     <string name="srv_review_last_slot_taken">Orang lain mengambil kuota terakhir sebelum install kamu tercatat. Pilih aplikasi lain. Yang ini hilang sendiri dari daftar.</string>
     <string name="srv_review_already_taken">Yang ini sudah kamu ambil.</string>
     <string name="srv_review_join_group_first">Gabung grup tester dulu. Closed test hanya bisa di-install anggotanya.</string>
+    <string name="srv_group_join_first">Gabung grup tester %1$s dulu. Closed test hanya bisa di-install anggotanya.</string>
     <string name="srv_review_every_slot_taken">Semua kuota di sini sudah diambil.</string>
     <string name="srv_review_not_yours">Review itu bukan milik kamu.</string>
     <string name="srv_review_nothing_to_answer">Tidak ada yang perlu dijawab di sini.</string>

@@ -94,6 +94,8 @@ data class ApiApp(
     @SerialName("crew_block_crew") val crewBlockCrew: String? = null,
     @SerialName("why_not_delete_key") val whyNotDeleteKey: String = "",
     @SerialName("why_not_delete_args") val whyNotDeleteArgs: JsonElement? = null,
+    /** The testers group it takes to install this app. */
+    @SerialName("tester_group") val testerGroup: String = FIRST_GROUP,
 ) {
     val live: Boolean get() = source == "live"
     val verified: Boolean get() = verifiedBy != null

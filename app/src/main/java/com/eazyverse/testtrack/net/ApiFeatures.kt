@@ -22,8 +22,9 @@ object ApiFeatures {
      * `chat-read2`: this build sets the chat read mark itself, so a send does not move it on the server.
      * `slot-hold`: a review taken holds its slot for an hour, and a request full only of holds stays
      * in the feed to say so.
+     * `tester_groups`: this build asks for the group of each app, rather than one group for all.
      */
-    val LIST = listOf("multi-crew", "chat", "install-hold", "chat-read2", "slot-hold")
+    val LIST = listOf("multi-crew", "chat", "install-hold", "chat-read2", "slot-hold", "tester_groups")
 
     val VALUE: String = LIST.joinToString(",")
 

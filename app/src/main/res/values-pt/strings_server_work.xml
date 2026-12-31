@@ -138,6 +138,7 @@
     <string name="srv_review_last_slot_taken">Alguém pegou a última vaga antes de sua instalação chegar até nós. Escolha outro app. Este some da sua lista sozinho.</string>
     <string name="srv_review_already_taken">Você já pegou este.</string>
     <string name="srv_review_join_group_first">Entre primeiro no grupo de testadores. Teste fechado só instala para os membros dele.</string>
+    <string name="srv_group_join_first">Entre primeiro no grupo de testadores %1$s. Teste fechado só instala para os membros dele.</string>
     <string name="srv_review_every_slot_taken">Todas as vagas deste estão ocupadas.</string>
     <string name="srv_review_not_yours">Esse feedback não é seu.</string>
     <string name="srv_review_nothing_to_answer">Não há nada para responder nesse.</string>

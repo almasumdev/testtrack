@@ -15,6 +15,7 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.ApiVolunteerSpot
 import com.eazyverse.testtrack.net.ApiVolunteerSpots
+import com.eazyverse.testtrack.net.FIRST_GROUP
 import com.eazyverse.testtrack.net.VolunteerIn
 import com.eazyverse.testtrack.net.leaveVolunteer
 import com.eazyverse.testtrack.net.volunteer
@@ -120,6 +121,8 @@ data class VolunteerSpot(
     /** The most tix the reader could earn here, one whole night at a time. */
     val tix: Int,
     val state: SpotState,
+    /** The testers group it takes to install it. */
+    val testerGroup: String = FIRST_GROUP,
 ) {
     /** "Night 6 of 14", never past the run's last night. */
     val nightLine: String get() = tr(R.string.lobby_night_of, if (runDays > 0) minOf(day, runDays) else day, runDays)
@@ -138,6 +141,7 @@ internal fun ApiVolunteerSpot.toSpot(): VolunteerSpot {
         firstNight = first,
         tix = if (tix > 0) tix else nights * CrewRules.VOLUNTEER_NIGHT_TIX,
         state = SpotState.of(state),
+        testerGroup = testerGroup,
     )
 }
 

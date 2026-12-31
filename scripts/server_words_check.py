@@ -32,6 +32,7 @@ SKIPPED = {
     "seat.no_appeal_waiting": "admin panel only",
     "case.team_decides": "only an app too old to have these strings still votes",
     "drive.*": "the app no longer uses Google Drive",
+    "group.unknown": "the app only asks about groups the server named",
     "upload.update_for_drive": "only an app too old to have these strings uploads that way",
 }
 

@@ -36,6 +36,7 @@ import androidx.core.view.WindowCompat
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.TextStyles.HintStyle
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -72,6 +73,8 @@ internal fun GroupHowToDialog(
     onDismiss: () -> Unit,
     verify: SeatGroupState? = null,
     onVerify: (() -> Unit)? = null,
+    /** Whose address heads the steps. */
+    group: String = TesterGroups.current,
 ) {
     val t = Tt.colors
     // The zoom hint sits under the first picture until a picture is zoomed once.
@@ -91,7 +94,7 @@ internal fun GroupHowToDialog(
                     .verticalScroll(scroll)
                     .padding(start = Gutter, end = Gutter, top = 8.dp, bottom = 20.dp),
             ) {
-                SeatAddressRow()
+                SeatAddressRow(group = group)
                 PlaySteps.forEachIndexed { index, step ->
                     Spacer(Modifier.height(if (index == 0) 20.dp else 24.dp))
                     StepRow(index + 1, step.text, now = true, minHeight = 32.dp)

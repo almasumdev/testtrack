@@ -129,6 +129,7 @@
     <string name="srv_review_last_slot_taken">インストールを確認する前に、最後の枠が埋まりました。別のアプリを選んでください。このフィードバックは自動で一覧から消えます。</string>
     <string name="srv_review_already_taken">このフィードバックはすでに引き受けています。</string>
     <string name="srv_review_join_group_first">先にテスターグループに参加してください。クローズドテストのアプリは、グループのメンバーだけがインストールできます。</string>
+    <string name="srv_group_join_first">先にテスターグループ（%1$s）に参加してください。クローズドテストのアプリは、グループのメンバーだけがインストールできます。</string>
     <string name="srv_review_every_slot_taken">この依頼の枠はすべて埋まっています。</string>
     <string name="srv_review_not_yours">これは自分のフィードバックではありません。</string>
     <string name="srv_review_nothing_to_answer">このフィードバックに回答することはありません。</string>

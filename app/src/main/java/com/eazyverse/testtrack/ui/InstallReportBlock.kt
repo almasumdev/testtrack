@@ -109,7 +109,7 @@ private fun Details(
         if (!request.isLive) {
             Spacer(Modifier.height(8.dp))
             // Only closed tests show the address, since only they need the group.
-            SeatAddressRow(info = tr(R.string.apps_reports_address_info))
+            SeatAddressRow(info = tr(R.string.apps_reports_address_info), group = request.testerGroup)
         }
         if (cleared > 0) {
             Text(

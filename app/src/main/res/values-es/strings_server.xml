@@ -39,6 +39,7 @@
     <string name="srv_app_delete_in_crew">Está esperando en un equipo. Sácala primero.</string>
     <string name="srv_app_delete_open_request">Tiene una solicitud de comentarios abierta. Ciérrala primero.</string>
     <string name="srv_app_delete_had_feedback">Ya recibió comentarios, así que su historial se conserva.</string>
+    <string name="srv_app_move_not_visible">Play aún no muestra esta app al grupo %1$s. Agrega ese grupo a los testers de tu prueba cerrada, publica una versión e intenta de nuevo. Hasta entonces, tu app sigue verificada.</string>
 
     <!-- ===== Signing in. ===== -->
     <string name="srv_auth_sign_in">Inicia sesión para hacer eso.</string>

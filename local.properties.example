@@ -10,9 +10,6 @@ sdk.dir=/path/to/Android/sdk
 # `aud` claim against it, so a mismatch fails sign-in.
 TESTTRACK_WEB_CLIENT_ID=000000000000-xxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com
 
-# Public URL of the testers Google Group, used for the "open the group" shortcut.
-TESTTRACK_GROUP_URL=https://groups.google.com/g/your-group
-
 # Dev server API root for debug builds, e.g. https://your-dev-host/api/v1. Optional and never
 # committed. Blank (or `-PprodApi` on the gradle command) makes debug talk to the live API.
 TESTTRACK_DEV_API_BASE=

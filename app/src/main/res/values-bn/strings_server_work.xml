@@ -131,6 +131,7 @@
     <string name="srv_review_last_slot_taken">আপনার ইনস্টলের খবর আমাদের কাছে আসার আগেই শেষ স্লটটা আরেকজন নিয়ে নিয়েছেন। অন্য অ্যাপ বেছে নিন। এটা আপনার লিস্ট থেকে নিজে থেকেই চলে যাবে।</string>
     <string name="srv_review_already_taken">এটা আগেই নিয়েছেন।</string>
     <string name="srv_review_join_group_first">আগে টেস্টার গ্রুপে জয়েন করুন। Closed test শুধু গ্রুপের মেম্বারদের ফোনে ইনস্টল হয়।</string>
+    <string name="srv_group_join_first">আগে %1$s টেস্টার গ্রুপে জয়েন করুন। Closed test শুধু গ্রুপের মেম্বারদের ফোনে ইনস্টল হয়।</string>
     <string name="srv_review_every_slot_taken">এটার সব স্লট ভরে গেছে।</string>
     <string name="srv_review_not_yours">রিভিউটা আপনার না।</string>
     <string name="srv_review_nothing_to_answer">এটাতে উত্তর দেওয়ার কিছু নেই।</string>

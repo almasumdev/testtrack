@@ -152,7 +152,7 @@ fun AppPage(
                             tagTall = true,
                             style = TextStyles.BlockHeadingStyle,
                         )
-                        AppCrewBlock(app, crews, onOpenCrew, onOpenChat, onPutIn = { membership.require { onSeat(app.id) } })
+                        AppCrewBlock(app, crews, onOpenCrew, onOpenChat, onPutIn = { membership.require(seatGroups(app)) { onSeat(app.id) } })
                     }
                     SectionHeading(
                         tr(R.string.apps_feedback_heading),

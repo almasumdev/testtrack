@@ -129,6 +129,7 @@
     <string name="srv_review_last_slot_taken">Có người lấy suất cuối trước khi bạn cài xong. Chọn app khác nhé, bài này sẽ tự biến mất khỏi danh sách.</string>
     <string name="srv_review_already_taken">Bạn đã nhận bài này rồi.</string>
     <string name="srv_review_join_group_first">Tham gia Google Group tester trước. App closed testing chỉ cài được khi bạn ở trong đó.</string>
+    <string name="srv_group_join_first">Tham gia Google Group tester %1$s trước. App closed testing chỉ cài được khi bạn ở trong đó.</string>
     <string name="srv_review_every_slot_taken">Suất đã có người nhận hết.</string>
     <string name="srv_review_not_yours">Bài này không phải của bạn.</string>
     <string name="srv_review_nothing_to_answer">Bài này không có gì cần trả lời.</string>

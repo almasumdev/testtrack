@@ -123,6 +123,7 @@
     <string name="srv_review_last_slot_taken">설치가 확인되기 전에 다른 사람이 마지막 자리를 잡았어요. 다른 앱을 골라 주세요. 이 앱은 목록에서 자동으로 사라져요.</string>
     <string name="srv_review_already_taken">이미 맡은 리뷰예요.</string>
     <string name="srv_review_join_group_first">먼저 테스터 그룹에 가입해 주세요. 비공개 테스트 앱은 그룹에 가입해야 설치할 수 있어요.</string>
+    <string name="srv_group_join_first">먼저 테스터 그룹(%1$s)에 가입해 주세요. 비공개 테스트 앱은 그룹에 가입해야 설치할 수 있어요.</string>
     <string name="srv_review_every_slot_taken">모든 자리가 찼어요.</string>
     <string name="srv_review_not_yours">내 리뷰가 아니에요.</string>
     <string name="srv_review_nothing_to_answer">답변할 내용이 없는 리뷰예요.</string>

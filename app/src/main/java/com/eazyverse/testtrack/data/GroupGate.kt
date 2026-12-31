@@ -11,6 +11,7 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
+import com.eazyverse.testtrack.net.FIRST_GROUP
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
@@ -73,10 +74,13 @@ class FirebaseSignInException(
 sealed interface GateResult {
     data class Member(
         val email: String,
+        /** Keys of other groups the same answer says the account is on. */
+        val others: Set<String> = emptySet(),
     ) : GateResult
 
     data class NotMember(
         val email: String,
+        val others: Set<String> = emptySet(),
     ) : GateResult
 
     data class Failed(
@@ -246,7 +250,7 @@ object GroupGate {
     }
 
     /**
-     * Asks our own server whether this account is on the group. Failures are values, never a "no".
+     * Asks our own server whether this account is on [group]. Failures are values, never a "no".
      *
      * It used to post the Google ID token straight to the Apps Script, which meant the phone held
      * the script's address, the group's name and the retry policy, and the server held its own
@@ -255,12 +259,27 @@ object GroupGate {
      * The server knows who is asking from our own session, which is a stronger claim than a token
      * the phone chose.
      */
-    suspend fun check(afterJoin: Boolean = false): GateResult =
+    suspend fun check(
+        afterJoin: Boolean = false,
+        group: String = FIRST_GROUP,
+    ): GateResult =
         withContext(Dispatchers.IO) {
             try {
+                // Before the sheet shows an address or opens the group's page.
+                TesterGroups.refresh()
                 val me = Api.me()
-                val answer = Api.groupCheck(me.email, afterJoin)
-                if (answer.isMember) GateResult.Member(answer.email) else GateResult.NotMember(answer.email)
+                val answer = Api.groupCheck(me.email, afterJoin, group)
+                // An older server names no key: it has the first group only.
+                val read = answer.key ?: FIRST_GROUP
+                TesterGroups.learn(read, answer.group)
+                val others = answer.testerGroups.toSet() - group
+                when {
+                    group in answer.testerGroups || (read == group && answer.isMember) -> GateResult.Member(answer.email, others)
+                    // No word about this group, or nowhere to send them: not a "no".
+                    read != group || TesterGroups.emailOf(group).isEmpty() ->
+                        GateResult.Failed(tr(R.string.sys_group_check_failed))
+                    else -> GateResult.NotMember(answer.email, others)
+                }
             } catch (e: ApiError) {
                 // Never a negative. The server separates "could not ask" from "not a member" and
                 // this must not put them back together: telling somebody who joined an hour ago

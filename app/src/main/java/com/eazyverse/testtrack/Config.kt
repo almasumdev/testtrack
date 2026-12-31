@@ -11,20 +11,6 @@ object Config {
     /** OAuth *Web* client ID. The TestTrack API checks the ID token's `aud` against it. */
     val WEB_CLIENT_ID: String = BuildConfig.WEB_CLIENT_ID
 
-    /** Public group page, opened when a tester still needs to join. */
-    val GROUP_URL: String = BuildConfig.GROUP_URL
-
-    /**
-     * The group's address, which an owner adds to their closed track's testers: the name in
-     * [GROUP_URL] at googlegroups.com, so the two can never name different groups.
-     */
-    val GROUP_EMAIL: String =
-        GROUP_URL
-            .substringAfter("/g/", "")
-            .substringBefore('/')
-            .substringBefore('?')
-            .let { if (it.isBlank()) "" else "$it@googlegroups.com" }
-
     /** False when local.properties was not filled in, so the app can say so plainly. */
     val isConfigured: Boolean
         get() = WEB_CLIENT_ID.isNotBlank()

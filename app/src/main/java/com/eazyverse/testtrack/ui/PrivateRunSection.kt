@@ -67,8 +67,10 @@ internal fun rememberPrivateRun(
     return PrivateRunSection(
         tests = privates.mine.orEmpty().filter { it.state != PrivateState.INVITED },
         isInstalled = { vm.isInstalled(context, it) },
-        onOpen = { test -> membership.require { vm.openApp(context, test.asCrewApp()) } },
-        onInstall = { test -> membership.require { openOnPlay(context, test.packageName) } },
+        onOpen = { test -> vm.openApp(context, test.asCrewApp()) },
+        onInstall = { test ->
+            membership.requireToInstall(context, test.packageName, test.testerGroup) { openOnPlay(context, test.packageName) }
+        },
         onPage = { onPage(it.id) },
     )
 }

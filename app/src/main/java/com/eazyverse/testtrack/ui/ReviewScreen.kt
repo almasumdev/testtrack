@@ -97,7 +97,7 @@ fun ReviewScreen(
     val activity = context.findActivity()
     val membership = rememberMembership()
     val requireMembership: (() -> Unit) -> Unit = { action ->
-        if (post.isLive) action() else membership.require(action)
+        if (post.isLive) action() else membership.requireToInstall(context, post.packageName, post.testerGroup, action)
     }
 
     ReviewBody(

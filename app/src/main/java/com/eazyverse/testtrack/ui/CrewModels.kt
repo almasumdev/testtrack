@@ -4,6 +4,7 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.ChatState
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
+import com.eazyverse.testtrack.net.FIRST_GROUP
 
 /*
  * Crews, in the shape the screen needs them.
@@ -203,6 +204,8 @@ data class CrewSeat(
     val appealBlocked: String = "",
     /** Set when [owner] is a name the server gave itself. */
     val ownerKey: String = "",
+    /** The testers group it takes to install it. */
+    val testerGroup: String = FIRST_GROUP,
 ) {
     /** Reports newest first: [reportNotes], or from an older server [reasons] reversed. */
     val reportList: List<SeatReport>
@@ -342,6 +345,8 @@ data class CrewApp(
     val own: Boolean = false,
     /** Set when [owner] is a name the server gave itself. */
     val ownerKey: String = "",
+    /** The testers group it takes to install it. */
+    val testerGroup: String = FIRST_GROUP,
 )
 
 /**

@@ -7,6 +7,7 @@ import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.net.ApiMyPrivateTest
 import com.eazyverse.testtrack.net.ApiPrivateResults
 import com.eazyverse.testtrack.net.ApiPrivateTester
+import com.eazyverse.testtrack.net.FIRST_GROUP
 
 /*
  * Private testers, as the screens draw them: an ask made of the reader, and the people the reader
@@ -59,6 +60,8 @@ data class PrivateTest(
     val openedDays: Int = 0,
     /** Set when [ownerName] is one the server gave itself. */
     val ownerNameKey: String = "",
+    /** The testers group it takes to install it. */
+    val testerGroup: String = FIRST_GROUP,
 ) {
     /** Whole days until the crew's run is over. */
     val daysLeft: Int get() = (runDays - day).coerceAtLeast(0)
@@ -160,6 +163,7 @@ internal fun ApiMyPrivateTest.toTest() =
         state = PrivateState.of(state),
         appName = appName,
         packageName = packageName,
+        testerGroup = testerGroup,
         icon = icon,
         notes = notes,
         ownerName = serverText(ownerName, ownerNameKey),

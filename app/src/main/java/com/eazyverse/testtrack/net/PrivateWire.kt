@@ -91,6 +91,8 @@ data class ApiMyPrivateTest(
     @SerialName("opened_today") val openedToday: Boolean = false,
     @SerialName("opened_days") val openedDays: Int = 0,
     @SerialName("owner_name_key") val ownerNameKey: String = "",
+    /** The testers group it takes to install this app. */
+    @SerialName("tester_group") val testerGroup: String = FIRST_GROUP,
 )
 
 /** The asks still open for the reader: waiting for an answer, or accepted. */

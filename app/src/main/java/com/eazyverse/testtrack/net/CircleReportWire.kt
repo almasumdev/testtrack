@@ -16,6 +16,8 @@ data class ApiMyPost(
     val id: String,
     @SerialName("app_name") val appName: String,
     @SerialName("package_name") val packageName: String = "",
+    /** The testers group it takes to install this app. */
+    @SerialName("tester_group") val testerGroup: String = FIRST_GROUP,
     /** The app's icon as its owner's My apps has it; empty where it has none, or from an older server. */
     val icon: String = "",
     @SerialName("is_live") val isLive: Boolean = true,

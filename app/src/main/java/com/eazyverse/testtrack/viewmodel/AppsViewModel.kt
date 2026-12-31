@@ -372,6 +372,7 @@ fun ApiApp.toEntry(): AppEntry =
         canFeedback = canFeedback,
         canDelete = canDelete,
         whyNotDelete = serverText(whyNotDelete, whyNotDeleteKey, whyNotDeleteArgs),
+        testerGroup = testerGroup,
     )
 
 /** What the server says about an app beyond its entry: its boxes, its last check, and why it can't go in. */

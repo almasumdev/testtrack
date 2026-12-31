@@ -5,6 +5,7 @@ import com.eazyverse.testtrack.domain.Request
 import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
+import com.eazyverse.testtrack.net.FIRST_GROUP
 
 /*
  * My apps as the screens draw it: each app added once, one status line and the problems it has.
@@ -58,6 +59,8 @@ data class AppEntry(
     val canFeedback: Boolean = false,
     val canDelete: Boolean = false,
     val whyNotDelete: String = "",
+    /** The testers group it takes to install it. */
+    val testerGroup: String = FIRST_GROUP,
 ) {
     val verified: Boolean get() = verifiedBy != null
 

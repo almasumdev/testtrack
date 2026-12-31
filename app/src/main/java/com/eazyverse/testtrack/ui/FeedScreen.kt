@@ -224,7 +224,9 @@ fun FeedScreen(
                                                     } else if (post.isLive) {
                                                         onReview(Json.encodeToString(post))
                                                     } else {
-                                                        membership.require { onReview(Json.encodeToString(post)) }
+                                                        membership.requireToInstall(context, post.packageName, post.testerGroup) {
+                                                            onReview(Json.encodeToString(post))
+                                                        }
                                                     }
                                                 }
                                             }

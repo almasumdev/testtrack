@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.ComponentActivity
@@ -45,8 +46,9 @@ import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Users
 import com.composables.icons.lucide.WifiOff
-import com.eazyverse.testtrack.Config
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.data.InstalledApps
+import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.ui.theme.Tt
@@ -61,6 +63,24 @@ fun rememberMembership(): MembershipViewModel = viewModel(LocalContext.current.f
 
 /** How long the joined face stays, and how long its line takes to fill. */
 internal const val GROUP_JOINED_MS = 1_200
+
+/**
+ * For going to Play about an app: its group is asked for first, unless the copy on the phone is
+ * already from Play, which only somebody on that group could have got.
+ */
+internal fun MembershipViewModel.requireToInstall(
+    context: Context,
+    packageName: String,
+    group: String,
+    action: () -> Unit,
+) = if (InstalledApps.info(context, packageName).fromPlay) action() else require(listOf(group), action)
+
+/**
+ * What putting an app of your own into a crew needs: the group new apps are checked against, and
+ * the one [own] app is already checked on.
+ */
+internal fun seatGroups(own: AppEntry? = null): List<String> =
+    listOfNotNull(TesterGroups.current, own?.takeIf { it.verified }?.testerGroup)
 
 /**
  * The testers group, in one sheet whose inside changes as the answer comes in.
@@ -121,6 +141,8 @@ fun GroupSheet(vm: MembershipViewModel = rememberMembership()) {
                     // still on the sheet when the person is back.
                     owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                         delay(GROUP_JOINED_MS.toLong())
+                        // A second group to join: the sheet stays and asks about that one.
+                        if (vm.advance()) return@repeatOnLifecycle
                         done = true
                         close {}
                     }
@@ -130,8 +152,14 @@ fun GroupSheet(vm: MembershipViewModel = rememberMembership()) {
                 ui = ui,
                 email = vm.email,
                 onOpenGroup = {
-                    vm.openGroup()
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(groupLink(Config.GROUP_URL, vm.email))))
+                    val page = TesterGroups.urlOf(vm.group)
+                    if (page.isEmpty()) {
+                        // No address to open: the check ends on the failed face, with Try again.
+                        vm.check()
+                    } else {
+                        vm.openGroup()
+                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(groupLink(page, vm.email))))
+                    }
                 },
                 onCheck = vm::check,
                 onClose = {

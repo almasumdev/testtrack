@@ -44,6 +44,7 @@
     <string name="srv_app_delete_in_crew">Bir ekipte bekliyor. Önce ekipten çıkar.</string>
     <string name="srv_app_delete_open_request">Açık bir geri bildirim isteği var. Önce onu kapat.</string>
     <string name="srv_app_delete_had_feedback">Geri bildirim aldı, bu yüzden geçmişi saklanır.</string>
+    <string name="srv_app_move_not_visible">Play bu uygulamayı %1$s grubuna henüz göstermiyor. Kapalı test kanalının testçilerine bu grubu ekle ve bir sürüm yayınla, sonra tekrar dene. O zamana kadar uygulaman doğrulanmış kalır.</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">Bunun için giriş yapman gerekiyor.</string>

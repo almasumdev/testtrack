@@ -30,6 +30,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -52,12 +53,13 @@ import com.composables.icons.lucide.Copy
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.TriangleAlert
-import com.eazyverse.testtrack.Config
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /*
  * The seat page's own sections: the testers group (its address, the how-to and the check), and the
@@ -239,34 +241,47 @@ private val AddressStyle = tileStyle(15f, 18f, FontWeight.SemiBold)
 private val AddressLabelStyle = TextStyles.DeveloperStyle
 
 /**
- * The group address on one line, shrinking to fit a narrow phone, over what it is, with copy at the
- * end. The whole row copies it. With [info] the label carries an (i) that says more.
+ * The address of [group] on one line, shrinking to fit a narrow phone, over what it is, with copy
+ * at the end. The whole row copies it. With [info] the label carries an (i) that says more. While
+ * the server has not named the address the line says so, and a tap asks again.
  */
 @Composable
-internal fun SeatAddressRow(info: String? = null) {
+internal fun SeatAddressRow(
+    info: String? = null,
+    group: String = TesterGroups.current,
+) {
     val t = Tt.colors
     val clipboard = LocalClipboardManager.current
-    var copied by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val address = TesterGroups.emailOf(group)
+    val missing = address.isEmpty()
+    var copied by remember(address) { mutableStateOf(false) }
+    LaunchedEffect(Unit) { TesterGroups.refresh() }
     LaunchedEffect(copied) {
         if (copied) {
             delay(1_500)
             copied = false
         }
     }
-    val copy = {
-        clipboard.setText(AnnotatedString(Config.GROUP_EMAIL))
-        copied = true
+    val copy: () -> Unit = {
+        if (missing) {
+            scope.launch { TesterGroups.refresh(force = true) }
+        } else {
+            clipboard.setText(AnnotatedString(address))
+            copied = true
+        }
     }
+    val waiting = tr(if (TesterGroups.asking) R.string.sys_group_status_checking else R.string.common_try_again)
     Row(
         Modifier
             .fillMaxWidth()
             .heightIn(min = 40.dp)
-            .clickable(onClickLabel = tr(R.string.seat_group_copy_action)) { copy() },
+            .clickable(onClickLabel = if (missing) waiting else tr(R.string.seat_group_copy_action)) { copy() },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
             BasicText(
-                Config.GROUP_EMAIL.isolated(),
+                if (missing) waiting else address.isolated(),
                 style = AddressStyle.copy(color = t.accentInk),
                 maxLines = 1,
                 autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 15.sp, stepSize = 0.5.sp),
@@ -289,8 +304,14 @@ internal fun SeatAddressRow(info: String? = null) {
         Spacer(Modifier.width(4.dp))
         IconButton(onClick = { copy() }, modifier = Modifier.size(40.dp)) {
             Icon(
-                if (copied) Lucide.Check else Lucide.Copy,
-                if (copied) tr(R.string.seat_copied) else tr(R.string.seat_group_copy),
+                if (missing) {
+                    Lucide.RefreshCw
+                } else if (copied) {
+                    Lucide.Check
+                } else {
+                    Lucide.Copy
+                },
+                if (missing) waiting else tr(if (copied) R.string.seat_copied else R.string.seat_group_copy),
                 Modifier.size(18.dp),
                 tint = if (copied) t.ok else t.accentInk,
             )

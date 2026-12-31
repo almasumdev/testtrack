@@ -204,7 +204,7 @@ private fun PrivateInviteHost(privates: PrivateTestsViewModel) {
     PrivateInviteSheet(
         invite,
         busy = privates.busy == invite.id,
-        onAccept = { close -> membership.require { privates.accept(invite, close) } },
+        onAccept = { close -> membership.require(listOf(invite.testerGroup)) { privates.accept(invite, close) } },
         onDecline = { close -> privates.decline(invite, close) },
         onDismiss = { privates.pick(null) },
     )
@@ -243,7 +243,7 @@ private fun rememberVolunteerSection(
             when {
                 vm.signedOut -> onSignIn()
                 blocked != null -> Snacks.error(blocked)
-                else -> membership.require { volunteers.pick(spot) }
+                else -> membership.require(listOf(spot.testerGroup)) { volunteers.pick(spot) }
             }
         },
         onOpen = { onOpenCrew(it.crewId) },

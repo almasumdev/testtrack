@@ -48,6 +48,7 @@ import com.eazyverse.testtrack.data.InstallInvite
 import com.eazyverse.testtrack.data.OldDriveGrant
 import com.eazyverse.testtrack.data.PushRepo
 import com.eazyverse.testtrack.data.Session
+import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.data.UpdateTier
 import com.eazyverse.testtrack.data.VisitPictures
 import com.eazyverse.testtrack.domain.LaunchDestination
@@ -55,6 +56,7 @@ import com.eazyverse.testtrack.domain.launchDestination
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.AccountGone
 import com.eazyverse.testtrack.net.ApiPost
+import com.eazyverse.testtrack.net.GroupRefusal
 import com.eazyverse.testtrack.ui.*
 import com.eazyverse.testtrack.ui.GroupSheet
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
@@ -107,6 +109,7 @@ class MainActivity : ComponentActivity() {
             window.isNavigationBarContrastEnforced = false
         }
         Session.init(this)
+        TesterGroups.init(this)
         // Older builds kept pictures in the account's Google Drive. That access is given up, once.
         OldDriveGrant.revokeOnce(this)
         // An account the team deleted is signed out on its first refusal: Google and local state
@@ -178,6 +181,16 @@ class MainActivity : ComponentActivity() {
                                 HoldCheck.cancelAll(this@MainActivity)
                             }
                             wasSignedIn = Session.signedIn
+                        }
+                        // The groups and their addresses, at launch. Signed in too: an older server
+                        // only names its address to an account.
+                        LaunchedEffect(Session.signedIn) { TesterGroups.refresh() }
+                        // A refusal that names a group the account is not on: ask about that one.
+                        LaunchedEffect(Unit) {
+                            GroupRefusal.heard.collect {
+                                TesterGroups.learn(it.group, it.address)
+                                membership.refused(it.group)
+                            }
                         }
                         GroupSheet(membership)
 

@@ -22,6 +22,7 @@ fun requestOf(it: ApiMyPost) =
         id = it.id,
         appName = it.appName,
         packageName = it.packageName,
+        testerGroup = it.testerGroup,
         isLive = it.isLive,
         reward = it.reward,
         bought = it.reviewsBought,

@@ -133,6 +133,9 @@ object Api {
 
     // ---------------------------------------------------------------- group
 
+    /** The testers groups and their addresses. Public, so it is asked signed out too. */
+    suspend fun testerGroups(): ApiTesterGroups = send(Request.Builder().url(url("/tester-groups")).get(), authed = false)
+
     /**
      * Whether this account is on the Google Group Play gates closed testing behind.
      *
@@ -141,12 +144,14 @@ object Api {
      * the whole list and answers from that. The phone knowing the script's address at all was the
      * older arrangement, and it put the group's name, the failure wording and the retry policy in
      * two places. Only your own address is accepted, which is the server's rule, not a convenience here.
-     * [afterJoin] marks a check that follows the person acting on the join steps.
+     * [afterJoin] marks a check that follows the person acting on the join steps. [group] is the
+     * key of the group asked about.
      */
     suspend fun groupCheck(
         email: String,
         afterJoin: Boolean = false,
-    ): GroupOut = post("/group/check", GroupIn(email, afterJoin))
+        group: String? = null,
+    ): GroupOut = post("/group/check", GroupIn(email, afterJoin, group))
 
     // ---------------------------------------------------------------- feed
 
@@ -483,6 +488,7 @@ object Api {
         val error =
             try {
                 val body = json.decodeFromString<ApiErrorOut>(text).error
+                GroupRefusal.from(body)
                 ApiError(status, body.code, serverText(body.message, body.key, body.args), body.plainDetails(), english = body.message)
             } catch (_: Exception) {
                 ApiError(status, "unknown", tr(R.string.sys_error_generic))

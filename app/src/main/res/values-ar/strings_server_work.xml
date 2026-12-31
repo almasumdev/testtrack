@@ -169,6 +169,7 @@
     <string name="srv_review_last_slot_taken">أخذ شخص آخر المكان الأخير قبل أن يصلنا تثبيتك. اختر تطبيقًا آخر، وستختفي هذه المراجعة من قائمتك تلقائيًا.</string>
     <string name="srv_review_already_taken">أخذت هذه المراجعة من قبل.</string>
     <string name="srv_review_join_group_first">انضم إلى مجموعة Google أولًا. لا يمكن تثبيت تطبيق الاختبار المغلق إلا لأعضائها.</string>
+    <string name="srv_group_join_first">انضم إلى مجموعة Google %1$s أولًا. لا يمكن تثبيت تطبيق الاختبار المغلق إلا لأعضائها.</string>
     <string name="srv_review_every_slot_taken">كل الأماكن في هذا الطلب مأخوذة.</string>
     <string name="srv_review_not_yours">هذه المراجعة ليست لك.</string>
     <string name="srv_review_nothing_to_answer">لا يوجد ما ترد عليه في هذه المراجعة.</string>

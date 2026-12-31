@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.eazyverse.testtrack.net.FIRST_GROUP
 import kotlinx.coroutines.launch
 
 /**
@@ -26,7 +27,9 @@ object Session {
         feedbackTipHidden = prefs.getBoolean(KEY_FEEDBACK_TIP_HIDDEN, false)
         email = prefs.getString(KEY_EMAIL, null)
         DebugOverrides.init(context)
-        memberCached = prefs.getBoolean(KEY_MEMBER, false)
+        memberGroups = rememberedGroups(prefs.getStringSet(KEY_MEMBER_GROUPS, null), prefs.getBoolean(KEY_MEMBER, false))
+        // The single yes of an older build is moved over once, so a later no is not undone by it.
+        if (prefs.contains(KEY_MEMBER)) keepGroups(memberGroups)
         cachedUpdateAvailableBuild = prefs.getInt(KEY_UPDATE_CACHE_AVAILABLE, 0)
         cachedUpdateStalenessDays = prefs.getInt(KEY_UPDATE_CACHE_STALENESS, 0)
         cachedUpdateLatestBuild = prefs.getInt(KEY_UPDATE_CACHE_LATEST, 0)
@@ -68,10 +71,10 @@ object Session {
     fun emailOn(context: Context): String? =
         email ?: context.applicationContext.getSharedPreferences("testtrack", Context.MODE_PRIVATE).getString(KEY_EMAIL, null)
 
-    private var memberCached by mutableStateOf(false)
+    private var memberGroups by mutableStateOf(emptySet<String>())
 
-    /** The remembered yes, except while the debug switch pretends to be outside the group. */
-    val isGroupMember: Boolean get() = memberCached && !DebugOverrides.noGroup
+    /** The remembered yes for [group], except while the debug switch pretends to be outside the group. */
+    fun isGroupMember(group: String): Boolean = group in memberGroups && !DebugOverrides.noGroup
 
     /**
      * Whether Settings > Special access > Usage access is on for TestTrack.
@@ -185,9 +188,20 @@ object Session {
         email = value
     }
 
-    fun updateMember(value: Boolean) {
-        prefs.edit().putBoolean(KEY_MEMBER, value).apply()
-        memberCached = value
+    fun updateMember(
+        group: String,
+        value: Boolean,
+    ) = keepGroups(if (value) memberGroups + group else memberGroups - group)
+
+    fun forgetMembership() = keepGroups(emptySet())
+
+    private fun keepGroups(groups: Set<String>) {
+        prefs
+            .edit()
+            .putStringSet(KEY_MEMBER_GROUPS, HashSet(groups))
+            .remove(KEY_MEMBER)
+            .apply()
+        memberGroups = groups
     }
 
     /**
@@ -211,7 +225,7 @@ object Session {
             .putInt(KEY_UPDATE_CACHE_NUDGE_AFTER, cachedUpdateNudgeAfterDays)
             .apply()
         email = null
-        memberCached = false
+        memberGroups = emptySet()
         onboardingDone = true
     }
 
@@ -220,6 +234,7 @@ object Session {
     private const val KEY_FEEDBACK_TIP_HIDDEN = "feedback_tip_hidden"
     private const val KEY_EMAIL = "email"
     private const val KEY_MEMBER = "is_member"
+    private const val KEY_MEMBER_GROUPS = "member_groups"
     private const val KEY_UPDATE_CACHE_AVAILABLE = "update_cache_available_build"
     private const val KEY_UPDATE_CACHE_STALENESS = "update_cache_staleness_days"
     private const val KEY_UPDATE_CACHE_LATEST = "update_cache_latest_build"
@@ -227,3 +242,12 @@ object Session {
     private const val KEY_UPDATE_CACHE_MIN = "update_cache_min_supported_build"
     private const val KEY_UPDATE_CACHE_NUDGE_AFTER = "update_cache_nudge_after_days"
 }
+
+/**
+ * The groups remembered as joined: those [stored], or for a phone that only kept the single
+ * [oldYes] of an older build, the first group, which was then the only one.
+ */
+internal fun rememberedGroups(
+    stored: Set<String>?,
+    oldYes: Boolean,
+): Set<String> = stored?.toSet() ?: if (oldYes) setOf(FIRST_GROUP) else emptySet()

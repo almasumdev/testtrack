@@ -16,6 +16,6 @@ object DebugSwitches {
     /** Turning it on forgets the remembered yes, so turning it off asks the server again. */
     fun setNoGroup(on: Boolean) {
         DebugOverrides.updateNoGroup(on)
-        if (on) Session.updateMember(false)
+        if (on) Session.forgetMembership()
     }
 }

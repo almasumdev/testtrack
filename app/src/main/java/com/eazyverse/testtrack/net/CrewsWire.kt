@@ -227,6 +227,8 @@ data class ApiSeat(
     @SerialName("out_reason_args") val outReasonArgs: JsonElement? = null,
     @SerialName("appeal_blocked_key") val appealBlockedKey: String = "",
     @SerialName("appeal_blocked_args") val appealBlockedArgs: JsonElement? = null,
+    /** The testers group it takes to install this app. */
+    @SerialName("tester_group") val testerGroup: String = FIRST_GROUP,
 )
 
 @Serializable

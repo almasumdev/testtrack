@@ -146,6 +146,7 @@
     <string name="srv_review_last_slot_taken">Последнее место заняли раньше, чем мы получили вашу установку. Выберите другое приложение. Это само пропадёт из списка.</string>
     <string name="srv_review_already_taken">Вы уже брали этот отзыв.</string>
     <string name="srv_review_join_group_first">Сначала вступите в группу тестировщиков. Закрытый тест ставится только участникам.</string>
+    <string name="srv_group_join_first">Сначала вступите в группу тестировщиков %1$s. Закрытый тест ставится только участникам.</string>
     <string name="srv_review_every_slot_taken">Здесь все места заняты.</string>
     <string name="srv_review_not_yours">Это не ваш отзыв.</string>
     <string name="srv_review_nothing_to_answer">Здесь отвечать не на что.</string>

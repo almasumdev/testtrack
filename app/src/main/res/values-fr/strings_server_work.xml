@@ -138,6 +138,7 @@
     <string name="srv_review_last_slot_taken">La dernière place a été prise avant que votre installation nous parvienne. Choisissez une autre app. Celle-ci quitte votre liste toute seule.</string>
     <string name="srv_review_already_taken">Vous l\'avez déjà pris.</string>
     <string name="srv_review_join_group_first">Rejoignez d\'abord le groupe de testeurs. Un test fermé ne s\'installe que chez ses membres.</string>
+    <string name="srv_group_join_first">Rejoignez d\'abord le groupe de testeurs %1$s. Un test fermé ne s\'installe que chez ses membres.</string>
     <string name="srv_review_every_slot_taken">Toutes les places sont prises.</string>
     <string name="srv_review_not_yours">Cet avis n\'est pas à vous.</string>
     <string name="srv_review_nothing_to_answer">Rien à répondre sur celui-ci.</string>

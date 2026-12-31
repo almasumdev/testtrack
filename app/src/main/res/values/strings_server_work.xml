@@ -137,6 +137,7 @@
     <string name="srv_review_last_slot_taken">Someone else took the last slot before your install reached us. Pick another app. This one leaves your list by itself.</string>
     <string name="srv_review_already_taken">You have already taken this one.</string>
     <string name="srv_review_join_group_first">Join the testers group first. A closed test only installs for its members.</string>
+    <string name="srv_group_join_first">Join the testers group %1$s first. A closed test only installs for its members.</string>
     <string name="srv_review_every_slot_taken">Every slot on this one is taken.</string>
     <string name="srv_review_not_yours">That review is not yours.</string>
     <string name="srv_review_nothing_to_answer">There is nothing to answer on that one.</string>
