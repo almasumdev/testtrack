@@ -201,7 +201,7 @@
     <string name="srv_seat_not_yours">Tempat itu bukan milik kamu.</string>
     <string name="srv_seat_moved_crew">Tempat itu pindah ke crew lain. Cek lagi tempat kamu.</string>
     <string name="srv_seat_already_out">Tempat itu sudah keluar dari crew.</string>
-    <string name="srv_seat_crew_full_admin_only">Crew itu sudah penuh dan test-nya sudah diatur. Keluar sekarang membuat 14 orang kehilangan dua minggu mereka, jadi harus lewat admin.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">Crew itu sudah penuh dan test-nya sudah diatur. Keluar sekarang membuat anggota lain kehilangan dua minggu mereka, jadi harus lewat admin.</string>
     <string name="srv_seat_phone_unknown">HP ini tidak bisa diidentifikasi, jadi tidak bisa gabung crew.</string>
     <string name="srv_seat_same_phone">HP ini sudah punya tempat di crew itu. Satu aplikasi per HP per crew.</string>
     <string name="srv_seat_app_moved_refresh">Aplikasi itu pindah ke crew lain. Muat ulang, lalu coba lagi.</string>

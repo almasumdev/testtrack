@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -21,9 +20,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -159,14 +156,13 @@ fun AppAddScreen(
 @Composable
 private fun AddStart(vm: AppAddViewModel) {
     val context = LocalContext.current
-    var how by rememberSaveable { mutableStateOf(false) }
     AskAvailability(vm.isLive, vm::choose)
     if (!vm.isLive) {
         SectionHeading(tr(R.string.apps_add_group_heading), top = 24.dp)
         // The copy button's 40dp reaches into the card's edge, as the address row is drawn.
         CrewCard(padding = PaddingValues(start = 16.dp, top = 12.dp, end = 6.dp, bottom = 6.dp)) {
             SeatAddressRow()
-            InlineAction(tr(R.string.apps_how_to_add), Modifier.offset(x = (-8).dp)) { how = true }
+            GroupHowToLink()
         }
     }
     SectionHeading(tr(R.string.apps_your_app), top = 24.dp)
@@ -193,7 +189,6 @@ private fun AddStart(vm: AppAddViewModel) {
         Spacer(Modifier.height(12.dp))
         FailureLine(it)
     }
-    if (how) GroupHowToDialog(onDismiss = { how = false })
 }
 
 /** The app found on Play or picked from this phone, and what it is about. */

@@ -259,6 +259,7 @@ internal fun InlineAction(
     busy: Boolean = false,
     /** The words' ink: the accent's, or red for an action that costs something. */
     color: Color = Tt.colors.accentInk,
+    weight: FontWeight = FontWeight.Bold,
     /** Underlined, as a way out after a question such as "Refused by mistake?". */
     underline: Boolean = false,
     /** Takes the whole width, its words centred, such as a way out under a page's button. */
@@ -294,7 +295,7 @@ internal fun InlineAction(
                 Text(
                     label,
                     style = MaterialTheme.typography.labelLarge.copy(fontSize = if (dialog) 14.5.sp else 14.sp),
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = weight,
                     textAlign = TextAlign.Center,
                     textDecoration = if (underline) TextDecoration.Underline else null,
                     maxLines = 2,

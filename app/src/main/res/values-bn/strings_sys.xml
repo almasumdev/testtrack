@@ -142,7 +142,7 @@
     <string name="sys_move_join_again">আবার জয়েন</string>
     <string name="sys_move_later">পরে</string>
     <string name="sys_move_hide">আর দেখাবেন না</string>
-    <string name="sys_move_open_app">অ্যাপের পেজ</string>
+    <string name="sys_move_open_app">%1$s খুলুন</string>
     <string name="sys_move_done_title">সব হয়ে গেছে</string>
     <string name="sys_move_done_line">আপনি নতুন crew-র জন্য রেডি।</string>
     <string name="sys_move_done_app">আপনি আর %1$s নতুন crew-র জন্য রেডি।</string>
@@ -150,7 +150,7 @@
         <item quantity="one">আপনি আর আপনার %1$dটা অ্যাপ নতুন crew-র জন্য রেডি।</item>
         <item quantity="other">আপনি আর আপনার %1$dটা অ্যাপ নতুন crew-র জন্য রেডি।</item>
     </plurals>
-    <string name="sys_move_stop_title">এটা আর দেখাব না?</string>
+    <string name="sys_move_stop_title">এটা দেখানো বন্ধ করবেন?</string>
     <string name="sys_move_stop_soon">নতুন crew-র অ্যাপ ইনস্টল করতে নতুন গ্রুপটা লাগবে।</string>
     <string name="sys_move_stop_app">নতুন গ্রুপ যোগ না করা পর্যন্ত %1$s নতুন crew-তে যেতে বা নতুন ফিডব্যাক নিতে পারবে না।</string>
     <plurals name="sys_move_stop_apps">
@@ -168,7 +168,7 @@
     <string name="sys_move_stop_note_join">জয়েন না করা পর্যন্ত অ্যাপে একটা ছোট রিমাইন্ডার থাকবে।</string>
     <string name="sys_move_stop_note_add">যোগ না করা পর্যন্ত অ্যাপে একটা ছোট রিমাইন্ডার থাকবে।</string>
     <string name="sys_move_stop_note_both">দুটো কাজ না করা পর্যন্ত অ্যাপে একটা ছোট রিমাইন্ডার থাকবে।</string>
-    <string name="sys_move_stop">আর দেখাবেন না</string>
+    <string name="sys_move_stop">দেখানো বন্ধ করুন</string>
     <string name="sys_move_out_title">এখনো আপনাকে গ্রুপে দেখছি না</string>
     <string name="sys_move_out_line">হয়তো অন্য Google অ্যাকাউন্টে জয়েন করেছেন। এই অ্যাকাউন্ট দিয়ে জয়েন করুন।</string>
     <string name="sys_move_out_note">এইমাত্র জয়েন করলেন? Google-এর এক-দুই মিনিট লাগতে পারে।</string>

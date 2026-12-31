@@ -23,7 +23,7 @@
     <string name="lobby_asked_step_wont">3. Не устанавливается? Нажмите на строку и сообщите об этом.</string>
 
     <!-- Small chip. -->
-    <string name="lobby_chip_filling">Набор, %1$d из %2$d</string>
+    <string name="lobby_chip_filling">Идёт набор</string>
     <plurals name="lobby_more_and_starts">
         <item quantity="one">Ещё %1$d, и старт</item>
         <item quantity="few">Ещё %1$d, и старт</item>

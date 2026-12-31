@@ -21,7 +21,7 @@
     <string name="lobby_asked_step_wont">3. Não instala? Toque na linha e avise.</string>
 
     <!-- Card of a crew that has not started. -->
-    <string name="lobby_chip_filling">Enchendo, %1$d de %2$d</string>
+    <string name="lobby_chip_filling">Enchendo</string>
     <plurals name="lobby_more_and_starts">
         <item quantity="one">Mais %1$d e começa</item>
         <item quantity="many">Mais %1$d e começa</item>

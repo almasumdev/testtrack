@@ -36,7 +36,9 @@ class HoldCheck(
         val id = inputData.getString(KEY_REVIEW) ?: return Result.success()
         val pkg = inputData.getString(KEY_PACKAGE) ?: return Result.success()
         // Signed out, or into another account: not this one's to say any more.
-        if (Session.emailOn(context) != inputData.getString(KEY_ACCOUNT)) return Result.success()
+        // The same member under a new address still counts. See [AccountRekey].
+        val asked = inputData.getString(KEY_ACCOUNT) ?: return Result.success()
+        if (Session.emailOn(context) != AccountRekey.nowCalled(context, asked)) return Result.success()
         val here = InstalledApps.info(context, pkg).fromPlay
         val remind = inputData.getBoolean(KEY_REMIND, false) && PushRepo.granted(context)
         if (!here && !remind) return Result.success()

@@ -371,6 +371,7 @@ fun MainShell(
                                         onAbout = onOpenAbout,
                                         onBlocked = onOpenBlocked,
                                         onInvites = onOpenInvites,
+                                        crews = crews,
                                     )
                                 }
                             }

@@ -262,8 +262,20 @@ object VisitPictures {
         id: String,
     ): Waiting =
         item.copy(fileId = id).also { updated ->
-            save(context) { current -> current.map { old -> if (old.path == item.path) updated else old } }
+            // The account is the queue's, not this copy's: it may have been re-keyed during the upload.
+            save(context) { current -> current.map { old -> if (old.path == item.path) updated.copy(account = old.account) else old } }
         }
+
+    /** The account's address changed from [from] to [to]. See [AccountRekey]. */
+    fun rekey(
+        context: Context,
+        from: String,
+        to: String,
+    ) {
+        load(context)
+        if (queue.value.isEmpty()) return
+        save(context) { current -> PictureQueue.rekeyed(current, from, to) }
+    }
 
     /**
      * Only when the team deleted [account]: its waiting pictures and their files go, nobody else's.

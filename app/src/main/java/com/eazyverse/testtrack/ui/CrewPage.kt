@@ -234,7 +234,7 @@ fun CrewPage(
 
 /** The seat a dialog is about, for each dialog a crew's rows can open. */
 internal class CrewDialogs {
-    /** Being given up, confirmed first: it is a place fourteen people share. */
+    /** Being given up, confirmed first: it is a place the whole crew counts on. */
     var leaving by mutableStateOf<CrewSeat?>(null)
 
     /** Being reported: its seat id, name and owner. */

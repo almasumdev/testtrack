@@ -26,6 +26,16 @@ object ProfileCache {
         return kept.takeIf { email.isNullOrBlank() || it.email.equals(email, ignoreCase = true) }
     }
 
+    /** The kept profile under its new address, after a change of Google account. */
+    fun rekey(
+        from: String,
+        to: String,
+    ) {
+        val generation = ApiSession.generation
+        val kept = read(from) ?: return
+        keep(kept.copy(email = to), generation)
+    }
+
     /**
      * Keep [profile] after a change made on this phone, such as a new name or face, so the next
      * visit opens on it even if the refresh after the change does not get through. Refused if

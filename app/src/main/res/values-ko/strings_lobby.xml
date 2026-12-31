@@ -19,7 +19,7 @@
     <string name="lobby_asked_step_wont">3. 설치가 안 되나요? 앱을 눌러 알려 주세요.</string>
 
     <!-- The card at the top of a crew that has not started yet. -->
-    <string name="lobby_chip_filling">모집 중, %2$d명 중 %1$d명</string>
+    <string name="lobby_chip_filling">모집 중</string>
     <plurals name="lobby_more_and_starts">
         <item quantity="other">%1$d명 더 모이면 시작해요</item>
     </plurals>

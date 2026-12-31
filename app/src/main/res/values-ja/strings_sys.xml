@@ -142,7 +142,7 @@
     <string name="sys_move_join_again">もう一度参加</string>
     <string name="sys_move_later">後で</string>
     <string name="sys_move_hide">今後表示しない</string>
-    <string name="sys_move_open_app">アプリを開く</string>
+    <string name="sys_move_open_app">%1$sを開く</string>
     <string name="sys_move_done_title">準備完了です</string>
     <string name="sys_move_done_line">新しいクルーに参加できます。</string>
     <string name="sys_move_done_app">あなたも%1$sも新しいクルーに参加できます。</string>

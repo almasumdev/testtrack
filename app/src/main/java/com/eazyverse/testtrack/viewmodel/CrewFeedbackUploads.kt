@@ -96,6 +96,14 @@ object CrewFeedbackUploads {
         }
     }
 
+    /** The same account under a new address. */
+    fun rekey(
+        from: String,
+        to: String,
+    ) {
+        uploads.filterValues { it.account == from }.forEach { (seat, up) -> uploads[seat] = up.copy(account = to) }
+    }
+
     /** Signed out: every picture still on its way is stopped and forgotten. */
     fun clear() {
         jobs.values.forEach { it.cancel() }

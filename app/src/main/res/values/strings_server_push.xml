@@ -108,6 +108,15 @@
     <string name="srv_push_volunteer_removed_body">The TestTrack team took you out of the crew. %1$s Nights you finished are paid.</string>
     <string name="srv_push_volunteer_removed_team_body">The TestTrack team took you out of the crew. This was a team decision. Nights you finished are paid.</string>
 
+    <!-- ===== The Google account was changed, or changed back. ===== -->
+    <string name="srv_push_signin_changed_title">Your Google account was changed</string>
+    <string name="srv_push_signin_changed_body">This phone is signed out. Not you? Sign in with your old Google account to change it back.</string>
+    <string name="srv_push_signin_undone_title">Your Google account was changed back</string>
+    <string name="srv_push_signin_undone_body">This phone is signed out. Sign in with your earlier account.</string>
+    <string name="srv_push_staff_signin_title">A staff Google account was changed</string>
+    <string name="srv_push_staff_signin_body">%1$s changed the Google account they sign in with.</string>
+    <string name="srv_push_staff_signin_undone_body">%1$s changed their Google account back.</string>
+
     <!-- ===== An app moved to another account. ===== -->
     <string name="srv_push_account_moved_title">%1$s moved to another account</string>
     <string name="srv_push_account_moved_body">The TestTrack team moved it, so it is off your My apps and you have nothing more to open for it. What you did with it stays on your record.</string>
@@ -148,7 +157,7 @@
     <string name="srv_push_excused_title">Night %1$d in %2$s is let off</string>
     <string name="srv_push_excused_body">The TestTrack team let you off that night. Nothing you owed then counts against you.</string>
     <string name="srv_push_seat_refused_title">%1$s could not go in</string>
-    <string name="srv_push_seat_in_play_body">Play shows it to the testers group, so it counts toward the fifteen.</string>
+    <string name="srv_push_seat_counts_body">Play shows it to the testers group, so it counts in the crew.</string>
     <!-- The team started the crew while this app was still being checked. %1$s is the crew. -->
     <string name="srv_push_started_without_body">%1$s was started before your app was checked.</string>
     <!-- The same, with the seat price given back. %1$s is the crew, %2$d the tix. -->
@@ -194,7 +203,7 @@
     <string name="srv_push_feedback_due_body">Write it on Google Play from the crew\'s page. After night %1$d with an app, opening it does not count until your feedback is in.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
-    <string name="srv_push_two_installed_body">Two members installed it, so it counts toward the fifteen.</string>
+    <string name="srv_push_two_installed_counts_body">Two members installed it, so it counts in the crew.</string>
     <string name="srv_push_came_back_title">%1$s came back to you</string>
     <string name="srv_push_came_back_body">Two members could not install it. Fix it, then take a seat again.</string>
     <string name="srv_push_help_check_title">Help check %1$s</string>

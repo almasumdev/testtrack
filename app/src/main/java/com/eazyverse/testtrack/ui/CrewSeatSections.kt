@@ -3,7 +3,6 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,6 +19,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -31,7 +31,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,10 +44,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.Check
-import com.composables.icons.lucide.CircleHelp
 import com.composables.icons.lucide.Copy
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
@@ -173,77 +173,32 @@ private val SmallLine
 private val BodyLine
     @Composable get() = TextStyles.SmallBody
 
-/** What the testers group section needs to draw and to ask. */
-internal class SeatGroupState(
-    /** The amber line, only when the check failed: when Play was last asked and what it said. */
-    val checkLine: String?,
-    val checkFailed: Boolean,
-    val checking: Boolean,
-    /** A failure that is not a check's answer, such as no connection; null when none. */
-    val error: String?,
-) {
-    /** The check's button: what it is doing, or what it does next. */
-    val verifyLabel: String
-        get() =
-            when {
-                checking -> tr(R.string.seat_group_asking)
-                checkFailed -> tr(R.string.seat_group_again)
-                else -> tr(R.string.seat_group_verify)
-            }
-}
-
-/**
- * Testers group, while Play does not show the app to it yet: the address to copy, the way to the steps
- * and the check. Once it does, the page drops this part for a tile row in the details. The steps open
- * full screen, with a picture of each.
- */
-@Composable
-internal fun CrewSeatGroup(
-    state: SeatGroupState,
-    onVerify: () -> Unit,
-) {
-    val t = Tt.colors
-    var howTo by rememberSaveable { mutableStateOf(false) }
-    SectionHeading(tr(R.string.seat_group_heading), bottom = 8.dp, oneLine = true)
-    // Once Play was asked and said no, the last check's own words take the plain line's place.
-    val line = state.checkLine.takeIf { state.checkFailed } ?: tr(R.string.seat_group_not_shown)
-    IconLine(Lucide.TriangleAlert, t.warn, AnnotatedString(line), SmallLine, t.warn)
-    Spacer(Modifier.height(6.dp))
-    SeatAddressRow()
-    Spacer(Modifier.height(12.dp))
-    val pill = RoundedCornerShape(10.dp)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        RowPill(
-            tr(R.string.seat_group_how),
-            PillKind.SOFT,
-            modifier = Modifier.weight(1f),
-            leading = Lucide.CircleHelp,
-            leadingSize = 16.dp,
-            shape = pill,
-        ) { howTo = true }
-        RowPill(
-            state.verifyLabel,
-            PillKind.SOLID,
-            busy = state.checking,
-            modifier = Modifier.weight(1f),
-            leading = Lucide.RefreshCw,
-            leadingSize = 16.dp,
-            shape = pill,
-            onClick = onVerify,
-        )
-    }
-    state.error?.let { Text(it, Modifier.padding(top = 8.dp), style = SmallLine, color = t.bad) }
-    // Only while the group is open: once Play shows the app the steps close with it.
-    if (howTo) GroupHowToDialog(onDismiss = { howTo = false }, verify = state, onVerify = onVerify)
-}
-
 private val AddressStyle = tileStyle(15f, 18f, FontWeight.SemiBold)
 private val AddressLabelStyle = TextStyles.DeveloperStyle
 
+/** The largest size that keeps the address on one line, and past the smallest a second line. */
+private object AddressSize : TextAutoSize {
+    private const val LEAST = 12.5f
+    private const val STEP = 0.5f
+
+    override fun TextAutoSizeLayoutScope.getFontSize(
+        constraints: Constraints,
+        text: AnnotatedString,
+    ): TextUnit {
+        var size = AddressStyle.fontSize.value
+        while (size > LEAST && performLayout(constraints, text, size.sp).lineCount > 1) size -= STEP
+        return size.sp
+    }
+
+    override fun equals(other: Any?): Boolean = other === this
+
+    override fun hashCode(): Int = LEAST.hashCode()
+}
+
 /**
- * The address of [group] on one line, shrinking to fit a narrow phone, over what it is, with copy
- * at the end. The whole row copies it. With [info] the label carries an (i) that says more. While
- * the server has not named the address the line says so, and a tap asks again.
+ * The address of [group], shrinking a little to stay on one line and then taking a second, over what
+ * it is, with copy at the end. The whole row copies it. With [info] the label carries an (i) that says
+ * more. While the server has not named the address the line says so, and a tap asks again.
  */
 @Composable
 internal fun SeatAddressRow(
@@ -275,7 +230,7 @@ internal fun SeatAddressRow(
     Row(
         Modifier
             .fillMaxWidth()
-            .heightIn(min = 40.dp)
+            .heightIn(min = 48.dp)
             .clickable(onClickLabel = if (missing) waiting else tr(R.string.seat_group_copy_action)) { copy() },
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -283,8 +238,7 @@ internal fun SeatAddressRow(
             BasicText(
                 if (missing) waiting else address.isolated(),
                 style = AddressStyle.copy(color = t.accentInk),
-                maxLines = 1,
-                autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 15.sp, stepSize = 0.5.sp),
+                autoSize = AddressSize,
             )
             Spacer(Modifier.height(2.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {

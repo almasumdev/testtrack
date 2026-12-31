@@ -276,7 +276,7 @@
     <string name="srv_seat_not_yours">هذا المقعد ليس لك.</string>
     <string name="srv_seat_moved_crew">انتقل هذا المقعد إلى مجموعة أخرى. راجع مقعدك من جديد.</string>
     <string name="srv_seat_already_out">خرج هذا المقعد من المجموعة من قبل.</string>
-    <string name="srv_seat_crew_full_admin_only">اكتملت هذه المجموعة وتحددت جولتها. مغادرتك الآن تضيّع 14 يومًا على 14 شخصًا، لذلك لا تتم إلا عن طريق فريق TestTrack.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">اكتملت هذه المجموعة وتحددت جولتها. مغادرتك الآن تضيّع 14 يومًا على بقية الأعضاء، لذلك لا تتم إلا عن طريق فريق TestTrack.</string>
     <string name="srv_seat_phone_unknown">لا يمكن التعرّف على هذا الهاتف، فلا يمكنه حجز مقعد.</string>
     <string name="srv_seat_same_phone">لهذا الهاتف مقعد في هذه المجموعة بالفعل. المسموح تطبيق واحد لكل هاتف في المجموعة.</string>
     <string name="srv_seat_app_moved_refresh">انتقل هذا التطبيق إلى مجموعة أخرى. حدّث الصفحة ثم حاول مرة أخرى.</string>

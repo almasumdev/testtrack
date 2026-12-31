@@ -237,7 +237,7 @@
     <string name="srv_seat_not_yours">Это не ваше место.</string>
     <string name="srv_seat_moved_crew">Место переехало в другую команду. Проверьте своё место ещё раз.</string>
     <string name="srv_seat_already_out">Это место уже освобождено.</string>
-    <string name="srv_seat_crew_full_admin_only">Команда набрана, и круг назначен. Если уйти сейчас, четырнадцать человек потеряют две недели, поэтому убрать приложение может только поддержка TestTrack.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">Команда набрана, и круг назначен. Если уйти сейчас, все остальные потеряют две недели, поэтому убрать приложение может только поддержка TestTrack.</string>
     <string name="srv_seat_phone_unknown">Этот телефон не даёт себя определить, поэтому занять место с него нельзя.</string>
     <string name="srv_seat_same_phone">С этого телефона уже занято место в этой команде. Одно приложение с телефона на команду.</string>
     <string name="srv_seat_app_moved_refresh">Приложение переехало в другую команду. Обновите и попробуйте снова.</string>

@@ -154,7 +154,7 @@
     <string name="sys_move_join_again">Entrar de novo</string>
     <string name="sys_move_later">Depois</string>
     <string name="sys_move_hide">Não mostrar de novo</string>
-    <string name="sys_move_open_app">Abrir o app</string>
+    <string name="sys_move_open_app">Abrir %1$s</string>
     <string name="sys_move_done_title">Tudo pronto</string>
     <string name="sys_move_done_line">Você já pode entrar em equipes novas.</string>
     <string name="sys_move_done_app">Você e %1$s já podem entrar em equipes novas.</string>

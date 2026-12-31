@@ -192,7 +192,7 @@
 
     <!-- Lobby tab. -->
     <string name="seat_lobby_signed_out_title">ログインしてクルーを確認</string>
-    <string name="seat_lobby_signed_out_line">参加したクルーは、15個のアプリが揃うまでここで待ちます。</string>
+    <string name="seat_lobby_signed_out_line">参加したクルーは、16個のアプリが揃うまでここで待ちます。</string>
     <string name="seat_lobby_none_title">開始待ちのクルーはありません</string>
     <string name="seat_lobby_none_line">募集中のクルーにアプリを入れると、満員になるまでここに表示されます。</string>
     <string name="seat_lobby_again">アプリをもう一度入れる</string>
@@ -257,7 +257,10 @@
         <item quantity="other">[b]%1$d[/b]日間</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="other">参加すると、1日に開くアプリは[b]%1$d[/b]個になります。</item>
+        <item quantity="other">1日[b]%1$d[/b]個</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="other">進行中のクルーと合わせて、開くアプリは%1$sになります。</item>
     </plurals>
 
     <!-- Picking an app: why it cannot take a seat. -->
@@ -312,14 +315,6 @@
     </plurals>
 
     <!-- Take a seat page: the testers group. -->
-    <string name="seat_group_asking">Playに確認中</string>
-    <string name="seat_group_again">再確認</string>
-    <string name="seat_group_verify">Playで確認</string>
-    <string name="seat_group_heading">テスターグループ</string>
-    <string name="seat_group_not_shown">Playでまだグループにアプリが表示されていません</string>
-    <string name="seat_group_move">Playでまだ新しいテスターグループにアプリが表示されていません。古いグループは残したまま新しいグループを追加し、リリースを公開してから、「再確認」をタップしてください。</string>
-    <string name="seat_group_move_first">このアプリには新しいテスターグループがまだ必要です。古いグループは残したまま追加し、リリースを公開してから、「再確認」をタップしてください。</string>
-    <string name="seat_group_how">追加方法</string>
     <string name="seat_group_copy_action">テスターグループのアドレスをコピー</string>
     <string name="seat_group_address">テスターグループのアドレス</string>
     <string name="seat_group_copy">アドレスをコピー</string>
@@ -332,7 +327,7 @@
     <string name="seat_signin_question">アプリにログインは必要ですか？</string>
     <string name="seat_signin_no">ログイン不要</string>
     <string name="seat_signin_yes">ログイン必要</string>
-    <string name="seat_signin_why">Play Consoleの「ログインの詳細」と同じように、クルーが使えるテスト用アカウントを入力します。14人のテスターに表示されるので、自分のアカウントは使わないでください。</string>
+    <string name="seat_signin_why">Play Consoleの「ログインの詳細」と同じように、クルーが使えるテスト用アカウントを入力します。クルー全員に表示されるので、自分のアカウントは使わないでください。</string>
     <string name="seat_signin_user_field">ユーザー名、メール、電話番号</string>
     <string name="seat_signin_password">パスワード</string>
     <string name="seat_signin_password_hint">テスト用アカウントのパスワード</string>

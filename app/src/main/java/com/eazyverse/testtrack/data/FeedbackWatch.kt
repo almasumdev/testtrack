@@ -286,6 +286,16 @@ class FeedbackWatch(
             post(context, ref, title, body, quiet, page = event in OPENS_REVIEW)
         }
 
+        /** The reading kept for the address [from] is this account's still under [to]. */
+        fun rekey(
+            context: Context,
+            from: String,
+            to: String,
+        ) {
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            if (prefs.getString(KEY_STARTED, null) == from) prefs.edit { putString(KEY_STARTED, to) }
+        }
+
         /** On sign-out: stop, and forget what was seen, so the next account starts fresh. */
         fun cancel(context: Context) {
             WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME)

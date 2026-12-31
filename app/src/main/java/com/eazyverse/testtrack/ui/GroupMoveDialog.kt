@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -18,7 +17,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,7 +74,7 @@ private val GroupMoveUi.face: MoveFace?
             is GroupMoveUi.Done -> MoveFace.DONE
         }
 
-/** How long a new face takes no taps, a little over its swap: the second tap of two lands on nothing. */
+/** How long a face that took another's place takes no taps, a little over the swap: the second tap of two lands on nothing. */
 private const val FACE_SETTLE_MS = 420L
 
 /** At most this many apps are listed by name. */
@@ -88,8 +86,10 @@ internal fun GroupMoveDialog(
     actions: GroupMoveActions,
 ) {
     val face = ui.face ?: return
-    var settled by remember { mutableStateOf<MoveFace?>(null) }
+    // The face it opens on takes taps at once.
+    var settled by remember { mutableStateOf<MoveFace?>(face) }
     LaunchedEffect(face) {
+        if (settled == face) return@LaunchedEffect
         settled = null
         delay(FACE_SETTLE_MS)
         settled = face
@@ -155,11 +155,12 @@ private fun ColumnScope.StepsFace(
                 left.size == 1 -> tr(R.string.sys_move_lead_both, left.single().name)
                 else -> joinLead(ask.moment)
             },
-        body = if (ask.joinDone) null else tr(R.string.sys_move_why),
+        // With one thing to do, the lead has said it all.
+        body = if (ask.joinDone || ask.apps.isEmpty()) null else tr(R.string.sys_move_why),
         confirm =
             when {
                 checking -> null
-                ask.joinDone -> tr(R.string.sys_move_open_app)
+                ask.joinDone -> openApp(left)
                 else -> tr(R.string.sys_move_join)
             },
         onConfirm = if (ask.joinDone) actions.onOpenApp else actions.onJoin,
@@ -179,10 +180,16 @@ private fun ColumnScope.StepsFace(
     }
 }
 
+/** The button to the first of the apps [left], which is the one it opens. */
+private fun openApp(left: List<MoveApp>): String = tr(R.string.sys_move_open_app, left.firstOrNull()?.name.orEmpty())
+
 private fun joinLead(moment: MoveMoment): String =
     tr(if (moment == MoveMoment.BEFORE) R.string.sys_move_lead_soon else R.string.sys_move_lead_now)
 
-/** Joining, then adding the group to the apps when there are any, then for somebody [onOlder] what not to do yet. */
+/**
+ * Joining, then adding the group to the apps when there are any, then for somebody [onOlder] what not
+ * to do yet. Joining alone is not numbered.
+ */
 @Composable
 private fun MoveSteps(
     join: StepState,
@@ -192,7 +199,7 @@ private fun MoveSteps(
     val joined = join == StepState.DONE
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         StepRow(
-            1,
+            if (apps.isEmpty()) null else 1,
             tr(R.string.sys_move_step_join),
             now = !joined,
             state = join,
@@ -222,7 +229,6 @@ private fun AppsStep(
 ) {
     val allDone = apps.left.isEmpty()
     val several = apps.size > 1
-    var howTo by rememberSaveable { mutableStateOf(false) }
     StepRow(
         2,
         if (several) trn(R.plurals.sys_move_step_apps, apps.size) else tr(R.string.sys_move_step_app, apps.first().name),
@@ -251,14 +257,13 @@ private fun AppsStep(
                 )
             }
         }
-        if (now) {
-            Spacer(Modifier.height(4.dp))
-            SeatAddressRow()
-            // Its own padding comes off at the start, so its words line up with the address.
-            InlineAction(tr(R.string.seat_group_how), Modifier.offset(x = (-8).dp)) { howTo = true }
-        }
     }
-    if (howTo) GroupHowToDialog(onDismiss = { howTo = false })
+    if (allDone || !now) return
+    // Under the step rather than in it: the address needs the dialog's whole width.
+    Column {
+        SeatAddressRow()
+        GroupHowToLink()
+    }
 }
 
 @Composable
@@ -293,8 +298,6 @@ private fun ColumnScope.StopFace(
         }
     AskFace(
         title = tr(R.string.sys_move_stop_title),
-        icon = Lucide.TriangleAlert,
-        tone = Tone.WARN,
         // Both undone: joining first, then what the apps go without.
         opening =
             when {
@@ -311,7 +314,7 @@ private fun ColumnScope.StopFace(
                     else -> R.string.sys_move_stop_note_both
                 },
             ),
-        confirm = tr(if (toJoin) R.string.sys_move_join else R.string.sys_move_open_app),
+        confirm = if (toJoin) tr(R.string.sys_move_join) else openApp(left),
         onConfirm = if (toJoin) actions.onJoin else actions.onOpenApp,
         dismiss = tr(R.string.sys_move_stop),
         onDismiss = actions.onStop,

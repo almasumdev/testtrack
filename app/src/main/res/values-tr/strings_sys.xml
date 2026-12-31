@@ -151,7 +151,7 @@
     <string name="sys_move_join_again">Tekrar katıl</string>
     <string name="sys_move_later">Sonra</string>
     <string name="sys_move_hide">Bir daha gösterme</string>
-    <string name="sys_move_open_app">Sayfayı aç</string>
+    <string name="sys_move_open_app">%1$s uygulamasını aç</string>
     <string name="sys_move_done_title">Her şey hazır</string>
     <string name="sys_move_done_line">Yeni ekipler için hazırsın.</string>
     <string name="sys_move_done_app">Sen ve %1$s yeni ekipler için hazırsınız.</string>

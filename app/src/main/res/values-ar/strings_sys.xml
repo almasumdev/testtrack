@@ -172,7 +172,7 @@
     <string name="sys_move_join_again">انضم مجددًا</string>
     <string name="sys_move_later">لاحقًا</string>
     <string name="sys_move_hide">عدم العرض مرة أخرى</string>
-    <string name="sys_move_open_app">فتح صفحة التطبيق</string>
+    <string name="sys_move_open_app">فتح %1$s</string>
     <string name="sys_move_done_title">كل شيء جاهز</string>
     <string name="sys_move_done_line">أنت جاهز للمجموعات الجديدة.</string>
     <string name="sys_move_done_app">أنت و%1$s جاهزان للمجموعات الجديدة.</string>

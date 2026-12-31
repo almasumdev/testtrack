@@ -22,6 +22,20 @@
     <string name="srv_account_gone">That account no longer exists.</string>
     <string name="srv_account_no_member">No such member.</string>
     <string name="srv_account_not_found">No such account.</string>
+    <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
+    <string name="srv_account_moved">This TestTrack account now signs in with %1$s. Use that Google account, or write to support.</string>
+    <string name="srv_account_change_off">Changing the Google account is not available right now.</string>
+    <string name="srv_account_change_fresh">That took too long. Confirm your Google account again.</string>
+    <string name="srv_account_change_wrong">That is not the Google account this TestTrack account uses.</string>
+    <string name="srv_account_change_fixed">The Google account of this TestTrack account cannot be changed. Write to support.</string>
+    <string name="srv_account_change_same">Choose a different Google account.</string>
+    <string name="srv_account_change_in_use">That Google account is already used on TestTrack. Choose another one.</string>
+    <plurals name="srv_account_change_wait">
+        <item quantity="one">You can change your Google account once every %1$d day.</item>
+        <item quantity="other">You can change your Google account once every %1$d days.</item>
+    </plurals>
+    <string name="srv_account_undo_over">That change can no longer be undone. Write to support.</string>
+    <string name="srv_limit_account_change">You have tried to change your Google account too many times today. Try again tomorrow.</string>
 
     <!-- ===== Adding and editing an app (My apps). app.delete_* is also why an app can't be deleted, said on its page. ===== -->
     <string name="srv_app_update_testtrack">Update TestTrack from Google Play, then try again.</string>

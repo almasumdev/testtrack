@@ -64,8 +64,8 @@ internal fun RecordGrid(
     opens: Int,
     reviews: Int,
     crewsRunning: Int,
-    /** Crews that have filled: a crew still filling owes nothing a night yet. */
-    crewsFilled: Int = crewsRunning,
+    /** What the crews that have filled ask for: a crew still filling owes nothing a night yet. */
+    appsANight: Int,
 ) {
     val t = Tt.colors
     val ranked = points > 0
@@ -87,7 +87,7 @@ internal fun RecordGrid(
         }
         StatPair {
             StatCard(Lucide.Users, "$crewsRunning", trn(R.plurals.you_record_crews_running, crewsRunning))
-            StatCard(Lucide.Moon, "${CrewRules.nightly(crewsFilled)}", tr(R.string.you_record_apps_a_night))
+            StatCard(Lucide.Moon, "$appsANight", tr(R.string.you_record_apps_a_night))
         }
         if (!ranked) {
             Text(

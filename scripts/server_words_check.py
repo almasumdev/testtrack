@@ -36,6 +36,9 @@ SKIPPED = {
     "upload.update_for_drive": "only an app too old to have these strings uploads that way",
 }
 
+#: Keys the server sends no more, kept for one from before the change.
+RETIRED = {"push.seat_in_play_body", "push.two_installed_body", "seat.crew_full_admin_only"}
+
 ROW = re.compile(r"^\| `([a-z_.0-9]+)` \| (.*?) \| ([^|]*) \|$", re.M)
 ENTRY = re.compile(r'"([a-z_.0-9]+)" to\s+(line|counted)\(')
 RESOURCE = re.compile(r"R\.(?:string|plurals)\.(\w+)")
@@ -141,7 +144,7 @@ def main() -> int:
             skipped += 1
         else:
             found.append(f"{key}: the app has no words for it: {english}")
-    found += [f"{key}: the server no longer has it" for key in sorted(set(lines) - set(server))]
+    found += [f"{key}: the server no longer has it" for key in sorted(set(lines) - set(server) - RETIRED)]
 
     for line in found:
         print(line)

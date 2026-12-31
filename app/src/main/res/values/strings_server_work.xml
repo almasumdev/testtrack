@@ -216,7 +216,7 @@
     <string name="srv_seat_not_yours">That seat is not yours.</string>
     <string name="srv_seat_moved_crew">That seat has moved to another crew. Look at your seat again.</string>
     <string name="srv_seat_already_out">That seat is already out of the crew.</string>
-    <string name="srv_seat_crew_full_admin_only">That crew is full and its run is set. Leaving now costs fourteen people their fortnight, so it takes an admin.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">That crew is full and its run is set. Leaving now costs everybody else their fortnight, so it takes an admin.</string>
     <string name="srv_seat_phone_unknown">This phone will not identify itself, so it cannot hold a seat.</string>
     <string name="srv_seat_same_phone">This phone already holds a seat in that crew. One app per phone per crew.</string>
     <string name="srv_seat_app_moved_refresh">That app has moved to another crew. Refresh and try again.</string>

@@ -162,6 +162,7 @@ fun ApiCrew.toCrew(member: Boolean = true): Crew {
         name = name,
         phase = phase,
         filling = state == "filling",
+        size = seats.takeIf { it > 1 } ?: CrewRules.OLD_SEATS,
         taken = taken,
         filled = filled,
         icons = icons,

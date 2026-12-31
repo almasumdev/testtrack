@@ -57,7 +57,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
 /*
  * The Open tab's rules card (docs/design/crew-open/rules.html, option A). Closed it is six fact
  * tiles; "All rules" opens the checked list in place. No rules between anything: spacing only.
- * Figures come from CrewRules and the crew's own run length, never a literal.
+ * Figures come from CrewRules and the crew's own size and run length, never a literal.
  */
 
 private val TileFigure = TextStyles.RuleFigure
@@ -67,13 +67,16 @@ private val LineStyle = TextStyles.RuleLine
 private val HeadingStyle = TextStyles.RuleHeading
 
 @Composable
-internal fun CrewRulesCard(runDays: Int = CrewRules.RUN_DAYS) {
+internal fun CrewRulesCard(
+    runDays: Int = CrewRules.RUN_DAYS,
+    size: Int = CrewRules.SEATS,
+) {
     var open by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth()) {
         SmallHeading(tr(R.string.seat_rules_heading), top = 0.dp)
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FactTile("${CrewRules.SEATS}", trn(R.plurals.seat_fact_apps, CrewRules.SEATS), tr(R.string.seat_fact_apps_label))
+                FactTile("$size", trn(R.plurals.seat_fact_apps, size), tr(R.string.seat_fact_apps_label))
                 FactTile("$runDays", trn(R.plurals.seat_fact_nights, runDays), tr(R.string.seat_fact_nights_label))
                 FactTile("${CrewRules.SEAT_COST}", trn(R.plurals.seat_fact_tix, CrewRules.SEAT_COST), tr(R.string.seat_fact_tix_label))
             }
@@ -97,7 +100,7 @@ internal fun CrewRulesCard(runDays: Int = CrewRules.RUN_DAYS) {
             enter = expandVertically() + fadeIn(),
             exit = shrinkVertically() + fadeOut(),
         ) {
-            AllRules()
+            AllRules(size)
         }
         RulesToggle(open) { open = !open }
     }
@@ -170,12 +173,12 @@ private fun RowScope.FactTile(
 // ------------------------------------------------------------------ the full list
 
 @Composable
-private fun AllRules() {
+private fun AllRules(size: Int) {
     val bold = SpanStyle(fontWeight = FontWeight.SemiBold, color = Tt.colors.text)
 
     Column {
         RuleGroup(Lucide.CalendarDays, Tone.ACCENT, tr(R.string.seat_rules_run)) {
-            RuleLine(styledN(R.plurals.seat_rule_starts, CrewRules.SEATS, b = bold))
+            RuleLine(styledN(R.plurals.seat_rule_starts, size, b = bold))
             RuleLine(AnnotatedString(tr(R.string.seat_rule_sent_back)))
         }
         RuleGroup(Lucide.Moon, Tone.ACCENT, tr(R.string.seat_rules_night)) {

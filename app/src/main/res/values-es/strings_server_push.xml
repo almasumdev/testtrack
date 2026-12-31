@@ -154,7 +154,7 @@
     <string name="srv_push_excused_title">Justificada la noche %1$d en %2$s</string>
     <string name="srv_push_excused_body">TestTrack te justificó esa noche. Nada de lo que te tocaba entonces cuenta en tu contra.</string>
     <string name="srv_push_seat_refused_title">%1$s no pudo entrar</string>
-    <string name="srv_push_seat_in_play_body">Play la muestra al grupo de testers, así que cuenta para los quince.</string>
+    <string name="srv_push_seat_counts_body">Play la muestra al grupo de testers, así que ya cuenta para completar el equipo.</string>
     <string name="srv_push_started_without_body">%1$s empezó antes de que se revisara tu app.</string>
     <plurals name="srv_push_started_without_refunded_body">
         <item quantity="one">%1$s empezó antes de que se revisara tu app. Recuperaste %2$d tix.</item>
@@ -195,7 +195,7 @@
     <string name="srv_push_feedback_due_body">Escríbelos en Google Play desde la página del equipo. Después de la noche %1$d con una app, abrirla no cuenta hasta que los envíes.</string>
 
     <!-- ===== Install checks and reports. ===== -->
-    <string name="srv_push_two_installed_body">Dos miembros la instalaron, así que cuenta para los quince.</string>
+    <string name="srv_push_two_installed_counts_body">Dos miembros la instalaron, así que ya cuenta para completar el equipo.</string>
     <string name="srv_push_came_back_title">%1$s volvió a ti</string>
     <string name="srv_push_came_back_body">Dos miembros no pudieron instalarla. Arréglala y vuelve a ocupar un lugar.</string>
     <string name="srv_push_help_check_title">Ayuda a revisar %1$s</string>

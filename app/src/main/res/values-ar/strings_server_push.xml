@@ -207,7 +207,7 @@
     <string name="srv_push_excused_title">أُعفيت من اليوم %1$d في %2$s</string>
     <string name="srv_push_excused_body">أعفاك فريق TestTrack من ذلك اليوم، فلا يُحسب عليك أي شيء كان مطلوبًا فيه.</string>
     <string name="srv_push_seat_refused_title">تعذّرت إضافة %1$s</string>
-    <string name="srv_push_seat_in_play_body">يعرضه Play لأعضاء مجموعة Google، فأصبح محسوبًا ضمن الـ 15.</string>
+    <string name="srv_push_seat_counts_body">يعرضه Play لأعضاء مجموعة Google، فأصبح محسوبًا ضمن تطبيقات المجموعة.</string>
     <string name="srv_push_started_without_body">بدأت %1$s قبل فحص تطبيقك.</string>
     <plurals name="srv_push_started_without_refunded_body">
         <item quantity="zero">بدأت %1$s قبل فحص تطبيقك. استرددت %2$d tix.</item>
@@ -263,7 +263,7 @@
     <string name="srv_push_feedback_due_body">اكتبها على Google Play من صفحة المجموعة. بعد اليوم %1$d مع أي تطبيق، لا يُحتسب فتحه حتى تصلنا ملاحظاتك.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
-    <string name="srv_push_two_installed_body">ثبّته عضوان، فأصبح محسوبًا ضمن الـ 15.</string>
+    <string name="srv_push_two_installed_counts_body">ثبّته عضوان، فأصبح محسوبًا ضمن تطبيقات المجموعة.</string>
     <string name="srv_push_came_back_title">عاد إليك %1$s</string>
     <string name="srv_push_came_back_body">تعذّر تثبيته على عضوين. أصلح المشكلة، ثم احجز مقعدًا من جديد.</string>
     <string name="srv_push_help_check_title">ساعد في فحص %1$s</string>

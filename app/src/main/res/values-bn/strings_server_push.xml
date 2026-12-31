@@ -140,7 +140,7 @@
     <string name="srv_push_excused_title">%2$s-এ %1$d নম্বর রাত মাফ</string>
     <string name="srv_push_excused_body">TestTrack টিম ওই রাতটা মাফ করে দিয়েছে। সেদিন যা খোলার কথা ছিল, কিছুই মিস ধরা হবে না।</string>
     <string name="srv_push_seat_refused_title">%1$s crew-তে ঢুকতে পারেনি</string>
-    <string name="srv_push_seat_in_play_body">Play টেস্টার গ্রুপকে অ্যাপটা দেখাচ্ছে, তাই এটা 15টার একটা হিসেবে কাউন্ট হচ্ছে।</string>
+    <string name="srv_push_seat_counts_body">Play টেস্টার গ্রুপকে অ্যাপটা দেখাচ্ছে, তাই এটা crew-এর একটা অ্যাপ হিসেবে কাউন্ট হচ্ছে।</string>
     <string name="srv_push_started_without_body">আপনার অ্যাপ চেক করার আগেই %1$s শুরু করে দেওয়া হয়েছে।</string>
     <plurals name="srv_push_started_without_refunded_body">
         <item quantity="one">আপনার অ্যাপ চেক করার আগেই %1$s শুরু করে দেওয়া হয়েছে। আপনার %2$d tix ফেরত এসেছে।</item>
@@ -177,7 +177,7 @@
     <string name="srv_push_feedback_due_body">Crew-এর পেজ থেকে Google Play-তে লিখে দিন। কোনো অ্যাপে %1$d নম্বর রাতের পর, ফিডব্যাক না দেওয়া পর্যন্ত সেটা খুললে কাউন্ট হবে না।</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
-    <string name="srv_push_two_installed_body">দুজন মেম্বার ইনস্টল করেছেন, তাই এটা 15টার একটা হিসেবে কাউন্ট হচ্ছে।</string>
+    <string name="srv_push_two_installed_counts_body">দুজন মেম্বার ইনস্টল করেছেন, তাই এটা crew-এর একটা অ্যাপ হিসেবে কাউন্ট হচ্ছে।</string>
     <string name="srv_push_came_back_title">%1$s আপনার কাছে ফেরত এসেছে</string>
     <string name="srv_push_came_back_body">দুজন মেম্বার ইনস্টল করতে পারেননি। ঠিক করে আবার সিট নিন।</string>
     <string name="srv_push_help_check_title">%1$s চেক করতে সাহায্য করুন</string>

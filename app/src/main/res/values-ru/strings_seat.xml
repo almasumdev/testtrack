@@ -261,7 +261,7 @@
 
     <!-- Lobby tab (crews waiting to start). -->
     <string name="seat_lobby_signed_out_title">Войдите, чтобы увидеть свою команду</string>
-    <string name="seat_lobby_signed_out_line">Ваша команда ждёт здесь, пока не соберутся все пятнадцать приложений.</string>
+    <string name="seat_lobby_signed_out_line">Ваша команда ждёт здесь, пока не соберутся все шестнадцать приложений.</string>
     <string name="seat_lobby_none_title">Нет команд в ожидании старта</string>
     <string name="seat_lobby_none_line">Добавьте приложение в открытую команду, и оно будет ждать здесь, пока не наберутся все.</string>
     <string name="seat_lobby_again">Добавить приложение снова</string>
@@ -344,10 +344,16 @@
         <item quantity="other">[b]%1$d[/b] дней</item>
     </plurals>
     <plurals name="seat_price_nightly">
-        <item quantity="one">Итого у вас [b]%1$d[/b] приложение в день.</item>
-        <item quantity="few">Итого у вас [b]%1$d[/b] приложения в день.</item>
-        <item quantity="many">Итого у вас [b]%1$d[/b] приложений в день.</item>
-        <item quantity="other">Итого у вас [b]%1$d[/b] приложений в день.</item>
+        <item quantity="one">[b]%1$d[/b] приложение в день</item>
+        <item quantity="few">[b]%1$d[/b] приложения в день</item>
+        <item quantity="many">[b]%1$d[/b] приложений в день</item>
+        <item quantity="other">[b]%1$d[/b] приложений в день</item>
+    </plurals>
+    <plurals name="seat_price_with_runs">
+        <item quantity="one">Вместе с вашей текущей командой это %1$s.</item>
+        <item quantity="few">Вместе с вашими текущими командами это %1$s.</item>
+        <item quantity="many">Вместе с вашими текущими командами это %1$s.</item>
+        <item quantity="other">Вместе с вашими текущими командами это %1$s.</item>
     </plurals>
 
     <!-- Picking an app -->
@@ -419,15 +425,7 @@
         <item quantity="other">%1$d дней назад</item>
     </plurals>
 
-    <!-- The check button -->
-    <string name="seat_group_asking">Спрашиваем Play</string>
-    <string name="seat_group_again">Проверить снова</string>
-    <string name="seat_group_verify">Проверить в Play</string>
-    <string name="seat_group_heading">Группа тестировщиков</string>
-    <string name="seat_group_not_shown">Play пока не показывает приложение группе</string>
-    <string name="seat_group_move">Play пока не показывает приложение нашей новой группе тестировщиков. Добавьте её рядом со старой, выпустите версию и нажмите «Проверить снова».</string>
-    <string name="seat_group_move_first">Этому приложению ещё нужна наша новая группа тестировщиков. Добавьте её рядом со старой, выпустите версию и нажмите «Проверить снова».</string>
-    <string name="seat_group_how">Как добавить</string>
+    <!-- The testers group address. -->
     <string name="seat_group_copy_action">Скопировать адрес группы тестировщиков</string>
     <string name="seat_group_address">Адрес группы тестировщиков</string>
     <string name="seat_group_copy">Скопировать адрес</string>
@@ -440,7 +438,7 @@
     <string name="seat_signin_question">Нужен вход в приложении?</string>
     <string name="seat_signin_no">Без входа</string>
     <string name="seat_signin_yes">Нужен вход</string>
-    <string name="seat_signin_why">Тестовый аккаунт для команды, как в разделе «Учетные данные» в Play Console. Его увидят четырнадцать тестировщиков, поэтому не указывайте свой личный.</string>
+    <string name="seat_signin_why">Тестовый аккаунт для команды, как в разделе «Учетные данные» в Play Console. Его увидит вся команда, поэтому не указывайте свой личный.</string>
     <string name="seat_signin_user_field">Логин, почта или телефон</string>
     <string name="seat_signin_password">Пароль</string>
     <string name="seat_signin_password_hint">Пароль тестового аккаунта</string>

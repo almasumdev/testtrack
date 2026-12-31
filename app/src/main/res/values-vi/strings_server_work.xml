@@ -201,7 +201,7 @@
     <string name="srv_seat_not_yours">Chỗ này không phải của bạn.</string>
     <string name="srv_seat_moved_crew">App đã được chuyển sang nhóm khác. Xem lại chỗ của bạn nhé.</string>
     <string name="srv_seat_already_out">App này đã ra khỏi nhóm rồi.</string>
-    <string name="srv_seat_crew_full_admin_only">Nhóm đã đủ người và lịch đã chốt. Bạn rút lúc này là 14 người khác mất công cả đợt, nên chỉ admin mới rút app được.</string>
+    <string name="srv_seat_crew_full_leave_admin_only">Nhóm đã đủ người và lịch đã chốt. Bạn rút lúc này là cả nhóm mất công cả đợt, nên chỉ admin mới rút app được.</string>
     <string name="srv_seat_phone_unknown">Máy này không cung cấp mã nhận dạng nên không vào nhóm được.</string>
     <string name="srv_seat_same_phone">Máy này đã có chỗ trong nhóm đó. Mỗi máy chỉ được một app trong một nhóm.</string>
     <string name="srv_seat_app_moved_refresh">App đó đã chuyển sang nhóm khác. Tải lại rồi thử lại.</string>

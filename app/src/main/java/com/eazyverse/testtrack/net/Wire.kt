@@ -469,6 +469,14 @@ data class ApiProfile(
     @SerialName("crews_filled") val crewsFilled: Int = 0,
     @SerialName("crews_finished") val crewsFinished: Int,
     @SerialName("joined_at") val joinedAt: String,
+    /** The You tab offers to change the Google account. Absent from a server without it, like the three below. */
+    @SerialName("can_change_account") val canChangeAccount: Boolean = false,
+    /** The Google account was changed too recently: when it can be changed again. */
+    @SerialName("next_at") val accountNextAt: String? = null,
+    /** The last change can still be undone, from the old Google account, until then. */
+    @SerialName("undo_until") val accountUndoUntil: String? = null,
+    /** Why this account's Google sign-in cannot be changed (super_admin, banned); null when it can. */
+    @SerialName("fixed") val accountFixed: String? = null,
 )
 
 /**

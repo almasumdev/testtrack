@@ -132,7 +132,7 @@
     <string name="srv_push_excused_title">%2$sの%1$d日目は免除です</string>
     <string name="srv_push_excused_body">TestTrack運営がその日を免除しました。開いていないアプリがあっても未達成にはなりません。</string>
     <string name="srv_push_seat_refused_title">%1$sは参加できませんでした</string>
-    <string name="srv_push_seat_in_play_body">Playでテスターグループに表示されたため、15個のうちの1つとして参加が確定しました。</string>
+    <string name="srv_push_seat_counts_body">Playでテスターグループに表示されたため、クルーのアプリとして参加が確定しました。</string>
     <string name="srv_push_started_without_body">アプリの確認が終わる前に、%1$sが始まりました。</string>
     <plurals name="srv_push_started_without_refunded_body">
         <item quantity="other">アプリの確認が終わる前に、%1$sが始まりました。%2$d tixは戻りました。</item>
@@ -168,7 +168,7 @@
     <string name="srv_push_feedback_due_body">クルーのページから進んで、Google Playに書いてください。各アプリの%1$d日目より後は、フィードバックを送るまで開いてもカウントされません。</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
-    <string name="srv_push_two_installed_body">メンバー2人がインストールできたため、15個のうちの1つとして参加が確定しました。</string>
+    <string name="srv_push_two_installed_counts_body">メンバー2人がインストールできたため、クルーのアプリとして参加が確定しました。</string>
     <string name="srv_push_came_back_title">%1$sが差し戻されました</string>
     <string name="srv_push_came_back_body">メンバー2人がインストールできませんでした。直してから、もう一度参加してください。</string>
     <string name="srv_push_help_check_title">%1$sの確認にご協力ください</string>

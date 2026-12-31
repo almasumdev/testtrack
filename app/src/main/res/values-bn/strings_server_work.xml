@@ -208,7 +208,7 @@
     <string name="srv_seat_not_yours">সিটটা আপনার না।</string>
     <string name="srv_seat_moved_crew">সিটটা অন্য crew-তে সরে গেছে। আপনার সিট আবার দেখুন।</string>
     <string name="srv_seat_already_out">সিটটা আগেই crew থেকে বাদ।</string>
-    <string name="srv_seat_crew_full_admin_only">Crew-টা ভরে গেছে আর run ঠিক হয়ে গেছে। এখন বের হলে 14 জনের দুই সপ্তাহ নষ্ট হবে, তাই এটা শুধু অ্যাডমিন করতে পারেন।</string>
+    <string name="srv_seat_crew_full_leave_admin_only">Crew-টা ভরে গেছে আর run ঠিক হয়ে গেছে। এখন বের হলে বাকি সবার দুই সপ্তাহ নষ্ট হবে, তাই এটা শুধু অ্যাডমিন করতে পারেন।</string>
     <string name="srv_seat_phone_unknown">এই ফোনের আইডি পাওয়া যাচ্ছে না, তাই এটা দিয়ে সিট নেওয়া যাবে না।</string>
     <string name="srv_seat_same_phone">এই crew-তে এই ফোনের আগেই একটা সিট আছে। এক crew-তে এক ফোনে একটাই অ্যাপ।</string>
     <string name="srv_seat_app_moved_refresh">অ্যাপটা অন্য crew-তে সরে গেছে। রিফ্রেশ করে আবার চেষ্টা করুন।</string>

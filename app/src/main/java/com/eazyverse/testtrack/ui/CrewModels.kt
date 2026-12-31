@@ -67,22 +67,23 @@ enum class SeatState {
 /**
  * The numbers, in one place. Mirrored from the server's app/core/rules.py, which decides.
  *
- * Fifteen rather than fourteen, which costs every member one more app a night: nobody tests their
- * own, so a crew of fifteen is fourteen apps to open. What it buys is slack. Google wants twelve
- * testers for the fortnight, so three members can drop and the run still counts.
+ * Sixteen, so fifteen apps to open: nobody tests their own. What that buys is slack. Google wants
+ * twelve testers for the fortnight, so four members can drop and the run still counts.
  *
- * There is no limit on how many crews one person may be in, which is a decision with a number
- * attached: two crews is twenty-eight apps a night and three is forty-two. The app's whole
- * defence against taking on too much is saying the figure out loud first. See [nightly].
+ * There is no limit on how many crews one person may be in, and two crews is thirty apps a night.
+ * So the app says the figure out loud before somebody takes on more than they can finish.
  */
 object CrewRules {
-    /** The whole crew. It starts at this number and at no other. */
-    const val SEATS = 15
+    /** A new crew's size, for talk about crews in general. One crew's own is [Crew.size]. */
+    const val SEATS = 16
+
+    /** The size of a crew that does not say: every crew was this before the server sent it. */
+    const val OLD_SEATS = 15
 
     /** What Google actually asks for, and so how far a crew can bleed before the run is wasted. */
     const val FLOOR = 12
 
-    /** Apps one crew costs you a night. Everybody in it but yourself. */
+    /** Apps a new crew costs you a night. Everybody in it but yourself; one crew's own is [Crew.others]. */
     const val NIGHTLY = SEATS - 1
 
     const val RUN_DAYS = 14
@@ -143,9 +144,6 @@ object CrewRules {
 
     /** A volunteer who reports more apps than this in one night is paid no tix for it (the server's rule). */
     const val VOLUNTEER_FREE_REPORTS = 3
-
-    /** What being in this many crews costs every evening, which is the only honest warning. */
-    fun nightly(crews: Int) = crews * NIGHTLY
 }
 
 /** One report: what it said. When it was filed is never kept, so it cannot point at a tester. */
@@ -361,6 +359,8 @@ data class Crew(
     val phase: CrewPhase,
     /** Still taking seats, on the server. A lobby can also be full and waiting for midnight. */
     val filling: Boolean = false,
+    /** Its places, as the server says: a new crew has more than one already running. */
+    val size: Int = CrewRules.OLD_SEATS,
     /** Seats holding a place, and those of them seen on Play. From the server, not the list. */
     val taken: Int = 0,
     val filled: Int = 0,
@@ -451,7 +451,7 @@ data class Crew(
      * One more missed day and this account's app is out of this crew.
      *
      * The reason the run screen sorts by this rather than by crew. Somebody in three crews who
-     * gets through twenty of forty-two apps has chosen, without being told, which crews to lose;
+     * gets through twenty of forty-five apps has chosen, without being told, which crews to lose;
      * the list can make that choice a good one by putting the costly rows first.
      */
     val atRisk: Boolean get() = phase == CrewPhase.RUN && !nightsDone && members.firstOrNull { it.mine }?.missedYesterday == true
@@ -475,8 +475,8 @@ data class Crew(
                 volunteer?.ended == true -> tr(R.string.cpage_standing_volunteer_out)
                 volunteerWaiting -> startsLine(startsIn)
                 out && phase != CrewPhase.RECORD -> tr(R.string.cpage_your_app_is_out)
-                phase == CrewPhase.OPEN -> trn(R.plurals.cpage_standing_seats_left, CrewRules.SEATS - taken)
-                phase == CrewPhase.LOBBY && filling -> tr(R.string.cpage_standing_filling, filled, CrewRules.SEATS)
+                phase == CrewPhase.OPEN -> trn(R.plurals.cpage_standing_seats_left, size - taken)
+                phase == CrewPhase.LOBBY && filling -> tr(R.string.cpage_standing_filling, filled, size)
                 phase == CrewPhase.LOBBY -> startsLine(startsIn)
                 nightsDone -> tr(R.string.cpage_standing_nights_done)
                 phase == CrewPhase.RUN -> tr(R.string.cpage_standing_day, ownDay, ownNights)

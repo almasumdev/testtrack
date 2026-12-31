@@ -124,7 +124,7 @@
     <string name="srv_push_excused_title">%2$s %1$d일째 면제</string>
     <string name="srv_push_excused_body">TestTrack 팀이 그날을 면제했어요. 그날 못 연 앱이 있어도 불이익은 없어요.</string>
     <string name="srv_push_seat_refused_title">%1$s 앱을 크루에 올리지 못했어요</string>
-    <string name="srv_push_seat_in_play_body">Play에서 테스터 그룹에 앱이 보여서 15개 중 하나로 등록됐어요.</string>
+    <string name="srv_push_seat_counts_body">Play에서 테스터 그룹에 앱이 보여서 크루 앱으로 등록됐어요.</string>
     <string name="srv_push_started_without_body">내 앱 확인이 끝나기 전에 %1$s 테스트가 시작됐어요.</string>
     <plurals name="srv_push_started_without_refunded_body">
         <item quantity="other">내 앱 확인이 끝나기 전에 %1$s 테스트가 시작됐어요. %2$d tix는 돌려받았어요.</item>
@@ -157,7 +157,7 @@
     <string name="srv_push_feedback_due_body">크루 페이지에서 Google Play 의견을 작성해 주세요. 앱마다 %1$d일째가 지나면, 의견을 보내기 전까지는 열어도 인정되지 않아요.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
-    <string name="srv_push_two_installed_body">크루원 2명이 설치해서 15개 중 하나로 등록됐어요.</string>
+    <string name="srv_push_two_installed_counts_body">크루원 2명이 설치해서 크루 앱으로 등록됐어요.</string>
     <string name="srv_push_came_back_title">%1$s 앱이 반려됐어요</string>
     <string name="srv_push_came_back_body">크루원 2명이 설치하지 못했어요. 문제를 고친 뒤 크루에 다시 올려 주세요.</string>
     <string name="srv_push_help_check_title">%1$s 앱 확인을 도와주세요</string>

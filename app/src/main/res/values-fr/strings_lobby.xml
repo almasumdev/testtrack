@@ -22,7 +22,7 @@
     <string name="lobby_asked_step_wont">3. Elle ne s\'installe pas ? Touchez la ligne et dites-le.</string>
 
     <!-- The card at the top of a crew that has not started yet. -->
-    <string name="lobby_chip_filling">Remplissage, %1$d sur %2$d</string>
+    <string name="lobby_chip_filling">En remplissage</string>
     <plurals name="lobby_more_and_starts">
         <item quantity="one">Encore %1$d et ça démarre</item>
         <item quantity="many">Encore %1$d et ça démarre</item>

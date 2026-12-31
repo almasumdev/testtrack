@@ -170,7 +170,7 @@
     <string name="srv_push_excused_title">%2$s: день %1$d не в счёт</string>
     <string name="srv_push_excused_body">Поддержка TestTrack освободила вас от приложений того дня. В минус это не идёт.</string>
     <string name="srv_push_seat_refused_title">%1$s: не принято</string>
-    <string name="srv_push_seat_in_play_body">Play показывает его группе тестировщиков, так что оно входит в пятнадцать.</string>
+    <string name="srv_push_seat_counts_body">Play показывает его группе тестировщиков, так что место в команде подтверждено.</string>
     <string name="srv_push_started_without_body">%1$s: круг начали до того, как проверили ваше приложение.</string>
     <plurals name="srv_push_started_without_refunded_body">
         <item quantity="one">%1$s: круг начали до того, как проверили ваше приложение. Вам вернулся %2$d tix.</item>
@@ -215,7 +215,7 @@
     <string name="srv_push_feedback_due_body">Напишите его в Google Play со страницы команды. После дня %1$d с приложением его открытия не засчитываются, пока нет отзыва.</string>
 
     <!-- ===== Install checks and reports in a crew. -->
-    <string name="srv_push_two_installed_body">Два участника установили приложение, так что оно входит в пятнадцать.</string>
+    <string name="srv_push_two_installed_counts_body">Два участника установили приложение, так что место в команде подтверждено.</string>
     <string name="srv_push_came_back_title">Приложение %1$s вернулось к вам</string>
     <string name="srv_push_came_back_body">Два участника не смогли его установить. Исправьте и займите место снова.</string>
     <string name="srv_push_help_check_title">Помогите проверить: %1$s</string>

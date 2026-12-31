@@ -200,6 +200,7 @@ class VolunteerViewModel(
                     if (mine != reads) return@launch
                     val fresh = got.spots.map { it.toSpot() }.inListOrder()
                     spots = fresh
+                    CrewStrips.keep(StripList.VOLUNTEER, fresh.map { it.icons.size })
                     refused = if (got.canJoin) null else serverText(got.blocked.orEmpty(), got.blockedKey, got.blockedArgs)
                     failed = false
                     picked = keptPick(picked, fresh, joiningFor)

@@ -147,7 +147,7 @@
     <string name="sys_move_join_again">Rejoindre à nouveau</string>
     <string name="sys_move_later">Plus tard</string>
     <string name="sys_move_hide">Ne plus afficher</string>
-    <string name="sys_move_open_app">Ouvrir la page</string>
+    <string name="sys_move_open_app">Ouvrir %1$s</string>
     <string name="sys_move_done_title">Tout est prêt</string>
     <string name="sys_move_done_line">Vous pouvez rejoindre de nouvelles équipes.</string>
     <string name="sys_move_done_app">Vous et %1$s pouvez rejoindre de nouvelles équipes.</string>
@@ -156,7 +156,7 @@
         <item quantity="many">Vous et vos %1$d apps pouvez rejoindre de nouvelles équipes.</item>
         <item quantity="other">Vous et vos %1$d apps pouvez rejoindre de nouvelles équipes.</item>
     </plurals>
-    <string name="sys_move_stop_title">Ne plus afficher ce message ?</string>
+    <string name="sys_move_stop_title">Masquer ce message ?</string>
     <string name="sys_move_stop_soon">Il vous faudra le nouveau groupe pour installer les apps des nouvelles équipes.</string>
     <string name="sys_move_stop_app">%1$s ne peut pas rejoindre de nouvelle équipe ni demander de nouveaux retours tant que vous n\'ajoutez pas le nouveau groupe.</string>
     <plurals name="sys_move_stop_apps">
@@ -175,7 +175,7 @@
     <string name="sys_move_stop_note_join">Un petit rappel reste dans l\'app tant que vous n\'avez pas rejoint le groupe.</string>
     <string name="sys_move_stop_note_add">Un petit rappel reste dans l\'app tant que vous ne l\'avez pas ajouté.</string>
     <string name="sys_move_stop_note_both">Un petit rappel reste dans l\'app tant que les deux ne sont pas faits.</string>
-    <string name="sys_move_stop">Ne plus afficher</string>
+    <string name="sys_move_stop">Masquer</string>
     <string name="sys_move_out_title">Vous n\'apparaissez pas encore dans le groupe</string>
     <string name="sys_move_out_line">Vous avez peut-être utilisé un autre compte Google. Rejoignez le groupe avec celui-ci.</string>
     <string name="sys_move_out_note">Vous venez de le rejoindre ? Google peut mettre une ou deux minutes.</string>

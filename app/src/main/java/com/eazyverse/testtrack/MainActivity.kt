@@ -50,12 +50,14 @@ import com.eazyverse.testtrack.domain.LaunchDestination
 import com.eazyverse.testtrack.domain.launchDestination
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.AccountGone
+import com.eazyverse.testtrack.net.AccountMoved
 import com.eazyverse.testtrack.net.GroupRefusal
 import com.eazyverse.testtrack.ui.*
 import com.eazyverse.testtrack.ui.GroupSheet
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
+import com.eazyverse.testtrack.viewmodel.AccountSwitch
 import com.eazyverse.testtrack.viewmodel.CrewFeedbackUploads
 import com.eazyverse.testtrack.viewmodel.GroupMoveViewModel
 import com.eazyverse.testtrack.viewmodel.MembershipViewModel
@@ -117,6 +119,13 @@ class MainActivity : ComponentActivity() {
             CrewFeedbackUploads.clear()
             VisitPictures.forget(this, deleted)
         }
+        // Changed to another Google account: signed out the same way, but the waiting pictures stay,
+        // being the same member's. See [AccountMoved].
+        AccountMoved.onMoved = {
+            AuthRepo.signOut()
+            Session.signOut()
+            CrewFeedbackUploads.clear()
+        }
         // The last update decision proven online, until Play answers in onStart. Here rather than in
         // App because it reads Session, which is only loaded now.
         AppUpdateService.applyCachedDecision()
@@ -161,7 +170,12 @@ class MainActivity : ComponentActivity() {
                         // [MembershipViewModel].
                         val membership: MembershipViewModel = viewModel()
                         var wasSignedIn by remember { mutableStateOf(Session.signedIn) }
-                        LaunchedEffect(Session.signedIn) {
+                        // A change of Google account that the last process left unfinished.
+                        LaunchedEffect(Unit) { AccountSwitch.settle(applicationContext) }
+                        // Keyed on the address: a change of Google account swaps it while signed in.
+                        LaunchedEffect(Session.email) {
+                            // First, so pictures waiting under an earlier address are this one's.
+                            AccountSwitch.seen(applicationContext)
                             // Feedback news while the app is closed. See [FeedbackWatch].
                             if (Session.signedIn) FeedbackWatch.schedule(this@MainActivity)
                             // Pictures left waiting by this account, such as from before a sign-out, go now.

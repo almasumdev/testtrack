@@ -79,6 +79,8 @@ internal fun MeScreen(
     onInvites: () -> Unit = {},
     vm: MeViewModel = viewModel(),
     invite: InviteViewModel = viewModel(),
+    /** The Crew tab's own model: the profile counts crews, and only the crews know their sizes. */
+    crews: CrewViewModel = viewModel(),
 ) {
     val context = LocalContext.current
     val links = LocalUriHandler.current
@@ -96,9 +98,12 @@ internal fun MeScreen(
     LaunchedEffect(Unit) { vm.load(context) }
     LaunchedEffect(signedOut) { if (!signedOut) invite.load(context) }
     WhileShown(onShow = { vm.startLive(context) }, onHide = vm::stopLive)
+    val filled = vm.profile?.crewsFilled ?: 0
+    LaunchedEffect(filled) { if (!signedOut && filledIn(crews.crews).size < filled) crews.load(context) }
 
     MeBody(
         profile = vm.profile,
+        crews = crews.crews,
         offline = vm.offline,
         signedOut = signedOut,
         settings =
@@ -213,6 +218,8 @@ internal fun MeBody(
     settings: SettingsView = SettingsView(),
     actions: SettingsActions = SettingsActions(),
     update: UpdateOffer? = null,
+    /** Their crews, for what a night asks of them; the ones not here yet count as the older size. */
+    crews: List<Crew> = emptyList(),
     onSignIn: () -> Unit = {},
     onRetry: () -> Unit = {},
     /** Under the settings, for the debug section; nothing in a release build. */
@@ -266,7 +273,7 @@ internal fun MeBody(
                                     opens = shown.opens,
                                     reviews = shown.reviews,
                                     crewsRunning = shown.crewsRunning,
-                                    crewsFilled = shown.crewsFilled,
+                                    appsANight = appsANight(shown.crewsFilled, crews),
                                 )
                             }
                         }
