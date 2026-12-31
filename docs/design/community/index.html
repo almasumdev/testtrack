@@ -47,13 +47,11 @@ svg{display:block;flex:none}
 .pc{background:var(--ice);color:var(--ink);padding:0 18px;display:flex;align-items:center;min-height:100px}
 .pc>div{display:flex;align-items:center;gap:12px;width:100%;height:100%;border-top:1px solid var(--line);padding:10px 0}
 .pc.h{border-radius:22px 22px 0 0;min-height:84px}.pc.h>div{border:0}
-.pc.h b{font-size:21px;font-weight:700;line-height:1.15}.pc.z{border-radius:0 0 22px 22px}.pc.all{grid-row:span 4}
+.pc.h b{font-size:21px;font-weight:700;line-height:1.15}.pc.z{border-radius:0 0 22px 22px}.pc.all{grid-row:span 4}.pc.disc{grid-row:span 3}.pc.dup{display:none}
 .pc .av{width:44px;height:44px}
 .pc b{display:block;font-weight:600;line-height:1.25;text-wrap:balance}
 .pc>div>div span{display:block;font-size:14.5px;line-height:1.35;color:var(--ink2)}
 .pc .m{display:none}
-.tpi{width:44px;height:44px;flex:none;position:relative;display:grid;place-items:center;color:#fff;font:700 19px/1 var(--third)}
-.tpi svg{position:absolute;inset:0;width:100%;height:100%}.tpi i{position:relative;font-style:normal;top:-1px}
 .also{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:17px;color:#D5EAF7}.also svg{--gh:#fff}
 
 /* jump bar */
@@ -88,7 +86,7 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
 
 /* chat apps */
 .bar{display:flex;align-items:center;gap:10px;padding:7px 12px;flex:none;min-height:56px}
-.bar .n{flex:1;min-width:0}.bar b{display:block;font-size:15.5px;font-weight:600;line-height:1.2}.bar small{display:block;font-size:12.5px;color:#5B6B74}
+.bar .n{flex:1;min-width:0}.bar b{display:block;font-size:15.5px;font-weight:600;line-height:1.2}.bar small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:#5B6B74}
 .av{width:38px;height:38px;border-radius:50%;flex:none;object-fit:cover}.av.sq{border-radius:11px}
 .pin{display:flex;gap:9px;align-items:center;background:#fff;border-top:1px solid #E9EDEF;padding:8px 14px;font-size:13px;line-height:1.3;flex:none;color:#3B4A54}
 .chat{padding:12px 10px;display:flex;flex-direction:column;gap:8px}
@@ -257,7 +255,7 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
 .lanes .s>svg,.lanes .s>img{width:34px;height:34px;flex:none}.lanes .s>img{border-radius:50%}
 
 @media (max-width:1100px){
-  .tree{column-gap:12px}.pc{padding:0 12px}.pc .av,.pc .tpi{display:none}.rm img{width:56px;height:56px}.rm b{font-size:19px}
+  .tree{column-gap:12px}.pc{padding:0 12px}.pc .av{display:none}.rm img{width:56px;height:56px}.rm b{font-size:19px}
   .pics{grid-template-columns:repeat(3,minmax(0,1fr))}
   .sws,.rules{grid-template-columns:1fr 1fr}.three{grid-template-columns:minmax(0,1fr)}
 }
@@ -268,7 +266,7 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
   .tree{grid-template-columns:repeat(3,1fr);column-gap:0}
   .root{grid-column:1/-1}.trunk{display:none}.rm.h,.pc.h{display:none}
   .rm{grid-column:1/-1;border:0;padding:22px 0 10px}.rm img{width:60px;height:60px}.rm b{font-size:22px}
-  .pc,.pc.z{border-radius:0;padding:0 6px;min-height:0}.pc.f{border-radius:18px 0 0 18px}.pc.l{border-radius:0 18px 18px 0}.pc.all{grid-row:auto}.pc.end{grid-column:span 2;border-radius:0 18px 18px 0}
+  .pc,.pc.z{border-radius:0;padding:0 6px;min-height:0}.pc.f{border-radius:18px 0 0 18px}.pc.l{border-radius:0 18px 18px 0}.pc.all,.pc.disc{grid-row:auto}.pc.dup{display:flex}.pc.end{grid-column:span 2;border-radius:0 18px 18px 0}
   .pc>div{border:0;flex-direction:column;gap:7px;text-align:center;padding:14px 0;justify-content:flex-start}
   .pc>div>div>b{display:none}.pc .m{display:block}
   section{padding-top:48px}h2{font-size:28px}.under{font-size:17px}
@@ -292,7 +290,7 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
 <body>
 <header class="hero"><div class="wrap">
   <h1>The TestTrack community</h1>
-  <p class="sub">Four rooms on WhatsApp and Telegram, and one group on Facebook. One address leads to all of them.</p>
+  <p class="sub">Four rooms on WhatsApp, a channel and a group on Telegram, and one group on Facebook. One address leads to all of them.</p>
   <div class="tree">
     <div class="root"><div class="addr"><img src="pictures/testtrack.png" alt=""><span>eazyverse.com/<wbr>testtrack/<wbr>community</span><button class="btn tall" data-t="link">Copy</button></div></div>
     <div class="trunk"></div>
@@ -306,6 +304,9 @@ h2{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.015em;displa
 <script>
 const WEB = 'https://eazyverse.com/testtrack/community';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.eazyverse.testtrack';
+
+/* The main place has the same name in every app, so people find it by search. */
+const NAME = 'TestTrack: 12 Testers for Closed Testing';
 
 const RULES_EN = `1. Be kind.
 2. No spam and no paid testing offers.
@@ -322,6 +323,8 @@ const RULES_BN = `1. সবার সাথে ভালো ব্যবহা�
 /* Facebook has no Help room, so its rule 5 is another one. */
 const FB5_EN = 'Keep posts about Android apps and testing.', FB5_BN = 'পোস্ট Android অ্যাপ আর টেস্টিং নিয়েই রাখুন।';
 const FB_RULES_EN = RULES_EN.replace(/^5\. .*$/m, `5. ${FB5_EN}`), FB_RULES_BN = RULES_BN.replace(/^5\. .*$/m, `5. ${FB5_BN}`);
+/* Telegram has one Discussion group in place of a Help room. */
+const TG_RULES_EN = RULES_EN.replace(/^5\. .*$/m, '5. Ask questions about the app in the Discussion group.'), TG_RULES_BN = RULES_BN.replace(/^5\. .*$/m, '5. অ্যাপ নিয়ে প্রশ্ন থাকলে Discussion গ্রুপে লিখুন।');
 
 const FIRST = `Welcome to the TestTrack community.
 
@@ -377,7 +380,7 @@ All our places: ${WEB}
 TestTrack is an independent app. Google Play decides who gets production access.`;
 
 const T = {
-  wa_name: { l: 'Community name', max: 100, t: 'TestTrack' },
+  wa_name: { l: 'Community name', max: 100, t: NAME },
   wa_desc: { l: 'Community description', max: 2048, t: `${ABOUT_EN}
 
 Our groups:
@@ -482,7 +485,7 @@ TestTrack টিমের নিজস্ব গ্রুপ। অ্যাপ 
 
 TestTrack জুরি সদস্যদের নিজস্ব গ্রুপ। আগে প্রমাণ ভালো করে দেখুন, তারপর নিজের সিদ্ধান্তে ভোট দিন। চলমান কোনো কেস নিয়ে এখানে আলোচনা করবেন না।` },
 
-  fb_name: { l: 'Group name', max: 75, t: 'TestTrack: 12 Testers for 14 Days' },
+  fb_name: { l: 'Group name', max: 75, t: NAME },
   fb_desc: { l: 'Description', max: 3000, t: `${ABOUT_EN}
 
 In this group:
@@ -527,30 +530,27 @@ ${FB_RULES_BN}` },
   q3: { l: 'Question 3', max: 200, t: `Will you follow the rules? No paid testing offers and no review swaps.
 নিয়ম মানবেন তো? টাকা নিয়ে টেস্ট করার অফার আর রিভিউ অদলবদল চলবে না।` },
   guide: { l: 'Start here post, pin it', t: GUIDE },
-  tg_name: { l: 'Channel name', max: 128, t: 'TestTrack: Announcements' },
+  tg_name: { l: 'Channel name', max: 128, t: NAME },
   tg_desc: { l: 'Channel description', max: 255, t: `News about TestTrack, the free app where Android developers test each other's apps. 12 testers for 14 days.
 
 ডেভেলপাররা একে অপরের অ্যাপ টেস্ট করেন, ফ্রি।
 
-Help and chat: t.me/testtrackstart
+Discussion: t.me/testtrackstart
 All our places: eazyverse.com/testtrack/community` },
-  tg_rules: { l: 'The six rules, pin it', t: `Our six rules, in every room
+  tg_rules: { l: 'The six rules, pin it', t: `Our six rules, in every place
 
-${RULES_EN}
+${TG_RULES_EN}
 
 আমাদের ছয়টা নিয়ম, সব জায়গায়
 
-${RULES_BN}` },
-  tgg_name: { l: 'Group name', max: 128, t: 'TestTrack' },
-  tgg_desc: { l: 'Group description', max: 255, t: `Help, Developers' chat and বাংলা কমিউনিটি. Pick a topic and write there.
+${TG_RULES_BN}` },
+  tgg_name: { l: 'Group name', max: 128, t: 'TestTrack: Discussion' },
+  tgg_desc: { l: 'Group description', max: 255, t: `Help with TestTrack, and talk about closed testing and Play Console.
 
-যেকোনো একটা topic বেছে নিয়ে সেখানে লিখুন।
+TestTrack অ্যাপ, closed testing আর Play Console নিয়ে প্রশ্ন করুন, কথা বলুন। বাংলা আর English দুটোই চলবে।
 
-News and rules: t.me/testtrackfree
+News: t.me/testtrackfree
 All our places: eazyverse.com/testtrack/community` },
-  tp_help: { l: 'Topic name', max: 128, t: 'Help' },
-  tp_chat: { l: 'Topic name', max: 128, t: "Developers' chat" },
-  tp_bn: { l: 'Topic name', max: 128, t: 'বাংলা কমিউনিটি' },
 
   mon: { l: 'Monday: news', t: `This week in TestTrack
 
@@ -619,18 +619,17 @@ const ph = (img, name) => `<h4>${img ? `<img src="${pic(img)}" alt="">` : ''}${n
 const sec = (id, h, p, body) => `<section id="${id}"><h2>${h}</h2>${p ? `<p class="under">${p}</p>` : ''}${body}</section>`;
 
 /* family */
-const TPC = { help: ['#FB6F5F', 'H'], chat: ['#4DB36A', 'D'], bangla: ['#4C9ED9', 'ব'] };
-const tpi = (k, w = 44) => `<span class="tpi" style="width:${w}px;height:${w}px;font-size:${w * .42}px"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="${TPC[k][0]}" d="M22 4c11 0 19 7 19 16.500S33 37 22 37c-1.600 0-3.200-.2-4.700-.5C14.500 39.500 10.500 41 6 41c2-2 3-4.500 3-7.500C5.200 30.500 3 26 3 20.500 3 11 11 4 22 4z"/></svg><i>${TPC[k][1]}</i></span>`;
 const avr = k => `<img class="av" src="${pic(k)}" alt="">`;
+const MAIN = NAME.replace('12 ', '12\u00a0'), DISC = [T.tgg_name.t, 'One group for help and discussion'];
 const ROOMS = [
-  ['testtrack', 'Announcements', 'Only you post here.', ['TestTrack', 'Announcements group'], ['TestTrack: Announcements', 'Channel'], ['TestTrack: 12\u00a0Testers for\u00a014\u00a0Days', 'One group for posts and questions']],
-  ['help', 'Help', 'Questions about the app.', ['TestTrack: Help', 'Group'], ['Help', 'Topic']],
-  ['chat', "Developers' chat", 'Closed testing and Play Console.', ["TestTrack: Developers' chat", 'Group'], ["Developers' chat", 'Topic']],
-  ['bangla', 'বাংলা কমিউনিটি', 'The same talk in Bangla.', ['TestTrack: বাংলা কমিউনিটি', 'Group'], ['বাংলা কমিউনিটি', 'Topic']],
+  ['testtrack', 'Announcements', 'Only you post here.', [MAIN, 'Announcements group'], [MAIN, 'Channel'], [MAIN, 'One group for posts and questions']],
+  ['help', 'Help', 'Questions about the app.', ['TestTrack: Help', 'Group'], DISC],
+  ['chat', "Developers' chat", 'Closed testing and Play Console.', ["TestTrack: Developers' chat", 'Group'], DISC],
+  ['bangla', 'বাংলা কমিউনিটি', 'The same talk in Bangla.', ['TestTrack: বাংলা কমিউনিটি', 'Group'], DISC],
 ];
 const PL = [['wa', 'WhatsApp', 'One community'], ['tg', 'Telegram', 'One channel, one group'], ['fb', 'Facebook', 'One group']];
 document.getElementById('fam').innerHTML = '<div class="rm h"></div>' + PL.map(([b, n, s]) => `<div class="pc h"><div>${brand(b, 34)}<div><b>${n}</b><span>${s}</span></div></div></div>`).join('') +
-  ROOMS.map(([k, n, s, ...c], i) => `<div class="rm"><img src="${pic(k)}" alt=""><div><b>${n}</b><span>${s}</span></div></div>` + c.map(([a, w], j) => `<div class="pc${i === 3 || j === 2 ? ' z' : ''}${j === 0 ? ' f' : j === 2 ? ' l all' : i ? ' end' : ''}"><div>${j === 1 && i ? tpi(k) : avr(k)}<span class="m">${brand(PL[j][0], 30)}</span><div><b>${a}</b><span>${w}</span></div></div></div>`).join('')).join('');
+  ROOMS.map(([k, n, s, ...c], i) => `<div class="rm"><img src="${pic(k)}" alt=""><div><b>${n}</b><span>${s}</span></div></div>` + c.map(([a, w], j) => `<div class="pc${j === 2 || (j ? i === 1 : i === 3) ? ' z' : ''}${j === 0 ? ' f' : j === 2 ? ' l all' : i ? ` end ${i === 1 ? 'disc' : 'dup'}` : ''}"><div>${avr(j ? 'testtrack' : k)}<span class="m">${brand(PL[j][0], 30)}</span><div><b>${a}</b><span>${w}</span></div></div></div>`).join('')).join('');
 document.getElementById('also').innerHTML = `${brand('gh', 26)}<span>GitHub is on the same address too, for people who want to read the code.</span>`;
 
 /* pictures */
@@ -644,13 +643,14 @@ const pinb = (s) => `<div class="pin">${ic('pin', 17)}<span>${s}</span></div>`;
 const bub = (w, t, time = '9:41') => `<div class="bub"><div class="w">${w}</div>${tx(t)}<span class="t">${time}</span></div>`;
 const inp = `<div class="inp wabg"><span>Message</span><i>${ic('mic', 19)}</i></div>`;
 const li = (img, n, s) => `<div class="li"><img class="av" style="width:44px;height:44px" src="${pic(img)}" alt=""><div class="n"><b>${n}</b><small>${s}</small></div></div>`;
+const talk = `${bub('A member', 'I opened every app, but my crew page still says 3 are left tonight.', '9:52')}${bub('Helper', 'Please send a screenshot of the crew page and your app version.', '9:55')}`;
 const wa = `<div class="grid"><div class="strip">
-${fr('The community', 'What people see when they join', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big" style="padding-top:0"><img class="sq" src="${pic('testtrack')}" alt=""><b>TestTrack</b><small>Community, 6 groups</small></div><div class="gapb"></div><div class="li"><span class="meg">${ic('meg', 22)}</span><div class="n"><b>Announcements</b><small>Welcome to the TestTrack community.</small></div></div><div class="lab">Groups</div>${li('help', 'TestTrack: Help', 'Welcome to Help.')}${li('chat', "TestTrack: Developers' chat", "Welcome to the Developers' chat.")}${li('bangla', 'TestTrack: বাংলা কমিউনিটি', 'বাংলা কমিউনিটিতে স্বাগতম।')}<div class="lab">Private groups, you approve</div>${li('admin', T.admin_name.t, 'Ask to join')}${li('jury', T.jury_name.t, 'Ask to join')}`)))}
-${fr('Its description', 'English first, Bangla under it', phone(`<div class="bar">${ic('back')}<div class="n"><b>Community info</b></div></div>` + scr(`<div class="big"><img class="sq" src="${pic('testtrack')}" alt=""><b>TestTrack</b><small>Community, 6 groups</small></div><div class="gapb"></div><div class="pad">${tx(T.wa_desc.t)}</div>`)))}
-${fr('Announcements', 'Only you post here', phone(waHead('testtrack', 'TestTrack', 'Announcements', 1) + scr(`<div class="chat">${bub('TestTrack team', T.first.t)}</div>`, 'wabg') + '<div class="foot">Only community admins can send messages</div>'))}
-${fr('Help', 'Questions about the app', phone(waHead('help', 'TestTrack: Help', 'TestTrack') + pinb('Welcome to Help. Ask here when something in TestTrack does not work.') + scr(`<div class="chat">${bub('TestTrack team', T.help_pin.t)}${bub('A member', 'I opened every app, but my crew page still says 3 are left tonight.', '9:52')}${bub('Helper', 'Please send a screenshot of the crew page and your app version.', '9:55')}</div>`, 'wabg') + inp))}
-${fr("Developers' chat", 'Closed testing and Play Console', phone(waHead('chat', "TestTrack: Developers' chat", 'TestTrack') + pinb("Welcome to the Developers' chat.") + scr(`<div class="chat">${bub('TestTrack team', T.chat_pin.t)}</div>`, 'wabg') + inp))}
-${fr('বাংলা কমিউনিটি', 'Bangla only', phone(waHead('bangla', 'TestTrack: বাংলা কমিউনিটি', 'TestTrack') + pinb('বাংলা কমিউনিটিতে স্বাগতম।') + scr(`<div class="chat">${bub('TestTrack team', T.bn_pin.t)}${bub('TestTrack team', 'এই সপ্তাহে কী বানাচ্ছেন, আর কোথায় আটকে আছেন?', '9:58')}</div>`, 'wabg') + inp))}
+${fr('The community', 'What people see when they join', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big" style="padding-top:0"><img class="sq" src="${pic('testtrack')}" alt=""><b>${T.wa_name.t}</b><small>Community, 6 groups</small></div><div class="gapb"></div><div class="li"><span class="meg">${ic('meg', 22)}</span><div class="n"><b>Announcements</b><small>Welcome to the TestTrack community.</small></div></div><div class="lab">Groups</div>${li('help', 'TestTrack: Help', 'Welcome to Help.')}${li('chat', "TestTrack: Developers' chat", "Welcome to the Developers' chat.")}${li('bangla', 'TestTrack: বাংলা কমিউনিটি', 'বাংলা কমিউনিটিতে স্বাগতম।')}<div class="lab">Private groups, you approve</div>${li('admin', T.admin_name.t, 'Ask to join')}${li('jury', T.jury_name.t, 'Ask to join')}`)))}
+${fr('Its description', 'English first, Bangla under it', phone(`<div class="bar">${ic('back')}<div class="n"><b>Community info</b></div></div>` + scr(`<div class="big"><img class="sq" src="${pic('testtrack')}" alt=""><b>${T.wa_name.t}</b><small>Community, 6 groups</small></div><div class="gapb"></div><div class="pad">${tx(T.wa_desc.t)}</div>`)))}
+${fr('Announcements', 'Only you post here', phone(waHead('testtrack', T.wa_name.t, 'Announcements', 1) + scr(`<div class="chat">${bub('TestTrack team', T.first.t)}</div>`, 'wabg') + '<div class="foot">Only community admins can send messages</div>'))}
+${fr('Help', 'Questions about the app', phone(waHead('help', 'TestTrack: Help', T.wa_name.t) + pinb('Welcome to Help. Ask here when something in TestTrack does not work.') + scr(`<div class="chat">${bub('TestTrack team', T.help_pin.t)}${talk}</div>`, 'wabg') + inp))}
+${fr("Developers' chat", 'Closed testing and Play Console', phone(waHead('chat', "TestTrack: Developers' chat", T.wa_name.t) + pinb("Welcome to the Developers' chat.") + scr(`<div class="chat">${bub('TestTrack team', T.chat_pin.t)}</div>`, 'wabg') + inp))}
+${fr('বাংলা কমিউনিটি', 'Bangla only', phone(waHead('bangla', 'TestTrack: বাংলা কমিউনিটি', T.wa_name.t) + pinb('বাংলা কমিউনিটিতে স্বাগতম।') + scr(`<div class="chat">${bub('TestTrack team', T.bn_pin.t)}${bub('TestTrack team', 'এই সপ্তাহে কী বানাচ্ছেন, আর কোথায় আটকে আছেন?', '9:58')}</div>`, 'wabg') + inp))}
 </div>${pan(ph('testtrack', 'Community') + cp('wa_name') + cp('wa_desc') + cp('first') + ph('help', 'Help') + cp('help_name') + cp('help_desc') + cp('help_pin') + ph('chat', "Developers' chat") + cp('chat_name') + cp('chat_desc') + cp('chat_pin') + ph('bangla', 'বাংলা কমিউনিটি') + cp('bn_name') + cp('bn_desc') + cp('bn_pin') + ph('admin', 'Admin') + cp('admin_name') + cp('admin_desc') + ph('jury', 'Jury') + cp('jury_name') + cp('jury_desc'))}</div>`;
 
 /* Facebook */
@@ -664,17 +664,16 @@ ${fr('Six rules', 'Only rule 5 is different here', phone(`<div class="bar">${ic(
 
 /* Telegram */
 const tgp = (t, s) => `<div class="pin"><span><b>${t}</b>${s}</span></div>`;
-const tli = (k, n, s) => `<div class="li">${tpi(k)}<div class="n"><b>${n}</b><small>${s}</small></div></div>`;
 const tg = `<div class="grid"><div class="strip">
-${fr('Announcements', 'The channel. Only you post', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('testtrack')}" alt=""><div class="n"><b>${T.tg_name.t}</b><small>64 subscribers</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Start here: how TestTrack works') + scr(`<div class="chat">${[T.guide.t, T.tg_rules.t, T.first.t].map(x => `<div class="bub"><div class="w">${T.tg_name.t}</div>${tx(x)}</div>`).join('')}</div>`, 'tgbg') + '<div class="foot" style="color:#2578C7;font-weight:600">Mute</div>', 'tg'))}
+${fr('The channel', 'Only you post here', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('testtrack')}" alt=""><div class="n"><b>${T.tg_name.t}</b><small>64 subscribers</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Start here: how TestTrack works') + scr(`<div class="chat">${[T.guide.t, T.tg_rules.t, T.first.t].map(x => `<div class="bub"><div class="w">${T.tg_name.t}</div>${tx(x)}<div class="cm">Leave a comment</div></div>`).join('')}</div>`, 'tgbg') + '<div class="foot" style="color:#2578C7;font-weight:600">Mute</div>', 'tg'))}
 ${fr('Channel page', 'Same address as before', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big"><img src="${pic('testtrack')}" alt=""><b>${T.tg_name.t}</b><small>64 subscribers</small></div><div class="gapb"></div><div class="pad"><span class="lnk">t.me/testtrackfree</span><br><small style="color:#5B6B74;font-size:13px">Link</small><br><br>${tx(T.tg_desc.t)}<small style="color:#5B6B74;font-size:13px">Description</small></div>`), 'tg'))}
-${fr('The group and its topics', 'Three topics, one for each room', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('testtrack')}" alt=""><div class="n"><b>${T.tgg_name.t}</b><small>16 members</small></div>${ic('dots')}</div>` + scr(`${tli('help', T.tp_help.t, 'Welcome to Help. Ask here when something in TestTrack does not work.')}${tli('chat', T.tp_chat.t, "Welcome to the Developers' chat.")}${tli('bangla', T.tp_bn.t, 'বাংলা কমিউনিটিতে স্বাগতম।')}`), 'tg'))}
-${fr('One topic open', 'Same welcome message as WhatsApp', phone(`<div class="bar">${ic('back')}${tpi('help', 38)}<div class="n"><b>${T.tp_help.t}</b><small>TestTrack</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Welcome to Help.') + scr(`<div class="chat">${bub('TestTrack team', T.help_pin.t)}</div>`, 'tgbg') + `<div class="inp"><span style="background:#F0F3F5">Message</span><i style="background:#3390EC">${ic('mic', 19)}</i></div>`, 'tg'))}
-</div>${pan(ph('testtrack', 'Channel') + cp('tg_name') + cp('tg_desc') + cp('guide') + cp('tg_rules') + cp('first') + ph('testtrack', 'Group') + cp('tgg_name') + cp('tgg_desc') + ph('help', 'Topic 1') + cp('tp_help') + cp('help_pin') + ph('chat', 'Topic 2') + cp('tp_chat') + cp('chat_pin') + ph('bangla', 'Topic 3') + cp('tp_bn') + cp('bn_pin'), 'all')}</div>`;
+${fr('The group', 'Channel posts show up here too', phone(`<div class="bar">${ic('back')}<img class="av" src="${pic('testtrack')}" alt=""><div class="n"><b>${T.tgg_name.t}</b><small>16 members</small></div>${ic('dots')}</div>` + tgp('Pinned message', 'Welcome to the TestTrack community.') + scr(`<div class="chat">${bub(T.tg_name.t, T.first.t)}${talk}</div>`, 'tgbg') + `<div class="inp"><span style="background:#F0F3F5">Message</span><i style="background:#3390EC">${ic('mic', 19)}</i></div>`, 'tg'))}
+${fr('Group page', 'Name and description', phone(`<div class="bar">${ic('back')}<div class="n"></div>${ic('dots')}</div>` + scr(`<div class="big"><img src="${pic('testtrack')}" alt=""><b>${T.tgg_name.t}</b><small>16 members</small></div><div class="gapb"></div><div class="pad"><span class="lnk">t.me/testtrackstart</span><br><small style="color:#5B6B74;font-size:13px">Link</small><br><br>${tx(T.tgg_desc.t)}<small style="color:#5B6B74;font-size:13px">Description</small></div>`), 'tg'))}
+</div>${pan(ph('testtrack', 'Channel') + cp('tg_name') + cp('tg_desc') + cp('guide') + cp('tg_rules') + cp('first') + ph('testtrack', 'Group') + cp('tgg_name') + cp('tgg_desc'), 'all')}</div>`;
 
 /* app and web */
 const sr = (b, n, s, go = 'Join', soft) => `<div class="sr">${brand(b, 34)}<div class="n"><b>${n}</b><small>${s}</small></div><em class="${soft ? 's' : ''}">${go}</em></div>`;
-const site = `<div class="sh"><img src="${EVL}" alt="EazyVerse"><span>All apps</span></div><div class="sg"><div class="hd"><img src="${pic('testtrack')}" alt=""><h4>TestTrack community</h4><p>Android developers who test each other's apps. Pick the app you use most.</p><span class="get">${brand('play', 19)}Get the app</span></div><div>${sr('wa', 'WhatsApp', "Announcements, Help, Developers' chat and বাংলা কমিউনিটি")}${sr('tg', 'Telegram group', "Help, Developers' chat and বাংলা কমিউনিটি")}${sr('tg', 'Telegram channel', 'Announcements')}${sr('fb', 'Facebook group', 'Posts and questions')}${sr('gh', 'GitHub', 'Read the code of the app', 'Open', 1)}</div></div>`;
+const site = `<div class="sh"><img src="${EVL}" alt="EazyVerse"><span>All apps</span></div><div class="sg"><div class="hd"><img src="${pic('testtrack')}" alt=""><h4>TestTrack community</h4><p>Android developers who test each other's apps. Pick the app you use most.</p><span class="get">${brand('play', 19)}Get the app</span></div><div>${sr('wa', 'WhatsApp', "Announcements, Help, Developers' chat and বাংলা কমিউনিটি")}${sr('tg', 'Telegram group', 'Help and discussion')}${sr('tg', 'Telegram channel', 'Announcements')}${sr('fb', 'Facebook group', 'Posts and questions')}${sr('gh', 'GitHub', 'Read the code of the app', 'Open', 1)}</div></div>`;
 const about = th => phone(`<div class="pb"><span>${ic('back', 24)}</span>About</div>` + scr(`<div class="ab"><div class="mk"></div><div class="nm">TestTrack</div><div class="v">v2.8.8</div><div class="l">Open each other's apps for fourteen days to get through Play's closed testing, and trade real feedback for tix.</div><div class="q">Enjoying TestTrack?</div><div class="stars">${`<span>${ic('star', 32, 1.6)}</span>`.repeat(5)}</div><div class="q" style="margin-top:14px">Join the community</div><div class="c">Ask other members or read the code.</div><div class="tiles">${[['wa', 'WhatsApp'], ['tg', 'Telegram'], ['fb', 'Facebook'], ['gh', 'GitHub']].map(([b, n]) => `<div><i>${brand(b, 28)}</i>${n}</div>`).join('')}</div><div class="mkr"><i>${ic('user', 24)}</i><div><b>EazyVerse Studio</b><small>Mobile app developer</small></div></div><div class="pill">Start a project</div><div class="pill q2">eazyverse.com</div></div>`), `app ${th}`);
 const own = `<div class="grid">
 ${fr('The web page', 'The one address you share everywhere', `<div class="web"><div class="url"><span>eazyverse.com/testtrack/community</span></div>${scr(site, 'site')}</div>`, 'wide')}
@@ -699,16 +698,16 @@ ${sw('wa', 'Announcements', 'testtrack', [[O, 'WhatsApp does this by itself.'], 
 ${sw('tg', 'Channel', 'testtrack', [[O, 'A channel works this way.'], [O, 'People join by link.'], [O, 'Only you, as the owner.'], [NO, 'The channel is public.', false], [NONE, 'Add no other admin.']])}
 ${sw('fb', 'Facebook group', 'testtrack', [[A, 'Members can post. An admin approves each post first.', true], [A, 'Members can invite. You still approve.', true], [O, 'Only admins can.'], [YES, 'After the three questions.', true], [['', 'Moderator'], 'They approve people and posts, and remove bad comments. Never "Admin".']])}
 ${sw('wa', 'Three groups', 'help chat bangla', [[A, 'Members can send messages.', true], [H, '"Add other members"', false], [H, '"Edit group settings"', false], [NO, '"Approve new members". Turn it on if spam starts.', false], [['', 'Group admin'], 'A group admin can do almost everything in that group. Pick with care.']])}
-${sw('tg', 'Group with topics', 'help chat bangla', [[A, 'Members can send messages.', true], [H, '"Add Members"', false], [O, '"Change Group Info"', false], [NO, 'The group is public.', false], [['', 'Admin, two rights'], 'Turn on only "Delete Messages" and "Ban Users".'], ['Make new topics', O, 'Members cannot make topics.', false]])}
+${sw('tg', 'Discussion group', 'testtrack', [[A, 'Members can send messages.', true], [H, '"Add Members"', false], [O, '"Change Group Info"', false], [NO, 'The group is public.', false], [['', 'Admin, two rights'], 'Turn on only "Delete Messages" and "Ban Users".']])}
 ${sw('wa', 'Admin and Jury', 'admin jury', [[A, 'Members can send messages.', true], [O, '"Add other members"', false], [O, '"Edit group settings"', false], [YES, '"Approve new members"', true], [NONE, 'You are the only WhatsApp admin.']])}
 <div class="sw safe"><h3>${ic('lock', 26)}Keep it yours</h3>${[['wa', 'WhatsApp', 'Turn on "Two-step verification" and add your email.'], ['tg', 'Telegram', 'Turn on "Two-Step Verification" and add your email.'], ['fb', 'Facebook', 'Turn on "Two-factor authentication". Make your profile and the EazyVerse page the only admins.']].map(([b, n, s]) => `<div class="r">${brand(b, 28)}<b>${n}</b><p>${s}</p></div>`).join('')}</div>
 </div><p class="under" style="margin-top:18px;font-size:16px">Words in "quotes" are the words on the screen. The rest is in our own words, because the apps rename things.</p>`;
 
 /* week */
-const L3 = '<span class="aps" role="img" aria-label="Post in WhatsApp, Telegram and Facebook">' + ['wa', 'tg', 'fb'].map(b => brand(b, 28)).join('') + '</span>', L2 = '<span class="aps" role="img" aria-label="Post in WhatsApp and Telegram">' + ['wa', 'tg'].map(b => brand(b, 28)).join('') + '</span>', L1 = `<span class="aps" role="img" aria-label="WhatsApp only">${brand('wa', 28)}</span>`;
+const L3 = '<span class="aps" role="img" aria-label="Post in WhatsApp, Telegram and Facebook">' + ['wa', 'tg', 'fb'].map(b => brand(b, 28)).join('') + '</span>', L1 = `<span class="aps" role="img" aria-label="WhatsApp only">${brand('wa', 28)}</span>`;
 const week = `<table class="tb"><thead><tr><th></th>${ROOMS.map(([k, n]) => `<th scope="col"><img src="${pic(k)}" alt="">${n}</th>`).join('')}</tr></thead><tbody>
-${[['Monday', 'What is new', [L3, '', '', '']], ['Wednesday', 'One tip', ['', '', L3, L2]], ['Friday', 'One question', ['', '', L3, L2]], ['Every day', 'Answer questions', ['', L3, L3, L2]], ['First of the month', 'Pin the welcome again', ['', L1, L1, L1]]].map(([d, w, c]) => `<tr><th scope="row">${d}<span>${w}</span></th>${c.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
-<p class="under">Write one text and paste it in every app you see. In বাংলা কমিউনিটি paste only the Bangla part. Facebook is one group, so each text goes there once. A WhatsApp pin lasts 30 days at most, so it needs a new one each month.</p>
+${[['Monday', 'What is new', [L3, '', '', '']], ['Wednesday', 'One tip', ['', '', L3, L1]], ['Friday', 'One question', ['', '', L3, L1]], ['Every day', 'Answer questions', ['', L3, L3, L1]], ['First of the month', 'Pin the welcome again', ['', L1, L1, L1]]].map(([d, w, c]) => `<tr><th scope="row">${d}<span>${w}</span></th>${c.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
+<p class="under">Write one text and paste it in every app you see. In বাংলা কমিউনিটি paste only the Bangla part. Telegram and Facebook have one group each, so each text goes there once. On Telegram, news goes in the channel and shows up in the group by itself. A WhatsApp pin lasts 30 days at most, so it needs a new one each month.</p>
 <div class="three">${cpw('mon')}${cpw('wed', 1)}${cpw('fri', 1)}</div>`;
 
 /* order */
@@ -719,25 +718,25 @@ const ST = [
   ['c', 'Build the web page', 'eazyverse.com/testtrack/community, with Telegram and GitHub on it.', ic('globe')],
   ['y', 'Make the WhatsApp community', 'Name, picture and description.', brand('wa')],
   ['y', 'Add its five groups', `Help, Developers' chat, বাংলা কমিউনিটি, Admin and Jury. In Admin and Jury turn on "Approve new members".`, brand('wa')],
-  ['y', 'Change the Telegram channel and bot', 'New picture on both. New channel name and description. If the channel has a "Discussion" group, unlink it, or Topics will not turn on.', brand('tg')],
-  ['y', 'Turn on "Topics" in the Telegram group', 'Group settings, then "Topics". New name, picture and description too.', brand('tg')],
-  ['y', 'Make its three topics', 'Pick a red icon for Help, green for Developers\' chat, blue for বাংলা কমিউনিটি. The color cannot change later. Hide the topic called General.', tpi('help', 34)],
+  ['y', 'Change the Telegram channel and bot', 'New picture on both. New channel name and description.', brand('tg')],
+  ['y', 'Change the Telegram group', 'New name, picture and description.', brand('tg')],
+  ['y', 'Link the group to the channel', 'Channel settings, then "Discussion", then pick the group. If it is linked already, leave it.', ic('link')],
   ['y', 'Make the Facebook group from the EazyVerse page', 'Cover, description, six rules, three questions.', brand('fb')],
   ['y', 'Set the switches', 'As in "Who can do what".', ic('switch')],
   ['y', 'Send Claude the new links', 'WhatsApp community and Facebook group.', ic('link')],
   ['c', 'Put the links on the web page', 'And open each one to check it.', ic('globe')],
-  ['y', 'Post the first announcement and pin the welcomes', 'The announcement goes everywhere. Pin the welcomes in WhatsApp and Telegram, and the "Start here" post on Facebook.', ic('meg')],
+  ['y', 'Post the first announcement and pin the welcomes', 'The announcement goes everywhere. On Telegram post it in the channel, and it shows up in the group by itself. Pin the welcomes in WhatsApp, and the "Start here" post in the Telegram channel and on Facebook.', ic('meg')],
   ['c', 'Put the four tiles in the app', 'The About page. It goes out when you say so.', im('testtrack')],
 ];
 const order = `<div class="lh"><span>You do it</span><span>Claude does it</span></div><ol class="lanes">${ST.map(([w, b, s, i], n) => `<li class="${w === 'c' ? 'c' : ''}"><span class="no">${n + 1}</span><div class="s">${i}<div><span class="by">${w === 'c' ? 'Claude does it' : 'You do it'}</span><b>${b}</b><small>${s}</small></div></div></li>`).join('')}</ol>`;
 
 const SECS = [
-  ['pictures', 'Pictures', '', 'The main picture is the app icon. Each room gets one phone from it. Telegram topics cannot hold a picture, so they get a letter in the same color.', pictures],
+  ['pictures', 'Pictures', '', 'The main picture is the app icon. Each WhatsApp group gets one phone from it. The Telegram channel and group both use the main picture.', pictures],
   ['whatsapp', 'WhatsApp', brand('wa', 36), 'One community with four groups for everyone, and two private groups for the team.', wa],
-  ['telegram', 'Telegram', brand('tg', 36), 'The channel stays for announcements. The group turns on Topics and gets three.', tg],
+  ['telegram', 'Telegram', brand('tg', 36), 'One channel for news, where only you post, and one Discussion group linked to it. Every channel post shows up in the group too.', tg],
   ['facebook', 'Facebook', brand('fb', 36), 'One group for posts and questions. An admin approves each post first. Live chat is on WhatsApp and Telegram.', fb],
   ['web', 'Web page and app', '', 'One page lists every place. The app shows four.', own],
-  ['rules', 'Six rules for every place', '', 'On Facebook rule 5 is "Stay on topic", because there is no Help room there.', rules],
+  ['rules', 'Six rules for every place', '', 'On Facebook rule 5 is "Stay on topic". On Telegram it points to the Discussion group. Neither has a Help room.', rules],
   ['who', 'Who can do what', '', '', perms],
   ['week', 'Each week', '', '', week],
   ['order', 'Set it up in this order', '', '', order],
