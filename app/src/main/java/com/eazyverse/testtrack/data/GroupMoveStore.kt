@@ -49,6 +49,26 @@ class GroupMoveStore(
         }
     }
 
+    /** What was remembered for the address [from] is now remembered for [to]. See [AccountRekey]. */
+    fun rekey(
+        from: String,
+        to: String,
+    ) {
+        val old = "$from|"
+        val kept = prefs.all.filterKeys { it.startsWith(old) }
+        prefs.edit {
+            kept.forEach { (key, value) ->
+                val moved = "$to|" + key.removePrefix(old)
+                when (value) {
+                    is Boolean -> putBoolean(moved, value)
+                    is String -> putString(moved, value)
+                    is Set<*> -> putStringSet(moved, value.filterIsInstance<String>().toSet())
+                }
+                remove(key)
+            }
+        }
+    }
+
     private companion object {
         const val SEEN = "seen"
         const val FINISHED = "finished_shown"

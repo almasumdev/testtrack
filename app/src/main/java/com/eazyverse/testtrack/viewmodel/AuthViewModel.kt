@@ -10,10 +10,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.data.AuthRepo
 import com.eazyverse.testtrack.data.Connectivity
+import com.eazyverse.testtrack.data.GoogleAccount
+import com.eazyverse.testtrack.data.RefusedAccountException
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.StarterNotice
 import com.eazyverse.testtrack.domain.completeSignIn
+import com.eazyverse.testtrack.net.AccountMoved
 import com.eazyverse.testtrack.net.ApiAuth
+import com.eazyverse.testtrack.net.ApiError
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.TimeoutCancellationException
@@ -39,7 +43,23 @@ class AuthViewModel : ViewModel() {
     var ui by mutableStateOf<SignInUi>(SignInUi.Idle)
         private set
 
-    fun signIn(activity: Activity) {
+    /**
+     * The account signed in with was changed to another one. The sheet shows this instead of
+     * [ui] while [ui] is [SignInUi.Idle]. See [MovedAccount].
+     */
+    val moved: MovedUi? get() = MovedAccount.ui
+
+    fun changeBack(activity: Activity) = MovedAccount.changeBack(activity)
+
+    /** The chooser again; the changed account is not signed in if picked. */
+    fun useAnotherAccount(activity: Activity) = signIn(activity, never = moved?.account?.email)
+
+    fun dismissMoved() = MovedAccount.dismiss()
+
+    fun signIn(
+        activity: Activity,
+        never: String? = null,
+    ) {
         if (ui is SignInUi.Working) return
         val context = activity.applicationContext
         // Asked first, so a phone with no network is told so at once instead of after Google's
@@ -52,11 +72,13 @@ class AuthViewModel : ViewModel() {
         ui = SignInUi.Working
         signInJob =
             viewModelScope.launch {
+                var chosen: GoogleAccount? = null
                 try {
                     completeSignIn(
-                        authenticate = { AuthRepo.signIn(activity) },
+                        authenticate = { AuthRepo.signIn(activity, never).also { chosen = it } },
                         establishSession = { ApiAuth.authenticate(context) },
                         publish = { account ->
+                            MovedAccount.dismiss()
                             Session.updateEmail(account.email)
                             ui =
                                 SignInUi.SignedIn(
@@ -79,6 +101,16 @@ class AuthViewModel : ViewModel() {
                     // swallowed.
                     AuthRepo.undoHalfSignIn()
                     throw e
+                } catch (_: RefusedAccountException) {
+                    ui = SignInUi.Idle
+                } catch (e: ApiError) {
+                    if (e.code == AccountMoved.CODE) {
+                        AuthRepo.undoHalfSignIn()
+                        MovedAccount.hold(chosen)
+                        ui = SignInUi.Idle
+                    } else {
+                        fail(e, context)
+                    }
                 } catch (e: Exception) {
                     fail(e, context)
                 } finally {

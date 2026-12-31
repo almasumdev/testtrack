@@ -56,6 +56,13 @@ object PictureQueue {
         return kept to gone
     }
 
+    /** The same member under a new address: their waiting pictures follow, so they are still sent. */
+    fun rekeyed(
+        queue: List<VisitPictures.Waiting>,
+        from: String,
+        to: String,
+    ): List<VisitPictures.Waiting> = queue.map { if (it.account.equals(from, ignoreCase = true)) it.copy(account = to) else it }
+
     /** The queue with [item] in it, and the pictures it replaces: the same app on the same night. */
     fun adding(
         queue: List<VisitPictures.Waiting>,

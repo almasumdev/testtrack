@@ -6,9 +6,11 @@ import com.eazyverse.testtrack.data.InstallInvite
 import com.eazyverse.testtrack.data.StarterNotice
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
 
 /**
  * The bridge between the sign-in the app already has and a session of our own.
@@ -43,8 +45,14 @@ object ApiAuth {
             } else if (FirebaseAuth.getInstance().currentUser == null) {
                 false
             } else {
-                exchangeOrThrow(context)
-                true
+                try {
+                    exchangeOrThrow(context)
+                    true
+                } catch (e: ApiError) {
+                    // Changed to another Google account: signed out, not a failure. See [AccountMoved].
+                    if (e.code != AccountMoved.CODE) throw e
+                    false
+                }
             }
         }
 
@@ -69,6 +77,37 @@ object ApiAuth {
             exchangeOrThrow(context)
         }
 
+    /**
+     * Runs a change of Google account: no sign-in is exchanged while [block] does, and no refresh is
+     * tried from here until [release], which the caller does once it knows how the change ended.
+     */
+    suspend fun <T> changing(block: suspend () -> T): T =
+        exchange.withLock {
+            withContext(Dispatchers.IO) {
+                // A token with its whole life ahead, so /me can still be asked while refresh is held.
+                ApiRefresh.ensureFresh(System.currentTimeMillis() + FRESH_FOR_MS)
+                ApiRefresh.hold()
+            }
+            block()
+        }
+
+    fun release() = ApiRefresh.release()
+
+    /**
+     * Whether the server still takes this session's pair, by swapping it now: false when it was
+     * ended there, null when the server could not be asked.
+     */
+    suspend fun alive(): Boolean? =
+        withContext(Dispatchers.IO) {
+            when (ApiRefresh.quietly(ApiSession.access)) {
+                ApiRefresh.Swap.Ok -> true
+                ApiRefresh.Swap.Dead -> false
+                ApiRefresh.Swap.Transient -> null
+            }
+        }
+
+    private const val FRESH_FOR_MS = 10 * 60 * 1000L
+
     private suspend fun exchangeOrThrow(context: Context) {
         val generation = ApiSession.generation
         val user =
@@ -82,7 +121,23 @@ object ApiAuth {
         }
         // Never waits long and never throws: no code simply means no invite.
         val invite = InstallInvite.pending(context)
-        val tokens = Api.signIn(idToken, Device.fingerprint(context).orEmpty(), invite.code.orEmpty(), generation)
+        val tokens =
+            try {
+                Api.signIn(idToken, Device.fingerprint(context).orEmpty(), invite.code.orEmpty(), generation)
+            } catch (e: ApiError) {
+                if (e.code == AccountMoved.CODE) {
+                    AccountMoved.heard(
+                        AccountMoved.Notice(
+                            email = user.email.orEmpty(),
+                            name = user.displayName.orEmpty(),
+                            photo = user.photoUrl?.toString(),
+                            details = e.details,
+                            proof = idToken,
+                        ),
+                    )
+                }
+                throw e
+            }
         // Spent for any account once Play really answered: the server only links a brand-new one, so
         // a second try cannot help. An unanswered read stays open for the next launch.
         if (invite.known) InstallInvite.markSent(context)

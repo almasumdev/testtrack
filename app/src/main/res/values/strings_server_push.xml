@@ -108,6 +108,15 @@
     <string name="srv_push_volunteer_removed_body">The TestTrack team took you out of the crew. %1$s Nights you finished are paid.</string>
     <string name="srv_push_volunteer_removed_team_body">The TestTrack team took you out of the crew. This was a team decision. Nights you finished are paid.</string>
 
+    <!-- ===== The Google account was changed, or changed back. ===== -->
+    <string name="srv_push_signin_changed_title">Your Google account was changed</string>
+    <string name="srv_push_signin_changed_body">This phone is signed out. Not you? Sign in with your old Google account to change it back.</string>
+    <string name="srv_push_signin_undone_title">Your Google account was changed back</string>
+    <string name="srv_push_signin_undone_body">This phone is signed out. Sign in with your earlier account.</string>
+    <string name="srv_push_staff_signin_title">A staff Google account was changed</string>
+    <string name="srv_push_staff_signin_body">%1$s changed the Google account they sign in with.</string>
+    <string name="srv_push_staff_signin_undone_body">%1$s changed their Google account back.</string>
+
     <!-- ===== An app moved to another account. ===== -->
     <string name="srv_push_account_moved_title">%1$s moved to another account</string>
     <string name="srv_push_account_moved_body">The TestTrack team moved it, so it is off your My apps and you have nothing more to open for it. What you did with it stays on your record.</string>

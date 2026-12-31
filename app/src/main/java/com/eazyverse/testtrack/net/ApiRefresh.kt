@@ -132,7 +132,22 @@ internal object ApiRefresh {
         }
     }
 
+    /** While set, no swap is tried: see [hold]. */
+    @Volatile private var held = false
+
+    /**
+     * For a change of Google account, which ends every session on the server before the new pair
+     * arrives: a request refused meanwhile reads as unreachable, never as signed out. Waits for a
+     * swap already on its way, so call it from the IO dispatcher.
+     */
+    fun hold() = synchronized(this) { held = true }
+
+    fun release() {
+        held = false
+    }
+
     private fun now(): Swap {
+        if (held) return Swap.Transient
         val generation = ApiSession.generation
         val token = ApiSession.refresh ?: return Swap.Dead
         if (generation == pausedGeneration && System.currentTimeMillis() < pausedUntil) return Swap.Transient

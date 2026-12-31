@@ -6,6 +6,7 @@ import android.util.Log
 import coil.imageLoader
 import coil.request.ImageRequest
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.sameEmail
 import com.eazyverse.testtrack.domain.tr
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
@@ -64,10 +65,15 @@ object AuthRepo {
      * different sentence for each. It used to be left in a field the screen never read, so every
      * one of them showed as the same generic line.
      */
-    suspend fun signIn(activity: Activity): GoogleAccount {
+    suspend fun signIn(
+        activity: Activity,
+        /** An account that is not to be signed in: picking it throws [RefusedAccountException]. */
+        never: String? = null,
+    ): GoogleAccount {
         var account =
             withTimeoutOrNull(GOOGLE_LIMIT) { GroupGate.signIn(activity) }
                 ?: throw StalledException(tr(R.string.sys_signin_google_silent))
+        if (sameEmail(account.email, never)) throw RefusedAccountException()
         // Started now, while the Firebase and server round trips run, so the face is already
         // there when the sheet shows the account.
         preloadPhoto(activity, account.photo)
@@ -125,7 +131,7 @@ object AuthRepo {
      * signed in while our own session says signed out, so a wait that ends early leaves a one-shot
      * listener behind to put that right. See [shouldUndoLateSignIn].
      */
-    private suspend fun firebaseSession(idToken: String) {
+    internal suspend fun firebaseSession(idToken: String) {
         val attempt = firebaseAttempts.incrementAndGet()
         val task =
             FirebaseAuth
@@ -166,6 +172,9 @@ object AuthRepo {
         if (!com.eazyverse.testtrack.net.ApiSession.signedIn) FirebaseAuth.getInstance().signOut()
     }
 }
+
+/** The account asked not to be signed in was chosen. */
+class RefusedAccountException : Exception("That account is not signed in here")
 
 /**
  * Whether a Firebase sign-in that finished after its wait was abandoned should be undone.
