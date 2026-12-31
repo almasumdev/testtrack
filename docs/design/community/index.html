@@ -374,10 +374,13 @@ On a new personal developer account, Google Play asks for a closed test with at 
 const ABOUT_BN = `TestTrack একটা ফ্রি Android অ্যাপ, এখানে ডেভেলপাররা একে অপরের অ্যাপ টেস্ট করেন।
 
 নতুন personal developer account-এ production access-এর জন্য apply করার আগে Google Play কমপক্ষে 12 জন টেস্টার নিয়ে টানা 14 দিনের একটা closed test চায়। TestTrack-এ 15 জন ডেভেলপার মিলে একটা crew হয়। প্রত্যেকে একটা করে অ্যাপ আনেন, আর 14 দিন ধরে প্রতিদিন বাকি 14টা অ্যাপ খোলেন।`;
-const LINKS = `Get the app: ${PLAY}
-All our places: ${WEB}
+/* Descriptions use direct links only, so they work while the website page is on hold. */
+const FB_URL = 'https://www.facebook.com/groups/1232918212750684';
+const links = more => `Get the app: ${PLAY}
+${more}
 
 TestTrack is an independent app. Google Play decides who gets production access.`;
+const WA_LINKS = links(`Telegram: https://t.me/testtrackfree\nFacebook: ${FB_URL}`), FB_LINKS = links(`Telegram news: https://t.me/testtrackfree\nTelegram discussion: https://t.me/testtrackstart`);
 
 const T = {
   wa_name: { l: 'Community name', max: 100, t: NAME },
@@ -392,7 +395,7 @@ Our groups:
 Rules:
 ${RULES_EN}
 
-${LINKS}
+${WA_LINKS}
 
 ${ABOUT_BN}
 
@@ -493,16 +496,16 @@ In this group:
 2. Questions about the TestTrack app.
 3. Closed testing, Play Console and building Android apps, in English or Bangla.
 
-For live chat, join us on WhatsApp or Telegram. The links are on the page below.
+For live chat, join us on Telegram. The links are below.
 
 Rules:
 ${FB_RULES_EN}
 
-${LINKS}
+${FB_LINKS}
 
 ${ABOUT_BN}
 
-লাইভ চ্যাটের জন্য WhatsApp বা Telegram-এ জয়েন করুন। লিংক উপরের পেজে আছে।
+লাইভ চ্যাটের জন্য Telegram-এ জয়েন করুন। লিংক উপরে আছে।
 
 নিয়ম:
 ${FB_RULES_BN}` },
@@ -536,7 +539,7 @@ ${FB_RULES_BN}` },
 ডেভেলপাররা একে অপরের অ্যাপ টেস্ট করেন, ফ্রি।
 
 Discussion: t.me/testtrackstart
-All our places: eazyverse.com/testtrack/community` },
+Facebook: fb.com/groups/1232918212750684` },
   tg_rules: { l: 'The six rules, pin it', t: `Our six rules, in every place
 
 ${TG_RULES_EN}
@@ -550,7 +553,7 @@ ${TG_RULES_BN}` },
 TestTrack, closed testing আর Play Console নিয়ে বাংলায়ও প্রশ্ন করুন।
 
 News: t.me/testtrackfree
-All our places: eazyverse.com/testtrack/community` },
+Facebook: fb.com/groups/1232918212750684` },
 
   mon: { l: 'Monday: news', t: `This week in TestTrack
 
