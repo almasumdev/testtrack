@@ -1,0 +1,145 @@
+===== testtrackfree/1 2026-08-19T09:31:39+00:00 ['service_message'] 15
+Channel created
+[]
+===== testtrackfree/2 2026-08-19T09:31:40+00:00 ['message_photo', 'service_message'] 21
+Channel photo updated
+[]
+===== testtrackfree/3 2026-08-19T21:05:01+00:00 ['message_photo', 'service_message'] 21
+Channel photo updated
+[]
+===== testtrackfree/4 2026-08-19T21:16:27+00:00 ['edited'] 553
+ধাপ ১ / Step 1
+টেস্টার গ্রুপে জয়েন করুন / Join the tester group
+
+শুরুটা এখান থেকেই। এই গ্রুপে না থাকলে নিচের কোনো ধাপেই এগোতে পারবেন না।
+
+টেস্টিংয়ের জন্য কোন জিমেইলটা ব্যবহার করবেন, সেটা আগে ঠিক করে নিন। ওই জিমেইল দিয়েই গ্রুপে জয়েন করবেন। পরে অন্য জিমেইলে যেতে চাইলে পুরো সেটআপ আবার প্রথম থেকে করতে হবে।
+
+This is the first thing, before anything else. Nothing else works until you are in this group. Join with the Gmail you will actually use for testing, because changing it later means starting over.
+
+https://groups.google.com/g/googleclosetesting
+['https://groups.google.com/g/googleclosetesting']
+===== testtrackfree/5 2026-08-19T21:16:29+00:00 ['edited'] 1060
+ধাপ ২ / Step 2
+অ্যাপ ইনস্টল করুন / Install TestTrack
+
+গ্রুপে জয়েন হয়ে গেলে সরাসরি Play Store থেকে নামাতে পারবেন। তবে Play Store এ ওই একই জিমেইল দিয়ে লগইন করা থাকতে হবে। অন্য অ্যাকাউন্ট দিয়ে ঢুকলে অ্যাপটা খুঁজেই পাবেন না।
+
+Once you are in the group you can install straight from Play. Your Play Store has to be signed in with the same Gmail, otherwise you will not find it at all.
+
+https://play.google.com/store/apps/details?id=com.eazyverse.testtrack
+
+গ্রুপে জয়েন হওয়ার তথ্যটা Play পর্যন্ত পৌঁছাতে কখনো কখনো কিছুটা সময় লাগে। ততক্ষণ লিংকে গেলে item not found দেখাতে পারে। এত অপেক্ষা করতে না চাইলে নিচের APK টা নামিয়ে নিতে পারেন, দুটো অ্যাপ একই।
+
+Group membership sometimes takes a little while to reach Play, and until it does the link may say item not found. If you would rather not wait, take the APK instead. It is the same app.
+
+https://github.com/almasumdev/testtrack/releases
+
+আগে থেকে ইনস্টল করা থাকলে নতুনটা পুরোনোটার উপরেই ইনস্টল করবেন। আনইনস্টল করার দরকার নেই।
+
+If you already have it installed, put the new one over the old. Do not uninstall.
+['https://play.google.com/store/apps/details?id=com.eazyverse.testtrack', 'https://github.com/almasumdev/testtrack/releases']
+===== testtrackfree/6 2026-08-19T21:16:34+00:00 ['edited'] 1366
+ধাপ ৩ / Step 3
+লগইন আর সেটআপ / Sign in and set up
+
+ওই একই জিমেইল দিয়ে Google লগইন করবেন। এরপর অ্যাপে ছোট ছোট পাঁচটা ধাপ আসবে, একটার পর একটা শেষ করে ফেলুন। যেসব পারমিশন চাইবে সেগুলো দিয়ে দিবেন, চিন্তার কিছু নেই। এই সেটআপটা একবার করলেই হয়ে যায়।
+
+Sign in with Google using that same Gmail, then work through the five short steps the app shows you. Grant the permissions it asks for. You only do this once.
+
+GitHub থেকে APK নামিয়ে ইনস্টল করে থাকলে সুইচ অন করতে গেলে Restricted setting লেখা একটা মেসেজ আসবে। Play Store থেকে নামালে এই সমস্যাটা হবে না। মেসেজটা দেখলে এভাবে ঠিক করবেন:
+
+1. সুইচে একবার চাপ দিন, তারপর মেসেজটা বন্ধ করে দিন
+2. Settings এ যান, সেখান থেকে Apps, তারপর TestTrack
+3. উপরে ডান পাশের তিন ডটে চেপে Allow restricted settings বেছে নিন
+4. পিন বা ফিঙ্গারপ্রিন্ট দিয়ে নিশ্চিত করুন
+5. অ্যাপে ফিরে এসে সুইচটা অন করুন
+
+প্রথম চাপটা বাদ দিবেন না। একবার না চাপলে ওই মেনুটাই আসবে না।
+
+If you installed the APK from GitHub, you will hit a Restricted setting message when you try to turn a switch on. Installing from Play avoids it completely. If you do see it:
+
+1. Tap the switch once, then close the message
+2. Settings, then Apps, then TestTrack
+3. Three dots at the top right, then Allow restricted settings
+4. Confirm with your PIN or fingerprint
+5. Go back to the app and turn the switch on
+
+Do not skip that first tap. Without it the menu never appears.
+[]
+===== testtrackfree/7 2026-08-19T21:16:37+00:00 ['edited'] 981
+ধাপ ৪ / Step 4
+নিজের অ্যাপে closed testing রেডি করুন / Set up closed testing for your app
+
+কাজটা ব্যাচ শুরু হওয়ার আগেই সেরে রাখবেন। না করলে শুরুর দিন কেউ আপনার অ্যাপ ইনস্টল করতে পারবে না, আর ক্ষতিটা আপনারই হবে।
+
+1. Play Console এ নিজের অ্যাপটা খুলুন
+2. Testing এ যান, সেখান থেকে Closed testing
+3. একটা রিলিজ আপলোড করুন, সেটা রিভিউ পার হতে হবে
+4. Testers ট্যাবে গিয়ে Google Groups এ নিচের ইমেইলটা যোগ করুন
+5. Save দিন
+
+googleclosetesting@googlegroups.com
+
+গ্রুপে যারা আছেন তারাই আপনার টেস্টার। আলাদা করে কাউকে ইনভাইট করা লাগবে না, ইনভাইট পাঠানো বা অ্যাকসেপ্ট করার কিছুই এখানে নেই।
+
+Do this before your batch starts, not on the day. If it is not done, nobody can install your app, and the lost day is yours.
+
+1. Open your app in Play Console
+2. Testing, then Closed testing
+3. Upload a release and let it pass review
+4. Testers tab, and under Google Groups add the email above
+5. Save
+
+Everyone in the group becomes your tester. There is no invitation for anyone to send or accept.
+[]
+===== testtrackfree/9 2026-08-19T21:16:42+00:00 ['edited'] 668
+ধাপ ৫ / Step 5
+অ্যাপ সাবমিট করুন / Submit your app
+
+TestTrack এ Submit an app এ যান, তারপর নিচের তথ্যগুলো দিন:
+
+1. প্যাকেজ নেম, যেমন com.example.yourapp
+2. অ্যাপের নাম
+3. নোট। আপনার অ্যাপে লগইন লাগলে একটা টেস্ট অ্যাকাউন্ট এখানে লিখে দিন
+
+লগইন লাগে এমন অ্যাপে টেস্ট অ্যাকাউন্ট না দিলে ব্যাচের বাকি সবাই লগইন স্ক্রিনেই আটকে যাবে। দিনটা তখন আপনারই নষ্ট হবে।
+
+In TestTrack open Submit an app, and fill in:
+
+1. Package name, for example com.example.yourapp
+2. App name
+3. Notes. If your app needs a login, put a test account here
+
+If your app needs a login and there is no test account, everyone else in the batch sits stuck on your login screen, and the lost day is yours.
+[]
+===== testtrackfree/10 2026-08-19T21:16:45+00:00 ['edited'] 694
+ধাপ ৬ / Step 6
+ব্যাচের অপেক্ষা / Wait for a batch
+
+ব্যাচে ১৩ নম্বর অ্যাপটা যোগ হওয়ার সাথে সাথেই টেস্টিং শুরু হয়ে যায়, তখন রাত হোক বা দিন। একটা ব্যাচে সর্বোচ্চ ১৪ জন থাকতে পারে, তাই ১৩ জন হয়ে যাওয়ার পরেও আরেকজনের জায়গা থেকে যায়।
+
+আপনার জায়গা হয়ে গেলে ব্যাচটা অ্যাপেই দেখতে পাবেন, আলাদা করে কিছু করতে হবে না।
+
+The run starts the moment the 13th app is placed in a batch, whatever the hour. A batch holds up to 14, so there is still one seat left after that.
+
+When you are placed you will see it in the app on its own, you do not have to do anything.
+
+কোথাও আটকে গেলে গ্রুপে জানাবেন, আমরা আছি।
+
+If you get stuck anywhere, just ask in the group. We are around.
+
+https://t.me/testtrackstart
+['https://t.me/testtrackstart']
+===== testtrackfree/11 2026-08-19T21:16:47+00:00 ['service_message'] 310
+TestTrack: 12 Testers for Closed Testing pinned «ধাপ ১ / Step 1 টেস্টার গ্রুপে জয়েন করুন / Join the tester group  শুরুটা এখান থেকেই। এই গ্রুপে না থাকলে নিচের কোনো ধাপেই এগোতে পারবেন না।  টেস্টিংয়ের জন্য কোন জিমেইলটা ব্যবহার করবেন, সেটা আগে ঠিক করে নিন। ওই জিমেইল দিয়েই গ্রুপে জয়েন করবেন। পরে অন্য জিমেইলে…»
+['https://t.me/testtrackfree']
+===== testtrackfree/12 2026-12-31T15:57:05+00:00 ['service_message'] 54
+Channel name was changed to «TestTrack: Announcements»
+[]
+===== testtrackfree/13 2026-12-31T15:57:05+00:00 ['message_photo', 'service_message'] 21
+Channel photo updated
+[]
+===== testtrackfree/14 2026-12-31T16:43:10+00:00 ['service_message'] 70
+Channel name was changed to «TestTrack: 12 Testers for Closed Testing»
+[]
