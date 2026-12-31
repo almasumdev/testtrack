@@ -17,8 +17,10 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
+import com.eazyverse.testtrack.data.AppWords
 import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.MoveMoment
+import com.eazyverse.testtrack.domain.Words
 import com.eazyverse.testtrack.domain.inviteRow
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.ApiTesterGroup
@@ -79,6 +81,8 @@ import java.io.File
  * Written to the folder in UI_SHOTS_OUT; skipped without it.
  *
  *     UI_SHOTS_OUT=C:/out ./gradlew :app:testDebugUnitTest -PvideoFrames --tests "*GroupMoveShotsTest*"
+ *
+ * With UI_SHOTS_LANG, such as ar, in that language on a phone 360dp wide.
  */
 @RunWith(VideoFramesRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -86,12 +90,15 @@ import java.io.File
 class GroupMoveShotsTest {
     private val words = EnglishWords()
 
-    /** Before the activity starts, so its dialogs have the text size too. */
+    private val language: String? = System.getenv("UI_SHOTS_LANG")?.takeIf { it.isNotBlank() }
+
+    /** Before the activity starts, so its dialogs have the text size and the language too. */
     @get:Rule(order = 0)
     val textSize =
         object : TestWatcher() {
             override fun starting(description: Description) {
                 if (description.methodName.endsWith("BigText")) RuntimeEnvironment.setFontScale(1.3f)
+                language?.let { RuntimeEnvironment.setQualifiers("+$it-w360dp-h800dp") }
             }
         }
 
@@ -103,6 +110,7 @@ class GroupMoveShotsTest {
     @Before
     fun onlyWhenAsked() {
         assumeTrue("set -PvideoFrames and UI_SHOTS_OUT", videoFramesOn && out != null)
+        if (language != null) Words.source = AppWords(compose.activity)
         ApiSession.load(compose.activity)
         // After the switch: the second group is the current one.
         TesterGroups.setState("listed", ApiTesterGroups("g2", listOf(group("g1", "old-example"), group("g2", "new-testers"))))

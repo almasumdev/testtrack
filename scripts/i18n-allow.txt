@@ -55,6 +55,10 @@ ui/StudioLinks.kt | Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_IN
 viewmodel/LanguageChoice.kt | App language: $app, phone language: $phone | support mail body, read by the team
 ui/StudioLinks.kt | \nRating tapped: $it/5 | support mail body, read by the team
 ui/StudioLinks.kt | TestTrack feedback | the subject of a mail the team reads and sorts by
+ui/GroupMoveDialog.kt | Daily Tasks | made-up data for the Android Studio previews
+ui/GroupMoveDialog.kt | Tester, 360dp | a preview's name, only the IDE shows it
+ui/GroupMoveDialog.kt | Owner, font 1.5 | a preview's name, only the IDE shows it
+ui/GroupMoveDialog.kt | App left, dark | a preview's name, only the IDE shows it
 ui/CrewMissingInstalls.kt | Pocket Budget | made-up data for the Android Studio previews
 ui/CrewMissingInstalls.kt | Morning Pages | made-up data for the Android Studio previews
 ui/CrewMissingInstalls.kt | Trail Notes | made-up data for the Android Studio previews
