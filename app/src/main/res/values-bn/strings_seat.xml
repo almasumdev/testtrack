@@ -378,6 +378,15 @@
     <string name="seat_signin_username">ইউজারনেম</string>
     <string name="seat_signin_copy_username">ইউজারনেম কপি করুন</string>
     <string name="seat_signin_copy_password">পাসওয়ার্ড কপি করুন</string>
+    <string name="seat_signin_edit_title">টেস্ট সাইন-ইন</string>
+    <string name="seat_signin_edit_seen">টেস্টাররা যা দেখেন</string>
+    <string name="seat_signin_edit_none">সাইন-ইন লাগে না</string>
+    <string name="seat_signin_edit_change">এডিট</string>
+    <string name="seat_signin_edit_add">যোগ করুন</string>
+    <string name="seat_signin_edit_now">আপনার crew পরিবর্তনটা সঙ্গে সঙ্গে দেখতে পাবে।</string>
+    <string name="seat_signin_edit_old">লেখাটা বেশি বড়, এখানে এডিট করা যাবে না। আপনি যা সেভ করবেন, সেটাই এর জায়গায় বসবে।</string>
+    <string name="seat_signin_edit_saved">টেস্ট সাইন-ইন সেভ হয়েছে</string>
+    <string name="seat_signin_edit_unavailable">সাইন-ইন এখন বদলানো যাচ্ছে না। পরে আবার চেষ্টা করুন।</string>
 
     <string name="seat_error_no_fingerprint">এই ফোনের আইডি পাওয়া যাচ্ছে না, তাই এটা দিয়ে সিট নেওয়া যাবে না।</string>
 </resources>

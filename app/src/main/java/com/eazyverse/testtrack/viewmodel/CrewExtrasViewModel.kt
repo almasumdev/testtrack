@@ -20,8 +20,10 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.VersionIn
 import com.eazyverse.testtrack.net.appeal
+import com.eazyverse.testtrack.net.changeSignIn
 import com.eazyverse.testtrack.net.markDown
 import com.eazyverse.testtrack.net.tellUpdate
+import com.eazyverse.testtrack.ui.CrewSeat
 import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -57,6 +59,10 @@ class CrewExtrasViewModel : ViewModel() {
 
     /** Why the appeal did not reach the team, said in its sheet, which stays open with the words. */
     var appealError by mutableStateOf<String?>(null)
+        private set
+
+    /** The sign-in its owner is changing. Kept here only, never in saved state: a turn of the phone keeps it, the disk never has it. */
+    var signIn by mutableStateOf<SeatSignInEdit?>(null)
         private set
 
     /** The app a member is sending Play feedback for, from its first ask to its picture landing. */
@@ -181,6 +187,34 @@ class CrewExtrasViewModel : ViewModel() {
         Api.appeal(seatId, text)
         sent()
         null
+    }
+
+    fun editSignIn(seat: CrewSeat) {
+        signIn = SeatSignInEdit(seat)
+    }
+
+    fun closeSignIn() {
+        signIn = null
+    }
+
+    /**
+     * The owner's changed sign-in goes to the crew. [changed] gets the seat and its note as the
+     * server has it now, then [reload] runs. The sheet closes only once it is in; offline or
+     * refused, it stays open with what they typed.
+     */
+    fun saveSignIn(
+        changed: (seatId: String, notes: String) -> Unit,
+        reload: () -> Unit,
+    ) {
+        val edit = signIn ?: return
+        if (!edit.canSave) return
+        act(reload, failed = { edit.error = it }) {
+            edit.error = null
+            val seat = Api.changeSignIn(edit.seat.id, edit.draft.notes)
+            changed(seat.id, seat.notes)
+            edit.saved = true
+            tr(R.string.seat_signin_edit_saved)
+        }
     }
 
     /** Ask about the feedback, then the camera and Play once they have read how it goes. */

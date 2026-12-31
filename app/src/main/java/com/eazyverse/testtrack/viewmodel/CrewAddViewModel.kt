@@ -9,7 +9,7 @@ import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.ui.AppEntry
 import com.eazyverse.testtrack.ui.CrewRules
 import com.eazyverse.testtrack.ui.FeedRules
-import com.eazyverse.testtrack.ui.signInNotes
+import com.eazyverse.testtrack.ui.SignInDraft
 import kotlinx.coroutines.launch
 
 /**
@@ -32,12 +32,13 @@ class CrewAddViewModel : ViewModel() {
     var also by mutableStateOf("")
         private set
 
+    private val signIn get() = SignInDraft(needsSignIn, username, password, also)
+
     /** What the seat carries for the crew: the sign-in as labelled lines, or nothing. */
-    val notes: String get() = if (needsSignIn) signInNotes(username, password, also) else ""
+    val notes: String get() = signIn.notes
 
     /** No sign-in, or one the crew can actually use: a username and password, or instructions. */
-    val signInReady: Boolean
-        get() = !needsSignIn || (username.isNotBlank() && password.isNotBlank()) || also.isNotBlank()
+    val signInReady: Boolean get() = signIn.ready
 
     /** The balance a seat is paid from, once the server has said; null until then. */
     var tix by mutableStateOf<Int?>(null)

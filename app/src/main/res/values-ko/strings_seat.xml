@@ -306,5 +306,14 @@
     <string name="seat_signin_username">아이디</string>
     <string name="seat_signin_copy_username">아이디 복사</string>
     <string name="seat_signin_copy_password">비밀번호 복사</string>
+    <string name="seat_signin_edit_title">테스트 로그인 정보</string>
+    <string name="seat_signin_edit_seen">테스터에게 보이는 내용</string>
+    <string name="seat_signin_edit_none">로그인이 필요 없어요</string>
+    <string name="seat_signin_edit_change">수정</string>
+    <string name="seat_signin_edit_add">추가</string>
+    <string name="seat_signin_edit_now">바뀐 내용은 크루에 바로 보여요.</string>
+    <string name="seat_signin_edit_old">너무 길어서 여기서는 수정할 수 없어요. 저장하면 새 내용으로 바뀌어요.</string>
+    <string name="seat_signin_edit_saved">테스트 로그인 정보를 저장했어요</string>
+    <string name="seat_signin_edit_unavailable">지금은 로그인 정보를 바꿀 수 없어요. 나중에 다시 시도해 주세요.</string>
     <string name="seat_error_no_fingerprint">이 휴대전화는 기기 식별이 안 돼서 크루에 참여할 수 없어요.</string>
 </resources>

@@ -118,6 +118,12 @@ data class ApiCrewPictures(
     val volunteers: List<ApiTesterPictures> = emptyList(),
 )
 
+/** The owner's sign-in for testers, in full; empty for none needed. */
+@Serializable
+data class SeatNotesIn(
+    val notes: String,
+)
+
 @Serializable
 data class SeatVoteIn(
     val installed: Boolean,

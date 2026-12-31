@@ -411,6 +411,15 @@
     <string name="seat_signin_username">Login</string>
     <string name="seat_signin_copy_username">Copier le login</string>
     <string name="seat_signin_copy_password">Copier le mot de passe</string>
+    <string name="seat_signin_edit_title">Connexion de test</string>
+    <string name="seat_signin_edit_seen">Ce que voient vos testeurs</string>
+    <string name="seat_signin_edit_none">Pas de connexion requise</string>
+    <string name="seat_signin_edit_change">Modifier</string>
+    <string name="seat_signin_edit_add">Ajouter</string>
+    <string name="seat_signin_edit_now">Votre équipe voit le changement tout de suite.</string>
+    <string name="seat_signin_edit_old">Ce texte est trop long pour être modifié ici. Ce que vous enregistrez le remplace.</string>
+    <string name="seat_signin_edit_saved">Connexion de test enregistrée</string>
+    <string name="seat_signin_edit_unavailable">Impossible de modifier la connexion pour le moment. Réessayez plus tard.</string>
 
     <!-- Error when Android gives no device identifier. -->
     <string name="seat_error_no_fingerprint">Ce téléphone refuse de s\'identifier, il ne peut donc pas tenir de place.</string>

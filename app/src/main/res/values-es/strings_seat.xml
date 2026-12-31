@@ -409,6 +409,15 @@
     <string name="seat_signin_username">Usuario</string>
     <string name="seat_signin_copy_username">Copiar usuario</string>
     <string name="seat_signin_copy_password">Copiar contraseña</string>
+    <string name="seat_signin_edit_title">Acceso de prueba</string>
+    <string name="seat_signin_edit_seen">Lo que ven tus testers</string>
+    <string name="seat_signin_edit_none">No pide iniciar sesión</string>
+    <string name="seat_signin_edit_change">Editar</string>
+    <string name="seat_signin_edit_add">Agregar</string>
+    <string name="seat_signin_edit_now">Tu equipo ve el cambio al instante.</string>
+    <string name="seat_signin_edit_old">Es demasiado largo para editarlo aquí. Lo que guardes lo reemplaza.</string>
+    <string name="seat_signin_edit_saved">Acceso de prueba guardado</string>
+    <string name="seat_signin_edit_unavailable">Ahora no se pueden cambiar los datos de acceso. Intenta más tarde.</string>
 
     <string name="seat_error_no_fingerprint">Este teléfono no se identifica, así que no puede ocupar un lugar.</string>
 </resources>

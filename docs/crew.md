@@ -97,6 +97,9 @@ A seat counts toward the fifteen only once other members confirm the app install
   14. A member whose own nights are over while the others finish theirs sees the crew as finished
   for them: "Your nights are done. The crew closes when everyone else finishes.", with nothing to
   open and no Open all.
+- **The test sign-in can change** (1 January 2027). The owner gives it with the seat and may change,
+  add or remove it while the crew fills, waits or runs, from the crew's page or the app's page in My
+  apps. The crew sees the new one at once; a round already going picks it up within a minute.
 
 ## One device, two accounts
 

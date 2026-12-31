@@ -341,6 +341,15 @@
     <string name="seat_signin_username">ユーザー名</string>
     <string name="seat_signin_copy_username">ユーザー名をコピー</string>
     <string name="seat_signin_copy_password">パスワードをコピー</string>
+    <string name="seat_signin_edit_title">テスト用ログイン情報</string>
+    <string name="seat_signin_edit_seen">テスターに表示される内容</string>
+    <string name="seat_signin_edit_none">ログイン不要</string>
+    <string name="seat_signin_edit_change">編集</string>
+    <string name="seat_signin_edit_add">追加</string>
+    <string name="seat_signin_edit_now">変更はすぐにクルーに表示されます。</string>
+    <string name="seat_signin_edit_old">長すぎるため、ここでは編集できません。保存した内容に置き換わります。</string>
+    <string name="seat_signin_edit_saved">テスト用ログイン情報を保存しました</string>
+    <string name="seat_signin_edit_unavailable">今はログイン情報を変更できません。後でもう一度お試しください。</string>
 
     <!-- Error when Android gives no device identifier. -->
     <string name="seat_error_no_fingerprint">この端末は識別情報を取得できないため、クルーに参加できません。</string>

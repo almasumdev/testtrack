@@ -89,7 +89,7 @@ internal fun OwnerToolsCard(
 
 /** One action of the card: its tile, its name over a quiet line (up to two), and what to tap or read at the end. */
 @Composable
-private fun ToolRow(
+internal fun ToolRow(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     title: String,
     line: String,

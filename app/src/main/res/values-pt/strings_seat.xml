@@ -414,5 +414,14 @@
     <string name="seat_signin_username">Usuário</string>
     <string name="seat_signin_copy_username">Copiar usuário</string>
     <string name="seat_signin_copy_password">Copiar senha</string>
+    <string name="seat_signin_edit_title">Login de teste</string>
+    <string name="seat_signin_edit_seen">O que seus testadores veem</string>
+    <string name="seat_signin_edit_none">Não precisa de login</string>
+    <string name="seat_signin_edit_change">Editar</string>
+    <string name="seat_signin_edit_add">Adicionar</string>
+    <string name="seat_signin_edit_now">Sua equipe vê a mudança na hora.</string>
+    <string name="seat_signin_edit_old">É longo demais para editar aqui. O que você salvar entra no lugar.</string>
+    <string name="seat_signin_edit_saved">Login de teste salvo</string>
+    <string name="seat_signin_edit_unavailable">Não dá para mudar o login agora. Tente mais tarde.</string>
     <string name="seat_error_no_fingerprint">Não dá para identificar este celular, então ele não pode ficar com uma vaga.</string>
 </resources>

@@ -111,6 +111,38 @@ fun readSignIn(notes: String): SignIn? {
     return SignIn(user, pass, also.toString().trim())
 }
 
+/** A note not in our shape, without the label an "anything else" alone is stored under. */
+fun plainNote(notes: String): String = notes.trim().removePrefix(ALSO)
+
+/** A sign-in as it is typed: what the seat page and the edit sheet both ask, under the same rules. */
+data class SignInDraft(
+    val needed: Boolean = false,
+    val username: String = "",
+    val password: String = "",
+    val also: String = "",
+) {
+    /** What the seat carries for the crew: the sign-in as labelled lines, or nothing. */
+    val notes: String get() = if (needed) signInNotes(username, password, also) else ""
+
+    /** No sign-in, or one the crew can actually use: a username and password, or instructions. */
+    val ready: Boolean
+        get() = !needed || (username.isNotBlank() && password.isNotBlank()) || also.isNotBlank()
+}
+
+/**
+ * A seat's note back in the fields, or null when it does not fit them. One written before the
+ * fields goes under "anything else" as it is; a longer one is never cut to fit.
+ */
+fun signInDraft(notes: String): SignInDraft? {
+    if (notes.isBlank()) return SignInDraft()
+    val read = readSignIn(notes) ?: SignIn("", "", plainNote(notes))
+    val fits =
+        read.username.length <= SIGN_IN_USER_MAX &&
+            read.password.length <= SIGN_IN_PASS_MAX &&
+            read.also.length <= SIGN_IN_ALSO_MAX
+    return if (fits) SignInDraft(true, read.username, read.password, read.also) else null
+}
+
 /** What the add page asks, Play Console's App access in four fields. */
 @Composable
 internal fun SignInFields(
@@ -122,13 +154,15 @@ internal fun SignInFields(
     onPassword: (String) -> Unit,
     also: String,
     onAlso: (String) -> Unit,
+    /** False while it is being saved: nothing can be typed or chosen. */
+    enabled: Boolean = true,
 ) {
     TwoChoice(
         tr(R.string.seat_signin_question),
         tr(R.string.seat_signin_no),
         tr(R.string.seat_signin_yes),
         !needed,
-    ) { onNeeded(!it) }
+    ) { if (enabled) onNeeded(!it) }
     if (!needed) return
     Spacer(Modifier.height(8.dp))
     Text(
@@ -136,7 +170,7 @@ internal fun SignInFields(
         style = TextStyles.SmallBody,
         color = Tt.colors.text2,
     )
-    SeatSignInFields(username, onUsername, password, onPassword, also, onAlso)
+    SeatSignInFields(username, onUsername, password, onPassword, also, onAlso, enabled)
 }
 
 /** The seat page's three fields: notched outlined boxes, 20 apart and 20 under the line above. */
@@ -148,6 +182,7 @@ private fun SeatSignInFields(
     onPassword: (String) -> Unit,
     also: String,
     onAlso: (String) -> Unit,
+    enabled: Boolean,
 ) {
     Spacer(Modifier.height(20.dp))
     OutlinedField(
@@ -157,6 +192,7 @@ private fun SeatSignInFields(
         placeholder = "test@example.com",
         keyboardType = KeyboardType.Email,
         imeAction = ImeAction.Next,
+        enabled = enabled,
     )
     Spacer(Modifier.height(20.dp))
     OutlinedField(
@@ -166,6 +202,7 @@ private fun SeatSignInFields(
         placeholder = tr(R.string.seat_signin_password_hint),
         password = true,
         imeAction = ImeAction.Next,
+        enabled = enabled,
     )
     Spacer(Modifier.height(20.dp))
     OutlinedField(
@@ -179,6 +216,7 @@ private fun SeatSignInFields(
         capitalization = KeyboardCapitalization.Sentences,
         imeAction = ImeAction.Default,
         maxLength = SIGN_IN_ALSO_MAX,
+        enabled = enabled,
     )
 }
 
@@ -194,7 +232,7 @@ internal fun SignInDetails(
     val signIn = readSignIn(notes)
     if (signIn == null) {
         SelectionContainer {
-            Text(notes, modifier, style = MaterialTheme.typography.bodySmall.typed(), color = Tt.colors.text)
+            Text(plainNote(notes), modifier, style = MaterialTheme.typography.bodySmall.typed(), color = Tt.colors.text)
         }
         return
     }

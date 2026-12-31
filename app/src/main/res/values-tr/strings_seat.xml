@@ -350,5 +350,14 @@
     <string name="seat_signin_username">Kullanıcı</string>
     <string name="seat_signin_copy_username">Kullanıcı adını kopyala</string>
     <string name="seat_signin_copy_password">Şifreyi kopyala</string>
+    <string name="seat_signin_edit_title">Test giriş bilgileri</string>
+    <string name="seat_signin_edit_seen">Testçilerinin gördüğü</string>
+    <string name="seat_signin_edit_none">Giriş gerekmiyor</string>
+    <string name="seat_signin_edit_change">Düzenle</string>
+    <string name="seat_signin_edit_add">Ekle</string>
+    <string name="seat_signin_edit_now">Ekibin değişikliği hemen görür.</string>
+    <string name="seat_signin_edit_old">Bu metin burada düzenlemek için çok uzun. Kaydettiğin bilgiler onun yerini alır.</string>
+    <string name="seat_signin_edit_saved">Test giriş bilgileri kaydedildi</string>
+    <string name="seat_signin_edit_unavailable">Giriş bilgileri şu anda değiştirilemiyor. Daha sonra tekrar dene.</string>
     <string name="seat_error_no_fingerprint">Android bu telefonun kimliğini vermiyor, bu yüzden bu telefonla ekibe katılamazsın.</string>
 </resources>

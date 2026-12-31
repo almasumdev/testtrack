@@ -462,6 +462,21 @@
     <!-- Read out for the copy icons. -->
     <string name="seat_signin_copy_username">Copy Username</string>
     <string name="seat_signin_copy_password">Copy Password</string>
+    <!-- The owner's own card, and the sheet it opens, to change the sign-in after the seat is taken. A short title. -->
+    <string name="seat_signin_edit_title">Test sign-in</string>
+    <!-- One line under it, about 30 characters. -->
+    <string name="seat_signin_edit_seen">What your testers see</string>
+    <string name="seat_signin_edit_none">No sign-in needed</string>
+    <!-- Small buttons on the card: change the sign-in, or give one. -->
+    <string name="seat_signin_edit_change">Edit</string>
+    <string name="seat_signin_edit_add">Add</string>
+    <!-- In the sheet, while the crew is testing. -->
+    <string name="seat_signin_edit_now">Your crew sees the change right away.</string>
+    <!-- In the sheet, under an old note longer than the box. -->
+    <string name="seat_signin_edit_old">This is too long to edit here. What you save replaces it.</string>
+    <string name="seat_signin_edit_saved">Test sign-in saved</string>
+    <!-- Why it was not saved, from a server that cannot do it yet. -->
+    <string name="seat_signin_edit_unavailable">The sign-in can\'t be changed right now. Try again later.</string>
 
     <!-- Error when Android gives no device identifier. -->
     <string name="seat_error_no_fingerprint">This phone will not identify itself, so it cannot hold a seat.</string>

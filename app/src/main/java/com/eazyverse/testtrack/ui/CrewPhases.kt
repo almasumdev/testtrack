@@ -59,7 +59,9 @@ private fun CrewList(
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = ListTop, bottom = Gutter + dockRoom())) {
         content { sheet = it }
     }
-    sheet?.let { CrewRowSheet(it, crew.name, actions, canReport = crew.canReport, volunteer = crew.volunteer != null) { sheet = null } }
+    sheet?.withSignInOf(crew)?.let {
+        CrewRowSheet(it, crew.name, actions, canReport = crew.canReport, volunteer = crew.volunteer != null) { sheet = null }
+    }
 }
 
 /**
@@ -102,6 +104,7 @@ fun CrewLobbyPhase(
         if (mine != null) {
             item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
             block { LobbyYourApp(crew, mine, actions) }
+            signInCard(crew, mine, actions)
         }
         if (asked.isNotEmpty()) {
             item { CrewHeading(tr(R.string.lobby_heading_does_it_install), "${asked.size}") }
@@ -266,6 +269,7 @@ private fun LobbyYourApp(
             },
         chipIcon = if (reported) Lucide.Flag else null,
         chipDescription = if (reported) trn(R.plurals.lobby_reports, mine.reports) else null,
+        showSignIn = false,
     )
 }
 
@@ -347,6 +351,7 @@ fun CrewRunPhase(
             crew.mine?.let { mine ->
                 item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
                 block { TestersCard(crew, mine, actions) }
+                signInCard(crew, mine, actions)
                 privateRow(mine, actions)
                 // The crew is still on its last night: Update can still go, but a down night cannot.
                 block { OwnerToolsCard(mine, actions, canMarkDown = false) }
@@ -373,6 +378,7 @@ fun CrewRunPhase(
         crew.mine?.let { mine ->
             item { CrewHeading(tr(R.string.lobby_heading_your_app)) }
             block { TestersCard(crew, mine, actions) }
+            signInCard(crew, mine, actions)
             privateRow(mine, actions)
             block { OwnerToolsCard(mine, actions) }
         }
@@ -395,6 +401,15 @@ fun CrewRunPhase(
             }
         }
     }
+}
+
+/** The owner's sign-in for testers, with the way to change it, under their app's card. */
+private fun LazyListScope.signInCard(
+    crew: Crew,
+    mine: CrewSeat,
+    actions: CrewActions,
+) {
+    if (canEditSignIn(crew, mine)) block { SeatSignInCard(mine.notes, Modifier.padding(top = 8.dp)) { actions.onEditSignIn(mine) } }
 }
 
 /** The way to the owner's private testers, under their testers card while the run goes. */

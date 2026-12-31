@@ -107,6 +107,7 @@ internal fun withCrewExtras(
         telling = extras.working == CrewExtrasViewModel.Work.UPDATE,
         marking = extras.working == CrewExtrasViewModel.Work.DOWN,
         onAppeal = { seat -> extras.askAppeal(seat.id, seat.appName) },
+        onEditSignIn = extras::editSignIn,
         onUninstall = { pkg -> uninstall(context, pkg) },
         onLeaveVolunteer = base.onLeaveVolunteer,
         onFindCrew = base.onFindCrew,
@@ -212,6 +213,8 @@ internal fun CrewExtrasAsks(vm: CrewViewModel) {
             onDismiss = { extras.closeAppeal() },
         )
     }
+
+    SeatSignInHost(extras, vm)
 
     extras.confirmDown?.let { seatId ->
         Ask(

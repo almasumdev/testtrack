@@ -49,7 +49,7 @@ suspend fun Api.withdrawReport(seatId: String): ReportWithdrawal =
  */
 internal fun withdrawRefusal(e: ApiError): ReportWithdrawal? =
     when {
-        e.code == "unknown" && e.status in setOf(404, 405) -> ReportWithdrawal.Unavailable
+        e.isMissingRoute -> ReportWithdrawal.Unavailable
         e.code == "no_report" -> ReportWithdrawal.Refused(tr(R.string.sys_withdraw_none))
         e.code == "report_night_over" -> ReportWithdrawal.Refused(tr(R.string.sys_withdraw_night_over))
         e.code == "report_whole_run" -> ReportWithdrawal.Refused(tr(R.string.sys_withdraw_whole_run))

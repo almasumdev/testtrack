@@ -1,6 +1,8 @@
 package com.eazyverse.testtrack.ui
 
+import com.eazyverse.testtrack.viewmodel.SeatSignInEdit
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -30,4 +32,45 @@ class CrewSignInTest {
         assertNull(readSignIn("Also: only instructions"))
         assertNull(readSignIn("Username: a\nsomething else"))
     }
+
+    @Test
+    fun aSignInComesBackIntoTheFieldsItWasTypedIn() {
+        val draft = SignInDraft(true, "test@example.com", "budget-demo", "Tap Skip")
+        assertEquals(draft, signInDraft(draft.notes))
+        assertEquals(SignInDraft(true, also = "Tap Skip"), signInDraft(SignInDraft(true, also = "Tap Skip").notes))
+        assertEquals(SignInDraft(), signInDraft(" "))
+    }
+
+    @Test
+    fun anOldNoteIsKeptWholeOrShownNeverCut() {
+        val old = "Test account: demo@example.com / demo"
+        assertEquals(SignInDraft(true, also = old), signInDraft(old))
+        val long = "Open the menu. ".repeat(10).trim()
+        assertNull(signInDraft(long))
+        assertNull(signInDraft("Username: " + "u".repeat(SIGN_IN_USER_MAX + 1) + "\nPassword: demo"))
+        assertEquals(long, SeatSignInEdit(seat(long)).oldNote)
+        assertEquals("Tap Skip", plainNote("Also: Tap Skip"))
+    }
+
+    @Test
+    fun saveWaitsForAChangeTheCrewCanUse() {
+        val edit = SeatSignInEdit(seat(signInNotes("test@example.com", "budget-demo", "")))
+        assertFalse(edit.canSave)
+        edit.type(edit.draft.copy(password = ""))
+        assertFalse(edit.canSave)
+        edit.type(edit.draft.copy(password = "budget-new"))
+        assertTrue(edit.canSave)
+        edit.type(edit.draft.copy(needed = false))
+        assertTrue(edit.canSave)
+        assertEquals("", edit.draft.notes)
+
+        val none = SeatSignInEdit(seat(""))
+        assertFalse(none.canSave)
+        val old = SeatSignInEdit(seat("x".repeat(200)))
+        assertFalse(old.canSave)
+        old.type(old.draft.copy(needed = false))
+        assertTrue(old.canSave)
+    }
+
+    private fun seat(notes: String) = CrewSeat("s1", "Pocket Budget", "Lina", notes = notes, mine = true)
 }

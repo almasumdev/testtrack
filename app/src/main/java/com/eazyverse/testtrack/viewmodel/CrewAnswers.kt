@@ -83,6 +83,16 @@ fun CrewViewModel.withdrawReport(
     },
 ) { Api.withdrawReport(seatId) }
 
+/** The owner's changed sign-in on every page at once, ahead of the reload that confirms it. */
+fun CrewViewModel.signInChanged(
+    seatId: String,
+    notes: String,
+) = showCrews(
+    served.map { crew ->
+        crew.copy(seats = crew.seats.map { if (it.id == seatId) it.copy(notes = notes) else it })
+    },
+)
+
 /**
  * Give your seat up before the crew starts.
  *
