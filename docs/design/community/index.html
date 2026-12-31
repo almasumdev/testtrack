@@ -308,18 +308,6 @@ const PLAY = 'https://play.google.com/store/apps/details?id=com.eazyverse.testtr
 /* The main place has the same name in every app, so people find it by search. */
 const NAME = 'TestTrack: 12 Testers for Closed Testing';
 
-const RULES_EN = `1. Be kind.
-2. No spam and no paid testing offers.
-3. No fake reviews and no review swaps.
-4. Do not share passwords or personal data.
-5. Ask questions about the app in Help.
-6. The TestTrack team decides.`;
-const RULES_BN = `1. সবার সাথে ভালো ব্যবহার করুন।
-2. স্প্যাম আর টাকা নিয়ে টেস্ট করার অফার চলবে না।
-3. ফেক রিভিউ বা রিভিউ অদলবদল চলবে না।
-4. পাসওয়ার্ড বা ব্যক্তিগত তথ্য শেয়ার করবেন না।
-5. অ্যাপ নিয়ে প্রশ্ন থাকলে Help-এ লিখুন।
-6. সিদ্ধান্ত TestTrack টিমের।`;
 /* WhatsApp rules, January 2027: money deals and bad links, and testing stays in the app. */
 const WA_RULES_EN = `1. Be kind and respectful.
 2. No buying, selling or money deals of any kind in this group.
@@ -333,11 +321,8 @@ const WA_RULES_BN = `1. সবার সাথে সম্মান রেখ�
 4. টেস্টিং আর ফিডব্যাকের কাজ TestTrack অ্যাপে হয়, এই গ্রুপে নয়।
 5. পাসওয়ার্ড বা ব্যক্তিগত তথ্য শেয়ার করবেন না।
 6. নিয়ম ভাঙলে TestTrack টিম পোস্ট বা মেম্বার সরিয়ে দিতে পারে।`;
-/* Facebook has no Help room, so its rule 5 is another one. */
-const FB5_EN = 'Keep posts about Android apps and testing.', FB5_BN = 'পোস্ট Android অ্যাপ আর টেস্টিং নিয়েই রাখুন।';
-const FB_RULES_EN = RULES_EN.replace(/^5\. .*$/m, `5. ${FB5_EN}`), FB_RULES_BN = RULES_BN.replace(/^5\. .*$/m, `5. ${FB5_BN}`);
-/* Telegram has one Discussion group in place of a Help room. */
-const TG_RULES_EN = RULES_EN.replace(/^5\. .*$/m, '5. Ask questions about the app in the Discussion group.'), TG_RULES_BN = RULES_BN.replace(/^5\. .*$/m, '5. অ্যাপ নিয়ে প্রশ্ন থাকলে Discussion গ্রুপে লিখুন।');
+/* Facebook uses the same rules as WhatsApp and Telegram. */
+const FB_RULES_EN = WA_RULES_EN, FB_RULES_BN = WA_RULES_BN;
 
 const FIRST = `Welcome to the TestTrack community.
 
@@ -622,29 +607,30 @@ ${ABOUT_BN}
 
 নিয়ম:
 ${FB_RULES_BN}` },
-  r1t: { l: 'Rule 1, title', max: 50, t: 'Be kind' },
+  r1t: { l: 'Rule 1, title', max: 50, t: 'Be kind and respectful' },
   r1d: { l: 'Rule 1, text', max: 200, t: `Everyone here is building something. Help each other.
-সবার সাথে ভালো ব্যবহার করুন।` },
-  r2t: { l: 'Rule 2, title', max: 50, t: 'No spam or paid testing offers' },
-  r2d: { l: 'Rule 2, text', max: 200, t: `Do not sell testers or post the same thing again and again.
-স্প্যাম আর টাকা নিয়ে টেস্ট করার অফার চলবে না।` },
-  r3t: { l: 'Rule 3, title', max: 50, t: 'No fake reviews or review swaps' },
-  r3d: { l: 'Rule 3, text', max: 200, t: `Do not ask for or offer Google Play ratings or reviews.
-ফেক রিভিউ বা রিভিউ অদলবদল চলবে না।` },
-  r4t: { l: 'Rule 4, title', max: 50, t: 'No passwords or personal data' },
-  r4d: { l: 'Rule 4, text', max: 200, t: `Test logins go in the TestTrack app, not in a post.
+সবার সাথে সম্মান রেখে কথা বলুন।` },
+  r2t: { l: 'Rule 2, title', max: 50, t: 'No buying, selling or money deals' },
+  r2d: { l: 'Rule 2, text', max: 200, t: `No buying, selling or money deals of any kind in this group.
+এই গ্রুপে কোনো ধরনের কেনাবেচা বা টাকার লেনদেন করা যাবে না।` },
+  r3t: { l: 'Rule 3, title', max: 50, t: 'No spam or bad links' },
+  r3d: { l: 'Rule 3, text', max: 200, t: `No spam and no bad, fake or unrelated links.
+স্প্যাম, খারাপ, ভুয়া বা অপ্রাসঙ্গিক লিংক দেওয়া যাবে না।` },
+  r4t: { l: 'Rule 4, title', max: 50, t: 'Testing happens in the app' },
+  r4d: { l: 'Rule 4, text', max: 200, t: `Testing and feedback happen in the TestTrack app, not in this group.
+টেস্টিং আর ফিডব্যাকের কাজ TestTrack অ্যাপে হয়, এই গ্রুপে নয়।` },
+  r5t: { l: 'Rule 5, title', max: 50, t: 'No passwords or personal data' },
+  r5d: { l: 'Rule 5, text', max: 200, t: `Do not share passwords or personal data.
 পাসওয়ার্ড বা ব্যক্তিগত তথ্য শেয়ার করবেন না।` },
-  r5t: { l: 'Rule 5, title', max: 50, t: 'Stay on topic' },
-  r5d: { l: 'Rule 5, text', max: 200, t: `${FB5_EN}\n${FB5_BN}` },
   r6t: { l: 'Rule 6, title', max: 50, t: 'The TestTrack team decides' },
-  r6d: { l: 'Rule 6, text', max: 200, t: `The team can remove a post or a member who breaks a rule.
-সিদ্ধান্ত TestTrack টিমের।` },
+  r6d: { l: 'Rule 6, text', max: 200, t: `The TestTrack team can remove any post or member that breaks a rule.
+নিয়ম ভাঙলে TestTrack টিম পোস্ট বা মেম্বার সরিয়ে দিতে পারে।` },
   q1: { l: 'Question 1', max: 200, t: `Do you make Android apps, or do you want to test them?
 আপনি কি Android অ্যাপ বানান, নাকি টেস্ট করতে চান?` },
   q2: { l: 'Question 2', max: 200, t: `Is your app in closed testing now? Write its name, or "not yet".
 আপনার অ্যাপ কি এখন closed testing-এ আছে? নাম লিখুন, না থাকলে "এখনো না" লিখুন।` },
-  q3: { l: 'Question 3', max: 200, t: `Will you follow the rules? No paid testing offers and no review swaps.
-নিয়ম মানবেন তো? টাকা নিয়ে টেস্ট করার অফার আর রিভিউ অদলবদল চলবে না।` },
+  q3: { l: 'Question 3', max: 200, t: `Will you follow the group rules? No money deals and no bad links.
+গ্রুপের নিয়ম মানবেন তো? টাকার লেনদেন আর খারাপ লিংক চলবে না।` },
   guide: { l: 'Start here post, pin it', t: GUIDE },
   tg_name: { l: 'Channel name', max: 128, t: NAME },
   tg_desc: { l: 'Channel description', max: 255, t: `News about TestTrack, the free app where Android developers test each other's apps. 12 testers for 14 days.
@@ -836,9 +822,9 @@ Google Play counts testers who stay opted in for 14 days in a row. If you have e
 এই সপ্তাহে কী বানাচ্ছেন, আর কোথায় আটকে আছেন?` },
   wed_bn: { l: 'Wednesday tip in Bangla', t: '' },
   fri_bn: { l: 'Friday question in Bangla', t: '' },
-  rules: { l: 'The six rules', t: `${RULES_EN}
+  rules: { l: 'The six rules', t: `${WA_RULES_EN}
 
-${RULES_BN}` },
+${WA_RULES_BN}` },
   link: { l: 'Our one address', t: WEB },
 };
 for (const k of ['wed', 'fri']) T[k + '_bn'].t = T[k].t.slice(T[k].t.search(/[\u0980-\u09FF]/));
@@ -866,6 +852,14 @@ const sl = s => s.replace(/([^\/:])\//g, '$1/<wbr>');
 const tx = s => `<div class="tx">${esc(s).replace(/((?:https:\/\/|t\.me\/|eazyverse\.com\/)[^\s]+)/g, m => `<span class="lnk">${sl(m)}</span>`)}</div>`;
 const md = s => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\((?:<span class="lnk">)?[^)]*\)(?:<\/span>)?/g, '<span class="lnk">$1</span>');
 const TGP = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => 'tg_p' + n);
+/* Facebook posts: the Telegram guide as plain text, with the links written out. */
+[1, 2, 3, 4, 5, 6, 7, 8].forEach(n => {
+  T['fb_p' + n] = { l: T['tg_p' + n].l, t: T['tg_p' + n].t
+    .replace(/(\[Watch the full video[^\n]*)\n(\[Get the app[^\n]*)\n\[Ask in our Discussion group\][^\n]*/, 'Questions? Post them in this group.\n$2\n$1')
+    .replace('Each step has its own post below,', 'Each step has its own post in this group,').replace('নিচে প্রতিটা ধাপের', 'এই গ্রুপে প্রতিটা ধাপের')
+    .replace('Ask in the [Discussion group](https://t.me/testtrackstart).', 'Post your question in this group.').replace('Discussion গ্রুপে বাংলায় লিখুন', 'এই গ্রুপে বাংলায় লিখুন')
+    .replace(/\*\*/g, '').replace(/\[([^\]]+)\]\(([^)]+)\)(\.?)/g, '$1: $2') } });
+const FBP = [1, 2, 3, 4, 5, 6, 7, 8].map(n => 'fb_p' + n);
 const pic = k => `pictures/${k}.png`;
 const st = '<div class="st"><span>9:41</span><i></i></div>';
 const fr = (h, p, body, cls = '') => `<div class="fr ${cls}"><h3>${h}</h3><p>${p}</p>${body}</div>`;
@@ -921,7 +915,7 @@ ${fr('The group', 'Cover, name and the pinned post', `<div class="web"><div clas
 <div class="strip">
 ${fr('Joining', 'Three questions, then you approve', phone(`<div class="bar">${ic('back')}<div class="n"><b>Answer questions</b></div></div>` + scr(`${['q1', 'q2', 'q3'].map(q => `<div class="fq">${tx(T[q].t)}<div>Write your answer</div></div>`).join('')}<div class="blue">Submit</div>`)))}
 ${fr('Six rules', 'Only rule 5 is different here', phone(`<div class="bar">${ic('back')}<div class="n"><b>Group rules</b></div></div>` + scr([1, 2, 3, 4, 5, 6].map(n => `<div class="rl"><b>${n}</b><b>${T[`r${n}t`].t}</b>${tx(T[`r${n}d`].t)}</div>`).join(''))))}
-</div>${pan(ph('testtrack', 'Group') + cp('fb_name') + cp('fb_desc') + cp('guide') + cp('first') + ph('', 'Rules') + [1, 2, 3, 4, 5, 6].map(rule).join('') + ph('', 'Join questions') + cp('q1') + cp('q2') + cp('q3'), 'all')}</div>`;
+</div>${pan(ph('testtrack', 'Group') + cp('fb_name') + cp('fb_desc') + FBP.map(k => cp(k)).join('') + ph('', 'Rules') + [1, 2, 3, 4, 5, 6].map(rule).join('') + ph('', 'Join questions') + cp('q1') + cp('q2') + cp('q3'), 'all')}</div>`;
 
 /* Telegram */
 const tgp = (t, s) => `<div class="pin"><span><b>${t}</b>${s}</span></div>`;
@@ -944,7 +938,7 @@ ${fr('In the app, light', 'About page, four tiles', about('lt'))}${fr('In the ap
 
 /* rules */
 const RI = ['heart', 'ban', 'staroff', 'lock', 'ask', 'check'];
-const E = RULES_EN.split('\n').map(s => s.slice(3)), B = RULES_BN.split('\n').map(s => s.slice(3));
+const E = WA_RULES_EN.split('\n').map(s => s.slice(3)), B = WA_RULES_BN.split('\n').map(s => s.slice(3));
 const rules = `<ol class="rules">${E.map((e, i) => `<li><i>${ic(RI[i], 28, 2.4)}</i><div><b>${e}</b><span lang="bn">${B[i]}</span></div></li>`).join('')}</ol><button class="btn tall" data-t="rules">Copy the six rules</button>`;
 
 /* switches */
