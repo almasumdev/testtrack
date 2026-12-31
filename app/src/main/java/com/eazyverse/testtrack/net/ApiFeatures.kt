@@ -24,8 +24,22 @@ object ApiFeatures {
      * in the feed to say so.
      * `tester_groups`: this build asks for the group of each app, rather than one group for all.
      * `account_change`: this build can change the Google account, and knows a team account that can't.
+     * `volunteer_today`: this build says that a volunteer's first night is the day they join, and
+     * shows an optional one as optional.
+     * `volunteer-setup`: this build can set a volunteer spot up, installing the apps before joining.
      */
-    val LIST = listOf("multi-crew", "chat", "install-hold", "chat-read2", "slot-hold", "tester_groups", "account_change")
+    val LIST =
+        listOf(
+            "multi-crew",
+            "chat",
+            "install-hold",
+            "chat-read2",
+            "slot-hold",
+            "tester_groups",
+            "account_change",
+            "volunteer_today",
+            "volunteer-setup",
+        )
 
     val VALUE: String = LIST.joinToString(",")
 

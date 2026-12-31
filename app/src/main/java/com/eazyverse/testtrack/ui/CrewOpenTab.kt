@@ -114,6 +114,8 @@ fun CrewOpenTab(
                 )
             }
         }
+        // A spot of their own comes before any offer.
+        volunteers?.let { myVolunteerSpots(it) }
         // The guide below is the app's own words and needs nothing from the server; only the box waits.
         item {
             LoadSwap(vm.firstLoad) { waiting ->

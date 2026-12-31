@@ -104,6 +104,7 @@ fun MainShell(
     onOpenInvites: () -> Unit = {},
     /** A crew's own page, its chat from the chat mark on its tile, and a private test's page. */
     onOpenCrew: (String) -> Unit = {},
+    onOpenSetup: (String) -> Unit = {},
     onOpenChat: (String) -> Unit = {},
     onOpenPrivate: (String) -> Unit = {},
     /** Ask for feedback on this app from My apps. */
@@ -336,6 +337,7 @@ fun MainShell(
                                     CrewScreen(
                                         vm = crews,
                                         onOpenCrew = onOpenCrew,
+                                        onOpenSetup = onOpenSetup,
                                         onOpenChat = onOpenChat,
                                         onOpenPrivate = onOpenPrivate,
                                         myApps = apps.apps.takeIf { it.isNotEmpty() || !apps.loading },

@@ -41,8 +41,8 @@ val installReasons: List<Pair<String, String>>
             "other" to tr(R.string.common_reason_other),
         )
 
-private const val NOTE_MIN = 10
-private const val NOTE_MAX = 280
+internal const val INSTALL_NOTE_MIN = 10
+internal const val INSTALL_NOTE_MAX = 280
 
 /**
  * Pick why it would not install, and add a note if it helps. "Something else" needs the note, in the
@@ -59,7 +59,7 @@ fun InstallReportDialog(
     var reason by rememberSaveable { mutableStateOf<String?>(null) }
     var note by rememberSaveable { mutableStateOf("") }
     val other = reason == "other"
-    val ready = reason != null && (!other || note.trim().length >= NOTE_MIN)
+    val ready = reason != null && (!other || note.trim().length >= INSTALL_NOTE_MIN)
     Ask(
         title = tr(R.string.apps_report_title, appName),
         body = if (slotHeld) tr(R.string.apps_report_body_slot) else tr(R.string.apps_report_body_time),
@@ -72,13 +72,13 @@ fun InstallReportDialog(
         Spacer(Modifier.height(14.dp))
         OutlinedField(
             value = note,
-            onValueChange = { note = it.take(NOTE_MAX) },
+            onValueChange = { note = it.take(INSTALL_NOTE_MAX) },
             label = tr(R.string.apps_report_note),
             placeholder = tr(R.string.apps_report_note_example),
             singleLine = false,
             minLines = 3,
             maxLines = 6,
-            maxLength = NOTE_MAX,
+            maxLength = INSTALL_NOTE_MAX,
             hint = if (other) tr(R.string.apps_report_say_what) else tr(R.string.apps_optional),
             imeAction = ImeAction.Default,
         )

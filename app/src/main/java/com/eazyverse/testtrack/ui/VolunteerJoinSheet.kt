@@ -23,12 +23,15 @@ import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.Ticket
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.FirstNight
 import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
+import com.eazyverse.testtrack.viewmodel.VolunteerSetupViewModel
 import com.eazyverse.testtrack.viewmodel.VolunteerSpot
 import com.eazyverse.testtrack.viewmodel.VolunteerViewModel
+import java.time.Instant
 
 /*
  * Taking a volunteer spot: what it asks every night, what it pays, and the one hard rule, said
@@ -44,6 +47,7 @@ internal fun VolunteerJoinSheet(
     busy: Boolean,
     onJoin: (close: () -> Unit) -> Unit,
     onDismiss: () -> Unit,
+    now: Instant = Instant.now(),
 ) {
     val t = Tt.colors
     val apps = spot.icons.size
@@ -79,7 +83,7 @@ internal fun VolunteerJoinSheet(
                 IconLine(
                     Lucide.Clock,
                     t.accentInk,
-                    strong(R.string.lobby_join_first_night, spot.firstNight),
+                    firstNightLine(spot, now),
                     TextStyles.PageLine,
                     t.text2,
                     Modifier.padding(vertical = 2.dp),
@@ -92,6 +96,23 @@ internal fun VolunteerJoinSheet(
         }
     }
 }
+
+/**
+ * The first night of somebody who joins on the spot: tonight by a server with the first-day rule,
+ * which also says when it is optional, and from midnight by one from before it.
+ */
+@Composable
+private fun firstNightLine(
+    spot: VolunteerSpot,
+    now: Instant,
+): AnnotatedString =
+    when (spot.first(now)) {
+        FirstNight.Counts, is FirstNight.CountsUntil -> styled(R.string.vset_first_tonight, b = strongInk())
+        FirstNight.Optional ->
+            strong(R.string.vset_tonight_pays, trn(R.plurals.common_tix, CrewRules.VOLUNTEER_NIGHT_TIX)) +
+                AnnotatedString(" ") + AnnotatedString(tr(R.string.vset_miss_tomorrow))
+        FirstNight.Tomorrow, null -> strong(R.string.lobby_join_first_night, spot.firstNight)
+    }
 
 /** One line of a sheet's deal: its icon inline and its sentence, the icon in [ink] for a warning. */
 @Composable
@@ -119,10 +140,38 @@ internal fun SheetLine(
 internal fun VolunteerJoinHost(
     crews: CrewViewModel,
     volunteers: VolunteerViewModel,
+    setups: VolunteerSetupViewModel,
     onOpenCrew: (String) -> Unit,
+    /** The page of a setup that has just started, or of the one already open. */
+    onOpenSetup: (String) -> Unit,
 ) {
     val context = LocalContext.current
+    setups.refusal?.let {
+        CantStartSheet(
+            it,
+            onOpenSetup,
+            // They are on the list already: it is read again, without the crew that can't be had.
+            onOtherCrews = volunteers::load,
+            onDismiss = setups::closeRefusal,
+        )
+    }
     val spot = volunteers.picked ?: return
+    if (spot.bySetup) {
+        val membership = rememberMembership()
+        VolunteerDealSheet(
+            spot,
+            needsGroup = spot.testerGroups.any { !membership.isOn(it) },
+            busy = setups.starting != null,
+            onStart = { close ->
+                setups.start(context, spot.crewId, spot.name) { id ->
+                    close { onOpenSetup(id) }
+                    volunteers.load()
+                }
+            },
+            onDismiss = { volunteers.pick(null) },
+        )
+        return
+    }
     VolunteerJoinSheet(
         spot,
         busy = volunteers.joining,

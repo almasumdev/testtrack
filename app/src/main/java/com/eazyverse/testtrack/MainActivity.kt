@@ -43,6 +43,7 @@ import com.eazyverse.testtrack.data.InstallInvite
 import com.eazyverse.testtrack.data.OldDriveGrant
 import com.eazyverse.testtrack.data.PushRepo
 import com.eazyverse.testtrack.data.Session
+import com.eazyverse.testtrack.data.SetupCheck
 import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.data.UpdateTier
 import com.eazyverse.testtrack.data.VisitPictures
@@ -188,6 +189,7 @@ class MainActivity : ComponentActivity() {
                             if (!Session.signedIn && wasSignedIn) {
                                 FeedbackWatch.cancel(this@MainActivity)
                                 HoldCheck.cancelAll(this@MainActivity)
+                                SetupCheck.cancelAll(this@MainActivity)
                             }
                             wasSignedIn = Session.signedIn
                         }

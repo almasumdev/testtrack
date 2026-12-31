@@ -39,6 +39,11 @@ object Routes {
 
     fun crewChat(id: String) = "crew/${Uri.encode(id)}/chat"
 
+    /** A volunteer spot being set up: its group, its apps, and how it ended. */
+    const val VOLUNTEER_SETUP = "volunteer-setup/{id}"
+
+    fun volunteerSetup(id: String) = "volunteer-setup/${Uri.encode(id)}"
+
     /** Where Settings was up to 2.8.2. Never opened; see [oldSettingsRoute]. */
     const val OLD_SETTINGS = "settings"
 

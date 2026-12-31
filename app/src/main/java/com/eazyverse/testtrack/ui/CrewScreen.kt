@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -48,7 +49,9 @@ import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.viewmodel.FeedbackUpload
 import com.eazyverse.testtrack.viewmodel.PrivateState
 import com.eazyverse.testtrack.viewmodel.PrivateTestsViewModel
+import com.eazyverse.testtrack.viewmodel.VolunteerSetupViewModel
 import com.eazyverse.testtrack.viewmodel.VolunteerViewModel
+import com.eazyverse.testtrack.viewmodel.phoneCopy
 import java.util.UUID
 
 /**
@@ -76,10 +79,13 @@ fun CrewScreen(
     onAddApp: () -> Unit = {},
     /** Circle, where reviews earn the tix a seat costs. */
     onOpenCircle: () -> Unit = {},
+    /** A volunteer spot being set up, on its own page. */
+    onOpenSetup: (String) -> Unit = {},
     /** A private test's own page, from its tile on the Run tab. */
     onOpenPrivate: (String) -> Unit = {},
     vm: CrewViewModel = viewModel(),
     privates: PrivateTestsViewModel = viewModel(),
+    setups: VolunteerSetupViewModel = viewModel(),
 ) {
     val context = LocalContext.current
     val dialogs = rememberCrewDialogs()
@@ -100,7 +106,7 @@ fun CrewScreen(
     LaunchedEffect(Unit) { ChatSignals.news.collect { vm.load(context) } }
     CrewLifecycle(vm)
     val actions = crewActions(vm, dialogs, onSignIn, onAddToCrew)
-    val volunteers = rememberVolunteerSection(vm, onSignIn, onOpenCrew)
+    val volunteers = rememberVolunteerSection(vm, setups, onSignIn, onOpenCrew, onOpenSetup)
     // The asks made of the reader, read as each crew load starts rather than after it: a private.changed event is one.
     LaunchedEffect(vm.starts.count, vm.signedOut) { if (vm.starts.count > 0 && !vm.signedOut) privates.loadMine() }
     val privateRun = rememberPrivateRun(vm, privates, onOpenPrivate)
@@ -174,7 +180,7 @@ fun CrewScreen(
         }
     }
     CrewDialogsHost(vm, dialogs)
-    VolunteerJoinHost(vm, viewModel(), onOpenCrew)
+    VolunteerJoinHost(vm, viewModel(), setups, onOpenCrew, onOpenSetup)
     PrivateInviteHost(privates)
 }
 
@@ -218,11 +224,23 @@ private fun PrivateInviteHost(privates: PrivateTestsViewModel) {
 @Composable
 private fun rememberVolunteerSection(
     vm: CrewViewModel,
+    setups: VolunteerSetupViewModel,
     onSignIn: () -> Unit,
     onOpenCrew: (String) -> Unit,
+    onOpenSetup: (String) -> Unit,
     volunteers: VolunteerViewModel = viewModel(),
 ): VolunteerSection {
     val membership = rememberMembership()
+    val context = LocalContext.current
+    // An open setup on the list: its apps and this phone are looked at, so one finished in Play is
+    // confirmed from here too.
+    val setup = volunteers.setup.takeUnless { vm.signedOut }
+    if (setup != null) {
+        key(setup.id) { WhileShown(onShow = { setups.peek(context, setup.id) }, onHide = {}) }
+        WatchInstalls { setups.look(context) }
+    }
+    val over = setup != null && setups.setup?.let { it.id == setup.id && !it.open } == true
+    LaunchedEffect(over) { if (over) vm.load(context) }
     // Each time the Open tab comes on screen, and each time the app is back in front of it.
     if (vm.tab == CrewPhase.OPEN) WhileShown(onShow = volunteers::load, onHide = {})
     // And as a crew load starts, not after it ends.
@@ -243,10 +261,17 @@ private fun rememberVolunteerSection(
             when {
                 vm.signedOut -> onSignIn()
                 blocked != null -> Snacks.error(blocked)
+                // Joining the group is part of a setup, so its sheet comes first.
+                spot.bySetup -> volunteers.pick(spot)
                 else -> membership.require(spot.testerGroups) { volunteers.pick(spot) }
             }
         },
         onOpen = { onOpenCrew(it.crewId) },
+        // Over by the setup's own newer answer: gone from here while the list is read again.
+        setup = setup.takeUnless { over },
+        setupView = setups.view { pkg -> phoneCopy(context, pkg) },
+        onContinue = onOpenSetup,
+        waitUntil = volunteers.waitUntil,
     )
 }
 
