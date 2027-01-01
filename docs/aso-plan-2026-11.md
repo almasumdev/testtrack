@@ -336,6 +336,13 @@ The full description stays the same everywhere this round.
 - Left alone as comparison: en-US, pt-BR, fr-FR, ru-RU, es-419, bn-BD.
 - Next: rank checks 12-29, 01-05, 01-12; checkpoint 3 on 01-19. The app itself is being translated (docs/plans/i18n-plan.md); change the "app is in English" line per language only when that language is public.
 
+### 2027-01-02 (the 12-29 rank check, run late)
+- `aso rank`: 69 of the 493 phrases tracked on 12-25 are ranked (72 then). US "12 testers 14 days" #19 (was #14), GB #19 (was #14), BD #19 (was #18).
+- Local: "12 مختبر" #1 in SA and EG, "test takası" #2 in TR, three "test chéo" phrases #3 in VN, "12 testeurs 14 jours" #7 in FR (was #11).
+- Stats to 12-28: 333 installs, 222 uninstalls, 214 active devices, 12 ratings (5.0), conversion 40.9% since 08-24.
+- Ready, not sent: full descriptions of 11 languages no longer say the app is in English. They go out with the production release that has those languages.
+- Decision: no title change before checkpoint 3 on 01-19. Then: screenshots of the new screens, and an exchange phrase for the en-US title if "12 testers 14 days" is still near #19.
+
 ### Store text to change when the app in five languages is public (not before)
 - ko, vi, ja, ar, tr: drop the line that says the app is in English only; use the app's own button and page names instead of the English ones (crew, Open all, Record).
 - ar (store/listing/ar.md), other fixes to send in the same round:
