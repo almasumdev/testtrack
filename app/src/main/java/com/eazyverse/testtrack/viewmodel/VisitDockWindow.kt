@@ -14,6 +14,8 @@ import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
 import android.view.animation.DecelerateInterpolator
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -30,10 +32,12 @@ import com.eazyverse.testtrack.domain.dockCorner
 import com.eazyverse.testtrack.domain.stickTo
 import com.eazyverse.testtrack.ui.DOCK_MORPH_MS
 import com.eazyverse.testtrack.ui.DockCardGap
+import com.eazyverse.testtrack.ui.DockClock
 import com.eazyverse.testtrack.ui.DockPhase
 import com.eazyverse.testtrack.ui.DockShadowRoom
 import com.eazyverse.testtrack.ui.DockSizes
 import com.eazyverse.testtrack.ui.DockUi
+import com.eazyverse.testtrack.ui.LocalDockClock
 import com.eazyverse.testtrack.ui.VisitDockContent
 import com.eazyverse.testtrack.ui.signInParts
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
@@ -83,6 +87,17 @@ class VisitDockWindow(
     private var ui by mutableStateOf<DockUi?>(null)
     private var spot by mutableStateOf(RoundStore.spot(context))
     private var open by mutableStateOf(false)
+
+    /**
+     * The time the ring and its seconds are drawn by, and the tick that moves it on each second
+     * without a frame. A tick that finds the ring not drawn asks the window to draw, as a move does.
+     */
+    private val clock = DockClock()
+    private val ticker =
+        DockTicker(clock) {
+            view?.redraw()
+            update()
+        }
 
     @SuppressLint("RtlHardcoded")
     private val params =
@@ -157,6 +172,7 @@ class VisitDockWindow(
                 held = held,
                 takesPicture = takesPicture,
             )
+        ticker.state(ui)
     }
 
     /** The transparent room round the card for its shadow, in pixels. */
@@ -181,37 +197,11 @@ class VisitDockWindow(
         val compose =
             ComposeView(host).apply {
                 setContent {
-                    TestTrackTheme {
-                        ui?.let { shown ->
-                            VisitDockContent(
-                                ui =
-                                    dockAnchor(spot).let { (ax, ay) ->
-                                        shown.copy(upright = spot.edge.upright, open = open, anchorX = ax, anchorY = ay)
-                                    },
-                                onToggleOpen = ::toggle,
-                                onPlayPause = onPlayPause,
-                                onCancelRun = onCancelRun,
-                                onCopy = ::copy,
-                                onFill = ::fill,
-                                onSizes = ::measured,
-                                onSettled = ::settle,
-                                onDrag = { delta ->
-                                    // Not while the card is changing size: it is held still till it is done.
-                                    if (morphing) return@VisitDockContent
-                                    dragging = true
-                                    animator?.cancel()
-                                    params.x += delta.x.toInt()
-                                    params.y += delta.y.toInt()
-                                    update()
-                                },
-                                onDragEnd = ::stick,
-                            )
-                        }
-                    }
+                    CompositionLocalProvider(LocalDockClock provides clock) { TestTrackTheme { Card() } }
                 }
             }
         val frame =
-            DockFrame(host, ::onScreenChanged).apply {
+            DockFrame(host, ::onScreenChanged, ticker::lit).apply {
                 setViewTreeLifecycleOwner(lifecycle)
                 setViewTreeSavedStateRegistryOwner(lifecycle)
                 addView(compose)
@@ -233,9 +223,40 @@ class VisitDockWindow(
             lifecycle.stop()
             owner = null
         }
+        ticker.up(view != null)
+    }
+
+    @Composable
+    private fun Card() {
+        ui?.let { shown ->
+            VisitDockContent(
+                ui =
+                    dockAnchor(spot).let { (ax, ay) ->
+                        shown.copy(upright = spot.edge.upright, open = open, anchorX = ax, anchorY = ay)
+                    },
+                onToggleOpen = ::toggle,
+                onPlayPause = onPlayPause,
+                onCancelRun = onCancelRun,
+                onCopy = ::copy,
+                onFill = ::fill,
+                onSizes = ::measured,
+                onSettled = ::settle,
+                onDrag = { delta ->
+                    // Not while the card is changing size: it is held still till it is done.
+                    if (morphing) return@VisitDockContent
+                    dragging = true
+                    animator?.cancel()
+                    params.x += delta.x.toInt()
+                    params.y += delta.y.toInt()
+                    update()
+                },
+                onDragEnd = ::stick,
+            )
+        }
     }
 
     fun hide() {
+        ticker.up(false)
         animator?.cancel()
         view?.removeCallbacks(settleFallback)
         view?.let { runCatching { windows.removeView(it) } }
@@ -264,6 +285,7 @@ class VisitDockWindow(
      */
     private fun onScreenChanged() {
         val v = view ?: return
+        ticker.sync()
         animator?.cancel()
         if (dragging) {
             // Under a finger: stay in the drag, but on the new screen. It sticks when let go.
@@ -289,6 +311,7 @@ class VisitDockWindow(
         val v = view ?: return
         if (!dragging) return
         dragging = false
+        ticker.sync()
         val screen = screen()
         spot = stickTo(params.x + v.width / 2f, params.y + v.height / 2f, screen)
         RoundStore.keepSpot(context, spot)
@@ -304,6 +327,7 @@ class VisitDockWindow(
 
     /** A tap on the control: open it, or close it. */
     private fun toggle() {
+        ticker.sync()
         beginMorph()
         open = !open
     }

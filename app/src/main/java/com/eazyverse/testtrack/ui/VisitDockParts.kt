@@ -27,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -97,6 +96,10 @@ internal fun signInSpare(upright: Boolean): Dp = if (upright) 0.dp else (DockTou
  * moves smoothly between the control's once-a-second pushes. The clock is read only in the draw
  * lambda, so a frame redraws the arc and nothing else. Without a start point it fills by the whole
  * second, as it always did.
+ *
+ * The frames only make it smooth. The time itself is the window's [DockClock], which its own tick
+ * also moves on each second, and the number is never more than the pushed second: with no frames
+ * at all the ring and the number still step on time.
  */
 @Composable
 internal fun Ring(
@@ -109,25 +112,18 @@ internal fun Ring(
     val total = ui.totalSeconds.coerceAtLeast(1)
     val totalMs = total * 1000L
     val smooth = ui.clockAt != 0L
-    val now = remember { mutableLongStateOf(SystemClock.elapsedRealtime()) }
-    LaunchedEffect(ui.running, ui.clockAt, ui.clockMs) {
+    val clock = LocalDockClock.current ?: remember { DockClock() }
+    LaunchedEffect(clock, ui.running, ui.clockAt, ui.clockMs) {
         if (!smooth) return@LaunchedEffect
-        now.longValue = SystemClock.elapsedRealtime()
+        clock.set(SystemClock.elapsedRealtime())
         if (!ui.running) return@LaunchedEffect
-        while (ui.clockMs + (now.longValue - ui.clockAt) < totalMs) {
-            withFrameMillis { now.longValue = SystemClock.elapsedRealtime() }
+        while (ui.clockMsAt(clock.now) < totalMs) {
+            withFrameMillis { clock.frame(SystemClock.elapsedRealtime()) }
         }
     }
     // Recomposes the text only when the whole second changes.
-    val seconds by remember(ui.running, ui.clockAt, ui.clockMs, ui.secondsLeft, totalMs) {
-        derivedStateOf {
-            if (smooth && ui.running) {
-                val ms = ui.clockMs + (now.longValue - ui.clockAt).coerceAtLeast(0L)
-                ((totalMs - ms + 999) / 1000).toInt().coerceIn(0, total)
-            } else {
-                ui.secondsLeft
-            }
-        }
+    val seconds by remember(clock, ui.running, ui.clockAt, ui.clockMs, ui.secondsLeft, totalMs) {
+        derivedStateOf { ui.secondsAt(clock.now) }
     }
     Box(Modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(size)) {
@@ -135,8 +131,9 @@ internal fun Ring(
                 when {
                     ui.counted -> 1f
                     smooth -> {
-                        val run = if (ui.running) (now.longValue - ui.clockAt).coerceAtLeast(0L) else 0L
-                        ((ui.clockMs + run) / totalMs.toFloat()).coerceIn(0f, 1f)
+                        val at = clock.now
+                        clock.drew(at)
+                        (ui.clockMsAt(at) / totalMs.toFloat()).coerceIn(0f, 1f)
                     }
                     else -> (total - ui.secondsLeft).coerceIn(0, total) / total.toFloat()
                 }
