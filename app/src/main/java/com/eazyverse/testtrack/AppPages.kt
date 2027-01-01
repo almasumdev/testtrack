@@ -186,8 +186,8 @@ private fun PagesGraph(
                     crews = viewModel(home),
                     volunteers = viewModel(home),
                     onBack = { if (nav.currentBackStackEntry == entry) nav.popBackStack() },
-                    onOpenCrew = { nav.swap(Routes.crew(it)) },
-                    onOpenSetup = { nav.swap(Routes.volunteerSetup(it)) },
+                    onOpenCrew = { nav.swapFrom(entry, Routes.crew(it)) },
+                    onOpenSetup = { nav.swapFrom(entry, Routes.volunteerSetup(it)) },
                 )
             }
         }

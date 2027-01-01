@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack
 
 import android.net.Uri
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 
 object Routes {
@@ -103,4 +104,15 @@ internal fun NavHostController.push(route: String) {
 internal fun NavHostController.swap(route: String) {
     popBackStack()
     push(route)
+}
+
+/**
+ * [swap] for an answer that took its time: only while [page] is still the one showing. Once the
+ * reader has left it, whatever they went to stays.
+ */
+internal fun NavHostController.swapFrom(
+    page: NavBackStackEntry,
+    route: String,
+) {
+    if (currentBackStackEntry == page) swap(route)
 }

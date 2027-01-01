@@ -185,7 +185,8 @@ private fun ShowSpot(
             inView = crewId
         }
         if (inView != crewId) {
-            list.animateScrollToItem(head)
+            // With only the reader's own spots there is no such heading to go to.
+            if (offered.isNotEmpty() || volunteers?.hasMine != true) list.animateScrollToItem(head)
             val rows = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == head + 1 }
             // The rows are of one height, so the crew's place among them says how far down it is.
             if (at > 0 && rows != null) list.animateScrollBy(rows.size.toFloat() * at / offered.size)

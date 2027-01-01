@@ -119,7 +119,10 @@ internal object VolunteerSetupSamples {
     val testersCrew =
         Apps.running.copy(
             settingUp = 1,
-            volunteers = listOf(CrewMember("v1", "Sam Taylor", "", day = 6, owedToday = 14, volunteer = true, firstNight = 6)),
+            volunteers =
+                listOf(
+                    CrewMember("v1", "Sam Taylor", "", day = 6, owedToday = 14, volunteer = true, firstNight = 6, firstOptional = false),
+                ),
         )
 
     private fun nights(

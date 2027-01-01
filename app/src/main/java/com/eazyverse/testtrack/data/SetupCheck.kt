@@ -36,7 +36,7 @@ suspend fun setupInstalls(
  * Looking at a volunteer setup with TestTrack closed.
  *
  * Somebody who starts the last install in Play may never come back to TestTrack before the time is
- * up, so a few one-off looks are queued when the setup starts. Each says what is on the phone; once
+ * up, so a few one-off looks are queued once the setup is known here. Each says what is on the phone; once
  * everything is in, the server confirms the volunteer and tells them itself.
  */
 class SetupCheck(
@@ -75,18 +75,25 @@ class SetupCheck(
         private const val KEY_SETUP = "setup"
         private const val KEY_ACCOUNT = "account"
 
-        /** Minutes after the start; the last two sit just before the end and just after it. */
-        internal fun looks(minutes: Long): List<Long> =
-            (listOf(10L, 25L, 60L, 120L, 240L).filter { it < minutes - 15 } + (minutes - 10) + (minutes + 10)).filter { it > 0 }
+        /**
+         * The looks at a setup with [minutes] left, by name, and in how many minutes each is: the last two
+         * sit just before the end and just after it. A name stays the same however much time is left, so
+         * the same look is never queued twice.
+         */
+        internal fun looks(minutes: Long): Map<String, Long> =
+            (
+                listOf(10L, 25L, 60L, 120L, 240L).filter { it < minutes - 15 }.associateBy { "$it" } +
+                    mapOf("before" to minutes - 10, "after" to minutes + 10)
+            ).filterValues { it > 0 }
 
-        /** [setup] has just started: its looks, spread over the time it has. */
+        /** [setup] is open on this phone: its looks, spread over the time it has. The ones still due stay as they are. */
         fun schedule(
             context: Context,
             setup: ApiVolunteerSetup,
         ) {
             val account = Session.emailOn(context) ?: return
             val work = WorkManager.getInstance(context)
-            looks(TimeUnit.MILLISECONDS.toMinutes(setup.remainingMs)).forEach { minutes ->
+            looks(TimeUnit.MILLISECONDS.toMinutes(setup.remainingMs)).forEach { (name, minutes) ->
                 val look =
                     OneTimeWorkRequestBuilder<SetupCheck>()
                         .setInitialDelay(minutes, TimeUnit.MINUTES)
@@ -95,7 +102,7 @@ class SetupCheck(
                         .addTag(TAG)
                         .addTag("$TAG:${setup.id}")
                         .build()
-                work.enqueueUniqueWork("$TAG:${setup.id}:$minutes", ExistingWorkPolicy.REPLACE, look)
+                work.enqueueUniqueWork("$TAG:${setup.id}:$name", ExistingWorkPolicy.KEEP, look)
             }
         }
 

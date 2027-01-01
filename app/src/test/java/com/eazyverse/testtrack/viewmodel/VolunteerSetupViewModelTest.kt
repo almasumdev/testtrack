@@ -11,9 +11,7 @@ import com.eazyverse.testtrack.domain.SetupApp
 import com.eazyverse.testtrack.domain.SetupState
 import com.eazyverse.testtrack.domain.SetupStep
 import com.eazyverse.testtrack.net.ApiError
-import com.eazyverse.testtrack.net.ApiSetupApp
-import com.eazyverse.testtrack.net.ApiVolunteerSetup
-import com.eazyverse.testtrack.net.SetupInstallIn
+import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -26,12 +24,12 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.io.IOException
 
-/** What a volunteer setup does between the phone and the server, with both played by [FakePort]. */
+/** What a volunteer setup does between the phone and the server, with both played by [FakeSetupPort]. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class VolunteerSetupViewModelTest {
     private val context: Context = ApplicationProvider.getApplicationContext()
-    private val port = FakePort()
+    private val port = FakeSetupPort()
     private val saved = SavedStateHandle()
     private val vm = VolunteerSetupViewModel(saved, port)
 
@@ -155,12 +153,12 @@ class VolunteerSetupViewModelTest {
     @Test fun anUnknownSetupIsGoneAndAFailedReadIsNot() {
         port.readFail = ApiError(404, "not_found", "")
         opened()
-        assertTrue(vm.gone)
+        assertEquals("s", vm.goneId)
         port.readFail = IOException()
         vm.open(context, "s")
         idle()
         assertTrue(vm.failed)
-        assertFalse(vm.gone)
+        assertNull(vm.goneId)
     }
 
     @Test fun givingItBackEndsIt() {
@@ -172,82 +170,111 @@ class VolunteerSetupViewModelTest {
         assertEquals(SetupState.GIVEN_BACK, vm.setup?.state)
     }
 
+    @Test fun theFourthReportEndsItAndNothingIsAskedAfterIt() {
+        opened()
+        port.reported = "unfit"
+        var done = 0
+        vm.report(context, app("a"), "no_page", "") { done++ }
+        idle()
+        assertEquals(SetupState.UNFIT, vm.setup?.state)
+        assertEquals(1, done)
+        assertEquals(listOf("s"), port.ended)
+        assertEquals(1, port.checks.size)
+        assertFalse(vm.reporting)
+    }
+
+    @Test fun aReportOfAnAppThatHasLeftClosesItsSheetAndLooksAgain() {
+        opened()
+        port.reportFail = ApiError(409, "conflict", "", mapOf("reason" to "app_gone"))
+        var done = 0
+        vm.report(context, app("a"), "no_page", "") { done++ }
+        idle()
+        assertEquals(1, done)
+        assertEquals(SetupState.OPEN, vm.setup?.state)
+        assertEquals(2, port.checks.size)
+    }
+
+    @Test fun aLookAnsweredLateChangesNothingAfterANewerAnswer() {
+        opened()
+        port.hold = CompletableDeferred()
+        vm.look(context)
+        idle()
+        vm.giveBack(context) {}
+        idle()
+        assertEquals(SetupState.GIVEN_BACK, vm.setup?.state)
+        port.hold?.complete(Unit)
+        idle()
+        assertEquals("the open answer came late", SetupState.GIVEN_BACK, vm.setup?.state)
+        assertFalse(vm.checking)
+    }
+
+    @Test fun aLookRefusedLateDoesNotTakeTheSetupBackToTheOtherPhone() {
+        opened()
+        val held = CompletableDeferred<Unit>()
+        port.hold = held
+        vm.look(context)
+        idle()
+        port.hold = null
+        vm.start(context, "c", "Crew 65") {}
+        idle()
+        port.fail = ApiError(409, "conflict", "", mapOf("reason" to "other_phone"))
+        held.complete(Unit)
+        idle()
+        assertFalse(vm.otherPhone)
+    }
+
+    @Test fun aSetupFoundOpenIsWatchedOnceAndAStartAlways() {
+        opened()
+        vm.look(context)
+        idle()
+        assertEquals("a start whose answer was lost is found like this", listOf("s"), port.watched)
+        vm.start(context, "c", "Crew 65") {}
+        idle()
+        assertEquals(listOf("s", "s"), port.watched)
+    }
+
+    @Test fun oneTheServerNoLongerHasIsNotLeftOpen() {
+        opened()
+        port.fail = ApiError(404, "not_found", "")
+        vm.look(context)
+        idle()
+        assertNull(vm.setup)
+        assertEquals("s", vm.goneId)
+        assertEquals(listOf("s"), port.ended)
+        port.fail = null
+        vm.open(context, "s")
+        idle()
+        port.readFail = ApiError(404, "not_found", "")
+        vm.reread(context)
+        idle()
+        assertNull(vm.setup)
+        assertEquals("s", vm.goneId)
+    }
+
+    @Test fun aRefusalIsSaidOnlyForALookThePersonAskedFor() {
+        opened()
+        Snacks.clear()
+        port.fail = ApiError(429, "rate_limited", "Too many tries")
+        vm.look(context)
+        idle()
+        assertNull(snack())
+        vm.look(context, asked = true)
+        idle()
+        assertEquals("Too many tries", snack())
+    }
+
+    @Test fun anotherPhonesSetupIsReadAgainWhenItsPageOpens() {
+        port.fail = ApiError(409, "conflict", "", mapOf("reason" to "other_phone"))
+        opened()
+        port.state = "expired"
+        vm.open(context, "s")
+        idle()
+        assertEquals(SetupState.EXPIRED, vm.setup?.state)
+    }
+
     private fun app(seat: String) = SetupApp(seat, seat, "pkg.$seat")
 
     private fun rows() = vm.view { PhoneCopy.NONE }!!.rows
 
-    /** A server with one setup of two apps, and the phone it is set up on. */
-    private class FakePort : SetupPort {
-        var id = "s"
-        var here = emptyList<String>()
-        var fail: Exception? = null
-        var readFail: Exception? = null
-        var hold: CompletableDeferred<Unit>? = null
-        val checks = mutableListOf<List<String>>()
-        val starts = mutableListOf<String>()
-        val ended = mutableListOf<String>()
-
-        private fun answer(
-            state: String = "open",
-            installed: List<String> = emptyList(),
-        ) = ApiVolunteerSetup(
-            id,
-            "c",
-            crewName = "Crew 65",
-            state = state,
-            apps = listOf("a", "b").map { ApiSetupApp(it, it, "pkg.$it", installed = it in installed) },
-        )
-
-        override fun phoneId(context: Context) = "phone"
-
-        override suspend fun start(
-            context: Context,
-            crewId: String,
-            phoneId: String,
-        ): ApiVolunteerSetup {
-            fail?.let { throw it }
-            starts += crewId
-            return answer()
-        }
-
-        override suspend fun current() = answer()
-
-        override suspend fun read(id: String): ApiVolunteerSetup {
-            readFail?.let { throw it }
-            return answer()
-        }
-
-        override suspend fun installs(
-            context: Context,
-            apps: List<SetupApp>,
-        ) = here.map { SetupInstallIn(it, "com.android.vending") }
-
-        override suspend fun check(
-            id: String,
-            phoneId: String,
-            installs: List<SetupInstallIn>,
-        ): ApiVolunteerSetup {
-            checks += installs.map { it.seatId }
-            hold?.await()
-            fail?.let { throw it }
-            return answer(if (installs.size == 2) "joined" else "open", installs.map { it.seatId })
-        }
-
-        override suspend fun cantInstall(
-            id: String,
-            phoneId: String,
-            seatId: String,
-            reason: String,
-            note: String,
-        ) = answer()
-
-        override suspend fun giveBack(id: String) = answer("given_back")
-
-        override fun over(
-            context: Context,
-            id: String,
-        ) {
-            ended += id
-        }
-    }
+    private fun snack() = Snacks.showing?.text
 }

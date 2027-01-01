@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -79,7 +80,8 @@ fun VolunteerSetupPage(
     key(setup?.crewId) { CrewLifecycle(crews, setup?.crewId) }
 
     // Over: the crew is on Run now, or its spot is somebody else's, so both lists are read again.
-    val over = setup != null && !setup.open
+    val gone = vm.goneId == id
+    val over = gone || (setup != null && !setup.open)
     LaunchedEffect(over) {
         if (over) {
             crews.load(context)
@@ -131,7 +133,7 @@ fun VolunteerSetupPage(
     VolunteerSetupBody(
         view = view,
         failed = vm.failed,
-        gone = vm.gone,
+        gone = gone,
         starting = vm.starting != null,
         rows = rows,
         actions =
@@ -139,11 +141,17 @@ fun VolunteerSetupPage(
                 onBack = onBack,
                 onRetry = { vm.open(context, id) },
                 onJoinGroup = { setup?.let { membership.startJoin(it.missingGroups.ifEmpty { it.groups }) } },
-                onCheck = { vm.look(context) },
+                onCheck = { vm.look(context, asked = true) },
                 onContinueHere = { vm.continueHere(context) },
                 onGiveBack = { givingBack = true },
                 onOpenCrew = onOpenCrew,
-                onAgain = { over -> vm.start(context, over.crewId, over.crewName, onOpenSetup) },
+                onAgain = { over ->
+                    vm.start(context, over.crewId, over.crewName) { fresh ->
+                        // For the card on the Open tab, which is where they are if they did not wait for this.
+                        volunteers.load()
+                        onOpenSetup(fresh)
+                    }
+                },
                 onOtherCrews = otherCrews,
             ),
         uninstall = SetupUninstall(crews.uninstall.state, rememberUninstallActions(crews, setup?.crewId.orEmpty())),
@@ -271,6 +279,8 @@ internal fun VolunteerSetupBody(
     val now = clock()
     val crew = setup?.let { crewShown(it.crewName) }.orEmpty()
     var clearing by rememberSaveable { mutableStateOf(false) }
+    // The same way back as the bar's: to how it ended, not off the page.
+    BackHandler(clearing) { clearing = false }
     val ending = setup?.takeIf { !it.open && it.state != SetupState.JOINED }?.let { setupEnding(it, now) }
     val here = view?.let { v -> setup?.apps?.filter { (v.phone[it.packageName] ?: PhoneCopy.NONE) != PhoneCopy.NONE } }.orEmpty()
     Scaffold(

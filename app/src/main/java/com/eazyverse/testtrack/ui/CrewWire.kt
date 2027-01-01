@@ -234,6 +234,7 @@ fun ApiVolunteerRow.toMember() =
         outAt = outAt.orEmpty(),
         volunteer = true,
         firstNight = firstNight,
+        firstOptional = firstOptional,
     )
 
 /**

@@ -244,7 +244,8 @@ private fun rememberVolunteerSection(
         key(setup.id) { WhileShown(onShow = { setups.peek(context, setup.id) }, onHide = {}) }
         WatchInstalls { setups.look(context) }
     }
-    val over = setup != null && setups.setup?.let { it.id == setup.id && !it.open } == true
+    val over =
+        setup != null && (setups.goneId == setup.id || setups.setup?.let { it.id == setup.id && !it.open } == true)
     LaunchedEffect(over) { if (over) vm.load(context) }
     // Each time the Open tab comes on screen, and each time the app is back in front of it.
     if (vm.tab == CrewPhase.OPEN) WhileShown(onShow = volunteers::load, onHide = {})

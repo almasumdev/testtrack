@@ -60,6 +60,8 @@ data class ApiVolunteerRow(
     @SerialName("done_today") val doneToday: Int = 0,
     @SerialName("owed_today") val owedToday: Int = 0,
     @SerialName("night_done") val nightDone: Boolean = false,
+    /** Said only by a server with the first-day rule, on a first night that is the day they joined: whether it is optional. */
+    @SerialName("first_optional") val firstOptional: Boolean? = null,
     @SerialName("out_at") val outAt: String? = null,
     @SerialName("opened_mine_today") val openedMineToday: Boolean = false,
     @SerialName("opened_mine_at") val openedMineAt: String? = null,

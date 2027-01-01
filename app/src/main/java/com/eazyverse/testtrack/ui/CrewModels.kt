@@ -265,6 +265,8 @@ data class CrewMember(
     val volunteer: Boolean = false,
     /** Their first night in the run: 1 for a member unless put in part-way, later for a volunteer. */
     val firstNight: Int = 1,
+    /** A volunteer whose first night is the day they joined: whether it is theirs to skip. Null when it is not, or unsaid. */
+    val firstOptional: Boolean? = null,
 )
 
 /**

@@ -172,6 +172,8 @@ internal fun VolunteerJoinHost(
     if (spot == null) return
     if (spot.bySetup) {
         val membership = rememberMembership()
+        // A list read while the start is on its way has the spot as being set up already: the answer closes the sheet.
+        val starting = setups.starting == spot.crewId
         VolunteerDealSheet(
             spot,
             needsGroup = spot.testerGroups.any { !membership.isOn(it) },
@@ -183,7 +185,7 @@ internal fun VolunteerJoinHost(
                 }
             },
             onDismiss = { volunteers.pick(null) },
-            leaving = volunteers.pickGone || setups.refusal != null,
+            leaving = setups.refusal != null || (volunteers.pickGone && !starting),
         )
         return
     }

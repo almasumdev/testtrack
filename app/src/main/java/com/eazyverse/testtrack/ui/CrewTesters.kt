@@ -284,7 +284,6 @@ private fun lineOf(
     val tonight = tester.nights.firstOrNull { it.day == day }
     val yesterday = squares.getOrNull(day - 2)
     return when {
-        tester.volunteer && day == tester.firstNight - 1 -> tr(R.string.vset_starts_tomorrow) to Tone.QUIET
         day < tester.firstNight -> tr(R.string.cpage_not_joined) to Tone.QUIET
         tester.excused || day in tester.reportedDays -> tr(R.string.cpage_line_reported) to Tone.QUIET
         tonight != null && tonight.counts && tonight.byHand -> {
@@ -302,9 +301,9 @@ private fun lineOf(
         yesterday == Square.WAITING_LONG -> tr(R.string.cpage_line_waiting_long) to Tone.BAD
         member?.missedYesterday == true || yesterday == Square.MISSED -> tr(R.string.cpage_line_missed_yesterday) to Tone.WARN
         squares.getOrNull(day - 1) == Square.NOT_OWED -> tr(R.string.cpage_line_not_owed) to Tone.QUIET
-        // A volunteer's first night, nothing opened yet. Nothing owed on it means it is optional.
-        tester.volunteer && day == tester.firstNight && member?.doneToday == 0 ->
-            tr(if (member.owedToday > 0) R.string.vset_starts_tonight else R.string.vset_starts_tomorrow) to Tone.QUIET
+        // A volunteer's first night, nothing opened yet, and the server says whether it is optional.
+        tester.volunteer && day == tester.firstNight && member?.firstOptional != null && member.doneToday == 0 ->
+            tr(if (member.firstOptional) R.string.vset_starts_tomorrow else R.string.vset_starts_tonight) to Tone.QUIET
         else -> tr(R.string.cpage_line_not_yet) to Tone.QUIET
     }
 }

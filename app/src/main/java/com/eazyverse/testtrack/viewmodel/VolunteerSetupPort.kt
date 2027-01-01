@@ -100,6 +100,12 @@ internal interface SetupPort {
 
     suspend fun giveBack(id: String): ApiVolunteerSetup
 
+    /** [setup] is open here: it is looked at in the background too, where that is not arranged already. */
+    fun watch(
+        context: Context,
+        setup: ApiVolunteerSetup,
+    )
+
     /** The setup is over: nothing looks for it in the background any more. */
     fun over(
         context: Context,
@@ -114,11 +120,7 @@ internal object LiveSetupPort : SetupPort {
         context: Context,
         crewId: String,
         phoneId: String,
-    ): ApiVolunteerSetup =
-        Api.startVolunteerSetup(VolunteerIn(crewId, phoneId, TimeZone.getDefault().id)).also {
-            SetupCheck.schedule(context, it)
-            learn(it)
-        }
+    ): ApiVolunteerSetup = Api.startVolunteerSetup(VolunteerIn(crewId, phoneId, TimeZone.getDefault().id)).also(::learn)
 
     override suspend fun current(): ApiVolunteerSetup? = Api.currentVolunteerSetup()?.also(::learn)
 
@@ -144,6 +146,11 @@ internal object LiveSetupPort : SetupPort {
     ): ApiVolunteerSetup = Api.cantInstallInSetup(id, CantInstallIn(phoneId, seatId, reason, note))
 
     override suspend fun giveBack(id: String): ApiVolunteerSetup = Api.giveBackVolunteerSetup(id)
+
+    override fun watch(
+        context: Context,
+        setup: ApiVolunteerSetup,
+    ) = SetupCheck.schedule(context, setup)
 
     override fun over(
         context: Context,

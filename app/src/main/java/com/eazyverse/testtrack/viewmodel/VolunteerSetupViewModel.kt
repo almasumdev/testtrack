@@ -54,8 +54,8 @@ class VolunteerSetupViewModel internal constructor(
     var setup by mutableStateOf<VolunteerSetup?>(null)
         private set
 
-    /** The server knows no such setup of this account. */
-    var gone by mutableStateOf(false)
+    /** The setup the server says this account does not have, or no longer; null while there is none. */
+    var goneId by mutableStateOf<String?>(null)
         private set
 
     /** The first read of the page's setup failed, with nothing to show meanwhile. */
@@ -83,6 +83,9 @@ class VolunteerSetupViewModel internal constructor(
         private set
 
     private var tried by mutableStateOf(saved.get<ArrayList<String>>(SAVED_TRIED).orEmpty().toSet())
+
+    /** The person asked for a look that is on its way, so a refusal of it is said. The page's own looks stay quiet. */
+    private var tapped = false
 
     private var outFor: String?
         get() = saved[SAVED_OUT_FOR]
@@ -119,14 +122,37 @@ class VolunteerSetupViewModel internal constructor(
     private fun keep(
         context: Context,
         answer: ApiVolunteerSetup,
+        /** It has just been started, here or brought here. */
+        started: Boolean = false,
     ) {
         val fresh = answer.toSetup()
+        // Also one found open that this phone never heard it had started: its answer was lost.
+        val watch = fresh.open && (started || setup?.id != fresh.id)
         // With none here yet, the seats saved before the process ended are this one's: kept.
         if (setup != null && setup?.id != fresh.id) forget()
         setup = fresh
-        gone = false
+        goneId = null
         failed = false
-        if (!fresh.open) port.over(context, fresh.id)
+        if (!fresh.open) {
+            port.over(context, fresh.id)
+        } else if (watch) {
+            port.watch(context, answer)
+        }
+    }
+
+    /** The server has no setup [id] for this account: nothing of it may go on showing as open. */
+    private fun lost(
+        context: Context,
+        id: String,
+    ) {
+        if (setup?.id == id) {
+            setup = null
+            keepTried(emptySet())
+            outFor = null
+            backFrom = null
+        }
+        goneId = id
+        port.over(context, id)
     }
 
     private fun forget() {
@@ -136,6 +162,7 @@ class VolunteerSetupViewModel internal constructor(
         offline = false
         otherPhone = false
         again = false
+        tapped = false
         answers = 0
         groupTried = false
         setup = null
@@ -154,13 +181,17 @@ class VolunteerSetupViewModel internal constructor(
         context: Context,
         id: String,
     ) {
-        // Here already: coming on screen looks at the phone by itself, see [returned].
-        if (setup?.id == id) return
-        if (setup != null) forget()
         val app = context.applicationContext
+        if (setup?.id == id) {
+            // Here already: coming on screen looks at the phone by itself, see [returned]. One of another
+            // phone is never looked at, so only reading it again says that it has ended.
+            if (otherPhone) read(app, id) { port.read(id) }
+            return
+        }
+        if (setup != null) forget()
         failed = false
-        gone = false
-        read(app) { port.read(id) }
+        goneId = null
+        read(app, id) { port.read(id) }
     }
 
     /** The Crew tab shows and the list names an open setup [id]: learn its apps and look at the phone. */
@@ -168,18 +199,19 @@ class VolunteerSetupViewModel internal constructor(
         context: Context,
         id: String,
     ) {
-        if (setup?.id == id) look(context) else read(context.applicationContext) { port.current() }
+        if (setup?.id == id) look(context) else read(context.applicationContext, id) { port.current() }
     }
 
     /** The server changed something about it, such as an app added to the crew: read it again. */
     fun reread(context: Context) {
         val now = setup ?: return
         if (!now.open || checking) return
-        read(context.applicationContext, thenLook = false) { port.read(now.id) }
+        read(context.applicationContext, now.id, thenLook = false) { port.read(now.id) }
     }
 
     private fun read(
         context: Context,
+        id: String,
         thenLook: Boolean = true,
         call: suspend () -> ApiVolunteerSetup?,
     ) {
@@ -195,7 +227,7 @@ class VolunteerSetupViewModel internal constructor(
                     throw e
                 } catch (e: ApiError) {
                     if (mine != asks) return@launch
-                    if (e.status == 404) gone = true else failed = true
+                    if (e.status == 404) lost(context, id) else failed = true
                 } catch (_: Exception) {
                     if (mine == asks) failed = true
                 }
@@ -205,11 +237,15 @@ class VolunteerSetupViewModel internal constructor(
 
     /**
      * Say what is on the phone now. The rows count an install at once; the server's answer settles
-     * it, and confirms the volunteer when everything is in.
+     * it, and confirms the volunteer when everything is in. [asked] for a look the person tapped for.
      */
-    fun look(context: Context) {
+    fun look(
+        context: Context,
+        asked: Boolean = false,
+    ) {
         val now = setup ?: return
         if (!now.open || otherPhone) return
+        if (asked) tapped = true
         if (checking) {
             again = true
             return
@@ -227,13 +263,14 @@ class VolunteerSetupViewModel internal constructor(
                     keep(app, answer)
                     offline = false
                     answers++
+                    tapped = false
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ApiError) {
-                if (setup?.id == now.id) refusedLook(e)
+                if (mine == asks && setup?.id == now.id) refusedLook(app, now.id, e)
             } catch (_: Exception) {
-                if (setup?.id == now.id) offline = true
+                if (mine == asks && setup?.id == now.id) offline = true
             } finally {
                 checking = false
                 if (again && setup?.open == true) {
@@ -244,14 +281,20 @@ class VolunteerSetupViewModel internal constructor(
         }
     }
 
-    private fun refusedLook(e: ApiError) {
+    private fun refusedLook(
+        context: Context,
+        id: String,
+        e: ApiError,
+    ) {
         offline = false
+        val say = tapped
+        tapped = false
         when {
             e.details["reason"] == "other_phone" -> otherPhone = true
-            e.status == 404 -> gone = true
+            e.status == 404 -> lost(context, id)
             // The server trips over itself: the count stands, and another look comes by itself.
             e.status >= 500 -> answers++
-            else -> Snacks.error(e.message)
+            say -> Snacks.error(e.message)
         }
     }
 
@@ -299,7 +342,7 @@ class VolunteerSetupViewModel internal constructor(
             try {
                 val answer = port.start(app, crewId, phone)
                 asks++
-                keep(app, answer)
+                keep(app, answer, started = true)
                 // Started on another phone, it goes on here now: nothing it counted there counts here.
                 otherPhone = false
                 offline = false

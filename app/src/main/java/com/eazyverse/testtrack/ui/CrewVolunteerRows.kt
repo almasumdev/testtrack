@@ -95,6 +95,8 @@ class VolunteerSection(
 internal fun LazyListScope.volunteerSpots(section: VolunteerSection) {
     val spots = section.offered
     if (section.signedOut && spots == null) return
+    // Nothing to offer beside the reader's own spots at the top of the tab: "No free spots" would seem to mean those.
+    if (section.hasMine && spots?.isEmpty() == true) return
     val open = spots.orEmpty().count { it.state == SpotState.OPEN }
     item(key = "volunteer-head") {
         Column {
