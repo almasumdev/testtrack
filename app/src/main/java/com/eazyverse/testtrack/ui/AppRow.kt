@@ -131,6 +131,8 @@ internal fun AppRow(
     pkg: String,
     icon: String,
     modifier: Modifier = Modifier,
+    /** Drawn on a neutral tile in place of the icon, for a row in the list that is not an app. */
+    mark: ImageVector? = null,
     /** The one line under the name. It may take two where the name takes one. */
     note: AnnotatedString? = null,
     /** Null is the quiet grey. A tone draws the line in its ink, such as the small amber line. */
@@ -206,19 +208,12 @@ internal fun AppRow(
         listed = framed || bare,
         modifier.fillMaxWidth().then(spoken).then(frame),
     ) {
-        SourcedAppMark(
-            pkg,
-            iconName,
-            icon,
-            live,
-            size = size,
-            ownIcon = ownIcon,
-            modifier =
-                Modifier
-                    .layoutId(RowPart.ICON)
-                    .then(if (iconTag != null) Modifier.testTag(iconTag) else Modifier),
-            dimmed = dimmed,
-        )
+        val iconPart = Modifier.layoutId(RowPart.ICON).then(if (iconTag != null) Modifier.testTag(iconTag) else Modifier)
+        if (mark != null) {
+            RowMarkTile(mark, size, iconPart)
+        } else {
+            SourcedAppMark(pkg, iconName, icon, live, size = size, ownIcon = ownIcon, modifier = iconPart, dimmed = dimmed)
+        }
         Column(Modifier.layoutId(RowPart.WORDS).then(if (textTag != null) Modifier.testTag(textTag) else Modifier)) {
             Text(
                 nameText,

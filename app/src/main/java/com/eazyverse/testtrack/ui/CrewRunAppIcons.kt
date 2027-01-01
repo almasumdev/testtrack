@@ -40,7 +40,7 @@ internal fun CrewRunAppIcons(
 ) {
     val apps = crew.strip
     if (apps.isEmpty()) return
-    val owedIds = remember(crew.apps) { crew.apps.mapTo(HashSet()) { it.id } }
+    val owedIds = remember(crew) { crew.tonight.apps.mapTo(HashSet()) { it.id } }
     val seatsById = remember(crew.seats) { crew.seats.associateBy { it.id } }
     val seatsByPackage = remember(crew.seats) { crew.seats.filter { it.packageName.isNotBlank() }.associateBy { it.packageName } }
     // Apps taken out are drawn but never counted.

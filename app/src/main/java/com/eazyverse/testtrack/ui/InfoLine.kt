@@ -93,6 +93,8 @@ internal fun TintedNote(
     text: AnnotatedString,
     modifier: Modifier = Modifier,
     icon: ImageVector = Lucide.Info,
+    /** The most lines it takes; no limit for our own words, which are never cut. */
+    lines: Int = 2,
 ) {
     val t = Tt.colors
     Row(
@@ -111,7 +113,7 @@ internal fun TintedNote(
             text,
             style = TextStyles.PageLine,
             color = t.text2,
-            maxLines = 2,
+            maxLines = lines,
             overflow = TextOverflow.Ellipsis,
         )
     }

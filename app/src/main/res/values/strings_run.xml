@@ -21,6 +21,7 @@
     <string name="run_action_add_screenshot">Add screenshot</string>
     <!-- Button at the top of a tile: report a problem with the app. At most 12 characters. -->
     <string name="run_action_report">Report</string>
+    <string name="run_action_report_again">Report again</string>
 
     <!-- The status line on an app's tile, beside its button. Keep the short ones under 30 characters. -->
     <!-- The app was taken out of the run. -->
@@ -33,6 +34,8 @@
     <string name="run_tile_reported_tonight">Reported for tonight</string>
     <string name="run_tile_play_required">Play copy required</string>
     <string name="run_tile_not_installed">Not installed</string>
+    <string name="run_tile_reported_before">Not installed, reported before</string>
+    <string name="run_tile_reported_before_why">A report counts for one night. If it still won\'t install, report it again.</string>
     <string name="run_tile_outside_play">This copy was installed outside Google Play. Install the Play copy to count your tests.</string>
     <string name="run_tile_update_required">Update required</string>
     <string name="run_tile_update_available">Update available</string>

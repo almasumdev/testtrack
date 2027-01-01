@@ -405,5 +405,34 @@
     <string name="srv_push_signin_undone_title">Eski Google hesabına dönüldü</string>
     <string name="srv_push_signin_undone_body">Bu telefonda oturumun kapandı. Önceki hesabınla giriş yap.</string>
     <string name="srv_push_staff_signin_title">TestTrack yönetiminden birinin Google hesabı değişti</string>
+
+    <plurals name="srv_push_setup_app_added_title">
+        <item quantity="one">%2$s ekibine %1$d uygulama eklendi</item>
+        <item quantity="other">%2$s ekibine %1$d uygulama eklendi</item>
+    </plurals>
+    <string name="srv_push_setup_app_added_body">Bitirmek için %1$s uygulamasını yükle.</string>
+    <string name="srv_push_setup_apps_added_body">Bitirmek için onları yükle.</string>
+    <string name="srv_push_setup_hour_left_title">%1$s ekibinde 1 saat kaldı</string>
+    <plurals name="srv_push_setup_hour_left_body">
+        <item quantity="one">%1$d uygulama kaldı.</item>
+        <item quantity="other">%1$d uygulama kaldı.</item>
+    </plurals>
+    <string name="srv_push_setup_finish_body">Hazırlığını bitirmek için TestTrack\'i aç.</string>
+    <string name="srv_push_setup_in_title">%1$s ekibindesin</string>
+    <plurals name="srv_push_setup_in_tonight_body">
+        <item quantity="one">Uygulamayı gece yarısından önce aç.</item>
+        <item quantity="other">%1$d uygulamanın hepsini gece yarısından önce aç.</item>
+    </plurals>
+    <string name="srv_push_setup_in_optional_body">Bugün isteğe bağlı. Yarından itibaren her gün sayılır.</string>
+    <string name="srv_push_setup_in_tomorrow_body">Yarından başlayarak her gün hepsini aç.</string>
+    <string name="srv_push_setup_expired_title">%1$s ekibinde süre doldu</string>
+    <string name="srv_push_setup_expired_body">Yer yeniden boş.</string>
+    <string name="srv_push_setup_expired_wait_body">Ne zaman tekrar deneyebileceğini görmek için TestTrack\'i aç.</string>
+    <string name="srv_push_setup_closed_body">Bir uygulama tura geri döndü.</string>
+    <string name="srv_push_setup_ended_title">%1$s ekibi bitti</string>
+    <string name="srv_push_setup_ended_body">Turu sona erdi.</string>
+    <string name="srv_push_setup_over_title">%1$s ekibindeki hazırlığın sona erdi</string>
+    <string name="srv_push_setup_google_body">Google çok uzun süre yanıt vermedi. Bu sana eksi yazılmaz.</string>
+    <string name="srv_push_setup_gap_body">Zamanında kontrol edemedik. Bu sana eksi yazılmaz.</string>
     <string name="srv_push_staff_signin_moved_body">Yönetim, %1$s adlı kişinin giriş yaptığı Google hesabını değiştirdi.</string>
 </resources>

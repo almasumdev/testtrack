@@ -318,4 +318,18 @@
     <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
     <string name="srv_volunteer_end_app_back">An app came back into the run.</string>
     <string name="srv_volunteer_end_missed_night">Missed night %1$d.</string>
+
+    <!-- Why a volunteer setup can't start or go on. -->
+    <string name="srv_volunteer_update_required">Update TestTrack to volunteer.</string>
+    <string name="srv_volunteer_setup_elsewhere">One setup at a time. Finish %1$s first.</string>
+    <string name="srv_volunteer_setup_elsewhere_unnamed">One setup at a time. Finish your other one first.</string>
+    <string name="srv_volunteer_setup_here">You are already setting up a spot in this crew.</string>
+    <string name="srv_volunteer_setup_phone">Another account on this phone is setting up a spot.</string>
+    <string name="srv_volunteer_setup_wait">You can\'t try this crew again yet.</string>
+    <string name="srv_volunteer_setup_wait_all">You can\'t start another setup yet.</string>
+    <string name="srv_volunteer_setup_not_found">No such setup.</string>
+    <string name="srv_volunteer_setup_other_phone">Your setup is on another phone. Start it here to carry on.</string>
+    <string name="srv_volunteer_setup_app_gone">That app is not in this crew any more.</string>
+    <string name="srv_volunteer_setup_counted">That app is already counted.</string>
+    <string name="srv_volunteer_setup_pick_reason">Pick what went wrong.</string>
 </resources>

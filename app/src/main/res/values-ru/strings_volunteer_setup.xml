@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Volunteering in a running crew: setting up a spot, and how a setup ends. -->
+<resources>
+    <string name="vset_a_night">за день</string>
+    <string name="vset_up_to">До %1$d</string>
+    <string name="vset_line_group">Вступите в группу тестировщиков.</string>
+    <plurals name="vset_line_within">
+        <item quantity="one">Установите %1$d приложение за 3 часа.</item>
+        <item quantity="few">Установите все %1$d приложения за 3 часа.</item>
+        <item quantity="many">Установите все %1$d приложений за 3 часа.</item>
+        <item quantity="other">Установите все %1$d приложений за 3 часа.</item>
+    </plurals>
+    <plurals name="vset_line_by">
+        <item quantity="one">Срок: %2$s. Установите за это время %1$d приложение.</item>
+        <item quantity="few">Срок: %2$s. Установите за это время все %1$d приложения.</item>
+        <item quantity="many">Срок: %2$s. Установите за это время все %1$d приложений.</item>
+        <item quantity="other">Срок: %2$s. Установите за это время все %1$d приложений.</item>
+    </plurals>
+    <string name="vset_every_tonight">Потом открывайте их все каждый день, начиная с сегодняшнего.</string>
+    <string name="vset_every_tomorrow">Потом открывайте их все каждый день, начиная с завтрашнего.</string>
+    <string name="vset_done_by">[b]Если успеете до %1$s:[/b] сегодняшний день в зачёт. Откройте все до полуночи.</string>
+    <string name="vset_done_after">[b]Если закончите после %1$s:[/b] сегодня по желанию, но %2$s всё равно начислят.</string>
+    <string name="vset_tonight_pays">[b]Сегодня по желанию[/b], но %1$s всё равно начислят.</string>
+    <string name="vset_from_tomorrow">С завтрашнего дня открывайте их все каждый день.</string>
+    <string name="vset_miss">Пропустите один день и выбываете.</string>
+    <string name="vset_miss_counts">Пропустите день, который в зачёт, и выбываете.</string>
+    <string name="vset_miss_tomorrow">С завтрашнего дня: пропустите один день и выбываете.</string>
+    <string name="vset_start">Начать подготовку</string>
+    <string name="vset_first_tonight">Ваш первый день [b]сегодня[/b]. Откройте все приложения до полуночи.</string>
+    <string name="vset_meter">Установлено [b]%1$d из %2$d[/b]</string>
+    <plurals name="vset_meter_reported">
+        <item quantity="one">Установлено [b]%1$d из %2$d[/b], с жалобой: %3$d</item>
+        <item quantity="few">Установлено [b]%1$d из %2$d[/b], с жалобой: %3$d</item>
+        <item quantity="many">Установлено [b]%1$d из %2$d[/b], с жалобой: %3$d</item>
+        <item quantity="other">Установлено [b]%1$d из %2$d[/b], с жалобой: %3$d</item>
+    </plurals>
+    <string name="vset_paused">Время на паузе</string>
+    <string name="vset_time_up">Время вышло</string>
+    <plurals name="vset_to_go">
+        <item quantity="one">Осталось %1$d приложение.</item>
+        <item quantity="few">Осталось %1$d приложения.</item>
+        <item quantity="many">Осталось %1$d приложений.</item>
+        <item quantity="other">Осталось %1$d приложений.</item>
+    </plurals>
+    <string name="vset_finish_by">Срок: %1$s. Успеете, и сегодняшний день в зачёт.</string>
+    <string name="vset_counts">Сегодняшний день в зачёт.</string>
+    <string name="vset_optional">Сегодня по желанию.</string>
+    <string name="vset_first_tomorrow">Ваш первый день завтра.</string>
+    <plurals name="vset_added">
+        <item quantity="one">Добавлено %1$d приложение.</item>
+        <item quantity="few">Добавлено %1$d приложения.</item>
+        <item quantity="many">Добавлено %1$d приложений.</item>
+        <item quantity="other">Добавлено %1$d приложений.</item>
+    </plurals>
+    <string name="vset_offline">Нет интернета.</string>
+    <string name="vset_google_away">Google не отвечает. Ваше время пока стоит.</string>
+    <plurals name="vset_not_counted">
+        <item quantity="one">%1$d приложение ещё не засчитано.</item>
+        <item quantity="few">%1$d приложения ещё не засчитаны.</item>
+        <item quantity="many">%1$d приложений ещё не засчитано.</item>
+        <item quantity="other">%1$d приложений ещё не засчитано.</item>
+    </plurals>
+    <string name="vset_seconds">Это займёт несколько секунд.</string>
+    <string name="vset_other_phone">Вы начали это на другом телефоне.</string>
+    <string name="vset_continue_here">Продолжить на этом телефоне</string>
+    <string name="vset_group">Группа тестировщиков</string>
+    <string name="vset_group_join">Вступить</string>
+    <string name="vset_group_not_yet">Ещё нет</string>
+    <string name="vset_group_no_answer">Нет ответа</string>
+    <string name="vset_row_not_play">Не из Play</string>
+    <string name="vset_row_wont">Не устанавливается?</string>
+    <string name="vset_row_new">Новое в команде</string>
+    <string name="vset_row_not_counted">Установлено, ещё не засчитано</string>
+    <string name="vset_row_report">Всё ещё не засчитано? Пожалуйтесь</string>
+    <string name="vset_give_back">Освободить место</string>
+    <string name="vset_dock_group">Вступить в группу тестировщиков</string>
+    <string name="vset_dock_install">Установить %1$s</string>
+    <string name="vset_dock_remove">Удалить %1$s</string>
+    <string name="vset_note">Заметка разработчику (необязательно)</string>
+    <string name="vset_fourth">Это 4-е приложение. Если отправить, подготовка закончится.</string>
+    <string name="vset_give_title">Освободить место?</string>
+    <string name="vset_give_line">Его сможет занять кто-то другой.</string>
+    <string name="vset_again_at">%1$s: попробовать снова можно %2$s.</string>
+    <string name="vset_give_keep">Оставить</string>
+    <string name="vset_give_yes">Освободить</string>
+    <string name="vset_in_title">Вы в команде</string>
+    <string name="vset_in_line">%1$s: теперь вы здесь волонтёр.</string>
+    <string name="vset_step_tonight">Сегодня, до полуночи</string>
+    <string name="vset_step_tonight_optional">Сегодня, по желанию</string>
+    <string name="vset_step_from_tomorrow">С завтрашнего дня</string>
+    <string name="vset_step_every_night">Открывайте все каждый день</string>
+    <plurals name="vset_step_open_all">
+        <item quantity="one">Открыть %1$d приложение</item>
+        <item quantity="few">Открыть все %1$d приложения</item>
+        <item quantity="many">Открыть все %1$d приложений</item>
+        <item quantity="other">Открыть все %1$d приложений</item>
+    </plurals>
+    <plurals name="vset_step_open_all_for">
+        <item quantity="one">Открыть %1$d приложение за %2$s</item>
+        <item quantity="few">Открыть все %1$d приложения за %2$s</item>
+        <item quantity="many">Открыть все %1$d приложений за %2$s</item>
+        <item quantity="other">Открыть все %1$d приложений за %2$s</item>
+    </plurals>
+    <string name="vset_step_finish">За каждый полный день</string>
+    <string name="vset_step_pay">%1$s, всего до %2$d</string>
+    <string name="vset_open_crew">Открыть: %1$s</string>
+    <string name="vset_end_time">Время вышло</string>
+    <string name="vset_end_open_again">Место снова свободно.</string>
+    <plurals name="vset_end_apps_count">
+        <item quantity="one">Ваше %1$d приложение всё ещё засчитано.</item>
+        <item quantity="few">Ваши %1$d приложения всё ещё засчитаны.</item>
+        <item quantity="many">Ваши %1$d приложений всё ещё засчитаны.</item>
+        <item quantity="other">Ваши %1$d приложений всё ещё засчитаны.</item>
+    </plurals>
+    <string name="vset_end_unfit">%1$s: не подходит для этого телефона</string>
+    <plurals name="vset_end_unfit_line">
+        <item quantity="one">%1$d приложение команды здесь не устанавливается. Возможно, подойдёт другая.</item>
+        <item quantity="few">%1$d приложения команды здесь не устанавливаются. Возможно, подойдёт другая.</item>
+        <item quantity="many">%1$d приложений команды здесь не устанавливаются. Возможно, подойдёт другая.</item>
+        <item quantity="other">%1$d приложений команды здесь не устанавливаются. Возможно, подойдёт другая.</item>
+    </plurals>
+    <string name="vset_end_closed">%1$s: тестировщиков достаточно</string>
+    <string name="vset_end_closed_line">Приложение вернулось, поэтому это место закрылось.</string>
+    <string name="vset_end_crew">%1$s: круг окончен</string>
+    <string name="vset_end_crew_line">Возможно, вы нужны другой команде.</string>
+    <string name="vset_end_seat">%1$s: вы уже в этой команде</string>
+    <string name="vset_end_seat_line">Здесь ваше приложение, поэтому стать волонтёром нельзя.</string>
+    <string name="vset_end_phone">%1$s: этот телефон уже там</string>
+    <string name="vset_end_phone_line">Там волонтёрит другой аккаунт с этого телефона.</string>
+    <string name="vset_end_late">%1$s: уже поздно</string>
+    <string name="vset_end_late_line">Идёт последний день. Возможно, вы нужны другой команде.</string>
+    <string name="vset_end_google_line">Google слишком долго не отвечал. Вам в минус это не пойдёт.</string>
+    <string name="vset_end_gap_line">Мы не успели это проверить. Вам в минус это не пойдёт.</string>
+    <string name="vset_end_gave">Вы освободили место</string>
+    <string name="vset_gone">Эта подготовка закончена</string>
+    <string name="vset_end_other">%1$s: ваше место снова открыто</string>
+    <string name="vset_end_other_line">Вам в минус ничего не пойдёт. Возможно, вы нужны другой команде.</string>
+    <string name="vset_start_again">Начать заново</string>
+    <string name="vset_other_crews">Другие команды</string>
+    <string name="vset_uninstall">Удалить приложения</string>
+    <string name="vset_cant_taken">Это место только что заняли</string>
+    <string name="vset_cant_taken_line">Возможно, есть место в другой команде.</string>
+    <string name="vset_cant_limit">Пока достаточно команд</string>
+    <string name="vset_cant_limit_line">Можно вступить в другую, когда одна из ваших закончится.</string>
+    <string name="vset_cant_not_started">%1$s: ещё не стартовала</string>
+    <string name="vset_cant_not_started_line">Волонтёры вступают после начала первого дня.</string>
+    <string name="vset_cant_here">%1$s: занять место нельзя</string>
+    <string name="vset_cant_here_line">У вас уже есть здесь место или было раньше.</string>
+    <string name="vset_cant_setting_up">Только одна подготовка за раз</string>
+    <string name="vset_cant_setting_up_line">Сначала закончите ту, что начали.</string>
+    <string name="vset_cant_setting_up_open">Открыть её</string>
+    <string name="vset_cant_phone_busy">Этот телефон занят другим аккаунтом</string>
+    <string name="vset_cant_phone_busy_line">В нём идёт подготовка места. Попробуйте, когда она закончится.</string>
+    <string name="vset_cant_wait">%1$s: откроется для вас позже</string>
+    <string name="vset_cant_wait_all">Новую подготовку пока начать нельзя</string>
+    <string name="vset_card_chip">Подготовка: %1$d из %2$d</string>
+    <string name="vset_card_continue">Продолжить</string>
+    <string name="vset_one_at_a_time">Только одна подготовка за раз. Сначала закончите эту: %1$s.</string>
+    <string name="vset_opens_at">Откроется для вас %1$s</string>
+    <string name="vset_wait_all_note">Снова стать волонтёром можно [b]%1$s[/b].</string>
+    <plurals name="vset_somebody">
+        <item quantity="one">%1$d человек готовится</item>
+        <item quantity="few">%1$d человека готовятся</item>
+        <item quantity="many">%1$d человек готовятся</item>
+        <item quantity="other">%1$d человек готовятся</item>
+    </plurals>
+    <string name="vset_not_tester_yet">Пока не тестировщик</string>
+    <string name="vset_starts_tonight">Старт сегодня</string>
+    <string name="vset_starts_tomorrow">Старт завтра</string>
+    <plurals name="vset_run_optional">
+        <item quantity="one">Откройте %1$d приложение за %2$s. С завтрашнего дня каждый день в зачёт.</item>
+        <item quantity="few">Откройте все %1$d приложения за %2$s. С завтрашнего дня каждый день в зачёт.</item>
+        <item quantity="many">Откройте все %1$d приложений за %2$s. С завтрашнего дня каждый день в зачёт.</item>
+        <item quantity="other">Откройте все %1$d приложений за %2$s. С завтрашнего дня каждый день в зачёт.</item>
+    </plurals>
+</resources>

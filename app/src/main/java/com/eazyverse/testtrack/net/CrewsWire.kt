@@ -163,6 +163,8 @@ data class ApiSeat(
     val reports: Int = 0,
     /** This account reported it: tonight's report, or before the run any report (which excuses nothing). */
     val reported: Boolean = false,
+    /** For a volunteer: they reported it on an earlier night or while setting up, and not tonight. */
+    @SerialName("reported_earlier") val reportedEarlier: Boolean = false,
     /** For an app the Play check could not look at: members' answers so far, and this account's. */
     val yes: Int = 0,
     val no: Int = 0,
@@ -298,6 +300,9 @@ data class ApiCrew(
     val volunteers: List<ApiVolunteerRow> = emptyList(),
     /** The reader's own volunteer spot here, when that is how they are in it. */
     val volunteer: ApiVolunteerMe? = null,
+    /** Somebody holds a volunteer spot while they install the apps, never who; and how many do. */
+    @SerialName("setting_up") val settingUp: Boolean = false,
+    @SerialName("setting_up_count") val settingUpCount: Int? = null,
     /** Sent to a volunteer: whether they may report apps here. Null from an older server, which means no. */
     @SerialName("can_report") val canReport: Boolean? = null,
 )

@@ -64,6 +64,7 @@ class SheetFlowTest {
 
     private var high by mutableStateOf(200)
     private var locked by mutableStateOf(false)
+    private var leaving by mutableStateOf(false)
     private var open by mutableStateOf(true)
     private val said = mutableListOf<String>()
 
@@ -84,6 +85,7 @@ class SheetFlowTest {
                         ) { Text("Send", Modifier.testTag("send").clickToClose(close)) }
                     },
                 ) {
+                    SheetLeaves(leaving)
                     Box(Modifier.fillMaxWidth().height(high.dp).testTag("inside"))
                     Text("The end", Modifier.testTag("end"))
                 }
@@ -110,6 +112,22 @@ class SheetFlowTest {
         assertTrue("the footer ends at ${box("foot").bottom}", box("foot").bottom <= 800f)
         assertTrue("the title is at ${title().top}", title().top > 400f)
         assertEquals(16f, title().left)
+    }
+
+    @Test
+    fun a_sheet_with_nothing_left_to_ask_slides_away_by_itself() {
+        compose.setContent { Sample() }
+        compose.waitForIdle()
+        val from = title().top
+        compose.mainClock.autoAdvance = false
+        leaving = true
+        compose.waitForIdle()
+        repeat(8) { compose.mainClock.advanceTimeByFrame() }
+        assertTrue("still on its way down", open)
+        assertTrue("the title is at ${title().top}, it was at $from", title().top > from)
+        compose.mainClock.autoAdvance = true
+        compose.waitForIdle()
+        assertEquals(listOf("gone"), said)
     }
 
     @Test

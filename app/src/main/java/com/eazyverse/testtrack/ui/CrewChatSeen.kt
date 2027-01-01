@@ -12,8 +12,17 @@ fun CrewViewModel.chatSeen(crewId: String) {
 }
 
 /**
- * The events that change the reader's crews: a seat, a visit, a volunteer spot, a private run, a chat
+ * The events that change the reader's crews: a seat, a visit, a volunteer spot, one being set up, a private run, a chat
  * read, a chat that must be read again, and a counted visit on a crew.
  */
 internal val CREW_LIVE_TYPES =
-    setOf("seat.mine", "visit.recorded", "volunteer.changed", "private.changed", "chat.read", "chat.refresh", "crew.visit")
+    setOf(
+        "seat.mine",
+        "visit.recorded",
+        "volunteer.changed",
+        "volunteer.setup",
+        "private.changed",
+        "chat.read",
+        "chat.refresh",
+        "crew.visit",
+    )

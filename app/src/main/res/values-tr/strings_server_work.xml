@@ -318,4 +318,17 @@
     <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
     <string name="srv_volunteer_end_app_back">Bir uygulama tura geri döndü.</string>
     <string name="srv_volunteer_end_missed_night">%1$d. gün kaçırıldı.</string>
+
+    <string name="srv_volunteer_update_required">Gönüllü olmak için TestTrack\'i güncelle.</string>
+    <string name="srv_volunteer_setup_elsewhere">Aynı anda tek hazırlık. Önce %1$s ekibindekini bitir.</string>
+    <string name="srv_volunteer_setup_elsewhere_unnamed">Aynı anda tek hazırlık. Önce diğerini bitir.</string>
+    <string name="srv_volunteer_setup_here">Bu ekipte zaten bir yer için hazırlık yapıyorsun.</string>
+    <string name="srv_volunteer_setup_phone">Bu telefondaki başka bir hesap bir yer için hazırlık yapıyor.</string>
+    <string name="srv_volunteer_setup_wait">Bu ekibi henüz tekrar deneyemezsin.</string>
+    <string name="srv_volunteer_setup_wait_all">Henüz yeni bir hazırlık başlatamazsın.</string>
+    <string name="srv_volunteer_setup_not_found">Böyle bir hazırlık yok.</string>
+    <string name="srv_volunteer_setup_other_phone">Hazırlığın başka bir telefonda. Devam etmek için burada başlat.</string>
+    <string name="srv_volunteer_setup_app_gone">Bu uygulama artık bu ekipte değil.</string>
+    <string name="srv_volunteer_setup_counted">Bu uygulama zaten sayıldı.</string>
+    <string name="srv_volunteer_setup_pick_reason">Neyin ters gittiğini seç.</string>
 </resources>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Volunteer setup: the sheet, the setup page, how it ends and why it cannot start. -->
+<resources>
+    <string name="vset_a_night">하루</string>
+    <string name="vset_up_to">최대 %1$d</string>
+    <string name="vset_line_group">테스터 그룹에 가입해요.</string>
+    <plurals name="vset_line_within">
+        <item quantity="other">3시간 안에 앱 %1$d개를 모두 설치해요.</item>
+    </plurals>
+    <plurals name="vset_line_by">
+        <item quantity="other">%2$s까지 앱 %1$d개를 모두 설치해요.</item>
+    </plurals>
+    <string name="vset_every_tonight">그다음 오늘부터 매일 모두 열어요.</string>
+    <string name="vset_every_tomorrow">그다음 내일부터 매일 모두 열어요.</string>
+    <string name="vset_done_by">[b]%1$s까지 완료:[/b] 오늘도 포함돼요. 자정 전에 모두 열어 주세요.</string>
+    <string name="vset_done_after">[b]%1$s 이후 완료:[/b] 오늘은 선택이고, 열면 %2$s도 받아요.</string>
+    <string name="vset_tonight_pays">[b]오늘은 선택이에요.[/b] 열면 %1$s도 받아요.</string>
+    <string name="vset_from_tomorrow">내일부터는 매일 모두 열어요.</string>
+    <string name="vset_miss">하루라도 빠지면 크루에서 제외돼요.</string>
+    <string name="vset_miss_counts">포함되는 날에 하루라도 빠지면 제외돼요.</string>
+    <string name="vset_miss_tomorrow">내일부터 하루라도 빠지면 제외돼요.</string>
+    <string name="vset_start">준비 시작</string>
+    <string name="vset_first_tonight">첫날은 [b]오늘[/b]이에요. 자정 전에 모든 앱을 열어 주세요.</string>
+    <string name="vset_meter">[b]%2$d개 중 %1$d개[/b] 설치</string>
+    <plurals name="vset_meter_reported">
+        <item quantity="other">[b]%2$d개 중 %1$d개[/b] 설치, %3$d개 신고</item>
+    </plurals>
+    <string name="vset_paused">시간 멈춤</string>
+    <string name="vset_time_up">시간 종료</string>
+    <plurals name="vset_to_go">
+        <item quantity="other">%1$d개 남았어요.</item>
+    </plurals>
+    <string name="vset_finish_by">%1$s까지 마치면 오늘도 포함돼요.</string>
+    <string name="vset_counts">오늘은 포함돼요.</string>
+    <string name="vset_optional">오늘은 선택이에요.</string>
+    <string name="vset_first_tomorrow">첫날은 내일이에요.</string>
+    <plurals name="vset_added">
+        <item quantity="other">앱 %1$d개가 추가됐어요.</item>
+    </plurals>
+    <string name="vset_offline">오프라인이에요.</string>
+    <string name="vset_google_away">Google이 응답하지 않아요. 그동안 시간은 멈춰요.</string>
+    <plurals name="vset_not_counted">
+        <item quantity="other">아직 반영되지 않은 앱이 %1$d개 있어요.</item>
+    </plurals>
+    <string name="vset_seconds">몇 초 걸려요.</string>
+    <string name="vset_other_phone">다른 휴대전화에서 시작했어요.</string>
+    <string name="vset_continue_here">이 휴대전화에서 계속</string>
+    <string name="vset_group">테스터 그룹</string>
+    <string name="vset_group_join">가입</string>
+    <string name="vset_group_not_yet">아직</string>
+    <string name="vset_group_no_answer">응답 없음</string>
+    <string name="vset_row_not_play">Play 설치 아님</string>
+    <string name="vset_row_wont">설치 안 돼요?</string>
+    <string name="vset_row_new">크루에 새로 옴</string>
+    <string name="vset_row_not_counted">설치됨, 아직 반영 전</string>
+    <string name="vset_row_report">아직도 반영 안 되나요? 신고하기</string>
+    <string name="vset_give_back">자리 내놓기</string>
+    <string name="vset_dock_group">테스터 그룹 가입</string>
+    <string name="vset_dock_install">%1$s 설치</string>
+    <string name="vset_dock_remove">%1$s 삭제</string>
+    <string name="vset_note">개발자에게 메모 (선택)</string>
+    <string name="vset_fourth">4번째 앱이에요. 보내면 참여 준비가 끝나요.</string>
+    <string name="vset_give_title">자리를 내놓을까요?</string>
+    <string name="vset_give_line">다른 사람이 참여할 수 있게 돼요.</string>
+    <string name="vset_again_at">%1$s에는 %2$s부터 다시 시도할 수 있어요.</string>
+    <string name="vset_give_keep">유지</string>
+    <string name="vset_give_yes">내놓기</string>
+    <string name="vset_in_title">참여 완료</string>
+    <string name="vset_in_line">이제 %1$s에서 도우미로 참여해요.</string>
+    <string name="vset_step_tonight">오늘, 자정 전까지</string>
+    <string name="vset_step_tonight_optional">오늘, 선택</string>
+    <string name="vset_step_from_tomorrow">내일부터</string>
+    <string name="vset_step_every_night">매일 모두 열기</string>
+    <plurals name="vset_step_open_all">
+        <item quantity="other">앱 %1$d개 모두 열기</item>
+    </plurals>
+    <plurals name="vset_step_open_all_for">
+        <item quantity="other">앱 %1$d개 모두 열고 %2$s 받기</item>
+    </plurals>
+    <string name="vset_step_finish">마친 날마다</string>
+    <string name="vset_step_pay">%1$s, 최대 %2$d</string>
+    <string name="vset_open_crew">%1$s 열기</string>
+    <string name="vset_end_time">시간이 다 됐어요</string>
+    <string name="vset_end_open_again">자리가 다시 열렸어요.</string>
+    <plurals name="vset_end_apps_count">
+        <item quantity="other">내 앱 %1$d개는 그대로 인정돼요.</item>
+    </plurals>
+    <string name="vset_end_unfit">%1$s, 이 휴대전화와 맞지 않아요</string>
+    <plurals name="vset_end_unfit_line">
+        <item quantity="other">이 크루의 앱 %1$d개는 여기에 설치되지 않아요. 다른 크루는 맞을 수 있어요.</item>
+    </plurals>
+    <string name="vset_end_closed">%1$s, 테스터가 충분해요</string>
+    <string name="vset_end_closed_line">앱 하나가 다시 들어와서 이 자리는 마감됐어요.</string>
+    <string name="vset_end_crew">%1$s 종료</string>
+    <string name="vset_end_crew_line">기간이 끝났어요. 다른 크루에 도움이 필요할 수 있어요.</string>
+    <string name="vset_end_seat">이미 %1$s에 참여 중이에요</string>
+    <string name="vset_end_seat_line">내 앱이 이 크루에 있어서 도우미로는 참여할 수 없어요.</string>
+    <string name="vset_end_phone">이 휴대전화는 이미 %1$s에 참여 중이에요</string>
+    <string name="vset_end_phone_line">이 휴대전화의 다른 계정이 거기서 도우미로 참여 중이에요.</string>
+    <string name="vset_end_late">%1$s에 참여하기엔 늦었어요</string>
+    <string name="vset_end_late_line">벌써 마지막 날이에요. 다른 크루에 도움이 필요할 수 있어요.</string>
+    <string name="vset_end_google_line">Google이 너무 오래 응답하지 않았어요. 불이익은 없어요.</string>
+    <string name="vset_end_gap_line">제시간에 확인하지 못했어요. 불이익은 없어요.</string>
+    <string name="vset_end_gave">자리를 내놓았어요</string>
+    <string name="vset_gone">이번 참여 준비는 끝났어요</string>
+    <string name="vset_end_other">%1$s의 내 자리가 다시 열렸어요</string>
+    <string name="vset_end_other_line">불이익은 없어요. 다른 크루에 도움이 필요할 수 있어요.</string>
+    <string name="vset_start_again">다시 시작</string>
+    <string name="vset_other_crews">다른 크루 보기</string>
+    <string name="vset_uninstall">앱 삭제하기</string>
+    <string name="vset_cant_taken">방금 자리가 찼어요</string>
+    <string name="vset_cant_taken_line">다른 크루에는 아직 자리가 있을 수 있어요.</string>
+    <string name="vset_cant_limit">지금은 더 참여할 수 없어요</string>
+    <string name="vset_cant_limit_line">참여 중인 크루가 하나 끝나면 다른 크루에 참여할 수 있어요.</string>
+    <string name="vset_cant_not_started">%1$s, 아직 시작 전이에요</string>
+    <string name="vset_cant_not_started_line">도우미는 첫날이 시작된 뒤 참여할 수 있어요.</string>
+    <string name="vset_cant_here">%1$s에는 참여할 수 없어요</string>
+    <string name="vset_cant_here_line">이미 자리가 있거나 전에 참여한 적이 있어요.</string>
+    <string name="vset_cant_setting_up">참여 준비는 한 번에 하나만</string>
+    <string name="vset_cant_setting_up_line">먼저 시작한 것을 마쳐 주세요.</string>
+    <string name="vset_cant_setting_up_open">열기</string>
+    <string name="vset_cant_phone_busy">다른 계정이 이 휴대전화를 쓰고 있어요</string>
+    <string name="vset_cant_phone_busy_line">그 계정이 참여 준비 중이에요. 끝난 뒤 다시 시도해 주세요.</string>
+    <string name="vset_cant_wait">%1$s에는 나중에 참여할 수 있어요</string>
+    <string name="vset_cant_wait_all">아직 새 참여 준비를 시작할 수 없어요</string>
+    <string name="vset_card_chip">준비 중 %1$d/%2$d</string>
+    <string name="vset_card_continue">계속</string>
+    <string name="vset_one_at_a_time">참여 준비는 한 번에 하나만 할 수 있어요. 먼저 %1$s 준비를 마쳐 주세요.</string>
+    <string name="vset_opens_at">%1$s부터 참여 가능</string>
+    <string name="vset_wait_all_note">[b]%1$s[/b]부터 다시 도우미로 참여할 수 있어요.</string>
+    <plurals name="vset_somebody">
+        <item quantity="other">%1$d명이 준비 중</item>
+    </plurals>
+    <string name="vset_not_tester_yet">아직 테스터가 아니에요</string>
+    <string name="vset_starts_tonight">오늘 시작</string>
+    <string name="vset_starts_tomorrow">내일 시작</string>
+    <plurals name="vset_run_optional">
+        <item quantity="other">%1$d개 모두 열면 %2$s 받아요. 내일부터는 매일이 포함돼요.</item>
+    </plurals>
+</resources>

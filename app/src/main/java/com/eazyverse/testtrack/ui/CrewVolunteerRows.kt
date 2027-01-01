@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -25,19 +26,26 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.ChevronRight
+import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.CloudOff
 import com.composables.icons.lucide.HandHeart
+import com.composables.icons.lucide.Hourglass
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Ticket
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.SetupView
 import com.eazyverse.testtrack.domain.crewShown
+import com.eazyverse.testtrack.domain.opensWhen
+import com.eazyverse.testtrack.domain.shortDate
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
+import com.eazyverse.testtrack.viewmodel.OpenSetup
 import com.eazyverse.testtrack.viewmodel.SpotState
 import com.eazyverse.testtrack.viewmodel.StripList
 import com.eazyverse.testtrack.viewmodel.VolunteerSpot
+import java.time.Instant
 
 /*
  * The Open tab's second offer, under the crew taking seats: running crews with volunteer spots.
@@ -57,27 +65,59 @@ class VolunteerSection(
     val onVolunteer: (VolunteerSpot) -> Unit = {},
     /** A crew the reader volunteers in already: its page. */
     val onOpen: (VolunteerSpot) -> Unit = {},
-)
+    /** The spot the reader is setting up, and what its own page knows of it once that has answered. */
+    val setup: OpenSetup? = null,
+    val setupView: SetupView? = null,
+    val onContinue: (String) -> Unit = {},
+    /** Every crew is closed to the reader until then. */
+    val waitUntil: Instant? = null,
+) {
+    /** The reader has a spot, or is setting one up: see [myVolunteerSpots]. */
+    val hasMine: Boolean get() = setup != null || spots.orEmpty().any { it.state == SpotState.VOLUNTEERING }
+
+    /** The crews under the heading; the reader's own stand at the top of the tab. */
+    val offered: List<VolunteerSpot>? get() = spots?.filter { it.state == SpotState.OPEN || it.state == SpotState.WAIT }
+
+    /** What a tap on [spot] does, for somebody who was sent here for it. Nothing while it only waits. */
+    fun open(spot: VolunteerSpot) {
+        when {
+            setup != null && setup.crewId == spot.crewId -> onContinue(setup.id)
+            spot.state == SpotState.VOLUNTEERING -> onOpen(spot)
+            spot.state == SpotState.OPEN && canTake -> onVolunteer(spot)
+        }
+    }
+
+    /** Volunteer can be tapped at all: one setup at a time, and none during a wait. */
+    val canTake: Boolean get() = setup == null && waitUntil == null
+}
 
 /** The heading, its one line, then a row for each crew to act on, or one card when there is none. */
 internal fun LazyListScope.volunteerSpots(section: VolunteerSection) {
-    val spots = section.spots
+    val spots = section.offered
     if (section.signedOut && spots == null) return
+    // Nothing to offer beside the reader's own spots at the top of the tab: "No free spots" would seem to mean those.
+    if (section.hasMine && spots?.isEmpty() == true) return
     val open = spots.orEmpty().count { it.state == SpotState.OPEN }
     item(key = "volunteer-head") {
         Column {
             // The list's 8dp gap and these 12 make the usual 20 above a heading.
-            CrewHeading(tr(R.string.lobby_vol_heading), if (open > 0) "$open" else null, top = 12.dp)
+            CrewHeading(tr(R.string.lobby_vol_heading), if (open > 0 && section.canTake) "$open" else null, top = 12.dp)
             val strong = SpanStyle(fontWeight = FontWeight.Bold, color = Tt.colors.text)
-            TintedNote(
-                styled(
-                    R.string.lobby_vol_no_app_needed,
-                    trn(R.plurals.common_tix, CrewRules.VOLUNTEER_NIGHT_TIX),
-                    b = strong,
-                ),
-                Modifier.padding(horizontal = Gutter).padding(top = 4.dp, bottom = 2.dp),
-                Lucide.Ticket,
-            )
+            val (note, icon) =
+                when {
+                    section.setup != null ->
+                        AnnotatedString(tr(R.string.vset_one_at_a_time, crewShown(section.setup.crewName))) to Lucide.Hourglass
+                    section.waitUntil != null ->
+                        styled(R.string.vset_wait_all_note, shortDate(section.waitUntil), b = strong) to
+                            Lucide.Clock
+                    else ->
+                        styled(
+                            R.string.lobby_vol_no_app_needed,
+                            trn(R.plurals.common_tix, CrewRules.VOLUNTEER_NIGHT_TIX),
+                            b = strong,
+                        ) to Lucide.Ticket
+                }
+            TintedNote(note, Modifier.padding(horizontal = Gutter).padding(top = 4.dp, bottom = 2.dp), icon, lines = Int.MAX_VALUE)
         }
     }
     item(key = "volunteer-spots") {
@@ -87,7 +127,10 @@ internal fun LazyListScope.volunteerSpots(section: VolunteerSection) {
                     waiting -> repeat(2) { VolunteerSpotRowLoading(knownStrip(StripList.VOLUNTEER, it, CrewRules.NIGHTLY)) }
                     spots == null -> SpotsFailed(section.loading, section.onRetry)
                     spots.isEmpty() -> NoSpotsCard()
-                    else -> spots.forEach { spot -> key(spot.crewId) { VolunteerSpotRow(spot, section.onVolunteer, section.onOpen) } }
+                    else ->
+                        spots.forEach { spot ->
+                            key(spot.crewId) { VolunteerSpotRow(spot, section.onVolunteer, section.onOpen, section.canTake) }
+                        }
                 }
             }
         }
@@ -100,8 +143,11 @@ internal fun VolunteerSpotRow(
     spot: VolunteerSpot,
     onVolunteer: (VolunteerSpot) -> Unit,
     onOpen: (VolunteerSpot) -> Unit,
+    /** False while no crew can be taken, such as during a setup: the row says what it has, with no button. */
+    canTake: Boolean = true,
 ) {
     val mine = spot.state == SpotState.VOLUNTEERING
+    val take = canTake && spot.state == SpotState.OPEN
     // At big text the pill goes under the line, or it leaves no room for what the spot pays.
     val largeText = LocalDensity.current.fontScale > 1.3f
     val volunteer: @Composable (Modifier) -> Unit = {
@@ -117,6 +163,11 @@ internal fun VolunteerSpotRow(
             SpotIcons(spot.icons)
         }
         Spacer(Modifier.height(12.dp))
+        if (spot.state == SpotState.WAIT) {
+            val at = spot.openAt?.let { opensWhen(it, hour24 = phoneHour24()) }
+            if (at != null) StatusChip(tr(R.string.vset_opens_at, at), Tone.QUIET, Lucide.Clock)
+            return@CrewCard
+        }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             val spotsFree = trn(R.plurals.lobby_vol_spots, spot.free)
             StatusChip(
@@ -128,7 +179,7 @@ internal fun VolunteerSpotRow(
             Text(
                 if (mine) "" else trn(R.plurals.lobby_vol_up_to, spot.tix),
                 // The note sits at the right end; a gap keeps it off the Volunteer pill or arrow.
-                Modifier.weight(1f).padding(end = 8.dp),
+                Modifier.weight(1f).padding(end = if (mine || take) 8.dp else 0.dp),
                 style = TextStyles.NoteLine,
                 color = Tt.colors.text3,
                 textAlign = TextAlign.End,
@@ -137,11 +188,11 @@ internal fun VolunteerSpotRow(
             )
             if (mine) {
                 Icon(Lucide.ChevronRight.mirrored(), null, Modifier.size(18.dp), tint = Tt.colors.text4)
-            } else if (!largeText) {
+            } else if (take && !largeText) {
                 volunteer(Modifier)
             }
         }
-        if (!mine && largeText) volunteer(Modifier.align(Alignment.End))
+        if (take && largeText) volunteer(Modifier.align(Alignment.End))
     }
 }
 

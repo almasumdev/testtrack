@@ -131,7 +131,11 @@ private fun ReportAction(
     app: CrewApp,
     seat: CrewSeat,
     actions: CrewActions,
-) = InlineAction(tr(R.string.run_action_report), leading = Lucide.Flag, enabled = !app.reported) { actions.onReport(seat) }
+) = InlineAction(
+    tr(if (app.reportedEarlier) R.string.run_action_report_again else R.string.run_action_report),
+    leading = Lucide.Flag,
+    enabled = !app.reported,
+) { actions.onReport(seat) }
 
 @Composable
 private fun FeedbackAction(

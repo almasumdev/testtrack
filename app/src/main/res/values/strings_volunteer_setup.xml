@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Volunteering in a running crew: the sheet before it, setting up a spot, and how a setup ends.
+     A "spot" is a volunteer's place in a crew. Never "slot". A setup holds it while the person
+     joins the testers group and installs the crew's apps. -->
+<resources>
+    <!-- The sheet before a setup. Small label under "20 tix". -->
+    <string name="vset_a_night">a night</string>
+    <!-- Over "9 nights": the most tix they could earn. %1$d is a number of tix. -->
+    <string name="vset_up_to">Up to %1$d</string>
+    <string name="vset_line_group">Join the testers group.</string>
+    <plurals name="vset_line_within">
+        <item quantity="one">Install the app within 3 hours.</item>
+        <item quantity="other">Install all %1$d apps within 3 hours.</item>
+    </plurals>
+    <!-- %2$s is a time: "9:00 AM" or "tomorrow 9:00 AM". -->
+    <plurals name="vset_line_by">
+        <item quantity="one">Install the app by %2$s.</item>
+        <item quantity="other">Install all %1$d apps by %2$s.</item>
+    </plurals>
+    <string name="vset_every_tonight">Then open them all every night, starting tonight.</string>
+    <string name="vset_every_tomorrow">Then open them all every night, starting tomorrow.</string>
+    <!-- %1$s is a time of day today: "6:00 PM". "Done" is having every app installed. -->
+    <string name="vset_done_by">[b]Done by %1$s:[/b] tonight counts. Open them all before midnight.</string>
+    <!-- %2$s is "20 tix". -->
+    <string name="vset_done_after">[b]Done after %1$s:[/b] tonight is optional and still pays %2$s.</string>
+    <string name="vset_tonight_pays">[b]Tonight is optional[/b] and still pays %1$s.</string>
+    <string name="vset_from_tomorrow">From tomorrow, open them all every night.</string>
+    <!-- "Out" is taken out of the crew. -->
+    <string name="vset_miss">Miss one night and you\'re out.</string>
+    <string name="vset_miss_counts">Miss a night that counts and you\'re out.</string>
+    <string name="vset_miss_tomorrow">Miss one night from tomorrow and you\'re out.</string>
+    <string name="vset_start">Start setup</string>
+    <!-- On the older sheet, which joins at once. -->
+    <string name="vset_first_tonight">Your first night is [b]tonight[/b]. Open every app before midnight.</string>
+
+    <!-- The setup's page. The figures are drawn large. -->
+    <string name="vset_meter">[b]%1$d of %2$d[/b] installed</string>
+    <plurals name="vset_meter_reported">
+        <item quantity="one">[b]%1$d of %2$d[/b] installed, %3$d reported</item>
+        <item quantity="other">[b]%1$d of %2$d[/b] installed, %3$d reported</item>
+    </plurals>
+    <!-- In the small chip where "2h 14m left" stands. -->
+    <string name="vset_paused">Time paused</string>
+    <string name="vset_time_up">Time\'s up</string>
+    <plurals name="vset_to_go">
+        <item quantity="one">%1$d to go.</item>
+        <item quantity="other">%1$d to go.</item>
+    </plurals>
+    <string name="vset_finish_by">Finish by %1$s and tonight counts.</string>
+    <string name="vset_counts">Tonight counts.</string>
+    <string name="vset_optional">Tonight is optional.</string>
+    <string name="vset_first_tomorrow">Your first night is tomorrow.</string>
+    <plurals name="vset_added">
+        <item quantity="one">%1$d app was added.</item>
+        <item quantity="other">%1$d apps were added.</item>
+    </plurals>
+    <string name="vset_offline">You\'re offline.</string>
+    <!-- The time stands still until Google answers. -->
+    <string name="vset_google_away">Google isn\'t answering. Your time waits.</string>
+    <plurals name="vset_not_counted">
+        <item quantity="one">%1$d app isn\'t counted yet.</item>
+        <item quantity="other">%1$d apps aren\'t counted yet.</item>
+    </plurals>
+    <string name="vset_seconds">This takes a few seconds.</string>
+    <string name="vset_other_phone">You started this on another phone.</string>
+    <string name="vset_continue_here">Continue on this phone</string>
+    <!-- The first row: the Google group that lets them install. -->
+    <string name="vset_group">Testers group</string>
+    <!-- On a narrow button. -->
+    <string name="vset_group_join">Join</string>
+    <string name="vset_group_not_yet">Not yet</string>
+    <string name="vset_group_no_answer">No answer</string>
+    <!-- One short line under an app's name. -->
+    <string name="vset_row_not_play">Not from Play</string>
+    <string name="vset_row_wont">Won\'t install?</string>
+    <string name="vset_row_new">New in the crew</string>
+    <string name="vset_row_not_counted">Installed, not counted yet</string>
+    <string name="vset_row_report">Still not counted? Report it</string>
+    <string name="vset_give_back">Give the spot back</string>
+    <string name="vset_dock_group">Join the testers group</string>
+    <!-- %1$s is an app. -->
+    <string name="vset_dock_install">Install %1$s</string>
+    <string name="vset_dock_remove">Remove %1$s</string>
+
+    <!-- Reporting an app that won't install. -->
+    <string name="vset_note">Note to the developer (optional)</string>
+    <string name="vset_fourth">This is the 4th app. Sending it ends your setup.</string>
+
+    <!-- Giving the spot back. -->
+    <string name="vset_give_title">Give the spot back?</string>
+    <string name="vset_give_line">Someone else can take it.</string>
+    <!-- %1$s is a crew, %2$s when: "tomorrow at 8:30 AM". -->
+    <string name="vset_again_at">You can try %1$s again %2$s.</string>
+    <string name="vset_give_keep">Keep it</string>
+    <string name="vset_give_yes">Give back</string>
+
+    <!-- Everything is installed and the spot is theirs. -->
+    <string name="vset_in_title">You\'re in</string>
+    <string name="vset_in_line">You volunteer in %1$s now.</string>
+    <!-- Small line over "Open all 14 apps". -->
+    <string name="vset_step_tonight">Tonight, before midnight</string>
+    <string name="vset_step_tonight_optional">Tonight, optional</string>
+    <string name="vset_step_from_tomorrow">From tomorrow</string>
+    <string name="vset_step_every_night">Open them all every night</string>
+    <plurals name="vset_step_open_all">
+        <item quantity="one">Open the app</item>
+        <item quantity="other">Open all %1$d apps</item>
+    </plurals>
+    <!-- %2$s is "20 tix". -->
+    <plurals name="vset_step_open_all_for">
+        <item quantity="one">Open the app for %2$s</item>
+        <item quantity="other">Open all %1$d apps for %2$s</item>
+    </plurals>
+    <string name="vset_step_finish">Every night you finish</string>
+    <!-- "20 tix, up to 180". -->
+    <string name="vset_step_pay">%1$s, up to %2$d</string>
+    <string name="vset_open_crew">Open %1$s</string>
+
+    <!-- How a setup ends without a spot. Calm: nothing here is a fault. -->
+    <string name="vset_end_time">Time ran out</string>
+    <string name="vset_end_open_again">The spot is open again.</string>
+    <plurals name="vset_end_apps_count">
+        <item quantity="one">Your %1$d app still counts.</item>
+        <item quantity="other">Your %1$d apps still count.</item>
+    </plurals>
+    <string name="vset_end_unfit">%1$s doesn\'t fit this phone</string>
+    <plurals name="vset_end_unfit_line">
+        <item quantity="one">%1$d of its apps won\'t install here. Another crew may fit.</item>
+        <item quantity="other">%1$d of its apps won\'t install here. Another crew may fit.</item>
+    </plurals>
+    <string name="vset_end_closed">%1$s has enough testers</string>
+    <string name="vset_end_closed_line">An app came back, so this spot closed.</string>
+    <string name="vset_end_crew">%1$s ended</string>
+    <string name="vset_end_crew_line">Its run is over. Another crew may need you.</string>
+    <string name="vset_end_seat">You\'re already in %1$s</string>
+    <string name="vset_end_seat_line">Your own app is in this crew, so you can\'t volunteer in it.</string>
+    <string name="vset_end_phone">This phone is already in %1$s</string>
+    <string name="vset_end_phone_line">Another account on it volunteers there.</string>
+    <string name="vset_end_late">Too late for %1$s</string>
+    <string name="vset_end_late_line">Its last night is here. Another crew may need you.</string>
+    <string name="vset_end_google_line">Google didn\'t answer for too long. It doesn\'t count against you.</string>
+    <string name="vset_end_gap_line">We couldn\'t check it in time. It doesn\'t count against you.</string>
+    <string name="vset_end_gave">You gave the spot back</string>
+    <string name="vset_gone">This setup is over</string>
+    <string name="vset_end_other">Your spot in %1$s opened again</string>
+    <string name="vset_end_other_line">Nothing counts against you. Another crew may need you.</string>
+    <string name="vset_start_again">Start again</string>
+    <string name="vset_other_crews">See other crews</string>
+    <string name="vset_uninstall">Uninstall the apps</string>
+
+    <!-- Why a setup can't start. -->
+    <string name="vset_cant_taken">This spot was just taken</string>
+    <string name="vset_cant_taken_line">Another crew may still have one.</string>
+    <string name="vset_cant_limit">That\'s enough crews for now</string>
+    <string name="vset_cant_limit_line">You can join another when one of yours ends.</string>
+    <string name="vset_cant_not_started">%1$s hasn\'t started yet</string>
+    <string name="vset_cant_not_started_line">Volunteers join once its first night has begun.</string>
+    <string name="vset_cant_here">You can\'t take a spot in %1$s</string>
+    <string name="vset_cant_here_line">You already have one, or had one before.</string>
+    <string name="vset_cant_setting_up">One setup at a time</string>
+    <string name="vset_cant_setting_up_line">Finish the one you started first.</string>
+    <string name="vset_cant_setting_up_open">Open it</string>
+    <string name="vset_cant_phone_busy">Another account is using this phone</string>
+    <string name="vset_cant_phone_busy_line">It is setting up a spot. Try again when it\'s done.</string>
+    <string name="vset_cant_wait">%1$s opens to you later</string>
+    <string name="vset_cant_wait_all">You can\'t start another setup yet</string>
+
+    <!-- The Open tab. -->
+    <string name="vset_card_chip">Setting up, %1$d of %2$d</string>
+    <string name="vset_card_continue">Continue</string>
+    <string name="vset_one_at_a_time">One setup at a time. Finish %1$s first.</string>
+    <!-- %1$s is when: "tomorrow at 8:30 AM". -->
+    <string name="vset_opens_at">Open to you %1$s</string>
+    <!-- %1$s is a day: "Jan 5". Also said alone on a page. -->
+    <string name="vset_wait_all_note">You can volunteer again on [b]%1$s[/b].</string>
+
+    <!-- The crew's testers page. -->
+    <plurals name="vset_somebody">
+        <item quantity="one">Someone is setting up</item>
+        <item quantity="other">%1$d people are setting up</item>
+    </plurals>
+    <string name="vset_not_tester_yet">Not a tester yet</string>
+    <string name="vset_starts_tonight">Starts tonight</string>
+    <string name="vset_starts_tomorrow">Starts tomorrow night</string>
+
+    <!-- The Run tab, on a first night that is optional. %2$s is "20 tix". -->
+    <plurals name="vset_run_optional">
+        <item quantity="one">Open the app for %2$s. From tomorrow, every night counts.</item>
+        <item quantity="other">Open all %1$d for %2$s. From tomorrow, every night counts.</item>
+    </plurals>
+</resources>

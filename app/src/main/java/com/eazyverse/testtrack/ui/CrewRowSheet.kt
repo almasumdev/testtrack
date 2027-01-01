@@ -140,7 +140,7 @@ internal fun CrewRowSheet(
                     )
                 else ->
                     SheetOption(
-                        tr(R.string.run_sheet_report_problem),
+                        tr(if (app?.reportedEarlier == true) R.string.run_action_report_again else R.string.run_sheet_report_problem),
                         if (sheet.kind == SheetKind.INSTALL) {
                             tr(R.string.run_sheet_problem_install)
                         } else {

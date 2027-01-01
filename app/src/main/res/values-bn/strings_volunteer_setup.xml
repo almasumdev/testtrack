@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Volunteering in a running crew: setting up a spot, and how a setup ends. -->
+<resources>
+    <string name="vset_a_night">প্রতি রাতে</string>
+    <string name="vset_up_to">সর্বোচ্চ %1$d</string>
+    <string name="vset_line_group">টেস্টার গ্রুপে জয়েন করুন।</string>
+    <plurals name="vset_line_within">
+        <item quantity="one">3 ঘণ্টার মধ্যে অ্যাপটা ইনস্টল করুন।</item>
+        <item quantity="other">3 ঘণ্টার মধ্যে %1$dটা অ্যাপ ইনস্টল করুন।</item>
+    </plurals>
+    <plurals name="vset_line_by">
+        <item quantity="one">%2$s-এর মধ্যে অ্যাপটা ইনস্টল করুন।</item>
+        <item quantity="other">%2$s-এর মধ্যে %1$dটা অ্যাপ ইনস্টল করুন।</item>
+    </plurals>
+    <string name="vset_every_tonight">তারপর আজ রাত থেকে প্রতি রাতে সবগুলো খুলুন।</string>
+    <string name="vset_every_tomorrow">তারপর কাল থেকে প্রতি রাতে সবগুলো খুলুন।</string>
+    <string name="vset_done_by">[b]%1$s-এর মধ্যে শেষ হলে:[/b] আজ রাত কাউন্ট হবে। রাত 12টার আগে সবগুলো খুলুন।</string>
+    <string name="vset_done_after">[b]%1$s-এর পরে শেষ হলে:[/b] আজ রাত অপশনাল, তবু %2$s পাবেন।</string>
+    <string name="vset_tonight_pays">[b]আজ রাত অপশনাল[/b], তবু %1$s পাবেন।</string>
+    <string name="vset_from_tomorrow">কাল থেকে প্রতি রাতে সবগুলো খুলুন।</string>
+    <string name="vset_miss">এক রাত মিস করলেই বাদ।</string>
+    <string name="vset_miss_counts">কাউন্ট হয় এমন রাত মিস করলে বাদ।</string>
+    <string name="vset_miss_tomorrow">কাল থেকে এক রাত মিস করলেই বাদ।</string>
+    <string name="vset_start">সেটআপ শুরু করুন</string>
+    <string name="vset_first_tonight">আপনার প্রথম রাত [b]আজ[/b]। রাত 12টার আগে সব অ্যাপ খুলুন।</string>
+    <string name="vset_meter">[b]%2$dটার মধ্যে %1$dটা[/b] ইনস্টল হয়েছে</string>
+    <plurals name="vset_meter_reported">
+        <item quantity="one">[b]%2$dটার মধ্যে %1$dটা[/b] ইনস্টল, %3$dটা রিপোর্ট করা</item>
+        <item quantity="other">[b]%2$dটার মধ্যে %1$dটা[/b] ইনস্টল, %3$dটা রিপোর্ট করা</item>
+    </plurals>
+    <string name="vset_paused">সময় থেমে আছে</string>
+    <string name="vset_time_up">সময় শেষ</string>
+    <plurals name="vset_to_go">
+        <item quantity="one">আর %1$dটা বাকি।</item>
+        <item quantity="other">আর %1$dটা বাকি।</item>
+    </plurals>
+    <string name="vset_finish_by">%1$s-এর মধ্যে শেষ করলে আজ রাত কাউন্ট হবে।</string>
+    <string name="vset_counts">আজ রাত কাউন্ট হবে।</string>
+    <string name="vset_optional">আজ রাত অপশনাল।</string>
+    <string name="vset_first_tomorrow">আপনার প্রথম রাত কাল।</string>
+    <plurals name="vset_added">
+        <item quantity="one">%1$dটা অ্যাপ যোগ হয়েছে।</item>
+        <item quantity="other">%1$dটা অ্যাপ যোগ হয়েছে।</item>
+    </plurals>
+    <string name="vset_offline">আপনি অফলাইনে আছেন।</string>
+    <string name="vset_google_away">Google সাড়া দিচ্ছে না। আপনার সময় থেমে আছে।</string>
+    <plurals name="vset_not_counted">
+        <item quantity="one">%1$dটা অ্যাপ এখনো কাউন্ট হয়নি।</item>
+        <item quantity="other">%1$dটা অ্যাপ এখনো কাউন্ট হয়নি।</item>
+    </plurals>
+    <string name="vset_seconds">কয়েক সেকেন্ড লাগবে।</string>
+    <string name="vset_other_phone">আপনি এটা অন্য ফোনে শুরু করেছিলেন।</string>
+    <string name="vset_continue_here">এই ফোনে চালিয়ে যান</string>
+    <string name="vset_group">টেস্টার গ্রুপ</string>
+    <string name="vset_group_join">জয়েন</string>
+    <string name="vset_group_not_yet">এখনো না</string>
+    <string name="vset_group_no_answer">সাড়া নেই</string>
+    <string name="vset_row_not_play">Play থেকে না</string>
+    <string name="vset_row_wont">ইনস্টল হচ্ছে না?</string>
+    <string name="vset_row_new">crew-তে নতুন</string>
+    <string name="vset_row_not_counted">ইনস্টল হয়েছে, এখনো কাউন্ট হয়নি</string>
+    <string name="vset_row_report">তবু কাউন্ট হয়নি? রিপোর্ট করুন</string>
+    <string name="vset_give_back">জায়গা ছেড়ে দিন</string>
+    <string name="vset_dock_group">টেস্টার গ্রুপে জয়েন করুন</string>
+    <string name="vset_dock_install">%1$s ইনস্টল করুন</string>
+    <string name="vset_dock_remove">%1$s সরান</string>
+    <string name="vset_note">ডেভেলপারকে নোট (অপশনাল)</string>
+    <string name="vset_fourth">এটা 4 নম্বর অ্যাপ। পাঠালে আপনার সেটআপ শেষ হয়ে যাবে।</string>
+    <string name="vset_give_title">জায়গা ছেড়ে দেবেন?</string>
+    <string name="vset_give_line">অন্য কেউ এটা নিতে পারবে।</string>
+    <string name="vset_again_at">%2$s আপনি %1$s-এ আবার চেষ্টা করতে পারবেন।</string>
+    <string name="vset_give_keep">রেখে দিন</string>
+    <string name="vset_give_yes">ছেড়ে দিন</string>
+    <string name="vset_in_title">আপনি যোগ হয়ে গেছেন</string>
+    <string name="vset_in_line">আপনি এখন %1$s-এ volunteer।</string>
+    <string name="vset_step_tonight">আজ রাত 12টার আগে</string>
+    <string name="vset_step_tonight_optional">আজ রাত, অপশনাল</string>
+    <string name="vset_step_from_tomorrow">কাল থেকে</string>
+    <string name="vset_step_every_night">প্রতি রাতে সবগুলো খুলুন</string>
+    <plurals name="vset_step_open_all">
+        <item quantity="one">অ্যাপটা খুলুন</item>
+        <item quantity="other">%1$dটা অ্যাপই খুলুন</item>
+    </plurals>
+    <plurals name="vset_step_open_all_for">
+        <item quantity="one">অ্যাপটা খুলে %2$s নিন</item>
+        <item quantity="other">%1$dটা অ্যাপ খুলে %2$s নিন</item>
+    </plurals>
+    <string name="vset_step_finish">যে রাত শেষ করবেন</string>
+    <string name="vset_step_pay">প্রতিবার %1$s, মোট সর্বোচ্চ %2$d</string>
+    <string name="vset_open_crew">%1$s খুলুন</string>
+    <string name="vset_end_time">সময় শেষ হয়ে গেছে</string>
+    <string name="vset_end_open_again">জায়গাটা আবার খালি।</string>
+    <plurals name="vset_end_apps_count">
+        <item quantity="one">আপনার %1$dটা অ্যাপ এখনো কাউন্ট হয়ে আছে।</item>
+        <item quantity="other">আপনার %1$dটা অ্যাপ এখনো কাউন্ট হয়ে আছে।</item>
+    </plurals>
+    <string name="vset_end_unfit">%1$s এই ফোনে চলবে না</string>
+    <plurals name="vset_end_unfit_line">
+        <item quantity="one">এর %1$dটা অ্যাপ এই ফোনে ইনস্টল হবে না। অন্য crew মিলতে পারে।</item>
+        <item quantity="other">এর %1$dটা অ্যাপ এই ফোনে ইনস্টল হবে না। অন্য crew মিলতে পারে।</item>
+    </plurals>
+    <string name="vset_end_closed">%1$s-এ যথেষ্ট টেস্টার আছে</string>
+    <string name="vset_end_closed_line">একটা অ্যাপ ফিরে এসেছে, তাই এই জায়গা বন্ধ হলো।</string>
+    <string name="vset_end_crew">%1$s শেষ হয়ে গেছে</string>
+    <string name="vset_end_crew_line">এর run শেষ। অন্য crew-তে আপনাকে লাগতে পারে।</string>
+    <string name="vset_end_seat">আপনি আগে থেকেই %1$s-এ আছেন</string>
+    <string name="vset_end_seat_line">আপনার নিজের অ্যাপ এই crew-তে আছে, তাই এখানে volunteer হতে পারবেন না।</string>
+    <string name="vset_end_phone">এই ফোন আগে থেকেই %1$s-এ আছে</string>
+    <string name="vset_end_phone_line">এই ফোনের অন্য একটা অ্যাকাউন্ট সেখানে volunteer।</string>
+    <string name="vset_end_late">%1$s-এর জন্য দেরি হয়ে গেছে</string>
+    <string name="vset_end_late_line">এর শেষ রাত চলে এসেছে। অন্য crew-তে আপনাকে লাগতে পারে।</string>
+    <string name="vset_end_google_line">Google অনেকক্ষণ সাড়া দেয়নি। এতে আপনার কোনো ক্ষতি নেই।</string>
+    <string name="vset_end_gap_line">আমরা সময়মতো চেক করতে পারিনি। এতে আপনার কোনো ক্ষতি নেই।</string>
+    <string name="vset_end_gave">আপনি জায়গা ছেড়ে দিয়েছেন</string>
+    <string name="vset_gone">এই সেটআপ শেষ হয়ে গেছে</string>
+    <string name="vset_end_other">%1$s-এ আপনার জায়গা আবার খালি হয়েছে</string>
+    <string name="vset_end_other_line">এতে আপনার কোনো ক্ষতি নেই। অন্য crew-তে আপনাকে লাগতে পারে।</string>
+    <string name="vset_start_again">আবার শুরু করুন</string>
+    <string name="vset_other_crews">অন্য crew দেখুন</string>
+    <string name="vset_uninstall">অ্যাপগুলো আনইনস্টল করুন</string>
+    <string name="vset_cant_taken">জায়গাটা এইমাত্র কেউ নিয়ে নিয়েছে</string>
+    <string name="vset_cant_taken_line">অন্য কোনো crew-তে জায়গা থাকতে পারে।</string>
+    <string name="vset_cant_limit">আপাতত যথেষ্ট crew হয়েছে</string>
+    <string name="vset_cant_limit_line">আপনার একটা crew শেষ হলে আরেকটায় জয়েন করতে পারবেন।</string>
+    <string name="vset_cant_not_started">%1$s এখনো শুরু হয়নি</string>
+    <string name="vset_cant_not_started_line">প্রথম রাত শুরু হলে volunteer-রা জয়েন করেন।</string>
+    <string name="vset_cant_here">%1$s-এ আপনি জায়গা নিতে পারবেন না</string>
+    <string name="vset_cant_here_line">আপনার আগে থেকেই একটা আছে, বা আগে ছিল।</string>
+    <string name="vset_cant_setting_up">একবারে একটা সেটআপ</string>
+    <string name="vset_cant_setting_up_line">আগে যেটা শুরু করেছেন সেটা শেষ করুন।</string>
+    <string name="vset_cant_setting_up_open">ওটা খুলুন</string>
+    <string name="vset_cant_phone_busy">অন্য একটা অ্যাকাউন্ট এই ফোন ব্যবহার করছে</string>
+    <string name="vset_cant_phone_busy_line">সেটাতে একটা জায়গার সেটআপ চলছে। শেষ হলে আবার চেষ্টা করুন।</string>
+    <string name="vset_cant_wait">%1$s আপনার জন্য পরে খুলবে</string>
+    <string name="vset_cant_wait_all">আপনি এখনই আরেকটা সেটআপ শুরু করতে পারবেন না</string>
+    <string name="vset_card_chip">সেটআপ চলছে, %2$dটার %1$dটা</string>
+    <string name="vset_card_continue">চালিয়ে যান</string>
+    <string name="vset_one_at_a_time">একবারে একটা সেটআপ। আগে %1$s-এরটা শেষ করুন।</string>
+    <string name="vset_opens_at">আপনার জন্য খুলবে %1$s</string>
+    <string name="vset_wait_all_note">[b]%1$s[/b] থেকে আবার volunteer হতে পারবেন।</string>
+    <plurals name="vset_somebody">
+        <item quantity="one">একজন সেটআপ করছেন</item>
+        <item quantity="other">%1$d জন সেটআপ করছেন</item>
+    </plurals>
+    <string name="vset_not_tester_yet">এখনো টেস্টার না</string>
+    <string name="vset_starts_tonight">আজ রাতে শুরু</string>
+    <string name="vset_starts_tomorrow">কাল রাতে শুরু</string>
+    <plurals name="vset_run_optional">
+        <item quantity="one">অ্যাপটা খুলে %2$s নিন। কাল থেকে প্রতিটা রাত কাউন্ট হবে।</item>
+        <item quantity="other">%1$dটা অ্যাপ খুলে %2$s নিন। কাল থেকে প্রতিটা রাত কাউন্ট হবে।</item>
+    </plurals>
+</resources>

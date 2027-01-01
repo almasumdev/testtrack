@@ -215,6 +215,26 @@ A volunteer is under the same rule, but has no report and earns no skip. One who
 install opens the others one at a time, until the owner marks it down, the team lets it off or it
 leaves the crew.
 
+## Setting a volunteer spot up
+
+A volunteer installs every app first and is in only then. Start setup holds a spot for three hours
+(one that would end at night runs on to the morning). The setup page lists the testers group and
+the crew's apps, and the server confirms the volunteer by itself once all of them are in. The rules
+are the server's (its docs/volunteers.md, "Setup"); `domain/VolunteerSetup.kt` is what the app makes
+of its answer together with what is on the phone.
+
+- The server says each row's truth through a check: when TestTrack comes back in front, when an app
+  lands, after the group's sheet, and a few times in the background (`data/SetupCheck.kt`).
+- Only a copy from Google Play counts. An app that will not install is reported, up to three; a
+  fourth ends the setup, and the sheet says so before Send.
+- One setup at a time, on one phone. Opened on another phone it offers to go on there.
+- An older server sends no `apps` and `setup_until`, and then Volunteer joins at once, as before.
+- The first night is the day they join. With less than six hours of it left it is optional: it
+  still pays, and missing it is no miss. The Run tab says "Tonight is optional" and keeps it out of
+  every count of what is owed (`Crew.tonight` in `ui/CrewVolunteerModel.kt`).
+- A report lets off one night. An app reported before and still missing is asked for again, and its
+  tile says so and offers Report again (`reported_earlier` on the wire).
+
 ## A clean run pays the seat back
 
 Decided October 2026. When a crew closes, every member still in it who opened everything they

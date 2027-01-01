@@ -93,7 +93,7 @@ fun CrewOpenTab(
     val allow = !vm.firstLoad && !guide.join.signedOut && !guide.join.permissions
     val notify = vm.running > 0 && notificationsOff
     // The volunteer heading comes after the items over it and the crew box.
-    ShowSpot(list, volunteers, head = listOf(carded, guide.move, notify, allow).count { it } + 1)
+    ShowSpot(list, volunteers, head = listOf(carded, guide.move, notify, allow, volunteers?.hasMine == true).count { it } + 1)
     LazyColumn(
         Modifier.fillMaxSize(),
         state = list,
@@ -135,6 +135,8 @@ fun CrewOpenTab(
                 )
             }
         }
+        // A spot of their own comes before any offer.
+        volunteers?.let { myVolunteerSpots(it) }
         // The guide below is the app's own words and needs nothing from the server; only the box waits.
         item {
             LoadSwap(vm.firstLoad) { waiting ->
@@ -154,7 +156,8 @@ fun CrewOpenTab(
 /**
  * Brings the volunteer spot somebody asked to see into view, once the list of them is here. [head] is
  * where the volunteer heading stands in the list; the spots are the one item after it. A spot that is
- * gone by the time the list has been read is said in one line, over the ones that are left.
+ * gone by the time the list has been read is said in one line, over the ones that are left; one still
+ * there opens what a tap on it would: the sheet that starts it, or the reader's own setup or crew.
  */
 @Composable
 private fun ShowSpot(
@@ -171,21 +174,30 @@ private fun ShowSpot(
         if (spots == null && !failed) return@LaunchedEffect
         // The tab reads the list again as it shows: let that begin, so an older list is not taken for the answer.
         repeat(2) { withFrameNanos {} }
-        val at = spots.orEmpty().indexOfFirst { it.crewId == crewId }
+        val asked = spots.orEmpty().firstOrNull { it.crewId == crewId }
+        val offered = volunteers?.offered.orEmpty()
+        val at = offered.indexOfFirst { it.crewId == crewId }
         val reading = volunteers?.loading == true
-        if (at < 0 && reading) return@LaunchedEffect
+        if (asked == null && reading) return@LaunchedEffect
+        val mine = asked != null && at < 0
+        if (mine) {
+            // It is at the top of the tab, not among the offers.
+            inView = crewId
+        }
         if (inView != crewId) {
-            list.animateScrollToItem(head)
+            // With only the reader's own spots there is no such heading to go to.
+            if (offered.isNotEmpty() || volunteers?.hasMine != true) list.animateScrollToItem(head)
             val rows = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == head + 1 }
             // The rows are of one height, so the crew's place among them says how far down it is.
-            if (at > 0 && rows != null) list.animateScrollBy(rows.size.toFloat() * at / spots.orEmpty().size)
+            if (at > 0 && rows != null) list.animateScrollBy(rows.size.toFloat() * at / offered.size)
             inView = crewId
         }
         // From the list of before: whether it is still there is known once the new one is in.
         if (reading) return@LaunchedEffect
-        if (at < 0 && !failed) Snacks.info(tr(R.string.srv_volunteer_no_room))
+        if (asked == null && !failed) Snacks.info(tr(R.string.srv_volunteer_no_room))
         inView = null
         host.spotReached()
+        if (asked != null) volunteers?.open(asked)
     }
     // Left before the list came: it is not asked for again.
     DisposableEffect(host) { onDispose { host.spotReached() } }

@@ -103,7 +103,7 @@ fun openAllOf(
  * else's while one was never installed is not fair to its owner. Reporting it lifts it, and so does
  * a skip its owner earned by leaving the reader's own app unopened. One already opened never
  * locks, and nor do the reader's own app or one that is optional, let off or out tonight.
- * A volunteer is under the same rule.
+ * A volunteer is under the same rule, except on a first night that is optional.
  */
 fun openAllBlockers(
     crew: Crew,
@@ -111,7 +111,8 @@ fun openAllBlockers(
     sendingTonight: (CrewApp) -> Boolean = { false },
 ): List<CrewApp> =
     crew.apps.filter { app ->
-        !app.done &&
+        crew.volunteer?.optionalNight != true &&
+            !app.done &&
             !app.reported &&
             !app.pictureDue &&
             !sendingTonight(app) &&

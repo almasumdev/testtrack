@@ -10,6 +10,7 @@
     <string name="run_action_write">Yaz</string>
     <string name="run_action_add_screenshot">Görüntü ekle</string>
     <string name="run_action_report">Sorun bildir</string>
+    <string name="run_action_report_again">Yeniden bildir</string>
 
     <!-- The status line on an app's tile. -->
     <string name="run_tile_left">Turdan çıktı</string>
@@ -20,6 +21,8 @@
     <string name="run_tile_reported_tonight">Bugün için bildirildi</string>
     <string name="run_tile_play_required">Play sürümü gerekli</string>
     <string name="run_tile_not_installed">Yüklü değil</string>
+    <string name="run_tile_reported_before">Yüklü değil, daha önce bildirdin</string>
+    <string name="run_tile_reported_before_why">Bir bildirim tek gün geçerli. Hâlâ yüklenmiyorsa yeniden bildir.</string>
     <string name="run_tile_outside_play">Bu kopya Google Play dışından yüklenmiş. Testlerin sayılması için Play sürümünü yükle.</string>
     <string name="run_tile_update_required">Güncelleme gerekli</string>
     <string name="run_tile_update_available">Güncelleme var</string>

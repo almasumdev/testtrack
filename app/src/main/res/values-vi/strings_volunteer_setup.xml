@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Volunteer setup: the sheet, the setup page, how it ends and why it cannot start. -->
+<resources>
+    <string name="vset_a_night">mỗi ngày</string>
+    <string name="vset_up_to">Tối đa %1$d</string>
+    <string name="vset_line_group">Tham gia Google Group tester.</string>
+    <plurals name="vset_line_within">
+        <item quantity="other">Cài đủ %1$d app trong 3 giờ.</item>
+    </plurals>
+    <plurals name="vset_line_by">
+        <item quantity="other">Cài đủ %1$d app trước %2$s.</item>
+    </plurals>
+    <string name="vset_every_tonight">Sau đó mở tất cả mỗi ngày, bắt đầu từ tối nay.</string>
+    <string name="vset_every_tomorrow">Sau đó mở tất cả mỗi ngày, bắt đầu từ ngày mai.</string>
+    <string name="vset_done_by">[b]Xong trước %1$s:[/b] tối nay được tính. Mở tất cả trước 0 giờ.</string>
+    <string name="vset_done_after">[b]Xong sau %1$s:[/b] tối nay không bắt buộc, vẫn được %2$s.</string>
+    <string name="vset_tonight_pays">[b]Tối nay không bắt buộc[/b], mở thì vẫn được %1$s.</string>
+    <string name="vset_from_tomorrow">Từ ngày mai, mở tất cả mỗi ngày.</string>
+    <string name="vset_miss">Lỡ một ngày là bị loại.</string>
+    <string name="vset_miss_counts">Lỡ một ngày được tính thì bạn bị loại.</string>
+    <string name="vset_miss_tomorrow">Từ ngày mai, lỡ một ngày là bị loại.</string>
+    <string name="vset_start">Bắt đầu</string>
+    <string name="vset_first_tonight">Ngày đầu của bạn là [b]tối nay[/b]. Mở hết các app trước 0 giờ.</string>
+    <string name="vset_meter">Đã cài [b]%1$d/%2$d[/b]</string>
+    <plurals name="vset_meter_reported">
+        <item quantity="other">Đã cài [b]%1$d/%2$d[/b], đã báo lỗi %3$d</item>
+    </plurals>
+    <string name="vset_paused">Đã dừng giờ</string>
+    <string name="vset_time_up">Hết giờ</string>
+    <plurals name="vset_to_go">
+        <item quantity="other">Còn %1$d app.</item>
+    </plurals>
+    <string name="vset_finish_by">Xong trước %1$s thì tối nay được tính.</string>
+    <string name="vset_counts">Tối nay được tính.</string>
+    <string name="vset_optional">Tối nay không bắt buộc.</string>
+    <string name="vset_first_tomorrow">Ngày đầu của bạn là ngày mai.</string>
+    <plurals name="vset_added">
+        <item quantity="other">Đã thêm %1$d app.</item>
+    </plurals>
+    <string name="vset_offline">Bạn đang ngoại tuyến.</string>
+    <string name="vset_google_away">Google chưa phản hồi. Thời gian của bạn tạm dừng.</string>
+    <plurals name="vset_not_counted">
+        <item quantity="other">Còn %1$d app chưa được ghi nhận.</item>
+    </plurals>
+    <string name="vset_seconds">Mất vài giây.</string>
+    <string name="vset_other_phone">Bạn đã bắt đầu trên máy khác.</string>
+    <string name="vset_continue_here">Tiếp tục trên máy này</string>
+    <string name="vset_group">Google Group tester</string>
+    <string name="vset_group_join">Tham gia</string>
+    <string name="vset_group_not_yet">Chưa</string>
+    <string name="vset_group_no_answer">Không phản hồi</string>
+    <string name="vset_row_not_play">Không từ Play</string>
+    <string name="vset_row_wont">Không cài được?</string>
+    <string name="vset_row_new">Mới vào nhóm</string>
+    <string name="vset_row_not_counted">Đã cài, chưa ghi nhận</string>
+    <string name="vset_row_report">Vẫn chưa ghi nhận? Báo lỗi</string>
+    <string name="vset_give_back">Trả lại suất</string>
+    <string name="vset_dock_group">Tham gia Google Group tester</string>
+    <string name="vset_dock_install">Cài %1$s</string>
+    <string name="vset_dock_remove">Gỡ %1$s</string>
+    <string name="vset_note">Ghi chú cho lập trình viên (không bắt buộc)</string>
+    <string name="vset_fourth">Đây là app thứ 4. Gửi đi là lượt chuẩn bị của bạn kết thúc.</string>
+    <string name="vset_give_title">Trả lại suất?</string>
+    <string name="vset_give_line">Người khác có thể nhận suất này.</string>
+    <string name="vset_again_at">Bạn có thể thử lại %1$s từ %2$s.</string>
+    <string name="vset_give_keep">Giữ lại</string>
+    <string name="vset_give_yes">Trả lại</string>
+    <string name="vset_in_title">Bạn đã vào</string>
+    <string name="vset_in_line">Giờ bạn đang test giúp %1$s.</string>
+    <string name="vset_step_tonight">Tối nay, trước 0 giờ</string>
+    <string name="vset_step_tonight_optional">Tối nay, không bắt buộc</string>
+    <string name="vset_step_from_tomorrow">Từ ngày mai</string>
+    <string name="vset_step_every_night">Mở tất cả mỗi ngày</string>
+    <plurals name="vset_step_open_all">
+        <item quantity="other">Mở cả %1$d app</item>
+    </plurals>
+    <plurals name="vset_step_open_all_for">
+        <item quantity="other">Mở cả %1$d app để nhận %2$s</item>
+    </plurals>
+    <string name="vset_step_finish">Mỗi ngày bạn làm xong</string>
+    <string name="vset_step_pay">%1$s, tối đa %2$d</string>
+    <string name="vset_open_crew">Mở %1$s</string>
+    <string name="vset_end_time">Đã hết giờ</string>
+    <string name="vset_end_open_again">Suất đã mở lại.</string>
+    <plurals name="vset_end_apps_count">
+        <item quantity="other">%1$d app của bạn vẫn được tính.</item>
+    </plurals>
+    <string name="vset_end_unfit">%1$s không hợp với máy này</string>
+    <plurals name="vset_end_unfit_line">
+        <item quantity="other">%1$d app trong đó không cài được trên máy này. Nhóm khác có thể hợp hơn.</item>
+    </plurals>
+    <string name="vset_end_closed">%1$s đã đủ tester</string>
+    <string name="vset_end_closed_line">Có app quay lại nên suất này đã đóng.</string>
+    <string name="vset_end_crew">%1$s đã kết thúc</string>
+    <string name="vset_end_crew_line">Đợt test đã xong. Nhóm khác có thể đang cần bạn.</string>
+    <string name="vset_end_seat">Bạn đã ở trong %1$s</string>
+    <string name="vset_end_seat_line">App của bạn đang ở nhóm này nên bạn không test giúp ở đây được.</string>
+    <string name="vset_end_phone">Máy này đã ở trong %1$s</string>
+    <string name="vset_end_phone_line">Một tài khoản khác trên máy này đang test giúp ở đó.</string>
+    <string name="vset_end_late">Đã muộn để vào %1$s</string>
+    <string name="vset_end_late_line">Đã đến ngày cuối. Nhóm khác có thể đang cần bạn.</string>
+    <string name="vset_end_google_line">Google không phản hồi quá lâu. Bạn không bị ảnh hưởng gì.</string>
+    <string name="vset_end_gap_line">Chưa kiểm tra kịp. Bạn không bị ảnh hưởng gì.</string>
+    <string name="vset_end_gave">Bạn đã trả lại suất</string>
+    <string name="vset_gone">Lượt chuẩn bị này đã kết thúc</string>
+    <string name="vset_end_other">Suất của bạn ở %1$s đã mở lại</string>
+    <string name="vset_end_other_line">Bạn không bị ảnh hưởng gì. Nhóm khác có thể đang cần bạn.</string>
+    <string name="vset_start_again">Bắt đầu lại</string>
+    <string name="vset_other_crews">Xem nhóm khác</string>
+    <string name="vset_uninstall">Gỡ các app</string>
+    <string name="vset_cant_taken">Suất này vừa có người nhận</string>
+    <string name="vset_cant_taken_line">Nhóm khác có thể vẫn còn suất.</string>
+    <string name="vset_cant_limit">Bạn đang ở đủ số nhóm rồi</string>
+    <string name="vset_cant_limit_line">Khi một nhóm của bạn xong, bạn có thể vào nhóm khác.</string>
+    <string name="vset_cant_not_started">%1$s chưa bắt đầu</string>
+    <string name="vset_cant_not_started_line">Từ ngày 1 của đợt test mới nhận tình nguyện viên.</string>
+    <string name="vset_cant_here">Bạn không nhận được suất ở %1$s</string>
+    <string name="vset_cant_here_line">Bạn đang có chỗ ở đó, hoặc đã từng tham gia.</string>
+    <string name="vset_cant_setting_up">Mỗi lúc chỉ chuẩn bị một suất</string>
+    <string name="vset_cant_setting_up_line">Hãy làm xong suất bạn đã bắt đầu trước.</string>
+    <string name="vset_cant_setting_up_open">Mở</string>
+    <string name="vset_cant_phone_busy">Một tài khoản khác đang dùng máy này</string>
+    <string name="vset_cant_phone_busy_line">Tài khoản đó đang chuẩn bị một suất. Thử lại khi họ xong.</string>
+    <string name="vset_cant_wait">Bạn vào %1$s được sau</string>
+    <string name="vset_cant_wait_all">Bạn chưa bắt đầu suất mới được</string>
+    <string name="vset_card_chip">Đang chuẩn bị %1$d/%2$d</string>
+    <string name="vset_card_continue">Tiếp tục</string>
+    <string name="vset_one_at_a_time">Mỗi lúc chỉ chuẩn bị một suất. Làm xong %1$s trước.</string>
+    <string name="vset_opens_at">Mở cho bạn từ %1$s</string>
+    <string name="vset_wait_all_note">Bạn có thể test giúp lại từ [b]%1$s[/b].</string>
+    <plurals name="vset_somebody">
+        <item quantity="other">%1$d người đang chuẩn bị</item>
+    </plurals>
+    <string name="vset_not_tester_yet">Chưa là tester</string>
+    <string name="vset_starts_tonight">Bắt đầu tối nay</string>
+    <string name="vset_starts_tomorrow">Bắt đầu tối mai</string>
+    <plurals name="vset_run_optional">
+        <item quantity="other">Mở cả %1$d app để nhận %2$s. Từ ngày mai, ngày nào cũng được tính.</item>
+    </plurals>
+</resources>

@@ -40,6 +40,10 @@ data class ApiVolunteerMe(
     @SerialName("last_night") val lastNight: Int? = null,
     @SerialName("end_reason_key") val endReasonKey: String = "",
     @SerialName("end_reason_args") val endReasonArgs: JsonElement? = null,
+    /** Their first night is the day they joined, late enough that missing it is no miss. */
+    @SerialName("first_optional") val firstOptional: Boolean = false,
+    /** The local midnight that first night ends on; null when it is not the day they joined. */
+    @SerialName("first_until") val firstUntil: String? = null,
 )
 
 /** One volunteer in a crew, as its members see them: the same shape as a member's seat, with no app. */
@@ -56,6 +60,8 @@ data class ApiVolunteerRow(
     @SerialName("done_today") val doneToday: Int = 0,
     @SerialName("owed_today") val owedToday: Int = 0,
     @SerialName("night_done") val nightDone: Boolean = false,
+    /** Said only by a server with the first-day rule, on a first night that is the day they joined: whether it is optional. */
+    @SerialName("first_optional") val firstOptional: Boolean? = null,
     @SerialName("out_at") val outAt: String? = null,
     @SerialName("opened_mine_today") val openedMineToday: Boolean = false,
     @SerialName("opened_mine_at") val openedMineAt: String? = null,
@@ -85,6 +91,17 @@ data class ApiVolunteerSpot(
     val state: String = "open",
     /** The testers groups of the crew's closed apps; empty from an older server. */
     @SerialName("tester_groups") val testerGroups: List<String> = emptyList(),
+    /** Joining right now makes [firstNight] optional; null from a server without the first-day rule. */
+    @SerialName("first_optional") val firstOptional: Boolean? = null,
+    /** The local midnight the first night ends on. */
+    @SerialName("first_until") val firstUntil: String? = null,
+    /** Joining up to this moment makes the first night count. */
+    @SerialName("first_owed_before") val firstOwedBefore: String? = null,
+    /** How many apps to install, and when a setup started now would end; null when there are no setups. */
+    val apps: Int? = null,
+    @SerialName("setup_until") val setupUntil: String? = null,
+    /** With the state `wait`: when this crew takes the reader again. */
+    @SerialName("open_at") val openAt: String? = null,
 )
 
 /**
@@ -120,4 +137,9 @@ data class ApiVolunteerSpots(
     val blocked: String? = null,
     @SerialName("blocked_key") val blockedKey: String = "",
     @SerialName("blocked_args") val blockedArgs: JsonElement? = null,
+    /** setting_up, wait, limit or update_required; null when nothing blocks or from an older server. */
+    @SerialName("blocked_code") val blockedCode: String? = null,
+    @SerialName("wait_until") val waitUntil: String? = null,
+    /** The reader's open setup. */
+    val setup: ApiSpotSetup? = null,
 )

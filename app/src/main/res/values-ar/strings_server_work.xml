@@ -394,4 +394,17 @@
     <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
     <string name="srv_volunteer_end_app_back">عاد تطبيق إلى الجولة.</string>
     <string name="srv_volunteer_end_missed_night">فاتك اليوم %1$d.</string>
+
+    <string name="srv_volunteer_update_required">حدّث تطبيق TestTrack لتتمكن من التطوع.</string>
+    <string name="srv_volunteer_setup_elsewhere">تجهيز واحد في كل مرة. أكمل التجهيز في %1$s أولًا.</string>
+    <string name="srv_volunteer_setup_elsewhere_unnamed">تجهيز واحد في كل مرة. أكمل التجهيز الآخر أولًا.</string>
+    <string name="srv_volunteer_setup_here">أنت تجهّز مكانًا في هذه المجموعة بالفعل.</string>
+    <string name="srv_volunteer_setup_phone">حساب آخر على هذا الهاتف يجهّز مكانًا.</string>
+    <string name="srv_volunteer_setup_wait">لا يمكنك المحاولة في هذه المجموعة مرة أخرى بعد.</string>
+    <string name="srv_volunteer_setup_wait_all">لا يمكنك بدء تجهيز آخر بعد.</string>
+    <string name="srv_volunteer_setup_not_found">لا يوجد تجهيز كهذا.</string>
+    <string name="srv_volunteer_setup_other_phone">تجهيزك على هاتف آخر. ابدأه هنا للمتابعة.</string>
+    <string name="srv_volunteer_setup_app_gone">لم يعد هذا التطبيق في هذه المجموعة.</string>
+    <string name="srv_volunteer_setup_counted">هذا التطبيق محتسب بالفعل.</string>
+    <string name="srv_volunteer_setup_pick_reason">اختر ما حدث.</string>
 </resources>

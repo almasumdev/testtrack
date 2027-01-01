@@ -352,5 +352,31 @@
     <string name="srv_push_signin_undone_title">이전 Google 계정으로 되돌렸어요</string>
     <string name="srv_push_signin_undone_body">이 휴대전화에서 로그아웃됐어요. 이전 계정으로 로그인하세요.</string>
     <string name="srv_push_staff_signin_title">TestTrack 팀원의 Google 계정이 변경됐어요</string>
+
+    <plurals name="srv_push_setup_app_added_title">
+        <item quantity="other">%2$s에 앱 %1$d개가 추가됐어요</item>
+    </plurals>
+    <string name="srv_push_setup_app_added_body">%1$s 설치하면 끝나요.</string>
+    <string name="srv_push_setup_apps_added_body">설치하면 끝나요.</string>
+    <string name="srv_push_setup_hour_left_title">%1$s 남은 시간 1시간</string>
+    <plurals name="srv_push_setup_hour_left_body">
+        <item quantity="other">앱 %1$d개 남았어요.</item>
+    </plurals>
+    <string name="srv_push_setup_finish_body">TestTrack을 열고 참여 준비를 마쳐 주세요.</string>
+    <string name="srv_push_setup_in_title">%1$s 참여 완료</string>
+    <plurals name="srv_push_setup_in_tonight_body">
+        <item quantity="other">자정 전에 앱 %1$d개를 모두 열어 주세요.</item>
+    </plurals>
+    <string name="srv_push_setup_in_optional_body">오늘은 선택이에요. 내일부터는 매일이 포함돼요.</string>
+    <string name="srv_push_setup_in_tomorrow_body">내일부터 매일 모두 열어 주세요.</string>
+    <string name="srv_push_setup_expired_title">%1$s 준비 시간 종료</string>
+    <string name="srv_push_setup_expired_body">자리가 다시 열렸어요.</string>
+    <string name="srv_push_setup_expired_wait_body">TestTrack을 열면 언제 다시 시도할 수 있는지 볼 수 있어요.</string>
+    <string name="srv_push_setup_closed_body">앱 하나가 크루에 다시 들어왔어요.</string>
+    <string name="srv_push_setup_ended_title">%1$s 종료</string>
+    <string name="srv_push_setup_ended_body">기간이 끝났어요.</string>
+    <string name="srv_push_setup_over_title">%1$s 참여 준비가 끝났어요</string>
+    <string name="srv_push_setup_google_body">Google이 너무 오래 응답하지 않았어요. 불이익은 없어요.</string>
+    <string name="srv_push_setup_gap_body">제시간에 확인하지 못했어요. 불이익은 없어요.</string>
     <string name="srv_push_staff_signin_moved_body">TestTrack 팀이 %1$s 님이 로그인하는 Google 계정을 변경했어요.</string>
 </resources>

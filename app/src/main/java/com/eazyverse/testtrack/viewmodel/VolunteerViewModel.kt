@@ -9,11 +9,13 @@ import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.Device
 import com.eazyverse.testtrack.domain.FIRST_GROUP
+import com.eazyverse.testtrack.domain.FirstNight
 import com.eazyverse.testtrack.domain.serverCrewName
 import com.eazyverse.testtrack.domain.serverText
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
+import com.eazyverse.testtrack.net.ApiSpotSetup
 import com.eazyverse.testtrack.net.ApiVolunteerSpot
 import com.eazyverse.testtrack.net.ApiVolunteerSpots
 import com.eazyverse.testtrack.net.VolunteerIn
@@ -27,6 +29,8 @@ import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+import java.time.Duration
+import java.time.Instant
 import java.util.TimeZone
 
 /** Where the reader stands with one running crew on the volunteer list. */
@@ -55,6 +59,12 @@ enum class SpotState {
     /** The crew is on or past its last night: no night left to volunteer in. */
     TOO_LATE,
 
+    /** The reader is setting this one up. */
+    SETTING_UP,
+
+    /** Open again to the reader later: they gave a spot back here, or ran out of time. */
+    WAIT,
+
     /** A state this build does not know yet. Never joinable: the server may have a reason we can't read. */
     UNAVAILABLE,
     ;
@@ -70,6 +80,8 @@ enum class SpotState {
                 "released", "done" -> CLOSED
                 "too_late" -> TOO_LATE
                 "open" -> OPEN
+                "setting_up" -> SETTING_UP
+                "wait" -> WAIT
                 else -> UNAVAILABLE
             }
     }
@@ -100,10 +112,11 @@ internal fun keptPick(
     }
 
 /**
- * The only states the list shows, in its order: spots to take, then the ones the reader is in. A
- * state not named here, a new one from the server too, stays off the list.
+ * The only states the list shows, in its order: spots to take, the ones that open to the reader
+ * later, then the ones they are in. A state not named here, a new one from the server too, stays
+ * off the list.
  */
-private val LISTED = listOf(SpotState.OPEN, SpotState.VOLUNTEERING)
+private val LISTED = listOf(SpotState.OPEN, SpotState.WAIT, SpotState.SETTING_UP, SpotState.VOLUNTEERING)
 
 /** The crews the reader can act on, open spots first. */
 internal fun List<VolunteerSpot>.inListOrder(): List<VolunteerSpot> = filter { it.state in LISTED }.sortedBy { LISTED.indexOf(it.state) }
@@ -123,9 +136,25 @@ data class VolunteerSpot(
     val state: SpotState,
     /** The testers groups it takes to install the crew's apps. */
     val testerGroups: List<String> = listOf(FIRST_GROUP),
+    /** Whether [firstNight] would be optional; null from a server without the first-day rule. */
+    val firstOptional: Boolean? = null,
+    /** Joining up to this moment makes the first night count. */
+    val firstOwedBefore: Instant? = null,
+    /** The apps to install, and when a setup started now would end; null when joining is direct. */
+    val apps: Int? = null,
+    val setupUntil: Instant? = null,
+    /** With [SpotState.WAIT]: when it opens to the reader. */
+    val openAt: Instant? = null,
 ) {
-    /** "Night 6 of 14", never past the run's last night. */
-    val nightLine: String get() = tr(R.string.lobby_night_of, if (runDays > 0) minOf(day, runDays) else day, runDays)
+    /** The server holds a spot here while the apps are installed, rather than handing it over at once. */
+    val bySetup: Boolean get() = apps != null && setupUntil != null
+
+    /** The first night for somebody starting at [now]; null from a server that does not say. */
+    fun first(now: Instant): FirstNight? =
+        firstOptional?.let { FirstNight.of(firstNight, day, it, firstOwedBefore, setupUntil ?: now, now) }
+
+    /** "Night 6 of 14": never past the run's last night, and the first one before it has begun here. */
+    val nightLine: String get() = tr(R.string.lobby_night_of, (if (runDays > 0) minOf(day, runDays) else day).coerceAtLeast(1), runDays)
 }
 
 internal fun ApiVolunteerSpot.toSpot(): VolunteerSpot {
@@ -142,8 +171,28 @@ internal fun ApiVolunteerSpot.toSpot(): VolunteerSpot {
         tix = if (tix > 0) tix else nights * CrewRules.VOLUNTEER_NIGHT_TIX,
         state = SpotState.of(state),
         testerGroups = testerGroups.ifEmpty { listOf(FIRST_GROUP) },
+        firstOptional = firstOptional,
+        firstOwedBefore = phoneTime(firstOwedBefore),
+        apps = apps,
+        setupUntil = phoneTime(setupUntil),
+        openAt = phoneTime(openAt),
     )
 }
+
+/** The reader's open setup as the list knows it: enough for its card before its own answer is in. */
+data class OpenSetup(
+    val id: String,
+    val crewId: String,
+    val crewName: String,
+    val installed: Int,
+    val total: Int,
+    val endsAt: Instant?,
+    val left: Duration,
+    val paused: Boolean,
+)
+
+internal fun ApiSpotSetup.toOpenSetup() =
+    OpenSetup(id, crewId, crewName, installed, total, phoneTime(expiresAt), Duration.ofMillis(remainingMs), paused)
 
 /**
  * The Open tab's volunteer list and the sheet that takes a spot. Leaving is on the crew's own page
@@ -170,8 +219,20 @@ class VolunteerViewModel(
     /** Whether this account may take a spot at all, and the reason when not. */
     val blocked: String? get() = refused?.ifBlank { tr(R.string.lobby_vol_cant_now) }
 
+    /** The spot the reader is setting up, which no other can be started next to. */
+    var setup by mutableStateOf<OpenSetup?>(null)
+        private set
+
+    /** Every crew is closed to the reader until then, after two setups that ran out. */
+    var waitUntil by mutableStateOf<Instant?>(null)
+        private set
+
     /** The crew whose join sheet is open, or null. */
     var picked by mutableStateOf<VolunteerSpot?>(null)
+        private set
+
+    /** The open sheet's crew can't be had any more: the sheet slides away, and [pick] with null follows. */
+    var pickGone by mutableStateOf(false)
         private set
 
     var joining by mutableStateOf(false)
@@ -202,8 +263,10 @@ class VolunteerViewModel(
                     spots = fresh
                     CrewStrips.keep(StripList.VOLUNTEER, fresh.map { it.icons.size })
                     refused = if (got.canJoin) null else serverText(got.blocked.orEmpty(), got.blockedKey, got.blockedArgs)
+                    setup = got.setup?.toOpenSetup()
+                    waitUntil = if (got.blockedCode == "wait") phoneTime(got.waitUntil) else null
                     failed = false
-                    picked = keptPick(picked, fresh, joiningFor)
+                    if (picked != null && keptPick(picked, fresh, joiningFor) == null) pickGone = true
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -216,6 +279,7 @@ class VolunteerViewModel(
 
     fun pick(spot: VolunteerSpot?) {
         picked = spot
+        pickGone = false
     }
 
     /** Take a spot in [spot]'s crew from this phone; [onDone] gets the crew's id once it is the reader's. */
@@ -250,7 +314,7 @@ class VolunteerViewModel(
                 }
                 // The crew can't be joined: close its sheet, so the reason is read over the new list.
                 // A late answer leaves another crew's sheet alone.
-                if (e.endsJoin && picked?.crewId == spot.crewId) picked = null
+                if (e.endsJoin && picked?.crewId == spot.crewId) pickGone = true
                 load()
             } catch (_: Exception) {
                 Snacks.offline { join(app, spot, onDone) }

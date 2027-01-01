@@ -461,5 +461,40 @@
     <string name="srv_push_signin_undone_title">Прежний аккаунт Google возвращён</string>
     <string name="srv_push_signin_undone_body">На этом телефоне выполнен выход. Войдите с прежним аккаунтом.</string>
     <string name="srv_push_staff_signin_title">Сменился аккаунт Google в поддержке TestTrack</string>
+
+    <plurals name="srv_push_setup_app_added_title">
+        <item quantity="one">%2$s: добавлено %1$d приложение</item>
+        <item quantity="few">%2$s: добавлено %1$d приложения</item>
+        <item quantity="many">%2$s: добавлено %1$d приложений</item>
+        <item quantity="other">%2$s: добавлено %1$d приложений</item>
+    </plurals>
+    <string name="srv_push_setup_app_added_body">Чтобы закончить, установите %1$s.</string>
+    <string name="srv_push_setup_apps_added_body">Чтобы закончить, установите их.</string>
+    <string name="srv_push_setup_hour_left_title">%1$s: остался 1 час</string>
+    <plurals name="srv_push_setup_hour_left_body">
+        <item quantity="one">Осталось %1$d приложение.</item>
+        <item quantity="few">Осталось %1$d приложения.</item>
+        <item quantity="many">Осталось %1$d приложений.</item>
+        <item quantity="other">Осталось %1$d приложений.</item>
+    </plurals>
+    <string name="srv_push_setup_finish_body">Откройте TestTrack, чтобы закончить подготовку.</string>
+    <string name="srv_push_setup_in_title">%1$s: вы в команде</string>
+    <plurals name="srv_push_setup_in_tonight_body">
+        <item quantity="one">Откройте %1$d приложение до полуночи.</item>
+        <item quantity="few">Откройте все %1$d приложения до полуночи.</item>
+        <item quantity="many">Откройте все %1$d приложений до полуночи.</item>
+        <item quantity="other">Откройте все %1$d приложений до полуночи.</item>
+    </plurals>
+    <string name="srv_push_setup_in_optional_body">Сегодня по желанию. С завтрашнего дня каждый день в зачёт.</string>
+    <string name="srv_push_setup_in_tomorrow_body">Открывайте их все каждый день, начиная с завтрашнего.</string>
+    <string name="srv_push_setup_expired_title">%1$s: время вышло</string>
+    <string name="srv_push_setup_expired_body">Место снова свободно.</string>
+    <string name="srv_push_setup_expired_wait_body">Откройте TestTrack, чтобы узнать, когда можно попробовать снова.</string>
+    <string name="srv_push_setup_closed_body">В круг вернулось приложение.</string>
+    <string name="srv_push_setup_ended_title">%1$s: круг окончен</string>
+    <string name="srv_push_setup_ended_body">Эта команда закончила работу.</string>
+    <string name="srv_push_setup_over_title">%1$s: подготовка закончена</string>
+    <string name="srv_push_setup_google_body">Google слишком долго не отвечал. Вам в минус это не пойдёт.</string>
+    <string name="srv_push_setup_gap_body">Мы не успели это проверить. Вам в минус это не пойдёт.</string>
     <string name="srv_push_staff_signin_moved_body">Поддержка сменила аккаунт Google, с которым входит %1$s.</string>
 </resources>

@@ -172,10 +172,14 @@ private fun ChipText(
     )
 }
 
-/** A row of equal segments, each its own colour: seats taken, or days of the run. */
+/**
+ * A row of equal segments, each its own colour: seats taken, or days of the run. One with an
+ * [edge] is drawn as an outline in that colour over its fill, such as an app that was reported.
+ */
 @Composable
 internal fun SegmentMeter(
     count: Int,
+    edge: @Composable (Int) -> Color? = { null },
     fill: @Composable (Int) -> Color,
 ) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -185,7 +189,8 @@ internal fun SegmentMeter(
                     .weight(1f)
                     .height(7.dp)
                     .clip(RoundedCornerShape(4.dp))
-                    .background(fill(i)),
+                    .background(fill(i))
+                    .then(edge(i)?.let { Modifier.border(1.5.dp, it, RoundedCornerShape(4.dp)) } ?: Modifier),
             )
         }
     }

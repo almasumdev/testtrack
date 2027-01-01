@@ -8,6 +8,7 @@
     <string name="run_action_write">Escrever</string>
     <string name="run_action_add_screenshot">Enviar foto</string>
     <string name="run_action_report">Reportar</string>
+    <string name="run_action_report_again">Reportar de novo</string>
 
     <!-- Status line on an app's tile. -->
     <string name="run_tile_left">Saiu da rodada</string>
@@ -18,6 +19,8 @@
     <string name="run_tile_reported_tonight">Reportado hoje</string>
     <string name="run_tile_play_required">Exige versão do Play</string>
     <string name="run_tile_not_installed">Não instalado</string>
+    <string name="run_tile_reported_before">Não instalado, já reportado</string>
+    <string name="run_tile_reported_before_why">Cada aviso vale por um dia. Se ainda não der para instalar, reporte de novo.</string>
     <string name="run_tile_outside_play">Esta cópia foi instalada fora do Google Play. Instale a versão do Play para seus testes contarem.</string>
     <string name="run_tile_update_required">Atualização obrigatória</string>
     <string name="run_tile_update_available">Atualização disponível</string>

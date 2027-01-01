@@ -301,6 +301,9 @@ private fun lineOf(
         yesterday == Square.WAITING_LONG -> tr(R.string.cpage_line_waiting_long) to Tone.BAD
         member?.missedYesterday == true || yesterday == Square.MISSED -> tr(R.string.cpage_line_missed_yesterday) to Tone.WARN
         squares.getOrNull(day - 1) == Square.NOT_OWED -> tr(R.string.cpage_line_not_owed) to Tone.QUIET
+        // A volunteer's first night, nothing opened yet, and the server says whether it is optional.
+        tester.volunteer && day == tester.firstNight && member?.firstOptional != null && member.doneToday == 0 ->
+            tr(if (member.firstOptional) R.string.vset_starts_tomorrow else R.string.vset_starts_tonight) to Tone.QUIET
         else -> tr(R.string.cpage_line_not_yet) to Tone.QUIET
     }
 }

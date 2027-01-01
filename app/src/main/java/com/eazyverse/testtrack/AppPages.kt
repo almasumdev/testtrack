@@ -20,6 +20,7 @@ import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.UpdateTier
 import com.eazyverse.testtrack.net.ApiPost
 import com.eazyverse.testtrack.ui.*
+import com.eazyverse.testtrack.ui.VolunteerSetupPage
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import com.eazyverse.testtrack.viewmodel.CrewPicturesViewModel
 import kotlinx.serialization.json.Json
@@ -84,6 +85,7 @@ private fun PagesGraph(
                 onChangeAccount = { nav.push(Routes.CHANGE_ACCOUNT) },
                 onOpenInvites = { nav.push(Routes.INVITES) },
                 onOpenCrew = { nav.push(Routes.crew(it)) },
+                onOpenSetup = { nav.push(Routes.volunteerSetup(it)) },
                 onOpenChat = { nav.push(Routes.crewChat(it)) },
                 onOpenPrivate = { nav.push(PrivateRoutes.test(it)) },
                 onAskForApp = { nav.push(Routes.askFor(it)) },
@@ -171,6 +173,23 @@ private fun PagesGraph(
             val id = requireNotNull(entry.arguments?.getString("id"))
             val pictures: CrewPicturesViewModel = viewModel()
             Inset { CrewMembersPage(crews, id, onBack = { nav.popBackStack() }, pictures = pictures) }
+        }
+
+        composable(Routes.VOLUNTEER_SETUP, arguments = listOf(navArgument("id") { type = NavType.StringType })) { entry ->
+            // The Crew tab's own models, so its card and this page are one setup.
+            val home = remember(entry) { nav.getBackStackEntry(Routes.HOME) }
+            val id = requireNotNull(entry.arguments?.getString("id"))
+            Inset {
+                VolunteerSetupPage(
+                    viewModel(home),
+                    id,
+                    crews = viewModel(home),
+                    volunteers = viewModel(home),
+                    onBack = { if (nav.currentBackStackEntry == entry) nav.popBackStack() },
+                    onOpenCrew = { nav.swapFrom(entry, Routes.crew(it)) },
+                    onOpenSetup = { nav.swapFrom(entry, Routes.volunteerSetup(it)) },
+                )
+            }
         }
 
         appRoutes(nav, openCrew, openCircle)

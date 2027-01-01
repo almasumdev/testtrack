@@ -6,6 +6,7 @@
     <string name="run_action_write">Viết</string>
     <string name="run_action_add_screenshot">Thêm ảnh</string>
     <string name="run_action_report">Báo lỗi</string>
+    <string name="run_action_report_again">Báo lại</string>
 
     <!-- The status line on an app's tile, beside its button. Keep the short ones under 30 characters. -->
     <string name="run_tile_left">Đã rời đợt test</string>
@@ -16,6 +17,8 @@
     <string name="run_tile_reported_tonight">Tối nay đã báo lỗi</string>
     <string name="run_tile_play_required">Cần bản từ Play</string>
     <string name="run_tile_not_installed">Chưa cài</string>
+    <string name="run_tile_reported_before">Chưa cài, từng báo lỗi</string>
+    <string name="run_tile_reported_before_why">Mỗi lần báo lỗi chỉ tính cho một tối. Nếu vẫn không cài được, bạn báo lại nhé.</string>
     <string name="run_tile_outside_play">Bản này không cài từ Google Play. Cài bản trên Play thì lượt test mới được tính.</string>
     <string name="run_tile_update_required">Bắt buộc cập nhật</string>
     <string name="run_tile_update_available">Có bản cập nhật</string>

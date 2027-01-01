@@ -265,35 +265,9 @@ data class CrewMember(
     val volunteer: Boolean = false,
     /** Their first night in the run: 1 for a member unless put in part-way, later for a volunteer. */
     val firstNight: Int = 1,
+    /** A volunteer whose first night is the day they joined: whether it is theirs to skip. Null when it is not, or unsaid. */
+    val firstOptional: Boolean? = null,
 )
-
-/** How the reader is in a crew: with an app of their own, or as a volunteer with none. */
-enum class CrewRole { MEMBER, VOLUNTEER }
-
-/**
- * The reader's own volunteer spot in a crew. [state] is the server's: active, left, out (one
- * missed night), released (an app came back and took the spot), removed (by the team) or done.
- */
-data class CrewVolunteer(
-    val id: String,
-    val state: String = "active",
-    /** Whole nights paid so far, and the tix they came to. */
-    val nightsPaid: Int = 0,
-    val tixEarned: Int = 0,
-    /** Why the spot ended, in the server's words; blank while active. */
-    val endReason: String = "",
-    /** The last whole night that counted for them; null while active. */
-    val lastNight: Int? = null,
-    /** The server lets this spot report apps and take a report back. */
-    val canReport: Boolean = false,
-) {
-    /** The spot is over before the run: left, out, released or removed. Not a run that finished. */
-    val ended: Boolean get() = state in ENDED
-
-    private companion object {
-        val ENDED = setOf("left", "out", "released", "removed")
-    }
-}
 
 /**
  * One app owed a visit tonight.
@@ -312,6 +286,8 @@ data class CrewApp(
     val done: Boolean = false,
     /** Reported by this account as not installing, so it is excused rather than owed. */
     val reported: Boolean = false,
+    /** Reported on an earlier night by this volunteer, and not tonight: it is owed again. */
+    val reportedEarlier: Boolean = false,
     /** Opened tonight, but its picture is not on the server yet, so it has not counted. */
     val pictureDue: Boolean = false,
     /** This account's own night in the app's crew: the night its picture is kept and sent for. */
@@ -404,6 +380,8 @@ data class Crew(
     val volunteers: List<CrewMember> = emptyList(),
     /** The reader's own volunteer spot, when that is how they are in this crew; null for a member. */
     val volunteer: CrewVolunteer? = null,
+    /** Spots held by people still setting up to volunteer here. Never who. */
+    val settingUp: Int = 0,
 ) {
     /** A member with an app here, or a volunteer with none. */
     val role: CrewRole get() = if (volunteer != null) CrewRole.VOLUNTEER else CrewRole.MEMBER

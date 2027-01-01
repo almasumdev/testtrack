@@ -139,3 +139,12 @@ ui/TopCardFaces.kt | Crew 19 | made-up data for the Android Studio previews
 ui/TopCardFaces.kt | Short pause on Sunday | made-up data for the Android Studio previews
 ui/TopCardFaces.kt | See the crews | made-up data for the Android Studio previews
 ui/TopCardFaces.kt | The app may not load for a few minutes. | made-up data for the Android Studio previews
+ui/VolunteerSetupPreviews.kt | Setup, small phone | a preview's name or sample data, only the IDE shows it
+ui/VolunteerSetupPreviews.kt | Setup, big text | a preview's name or sample data, only the IDE shows it
+ui/VolunteerSetupPreviews.kt | Setup, dark | a preview's name or sample data, only the IDE shows it
+ui/VolunteerSetupPreviews.kt | Quiet Timer | a preview's name or sample data, only the IDE shows it
+ui/VolunteerSetupPreviews.kt | Word Ladder | a preview's name or sample data, only the IDE shows it
+ui/VolunteerSetupPreviews.kt | Plant Diary | a preview's name or sample data, only the IDE shows it
+ui/VolunteerSetupPreviews.kt | Daily Tasks | a preview's name or sample data, only the IDE shows it
+ui/VolunteerSetupPreviews.kt | Trail Notes | a preview's name or sample data, only the IDE shows it
+ui/VolunteerSetupPreviews.kt | Crew 65 | a preview's name or sample data, only the IDE shows it

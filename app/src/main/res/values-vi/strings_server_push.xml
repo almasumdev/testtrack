@@ -369,5 +369,31 @@
     <string name="srv_push_signin_undone_title">Đã đổi lại tài khoản Google cũ</string>
     <string name="srv_push_signin_undone_body">Máy này đã bị đăng xuất. Hãy đăng nhập bằng tài khoản trước đó.</string>
     <string name="srv_push_staff_signin_title">Tài khoản Google của một admin TestTrack đã đổi</string>
+
+    <plurals name="srv_push_setup_app_added_title">
+        <item quantity="other">%2$s vừa thêm %1$d app</item>
+    </plurals>
+    <string name="srv_push_setup_app_added_body">Cài %1$s để hoàn tất.</string>
+    <string name="srv_push_setup_apps_added_body">Cài các app đó để hoàn tất.</string>
+    <string name="srv_push_setup_hour_left_title">Còn 1 giờ ở %1$s</string>
+    <plurals name="srv_push_setup_hour_left_body">
+        <item quantity="other">Còn %1$d app.</item>
+    </plurals>
+    <string name="srv_push_setup_finish_body">Mở TestTrack để chuẩn bị cho xong.</string>
+    <string name="srv_push_setup_in_title">Bạn đã vào %1$s</string>
+    <plurals name="srv_push_setup_in_tonight_body">
+        <item quantity="other">Mở cả %1$d app trước 0 giờ.</item>
+    </plurals>
+    <string name="srv_push_setup_in_optional_body">Tối nay không bắt buộc. Từ ngày mai, ngày nào cũng được tính.</string>
+    <string name="srv_push_setup_in_tomorrow_body">Mở tất cả mỗi ngày, bắt đầu từ ngày mai.</string>
+    <string name="srv_push_setup_expired_title">Đã hết giờ ở %1$s</string>
+    <string name="srv_push_setup_expired_body">Suất đã mở lại.</string>
+    <string name="srv_push_setup_expired_wait_body">Mở TestTrack để xem khi nào thử lại được.</string>
+    <string name="srv_push_setup_closed_body">Có app quay lại đợt test.</string>
+    <string name="srv_push_setup_ended_title">%1$s đã kết thúc</string>
+    <string name="srv_push_setup_ended_body">Đợt test đã xong.</string>
+    <string name="srv_push_setup_over_title">Lượt chuẩn bị ở %1$s đã kết thúc</string>
+    <string name="srv_push_setup_google_body">Google không phản hồi quá lâu. Bạn không bị ảnh hưởng gì.</string>
+    <string name="srv_push_setup_gap_body">Chưa kiểm tra kịp. Bạn không bị ảnh hưởng gì.</string>
     <string name="srv_push_staff_signin_moved_body">Admin đã đổi tài khoản Google mà %1$s dùng để đăng nhập.</string>
 </resources>

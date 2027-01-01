@@ -94,6 +94,8 @@ class PushService : FirebaseMessagingService() {
                 putExtra(TappedNote.EXTRA_NOTE_KIND, data["kind"])
                 putExtra(TappedNote.EXTRA_NOTE_REF, data["ref"])
                 putExtra(TappedNote.EXTRA_NOTE_SEAT, data["seat_id"])
+                putExtra(TappedNote.EXTRA_NOTE_EVENT, data["event"])
+                putExtra(TappedNote.EXTRA_NOTE_SETUP, data["setup_id"])
             }
         val slot = noteSlot(data)
         val pending =

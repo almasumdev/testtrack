@@ -7,6 +7,7 @@
     <string name="run_action_write">書く</string>
     <string name="run_action_add_screenshot">画像を追加</string>
     <string name="run_action_report">報告</string>
+    <string name="run_action_report_again">もう一度報告</string>
 
     <!-- The status line on an app's tile. -->
     <string name="run_tile_left">クルーから外れました</string>
@@ -17,6 +18,8 @@
     <string name="run_tile_reported_tonight">今日の分は報告済み</string>
     <string name="run_tile_play_required">Play版が必要</string>
     <string name="run_tile_not_installed">未インストール</string>
+    <string name="run_tile_reported_before">未インストール、以前に報告済み</string>
+    <string name="run_tile_reported_before_why">報告が有効なのはその日だけです。まだインストールできない場合は、もう一度報告してください。</string>
     <string name="run_tile_outside_play">これはGoogle Play以外から入れたアプリです。テストをカウントするにはPlay版を入れてください。</string>
     <string name="run_tile_update_required">更新が必要</string>
     <string name="run_tile_update_available">更新があります</string>

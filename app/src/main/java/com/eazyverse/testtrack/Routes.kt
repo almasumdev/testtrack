@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack
 
 import android.net.Uri
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
 
 object Routes {
@@ -38,6 +39,11 @@ object Routes {
     const val CREW_CHAT = "crew/{id}/chat"
 
     fun crewChat(id: String) = "crew/${Uri.encode(id)}/chat"
+
+    /** A volunteer spot being set up: its group, its apps, and how it ended. */
+    const val VOLUNTEER_SETUP = "volunteer-setup/{id}"
+
+    fun volunteerSetup(id: String) = "volunteer-setup/${Uri.encode(id)}"
 
     /** Where Settings was up to 2.8.2. Never opened; see [oldSettingsRoute]. */
     const val OLD_SETTINGS = "settings"
@@ -98,4 +104,15 @@ internal fun NavHostController.push(route: String) {
 internal fun NavHostController.swap(route: String) {
     popBackStack()
     push(route)
+}
+
+/**
+ * [swap] for an answer that took its time: only while [page] is still the one showing. Once the
+ * reader has left it, whatever they went to stays.
+ */
+internal fun NavHostController.swapFrom(
+    page: NavBackStackEntry,
+    route: String,
+) {
+    if (currentBackStackEntry == page) swap(route)
 }

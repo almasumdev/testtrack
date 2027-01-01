@@ -7,6 +7,7 @@
     <string name="run_action_write">Écrire</string>
     <string name="run_action_add_screenshot">Ajouter</string>
     <string name="run_action_report">Signaler</string>
+    <string name="run_action_report_again">Signaler à nouveau</string>
 
     <!-- The status line on an app's tile, beside its button. -->
     <string name="run_tile_left">Hors session</string>
@@ -17,6 +18,8 @@
     <string name="run_tile_reported_tonight">Signalée pour ce soir</string>
     <string name="run_tile_play_required">Copie Play requise</string>
     <string name="run_tile_not_installed">Non installée</string>
+    <string name="run_tile_reported_before">Non installée, déjà signalée</string>
+    <string name="run_tile_reported_before_why">Un signalement vaut pour un seul soir. Si elle ne s\'installe toujours pas, signalez-la à nouveau.</string>
     <string name="run_tile_outside_play">Cette copie ne vient pas de Google Play. Installez la version Play pour que vos tests comptent.</string>
     <string name="run_tile_update_required">Mise à jour requise</string>
     <string name="run_tile_update_available">Mise à jour dispo</string>

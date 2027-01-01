@@ -325,4 +325,16 @@
 
     <string name="srv_volunteer_end_app_back">Una app volvió a la ronda.</string>
     <string name="srv_volunteer_end_missed_night">Falló la noche %1$d.</string>
+    <string name="srv_volunteer_update_required">Actualiza TestTrack para ser voluntario.</string>
+    <string name="srv_volunteer_setup_elsewhere">Una preparación a la vez. Termina primero %1$s.</string>
+    <string name="srv_volunteer_setup_elsewhere_unnamed">Una preparación a la vez. Termina primero la otra.</string>
+    <string name="srv_volunteer_setup_here">Ya estás preparando un lugar en este equipo.</string>
+    <string name="srv_volunteer_setup_phone">Otra cuenta en este teléfono está preparando un lugar.</string>
+    <string name="srv_volunteer_setup_wait">Aún no puedes volver a intentarlo en este equipo.</string>
+    <string name="srv_volunteer_setup_wait_all">Aún no puedes empezar otra preparación.</string>
+    <string name="srv_volunteer_setup_not_found">Esa preparación no existe.</string>
+    <string name="srv_volunteer_setup_other_phone">Tu preparación está en otro teléfono. Empiézala aquí para seguir.</string>
+    <string name="srv_volunteer_setup_app_gone">Esa app ya no está en este equipo.</string>
+    <string name="srv_volunteer_setup_counted">Esa app ya cuenta.</string>
+    <string name="srv_volunteer_setup_pick_reason">Elige qué salió mal.</string>
 </resources>

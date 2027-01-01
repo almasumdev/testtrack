@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="srv_push_chat_named_line">%1$s: %2$s</string>
 
     <!-- ===== Crew chat. ===== -->
@@ -424,5 +424,36 @@
     <string name="srv_push_signin_undone_title">Sua conta do Google antiga voltou</string>
     <string name="srv_push_signin_undone_body">Este celular saiu da conta. Entre com a sua conta anterior.</string>
     <string name="srv_push_staff_signin_title">Mudou a conta do Google de um moderador</string>
+    <plurals name="srv_push_setup_app_added_title">
+        <item quantity="one">%1$d app foi adicionado à %2$s</item>
+        <item quantity="many">%1$d apps foram adicionados à %2$s</item>
+        <item quantity="other">%1$d apps foram adicionados à %2$s</item>
+    </plurals>
+    <string name="srv_push_setup_app_added_body">Instale %1$s para terminar.</string>
+    <string name="srv_push_setup_apps_added_body">Instale os apps para terminar.</string>
+    <string name="srv_push_setup_hour_left_title">Falta 1 hora na %1$s</string>
+    <plurals name="srv_push_setup_hour_left_body">
+        <item quantity="one">Falta %1$d app.</item>
+        <item quantity="many">Faltam %1$d apps.</item>
+        <item quantity="other">Faltam %1$d apps.</item>
+    </plurals>
+    <string name="srv_push_setup_finish_body">Abra o TestTrack para terminar sua preparação.</string>
+    <string name="srv_push_setup_in_title">Você entrou na %1$s</string>
+    <plurals name="srv_push_setup_in_tonight_body" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Abra o app antes da meia-noite.</item>
+        <item quantity="many">Abra os %1$d apps antes da meia-noite.</item>
+        <item quantity="other">Abra os %1$d apps antes da meia-noite.</item>
+    </plurals>
+    <string name="srv_push_setup_in_optional_body">Hoje é opcional. A partir de amanhã, todo dia conta.</string>
+    <string name="srv_push_setup_in_tomorrow_body">Abra todos os dias, a partir de amanhã.</string>
+    <string name="srv_push_setup_expired_title">O tempo acabou na %1$s</string>
+    <string name="srv_push_setup_expired_body">A vaga foi liberada.</string>
+    <string name="srv_push_setup_expired_wait_body">Abra o TestTrack para ver quando tentar de novo.</string>
+    <string name="srv_push_setup_closed_body">Um app voltou para a rodada.</string>
+    <string name="srv_push_setup_ended_title">A %1$s encerrou</string>
+    <string name="srv_push_setup_ended_body">A rodada dela acabou.</string>
+    <string name="srv_push_setup_over_title">Sua preparação na %1$s acabou</string>
+    <string name="srv_push_setup_google_body">O Google demorou demais para responder. Isso não conta contra você.</string>
+    <string name="srv_push_setup_gap_body">Não conseguimos verificar a tempo. Isso não conta contra você.</string>
     <string name="srv_push_staff_signin_moved_body">A moderação trocou a conta do Google que %1$s usa para entrar.</string>
 </resources>

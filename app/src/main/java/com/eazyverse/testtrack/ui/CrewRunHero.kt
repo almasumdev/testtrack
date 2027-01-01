@@ -32,6 +32,8 @@ internal fun RunHero(
     val next = if (last) tr(R.string.run_hero_was_last) else tr(R.string.run_hero_day_begins, crew.ownDay + 1)
     // Put back tonight: nothing is owed, and the list below is there for whoever wants it.
     val optional = crew.apps.isEmpty() && crew.optional.isNotEmpty()
+    // A volunteer's first night with little of the day left: theirs to do, and paid, but not owed.
+    val firstOptional = crew.volunteer?.optionalNight == true && !done
     // Done with nothing else to say: the night as a grid of its days. A volunteer's keeps the hero, for its paid nights.
     if (done && !optional && crew.volunteer == null) {
         TonightDoneCard(crew, if (crew.apps.isEmpty()) followedBy(R.string.run_hero_nothing_tonight, next) else next)
@@ -46,6 +48,10 @@ internal fun RunHero(
             done && crew.apps.isEmpty() -> followedBy(R.string.run_hero_nothing_tonight, next)
             done -> tr(R.string.common_join_sentences, trn(R.plurals.run_hero_all_opened, crew.apps.size), next)
             crew.atRisk -> tr(R.string.run_miss_tonight_too)
+            firstOptional -> {
+                val all = crew.apps.count { !it.reported }
+                trn(R.plurals.vset_run_optional, all, all, trn(R.plurals.common_tix, CrewRules.VOLUNTEER_NIGHT_TIX))
+            }
             // Apps not on this phone have their own card under the hero, so the line never says it.
             refused.size == 1 && actions.sideloaded(refused.first().packageName) ->
                 tr(R.string.run_hero_not_from_play, refused.first().label)
@@ -81,7 +87,7 @@ internal fun RunHero(
             },
         headline =
             when {
-                optional -> tr(R.string.run_hero_optional)
+                optional || firstOptional -> tr(R.string.run_hero_optional)
                 done -> tr(R.string.run_hero_done)
                 else -> trn(R.plurals.run_hero_left_tonight, owed.size)
             },

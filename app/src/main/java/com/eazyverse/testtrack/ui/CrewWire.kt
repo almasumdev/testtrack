@@ -124,6 +124,7 @@ fun ApiSeat.toApp(
     // A report from this account excuses it from this app: something that will not install
     // is not something anybody can open.
     reported = reported,
+    reportedEarlier = reportedEarlier,
     pictureDue = pictureDue,
     day = day,
     versionCode = versionCode,
@@ -208,6 +209,7 @@ fun ApiCrew.toCrew(member: Boolean = true): Crew {
         chatUnread = chatUnread,
         chatMuted = chatMuted,
         volunteers = volunteers.map { it.toMember() },
+        settingUp = settingUpCount?.takeIf { settingUp && it > 0 } ?: if (settingUp) 1 else 0,
     )
 }
 
@@ -232,6 +234,7 @@ fun ApiVolunteerRow.toMember() =
         outAt = outAt.orEmpty(),
         volunteer = true,
         firstNight = firstNight,
+        firstOptional = firstOptional,
     )
 
 /**
@@ -256,6 +259,7 @@ fun ApiCrew.toVolunteerCrew(): Crew {
             endReason = serverText(me.endReason, me.endReasonKey, me.endReasonArgs),
             lastNight = me.lastNight,
             canReport = canReport == true,
+            optionalNight = me.firstOptional == true && me.state == "active" && day == first,
         )
     val waiting = !mine.ended && me.state == "active" && day < first
     val going = !waiting && me.state == "active" && day in 1..base.runDays
