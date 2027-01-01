@@ -111,13 +111,15 @@ internal fun RunHero(
         },
         extra = {
             val here = step.ids.size
+            // None when feedback is the step for an app off tonight: it is not in tonight's list.
+            val only = night.apps.singleOrNull()
             NightStepAction(
                 night,
                 listOf(crew),
                 actions,
                 runLabel =
                     when {
-                        here == 1 -> tr(R.string.run_open_app, night.apps.first().label)
+                        here == 1 && only != null -> tr(R.string.run_open_app, only.label)
                         missing.isEmpty() && refused.isEmpty() -> trn(R.plurals.run_hero_open_all, here)
                         missing.isEmpty() -> trn(R.plurals.run_hero_open_other, here)
                         else -> trn(R.plurals.run_hero_open_on_phone, here)

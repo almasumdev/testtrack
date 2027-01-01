@@ -203,8 +203,11 @@ internal class DockFloat(
     /** The app speaks another language: a control that is up is made again in it, closed, on its edge. */
     fun languageChanged() {
         val up = view != null
+        val unseen = hidden
         hide()
         made = null
+        // A picture being taken right now must not get the new window in it.
+        hidden = unseen && up
         if (up) show()
     }
 
