@@ -148,6 +148,8 @@ sealed interface MovedUi {
         /** Null where there is no date to name. */
         val undoUntil: Long?,
         val signInWith: String = "",
+        /** Only about signing in with [signInWith]. */
+        val note: AccountNote? = null,
     ) : MovedUi
 
     /** [account] is the one a change went to, and it was taken back from there to [backTo], partly hidden. */

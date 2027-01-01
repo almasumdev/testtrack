@@ -1,6 +1,6 @@
 package com.eazyverse.testtrack.domain
 
-import java.time.temporal.ChronoUnit
+import java.time.Duration
 
 /*
  * The rules of changing the Google account that need no phone: what an answer to a change, a check
@@ -74,6 +74,12 @@ const val FIXED_STAFF = "staff"
 /** How long a change can be changed back, as the server counts it. */
 private const val UNDO_DAYS = 14L
 
+/** The time the server names in [iso] as this phone's clock will read then, epoch milliseconds: see [ServerClock]. */
+fun onPhoneMillis(
+    iso: String?,
+    ahead: Duration = ServerClock.ahead,
+): Long? = instantOf(iso)?.let { ServerClock.onPhone(it, ahead).toEpochMilli() }
+
 /**
  * When the last change was made, epoch milliseconds: [changedAt] as the profile says it, or counted
  * from its [undoUntil] where an older server does not. Null once that time is over at [now], or with
@@ -83,9 +89,10 @@ fun accountChangedAt(
     undoUntil: String?,
     now: Long,
     changedAt: String? = null,
+    ahead: Duration = ServerClock.ahead,
 ): Long? {
-    val until = instantOf(undoUntil)?.takeIf { it.toEpochMilli() > now } ?: return null
-    return (instantOf(changedAt) ?: until.minus(UNDO_DAYS, ChronoUnit.DAYS)).toEpochMilli()
+    val until = onPhoneMillis(undoUntil, ahead)?.takeIf { it > now } ?: return null
+    return onPhoneMillis(changedAt, ahead) ?: (until - Duration.ofDays(UNDO_DAYS).toMillis())
 }
 
 /** What a refused sign-in of a changed account says. */
@@ -103,8 +110,9 @@ data class MovedFacts(
 fun movedFacts(
     details: Map<String, String>,
     now: Long,
+    ahead: Duration = ServerClock.ahead,
 ): MovedFacts {
-    val until = instantOf(details["undo_until"])?.toEpochMilli()
+    val until = onPhoneMillis(details["undo_until"], ahead)
     val open = until != null && until > now
     return MovedFacts(details["email"].orEmpty(), until, open, undone = !open && details["undone"] == "true")
 }

@@ -56,6 +56,8 @@ object AccountMoved {
 
     /** Signed out on this phone the same way, for a sign-in that turned out to be another account's. */
     fun signOut() {
+        // This session is a good one, so it is ended on the server too.
+        ApiSession.queueRevocation()
         ApiSession.clear()
         Live.reset()
         FirebaseAuth.getInstance().signOut()

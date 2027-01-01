@@ -102,6 +102,7 @@ fun SignInSheet(
     }
     val context = LocalContext.current
     val activity = context.findActivity()
+    val askLock = rememberPhoneLock { vm.lockAnswered(activity, it) }
     // Set just before the sheet closes itself, so the frame's close ends in onSignedIn rather than
     // onDismiss, which would forget whatever was waiting on the sign in.
     var done by remember { mutableStateOf(false) }
@@ -150,7 +151,7 @@ fun SignInSheet(
             reason = reason,
             ui = ui,
             // Still about a changed account: the next one picked must not be that one again.
-            onPress = { if (vm.moved == null) vm.signIn(activity) else vm.useAnotherAccount(activity) },
+            onPress = { vm.again(activity) },
             onAddAccount = { addGoogleAccount(context) },
             onClose = { close {} },
             onOk = {
@@ -160,9 +161,10 @@ fun SignInSheet(
             moved = moved,
             movedActions =
                 MovedActions(
-                    onChangeBack = { vm.changeBack(activity) },
+                    onChangeBack = { vm.changeBack(activity, askLock) },
                     onAddAccount = { addGoogleAccount(context) },
                     onAnother = { vm.useAnotherAccount(activity) },
+                    onSignInWith = { vm.signInWith(activity, it) },
                     onSupport = { writeAboutAccount(context, vm.address) },
                     onOk = { close {} },
                 ),

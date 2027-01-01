@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.eazyverse.testtrack.data.AccountChangeStore
 import com.eazyverse.testtrack.data.AppScope
 import com.eazyverse.testtrack.data.GoogleAccount
 import com.eazyverse.testtrack.data.sizedGooglePhoto
@@ -51,6 +52,13 @@ open class AccountUndoing internal constructor(
     private var lostWith: String? = null
     private var job: Job? = null
 
+    /** A change back is on its way, and decides itself what becomes of the session. */
+    internal val busy: Boolean get() = job?.isActive == true
+
+    /** Changing back from a phone that is signed in asks for the phone's own lock first, as changing does. */
+    internal val asksLock: Boolean
+        get() = (ui as? MovedUi.CanChangeBack)?.let { port.signedIn || it.account.email.isEmpty() } == true
+
     init {
         scope.launch { AccountMoved.notice.collect { show(it) } }
     }
@@ -59,7 +67,18 @@ open class AccountUndoing internal constructor(
     internal fun hold(account: GoogleAccount?) {
         val notice = AccountMoved.notice.value
         show(notice)
-        picked = if (account != null && notice != null) account to notice.proof else null
+        picked = if (account != null && notice != null && sameEmail(account.email, notice.email)) account to notice.proof else null
+    }
+
+    /** "Sign in with" the new address was pressed, and [chosen] is not that one. Nobody was signed in. */
+    internal fun notThatOne(chosen: String) {
+        val step = ui
+        ui =
+            when (step) {
+                is MovedUi.CanChangeBack -> step.copy(note = AccountNote.WrongAccount(chosen, step.signInWith))
+                is MovedUi.Over -> step.copy(note = AccountNote.WrongAccount(chosen, step.signInWith))
+                else -> step
+            }
     }
 
     private fun show(notice: AccountMoved.Notice?) {
@@ -193,6 +212,8 @@ open class AccountUndoing internal constructor(
         val ask =
             suspend {
                 val tokens = port.patience.askAgain(onLost = { lostWith = account.email }) { port.undo(body, it) }
+                // Whatever was still asked about an earlier change is answered by this.
+                AccountChangeStore.end(context)
                 switch.apply(context, tokens, account)
             }
         // This phone's own session ends with the undo: nothing may notice before the new one is in.
@@ -217,6 +238,7 @@ open class AccountUndoing internal constructor(
         }
         // Only the account it was sent with can have been changed back.
         if (refusal(e) != ChangeRefusal.UNDO_OVER || !sameEmail(with, account.email)) return false
+        AccountChangeStore.end(context)
         try {
             if (switch.signIn(context, account, userId)) return true
         } catch (x: ApiError) {
@@ -224,7 +246,9 @@ open class AccountUndoing internal constructor(
             if (x.code == AccountMoved.CODE) return false
             throw x
         }
-        forget()
+        // Which account it is about stays known, for the next try.
+        picked = null
+        lostWith = null
         throw OtherAccount()
     }
 
@@ -275,7 +299,8 @@ open class AccountUndoing internal constructor(
         }
         val refusal = refusal(e)
         if (refusal == ChangeRefusal.UNDO_OVER && (!unnamed || clock() >= step.undoUntil)) {
-            ui = MovedUi.Over(step.account, step.movedTo, step.undoUntil, step.signInWith)
+            // Ruled out for another reason while the time still runs: then there is no date to name.
+            ui = MovedUi.Over(step.account, step.movedTo, step.undoUntil.takeIf { clock() >= it }, step.signInWith)
             return
         }
         val note =

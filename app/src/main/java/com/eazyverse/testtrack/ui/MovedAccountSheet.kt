@@ -34,6 +34,8 @@ internal class MovedActions(
     val onChangeBack: () -> Unit = {},
     val onAddAccount: () -> Unit = {},
     val onAnother: () -> Unit = {},
+    /** Signs in with this address and no other. */
+    val onSignInWith: (String) -> Unit = {},
     val onSupport: () -> Unit = {},
     val onOk: () -> Unit = {},
 )
@@ -95,10 +97,10 @@ internal fun MovedBody(
     when (ui) {
         is MovedUi.CanChangeBack -> ChangeBack(ui, actions)
         is MovedUi.Over -> {
-            Spacer(Modifier.height(20.dp))
+            NoteOrGap(ui.note, ui.unnamed)
             when {
                 ui.signInWith.isNotEmpty() -> {
-                    Primary(signInWith(ui.signInWith), onClick = actions.onAnother)
+                    Primary(signInWith(ui.signInWith), onClick = { actions.onSignInWith(ui.signInWith) })
                     AccountLink(tr(R.string.account_support), onClick = actions.onSupport)
                 }
                 // Still signed in here, so no other account is offered.
@@ -124,23 +126,31 @@ internal fun MovedBody(
     }
 }
 
+/** What is between the account and the button: [note] where there is one. */
+@Composable
+private fun NoteOrGap(
+    note: AccountNote?,
+    unnamed: Boolean,
+) {
+    if (note == null) return Spacer(Modifier.height(20.dp))
+    Spacer(Modifier.height(12.dp))
+    AccountNoteBox(note, movedNote(note, unnamed))
+    Spacer(Modifier.height(14.dp))
+}
+
 @Composable
 private fun ChangeBack(
     ui: MovedUi.CanChangeBack,
     actions: MovedActions,
 ) {
     val note = ui.note
-    if (note == null) {
-        Spacer(Modifier.height(20.dp))
-    } else {
-        Spacer(Modifier.height(12.dp))
-        AccountNoteBox(note, movedNote(note, ui.unnamed))
-        Spacer(Modifier.height(14.dp))
-    }
+    NoteOrGap(note, ui.unnamed)
     val limited = note is AccountNote.Limited
-    if (ui.signInWith.isNotEmpty() && (limited || note == null) && !ui.busy) {
+    // Another account was picked for signing in, which leaves that as the thing to do.
+    val otherPicked = note is AccountNote.WrongAccount && note.current == ui.signInWith
+    if (ui.signInWith.isNotEmpty() && (limited || note == null || otherPicked) && !ui.busy) {
         // It was changed on this phone and only the answer was lost, so going on is the likely wish.
-        Primary(signInWith(ui.signInWith), onClick = actions.onAnother)
+        Primary(signInWith(ui.signInWith), onClick = { actions.onSignInWith(ui.signInWith) })
         if (limited) AccountLink(tr(R.string.account_support), onClick = actions.onSupport)
         if (!limited) AccountLink(tr(R.string.account_moved_back), onClick = actions.onChangeBack)
         return

@@ -3,7 +3,6 @@ package com.eazyverse.testtrack.viewmodel
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
-import android.os.SystemClock
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -20,7 +19,7 @@ import com.eazyverse.testtrack.domain.ChangeRefusal
 import com.eazyverse.testtrack.domain.FIXED_STAFF
 import com.eazyverse.testtrack.domain.NOT_CHANGED_CODES
 import com.eazyverse.testtrack.domain.changeRefusal
-import com.eazyverse.testtrack.domain.instantOf
+import com.eazyverse.testtrack.domain.onPhoneMillis
 import com.eazyverse.testtrack.domain.sameEmail
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.AccountChangeIn
@@ -56,15 +55,6 @@ class AccountChangeViewModel internal constructor(
 
     var ui by mutableStateOf<AccountChangeUi?>(null)
         private set
-
-    private class Proof(
-        val token: String,
-    ) {
-        private val at = SystemClock.elapsedRealtime()
-
-        /** Older than this, the server would ask for a new sign-in. */
-        val fresh: Boolean get() = SystemClock.elapsedRealtime() - at < FRESH_MS
-    }
 
     private var from: AccountFace? = null
     private var current: Proof? = null
@@ -128,7 +118,9 @@ class AccountChangeViewModel internal constructor(
     /** The step to show once [AccountSwitching.settle] has run. */
     private suspend fun opening(context: Context): AccountChangeUi {
         val news = switch.takeNews()
-        if (news?.first == Settled.SIGNED_OUT || AccountMoved.notice.value != null) return AccountChangeUi.SignedOut
+        // Found at launch, it is over once somebody signed in again.
+        val signedOut = news?.first == Settled.SIGNED_OUT && !port.signedIn
+        if (signedOut || AccountMoved.notice.value != null) return AccountChangeUi.SignedOut
         if (news?.first == Settled.UNKNOWN) {
             unsure = true
             return step(if (port.online(context)) AccountNote.NoAnswer else AccountNote.Offline)
@@ -146,8 +138,8 @@ class AccountChangeViewModel internal constructor(
                 null
             }
         val now = System.currentTimeMillis()
-        openUndo = instantOf(profile?.accountUndoUntil)?.toEpochMilli()?.takeIf { it > now }
-        val next = instantOf(profile?.accountNextAt)?.toEpochMilli()?.takeIf { it > now }
+        openUndo = onPhoneMillis(profile?.accountUndoUntil)?.takeIf { it > now }
+        val next = onPhoneMillis(profile?.accountNextAt)?.takeIf { it > now }
         if (news?.first == Settled.CHANGED) {
             val to = chosen?.face()?.takeIf { sameEmail(it.email, news.second) } ?: AccountFace(news.second)
             val toJoin = if (facts == null) listOf(TesterGroups.current) else groups
@@ -374,7 +366,7 @@ class AccountChangeViewModel internal constructor(
         /** Null where it was found out later, by signing in. */
         tokens: AccountTokens?,
     ) {
-        val undoUntil = instantOf(tokens?.undoUntil)?.toEpochMilli() ?: found.undoUntil
+        val undoUntil = onPhoneMillis(tokens?.undoUntil) ?: found.undoUntil
         AccountChangeStore.end(context)
         val toJoin = groups
         // Not listed as one to join: already on it.
@@ -393,6 +385,7 @@ class AccountChangeViewModel internal constructor(
     ) {
         val review = { note: AccountNote -> AccountChangeUi.Review(me, account.face(), found, note) }
         var why = e
+        val wasLost = unsure
         if (unsure) {
             when (made(me, account, e)) {
                 true ->
@@ -411,7 +404,8 @@ class AccountChangeViewModel internal constructor(
             }
             unsure = false
         }
-        AccountChangeStore.end(context)
+        // The one that got no answer may be made yet, and must then be known as this phone's own.
+        if (wasLost) AccountChangeStore.told(context) else AccountChangeStore.end(context)
         port.release()
         when {
             !lost(why) -> refused(why as ApiError, review)
@@ -464,7 +458,7 @@ class AccountChangeViewModel internal constructor(
         val to = chosen?.face()
         ui =
             when (refusal(e)) {
-                ChangeRefusal.TOO_SOON -> AccountChangeUi.TooSoon(instantOf(e.details["next_at"])?.toEpochMilli(), openUndo)
+                ChangeRefusal.TOO_SOON -> AccountChangeUi.TooSoon(onPhoneMillis(e.details["next_at"]), openUndo)
                 ChangeRefusal.NOT_POSSIBLE -> AccountChangeUi.NotPossible(team = e.details["reason"] == FIXED_STAFF)
                 ChangeRefusal.SAME_ACCOUNT -> {
                     chosen = null
@@ -490,7 +484,6 @@ class AccountChangeViewModel internal constructor(
 
     private companion object {
         const val TAG = "AccountChange"
-        const val FRESH_MS = 9 * 60 * 1000L
     }
 }
 

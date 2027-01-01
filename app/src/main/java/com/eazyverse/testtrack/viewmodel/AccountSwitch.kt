@@ -27,6 +27,12 @@ open class AccountSwitching internal constructor(
     /** A change on its way, which [settle] waits for rather than asks about. */
     internal var running: Job? = null
 
+    /** A change is on its way, and decides itself what becomes of the session. */
+    internal val busy: Boolean get() = running?.isActive == true
+
+    /** This process is at it now, so what is written of it is not left over from another. */
+    private var arriving = false
+
     private val settling = Mutex()
     private var news: Pair<Settled, String>? = null
 
@@ -37,12 +43,36 @@ open class AccountSwitching internal constructor(
         /** The Google account it is on now, as picked on this phone. */
         account: GoogleAccount,
     ) {
+        markArriving(context, account.email)
         // Never cleared first: it is the same member, and their kept data stays.
         port.remember(tokens)
         port.release()
+        // Before Google, which takes a while: once the address is right, [followGoogle] can do the rest.
+        arrive(context, account.email)
         port.signInApp(account.idToken)
-        port.moveTo(context, account.email)
         port.tellPush(context)
+    }
+
+    /** Not while a change is pending: [settle] asks the server about that one. */
+    private fun markArriving(
+        context: Context,
+        email: String,
+    ) {
+        arriving = true
+        if (AccountChangeStore.pending(context) == null) AccountChangeStore.arriving(context, email)
+    }
+
+    private fun arrived(context: Context) {
+        arriving = false
+        AccountChangeStore.arrived(context)
+    }
+
+    private fun arrive(
+        context: Context,
+        email: String,
+    ) {
+        port.moveTo(context, email)
+        arrived(context)
     }
 
     /**
@@ -56,23 +86,33 @@ open class AccountSwitching internal constructor(
     ): Boolean {
         // The held swap would have this sign-in wait on tokens that are gone.
         port.release()
+        markArriving(context, account.email)
         try {
             failing {
                 port.signInApp(account.idToken)
                 port.authenticate(context)
             }
         } catch (e: Exception) {
+            arrived(context)
             port.undoHalfSignIn()
+            // Our own session may still be here, on the address it had: Google may not stay on another.
+            leaveGoogle(account.email)
             throw e
         }
         if (userId != null && port.userId != userId) {
             Log.w(TAG, "Signed in to another account than the changed one")
+            arrived(context)
             port.signOut()
             return false
         }
-        port.moveTo(context, account.email)
+        arrive(context, account.email)
         port.tellPush(context)
         return true
+    }
+
+    /** Signs Google out when it is on [email] and the app is not. */
+    private fun leaveGoogle(email: String) {
+        if (sameEmail(port.googleEmail, email) && !sameEmail(port.email, email)) port.signOutGoogle()
     }
 
     /**
@@ -83,6 +123,7 @@ open class AccountSwitching internal constructor(
         settling.withLock {
             running?.join()
             port.sweep(context)
+            finishArriving(context)
             val pending = AccountChangeStore.pending(context) ?: return@withLock
             val found =
                 try {
@@ -92,9 +133,22 @@ open class AccountSwitching internal constructor(
                 } catch (_: Exception) {
                     Settled.UNKNOWN
                 }
-            if (found != Settled.UNKNOWN) AccountChangeStore.end(context)
-            news = found to pending.to
+            when {
+                found == Settled.UNKNOWN -> Unit
+                // It may still be on its way to being made, so it stays known as this phone's own until the next look.
+                found == Settled.NOT_CHANGED && !pending.told -> AccountChangeStore.told(context)
+                else -> AccountChangeStore.end(context)
+            }
+            news = (found to pending.to).takeUnless { found == Settled.NOT_CHANGED && pending.told }
         }
+
+    /** What [apply] or [signIn] was doing when the process ended. */
+    private fun finishArriving(context: Context) {
+        val to = AccountChangeStore.arriving(context)?.takeUnless { arriving } ?: return
+        port.load(context)
+        // With neither, the new session never got here: the next sign-in is an ordinary one.
+        if (port.signedIn || port.email != null) arrive(context, to) else arrived(context)
+    }
 
     /** What [settle] found and the new address it was about, once. */
     internal fun takeNews(): Pair<Settled, String>? = news.also { news = null }
@@ -108,8 +162,13 @@ open class AccountSwitching internal constructor(
         if (!port.signedIn && port.googleEmail == null) return Settled.SIGNED_OUT
         val alive = if (port.signedIn) port.alive() ?: return Settled.UNKNOWN else false
         // Ended on the server: signing in again with Google says why, and [AccountMoved] shows it.
-        if (!alive && !port.ensure(context)) {
-            return if (AccountMoved.notice.value != null) Settled.SIGNED_OUT else Settled.UNKNOWN
+        if (!alive) {
+            if (!port.ensure(context)) return if (AccountMoved.notice.value != null) Settled.SIGNED_OUT else Settled.UNKNOWN
+            if ((port.userId ?: port.me().id) != pending.userId) {
+                Log.w(TAG, "Google led to another account than the one being changed")
+                port.signOut()
+                return Settled.SIGNED_OUT
+            }
         }
         val now = port.me().email
         return when {
@@ -145,6 +204,8 @@ open class AccountSwitching internal constructor(
         if (!sameEmail(port.email, email) || sameEmail(port.googleEmail, email)) return
         if (token != null) {
             port.signInApp(token)
+            // Signed out, or changed, while that was on its way: then it is nobody's.
+            leaveGoogle(email)
         } else if (port.googleEmail != null && port.online(context)) {
             // Better none than another account's, which the next exchange would sign this phone in to.
             port.signOutGoogle()

@@ -25,6 +25,9 @@ internal fun refused(
     key: String = "",
 ) = ApiError(status, code, "said: $code", key = key)
 
+/** The process ended here. */
+internal class Killed : Error()
+
 /**
  * A server, a Google and a phone in one, signed in as [email] with [userId]. Each call takes the next
  * of its scripted answers and does what it says; [log] keeps the order of what touches the sign-in.
@@ -53,6 +56,17 @@ internal class FakeAccount(
     var alive: Boolean? = true
     var check: () -> AccountCheck = { AccountCheck(testerGroups = listOf(TesterGroups.current)) }
     var silent: () -> String? = { null }
+    var ensured: () -> Boolean = { signedIn }
+
+    /** What else happens while Google's sign-in moves. */
+    var meanwhile: () -> Unit = {}
+
+    /** The step after which the process ends. */
+    var diesAfter: String? = null
+
+    private fun step(name: String) {
+        if (diesAfter == name) throw Killed()
+    }
 
     /** The time asking again goes by, moved on by its waits and by [slow] for each call. */
     var now = 0L
@@ -94,7 +108,7 @@ internal class FakeAccount(
         return undos.removeFirst()()
     }
 
-    override suspend fun ensure(context: Context): Boolean = signedIn
+    override suspend fun ensure(context: Context): Boolean = ensured()
 
     override suspend fun alive(): Boolean? = if (held) null else alive
 
@@ -103,6 +117,7 @@ internal class FakeAccount(
         log += "authenticate"
         userId = signIn(googleEmail)
         signedIn = true
+        step("authenticate")
     }
 
     override suspend fun <T> changing(block: suspend () -> T): T {
@@ -112,11 +127,13 @@ internal class FakeAccount(
 
     override fun release() {
         held = false
+        step("release")
     }
 
     override fun remember(tokens: AccountTokens) {
         userId = tokens.accessToken.removePrefix("access-")
         signedIn = true
+        step("remember")
     }
 
     override suspend fun choose(activity: Activity): GoogleAccount = picks.removeFirst().also { log += "choose" }
@@ -137,6 +154,8 @@ internal class FakeAccount(
     override suspend fun signInApp(googleIdToken: String) {
         googleEmail = googleIdToken.removePrefix("google-")
         log += "google $googleEmail"
+        meanwhile()
+        step("signInApp")
     }
 
     override fun signOutGoogle() {
@@ -154,13 +173,14 @@ internal class FakeAccount(
 
     override suspend fun pushToken() = "push"
 
-    override fun tellPush(context: Context) = Unit
+    override fun tellPush(context: Context) = step("tellPush")
 
     override fun moveTo(
         context: Context,
         email: String,
     ) {
         this.email = email
+        step("moveTo")
     }
 
     override fun signOut() {

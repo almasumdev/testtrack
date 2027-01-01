@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.Duration
 
 /** What a refused sign-in of a changed account offers, what a failed change means, and old addresses. */
 class AccountChangeTest {
@@ -30,6 +31,18 @@ class AccountChangeTest {
         val facts = movedFacts(mapOf("email" to "ta***@x.com"), now)
         assertFalse(facts.canChangeBack)
         assertNull(facts.undoUntil)
+    }
+
+    @Test
+    fun `the days are counted by the server's clock on a phone set wrong`() {
+        val details = mapOf("undo_until" to "2027-01-01T13:00:00Z")
+        // The phone is two hours slow: for the server it is over.
+        assertFalse(movedFacts(details, now, ahead = Duration.ofHours(2)).canChangeBack)
+        assertNull(accountChangedAt("2027-01-01T13:00:00Z", now, ahead = Duration.ofHours(2)))
+        // Two hours fast, and past it by its own clock: it still runs.
+        val fast = movedFacts(mapOf("undo_until" to "2027-01-01T11:00:00Z"), now, ahead = Duration.ofHours(-2))
+        assertTrue(fast.canChangeBack)
+        assertEquals(now + 60 * 60_000, fast.undoUntil)
     }
 
     @Test

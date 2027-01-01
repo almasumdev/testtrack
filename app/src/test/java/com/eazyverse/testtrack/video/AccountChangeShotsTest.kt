@@ -185,6 +185,12 @@ class AccountChangeShotsTest {
 
     @Test fun signInWithTheNew() = sheet("37-sign-in-with-new", moved.copy(signInWith = new.email))
 
+    private val otherPicked = AccountNote.WrongAccount("other@example.com", new.email)
+
+    @Test fun signInOtherPicked() = sheet("68-sign-in-other-picked", moved.copy(signInWith = new.email, note = otherPicked))
+
+    @Test fun tooLateOtherPicked() = sheet("69-too-late-other-picked", MovedUi.Over(old, "", undoUntil, new.email, otherPicked))
+
     @Test fun undone() = sheet("38-undone", MovedUi.Undone(new, "sa***@example.com"))
 
     @Test fun tooLateFromYou() = sheet("39-too-late-from-you", MovedUi.Over(AccountFace(""), "", undoUntil))

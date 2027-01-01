@@ -2,7 +2,11 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.app.Activity
 import android.app.Application
+import android.app.KeyguardManager
 import com.eazyverse.testtrack.EnglishWords
+import com.eazyverse.testtrack.data.RefusedAccountException
+import com.eazyverse.testtrack.data.WrongPickException
+import com.eazyverse.testtrack.data.refusePick
 import com.eazyverse.testtrack.net.AccountMoved
 import com.eazyverse.testtrack.net.ApiSession
 import kotlinx.coroutines.CoroutineScope
@@ -13,12 +17,14 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Instant
 
@@ -173,6 +179,89 @@ class ChangeBackTest {
         assertEquals(AccountNote.Failed(), note(undoing))
         assertEquals("signed out", port.log.last())
         assertNull(port.email)
+        // Which account it is about is still known, and Google is asked again.
+        port.picks += google(OLD)
+        port.answer { port.tokens() }
+        undoing.changeBack(activity)
+        assertEquals("u1", port.undoBodies.last().userId)
+        assertEquals(1, port.log.count { it == "choose" })
+    }
+
+    @Test
+    fun `the refused sign-in only proves the account it was for`() {
+        val port = FakeAccount(email = null, userId = null)
+        AccountMoved.heard(movedNotice(OLD))
+        val undoing = undoing(port)
+        undoing.hold(google("third@x.com"))
+        port.picks += google(OLD)
+        port.answer { port.tokens() }
+        undoing.changeBack(activity)
+        assertEquals(1, port.log.count { it == "choose" })
+        assertEquals("proof-google-$OLD", port.undoBodies.single().idToken)
+    }
+
+    @Test
+    fun `too late names the date only once it has passed`() {
+        val port = FakeAccount(email = null, userId = null)
+        port.answer { throw refused(409, "undo_over") }
+        val undoing = fromSignIn(port)
+        assertNull((undoing.ui as MovedUi.Over).undoUntil)
+        undoing.dismiss()
+        val late = FakeAccount(email = null, userId = null)
+        late.answer {
+            now = until
+            throw refused(409, "undo_over")
+        }
+        assertEquals(until, (fromSignIn(late).ui as MovedUi.Over).undoUntil)
+    }
+
+    @Test
+    fun `another pick for signing in is said, and signing in stays the thing to do`() {
+        AccountMoved.heard(movedNotice(OLD, changedTo = NEW))
+        val undoing = undoing(FakeAccount(null, null))
+        undoing.notThatOne("third@x.com")
+        assertEquals(AccountNote.WrongAccount("third@x.com", NEW), note(undoing))
+        AccountMoved.heard(movedNotice(OLD, until = null, changedTo = NEW))
+        undoing.notThatOne("third@x.com")
+        assertEquals(AccountNote.WrongAccount("third@x.com", NEW), (undoing.ui as MovedUi.Over).note)
+    }
+
+    @Test
+    fun `only the named address may be signed in`() {
+        refusePick("New@x.com", never = null, only = NEW)
+        refusePick("third@x.com", never = OLD, only = null)
+        assertEquals("third@x.com", assertThrows(WrongPickException::class.java) { refusePick("third@x.com", null, NEW) }.chosen)
+        assertThrows(WrongPickException::class.java) { refusePick(OLD, OLD, NEW) }
+        assertThrows(RefusedAccountException::class.java) { refusePick(OLD, OLD, null) }
+    }
+
+    @Test
+    fun `a signed-in phone asks for its lock first, a signed-out one does not`() {
+        val undoing = undoing(FakeAccount(NEW))
+        assertFalse(undoing.asksLock)
+        undoing.ask(until)
+        assertTrue(undoing.asksLock)
+        AccountMoved.heard(movedNotice(OLD))
+        assertFalse(undoing(FakeAccount(null, null)).asksLock)
+    }
+
+    @Test
+    fun `nothing is sent until the lock was passed`() {
+        shadowOf(activity.getSystemService(KeyguardManager::class.java)).setIsDeviceSecure(true)
+        MovedAccount.dismiss()
+        MovedAccount.ask(until)
+        val vm = AuthViewModel()
+        var asked = 0
+        vm.changeBack(activity) { asked++ }
+        vm.changeBack(activity) { asked++ }
+        assertEquals(1, asked)
+        assertFalse(MovedAccount.busy)
+        vm.lockAnswered(activity, passed = false)
+        assertFalse(MovedAccount.busy)
+        // An answer nobody is waiting for, such as after the sheet was closed.
+        vm.lockAnswered(activity, passed = true)
+        assertFalse(MovedAccount.busy)
+        MovedAccount.dismiss()
     }
 
     @Test

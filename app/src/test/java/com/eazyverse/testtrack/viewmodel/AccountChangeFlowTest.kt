@@ -118,8 +118,61 @@ class AccountChangeFlowTest {
                 }
             assertEquals(code, expected, vm.ui!!::class)
             assertFalse(code, port.held)
-            assertNull(code, AccountChangeStore.pending(context))
+            // The lost one may be made yet, and is then this phone's own.
+            assertEquals(code, true, AccountChangeStore.pending(context)?.told)
+            assertEquals(code, NEW, AccountChangeStore.answered(context, OLD))
         }
+    }
+
+    @Test
+    fun `a first try that is refused leaves nothing pending`() {
+        reviewed()
+        port.changes += { throw refused(409, "account_in_use") }
+        next()
+        assertNull(AccountChangeStore.pending(context))
+    }
+
+    @Test
+    fun `told that it was not changed, the next look says nothing and ends it`() {
+        AccountChangeStore.begin(context, AccountChangeStore.Pending("u1", OLD, NEW))
+        runBlocking { switch.settle(context) }
+        assertEquals(Settled.NOT_CHANGED to NEW, switch.takeNews())
+        assertEquals(true, AccountChangeStore.pending(context)?.told)
+        runBlocking { switch.settle(context) }
+        assertNull(switch.takeNews())
+        assertNull(AccountChangeStore.pending(context))
+    }
+
+    @Test
+    fun `made after all, the next look finds it`() {
+        AccountChangeStore.begin(context, AccountChangeStore.Pending("u1", OLD, NEW, told = true))
+        port.me = { WhoAmI("u1", NEW) }
+        runBlocking { switch.settle(context) }
+        assertEquals(Settled.CHANGED to NEW, switch.takeNews())
+        assertEquals(NEW, port.email)
+    }
+
+    @Test
+    fun `Google leading to another account than the one being changed is signed out`() {
+        AccountChangeStore.begin(context, AccountChangeStore.Pending("u1", OLD, NEW))
+        port.alive = false
+        port.ensured = {
+            port.userId = "u2"
+            true
+        }
+        runBlocking { switch.settle(context) }
+        assertEquals("signed out", port.log.last())
+        assertEquals(Settled.SIGNED_OUT to NEW, switch.takeNews())
+        assertNull(AccountChangeStore.pending(context))
+    }
+
+    @Test
+    fun `a sign-in that fails does not leave Google on an address the app is not on`() {
+        port.signIn = { port.lost() }
+        val end = runCatching { runBlocking { switch.signIn(context, google(NEW), "u1") } }
+        assertTrue(end.isFailure)
+        assertNull(port.googleEmail)
+        assertEquals(OLD, port.email)
     }
 
     @Test
@@ -214,6 +267,18 @@ class AccountChangeFlowTest {
         port.silent = { "google-$OLD" }
         runBlocking { switch.followGoogle(context) }
         assertEquals(listOf("silent $OLD", "google $OLD"), port.log)
+    }
+
+    @Test
+    fun `signed out or changed while Google was signing in, it is signed out again`() {
+        for (now in listOf(null, "third@x.com")) {
+            port.email = OLD
+            port.googleEmail = null
+            port.silent = { "google-$OLD" }
+            port.meanwhile = { port.email = now }
+            runBlocking { switch.followGoogle(context) }
+            assertNull(port.googleEmail)
+        }
     }
 
     @Test

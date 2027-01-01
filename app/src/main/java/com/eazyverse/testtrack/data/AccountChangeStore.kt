@@ -13,11 +13,15 @@ object AccountChangeStore {
     private const val USER = "pending_user"
     private const val FROM = "pending_from"
     private const val TO = "pending_to"
+    private const val TOLD = "pending_told"
+    private const val ARRIVING = "arriving"
 
     data class Pending(
         val userId: String,
         val from: String,
         val to: String,
+        /** The member was told that it was not changed. Kept once more, for one that is made after all. */
+        val told: Boolean = false,
     )
 
     /** Written before the change is sent, so a process ended meanwhile can find out how it went. */
@@ -28,7 +32,26 @@ object AccountChangeStore {
         putString(USER, pending.userId)
         putString(FROM, pending.from)
         putString(TO, pending.to)
+        putBoolean(TOLD, pending.told)
+        remove(ARRIVING)
     }
+
+    /** See [Pending.told]. */
+    fun told(context: Context) = prefs(context).edit { putBoolean(TOLD, true) }
+
+    /**
+     * This phone is being put on [to], which the server already did: written first, so a process ended
+     * between the new session and the new address does not keep the old address for good.
+     */
+    fun arriving(
+        context: Context,
+        to: String,
+    ) = prefs(context).edit(commit = true) { putString(ARRIVING, to) }
+
+    /** The address a process that ended was being put on. */
+    fun arriving(context: Context): String? = prefs(context).getString(ARRIVING, null)
+
+    fun arrived(context: Context) = prefs(context).edit { remove(ARRIVING) }
 
     fun pending(context: Context): Pending? {
         val prefs = prefs(context)
@@ -36,6 +59,7 @@ object AccountChangeStore {
             prefs.getString(USER, null) ?: return null,
             prefs.getString(FROM, null) ?: return null,
             prefs.getString(TO, null) ?: return null,
+            prefs.getBoolean(TOLD, false),
         )
     }
 
@@ -58,6 +82,7 @@ object AccountChangeStore {
             remove(USER)
             remove(FROM)
             remove(TO)
+            remove(TOLD)
         }
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
