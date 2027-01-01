@@ -52,4 +52,5 @@
     </plurals>
     <string name="frun_end_picture_of">Captura de %1$s</string>
     <string name="frun_end_picture_going">Captura de %1$s, en camino</string>
+    <string name="frun_not_started">Los comentarios no se iniciaron. Inténtalo de nuevo.</string>
 </resources>

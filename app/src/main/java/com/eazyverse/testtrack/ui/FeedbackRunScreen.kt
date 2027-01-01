@@ -29,6 +29,7 @@ internal class FeedbackRunPageModel : ViewModel() {
 
     /** Another run ended. One carried on from here adds to this page; one app on its own changes nothing but its row. */
     fun ended(next: FeedbackEnd) {
+        if (next.failed) return
         val now = end
         end =
             when {

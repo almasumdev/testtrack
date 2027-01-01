@@ -23,7 +23,10 @@ import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.Telemetry
 import com.eazyverse.testtrack.data.UsageRepo
 import com.eazyverse.testtrack.data.VisitCameraService
+import com.eazyverse.testtrack.domain.FeedbackPage
+import com.eazyverse.testtrack.domain.FeedbackPageSigns
 import com.eazyverse.testtrack.domain.RoundMachine
+import com.eazyverse.testtrack.domain.feedbackPage
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -58,11 +61,6 @@ object FeedbackRun {
     private const val PLAY = "com.android.vending"
     private const val POLL_MS = 600L
 
-    /** Play gets this long to draw its page before the camera may be tapped. */
-    private const val OPEN_MIN_MS = 1_200L
-
-    /** Not in front by then: the control says so and offers to open it, rather than waiting on. */
-    private const val OPEN_LIMIT_MS = 8_000L
     private const val CAMERA_WAIT_MS = 6_000L
 
     /** From hiding the control to taking the frame. */
@@ -92,6 +90,10 @@ object FeedbackRun {
         /** Whether the page on screen has been seen in front. */
         var seen = false
 
+        /** For the page on screen, see [FeedbackPageSigns]. */
+        var first = true
+        var secondTry = false
+
         var window: FeedbackDockWindow? = null
         var front: Job? = null
         var camera: Job? = null
@@ -120,7 +122,11 @@ object FeedbackRun {
         data: Intent,
     ) {
         val app = context.applicationContext
-        if (run != null || stops.isEmpty() || NightRound.busy || !Settings.canDrawOverlays(app)) return
+        if (run != null || stops.isEmpty()) return
+        if (NightRound.busy || !Settings.canDrawOverlays(app)) {
+            end = ended(stops, emptySet(), failed = true)
+            return
+        }
         // Each crew's last stopped-on app goes to the very end: a run over two crews must not stop
         // at the first one's on its way to the second.
         val account = Session.emailOn(app)
@@ -143,20 +149,21 @@ object FeedbackRun {
     ) {
         if (run !== now) return
         VisitCameraService.onTaskRemovedHook = { closed() }
+        // The control first: a camera service stopped before it is in the foreground crashes.
+        val window = FeedbackDockWindow(now.app)
+        if (!window.show()) return finish(failed = true)
+        now.window = window
         val up =
-            runCatching { VisitCameraService.start(now.app, code, data, R.string.sys_capture_notification) }
+            runCatching { VisitCameraService.start(now.app, code, data, R.string.sys_feedback_camera_notification) }
                 .onFailure { Telemetry.broke("feedback_camera_start", it) }
                 .isSuccess
-        val window = FeedbackDockWindow(now.app)
-        if (!up || !window.show()) return finish()
-        now.window = window
+        if (!up) return finish(failed = true)
         now.camera =
             scope.launch {
-                // It never came on, or sharing was stopped (from the status bar, or by a lock).
-                if (withTimeoutOrNull(CAMERA_WAIT_MS) { VisitCameraService.on.first { it } } != null) {
-                    VisitCameraService.on.first { !it }
-                }
-                finish()
+                val came = withTimeoutOrNull(CAMERA_WAIT_MS) { VisitCameraService.on.first { it } } != null
+                // Then until sharing is stopped (from the status bar, or by a lock).
+                if (came) VisitCameraService.on.first { !it }
+                finish(failed = !came)
             }
         open(now, 0)
     }
@@ -165,8 +172,12 @@ object FeedbackRun {
     private fun open(
         now: Run,
         index: Int,
+        secondTry: Boolean = false,
     ) {
         val stop = now.stops[index]
+        // No watcher yet: the run's first page.
+        now.first = now.front == null
+        now.secondTry = secondTry
         now.shown = index
         now.seen = false
         now.openedAt = SystemClock.elapsedRealtime()
@@ -198,31 +209,44 @@ object FeedbackRun {
         }.onFailure { Telemetry.broke("feedback_open_play", it) }
     }
 
-    /** Whether Play is in front, over and over: the camera works only then. */
+    /** Whether the page asked for is on screen, over and over: the camera works only then. */
     private suspend fun watch(now: Run) {
         while (run === now) {
             delay(POLL_MS)
             if (state?.phase == FeedbackDockPhase.TAKING) continue
-            val front = inFront(now)
-            val since = SystemClock.elapsedRealtime() - now.openedAt
-            val ready = front && since >= OPEN_MIN_MS
-            if (ready && !now.seen) {
+            val page = look(now)
+            val on = VisitCameraService.on.value
+            if (page == FeedbackPage.READY && on && !now.seen) {
                 now.seen = true
                 // On screen now: if the run is stopped here, this app comes last next time.
                 if (!now.again) keepStopped(now, now.stops[now.shown].crewId, now.stops[now.shown].seatId)
             }
             val phase =
-                when {
-                    ready && VisitCameraService.on.value -> FeedbackDockPhase.READY
-                    !now.seen && since < OPEN_LIMIT_MS -> FeedbackDockPhase.OPENING
-                    else -> FeedbackDockPhase.AWAY
+                when (page) {
+                    FeedbackPage.READY -> if (on) FeedbackDockPhase.READY else FeedbackDockPhase.OPENING
+                    FeedbackPage.OPENING -> FeedbackDockPhase.OPENING
+                    FeedbackPage.AWAY -> FeedbackDockPhase.AWAY
                 }
             state?.let { if (it.phase != FeedbackDockPhase.TAKING && it.phase != phase) state = it.copy(phase = phase) }
         }
     }
 
-    /** True without usage access too, since nothing can be checked then. */
-    private suspend fun inFront(now: Run): Boolean = UsageRepo.inFront(now.app, PLAY, now.openedClock, LOOK_BACK_MS)
+    private suspend fun look(now: Run): FeedbackPage {
+        val play = UsageRepo.front(now.app, PLAY, now.openedClock, LOOK_BACK_MS)
+        return feedbackPage(
+            FeedbackPageSigns(
+                access = play.access,
+                playInFront = play.front,
+                resumedAt = play.resumedAt,
+                askedAt = now.openedClock,
+                now = System.currentTimeMillis(),
+                sinceAskedMs = SystemClock.elapsedRealtime() - now.openedAt,
+                seen = now.seen,
+                first = now.first,
+                secondTry = now.secondTry,
+            ),
+        )
+    }
 
     /** The camera was tapped. Only when it is ready, so a second tap does nothing. */
     fun take() {
@@ -232,7 +256,7 @@ object FeedbackRun {
         state = shown.copy(phase = FeedbackDockPhase.TAKING, saved = null, noPicture = false)
         now.shot =
             scope.launch {
-                if (!inFront(now)) {
+                if (look(now) != FeedbackPage.READY) {
                     state = state?.copy(phase = FeedbackDockPhase.AWAY)
                     return@launch
                 }
@@ -301,8 +325,9 @@ object FeedbackRun {
     /** Away from Play: the page on screen is opened again. */
     fun reopen() {
         val now = run ?: return
-        if (state?.phase == FeedbackDockPhase.TAKING) return
-        open(now, now.shown)
+        val phase = state?.phase
+        if (phase == FeedbackDockPhase.TAKING) return
+        open(now, now.shown, secondTry = !now.seen && phase == FeedbackDockPhase.AWAY)
     }
 
     fun stop() = finish()
@@ -327,8 +352,14 @@ object FeedbackRun {
         run?.window?.languageChanged()
     }
 
-    /** Ends the run, once. TestTrack comes to the front unless it is there already, or gone. */
-    private fun finish(toFront: Boolean = true) {
+    /**
+     * Ends the run, once. TestTrack comes to the front unless it is there already, or gone. [failed]
+     * is a run that never got going, which the member is told.
+     */
+    private fun finish(
+        toFront: Boolean = true,
+        failed: Boolean = false,
+    ) {
         val now = run ?: return
         run = null
         now.front?.cancel()
@@ -342,9 +373,15 @@ object FeedbackRun {
         VisitCameraService.stop(now.app)
         val cut = now.taken.size < now.stops.size
         if (!cut) now.stops.map { it.crewId }.distinct().forEach { keepStopped(now, it, null) }
-        end = FeedbackEnd(now.stops.first().crewId, now.stops, now.taken.toSet(), cut)
+        end = ended(now.stops, now.taken.toSet(), failed)
         if (toFront) MainActivity.bringForward(now.app)
     }
+
+    private fun ended(
+        stops: List<FeedbackStop>,
+        taken: Set<String>,
+        failed: Boolean,
+    ) = FeedbackEnd(stops.first().crewId, stops, taken, cut = taken.size < stops.size, failed = failed)
 
     private fun keepStopped(
         now: Run,

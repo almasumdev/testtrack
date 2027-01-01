@@ -345,11 +345,17 @@ whose crew notes (commit 9776af2, removed in 65cac3c) are a different thing.
     last run was stopped comes last, so one app with no feedback box cannot hold back the rest.
   - **It ends** after the last app, on Stop, when the screen goes off or sharing stops, and when
     TestTrack is in front again. The closing page says what went and what is left.
-  - **The camera works only while Play is in front**, where usage access lets the phone tell.
-    The run needs "Display over other apps", and never runs beside a night's round.
+  - **The camera works only on the page that was asked for.** With usage access, Play has to be
+    in front and to have resumed after the page was asked for. A phone that never shows that is
+    offered the page again, and the second time Play in front is enough. Without usage access,
+    every page after the first gets at least 3 seconds.
+  - The run needs "Display over other apps", and never runs beside a night's round. A run that
+    cannot start says "Feedback didn't start. Try again."
 - **Kept on the phone until sent.** A picture that has not gone is sent again after the app is
-  closed or the connection returns, or shows as not sent with Retry. It belongs to the account that
-  took it and goes at sign out. A new picture of the same app replaces the old one on the server.
+  closed or the connection returns. One the server refused shows as not sent with Retry and is not
+  sent again by itself. A picture still not sent a week after it first failed is dropped. It belongs
+  to the account that took it and goes at sign out. A new picture of the same app replaces the old
+  one on the server.
 - **By the end of day 7.** From day 8, a member's opens of an app they have not sent feedback for
   do not count, until they send it. For a seat that joined part-way, the 7 days count from that
   member's own first night with it.

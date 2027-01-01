@@ -265,6 +265,7 @@
     <string name="sys_capture_channel">রিভিউ স্ক্রিনশট</string>
 
     <string name="sys_camera_notification">আজ রাতে যে অ্যাপ খুলছেন, প্রতিটার একটা ছবি তোলা হচ্ছে</string>
+    <string name="sys_feedback_camera_notification">ফিডব্যাকের ছবি রাখতে ক্যামেরা বাটনে ট্যাপ করুন</string>
     <string name="sys_camera_channel">আজ রাতের ছবি</string>
 
     <!-- Taking back a report. -->

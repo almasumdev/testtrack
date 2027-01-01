@@ -24,7 +24,8 @@ import com.eazyverse.testtrack.viewmodel.FeedbackRun
 
 /**
  * What a feedback run leaves behind once TestTrack is in front again, whatever page is showing: one
- * app is a snack with Take again, several are their own page, and a run with no picture is nothing.
+ * app is a snack with Take again, several are their own page, and a run with no picture is nothing,
+ * unless it never started, which is said.
  */
 @Composable
 internal fun FeedbackRunHost(nav: NavHostController) {
@@ -36,6 +37,10 @@ internal fun FeedbackRunHost(nav: NavHostController) {
     LaunchedEffect(end, inFront) {
         if (end == null || !inFront) return@LaunchedEffect
         when {
+            end.failed -> {
+                Snacks.error(tr(R.string.frun_not_started))
+                FeedbackRun.clearEnd()
+            }
             end.taken.isEmpty() -> FeedbackRun.clearEnd()
             end.stops.size == 1 -> {
                 Snacks.done(
@@ -44,8 +49,8 @@ internal fun FeedbackRunHost(nav: NavHostController) {
                 )
                 FeedbackRun.clearEnd()
             }
-            // Already showing it, where the run was carried on from its page.
-            else -> nav.push(Routes.FEEDBACK_RUN)
+            // Once: the page may be there already, under another or carried on from.
+            else -> if (runCatching { nav.getBackStackEntry(Routes.FEEDBACK_RUN) }.isFailure) nav.push(Routes.FEEDBACK_RUN)
         }
     }
     FeedbackAsks(extras)

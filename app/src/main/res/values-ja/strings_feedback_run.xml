@@ -44,4 +44,5 @@
     </plurals>
     <string name="frun_end_picture_of">%1$sの画像</string>
     <string name="frun_end_picture_going">%1$sの画像、送信中</string>
+    <string name="frun_not_started">フィードバックを開始できませんでした。もう一度お試しください。</string>
 </resources>

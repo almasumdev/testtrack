@@ -271,6 +271,7 @@
     <string name="sys_capture_notification">Geri bildiriminin ekran görüntüsü için kamera düğmesine dokun</string>
     <string name="sys_capture_channel">Geri bildirim ekran görüntüsü</string>
     <string name="sys_camera_notification">Bugün açtığın her uygulamanın bir görüntüsü alınıyor</string>
+    <string name="sys_feedback_camera_notification">Geri bildiriminin görüntüsünü kaydetmek için kamera düğmesine dokun</string>
     <string name="sys_camera_channel">Günün görüntüleri</string>
 
     <!-- Taking back a report. -->

@@ -48,4 +48,5 @@
     </plurals>
     <string name="frun_end_picture_of">%1$s görüntüsü</string>
     <string name="frun_end_picture_going">%1$s görüntüsü, yolda</string>
+    <string name="frun_not_started">Geri bildirim başlamadı. Tekrar dene.</string>
 </resources>

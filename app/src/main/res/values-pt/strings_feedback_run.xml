@@ -52,4 +52,5 @@
     </plurals>
     <string name="frun_end_picture_of">Imagem de %1$s</string>
     <string name="frun_end_picture_going">Imagem de %1$s, a caminho</string>
+    <string name="frun_not_started">O feedback não começou. Tente de novo.</string>
 </resources>

@@ -48,4 +48,5 @@
     </plurals>
     <string name="frun_end_picture_of">%1$s-এর ছবি</string>
     <string name="frun_end_picture_going">%1$s-এর ছবি, যাচ্ছে</string>
+    <string name="frun_not_started">ফিডব্যাক শুরু হয়নি। আবার চেষ্টা করুন।</string>
 </resources>

@@ -46,6 +46,8 @@ object FeedbackStore {
         val uploaded: Boolean = false,
         val failed: Boolean = false,
         val sentAt: Long = 0L,
+        val offline: Boolean = false,
+        val failedAt: Long = 0L,
     )
 
     private val json = Json { ignoreUnknownKeys = true }

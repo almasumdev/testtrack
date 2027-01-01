@@ -295,6 +295,7 @@
 
     <!-- The camera that takes a picture of each app opened in the night\'s round. -->
     <string name="sys_camera_notification">Делаем по одному скриншоту каждого открытого сегодня приложения</string>
+    <string name="sys_feedback_camera_notification">Нажмите кнопку камеры, чтобы сохранить скриншот отзыва</string>
     <string name="sys_camera_channel">Скриншоты за сегодня</string>
 
     <!-- Taking back a report of an app -->

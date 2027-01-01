@@ -357,6 +357,9 @@
 
     <!-- The camera that takes a picture of each app opened in the night\'s round. -->
     <string name="sys_camera_notification">Taking one picture of each app you open tonight</string>
+
+    <!-- The same camera in a feedback run, taking a picture of each app\'s Google Play page. -->
+    <string name="sys_feedback_camera_notification">Tap the camera button to save your feedback picture</string>
     <!-- A category in Android\'s notification settings. -->
     <string name="sys_camera_channel">Tonight\'s pictures</string>
 

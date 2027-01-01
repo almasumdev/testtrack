@@ -44,4 +44,5 @@
     </plurals>
     <string name="frun_end_picture_of">Ảnh của %1$s</string>
     <string name="frun_end_picture_going">Ảnh của %1$s, đang gửi</string>
+    <string name="frun_not_started">Chưa bắt đầu được phản hồi. Hãy thử lại.</string>
 </resources>

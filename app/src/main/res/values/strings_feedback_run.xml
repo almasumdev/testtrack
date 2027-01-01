@@ -82,4 +82,6 @@
     <!-- Read out for a picture on the page. %1$s is the app\'s name. -->
     <string name="frun_end_picture_of">Picture of %1$s</string>
     <string name="frun_end_picture_going">Picture of %1$s, on its way</string>
+    <!-- Said when a run could not start. -->
+    <string name="frun_not_started">Feedback didn\'t start. Try again.</string>
 </resources>

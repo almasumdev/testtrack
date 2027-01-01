@@ -38,10 +38,14 @@ data class FeedbackDockState(
     val single get() = total == 1
 }
 
-/** How the run ended. [taken] holds seat ids; [cut] is a run that stopped before its last app. */
+/**
+ * How the run ended. [taken] holds seat ids; [cut] is a run that stopped before its last app;
+ * [failed] is one that never started.
+ */
 data class FeedbackEnd(
     val crewId: String,
     val stops: List<FeedbackStop>,
     val taken: Set<String>,
     val cut: Boolean,
+    val failed: Boolean = false,
 )

@@ -56,4 +56,5 @@
     </plurals>
     <string name="frun_end_picture_of">Скриншот: %1$s</string>
     <string name="frun_end_picture_going">Скриншот: %1$s, в пути</string>
+    <string name="frun_not_started">Не удалось начать отзыв. Попробуйте ещё раз.</string>
 </resources>

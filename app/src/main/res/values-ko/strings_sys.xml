@@ -237,6 +237,7 @@
     <string name="sys_capture_notification">카메라 버튼을 눌러 리뷰 스크린샷을 찍어 주세요</string>
     <string name="sys_capture_channel">리뷰 스크린샷</string>
     <string name="sys_camera_notification">오늘 여는 앱마다 캡처 1장을 찍고 있어요</string>
+    <string name="sys_feedback_camera_notification">카메라 버튼을 눌러 피드백 캡처를 저장하세요</string>
     <string name="sys_camera_channel">오늘의 캡처</string>
 
     <!-- Taking back a report. -->

@@ -47,6 +47,10 @@ data class FeedbackUpload(
     val uploaded: Boolean = false,
     /** When it was sent, so a sent one never outlives its night. */
     val sentAt: Long = 0L,
+    /** It failed for lack of a server, not by its refusal: it goes again by itself. */
+    val offline: Boolean = false,
+    /** When it first failed, so one nobody retries goes after a week. */
+    val failedAt: Long = 0L,
 ) {
     val failed get() = state == UploadState.FAILED
     val sent get() = state == UploadState.SENT
@@ -89,8 +93,9 @@ internal interface FeedbackServer {
  * The private feedback pictures being sent. Leaving a crew's page never stops one, and the Run tab
  * and a crew's page both see the same ones. Each is written down with a copy of its picture
  * ([FeedbackStore]), so one still unsent when the process dies goes again at the next start
- * ([resume]). A sent one stays until the crews read that the seat has its feedback ([clearSent]), or
- * a day passes. Each belongs to the account that took it and goes with it ([clear] at sign out).
+ * ([resume]). One the server refused waits for Retry instead, for a week. A sent one stays until the
+ * crews read that the seat has its feedback ([clearSent]), or a day passes. Each belongs to the
+ * account that took it and goes with it ([clear] at sign out).
  */
 object CrewFeedbackUploads {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -101,14 +106,13 @@ object CrewFeedbackUploads {
     val landed: SharedFlow<Unit> = ticks.asSharedFlow()
 
     private const val SENT_KEPT_MS = 24 * 60 * 60 * 1000L
+    private const val FAILED_KEPT_MS = 7 * 24 * 60 * 60 * 1000L
 
     private val uploads = mutableStateMapOf<String, FeedbackUpload>()
 
     /** The application context, once the list has been read. */
     private var home: Context? = null
 
-    /** Seats whose last try found no server: they go by themselves when the connection is back. */
-    private val offline = HashSet<String>()
     private var watching: Job? = null
 
     internal var server: FeedbackServer = FeedbackServer.Ours
@@ -124,7 +128,8 @@ object CrewFeedbackUploads {
     fun resume(context: Context) {
         if (home != null) return
         load(context)
-        uploads.filterValues { !it.sent }.keys.toList().forEach { seat ->
+        // What had not gone, or found no server. A refused one waits for Retry.
+        uploads.filterValues { !it.sent && (!it.failed || it.offline) }.keys.toList().forEach { seat ->
             uploads[seat] = uploads.getValue(seat).copy(state = UploadState.SENDING)
             run(seat)
         }
@@ -164,7 +169,6 @@ object CrewFeedbackUploads {
     ) {
         val app = home ?: return
         val old = uploads[seatId]?.uri?.takeIf { it != uri }
-        offline -= seatId
         uploads[seatId] = FeedbackUpload(uri, label, UploadState.SENDING, Session.emailOn(app), ServerUpload.newId())
         save()
         run(seatId, superseded = old)
@@ -177,8 +181,7 @@ object CrewFeedbackUploads {
     ) {
         resume(context)
         val up = of(seatId)?.takeIf { it.failed } ?: return
-        offline -= seatId
-        uploads[seatId] = up.copy(state = UploadState.SENDING)
+        uploads[seatId] = up.copy(state = UploadState.SENDING, offline = false)
         save()
         run(seatId)
     }
@@ -223,7 +226,6 @@ object CrewFeedbackUploads {
         jobs.values.forEach { it.cancel() }
         jobs.clear()
         uploads.clear()
-        offline.clear()
         home?.let(FeedbackStore::wipe)
     }
 
@@ -234,17 +236,23 @@ object CrewFeedbackUploads {
         watching?.cancel()
         watching = null
         uploads.clear()
-        offline.clear()
         home = null
     }
 
     private fun load(context: Context) {
         val app = context.applicationContext
         home = app
+        val now = System.currentTimeMillis()
         FeedbackStore.read(app).forEach { kept ->
             val file = File(kept.path)
             // An unsent picture whose file is gone has nothing left to send.
             if (kept.sentAt == 0L && !kept.uploaded && !file.isFile) return@forEach
+            // Written down before a failure had an age: it counts from now.
+            val failedAt = if (kept.failed && kept.failedAt == 0L) now else kept.failedAt
+            if (kept.failed && now - failedAt > FAILED_KEPT_MS) {
+                FeedbackStore.delete(app, file)
+                return@forEach
+            }
             val state =
                 when {
                     kept.sentAt > 0L -> UploadState.SENT
@@ -252,7 +260,17 @@ object CrewFeedbackUploads {
                     else -> UploadState.SENDING
                 }
             uploads[kept.seatId] =
-                FeedbackUpload(Uri.fromFile(file), kept.label, state, kept.account, kept.pictureId, kept.uploaded, kept.sentAt)
+                FeedbackUpload(
+                    Uri.fromFile(file),
+                    kept.label,
+                    state,
+                    kept.account,
+                    kept.pictureId,
+                    kept.uploaded,
+                    kept.sentAt,
+                    kept.offline,
+                    failedAt,
+                )
         }
         save()
         val referred = uploads.values.mapNotNullTo(HashSet()) { it.uri.path }
@@ -265,7 +283,18 @@ object CrewFeedbackUploads {
             app,
             uploads.map { (seat, up) ->
                 val path = up.uri.takeIf { it.scheme == "file" }?.path ?: up.uri.toString()
-                FeedbackStore.Kept(seat, up.label, path, up.account, up.pictureId, up.uploaded, up.failed, up.sentAt)
+                FeedbackStore.Kept(
+                    seat,
+                    up.label,
+                    path,
+                    up.account,
+                    up.pictureId,
+                    up.uploaded,
+                    up.failed,
+                    up.sentAt,
+                    up.offline,
+                    up.failedAt,
+                )
             },
         )
     }
@@ -346,12 +375,14 @@ object CrewFeedbackUploads {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            if (change(seatId, id) { it.copy(state = UploadState.FAILED) } == null) return
             // No answer, or the server's own trouble: sent again by itself. A refusal is not.
-            if (e !is ApiError || e.status == 0 || e.status >= 500) {
-                offline += seatId
-                watch(app)
-            }
+            val offline = e !is ApiError || e.status == 0 || e.status >= 500
+            val now = System.currentTimeMillis()
+            val failed =
+                change(seatId, id) {
+                    it.copy(state = UploadState.FAILED, offline = offline, failedAt = it.failedAt.takeIf { at -> at > 0L } ?: now)
+                }
+            if (failed != null && offline) watch(app)
         }
     }
 
@@ -399,7 +430,7 @@ object CrewFeedbackUploads {
                 var was = Connectivity.hasNetwork(app)
                 Connectivity.network(app).collect { now ->
                     // Only on its return, so a connection that answers nothing is not tried over and over.
-                    if (now && !was) offline.toList().forEach { retry(app, it) }
+                    if (now && !was) uploads.filterValues { it.failed && it.offline }.keys.toList().forEach { retry(app, it) }
                     was = now
                 }
             }

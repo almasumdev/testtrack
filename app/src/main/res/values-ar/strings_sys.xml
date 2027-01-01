@@ -314,6 +314,7 @@
 
     <!-- The camera of the night's round. -->
     <string name="sys_camera_notification">نلتقط صورة لكل تطبيق تفتحه اليوم</string>
+    <string name="sys_feedback_camera_notification">اضغط على زر الكاميرا لحفظ صورة ملاحظاتك</string>
     <string name="sys_camera_channel">صور اليوم</string>
 
     <!-- Taking back a report. -->

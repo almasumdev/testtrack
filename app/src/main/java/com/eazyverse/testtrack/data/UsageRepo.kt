@@ -211,15 +211,37 @@ object UsageRepo {
         pkg: String,
         since: Long,
         lookBackMs: Long = LOOK_BACK,
-    ): Boolean =
+    ): Boolean = front(context, pkg, since, lookBackMs).front
+
+    /**
+     * [inFront]'s answer, whether the phone's record could be read for it, and when [pkg]'s own
+     * screen last resumed, which a feedback run tells a newly asked Play page by.
+     */
+    class Front(
+        val access: Boolean,
+        val front: Boolean,
+        val resumedAt: Long?,
+    )
+
+    suspend fun front(
+        context: Context,
+        pkg: String,
+        since: Long,
+        lookBackMs: Long = LOOK_BACK,
+    ): Front =
         withContext(Dispatchers.Default) {
-            if (!hasAccess(context)) return@withContext true
+            val blind = Front(access = false, front = true, resumedAt = null)
+            if (!hasAccess(context)) return@withContext blind
             val manager = context.getSystemService(Context.USAGE_STATS_SERVICE) as UsageStatsManager
             val now = System.currentTimeMillis()
             runCatching {
                 val events = events(manager, since - lookBackMs, now)
-                UsageSessions.inFront(events, pkg, since, now, helpers(context, pkg))
-            }.getOrDefault(true)
+                Front(
+                    access = true,
+                    front = UsageSessions.inFront(events, pkg, since, now, helpers(context, pkg)),
+                    resumedAt = events.lastOrNull { it.pkg == pkg && it.kind == UsageSessions.Kind.RESUMED }?.at,
+                )
+            }.getOrDefault(blind)
         }
 
     /**

@@ -264,6 +264,7 @@
 
     <!-- The camera for the night's round. -->
     <string name="sys_camera_notification">今日開くアプリの画像を1枚ずつ撮影しています</string>
+    <string name="sys_feedback_camera_notification">カメラボタンをタップしてフィードバックの画像を保存</string>
     <string name="sys_camera_channel">今日の画像</string>
 
     <!-- Taking back a report. -->

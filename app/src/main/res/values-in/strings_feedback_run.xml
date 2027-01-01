@@ -44,4 +44,5 @@
     </plurals>
     <string name="frun_end_picture_of">Screenshot %1$s</string>
     <string name="frun_end_picture_going">Screenshot %1$s, sedang dikirim</string>
+    <string name="frun_not_started">Masukan belum dimulai. Coba lagi.</string>
 </resources>

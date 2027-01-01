@@ -277,6 +277,7 @@
     <string name="sys_capture_channel">Captura de reseña</string>
 
     <string name="sys_camera_notification">Tomando una captura de cada app que abres hoy</string>
+    <string name="sys_feedback_camera_notification">Toca el botón de cámara para guardar la captura de tus comentarios</string>
     <string name="sys_camera_channel">Capturas de esta noche</string>
 
     <!-- Withdraw. -->

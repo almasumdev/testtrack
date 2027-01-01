@@ -268,6 +268,7 @@
 
     <!-- The camera that takes a picture of each app opened in the night\'s round. -->
     <string name="sys_camera_notification">Đang chụp mỗi app bạn mở tối nay một ảnh</string>
+    <string name="sys_feedback_camera_notification">Nhấn nút máy ảnh để lưu ảnh phản hồi của bạn</string>
     <string name="sys_camera_channel">Ảnh tối nay</string>
 
     <!-- Taking back a report of an app: why it was not possible. -->

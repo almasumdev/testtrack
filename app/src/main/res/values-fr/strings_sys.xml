@@ -275,6 +275,7 @@
     <string name="sys_capture_notification">Touchez le bouton photo pour capturer votre avis</string>
     <string name="sys_capture_channel">Capture d\'avis</string>
     <string name="sys_camera_notification">Une capture de chaque app ouverte ce soir</string>
+    <string name="sys_feedback_camera_notification">Touchez le bouton photo pour enregistrer la capture de vos commentaires</string>
     <string name="sys_camera_channel">Captures du soir</string>
 
     <!-- Taking back a report of an app: why it was not possible. -->

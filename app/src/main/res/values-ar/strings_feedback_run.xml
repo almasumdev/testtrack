@@ -64,4 +64,5 @@
     </plurals>
     <string name="frun_end_picture_of">صورة %1$s</string>
     <string name="frun_end_picture_going">صورة %1$s، في الطريق</string>
+    <string name="frun_not_started">لم تبدأ الملاحظات. حاول مرة أخرى.</string>
 </resources>

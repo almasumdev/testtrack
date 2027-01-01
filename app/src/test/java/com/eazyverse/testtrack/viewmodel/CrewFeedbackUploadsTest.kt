@@ -24,6 +24,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.io.IOException
 
 /** The feedback pictures waiting to be sent: replaced, signed out, read back after the process died. */
 @RunWith(RobolectricTestRunner::class)
@@ -41,6 +42,9 @@ class CrewFeedbackUploadsTest {
         var feedbackGate: CompletableDeferred<Unit>? = null
         var refuse = false
 
+        /** No server to be reached. */
+        var down = false
+
         override suspend fun upload(
             seatId: String,
             pictureId: String,
@@ -50,6 +54,7 @@ class CrewFeedbackUploadsTest {
             check(bytes().isNotEmpty())
             uploadGate?.await()
             if (refuse) throw ApiError(409, "closed", "No")
+            if (down) throw IOException("no route")
             uploads += pictureId
             return pictureId
         }
@@ -222,6 +227,50 @@ class CrewFeedbackUploadsTest {
     }
 
     @Test
+    fun aRefusedPictureIsNotSentAgainAtTheNextStart() {
+        server.refuse = true
+        send("s1")
+        restart()
+        assertEquals(UploadState.FAILED, of("s1")?.state)
+        assertTrue(server.uploads.isEmpty())
+        CrewFeedbackUploads.retry(context, "s1")
+        idle()
+        assertEquals(UploadState.SENT, of("s1")?.state)
+    }
+
+    @Test
+    fun aPictureThatFoundNoServerGoesAgainAtTheNextStart() {
+        server.down = true
+        send("s1")
+        assertEquals(UploadState.FAILED, of("s1")?.state)
+        val id = of("s1")!!.pictureId
+        restart()
+        assertEquals(listOf(id), server.landed)
+        assertEquals(UploadState.SENT, of("s1")?.state)
+    }
+
+    @Test
+    fun aFailedPictureIsDroppedAfterAWeek() {
+        server.refuse = true
+        val old = send("s1")
+        val undated = send("s2")
+        val now = System.currentTimeMillis()
+        val written =
+            FeedbackStore.read(context).map {
+                it.copy(failedAt = if (it.seatId == "s1") now - 8 * DAY_MS else 0L)
+            }
+        CrewFeedbackUploads.forgetMemory()
+        FeedbackStore.write(context, written)
+        restart()
+        assertNull(of("s1"))
+        assertFalse(old.exists())
+        // Written down before failures had an age: it counts from now.
+        assertEquals(UploadState.FAILED, of("s2")?.state)
+        assertTrue(undated.exists())
+        assertTrue(FeedbackStore.read(context).single().failedAt >= now)
+    }
+
+    @Test
     fun onlyTheAccountThatTookItSeesOrSendsIt() {
         server.uploadGate = CompletableDeferred()
         send("s1")
@@ -248,5 +297,6 @@ class CrewFeedbackUploadsTest {
 
     private companion object {
         const val ME = "me@example.com"
+        const val DAY_MS = 24 * 60 * 60 * 1000L
     }
 }
