@@ -232,6 +232,8 @@ of its answer together with what is on the phone.
 - The first night is the day they join. With less than six hours of it left it is optional: it
   still pays, and missing it is no miss. The Run tab says "Tonight is optional" and keeps it out of
   every count of what is owed (`Crew.tonight` in `ui/CrewVolunteerModel.kt`).
+- A report lets off one night. An app reported before and still missing is asked for again, and its
+  tile says so and offers Report again (`reported_earlier` on the wire).
 
 ## A clean run pays the seat back
 
