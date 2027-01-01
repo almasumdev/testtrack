@@ -21,15 +21,20 @@ import com.eazyverse.testtrack.ui.CrewGuide
 import com.eazyverse.testtrack.ui.CrewJoinState
 import com.eazyverse.testtrack.ui.CrewListRow
 import com.eazyverse.testtrack.ui.CrewLobbyRow
+import com.eazyverse.testtrack.ui.CrewLobbyRowLoading
 import com.eazyverse.testtrack.ui.CrewLobbyTab
+import com.eazyverse.testtrack.ui.CrewOpenCardLoading
 import com.eazyverse.testtrack.ui.CrewOpenTab
 import com.eazyverse.testtrack.ui.CrewPhase
+import com.eazyverse.testtrack.ui.CrewRunRowLoading
 import com.eazyverse.testtrack.ui.CrewRunTab
 import com.eazyverse.testtrack.ui.CrewViewModel
 import com.eazyverse.testtrack.ui.MainTab
 import com.eazyverse.testtrack.ui.SetupCard
+import com.eazyverse.testtrack.ui.VolunteerJoinSheet
 import com.eazyverse.testtrack.ui.VolunteerSection
 import com.eazyverse.testtrack.ui.VolunteerSpotRow
+import com.eazyverse.testtrack.ui.VolunteerSpotRowLoading
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
 import com.github.takahirom.roborazzi.RoborazziOptions
@@ -58,7 +63,7 @@ import com.eazyverse.testtrack.video.VolunteerSetupSamples as Setup
  */
 @RunWith(VideoFramesRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [Phone.SDK], qualifiers = "w411dp-h3490dp-port-320dpi", application = Application::class)
+@Config(sdk = [Phone.SDK], qualifiers = "w411dp-h3580dp-port-320dpi", application = Application::class)
 abstract class CrewStripShots(
     private val file: String,
     private val dark: Boolean = false,
@@ -146,6 +151,25 @@ abstract class CrewStripShots(
         }
     }
 
+    protected fun joinSheet(name: String) =
+        shot(name) {
+            VolunteerJoinSheet(Apps.spot.copy(name = "Crew 61", icons = icons.take(15)), busy = false, onJoin = {}, onDismiss = {})
+        }
+
+    /** Each loader over the card it turns into: the two are as tall as each other. */
+    protected fun loaders(name: String) =
+        shot(name) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                CrewLobbyRowLoading(16)
+                CrewLobbyRow(lobby(9)) {}
+                CrewRunRowLoading()
+                CrewListRow(Apps.runningNew) {}
+                VolunteerSpotRowLoading(14)
+                VolunteerSpotRow(Apps.spot.copy(icons = icons.take(14)), {}, {})
+                CrewOpenCardLoading()
+            }
+        }
+
     private fun shot(
         name: String,
         page: @Composable () -> Unit,
@@ -181,16 +205,24 @@ class CrewStripLightShotsTest : CrewStripShots("strip-two-lines") {
     @Test
     @Config(qualifiers = "+h1500dp")
     fun open() = tab("lines-open", CrewPhase.OPEN)
+
+    @Test
+    @Config(qualifiers = "+h915dp")
+    fun join() = joinSheet("lines-join")
+
+    @Test
+    @Config(qualifiers = "+h1780dp")
+    fun loading() = loaders("lines-loading")
 }
 
 class CrewStripDarkShotsTest : CrewStripShots("strip-two-lines-dark", dark = true)
 
-@Config(qualifiers = "ar-ldrtl-w411dp-h3490dp-port-320dpi")
+@Config(qualifiers = "ar-ldrtl-w411dp-h3580dp-port-320dpi")
 class CrewStripArabicShotsTest : CrewStripShots("strip-two-lines-arabic", translated = true)
 
 @Config(qualifiers = "w320dp-h3350dp-port-320dpi")
 class CrewStripNarrowShotsTest : CrewStripShots("strip-two-lines-320")
 
 /** A small phone with big text. */
-@Config(qualifiers = "w360dp-h3960dp-port-320dpi")
+@Config(qualifiers = "w360dp-h3990dp-port-320dpi")
 class CrewStripBigTextShotsTest : CrewStripShots("strip-two-lines-360-big", scale = 1.5f)

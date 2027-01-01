@@ -100,8 +100,8 @@ with no blank line between them. Every app in a list is an `AppRow`, `AppRowLoad
 and what still needs doing comes first, what waits next, what is done after.
 The Run page and private tests take that order when the page is entered and keep it while it is open
 (`KeptOrder`), so no row moves while somebody is testing, and Open all goes down the list as shown.
-A crew's apps on a card are a `CrewAppIconStrip`, and its loader is the same strip: the seats'
-grid, eight to a line, with one icon size (up to 36dp) and one gap whatever the count, so the columns
+A crew's apps, on a card or in a sheet, are a `CrewAppIconStrip`, and `CrewAppIconStripLoading` while
+they load: the seat card's grid, eight to a line, with one icon size (up to 40dp) and one gap whatever the count, so the columns
 line up from card to card. More than eight go on to a second line, from the start edge. The hairline inside an icon's outline comes with `AppMark`.
 Standalone action icons and small status badges keep their approved component sizes.
 

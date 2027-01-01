@@ -26,6 +26,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.ChevronRight
@@ -229,10 +230,13 @@ internal fun VolunteerSpotRow(
     }
 }
 
-/** The crew's apps by their Play icons alone, in the strip every crew tile uses. */
+/** The crew's apps by their Play icons alone, in the grid every crew tile uses. */
 @Composable
-internal fun SpotIcons(icons: List<String>) {
-    CrewAppIconStrip(icons.size, trn(R.plurals.common_apps, icons.size)) { side ->
+internal fun SpotIcons(
+    icons: List<String>,
+    most: Dp? = AppIconSize.Strip,
+) {
+    CrewAppIconStrip(icons.size, trn(R.plurals.common_apps, icons.size), most) { side ->
         icons.forEachIndexed { i, icon ->
             key(i) {
                 AppMark("", "", icon, size = side)
@@ -287,16 +291,17 @@ private fun SpotsFailed(
 }
 
 @Composable
-private fun VolunteerSpotRowLoading(apps: Int) {
+internal fun VolunteerSpotRowLoading(apps: Int) {
     CrewCard(padding = PaddingValues(16.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Skeleton(width = 78.dp, height = 23.dp)
+            Skeleton(width = 78.dp, height = 21.5.dp)
             Skeleton(width = 70.dp, height = 17.dp)
         }
         Spacer(Modifier.height(14.dp))
-        CrewRunAppIconsLoading(apps)
+        CrewAppIconStripLoading(apps)
         Spacer(Modifier.height(12.dp))
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // As tall as the real row, which is the pill's touch area.
+        Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically) {
             Skeleton(width = 64.dp, height = 24.dp, corner = 12.dp)
             Spacer(Modifier.width(8.dp))
             Skeleton(height = 14.dp, modifier = Modifier.weight(1f))

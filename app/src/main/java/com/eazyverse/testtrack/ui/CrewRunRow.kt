@@ -120,14 +120,14 @@ internal fun headingChat(
 internal fun CrewRunRowLoading(index: Int = 0) {
     CrewCard(padding = PaddingValues(16.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Skeleton(width = 78.dp, height = 23.dp)
+            Skeleton(width = 78.dp, height = 21.5.dp)
             Skeleton(width = 65.dp, height = 17.dp)
         }
         Spacer(Modifier.height(14.dp))
-        CrewRunAppIconsLoading(knownStrip(StripList.RUN, index, CrewRules.NIGHTLY))
+        CrewAppIconStripLoading(knownStrip(StripList.RUN, index, CrewRules.NIGHTLY))
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Skeleton(height = 20.dp, modifier = Modifier.weight(1f))
+            Skeleton(height = 18.dp, modifier = Modifier.weight(1f))
             Skeleton(height = 17.dp, modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.height(12.dp))

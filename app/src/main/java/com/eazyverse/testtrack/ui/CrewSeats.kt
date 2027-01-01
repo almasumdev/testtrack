@@ -5,8 +5,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -74,32 +72,20 @@ fun SeatCountTiles(
     taken: Int,
     /** The crew's own size: one box each. */
     size: Int,
-    modifier: Modifier = Modifier,
     /** The taken seats' app icons, confirmed first. A seat without one has the plain app tile. */
     icons: List<String> = emptyList(),
 ) {
-    BoxWithConstraints(modifier.fillMaxWidth()) {
-        val side = (maxWidth - SeatGap * (SEATS_IN_ROW - 1)) / SEATS_IN_ROW
-        Column(verticalArrangement = Arrangement.spacedBy(SeatGap)) {
-            (0 until size).chunked(SEATS_IN_ROW).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(SeatGap)) {
-                    row.forEach { index ->
-                        if (index >= taken) {
-                            FreeAppPlace(side, next = index == taken)
-                        } else {
-                            // The app itself, where it has an icon: a crew reads as the apps in it. One
-                            // still being checked is drawn faint. No names: the open crew is faces only.
-                            Box(if (index < filled) Modifier else Modifier.alpha(APP_DIM)) {
-                                AppMark("", "", icons.getOrNull(index).orEmpty(), size = side)
-                            }
-                        }
-                    }
+    CrewAppIconStrip(size, most = null) { side ->
+        repeat(size) { index ->
+            if (index >= taken) {
+                FreeAppPlace(side, next = index == taken)
+            } else {
+                // The app itself, where it has an icon: a crew reads as the apps in it. One
+                // still being checked is drawn faint. No names: the open crew is faces only.
+                Box(if (index < filled) Modifier else Modifier.alpha(APP_DIM)) {
+                    AppMark("", "", icons.getOrNull(index).orEmpty(), size = side)
                 }
             }
         }
     }
 }
-
-/** The seats' own grid, which the loading card draws too. */
-internal const val SEATS_IN_ROW = 8
-internal val SeatGap = 5.dp

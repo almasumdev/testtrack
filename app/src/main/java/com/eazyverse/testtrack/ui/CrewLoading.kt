@@ -2,7 +2,6 @@ package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -51,7 +50,7 @@ fun CrewOpenCardLoading() {
                 }
             }
             Spacer(Modifier.height(14.dp))
-            SkeletonSeats()
+            CrewAppIconStripLoading(CrewRules.SEATS, most = null)
             Spacer(Modifier.height(14.dp))
             Skeleton(height = 12.dp)
             Spacer(Modifier.height(8.dp))
@@ -183,27 +182,12 @@ private fun CrewCardSkeleton() {
             Spacer(Modifier.height(6.dp))
             Skeleton(width = 180.dp, height = 13.dp)
             Spacer(Modifier.height(16.dp))
-            SkeletonSeats()
+            CrewAppIconStripLoading(CrewRules.SEATS, most = null)
             Spacer(Modifier.height(16.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Skeleton(width = 120.dp, height = 14.dp)
                 Spacer(Modifier.weight(1f))
                 Skeleton(width = 56.dp, height = 22.dp, corner = 11.dp)
-            }
-        }
-    }
-}
-
-/** A new crew's seats, eight to a row like [SeatCountTiles]. An older crew's fifteen are two rows too, so nothing moves. */
-@Composable
-private fun SkeletonSeats() {
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val side = (maxWidth - SeatGap * (SEATS_IN_ROW - 1)) / SEATS_IN_ROW
-        Column(verticalArrangement = Arrangement.spacedBy(SeatGap)) {
-            (0 until CrewRules.SEATS).chunked(SEATS_IN_ROW).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(SeatGap)) {
-                    row.forEach { Skeleton(width = side, height = side, corner = appIconCorner(side)) }
-                }
             }
         }
     }

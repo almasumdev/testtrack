@@ -305,8 +305,8 @@ class CrewIconStatesFramesTest {
                         "No seat icon and the app is not installed. Coloured initial. (AppCards.kt 59)",
                         runCrew(List(14) { runApp(it, letter = true) }, withSeats = false),
                     ),
-                    StateRow("Loading", "CrewRunAppIconsLoading. Grey skeleton squares. (line 61)", CrewRules.NIGHTLY) {
-                        CrewRunAppIconsLoading()
+                    StateRow("Loading", "CrewAppIconStripLoading. Grey skeleton squares.", CrewRules.NIGHTLY) {
+                        CrewAppIconStripLoading(CrewRules.NIGHTLY)
                     },
                 ),
             )

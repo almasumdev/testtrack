@@ -1,7 +1,6 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -43,16 +42,31 @@ class CrewAppIconStripTest {
         each { width ->
             val fit = stripFit(width, 16)
             val end = fit.start(7) + fit.side
-            if (fit.side < AppIconSize.Strip.roundToPx()) assertEquals(width, end) else assertTrue(end <= width)
+            // Forty is more than a line needs on every phone up to 411dp wide.
+            if (width <= (411 - 64) * density) assertEquals(width, end) else assertTrue(end <= width)
             val gaps = (1..7).map { fit.start(it) - fit.start(it - 1) - fit.side }
             assertTrue("$gaps", gaps.all { it == fit.gap || it == fit.gap + 1 })
+        }
+
+    @Test fun the_seat_card_has_the_same_grid_and_fills_a_wide_card_too() =
+        densities.forEach { d ->
+            with(Density(d)) {
+                listOf(320, 360, 411).forEach { phone ->
+                    val width = ((phone - 64) * d).toInt()
+                    assertEquals(stripFit(width, 16), stripFit(width, 16, most = null))
+                }
+                val wide = (600 * d).toInt()
+                val seats = stripFit(wide, 16, most = null)
+                assertEquals(2, seats.lines)
+                assertEquals(wide, seats.start(7) + seats.side)
+            }
         }
 
     @Test fun a_wide_card_has_one_line_when_all_fit_at_full_size() =
         densities.forEach { d ->
             with(Density(d)) {
                 val most = AppIconSize.Strip.roundToPx()
-                val width = most * 12 + 6.dp.roundToPx() * 11
+                val width = most * 12 + SeatGap.roundToPx() * 11
                 val twelve = stripFit(width, 12)
                 val sixteen = stripFit(width, 16)
                 assertEquals(1, twelve.lines)

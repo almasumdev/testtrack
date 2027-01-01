@@ -109,11 +109,3 @@ private val MarkSize = 9.dp
 private val MarkGlyph = 6.5.dp
 private val MarkRing = 1.5.dp
 private val MarkPast = 3.dp
-
-/** [apps] is how many the strip will hold, as far as it is known. */
-@Composable
-internal fun CrewRunAppIconsLoading(apps: Int = CrewRules.NIGHTLY) {
-    CrewAppIconStrip(apps) { side ->
-        repeat(apps) { Skeleton(width = side, height = side, corner = appIconCorner(side)) }
-    }
-}

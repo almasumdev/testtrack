@@ -19,20 +19,25 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 
+/** How many of a crew's apps stand in a line, everywhere. */
+internal const val SEATS_IN_ROW = 8
+
 /** Between two icons and between the two lines: more than a Run card's marks hang past an icon. */
-private val StripGap = 6.dp
+internal val SeatGap = 5.dp
 
 /**
- * The apps of a crew on its card, in the seats' own grid of [SEATS_IN_ROW] to a line: shared by
- * Lobby, Run, the volunteer cards and their loaders. The icons are as big as a whole line of them can
- * be, up to [AppIconSize.Strip], whatever the [count], so they are one size on every card and the
- * columns line up from card to card. More than one line's worth goes on to a second, from the start
- * edge. [content] draws exactly [count] slots, each as wide as it is told.
+ * A crew's apps, [SEATS_IN_ROW] to a line: the one grid of the seat card, Lobby, Run, everything a
+ * volunteer sees, and their loaders. The icons are as big as a whole line of them can be, up to
+ * [most], whatever the [count], so they are one size on every card and the columns line up from card
+ * to card. More than one line's worth goes on to a second, from the start edge. [content] draws
+ * exactly [count] slots, each as wide as it is told.
  */
 @Composable
 internal fun CrewAppIconStrip(
     count: Int,
     description: String? = null,
+    /** Null where a line fills the width however wide it is: the seat card and the join sheet. */
+    most: Dp? = AppIconSize.Strip,
     content: @Composable (Dp) -> Unit,
 ) {
     if (count <= 0) return
@@ -42,7 +47,7 @@ internal fun CrewAppIconStrip(
         ),
     ) {
         val density = LocalDensity.current
-        val fit = density.stripFit(constraints.maxWidth, count)
+        val fit = density.stripFit(constraints.maxWidth, count, most)
         Layout({ content(with(density) { fit.side.toDp() }) }, Modifier.fillMaxWidth()) { slots, room ->
             val placed = slots.map { it.measure(Constraints()) }
             layout(room.maxWidth, fit.height) {
@@ -52,18 +57,30 @@ internal fun CrewAppIconStrip(
     }
 }
 
+/** The grid while its apps load: [count] is how many it will hold, as far as it is known. */
+@Composable
+internal fun CrewAppIconStripLoading(
+    count: Int,
+    most: Dp? = AppIconSize.Strip,
+) {
+    CrewAppIconStrip(count, most = most) { side ->
+        repeat(count) { Skeleton(width = side, height = side, corner = appIconCorner(side)) }
+    }
+}
+
 /** Where [count] slots stand in a card's width of [width] pixels. */
 internal fun Density.stripFit(
     width: Int,
     count: Int,
+    most: Dp? = AppIconSize.Strip,
 ): StripFit {
-    val gap = StripGap.roundToPx()
-    val most = AppIconSize.Strip.roundToPx()
+    val gap = SeatGap.roundToPx()
     val room = (width - gap * (SEATS_IN_ROW - 1)) / SEATS_IN_ROW
-    val side = room.coerceIn(1, most)
+    val capped = most != null && room > most.roundToPx()
+    val side = if (capped) most.roundToPx() else room.coerceAtLeast(1)
     // A wide card takes them all in one line when they fit at their full size.
-    val columns = if (count * (most + gap) - gap <= width) maxOf(count, SEATS_IN_ROW) else SEATS_IN_ROW
-    val spare = if (room in 1..most) width - side * SEATS_IN_ROW - gap * (SEATS_IN_ROW - 1) else 0
+    val columns = if (capped && count * (side + gap) - gap <= width) maxOf(count, SEATS_IN_ROW) else SEATS_IN_ROW
+    val spare = if (!capped && room > 0) width - side * SEATS_IN_ROW - gap * (SEATS_IN_ROW - 1) else 0
     return StripFit(side, gap, count, columns, spare)
 }
 
