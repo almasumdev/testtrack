@@ -183,8 +183,6 @@ private fun VolunteerCard(
                     word = tr(R.string.vset_a_night),
                 )
             },
-            fill = t.glass,
-            line = t.glassBorder,
             role = Role.Button,
         ) {
             Column(Modifier.weight(1f).padding(TicketPad)) {
@@ -257,7 +255,7 @@ private fun NoticeCard(
 ) {
     val t = Tt.colors
     val bare = notice.text.isEmpty() && button == null
-    Box(Modifier.fillMaxWidth().tileFrame(fill = t.glass, line = t.glassBorder)) {
+    Box(Modifier.fillMaxWidth().tileFrame()) {
         // "Show more" reaches past the text by its own padding, so the end is set line by line.
         Column(
             Modifier.fillMaxWidth().padding(start = 12.dp, end = NoticeEnd - MorePad, top = 12.dp, bottom = if (bare) 12.dp else 14.dp),
