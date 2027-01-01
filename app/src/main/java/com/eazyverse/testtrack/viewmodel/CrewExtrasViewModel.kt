@@ -1,20 +1,23 @@
 package com.eazyverse.testtrack.viewmodel
 
 import android.app.Activity
+import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.data.FeedbackStore
 import com.eazyverse.testtrack.data.InstalledApps
-import com.eazyverse.testtrack.data.ProofStore
-import com.eazyverse.testtrack.data.ReviewCaptureService
 import com.eazyverse.testtrack.data.Session
+import com.eazyverse.testtrack.domain.FeedbackCandidate
+import com.eazyverse.testtrack.domain.feedbackRunOrder
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.Api
 import com.eazyverse.testtrack.net.ApiError
@@ -23,21 +26,25 @@ import com.eazyverse.testtrack.net.appeal
 import com.eazyverse.testtrack.net.changeSignIn
 import com.eazyverse.testtrack.net.markDown
 import com.eazyverse.testtrack.net.tellUpdate
+import com.eazyverse.testtrack.ui.Crew
+import com.eazyverse.testtrack.ui.CrewPhase
 import com.eazyverse.testtrack.ui.CrewSeat
+import com.eazyverse.testtrack.ui.SeatState
 import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-import java.io.File
 
 /**
  * The crew's own acts beyond opening apps, as docs/crew.md decides them.
  *
  * The owner telling the crew about an update, read off the copy Play put on their own phone;
- * the owner marking their app down for a night; and a member's private feedback on Play for an
- * app, with its picture taken by the review camera over Play, or picked from the phone. Each
- * says what happened in a snack and has the Crew page read the crews again.
+ * the owner marking their app down for a night; and a member's private feedback on Play, for one
+ * app or for all that still need it in one run ([FeedbackRun]), or with a picture picked from the
+ * phone. The owner's acts say what happened in a snack and have the Crew page read the crews again.
  */
-class CrewExtrasViewModel : ViewModel() {
+class CrewExtrasViewModel(
+    application: Application,
+) : AndroidViewModel(application) {
     var busy by mutableStateOf(false)
         private set
 
@@ -65,16 +72,9 @@ class CrewExtrasViewModel : ViewModel() {
     var signIn by mutableStateOf<SeatSignInEdit?>(null)
         private set
 
-    /** The app a member is sending Play feedback for, from its first ask to its picture landing. */
+    /** The apps a member is about to send Play feedback for, from the ask to the start or the pick. */
     var feedbackFor by mutableStateOf<FeedbackJob?>(null)
         private set
-
-    /** The picture open in the editor, before it is sent. */
-    var editing by mutableStateOf<Uri?>(null)
-        private set
-
-    /** The camera's own file behind [editing], gone once the edited copy is sent or given up. */
-    private var raw: File? = null
 
     /** The picture being sent, waiting for another try or sent for this seat: [CrewFeedbackUploads] keeps it past this page. */
     fun upload(seatId: String): FeedbackUpload? = CrewFeedbackUploads.of(seatId)
@@ -88,18 +88,15 @@ class CrewExtrasViewModel : ViewModel() {
     /** Ticks when a picture's feedback has landed: the crews are read again. */
     val landed get() = CrewFeedbackUploads.landed
 
-    /** "Don't show again" was ticked on the private feedback ask: Write goes straight to Android's own ask. */
-    val askHidden get() = Session.feedbackTipHidden
+    /** "Don't show again" was ticked on the steps: Start goes straight to Android's own ask. */
+    val stepsHidden get() = Session.feedbackStepsHidden
 
-    fun hideAsk() = Session.hideFeedbackTip()
+    fun hideSteps() = Session.hideFeedbackSteps()
 
     data class FeedbackJob(
-        val seatId: String,
-        val label: String,
-        val packageName: String,
-        /** Instructions asked and agreed; the camera is up over Play now. */
-        val capturing: Boolean = false,
-        /** Shown how it goes first; false when they chose to pick a picture from the phone. */
+        /** One app, or a crew's apps in the order the run goes through them. */
+        val stops: List<FeedbackStop>,
+        /** Shown how it goes first; false when the steps are hidden or a picture is being picked. */
         val asking: Boolean = true,
     )
 
@@ -224,76 +221,83 @@ class CrewExtrasViewModel : ViewModel() {
         }
     }
 
-    /** Ask about the feedback, then the camera and Play once they have read how it goes. */
+    /**
+     * The apps of [crew] that still need this member's feedback, in the order a run takes them: the
+     * ones installed from Play whose picture is neither in nor on its way. None for a volunteer, and
+     * none outside the member's own run.
+     */
+    fun feedbackStops(crew: Crew): List<FeedbackStop> {
+        val member = crew.volunteer == null && crew.mine?.state == SeatState.CONFIRMED
+        if (!member || crew.phase != CrewPhase.RUN || crew.nightsDone) return emptyList()
+        val context = getApplication<Application>()
+        val apps = crew.strip.filter { !it.out && !it.own }
+        val candidates =
+            apps.map { app ->
+                val copy = copy(context, app.packageName)
+                val going = upload(app.id)?.let { !it.failed } == true
+                FeedbackCandidate(
+                    app.id,
+                    app.packageName,
+                    app.feedbackDueDay,
+                    sent = app.feedbackSent || going,
+                    reported = app.reported,
+                    installed = copy.installed,
+                    sideloaded = copy.sideloaded,
+                )
+            }
+        val byId = apps.associateBy { it.id }
+        val icons = crew.seats.associate { it.id to it.icon }
+        return feedbackRunOrder(candidates, FeedbackStore.stopped(context, Session.email, crew.id)).map { id ->
+            val app = byId.getValue(id)
+            FeedbackStop(id, crew.id, app.label, app.packageName, icons[id]?.takeIf { it.isNotBlank() })
+        }
+    }
+
+    /** Ask about a run over [stops]; with [asking] off it goes straight to Android's own ask. */
+    fun askFeedbackRun(
+        stops: List<FeedbackStop>,
+        asking: Boolean = true,
+    ) {
+        if (stops.isEmpty()) return
+        feedbackFor = FeedbackJob(stops, asking)
+    }
+
+    /** One app on its own, from its tile: the same run with one stop. */
     fun askFeedback(
         seatId: String,
         label: String,
         packageName: String,
         asking: Boolean = true,
-    ) {
-        feedbackFor = FeedbackJob(seatId, label, packageName, asking = asking)
-    }
+        crewId: String = "",
+        iconUrl: String? = null,
+    ) = askFeedbackRun(listOf(FeedbackStop(seatId, crewId, label, packageName, iconUrl)), asking)
 
     fun cancelFeedback() {
         feedbackFor = null
     }
 
-    /** Screen sharing said yes: the camera button over Play, and the app's Play page under it. */
-    fun startCapture(
+    /** The camera and the run's control float over Play, which needs "Display over other apps" first. */
+    fun needsOverlay(context: Context): Boolean = !Settings.canDrawOverlays(context)
+
+    /** Screen sharing said yes: the run starts, with the app's Play page and the camera over it. */
+    fun startRun(
         activity: Activity,
         code: Int,
         data: Intent,
     ) {
         val job = feedbackFor ?: return
-        feedbackFor = job.copy(capturing = true)
-        ReviewCaptureService.start(activity, code, data, crew = true)
-        runCatching {
-            activity.startActivity(
-                Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=${job.packageName}"))
-                    .setPackage(PLAY),
-            )
-        }
-    }
-
-    /**
-     * Back in TestTrack: the camera's picture, if it took one, opens in the editor to be checked.
-     * Back without one, the camera and Android's sharing chip go, as the review page does it, so a
-     * later tap cannot send whatever is on screen then as this app's feedback.
-     */
-    fun takeCaptured(activity: Activity) {
-        val job = feedbackFor ?: return
-        val file = ReviewCaptureService.crewProof.value
-        if (file == null) {
-            if (job.capturing && ReviewCaptureService.running.value == ReviewCaptureService.State.WAITING) {
-                ReviewCaptureService.cancel(activity)
-                feedbackFor = null
-            }
-            return
-        }
-        ReviewCaptureService.takeCrewProof()
-        raw = file
-        editing = Uri.fromFile(file)
-    }
-
-    /** A picture of the feedback picked from the phone instead: it opens in the editor too. */
-    fun pick(uri: Uri) {
-        if (feedbackFor == null) return
-        editing = uri
-    }
-
-    /**
-     * The checked picture is sent in the background by [CrewFeedbackUploads]: its tile says so, other
-     * crew acts stay free, and leaving this page does not stop it.
-     */
-    fun sendEdited(
-        context: Context,
-        uri: Uri,
-    ) {
-        val job = feedbackFor ?: return
-        if (!CrewFeedbackUploads.send(context, job.seatId, job.label, uri)) Snacks.info(tr(R.string.cpage_feedback_already))
-        editing = null
         feedbackFor = null
-        dropRaw()
+        FeedbackRun.start(activity, job.stops, code, data)
+    }
+
+    /**
+     * A picture of the feedback picked from the phone instead: it goes at once, sent in the
+     * background by [CrewFeedbackUploads]. Its tile says so, and leaving the page does not stop it.
+     */
+    fun pick(uri: Uri) {
+        val stop = feedbackFor?.stops?.firstOrNull() ?: return
+        feedbackFor = null
+        CrewFeedbackUploads.replace(getApplication(), stop.seatId, stop.label, uri)
     }
 
     /** Another try at a picture that could not be sent, from the copy kept on the phone. */
@@ -302,24 +306,8 @@ class CrewExtrasViewModel : ViewModel() {
         seatId: String,
     ) = CrewFeedbackUploads.retry(context, seatId)
 
-    /**
-     * The editor closed. After Send, [editing] is already empty and nothing is undone; closed with
-     * the picture still open, the feedback is given up and the raw capture dropped.
-     */
-    fun closeEditor() {
-        if (editing == null) return
-        editing = null
-        feedbackFor = null
-        dropRaw()
-    }
-
-    private fun dropRaw() {
-        raw?.let {
-            it.delete()
-            ProofStore.release(it)
-        }
-        raw = null
-    }
+    /** Another try at every one that could not be sent. */
+    fun retryAllFeedback(context: Context) = CrewFeedbackUploads.retryAll(context)
 
     private fun act(
         reload: () -> Unit,

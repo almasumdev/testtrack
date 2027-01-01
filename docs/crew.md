@@ -330,9 +330,26 @@ whose crew notes (commit 9776af2, removed in 65cac3c) are a different thing.
 
 - **Once per app.** Each member leaves private feedback on Google Play for every other app in the
   run, once for the whole run.
-- **With a screenshot.** They take it with TestTrack's camera button over Play, as a Circle review
-  does, and submit it. It is sent to TestTrack, for the team to check. Back in TestTrack without
-  taking it, the camera button and Android's sharing chip go, so a later tap sends nothing.
+- **With a screenshot.** They write on Play, post it there, and only then tap TestTrack's camera
+  over the page. The picture goes to TestTrack at once, for the team to check. There is no picture
+  editor, also not for a picture picked from the phone.
+- **In one run** (2 January 2027, design in `design/feedback-run/`). Start on the Run page goes
+  through every app that still needs feedback, one screen-share yes for all of them: app 1's Play
+  page opens with the camera floating over it, and each picture opens the next app's page. Write
+  on a tile is the same run with one app.
+  - **No skip.** Only a picture moves the run on, and there is no way back either. "Take again",
+    offered for about 5 seconds after a picture, reopens that page, replaces the picture and
+    returns to where the run was.
+  - **Which apps, in what order.** Installed from Play, feedback not in and no picture on its way.
+    Overdue first, then the soonest due, then the page's order. The app that was on screen when the
+    last run was stopped comes last, so one app with no feedback box cannot hold back the rest.
+  - **It ends** after the last app, on Stop, when the screen goes off or sharing stops, and when
+    TestTrack is in front again. The closing page says what went and what is left.
+  - **The camera works only while Play is in front**, where usage access lets the phone tell.
+    The run needs "Display over other apps", and never runs beside a night's round.
+- **Kept on the phone until sent.** A picture that has not gone is sent again after the app is
+  closed or the connection returns, or shows as not sent with Retry. It belongs to the account that
+  took it and goes at sign out. A new picture of the same app replaces the old one on the server.
 - **By the end of day 7.** From day 8, a member's opens of an app they have not sent feedback for
   do not count, until they send it. For a seat that joined part-way, the 7 days count from that
   member's own first night with it.

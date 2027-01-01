@@ -19,10 +19,12 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.SystemClock
 import android.util.DisplayMetrics
 import android.view.Display
 import android.view.WindowManager
 import androidx.annotation.RequiresApi
+import androidx.annotation.StringRes
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import kotlinx.coroutines.CompletableDeferred
@@ -36,7 +38,8 @@ import java.io.File
 import kotlin.math.abs
 
 /**
- * The night's camera: one picture of each app, taken the moment its visit counts.
+ * The night's camera: one picture of each app, taken the moment its visit counts. The feedback run
+ * uses it too ([shoot]), one of the two at a time.
  *
  * Started once a night with the screen-share consent the Crew page collected, and kept for the
  * whole round, because Android hands out one consent for one virtual display and asks again for
@@ -78,7 +81,7 @@ class VisitCameraService : Service() {
         startId: Int,
     ): Int {
         // First, always: a projection may only be taken by a service already in the foreground.
-        goForeground()
+        goForeground(intent?.getIntExtra(EXTRA_LINE, 0)?.takeIf { it != 0 } ?: R.string.sys_camera_notification)
         when (intent?.action) {
             ACTION_START ->
                 runCatching { start(intent) }.onFailure {
@@ -215,17 +218,22 @@ class VisitCameraService : Service() {
         if (queued) withTimeoutOrNull(RESIZE_WAIT_MS) { done.await() }
     }
 
+    /** The frames waiting and the one kept are thrown away, so the next grab is of the screen from now on. */
+    private fun flush() =
+        synchronized(lock) {
+            runCatching { reader?.acquireLatestImage()?.close() }
+            lastFrame?.recycle()
+            lastFrame = null
+        }
+
     /** One try: null when there was no usable frame, otherwise the outcome of saving it. */
-    private fun snap(
-        context: Context,
-        name: String,
-    ): Taken? {
+    private fun snap(write: (Bitmap) -> File?): Taken? {
         val frame = grab() ?: return null
         if (blank(frame)) {
             frame.recycle()
             return null
         }
-        return Taken(save(context, frame, name))
+        return Taken(write(frame))
     }
 
     private class Taken(
@@ -254,13 +262,13 @@ class VisitCameraService : Service() {
         stopSelf()
     }
 
-    private fun goForeground() {
+    private fun goForeground(line: Int) {
         ensureChannel(this)
         val notification: Notification =
             Notification
                 .Builder(this, CHANNEL)
                 .setContentTitle("TestTrack")
-                .setContentText(tr(R.string.sys_camera_notification))
+                .setContentText(tr(line))
                 .setSmallIcon(R.drawable.ic_notification)
                 .build()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -320,12 +328,14 @@ class VisitCameraService : Service() {
         private const val ACTION_START = "com.eazyverse.testtrack.VISIT_CAMERA"
         private const val EXTRA_CODE = "code"
         private const val EXTRA_DATA = "data"
+        private const val EXTRA_LINE = "line"
         internal const val CHANNEL = "visit_camera"
         private const val NOTIF_ID = 4218
         private const val TRIES = 8
         private const val RETRY_MS = 400L
         private const val READER_IMAGES = 2
         private const val RESIZE_WAIT_MS = 1_500L
+        private const val FRAME_MS = 60L
 
         @Volatile private var current: VisitCameraService? = null
         private val ready = MutableStateFlow(false)
@@ -348,17 +358,22 @@ class VisitCameraService : Service() {
          */
         @Volatile var onTaskRemovedHook: ((Context) -> Unit)? = null
 
-        /** Turn the camera on for a round, with the consent [code] and [data] the page collected. */
+        /**
+         * Turn the camera on for a round, with the consent [code] and [data] the page collected.
+         * [line] is what its notification says; the night's own when none is given.
+         */
         fun start(
             context: Context,
             code: Int,
             data: Intent,
+            @StringRes line: Int = 0,
         ) {
             context.startForegroundService(
                 Intent(context, VisitCameraService::class.java)
                     .setAction(ACTION_START)
                     .putExtra(EXTRA_CODE, code)
-                    .putExtra(EXTRA_DATA, data),
+                    .putExtra(EXTRA_DATA, data)
+                    .putExtra(EXTRA_LINE, line),
             )
         }
 
@@ -377,11 +392,38 @@ class VisitCameraService : Service() {
             name: String,
         ): File? {
             withTimeoutOrNull(3_000) { while (current == null) delay(100) } ?: return null
+            return tries { save(context, it, name) }
+        }
+
+        /**
+         * The feedback run's picture. The frames from before are thrown away, then [hide] takes its
+         * control off the screen and the mirror is read for [settleMs], so the newest frame is in
+         * hand and never an older screen. [write] saves the frame and recycles it. Null when the
+         * camera is off or no usable frame came.
+         */
+        suspend fun shoot(
+            settleMs: Long,
+            hide: () -> Unit,
+            write: (Bitmap) -> File?,
+        ): File? {
+            val camera = current ?: return null
+            camera.syncSize()
+            withContext(Dispatchers.Default) { camera.flush() }
+            hide()
+            val until = SystemClock.elapsedRealtime() + settleMs
+            while (SystemClock.elapsedRealtime() < until) {
+                delay(FRAME_MS)
+                withContext(Dispatchers.Default) { camera.grab()?.recycle() }
+            }
+            return tries(write)
+        }
+
+        private suspend fun tries(write: (Bitmap) -> File?): File? {
             repeat(TRIES) { attempt ->
                 val camera = current ?: return null
                 // Looked at again before every try, so a turn between two retries is followed.
                 camera.syncSize()
-                val taken = withContext(Dispatchers.Default) { camera.snap(context, name) }
+                val taken = withContext(Dispatchers.Default) { camera.snap(write) }
                 if (taken != null) return taken.file
                 if (attempt < TRIES - 1) delay(RETRY_MS)
             }

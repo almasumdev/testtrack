@@ -377,9 +377,7 @@ class ReviewCaptureService : Service() {
         projection?.stop()
         projection = null
         if (file != null) {
-            // A crew member's Play feedback has its own taker, so a review page left open
-            // behind it never takes the picture as its proof.
-            if (forCrew) crewCaptured.value = file else captured.value = file
+            captured.value = file
             MainActivity.bringForward(this)
         }
         state.value = State.IDLE
@@ -442,7 +440,6 @@ class ReviewCaptureService : Service() {
 
         private val state = MutableStateFlow(State.IDLE)
         private val captured = MutableStateFlow<File?>(null)
-        private val crewCaptured = MutableStateFlow<File?>(null)
 
         internal fun ensureChannel(context: Context) {
             context
@@ -450,16 +447,6 @@ class ReviewCaptureService : Service() {
                 ?.createNotificationChannel(
                     NotificationChannel(CHANNEL, tr(R.string.sys_capture_channel), NotificationManager.IMPORTANCE_LOW),
                 )
-        }
-
-        /** The camera is up for a crew's Play feedback rather than a Circle review. */
-        @Volatile private var forCrew = false
-
-        /** The last picture taken for a crew's Play feedback, until the Crew page has taken it. */
-        val crewProof: StateFlow<File?> = crewCaptured
-
-        fun takeCrewProof() {
-            crewCaptured.value = null
         }
 
         /** Whether the button is out on screen, waiting for its press. */
@@ -477,9 +464,7 @@ class ReviewCaptureService : Service() {
             context: Context,
             code: Int,
             data: Intent,
-            crew: Boolean = false,
         ) {
-            forCrew = crew
             val intent =
                 Intent(context, ReviewCaptureService::class.java)
                     .setAction(ACTION_START)

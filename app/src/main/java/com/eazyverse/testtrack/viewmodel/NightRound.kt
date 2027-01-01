@@ -105,6 +105,9 @@ object NightRound {
 
     fun canFloat(context: Context): Boolean = Settings.canDrawOverlays(context)
 
+    /** A round under way, or one still being recorded: the feedback run does not start over it. */
+    internal val busy: Boolean get() = driver?.isActive == true || restoring?.isActive == true
+
     /**
      * Starts a round. [float] puts the testing control over each app; [pictures] is a round whose
      * camera is on, started by the Crew page with tonight's screen-share consent.
@@ -115,7 +118,8 @@ object NightRound {
         float: Boolean,
         pictures: Boolean = false,
     ) {
-        if (stops.isEmpty()) return
+        // The feedback run has the camera and the screen: never both.
+        if (stops.isEmpty() || FeedbackRun.running) return
         val app = context.applicationContext
         // A restore still recording the last round's app must not run beside this one.
         restoring?.cancel()

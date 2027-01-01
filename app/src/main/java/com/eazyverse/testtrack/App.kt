@@ -11,6 +11,8 @@ import com.eazyverse.testtrack.data.ProofStore
 import com.eazyverse.testtrack.data.Telemetry
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.ui.Snacks
+import com.eazyverse.testtrack.viewmodel.CrewFeedbackUploads
+import com.eazyverse.testtrack.viewmodel.FeedbackRun
 import com.eazyverse.testtrack.viewmodel.NightRound
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
 import com.eazyverse.testtrack.viewmodel.ThemeChoice
@@ -47,6 +49,7 @@ class App : Application() {
             Snacks.clear()
             AppLanguage.renameChannels(context)
             NightRound.languageChanged()
+            FeedbackRun.languageChanged()
         }
         AppLanguage.handOver(this)
         AppUpdateService.init(this)
@@ -57,6 +60,8 @@ class App : Application() {
         // Our own session, before any screen asks. Android brings a killed app back on the page it
         // was on, and a page reached that way (Ask for feedback, say) found nobody signed in.
         ApiSession.load(this)
+        // Feedback pictures still unsent when the process last ended go again.
+        runCatching { CrewFeedbackUploads.resume(this) }.onFailure { Telemetry.broke("feedback_resume", it) }
         // The friend's invite code Play kept from the install, read now so a late sign-in has it.
         InstallInvite.warm(this)
         // Screenshot copies a review no longer refers to, off the main thread. And what the how-to

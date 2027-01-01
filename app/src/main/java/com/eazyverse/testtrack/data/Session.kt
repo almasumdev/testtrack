@@ -24,7 +24,7 @@ object Session {
         prefs = context.applicationContext.getSharedPreferences("testtrack", Context.MODE_PRIVATE)
         onboardingDone = prefs.getBoolean(KEY_ONBOARDED, false)
         pictureTipHidden = prefs.getBoolean(KEY_PICTURE_TIP_HIDDEN, false)
-        feedbackTipHidden = prefs.getBoolean(KEY_FEEDBACK_TIP_HIDDEN, false)
+        feedbackStepsHidden = prefs.getBoolean(KEY_FEEDBACK_STEPS_HIDDEN, false)
         email = prefs.getString(KEY_EMAIL, null)
         DebugOverrides.init(context)
         memberGroups = rememberedGroups(prefs.getStringSet(KEY_MEMBER_GROUPS, null), prefs.getBoolean(KEY_MEMBER, false))
@@ -52,13 +52,16 @@ object Session {
         pictureTipHidden = true
     }
 
-    /** "Don't show again" ticked on the private feedback ask: Write goes straight to Android's own ask. */
-    var feedbackTipHidden by mutableStateOf(false)
+    /**
+     * "Don't show again" ticked on the feedback run's steps: Start goes straight to Android's own ask.
+     * A flag of its own, so somebody who hid the older steps still sees the new order once.
+     */
+    var feedbackStepsHidden by mutableStateOf(false)
         private set
 
-    fun hideFeedbackTip() {
-        prefs.edit().putBoolean(KEY_FEEDBACK_TIP_HIDDEN, true).apply()
-        feedbackTipHidden = true
+    fun hideFeedbackSteps() {
+        prefs.edit().putBoolean(KEY_FEEDBACK_STEPS_HIDDEN, true).apply()
+        feedbackStepsHidden = true
     }
 
     var email by mutableStateOf<String?>(null)
@@ -206,7 +209,7 @@ object Session {
 
     /**
      * Clears everything except onboarding, nobody wants to watch the intro twice, the hidden
-     * picture explainer and feedback ask, which are this phone's own choice, and except the
+     * picture explainer and feedback steps, which are this phone's own choice, and except the
      * cached update policy, which is about this copy of the app rather than about whoever is signed
      * into it.
      */
@@ -216,7 +219,7 @@ object Session {
             .clear()
             .putBoolean(KEY_ONBOARDED, true)
             .putBoolean(KEY_PICTURE_TIP_HIDDEN, pictureTipHidden)
-            .putBoolean(KEY_FEEDBACK_TIP_HIDDEN, feedbackTipHidden)
+            .putBoolean(KEY_FEEDBACK_STEPS_HIDDEN, feedbackStepsHidden)
             .putInt(KEY_UPDATE_CACHE_AVAILABLE, cachedUpdateAvailableBuild)
             .putInt(KEY_UPDATE_CACHE_STALENESS, cachedUpdateStalenessDays)
             .putInt(KEY_UPDATE_CACHE_LATEST, cachedUpdateLatestBuild)
@@ -252,7 +255,7 @@ object Session {
     private const val KEY_STRIPS = "crew_strips_"
     private const val KEY_ONBOARDED = "onboarding_done"
     private const val KEY_PICTURE_TIP_HIDDEN = "picture_tip_hidden"
-    private const val KEY_FEEDBACK_TIP_HIDDEN = "feedback_tip_hidden"
+    private const val KEY_FEEDBACK_STEPS_HIDDEN = "feedback_steps_hidden"
     private const val KEY_EMAIL = "email"
     private const val KEY_MEMBER = "is_member"
     private const val KEY_MEMBER_GROUPS = "member_groups"

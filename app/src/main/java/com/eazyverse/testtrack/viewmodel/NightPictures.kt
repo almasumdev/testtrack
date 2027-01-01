@@ -93,6 +93,8 @@ class NightPictures(
     ) {
         val stops = waitingFor ?: return
         waitingFor = null
+        // One camera: a night's round would take the feedback run's away.
+        if (FeedbackRun.running) return
         val float = float
         // Only the resume that follows this yes is TestTrack's own; a later one is a way back.
         OwnResume.yes()
