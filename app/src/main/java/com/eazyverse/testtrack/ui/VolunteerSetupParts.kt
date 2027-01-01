@@ -36,6 +36,7 @@ import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Pause
 import com.composables.icons.lucide.RefreshCw
+import com.composables.icons.lucide.Smartphone
 import com.composables.icons.lucide.Trash2
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
@@ -259,6 +260,9 @@ internal fun SetupStepButton(
     actions: SetupRowActions,
     onJoin: () -> Unit,
     onCheck: () -> Unit,
+    /** Bringing it over from another phone, and whether that is on its way. */
+    onContinueHere: () -> Unit = {},
+    starting: Boolean = false,
 ) {
     when (step) {
         SetupStep.JoinGroup -> Primary(tr(R.string.vset_dock_group), mark = rememberVectorPainter(Lucide.Users), onClick = onJoin)
@@ -273,7 +277,8 @@ internal fun SetupStepButton(
         SetupStep.TryAgain -> AgainButton(tr(R.string.common_try_again), checking, onCheck)
         SetupStep.CheckAgain -> AgainButton(tr(R.string.sys_group_check_again), checking, onCheck)
         SetupStep.Checking -> Primary(tr(R.string.sys_group_button_checking), busy = true) {}
-        SetupStep.OtherPhone -> Unit
+        SetupStep.ContinueHere ->
+            Primary(tr(R.string.vset_continue_here), busy = starting, mark = rememberVectorPainter(Lucide.Smartphone), onClick = onContinueHere)
     }
 }
 

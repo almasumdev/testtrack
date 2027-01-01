@@ -149,8 +149,9 @@ fun CrewMembersBody(
                     }
                     // Volunteers under their own heading once there are any; otherwise one list as before.
                     val volunteers = tiles.filter { it.volunteer }
+                    val settingUp = if (finished) 0 else crew.settingUp
                     val sections =
-                        if (volunteers.isEmpty()) {
+                        if (volunteers.isEmpty() && settingUp == 0) {
                             listOf(tr(R.string.cpage_testers) to tiles)
                         } else {
                             listOf(
@@ -159,10 +160,17 @@ fun CrewMembersBody(
                             )
                         }
                     sections.forEach { (title, list) ->
-                        item { CrewHeading(title, "${list.size}") }
+                        item { CrewHeading(title, list.size.takeIf { it > 0 }?.toString()) }
                         itemsIndexed(list, key = { _, tester -> tester.id }) { index, tester ->
                             Box(Modifier.padding(horizontal = Gutter).padding(bottom = if (index < list.size - 1) 8.dp else 0.dp)) {
                                 TesterTile(tester, onFace = { profile = tester }, onPicture = { open = it })
+                            }
+                        }
+                    }
+                    if (settingUp > 0) {
+                        item(key = "setting-up") {
+                            Box(Modifier.padding(horizontal = Gutter).padding(top = if (volunteers.isEmpty()) 0.dp else 8.dp)) {
+                                SettingUpTile(settingUp)
                             }
                         }
                     }

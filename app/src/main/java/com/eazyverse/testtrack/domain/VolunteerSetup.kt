@@ -196,8 +196,8 @@ sealed interface SetupStep {
 
     data object Checking : SetupStep
 
-    /** The server says it was started on another phone, and only goes on there. */
-    data object OtherPhone : SetupStep
+    /** It is on another phone: starting it here brings it over, with the time it has left. */
+    data object ContinueHere : SetupStep
 }
 
 /** The one line under the meter. */
@@ -261,7 +261,7 @@ data class SetupView(
         get() {
             val next = rows.firstOrNull { it.state == SetupRowState.NOT_FROM_PLAY || it.state == SetupRowState.TO_INSTALL }
             return when {
-                otherPhone -> SetupStep.OtherPhone
+                otherPhone -> SetupStep.ContinueHere
                 offline -> SetupStep.TryAgain
                 // The time waits for Google, not the installs of somebody already on the group.
                 setup.googleAway && (next == null || setup.missingGroups.isNotEmpty()) -> SetupStep.TryAgain
@@ -304,6 +304,12 @@ enum class SetupOver {
     SAME_PHONE,
     TOO_LATE,
 
+    /** Google could not be asked about the testers group for too long. */
+    GOOGLE_AWAY,
+
+    /** Our server did not look in time. */
+    SERVER_LATE,
+
     /** Given back by them. */
     GAVE_BACK,
 
@@ -324,6 +330,8 @@ enum class SetupOver {
                         "has_seat" -> HAS_SEAT
                         "same_phone" -> SAME_PHONE
                         "too_late" -> TOO_LATE
+                        "google_down" -> GOOGLE_AWAY
+                        "server_gap" -> SERVER_LATE
                         else -> RELEASED
                     }
             }

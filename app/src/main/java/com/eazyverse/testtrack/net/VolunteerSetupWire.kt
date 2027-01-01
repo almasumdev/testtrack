@@ -27,6 +27,7 @@ data class VolunteerCheckIn(
 /** An app that will not install. [note] is needed with the reason "other". */
 @Serializable
 data class CantInstallIn(
+    @SerialName("device_fp") val deviceFp: String,
     @SerialName("seat_id") val seatId: String,
     val reason: String,
     val note: String = "",
@@ -63,7 +64,10 @@ data class ApiVolunteerSetup(
     @SerialName("crew_name") val crewName: String = "",
     /** open, joined, expired, given_back, released or unfit. */
     val state: String = "open",
-    /** Why a released one was released: crew_ended, place_closed, has_seat, same_phone, account. */
+    /**
+     * Why a released one was released: crew_ended, place_closed, has_seat, same_phone, account,
+     * google_down, too_late or server_gap.
+     */
     val end: String = "",
     @SerialName("started_at") val startedAt: String = "",
     @SerialName("expires_at") val expiresAt: String = "",

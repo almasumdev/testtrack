@@ -92,6 +92,7 @@ internal interface SetupPort {
 
     suspend fun cantInstall(
         id: String,
+        phoneId: String,
         seatId: String,
         reason: String,
         note: String,
@@ -136,10 +137,11 @@ internal object LiveSetupPort : SetupPort {
 
     override suspend fun cantInstall(
         id: String,
+        phoneId: String,
         seatId: String,
         reason: String,
         note: String,
-    ): ApiVolunteerSetup = Api.cantInstallInSetup(id, CantInstallIn(seatId, reason, note))
+    ): ApiVolunteerSetup = Api.cantInstallInSetup(id, CantInstallIn(phoneId, seatId, reason, note))
 
     override suspend fun giveBack(id: String): ApiVolunteerSetup = Api.giveBackVolunteerSetup(id)
 

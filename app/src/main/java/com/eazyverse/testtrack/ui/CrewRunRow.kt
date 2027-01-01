@@ -37,6 +37,7 @@ fun CrewListRow(
         when {
             crew.out -> Tone.BAD
             crew.atRisk && crew.owed > 0 -> Tone.WARN
+            crew.optionalLeft -> Tone.ACCENT
             crew.nightsDone || crew.owed == 0 -> Tone.OK
             else -> Tone.ACCENT
         }
@@ -62,6 +63,7 @@ fun CrewListRow(
                     crew.volunteerWaiting -> tr(R.string.run_row_starts_in, untilStart(crew.startsIn))
                     crew.out -> tr(R.string.run_row_app_out)
                     crew.nightsDone -> tr(R.string.run_nights_done)
+                    crew.optionalLeft -> tr(R.string.run_hero_optional)
                     crew.owed == 0 -> tr(R.string.run_row_done_tonight)
                     else -> trn(R.plurals.run_row_apps_left, crew.owed)
                 },

@@ -62,7 +62,8 @@
         <item quantity="other">%1$d apps aren\'t counted yet.</item>
     </plurals>
     <string name="vset_seconds">This takes a few seconds.</string>
-    <string name="vset_other_phone">You started this on another phone. Finish it there.</string>
+    <string name="vset_other_phone">You started this on another phone.</string>
+    <string name="vset_continue_here">Continue on this phone</string>
     <!-- The first row: the Google group that lets them install. -->
     <string name="vset_group">Testers group</string>
     <!-- On a narrow button. -->
@@ -137,6 +138,8 @@
     <string name="vset_end_phone_line">Another account on it volunteers there.</string>
     <string name="vset_end_late">Too late for %1$s</string>
     <string name="vset_end_late_line">Its last night is here. Another crew may need you.</string>
+    <string name="vset_end_google_line">Google didn\'t answer for too long. It doesn\'t count against you.</string>
+    <string name="vset_end_gap_line">We couldn\'t check it in time. It doesn\'t count against you.</string>
     <string name="vset_end_gave">You gave the spot back</string>
     <string name="vset_gone">This setup is over</string>
     <string name="vset_end_other">Your spot in %1$s opened again</string>
@@ -155,7 +158,7 @@
     <string name="vset_cant_here">You can\'t take a spot in %1$s</string>
     <string name="vset_cant_here_line">You already have one, or had one before.</string>
     <string name="vset_cant_setting_up">One setup at a time</string>
-    <string name="vset_cant_setting_up_line">Finish the one you started first. If you started it on another phone, finish it there.</string>
+    <string name="vset_cant_setting_up_line">Finish the one you started first.</string>
     <string name="vset_cant_setting_up_open">Open it</string>
     <string name="vset_cant_phone_busy">Another account is using this phone</string>
     <string name="vset_cant_phone_busy_line">It is setting up a spot. Try again when it\'s done.</string>

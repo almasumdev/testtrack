@@ -300,6 +300,10 @@ class VolunteerSetupViewModel internal constructor(
                 val answer = port.start(app, crewId, phone)
                 asks++
                 keep(app, answer)
+                // Started on another phone, it goes on here now: nothing it counted there counts here.
+                otherPhone = false
+                offline = false
+                answers = 0
                 onStarted(answer.id)
             } catch (e: CancellationException) {
                 throw e
@@ -318,6 +322,17 @@ class VolunteerSetupViewModel internal constructor(
         }
     }
 
+    /** Carry the setup on from the phone it was started on: starting its crew again brings it here. */
+    fun continueHere(context: Context) {
+        val now = setup ?: return
+        start(context, now.crewId, now.crewName) { look(context) }
+    }
+
+    /** The id of this account's setup in [crewId], for a tapped note that names only the crew; null when none is known. */
+    suspend fun idIn(crewId: String): String? =
+        setup?.takeIf { it.crewId == crewId }?.id
+            ?: runCatching { port.current() }.getOrNull()?.takeIf { it.crewId == crewId }?.id
+
     fun closeRefusal() {
         refusal = null
     }
@@ -333,10 +348,11 @@ class VolunteerSetupViewModel internal constructor(
         val now = setup ?: return
         if (reporting) return
         val held = context.applicationContext
+        val phone = port.phoneId(held) ?: return
         reporting = true
         viewModelScope.launch {
             try {
-                val answer = port.cantInstall(now.id, app.seatId, reason, note)
+                val answer = port.cantInstall(now.id, phone, app.seatId, reason, note)
                 asks++
                 keep(held, answer)
                 onDone()
@@ -344,9 +360,9 @@ class VolunteerSetupViewModel internal constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ApiError) {
-                Snacks.error(e.message)
+                if (e.details["reason"] == "other_phone") otherPhone = true else Snacks.error(e.message)
                 // The app left, or counts after all: the sheet has nothing left to ask.
-                if (e.details["reason"] in setOf("app_gone", "already_counted")) onDone()
+                if (e.details["reason"] in setOf("app_gone", "already_counted", "other_phone")) onDone()
                 look(held)
             } catch (_: Exception) {
                 Snacks.offline { report(held, app, reason, note, onDone) }

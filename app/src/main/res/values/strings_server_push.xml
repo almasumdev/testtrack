@@ -428,4 +428,34 @@
     <string name="srv_push_volunteer_missed_body">You didn\'t open every app on night %1$d, so your spot is open again.</string>
     <string name="srv_push_volunteer_closed_title">Your volunteer spot in %1$s closed</string>
     <string name="srv_push_volunteer_closed_body">An app came back into the run. Nights you finished are paid.</string>
+
+    <!-- A volunteer setting up a spot: joining the testers group and installing the apps while it is held. -->
+    <plurals name="srv_push_setup_app_added_title">
+        <item quantity="one">%1$d app was added to %2$s</item>
+        <item quantity="other">%1$d apps were added to %2$s</item>
+    </plurals>
+    <string name="srv_push_setup_app_added_body">Install %1$s to finish.</string>
+    <string name="srv_push_setup_apps_added_body">Install them to finish.</string>
+    <string name="srv_push_setup_hour_left_title">1 hour left in %1$s</string>
+    <plurals name="srv_push_setup_hour_left_body">
+        <item quantity="one">%1$d app to go.</item>
+        <item quantity="other">%1$d apps to go.</item>
+    </plurals>
+    <string name="srv_push_setup_finish_body">Open TestTrack to finish your setup.</string>
+    <string name="srv_push_setup_in_title">You\'re in %1$s</string>
+    <plurals name="srv_push_setup_in_tonight_body">
+        <item quantity="one">Open the app before midnight.</item>
+        <item quantity="other">Open all %1$d apps before midnight.</item>
+    </plurals>
+    <string name="srv_push_setup_in_optional_body">Tonight is optional. Every night counts from tomorrow.</string>
+    <string name="srv_push_setup_in_tomorrow_body">Open them all every night, starting tomorrow.</string>
+    <string name="srv_push_setup_expired_title">Time ran out in %1$s</string>
+    <string name="srv_push_setup_expired_body">The spot is open again.</string>
+    <string name="srv_push_setup_expired_wait_body">Open TestTrack to see when you can try again.</string>
+    <string name="srv_push_setup_closed_body">An app came back into the run.</string>
+    <string name="srv_push_setup_ended_title">%1$s ended</string>
+    <string name="srv_push_setup_ended_body">Its run is over.</string>
+    <string name="srv_push_setup_over_title">Your setup in %1$s ended</string>
+    <string name="srv_push_setup_google_body">Google did not answer for too long. It does not count against you.</string>
+    <string name="srv_push_setup_gap_body">We could not check it in time. It does not count against you.</string>
 </resources>

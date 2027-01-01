@@ -138,6 +138,7 @@ fun VolunteerSetupPage(
                 onRetry = { vm.open(context, id) },
                 onJoinGroup = { setup?.let { membership.startJoin(it.missingGroups.ifEmpty { it.groups }) } },
                 onCheck = { vm.look(context) },
+                onContinueHere = { vm.continueHere(context) },
                 onGiveBack = { givingBack = true },
                 onOpenCrew = onOpenCrew,
                 onAgain = { over -> vm.start(context, over.crewId, over.crewName, onOpenSetup) },
@@ -233,6 +234,7 @@ internal class SetupPageActions(
     val onRetry: () -> Unit = {},
     val onJoinGroup: () -> Unit = {},
     val onCheck: () -> Unit = {},
+    val onContinueHere: () -> Unit = {},
     val onGiveBack: () -> Unit = {},
     val onOpenCrew: (String) -> Unit = {},
     val onAgain: (VolunteerSetup) -> Unit = {},
@@ -279,8 +281,8 @@ internal fun VolunteerSetupBody(
             when {
                 setup == null || clearing -> Unit
                 setup.open ->
-                    if (view.step != SetupStep.OtherPhone) {
-                        SetupDock { SetupStepButton(view.step, view.checking, rows, actions.onJoinGroup, actions.onCheck) }
+                    SetupDock {
+                        SetupStepButton(view.step, view.checking, rows, actions.onJoinGroup, actions.onCheck, actions.onContinueHere, starting)
                     }
                 ending == null -> SetupDock { Primary(tr(R.string.vset_open_crew, crew)) { actions.onOpenCrew(setup.crewId) } }
                 else ->

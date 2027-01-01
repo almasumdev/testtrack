@@ -114,6 +114,8 @@ internal fun setupEnding(
         SetupOver.HAS_SEAT -> SetupEnding(Prop.Seal, tr(R.string.vset_end_seat, crew), tr(R.string.vset_end_seat_line))
         SetupOver.SAME_PHONE -> SetupEnding(Prop.Phone, tr(R.string.vset_end_phone, crew), tr(R.string.vset_end_phone_line))
         SetupOver.TOO_LATE -> SetupEnding(Prop.Calendar, tr(R.string.vset_end_late, crew), tr(R.string.vset_end_late_line))
+        SetupOver.GOOGLE_AWAY -> SetupEnding(Prop.Kite, tr(R.string.vset_end_other, crew), tr(R.string.vset_end_google_line))
+        SetupOver.SERVER_LATE -> SetupEnding(Prop.Kite, tr(R.string.vset_end_other, crew), tr(R.string.vset_end_gap_line))
         SetupOver.GAVE_BACK -> SetupEnding(Prop.Kite, tr(R.string.vset_end_gave), wait ?: tr(R.string.vset_give_line))
         SetupOver.RELEASED -> SetupEnding(Prop.Kite, tr(R.string.vset_end_other, crew), wait ?: tr(R.string.vset_end_other_line))
     }

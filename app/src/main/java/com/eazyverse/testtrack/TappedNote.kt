@@ -14,10 +14,12 @@ import androidx.navigation.NavHostController
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.domain.TapTarget
 import com.eazyverse.testtrack.domain.tapTarget
+import com.eazyverse.testtrack.ui.CrewPhase
 import com.eazyverse.testtrack.ui.CrewViewModel
 import com.eazyverse.testtrack.ui.FeedTab
 import com.eazyverse.testtrack.ui.FeedViewModel
 import com.eazyverse.testtrack.viewmodel.TopCardViewModel
+import com.eazyverse.testtrack.viewmodel.VolunteerSetupViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.encodeToString
@@ -42,10 +44,14 @@ class TappedNote {
             intent.getStringExtra(EXTRA_NOTE_KIND),
             intent.getStringExtra(EXTRA_NOTE_REF),
             intent.getStringExtra(EXTRA_NOTE_SEAT),
+            intent.getStringExtra(EXTRA_NOTE_EVENT),
+            intent.getStringExtra(EXTRA_NOTE_SETUP),
         )?.let { target.value = it }
         intent.removeExtra(EXTRA_NOTE_KIND)
         intent.removeExtra(EXTRA_NOTE_REF)
         intent.removeExtra(EXTRA_NOTE_SEAT)
+        intent.removeExtra(EXTRA_NOTE_EVENT)
+        intent.removeExtra(EXTRA_NOTE_SETUP)
     }
 
     /** A page still waited for when the screen is rotated is kept; one already opened is not. */
@@ -54,11 +60,16 @@ class TappedNote {
             state.putString(STATE_CREW, it.crewId)
             state.putString(STATE_SEAT, it.seatId)
         }
+        (target.value as? TapTarget.Setup)?.let {
+            state.putString(STATE_SETUP_CREW, it.crewId)
+            state.putString(STATE_SETUP, it.setupId)
+        }
         (target.value as? TapTarget.Review)?.let { state.putString(STATE_REVIEW, it.reviewId) }
     }
 
     fun restore(state: Bundle) {
         state.getString(STATE_CREW)?.let { target.value = TapTarget.CrewTab(it, state.getString(STATE_SEAT)) }
+        state.getString(STATE_SETUP_CREW)?.let { target.value = TapTarget.Setup(it, state.getString(STATE_SETUP)) }
         state.getString(STATE_REVIEW)?.let { target.value = TapTarget.Review(it) }
     }
 
@@ -66,6 +77,8 @@ class TappedNote {
         private const val STATE_CREW = "tappedCrew"
         private const val STATE_SEAT = "tappedSeat"
         private const val STATE_REVIEW = "tappedReview"
+        private const val STATE_SETUP_CREW = "tappedSetupCrew"
+        private const val STATE_SETUP = "tappedSetup"
 
         /** The longest a review waits for Circle to be the tab behind it. */
         internal const val TAB_MS = 1_000L
@@ -76,6 +89,10 @@ class TappedNote {
 
         /** The one app of the crew it is about, by its seat. */
         const val EXTRA_NOTE_SEAT = "noteSeat"
+
+        /** What happened to it, and the volunteer setup it is about where the server names one. */
+        const val EXTRA_NOTE_EVENT = "noteEvent"
+        const val EXTRA_NOTE_SETUP = "noteSetup"
 
         /** A crew notification was tapped: open the Crew tab. */
         const val EXTRA_OPEN_CREW = "openCrew"
@@ -114,6 +131,12 @@ internal fun OpenNoteOnTap(
                 // The card is on Circle's Feedback, not on the reader's own two lists.
                 ViewModelProvider(home)[FeedViewModel::class.java].show(FeedTab.FEEDBACK)
                 note.circle.value = true
+            }
+            is TapTarget.Setup -> {
+                note.crew.value = true
+                ViewModelProvider(home)[CrewViewModel::class.java].showTab(CrewPhase.OPEN)
+                val id = target.setupId ?: ViewModelProvider(home)[VolunteerSetupViewModel::class.java].idIn(target.crewId)
+                if (id != null) nav.push(Routes.volunteerSetup(id))
             }
             TapTarget.Invites -> if (Session.signedIn) nav.push(Routes.INVITES)
             is TapTarget.CrewTab -> {

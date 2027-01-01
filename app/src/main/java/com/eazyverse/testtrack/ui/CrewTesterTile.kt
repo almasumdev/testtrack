@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -36,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.composables.icons.lucide.HandHeart
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.X
 import com.eazyverse.testtrack.R
@@ -140,6 +142,45 @@ internal fun TesterTile(
     }
 }
 
+/** Somebody holds a spot while they set up to volunteer: never who, and not a tester yet. */
+@Composable
+internal fun SettingUpTile(count: Int) {
+    val t = Tt.colors
+    CrewCard(padding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(44.dp).dashedRing(t.glassBorderStrong), contentAlignment = Alignment.Center) {
+                Icon(Lucide.HandHeart, null, Modifier.size(18.dp), tint = t.text3)
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    trn(R.plurals.vset_somebody, count),
+                    style = TextStyles.ListName,
+                    fontWeight = FontWeight.SemiBold,
+                    color = t.text2,
+                )
+                Text(
+                    tr(R.string.vset_not_tester_yet),
+                    Modifier.padding(top = 2.dp),
+                    style = TextStyles.QuietLine,
+                    color = t.text3,
+                )
+            }
+        }
+    }
+}
+
+/** A dashed circle at the edge: a place for a face that is not here yet. */
+private fun Modifier.dashedRing(color: Color) =
+    drawBehind {
+        val stroke = 1.5.dp.toPx()
+        drawCircle(
+            color,
+            radius = size.minDimension / 2 - stroke / 2,
+            style = Stroke(stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 2.5.dp.toPx()))),
+        )
+    }
+
 /** What colour a night is in the ring round a tester's face. */
 @Composable
 private fun ringColor(square: Square): Color {
@@ -161,22 +202,15 @@ private fun NightsRing(tester: CrewTester) {
     val dashed = Tt.colors.glassBorderStrong
     val opened = tester.squares.count { it.counted }
     Box(
-        Modifier.size(44.dp).semantics {
-            contentDescription = trn(R.plurals.cpage_tile_ring, opened, tester.name, opened)
-        },
+        Modifier
+            .size(44.dp)
+            // No nights yet, asked and not answered: a dashed ring where they would go.
+            .then(if (colors.isEmpty()) Modifier.dashedRing(dashed) else Modifier)
+            .semantics { contentDescription = trn(R.plurals.cpage_tile_ring, opened, tester.name, opened) },
         contentAlignment = Alignment.Center,
     ) {
         Canvas(Modifier.fillMaxSize()) {
-            // No nights yet, asked and not answered: a dashed ring where they would go.
-            if (colors.isEmpty()) {
-                val stroke = 1.5.dp.toPx()
-                drawCircle(
-                    dashed,
-                    radius = size.minDimension / 2 - stroke / 2,
-                    style = Stroke(stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 2.5.dp.toPx()))),
-                )
-                return@Canvas
-            }
+            if (colors.isEmpty()) return@Canvas
             val stroke = 4.dp.toPx()
             val sweep = 360f / colors.size
             val gap = 3f

@@ -13,6 +13,7 @@ import com.eazyverse.testtrack.ui.DebugLooks
 import com.eazyverse.testtrack.ui.Snacks
 import com.eazyverse.testtrack.ui.openAllRoundOf
 import com.eazyverse.testtrack.ui.packageNames
+import com.eazyverse.testtrack.ui.tonight
 import kotlinx.coroutines.launch
 
 /*
@@ -46,7 +47,8 @@ fun CrewViewModel.openAll(
     if (opening?.isActive == true) return
     opening =
         viewModelScope.launch {
-            val asked = crews.filter { crewId == null || it.id == crewId }
+            // An optional first night is opened only from its own crew, where it says so.
+            val asked = if (crewId == null) crews else crews.filter { it.id == crewId }.map { it.tonight }
             // The phone is read again here: the lock and the Play check must not rest on an old answer.
             InstalledApps.reread(context, asked.packageNames())
             round(

@@ -45,6 +45,15 @@ sealed interface TapTarget {
         val seatId: String? = null,
     ) : TapTarget
 
+    /**
+     * The page of the reader's volunteer setup in [crewId], over the Open tab. An older push does not
+     * name the setup itself, so [setupId] may be null; one that can't be found leaves the Open tab.
+     */
+    data class Setup(
+        val crewId: String,
+        val setupId: String? = null,
+    ) : TapTarget
+
     data object Invites : TapTarget
 
     /** Circle, with the team's notice at the top of its list. */
@@ -56,13 +65,20 @@ sealed interface TapTarget {
     ) : TapTarget
 }
 
+/** What a crew note says about a setup that is still a setup, or ended as one. Confirmed, it is a crew like any other. */
+private val SETUP_EVENTS =
+    setOf("volunteer_setup_app_added", "volunteer_setup_hour_left", "volunteer_setup_expired", "volunteer_setup_released")
+
 /** Null for a note that only opens the app. Chat notes have their own way. */
 internal fun tapTarget(
     kind: String?,
     ref: String?,
     seatId: String? = null,
+    event: String? = null,
+    setupId: String? = null,
 ): TapTarget? =
     when (kind) {
+        "crew" if event in SETUP_EVENTS && !ref.isNullOrEmpty() -> TapTarget.Setup(ref, setupId?.takeIf { it.isNotEmpty() })
         "crew" -> TapTarget.CrewTab(ref?.takeIf { it.isNotEmpty() }, seatId?.takeIf { it.isNotEmpty() })
         // A private test lives on the Crew tab too: an invite, an answer, or testing that stopped.
         "private" -> TapTarget.CrewTab()
