@@ -49,7 +49,6 @@ class CrewRunCardsTest {
         localVersion = { localVersion },
         onUpdateApp = { did += "update ${it.label}" },
         onFeedback = { did += "feedback ${it.label}" },
-        onPickFeedback = { did += "pick feedback ${it.label}" },
         onTellUpdate = { did += "tell ${it.appName}" },
         onMarkDown = { did += "down ${it.appName}" },
         updateBlocked = { blocked },

@@ -30,16 +30,12 @@
 
     <!-- Dialog asking a member to send private feedback on Google Play. -->
     <string name="cpage_feedback_title">প্রাইভেট ফিডব্যাক</string>
-    <string name="cpage_feedback_note">প্রতি run-এ প্রতি অ্যাপে একবার। ছবিটা শুধু আমাদের টিম দেখে।</string>
     <string name="cpage_feedback_start">শুরু করুন</string>
     <string name="cpage_not_now">এখন থাক</string>
     <string name="cpage_feedback_use_saved">সেভ করাটা দিন</string>
     <string name="cpage_feedback_step_start">\"শুরু করুন\"-এ ট্যাপ করে স্ক্রিন শেয়ারের অনুমতি দিন।</string>
-    <string name="cpage_feedback_step_write">Play-তে \"Private feedback to developer\"-এর নিচে \"Write feedback\"-এ ট্যাপ করুন।</string>
-    <string name="cpage_feedback_step_camera">পাঠানোর আগে গোল ক্যামেরা বাটনে ট্যাপ করুন।</string>
     <string name="cpage_feedback_hide">আর দেখাবেন না</string>
     <string name="cpage_send">পাঠান</string>
-    <string name="cpage_feedback_edit_failed">এডিট করা ছবিটা সেভ করা যায়নি। আবার চেষ্টা করুন।</string>
 
     <!-- Dialog: the owner's Update cannot be sent yet. -->
     <string name="cpage_update_blocked_title">এখনো crew-কে জানানো যাচ্ছে না</string>
@@ -48,7 +44,6 @@
     <string name="cpage_update_sideloaded">আগে এই ফোনে Google Play থেকে নতুন ভার্সনটা ইনস্টল করুন। Android Studio বা ফাইল থেকে নেওয়া কপি কাউন্ট হয় না।</string>
     <string name="cpage_update_not_newer">এই ভার্সন crew-এর কাছে আগে থেকেই আছে। Play-তে আরও নতুন ভার্সন পাবলিশ করুন, এই ফোনে Play থেকে ইনস্টল করুন, তারপর \"আপডেট\"-এ ট্যাপ করুন।</string>
     <string name="cpage_update_told">Crew-কে জানানো হয়েছে। আপডেট করতে তারা 24 ঘণ্টা পাবেন।</string>
-    <string name="cpage_feedback_already">এই অ্যাপের ফিডব্যাকের ছবি আগেই দেওয়া আছে।</string>
 
     <!-- Dialog: the owner marks their app as broken for one night. -->
     <string name="cpage_down_title">আজ রাতে অ্যাপ ডাউন রাখবেন?</string>

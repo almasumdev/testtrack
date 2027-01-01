@@ -28,16 +28,12 @@
 
     <!-- Dialog asking a member to send private feedback. -->
     <string name="cpage_feedback_title">非公開フィードバック</string>
-    <string name="cpage_feedback_note">期間中、アプリごとに1回です。画像を見るのは運営だけです。</string>
     <string name="cpage_feedback_start">開始</string>
     <string name="cpage_not_now">後で</string>
     <string name="cpage_feedback_use_saved">保存済みを使う</string>
     <string name="cpage_feedback_step_start">「開始」をタップして画面共有を許可します。</string>
-    <string name="cpage_feedback_step_write">Playの「デベロッパーへの非公開のフィードバック」で「フィードバックを入力」をタップし、内容を書きます。</string>
-    <string name="cpage_feedback_step_camera">送信する前に、丸いカメラボタンをタップします。</string>
     <string name="cpage_feedback_hide">今後表示しない</string>
     <string name="cpage_send">送信</string>
-    <string name="cpage_feedback_edit_failed">編集した画像を保存できませんでした。もう一度お試しください。</string>
 
     <!-- Dialog: the owner's Update cannot be sent yet. -->
     <string name="cpage_update_blocked_title">まだクルーに知らせられません</string>
@@ -46,7 +42,6 @@
     <string name="cpage_update_sideloaded">先にこの端末でGoogle Playから新しいバージョンをインストールしてください。Android Studioやファイルから入れたものは対象外です。</string>
     <string name="cpage_update_not_newer">クルーはこのバージョンをすでに知っています。Playで新しいバージョンを公開し、この端末でPlayからインストールしてから「知らせる」をタップしてください。</string>
     <string name="cpage_update_told">クルーに知らせました。メンバーは24時間以内に更新します。</string>
-    <string name="cpage_feedback_already">このアプリのフィードバック画像はすでにあります。</string>
 
     <!-- Dialog: the owner marks their app as broken for one night. -->
     <string name="cpage_down_title">今日はアプリを停止にしますか？</string>

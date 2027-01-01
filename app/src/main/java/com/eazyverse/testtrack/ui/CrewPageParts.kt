@@ -233,14 +233,17 @@ internal fun MeterLabels(
     }
 }
 
-/** Where the crew stands, at the top of its page, in the same shape whatever that is. */
+/**
+ * Where the crew stands, at the top of its page, in the same shape whatever that is. Without a [chip]
+ * or a [line] the headline stands alone, as over a feedback run that is not done yet.
+ */
 @Composable
 internal fun CrewHero(
-    chip: String,
+    chip: String?,
     tone: Tone,
     icon: ImageVector?,
     headline: String,
-    line: String,
+    line: String?,
     lineTone: Tone? = null,
     meter: (@Composable () -> Unit)? = null,
     extra: (@Composable () -> Unit)? = null,
@@ -254,20 +257,24 @@ internal fun CrewHero(
             androidx.compose.foundation.layout
                 .PaddingValues(16.dp),
     ) {
-        StatusChip(chip, tone, icon)
-        Spacer(Modifier.height(10.dp))
+        if (chip != null) {
+            StatusChip(chip, tone, icon)
+            Spacer(Modifier.height(10.dp))
+        }
         Text(
             headline,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold,
         )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            line,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = if (lineTone != null) FontWeight.SemiBold else FontWeight.Normal,
-            color = lineTone?.ink() ?: Tt.colors.text2,
-        )
+        if (line != null) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                line,
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = if (lineTone != null) FontWeight.SemiBold else FontWeight.Normal,
+                color = lineTone?.ink() ?: Tt.colors.text2,
+            )
+        }
         if (meter != null) {
             Spacer(Modifier.height(14.dp))
             meter()

@@ -31,16 +31,12 @@
 
     <!-- Private feedback on Google Play. -->
     <string name="cpage_feedback_title">비공개 의견</string>
-    <string name="cpage_feedback_note">크루 기간 동안 앱마다 한 번만 하면 돼요. 캡처는 저희 팀만 봐요.</string>
     <string name="cpage_feedback_start">시작</string>
     <string name="cpage_not_now">나중에</string>
     <string name="cpage_feedback_use_saved">갤러리에서 선택</string>
     <string name="cpage_feedback_step_start">\'시작\'을 누르고 화면 공유를 허용해 주세요.</string>
-    <string name="cpage_feedback_step_write">Play의 \'개발자에게 비공개 의견 전달\'에서 의견을 작성해 주세요.</string>
-    <string name="cpage_feedback_step_camera">보내기 전에 동그란 카메라 버튼을 눌러 주세요.</string>
     <string name="cpage_feedback_hide">다시 보지 않기</string>
     <string name="cpage_send">보내기</string>
-    <string name="cpage_feedback_edit_failed">편집한 캡처를 저장하지 못했어요. 다시 시도해 주세요.</string>
 
     <!-- Update cannot be sent yet. -->
     <string name="cpage_update_blocked_title">아직 크루에 알릴 수 없어요</string>
@@ -49,7 +45,6 @@
     <string name="cpage_update_sideloaded">먼저 이 휴대전화의 Google Play에서 새 버전을 설치해 주세요. Android Studio나 파일로 설치한 앱은 인정되지 않아요.</string>
     <string name="cpage_update_not_newer">크루에는 이미 이 버전으로 알렸어요. Play에 더 높은 버전을 출시하고 이 휴대전화의 Play에서 설치한 뒤 \'업데이트\'를 눌러 주세요.</string>
     <string name="cpage_update_told">크루에 알렸어요. 24시간 안에 업데이트하면 돼요.</string>
-    <string name="cpage_feedback_already">이 앱은 이미 피드백 캡처가 있어요.</string>
 
     <!-- Mark the app down tonight. -->
     <string name="cpage_down_title">내 앱을 \'오늘 점검 중\'으로 표시할까요?</string>

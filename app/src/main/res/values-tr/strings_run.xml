@@ -181,16 +181,8 @@
         <item quantity="one">%1$d uygulama güncelleme bekliyor</item>
         <item quantity="other">%1$d uygulama güncelleme bekliyor</item>
     </plurals>
-    <plurals name="run_attention_mixed">
-        <item quantity="one">%1$d uygulama ilgi bekliyor</item>
-        <item quantity="other">%1$d uygulama ilgi bekliyor</item>
-    </plurals>
-    <string name="run_attention_feedback_why">Bu uygulamaların testleri sayılabilsin diye önce Google Play\'de özel geri bildirim yaz.</string>
     <string name="run_attention_update_why">Yüklü sürümler gereken sürümlerden eski. Test etmeden önce Google Play\'den güncelle.</string>
-    <string name="run_attention_mixed_why">Bazı uygulamalar özel geri bildirim, bazıları Google Play güncellemesi istiyor. Her biri için listeye bak.</string>
-    <string name="run_attention_feedback_title">Geri bildirim bekleyenler</string>
     <string name="run_attention_update_title">Güncellenecek uygulamalar</string>
-    <string name="run_attention_mixed_title">İlgi bekleyen uygulamalar</string>
     <string name="run_attention_ready">Bu uygulamalar teste hazır.</string>
     <string name="run_installs_title">Yüklenecek uygulamalar</string>
     <string name="run_installs_ready">Bu uygulamaların hepsi hazır. Bugünkü teste devam edebilirsin.</string>

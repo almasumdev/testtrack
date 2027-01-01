@@ -32,16 +32,12 @@
 
     <!-- Private feedback dialog. -->
     <string name="cpage_feedback_title">Comentarios privados</string>
-    <string name="cpage_feedback_note">Una vez por ronda en cada app. La captura solo la ve TestTrack.</string>
     <string name="cpage_feedback_start">Empezar</string>
     <string name="cpage_not_now">Ahora no</string>
     <string name="cpage_feedback_use_saved">Usar guardada</string>
     <string name="cpage_feedback_step_start">Toca Empezar y permite compartir pantalla.</string>
-    <string name="cpage_feedback_step_write">En Play, baja a Comentarios privados para el desarrollador y toca Escribir comentarios.</string>
-    <string name="cpage_feedback_step_camera">Antes de enviar, toca el botón redondo de la cámara.</string>
     <string name="cpage_feedback_hide">No volver a mostrar</string>
     <string name="cpage_send">Enviar</string>
-    <string name="cpage_feedback_edit_failed">No se pudo guardar la captura editada. Intenta de nuevo.</string>
 
     <!-- Update cannot be sent yet. -->
     <string name="cpage_update_blocked_title">Aún no puedes avisar al equipo</string>
@@ -50,7 +46,6 @@
     <string name="cpage_update_sideloaded">Primero instala la versión nueva desde Google Play en este teléfono. Una copia de Android Studio o de un archivo no cuenta.</string>
     <string name="cpage_update_not_newer">El equipo ya tiene esta versión. Publica una más nueva en Play, instálala desde Play en este teléfono y toca Actualización.</string>
     <string name="cpage_update_told">Avisamos al equipo. Tienen 24 horas para actualizar.</string>
-    <string name="cpage_feedback_already">Esta app ya tiene una captura de comentarios.</string>
 
     <!-- Down tonight. -->
     <string name="cpage_down_title">¿Marcar tu app como caída esta noche?</string>

@@ -6,28 +6,23 @@ import android.net.Uri
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.MessageSquareText
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.CrewExtrasViewModel
+import com.eazyverse.testtrack.viewmodel.FeedbackRun
+import com.eazyverse.testtrack.viewmodel.FeedbackStop
 
 /*
  * The crew's acts beyond opening apps, wired once for the tab and for a crew's page: the owner's
@@ -44,16 +39,7 @@ internal fun withCrewExtras(
     val context = LocalContext.current
     val membership = rememberMembership()
     val extras: CrewExtrasViewModel = viewModel()
-    val pickPicture =
-        rememberImagePicker { uri ->
-            if (uri != null) extras.pick(uri) else extras.cancelFeedback()
-        }
-    // Hidden ask: Write goes straight to Android's own, from the tap itself, never from a state change.
-    val askCapture =
-        rememberCaptureConsent(
-            onGranted = { code, data -> extras.startCapture(context.findActivity(), code, data) },
-            onRefused = { extras.cancelFeedback() },
-        )
+    val startFeedback = rememberFeedbackStart(extras)
     return CrewActions(
         onOpen = base.onOpen,
         onOpenAll = base.onOpenAll,
@@ -81,20 +67,15 @@ internal fun withCrewExtras(
         },
         onFeedback = { app ->
             membership.requireToInstall(context, app.packageName, app.testerGroup) {
-                if (extras.askHidden) {
-                    extras.askFeedback(app.id, app.label, app.packageName, asking = false)
-                    askCapture()
-                } else {
-                    extras.askFeedback(app.id, app.label, app.packageName)
-                }
+                val crew = vm.crews.firstOrNull { crew -> crew.seats.any { it.id == app.id } }
+                val icon = crew?.seats?.firstOrNull { it.id == app.id }?.icon
+                startFeedback(listOf(FeedbackStop(app.id, crew?.id.orEmpty(), app.label, app.packageName, icon)))
             }
         },
+        feedbackStops = extras::feedbackStops,
+        onFeedbackRun = startFeedback,
         feedbackUpload = { id -> extras.upload(id) },
         onRetryFeedback = { app -> extras.retryFeedback(context.applicationContext, app.id) },
-        onPickFeedback = { app ->
-            extras.askFeedback(app.id, app.label, app.packageName, asking = false)
-            pickPicture()
-        },
         onTellUpdate = { seat ->
             val why = extras.updateBlocked(context, seat.packageName, seat.versionCode)
             if (why != null) {
@@ -123,75 +104,18 @@ internal fun withCrewExtras(
 @Composable
 internal fun CrewExtrasAsks(vm: CrewViewModel) {
     val context = LocalContext.current
-    val activity = context.findActivity()
     val extras: CrewExtrasViewModel = viewModel()
-    val pickPicture =
-        rememberImagePicker { uri ->
-            if (uri != null) extras.pick(uri) else extras.cancelFeedback()
-        }
-
-    // Back from Play with the camera's picture: it opens in the editor to be checked, then goes up.
-    val owner = LocalLifecycleOwner.current
-    DisposableEffect(owner) {
-        val watcher = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_RESUME) extras.takeCaptured(activity) }
-        owner.lifecycle.addObserver(watcher)
-        onDispose { owner.lifecycle.removeObserver(watcher) }
-    }
 
     // A sent picture's tile stays as sent until a crew list shows that seat with its feedback in.
     val sentSeats = extras.sentSeats()
-    LaunchedEffect(vm.crews, sentSeats) {
+    LaunchedEffect(vm.crews, sentSeats, FeedbackRun.end) {
         val seats = vm.crews.flatMap { it.apps + it.optional + it.left }
         extras.clearSentUploads(seats.filter { it.feedbackSent }.mapTo(HashSet()) { it.id })
     }
     // Its feedback has landed: the crews are read again, by the screen and not by the upload.
     LaunchedEffect(Unit) { extras.landed.collect { vm.load(context.applicationContext) } }
 
-    val askCapture =
-        rememberCaptureConsent(
-            onGranted = { code, data -> extras.startCapture(activity, code, data) },
-            onRefused = { extras.cancelFeedback() },
-        )
-
-    extras.feedbackFor?.takeIf { !it.capturing && it.asking }?.let { job ->
-        var hide by remember { mutableStateOf(false) }
-        Ask(
-            title = tr(R.string.cpage_feedback_title),
-            icon = Lucide.MessageSquareText,
-            note = tr(R.string.cpage_feedback_note),
-            confirm = tr(R.string.cpage_feedback_start),
-            dismiss = tr(R.string.cpage_not_now),
-            onConfirm = {
-                if (hide) extras.hideAsk()
-                askCapture()
-            },
-            onDismiss = { extras.cancelFeedback() },
-            alt = tr(R.string.cpage_feedback_use_saved),
-            onAlt = {
-                extras.askFeedback(job.seatId, job.label, job.packageName, asking = false)
-                pickPicture()
-            },
-        ) {
-            DialogSteps(
-                listOf(
-                    tr(R.string.cpage_feedback_step_start),
-                    tr(R.string.cpage_feedback_step_write),
-                    tr(R.string.cpage_feedback_step_camera),
-                ).map { AnnotatedString(it) },
-            )
-            AskCheck(tr(R.string.cpage_feedback_hide), hide) { hide = it }
-        }
-    }
-
-    extras.editing?.let { picture ->
-        ProofPictureEditor(
-            picture,
-            onKeep = { edited -> extras.sendEdited(context.applicationContext, edited) },
-            onClose = { extras.closeEditor() },
-            primaryLabel = tr(R.string.cpage_send),
-            failText = tr(R.string.cpage_feedback_edit_failed),
-        )
-    }
+    FeedbackAsks(extras)
 
     extras.explain?.let { why ->
         Ask(

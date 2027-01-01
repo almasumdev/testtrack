@@ -162,15 +162,8 @@
     <plurals name="run_attention_update">
         <item quantity="other">%1$d aplikasi perlu update</item>
     </plurals>
-    <plurals name="run_attention_mixed">
-        <item quantity="other">%1$d aplikasi perlu dicek</item>
-    </plurals>
-    <string name="run_attention_feedback_why">Kirim feedback pribadi di Google Play untuk aplikasi ini supaya test-nya bisa dihitung.</string>
     <string name="run_attention_update_why">Versi di HP lebih lama dari yang diwajibkan. Update dari Google Play sebelum test.</string>
-    <string name="run_attention_mixed_why">Sebagian butuh feedback pribadi, sebagian perlu update dari Google Play. Lihat daftar untuk tiap tindakan.</string>
-    <string name="run_attention_feedback_title">Aplikasi yang butuh feedback</string>
     <string name="run_attention_update_title">Aplikasi yang perlu update</string>
-    <string name="run_attention_mixed_title">Aplikasi yang perlu dicek</string>
     <string name="run_attention_ready">Aplikasi ini sudah siap di-test.</string>
 
     <!-- The sheet listing apps to install. -->

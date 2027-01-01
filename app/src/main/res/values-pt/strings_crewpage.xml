@@ -32,16 +32,12 @@
 
     <!-- Private feedback dialog. -->
     <string name="cpage_feedback_title">Feedback privado</string>
-    <string name="cpage_feedback_note">Uma vez por rodada em cada app. Só a moderação vê a imagem.</string>
     <string name="cpage_feedback_start">Começar</string>
     <string name="cpage_not_now">Agora não</string>
     <string name="cpage_feedback_use_saved">Usar salvo</string>
     <string name="cpage_feedback_step_start">Toque em Começar e permita o compartilhamento de tela.</string>
-    <string name="cpage_feedback_step_write">No Play, em Feedback privado para o desenvolvedor, toque em Envie feedback e escreva.</string>
-    <string name="cpage_feedback_step_camera">Antes de enviar, toque no botão redondo da câmera.</string>
     <string name="cpage_feedback_hide">Não mostrar de novo</string>
     <string name="cpage_send">Enviar</string>
-    <string name="cpage_feedback_edit_failed">Não deu para salvar a imagem editada. Tente de novo.</string>
 
     <!-- The owner's Update cannot be sent yet. -->
     <string name="cpage_update_blocked_title">Ainda não dá para avisar a equipe</string>
@@ -50,7 +46,6 @@
     <string name="cpage_update_sideloaded">Primeiro instale a versão nova pelo Google Play neste celular. Cópia do Android Studio ou de arquivo não conta.</string>
     <string name="cpage_update_not_newer">A equipe já tem esta versão. Publique uma mais nova no Play, instale pelo Play neste celular e toque em Atualização.</string>
     <string name="cpage_update_told">A equipe foi avisada. Eles têm 24 horas para atualizar.</string>
-    <string name="cpage_feedback_already">Este app já tem uma imagem de feedback.</string>
 
     <!-- Mark the app down for one night. -->
     <string name="cpage_down_title">Marcar seu app como fora do ar hoje?</string>

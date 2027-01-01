@@ -34,7 +34,6 @@ import com.eazyverse.testtrack.ui.CrewNightlyGuide
 import com.eazyverse.testtrack.ui.CrewPhase
 import com.eazyverse.testtrack.ui.CrewRowSheet
 import com.eazyverse.testtrack.ui.CrewRunAttention
-import com.eazyverse.testtrack.ui.CrewRunAttentionKind
 import com.eazyverse.testtrack.ui.CrewRunAttentionSheet
 import com.eazyverse.testtrack.ui.CrewRunInstallsSheet
 import com.eazyverse.testtrack.ui.CrewSeat
@@ -324,7 +323,7 @@ class SheetShotsTest {
     @Test fun attention() =
         shot("run-attention") {
             CrewRunAttentionSheet(
-                CrewRunAttention(apps, CrewRunAttentionKind.FEEDBACK),
+                CrewRunAttention(apps),
                 listOf(run),
                 actions,
                 onOpenCrew = {},

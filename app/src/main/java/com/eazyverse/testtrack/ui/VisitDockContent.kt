@@ -4,8 +4,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -28,13 +27,13 @@ import androidx.compose.runtime.State
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -254,15 +253,7 @@ fun VisitDockContent(
 /** The card itself: shadow, glass and border, sized by the stage; its corners ease from pill to card. */
 @Composable
 private fun DockChrome(morph: State<Float>) {
-    val t = Tt.colors
-    val shape = RoundedCornerShape(lerp(24.dp, 22.dp, sizeProgress(morph.value)))
-    Box(
-        Modifier
-            .shadow(DockCardShadow, shape)
-            .clip(shape)
-            .background(t.glass)
-            .border(1.dp, t.glassBorder, shape),
-    )
+    Box(Modifier.dockCard(RoundedCornerShape(lerp(24.dp, 22.dp, sizeProgress(morph.value)))))
 }
 
 /**
@@ -460,7 +451,7 @@ private fun Modifier.tighten(by: Dp): Modifier =
  * something to scroll, so it does not take the drag that moves the control.
  */
 @Composable
-private fun Modifier.fitScreen(): Modifier {
+internal fun Modifier.fitScreen(): Modifier {
     val scroll = rememberScrollState()
     val max = (LocalConfiguration.current.screenHeightDp - 48).coerceAtLeast(120)
     return heightIn(max = max.dp).verticalScroll(scroll, enabled = scroll.maxValue > 0)
@@ -468,12 +459,12 @@ private fun Modifier.fitScreen(): Modifier {
 
 /** Quiet corner icon that closes the open card: 16 to look at, 48 to touch, no fill. */
 @Composable
-private fun MinimiseButton(
+internal fun MinimiseButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier.size(DockTouch).clickable(onClick = onClick),
+        modifier.size(DockTouch).clip(CircleShape).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(Lucide.Minimize2, stringResource(R.string.dock_make_smaller), Modifier.size(16.dp), tint = Tt.colors.text4)

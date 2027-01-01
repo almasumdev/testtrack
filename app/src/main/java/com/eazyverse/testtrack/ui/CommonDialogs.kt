@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
@@ -50,7 +49,6 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.TextStyles.DialogBody
 import com.eazyverse.testtrack.ui.TextStyles.DialogNote
 import com.eazyverse.testtrack.ui.TextStyles.DialogTitle
-import com.eazyverse.testtrack.ui.TextStyles.StepNumber
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
@@ -398,9 +396,7 @@ fun DialogSteps(steps: List<AnnotatedString>) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         steps.forEachIndexed { index, step ->
             Row(verticalAlignment = Alignment.Top) {
-                Box(Modifier.size(StepCircle).clip(CircleShape).background(t.tile), contentAlignment = Alignment.Center) {
-                    Text("${index + 1}", style = StepNumber, color = t.tileInk)
-                }
+                StepCircle(index + 1, StepCircleSize)
                 Spacer(Modifier.width(8.dp))
                 // The 19 line centred on the 22 circle.
                 Text(step, Modifier.padding(top = 1.5.dp), style = DialogBody, color = t.text2)
@@ -440,7 +436,7 @@ fun AskCheck(
 private val DialogShape = RoundedCornerShape(12.dp)
 private val TitleIcon = 18.dp
 private val TitleIconGap = 7.dp
-private val StepCircle = 22.dp
+private val StepCircleSize = 22.dp
 
 /** How much of a button's 48dp touch target is outside its 40dp shape, top and bottom. */
 private val TargetSlack = 4.dp

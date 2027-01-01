@@ -162,15 +162,8 @@
     <plurals name="run_attention_update">
         <item quantity="other">更新が必要なアプリ%1$d個</item>
     </plurals>
-    <plurals name="run_attention_mixed">
-        <item quantity="other">確認が必要なアプリ%1$d個</item>
-    </plurals>
-    <string name="run_attention_feedback_why">テストをカウントするには、先に各アプリの非公開フィードバックをGoogle Playで送ってください。</string>
     <string name="run_attention_update_why">インストール中のバージョンが古くなっています。テストの前にGoogle Playで更新してください。</string>
-    <string name="run_attention_mixed_why">非公開フィードバックが必要なアプリと、Google Playでの更新が必要なアプリがあります。一覧でそれぞれの操作を確認してください。</string>
-    <string name="run_attention_feedback_title">フィードバックが必要なアプリ</string>
     <string name="run_attention_update_title">更新するアプリ</string>
-    <string name="run_attention_mixed_title">確認が必要なアプリ</string>
     <string name="run_attention_ready">どのアプリもテストできます。</string>
 
     <!-- The sheet listing apps to install. -->

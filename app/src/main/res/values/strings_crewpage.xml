@@ -42,22 +42,18 @@
 
     <!-- Dialog asking a member to send private feedback on Google Play. -->
     <string name="cpage_feedback_title">Private feedback</string>
-    <string name="cpage_feedback_note">Once a run per app. Only our team sees the picture.</string>
     <!-- Dialog button. -->
     <string name="cpage_feedback_start">Start</string>
     <!-- Dialog button that closes without doing it. -->
     <string name="cpage_not_now">Not now</string>
     <!-- Dialog button: pick a picture already on the phone. -->
     <string name="cpage_feedback_use_saved">Use saved</string>
-    <!-- Three numbered steps. "Private feedback to developer" and its button "Write feedback" are on Google Play. -->
+    <!-- The first numbered step. The others are in strings_feedback_run.xml. -->
     <string name="cpage_feedback_step_start">Tap Start and allow screen sharing.</string>
-    <string name="cpage_feedback_step_write">On Play, under Private feedback to developer, tap Write feedback.</string>
-    <string name="cpage_feedback_step_camera">Before sending, tap the round camera button.</string>
     <!-- Tick box. -->
     <string name="cpage_feedback_hide">Don\'t show again</string>
     <!-- Button that sends the picture, or sends the appeal. -->
     <string name="cpage_send">Send</string>
-    <string name="cpage_feedback_edit_failed">The edited picture could not be saved. Try again.</string>
 
     <!-- Dialog: the owner\'s Update cannot be sent yet. The reason is under the title. -->
     <string name="cpage_update_blocked_title">Can\'t tell the crew yet</string>
@@ -69,7 +65,6 @@
     <!-- Snackbar after it worked. -->
     <string name="cpage_update_told">The crew was told. They have 24 hours to update.</string>
     <!-- Snackbar. -->
-    <string name="cpage_feedback_already">This app already has a feedback picture.</string>
 
     <!-- Dialog: the owner marks their app as broken for one night, so nobody has to open it. -->
     <string name="cpage_down_title">Mark your app down tonight?</string>

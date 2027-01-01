@@ -55,6 +55,8 @@ internal fun AppPages(
     MovedAccountHost(free = updateTier != UpdateTier.BLOCKED)
     // Play answers a sync wherever its owner has gone by then.
     PlaySyncHost(nav)
+    // A feedback run ends on Google Play, over whichever page it was started from.
+    FeedbackRunHost(nav)
 }
 
 @Composable
@@ -197,6 +199,7 @@ private fun PagesGraph(
         chatRoutes(nav)
         howToRoutes(nav)
         privateRoutes(nav)
+        feedbackRunRoute(nav)
         oldSettingsRoute(nav)
 
         composable(Routes.ABOUT) {

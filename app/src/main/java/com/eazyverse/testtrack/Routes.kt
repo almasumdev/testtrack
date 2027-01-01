@@ -40,6 +40,9 @@ object Routes {
 
     fun crewChat(id: String) = "crew/${Uri.encode(id)}/chat"
 
+    /** How a run of private feedback over several apps went. See FeedbackRunHost.kt. */
+    const val FEEDBACK_RUN = "feedback-run"
+
     /** A volunteer spot being set up: its group, its apps, and how it ended. */
     const val VOLUNTEER_SETUP = "volunteer-setup/{id}"
 

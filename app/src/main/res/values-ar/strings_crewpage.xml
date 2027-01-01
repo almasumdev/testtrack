@@ -38,16 +38,12 @@
 
     <!-- Private feedback dialog. -->
     <string name="cpage_feedback_title">ملاحظات خاصة</string>
-    <string name="cpage_feedback_note">مرة واحدة لكل تطبيق في الجولة. لا يرى الصورة إلا فريقنا.</string>
     <string name="cpage_feedback_start">بدء</string>
     <string name="cpage_not_now">ليس الآن</string>
     <string name="cpage_feedback_use_saved">لقطة محفوظة</string>
     <string name="cpage_feedback_step_start">اضغط على «بدء» واسمح بمشاركة الشاشة.</string>
-    <string name="cpage_feedback_step_write">في Google Play، ضمن الملاحظات الخاصة إلى المطوّر، اضغط على «كتابة ملاحظات وآراء».</string>
-    <string name="cpage_feedback_step_camera">قبل الإرسال، اضغط على زر الكاميرا المستدير.</string>
     <string name="cpage_feedback_hide">عدم العرض مرة أخرى</string>
     <string name="cpage_send">إرسال</string>
-    <string name="cpage_feedback_edit_failed">تعذّر حفظ الصورة المعدّلة. حاول مرة أخرى.</string>
 
     <!-- The owner's Update cannot be sent yet. -->
     <string name="cpage_update_blocked_title">لا يمكن إخبار المجموعة بعد</string>
@@ -56,7 +52,6 @@
     <string name="cpage_update_sideloaded">ثبّت الإصدار الجديد من Google Play على هذا الهاتف أولًا. النسخة من Android Studio أو من ملف لا تُحتسب.</string>
     <string name="cpage_update_not_newer">هذا الإصدار لدى المجموعة بالفعل. انشر إصدارًا أحدث على Google Play، وثبّته منه على هذا الهاتف، ثم اضغط على «تحديث».</string>
     <string name="cpage_update_told">أخبرنا المجموعة. أمام الأعضاء 24 ساعة للتحديث.</string>
-    <string name="cpage_feedback_already">توجد صورة ملاحظات لهذا التطبيق بالفعل.</string>
 
     <!-- Marking the app down for one night. -->
     <string name="cpage_down_title">إعلام المجموعة بأن تطبيقك لا يعمل اليوم؟</string>

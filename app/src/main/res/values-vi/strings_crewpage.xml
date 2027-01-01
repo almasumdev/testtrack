@@ -27,16 +27,12 @@
 
     <!-- Dialog asking a member to send private feedback on Google Play. -->
     <string name="cpage_feedback_title">Góp ý riêng</string>
-    <string name="cpage_feedback_note">Mỗi app một lần cho cả đợt. Chỉ admin TestTrack xem ảnh.</string>
     <string name="cpage_feedback_start">Bắt đầu</string>
     <string name="cpage_not_now">Để sau</string>
     <string name="cpage_feedback_use_saved">Chọn ảnh có sẵn</string>
     <string name="cpage_feedback_step_start">Nhấn Bắt đầu rồi cho phép chia sẻ màn hình.</string>
-    <string name="cpage_feedback_step_write">Trên Play, tìm mục \"Phản hồi riêng cho nhà phát triển\", nhấn \"Viết phản hồi\" rồi viết góp ý.</string>
-    <string name="cpage_feedback_step_camera">Trước khi gửi, nhấn nút máy ảnh hình tròn.</string>
     <string name="cpage_feedback_hide">Không hiện lại</string>
     <string name="cpage_send">Gửi</string>
-    <string name="cpage_feedback_edit_failed">Chưa lưu được ảnh đã sửa. Thử lại nhé.</string>
 
     <!-- Dialog: the owner\'s Update cannot be sent yet. The reason is under the title. -->
     <string name="cpage_update_blocked_title">Chưa báo nhóm được</string>
@@ -45,7 +41,6 @@
     <string name="cpage_update_sideloaded">Cài bản mới từ Google Play trên máy này trước. Bản cài từ Android Studio hoặc file không được tính.</string>
     <string name="cpage_update_not_newer">Nhóm đã biết bản này rồi. Phát hành bản mới hơn lên Play, cài từ Play trên máy này rồi nhấn Cập nhật.</string>
     <string name="cpage_update_told">Đã báo cho nhóm. Họ có 24 giờ để cập nhật.</string>
-    <string name="cpage_feedback_already">App này đã có ảnh góp ý rồi.</string>
 
     <!-- Dialog: the owner marks their app as broken for one night, so nobody has to open it. -->
     <string name="cpage_down_title">Tạm ngưng app tối nay?</string>

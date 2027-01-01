@@ -10,7 +10,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Download
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.MessageCircle
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
@@ -32,10 +31,11 @@ internal fun CrewRunUpdates(
     val apps = runs.filter { !it.out && !it.nightsDone }.flatMap { it.apps + it.optional }
     val pictures = apps.any { it.pictureDue || actions.sendingPicture(it) || actions.waitingPicture(it.id) }
     val attention = if (risky.isEmpty() && installs.isEmpty() && !pictures) crewRunAttention(tonight, actions) else null
+    val feedback = feedbackOwed(runs, actions)
     var installsOpen by rememberSaveable { mutableStateOf(false) }
     var attentionOpen by rememberSaveable { mutableStateOf(false) }
 
-    if (risky.isNotEmpty() || installs.isNotEmpty() || pictures || attention != null) {
+    if (risky.isNotEmpty() || installs.isNotEmpty() || pictures || feedback.isNotEmpty() || attention != null) {
         Column {
             CrewHeading(tr(R.string.run_updates_heading))
             Column(Modifier.padding(horizontal = Gutter), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -50,14 +50,11 @@ internal fun CrewRunUpdates(
                     }
                 }
                 if (pictures) CrewRunPictureUpdates(apps, actions)
+                if (feedback.isNotEmpty()) FeedbackRunCard(feedback, runs, actions.onFeedbackRun)
                 attention?.let { note ->
                     CrewCard(padding = CrewUpdatePadding) {
                         StatusLine(
-                            when (note.kind) {
-                                CrewRunAttentionKind.FEEDBACK -> Lucide.MessageCircle
-                                CrewRunAttentionKind.UPDATE -> Lucide.RefreshCw
-                                CrewRunAttentionKind.MIXED -> Lucide.TriangleAlert
-                            },
+                            Lucide.RefreshCw,
                             note.title,
                             tone = Tone.WARN,
                             info = note.explanation,

@@ -183,16 +183,8 @@
         <item quantity="one">%1$dটা অ্যাপে আপডেট লাগবে</item>
         <item quantity="other">%1$dটা অ্যাপে আপডেট লাগবে</item>
     </plurals>
-    <plurals name="run_attention_mixed">
-        <item quantity="one">%1$dটা অ্যাপে কাজ বাকি</item>
-        <item quantity="other">%1$dটা অ্যাপে কাজ বাকি</item>
-    </plurals>
-    <string name="run_attention_feedback_why">এই অ্যাপগুলোর জন্য আগে Google Play-তে প্রাইভেট ফিডব্যাক দিন, তারপর টেস্ট কাউন্ট হবে।</string>
     <string name="run_attention_update_why">ফোনের কপিগুলো পুরোনো ভার্সনের। টেস্টের আগে Google Play থেকে আপডেট করুন।</string>
-    <string name="run_attention_mixed_why">কিছু অ্যাপে প্রাইভেট ফিডব্যাক লাগবে, কিছুতে Google Play থেকে আপডেট। কোনটায় কী করতে হবে লিস্টে দেখুন।</string>
-    <string name="run_attention_feedback_title">ফিডব্যাক বাকি</string>
     <string name="run_attention_update_title">আপডেট বাকি</string>
-    <string name="run_attention_mixed_title">যেসব অ্যাপে কাজ বাকি</string>
     <string name="run_attention_ready">এই অ্যাপগুলো টেস্টের জন্য রেডি।</string>
 
     <!-- The sheet listing apps to install. -->

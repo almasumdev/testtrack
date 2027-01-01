@@ -198,17 +198,8 @@
         <item quantity="many">%1$d apps à mettre à jour</item>
         <item quantity="other">%1$d apps à mettre à jour</item>
     </plurals>
-    <plurals name="run_attention_mixed">
-        <item quantity="one">%1$d app demande votre attention</item>
-        <item quantity="many">%1$d apps demandent votre attention</item>
-        <item quantity="other">%1$d apps demandent votre attention</item>
-    </plurals>
-    <string name="run_attention_feedback_why">Envoyez un retour privé sur Google Play à ces apps pour que leurs tests comptent.</string>
     <string name="run_attention_update_why">Les copies installées sont plus anciennes que les versions requises. Mettez-les à jour depuis Google Play avant de tester.</string>
-    <string name="run_attention_mixed_why">Certaines apps attendent un retour privé, d\'autres une mise à jour Google Play. Ouvrez la liste pour voir quoi faire.</string>
-    <string name="run_attention_feedback_title">Retours à envoyer</string>
     <string name="run_attention_update_title">Apps à mettre à jour</string>
-    <string name="run_attention_mixed_title">Apps à traiter</string>
     <string name="run_attention_ready">Ces apps sont prêtes à tester.</string>
 
     <!-- The sheet listing apps to install. -->

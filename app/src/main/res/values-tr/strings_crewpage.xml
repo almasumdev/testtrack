@@ -31,16 +31,12 @@
 
     <!-- Private feedback dialog. -->
     <string name="cpage_feedback_title">Özel geri bildirim</string>
-    <string name="cpage_feedback_note">Her uygulama için turda bir kez. Görüntüyü sadece TestTrack yönetimi görür.</string>
     <string name="cpage_feedback_start">Başla</string>
     <string name="cpage_not_now">Şimdi değil</string>
     <string name="cpage_feedback_use_saved">Kayıtlıdan seç</string>
     <string name="cpage_feedback_step_start">Başla\'ya dokun ve ekran paylaşımına izin ver.</string>
-    <string name="cpage_feedback_step_write">Play\'de \"Geliştiriciye özel geri bildirim\" altındaki Geri bildirim yaz\'a dokun ve yaz.</string>
-    <string name="cpage_feedback_step_camera">Göndermeden önce yuvarlak kamera düğmesine dokun.</string>
     <string name="cpage_feedback_hide">Bir daha gösterme</string>
     <string name="cpage_send">Gönder</string>
-    <string name="cpage_feedback_edit_failed">Düzenlenen görüntü kaydedilemedi. Tekrar dene.</string>
 
     <!-- Update blocked dialog. -->
     <string name="cpage_update_blocked_title">Ekibe henüz haber verilemiyor</string>
@@ -49,7 +45,6 @@
     <string name="cpage_update_sideloaded">Önce yeni sürümü bu telefona Google Play\'den yükle. Android Studio\'dan veya dosyadan alınan kopya sayılmaz.</string>
     <string name="cpage_update_not_newer">Ekipte bu sürüm zaten var. Play\'de daha yeni bir sürüm yayınla, bu telefona Play\'den yükle, sonra Güncelleme için Haber ver\'e dokun.</string>
     <string name="cpage_update_told">Ekibe haber verildi. Güncellemek için 24 saatleri var.</string>
-    <string name="cpage_feedback_already">Bu uygulamanın zaten bir geri bildirim görüntüsü var.</string>
 
     <!-- Mark down dialog. -->
     <string name="cpage_down_title">Uygulaman bugün çalışmıyor diye işaretlensin mi?</string>

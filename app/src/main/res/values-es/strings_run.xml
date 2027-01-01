@@ -201,17 +201,8 @@
         <item quantity="many">%1$d apps necesitan actualizarse</item>
         <item quantity="other">%1$d apps necesitan actualizarse</item>
     </plurals>
-    <plurals name="run_attention_mixed">
-        <item quantity="one">%1$d app necesita tu atención</item>
-        <item quantity="many">%1$d apps necesitan tu atención</item>
-        <item quantity="other">%1$d apps necesitan tu atención</item>
-    </plurals>
-    <string name="run_attention_feedback_why">Envía comentarios privados en Google Play de estas apps para que sus pruebas puedan contar.</string>
     <string name="run_attention_update_why">Las copias instaladas son más viejas que las versiones requeridas. Actualiza desde Google Play antes de probar.</string>
-    <string name="run_attention_mixed_why">Algunas apps necesitan comentarios privados y otras una actualización de Google Play. Mira la lista para ver qué hacer con cada una.</string>
-    <string name="run_attention_feedback_title">Apps que piden comentarios</string>
     <string name="run_attention_update_title">Apps por actualizar</string>
-    <string name="run_attention_mixed_title">Apps que necesitan atención</string>
     <string name="run_attention_ready">Estas apps ya están listas para probar.</string>
 
     <!-- Apps to install. -->

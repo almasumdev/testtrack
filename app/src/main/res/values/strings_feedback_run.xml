@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Private feedback on Google Play for a whole crew in one go: the row on the Run page, the steps,
+     the control that floats over Google Play, and the page after the last app. Keys start with frun_. -->
+<resources>
+    <!-- The row on the Run page, under "9 apps need feedback". %1$d is a day of the run. -->
+    <string name="frun_row_by">On Google Play, by night %1$d</string>
+    <!-- The same once every one of them is late. -->
+    <string name="frun_row_late">Overdue. Tests don\'t count yet.</string>
+    <!-- The same when only some are late. %1$d is how many. -->
+    <plurals name="frun_row_late_some">
+        <item quantity="one">%1$d is overdue. Its tests don\'t count yet.</item>
+        <item quantity="other">%1$d are overdue. Their tests don\'t count yet.</item>
+    </plurals>
+
+    <!-- The numbered steps in the dialog, after "Tap Start and allow screen sharing."
+         "Private feedback to developer", "Write feedback", "Post" and "Done" are words on Google Play:
+         use the ones Google Play shows in your language. -->
+    <string name="frun_step_write">On Play, under Private feedback to developer, tap Write feedback.</string>
+    <string name="frun_step_post">Write what you found, tap Post, then Done.</string>
+    <string name="frun_step_camera">Tap the camera button. The next app opens by itself.</string>
+    <!-- The last step when there is only one app. -->
+    <string name="frun_step_camera_one">Tap the camera button. That\'s all.</string>
+    <!-- One line under the steps. -->
+    <string name="frun_steps_sends">The camera sends a picture of your whole screen to the TestTrack team right away.</string>
+
+    <!-- The control floating over Google Play. Keep every line short. -->
+    <!-- Under the app\'s name: app %1$d of %2$d. -->
+    <string name="frun_count">%1$d of %2$d</string>
+    <!-- Under the app\'s name while its picture is being taken a second time. -->
+    <string name="frun_again">Take it again</string>
+    <!-- Under the app\'s name when Google Play is no longer on the screen. -->
+    <string name="frun_away">Come back to Play</string>
+    <!-- Button that does it. -->
+    <string name="frun_open_play">Open Google Play</string>
+    <!-- %1$s is an app\'s name. Its picture was taken and kept. Also a short message. -->
+    <string name="frun_saved">%1$s saved</string>
+    <!-- Button beside it: take that picture a second time. -->
+    <string name="frun_take_again">Take again</string>
+    <string name="frun_no_picture">No picture taken. Tap the camera again.</string>
+    <!-- Button. -->
+    <string name="frun_take">Take picture</string>
+    <!-- Button that ends it for all the apps. -->
+    <string name="frun_stop">Stop</string>
+    <!-- "Private feedback" is the name of the box on Google Play. "Stop" is the button under this line. -->
+    <string name="frun_no_box">No Private feedback box here? Tap Stop. This app comes last next time.</string>
+    <string name="frun_no_box_one">No Private feedback box here? Tap Stop.</string>
+    <!-- Read out by a screen reader, for the camera button. %1$s is the app\'s name. -->
+    <string name="frun_take_of">Take picture of %1$s</string>
+    <!-- Read out for the X that gives up the second picture. -->
+    <string name="frun_keep_first">Keep the first picture</string>
+    <!-- Read out for a tap on the app\'s name, which shows the Take picture and Stop buttons. -->
+    <string name="frun_show_buttons">Show Stop</string>
+
+    <!-- The page after the last app. Chip over the headline. -->
+    <string name="frun_end_done">Done</string>
+    <!-- Headlines. -->
+    <plurals name="frun_end_all">
+        <item quantity="one">%1$d picture sent</item>
+        <item quantity="other">All %1$d sent</item>
+    </plurals>
+    <string name="frun_end_some">%1$d of %2$d sent</string>
+    <!-- Lines under the headline. -->
+    <string name="frun_end_check">Tap a picture to check it or take it again.</string>
+    <string name="frun_end_cut">The run stopped early. The pictures you took are kept.</string>
+    <plurals name="frun_end_going">
+        <item quantity="one">%1$d more is on its way. You can leave this page.</item>
+        <item quantity="other">%1$d more are on their way. You can leave this page.</item>
+    </plurals>
+    <!-- Headings on the page. -->
+    <string name="frun_end_todo">Still to do</string>
+    <string name="frun_end_sent">Sent</string>
+    <string name="frun_end_pictures">Pictures</string>
+    <!-- Beside "Still to do": another try at every picture that was not sent. -->
+    <string name="frun_end_retry_all">Retry all</string>
+    <!-- Under an app\'s name: its feedback was not done in this run. -->
+    <string name="frun_end_not_done">No picture yet</string>
+    <!-- The button at the foot of the page when the run stopped early: starts again with the apps left. -->
+    <plurals name="frun_end_on">
+        <item quantity="one">Carry on with %1$d</item>
+        <item quantity="other">Carry on with %1$d</item>
+    </plurals>
+    <!-- Read out for a picture on the page. %1$s is the app\'s name. -->
+    <string name="frun_end_picture_of">Picture of %1$s</string>
+    <string name="frun_end_picture_going">Picture of %1$s, on its way</string>
+</resources>

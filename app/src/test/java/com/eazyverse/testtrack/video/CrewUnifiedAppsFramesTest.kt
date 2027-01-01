@@ -90,7 +90,6 @@ class CrewUnifiedAppsFramesTest {
             onLeave = {},
             onTakeSeat = {},
             onFeedback = { did += "feedback ${it.id}" },
-            onPickFeedback = { did += "pick ${it.id}" },
             onUpdateApp = { did += "update ${it.id}" },
             isInstalled = { it != apps[3].packageName },
             localVersion = { 1L },

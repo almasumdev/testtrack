@@ -33,16 +33,12 @@
 
     <!-- Dialog asking a member to send private feedback on Google Play. -->
     <string name="cpage_feedback_title">Личный отзыв</string>
-    <string name="cpage_feedback_note">Один раз за круг на приложение. Скриншот видит только поддержка TestTrack.</string>
     <string name="cpage_feedback_start">Начать</string>
     <string name="cpage_not_now">Не сейчас</string>
     <string name="cpage_feedback_use_saved">Из сохранённых</string>
     <string name="cpage_feedback_step_start">Нажмите «Начать» и разрешите показ экрана.</string>
-    <string name="cpage_feedback_step_write">В Play найдите «Личный отзыв для разработчика», нажмите «Оставить отзыв» и напишите его.</string>
-    <string name="cpage_feedback_step_camera">Перед отправкой нажмите круглую кнопку камеры.</string>
     <string name="cpage_feedback_hide">Больше не показывать</string>
     <string name="cpage_send">Отправить</string>
-    <string name="cpage_feedback_edit_failed">Не удалось сохранить изменённый скриншот. Попробуйте ещё раз.</string>
 
     <!-- Dialog -->
     <string name="cpage_update_blocked_title">Пока нельзя сообщить команде</string>
@@ -51,7 +47,6 @@
     <string name="cpage_update_sideloaded">Сначала установите новую версию из Google Play на этот телефон. Копия из Android Studio или из файла не считается.</string>
     <string name="cpage_update_not_newer">Эта версия у команды уже есть. Выпустите в Play более новую, установите её из Play на этот телефон и нажмите «Обновление».</string>
     <string name="cpage_update_told">Команда в курсе. На обновление у них 24 часа.</string>
-    <string name="cpage_feedback_already">У этого приложения уже есть скриншот отзыва.</string>
 
     <!-- Dialog -->
     <string name="cpage_down_title">Отметить, что сегодня приложение не работает?</string>

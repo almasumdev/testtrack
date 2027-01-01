@@ -262,20 +262,8 @@
         <item quantity="many">%1$d تطبيقًا يحتاج إلى تحديث</item>
         <item quantity="other">%1$d تطبيق يحتاج إلى تحديث</item>
     </plurals>
-    <plurals name="run_attention_mixed">
-        <item quantity="zero">لا تطبيقات تحتاج إلى إجراء</item>
-        <item quantity="one">تطبيق واحد يحتاج إلى إجراء منك</item>
-        <item quantity="two">تطبيقان يحتاجان إلى إجراء منك</item>
-        <item quantity="few">%1$d تطبيقات تحتاج إلى إجراء منك</item>
-        <item quantity="many">%1$d تطبيقًا يحتاج إلى إجراء منك</item>
-        <item quantity="other">%1$d تطبيق يحتاج إلى إجراء منك</item>
-    </plurals>
-    <string name="run_attention_feedback_why">أرسل ملاحظات خاصة على Google Play لهذه التطبيقات حتى يُحتسب اختبارها.</string>
     <string name="run_attention_update_why">النسخ المثبتة أقدم من الإصدارات المطلوبة. حدّثها من Google Play قبل الاختبار.</string>
-    <string name="run_attention_mixed_why">بعض التطبيقات يحتاج إلى ملاحظات خاصة، وبعضها إلى تحديث من Google Play. اعرض القائمة لمعرفة المطلوب لكل منها.</string>
-    <string name="run_attention_feedback_title">تطبيقات تنتظر ملاحظاتك</string>
     <string name="run_attention_update_title">تطبيقات للتحديث</string>
-    <string name="run_attention_mixed_title">تطبيقات تحتاج إلى إجراء</string>
     <string name="run_attention_ready">هذه التطبيقات جاهزة للاختبار.</string>
 
     <!-- The sheet listing apps to install. -->

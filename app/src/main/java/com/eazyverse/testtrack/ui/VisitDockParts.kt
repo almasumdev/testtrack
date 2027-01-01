@@ -33,14 +33,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -364,13 +368,12 @@ internal fun MainButton(
 ) {
     val kind = ui.kind()
     val label = kind.label()
-    val pill = RoundedCornerShape(percent = 50)
     if (kind == DockKind.WAIT) {
         Box(
             modifier
                 .minimumInteractiveComponentSize()
                 .height(MainButtonHeight)
-                .clip(pill)
+                .clip(DockPill)
                 .background(Tt.colors.glass2)
                 .semantics { contentDescription = label },
             contentAlignment = Alignment.Center,
@@ -378,41 +381,59 @@ internal fun MainButton(
         return
     }
     val fill = kind.fill()
+    DockFilledButton(label, onClick, modifier, fill) { ink -> DockGlyph(kind, 16.dp, ink, null) }
+}
+
+/** A filled button on an open card: 40 to look at, 48 to touch, a [glyph] in its ink before the words. */
+@Composable
+internal fun DockFilledButton(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    fill: Color = Tt.colors.accent,
+    /** False while it cannot be tapped yet: faded, and no taps. */
+    enabled: Boolean = true,
+    glyph: @Composable (Color) -> Unit,
+) {
     val ink = Tt.colors.inkOn(fill)
     Row(
         modifier
             .minimumInteractiveComponentSize()
-            .height(MainButtonHeight)
-            .clip(pill)
+            .alpha(if (enabled) 1f else APP_DIM)
+            .heightIn(min = MainButtonHeight)
+            .clip(DockPill)
             .background(fill)
-            .clickable(onClick = onClick),
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
     ) {
-        DockGlyph(kind, 16.dp, ink, null)
+        glyph(ink)
         Spacer(Modifier.width(6.dp))
         FitText(label, MaterialTheme.typography.labelLarge, ink, fontWeight = FontWeight.Bold)
     }
 }
 
-/** The open card's quiet second button: ends tonight's round and goes back to TestTrack. */
+/** The shape of an open card's buttons. */
+private val DockPill = RoundedCornerShape(percent = 50)
+
+/** The open card's quiet second button: ends tonight's round, or the run of feedback, as [label] says. */
 @Composable
 internal fun CancelRunButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    label: String = stringResource(R.string.dock_cancel_run),
 ) {
-    val pill = RoundedCornerShape(percent = 50)
     Box(
         modifier
             .minimumInteractiveComponentSize()
-            .height(MainButtonHeight)
-            .clip(pill)
-            .border(1.dp, Tt.colors.glassBorderStrong, pill)
-            .clickable(onClick = onClick),
+            .heightIn(min = MainButtonHeight)
+            .clip(DockPill)
+            .border(1.dp, Tt.colors.glassBorderStrong, DockPill)
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         FitText(
-            stringResource(R.string.dock_cancel_run),
+            label,
             MaterialTheme.typography.labelLarge,
             Tt.colors.text2,
             fontWeight = FontWeight.SemiBold,
@@ -420,3 +441,11 @@ internal fun CancelRunButton(
         )
     }
 }
+
+/** The ground of everything that floats over another app: the soft lift, the glass and its edge. */
+@Composable
+internal fun Modifier.dockCard(shape: Shape): Modifier =
+    shadow(DockCardShadow, shape)
+        .clip(shape)
+        .background(Tt.colors.glass)
+        .border(1.dp, Tt.colors.glassBorder, shape)

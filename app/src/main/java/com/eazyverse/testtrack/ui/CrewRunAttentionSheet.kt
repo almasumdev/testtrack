@@ -20,14 +20,7 @@ internal fun CrewRunAttentionSheet(
     onDismiss: () -> Unit,
 ) {
     PickerListSheet(
-        title =
-            tr(
-                when (attention.kind) {
-                    CrewRunAttentionKind.FEEDBACK -> R.string.run_attention_feedback_title
-                    CrewRunAttentionKind.UPDATE -> R.string.run_attention_update_title
-                    CrewRunAttentionKind.MIXED -> R.string.run_attention_mixed_title
-                },
-            ),
+        title = tr(R.string.run_attention_update_title),
         onDismiss = onDismiss,
         gap = AppRowGap,
         leading = { IconTile(Lucide.TriangleAlert, 36.dp, Tone.WARN, corner = 12.dp, glyph = 18.dp, tint = Tone.WARN.ink()) },

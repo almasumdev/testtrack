@@ -237,17 +237,9 @@
         <item quantity="one">%1$d app needs an update</item>
         <item quantity="other">%1$d apps need an update</item>
     </plurals>
-    <plurals name="run_attention_mixed">
-        <item quantity="one">%1$d app needs attention</item>
-        <item quantity="other">%1$d apps need attention</item>
-    </plurals>
-    <string name="run_attention_feedback_why">Give private feedback on Google Play for these apps before their tests can count.</string>
     <string name="run_attention_update_why">The installed copies are older than the required versions. Update from Google Play before testing.</string>
-    <string name="run_attention_mixed_why">Some apps need private feedback; others need a Google Play update. View the list for each action.</string>
-    <!-- Sheet titles. -->
-    <string name="run_attention_feedback_title">Apps needing feedback</string>
+    <!-- Sheet title. -->
     <string name="run_attention_update_title">Apps to update</string>
-    <string name="run_attention_mixed_title">Apps needing attention</string>
     <!-- In the sheet once nothing is left in it. -->
     <string name="run_attention_ready">These apps are ready for testing.</string>
 

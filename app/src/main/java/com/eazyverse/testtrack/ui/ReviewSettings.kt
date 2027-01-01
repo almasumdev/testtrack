@@ -22,7 +22,10 @@ fun ReviewViewModel.markGuideSeen(context: Context) = prefs(context).edit().putB
 /** The camera button floats over the tested app, requiring "Display over other apps". */
 fun ReviewViewModel.canFloat(context: Context) = Settings.canDrawOverlays(context)
 
-fun ReviewViewModel.openOverlaySettings(context: Context) {
+fun ReviewViewModel.openOverlaySettings(context: Context) = openOverlayPage(context)
+
+/** Android's own "Display over other apps" page for TestTrack. */
+internal fun openOverlayPage(context: Context) {
     runCatching {
         context.startActivity(
             Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${context.packageName}"))

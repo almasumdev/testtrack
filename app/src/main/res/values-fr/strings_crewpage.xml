@@ -31,16 +31,12 @@
 
     <!-- Dialog asking a member to send private feedback on Google Play. -->
     <string name="cpage_feedback_title">Retour privé</string>
-    <string name="cpage_feedback_note">Une fois par app et par session. Seule l\'équipe TestTrack voit la capture.</string>
     <string name="cpage_feedback_start">Commencer</string>
     <string name="cpage_not_now">Plus tard</string>
     <string name="cpage_feedback_use_saved">Galerie</string>
     <string name="cpage_feedback_step_start">Touchez Commencer et autorisez le partage d\'écran.</string>
-    <string name="cpage_feedback_step_write">Sur Play, touchez « Rédiger des commentaires » et écrivez votre retour.</string>
-    <string name="cpage_feedback_step_camera">Avant d\'envoyer, touchez le bouton photo rond.</string>
     <string name="cpage_feedback_hide">Ne plus afficher</string>
     <string name="cpage_send">Envoyer</string>
-    <string name="cpage_feedback_edit_failed">La capture modifiée n\'a pas pu être enregistrée. Réessayez.</string>
 
     <!-- Dialog: the owner\'s Update cannot be sent yet. -->
     <string name="cpage_update_blocked_title">Impossible de prévenir l\'équipe</string>
@@ -49,7 +45,6 @@
     <string name="cpage_update_sideloaded">Installez d\'abord la nouvelle version depuis Google Play sur ce téléphone. Une copie venant d\'Android Studio ou d\'un fichier ne compte pas.</string>
     <string name="cpage_update_not_newer">L\'équipe a déjà cette version. Publiez-en une plus récente sur Play, installez-la depuis Play sur ce téléphone, puis touchez Mise à jour.</string>
     <string name="cpage_update_told">Équipe prévenue. Elle a 24 heures pour mettre à jour.</string>
-    <string name="cpage_feedback_already">Cette app a déjà une capture de retour.</string>
     <string name="cpage_down_title">Déclarer votre app en panne ce soir ?</string>
     <string name="cpage_down_body">Personne ne la doit ce soir. Cela vous coûte un des 14 soirs exigés par Google. Vous y avez droit %1$d fois par session.</string>
     <string name="cpage_down_confirm">Déclarer</string>

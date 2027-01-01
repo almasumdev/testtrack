@@ -17,6 +17,7 @@ import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.ui.*
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
+import com.eazyverse.testtrack.viewmodel.FeedbackStop
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
 import org.junit.Before
@@ -59,6 +60,10 @@ class CrewUpdatesFramesTest {
             onTakeSeat = {},
             onPickPicture = { did += "pick ${it.id}" },
             onFeedback = { did += "feedback ${it.id}" },
+            feedbackStops = { crew ->
+                crew.apps.filter { it.feedbackLate }.map { FeedbackStop(it.id, crew.id, it.label, it.packageName, null) }
+            },
+            onFeedbackRun = { stops -> did += "run ${stops.joinToString { it.seatId }}" },
             onUpdateApp = { did += "update ${it.id}" },
             localVersion = { 1L },
         )
@@ -153,22 +158,19 @@ class CrewUpdatesFramesTest {
         frame.write("compactUpdatesLateInfo")
     }
 
-    @Test fun mixedAttentionListsAppsAndDispatchesEachAction() {
+    @Test fun feedbackAndUpdatesEachHaveOneCard() {
         val feedback = app.copy(id = "feedback", feedbackLate = true)
         val old = app.copy(id = "old", label = "Bluefy", packageName = "demo.bluefy", versionCode = 2, updateRequired = true)
         show(listOf(crew.copy(apps = listOf(feedback, old))))
-        compose.onNodeWithText("2 apps need attention").assertExists()
+        compose.onNodeWithText("1 app needs feedback").assertExists()
+        compose.onNodeWithText("1 app needs an update").assertExists()
         frame.write("compactUpdatesMixed")
-        compose.onNodeWithText("View").performClick()
-        frame.settle(500)
-        compose.onNodeWithText("Apps needing attention").assertExists()
-        compose.onNode(hasText("Write") and hasClickAction()).performClick()
-        frame.settle(500)
+        compose.onNodeWithText("Start").performClick()
         compose.onNodeWithText("View").performClick()
         frame.settle(500)
         compose.onNode(hasText("Update") and hasClickAction()).performClick()
         frame.settle(500)
-        assertEquals(listOf("feedback feedback", "update old"), did)
+        assertEquals(listOf("run feedback", "update old"), did)
     }
 
     @Test fun largeTextAndOptionalProofRemainAccessible() {

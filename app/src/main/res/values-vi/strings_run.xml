@@ -162,15 +162,8 @@
     <plurals name="run_attention_update">
         <item quantity="other">%1$d app cần cập nhật</item>
     </plurals>
-    <plurals name="run_attention_mixed">
-        <item quantity="other">%1$d app cần bạn xử lý</item>
-    </plurals>
-    <string name="run_attention_feedback_why">Gửi góp ý riêng trên Google Play cho các app này thì lượt test mới được tính.</string>
     <string name="run_attention_update_why">Bản đang cài cũ hơn bản yêu cầu. Cập nhật từ Google Play rồi mới test.</string>
-    <string name="run_attention_mixed_why">Có app cần góp ý riêng, có app cần cập nhật từ Google Play. Mở danh sách để xử lý từng app.</string>
-    <string name="run_attention_feedback_title">App cần góp ý</string>
     <string name="run_attention_update_title">App cần cập nhật</string>
-    <string name="run_attention_mixed_title">App cần xử lý</string>
     <string name="run_attention_ready">Các app này đã sẵn sàng test.</string>
 
     <!-- The sheet listing apps to install. -->

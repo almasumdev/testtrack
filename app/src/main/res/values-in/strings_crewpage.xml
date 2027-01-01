@@ -27,16 +27,12 @@
 
     <!-- Dialog asking a member to send private feedback on Google Play. -->
     <string name="cpage_feedback_title">Feedback pribadi</string>
-    <string name="cpage_feedback_note">Sekali per aplikasi dalam satu masa test. Hanya tim kami yang melihat screenshot-nya.</string>
     <string name="cpage_feedback_start">Mulai</string>
     <string name="cpage_not_now">Nanti saja</string>
     <string name="cpage_feedback_use_saved">Pakai yang ada</string>
     <string name="cpage_feedback_step_start">Ketuk Mulai dan izinkan berbagi layar.</string>
-    <string name="cpage_feedback_step_write">Di Play, cari \"Masukan pribadi untuk developer\", ketuk Tulis masukan, lalu tulis feedback kamu.</string>
-    <string name="cpage_feedback_step_camera">Sebelum mengirim, ketuk tombol kamera bulat.</string>
     <string name="cpage_feedback_hide">Jangan tampilkan lagi</string>
     <string name="cpage_send">Kirim</string>
-    <string name="cpage_feedback_edit_failed">Screenshot yang diedit belum tersimpan. Coba lagi.</string>
 
     <!-- Dialog: the owner\'s Update cannot be sent yet. The reason is under the title. -->
     <string name="cpage_update_blocked_title">Crew belum bisa dikabari</string>
@@ -45,7 +41,6 @@
     <string name="cpage_update_sideloaded">Install dulu versi baru dari Google Play di HP ini. Versi dari Android Studio atau file tidak dihitung.</string>
     <string name="cpage_update_not_newer">Crew sudah punya versi ini. Rilis versi yang lebih baru di Play, install dari Play di HP ini, lalu ketuk Info update.</string>
     <string name="cpage_update_told">Crew sudah dikabari. Mereka punya 24 jam untuk update.</string>
-    <string name="cpage_feedback_already">Aplikasi ini sudah punya screenshot feedback.</string>
 
     <!-- Dialog: the owner marks their app as broken for one night, so nobody has to open it. -->
     <string name="cpage_down_title">Tandai aplikasi kamu down hari ini?</string>

@@ -93,22 +93,20 @@ private val ProofTools = setOf(PictureTool.CROP, PictureTool.HIDE)
  * The screenshot in the picture editor before it is used: crop it and hide anything personal. The
  * edited picture is written by [ProofEditing.save] and its file goes to [onKeep], which returns once
  * it is kept (the editor waits for that) and throws when it could not be. Closing without using it
- * keeps the picture as it was. The button and failure words default to a review screenshot's; another use passes its own.
+ * keeps the picture as it was.
  */
 @Composable
 internal fun ProofPictureEditor(
     uri: Uri,
     onKeep: suspend (Uri) -> Unit,
     onClose: () -> Unit,
-    primaryLabel: String = tr(R.string.review_editor_use),
-    failText: String = tr(R.string.review_editor_failed),
 ) {
     val context = LocalContext.current
     PictureEditor(
         source = uri,
         tools = ProofTools,
-        primaryLabel = primaryLabel,
-        failText = failText,
+        primaryLabel = tr(R.string.review_editor_use),
+        failText = tr(R.string.review_editor_failed),
         unreadable = tr(R.string.review_editor_unreadable),
         write = { ProofEditing.save(context, it) },
         onDone = onKeep,

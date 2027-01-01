@@ -22,6 +22,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -52,7 +53,9 @@ import com.eazyverse.testtrack.viewmodel.reply
 import com.eazyverse.testtrack.viewmodel.requirePlayInstall
 import com.eazyverse.testtrack.viewmodel.sendUpdate
 import com.eazyverse.testtrack.viewmodel.startReview
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * Guided installation, app usage, private feedback and proof. The server accepts transitions.
@@ -203,7 +206,7 @@ fun ReviewBody(
     /** The screenshot is going to TestTrack with the review. */
     sending: Boolean = false,
     onCapture: () -> Unit = {},
-    /** Keeps a picture from the editor; returns once it is kept and throws when it can't be. */
+    /** Keeps a picture from the gallery or the editor; returns once it is kept and throws when it can't be. */
     onPicked: suspend (Uri) -> Unit = {},
     onRemoveProof: () -> Unit = {},
     note: String = "",
@@ -231,7 +234,22 @@ fun ReviewBody(
     BackHandler(job?.updating == true) { onCancelUpdate() }
     var editingProof by remember { mutableStateOf<Uri?>(null) }
     var answering by remember { mutableStateOf(false) }
-    val galleryPick = rememberImagePicker { uri -> if (uri != null) editingProof = uri }
+    val scope = rememberCoroutineScope()
+    // A picked picture is the screenshot at once, as the camera's is: the editor is one tap away on it.
+    val galleryPick =
+        rememberImagePicker { uri ->
+            if (uri != null) {
+                scope.launch {
+                    try {
+                        onPicked(uri)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        Snacks.error(tr(R.string.review_editor_unreadable))
+                    }
+                }
+            }
+        }
     val shown = proof
     // A spinner only for work that takes a moment: a quick check on coming back stays still.
     var spinning by remember { mutableStateOf(false) }

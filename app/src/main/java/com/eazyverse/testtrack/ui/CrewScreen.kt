@@ -47,6 +47,7 @@ import com.eazyverse.testtrack.domain.WireReason
 import com.eazyverse.testtrack.domain.firstWord
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
+import com.eazyverse.testtrack.viewmodel.FeedbackStop
 import com.eazyverse.testtrack.viewmodel.FeedbackUpload
 import com.eazyverse.testtrack.viewmodel.PrivateState
 import com.eazyverse.testtrack.viewmodel.PrivateTestsViewModel
@@ -320,12 +321,14 @@ class CrewActions(
     val sideloaded: (String) -> Boolean = { pkg -> !fromPlay(pkg) },
     /** To an app's Play page, for an update or for its feedback. */
     val onUpdateApp: (CrewApp) -> Unit = {},
-    /** Private feedback on Play for an app, with its picture: by camera, or picked from the phone. */
+    /** Private feedback on Play for an app, with its picture. */
     val onFeedback: (CrewApp) -> Unit = {},
-    val onPickFeedback: (CrewApp) -> Unit = {},
     /** A feedback picture on its way for this seat, or waiting for another try; null when none. */
     val feedbackUpload: (String) -> FeedbackUpload? = { null },
     val onRetryFeedback: (CrewApp) -> Unit = {},
+    /** One crew's apps that still need feedback, in the order a run goes through them, and the run itself. */
+    val feedbackStops: (Crew) -> List<FeedbackStop> = { emptyList() },
+    val onFeedbackRun: (List<FeedbackStop>) -> Unit = {},
     /** The owner's own seat: tell the crew about an update, or mark it down tonight. */
     val onTellUpdate: (CrewSeat) -> Unit = {},
     val onMarkDown: (CrewSeat) -> Unit = {},

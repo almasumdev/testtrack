@@ -44,6 +44,7 @@ import coil.compose.AsyncImagePainter
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
 import coil.size.Size
+import com.composables.icons.lucide.Camera
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.ImageOff
 import com.composables.icons.lucide.Lucide
@@ -93,7 +94,7 @@ internal sealed interface PictureSource {
 /**
  * [source] whole. [title] is whose it is, [subtitle] when it was sent, both along the top;
  * [caption] its words and [footnote] a quiet line with a clock, both along the bottom. Any of them
- * may be left out.
+ * may be left out. [action] is one thing to do with it, such as taking it again, at the very bottom.
  */
 @Composable
 internal fun PictureViewer(
@@ -102,12 +103,13 @@ internal fun PictureViewer(
     subtitle: String? = null,
     caption: String? = null,
     footnote: String? = null,
+    action: SnackAction? = null,
     onDismiss: () -> Unit,
 ) {
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-    ) { ViewerPage(source, title.orEmpty(), subtitle.orEmpty(), caption.orEmpty(), footnote.orEmpty(), onDismiss) }
+    ) { ViewerPage(source, title.orEmpty(), subtitle.orEmpty(), caption.orEmpty(), footnote.orEmpty(), action, onDismiss) }
 }
 
 /** A chat picture as [PictureViewer] takes it: from the phone while it is still going. */
@@ -131,6 +133,7 @@ private fun ViewerPage(
     subtitle: String,
     caption: String,
     footnote: String,
+    action: SnackAction?,
     onDismiss: () -> Unit,
 ) {
     val t = Tt.colors
@@ -201,7 +204,7 @@ private fun ViewerPage(
             }
         }
         ViewerBar(title, subtitle, Modifier.align(Alignment.TopCenter).alpha(fade), onDismiss)
-        ViewerFoot(caption, footnote, Modifier.align(Alignment.BottomCenter).alpha(fade))
+        ViewerFoot(caption, footnote, action, Modifier.align(Alignment.BottomCenter).alpha(fade))
     }
 }
 
@@ -247,9 +250,10 @@ private fun ViewerBar(
 private fun ViewerFoot(
     caption: String,
     footnote: String,
+    action: SnackAction?,
     modifier: Modifier,
 ) {
-    if (caption.isBlank() && footnote.isBlank()) return
+    if (caption.isBlank() && footnote.isBlank() && action == null) return
     val t = Tt.colors
     Column(
         modifier
@@ -270,6 +274,7 @@ private fun ViewerFoot(
                 Text(footnote, style = chatStyle(12f, 16f), color = t.onPhoto.copy(alpha = 0.75f))
             }
         }
+        if (action != null) InlineAction(action.label, leading = Lucide.Camera, color = t.onPhoto, onClick = action.onClick)
     }
 }
 

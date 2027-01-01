@@ -18,12 +18,8 @@ class CrewRunAttentionTest {
         assertNull(crewRunAttention(listOf(app.copy(versionCode = 2, updateRequired = false)), actions))
     }
 
-    @Test fun feedback_summary_counts_only_distinct_blocked_apps() {
-        val blocked = app.copy(id = "late", feedbackLate = true)
-        val note = crewRunAttention(listOf(app, blocked, blocked), actions)!!
-        assertEquals(CrewRunAttentionKind.FEEDBACK, note.kind)
-        assertEquals(listOf(blocked), note.apps)
-        assertEquals("1 app needs feedback", note.title)
+    @Test fun late_feedback_has_a_card_of_its_own() {
+        assertNull(crewRunAttention(listOf(app, app.copy(id = "late", feedbackLate = true)), actions))
     }
 
     @Test fun required_updates_keep_the_actual_apps_for_the_picker() {
@@ -32,16 +28,14 @@ class CrewRunAttentionTest {
                 app.copy(id = "one", versionCode = 2, updateRequired = true),
                 app.copy(id = "two", versionCode = 3, updateRequired = true),
             )
-        val note = crewRunAttention(apps, actions)!!
-        assertEquals(CrewRunAttentionKind.UPDATE, note.kind)
+        val note = crewRunAttention(apps + apps, actions)!!
         assertEquals(apps, note.apps)
+        assertEquals("2 apps need an update", note.title)
     }
 
-    @Test fun mixed_blockers_do_not_include_ready_apps() {
+    @Test fun with_late_feedback_beside_it_only_the_update_is_named() {
         val feedback = app.copy(id = "late", feedbackLate = true)
         val update = app.copy(id = "old", versionCode = 2, updateRequired = true)
-        val note = crewRunAttention(listOf(app, feedback, update), actions)!!
-        assertEquals(CrewRunAttentionKind.MIXED, note.kind)
-        assertEquals(listOf(feedback, update), note.apps)
+        assertEquals(listOf(update), crewRunAttention(listOf(app, feedback, update), actions)!!.apps)
     }
 }
