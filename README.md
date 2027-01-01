@@ -139,6 +139,14 @@ ignored.
 If you find a security problem, email [hello@eazyverse.com](mailto:hello@eazyverse.com) instead of
 opening a public issue.
 
+## Guides
+
+- [Google Play's 12 testers for 14 days rule, explained](https://eazyverse.com/guides/google-play-12-testers-14-days)
+- [How to get 12 testers for 14 days for free](https://eazyverse.com/guides/get-12-testers-free)
+- [Google Play production access rejected: what to do next](https://eazyverse.com/guides/production-access-rejected)
+- [Closed testing link not working: every fix to try](https://eazyverse.com/guides/closed-test-link-not-working)
+- [Closed test days not counting? Why it happens and what to check](https://eazyverse.com/guides/closed-test-days-not-counting)
+
 ## License
 
 TestTrack is released under the [MIT License](LICENSE). The Barlow and IBM Plex Mono fonts it
