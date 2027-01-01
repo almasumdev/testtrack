@@ -135,7 +135,8 @@ class CrewLobbyIconsFramesTest {
                 .fetchSemanticsNode()
                 .boundsInRoot
         org.junit.Assert.assertTrue(strip.left >= tile.left && strip.right <= tile.right)
-        org.junit.Assert.assertTrue(strip.height <= with(compose.density) { AppIconSize.Line.toPx() } + 1f)
+        // Fifteen places are two lines.
+        assertEquals(compose.density.stripFit(strip.width.toInt(), crew.size).height, strip.height.toInt())
         frame.write("lobbyAppIconsNarrow")
     }
 

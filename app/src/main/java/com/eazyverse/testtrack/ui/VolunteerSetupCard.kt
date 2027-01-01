@@ -91,7 +91,7 @@ internal fun SetupCard(
     }
 }
 
-/** The crew's apps in one strip: the ones in by their icons, the rest as places still to fill. */
+/** The crew's apps in the grid every crew tile uses: the ones in by their icons, the rest as places still to fill. */
 @Composable
 private fun SetupIcons(view: SetupView) {
     CrewAppIconStrip(view.total, trn(R.plurals.common_apps, view.total)) { side ->

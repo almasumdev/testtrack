@@ -42,7 +42,7 @@ internal fun CrewLobbyRow(
             Spacer(Modifier.height(14.dp))
             CrewLobbyAppIcons(crew)
         }
-        Spacer(Modifier.height(if (crew.out) 14.dp else 9.dp))
+        Spacer(Modifier.height(if (crew.out) 14.dp else 12.dp))
         LobbyStanding(crew)
         if (showApp && crew.volunteer != null) {
             CrewTileVolunteer(crew) { CrewChatTileButton(crew, onChat) }
@@ -113,16 +113,14 @@ private fun lobbyRefund(seat: CrewSeat): String =
 internal fun CrewLobbyRowLoading(places: Int = CrewRules.SEATS) {
     CrewCard(padding = PaddingValues(16.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Skeleton(width = 78.dp, height = 23.dp)
+            Skeleton(width = 78.dp, height = 21.5.dp)
             Skeleton(width = 62.dp, height = 17.dp)
         }
         Spacer(Modifier.height(14.dp))
-        CrewAppIconStrip(places) { side ->
-            repeat(places) { Skeleton(width = side, height = side, corner = appIconCorner(side)) }
-        }
-        Spacer(Modifier.height(9.dp))
+        CrewAppIconStripLoading(places)
+        Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Skeleton(height = 20.dp, modifier = Modifier.weight(1f))
+            Skeleton(height = 18.dp, modifier = Modifier.weight(1f))
             Skeleton(height = 17.dp, modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.height(12.dp))

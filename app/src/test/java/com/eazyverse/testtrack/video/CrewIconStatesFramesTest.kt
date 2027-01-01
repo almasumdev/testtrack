@@ -305,8 +305,8 @@ class CrewIconStatesFramesTest {
                         "No seat icon and the app is not installed. Coloured initial. (AppCards.kt 59)",
                         runCrew(List(14) { runApp(it, letter = true) }, withSeats = false),
                     ),
-                    StateRow("Loading", "CrewRunAppIconsLoading. Grey skeleton squares. (line 61)", CrewRules.NIGHTLY) {
-                        CrewRunAppIconsLoading()
+                    StateRow("Loading", "CrewAppIconStripLoading. Grey skeleton squares.", CrewRules.NIGHTLY) {
+                        CrewAppIconStripLoading(CrewRules.NIGHTLY)
                     },
                 ),
             )
@@ -360,10 +360,10 @@ class CrewIconStatesFramesTest {
 
     @Composable
     private fun StateLine(row: StateRow) {
-        val slots = if (row.count == 1) 1 else 4
+        val slots = if (row.count == 1) 1 else 2
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.width(100.dp)) { ZoomStrip(1f, slots, row.count, row.fixedSide, row.strip) }
-            ZoomStrip(3f, 1, row.count, row.fixedSide, row.strip)
+            ZoomStrip(2f, 1, row.count, row.fixedSide, row.strip)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(row.title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Tt.colors.text)

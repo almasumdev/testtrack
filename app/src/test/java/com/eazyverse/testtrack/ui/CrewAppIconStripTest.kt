@@ -1,7 +1,6 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.LayoutDirection
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -9,61 +8,72 @@ import org.junit.Test
 /** Widths are the strip's own: the phone less 16dp of page and 16dp of card on each side. */
 class CrewAppIconStripTest {
     private val densities = listOf(1.5f, 2f, 2.625f, 3f, 3.5f)
+    private val phones = listOf(320, 360, 375, 411, 430)
 
-    private fun Density.width(phone: Int) = ((phone - 64) * density).toInt()
+    private fun each(check: Density.(Int) -> Unit) =
+        densities.forEach { d -> phones.forEach { Density(d).check(((it - 64) * d).toInt()) } }
 
-    private fun StripFit.end(count: Int) = start(count - 1) + side
-
-    @Test fun a_small_crew_stands_at_the_start_at_the_full_size() =
-        densities.forEach { d ->
-            with(Density(d)) {
-                (1..9).forEach { count ->
-                    val fit = stripFit(width(411), count)
-                    assertEquals(AppIconSize.Line.roundToPx(), fit.side)
-                    (1 until count).forEach { assertEquals(fit.side + fit.gap, fit.start(it) - fit.start(it - 1)) }
-                    assertTrue(fit.end(count) < width(411))
+    @Test fun every_count_has_one_size_and_the_same_columns() =
+        each { width ->
+            val full = stripFit(width, 16)
+            (1..16).forEach { count ->
+                val fit = stripFit(width, count)
+                assertEquals(full.side, fit.side)
+                repeat(count) {
+                    assertEquals(full.start(it), fit.start(it))
+                    assertEquals(full.top(it), fit.top(it))
                 }
             }
         }
 
-    @Test fun a_big_crew_ends_exactly_at_the_edge_with_even_gaps() =
+    @Test fun eight_are_one_line_and_nine_are_two_from_the_start_edge() =
+        each { width ->
+            val eight = stripFit(width, 8)
+            val nine = stripFit(width, 9)
+            assertEquals(1, eight.lines)
+            assertEquals(eight.side, eight.height)
+            assertEquals(2, nine.lines)
+            assertEquals(0, nine.start(8))
+            assertEquals(nine.side + nine.gap, nine.top(8))
+            assertEquals(2 * nine.side + nine.gap, nine.height)
+        }
+
+    @Test fun a_line_ends_exactly_at_the_edge_until_the_icons_are_at_their_most() =
+        each { width ->
+            val fit = stripFit(width, 16)
+            val end = fit.start(7) + fit.side
+            // Forty is more than a line needs on every phone up to 411dp wide.
+            if (width <= (411 - 64) * density) assertEquals(width, end) else assertTrue(end <= width)
+            val gaps = (1..7).map { fit.start(it) - fit.start(it - 1) - fit.side }
+            assertTrue("$gaps", gaps.all { it == fit.gap || it == fit.gap + 1 })
+        }
+
+    @Test fun the_seat_card_has_the_same_grid_and_fills_a_wide_card_too() =
         densities.forEach { d ->
             with(Density(d)) {
                 listOf(320, 360, 411).forEach { phone ->
-                    (11..16).forEach { count ->
-                        val fit = stripFit(width(phone), count)
-                        assertEquals("$count at $phone, $d", width(phone), fit.end(count))
-                        val gaps = (1 until count).map { fit.start(it) - fit.start(it - 1) - fit.side }
-                        assertTrue("$gaps", gaps.all { it == fit.gap || it == fit.gap + 1 })
-                    }
+                    val width = ((phone - 64) * d).toInt()
+                    assertEquals(stripFit(width, 16), stripFit(width, 16, most = null))
                 }
+                val wide = (600 * d).toInt()
+                val seats = stripFit(wide, 16, most = null)
+                assertEquals(2, seats.lines)
+                assertEquals(wide, seats.start(7) + seats.side)
             }
         }
 
-    @Test fun one_more_app_never_makes_the_icons_bigger_and_never_clips() =
+    @Test fun a_wide_card_has_one_line_when_all_fit_at_full_size() =
         densities.forEach { d ->
             with(Density(d)) {
-                listOf(320, 360, 411, 600).forEach { phone ->
-                    val fits = (1..20).map { stripFit(width(phone), it) }
-                    fits.zipWithNext { few, more -> assertTrue(more.side <= few.side) }
-                    fits.forEachIndexed { i, fit -> assertTrue(fit.side > 0 && fit.end(i + 1) <= width(phone)) }
-                }
-            }
-        }
-
-    @Test fun right_to_left_is_the_same_strip_from_the_other_edge() =
-        with(Density(2.625f)) {
-            listOf(3, 16).forEach { count ->
-                val width = width(411)
-                val fit = stripFit(width, count)
-                val sizes = IntArray(count) { fit.side }
-                val left = IntArray(count)
-                val right = IntArray(count)
-                with(fit) {
-                    arrange(width, sizes, LayoutDirection.Ltr, left)
-                    arrange(width, sizes, LayoutDirection.Rtl, right)
-                }
-                assertEquals(left.map { width - it - fit.side }, right.toList())
+                val most = AppIconSize.Strip.roundToPx()
+                val width = most * 12 + SeatGap.roundToPx() * 11
+                val twelve = stripFit(width, 12)
+                val sixteen = stripFit(width, 16)
+                assertEquals(1, twelve.lines)
+                assertEquals(width, twelve.start(11) + twelve.side)
+                assertEquals(2, sixteen.lines)
+                assertEquals(0, sixteen.start(8))
+                assertEquals(most, sixteen.side)
             }
         }
 }

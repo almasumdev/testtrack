@@ -69,7 +69,8 @@ internal fun VolunteerJoinSheet(
         SheetLeaves(leaving)
         Column(Modifier.fillMaxWidth()) {
             if (apps > 0) {
-                SpotIcons(spot.icons)
+                // A line ends where the button under it does.
+                SpotIcons(spot.icons, most = null)
                 Spacer(Modifier.height(14.dp))
             }
             Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
