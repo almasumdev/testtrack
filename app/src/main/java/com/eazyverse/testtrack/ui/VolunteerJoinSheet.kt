@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -31,6 +32,7 @@ import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.VolunteerSetupViewModel
 import com.eazyverse.testtrack.viewmodel.VolunteerSpot
 import com.eazyverse.testtrack.viewmodel.VolunteerViewModel
+import mkit.ui.LocalSheetClose
 import java.time.Instant
 
 /*
@@ -47,6 +49,8 @@ internal fun VolunteerJoinSheet(
     busy: Boolean,
     onJoin: (close: () -> Unit) -> Unit,
     onDismiss: () -> Unit,
+    /** The spot can't be had: the sheet slides away by itself. */
+    leaving: Boolean = false,
     now: Instant = Instant.now(),
 ) {
     val t = Tt.colors
@@ -62,6 +66,7 @@ internal fun VolunteerJoinSheet(
             }
         },
     ) {
+        SheetLeaves(leaving)
         Column(Modifier.fillMaxWidth()) {
             if (apps > 0) {
                 SpotIcons(spot.icons)
@@ -114,6 +119,13 @@ private fun firstNightLine(
         FirstNight.Tomorrow, null -> strong(R.string.lobby_join_first_night, spot.firstNight)
     }
 
+/** Inside a sheet: slides it away as soon as [leaving] is true, as a tap outside would. */
+@Composable
+internal fun SheetLeaves(leaving: Boolean) {
+    val close = LocalSheetClose.current
+    LaunchedEffect(leaving) { if (leaving) close {} }
+}
+
 /** One line of a sheet's deal: its icon inline and its sentence, the icon in [ink] for a warning. */
 @Composable
 internal fun SheetLine(
@@ -146,7 +158,9 @@ internal fun VolunteerJoinHost(
     onOpenSetup: (String) -> Unit,
 ) {
     val context = LocalContext.current
-    setups.refusal?.let {
+    val spot = volunteers.picked
+    // The reason comes up once the sheet it answers has slid away, never over it.
+    setups.refusal?.takeIf { spot == null }?.let {
         CantStartSheet(
             it,
             onOpenSetup,
@@ -155,7 +169,7 @@ internal fun VolunteerJoinHost(
             onDismiss = setups::closeRefusal,
         )
     }
-    val spot = volunteers.picked ?: return
+    if (spot == null) return
     if (spot.bySetup) {
         val membership = rememberMembership()
         VolunteerDealSheet(
@@ -169,6 +183,7 @@ internal fun VolunteerJoinHost(
                 }
             },
             onDismiss = { volunteers.pick(null) },
+            leaving = volunteers.pickGone || setups.refusal != null,
         )
         return
     }
@@ -182,5 +197,6 @@ internal fun VolunteerJoinHost(
             }
         },
         onDismiss = { volunteers.pick(null) },
+        leaving = volunteers.pickGone,
     )
 }

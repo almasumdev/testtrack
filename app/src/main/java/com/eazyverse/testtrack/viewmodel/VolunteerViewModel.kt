@@ -231,6 +231,10 @@ class VolunteerViewModel(
     var picked by mutableStateOf<VolunteerSpot?>(null)
         private set
 
+    /** The open sheet's crew can't be had any more: the sheet slides away, and [pick] with null follows. */
+    var pickGone by mutableStateOf(false)
+        private set
+
     var joining by mutableStateOf(false)
         private set
 
@@ -262,7 +266,7 @@ class VolunteerViewModel(
                     setup = got.setup?.toOpenSetup()
                     waitUntil = if (got.blockedCode == "wait") phoneTime(got.waitUntil) else null
                     failed = false
-                    picked = keptPick(picked, fresh, joiningFor)
+                    if (picked != null && keptPick(picked, fresh, joiningFor) == null) pickGone = true
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
@@ -275,6 +279,7 @@ class VolunteerViewModel(
 
     fun pick(spot: VolunteerSpot?) {
         picked = spot
+        pickGone = false
     }
 
     /** Take a spot in [spot]'s crew from this phone; [onDone] gets the crew's id once it is the reader's. */
@@ -309,7 +314,7 @@ class VolunteerViewModel(
                 }
                 // The crew can't be joined: close its sheet, so the reason is read over the new list.
                 // A late answer leaves another crew's sheet alone.
-                if (e.endsJoin && picked?.crewId == spot.crewId) picked = null
+                if (e.endsJoin && picked?.crewId == spot.crewId) pickGone = true
                 load()
             } catch (_: Exception) {
                 Snacks.offline { join(app, spot, onDone) }

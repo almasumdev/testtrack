@@ -369,8 +369,6 @@
     <string name="srv_push_signin_undone_title">Đã đổi lại tài khoản Google cũ</string>
     <string name="srv_push_signin_undone_body">Máy này đã bị đăng xuất. Hãy đăng nhập bằng tài khoản trước đó.</string>
     <string name="srv_push_staff_signin_title">Tài khoản Google của một admin TestTrack đã đổi</string>
-    <string name="srv_push_staff_signin_body">%1$s đã đổi tài khoản Google dùng để đăng nhập.</string>
-    <string name="srv_push_staff_signin_undone_body">%1$s đã đổi lại tài khoản Google cũ.</string>
 
     <plurals name="srv_push_setup_app_added_title">
         <item quantity="other">%2$s vừa thêm %1$d app</item>

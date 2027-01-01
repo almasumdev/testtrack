@@ -405,8 +405,6 @@
     <string name="srv_push_signin_undone_title">Eski Google hesabına dönüldü</string>
     <string name="srv_push_signin_undone_body">Bu telefonda oturumun kapandı. Önceki hesabınla giriş yap.</string>
     <string name="srv_push_staff_signin_title">TestTrack yönetiminden birinin Google hesabı değişti</string>
-    <string name="srv_push_staff_signin_body">%1$s, giriş yaptığı Google hesabını değiştirdi.</string>
-    <string name="srv_push_staff_signin_undone_body">%1$s, eski Google hesabına döndü.</string>
 
     <plurals name="srv_push_setup_app_added_title">
         <item quantity="one">%2$s ekibine %1$d uygulama eklendi</item>

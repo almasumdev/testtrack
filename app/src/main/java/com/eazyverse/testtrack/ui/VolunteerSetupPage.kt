@@ -152,16 +152,17 @@ fun VolunteerSetupPage(
     val app =
         view
             ?.setup
-            ?.takeIf { it.open }
             ?.apps
             ?.firstOrNull { it.seatId == reporting }
     if (app != null) {
         SetupReportSheet(
             app.name,
-            last = view.setup.reportsLeft <= 0,
+            // Said before Send: the answer to it changes nothing in the sheet on its way out.
+            last = view.setup.reportsLeft <= 0 && (!app.reported || !view.setup.open),
             busy = vm.reporting,
             onSend = { reason, note, close -> vm.report(context, app, reason, note, close) },
             onDismiss = { reporting = null },
+            leaving = !view.setup.open,
         )
     }
     if (givingBack && setup != null && setup.open) {

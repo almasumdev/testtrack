@@ -369,8 +369,6 @@
     <string name="srv_push_signin_undone_title">Googleアカウントが元に戻りました</string>
     <string name="srv_push_signin_undone_body">この端末からログアウトしました。以前のアカウントでログインしてください。</string>
     <string name="srv_push_staff_signin_title">運営メンバーのGoogleアカウントが変更されました</string>
-    <string name="srv_push_staff_signin_body">%1$sさんがログインに使うGoogleアカウントを変更しました。</string>
-    <string name="srv_push_staff_signin_undone_body">%1$sさんがGoogleアカウントを元に戻しました。</string>
 
     <plurals name="srv_push_setup_app_added_title">
         <item quantity="other">%2$sにアプリが%1$d個追加されました</item>

@@ -424,8 +424,6 @@
     <string name="srv_push_signin_undone_title">Sua conta do Google antiga voltou</string>
     <string name="srv_push_signin_undone_body">Este celular saiu da conta. Entre com a sua conta anterior.</string>
     <string name="srv_push_staff_signin_title">Mudou a conta do Google de um moderador</string>
-    <string name="srv_push_staff_signin_body">%1$s trocou a conta do Google que usa para entrar.</string>
-    <string name="srv_push_staff_signin_undone_body">%1$s voltou para a conta do Google antiga.</string>
     <plurals name="srv_push_setup_app_added_title">
         <item quantity="one">%1$d app foi adicionado à %2$s</item>
         <item quantity="many">%1$d apps foram adicionados à %2$s</item>

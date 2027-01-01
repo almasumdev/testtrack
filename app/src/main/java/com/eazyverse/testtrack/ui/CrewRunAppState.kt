@@ -100,6 +100,15 @@ internal fun crewRunAppState(
                     }
                 },
             )
+        // It would not install on an earlier night either, and a report lets off one night only.
+        !installed && app.reportedEarlier && canReport ->
+            CrewRunAppState(
+                tr(R.string.run_tile_reported_before),
+                Lucide.Download,
+                does = RunAction.INSTALL,
+                run = { actions.onInstall(seat) },
+                explanation = tr(R.string.run_tile_reported_before_why),
+            )
         !installed || notPlay ->
             CrewRunAppState(
                 tr(if (notPlay) R.string.run_tile_play_required else R.string.run_tile_not_installed),

@@ -284,6 +284,8 @@ data class CrewApp(
     val done: Boolean = false,
     /** Reported by this account as not installing, so it is excused rather than owed. */
     val reported: Boolean = false,
+    /** Reported on an earlier night by this volunteer, and not tonight: it is owed again. */
+    val reportedEarlier: Boolean = false,
     /** Opened tonight, but its picture is not on the server yet, so it has not counted. */
     val pictureDue: Boolean = false,
     /** This account's own night in the app's crew: the night its picture is kept and sent for. */

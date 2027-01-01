@@ -7,6 +7,7 @@
     <string name="run_action_write">Написать</string>
     <string name="run_action_add_screenshot">Скриншот</string>
     <string name="run_action_report">Пожаловаться</string>
+    <string name="run_action_report_again">Пожаловаться снова</string>
 
     <!-- The app was taken out of the run. -->
     <string name="run_tile_left">Выбыло из круга</string>
@@ -17,6 +18,8 @@
     <string name="run_tile_reported_tonight">Жалоба на сегодня</string>
     <string name="run_tile_play_required">Нужна копия из Play</string>
     <string name="run_tile_not_installed">Не установлено</string>
+    <string name="run_tile_reported_before">Не установлено, жалоба уже была</string>
+    <string name="run_tile_reported_before_why">Жалоба действует один день. Если приложение всё ещё не устанавливается, пожалуйтесь снова.</string>
     <string name="run_tile_outside_play">Эта копия установлена не из Google Play. Установите версию из Play, чтобы тесты засчитывались.</string>
     <string name="run_tile_update_required">Нужно обновление</string>
     <string name="run_tile_update_available">Есть обновление</string>

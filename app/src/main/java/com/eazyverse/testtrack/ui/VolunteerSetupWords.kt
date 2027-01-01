@@ -55,7 +55,8 @@ internal fun setupLine(
     now: Instant,
     hour24: Boolean,
 ): SetupLine {
-    val toGo = trn(R.plurals.vset_to_go, view.toGo)
+    // Every app can be in while a testers group is still to join: one the crew needs since a new app came.
+    val toGo = if (view.toGo == 0) tr(R.string.vset_line_group) else trn(R.plurals.vset_to_go, view.toGo)
     return when (view.note) {
         SetupNote.OTHER_PHONE -> SetupLine(tr(R.string.vset_other_phone), Lucide.Smartphone, warn = true)
         SetupNote.OFFLINE -> SetupLine(tr(R.string.vset_offline), Lucide.WifiOff, warn = true)

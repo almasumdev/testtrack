@@ -7,6 +7,7 @@
     <string name="run_action_write">كتابة</string>
     <string name="run_action_add_screenshot">إضافة لقطة</string>
     <string name="run_action_report">إبلاغ</string>
+    <string name="run_action_report_again">إبلاغ مجددًا</string>
 
     <!-- The status line on an app's tile. -->
     <string name="run_tile_left">خرج من الجولة</string>
@@ -17,6 +18,8 @@
     <string name="run_tile_reported_tonight">أبلغت عنه اليوم</string>
     <string name="run_tile_play_required">تلزم نسخة Play</string>
     <string name="run_tile_not_installed">غير مثبت</string>
+    <string name="run_tile_reported_before">غير مثبت، أبلغت عنه سابقًا</string>
+    <string name="run_tile_reported_before_why">البلاغ يسري ليوم واحد فقط. إذا ظل تثبيته غير ممكن، أبلغ عنه مجددًا.</string>
     <string name="run_tile_outside_play">ثُبتت هذه النسخة من خارج Google Play. ثبّت نسخة Google Play حتى يُحتسب اختبارك.</string>
     <string name="run_tile_update_required">التحديث مطلوب</string>
     <string name="run_tile_update_available">يتوفر تحديث</string>

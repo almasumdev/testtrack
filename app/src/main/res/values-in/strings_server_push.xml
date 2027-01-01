@@ -369,8 +369,6 @@
     <string name="srv_push_signin_undone_title">Kembali ke akun Google lama</string>
     <string name="srv_push_signin_undone_body">HP ini sudah logout. Login dengan akun kamu yang sebelumnya.</string>
     <string name="srv_push_staff_signin_title">Akun Google anggota tim TestTrack diganti</string>
-    <string name="srv_push_staff_signin_body">%1$s mengganti akun Google untuk login.</string>
-    <string name="srv_push_staff_signin_undone_body">%1$s kembali ke akun Google lamanya.</string>
     <plurals name="srv_push_setup_app_added_title">
         <item quantity="other">%1$d aplikasi ditambahkan ke %2$s</item>
     </plurals>

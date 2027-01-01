@@ -163,6 +163,8 @@ data class ApiSeat(
     val reports: Int = 0,
     /** This account reported it: tonight's report, or before the run any report (which excuses nothing). */
     val reported: Boolean = false,
+    /** For a volunteer: they reported it on an earlier night or while setting up, and not tonight. */
+    @SerialName("reported_earlier") val reportedEarlier: Boolean = false,
     /** For an app the Play check could not look at: members' answers so far, and this account's. */
     val yes: Int = 0,
     val no: Int = 0,

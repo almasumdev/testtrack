@@ -124,6 +124,7 @@ fun ApiSeat.toApp(
     // A report from this account excuses it from this app: something that will not install
     // is not something anybody can open.
     reported = reported,
+    reportedEarlier = reportedEarlier,
     pictureDue = pictureDue,
     day = day,
     versionCode = versionCode,

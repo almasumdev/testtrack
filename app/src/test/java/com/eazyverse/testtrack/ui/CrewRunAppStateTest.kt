@@ -84,6 +84,17 @@ class CrewRunAppStateTest {
         assertEquals("Install", state(app.copy(reported = true), missing).action)
     }
 
+    @Test fun an_app_reported_on_an_earlier_night_says_so_while_it_is_missing() {
+        val missing = CrewActions({}, {}, {}, {}, {}, {}, isInstalled = { false })
+        val before = app.copy(reportedEarlier = true)
+        val status = state(before, missing)
+        assertEquals("Not installed, reported before", status.text)
+        assertEquals("Install", status.action)
+        assertTrue(status.explanation!!.contains("report it again"))
+        assertEquals("Not installed", crewRunAppState(before, seat, CrewRunAppKind.REQUIRED, missing, canReport = false).text)
+        assertEquals("Open", state(before, CrewActions({}, {}, {}, {}, {}, {}, localVersion = { 1L })).action)
+    }
+
     @Test fun optional_apps_keep_open_when_feedback_is_late() {
         val status = crewRunAppState(app.copy(feedbackLate = true), seat, CrewRunAppKind.OPTIONAL, actions)
         assertEquals("Open", status.action)

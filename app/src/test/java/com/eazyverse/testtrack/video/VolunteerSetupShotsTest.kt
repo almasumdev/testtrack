@@ -24,12 +24,14 @@ import com.eazyverse.testtrack.domain.SetupView
 import com.eazyverse.testtrack.domain.Words
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.ui.CantStartSheet
+import com.eazyverse.testtrack.ui.CrewActions
 import com.eazyverse.testtrack.ui.CrewGuide
 import com.eazyverse.testtrack.ui.CrewJoinState
 import com.eazyverse.testtrack.ui.CrewListRow
 import com.eazyverse.testtrack.ui.CrewMembersBody
 import com.eazyverse.testtrack.ui.CrewOpenTab
 import com.eazyverse.testtrack.ui.CrewPhase
+import com.eazyverse.testtrack.ui.CrewRunAppTile
 import com.eazyverse.testtrack.ui.CrewRunPhase
 import com.eazyverse.testtrack.ui.CrewViewModel
 import com.eazyverse.testtrack.ui.GiveBackAsk
@@ -257,6 +259,21 @@ abstract class VolunteerSetupShots(
 
     @Test
     fun runPage() = shot("36-run-page-optional", main = true) { Inset { CrewRunPhase(Setup.optionalCrew, Apps.actions) } }
+
+    /** Night two: an app that would not install is asked for again, with the report one tap away. */
+    @Test
+    fun reportedBefore() =
+        shot("38-reported-before", main = true) {
+            val crew = Setup.optionalCrew
+            val missing = crew.optional[0].packageName
+            val actions = CrewActions({}, {}, {}, {}, {}, {}, isInstalled = { it != missing }, localVersion = { 1L })
+            Listed {
+                crew.optional.take(2).forEach { app ->
+                    val seat = crew.seats.first { it.id == app.id }
+                    CrewRunAppTile(app.copy(reportedEarlier = true), seat, actions, {}, volunteer = true, canReport = true)
+                }
+            }
+        }
 
     @Test
     fun testers() =

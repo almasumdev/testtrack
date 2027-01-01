@@ -549,8 +549,6 @@
     <string name="srv_push_signin_undone_title">تم التراجع عن تغيير حساب Google</string>
     <string name="srv_push_signin_undone_body">سُجّل خروجك من هذا الهاتف. سجّل الدخول بحسابك السابق.</string>
     <string name="srv_push_staff_signin_title">تغيّر حساب Google لعضو في فريق TestTrack</string>
-    <string name="srv_push_staff_signin_body">غيّر %1$s حساب Google المستخدم لتسجيل الدخول.</string>
-    <string name="srv_push_staff_signin_undone_body">تراجع %1$s عن تغيير حساب Google.</string>
 
     <plurals name="srv_push_setup_app_added_title">
         <item quantity="zero">لم يُضف أي تطبيق (%1$d) إلى %2$s</item>

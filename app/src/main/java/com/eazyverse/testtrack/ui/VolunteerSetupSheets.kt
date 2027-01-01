@@ -55,6 +55,8 @@ internal fun SetupReportSheet(
     busy: Boolean,
     onSend: (reason: String, note: String, close: () -> Unit) -> Unit,
     onDismiss: () -> Unit,
+    /** The setup is over: the sheet slides away by itself. */
+    leaving: Boolean = false,
 ) {
     var reason by rememberSaveable { mutableStateOf<String?>(null) }
     var note by rememberSaveable { mutableStateOf("") }
@@ -73,6 +75,7 @@ internal fun SetupReportSheet(
             }
         },
     ) {
+        SheetLeaves(leaving)
         Column(Modifier.fillMaxWidth()) {
             // Takes the focus a sheet gives its first place, so the note is not open for typing unasked.
             Column(Modifier.focusable().selectableGroup()) {

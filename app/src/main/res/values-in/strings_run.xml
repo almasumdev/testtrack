@@ -6,6 +6,7 @@
     <string name="run_action_write">Tulis</string>
     <string name="run_action_add_screenshot">Screenshot</string>
     <string name="run_action_report">Laporkan</string>
+    <string name="run_action_report_again">Laporkan lagi</string>
 
     <!-- The status line on an app's tile, beside its button. Keep the short ones under 30 characters. -->
     <string name="run_tile_left">Sudah keluar</string>
@@ -16,6 +17,8 @@
     <string name="run_tile_reported_tonight">Dilaporkan hari ini</string>
     <string name="run_tile_play_required">Wajib versi Play</string>
     <string name="run_tile_not_installed">Belum di-install</string>
+    <string name="run_tile_reported_before">Belum di-install, pernah dilaporkan</string>
+    <string name="run_tile_reported_before_why">Satu laporan berlaku untuk satu hari. Kalau masih tidak bisa di-install, laporkan lagi.</string>
     <string name="run_tile_outside_play">Aplikasi ini di-install dari luar Google Play. Install versi Play supaya test kamu dihitung.</string>
     <string name="run_tile_update_required">Wajib update</string>
     <string name="run_tile_update_available">Ada update</string>

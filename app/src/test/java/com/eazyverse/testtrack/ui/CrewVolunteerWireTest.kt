@@ -3,6 +3,7 @@ package com.eazyverse.testtrack.ui
 import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.net.ApiChatPerson
 import com.eazyverse.testtrack.net.ApiCrewPictures
+import com.eazyverse.testtrack.net.ApiSeat
 import com.eazyverse.testtrack.net.ApiVolunteerSpots
 import com.eazyverse.testtrack.net.CrewList
 import com.eazyverse.testtrack.net.CrewRecordList
@@ -77,6 +78,16 @@ class CrewVolunteerWireTest {
         assertEquals(1, read.owed)
         assertEquals(5, read.volunteer?.tixEarned)
         assertEquals(5, read.firstNight)
+    }
+
+    @Test
+    fun `an app reported on an earlier night is owed again and says so`() {
+        val read = volunteering(""","volunteer":{"id":"v1","state":"active","first_night":5}""")
+        assertFalse(read.apps.any { it.reportedEarlier })
+        val earlier = seat("b").dropLast(1) + ""","reported_earlier":true}"""
+        val app = json.decodeFromString<ApiSeat>(earlier).toApp()
+        assertTrue(app.reportedEarlier)
+        assertFalse(app.reported)
     }
 
     @Test

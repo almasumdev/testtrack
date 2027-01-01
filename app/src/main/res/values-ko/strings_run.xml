@@ -10,6 +10,7 @@
     <string name="run_action_write">작성</string>
     <string name="run_action_add_screenshot">스크린샷 추가</string>
     <string name="run_action_report">신고</string>
+    <string name="run_action_report_again">다시 신고</string>
 
     <!-- The status line on an app's tile. -->
     <string name="run_tile_left">제외된 앱</string>
@@ -20,6 +21,8 @@
     <string name="run_tile_reported_tonight">오늘 신고함</string>
     <string name="run_tile_play_required">Play 버전 필요</string>
     <string name="run_tile_not_installed">설치 안 됨</string>
+    <string name="run_tile_reported_before">설치 안 됨, 전에 신고함</string>
+    <string name="run_tile_reported_before_why">신고는 그날 하루만 적용돼요. 아직도 설치가 안 되면 다시 신고해 주세요.</string>
     <string name="run_tile_outside_play">Google Play가 아닌 곳에서 설치한 앱이에요. Play 버전을 설치해야 테스트가 인정돼요.</string>
     <string name="run_tile_update_required">업데이트 필수</string>
     <string name="run_tile_update_available">업데이트 있음</string>

@@ -7,6 +7,7 @@
     <string name="run_action_write">Escribir</string>
     <string name="run_action_add_screenshot">Subir captura</string>
     <string name="run_action_report">Reportar</string>
+    <string name="run_action_report_again">Reportar otra vez</string>
 
     <!-- Status line on a tile. -->
     <string name="run_tile_left">Salió de la ronda</string>
@@ -17,6 +18,8 @@
     <string name="run_tile_reported_tonight">Reportada por esta noche</string>
     <string name="run_tile_play_required">Falta la copia de Play</string>
     <string name="run_tile_not_installed">Sin instalar</string>
+    <string name="run_tile_reported_before">Sin instalar, ya la reportaste</string>
+    <string name="run_tile_reported_before_why">Un reporte vale por una noche. Si sigue sin instalarse, repórtala otra vez.</string>
     <string name="run_tile_outside_play">Esta copia se instaló fuera de Google Play. Instala la de Play para que tus pruebas cuenten.</string>
     <string name="run_tile_update_required">Hay que actualizar</string>
     <string name="run_tile_update_available">Actualización disponible</string>

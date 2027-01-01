@@ -424,8 +424,6 @@
     <string name="srv_push_signin_undone_title">Retour à votre ancien compte Google</string>
     <string name="srv_push_signin_undone_body">Ce téléphone est déconnecté. Connectez-vous avec votre compte précédent.</string>
     <string name="srv_push_staff_signin_title">Compte Google changé dans l\'équipe TestTrack</string>
-    <string name="srv_push_staff_signin_body">%1$s se connecte maintenant avec un autre compte Google.</string>
-    <string name="srv_push_staff_signin_undone_body">%1$s a repris son ancien compte Google.</string>
     <plurals name="srv_push_setup_app_added_title">
         <item quantity="one">%2$s : %1$d app ajoutée</item>
         <item quantity="many">%2$s : %1$d apps ajoutées</item>

@@ -59,6 +59,8 @@ internal fun VolunteerDealSheet(
     /** Handed the way to close the sheet, and what follows once it is gone. */
     onStart: (close: (() -> Unit) -> Unit) -> Unit,
     onDismiss: () -> Unit,
+    /** The spot can't be had: the sheet slides away by itself. */
+    leaving: Boolean = false,
     now: Instant = Instant.now(),
 ) {
     val apps = spot.apps ?: spot.icons.size
@@ -72,6 +74,7 @@ internal fun VolunteerDealSheet(
             Primary(tr(R.string.vset_start), busy = busy, mark = rememberVectorPainter(Lucide.HandHeart)) { onStart(close) }
         },
     ) {
+        SheetLeaves(leaving)
         Column(Modifier.fillMaxWidth()) {
             DealStats(trn(R.plurals.common_tix, CrewRules.VOLUNTEER_NIGHT_TIX), spot.tix, nights)
             Spacer(Modifier.height(14.dp))

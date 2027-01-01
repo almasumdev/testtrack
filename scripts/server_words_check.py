@@ -28,6 +28,7 @@ SKIPPED = {
     "case.settled": "admin panel only",
     "case.you_are_part": "admin panel only",
     "crew.excuse_*": "admin panel only",
+    "notice.*": "admin panel only",
     "review.reviewer_can_still_answer": "admin panel only",
     "seat.no_appeal_waiting": "admin panel only",
     "case.team_decides": "only an app too old to have these strings still votes",

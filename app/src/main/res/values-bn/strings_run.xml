@@ -8,6 +8,7 @@
     <string name="run_action_write">লিখুন</string>
     <string name="run_action_add_screenshot">স্ক্রিনশট দিন</string>
     <string name="run_action_report">রিপোর্ট</string>
+    <string name="run_action_report_again">আবার রিপোর্ট</string>
 
     <!-- The status line on an app's tile. -->
     <string name="run_tile_left">Run থেকে বাদ</string>
@@ -18,6 +19,8 @@
     <string name="run_tile_reported_tonight">আজ রাতের জন্য রিপোর্ট করা</string>
     <string name="run_tile_play_required">Play কপি লাগবে</string>
     <string name="run_tile_not_installed">ইনস্টল করা নেই</string>
+    <string name="run_tile_reported_before">ইনস্টল করা নেই, আগে রিপোর্ট করেছেন</string>
+    <string name="run_tile_reported_before_why">একটা রিপোর্ট এক রাতের জন্যই চলে। এখনও ইনস্টল না হলে আবার রিপোর্ট করুন।</string>
     <string name="run_tile_outside_play">এই কপিটা Google Play-এর বাইরে থেকে ইনস্টল করা। Play থেকে ইনস্টল করলে তবেই টেস্ট কাউন্ট হবে।</string>
     <string name="run_tile_update_required">আপডেট করতে হবে</string>
     <string name="run_tile_update_available">নতুন আপডেট আছে</string>

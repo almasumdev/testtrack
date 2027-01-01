@@ -424,8 +424,6 @@
     <string name="srv_push_signin_undone_title">Volviste a tu cuenta de Google anterior</string>
     <string name="srv_push_signin_undone_body">Se cerró la sesión en este teléfono. Inicia sesión con tu cuenta anterior.</string>
     <string name="srv_push_staff_signin_title">Cambió la cuenta de Google de alguien de TestTrack</string>
-    <string name="srv_push_staff_signin_body">%1$s cambió la cuenta de Google con la que inicia sesión.</string>
-    <string name="srv_push_staff_signin_undone_body">%1$s volvió a su cuenta de Google anterior.</string>
     <plurals name="srv_push_setup_app_added_title">
         <item quantity="one">Se agregó %1$d app a %2$s</item>
         <item quantity="many">Se agregaron %1$d apps a %2$s</item>

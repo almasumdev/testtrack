@@ -76,6 +76,14 @@ class VolunteerSetupTest {
         assertTrue(view.appsLocked)
     }
 
+    @Test fun aNewGroupWithEveryAppInIsJoinedFirst() {
+        val done = setup(app(1, installed = true), group = GroupCheck.MISSING)
+        val view = SetupView(done, mapOf("p1" to PhoneCopy.FROM_PLAY), answers = 1)
+        assertEquals(0, view.toGo)
+        assertEquals(SetupStep.JoinGroup, view.step)
+        assertEquals(SetupNote.TO_GO, view.note)
+    }
+
     @Test fun nextIsTheFirstAppAndACopyFromElsewhereIsRemoved() {
         assertEquals(SetupStep.Install(app(1)), SetupView(setup(app(1), app(2))).step)
         val side = SetupView(setup(app(1)), phone = mapOf("p1" to PhoneCopy.SIDELOADED))
