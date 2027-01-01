@@ -75,12 +75,12 @@ class LaunchTurnTest {
     }
 
     @Test
-    fun `a notice still shows after the restart and the group dialog, and after nothing else`() {
-        val facts = LaunchFacts(notice = true, volunteer = true)
-        assertEquals(LaunchItem.NOTICE, cardTurn(facts, LaunchItem.RESTART, false))
-        assertEquals(LaunchItem.NOTICE, cardTurn(facts, LaunchItem.NEW_GROUP, false))
-        assertNull(cardTurn(facts, LaunchItem.RATING, false))
-        assertNull(cardTurn(facts, LaunchItem.COMMUNITY, false))
+    fun `a notice shows whatever the open has had, over a volunteer or community card too`() {
+        val facts = LaunchFacts(notice = true, rating = true, volunteer = true, communityCard = true)
+        for (taken in LaunchItem.entries + null) {
+            assertEquals("$taken", LaunchItem.NOTICE, cardTurn(facts, taken, false))
+            assertEquals("$taken", LaunchItem.NOTICE, cardTurn(facts, taken, closed = true))
+        }
     }
 
     @Test
@@ -111,14 +111,6 @@ class LaunchTurnTest {
     }
 
     @Test
-    fun `a notice whose notification was tapped shows whatever the open has had`() {
-        val facts = LaunchFacts(notice = true, noticeAsked = true, volunteer = true)
-        assertEquals(LaunchItem.NOTICE, cardTurn(facts, LaunchItem.RATING, false))
-        assertEquals(LaunchItem.NOTICE, cardTurn(facts, LaunchItem.VOLUNTEER, closed = true))
-        assertNull(cardTurn(facts.copy(notice = false), LaunchItem.RATING, false))
-    }
-
-    @Test
     fun `the rating and the offer of notifications never share an open`() {
         assertFalse(dialogTurn(LaunchItem.OFFER, LaunchFacts(rating = true), null, false))
         assertFalse(dialogTurn(LaunchItem.OFFER, LaunchFacts(), LaunchItem.RATING, false))
@@ -127,21 +119,23 @@ class LaunchTurnTest {
     }
 
     @Test
-    fun `a card that is up stays, whatever has come since`() {
-        val facts = LaunchFacts(notice = true, rating = true, volunteer = true)
+    fun `a card that is up stays, whatever has come since but a notice`() {
+        val facts = LaunchFacts(rating = true, volunteer = true)
         assertEquals(LaunchItem.VOLUNTEER, cardTurn(facts, LaunchItem.VOLUNTEER, false))
         // Its place was taken meanwhile: gone, and nothing in its stead.
         assertNull(cardTurn(facts.copy(volunteer = false), LaunchItem.VOLUNTEER, false))
-        val community = LaunchFacts(notice = true, communityCard = true)
+        val community = LaunchFacts(rating = true, communityCard = true)
         assertEquals(LaunchItem.COMMUNITY_CARD, cardTurn(community, LaunchItem.COMMUNITY_CARD, false))
     }
 
     @Test
-    fun `closing a card leaves the place empty until the next open`() {
-        val facts = LaunchFacts(notice = true, rating = true, volunteer = true, communityCard = true)
-        assertNull(cardTurn(facts, LaunchItem.NOTICE, closed = true))
-        assertFalse(dialogTurn(LaunchItem.RATING, facts.copy(notice = false), LaunchItem.NOTICE, closed = true))
-        assertEquals(LaunchItem.NOTICE, cardTurn(facts, taken = null, closed = false))
+    fun `after a close no other card pops into the place until the next open`() {
+        val facts = LaunchFacts(rating = true, volunteer = true, communityCard = true)
+        for (taken in listOf(null, LaunchItem.NOTICE, LaunchItem.VOLUNTEER, LaunchItem.COMMUNITY_CARD)) {
+            assertNull("$taken", cardTurn(facts.copy(rating = false), taken, closed = true))
+        }
+        assertFalse(dialogTurn(LaunchItem.RATING, facts, LaunchItem.NOTICE, closed = true))
+        assertEquals(LaunchItem.VOLUNTEER, cardTurn(facts.copy(rating = false), taken = null, closed = false))
     }
 
     @Test

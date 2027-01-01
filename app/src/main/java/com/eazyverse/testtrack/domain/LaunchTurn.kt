@@ -1,8 +1,9 @@
 package com.eazyverse.testtrack.domain
 
 /*
- * What the app brings by itself when it is opened: a dialog or a card, one an open. Plain functions;
- * the view model brings the facts and keeps what this open has had.
+ * What the app brings by itself when it is opened: a dialog or a card, one an open. A notice from the
+ * team is the exception: it comes beside whatever this open has had. Plain functions; the view model
+ * brings the facts and keeps what this open has had.
  */
 
 /** Everything that may come by itself, the first in line first. */
@@ -49,9 +50,8 @@ data class LaunchFacts(
     val groupAnswer: GroupAnswer = GroupAnswer.SETTLED,
     /** By what the phone remembers, that dialog may well come once its answer is in. */
     val groupLikely: Boolean = false,
+    /** A notice may show now: not closed, and not held back for the next open by a card closed in this one. */
     val notice: Boolean = false,
-    /** Its notification was tapped: it shows whatever this open has had. */
-    val noticeAsked: Boolean = false,
     val rating: Boolean = false,
     /** The offer stood back for a card in the open before, so this one is kept for it. */
     val offer: Boolean = false,
@@ -63,12 +63,11 @@ data class LaunchFacts(
     val groupAhead: Boolean get() = newGroup || (groupAnswer == GroupAnswer.WAITING && groupLikely)
 }
 
-/** A notice still shows after one of these: a dialog that repeats would hide it for days otherwise. */
-private val BESIDE_NOTICE = setOf(null, LaunchItem.RESTART, LaunchItem.NEW_GROUP, LaunchItem.NOTICE)
-
 /**
- * The card for the top of the list, or null for none. [taken] is what this open has had already, and
- * [closed] says a card was closed in it, which leaves the place empty until the next open.
+ * The card for the top of the list, or null for none. A notice comes first, whatever this open has
+ * had: the card stands in the list under any dialog, and takes the place of a volunteer or community
+ * card already up. [taken] is what this open has had already, and [closed] says a card was closed in
+ * it: from then on only a notice fills the place, so no other card pops into it before the next open.
  */
 fun cardTurn(
     facts: LaunchFacts,
@@ -76,12 +75,11 @@ fun cardTurn(
     closed: Boolean,
 ): LaunchItem? =
     when {
-        facts.notice && facts.noticeAsked -> LaunchItem.NOTICE
+        facts.notice -> LaunchItem.NOTICE
         closed -> null
-        // One already up stays, whatever has come since.
+        // One already up stays, whatever has come since but a notice.
         taken == LaunchItem.VOLUNTEER -> taken.takeIf { facts.volunteer }
         taken == LaunchItem.COMMUNITY_CARD -> taken.takeIf { facts.communityCard }
-        facts.notice -> LaunchItem.NOTICE.takeIf { taken in BESIDE_NOTICE }
         taken != null -> null
         facts.forcedUpdate || facts.restart || facts.groupAhead -> null
         facts.rating || facts.offer || facts.community -> null

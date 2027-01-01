@@ -6,16 +6,22 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.lifecycle.SavedStateHandle
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.TopCardStore
+import com.eazyverse.testtrack.domain.CardPlace
 import com.eazyverse.testtrack.domain.CommunityMemory
 import com.eazyverse.testtrack.domain.LaunchFacts
 import com.eazyverse.testtrack.domain.LaunchItem
+import com.eazyverse.testtrack.domain.TopCard
 import com.eazyverse.testtrack.domain.TopCardMemory
+import com.eazyverse.testtrack.domain.VolunteerMemory
+import com.eazyverse.testtrack.net.ApiActions
 import com.eazyverse.testtrack.net.ApiNotice
+import com.eazyverse.testtrack.net.ApiVolunteerNeed
 import com.eazyverse.testtrack.net.KeptCards
 import com.eazyverse.testtrack.video.NoNetwork
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -102,6 +108,116 @@ class TopCardViewModelTest {
         cards.take(LaunchItem.NEW_GROUP)
         assertEquals(LaunchItem.VOLUNTEER, cards.taken)
         assertFalse(cards.mayOpen(LaunchItem.RATING, LaunchFacts(rating = true)))
+    }
+
+    private fun open(state: SavedStateHandle = SavedStateHandle()): TopCardViewModel {
+        signIn(ME)
+        return TopCardViewModel(app, state).apply { opened() }
+    }
+
+    /** What our server has now: these notices, the newest first, and a volunteer spot if [spot]. */
+    private fun TopCardViewModel.hear(
+        vararg notices: String,
+        spot: Boolean = true,
+    ) = learn(
+        ApiActions(
+            notices = notices.map { ApiNotice(id = it, title = "Title $it") },
+            volunteerNeed = ApiVolunteerNeed(crewId = "c1", name = "Crew", nights = 3, tixNight = 5, free = 1).takeIf { spot },
+        ),
+    )
+
+    private fun TopCardViewModel.now(place: CardPlace = CardPlace.CIRCLE): TopCard? = card(place, facts(LaunchFacts()))
+
+    private val TopCard?.noticeId: String? get() = (this as? TopCard.Notice)?.notice?.id
+
+    /** The card the list arrives at, which the view model is then told of. */
+    private fun TopCardViewModel.arrive(): TopCard? = now()?.also { shown(it) }
+
+    @Test
+    fun `a notice takes the volunteer card's place, and the volunteer memory stays clean`() {
+        val cards = open()
+        cards.hear()
+        assertTrue(cards.arrive() is TopCard.Volunteer)
+        cards.hear("n1")
+        assertEquals("n1", cards.arrive().noticeId)
+        assertEquals("n1", cards.now(CardPlace.CREW).noticeId)
+        assertEquals(VolunteerMemory(), store.memory(ME).volunteer)
+        cards.opened()
+        cards.hear()
+        assertTrue(cards.now() is TopCard.Volunteer)
+    }
+
+    @Test
+    fun `a notice takes the community card's place, and shows after the community dialog`() {
+        store.remember(ME, TopCardMemory(community = CommunityMemory(since = 1, asks = CommunityMemory.MOST_ASKS, askedAt = 5)))
+        val cards = open()
+        assertEquals(TopCard.Community, cards.arrive())
+        cards.hear("n1", spot = false)
+        assertEquals("n1", cards.arrive().noticeId)
+
+        cards.opened()
+        cards.close(checkNotNull(cards.arrive()))
+        cards.opened()
+        cards.askCommunity()
+        cards.hear("n2", "n1", spot = false)
+        assertEquals("n2", cards.now().noticeId)
+    }
+
+    @Test
+    fun `closing a notice hides it for good, holds the older ones and lets a new one in`() {
+        val cards = open()
+        cards.hear("n2", "n1")
+        cards.close(checkNotNull(cards.arrive()))
+        // Neither the older notice nor the volunteer card jumps into its place.
+        assertNull(cards.now())
+        cards.hear("n3", "n2", "n1")
+        assertEquals("n3", cards.arrive().noticeId)
+        cards.close(checkNotNull(cards.now()))
+        assertNull(cards.now())
+        cards.opened()
+        assertEquals("n1", cards.now().noticeId)
+        cards.close(checkNotNull(cards.now()))
+        cards.opened()
+        assertTrue(cards.now() is TopCard.Volunteer)
+    }
+
+    @Test
+    fun `a closed volunteer or community card does not hide a notice heard of later`() {
+        val cards = open()
+        cards.hear()
+        cards.close(checkNotNull(cards.arrive()))
+        assertNull(cards.now())
+        cards.hear("n1")
+        assertEquals("n1", cards.now().noticeId)
+
+        cards.opened()
+        cards.close(TopCard.Community)
+        // Known at this close: it waits.
+        assertNull(cards.now())
+        cards.hear("n2", "n1")
+        assertEquals("n2", cards.now().noticeId)
+    }
+
+    @Test
+    fun `a restored process gives the same answer`() {
+        val state = SavedStateHandle()
+        val cards = open(state)
+        cards.hear("n2", "n1")
+        cards.close(checkNotNull(cards.arrive()))
+        val restored = TopCardViewModel(app, state)
+        assertNull(restored.now())
+        restored.hear("n3", "n2", "n1")
+        assertEquals("n3", restored.now().noticeId)
+    }
+
+    @Test
+    fun `a tapped notification brings a waiting notice, which then stays`() {
+        val cards = open()
+        cards.hear("n2", "n1")
+        cards.close(checkNotNull(cards.arrive()))
+        cards.expectNotice()
+        assertEquals("n1", cards.arrive().noticeId)
+        assertEquals("n1", cards.now().noticeId)
     }
 
     private companion object {

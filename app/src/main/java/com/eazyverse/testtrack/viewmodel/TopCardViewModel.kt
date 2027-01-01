@@ -41,6 +41,8 @@ import java.time.Instant
 /**
  * The one card at the top of the lists and the community dialog: what there is to show, what this
  * account has closed, and what this app open has had already. The order is in `domain/LaunchTurn.kt`.
+ * A notice closed once never comes back. Closing a card makes the notices known at that moment wait
+ * for the next open, and one first heard of afterwards comes in this one.
  *
  * One per activity, which tells it of every new open ([opened]). The facts come with the bottom
  * bar's counts ([learn]), and the last ones are kept on the phone.
@@ -77,12 +79,22 @@ class TopCardViewModel(
 
     private var closedState by mutableStateOf(saved.get<Boolean>(CLOSED) == true)
 
-    /** A card was closed in this open: its place stays empty until the next one. */
+    /** A card was closed in this open: from then on only a notice not known at the time fills its place. */
     var closed: Boolean
         get() = closedState
         private set(value) {
             closedState = value
             saved[CLOSED] = value
+        }
+
+    private var waitingState by mutableStateOf(saved.get<ArrayList<String>>(WAITING).orEmpty().toSet())
+
+    /** The notices known when a card was closed in this open: they wait for the next one. */
+    private var waiting: Set<String>
+        get() = waitingState
+        set(value) {
+            waitingState = value
+            saved[WAITING] = ArrayList(value)
         }
 
     private var dialogState by mutableStateOf(saved.get<Boolean>(DIALOG) == true)
@@ -166,12 +178,13 @@ class TopCardViewModel(
         taken = if (communityOpen) LaunchItem.COMMUNITY else null
         popUp = taken
         closed = false
+        waiting = emptySet()
         noticeAwaited = false
         offerHeld = memory.offerWaits
         if (offerHeld) remember(memory.copy(offerWaits = false))
     }
 
-    /** The notification of a notice was tapped: its card comes whatever this open has had, and as soon as it is known. */
+    /** The notification of a notice was tapped: its card comes as soon as it is known, even one that was waiting. */
     fun expectNotice() {
         noticeAwaited = true
     }
@@ -191,7 +204,12 @@ class TopCardViewModel(
     // ------------------------------------------------------------ what there is
 
     private val notice: TeamNotice?
-        get() = if (mine) kept.notices.mapNotNull { it.toNotice() }.toShow(memory.closedNotices, Instant.now()) else null
+        get() {
+            if (!mine) return null
+            // A tapped notification asks for it by hand, so nothing waits then.
+            val held = if (noticeAwaited) emptySet() else waiting
+            return kept.notices.mapNotNull { it.toNotice() }.toShow(memory.closedNotices + held, Instant.now())
+        }
 
     /** A running crew that needs a volunteer now, whatever was closed: for the rows where tix are short. */
     val openNeed: VolunteerNeed?
@@ -205,7 +223,6 @@ class TopCardViewModel(
         val early = openedAt?.let { SystemClock.elapsedRealtime() - it < LAUNCH_MS } == true
         return outside.copy(
             notice = notice != null,
-            noticeAsked = noticeAwaited,
             rating = ratingDue,
             offer = offerHeld,
             community = mine && early && memory.community.dialogDue(System.currentTimeMillis()),
@@ -234,8 +251,8 @@ class TopCardViewModel(
     // ------------------------------------------------------------ what was brought
 
     /**
-     * [item] is on the screen: this open has had its one. A notice may follow the two dialogs before
-     * it, and the group dialog a card.
+     * [item] is on the screen: this open has had its one. A notice may follow anything, and the group
+     * dialog a card.
      */
     fun take(item: LaunchItem) {
         if (popUp == null && !item.isCard) popUp = item
@@ -246,8 +263,8 @@ class TopCardViewModel(
         when (card) {
             is TopCard.Notice -> {
                 take(LaunchItem.NOTICE)
-                // Asked for by a tap: it is up again after a card closed earlier in this open.
-                if (noticeAwaited) closed = false
+                // One that was waiting and came by a tap stays up.
+                if (card.notice.id in waiting) waiting = waiting - card.notice.id
                 noticeAwaited = false
             }
             is TopCard.Volunteer -> take(LaunchItem.VOLUNTEER)
@@ -261,6 +278,8 @@ class TopCardViewModel(
     /** The X. */
     fun close(card: TopCard) {
         closed = true
+        // No notice already known jumps into the closed card's place.
+        waiting = waiting + kept.notices.map { it.id }
         when (card) {
             is TopCard.Notice -> {
                 remember(memory.closeNotice(card.notice.id))
@@ -336,6 +355,7 @@ class TopCardViewModel(
         const val TAKEN = "launch_taken"
         const val POP_UP = "launch_pop_up"
         const val CLOSED = "launch_closed"
+        const val WAITING = "launch_waiting"
         const val DIALOG = "launch_community"
 
         /** The community dialog belongs to the start of an open, never to the middle of something. */

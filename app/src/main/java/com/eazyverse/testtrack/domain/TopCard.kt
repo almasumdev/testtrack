@@ -64,7 +64,10 @@ fun noticeTarget(target: String): NoticeTarget? {
 /** The button the notice shows on [place]: none that opens the tab it is on. */
 fun TeamNotice.buttonOn(place: CardPlace): NoticeButton? = button?.takeIf { it.target != NoticeTarget.Page(place) }
 
-/** The newest notice to show: not closed here, and not past its end [now]. */
+/**
+ * The newest notice to show: not past its end [now], and not in [closed], which is what was closed
+ * here and what waits for the next open.
+ */
 fun List<TeamNotice>.toShow(
     closed: Collection<String>,
     now: Instant,
