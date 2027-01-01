@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -37,6 +38,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.HandHeart
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Megaphone
 import com.composables.icons.lucide.MessagesSquare
@@ -48,8 +50,10 @@ import com.eazyverse.testtrack.domain.NoticeTarget
 import com.eazyverse.testtrack.domain.TeamNotice
 import com.eazyverse.testtrack.domain.TopCard
 import com.eazyverse.testtrack.domain.VolunteerNeed
+import com.eazyverse.testtrack.domain.Words
 import com.eazyverse.testtrack.domain.buttonOn
 import com.eazyverse.testtrack.domain.crewShown
+import com.eazyverse.testtrack.domain.grouped
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
@@ -64,14 +68,10 @@ import mkit.ui.TapBox
  * first frame. The pills take their 48dp of touch from the empty room around them.
  */
 
-private val EarnTitle = tileStyle(18f, 22f, FontWeight.Bold)
-private val EarnLine = tileStyle(14f, 18f, FontWeight.SemiBold)
+private val NeedLine = tileStyle(12.5f, 15f, FontWeight.Normal)
 private val CardTitle = tileStyle(16f, 21f, FontWeight.SemiBold)
 private val FromLine = TextStyles.SettingLine
 private val NoticeText = TextStyles.DialogBody
-
-/** From this text size on, the robot is small beside the title and the rest goes under them. */
-private const val BIG_TEXT = 1.25f
 
 /** The lines of a notice shown before "Show more". */
 private const val NOTICE_LINES = 4
@@ -116,16 +116,49 @@ private fun CloseX(
     Icon(Lucide.X, null, Modifier.size(18.dp), tint = Tt.colors.text4)
 }
 
-/** The one line under the title: the crew, how many it needs where that is more than one, and the nights left. */
+/** The one line under the title: how many spots, where that is more than one, and the nights left. */
 private fun needLine(need: VolunteerNeed): String {
-    val crew = crewShown(need.crew)
-    return if (need.free > 1) {
-        trn(R.plurals.card_volunteer_line_places, need.nights, crew, need.nights, need.free)
-    } else {
-        trn(R.plurals.card_volunteer_line, need.nights, crew, need.nights)
+    val nights = trn(R.plurals.run_summary_nights_left, need.nights)
+    if (need.free <= 1) return nights
+    // It opens a line everywhere else, so some languages start it with a capital.
+    val after = nights.replaceFirstChar { it.lowercase(Words.locale) }
+    return tr(R.string.lobby_join_subtitle, trn(R.plurals.lobby_vol_spots, need.free), after)
+}
+
+/** How many of the volunteer card's words stand beside its tile; the rest go under it at full width. */
+private enum class Beside { TITLE_AND_LINE, TITLE, NOTHING }
+
+/** What fits beside a [tile] in a room [width] px wide without standing taller than it. */
+@Composable
+private fun wordsBeside(
+    title: String,
+    line: String,
+    width: Int,
+    tile: Dp,
+): Beside {
+    val measurer = rememberTextMeasurer()
+
+    fun tall(
+        text: String,
+        style: TextStyle,
+    ) = measurer
+        .measure(text, style.copy(lineHeight = style.lineOf(text)), constraints = Constraints(maxWidth = width.coerceAtLeast(1)))
+        .size.height
+    return with(LocalDensity.current) {
+        val most = tile.roundToPx()
+        val head = tall(title, AppTileName)
+        when {
+            head + LineGap.roundToPx() + tall(line, NeedLine) <= most -> Beside.TITLE_AND_LINE
+            head <= most -> Beside.TITLE
+            else -> Beside.NOTHING
+        }
     }
 }
 
+/**
+ * A free volunteer spot, as a ticket like the requests under it. The whole ticket opens the crew, so
+ * its pill is only a look; the X lies over it, beside the stub.
+ */
 @Composable
 private fun VolunteerCard(
     need: VolunteerNeed,
@@ -133,39 +166,46 @@ private fun VolunteerCard(
     onClose: () -> Unit,
 ) {
     val t = Tt.colors
-    val title = tr(R.string.card_volunteer_title, need.nightTix)
-    val see: @Composable () -> Unit = {
-        RowPill(tr(R.string.card_volunteer_see), PillKind.SOLID, touchTarget = false, onClick = onSee)
-    }
-    Box(Modifier.fillMaxWidth().tileFrame(fill = t.leafAccentSoft, line = t.glassBorder)) {
-        if (LocalDensity.current.fontScale >= BIG_TEXT) {
-            Column(Modifier.padding(14.dp)) {
+    val title = tr(R.string.lobby_join_title, crewShown(need.crew))
+    val line = needLine(need)
+    val tile = rowIconSize(40.dp)
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val taken = listOf(TICKET_STUB, TicketPad, TicketPad, tile, TileGap, TitleEnd)
+        val room = with(LocalDensity.current) { constraints.maxWidth - taken.sumOf { it.roundToPx() } }
+        val beside = wordsBeside(title, line, room, tile)
+        WholeTicket(
+            Modifier,
+            onSee,
+            stub = {
+                TicketStubFigure(
+                    grouped(need.nightTix),
+                    trn(R.plurals.lobby_vol_card_pay, need.nightTix),
+                    word = tr(R.string.vset_a_night),
+                )
+            },
+            fill = t.glass,
+            line = t.glassBorder,
+            role = Role.Button,
+        ) {
+            Column(Modifier.weight(1f).padding(TicketPad)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    TicketRobot(need.nightTix, 64.dp)
-                    Spacer(Modifier.width(12.dp))
-                    Text(title, Modifier.weight(1f).padding(end = TitleEnd), style = EarnTitle, color = t.text)
-                }
-                Spacer(Modifier.height(10.dp))
-                Text(needLine(need), style = EarnLine, color = t.text2)
-                Spacer(Modifier.height(8.dp))
-                see()
-            }
-        } else {
-            BoxWithConstraints(Modifier.fillMaxWidth().padding(14.dp)) {
-                val wraps = widthOf(title, EarnTitle) > maxWidth - RobotWidth - 14.dp - TitleEnd
-                Row(verticalAlignment = if (wraps) Alignment.Top else Alignment.CenterVertically) {
-                    TicketRobot(need.nightTix, RobotWidth)
-                    Spacer(Modifier.width(14.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(title, Modifier.padding(end = TitleEnd), style = EarnTitle, color = t.text)
-                        Text(needLine(need), style = EarnLine, color = t.text2)
-                        Spacer(Modifier.height(8.dp))
-                        see()
+                    IconTile(Lucide.HandHeart, tile, glyph = tile / 2)
+                    if (beside != Beside.NOTHING) {
+                        Column(Modifier.weight(1f).padding(start = TileGap, end = TitleEnd)) {
+                            Text(title, style = AppTileName, color = t.text)
+                            if (beside == Beside.TITLE_AND_LINE) {
+                                Text(line, Modifier.padding(top = LineGap), style = NeedLine, color = t.text3)
+                            }
+                        }
                     }
                 }
+                if (beside == Beside.NOTHING) Text(title, Modifier.padding(top = UnderTile), style = AppTileName, color = t.text)
+                if (beside != Beside.TITLE_AND_LINE) Text(line, Modifier.padding(top = UnderTile), style = NeedLine, color = t.text3)
+                Spacer(Modifier.height(10.dp))
+                RowPill(tr(R.string.card_volunteer_see), PillKind.SOLID, touchTarget = false, onClick = null)
             }
         }
-        CloseX(onClose, Modifier.align(Alignment.TopEnd))
+        CloseX(onClose, Modifier.align(Alignment.TopEnd).padding(end = TICKET_STUB))
     }
 }
 
@@ -294,10 +334,14 @@ private val MoreWords = tileStyle(13.5f, 19f, FontWeight.Bold)
 private val MorePad = 10.dp
 private val NoticeEnd = 14.dp
 
-private val RobotWidth = 96.dp
+/** The volunteer ticket's padding, and what stands between its tile and its words, beside it or under it. */
+private val TicketPad = 12.dp
+private val TileGap = 12.dp
+private val LineGap = 2.dp
+private val UnderTile = 6.dp
 
-/** The room the X takes beside a title, past the card's own padding. */
-private val TitleEnd = 26.dp
+/** The room the X takes beside the ticket's title, past the ticket's own padding. */
+private val TitleEnd = 36.dp
 
 /** From the card's edge to the words: the padding, the tile and the gap. */
 private val TileSide = 62.dp

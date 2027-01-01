@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
@@ -137,6 +138,24 @@ internal fun TicketFrame(
         }
         return
     }
+    WholeTicket(modifier, onClick, stub, line = line) { TicketFace(leading, text) }
+}
+
+/**
+ * A whole ticket's outline, ground and tap, with all of its [body] left to the caller, such as the
+ * volunteer card, whose button stands under its words. The body takes the row's weight. Its height
+ * is asked for before it is laid out, so nothing in it may wait for its width to decide what it is.
+ */
+@Composable
+internal fun WholeTicket(
+    modifier: Modifier,
+    onClick: (() -> Unit)?,
+    stub: @Composable () -> Unit,
+    fill: Color = Tt.colors.bg,
+    line: Color = Tt.colors.cardLine,
+    role: Role? = null,
+    body: @Composable RowScope.() -> Unit,
+) {
     val shape = remember { TicketShape() }
     Row(
         modifier
@@ -144,11 +163,11 @@ internal fun TicketFrame(
             .heightIn(min = 76.dp)
             .height(IntrinsicSize.Min)
             .clip(shape)
-            .background(t.bg)
+            .background(fill)
             .border(1.dp, line, shape)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
+            .then(if (onClick != null) Modifier.clickable(role = role, onClick = onClick) else Modifier),
     ) {
-        TicketFace(leading, text)
+        body()
         stub()
     }
 }

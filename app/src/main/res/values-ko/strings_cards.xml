@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="card_volunteer_title">하루에 %1$d tix 받기</string>
-    <plurals name="card_volunteer_line">
-        <item quantity="other">%1$s, %2$d일 남음</item>
-    </plurals>
-    <plurals name="card_volunteer_line_places">
-        <item quantity="other">%1$s에서 %3$d명 모집 중, %2$d일 남음</item>
-    </plurals>
     <string name="card_volunteer_see">크루 보기</string>
     <string name="card_volunteer_row">도우미로 tix 받기</string>
     <string name="card_volunteer_row_note">크루의 앱을 열고 하루에 %1$d tix 받기</string>

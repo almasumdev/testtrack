@@ -69,9 +69,9 @@ internal object AppIconSize {
 /** The most a row's icon grows with the text, so the words beside it keep their room. */
 private const val ICON_GROWTH = 1.3f
 
-/** [AppIconSize.Row], grown with the text beside it up to 1.3 times, so the words stay no taller than it. */
+/** [size], a row's app icon unless given, grown with the text beside it up to 1.3 times, so the words stay no taller than it. */
 @Composable
-internal fun rowIconSize(): Dp = AppIconSize.Row * LocalDensity.current.fontScale.coerceIn(1f, ICON_GROWTH)
+internal fun rowIconSize(size: Dp = AppIconSize.Row): Dp = size * LocalDensity.current.fontScale.coerceIn(1f, ICON_GROWTH)
 
 /**
  * The app's icon: the one on this phone, else Play's, else its lettered tile. The phone's comes

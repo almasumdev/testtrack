@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="card_volunteer_title">Mỗi ngày kiếm %1$d tix</string>
-    <plurals name="card_volunteer_line">
-        <item quantity="other">%1$s, còn %2$d ngày</item>
-    </plurals>
-    <plurals name="card_volunteer_line_places">
-        <item quantity="other">%1$s cần %3$d người, còn %2$d ngày</item>
-    </plurals>
     <string name="card_volunteer_see">Xem nhóm</string>
     <string name="card_volunteer_row">Test giúp để kiếm tix</string>
     <string name="card_volunteer_row_note">Mở app của một nhóm, mỗi ngày %1$d tix</string>

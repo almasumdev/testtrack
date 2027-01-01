@@ -5,18 +5,6 @@
      opens a running crew's apps without an app of their own there. "tix" is the app's own credit and
      stays "tix". -->
 <resources>
-    <!-- Card title. %1$d is what one night pays. -->
-    <string name="card_volunteer_title">Earn %1$d tix a night</string>
-    <!-- Under it. %1$s is the crew's name, such as "Crew 19", %2$d the nights left to volunteer in. -->
-    <plurals name="card_volunteer_line">
-        <item quantity="one">%1$s, %2$d night left</item>
-        <item quantity="other">%1$s, %2$d nights left</item>
-    </plurals>
-    <!-- The same when the crew needs more than one volunteer: %3$d is how many. -->
-    <plurals name="card_volunteer_line_places">
-        <item quantity="one">%1$s needs %3$d, %2$d night left</item>
-        <item quantity="other">%1$s needs %3$d, %2$d nights left</item>
-    </plurals>
     <!-- Button: opens the list where the crew is. -->
     <string name="card_volunteer_see">See the crew</string>
 

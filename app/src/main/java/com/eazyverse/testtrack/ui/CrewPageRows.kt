@@ -86,7 +86,8 @@ internal fun RowPill(
     minHeight: Dp? = null,
     /** False while it cannot be tapped yet; it looks the same. */
     enabled: Boolean = true,
-    onClick: () -> Unit,
+    /** Null where the card around it takes the tap and the pill only shows what it does. */
+    onClick: (() -> Unit)?,
 ) {
     val (bg, fg) =
         when (kind) {
@@ -100,12 +101,12 @@ internal fun RowPill(
     // 34 to look at, 48 to touch, the way an icon button is built.
     Box(
         modifier
-            .then(if (touchTarget) Modifier.minimumInteractiveComponentSize() else Modifier)
+            .then(if (touchTarget && onClick != null) Modifier.minimumInteractiveComponentSize() else Modifier)
             .heightIn(min = minHeight ?: if (small) 32.dp else 34.dp)
             .clip(shape)
             .background(bg)
             .then(if (kind == PillKind.GHOST) Modifier.border(1.5.dp, Tt.colors.glassBorderStrong, shape) else Modifier)
-            .clickable(enabled = enabled && !busy, role = Role.Button, onClick = onClick)
+            .then(if (onClick != null) Modifier.clickable(enabled = enabled && !busy, role = Role.Button, onClick = onClick) else Modifier)
             .padding(horizontal = if (leading != null && !small) 12.dp else 14.dp, vertical = 7.dp),
         contentAlignment = Alignment.Center,
     ) {

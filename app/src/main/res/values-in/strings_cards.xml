@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="card_volunteer_title">Dapat %1$d tix per hari</string>
-    <plurals name="card_volunteer_line">
-        <item quantity="other">%1$s, %2$d hari lagi</item>
-    </plurals>
-    <plurals name="card_volunteer_line_places">
-        <item quantity="other">%1$s butuh %3$d orang, %2$d hari lagi</item>
-    </plurals>
     <string name="card_volunteer_see">Lihat crew</string>
     <string name="card_volunteer_row">Dapat tix sebagai volunteer</string>
     <string name="card_volunteer_row_note">Buka aplikasi di satu crew, %1$d tix per hari</string>

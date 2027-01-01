@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="card_volunteer_title">1日%1$d tixもらえます</string>
-    <plurals name="card_volunteer_line">
-        <item quantity="other">%1$s、残り%2$d日</item>
-    </plurals>
-    <plurals name="card_volunteer_line_places">
-        <item quantity="other">%1$sであと%3$d人募集、残り%2$d日</item>
-    </plurals>
     <string name="card_volunteer_see">クルーを見る</string>
     <string name="card_volunteer_row">ボランティアでtixをもらう</string>
     <string name="card_volunteer_row_note">クルーのアプリを開いて1日%1$d tix</string>
