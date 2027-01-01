@@ -1,5 +1,8 @@
 package com.eazyverse.testtrack.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.eazyverse.testtrack.domain.CardPlace
 import com.eazyverse.testtrack.domain.TeamNotice
 import com.eazyverse.testtrack.domain.TopCard
@@ -117,7 +120,9 @@ internal class FakeTopCardHost(
 
     override fun offerCame() = Unit
 
-    override val spot: String? = null
+    override var spot by mutableStateOf<String?>(null)
 
-    override fun spotReached() = Unit
+    override fun spotReached() {
+        spot = null
+    }
 }

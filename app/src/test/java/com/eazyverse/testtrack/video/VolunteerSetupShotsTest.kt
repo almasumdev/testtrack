@@ -242,6 +242,24 @@ abstract class VolunteerSetupShots(
             main = true,
         )
 
+    private val joined = Setup.spot.copy(crewId = "crew-60", name = "Crew 60", day = 11, firstNight = 8, state = SpotState.VOLUNTEERING)
+
+    /** The pictures of docs/design/card-and-settings. */
+    @Test fun openJoined() = openTabShot("open-joined", VolunteerSection(listOf(joined, Setup.spot)), main = true)
+
+    @Test
+    fun openSetup() =
+        openTabShot(
+            "open-setup",
+            VolunteerSection(
+                listOf(Setup.spot.copy(state = SpotState.SETTING_UP), joined),
+                setup = Setup.open,
+                setupView = Setup.view(9),
+            ),
+        )
+
+    @Test fun openJoinedOnly() = openTabShot("open-joined-only", VolunteerSection(listOf(joined)))
+
     @Test fun openTabBefore() = openTabShot("33-open-tab-before", VolunteerSection(Setup.spots))
 
     @Test

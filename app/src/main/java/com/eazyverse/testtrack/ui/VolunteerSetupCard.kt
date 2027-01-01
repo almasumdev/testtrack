@@ -1,7 +1,6 @@
 package com.eazyverse.testtrack.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,31 +27,25 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.OpenSetup
-import com.eazyverse.testtrack.viewmodel.SpotState
 
 /**
- * The reader's own volunteer spots, first of all on the Open tab: the one being set up, then the
- * crews they volunteer in. All of it is one item of the list, and none when there is neither, so
- * what counts items to scroll to the volunteer list adds one while [VolunteerSection.hasMine].
+ * The spot the reader is setting up, over the crew taking seats: its time is running. One item of the
+ * list, and none without a setup, which is what [CrewOpenTab] counts on to scroll to it. The crews
+ * they volunteer in already are under the heading with the others: see [volunteerSpots].
  */
-internal fun LazyListScope.myVolunteerSpots(section: VolunteerSection) {
-    if (!section.hasMine) return
-    item(key = "volunteer-mine") {
-        Column(Modifier.padding(horizontal = Gutter), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            section.setup?.let { setup ->
-                SetupCard(
-                    setup,
-                    section.setupView?.takeIf { it.setup.id == setup.id && it.setup.open },
-                    section.spots
-                        .orEmpty()
-                        .firstOrNull { it.crewId == setup.crewId }
-                        ?.icons
-                        .orEmpty(),
-                ) { section.onContinue(setup.id) }
-            }
-            section.spots.orEmpty().filter { it.state == SpotState.VOLUNTEERING }.forEach { spot ->
-                key(spot.crewId) { VolunteerSpotRow(spot, section.onVolunteer, section.onOpen) }
-            }
+internal fun LazyListScope.volunteerSetup(section: VolunteerSection) {
+    val setup = section.setup ?: return
+    item(key = "volunteer-setup") {
+        Box(Modifier.padding(horizontal = Gutter)) {
+            SetupCard(
+                setup,
+                section.setupView?.takeIf { it.setup.id == setup.id && it.setup.open },
+                section.spots
+                    .orEmpty()
+                    .firstOrNull { it.crewId == setup.crewId }
+                    ?.icons
+                    .orEmpty(),
+            ) { section.onContinue(setup.id) }
         }
     }
 }
