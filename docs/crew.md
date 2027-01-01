@@ -356,6 +356,10 @@ whose crew notes (commit 9776af2, removed in 65cac3c) are a different thing.
   sent again by itself. A picture still not sent a week after it first failed is dropped. It belongs
   to the account that took it and goes at sign out. A new picture of the same app replaces the old
   one on the server.
+- **No box on Play.** Where an app's page shows no Private feedback box, the member sends a picture
+  of that page instead; it counts at once and the team checks it. After a refusal the member may
+  send real feedback or that picture once more, and after a second refusal only real feedback is
+  taken, which the app says while dropping the picture.
 - **By the end of day 7.** From day 8, a member's opens of an app they have not sent feedback for
   do not count, until they send it. For a seat that joined part-way, the 7 days count from that
   member's own first night with it.
