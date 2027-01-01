@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Looper
+import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.data.FeedbackStore
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.net.ApiError
@@ -87,6 +88,7 @@ class CrewFeedbackUploadsTest {
 
     @Before
     fun setUp() {
+        EnglishWords()
         Session.init(context)
         Session.updateEmail(ME)
         CrewFeedbackUploads.forgetMemory()
