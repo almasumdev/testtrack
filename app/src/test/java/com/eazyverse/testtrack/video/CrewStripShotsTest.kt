@@ -92,13 +92,22 @@ abstract class CrewStripShots(
     }
 
     /** Play pictures with a white one in third place, which is the kind an edge is for. */
-    private val icons = Apps.spot.icons.toMutableList().apply { add(2, "https://icons.testtrack.invalid/white.png") }
+    private val icons =
+        Apps.spot.icons
+            .toMutableList()
+            .apply { add(2, "https://icons.testtrack.invalid/white.png") }
 
     @Test
     fun strips() {
         val few = Setup.setup.copy(apps = Setup.setup.apps.take(6))
         val lobby = Apps.lobby.copy(seats = Apps.lobby.seats.takeLast(4), filled = 4, taken = 4)
-        val run = Apps.running.copy(strip = Apps.running.apps.drop(3).take(6))
+        val run =
+            Apps.running.copy(
+                strip =
+                    Apps.running.apps
+                        .drop(3)
+                        .take(6),
+            )
         shot(file) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 SetupCard(Setup.open, Setup.view(9), emptyList()) {}

@@ -59,5 +59,8 @@ class HowToVideoTest {
         ).forEach { isDefault(value(topics = """{"join_group":{"start":5,"length":70},"tix":$it}""")) }
 
     @Test fun `a length reads as a clock`() =
-        assertEquals(listOf("0:09", "1:00", "2:08"), listOf(9, 60, 128).map { HowToPart(0, it).clock })
+        assertEquals(
+            listOf("0:09", "1:00", "2:08"),
+            listOf(9, 60, 128).map { HowToPart(0, it).clock },
+        )
 }

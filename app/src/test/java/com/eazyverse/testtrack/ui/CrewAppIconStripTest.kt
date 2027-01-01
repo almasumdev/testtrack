@@ -10,8 +10,7 @@ class CrewAppIconStripTest {
     private val densities = listOf(1.5f, 2f, 2.625f, 3f, 3.5f)
     private val phones = listOf(320, 360, 375, 411, 430)
 
-    private fun each(check: Density.(Int) -> Unit) =
-        densities.forEach { d -> phones.forEach { Density(d).check(((it - 64) * d).toInt()) } }
+    private fun each(check: Density.(Int) -> Unit) = densities.forEach { d -> phones.forEach { Density(d).check(((it - 64) * d).toInt()) } }
 
     @Test fun every_count_has_one_size_and_the_same_columns() =
         each { width ->

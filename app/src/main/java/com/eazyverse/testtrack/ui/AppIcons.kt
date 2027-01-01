@@ -21,7 +21,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -213,7 +212,14 @@ fun AppTile(
         return
     }
     val (fill, ink) = Tt.colors.nameTile((name.hashCode().rem(360) + 360).rem(360).toFloat())
-    Box(Modifier.size(size).clip(AppIconShape).background(fill).iconEdge(), contentAlignment = Alignment.Center) {
+    Box(
+        Modifier
+            .size(size)
+            .clip(AppIconShape)
+            .background(fill)
+            .iconEdge(),
+        contentAlignment = Alignment.Center,
+    ) {
         AppInitial(name, size, ink)
     }
 }
