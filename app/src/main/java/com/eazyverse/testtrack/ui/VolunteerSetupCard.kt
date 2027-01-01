@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -14,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Download
@@ -59,11 +57,7 @@ internal fun SetupCard(
     icons: List<String>,
     onContinue: () -> Unit,
 ) {
-    val largeText = LocalDensity.current.fontScale > 1.3f
     val total = view?.total ?: setup.total
-    val goOn: @Composable (Modifier) -> Unit = {
-        RowPill(tr(R.string.vset_card_continue), PillKind.SOLID, modifier = it, onClick = onContinue)
-    }
     CrewCard(padding = PaddingValues(16.dp), onClick = onContinue) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(crewShown(setup.crewName), Modifier.weight(1f), style = tileStyle(18f, 23f, FontWeight.SemiBold), color = Tt.colors.text)
@@ -78,16 +72,11 @@ internal fun SetupCard(
             SpotIcons(icons)
         }
         Spacer(Modifier.height(12.dp))
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f)) {
+        CardFoot(
+            chip = {
                 StatusChip(tr(R.string.vset_card_chip, view?.installed ?: setup.installed, total), Tone.ACCENT, Lucide.Download)
-            }
-            if (!largeText) {
-                Spacer(Modifier.width(8.dp))
-                goOn(Modifier)
-            }
-        }
-        if (largeText) goOn(Modifier.align(Alignment.End))
+            },
+        ) { RowPill(tr(R.string.vset_card_continue), PillKind.SOLID, onClick = onContinue) }
     }
 }
 

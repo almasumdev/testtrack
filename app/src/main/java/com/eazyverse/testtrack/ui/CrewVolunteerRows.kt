@@ -24,8 +24,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
@@ -182,11 +180,6 @@ internal fun VolunteerSpotRow(
 ) {
     val mine = spot.state == SpotState.VOLUNTEERING
     val take = canTake && spot.state == SpotState.OPEN
-    // At big text the pill goes under the line, or it leaves no room for what the spot pays.
-    val largeText = LocalDensity.current.fontScale > 1.3f
-    val volunteer: @Composable (Modifier) -> Unit = {
-        RowPill(tr(R.string.lobby_vol_button), PillKind.SOFT, modifier = it, leading = Lucide.HandHeart) { onVolunteer(spot) }
-    }
     CrewCard(
         padding = PaddingValues(16.dp),
         onClick = if (mine) ({ onOpen(spot) }) else null,
@@ -202,31 +195,20 @@ internal fun VolunteerSpotRow(
             if (at != null) StatusChip(tr(R.string.vset_opens_at, at), Tone.QUIET, Lucide.Clock)
             return@CrewCard
         }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            val spotsFree = trn(R.plurals.lobby_vol_spots, spot.free)
-            StatusChip(
-                if (mine) tr(R.string.lobby_vol_you_here) else spotsFree,
-                Tone.OK,
-                if (mine) Lucide.Check else Lucide.Users,
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(
-                if (mine) "" else trn(R.plurals.lobby_vol_up_to, spot.tix),
-                // The note sits at the right end; a gap keeps it off the Volunteer pill or arrow.
-                Modifier.weight(1f).padding(end = if (mine || take) 8.dp else 0.dp),
-                style = TextStyles.NoteLine,
-                color = Tt.colors.text3,
-                textAlign = TextAlign.End,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (mine) {
+        if (mine) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) { StatusChip(tr(R.string.lobby_vol_you_here), Tone.OK, Lucide.Check) }
+                Spacer(Modifier.width(8.dp))
                 Icon(Lucide.ChevronRight.mirrored(), null, Modifier.size(18.dp), tint = Tt.colors.text4)
-            } else if (take && !largeText) {
-                volunteer(Modifier)
+            }
+        } else {
+            CardFoot(
+                chip = { StatusChip(trn(R.plurals.lobby_vol_spots, spot.free), Tone.OK, Lucide.Users) },
+                note = { Text(trn(R.plurals.lobby_vol_up_to, spot.tix), style = TextStyles.NoteLine, color = Tt.colors.text3) },
+            ) {
+                if (take) RowPill(tr(R.string.lobby_vol_button), PillKind.SOFT, leading = Lucide.HandHeart) { onVolunteer(spot) }
             }
         }
-        if (take && largeText) volunteer(Modifier.align(Alignment.End))
     }
 }
 

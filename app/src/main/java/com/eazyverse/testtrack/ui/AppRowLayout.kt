@@ -101,7 +101,7 @@ internal fun AppRowLayout(
  * How much of a button [height] px tall is touched but not drawn, above and again below. A pill is drawn
  * 34 or its line and padding, whichever is more, in a 48 touch target; past 48 it is all drawn.
  */
-private fun Density.hiddenBand(height: Int): Int {
+internal fun Density.hiddenBand(height: Int): Int {
     if (height > PillTouch.roundToPx()) return 0
     val drawn = maxOf(PillDrawn.toPx(), PillLine.toPx() + PillPadding.toPx())
     return ((height - drawn) / 2).toInt().coerceIn(0, MostHidden.roundToPx())
