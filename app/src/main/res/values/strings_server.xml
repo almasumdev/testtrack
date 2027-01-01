@@ -58,7 +58,10 @@
     <string name="srv_app_delete_in_crew">It is waiting in a crew. Take it out first.</string>
     <string name="srv_app_delete_open_request">It has a feedback request open. Close it first.</string>
     <string name="srv_app_delete_had_feedback">It has had feedback, so its record stays.</string>
-    <string name="srv_app_move_not_visible">Play does not show this app to the group %1$s yet. Add that group to the testers of your closed track and roll out a release, then check the app again in My apps. Your app stays verified until then.</string>
+    <string name="srv_app_move_not_visible">Play does not show this app to the group %1$s yet. Add that group to the testers of your closed track and roll out a release, then tap Verify now. Your app stays verified until then.</string>
+    <string name="srv_app_sync_not_verified">Verify this app first. Then you can sync it with Play.</string>
+    <string name="srv_app_sync_wait">We just asked Play about this app. Wait a minute, then tap Sync again.</string>
+    <string name="srv_app_sync_again">Tap Sync again. We need a fresh look at Play first.</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">Sign in to do that.</string>

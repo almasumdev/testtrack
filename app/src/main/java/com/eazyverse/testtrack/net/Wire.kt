@@ -238,6 +238,8 @@ data class ApiActions(
     val circle: Int = 0,
     val apps: Int = 0,
     val parts: ApiActionParts = ApiActionParts(),
+    val notices: List<ApiNotice> = emptyList(),
+    @SerialName("volunteer_need") val volunteerNeed: ApiVolunteerNeed? = null,
 ) {
     /** What Circle has to do here. An older server also counts cases to judge, which the app no longer shows. */
     val circleHere: Int get() = (circle - parts.casesToVote).coerceAtLeast(0)

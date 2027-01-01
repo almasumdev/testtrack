@@ -42,21 +42,6 @@ class IconShapeTest {
         assertTrue(isFullSquare(0, 0) { _, _ -> 0 })
     }
 
-    @Test
-    fun a_decision_is_remembered_per_address() {
-        assertNull(IconShapes.known("https://example.com/none.png"))
-        IconShapes.remember("https://example.com/round.png", false)
-        assertEquals(false, IconShapes.known("https://example.com/round.png"))
-    }
-
-    @Test
-    fun the_whole_fit_is_remembered_per_address() {
-        val fit = IconFit(false, CropBox(0.2f, 0.2f, 0.8f, 0.8f))
-        IconShapes.remember("https://example.com/margin.png", fit)
-        assertEquals(fit, IconShapes.fit("https://example.com/margin.png"))
-        assertEquals(false, IconShapes.known("https://example.com/margin.png"))
-    }
-
     private fun inside(
         x0: Int,
         x1: Int,
@@ -82,24 +67,24 @@ class IconShapeTest {
 
     @Test
     fun centred_content_is_cropped_to_itself() {
-        assertBox(CropBox(0.2f, 0.2f, 0.8f, 0.8f), cropBox(100, 100, inside(20, 79, 20, 79)))
+        assertBox(CropBox(0.2f, 0.2f, 0.8f, 0.8f), cropBox(100, 100, alphaAt = inside(20, 79, 20, 79)))
     }
 
     @Test
     fun off_centre_content_is_cropped_where_it_sits() {
-        assertBox(CropBox(0.1f, 0.5f, 0.5f, 0.9f), cropBox(100, 100, inside(10, 49, 50, 89)))
+        assertBox(CropBox(0.1f, 0.5f, 0.5f, 0.9f), cropBox(100, 100, alphaAt = inside(10, 49, 50, 89)))
     }
 
     @Test
     fun a_wide_content_box_is_made_square_around_its_centre() {
         // 60 wide, 20 tall, centred: the box takes the larger side and keeps the content's centre.
-        assertBox(CropBox(0.2f, 0.2f, 0.8f, 0.8f), cropBox(100, 100, inside(20, 79, 40, 59)))
+        assertBox(CropBox(0.2f, 0.2f, 0.8f, 0.8f), cropBox(100, 100, alphaAt = inside(20, 79, 40, 59)))
     }
 
     @Test
     fun the_box_stays_inside_the_image() {
         // Content hugs the left edge and is tall; the square must not slide out of the bitmap.
-        val box = cropBox(100, 100, inside(0, 19, 10, 89))
+        val box = cropBox(100, 100, alphaAt = inside(0, 19, 10, 89))
         assertNotNull(box)
         assertTrue(box!!.left >= 0f && box.right <= 1f && box.top >= 0f && box.bottom <= 1f)
     }
@@ -111,7 +96,7 @@ class IconShapeTest {
 
     @Test
     fun a_margin_under_the_threshold_is_not_cropped() {
-        assertNull(cropBox(100, 100, inside(3, 96, 3, 96)))
+        assertNull(cropBox(100, 100, alphaAt = inside(3, 96, 3, 96)))
     }
 
     @Test
@@ -123,11 +108,54 @@ class IconShapeTest {
                 else -> 0
             }
         }
-        assertBox(CropBox(0.2f, 0.2f, 0.8f, 0.8f), cropBox(100, 100, alpha))
+        assertBox(CropBox(0.2f, 0.2f, 0.8f, 0.8f), cropBox(100, 100, alphaAt = alpha))
     }
 
     @Test
     fun an_empty_image_does_not_crash() {
         assertNull(cropBox(0, 0) { _, _ -> 255 })
+    }
+
+    private val red = 0xFFCC2020.toInt()
+    private val blue = 0xFF2020CC.toInt()
+
+    private fun disc(
+        reach: Double,
+        color: (Int) -> Int,
+    ) = { x: Int, y: Int ->
+        if ((x - 49.5) * (x - 49.5) + (y - 49.5) * (y - 49.5) <= reach * reach) color(x) else 0
+    }
+
+    @Test
+    fun a_full_square_is_drawn_as_it_is() {
+        assertEquals(ArtFit(), artFit(100, 100) { _, _ -> red })
+    }
+
+    @Test
+    fun a_disc_of_one_colour_runs_out_to_the_corners() {
+        assertEquals(ArtFit(fill = red), artFit(100, 100, disc(50.0) { red }))
+        val small = artFit(100, 100, disc(40.0) { red })
+        assertEquals(red, small.fill)
+        assertEquals(1f, small.share, 0f)
+        assertNotNull(small.crop)
+    }
+
+    @Test
+    fun a_disc_of_many_colours_is_set_on_the_plate() {
+        val fit = artFit(100, 100, disc(50.0) { x -> if (x < 50) red else blue })
+        assertNull(fit.fill)
+        assertTrue(fit.share < 1f)
+    }
+
+    @Test
+    fun loose_artwork_is_set_on_the_plate() {
+        val fit = artFit(100, 100) { x, y -> if (x in 40..59 || y in 40..59) red else 0 }
+        assertNull(fit.fill)
+        assertTrue(fit.share < 1f)
+    }
+
+    @Test
+    fun an_empty_picture_does_not_crash() {
+        assertNull(artFit(20, 20) { _, _ -> 0 }.fill)
     }
 }

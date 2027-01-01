@@ -5,7 +5,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,8 +26,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.ChevronRight
@@ -60,22 +56,14 @@ internal fun TestersCard(
     val t = Tt.colors
     val testers = crew.testers
     val opened = crew.openedMineTonight
-    CrewCard(padding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            AppMark(mine.packageName, mine.appName, mine.icon, size = 52.dp)
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(
-                    mine.appName,
-                    style = TextStyles.SeatName,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Spacer(Modifier.height(3.dp))
-                Text(tr(R.string.cpage_card_opened_tonight, opened, testers.size), style = TextStyles.RowLine, color = t.text3)
-            }
-        }
+    CrewCard(padding = PaddingValues(AppRowPadding)) {
+        AppRow(
+            mine.appName,
+            mine.packageName,
+            mine.icon,
+            note = AnnotatedString(tr(R.string.cpage_card_opened_tonight, opened, testers.size)),
+            framed = false,
+        )
         if (mine.packageName.isNotBlank() && !actions.isInstalled(mine.packageName)) {
             Spacer(Modifier.height(12.dp))
             StatusLine(Lucide.Smartphone, tr(R.string.cpage_card_not_installed), band = true) {

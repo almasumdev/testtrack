@@ -8,32 +8,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-import coil.compose.SubcomposeAsyncImage
-import com.composables.icons.lucide.AppWindow
-import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.Plus
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /*
@@ -82,7 +66,7 @@ fun SeatMeter(
 
 /**
  * The crew as boxes, eight to a row, when there are no names to put in them: the open crew, seen from
- * outside. Seen on Play is solid, still waiting is faint, free is empty.
+ * outside. Seen on Play is solid, still waiting is faint, free is a dashed outline.
  */
 @Composable
 fun SeatCountTiles(
@@ -91,112 +75,31 @@ fun SeatCountTiles(
     /** The crew's own size: one box each. */
     size: Int,
     modifier: Modifier = Modifier,
-    /** The taken seats' app icons, confirmed first. A seat without one stays a coloured square. */
+    /** The taken seats' app icons, confirmed first. A seat without one has the plain app tile. */
     icons: List<String> = emptyList(),
 ) {
-    val perRow = 8
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        (0 until size).chunked(perRow).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                row.forEach { index ->
-                    if (index >= taken) {
-                        EmptySeat(Modifier.weight(1f), next = index == taken)
-                    } else {
-                        Box(
-                            Modifier
-                                .weight(1f)
-                                .aspectRatio(1f)
-                                .clip(RoundedCornerShape(9.dp))
-                                .background(
-                                    if (index < filled) {
-                                        Tt.colors.primary
-                                    } else {
-                                        Tt.colors.tile
-                                    },
-                                ),
-                        ) {
-                            // The app itself, where it has an icon: a crew reads as the apps in it.
-                            // One still being checked is drawn faint, as the square was. Without an
-                            // icon, or while one will not load, an app mark rather than a blank
-                            // square, which looked like a seat still loading. No names: the open
-                            // crew is faces only.
-                            val icon = icons.getOrNull(index).orEmpty()
-                            val shown = if (index < filled) 1f else 0.45f
-                            val mark: @Composable () -> Unit = { SeatMark(solid = index < filled) }
-                            if (icon.isNotBlank()) {
-                                SubcomposeAsyncImage(
-                                    model = icon,
-                                    contentDescription = null,
-                                    contentScale = ContentScale.Crop,
-                                    modifier = Modifier.matchParentSize().alpha(shown),
-                                    loading = {
-                                        BoxWithConstraints(Modifier.matchParentSize()) {
-                                            Skeleton(maxWidth, maxHeight, 9.dp)
-                                        }
-                                    },
-                                    error = { mark() },
-                                )
-                            } else {
-                                mark()
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val side = (maxWidth - SeatGap * (SEATS_IN_ROW - 1)) / SEATS_IN_ROW
+        Column(verticalArrangement = Arrangement.spacedBy(SeatGap)) {
+            (0 until size).chunked(SEATS_IN_ROW).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(SeatGap)) {
+                    row.forEach { index ->
+                        if (index >= taken) {
+                            FreeAppPlace(side, next = index == taken)
+                        } else {
+                            // The app itself, where it has an icon: a crew reads as the apps in it. One
+                            // still being checked is drawn faint. No names: the open crew is faces only.
+                            Box(if (index < filled) Modifier else Modifier.alpha(APP_DIM)) {
+                                AppMark("", "", icons.getOrNull(index).orEmpty(), size = side)
                             }
                         }
                     }
                 }
-                repeat(perRow - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
 }
 
-/** An app in a seat with no icon to show: a window mark on its square, solid once checked on Play. */
-@Composable
-private fun SeatMark(solid: Boolean) {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Icon(
-            Lucide.AppWindow,
-            null,
-            Modifier.fillMaxSize(0.56f),
-            tint =
-                if (solid) {
-                    Tt.colors.onPrimary.copy(
-                        alpha = 0.85f,
-                    )
-                } else {
-                    Tt.colors.primary.copy(alpha = 0.6f)
-                },
-        )
-    }
-}
-
-/**
- * A seat nobody has taken: a dashed outline, like a space marked out on the floor.
- *
- * It was a faint filled box, which is what a loading placeholder looks like, so a crew with free
- * seats read as a crew still loading. [next] is the one the next app would take, marked with a
- * plus so it reads as an invitation rather than a gap.
- */
-@Composable
-private fun EmptySeat(
-    modifier: Modifier,
-    next: Boolean = false,
-) {
-    val tone = Tt.colors.accentInk
-    Box(
-        modifier
-            .aspectRatio(1f)
-            .drawBehind {
-                val stroke = 1.5.dp.toPx()
-                val corner = 9.dp.toPx()
-                drawRoundRect(
-                    color = tone.copy(alpha = if (next) 0.55f else 0.28f),
-                    topLeft = Offset(stroke / 2f, stroke / 2f),
-                    size = Size(size.width - stroke, size.height - stroke),
-                    cornerRadius = CornerRadius(corner - stroke / 2f),
-                    style = Stroke(stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx()))),
-                )
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        if (next) Icon(Lucide.Plus, null, Modifier.size(14.dp), tint = tone.copy(alpha = 0.7f))
-    }
-}
+/** The seats' own grid, which the loading card draws too. */
+internal const val SEATS_IN_ROW = 8
+internal val SeatGap = 5.dp

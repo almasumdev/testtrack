@@ -14,13 +14,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.CircleX
 import com.composables.icons.lucide.Clock
@@ -32,7 +31,6 @@ import com.eazyverse.testtrack.domain.AfterRefusal
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
-import com.eazyverse.testtrack.ui.theme.Barlow
 import com.eazyverse.testtrack.ui.theme.Tt
 
 /** Tags the text column of a review's ticket, so a test can hold it to the icon's height. */
@@ -46,25 +44,11 @@ internal const val MINE_STEPS = 4
 
 // The text column is 19 + 2 + 15 + 2 + 14 = 52dp, the height of the app's mark beside it, with the
 // font's own padding trimmed the way Requests trims it. A review that is decided has two lines.
-@Suppress("DEPRECATION")
-private fun mineStyle(
-    size: Float,
-    height: Float,
-    weight: FontWeight,
-) = TextStyle(
-    fontFamily = Barlow,
-    fontSize = size.sp,
-    lineHeight = height.sp,
-    fontWeight = weight,
-    platformStyle = PlatformTextStyle(includeFontPadding = false),
-    lineHeightStyle = TicketLineHeight,
-)
-
-private val MineName = mineStyle(16f, 19f, FontWeight.SemiBold)
-private val MineLine = mineStyle(12.5f, 15f, FontWeight.Medium)
-private val MineLineQuiet = mineStyle(12.5f, 15f, FontWeight.Normal)
-private val MineMeta = mineStyle(11.5f, 14f, FontWeight.Medium)
-private val MineMetaQuiet = mineStyle(11.5f, 14f, FontWeight.Normal)
+private val MineName = AppTileName
+private val MineLine = tileStyle(12.5f, 15f, FontWeight.Medium)
+private val MineLineQuiet = tileStyle(12.5f, 15f, FontWeight.Normal)
+private val MineMeta = tileStyle(11.5f, 14f, FontWeight.Medium)
+private val MineMetaQuiet = tileStyle(11.5f, 14f, FontWeight.Normal)
 
 private val UnpaidStates = setOf("rejected", "abandoned", "expired")
 
@@ -87,8 +71,8 @@ internal fun MineCard(
         modifier = Modifier.testTag(MINE_CARD_TAG),
         onClick = { onOpen(review) },
         leading = {
-            Box(if (unpaid) Modifier.alpha(0.55f) else Modifier) {
-                AppMark(review.packageName, review.shownAppName, review.icon, size = 52.dp)
+            Box(if (unpaid) Modifier.alpha(APP_DIM) else Modifier) {
+                AppMark(review.packageName, review.shownAppName, review.icon, size = rowIconSize())
             }
         },
         stub = { MineStub(review) },
@@ -100,8 +84,8 @@ internal fun MineCard(
             Text(
                 review.shownAppName.isolated(),
                 style = MineName,
-                color = if (unpaid) t.text2 else t.text,
-                maxLines = 1,
+                color = if (unpaid) t.text3 else t.text,
+                maxLines = bigTextLines(),
                 overflow = TextOverflow.Ellipsis,
             )
             when (review.state) {
@@ -131,7 +115,11 @@ internal fun MineCard(
     }
 }
 
-/** The second line: an optional 12dp icon and one line of text that gives way with an ellipsis. */
+/** One line, so the three of them stay the icon's height, and two once the text is big. */
+@Composable
+private fun bigTextLines(): Int = if (LocalDensity.current.fontScale >= 1.3f) 2 else 1
+
+/** The second line: an optional 12dp icon and one line of text, two at big text, that then gives way with an ellipsis. */
 @Composable
 private fun MineLine2(
     icon: ImageVector?,
@@ -145,7 +133,7 @@ private fun MineLine2(
             Icon(icon, null, Modifier.size(12.dp), tint = iconTone)
             Spacer(Modifier.width(5.dp))
         }
-        Text(text, style = style, color = tone, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, style = style, color = tone, maxLines = bigTextLines(), overflow = TextOverflow.Ellipsis)
     }
 }
 

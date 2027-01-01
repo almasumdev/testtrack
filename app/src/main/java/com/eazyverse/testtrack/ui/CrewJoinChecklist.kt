@@ -144,6 +144,11 @@ internal fun CrewJoinChecklist(
             StepRow(index + 1, step.title, now = index == 0)
             if (index == 0) StepLine(step, tix, more = steps.size > 1)
         }
+        val offer = rememberVolunteerOffer()
+        if (steps.first() == JoinStep.TIX && offer != null) {
+            Spacer(Modifier.height(12.dp))
+            VolunteerRow(offer)
+        }
         Spacer(Modifier.height(14.dp))
         FloatingActionBar(
             label =

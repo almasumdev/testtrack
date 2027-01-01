@@ -9,7 +9,6 @@ import android.os.Build
 import android.util.Base64
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.core.graphics.drawable.toBitmap
 import java.io.ByteArrayOutputStream
 import kotlin.math.max
 import kotlin.math.min
@@ -72,7 +71,7 @@ object AppIconData {
         pkg: String,
     ): Encoded? {
         val drawable = runCatching { context.packageManager.getApplicationIcon(pkg) }.getOrNull() ?: return null
-        val bitmap = runCatching { drawable.toBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888) }.getOrNull() ?: return null
+        val bitmap = runCatching { drawable.toSquareBitmap(SIZE) }.getOrNull() ?: return null
         return encode(bitmap)
     }
 

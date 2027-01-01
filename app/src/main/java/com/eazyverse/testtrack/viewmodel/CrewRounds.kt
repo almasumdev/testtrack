@@ -39,6 +39,8 @@ fun CrewViewModel.openApp(
 fun CrewViewModel.openAll(
     context: Context,
     crewId: String? = null,
+    /** The app ids as the crew's page shows them, so the round goes down its list. */
+    order: List<String> = emptyList(),
 ) {
     // A second tap while the first is still reading the phone is dropped.
     if (opening?.isActive == true) return
@@ -53,6 +55,7 @@ fun CrewViewModel.openAll(
                     asked,
                     copy = { pkg -> copyOf(context, pkg) },
                     sendingTonight = { pictures.sending(it.id, it.day) },
+                    order = order,
                 ),
             )
         }

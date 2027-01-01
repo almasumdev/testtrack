@@ -24,6 +24,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.CardPlace
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.viewmodel.AppsViewModel
 import kotlinx.coroutines.flow.filter
@@ -116,7 +117,7 @@ fun AppsBody(
         return
     }
     if (offline && apps.isEmpty()) {
-        RobotOffline(tr(R.string.apps_offline_title), onRetry = onRetry)
+        UnderTopCard(CardPlace.APPS) { RobotOffline(tr(R.string.apps_offline_title), onRetry = onRetry) }
         return
     }
     if (DebugLooks.holdLoading || (loading && apps.isEmpty())) {
@@ -124,21 +125,26 @@ fun AppsBody(
         return
     }
     if (apps.isEmpty()) {
-        RobotState(
-            Prop.Phone,
-            tr(R.string.apps_empty_title),
-            tr(R.string.apps_empty_body),
-            action = if (onAdd != null) tr(R.string.apps_empty_add) else "",
-            onAction = { onAdd?.invoke() },
-        )
+        UnderTopCard(CardPlace.APPS) {
+            RobotState(
+                Prop.Phone,
+                tr(R.string.apps_empty_title),
+                tr(R.string.apps_empty_body),
+                action = if (onAdd != null) tr(R.string.apps_empty_add) else "",
+                onAction = { onAdd?.invoke() },
+            )
+        }
         return
     }
 
+    val card = rememberTopCard(CardPlace.APPS, listState)
     LazyColumn(
         Modifier.fillMaxSize(),
         state = listState,
         contentPadding = PaddingValues(top = 12.dp, bottom = Gutter + dockRoom()),
     ) {
+        // The first app brings 4 of the 8 under it.
+        topCard(card, after = 4.dp)
         items(apps, key = { it.id }) { app ->
             // Fades in, fades out and glides to its new place when the list changes.
             Box(Modifier.animateItem()) {

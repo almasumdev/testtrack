@@ -103,8 +103,6 @@ internal fun SeatAppHead(
     modifier: Modifier = Modifier,
 ) {
     val t = Tt.colors
-    // Scales with the text, but only up to 1.3x, as a My apps tile does, so the column keeps fitting.
-    val icon = AppTileIcon * LocalDensity.current.fontScale.coerceIn(1f, 1.3f)
     var editing by rememberSaveable { mutableStateOf(false) }
     val open = editing || name.isBlank()
     val focus = remember { FocusRequester() }
@@ -151,7 +149,7 @@ internal fun SeatAppHead(
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SourcedAppMark(app.pkg, app.name, app.icon, live = false, size = icon, ownIcon = true)
+        SourcedAppMark(app.pkg, app.name, app.icon, live = false, ownIcon = true)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             if (open) {
@@ -397,7 +395,7 @@ internal fun SeatPageSkeleton(modifier: Modifier = Modifier) {
     BoxWithConstraints(modifier.clipToBounds().semantics { contentDescription = loading }) {
         val extra = ((maxHeight - SkeletonPageHeight) / SkeletonRowStep).toInt().coerceAtLeast(0) + 1
         Column(Modifier.fillMaxWidth().wrapContentHeight(Alignment.Top, unbounded = true)) {
-            AppHeadSkeleton(name = 130.dp, sub = 90.dp)
+            AppRowLoading(name = 130.dp, note = 90.dp, framed = false)
             SkeletonHeading(110.dp, top = 26.dp)
             SkeletonTileRow(150.dp, 100.dp)
             Spacer(Modifier.height(16.dp))

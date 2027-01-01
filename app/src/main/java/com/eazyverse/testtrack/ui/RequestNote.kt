@@ -99,7 +99,7 @@ internal fun RequestNoteSheet(
         notified = tr(R.string.circle_note_told),
         onSave = onSave,
         onDismiss = onDismiss,
-        leading = { AppMark(request.packageName, request.appName, request.icon, size = 44.dp) },
+        leading = { AppMark(request.packageName, request.appName, request.icon, size = AppIconSize.Head) },
     ) { RequestNoteFields(edit, busy) }
 }
 

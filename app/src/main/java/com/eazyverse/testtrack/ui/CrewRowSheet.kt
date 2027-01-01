@@ -68,7 +68,7 @@ internal fun CrewRowSheet(
         title = seat.appName,
         onDismiss = onDismiss,
         subtitle = tr(R.string.run_sheet_by, seat.owner, crewShown(crewName)),
-        leading = { AppMark(seat.packageName, seat.appName, seat.icon, size = 44.dp) },
+        leading = { AppMark(seat.packageName, seat.appName, seat.icon, size = AppIconSize.Head) },
         footer = { then ->
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 update?.let {

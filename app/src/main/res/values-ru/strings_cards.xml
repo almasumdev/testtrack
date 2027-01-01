@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="card_volunteer_title">%1$d tix за день</string>
+    <plurals name="card_volunteer_line">
+        <item quantity="one">%1$s, остался %2$d день</item>
+        <item quantity="few">%1$s, осталось %2$d дня</item>
+        <item quantity="many">%1$s, осталось %2$d дней</item>
+        <item quantity="other">%1$s, осталось %2$d дня</item>
+    </plurals>
+    <plurals name="card_volunteer_line_places">
+        <item quantity="one">%1$s: нужно %3$d, остался %2$d день</item>
+        <item quantity="few">%1$s: нужно %3$d, осталось %2$d дня</item>
+        <item quantity="many">%1$s: нужно %3$d, осталось %2$d дней</item>
+        <item quantity="other">%1$s: нужно %3$d, осталось %2$d дня</item>
+    </plurals>
+    <string name="card_volunteer_see">Открыть команду</string>
+    <string name="card_volunteer_row">Получайте tix как волонтёр</string>
+    <string name="card_volunteer_row_note">Открывайте приложения команды, %1$d tix за день</string>
+    <string name="card_notice_more">Показать ещё</string>
+    <string name="card_community_title">Вступайте в наше сообщество</string>
+    <string name="card_community_body">Там помогут, расскажут новости и познакомят с другими разработчиками.</string>
+    <string name="card_community_join">Вступить</string>
+</resources>

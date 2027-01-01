@@ -16,6 +16,9 @@ import com.eazyverse.testtrack.data.AppWords
 import com.eazyverse.testtrack.domain.Language
 import com.eazyverse.testtrack.domain.LanguageSetting
 import com.eazyverse.testtrack.domain.Request
+import com.eazyverse.testtrack.domain.SyncChange
+import com.eazyverse.testtrack.domain.SyncField
+import com.eazyverse.testtrack.domain.SyncSheet
 import com.eazyverse.testtrack.domain.Words
 import com.eazyverse.testtrack.domain.inviteRow
 import com.eazyverse.testtrack.net.ApiSession
@@ -46,6 +49,7 @@ import com.eazyverse.testtrack.ui.MainTab
 import com.eazyverse.testtrack.ui.MeBody
 import com.eazyverse.testtrack.ui.NoPlayOptionSheet
 import com.eazyverse.testtrack.ui.PhoneAppSheet
+import com.eazyverse.testtrack.ui.PlaySyncSheet
 import com.eazyverse.testtrack.ui.PrivateAddSheet
 import com.eazyverse.testtrack.ui.PrivateInviteSheet
 import com.eazyverse.testtrack.ui.RequestNoteSheet
@@ -367,6 +371,29 @@ class SheetShotsTest {
         shot(
             "private-invite",
         ) { PrivateInviteSheet(invite, busy = false, onAccept = {}, onDecline = {}, onDismiss = {}) }
+
+    @Test fun playSync() = shot("play-sync") { PlaySync() }
+
+    @Test fun playSyncSmall() = shot("play-sync-small") { PlaySync() }
+
+    @Composable
+    private fun PlaySync() =
+        PlaySyncSheet(
+            tasks,
+            SyncSheet(
+                tasks.id,
+                listOf(
+                    SyncChange(SyncField.NAME, tasks.name, "Daily Tasks & Habits"),
+                    SyncChange(SyncField.SHORT, tasks.shortDescription, "Today's list, and the habits that go with it."),
+                    SyncChange(SyncField.FULL, tasks.fullDescription, "Write today down.\n\nTick it off.\n\nKeep a habit going."),
+                ),
+                open = true,
+            ),
+            over = false,
+            onToggle = {},
+            onSave = {},
+            onDismiss = {},
+        )
 
     @Test fun volunteer() = shot("volunteer") { VolunteerJoinSheet(spot, busy = false, onJoin = {}, onDismiss = {}) }
 

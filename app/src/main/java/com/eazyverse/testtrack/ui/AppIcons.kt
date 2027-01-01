@@ -1,0 +1,240 @@
+package com.eazyverse.testtrack.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.Plus
+import com.composables.icons.lucide.Smartphone
+import com.eazyverse.testtrack.ui.theme.Tt
+import androidx.compose.foundation.Image as ComposeImage
+
+/*
+ * An app's icon, drawn one way everywhere: one outline, one tile for an app with no picture, one
+ * empty place, and a few sizes. The row an app stands in is AppRow.
+ */
+
+/** How round every app icon is, as a share of its side: Google Play's own corner. */
+private const val CORNER = 0.3f
+
+/** The one outline of every app icon, at every size. */
+internal val AppIconShape = RoundedCornerShape((CORNER * 100).toInt())
+
+/** The corner a loading block takes where an icon [size] wide is about to be. */
+internal fun appIconCorner(size: Dp): Dp = size * CORNER
+
+/** How big an app's icon is, by where it stands. A strip's icons are measured ([CrewAppIconStrip]). */
+internal object AppIconSize {
+    /** Beside one line of words: the foot of a crew's card, a step in a dialog. */
+    val Line = 28.dp
+
+    /** Beside the title of a sheet or a dialog. */
+    val Head = 44.dp
+
+    /** In a row or at the head of a card or page. See [rowIconSize]. */
+    val Row = 52.dp
+
+    /** At the top of an app's own page. */
+    val Hero = 88.dp
+}
+
+/** The most a row's icon grows with the text, so the words beside it keep their room. */
+private const val ICON_GROWTH = 1.3f
+
+/** [AppIconSize.Row], grown with the text beside it up to 1.3 times, so the words stay no taller than it. */
+@Composable
+internal fun rowIconSize(): Dp = AppIconSize.Row * LocalDensity.current.fontScale.coerceIn(1f, ICON_GROWTH)
+
+/**
+ * The app's icon: the one on this phone, else Play's, else its lettered tile. The phone's comes
+ * first because it is the picture every other screen draws for this app, wherever its owner is.
+ */
+@Composable
+internal fun AppMark(
+    pkg: String,
+    name: String,
+    icon: String,
+    size: Dp = AppIconSize.Head,
+    /**
+     * The owner's own screens: the icon chosen for the app wins over the copy on this phone, or an
+     * owner who sets a picture keeps seeing the old icon and thinks it did not take. The installed
+     * one still shows while the chosen one loads, and stands in if it cannot.
+     */
+    ownIcon: Boolean = false,
+) {
+    val tile = @Composable { AppTile(name, size) }
+    val fetched =
+        @Composable { otherwise: @Composable () -> Unit ->
+            FetchedIcon(icon, size, loading = { Skeleton(size, size, appIconCorner(size)) }, error = otherwise)
+        }
+    when {
+        icon.isBlank() -> PhoneIcon(pkg, size, tile)
+        ownIcon -> fetched { PhoneIcon(pkg, size, tile) }
+        else -> PhoneIcon(pkg, size) { fetched(tile) }
+    }
+}
+
+/**
+ * The icon of an app on this phone, or [otherwise] when it is not here.
+ *
+ * Decoded and squared off the main thread: [otherwise] stands in until it is ready, and one seen
+ * before comes straight from memory. What is showing stays until the new answer is in, so a redraw
+ * of the list never flashes every icon back to its letter.
+ */
+@Composable
+private fun PhoneIcon(
+    pkg: String,
+    size: Dp,
+    otherwise: @Composable () -> Unit,
+) {
+    if (pkg.isBlank()) {
+        otherwise()
+        return
+    }
+    val context = LocalContext.current
+    // The revision is a key here too. An app that was absent has no icon, and without this the row
+    // stays a placeholder for the rest of the session after it is installed.
+    val revision = IconLoader.revision
+    // Drawn at the size it is shown, so a list of rows holds small pictures rather than the
+    // launcher's full-size ones.
+    val px = with(LocalDensity.current) { size.roundToPx() }.coerceAtLeast(1)
+    var image by remember(pkg) { mutableStateOf(IconLoader.cachedIcon(pkg, px)) }
+    LaunchedEffect(pkg, revision, px) {
+        image = IconLoader.cachedIcon(pkg, px) ?: IconLoader.icon(context, pkg, px)
+    }
+    val loaded = image
+    if (loaded == null) {
+        otherwise()
+    } else {
+        ComposeImage(loaded, null, Modifier.appIcon(size), contentScale = ContentScale.Crop)
+    }
+}
+
+/** An icon fetched by address, with the caller's own [loading] and [error] in its place. */
+@Composable
+private fun FetchedIcon(
+    model: String,
+    size: Dp,
+    loading: @Composable () -> Unit,
+    error: @Composable () -> Unit,
+) {
+    val context = LocalContext.current
+    var phase by remember(model) { mutableIntStateOf(LOADING) }
+    // Hardware bitmaps cannot be read, so this request opts out of them.
+    val request =
+        remember(model) {
+            ImageRequest
+                .Builder(context)
+                .data(model)
+                .allowHardware(false)
+                .size(DECODE_SIZE)
+                .transformations(SquareArt)
+                .build()
+        }
+    Box(Modifier.size(size)) {
+        AsyncImage(
+            model = request,
+            contentDescription = null,
+            modifier =
+                Modifier
+                    .size(size)
+                    .clip(AppIconShape)
+                    .background(if (phase == LOADED) Tt.colors.tile else Color.Transparent),
+            onLoading = { phase = LOADING },
+            onError = { phase = FAILED },
+            onSuccess = { phase = LOADED },
+        )
+        when (phase) {
+            LOADING -> loading()
+            FAILED -> error()
+        }
+    }
+}
+
+private const val LOADING = 0
+private const val LOADED = 1
+private const val FAILED = 2
+
+/** The one outline, with the quiet plate that shows behind artwork which does not fill its square. */
+@Composable
+private fun Modifier.appIcon(size: Dp): Modifier = size(size).clip(AppIconShape).background(Tt.colors.tile)
+
+/**
+ * An app with no icon to show: its letter on a colour of its own. One whose name is not known
+ * either, such as an app in a crew seen from outside, has a phone on the quiet plate instead.
+ */
+@Composable
+fun AppTile(
+    name: String,
+    size: Dp = AppIconSize.Head,
+) {
+    if (name.isBlank()) {
+        Box(Modifier.appIcon(size), contentAlignment = Alignment.Center) {
+            Icon(Lucide.Smartphone, null, Modifier.fillMaxSize(0.56f), tint = Tt.colors.tileInk)
+        }
+        return
+    }
+    val (fill, ink) = Tt.colors.nameTile((name.hashCode().rem(360) + 360).rem(360).toFloat())
+    Box(Modifier.size(size).clip(AppIconShape).background(fill), contentAlignment = Alignment.Center) {
+        AppInitial(name, size, ink)
+    }
+}
+
+/**
+ * A place no app has taken: the icon's outline in dashes, like a space marked out on the floor. A
+ * faint filled square is what a loading block looks like, so a crew with free places read as one
+ * still loading. [next] is the one the next app would take, with a plus so it reads as an
+ * invitation rather than a gap.
+ */
+@Composable
+internal fun FreeAppPlace(
+    size: Dp,
+    next: Boolean = false,
+) {
+    val tone = Tt.colors.accentInk
+    // A small place in a strip has a finer line, and shorter dashes, or it is all line.
+    val small = size < AppIconSize.Line
+    Box(
+        Modifier.size(size).drawBehind {
+            val stroke = (if (small) 1.dp else 1.5.dp).toPx()
+            val dash = (if (small) 2.5.dp else 4.dp).toPx()
+            drawRoundRect(
+                color = tone.copy(alpha = if (next) 0.55f else 0.28f),
+                topLeft = Offset(stroke / 2f, stroke / 2f),
+                size = Size(this.size.width - stroke, this.size.height - stroke),
+                cornerRadius = CornerRadius(this.size.width * CORNER - stroke / 2f),
+                style = Stroke(stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash * 0.75f))),
+            )
+        },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (next) Icon(Lucide.Plus, null, Modifier.fillMaxSize(0.42f), tint = tone.copy(alpha = 0.7f))
+    }
+}

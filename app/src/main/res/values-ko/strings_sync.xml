@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_action">Play와 동기화</string>
+    <string name="sync_checking">Play를 확인하고 있어요. 1분 정도 걸릴 수 있어요.</string>
+    <string name="sync_has_changes">Play에 바뀐 내용이 있어요</string>
+    <string name="sync_see">보기</string>
+    <string name="sync_up_to_date">Play와 똑같아요</string>
+    <string name="sync_public_now">이제 Play에 공개돼 있어요</string>
+    <string name="sync_mark_live">출시됨으로 변경</string>
+    <string name="sync_updated">업데이트했어요</string>
+    <string name="sync_updated_public">업데이트했어요. 이제 Play에 공개돼 있어요</string>
+    <string name="sync_kept">그대로 뒀어요</string>
+    <string name="sync_no_answer">Play가 응답하지 않았어요</string>
+    <string name="sync_not_visible">Play에서 테스터 그룹에 앱이 안 보여요</string>
+    <string name="sync_how_to_fix">해결 방법</string>
+    <string name="sync_not_on_play">지금은 Play에서 찾을 수 없어요</string>
+    <string name="sync_paused">Play 확인을 잠시 멈췄어요. 나중에 다시 시도해 주세요.</string>
+    <string name="sync_limit_hour">확인을 너무 많이 했어요. 1시간 후에 다시 시도해 주세요.</string>
+    <plurals name="sync_limit_minutes">
+        <item quantity="other">확인을 너무 많이 했어요. %1$d분 후에 다시 시도해 주세요.</item>
+    </plurals>
+    <string name="sync_sheet_title">Play에서 업데이트</string>
+    <string name="sync_show_all">모두 보기</string>
+    <string name="sync_keep_mine">내 것 유지</string>
+    <string name="sync_not_saved">저장하지 못했어요. 인터넷 연결을 확인해 주세요.</string>
+    <string name="sync_developer">개발자</string>
+    <string name="sync_heard_now">내 정보: %1$s</string>
+</resources>

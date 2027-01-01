@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_action">Sinkronkan dengan Play</string>
+    <string name="sync_checking">Mengecek Play. Bisa sampai satu menit.</string>
+    <string name="sync_has_changes">Ada perubahan di Play</string>
+    <string name="sync_see">Lihat</string>
+    <string name="sync_up_to_date">Sudah sama dengan Play</string>
+    <string name="sync_public_now">Sekarang tampil untuk umum di Play</string>
+    <string name="sync_mark_live">Tandai sudah rilis</string>
+    <string name="sync_updated">Diperbarui</string>
+    <string name="sync_updated_public">Diperbarui. Sekarang tampil untuk umum di Play</string>
+    <string name="sync_kept">Tidak diubah</string>
+    <string name="sync_no_answer">Play tidak merespons</string>
+    <string name="sync_not_visible">Play tidak menampilkannya ke grup tester kami</string>
+    <string name="sync_how_to_fix">Cara memperbaiki</string>
+    <string name="sync_not_on_play">Belum ketemu di Play saat ini</string>
+    <string name="sync_paused">Cek Play sedang dijeda. Coba lagi nanti.</string>
+    <string name="sync_limit_hour">Sudah banyak cek. Coba lagi dalam 1 jam.</string>
+    <plurals name="sync_limit_minutes">
+        <item quantity="other">Sudah banyak cek. Coba lagi dalam %1$d menit.</item>
+    </plurals>
+    <string name="sync_sheet_title">Update dari Play</string>
+    <string name="sync_show_all">Lihat semua</string>
+    <string name="sync_keep_mine">Pakai punyaku</string>
+    <string name="sync_not_saved">Belum tersimpan. Cek koneksi.</string>
+    <string name="sync_developer">Developer</string>
+    <string name="sync_heard_now">Punyamu: %1$s</string>
+</resources>

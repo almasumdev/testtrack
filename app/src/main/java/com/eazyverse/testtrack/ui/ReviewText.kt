@@ -47,8 +47,6 @@ internal fun ReviewAppRow(
             live,
             packageName,
             trailing = if (offline) ({ StatusChip(tr(R.string.review_app_offline), Tone.PLAIN, size = ChipSize.LARGE) }) else null,
-            subGap = 0.dp,
-            subStyle = TextStyles.DeveloperStyle,
         )
         if (owner.isNotBlank()) {
             Text(

@@ -57,6 +57,7 @@ internal fun withCrewExtras(
     return CrewActions(
         onOpen = base.onOpen,
         onOpenAll = base.onOpenAll,
+        onOpenAllInOrder = base.onOpenAllInOrder,
         onInstall = base.onInstall,
         onReport = base.onReport,
         onLeave = base.onLeave,

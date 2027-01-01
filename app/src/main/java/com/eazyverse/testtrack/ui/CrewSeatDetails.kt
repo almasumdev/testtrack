@@ -314,6 +314,11 @@ private fun SeatPrice(
             RowPill(tr(R.string.seat_price_open_circle), PillKind.SOFT, onClick = onOpenCircle)
         }
     }
+    val offer = rememberVolunteerOffer()
+    if (short && offer != null) {
+        Spacer(Modifier.height(12.dp))
+        VolunteerRow(offer)
+    }
     Spacer(Modifier.height(16.dp))
     val bold = SpanStyle(fontWeight = FontWeight.SemiBold, color = t.text)
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {

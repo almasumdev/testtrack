@@ -76,7 +76,7 @@ private val youtubeLink
 @Suppress("ktlint:standard:property-naming")
 internal val COMMUNITY: List<CommunityLink>
     get() =
-        listOf(whatsappLink, whatsappChannelLink, telegramLink, facebookLink, websiteLink, githubLink, youtubeLink)
+        listOf(whatsappLink, facebookLink, telegramLink, whatsappChannelLink, websiteLink, youtubeLink, githubLink)
             .filter { it.url.isNotBlank() }
 
 /**

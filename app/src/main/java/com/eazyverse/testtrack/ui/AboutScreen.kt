@@ -14,6 +14,7 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.viewmodel.ReviewMoment
+import com.eazyverse.testtrack.viewmodel.noteCommunityOpened
 import mkit.ui.AboutApp
 import mkit.ui.AboutFooter
 import mkit.ui.AboutRating
@@ -86,7 +87,22 @@ fun AboutScreen(onBack: () -> Unit) {
             ),
         title = tr(R.string.you_about_title),
         onBack = onBack,
-        extra = if (COMMUNITY.isEmpty()) null else ({ CommunityBlock(COMMUNITY) }),
+        extra =
+            if (COMMUNITY.isEmpty()) {
+                null
+            } else {
+                (
+                    {
+                        CommunityBlock(COMMUNITY) {
+                            if (it.use ==
+                                CommunityUse.ASK
+                            ) {
+                                noteCommunityOpened(context)
+                            }
+                        }
+                    }
+                )
+            },
     )
 
     if (lowStar > 0) {

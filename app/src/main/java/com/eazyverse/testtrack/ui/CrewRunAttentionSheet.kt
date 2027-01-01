@@ -29,6 +29,7 @@ internal fun CrewRunAttentionSheet(
                 },
             ),
         onDismiss = onDismiss,
+        gap = AppRowGap,
         leading = { IconTile(Lucide.TriangleAlert, 36.dp, Tone.WARN, corner = 12.dp, glyph = 18.dp, tint = Tone.WARN.ink()) },
     ) { close ->
         if (attention.apps.isEmpty()) item { Text(tr(R.string.run_attention_ready)) }
@@ -39,15 +40,19 @@ internal fun CrewRunAttentionSheet(
                     ?: CrewSeat(app.id, app.label, app.owner, app.packageName, ownerKey = app.ownerKey)
             val state = crewRunAppState(app, seat, CrewRunAppKind.REQUIRED, actions)
             val act = { close { if (state.action != null) state.run() else crew?.let { onOpenCrew(it.id) } } }
-            HairlineRow(
-                leading = { AppMark(app.packageName, app.label, seat.icon, size = 44.dp) },
-                title = app.label,
+            AppRow(
+                app.label,
+                app.packageName,
+                seat.icon,
                 note = AnnotatedString(state.text),
+                end =
+                    AppEnd.Pill(
+                        state.action ?: tr(R.string.run_view_crew),
+                        busy = actions.busySeat == app.id || state.busy,
+                        onClick = act,
+                    ),
                 onClick = act,
-                trailing = {
-                    val busy = actions.busySeat == app.id || state.busy
-                    RowPill(state.action ?: tr(R.string.run_view_crew), PillKind.SOFT, busy = busy, onClick = act)
-                },
+                opens = false,
             )
         }
     }

@@ -91,7 +91,7 @@ internal fun SeatSignInSheet(
         notified = if (told) tr(R.string.common_edit_told) else null,
         onSave = onSave,
         onDismiss = onDismiss,
-        leading = { AppMark(seat.packageName, seat.appName, seat.icon, size = 44.dp) },
+        leading = { AppMark(seat.packageName, seat.appName, seat.icon, size = AppIconSize.Head) },
     ) { SeatSignInFields(edit, busy) }
 }
 

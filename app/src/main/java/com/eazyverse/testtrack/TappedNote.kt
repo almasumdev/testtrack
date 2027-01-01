@@ -3,6 +3,7 @@ package com.eazyverse.testtrack
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -14,7 +15,9 @@ import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.domain.TapTarget
 import com.eazyverse.testtrack.domain.tapTarget
 import com.eazyverse.testtrack.ui.CrewViewModel
+import com.eazyverse.testtrack.ui.FeedTab
 import com.eazyverse.testtrack.ui.FeedViewModel
+import com.eazyverse.testtrack.viewmodel.TopCardViewModel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.encodeToString
@@ -106,6 +109,12 @@ internal fun OpenNoteOnTap(
         nav.popBackStack(Routes.HOME, false)
         when (target) {
             is TapTarget.Review -> openReview(nav, ViewModelProvider(home)[FeedViewModel::class.java], note, context, target.reviewId)
+            TapTarget.Notice -> {
+                ViewModelProvider(context.findActivity() as ComponentActivity)[TopCardViewModel::class.java].expectNotice()
+                // The card is on Circle's Feedback, not on the reader's own two lists.
+                ViewModelProvider(home)[FeedViewModel::class.java].show(FeedTab.FEEDBACK)
+                note.circle.value = true
+            }
             TapTarget.Invites -> if (Session.signedIn) nav.push(Routes.INVITES)
             is TapTarget.CrewTab -> {
                 note.crew.value = true

@@ -52,7 +52,10 @@
     <string name="srv_app_delete_in_crew">এটা একটা crew-তে অপেক্ষায় আছে। আগে তুলে নিন।</string>
     <string name="srv_app_delete_open_request">এর একটা ফিডব্যাক রিকোয়েস্ট খোলা আছে। আগে বন্ধ করুন।</string>
     <string name="srv_app_delete_had_feedback">এটার ফিডব্যাক এসেছে, তাই এর Record থেকে যায়।</string>
-    <string name="srv_app_move_not_visible">Play এখনো %1$s গ্রুপকে অ্যাপটা দেখাচ্ছে না। আপনার closed track-এর টেস্টার হিসেবে ওই গ্রুপ যোগ করে একটা রিলিজ রোলআউট করুন, তারপর \"আমার অ্যাপ\"-এ গিয়ে অ্যাপটা আবার চেক করুন। ততদিন আপনার অ্যাপ ভেরিফাই করাই থাকবে।</string>
+    <string name="srv_app_move_not_visible">Play এখনো %1$s গ্রুপকে অ্যাপটা দেখাচ্ছে না। আপনার closed track-এর টেস্টার হিসেবে ওই গ্রুপ যোগ করে একটা রিলিজ রোলআউট করুন, তারপর \"এখনই ভেরিফাই\"-তে ট্যাপ করুন। ততদিন আপনার অ্যাপ ভেরিফাই করাই থাকবে।</string>
+    <string name="srv_app_sync_not_verified">আগে অ্যাপটা ভেরিফাই করুন। তারপর Play-এর সাথে সিঙ্ক করতে পারবেন।</string>
+    <string name="srv_app_sync_wait">এইমাত্র Play-তে অ্যাপটা চেক করা হয়েছে। এক মিনিট পরে আবার সিঙ্কে ট্যাপ করুন।</string>
+    <string name="srv_app_sync_again">আবার সিঙ্কে ট্যাপ করুন। আগে Play-তে নতুন করে দেখতে হবে।</string>
 
     <!-- ===== Signing in and the session. ===== -->
     <string name="srv_auth_sign_in">এটা করতে সাইন-ইন করুন।</string>

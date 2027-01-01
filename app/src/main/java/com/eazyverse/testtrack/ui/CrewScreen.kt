@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.CardPlace
 import com.eazyverse.testtrack.domain.ChatSignals
 import com.eazyverse.testtrack.domain.WireReason
 import com.eazyverse.testtrack.domain.firstWord
@@ -154,7 +155,9 @@ fun CrewScreen(
                 when ((shown as? CrewPane.Tab)?.phase) {
                     null ->
                         if (shown == CrewPane.Offline) {
-                            RobotOffline(tr(R.string.seat_crews_not_loaded), onRetry = { vm.load(context) })
+                            UnderTopCard(CardPlace.CREW) {
+                                RobotOffline(tr(R.string.seat_crews_not_loaded), onRetry = { vm.load(context) })
+                            }
                         } else {
                             CrewTabLoading()
                         }
@@ -258,6 +261,8 @@ class CrewActions(
     val onReport: (CrewSeat) -> Unit,
     val onLeave: (CrewSeat) -> Unit,
     val onTakeSeat: () -> Unit,
+    /** One crew's Open all from its own page, in the order the page shows its apps. */
+    val onOpenAllInOrder: (String, List<String>) -> Unit = { id, _ -> onOpenAll(id) },
     /** An answer for an app waiting on members. */
     val onVote: (CrewSeat, Boolean) -> Unit = { _, _ -> },
     /** Whether an app is on this phone, which decides whether its row offers Install or Open. */

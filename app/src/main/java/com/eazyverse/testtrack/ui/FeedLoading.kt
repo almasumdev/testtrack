@@ -20,7 +20,7 @@ internal fun FeedRequestLoadingCard() {
     TicketFrame(
         modifier = Modifier.semantics { contentDescription = tr(R.string.circle_loading_content) },
         onClick = null,
-        leading = { Skeleton(width = 52.dp, height = 52.dp, corner = 14.dp) },
+        leading = { Skeleton(rowIconSize(), rowIconSize(), appIconCorner(rowIconSize())) },
         stub = {
             TicketStubFrame(null) {
                 Image(rememberTicketMark(t.card), null, Modifier.size(16.dp).rotate(-12f))

@@ -7,21 +7,18 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -77,47 +74,6 @@ fun CardRule() {
             .height(1.dp)
             .background(Tt.colors.glassBorder),
     )
-}
-
-/**
- * An app's face on a card, before there is a real icon to draw.
- *
- * [AppIcon] cannot help here. It reads the icon out of PackageManager, which works everywhere else
- * in this app because everywhere else the app is one you are testing and therefore installed. In
- * Circle it never is: not having it yet is the reason the post exists. So this stands in until a
- * post carries an icon URL and Coil draws it, which is a field on the model and a swap of this one
- * composable.
- *
- * Tinted from the name rather than left grey, which is the whole difference between a mark and a
- * missing image. Three grey letter tiles down a list read as three things that failed to load;
- * three coloured ones read as three different apps, which is the job the icon does in a list
- * anyway. Hue comes off the name so it is stable across sessions and devices with nothing stored,
- * and saturation and lightness are fixed, so every tile has the same weight and they look like a
- * set rather than a paint box.
- *
- * Deliberately not built from the status tones. Green, amber and rose all mean something specific
- * elsewhere in this app, and one of them means it on this very card, where a reviewed post carries
- * a green Done pill.
- */
-@Composable
-fun AppTile(
-    name: String,
-    size: Dp = 44.dp,
-    outline: Color = Color.Unspecified,
-) {
-    val (fill, ink) = Tt.colors.nameTile((name.hashCode().rem(360) + 360).rem(360).toFloat())
-    Box(
-        Modifier
-            .size(size)
-            .appIconOutline(outline)
-            // The same corner ratio AppIcon rounds a real icon by, so nothing shifts when one
-            // takes this one's place.
-            .clip(RoundedCornerShape(size * 0.3f))
-            .background(fill),
-        contentAlignment = Alignment.Center,
-    ) {
-        AppInitial(name, size, ink)
-    }
 }
 
 /** What both ways in to posting are labelled. One word for one action, in one place. */
@@ -298,15 +254,14 @@ fun FeedRequestCard(
     // The list holds only requests the reader can still start (FeedViewModel.openPosts), and those
     // whose slots are all held for now: faded and said, since one may open within the hour.
     val full = post.fullNow == true
-    val faded = if (full) Modifier.alpha(0.5f) else Modifier
     TicketCard(
-        leading = { Box(faded) { AppMark(post.packageName, post.appName, post.icon, size = 52.dp) } },
+        leading = { AppMark(post.packageName, post.appName, post.icon, size = rowIconSize()) },
         title = post.appName,
         note = if (full) tr(R.string.circle_feed_full) else note,
         noteTone = if (full) Tt.colors.warn else Tt.colors.text3,
         noteWeight = if (full) FontWeight.SemiBold else FontWeight.Normal,
-        noteLines = if (full) 2 else 1,
         onClick = if (post.mine) null else onReview,
-        stub = { Box(faded.fillMaxHeight()) { TicketStub(post.reward, post.mine) } },
+        dimmed = full,
+        stub = { TicketStub(post.reward, post.mine) },
     )
 }

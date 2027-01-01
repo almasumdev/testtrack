@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_action">Sincronizar con Play</string>
+    <string name="sync_checking">Consultando Play. Puede tardar un minuto.</string>
+    <string name="sync_has_changes">Hay cambios en Play</string>
+    <string name="sync_see">Ver</string>
+    <string name="sync_up_to_date">Igual que en Play</string>
+    <string name="sync_public_now">Play ya la muestra a todos</string>
+    <string name="sync_mark_live">Marcar como publicada</string>
+    <string name="sync_updated">Actualizada</string>
+    <string name="sync_updated_public">Actualizada. Play ya la muestra a todos</string>
+    <string name="sync_kept">Se quedó como estaba</string>
+    <string name="sync_no_answer">Play no respondió</string>
+    <string name="sync_not_visible">Play no la muestra a nuestro grupo de testers</string>
+    <string name="sync_how_to_fix">Cómo arreglarlo</string>
+    <string name="sync_not_on_play">Ahora no aparece en Play</string>
+    <string name="sync_paused">Las consultas a Play están en pausa. Intenta más tarde.</string>
+    <string name="sync_limit_hour">Hiciste muchas consultas. Intenta de nuevo en 1 hora.</string>
+    <plurals name="sync_limit_minutes">
+        <item quantity="one">Hiciste muchas consultas. Intenta de nuevo en %1$d minuto.</item>
+        <item quantity="many">Hiciste muchas consultas. Intenta de nuevo en %1$d minutos.</item>
+        <item quantity="other">Hiciste muchas consultas. Intenta de nuevo en %1$d minutos.</item>
+    </plurals>
+    <string name="sync_sheet_title">Actualizar desde Play</string>
+    <string name="sync_show_all">Ver todo</string>
+    <string name="sync_keep_mine">Dejar lo mío</string>
+    <string name="sync_not_saved">No se guardó. Revisa tu conexión.</string>
+    <string name="sync_developer">Desarrollador</string>
+    <string name="sync_heard_now">Lo tuyo: %1$s</string>
+</resources>

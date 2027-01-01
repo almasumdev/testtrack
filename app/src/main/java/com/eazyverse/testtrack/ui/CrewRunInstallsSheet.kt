@@ -20,6 +20,7 @@ internal fun CrewRunInstallsSheet(
     PickerListSheet(
         title = tr(R.string.run_installs_title),
         onDismiss = onDismiss,
+        gap = AppRowGap,
         leading = { IconTile(Lucide.Download, 36.dp, corner = 12.dp, glyph = 18.dp, tint = Tone.ACCENT.ink()) },
     ) { close ->
         if (apps.isEmpty()) item { Text(tr(R.string.run_installs_ready)) }
@@ -30,15 +31,17 @@ internal fun CrewRunInstallsSheet(
                     if (seat != null) actions.onInstall(seat) else actions.onUpdateApp(app)
                 }
             }
-            HairlineRow(
-                leading = { AppMark(app.packageName, app.label, seat?.icon.orEmpty(), size = 44.dp) },
-                title = app.label,
+            AppRow(
+                app.label,
+                app.packageName,
+                seat?.icon.orEmpty(),
                 note =
                     AnnotatedString(
                         tr(if (actions.isInstalled(app.packageName)) R.string.run_installs_get_play else R.string.run_installs_missing),
                     ),
+                end = AppEnd.Pill(tr(R.string.common_install), onClick = install),
                 onClick = install,
-                trailing = { RowPill(tr(R.string.common_install), PillKind.SOFT, onClick = install) },
+                opens = false,
             )
         }
     }
