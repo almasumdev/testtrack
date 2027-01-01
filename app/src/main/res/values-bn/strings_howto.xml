@@ -68,7 +68,7 @@
     <string name="howto_vol_install">3 ঘণ্টার মধ্যে সব অ্যাপ ইনস্টল করুন। তাহলেই আপনি crew-তে।</string>
     <string name="howto_vol_nightly">প্রতি রাতে রাত 12টার আগে সবগুলো খুলুন।</string>
     <string name="howto_vol_pays">প্রতিটা পুরো রাতের জন্য [b]%1$s[/b]।</string>
-    <string name="howto_vol_late">6 ঘণ্টার কম বাকি থাকতে জয়েন করেছেন? [b]আজ রাত অপশনাল[/b], তবু tix পাবেন।</string>
+    <string name="howto_vol_late">6 ঘণ্টার কম বাকি থাকতে জয়েন করেছেন? [b]আজ রাত অপশনাল[/b]। সব অ্যাপ খুললে আজও tix পাবেন।</string>
     <string name="howto_invite_send">TestTrack-এ নতুন এমন কোনো ডেভেলপারকে লিংকটা পাঠান।</string>
     <string name="howto_invite_pays">তাঁকে 60 দিনের মধ্যে প্রথম crew-তে জয়েন করতে হবে। তাঁর অ্যাপ থাকা অবস্থায় crew শেষ হলে আপনারা দুজনই [b]100 tix[/b] পাবেন।</string>
     <string name="howto_ask_app">আপনার অ্যাপ বেছে নিন।</string>

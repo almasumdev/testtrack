@@ -68,7 +68,7 @@
     <string name="howto_vol_install">ثبّت كل التطبيقات خلال 3 ساعات، فتصبح ضمن المجموعة.</string>
     <string name="howto_vol_nightly">افتحها كلها كل يوم قبل منتصف الليل.</string>
     <string name="howto_vol_pays">تكسب [b]%1$s[/b] عن كل يوم تفتح فيه كل التطبيقات.</string>
-    <string name="howto_vol_late">انضممت وبقي أقل من 6 ساعات؟ [b]يوم اليوم اختياري[/b] وتكسب منه أيضًا.</string>
+    <string name="howto_vol_late">انضممت وبقي أقل من 6 ساعات؟ [b]يوم اليوم اختياري[/b]، وإن فتحت كل التطبيقات تكسب منه أيضًا.</string>
     <string name="howto_invite_send">أرسله إلى مطور جديد على TestTrack.</string>
     <string name="howto_invite_pays">عليه أن ينضم إلى أول مجموعة له خلال 60 يومًا. وعندما تنتهي وتطبيقه فيها، يكسب كل منكما [b]100 tix[/b].</string>
     <string name="howto_ask_app">اختر تطبيقك.</string>

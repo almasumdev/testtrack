@@ -68,7 +68,7 @@
     <string name="howto_vol_install">Установите все приложения за 3 часа, и вы в команде.</string>
     <string name="howto_vol_nightly">Открывайте все приложения каждый день до полуночи.</string>
     <string name="howto_vol_pays">[b]%1$s[/b] за каждый полный день.</string>
-    <string name="howto_vol_late">Вступили меньше чем за 6 часов до полуночи? [b]Сегодня по желанию[/b], но tix всё равно начислят.</string>
+    <string name="howto_vol_late">Вступили меньше чем за 6 часов до полуночи? [b]Сегодня по желанию[/b]. Если откроете все приложения, tix тоже начислят.</string>
     <string name="howto_invite_send">Отправьте ссылку разработчику, которого ещё нет в TestTrack.</string>
     <string name="howto_invite_pays">Он должен вступить в первую команду в течение 60 дней. Когда она закончит, а его приложение останется в ней, вы оба получите [b]100 tix[/b].</string>
     <string name="howto_ask_app">Выберите приложение.</string>

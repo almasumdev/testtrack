@@ -118,7 +118,7 @@
     <!-- %1$s is an amount such as "20 tix". A full night is one with every app opened. -->
     <string name="howto_vol_pays">[b]%1$s[/b] par soir complet.</string>
     <!-- "left" is time left before midnight. -->
-    <string name="howto_vol_late">Vous arrivez à moins de 6 heures de minuit ? [b]Ce soir est facultatif[/b] et rapporte quand même.</string>
+    <string name="howto_vol_late">Vous arrivez à moins de 6 heures de minuit ? [b]Ce soir est facultatif[/b]. Si vous ouvrez toutes les applis, il rapporte aussi.</string>
 
     <!-- Invite a developer. -->
     <string name="howto_invite_send">Envoyez le lien à un développeur qui découvre TestTrack.</string>

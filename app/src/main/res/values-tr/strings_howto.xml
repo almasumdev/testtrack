@@ -68,7 +68,7 @@
     <string name="howto_vol_install">Tüm uygulamaları 3 saat içinde yükle. Sonra ekiptesin.</string>
     <string name="howto_vol_nightly">Her gün gece yarısından önce hepsini aç.</string>
     <string name="howto_vol_pays">Tam olan her gün için [b]%1$s[/b].</string>
-    <string name="howto_vol_late">Gece yarısına 6 saatten az kala mı katıldın? [b]Bugün isteğe bağlı[/b], yine de kazandırır.</string>
+    <string name="howto_vol_late">Gece yarısına 6 saatten az kala mı katıldın? [b]Bugün isteğe bağlı[/b]. Tüm uygulamaları açarsan yine kazandırır.</string>
     <string name="howto_invite_send">Bağlantıyı TestTrack\'te yeni olan bir geliştiriciye gönder.</string>
     <string name="howto_invite_pays">60 gün içinde ilk ekibine katılması gerekir. Uygulaması ekipteyken ekip bitince ikiniz de [b]100 tix[/b] alırsınız.</string>
     <string name="howto_ask_app">Uygulamanı seç.</string>

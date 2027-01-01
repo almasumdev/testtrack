@@ -68,7 +68,7 @@
     <string name="howto_vol_install">Install semua aplikasi dalam 3 jam. Setelah itu kamu resmi ikut.</string>
     <string name="howto_vol_nightly">Buka semuanya setiap hari, sebelum tengah malam.</string>
     <string name="howto_vol_pays">[b]%1$s[/b] untuk tiap hari penuh.</string>
-    <string name="howto_vol_late">Gabung saat sisa waktu kurang dari 6 jam? [b]Hari ini opsional[/b] dan tetap dibayar.</string>
+    <string name="howto_vol_late">Gabung saat sisa waktu kurang dari 6 jam? [b]Hari ini opsional[/b]. Kalau semua aplikasi dibuka, tetap dibayar.</string>
     <string name="howto_invite_send">Kirim ke developer yang belum pernah pakai TestTrack.</string>
     <string name="howto_invite_pays">Mereka gabung crew pertama dalam 60 hari. Kalau crew itu selesai dan aplikasi mereka masih ikut, kalian berdua dapat [b]100 tix[/b].</string>
     <string name="howto_ask_app">Pilih aplikasi kamu.</string>
