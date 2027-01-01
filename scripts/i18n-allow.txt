@@ -148,3 +148,4 @@ ui/VolunteerSetupPreviews.kt | Plant Diary | a preview's name or sample data, on
 ui/VolunteerSetupPreviews.kt | Daily Tasks | a preview's name or sample data, only the IDE shows it
 ui/VolunteerSetupPreviews.kt | Trail Notes | a preview's name or sample data, only the IDE shows it
 ui/VolunteerSetupPreviews.kt | Crew 65 | a preview's name or sample data, only the IDE shows it
+viewmodel/DockTicker.kt | ${now - clock.framedAt} ms ago | part of an error report for the team, never shown
