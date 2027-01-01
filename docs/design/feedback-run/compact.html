@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback control, compact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css" rel="stylesheet">
+<style>
+/* Control colours: ui/theme/Tokens.kt, OceanLight and OceanDark. 1dp = 1px inside a phone. */
+:root,.light{--text:#142F43;--text2:#203A4E;--text4:#59758A;--glass:#F2F9FD;--glass2:#DFEDF6;--border:#B7D1E2;--strong:#789AAF;--accent:#3A5B73;--accentInk:#22394B;--ok:#246B59;--okBg:rgba(36,107,89,.12);--onOk:#fff;--warn:#8A611C;--warnBg:rgba(154,110,36,.14);
+--tile:#DCE6EE;--tileInk:#3A5B73;--ring:rgba(20,47,67,.14);
+--lift:0 3px 6px rgba(16,47,70,.22),0 1px 2px rgba(16,47,70,.16);
+--p:#fff;--pt:#1F1F1F;--pt2:#5A5E63;--pl:#C4C7CC;--pb:#0B57D0;--pbt:#fff;--pc:#E8EDF7;--pd:#B3261E;--pbg:#8d9094}
+.dark{--text:#ECEEF0;--text2:#BCC1C6;--text4:#80878D;--glass:#1C1E20;--glass2:#292C2F;--border:#383C41;--strong:#666D74;--accent:#4A7290;--accentInk:#93B3CA;--ok:#83D8C4;--okBg:rgba(131,216,196,.12);--onOk:#0F1011;--warn:#D8B774;--warnBg:rgba(216,183,116,.14);
+--tile:#2A2D31;--tileInk:#93B3CA;--ring:rgba(255,255,255,.16);
+--lift:0 3px 6px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.4);
+--p:#131314;--pt:#E3E3E3;--pt2:#A9ACB0;--pl:#444746;--pb:#A8C7FA;--pbt:#062E6F;--pc:#282A2C;--pd:#F2B8B5;--pbg:#0a0a0b}
+*{box-sizing:border-box;margin:0}
+body{background:#F7FCFF;color:#142F43;font-family:Barlow,sans-serif;--z:.7}
+main{max-width:1480px;margin:0 auto;padding:28px 28px 72px}
+h1{font:700 26px/32px Barlow}
+h2{font:700 20px/26px Barlow;margin:52px 0 16px}
+.frames{display:flex;flex-wrap:wrap;gap:28px 24px;align-items:flex-start}
+figcaption{font:600 15px/20px Barlow;margin-bottom:8px;max-width:calc(360px*var(--z))}
+.wide figcaption{max-width:none}
+.pz{zoom:var(--z)}
+.three{display:flex;gap:40px;margin-top:20px;flex-wrap:wrap}
+.three figure{--z:.86}
+.three figcaption{font-size:18px;line-height:24px}
+.num{display:grid;grid-template-columns:auto auto auto;gap:2px 14px;justify-content:start;margin-top:12px;font:500 15px/21px Barlow;color:#203A4E}
+.num b{font:600 15px/21px "IBM Plex Mono",monospace;color:#142F43}
+.near{display:flex;flex-wrap:wrap;gap:28px 30px;align-items:flex-end}
+.near>div{display:flex;flex-direction:column;align-items:center;gap:12px;font:600 15px/19px Barlow;text-align:center}
+.near .c{zoom:2}.near .c.x3{zoom:3}.near .c.x1{zoom:1}.near.ic .pair{display:flex;gap:14px;align-items:center}
+.src{width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:conic-gradient(#dfe6eb 25%,#fff 0 50%,#dfe6eb 0 75%,#fff 0) 0 0/16px 16px}
+h3{font:600 15px/20px Barlow;margin:34px 0 14px}
+.near span.l{max-width:112px;min-height:38px}
+
+/* phone */
+.ph{position:relative;width:360px;height:780px;border-radius:34px;overflow:hidden;background:var(--p);color:var(--pt);font-family:Roboto,sans-serif;box-shadow:0 0 0 1px rgba(20,47,67,.35),0 10px 24px rgba(16,47,70,.12)}
+.ph.land{width:780px;height:360px}
+.ph i,.ctl i{font-style:normal;line-height:1;display:inline-flex}
+.sb{position:absolute;left:0;right:0;top:0;height:32px;display:flex;align-items:center;gap:6px;padding:0 20px;font:500 13px/32px Roboto;color:#fff;z-index:3}
+.sb.ink{color:var(--pt)}
+.sb .rec{background:#D32F2F;color:#fff;border-radius:9px;height:17px;padding:0 7px;font-size:11px;display:flex;align-items:center}
+.sb .r{margin-inline-start:auto;display:flex;gap:5px;font-size:13px}
+.nav{position:absolute;left:50%;bottom:8px;width:120px;height:4px;margin-left:-60px;border-radius:4px;background:var(--pt2);opacity:.75;z-index:9}
+.back{position:absolute;inset:0;background:var(--pbg)}
+.back .q{position:absolute;left:22px;right:72px;top:38px;height:44px;border-radius:22px;background:rgba(0,0,0,.12)}
+.back .q2{position:absolute;right:22px;top:42px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.2)}
+.back .g{position:absolute;left:22px;right:22px;top:112px;height:90px;border-radius:12px;background:rgba(0,0,0,.1)}
+.sheet{position:absolute;left:0;right:0;top:190px;bottom:0;background:var(--p);border-radius:28px 28px 0 0;overflow:hidden}
+.gh{height:54px;display:flex;align-items:center;padding:0 16px 0 22px;font:500 19px/54px Roboto;color:var(--pt2);letter-spacing:-.3px;position:relative;z-index:2;background:var(--p)}
+.gh.line{border-bottom:1px solid var(--pl)}
+.gh i{font-size:20px;color:var(--pt);margin-inline-start:22px}.gh i:first-of-type{margin-inline-start:auto}
+.pg{padding:12px 22px}
+.top{display:flex;gap:22px}
+.top .pn{font:400 22px/29px Roboto}.top .dv{font:500 13px/19px Roboto;color:var(--pb)}.top .ia{font:400 12px/17px Roboto;color:var(--pt2)}
+.ai{display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.bt{display:flex;gap:10px;margin-top:16px}
+.bt span{flex:1;height:38px;border-radius:19px;border:1px solid var(--pl);color:var(--pb);display:flex;align-items:center;justify-content:center;font:500 14px/20px Roboto}
+.bt .f{background:var(--pb);color:var(--pbt);border-color:transparent}
+.wn{display:flex;gap:16px;margin-top:24px;color:var(--pd);font:400 13.5px/19px Roboto}.wn i{font-size:15px;margin-top:2px}
+.hd{display:flex;align-items:center;justify-content:space-between;font:500 17px/24px Roboto}
+.hd .rd{width:28px;height:28px;border-radius:50%;background:var(--pc);display:flex;align-items:center;justify-content:center;font-size:15px}
+.sm{font:400 12px/17px Roboto;color:var(--pt2)}.tx{font:400 13.5px/19px Roboto;color:var(--pt2)}
+.stars{display:flex;justify-content:space-between;font-size:24px;color:var(--pt2)}
+.lk{font:500 14px/20px Roboto;color:var(--pb)}
+.at{position:absolute;left:22px;right:22px}
+.tiles{display:flex;gap:10px}.tiles u{width:98px;height:98px;border-radius:20px;flex:none}
+.sk{background:var(--pc);border-radius:8px;display:block}
+.home{position:absolute;inset:0;background:linear-gradient(160deg,#C9B6DE,#8AA6E3 45%,#3E62C4 75%,#7C8FE0)}
+.home .gr{position:absolute;left:26px;right:26px;top:250px;display:grid;grid-template-columns:repeat(4,52px);justify-content:space-between;gap:34px 0}
+.home .dk{position:absolute;left:26px;right:26px;bottom:44px;display:flex;justify-content:space-between}
+.kb{position:absolute;left:0;right:0;bottom:0;top:490px;background:#E6E9EF;z-index:20;padding:44px 4px 0;color:#1F1F1F}
+.kb div{display:flex;justify-content:center;gap:5px;margin-bottom:9px}
+.kb u{flex:0 1 31px;height:42px;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font:400 19px/1 Roboto}
+.kb u.k{flex:0 0 46px;background:#CBD0DA}.kb u.s{flex:0 0 170px}
+.fld{border:2px solid var(--pb);border-radius:4px;height:96px;padding:13px 14px;font:400 15px/21px Roboto}
+.scr{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.dlg{position:absolute;left:30px;right:30px;top:208px;height:376px;background:var(--p);border-radius:6px;text-align:center;padding:112px 34px 0}
+.dlg .big{position:absolute;left:0;right:0;top:28px;font-size:72px;color:#F9BC15;justify-content:center}
+.dlg h4{font:700 19px/26px Roboto}.dlg p{font:400 13.5px/19px Roboto;color:var(--pt2);margin-top:16px}
+.dlg .rv{display:inline-flex;background:var(--pb);color:var(--pbt);border-radius:19px;height:38px;align-items:center;padding:0 18px;font:500 14px Roboto;margin-top:28px}.dlg .dn{color:var(--pb);font:500 14px/20px Roboto;margin-top:20px}
+
+/* the control */
+.ctl{text-align:start;font-family:Barlow,sans-serif;color:var(--text);background:var(--glass);box-shadow:inset 0 0 0 1px var(--border),var(--lift);border-radius:24px;flex:none}
+.ph .ctl{position:absolute;z-index:10}
+/* One rule: a circle 36, 6 from the pill on every side; the pill's 24 corner is 18 + 6. */
+.up{width:48px;display:flex;flex-direction:column;align-items:center;padding:6px 0;gap:6px}
+.up.one{gap:12px}
+.up .ct,.up .aw{height:14px;text-align:center}
+.fl{height:48px;display:flex;align-items:center;padding:0 6px;gap:6px;width:max-content;max-width:296px}
+.fl .w{margin:0 2px;max-width:150px;min-width:0}
+.ct{font:500 12.5px/14px "IBM Plex Mono",monospace;color:var(--text4);white-space:nowrap;font-variant-numeric:tabular-nums}
+.aw{font:500 12.5px/14px Barlow;color:var(--text4);white-space:nowrap}
+.nm{font:600 14px/20px Barlow;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g{display:block;flex:none}
+.rb{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;flex:none}
+.rb.q{background:var(--glass2)}
+.rb.w1{background:var(--warnBg);color:var(--warn)}
+.ci{position:relative;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
+.ci::after,.th::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ring)}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--accent);border-bottom-color:transparent;border-left-color:transparent;animation:sp .9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sg{width:36px;height:68px;border-radius:18px;background:var(--okBg);color:var(--ok);display:flex;flex-direction:column;align-items:center;padding:4px;gap:4px;flex:none}
+.fl .sg{flex-direction:row;width:68px;height:36px}
+.sg .s{width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+.th{position:relative;width:28px;height:28px;border-radius:50%;background:#fff;flex:none}
+.th::before{content:"";position:absolute;left:6px;top:7px;width:16px;height:14px;background:linear-gradient(var(--tc),var(--tc)) 0 0/5px 5px no-repeat,linear-gradient(#8d99a3,#8d99a3) 7px 1px/9px 2px no-repeat,linear-gradient(#b4bdc5,#b4bdc5) 0 8px/16px 2px no-repeat,linear-gradient(#b4bdc5,#b4bdc5) 2px 12px/12px 2px no-repeat}
+.th b{position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:50%;background:var(--ok);color:var(--onOk);display:flex;align-items:center;justify-content:center;z-index:1}
+/* Card: 30 = 20 + 10, for the icon (40) and the buttons (40) alike. */
+.op{width:232px;border-radius:30px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.op.flat{width:276px}
+.op .h{display:flex;align-items:center;gap:8px;min-height:40px}
+.op .h .w{flex:1;min-width:0;padding-inline-end:36px}
+.op .mi{position:absolute;top:22px;inset-inline-end:22px;font-size:16px;color:var(--text4)}
+.op .ln{padding:0 2px}
+.near .op,.near .ctl{position:relative}
+.ln{font:400 13px/18px Barlow;color:var(--text2)}.ln.w1{color:var(--warn);font-weight:600}.ln.w1 i{font-size:15px;vertical-align:-2px;margin-inline-end:5px;display:inline-block}
+.bs{display:flex;flex-direction:column;gap:8px}.flat .bs{flex-direction:row-reverse}.flat .bs>*{flex:1}
+.b{min-height:40px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:6px;font:700 14px/20px Barlow;letter-spacing:.1px;text-align:center}
+.b.f{background:var(--accent);color:#fff}.b.o{box-shadow:inset 0 0 0 1px var(--strong);color:var(--text2);font-weight:600}.b.wt{background:var(--glass2)}
+/* text at 2.0 */
+.x2 .up .ct{font-size:13.4px;line-height:16px;height:16px}
+.x2 .op{border-radius:32px}.x2 .op .nm{font-size:28px;line-height:36px}.x2 .op .ct{font-size:25px;line-height:28px}
+.x2 .ln{font-size:26px;line-height:34px}.x2 .b{font-size:28px;line-height:36px;padding:4px 8px}.x2 .b .g{width:30px;height:30px}
+.x2 .pn{font-size:34px;line-height:42px}.x2 .hd{font-size:30px;line-height:38px}.x2 .sm{font-size:22px;line-height:28px}.x2 .tx{font-size:25px;line-height:33px}.x2 .lk{font-size:26px;line-height:34px}.x2 .bt span{font-size:24px;height:54px;border-radius:27px}
+/* today's bar, from FeedbackDockContent.kt */
+.old{width:296px;border-radius:28px}
+.old .bar{height:56px;padding:4px;display:flex;align-items:center}.old .w{flex:1;margin:0 10px}.old .bar>.ai{margin-left:6px}
+.old .rb{width:44px;height:44px;font-size:21px}.old .sl,.pre .sl{width:48px;height:48px;display:flex;align-items:center;justify-content:center;flex:none}
+/* the first compact drawing, and the test run */
+.pre{padding:8px 0 1px;gap:0}.pre .ct{margin:8px 0 1px}.pre .rb{width:34px;height:34px;font-size:17px}
+/* the test run's ring */
+.ring{position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font:700 12px/16px "IBM Plex Mono",monospace}
+.ring svg{position:absolute;inset:0}
+.app{position:absolute;inset:0;background:#F3F7F1;color:#23402E;padding:44px 20px}
+.app h5{font:700 24px/32px Roboto;margin-bottom:16px}.app .r{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;font:500 15px/20px Roboto}.app .r p{font:400 12.5px/18px Roboto;color:#5d7365}.app .r u{width:44px;height:44px;border-radius:12px}
+@media(max-width:700px){main{padding:20px 14px 48px}body{--z:.47}.frames{gap:22px 14px}.three{gap:12px;flex-wrap:nowrap}.three figure{--z:.305;min-width:0;flex:1}.three figcaption{font-size:14px;line-height:18px}.num{grid-template-columns:auto;gap:0;font-size:13px;line-height:18px}.num b{font-size:12.5px;line-height:18px}.num span{margin-top:5px}figcaption{font-size:14px;line-height:18px}.wide{--z:.46}.near{gap:22px 14px}.near .c{zoom:1.5}.near .c.x3{zoom:2.2}#cards .c{zoom:1.25}h2{margin-top:40px}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><clipPath id="ca"><path d="M5 0H24V19Z"/></clipPath><clipPath id="cb"><path d="M0 5V24H19Z"/></clipPath></svg>
+<main>
+<h1>Feedback control, compact</h1>
+<h2 style="margin-top:20px">Close up</h2><div class="near" id="near"></div>
+<h3>Every state</h3><div class="near" id="states"></div>
+<h3>Any app icon, as it comes and in the control</h3><div class="near ic" id="icons"></div>
+<h3>Opened</h3><div class="near" id="cards"></div>
+<h2>Size on the screen</h2><div class="three" id="three"></div>
+<h2>The run</h2><div class="frames" id="run"></div>
+<h2>Opened by a tap</h2><div class="frames" id="open"></div>
+<h2>Writing, Post and Done</h2><div class="frames" id="write"></div>
+<h2>Other edges</h2><div class="frames" id="edge"></div>
+<h2>Dark</h2><div class="frames" id="dark"></div>
+<h2>Text at 2.0</h2><div class="frames" id="big"></div>
+<h2>Arabic</h2><div class="frames" id="ar"></div>
+<h2>Sideways</h2><div class="frames wide" id="land"></div>
+</main>
+<script>
+const I=n=>`<i class="icon-${n}"></i>`;
+/* The signs: 24 grid, solid, drawn at 20 in a 36 circle. */
+const G=(d,z=20,x='')=>`<svg class="g" width="${z}" height="${z}" viewBox="0 0 24 24" ${x}>${d}</svg>`;
+const S_CAM='<path fill="currentColor" fill-rule="evenodd" d="M9.3 3.4h5.4a2.6 2.6 0 0 1 2.2 1.2l1 1.6h1.7A3.4 3.4 0 0 1 23 9.6v7.6a3.4 3.4 0 0 1-3.4 3.4H4.4A3.4 3.4 0 0 1 1 17.2V9.6a3.4 3.4 0 0 1 3.4-3.4h1.7l1-1.6a2.6 2.6 0 0 1 2.2-1.2ZM12 8.6a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9Z"/>';
+const S_PLAY='<path fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" d="M7 4.5v15l12.5-7.5z"/>';
+const S_AGAIN='<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M12.5 6a7.2 7.2 0 1 1-7.2 7.2"/><path fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M12.6 1.9v8.2L7.6 6z"/>';
+const S_CHECK='<path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M4.8 12.6l4.8 4.8L19.2 7.2"/>';
+const S_NONE=`<g clip-path="url(#ca)">${S_CAM}</g><g clip-path="url(#cb)">${S_CAM}</g><path stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M3 3l18 18"/>`;
+const PLAY=G(S_PLAY,16);
+const A={r:['Pocket Recipes','chef-hat','#FF7A66','#D9433A'],s:['Steps Daily','footprints','#4BA3FF','#1F63D6'],t:['Tiny Tasks','list-checks','#7B7BFF','#4A46D0'],m:['Map Pins','map-pin','#FFA552','#D96B18'],w:['Mouse Pad','mouse','#fff','#1F7FC4','white'],o:['Night Radio','radio','#2B2F6B','#2B2F6B','own'],l:['Bird Calls','bird','#fff','#C2411C','loose'],p:['Plant Notes','leaf','#8BC34A','#4F8A1E']};
+const ai=(a,s)=>`<div class="ai" style="width:${s}px;height:${s}px;border-radius:${s*.24}px;background:linear-gradient(135deg,${a[2]},${a[3]})"><i class="icon-${a[1]}" style="font-size:${Math.round(s*.54)}px"></i></div>`;
+/* An icon cropped to a circle. Kinds: full picture, white ground, own rounded corners, loose mark on the app's quiet plate. */
+const ci=(a,s)=>{const k=a[4];const bg=k==='white'?'#fff':k==='loose'?'var(--tile)':k==='own'?a[3]:`linear-gradient(135deg,${a[2]},${a[3]})`;return `<div class="ci" style="width:${s}px;height:${s}px;background:${bg};color:${k==='white'||k==='loose'?a[3]:'#fff'}"><i class="icon-${a[1]}" style="font-size:${Math.round(s*(k==='loose'?.62:.54))}px"></i></div>`};
+const fig=(l,x)=>`<figure><figcaption>${l}</figcaption><div class="pz">${x}</div></figure>`;
+const ph=(x,c='',at='')=>`<div class="ph ${c}" ${at}>${x}<div class="nav"></div></div>`;
+const sb=(c='')=>`<div class="sb ${c}"><span>21:40</span><span class="rec">${I('cast')}</span><span class="r">${I('wifi')}${I('signal')}${I('battery-full')}</span></div>`;
+
+/* the control */
+const rb=(x,c='')=>`<span class="rb ${c}">${x}</span>`;
+const sl=x=>`<span class="sl">${x}</span>`;
+const CAM=rb(G(S_CAM)),WAIT=rb('<span class="spin"></span>','q'),GO=rb(G(S_PLAY,20,'style="margin-left:1px"'));
+const pic=(a,b='')=>`<div class="th" style="--tc:${a[3]}">${b}</div>`;
+const saved=a=>`<div class="sg">${pic(a,`<b>${G(S_CHECK,10)}</b>`)}<span class="s">${G(S_AGAIN)}</span></div>`;
+const first=a=>`<div class="sg">${pic(a)}<span class="s">${G(S_CHECK)}</span></div>`;
+const NONE=rb(G(S_NONE),'w1');
+const R='right:12px;bottom:36px';
+const up=(a,n,o={})=>`<div class="ctl up ${n?'':'one'}" style="${o.at||R}">${o.seg||''}${ci(a,36)}${n?`<div class="${o.away?'aw':'ct'}">${n}</div>`:''}${o.end||CAM}</div>`;
+const fl=(a,n,o={})=>`<div class="ctl fl" style="${o.at||''}">${o.seg||''}${ci(a,36)}<div class="w"><div class="nm">${a[0]}</div>${n?`<div class="ct">${n}</div>`:''}</div>${o.end||CAM}</div>`;
+const pre=(a,n)=>`<div class="ctl up pre" style="position:relative">${ai(a,34)}<div class="ct">${n}</div>${sl(`<span class="rb">${I('camera')}</span>`)}</div>`;
+const T={take:'Take picture',stop:'Stop',keep:'Keep the first picture',play:'Open Google Play',hint:'No Private feedback box here? Tap Stop. This app comes last next time.',hint1:'No Private feedback box here? Tap Stop.',none:'No picture taken. Tap the camera again.'};
+const op=(a,n,o={})=>{const t=o.t||T;return `<div class="ctl op ${o.flat?'flat':''}" style="${o.at||R}"><div class="h">${ci(a,40)}<div class="w"><div class="nm">${a[0]}</div>${o.sub?`<div class="aw">${o.sub}</div>`:n?`<div class="ct">${n}</div>`:''}</div></div><span class="mi">${I('minimize-2')}</span>${o.warn?`<div class="ln w1">${I('triangle-alert')}${t.none}</div>`:o.hint?`<div class="ln">${o.hint}</div>`:''}<div class="bs">${o.wait?'<div class="b wt"><span class="spin"></span></div>':o.away?`<div class="b f">${PLAY}${t.play}</div>`:`<div class="b f">${G(S_CAM,18)}${t.take}</div>`}${o.keep?`<div class="b o">${t.keep}</div>`:''}<div class="b o">${t.stop}</div></div></div>`};
+const old=(a,n)=>`<div class="ctl old" style="right:4px;top:511px"><div class="bar">${ai(a,36)}<div class="w"><div class="nm">${a[0]}</div><div class="ct">${n}</div></div>${sl(`<span class="rb">${I('camera')}</span>`)}</div></div>`;
+const ringOf=(s,f)=>`<div class="ring"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="var(--glass2)" stroke-width="4"/><circle cx="17" cy="17" r="15" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${94.25*f} 95" transform="rotate(-90 17 17)"/></svg><span style="position:relative">${s}</span></div>`;
+const visit=at=>`<div class="ctl up pre" style="${at}">${ringOf(12,.4)}<div class="ct">3/15</div>${sl('<span class="rb"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="3" width="5" height="18" rx="1.5"/><rect x="14" y="3" width="5" height="18" rx="1.5"/></svg></span>')}</div>`;
+
+/* Google Play, laid out as on the phone */
+const EN={by:' Studio',iap:'In-app purchases',un:'Uninstall',opn:'Open',warn:"You're an internal tester. This app may be unsecure or unstable.",more:'More apps to try',neu:"What's new",upd:'Last updated Dec 23, 2026',nt:'Bigger buttons, a new list for the week and fewer taps to add one.',pf:'Private feedback to developer',only:'Only the developer can see this feedback',wr:'Write feedback',ed:'Edit your feedback',you:'You',sup:'App support',ab:'About this app'};
+const GH=(c='')=>`<div class="gh ${c}"><span dir="ltr">Google Play</span>${I('ellipsis-vertical')}${I('x')}</div>`;
+const shell=x=>`<div class="back">${'<div class="q"></div><div class="q2"></div><div class="g"></div>'}</div>${sb()}<div class="sheet">${x}</div>`;
+const tiles=a=>`<div class="tiles"><u style="background:linear-gradient(140deg,#F2B84B,#C17F12)"></u><u style="background:linear-gradient(140deg,#5B6BB5,#2C377A)"></u><u style="background:linear-gradient(140deg,#3CC3A4,#147A64)"></u><u style="background:linear-gradient(140deg,#F0697C,#B92B47)"></u></div>`;
+const rd=n=>`<span class="rd">${I(n)}</span>`;
+const pTop=(a,t=EN)=>shell(GH()+`<div class="pg"><div class="top">${ai(a,68)}<div><div class="pn">${a[0]} (Internal Beta)</div><div class="dv">${a[0].split(' ')[0]}${t.by}</div><div class="ia">${t.iap}</div></div></div><div class="bt"><span>${t.un}</span><span class="f">${t.opn}</span></div><div class="wn">${I('triangle-alert')}<span>${t.warn}</span></div><div class="hd" style="margin:28px 0 12px">${t.more}${rd('arrow-right')}</div>${tiles()}</div>`);
+const pFb=(a,o={})=>{const t=o.t||EN;return shell(GH('line')+`<div class="at" style="top:20px">${tiles()}</div><div class="at" style="top:188px"><div class="hd">${t.neu}${rd('arrow-right')}</div><div class="sm">${t.upd}</div><p class="tx" style="margin-top:14px">${t.nt}</p></div>
+${o.nobox?`<div class="at" style="top:322px"><div class="hd">${t.sup}${rd('chevron-down')}</div></div><div class="at" style="top:388px"><div class="hd">${t.ab}${rd('arrow-right')}</div><p class="tx" style="margin-top:12px">Keep every recipe in one place and cook without losing your page.</p></div>`:
+`<div class="at" style="top:322px"><div class="hd">${t.pf}</div>${o.said?`<div style="display:flex;gap:10px;align-items:center;margin:12px 0 8px"><span class="ai" style="width:28px;height:28px;border-radius:50%;background:#7B5E57;font:500 13px Roboto">M</span><span class="tx" style="color:var(--pt)">${t.you}</span></div><p class="tx">${o.said}</p><div class="lk" style="margin-top:10px">${t.ed}</div>`:`<div class="sm">${t.only}</div><div class="stars" style="margin:16px 0 22px">${I('star').repeat(5)}</div><div class="lk">${t.wr}</div>`}</div>
+<div class="at" style="top:493px"><div class="hd">${t.sup}${rd('chevron-down')}</div></div>`}`)};
+const SAID='The timer keeps going after I close a recipe.';
+const pLoad=shell(GH()+`<div class="pg"><div class="top"><span class="sk" style="width:68px;height:68px;border-radius:16px"></span><div><span class="sk" style="width:190px;height:22px"></span><span class="sk" style="width:130px;height:22px;margin-top:8px"></span></div></div><span class="sk" style="height:38px;border-radius:19px;margin-top:24px"></span><span class="sk" style="height:14px;margin-top:30px"></span><span class="sk" style="height:14px;width:70%;margin-top:10px"></span></div>`);
+const pWrite=(a,typed,kb)=>`${sb('ink')}<div style="position:absolute;top:32px;left:0;right:0;height:48px;display:flex;align-items:center;gap:12px;padding:0 24px 0 16px;border-bottom:1px solid var(--pl)">${`<span class="rd" style="width:34px;height:34px;border-radius:50%;background:var(--pc);display:flex;align-items:center;justify-content:center;font-size:18px">${I('x')}</span>`}${ai(a,28)}<div style="flex:1"><div style="font:400 15px/20px Roboto">${a[0]}</div><div class="sm">Private feedback</div></div><span class="lk">Post</span></div>
+<div class="at" style="top:104px;display:flex;gap:14px"><span class="ai" style="width:38px;height:38px;border-radius:50%;background:#7B5E57;font:500 16px Roboto">M</span><div><div style="font:400 14px/20px Roboto">Mina Karim</div><div class="tx">Reviews are only visible to developers and include your account and device info.</div></div></div>
+<div class="at stars" style="top:212px;padding:0 30px;color:var(--pb)">${I('star').repeat(5)}</div><div class="at" style="top:264px"><div class="fld">${typed}<span style="display:inline-block;width:2px;height:19px;background:var(--pb);vertical-align:-4px;margin-left:1px"></span></div><div class="sm" style="text-align:right;margin-top:4px">${typed.length}/500</div></div>
+<div class="at" style="top:398px"><div style="font:400 16px/22px Roboto">Tell us more (optional)</div><div style="border:1px solid var(--pl);border-radius:12px;padding:14px;margin-top:12px;height:112px;width:270px"><div style="font:400 14px/20px Roboto">Does this app have <b>appealing design</b>?</div><div style="display:flex;gap:8px;margin-top:16px">${['No','Not sure','Yes'].map(s=>`<span style="border:1px solid var(--pl);border-radius:8px;padding:6px 12px;font:500 12px/16px Roboto">${s}</span>`).join('')}</div></div></div>
+${kb?`<div class="kb">${['qwertyuiop','asdfghjkl'].map(r=>`<div>${[...r].map(c=>`<u>${c}</u>`).join('')}</div>`).join('')}<div><u class="k">${I('arrow-big-up')}</u>${[...'zxcvbnm'].map(c=>`<u>${c}</u>`).join('')}<u class="k">${I('delete')}</u></div><div><u class="k" style="font-size:14px">?123</u><u>,</u><u class="s"></u><u>.</u><u class="k">${I('corner-down-left')}</u></div></div>`:''}`;
+const pDone=a=>pFb(a,{said:SAID})+`<div class="scr" style="z-index:4"></div><div class="dlg" style="z-index:5"><i class="big icon-star"></i><h4>Thanks for sharing!</h4><p>Your feedback helps others make better decisions about which apps to install</p><span class="rv">Review more</span><div class="dn">Done</div></div>`;
+const hc=[['message-circle','#4CAF50','#2E7D32'],['calendar','#4BA3FF','#1F63D6'],['image','#F2B84B','#C17F12'],['music','#F0697C','#B92B47'],['map','#3CC3A4','#147A64'],['cloud-sun','#56C4F2','#1F86C9'],['book-open','#9A7BE0','#6340B5'],['settings','#7d8790','#4c555d']].map(c=>ai(['',...c],52));
+const home=`<div class="home"><div class="gr">${hc.join('')}</div><div class="dk">${[['phone','#4CAF50','#2E7D32'],['mail','#FF7A66','#D9433A'],['globe','#4BA3FF','#1F63D6'],['camera','#7d8790','#4c555d']].map(c=>ai(['',...c],52)).join('')}</div></div>${sb()}`;
+const tested=`<div class="app"><h5>Plant Notes</h5>${[['Monstera','Water on Sunday'],['Basil','Watered today'],['Snake plant','Water in 9 days'],['Aloe','Water in 12 days'],['Peace lily','Water tomorrow'],['Fern','Mist today'],['Mint','Watered today']].map((r,i)=>`<div class="r"><u style="background:hsl(${95+i*12} 38% ${58-i*3}%)"></u><div>${r[0]}<p>${r[1]}</p></div></div>`).join('')}</div>${sb('ink')}`;
+const put=(id,l)=>document.getElementById(id).innerHTML=l.map(f=>fig(f[0],f[1])).join('');
+
+/* three side by side; shares are of a 360 x 780 screen */
+const pc=(w,h)=>(w*h/2808).toFixed(1)+'%';
+const num=r=>`<div class="num">${r.map(x=>`<span>${x[0]}</span><b>${x[1]} x ${x[2]} dp</b><b>${pc(x[1],x[2])}</b>`).join('')}</div>`;
+document.getElementById('three').innerHTML=[
+ ['Test run',ph(tested+visit('right:12px;top:396px')),[['Resting',48,114]]],
+ ['Feedback today',ph(pFb(A.r)+old(A.r,'3 of 15')),[['Resting',296,56],['Saved',296,108]]],
+ ['Feedback, new',ph(pFb(A.r)+up(A.r,'3/15')),[['Resting',48,110],['Saved',48,184]]],
+].map(f=>fig(f[0],f[1]).replace('</figure>',num(f[2])+'</figure>')).join('');
+
+const N='position:relative';
+const near=(id,l)=>document.getElementById(id).innerHTML=l.map(f=>`<div><div class="c ${f[2]||''}">${f[1]}</div><span class="l">${f[0]}</span></div>`).join('');
+near('near',[
+ ['Before',pre(A.r,'3/15'),'x3'],['New',up(A.r,'3/15',{at:N}),'x3'],['Before, 1x',pre(A.r,'3/15'),'x1'],['New, 1x',up(A.r,'3/15',{at:N}),'x1'],
+]);
+near('states',[
+ ['Opening',up(A.r,'3/15',{at:N,end:WAIT})],['Ready',up(A.r,'3/15',{at:N})],['Saved. Tap the green to take it again',up(A.s,'4/15',{at:N,seg:saved(A.r)})],
+ ['No picture came out',up(A.r,'3/15',{at:N,seg:NONE})],['Taking it again. Tap the green to keep the first',up(A.r,'3/15',{at:N,seg:first(A.r)})],['Away from Play',up(A.r,'Away',{at:N,away:1,end:GO})],['Single app',up(A.r,'',{at:N})],
+ ['At the bottom, saved',fl(A.s,'4/15',{at:N,seg:saved(A.r)})],
+]);
+const src=(a,c)=>`<div class="src"><div class="ai" style="width:64px;height:64px;${c}"><i class="icon-${a[1]}" style="font-size:${a[4]==='loose'?60:34}px"></i></div></div>`;
+document.getElementById('icons').innerHTML=[
+ ['Full colour',A.r,`background:linear-gradient(135deg,${A.r[2]},${A.r[3]})`],
+ ['White ground',A.w,`background:#fff;color:${A.w[3]}`],
+ ['Own rounded corners',A.o,`background:${A.o[3]};border-radius:15px`],
+ ['Transparent mark',A.l,`color:${A.l[3]}`],
+].map(f=>`<div><div class="pair">${src(f[1],f[2])}<div class="c">${up(f[1],'3/15',{at:N})}</div></div><span class="l">${f[0]}</span></div>`).join('');
+near('cards',[
+ ['Ready',op(A.r,'3/15',{at:N,hint:T.hint})],['Taking it again',op(A.r,'3/15',{at:N,sub:'Take it again',keep:1})],['At the bottom',op(A.r,'3/15',{at:N,flat:1,hint:T.hint})],
+]);
+
+put('run',[
+ ['Opening, camera not ready',ph(pLoad+up(A.r,'3/15',{end:WAIT}))],
+ ['Ready',ph(pFb(A.r,{said:SAID})+up(A.r,'3/15'))],
+ ['Taking the picture, hidden',ph(pFb(A.r,{said:SAID}))],
+ ['Saved, next app open, 5 seconds',ph(pTop(A.s)+up(A.s,'4/15',{seg:saved(A.r)}))],
+ ['No picture came out',ph(pFb(A.r,{said:SAID})+up(A.r,'3/15',{seg:NONE}))],
+ ['Taking it again',ph(pFb(A.r,{said:SAID})+up(A.r,'3/15',{seg:first(A.r)}))],
+ ['Away from Play',ph(home+up(A.r,'Away',{away:1,end:GO}))],
+ ['Single app',ph(pFb(A.r,{said:SAID})+up(A.r,''))],
+ ['Last app',ph(pFb(A.p,{said:'The reminder came an hour late.'})+up(A.p,'15/15'))],
+]);
+put('open',[
+ ['Ready',ph(pFb(A.r,{nobox:1})+op(A.r,'3/15',{hint:T.hint}))],
+ ['Opening',ph(pLoad+op(A.r,'3/15',{hint:T.hint,wait:1}))],
+ ['No picture came out',ph(pFb(A.r,{said:SAID})+op(A.r,'3/15',{warn:1}))],
+ ['Taking it again',ph(pFb(A.r,{said:SAID})+op(A.r,'3/15',{sub:'Take it again',keep:1}))],
+ ['Away from Play',ph(home+op(A.r,'3/15',{sub:'Come back to Play',away:1}))],
+ ['Single app',ph(pFb(A.r,{nobox:1})+op(A.r,'',{hint:T.hint1}))],
+]);
+put('write',[
+ ['Keyboard open, control behind it',ph(pWrite(A.r,SAID,1)+up(A.r,'3/15'))],
+ ['Keyboard closed, Post is free',ph(pWrite(A.r,SAID)+up(A.r,'3/15'))],
+ ['Done is free',ph(pDone(A.r)+up(A.r,'3/15'))],
+]);
+const L='left:12px;bottom:36px',B='left:84px;bottom:36px';
+put('edge',[
+ ['On the left',ph(pFb(A.r,{said:SAID})+up(A.r,'3/15',{at:L}))],
+ ['On the left, saved',ph(pTop(A.s)+up(A.s,'4/15',{at:L,seg:saved(A.r)}))],
+ ['At the bottom',ph(pFb(A.r,{said:SAID})+fl(A.r,'3/15',{at:B}))],
+ ['At the bottom, saved',ph(pTop(A.s)+fl(A.s,'4/15',{at:'left:56px;bottom:36px',seg:saved(A.r)}))],
+ ['At the bottom, opened',ph(pFb(A.r,{nobox:1})+op(A.r,'3/15',{flat:1,hint:T.hint,at:'left:42px;bottom:36px'}))],
+]);
+put('dark',[
+ ['Ready',ph(pFb(A.r,{said:SAID})+up(A.r,'3/15'),'dark')],
+ ['Saved',ph(pTop(A.s)+up(A.s,'4/15',{seg:saved(A.r)}),'dark')],
+ ['No picture came out',ph(pFb(A.r,{said:SAID})+up(A.r,'3/15',{seg:NONE}),'dark')],
+ ['Opened',ph(pFb(A.r,{nobox:1})+op(A.r,'3/15',{hint:T.hint}),'dark')],
+]);
+const bigFb=shell(GH('line')+`<div class="pg"><div class="hd">Private feedback to developer</div><p class="tx" style="margin:14px 0">${SAID}</p><div class="lk">Edit your feedback</div></div>`);
+put('big',[
+ ['Ready',ph(bigFb+up(A.r,'12/15'),'x2')],
+ ['Saved',ph(pTop(A.s)+up(A.s,'13/15',{seg:saved(A.r)}),'x2')],
+ ['Opened',ph(bigFb+op(A.r,'12/15',{hint:T.hint}),'x2')],
+]);
+const AR={by:' Studio',iap:'عمليات شراء داخل التطبيق',un:'إلغاء التثبيت',opn:'فتح',warn:'أنت مختبِر داخلي. قد يكون هذا التطبيق غير آمن أو غير مستقر.',more:'تطبيقات أخرى',neu:'الميزات الجديدة',upd:'آخر تحديث 23 ديسمبر 2026',nt:'أزرار أكبر وقائمة جديدة للأسبوع.',pf:'ملاحظات خاصة إلى المطوّر',wr:'كتابة ملاحظات وآراء',ed:'تعديل ملاحظاتك',you:'أنت',sup:'دعم التطبيق',ab:'لمحة عن هذا التطبيق'};
+const TA={take:'التقاط صورة',stop:'إيقاف',hint:'لا يوجد مربع ملاحظات خاصة؟ اضغط «إيقاف». يأتي هذا التطبيق أخيرًا المرة القادمة.'};
+const said='يستمر المؤقت بعد إغلاق الوصفة.';
+put('ar',[
+ ['Ready',ph(pFb(A.r,{t:AR,said})+up(A.r,'3/15',{at:L}),'','dir="rtl" lang="ar"')],
+ ['Saved',ph(pTop(A.s,AR)+up(A.s,'4/15',{at:L,seg:saved(A.r)}),'','dir="rtl" lang="ar"')],
+ ['Opened',ph(pFb(A.r,{t:AR,said})+op(A.r,'3/15',{at:L,t:TA,hint:TA.hint}),'','dir="rtl" lang="ar"')],
+]);
+const wideP=`${sb('ink')}<div style="position:absolute;left:0;right:0;top:28px;bottom:0;padding:0 40px"><div class="gh" style="padding:0">Google Play${I('ellipsis-vertical')}${I('x')}</div><div class="hd" style="margin-top:8px">Private feedback to developer</div><div style="display:flex;gap:10px;align-items:center;margin:14px 0 8px"><span class="ai" style="width:28px;height:28px;border-radius:50%;background:#7B5E57;font:500 13px Roboto">M</span><span class="tx" style="color:var(--pt)">You</span></div><p class="tx">${SAID}</p><div class="lk" style="margin-top:12px">Edit your feedback</div><div class="hd" style="margin-top:30px;width:560px">App support</div><div class="hd" style="margin-top:30px;width:560px">About this app</div></div>`;
+put('land',[
+ ['Ready',ph(wideP+up(A.r,'3/15'),'land')],
+ ['Saved',ph(wideP+up(A.s,'4/15',{seg:saved(A.r)}),'land')],
+ ['Opened',ph(wideP+op(A.r,'3/15',{hint:T.hint}),'land')],
+]);
+</script>
+</body>
+</html>

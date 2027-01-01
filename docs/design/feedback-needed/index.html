@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestTrack: asking for the feedback a crew owes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css" rel="stylesheet">
+<style>
+/* Colours copied from ui/theme/Tokens.kt (OceanLight, OceanDark). */
+:root,.light{
+  --bg:#F7FCFF;--text:#142F43;--text2:#203A4E;--text3:#223D50;--text4:#59758A;--glass2:#DFEDF6;--edge:#789AAF;
+  --accent:#3A5B73;--onAccent:#fff;--accentInk:#22394B;--main:#3A5B73;--onMain:#fff;--tile:#DCE6EE;--tileInk:#3A5B73;--band:#ECF2F6;
+  --ok:#246B59;--okBg:rgba(36,107,89,.12);--warn:#8A611C;--warnBg:rgba(154,110,36,.12);--sheet:#fff;--line:#E1ECF3;--track:#E4EEF4;--ring:rgba(20,47,67,.14);--onOk:#fff;--onWarn:#fff;
+}
+.dark{
+  --bg:#0F1011;--text:#ECEEF0;--text2:#BCC1C6;--text3:#9DA3A9;--text4:#80878D;--glass2:#292C2F;--edge:#666D74;
+  --accent:#4A7290;--accentInk:#93B3CA;--main:#93B3CA;--onMain:#0F1011;--tile:#2A2D31;--tileInk:#A2BED2;--band:#1A1B1C;
+  --ok:#83D8C4;--okBg:rgba(131,216,196,.12);--warn:#D8B774;--warnBg:rgba(216,183,116,.14);--sheet:#1C1E20;--line:#2D3034;--track:#2D3034;--ring:rgba(255,255,255,.16);--onOk:#0F1011;--onWarn:#0F1011;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#DFE8EE;color:#142F43;font:400 15px/21px Barlow,"Noto Sans Arabic",system-ui,sans-serif}
+main{padding:30px 32px 70px;max-width:1900px;margin:0 auto}
+h1{font:700 27px/33px Barlow;margin:0;text-wrap:balance}
+h2{font:700 21px/27px Barlow;margin:62px 0 18px}
+h1+h2{margin-top:26px}
+.frames{display:flex;flex-wrap:wrap;gap:30px 26px;align-items:flex-start}
+figure{margin:0;width:360px;max-width:100%}
+figure.c{width:328px}
+figcaption{font:600 15px/20px Barlow;margin:0 2px 9px}
+.pair{width:786px;max-width:100%;display:flex;flex-wrap:wrap;gap:26px;padding:20px;border-radius:26px;background:#D3DFE7}
+.pair h3{flex-basis:100%;margin:0 2px -8px;font:700 17px/22px Barlow}
+.tag{display:inline-block;border-radius:99px;padding:3px 12px;font:700 14px/19px Barlow;background:#fff;color:#142F43}
+.tag.new{background:#246B59;color:#fff}
+
+/* night rail */
+.night{display:flex;flex-wrap:wrap;gap:34px 30px;align-items:flex-start}
+.grp>.rail{display:flex;gap:4px;margin-bottom:14px}
+.rail b{flex:1;border-radius:8px;height:30px;font:700 14px/30px Barlow;text-align:center;background:#C4D3DD;color:#22394B}
+.rail b.s{background:#E7D4AC;color:#5D400E}.rail b.l{background:#8A611C;color:#fff}
+.grp .frames{gap:22px}
+
+/* phone */
+.ph{position:relative;width:360px;max-width:100%;height:780px;border-radius:30px;overflow:hidden;background:var(--bg);color:var(--text);box-shadow:0 0 0 1px rgba(20,47,67,.16),0 8px 22px rgba(20,47,67,.10)}
+.sb{height:34px;display:flex;align-items:center;padding:0 18px;font:600 12.5px/16px Roboto}
+.sb .r{margin-inline-start:auto;display:flex;gap:5px}.sb .r i{font-size:13px}
+.hud{display:flex;align-items:center;padding:2px 16px 6px;gap:10px}
+.hud svg{width:38px;height:42px;flex:none}
+.hud b{font:600 14px/18px Barlow;display:block}.hud small{font:400 12.5px/16px Barlow;color:var(--text3);display:block}
+.hud .tx{margin-inline-start:auto;display:flex;gap:7px;align-items:center;font:600 18px/22px Barlow}.hud .tx i{font-size:20px;color:var(--text4)}
+.tabs{display:flex;margin:4px 16px 0;padding:4px;border-radius:99px;background:var(--glass2);gap:2px}
+.tabs span{flex:1;min-height:34px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:5px;font:600 14px/18px Barlow;color:var(--text4);white-space:nowrap}
+.tabs .on{background:var(--accent);color:#fff}
+.tabs u{text-decoration:none;font:700 11px/16px Barlow;background:rgba(255,255,255,.22);border-radius:9px;padding:0 6px}
+.dock{position:absolute;left:0;right:0;bottom:0;height:76px;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-top:7px;font:500 11.5px/14px Barlow;color:var(--text4);text-align:center;z-index:3}
+.dock div{width:62px}.dock i{font-size:20px;display:block;width:46px;height:28px;line-height:28px;border-radius:9px;margin:0 auto 3px}
+.dock .on{color:var(--text);font-weight:700}.dock .on i{background:var(--tile)}
+.dock .add i{background:var(--accent);color:#fff;height:32px;line-height:32px}
+.nav{position:absolute;left:50%;bottom:7px;width:112px;height:4px;border-radius:4px;margin-left:-56px;background:currentColor;opacity:.4;z-index:5}
+[class^="icon-"]{line-height:1;display:inline-block;flex:none}
+.bar{height:48px;display:flex;align-items:center;padding-inline-end:16px}
+.bar .bk{width:43px;height:48px;padding-inline-start:17px;display:flex;align-items:center}
+.bar .bk svg{width:12px;height:20px;fill:var(--text)}
+.bar .t{font:700 20px/24px Barlow;flex:1}
+.mem{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:700 14px/18px Barlow;color:var(--accentInk)}.mem i{font-size:16px}
+.pg{padding:12px 16px 0}
+
+/* the main card: tonight on top, feedback at its foot */
+.card{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);overflow:hidden}
+.top{padding:16px}
+.th{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;min-height:32px}
+.th .mk{width:32px;height:32px;border-radius:10px;background:var(--tile);color:var(--accentInk);display:flex;align-items:center;justify-content:center}.th .mk i{font-size:16px}
+.th b{font:600 15px/20px Barlow}
+.act{display:inline-flex;align-items:center;min-height:48px;margin-block:-8px;font:700 14px/18px Barlow;color:var(--accentInk);padding:0 8px;gap:6px;flex:none;white-space:nowrap}
+.act i{font-size:16px}
+.th .act{margin-inline:auto -8px}
+.fig{display:flex;align-items:flex-end;justify-content:space-between;margin-top:8px}
+.fig .n{font:500 48px/50px Barlow}.fig p{margin:4px 0 0;font:400 13px/18px Barlow;color:var(--text2)}
+.fig .e{text-align:end}.fig .e .n{font:500 29px/32px Barlow}.fig .e .n span{font:400 17px/26px Barlow;color:var(--text3)}
+.big28{font:600 28px/33px Barlow;margin-top:8px}.sub{font:400 13px/18px Barlow;color:var(--text3);margin-top:6px}
+.facts{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:18px;font:400 12px/17px Barlow;color:var(--text3)}
+.facts span{display:flex;gap:5px;align-items:center;white-space:nowrap}.facts i{font-size:14px}
+.why{margin-top:16px}
+.why b{display:flex;gap:7px;font:600 15px/20px Barlow}.why b i{font-size:16px;margin-top:2px}.why.warn b{color:var(--warn)}
+.why p{margin:2px 0 0;font:400 13.5px/19px Barlow;color:var(--text2)}
+.main{min-height:52px;border-radius:99px;background:var(--main);color:var(--onMain);font:700 15px/20px Barlow;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 20px;margin-top:16px;text-align:center}
+.main i{font-size:18px}.main.off{background:var(--track);color:var(--text4);opacity:.75}
+.sec{min-height:52px;border-radius:99px;background:var(--bg);border:1.5px solid var(--edge);color:var(--accentInk);font:700 15px/20px Barlow;display:flex;align-items:center;justify-content:center;padding:8px 20px;margin-top:14px;text-align:center}
+.why+.main{margin-top:12px}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* the ask */
+.fb{background:var(--band);padding:14px 16px 16px}
+.fb.w{background:var(--warnBg)}
+.fb .tt{font:700 17px/22px Barlow;display:flex;gap:8px}
+.fb .tt i{font-size:18px;margin-top:2px;color:var(--accentInk)}.fb.w .tt i{color:var(--warn)}
+.fb.l .tt{color:var(--warn);align-items:center;gap:10px}.fb.l .tt i{width:32px;height:32px;line-height:32px;border-radius:10px;background:var(--warn);color:var(--onWarn);text-align:center;font-size:17px;margin:0}.fb.l p{margin-top:8px}
+.fb p{margin:3px 0 0;font:400 13.5px/19px Barlow;color:var(--text2)}
+.strip{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:12px}
+.strip .ai,.strip .more{width:100%;aspect-ratio:1}
+.more{border-radius:30%;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--line);color:var(--text2);font:700 13px/1 Barlow;display:flex;align-items:center;justify-content:center}
+.fb .main,.fb .sec{margin-top:14px}
+.fb.q{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;min-height:60px;flex-wrap:wrap}
+.fb.q .w1{flex:1 1 150px}
+.fb.q .tt{font:600 14.5px/19px Barlow}.fb.q .tt i{font-size:16px;margin-top:1px}
+.fb.q p{margin:1px 0 0;font:400 12.5px/16px Barlow;color:var(--text3);padding-inline-start:24px;white-space:nowrap}
+.pill{min-height:34px;border-radius:99px;background:var(--tile);color:var(--accentInk);font:700 14px/20px Barlow;padding:7px 15px;flex:none;white-space:nowrap}
+.pill.p{background:var(--main);color:var(--onMain)}
+.ai{border-radius:30%;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;box-shadow:inset 0 0 0 .5px var(--ring);position:relative}
+
+/* crew page */
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:4px 10px 4px 8px;font:600 12.5px/15px Barlow;background:var(--tile);color:var(--accentInk)}
+.chip i{font-size:13px}.chip.ok{background:var(--okBg);color:var(--ok)}.chip.warn{background:var(--warnBg);color:var(--warn)}
+.hl{font:700 22px/28px Barlow;margin:10px 0 4px}
+.ln{font:400 14px/20px Barlow;color:var(--text2)}.ln.warn{color:var(--warn);font-weight:600}
+.meter{display:flex;gap:4px;margin-top:14px}.meter i{flex:1;height:5px;border-radius:3px;background:var(--track)}
+.meter i.a{background:var(--accent)}.meter i.n{background:var(--accent);opacity:.45}
+.ends{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:6px;font:400 12.5px/16px Barlow;color:var(--text4)}
+.dn{display:flex;align-items:center;gap:7px;font:700 18px/22px Barlow}.dn>i{font-size:18px;color:var(--ok)}.dn .chip{margin-inline-start:auto;padding:4px 10px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.days b{height:30px;border-radius:8px;background:var(--track);color:var(--text4);font:600 12.5px/30px Barlow;text-align:center}
+.days b.d{background:var(--okBg);color:var(--ok)}.days b.t{background:var(--ok);color:var(--onOk)}
+.h{font:700 16px/19px Barlow;margin:20px 0 10px;display:flex;align-items:center}
+.h u{text-decoration:none;margin-inline-start:6px;background:var(--accent);color:#fff;border-radius:9px;font:700 11px/17px Barlow;padding:0 6px}
+.row{border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px}
+.row+.row{margin-top:8px}.w1{flex:1;min-width:0}
+.nm{font:600 16px/19px Barlow}.nt{font:400 12.5px/15px Barlow;color:var(--text3);margin-top:2px}
+.faces{display:flex;align-items:center;background:var(--band);border-radius:10px;padding:6px 6px 6px 10px;margin-top:12px}
+.faces u{width:24px;height:24px;border-radius:50%;border:2px solid var(--band);margin-inline-end:-6px}.faces i{margin-inline-start:auto;font-size:18px;color:var(--text4)}
+.old{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:8px}
+.old b{display:flex;gap:6px;align-items:center;font:500 13px/18px Barlow;color:var(--warn)}.old b i{font-size:15px}
+.old p{margin:0;font:500 12px/17px Barlow;color:var(--warn)}
+.cr .r1{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}.cr .r1 b{font:600 17px/22px Barlow}.cr .r1 span,.cr .r2 span{font:400 12.5px/17px Barlow;color:var(--text3)}
+.cr .r2{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-top:12px}.cr .r2 b{font:600 14px/18px Barlow}
+.cr .r3{margin-top:6px;font:600 13px/18px Barlow;color:var(--warn)}
+.cr .r3 i{font-size:14px;margin-inline-end:6px;vertical-align:-2px}
+.cr .ai u{position:absolute;right:-4px;bottom:-4px;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--bg);background:var(--ok);color:var(--onOk);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.cr .ai u.f{background:var(--warn);color:var(--onWarn)}.cr .ai u i{font-size:7.5px}
+.cr .strip{margin-top:14px;gap:7px 5px}
+
+/* app tile */
+.tl{border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);padding:12px;width:100%}
+.tl .hd{display:flex;gap:12px;align-items:center}.tl .hd .act{margin:0 -6px 0 0}
+.st{margin-top:10px;background:var(--band);border-radius:10px;min-height:44px;padding:4px 4px 4px 10px;display:flex;align-items:center;gap:6px;font:400 13px/18px Barlow;color:var(--text3);flex-wrap:wrap}
+.st>i{font-size:15px}.st .act,.st .pill{margin-inline-start:auto;margin-block:0}.st .act{min-height:40px}.st .pill{margin-inline-end:5px}
+.st.ok,.st.ok>i{color:var(--ok)}.st.warn{background:var(--warnBg)}.st.warn>i{color:var(--warn)}
+.st .w1 b{display:block;font:600 14px/18px Barlow;color:var(--text)}.st .w1 small{display:block;font:400 12.5px/16px Barlow;color:var(--text2)}
+.st.warn{padding-block:8px}
+.fl{display:flex;align-items:center;gap:7px;font:400 12.5px/17px Barlow;color:var(--text2);min-height:44px;margin-bottom:-10px}
+.fl i{font-size:14px}.fl .act{margin-inline-start:auto;margin-block:0;min-height:44px}.fl.g{color:var(--text3)}.fl.ok{color:var(--ok)}
+.fl.b{color:var(--warn);font-weight:600;margin-bottom:-4px}.fl .pill{margin-inline-start:auto}
+
+/* notes */
+.shade{width:360px;max-width:100%;border-radius:26px;background:linear-gradient(170deg,#8FB2C9,#4D7390);padding:18px 14px;display:flex;flex-direction:column;gap:10px}
+.nb{background:#F4F8FB;border-radius:20px;padding:13px 15px;font-family:Roboto;color:#16222B}
+.nb .ap{display:flex;gap:7px;align-items:center;font:400 12px/16px Roboto;color:#55646F;margin-bottom:5px}.nb .ap u{width:16px;height:16px;border-radius:50%;background:#3A5B73}
+.nb b{font:500 14.5px/20px Roboto;display:block}.nb p{margin:1px 0 0;font:400 13.5px/19px Roboto;color:#3B4A55}
+
+/* text at twice the size, as Android scales it */
+.x2 .ph{height:1180px}
+.x2 .hud b,.x2 .th b,.x2 .act{font-size:27px;line-height:34px}.x2 .hud small{font-size:25px;line-height:31px}.x2 .hud .tx{font-size:30px}
+.x2 .tabs span{font-size:16px}
+.x2 .act i{font-size:24px}.x2 .th .act{margin-inline:-8px auto;min-height:44px;margin-block:0}
+.x2 .fig .n{font-size:66px;line-height:68px}.x2 .fig p{font-size:26px;line-height:34px}.x2 .fig .e .n{font-size:44px;line-height:50px}.x2 .fig .e .n span{font-size:30px}
+.x2 .fb .tt{font-size:30px;line-height:38px;display:block}.x2 .fb .tt i{width:44px;height:44px;line-height:44px;font-size:25px;margin:0 10px 0 0;vertical-align:2px}
+.x2 .fb p{font-size:27px;line-height:36px}.x2 .more{font-size:16px}
+.x2 .main{font-size:28px;line-height:36px;padding-block:12px}
+.x2 .h{font-size:29px;line-height:36px}.x2 .h u{font-size:20px;line-height:28px}
+.x2 .nm{font-size:29px;line-height:36px}.x2 .nt{font-size:25px;line-height:30px}
+.x2 .st .w1 b{font-size:27px;line-height:34px}.x2 .st .w1 small{font-size:25px;line-height:32px}.x2 .st .pill{font-size:27px;line-height:34px;padding:7px 20px}.x2 .st>i{display:none}
+.nt{overflow:hidden;text-overflow:ellipsis}.x2 .st .w1{flex:1 1 100%}.x2 .tl .hd{flex-wrap:wrap}.x2 .tl .hd .w1{flex:1 1 200px}.x2 .tl .hd .act{margin-inline-start:56px}
+[dir=rtl]{font-family:Barlow,"Noto Sans Arabic",sans-serif}
+[dir=rtl] .bk svg{transform:scaleX(-1)}
+[dir=rtl] *{letter-spacing:0}
+[dir=rtl] .ph *:not([class^="icon-"]){font-family:Barlow,"Noto Sans Arabic",sans-serif}
+@media(max-width:800px){main{padding:20px 12px 50px}.pair{padding:14px}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Asking for the feedback a crew owes</h1>
+  <h2>Night 8, feedback is late</h2><div class="frames" id="late"></div>
+  <h2>Night by night, the Run card</h2><div class="night" id="nights"></div>
+  <h2>The same ask on the crew page</h2><div class="frames" id="crew"></div>
+  <h2>Every other time the button went away</h2><div class="frames" id="other"></div>
+  <h2>Each app's tile</h2><div class="frames" id="tiles"></div>
+  <h2>The evening notification, 8 PM</h2><div class="frames" id="note"></div>
+  <h2>Dark, text at twice the size, Arabic</h2><div class="frames" id="looks"></div>
+</main>
+<script>
+const ROBOT={"antenna": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1.0 1.0) translate(-0.0 -0.0)\"><g transform=\"translate(627.0 278.0) rotate(0.0) scale(1.0 1.0) translate(-627.0 -278.0)\"><path d=\"M603 227 H650 V295 H603 Z\" fill=\"#1D5C82\"/><path d=\"M687 187 A60 60 0 1 1 567 187 A60 60 0 1 1 687 187 Z\" fill=\"#F99B80\"/><path d=\"M618 164 A14 14 0 1 1 590 164 A14 14 0 1 1 618 164 Z\" fill=\"#FFFFFF\"/></g></g>", "head": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1.0 1.0) translate(-0.0 -0.0)\"><g transform=\"translate(627.0 530.0) rotate(0.0) scale(1.0 1.0) translate(-627.0 -530.0)\"><g transform=\"translate(0.0 0.0) rotate(0.0) scale(1.0 1.0) translate(-0.0 -0.0)\"><path d=\"M309 436 C250 430 215 483 215 546 C215 609 249 659 309 654 L330 624 V465 Z\" fill=\"#245F84\"/><path d=\"M944 436 C1003 430 1039 483 1039 546 C1039 609 1004 659 944 654 L923 624 V465 Z\" fill=\"#245F84\"/><path d=\"M267 546 A25 59 0 1 1 217 546 A25 59 0 1 1 267 546 Z\" fill=\"#6CA9CF\"/><path d=\"M1037 546 A25 59 0 1 1 987 546 A25 59 0 1 1 1037 546 Z\" fill=\"#6CA9CF\"/></g><path d=\"M627 277 C428 277 332 328 302 452 C286 514 283 608 307 656 C332 718 409 743 627 743 C845 743 922 718 947 656 C971 608 968 514 952 452 C922 328 826 277 627 277 Z\" fill=\"#32729B\"/><path d=\"M627 372 C481 372 399 387 366 455 C346 492 341 550 350 590 C363 656 397 677 627 677 C857 677 891 656 904 590 C913 550 908 492 888 455 C855 387 773 372 627 372 Z\" fill=\"#FFFCF1\"/><path d=\"M576 594 C602 620 651 620 677 594\" fill=\"#00000000\" stroke=\"#17253B\" stroke-width=\"31\" stroke-linecap=\"round\" stroke-linejoin=\"miter\"/></g></g>", "eyes": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1.0 1.0) translate(-0.0 -0.0)\"><g transform=\"translate(627.0 529.0) rotate(0.0) scale(1.0 1.0) translate(-627.0 -529.0)\"><g transform=\"translate(627.0 529.0) rotate(0.0) scale(1.0 1.0) translate(-627.0 -529.0)\"><path d=\"M542 529 A61 61 0 1 1 420 529 A61 61 0 1 1 542 529 Z\" fill=\"#17253B\"/><path d=\"M833 529 A61 61 0 1 1 711 529 A61 61 0 1 1 833 529 Z\" fill=\"#17253B\"/><path d=\"M515 504 A19 19 0 1 1 477 504 A19 19 0 1 1 515 504 Z\" fill=\"#FFFFFF\"/><path d=\"M805 504 A19 19 0 1 1 767 504 A19 19 0 1 1 805 504 Z\" fill=\"#FFFFFF\"/></g></g></g>", "hands": "<g transform=\"translate(-185.0 -110.0) rotate(0.0) scale(1.0 1.0) translate(-0.0 -0.0)\"><path d=\"M302 829 C263 834 230 870 229 912 C226 957 252 992 294 996 C335 1000 366 969 371 925 C375 878 345 835 302 829 Z\" fill=\"#245F84\"/><path d=\"M307 847 C276 841 253 873 254 910 C254 943 275 966 307 966 C340 966 368 947 371 923 C374 894 348 852 307 847 Z\" fill=\"#80BCDE\"/><path d=\"M951 829 C990 834 1023 870 1024 912 C1027 957 1001 992 959 996 C918 1000 887 969 882 925 C878 878 908 835 951 829 Z\" fill=\"#245F84\"/><path d=\"M946 847 C977 841 1000 873 999 910 C999 943 978 966 946 966 C913 966 885 947 882 923 C879 894 905 852 946 847 Z\" fill=\"#80BCDE\"/></g>"};
+const A=[
+ ['Pocket Recipes','chef-hat','#FF7A66','#D9433A'],['Steps Daily','footprints','#4BA3FF','#1F63D6'],['Tiny Tasks','list-checks','#7B7BFF','#4A46D0'],
+ ['Lingo Cards','languages','#FF86B8','#DD4B93'],['Pixel Weather','cloud-sun','#56C4F2','#1F86C9'],['Seedling','sprout','#3CC3A4','#147A64'],
+ ['Lift Log','dumbbell','#F0697C','#B92B47'],['Night Radio','radio','#4A4F57','#1E2126'],['Map Pins','map-pin','#FFA552','#D96B18'],
+ ['Quiet Timer','timer','#3FB6B0','#157A78'],['Word Ladder','book-open','#9A7BE0','#6340B5'],['Photo Frame','image','#F2B84B','#C17F12'],
+ ['Bill Split','receipt','#6FBF73','#377E3C'],['Moon Phase','moon','#5B6BB5','#2C377A']];
+const OWN=['Focus Flow','hourglass','#2C6F99','#1D5578'];
+const ic=(a,s,mark='')=>`<div class="ai" style="${s?`width:${s}px;height:${s}px;`:''}background:linear-gradient(135deg,${a[2]},${a[3]})"><i class="icon-${a[1]}" style="font-size:${s?Math.round(s*.5):17}px"></i>${mark}</div>`;
+const L=(k)=>document.getElementById(k);
+const fig=(label,inner,c='')=>`<figure class="${c}"><figcaption dir="ltr">${label}</figcaption>${inner}</figure>`;
+const plural=(n,one,many)=>n===1?one:many;
+
+/* ---- the one ask: FeedbackAsk ---- */
+const strip=(n)=>{const k=n>8?7:n;return `<div class="strip">${A.slice(0,k).map(a=>ic(a)).join('')}${n>8?`<div class="more" dir="ltr">+${n-7}</div>`:''}</div>`};
+/* look: q quiet, c clear, s soon, l late. main: it is the card's one filled button. */
+const ask=(n,look,line,main,o={})=>look==='q'
+ ?`<div class="fb q"><div class="w1"><div class="tt"><i class="icon-message-square-text"></i>${n} apps need your feedback</div><p>${line}</p></div><span class="pill">Start</span></div>`
+ :`<div class="fb ${{c:'',s:'w',l:'w l'}[look]}"><div class="tt"><i class="icon-message-square-text"></i><span>${o.title||`${n} apps need your feedback`}</span></div><p>${line}</p>${strip(n)}<div class="${main?'main':'sec'}">${o.btn||'Start feedback'}</div></div>`;
+const LATE='Tests count again once it is sent.';
+
+/* ---- Run card ---- */
+const head=(t='Tonight',g='Nightly guide')=>`<div class="th"><span class="mk"><i class="icon-moon"></i></span><b>${t}</b><span class="act"><i class="icon-book-open"></i>${g}</span></div>`;
+const figs=(left,done,t=['apps left tonight','opened'])=>`<div class="fig"><div><div class="n">${left}</div><p>${t[0]}</p></div><div class="e"><div class="n">${done}<span> / ${left+done}</span></div><p>${t[1]}</p></div></div>`;
+const facts=(n)=>`<div class="facts"><span><i class="icon-clock"></i>20s per app</span><span><i class="icon-users"></i>1 crew</span><span><i class="icon-moon"></i>${n} nights left</span></div>`;
+const btn=(t,i,c='')=>`<div class="main ${c}">${i==='spin'?'<span class="spin"></span>':i?`<i class="icon-${i}"></i>`:''}${t}</div>`;
+const why=(i,t,p,warn)=>`<div class="why ${warn?'warn':''}"><b><i class="icon-${i}"></i><span>${t}</span></b><p>${p}</p></div>`;
+const card=(top,foot='')=>`<div class="card"><div class="top">${top}</div>${foot}</div>`;
+const doneTop=(night)=>head()+`<div class="big28">You're done tonight</div><div class="sub">1 crew, ${14-night} nights to go</div>`;
+
+/* ---- crew page hero ---- */
+const meter=(day)=>`<div class="meter">${Array.from({length:14},(_,i)=>`<i class="${i<day-1?'a':i===day-1?'n':''}"></i>`).join('')}</div><div class="ends"><span>${day-1} days done</span><span>${15-day} to go</span></div>`;
+const hero=(day,left,o={})=>`<span class="chip ${o.miss?'warn':''}"><i class="icon-${o.miss?'triangle-alert':'clock'}"></i>Day ${day}${o.miss?', 1 missed':' of 14'}</span><div class="hl">${left} left tonight</div><div class="ln ${o.miss?'warn':''}">${o.miss?'Miss tonight too and your app leaves this crew.':`No missed days. Day ${day+1} begins at midnight, your time.`}</div>${meter(day)}${o.btn?btn(o.btn):''}`;
+const doneCard=(day)=>`<div class="dn"><i class="icon-circle-check"></i>Tonight is done<span class="chip ok">Day ${day}/14</span></div><div class="days">${Array.from({length:14},(_,i)=>`<b class="${i<day-1?'d':i===day-1?'t':''}">${i+1}</b>`).join('')}</div><div class="sub" style="margin-top:10px;font-size:12.5px">Day ${day+1} begins at midnight, your time.</div>`;
+
+/* ---- phone parts ---- */
+const robot=`<svg viewBox="0 0 880 720">${ROBOT.antenna+ROBOT.head+ROBOT.eyes}</svg>`;
+const sb='<div class="sb"><span>21:40</span><span class="r"><i class="icon-wifi"></i><i class="icon-signal"></i><i class="icon-battery-full"></i></span></div>';
+const T={en:{lv:['Level 3','75 exp to level 4'],tabs:['Open','Lobby','Run','Record'],dock:['Circle','Crew','','My apps','You'],runs:'Your runs'},
+ ar:{lv:['المستوى 3','75 نقطة إلى المستوى 4'],tabs:['المفتوحة','الانتظار','الجارية','السجل'],dock:['Circle','المجموعة','','تطبيقاتي','حسابي'],runs:'جولاتك'}};
+const dock=(l)=>`<div class="dock">${['message-square','users','plus','layout-grid','user'].map((i,k)=>`<div class="${k===1?'on':k===2?'add':''}"><i class="icon-${i}"></i>${T[l].dock[k]}</div>`).join('')}</div>`;
+const crewRow=(mark,o={})=>`<div class="row cr" style="display:block;padding:16px"><div class="r1"><b>${o.nm||'Crew 64'}</b><span>${o.nt||'Night 8 of 14'}</span></div><div class="strip">${A.map((a,i)=>ic(a,0,i>8?'<u><i class="icon-check"></i></u>':mark?'<u class="f"><i class="icon-message-square"></i></u>':'')).join('')}</div><div class="r2"><b>${o.left||'9 apps left tonight'}</b><span>${o.op||'11 of 14 opened yours'}</span></div>${mark?`<div class="r3"><i class="icon-message-square-text"></i>${o.need||'9 need your feedback first'}</div>`:''}</div>`;
+const run=(c,rest,l='en')=>`<div class="ph">${sb}<div class="hud">${robot}<div><b>${T[l].lv[0]}</b><small>${T[l].lv[1]}</small></div><div class="tx"><i class="icon-ticket"></i>150</div></div><div class="tabs">${T[l].tabs.map((t,i)=>`<span class="${i===2?'on':''}">${t}${i===2?'<u>9</u>':''}</span>`).join('')}</div><div class="pg">${c}${rest}</div>${dock(l)}<div class="nav"></div></div>`;
+const yours=(l='en')=>{const t=l==='ar'?['تطبيقك','فتحه اليوم 11 من 14','اليوم 8','الحد الأدنى: 12','أخبر مجموعتك']:['Your app','11/14 opened tonight','Day 8','12 keep it counting','Tell your crew'];
+ return `<div class="h">${t[0]}</div><div class="row" style="display:block"><div style="display:flex;gap:12px;align-items:center">${ic(OWN,52)}<div class="w1"><div class="nm">Focus Flow</div><div class="nt">${t[1]}</div></div></div><div class="faces">${['#C77','#7A9','#87B','#B95','#59A','#A6A','#6A6','#C86','#68C','#997','#5AA'].map(c=>`<u style="background:${c}"></u>`).join('')}<i class="icon-chevron-${l==='ar'?'left':'right'}"></i></div><div class="ends"><span>${t[2]}</span><span>${t[3]}</span></div></div>
+ <div class="row" style="display:block;margin-top:8px"><div class="nm" style="margin-bottom:10px">${t[4]}</div><div style="display:flex;gap:12px;align-items:center"><div class="ai" style="width:36px;height:36px;background:var(--tile);color:var(--tileInk);box-shadow:none"><i class="icon-moon" style="font-size:18px"></i></div><div class="w1"><div class="nm" style="font-size:15px">${l==='ar'?'لا يعمل اليوم':'Down tonight'}</div><div class="nt">2/2</div></div><span class="pill">${l==='ar'?'تفعيل':'Turn on'}</span></div></div>`};
+const page=(c,rest=yours(),t='Crew 64')=>`<div class="ph">${sb}<div class="bar"><div class="bk"><svg viewBox="0 0 12 20"><path d="M10 20 0 10 10 0l1.8 1.8L3.55 10l8.25 8.2z"/></svg></div><div class="t">${t}</div><span class="mem"><i class="icon-users"></i>15</span></div><div class="pg" style="padding-top:8px">${c}${rest}</div><div class="nav"></div></div>`;
+
+/* 1. late, now and new */
+const oldCard=card(head()+figs(9,5)+facts(7)+btn('Run all','play','off'));
+const oldRow=`<div class="h">Updates</div><div class="old"><div class="w1"><b><i class="icon-message-square-text"></i>9 apps need feedback</b><p>Overdue. Tests don't count yet.</p></div><span class="pill">Start</span></div>`;
+const newRun=card(head()+figs(9,5),ask(9,'l',LATE,1));
+const now='<span class="tag">Now</span>',neu='<span class="tag new">New</span>';
+L('late').innerHTML=`<div class="pair"><h3>Run tab</h3>${fig(now,run(oldCard,oldRow+`<div class="h">Your runs</div>${crewRow(0)}`))}${fig(neu,run(newRun,`<div class="h">Your runs</div>${crewRow(1)}`))}</div>
+<div class="pair"><h3>Crew page</h3>${fig(now,page(card(hero(8,9))))}${fig(neu,page(card(hero(8,9),ask(9,'l',LATE,1))))}</div>`;
+
+/* 2. night by night */
+const rail=(a,b,c)=>`<div class="rail">${Array.from({length:b-a+1},(_,i)=>`<b class="${c}">${a+i}</b>`).join('')}</div>`;
+const grp=(a,b,c,list)=>`<div class="grp">${rail(a,b,c)}<div class="frames">${list.map(x=>fig(x[0],x[1],'c')).join('')}</div></div>`;
+L('nights').innerHTML=
+ grp(1,5,'',[
+  ['Tests left: a quiet line',card(head()+figs(14,0)+facts(12)+btn('Run all 14','play'),ask(14,'q','By night 7'))],
+  ['Tests done: asked clearly',card(doneTop(3),ask(14,'c','Send it by night 7 so tests keep counting.',1))]])
+ +grp(6,7,'s',[
+  ['Night 6: tests first, feedback second',card(head()+figs(14,0)+facts(9)+btn('Run all 14','play'),ask(9,'s','Send it by tomorrow night so tests keep counting.',0))],
+  ['Night 7, tests done',card(doneTop(7),ask(9,'s','Send it tonight so tomorrow\'s tests count.',1))]])
+ +grp(8,14,'l',[
+  ['5 can be tested, 9 are late',card(head()+figs(14,0)+facts(7)+btn('Run all 5','play'),ask(9,'l',LATE,0))],
+  ['Only late ones left',card(head()+figs(9,5),ask(9,'l',LATE,1))],
+  ['Pictures on their way',card(head()+figs(9,5)+why('cloud-upload','Sending your feedback','Your tests open as soon as it is in.')+btn('Sending 9 pictures','spin'))],
+  ['All in: tests are back',card(head()+figs(9,5)+facts(7)+btn('Run all 9','play'))]]);
+
+/* 3. crew page */
+L('crew').innerHTML=[
+ ['Night 3, tests left',card(hero(3,14,{btn:'Open all 14'}),ask(14,'q','By night 7'))],
+ ['Night 3, tests done',card(doneCard(3),ask(14,'c','Send it by night 7 so tests keep counting.',1))],
+ ['Night 7, tests done',card(doneCard(7),ask(9,'s','Send it tonight so tomorrow\'s tests count.',1))],
+ ['Night 8, missed yesterday too',card(hero(8,9,{miss:1}),ask(9,'l',LATE,1))],
+].map(x=>fig(x[0],x[1],'c')).join('');
+
+/* 4. other reasons */
+L('other').innerHTML=[
+ ['Not installed',card(head()+figs(14,0)+why('download',"2 apps aren't on your phone yet",'Install them to run all 14.')+btn('Install 2 apps','download'))],
+ ['Not installed, and feedback late',card(head()+figs(11,3)+why('download',"2 apps aren't on your phone yet",'Then one feedback run covers all 11.')+btn('Install 2 apps','download'),ask(9,'l',LATE,0))],
+ ['Update needed',card(head()+figs(3,11)+why('refresh-cw','3 apps need an update','Their old versions no longer count.',1)+btn('Update 3 apps','refresh-cw'))],
+ ['Not the Google Play copy',card(head()+figs(1,13)+why('download','Word Ladder needs its Google Play copy','A copy from anywhere else doesn\'t count.',1)+btn('Install from Google Play','download'))],
+ ['Picture missing',card(head()+figs(2,12)+why('image','2 apps still need a picture','Your time is saved. Only the picture is missing.',1)+btn('Take 2 pictures','camera'))],
+ ['Pictures on their way',card(head()+figs(2,12)+why('cloud-upload','Almost done','They count as soon as the pictures are in.')+btn('Sending 2 pictures','spin'))],
+ ['Pictures didn\'t go',card(head()+figs(2,12)+why('cloud-off','2 pictures are still on your phone','Check your connection, then send them again.',1)+btn('Send again','refresh-cw'))],
+ ['All done: no dead button',card(doneTop(9))],
+].map(x=>fig(x[0],x[1],'c')).join('');
+
+/* 5. tiles */
+const tile=(a,body,o={})=>`<div class="tl"><div class="hd">${ic(a,o.s||52)}<div class="w1"><div class="nm">${a[0]}</div><div class="nt">com.studio.${a[0].toLowerCase().replace(/ /g,'')}</div></div><span class="act"><i class="icon-flag"></i>Report</span></div>${body}</div>`;
+const st=(i,t,b,c='')=>`<div class="st ${c}"><i class="icon-${i}"></i>${t}${b?`<span class="act">${b}</span>`:''}</div>`;
+const need=(t,s,b='Write',i='message-square-text')=>`<div class="st warn"><i class="icon-${i}"></i><div class="w1"><b>${t}</b><small>${s}</small></div><span class="pill p">${b}</span></div>`;
+const fl=(i,t,b,c='')=>`<div class="fl ${c}"><i class="icon-${i}"></i><span>${t}</span>${b?`<span class="${c==='b'?'pill':'act'}">${b}</span>`:''}</div>`;
+L('tiles').innerHTML=[
+ ['Nights 1 to 5',tile(A[0],st('moon','Ready to test','Open')+fl('message-circle','Private feedback by night 7','Write'))],
+ ['Night 7, still to test',tile(A[1],st('moon','Ready to test','Open')+fl('message-circle','Feedback due tonight','Write','b'))],
+ ['Night 7, tested',tile(A[2],st('circle-check','Opened tonight','','ok')+fl('message-circle','Feedback due tonight','Write','b'))],
+ ['Late',tile(A[3],need('Needs your feedback','Tests count once it is sent.'))],
+ ['Late, and not installed',tile(A[4],st('download','Not installed','Install')+fl('message-circle','Feedback comes after you install it','','g'))],
+ ['Late, and needs an update',tile(A[5],st('refresh-cw','Update required','Update')+fl('message-circle','Feedback is late','Write','b'))],
+ ['On its way',tile(A[6],st('cloud-upload','Sending your feedback',''))],
+ ['Didn\'t go',tile(A[7],need('Picture not sent','It is saved on this phone.','Retry','triangle-alert'))],
+].map(x=>fig(x[0],x[1],'c')).join('');
+
+/* 6. note */
+const nb=(t,p)=>`<div class="nb"><div class="ap"><u></u>TestTrack</div><b>${t}</b><p>${p}</p></div>`;
+L('note').innerHTML=
+ fig(neu+' Night 6',`<div class="shade">${nb('9 apps need your Play feedback','Send it by tomorrow night so tests keep counting.')}</div>`)
+ +fig(neu+' Night 7',`<div class="shade">${nb('9 apps need your Play feedback','Send it tonight so tomorrow\'s tests count.')}</div>`)
+ +fig(now+' Night 8',`<div class="shade">${nb('9 apps left today','Open them before midnight so today counts.')}</div>`)
+ +fig(neu+' Night 8 on, opens the Run tab',`<div class="shade">${nb('9 apps need your feedback first','Send it, then open them before midnight.')}</div>`);
+
+/* 7. looks */
+const arAsk=`<div class="fb w l"><div class="tt"><i class="icon-message-square-text"></i><span>9 تطبيقات تحتاج إلى ملاحظاتك</span></div><p>تُحتسب الاختبارات من جديد بعد إرسالها.</p>${strip(9)}<div class="main">بدء الملاحظات</div></div>`;
+const arHero=`<span class="chip"><i class="icon-clock"></i>اليوم 8 من 14</span><div class="hl">المتبقي اليوم: 9</div><div class="ln">لم يفتك أي يوم. يبدأ اليوم 9 عند منتصف الليل بتوقيتك.</div>${meter(8).replace('7 days done','اكتملت 7 أيام').replace('7 to go','المتبقي: 7')}`;
+L('looks').innerHTML=
+ `<div class="dark">${fig('Run tab, dark',run(newRun,`<div class="h">Your runs</div>${crewRow(1)}`))}</div>`.replace('<figcaption','<figcaption style="color:#142F43"')
+ +`<div class="dark">${fig('Crew page, dark',page(card(hero(8,9),ask(9,'l',LATE,1)),`<div class="h">Apps<u>14</u></div>`+tile(A[3],need('Needs your feedback','Tests count once it is sent.'))+`<div style="height:8px"></div>`+tile(A[2],st('circle-check','Opened tonight','','ok'))))}</div>`.replace('<figcaption','<figcaption style="color:#142F43"')
+ +`<div dir="rtl">${fig('Run tab, Arabic',run(card(head('اليوم','دليل اليوم')+figs(9,5,['تطبيقات متبقية اليوم','مفتوح']),arAsk),`<div class="h">جولاتك</div>${crewRow(1,{nm:'المجموعة 64',nt:'اليوم 8 من 14',left:'بقيت 9 تطبيقات اليوم',op:'فتح تطبيقك 11 من 14',need:'9 تحتاج إلى ملاحظاتك أولًا'})}`,'ar'))}</div>`
+ +`<div dir="rtl">${fig('Crew page, Arabic',page(card(arHero,arAsk),yours('ar'),'المجموعة 64'))}</div>`
+ +`<div class="x2">${fig('Run tab, text twice the size',run(newRun,`<div class="h">Apps<u>14</u></div>`+tile(A[3],need('Needs your feedback','Tests count once it is sent.'),{s:56})))}</div>`;
+</script>
+</body>
+</html>

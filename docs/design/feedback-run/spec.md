@@ -125,24 +125,77 @@ saved flag, so people who hid the old steps see the new order and that line once
 Order before a run: "Display over other apps" if it is missing, the steps, then Android's own ask, started
 from the tap. Back from that setting, the steps show even when they were hidden, so there is a tap to start from.
 
-**The control.**
+**The control.** Picture of every state: `compact.html`. It is the test run's control (`ui/VisitDockContent.kt`):
+same width, shape, edges, opening and type. Everything inside is a full circle that follows the pill's curve. The app's icon stands where the ring is, the camera where pause is.
+It replaces the wide bar and its strip in `index.html`, which was 296 x 56 and 296 x 108 with the strip.
 
-| State | Shows |
-|---|---|
-| On the page | App icon 36, name, "3 of 15", camera. 56 high, 48 touch each |
-| Play still opening | Same, camera at 45% and off |
-| Just saved, about 5 seconds | Strip above: small picture, "Pocket Recipes saved", Take again |
-| No picture came out | Strip in warn: "No picture taken. Tap the camera again." Stays on this app |
-| Name tapped | Card: Take picture, Stop, and "No Private feedback box here? Tap Stop. This app comes last next time." |
-| Away from Play | "Come back to Play" and an open button, no camera |
-| Take again | That app's page, "Take it again", X to leave it. Then back to where they were |
-| One app | "Private feedback", no count |
+| State | Closed, on a side | Opened by a tap (232 wide, 276 when flat) |
+|---|---|---|
+| Opening | Icon, 3/15, spinner. No tap on the spinner. 48 x 110 | No feedback box line, spinner, Stop. 232 x 200 |
+| Ready | Icon, 3/15, camera. 48 x 110 | No feedback box line, Take picture, Stop. 232 x 200 |
+| Taking | Hidden | Hidden, and closed when it returns |
+| Saved, 5 seconds | Green part on top: the picture with a check, and the take again glyph. Under it the next app. 48 x 184 | As Opening or Ready |
+| No picture | Warn circle on top: the camera struck out. Camera stays. 48 x 152 | "No picture taken. Tap the camera again.", Take picture, Stop. 232 x 200 |
+| Taking it again | Green part on top: the first picture and a check, which keeps it. Under it that app and its number. 48 x 184 | "Take it again" under the name, Take picture, Keep the first picture, Stop. 232 x 204 |
+| Away from Play | Icon, "Away", play button. 48 x 110 | "Come back to Play" under the name, Open Google Play, Stop. 232 x 156 |
+| Single app | Icon, camera, no count. 48 x 96 | "No Private feedback box here? Tap Stop.", Take picture, Stop. 232 x 200 |
+| Last app | As Ready, 15/15 | As Ready |
 
-- It hides itself for the picture, then returns. A second tap during that moment does nothing.
-- Drag as in the night run; keep its own saved place. It sits below the keyboard.
-- At large text the strip's action goes under its words. Nothing is cut except an app's name.
-- Spoken labels: "Take picture of Pocket Recipes", "3 of 15".
-- The saved strip is announced politely. With animations off it appears without moving.
+Sizes in dp. One rule for the curves: outer corner = inner corner + gap.
+
+- Upright: width 48 (`DockTouch`), corner 24. Circles of 36, 6 from the edge at the sides and at both ends (18 + 6 = 24).
+  From the top: 6, icon 36, 6, line 14, 6, button 36, 6. With no line (single app) the gap between the circles is 12, so both keep 48 of touch.
+- Flat (top and bottom edges): height 48, 6 at both ends, icon 36, 8, name over count (name at most 150, may be cut), 8, button 36.
+- Touch: the button's slot is the 48 x 48 at its end of the pill. Everything else opens the card.
+- App icon: `AppMark` with a new outline parameter, `CircleShape` here. `squareArt` already makes every icon a full square: a full picture is cut to the
+  circle, one with its own rounded corners has its colour run out first, and a loose mark sits on `Tt.colors.tile`. In a circle the loose mark takes 0.7 of the
+  square instead of 0.8 (`LOOSE_SHARE`), so its corners are not cut. Edge: `Tt.colors.ring`, 1 wide here (0.5 is too faint for a white icon on the glass).
+- Green part: 36 wide, 68 high (68 x 36 flat), corner 18, 6 from the pill's edge, 6 to the icon, `Status.postedSoft`. Inside, 4 from its edge: the picture as a
+  circle of 28 (14 + 4 = 18), 4, the sign in a box of 28. The picture is cropped on its middle, not its top,
+  which is Play's dimmed page (`FeedbackPicture` needs the alignment as a parameter). Check badge 14, 2 out at the lower end of the picture. One target, 48 x 77 upright, 77 x 48 flat.
+- Amber part: a circle of 36, `warnBg`, sign 20 in `warn`. It belongs to the area that opens the card.
+- Spinner: 20, stroke 2.5, in a circle of 36 on `glass2`.
+- Card: corner 30, padding 10, gap 8. Icon 40 and buttons 40 high, both full round (20 + 10 = 30). Name over its line (count, "Take it again" or
+  "Come back to Play"), so the count no longer stands beside the name. Minimise sign 16, centred 30 from both edges, 48 of touch. Text inset 2 more.
+  On a side the buttons stack, the main one first; flat they sit side by side, Stop first. Where large text makes the buttons taller, card corner = half a button + 10.
+
+Signs, new in `DockIcons`, solid, 24 grid, drawn at 20 in a circle of 36 (18 in a card button, check 10 in the badge):
+
+- Camera, one shape with the lens cut out (even-odd fill), drawn 18.3 x 14.3 and centred by its box:
+  `M9.3 3.4h5.4a2.6 2.6 0 0 1 2.2 1.2l1 1.6h1.7A3.4 3.4 0 0 1 23 9.6v7.6a3.4 3.4 0 0 1-3.4 3.4H4.4A3.4 3.4 0 0 1 1 17.2V9.6a3.4 3.4 0 0 1 3.4-3.4h1.7l1-1.6a2.6 2.6 0 0 1 2.2-1.2ZM12 8.6a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9Z`
+- Play: today's `DockIcons.Play` at 20, moved 1 to the right (not mirrored).
+- Take again: stroke 3, round, `M12.5 6a7.2 7.2 0 1 1-7.2 7.2`, and the head filled with a 1.4 round stroke, `M12.6 1.9v8.2L7.6 6z`.
+- Check: stroke 3.4, round, `M4.8 12.6l4.8 4.8L19.2 7.2`.
+- No picture: the camera clipped to `M5 0H24V19Z` and to `M0 5V24H19Z`, and the line `M3 3l18 18`, stroke 2.6, round.
+
+Edge gap of the pill and the card 12 (4 from `overlayScreen` and `DockCardGap` 8, as `VisitDockWindow.screen()` adds). Shadow room 12.
+
+Place and movement:
+
+- First place: the right edge, all the way down (`along` 1, now 0.72). In a right to left language the left edge. There it is clear of
+  the feedback heading, the stars, Write feedback, Post and Done as Play lays them out, and wholly behind an open keyboard. A dragged place is kept as today.
+- The camera never moves when the part on top comes or goes. Work out the corner for the size without the part, then grow
+  away from the camera: up when upright, towards the start when flat. Only with no room there is it pushed back on screen.
+- Opening and closing: `DOCK_MORPH_MS`, the same morph, held window and settle as the test run. Dragging an open card closes it on letting go.
+- The part on top fades in over 180 ms, and not at all with animations off. No picture stays until the next camera tap.
+
+Words and large text:
+
+- The control on a side has no room for words in any language, so the parts on top are pictures. The words are in the card and are spoken:
+  "Pocket Recipes saved. Take again", "Keep the first picture", "No picture taken. Tap the camera again.", "Take picture of Pocket Recipes".
+  Saved and no picture are announced politely.
+- Text at 2.0: the count shrinks to fit 40 wide (`FitText`, `least` 0.5); the test run's own count is clipped there today. The card
+  scrolls if it must (`fitScreen`).
+
+Code:
+
+- Reuse: `dockCard`, `DockTouch`, `DockItemGap`, `MainButtonSpare`, `DockFilledButton`, `CancelRunButton`, `MinimiseButton`,
+  `fitScreen`, `DockShadowRoom`, `DockCardGap`, `DockSizes`, `dockAnchor`, `dockCorner`, `stickTo`, `DockFrame`, `FeedbackPicture`, `AppMark` at 36 and 40.
+- Share instead of copying: the morph stage inside `VisitDockContent` and the morph, settle and refit code of `VisitDockWindow` take `DockUi` or sit in a private
+  place. Move them to files of their own and give both controls the same ones. `PlayPause` needs a version that takes a glyph, a fill, a label and the 36 circle.
+  `VisitDockWindow` and `VisitDockContent` are almost at 500 lines, so new code does not go there.
+- `FeedbackRunState`: taking it again must carry the first picture. Today `takeAgain()` clears `saved`, so there is nothing to draw.
+- Goes away: `DockStrip`, `RoundDockAction`, `DockMaxWidth`, `BarShape`.
 
 **Closing page.** Shown after the last app, Stop, a lock, sharing stopped, or coming back to TestTrack.
 - Card: "11 of 15 sent" and a meter of 15 (sent, not sent in warn, left).
