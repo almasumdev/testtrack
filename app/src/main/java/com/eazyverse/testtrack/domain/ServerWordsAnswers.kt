@@ -14,6 +14,7 @@ internal val serverAnswerLines: Map<String, ServerLine> =
         "account.moved_update" to line(R.string.srv_account_moved_update, txt("email")),
         "account.change_off" to line(R.string.srv_account_change_off),
         "account.change_fresh" to line(R.string.srv_account_change_fresh),
+        "account.change_slow" to line(R.string.account_moved_slow),
         "account.change_wrong" to line(R.string.srv_account_change_wrong),
         "account.change_fixed" to line(R.string.srv_account_change_fixed),
         "account.change_same" to line(R.string.srv_account_change_same),

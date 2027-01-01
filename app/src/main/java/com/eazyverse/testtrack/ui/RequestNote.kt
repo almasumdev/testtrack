@@ -2,7 +2,6 @@ package com.eazyverse.testtrack.ui
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -10,7 +9,6 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
@@ -93,26 +91,23 @@ internal fun RequestNoteSheet(
     onDismiss: () -> Unit,
 ) {
     val request = edit.request
-    PickerSheet(
+    TestersEditSheet(
         title = tr(R.string.circle_ask_for_testers),
-        subtitle = request.appName,
+        appName = request.appName,
+        edit = edit,
+        busy = busy,
+        notified = tr(R.string.circle_note_told),
+        onSave = onSave,
         onDismiss = onDismiss,
-        skipHalf = true,
-        fitMax = 0.92f,
         leading = { AppMark(request.packageName, request.appName, request.icon, size = AppIconSize.Head) },
-    ) { close ->
-        // From here rather than the save itself: a save can end after the phone was turned.
-        LaunchedEffect(edit.saved) { if (edit.saved) close {} }
-        RequestNoteForm(edit, busy, onSave)
-    }
+    ) { RequestNoteFields(edit, busy) }
 }
 
 @Composable
-private fun ColumnScope.RequestNoteForm(
+private fun RequestNoteFields(
     edit: RequestNoteEdit,
     busy: Boolean,
-    onSave: () -> Unit,
-) = TestersEditForm(edit, busy, notified = tr(R.string.circle_note_told), onSave) {
+) {
     // Room for the label, which sits on the box's top line.
     Spacer(Modifier.height(6.dp))
     TestersNoteField(edit.text, edit::type, enabled = !busy)
@@ -135,7 +130,7 @@ private fun RequestNotePreview(
         Column(Modifier.padding(16.dp)) {
             RequestNoteCard(request) {}
             Spacer(Modifier.height(16.dp))
-            if (left > 0) RequestNoteForm(RequestNoteEdit(request), busy = false) {}
+            if (left > 0) RequestNoteFields(RequestNoteEdit(request), busy = false)
         }
     }
 }

@@ -96,7 +96,8 @@ internal fun OutlinedField(
     capitalization: KeyboardCapitalization = KeyboardCapitalization.None,
     /** Hidden behind dots, with an eye to show it. */
     password: Boolean = false,
-    imeAction: ImeAction = ImeAction.Done,
+    /** One line ends on Done. A box for more has Enter there, and Enter makes a new line. */
+    imeAction: ImeAction = if (singleLine) ImeAction.Done else ImeAction.Default,
     keyboardType: KeyboardType = KeyboardType.Text,
     maxLength: Int? = null,
     enabled: Boolean = true,

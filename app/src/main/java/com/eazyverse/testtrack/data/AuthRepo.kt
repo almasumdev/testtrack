@@ -182,7 +182,7 @@ class RefusedAccountException : Exception("That account is not signed in here")
 /** [chosen] is not the address that was to be signed in with. */
 class WrongPickException(
     val chosen: String,
-) : Exception("Another account was chosen")
+) : Exception()
 
 /** Throws when [chosen] may not be signed in. Before Firebase or our server hears of it. */
 internal fun refusePick(

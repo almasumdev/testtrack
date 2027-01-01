@@ -196,6 +196,7 @@
     <string name="apps_picker_title">Feedback de qual app?</string>
     <string name="apps_picker_can_go">Seus apps que já podem pedir feedback.</string>
     <string name="apps_picker_none">Você ainda não adicionou nenhum app.</string>
+    <string name="apps_picker_no_match">Nenhum app corresponde a \"%1$s\".</string>
     <string name="apps_picker_all_open">Todos os seus apps já têm um pedido aberto.</string>
     <string name="apps_picker_add">Adicionar app novo</string>
 

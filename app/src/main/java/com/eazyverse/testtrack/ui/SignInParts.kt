@@ -142,22 +142,17 @@ internal fun AccountRow(
 
 /**
  * It worked. The account, then either a thin bar while the app loads and the sheet goes on its own,
- * or, when there is something to read first, the card and an OK that the sheet waits for.
+ * or, when there is something to read first, the card, and the sheet waits for its OK.
  */
 @Composable
-internal fun SignedIn(
-    state: SignInUi.SignedIn,
-    onOk: () -> Unit,
-) {
+internal fun SignedIn(state: SignInUi.SignedIn) {
     // The title row gives 12; the account row sits 16 under it.
     Spacer(Modifier.height(4.dp))
     AccountRow(state.name, state.email, state.photo)
-    if (state.starterUsed || state.invitedTix > 0) {
+    if (state.asks) {
         Spacer(Modifier.height(12.dp))
         // An invite needs the starter claim, so the two never both apply.
         if (state.starterUsed) StarterCard() else InvitedCard(state.invitedTix)
-        Spacer(Modifier.height(20.dp))
-        Primary(tr(R.string.sys_ok), onClick = onOk)
     } else {
         Spacer(Modifier.height(14.dp))
         ThinBar()

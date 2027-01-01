@@ -155,7 +155,6 @@
     </plurals>
     <string name="run_guide_setup">ثبّت من [b]Google Play[/b]، واسمح بالوصول إلى [b]بيانات الاستخدام[/b]، ووافق على [b]مشاركة الشاشة[/b] لهذه المرة.</string>
     <string name="run_guide_midnight">أنهِ التطبيقات المطلوبة منك اليوم قبل [b]منتصف الليل بتوقيتك[/b]. الصور المعلّقة يُعاد إرسالها تلقائيًا.</string>
-    <string name="run_guide_done">تم</string>
 
     <!-- Run tab, the "Updates" section. -->
     <string name="run_updates_heading">المستجدات</string>

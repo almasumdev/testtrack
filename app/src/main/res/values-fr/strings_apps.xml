@@ -210,6 +210,7 @@
     <string name="apps_picker_title">Des retours sur quelle app ?</string>
     <string name="apps_picker_can_go">Vos apps disponibles maintenant.</string>
     <string name="apps_picker_none">Vous n\'avez pas encore ajouté d\'app.</string>
+    <string name="apps_picker_no_match">Aucune app ne correspond à « %1$s ».</string>
     <string name="apps_picker_all_open">Chacune de vos apps a déjà une demande ouverte.</string>
     <string name="apps_picker_add">Ajouter une app</string>
 

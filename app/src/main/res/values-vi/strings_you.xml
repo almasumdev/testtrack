@@ -95,6 +95,7 @@
     <string name="you_settings_testing">Test</string>
     <string name="you_settings_appearance">Giao diện</string>
     <string name="you_settings_support">Hỗ trợ</string>
+    <string name="you_settings_feedback">Góp ý</string>
     <string name="you_settings_account">Tài khoản</string>
     <string name="you_theme_title">Chủ đề</string>
     <string name="you_theme_system">Hệ thống</string>
@@ -102,6 +103,8 @@
     <string name="you_theme_dark">Tối</string>
     <string name="you_language_title">Ngôn ngữ</string>
     <string name="you_language_phone">Ngôn ngữ điện thoại</string>
+    <string name="you_language_search">Tìm ngôn ngữ</string>
+    <string name="you_language_none">Không có ngôn ngữ nào khớp với \"%1$s\".</string>
     <string name="you_group_title">Google Group tester</string>
     <string name="you_group_joined_line">Chủ app thêm được bạn vào đợt test</string>
     <string name="you_group_join_line">Tham gia để chủ app thêm được bạn</string>

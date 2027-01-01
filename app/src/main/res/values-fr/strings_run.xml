@@ -123,7 +123,6 @@
     </plurals>
     <string name="run_guide_setup">Installez depuis [b]Google Play[/b], autorisez l\'[b]accès aux données d\'utilisation[/b] et acceptez le [b]partage d\'écran[/b] pour le tour.</string>
     <string name="run_guide_midnight">Ouvrez les apps dues ce soir avant [b]minuit, heure locale[/b]. Les captures en attente repartent toutes seules.</string>
-    <string name="run_guide_done">OK</string>
 
     <!-- Run tab, the "Updates" section under the top card. -->
     <string name="run_updates_heading">À voir</string>

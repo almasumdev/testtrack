@@ -184,6 +184,7 @@
     <string name="apps_picker_title">Feedback untuk aplikasi yang mana?</string>
     <string name="apps_picker_can_go">Aplikasi kamu yang bisa sekarang.</string>
     <string name="apps_picker_none">Kamu belum menambah aplikasi.</string>
+    <string name="apps_picker_no_match">Tidak ada aplikasi yang cocok dengan \"%1$s\".</string>
     <string name="apps_picker_all_open">Semua aplikasi kamu sudah punya permintaan terbuka.</string>
     <string name="apps_picker_add">Tambah aplikasi baru</string>
 

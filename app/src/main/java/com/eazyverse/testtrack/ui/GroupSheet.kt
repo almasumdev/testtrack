@@ -15,6 +15,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
@@ -57,6 +58,7 @@ import com.eazyverse.testtrack.viewmodel.GroupUi
 import com.eazyverse.testtrack.viewmodel.MembershipViewModel
 import com.eazyverse.testtrack.viewmodel.installedFromPlay
 import kotlinx.coroutines.delay
+import mkit.ui.KitSwap
 import java.net.URLEncoder
 
 /** The one membership check for the whole app, whichever screen asks. */
@@ -132,6 +134,26 @@ fun GroupSheet(vm: MembershipViewModel = rememberMembership()) {
                 }
             },
             moving = moving,
+            footer = { close ->
+                GroupSheetActions(
+                    ui = ui,
+                    onOpenGroup = {
+                        val page = GroupAddresses.urlOf(vm.group)
+                        if (page.isEmpty()) {
+                            // No address to open: the check ends on the failed face, with Try again.
+                            vm.check()
+                        } else {
+                            vm.openGroup()
+                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(groupLink(page, vm.email))))
+                        }
+                    },
+                    onCheck = vm::check,
+                    onClose = {
+                        byButton = true
+                        close {}
+                    },
+                )
+            },
         ) { close ->
             LaunchedEffect(ui is GroupUi.Joined) {
                 if (ui is GroupUi.Joined) {
@@ -151,21 +173,6 @@ fun GroupSheet(vm: MembershipViewModel = rememberMembership()) {
                 email = vm.email,
                 address = GroupAddresses.emailOf(vm.group),
                 moving = moving,
-                onOpenGroup = {
-                    val page = GroupAddresses.urlOf(vm.group)
-                    if (page.isEmpty()) {
-                        // No address to open: the check ends on the failed face, with Try again.
-                        vm.check()
-                    } else {
-                        vm.openGroup()
-                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(groupLink(page, vm.email))))
-                    }
-                },
-                onCheck = vm::check,
-                onClose = {
-                    byButton = true
-                    close {}
-                },
             )
         }
     }
@@ -177,18 +184,16 @@ internal fun GroupSheetFrame(
     ui: GroupUi,
     onDismiss: () -> Unit,
     moving: Boolean = false,
+    footer: @Composable (close: (() -> Unit) -> Unit) -> Unit = {},
     content: @Composable ColumnScope.(close: (() -> Unit) -> Unit) -> Unit,
 ) {
     PickerSheet(
         title = groupTitle(ui, moving),
         onDismiss = onDismiss,
         leading = { GroupLead(ui) },
-        containerColor = Tt.colors.sheet,
-        topLine = Tt.colors.sheetLine,
-        handleGap = 16.dp,
-        headerGap = 12.dp,
         titleLiveRegion = true,
-        skipHalf = true,
+        // Joined, there is nothing to press: the sheet goes by itself.
+        footer = footer.takeIf { ui != GroupUi.Joined },
         content = content,
     )
 }
@@ -240,11 +245,8 @@ fun GroupSheetBody(
     email: String,
     address: String = "",
     moving: Boolean = false,
-    onOpenGroup: () -> Unit = {},
-    onCheck: () -> Unit = {},
-    onClose: () -> Unit = {},
 ) {
-    Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
+    Column(Modifier.fillMaxWidth().padding(bottom = if (ui == GroupUi.Joined) 20.dp else 4.dp)) {
         // Crossed over rather than swapped, as in the sign-in sheet: the outgoing face goes first
         // and faster, the incoming one lifts a little, and the height follows. Keyed on the kind
         // of state so a change inside one kind does not play it again. The address goes with the
@@ -256,7 +258,7 @@ fun GroupSheetBody(
             label = "group",
         ) { (state, about) ->
             // Its own Column: AnimatedContent lays its content out in a Box.
-            Column { Face(state, email, about, moving, onOpenGroup, onCheck, onClose) }
+            Column { Face(state, email, about, moving) }
         }
     }
 }
@@ -275,19 +277,13 @@ private fun Face(
     email: String,
     address: String,
     moving: Boolean,
-    onOpenGroup: () -> Unit,
-    onCheck: () -> Unit,
-    onClose: () -> Unit,
 ) {
     val t = Tt.colors
-    val link = rememberVectorPainter(Lucide.ExternalLink.mirrored())
     when (state) {
         GroupUi.Checking -> {
             Why(tr(R.string.sys_group_checking_why))
             GroupAddress(address)
             Account(email, tr(R.string.sys_group_status_checking), t.text3, running = true)
-            Actions {}
-            InlineAction(tr(R.string.sys_not_now), Modifier.padding(top = 6.dp), fullWidth = true, onClick = onClose)
         }
 
         is GroupUi.Join, GroupUi.Rechecking -> {
@@ -298,20 +294,6 @@ private fun Face(
             Account(email, tr(status), t.text3, running = checking)
             Spacer(Modifier.height(12.dp))
             GroupSteps(opened = checking || (state as? GroupUi.Join)?.opened == true)
-            Actions {
-                if (checking) {
-                    Primary(tr(R.string.sys_group_button_checking), busy = true, busyKeepsFill = true) {}
-                } else {
-                    Primary(tr(R.string.sys_group_open), mark = link, onClick = onOpenGroup)
-                }
-            }
-            InlineAction(
-                tr(R.string.sys_group_already_joined),
-                Modifier.padding(top = 6.dp),
-                enabled = !checking,
-                fullWidth = true,
-                onClick = onCheck,
-            )
         }
 
         GroupUi.Joined -> {
@@ -328,8 +310,6 @@ private fun Face(
             Account(email, tr(R.string.sys_group_status_checked), t.warn)
             Spacer(Modifier.height(14.dp))
             GroupHints()
-            Actions { Primary(tr(R.string.sys_group_check_again), onClick = onCheck) }
-            InlineAction(tr(R.string.sys_group_open_again), Modifier.padding(top = 6.dp), fullWidth = true, onClick = onOpenGroup)
         }
 
         is GroupUi.Failed -> {
@@ -340,14 +320,53 @@ private fun Face(
             } else {
                 Account(email, tr(R.string.sys_group_status_failed), t.bad, icon = Lucide.CircleAlert)
             }
-            Actions {
-                if (state.retrying) {
-                    Primary(tr(R.string.sys_group_button_checking), busy = true, busyKeepsFill = true) {}
-                } else {
-                    Primary(tr(R.string.common_try_again), onClick = onCheck)
+        }
+    }
+}
+
+/** What each face ends with, under the words that scroll: the thing to do, then the quiet way round it. */
+@Composable
+internal fun GroupSheetActions(
+    ui: GroupUi,
+    onOpenGroup: () -> Unit = {},
+    onCheck: () -> Unit = {},
+    onClose: () -> Unit = {},
+) {
+    KitSwap(ui, Modifier.fillMaxWidth(), contentKey = { it::class }) { state ->
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            when (state) {
+                GroupUi.Checking -> InlineAction(tr(R.string.sys_not_now), fullWidth = true, onClick = onClose)
+
+                is GroupUi.Join, GroupUi.Rechecking -> {
+                    val checking = state == GroupUi.Rechecking
+                    if (checking) {
+                        Primary(tr(R.string.sys_group_button_checking), busy = true, busyKeepsFill = true) {}
+                    } else {
+                        Primary(
+                            tr(R.string.sys_group_open),
+                            mark = rememberVectorPainter(Lucide.ExternalLink.mirrored()),
+                            onClick = onOpenGroup,
+                        )
+                    }
+                    InlineAction(tr(R.string.sys_group_already_joined), enabled = !checking, fullWidth = true, onClick = onCheck)
                 }
+
+                GroupUi.StillOut -> {
+                    Primary(tr(R.string.sys_group_check_again), onClick = onCheck)
+                    InlineAction(tr(R.string.sys_group_open_again), fullWidth = true, onClick = onOpenGroup)
+                }
+
+                is GroupUi.Failed -> {
+                    if (state.retrying) {
+                        Primary(tr(R.string.sys_group_button_checking), busy = true, busyKeepsFill = true) {}
+                    } else {
+                        Primary(tr(R.string.common_try_again), onClick = onCheck)
+                    }
+                    InlineAction(tr(R.string.sys_not_now), fullWidth = true, onClick = onClose)
+                }
+
+                GroupUi.Joined -> Unit
             }
-            InlineAction(tr(R.string.sys_not_now), Modifier.padding(top = 6.dp), fullWidth = true, onClick = onClose)
         }
     }
 }

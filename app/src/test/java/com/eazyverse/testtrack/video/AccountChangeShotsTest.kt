@@ -12,7 +12,6 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
-import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
 import com.eazyverse.testtrack.R
@@ -27,11 +26,11 @@ import com.eazyverse.testtrack.ui.MeBody
 import com.eazyverse.testtrack.ui.MovedLead
 import com.eazyverse.testtrack.ui.PickerSheet
 import com.eazyverse.testtrack.ui.SettingsView
+import com.eazyverse.testtrack.ui.SignInSheetActions
 import com.eazyverse.testtrack.ui.SignInSheetBody
 import com.eazyverse.testtrack.ui.StartReason
 import com.eazyverse.testtrack.ui.movedTitle
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
-import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
 import com.eazyverse.testtrack.viewmodel.AccountChangeUi
 import com.eazyverse.testtrack.viewmodel.AccountFace
@@ -263,12 +262,7 @@ class AccountChangeShotsTest {
             title = movedTitle(ui),
             onDismiss = {},
             leading = { MovedLead(ui) },
-            containerColor = Tt.colors.sheet,
-            topLine = Tt.colors.sheetLine,
-            handleGap = 16.dp,
-            headerGap = 12.dp,
-            skipHalf = true,
-            fitMax = 0.92f,
+            footer = { SignInSheetActions(moved = ui) },
         ) { SignInSheetBody(StartReason, moved = ui) }
     }
 

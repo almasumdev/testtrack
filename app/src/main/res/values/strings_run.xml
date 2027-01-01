@@ -157,8 +157,6 @@
     </plurals>
     <string name="run_guide_setup">Install from [b]Google Play[/b], allow [b]usage access[/b], and approve [b]screen sharing[/b] for the round.</string>
     <string name="run_guide_midnight">Finish tonight\'s owed apps before [b]your local midnight[/b]. Pending pictures retry automatically.</string>
-    <!-- Button that closes the sheet. -->
-    <string name="run_guide_done">Done</string>
 
     <!-- Run tab, the "Updates" section under the top card. -->
     <string name="run_updates_heading">Updates</string>

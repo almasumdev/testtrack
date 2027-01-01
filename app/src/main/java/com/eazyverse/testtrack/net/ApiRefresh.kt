@@ -2,9 +2,16 @@ package com.eazyverse.testtrack.net
 
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import kotlin.coroutines.CoroutineContext
+
+@Serializable
+data class RefreshIn(
+    @SerialName("refresh_token") val refreshToken: String,
+)
 
 /**
  * Swapping a refused access token for a new pair, for [Api] and its image client.

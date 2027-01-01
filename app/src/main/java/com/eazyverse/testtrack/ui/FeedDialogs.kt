@@ -8,11 +8,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -64,11 +61,16 @@ fun FeedRefuseSheet(
     PickerSheet(
         title = tr(R.string.circle_refuse_title),
         onDismiss = onDismiss,
-        skipHalf = true,
-        fitMax = 0.9f,
         leading = { IconTile(Lucide.Scale, 36.dp, corner = 12.dp, glyph = 18.dp, tint = Tone.ACCENT.ink()) },
-    ) { close ->
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 18.dp)) {
+        footer = { close ->
+            Primary(trn(R.plurals.circle_refuse_button, stake), enabled = enough, destructive = true) {
+                val reasonSent = sent.take(FeedRules.REFUSE_MAX)
+                val pictureSent = picture
+                close { onRefuse(reasonSent, pictureSent) }
+            }
+        },
+    ) {
+        Column(Modifier.fillMaxWidth()) {
             InfoLine(
                 styledN(R.plurals.circle_refuse_held, stake, b = strongInk()),
                 icon = Lucide.Lock,
@@ -119,12 +121,6 @@ fun FeedRefuseSheet(
             }
             Spacer(Modifier.height(8.dp))
             InfoLine(tr(R.string.circle_refuse_picture_note), icon = Lucide.EyeOff)
-            Spacer(Modifier.height(14.dp))
-            Primary(trn(R.plurals.circle_refuse_button, stake), enabled = enough, destructive = true) {
-                val reasonSent = sent.take(FeedRules.REFUSE_MAX)
-                val pictureSent = picture
-                close { onRefuse(reasonSent, pictureSent) }
-            }
         }
     }
 }

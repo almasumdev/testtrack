@@ -213,6 +213,7 @@
     <string name="apps_picker_title">Отзывы о каком приложении?</string>
     <string name="apps_picker_can_go">Приложения, которые можно отправить сейчас.</string>
     <string name="apps_picker_none">Вы ещё не добавили ни одного приложения.</string>
+    <string name="apps_picker_no_match">Нет приложений по запросу «%1$s».</string>
     <string name="apps_picker_all_open">По каждому вашему приложению уже есть открытый запрос.</string>
     <string name="apps_picker_add">Добавить новое приложение</string>
 

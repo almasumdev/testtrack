@@ -235,6 +235,7 @@
     <string name="apps_picker_title">ملاحظات على أي تطبيق؟</string>
     <string name="apps_picker_can_go">تطبيقاتك المتاحة الآن.</string>
     <string name="apps_picker_none">لم تضف أي تطبيق بعد.</string>
+    <string name="apps_picker_no_match">لا يوجد تطبيق يطابق \"%1$s\".</string>
     <string name="apps_picker_all_open">لكل تطبيق من تطبيقاتك طلب مفتوح بالفعل.</string>
     <string name="apps_picker_add">إضافة تطبيق جديد</string>
 

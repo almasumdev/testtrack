@@ -157,7 +157,8 @@ internal fun SeatAppHead(
                 BasicTextField(
                     value = field,
                     onValueChange = { typed ->
-                        val text = typed.text.take(FeedRules.APP_NAME_MAX)
+                        // A name is one line, a pasted one too.
+                        val text = typed.text.replace('\n', ' ').take(FeedRules.APP_NAME_MAX)
                         field = if (text == typed.text) typed else TextFieldValue(text, TextRange(text.length))
                         onRename(text)
                     },

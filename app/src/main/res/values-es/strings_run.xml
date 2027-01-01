@@ -124,7 +124,6 @@
     </plurals>
     <string name="run_guide_setup">Instala desde [b]Google Play[/b], permite el [b]acceso a datos de uso[/b] y acepta [b]compartir pantalla[/b] para el recorrido.</string>
     <string name="run_guide_midnight">Termina las apps de hoy antes de [b]tu medianoche local[/b]. Las capturas pendientes se reintentan solas.</string>
-    <string name="run_guide_done">Entendido</string>
 
     <!-- Updates section. -->
     <string name="run_updates_heading">Novedades</string>

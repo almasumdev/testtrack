@@ -1,10 +1,8 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
@@ -21,7 +19,7 @@ internal fun CrewRunAttentionSheet(
     onOpenCrew: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    PickerSheet(
+    PickerListSheet(
         title =
             tr(
                 when (attention.kind) {
@@ -31,38 +29,31 @@ internal fun CrewRunAttentionSheet(
                 },
             ),
         onDismiss = onDismiss,
+        gap = AppRowGap,
         leading = { IconTile(Lucide.TriangleAlert, 36.dp, Tone.WARN, corner = 12.dp, glyph = 18.dp, tint = Tone.WARN.ink()) },
-        skipHalf = true,
-        fitMax = 0.85f,
     ) { close ->
-        LazyColumn(
-            Modifier.weight(1f, fill = false).fillMaxWidth(),
-            contentPadding = PaddingValues(bottom = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(AppRowGap),
-        ) {
-            if (attention.apps.isEmpty()) item { Text(tr(R.string.run_attention_ready)) }
-            items(attention.apps, key = { it.id }) { app ->
-                val crew = runs.firstOrNull { run -> run.apps.any { it.id == app.id } }
-                val seat =
-                    crew?.seats?.firstOrNull { it.id == app.id }
-                        ?: CrewSeat(app.id, app.label, app.owner, app.packageName, ownerKey = app.ownerKey)
-                val state = crewRunAppState(app, seat, CrewRunAppKind.REQUIRED, actions)
-                val act = { close { if (state.action != null) state.run() else crew?.let { onOpenCrew(it.id) } } }
-                AppRow(
-                    app.label,
-                    app.packageName,
-                    seat.icon,
-                    note = AnnotatedString(state.text),
-                    end =
-                        AppEnd.Pill(
-                            state.action ?: tr(R.string.run_view_crew),
-                            busy = actions.busySeat == app.id || state.busy,
-                            onClick = act,
-                        ),
-                    onClick = act,
-                    opens = false,
-                )
-            }
+        if (attention.apps.isEmpty()) item { Text(tr(R.string.run_attention_ready)) }
+        items(attention.apps, key = { it.id }) { app ->
+            val crew = runs.firstOrNull { run -> run.apps.any { it.id == app.id } }
+            val seat =
+                crew?.seats?.firstOrNull { it.id == app.id }
+                    ?: CrewSeat(app.id, app.label, app.owner, app.packageName, ownerKey = app.ownerKey)
+            val state = crewRunAppState(app, seat, CrewRunAppKind.REQUIRED, actions)
+            val act = { close { if (state.action != null) state.run() else crew?.let { onOpenCrew(it.id) } } }
+            AppRow(
+                app.label,
+                app.packageName,
+                seat.icon,
+                note = AnnotatedString(state.text),
+                end =
+                    AppEnd.Pill(
+                        state.action ?: tr(R.string.run_view_crew),
+                        busy = actions.busySeat == app.id || state.busy,
+                        onClick = act,
+                    ),
+                onClick = act,
+                opens = false,
+            )
         }
     }
 }

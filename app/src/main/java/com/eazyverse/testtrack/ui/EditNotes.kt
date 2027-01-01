@@ -8,9 +8,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
@@ -57,34 +56,53 @@ internal fun TestersEditCard(
 }
 
 /**
- * The inside of a sheet that changes what testers were given: who hears of it and how often it can
- * still be changed today, over the [fields]. Why a save failed stays in view over Save.
+ * The sheet that changes what testers were given: the app it is about, the [fields] and Save, which
+ * stays in view with why the last save failed. It closes itself once [edit] is saved.
  */
 @Composable
-internal fun ColumnScope.TestersEditForm(
+internal fun TestersEditSheet(
+    title: String,
+    appName: String,
     edit: SheetEdit,
     busy: Boolean,
     /** Who is told of a change; null when nobody is. */
     notified: String?,
     onSave: () -> Unit,
+    onDismiss: () -> Unit,
+    leading: @Composable () -> Unit,
     fields: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(
-        Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()),
-    ) {
-        editNotice(notified, edit.left)?.let {
-            Text(it, style = TextStyles.SmallBody, color = Tt.colors.text2)
-            Spacer(Modifier.height(12.dp))
-        }
-        fields()
-    }
-    edit.error?.let {
+    PickerSheet(
+        title = title,
+        subtitle = appName,
+        onDismiss = onDismiss,
+        leading = leading,
+        footer = { close ->
+            // From here rather than the save itself: a save can end after the phone was turned.
+            LaunchedEffect(edit.saved) { if (edit.saved) close {} }
+            Column {
+                edit.error?.let {
+                    FailureLine(AskFailure(tr(R.string.apps_edit_failed), it))
+                    Spacer(Modifier.height(12.dp))
+                }
+                Primary(tr(R.string.apps_save), Modifier.fillMaxWidth(), busy = busy, enabled = edit.canSave, onClick = onSave)
+            }
+        },
+    ) { TestersEditFields(notified, edit.left, fields) }
+}
+
+/** Who hears of a change and how often there can still be one today, over the [fields]. */
+@Composable
+internal fun ColumnScope.TestersEditFields(
+    notified: String?,
+    left: Int?,
+    fields: @Composable ColumnScope.() -> Unit,
+) {
+    editNotice(notified, left)?.let {
+        Text(it, style = TextStyles.SmallBody, color = Tt.colors.text2)
         Spacer(Modifier.height(12.dp))
-        FailureLine(AskFailure(tr(R.string.apps_edit_failed), it))
     }
-    Spacer(Modifier.height(18.dp))
-    Primary(tr(R.string.apps_save), Modifier.fillMaxWidth(), busy = busy, enabled = edit.canSave, onClick = onSave)
-    Spacer(Modifier.height(16.dp))
+    fields()
 }
 
 /** "Your testers get a notification. 2 changes left today.", or the part of it that is true and known. */

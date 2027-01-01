@@ -108,6 +108,7 @@
     <string name="you_settings_testing">Pruebas</string>
     <string name="you_settings_appearance">Apariencia</string>
     <string name="you_settings_support">Ayuda</string>
+    <string name="you_settings_feedback">Comentarios</string>
     <string name="you_settings_account">Cuenta</string>
     <string name="you_theme_title">Tema</string>
     <string name="you_theme_system">Sistema</string>
@@ -115,6 +116,8 @@
     <string name="you_theme_dark">Oscuro</string>
     <string name="you_language_title">Idioma</string>
     <string name="you_language_phone">Idioma del teléfono</string>
+    <string name="you_language_search">Buscar idiomas</string>
+    <string name="you_language_none">Ningún idioma coincide con \"%1$s\".</string>
     <string name="you_group_title">Grupo de testers</string>
     <string name="you_group_joined_line">Los dueños pueden agregarte</string>
     <string name="you_group_join_line">Únete para que te agreguen</string>

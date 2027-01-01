@@ -126,7 +126,6 @@
     </plurals>
     <string name="run_guide_setup">Instale pelo [b]Google Play[/b], permita o [b]acesso ao uso[/b] e aprove o [b]compartilhamento de tela[/b] quando for testar.</string>
     <string name="run_guide_midnight">Termine os apps de hoje antes da [b]meia-noite no seu horário[/b]. Fotos pendentes são reenviadas automaticamente.</string>
-    <string name="run_guide_done">Entendi</string>
 
     <!-- Updates section. -->
     <string name="run_updates_heading">Pendências</string>

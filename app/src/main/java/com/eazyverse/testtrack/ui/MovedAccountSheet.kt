@@ -76,12 +76,9 @@ internal fun MovedLead(ui: MovedUi) {
     }
 }
 
-/** What is under the title: what can be done, the account, and doing it. */
+/** What is under the title: what can be done, the account, and what went wrong with it. */
 @Composable
-internal fun MovedBody(
-    ui: MovedUi,
-    actions: MovedActions,
-) {
+internal fun MovedBody(ui: MovedUi) {
     val back = ui is MovedUi.ChangedBack
     Text(movedLine(ui), style = AccountWords, color = Tt.colors.text2)
     if (!ui.unnamed) {
@@ -94,10 +91,25 @@ internal fun MovedBody(
             whole = true,
         )
     }
+    val note =
+        when (ui) {
+            is MovedUi.CanChangeBack -> ui.note
+            is MovedUi.Over -> ui.note
+            else -> null
+        } ?: return
+    Spacer(Modifier.height(12.dp))
+    AccountNoteBox(note, movedNote(note, ui.unnamed))
+}
+
+/** Doing it: the sheet's foot. */
+@Composable
+internal fun MovedButtons(
+    ui: MovedUi,
+    actions: MovedActions,
+) {
     when (ui) {
         is MovedUi.CanChangeBack -> ChangeBack(ui, actions)
-        is MovedUi.Over -> {
-            NoteOrGap(ui.note, ui.unnamed)
+        is MovedUi.Over ->
             when {
                 ui.signInWith.isNotEmpty() -> {
                     Primary(signInWith(ui.signInWith), onClick = { actions.onSignInWith(ui.signInWith) })
@@ -113,29 +125,12 @@ internal fun MovedBody(
                     AccountLink(tr(R.string.account_moved_another), onClick = actions.onAnother)
                 }
             }
-        }
         is MovedUi.Undone -> {
-            Spacer(Modifier.height(20.dp))
             Primary(tr(R.string.account_moved_another), onClick = actions.onAnother)
             AccountLink(tr(R.string.account_support), onClick = actions.onSupport)
         }
-        is MovedUi.ChangedBack -> {
-            Spacer(Modifier.height(20.dp))
-            Primary(tr(R.string.sys_ok), onClick = actions.onOk)
-        }
+        is MovedUi.ChangedBack -> Primary(tr(R.string.sys_ok), onClick = actions.onOk)
     }
-}
-
-/** What is between the account and the button: [note] where there is one. */
-@Composable
-private fun NoteOrGap(
-    note: AccountNote?,
-    unnamed: Boolean,
-) {
-    if (note == null) return Spacer(Modifier.height(20.dp))
-    Spacer(Modifier.height(12.dp))
-    AccountNoteBox(note, movedNote(note, unnamed))
-    Spacer(Modifier.height(14.dp))
 }
 
 @Composable
@@ -144,7 +139,6 @@ private fun ChangeBack(
     actions: MovedActions,
 ) {
     val note = ui.note
-    NoteOrGap(note, ui.unnamed)
     val limited = note is AccountNote.Limited
     // Another account was picked for signing in, which leaves that as the thing to do.
     val otherPicked = note is AccountNote.WrongAccount && note.current == ui.signInWith

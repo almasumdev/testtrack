@@ -105,6 +105,7 @@
     <string name="you_settings_testing">Test</string>
     <string name="you_settings_appearance">Görünüm</string>
     <string name="you_settings_support">Destek</string>
+    <string name="you_settings_feedback">Geri bildirim</string>
     <string name="you_settings_account">Hesap</string>
     <string name="you_theme_title">Tema</string>
     <string name="you_theme_system">Sistem</string>
@@ -112,6 +113,8 @@
     <string name="you_theme_dark">Koyu</string>
     <string name="you_language_title">Dil</string>
     <string name="you_language_phone">Telefonun dili</string>
+    <string name="you_language_search">Dil ara</string>
+    <string name="you_language_none">\"%1$s\" ile eşleşen dil yok.</string>
     <string name="you_group_title">Testçi grubu</string>
     <string name="you_group_joined_line">Uygulama sahipleri seni teste ekleyebilir</string>
     <string name="you_group_join_line">Sahipler seni ekleyebilsin diye katıl</string>

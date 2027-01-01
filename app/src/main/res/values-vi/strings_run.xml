@@ -105,7 +105,6 @@
     </plurals>
     <string name="run_guide_setup">Cài từ [b]Google Play[/b], cấp [b]quyền truy cập dữ liệu sử dụng[/b] và đồng ý [b]chia sẻ màn hình[/b] cho lượt mở.</string>
     <string name="run_guide_midnight">Mở đủ app của tối nay trước [b]0 giờ đêm nay, theo giờ của bạn[/b]. Ảnh chưa gửi sẽ tự gửi lại.</string>
-    <string name="run_guide_done">Xong</string>
 
     <!-- Run tab, the "Updates" section under the top card. -->
     <string name="run_updates_heading">Cần chú ý</string>

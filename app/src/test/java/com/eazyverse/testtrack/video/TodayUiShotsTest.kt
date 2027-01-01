@@ -22,7 +22,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
 import com.eazyverse.testtrack.data.ReviewKeep
@@ -49,6 +48,7 @@ import com.eazyverse.testtrack.ui.PickerSheet
 import com.eazyverse.testtrack.ui.ReviewBody
 import com.eazyverse.testtrack.ui.ReviewViewModel
 import com.eazyverse.testtrack.ui.SignInLead
+import com.eazyverse.testtrack.ui.SignInSheetActions
 import com.eazyverse.testtrack.ui.SignInSheetBody
 import com.eazyverse.testtrack.ui.StartReason
 import com.eazyverse.testtrack.ui.VolunteerJoinSheet
@@ -56,7 +56,6 @@ import com.eazyverse.testtrack.ui.VolunteerSection
 import com.eazyverse.testtrack.ui.invitePreviewPeople
 import com.eazyverse.testtrack.ui.signInTitle
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
-import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
 import com.eazyverse.testtrack.viewmodel.SignInUi
 import com.eazyverse.testtrack.viewmodel.SpotState
@@ -489,10 +488,7 @@ class TodayUiShotsTest {
                     title = signInTitle(StartReason, ui),
                     onDismiss = {},
                     leading = { SignInLead(ui) },
-                    containerColor = Tt.colors.sheet,
-                    topLine = Tt.colors.sheetLine,
-                    handleGap = 16.dp,
-                    headerGap = 12.dp,
+                    footer = { SignInSheetActions(ui) },
                 ) { SignInSheetBody(reason = StartReason, ui = ui) }
             }
         }

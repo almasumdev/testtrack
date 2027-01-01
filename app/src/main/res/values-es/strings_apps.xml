@@ -198,6 +198,7 @@
     <string name="apps_picker_title">¿Comentarios sobre qué app?</string>
     <string name="apps_picker_can_go">Las apps con las que puedes pedir ahora.</string>
     <string name="apps_picker_none">Todavía no has agregado ninguna app.</string>
+    <string name="apps_picker_no_match">Ninguna app coincide con \"%1$s\".</string>
     <string name="apps_picker_all_open">Cada una de tus apps ya tiene una solicitud abierta.</string>
     <string name="apps_picker_add">Agregar app nueva</string>
 

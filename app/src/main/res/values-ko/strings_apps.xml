@@ -172,6 +172,7 @@
     <string name="apps_picker_title">어떤 앱의 피드백을 받을까요?</string>
     <string name="apps_picker_can_go">지금 피드백을 요청할 수 있는 내 앱이에요.</string>
     <string name="apps_picker_none">아직 추가한 앱이 없어요.</string>
+    <string name="apps_picker_no_match">\"%1$s\" 검색 결과가 없어요.</string>
     <string name="apps_picker_all_open">모든 앱에 이미 진행 중인 요청이 있어요.</string>
     <string name="apps_picker_add">새 앱 추가</string>
 

@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -33,13 +34,10 @@ class JoinGroupAskTest {
     private fun open(ui: GroupUi) =
         compose.setContent {
             TestTrackTheme {
-                GroupSheetBody(
-                    ui = ui,
-                    email = "rafiul@example.com",
-                    onOpenGroup = { opens++ },
-                    onCheck = { checks++ },
-                    onClose = { closes++ },
-                )
+                Column {
+                    GroupSheetBody(ui, email = "rafiul@example.com")
+                    GroupSheetActions(ui, onOpenGroup = { opens++ }, onCheck = { checks++ }, onClose = { closes++ })
+                }
             }
         }
 

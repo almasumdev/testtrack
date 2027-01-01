@@ -18,6 +18,7 @@ import com.eazyverse.testtrack.ui.AskScreen
 import com.eazyverse.testtrack.ui.AskViewModel
 import com.eazyverse.testtrack.ui.FeedRefuseSheet
 import com.eazyverse.testtrack.ui.FeedTab
+import com.eazyverse.testtrack.ui.GroupSheetActions
 import com.eazyverse.testtrack.ui.GroupSheetBody
 import com.eazyverse.testtrack.ui.GroupSheetFrame
 import com.eazyverse.testtrack.ui.Gutter
@@ -91,7 +92,7 @@ class CircleVideoFramesTest {
         frame.show {
             Ground {
                 CircleShell(feed)
-                GroupSheetFrame(GroupUi.Join(opened = false), onDismiss = {}) {
+                GroupSheetFrame(GroupUi.Join(opened = false), {}, footer = { GroupSheetActions(GroupUi.Join(opened = false)) }) {
                     GroupSheetBody(ui = GroupUi.Join(opened = false), email = "sam.taylor@example.com")
                 }
             }
