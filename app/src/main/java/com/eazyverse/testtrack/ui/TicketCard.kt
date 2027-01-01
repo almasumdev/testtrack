@@ -7,13 +7,11 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -29,12 +27,14 @@ import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.domain.isolated
@@ -143,32 +143,39 @@ internal fun TicketFrame(
 
 /**
  * A whole ticket's outline, ground and tap, with all of its [body] left to the caller, such as the
- * volunteer card, whose button stands under its words. The body takes the row's weight. Its height
- * is asked for before it is laid out, so nothing in it may wait for its width to decide what it is.
+ * volunteer card, whose button stands under its words. The body takes the row's weight. It is laid
+ * out first and the stub takes its height, so the body may decide by its width what stands where.
  */
 @Composable
 internal fun WholeTicket(
     modifier: Modifier,
     onClick: (() -> Unit)?,
     stub: @Composable () -> Unit,
-    fill: Color = Tt.colors.bg,
     line: Color = Tt.colors.cardLine,
     role: Role? = null,
     body: @Composable RowScope.() -> Unit,
 ) {
     val shape = remember { TicketShape() }
-    Row(
+    Layout(
+        listOf({ Row(content = body) }, stub),
         modifier
             .fillMaxWidth()
             .heightIn(min = 76.dp)
-            .height(IntrinsicSize.Min)
             .clip(shape)
-            .background(fill)
+            .background(Tt.colors.bg)
             .border(1.dp, line, shape)
             .then(if (onClick != null) Modifier.clickable(role = role, onClick = onClick) else Modifier),
-    ) {
-        body()
-        stub()
+    ) { (bodies, stubs), constraints ->
+        val end = TICKET_STUB.roundToPx()
+        val start = constraints.maxWidth - end
+        // At big text the stub can be the taller of the two.
+        val least = maxOf(constraints.minHeight, stubs.first().minIntrinsicHeight(end))
+        val face = bodies.first().measure(Constraints(minWidth = start, maxWidth = start, minHeight = least))
+        val piece = stubs.first().measure(Constraints.fixed(end, face.height))
+        layout(constraints.maxWidth, face.height) {
+            face.placeRelative(0, 0)
+            piece.placeRelative(start, 0)
+        }
     }
 }
 

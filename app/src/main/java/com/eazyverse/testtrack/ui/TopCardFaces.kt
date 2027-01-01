@@ -68,7 +68,6 @@ import mkit.ui.TapBox
  * first frame. The pills take their 48dp of touch from the empty room around them.
  */
 
-private val NeedLine = tileStyle(12.5f, 15f, FontWeight.Normal)
 private val CardTitle = tileStyle(16f, 21f, FontWeight.SemiBold)
 private val FromLine = TextStyles.SettingLine
 private val NoticeText = TextStyles.DialogBody
@@ -116,7 +115,7 @@ private fun CloseX(
     Icon(Lucide.X, null, Modifier.size(18.dp), tint = Tt.colors.text4)
 }
 
-/** The one line under the title: how many spots, where that is more than one, and the nights left. */
+/** The line at the ticket's foot: how many spots, where that is more than one, and the nights left. */
 private fun needLine(need: VolunteerNeed): String {
     val nights = trn(R.plurals.run_summary_nights_left, need.nights)
     if (need.free <= 1) return nights
@@ -125,39 +124,22 @@ private fun needLine(need: VolunteerNeed): String {
     return tr(R.string.lobby_join_subtitle, trn(R.plurals.lobby_vol_spots, need.free), after)
 }
 
-/** How many of the volunteer card's words stand beside its tile; the rest go under it at full width. */
-private enum class Beside { TITLE_AND_LINE, TITLE, NOTHING }
-
-/** What fits beside a [tile] in a room [width] px wide without standing taller than it. */
+/** Whether [title] fits beside a [tile] in a room [width] px wide without standing taller than it. */
 @Composable
-private fun wordsBeside(
+private fun fitsBeside(
     title: String,
-    line: String,
     width: Int,
     tile: Dp,
-): Beside {
-    val measurer = rememberTextMeasurer()
-
-    fun tall(
-        text: String,
-        style: TextStyle,
-    ) = measurer
-        .measure(text, style.copy(lineHeight = style.lineOf(text)), constraints = Constraints(maxWidth = width.coerceAtLeast(1)))
-        .size.height
-    return with(LocalDensity.current) {
-        val most = tile.roundToPx()
-        val head = tall(title, AppTileName)
-        when {
-            head + LineGap.roundToPx() + tall(line, NeedLine) <= most -> Beside.TITLE_AND_LINE
-            head <= most -> Beside.TITLE
-            else -> Beside.NOTHING
-        }
-    }
+): Boolean {
+    val style = AppTileName.copy(lineHeight = AppTileName.lineOf(title))
+    val words = rememberTextMeasurer().measure(title, style, constraints = Constraints(maxWidth = width.coerceAtLeast(1)))
+    return words.size.height <= with(LocalDensity.current) { tile.roundToPx() }
 }
 
 /**
- * A free volunteer spot, as a ticket like the requests under it. The whole ticket opens the crew, so
- * its pill is only a look; the X lies over it, beside the stub.
+ * A free volunteer spot, as a ticket like the requests under it: the tile, the title and the X, then
+ * one line with what is needed and the pill. A title too tall for the tile goes under it at full width.
+ * The whole ticket opens the crew, so its pill is only a look; the X lies over it, beside the stub.
  */
 @Composable
 private fun VolunteerCard(
@@ -167,12 +149,11 @@ private fun VolunteerCard(
 ) {
     val t = Tt.colors
     val title = tr(R.string.lobby_join_title, crewShown(need.crew))
-    val line = needLine(need)
     val tile = rowIconSize(40.dp)
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val taken = listOf(TICKET_STUB, TicketPad, TicketPad, tile, TileGap, TitleEnd)
         val room = with(LocalDensity.current) { constraints.maxWidth - taken.sumOf { it.roundToPx() } }
-        val beside = wordsBeside(title, line, room, tile)
+        val beside = fitsBeside(title, room, tile)
         WholeTicket(
             Modifier,
             onSee,
@@ -188,22 +169,21 @@ private fun VolunteerCard(
             Column(Modifier.weight(1f).padding(TicketPad)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconTile(Lucide.HandHeart, tile, glyph = tile / 2)
-                    if (beside != Beside.NOTHING) {
-                        Column(Modifier.weight(1f).padding(start = TileGap, end = TitleEnd)) {
-                            Text(title, style = AppTileName, color = t.text)
-                            if (beside == Beside.TITLE_AND_LINE) {
-                                Text(line, Modifier.padding(top = LineGap), style = NeedLine, color = t.text3)
-                            }
-                        }
+                    if (beside) {
+                        Text(title, Modifier.weight(1f).padding(start = TileGap, end = TitleEnd), style = AppTileName, color = t.text)
                     }
                 }
-                if (beside == Beside.NOTHING) Text(title, Modifier.padding(top = UnderTile), style = AppTileName, color = t.text)
-                if (beside != Beside.TITLE_AND_LINE) Text(line, Modifier.padding(top = UnderTile), style = NeedLine, color = t.text3)
-                Spacer(Modifier.height(10.dp))
-                RowPill(tr(R.string.card_volunteer_see), PillKind.SOLID, touchTarget = false, onClick = null)
+                if (!beside) Text(title, Modifier.padding(top = UnderTile), style = AppTileName, color = t.text)
+                CardFoot(
+                    chip = { Text(needLine(need), style = TextStyles.NoteLine, color = t.text3) },
+                    Modifier.padding(top = 10.dp),
+                ) {
+                    RowPill(tr(R.string.card_volunteer_see), PillKind.SOLID, touchTarget = false, onClick = null)
+                }
             }
         }
-        CloseX(onClose, Modifier.align(Alignment.TopEnd).padding(end = TICKET_STUB))
+        // Centred on the tile, as the title is.
+        CloseX(onClose, Modifier.align(Alignment.TopEnd).padding(top = TicketPad + tile / 2 - CloseTouch / 2, end = TICKET_STUB))
     }
 }
 
@@ -245,7 +225,7 @@ private fun CommunityCard(
     }
 }
 
-/** A notice as the team wrote it: plain text, cut at a whole line until "Show more" is tapped. */
+/** A notice as the team wrote it: plain text, a long one cut with "…" until "Show more" is tapped. */
 @Composable
 private fun NoticeCard(
     notice: TeamNotice,
@@ -274,7 +254,7 @@ private fun NoticeCard(
     }
 }
 
-/** The notice's text, then its button at the start and "Show more" at the end of one line. */
+/** The notice's text, then its button at the start and "Show more" or "Show less" at the end of one line. */
 @Composable
 private fun NoticeWords(
     notice: TeamNotice,
@@ -298,11 +278,10 @@ private fun NoticeWords(
                     style = NoticeText,
                     color = Tt.colors.text2,
                     maxLines = if (open) Int.MAX_VALUE else NOTICE_LINES,
-                    overflow = TextOverflow.Clip,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
-            val more = long && !open
-            if (button == null && !more) return@Column
+            if (button == null && !long) return@Column
             FlowRow(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = if (button == null) Arrangement.End else Arrangement.SpaceBetween,
@@ -311,14 +290,14 @@ private fun NoticeWords(
                 if (button != null) {
                     RowPill(button.label, PillKind.SOFT, modifier = Modifier.padding(top = 12.dp), touchTarget = false, onClick = onOpen)
                 }
-                if (more) {
+                if (long) {
                     // As tall as the pill beside it; the rest of its 48dp of touch is the card's own room.
                     CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
                         InlineAction(
-                            tr(R.string.card_notice_more),
+                            tr(if (open) R.string.apps_reports_show_less else R.string.card_notice_more),
                             Modifier.padding(top = 12.dp).heightIn(min = 34.dp),
                             words = MoreWords,
-                        ) { open = true }
+                        ) { open = !open }
                     }
                 }
             }
@@ -332,14 +311,16 @@ private val MoreWords = tileStyle(13.5f, 19f, FontWeight.Bold)
 private val MorePad = 10.dp
 private val NoticeEnd = 14.dp
 
-/** The volunteer ticket's padding, and what stands between its tile and its words, beside it or under it. */
+/** The volunteer ticket's padding, and what stands between its tile and its title, beside it or under it. */
 private val TicketPad = 12.dp
 private val TileGap = 12.dp
-private val LineGap = 2.dp
 private val UnderTile = 6.dp
 
 /** The room the X takes beside the ticket's title, past the ticket's own padding. */
 private val TitleEnd = 36.dp
+
+/** How tall the X is touched. */
+private val CloseTouch = 48.dp
 
 /** From the card's edge to the words: the padding, the tile and the gap. */
 private val TileSide = 62.dp

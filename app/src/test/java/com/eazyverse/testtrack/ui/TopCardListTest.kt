@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -23,6 +24,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.R
@@ -121,11 +123,49 @@ class TopCardListTest {
             assertEquals(ticket.getUnclippedBoundsInRoot(), compose.onNodeWithText(words).getUnclippedBoundsInRoot())
         }
         compose.onNodeWithContentDescription(trn(R.plurals.lobby_vol_card_pay, 20)).assertHasClickAction()
-        // The pill, at the bottom start; then the stub, at the end.
-        ticket.performTouchInput { click(bottomLeft.copy(x = 40f, y = bottom - 28f)) }
+        // The pill, at the bottom beside the stub; then the stub, at the end.
+        ticket.performTouchInput { click(bottomRight.copy(x = right - 110f, y = bottom - 28f)) }
         ticket.performTouchInput { click(centerRight.copy(x = right - 20f)) }
         assertEquals(2 to 0, seen to closed)
         compose.onNodeWithContentDescription(tr(R.string.common_close)).performClick()
         assertEquals(2 to 1, seen to closed)
+    }
+
+    /** The ticket for [free] spots on a screen [width] wide, and how tall it comes out. */
+    private fun ticketHeight(
+        free: Int,
+        width: Dp,
+    ): Dp {
+        val card = TopCard.Volunteer(VolunteerNeed(crewId = "c19", crew = "Crew 19", nights = 12, nightTix = 20, free = free))
+        compose.setContent { TestTrackTheme { Box(Modifier.width(width)) { TopCardFace(card, {}, {}) } } }
+        val ticket = compose.onNodeWithText("Volunteer in Crew 19").getUnclippedBoundsInRoot()
+        return ticket.bottom - ticket.top
+    }
+
+    @Test
+    fun `the volunteer ticket is two rows while the words fit beside the pill`() {
+        // The padding, the tile, the gap, the pill and the padding.
+        assertEquals((12 + 40 + 10 + 34 + 12).dp.value, ticketHeight(free = 1, width = 328.dp).value, 1f)
+    }
+
+    @Test
+    fun `words that do not fit beside the pill stand over it unbroken`() {
+        // One 16 line and the 8 gap more: a broken line would be two.
+        assertEquals((12 + 40 + 10 + 16 + 8 + 34 + 12).dp.value, ticketHeight(free = 2, width = 280.dp).value, 1f)
+    }
+
+    @Test
+    fun `a long notice opens and folds again in the same place`() {
+        val text = "The app may not load for a few minutes while we move to a new server. ".repeat(6).trim()
+        compose.setContent { TestTrackTheme { TopCardFace(TopCard.Notice(TeamNotice("n", "Short pause", text)), {}, {}) } }
+
+        fun height() = compose.onNodeWithText(text).getUnclippedBoundsInRoot().let { it.bottom - it.top }
+        val folded = height()
+        compose.onNodeWithText(tr(R.string.card_notice_more)).performClick()
+        assertTrue(height() > folded)
+        compose.onNodeWithText(tr(R.string.card_notice_more)).assertDoesNotExist()
+        compose.onNodeWithText(tr(R.string.apps_reports_show_less)).performClick()
+        assertEquals(folded, height())
+        compose.onNodeWithText(tr(R.string.card_notice_more)).assertIsDisplayed()
     }
 }
