@@ -186,6 +186,7 @@
     <string name="apps_picker_title">Hangi uygulama için geri bildirim?</string>
     <string name="apps_picker_can_go">Şu an istek açabileceğin uygulamaların.</string>
     <string name="apps_picker_none">Henüz uygulama eklemedin.</string>
+    <string name="apps_picker_no_match">\"%1$s\" ile eşleşen uygulama yok.</string>
     <string name="apps_picker_all_open">Her uygulamanın zaten açık bir isteği var.</string>
     <string name="apps_picker_add">Yeni uygulama ekle</string>
 

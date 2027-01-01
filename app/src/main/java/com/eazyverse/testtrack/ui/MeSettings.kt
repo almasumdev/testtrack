@@ -103,7 +103,8 @@ internal fun LazyListScope.settingsGroups(
 ) {
     if (!signedOut) item(key = "testing") { Column { Testing(view, actions) } }
     item(key = "appearance") { Column { Appearance(view, actions) } }
-    item(key = "support") { Column { Support(view, actions, update, signedOut) } }
+    item(key = "support") { Column { Support(actions, update) } }
+    item(key = "feedback") { Column { Feedback(view, actions, signedOut) } }
     if (!signedOut) item(key = "account") { Column { Account(actions, canEdit, canChange) } }
 }
 
@@ -205,17 +206,14 @@ private fun Testing(
 }
 
 /**
- * About, rating, inviting and feedback. The update stands under About only while there is one: its row
+ * About, with the update last in the group. That one is there only while there is an update: its row
  * opens and closes itself.
  */
 @Composable
 private fun Support(
-    view: SettingsView,
     actions: SettingsActions,
     update: UpdateOffer?,
-    signedOut: Boolean,
 ) {
-    val gold = Tt.colors.gold
     KitHeading(tr(R.string.you_settings_support))
     RowGroup {
         // No privacy row: the About page carries the policy, in its footer.
@@ -234,6 +232,19 @@ private fun Support(
             onRestart = { update?.onTap?.invoke() },
             version = update?.version,
         )
+    }
+}
+
+/** Rating, feedback and inviting, in the order and the group our other apps have them. */
+@Composable
+private fun Feedback(
+    view: SettingsView,
+    actions: SettingsActions,
+    signedOut: Boolean,
+) {
+    val gold = Tt.colors.gold
+    KitHeading(tr(R.string.you_settings_feedback))
+    RowGroup {
         // The stars are drawn in the sentence and are not a control: the whole row goes to the listing.
         KitRow(
             title = tr(R.string.you_rating_question),
@@ -242,14 +253,6 @@ private fun Support(
             icon = Lucide.Star,
             trailing = RowTrailing.Chevron,
             onClick = actions.onRate,
-        )
-        KitRow(
-            title = tr(R.string.you_invite_title),
-            // Signed out the row never promises tix, even if the info is still in memory.
-            subtitle = view.invite?.line.takeUnless { signedOut } ?: tr(R.string.you_invite_row_share),
-            icon = Lucide.UserPlus,
-            trailing = RowTrailing.Chevron,
-            onClick = actions.onInvite,
         )
         // Left out on a phone with no mail app, where it could only open a dead end.
         if (view.mailable) {
@@ -261,6 +264,14 @@ private fun Support(
                 onClick = actions.onFeedback,
             )
         }
+        KitRow(
+            title = tr(R.string.you_invite_title),
+            // Signed out the row never promises tix, even if the info is still in memory.
+            subtitle = view.invite?.line.takeUnless { signedOut } ?: tr(R.string.you_invite_row_share),
+            icon = Lucide.UserPlus,
+            trailing = RowTrailing.Chevron,
+            onClick = actions.onInvite,
+        )
     }
 }
 

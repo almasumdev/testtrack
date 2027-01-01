@@ -253,6 +253,8 @@
     <string name="apps_picker_title">Feedback on which app?</string>
     <string name="apps_picker_can_go">Your apps that can go now.</string>
     <string name="apps_picker_none">You haven\'t added an app yet.</string>
+    <!-- %1$s is what was typed in the search over your apps. -->
+    <string name="apps_picker_no_match">No app matches \"%1$s\".</string>
     <string name="apps_picker_all_open">Each of your apps already has a request open.</string>
     <!-- Button. -->
     <string name="apps_picker_add">Add a new app</string>

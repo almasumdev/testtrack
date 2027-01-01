@@ -1,7 +1,6 @@
 package com.eazyverse.testtrack.ui
 
 import android.content.res.Configuration
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.indication
@@ -16,10 +15,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ripple
@@ -35,12 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -139,23 +130,26 @@ internal fun PlaySyncSheet(
     onSave: () -> Unit,
     onDismiss: () -> Unit,
 ) {
-    PickerSheet(title = tr(R.string.sync_sheet_title), onDismiss = onDismiss, skipHalf = true, headerGap = 6.dp) { close ->
+    PickerSheet(
+        title = tr(R.string.sync_sheet_title),
+        onDismiss = onDismiss,
+        footer = { PlaySyncSave(sheet, onSave) },
+    ) { close ->
         LaunchedEffect(over) { if (over) close {} }
-        val scroll = rememberScrollState()
-        Column(
-            Modifier
-                .weight(1f, fill = false)
-                .fillMaxWidth()
-                .softEdges(scroll)
-                .verticalScroll(scroll),
-        ) {
-            Spacer(Modifier.height(6.dp))
-            sheet.changes.forEach { change ->
-                ChangeRow(app, change, change.field in sheet.ticked, enabled = !sheet.saving && !over) { onToggle(change.field) }
-            }
+        sheet.changes.forEach { change ->
+            ChangeRow(app, change, change.field in sheet.ticked, enabled = !sheet.saving && !over) { onToggle(change.field) }
         }
-        Spacer(Modifier.height(6.dp))
-        val problem = sheet.problem
+    }
+}
+
+/** The one button, under what went wrong or came new while the sheet was open. */
+@Composable
+private fun PlaySyncSave(
+    sheet: SyncSheet,
+    onSave: () -> Unit,
+) {
+    val problem = sheet.problem
+    Column {
         if (problem != null || sheet.renewed) {
             val t = Tt.colors
             IconLine(
@@ -180,7 +174,6 @@ internal fun PlaySyncSheet(
             loaderOnly = true,
             onClick = onSave,
         )
-        Spacer(Modifier.height(16.dp))
     }
 }
 
@@ -330,26 +323,10 @@ private fun LongValue(
     }
 }
 
-/** What runs under the top and the bottom of [scroll] goes soft over 16dp, only where there is more. */
-private fun Modifier.softEdges(scroll: ScrollState): Modifier =
-    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
-        drawContent()
-        val edge = SoftEdge.toPx()
-        // Only how solid it is counts here, not its colour.
-        val solid = Color.Transparent.copy(alpha = 1f)
-        if (scroll.value > 0) {
-            drawRect(Brush.verticalGradient(listOf(Color.Transparent, solid), 0f, edge), blendMode = BlendMode.DstIn)
-        }
-        if (scroll.value < scroll.maxValue) {
-            drawRect(Brush.verticalGradient(listOf(solid, Color.Transparent), size.height - edge, size.height), blendMode = BlendMode.DstIn)
-        }
-    }
-
 private val LineBreaks = Regex("\\s*\\n\\s*")
 private const val FOLDED_LINES = 3
 private val BoxSize = 22.dp
 private val BoxGap = 12.dp
-private val SoftEdge = 16.dp
 private val FieldLabel = tileStyle(12.5f, 17f, FontWeight.Medium)
 private val NameValue = tileStyle(15f, 20f, FontWeight.SemiBold)
 private val WordsValue = tileStyle(14f, 20f, FontWeight.Normal)

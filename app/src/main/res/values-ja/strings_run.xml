@@ -105,7 +105,6 @@
     </plurals>
     <string name="run_guide_setup">[b]Google Play[/b]からインストールし、[b]使用状況へのアクセス[/b]を許可して、開始時に[b]画面共有[/b]を許可してください。</string>
     <string name="run_guide_midnight">今日の分は[b]現地時間の午前0時[/b]までに終えてください。未送信の画像は自動で再送されます。</string>
-    <string name="run_guide_done">閉じる</string>
 
     <!-- Run tab, the "Updates" section. -->
     <string name="run_updates_heading">お知らせ</string>

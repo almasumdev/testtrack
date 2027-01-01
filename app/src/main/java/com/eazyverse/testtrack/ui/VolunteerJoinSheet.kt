@@ -55,10 +55,14 @@ internal fun VolunteerJoinSheet(
         title = tr(R.string.lobby_join_title, crewShown(spot.name)),
         onDismiss = onDismiss,
         subtitle = tr(R.string.lobby_join_subtitle, spot.nightLine, trn(R.plurals.common_apps, apps)),
-        skipHalf = true,
         leading = { IconTile(Lucide.HandHeart, 36.dp, corner = 12.dp) },
-    ) { close ->
-        Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
+        footer = { close ->
+            Primary(tr(R.string.lobby_vol_button), busy = busy, mark = rememberVectorPainter(Lucide.HandHeart)) {
+                onJoin { close(onDismiss) }
+            }
+        },
+    ) {
+        Column(Modifier.fillMaxWidth()) {
             if (apps > 0) {
                 SpotIcons(spot.icons)
                 Spacer(Modifier.height(14.dp))
@@ -88,10 +92,6 @@ internal fun VolunteerJoinSheet(
                     t.text2,
                     Modifier.padding(vertical = 2.dp),
                 )
-            }
-            Spacer(Modifier.height(16.dp))
-            Primary(tr(R.string.lobby_vol_button), busy = busy, mark = rememberVectorPainter(Lucide.HandHeart)) {
-                onJoin { close(onDismiss) }
             }
         }
     }

@@ -103,6 +103,7 @@
     <string name="you_settings_testing">টেস্টিং</string>
     <string name="you_settings_appearance">ডিসপ্লে</string>
     <string name="you_settings_support">সাপোর্ট</string>
+    <string name="you_settings_feedback">ফিডব্যাক</string>
     <string name="you_settings_account">অ্যাকাউন্ট</string>
     <string name="you_theme_title">থিম</string>
     <string name="you_theme_system">সিস্টেম</string>
@@ -110,6 +111,8 @@
     <string name="you_theme_dark">ডার্ক</string>
     <string name="you_language_title">ভাষা</string>
     <string name="you_language_phone">ফোনের ভাষা</string>
+    <string name="you_language_search">ভাষা খুঁজুন</string>
+    <string name="you_language_none">\"%1$s\" নামে কোনো ভাষা পাওয়া যায়নি।</string>
     <string name="you_group_title">টেস্টার গ্রুপ</string>
     <string name="you_group_joined_line">মালিকরা আপনাকে টেস্টে যোগ করতে পারেন</string>
     <string name="you_group_join_line">জয়েন করুন, যাতে মালিকরা যোগ করতে পারেন</string>

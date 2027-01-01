@@ -96,6 +96,7 @@
     <string name="you_settings_testing">テスト</string>
     <string name="you_settings_appearance">表示</string>
     <string name="you_settings_support">サポート</string>
+    <string name="you_settings_feedback">フィードバック</string>
     <string name="you_settings_account">アカウント</string>
     <string name="you_theme_title">テーマ</string>
     <string name="you_theme_system">システム</string>
@@ -103,6 +104,8 @@
     <string name="you_theme_dark">ダーク</string>
     <string name="you_language_title">言語</string>
     <string name="you_language_phone">スマートフォンの言語</string>
+    <string name="you_language_search">言語を検索</string>
+    <string name="you_language_none">「%1$s」に一致する言語はありません。</string>
     <string name="you_group_title">テスターグループ</string>
     <string name="you_group_joined_line">開発者があなたをテストに追加できます</string>
     <string name="you_group_join_line">参加すると開発者が追加できます</string>

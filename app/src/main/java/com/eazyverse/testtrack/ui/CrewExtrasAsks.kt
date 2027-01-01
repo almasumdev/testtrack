@@ -264,7 +264,12 @@ internal fun AppealSheet(
         title = tr(R.string.cpage_appeal_title, appName),
         subtitle = tr(R.string.cpage_appeal_subtitle),
         onDismiss = onDismiss,
-    ) { close ->
+        footer = { close ->
+            Primary(tr(R.string.cpage_send), busy = busy, enabled = text.isNotBlank()) { onSend(text.trim()) { close {} } }
+        },
+    ) {
+        // Room for the label, which sits on the box's top line.
+        Spacer(Modifier.height(6.dp))
         OutlinedField(
             value = text,
             onValueChange = { text = it.take(CrewRules.APPEAL_MAX) },
@@ -275,8 +280,5 @@ internal fun AppealSheet(
             maxLength = CrewRules.APPEAL_MAX,
             error = error,
         )
-        Spacer(Modifier.height(16.dp))
-        Primary(tr(R.string.cpage_send), busy = busy, enabled = text.isNotBlank()) { onSend(text.trim()) { close {} } }
-        Spacer(Modifier.height(20.dp))
     }
 }

@@ -1,11 +1,7 @@
 package com.eazyverse.testtrack.ui
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -128,36 +124,37 @@ internal fun AppDetailsSheet(
     // A name from Play can be longer than one typed here; it is kept, not cut, until it is edited.
     val nameMax = maxOf(FeedRules.APP_NAME_MAX, app.name.length)
     val changed = name.trim() != app.name || short.trim() != app.shortDescription || full.trim() != app.fullDescription
-    PickerSheet(title = tr(R.string.apps_edit_title), onDismiss = onDismiss, skipHalf = true, fitMax = 0.92f) { close ->
-        Column(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState())) {
-            Spacer(Modifier.height(6.dp))
-            OutlinedField(
-                value = name,
-                onValueChange = { typedName = it.take(nameMax).unless(app.name) },
-                label = tr(R.string.apps_name),
-                maxLength = FeedRules.APP_NAME_MAX,
-                capitalization = KeyboardCapitalization.Words,
-                imeAction = ImeAction.Next,
-                enabled = !busy,
-            )
-            Spacer(Modifier.height(14.dp))
-            AboutFields(
-                short = short,
-                onShort = { typedShort = it.replace('\n', ' ').take(FeedRules.SHORT_DESC_MAX).unless(app.shortDescription) },
-                full = full,
-                onFull = { typedFull = it.take(FeedRules.FULL_DESC_MAX).unless(app.fullDescription) },
-                enabled = !busy,
-            )
-            error?.let {
-                Spacer(Modifier.height(12.dp))
-                FailureLine(AskFailure(tr(R.string.apps_edit_failed), it))
+    PickerSheet(
+        title = tr(R.string.apps_edit_title),
+        onDismiss = onDismiss,
+        footer = { close ->
+            Primary(tr(R.string.apps_save), busy = busy, enabled = name.isNotBlank() && changed) {
+                onSave(name.trim(), short.trim(), full.trim()) { close {} }
             }
+        },
+    ) {
+        Spacer(Modifier.height(6.dp))
+        OutlinedField(
+            value = name,
+            onValueChange = { typedName = it.take(nameMax).unless(app.name) },
+            label = tr(R.string.apps_name),
+            maxLength = FeedRules.APP_NAME_MAX,
+            capitalization = KeyboardCapitalization.Words,
+            imeAction = ImeAction.Next,
+            enabled = !busy,
+        )
+        Spacer(Modifier.height(14.dp))
+        AboutFields(
+            short = short,
+            onShort = { typedShort = it.replace('\n', ' ').take(FeedRules.SHORT_DESC_MAX).unless(app.shortDescription) },
+            full = full,
+            onFull = { typedFull = it.take(FeedRules.FULL_DESC_MAX).unless(app.fullDescription) },
+            enabled = !busy,
+        )
+        error?.let {
+            Spacer(Modifier.height(12.dp))
+            FailureLine(AskFailure(tr(R.string.apps_edit_failed), it))
         }
-        Spacer(Modifier.height(18.dp))
-        Primary(tr(R.string.apps_save), busy = busy, enabled = name.isNotBlank() && changed) {
-            onSave(name.trim(), short.trim(), full.trim()) { close {} }
-        }
-        Spacer(Modifier.height(16.dp))
     }
 }
 

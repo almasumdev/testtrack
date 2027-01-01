@@ -397,8 +397,8 @@ internal fun SquaresKey(
     onDismiss: () -> Unit,
 ) {
     val t = Tt.colors
-    PickerSheet(tr(R.string.cpage_key_title), onDismiss = onDismiss, skipHalf = true) {
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 28.dp)) {
+    PickerSheet(tr(R.string.cpage_key_title), onDismiss = onDismiss) {
+        Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
             Text(
                 if (finished) {
                     tr(R.string.cpage_key_intro_finished)

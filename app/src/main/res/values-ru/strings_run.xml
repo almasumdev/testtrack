@@ -135,7 +135,6 @@
     </plurals>
     <string name="run_guide_setup">Установите из [b]Google Play[/b], разрешите [b]доступ к данным об использовании[/b] и подтвердите [b]показ экрана[/b] на весь прогон.</string>
     <string name="run_guide_midnight">Откройте нужные приложения до [b]вашей полуночи[/b]. Неотправленные скриншоты уйдут сами.</string>
-    <string name="run_guide_done">Понятно</string>
 
     <!-- Run tab, the "Updates" section under the top card. -->
     <string name="run_updates_heading">Что нового</string>
