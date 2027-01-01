@@ -13,6 +13,7 @@ import com.eazyverse.testtrack.domain.SetupStep
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CompletableDeferred
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -32,6 +33,9 @@ class VolunteerSetupViewModelTest {
     private val port = FakeSetupPort()
     private val saved = SavedStateHandle()
     private val vm = VolunteerSetupViewModel(saved, port)
+
+    /** A snack is the whole app's: one left up would stand in the next test's sheet. */
+    @After fun clean() = Snacks.clear()
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 

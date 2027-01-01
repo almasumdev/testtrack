@@ -23,6 +23,7 @@ import com.eazyverse.testtrack.viewmodel.SpotState
 import com.eazyverse.testtrack.viewmodel.VolunteerSetupViewModel
 import com.eazyverse.testtrack.viewmodel.VolunteerViewModel
 import kotlinx.coroutines.CompletableDeferred
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
@@ -55,6 +56,9 @@ class VolunteerSetupFlowTest {
         NoNetwork.install()
         Session.init(RuntimeEnvironment.getApplication())
     }
+
+    /** A snack is the whole app's: one left up would stand in the next test's sheet. */
+    @After fun clean() = Snacks.clear()
 
     /** The sheet of Crew 65 with Start setup tapped and its answer on the way; gives the setups opened after it. */
     private fun starting(): List<String> {
