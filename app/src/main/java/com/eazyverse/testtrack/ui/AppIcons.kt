@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
@@ -35,6 +36,8 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.Smartphone
 import com.eazyverse.testtrack.ui.theme.Tt
+import kotlin.math.PI
+import kotlin.math.roundToInt
 import androidx.compose.foundation.Image as ComposeImage
 
 /*
@@ -51,7 +54,7 @@ internal val AppIconShape = RoundedCornerShape((CORNER * 100).toInt())
 /** The corner a loading block takes where an icon [size] wide is about to be. */
 internal fun appIconCorner(size: Dp): Dp = size * CORNER
 
-/** How big an app's icon is, by where it stands. A strip's icons are measured ([CrewAppIconStrip]). */
+/** How big an app's icon is, by where it stands. A strip's icons are measured, up to [Line] ([CrewAppIconStrip]). */
 internal object AppIconSize {
     /** Beside one line of words: the foot of a crew's card, a step in a dialog. */
     val Line = 28.dp
@@ -167,7 +170,7 @@ private fun FetchedIcon(
                 Modifier
                     .size(size)
                     .clip(AppIconShape)
-                    .background(if (phase == LOADED) Tt.colors.tile else Color.Transparent),
+                    .then(if (phase == LOADED) Modifier.background(Tt.colors.tile).iconEdge() else Modifier),
             onLoading = { phase = LOADING },
             onError = { phase = FAILED },
             onSuccess = { phase = LOADED },
@@ -185,7 +188,11 @@ private const val FAILED = 2
 
 /** The one outline, with the quiet plate that shows behind artwork which does not fill its square. */
 @Composable
-private fun Modifier.appIcon(size: Dp): Modifier = size(size).clip(AppIconShape).background(Tt.colors.tile)
+private fun Modifier.appIcon(size: Dp): Modifier = size(size).clip(AppIconShape).background(Tt.colors.tile).iconEdge()
+
+/** The hairline inside every app icon's outline, over the artwork, so a white icon on a pale card still has its shape. */
+@Composable
+internal fun Modifier.iconEdge(): Modifier = border(0.5.dp, Tt.colors.ring, AppIconShape)
 
 /**
  * An app with no icon to show: its letter on a colour of its own. One whose name is not known
@@ -203,7 +210,7 @@ fun AppTile(
         return
     }
     val (fill, ink) = Tt.colors.nameTile((name.hashCode().rem(360) + 360).rem(360).toFloat())
-    Box(Modifier.size(size).clip(AppIconShape).background(fill), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(size).clip(AppIconShape).background(fill).iconEdge(), contentAlignment = Alignment.Center) {
         AppInitial(name, size, ink)
     }
 }
@@ -220,11 +227,17 @@ internal fun RowMarkTile(
     }
 }
 
+/** A dash with the gap after it, in dashes. */
+private const val DASH_AND_GAP = 1.75f
+
 /**
  * A place no app has taken: the icon's outline in dashes, like a space marked out on the floor. A
  * faint filled square is what a loading block looks like, so a crew with free places read as one
  * still loading. [next] is the one the next app would take, with a plus so it reads as an
  * invitation rather than a gap.
+ *
+ * The line and the dashes follow [size] as the corner does, so a place looks the same beside an icon
+ * of any size. The line is whole pixels, and the dashes come out even all the way round.
  */
 @Composable
 internal fun FreeAppPlace(
@@ -232,18 +245,21 @@ internal fun FreeAppPlace(
     next: Boolean = false,
 ) {
     val tone = Tt.colors.accentInk
-    // A small place in a strip has a finer line, and shorter dashes, or it is all line.
-    val small = size < AppIconSize.Line
     Box(
         Modifier.size(size).drawBehind {
-            val stroke = (if (small) 1.dp else 1.5.dp).toPx()
-            val dash = (if (small) 2.5.dp else 4.dp).toPx()
+            val stroke = (size * 0.055f).coerceIn(1.dp, 1.5.dp).roundToPx().toFloat()
+            val side = this.size.width - stroke
+            val corner = this.size.width * CORNER - stroke / 2f
+            val round = 4f * side - (8f - 2f * PI.toFloat()) * corner
+            // A multiple of four, so every side and every corner gets the same dashes.
+            val dashes = (round / ((size * 0.14f).coerceIn(2.5.dp, 4.dp).toPx() * DASH_AND_GAP) / 4f).roundToInt().coerceAtLeast(1) * 4
+            val dash = round / dashes / DASH_AND_GAP
             drawRoundRect(
                 color = tone.copy(alpha = if (next) 0.55f else 0.28f),
                 topLeft = Offset(stroke / 2f, stroke / 2f),
-                size = Size(this.size.width - stroke, this.size.height - stroke),
-                cornerRadius = CornerRadius(this.size.width * CORNER - stroke / 2f),
-                style = Stroke(stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash * 0.75f))),
+                size = Size(side, side),
+                cornerRadius = CornerRadius(corner),
+                style = Stroke(stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, dash * (DASH_AND_GAP - 1f)))),
             )
         },
         contentAlignment = Alignment.Center,

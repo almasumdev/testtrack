@@ -95,7 +95,7 @@ data class TtTokens(
     /** The sign-in sheet's own surface, and the hairline along its top edge. */
     val sheet: Color,
     val sheetLine: Color,
-    /** The faint ring round an avatar, so a pale photo still has an edge. */
+    /** The faint line round an avatar or inside an app icon, so a pale picture still has an edge. */
     val ring: Color,
     /** The empty run of a thin progress bar. */
     val track: Color,

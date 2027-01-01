@@ -401,6 +401,7 @@ internal object SampleIcons {
         mapOf(
             "round.png" to { mark(0xFFB83280.toInt(), android.graphics.Color.WHITE, true, 0.45f) },
             "loose.png" to { mark(null, 0xFF0F766E.toInt(), false, 0.55f) },
+            "white.png" to { mark(android.graphics.Color.WHITE, 0xFF1F6FEB.toInt(), false, 0.45f) },
         )
 
     /** The shapes above by address, and the store art for the rest. */

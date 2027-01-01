@@ -347,10 +347,9 @@ class CrewIconStatesFramesTest {
                 side = fixedSide
                 gap = 0.dp
             } else {
-                val px =
-                    (with(d) { full.roundToPx() } - with(d) { 4.dp.roundToPx() } * (count - 1)) / count
-                side = with(d) { px.coerceIn(1, 24.dp.roundToPx()).toDp() }
-                gap = if (count > 1) (full - side * count) / (count - 1) else 0.dp
+                val fit = with(d) { stripFit(full.roundToPx(), count) }
+                side = with(d) { fit.side.toDp() }
+                gap = with(d) { fit.gap.toDp() }
             }
             val pad = 2.dp
             Box(Modifier.width(side * slots + gap * (slots - 1) + pad * 2).height(side + pad * 2).clipToBounds()) {

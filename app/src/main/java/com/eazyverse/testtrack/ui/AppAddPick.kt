@@ -174,7 +174,7 @@ internal fun PickedApp(
         icon = {
             val icon = Modifier.size(AppHeroIcon).clip(AppIconShape)
             if (preview != null) {
-                Image(preview, tr(R.string.apps_app_icon), icon)
+                Image(preview, tr(R.string.apps_app_icon), icon.iconEdge())
             } else {
                 Skeleton(width = AppHeroIcon, height = AppHeroIcon, corner = appIconCorner(AppHeroIcon))
             }
