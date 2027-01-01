@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="frun_row_by">Di Google Play, maks. hari ke-%1$d</string>
+    <string name="frun_row_late">Terlambat. Test belum dihitung.</string>
+    <plurals name="frun_row_late_some">
+        <item quantity="other">%1$d terlambat. Test-nya belum dihitung.</item>
+    </plurals>
+    <string name="frun_step_write">Di Play, di bagian Masukan pribadi untuk developer, ketuk Tulis masukan.</string>
+    <string name="frun_step_post">Tulis temuanmu, ketuk Posting, lalu Selesai.</string>
+    <string name="frun_step_camera">Ketuk tombol kamera. Aplikasi berikutnya terbuka sendiri.</string>
+    <string name="frun_step_camera_one">Ketuk tombol kamera. Sudah, itu saja.</string>
+    <string name="frun_steps_sends">Kamera langsung mengirim screenshot seluruh layarmu ke tim TestTrack.</string>
+    <string name="frun_count">%1$d dari %2$d</string>
+    <string name="frun_again">Ambil ulang</string>
+    <string name="frun_away">Kembali ke Play</string>
+    <string name="frun_open_play">Buka Google Play</string>
+    <string name="frun_saved">%1$s tersimpan</string>
+    <string name="frun_take_again">Ambil ulang</string>
+    <string name="frun_no_picture">Screenshot tidak terambil. Ketuk kamera lagi.</string>
+    <string name="frun_take">Ambil screenshot</string>
+    <string name="frun_stop">Berhenti</string>
+    <string name="frun_no_box">Tidak ada kolom masukan pribadi? Ketuk Berhenti. Aplikasi ini jadi yang terakhir lain kali.</string>
+    <string name="frun_no_box_one">Tidak ada kolom masukan pribadi? Ketuk Berhenti.</string>
+    <string name="frun_take_of">Ambil screenshot %1$s</string>
+    <string name="frun_keep_first">Pakai screenshot pertama</string>
+    <string name="frun_show_buttons">Tampilkan Berhenti</string>
+    <string name="frun_end_done">Selesai</string>
+    <plurals name="frun_end_all">
+        <item quantity="other">Semua %1$d terkirim</item>
+    </plurals>
+    <string name="frun_end_some">%1$d dari %2$d terkirim</string>
+    <string name="frun_end_check">Ketuk screenshot untuk mengecek atau mengambil ulang.</string>
+    <string name="frun_end_cut">Putaran berhenti lebih awal. Screenshot yang kamu ambil tetap disimpan.</string>
+    <plurals name="frun_end_going">
+        <item quantity="other">%1$d lagi sedang dikirim. Kamu boleh keluar dari halaman ini.</item>
+    </plurals>
+    <string name="frun_end_todo">Belum dikerjakan</string>
+    <string name="frun_end_sent">Terkirim</string>
+    <string name="frun_end_pictures">Screenshot</string>
+    <string name="frun_end_retry_all">Coba lagi semua</string>
+    <string name="frun_end_not_done">Belum ada screenshot</string>
+    <plurals name="frun_end_on">
+        <item quantity="other">Lanjutkan dengan %1$d</item>
+    </plurals>
+    <string name="frun_end_picture_of">Screenshot %1$s</string>
+    <string name="frun_end_picture_going">Screenshot %1$s, sedang dikirim</string>
+</resources>

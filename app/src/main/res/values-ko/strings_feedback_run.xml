@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="frun_row_by">Google Play에서 %1$d일째까지</string>
+    <string name="frun_row_late">기한이 지났어요. 아직 테스트가 인정되지 않아요.</string>
+    <plurals name="frun_row_late_some">
+        <item quantity="other">%1$d개가 기한이 지났어요. 해당 테스트는 아직 인정되지 않아요.</item>
+    </plurals>
+    <string name="frun_step_write">Play의 \'개발자에게 비공개 의견 전달\'에서 \'의견 작성\'을 누르세요.</string>
+    <string name="frun_step_post">느낀 점을 쓰고 \'게시\'를 누른 다음 \'완료\'를 누르세요.</string>
+    <string name="frun_step_camera">카메라 버튼을 누르세요. 다음 앱이 자동으로 열려요.</string>
+    <string name="frun_step_camera_one">카메라 버튼을 누르세요. 그러면 끝이에요.</string>
+    <string name="frun_steps_sends">카메라를 누르면 전체 화면 캡처가 TestTrack 팀에 바로 전송돼요.</string>
+    <string name="frun_count">%1$d/%2$d</string>
+    <string name="frun_again">다시 캡처하세요</string>
+    <string name="frun_away">Play로 돌아오세요</string>
+    <string name="frun_open_play">Google Play 열기</string>
+    <string name="frun_saved">%1$s 저장됨</string>
+    <string name="frun_take_again">다시 캡처</string>
+    <string name="frun_no_picture">캡처되지 않았어요. 카메라를 다시 누르세요.</string>
+    <string name="frun_take">캡처하기</string>
+    <string name="frun_stop">중지</string>
+    <string name="frun_no_box">비공개 의견 칸이 없나요? \'중지\'를 누르세요. 이 앱은 다음번에 맨 뒤로 가요.</string>
+    <string name="frun_no_box_one">비공개 의견 칸이 없나요? \'중지\'를 누르세요.</string>
+    <string name="frun_take_of">%1$s 캡처하기</string>
+    <string name="frun_keep_first">처음 캡처 그대로 두기</string>
+    <string name="frun_show_buttons">\'중지\' 보기</string>
+    <string name="frun_end_done">완료</string>
+    <plurals name="frun_end_all">
+        <item quantity="other">%1$d개 모두 보냈어요</item>
+    </plurals>
+    <string name="frun_end_some">%2$d개 중 %1$d개 보냄</string>
+    <string name="frun_end_check">캡처를 눌러 확인하거나 다시 캡처하세요.</string>
+    <string name="frun_end_cut">도중에 멈췄어요. 캡처한 것은 저장돼 있어요.</string>
+    <plurals name="frun_end_going">
+        <item quantity="other">%1$d개를 더 보내는 중이에요. 이 페이지에서 나가도 돼요.</item>
+    </plurals>
+    <string name="frun_end_todo">남은 앱</string>
+    <string name="frun_end_sent">보냄</string>
+    <string name="frun_end_pictures">캡처</string>
+    <string name="frun_end_retry_all">모두 다시 시도</string>
+    <string name="frun_end_not_done">아직 캡처 없음</string>
+    <plurals name="frun_end_on">
+        <item quantity="other">남은 %1$d개 이어서 하기</item>
+    </plurals>
+    <string name="frun_end_picture_of">%1$s 캡처</string>
+    <string name="frun_end_picture_going">%1$s 캡처, 전송 중</string>
+</resources>

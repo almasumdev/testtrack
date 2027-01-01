@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="frun_row_by">في Google Play، قبل نهاية اليوم %1$d</string>
+    <string name="frun_row_late">تأخرت. لا تُحتسب الاختبارات بعد.</string>
+    <plurals name="frun_row_late_some">
+        <item quantity="zero">لا تطبيقات متأخرة.</item>
+        <item quantity="one">تطبيق واحد متأخر. لا تُحتسب اختباراته بعد.</item>
+        <item quantity="two">تطبيقان متأخران. لا تُحتسب اختباراتهما بعد.</item>
+        <item quantity="few">%1$d تطبيقات متأخرة. لا تُحتسب اختباراتها بعد.</item>
+        <item quantity="many">%1$d تطبيقًا متأخرًا. لا تُحتسب اختباراتها بعد.</item>
+        <item quantity="other">%1$d تطبيق متأخر. لا تُحتسب اختباراتها بعد.</item>
+    </plurals>
+    <string name="frun_step_write">في Google Play، ضمن الملاحظات الخاصة إلى المطوّر، اضغط على «كتابة ملاحظات وآراء».</string>
+    <string name="frun_step_post">اكتب ما وجدته، واضغط على «نشر»، ثم «تم».</string>
+    <string name="frun_step_camera">اضغط على زر الكاميرا. يفتح التطبيق التالي تلقائيًا.</string>
+    <string name="frun_step_camera_one">اضغط على زر الكاميرا. هذا كل شيء.</string>
+    <string name="frun_steps_sends">ترسل الكاميرا فورًا صورة لشاشتك كاملةً إلى فريق TestTrack.</string>
+    <string name="frun_count">%1$d من %2$d</string>
+    <string name="frun_again">صوّر مجددًا</string>
+    <string name="frun_away">ارجع إلى Play</string>
+    <string name="frun_open_play">فتح Google Play</string>
+    <string name="frun_saved">تم حفظ %1$s</string>
+    <string name="frun_take_again">تصوير مجددًا</string>
+    <string name="frun_no_picture">لم تُلتقط صورة. اضغط على الكاميرا مجددًا.</string>
+    <string name="frun_take">التقاط صورة</string>
+    <string name="frun_stop">إيقاف</string>
+    <string name="frun_no_box">لا يوجد مربع ملاحظات خاصة؟ اضغط «إيقاف». يأتي هذا التطبيق أخيرًا المرة القادمة.</string>
+    <string name="frun_no_box_one">لا يوجد مربع ملاحظات خاصة؟ اضغط «إيقاف».</string>
+    <string name="frun_take_of">التقاط صورة لتطبيق %1$s</string>
+    <string name="frun_keep_first">الإبقاء على الصورة الأولى</string>
+    <string name="frun_show_buttons">إظهار «إيقاف»</string>
+    <string name="frun_end_done">تم</string>
+    <plurals name="frun_end_all">
+        <item quantity="zero">لم تُرسل أي صورة</item>
+        <item quantity="one">تم إرسال صورة واحدة</item>
+        <item quantity="two">تم إرسال الصورتين</item>
+        <item quantity="few">تم إرسال كل الصور (%1$d)</item>
+        <item quantity="many">تم إرسال كل الصور (%1$d)</item>
+        <item quantity="other">تم إرسال كل الصور (%1$d)</item>
+    </plurals>
+    <string name="frun_end_some">تم إرسال %1$d من %2$d</string>
+    <string name="frun_end_check">اضغط على صورة لمراجعتها أو تصويرها مجددًا.</string>
+    <string name="frun_end_cut">توقفت الجولة مبكرًا. الصور التي التقطتها محفوظة.</string>
+    <plurals name="frun_end_going">
+        <item quantity="zero">لا صور أخرى في الطريق.</item>
+        <item quantity="one">صورة أخرى في الطريق. يمكنك مغادرة هذه الصفحة.</item>
+        <item quantity="two">صورتان أخريان في الطريق. يمكنك مغادرة هذه الصفحة.</item>
+        <item quantity="few">%1$d صور أخرى في الطريق. يمكنك مغادرة هذه الصفحة.</item>
+        <item quantity="many">%1$d صورة أخرى في الطريق. يمكنك مغادرة هذه الصفحة.</item>
+        <item quantity="other">%1$d صورة أخرى في الطريق. يمكنك مغادرة هذه الصفحة.</item>
+    </plurals>
+    <string name="frun_end_todo">المتبقي</string>
+    <string name="frun_end_sent">أُرسلت</string>
+    <string name="frun_end_pictures">الصور</string>
+    <string name="frun_end_retry_all">إعادة الكل</string>
+    <string name="frun_end_not_done">لا صورة بعد</string>
+    <plurals name="frun_end_on">
+        <item quantity="zero">متابعة</item>
+        <item quantity="one">متابعة بتطبيق واحد</item>
+        <item quantity="two">متابعة بتطبيقين</item>
+        <item quantity="few">متابعة بـ %1$d تطبيقات</item>
+        <item quantity="many">متابعة بـ %1$d تطبيقًا</item>
+        <item quantity="other">متابعة بـ %1$d تطبيق</item>
+    </plurals>
+    <string name="frun_end_picture_of">صورة %1$s</string>
+    <string name="frun_end_picture_going">صورة %1$s، في الطريق</string>
+</resources>

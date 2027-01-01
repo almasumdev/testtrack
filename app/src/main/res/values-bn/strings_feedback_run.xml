@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="frun_row_by">Google Play-তে, %1$d নম্বর রাতের মধ্যে</string>
+    <string name="frun_row_late">সময় পার। টেস্ট এখনো কাউন্ট হচ্ছে না।</string>
+    <plurals name="frun_row_late_some">
+        <item quantity="one">%1$dটার সময় পার। এর টেস্ট এখনো কাউন্ট হচ্ছে না।</item>
+        <item quantity="other">%1$dটার সময় পার। এগুলোর টেস্ট এখনো কাউন্ট হচ্ছে না।</item>
+    </plurals>
+    <string name="frun_step_write">Play-তে \"Private feedback to developer\"-এর নিচে \"Write feedback\"-এ ট্যাপ করুন।</string>
+    <string name="frun_step_post">যা পেলেন লিখুন, \"Post\"-এ ট্যাপ করুন, তারপর \"Done\"।</string>
+    <string name="frun_step_camera">ক্যামেরা বাটনে ট্যাপ করুন। পরের অ্যাপ নিজে থেকেই খুলবে।</string>
+    <string name="frun_step_camera_one">ক্যামেরা বাটনে ট্যাপ করুন। ব্যস।</string>
+    <string name="frun_steps_sends">ক্যামেরা সাথে সাথে আপনার পুরো স্ক্রিনের ছবি TestTrack টিমকে পাঠায়।</string>
+    <string name="frun_count">%2$dটার মধ্যে %1$d</string>
+    <string name="frun_again">আবার তুলুন</string>
+    <string name="frun_away">Play-তে ফিরে আসুন</string>
+    <string name="frun_open_play">Google Play খুলুন</string>
+    <string name="frun_saved">%1$s সেভ হয়েছে</string>
+    <string name="frun_take_again">আবার তুলুন</string>
+    <string name="frun_no_picture">ছবি ওঠেনি। আবার ক্যামেরায় ট্যাপ করুন।</string>
+    <string name="frun_take">ছবি তুলুন</string>
+    <string name="frun_stop">থামান</string>
+    <string name="frun_no_box">এখানে Private feedback বক্স নেই? \"থামান\"-এ ট্যাপ করুন। পরেরবার এই অ্যাপ শেষে আসবে।</string>
+    <string name="frun_no_box_one">এখানে Private feedback বক্স নেই? \"থামান\"-এ ট্যাপ করুন।</string>
+    <string name="frun_take_of">%1$s-এর ছবি তুলুন</string>
+    <string name="frun_keep_first">প্রথম ছবিটাই রাখুন</string>
+    <string name="frun_show_buttons">\"থামান\" দেখান</string>
+    <string name="frun_end_done">হয়ে গেছে</string>
+    <plurals name="frun_end_all">
+        <item quantity="one">%1$dটা ছবি পাঠানো হয়েছে</item>
+        <item quantity="other">সব %1$dটা পাঠানো হয়েছে</item>
+    </plurals>
+    <string name="frun_end_some">%2$dটার মধ্যে %1$dটা পাঠানো হয়েছে</string>
+    <string name="frun_end_check">দেখতে বা আবার তুলতে ছবিতে ট্যাপ করুন।</string>
+    <string name="frun_end_cut">রাউন্ড আগেই থেমে গেছে। আপনার তোলা ছবিগুলো রাখা আছে।</string>
+    <plurals name="frun_end_going">
+        <item quantity="one">আরও %1$dটা যাচ্ছে। এই পেজ থেকে চলে যেতে পারেন।</item>
+        <item quantity="other">আরও %1$dটা যাচ্ছে। এই পেজ থেকে চলে যেতে পারেন।</item>
+    </plurals>
+    <string name="frun_end_todo">এখনো বাকি</string>
+    <string name="frun_end_sent">পাঠানো হয়েছে</string>
+    <string name="frun_end_pictures">ছবি</string>
+    <string name="frun_end_retry_all">সব রিট্রাই</string>
+    <string name="frun_end_not_done">এখনো ছবি নেই</string>
+    <plurals name="frun_end_on">
+        <item quantity="one">%1$dটা নিয়ে চালিয়ে যান</item>
+        <item quantity="other">%1$dটা নিয়ে চালিয়ে যান</item>
+    </plurals>
+    <string name="frun_end_picture_of">%1$s-এর ছবি</string>
+    <string name="frun_end_picture_going">%1$s-এর ছবি, যাচ্ছে</string>
+</resources>

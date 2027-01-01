@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="frun_row_by">Google Play\'de, en geç %1$d. gün</string>
+    <string name="frun_row_late">Gecikti. Testler henüz sayılmıyor.</string>
+    <plurals name="frun_row_late_some">
+        <item quantity="one">%1$d tanesi gecikti. Testleri henüz sayılmıyor.</item>
+        <item quantity="other">%1$d tanesi gecikti. Testleri henüz sayılmıyor.</item>
+    </plurals>
+    <string name="frun_step_write">Play\'de \"Geliştiriciye özel geri bildirim\" altında Geri bildirim yaz\'a dokun.</string>
+    <string name="frun_step_post">Gördüklerini yaz, Yayınla\'ya, sonra Bitti\'ye dokun.</string>
+    <string name="frun_step_camera">Kamera düğmesine dokun. Sıradaki uygulama kendiliğinden açılır.</string>
+    <string name="frun_step_camera_one">Kamera düğmesine dokun. Hepsi bu.</string>
+    <string name="frun_steps_sends">Kamera, ekranının tamamının görüntüsünü hemen TestTrack ekibine gönderir.</string>
+    <string name="frun_count">%1$d/%2$d</string>
+    <string name="frun_again">Tekrar çek</string>
+    <string name="frun_away">Play\'e geri dön</string>
+    <string name="frun_open_play">Google Play\'i aç</string>
+    <string name="frun_saved">%1$s kaydedildi</string>
+    <string name="frun_take_again">Tekrar çek</string>
+    <string name="frun_no_picture">Görüntü alınmadı. Kameraya tekrar dokun.</string>
+    <string name="frun_take">Görüntü al</string>
+    <string name="frun_stop">Durdur</string>
+    <string name="frun_no_box">Özel geri bildirim kutusu yok mu? Durdur\'a dokun. Bu uygulama bir dahaki sefere sona kalır.</string>
+    <string name="frun_no_box_one">Özel geri bildirim kutusu yok mu? Durdur\'a dokun.</string>
+    <string name="frun_take_of">%1$s görüntüsünü al</string>
+    <string name="frun_keep_first">İlk görüntü kalsın</string>
+    <string name="frun_show_buttons">Durdur\'u göster</string>
+    <string name="frun_end_done">Bitti</string>
+    <plurals name="frun_end_all">
+        <item quantity="one">%1$d görüntü gönderildi</item>
+        <item quantity="other">%1$d görüntünün tümü gönderildi</item>
+    </plurals>
+    <string name="frun_end_some">%1$d/%2$d gönderildi</string>
+    <string name="frun_end_check">Kontrol etmek veya tekrar çekmek için bir görüntüye dokun.</string>
+    <string name="frun_end_cut">Tur erken durdu. Aldığın görüntüler saklandı.</string>
+    <plurals name="frun_end_going">
+        <item quantity="one">%1$d tane daha yolda. Bu sayfadan çıkabilirsin.</item>
+        <item quantity="other">%1$d tane daha yolda. Bu sayfadan çıkabilirsin.</item>
+    </plurals>
+    <string name="frun_end_todo">Kalanlar</string>
+    <string name="frun_end_sent">Gönderilenler</string>
+    <string name="frun_end_pictures">Görüntüler</string>
+    <string name="frun_end_retry_all">Tümünü dene</string>
+    <string name="frun_end_not_done">Henüz görüntü yok</string>
+    <plurals name="frun_end_on">
+        <item quantity="one">Kalan %1$d ile devam et</item>
+        <item quantity="other">Kalan %1$d ile devam et</item>
+    </plurals>
+    <string name="frun_end_picture_of">%1$s görüntüsü</string>
+    <string name="frun_end_picture_going">%1$s görüntüsü, yolda</string>
+</resources>

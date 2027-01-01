@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="frun_row_by">En Google Play, hasta la noche %1$d</string>
+    <string name="frun_row_late">Con atraso. Las pruebas aún no cuentan.</string>
+    <plurals name="frun_row_late_some">
+        <item quantity="one">%1$d está atrasada. Sus pruebas aún no cuentan.</item>
+        <item quantity="many">%1$d están atrasadas. Sus pruebas aún no cuentan.</item>
+        <item quantity="other">%1$d están atrasadas. Sus pruebas aún no cuentan.</item>
+    </plurals>
+    <string name="frun_step_write">En Play, en Comentarios privados para el desarrollador, toca Escribir comentarios.</string>
+    <string name="frun_step_post">Escribe lo que notaste, toca Publicar y luego Listo.</string>
+    <string name="frun_step_camera">Toca el botón de la cámara. La siguiente app se abre sola.</string>
+    <string name="frun_step_camera_one">Toca el botón de la cámara. Eso es todo.</string>
+    <string name="frun_steps_sends">La cámara envía al instante una captura de toda tu pantalla al equipo de TestTrack.</string>
+    <string name="frun_count">%1$d de %2$d</string>
+    <string name="frun_again">Tómala de nuevo</string>
+    <string name="frun_away">Vuelve a Play</string>
+    <string name="frun_open_play">Abrir Google Play</string>
+    <string name="frun_saved">%1$s guardada</string>
+    <string name="frun_take_again">Repetir</string>
+    <string name="frun_no_picture">No se tomó la captura. Toca la cámara otra vez.</string>
+    <string name="frun_take">Tomar captura</string>
+    <string name="frun_stop">Detener</string>
+    <string name="frun_no_box">¿No ves el cuadro de comentarios privados? Toca Detener. Esta app irá al final la próxima vez.</string>
+    <string name="frun_no_box_one">¿No ves el cuadro de comentarios privados? Toca Detener.</string>
+    <string name="frun_take_of">Tomar captura de %1$s</string>
+    <string name="frun_keep_first">Dejar la primera captura</string>
+    <string name="frun_show_buttons">Mostrar Detener</string>
+    <string name="frun_end_done">Listo</string>
+    <plurals name="frun_end_all">
+        <item quantity="one">%1$d captura enviada</item>
+        <item quantity="many">Las %1$d enviadas</item>
+        <item quantity="other">Las %1$d enviadas</item>
+    </plurals>
+    <string name="frun_end_some">%1$d de %2$d enviadas</string>
+    <string name="frun_end_check">Toca una captura para revisarla o repetirla.</string>
+    <string name="frun_end_cut">El recorrido se detuvo antes. Tus capturas quedan guardadas.</string>
+    <plurals name="frun_end_going">
+        <item quantity="one">%1$d más va en camino. Puedes salir de esta página.</item>
+        <item quantity="many">%1$d más van en camino. Puedes salir de esta página.</item>
+        <item quantity="other">%1$d más van en camino. Puedes salir de esta página.</item>
+    </plurals>
+    <string name="frun_end_todo">Por hacer</string>
+    <string name="frun_end_sent">Enviadas</string>
+    <string name="frun_end_pictures">Capturas</string>
+    <string name="frun_end_retry_all">Reintentar todo</string>
+    <string name="frun_end_not_done">Sin captura aún</string>
+    <plurals name="frun_end_on">
+        <item quantity="one">Seguir con %1$d</item>
+        <item quantity="many">Seguir con %1$d</item>
+        <item quantity="other">Seguir con %1$d</item>
+    </plurals>
+    <string name="frun_end_picture_of">Captura de %1$s</string>
+    <string name="frun_end_picture_going">Captura de %1$s, en camino</string>
+</resources>

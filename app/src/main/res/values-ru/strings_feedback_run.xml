@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="frun_row_by">В Google Play, до конца дня %1$d</string>
+    <string name="frun_row_late">Просрочено. Тесты пока не засчитываются.</string>
+    <plurals name="frun_row_late_some">
+        <item quantity="one">%1$d отзыв просрочен. Тесты этого приложения пока не засчитываются.</item>
+        <item quantity="few">%1$d отзыва просрочены. Тесты этих приложений пока не засчитываются.</item>
+        <item quantity="many">%1$d отзывов просрочено. Тесты этих приложений пока не засчитываются.</item>
+        <item quantity="other">%1$d отзывов просрочено. Тесты этих приложений пока не засчитываются.</item>
+    </plurals>
+    <string name="frun_step_write">В Play в разделе «Личный отзыв для разработчика» нажмите «Оставить отзыв».</string>
+    <string name="frun_step_post">Напишите, что заметили, нажмите «Опубликовать», затем «Готово».</string>
+    <string name="frun_step_camera">Нажмите кнопку камеры. Следующее приложение откроется само.</string>
+    <string name="frun_step_camera_one">Нажмите кнопку камеры. Это всё.</string>
+    <string name="frun_steps_sends">Камера сразу отправляет скриншот всего экрана команде TestTrack.</string>
+    <string name="frun_count">%1$d из %2$d</string>
+    <string name="frun_again">Снимите ещё раз</string>
+    <string name="frun_away">Вернитесь в Play</string>
+    <string name="frun_open_play">Открыть Google Play</string>
+    <string name="frun_saved">%1$s: сохранено</string>
+    <string name="frun_take_again">Переснять</string>
+    <string name="frun_no_picture">Скриншот не сделан. Нажмите камеру ещё раз.</string>
+    <string name="frun_take">Сделать скриншот</string>
+    <string name="frun_stop">Стоп</string>
+    <string name="frun_no_box">Нет поля «Личный отзыв»? Нажмите «Стоп». В следующий раз это приложение будет последним.</string>
+    <string name="frun_no_box_one">Нет поля «Личный отзыв»? Нажмите «Стоп».</string>
+    <string name="frun_take_of">Сделать скриншот: %1$s</string>
+    <string name="frun_keep_first">Оставить первый скриншот</string>
+    <string name="frun_show_buttons">Показать «Стоп»</string>
+    <string name="frun_end_done">Готово</string>
+    <plurals name="frun_end_all">
+        <item quantity="one">Отправлен %1$d скриншот</item>
+        <item quantity="few">Все %1$d отправлены</item>
+        <item quantity="many">Все %1$d отправлены</item>
+        <item quantity="other">Все %1$d отправлены</item>
+    </plurals>
+    <string name="frun_end_some">Отправлено %1$d из %2$d</string>
+    <string name="frun_end_check">Нажмите на скриншот, чтобы проверить или переснять.</string>
+    <string name="frun_end_cut">Прогон остановлен раньше. Сделанные скриншоты сохранены.</string>
+    <plurals name="frun_end_going">
+        <item quantity="one">Ещё %1$d в пути. Эту страницу можно закрыть.</item>
+        <item quantity="few">Ещё %1$d в пути. Эту страницу можно закрыть.</item>
+        <item quantity="many">Ещё %1$d в пути. Эту страницу можно закрыть.</item>
+        <item quantity="other">Ещё %1$d в пути. Эту страницу можно закрыть.</item>
+    </plurals>
+    <string name="frun_end_todo">Осталось</string>
+    <string name="frun_end_sent">Отправлено</string>
+    <string name="frun_end_pictures">Скриншоты</string>
+    <string name="frun_end_retry_all">Повторить всё</string>
+    <string name="frun_end_not_done">Скриншота пока нет</string>
+    <plurals name="frun_end_on">
+        <item quantity="one">Продолжить: %1$d</item>
+        <item quantity="few">Продолжить: %1$d</item>
+        <item quantity="many">Продолжить: %1$d</item>
+        <item quantity="other">Продолжить: %1$d</item>
+    </plurals>
+    <string name="frun_end_picture_of">Скриншот: %1$s</string>
+    <string name="frun_end_picture_going">Скриншот: %1$s, в пути</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="frun_row_by">Google Playで、%1$d日目まで</string>
+    <string name="frun_row_late">期限超過。テストはまだカウントされません。</string>
+    <plurals name="frun_row_late_some">
+        <item quantity="other">%1$d件が期限超過です。そのテストはまだカウントされません。</item>
+    </plurals>
+    <string name="frun_step_write">Playの「デベロッパーへの非公開のフィードバック」で「フィードバックを入力」をタップします。</string>
+    <string name="frun_step_post">気づいたことを書いて「投稿」、続けて「完了」をタップします。</string>
+    <string name="frun_step_camera">カメラボタンをタップします。次のアプリは自動で開きます。</string>
+    <string name="frun_step_camera_one">カメラボタンをタップします。これで完了です。</string>
+    <string name="frun_steps_sends">カメラボタンを押すと、画面全体の画像がすぐにTestTrackチームに送られます。</string>
+    <string name="frun_count">%1$d/%2$d</string>
+    <string name="frun_again">撮り直してください</string>
+    <string name="frun_away">Playに戻ってください</string>
+    <string name="frun_open_play">Google Playを開く</string>
+    <string name="frun_saved">%1$sを保存しました</string>
+    <string name="frun_take_again">撮り直す</string>
+    <string name="frun_no_picture">撮影できませんでした。もう一度カメラをタップしてください。</string>
+    <string name="frun_take">撮影する</string>
+    <string name="frun_stop">中止</string>
+    <string name="frun_no_box">非公開フィードバックの欄がない場合は「中止」をタップ。このアプリは次回、最後になります。</string>
+    <string name="frun_no_box_one">非公開フィードバックの欄がない場合は「中止」をタップしてください。</string>
+    <string name="frun_take_of">%1$sを撮影</string>
+    <string name="frun_keep_first">最初の画像を使う</string>
+    <string name="frun_show_buttons">「中止」を表示</string>
+    <string name="frun_end_done">完了</string>
+    <plurals name="frun_end_all">
+        <item quantity="other">%1$d件すべて送信しました</item>
+    </plurals>
+    <string name="frun_end_some">%2$d件中%1$d件を送信しました</string>
+    <string name="frun_end_check">画像をタップして確認や撮り直しができます。</string>
+    <string name="frun_end_cut">途中で終了しました。撮影した画像は保存されています。</string>
+    <plurals name="frun_end_going">
+        <item quantity="other">あと%1$d件を送信中です。このページを閉じてもかまいません。</item>
+    </plurals>
+    <string name="frun_end_todo">未対応</string>
+    <string name="frun_end_sent">送信済み</string>
+    <string name="frun_end_pictures">画像</string>
+    <string name="frun_end_retry_all">すべて再試行</string>
+    <string name="frun_end_not_done">画像はまだありません</string>
+    <plurals name="frun_end_on">
+        <item quantity="other">残り%1$d件を続ける</item>
+    </plurals>
+    <string name="frun_end_picture_of">%1$sの画像</string>
+    <string name="frun_end_picture_going">%1$sの画像、送信中</string>
+</resources>

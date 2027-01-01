@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="frun_row_by">No Google Play, até o dia %1$d</string>
+    <string name="frun_row_late">Atrasado. Os testes ainda não contam.</string>
+    <plurals name="frun_row_late_some">
+        <item quantity="one">%1$d está atrasado. Os testes dele ainda não contam.</item>
+        <item quantity="many">%1$d estão atrasados. Os testes deles ainda não contam.</item>
+        <item quantity="other">%1$d estão atrasados. Os testes deles ainda não contam.</item>
+    </plurals>
+    <string name="frun_step_write">No Play, em Feedback privado para o desenvolvedor, toque em Envie feedback.</string>
+    <string name="frun_step_post">Escreva o que achou, toque em Postar e depois em Concluído.</string>
+    <string name="frun_step_camera">Toque no botão da câmera. O próximo app abre sozinho.</string>
+    <string name="frun_step_camera_one">Toque no botão da câmera. Só isso.</string>
+    <string name="frun_steps_sends">A câmera envia na hora uma imagem da tela inteira para a equipe do TestTrack.</string>
+    <string name="frun_count">%1$d de %2$d</string>
+    <string name="frun_again">Tire de novo</string>
+    <string name="frun_away">Volte para o Play</string>
+    <string name="frun_open_play">Abrir o Google Play</string>
+    <string name="frun_saved">%1$s salvo</string>
+    <string name="frun_take_again">Tirar de novo</string>
+    <string name="frun_no_picture">Nenhuma imagem capturada. Toque na câmera de novo.</string>
+    <string name="frun_take">Tirar imagem</string>
+    <string name="frun_stop">Parar</string>
+    <string name="frun_no_box">Não tem a caixa de feedback privado? Toque em Parar. Este app fica por último na próxima vez.</string>
+    <string name="frun_no_box_one">Não tem a caixa de feedback privado? Toque em Parar.</string>
+    <string name="frun_take_of">Tirar imagem de %1$s</string>
+    <string name="frun_keep_first">Manter a primeira imagem</string>
+    <string name="frun_show_buttons">Mostrar Parar</string>
+    <string name="frun_end_done">Pronto</string>
+    <plurals name="frun_end_all">
+        <item quantity="one">%1$d imagem enviada</item>
+        <item quantity="many">Todas as %1$d enviadas</item>
+        <item quantity="other">Todas as %1$d enviadas</item>
+    </plurals>
+    <string name="frun_end_some">%1$d de %2$d enviadas</string>
+    <string name="frun_end_check">Toque numa imagem para conferir ou tirar de novo.</string>
+    <string name="frun_end_cut">A rodada parou antes do fim. As imagens tiradas foram guardadas.</string>
+    <plurals name="frun_end_going">
+        <item quantity="one">Mais %1$d a caminho. Você pode sair desta página.</item>
+        <item quantity="many">Mais %1$d a caminho. Você pode sair desta página.</item>
+        <item quantity="other">Mais %1$d a caminho. Você pode sair desta página.</item>
+    </plurals>
+    <string name="frun_end_todo">Falta fazer</string>
+    <string name="frun_end_sent">Enviadas</string>
+    <string name="frun_end_pictures">Imagens</string>
+    <string name="frun_end_retry_all">Tentar tudo</string>
+    <string name="frun_end_not_done">Sem imagem ainda</string>
+    <plurals name="frun_end_on">
+        <item quantity="one">Continuar com %1$d</item>
+        <item quantity="many">Continuar com %1$d</item>
+        <item quantity="other">Continuar com %1$d</item>
+    </plurals>
+    <string name="frun_end_picture_of">Imagem de %1$s</string>
+    <string name="frun_end_picture_going">Imagem de %1$s, a caminho</string>
+</resources>
