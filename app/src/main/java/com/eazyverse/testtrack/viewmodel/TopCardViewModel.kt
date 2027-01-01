@@ -149,6 +149,8 @@ class TopCardViewModel(
             told.clear()
             // Somebody who has just signed in is in the middle of something: not in this open.
             openedAt = null
+            // What the last account put off is not put off for this one. No account yet is a restart, which keeps it.
+            if (account != null) waiting = emptySet()
         }
         account = email
         if (email == null) {
