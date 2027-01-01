@@ -155,6 +155,25 @@
         <item quantity="other">Play 의견이 필요한 앱 %1$d개</item>
     </plurals>
     <string name="srv_push_feedback_due_body">크루 페이지에서 Google Play 의견을 작성해 주세요. 앱마다 %1$d일째가 지나면, 의견을 보내기 전까지는 열어도 인정되지 않아요.</string>
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="other">자정 전에 열어 주세요. 그중 %1$d개는 의견을 먼저 보내야 해요.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="other">자정 전에 남은 앱을 꼭 열어 주세요. 안 열면 %1$s 앱이 %2$s에서 제외돼요. 그중 %3$d개는 의견을 먼저 보내야 해요.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="other">자정 전에 남은 앱을 꼭 열어 주세요. 안 열면 %1$s의 내 도우미 자리가 다른 사람에게 열려요. 그중 %2$d개는 의견을 먼저 보내야 해요.</item>
+    </plurals>
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="other">의견을 먼저 보내야 하는 앱 %1$d개</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">의견을 보내면 테스트가 다시 인정돼요. 보낸 뒤 자정 전에 열어 주세요.</string>
+    <string name="srv_push_feedback_first_last_body">의견을 보낸 뒤 자정 전에 열어 주세요. 안 열면 %1$s 앱이 %2$s에서 제외돼요.</string>
+    <string name="srv_push_feedback_tomorrow_body">테스트가 계속 인정되도록 내일 밤까지 보내 주세요.</string>
+    <string name="srv_push_feedback_tonight_body">내일 테스트가 인정되도록 오늘 밤에 보내 주세요.</string>
+    <string name="srv_push_feedback_refused_title">%1$s 앱의 의견이 아직 필요해요</string>
+    <string name="srv_push_feedback_refused_body">%1$s 테스트가 계속 인정되도록 %2$d일째 밤까지 의견을 보내 주세요.</string>
+    <string name="srv_push_feedback_refused_team_body">TestTrack 팀은 이 앱의 Play 페이지에 의견 작성란이 없는지 확인하지 못했어요. 테스트가 계속 인정되도록 %1$d일째 밤까지 의견을 보내 주세요.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_counts_body">크루원 2명이 설치해서 크루 앱으로 등록됐어요.</string>

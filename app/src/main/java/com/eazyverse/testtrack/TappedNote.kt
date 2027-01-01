@@ -65,18 +65,21 @@ class TappedNote {
             state.putString(STATE_SETUP, it.setupId)
         }
         (target.value as? TapTarget.Review)?.let { state.putString(STATE_REVIEW, it.reviewId) }
+        if (target.value == TapTarget.CrewRun) state.putBoolean(STATE_RUN, true)
     }
 
     fun restore(state: Bundle) {
         state.getString(STATE_CREW)?.let { target.value = TapTarget.CrewTab(it, state.getString(STATE_SEAT)) }
         state.getString(STATE_SETUP_CREW)?.let { target.value = TapTarget.Setup(it, state.getString(STATE_SETUP)) }
         state.getString(STATE_REVIEW)?.let { target.value = TapTarget.Review(it) }
+        if (state.getBoolean(STATE_RUN)) target.value = TapTarget.CrewRun
     }
 
     companion object {
         private const val STATE_CREW = "tappedCrew"
         private const val STATE_SEAT = "tappedSeat"
         private const val STATE_REVIEW = "tappedReview"
+        private const val STATE_RUN = "tappedRun"
         private const val STATE_SETUP_CREW = "tappedSetupCrew"
         private const val STATE_SETUP = "tappedSetup"
 
@@ -139,6 +142,10 @@ internal fun OpenNoteOnTap(
                 if (id != null) nav.push(Routes.volunteerSetup(id))
             }
             TapTarget.Invites -> if (Session.signedIn) nav.push(Routes.INVITES)
+            TapTarget.CrewRun -> {
+                note.crew.value = true
+                ViewModelProvider(home)[CrewViewModel::class.java].showTab(CrewPhase.RUN)
+            }
             is TapTarget.CrewTab -> {
                 note.crew.value = true
                 val id = target.crewId

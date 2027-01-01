@@ -166,6 +166,25 @@
         <item quantity="other">%1$d aplikasi menunggu feedback Play kamu</item>
     </plurals>
     <string name="srv_push_feedback_due_body">Tulis di Google Play dari halaman crew. Setelah hari ke-%1$d di suatu aplikasi, membukanya tidak dihitung sampai feedback kamu masuk.</string>
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="other">Buka sebelum tengah malam. %1$d di antaranya butuh feedback kamu dulu.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="other">Buka sebelum tengah malam, kalau tidak %1$s keluar dari %2$s. %3$d di antaranya butuh feedback kamu dulu.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="other">Buka sebelum tengah malam, kalau tidak tempat kamu di %1$s dibuka untuk orang lain. %2$d di antaranya butuh feedback kamu dulu.</item>
+    </plurals>
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="other">%1$d aplikasi butuh feedback kamu dulu</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">Tes dihitung lagi setelah feedback terkirim. Lalu buka aplikasinya sebelum tengah malam.</string>
+    <string name="srv_push_feedback_first_last_body">Kirim feedback, lalu buka aplikasinya sebelum tengah malam, kalau tidak %1$s keluar dari %2$s.</string>
+    <string name="srv_push_feedback_tomorrow_body">Kirim paling lambat besok malam supaya tes tetap dihitung.</string>
+    <string name="srv_push_feedback_tonight_body">Kirim malam ini supaya tes besok dihitung.</string>
+    <string name="srv_push_feedback_refused_title">%1$s masih menunggu feedback kamu</string>
+    <string name="srv_push_feedback_refused_body">%1$s Kirim feedback paling lambat hari ke-%2$d supaya tesnya tetap dihitung.</string>
+    <string name="srv_push_feedback_refused_team_body">Tim TestTrack belum bisa memastikan bahwa halaman Play aplikasi ini tidak punya kolom feedback. Kirim feedback paling lambat hari ke-%1$d supaya tesnya tetap dihitung.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_counts_body">Dua anggota berhasil install, jadi dihitung sebagai salah satu aplikasi crew.</string>

@@ -193,6 +193,33 @@
         <item quantity="other">%1$d apps precisam do seu feedback no Play</item>
     </plurals>
     <string name="srv_push_feedback_due_body">Escreva no Google Play pela página da equipe. Depois do dia %1$d com um app, abrir esse app não conta até você enviar o feedback.</string>
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="one">Abra antes da meia-noite. %1$d deles precisa do seu feedback primeiro.</item>
+        <item quantity="many">Abra antes da meia-noite. %1$d deles precisam do seu feedback primeiro.</item>
+        <item quantity="other">Abra antes da meia-noite. %1$d deles precisam do seu feedback primeiro.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="one">Abra antes da meia-noite, senão %1$s sai da %2$s. %3$d deles precisa do seu feedback primeiro.</item>
+        <item quantity="many">Abra antes da meia-noite, senão %1$s sai da %2$s. %3$d deles precisam do seu feedback primeiro.</item>
+        <item quantity="other">Abra antes da meia-noite, senão %1$s sai da %2$s. %3$d deles precisam do seu feedback primeiro.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="one">Abra antes da meia-noite, senão sua vaga na %1$s reabre. %2$d deles precisa do seu feedback primeiro.</item>
+        <item quantity="many">Abra antes da meia-noite, senão sua vaga na %1$s reabre. %2$d deles precisam do seu feedback primeiro.</item>
+        <item quantity="other">Abra antes da meia-noite, senão sua vaga na %1$s reabre. %2$d deles precisam do seu feedback primeiro.</item>
+    </plurals>
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="one">%1$d app precisa do seu feedback primeiro</item>
+        <item quantity="many">%1$d apps precisam do seu feedback primeiro</item>
+        <item quantity="other">%1$d apps precisam do seu feedback primeiro</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">Os testes voltam a contar quando você enviar o feedback. Depois, abra os apps antes da meia-noite.</string>
+    <string name="srv_push_feedback_first_last_body">Envie o feedback e abra os apps antes da meia-noite, senão %1$s sai da %2$s.</string>
+    <string name="srv_push_feedback_tomorrow_body">Envie até amanhã à noite para os testes continuarem contando.</string>
+    <string name="srv_push_feedback_tonight_body">Envie hoje à noite para os testes de amanhã contarem.</string>
+    <string name="srv_push_feedback_refused_title">%1$s ainda precisa do seu feedback</string>
+    <string name="srv_push_feedback_refused_body">%1$s Envie o feedback até a noite do dia %2$d para os testes desse app continuarem contando.</string>
+    <string name="srv_push_feedback_refused_team_body">A moderação do TestTrack não conseguiu confirmar que a página dele no Play não tem campo de feedback. Envie o feedback até a noite do dia %1$d para os testes desse app continuarem contando.</string>
 
     <!-- ===== Install checks and reports. ===== -->
     <string name="srv_push_two_installed_counts_body">Dois membros instalaram, então ele já conta para completar a equipe.</string>

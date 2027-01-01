@@ -193,6 +193,33 @@
         <item quantity="other">%1$d apps attendent votre retour sur Play</item>
     </plurals>
     <string name="srv_push_feedback_due_body">Rédigez-le sur Google Play depuis la page de l\'équipe. Après le soir %1$d avec une app, l\'ouvrir ne compte plus tant que votre retour n\'est pas envoyé.</string>
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="one">Ouvrez-les avant minuit. %1$d d\'entre elles attend d\'abord votre retour.</item>
+        <item quantity="many">Ouvrez-les avant minuit. %1$d d\'entre elles attendent d\'abord votre retour.</item>
+        <item quantity="other">Ouvrez-les avant minuit. %1$d d\'entre elles attendent d\'abord votre retour.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="one">Ouvrez-les avant minuit, sinon %1$s quitte %2$s. %3$d d\'entre elles attend d\'abord votre retour.</item>
+        <item quantity="many">Ouvrez-les avant minuit, sinon %1$s quitte %2$s. %3$d d\'entre elles attendent d\'abord votre retour.</item>
+        <item quantity="other">Ouvrez-les avant minuit, sinon %1$s quitte %2$s. %3$d d\'entre elles attendent d\'abord votre retour.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="one">Ouvrez-les avant minuit, sinon votre place dans %1$s se libère. %2$d d\'entre elles attend d\'abord votre retour.</item>
+        <item quantity="many">Ouvrez-les avant minuit, sinon votre place dans %1$s se libère. %2$d d\'entre elles attendent d\'abord votre retour.</item>
+        <item quantity="other">Ouvrez-les avant minuit, sinon votre place dans %1$s se libère. %2$d d\'entre elles attendent d\'abord votre retour.</item>
+    </plurals>
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="one">%1$d app attend d\'abord votre retour</item>
+        <item quantity="many">%1$d apps attendent d\'abord votre retour</item>
+        <item quantity="other">%1$d apps attendent d\'abord votre retour</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">Les tests comptent de nouveau dès que votre retour est envoyé. Ouvrez ensuite les apps avant minuit.</string>
+    <string name="srv_push_feedback_first_last_body">Envoyez votre retour, puis ouvrez les apps avant minuit, sinon %1$s quitte %2$s.</string>
+    <string name="srv_push_feedback_tomorrow_body">Envoyez-le au plus tard demain soir pour que les tests continuent de compter.</string>
+    <string name="srv_push_feedback_tonight_body">Envoyez-le ce soir pour que les tests de demain comptent.</string>
+    <string name="srv_push_feedback_refused_title">%1$s attend toujours votre retour</string>
+    <string name="srv_push_feedback_refused_body">%1$s Envoyez votre retour au plus tard le soir %2$d pour que ses tests continuent de compter.</string>
+    <string name="srv_push_feedback_refused_team_body">L\'équipe TestTrack n\'a pas pu confirmer que sa page Play n\'a pas de champ de retour. Envoyez votre retour au plus tard le soir %1$d pour que ses tests continuent de compter.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_counts_body">Deux membres l\'ont installée : elle compte pour compléter l\'équipe.</string>

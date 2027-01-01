@@ -261,6 +261,45 @@
         <item quantity="other">%1$d تطبيق ينتظر ملاحظاتك على Play</item>
     </plurals>
     <string name="srv_push_feedback_due_body">اكتبها على Google Play من صفحة المجموعة. بعد اليوم %1$d مع أي تطبيق، لا يُحتسب فتحه حتى تصلنا ملاحظاتك.</string>
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="zero">افتح المتبقي قبل منتصف الليل. %1$d منها تنتظر ملاحظاتك أولاً.</item>
+        <item quantity="one">افتح المتبقي قبل منتصف الليل. تطبيق واحد منها ينتظر ملاحظاتك أولاً.</item>
+        <item quantity="two">افتح المتبقي قبل منتصف الليل. تطبيقان منها ينتظران ملاحظاتك أولاً.</item>
+        <item quantity="few">افتح المتبقي قبل منتصف الليل. %1$d تطبيقات منها تنتظر ملاحظاتك أولاً.</item>
+        <item quantity="many">افتح المتبقي قبل منتصف الليل. %1$d تطبيقًا منها ينتظر ملاحظاتك أولاً.</item>
+        <item quantity="other">افتح المتبقي قبل منتصف الليل. %1$d تطبيق منها ينتظر ملاحظاتك أولاً.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="zero">افتح المتبقي قبل منتصف الليل، وإلا خرج %1$s من %2$s. %3$d منها تنتظر ملاحظاتك أولاً.</item>
+        <item quantity="one">افتح المتبقي قبل منتصف الليل، وإلا خرج %1$s من %2$s. تطبيق واحد منها ينتظر ملاحظاتك أولاً.</item>
+        <item quantity="two">افتح المتبقي قبل منتصف الليل، وإلا خرج %1$s من %2$s. تطبيقان منها ينتظران ملاحظاتك أولاً.</item>
+        <item quantity="few">افتح المتبقي قبل منتصف الليل، وإلا خرج %1$s من %2$s. %3$d تطبيقات منها تنتظر ملاحظاتك أولاً.</item>
+        <item quantity="many">افتح المتبقي قبل منتصف الليل، وإلا خرج %1$s من %2$s. %3$d تطبيقًا منها ينتظر ملاحظاتك أولاً.</item>
+        <item quantity="other">افتح المتبقي قبل منتصف الليل، وإلا خرج %1$s من %2$s. %3$d تطبيق منها ينتظر ملاحظاتك أولاً.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="zero">افتح المتبقي قبل منتصف الليل، وإلا أصبح مكانك في %1$s متاحًا لغيرك. %2$d منها تنتظر ملاحظاتك أولاً.</item>
+        <item quantity="one">افتح المتبقي قبل منتصف الليل، وإلا أصبح مكانك في %1$s متاحًا لغيرك. تطبيق واحد منها ينتظر ملاحظاتك أولاً.</item>
+        <item quantity="two">افتح المتبقي قبل منتصف الليل، وإلا أصبح مكانك في %1$s متاحًا لغيرك. تطبيقان منها ينتظران ملاحظاتك أولاً.</item>
+        <item quantity="few">افتح المتبقي قبل منتصف الليل، وإلا أصبح مكانك في %1$s متاحًا لغيرك. %2$d تطبيقات منها تنتظر ملاحظاتك أولاً.</item>
+        <item quantity="many">افتح المتبقي قبل منتصف الليل، وإلا أصبح مكانك في %1$s متاحًا لغيرك. %2$d تطبيقًا منها ينتظر ملاحظاتك أولاً.</item>
+        <item quantity="other">افتح المتبقي قبل منتصف الليل، وإلا أصبح مكانك في %1$s متاحًا لغيرك. %2$d تطبيق منها ينتظر ملاحظاتك أولاً.</item>
+    </plurals>
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="zero">لا تطبيقات تنتظر ملاحظاتك أولاً (%1$d)</item>
+        <item quantity="one">تطبيق واحد ينتظر ملاحظاتك أولاً</item>
+        <item quantity="two">تطبيقان ينتظران ملاحظاتك أولاً</item>
+        <item quantity="few">%1$d تطبيقات تنتظر ملاحظاتك أولاً</item>
+        <item quantity="many">%1$d تطبيقًا ينتظر ملاحظاتك أولاً</item>
+        <item quantity="other">%1$d تطبيق ينتظر ملاحظاتك أولاً</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">يعود احتساب الاختبارات بعد إرسال ملاحظاتك. ثم افتح التطبيقات قبل منتصف الليل.</string>
+    <string name="srv_push_feedback_first_last_body">أرسل ملاحظاتك ثم افتح التطبيقات قبل منتصف الليل، وإلا خرج %1$s من %2$s.</string>
+    <string name="srv_push_feedback_tomorrow_body">أرسلها قبل نهاية ليلة الغد ليستمر احتساب الاختبارات.</string>
+    <string name="srv_push_feedback_tonight_body">أرسلها الليلة لتُحتسب اختبارات الغد.</string>
+    <string name="srv_push_feedback_refused_title">%1$s ما زال ينتظر ملاحظاتك</string>
+    <string name="srv_push_feedback_refused_body">%1$s أرسل ملاحظاتك قبل نهاية اليوم %2$d ليستمر احتساب اختباراته.</string>
+    <string name="srv_push_feedback_refused_team_body">لم يتمكن فريق TestTrack من التأكد من عدم وجود خانة ملاحظات في صفحة التطبيق على Play. أرسل ملاحظاتك قبل نهاية اليوم %1$d ليستمر احتساب اختباراته.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_counts_body">ثبّته عضوان، فأصبح محسوبًا ضمن تطبيقات المجموعة.</string>

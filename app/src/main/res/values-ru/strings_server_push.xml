@@ -213,6 +213,37 @@
         <item quantity="other">%1$d приложений ждут ваш отзыв в Play</item>
     </plurals>
     <string name="srv_push_feedback_due_body">Напишите его в Google Play со страницы команды. После дня %1$d с приложением его открытия не засчитываются, пока нет отзыва.</string>
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="one">Откройте до полуночи. Для %1$d из них сначала нужен ваш отзыв.</item>
+        <item quantity="few">Откройте до полуночи. Для %1$d из них сначала нужен ваш отзыв.</item>
+        <item quantity="many">Откройте до полуночи. Для %1$d из них сначала нужен ваш отзыв.</item>
+        <item quantity="other">Откройте до полуночи. Для %1$d из них сначала нужен ваш отзыв.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="one">%2$s: откройте до полуночи, иначе приложение %1$s выбудет из команды. Для %3$d из них сначала нужен ваш отзыв.</item>
+        <item quantity="few">%2$s: откройте до полуночи, иначе приложение %1$s выбудет из команды. Для %3$d из них сначала нужен ваш отзыв.</item>
+        <item quantity="many">%2$s: откройте до полуночи, иначе приложение %1$s выбудет из команды. Для %3$d из них сначала нужен ваш отзыв.</item>
+        <item quantity="other">%2$s: откройте до полуночи, иначе приложение %1$s выбудет из команды. Для %3$d из них сначала нужен ваш отзыв.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="one">%1$s: откройте до полуночи, иначе ваше место снова откроется. Для %2$d из них сначала нужен ваш отзыв.</item>
+        <item quantity="few">%1$s: откройте до полуночи, иначе ваше место снова откроется. Для %2$d из них сначала нужен ваш отзыв.</item>
+        <item quantity="many">%1$s: откройте до полуночи, иначе ваше место снова откроется. Для %2$d из них сначала нужен ваш отзыв.</item>
+        <item quantity="other">%1$s: откройте до полуночи, иначе ваше место снова откроется. Для %2$d из них сначала нужен ваш отзыв.</item>
+    </plurals>
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="one">%1$d приложение сначала ждёт ваш отзыв</item>
+        <item quantity="few">%1$d приложения сначала ждут ваш отзыв</item>
+        <item quantity="many">%1$d приложений сначала ждут ваш отзыв</item>
+        <item quantity="other">%1$d приложений сначала ждут ваш отзыв</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">Проверки снова засчитываются, как только отзыв отправлен. Потом откройте приложения до полуночи.</string>
+    <string name="srv_push_feedback_first_last_body">%2$s: отправьте отзыв и откройте приложения до полуночи, иначе приложение %1$s выбудет из команды.</string>
+    <string name="srv_push_feedback_tomorrow_body">Отправьте его не позже завтрашнего вечера, чтобы проверки засчитывались.</string>
+    <string name="srv_push_feedback_tonight_body">Отправьте его сегодня, чтобы завтрашние проверки засчитались.</string>
+    <string name="srv_push_feedback_refused_title">%1$s всё ещё ждёт ваш отзыв</string>
+    <string name="srv_push_feedback_refused_body">%1$s Отправьте отзыв не позже дня %2$d, чтобы проверки этого приложения засчитывались.</string>
+    <string name="srv_push_feedback_refused_team_body">Поддержка TestTrack не смогла подтвердить, что на странице приложения в Play нет поля для отзыва. Отправьте отзыв не позже дня %1$d, чтобы проверки этого приложения засчитывались.</string>
 
     <!-- ===== Install checks and reports in a crew. -->
     <string name="srv_push_two_installed_counts_body">Два участника установили приложение, так что место в команде подтверждено.</string>

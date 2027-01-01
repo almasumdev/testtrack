@@ -185,6 +185,29 @@
         <item quantity="other">%1$d uygulama Play geri bildirimi bekliyor</item>
     </plurals>
     <string name="srv_push_feedback_due_body">Ekip sayfasından Google Play\'de yaz. Bir uygulamada %1$d. günden sonra, geri bildirimin gelmeden onu açman sayılmaz.</string>
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="one">Gece yarısından önce aç. Bunlardan %1$d tanesi önce geri bildirimini bekliyor.</item>
+        <item quantity="other">Gece yarısından önce aç. Bunlardan %1$d tanesi önce geri bildirimini bekliyor.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="one">Kalanları gece yarısından önce aç, yoksa %1$s uygulaman %2$s ekibinden çıkar. Bunlardan %3$d tanesi önce geri bildirimini bekliyor.</item>
+        <item quantity="other">Kalanları gece yarısından önce aç, yoksa %1$s uygulaman %2$s ekibinden çıkar. Bunlardan %3$d tanesi önce geri bildirimini bekliyor.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="one">Kalanları gece yarısından önce aç, yoksa %1$s ekibindeki yerin başkalarına açılır. Bunlardan %2$d tanesi önce geri bildirimini bekliyor.</item>
+        <item quantity="other">Kalanları gece yarısından önce aç, yoksa %1$s ekibindeki yerin başkalarına açılır. Bunlardan %2$d tanesi önce geri bildirimini bekliyor.</item>
+    </plurals>
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="one">%1$d uygulama önce geri bildirimini bekliyor</item>
+        <item quantity="other">%1$d uygulama önce geri bildirimini bekliyor</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">Geri bildirim gönderilince testler yeniden sayılır. Sonra uygulamaları gece yarısından önce aç.</string>
+    <string name="srv_push_feedback_first_last_body">Geri bildirimi gönder, sonra gece yarısından önce aç, yoksa %1$s uygulaman %2$s ekibinden çıkar.</string>
+    <string name="srv_push_feedback_tomorrow_body">Testler sayılmaya devam etsin diye en geç yarın gece gönder.</string>
+    <string name="srv_push_feedback_tonight_body">Yarınki testler sayılsın diye bu gece gönder.</string>
+    <string name="srv_push_feedback_refused_title">%1$s hâlâ geri bildirimini bekliyor</string>
+    <string name="srv_push_feedback_refused_body">%1$s Testleri sayılmaya devam etsin diye geri bildirimini en geç %2$d. gece gönder.</string>
+    <string name="srv_push_feedback_refused_team_body">TestTrack yönetimi, uygulamanın Play sayfasında geri bildirim kutusu olmadığını doğrulayamadı. Testleri sayılmaya devam etsin diye geri bildirimini en geç %1$d. gece gönder.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_counts_body">İki üye yükledi, artık ekibin uygulamalarından biri sayılıyor.</string>

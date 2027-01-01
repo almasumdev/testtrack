@@ -166,6 +166,25 @@
         <item quantity="other">%1$d app cần bạn góp ý trên Play</item>
     </plurals>
     <string name="srv_push_feedback_due_body">Vào trang nhóm để viết góp ý trên Google Play. Với mỗi app, sau ngày %1$d, mở app sẽ không được tính cho đến khi bạn gửi góp ý.</string>
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="other">Mở trước 0 giờ đêm nay. Trong đó %1$d app cần bạn góp ý trước.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="other">Mở các app còn lại trước 0 giờ đêm nay, không thì %1$s sẽ bị loại khỏi %2$s. Trong đó %3$d app cần bạn góp ý trước.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="other">Mở các app còn lại trước 0 giờ đêm nay, không thì suất test giúp của bạn ở %1$s sẽ mở lại cho người khác. Trong đó %2$d app cần bạn góp ý trước.</item>
+    </plurals>
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="other">%1$d app cần bạn góp ý trước</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">Gửi góp ý xong thì lượt test được tính lại. Sau đó mở app trước 0 giờ đêm nay.</string>
+    <string name="srv_push_feedback_first_last_body">Gửi góp ý rồi mở app trước 0 giờ đêm nay, không thì %1$s sẽ bị loại khỏi %2$s.</string>
+    <string name="srv_push_feedback_tomorrow_body">Gửi muộn nhất tối mai để lượt test tiếp tục được tính.</string>
+    <string name="srv_push_feedback_tonight_body">Gửi ngay tối nay để lượt test ngày mai được tính.</string>
+    <string name="srv_push_feedback_refused_title">%1$s vẫn cần bạn góp ý</string>
+    <string name="srv_push_feedback_refused_body">%1$s Gửi góp ý muộn nhất vào đêm của ngày %2$d để lượt test app này tiếp tục được tính.</string>
+    <string name="srv_push_feedback_refused_team_body">Admin TestTrack chưa xác nhận được rằng trang Play của app không có ô góp ý. Gửi góp ý muộn nhất vào đêm của ngày %1$d để lượt test app này tiếp tục được tính.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_counts_body">Hai thành viên đã cài được, nên app được tính vào số app của nhóm.</string>

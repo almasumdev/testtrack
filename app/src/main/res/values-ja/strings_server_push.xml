@@ -166,6 +166,25 @@
         <item quantity="other">Playのフィードバックが必要：%1$d個</item>
     </plurals>
     <string name="srv_push_feedback_due_body">クルーのページから進んで、Google Playに書いてください。各アプリの%1$d日目より後は、フィードバックを送るまで開いてもカウントされません。</string>
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="other">午前0時までに開いてください。このうち%1$d個は、先にフィードバックが必要です。</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="other">午前0時までに残りを開いてください。開かないと、%1$sは%2$sから外れます。このうち%3$d個は、先にフィードバックが必要です。</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="other">午前0時までに残りを開いてください。開かないと、%1$sのボランティア枠はほかの人に開放されます。このうち%2$d個は、先にフィードバックが必要です。</item>
+    </plurals>
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="other">先にフィードバックが必要：%1$d個</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">フィードバックを送ると、テストがまたカウントされます。送ったら午前0時までに開いてください。</string>
+    <string name="srv_push_feedback_first_last_body">フィードバックを送ってから、午前0時までに開いてください。開かないと、%1$sは%2$sから外れます。</string>
+    <string name="srv_push_feedback_tomorrow_body">テストがカウントされ続けるように、明日の夜までに送ってください。</string>
+    <string name="srv_push_feedback_tonight_body">明日のテストがカウントされるように、今夜送ってください。</string>
+    <string name="srv_push_feedback_refused_title">%1$sのフィードバックがまだ必要です</string>
+    <string name="srv_push_feedback_refused_body">%1$s テストがカウントされ続けるように、%2$d日目の夜までにフィードバックを送ってください。</string>
+    <string name="srv_push_feedback_refused_team_body">TestTrack運営は、このアプリのPlayページにフィードバック欄がないことを確認できませんでした。テストがカウントされ続けるように、%1$d日目の夜までにフィードバックを送ってください。</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_counts_body">メンバー2人がインストールできたため、クルーのアプリとして参加が確定しました。</string>

@@ -7,6 +7,9 @@ package com.eazyverse.testtrack.domain
 
 private const val APPS_LEFT = "push.apps_left_title"
 
+/** Tonight's reminder where every app left needs its feedback first. It takes the place of [APPS_LEFT]. */
+private const val FEEDBACK_FIRST = "push.feedback_first_title"
+
 /** The next one of these takes the last one's place whatever its words: a later day, or a newer count. */
 private val BY_KEY = setOf("push.missed_day_title", "push.bare_day_title", "push.feedback_due_title")
 
@@ -14,13 +17,14 @@ private val BY_KEY = setOf("push.missed_day_title", "push.bare_day_title", "push
  * The notification slot a push takes. A note replaces only one of the same [data] kind and ref that
  * says the same thing, so a warning is not lost under later news about the same crew. The words are
  * the server's key and raw English title, the same in every language of the phone. Tonight's count of
- * apps left replaces yesterday's; a server that sends no keys says it in a title ending "left today".
+ * apps left replaces yesterday's, as does the ask for feedback that stands in for it; a server that
+ * sends no keys says the count in a title ending "left today".
  */
 internal fun noteSlot(data: Map<String, String>): String {
     val kind = data["kind"].orEmpty()
     val key = data["title_key"].orEmpty()
     val title = data["title"].orEmpty()
-    if (key == APPS_LEFT || (key.isEmpty() && title.endsWith(" left today"))) return "$kind:$APPS_LEFT"
+    if (key == APPS_LEFT || key == FEEDBACK_FIRST || (key.isEmpty() && title.endsWith(" left today"))) return "$kind:$APPS_LEFT"
     val words = if (key in BY_KEY) key else "$key:$title"
     return "$kind:${data["ref"].orEmpty()}:$words"
 }
@@ -54,6 +58,9 @@ sealed interface TapTarget {
         val setupId: String? = null,
     ) : TapTarget
 
+    /** The Crew tab on Run, where the Play feedback a crew is owed is asked for. */
+    data object CrewRun : TapTarget
+
     data object Invites : TapTarget
 
     /** Circle, with the team's notice at the top of its list. */
@@ -69,6 +76,9 @@ sealed interface TapTarget {
 private val SETUP_EVENTS =
     setOf("volunteer_setup_app_added", "volunteer_setup_hour_left", "volunteer_setup_expired", "volunteer_setup_released")
 
+/** The evening's notes about Play feedback. They count over every crew, so they name none. */
+private val FEEDBACK_EVENTS = setOf("feedback_due", "feedback_first")
+
 /** Null for a note that only opens the app. Chat notes have their own way. */
 internal fun tapTarget(
     kind: String?,
@@ -79,6 +89,7 @@ internal fun tapTarget(
 ): TapTarget? =
     when (kind) {
         "crew" if event in SETUP_EVENTS && !ref.isNullOrEmpty() -> TapTarget.Setup(ref, setupId?.takeIf { it.isNotEmpty() })
+        "crew" if event in FEEDBACK_EVENTS && ref.isNullOrEmpty() -> TapTarget.CrewRun
         "crew" -> TapTarget.CrewTab(ref?.takeIf { it.isNotEmpty() }, seatId?.takeIf { it.isNotEmpty() })
         // A private test lives on the Crew tab too: an invite, an answer, or testing that stopped.
         "private" -> TapTarget.CrewTab()

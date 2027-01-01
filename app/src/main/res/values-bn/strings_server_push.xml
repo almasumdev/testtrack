@@ -175,6 +175,29 @@
         <item quantity="other">%1$dটা অ্যাপে আপনার Play ফিডব্যাক বাকি</item>
     </plurals>
     <string name="srv_push_feedback_due_body">Crew-এর পেজ থেকে Google Play-তে লিখে দিন। কোনো অ্যাপে %1$d নম্বর রাতের পর, ফিডব্যাক না দেওয়া পর্যন্ত সেটা খুললে কাউন্ট হবে না।</string>
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="one">রাত 12টার আগে খুলুন। এর মধ্যে %1$dটায় আগে আপনার ফিডব্যাক দিতে হবে।</item>
+        <item quantity="other">রাত 12টার আগে খুলুন। এর মধ্যে %1$dটায় আগে আপনার ফিডব্যাক দিতে হবে।</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="one">রাত 12টার আগে খুলুন, না হলে %1$s %2$s থেকে বাদ পড়বে। এর মধ্যে %3$dটায় আগে আপনার ফিডব্যাক দিতে হবে।</item>
+        <item quantity="other">রাত 12টার আগে খুলুন, না হলে %1$s %2$s থেকে বাদ পড়বে। এর মধ্যে %3$dটায় আগে আপনার ফিডব্যাক দিতে হবে।</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="one">রাত 12টার আগে খুলুন, না হলে %1$s-এ আপনার জায়গা অন্যদের জন্য খুলে যাবে। এর মধ্যে %2$dটায় আগে আপনার ফিডব্যাক দিতে হবে।</item>
+        <item quantity="other">রাত 12টার আগে খুলুন, না হলে %1$s-এ আপনার জায়গা অন্যদের জন্য খুলে যাবে। এর মধ্যে %2$dটায় আগে আপনার ফিডব্যাক দিতে হবে।</item>
+    </plurals>
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="one">%1$dটা অ্যাপে আগে আপনার ফিডব্যাক দিতে হবে</item>
+        <item quantity="other">%1$dটা অ্যাপে আগে আপনার ফিডব্যাক দিতে হবে</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">ফিডব্যাক পাঠালেই টেস্ট আবার কাউন্ট হবে। তারপর রাত 12টার আগে খুলুন।</string>
+    <string name="srv_push_feedback_first_last_body">ফিডব্যাক পাঠান, তারপর রাত 12টার আগে খুলুন, না হলে %1$s %2$s থেকে বাদ পড়বে।</string>
+    <string name="srv_push_feedback_tomorrow_body">কাল রাতের মধ্যে পাঠান, তাহলে টেস্ট কাউন্ট হতে থাকবে।</string>
+    <string name="srv_push_feedback_tonight_body">আজ রাতেই পাঠান, তাহলে কালকের টেস্ট কাউন্ট হবে।</string>
+    <string name="srv_push_feedback_refused_title">%1$s-এ আপনার ফিডব্যাক এখনো বাকি</string>
+    <string name="srv_push_feedback_refused_body">%1$s %2$d নম্বর রাতের মধ্যে ফিডব্যাক পাঠান, তাহলে এটার টেস্ট কাউন্ট হতে থাকবে।</string>
+    <string name="srv_push_feedback_refused_team_body">TestTrack টিম নিশ্চিত হতে পারেনি যে এর Play পেজে ফিডব্যাক বক্স নেই। %1$d নম্বর রাতের মধ্যে ফিডব্যাক পাঠান, তাহলে এটার টেস্ট কাউন্ট হতে থাকবে।</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_counts_body">দুজন মেম্বার ইনস্টল করেছেন, তাই এটা crew-এর একটা অ্যাপ হিসেবে কাউন্ট হচ্ছে।</string>

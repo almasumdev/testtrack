@@ -193,6 +193,33 @@
         <item quantity="other">%1$d apps necesitan tus comentarios en Play</item>
     </plurals>
     <string name="srv_push_feedback_due_body">Escríbelos en Google Play desde la página del equipo. Después de la noche %1$d con una app, abrirla no cuenta hasta que los envíes.</string>
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="one">Ábrelas antes de medianoche. %1$d de ellas necesita antes tus comentarios.</item>
+        <item quantity="many">Ábrelas antes de medianoche. %1$d de ellas necesitan antes tus comentarios.</item>
+        <item quantity="other">Ábrelas antes de medianoche. %1$d de ellas necesitan antes tus comentarios.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="one">Ábrelas antes de medianoche, o %1$s sale de %2$s. %3$d de ellas necesita antes tus comentarios.</item>
+        <item quantity="many">Ábrelas antes de medianoche, o %1$s sale de %2$s. %3$d de ellas necesitan antes tus comentarios.</item>
+        <item quantity="other">Ábrelas antes de medianoche, o %1$s sale de %2$s. %3$d de ellas necesitan antes tus comentarios.</item>
+    </plurals>
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="one">Ábrelas antes de medianoche, o tu lugar en %1$s se libera. %2$d de ellas necesita antes tus comentarios.</item>
+        <item quantity="many">Ábrelas antes de medianoche, o tu lugar en %1$s se libera. %2$d de ellas necesitan antes tus comentarios.</item>
+        <item quantity="other">Ábrelas antes de medianoche, o tu lugar en %1$s se libera. %2$d de ellas necesitan antes tus comentarios.</item>
+    </plurals>
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="one">%1$d app necesita antes tus comentarios</item>
+        <item quantity="many">%1$d apps necesitan antes tus comentarios</item>
+        <item quantity="other">%1$d apps necesitan antes tus comentarios</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">Las pruebas vuelven a contar cuando los envíes. Después, abre las apps antes de medianoche.</string>
+    <string name="srv_push_feedback_first_last_body">Envíalos y abre las apps antes de medianoche, o %1$s sale de %2$s.</string>
+    <string name="srv_push_feedback_tomorrow_body">Envíalos como tarde mañana por la noche para que las pruebas sigan contando.</string>
+    <string name="srv_push_feedback_tonight_body">Envíalos esta noche para que las pruebas de mañana cuenten.</string>
+    <string name="srv_push_feedback_refused_title">%1$s sigue esperando tus comentarios</string>
+    <string name="srv_push_feedback_refused_body">%1$s Envía tus comentarios como tarde la noche %2$d para que sus pruebas sigan contando.</string>
+    <string name="srv_push_feedback_refused_team_body">TestTrack no pudo confirmar que su página de Play no tenga cuadro de comentarios. Envía tus comentarios como tarde la noche %1$d para que sus pruebas sigan contando.</string>
 
     <!-- ===== Install checks and reports. ===== -->
     <string name="srv_push_two_installed_counts_body">Dos miembros la instalaron, así que ya cuenta para completar el equipo.</string>

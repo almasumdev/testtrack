@@ -117,8 +117,22 @@ internal val serverPushLines: Map<String, ServerLine> =
         "push.apps_left_body" to line(R.string.srv_push_apps_left_body),
         "push.apps_left_last_body" to line(R.string.srv_push_apps_left_last_body, txt("app"), txt("crew")),
         "push.apps_left_spot_body" to line(R.string.srv_push_apps_left_spot_body, txt("crew")),
+        "push.apps_left_feedback_body" to counted(R.plurals.srv_push_apps_left_feedback_body, "count", num("count")),
+        "push.apps_left_feedback_last_body" to
+            counted(R.plurals.srv_push_apps_left_feedback_last_body, "count", txt("app"), txt("crew"), num("count")),
+        "push.apps_left_feedback_spot_body" to
+            counted(R.plurals.srv_push_apps_left_feedback_spot_body, "count", txt("crew"), num("count")),
+        "push.feedback_first_title" to counted(R.plurals.srv_push_feedback_first_title, "count", num("count")),
+        "push.feedback_first_body" to line(R.string.srv_push_feedback_first_body),
+        "push.feedback_first_last_body" to line(R.string.srv_push_feedback_first_last_body, txt("app"), txt("crew")),
         "push.feedback_due_title" to counted(R.plurals.srv_push_feedback_due_title, "count", num("count")),
+        "push.feedback_tomorrow_body" to line(R.string.srv_push_feedback_tomorrow_body),
+        "push.feedback_tonight_body" to line(R.string.srv_push_feedback_tonight_body),
+        // A server from before the two bodies above still sends this one.
         "push.feedback_due_body" to line(R.string.srv_push_feedback_due_body, num("nights")),
+        "push.feedback_refused_title" to line(R.string.srv_push_feedback_refused_title, txt("app")),
+        "push.feedback_refused_body" to line(R.string.srv_push_feedback_refused_body, txt("reason"), num("night")),
+        "push.feedback_refused_team_body" to line(R.string.srv_push_feedback_refused_team_body, num("night")),
         "push.two_installed_counts_body" to line(R.string.srv_push_two_installed_counts_body),
         "push.two_installed_body" to line(R.string.srv_push_two_installed_counts_body),
         "push.came_back_title" to line(R.string.srv_push_came_back_title, txt("app")),

@@ -201,6 +201,36 @@
     </plurals>
     <!-- %1$d is the night of an app after which it needs the feedback first. -->
     <string name="srv_push_feedback_due_body">Write it on Google Play from the crew\'s page. After night %1$d with an app, opening it does not count until your feedback is in.</string>
+    <!-- The evening reminder where some of the apps left are refused until their feedback is sent. The number is those. -->
+    <plurals name="srv_push_apps_left_feedback_body">
+        <item quantity="one">Open them before midnight. %1$d of them needs your feedback first.</item>
+        <item quantity="other">Open them before midnight. %1$d of them need your feedback first.</item>
+    </plurals>
+    <!-- The same when missing tonight takes the app out. %1$s is their app, %2$s the crew, %3$d the apps that need feedback. -->
+    <plurals name="srv_push_apps_left_feedback_last_body">
+        <item quantity="one">Open them before midnight, or %1$s leaves %2$s. %3$d of them needs your feedback first.</item>
+        <item quantity="other">Open them before midnight, or %1$s leaves %2$s. %3$d of them need your feedback first.</item>
+    </plurals>
+    <!-- The same for somebody who also volunteers. %1$s is the crew of the spot, %2$d the apps that need feedback. -->
+    <plurals name="srv_push_apps_left_feedback_spot_body">
+        <item quantity="one">Open them before midnight, or your spot in %1$s opens again. %2$d of them needs your feedback first.</item>
+        <item quantity="other">Open them before midnight, or your spot in %1$s opens again. %2$d of them need your feedback first.</item>
+    </plurals>
+    <!-- The evening reminder where every app left needs its feedback first. -->
+    <plurals name="srv_push_feedback_first_title">
+        <item quantity="one">%1$d app needs your feedback first</item>
+        <item quantity="other">%1$d apps need your feedback first</item>
+    </plurals>
+    <string name="srv_push_feedback_first_body">Tests count again once it is sent. Then open them before midnight.</string>
+    <string name="srv_push_feedback_first_last_body">Send it, then open them before midnight, or %1$s leaves %2$s.</string>
+    <string name="srv_push_feedback_tomorrow_body">Send it by tomorrow night so tests keep counting.</string>
+    <string name="srv_push_feedback_tonight_body">Send it tonight so tomorrow\'s tests count.</string>
+    <!-- The team refused the answer that an app has no feedback box. %1$s is the app. -->
+    <string name="srv_push_feedback_refused_title">%1$s still needs your feedback</string>
+    <!-- %1$s is what the team typed, %2$d the night of the run to send it by. -->
+    <string name="srv_push_feedback_refused_body">%1$s Send your feedback by night %2$d so its tests keep counting.</string>
+    <!-- %1$d is the night of the run to send it by. -->
+    <string name="srv_push_feedback_refused_team_body">The TestTrack team could not confirm that its Play page has no feedback box. Send your feedback by night %1$d so its tests keep counting.</string>
 
     <!-- ===== Install checks and reports in a crew. ===== -->
     <string name="srv_push_two_installed_counts_body">Two members installed it, so it counts in the crew.</string>
