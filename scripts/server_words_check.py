@@ -38,7 +38,12 @@ SKIPPED = {
 }
 
 #: Keys the server sends no more, kept for one from before the change.
-RETIRED = {"push.seat_in_play_body", "push.two_installed_body", "seat.crew_full_admin_only"}
+RETIRED = {
+    "push.feedback_due_body",
+    "push.seat_in_play_body",
+    "push.two_installed_body",
+    "seat.crew_full_admin_only",
+}
 
 ROW = re.compile(r"^\| `([a-z_.0-9]+)` \| (.*?) \| ([^|]*) \|$", re.M)
 ENTRY = re.compile(r'"([a-z_.0-9]+)" to\s+(line|counted)\(')
