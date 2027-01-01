@@ -80,6 +80,35 @@ class CrewVolunteerWireTest {
     }
 
     @Test
+    fun `an optional first night owes nothing, is never done, and can still be opened`() {
+        val seat =
+            seat("a").dropLast(1) + ",\"off_tonight\":true,\"optional_tonight\":true}"
+        val volunteer = "\"volunteer\":{\"id\":\"v1\",\"state\":\"active\",\"day\":6,\"first_night\":6,\"first_optional\":true}"
+        val crew = crew(6, ",\"first_night\":6,$volunteer").replace(Regex("\"members\":\\[.*]"), "\"members\":[$seat]")
+        val read =
+            json
+                .decodeFromString<CrewList>("{\"volunteering\":[$crew]}")
+                .volunteering
+                .single()
+                .toVolunteerCrew()
+        assertEquals(0, read.owed)
+        assertTrue(tonightIn(listOf(read)).isEmpty())
+        assertTrue(read.optionalLeft)
+        assertEquals(listOf("a"), read.tonight.apps.map { it.id })
+        // An app that is not here never locks a night that is theirs to skip.
+        assertTrue(openAllBlockers(read.tonight, { HereCopy(installed = false) }).isEmpty())
+        assertFalse(read.copy(optional = read.optional.map { it.copy(done = true) }).optionalLeft)
+    }
+
+    @Test
+    fun `the crew says how many are setting up, or only that somebody is`() {
+        fun said(extra: String) = json.decodeFromString<CrewList>("{\"mine\":[${crew(6, extra)}]}").mine.single().toCrew().settingUp
+        assertEquals(0, said(""))
+        assertEquals(1, said(",\"setting_up\":true"))
+        assertEquals(2, said(",\"setting_up\":true,\"setting_up_count\":2"))
+    }
+
+    @Test
     fun `before the first night a volunteer's crew is a run that owes nothing yet`() {
         val read = volunteering(",\"first_night\":7,\"starts_in_ms\":60000,\"volunteer\":{\"id\":\"v1\",\"first_night\":7}")
         // On the Run tab, never the Lobby: the crew is running, only the volunteer's night is to come.

@@ -71,6 +71,11 @@ class PushRulesTest {
         assertEquals(TapTarget.CrewTab("crew81", "seat4"), tapTarget("crew", "crew81", "seat4"))
         assertEquals(TapTarget.CrewTab("crew81"), tapTarget("crew", "crew81", ""))
         assertEquals(TapTarget.CrewTab(), tapTarget("private", "test7"))
+        // A setup still going, or over without a spot, is not a crew of theirs; a confirmed one is.
+        assertEquals(TapTarget.Setup("crew81"), tapTarget("crew", "crew81", "seat4", "volunteer_setup_app_added"))
+        assertEquals(TapTarget.Setup("crew81", "s1"), tapTarget("crew", "crew81", event = "volunteer_setup_expired", setupId = "s1"))
+        assertEquals(TapTarget.CrewTab("crew81"), tapTarget("crew", "crew81", event = "volunteer_setup_confirmed"))
+        assertEquals(TapTarget.CrewTab(), tapTarget("crew", "", event = "volunteer_setup_expired"))
         assertEquals(TapTarget.Invites, tapTarget("invite", "x"))
         assertEquals(TapTarget.Notice, tapTarget("notice", "n1"))
         assertEquals(TapTarget.Review("review9"), tapTarget("feedback", "review9"))

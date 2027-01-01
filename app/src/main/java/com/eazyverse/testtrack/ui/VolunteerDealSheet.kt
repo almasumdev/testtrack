@@ -10,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -69,10 +67,12 @@ internal fun VolunteerDealSheet(
         title = tr(R.string.lobby_join_title, crewShown(spot.name)),
         onDismiss = onDismiss,
         subtitle = spot.nightLine,
-        skipHalf = true,
         leading = { IconTile(Lucide.HandHeart, 36.dp, corner = 12.dp) },
-    ) { close ->
-        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+        footer = { close ->
+            Primary(tr(R.string.vset_start), busy = busy, mark = rememberVectorPainter(Lucide.HandHeart)) { onStart(close) }
+        },
+    ) {
+        Column(Modifier.fillMaxWidth()) {
             DealStats(trn(R.plurals.common_tix, CrewRules.VOLUNTEER_NIGHT_TIX), spot.tix, nights)
             Spacer(Modifier.height(14.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -81,14 +81,6 @@ internal fun VolunteerDealSheet(
                 FirstNightLines(spot.first(now) ?: FirstNight.Counts, now)
             }
         }
-        Spacer(Modifier.height(16.dp))
-        Primary(
-            tr(R.string.vset_start),
-            Modifier.padding(bottom = 20.dp),
-            busy = busy,
-            mark = rememberVectorPainter(Lucide.HandHeart),
-            onClick = { onStart(close) },
-        )
     }
 }
 
@@ -210,18 +202,15 @@ internal fun CantStartSheet(
     PickerSheet(
         title = title,
         onDismiss = onDismiss,
-        skipHalf = true,
         leading = { IconTile(Lucide.Users, 36.dp, corner = 12.dp, tint = Tt.colors.warn, ground = Tone.WARN.soft()) },
-        headerGap = 8.dp,
-    ) { close ->
-        Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-            if (line.isNotEmpty()) Text(line, style = TextStyles.DialogBody, color = Tt.colors.text2)
-            Spacer(Modifier.height(16.dp))
+        footer = { close ->
             if (open != null) {
                 Primary(tr(R.string.vset_cant_setting_up_open)) { close { onOpenSetup(open) } }
             } else {
                 Primary(tr(R.string.vset_other_crews)) { close(onOtherCrews) }
             }
-        }
+        },
+    ) {
+        if (line.isNotEmpty()) Text(line, style = TextStyles.DialogBody, color = Tt.colors.text2)
     }
 }

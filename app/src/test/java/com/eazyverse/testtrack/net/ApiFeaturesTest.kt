@@ -48,7 +48,11 @@ class ApiFeaturesTest {
     }
 
     @Test fun valueIsTheCommaSeparatedList() {
-        assertEquals("multi-crew,chat,install-hold,chat-read2,slot-hold,tester_groups,account_change,top-card", ApiFeatures.VALUE)
+        assertEquals(
+            "multi-crew,chat,install-hold,chat-read2,slot-hold,tester_groups,account_change,top-card," +
+                "volunteer_today,volunteer-setup",
+            ApiFeatures.VALUE,
+        )
         assertEquals(ApiFeatures.LIST.joinToString(","), ApiFeatures.VALUE)
     }
 

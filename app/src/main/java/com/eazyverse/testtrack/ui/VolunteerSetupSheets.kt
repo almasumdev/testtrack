@@ -2,6 +2,7 @@ package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,11 +13,9 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -60,13 +60,26 @@ internal fun SetupReportSheet(
     var note by rememberSaveable { mutableStateOf("") }
     val other = reason == "other"
     val ready = reason != null && (!other || note.trim().length >= INSTALL_NOTE_MIN)
-    PickerSheet(title = tr(R.string.apps_report_title, appName), onDismiss = onDismiss, skipHalf = true, headerGap = 6.dp) { close ->
-        // Ten reasons and a note: they scroll where they must, and Send stays in reach.
-        Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-            Column(Modifier.selectableGroup()) {
+    PickerSheet(
+        title = tr(R.string.apps_report_title, appName),
+        onDismiss = onDismiss,
+        footer = { close ->
+            // The warning stands with the button, read before Send however far the reasons are scrolled.
+            Column(Modifier.fillMaxWidth()) {
+                if (last) SetupWarn(tr(R.string.vset_fourth), Modifier.padding(bottom = 10.dp))
+                Primary(tr(R.string.apps_report_send), busy = busy, enabled = ready) {
+                    reason?.let { onSend(it, note.trim()) { close {} } }
+                }
+            }
+        },
+    ) {
+        Column(Modifier.fillMaxWidth()) {
+            // Takes the focus a sheet gives its first place, so the note is not open for typing unasked.
+            Column(Modifier.focusable().selectableGroup()) {
                 installReasons.forEach { (code, words) -> ChoiceRow(words, code == reason) { reason = code } }
             }
-            Spacer(Modifier.height(10.dp))
+            // Big text breaks the field's label in two, and half of it stands over the field.
+            Spacer(Modifier.height(if (LocalDensity.current.fontScale > 1.5f) 26.dp else 10.dp))
             OutlinedField(
                 value = note,
                 onValueChange = { note = it.take(INSTALL_NOTE_MAX) },
@@ -78,16 +91,7 @@ internal fun SetupReportSheet(
                 hint = if (other) tr(R.string.apps_report_say_what) else null,
                 imeAction = ImeAction.Default,
             )
-            if (last) {
-                Spacer(Modifier.height(10.dp))
-                SetupWarn(tr(R.string.vset_fourth))
-            }
         }
-        Spacer(Modifier.height(14.dp))
-        Primary(tr(R.string.apps_report_send), busy = busy, enabled = ready) {
-            reason?.let { onSend(it, note.trim()) { close {} } }
-        }
-        Spacer(Modifier.height(20.dp))
     }
 }
 

@@ -444,7 +444,7 @@
     <string name="srv_push_setup_finish_body">Open TestTrack to finish your setup.</string>
     <string name="srv_push_setup_in_title">You\'re in %1$s</string>
     <plurals name="srv_push_setup_in_tonight_body">
-        <item quantity="one">Open the app before midnight.</item>
+        <item quantity="one">Open %1$d app before midnight.</item>
         <item quantity="other">Open all %1$d apps before midnight.</item>
     </plurals>
     <string name="srv_push_setup_in_optional_body">Tonight is optional. Every night counts from tomorrow.</string>

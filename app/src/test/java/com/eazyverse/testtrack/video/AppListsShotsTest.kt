@@ -346,7 +346,7 @@ class AppListsRussianShotsTest : AppListsShots("russian", translated = true)
 class AppListsArabicShotsTest : AppListsShots("arabic", translated = true)
 
 /** App pictures of every shape: adaptive and round ones on the phone, square, rounded and round ones from Play. */
-private object SampleIcons {
+internal object SampleIcons {
     private const val PX = 432
 
     /** A mark in the middle of an icon, drawn as an app's own artwork would be. */

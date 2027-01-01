@@ -328,7 +328,6 @@ fun CrewRunPhase(
     // What Open all opens: on this phone, and nothing the server is known to refuse.
     val here = openAllOf(owed, { actions.copyOf(it) }, actions.sendingPicture)
     val missing = owed.filter { !actions.isInstalled(it.packageName) }
-    // The same apps as seats, for the warning card; the reader's own never counts.
     val notHere = runMissing(crew, owed, actions.isInstalled)
     val refused = owed.filter { refusedHere(it, actions.copyOf(it.packageName)) }
     val blockers = openAllBlockers(night, { actions.copyOf(it) }, actions.sendingPicture).map { it.id }.toSet()
@@ -370,7 +369,7 @@ fun CrewRunPhase(
                     Modifier.padding(top = 20.dp),
                     locking = blockers.size,
                     canReport = crew.canReport,
-                    onApp = { seat -> onSheet(RowSheet(seat, SheetKind.TONIGHT, crew.apps.firstOrNull { it.id == seat.id })) },
+                    onApp = { seat -> onSheet(RowSheet(seat, SheetKind.TONIGHT, night.apps.firstOrNull { it.id == seat.id })) },
                 )
             }
         }

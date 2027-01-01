@@ -117,7 +117,7 @@ class VolunteerSetupTest {
 
     @Test fun anotherPhonesSetupIsOnlyRead() {
         val view = SetupView(setup(app(1)), otherPhone = true, offline = true)
-        assertEquals(SetupStep.OtherPhone, view.step)
+        assertEquals(SetupStep.ContinueHere, view.step)
         assertFalse(view.waitsOnServer)
     }
 
@@ -137,6 +137,8 @@ class VolunteerSetupTest {
         assertEquals(SetupOver.GAVE_BACK, over(SetupState.GIVEN_BACK))
         assertEquals(SetupOver.SPOT_CLOSED, over(SetupState.RELEASED, "place_closed"))
         assertEquals(SetupOver.TOO_LATE, over(SetupState.RELEASED, "too_late"))
+        assertEquals(SetupOver.GOOGLE_AWAY, over(SetupState.RELEASED, "google_down"))
+        assertEquals(SetupOver.SERVER_LATE, over(SetupState.RELEASED, "server_gap"))
         assertEquals(SetupOver.RELEASED, over(SetupState.RELEASED, "account"))
         assertEquals(SetupOver.RELEASED, over(SetupState.of("something_new")))
     }

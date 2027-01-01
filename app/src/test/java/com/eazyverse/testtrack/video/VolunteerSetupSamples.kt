@@ -1,13 +1,14 @@
 package com.eazyverse.testtrack.video
 
+import com.eazyverse.testtrack.domain.FIRST_GROUP
 import com.eazyverse.testtrack.domain.GroupCheck
 import com.eazyverse.testtrack.domain.PhoneCopy
 import com.eazyverse.testtrack.domain.SetupApp
 import com.eazyverse.testtrack.domain.SetupState
 import com.eazyverse.testtrack.domain.SetupView
 import com.eazyverse.testtrack.domain.VolunteerSetup
+import com.eazyverse.testtrack.ui.CrewMember
 import com.eazyverse.testtrack.ui.CrewVolunteer
-import com.eazyverse.testtrack.ui.FIRST_GROUP
 import com.eazyverse.testtrack.viewmodel.AppNights
 import com.eazyverse.testtrack.viewmodel.MemberNight
 import com.eazyverse.testtrack.viewmodel.MemberNights
@@ -113,6 +114,13 @@ internal object VolunteerSetupSamples {
                 volunteer = CrewVolunteer("v1", canReport = true, optionalNight = true),
             )
         }
+
+    /** A crew with somebody setting up, and a volunteer whose first night is tonight. */
+    val testersCrew =
+        Apps.running.copy(
+            settingUp = 1,
+            volunteers = listOf(CrewMember("v1", "Sam Taylor", "", day = 6, owedToday = 14, volunteer = true, firstNight = 6)),
+        )
 
     private fun nights(
         id: String,

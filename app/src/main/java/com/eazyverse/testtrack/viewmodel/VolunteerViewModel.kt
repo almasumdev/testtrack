@@ -153,8 +153,8 @@ data class VolunteerSpot(
     fun first(now: Instant): FirstNight? =
         firstOptional?.let { FirstNight.of(firstNight, day, it, firstOwedBefore, setupUntil ?: now, now) }
 
-    /** "Night 6 of 14", never past the run's last night. */
-    val nightLine: String get() = tr(R.string.lobby_night_of, if (runDays > 0) minOf(day, runDays) else day, runDays)
+    /** "Night 6 of 14": never past the run's last night, and the first one before it has begun here. */
+    val nightLine: String get() = tr(R.string.lobby_night_of, (if (runDays > 0) minOf(day, runDays) else day).coerceAtLeast(1), runDays)
 }
 
 internal fun ApiVolunteerSpot.toSpot(): VolunteerSpot {
