@@ -92,8 +92,8 @@ fun CrewOpenTab(
     val carded = card.inList
     val allow = !vm.firstLoad && !guide.join.signedOut && !guide.join.permissions
     val notify = vm.running > 0 && notificationsOff
-    // The volunteer heading comes after the items over it and the crew box.
-    ShowSpot(list, volunteers, head = listOf(carded, guide.move, notify, allow, volunteers?.hasMine == true).count { it } + 1)
+    val places = remember { SpotPlaces() }
+    ShowSpot(list, volunteers, places, over = listOf(carded, guide.move, notify, allow).count { it })
     LazyColumn(
         Modifier.fillMaxSize(),
         state = list,
@@ -135,8 +135,8 @@ fun CrewOpenTab(
                 )
             }
         }
-        // A spot of their own comes before any offer.
-        volunteers?.let { myVolunteerSpots(it) }
+        // A setup under way has a clock on it, so it comes before any offer.
+        volunteers?.let { volunteerSetup(it) }
         // The guide below is the app's own words and needs nothing from the server; only the box waits.
         item {
             LoadSwap(vm.firstLoad) { waiting ->
@@ -148,14 +148,15 @@ fun CrewOpenTab(
             }
         }
 
-        volunteers?.let { volunteerSpots(it) }
+        volunteers?.let { volunteerSpots(it, places) }
         crewGuide(vm.open?.runDays ?: CrewRules.RUN_DAYS, nextSize(vm.open))
     }
 }
 
 /**
- * Brings the volunteer spot somebody asked to see into view, once the list of them is here. [head] is
- * where the volunteer heading stands in the list; the spots are the one item after it. A spot that is
+ * Brings the volunteer spot somebody asked to see into view, once the list of them is here. [over] is
+ * how many items the list has before the setup under way, where there is one, and the crew box; the
+ * volunteer heading comes after those, and the rows, which are one item, after it. A spot that is
  * gone by the time the list has been read is said in one line, over the ones that are left; one still
  * there opens what a tap on it would: the sheet that starts it, or the reader's own setup or crew.
  */
@@ -163,7 +164,8 @@ fun CrewOpenTab(
 private fun ShowSpot(
     list: LazyListState,
     volunteers: VolunteerSection?,
-    head: Int,
+    places: SpotPlaces,
+    over: Int,
 ) {
     val host = LocalTopCard.current ?: return
     val spots = volunteers?.spots
@@ -175,21 +177,19 @@ private fun ShowSpot(
         // The tab reads the list again as it shows: let that begin, so an older list is not taken for the answer.
         repeat(2) { withFrameNanos {} }
         val asked = spots.orEmpty().firstOrNull { it.crewId == crewId }
-        val offered = volunteers?.offered.orEmpty()
-        val at = offered.indexOfFirst { it.crewId == crewId }
+        val settingUp = volunteers?.setup?.crewId == crewId
         val reading = volunteers?.loading == true
         if (asked == null && reading) return@LaunchedEffect
-        val mine = asked != null && at < 0
-        if (mine) {
-            // It is at the top of the tab, not among the offers.
-            inView = crewId
-        }
         if (inView != crewId) {
-            // With only the reader's own spots there is no such heading to go to.
-            if (offered.isNotEmpty() || volunteers?.hasMine != true) list.animateScrollToItem(head)
-            val rows = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index == head + 1 }
-            // The rows are of one height, so the crew's place among them says how far down it is.
-            if (at > 0 && rows != null) list.animateScrollBy(rows.size.toFloat() * at / offered.size)
+            if (settingUp) {
+                // Over the crew box, and mostly in sight already.
+                if (!list.shows(over)) list.animateScrollToItem(over)
+            } else if (volunteers?.listed == true) {
+                list.animateScrollToItem(over + (if (volunteers.setup != null) 1 else 0) + 1)
+                // Then this row is taken to where the first one stands.
+                val down = places.top(crewId)
+                if (asked != null && down > 0f) list.animateScrollBy(down)
+            }
             inView = crewId
         }
         // From the list of before: whether it is still there is known once the new one is in.
@@ -201,6 +201,12 @@ private fun ShowSpot(
     }
     // Left before the list came: it is not asked for again.
     DisposableEffect(host) { onDispose { host.spotReached() } }
+}
+
+/** Whether the whole item at [index] is on screen. */
+private fun LazyListState.shows(index: Int): Boolean {
+    val item = layoutInfo.visibleItemsInfo.firstOrNull { it.index == index } ?: return false
+    return item.offset >= 0 && item.offset + item.size <= layoutInfo.viewportEndOffset - layoutInfo.afterContentPadding
 }
 
 /** The card: the crew and when it likely starts, its seats, then what is still missing, or the terms and the way in. */

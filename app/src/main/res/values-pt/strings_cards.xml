@@ -1,16 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="card_volunteer_title">Ganhe %1$d tix por dia</string>
-    <plurals name="card_volunteer_line">
-        <item quantity="one">%1$s, falta %2$d dia</item>
-        <item quantity="many">%1$s, faltam %2$d dias</item>
-        <item quantity="other">%1$s, faltam %2$d dias</item>
-    </plurals>
-    <plurals name="card_volunteer_line_places">
-        <item quantity="one">%1$s precisa de %3$d, falta %2$d dia</item>
-        <item quantity="many">%1$s precisa de %3$d, faltam %2$d dias</item>
-        <item quantity="other">%1$s precisa de %3$d, faltam %2$d dias</item>
-    </plurals>
     <string name="card_volunteer_see">Ver a equipe</string>
     <string name="card_volunteer_row">Ganhe tix como voluntário</string>
     <string name="card_volunteer_row_note">Abra os apps de uma equipe, %1$d tix por dia</string>

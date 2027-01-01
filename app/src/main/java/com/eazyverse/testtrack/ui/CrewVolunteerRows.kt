@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -16,6 +17,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -48,7 +51,8 @@ import com.eazyverse.testtrack.viewmodel.VolunteerSpot
 import java.time.Instant
 
 /*
- * The Open tab's second offer, under the crew taking seats: running crews with volunteer spots.
+ * The Open tab's second offer, under the crew taking seats: running crews with volunteer spots, after
+ * the ones the reader volunteers in already.
  * No app needed; a volunteer opens a crew's apps every night and is paid for each whole night.
  */
 
@@ -72,11 +76,20 @@ class VolunteerSection(
     /** Every crew is closed to the reader until then. */
     val waitUntil: Instant? = null,
 ) {
-    /** The reader has a spot, or is setting one up: see [myVolunteerSpots]. */
-    val hasMine: Boolean get() = setup != null || spots.orEmpty().any { it.state == SpotState.VOLUNTEERING }
+    /** The crews the reader volunteers in already, first under the heading. */
+    val joined: List<VolunteerSpot> get() = spots.orEmpty().filter { it.state == SpotState.VOLUNTEERING }
 
-    /** The crews under the heading; the reader's own stand at the top of the tab. */
+    /** The crews after them. The one being set up is in neither: it stands over the crew taking seats. */
     val offered: List<VolunteerSpot>? get() = spots?.filter { it.state == SpotState.OPEN || it.state == SpotState.WAIT }
+
+    /** Whether the heading and what is under it are on the tab at all. */
+    val listed: Boolean
+        get() =
+            when {
+                spots == null -> !signedOut
+                // With nothing but a setup, "No free spots" would seem to mean that one.
+                else -> setup == null || joined.isNotEmpty() || offered.orEmpty().isNotEmpty()
+            }
 
     /** What a tap on [spot] does, for somebody who was sent here for it. Nothing while it only waits. */
     fun open(spot: VolunteerSpot) {
@@ -91,17 +104,33 @@ class VolunteerSection(
     val canTake: Boolean get() = setup == null && waitUntil == null
 }
 
-/** The heading, its one line, then a row for each crew to act on, or one card when there is none. */
-internal fun LazyListScope.volunteerSpots(section: VolunteerSection) {
+/** Where each crew's row starts in the list of them, in px, for what scrolls to one: see [volunteerSpots]. */
+internal class SpotPlaces {
+    private val tops = HashMap<String, Float>()
+
+    fun top(crewId: String): Float = tops[crewId] ?: 0f
+
+    fun row(crewId: String): Modifier = Modifier.onPlaced { tops[crewId] = it.positionInParent().y }
+}
+
+/**
+ * The heading, then a row for each crew: the reader's own first, then the ones to act on, or one card
+ * when there is neither. The line under the heading is about the offers, so it stays away without any.
+ */
+internal fun LazyListScope.volunteerSpots(
+    section: VolunteerSection,
+    places: SpotPlaces,
+) {
+    if (!section.listed) return
     val spots = section.offered
-    if (section.signedOut && spots == null) return
-    // Nothing to offer beside the reader's own spots at the top of the tab: "No free spots" would seem to mean those.
-    if (section.hasMine && spots?.isEmpty() == true) return
+    val joined = section.joined
+    val onlyJoined = joined.isNotEmpty() && spots?.isEmpty() == true
     val open = spots.orEmpty().count { it.state == SpotState.OPEN }
     item(key = "volunteer-head") {
         Column {
             // The list's 8dp gap and these 12 make the usual 20 above a heading.
             CrewHeading(tr(R.string.lobby_vol_heading), if (open > 0 && section.canTake) "$open" else null, top = 12.dp)
+            if (onlyJoined) return@Column
             val strong = SpanStyle(fontWeight = FontWeight.Bold, color = Tt.colors.text)
             val (note, icon) =
                 when {
@@ -126,10 +155,14 @@ internal fun LazyListScope.volunteerSpots(section: VolunteerSection) {
                 when {
                     waiting -> repeat(2) { VolunteerSpotRowLoading(knownStrip(StripList.VOLUNTEER, it, CrewRules.NIGHTLY)) }
                     spots == null -> SpotsFailed(section.loading, section.onRetry)
-                    spots.isEmpty() -> NoSpotsCard()
+                    spots.isEmpty() && joined.isEmpty() -> NoSpotsCard()
                     else ->
-                        spots.forEach { spot ->
-                            key(spot.crewId) { VolunteerSpotRow(spot, section.onVolunteer, section.onOpen, section.canTake) }
+                        (joined + spots).forEach { spot ->
+                            key(spot.crewId) {
+                                Box(places.row(spot.crewId)) {
+                                    VolunteerSpotRow(spot, section.onVolunteer, section.onOpen, section.canTake)
+                                }
+                            }
                         }
                 }
             }

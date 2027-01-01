@@ -92,6 +92,11 @@ class TopCardShotsTest {
                 } else if (description.methodName.endsWith("Arabic")) {
                     RuntimeEnvironment.setQualifiers("+ar-w360dp-h800dp")
                 }
+                when (description.methodName) {
+                    "ticketRussian" -> RuntimeEnvironment.setQualifiers("+ru-w360dp-h800dp")
+                    "ticketLarge" -> RuntimeEnvironment.setFontScale(1.5f)
+                    "ticketNarrow" -> RuntimeEnvironment.setQualifiers("+w320dp-h640dp")
+                }
             }
         }
 
@@ -160,6 +165,32 @@ class TopCardShotsTest {
     @Test fun volunteerBigText() = circle("30-volunteer-big-text", volunteer)
 
     @Test fun noticeBigText() = circle("31-notice-big-text", notice)
+
+    // ------------------------------------------------------------------ the volunteer ticket, docs/design/card-and-settings
+
+    private val two = TopCard.Volunteer(need.copy(free = 2))
+
+    @Test fun ticketLight() = circle("card-light", volunteer)
+
+    @Test fun ticketDark() = circle("card-dark", volunteer, dark = true)
+
+    @Test fun ticketTwo() = circle("card-two-spots", two)
+
+    @Test
+    fun ticketArabic() {
+        Words.source = AppWords(compose.activity)
+        circle("card-arabic", two)
+    }
+
+    @Test
+    fun ticketRussian() {
+        Words.source = AppWords(compose.activity)
+        circle("card-russian", two)
+    }
+
+    @Test fun ticketLarge() = circle("card-text-1.5", two)
+
+    @Test fun ticketNarrow() = circle("card-320dp", two)
 
     // ------------------------------------------------------------------ the dialog
 
@@ -328,8 +359,9 @@ private class German(
 ) : WordSource by rest {
     override fun text(id: Int): String =
         when (id) {
-            R.string.card_volunteer_title -> "%1\$d tix pro Nacht verdienen"
-            R.string.card_volunteer_see -> "Crew ansehen"
+            R.string.lobby_join_title -> "Als Freiwilliger bei %1\$s mitmachen"
+            R.string.vset_a_night -> "pro Nacht"
+            R.string.card_volunteer_see -> "Zur Crew"
             R.string.card_volunteer_row -> "Verdiene tix als Freiwilliger"
             R.string.card_volunteer_row_note -> "Öffne die Apps einer Crew, %1\$d tix pro Nacht"
             R.string.card_community_title -> "Komm in unsere Community"
@@ -343,8 +375,8 @@ private class German(
         count: Int,
     ): String =
         when (id) {
-            R.plurals.card_volunteer_line -> "%1\$s, noch %2\$d Nächte"
-            R.plurals.card_volunteer_line_places -> "%1\$s braucht %3\$d, noch %2\$d Nächte"
+            R.plurals.run_summary_nights_left -> "Noch %1\$d Nächte übrig"
+            R.plurals.lobby_vol_spots -> "%1\$d freie Plätze"
             else -> rest.quantity(id, count)
         }
 }

@@ -1,14 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="card_volunteer_title">প্রতি রাতে %1$d tix আয় করুন</string>
-    <plurals name="card_volunteer_line">
-        <item quantity="one">%1$s, আর %2$d রাত বাকি</item>
-        <item quantity="other">%1$s, আর %2$d রাত বাকি</item>
-    </plurals>
-    <plurals name="card_volunteer_line_places">
-        <item quantity="one">%1$s-এ %3$d জন দরকার, আর %2$d রাত বাকি</item>
-        <item quantity="other">%1$s-এ %3$d জন দরকার, আর %2$d রাত বাকি</item>
-    </plurals>
     <string name="card_volunteer_see">Crew দেখুন</string>
     <string name="card_volunteer_row">Volunteer হয়ে tix আয় করুন</string>
     <string name="card_volunteer_row_note">একটা crew-র অ্যাপ খুলুন, প্রতি রাতে %1$d tix</string>

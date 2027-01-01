@@ -111,19 +111,20 @@ class VolunteerSetupFlowTest {
     }
 
     @Test
-    fun `with only crews of their own the tab does not say there are no spots`() {
+    fun `with only crews of their own the heading stands over them, with no word on offers`() {
         val own = VolunteerSetupSamples.spot.copy(state = SpotState.VOLUNTEERING)
         compose.setContent {
             TestTrackTheme {
                 LazyColumn {
                     val section = VolunteerSection(listOf(own))
-                    myVolunteerSpots(section)
-                    volunteerSpots(section)
+                    volunteerSetup(section)
+                    volunteerSpots(section, SpotPlaces())
                 }
             }
         }
         compose.onNodeWithText("You volunteer here").assertIsDisplayed()
         compose.onAllNodesWithText("No free spots").assertCountEquals(0)
-        compose.onAllNodesWithText("Volunteer in a running crew").assertCountEquals(0)
+        compose.onNodeWithText("Volunteer in a running crew").assertIsDisplayed()
+        compose.onAllNodesWithText("No app needed", substring = true).assertCountEquals(0)
     }
 }
