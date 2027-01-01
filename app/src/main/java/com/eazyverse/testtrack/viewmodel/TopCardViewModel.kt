@@ -162,7 +162,7 @@ class TopCardViewModel(
         }
         kept = store.kept(email)
         memory = store.memory(email)
-        // The first time this account is seen here: the community is not asked about before a day later.
+        // The first time this account is seen here. Somebody signing in now is asked about the community at the next open.
         if (memory.community.since == 0L) community { it.copy(since = System.currentTimeMillis()) }
     }
 

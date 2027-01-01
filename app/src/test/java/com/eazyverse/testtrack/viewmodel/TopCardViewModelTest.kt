@@ -95,6 +95,19 @@ class TopCardViewModelTest {
     }
 
     @Test
+    fun `an account already signed in is asked about the community at the first open after an update`() {
+        signIn(ME)
+        val cards = TopCardViewModel(app, SavedStateHandle())
+        cards.opened()
+        assertTrue(cards.communityDue())
+        // The new testers group goes first, and the community waits for the next open.
+        cards.take(LaunchItem.NEW_GROUP)
+        assertFalse(cards.mayOpen(LaunchItem.COMMUNITY, cards.facts(LaunchFacts())))
+        cards.opened()
+        assertTrue(cards.mayOpen(LaunchItem.COMMUNITY, cards.facts(LaunchFacts())))
+    }
+
+    @Test
     fun `a card after a pop-up does not hide that the open has had one`() {
         signIn(ME)
         val cards = TopCardViewModel(app, SavedStateHandle())
@@ -110,7 +123,9 @@ class TopCardViewModelTest {
         assertFalse(cards.mayOpen(LaunchItem.RATING, LaunchFacts(rating = true)))
     }
 
+    /** The community has been answered, unless the test says otherwise: its dialog comes before the volunteer card. */
     private fun open(state: SavedStateHandle = SavedStateHandle()): TopCardViewModel {
+        if (store.memory(ME).community.since == 0L) store.remember(ME, TopCardMemory(community = CommunityMemory(since = 1, over = true)))
         signIn(ME)
         return TopCardViewModel(app, state).apply { opened() }
     }

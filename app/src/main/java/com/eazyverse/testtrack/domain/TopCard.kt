@@ -116,7 +116,8 @@ data class CommunityMemory(
         !over &&
             when {
                 since == 0L -> false
-                asks == 0 -> passed(since, now, DAY_MS)
+                // The first open that has room for it, so an update brings it at once.
+                asks == 0 -> true
                 asks < MOST_ASKS -> passed(askedAt, now, if (asks == 1) SECOND_ASK_MS else THIRD_ASK_MS)
                 else -> false
             }

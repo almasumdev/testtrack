@@ -13,11 +13,9 @@ class TopCardTest {
     private val start = 1_800_000_000_000L
 
     @Test
-    fun `the community is asked about a day after the account came, then after 3 days, then after 7`() {
+    fun `the community is asked about at once, then after 3 days, then after 7`() {
         var memory = CommunityMemory(since = start)
-        assertFalse(memory.dialogDue(start))
-        assertFalse(memory.dialogDue(start + day - 1))
-        assertTrue(memory.dialogDue(start + day))
+        assertTrue(memory.dialogDue(start))
 
         memory = memory.asked(start + day)
         assertFalse(memory.dialogDue(start + 4 * day - 1))
@@ -46,7 +44,7 @@ class TopCardTest {
     @Test
     fun `an account not seen before is not asked, and a clock set back is no time gone by`() {
         assertFalse(CommunityMemory().dialogDue(start))
-        assertFalse(CommunityMemory(since = start).dialogDue(start - day))
+        assertFalse(CommunityMemory(since = start, asks = 1, askedAt = start).dialogDue(start - day))
         assertFalse(VolunteerMemory().close("a", start).due("b", start - 30 * day))
     }
 
