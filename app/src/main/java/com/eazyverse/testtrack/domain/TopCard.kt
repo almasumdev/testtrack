@@ -5,22 +5,18 @@ import java.net.URI
 import java.time.Instant
 
 /*
- * The one card at the top of a tab's list, and what the phone remembers about it for one account:
- * which notices were closed, how often the community was asked about, and when the volunteer card
- * may come back.
+ * The cards at the top of a tab's list: one that can be closed ([TopCard]), and under it on Circle the
+ * volunteer card, which cannot ([VolunteerNeed]). And what the phone remembers for one account: which
+ * notices were closed and how often the community was asked about.
  */
 
 /** Where a card can stand. */
 enum class CardPlace { CIRCLE, CREW, APPS }
 
-/** The card at the top of the list. */
+/** The card at the top of the list that has an X. */
 sealed interface TopCard {
     data class Notice(
         val notice: TeamNotice,
-    ) : TopCard
-
-    data class Volunteer(
-        val need: VolunteerNeed,
     ) : TopCard
 
     data object Community : TopCard
@@ -73,7 +69,10 @@ fun List<TeamNotice>.toShow(
     now: Instant,
 ): TeamNotice? = firstOrNull { it.id !in closed && (it.endsAt == null || it.endsAt > now) }
 
-/** A running crew with a free volunteer spot this account can take. */
+/**
+ * A running crew with a free volunteer spot this account can take. Circle has a card for it at every
+ * open, for as long as our server says so: it is not closed, and it takes nobody's turn.
+ */
 data class VolunteerNeed(
     val crewId: String,
     val crew: String,
@@ -81,6 +80,8 @@ data class VolunteerNeed(
     val nights: Int,
     val nightTix: Int,
     val free: Int = 1,
+    /** What all the nights left pay together; 0 from a server that does not say. */
+    val totalTix: Int = 0,
 )
 
 /** What the phone remembers about the cards and the community dialog, for one account. */
@@ -89,7 +90,6 @@ data class TopCardMemory(
     /** Notices closed here, the latest last. Our server is told too; this is for before it has heard. */
     val closedNotices: List<String> = emptyList(),
     val community: CommunityMemory = CommunityMemory(),
-    val volunteer: VolunteerMemory = VolunteerMemory(),
     /** The offer of notifications had to stand back for a card: the next open is kept free for it. */
     val offerWaits: Boolean = false,
 ) {
@@ -130,31 +130,6 @@ data class CommunityMemory(
         const val MOST_ASKS = 3
         private const val SECOND_ASK_MS = 3 * DAY_MS
         private const val THIRD_ASK_MS = 7 * DAY_MS
-    }
-}
-
-/** The volunteer cards closed so far. */
-@Serializable
-data class VolunteerMemory(
-    /** The crews whose card was closed. It never comes back for one of them. */
-    val crews: List<String> = emptyList(),
-    val closes: Int = 0,
-    val closedAt: Long = 0,
-) {
-    fun due(
-        crewId: String,
-        now: Long,
-    ): Boolean = crewId !in crews && (closes == 0 || passed(closedAt, now, if (closes >= MANY_CLOSES) MONTH_MS else WEEK_MS))
-
-    fun close(
-        crewId: String,
-        now: Long,
-    ): VolunteerMemory = VolunteerMemory((crews - crewId + crewId).takeLast(KEPT_IDS), closes + 1, now)
-
-    private companion object {
-        const val MANY_CLOSES = 3
-        const val WEEK_MS = 7 * DAY_MS
-        const val MONTH_MS = 30 * DAY_MS
     }
 }
 

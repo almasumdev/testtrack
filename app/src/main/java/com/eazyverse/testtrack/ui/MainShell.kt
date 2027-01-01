@@ -228,7 +228,7 @@ fun MainShell(
     // the list the Crew tab last read.
     val crewChannels = crews.channelSet
     LaunchedEffect(crewChannels) { counts.watchCrews(crewChannels) }
-    // What the app brings by itself: the card at the top of a list, or one dialog.
+    // What the app brings by itself: the cards at the top of a list, or one dialog.
     val cards = rememberTopCards()
     val launch = rememberMainLaunch(cards, move, updateTier == UpdateTier.BLOCKED, onOpenTab = show)
     LaunchedEffect(counts.actions, counts.answers) { cards.learn(counts.actions) }
@@ -315,6 +315,8 @@ fun MainShell(
                                     FeedScreen(
                                         onReview = onReview,
                                         onCheck = onCheck,
+                                        // The notices and the volunteer spot come with the bar's numbers.
+                                        onReload = { counts.refresh(force = true) },
                                         // Which app, from My apps. Signed out, sign in first and then
                                         // the same: a request is always for an app on My apps, which
                                         // always has its icon.

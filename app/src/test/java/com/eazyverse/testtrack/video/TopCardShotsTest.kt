@@ -47,6 +47,7 @@ import com.eazyverse.testtrack.ui.RobotState
 import com.eazyverse.testtrack.ui.TopCardFace
 import com.eazyverse.testtrack.ui.VolunteerOffer
 import com.eazyverse.testtrack.ui.VolunteerRow
+import com.eazyverse.testtrack.ui.VolunteerTicket
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
 import com.github.takahirom.roborazzi.RoborazziOptions
@@ -113,8 +114,7 @@ class TopCardShotsTest {
 
     // ------------------------------------------------------------------ the samples
 
-    private val need = VolunteerNeed(crewId = "c19", crew = "Crew 19", nights = 12, nightTix = 20)
-    private val volunteer = TopCard.Volunteer(need)
+    private val need = VolunteerNeed(crewId = "c19", crew = "Crew 19", nights = 12, nightTix = 20, totalTix = 240)
     private val bare = TopCard.Notice(TeamNotice(id = "n2", title = "Short pause on Sunday"))
     private val notice =
         TopCard.Notice(
@@ -134,9 +134,9 @@ class TopCardShotsTest {
 
     // ------------------------------------------------------------------ on the tabs
 
-    @Test fun volunteer() = circle("01-volunteer", volunteer)
+    @Test fun volunteer() = circle("01-volunteer", need = need)
 
-    @Test fun places() = circle("02-two-places", TopCard.Volunteer(need.copy(free = 2)))
+    @Test fun places() = circle("02-two-places", need = two)
 
     @Test fun notice() = circle("03-notice", notice)
 
@@ -148,6 +148,8 @@ class TopCardShotsTest {
 
     @Test fun community() = circle("05-community", TopCard.Community)
 
+    @Test fun noticeAndVolunteer() = circle("13-notice-and-volunteer", notice, need)
+
     @Test fun noCard() = circle("06-no-card", null)
 
     @Test
@@ -158,39 +160,39 @@ class TopCardShotsTest {
             }
         }
 
-    @Test fun volunteerDark() = circle("20-volunteer-dark", volunteer, dark = true)
+    @Test fun volunteerDark() = circle("20-volunteer-dark", need = need, dark = true)
 
     @Test fun noticeDark() = circle("21-notice-dark", notice, dark = true)
 
-    @Test fun volunteerBigText() = circle("30-volunteer-big-text", volunteer)
+    @Test fun volunteerBigText() = circle("30-volunteer-big-text", need = need)
 
     @Test fun noticeBigText() = circle("31-notice-big-text", notice)
 
     // ------------------------------------------------------------------ the volunteer ticket, docs/design/card-and-settings
 
-    private val two = TopCard.Volunteer(need.copy(free = 2))
+    private val two = need.copy(free = 2)
 
-    @Test fun ticketLight() = circle("card-light", volunteer)
+    @Test fun ticketLight() = circle("card-light", need = need)
 
-    @Test fun ticketDark() = circle("card-dark", volunteer, dark = true)
+    @Test fun ticketDark() = circle("card-dark", need = need, dark = true)
 
-    @Test fun ticketTwo() = circle("card-two-spots", two)
+    @Test fun ticketTwo() = circle("card-two-spots", need = two)
 
     @Test
     fun ticketArabic() {
         Words.source = AppWords(compose.activity)
-        circle("card-arabic", two)
+        circle("card-arabic", need = two)
     }
 
     @Test
     fun ticketRussian() {
         Words.source = AppWords(compose.activity)
-        circle("card-russian", two)
+        circle("card-russian", need = two)
     }
 
-    @Test fun ticketLarge() = circle("card-text-1.5", two)
+    @Test fun ticketLarge() = circle("card-text-1.5", need = two)
 
-    @Test fun ticketNarrow() = circle("card-320dp", two)
+    @Test fun ticketNarrow() = circle("card-320dp", need = two)
 
     // ------------------------------------------------------------------ the dialog
 
@@ -241,7 +243,7 @@ class TopCardShotsTest {
 
     // ------------------------------------------------------------------ the smallest phone, text 1.5
 
-    @Test fun smallCard() = circle("60-small-volunteer", volunteer)
+    @Test fun smallCard() = circle("60-small-volunteer", need = need)
 
     @Test fun smallNotice() = circle("61-small-notice", notice)
 
@@ -250,7 +252,7 @@ class TopCardShotsTest {
     @Test
     fun smallCardArabic() {
         Words.source = AppWords(compose.activity)
-        circle("63-small-volunteer-arabic", volunteer)
+        circle("63-small-volunteer-arabic", need = need)
     }
 
     @Test
@@ -294,8 +296,8 @@ class TopCardShotsTest {
         Offered {
             Inset {
                 Column(Modifier.verticalScroll(rememberScrollState()).padding(Gutter), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    TopCardFace(volunteer, {}, {})
-                    TopCardFace(TopCard.Volunteer(need.copy(free = 2)), {}, {})
+                    VolunteerTicket(need) {}
+                    VolunteerTicket(two) {}
                     TopCardFace(TopCard.Community, {}, {})
                     TopCardFace(told, {}, {})
                     VolunteerRow(VolunteerOffer(20) {})
@@ -312,13 +314,14 @@ class TopCardShotsTest {
 
     private fun circle(
         name: String,
-        card: TopCard?,
+        card: TopCard? = null,
+        need: VolunteerNeed? = null,
         dark: Boolean = false,
         then: () -> Unit = {},
     ) {
         val feed = feedWith(compose.activity, CircleSamples.feed)
         shot(name, dark, then) {
-            CompositionLocalProvider(LocalTopCard provides FakeTopCardHost(card)) { CircleShell(feed) }
+            CompositionLocalProvider(LocalTopCard provides FakeTopCardHost(card, need)) { CircleShell(feed) }
         }
     }
 

@@ -143,7 +143,7 @@ internal fun TicketFrame(
 
 /**
  * A whole ticket's outline, ground and tap, with all of its [body] left to the caller, such as the
- * volunteer card, whose button stands under its words. The body takes the row's weight. It is laid
+ * volunteer card with its lines of facts. The body takes the row's weight. It is laid
  * out first and the stub takes its height, so the body may decide by its width what stands where.
  */
 @Composable
@@ -153,6 +153,8 @@ internal fun WholeTicket(
     stub: @Composable () -> Unit,
     line: Color = Tt.colors.cardLine,
     role: Role? = null,
+    /** What TalkBack says a tap does. */
+    clickLabel: String? = null,
     body: @Composable RowScope.() -> Unit,
 ) {
     val shape = remember { TicketShape() }
@@ -164,7 +166,7 @@ internal fun WholeTicket(
             .clip(shape)
             .background(Tt.colors.bg)
             .border(1.dp, line, shape)
-            .then(if (onClick != null) Modifier.clickable(role = role, onClick = onClick) else Modifier),
+            .then(if (onClick != null) Modifier.clickable(role = role, onClickLabel = clickLabel, onClick = onClick) else Modifier),
     ) { (bodies, stubs), constraints ->
         val end = TICKET_STUB.roundToPx()
         val start = constraints.maxWidth - end

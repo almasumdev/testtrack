@@ -19,6 +19,7 @@ import com.eazyverse.testtrack.domain.LaunchFacts
 import com.eazyverse.testtrack.domain.LaunchItem
 import com.eazyverse.testtrack.domain.NoticeTarget
 import com.eazyverse.testtrack.domain.TopCard
+import com.eazyverse.testtrack.domain.VolunteerNeed
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.GroupMoveUi
 import com.eazyverse.testtrack.viewmodel.GroupMoveViewModel
@@ -40,7 +41,7 @@ private const val RATING_SETTLE_MS = 1_500L
 
 /**
  * What the main screen brings by itself: one dialog or one card an app open, in the order of
- * [LaunchItem]. The tabs read it as their [TopCardHost]; [LaunchDialogs] shows the dialogs.
+ * [LaunchItem], and beside them the volunteer card, which takes no turn. The tabs read it as their [TopCardHost]; [LaunchDialogs] shows the dialogs.
  */
 @Stable
 internal class MainLaunch(
@@ -80,7 +81,6 @@ internal class MainLaunch(
 
     override fun act(card: TopCard) {
         when (card) {
-            is TopCard.Volunteer -> cards.askSpot(card.need.crewId)
             TopCard.Community -> communityOpened = true
             is TopCard.Notice ->
                 when (val target = card.notice.button?.target) {
@@ -97,6 +97,10 @@ internal class MainLaunch(
                 }
         }
     }
+
+    override fun need(place: CardPlace): VolunteerNeed? = if (place == CardPlace.CIRCLE) cards.openNeed else null
+
+    override fun seeSpot(need: VolunteerNeed) = cards.askSpot(need.crewId)
 
     override val offerMay: Boolean get() = may(LaunchItem.OFFER)
 

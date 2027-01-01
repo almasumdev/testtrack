@@ -83,6 +83,8 @@ fun FeedScreen(
     onSignInToReview: () -> Unit = onSignIn,
     /** Open a review of your app, or a case, on a page of its own, by id. */
     onCheck: (String) -> Unit = {},
+    /** The requests were asked for again by hand: what stands over them is asked for again too. */
+    onReload: () -> Unit = {},
     vm: FeedViewModel = viewModel(),
 ) {
     val membership = rememberMembership()
@@ -192,6 +194,7 @@ fun FeedScreen(
                             if (!vm.pulling) {
                                 feedbackRefresh++
                                 vm.load(context, fromPull = true)
+                                onReload()
                             }
                         },
                         modifier = Modifier.fillMaxSize(),
@@ -204,7 +207,10 @@ fun FeedScreen(
                                 val none = !hold && !vm.postsLoading && !unreached && vm.openPosts.isEmpty()
                                 if (unreached) {
                                     UnderTopCard(CardPlace.CIRCLE) {
-                                        RobotOffline(tr(R.string.circle_feed_offline), onRetry = { vm.load(context) })
+                                        RobotOffline(tr(R.string.circle_feed_offline), onRetry = {
+                                            vm.load(context)
+                                            onReload()
+                                        })
                                     }
                                 } else if (none) {
                                     UnderTopCard(CardPlace.CIRCLE) {
@@ -227,7 +233,7 @@ fun FeedScreen(
                                         contentPadding =
                                             PaddingValues(
                                                 start = Gutter,
-                                                // The card's own item brings the gap under it, and its room above.
+                                                // The cards' own item brings the gap under it, and its room above.
                                                 top = if (carded) ListTop - ListGap else ListTop,
                                                 end = Gutter,
                                                 bottom = Gutter + dockRoom(),

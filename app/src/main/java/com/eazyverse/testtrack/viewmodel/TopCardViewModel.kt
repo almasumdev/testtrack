@@ -39,11 +39,11 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 
 /**
- * The one card at the top of the lists and the community dialog: what there is to show, what this
+ * The cards at the top of the lists and the community dialog: what there is to show, what this
  * account has closed, and what this app open has had already. The order is in `domain/LaunchTurn.kt`.
  * A notice closed once never comes back. Closing one makes the others known at that moment wait for
- * the next open, and one first heard of afterwards comes in this one. Closing a volunteer or community
- * card holds no notice back.
+ * the next open, and one first heard of afterwards comes in this one. Closing a community card holds
+ * no notice back. The volunteer card ([openNeed]) has no X and is not part of any of this.
  *
  * One per activity, which tells it of every new open ([opened]). The facts come with the bottom
  * bar's counts ([learn]), and the last ones are kept on the phone.
@@ -214,12 +214,9 @@ class TopCardViewModel(
             return kept.notices.mapNotNull { it.toNotice() }.toShow(memory.closedNotices + held, Instant.now())
         }
 
-    /** A running crew that needs a volunteer now, whatever was closed: for the rows where tix are short. */
+    /** A running crew that needs a volunteer now: Circle's volunteer card, and the rows where tix are short. */
     val openNeed: VolunteerNeed?
         get() = if (mine && System.currentTimeMillis() - kept.at in 0 until NEED_FRESH_MS) kept.need?.toNeed() else null
-
-    private val cardNeed: VolunteerNeed?
-        get() = openNeed?.takeIf { memory.volunteer.due(it.crewId, System.currentTimeMillis()) }
 
     /** Fills in what this model knows; [outside] holds the updates and the testers group. */
     fun facts(outside: LaunchFacts): LaunchFacts {
@@ -229,7 +226,7 @@ class TopCardViewModel(
             rating = ratingDue,
             offer = offerHeld,
             community = mine && early && memory.community.dialogDue(System.currentTimeMillis()),
-            volunteer = cardNeed != null,
+            volunteer = openNeed != null,
             communityCard = mine && (memory.community.cardDue || (taken == LaunchItem.COMMUNITY_CARD && !memory.community.over)),
         )
     }
@@ -241,7 +238,6 @@ class TopCardViewModel(
     ): TopCard? =
         when (cardTurn(facts, taken, closed)) {
             LaunchItem.NOTICE -> notice?.let { TopCard.Notice(it) }
-            LaunchItem.VOLUNTEER -> cardNeed?.takeIf { place == CardPlace.CIRCLE }?.let { TopCard.Volunteer(it) }
             LaunchItem.COMMUNITY_CARD -> TopCard.Community.takeIf { place == CardPlace.CIRCLE }
             else -> null
         }
@@ -270,7 +266,6 @@ class TopCardViewModel(
                 if (card.notice.id in waiting) waiting = waiting - card.notice.id
                 noticeAwaited = false
             }
-            is TopCard.Volunteer -> take(LaunchItem.VOLUNTEER)
             TopCard.Community -> {
                 take(LaunchItem.COMMUNITY_CARD)
                 if (!memory.community.carded) community { it.copy(carded = true) }
@@ -288,8 +283,6 @@ class TopCardViewModel(
                 remember(memory.closeNotice(card.notice.id))
                 tellClosed(card.notice.id)
             }
-            is TopCard.Volunteer ->
-                remember(memory.copy(volunteer = memory.volunteer.close(card.need.crewId, System.currentTimeMillis())))
             TopCard.Community -> Unit
         }
     }
@@ -406,4 +399,4 @@ private fun ApiNotice.toNotice(): TeamNotice? {
 }
 
 private fun ApiVolunteerNeed.toNeed(): VolunteerNeed? =
-    if (crewId.isBlank() || free < 1 || nights < 1 || tixNight < 1) null else VolunteerNeed(crewId, name, nights, tixNight, free)
+    if (crewId.isBlank() || free < 1 || nights < 1 || tixNight < 1) null else VolunteerNeed(crewId, name, nights, tixNight, free, tixTotal)

@@ -7,7 +7,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
 
-/** When the community is asked about again, when the volunteer card comes back, and what a notice opens. */
+/** When the community is asked about again, and what a notice opens. */
 class TopCardTest {
     private val day = 24 * 60 * 60_000L
     private val start = 1_800_000_000_000L
@@ -45,24 +45,6 @@ class TopCardTest {
     fun `an account not seen before is not asked, and a clock set back is no time gone by`() {
         assertFalse(CommunityMemory().dialogDue(start))
         assertFalse(CommunityMemory(since = start, asks = 1, askedAt = start).dialogDue(start - day))
-        assertFalse(VolunteerMemory().close("a", start).due("b", start - 30 * day))
-    }
-
-    @Test
-    fun `the volunteer card returns only for another crew, a week after it was closed`() {
-        val memory = VolunteerMemory()
-        assertTrue(memory.due("a", start))
-        val once = memory.close("a", start)
-        assertFalse(once.due("a", start + 60 * day))
-        assertFalse(once.due("b", start + 7 * day - 1))
-        assertTrue(once.due("b", start + 7 * day))
-    }
-
-    @Test
-    fun `after the third close it stays away for 30 days`() {
-        val thrice = VolunteerMemory().close("a", start).close("b", start).close("c", start)
-        assertFalse(thrice.due("d", start + 30 * day - 1))
-        assertTrue(thrice.due("d", start + 30 * day))
     }
 
     @Test

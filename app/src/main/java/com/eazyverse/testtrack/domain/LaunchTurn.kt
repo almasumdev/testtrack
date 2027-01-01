@@ -2,8 +2,9 @@ package com.eazyverse.testtrack.domain
 
 /*
  * What the app brings by itself when it is opened: a dialog or a card, one an open. A notice from the
- * team is the exception: it comes beside whatever this open has had. Plain functions; the view model
- * brings the facts and keeps what this open has had.
+ * team is the exception: it comes beside whatever this open has had. Circle's volunteer card is not
+ * brought at all: it stands there for as long as a spot is free, and only the community card gives
+ * way to it. Plain functions; the view model brings the facts and keeps what this open has had.
  */
 
 /** Everything that may come by itself, the first in line first. */
@@ -21,15 +22,12 @@ enum class LaunchItem {
     OFFER,
     COMMUNITY,
 
-    /** A running crew has a volunteer spot free: a card on Circle. */
-    VOLUNTEER,
-
     /** The community once more, as a card on Circle, after its dialog has been put off for good. */
     COMMUNITY_CARD,
     ;
 
     /** A card in a list. Everything else is a pop-up over the page. */
-    val isCard: Boolean get() = this == NOTICE || this == VOLUNTEER || this == COMMUNITY_CARD
+    val isCard: Boolean get() = this == NOTICE || this == COMMUNITY_CARD
 }
 
 /** Whether this open knows yet if the new testers group dialog has something to ask. */
@@ -56,6 +54,7 @@ data class LaunchFacts(
     /** The offer stood back for a card in the open before, so this one is kept for it. */
     val offer: Boolean = false,
     val community: Boolean = false,
+    /** The volunteer card is there: the community card stays away, so there are never three. */
     val volunteer: Boolean = false,
     val communityCard: Boolean = false,
 ) {
@@ -65,8 +64,8 @@ data class LaunchFacts(
 
 /**
  * The card for the top of the list, or null for none. A notice comes first, whatever this open has
- * had: the card stands in the list under any dialog, and takes the place of a volunteer or community
- * card already up. [taken] is what this open has had already, and [closed] says a card was closed in
+ * had: the card stands in the list under any dialog, and takes the place of a community card already
+ * up. [taken] is what this open has had already, and [closed] says a card was closed in
  * it: from then on only a notice fills the place, so no other card pops into it before the next open.
  */
 fun cardTurn(
@@ -76,14 +75,12 @@ fun cardTurn(
 ): LaunchItem? =
     when {
         facts.notice -> LaunchItem.NOTICE
-        closed -> null
-        // One already up stays, whatever has come since but a notice.
-        taken == LaunchItem.VOLUNTEER -> taken.takeIf { facts.volunteer }
+        closed || facts.volunteer -> null
+        // One already up stays, whatever has come since but a notice or a volunteer spot.
         taken == LaunchItem.COMMUNITY_CARD -> taken.takeIf { facts.communityCard }
         taken != null -> null
         facts.forcedUpdate || facts.restart || facts.groupAhead -> null
         facts.rating || facts.offer || facts.community -> null
-        facts.volunteer -> LaunchItem.VOLUNTEER
         facts.communityCard -> LaunchItem.COMMUNITY_CARD
         else -> null
     }

@@ -107,6 +107,16 @@ Standalone action icons and small status badges keep their approved component si
 
 This is a review convention for app UI and previews, not a mechanically enforced check.
 
+## What stands over the lists, and what comes by itself
+
+Circle's Feedback list has one fixed order: a notice from the team, the volunteer card, then the app
+requests. The notice has an X. The volunteer card has none: it is there at every open for as long as
+our server names a crew with a free spot this account can take, and a reload takes it away. It takes
+no turn, so no dialog, offer or notice waits for it. The community card shows only without it, so
+there are never three. Crew and My apps show the notice alone.
+
+Everything else that comes by itself is one an app open, in the order of `domain/LaunchTurn.kt`.
+
 ## Colours: one source, enforced on every build
 
 Edit `app/src/main/java/com/eazyverse/testtrack/ui/theme/Tokens.kt` only for app UI colours.
