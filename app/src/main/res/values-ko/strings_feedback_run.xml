@@ -5,7 +5,6 @@
     <string name="frun_step_camera">카메라 버튼을 누르세요. 다음 앱이 자동으로 열려요.</string>
     <string name="frun_step_camera_one">카메라 버튼을 누르세요. 그러면 끝이에요.</string>
     <string name="frun_steps_sends">카메라를 누르면 전체 화면 캡처가 TestTrack 팀에 바로 전송돼요.</string>
-    <string name="frun_count">%1$d/%2$d</string>
     <string name="frun_again">다시 캡처하세요</string>
     <string name="frun_away">Play로 돌아오세요</string>
     <string name="frun_open_play">Google Play 열기</string>

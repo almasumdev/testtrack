@@ -43,14 +43,9 @@ internal fun FeedbackRunHost(nav: NavHostController) {
             }
             end.taken.isEmpty() -> FeedbackRun.clearEnd()
             end.stops.size == 1 -> {
+                val stop = end.stops.first()
                 Snacks.done(
-                    tr(
-                        R.string.frun_saved,
-                        end.stops
-                            .first()
-                            .label
-                            .isolated(),
-                    ),
+                    tr(if (stop.noBox) R.string.frun_box_saved else R.string.frun_saved, stop.label.isolated()),
                     SnackAction(tr(R.string.frun_take_again)) { start(end.stops) },
                 )
                 FeedbackRun.clearEnd()

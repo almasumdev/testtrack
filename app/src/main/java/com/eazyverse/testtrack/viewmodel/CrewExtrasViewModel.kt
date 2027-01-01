@@ -270,7 +270,9 @@ class CrewExtrasViewModel(
         asking: Boolean = true,
         crewId: String = "",
         iconUrl: String? = null,
-    ) = askFeedbackRun(listOf(FeedbackStop(seatId, crewId, label, packageName, iconUrl)), asking)
+        /** Play shows no feedback box for it: the picture is of its page, for the team to check. */
+        noBox: Boolean = false,
+    ) = askFeedbackRun(listOf(FeedbackStop(seatId, crewId, label, packageName, iconUrl, noBox)), asking)
 
     fun cancelFeedback() {
         feedbackFor = null
@@ -297,7 +299,7 @@ class CrewExtrasViewModel(
     fun pick(uri: Uri) {
         val stop = feedbackFor?.stops?.firstOrNull() ?: return
         feedbackFor = null
-        CrewFeedbackUploads.replace(getApplication(), stop.seatId, stop.label, uri)
+        CrewFeedbackUploads.replace(getApplication(), stop.seatId, stop.label, uri, stop.noBox)
     }
 
     /** Another try at a picture that could not be sent, from the copy kept on the phone. */

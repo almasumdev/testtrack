@@ -5,7 +5,6 @@
     <string name="frun_step_camera">Toca el botón de la cámara. La siguiente app se abre sola.</string>
     <string name="frun_step_camera_one">Toca el botón de la cámara. Eso es todo.</string>
     <string name="frun_steps_sends">La cámara envía al instante una captura de toda tu pantalla al equipo de TestTrack.</string>
-    <string name="frun_count">%1$d de %2$d</string>
     <string name="frun_again">Tómala de nuevo</string>
     <string name="frun_away">Vuelve a Play</string>
     <string name="frun_open_play">Abrir Google Play</string>

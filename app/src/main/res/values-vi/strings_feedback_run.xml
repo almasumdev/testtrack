@@ -5,7 +5,6 @@
     <string name="frun_step_camera">Nhấn nút máy ảnh. App tiếp theo sẽ tự mở.</string>
     <string name="frun_step_camera_one">Nhấn nút máy ảnh. Vậy là xong.</string>
     <string name="frun_steps_sends">Máy ảnh gửi ngay ảnh chụp toàn màn hình của bạn cho đội ngũ TestTrack.</string>
-    <string name="frun_count">%1$d/%2$d</string>
     <string name="frun_again">Chụp lại nhé</string>
     <string name="frun_away">Quay lại Play</string>
     <string name="frun_open_play">Mở Google Play</string>

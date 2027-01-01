@@ -50,6 +50,8 @@ data class FeedbackUpload(
     val offline: Boolean = false,
     /** When it first failed, so one nobody retries goes after a week. */
     val failedAt: Long = 0L,
+    /** Play shows no feedback box for the app: the picture says so, and the team checks it. */
+    val noBox: Boolean = false,
 ) {
     val failed get() = state == UploadState.FAILED
     val sent get() = state == UploadState.SENT
@@ -65,10 +67,11 @@ internal interface FeedbackServer {
         bytes: () -> ByteArray,
     ): String
 
-    /** The feedback itself, with its picture's id. */
+    /** The feedback itself, with its picture's id; [noBox] when the picture shows that Play has no box for it. */
     suspend fun feedback(
         seatId: String,
         pictureId: String,
+        noBox: Boolean,
     )
 
     object Ours : FeedbackServer {
@@ -82,8 +85,9 @@ internal interface FeedbackServer {
         override suspend fun feedback(
             seatId: String,
             pictureId: String,
+            noBox: Boolean,
         ) {
-            Api.sendFeedback(seatId, FeedbackIn(pictureId))
+            Api.sendFeedback(seatId, FeedbackIn(pictureId, noBox))
         }
     }
 }
@@ -156,19 +160,22 @@ object CrewFeedbackUploads {
         seatId: String,
         label: String,
         uri: Uri,
+        noBox: Boolean = false,
     ) {
         resume(context)
-        put(seatId, label, uri)
+        put(seatId, label, uri, noBox)
     }
 
     private fun put(
         seatId: String,
         label: String,
         uri: Uri,
+        noBox: Boolean = false,
     ) {
         val app = home ?: return
         val old = uploads[seatId]?.uri?.takeIf { it != uri }
-        uploads[seatId] = FeedbackUpload(uri, label, UploadState.SENDING, Session.emailOn(app), ServerUpload.newId())
+        uploads[seatId] =
+            FeedbackUpload(uri, label, UploadState.SENDING, Session.emailOn(app), ServerUpload.newId(), noBox = noBox)
         save()
         run(seatId, superseded = old)
     }
@@ -197,15 +204,11 @@ object CrewFeedbackUploads {
 
     /**
      * Takes away the sent ones the crews now show with their feedback ([landed]), or a day old. The
-     * ones on the run's closing page stay till it is left, since it shows their pictures.
+     * ones of a run under way, and on its closing page till it is left, stay: both show their pictures.
      */
     fun clearSent(landed: Set<String>) {
         val now = System.currentTimeMillis()
-        val showing =
-            FeedbackRun.end
-                ?.stops
-                ?.mapTo(HashSet()) { it.seatId }
-                .orEmpty()
+        val showing = FeedbackRun.showing()
         var changed = false
         uploads.filterValues { it.sent }.forEach { (seat, up) ->
             if (seat !in showing && (seat in landed || now - up.sentAt > SENT_KEPT_MS)) {
@@ -277,6 +280,7 @@ object CrewFeedbackUploads {
                     kept.sentAt,
                     kept.offline,
                     failedAt,
+                    kept.noBox,
                 )
         }
         save()
@@ -301,6 +305,7 @@ object CrewFeedbackUploads {
                     up.sentAt,
                     up.offline,
                     up.failedAt,
+                    up.noBox,
                 )
             },
         )
@@ -374,7 +379,7 @@ object CrewFeedbackUploads {
                 ensureActive()
                 // Once it is going it is seen through, so a newer one can wait for it.
                 withContext(NonCancellable) {
-                    server.feedback(seatId, id)
+                    server.feedback(seatId, id, up.noBox)
                     val sent = change(seatId, id) { it.copy(state = UploadState.SENT, sentAt = System.currentTimeMillis()) }
                     if (sent != null) ticks.tryEmit(Unit)
                 }

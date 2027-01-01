@@ -4,13 +4,11 @@ import android.os.SystemClock
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -19,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -33,18 +30,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -63,30 +56,9 @@ import com.eazyverse.testtrack.ui.theme.tabular
 import kotlinx.coroutines.delay
 
 /*
- * The pieces of the testing control the card is made of: the ring, the sign-in lines, the key
- * chip and the main and cancel buttons. Beside [VisitDockContent], which lays them out and morphs
- * the card.
+ * The testing control's own pieces: the ring, the sign-in lines, the key chip and what its one
+ * button is for. Beside [VisitDockContent], which lays them out.
  */
-
-/** The one visible gap between the dock's items, and the open card's section gap. */
-internal val DockItemGap = 8.dp
-
-/** The size a touch target has: the small button, the open card's buttons and the sign-in rows sit in it. */
-internal val DockTouch = 48.dp
-
-/** The small round button as drawn. */
-private val DockRound = 34.dp
-
-/** The room around the small button inside its touch slot, which nothing is drawn in. */
-internal val DockTouchInset = (DockTouch - DockRound) / 2
-
-/** [DockItemGap] less that room: the gap to put in front of the small button so the drawn gap is [DockItemGap]. */
-internal val DockSlotGap = DockItemGap - DockTouchInset
-
-private val MainButtonHeight = 40.dp
-
-/** The room above and below an open-card button inside its touch slot. */
-internal val MainButtonSpare = (DockTouch - MainButtonHeight) / 2
 
 private val SignInMinHeight = 40.dp
 
@@ -303,18 +275,12 @@ private fun DockGlyph(
     when (kind) {
         DockKind.BACK -> Icon(painterResource(R.drawable.ic_arrow_back_ios_new), description, modifier, tint = tint)
         DockKind.PAUSE -> Icon(DockIcons.Pause, description, modifier, tint = tint)
-        DockKind.FINISH -> Icon(Lucide.Check, description, modifier, tint = tint)
+        DockKind.FINISH -> Icon(DockIcons.Check, description, modifier, tint = tint)
         else -> Icon(DockIcons.Play, description, modifier, tint = tint)
     }
 }
 
-/** The spinner that stands in for the main button while there is nothing to press. */
-@Composable
-private fun WaitSpinner() {
-    CircularProgressIndicator(Modifier.size(16.dp), color = Tt.colors.accent, strokeWidth = 2.dp)
-}
-
-/** The small control's one button: 34 to look at, 48 to touch; a spinner and no tap while waiting. */
+/** The small control's one button: 36 to look at, 48 to touch; a spinner and no tap while waiting. */
 @Composable
 internal fun PlayPause(
     ui: DockUi,
@@ -322,29 +288,11 @@ internal fun PlayPause(
 ) {
     val kind = ui.kind()
     val label = kind.label()
-    if (kind == DockKind.WAIT) {
-        Box(
-            Modifier
-                .minimumInteractiveComponentSize()
-                .size(DockRound)
-                .clip(CircleShape)
-                .background(Tt.colors.glass2)
-                .semantics { contentDescription = label },
-            contentAlignment = Alignment.Center,
-        ) { WaitSpinner() }
-        return
-    }
-    val fill = kind.fill()
-    Box(
-        Modifier
-            .minimumInteractiveComponentSize()
-            .size(DockRound)
-            .clip(CircleShape)
-            .background(fill)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        DockGlyph(kind, 15.dp, Tt.colors.inkOn(fill), label)
+    if (kind == DockKind.WAIT) return DockRoundWait(label)
+    DockRoundButton(label, onClick, fill = kind.fill()) { ink ->
+        // The triangle's weight is to the left of its middle.
+        val shift = if (kind == DockKind.PLAY || kind == DockKind.OPEN || kind == DockKind.NEXT) 1.dp else 0.dp
+        Box(Modifier.absoluteOffset(x = shift)) { DockGlyph(kind, DockSign, ink, null) }
     }
 }
 
@@ -368,84 +316,7 @@ internal fun MainButton(
 ) {
     val kind = ui.kind()
     val label = kind.label()
-    if (kind == DockKind.WAIT) {
-        Box(
-            modifier
-                .minimumInteractiveComponentSize()
-                .height(MainButtonHeight)
-                .clip(DockPill)
-                .background(Tt.colors.glass2)
-                .semantics { contentDescription = label },
-            contentAlignment = Alignment.Center,
-        ) { WaitSpinner() }
-        return
-    }
+    if (kind == DockKind.WAIT) return DockWaitButton(label, modifier)
     val fill = kind.fill()
     DockFilledButton(label, onClick, modifier, fill) { ink -> DockGlyph(kind, 16.dp, ink, null) }
 }
-
-/** A filled button on an open card: 40 to look at, 48 to touch, a [glyph] in its ink before the words. */
-@Composable
-internal fun DockFilledButton(
-    label: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    fill: Color = Tt.colors.accent,
-    /** False while it cannot be tapped yet: faded, and no taps. */
-    enabled: Boolean = true,
-    glyph: @Composable (Color) -> Unit,
-) {
-    val ink = Tt.colors.inkOn(fill)
-    Row(
-        modifier
-            .minimumInteractiveComponentSize()
-            .alpha(if (enabled) 1f else APP_DIM)
-            .heightIn(min = MainButtonHeight)
-            .clip(DockPill)
-            .background(fill)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        glyph(ink)
-        Spacer(Modifier.width(6.dp))
-        FitText(label, MaterialTheme.typography.labelLarge, ink, fontWeight = FontWeight.Bold)
-    }
-}
-
-/** The shape of an open card's buttons. */
-private val DockPill = RoundedCornerShape(percent = 50)
-
-/** The open card's quiet second button: ends tonight's round, or the run of feedback, as [label] says. */
-@Composable
-internal fun CancelRunButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    label: String = stringResource(R.string.dock_cancel_run),
-) {
-    Box(
-        modifier
-            .minimumInteractiveComponentSize()
-            .heightIn(min = MainButtonHeight)
-            .clip(DockPill)
-            .border(1.dp, Tt.colors.glassBorderStrong, DockPill)
-            .clickable(role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        FitText(
-            label,
-            MaterialTheme.typography.labelLarge,
-            Tt.colors.text2,
-            fontWeight = FontWeight.SemiBold,
-            inset = 8.dp,
-        )
-    }
-}
-
-/** The ground of everything that floats over another app: the soft lift, the glass and its edge. */
-@Composable
-internal fun Modifier.dockCard(shape: Shape): Modifier =
-    shadow(DockCardShadow, shape)
-        .clip(shape)
-        .background(Tt.colors.glass)
-        .border(1.dp, Tt.colors.glassBorder, shape)

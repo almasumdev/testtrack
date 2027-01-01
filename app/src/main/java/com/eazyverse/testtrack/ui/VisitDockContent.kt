@@ -1,11 +1,6 @@
 package com.eazyverse.testtrack.ui
 
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,28 +13,21 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.State
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.lerp
-import androidx.compose.ui.util.lerp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Minimize2
 import com.eazyverse.testtrack.R
@@ -48,7 +36,6 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.tabular
 import kotlin.math.max
-import kotlin.math.roundToInt
 
 /*
  * The testing control, as drawn over the app being tested.
@@ -57,22 +44,6 @@ import kotlin.math.roundToInt
  * sticking to an edge, and the round owns the clock. Flat on the top or bottom of the screen,
  * upright on a side, and it opens the same way it lies.
  */
-
-/**
- * Transparent room the window keeps around the card so its shadow is not cut off by the window's
- * edge. Kept small on purpose: the room is part of the window, and a touch in it is caught by the
- * control instead of reaching the app underneath. It is enough for [DockCardShadow].
- */
-val DockShadowRoom = 12.dp
-
-/** The card's shadow depth: a soft lift whose reach (about this far down, less to the sides) fits in [DockShadowRoom]. */
-val DockCardShadow = 6.dp
-
-/**
- * The gap between the card and the window's edge before the shadow room was added. The window
- * placement still counts it as part of the gap to the screen edge, so the card has not moved.
- */
-val DockCardGap = 8.dp
 
 /** Where the app being tested is in its visit: being opened, counting, off screen, or being saved. */
 enum class DockPhase { OPENING, RUNNING, AWAY, SAVING }
@@ -119,39 +90,7 @@ data class DockUi(
     val takesPicture: Boolean = false,
 )
 
-/** The card's sizes in pixels, closed and open, for the window to size itself by before a morph. */
-data class DockSizes(
-    val closedW: Int,
-    val closedH: Int,
-    val openW: Int,
-    val openH: Int,
-)
-
-/** One calm beat for opening and closing: the card changes size, then the inside fades. */
-internal const val DOCK_MORPH_MS = 240
-
-/** The share of the beat the card spends changing size; the rest is the open content's fade. */
-private const val SIZE_END = 0.7f
-
-/** The share of the beat, at its closed end, the closed content is on screen for. */
-private const val CLOSED_FADE = 0.3f
-
-private val ClosedShape = RoundedCornerShape(24.dp)
-private val OpenShape = RoundedCornerShape(22.dp)
-
-private fun sizeProgress(t: Float): Float = FastOutSlowInEasing.transform((t / SIZE_END).coerceIn(0f, 1f))
-
-/**
- * Opening and closing is one animated value, [morph], from 0 (closed) to 1 (open). The card grows
- * from the edge it is docked to over the first part, then the open content fades in; closing is the
- * same run backwards, the content fading out first.
- *
- * Both the closed and the open content are always measured. The stage reports the larger of the two
- * while the value is between, so the window (which wraps this) stays one size for the whole beat,
- * and the card is placed inside it on the docked edge at the point [DockUi.anchorX] and
- * [DockUi.anchorY] give. That is the same place the window's own placement would give a card of the
- * size it has at that moment, so the card never leaves its edge.
- */
+/** The testing control on its stage ([DockStage]), closed or open. */
 @Composable
 fun VisitDockContent(
     ui: DockUi,
@@ -166,94 +105,29 @@ fun VisitDockContent(
     /** Types a sign-in part into the app on screen; false when it could not, and the tap copies it instead. */
     onFill: (String) -> Boolean = { false },
 ) {
-    val drag =
-        Modifier.pointerInput(Unit) {
-            detectDragGestures(onDragEnd = onDragEnd, onDragCancel = onDragEnd) { change, amount ->
-                change.consume()
-                onDrag(amount)
-            }
-        }
-    val morph =
-        animateFloatAsState(
-            if (ui.open) 1f else 0f,
-            tween(DOCK_MORPH_MS, easing = LinearEasing),
-            label = "dock morph",
-            finishedListener = { onSettled() },
+    DockStage(
+        open = ui.open,
+        openCorner = OpenCorner,
+        places = { sizes, w, h -> sizes.heldAt(ui.anchorX, ui.anchorY, w, h) },
+        onDrag = onDrag,
+        onDragEnd = onDragEnd,
+        onSizes = onSizes,
+        onSettled = onSettled,
+        upright = ui.upright,
+        closed = { ClosedBody(ui, onToggleOpen, onPlayPause) },
+    ) {
+        OpenCard(
+            ui,
+            if (ui.upright) OPEN_SIDE_WIDTH else OPEN_FLAT_WIDTH,
+            ui.upright,
+            onToggleOpen,
+            onPlayPause,
+            onCancelRun,
+            onCopy,
+            onFill,
         )
-    Box(Modifier.padding(DockShadowRoom).then(drag)) {
-        Layout(
-            content = {
-                DockChrome(morph)
-                Box(Modifier.clip(ClosedShape)) { ClosedBody(ui, onToggleOpen, onPlayPause) }
-                Box(Modifier.clip(OpenShape)) {
-                    OpenCard(
-                        ui,
-                        if (ui.upright) OPEN_SIDE_WIDTH else OPEN_FLAT_WIDTH,
-                        ui.upright,
-                        onToggleOpen,
-                        onPlayPause,
-                        onCancelRun,
-                        onCopy,
-                        onFill,
-                    )
-                    MinimiseButton(onToggleOpen, Modifier.align(Alignment.TopEnd).padding(top = MinimiseDrop))
-                }
-            },
-        ) { measurables, constraints ->
-            val loose = constraints.copy(minWidth = 0, minHeight = 0)
-            val closed = measurables[1].measure(loose)
-            val open = measurables[2].measure(loose)
-            onSizes(DockSizes(closed.width, closed.height, open.width, open.height))
-            val t = morph.value
-            val s = sizeProgress(t)
-            val cardW = lerp(closed.width, open.width, s)
-            val cardH = lerp(closed.height, open.height, s)
-            // At rest the stage is exactly the card; in between it is the larger of the two sizes.
-            val restW =
-                if (t <= 0f) {
-                    closed.width
-                } else if (t >= 1f) {
-                    open.width
-                } else {
-                    max(closed.width, open.width)
-                }
-            val restH =
-                if (t <= 0f) {
-                    closed.height
-                } else if (t >= 1f) {
-                    open.height
-                } else {
-                    max(closed.height, open.height)
-                }
-            val w = max(restW, constraints.minWidth).coerceAtMost(constraints.maxWidth)
-            val h = max(restH, constraints.minHeight).coerceAtMost(constraints.maxHeight)
-            val card = measurables[0].measure(Constraints.fixed(cardW, cardH))
-            val closedAlpha = 1f - (t / CLOSED_FADE).coerceIn(0f, 1f)
-            val openAlpha = ((t - SIZE_END) / (1f - SIZE_END)).coerceIn(0f, 1f)
-            layout(w, h) {
-                val cx = (ui.anchorX * (w - cardW)).roundToInt()
-                val cy = (ui.anchorY * (h - cardH)).roundToInt()
-                card.place(cx, cy)
-                // Content that is not showing is not placed, so it takes no touch either.
-                if (closedAlpha > 0f) {
-                    val x = cx + (ui.anchorX * (cardW - closed.width)).roundToInt()
-                    val y = cy + (ui.anchorY * (cardH - closed.height)).roundToInt()
-                    if (closedAlpha >= 1f) closed.place(x, y) else closed.placeWithLayer(x, y) { alpha = closedAlpha }
-                }
-                if (openAlpha > 0f) {
-                    val x = cx + (ui.anchorX * (cardW - open.width)).roundToInt()
-                    val y = cy + (ui.anchorY * (cardH - open.height)).roundToInt()
-                    if (openAlpha >= 1f) open.place(x, y) else open.placeWithLayer(x, y) { alpha = openAlpha }
-                }
-            }
-        }
+        MinimiseButton(onToggleOpen, Modifier.align(Alignment.TopEnd).padding(top = MinimiseDrop))
     }
-}
-
-/** The card itself: shadow, glass and border, sized by the stage; its corners ease from pill to card. */
-@Composable
-private fun DockChrome(morph: State<Float>) {
-    Box(Modifier.dockCard(RoundedCornerShape(lerp(24.dp, 22.dp, sizeProgress(morph.value)))))
 }
 
 /**
@@ -269,26 +143,17 @@ private fun ClosedBody(
     val t = Tt.colors
     val away = ui.phase == DockPhase.AWAY
     if (ui.upright) {
-        // One visible gap between every item (and top and bottom). The button's 48 touch slot has
-        // a few dp of nothing around its 34 circle, so that part counts toward the gap above and below it.
+        // One gap, [DockTouchInset], round every item: the button's slot has it on all its sides.
         Column(
-            Modifier.width(DockTouch).clickable(onClick = onToggleOpen).padding(top = DockItemGap, bottom = DockSlotGap),
+            Modifier.width(DockTouch).clickable(onClick = onToggleOpen).padding(top = DockTouchInset),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(DockSlotGap),
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(DockItemGap)) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(DockTouchInset)) {
                 Ring(ui)
                 if (away) {
-                    Text(
-                        stringResource(R.string.dock_away),
-                        Modifier.padding(horizontal = 4.dp),
-                        style = TextStyles.DeveloperStyle,
-                        color = t.text4,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    DockLine(stringResource(R.string.dock_away))
                 } else if (!ui.single) {
-                    Text(count(ui), style = TextStyles.DeveloperStyle.tabular(), color = t.text4, maxLines = 1)
+                    DockLine(count(ui), figures = true)
                 }
                 if (ui.signIn.isNotEmpty()) SignInKey()
             }
@@ -340,8 +205,11 @@ private fun ClosedBody(
 /** Where the app is in tonight's round, as the card writes it: 2/5. */
 private fun count(ui: DockUi) = "${ui.index + 1}/${ui.total}"
 
-private val OPEN_FLAT_WIDTH = 276.dp
-private val OPEN_SIDE_WIDTH = 232.dp
+/** How wide an open card is, lying along the top or bottom and standing on a side. */
+internal val OPEN_FLAT_WIDTH = 276.dp
+internal val OPEN_SIDE_WIDTH = 232.dp
+
+private val OpenCorner = 22.dp
 
 /** The open card's padding on every side. */
 private val DockPad = 12.dp
@@ -353,7 +221,7 @@ private val DockPad = 12.dp
 private val MinimiseRoom = 32.dp - DockPad + DockItemGap
 
 /** Moves the minimise slot down so its icon is level with the ring's centre, not the card's top. */
-private val MinimiseDrop = DockPad + 17.dp - 24.dp
+private val MinimiseDrop = DockPad + DockRound / 2 - DockTouch / 2
 
 /**
  * The open card, one for both edges. [stacked] (on a side) puts the two buttons one under the
@@ -438,7 +306,7 @@ private fun OpenCard(
 }
 
 /** Draws a column [by] shorter at the top and at the bottom than it measures. */
-private fun Modifier.tighten(by: Dp): Modifier =
+internal fun Modifier.tighten(by: Dp): Modifier =
     layout { measurable, constraints ->
         val placeable = measurable.measure(constraints)
         val cut = by.roundToPx()

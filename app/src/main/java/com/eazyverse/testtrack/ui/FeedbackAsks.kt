@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.MessageSquareOff
 import com.composables.icons.lucide.MessageSquareText
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
@@ -33,7 +34,8 @@ private fun rememberFeedbackConsent(extras: CrewExtrasViewModel): () -> Unit {
 
 /**
  * Starts a run over the apps it is given, one or many, from the tap itself. With the steps hidden
- * and nothing else to ask it is Android's ask at once; otherwise [FeedbackAsks] shows what is left.
+ * and nothing else to ask it is Android's ask at once; otherwise [FeedbackAsks] shows what is left. An
+ * app with no feedback box goes another way, so its steps are always shown.
  */
 @Composable
 internal fun rememberFeedbackStart(extras: CrewExtrasViewModel): (List<FeedbackStop>) -> Unit {
@@ -41,7 +43,7 @@ internal fun rememberFeedbackStart(extras: CrewExtrasViewModel): (List<FeedbackS
     val consent = rememberFeedbackConsent(extras)
     return { stops ->
         if (stops.isNotEmpty()) {
-            val straight = extras.stepsHidden && !extras.needsOverlay(context)
+            val straight = extras.stepsHidden && !extras.needsOverlay(context) && stops.none { it.noBox }
             extras.askFeedbackRun(stops, asking = !straight)
             if (straight) consent()
         }
@@ -71,6 +73,7 @@ internal fun FeedbackAsks(extras: CrewExtrasViewModel) {
     val single = job.stops.size == 1
     FeedbackSteps(
         single = single,
+        noBox = job.stops.any { it.noBox },
         onStart = { hide ->
             if (hide) extras.hideSteps()
             consent()
@@ -88,7 +91,7 @@ internal fun FeedbackAsks(extras: CrewExtrasViewModel) {
     )
 }
 
-/** How it goes, in four steps, with the one line on where the pictures go. */
+/** How it goes, step by step, with the one line on where the pictures go. */
 @Composable
 internal fun FeedbackSteps(
     /** One app only, so nothing opens after its picture. */
@@ -98,11 +101,13 @@ internal fun FeedbackSteps(
     onDismiss: () -> Unit,
     /** One app's feedback with a picture already on the phone. */
     onSaved: (() -> Unit)? = null,
+    /** One app Play has no feedback box for: the picture is of its page. */
+    noBox: Boolean = false,
 ) {
     var hide by remember { mutableStateOf(false) }
     Ask(
-        title = tr(R.string.cpage_feedback_title),
-        icon = Lucide.MessageSquareText,
+        title = tr(if (noBox) R.string.frun_box_title else R.string.cpage_feedback_title),
+        icon = if (noBox) Lucide.MessageSquareOff else Lucide.MessageSquareText,
         note = tr(R.string.frun_steps_sends),
         confirm = tr(R.string.cpage_feedback_start),
         dismiss = tr(R.string.cpage_not_now),
@@ -111,14 +116,18 @@ internal fun FeedbackSteps(
         alt = onSaved?.let { tr(R.string.cpage_feedback_use_saved) },
         onAlt = { onSaved?.invoke() },
     ) {
-        DialogSteps(
-            listOf(
-                R.string.cpage_feedback_step_start,
-                R.string.frun_step_write,
-                R.string.frun_step_post,
-                if (single) R.string.frun_step_camera_one else R.string.frun_step_camera,
-            ).map { AnnotatedString(tr(it)) },
-        )
-        AskCheck(tr(R.string.cpage_feedback_hide), hide) { hide = it }
+        val steps =
+            if (noBox) {
+                listOf(R.string.frun_box_step_open, R.string.frun_box_step_scroll, R.string.frun_step_camera_one)
+            } else {
+                listOf(
+                    R.string.cpage_feedback_step_start,
+                    R.string.frun_step_write,
+                    R.string.frun_step_post,
+                    if (single) R.string.frun_step_camera_one else R.string.frun_step_camera,
+                )
+            }
+        DialogSteps(steps.map { AnnotatedString(tr(it)) })
+        if (!noBox) AskCheck(tr(R.string.cpage_feedback_hide), hide) { hide = it }
     }
 }

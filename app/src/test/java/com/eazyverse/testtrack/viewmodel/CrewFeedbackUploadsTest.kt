@@ -1,14 +1,17 @@
 package com.eazyverse.testtrack.viewmodel
 
 import android.app.Application
+import android.content.Intent
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Looper
 import com.eazyverse.testtrack.data.FeedbackStore
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.net.ApiError
+import com.eazyverse.testtrack.net.FeedbackIn
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.serialization.json.Json
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -23,6 +26,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowSettings
 import java.io.File
 import java.io.IOException
 
@@ -38,6 +42,9 @@ class CrewFeedbackUploadsTest {
         val uploads = mutableListOf<String>()
         val started = mutableListOf<String>()
         val landed = mutableListOf<String>()
+
+        /** The pictures that said Play has no feedback box. */
+        val noBox = mutableListOf<String>()
         var uploadGate: CompletableDeferred<Unit>? = null
         var feedbackGate: CompletableDeferred<Unit>? = null
         var refuse = false
@@ -62,9 +69,11 @@ class CrewFeedbackUploadsTest {
         override suspend fun feedback(
             seatId: String,
             pictureId: String,
+            noBox: Boolean,
         ) {
             started += pictureId
             feedbackGate?.await()
+            if (noBox) this.noBox += pictureId
             landed += pictureId
         }
     }
@@ -98,8 +107,9 @@ class CrewFeedbackUploadsTest {
     private fun send(
         seat: String,
         file: File = shot(),
+        noBox: Boolean = false,
     ): File {
-        CrewFeedbackUploads.replace(context, seat, seat, Uri.fromFile(file))
+        CrewFeedbackUploads.replace(context, seat, seat, Uri.fromFile(file), noBox)
         idle()
         return file
     }
@@ -293,6 +303,60 @@ class CrewFeedbackUploadsTest {
         picked.delete()
         restart()
         assertEquals(UploadState.SENT, of("s1")?.state)
+    }
+
+    @Test
+    fun noFeedbackBoxGoesWithItsPicture() {
+        send("s1", noBox = true)
+        send("s2")
+        assertEquals(listOf(of("s1")!!.pictureId), server.noBox)
+        // Feedback after all: the new picture is an ordinary one.
+        send("s1")
+        assertEquals(1, server.noBox.size)
+        assertFalse(of("s1")!!.noBox)
+    }
+
+    @Test
+    fun noFeedbackBoxIsStillSaidAfterTheProcessDiedAndOnRetry() {
+        server.refuse = true
+        send("s1", noBox = true)
+        val id = of("s1")!!.pictureId
+        assertTrue(FeedbackStore.read(context).single().noBox)
+        restart()
+        assertTrue(of("s1")!!.noBox)
+        CrewFeedbackUploads.retry(context, "s1")
+        idle()
+        assertEquals(listOf(id), server.noBox)
+    }
+
+    @Test
+    fun noFeedbackBoxIsWrittenToTheServerOnlyWhenTrue() {
+        assertEquals("""{"proof_ref":"p1"}""", Json.encodeToString(FeedbackIn("p1")))
+        assertEquals("""{"proof_ref":"p1","no_box":true}""", Json.encodeToString(FeedbackIn("p1", noBox = true)))
+    }
+
+    @Test
+    fun aPictureTheRunStillShowsIsNotDeletedOnceTheCrewsHaveIt() {
+        ShadowSettings.setCanDrawOverlays(true)
+        val stops = listOf("s1", "s2").map { FeedbackStop(it, "crew", it, "com.example.$it", null) }
+        FeedbackRun.start(context, stops, 0, Intent())
+        assertTrue(FeedbackRun.running)
+        val file = send("s1")
+        CrewFeedbackUploads.clearSent(setOf("s1"))
+        assertTrue(file.exists())
+        FeedbackRun.signedOut()
+        CrewFeedbackUploads.clearSent(setOf("s1"))
+        assertFalse(file.exists())
+    }
+
+    @Test
+    fun anAppWithNoFeedbackBoxIsARunOfItsOwn() {
+        ShadowSettings.setCanDrawOverlays(true)
+        val stops = listOf("s1", "s2").map { FeedbackStop(it, "crew", it, "com.example.$it", null, noBox = it == "s2") }
+        FeedbackRun.start(context, stops, 0, Intent())
+        assertEquals("s2", FeedbackRun.state?.stop?.seatId)
+        assertTrue(FeedbackRun.state!!.single)
+        FeedbackRun.signedOut()
     }
 
     private companion object {

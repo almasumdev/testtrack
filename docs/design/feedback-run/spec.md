@@ -134,7 +134,7 @@ It replaces the wide bar and its strip in `index.html`, which was 296 x 56 and 2
 | Opening | Icon, 3/15, spinner. No tap on the spinner. 48 x 110 | No feedback box line, spinner, Stop. 232 x 200 |
 | Ready | Icon, 3/15, camera. 48 x 110 | No feedback box line, Take picture, Stop. 232 x 200 |
 | Taking | Hidden | Hidden, and closed when it returns |
-| Saved, 5 seconds | Green part on top: the picture with a check, and the take again glyph. Under it the next app. 48 x 184 | As Opening or Ready |
+| Saved, until the next picture (owner, 2 January 2027; the drawing says 5 seconds) | Green part on top: the picture with a check, and the take again glyph. Under it the next app. 48 x 184. After no picture, the warn circle stands here until the next try | As Opening or Ready, with a row for the last picture: its app's name and Take again |
 | No picture | Warn circle on top: the camera struck out. Camera stays. 48 x 152 | "No picture taken. Tap the camera again.", Take picture, Stop. 232 x 200 |
 | Taking it again | Green part on top: the first picture and a check, which keeps it. Under it that app and its number. 48 x 184 | "Take it again" under the name, Take picture, Keep the first picture, Stop. 232 x 204 |
 | Away from Play | Icon, "Away", play button. 48 x 110 | "Come back to Play" under the name, Open Google Play, Stop. 232 x 156 |

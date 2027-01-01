@@ -7,9 +7,10 @@ import android.graphics.Paint
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
@@ -17,9 +18,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onLast
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.data.AppWords
@@ -27,12 +25,16 @@ import com.eazyverse.testtrack.domain.Words
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.ui.CrewActions
 import com.eazyverse.testtrack.ui.CrewRunUpdates
+import com.eazyverse.testtrack.ui.DockPhase
+import com.eazyverse.testtrack.ui.DockUi
+import com.eazyverse.testtrack.ui.FeedbackDockActions
 import com.eazyverse.testtrack.ui.FeedbackDockContent
 import com.eazyverse.testtrack.ui.FeedbackResult
 import com.eazyverse.testtrack.ui.FeedbackResults
 import com.eazyverse.testtrack.ui.FeedbackRunBody
 import com.eazyverse.testtrack.ui.FeedbackStand
 import com.eazyverse.testtrack.ui.FeedbackSteps
+import com.eazyverse.testtrack.ui.VisitDockContent
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
@@ -57,7 +59,7 @@ import java.io.File
 import com.eazyverse.testtrack.video.AppListSamples as Apps
 
 /**
- * Private feedback in one run: the control over Google Play with each strip and its card, the Run
+ * Private feedback in one run: the control over Google Play in each state and its card, the Run
  * page's row, the steps, and the page after the run, done and cut short. See docs/design/feedback-run.
  *
  *     UI_SHOTS_OUT=C:/out ./gradlew :app:testDebugUnitTest -PvideoFrames --tests "*FeedbackRun*ShotsTest"
@@ -141,35 +143,64 @@ abstract class FeedbackRunShots(
 
     // ------------------------------------------------------------------ the pictures
 
+    /** Every state of the control, on a side and lying flat, its card, and the testing control beside it. */
     @Test
-    @Config(qualifiers = "+h1000dp")
+    @Config(qualifiers = "+w800dp-h1240dp")
     fun control() {
         val saved = FeedbackSaved(stops[0].label, picture)
-        shot("control", after = {
-            // The last one is opened: a tap on its name.
-            compose.onAllNodesWithText(stops[2].label, substring = true).onLast().performClick()
-        }) {
-            Column(Modifier.fillMaxSize().background(Tt.colors.glass2), verticalArrangement = Arrangement.spacedBy((-10).dp)) {
-                listOf(
-                    dock(0) { copy(phase = FeedbackDockPhase.OPENING) },
-                    dock(1) { copy(saved = saved) },
-                    dock(3) { copy(noPicture = true) },
-                    dock(0) { copy(again = true) },
-                    dock(4) { copy(phase = FeedbackDockPhase.AWAY) },
-                    dock(5) { copy(number = 1, total = 1) },
-                    dock(2),
-                ).forEach { FeedbackDockContent(it, {}, {}, {}, {}, {}, { _, _ -> }, {}) }
+        val opening = dock(0) { copy(phase = FeedbackDockPhase.OPENING) }
+        val last = dock(13) { copy(number = 15) }
+        val next = dock(1) { copy(saved = saved) }
+        val none = dock(3) { copy(saved = saved, noPicture = true) }
+        val again = dock(0) { copy(saved = saved, again = true) }
+        val away = dock(4) { copy(saved = saved, phase = FeedbackDockPhase.AWAY) }
+        val one = dock(5) { copy(number = 1, total = 1) }
+        val box = one.copy(stop = stops[5].copy(noBox = true))
+        shot("control") {
+            Column(Modifier.fillMaxSize().background(Tt.colors.glass2)) {
+                Row {
+                    listOf(opening, dock(2), next, none, again, away, one, last).forEach { Closed(it) }
+                    Visit(DockPhase.RUNNING, paused = false)
+                    Visit(DockPhase.AWAY, paused = true)
+                }
+                FlowRow {
+                    listOf(dock(2), next, none, away).forEach { Closed(it, upright = false) }
+                    Visit(DockPhase.RUNNING, paused = true, upright = false)
+                }
+                FlowRow {
+                    listOf(dock(2), next, none).forEach { Opened(it) }
+                    listOf(again, away, box).forEach { Opened(it) }
+                    listOf(next, away).forEach { Opened(it, upright = false) }
+                }
             }
         }
     }
 
-    /** The opened card by itself, whole at every text size. */
-    @Test
-    fun card() {
-        shot("card", after = { compose.onAllNodesWithText(stops[2].label, substring = true).onLast().performClick() }) {
-            FeedbackDockContent(dock(2), {}, {}, {}, {}, {}, { _, _ -> }, {})
-        }
-    }
+    @Composable
+    private fun Closed(
+        state: FeedbackDockState,
+        upright: Boolean = true,
+    ) = FeedbackDockContent(state, upright, open = false, actions = FeedbackDockActions())
+
+    @Composable
+    private fun Opened(
+        state: FeedbackDockState,
+        upright: Boolean = true,
+    ) = FeedbackDockContent(state, upright, open = true, actions = FeedbackDockActions())
+
+    @Composable
+    private fun Visit(
+        phase: DockPhase,
+        paused: Boolean,
+        upright: Boolean = true,
+    ) = VisitDockContent(
+        DockUi("Habit Garden", 11, 15, 12, paused, counted = false, signIn = emptyList(), upright = upright, open = false, phase = phase),
+        onToggleOpen = {},
+        onPlayPause = {},
+        onCopy = {},
+        onDrag = {},
+        onDragEnd = {},
+    )
 
     @Test
     @Config(qualifiers = "+h520dp")
@@ -227,7 +258,6 @@ abstract class FeedbackRunShots(
 
     private fun shot(
         name: String,
-        after: () -> Unit = {},
         page: @Composable () -> Unit,
     ) {
         val frame = Frame(compose)
@@ -241,7 +271,6 @@ abstract class FeedbackRunShots(
         }
         // Installed icons are read on a real background thread, so real time passes too.
         repeat(4) {
-            if (it == 2) after()
             Thread.sleep(80)
             frame.settle(400, idle = false)
         }

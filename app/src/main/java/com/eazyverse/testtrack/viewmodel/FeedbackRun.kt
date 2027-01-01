@@ -65,7 +65,6 @@ object FeedbackRun {
 
     /** From hiding the control to taking the frame. */
     private const val SETTLE_MS = 350L
-    private const val SAVED_MS = 5_000L
 
     /** How far before a page was opened the phone's record is read, for Play already in front. */
     private const val LOOK_BACK_MS = 10 * 60_000L
@@ -98,10 +97,12 @@ object FeedbackRun {
         var front: Job? = null
         var camera: Job? = null
         var shot: Job? = null
-        var strip: Job? = null
     }
 
     private var run: Run? = null
+
+    /** The seats whose pictures the run, or the page after it, is showing: their files stay. */
+    internal fun showing(): Set<String> = (run?.stops ?: end?.stops).orEmpty().mapTo(HashSet()) { it.seatId }
 
     /** Something that breaks ends the run, rather than leaving a camera that does nothing. */
     private val broke =
@@ -113,7 +114,8 @@ object FeedbackRun {
 
     /**
      * Starts a run with the screen-share yes, [code] and [data]. Not while a night's round runs, and
-     * never without "Display over other apps", which is where the camera is.
+     * never without "Display over other apps", which is where the camera is. An app with no feedback
+     * box on Play is a run of its own.
      */
     fun start(
         context: Context,
@@ -130,7 +132,8 @@ object FeedbackRun {
         // Each crew's last stopped-on app goes to the very end: a run over two crews must not stop
         // at the first one's on its way to the second.
         val account = Session.emailOn(app)
-        val ordered = stops.distinctBy { it.seatId }.sortedBy { FeedbackStore.stopped(app, account, it.crewId) == it.seatId }
+        val asked = stops.firstOrNull { it.noBox }?.let(::listOf) ?: stops
+        val ordered = asked.distinctBy { it.seatId }.sortedBy { FeedbackStore.stopped(app, account, it.crewId) == it.seatId }
         val now = Run(app, ordered)
         run = now
         end = null
@@ -182,15 +185,7 @@ object FeedbackRun {
         now.seen = false
         now.openedAt = SystemClock.elapsedRealtime()
         now.openedClock = System.currentTimeMillis()
-        state =
-            FeedbackDockState(
-                stop,
-                index + 1,
-                now.stops.size,
-                FeedbackDockPhase.OPENING,
-                saved = state?.saved,
-                again = now.again,
-            )
+        state = state?.opening(stop, index + 1, now.again)
         openPage(now.app, stop.packageName)
         now.front?.cancel()
         now.front = scope.launch { watch(now) }
@@ -252,30 +247,31 @@ object FeedbackRun {
     fun take() {
         val now = run ?: return
         val shown = state?.takeIf { it.phase == FeedbackDockPhase.READY } ?: return
-        now.strip?.cancel()
-        state = shown.copy(phase = FeedbackDockPhase.TAKING, saved = null, noPicture = false)
+        state = shown.taking()
         now.shot =
             scope.launch {
                 if (look(now) != FeedbackPage.READY) {
-                    state = state?.copy(phase = FeedbackDockPhase.AWAY)
+                    state = state?.away()
                     return@launch
                 }
                 val file =
                     try {
-                        VisitCameraService.shoot(SETTLE_MS, hide = { now.window?.hideForPicture(true) }) {
-                            FeedbackStore.save(now.app, it)
-                        }
+                        VisitCameraService.shoot(SETTLE_MS, hide = { hide(now) }) { FeedbackStore.save(now.app, it) }
                     } finally {
                         now.window?.hideForPicture(false)
                     }
                 if (run !== now) return@launch
                 if (file == null) {
-                    // Stays on this app.
-                    state = state?.copy(phase = FeedbackDockPhase.READY, noPicture = true)
+                    state = state?.missed()
                     return@launch
                 }
                 saved(now, Uri.fromFile(file))
             }
+    }
+
+    private fun hide(now: Run) {
+        now.window?.hideForPicture(true)
+        state = state?.outOfSight()
     }
 
     /** [picture] is the app on screen's: it goes to the queue, and the run moves on. */
@@ -284,7 +280,7 @@ object FeedbackRun {
         picture: Uri,
     ) {
         val stop = now.stops[now.shown]
-        CrewFeedbackUploads.replace(now.app, stop.seatId, stop.label, picture)
+        CrewFeedbackUploads.replace(now.app, stop.seatId, stop.label, picture, stop.noBox)
         now.taken += stop.seatId
         now.lastSaved = now.shown
         if (now.again) {
@@ -294,23 +290,16 @@ object FeedbackRun {
             now.index = now.shown + 1
             if (now.index >= now.stops.size) return finish()
         }
-        state = state?.copy(saved = FeedbackSaved(stop.label, picture))
-        now.strip =
-            scope.launch {
-                delay(SAVED_MS)
-                state = state?.copy(saved = null)
-            }
+        state = state?.took(picture)
         open(now, now.index)
     }
 
-    /** Take the last picture again: back to its page, then on from where the run was. */
+    /** Take the last picture again: back to its page, then on from where the run was. Its first picture stays on show. */
     fun takeAgain() {
         val now = run ?: return
         val shown = state ?: return
         if (shown.phase == FeedbackDockPhase.TAKING || shown.saved == null || now.again || now.lastSaved < 0) return
-        now.strip?.cancel()
         now.again = true
-        state = shown.copy(saved = null)
         open(now, now.lastSaved)
     }
 
@@ -365,7 +354,6 @@ object FeedbackRun {
         now.front?.cancel()
         now.camera?.cancel()
         now.shot?.cancel()
-        now.strip?.cancel()
         now.window?.hide()
         state = null
         unlisten(now.app)

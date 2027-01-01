@@ -44,21 +44,24 @@ internal object IconLoader {
     fun cachedIcon(
         pkg: String,
         px: Int,
-    ): ImageBitmap? = icons.get(key(pkg, px))?.takeIf { it.fresh() }?.icon
+        /** Made for a circle, see [RoundArt]. */
+        round: Boolean = false,
+    ): ImageBitmap? = icons.get(key(pkg, px, round))?.takeIf { it.fresh() }?.icon
 
     /** Null when the app is not on the phone or its icon cannot be drawn. */
     suspend fun icon(
         context: Context,
         pkg: String,
         px: Int,
+        round: Boolean = false,
     ): ImageBitmap? =
         withContext(Dispatchers.IO) {
             // The key is read before the pixels: an app that changes meanwhile lands under its old stamp and is not found again.
-            val key = key(pkg, px)
+            val key = key(pkg, px, round)
             icons.get(key)?.takeIf { it.fresh() }?.let { return@withContext it.icon }
             // Not on the phone is kept under the same key, so a row of an absent app does not ask the system on every draw.
             val bitmap = InstalledIcons.bitmap(context, pkg, px) ?: return@withContext null.also { icons.put(key, Slot(null)) }
-            squareArt(bitmap).asImageBitmap().also { icons.put(key, Slot(it)) }
+            squareArt(bitmap, round).asImageBitmap().also { icons.put(key, Slot(it)) }
         }
 
     /** The face if it was decoded before, else null. */
@@ -70,7 +73,8 @@ internal object IconLoader {
     private fun key(
         pkg: String,
         px: Int,
-    ) = "$pkg#${InstalledIcons.stamp(pkg)}@$px"
+        round: Boolean,
+    ) = "$pkg#${InstalledIcons.stamp(pkg)}@$px" + if (round) "o" else ""
 
     /** The cache takes this fraction of the app's memory limit, never less than [MIN_CACHE] bytes. */
     private const val CACHE_SHARE = 16

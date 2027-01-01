@@ -338,8 +338,8 @@ whose crew notes (commit 9776af2, removed in 65cac3c) are a different thing.
   page opens with the camera floating over it, and each picture opens the next app's page. Write
   on a tile is the same run with one app.
   - **No skip.** Only a picture moves the run on, and there is no way back either. "Take again",
-    offered for about 5 seconds after a picture, reopens that page, replaces the picture and
-    returns to where the run was.
+    offered for the last picture until the next one is taken, reopens that page, replaces the
+    picture and returns to where the run was. A tap on the first picture keeps it after all.
   - **Which apps, in what order.** Installed from Play, feedback not in and no picture on its way.
     Overdue first, then the soonest due, then the page's order. The app that was on screen when the
     last run was stopped comes last, so one app with no feedback box cannot hold back the rest.

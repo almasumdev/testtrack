@@ -5,7 +5,6 @@
     <string name="frun_step_camera">Нажмите кнопку камеры. Следующее приложение откроется само.</string>
     <string name="frun_step_camera_one">Нажмите кнопку камеры. Это всё.</string>
     <string name="frun_steps_sends">Камера сразу отправляет скриншот всего экрана команде TestTrack.</string>
-    <string name="frun_count">%1$d из %2$d</string>
     <string name="frun_again">Снимите ещё раз</string>
     <string name="frun_away">Вернитесь в Play</string>
     <string name="frun_open_play">Открыть Google Play</string>

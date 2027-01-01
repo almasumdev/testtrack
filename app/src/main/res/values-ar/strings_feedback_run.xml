@@ -5,7 +5,6 @@
     <string name="frun_step_camera">اضغط على زر الكاميرا. يفتح التطبيق التالي تلقائيًا.</string>
     <string name="frun_step_camera_one">اضغط على زر الكاميرا. هذا كل شيء.</string>
     <string name="frun_steps_sends">ترسل الكاميرا فورًا صورة لشاشتك كاملةً إلى فريق TestTrack.</string>
-    <string name="frun_count">%1$d من %2$d</string>
     <string name="frun_again">صوّر مجددًا</string>
     <string name="frun_away">ارجع إلى Play</string>
     <string name="frun_open_play">فتح Google Play</string>

@@ -26,8 +26,11 @@ object FeedbackStore {
     private const val PREFS = "feedback_pictures"
     private const val KEY = "list"
     private const val STOPPED = "stopped:"
-    private const val EDGE = "edge"
-    private const val ALONG = "along"
+    private const val EDGE = "dock_edge"
+    private const val ALONG = "dock_along"
+
+    /** Where the wide bar of the first version was left: a place for another size, so it is not read. */
+    private val OLD_SPOT = listOf("edge", "along")
 
     /** The long side a picture is kept at: what the words on Play are still easy to read at. */
     private const val LONG_SIDE = 1600
@@ -48,6 +51,7 @@ object FeedbackStore {
         val sentAt: Long = 0L,
         val offline: Boolean = false,
         val failedAt: Long = 0L,
+        val noBox: Boolean = false,
     )
 
     private val json = Json { ignoreUnknownKeys = true }
@@ -179,11 +183,18 @@ object FeedbackStore {
         crewId: String,
     ) = "$STOPPED$account:$crewId"
 
-    /** Where the run's control was left: the right edge, low on the screen, the first time. */
-    fun spot(context: Context): DockSpot {
+    /**
+     * Where the run's control was left. The first time it is the side the lines end on, all the way
+     * down: clear of Play's feedback heading, its stars and its buttons.
+     */
+    fun spot(
+        context: Context,
+        rightToLeft: Boolean,
+    ): DockSpot {
         val p = prefs(context)
-        val edge = runCatching { DockEdge.valueOf(p.getString(EDGE, null) ?: "") }.getOrDefault(DockEdge.RIGHT)
-        return DockSpot(edge, p.getFloat(ALONG, 0.72f))
+        val first = if (rightToLeft) DockEdge.LEFT else DockEdge.RIGHT
+        val edge = runCatching { DockEdge.valueOf(p.getString(EDGE, null) ?: "") }.getOrNull() ?: return DockSpot(first, 1f)
+        return DockSpot(edge, p.getFloat(ALONG, 1f))
     }
 
     fun keepSpot(
@@ -192,6 +203,7 @@ object FeedbackStore {
     ) = prefs(context).edit {
         putString(EDGE, spot.edge.name)
         putFloat(ALONG, spot.along)
+        OLD_SPOT.forEach(::remove)
     }
 
     internal fun dir(context: Context) = File(context.filesDir, DIR).apply { mkdirs() }

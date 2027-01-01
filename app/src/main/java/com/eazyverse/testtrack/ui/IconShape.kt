@@ -53,6 +53,9 @@ private const val EDGE_STEP = 0.03f
 /** Loose artwork keeps this share of the square, clear of the rounded corners. */
 private const val LOOSE_SHARE = 0.8f
 
+/** The same in a circle, whose corners are further in. */
+private const val LOOSE_SHARE_ROUND = 0.7f
+
 /** Network icons are decoded this big, so a cropped one still has pixels once scaled up. */
 internal const val DECODE_SIZE = 320
 
@@ -215,16 +218,21 @@ private fun readableCopy(bitmap: Bitmap): Bitmap? =
     }
 
 /**
- * [bitmap] as a square ready for [AppIconShape], see the note at the top of this file. The same
+ * [bitmap] as a square ready for [AppIconShape], or for a circle when [round], see the note at the top of this file. The same
  * bitmap when it is one already, or when its pixels cannot be read. Slow: call it off the main thread.
  */
-internal fun squareArt(bitmap: Bitmap): Bitmap {
+internal fun squareArt(
+    bitmap: Bitmap,
+    round: Boolean = false,
+): Bitmap {
     val source = readableCopy(bitmap) ?: return bitmap
     val w = source.width
     val h = source.height
     val pixels = IntArray(w * h)
     source.getPixels(pixels, 0, w, 0, 0, w, h)
-    val fit = artFit(w, h) { x, y -> pixels[y * w + x] }
+    val fit =
+        artFit(w, h) { x, y -> pixels[y * w + x] }
+            .let { if (round && it.share == LOOSE_SHARE) it.copy(share = LOOSE_SHARE_ROUND) else it }
     if (fit == ArtFit()) return bitmap
     val side = minOf(w, h)
     val box = fit.crop ?: Whole
@@ -252,4 +260,14 @@ internal object SquareArt : Transformation {
         input: Bitmap,
         size: Size,
     ): Bitmap = squareArt(input)
+}
+
+/** [SquareArt] for an icon drawn in a circle: loose artwork is set smaller, so its corners are not cut. */
+internal object RoundArt : Transformation {
+    override val cacheKey: String = "icon-round-1"
+
+    override suspend fun transform(
+        input: Bitmap,
+        size: Size,
+    ): Bitmap = squareArt(input, round = true)
 }

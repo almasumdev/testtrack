@@ -5,7 +5,6 @@
     <string name="frun_step_camera">カメラボタンをタップします。次のアプリは自動で開きます。</string>
     <string name="frun_step_camera_one">カメラボタンをタップします。これで完了です。</string>
     <string name="frun_steps_sends">カメラボタンを押すと、画面全体の画像がすぐにTestTrackチームに送られます。</string>
-    <string name="frun_count">%1$d/%2$d</string>
     <string name="frun_again">撮り直してください</string>
     <string name="frun_away">Playに戻ってください</string>
     <string name="frun_open_play">Google Playを開く</string>

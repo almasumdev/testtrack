@@ -5,7 +5,6 @@
     <string name="frun_step_camera">Touchez le bouton photo. L\'appli suivante s\'ouvre toute seule.</string>
     <string name="frun_step_camera_one">Touchez le bouton photo. C\'est tout.</string>
     <string name="frun_steps_sends">Le bouton photo envoie aussitôt une capture de tout votre écran à l\'équipe TestTrack.</string>
-    <string name="frun_count">%1$d sur %2$d</string>
     <string name="frun_again">Reprenez-la</string>
     <string name="frun_away">Revenez sur Play</string>
     <string name="frun_open_play">Ouvrir Google Play</string>

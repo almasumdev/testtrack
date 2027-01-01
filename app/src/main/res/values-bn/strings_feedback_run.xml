@@ -5,7 +5,6 @@
     <string name="frun_step_camera">ক্যামেরা বাটনে ট্যাপ করুন। পরের অ্যাপ নিজে থেকেই খুলবে।</string>
     <string name="frun_step_camera_one">ক্যামেরা বাটনে ট্যাপ করুন। ব্যস।</string>
     <string name="frun_steps_sends">ক্যামেরা সাথে সাথে আপনার পুরো স্ক্রিনের ছবি TestTrack টিমকে পাঠায়।</string>
-    <string name="frun_count">%2$dটার মধ্যে %1$d</string>
     <string name="frun_again">আবার তুলুন</string>
     <string name="frun_away">Play-তে ফিরে আসুন</string>
     <string name="frun_open_play">Google Play খুলুন</string>

@@ -5,7 +5,6 @@
     <string name="frun_step_camera">Kamera düğmesine dokun. Sıradaki uygulama kendiliğinden açılır.</string>
     <string name="frun_step_camera_one">Kamera düğmesine dokun. Hepsi bu.</string>
     <string name="frun_steps_sends">Kamera, ekranının tamamının görüntüsünü hemen TestTrack ekibine gönderir.</string>
-    <string name="frun_count">%1$d/%2$d</string>
     <string name="frun_again">Tekrar çek</string>
     <string name="frun_away">Play\'e geri dön</string>
     <string name="frun_open_play">Google Play\'i aç</string>

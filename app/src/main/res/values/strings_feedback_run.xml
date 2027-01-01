@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Private feedback on Google Play for a whole crew in one go: the steps,
+<!-- Private feedback on Google Play for a whole crew in one go: the row on the Run page, the steps,
      the control that floats over Google Play, and the page after the last app. Keys start with frun_. -->
 <resources>
     <!-- The numbered steps in the dialog, after "Tap Start and allow screen sharing."
@@ -14,17 +14,15 @@
     <string name="frun_steps_sends">The camera sends a picture of your whole screen to the TestTrack team right away.</string>
 
     <!-- The control floating over Google Play. Keep every line short. -->
-    <!-- Under the app\'s name: app %1$d of %2$d. -->
-    <string name="frun_count">%1$d of %2$d</string>
     <!-- Under the app\'s name while its picture is being taken a second time. -->
     <string name="frun_again">Take it again</string>
     <!-- Under the app\'s name when Google Play is no longer on the screen. -->
     <string name="frun_away">Come back to Play</string>
     <!-- Button that does it. -->
     <string name="frun_open_play">Open Google Play</string>
-    <!-- %1$s is an app\'s name. Its picture was taken and kept. Also a short message. -->
+    <!-- %1$s is an app\'s name. Its picture was taken and kept. A short message, and read out for that picture. -->
     <string name="frun_saved">%1$s saved</string>
-    <!-- Button beside it: take that picture a second time. -->
+    <!-- Button beside it, and under the app\'s name on the control: take that picture a second time. -->
     <string name="frun_take_again">Take again</string>
     <string name="frun_no_picture">No picture taken. Tap the camera again.</string>
     <!-- Button. -->
@@ -36,10 +34,23 @@
     <string name="frun_no_box_one">No Private feedback box here? Tap Stop.</string>
     <!-- Read out by a screen reader, for the camera button. %1$s is the app\'s name. -->
     <string name="frun_take_of">Take picture of %1$s</string>
-    <!-- Read out for the X that gives up the second picture. -->
+    <!-- Button, also read out for the first picture on the control: gives up the second one. -->
     <string name="frun_keep_first">Keep the first picture</string>
     <!-- Read out for a tap on the app\'s name, which shows the Take picture and Stop buttons. -->
     <string name="frun_show_buttons">Show Stop</string>
+
+    <!-- An app Google Play shows no feedback box for. The member sends a picture of its page on
+         Google Play instead, and the team checks it. -->
+    <!-- Title of the dialog with the steps. -->
+    <string name="frun_box_title">No feedback box</string>
+    <!-- Its steps; the last one is "Tap the camera button. That\'s all." -->
+    <string name="frun_box_step_open">Tap Start and allow screen sharing. The app\'s page opens on Google Play.</string>
+    <!-- "Private feedback to developer" is a heading on Google Play: use the one it shows in your language. -->
+    <string name="frun_box_step_scroll">Scroll to where Private feedback to developer should be.</string>
+    <!-- On the control, over the Take picture button. -->
+    <string name="frun_box_whole">Take a picture of the whole app page. The team checks it.</string>
+    <!-- A short message. %1$s is an app\'s name. -->
+    <string name="frun_box_saved">%1$s saved. The team checks it.</string>
 
     <!-- The page after the last app. Chip over the headline. -->
     <string name="frun_end_done">Done</string>

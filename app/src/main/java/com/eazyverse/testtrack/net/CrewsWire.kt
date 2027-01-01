@@ -54,6 +54,8 @@ data class VersionIn(
 @Serializable
 data class FeedbackIn(
     @SerialName("proof_ref") val proofRef: String,
+    /** The picture shows the app's page on Play with no feedback box on it. A default is never written, so it goes only when true. */
+    @SerialName("no_box") val noBox: Boolean = false,
 )
 
 /** A visit's picture, by the id it was sent to TestTrack under. */

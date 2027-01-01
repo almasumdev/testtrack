@@ -5,7 +5,6 @@
     <string name="frun_step_camera">Ketuk tombol kamera. Aplikasi berikutnya terbuka sendiri.</string>
     <string name="frun_step_camera_one">Ketuk tombol kamera. Sudah, itu saja.</string>
     <string name="frun_steps_sends">Kamera langsung mengirim screenshot seluruh layarmu ke tim TestTrack.</string>
-    <string name="frun_count">%1$d dari %2$d</string>
     <string name="frun_again">Ambil ulang</string>
     <string name="frun_away">Kembali ke Play</string>
     <string name="frun_open_play">Buka Google Play</string>

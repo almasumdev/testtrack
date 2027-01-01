@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -22,6 +23,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -94,16 +96,19 @@ internal fun AppMark(
      * one still shows while the chosen one loads, and stands in if it cannot.
      */
     ownIcon: Boolean = false,
+    /** [CircleShape] in the controls that float over other apps, where every part is a circle. */
+    outline: Shape = AppIconShape,
 ) {
-    val tile = @Composable { AppTile(name, size) }
+    val tile = @Composable { AppTile(name, size, outline) }
     val fetched =
         @Composable { otherwise: @Composable () -> Unit ->
-            FetchedIcon(icon, size, loading = { Skeleton(size, size, appIconCorner(size)) }, error = otherwise)
+            val corner = if (outline == CircleShape) size / 2 else appIconCorner(size)
+            FetchedIcon(icon, size, outline, loading = { Skeleton(size, size, corner) }, error = otherwise)
         }
     when {
-        icon.isBlank() -> PhoneIcon(pkg, size, tile)
-        ownIcon -> fetched { PhoneIcon(pkg, size, tile) }
-        else -> PhoneIcon(pkg, size) { fetched(tile) }
+        icon.isBlank() -> PhoneIcon(pkg, size, outline, tile)
+        ownIcon -> fetched { PhoneIcon(pkg, size, outline, tile) }
+        else -> PhoneIcon(pkg, size, outline) { fetched(tile) }
     }
 }
 
@@ -118,6 +123,7 @@ internal fun AppMark(
 private fun PhoneIcon(
     pkg: String,
     size: Dp,
+    outline: Shape,
     otherwise: @Composable () -> Unit,
 ) {
     if (pkg.isBlank()) {
@@ -131,15 +137,16 @@ private fun PhoneIcon(
     // Drawn at the size it is shown, so a list of rows holds small pictures rather than the
     // launcher's full-size ones.
     val px = with(LocalDensity.current) { size.roundToPx() }.coerceAtLeast(1)
-    var image by remember(pkg) { mutableStateOf(IconLoader.cachedIcon(pkg, px)) }
-    LaunchedEffect(pkg, revision, px) {
-        image = IconLoader.cachedIcon(pkg, px) ?: IconLoader.icon(context, pkg, px)
+    val round = outline == CircleShape
+    var image by remember(pkg) { mutableStateOf(IconLoader.cachedIcon(pkg, px, round)) }
+    LaunchedEffect(pkg, revision, px, round) {
+        image = IconLoader.cachedIcon(pkg, px, round) ?: IconLoader.icon(context, pkg, px, round)
     }
     val loaded = image
     if (loaded == null) {
         otherwise()
     } else {
-        ComposeImage(loaded, null, Modifier.appIcon(size), contentScale = ContentScale.Crop)
+        ComposeImage(loaded, null, Modifier.appIcon(size, outline), contentScale = ContentScale.Crop)
     }
 }
 
@@ -148,6 +155,7 @@ private fun PhoneIcon(
 private fun FetchedIcon(
     model: String,
     size: Dp,
+    outline: Shape,
     loading: @Composable () -> Unit,
     error: @Composable () -> Unit,
 ) {
@@ -155,13 +163,13 @@ private fun FetchedIcon(
     var phase by remember(model) { mutableIntStateOf(LOADING) }
     // Hardware bitmaps cannot be read, so this request opts out of them.
     val request =
-        remember(model) {
+        remember(model, outline) {
             ImageRequest
                 .Builder(context)
                 .data(model)
                 .allowHardware(false)
                 .size(DECODE_SIZE)
-                .transformations(SquareArt)
+                .transformations(if (outline == CircleShape) RoundArt else SquareArt)
                 .build()
         }
     Box(Modifier.size(size)) {
@@ -171,8 +179,8 @@ private fun FetchedIcon(
             modifier =
                 Modifier
                     .size(size)
-                    .clip(AppIconShape)
-                    .then(if (phase == LOADED) Modifier.background(Tt.colors.tile).iconEdge() else Modifier),
+                    .clip(outline)
+                    .then(if (phase == LOADED) Modifier.background(Tt.colors.tile).iconEdge(outline) else Modifier),
             onLoading = { phase = LOADING },
             onError = { phase = FAILED },
             onSuccess = { phase = LOADED },
@@ -190,11 +198,18 @@ private const val FAILED = 2
 
 /** The one outline, with the quiet plate that shows behind artwork which does not fill its square. */
 @Composable
-private fun Modifier.appIcon(size: Dp): Modifier = size(size).clip(AppIconShape).background(Tt.colors.tile).iconEdge()
+private fun Modifier.appIcon(
+    size: Dp,
+    outline: Shape = AppIconShape,
+): Modifier = size(size).clip(outline).background(Tt.colors.tile).iconEdge(outline)
 
-/** The hairline inside every app icon's outline, over the artwork, so a white icon on a pale card still has its shape. */
+/**
+ * The hairline inside every app icon's outline, over the artwork, so a white icon on a pale card still
+ * has its shape. Twice as wide on a circle, which stands on the glass of a floating control.
+ */
 @Composable
-internal fun Modifier.iconEdge(): Modifier = border(0.5.dp, Tt.colors.ring, AppIconShape)
+internal fun Modifier.iconEdge(outline: Shape = AppIconShape): Modifier =
+    border(if (outline == CircleShape) 1.dp else 0.5.dp, Tt.colors.ring, outline)
 
 /**
  * An app with no icon to show: its letter on a colour of its own. One whose name is not known
@@ -204,9 +219,10 @@ internal fun Modifier.iconEdge(): Modifier = border(0.5.dp, Tt.colors.ring, AppI
 fun AppTile(
     name: String,
     size: Dp = AppIconSize.Head,
+    outline: Shape = AppIconShape,
 ) {
     if (name.isBlank()) {
-        Box(Modifier.appIcon(size), contentAlignment = Alignment.Center) {
+        Box(Modifier.appIcon(size, outline), contentAlignment = Alignment.Center) {
             Icon(Lucide.Smartphone, null, Modifier.fillMaxSize(0.56f), tint = Tt.colors.tileInk)
         }
         return
@@ -215,9 +231,9 @@ fun AppTile(
     Box(
         Modifier
             .size(size)
-            .clip(AppIconShape)
+            .clip(outline)
             .background(fill)
-            .iconEdge(),
+            .iconEdge(outline),
         contentAlignment = Alignment.Center,
     ) {
         AppInitial(name, size, ink)
