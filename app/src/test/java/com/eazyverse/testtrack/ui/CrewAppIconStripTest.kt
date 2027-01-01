@@ -42,8 +42,8 @@ class CrewAppIconStripTest {
         each { width ->
             val fit = stripFit(width, 16)
             val end = fit.start(7) + fit.side
-            // Forty is more than a line needs on every phone up to 411dp wide.
-            if (width <= (411 - 64) * density) assertEquals(width, end) else assertTrue(end <= width)
+            // The most is more than a line needs on every phone up to 430dp wide.
+            if (width <= (430 - 64) * density) assertEquals(width, end) else assertTrue(end <= width)
             val gaps = (1..7).map { fit.start(it) - fit.start(it - 1) - fit.side }
             assertTrue("$gaps", gaps.all { it == fit.gap || it == fit.gap + 1 })
         }
@@ -51,7 +51,7 @@ class CrewAppIconStripTest {
     @Test fun the_seat_card_has_the_same_grid_and_fills_a_wide_card_too() =
         densities.forEach { d ->
             with(Density(d)) {
-                listOf(320, 360, 411).forEach { phone ->
+                listOf(320, 360, 411, 430).forEach { phone ->
                     val width = ((phone - 64) * d).toInt()
                     assertEquals(stripFit(width, 16), stripFit(width, 16, most = null))
                 }

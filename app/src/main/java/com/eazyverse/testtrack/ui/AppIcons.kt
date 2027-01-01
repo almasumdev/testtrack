@@ -60,7 +60,7 @@ internal object AppIconSize {
     val Line = 28.dp
 
     /** One of a crew's apps on its card, at most; on most phones a line of them fills the card first. See [CrewAppIconStrip]. */
-    val Strip = 40.dp
+    val Strip = 44.dp
 
     /** Beside the title of a sheet or a dialog. */
     val Head = 44.dp
