@@ -53,7 +53,7 @@ fun CrewListRow(
             Spacer(Modifier.height(14.dp))
             CrewRunAppIcons(crew, quiet = crew.out)
         }
-        Spacer(Modifier.height(if (showOpens) 9.dp else 14.dp))
+        Spacer(Modifier.height(if (showOpens) 12.dp else 14.dp))
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
             Text(
                 when {
@@ -125,7 +125,7 @@ internal fun CrewRunRowLoading(index: Int = 0) {
         }
         Spacer(Modifier.height(14.dp))
         CrewRunAppIconsLoading(knownStrip(StripList.RUN, index, CrewRules.NIGHTLY))
-        Spacer(Modifier.height(9.dp))
+        Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Skeleton(height = 20.dp, modifier = Modifier.weight(1f))
             Skeleton(height = 17.dp, modifier = Modifier.weight(1f))

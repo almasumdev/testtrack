@@ -54,10 +54,13 @@ internal val AppIconShape = RoundedCornerShape((CORNER * 100).toInt())
 /** The corner a loading block takes where an icon [size] wide is about to be. */
 internal fun appIconCorner(size: Dp): Dp = size * CORNER
 
-/** How big an app's icon is, by where it stands. A strip's icons are measured, up to [Line] ([CrewAppIconStrip]). */
+/** How big an app's icon is, by where it stands. A strip's icons are measured, up to [Strip]. */
 internal object AppIconSize {
     /** Beside one line of words: the foot of a crew's card, a step in a dialog. */
     val Line = 28.dp
+
+    /** One of a crew's apps on its card, at most: see [CrewAppIconStrip]. */
+    val Strip = 36.dp
 
     /** Beside the title of a sheet or a dialog. */
     val Head = 44.dp

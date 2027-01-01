@@ -360,10 +360,10 @@ class CrewIconStatesFramesTest {
 
     @Composable
     private fun StateLine(row: StateRow) {
-        val slots = if (row.count == 1) 1 else 4
+        val slots = if (row.count == 1) 1 else 2
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.width(100.dp)) { ZoomStrip(1f, slots, row.count, row.fixedSide, row.strip) }
-            ZoomStrip(3f, 1, row.count, row.fixedSide, row.strip)
+            ZoomStrip(2f, 1, row.count, row.fixedSide, row.strip)
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Text(row.title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = Tt.colors.text)
