@@ -336,6 +336,7 @@ fun MainShell(
                                     LaunchedEffect(Unit) { if (!apps.reading) apps.load(context) }
                                     CrewScreen(
                                         vm = crews,
+                                        appOpen = move.opens,
                                         onOpenCrew = onOpenCrew,
                                         onOpenSetup = onOpenSetup,
                                         onOpenChat = onOpenChat,

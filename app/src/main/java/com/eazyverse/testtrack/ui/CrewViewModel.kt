@@ -6,6 +6,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eazyverse.testtrack.data.InstalledApps
@@ -32,7 +33,12 @@ import kotlinx.coroutines.launch
  * is about "the crew": the Run tab is built out of [tonight], which is every crew's work in one
  * column, and a single crew is something you open rather than something you are in.
  */
-class CrewViewModel : ViewModel() {
+class CrewViewModel(
+    saved: SavedStateHandle,
+) : ViewModel() {
+    /** For the screen gallery and the tests, which keep nothing over a process restore. */
+    constructor() : this(SavedStateHandle())
+
     /** Every crew this account is in, at whatever point each has reached. */
     var crews by mutableStateOf<List<Crew>>(emptyList())
         private set
@@ -75,13 +81,16 @@ class CrewViewModel : ViewModel() {
     }
 
     /** Which tab is showing, whether it is known yet, and whether it moved like a tap: see [CrewTabState]. */
-    private val tabs = CrewTabState(viewModelScope)
+    private val tabs = CrewTabState(viewModelScope, saved)
     val tab: CrewPhase get() = tabs.tab
     val tabKnown: Boolean get() = tabs.known
     val tabByHand: Boolean get() = tabs.byHand
 
-    /** A visit to the Crews tab: a new one opens on Open, and may slide to Run once. */
-    fun arrive(visit: String) = tabs.arrive(visit, fixed = previewing)
+    /** A visit to the Crews tab: the first of an app open starts on Open, and may slide to Run. */
+    fun arrive(
+        visit: String,
+        appOpen: Int,
+    ) = tabs.arrive(visit, appOpen, fixed = previewing)
 
     fun leave() = tabs.leave()
 

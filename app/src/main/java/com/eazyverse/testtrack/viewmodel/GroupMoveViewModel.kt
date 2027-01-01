@@ -41,6 +41,7 @@ private const val SAVED_ACCOUNT = "group_move_account"
 private const val SAVED_APPS = "group_move_apps"
 private const val SAVED_OLDER = "group_move_older"
 private const val SAVED_LEFT = "group_move_left"
+private const val SAVED_OPENS = "group_move_opens"
 
 /**
  * The dialog that asks people to join the new testers group and, after the switch, owners to add it
@@ -85,8 +86,12 @@ class GroupMoveViewModel(
      */
     private var onOlder by mutableStateOf(saved.get<Boolean>(SAVED_OLDER) == true)
 
-    /** Counts app opens, so each one is looked at once. */
-    private var opens by mutableIntStateOf(0)
+    /**
+     * Counts app opens, so each one is looked at once; the Crew tab chooses its tab once for each too.
+     * Saved, so a process restored within the same open keeps its number.
+     */
+    var opens by mutableIntStateOf(saved.get<Int>(SAVED_OPENS) ?: 0)
+        private set
     private var openedAt = Long.MIN_VALUE
     private var begun = false
 
@@ -175,6 +180,7 @@ class GroupMoveViewModel(
         mayOpenFor = Session.email.takeIf { Session.onboardingDone }
         answer = if (mayOpenFor == null) GroupAnswer.SETTLED else GroupAnswer.WAITING
         opens++
+        saved[SAVED_OPENS] = opens
         return true
     }
 

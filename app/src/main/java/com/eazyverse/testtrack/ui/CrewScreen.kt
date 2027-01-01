@@ -86,6 +86,8 @@ fun CrewScreen(
     onOpenSetup: (String) -> Unit = {},
     /** A private test's own page, from its tile on the Run tab. */
     onOpenPrivate: (String) -> Unit = {},
+    /** Which app open this is: the first visit in each one chooses the tab. */
+    appOpen: Int = 0,
     vm: CrewViewModel = viewModel(),
     privates: PrivateTestsViewModel = viewModel(),
     setups: VolunteerSetupViewModel = viewModel(),
@@ -93,11 +95,12 @@ fun CrewScreen(
     val context = LocalContext.current
     val dialogs = rememberCrewDialogs()
 
-    // A new visit opens on Open, and slides to Run once if tonight has apps owed. Back from a page
-    // opened over the tab is the same visit, which keeps its tab.
+    // The first visit of an app open starts on Open, and slides to Run if tonight has apps owed.
+    // Later visits keep the tab the person left, and so does coming back from a page over the tab.
+    // An app open that begins while this is on screen waits for the next visit.
     val visit = rememberSaveable { UUID.randomUUID().toString() }
     remember(visit) {
-        vm.arrive(visit)
+        vm.arrive(visit, appOpen)
         visit
     }
     DisposableEffect(vm) { onDispose { vm.leave() } }

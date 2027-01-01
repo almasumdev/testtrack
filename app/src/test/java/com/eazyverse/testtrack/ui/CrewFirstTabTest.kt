@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import androidx.lifecycle.SavedStateHandle
 import com.eazyverse.testtrack.net.CrewList
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -11,7 +12,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Crews opens on Open, and slides to Run only when tonight has an app owed in a running crew. */
+/** Crews opens on Open once an app open, and slides to Run only when tonight has an app owed in a running crew. */
 class CrewFirstTabTest {
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -84,13 +85,25 @@ class CrewFirstTabTest {
             ),
         )
 
-    private fun withTabs(block: (CrewTabState) -> Unit) {
+    private fun withScope(block: (CoroutineScope) -> Unit) {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         try {
-            block(CrewTabState(scope).also { it.arrive("visit") })
+            block(scope)
         } finally {
             scope.cancel()
         }
+    }
+
+    private fun withTabs(block: (CrewTabState) -> Unit) =
+        withScope { scope -> block(CrewTabState(scope).also { it.arrive("visit", appOpen = 1) }) }
+
+    /** Off the tab and in again, as a new visit of the app open numbered [appOpen]. */
+    private fun CrewTabState.visitAgain(
+        visit: String,
+        appOpen: Int = 1,
+    ) {
+        leave()
+        arrive(visit, appOpen)
     }
 
     @Test
@@ -109,5 +122,80 @@ class CrewFirstTabTest {
             tabs.answered(owed())
             Thread.sleep(900)
             assertEquals(CrewPhase.RUN, tabs.tab)
+        }
+
+    @Test
+    fun `a second visit of the same open keeps Record and does not slide`() =
+        withTabs { tabs ->
+            tabs.show(CrewPhase.RECORD)
+            tabs.visitAgain("second")
+            assertEquals(CrewPhase.RECORD, tabs.tab)
+            assertFalse(tabs.byHand)
+            tabs.seeded(owed())
+            tabs.answered(owed())
+            Thread.sleep(900)
+            assertEquals(CrewPhase.RECORD, tabs.tab)
+        }
+
+    @Test
+    fun `a slide left before it came is not tried again`() =
+        withTabs { tabs ->
+            tabs.answered(owed())
+            tabs.visitAgain("second")
+            tabs.answered(owed())
+            Thread.sleep(900)
+            assertEquals(CrewPhase.OPEN, tabs.tab)
+        }
+
+    @Test
+    fun `a new app open starts on Open again and slides`() =
+        withTabs { tabs ->
+            tabs.show(CrewPhase.RECORD)
+            tabs.visitAgain("second", appOpen = 2)
+            assertEquals(CrewPhase.OPEN, tabs.tab)
+            tabs.answered(owed())
+            Thread.sleep(900)
+            assertEquals(CrewPhase.RUN, tabs.tab)
+        }
+
+    @Test
+    fun `a new app open while the tab is on screen leaves it until the next visit`() =
+        withTabs { tabs ->
+            tabs.show(CrewPhase.RECORD)
+            // The same visit drawn again, as after a rotation.
+            tabs.arrive("visit", appOpen = 2)
+            assertEquals(CrewPhase.RECORD, tabs.tab)
+            tabs.visitAgain("second", appOpen = 2)
+            assertEquals(CrewPhase.OPEN, tabs.tab)
+        }
+
+    @Test
+    fun `a tab asked for on the first visit uses the choice up`() =
+        withScope { scope ->
+            val tabs = CrewTabState(scope)
+            tabs.show(CrewPhase.LOBBY)
+            tabs.arrive("visit", appOpen = 1)
+            tabs.answered(owed())
+            Thread.sleep(900)
+            assertEquals(CrewPhase.LOBBY, tabs.tab)
+            tabs.show(CrewPhase.RECORD)
+            tabs.visitAgain("second")
+            assertEquals(CrewPhase.RECORD, tabs.tab)
+        }
+
+    @Test
+    fun `a process restore within the same open keeps the tab`() =
+        withScope { scope ->
+            val saved = SavedStateHandle()
+            CrewTabState(scope, saved).apply {
+                arrive("visit", appOpen = 1)
+                show(CrewPhase.RECORD)
+            }
+            val restored = CrewTabState(scope, saved)
+            assertTrue(restored.known)
+            restored.arrive("visit", appOpen = 1)
+            assertEquals(CrewPhase.RECORD, restored.tab)
+            restored.visitAgain("second")
+            assertEquals(CrewPhase.RECORD, restored.tab)
         }
 }

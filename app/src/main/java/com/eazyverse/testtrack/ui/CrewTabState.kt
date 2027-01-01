@@ -3,6 +3,7 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -11,21 +12,32 @@ import kotlinx.coroutines.launch
 /**
  * Which of the Crews tab's four tabs shows, and how it got there.
  *
- * Each new visit opens on Open. Once the first answer after it is in, a night with apps owed
- * moves to Run a moment later, the way a tap would; nothing owed stays on Open. A reload never
- * moves the tab, and a touch on the tab, or leaving it, calls off a move still waiting.
+ * The tab is chosen for the reader once an app open: the first visit starts on Open, and once the
+ * first answer after it is in, a night with apps owed moves to Run a moment later, the way a tap
+ * would. Later visits of the same open keep the tab the person left, and nothing moves. A tab asked
+ * for on the way into the first visit uses that choice up. A reload never moves the tab, and a touch
+ * on the tab, or leaving it, calls off a move still waiting.
  *
- * Kept apart from [CrewViewModel], which passes its loads and taps through.
+ * The tab, the visit and the open already chosen for are kept in [saved], so a process restore moves
+ * nothing. Kept apart from [CrewViewModel], which passes its loads and taps through.
  */
 class CrewTabState(
     private val scope: CoroutineScope,
+    private val saved: SavedStateHandle = SavedStateHandle(),
 ) {
+    private val kept = CrewPhase.entries.firstOrNull { it.name == saved.get<String>(SAVED_TAB) }
+    private var current by mutableStateOf(kept ?: CrewPhase.OPEN)
+
     /** Which tab is showing. */
-    var tab by mutableStateOf(CrewPhase.OPEN)
-        private set
+    var tab: CrewPhase
+        get() = current
+        private set(value) {
+            current = value
+            saved[SAVED_TAB] = value.name
+        }
 
     /** Whether [tab] is worth showing yet: set on arrival. Until then the screen shows one plain placeholder. */
-    var known by mutableStateOf(false)
+    var known by mutableStateOf(kept != null)
         private set
 
     /**
@@ -42,18 +54,31 @@ class CrewTabState(
     private var slide: Job? = null
 
     /** The visit last arrived at, so coming back to it from a page on top is not a new one. */
-    private var visit: String? = null
+    private var visit: String?
+        get() = saved[SAVED_VISIT]
+        set(value) {
+            saved[SAVED_VISIT] = value
+        }
+
+    /** The app open whose one choice of tab has been made, or used up by a tab asked for. */
+    private var chosenFor: Int?
+        get() = saved[SAVED_CHOSEN_FOR]
+        set(value) {
+            saved[SAVED_CHOSEN_FOR] = value
+        }
 
     /** The tab is on screen; a tab asked for while it is not is where the next arrival opens. */
     private var showing = false
     private var asked: CrewPhase? = null
 
     /**
-     * A visit to the tab. The same [visit] come back to keeps its tab, a tab asked for on the way in
-     * ([show]) wins, and [fixed] (the screen gallery's tab put in by hand) is left alone.
+     * A visit to the tab, in the app open numbered [appOpen]. The same [visit] come back to keeps its
+     * tab, a tab asked for on the way in ([show]) wins, and [fixed] (the screen gallery's tab put in
+     * by hand) is left alone. Only the first visit of an app open starts over on Open.
      */
     fun arrive(
         visit: String,
+        appOpen: Int = 0,
         fixed: Boolean = false,
     ) {
         showing = true
@@ -62,10 +87,12 @@ class CrewTabState(
         this.visit = visit
         if (fixed) return
         hold()
-        slideAsked = asked == null
+        val first = appOpen != chosenFor
+        chosenFor = appOpen
+        slideAsked = first && asked == null
         byHand = false
         known = true
-        tab = asked ?: CrewPhase.OPEN
+        tab = asked ?: if (first) CrewPhase.OPEN else tab
     }
 
     /** The tab is off screen: a slide still waiting does not come. */
@@ -130,6 +157,10 @@ class CrewTabState(
     }
 
     private companion object {
+        const val SAVED_TAB = "crew_tab"
+        const val SAVED_VISIT = "crew_tab_visit"
+        const val SAVED_CHOSEN_FOR = "crew_tab_chosen_for"
+
         /** How long Open shows before a night with apps owed slides to Run. */
         const val SLIDE_TO_RUN_MS = 400L
     }
