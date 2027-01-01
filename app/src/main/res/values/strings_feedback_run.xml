@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Private feedback on Google Play for a whole crew in one go: the row on the Run page, the steps,
+<!-- Private feedback on Google Play for a whole crew in one go: the steps,
      the control that floats over Google Play, and the page after the last app. Keys start with frun_. -->
 <resources>
     <!-- The numbered steps in the dialog, after "Tap Start and allow screen sharing."
