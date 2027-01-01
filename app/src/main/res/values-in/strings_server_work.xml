@@ -299,4 +299,16 @@
     <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
     <string name="srv_volunteer_end_app_back">Ada aplikasi yang masuk lagi ke test.</string>
     <string name="srv_volunteer_end_missed_night">Bolong di hari ke-%1$d.</string>
+    <string name="srv_volunteer_update_required">Update TestTrack untuk jadi volunteer.</string>
+    <string name="srv_volunteer_setup_elsewhere">Satu persiapan dalam satu waktu. Selesaikan %1$s dulu.</string>
+    <string name="srv_volunteer_setup_elsewhere_unnamed">Satu persiapan dalam satu waktu. Selesaikan yang lain dulu.</string>
+    <string name="srv_volunteer_setup_here">Kamu sedang menyiapkan tempat di crew ini.</string>
+    <string name="srv_volunteer_setup_phone">Akun lain di HP ini sedang menyiapkan tempat.</string>
+    <string name="srv_volunteer_setup_wait">Kamu belum bisa coba crew ini lagi.</string>
+    <string name="srv_volunteer_setup_wait_all">Kamu belum bisa mulai persiapan lain.</string>
+    <string name="srv_volunteer_setup_not_found">Persiapan itu tidak ada.</string>
+    <string name="srv_volunteer_setup_other_phone">Persiapan kamu ada di HP lain. Mulai di sini untuk lanjut.</string>
+    <string name="srv_volunteer_setup_app_gone">Aplikasi itu sudah tidak ada di crew ini.</string>
+    <string name="srv_volunteer_setup_counted">Aplikasi itu sudah terhitung.</string>
+    <string name="srv_volunteer_setup_pick_reason">Pilih apa masalahnya.</string>
 </resources>

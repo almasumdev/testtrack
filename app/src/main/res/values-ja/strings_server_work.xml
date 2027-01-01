@@ -299,4 +299,17 @@
     <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
     <string name="srv_volunteer_end_app_back">アプリがクルーに復帰しました。</string>
     <string name="srv_volunteer_end_missed_night">%1$d日目が未達成でした。</string>
+
+    <string name="srv_volunteer_update_required">ボランティア参加するにはTestTrackを更新してください。</string>
+    <string name="srv_volunteer_setup_elsewhere">参加準備は一度に1件です。先に%1$sを終えてください。</string>
+    <string name="srv_volunteer_setup_elsewhere_unnamed">参加準備は一度に1件です。先にもう1件を終えてください。</string>
+    <string name="srv_volunteer_setup_here">このクルーではすでに参加準備中です。</string>
+    <string name="srv_volunteer_setup_phone">この端末の別のアカウントが参加準備中です。</string>
+    <string name="srv_volunteer_setup_wait">このクルーにはまだ再挑戦できません。</string>
+    <string name="srv_volunteer_setup_wait_all">まだ次の参加準備は始められません。</string>
+    <string name="srv_volunteer_setup_not_found">その参加準備は見つかりません。</string>
+    <string name="srv_volunteer_setup_other_phone">参加準備は別の端末で進行中です。続けるにはこの端末で開始してください。</string>
+    <string name="srv_volunteer_setup_app_gone">そのアプリはもうこのクルーにありません。</string>
+    <string name="srv_volunteer_setup_counted">そのアプリは反映済みです。</string>
+    <string name="srv_volunteer_setup_pick_reason">問題の内容を選んでください。</string>
 </resources>

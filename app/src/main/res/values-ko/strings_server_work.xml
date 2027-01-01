@@ -290,4 +290,17 @@
     <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
     <string name="srv_volunteer_end_app_back">앱 하나가 크루에 다시 들어왔어요.</string>
     <string name="srv_volunteer_end_missed_night">%1$d일째에 빠졌어요.</string>
+
+    <string name="srv_volunteer_update_required">도우미로 참여하려면 TestTrack을 업데이트해 주세요.</string>
+    <string name="srv_volunteer_setup_elsewhere">참여 준비는 한 번에 하나만 할 수 있어요. 먼저 %1$s 준비를 마쳐 주세요.</string>
+    <string name="srv_volunteer_setup_elsewhere_unnamed">참여 준비는 한 번에 하나만 할 수 있어요. 먼저 다른 준비를 마쳐 주세요.</string>
+    <string name="srv_volunteer_setup_here">이미 이 크루의 참여를 준비하고 있어요.</string>
+    <string name="srv_volunteer_setup_phone">이 휴대전화의 다른 계정이 참여 준비 중이에요.</string>
+    <string name="srv_volunteer_setup_wait">이 크루에는 아직 다시 시도할 수 없어요.</string>
+    <string name="srv_volunteer_setup_wait_all">아직 새 참여 준비를 시작할 수 없어요.</string>
+    <string name="srv_volunteer_setup_not_found">해당 참여 준비를 찾을 수 없어요.</string>
+    <string name="srv_volunteer_setup_other_phone">참여 준비가 다른 휴대전화에 있어요. 계속하려면 여기서 시작해 주세요.</string>
+    <string name="srv_volunteer_setup_app_gone">그 앱은 이제 이 크루에 없어요.</string>
+    <string name="srv_volunteer_setup_counted">그 앱은 이미 반영됐어요.</string>
+    <string name="srv_volunteer_setup_pick_reason">어떤 문제인지 골라 주세요.</string>
 </resources>

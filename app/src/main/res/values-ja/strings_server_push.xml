@@ -370,4 +370,30 @@
     <string name="srv_push_staff_signin_title">運営メンバーのGoogleアカウントが変更されました</string>
     <string name="srv_push_staff_signin_body">%1$sさんがログインに使うGoogleアカウントを変更しました。</string>
     <string name="srv_push_staff_signin_undone_body">%1$sさんがGoogleアカウントを元に戻しました。</string>
+
+    <plurals name="srv_push_setup_app_added_title">
+        <item quantity="other">%2$sにアプリが%1$d個追加されました</item>
+    </plurals>
+    <string name="srv_push_setup_app_added_body">%1$sをインストールすると完了です。</string>
+    <string name="srv_push_setup_apps_added_body">インストールすると完了です。</string>
+    <string name="srv_push_setup_hour_left_title">%1$sの残り時間は1時間</string>
+    <plurals name="srv_push_setup_hour_left_body">
+        <item quantity="other">あと%1$d個です。</item>
+    </plurals>
+    <string name="srv_push_setup_finish_body">TestTrackを開いて参加準備を終えてください。</string>
+    <string name="srv_push_setup_in_title">%1$sに参加できました</string>
+    <plurals name="srv_push_setup_in_tonight_body">
+        <item quantity="other">午前0時までに%1$d個すべてのアプリを開いてください。</item>
+    </plurals>
+    <string name="srv_push_setup_in_optional_body">今日は任意です。明日からは毎日が対象です。</string>
+    <string name="srv_push_setup_in_tomorrow_body">明日から毎日すべて開いてください。</string>
+    <string name="srv_push_setup_expired_title">%1$sは時間切れです</string>
+    <string name="srv_push_setup_expired_body">枠はまた空きました。</string>
+    <string name="srv_push_setup_expired_wait_body">TestTrackを開くと、いつ再挑戦できるか確認できます。</string>
+    <string name="srv_push_setup_closed_body">アプリがクルーに復帰しました。</string>
+    <string name="srv_push_setup_ended_title">%1$sは終了しました</string>
+    <string name="srv_push_setup_ended_body">期間が終わりました。</string>
+    <string name="srv_push_setup_over_title">%1$sの参加準備は終了しました</string>
+    <string name="srv_push_setup_google_body">Googleからの応答が長くありませんでした。ペナルティはありません。</string>
+    <string name="srv_push_setup_gap_body">時間内に確認できませんでした。ペナルティはありません。</string>
 </resources>

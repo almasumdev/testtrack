@@ -299,4 +299,17 @@
     <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
     <string name="srv_volunteer_end_app_back">Có app quay lại đợt test.</string>
     <string name="srv_volunteer_end_missed_night">Lỡ ngày %1$d.</string>
+
+    <string name="srv_volunteer_update_required">Cập nhật TestTrack để test giúp.</string>
+    <string name="srv_volunteer_setup_elsewhere">Mỗi lúc chỉ chuẩn bị một suất. Làm xong %1$s trước.</string>
+    <string name="srv_volunteer_setup_elsewhere_unnamed">Mỗi lúc chỉ chuẩn bị một suất. Làm xong suất kia trước.</string>
+    <string name="srv_volunteer_setup_here">Bạn đang chuẩn bị một suất ở nhóm này rồi.</string>
+    <string name="srv_volunteer_setup_phone">Một tài khoản khác trên máy này đang chuẩn bị một suất.</string>
+    <string name="srv_volunteer_setup_wait">Bạn chưa thử lại nhóm này được.</string>
+    <string name="srv_volunteer_setup_wait_all">Bạn chưa bắt đầu suất mới được.</string>
+    <string name="srv_volunteer_setup_not_found">Không tìm thấy lượt chuẩn bị này.</string>
+    <string name="srv_volunteer_setup_other_phone">Bạn đang chuẩn bị trên máy khác. Bắt đầu ở đây để tiếp tục.</string>
+    <string name="srv_volunteer_setup_app_gone">App đó không còn trong nhóm này.</string>
+    <string name="srv_volunteer_setup_counted">App đó đã được ghi nhận.</string>
+    <string name="srv_volunteer_setup_pick_reason">Chọn vấn đề bạn gặp.</string>
 </resources>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Voluntariado: preparar uma vaga em uma equipe ativa. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="vset_a_night">por dia</string>
+    <string name="vset_up_to">Até %1$d</string>
+    <string name="vset_line_group">Entre no grupo de testadores.</string>
+    <plurals name="vset_line_within" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Instale o app em até 3 horas.</item>
+        <item quantity="many">Instale os %1$d apps em até 3 horas.</item>
+        <item quantity="other">Instale os %1$d apps em até 3 horas.</item>
+    </plurals>
+    <plurals name="vset_line_by" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Instale o app até %2$s.</item>
+        <item quantity="many">Instale os %1$d apps até %2$s.</item>
+        <item quantity="other">Instale os %1$d apps até %2$s.</item>
+    </plurals>
+    <string name="vset_every_tonight">Depois abra todos os dias, a partir de hoje.</string>
+    <string name="vset_every_tomorrow">Depois abra todos os dias, a partir de amanhã.</string>
+    <string name="vset_done_by">[b]Terminando até %1$s:[/b] hoje conta. Abra todos antes da meia-noite.</string>
+    <string name="vset_done_after">[b]Terminando depois de %1$s:[/b] hoje é opcional e ainda paga %2$s.</string>
+    <string name="vset_tonight_pays">[b]Hoje é opcional[/b] e ainda paga %1$s.</string>
+    <string name="vset_from_tomorrow">A partir de amanhã, abra todos os dias.</string>
+    <string name="vset_miss">Se perder um dia, você está fora.</string>
+    <string name="vset_miss_counts">Se perder um dia que conta, você está fora.</string>
+    <string name="vset_miss_tomorrow">A partir de amanhã, se perder um dia, você está fora.</string>
+    <string name="vset_start">Começar preparação</string>
+    <string name="vset_first_tonight">Seu primeiro dia é [b]hoje[/b]. Abra todos os apps antes da meia-noite.</string>
+    <string name="vset_meter">[b]%1$d de %2$d[/b] instalados</string>
+    <plurals name="vset_meter_reported">
+        <item quantity="one">[b]%1$d de %2$d[/b] instalados, %3$d reportado</item>
+        <item quantity="many">[b]%1$d de %2$d[/b] instalados, %3$d reportados</item>
+        <item quantity="other">[b]%1$d de %2$d[/b] instalados, %3$d reportados</item>
+    </plurals>
+    <string name="vset_paused">Tempo pausado</string>
+    <string name="vset_time_up">Tempo esgotado</string>
+    <plurals name="vset_to_go">
+        <item quantity="one">Falta %1$d.</item>
+        <item quantity="many">Faltam %1$d.</item>
+        <item quantity="other">Faltam %1$d.</item>
+    </plurals>
+    <string name="vset_finish_by">Termine até %1$s e hoje conta.</string>
+    <string name="vset_counts">Hoje conta.</string>
+    <string name="vset_optional">Hoje é opcional.</string>
+    <string name="vset_first_tomorrow">Seu primeiro dia é amanhã.</string>
+    <plurals name="vset_added">
+        <item quantity="one">%1$d app foi adicionado.</item>
+        <item quantity="many">%1$d apps foram adicionados.</item>
+        <item quantity="other">%1$d apps foram adicionados.</item>
+    </plurals>
+    <string name="vset_offline">Você está sem conexão.</string>
+    <string name="vset_google_away">O Google não está respondendo. Seu tempo está pausado.</string>
+    <plurals name="vset_not_counted">
+        <item quantity="one">%1$d app ainda não foi contado.</item>
+        <item quantity="many">%1$d apps ainda não foram contados.</item>
+        <item quantity="other">%1$d apps ainda não foram contados.</item>
+    </plurals>
+    <string name="vset_seconds">Isso leva alguns segundos.</string>
+    <string name="vset_other_phone">Você começou isso em outro celular.</string>
+    <string name="vset_continue_here">Continuar neste celular</string>
+    <string name="vset_group">Grupo de testadores</string>
+    <string name="vset_group_join">Entrar</string>
+    <string name="vset_group_not_yet">Ainda não</string>
+    <string name="vset_group_no_answer">Sem resposta</string>
+    <string name="vset_row_not_play">Fora do Play</string>
+    <string name="vset_row_wont">Não instala?</string>
+    <string name="vset_row_new">Novo na equipe</string>
+    <string name="vset_row_not_counted">Instalado, ainda não contado</string>
+    <string name="vset_row_report">Ainda não contou? Reporte</string>
+    <string name="vset_give_back">Devolver a vaga</string>
+    <string name="vset_dock_group">Entrar no grupo de testadores</string>
+    <string name="vset_dock_install">Instalar %1$s</string>
+    <string name="vset_dock_remove">Remover %1$s</string>
+    <string name="vset_note">Recado para o desenvolvedor (opcional)</string>
+    <string name="vset_fourth">Este é o 4º app. Ao enviar, sua preparação termina.</string>
+    <string name="vset_give_title">Devolver a vaga?</string>
+    <string name="vset_give_line">Outra pessoa pode pegar.</string>
+    <string name="vset_again_at">Você pode tentar a %1$s de novo %2$s.</string>
+    <string name="vset_give_keep">Ficar com ela</string>
+    <string name="vset_give_yes">Devolver</string>
+    <string name="vset_in_title">Você entrou</string>
+    <string name="vset_in_line">Agora você é voluntário na %1$s.</string>
+    <string name="vset_step_tonight">Hoje, antes da meia-noite</string>
+    <string name="vset_step_tonight_optional">Hoje, opcional</string>
+    <string name="vset_step_from_tomorrow">A partir de amanhã</string>
+    <string name="vset_step_every_night">Abra todos os dias</string>
+    <plurals name="vset_step_open_all" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Abra o app</item>
+        <item quantity="many">Abra os %1$d apps</item>
+        <item quantity="other">Abra os %1$d apps</item>
+    </plurals>
+    <plurals name="vset_step_open_all_for" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Abra o app por %2$s</item>
+        <item quantity="many">Abra os %1$d apps por %2$s</item>
+        <item quantity="other">Abra os %1$d apps por %2$s</item>
+    </plurals>
+    <string name="vset_step_finish">Cada dia concluído</string>
+    <string name="vset_step_pay">%1$s, até %2$d</string>
+    <string name="vset_open_crew">Abrir %1$s</string>
+    <string name="vset_end_time">O tempo acabou</string>
+    <string name="vset_end_open_again">A vaga foi liberada.</string>
+    <plurals name="vset_end_apps_count">
+        <item quantity="one">Seu %1$d app ainda conta.</item>
+        <item quantity="many">Seus %1$d apps ainda contam.</item>
+        <item quantity="other">Seus %1$d apps ainda contam.</item>
+    </plurals>
+    <string name="vset_end_unfit">A %1$s não serve neste celular</string>
+    <plurals name="vset_end_unfit_line">
+        <item quantity="one">%1$d dos apps dela não instala aqui. Outra equipe pode servir.</item>
+        <item quantity="many">%1$d dos apps dela não instalam aqui. Outra equipe pode servir.</item>
+        <item quantity="other">%1$d dos apps dela não instalam aqui. Outra equipe pode servir.</item>
+    </plurals>
+    <string name="vset_end_closed">A %1$s já tem testadores suficientes</string>
+    <string name="vset_end_closed_line">Um app voltou, então esta vaga encerrou.</string>
+    <string name="vset_end_crew">A %1$s encerrou</string>
+    <string name="vset_end_crew_line">A rodada dela acabou. Outra equipe pode precisar de você.</string>
+    <string name="vset_end_seat">Você já está na %1$s</string>
+    <string name="vset_end_seat_line">Seu app está nesta equipe, então você não pode ser voluntário nela.</string>
+    <string name="vset_end_phone">Este celular já está na %1$s</string>
+    <string name="vset_end_phone_line">Outra conta neste celular é voluntária lá.</string>
+    <string name="vset_end_late">Tarde demais para a %1$s</string>
+    <string name="vset_end_late_line">Chegou o último dia dela. Outra equipe pode precisar de você.</string>
+    <string name="vset_end_google_line">O Google demorou demais para responder. Isso não conta contra você.</string>
+    <string name="vset_end_gap_line">Não conseguimos verificar a tempo. Isso não conta contra você.</string>
+    <string name="vset_end_gave">Você devolveu a vaga</string>
+    <string name="vset_gone">Esta preparação já acabou</string>
+    <string name="vset_end_other">Sua vaga na %1$s foi liberada</string>
+    <string name="vset_end_other_line">Nada conta contra você. Outra equipe pode precisar de você.</string>
+    <string name="vset_start_again">Começar de novo</string>
+    <string name="vset_other_crews">Ver outras equipes</string>
+    <string name="vset_uninstall">Desinstalar os apps</string>
+    <string name="vset_cant_taken">Acabaram de pegar esta vaga</string>
+    <string name="vset_cant_taken_line">Outra equipe ainda pode ter uma.</string>
+    <string name="vset_cant_limit">Já são equipes suficientes por enquanto</string>
+    <string name="vset_cant_limit_line">Você pode entrar em outra quando uma das suas acabar.</string>
+    <string name="vset_cant_not_started">A %1$s ainda não começou</string>
+    <string name="vset_cant_not_started_line">Voluntários entram depois que o primeiro dia começa.</string>
+    <string name="vset_cant_here">Você não pode pegar vaga na %1$s</string>
+    <string name="vset_cant_here_line">Você já tem uma, ou já teve antes.</string>
+    <string name="vset_cant_setting_up">Uma preparação por vez</string>
+    <string name="vset_cant_setting_up_line">Termine primeiro a que você começou.</string>
+    <string name="vset_cant_setting_up_open">Abrir</string>
+    <string name="vset_cant_phone_busy">Outra conta está usando este celular</string>
+    <string name="vset_cant_phone_busy_line">Ela está preparando uma vaga. Tente de novo quando terminar.</string>
+    <string name="vset_cant_wait">A %1$s abre para você mais tarde</string>
+    <string name="vset_cant_wait_all">Você ainda não pode começar outra preparação</string>
+    <string name="vset_card_chip">Preparando, %1$d de %2$d</string>
+    <string name="vset_card_continue">Continuar</string>
+    <string name="vset_one_at_a_time">Uma preparação por vez. Termine a %1$s primeiro.</string>
+    <string name="vset_opens_at">Abre para você %1$s</string>
+    <string name="vset_wait_all_note">Você pode ser voluntário de novo em [b]%1$s[/b].</string>
+    <plurals name="vset_somebody" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Alguém está se preparando</item>
+        <item quantity="many">%1$d pessoas estão se preparando</item>
+        <item quantity="other">%1$d pessoas estão se preparando</item>
+    </plurals>
+    <string name="vset_not_tester_yet">Ainda não é testador</string>
+    <string name="vset_starts_tonight">Começa hoje</string>
+    <string name="vset_starts_tomorrow">Começa amanhã</string>
+    <plurals name="vset_run_optional" tools:ignore="ImpliedQuantity">
+        <item quantity="one">Abra o app por %2$s. A partir de amanhã, todo dia conta.</item>
+        <item quantity="many">Abra os %1$d apps por %2$s. A partir de amanhã, todo dia conta.</item>
+        <item quantity="other">Abra os %1$d apps por %2$s. A partir de amanhã, todo dia conta.</item>
+    </plurals>
+</resources>

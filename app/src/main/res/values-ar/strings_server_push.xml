@@ -550,4 +550,45 @@
     <string name="srv_push_staff_signin_title">تغيّر حساب Google لعضو في فريق TestTrack</string>
     <string name="srv_push_staff_signin_body">غيّر %1$s حساب Google المستخدم لتسجيل الدخول.</string>
     <string name="srv_push_staff_signin_undone_body">تراجع %1$s عن تغيير حساب Google.</string>
+
+    <plurals name="srv_push_setup_app_added_title">
+        <item quantity="zero">لم يُضف أي تطبيق (%1$d) إلى %2$s</item>
+        <item quantity="one">أُضيف تطبيق واحد إلى %2$s</item>
+        <item quantity="two">أُضيف تطبيقان إلى %2$s</item>
+        <item quantity="few">أُضيفت %1$d تطبيقات إلى %2$s</item>
+        <item quantity="many">أُضيف %1$d تطبيقًا إلى %2$s</item>
+        <item quantity="other">أُضيف %1$d تطبيق إلى %2$s</item>
+    </plurals>
+    <string name="srv_push_setup_app_added_body">ثبّت %1$s لإكمال التجهيز.</string>
+    <string name="srv_push_setup_apps_added_body">ثبّتها لإكمال التجهيز.</string>
+    <string name="srv_push_setup_hour_left_title">بقيت ساعة واحدة في %1$s</string>
+    <plurals name="srv_push_setup_hour_left_body">
+        <item quantity="zero">لم يبق شيء (%1$d).</item>
+        <item quantity="one">بقي تطبيق واحد.</item>
+        <item quantity="two">بقي تطبيقان.</item>
+        <item quantity="few">بقيت %1$d تطبيقات.</item>
+        <item quantity="many">بقي %1$d تطبيقًا.</item>
+        <item quantity="other">بقي %1$d تطبيق.</item>
+    </plurals>
+    <string name="srv_push_setup_finish_body">افتح تطبيق TestTrack لإكمال التجهيز.</string>
+    <string name="srv_push_setup_in_title">انضممت إلى %1$s</string>
+    <plurals name="srv_push_setup_in_tonight_body">
+        <item quantity="zero">افتح التطبيقات (%1$d) قبل منتصف الليل.</item>
+        <item quantity="one">افتح التطبيق قبل منتصف الليل.</item>
+        <item quantity="two">افتح التطبيقين قبل منتصف الليل.</item>
+        <item quantity="few">افتح التطبيقات الـ %1$d قبل منتصف الليل.</item>
+        <item quantity="many">افتح التطبيقات الـ %1$d قبل منتصف الليل.</item>
+        <item quantity="other">افتح التطبيقات الـ %1$d قبل منتصف الليل.</item>
+    </plurals>
+    <string name="srv_push_setup_in_optional_body">يوم اليوم اختياري. بدءًا من الغد، كل يوم محتسب.</string>
+    <string name="srv_push_setup_in_tomorrow_body">افتحها كلها كل يوم، بدءًا من الغد.</string>
+    <string name="srv_push_setup_expired_title">انتهى الوقت في %1$s</string>
+    <string name="srv_push_setup_expired_body">المكان متاح من جديد.</string>
+    <string name="srv_push_setup_expired_wait_body">افتح تطبيق TestTrack لتعرف متى يمكنك المحاولة مرة أخرى.</string>
+    <string name="srv_push_setup_closed_body">عاد تطبيق إلى الجولة.</string>
+    <string name="srv_push_setup_ended_title">انتهت %1$s</string>
+    <string name="srv_push_setup_ended_body">انتهت جولتها.</string>
+    <string name="srv_push_setup_over_title">انتهى تجهيزك في %1$s</string>
+    <string name="srv_push_setup_google_body">تأخر رد Google كثيرًا. لا يُحتسب هذا عليك.</string>
+    <string name="srv_push_setup_gap_body">تعذّر علينا التحقق في الوقت المناسب. لا يُحتسب هذا عليك.</string>
 </resources>

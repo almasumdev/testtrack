@@ -327,4 +327,16 @@
     <!-- ===== Why a volunteer spot ended. ===== -->
     <string name="srv_volunteer_end_app_back">Um app voltou para a rodada.</string>
     <string name="srv_volunteer_end_missed_night">Dia %1$d perdido.</string>
+    <string name="srv_volunteer_update_required">Atualize o TestTrack para ser voluntário.</string>
+    <string name="srv_volunteer_setup_elsewhere">Uma preparação por vez. Termine a %1$s primeiro.</string>
+    <string name="srv_volunteer_setup_elsewhere_unnamed">Uma preparação por vez. Termine a outra primeiro.</string>
+    <string name="srv_volunteer_setup_here">Você já está preparando uma vaga nesta equipe.</string>
+    <string name="srv_volunteer_setup_phone">Outra conta neste celular está preparando uma vaga.</string>
+    <string name="srv_volunteer_setup_wait">Você ainda não pode tentar esta equipe de novo.</string>
+    <string name="srv_volunteer_setup_wait_all">Você ainda não pode começar outra preparação.</string>
+    <string name="srv_volunteer_setup_not_found">Essa preparação não existe.</string>
+    <string name="srv_volunteer_setup_other_phone">Sua preparação está em outro celular. Comece aqui para continuar.</string>
+    <string name="srv_volunteer_setup_app_gone">Esse app não está mais nesta equipe.</string>
+    <string name="srv_volunteer_setup_counted">Esse app já foi contado.</string>
+    <string name="srv_volunteer_setup_pick_reason">Escolha o que deu errado.</string>
 </resources>

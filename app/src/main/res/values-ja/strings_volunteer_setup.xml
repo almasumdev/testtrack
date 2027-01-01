@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Volunteer setup: the sheet, the setup page, how it ends and why it cannot start. -->
+<resources>
+    <string name="vset_a_night">1日あたり</string>
+    <string name="vset_up_to">最大%1$d</string>
+    <string name="vset_line_group">テスターグループに参加します。</string>
+    <plurals name="vset_line_within">
+        <item quantity="other">3時間以内に%1$d個すべてのアプリをインストールします。</item>
+    </plurals>
+    <plurals name="vset_line_by">
+        <item quantity="other">%2$sまでに%1$d個すべてのアプリをインストールします。</item>
+    </plurals>
+    <string name="vset_every_tonight">そのあと、今日から毎日すべて開きます。</string>
+    <string name="vset_every_tomorrow">そのあと、明日から毎日すべて開きます。</string>
+    <string name="vset_done_by">[b]%1$sまでに完了：[/b]今日も対象です。午前0時までにすべて開いてください。</string>
+    <string name="vset_done_after">[b]%1$sより後に完了：[/b]今日は任意ですが、%2$sもらえます。</string>
+    <string name="vset_tonight_pays">[b]今日は任意です。[/b]開けば%1$sもらえます。</string>
+    <string name="vset_from_tomorrow">明日からは毎日すべて開きます。</string>
+    <string name="vset_miss">1日でも未達成だとクルーから外れます。</string>
+    <string name="vset_miss_counts">対象の日に1日でも未達成だと外れます。</string>
+    <string name="vset_miss_tomorrow">明日以降、1日でも未達成だと外れます。</string>
+    <string name="vset_start">準備を始める</string>
+    <string name="vset_first_tonight">初日は[b]今日[/b]です。午前0時までにすべてのアプリを開いてください。</string>
+    <string name="vset_meter">[b]%2$d個中%1$d個[/b]インストール済み</string>
+    <plurals name="vset_meter_reported">
+        <item quantity="other">[b]%2$d個中%1$d個[/b]インストール済み、%3$d個報告</item>
+    </plurals>
+    <string name="vset_paused">時間停止中</string>
+    <string name="vset_time_up">時間切れ</string>
+    <plurals name="vset_to_go">
+        <item quantity="other">あと%1$d個。</item>
+    </plurals>
+    <string name="vset_finish_by">%1$sまでに終えると、今日も対象です。</string>
+    <string name="vset_counts">今日は対象です。</string>
+    <string name="vset_optional">今日は任意です。</string>
+    <string name="vset_first_tomorrow">初日は明日です。</string>
+    <plurals name="vset_added">
+        <item quantity="other">アプリが%1$d個追加されました。</item>
+    </plurals>
+    <string name="vset_offline">オフラインです。</string>
+    <string name="vset_google_away">Googleから応答がありません。その間、時間は止まります。</string>
+    <plurals name="vset_not_counted">
+        <item quantity="other">まだ反映されていないアプリが%1$d個あります。</item>
+    </plurals>
+    <string name="vset_seconds">数秒かかります。</string>
+    <string name="vset_other_phone">別の端末で始めた準備です。</string>
+    <string name="vset_continue_here">この端末で続ける</string>
+    <string name="vset_group">テスターグループ</string>
+    <string name="vset_group_join">参加</string>
+    <string name="vset_group_not_yet">まだ</string>
+    <string name="vset_group_no_answer">応答なし</string>
+    <string name="vset_row_not_play">Play版ではない</string>
+    <string name="vset_row_wont">入らない？</string>
+    <string name="vset_row_new">クルーに追加</string>
+    <string name="vset_row_not_counted">インストール済み、未反映</string>
+    <string name="vset_row_report">まだ反映されませんか？ 報告する</string>
+    <string name="vset_give_back">枠を手放す</string>
+    <string name="vset_dock_group">テスターグループに参加</string>
+    <string name="vset_dock_install">%1$sをインストール</string>
+    <string name="vset_dock_remove">%1$sを削除</string>
+    <string name="vset_note">開発者へのメモ（任意）</string>
+    <string name="vset_fourth">これで4個目です。送信すると参加準備は終了します。</string>
+    <string name="vset_give_title">枠を手放しますか？</string>
+    <string name="vset_give_line">ほかの人が参加できるようになります。</string>
+    <string name="vset_again_at">%1$sには%2$sからもう一度挑戦できます。</string>
+    <string name="vset_give_keep">キープする</string>
+    <string name="vset_give_yes">手放す</string>
+    <string name="vset_in_title">参加できました</string>
+    <string name="vset_in_line">%1$sのボランティアになりました。</string>
+    <string name="vset_step_tonight">今日、午前0時まで</string>
+    <string name="vset_step_tonight_optional">今日、任意</string>
+    <string name="vset_step_from_tomorrow">明日から</string>
+    <string name="vset_step_every_night">毎日すべて開く</string>
+    <plurals name="vset_step_open_all">
+        <item quantity="other">%1$d個すべてのアプリを開く</item>
+    </plurals>
+    <plurals name="vset_step_open_all_for">
+        <item quantity="other">%1$d個すべてのアプリを開いて%2$s</item>
+    </plurals>
+    <string name="vset_step_finish">達成した日ごと</string>
+    <string name="vset_step_pay">%1$s、最大%2$d</string>
+    <string name="vset_open_crew">%1$sを開く</string>
+    <string name="vset_end_time">時間切れになりました</string>
+    <string name="vset_end_open_again">枠はまた空きました。</string>
+    <plurals name="vset_end_apps_count">
+        <item quantity="other">あなたの%1$d個のアプリは引き続き反映されます。</item>
+    </plurals>
+    <string name="vset_end_unfit">%1$sはこの端末に合いません</string>
+    <plurals name="vset_end_unfit_line">
+        <item quantity="other">このクルーのアプリのうち%1$d個はこの端末にインストールできません。ほかのクルーなら合うかもしれません。</item>
+    </plurals>
+    <string name="vset_end_closed">%1$sはテスターが足りています</string>
+    <string name="vset_end_closed_line">アプリが戻ったため、この枠は終了しました。</string>
+    <string name="vset_end_crew">%1$sは終了しました</string>
+    <string name="vset_end_crew_line">期間が終わりました。ほかのクルーがあなたを必要としているかもしれません。</string>
+    <string name="vset_end_seat">すでに%1$sに参加しています</string>
+    <string name="vset_end_seat_line">自分のアプリがこのクルーにあるため、ボランティア参加はできません。</string>
+    <string name="vset_end_phone">この端末はすでに%1$sに参加しています</string>
+    <string name="vset_end_phone_line">この端末の別のアカウントがそこでボランティア中です。</string>
+    <string name="vset_end_late">%1$sには間に合いませんでした</string>
+    <string name="vset_end_late_line">もう最終日です。ほかのクルーがあなたを必要としているかもしれません。</string>
+    <string name="vset_end_google_line">Googleからの応答が長くありませんでした。ペナルティはありません。</string>
+    <string name="vset_end_gap_line">時間内に確認できませんでした。ペナルティはありません。</string>
+    <string name="vset_end_gave">枠を手放しました</string>
+    <string name="vset_gone">この参加準備は終了しました</string>
+    <string name="vset_end_other">%1$sの枠はまた空きました</string>
+    <string name="vset_end_other_line">ペナルティはありません。ほかのクルーがあなたを必要としているかもしれません。</string>
+    <string name="vset_start_again">もう一度始める</string>
+    <string name="vset_other_crews">ほかのクルーを見る</string>
+    <string name="vset_uninstall">アプリをアンインストール</string>
+    <string name="vset_cant_taken">この枠はちょうど埋まりました</string>
+    <string name="vset_cant_taken_line">ほかのクルーにはまだ空きがあるかもしれません。</string>
+    <string name="vset_cant_limit">今参加できるクルー数の上限です</string>
+    <string name="vset_cant_limit_line">参加中のクルーがどれか終わると、別のクルーに参加できます。</string>
+    <string name="vset_cant_not_started">%1$sはまだ始まっていません</string>
+    <string name="vset_cant_not_started_line">ボランティアは初日が始まってから参加できます。</string>
+    <string name="vset_cant_here">%1$sの枠は取れません</string>
+    <string name="vset_cant_here_line">すでに枠があるか、以前に参加しています。</string>
+    <string name="vset_cant_setting_up">参加準備は一度に1件です</string>
+    <string name="vset_cant_setting_up_line">先に始めた準備を終えてください。</string>
+    <string name="vset_cant_setting_up_open">開く</string>
+    <string name="vset_cant_phone_busy">別のアカウントがこの端末を使っています</string>
+    <string name="vset_cant_phone_busy_line">そのアカウントが参加準備中です。終わってからもう一度お試しください。</string>
+    <string name="vset_cant_wait">%1$sには後で参加できます</string>
+    <string name="vset_cant_wait_all">まだ次の参加準備は始められません</string>
+    <string name="vset_card_chip">準備中 %1$d/%2$d</string>
+    <string name="vset_card_continue">続ける</string>
+    <string name="vset_one_at_a_time">参加準備は一度に1件です。先に%1$sを終えてください。</string>
+    <string name="vset_opens_at">%1$sから参加できます</string>
+    <string name="vset_wait_all_note">[b]%1$s[/b]からまたボランティア参加できます。</string>
+    <plurals name="vset_somebody">
+        <item quantity="other">%1$d人が準備中</item>
+    </plurals>
+    <string name="vset_not_tester_yet">まだテスターではありません</string>
+    <string name="vset_starts_tonight">今日から開始</string>
+    <string name="vset_starts_tomorrow">明日から開始</string>
+    <plurals name="vset_run_optional">
+        <item quantity="other">%1$d個すべて開くと%2$sもらえます。明日からは毎日が対象です。</item>
+    </plurals>
+</resources>

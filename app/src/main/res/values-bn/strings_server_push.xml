@@ -390,4 +390,33 @@
     <string name="srv_push_staff_signin_title">TestTrack টিমের একজনের Google অ্যাকাউন্ট বদলেছে</string>
     <string name="srv_push_staff_signin_body">%1$s সাইন-ইন করার Google অ্যাকাউন্ট বদলেছেন।</string>
     <string name="srv_push_staff_signin_undone_body">%1$s আগের Google অ্যাকাউন্টে ফিরে গেছেন।</string>
+
+    <plurals name="srv_push_setup_app_added_title">
+        <item quantity="one">%2$s-এ %1$dটা অ্যাপ যোগ হয়েছে</item>
+        <item quantity="other">%2$s-এ %1$dটা অ্যাপ যোগ হয়েছে</item>
+    </plurals>
+    <string name="srv_push_setup_app_added_body">শেষ করতে %1$s ইনস্টল করুন।</string>
+    <string name="srv_push_setup_apps_added_body">শেষ করতে ওগুলো ইনস্টল করুন।</string>
+    <string name="srv_push_setup_hour_left_title">%1$s-এ আর 1 ঘণ্টা বাকি</string>
+    <plurals name="srv_push_setup_hour_left_body">
+        <item quantity="one">আর %1$dটা অ্যাপ বাকি।</item>
+        <item quantity="other">আর %1$dটা অ্যাপ বাকি।</item>
+    </plurals>
+    <string name="srv_push_setup_finish_body">সেটআপ শেষ করতে TestTrack খুলুন।</string>
+    <string name="srv_push_setup_in_title">আপনি %1$s-এ যোগ হয়েছেন</string>
+    <plurals name="srv_push_setup_in_tonight_body">
+        <item quantity="one">রাত 12টার আগে অ্যাপটা খুলুন।</item>
+        <item quantity="other">রাত 12টার আগে %1$dটা অ্যাপই খুলুন।</item>
+    </plurals>
+    <string name="srv_push_setup_in_optional_body">আজ রাত অপশনাল। কাল থেকে প্রতিটা রাত কাউন্ট হবে।</string>
+    <string name="srv_push_setup_in_tomorrow_body">কাল থেকে প্রতি রাতে সবগুলো খুলুন।</string>
+    <string name="srv_push_setup_expired_title">%1$s-এ সময় শেষ</string>
+    <string name="srv_push_setup_expired_body">জায়গাটা আবার খালি।</string>
+    <string name="srv_push_setup_expired_wait_body">কখন আবার চেষ্টা করতে পারবেন দেখতে TestTrack খুলুন।</string>
+    <string name="srv_push_setup_closed_body">একটা অ্যাপ run-এ ফিরে এসেছে।</string>
+    <string name="srv_push_setup_ended_title">%1$s শেষ হয়েছে</string>
+    <string name="srv_push_setup_ended_body">এর run শেষ।</string>
+    <string name="srv_push_setup_over_title">%1$s-এ আপনার সেটআপ শেষ হয়ে গেছে</string>
+    <string name="srv_push_setup_google_body">Google অনেকক্ষণ সাড়া দেয়নি। এতে আপনার কোনো ক্ষতি নেই।</string>
+    <string name="srv_push_setup_gap_body">আমরা সময়মতো চেক করতে পারিনি। এতে আপনার কোনো ক্ষতি নেই।</string>
 </resources>

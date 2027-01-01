@@ -425,4 +425,35 @@
     <string name="srv_push_staff_signin_title">Cambió la cuenta de Google de alguien de TestTrack</string>
     <string name="srv_push_staff_signin_body">%1$s cambió la cuenta de Google con la que inicia sesión.</string>
     <string name="srv_push_staff_signin_undone_body">%1$s volvió a su cuenta de Google anterior.</string>
+    <plurals name="srv_push_setup_app_added_title">
+        <item quantity="one">Se agregó %1$d app a %2$s</item>
+        <item quantity="many">Se agregaron %1$d apps a %2$s</item>
+        <item quantity="other">Se agregaron %1$d apps a %2$s</item>
+    </plurals>
+    <string name="srv_push_setup_app_added_body">Instala %1$s para terminar.</string>
+    <string name="srv_push_setup_apps_added_body">Instálalas para terminar.</string>
+    <string name="srv_push_setup_hour_left_title">Queda 1 hora en %1$s</string>
+    <plurals name="srv_push_setup_hour_left_body">
+        <item quantity="one">Falta %1$d app.</item>
+        <item quantity="many">Faltan %1$d apps.</item>
+        <item quantity="other">Faltan %1$d apps.</item>
+    </plurals>
+    <string name="srv_push_setup_finish_body">Abre TestTrack para terminar tu preparación.</string>
+    <string name="srv_push_setup_in_title">Estás dentro de %1$s</string>
+    <plurals name="srv_push_setup_in_tonight_body">
+        <item quantity="one">Abre la app antes de medianoche.</item>
+        <item quantity="many">Abre las %1$d apps antes de medianoche.</item>
+        <item quantity="other">Abre las %1$d apps antes de medianoche.</item>
+    </plurals>
+    <string name="srv_push_setup_in_optional_body">Esta noche es opcional. Desde mañana, cada noche cuenta.</string>
+    <string name="srv_push_setup_in_tomorrow_body">Ábrelas todas cada noche, desde mañana.</string>
+    <string name="srv_push_setup_expired_title">Se acabó el tiempo en %1$s</string>
+    <string name="srv_push_setup_expired_body">El lugar vuelve a estar libre.</string>
+    <string name="srv_push_setup_expired_wait_body">Abre TestTrack para ver cuándo puedes volver a intentarlo.</string>
+    <string name="srv_push_setup_closed_body">Una app volvió a la ronda.</string>
+    <string name="srv_push_setup_ended_title">%1$s terminó</string>
+    <string name="srv_push_setup_ended_body">Su ronda terminó.</string>
+    <string name="srv_push_setup_over_title">Terminó tu preparación en %1$s</string>
+    <string name="srv_push_setup_google_body">Google tardó demasiado en responder. No cuenta en tu contra.</string>
+    <string name="srv_push_setup_gap_body">No pudimos revisarlo a tiempo. No cuenta en tu contra.</string>
 </resources>

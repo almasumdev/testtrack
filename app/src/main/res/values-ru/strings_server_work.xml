@@ -346,4 +346,17 @@
     <!-- ===== Why a volunteer spot ended -->
     <string name="srv_volunteer_end_app_back">В круг вернулось приложение.</string>
     <string name="srv_volunteer_end_missed_night">Пропущен день %1$d.</string>
+
+    <string name="srv_volunteer_update_required">Обновите TestTrack, чтобы стать волонтёром.</string>
+    <string name="srv_volunteer_setup_elsewhere">Только одна подготовка за раз. Сначала закончите эту: %1$s.</string>
+    <string name="srv_volunteer_setup_elsewhere_unnamed">Только одна подготовка за раз. Сначала закончите другую.</string>
+    <string name="srv_volunteer_setup_here">Вы уже готовите место в этой команде.</string>
+    <string name="srv_volunteer_setup_phone">Другой аккаунт на этом телефоне уже готовит место.</string>
+    <string name="srv_volunteer_setup_wait">Попробовать эту команду снова пока нельзя.</string>
+    <string name="srv_volunteer_setup_wait_all">Новую подготовку пока начать нельзя.</string>
+    <string name="srv_volunteer_setup_not_found">Такой подготовки нет.</string>
+    <string name="srv_volunteer_setup_other_phone">Ваша подготовка на другом телефоне. Начните здесь, чтобы продолжить.</string>
+    <string name="srv_volunteer_setup_app_gone">Этого приложения больше нет в команде.</string>
+    <string name="srv_volunteer_setup_counted">Это приложение уже засчитано.</string>
+    <string name="srv_volunteer_setup_pick_reason">Выберите, что пошло не так.</string>
 </resources>

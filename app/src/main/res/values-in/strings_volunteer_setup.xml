@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Volunteer: menyiapkan tempat di crew yang sudah jalan. -->
+<resources>
+    <string name="vset_a_night">per hari</string>
+    <string name="vset_up_to">Sampai %1$d</string>
+    <string name="vset_line_group">Gabung grup tester.</string>
+    <plurals name="vset_line_within">
+        <item quantity="other">Install %1$d aplikasi dalam 3 jam.</item>
+    </plurals>
+    <plurals name="vset_line_by">
+        <item quantity="other">Install %1$d aplikasi sebelum %2$s.</item>
+    </plurals>
+    <string name="vset_every_tonight">Lalu buka semuanya setiap hari, mulai hari ini.</string>
+    <string name="vset_every_tomorrow">Lalu buka semuanya setiap hari, mulai besok.</string>
+    <string name="vset_done_by">[b]Selesai sebelum %1$s:[/b] hari ini dihitung. Buka semuanya sebelum tengah malam.</string>
+    <string name="vset_done_after">[b]Selesai setelah %1$s:[/b] hari ini opsional dan tetap dapat %2$s.</string>
+    <string name="vset_tonight_pays">[b]Hari ini opsional[/b] dan tetap dapat %1$s.</string>
+    <string name="vset_from_tomorrow">Mulai besok, buka semuanya setiap hari.</string>
+    <string name="vset_miss">Bolong sehari, kamu keluar.</string>
+    <string name="vset_miss_counts">Bolong di hari yang dihitung, kamu keluar.</string>
+    <string name="vset_miss_tomorrow">Mulai besok, bolong sehari berarti kamu keluar.</string>
+    <string name="vset_start">Mulai persiapan</string>
+    <string name="vset_first_tonight">Hari pertama kamu [b]hari ini[/b]. Buka semua aplikasi sebelum tengah malam.</string>
+    <string name="vset_meter">[b]%1$d dari %2$d[/b] di-install</string>
+    <plurals name="vset_meter_reported">
+        <item quantity="other">[b]%1$d dari %2$d[/b] di-install, %3$d dilaporkan</item>
+    </plurals>
+    <string name="vset_paused">Waktu dijeda</string>
+    <string name="vset_time_up">Waktu habis</string>
+    <plurals name="vset_to_go">
+        <item quantity="other">%1$d lagi.</item>
+    </plurals>
+    <string name="vset_finish_by">Selesaikan sebelum %1$s dan hari ini dihitung.</string>
+    <string name="vset_counts">Hari ini dihitung.</string>
+    <string name="vset_optional">Hari ini opsional.</string>
+    <string name="vset_first_tomorrow">Hari pertama kamu besok.</string>
+    <plurals name="vset_added">
+        <item quantity="other">%1$d aplikasi ditambahkan.</item>
+    </plurals>
+    <string name="vset_offline">Kamu sedang offline.</string>
+    <string name="vset_google_away">Google belum menjawab. Waktu kamu dijeda.</string>
+    <plurals name="vset_not_counted">
+        <item quantity="other">%1$d aplikasi belum terhitung.</item>
+    </plurals>
+    <string name="vset_seconds">Perlu beberapa detik.</string>
+    <string name="vset_other_phone">Kamu memulainya di HP lain.</string>
+    <string name="vset_continue_here">Lanjutkan di HP ini</string>
+    <string name="vset_group">Grup tester</string>
+    <string name="vset_group_join">Gabung</string>
+    <string name="vset_group_not_yet">Belum</string>
+    <string name="vset_group_no_answer">Belum dijawab</string>
+    <string name="vset_row_not_play">Bukan dari Play</string>
+    <string name="vset_row_wont">Tidak bisa di-install?</string>
+    <string name="vset_row_new">Baru di crew</string>
+    <string name="vset_row_not_counted">Sudah di-install, belum terhitung</string>
+    <string name="vset_row_report">Masih belum terhitung? Laporkan</string>
+    <string name="vset_give_back">Lepas tempat ini</string>
+    <string name="vset_dock_group">Gabung grup tester</string>
+    <string name="vset_dock_install">Install %1$s</string>
+    <string name="vset_dock_remove">Hapus %1$s</string>
+    <string name="vset_note">Catatan untuk developer (opsional)</string>
+    <string name="vset_fourth">Ini aplikasi ke-4. Kalau dikirim, persiapan kamu berakhir.</string>
+    <string name="vset_give_title">Lepas tempat ini?</string>
+    <string name="vset_give_line">Orang lain bisa mengambilnya.</string>
+    <string name="vset_again_at">Kamu bisa coba %1$s lagi %2$s.</string>
+    <string name="vset_give_keep">Tetap simpan</string>
+    <string name="vset_give_yes">Lepas</string>
+    <string name="vset_in_title">Kamu sudah masuk</string>
+    <string name="vset_in_line">Sekarang kamu volunteer di %1$s.</string>
+    <string name="vset_step_tonight">Hari ini, sebelum tengah malam</string>
+    <string name="vset_step_tonight_optional">Hari ini, opsional</string>
+    <string name="vset_step_from_tomorrow">Mulai besok</string>
+    <string name="vset_step_every_night">Buka semuanya setiap hari</string>
+    <plurals name="vset_step_open_all">
+        <item quantity="other">Buka %1$d aplikasi</item>
+    </plurals>
+    <plurals name="vset_step_open_all_for">
+        <item quantity="other">Buka %1$d aplikasi, dapat %2$s</item>
+    </plurals>
+    <string name="vset_step_finish">Setiap hari yang kamu selesaikan</string>
+    <string name="vset_step_pay">%1$s, sampai %2$d</string>
+    <string name="vset_open_crew">Buka %1$s</string>
+    <string name="vset_end_time">Waktu habis</string>
+    <string name="vset_end_open_again">Tempatnya terbuka lagi.</string>
+    <plurals name="vset_end_apps_count">
+        <item quantity="other">%1$d aplikasi kamu tetap dihitung.</item>
+    </plurals>
+    <string name="vset_end_unfit">%1$s tidak cocok di HP ini</string>
+    <plurals name="vset_end_unfit_line">
+        <item quantity="other">%1$d aplikasinya tidak bisa di-install di sini. Crew lain mungkin cocok.</item>
+    </plurals>
+    <string name="vset_end_closed">%1$s sudah cukup tester</string>
+    <string name="vset_end_closed_line">Ada aplikasi yang masuk lagi, jadi tempat ini ditutup.</string>
+    <string name="vset_end_crew">%1$s sudah selesai</string>
+    <string name="vset_end_crew_line">Testnya sudah selesai. Crew lain mungkin butuh kamu.</string>
+    <string name="vset_end_seat">Kamu sudah ada di %1$s</string>
+    <string name="vset_end_seat_line">Aplikasi kamu ada di crew ini, jadi tidak bisa jadi volunteer di sini.</string>
+    <string name="vset_end_phone">HP ini sudah ada di %1$s</string>
+    <string name="vset_end_phone_line">Akun lain di HP ini jadi volunteer di sana.</string>
+    <string name="vset_end_late">Sudah terlambat untuk %1$s</string>
+    <string name="vset_end_late_line">Ini sudah hari terakhirnya. Crew lain mungkin butuh kamu.</string>
+    <string name="vset_end_google_line">Google terlalu lama tidak menjawab. Ini tidak merugikan kamu.</string>
+    <string name="vset_end_gap_line">Kami tidak sempat mengeceknya. Ini tidak merugikan kamu.</string>
+    <string name="vset_end_gave">Kamu sudah melepas tempat ini</string>
+    <string name="vset_gone">Persiapan ini sudah berakhir</string>
+    <string name="vset_end_other">Tempat kamu di %1$s terbuka lagi</string>
+    <string name="vset_end_other_line">Tidak ada yang merugikan kamu. Crew lain mungkin butuh kamu.</string>
+    <string name="vset_start_again">Mulai lagi</string>
+    <string name="vset_other_crews">Lihat crew lain</string>
+    <string name="vset_uninstall">Uninstall aplikasi</string>
+    <string name="vset_cant_taken">Tempat ini baru saja diambil</string>
+    <string name="vset_cant_taken_line">Crew lain mungkin masih punya.</string>
+    <string name="vset_cant_limit">Crew kamu sudah cukup untuk sekarang</string>
+    <string name="vset_cant_limit_line">Kamu bisa gabung lagi setelah salah satu crew kamu selesai.</string>
+    <string name="vset_cant_not_started">%1$s belum mulai</string>
+    <string name="vset_cant_not_started_line">Volunteer bisa gabung setelah hari pertama dimulai.</string>
+    <string name="vset_cant_here">Kamu tidak bisa ambil tempat di %1$s</string>
+    <string name="vset_cant_here_line">Kamu sudah punya, atau pernah punya sebelumnya.</string>
+    <string name="vset_cant_setting_up">Satu persiapan dalam satu waktu</string>
+    <string name="vset_cant_setting_up_line">Selesaikan dulu yang sudah kamu mulai.</string>
+    <string name="vset_cant_setting_up_open">Buka</string>
+    <string name="vset_cant_phone_busy">Akun lain sedang memakai HP ini</string>
+    <string name="vset_cant_phone_busy_line">Akun itu sedang menyiapkan tempat. Coba lagi setelah selesai.</string>
+    <string name="vset_cant_wait">%1$s akan terbuka untuk kamu nanti</string>
+    <string name="vset_cant_wait_all">Kamu belum bisa mulai persiapan lain</string>
+    <string name="vset_card_chip">Persiapan, %1$d dari %2$d</string>
+    <string name="vset_card_continue">Lanjutkan</string>
+    <string name="vset_one_at_a_time">Satu persiapan dalam satu waktu. Selesaikan %1$s dulu.</string>
+    <string name="vset_opens_at">Terbuka untuk kamu %1$s</string>
+    <string name="vset_wait_all_note">Kamu bisa jadi volunteer lagi pada [b]%1$s[/b].</string>
+    <plurals name="vset_somebody">
+        <item quantity="other">%1$d orang sedang bersiap</item>
+    </plurals>
+    <string name="vset_not_tester_yet">Belum jadi tester</string>
+    <string name="vset_starts_tonight">Mulai hari ini</string>
+    <string name="vset_starts_tomorrow">Mulai besok</string>
+    <plurals name="vset_run_optional">
+        <item quantity="other">Buka %1$d aplikasi, dapat %2$s. Mulai besok, setiap hari dihitung.</item>
+    </plurals>
+</resources>

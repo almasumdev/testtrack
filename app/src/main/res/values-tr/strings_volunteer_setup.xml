@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Volunteering in a running crew: setting up a spot, and how a setup ends. -->
+<resources>
+    <string name="vset_a_night">her gün</string>
+    <string name="vset_up_to">En fazla %1$d</string>
+    <string name="vset_line_group">Testçi grubuna katıl.</string>
+    <plurals name="vset_line_within">
+        <item quantity="one">Uygulamayı 3 saat içinde yükle.</item>
+        <item quantity="other">%1$d uygulamanın hepsini 3 saat içinde yükle.</item>
+    </plurals>
+    <plurals name="vset_line_by">
+        <item quantity="one">Son saat: %2$s. Uygulamayı yükle.</item>
+        <item quantity="other">Son saat: %2$s. %1$d uygulamanın hepsini yükle.</item>
+    </plurals>
+    <string name="vset_every_tonight">Sonra bugünden başlayarak her gün hepsini aç.</string>
+    <string name="vset_every_tomorrow">Sonra yarından başlayarak her gün hepsini aç.</string>
+    <string name="vset_done_by">[b]Son saat %1$s:[/b] o zamana kadar bitirirsen bugün sayılır. Hepsini gece yarısından önce aç.</string>
+    <string name="vset_done_after">[b]%1$s sonrasında bitirirsen:[/b] bugün isteğe bağlı, yine de %2$s kazandırır.</string>
+    <string name="vset_tonight_pays">[b]Bugün isteğe bağlı[/b], yine de %1$s kazandırır.</string>
+    <string name="vset_from_tomorrow">Yarından itibaren her gün hepsini aç.</string>
+    <string name="vset_miss">Bir gün kaçırırsan ekipten çıkarsın.</string>
+    <string name="vset_miss_counts">Sayılan bir günü kaçırırsan ekipten çıkarsın.</string>
+    <string name="vset_miss_tomorrow">Yarından itibaren bir gün kaçırırsan ekipten çıkarsın.</string>
+    <string name="vset_start">Hazırlığa başla</string>
+    <string name="vset_first_tonight">İlk günün [b]bugün[/b]. Her uygulamayı gece yarısından önce aç.</string>
+    <string name="vset_meter">Yüklenen: [b]%1$d/%2$d[/b]</string>
+    <plurals name="vset_meter_reported">
+        <item quantity="one">Yüklenen: [b]%1$d/%2$d[/b], bildirilen: %3$d</item>
+        <item quantity="other">Yüklenen: [b]%1$d/%2$d[/b], bildirilen: %3$d</item>
+    </plurals>
+    <string name="vset_paused">Süre durdu</string>
+    <string name="vset_time_up">Süre doldu</string>
+    <plurals name="vset_to_go">
+        <item quantity="one">%1$d uygulama kaldı.</item>
+        <item quantity="other">%1$d uygulama kaldı.</item>
+    </plurals>
+    <string name="vset_finish_by">Son saat: %1$s. O zamana kadar bitirirsen bugün sayılır.</string>
+    <string name="vset_counts">Bugün sayılır.</string>
+    <string name="vset_optional">Bugün isteğe bağlı.</string>
+    <string name="vset_first_tomorrow">İlk günün yarın.</string>
+    <plurals name="vset_added">
+        <item quantity="one">%1$d uygulama eklendi.</item>
+        <item quantity="other">%1$d uygulama eklendi.</item>
+    </plurals>
+    <string name="vset_offline">Çevrimdışısın.</string>
+    <string name="vset_google_away">Google yanıt vermiyor. Süren bekliyor.</string>
+    <plurals name="vset_not_counted">
+        <item quantity="one">%1$d uygulama henüz sayılmadı.</item>
+        <item quantity="other">%1$d uygulama henüz sayılmadı.</item>
+    </plurals>
+    <string name="vset_seconds">Bu birkaç saniye sürer.</string>
+    <string name="vset_other_phone">Bunu başka bir telefonda başlattın.</string>
+    <string name="vset_continue_here">Bu telefonda devam et</string>
+    <string name="vset_group">Testçi grubu</string>
+    <string name="vset_group_join">Katıl</string>
+    <string name="vset_group_not_yet">Henüz değil</string>
+    <string name="vset_group_no_answer">Yanıt yok</string>
+    <string name="vset_row_not_play">Play\'den değil</string>
+    <string name="vset_row_wont">Yüklenmiyor mu?</string>
+    <string name="vset_row_new">Ekipte yeni</string>
+    <string name="vset_row_not_counted">Yüklü, henüz sayılmadı</string>
+    <string name="vset_row_report">Hâlâ sayılmadı mı? Bildir</string>
+    <string name="vset_give_back">Yeri bırak</string>
+    <string name="vset_dock_group">Testçi grubuna katıl</string>
+    <string name="vset_dock_install">%1$s uygulamasını yükle</string>
+    <string name="vset_dock_remove">%1$s uygulamasını kaldır</string>
+    <string name="vset_note">Geliştiriciye not (isteğe bağlı)</string>
+    <string name="vset_fourth">Bu 4. uygulama. Gönderirsen hazırlığın sona erer.</string>
+    <string name="vset_give_title">Yer bırakılsın mı?</string>
+    <string name="vset_give_line">Başka biri alabilir.</string>
+    <string name="vset_again_at">%1$s ekibini %2$s tekrar deneyebilirsin.</string>
+    <string name="vset_give_keep">Yerimde kal</string>
+    <string name="vset_give_yes">Bırak</string>
+    <string name="vset_in_title">Ekiptesin</string>
+    <string name="vset_in_line">Artık %1$s ekibinde gönüllüsün.</string>
+    <string name="vset_step_tonight">Bugün, gece yarısından önce</string>
+    <string name="vset_step_tonight_optional">Bugün, isteğe bağlı</string>
+    <string name="vset_step_from_tomorrow">Yarından itibaren</string>
+    <string name="vset_step_every_night">Her gün hepsini aç</string>
+    <plurals name="vset_step_open_all">
+        <item quantity="one">Uygulamayı aç</item>
+        <item quantity="other">%1$d uygulamanın hepsini aç</item>
+    </plurals>
+    <plurals name="vset_step_open_all_for">
+        <item quantity="one">Uygulamayı aç, %2$s kazan</item>
+        <item quantity="other">%1$d uygulamanın hepsini aç, %2$s kazan</item>
+    </plurals>
+    <string name="vset_step_finish">Tamamladığın her gün</string>
+    <string name="vset_step_pay">%1$s, toplamda en fazla %2$d</string>
+    <string name="vset_open_crew">%1$s ekibini aç</string>
+    <string name="vset_end_time">Süre doldu</string>
+    <string name="vset_end_open_again">Yer yeniden boş.</string>
+    <plurals name="vset_end_apps_count">
+        <item quantity="one">%1$d uygulaman hâlâ sayılıyor.</item>
+        <item quantity="other">%1$d uygulaman hâlâ sayılıyor.</item>
+    </plurals>
+    <string name="vset_end_unfit">%1$s ekibi bu telefona uymuyor</string>
+    <plurals name="vset_end_unfit_line">
+        <item quantity="one">%1$d uygulaması bu telefona yüklenmiyor. Başka bir ekip uyabilir.</item>
+        <item quantity="other">%1$d uygulaması bu telefona yüklenmiyor. Başka bir ekip uyabilir.</item>
+    </plurals>
+    <string name="vset_end_closed">%1$s ekibinde yeterince testçi var</string>
+    <string name="vset_end_closed_line">Bir uygulama geri döndü, bu yüzden bu yer kapandı.</string>
+    <string name="vset_end_crew">%1$s ekibi bitti</string>
+    <string name="vset_end_crew_line">Turu sona erdi. Başka bir ekibin sana ihtiyacı olabilir.</string>
+    <string name="vset_end_seat">Zaten %1$s ekibindesin</string>
+    <string name="vset_end_seat_line">Kendi uygulaman bu ekipte, bu yüzden burada gönüllü olamazsın.</string>
+    <string name="vset_end_phone">Bu telefon zaten %1$s ekibinde</string>
+    <string name="vset_end_phone_line">Bu telefondaki başka bir hesap orada gönüllü.</string>
+    <string name="vset_end_late">%1$s ekibi için geç kaldın</string>
+    <string name="vset_end_late_line">Ekip son gününde. Başka bir ekibin sana ihtiyacı olabilir.</string>
+    <string name="vset_end_google_line">Google çok uzun süre yanıt vermedi. Bu sana eksi yazılmaz.</string>
+    <string name="vset_end_gap_line">Zamanında kontrol edemedik. Bu sana eksi yazılmaz.</string>
+    <string name="vset_end_gave">Yeri bıraktın</string>
+    <string name="vset_gone">Bu hazırlık sona erdi</string>
+    <string name="vset_end_other">%1$s ekibindeki yerin yeniden açıldı</string>
+    <string name="vset_end_other_line">Sana hiçbir eksi yazılmaz. Başka bir ekibin sana ihtiyacı olabilir.</string>
+    <string name="vset_start_again">Yeniden başla</string>
+    <string name="vset_other_crews">Diğer ekiplere bak</string>
+    <string name="vset_uninstall">Uygulamaları kaldır</string>
+    <string name="vset_cant_taken">Bu yer az önce alındı</string>
+    <string name="vset_cant_taken_line">Başka bir ekipte yer olabilir.</string>
+    <string name="vset_cant_limit">Şimdilik bu kadar ekip yeter</string>
+    <string name="vset_cant_limit_line">Ekiplerinden biri bitince yenisine katılabilirsin.</string>
+    <string name="vset_cant_not_started">%1$s ekibi henüz başlamadı</string>
+    <string name="vset_cant_not_started_line">Gönüllüler ilk gün başladıktan sonra katılır.</string>
+    <string name="vset_cant_here">%1$s ekibinde yer alamazsın</string>
+    <string name="vset_cant_here_line">Zaten bir yerin var ya da daha önce oldu.</string>
+    <string name="vset_cant_setting_up">Aynı anda tek hazırlık</string>
+    <string name="vset_cant_setting_up_line">Önce başlattığını bitir.</string>
+    <string name="vset_cant_setting_up_open">Onu aç</string>
+    <string name="vset_cant_phone_busy">Bu telefonu başka bir hesap kullanıyor</string>
+    <string name="vset_cant_phone_busy_line">O hesap bir yer için hazırlık yapıyor. Bitince tekrar dene.</string>
+    <string name="vset_cant_wait">%1$s ekibi sana daha sonra açılacak</string>
+    <string name="vset_cant_wait_all">Henüz yeni bir hazırlık başlatamazsın</string>
+    <string name="vset_card_chip">Hazırlık: %1$d/%2$d</string>
+    <string name="vset_card_continue">Devam et</string>
+    <string name="vset_one_at_a_time">Aynı anda tek hazırlık. Önce %1$s ekibindekini bitir.</string>
+    <string name="vset_opens_at">Sana açılacağı zaman: %1$s</string>
+    <string name="vset_wait_all_note">Tekrar gönüllü olabileceğin gün: [b]%1$s[/b].</string>
+    <plurals name="vset_somebody">
+        <item quantity="one">Bir kişi hazırlanıyor</item>
+        <item quantity="other">%1$d kişi hazırlanıyor</item>
+    </plurals>
+    <string name="vset_not_tester_yet">Henüz testçi değil</string>
+    <string name="vset_starts_tonight">Bugün başlıyor</string>
+    <string name="vset_starts_tomorrow">Yarın başlıyor</string>
+    <plurals name="vset_run_optional">
+        <item quantity="one">Uygulamayı aç, %2$s kazan. Yarından itibaren her gün sayılır.</item>
+        <item quantity="other">%1$d uygulamanın hepsini aç, %2$s kazan. Yarından itibaren her gün sayılır.</item>
+    </plurals>
+</resources>

@@ -309,4 +309,17 @@
     <!-- ===== Why a volunteer spot ended: a short line on the card. ===== -->
     <string name="srv_volunteer_end_app_back">একটা অ্যাপ run-এ ফিরে এসেছে।</string>
     <string name="srv_volunteer_end_missed_night">%1$d নম্বর রাত মিস হয়েছে।</string>
+
+    <string name="srv_volunteer_update_required">volunteer হতে TestTrack আপডেট করুন।</string>
+    <string name="srv_volunteer_setup_elsewhere">একবারে একটা সেটআপ। আগে %1$s-এরটা শেষ করুন।</string>
+    <string name="srv_volunteer_setup_elsewhere_unnamed">একবারে একটা সেটআপ। আগে অন্যটা শেষ করুন।</string>
+    <string name="srv_volunteer_setup_here">এই crew-তে আপনার একটা জায়গার সেটআপ আগে থেকেই চলছে।</string>
+    <string name="srv_volunteer_setup_phone">এই ফোনের অন্য একটা অ্যাকাউন্টে একটা জায়গার সেটআপ চলছে।</string>
+    <string name="srv_volunteer_setup_wait">এই crew-তে এখনই আবার চেষ্টা করতে পারবেন না।</string>
+    <string name="srv_volunteer_setup_wait_all">আপনি এখনই আরেকটা সেটআপ শুরু করতে পারবেন না।</string>
+    <string name="srv_volunteer_setup_not_found">এমন কোনো সেটআপ নেই।</string>
+    <string name="srv_volunteer_setup_other_phone">আপনার সেটআপ অন্য ফোনে আছে। চালিয়ে যেতে এখানে শুরু করুন।</string>
+    <string name="srv_volunteer_setup_app_gone">ওই অ্যাপটা আর এই crew-তে নেই।</string>
+    <string name="srv_volunteer_setup_counted">ওই অ্যাপটা আগেই কাউন্ট হয়েছে।</string>
+    <string name="srv_volunteer_setup_pick_reason">কী সমস্যা হয়েছে বেছে নিন।</string>
 </resources>

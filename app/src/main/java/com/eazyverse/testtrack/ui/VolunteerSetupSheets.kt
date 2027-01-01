@@ -12,9 +12,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -59,7 +61,8 @@ internal fun SetupReportSheet(
     val other = reason == "other"
     val ready = reason != null && (!other || note.trim().length >= INSTALL_NOTE_MIN)
     PickerSheet(title = tr(R.string.apps_report_title, appName), onDismiss = onDismiss, skipHalf = true, headerGap = 6.dp) { close ->
-        Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
+        // Ten reasons and a note: they scroll where they must, and Send stays in reach.
+        Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState())) {
             Column(Modifier.selectableGroup()) {
                 installReasons.forEach { (code, words) -> ChoiceRow(words, code == reason) { reason = code } }
             }
@@ -79,11 +82,12 @@ internal fun SetupReportSheet(
                 Spacer(Modifier.height(10.dp))
                 SetupWarn(tr(R.string.vset_fourth))
             }
-            Spacer(Modifier.height(14.dp))
-            Primary(tr(R.string.apps_report_send), busy = busy, enabled = ready) {
-                reason?.let { onSend(it, note.trim()) { close {} } }
-            }
         }
+        Spacer(Modifier.height(14.dp))
+        Primary(tr(R.string.apps_report_send), busy = busy, enabled = ready) {
+            reason?.let { onSend(it, note.trim()) { close {} } }
+        }
+        Spacer(Modifier.height(20.dp))
     }
 }
 

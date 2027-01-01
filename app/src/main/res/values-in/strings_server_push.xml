@@ -370,4 +370,29 @@
     <string name="srv_push_staff_signin_title">Akun Google anggota tim TestTrack diganti</string>
     <string name="srv_push_staff_signin_body">%1$s mengganti akun Google untuk login.</string>
     <string name="srv_push_staff_signin_undone_body">%1$s kembali ke akun Google lamanya.</string>
+    <plurals name="srv_push_setup_app_added_title">
+        <item quantity="other">%1$d aplikasi ditambahkan ke %2$s</item>
+    </plurals>
+    <string name="srv_push_setup_app_added_body">Install %1$s untuk menyelesaikan.</string>
+    <string name="srv_push_setup_apps_added_body">Install aplikasinya untuk menyelesaikan.</string>
+    <string name="srv_push_setup_hour_left_title">Sisa 1 jam di %1$s</string>
+    <plurals name="srv_push_setup_hour_left_body">
+        <item quantity="other">%1$d aplikasi lagi.</item>
+    </plurals>
+    <string name="srv_push_setup_finish_body">Buka TestTrack untuk menyelesaikan persiapan.</string>
+    <string name="srv_push_setup_in_title">Kamu sudah masuk %1$s</string>
+    <plurals name="srv_push_setup_in_tonight_body">
+        <item quantity="other">Buka %1$d aplikasi sebelum tengah malam.</item>
+    </plurals>
+    <string name="srv_push_setup_in_optional_body">Hari ini opsional. Mulai besok, setiap hari dihitung.</string>
+    <string name="srv_push_setup_in_tomorrow_body">Buka semuanya setiap hari, mulai besok.</string>
+    <string name="srv_push_setup_expired_title">Waktu habis di %1$s</string>
+    <string name="srv_push_setup_expired_body">Tempatnya terbuka lagi.</string>
+    <string name="srv_push_setup_expired_wait_body">Buka TestTrack untuk cek kapan bisa coba lagi.</string>
+    <string name="srv_push_setup_closed_body">Ada aplikasi yang masuk lagi ke test.</string>
+    <string name="srv_push_setup_ended_title">%1$s sudah selesai</string>
+    <string name="srv_push_setup_ended_body">Testnya sudah selesai.</string>
+    <string name="srv_push_setup_over_title">Persiapan kamu di %1$s berakhir</string>
+    <string name="srv_push_setup_google_body">Google terlalu lama tidak menjawab. Ini tidak merugikan kamu.</string>
+    <string name="srv_push_setup_gap_body">Kami tidak sempat mengeceknya. Ini tidak merugikan kamu.</string>
 </resources>
