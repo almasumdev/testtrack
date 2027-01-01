@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Title of the page, and of the row that opens it. -->
+    <string name="howto_title">Cómo usar</string>
+    <!-- The line under that row. -->
+    <string name="howto_row_line">Pasos y videos cortos</string>
+    <!-- Button that opens the video on YouTube. -->
+    <string name="howto_watch">Ver</string>
+    <!-- Over the Watch button while the phone has no connection. -->
+    <string name="howto_offline">Estás sin conexión</string>
+
+    <!-- Headings over the topics. -->
+    <string name="howto_group_crew">Tu primer equipo</string>
+    <string name="howto_group_tix">Ganar tix</string>
+    <string name="howto_group_feedback">Comentarios sobre tu app</string>
+    <string name="howto_group_problem">Solucionar un problema</string>
+
+    <!-- The topics. Each is a row in the list and the title of its page. -->
+    <string name="howto_add_app">Agregar tu app</string>
+    <string name="howto_take_seat">Ocupar un lugar en un equipo</string>
+    <string name="howto_nightly">Abrir las apps cada noche</string>
+    <string name="howto_crew_ends">Cuando termina un equipo</string>
+    <string name="howto_tix">Cómo funcionan los tix</string>
+    <string name="howto_review">Reseñar una app</string>
+    <string name="howto_volunteer">Ser voluntario en un equipo</string>
+    <string name="howto_check">Revisar una reseña</string>
+    <string name="howto_not_on_play">Una app no abre en Play</string>
+    <string name="howto_not_verified">Mi app no está verificada</string>
+    <string name="howto_not_counted">Una app que abrí no contó</string>
+    <string name="howto_missed">Fallé una noche</string>
+
+    <!-- Steps several topics share. -->
+    <!-- %1$s is the name of a button. -->
+    <string name="howto_step_tap">Toca [b]%1$s[/b].</string>
+    <!-- %1$s is the You tab, %2$s a row on it. -->
+    <string name="howto_step_you_row">En la pestaña [b]%1$s[/b], toca [b]%2$s[/b].</string>
+    <!-- "plus" is the round + button in the middle of the bottom bar. %1$s is a button in the menu it opens. -->
+    <string name="howto_step_plus">Toca el botón + y luego [b]%1$s[/b].</string>
+    <!-- %1$s is a tab at the bottom, %2$s a tab at the top of its page. -->
+    <string name="howto_step_open_tab">Abre [b]%1$s[/b] y luego la pestaña [b]%2$s[/b].</string>
+    <string name="howto_step_open_then">Abre [b]%1$s[/b] y luego [b]%2$s[/b].</string>
+    <string name="howto_step_allow">Permite el acceso a datos de uso y compartir pantalla.</string>
+    <string name="howto_step_midnight">Termina antes de medianoche, en tu hora.</string>
+    <string name="howto_step_install">Instálala desde Google Play.</string>
+
+    <!-- Join the testers group. -->
+    <string name="howto_group_account">Revisa que Google muestre la misma cuenta que usas en TestTrack.</string>
+    <!-- "Join group" is the button on Google\'s group page. -->
+    <string name="howto_group_join">Toca [b]Unirse al grupo[/b].</string>
+    <string name="howto_group_back">Vuelve a TestTrack. Se revisa solo.</string>
+    <!-- "posts" are the messages of a Google group. -->
+    <string name="howto_group_posts">Puede que Google diga que no puedes ver las publicaciones. Es normal.</string>
+
+    <!-- Add your app. "Closed testing", "Testers" and "Google Groups" are names in Play Console: use the
+         names Play Console shows in your language. -->
+    <!-- %1$s is the choice on the Add an app page, "Closed testing". -->
+    <string name="howto_add_choose">Elige [b]%1$s[/b].</string>
+    <string name="howto_add_copy">Copia la dirección del grupo de testers.</string>
+    <string name="howto_add_testers">En Play Console, abre la pestaña [b]Verificadores[/b] de tu segmento de prueba cerrada.</string>
+    <string name="howto_add_paste">Elige [b]Grupos de Google[/b], pega la dirección y guarda.</string>
+    <string name="howto_add_rollout">Publica una versión.</string>
+    <string name="howto_add_back">De vuelta en TestTrack, elige tu app y toca [b]%1$s[/b].</string>
+
+    <!-- Take a seat in a crew. -->
+    <string name="howto_seat_pick">Toca [b]%1$s[/b] y elige tu app.</string>
+    <string name="howto_seat_login">Si tu app pide iniciar sesión, agrega una cuenta de prueba. Nunca uses la tuya.</string>
+    <!-- Two boxes to tick on the Take a seat page: available in all countries, not limited to some devices. -->
+    <string name="howto_seat_boxes">Marca las dos casillas. Tu prueba no puede tener límites de países ni de dispositivos.</string>
+    <!-- %2$s is an amount such as "100 tix". -->
+    <string name="howto_seat_take">Toca [b]%1$s[/b]. Cuesta %2$s.</string>
+    <!-- "fills" is when other apps take the seats still free. -->
+    <string name="howto_seat_install">Instala las otras apps mientras el equipo se llena.</string>
+    <string name="howto_seat_starts">La ronda empieza a medianoche, en tu hora, cuando se ocupen todos los lugares.</string>
+
+    <!-- Open the apps every night. -->
+    <string name="howto_night_install">Instala desde Google Play todas las apps de tu equipo.</string>
+    <string name="howto_night_leave">Deja cada app abierta hasta que se cumpla su tiempo.</string>
+    <!-- %1$d is a night of the run, such as 7. -->
+    <string name="howto_night_feedback">Envía comentarios privados en Play de cada app a más tardar la noche %1$d.</string>
+
+    <!-- When a crew ends. -->
+    <!-- %1$s is the button "Claim 100 tix". -->
+    <string name="howto_ends_claim">¿Abriste todas las apps cada noche? Toca [b]%1$s[/b].</string>
+    <!-- "production access" is Google\'s permission to publish an app. -->
+    <string name="howto_ends_apply">En Play Console, solicita el acceso a producción.</string>
+    <string name="howto_ends_honest">Responde con sinceridad las preguntas de Google.</string>
+    <!-- "either way" is whether Google said yes or no. -->
+    <string name="howto_ends_tell">Cuando Google responda, cuéntanos la respuesta en [b]%1$s[/b]. Recibes 10 tix, sea un sí o un no.</string>
+
+    <!-- Crew chat. -->
+    <string name="howto_chat_open">Abre [b]%1$s[/b] y luego tu equipo.</string>
+    <string name="howto_chat_mention">Escribe @ para mencionar a un miembro o una app.</string>
+    <string name="howto_chat_hold">Mantén presionado un mensaje para responder, copiar o reportar.</string>
+
+    <!-- How tix work. -->
+    <string name="howto_tix_start">Una cuenta nueva empieza con algunos tix.</string>
+    <!-- %1$s is the Circle tab. -->
+    <string name="howto_tix_earn">Gana más: reseña apps en [b]%1$s[/b], sé voluntario o invita a un desarrollador.</string>
+    <string name="howto_tix_spend">Úsalos para ocupar un lugar en un equipo o pedir comentarios.</string>
+    <!-- %1$s is an amount such as "100 tix". -->
+    <string name="howto_tix_back">Abre todas las apps cada noche y recuperas los %1$s del lugar.</string>
+
+    <!-- Review an app. -->
+    <string name="howto_review_pick">Abre [b]%1$s[/b] y elige una app.</string>
+    <!-- The box says "I agree to the rules and this request." %1$s is the button "Start review". -->
+    <string name="howto_review_start">Lee las reglas, marca la casilla y toca [b]%1$s[/b].</string>
+    <string name="howto_review_use">Úsala durante el tiempo indicado.</string>
+    <string name="howto_review_leave">Deja tus comentarios en Google Play.</string>
+    <string name="howto_review_send">Envía la captura.</string>
+    <!-- "No answer" from the app\'s developer. -->
+    <string name="howto_review_wait">¿Sin respuesta? La reseña se acepta automáticamente después de un día. Deja la app instalada hasta entonces.</string>
+
+    <!-- Volunteer in a crew. -->
+    <string name="howto_vol_pick">Toca [b]%1$s[/b] en un equipo en marcha.</string>
+    <!-- "in" is a member of the crew. -->
+    <string name="howto_vol_install">Instala todas las apps en menos de 3 horas. Así quedas dentro.</string>
+    <string name="howto_vol_nightly">Ábrelas todas cada noche, antes de medianoche.</string>
+    <!-- %1$s is an amount such as "20 tix". A full night is one with every app opened. -->
+    <string name="howto_vol_pays">[b]%1$s[/b] por cada noche completa.</string>
+    <!-- "left" is time left before midnight. -->
+    <string name="howto_vol_late">¿Entraste cuando faltaban menos de 6 horas? [b]Esta noche es opcional[/b] y aun así paga.</string>
+
+    <!-- Invite a developer. -->
+    <string name="howto_invite_send">Envía el enlace a un desarrollador que sea nuevo en TestTrack.</string>
+    <string name="howto_invite_pays">Esa persona entra a su primer equipo en un plazo de 60 días. Cuando ese equipo termina con su app dentro, los dos reciben [b]100 tix[/b].</string>
+
+    <!-- Ask for feedback. -->
+    <string name="howto_ask_app">Elige tu app.</string>
+    <string name="howto_ask_count">Elige cuántas reseñas quieres.</string>
+    <!-- The three kinds of feedback. -->
+    <string name="howto_ask_level">Elige [b]%1$s[/b], [b]%2$s[/b] o [b]%3$s[/b].</string>
+    <string name="howto_ask_pay">Elige cuánto paga cada reseña.</string>
+    <!-- %1$s is the button "Ask for feedback". -->
+    <string name="howto_ask_post">Revisa el total y toca [b]%1$s[/b].</string>
+    <!-- "open reviews" are the ones nobody has done yet. -->
+    <string name="howto_ask_back">Pagas ahora. Si cierras antes, vuelven los tix de las reseñas que nadie hizo.</string>
+
+    <!-- Check a review. -->
+    <string name="howto_check_open">Abre la reseña.</string>
+    <string name="howto_check_find">Mira la captura y busca los comentarios en Google Play.</string>
+    <!-- %1$s is the button "Accept". -->
+    <string name="howto_check_accept">Toca [b]%1$s[/b] para pagar al tester.</string>
+    <!-- %1$s is the button "Ask for a new one", which asks for a new screenshot. -->
+    <string name="howto_check_again">¿No los encuentras? Toca [b]%1$s[/b].</string>
+    <!-- %1$s is the button "Refuse". -->
+    <string name="howto_check_refuse">¿Reseña equivocada? Toca [b]%1$s[/b] y explica por qué.</string>
+    <string name="howto_check_nothing">Si no haces nada, se acepta automáticamente después de un día.</string>
+    <!-- %1$s is a length of time such as "24 hours". -->
+    <string name="howto_check_answer">Si rechazas la reseña, el tester puede responder una vez en un plazo de %1$s. Después decide TestTrack.</string>
+
+    <!-- An app won\'t open on Play. -->
+    <string name="howto_play_account">Usa la misma cuenta de Google en el grupo y en Google Play.</string>
+    <string name="howto_play_wait">¿Te acabas de unir? Espera unas horas e intenta de nuevo.</string>
+    <string name="howto_play_report">¿Sigue sin funcionar? Abre la app en tu equipo y toca [b]%1$s[/b].</string>
+
+    <!-- My app is not verified. The bold words are names in Play Console. -->
+    <string name="howto_verify_open">En Play Console, abre [b]Pruebas cerradas[/b], luego tu segmento y después [b]Verificadores[/b].</string>
+    <string name="howto_verify_paste">Elige [b]Grupos de Google[/b], pega la dirección de nuestro grupo y guarda.</string>
+    <string name="howto_verify_rollout">Publica una versión en ese segmento.</string>
+    <!-- %1$s is the button "Verify now". -->
+    <string name="howto_verify_now">En TestTrack, abre tu app y toca [b]%1$s[/b].</string>
+    <string name="howto_verify_slow">Play puede tardar unas horas en mostrar una versión nueva.</string>
+
+    <!-- An app I opened didn\'t count. -->
+    <string name="howto_count_keep">Deja cada app abierta hasta que se cumpla su tiempo.</string>
+
+    <!-- I missed a night. -->
+    <!-- %1$s is a number of apps such as "3 apps". -->
+    <string name="howto_missed_what">Fallas una noche cuando quedan %1$s o más sin abrir.</string>
+    <!-- "One" is one missed night, %1$d is how many in a row, such as 2. -->
+    <string name="howto_missed_out">Una noche fallada es una advertencia. Si fallas %1$d seguidas, tu app sale del equipo.</string>
+    <!-- %1$s is the button "Ask to get it back". -->
+    <string name="howto_missed_ask">Para volver, abre tu equipo y toca [b]%1$s[/b].</string>
+    <string name="howto_missed_say">Cuenta lo que pasó. TestTrack suele responder en menos de un día.</string>
+</resources>

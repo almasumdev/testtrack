@@ -106,7 +106,7 @@
     <string name="howto_tix_earn">Earn more: review apps in [b]%1$s[/b], volunteer, or invite a developer.</string>
     <string name="howto_tix_spend">Spend them on a crew seat or on feedback.</string>
     <!-- %1$s is an amount such as "100 tix". -->
-    <string name="howto_tix_back">Open every app every night and the seat\'s %1$s come back.</string>
+    <string name="howto_tix_back">Open every app every night and you get back the %1$s your seat cost.</string>
 
     <!-- Review an app. -->
     <string name="howto_review_pick">Open [b]%1$s[/b] and pick an app.</string>
@@ -116,7 +116,7 @@
     <string name="howto_review_leave">Leave your feedback on Google Play.</string>
     <string name="howto_review_send">Send the screenshot.</string>
     <!-- "No answer" from the app\'s developer. -->
-    <string name="howto_review_wait">No answer? It\'s accepted after a day. Keep the app installed until then.</string>
+    <string name="howto_review_wait">No answer? Your review is accepted after a day. Keep the app installed until then.</string>
 
     <!-- Volunteer in a crew. -->
     <string name="howto_vol_pick">Tap [b]%1$s[/b] on a running crew.</string>
@@ -126,11 +126,11 @@
     <!-- %1$s is an amount such as "20 tix". A full night is one with every app opened. -->
     <string name="howto_vol_pays">[b]%1$s[/b] for each full night.</string>
     <!-- "left" is time left before midnight. -->
-    <string name="howto_vol_late">Joined with under 6 hours left? [b]Tonight is optional[/b] and still pays.</string>
+    <string name="howto_vol_late">Joined with under 6 hours left? [b]Tonight is optional[/b]. Open them all and it still pays.</string>
 
     <!-- Invite a developer. -->
-    <string name="howto_invite_send">Send it to a developer who\'s new to TestTrack.</string>
-    <string name="howto_invite_pays">They join a first crew within 60 days. When it finishes with their app in it, you both get [b]100 tix[/b].</string>
+    <string name="howto_invite_send">Send the link to a developer who\'s new to TestTrack.</string>
+    <string name="howto_invite_pays">They need to join their first crew within 60 days. When that crew finishes with their app still in it, you both get [b]100 tix[/b].</string>
 
     <!-- Ask for feedback. -->
     <string name="howto_ask_app">Pick your app.</string>
@@ -149,10 +149,10 @@
     <!-- %1$s is the button "Accept". -->
     <string name="howto_check_accept">Tap [b]%1$s[/b] to pay the tester.</string>
     <!-- %1$s is the button "Ask for a new one", which asks for a new screenshot. -->
-    <string name="howto_check_again">Can\'t find it? Tap [b]%1$s[/b].</string>
+    <string name="howto_check_again">Can\'t find the feedback? Tap [b]%1$s[/b].</string>
     <!-- %1$s is the button "Refuse". -->
     <string name="howto_check_refuse">Wrong review? Tap [b]%1$s[/b] and say why.</string>
-    <string name="howto_check_nothing">Do nothing and it\'s accepted after a day.</string>
+    <string name="howto_check_nothing">Do nothing and the review is accepted after a day.</string>
     <!-- %1$s is a length of time such as "24 hours". -->
     <string name="howto_check_answer">If you refuse, the tester can answer once within %1$s. Then the TestTrack team decides.</string>
 
@@ -174,9 +174,9 @@
 
     <!-- I missed a night. -->
     <!-- %1$s is a number of apps such as "3 apps". -->
-    <string name="howto_missed_what">A missed night means %1$s or more were not opened.</string>
+    <string name="howto_missed_what">You miss a night when %1$s or more are left unopened.</string>
     <!-- "One" is one missed night, %1$d is how many in a row, such as 2. -->
-    <string name="howto_missed_out">One is a warning. Miss %1$d in a row and your app leaves the crew.</string>
+    <string name="howto_missed_out">One missed night is a warning. Miss %1$d in a row and your app leaves the crew.</string>
     <!-- %1$s is the button "Ask to get it back". -->
     <string name="howto_missed_ask">To come back, open your crew and tap [b]%1$s[/b].</string>
     <string name="howto_missed_say">Say what happened. The team usually answers within a day.</string>
