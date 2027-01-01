@@ -187,6 +187,7 @@
         <item quantity="other">점검 중 표시는 크루마다 %1$d일까지만 할 수 있는데, 이미 다 썼어요.</item>
     </plurals>
     <string name="srv_crew_feedback_needed">먼저 Play에서 %1$s 앱에 비공개 의견을 보내 주세요. %2$d일째부터는 의견을 보내야 앱을 연 것이 인정돼요.</string>
+    <string name="srv_crew_no_box_refused">이 앱에서는 저희 팀이 두 번 인정하지 않았어요. Google Play에 의견을 보내 주세요.</string>
     <string name="srv_crew_finished_apps_stay">이미 끝난 %1$s의 앱은 바꿀 수 없어요.</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="other">앱을 %1$d초 이상 열어 두어야 인정돼요.</item>

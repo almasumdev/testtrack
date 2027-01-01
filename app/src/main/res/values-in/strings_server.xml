@@ -198,6 +198,7 @@
     </plurals>
     <!-- %2$d is the number of a night of the run. -->
     <string name="srv_crew_feedback_needed">Kirim dulu feedback pribadi di Play untuk %1$s. Mulai hari ke-%2$d kamu dengan aplikasi itu, test kamu baru dihitung setelah feedback terkirim.</string>
+    <string name="srv_crew_no_box_refused">Tim sudah dua kali menolaknya untuk aplikasi ini. Kirim feedback kamu di Google Play.</string>
     <string name="srv_crew_finished_apps_stay">%1$s sudah selesai, jadi daftar aplikasinya tetap seperti saat selesai.</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="other">Tetap di aplikasi selama %1$d detik supaya dihitung.</item>

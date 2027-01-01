@@ -198,6 +198,7 @@
     </plurals>
     <!-- %2$d is the number of a night of the run. -->
     <string name="srv_crew_feedback_needed">先にPlayで%1$sの非公開フィードバックを送ってください。%2$d日目以降は、送ったあとの起動だけがカウントされます。</string>
+    <string name="srv_crew_no_box_refused">このアプリでは、運営が2回認めませんでした。Google Playでフィードバックを送ってください。</string>
     <string name="srv_crew_finished_apps_stay">%1$sは終了したため、アプリの状態は変更できません。</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="other">カウントするには、アプリを%1$d秒以上開いてください。</item>

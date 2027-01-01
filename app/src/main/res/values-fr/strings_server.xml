@@ -208,6 +208,7 @@
         <item quantity="other">Une app peut être en panne %1$d soirs par session : c\'est déjà fait pour la vôtre.</item>
     </plurals>
     <string name="srv_crew_feedback_needed">Envoyez d\'abord votre retour privé sur Play pour %1$s. À partir de votre soir %2$d avec elle, ses ouvertures ne comptent qu\'ensuite.</string>
+    <string name="srv_crew_no_box_refused">L\'équipe TestTrack l\'a déjà refusé deux fois pour cette app. Envoyez votre retour sur Google Play.</string>
     <string name="srv_crew_finished_apps_stay">%1$s a terminé : ses apps restent en l\'état.</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="one">Restez dans l\'app %1$d seconde pour que ça compte.</item>

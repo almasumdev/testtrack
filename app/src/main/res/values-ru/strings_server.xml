@@ -218,6 +218,7 @@
         <item quantity="other">За круг отметить, что приложение не работает, можно %1$d раз, и лимит уже исчерпан.</item>
     </plurals>
     <string name="srv_crew_feedback_needed">%1$s: сначала отправьте личный отзыв в Play. Начиная с вашего дня %2$d с этим приложением, открытия засчитываются только после отзыва.</string>
+    <string name="srv_crew_no_box_refused">Поддержка TestTrack уже дважды отклонила это для этого приложения. Отправьте отзыв в Google Play.</string>
     <string name="srv_crew_finished_apps_stay">%1$s: команда закончила, приложения остаются как есть.</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="one">Чтобы засчиталось, пробудьте в приложении %1$d секунду.</item>

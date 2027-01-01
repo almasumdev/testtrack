@@ -198,6 +198,7 @@
         <item quantity="other">প্রতি run-এ একটা অ্যাপ সর্বোচ্চ %1$d রাত ডাউন থাকতে পারে, আপনারটার তা হয়ে গেছে।</item>
     </plurals>
     <string name="srv_crew_feedback_needed">আগে Play-তে %1$s-এর প্রাইভেট ফিডব্যাক পাঠান। এই অ্যাপে আপনার %2$d নম্বর রাত থেকে ফিডব্যাক না পাঠালে খুললেও কাউন্ট হয় না।</string>
+    <string name="srv_crew_no_box_refused">এই অ্যাপের জন্য টিম এটা দুবার ফিরিয়ে দিয়েছে। Google Play-তে আপনার ফিডব্যাক পাঠান।</string>
     <string name="srv_crew_finished_apps_stay">%1$s শেষ, তাই অ্যাপগুলো যেমন ছিল তেমনই থাকবে।</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="one">কাউন্ট হতে অ্যাপে %1$d সেকেন্ড থাকুন।</item>

@@ -208,6 +208,7 @@
         <item quantity="other">Um app pode ficar fora do ar %1$d dias por rodada, e o seu já ficou.</item>
     </plurals>
     <string name="srv_crew_feedback_needed">Primeiro envie seu feedback privado no Play sobre %1$s. A partir do seu dia %2$d com o app, as aberturas só contam depois disso.</string>
+    <string name="srv_crew_no_box_refused">A moderação já recusou isso duas vezes neste app. Envie seu feedback no Google Play.</string>
     <string name="srv_crew_finished_apps_stay">A %1$s terminou, então os apps ficam como terminaram.</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="one">Fique no app por %1$d segundo para contar.</item>

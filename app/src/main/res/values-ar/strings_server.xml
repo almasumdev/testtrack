@@ -248,6 +248,7 @@
     </plurals>
     <!-- %2$d is the number of a night of the run. -->
     <string name="srv_crew_feedback_needed">أرسل ملاحظاتك الخاصة عن %1$s على Google Play أولًا. ابتداءً من يومك %2$d معه، لا يُحتسب فتحه إلا بعد إرسالها.</string>
+    <string name="srv_crew_no_box_refused">رفض فريق TestTrack ذلك مرتين لهذا التطبيق. أرسل ملاحظاتك على Google Play.</string>
     <string name="srv_crew_finished_apps_stay">انتهت %1$s، فتبقى تطبيقاتها كما كانت عند انتهائها.</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="zero">ابقَ في التطبيق %1$d ثانية حتى يُحتسب.</item>

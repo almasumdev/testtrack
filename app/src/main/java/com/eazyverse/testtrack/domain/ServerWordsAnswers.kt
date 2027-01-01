@@ -151,6 +151,7 @@ internal val serverAnswerLines: Map<String, ServerLine> =
         "crew.update_first" to counted(R.plurals.srv_crew_update_first, "hours", txt("app"), num("hours")),
         "crew.down_limit" to counted(R.plurals.srv_crew_down_limit, "nights", num("nights")),
         "crew.feedback_needed" to line(R.string.srv_crew_feedback_needed, txt("app"), num("night")),
+        "crew.no_box_refused" to line(R.string.srv_crew_no_box_refused),
         "crew.finished_apps_stay" to line(R.string.srv_crew_finished_apps_stay, txt("crew")),
         "crew.stay_seconds" to counted(R.plurals.srv_crew_stay_seconds, "seconds", num("seconds")),
         "feed.bad_page_marker" to line(R.string.srv_feed_bad_page_marker),

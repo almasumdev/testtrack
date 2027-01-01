@@ -96,9 +96,10 @@ internal interface FeedbackServer {
  * The private feedback pictures being sent. Leaving a crew's page never stops one, and the Run tab
  * and a crew's page both see the same ones. Each is written down with a copy of its picture
  * ([FeedbackStore]), so one still unsent when the process dies goes again at the next start
- * ([resume]). One the server refused waits for Retry instead, for a week. A sent one stays until the
- * crews read that the seat has its feedback ([clearSent]), or a day passes. Each belongs to the
- * account that took it and goes with it ([clear] at sign out).
+ * ([resume]). One the server refused waits for Retry instead, for a week, except a "no box" picture
+ * the team will no longer take, which goes at once and says why. A sent one stays until the crews
+ * read that the seat has its feedback ([clearSent]), or a day passes. Each belongs to the account
+ * that took it and goes with it ([clear] at sign out).
  */
 object CrewFeedbackUploads {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -110,6 +111,9 @@ object CrewFeedbackUploads {
 
     private const val SENT_KEPT_MS = 24 * 60 * 60 * 1000L
     private const val FAILED_KEPT_MS = 7 * 24 * 60 * 60 * 1000L
+
+    /** The server's reason once the team has refused "no box" twice for an app. */
+    private const val NO_BOX_REFUSED = "no_box_refused"
 
     private val uploads = mutableStateMapOf<String, FeedbackUpload>()
 
@@ -387,6 +391,15 @@ object CrewFeedbackUploads {
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
+            // Retry could only say "no box" again, and while the entry stays the app takes no other
+            // picture. So it goes, the app asks for ordinary feedback, and the server says why.
+            if (e is ApiError && e.details["reason"] == NO_BOX_REFUSED) {
+                if (drop(seatId, id)) {
+                    discard(up.uri)
+                    Snacks.error(e.message)
+                }
+                return
+            }
             // No answer, or the server's own trouble: sent again by itself. A refusal is not.
             val offline = e !is ApiError || e.status == 0 || e.status >= 500
             val now = System.currentTimeMillis()

@@ -206,6 +206,7 @@
         <item quantity="other">Una app puede estar caída %1$d noches por ronda, y la tuya ya las usó.</item>
     </plurals>
     <string name="srv_crew_feedback_needed">Primero envía tus comentarios privados en Play sobre %1$s. Desde tu noche %2$d con ella, las aperturas solo cuentan después de eso.</string>
+    <string name="srv_crew_no_box_refused">TestTrack ya lo rechazó dos veces para esta app. Envía tus comentarios en Google Play.</string>
     <string name="srv_crew_finished_apps_stay">%1$s ya terminó, así que sus apps quedan como terminaron.</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="one">Quédate en la app %1$d segundo para que cuente.</item>

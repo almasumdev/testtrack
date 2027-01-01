@@ -208,6 +208,7 @@
     </plurals>
     <!-- %2$d is the number of a night of the run. -->
     <string name="srv_crew_feedback_needed">Önce %1$s için Play\'de özel geri bildirim gönder. Bu uygulamayla %2$d. gününden itibaren onu açman ancak geri bildirimden sonra sayılır.</string>
+    <string name="srv_crew_no_box_refused">TestTrack yönetimi bu uygulama için bunu iki kez reddetti. Geri bildirimini Google Play\'de gönder.</string>
     <string name="srv_crew_finished_apps_stay">%1$s ekibi bitti, uygulamaları olduğu gibi kalır.</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="one">Sayılması için uygulamada %1$d saniye kal.</item>

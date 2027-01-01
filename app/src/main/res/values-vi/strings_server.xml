@@ -198,6 +198,7 @@
     </plurals>
     <!-- %2$d is the number of a night of the run. -->
     <string name="srv_crew_feedback_needed">Gửi góp ý riêng trên Play cho %1$s trước đã. Từ ngày %2$d bạn test app này, có góp ý rồi thì lượt mở mới được tính.</string>
+    <string name="srv_crew_no_box_refused">Admin đã từ chối việc này hai lần với app này. Hãy gửi góp ý trên Google Play.</string>
     <string name="srv_crew_finished_apps_stay">%1$s đã kết thúc nên các app trong nhóm được giữ nguyên kết quả.</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="other">Ở trong app đủ %1$d giây mới được tính.</item>

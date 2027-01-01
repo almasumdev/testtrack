@@ -9,6 +9,7 @@ import com.eazyverse.testtrack.data.FeedbackStore
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.net.ApiError
 import com.eazyverse.testtrack.net.FeedbackIn
+import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.json.Json
@@ -49,6 +50,9 @@ class CrewFeedbackUploadsTest {
         var feedbackGate: CompletableDeferred<Unit>? = null
         var refuse = false
 
+        /** The team has refused "no box" twice for the app. */
+        var noBoxRefused = false
+
         /** No server to be reached. */
         var down = false
 
@@ -73,6 +77,9 @@ class CrewFeedbackUploadsTest {
         ) {
             started += pictureId
             feedbackGate?.await()
+            if (noBox && noBoxRefused) {
+                throw ApiError(409, "conflict", "Refused twice", mapOf("reason" to "no_box_refused"))
+            }
             if (noBox) this.noBox += pictureId
             landed += pictureId
         }
@@ -327,6 +334,20 @@ class CrewFeedbackUploadsTest {
         CrewFeedbackUploads.retry(context, "s1")
         idle()
         assertEquals(listOf(id), server.noBox)
+    }
+
+    @Test
+    fun noFeedbackBoxRefusedForGoodIsDroppedAndSaid() {
+        server.noBoxRefused = true
+        val file = send("s1", noBox = true)
+        assertNull(of("s1"))
+        assertFalse(file.exists())
+        assertTrue(FeedbackStore.read(context).isEmpty())
+        assertEquals("Refused twice", Snacks.showing?.text)
+        // Ordinary feedback for the same app still goes.
+        assertTrue(CrewFeedbackUploads.send(context, "s1", "s1", Uri.fromFile(shot())))
+        idle()
+        assertEquals(UploadState.SENT, of("s1")?.state)
     }
 
     @Test

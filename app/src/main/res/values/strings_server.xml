@@ -208,6 +208,7 @@
     </plurals>
     <!-- %2$d is the number of a night of the run. -->
     <string name="srv_crew_feedback_needed">Send your private feedback on Play for %1$s first. From your night %2$d with it, its opens count only after that.</string>
+    <string name="srv_crew_no_box_refused">The team has refused that twice for this app. Send your feedback on Google Play.</string>
     <string name="srv_crew_finished_apps_stay">%1$s has finished, so its apps stay as they finished.</string>
     <plurals name="srv_crew_stay_seconds">
         <item quantity="one">Stay in the app for %1$d second for it to count.</item>
