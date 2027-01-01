@@ -282,13 +282,13 @@ internal fun VolunteerSpotRowLoading(apps: Int) {
         Spacer(Modifier.height(14.dp))
         CrewAppIconStripLoading(apps)
         Spacer(Modifier.height(12.dp))
-        // As tall as the real row, which is the pill's touch area.
-        Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically) {
-            Skeleton(width = 64.dp, height = 24.dp, corner = 12.dp)
-            Spacer(Modifier.width(8.dp))
-            Skeleton(height = 14.dp, modifier = Modifier.weight(1f))
-            Spacer(Modifier.width(8.dp))
-            Skeleton(width = 104.dp, height = 34.dp, corner = 17.dp)
+        // The real row's own foot, in English widths, so the words' bar goes above where the words would.
+        CardFoot(
+            chip = { Skeleton(width = 81.dp, height = 24.dp, corner = 12.dp) },
+            note = { Skeleton(width = 68.dp, height = 16.dp) },
+        ) {
+            // As tall as the pill's touch area.
+            Box(Modifier.height(48.dp), contentAlignment = Alignment.Center) { Skeleton(width = 104.dp, height = 34.dp, corner = 17.dp) }
         }
     }
 }

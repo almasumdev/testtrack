@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.crewShown
@@ -86,17 +85,7 @@ private fun LobbyStanding(crew: Crew) {
             checking || reported -> Tone.WARN
             else -> null
         }
-    Row(Modifier.fillMaxWidth()) {
-        Text(headline, Modifier.weight(1f).alignByBaseline(), style = TextStyles.RowValue, color = tone?.ink() ?: Tt.colors.text)
-        Spacer(Modifier.width(12.dp))
-        Text(
-            detail,
-            Modifier.alignByBaseline(),
-            style = TextStyles.SmallNote,
-            color = Tt.colors.text3,
-            textAlign = TextAlign.End,
-        )
-    }
+    CardStanding(headline, tone?.ink() ?: Tt.colors.text, detail.ifEmpty { null })
 }
 
 /** Older servers omit ledger amounts; do not invent a refund while its result is unknown. */

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.crewShown
@@ -54,44 +53,28 @@ fun CrewListRow(
             CrewRunAppIcons(crew, quiet = crew.out)
         }
         Spacer(Modifier.height(if (showOpens) 12.dp else 14.dp))
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-            Text(
-                when {
-                    spot?.ended == true -> tr(R.string.run_row_out)
-                    // Under a minute it is its own whole sentence.
-                    crew.volunteerWaiting && crew.startsIn < 60_000L -> tr(R.string.run_row_starts_any_moment)
-                    crew.volunteerWaiting -> tr(R.string.run_row_starts_in, untilStart(crew.startsIn))
-                    crew.out -> tr(R.string.run_row_app_out)
-                    crew.nightsDone -> tr(R.string.run_nights_done)
-                    crew.optionalLeft -> tr(R.string.run_hero_optional)
-                    crew.owed == 0 -> tr(R.string.run_row_done_tonight)
-                    else -> trn(R.plurals.run_row_apps_left, crew.owed)
-                },
-                Modifier.weight(1f),
-                style = TextStyles.RowValue,
-                color = if (tone == Tone.ACCENT) Tt.colors.text else tone.ink(),
-            )
-            if (spot != null && !spot.ended) {
-                Spacer(Modifier.width(12.dp))
-                Text(
-                    trn(R.plurals.run_tix_earned, spot.tixEarned),
-                    Modifier.weight(1f),
-                    style = TextStyles.SmallNote,
-                    color = Tt.colors.text3,
-                    textAlign = TextAlign.End,
-                )
-            }
-            if (!crew.out && mine != null && crew.testers.isNotEmpty()) {
-                Spacer(Modifier.width(12.dp))
-                Text(
-                    trn(R.plurals.run_row_opened_yours, crew.openedMineTonight, crew.openedMineTonight, crew.testers.size),
-                    Modifier.weight(1f),
-                    style = TextStyles.SmallNote,
-                    color = Tt.colors.text3,
-                    textAlign = TextAlign.End,
-                )
-            }
-        }
+        CardStanding(
+            when {
+                spot?.ended == true -> tr(R.string.run_row_out)
+                // Under a minute it is its own whole sentence.
+                crew.volunteerWaiting && crew.startsIn < 60_000L -> tr(R.string.run_row_starts_any_moment)
+                crew.volunteerWaiting -> tr(R.string.run_row_starts_in, untilStart(crew.startsIn))
+                crew.out -> tr(R.string.run_row_app_out)
+                crew.nightsDone -> tr(R.string.run_nights_done)
+                crew.optionalLeft -> tr(R.string.run_hero_optional)
+                crew.owed == 0 -> tr(R.string.run_row_done_tonight)
+                else -> trn(R.plurals.run_row_apps_left, crew.owed)
+            },
+            if (tone == Tone.ACCENT) Tt.colors.text else tone.ink(),
+            when {
+                crew.out -> null
+                // A volunteer has no app of their own here, so it is one or the other.
+                spot != null -> trn(R.plurals.run_tix_earned, spot.tixEarned)
+                mine != null && crew.testers.isNotEmpty() ->
+                    trn(R.plurals.run_row_opened_yours, crew.openedMineTonight, crew.openedMineTonight, crew.testers.size)
+                else -> null
+            },
+        )
         if (crew.atRisk && !crew.out && crew.owed > 0) {
             Spacer(Modifier.height(8.dp))
             Text(

@@ -4,13 +4,17 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
+import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.SpotState
 import com.eazyverse.testtrack.viewmodel.VolunteerSpot
 
@@ -57,7 +61,49 @@ internal fun CardFoot(
     }
 }
 
+/**
+ * Where a crew stands: its [headline], and a few words [beside] it at the end, on one baseline. Where both
+ * do not fit on a line, the words go under the headline, which is what the card has to say first.
+ */
+@Composable
+internal fun CardStanding(
+    headline: String,
+    ink: Color,
+    beside: String?,
+) {
+    Layout(
+        {
+            Text(headline, style = TextStyles.RowValue, color = ink)
+            if (beside != null) Text(beside, style = TextStyles.SmallNote, color = Tt.colors.text3)
+        },
+        Modifier.fillMaxWidth(),
+    ) { texts, constraints ->
+        val width = constraints.maxWidth
+        val asked = texts.sumOf { it.maxIntrinsicWidth(Constraints.Infinity) } + StandingGap.roundToPx()
+        val lines = texts.map { it.measure(Constraints(maxWidth = width)) }
+        val head = lines.first()
+        val side = lines.getOrNull(1)
+        if (side == null || asked > width) {
+            val top = head.height + StandingLineGap.roundToPx()
+            layout(width, if (side == null) head.height else top + side.height) {
+                head.placeRelative(0, 0)
+                side?.placeRelative(0, top)
+            }
+        } else {
+            val base = maxOf(head[FirstBaseline], side[FirstBaseline])
+            val headTop = base - head[FirstBaseline]
+            val sideTop = base - side[FirstBaseline]
+            layout(width, maxOf(headTop + head.height, sideTop + side.height)) {
+                head.placeRelative(0, headTop)
+                side.placeRelative(width - side.width, sideTop)
+            }
+        }
+    }
+}
+
 private val FootGap = 8.dp
+private val StandingGap = 12.dp
+private val StandingLineGap = 2.dp
 
 @Composable
 private fun CardFootSamples() {
@@ -67,6 +113,7 @@ private fun CardFootSamples() {
         VolunteerSpotRow(spot, {}, {})
         VolunteerSpotRow(spot, {}, {}, canTake = false)
         VolunteerSpotRow(spot.copy(state = SpotState.VOLUNTEERING), {}, {})
+        CrewCard { CardStanding("6 apps left tonight", Tt.colors.text, "12 of 14 opened yours") }
     }
 }
 
