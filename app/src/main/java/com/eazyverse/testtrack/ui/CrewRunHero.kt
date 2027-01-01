@@ -6,27 +6,31 @@ import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.NightMain
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 
 /*
- * The top of a crew's night: how tonight stands for this account, and the one press that does it.
+ * The top of a crew's night: how tonight stands for this account, the one press that does it, and the
+ * feedback still owed at its foot. What the press is comes from [nightOf], as on the Run tab.
  */
 
 @Composable
 internal fun RunHero(
     crew: Crew,
-    owed: List<CrewApp>,
-    here: List<CrewApp>,
-    missing: List<CrewApp>,
-    /** On this phone, but its open would be refused: an update past its 24 hours, or not from Play. */
-    refused: List<CrewApp>,
-    /** How many apps still to install lock Open all, see [openAllBlockers]. */
-    locking: Int,
     actions: CrewActions,
     /** The app ids in the order the list below shows them, which Open all follows. */
     order: List<String> = emptyList(),
 ) {
+    val night = nightOf(listOf(crew), actions)
+    val step = night.step
+    val foot = feedbackFoot(night, actions)
+    val owed = crew.apps.filter { !it.done && !it.reported }
+    val missing = owed.filter { !actions.isInstalled(it.packageName) }
+    // On this phone, but its open would be refused: an update past its 24 hours, or not from Play.
+    // Nothing to say here while the button itself asks for it.
+    val refused = owed.filter { refusedHere(it, actions.copyOf(it.packageName)) }
+    val told = refused.takeIf { step.main == NightMain.RUN }.orEmpty()
     val done = owed.isEmpty()
     val last = crew.day >= crew.runDays
     val next = if (last) tr(R.string.run_hero_was_last) else tr(R.string.run_hero_day_begins, crew.ownDay + 1)
@@ -36,7 +40,7 @@ internal fun RunHero(
     val firstOptional = crew.volunteer?.optionalNight == true && !done
     // Done with nothing else to say: the night as a grid of its days. A volunteer's keeps the hero, for its paid nights.
     if (done && !optional && crew.volunteer == null) {
-        TonightDoneCard(crew, if (crew.apps.isEmpty()) followedBy(R.string.run_hero_nothing_tonight, next) else next)
+        TonightDoneCard(crew, if (crew.apps.isEmpty()) followedBy(R.string.run_hero_nothing_tonight, next) else next, foot)
         return
     }
 
@@ -53,10 +57,10 @@ internal fun RunHero(
                 trn(R.plurals.vset_run_optional, all, all, trn(R.plurals.common_tix, CrewRules.VOLUNTEER_NIGHT_TIX))
             }
             // Apps not on this phone have their own card under the hero, so the line never says it.
-            refused.size == 1 && actions.sideloaded(refused.first().packageName) ->
-                tr(R.string.run_hero_not_from_play, refused.first().label)
-            refused.size == 1 -> tr(R.string.run_hero_needs_update, refused.first().label)
-            refused.isNotEmpty() -> trn(R.plurals.run_hero_need_play, refused.size)
+            told.size == 1 && actions.sideloaded(told.first().packageName) ->
+                tr(R.string.run_hero_not_from_play, told.first().label)
+            told.size == 1 -> tr(R.string.run_hero_needs_update, told.first().label)
+            told.isNotEmpty() -> trn(R.plurals.run_hero_need_play, told.size)
             // A volunteer's whole rule, said every night: one app left unopened ends the spot. A reported one is not owed.
             crew.volunteer != null -> trn(R.plurals.run_hero_volunteer_rule, crew.apps.count { !it.reported })
             last -> unmissed(tr(R.string.run_hero_last_tonight))
@@ -105,17 +109,22 @@ internal fun RunHero(
                 MeterLabels(trn(R.plurals.run_hero_days_done, daysDone), trn(R.plurals.run_hero_to_go, crew.ownNights - daysDone))
             }
         },
-        action =
-            when {
-                locking > 0 -> tr(R.string.crew_install_to_open_all, locking)
-                here.isEmpty() -> null
-                here.size == 1 -> tr(R.string.run_open_app, here.first().label)
-                missing.isEmpty() && refused.isEmpty() -> trn(R.plurals.run_hero_open_all, here.size)
-                missing.isEmpty() -> trn(R.plurals.run_hero_open_other, here.size)
-                else -> trn(R.plurals.run_hero_open_on_phone, here.size)
-            },
-        actionEnabled = locking == 0,
-        onAction = { actions.onOpenAllInOrder(crew.id, order) },
+        extra = {
+            val here = step.ids.size
+            NightStepAction(
+                night,
+                listOf(crew),
+                actions,
+                runLabel =
+                    when {
+                        here == 1 -> tr(R.string.run_open_app, night.apps.first().label)
+                        missing.isEmpty() && refused.isEmpty() -> trn(R.plurals.run_hero_open_all, here)
+                        missing.isEmpty() -> trn(R.plurals.run_hero_open_other, here)
+                        else -> trn(R.plurals.run_hero_open_on_phone, here)
+                    },
+            ) { actions.onOpenAllInOrder(crew.id, order) }
+        },
+        foot = foot,
     )
 }
 

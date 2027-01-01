@@ -94,8 +94,10 @@ class CrewUpdatesFramesTest {
 
     @Test fun missedNightAndInstallRowsNavigateInBothThemes() {
         val risk = crew.copy(members = listOf(CrewMember("mine", "You", "Mine", mine = true, missedYesterday = true)))
-        show(listOf(risk)) {
-            CrewActions({}, {}, { did += "install ${it.id}" }, {}, {}, {}, isInstalled = { false })
+        // Another crew still runs, so the card's button is not the install itself and the row says it.
+        val ready = crew.copy(id = "other", name = "Crew 67", apps = listOf(app.copy(id = "here", packageName = "demo.here")))
+        show(listOf(risk, ready)) {
+            CrewActions({}, {}, { did += "install ${it.id}" }, {}, {}, {}, isInstalled = { it == "demo.here" })
         }
         compose.onNodeWithText("Missed yesterday").assertExists()
         compose.onNodeWithText("1 app left in Crew 66 before midnight").assertExists()
@@ -158,19 +160,12 @@ class CrewUpdatesFramesTest {
         frame.write("compactUpdatesLateInfo")
     }
 
-    @Test fun feedbackAndUpdatesEachHaveOneCard() {
+    /** The card about tonight asks for these, so there is nothing left to say under it. */
+    @Test fun whatTheMainCardAsksIsNotSaidAgain() {
         val feedback = app.copy(id = "feedback", feedbackLate = true)
         val old = app.copy(id = "old", label = "Bluefy", packageName = "demo.bluefy", versionCode = 2, updateRequired = true)
         show(listOf(crew.copy(apps = listOf(feedback, old))))
-        compose.onNodeWithText("1 app needs feedback").assertExists()
-        compose.onNodeWithText("1 app needs an update").assertExists()
-        frame.write("compactUpdatesMixed")
-        compose.onNodeWithText("Start").performClick()
-        compose.onNodeWithText("View").performClick()
-        frame.settle(500)
-        compose.onNode(hasText("Update") and hasClickAction()).performClick()
-        frame.settle(500)
-        assertEquals(listOf("run feedback", "update old"), did)
+        compose.onNodeWithText("Updates").assertDoesNotExist()
     }
 
     @Test fun largeTextAndOptionalProofRemainAccessible() {

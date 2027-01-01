@@ -106,7 +106,9 @@ fun CrewRunTab(
             itemsIndexed(runs, key = { _, crew -> crew.id }) { index, crew ->
                 // Fades in, fades out and glides to its new place when the list changes.
                 Box(Modifier.animateItem().padding(start = Gutter, end = Gutter, top = if (index > 0) 8.dp else 0.dp)) {
-                    CrewListRow(crew, onChat = { onOpenChat(crew.id) }) { onOpenCrew(crew.id) }
+                    CrewListRow(crew, onChat = { onOpenChat(crew.id) }, feedbackGoing = { feedbackGoing(it, actions) }) {
+                        onOpenCrew(crew.id)
+                    }
                 }
             }
         }

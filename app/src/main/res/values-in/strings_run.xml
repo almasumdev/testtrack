@@ -33,13 +33,9 @@
     <string name="run_tile_opened">Sudah dibuka hari ini</string>
     <string name="run_tile_optional">Opsional hari ini</string>
     <string name="run_tile_ready">Siap di-test</string>
-    <string name="run_tile_feedback_overdue">Telat feedback</string>
-    <string name="run_tile_feedback_why">Kirim feedback pribadi di Google Play dulu supaya test bisa dihitung.</string>
     <string name="run_tile_feedback_sent">Feedback terkirim</string>
     <string name="run_tile_picture_not_sent">Belum terkirim</string>
-    <string name="run_tile_picture_retry_why">Screenshot feedback tersimpan di HP ini. Coba lagi untuk mengirimnya.</string>
     <string name="run_tile_uploading_picture">Mengupload screenshot</string>
-    <string name="run_tile_private_overdue">Telat feedback pribadi</string>
     <string name="run_tile_private_by">Feedback pribadi [b]maks. hari ke-%1$d[/b]</string>
 
     <!-- The row of small app icons, read out by TalkBack. Each %s is one of the four counts below. -->
@@ -156,9 +152,6 @@
     <string name="run_choice_use_saved">Pakai yang ada</string>
 
     <!-- Apps that "Run all" leaves out: the line under "Updates" and the sheet its View button opens. -->
-    <plurals name="run_attention_feedback">
-        <item quantity="other">%1$d aplikasi butuh feedback</item>
-    </plurals>
     <plurals name="run_attention_update">
         <item quantity="other">%1$d aplikasi perlu update</item>
     </plurals>

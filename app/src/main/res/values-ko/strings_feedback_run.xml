@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="frun_row_by">Google Play에서 %1$d일째까지</string>
-    <string name="frun_row_late">기한이 지났어요. 아직 테스트가 인정되지 않아요.</string>
-    <plurals name="frun_row_late_some">
-        <item quantity="other">%1$d개가 기한이 지났어요. 해당 테스트는 아직 인정되지 않아요.</item>
-    </plurals>
     <string name="frun_step_write">Play의 \'개발자에게 비공개 의견 전달\'에서 \'의견 작성\'을 누르세요.</string>
     <string name="frun_step_post">느낀 점을 쓰고 \'게시\'를 누른 다음 \'완료\'를 누르세요.</string>
     <string name="frun_step_camera">카메라 버튼을 누르세요. 다음 앱이 자동으로 열려요.</string>

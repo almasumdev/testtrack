@@ -35,13 +35,9 @@
     <string name="run_tile_opened">Aberto hoje</string>
     <string name="run_tile_optional">Opcional hoje</string>
     <string name="run_tile_ready">Pronto para testar</string>
-    <string name="run_tile_feedback_overdue">Feedback atrasado</string>
-    <string name="run_tile_feedback_why">Envie feedback privado no Google Play para o teste poder contar.</string>
     <string name="run_tile_feedback_sent">Feedback enviado</string>
     <string name="run_tile_picture_not_sent">Imagem não enviada</string>
-    <string name="run_tile_picture_retry_why">A imagem do seu feedback está salva neste celular. Tente enviar de novo.</string>
     <string name="run_tile_uploading_picture">Enviando imagem</string>
-    <string name="run_tile_private_overdue">Feedback privado atrasado</string>
     <string name="run_tile_private_by">Feedback privado [b]até o dia %1$d[/b]</string>
 
     <!-- Row of small app icons, read by TalkBack. -->
@@ -193,11 +189,6 @@
     <string name="run_choice_use_saved">Usar salva</string>
 
     <!-- Apps that Open all leaves out. -->
-    <plurals name="run_attention_feedback">
-        <item quantity="one">%1$d app precisa de feedback</item>
-        <item quantity="many">%1$d apps precisam de feedback</item>
-        <item quantity="other">%1$d apps precisam de feedback</item>
-    </plurals>
     <plurals name="run_attention_update">
         <item quantity="one">%1$d app precisa de atualização</item>
         <item quantity="many">%1$d apps precisam de atualização</item>

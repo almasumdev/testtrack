@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="frun_row_by">Google Playで、%1$d日目まで</string>
-    <string name="frun_row_late">期限超過。テストはまだカウントされません。</string>
-    <plurals name="frun_row_late_some">
-        <item quantity="other">%1$d件が期限超過です。そのテストはまだカウントされません。</item>
-    </plurals>
     <string name="frun_step_write">Playの「デベロッパーへの非公開のフィードバック」で「フィードバックを入力」をタップします。</string>
     <string name="frun_step_post">気づいたことを書いて「投稿」、続けて「完了」をタップします。</string>
     <string name="frun_step_camera">カメラボタンをタップします。次のアプリは自動で開きます。</string>

@@ -251,12 +251,10 @@ internal fun CrewHero(
     actionEnabled: Boolean = true,
     actionBusy: Boolean = false,
     onAction: () -> Unit = {},
+    /** What the card ends with, reaching its edges, such as the ask for feedback. */
+    foot: (@Composable () -> Unit)? = null,
 ) {
-    CrewCard(
-        padding =
-            androidx.compose.foundation.layout
-                .PaddingValues(16.dp),
-    ) {
+    FootedCard(foot) {
         if (chip != null) {
             StatusChip(chip, tone, icon)
             Spacer(Modifier.height(10.dp))

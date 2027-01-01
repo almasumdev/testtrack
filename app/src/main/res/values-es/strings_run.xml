@@ -34,13 +34,9 @@
     <string name="run_tile_opened">Abierta esta noche</string>
     <string name="run_tile_optional">Opcional esta noche</string>
     <string name="run_tile_ready">Lista para probar</string>
-    <string name="run_tile_feedback_overdue">Comentarios atrasados</string>
-    <string name="run_tile_feedback_why">Envía comentarios privados en Google Play para que tus pruebas puedan contar.</string>
     <string name="run_tile_feedback_sent">Comentarios enviados</string>
     <string name="run_tile_picture_not_sent">Captura sin enviar</string>
-    <string name="run_tile_picture_retry_why">La captura de tus comentarios está guardada en este teléfono. Reintenta para enviarla.</string>
     <string name="run_tile_uploading_picture">Subiendo captura</string>
-    <string name="run_tile_private_overdue">Comentario privado atrasado</string>
     <string name="run_tile_private_by">Comentarios privados [b]hasta la noche %1$d[/b]</string>
 
     <!-- App icons row, read by TalkBack. -->
@@ -191,11 +187,6 @@
     <string name="run_choice_use_saved">Usar guardada</string>
 
     <!-- Apps Run all leaves out. -->
-    <plurals name="run_attention_feedback">
-        <item quantity="one">%1$d app necesita comentarios</item>
-        <item quantity="many">%1$d apps necesitan comentarios</item>
-        <item quantity="other">%1$d apps necesitan comentarios</item>
-    </plurals>
     <plurals name="run_attention_update">
         <item quantity="one">%1$d app necesita actualizarse</item>
         <item quantity="many">%1$d apps necesitan actualizarse</item>

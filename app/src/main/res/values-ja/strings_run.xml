@@ -34,13 +34,9 @@
     <string name="run_tile_opened">今日は起動済み</string>
     <string name="run_tile_optional">今日は任意</string>
     <string name="run_tile_ready">テストできます</string>
-    <string name="run_tile_feedback_overdue">フィードバック期限超過</string>
-    <string name="run_tile_feedback_why">テストをカウントするには、先にGoogle Playで非公開フィードバックを送ってください。</string>
     <string name="run_tile_feedback_sent">フィードバック送信済み</string>
     <string name="run_tile_picture_not_sent">画像が未送信です</string>
-    <string name="run_tile_picture_retry_why">フィードバックの画像はこの端末に保存されています。再試行して送信してください。</string>
     <string name="run_tile_uploading_picture">画像をアップロード中</string>
-    <string name="run_tile_private_overdue">非公開フィードバック期限超過</string>
     <string name="run_tile_private_by">非公開フィードバックは[b]%1$d日目まで[/b]</string>
 
     <!-- The row of small app icons, read out by TalkBack. -->
@@ -156,9 +152,6 @@
     <string name="run_choice_use_saved">保存済みを使う</string>
 
     <!-- Apps that "Run all" leaves out. -->
-    <plurals name="run_attention_feedback">
-        <item quantity="other">フィードバックが必要なアプリ%1$d個</item>
-    </plurals>
     <plurals name="run_attention_update">
         <item quantity="other">更新が必要なアプリ%1$d個</item>
     </plurals>

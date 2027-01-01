@@ -34,13 +34,9 @@
     <string name="run_tile_opened">فتحته اليوم</string>
     <string name="run_tile_optional">اختياري اليوم</string>
     <string name="run_tile_ready">جاهز للاختبار</string>
-    <string name="run_tile_feedback_overdue">تأخرت الملاحظات</string>
-    <string name="run_tile_feedback_why">أرسل ملاحظات خاصة على Google Play أولًا حتى يُحتسب اختبارك.</string>
     <string name="run_tile_feedback_sent">تم إرسال الملاحظات</string>
     <string name="run_tile_picture_not_sent">لم تُرسل الصورة</string>
-    <string name="run_tile_picture_retry_why">صورة ملاحظاتك محفوظة على هاتفك. أعد المحاولة لإرسالها.</string>
     <string name="run_tile_uploading_picture">جارٍ رفع الصورة</string>
-    <string name="run_tile_private_overdue">تأخرت الملاحظات الخاصة</string>
     <string name="run_tile_private_by">ملاحظات خاصة [b]قبل نهاية اليوم %1$d[/b]</string>
 
     <!-- The row of small app icons, read out by TalkBack. -->
@@ -246,14 +242,6 @@
     <string name="run_choice_use_saved">لقطة محفوظة</string>
 
     <!-- Apps that "Run all" leaves out. -->
-    <plurals name="run_attention_feedback">
-        <item quantity="zero">لا تطبيقات تحتاج إلى ملاحظات</item>
-        <item quantity="one">تطبيق واحد يحتاج إلى ملاحظات</item>
-        <item quantity="two">تطبيقان يحتاجان إلى ملاحظات</item>
-        <item quantity="few">%1$d تطبيقات تحتاج إلى ملاحظات</item>
-        <item quantity="many">%1$d تطبيقًا يحتاج إلى ملاحظات</item>
-        <item quantity="other">%1$d تطبيق يحتاج إلى ملاحظات</item>
-    </plurals>
     <plurals name="run_attention_update">
         <item quantity="zero">لا تطبيقات تحتاج إلى تحديث</item>
         <item quantity="one">تطبيق واحد يحتاج إلى تحديث</item>

@@ -37,13 +37,9 @@
     <string name="run_tile_opened">오늘 열었음</string>
     <string name="run_tile_optional">오늘은 선택 사항</string>
     <string name="run_tile_ready">테스트 가능</string>
-    <string name="run_tile_feedback_overdue">피드백 기한 지남</string>
-    <string name="run_tile_feedback_why">Google Play에 비공개 의견을 보내야 테스트가 인정돼요.</string>
     <string name="run_tile_feedback_sent">피드백 보냄</string>
     <string name="run_tile_picture_not_sent">캡처 전송 안 됨</string>
-    <string name="run_tile_picture_retry_why">피드백 캡처는 이 휴대전화에 저장돼 있어요. 다시 보내 주세요.</string>
     <string name="run_tile_uploading_picture">캡처 업로드 중</string>
-    <string name="run_tile_private_overdue">비공개 의견 기한 지남</string>
     <string name="run_tile_private_by">비공개 의견 [b]%1$d일째까지[/b]</string>
     <string name="run_icons_said">오늘 앱: %1$s, %2$s, %3$s.</string>
     <string name="run_icons_said_out">오늘 앱: %1$s, %2$s, %3$s, %4$s.</string>
@@ -143,9 +139,6 @@
     <string name="run_choice_body">사용 시간은 저장했어요. 스크린샷을 추가해야 테스트가 인정돼요.</string>
     <string name="run_choice_retake">다시 찍기</string>
     <string name="run_choice_use_saved">갤러리에서 선택</string>
-    <plurals name="run_attention_feedback">
-        <item quantity="other">피드백이 필요한 앱 %1$d개</item>
-    </plurals>
     <plurals name="run_attention_update">
         <item quantity="other">업데이트가 필요한 앱 %1$d개</item>
     </plurals>

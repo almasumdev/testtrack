@@ -24,7 +24,6 @@
     <string name="crew_install">Installer</string>
     <string name="crew_show_all">Tout afficher (%1$d)</string>
     <string name="crew_show_fewer">Afficher moins</string>
-    <string name="crew_install_to_open_all">Installez-en %1$d pour tout ouvrir</string>
     <plurals name="crew_open_all_locked" tools:ignore="ImpliedQuantity">
         <item quantity="one">Installez-la pour utiliser Tout ouvrir. Ça bloque ? Signalez-la.</item>
         <item quantity="many">Installez-les pour utiliser Tout ouvrir. Ça bloque ? Signalez-la.</item>

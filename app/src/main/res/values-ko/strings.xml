@@ -23,7 +23,6 @@
     <string name="crew_install">설치</string>
     <string name="crew_show_all">%1$d개 모두 보기</string>
     <string name="crew_show_fewer">접기</string>
-    <string name="crew_install_to_open_all">%1$d개 설치 후 모두 열기</string>
     <plurals name="crew_open_all_locked">
         <item quantity="other">설치해야 \'모두 열기\'를 쓸 수 있어요. 설치가 안 되면 신고해 주세요.</item>
     </plurals>

@@ -117,7 +117,7 @@ class CrewUnifiedAppsFramesTest {
         list.performScrollToNode(hasText("Your app"))
         compose.onNodeWithText("Your app").assertExists()
         list.performScrollToNode(hasText("Tell your crew"))
-        compose.onNodeWithText("Update").assertExists()
+        compose.onAllNodes(hasText("Update"))[0].assertExists()
         compose.onNodeWithText("Down tonight").assertExists()
         list.performScrollToNode(hasText("Apps"))
         frame.settle(800)
@@ -183,10 +183,8 @@ class CrewUnifiedAppsFramesTest {
             assertEquals("Fixed icon height for ${app.id}", iconSize, icon.height, 1f)
             assertEquals(text.center.y, icon.center.y, 1f)
         }
-        compose.onNodeWithContentDescription("Feedback overdue").performScrollTo().performClick()
-        frame.settle(300)
-        compose.onNodeWithText("Give private feedback on Google Play before testing can count.").assertExists()
-        frame.write("unifiedFeedbackCallout")
+        compose.onNodeWithText("Needs your feedback").assertExists()
+        compose.onNodeWithText("Tests count once it is sent.").assertExists()
     }
 
     @Test fun missingScreenshotOffersCaptureAndSavedPicture() {

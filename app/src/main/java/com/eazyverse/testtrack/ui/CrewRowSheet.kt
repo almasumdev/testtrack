@@ -54,6 +54,8 @@ internal fun CrewRowSheet(
     canReport: Boolean = true,
     /** A volunteer's night is every app, so a report is said to let off this one only. */
     volunteer: Boolean = false,
+    /** The crew the app is in, kept with its feedback. */
+    crewId: String = "",
     onDismiss: () -> Unit,
 ) {
     val seat = sheet.seat
@@ -79,6 +81,8 @@ internal fun CrewRowSheet(
                 when {
                     !installed || notPlay ->
                         Primary(tr(R.string.run_sheet_install_play), Modifier.fillMaxWidth()) { then { actions.onInstall(seat) } }
+                    // An open of it is refused until its feedback is in, so Open is not offered.
+                    app?.feedbackLate == true -> LateFeedback(app, actions, second = update != null, then)
                     app != null && sheet.kind == SheetKind.TONIGHT ->
                         Primary(tr(R.string.run_open_app, seat.appName), Modifier.fillMaxWidth()) { then { actions.onOpen(app) } }
                     app != null && sheet.kind == SheetKind.DONE ->
@@ -86,6 +90,11 @@ internal fun CrewRowSheet(
                             then { actions.onOpen(app) }
                         }
                     else -> Secondary(tr(R.string.run_sheet_open_page), Modifier.fillMaxWidth()) { then { actions.onInstall(seat) } }
+                }
+                if (app != null && !volunteer && installed && !notPlay && owesFeedback(app, actions)) {
+                    InlineAction(tr(R.string.night_sheet_no_box), weight = FontWeight.SemiBold, fullWidth = true) {
+                        then { actions.onFeedbackRun(listOf(feedbackStopOf(app, crewId, seat.icon, noBox = true))) }
+                    }
                 }
             }
         },
@@ -157,6 +166,31 @@ internal fun CrewRowSheet(
     }
 }
 
+/** Its feedback is not in and no picture of it is on the way. */
+private fun owesFeedback(
+    app: CrewApp,
+    actions: CrewActions,
+): Boolean = !app.feedbackSent && !app.reported && !feedbackGoing(app, actions)
+
+/** The main button of an app whose feedback has to go first; [second] under an update, which comes before it. */
+@Composable
+private fun LateFeedback(
+    app: CrewApp,
+    actions: CrewActions,
+    second: Boolean,
+    then: (() -> Unit) -> Unit,
+) {
+    val upload = actions.feedbackUpload(app.id)
+    if (upload != null && !upload.failed) {
+        Primary(tr(R.string.night_feedback_going), busy = true, busyKeepsFill = true) {}
+        return
+    }
+    ActionNote(tr(R.string.night_ask_late))
+    val words = tr(if (upload == null) R.string.night_ask_write else R.string.night_unsent_button)
+    val act = { then { if (upload == null) actions.onFeedback(app) else actions.onRetryFeedback(app) } }
+    if (second) Secondary(words, Modifier.fillMaxWidth(), onClick = act) else Primary(words, onClick = act)
+}
+
 /** Why the button under it is what it is. */
 @Composable
 private fun ActionNote(text: String) =
@@ -179,7 +213,7 @@ internal fun NamedSeatSheet(
         LaunchedEffect(Unit) { onDismiss() }
         return
     }
-    CrewRowSheet(sheet, crew.name, actions, canReport = crew.canReport, volunteer = crew.volunteer != null, onDismiss)
+    CrewRowSheet(sheet, crew.name, actions, canReport = crew.canReport, volunteer = crew.volunteer != null, crew.id, onDismiss)
 }
 
 /** What the row of somebody else's app opens, while the reader still has that app to install or open. */

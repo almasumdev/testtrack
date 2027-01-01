@@ -26,7 +26,6 @@
     <string name="crew_install">Yükle</string>
     <string name="crew_show_all">Tümünü göster (%1$d)</string>
     <string name="crew_show_fewer">Daha az göster</string>
-    <string name="crew_install_to_open_all">Hepsini açmak için %1$d uygulama yükle</string>
     <plurals name="crew_open_all_locked">
         <item quantity="one">Hepsini aç\'ı kullanmak için yükle. Yükleyemiyor musun? Sorun bildir.</item>
         <item quantity="other">Hepsini aç\'ı kullanmak için bunları yükle. Birini yükleyemiyor musun? Sorun bildir.</item>

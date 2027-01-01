@@ -53,13 +53,9 @@
     <string name="run_tile_opened">Opened tonight</string>
     <string name="run_tile_optional">Optional tonight</string>
     <string name="run_tile_ready">Ready to test</string>
-    <string name="run_tile_feedback_overdue">Feedback overdue</string>
-    <string name="run_tile_feedback_why">Give private feedback on Google Play before testing can count.</string>
     <string name="run_tile_feedback_sent">Feedback sent</string>
     <string name="run_tile_picture_not_sent">Picture not sent</string>
-    <string name="run_tile_picture_retry_why">Your feedback picture is saved on this phone. Retry to send it.</string>
     <string name="run_tile_uploading_picture">Uploading picture</string>
-    <string name="run_tile_private_overdue">Private feedback overdue</string>
     <!-- %1$d is the night of the run it is due by. The part in [b]..[/b] is drawn quieter. -->
     <string name="run_tile_private_by">Private feedback [b]by night %1$d[/b]</string>
 
@@ -229,10 +225,6 @@
     <string name="run_choice_use_saved">Use saved</string>
 
     <!-- Apps that "Run all" leaves out: the line under "Updates" and the sheet its View button opens. -->
-    <plurals name="run_attention_feedback">
-        <item quantity="one">%1$d app needs feedback</item>
-        <item quantity="other">%1$d apps need feedback</item>
-    </plurals>
     <plurals name="run_attention_update">
         <item quantity="one">%1$d app needs an update</item>
         <item quantity="other">%1$d apps need an update</item>

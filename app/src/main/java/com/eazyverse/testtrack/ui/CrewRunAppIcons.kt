@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.MessageSquare
 import com.composables.icons.lucide.Minus
 import com.composables.icons.lucide.X
 import com.eazyverse.testtrack.R
@@ -29,14 +30,16 @@ import com.eazyverse.testtrack.ui.theme.Tt
 
 /**
  * The crew's other apps in a stable order, each marked for tonight: a check when opened, dimmed
- * with a dash when reported, plain while still owed, and faint when tonight owes it nothing. Apps
- * taken out of the run come after, faint with a cross. [quiet] fades every icon the same way, for
- * a reader whose own app is out; the marks stay full.
+ * with a dash when reported, plain while still owed, or with a message while its feedback has to go
+ * first ([asking]), and faint when tonight owes it nothing. Apps taken out of the run come after,
+ * faint with a cross. [quiet] fades every icon the same way, for a reader whose own app is out; the
+ * marks stay full.
  */
 @Composable
 internal fun CrewRunAppIcons(
     crew: Crew,
     quiet: Boolean = false,
+    asking: Set<String> = emptySet(),
 ) {
     val apps = crew.strip
     if (apps.isEmpty()) return
@@ -73,6 +76,7 @@ internal fun CrewRunAppIcons(
                         app.out -> Corner(Lucide.X, Tt.colors.text3)
                         app.done -> Corner(Lucide.Check, Tt.colors.ok)
                         app.reported -> Corner(Lucide.Minus, Tt.colors.warn)
+                        app.id in asking -> Corner(Lucide.MessageSquare, Tt.colors.warn)
                     }
                 }
             }

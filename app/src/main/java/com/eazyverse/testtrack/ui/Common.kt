@@ -342,10 +342,13 @@ fun Outlined(
     modifier: Modifier = Modifier,
     icon: (@Composable () -> Unit)? = null,
     enabled: Boolean = true,
+    /** On a tinted band: filled with the page's colour inside a grey edge, in [Primary]'s own words. */
+    onTint: Boolean = false,
     onClick: () -> Unit,
 ) {
     val t = Tt.colors
     val dismissKeyboard = rememberDismissKeyboard()
+    val edge = if (onTint) t.glassBorderStrong else t.accentInk
     OutlinedButton(
         onClick = {
             dismissKeyboard()
@@ -354,9 +357,14 @@ fun Outlined(
         modifier = modifier.heightIn(min = ButtonHeight),
         enabled = enabled,
         shape = RoundedCornerShape(percent = 50),
-        border = BorderStroke(1.5.dp, if (enabled) t.accentInk else t.text4),
+        border = BorderStroke(1.5.dp, if (enabled) edge else t.text4),
         contentPadding = PaddingValues(horizontal = if (icon != null) 16.dp else 22.dp),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = t.accentInk, disabledContentColor = t.text4),
+        colors =
+            ButtonDefaults.outlinedButtonColors(
+                containerColor = if (onTint) t.bg else Color.Transparent,
+                contentColor = t.accentInk,
+                disabledContentColor = t.text4,
+            ),
     ) {
         if (icon != null) {
             Box(Modifier.size(18.dp), contentAlignment = Alignment.Center) { icon() }
@@ -365,7 +373,7 @@ fun Outlined(
         Text(
             label,
             fontWeight = FontWeight.Bold,
-            fontSize = 14.5.sp,
+            fontSize = if (onTint) 15.sp else 14.5.sp,
             textAlign = TextAlign.Center,
             maxLines = 2,
         )

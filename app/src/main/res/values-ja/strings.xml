@@ -24,7 +24,6 @@
     <string name="crew_show_all">%1$d個すべて表示</string>
     <string name="crew_show_fewer">閉じる</string>
     <!-- A crew's Open all is locked. -->
-    <string name="crew_install_to_open_all">%1$d個入れると「すべて開く」が使えます</string>
     <plurals name="crew_open_all_locked">
         <item quantity="other">インストールすると「すべて開く」が使えます。インストールできないアプリは報告してください。</item>
     </plurals>

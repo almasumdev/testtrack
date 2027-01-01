@@ -18,7 +18,7 @@ class CrewRunAttentionTest {
         assertNull(crewRunAttention(listOf(app.copy(versionCode = 2, updateRequired = false)), actions))
     }
 
-    @Test fun late_feedback_has_a_card_of_its_own() {
+    @Test fun late_feedback_is_asked_for_in_the_card_about_tonight() {
         assertNull(crewRunAttention(listOf(app, app.copy(id = "late", feedbackLate = true)), actions))
     }
 

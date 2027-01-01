@@ -37,13 +37,9 @@
     <string name="run_tile_opened">Bugün açıldı</string>
     <string name="run_tile_optional">Bugün isteğe bağlı</string>
     <string name="run_tile_ready">Teste hazır</string>
-    <string name="run_tile_feedback_overdue">Geri bildirim gecikti</string>
-    <string name="run_tile_feedback_why">Testin sayılabilmesi için Google Play\'de özel geri bildirim yaz.</string>
     <string name="run_tile_feedback_sent">Geri bildirim gönderildi</string>
     <string name="run_tile_picture_not_sent">Görüntü gönderilmedi</string>
-    <string name="run_tile_picture_retry_why">Geri bildirim görüntün bu telefonda kayıtlı. Göndermek için tekrar dene.</string>
     <string name="run_tile_uploading_picture">Görüntü gönderiliyor</string>
-    <string name="run_tile_private_overdue">Özel geri bildirim gecikti</string>
     <string name="run_tile_private_by">Özel geri bildirim: [b]en geç %1$d. gün[/b]</string>
 
     <!-- The row of small app icons. -->
@@ -173,10 +169,6 @@
     <string name="run_choice_use_saved">Kayıtlıdan seç</string>
 
     <!-- Apps that "Run all" leaves out. -->
-    <plurals name="run_attention_feedback">
-        <item quantity="one">%1$d uygulama geri bildirim bekliyor</item>
-        <item quantity="other">%1$d uygulama geri bildirim bekliyor</item>
-    </plurals>
     <plurals name="run_attention_update">
         <item quantity="one">%1$d uygulama güncelleme bekliyor</item>
         <item quantity="other">%1$d uygulama güncelleme bekliyor</item>

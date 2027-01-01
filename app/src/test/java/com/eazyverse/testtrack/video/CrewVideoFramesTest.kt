@@ -20,7 +20,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -521,7 +520,8 @@ class CrewVideoFramesTest {
         frame.write("runUpdatesDark")
         compose.runOnIdle { available.value = false }
         frame.settle(800)
-        compose.onNodeWithText("Run all").assertIsNotEnabled()
+        // Nothing runs, so the button is what comes first instead of a grey one.
+        compose.onNodeWithText("Install 18 apps").assertIsEnabled()
         frame.write("runNoAppsReadyDark")
     }
 

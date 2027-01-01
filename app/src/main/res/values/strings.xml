@@ -24,7 +24,6 @@
     <string name="crew_show_all">Show all %1$d</string>
     <string name="crew_show_fewer">Show fewer</string>
     <!-- A crew's Open all is locked while an owed app is not installed. -->
-    <string name="crew_install_to_open_all">Install %1$d to open all</string>
     <plurals name="crew_open_all_locked">
         <item quantity="one">Install it to use Open all. Can\'t install it? Report it.</item>
         <item quantity="other">Install them to use Open all. Can\'t install one? Report it.</item>

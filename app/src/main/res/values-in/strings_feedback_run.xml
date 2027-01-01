@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="frun_row_by">Di Google Play, maks. hari ke-%1$d</string>
-    <string name="frun_row_late">Terlambat. Test belum dihitung.</string>
-    <plurals name="frun_row_late_some">
-        <item quantity="other">%1$d terlambat. Test-nya belum dihitung.</item>
-    </plurals>
     <string name="frun_step_write">Di Play, di bagian Masukan pribadi untuk developer, ketuk Tulis masukan.</string>
     <string name="frun_step_post">Tulis temuanmu, ketuk Posting, lalu Selesai.</string>
     <string name="frun_step_camera">Ketuk tombol kamera. Aplikasi berikutnya terbuka sendiri.</string>

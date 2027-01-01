@@ -22,7 +22,6 @@ import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.viewmodel.CrewExtrasViewModel
 import com.eazyverse.testtrack.viewmodel.FeedbackRun
-import com.eazyverse.testtrack.viewmodel.FeedbackStop
 
 /*
  * The crew's acts beyond opening apps, wired once for the tab and for a crew's page: the owner's
@@ -69,7 +68,7 @@ internal fun withCrewExtras(
             membership.requireToInstall(context, app.packageName, app.testerGroup) {
                 val crew = vm.crews.firstOrNull { crew -> crew.seats.any { it.id == app.id } }
                 val icon = crew?.seats?.firstOrNull { it.id == app.id }?.icon
-                startFeedback(listOf(FeedbackStop(app.id, crew?.id.orEmpty(), app.label, app.packageName, icon)))
+                startFeedback(listOf(feedbackStopOf(app, crew?.id.orEmpty(), icon)))
             }
         },
         feedbackStops = extras::feedbackStops,

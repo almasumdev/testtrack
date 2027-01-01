@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -48,8 +47,10 @@ internal fun TonightDoneCard(
     crew: Crew,
     /** What comes next, such as the last night being over or when the next day begins. */
     line: String,
+    /** The feedback still owed, at the card's foot. */
+    foot: (@Composable () -> Unit)? = null,
 ) {
-    CrewCard(padding = PaddingValues(16.dp)) {
+    FootedCard(foot) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Lucide.CircleCheck, null, Modifier.size(18.dp), tint = Status.posted)
             Spacer(Modifier.width(7.dp))

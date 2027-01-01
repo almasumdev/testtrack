@@ -24,7 +24,6 @@
     <string name="crew_install">Instalar</string>
     <string name="crew_show_all">Mostrar todos (%1$d)</string>
     <string name="crew_show_fewer">Mostrar menos</string>
-    <string name="crew_install_to_open_all">Instale %1$d para abrir todos</string>
     <plurals name="crew_open_all_locked" tools:ignore="ImpliedQuantity">
         <item quantity="one">Instale o app para usar o Abrir todos. Não instala? Reporte.</item>
         <item quantity="many">Instale os apps para usar o Abrir todos. Algum não instala? Reporte.</item>

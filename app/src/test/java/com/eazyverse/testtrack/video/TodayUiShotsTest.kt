@@ -13,7 +13,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsEnabled
-import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToKeyAction
 import androidx.compose.ui.test.hasText
@@ -237,7 +236,7 @@ class TodayUiShotsTest {
     @Test
     fun crewRun2() {
         crewPage("crew-run-2", running, listOf(0, 1))
-        compose.onNodeWithText("Install 2 to open all").assertIsNotEnabled()
+        compose.onNodeWithText("Install 2 apps").assertIsEnabled()
     }
 
     /** Of those two, one reported and the other installed since: Open all is back. */

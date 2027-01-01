@@ -13,12 +13,13 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.NightMain
 import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.domain.trn
 import com.eazyverse.testtrack.ui.theme.Tt
 
-/** Compact actionable updates, outside tonight's progress and start button. */
+/** Compact actionable updates, outside tonight's progress, its button and the feedback it asks for. */
 @Composable
 internal fun CrewRunUpdates(
     runs: List<Crew>,
@@ -27,15 +28,18 @@ internal fun CrewRunUpdates(
     onOpenCrew: (String) -> Unit,
 ) {
     val risky = runs.filter { it.atRisk && it.owed > 0 }
-    val installs = tonight.filter { !actions.isInstalled(it.packageName) || actions.sideloaded(it.packageName) }.distinctBy { it.id }
+    // What the card above already asks for is not said twice.
+    val asked = nightOf(runs, actions).step.main
+    val toInstall = installsOf(runs, actions)
+    val installs = if (asked == NightMain.INSTALL || asked == NightMain.PLAY_COPY) emptyList() else toInstall
     val apps = runs.filter { !it.out && !it.nightsDone }.flatMap { it.apps + it.optional }
     val pictures = apps.any { it.pictureDue || actions.sendingPicture(it) || actions.waitingPicture(it.id) }
-    val attention = if (risky.isEmpty() && installs.isEmpty() && !pictures) crewRunAttention(tonight, actions) else null
-    val feedback = feedbackOwed(runs, actions)
+    val attention =
+        if (risky.isEmpty() && toInstall.isEmpty() && !pictures && asked != NightMain.UPDATE) crewRunAttention(tonight, actions) else null
     var installsOpen by rememberSaveable { mutableStateOf(false) }
     var attentionOpen by rememberSaveable { mutableStateOf(false) }
 
-    if (risky.isNotEmpty() || installs.isNotEmpty() || pictures || feedback.isNotEmpty() || attention != null) {
+    if (risky.isNotEmpty() || installs.isNotEmpty() || pictures || attention != null) {
         Column {
             CrewHeading(tr(R.string.run_updates_heading))
             Column(Modifier.padding(horizontal = Gutter), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -50,7 +54,6 @@ internal fun CrewRunUpdates(
                     }
                 }
                 if (pictures) CrewRunPictureUpdates(apps, actions)
-                if (feedback.isNotEmpty()) FeedbackRunCard(feedback, runs, actions.onFeedbackRun)
                 attention?.let { note ->
                     CrewCard(padding = CrewUpdatePadding) {
                         StatusLine(

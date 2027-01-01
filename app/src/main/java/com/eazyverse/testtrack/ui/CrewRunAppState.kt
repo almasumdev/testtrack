@@ -8,7 +8,7 @@ import com.composables.icons.lucide.Flag
 import com.composables.icons.lucide.Image
 import com.composables.icons.lucide.LogOut
 import com.composables.icons.lucide.Lucide
-import com.composables.icons.lucide.MessageCircle
+import com.composables.icons.lucide.MessageSquareText
 import com.composables.icons.lucide.Moon
 import com.composables.icons.lucide.RefreshCw
 import com.composables.icons.lucide.TriangleAlert
@@ -45,6 +45,8 @@ internal data class CrewRunAppState(
     val runAlternate: () -> Unit = {},
     /** The action is busy with something already under way, such as a picture going up. */
     val busy: Boolean = false,
+    /** What doing it comes to, under [text]: the band then stands out, with a filled button. */
+    val note: String? = null,
 ) {
     /** The button's words, or null with no button. */
     val action: String? get() = does?.label
@@ -166,14 +168,15 @@ internal fun crewRunAppState(
                 explanation = tr(R.string.run_shot_saved_why),
             )
         app.done -> CrewRunAppState(tr(R.string.run_tile_opened), Lucide.CircleCheck, Tone.OK)
-        app.feedbackLate && kind == CrewRunAppKind.REQUIRED -> lateFeedbackState(app, actions.feedbackUpload(app.id), actions)
+        // An open of it is refused until the feedback is in, also of one that is optional tonight.
+        app.feedbackLate -> lateFeedbackState(app, actions.feedbackUpload(app.id), actions)
         kind == CrewRunAppKind.OPTIONAL ->
             CrewRunAppState(tr(R.string.run_tile_optional), Lucide.Moon, does = RunAction.OPEN, run = { actions.onOpen(app) })
         else -> CrewRunAppState(tr(R.string.run_tile_ready), Lucide.Moon, does = RunAction.OPEN, run = { actions.onOpen(app) })
     }
 }
 
-/** The overdue private feedback's band: Write, or the picture going up, or Retry when it did not go. */
+/** The late private feedback's band: Write, or the picture going up, or Retry when it did not go. */
 private fun lateFeedbackState(
     app: CrewApp,
     upload: FeedbackUpload?,
@@ -182,13 +185,13 @@ private fun lateFeedbackState(
     when {
         upload == null ->
             CrewRunAppState(
-                tr(R.string.run_tile_feedback_overdue),
-                Lucide.MessageCircle,
+                tr(R.string.night_tile_need),
+                Lucide.MessageSquareText,
                 Tone.WARN,
                 RunAction.WRITE,
                 { actions.onFeedback(app) },
                 feedbackAction = true,
-                explanation = tr(R.string.run_tile_feedback_why),
+                note = tr(R.string.night_tile_need_why),
             )
         upload.sent -> CrewRunAppState(tr(R.string.run_tile_feedback_sent), Lucide.CircleCheck, Tone.OK, feedbackAction = true)
         upload.failed ->
@@ -199,14 +202,7 @@ private fun lateFeedbackState(
                 RunAction.RETRY,
                 { actions.onRetryFeedback(app) },
                 feedbackAction = true,
-                explanation = tr(R.string.run_tile_picture_retry_why),
+                note = tr(R.string.night_tile_saved),
             )
-        else ->
-            CrewRunAppState(
-                tr(R.string.run_tile_uploading_picture),
-                Lucide.CloudUpload,
-                does = RunAction.WRITE,
-                feedbackAction = true,
-                busy = true,
-            )
+        else -> CrewRunAppState(tr(R.string.night_feedback_going), Lucide.CloudUpload, feedbackAction = true)
     }

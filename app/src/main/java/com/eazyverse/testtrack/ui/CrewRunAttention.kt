@@ -13,8 +13,8 @@ internal data class CrewRunAttention(
 }
 
 /**
- * Apps Run all leaves out because they need an update. Installs, pictures and private feedback have
- * cards of their own ([FeedbackRunCard]), so an app that is only late with its feedback is not here.
+ * Apps Run all leaves out because they need an update. Installs and pictures have cards of their own and
+ * private feedback its ask ([FeedbackAsk]), so an app that is only late with its feedback is not here.
  */
 internal fun crewRunAttention(
     tonight: List<CrewApp>,

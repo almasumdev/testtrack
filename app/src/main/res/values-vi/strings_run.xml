@@ -33,13 +33,9 @@
     <string name="run_tile_opened">Tối nay đã mở</string>
     <string name="run_tile_optional">Tối nay không bắt buộc</string>
     <string name="run_tile_ready">Sẵn sàng test</string>
-    <string name="run_tile_feedback_overdue">Quá hạn góp ý</string>
-    <string name="run_tile_feedback_why">Gửi góp ý riêng trên Google Play thì lượt test mới được tính.</string>
     <string name="run_tile_feedback_sent">Đã gửi góp ý</string>
     <string name="run_tile_picture_not_sent">Chưa gửi được ảnh</string>
-    <string name="run_tile_picture_retry_why">Ảnh góp ý vẫn lưu trên máy. Thử lại để gửi.</string>
     <string name="run_tile_uploading_picture">Đang gửi ảnh</string>
-    <string name="run_tile_private_overdue">Quá hạn góp ý riêng</string>
     <string name="run_tile_private_by">Góp ý riêng [b]chậm nhất ngày %1$d[/b]</string>
 
     <!-- The row of small app icons, read out by TalkBack. Each %s is one of the four counts below. -->
@@ -156,9 +152,6 @@
     <string name="run_choice_use_saved">Chọn ảnh có sẵn</string>
 
     <!-- Apps that "Run all" leaves out: the line under "Updates" and the sheet its View button opens. -->
-    <plurals name="run_attention_feedback">
-        <item quantity="other">%1$d app chờ bạn góp ý</item>
-    </plurals>
     <plurals name="run_attention_update">
         <item quantity="other">%1$d app cần cập nhật</item>
     </plurals>

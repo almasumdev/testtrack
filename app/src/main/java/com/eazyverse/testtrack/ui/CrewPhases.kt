@@ -59,7 +59,9 @@ private fun CrewList(
         content { sheet = it }
     }
     sheet?.withSignInOf(crew)?.let {
-        CrewRowSheet(it, crew.name, actions, canReport = crew.canReport, volunteer = crew.volunteer != null) { sheet = null }
+        CrewRowSheet(it, crew.name, actions, canReport = crew.canReport, volunteer = crew.volunteer != null, crewId = crew.id) {
+            sheet = null
+        }
     }
 }
 
@@ -324,11 +326,7 @@ fun CrewRunPhase(
     // A row needs its seat; one the crew has no seat for (a list caught mid-change) is left out.
     val order = runOrder(rememberKeptOrder(), crew)
     val apps = crewRunAppEntries(crew, actions.isInstalled).inOrder(order) { it.app.id }.filter { seatOf(it.app) != null }
-    // What Open all opens: on this phone, and nothing the server is known to refuse.
-    val here = openAllOf(owed, { actions.copyOf(it) }, actions.sendingPicture)
-    val missing = owed.filter { !actions.isInstalled(it.packageName) }
     val notHere = runMissing(crew, owed, actions.isInstalled)
-    val refused = owed.filter { refusedHere(it, actions.copyOf(it.packageName)) }
     val blockers = openAllBlockers(night, { actions.copyOf(it) }, actions.sendingPicture).map { it.id }.toSet()
 
     CrewList(crew, actions) { onSheet ->
@@ -357,7 +355,7 @@ fun CrewRunPhase(
             }
             return@CrewList
         }
-        block { RunHero(night, owed, here, missing, refused, blockers.size, actions, order) }
+        block { RunHero(night, actions, order) }
         // Its own card, so at risk or the night's line never hides an app that isn't here.
         if (notHere.isNotEmpty()) {
             block {
@@ -396,6 +394,7 @@ fun CrewRunPhase(
                     entry.kind,
                     volunteer = crew.volunteer != null,
                     canReport = crew.canReport,
+                    lastNight = crew.runDays,
                 )
             }
         }

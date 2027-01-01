@@ -34,13 +34,9 @@
     <string name="run_tile_opened">Ouverte ce soir</string>
     <string name="run_tile_optional">Facultative ce soir</string>
     <string name="run_tile_ready">Prête à tester</string>
-    <string name="run_tile_feedback_overdue">Retour en retard</string>
-    <string name="run_tile_feedback_why">Envoyez un retour privé sur Google Play pour que les tests comptent.</string>
     <string name="run_tile_feedback_sent">Retour envoyé</string>
     <string name="run_tile_picture_not_sent">Capture non envoyée</string>
-    <string name="run_tile_picture_retry_why">La capture de votre retour est gardée sur ce téléphone. Réessayez pour l\'envoyer.</string>
     <string name="run_tile_uploading_picture">Envoi de la capture</string>
-    <string name="run_tile_private_overdue">Retour privé en retard</string>
     <string name="run_tile_private_by">Retour privé [b]au plus tard le soir %1$d[/b]</string>
 
     <!-- The row of small app icons, read out by TalkBack. -->
@@ -188,11 +184,6 @@
     <string name="run_choice_body">Votre temps est enregistré. Ajoutez une capture pour que ce test compte.</string>
     <string name="run_choice_retake">Refaire</string>
     <string name="run_choice_use_saved">Galerie</string>
-    <plurals name="run_attention_feedback">
-        <item quantity="one">%1$d app attend un retour</item>
-        <item quantity="many">%1$d apps attendent un retour</item>
-        <item quantity="other">%1$d apps attendent un retour</item>
-    </plurals>
     <plurals name="run_attention_update">
         <item quantity="one">%1$d app à mettre à jour</item>
         <item quantity="many">%1$d apps à mettre à jour</item>

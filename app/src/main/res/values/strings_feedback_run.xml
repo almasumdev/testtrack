@@ -1,17 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Private feedback on Google Play for a whole crew in one go: the row on the Run page, the steps,
+<!-- Private feedback on Google Play for a whole crew in one go: the steps,
      the control that floats over Google Play, and the page after the last app. Keys start with frun_. -->
 <resources>
-    <!-- The row on the Run page, under "9 apps need feedback". %1$d is a day of the run. -->
-    <string name="frun_row_by">On Google Play, by night %1$d</string>
-    <!-- The same once every one of them is late. -->
-    <string name="frun_row_late">Overdue. Tests don\'t count yet.</string>
-    <!-- The same when only some are late. %1$d is how many. -->
-    <plurals name="frun_row_late_some">
-        <item quantity="one">%1$d is overdue. Its tests don\'t count yet.</item>
-        <item quantity="other">%1$d are overdue. Their tests don\'t count yet.</item>
-    </plurals>
-
     <!-- The numbered steps in the dialog, after "Tap Start and allow screen sharing."
          "Private feedback to developer", "Write feedback", "Post" and "Done" are words on Google Play:
          use the ones Google Play shows in your language. -->

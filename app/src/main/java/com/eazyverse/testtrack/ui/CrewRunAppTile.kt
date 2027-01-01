@@ -1,14 +1,20 @@
 package com.eazyverse.testtrack.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.CircleCheck
 import com.composables.icons.lucide.CloudUpload
@@ -17,10 +23,11 @@ import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.MessageCircle
 import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.FeedbackTime
+import com.eazyverse.testtrack.domain.feedbackTime
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
-import com.eazyverse.testtrack.viewmodel.FeedbackUpload
 
 internal enum class CrewRunAppKind { REQUIRED, OPTIONAL, LEFT }
 
@@ -67,6 +74,8 @@ internal fun CrewRunAppTile(
     volunteer: Boolean = false,
     /** Report and Withdraw show: a volunteer has them only when the server says so. */
     canReport: Boolean = !volunteer,
+    /** The run's last night: feedback due on it is never late. */
+    lastNight: Int = CrewRules.RUN_DAYS,
 ) {
     val left = kind == CrewRunAppKind.LEFT
     val reports = !left && !app.reported && canReport
@@ -103,28 +112,66 @@ internal fun CrewRunAppTile(
         Spacer(Modifier.height(10.dp))
         val band = if (status.does == RunAction.ADD_SCREENSHOT) status.copy(run = { screenshotChoice = true }) else status
         val busy = actions.busySeat == app.id || status.busy
-        StatusLine(
-            band.icon,
-            band.text,
-            tone = band.tone,
-            info = band.explanation,
-            band = true,
-            actions =
-                if (band.action != null || band.alternate != null) {
-                    {
-                        band.action?.let { InlineAction(it, busy = busy, onClick = band.run) }
-                        band.alternate?.let { InlineAction(it, enabled = !busy, onClick = band.runAlternate) }
-                    }
-                } else {
-                    null
-                },
-        )
-        if (feedbackLine) FeedbackAction(app, actions)
+        if (band.note != null) {
+            NeedBand(band, band.note, busy)
+        } else {
+            StatusLine(
+                band.icon,
+                band.text,
+                tone = band.tone,
+                info = band.explanation,
+                band = true,
+                actions =
+                    if (band.action != null || band.alternate != null) {
+                        {
+                            band.action?.let { InlineAction(it, busy = busy, onClick = band.run) }
+                            band.alternate?.let { InlineAction(it, enabled = !busy, onClick = band.runAlternate) }
+                        }
+                    } else {
+                        null
+                    },
+            )
+        }
+        if (feedbackLine) FeedbackAction(app, actions, lastNight)
     }
     if (screenshotChoice) {
         CrewScreenshotChoice(app, actions) { screenshotChoice = false }
     }
 }
+
+/** What this app needs before it counts, on the warm band with the one filled button; under the words at large text. */
+@Composable
+private fun NeedBand(
+    state: CrewRunAppState,
+    note: String,
+    busy: Boolean,
+) {
+    val t = Tt.colors
+    val large = LocalDensity.current.fontScale > 1.3f
+    val pill = @Composable { state.action?.let { RowPill(it, PillKind.PRIMARY, busy = busy, onClick = state.run) } }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(t.warnBg, RoundedCornerShape(10.dp))
+            .padding(start = 10.dp, end = 9.dp, top = 4.dp, bottom = 4.dp),
+    ) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(state.icon, null, Modifier.size(15.dp), tint = state.tone.ink())
+            Spacer(Modifier.width(8.dp))
+            Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+                Text(state.text, style = NeedTitle, color = t.text)
+                Text(note, style = TextStyles.RowLine, color = t.text2)
+            }
+            if (!large) {
+                Spacer(Modifier.width(8.dp))
+                pill()
+            }
+        }
+        if (large) Box(Modifier.align(Alignment.End)) { pill() }
+    }
+}
+
+private val NeedTitle = tileStyle(14f, 18f, FontWeight.SemiBold)
 
 @Composable
 private fun ReportAction(
@@ -137,78 +184,110 @@ private fun ReportAction(
     enabled = !app.reported,
 ) { actions.onReport(seat) }
 
+/** The feedback this app still owes while its test is a matter of its own: by when, and Write. */
 @Composable
 private fun FeedbackAction(
     app: CrewApp,
     actions: CrewActions,
+    lastNight: Int,
 ) {
-    val upload = actions.feedbackUpload(app.id)
+    val line = feedbackLineOf(app, actions, lastNight)
     if (LocalDensity.current.fontScale > 1.3f) {
         Column(Modifier.fillMaxWidth()) {
-            FeedbackLabel(app, upload, Modifier.fillMaxWidth())
-            Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FeedbackButton(app, upload, actions)
-            }
+            FeedbackLabel(line, Modifier.fillMaxWidth().padding(top = 8.dp))
+            Box(Modifier.align(Alignment.End)) { FeedbackButton(line, app, actions) }
         }
         return
     }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FeedbackLabel(app, upload, Modifier.weight(1f))
-        FeedbackButton(app, upload, actions)
+        FeedbackLabel(line, Modifier.weight(1f))
+        FeedbackButton(line, app, actions)
     }
 }
 
-/** Write, busy while the picture goes up (nothing to tap), Retry when it did not go, or nothing once sent. */
+private enum class LineButton { WRITE, BUSY, RETRY, NONE }
+
+private class FeedbackLine(
+    val text: AnnotatedString,
+    val icon: ImageVector,
+    val ink: Color,
+    val button: LineButton,
+    /** Due tonight or tomorrow, or late: bold, with a soft pill in place of the plain button. */
+    val urgent: Boolean = false,
+)
+
+@Composable
+private fun feedbackLineOf(
+    app: CrewApp,
+    actions: CrewActions,
+    lastNight: Int,
+): FeedbackLine {
+    val t = Tt.colors
+    val upload = actions.feedbackUpload(app.id)
+
+    fun line(
+        text: Int,
+        icon: ImageVector,
+        ink: Color,
+        button: LineButton,
+        urgent: Boolean = false,
+    ) = FeedbackLine(AnnotatedString(tr(text)), icon, ink, button, urgent)
+    val quiet = SpanStyle(color = t.text3)
+    val time = if (app.feedbackLate) FeedbackTime.LATE else feedbackTime(app.day, app.feedbackDueDay, lastNight)
+    return when {
+        upload?.failed == true -> line(R.string.run_tile_picture_not_sent, Lucide.TriangleAlert, t.warn, LineButton.RETRY)
+        // Nothing to tap, but the line keeps the height the button gave it, so the tile never jumps.
+        upload?.sent == true -> line(R.string.run_tile_feedback_sent, Lucide.CircleCheck, t.ok, LineButton.NONE)
+        upload != null -> line(R.string.run_tile_uploading_picture, Lucide.CloudUpload, t.text2, LineButton.BUSY)
+        feedbackAfterInstall(app, actions) -> line(R.string.night_tile_after_install, Lucide.MessageCircle, t.text3, LineButton.NONE)
+        time == FeedbackTime.LATE -> line(R.string.night_tile_late, Lucide.MessageCircle, t.warn, LineButton.WRITE, urgent = true)
+        time == FeedbackTime.TONIGHT ->
+            line(R.string.night_tile_due_tonight, Lucide.MessageCircle, t.warn, LineButton.WRITE, urgent = true)
+        time == FeedbackTime.TOMORROW ->
+            line(R.string.night_tile_due_tomorrow, Lucide.MessageCircle, t.warn, LineButton.WRITE, urgent = true)
+        time == FeedbackTime.RUN_END ->
+            FeedbackLine(styled(R.string.night_tile_before_end, b = quiet), Lucide.MessageCircle, t.text2, LineButton.WRITE)
+        else -> {
+            val words = styled(R.string.run_tile_private_by, app.feedbackDueDay, b = quiet)
+            FeedbackLine(words, Lucide.MessageCircle, t.text2, LineButton.WRITE)
+        }
+    }
+}
+
 @Composable
 private fun FeedbackButton(
+    line: FeedbackLine,
     app: CrewApp,
-    upload: FeedbackUpload?,
     actions: CrewActions,
 ) {
-    when {
-        upload == null -> InlineAction(tr(R.string.run_action_write), enabled = actions.busySeat != app.id) { actions.onFeedback(app) }
-        upload.failed -> InlineAction(tr(R.string.common_retry)) { actions.onRetryFeedback(app) }
-        // Nothing to tap, but the line keeps the height the button gave it, so the tile never jumps.
-        upload.sent -> Spacer(Modifier.height(48.dp))
-        else -> InlineAction(tr(R.string.run_action_write), busy = true) {}
+    val write = tr(R.string.run_action_write)
+    val free = actions.busySeat != app.id
+    when (line.button) {
+        LineButton.WRITE ->
+            if (line.urgent) {
+                RowPill(write, PillKind.SOFT, enabled = free) { actions.onFeedback(app) }
+            } else {
+                InlineAction(write, enabled = free) { actions.onFeedback(app) }
+            }
+        LineButton.BUSY -> InlineAction(write, busy = true) {}
+        LineButton.RETRY -> InlineAction(tr(R.string.common_retry)) { actions.onRetryFeedback(app) }
+        LineButton.NONE -> Spacer(Modifier.height(48.dp))
     }
 }
 
 @Composable
 private fun FeedbackLabel(
-    app: CrewApp,
-    upload: FeedbackUpload?,
+    line: FeedbackLine,
     modifier: Modifier,
 ) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        val failed = upload?.failed == true
-        val sent = upload?.sent == true
-        val ink =
-            when {
-                sent -> Tt.colors.ok
-                app.feedbackLate || failed -> Tt.colors.warn
-                else -> Tt.colors.text2
-            }
-        val icon =
-            when {
-                failed -> Lucide.TriangleAlert
-                sent -> Lucide.CircleCheck
-                upload != null -> Lucide.CloudUpload
-                else -> Lucide.MessageCircle
-            }
-        Icon(icon, null, Modifier.size(14.dp), tint = ink)
+        Icon(line.icon, null, Modifier.size(14.dp), tint = line.ink)
         Spacer(Modifier.width(7.dp))
-        val quiet = SpanStyle(color = Tt.colors.text3)
         Text(
-            when {
-                failed -> AnnotatedString(tr(R.string.run_tile_picture_not_sent))
-                sent -> AnnotatedString(tr(R.string.run_tile_feedback_sent))
-                upload != null -> AnnotatedString(tr(R.string.run_tile_uploading_picture))
-                app.feedbackLate -> AnnotatedString(tr(R.string.run_tile_private_overdue))
-                else -> styled(R.string.run_tile_private_by, app.feedbackDueDay, b = quiet)
-            },
+            line.text,
             style = TextStyles.SmallNote,
-            color = ink,
+            fontWeight = if (line.urgent) FontWeight.SemiBold else null,
+            color = line.ink,
         )
     }
 }

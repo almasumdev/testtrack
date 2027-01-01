@@ -34,13 +34,9 @@
     <string name="run_tile_opened">Открыто сегодня</string>
     <string name="run_tile_optional">Сегодня по желанию</string>
     <string name="run_tile_ready">Можно тестировать</string>
-    <string name="run_tile_feedback_overdue">Отзыв просрочен</string>
-    <string name="run_tile_feedback_why">Отправьте личный отзыв в Google Play, чтобы тесты засчитывались.</string>
     <string name="run_tile_feedback_sent">Отзыв отправлен</string>
     <string name="run_tile_picture_not_sent">Скриншот не отправлен</string>
-    <string name="run_tile_picture_retry_why">Скриншот отзыва сохранён на телефоне. Повторите отправку.</string>
     <string name="run_tile_uploading_picture">Загружаем скриншот отзыва</string>
-    <string name="run_tile_private_overdue">Личный отзыв просрочен</string>
     <string name="run_tile_private_by">Личный отзыв [b]до конца дня %1$d[/b]</string>
 
     <!-- The row of small app icons, read out by TalkBack. -->
@@ -210,12 +206,6 @@
     <string name="run_choice_use_saved">Из сохранённых</string>
 
     <!-- Apps that "Run all" leaves out -->
-    <plurals name="run_attention_feedback">
-        <item quantity="one">%1$d приложение ждёт отзыва</item>
-        <item quantity="few">%1$d приложения ждут отзыва</item>
-        <item quantity="many">%1$d приложений ждут отзыва</item>
-        <item quantity="other">%1$d приложений ждут отзыва</item>
-    </plurals>
     <plurals name="run_attention_update">
         <item quantity="one">%1$d приложению нужно обновление</item>
         <item quantity="few">%1$d приложениям нужно обновление</item>

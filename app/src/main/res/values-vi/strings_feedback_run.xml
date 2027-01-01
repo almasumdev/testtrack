@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="frun_row_by">Trên Google Play, chậm nhất ngày %1$d</string>
-    <string name="frun_row_late">Quá hạn. Lượt test chưa được tính.</string>
-    <plurals name="frun_row_late_some">
-        <item quantity="other">%1$d app đã quá hạn. Lượt test của chúng chưa được tính.</item>
-    </plurals>
     <string name="frun_step_write">Trên Play, ở mục \"Phản hồi riêng cho nhà phát triển\", nhấn \"Viết phản hồi\".</string>
     <string name="frun_step_post">Viết điều bạn thấy, nhấn \"Đăng\" rồi \"Xong\".</string>
     <string name="frun_step_camera">Nhấn nút máy ảnh. App tiếp theo sẽ tự mở.</string>

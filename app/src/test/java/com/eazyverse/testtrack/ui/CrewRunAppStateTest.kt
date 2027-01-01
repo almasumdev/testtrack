@@ -60,14 +60,14 @@ class CrewRunAppStateTest {
         assertNull(state(app.copy(versionCode = 2, updateRequired = true), installed).alternate)
     }
 
-    @Test fun overdue_feedback_has_one_named_action_and_an_explanation() {
+    @Test fun late_feedback_has_one_named_action_and_says_why() {
         var written = false
         val feedback = CrewActions({}, {}, {}, {}, {}, {}, onFeedback = { written = true })
         val status = state(app.copy(feedbackLate = true), feedback)
-        assertEquals("Feedback overdue", status.text)
+        assertEquals("Needs your feedback", status.text)
         assertEquals("Write", status.action)
         assertTrue(status.feedbackAction)
-        assertNotNull(status.explanation)
+        assertEquals("Tests count once it is sent.", status.note)
         status.run()
         assertTrue(written)
     }
@@ -95,9 +95,10 @@ class CrewRunAppStateTest {
         assertEquals("Open", state(before, CrewActions({}, {}, {}, {}, {}, {}, localVersion = { 1L })).action)
     }
 
-    @Test fun optional_apps_keep_open_when_feedback_is_late() {
+    /** The server refuses an open of it like any other, so Open would be a dead end. */
+    @Test fun an_optional_app_with_late_feedback_asks_for_it_too() {
         val status = crewRunAppState(app.copy(feedbackLate = true), seat, CrewRunAppKind.OPTIONAL, actions)
-        assertEquals("Open", status.action)
-        assertFalse(status.feedbackAction)
+        assertEquals("Write", status.action)
+        assertEquals("Open", crewRunAppState(app, seat, CrewRunAppKind.OPTIONAL, actions).action)
     }
 }

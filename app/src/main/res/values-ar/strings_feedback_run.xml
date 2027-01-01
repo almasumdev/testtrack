@@ -1,15 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="frun_row_by">في Google Play، قبل نهاية اليوم %1$d</string>
-    <string name="frun_row_late">تأخرت. لا تُحتسب الاختبارات بعد.</string>
-    <plurals name="frun_row_late_some">
-        <item quantity="zero">لا تطبيقات متأخرة.</item>
-        <item quantity="one">تطبيق واحد متأخر. لا تُحتسب اختباراته بعد.</item>
-        <item quantity="two">تطبيقان متأخران. لا تُحتسب اختباراتهما بعد.</item>
-        <item quantity="few">%1$d تطبيقات متأخرة. لا تُحتسب اختباراتها بعد.</item>
-        <item quantity="many">%1$d تطبيقًا متأخرًا. لا تُحتسب اختباراتها بعد.</item>
-        <item quantity="other">%1$d تطبيق متأخر. لا تُحتسب اختباراتها بعد.</item>
-    </plurals>
     <string name="frun_step_write">في Google Play، ضمن الملاحظات الخاصة إلى المطوّر، اضغط على «كتابة ملاحظات وآراء».</string>
     <string name="frun_step_post">اكتب ما وجدته، واضغط على «نشر»، ثم «تم».</string>
     <string name="frun_step_camera">اضغط على زر الكاميرا. يفتح التطبيق التالي تلقائيًا.</string>

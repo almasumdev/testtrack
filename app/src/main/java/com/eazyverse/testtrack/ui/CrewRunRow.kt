@@ -10,7 +10,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.composables.icons.lucide.Lucide
+import com.composables.icons.lucide.MessageSquareText
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
@@ -28,6 +32,8 @@ fun CrewListRow(
     crew: Crew,
     onChat: () -> Unit = {},
     showApp: Boolean = true,
+    /** Its feedback picture is on its way, so the app no longer asks for it. */
+    feedbackGoing: (CrewApp) -> Boolean = { false },
     onOpen: () -> Unit,
 ) {
     val mine = crew.mine
@@ -48,9 +54,16 @@ fun CrewListRow(
         )
         // The crew's apps on every night, also when tonight owes nothing; faded once the reader's app is out.
         val showOpens = crew.strip.isNotEmpty()
+        // Tonight's apps whose opens count again only once their feedback is in.
+        val asking =
+            if (crew.out || crew.nightsDone) {
+                emptySet()
+            } else {
+                crew.apps.filter { it.feedbackLate && !it.done && !it.reported && !feedbackGoing(it) }.mapTo(HashSet()) { it.id }
+            }
         if (showOpens) {
             Spacer(Modifier.height(14.dp))
-            CrewRunAppIcons(crew, quiet = crew.out)
+            CrewRunAppIcons(crew, quiet = crew.out, asking = asking)
         }
         Spacer(Modifier.height(if (showOpens) 12.dp else 14.dp))
         CardStanding(
@@ -75,6 +88,16 @@ fun CrewListRow(
                 else -> null
             },
         )
+        if (asking.isNotEmpty()) {
+            Spacer(Modifier.height(6.dp))
+            IconLine(
+                Lucide.MessageSquareText,
+                Tt.colors.warn,
+                AnnotatedString(trn(R.plurals.night_row_first, asking.size)),
+                TextStyles.PageLine.copy(fontWeight = FontWeight.SemiBold),
+                Tt.colors.warn,
+            )
+        }
         if (crew.atRisk && !crew.out && crew.owed > 0) {
             Spacer(Modifier.height(8.dp))
             Text(

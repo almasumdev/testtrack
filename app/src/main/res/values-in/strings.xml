@@ -21,7 +21,6 @@
     <string name="crew_install">Install</string>
     <string name="crew_show_all">Lihat semua (%1$d)</string>
     <string name="crew_show_fewer">Ringkas</string>
-    <string name="crew_install_to_open_all">Install %1$d untuk buka semua</string>
     <plurals name="crew_open_all_locked">
         <item quantity="other">Install dulu untuk memakai Buka semua. Tidak bisa di-install? Laporkan.</item>
     </plurals>

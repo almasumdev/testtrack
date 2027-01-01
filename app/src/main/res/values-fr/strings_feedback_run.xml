@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="frun_row_by">Sur Google Play, avant la fin du soir %1$d</string>
-    <string name="frun_row_late">En retard. Les tests ne comptent pas encore.</string>
-    <plurals name="frun_row_late_some">
-        <item quantity="one">%1$d est en retard. Ses tests ne comptent pas encore.</item>
-        <item quantity="many">%1$d sont en retard. Leurs tests ne comptent pas encore.</item>
-        <item quantity="other">%1$d sont en retard. Leurs tests ne comptent pas encore.</item>
-    </plurals>
     <string name="frun_step_write">Sur Play, sous Commentaires privés au développeur, touchez Rédiger des commentaires.</string>
     <string name="frun_step_post">Écrivez ce que vous avez vu, touchez Publier, puis OK.</string>
     <string name="frun_step_camera">Touchez le bouton photo. L\'appli suivante s\'ouvre toute seule.</string>
