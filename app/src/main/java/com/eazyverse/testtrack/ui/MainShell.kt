@@ -95,6 +95,7 @@ fun MainShell(
     onSignOut: () -> Unit = {},
     onOpenAbout: () -> Unit = {},
     onOpenBlocked: () -> Unit = {},
+    onOpenHowTo: () -> Unit = {},
     onChangeAccount: () -> Unit = {},
     onOpenInvites: () -> Unit = {},
     /** A crew's own page, its chat from the chat mark on its tile, and a private test's page. */
@@ -373,6 +374,7 @@ fun MainShell(
                                         },
                                         onAbout = onOpenAbout,
                                         onBlocked = onOpenBlocked,
+                                        onHowTo = onOpenHowTo,
                                         onChangeAccount = onChangeAccount,
                                         onInvites = onOpenInvites,
                                         crews = crews,

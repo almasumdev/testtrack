@@ -66,6 +66,7 @@ class YouFlowTest {
             onMode = { done += it.name },
             onGroup = say("group"),
             onNotifications = say("notifications"),
+            onHowTo = say("how to"),
             onAbout = say("about"),
             onRate = say("rate"),
             onFeedback = say("feedback"),
@@ -85,6 +86,7 @@ class YouFlowTest {
             "Testers group",
             "Notifications",
             "Dark",
+            "How to use",
             "About TestTrack",
             "Enjoying TestTrack?",
             "You both get 100 tix",
@@ -99,6 +101,7 @@ class YouFlowTest {
                 "group",
                 "notifications",
                 ThemeMode.DARK.name,
+                "how to",
                 "about",
                 "rate",
                 "invite",
@@ -135,6 +138,8 @@ class YouFlowTest {
         bring("Share with other developers")
         gone.forEach { compose.onNodeWithText(it).assertDoesNotExist() }
         compose.onNodeWithText("Share with other developers").assertIsDisplayed()
+        tap("How to use")
+        assertEquals(listOf("how to"), done)
     }
 
     @Test

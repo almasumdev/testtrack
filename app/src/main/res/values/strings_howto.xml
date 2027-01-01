@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How to use, from the You page: a list of topics, and a page of short numbered steps for each.
+     Keys start with howto_. [b]..[/b] is bold. Most of what is bold is the name of a button or a tab
+     and is filled in from that button, so it always matches: %1$s in [b] is such a name. Each step is
+     one short line that tells the reader what to do. -->
+<resources>
+    <!-- Title of the page, and of the row that opens it. -->
+    <string name="howto_title">How to use</string>
+    <!-- The line under that row. -->
+    <string name="howto_row_line">Steps and short videos</string>
+    <!-- Button that opens the video on YouTube. -->
+    <string name="howto_watch">Watch</string>
+    <!-- Over the Watch button while the phone has no connection. -->
+    <string name="howto_offline">You\'re offline</string>
+    <!-- The video\'s two voices, each in its own language. -->
+    <string name="howto_voices" translatable="false">English, বাংলা</string>
+    <!-- Said to a Bangla reader as YouTube opens: choose Bangla under Audio track in its settings. -->
+    <string name="howto_bangla_hint" translatable="false">বাংলায় শুনতে ভিডিওর সেটিংস থেকে অডিও ট্র্যাকে গিয়ে বাংলা বেছে নিন।</string>
+
+    <!-- Headings over the topics. -->
+    <string name="howto_group_crew">Your first crew</string>
+    <string name="howto_group_tix">Earn tix</string>
+    <string name="howto_group_feedback">Feedback on your app</string>
+    <string name="howto_group_problem">Fix a problem</string>
+
+    <!-- The topics. Each is a row in the list and the title of its page. -->
+    <string name="howto_add_app">Add your app</string>
+    <string name="howto_take_seat">Take a seat in a crew</string>
+    <string name="howto_nightly">Open the apps every night</string>
+    <string name="howto_crew_ends">When a crew ends</string>
+    <string name="howto_tix">How tix work</string>
+    <string name="howto_review">Review an app</string>
+    <string name="howto_volunteer">Volunteer in a crew</string>
+    <string name="howto_check">Check a review</string>
+    <string name="howto_not_on_play">An app won\'t open on Play</string>
+    <string name="howto_not_verified">My app is not verified</string>
+    <string name="howto_not_counted">An app I opened didn\'t count</string>
+    <string name="howto_missed">I missed a night</string>
+
+    <!-- Steps several topics share. -->
+    <!-- %1$s is the name of a button. -->
+    <string name="howto_step_tap">Tap [b]%1$s[/b].</string>
+    <!-- %1$s is the You tab, %2$s a row on it. -->
+    <string name="howto_step_you_row">On the [b]%1$s[/b] tab, tap [b]%2$s[/b].</string>
+    <!-- "plus" is the round + button in the middle of the bottom bar. %1$s is a button in the menu it opens. -->
+    <string name="howto_step_plus">Tap plus, then [b]%1$s[/b].</string>
+    <!-- %1$s is a tab at the bottom, %2$s a tab at the top of its page. -->
+    <string name="howto_step_open_tab">Open [b]%1$s[/b], then the [b]%2$s[/b] tab.</string>
+    <string name="howto_step_open_then">Open [b]%1$s[/b], then [b]%2$s[/b].</string>
+    <string name="howto_step_allow">Allow usage access and screen sharing.</string>
+    <string name="howto_step_midnight">Finish before midnight, your time.</string>
+    <string name="howto_step_install">Install it from Google Play.</string>
+
+    <!-- Join the testers group. -->
+    <string name="howto_group_account">Check Google shows the same account you use in TestTrack.</string>
+    <!-- "Join group" is the button on Google\'s group page. -->
+    <string name="howto_group_join">Tap [b]Join group[/b].</string>
+    <string name="howto_group_back">Come back to TestTrack. It checks by itself.</string>
+    <!-- "posts" are the messages of a Google group. -->
+    <string name="howto_group_posts">Google may say you can\'t see posts. That\'s normal.</string>
+
+    <!-- Add your app. "Closed testing", "Testers" and "Google Groups" are names in Play Console: use the
+         names Play Console shows in your language. -->
+    <!-- %1$s is the choice on the Add an app page, "Closed testing". -->
+    <string name="howto_add_choose">Choose [b]%1$s[/b].</string>
+    <string name="howto_add_copy">Copy the testers group address.</string>
+    <string name="howto_add_testers">In Play Console, open your closed track\'s [b]Testers[/b] tab.</string>
+    <string name="howto_add_paste">Pick [b]Google Groups[/b], paste the address and save.</string>
+    <string name="howto_add_rollout">Roll out a release.</string>
+    <string name="howto_add_back">Back in TestTrack, pick your app and tap [b]%1$s[/b].</string>
+
+    <!-- Take a seat in a crew. -->
+    <string name="howto_seat_pick">Tap [b]%1$s[/b] and pick your app.</string>
+    <string name="howto_seat_login">Add a test account if your app needs a sign-in. Never use your own.</string>
+    <!-- Two boxes to tick on the Take a seat page: available in all countries, not limited to some devices. -->
+    <string name="howto_seat_boxes">Tick both boxes. Your test can\'t have country or device limits.</string>
+    <!-- %2$s is an amount such as "100 tix". -->
+    <string name="howto_seat_take">Tap [b]%1$s[/b]. It costs %2$s.</string>
+    <!-- "fills" is when other apps take the seats still free. -->
+    <string name="howto_seat_install">Install the other apps while the crew fills.</string>
+    <string name="howto_seat_starts">The run starts at midnight, your time, once every seat is filled.</string>
+
+    <!-- Open the apps every night. -->
+    <string name="howto_night_install">Install every app in your crew from Google Play.</string>
+    <string name="howto_night_leave">Leave each app open until its time is up.</string>
+    <!-- %1$d is a night of the run, such as 7. -->
+    <string name="howto_night_feedback">Send each app private feedback on Play by night %1$d.</string>
+
+    <!-- When a crew ends. -->
+    <!-- %1$s is the button "Claim 100 tix". -->
+    <string name="howto_ends_claim">Opened every app every night? Tap [b]%1$s[/b].</string>
+    <!-- "production access" is Google\'s permission to publish an app. -->
+    <string name="howto_ends_apply">In Play Console, apply for production access.</string>
+    <string name="howto_ends_honest">Answer Google\'s questions honestly.</string>
+    <!-- "either way" is whether Google said yes or no. -->
+    <string name="howto_ends_tell">When Google replies, tell us the answer in [b]%1$s[/b]. You get 10 tix either way.</string>
+
+    <!-- Crew chat. -->
+    <string name="howto_chat_open">Open [b]%1$s[/b], then your crew.</string>
+    <string name="howto_chat_mention">Type @ to mention a member or an app.</string>
+    <string name="howto_chat_hold">Press and hold a message to reply, copy or report.</string>
+
+    <!-- How tix work. -->
+    <string name="howto_tix_start">A new account starts with some tix.</string>
+    <!-- %1$s is the Circle tab. -->
+    <string name="howto_tix_earn">Earn more: review apps in [b]%1$s[/b], volunteer, or invite a developer.</string>
+    <string name="howto_tix_spend">Spend them on a crew seat or on feedback.</string>
+    <!-- %1$s is an amount such as "100 tix". -->
+    <string name="howto_tix_back">Open every app every night and the seat\'s %1$s come back.</string>
+
+    <!-- Review an app. -->
+    <string name="howto_review_pick">Open [b]%1$s[/b] and pick an app.</string>
+    <!-- The box says "I agree to the rules and this request." %1$s is the button "Start review". -->
+    <string name="howto_review_start">Read the rules, tick the box and tap [b]%1$s[/b].</string>
+    <string name="howto_review_use">Use it for the time shown.</string>
+    <string name="howto_review_leave">Leave your feedback on Google Play.</string>
+    <string name="howto_review_send">Send the screenshot.</string>
+    <!-- "No answer" from the app\'s developer. -->
+    <string name="howto_review_wait">No answer? It\'s accepted after a day. Keep the app installed until then.</string>
+
+    <!-- Volunteer in a crew. -->
+    <string name="howto_vol_pick">Tap [b]%1$s[/b] on a running crew.</string>
+    <!-- "in" is a member of the crew. -->
+    <string name="howto_vol_install">Install every app within 3 hours. Then you\'re in.</string>
+    <string name="howto_vol_nightly">Open them all every night, before midnight.</string>
+    <!-- %1$s is an amount such as "20 tix". A full night is one with every app opened. -->
+    <string name="howto_vol_pays">[b]%1$s[/b] for each full night.</string>
+    <!-- "left" is time left before midnight. -->
+    <string name="howto_vol_late">Joined with under 6 hours left? [b]Tonight is optional[/b] and still pays.</string>
+
+    <!-- Invite a developer. -->
+    <string name="howto_invite_send">Send it to a developer who\'s new to TestTrack.</string>
+    <string name="howto_invite_pays">They join a first crew within 60 days. When it finishes with their app in it, you both get [b]100 tix[/b].</string>
+
+    <!-- Ask for feedback. -->
+    <string name="howto_ask_app">Pick your app.</string>
+    <string name="howto_ask_count">Choose how many reviews.</string>
+    <!-- The three kinds of feedback. -->
+    <string name="howto_ask_level">Choose [b]%1$s[/b], [b]%2$s[/b] or [b]%3$s[/b].</string>
+    <string name="howto_ask_pay">Choose what each review pays.</string>
+    <!-- %1$s is the button "Ask for feedback". -->
+    <string name="howto_ask_post">Check the total and tap [b]%1$s[/b].</string>
+    <!-- "open reviews" are the ones nobody has done yet. -->
+    <string name="howto_ask_back">You pay now. Close early and the tix for open reviews come back.</string>
+
+    <!-- Check a review. -->
+    <string name="howto_check_open">Open the review.</string>
+    <string name="howto_check_find">Look at the screenshot and find the feedback on Google Play.</string>
+    <!-- %1$s is the button "Accept". -->
+    <string name="howto_check_accept">Tap [b]%1$s[/b] to pay the tester.</string>
+    <!-- %1$s is the button "Ask for a new one", which asks for a new screenshot. -->
+    <string name="howto_check_again">Can\'t find it? Tap [b]%1$s[/b].</string>
+    <!-- %1$s is the button "Refuse". -->
+    <string name="howto_check_refuse">Wrong review? Tap [b]%1$s[/b] and say why.</string>
+    <string name="howto_check_nothing">Do nothing and it\'s accepted after a day.</string>
+    <!-- %1$s is a length of time such as "24 hours". -->
+    <string name="howto_check_answer">If you refuse, the tester can answer once within %1$s. Then the TestTrack team decides.</string>
+
+    <!-- An app won\'t open on Play. -->
+    <string name="howto_play_account">Use the same Google account in the group and in Google Play.</string>
+    <string name="howto_play_wait">Just joined? Wait a few hours and try again.</string>
+    <string name="howto_play_report">Still not working? Open the app in your crew and tap [b]%1$s[/b].</string>
+
+    <!-- My app is not verified. The bold words are names in Play Console. -->
+    <string name="howto_verify_open">In Play Console, open [b]Closed testing[/b], then your track, then [b]Testers[/b].</string>
+    <string name="howto_verify_paste">Pick [b]Google Groups[/b], paste our group\'s address and save.</string>
+    <string name="howto_verify_rollout">Roll out a release to that track.</string>
+    <!-- %1$s is the button "Verify now". -->
+    <string name="howto_verify_now">In TestTrack, open your app and tap [b]%1$s[/b].</string>
+    <string name="howto_verify_slow">Play can take a few hours to show a new release.</string>
+
+    <!-- An app I opened didn\'t count. -->
+    <string name="howto_count_keep">Keep each app open until its time is up.</string>
+
+    <!-- I missed a night. -->
+    <!-- %1$s is a number of apps such as "3 apps". -->
+    <string name="howto_missed_what">A missed night means %1$s or more were not opened.</string>
+    <!-- "One" is one missed night, %1$d is how many in a row, such as 2. -->
+    <string name="howto_missed_out">One is a warning. Miss %1$d in a row and your app leaves the crew.</string>
+    <!-- %1$s is the button "Ask to get it back". -->
+    <string name="howto_missed_ask">To come back, open your crew and tap [b]%1$s[/b].</string>
+    <string name="howto_missed_say">Say what happened. The team usually answers within a day.</string>
+</resources>

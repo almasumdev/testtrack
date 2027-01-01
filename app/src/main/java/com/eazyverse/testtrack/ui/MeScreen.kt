@@ -78,6 +78,7 @@ internal fun MeScreen(
     notifications: Boolean,
     onSignOut: () -> Unit,
     onSignIn: () -> Unit = {},
+    onHowTo: () -> Unit = {},
     onAbout: () -> Unit = {},
     onBlocked: () -> Unit = {},
     onChangeAccount: () -> Unit = {},
@@ -145,6 +146,7 @@ internal fun MeScreen(
                     }
                 },
                 onNotifications = notify.tap,
+                onHowTo = onHowTo,
                 onAbout = onAbout,
                 onRate = {
                     ReviewMoment.markRated(context)

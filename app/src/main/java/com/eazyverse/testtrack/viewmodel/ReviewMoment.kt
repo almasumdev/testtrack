@@ -3,10 +3,9 @@ package com.eazyverse.testtrack.viewmodel
 import android.app.Activity
 import android.content.Context
 import androidx.core.content.edit
+import com.eazyverse.testtrack.data.RemoteValues
 import com.eazyverse.testtrack.data.Session
 import com.google.android.play.core.review.ReviewManagerFactory
-import com.google.firebase.remoteconfig.FirebaseRemoteConfig
-import com.google.firebase.remoteconfig.remoteConfigSettings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,8 +22,8 @@ import kotlinx.coroutines.tasks.await
  * already counted; the first list it ever sees is taken as the starting point, so an update does
  * not count everything that happened before it.
  *
- * The limits are Remote Config values with the doc's defaults compiled in, so a cold start with no
- * network behaves correctly and a limit can be changed without a release.
+ * The limits are Remote Config values with the doc's defaults compiled in ([RemoteValues]), so a cold
+ * start with no network behaves correctly and a limit can be changed without a release.
  */
 object ReviewMoment {
     private const val PREFS = "testtrack.review"
@@ -41,18 +40,6 @@ object ReviewMoment {
 
     private const val DAY = 24L * 60 * 60 * 1000
 
-    private val defaults: Map<String, Any> =
-        mapOf(
-            "review_enabled" to true,
-            "review_min_sessions" to 5L,
-            "review_min_days_installed" to 3L,
-            // One is enough: every value moment (a finished crew, a full refund, an accepted review) is
-            // a real one, and there is no Remote Config template, so this default is what users get.
-            "review_min_value_events" to 1L,
-            "review_cooldown_days" to 120L,
-            "review_max_per_year" to 2L,
-        )
-
     private val due = MutableStateFlow(false)
 
     /** True when a value moment has earned an ask that every limit allows; the shell shows it. */
@@ -63,22 +50,11 @@ object ReviewMoment {
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    private val config: FirebaseRemoteConfig? by lazy {
-        runCatching {
-            FirebaseRemoteConfig.getInstance().apply {
-                setConfigSettingsAsync(remoteConfigSettings { minimumFetchIntervalInSeconds = 12 * 60 * 60 })
-                setDefaultsAsync(defaults)
-            }
-        }.getOrNull()
-    }
-
-    private fun long(key: String) = config?.getLong(key) ?: (defaults[key] as Long)
-
     /** Once per process start: a session, and the limits fetched for next time. */
     fun onSessionStart(context: Context) {
         val store = prefs(context)
         store.edit { putInt(SESSIONS, store.getInt(SESSIONS, 0) + 1) }
-        runCatching { config?.fetchAndActivate() }
+        RemoteValues.refresh()
     }
 
     /**
@@ -150,20 +126,20 @@ object ReviewMoment {
 
     /** Every condition in the doc's "never ask when" list, and every threshold. */
     private fun allowed(context: Context): Boolean {
-        if (config?.getBoolean("review_enabled") == false) return false
+        if (!RemoteValues.flag("review_enabled")) return false
         if (troubled || !Session.onboardingDone) return false
         val store = prefs(context)
         if (store.getBoolean(ASKED, false) || store.getBoolean(OPTED_OUT, false)) return false
-        if (store.getInt(SESSIONS, 0) < long("review_min_sessions")) return false
-        if (store.getInt(VALUE_EVENTS, 0) < long("review_min_value_events")) return false
+        if (store.getInt(SESSIONS, 0) < RemoteValues.number("review_min_sessions")) return false
+        if (store.getInt(VALUE_EVENTS, 0) < RemoteValues.number("review_min_value_events")) return false
         val info = runCatching { context.packageManager.getPackageInfo(context.packageName, 0) }.getOrNull() ?: return false
         val now = System.currentTimeMillis()
-        if (now - info.firstInstallTime < long("review_min_days_installed") * DAY) return false
+        if (now - info.firstInstallTime < RemoteValues.number("review_min_days_installed") * DAY) return false
         if (now - info.lastUpdateTime < DAY) return false
         val last = store.getLong(LAST_ASKED, 0L)
-        if (last > 0 && now - last < long("review_cooldown_days") * DAY) return false
+        if (last > 0 && now - last < RemoteValues.number("review_cooldown_days") * DAY) return false
         val asks = store.getStringSet(ASKS, emptySet()).orEmpty().mapNotNull { it.toLongOrNull() }
-        return asks.count { now - it < 365 * DAY } < long("review_max_per_year")
+        return asks.count { now - it < 365 * DAY } < RemoteValues.number("review_max_per_year")
     }
 
     /**

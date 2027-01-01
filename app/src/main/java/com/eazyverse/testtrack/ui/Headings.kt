@@ -125,6 +125,9 @@ object TextStyles {
     /** A small photo chip's words: 12.5 on 16, bold. */
     val PhotoChipSmall = tileStyle(12.5f, 16f, FontWeight.Bold)
 
+    /** How long a video runs, over its picture's corner: 11 on 15, semibold, tabular. */
+    val VideoLength = tileStyle(11f, 15f, FontWeight.SemiBold).copy(fontFeatureSettings = "tnum")
+
     /** The line under an app's name, its package or developer: 12.5 on 15, medium. */
     val AppSubLine = tileStyle(12.5f, 15f, FontWeight.Medium)
 

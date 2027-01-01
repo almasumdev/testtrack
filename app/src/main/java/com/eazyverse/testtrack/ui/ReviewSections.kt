@@ -24,6 +24,7 @@ import androidx.compose.ui.text.Placeholder
 import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.eazyverse.testtrack.R
@@ -85,23 +86,29 @@ internal fun ReviewStep(
     info: AnnotatedString? = null,
     infoTitle: String = tr(R.string.review_more_about),
 ) {
+    RuleMarkedLine(
+        mark = { StepCircle(number, RuleMarkSize) },
+        text = body,
+        info = info,
+        infoTitle = infoTitle,
+    )
+}
+
+/** A step's number in a round of the tile's colour. It grows with the font (capped), so the digit never outgrows it. */
+@Composable
+internal fun StepCircle(
+    number: Int,
+    size: Dp,
+) {
     val t = Tt.colors
-    // The circle grows with the font (capped) so the digit never outgrows it; 16dp at 1.0x.
     val base = TextStyles.StepNumber
     val fontScale = with(LocalDensity.current) { base.fontSize.toDp().value / base.fontSize.value }
     val grow = fontScale.coerceIn(1f, STEP_SCALE_CAP)
     val ratio = grow / fontScale
     val digit = base.copy(fontSize = (base.fontSize.value * ratio).sp, lineHeight = (base.lineHeight.value * ratio).sp)
-    RuleMarkedLine(
-        mark = {
-            Box(Modifier.requiredSize(RuleMarkSize * grow).background(t.tile, CircleShape), contentAlignment = Alignment.Center) {
-                Text("$number", style = digit, color = t.tileInk, textAlign = TextAlign.Center)
-            }
-        },
-        text = body,
-        info = info,
-        infoTitle = infoTitle,
-    )
+    Box(Modifier.requiredSize(size * grow).background(t.tile, CircleShape), contentAlignment = Alignment.Center) {
+        Text("$number", style = digit, color = t.tileInk, textAlign = TextAlign.Center)
+    }
 }
 
 /**

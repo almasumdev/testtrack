@@ -82,6 +82,7 @@ private fun PagesGraph(
                 onSignOut = onSignOut,
                 onOpenAbout = { nav.push(Routes.ABOUT) },
                 onOpenBlocked = { nav.push(Routes.BLOCKED) },
+                onOpenHowTo = { nav.push(Routes.HOW_TO) },
                 onChangeAccount = { nav.push(Routes.CHANGE_ACCOUNT) },
                 onOpenInvites = { nav.push(Routes.INVITES) },
                 onOpenCrew = { nav.push(Routes.crew(it)) },
@@ -194,6 +195,7 @@ private fun PagesGraph(
 
         appRoutes(nav, openCrew, openCircle)
         chatRoutes(nav)
+        howToRoutes(nav)
         privateRoutes(nav)
         oldSettingsRoute(nav)
 

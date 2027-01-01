@@ -51,6 +51,12 @@ object Routes {
     /** The members you blocked, from the You page. */
     const val BLOCKED = "blocked-members"
 
+    /** How to use, from the You page, and one topic of it. See HowToRoutes.kt. */
+    const val HOW_TO = "how-to"
+    const val HOW_TO_TOPIC = "how-to/{topic}"
+
+    fun howTo(topic: String) = "how-to/${Uri.encode(topic)}"
+
     /** Changing the Google account you sign in with, from the You page. */
     const val CHANGE_ACCOUNT = "change-account"
 

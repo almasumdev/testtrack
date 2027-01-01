@@ -129,7 +129,7 @@ class YouShotsTest {
         toEnd: Boolean = false,
         page: @Composable () -> Unit,
     ) {
-        addMailApp()
+        compose.activity.addMailApp()
         val frame = Frame(compose)
         frame.show(idle = false) {
             TestTrackTheme(darkTheme = dark) {
@@ -157,7 +157,7 @@ class YouShotsTest {
         foot: String = "v2.",
         page: @Composable () -> Unit,
     ) {
-        addMailApp()
+        compose.activity.addMailApp()
         val frame = Frame(compose)
         frame.show(idle = false) {
             CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, scale)) {
@@ -178,20 +178,20 @@ class YouShotsTest {
         ImageIO.write(image.getSubimage(0, 0, image.width, height), "png", File(folder, "$name.png"))
         raw.delete()
     }
+}
 
-    /** Without one the Send feedback row is left out, as on a phone with no mail app. */
-    private fun addMailApp() {
-        val mail = ComponentName("com.example.mail", "com.example.mail.Compose")
-        shadowOf(compose.activity.packageManager).apply {
-            addActivityIfNotPresent(mail)
-            addIntentFilterForActivity(
-                mail,
-                IntentFilter(Intent.ACTION_SENDTO).apply {
-                    addCategory(Intent.CATEGORY_DEFAULT)
-                    addDataScheme("mailto")
-                },
-            )
-        }
+/** Without one the Send feedback row is left out, as on a phone with no mail app. */
+internal fun ComponentActivity.addMailApp() {
+    val mail = ComponentName("com.example.mail", "com.example.mail.Compose")
+    shadowOf(packageManager).apply {
+        addActivityIfNotPresent(mail)
+        addIntentFilterForActivity(
+            mail,
+            IntentFilter(Intent.ACTION_SENDTO).apply {
+                addCategory(Intent.CATEGORY_DEFAULT)
+                addDataScheme("mailto")
+            },
+        )
     }
 }
 

@@ -8,6 +8,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
 import com.composables.icons.lucide.ArrowLeftRight
 import com.composables.icons.lucide.Bell
+import com.composables.icons.lucide.CirclePlay
 import com.composables.icons.lucide.Info
 import com.composables.icons.lucide.Languages
 import com.composables.icons.lucide.LogOut
@@ -41,10 +42,10 @@ import mkit.ui.SectionHeading as KitHeading
 import mkit.ui.ThemeMode as KitThemeMode
 
 /*
- * The settings on the You page (MeScreen.kt), in groups by what each is for: what testing needs, how the
- * app looks, help and a word to us, and the account, with Sign out last. The rows, the groups, the theme
- * card and the update row are the shared UI kit's (mkit.ui) in TestTrack's own colours; see
- * ui/theme/TestTrackKit.kt.
+ * The settings on the You page (MeScreen.kt), in groups by what each is for: how the app
+ * looks, what testing needs, help and a word to us, and the account, with Sign out last. The rows, the
+ * groups, the theme card and the update row are the shared UI kit's (mkit.ui) in TestTrack's own
+ * colours; see ui/theme/TestTrackKit.kt.
  */
 
 /** Where the deletion request lives. The site owns the page. */
@@ -56,6 +57,7 @@ internal class SettingsActions(
     val onLanguage: () -> Unit = {},
     val onGroup: () -> Unit = {},
     val onNotifications: () -> Unit = {},
+    val onHowTo: () -> Unit = {},
     val onAbout: () -> Unit = {},
     val onRate: () -> Unit = {},
     val onFeedback: () -> Unit = {},
@@ -101,8 +103,8 @@ internal fun LazyListScope.settingsGroups(
     canEdit: Boolean,
     canChange: Boolean,
 ) {
-    if (!signedOut) item(key = "testing") { Column { Testing(view, actions) } }
     item(key = "appearance") { Column { Appearance(view, actions) } }
+    if (!signedOut) item(key = "testing") { Column { Testing(view, actions) } }
     item(key = "support") { Column { Support(actions, update) } }
     item(key = "feedback") { Column { Feedback(view, actions, signedOut) } }
     if (!signedOut) item(key = "account") { Column { Account(actions, canEdit, canChange) } }
@@ -206,8 +208,8 @@ private fun Testing(
 }
 
 /**
- * About, with the update last in the group. That one is there only while there is an update: its row
- * opens and closes itself.
+ * How to use and About, signed out too, with the update last in the group. That one is there only while
+ * there is an update: its row opens and closes itself.
  */
 @Composable
 private fun Support(
@@ -216,6 +218,13 @@ private fun Support(
 ) {
     KitHeading(tr(R.string.you_settings_support))
     RowGroup {
+        KitRow(
+            title = tr(R.string.howto_title),
+            subtitle = tr(R.string.howto_row_line),
+            icon = Lucide.CirclePlay,
+            trailing = RowTrailing.Chevron,
+            onClick = actions.onHowTo,
+        )
         // No privacy row: the About page carries the policy, in its footer.
         KitRow(
             title = tr(R.string.you_about_row_title),
