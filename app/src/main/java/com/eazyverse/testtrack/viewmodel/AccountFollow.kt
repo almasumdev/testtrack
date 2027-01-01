@@ -9,7 +9,10 @@ import com.eazyverse.testtrack.domain.sameEmail
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.net.Live
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 
 /**
@@ -24,7 +27,9 @@ object AccountFollow {
             launch {
                 ApiSession.signedInState.collect { signedIn ->
                     val busy = AccountSwitch.busy || MovedAccount.busy
-                    if (endedHere(signedIn, ApiSession.userId, Session.email, busy)) ApiAuth.ensureIfPossible(context)
+                    if (endedHere(signedIn, ApiSession.userId, Session.email, busy)) {
+                        carryOn { ApiAuth.ensureIfPossible(context) }
+                    }
                 }
             }
             launch {
@@ -41,6 +46,18 @@ object AccountFollow {
                 }
             }
         }
+}
+
+/**
+ * Runs [make] for a watcher that has to outlive it. The app also says "the session changed meanwhile"
+ * with a [CancellationException] when nothing was cancelled, so only a real cancel goes on up.
+ */
+internal suspend fun carryOn(make: suspend () -> Unit) {
+    try {
+        make()
+    } catch (_: CancellationException) {
+        currentCoroutineContext().ensureActive()
+    }
 }
 
 /**

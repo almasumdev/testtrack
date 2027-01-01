@@ -25,7 +25,7 @@ object ReviewKeep {
         context: Context,
         postId: String,
     ): ApiReview? {
-        val raw = prefs(context).getString(key(postId), null) ?: underGoogle(context, postId) ?: return null
+        val raw = prefs(context).getString(key(postId), null) ?: underGoogle(context, postId, AuthRepo.uid) ?: return null
         return runCatching { json.decodeFromString<ApiReview>(raw) }.getOrNull()
     }
 
@@ -40,14 +40,19 @@ object ReviewKeep {
 
     private fun key(postId: String) = "${ApiSession.userId.orEmpty()}:$postId"
 
-    /** One kept by an older build, under Google's id, moved to its new key as it is read. */
-    private fun underGoogle(
+    /**
+     * One kept by an older build, under Google's id [uid], moved to its new key as it is read. While our
+     * own id is not known, it is read where it is and moved another time.
+     */
+    internal fun underGoogle(
         context: Context,
         postId: String,
+        uid: String?,
     ): String? {
-        val uid = AuthRepo.uid ?: return null
+        if (uid == null) return null
         val old = "$uid:$postId"
         val raw = prefs(context).getString(old, null) ?: return null
+        if (ApiSession.userId == null) return raw
         prefs(context)
             .edit()
             .remove(old)
