@@ -102,7 +102,7 @@ internal class SeatAsk(
     var waiting by mutableStateOf(false)
         private set
 
-    /** The crews have been read since it was asked, so the Open tab may act. */
+    /** The crews have been read, so the Open tab may act. */
     var read by mutableStateOf(false)
         private set
 
@@ -110,12 +110,16 @@ internal class SeatAsk(
     var load by mutableIntStateOf(0)
         private set
 
-    /** Crews on Open, which also keeps the once-an-open move to Run away, and the crews read afresh. */
+    /**
+     * Crews on Open, which also keeps the once-an-open move to Run away. Crews already read are
+     * acted on at once, as the box's own button does; only an account not read yet waits for it.
+     */
     fun ask(context: Context) {
         crews.showTab(CrewPhase.OPEN)
-        crews.load(context)
-        load = crews.loads
-        read = false
+        val known = crews.known
+        if (!known) crews.load(context)
+        load = if (known) crews.answeredLoad else crews.loads
+        read = known
         waiting = true
     }
 

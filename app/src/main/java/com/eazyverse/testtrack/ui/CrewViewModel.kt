@@ -192,6 +192,9 @@ class CrewViewModel(
     internal var answeredLoad = 0
         private set
 
+    /** The server has answered for this account already, so what the crew box shows can be acted on. */
+    internal val known: Boolean get() = freshSeen && !signedOut
+
     val starts = CrewLoadStarts()
 
     /** Set by [preview]: the crews were put in by hand, and asking the server would replace them. */
