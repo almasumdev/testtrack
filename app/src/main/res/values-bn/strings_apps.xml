@@ -189,6 +189,7 @@
     <string name="apps_picker_title">কোন অ্যাপের ফিডব্যাক চান?</string>
     <string name="apps_picker_can_go">যে অ্যাপগুলোর ফিডব্যাক এখন চাইতে পারবেন।</string>
     <string name="apps_picker_none">আপনি এখনো কোনো অ্যাপ যোগ করেননি।</string>
+    <string name="apps_picker_no_match">\"%1$s\" নামে কোনো অ্যাপ পাওয়া যায়নি।</string>
     <string name="apps_picker_all_open">আপনার প্রতিটা অ্যাপেরই একটা রিকোয়েস্ট খোলা আছে।</string>
     <string name="apps_picker_add">নতুন অ্যাপ যোগ করুন</string>
 

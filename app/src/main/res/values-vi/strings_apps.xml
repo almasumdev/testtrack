@@ -184,6 +184,7 @@
     <string name="apps_picker_title">Xin góp ý cho app nào?</string>
     <string name="apps_picker_can_go">Các app có thể gửi lúc này.</string>
     <string name="apps_picker_none">Bạn chưa thêm app nào.</string>
+    <string name="apps_picker_no_match">Không có app nào khớp với \"%1$s\".</string>
     <string name="apps_picker_all_open">App nào của bạn cũng đang có yêu cầu mở.</string>
     <string name="apps_picker_add">Thêm app mới</string>
 

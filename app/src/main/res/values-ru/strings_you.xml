@@ -112,6 +112,7 @@
     <string name="you_settings_testing">Тестирование</string>
     <string name="you_settings_appearance">Оформление</string>
     <string name="you_settings_support">Поддержка</string>
+    <string name="you_settings_feedback">Отзывы</string>
     <string name="you_settings_account">Аккаунт</string>
     <string name="you_theme_title">Тема</string>
     <string name="you_theme_system">Системная</string>
@@ -119,6 +120,8 @@
     <string name="you_theme_dark">Тёмная</string>
     <string name="you_language_title">Язык</string>
     <string name="you_language_phone">Язык телефона</string>
+    <string name="you_language_search">Поиск языка</string>
+    <string name="you_language_none">Нет языков по запросу «%1$s».</string>
     <string name="you_group_title">Группа тестировщиков</string>
     <string name="you_group_joined_line">Авторы могут добавлять вас в тесты</string>
     <string name="you_group_join_line">Вступите, чтобы вас добавляли</string>

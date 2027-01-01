@@ -2,12 +2,10 @@ package com.eazyverse.testtrack.ui
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
@@ -85,27 +83,23 @@ internal fun SeatSignInSheet(
     onDismiss: () -> Unit,
 ) {
     val seat = edit.seat
-    PickerSheet(
+    TestersEditSheet(
         title = tr(R.string.seat_signin_edit_title),
-        subtitle = seat.appName,
+        appName = seat.appName,
+        edit = edit,
+        busy = busy,
+        notified = if (told) tr(R.string.common_edit_told) else null,
+        onSave = onSave,
         onDismiss = onDismiss,
-        skipHalf = true,
-        fitMax = 0.92f,
         leading = { AppMark(seat.packageName, seat.appName, seat.icon, size = 44.dp) },
-    ) { close ->
-        // From here rather than the save itself: a save can end after the phone was turned.
-        LaunchedEffect(edit.saved) { if (edit.saved) close {} }
-        SeatSignInForm(edit, busy, told, onSave)
-    }
+    ) { SeatSignInFields(edit, busy) }
 }
 
 @Composable
-private fun ColumnScope.SeatSignInForm(
+private fun SeatSignInFields(
     edit: SeatSignInEdit,
     busy: Boolean,
-    told: Boolean,
-    onSave: () -> Unit,
-) = TestersEditForm(edit, busy, notified = if (told) tr(R.string.common_edit_told) else null, onSave) {
+) {
     val draft = edit.draft
     edit.oldNote?.let { old ->
         TintBox { SignInDetails(old) }
@@ -141,7 +135,7 @@ private fun SignInEditPreview(dark: Boolean) =
         Surface {
             Column {
                 SeatSignInCard(seat) {}
-                SeatSignInForm(SeatSignInEdit(seat), busy = false, told = true) {}
+                SeatSignInFields(SeatSignInEdit(seat), busy = false)
             }
         }
     }

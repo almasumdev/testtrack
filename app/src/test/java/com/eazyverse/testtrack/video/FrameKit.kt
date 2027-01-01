@@ -102,6 +102,16 @@ internal fun windowRoots(): List<View> {
     return (views as List<View>).toList()
 }
 
+/**
+ * The focus goes to the window on top, as on a phone. Robolectric leaves it with the activity, and a
+ * keyboard then belongs to nobody in a sheet or a dialog.
+ */
+internal fun focusTopWindow() {
+    val root = windowRoots().last().parent
+    root.javaClass.getMethod("windowFocusChanged", Boolean::class.javaPrimitiveType).invoke(root, true)
+    ShadowLooper.idleMainLooper()
+}
+
 /** Where a window is drawn in the PNG: placed by its gravity over the activity, as Roborazzi does. */
 private fun View.placed(): android.graphics.Rect {
     val screen = windowRoots().first()
@@ -220,6 +230,9 @@ internal class Frame(
 ) {
     private val targets = Targets()
 
+    /** How many pixels of every window's bottom a keyboard takes; 0 while there is none. */
+    var keyboard = 0
+
     init {
         // Before anything builds an HTTP client, which takes the proxy it will always use.
         NoNetwork.install()
@@ -303,6 +316,8 @@ internal class Frame(
                 .setInsets(WindowInsetsCompat.Type.systemGestures(), bars)
                 .setVisible(WindowInsetsCompat.Type.statusBars(), true)
                 .setVisible(WindowInsetsCompat.Type.navigationBars(), true)
+                .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, keyboard))
+                .setVisible(WindowInsetsCompat.Type.ime(), keyboard > 0)
                 .build()
         windowRoots().forEach { ViewCompat.dispatchApplyWindowInsets(it, insets) }
     }

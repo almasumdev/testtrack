@@ -116,7 +116,6 @@
     </plurals>
     <string name="run_guide_setup">[b]Google Play[/b]\'den yükle, [b]kullanım erişimine[/b] izin ver ve test için [b]ekran paylaşımını[/b] onayla.</string>
     <string name="run_guide_midnight">Bugün açman gerekenleri [b]kendi saatinle gece yarısından[/b] önce bitir. Bekleyen görüntüler otomatik olarak tekrar gönderilir.</string>
-    <string name="run_guide_done">Tamam</string>
 
     <!-- Run tab, "Updates". -->
     <string name="run_updates_heading">Güncellemeler</string>

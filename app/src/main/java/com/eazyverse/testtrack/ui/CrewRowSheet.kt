@@ -59,14 +59,36 @@ internal fun CrewRowSheet(
     val seat = sheet.seat
     val installed = actions.isInstalled(seat.packageName)
 
+    val app = sheet.app
+    // An update out: getting it is the main thing, opening the old copy the second.
+    val update = app.takeIf { installed && app != null && olderHere(app, actions) }
+    val notPlay = installed && actions.sideloaded(seat.packageName)
+
     PickerSheet(
         title = seat.appName,
         onDismiss = onDismiss,
         subtitle = tr(R.string.run_sheet_by, seat.owner, crewShown(crewName)),
-        skipHalf = true,
         leading = { AppMark(seat.packageName, seat.appName, seat.icon, size = 44.dp) },
+        footer = { then ->
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                update?.let {
+                    Primary(tr(R.string.run_sheet_update_play), Modifier.fillMaxWidth()) { then { actions.onUpdateApp(it) } }
+                }
+                when {
+                    !installed || notPlay ->
+                        Primary(tr(R.string.run_sheet_install_play), Modifier.fillMaxWidth()) { then { actions.onInstall(seat) } }
+                    app != null && sheet.kind == SheetKind.TONIGHT ->
+                        Primary(tr(R.string.run_open_app, seat.appName), Modifier.fillMaxWidth()) { then { actions.onOpen(app) } }
+                    app != null && sheet.kind == SheetKind.DONE ->
+                        Secondary(tr(R.string.run_sheet_open_again, seat.appName), Modifier.fillMaxWidth()) {
+                            then { actions.onOpen(app) }
+                        }
+                    else -> Secondary(tr(R.string.run_sheet_open_page), Modifier.fillMaxWidth()) { then { actions.onInstall(seat) } }
+                }
+            }
+        },
     ) { then ->
-        Column(Modifier.fillMaxWidth().padding(bottom = 18.dp)) {
+        Column(Modifier.fillMaxWidth()) {
             Text(
                 tr(R.string.run_sheet_sign_in),
                 Modifier.padding(top = 4.dp, bottom = 8.dp),
@@ -87,42 +109,8 @@ internal fun CrewRowSheet(
                 }
             }
             Spacer(Modifier.height(16.dp))
-            val app = sheet.app
-            // An update out: getting it is the main thing, opening the old copy the second.
-            if (installed && app != null && olderHere(app, actions)) {
-                Text(
-                    updateLine(app, seat.owner),
-                    Modifier.padding(bottom = 10.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Tt.colors.text2,
-                )
-                Primary(tr(R.string.run_sheet_update_play), Modifier.fillMaxWidth()) { then { actions.onUpdateApp(app) } }
-                Spacer(Modifier.height(10.dp))
-            }
-            val notPlay = installed && actions.sideloaded(seat.packageName)
-            if (notPlay) {
-                Text(
-                    tr(R.string.run_sheet_not_from_play),
-                    Modifier.padding(bottom = 10.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Tt.colors.text2,
-                )
-            }
-            when {
-                !installed || notPlay ->
-                    Primary(tr(R.string.run_sheet_install_play), Modifier.fillMaxWidth()) { then { actions.onInstall(seat) } }
-                app != null && sheet.kind == SheetKind.TONIGHT ->
-                    Primary(
-                        tr(R.string.run_open_app, seat.appName),
-                        Modifier.fillMaxWidth(),
-                    ) { then { actions.onOpen(app) } }
-                app != null && sheet.kind == SheetKind.DONE ->
-                    Secondary(tr(R.string.run_sheet_open_again, seat.appName), Modifier.fillMaxWidth()) {
-                        then { actions.onOpen(app) }
-                    }
-                else -> Secondary(tr(R.string.run_sheet_open_page), Modifier.fillMaxWidth()) { then { actions.onInstall(seat) } }
-            }
-            Spacer(Modifier.height(12.dp))
+            update?.let { ActionNote(updateLine(it, seat.owner)) }
+            if (notPlay) ActionNote(tr(R.string.run_sheet_not_from_play))
             when {
                 sheet.kind == SheetKind.ASKED && seat.myVote == null ->
                     SheetOption(
@@ -168,6 +156,16 @@ internal fun CrewRowSheet(
         }
     }
 }
+
+/** Why the main button is what it is. */
+@Composable
+private fun ActionNote(text: String) =
+    Text(
+        text,
+        Modifier.padding(bottom = 12.dp),
+        style = MaterialTheme.typography.bodyMedium,
+        color = Tt.colors.text2,
+    )
 
 /** The sheet of the app in [seatId], as its row would open it; none where that row is not on the page. */
 @Composable

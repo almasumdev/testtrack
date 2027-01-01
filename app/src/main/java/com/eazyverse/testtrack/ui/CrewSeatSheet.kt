@@ -1,23 +1,18 @@
 package com.eazyverse.testtrack.ui
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,6 +51,9 @@ internal fun CrewSeatSheet(
 
     LaunchedEffect(Unit) { apps.attach(context) }
 
+    val failed = !loading && apps.apps.isEmpty() && apps.offline
+    var typed by rememberSaveable { mutableStateOf("") }
+
     PickerSheet(
         title = tr(R.string.seat_sheet_title),
         subtitle =
@@ -66,17 +64,22 @@ internal fun CrewSeatSheet(
                 else -> open?.let { tr(R.string.seat_sheet_in_crew, crewShown(it)) } ?: tr(R.string.seat_sheet_new_crew)
             },
         onDismiss = onDismiss,
-        tall = false,
-        skipHalf = true,
-        fitMax = 0.9f,
+        search = if (apps.apps.size > SEARCH_OVER) sheetSearch(typed, { typed = it }, tr(R.string.apps_pick_search)) else null,
+        footer = { close ->
+            if (failed) {
+                SeatBar(tr(R.string.common_try_again), Lucide.RefreshCw) { apps.load(context) }
+            } else {
+                SeatBar(tr(R.string.seat_sheet_add_new), Lucide.Plus) { close(onAddApp) }
+            }
+        },
     ) { close ->
         CrewSeatList(
             crews = crews,
             apps = apps,
             waiting = loading && apps.apps.isEmpty(),
+            failed = failed,
+            typed = typed.trim(),
             onPick = { picked -> close { onPick(picked.id) } },
-            onAdd = { close(onAddApp) },
-            onRetry = { apps.load(context) },
         )
     }
 }
@@ -98,20 +101,18 @@ private class SeatRow(
         }
 }
 
-/** Your apps, ready first, then those that can't go in, and a way to add another. */
+/** Your apps, ready first, then those that can't go in. [typed] narrows them. */
 @Composable
-private fun ColumnScope.CrewSeatList(
+private fun CrewSeatList(
     crews: CrewViewModel,
     apps: AppsViewModel,
     waiting: Boolean,
+    failed: Boolean,
+    typed: String,
     onPick: (AppEntry) -> Unit,
-    onAdd: () -> Unit,
-    onRetry: () -> Unit,
 ) {
     val t = Tt.colors
-    val scroll = rememberScrollState()
-    val failed = !waiting && apps.apps.isEmpty() && apps.offline
-    Column(Modifier.weight(1f, fill = false).verticalScroll(scroll)) {
+    Column {
         when {
             waiting ->
                 // Three tiles, not SKELETON_ROWS: this sheet sizes itself to its content, and ten
@@ -137,6 +138,7 @@ private fun ColumnScope.CrewSeatList(
             else -> {
                 val rows =
                     apps.apps
+                        .filter { typed.isEmpty() || it.name.contains(typed, true) || it.pkg.contains(typed, true) }
                         .map {
                             SeatRow(
                                 it,
@@ -144,6 +146,7 @@ private fun ColumnScope.CrewSeatList(
                                 seatNeed(it),
                             )
                         }.sortedBy { it.rank }
+                if (rows.isEmpty()) NothingFound(tr(R.string.apps_picker_no_match, typed))
                 val (blocked, ready) = rows.partition { it.block != null }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     ready.forEach { row ->
@@ -174,15 +177,4 @@ private fun ColumnScope.CrewSeatList(
             }
         }
     }
-    // A hairline over the bar only while there is more list than shows.
-    if (scroll.canScrollForward || scroll.canScrollBackward) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(t.hair))
-    }
-    Spacer(Modifier.height(12.dp))
-    if (failed) {
-        SeatBar(tr(R.string.common_try_again), Lucide.RefreshCw, onClick = onRetry)
-    } else {
-        SeatBar(tr(R.string.seat_sheet_add_new), Lucide.Plus, onClick = onAdd)
-    }
-    Spacer(Modifier.height(16.dp))
 }

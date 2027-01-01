@@ -41,7 +41,6 @@ import com.composables.icons.lucide.WifiOff
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
-import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.AuthViewModel
 import com.eazyverse.testtrack.viewmodel.MovedUi
 import com.eazyverse.testtrack.viewmodel.SignInUi
@@ -122,10 +121,6 @@ fun SignInSheet(
             if (done || back) onSignedIn() else onDismiss()
         },
         leading = { if (moved == null) SignInLead(ui) else MovedLead(moved) },
-        containerColor = Tt.colors.sheet,
-        topLine = Tt.colors.sheetLine,
-        handleGap = 16.dp,
-        headerGap = 12.dp,
         titleLiveRegion = true,
         dismissible = ui !is SignInUi.Working && (moved as? MovedUi.CanChangeBack)?.busy != true,
     ) { close ->

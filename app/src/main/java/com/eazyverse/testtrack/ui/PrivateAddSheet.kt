@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,18 +65,32 @@ internal fun PrivateAddSheet(
     val moving = refusal?.toMove == true && moveCard != null
     val refused = refusal?.takeIf { !moving && it.email.equals(email.trim(), ignoreCase = true) }
     val ready = looksLikeEmail(email) && refused == null && !moving && !busy
+    val scroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
     PickerSheet(
         title = tr(R.string.lobby_add_title),
         onDismiss = onDismiss,
         subtitle = tr(R.string.lobby_add_until, crewName),
         subtitleSingleLine = true,
-        skipHalf = true,
+        scroll = scroll,
         leading = { AppMark(packageName, appName, icon, size = 36.dp, ownIcon = true) },
+        footer = { close ->
+            Column {
+                if (moving && !busy) {
+                    AskHint(AskBlock.GROUP, shortBy = 0) { scope.launch { scroll.animateScrollTo(0) } }
+                    Spacer(Modifier.height(8.dp))
+                }
+                Primary(
+                    tr(R.string.lobby_add_send),
+                    Modifier.fillMaxWidth(),
+                    busy = busy,
+                    enabled = ready,
+                    mark = rememberVectorPainter(Lucide.Mail),
+                ) { onSend(email.trim()) { close {} } }
+            }
+        },
     ) { close ->
-        val send = { if (ready) onSend(email.trim()) { close {} } }
-        val scroll = rememberScrollState()
-        val scope = rememberCoroutineScope()
-        Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(top = 6.dp, bottom = 12.dp)) {
+        Column(Modifier.fillMaxWidth().padding(top = 6.dp)) {
             OutlinedField(
                 value = email,
                 onValueChange = { email = it.take(EMAIL_MAX) },
@@ -85,7 +98,7 @@ internal fun PrivateAddSheet(
                 leadingIcon = Lucide.Mail,
                 keyboardType = KeyboardType.Email,
                 imeAction = ImeAction.Send,
-                onImeAction = send,
+                onImeAction = { if (ready) onSend(email.trim()) { close {} } },
                 error = refused?.takeIf { it.noAccount }?.message,
                 hint = if (refused != null && !refused.noAccount) refused.message else tr(R.string.lobby_add_hint),
             )
@@ -108,19 +121,6 @@ internal fun PrivateAddSheet(
                 refused != null && refused.code in InviteRefusal.INLINE ->
                     FoundRow(refused.code, refused.email, refusedChip(refused.code), Modifier.padding(top = 12.dp))
             }
-            Spacer(Modifier.height(14.dp))
-            if (moving && !busy) {
-                AskHint(AskBlock.GROUP, shortBy = 0) { scope.launch { scroll.animateScrollTo(0) } }
-                Spacer(Modifier.height(8.dp))
-            }
-            Primary(
-                tr(R.string.lobby_add_send),
-                Modifier.fillMaxWidth(),
-                busy = busy,
-                enabled = ready,
-                mark = rememberVectorPainter(Lucide.Mail),
-                onClick = send,
-            )
         }
     }
 }

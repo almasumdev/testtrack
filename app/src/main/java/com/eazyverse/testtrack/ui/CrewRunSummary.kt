@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -149,16 +147,14 @@ internal fun CrewRunSummary(
 
 /** The approved top-card help stays within Run; it does not change or open a crew detail page. */
 @Composable
-private fun CrewNightlyGuide(onDismiss: () -> Unit) {
+internal fun CrewNightlyGuide(onDismiss: () -> Unit) {
     PickerSheet(
         title = tr(R.string.run_summary_guide),
         onDismiss = onDismiss,
         leading = { IconTile(Lucide.BookOpen, 36.dp, corner = 12.dp, glyph = 18.dp, tint = Tone.ACCENT.ink()) },
-        skipHalf = true,
-        fitMax = 0.9f,
-    ) { close ->
+    ) {
         Column(
-            Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()),
+            Modifier.fillMaxWidth().padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ReviewBullet(
@@ -171,8 +167,6 @@ private fun CrewNightlyGuide(onDismiss: () -> Unit) {
             )
             ReviewBullet(body = strong(R.string.run_guide_setup))
             ReviewBullet(body = strong(R.string.run_guide_midnight))
-            Secondary(tr(R.string.run_guide_done), Modifier.fillMaxWidth()) { close {} }
-            Spacer(Modifier.height(8.dp))
         }
     }
 }

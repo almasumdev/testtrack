@@ -175,6 +175,7 @@
     <string name="apps_picker_title">どのアプリで依頼しますか？</string>
     <string name="apps_picker_can_go">今依頼できるアプリです。</string>
     <string name="apps_picker_none">まだアプリを追加していません。</string>
+    <string name="apps_picker_no_match">「%1$s」に一致するアプリはありません。</string>
     <string name="apps_picker_all_open">どのアプリもすでに依頼中です。</string>
     <string name="apps_picker_add">新しいアプリを追加</string>
 

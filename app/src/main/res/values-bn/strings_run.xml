@@ -116,7 +116,6 @@
     </plurals>
     <string name="run_guide_setup">[b]Google Play[/b] থেকে ইনস্টল করুন, [b]usage access[/b] চালু করুন, আর রাউন্ডের জন্য [b]স্ক্রিন শেয়ার[/b]-এর অনুমতি দিন।</string>
     <string name="run_guide_midnight">[b]আপনার সময়ে রাত 12টার[/b] আগে আজ রাতের অ্যাপগুলো শেষ করুন। বাকি থাকা ছবি নিজে থেকেই আবার যায়।</string>
-    <string name="run_guide_done">ঠিক আছে</string>
 
     <!-- Run tab, the "Updates" section. -->
     <string name="run_updates_heading">আপডেট</string>

@@ -3,10 +3,6 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
@@ -62,21 +58,19 @@ internal fun PrivateInviteSheet(
         onDismiss = onDismiss,
         subtitle = tr(R.string.lobby_invite_subtitle_from, invite.ownerName),
         subtitleSingleLine = true,
-        skipHalf = true,
         leading = { AppMark(invite.packageName, invite.appName, invite.icon, size = 36.dp) },
-    ) { close ->
-        Column(Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
-            Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                SheetLine(Lucide.Play, AnnotatedString(tr(R.string.lobby_invite_open_when)))
-                SheetLine(Lucide.Eye, strong(R.string.lobby_invite_only_owner, invite.ownerName))
-                SheetLine(Lucide.Ticket, AnnotatedString(tr(R.string.lobby_invite_no_rules)))
-                SheetLine(Lucide.Calendar, AnnotatedString(tr(R.string.lobby_invite_ends_when, crewShown(invite.crewName))))
-            }
-            Spacer(Modifier.height(18.dp))
+        footer = { close ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Secondary(tr(R.string.lobby_invite_decline), Modifier.weight(1f), enabled = !busy) { onDecline { close {} } }
                 Primary(tr(R.string.lobby_invite_accept), Modifier.weight(1f), busy = busy) { onAccept { close {} } }
             }
+        },
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+            SheetLine(Lucide.Play, AnnotatedString(tr(R.string.lobby_invite_open_when)))
+            SheetLine(Lucide.Eye, strong(R.string.lobby_invite_only_owner, invite.ownerName))
+            SheetLine(Lucide.Ticket, AnnotatedString(tr(R.string.lobby_invite_no_rules)))
+            SheetLine(Lucide.Calendar, AnnotatedString(tr(R.string.lobby_invite_ends_when, crewShown(invite.crewName))))
         }
     }
 }

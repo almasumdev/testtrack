@@ -42,6 +42,7 @@ import com.eazyverse.testtrack.ui.CrewViewModel
 import com.eazyverse.testtrack.ui.GroupMoveActions
 import com.eazyverse.testtrack.ui.GroupMoveCard
 import com.eazyverse.testtrack.ui.GroupMoveDialog
+import com.eazyverse.testtrack.ui.GroupSheetActions
 import com.eazyverse.testtrack.ui.GroupSheetBody
 import com.eazyverse.testtrack.ui.GroupSheetFrame
 import com.eazyverse.testtrack.ui.MainTab
@@ -152,7 +153,7 @@ class GroupMoveShotsTest {
         val feed = feed()
         shot("03-join-sheet") {
             CircleShell(feed)
-            GroupSheetFrame(GroupUi.Join(opened = false), onDismiss = {}, moving = true) {
+            GroupSheetFrame(GroupUi.Join(opened = false), {}, moving = true, footer = { GroupSheetActions(GroupUi.Join(opened = false)) }) {
                 GroupSheetBody(GroupUi.Join(opened = false), Sam.email, TesterGroups.emailOf("g2"), moving = true)
             }
         }

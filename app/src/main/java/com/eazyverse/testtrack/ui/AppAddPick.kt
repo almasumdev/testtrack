@@ -1,7 +1,6 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,11 +12,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,7 +30,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.composables.icons.lucide.Check
 import com.composables.icons.lucide.CircleAlert
 import com.composables.icons.lucide.Clock
 import com.composables.icons.lucide.Lucide
@@ -43,6 +38,7 @@ import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.viewmodel.PhoneApp
+import mkit.ui.Kit
 
 /*
  * Adding an app from this phone: the picker sheet of the apps installed here, and the app picked
@@ -50,7 +46,7 @@ import com.eazyverse.testtrack.viewmodel.PhoneApp
  */
 
 /**
- * The apps on this phone as a picker, open at full height: search first, then one tile each with
+ * The apps on this phone as a picker: search first, then one tile each with
  * its own icon and its package under the name. Tapping a tile picks it and closes the sheet; the
  * one already picked has the soft wash and the check. A test build carries the red mark instead.
  */
@@ -63,28 +59,26 @@ internal fun PhoneAppSheet(
     onPick: (PhoneApp) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    PickerSheet(title = tr(R.string.apps_pick_title), full = true, onDismiss = onDismiss) { close ->
-        SearchField(search, onSearch, placeholder = tr(R.string.apps_pick_search))
-        Spacer(Modifier.height(12.dp))
+    PickerListSheet(
+        title = tr(R.string.apps_pick_title),
+        onDismiss = onDismiss,
+        search = sheetSearch(search, onSearch, tr(R.string.apps_pick_search)),
+    ) { close ->
         when {
-            apps == null -> PhoneAppsLoading(Modifier.weight(1f))
+            apps == null -> items(LOADING_ROWS) { PhoneAppLoading(it) }
             apps.isEmpty() ->
-                Text(
-                    if (search.isBlank()) {
-                        tr(R.string.apps_pick_none)
-                    } else {
-                        tr(R.string.apps_pick_no_match, search.trim())
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Tt.colors.text3,
-                    modifier = Modifier.padding(vertical = 16.dp, horizontal = 4.dp),
-                )
+                item {
+                    NothingFound(
+                        if (search.isBlank()) {
+                            tr(R.string.apps_pick_none)
+                        } else {
+                            tr(R.string.apps_pick_no_match, search.trim())
+                        },
+                    )
+                }
             else ->
-                LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    items(apps, key = { it.pkg }) { app ->
-                        PhoneAppTile(app, chosen = app.pkg == picked) { close { onPick(app) } }
-                    }
-                    item { Spacer(Modifier.height(8.dp)) }
+                items(apps, key = { it.pkg }) { app ->
+                    PhoneAppTile(app, chosen = app.pkg == picked) { close { onPick(app) } }
                 }
         }
     }
@@ -104,7 +98,7 @@ private fun PhoneAppTile(
         Modifier
             .fillMaxWidth()
             .heightIn(min = 68.dp)
-            .choiceTile(chosen, onClick = onClick)
+            .choiceTile(chosen, chosenFill = Kit.colors.wash, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -132,9 +126,7 @@ private fun PhoneAppTile(
             )
         } else {
             // The check's room is kept on every tile, so a name never shifts when it is chosen.
-            Box(Modifier.size(20.dp), contentAlignment = Alignment.Center) {
-                if (chosen) Icon(Lucide.Check, tr(R.string.apps_pick_picked), Modifier.size(18.dp), tint = t.tabSelected)
-            }
+            Box(Modifier.size(22.dp)) { if (chosen) PickedMark(tr(R.string.apps_pick_picked)) }
         }
     }
 }
@@ -176,27 +168,23 @@ private fun TestBuildMark(
     }
 }
 
-/** Tiles in the shape the apps will take, while this phone is asked for them. */
+/** A tile in the shape an app will take, while this phone is asked for them. */
 @Composable
-private fun PhoneAppsLoading(modifier: Modifier = Modifier) {
-    LazyColumn(modifier, verticalArrangement = Arrangement.spacedBy(8.dp), userScrollEnabled = false) {
-        items(LOADING_ROWS) { i ->
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 68.dp)
-                    .tileFrame()
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Skeleton(width = PhoneAppIcon, height = PhoneAppIcon, corner = 13.dp)
-                Spacer(Modifier.width(12.dp))
-                Column {
-                    Skeleton(width = NAMES[i % NAMES.size].dp, height = 14.dp)
-                    Spacer(Modifier.height(6.dp))
-                    Skeleton(width = PACKAGES[i % PACKAGES.size].dp, height = 11.dp)
-                }
-            }
+private fun PhoneAppLoading(i: Int) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 68.dp)
+            .tileFrame()
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Skeleton(width = PhoneAppIcon, height = PhoneAppIcon, corner = 13.dp)
+        Spacer(Modifier.width(12.dp))
+        Column {
+            Skeleton(width = NAMES[i % NAMES.size].dp, height = 14.dp)
+            Spacer(Modifier.height(6.dp))
+            Skeleton(width = PACKAGES[i % PACKAGES.size].dp, height = 11.dp)
         }
     }
 }
