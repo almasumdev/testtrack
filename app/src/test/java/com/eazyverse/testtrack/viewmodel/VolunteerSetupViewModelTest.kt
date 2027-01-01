@@ -79,7 +79,13 @@ class VolunteerSetupViewModelTest {
         val again = VolunteerSetupViewModel(SavedStateHandle(saved.keys().associateWith { saved.get<Any>(it) }), port)
         again.open(context, "s")
         idle()
-        assertTrue(again.view { PhoneCopy.NONE }!!.rows.single { it.app.seatId == "a" }.tried)
+        assertTrue(
+            again
+                .view { PhoneCopy.NONE }!!
+                .rows
+                .single { it.app.seatId == "a" }
+                .tried,
+        )
     }
 
     @Test fun aLookAskedForDuringAnotherFollowsIt() {

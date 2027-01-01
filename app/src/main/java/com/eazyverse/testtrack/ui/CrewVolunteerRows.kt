@@ -105,7 +105,9 @@ internal fun LazyListScope.volunteerSpots(section: VolunteerSection) {
                 when {
                     section.setup != null ->
                         AnnotatedString(tr(R.string.vset_one_at_a_time, crewShown(section.setup.crewName))) to Lucide.Hourglass
-                    section.waitUntil != null -> styled(R.string.vset_wait_all_note, shortDate(section.waitUntil), b = strong) to Lucide.Clock
+                    section.waitUntil != null ->
+                        styled(R.string.vset_wait_all_note, shortDate(section.waitUntil), b = strong) to
+                            Lucide.Clock
                     else ->
                         styled(
                             R.string.lobby_vol_no_app_needed,

@@ -43,7 +43,11 @@ internal fun LazyListScope.myVolunteerSpots(section: VolunteerSection) {
                 SetupCard(
                     setup,
                     section.setupView?.takeIf { it.setup.id == setup.id && it.setup.open },
-                    section.spots.orEmpty().firstOrNull { it.crewId == setup.crewId }?.icons.orEmpty(),
+                    section.spots
+                        .orEmpty()
+                        .firstOrNull { it.crewId == setup.crewId }
+                        ?.icons
+                        .orEmpty(),
                 ) { section.onContinue(setup.id) }
             }
             section.spots.orEmpty().filter { it.state == SpotState.VOLUNTEERING }.forEach { spot ->

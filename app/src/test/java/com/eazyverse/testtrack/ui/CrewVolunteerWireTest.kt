@@ -102,7 +102,13 @@ class CrewVolunteerWireTest {
 
     @Test
     fun `the crew says how many are setting up, or only that somebody is`() {
-        fun said(extra: String) = json.decodeFromString<CrewList>("{\"mine\":[${crew(6, extra)}]}").mine.single().toCrew().settingUp
+        fun said(extra: String) =
+            json
+                .decodeFromString<CrewList>("{\"mine\":[${crew(6, extra)}]}")
+                .mine
+                .single()
+                .toCrew()
+                .settingUp
         assertEquals(0, said(""))
         assertEquals(1, said(",\"setting_up\":true"))
         assertEquals(2, said(",\"setting_up\":true,\"setting_up_count\":2"))

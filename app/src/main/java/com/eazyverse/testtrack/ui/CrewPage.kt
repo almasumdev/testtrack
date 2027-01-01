@@ -46,7 +46,6 @@ import com.eazyverse.testtrack.viewmodel.skipOverlay
 import com.eazyverse.testtrack.viewmodel.vote
 import com.eazyverse.testtrack.viewmodel.withdrawReport
 
-
 /**
  * One crew on a page of its own, opened from any of Crew's tabs or from its app on My apps.
  *

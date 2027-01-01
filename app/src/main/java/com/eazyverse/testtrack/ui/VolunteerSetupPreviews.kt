@@ -12,7 +12,7 @@ import com.eazyverse.testtrack.domain.VolunteerSetup
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import java.time.Instant
 
-/* The setup's page in Android Studio. Every state of it is drawn by `VolunteerSetupShotsTest`. */
+// The setup's page in Android Studio. Every state of it is drawn by `VolunteerSetupShotsTest`.
 
 @Preview(name = "Setup, small phone", widthDp = 360)
 @Preview(name = "Setup, big text", widthDp = 360, fontScale = 1.5f)

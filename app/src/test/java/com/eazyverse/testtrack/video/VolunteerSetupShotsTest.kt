@@ -150,8 +150,7 @@ abstract class VolunteerSetupShots(
     @Test fun offline() = shot("11-offline") { Page(Setup.view(9).copy(offline = true)) }
 
     @Test
-    fun google() =
-        shot("12-google-away") { Page(Setup.view(14, Setup.setup.copy(paused = true, groupCheck = GroupCheck.UNREACHABLE))) }
+    fun google() = shot("12-google-away") { Page(Setup.view(14, Setup.setup.copy(paused = true, groupCheck = GroupCheck.UNREACHABLE))) }
 
     @Test fun finishing() = shot("13-all-installed") { Page(Setup.view(14).copy(checking = true)) }
 
@@ -225,8 +224,7 @@ abstract class VolunteerSetupShots(
     fun cantTwo() = shot("30-one-at-a-time") { Refused(StartRefusal("Crew 65", CantStart.SETTING_UP, setupId = "s")) }
 
     @Test
-    fun cantWait() =
-        shot("31-opens-later") { Refused(StartRefusal("Crew 65", CantStart.WAIT_CREW, Setup.now + Duration.ofHours(20))) }
+    fun cantWait() = shot("31-opens-later") { Refused(StartRefusal("Crew 65", CantStart.WAIT_CREW, Setup.now + Duration.ofHours(20))) }
 
     // ------------------------------------------------------------------ the crew tab
 

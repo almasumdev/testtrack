@@ -150,7 +150,15 @@ internal fun SetupHead(
             if (line.icon == null) {
                 Text(line.text, style = style, color = ink)
             } else {
-                IconLine(line.icon, if (line.warn) t.warn else t.accentInk, AnnotatedString(line.text), style, ink, iconSize = 13.dp, gap = 5.dp)
+                IconLine(
+                    line.icon,
+                    if (line.warn) t.warn else t.accentInk,
+                    AnnotatedString(line.text),
+                    style,
+                    ink,
+                    iconSize = 13.dp,
+                    gap = 5.dp,
+                )
             }
         }
     }
@@ -278,7 +286,12 @@ internal fun SetupStepButton(
         SetupStep.CheckAgain -> AgainButton(tr(R.string.sys_group_check_again), checking, onCheck)
         SetupStep.Checking -> Primary(tr(R.string.sys_group_button_checking), busy = true) {}
         SetupStep.ContinueHere ->
-            Primary(tr(R.string.vset_continue_here), busy = starting, mark = rememberVectorPainter(Lucide.Smartphone), onClick = onContinueHere)
+            Primary(
+                tr(R.string.vset_continue_here),
+                busy = starting,
+                mark = rememberVectorPainter(Lucide.Smartphone),
+                onClick = onContinueHere,
+            )
     }
 }
 

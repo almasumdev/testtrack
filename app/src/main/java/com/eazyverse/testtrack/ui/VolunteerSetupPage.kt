@@ -35,7 +35,6 @@ import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.PhoneCopy
 import com.eazyverse.testtrack.domain.SetupApp
 import com.eazyverse.testtrack.domain.SetupState
-import com.eazyverse.testtrack.domain.SetupStep
 import com.eazyverse.testtrack.domain.SetupView
 import com.eazyverse.testtrack.domain.VolunteerSetup
 import com.eazyverse.testtrack.domain.crewShown
@@ -107,7 +106,10 @@ fun VolunteerSetupPage(
     val kept = rememberKeptOrder()
     val view =
         vm.view { pkg -> phoneCopy(context, pkg) }?.takeIf { it.setup.id == id }?.let { fresh ->
-            val apps = fresh.setup.apps.map { it.seatId }.sorted()
+            val apps =
+                fresh.setup.apps
+                    .map { it.seatId }
+                    .sorted()
             fresh.copy(order = kept.of("$id $apps") { fresh.rows.map { it.app.seatId } })
         }
     var reporting by rememberSaveable { mutableStateOf<String?>(null) }
@@ -147,7 +149,12 @@ fun VolunteerSetupPage(
         uninstall = SetupUninstall(crews.uninstall.state, rememberUninstallActions(crews, setup?.crewId.orEmpty())),
     )
 
-    val app = view?.setup?.takeIf { it.open }?.apps?.firstOrNull { it.seatId == reporting }
+    val app =
+        view
+            ?.setup
+            ?.takeIf { it.open }
+            ?.apps
+            ?.firstOrNull { it.seatId == reporting }
     if (app != null) {
         SetupReportSheet(
             app.name,
@@ -282,7 +289,15 @@ internal fun VolunteerSetupBody(
                 setup == null || clearing -> Unit
                 setup.open ->
                     SetupDock {
-                        SetupStepButton(view.step, view.checking, rows, actions.onJoinGroup, actions.onCheck, actions.onContinueHere, starting)
+                        SetupStepButton(
+                            view.step,
+                            view.checking,
+                            rows,
+                            actions.onJoinGroup,
+                            actions.onCheck,
+                            actions.onContinueHere,
+                            starting,
+                        )
                     }
                 ending == null -> SetupDock { Primary(tr(R.string.vset_open_crew, crew)) { actions.onOpenCrew(setup.crewId) } }
                 else ->

@@ -16,4 +16,13 @@ fun CrewViewModel.chatSeen(crewId: String) {
  * read, a chat that must be read again, and a counted visit on a crew.
  */
 internal val CREW_LIVE_TYPES =
-    setOf("seat.mine", "visit.recorded", "volunteer.changed", "volunteer.setup", "private.changed", "chat.read", "chat.refresh", "crew.visit")
+    setOf(
+        "seat.mine",
+        "visit.recorded",
+        "volunteer.changed",
+        "volunteer.setup",
+        "private.changed",
+        "chat.read",
+        "chat.refresh",
+        "crew.visit",
+    )
