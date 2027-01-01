@@ -262,6 +262,8 @@ internal fun AppStartRow(
     action: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     pill: String? = null,
+    /** What the row opens is on its way: the pill shows it. */
+    pillBusy: Boolean = false,
 ) {
     val t = Tt.colors
     CrewCard(
@@ -297,6 +299,7 @@ internal fun AppStartRow(
                     modifier = Modifier.widthIn(max = ActionMaxWidth),
                     size = PillSize.SMALL,
                     touchTarget = false,
+                    busy = pillBusy,
                     onClick = onClick,
                 )
             } else if (action != null) {

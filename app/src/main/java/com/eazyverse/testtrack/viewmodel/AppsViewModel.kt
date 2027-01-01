@@ -63,6 +63,15 @@ class AppsViewModel : ViewModel() {
     var reading by mutableStateOf(false)
         private set
 
+    /** The phone's kept list was read and there is no app in it. */
+    private var keptNone by mutableStateOf(false)
+
+    /**
+     * Whether a sheet can list the apps now: they are here, or the phone or the server has said there
+     * are none, or the read has failed. Until then it would open empty and change under the reader.
+     */
+    val known: Boolean get() = apps.isNotEmpty() || keptNone || !loading
+
     /** Nobody is signed in. Not a fault, and not the same thing as being unable to reach us. */
     var signedOut by mutableStateOf(false)
         private set
@@ -199,6 +208,9 @@ class AppsViewModel : ViewModel() {
     /** The application context from the first load, for reading again on news from elsewhere. */
     private var context: Context? = null
 
+    /** The account the last load was started for. */
+    private var askedFor: String? = null
+
     /** Loads overlap (news, a return to the tab, an action); only the latest started may land. */
     private var loads = 0
 
@@ -215,7 +227,10 @@ class AppsViewModel : ViewModel() {
     }
 
     private fun showKept(kept: AppsOut) {
-        if (kept.apps.isEmpty()) return
+        if (kept.apps.isEmpty()) {
+            keptNone = true
+            return
+        }
         apps = kept.apps.map(ApiApp::toEntry)
         facts = kept.apps.associate { app -> app.id to app.toSeatFacts() }
         loading = false
@@ -235,8 +250,17 @@ class AppsViewModel : ViewModel() {
         viewModelScope.launch { MyAppsChanged.events.collect { context?.let(::load) } }
     }
 
+    /** Read ahead for the account signed in now, unless its list is here or on its way. */
+    fun warm(context: Context) {
+        val who = Session.email
+        if (who == null || (who != answeredFor && !(reading && who == askedFor))) load(context)
+    }
+
     fun load(context: Context) {
         this.context = context.applicationContext
+        // Another account than the list is for: nothing of the one before is shown while it is read.
+        if (answeredFor != null && answeredFor != Session.email) clearLists()
+        askedFor = Session.email
         // Only before the first answer. An empty list is an answer too: shimmering again on every
         // live update or return to the tab made "Nothing added yet" flicker in and out.
         if (!answered) loading = true
@@ -268,8 +292,11 @@ class AppsViewModel : ViewModel() {
                 // No connection and nothing shown yet: the kept apps stand in. Not for a server fault.
                 if (e is java.io.IOException && !answered && apps.isEmpty()) seedFromPhone(load, afterFailure = true)
             } finally {
-                loading = false
-                if (load == loads) reading = false
+                // An older one ending says nothing about the list still on its way.
+                if (load == loads) {
+                    loading = false
+                    reading = false
+                }
             }
         }
     }
@@ -277,11 +304,17 @@ class AppsViewModel : ViewModel() {
     /** Nobody is signed in: the last account's apps, facts and ticked boxes go, so the next never sees them. */
     private fun forgetAccount() {
         signedOut = true
+        clearLists()
+        live.channels(emptySet())
+    }
+
+    private fun clearLists() {
         answeredFor = null
+        answered = false
+        keptNone = false
         apps = emptyList()
         facts = emptyMap()
         ticked = emptyMap()
-        live.channels(emptySet())
     }
 
     /** Mark an app live once Play's public page shows it. From then on: feedback, never a crew. */

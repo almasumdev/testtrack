@@ -83,6 +83,7 @@ internal fun PickerSheet(
         search = search,
         footer = footer,
         overflows = remember(scroll) { { scroll.overflows } },
+        more = remember(scroll) { { scroll.overflows && scroll.canScrollForward } },
         // Each caller has its own room under the last of its content.
         end = 0.dp,
     ) { padding ->
@@ -120,6 +121,7 @@ internal fun PickerListSheet(
         search = search,
         footer = footer,
         overflows = remember(list) { { list.canScrollForward || list.canScrollBackward } },
+        more = remember(list) { { list.canScrollForward } },
         end = 24.dp,
     ) { padding ->
         val close = LocalSheetClose.current

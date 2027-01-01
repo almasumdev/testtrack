@@ -254,7 +254,6 @@
 
     <!-- Sheet where you pick the app that takes the seat. -->
     <string name="seat_sheet_title">Quelle app placer ?</string>
-    <string name="seat_sheet_getting">Récupération de vos apps.</string>
     <string name="seat_sheet_load_failed">Impossible de charger vos apps.</string>
     <string name="seat_sheet_no_apps">Vous n\'avez pas encore ajouté d\'app.</string>
     <string name="seat_sheet_in_crew">Prendre une place dans %1$s</string>

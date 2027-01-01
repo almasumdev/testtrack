@@ -75,6 +75,8 @@ private val ListGap = 8.dp
 @Composable
 fun FeedScreen(
     onAsk: () -> Unit = {},
+    /** The list of apps that [onAsk] opens is on its way. */
+    askBusy: Boolean = false,
     onReview: (String) -> Unit = {},
     onSignIn: () -> Unit = {},
     /** Signed out and tapped Review on a card: asked for an account with that reason. */
@@ -212,6 +214,7 @@ fun FeedScreen(
                                             tr(R.string.circle_feed_empty_body),
                                             action = tr(R.string.circle_ask_for_feedback),
                                             onAction = onAsk,
+                                            actionBusy = askBusy,
                                         )
                                     }
                                 } else {
@@ -286,6 +289,7 @@ fun FeedScreen(
                             reviews = vm.waiting,
                             loading = vm.waitingLoading,
                             onAsk = onAsk,
+                            askBusy = askBusy,
                             offline = vm.offline,
                             onRetry = { vm.load(context) },
                             signedOut = vm.signedOut,

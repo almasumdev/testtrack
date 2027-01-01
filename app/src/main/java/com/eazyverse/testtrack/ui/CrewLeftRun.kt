@@ -42,6 +42,7 @@ internal fun OwnerOutCard(
                     headline = tr(R.string.cpage_out_again_title),
                     line = tr(R.string.cpage_out_again_line, why),
                     action = tr(R.string.cpage_out_new_crew),
+                    actionBusy = actions.seatBusy,
                     onAction = actions.onTakeSeat,
                 )
             appeal == null && !mine.canAppeal ->
@@ -52,6 +53,7 @@ internal fun OwnerOutCard(
                     headline = tr(R.string.cpage_out_title),
                     line = tr(R.string.common_join_sentences, why, mine.appealBlocked.ifBlank { tr(R.string.cpage_out_cannot_ask) }),
                     action = tr(R.string.cpage_out_new_crew),
+                    actionBusy = actions.seatBusy,
                     onAction = actions.onTakeSeat,
                 )
             appeal == null ->
@@ -85,6 +87,7 @@ internal fun OwnerOutCard(
                             tr(R.string.cpage_out_team_said, appeal.answer)
                         },
                     action = tr(R.string.cpage_out_new_crew),
+                    actionBusy = actions.seatBusy,
                     onAction = actions.onTakeSeat,
                 )
         }

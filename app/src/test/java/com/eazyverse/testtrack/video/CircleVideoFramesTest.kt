@@ -225,7 +225,7 @@ class CircleVideoFramesTest {
         frame.show {
             Ground {
                 CircleShell(feed)
-                AppPickerSheet(listOf(s.focus), loading = false, onPick = {}, onAdd = {}, onDismiss = {})
+                AppPickerSheet(listOf(s.focus), failed = false, onPick = {}, onAdd = {}, onDismiss = {})
             }
         }
         frame.target("pickFocus", text(s.focus.name, clickable = true))

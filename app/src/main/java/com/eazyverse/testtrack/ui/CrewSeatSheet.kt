@@ -2,26 +2,19 @@ package com.eazyverse.testtrack.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.composables.icons.lucide.Lucide
 import com.composables.icons.lucide.Plus
 import com.composables.icons.lucide.RefreshCw
-import com.composables.icons.lucide.TriangleAlert
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.crewShown
 import com.eazyverse.testtrack.domain.tr
@@ -45,19 +38,15 @@ internal fun CrewSeatSheet(
 ) {
     val context = LocalContext.current
     val open = crews.open?.name
-    val loading = apps.loading || apps.reading
-
-    LaunchedEffect(Unit) { apps.attach(context) }
-
-    val failed = !loading && apps.apps.isEmpty() && apps.offline
+    // Stays while it is tried again: the button says so, and the list takes its place when it comes.
+    val failed = apps.apps.isEmpty() && apps.offline
     var typed by rememberSaveable { mutableStateOf("") }
 
     PickerSheet(
         title = tr(R.string.seat_sheet_title),
         subtitle =
             when {
-                loading && apps.apps.isEmpty() -> tr(R.string.seat_sheet_getting)
-                apps.offline && apps.apps.isEmpty() -> tr(R.string.seat_sheet_load_failed)
+                failed -> tr(R.string.seat_sheet_load_failed)
                 apps.apps.isEmpty() -> tr(R.string.seat_sheet_no_apps)
                 else -> open?.let { tr(R.string.seat_sheet_in_crew, crewShown(it)) } ?: tr(R.string.seat_sheet_new_crew)
             },
@@ -65,16 +54,15 @@ internal fun CrewSeatSheet(
         search = if (apps.apps.size > SEARCH_OVER) sheetSearch(typed, { typed = it }, tr(R.string.apps_pick_search)) else null,
         footer = { close ->
             if (failed) {
-                SeatBar(tr(R.string.common_try_again), Lucide.RefreshCw) { apps.load(context) }
+                AppsSheetButton(tr(R.string.common_try_again), Lucide.RefreshCw, busy = apps.reading) { apps.load(context) }
             } else {
-                SeatBar(tr(R.string.seat_sheet_add_new), Lucide.Plus) { close(onAddApp) }
+                AppsSheetButton(tr(R.string.seat_sheet_add_new), Lucide.Plus) { close(onAddApp) }
             }
         },
     ) { close ->
         CrewSeatList(
             crews = crews,
             apps = apps,
-            waiting = loading && apps.apps.isEmpty(),
             failed = failed,
             typed = typed.trim(),
             onPick = { picked -> close { onPick(picked.id) } },
@@ -104,7 +92,6 @@ private class SeatRow(
 private fun CrewSeatList(
     crews: CrewViewModel,
     apps: AppsViewModel,
-    waiting: Boolean,
     failed: Boolean,
     typed: String,
     onPick: (AppEntry) -> Unit,
@@ -112,20 +99,7 @@ private fun CrewSeatList(
     val t = Tt.colors
     Column {
         when {
-            waiting ->
-                // Three tiles, not SKELETON_ROWS: this sheet sizes itself to its content, and ten
-                // would open it tall and then shrink it once the apps arrive.
-                Column(verticalArrangement = Arrangement.spacedBy(AppRowGap)) {
-                    AppRowLoading(name = 120.dp, note = 160.dp)
-                    AppRowLoading(name = 96.dp, note = 182.dp)
-                    AppRowLoading(name = 134.dp, note = 146.dp)
-                }
-            failed ->
-                Row(Modifier.padding(horizontal = 2.dp), verticalAlignment = Alignment.Top) {
-                    Icon(Lucide.TriangleAlert, null, Modifier.padding(top = 1.dp).size(16.dp), tint = t.warn)
-                    Spacer(Modifier.width(8.dp))
-                    Text(tr(R.string.seat_sheet_offline), style = TextStyles.PageLine, color = t.text2)
-                }
+            failed -> AppsNotRead()
             apps.apps.isEmpty() ->
                 Text(
                     tr(R.string.seat_sheet_add_first),

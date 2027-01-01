@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -188,7 +189,9 @@ fun FloatingActionBar(
     icon: Painter? = null,
     /** The room either side: the page's gutter when it floats, none inside a card that has its own. */
     gutter: Dp = Gutter,
-) = FloatingActionBar(AnnotatedString(label), onClick, modifier, icon, gutter)
+    /** What it opens is on its way: a loader in the icon's place, and no taps. */
+    busy: Boolean = false,
+) = FloatingActionBar(AnnotatedString(label), onClick, modifier, icon, gutter, busy)
 
 /** [FloatingActionBar] for a label with a quieter part, as [styled] gives it. */
 @Composable
@@ -198,13 +201,14 @@ fun FloatingActionBar(
     modifier: Modifier = Modifier,
     icon: Painter? = null,
     gutter: Dp = Gutter,
+    busy: Boolean = false,
 ) {
     Box(
         modifier
             .fillMaxWidth()
             .padding(horizontal = gutter)
             .heightIn(min = 48.dp)
-            .tileFrame(onClick = onClick)
+            .tileFrame(onClick = if (busy) null else onClick)
             .padding(12.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -216,11 +220,15 @@ fun FloatingActionBar(
                 color = Tt.colors.tabSelected,
             )
         }
-        if (icon == null) {
+        if (icon == null && !busy) {
             text()
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(icon, contentDescription = null, tint = Tt.colors.tabSelected, modifier = Modifier.size(20.dp))
+                if (busy) {
+                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = Tt.colors.tabSelected)
+                } else if (icon != null) {
+                    Icon(icon, contentDescription = null, tint = Tt.colors.tabSelected, modifier = Modifier.size(20.dp))
+                }
                 Spacer(Modifier.width(8.dp))
                 text()
             }

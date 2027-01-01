@@ -1,12 +1,6 @@
 package com.eazyverse.testtrack.ui
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -69,13 +63,7 @@ internal fun NoPlayOptionSheet(
     ) {
         AnimatedContent(
             targetState = fallback,
-            transitionSpec = {
-                (
-                    fadeIn(tween(durationMillis = 240, delayMillis = 70)) +
-                        slideInVertically(tween(durationMillis = 300, delayMillis = 110)) { it / 5 }
-                ).togetherWith(fadeOut(tween(durationMillis = 150)))
-                    .using(SizeTransform(clip = false))
-            },
+            transitionSpec = { faceSwap() using null },
             label = "no-play-review",
         ) { showFallback ->
             NoPlayOptionBody(job, showFallback)

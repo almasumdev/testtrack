@@ -1,5 +1,6 @@
 package com.eazyverse.testtrack.ui
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
@@ -128,8 +129,14 @@ internal fun AppDetailsSheet(
         title = tr(R.string.apps_edit_title),
         onDismiss = onDismiss,
         footer = { close ->
-            Primary(tr(R.string.apps_save), busy = busy, enabled = name.isNotBlank() && changed) {
-                onSave(name.trim(), short.trim(), full.trim()) { close {} }
+            Column {
+                error?.let {
+                    FailureLine(AskFailure(tr(R.string.apps_edit_failed), it))
+                    Spacer(Modifier.height(12.dp))
+                }
+                Primary(tr(R.string.apps_save), busy = busy, enabled = name.isNotBlank() && changed) {
+                    onSave(name.trim(), short.trim(), full.trim()) { close {} }
+                }
             }
         },
     ) {
@@ -151,10 +158,6 @@ internal fun AppDetailsSheet(
             onFull = { typedFull = it.take(FeedRules.FULL_DESC_MAX).unless(app.fullDescription) },
             enabled = !busy,
         )
-        error?.let {
-            Spacer(Modifier.height(12.dp))
-            FailureLine(AskFailure(tr(R.string.apps_edit_failed), it))
-        }
     }
 }
 

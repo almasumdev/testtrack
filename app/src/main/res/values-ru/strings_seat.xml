@@ -277,7 +277,6 @@
 
     <!-- Sheet where you pick the app that takes the seat. -->
     <string name="seat_sheet_title">Какое приложение добавить?</string>
-    <string name="seat_sheet_getting">Загружаем ваши приложения.</string>
     <string name="seat_sheet_load_failed">Не удалось загрузить ваши приложения.</string>
     <string name="seat_sheet_no_apps">Вы ещё не добавили ни одного приложения.</string>
     <string name="seat_sheet_in_crew">Занять место: %1$s</string>
