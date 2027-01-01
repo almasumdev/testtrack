@@ -372,7 +372,12 @@ object FeedbackRun {
         VisitCameraService.onTaskRemovedHook = null
         VisitCameraService.stop(now.app)
         val cut = now.taken.size < now.stops.size
-        if (!cut) now.stops.map { it.crewId }.distinct().forEach { keepStopped(now, it, null) }
+        if (!cut) {
+            now.stops
+                .map { it.crewId }
+                .distinct()
+                .forEach { keepStopped(now, it, null) }
+        }
         end = ended(now.stops, now.taken.toSet(), failed)
         if (toFront) MainActivity.bringForward(now.app)
     }

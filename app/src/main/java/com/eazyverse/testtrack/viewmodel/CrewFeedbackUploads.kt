@@ -5,7 +5,6 @@ import android.net.Uri
 import androidx.compose.runtime.mutableStateMapOf
 import com.eazyverse.testtrack.data.Connectivity
 import com.eazyverse.testtrack.data.FeedbackStore
-import com.eazyverse.testtrack.data.ProofImages
 import com.eazyverse.testtrack.data.ServerUpload
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.domain.sameEmail
@@ -189,7 +188,11 @@ object CrewFeedbackUploads {
     /** Another try at every picture of this account that did not go. */
     fun retryAll(context: Context) {
         resume(context)
-        uploads.filterValues { it.failed }.keys.toList().forEach { retry(context, it) }
+        uploads
+            .filterValues { it.failed }
+            .keys
+            .toList()
+            .forEach { retry(context, it) }
     }
 
     /**
@@ -198,7 +201,11 @@ object CrewFeedbackUploads {
      */
     fun clearSent(landed: Set<String>) {
         val now = System.currentTimeMillis()
-        val showing = FeedbackRun.end?.stops?.mapTo(HashSet()) { it.seatId }.orEmpty()
+        val showing =
+            FeedbackRun.end
+                ?.stops
+                ?.mapTo(HashSet()) { it.seatId }
+                .orEmpty()
         var changed = false
         uploads.filterValues { it.sent }.forEach { (seat, up) ->
             if (seat !in showing && (seat in landed || now - up.sentAt > SENT_KEPT_MS)) {
@@ -395,7 +402,11 @@ object CrewFeedbackUploads {
         seatId: String,
         up: FeedbackUpload,
     ): FeedbackUpload? {
-        val file = up.uri.takeIf { it.scheme == "file" }?.path?.let(::File)
+        val file =
+            up.uri
+                .takeIf { it.scheme == "file" }
+                ?.path
+                ?.let(::File)
         if (file != null && FeedbackStore.ours(app, file)) {
             if (file.isFile) return up
             drop(seatId, up.pictureId)
@@ -430,7 +441,13 @@ object CrewFeedbackUploads {
                 var was = Connectivity.hasNetwork(app)
                 Connectivity.network(app).collect { now ->
                     // Only on its return, so a connection that answers nothing is not tried over and over.
-                    if (now && !was) uploads.filterValues { it.failed && it.offline }.keys.toList().forEach { retry(app, it) }
+                    if (now && !was) {
+                        uploads
+                            .filterValues { it.failed && it.offline }
+                            .keys
+                            .toList()
+                            .forEach { retry(app, it) }
+                    }
                     was = now
                 }
             }

@@ -287,7 +287,8 @@ private const val PICTURE_SHAPE = 0.65f
 
 @Composable
 private fun FeedbackRunSample() {
-    val stands = List(9) { FeedbackStand.SENT } + listOf(FeedbackStand.GOING, FeedbackStand.FAILED, FeedbackStand.FAILED, FeedbackStand.LEFT)
+    val stands =
+        List(9) { FeedbackStand.SENT } + listOf(FeedbackStand.GOING, FeedbackStand.FAILED, FeedbackStand.FAILED, FeedbackStand.LEFT)
     val all = stands.mapIndexed { i, it -> FeedbackResult(FeedbackStop("$i", "crew", "Pocket Recipes $i", "com.example.a$i", null), it) }
     FeedbackRunBody(FeedbackResults(all, cut = false), {}, {}, {}, {}, {})
 }

@@ -44,7 +44,13 @@ internal fun FeedbackRunHost(nav: NavHostController) {
             end.taken.isEmpty() -> FeedbackRun.clearEnd()
             end.stops.size == 1 -> {
                 Snacks.done(
-                    tr(R.string.frun_saved, end.stops.first().label.isolated()),
+                    tr(
+                        R.string.frun_saved,
+                        end.stops
+                            .first()
+                            .label
+                            .isolated(),
+                    ),
                     SnackAction(tr(R.string.frun_take_again)) { start(end.stops) },
                 )
                 FeedbackRun.clearEnd()

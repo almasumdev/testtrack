@@ -96,7 +96,15 @@ abstract class FeedbackRunShots(
 
     private val stops =
         Apps.running.apps.mapIndexed { i, app ->
-            FeedbackStop(app.id, "crew-63", app.label, app.packageName, Apps.running.seats.getOrNull(i)?.icon)
+            FeedbackStop(
+                app.id,
+                "crew-63",
+                app.label,
+                app.packageName,
+                Apps.running.seats
+                    .getOrNull(i)
+                    ?.icon,
+            )
         }
 
     /** Play's page with feedback on it, as the camera takes it. */
@@ -167,7 +175,13 @@ abstract class FeedbackRunShots(
     @Config(qualifiers = "+h520dp")
     fun row() =
         shot("row") {
-            val owed = Apps.running.copy(apps = Apps.running.apps.take(9).map { it.copy(done = false, reported = false) })
+            val owed =
+                Apps.running.copy(
+                    apps =
+                        Apps.running.apps
+                            .take(9)
+                            .map { it.copy(done = false, reported = false) },
+                )
             val old = owed.apps[0].copy(versionCode = 2, updateRequired = true)
             val actions =
                 CrewActions({}, {}, {}, {}, {}, {}, localVersion = { 1L }, feedbackStops = { crew ->
