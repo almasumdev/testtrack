@@ -15,7 +15,7 @@ Test fermé Google Play : trouvez 12 testeurs qui ouvrent votre app chaque jour.
 ## Full description
 
 ```
-Besoin de 12 testeurs pendant 14 jours ? TestTrack est une communauté de test fermé gratuite où les développeurs Android testent les apps des autres chaque jour. Trouvez 12 testeurs qui ouvrent vraiment votre app et des retours honnêtes de développeurs. (L'app elle-même est en anglais uniquement.)
+Besoin de 12 testeurs pendant 14 jours ? TestTrack est une communauté de test fermé gratuite où les développeurs Android testent les apps des autres chaque jour. Trouvez 12 testeurs qui ouvrent vraiment votre app et des retours honnêtes de développeurs. (L'app elle-même est en français.)
 
 Sur un nouveau compte développeur personnel, Google Play exige un test fermé avec au moins 12 testeurs, inscrits 14 jours de suite, avant de pouvoir demander l'accès à la production. Trouver douze personnes est dur, les garder au neuvième jour l'est encore plus. TestTrack fonctionne car c'est une communauté de testeurs de gens dans votre situation : eux aussi ont besoin de testeurs. Vous cherchez « 12 testers 14 days » ? C'est ici.
 
@@ -23,7 +23,7 @@ COMMENT FONCTIONNE UNE ÉQUIPE
 
 Une équipe réunit 15 développeurs, chacun avec une app en test fermé. Pendant qu'elle se remplit, les membres rejoignent les tests des autres sur Google Play et partagent des identifiants. Si une app ne s'installe pas chez les autres, deux signalements la renvoient à son propriétaire avant que les 14 jours de quiconque ne commencent.
 
-Quand les 15 places sont prises, l'équipe démarre à minuit dans votre fuseau horaire. Chaque jour, vous ouvrez les 14 autres apps. Le bouton « Open all » vous les fait parcourir une par une. Chaque app reste ouverte 20 secondes, TestTrack prend une photo à un moment aléatoire : le tour dure quelques minutes. Le soir, TestTrack vous rappelle s'il en reste.
+Quand les 15 places sont prises, l'équipe démarre à minuit dans votre fuseau horaire. Chaque jour, vous ouvrez les 14 autres apps. Le bouton « Tout ouvrir » vous les fait parcourir une par une. Chaque app reste ouverte 20 secondes, TestTrack prend une photo à un moment aléatoire : le tour dure quelques minutes. Le soir, TestTrack vous rappelle s'il en reste.
 
 Trois apps non ouvertes ou plus, ou aucune : journée manquée. Une journée manquée est un avertissement. Deux de suite et votre app quitte l'équipe. Ouvrez tout pendant les 14 jours et les tix de votre place vous sont rendus en totalité. 15 places pour une règle de 12 : de la marge si quelqu'un abandonne.
 
@@ -32,7 +32,7 @@ POURQUOI VOS TESTEURS RESTENT
 • Chacun dépend des autres : ils ouvrent votre app comme vous ouvrez la leur.
 • Chaque ouverture est prouvée par les relevés d'Android et une photo de votre app, pas par un simple bouton.
 • La page de l'équipe montre qui a ouvert votre app chaque jour, avec la photo de chaque visite.
-• Record garde chaque tour terminé pour votre demande d'accès.
+• L'Historique garde chaque tour terminé pour votre demande d'accès.
 
 PLUS DE MONDE POUR TESTER VOTRE APP
 
