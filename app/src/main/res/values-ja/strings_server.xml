@@ -22,6 +22,7 @@
     <string name="srv_account_not_found">このアカウントは見つかりません。</string>
     <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
     <string name="srv_account_moved">このTestTrackアカウントのログインは%1$sに変わりました。そのGoogleアカウントを使うか、サポートにご連絡ください。</string>
+    <string name="srv_account_moved_update">このTestTrackアカウントのログインは%1$sに変わりました。元に戻すには、Google PlayでTestTrackをアップデートしてください。</string>
     <string name="srv_account_change_off">現在、Googleアカウントの変更はできません。</string>
     <string name="srv_account_change_fresh">時間がかかりすぎました。Googleアカウントをもう一度確認してください。</string>
     <string name="srv_account_change_wrong">このTestTrackアカウントで使っているGoogleアカウントではありません。</string>

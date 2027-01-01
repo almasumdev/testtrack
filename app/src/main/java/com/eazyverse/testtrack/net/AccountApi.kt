@@ -2,6 +2,9 @@ package com.eazyverse.testtrack.net
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 
 /*
  * Changing the Google account of one TestTrack account, over the wire.
@@ -33,6 +36,8 @@ class AccountUndoIn(
     @SerialName("id_token") val idToken: String,
     @SerialName("device_fp") val deviceFp: String,
     @SerialName("push_token") val pushToken: String,
+    /** The account this phone means, where it knows: a change of another one is then refused. */
+    @SerialName("user_id") val userId: String? = null,
 )
 
 /** What a change would do, before it is made. */
@@ -61,6 +66,21 @@ class AccountTokens(
 
 suspend fun Api.accountCheck(body: AccountProofsIn): AccountCheck = post("/auth/account/check", body, authed = false)
 
-suspend fun Api.accountChange(body: AccountChangeIn): AccountTokens = post("/auth/account/change", body, authed = false)
+/** No answer within [limitMs] is a failed call, whatever the server made of it. */
+suspend fun Api.accountChange(
+    body: AccountChangeIn,
+    limitMs: Long,
+): AccountTokens = send(json.encodeToString(body).posted("/auth/account/change", limitMs), authed = false)
 
-suspend fun Api.accountUndo(body: AccountUndoIn): AccountTokens = post("/auth/account/undo", body, authed = false)
+suspend fun Api.accountUndo(
+    body: AccountUndoIn,
+    limitMs: Long,
+): AccountTokens = send(json.encodeToString(body).posted("/auth/account/undo", limitMs), authed = false)
+
+/** Who this session is, for somebody waiting on the answer. */
+suspend fun Api.meSoon(limitMs: Long): Me = send(CallLimit.on(Request.Builder().url(url("/me")).get(), limitMs))
+
+private fun String.posted(
+    path: String,
+    limitMs: Long,
+): Request.Builder = CallLimit.on(Request.Builder().url(Api.url(path)).post(toRequestBody(Api.JSON)), limitMs)

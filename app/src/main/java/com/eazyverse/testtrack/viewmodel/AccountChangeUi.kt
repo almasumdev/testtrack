@@ -17,6 +17,8 @@ data class ChangeFacts(
     val closedTix: Int,
     val undoUntil: Long,
     val nextAt: Long,
+    /** How long the old account can take the change back. */
+    val undoDays: Int = 14,
 )
 
 /** The one line that says what went wrong, over a step that can be tried again. */
@@ -47,6 +49,11 @@ sealed interface AccountNote {
     /** Nothing was changed. [message] is the server's own sentence, or null for the screen's usual one. */
     data class Failed(
         val message: String? = null,
+    ) : AccountNote
+
+    /** Too many tries today, in the server's own [message]: nothing to press until tomorrow. */
+    data class Limited(
+        val message: String,
     ) : AccountNote
 
     /** No answer came, so it is not known whether it was changed. Trying again finds out. */
@@ -112,6 +119,9 @@ sealed interface AccountChangeUi {
         /** A team account, which a super admin changes. */
         val team: Boolean = false,
     ) : AccountChangeUi
+
+    /** It was changed, and this phone was signed out with the rest: the sign-in sheet says so, over a page that leaves. */
+    data object SignedOut : AccountChangeUi
 }
 
 /** What signing in with a changed account shows. */
@@ -127,6 +137,8 @@ sealed interface MovedUi {
         val undoUntil: Long,
         val busy: Boolean = false,
         val note: AccountNote? = null,
+        /** The new address in full, where the change was made on this phone: signing in with it comes first. */
+        val signInWith: String = "",
     ) : MovedUi
 
     /** Too late, or never possible from this account: write to support. */
@@ -135,6 +147,15 @@ sealed interface MovedUi {
         val movedTo: String,
         /** Null where there is no date to name. */
         val undoUntil: Long?,
+        val signInWith: String = "",
+        /** Only about signing in with [signInWith]. */
+        val note: AccountNote? = null,
+    ) : MovedUi
+
+    /** [account] is the one a change went to, and it was taken back from there to [backTo], partly hidden. */
+    data class Undone(
+        override val account: AccountFace,
+        val backTo: String,
     ) : MovedUi
 
     data class ChangedBack(

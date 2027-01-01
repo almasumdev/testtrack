@@ -2,19 +2,23 @@ package com.eazyverse.testtrack.viewmodel
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.AuthRepo
 import com.eazyverse.testtrack.data.Connectivity
 import com.eazyverse.testtrack.data.GoogleAccount
 import com.eazyverse.testtrack.data.RefusedAccountException
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.StarterNotice
+import com.eazyverse.testtrack.data.WrongPickException
 import com.eazyverse.testtrack.domain.completeSignIn
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.AccountMoved
 import com.eazyverse.testtrack.net.ApiAuth
 import com.eazyverse.testtrack.net.ApiError
@@ -34,6 +38,10 @@ import kotlinx.coroutines.launch
 class AuthViewModel : ViewModel() {
     private var signInJob: Job? = null
 
+    /** The address the last try was for, which its "try again" is for too. */
+    private var only: String? = null
+    private var lock = LockAsk()
+
     /**
      * What the sheet shows. Once there is an account it carries it, and the sheet shows it for a
      * beat before it goes, so somebody who has three Google accounts on the phone can see which of
@@ -49,18 +57,50 @@ class AuthViewModel : ViewModel() {
      */
     val moved: MovedUi? get() = MovedAccount.ui
 
-    fun changeBack(activity: Activity) = MovedAccount.changeBack(activity)
+    /** For the mail to support: the account the sheet is about, or the one signed in here. */
+    val address: String get() = moved?.account?.email?.ifEmpty { null } ?: Session.email.orEmpty()
+
+    /** On a phone that is signed in, its lock comes first: [askLock] shows it and [lockAnswered] goes on. */
+    fun changeBack(
+        activity: Activity,
+        askLock: (Intent) -> Unit,
+    ) {
+        val screen = if (MovedAccount.asksLock) phoneLock(activity, tr(R.string.account_lock_title)) else null
+        if (screen == null) {
+            MovedAccount.changeBack(activity)
+        } else if (lock.begin()) {
+            askLock(screen)
+        }
+    }
+
+    fun lockAnswered(
+        activity: Activity,
+        passed: Boolean,
+    ) {
+        if (lock.answered(passed)) MovedAccount.changeBack(activity)
+    }
 
     /** The chooser again; the changed account is not signed in if picked. */
     fun useAnotherAccount(activity: Activity) = signIn(activity, never = moved?.account?.email)
+
+    /** The chooser for one address: another one picked is said, and not signed in. */
+    fun signInWith(
+        activity: Activity,
+        address: String,
+    ) = signIn(activity, only = address)
+
+    /** The sheet's ordinary button, also as "Try again". */
+    fun again(activity: Activity) = signIn(activity, never = moved?.account?.email, only = only.takeIf { moved != null })
 
     fun dismissMoved() = MovedAccount.dismiss()
 
     fun signIn(
         activity: Activity,
         never: String? = null,
+        only: String? = null,
     ) {
         if (ui is SignInUi.Working) return
+        this.only = only
         val context = activity.applicationContext
         // Asked first, so a phone with no network is told so at once instead of after Google's
         // chooser has opened and failed. Only the loose check: a network that is not VALIDATED may
@@ -75,7 +115,7 @@ class AuthViewModel : ViewModel() {
                 var chosen: GoogleAccount? = null
                 try {
                     completeSignIn(
-                        authenticate = { AuthRepo.signIn(activity, never).also { chosen = it } },
+                        authenticate = { AuthRepo.signIn(activity, never, only).also { chosen = it } },
                         establishSession = { ApiAuth.authenticate(context) },
                         publish = { account ->
                             MovedAccount.dismiss()
@@ -101,6 +141,9 @@ class AuthViewModel : ViewModel() {
                     // swallowed.
                     AuthRepo.undoHalfSignIn()
                     throw e
+                } catch (e: WrongPickException) {
+                    MovedAccount.notThatOne(e.chosen)
+                    ui = SignInUi.Idle
                 } catch (_: RefusedAccountException) {
                     ui = SignInUi.Idle
                 } catch (e: ApiError) {
@@ -132,6 +175,9 @@ class AuthViewModel : ViewModel() {
 
     fun resetResult() {
         signInJob?.cancel()
+        only = null
+        // The sheet is gone, and an answer from the lock with it.
+        lock = LockAsk()
         ui = SignInUi.Idle
     }
 }

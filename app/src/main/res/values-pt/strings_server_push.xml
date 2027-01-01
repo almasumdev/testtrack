@@ -420,6 +420,7 @@
     <!-- ===== The Google account was changed, or changed back. ===== -->
     <string name="srv_push_signin_changed_title">Sua conta do Google foi trocada</string>
     <string name="srv_push_signin_changed_body">Este celular saiu da conta. Não foi você? Entre com a conta do Google antiga para voltar para ela.</string>
+    <string name="srv_push_signin_moved_body">A moderação do TestTrack trocou. Este celular saiu da conta. Não foi você que pediu? Fale com o suporte.</string>
     <string name="srv_push_signin_undone_title">Sua conta do Google antiga voltou</string>
     <string name="srv_push_signin_undone_body">Este celular saiu da conta. Entre com a sua conta anterior.</string>
     <string name="srv_push_staff_signin_title">Mudou a conta do Google de um moderador</string>
@@ -456,4 +457,5 @@
     <string name="srv_push_setup_over_title">Sua preparação na %1$s acabou</string>
     <string name="srv_push_setup_google_body">O Google demorou demais para responder. Isso não conta contra você.</string>
     <string name="srv_push_setup_gap_body">Não conseguimos verificar a tempo. Isso não conta contra você.</string>
+    <string name="srv_push_staff_signin_moved_body">A moderação trocou a conta do Google que %1$s usa para entrar.</string>
 </resources>

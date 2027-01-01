@@ -32,6 +32,7 @@
     <string name="srv_account_not_found">لا يوجد حساب كهذا.</string>
     <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
     <string name="srv_account_moved">أصبح تسجيل الدخول إلى حساب TestTrack هذا عبر %1$s. استخدم حساب Google ذاك، أو راسل الدعم.</string>
+    <string name="srv_account_moved_update">أصبح تسجيل الدخول إلى حساب TestTrack هذا عبر %1$s. حدّث TestTrack من Google Play للتراجع عن التغيير.</string>
     <string name="srv_account_change_off">تغيير حساب Google غير متاح حاليًا.</string>
     <string name="srv_account_change_fresh">استغرق الأمر وقتًا طويلًا. أكّد حسابك على Google مرة أخرى.</string>
     <string name="srv_account_change_wrong">ليس هذا حساب Google المرتبط بحسابك على TestTrack.</string>

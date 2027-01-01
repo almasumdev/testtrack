@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.Duration
 
 /** What a refused sign-in of a changed account offers, what a failed change means, and old addresses. */
 class AccountChangeTest {
@@ -33,12 +34,25 @@ class AccountChangeTest {
     }
 
     @Test
+    fun `the days are counted by the server's clock on a phone set wrong`() {
+        val details = mapOf("undo_until" to "2027-01-01T13:00:00Z")
+        // The phone is two hours slow: for the server it is over.
+        assertFalse(movedFacts(details, now, ahead = Duration.ofHours(2)).canChangeBack)
+        assertNull(accountChangedAt("2027-01-01T13:00:00Z", now, ahead = Duration.ofHours(2)))
+        // Two hours fast, and past it by its own clock: it still runs.
+        val fast = movedFacts(mapOf("undo_until" to "2027-01-01T11:00:00Z"), now, ahead = Duration.ofHours(-2))
+        assertTrue(fast.canChangeBack)
+        assertEquals(now + 60 * 60_000, fast.undoUntil)
+    }
+
+    @Test
     fun `only our server's own word says a change did not happen`() {
         assertTrue(answerLost(503, "unknown"))
         assertTrue(answerLost(500, "server_error"))
         assertTrue(answerLost(403, "unknown"))
         assertTrue(answerLost(408, "unknown"))
         assertFalse(answerLost(404, "unknown"))
+        assertFalse(answerLost(401, "unknown"))
         assertFalse(answerLost(403, "wrong_account"))
         assertFalse(answerLost(429, "rate_limited"))
     }
@@ -52,7 +66,10 @@ class AccountChangeTest {
         assertEquals(ChangeRefusal.IN_USE, changeRefusal(409, "account_in_use"))
         assertEquals(ChangeRefusal.TOOK_TOO_LONG, changeRefusal(403, "fresh_sign_in_needed"))
         assertEquals(ChangeRefusal.UNDO_OVER, changeRefusal(409, "undo_over"))
-        assertEquals(ChangeRefusal.OTHER, changeRefusal(403, "wrong_account"))
+        assertEquals(ChangeRefusal.WRONG_ACCOUNT, changeRefusal(403, "wrong_account"))
+        assertEquals(ChangeRefusal.TOOK_TOO_LONG, changeRefusal(401, "unauthenticated"))
+        assertEquals(ChangeRefusal.LIMITED, changeRefusal(429, "rate_limited", "limit.account_change"))
+        assertEquals(ChangeRefusal.OTHER, changeRefusal(429, "rate_limited", "limit.changes"))
     }
 
     @Test
@@ -66,6 +83,8 @@ class AccountChangeTest {
     @Test
     fun `the day of a change is two weeks before it can no longer be changed back`() {
         assertEquals(instantOf("2026-12-20T09:00:00Z")!!.toEpochMilli(), accountChangedAt("2027-01-03T09:00:00+00:00", now))
+        // Said outright, it is not counted.
+        assertEquals(now - 60_000, accountChangedAt("2027-01-03T09:00:00Z", now, "2027-01-01T11:59:00Z"))
         assertNull(accountChangedAt("2027-01-01T11:59:59Z", now))
         assertNull(accountChangedAt(null, now))
     }

@@ -24,6 +24,7 @@
     <string name="srv_account_not_found">Hesap bulunamadı.</string>
     <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
     <string name="srv_account_moved">Bu TestTrack hesabına artık %1$s ile giriş yapılıyor. O Google hesabını kullan veya desteğe yaz.</string>
+    <string name="srv_account_moved_update">Bu TestTrack hesabına artık %1$s ile giriş yapılıyor. Geri almak için TestTrack\'i Google Play\'den güncelle.</string>
     <string name="srv_account_change_off">Google hesabı şu anda değiştirilemiyor.</string>
     <string name="srv_account_change_fresh">Çok uzun sürdü. Google hesabını tekrar onayla.</string>
     <string name="srv_account_change_wrong">Bu TestTrack hesabı o Google hesabını kullanmıyor.</string>

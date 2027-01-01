@@ -58,6 +58,7 @@ import com.eazyverse.testtrack.ui.GroupSheet
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
 import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
+import com.eazyverse.testtrack.viewmodel.AccountFollow
 import com.eazyverse.testtrack.viewmodel.AccountSwitch
 import com.eazyverse.testtrack.viewmodel.CrewFeedbackUploads
 import com.eazyverse.testtrack.viewmodel.GroupMoveViewModel
@@ -178,7 +179,12 @@ class MainActivity : ComponentActivity() {
                         val membership: MembershipViewModel = viewModel()
                         var wasSignedIn by remember { mutableStateOf(Session.signedIn) }
                         // A change of Google account that the last process left unfinished.
-                        LaunchedEffect(Unit) { AccountSwitch.settle(applicationContext) }
+                        LaunchedEffect(Unit) {
+                            AccountSwitch.settle(applicationContext)
+                            AccountSwitch.followGoogle(applicationContext)
+                        }
+                        // The session ended on the server, or this Google account is another member's now.
+                        LaunchedEffect(Unit) { AccountFollow.watch(applicationContext) }
                         // Keyed on the address: a change of Google account swaps it while signed in.
                         LaunchedEffect(Session.email) {
                             // First, so pictures waiting under an earlier address are this one's.

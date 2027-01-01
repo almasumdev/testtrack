@@ -27,13 +27,16 @@
     <string name="account_next_from">%1$s tarihinden itibaren tekrar değiştirebilirsin.</string>
     <string name="account_keep_old">Ekiplerin bitene kadar eski Google hesabını bu telefonda ve testçi grubunda tut.</string>
     <string name="account_closes_empty">%1$s adresinin boş bir TestTrack hesabı var. O hesap kapatılacak ve tix\'i eklenmeyecek.</string>
-    <string name="account_shared">Eski hesabın başkasında mı? Bunun yerine [b]desteğe yaz[/b], çünkü o hesapla bu değişiklik 14 gün boyunca geri alınabilir.</string>
+    <plurals name="account_shared">
+        <item quantity="one">Eski hesabın başkasında mı? Bu değişikliği %1$d gün boyunca geri alabilir. Bunun yerine [b]desteğe yaz[/b].</item>
+        <item quantity="other">Eski hesabın başkasında mı? Bu değişikliği %1$d gün boyunca geri alabilir. Bunun yerine [b]desteğe yaz[/b].</item>
+    </plurals>
 
     <!-- While it changes, and after. -->
     <string name="account_working_hint">TestTrack\'i açık tut. Birkaç saniye sürer.</string>
     <string name="account_working">Google hesabı değiştiriliyor</string>
     <string name="account_done_title">Google hesabın değişti</string>
-    <string name="account_undo_how">Geri dönmek için en geç %1$s tarihinde eski Google hesabınla giriş yap.</string>
+    <string name="account_undo_how">%1$s tarihine kadar Profil sekmesinden eski hesabına dönebilirsin.</string>
     <string name="account_yours">Google hesabın</string>
     <string name="account_need_group">Bu Google hesabı henüz testçi grubunda değil. Yeni ekiplere katılmak için gerekiyor.</string>
     <string name="account_join_group">Testçi grubuna katıl</string>
@@ -50,7 +53,6 @@
     <string name="account_note_offline">İnternet bağlantısı yok. Wi-Fi veya mobil veriyi kontrol edip tekrar dene.</string>
     <string name="account_note_failed">Google hesabın değişmedi. Birazdan tekrar dene.</string>
     <string name="account_note_no_answer">Yanıt gelmedi, Google hesabın değişmiş olabilir. Kontrol etmek için tekrar dene.</string>
-    <string name="account_note_no_answer_confirm">Google hesabın değişmiş olabilir. Kontrol etmek için hesabını onayla.</string>
 
     <!-- It can't be changed now, or not at all. -->
     <string name="account_soon_title">Google hesabını kısa süre önce değiştirdin</string>
@@ -61,6 +63,10 @@
     <string name="account_fixed_team">TestTrack yönetimindeki hesapları süper yönetici değiştirir.</string>
     <string name="account_support">Desteğe yaz</string>
 
+    <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->
+    <string name="account_mail_now">Google hesabım: %1$s</string>
+    <string name="account_mail_new">Yeni Google hesabı:</string>
+
     <!-- The sheet for somebody whose Google account was changed. account_moved_to takes an email, partly hidden. -->
     <string name="account_moved_title">Bu Google hesabı değiştirildi</string>
     <string name="account_moved_line">%1$s tarihine kadar bu hesaba dönebilirsin. Dönersen diğer telefonlarında oturumun kapanır.</string>
@@ -69,6 +75,7 @@
     <string name="account_moved_to">Yeni hesap: %1$s</string>
     <string name="account_moved_back">Bu hesaba dön</string>
     <string name="account_moved_another">Başka bir Google hesabı kullan</string>
+    <string name="account_sign_in_with">%1$s ile giriş yap</string>
     <string name="account_moved_busy">Bu hesaba dönülüyor</string>
     <string name="account_moved_slow">Çok uzun sürdü. Tekrar dene.</string>
     <string name="account_moved_failed">Bu hesaba dönülemedi. Birazdan tekrar dene.</string>
@@ -76,9 +83,15 @@
     <string name="account_back_title">Eski hesabına döndün</string>
     <string name="account_back_line">Giriş yaptın, her şey yerinde duruyor.</string>
 
+    <!-- The sheet for the account a change went to, once it was changed back. %1$s is the old address, partly hidden. -->
+    <string name="account_undone_title">Eski hesaba dönüldü</string>
+    <string name="account_undone_line">%1$s ile giriş yap.</string>
+    <string name="account_undone_plain">Önceki Google hesabınla giriş yap.</string>
+
     <!-- On the You page while the last change can be changed back, then the sheet it opens on a phone still signed in. -->
     <string name="account_notice">Google hesabı %1$s tarihinde değişti. Sen değil miydin?</string>
     <string name="account_undo">Geri al</string>
     <string name="account_undo_title">Eski Google hesabını seç</string>
     <string name="account_undo_line">%1$s tarihine kadar eski hesabına dönebilirsin. Dönersen diğer telefonlarında oturumun kapanır.</string>
+    <string name="account_over_title">Geri dönme süresi doldu</string>
 </resources>

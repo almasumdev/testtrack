@@ -27,13 +27,15 @@
     <string name="account_next_from">Kamu bisa ganti lagi mulai %1$s.</string>
     <string name="account_keep_old">Biarkan akun Google lama di HP ini dan di grup tester sampai crew kamu selesai.</string>
     <string name="account_closes_empty">%1$s punya akun TestTrack kosong. Akun itu akan ditutup, dan tix-nya tidak ikut ditambahkan.</string>
-    <string name="account_shared">Akun lamamu dipegang orang lain? Lebih baik [b]hubungi tim bantuan[/b], karena akun itu bisa membatalkan ini selama 14 hari.</string>
+    <plurals name="account_shared">
+        <item quantity="other">Akun lamamu dipegang orang lain? Dia bisa membatalkan ini selama %1$d hari. Lebih baik [b]hubungi tim bantuan[/b].</item>
+    </plurals>
 
     <!-- While it changes, and after. -->
     <string name="account_working_hint">Biarkan TestTrack terbuka. Ini butuh beberapa detik.</string>
     <string name="account_working">Mengganti akun Google</string>
     <string name="account_done_title">Akun Google sudah diganti</string>
-    <string name="account_undo_how">Kalau mau kembali, login dengan akun Google lama paling lambat %1$s.</string>
+    <string name="account_undo_how">Kamu bisa kembali ke akun lama sampai %1$s di tab Profil.</string>
     <string name="account_yours">Akun Google kamu</string>
     <string name="account_need_group">Akun Google ini belum ada di grup tester. Kamu perlu gabung untuk ikut crew baru.</string>
     <string name="account_join_group">Gabung grup tester</string>
@@ -50,7 +52,6 @@
     <string name="account_note_offline">Tidak ada koneksi internet. Cek Wi-Fi atau data seluler, lalu coba lagi.</string>
     <string name="account_note_failed">Akun Google kamu tidak jadi diganti. Coba lagi sebentar lagi.</string>
     <string name="account_note_no_answer">Tidak ada jawaban dari server, jadi akun Google kamu mungkin sudah diganti. Coba lagi untuk memastikan.</string>
-    <string name="account_note_no_answer_confirm">Akun Google kamu mungkin sudah diganti. Konfirmasi untuk memastikan.</string>
 
     <!-- It can't be changed now, or not at all. -->
     <string name="account_soon_title">Kamu baru saja ganti akun Google</string>
@@ -61,6 +62,10 @@
     <string name="account_fixed_team">Akun tim TestTrack diganti oleh super admin.</string>
     <string name="account_support">Hubungi tim bantuan</string>
 
+    <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->
+    <string name="account_mail_now">Akun Google saya: %1$s</string>
+    <string name="account_mail_new">Akun Google baru:</string>
+
     <!-- The sheet for somebody whose Google account was changed. account_moved_to takes an email, partly hidden. -->
     <string name="account_moved_title">Akun Google ini sudah diganti</string>
     <string name="account_moved_line">Kamu bisa kembali ke akun ini sampai %1$s. HP kamu yang lain akan logout.</string>
@@ -69,6 +74,7 @@
     <string name="account_moved_to">Diganti ke %1$s</string>
     <string name="account_moved_back">Kembali ke akun ini</string>
     <string name="account_moved_another">Pakai akun Google lain</string>
+    <string name="account_sign_in_with">Login dengan %1$s</string>
     <string name="account_moved_busy">Mengembalikan akun</string>
     <string name="account_moved_slow">Terlalu lama. Coba lagi.</string>
     <string name="account_moved_failed">Belum berhasil kembali ke akun ini. Coba lagi sebentar lagi.</string>
@@ -76,9 +82,15 @@
     <string name="account_back_title">Sudah kembali ke akun ini</string>
     <string name="account_back_line">Kamu sudah login, dan semuanya masih ada.</string>
 
+    <!-- The sheet for the account a change went to, once it was changed back. %1$s is the old address, partly hidden. -->
+    <string name="account_undone_title">Sudah kembali ke akun Google lama</string>
+    <string name="account_undone_line">Login dengan %1$s.</string>
+    <string name="account_undone_plain">Login dengan akun Google kamu yang sebelumnya.</string>
+
     <!-- On the You page while the last change can be changed back, then the sheet it opens on a phone still signed in. -->
     <string name="account_notice">Akun Google diganti pada %1$s. Bukan kamu?</string>
     <string name="account_undo">Kembalikan</string>
     <string name="account_undo_title">Pilih akun Google lama kamu</string>
     <string name="account_undo_line">Kamu bisa kembali ke akun lama sampai %1$s. HP kamu yang lain akan logout.</string>
+    <string name="account_over_title">Sudah lewat batas waktu untuk kembali</string>
 </resources>

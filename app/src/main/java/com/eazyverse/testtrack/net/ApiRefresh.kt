@@ -2,9 +2,16 @@ package com.eazyverse.testtrack.net
 
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.tr
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import kotlin.coroutines.CoroutineContext
+
+@Serializable
+data class RefreshIn(
+    @SerialName("refresh_token") val refreshToken: String,
+)
 
 /**
  * Swapping a refused access token for a new pair, for [Api] and its image client.
@@ -146,30 +153,44 @@ internal object ApiRefresh {
         held = false
     }
 
+    /** A test's server: what it answers to a refresh token. */
+    @Volatile internal var answerForTest: ((String) -> Pair<Int, String>)? = null
+
+    private fun ask(token: String): Pair<Int, String> =
+        answerForTest?.invoke(token)
+            ?: Api.call(
+                Request
+                    .Builder()
+                    .url(Api.url("/auth/refresh"))
+                    .post(Api.json.encodeToString(RefreshIn(token)).toRequestBody(Api.JSON)),
+                null,
+            )
+
     private fun now(): Swap {
         if (held) return Swap.Transient
         val generation = ApiSession.generation
         val token = ApiSession.refresh ?: return Swap.Dead
         if (generation == pausedGeneration && System.currentTimeMillis() < pausedUntil) return Swap.Transient
         return try {
-            val (status, text) =
-                Api.call(
-                    Request
-                        .Builder()
-                        .url(Api.url("/auth/refresh"))
-                        .post(Api.json.encodeToString(RefreshIn(token)).toRequestBody(Api.JSON)),
-                    null,
-                )
+            val (status, text) = ask(token)
             when {
-                status in 200..299 ->
-                    if (ApiSession.remember(Api.json.decodeFromString<Tokens>(text), generation)) Swap.Ok else Swap.Dead
+                // A change of Google account put its own pair here meanwhile: this answer is about the
+                // old one, whatever it says, and the request goes again with the new.
+                generation == ApiSession.generation && ApiSession.refresh != token ->
+                    standing(generation)
+                status in 200..299 -> {
+                    ApiSession.remember(Api.json.decodeFromString<Tokens>(text), generation, replacing = token)
+                    standing(generation)
+                }
                 else -> {
                     // A deleted account ends here too: failure() hands that on as a side effect.
                     val error = Api.failure(status, text)
                     val swap = outcomeOf(status, error.code)
                     if (swap == Swap.Dead) {
-                        ApiSession.dropTokens(generation) // Refused, not unreachable: the pair is dead.
-                    } else if (status != 408) {
+                        ApiSession.dropTokens(generation, refused = token) // Refused, not unreachable: the pair is dead.
+                        return standing(generation)
+                    }
+                    if (status != 408) {
                         // The server answered but not with a new pair: leave it alone for a while. 429
                         // says why, in its own words; the rest is just "could not reach".
                         pause(generation, error.takeIf { status == 429 })
@@ -184,6 +205,9 @@ internal object ApiRefresh {
             Swap.Transient
         }
     }
+
+    /** Whether the sign-in of [generation] has a pair, whoever brought it. */
+    private fun standing(generation: Long): Swap = if (generation == ApiSession.generation && ApiSession.signedIn) Swap.Ok else Swap.Dead
 
     private fun pause(
         generation: Long,

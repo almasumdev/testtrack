@@ -12,12 +12,13 @@ import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
-import androidx.compose.ui.unit.dp
 import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
+import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.AppWords
 import com.eazyverse.testtrack.domain.Words
 import com.eazyverse.testtrack.domain.inviteRow
+import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.net.ApiSession
 import com.eazyverse.testtrack.ui.AccountChangeBody
 import com.eazyverse.testtrack.ui.MainTab
@@ -25,11 +26,11 @@ import com.eazyverse.testtrack.ui.MeBody
 import com.eazyverse.testtrack.ui.MovedLead
 import com.eazyverse.testtrack.ui.PickerSheet
 import com.eazyverse.testtrack.ui.SettingsView
+import com.eazyverse.testtrack.ui.SignInSheetActions
 import com.eazyverse.testtrack.ui.SignInSheetBody
 import com.eazyverse.testtrack.ui.StartReason
 import com.eazyverse.testtrack.ui.movedTitle
 import com.eazyverse.testtrack.ui.theme.TestTrackTheme
-import com.eazyverse.testtrack.ui.theme.Tt
 import com.eazyverse.testtrack.ui.theme.exchangeBackground
 import com.eazyverse.testtrack.viewmodel.AccountChangeUi
 import com.eazyverse.testtrack.viewmodel.AccountFace
@@ -144,6 +145,12 @@ class AccountChangeShotsTest {
 
     @Test fun tooSoon() = page("21-too-soon", AccountChangeUi.TooSoon(nextAt, undoUntil))
 
+    @Test fun tooSoonOver() = page("24-too-soon-over", AccountChangeUi.TooSoon(nextAt, null))
+
+    @Test fun chosenAgain() = page("25-chosen-again", AccountChangeUi.Choose(old, new, AccountNote.Offline))
+
+    @Test fun limited() = page("26-limited", AccountChangeUi.Review(old, new, plain, AccountNote.Limited(limit)))
+
     @Test fun notPossible() = page("22-not-possible", AccountChangeUi.NotPossible())
 
     @Test fun teamAccount() = page("23-team-account", AccountChangeUi.NotPossible(team = true))
@@ -168,23 +175,68 @@ class AccountChangeShotsTest {
 
     @Test fun changedBack() = sheet("34-changed-back", MovedUi.ChangedBack(old))
 
-    @Test fun askedFor() = sheet("35-choose-old", moved.copy(account = AccountFace(""), movedTo = ""))
+    private val unnamed = moved.copy(account = AccountFace(""), movedTo = "")
+    private val limit: String get() = tr(R.string.srv_limit_account_change)
 
-    @Test fun notTheOldOne() =
-        sheet("36-not-the-old-one", moved.copy(account = AccountFace(""), movedTo = "", note = AccountNote.NotTheOldAccount))
+    @Test fun askedFor() = sheet("35-choose-old", unnamed)
+
+    @Test fun notTheOldOne() = sheet("36-not-the-old-one", unnamed.copy(note = AccountNote.NotTheOldAccount))
+
+    @Test fun signInWithTheNew() = sheet("37-sign-in-with-new", moved.copy(signInWith = new.email))
+
+    private val otherPicked = AccountNote.WrongAccount("other@example.com", new.email)
+
+    @Test fun signInOtherPicked() = sheet("68-sign-in-other-picked", moved.copy(signInWith = new.email, note = otherPicked))
+
+    @Test fun tooLateOtherPicked() = sheet("69-too-late-other-picked", MovedUi.Over(old, "", undoUntil, new.email, otherPicked))
+
+    @Test fun undone() = sheet("38-undone", MovedUi.Undone(new, "sa***@example.com"))
+
+    @Test fun tooLateFromYou() = sheet("39-too-late-from-you", MovedUi.Over(AccountFace(""), "", undoUntil))
+
+    @Test fun limitedBack() = sheet("60-limited-back", moved.copy(note = AccountNote.Limited(limit)))
+
+    @Test fun failedBack() = sheet("61-failed-back", moved.copy(note = AccountNote.Failed()))
+
+    @Test fun youNoAnswer() = sheet("62-you-no-answer", unnamed.copy(note = AccountNote.NoAnswer))
+
+    @Test fun canChangeBackDark() = sheet("63-can-change-back-dark", moved, dark = true)
+
+    @Test fun backNoAnswerDark() = sheet("64-back-no-answer-dark", moved.copy(note = AccountNote.NoAnswer), dark = true)
+
+    @Test fun failedBackDark() = sheet("65-failed-back-dark", moved.copy(note = AccountNote.Failed()), dark = true)
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-port-xxhdpi")
+    fun canChangeBackBigText() = sheet("66-can-change-back-big", moved.copy(signInWith = new.email))
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-port-xxhdpi")
+    fun notTheOldOneBigText() = sheet("67-not-the-old-one-big", unnamed.copy(note = AccountNote.NotTheOldAccount))
 
     // ------------------------------------------------------------------ the You page
 
-    @Test fun youNotice() =
-        shot("50-you-notice", thenEnd = "51-you-row", swipes = 1) {
-            val until = Instant.now().plus(9, ChronoUnit.DAYS).toString()
-            TabShell(MainTab.PROFILE) {
-                MeBody(
-                    profile = Sam.copy(canChangeAccount = true, accountUndoUntil = until),
-                    settings = SettingsView(group = true, notifications = true, invite = inviteRow(100, 60)),
-                )
-            }
+    @Test fun youNotice() = you("50-you-notice", thenEnd = "51-you-row")
+
+    @Test fun youNoticeDark() = you("52-you-notice-dark", dark = true)
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-port-xxhdpi")
+    fun youNoticeBigText() = you("53-you-notice-big")
+
+    private fun you(
+        name: String,
+        dark: Boolean = false,
+        thenEnd: String? = null,
+    ) = shot(name, dark, thenEnd, swipes = 1) {
+        val until = Instant.now().plus(9, ChronoUnit.DAYS).toString()
+        TabShell(MainTab.PROFILE) {
+            MeBody(
+                profile = Sam.copy(canChangeAccount = true, accountUndoUntil = until),
+                settings = SettingsView(group = true, notifications = true, invite = inviteRow(100, 60)),
+            )
         }
+    }
 
     // ------------------------------------------------------------------ drawing them
 
@@ -203,16 +255,14 @@ class AccountChangeShotsTest {
     private fun sheet(
         name: String,
         ui: MovedUi,
-    ) = shot(name) {
+        dark: Boolean = false,
+    ) = shot(name, dark) {
         TabShell(MainTab.PROFILE) { MeBody(profile = null, signedOut = true) }
         PickerSheet(
             title = movedTitle(ui),
             onDismiss = {},
             leading = { MovedLead(ui) },
-            containerColor = Tt.colors.sheet,
-            topLine = Tt.colors.sheetLine,
-            handleGap = 16.dp,
-            headerGap = 12.dp,
+            footer = { SignInSheetActions(moved = ui) },
         ) { SignInSheetBody(StartReason, moved = ui) }
     }
 

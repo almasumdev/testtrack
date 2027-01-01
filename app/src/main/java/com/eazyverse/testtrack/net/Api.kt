@@ -449,7 +449,7 @@ object Api {
         token: String?,
     ): Pair<Int, String> {
         if (token != null) builder.header("Authorization", "Bearer $token") else builder.removeHeader("Authorization")
-        http.newCall(builder.build()).execute().use { response ->
+        CallLimit.apply(http.newCall(builder.build())).execute().use { response ->
             return response.code to (response.body?.string().orEmpty())
         }
     }

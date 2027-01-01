@@ -22,6 +22,7 @@
     <string name="srv_account_not_found">Akun itu tidak ada.</string>
     <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
     <string name="srv_account_moved">Akun TestTrack ini sekarang login dengan %1$s. Pakai akun Google itu, atau hubungi tim bantuan.</string>
+    <string name="srv_account_moved_update">Akun TestTrack ini sekarang login dengan %1$s. Update TestTrack dari Google Play untuk mengembalikannya.</string>
     <string name="srv_account_change_off">Ganti akun Google belum bisa dilakukan saat ini.</string>
     <string name="srv_account_change_fresh">Terlalu lama. Konfirmasi akun Google kamu sekali lagi.</string>
     <string name="srv_account_change_wrong">Itu bukan akun Google yang dipakai akun TestTrack ini.</string>

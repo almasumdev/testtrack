@@ -1,9 +1,12 @@
 package com.eazyverse.testtrack.net
 
 import android.content.Context
+import com.eazyverse.testtrack.data.AccountChangeStore
 import com.eazyverse.testtrack.data.Device
 import com.eazyverse.testtrack.data.InstallInvite
+import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.StarterNotice
+import com.eazyverse.testtrack.domain.sameEmail
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -125,7 +128,8 @@ object ApiAuth {
             try {
                 Api.signIn(idToken, Device.fingerprint(context).orEmpty(), invite.code.orEmpty(), generation)
             } catch (e: ApiError) {
-                if (e.code == AccountMoved.CODE) {
+                // Not when another account signed in meanwhile: this phone is not on the refused one any more.
+                if (e.code == AccountMoved.CODE && FirebaseAuth.getInstance().currentUser?.uid == user.uid) {
                     AccountMoved.heard(
                         AccountMoved.Notice(
                             email = user.email.orEmpty(),
@@ -133,6 +137,9 @@ object ApiAuth {
                             photo = user.photoUrl?.toString(),
                             details = e.details,
                             proof = idToken,
+                            // Before it is cleared, and only when it is this account's: another may have just been picked.
+                            userId = ApiSession.userId?.takeIf { sameEmail(Session.emailOn(context), user.email) },
+                            changedTo = AccountChangeStore.answered(context, user.email),
                         ),
                     )
                 }

@@ -83,7 +83,8 @@ class SignInSheetBodyTest {
                     Spacer(Modifier.width(12.dp))
                     Text(signInTitle(reason, ui))
                 }
-                SignInSheetBody(reason, ui, onPress, onAddAccount, onClose, onOk)
+                SignInSheetBody(reason, ui)
+                SignInSheetActions(ui, onPress, onAddAccount, onClose, onOk)
             }
         }
     }

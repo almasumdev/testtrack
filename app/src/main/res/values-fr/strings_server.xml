@@ -21,6 +21,7 @@
     <string name="srv_account_not_found">Compte introuvable.</string>
     <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
     <string name="srv_account_moved">La connexion à ce compte TestTrack se fait maintenant avec %1$s. Utilisez ce compte Google ou écrivez au support.</string>
+    <string name="srv_account_moved_update">La connexion à ce compte TestTrack se fait maintenant avec %1$s. Mettez TestTrack à jour depuis Google Play pour revenir en arrière.</string>
     <string name="srv_account_change_off">Le changement de compte Google n\'est pas disponible pour le moment.</string>
     <string name="srv_account_change_fresh">C\'était trop long. Confirmez à nouveau votre compte Google.</string>
     <string name="srv_account_change_wrong">Ce n\'est pas le compte Google utilisé par ce compte TestTrack.</string>

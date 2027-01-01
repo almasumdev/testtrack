@@ -33,6 +33,7 @@ import kotlin.math.roundToInt
  */
 object AuthRepo {
     val uid: String? get() = FirebaseAuth.getInstance().currentUser?.uid
+    val email: String? get() = FirebaseAuth.getInstance().currentUser?.email
 
     /**
      * How long each half of signing in may take before the app stops waiting.
@@ -69,11 +70,13 @@ object AuthRepo {
         activity: Activity,
         /** An account that is not to be signed in: picking it throws [RefusedAccountException]. */
         never: String? = null,
+        /** The only address that may be signed in: picking another throws [WrongPickException]. */
+        only: String? = null,
     ): GoogleAccount {
         var account =
             withTimeoutOrNull(GOOGLE_LIMIT) { GroupGate.signIn(activity) }
                 ?: throw StalledException(tr(R.string.sys_signin_google_silent))
-        if (sameEmail(account.email, never)) throw RefusedAccountException()
+        refusePick(account.email, never, only)
         // Started now, while the Firebase and server round trips run, so the face is already
         // there when the sheet shows the account.
         preloadPhoto(activity, account.photo)
@@ -175,6 +178,21 @@ object AuthRepo {
 
 /** The account asked not to be signed in was chosen. */
 class RefusedAccountException : Exception("That account is not signed in here")
+
+/** [chosen] is not the address that was to be signed in with. */
+class WrongPickException(
+    val chosen: String,
+) : Exception()
+
+/** Throws when [chosen] may not be signed in. Before Firebase or our server hears of it. */
+internal fun refusePick(
+    chosen: String,
+    never: String?,
+    only: String?,
+) {
+    if (only != null && !sameEmail(chosen, only)) throw WrongPickException(chosen)
+    if (sameEmail(chosen, never)) throw RefusedAccountException()
+}
 
 /**
  * Whether a Firebase sign-in that finished after its wait was abandoned should be undone.

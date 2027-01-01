@@ -401,6 +401,7 @@
     <!-- ===== The Google account was changed, or changed back. ===== -->
     <string name="srv_push_signin_changed_title">Google hesabın değişti</string>
     <string name="srv_push_signin_changed_body">Bu telefonda oturumun kapandı. Sen değil miydin? Geri almak için eski Google hesabınla giriş yap.</string>
+    <string name="srv_push_signin_moved_body">TestTrack yönetimi değiştirdi. Bu telefonda oturumun kapandı. Sen istemedin mi? Desteğe yaz.</string>
     <string name="srv_push_signin_undone_title">Eski Google hesabına dönüldü</string>
     <string name="srv_push_signin_undone_body">Bu telefonda oturumun kapandı. Önceki hesabınla giriş yap.</string>
     <string name="srv_push_staff_signin_title">TestTrack yönetiminden birinin Google hesabı değişti</string>
@@ -435,4 +436,5 @@
     <string name="srv_push_setup_over_title">%1$s ekibindeki hazırlığın sona erdi</string>
     <string name="srv_push_setup_google_body">Google çok uzun süre yanıt vermedi. Bu sana eksi yazılmaz.</string>
     <string name="srv_push_setup_gap_body">Zamanında kontrol edemedik. Bu sana eksi yazılmaz.</string>
+    <string name="srv_push_staff_signin_moved_body">Yönetim, %1$s adlı kişinin giriş yaptığı Google hesabını değiştirdi.</string>
 </resources>

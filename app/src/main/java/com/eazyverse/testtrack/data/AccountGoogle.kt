@@ -4,8 +4,12 @@ import android.app.Activity
 import android.content.Context
 import android.util.Log
 import androidx.core.content.edit
+import com.eazyverse.testtrack.Config
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.sameEmail
 import com.eazyverse.testtrack.domain.tr
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
@@ -34,6 +38,27 @@ object AccountGoogle {
     suspend fun choose(activity: Activity): GoogleAccount =
         withTimeoutOrNull(GOOGLE_LIMIT) { GroupGate.signIn(activity) }
             ?: throw StalledException(tr(R.string.sys_signin_google_silent))
+
+    /**
+     * A sign-in token for [email] with nothing shown, or null where Google will not give one without
+     * asking. Credential Manager cannot be told which account is meant, and shows its sheet on a phone
+     * with several, so this is the older call that can.
+     */
+    @Suppress("DEPRECATION")
+    suspend fun silent(
+        context: Context,
+        email: String,
+    ): String? {
+        val options =
+            GoogleSignInOptions
+                .Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(Config.WEB_CLIENT_ID)
+                .requestEmail()
+                .setAccountName(email)
+                .build()
+        val account = withTimeout(FIREBASE_LIMIT) { GoogleSignIn.getClient(context.applicationContext, options).silentSignIn().await() }
+        return account.idToken?.takeIf { sameEmail(account.email, email) }
+    }
 
     /** A Firebase ID token made just now for [googleIdToken]'s account. Held by the caller in memory only. */
     suspend fun proof(

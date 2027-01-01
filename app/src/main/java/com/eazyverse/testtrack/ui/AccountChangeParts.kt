@@ -30,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -41,6 +42,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -98,8 +100,17 @@ private fun dated(
     pattern: Int,
 ): String = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).format(dateFormat(pattern))
 
-/** The subject keeps these mails together for the team; what happened is the writer's to say. */
-internal fun writeAboutAccount(context: Context) = mail(context, "TestTrack Google account")
+/**
+ * The subject keeps these mails together for the team. The account in use is filled in, with a line
+ * for the one the person wants; what happened is theirs to say above it.
+ */
+internal fun writeAboutAccount(
+    context: Context,
+    address: String,
+) {
+    val lines = listOfNotNull(address.takeIf { it.isNotBlank() }?.let { tr(R.string.account_mail_now, it) }, tr(R.string.account_mail_new))
+    mail(context, "TestTrack Google account", "\n\n---\n" + lines.joinToString("\n") + " ")
+}
 
 // ---- the accounts ----------------------------------------------------------------------------
 
@@ -279,6 +290,8 @@ internal fun AccountNoteBox(
  */
 @Composable
 internal fun SharedAccountNote(
+    /** How long the old account can take the change back. */
+    undoDays: Int,
     enabled: Boolean,
     onSupport: () -> Unit,
     modifier: Modifier = Modifier,
@@ -295,7 +308,7 @@ internal fun SharedAccountNote(
         contentAlignment = Alignment.CenterStart,
     ) {
         val link = SpanStyle(t.leafAccent, fontWeight = FontWeight.Bold, textDecoration = TextDecoration.Underline)
-        AccountLine(Lucide.ShieldAlert, styled(R.string.account_shared, b = link), ink = t.text, gap = 8.dp)
+        AccountLine(Lucide.ShieldAlert, styledN(R.plurals.account_shared, undoDays, b = link), ink = t.text, gap = 8.dp)
     }
 }
 
@@ -343,6 +356,7 @@ internal fun AccountNoteBox(
             AccountNote.TookTooLong -> Lucide.Clock to Tone.WARN
             AccountNote.Offline -> Lucide.WifiOff to Tone.BAD
             is AccountNote.Failed -> Lucide.CircleAlert to Tone.BAD
+            is AccountNote.Limited -> Lucide.Clock to Tone.WARN
             // It may have worked, so it never looks like a failure.
             AccountNote.NoAnswer -> Lucide.CircleHelp to Tone.WARN
         }
@@ -361,6 +375,7 @@ internal fun noteWords(note: AccountNote): String =
         AccountNote.TookTooLong -> tr(R.string.account_note_slow)
         AccountNote.Offline -> tr(R.string.account_note_offline)
         is AccountNote.Failed -> note.message ?: tr(R.string.account_note_failed)
+        is AccountNote.Limited -> note.message
         AccountNote.NoAnswer -> tr(R.string.account_note_no_answer)
     }
 
@@ -382,14 +397,18 @@ internal fun AccountLink(
     onClick = onClick,
 )
 
+/** The room of an [AccountLink] where there is none, so the button over it stays put from step to step. */
+@Composable
+internal fun AccountLinkRoom() =
+    Box(Modifier.alpha(0f).clearAndSetSemantics {}) { AccountLink(tr(R.string.common_try_again), enabled = false) {} }
+
 /**
  * A page whose [foot] stands at the bottom while it all fits, and otherwise follows [top] as the page
- * scrolls. [link] when the foot ends in an [AccountLink], which brings its own room under it.
+ * scrolls. The foot ends in an [AccountLink] or its room, which is also the space under it.
  */
 @Composable
 internal fun FootedPage(
     bar: PaddingValues,
-    link: Boolean,
     top: @Composable ColumnScope.() -> Unit,
     foot: @Composable ColumnScope.() -> Unit,
 ) {
@@ -404,7 +423,7 @@ internal fun FootedPage(
                     .widthIn(max = PageMax)
                     .fillMaxWidth()
                     .heightIn(min = whole)
-                    .padding(start = Gutter, end = Gutter, top = 8.dp, bottom = if (link) 0.dp else 16.dp),
+                    .padding(start = Gutter, end = Gutter, top = 8.dp),
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
                 Column(Modifier.fillMaxWidth(), content = top)

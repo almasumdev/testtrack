@@ -420,6 +420,7 @@
     <!-- ===== The Google account was changed, or changed back. ===== -->
     <string name="srv_push_signin_changed_title">Votre compte Google a été changé</string>
     <string name="srv_push_signin_changed_body">Ce téléphone est déconnecté. Ce n\'était pas vous ? Connectez-vous avec votre ancien compte Google pour y revenir.</string>
+    <string name="srv_push_signin_moved_body">L\'équipe TestTrack l\'a changé. Ce téléphone est déconnecté. Vous n\'avez rien demandé ? Écrivez au support.</string>
     <string name="srv_push_signin_undone_title">Retour à votre ancien compte Google</string>
     <string name="srv_push_signin_undone_body">Ce téléphone est déconnecté. Connectez-vous avec votre compte précédent.</string>
     <string name="srv_push_staff_signin_title">Compte Google changé dans l\'équipe TestTrack</string>
@@ -456,4 +457,5 @@
     <string name="srv_push_setup_over_title">%1$s : préparation terminée</string>
     <string name="srv_push_setup_google_body">Google a mis trop de temps à répondre. Ça ne compte pas contre vous.</string>
     <string name="srv_push_setup_gap_body">Nous n\'avons pas pu vérifier à temps. Ça ne compte pas contre vous.</string>
+    <string name="srv_push_staff_signin_moved_body">L\'équipe a changé le compte Google avec lequel %1$s se connecte.</string>
 </resources>

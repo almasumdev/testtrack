@@ -43,7 +43,10 @@ object ApiSession {
 
     @Volatile private var cachedRefresh: String? = null
 
-    @Volatile private var cachedUser: String? = null
+    private val who = MutableStateFlow<String?>(null)
+
+    /** [userId], for whoever has to know when it becomes another account's. */
+    val account = who.asStateFlow()
 
     /** When the access token lapses, on this phone's clock in epoch milliseconds. Null when not known. */
     @Volatile private var cachedExpiresAt: Long? = null
@@ -64,7 +67,7 @@ object ApiSession {
         cachedAccess = store.getString(ACCESS, null)
         cachedRefresh = store.getString(REFRESH, null)
         // A session kept by an older build has the id only inside its tokens.
-        cachedUser = store.getString(USER, null)
+        who.value = store.getString(USER, null)
             ?: (cachedRefresh ?: cachedAccess)?.let(::tokenSubject)?.also { id -> store.edit { putString(USER, id) } }
         cachedExpiresAt = store.getLong(EXPIRES_AT, 0L).takeIf { it > 0 && cachedAccess != null }
         header = store.getString(HEADER, null)?.let { runCatching { Json.decodeFromString<HeaderSnapshot>(it) }.getOrNull() }
@@ -72,20 +75,35 @@ object ApiSession {
         if (pendingRevocations().isNotEmpty()) SessionLogout.enqueue(context)
     }
 
-    /** Keep a freshly minted pair. Safe to call from anywhere once [load] has run. */
+    /**
+     * Keep a freshly minted pair. Safe to call from anywhere once [load] has run. With [replacing], only
+     * while that is still the refresh token here: a pair that came meanwhile is newer than this one.
+     *
+     * A pair of another account than the last one ends that one's stay as [clear] does: what it asked for
+     * and was told is not this one's. It happens without a sign-out where the team gave this Google
+     * account to another TestTrack account.
+     */
     @Synchronized
     fun remember(
         tokens: Tokens,
         expectedGeneration: Long = generation,
         nowMs: Long = System.currentTimeMillis(),
+        replacing: String? = null,
     ): Boolean {
-        if (expectedGeneration != generation) return false
+        if (expectedGeneration != generation || (replacing != null && replacing != cachedRefresh)) return false
+        val user = tokenSubject(tokens.accessToken)
+        if (user != null && who.value.let { it != null && it != user }) {
+            // First, so an answer still on its way to the cache is not written after it is emptied.
+            generation++
+            header = null
+            prefs?.edit { remove(HEADER) }
+            ApiCache.clear()
+        }
         val expiresAt = if (tokens.expiresIn > 0) nowMs + tokens.expiresIn * 1000L else null
         cachedAccess = tokens.accessToken
         cachedRefresh = tokens.refreshToken
         cachedExpiresAt = expiresAt
-        val user = tokenSubject(tokens.accessToken)
-        cachedUser = user
+        who.value = user
         prefs?.edit {
             putString(ACCESS, tokens.accessToken)
             putString(REFRESH, tokens.refreshToken)
@@ -116,7 +134,7 @@ object ApiSession {
         cachedAccess = null
         cachedRefresh = null
         cachedExpiresAt = null
-        cachedUser = null
+        who.value = null
         header = null
         prefs?.edit {
             remove(ACCESS)
@@ -132,11 +150,15 @@ object ApiSession {
     /**
      * The server refused the refresh token: the pair is dead, though the account is not. Only the
      * pair goes, so the next [ApiAuth.ensure] trades the Google sign-in for a new one; the
-     * account's cache and header stay, being the same person's.
+     * account's cache and header stay, being the same person's. [refused] is the refresh token the
+     * server refused, where one was sent: a pair that came meanwhile is not dropped with it.
      */
     @Synchronized
-    fun dropTokens(expectedGeneration: Long) {
-        if (expectedGeneration != generation) return
+    fun dropTokens(
+        expectedGeneration: Long,
+        refused: String? = null,
+    ) {
+        if (expectedGeneration != generation || (refused != null && refused != cachedRefresh)) return
         cachedAccess = null
         cachedRefresh = null
         cachedExpiresAt = null
@@ -155,7 +177,7 @@ object ApiSession {
      * The signed-in account's id on our server, the `id` of `/me`. Outlives a dropped token pair,
      * being the same person's, and goes at sign-out.
      */
-    val userId: String? get() = cachedUser
+    val userId: String? get() = who.value
 
     /** When [access] lapses, epoch milliseconds on this phone; null when unknown (an older install). */
     val expiresAt: Long? get() = cachedExpiresAt

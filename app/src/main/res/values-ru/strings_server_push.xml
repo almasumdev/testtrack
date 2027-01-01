@@ -457,6 +457,7 @@
     <!-- ===== The Google account was changed, or changed back. ===== -->
     <string name="srv_push_signin_changed_title">Ваш аккаунт Google изменён</string>
     <string name="srv_push_signin_changed_body">На этом телефоне выполнен выход. Это были не вы? Войдите с прежним аккаунтом Google, чтобы вернуть его.</string>
+    <string name="srv_push_signin_moved_body">Его сменила поддержка TestTrack. На этом телефоне выполнен выход. Вы об этом не просили? Напишите в поддержку.</string>
     <string name="srv_push_signin_undone_title">Прежний аккаунт Google возвращён</string>
     <string name="srv_push_signin_undone_body">На этом телефоне выполнен выход. Войдите с прежним аккаунтом.</string>
     <string name="srv_push_staff_signin_title">Сменился аккаунт Google в поддержке TestTrack</string>
@@ -497,4 +498,5 @@
     <string name="srv_push_setup_over_title">%1$s: подготовка закончена</string>
     <string name="srv_push_setup_google_body">Google слишком долго не отвечал. Вам в минус это не пойдёт.</string>
     <string name="srv_push_setup_gap_body">Мы не успели это проверить. Вам в минус это не пойдёт.</string>
+    <string name="srv_push_staff_signin_moved_body">Поддержка сменила аккаунт Google, с которым входит %1$s.</string>
 </resources>

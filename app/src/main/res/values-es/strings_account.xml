@@ -27,13 +27,17 @@
     <string name="account_next_from">Puedes cambiarla otra vez desde el %1$s.</string>
     <string name="account_keep_old">Deja tu cuenta de Google anterior en este teléfono y en el grupo de testers hasta que terminen tus equipos.</string>
     <string name="account_closes_empty">%1$s tiene una cuenta de TestTrack vacía. Se cerrará y sus tix no se suman.</string>
-    <string name="account_shared">¿Otra persona tiene tu cuenta anterior? Mejor [b]escribe a soporte[/b], porque desde ella se puede deshacer este cambio durante 14 días.</string>
+    <plurals name="account_shared">
+        <item quantity="one">¿Otra persona tiene tu cuenta anterior? Puede deshacer este cambio durante %1$d día. Mejor [b]escribe a soporte[/b].</item>
+        <item quantity="many">¿Otra persona tiene tu cuenta anterior? Puede deshacer este cambio durante %1$d de días. Mejor [b]escribe a soporte[/b].</item>
+        <item quantity="other">¿Otra persona tiene tu cuenta anterior? Puede deshacer este cambio durante %1$d días. Mejor [b]escribe a soporte[/b].</item>
+    </plurals>
 
     <!-- While it changes, and after. -->
     <string name="account_working_hint">Deja TestTrack abierta. Tarda unos segundos.</string>
     <string name="account_working">Cambiando la cuenta de Google</string>
     <string name="account_done_title">Cuenta de Google cambiada</string>
-    <string name="account_undo_how">Para volver a la anterior, inicia sesión con ella hasta el %1$s.</string>
+    <string name="account_undo_how">Puedes volver a la anterior hasta el %1$s en la pestaña Tú.</string>
     <string name="account_yours">Tu cuenta de Google</string>
     <string name="account_need_group">Esta cuenta de Google todavía no está en el grupo de testers. La necesitas ahí para entrar en equipos nuevos.</string>
     <string name="account_join_group">Unirme al grupo de testers</string>
@@ -50,7 +54,6 @@
     <string name="account_note_offline">Sin conexión a internet. Revisa tu Wi-Fi o datos móviles e intenta de nuevo.</string>
     <string name="account_note_failed">Tu cuenta de Google no se cambió. Intenta de nuevo en un momento.</string>
     <string name="account_note_no_answer">No recibimos respuesta, así que tu cuenta de Google quizá ya cambió. Intenta de nuevo para comprobarlo.</string>
-    <string name="account_note_no_answer_confirm">Tu cuenta de Google quizá ya cambió. Confírmala para comprobarlo.</string>
 
     <!-- It can't be changed now, or not at all. -->
     <string name="account_soon_title">Cambiaste tu cuenta de Google hace poco</string>
@@ -61,6 +64,10 @@
     <string name="account_fixed_team">Las cuentas de quienes trabajan en TestTrack las cambia un superadministrador.</string>
     <string name="account_support">Escribir a soporte</string>
 
+    <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->
+    <string name="account_mail_now">Mi cuenta de Google: %1$s</string>
+    <string name="account_mail_new">Cuenta de Google nueva:</string>
+
     <!-- The sheet for somebody whose Google account was changed. account_moved_to takes an email, partly hidden. -->
     <string name="account_moved_title">Esta cuenta de Google se cambió por otra</string>
     <string name="account_moved_line">Puedes volver a esta cuenta hasta el %1$s. Al hacerlo se cierra la sesión en tus otros teléfonos.</string>
@@ -69,6 +76,7 @@
     <string name="account_moved_to">Ahora es %1$s</string>
     <string name="account_moved_back">Volver a esta cuenta</string>
     <string name="account_moved_another">Usar otra cuenta de Google</string>
+    <string name="account_sign_in_with">Iniciar sesión con %1$s</string>
     <string name="account_moved_busy">Volviendo a esta cuenta</string>
     <string name="account_moved_slow">Pasó demasiado tiempo. Intenta de nuevo.</string>
     <string name="account_moved_failed">No se pudo volver a esta cuenta. Intenta de nuevo en un momento.</string>
@@ -76,9 +84,15 @@
     <string name="account_back_title">Volviste a esta cuenta</string>
     <string name="account_back_line">Ya iniciaste sesión y todo sigue aquí.</string>
 
+    <!-- The sheet for the account a change went to, once it was changed back. %1$s is the old address, partly hidden. -->
+    <string name="account_undone_title">Se volvió a la cuenta anterior</string>
+    <string name="account_undone_line">Inicia sesión con %1$s.</string>
+    <string name="account_undone_plain">Inicia sesión con tu cuenta de Google anterior.</string>
+
     <!-- On the You page while the last change can be changed back, then the sheet it opens on a phone still signed in. -->
     <string name="account_notice">El %1$s se cambió la cuenta de Google. ¿No fuiste tú?</string>
     <string name="account_undo">Volver a la anterior</string>
     <string name="account_undo_title">Elige tu cuenta de Google anterior</string>
     <string name="account_undo_line">Puedes volver a la anterior hasta el %1$s. Al hacerlo se cierra la sesión en tus otros teléfonos.</string>
+    <string name="account_over_title">Ya no puedes volver a la cuenta anterior</string>
 </resources>

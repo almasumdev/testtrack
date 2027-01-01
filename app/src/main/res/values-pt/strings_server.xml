@@ -21,6 +21,7 @@
     <string name="srv_account_not_found">Essa conta não existe.</string>
     <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
     <string name="srv_account_moved">Agora esta conta do TestTrack entra com %1$s. Use essa conta do Google ou fale com o suporte.</string>
+    <string name="srv_account_moved_update">Agora esta conta do TestTrack entra com %1$s. Atualize o TestTrack no Google Play para voltar para a antiga.</string>
     <string name="srv_account_change_off">No momento não dá para trocar a conta do Google.</string>
     <string name="srv_account_change_fresh">Demorou demais. Confirme sua conta do Google de novo.</string>
     <string name="srv_account_change_wrong">Essa não é a conta do Google usada nesta conta do TestTrack.</string>

@@ -47,8 +47,8 @@ import com.eazyverse.testtrack.BuildConfig
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.domain.accountChangedAt
 import com.eazyverse.testtrack.domain.dateFormat
-import com.eazyverse.testtrack.domain.instantOf
 import com.eazyverse.testtrack.domain.isolated
+import com.eazyverse.testtrack.domain.onPhoneMillis
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
 import com.eazyverse.testtrack.net.ApiProfile
@@ -272,8 +272,8 @@ internal fun MeBody(
                 unreached -> item(key = "offline") { RobotOffline(tr(R.string.you_record_failed), onRetry = onRetry, fill = false) }
                 else -> {
                     item(key = "who") { LoadSwap(shown == null) { if (it) WhoLoading() else shown?.let { p -> Who(p, actions.onEdit) } } }
-                    val undoUntil = instantOf(shown?.accountUndoUntil)?.toEpochMilli()
-                    val changed = accountChangedAt(shown?.accountUndoUntil, System.currentTimeMillis())
+                    val undoUntil = onPhoneMillis(shown?.accountUndoUntil)
+                    val changed = accountChangedAt(shown?.accountUndoUntil, System.currentTimeMillis(), shown?.accountChangedAt)
                     if (undoUntil != null && changed != null) {
                         item(key = "account-changed") {
                             AccountChangedCard(day(changed), { actions.onUndoAccount(undoUntil) }, Modifier.padding(top = 16.dp))

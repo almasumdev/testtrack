@@ -27,13 +27,15 @@
     <string name="account_next_from">次に変更できるのは%1$sからです。</string>
     <string name="account_keep_old">クルーが終わるまで、元のGoogleアカウントはこの端末とテスターグループに残しておいてください。</string>
     <string name="account_closes_empty">%1$sには、まだ使われていないTestTrackアカウントがあります。このアカウントは閉鎖され、tixは引き継がれません。</string>
-    <string name="account_shared">元のアカウントをほかの人も使えますか？その場合は[b]サポートに連絡[/b]してください。そのアカウントから14日間はこの変更を元に戻せてしまいます。</string>
+    <plurals name="account_shared">
+        <item quantity="other">元のアカウントをほかの人も使えますか？その人は%1$d日間、この変更を元に戻せます。代わりに[b]サポートに連絡[/b]してください。</item>
+    </plurals>
 
     <!-- While it changes, and after. -->
     <string name="account_working_hint">TestTrackを開いたままにしてください。数秒かかります。</string>
     <string name="account_working">Googleアカウントを変更中</string>
     <string name="account_done_title">Googleアカウントを変更しました</string>
-    <string name="account_undo_how">元に戻すには、%1$sまでに元のGoogleアカウントでログインしてください。</string>
+    <string name="account_undo_how">%1$sまでは「自分」タブで元に戻せます。</string>
     <string name="account_yours">あなたのGoogleアカウント</string>
     <string name="account_need_group">このGoogleアカウントはまだテスターグループに入っていません。新しいクルーに参加するには必要です。</string>
     <string name="account_join_group">テスターグループに参加</string>
@@ -50,7 +52,6 @@
     <string name="account_note_offline">インターネットに接続されていません。Wi-Fiかモバイルデータを確認して、もう一度お試しください。</string>
     <string name="account_note_failed">Googleアカウントは変更されていません。少し待ってから、もう一度お試しください。</string>
     <string name="account_note_no_answer">応答がなかったため、すでに変更されている可能性があります。もう一度試すと確認できます。</string>
-    <string name="account_note_no_answer_confirm">Googleアカウントはすでに変更されている可能性があります。アカウントを確認するとわかります。</string>
 
     <!-- It can't be changed now, or not at all. -->
     <string name="account_soon_title">Googleアカウントは最近変更されています</string>
@@ -61,6 +62,10 @@
     <string name="account_fixed_team">運営のアカウントはスーパー管理者が変更します。</string>
     <string name="account_support">サポートに連絡</string>
 
+    <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->
+    <string name="account_mail_now">自分のGoogleアカウント: %1$s</string>
+    <string name="account_mail_new">新しいGoogleアカウント:</string>
+
     <!-- The sheet for somebody whose Google account was changed. account_moved_to takes an email, partly hidden. -->
     <string name="account_moved_title">このGoogleアカウントは変更されました</string>
     <string name="account_moved_line">%1$sまでは元に戻せます。戻すと、ほかの端末からはログアウトされます。</string>
@@ -69,6 +74,7 @@
     <string name="account_moved_to">変更後：%1$s</string>
     <string name="account_moved_back">元に戻す</string>
     <string name="account_moved_another">別のGoogleアカウントを使う</string>
+    <string name="account_sign_in_with">%1$sでログイン</string>
     <string name="account_moved_busy">元に戻しています</string>
     <string name="account_moved_slow">時間がかかりすぎました。もう一度お試しください。</string>
     <string name="account_moved_failed">元に戻せませんでした。少し待ってから、もう一度お試しください。</string>
@@ -76,9 +82,15 @@
     <string name="account_back_title">元に戻しました</string>
     <string name="account_back_line">ログインしました。データはすべてそのままです。</string>
 
+    <!-- The sheet for the account a change went to, once it was changed back. %1$s is the old address, partly hidden. -->
+    <string name="account_undone_title">元のアカウントに戻されました</string>
+    <string name="account_undone_line">%1$sでログインしてください。</string>
+    <string name="account_undone_plain">以前のGoogleアカウントでログインしてください。</string>
+
     <!-- On the You page while the last change can be changed back, then the sheet it opens on a phone still signed in. -->
     <string name="account_notice">%1$sにGoogleアカウントが変更されました。心当たりがありませんか？</string>
     <string name="account_undo">元に戻す</string>
     <string name="account_undo_title">元のGoogleアカウントを選んでください</string>
     <string name="account_undo_line">%1$sまでは元に戻せます。戻すと、ほかの端末からはログアウトされます。</string>
+    <string name="account_over_title">元に戻せる期間は終わりました</string>
 </resources>

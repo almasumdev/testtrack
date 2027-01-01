@@ -23,6 +23,7 @@
     <string name="srv_account_not_found">Такого аккаунта нет.</string>
     <!-- Changing the Google account. %1$s is the new address, partly hidden. -->
     <string name="srv_account_moved">Теперь в этот аккаунт TestTrack входят через %1$s. Используйте этот аккаунт Google или напишите в поддержку.</string>
+    <string name="srv_account_moved_update">Теперь в этот аккаунт TestTrack входят через %1$s. Чтобы вернуть прежний, обновите TestTrack в Google Play.</string>
     <string name="srv_account_change_off">Сейчас сменить аккаунт Google нельзя.</string>
     <string name="srv_account_change_fresh">Прошло слишком много времени. Подтвердите свой аккаунт Google ещё раз.</string>
     <string name="srv_account_change_wrong">Этот аккаунт TestTrack привязан к другому аккаунту Google.</string>

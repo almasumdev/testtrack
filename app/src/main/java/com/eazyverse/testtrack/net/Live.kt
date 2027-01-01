@@ -123,6 +123,13 @@ object Live {
         flow.tryEmit(Event("", "live.reset", reconcile = true))
     }
 
+    /** Another account signed in without a sign-out: the socket is opened again as that one, and every screen reads again. */
+    @Synchronized
+    fun switched() {
+        reset()
+        if (wants.isNotEmpty()) connect()
+    }
+
     /** [who] listens to these channels until [stop]. Asking again with the same set changes nothing. */
     @Synchronized
     fun watch(
