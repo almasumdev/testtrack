@@ -126,8 +126,15 @@ fun MainShell(
     // Read ahead, so the sheets that list them open at once with the apps in them.
     LaunchedEffect(Session.email) { apps.warm(context) }
 
+    // The seat picker, opened by Crew's Take a seat, on the Crew tab's own model.
+    val crews: CrewViewModel = viewModel()
+    val seat = rememberAppsAsk { apps.known }
+    // Take a seat from the Add menu, until Crew's Open tab has read the crews and answered it.
+    val seatAsk = rememberSeatAsk(crews)
+
     var adding by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(adding) {
+        if (adding) seatAsk.drop()
         if (adding && Session.signedIn && !apps.reading) apps.load(context)
     }
     // The Add menu is drawn in this window, so the restart dialog is told about it.
@@ -144,10 +151,6 @@ fun MainShell(
     // Which app, for Ask for feedback. Asked in the Add menu, which folds into the plus, the plus waits.
     val feedback = rememberAppsAsk { apps.known }
     var askedInMenu by remember { mutableStateOf(false) }
-
-    // The seat picker, opened by Crew's Take a seat, on the Crew tab's own model.
-    val crews: CrewViewModel = viewModel()
-    val seat = rememberAppsAsk { apps.known }
 
     /** Where Back from the profile goes, so it lands where you actually came from. */
     var cameFrom by rememberSaveable { mutableStateOf(MainTab.CIRCLE) }
@@ -170,6 +173,7 @@ fun MainShell(
             if (feedback.waiting) feedback.close()
             if (seat.waiting) seat.close()
         }
+        if (next != MainTab.GROUPS) seatAsk.drop()
         tab = next
     }
 
@@ -190,6 +194,19 @@ fun MainShell(
         } else {
             afterSignIn = pick
             asking = AskFeedbackReason
+        }
+    }
+
+    val takeSeat: () -> Unit = {
+        val go = {
+            show(MainTab.GROUPS)
+            seatAsk.ask(context)
+        }
+        if (Session.signedIn) {
+            go()
+        } else {
+            afterSignIn = go
+            asking = JoinCrewReason
         }
     }
 
@@ -299,7 +316,11 @@ fun MainShell(
                     .fillMaxSize()
                     .padding(top = padding.calculateTopPadding()),
             ) {
-                CompositionLocalProvider(LocalDockRoom provides dockHeight, LocalTopCard provides launch) {
+                CompositionLocalProvider(
+                    LocalDockRoom provides dockHeight,
+                    LocalTopCard provides launch,
+                    LocalSeatAsk provides seatAsk,
+                ) {
                     // Fade through rather than cut or cross-fade: the old page goes first, then the new
                     // one comes in, so two pages' tabs and headings never sit on top of each other.
                     AnimatedContent(
@@ -405,10 +426,7 @@ fun MainShell(
                 askedInMenu = true
                 askForFeedback()
             },
-            onTakeSeat = {
-                crews.showTab(CrewPhase.OPEN)
-                show(MainTab.GROUPS)
-            },
+            onTakeSeat = takeSeat,
             onDismiss = { adding = false },
         )
         MainBar(
@@ -423,7 +441,8 @@ fun MainShell(
                 .snackFloor(),
             onAdd = { adding = !adding },
             addExpanded = adding,
-            addBusy = feedback.waiting && askedInMenu,
+            // Take a seat waits for the crews, and after them for My apps where its sheet needs it.
+            addBusy = (feedback.waiting && askedInMenu) || seatAsk.waiting || seat.waiting,
             counts =
                 counts.actions?.let {
                     mapOf(MainTab.CIRCLE to it.circleHere, MainTab.GROUPS to it.crew, MainTab.APPS to it.apps)
@@ -434,7 +453,8 @@ fun MainShell(
         )
     }
 
-    LaunchDialogs(launch, cards, move, free = asking == null && !feedback.open && !seat.open, onOpenApp = onOpenApp)
+    val free = asking == null && !feedback.open && !seat.open && !seatAsk.waiting
+    LaunchDialogs(launch, cards, move, free, onOpenApp)
     if (feedback.open) {
         AppPickerSheet(
             apps = apps.apps,

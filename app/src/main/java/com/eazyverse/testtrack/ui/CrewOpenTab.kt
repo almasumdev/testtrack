@@ -93,7 +93,10 @@ fun CrewOpenTab(
     val allow = !vm.firstLoad && !guide.join.signedOut && !guide.join.permissions
     val notify = vm.running > 0 && notificationsOff
     val places = remember { SpotPlaces() }
-    ShowSpot(list, volunteers, places, over = listOf(carded, guide.move, notify, allow).count { it })
+    val over = listOf(carded, guide.move, notify, allow).count { it }
+    ShowSpot(list, volunteers, places, over)
+    // The crew box stands after the setup under way, where there is one.
+    AnswerSeatAsk(vm, actions, guide, list, box = over + if (volunteers?.setup != null) 1 else 0)
     LazyColumn(
         Modifier.fillMaxSize(),
         state = list,
@@ -204,7 +207,7 @@ private fun ShowSpot(
 }
 
 /** Whether the whole item at [index] is on screen. */
-private fun LazyListState.shows(index: Int): Boolean {
+internal fun LazyListState.shows(index: Int): Boolean {
     val item = layoutInfo.visibleItemsInfo.firstOrNull { it.index == index } ?: return false
     return item.offset >= 0 && item.offset + item.size <= layoutInfo.viewportEndOffset - layoutInfo.afterContentPadding
 }
@@ -222,26 +225,24 @@ private fun OpenCrewCard(
         Spacer(Modifier.height(14.dp))
         SeatCountTiles(crew?.filled ?: 0, crew?.taken ?: 0, nextSize(crew), icons = crew?.icons.orEmpty())
         Spacer(Modifier.height(14.dp))
-        // The row at the top of the list already asks for the group.
-        val steps = guide.join.missing.filter { it != JoinStep.GROUP || !guide.move }
-        when {
-            vm.inOpen ->
+        when (val face = crewBoxFace(vm.inOpen, vm.blockedCrew, vm.blocked, guide.join.missing, guide.move)) {
+            CrewBoxFace.InCrew ->
                 OpenStatusRow(
                     ok = true,
                     tr(R.string.seat_open_in_crew),
                     tr(R.string.seat_open_in_lobby),
                     onClick = { vm.showTab(CrewPhase.LOBBY) },
                 )
-            vm.blockedCrew != null ->
+            is CrewBoxFace.WaitsIn ->
                 OpenStatusRow(
                     ok = false,
-                    tr(R.string.seat_waits_in, crewShown(vm.blockedCrew.orEmpty())),
+                    tr(R.string.seat_waits_in, crewShown(face.crew)),
                     tr(R.string.seat_open_another_later),
                 )
             // An older server sends only its sentence, which can run long, so it gets three lines.
-            vm.blocked != null -> OpenStatusRow(ok = false, tr(R.string.seat_open_waiting), vm.blocked.orEmpty(), noteLines = 3)
-            steps.isNotEmpty() ->
-                CrewJoinChecklist(steps, guide.join.signedOut, guide.join.tix) { step ->
+            is CrewBoxFace.Waiting -> OpenStatusRow(ok = false, tr(R.string.seat_open_waiting), face.sentence, noteLines = 3)
+            is CrewBoxFace.Missing ->
+                CrewJoinChecklist(face.steps, guide.join.signedOut, guide.join.tix) { step ->
                     when (step) {
                         JoinStep.SIGN_IN -> guide.onSignIn()
                         JoinStep.GROUP -> guide.onJoin()
@@ -249,7 +250,7 @@ private fun OpenCrewCard(
                         JoinStep.TIX -> guide.onCircle()
                     }
                 }
-            else -> {
+            CrewBoxFace.Terms -> {
                 CrewSeatTerms(nextSize(crew))
                 Spacer(Modifier.height(14.dp))
                 FloatingActionBar(

@@ -188,6 +188,10 @@ class CrewViewModel(
     var reloading by mutableStateOf(false)
         internal set
 
+    /** The load whose answer from the server was applied last; the kept crews are not one. */
+    internal var answeredLoad = 0
+        private set
+
     val starts = CrewLoadStarts()
 
     /** Set by [preview]: the crews were put in by hand, and asking the server would replace them. */
@@ -315,6 +319,7 @@ class CrewViewModel(
         warmer.warm(crews.packageNames())
         if (fromCache) return tabs.seeded(crews)
         freshSeen = true
+        answeredLoad = loads
         keepStrips(crews)
         if (session != null && !signedOut) keepChatsOf(crews, session)
 
