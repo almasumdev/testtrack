@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <plurals name="night_ask_need">
         <item quantity="one">%1$d app precisa do seu feedback</item>
         <item quantity="many">%1$d apps precisam do seu feedback</item>
@@ -28,7 +29,7 @@
         <item quantity="other">Instale para rodar os %1$d.</item>
     </plurals>
     <string name="night_install_then_test">Instale para testar hoje.</string>
-    <plurals name="night_install_then_ask">
+    <plurals name="night_install_then_ask" tools:ignore="ImpliedQuantity">
         <item quantity="one">Depois você pode escrever o feedback dele.</item>
         <item quantity="many">Depois você faz o feedback dos %1$d de uma vez.</item>
         <item quantity="other">Depois você faz o feedback dos %1$d de uma vez.</item>
@@ -38,7 +39,7 @@
         <item quantity="many">Instalar %1$d apps</item>
         <item quantity="other">Instalar %1$d apps</item>
     </plurals>
-    <plurals name="night_update_why">
+    <plurals name="night_update_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">A versão antiga não conta mais.</item>
         <item quantity="many">As versões antigas não contam mais.</item>
         <item quantity="other">As versões antigas não contam mais.</item>
@@ -68,7 +69,7 @@
         <item quantity="other">Tirar %1$d fotos</item>
     </plurals>
     <string name="night_sending">Quase pronto</string>
-    <plurals name="night_sending_why">
+    <plurals name="night_sending_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">Conta assim que a foto chegar.</item>
         <item quantity="many">Contam assim que as fotos chegarem.</item>
         <item quantity="other">Contam assim que as fotos chegarem.</item>
@@ -83,7 +84,7 @@
         <item quantity="many">%1$d fotos ainda estão no seu celular</item>
         <item quantity="other">%1$d fotos ainda estão no seu celular</item>
     </plurals>
-    <plurals name="night_unsent_why">
+    <plurals name="night_unsent_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">Verifique sua conexão e envie de novo.</item>
         <item quantity="many">Verifique sua conexão e envie de novo.</item>
         <item quantity="other">Verifique sua conexão e envie de novo.</item>

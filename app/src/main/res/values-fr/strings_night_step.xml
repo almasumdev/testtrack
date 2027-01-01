@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <plurals name="night_ask_need">
         <item quantity="one">%1$d appli attend votre retour</item>
         <item quantity="many">%1$d applis attendent votre retour</item>
@@ -28,7 +29,7 @@
         <item quantity="other">Installez-les pour lancer les %1$d.</item>
     </plurals>
     <string name="night_install_then_test">Installez-la pour la tester ce soir.</string>
-    <plurals name="night_install_then_ask">
+    <plurals name="night_install_then_ask" tools:ignore="ImpliedQuantity">
         <item quantity="one">Vous pourrez ensuite écrire votre retour.</item>
         <item quantity="many">Ensuite, une seule série couvre les %1$d retours.</item>
         <item quantity="other">Ensuite, une seule série couvre les %1$d retours.</item>
@@ -38,7 +39,7 @@
         <item quantity="many">Installer %1$d applis</item>
         <item quantity="other">Installer %1$d applis</item>
     </plurals>
-    <plurals name="night_update_why">
+    <plurals name="night_update_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">Son ancienne version ne compte plus.</item>
         <item quantity="many">Leurs anciennes versions ne comptent plus.</item>
         <item quantity="other">Leurs anciennes versions ne comptent plus.</item>
@@ -68,7 +69,7 @@
         <item quantity="other">Prendre %1$d captures</item>
     </plurals>
     <string name="night_sending">Presque fini</string>
-    <plurals name="night_sending_why">
+    <plurals name="night_sending_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">Ça compte dès que la capture arrive.</item>
         <item quantity="many">Ils comptent dès que les captures arrivent.</item>
         <item quantity="other">Ils comptent dès que les captures arrivent.</item>
@@ -83,7 +84,7 @@
         <item quantity="many">%1$d captures sont encore sur votre téléphone</item>
         <item quantity="other">%1$d captures sont encore sur votre téléphone</item>
     </plurals>
-    <plurals name="night_unsent_why">
+    <plurals name="night_unsent_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">Vérifiez votre connexion, puis renvoyez-la.</item>
         <item quantity="many">Vérifiez votre connexion, puis renvoyez-les.</item>
         <item quantity="other">Vérifiez votre connexion, puis renvoyez-les.</item>

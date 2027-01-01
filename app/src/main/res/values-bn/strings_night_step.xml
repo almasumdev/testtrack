@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <plurals name="night_ask_need">
         <item quantity="one">%1$d টা অ্যাপে আপনার ফিডব্যাক লাগবে</item>
         <item quantity="other">%1$d টা অ্যাপে আপনার ফিডব্যাক লাগবে</item>
@@ -25,7 +26,7 @@
         <item quantity="other">ইনস্টল করলে %1$d টাই চালানো যাবে।</item>
     </plurals>
     <string name="night_install_then_test">আজ রাতে টেস্ট করতে ইনস্টল করুন।</string>
-    <plurals name="night_install_then_ask">
+    <plurals name="night_install_then_ask" tools:ignore="ImpliedQuantity">
         <item quantity="one">তারপর এর ফিডব্যাক লিখতে পারবেন।</item>
         <item quantity="other">তারপর এক রাউন্ডেই %1$d টার ফিডব্যাক হয়ে যাবে।</item>
     </plurals>
@@ -33,7 +34,7 @@
         <item quantity="one">%1$d টা অ্যাপ ইনস্টল করুন</item>
         <item quantity="other">%1$d টা অ্যাপ ইনস্টল করুন</item>
     </plurals>
-    <plurals name="night_update_why">
+    <plurals name="night_update_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">পুরোনো ভার্সনটা আর কাউন্ট হয় না।</item>
         <item quantity="other">পুরোনো ভার্সনগুলো আর কাউন্ট হয় না।</item>
     </plurals>
@@ -58,7 +59,7 @@
         <item quantity="other">%1$d টা ছবি তুলুন</item>
     </plurals>
     <string name="night_sending">প্রায় শেষ</string>
-    <plurals name="night_sending_why">
+    <plurals name="night_sending_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">ছবি পৌঁছালেই কাউন্ট হবে।</item>
         <item quantity="other">ছবিগুলো পৌঁছালেই কাউন্ট হবে।</item>
     </plurals>
@@ -70,7 +71,7 @@
         <item quantity="one">%1$d টা ছবি এখনও ফোনে আছে</item>
         <item quantity="other">%1$d টা ছবি এখনও ফোনে আছে</item>
     </plurals>
-    <plurals name="night_unsent_why">
+    <plurals name="night_unsent_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">কানেকশন চেক করে আবার পাঠান।</item>
         <item quantity="other">কানেকশন চেক করে আবার পাঠান।</item>
     </plurals>

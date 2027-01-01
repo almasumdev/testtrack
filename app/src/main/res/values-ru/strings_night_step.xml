@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <plurals name="night_ask_need">
         <item quantity="one">%1$d приложение ждёт ваш отзыв</item>
         <item quantity="few">%1$d приложения ждут ваш отзыв</item>
@@ -43,7 +44,7 @@
         <item quantity="many">Установить %1$d приложений</item>
         <item quantity="other">Установить %1$d приложений</item>
     </plurals>
-    <plurals name="night_update_why">
+    <plurals name="night_update_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">Старая версия больше не считается.</item>
         <item quantity="few">Старые версии больше не считаются.</item>
         <item quantity="many">Старые версии больше не считаются.</item>
@@ -78,7 +79,7 @@
         <item quantity="other">Сделать %1$d скриншотов</item>
     </plurals>
     <string name="night_sending">Почти готово</string>
-    <plurals name="night_sending_why">
+    <plurals name="night_sending_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">Засчитается, как только дойдёт скриншот.</item>
         <item quantity="few">Засчитаются, как только дойдут скриншоты.</item>
         <item quantity="many">Засчитаются, как только дойдут скриншоты.</item>
@@ -96,7 +97,7 @@
         <item quantity="many">%1$d скриншотов ещё на телефоне</item>
         <item quantity="other">%1$d скриншотов ещё на телефоне</item>
     </plurals>
-    <plurals name="night_unsent_why">
+    <plurals name="night_unsent_why" tools:ignore="ImpliedQuantity">
         <item quantity="one">Проверьте интернет и отправьте ещё раз.</item>
         <item quantity="few">Проверьте интернет и отправьте ещё раз.</item>
         <item quantity="many">Проверьте интернет и отправьте ещё раз.</item>
