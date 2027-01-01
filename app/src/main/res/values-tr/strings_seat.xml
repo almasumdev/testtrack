@@ -208,7 +208,6 @@
 
     <!-- App picking sheet. -->
     <string name="seat_sheet_title">Hangi uygulama katılsın?</string>
-    <string name="seat_sheet_getting">Uygulamaların getiriliyor.</string>
     <string name="seat_sheet_load_failed">Uygulama listen alınamadı.</string>
     <string name="seat_sheet_no_apps">Henüz uygulama eklemedin.</string>
     <string name="seat_sheet_in_crew">%1$s adlı ekibe katıl</string>

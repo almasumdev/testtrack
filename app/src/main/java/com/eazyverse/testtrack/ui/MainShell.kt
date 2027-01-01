@@ -122,6 +122,9 @@ fun MainShell(
     // My apps, shared by its tab, Crew's seat sheet and Circle's picker: one list, everywhere.
     val apps: AppsViewModel = viewModel()
 
+    // Read ahead, so the sheets that list them open at once with the apps in them.
+    LaunchedEffect(Session.email) { apps.warm(context) }
+
     var adding by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(adding) {
         if (adding && Session.signedIn && !apps.reading) apps.load(context)
@@ -137,11 +140,13 @@ fun MainShell(
     val move = rememberGroupMove(apps)
     val updateTier by AppUpdateService.tier.collectAsState()
 
-    var pickingFeedback by remember { mutableStateOf(false) } // Which app, for Ask for feedback.
+    // Which app, for Ask for feedback. Asked in the Add menu, which folds into the plus, the plus waits.
+    val feedback = rememberAppsAsk { apps.known }
+    var askedInMenu by remember { mutableStateOf(false) }
 
     // The seat picker, opened by Crew's Take a seat, on the Crew tab's own model.
     val crews: CrewViewModel = viewModel()
-    var seating by remember { mutableStateOf(false) }
+    val seat = rememberAppsAsk { apps.known }
 
     /** Where Back from the profile goes, so it lands where you actually came from. */
     var cameFrom by rememberSaveable { mutableStateOf(MainTab.CIRCLE) }
@@ -158,7 +163,12 @@ fun MainShell(
     var afterSignIn by remember { mutableStateOf<(() -> Unit)?>(null) }
 
     val show: (MainTab) -> Unit = { next ->
-        if (next != tab) cameFrom = tab
+        if (next != tab) {
+            cameFrom = tab
+            // A sheet still on its way is not wanted over another tab.
+            if (feedback.waiting) feedback.close()
+            if (seat.waiting) seat.close()
+        }
         tab = next
     }
 
@@ -172,7 +182,7 @@ fun MainShell(
     val askForFeedback: () -> Unit = {
         val pick = {
             if (!apps.reading) apps.load(context)
-            pickingFeedback = true
+            feedback.ask(apps.known)
         }
         if (Session.signedIn) {
             pick()
@@ -307,7 +317,11 @@ fun MainShell(
                                         // Which app, from My apps. Signed out, sign in first and then
                                         // the same: a request is always for an app on My apps, which
                                         // always has its icon.
-                                        onAsk = askForFeedback,
+                                        onAsk = {
+                                            askedInMenu = false
+                                            askForFeedback()
+                                        },
+                                        askBusy = feedback.waiting && !askedInMenu,
                                         onSignInToReview = {
                                             asking = ReviewAppsReason
                                         },
@@ -318,7 +332,7 @@ fun MainShell(
 
                                 MainTab.GROUPS -> {
                                     // The Open tab's join steps ask whether there is a closed app, so My apps is read here too.
-                                    LaunchedEffect(Unit) { apps.load(context) }
+                                    LaunchedEffect(Unit) { if (!apps.reading) apps.load(context) }
                                     CrewScreen(
                                         vm = crews,
                                         onOpenCrew = onOpenCrew,
@@ -331,8 +345,9 @@ fun MainShell(
                                         // Signed in and on the testers group already: which app goes in.
                                         onAddToCrew = {
                                             apps.load(context)
-                                            seating = true
+                                            seat.ask(apps.known)
                                         },
+                                        seatBusy = seat.waiting,
                                         onSignIn = {
                                             asking = JoinCrewReason
                                         },
@@ -381,7 +396,10 @@ fun MainShell(
                     asking = AddAppReason
                 }
             },
-            onAsk = askForFeedback,
+            onAsk = {
+                askedInMenu = true
+                askForFeedback()
+            },
             onTakeSeat = {
                 crews.showTab(CrewPhase.OPEN)
                 show(MainTab.GROUPS)
@@ -400,6 +418,7 @@ fun MainShell(
                 .snackFloor(),
             onAdd = { adding = !adding },
             addExpanded = adding,
+            addBusy = feedback.waiting && askedInMenu,
             counts =
                 counts.actions?.let {
                     mapOf(MainTab.CIRCLE to it.circleHere, MainTab.GROUPS to it.crew, MainTab.APPS to it.apps)
@@ -410,23 +429,23 @@ fun MainShell(
         )
     }
 
-    LaunchDialogs(launch, cards, move, free = asking == null && !pickingFeedback && !seating, onOpenApp = onOpenApp)
-    if (pickingFeedback) {
+    LaunchDialogs(launch, cards, move, free = asking == null && !feedback.open && !seat.open, onOpenApp = onOpenApp)
+    if (feedback.open) {
         AppPickerSheet(
             apps = apps.apps,
-            loading = apps.loading,
+            failed = apps.apps.isEmpty() && apps.offline,
             onPick = { app -> onAskForApp(app.id) },
             onAdd = onAddApp,
-            onDismiss = { pickingFeedback = false },
+            onDismiss = feedback::close,
         )
     }
-    if (seating) {
+    if (seat.open) {
         CrewSeatSheet(
             crews = crews,
             apps = apps,
             onPick = onSeat,
             onAddApp = onAddApp,
-            onDismiss = { seating = false },
+            onDismiss = seat::close,
         )
     }
 

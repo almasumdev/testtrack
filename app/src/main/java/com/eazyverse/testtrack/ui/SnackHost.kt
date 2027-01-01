@@ -98,6 +98,8 @@ import kotlin.math.roundToInt
 fun SnackHost(
     modifier: Modifier = Modifier,
     sheetLevel: Int? = null,
+    /** How high what is pinned at the foot of a sheet is, in px: its own [snackFloor]. */
+    foot: () -> Int = { 0 },
 ) {
     // The root host steps aside while a sheet is open, since the sheet is a window of its own and
     // would hide it. The top sheet's host is the one that draws and keeps time; one below it waits.
@@ -109,7 +111,7 @@ fun SnackHost(
     var hostBottom by remember { mutableFloatStateOf(0f) }
     // A sheet's host has its own window, where the page's floors mean nothing.
     val floor = if (sheetLevel == null) SnackPlace.floors.values.minOrNull() else null
-    val target = maxOf(floor?.let { hostBottom - it } ?: 0f, ime.toFloat(), bars.toFloat()) + gap
+    val target = maxOf(floor?.let { hostBottom - it } ?: foot().toFloat(), ime.toFloat(), bars.toFloat()) + gap
     val targetNow by rememberUpdatedState(target)
     val lift = remember { Animatable(target) }
     LaunchedEffect(Unit) {

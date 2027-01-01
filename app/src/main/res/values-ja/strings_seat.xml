@@ -208,7 +208,6 @@
 
     <!-- Sheet where you pick the app. -->
     <string name="seat_sheet_title">どのアプリで参加しますか？</string>
-    <string name="seat_sheet_getting">アプリを取得しています。</string>
     <string name="seat_sheet_load_failed">アプリを読み込めませんでした。</string>
     <string name="seat_sheet_no_apps">まだアプリを追加していません。</string>
     <string name="seat_sheet_in_crew">%1$sに参加します</string>

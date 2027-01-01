@@ -38,13 +38,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
@@ -79,12 +83,14 @@ import kotlin.math.roundToInt
 
 /**
  * One sheet, sized by what is in it: as tall as its content, and a full page once that does not fit,
- * its search takes the focus or its own keyboard comes. It never shrinks back and never stops half
- * open. Pulled down at the top of its list it follows the finger; past a quarter of its height, or
+ * its search takes the focus or its own keyboard comes. It opens once, at its final size ([SheetMotion]),
+ * and a height that changes later is eased to ([SheetLayout]). It never shrinks back from a page and never
+ * stops half open. Pulled down at the top of its list it follows the finger; past a quarter of its height, or
  * thrown, it closes. The scrim and Back close it too, and X once it is a page. [dismissible] false
  * takes all of them away until it is true again.
  *
- * [overflows] says that there is more in it than shows; it is read as state. [end] is the room under
+ * [overflows] says that there is more in it than shows, [more] that some of it is still under the foot,
+ * which then has a line over it. Both are read as state. [end] is the room under
  * the last of it when nothing is pinned at the foot, and [inside] gets the room to keep round itself.
  */
 @Composable
@@ -95,6 +101,7 @@ internal fun SheetFrame(
     search: SheetSearch?,
     footer: (@Composable (close: (() -> Unit) -> Unit) -> Unit)?,
     overflows: () -> Boolean,
+    more: () -> Boolean,
     end: Dp,
     inside: @Composable (PaddingValues) -> Unit,
 ) {
@@ -121,8 +128,8 @@ internal fun SheetFrame(
         CompositionLocalProvider(LocalSheetClose provides close) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
                 Scrim(sheet)
-                Panel(sheet, head, dismissible, search, footer?.let { foot -> { foot(close) } }, overflows, end, inside)
-                SnackHost(Modifier.widthIn(max = SheetMaxWidth), sheetLevel = level)
+                Panel(sheet, head, dismissible, search, footer?.let { foot -> { foot(close) } }, overflows, more, end, inside)
+                SnackHost(Modifier.widthIn(max = SheetMaxWidth), sheetLevel = level, foot = { sheet.footHigh })
             }
         }
     }
@@ -151,6 +158,7 @@ private fun Panel(
     search: SheetSearch?,
     footer: (@Composable () -> Unit)?,
     overflows: () -> Boolean,
+    more: () -> Boolean,
     end: Dp,
     inside: @Composable (PaddingValues) -> Unit,
 ) {
@@ -168,14 +176,18 @@ private fun Panel(
     val view = LocalView.current
     val imeVisible = WindowInsets.isImeVisible
     LaunchedEffect(imeVisible) { if (imeVisible && view.typesHere()) sheet.page = true }
-    SheetMotion(sheet)
+    SheetMotion(sheet, overflows)
 
-    val page = sheet.page
-    Column(
+    SheetLayout(
+        sheet,
+        statusBars,
         Modifier
+            .testTag(SHEET_TAG)
             .widthIn(max = SheetMaxWidth)
             .fillMaxWidth()
-            .sheetSize(sheet, statusBars)
+            // Some phones give a new window's focus to the first thing that takes it. That is the sheet
+            // itself, so it opens at its top with no field focused.
+            .focusTarget()
             .onFocusChanged { keyboard.focusInside = it.hasFocus }
             .graphicsLayer {
                 translationY = sheet.dragY + sheet.enter.value * size.height
@@ -185,7 +197,43 @@ private fun Panel(
             }.background(Tt.colors.sheet)
             // The sheet keeps its own taps, so one on a bare part of it does not reach the scrim.
             .pointerInput(Unit) { detectTapGestures { } },
+        head = { PanelHead(sheet, head, dismissible, search, statusBars) },
+        foot = {
+            val line = Tt.colors.sheetLine
+            Box(
+                Modifier
+                    .onSizeChanged { sheet.footHigh = it.height }
+                    .drawBehind { if (more()) drawRect(line, size = Size(size.width, 1.dp.toPx())) },
+            ) {
+                KitFootBox(foot, footer, Modifier.kitFootRoom(keyboard = keyboard).padding(start = Gutter, end = Gutter, top = 8.dp))
+            }
+        },
     ) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .nestedScroll(sheet.connection)
+                .windowInsetsPadding(remember(foot, bottom) { KitFootInsets(foot, bottom) }),
+        ) {
+            inside(
+                remember(foot, density, bottom, end) {
+                    KitFootPadding(foot, density, Gutter, 0.dp, without = end, with = 8.dp, insets = bottom)
+                },
+            )
+        }
+    }
+}
+
+/** What stands over the content: the handle, the title and the search. */
+@Composable
+private fun PanelHead(
+    sheet: SheetState,
+    head: SheetHeadWords,
+    dismissible: Boolean,
+    search: SheetSearch?,
+    statusBars: WindowInsets,
+) {
+    Column(Modifier.fillMaxWidth()) {
         // The status bar stays above the page it becomes.
         Spacer(
             Modifier.layout { _, constraints ->
@@ -216,20 +264,6 @@ private fun Panel(
                 mkit.ui.SearchField(search.value, search.onChange, search.placeholder, clearLabel = search.clearLabel)
             }
         }
-        Box(
-            Modifier
-                .weight(1f, fill = page)
-                .fillMaxWidth()
-                .nestedScroll(sheet.connection)
-                .windowInsetsPadding(remember(foot, bottom) { KitFootInsets(foot, bottom) }),
-        ) {
-            inside(
-                remember(foot, density, bottom, end) {
-                    KitFootPadding(foot, density, Gutter, 0.dp, without = end, with = 8.dp, insets = bottom)
-                },
-            )
-        }
-        KitFootBox(foot, footer, Modifier.kitFootRoom(keyboard = keyboard).padding(start = Gutter, end = Gutter, top = 8.dp))
     }
 }
 
@@ -303,6 +337,9 @@ private fun View.sheetWindow(): Window? {
     }
     return null
 }
+
+/** The whole sheet, for a test that looks at its size. */
+internal const val SHEET_TAG = "sheet"
 
 private val SheetCorner = 22.dp
 private val SheetMaxWidth = 560.dp

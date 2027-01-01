@@ -72,8 +72,10 @@ internal fun CrewRowSheet(
         footer = { then ->
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 update?.let {
+                    ActionNote(updateLine(it, seat.owner))
                     Primary(tr(R.string.run_sheet_update_play), Modifier.fillMaxWidth()) { then { actions.onUpdateApp(it) } }
                 }
+                if (notPlay) ActionNote(tr(R.string.run_sheet_not_from_play))
                 when {
                     !installed || notPlay ->
                         Primary(tr(R.string.run_sheet_install_play), Modifier.fillMaxWidth()) { then { actions.onInstall(seat) } }
@@ -109,8 +111,6 @@ internal fun CrewRowSheet(
                 }
             }
             Spacer(Modifier.height(16.dp))
-            update?.let { ActionNote(updateLine(it, seat.owner)) }
-            if (notPlay) ActionNote(tr(R.string.run_sheet_not_from_play))
             when {
                 sheet.kind == SheetKind.ASKED && seat.myVote == null ->
                     SheetOption(
@@ -157,12 +157,11 @@ internal fun CrewRowSheet(
     }
 }
 
-/** Why the main button is what it is. */
+/** Why the button under it is what it is. */
 @Composable
 private fun ActionNote(text: String) =
     Text(
         text,
-        Modifier.padding(bottom = 12.dp),
         style = MaterialTheme.typography.bodyMedium,
         color = Tt.colors.text2,
     )

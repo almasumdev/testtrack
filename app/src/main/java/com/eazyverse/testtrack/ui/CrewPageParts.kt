@@ -246,6 +246,7 @@ internal fun CrewHero(
     extra: (@Composable () -> Unit)? = null,
     action: String? = null,
     actionEnabled: Boolean = true,
+    actionBusy: Boolean = false,
     onAction: () -> Unit = {},
 ) {
     CrewCard(
@@ -274,7 +275,7 @@ internal fun CrewHero(
         extra?.invoke()
         if (action != null) {
             Spacer(Modifier.height(14.dp))
-            Primary(action, Modifier.fillMaxWidth(), enabled = actionEnabled, onClick = onAction)
+            Primary(action, Modifier.fillMaxWidth(), busy = actionBusy, enabled = actionEnabled, busyKeepsFill = true, onClick = onAction)
         }
     }
 }

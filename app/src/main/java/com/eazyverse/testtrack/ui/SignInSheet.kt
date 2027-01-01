@@ -5,12 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -27,7 +21,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -261,8 +254,8 @@ internal fun SignInSheetBody(
      * this flow worth feeling was the only one with nothing in it.
      *
      * The outgoing goes first and faster, so the two are never both solid on top of each
-     * other, and the incoming lifts a little as it arrives. SizeTransform is what carries
-     * the sheet between heights instead of snapping.
+     * other, and the incoming lifts a little as it arrives. The sheet moves to
+     * the new height itself.
      *
      * Keyed on the kind of state, not the state: two failures with different sentences are
      * the same panel and should not play the transition over again.
@@ -270,15 +263,8 @@ internal fun SignInSheetBody(
     AnimatedContent(
         targetState = ui to moved,
         contentKey = { (state, about) -> (about ?: state)::class },
-        transitionSpec = {
-            (
-                fadeIn(tween(durationMillis = 240, delayMillis = 70)) +
-                    slideInVertically(
-                        tween(durationMillis = 300, delayMillis = 110),
-                    ) { it / 5 }
-            ).togetherWith(fadeOut(tween(durationMillis = 150)))
-                .using(SizeTransform(clip = false))
-        },
+        // The sheet moves to the new height itself.
+        transitionSpec = { faceSwap() using null },
         label = "signin",
     ) { (state, about) ->
         // Its own Column: AnimatedContent lays its content out in a Box, so siblings emitted

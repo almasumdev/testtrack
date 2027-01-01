@@ -252,7 +252,6 @@
 
     <!-- Sheet to pick the app. -->
     <string name="seat_sheet_title">¿Qué app entra?</string>
-    <string name="seat_sheet_getting">Buscando tus apps.</string>
     <string name="seat_sheet_load_failed">No se pudieron cargar tus apps.</string>
     <string name="seat_sheet_no_apps">Todavía no has agregado ninguna app.</string>
     <string name="seat_sheet_in_crew">Ocupar un lugar en %1$s</string>

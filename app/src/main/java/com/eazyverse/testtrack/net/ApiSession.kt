@@ -66,9 +66,12 @@ object ApiSession {
         ApiCache.load(context)
         cachedAccess = store.getString(ACCESS, null)
         cachedRefresh = store.getString(REFRESH, null)
-        // A session kept by an older build has the id only inside its tokens.
+        // A session kept by an older build has the id only inside its tokens: the access one, lapsed or
+        // not, says it, while the server's refresh one is opaque.
         who.value = store.getString(USER, null)
-            ?: (cachedRefresh ?: cachedAccess)?.let(::tokenSubject)?.also { id -> store.edit { putString(USER, id) } }
+            ?: listOfNotNull(cachedAccess, cachedRefresh)
+                .firstNotNullOfOrNull(::tokenSubject)
+                ?.also { id -> store.edit { putString(USER, id) } }
         cachedExpiresAt = store.getLong(EXPIRES_AT, 0L).takeIf { it > 0 && cachedAccess != null }
         header = store.getString(HEADER, null)?.let { runCatching { Json.decodeFromString<HeaderSnapshot>(it) }.getOrNull() }
         ready.value = cachedAccess != null

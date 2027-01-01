@@ -37,6 +37,7 @@ fun WaitingBody(
     onSignIn: () -> Unit = {},
     onRetry: () -> Unit = {},
     onAsk: () -> Unit = {},
+    askBusy: Boolean = false,
 ) {
     // Asked before the network is blamed. This branch used to be the offline one and it was
     // titled "Sign in to see what is waiting", so a dropped connection told the reader they were
@@ -66,6 +67,7 @@ fun WaitingBody(
             tr(R.string.chat_waiting_empty_line),
             action = tr(R.string.chat_waiting_ask_feedback),
             onAction = onAsk,
+            actionBusy = askBusy,
         )
         return
     }

@@ -232,7 +232,6 @@
 
     <!-- Sheet where you pick the app that takes the seat. -->
     <string name="seat_sheet_title">কোন অ্যাপ দেবেন?</string>
-    <string name="seat_sheet_getting">আপনার অ্যাপ আনা হচ্ছে।</string>
     <string name="seat_sheet_load_failed">আপনার অ্যাপ লোড করা যায়নি।</string>
     <string name="seat_sheet_no_apps">আপনি এখনো কোনো অ্যাপ যোগ করেননি।</string>
     <string name="seat_sheet_in_crew">%1$s-এ সিট নিন</string>

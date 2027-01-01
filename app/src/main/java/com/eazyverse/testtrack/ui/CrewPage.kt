@@ -119,17 +119,20 @@ fun CrewPage(
         if (privateSeat != null && !vm.reloading) privates.loadResults(privateSeat.id, quiet = true)
     }
     // Put it in again: the seat screen on the same app when it is on My apps, else the picker.
-    var seating by remember { mutableStateOf(false) }
+    val pkg = crew?.mine?.packageName
+    val startId = apps.apps.firstOrNull { it.pkg == pkg }?.id
+    // While My apps is read for the crew's own app there is nothing to pick yet.
+    val seat = rememberAppsAsk { startId != null || if (pkg == null) apps.known else !apps.loading && !apps.reading }
     val actions =
         crewActions(vm, dialogs, onSignIn, onAddToCrew = {
             apps.load(context)
-            seating = true
-        }, onMembers = onMembers, onFindCrew = {
+            seat.ask(startId != null || (pkg == null && apps.known))
+        }, seatBusy = seat.waiting, onMembers = onMembers, onFindCrew = {
             // Back to the Crew tab's Open list, where the running crews with spots are.
             vm.showTab(CrewPhase.OPEN)
             onBack()
-        }, privateLine = { seat ->
-            if (seat.id == privateSeat?.id) privateCountsLine(privates.results[seat.id]) else null
+        }, privateLine = { mine ->
+            if (mine.id == privateSeat?.id) privateCountsLine(privates.results[mine.id]) else null
         }, onPrivateTesters = { onPrivateTesters(it.id) })
 
     Scaffold(
@@ -191,22 +194,19 @@ fun CrewPage(
     LaunchedEffect(asked, vm.reloading) { if (asked && !vm.reloading) read = true }
     if (crew != null && read) named?.let { NamedSeatSheet(crew, it, actions) { named = null } }
     CrewDialogsHost(vm, dialogs)
-    val pkg = crew?.mine?.packageName
-    val startId = apps.apps.firstOrNull { it.pkg == pkg }?.id
-    LaunchedEffect(seating, startId) {
-        if (seating && startId != null) {
-            seating = false
+    LaunchedEffect(seat.open, startId) {
+        if (seat.open && startId != null) {
+            seat.close()
             onSeat(startId)
         }
     }
-    // While My apps is read for the crew's own app there is nothing to pick yet.
-    if (seating && startId == null && !(pkg != null && (apps.loading || apps.reading))) {
+    if (seat.open && startId == null) {
         CrewSeatSheet(
             crews = vm,
             apps = apps,
             onPick = onSeat,
             onAddApp = onAddApp,
-            onDismiss = { seating = false },
+            onDismiss = seat::close,
         )
     }
 }
@@ -239,6 +239,7 @@ internal fun crewActions(
     dialogs: CrewDialogs,
     onSignIn: () -> Unit,
     onAddToCrew: () -> Unit,
+    seatBusy: Boolean = false,
     onMembers: () -> Unit = {},
     onFindCrew: () -> Unit = {},
     privateLine: (CrewSeat) -> String? = { null },
@@ -272,6 +273,7 @@ internal fun crewActions(
             onVote = { seat, yes -> if (yes) vm.vote(context, seat, installed = true) else dialogs.refusing = seat },
             // Signed in and on the testers group first, then the sheet that puts an app in.
             onTakeSeat = { if (vm.signedOut) onSignIn() else membership.require { onAddToCrew() } },
+            seatBusy = seatBusy,
             isInstalled = { pkg -> vm.isInstalled(context, pkg) },
             onMembers = onMembers,
             busySeat = vm.acting,

@@ -323,7 +323,6 @@
 
     <!-- Sheet: pick the app. -->
     <string name="seat_sheet_title">أي تطبيق تضيف؟</string>
-    <string name="seat_sheet_getting">جارٍ جلب تطبيقاتك.</string>
     <string name="seat_sheet_load_failed">تعذّر تحميل تطبيقاتك.</string>
     <string name="seat_sheet_no_apps">لم تضف أي تطبيق بعد.</string>
     <string name="seat_sheet_in_crew">احجز مقعدًا في %1$s</string>

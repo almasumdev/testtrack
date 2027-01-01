@@ -208,7 +208,6 @@
 
     <!-- Sheet where you pick the app that takes the seat. -->
     <string name="seat_sheet_title">Gửi app nào vào?</string>
-    <string name="seat_sheet_getting">Đang lấy danh sách app.</string>
     <string name="seat_sheet_load_failed">Chưa tải được app của bạn.</string>
     <string name="seat_sheet_no_apps">Bạn chưa thêm app nào.</string>
     <string name="seat_sheet_in_crew">Vào %1$s</string>
