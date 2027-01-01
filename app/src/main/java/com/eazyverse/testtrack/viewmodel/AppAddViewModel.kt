@@ -26,8 +26,10 @@ import com.eazyverse.testtrack.ui.SnackAction
 import com.eazyverse.testtrack.ui.SnackTone
 import com.eazyverse.testtrack.ui.Snacks
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -88,6 +90,12 @@ class AppAddViewModel : ViewModel() {
     var picking by mutableStateOf(false)
         private set
 
+    /** The sheet was asked for while this phone's apps are still being read: its button waits. */
+    var opening by mutableStateOf(false)
+        private set
+
+    private var phoneRead: Deferred<List<PhoneApp>>? = null
+
     /** The app picked from this phone. */
     var picked by mutableStateOf<PhoneApp?>(null)
         private set
@@ -136,8 +144,7 @@ class AppAddViewModel : ViewModel() {
 
     /** The sheet of this phone's apps, to pick one or another one. */
     fun openPicker(context: Context) {
-        loadPhoneApps(context)
-        picking = true
+        loadPhoneApps(context) { picking = true }
     }
 
     /** The sheet closed. Picking something has already moved the page on. */
@@ -226,19 +233,34 @@ class AppAddViewModel : ViewModel() {
         context: Context,
         then: (List<PhoneApp>) -> Unit = {},
     ) {
-        val app = context.applicationContext
-        if (phoneApps != null) {
-            then(phoneApps.orEmpty())
+        phoneApps?.let {
+            then(it)
             return
         }
+        opening = true
         viewModelScope.launch {
-            val apps =
-                withContext(Dispatchers.IO) {
-                    runCatching { AppIconData.launchable(app).map { PhoneApp(it.pkg, it.label) } }.getOrDefault(emptyList())
-                }
+            val apps = (phoneRead ?: readPhoneApps(context)).await()
             phoneApps = apps
+            opening = false
             then(apps)
         }
+    }
+
+    /** Read this phone's apps ahead, and again after a visit to another app, which may have been to install one. */
+    fun warmPhoneApps(context: Context) {
+        val read = readPhoneApps(context)
+        viewModelScope.launch {
+            val apps = read.await()
+            if (phoneRead == read) phoneApps = apps
+        }
+    }
+
+    private fun readPhoneApps(context: Context): Deferred<List<PhoneApp>> {
+        val app = context.applicationContext
+        return viewModelScope
+            .async(Dispatchers.IO) {
+                runCatching { AppIconData.launchable(app).map { PhoneApp(it.pkg, it.label) } }.getOrDefault(emptyList())
+            }.also { phoneRead = it }
     }
 
     fun pick(

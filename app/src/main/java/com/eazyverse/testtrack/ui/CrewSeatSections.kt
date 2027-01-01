@@ -20,10 +20,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -291,40 +288,5 @@ internal fun CrewSeatConfirm(
     CrewSeatBoxes(boxes, onBoxes)
     boxesMessage?.let {
         IconLine(Lucide.TriangleAlert, t.warn, AnnotatedString(it), SmallLine, t.warn, Modifier.padding(top = 8.dp))
-    }
-}
-
-/**
- * The bar under a step: the Feed's Post bar, inline, in the sheet's own colour. Quiet while it is
- * not yet allowed, and busy while Play is being asked.
- */
-@Composable
-internal fun SeatBar(
-    label: String,
-    icon: ImageVector,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    busy: Boolean = false,
-    onClick: () -> Unit,
-) {
-    val t = Tt.colors
-    val ink = if (enabled || busy) t.tabSelected else t.text4
-    Box(
-        modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .tileFrame(onClick = if (enabled && !busy) onClick else null, fill = Tt.colors.glass)
-            .padding(12.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (busy) {
-                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = ink)
-            } else {
-                Icon(icon, null, Modifier.size(20.dp), tint = ink)
-            }
-            Spacer(Modifier.width(8.dp))
-            Text(label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = ink)
-        }
     }
 }

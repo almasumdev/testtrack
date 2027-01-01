@@ -72,6 +72,8 @@ fun CrewScreen(
     onOpenChat: (String) -> Unit = {},
     /** The page that puts an app into a crew. */
     onAddToCrew: () -> Unit = {},
+    /** It was asked for and is on its way. */
+    seatBusy: Boolean = false,
     /** My apps as it stands, for the Open tab's join steps; null until it has answered. */
     myApps: List<AppEntry>? = null,
     onAddApp: () -> Unit = {},
@@ -100,7 +102,7 @@ fun CrewScreen(
     // A chat push: the tiles and the tabs' chat dots read their counts again.
     LaunchedEffect(Unit) { ChatSignals.news.collect { vm.load(context) } }
     CrewLifecycle(vm)
-    val actions = crewActions(vm, dialogs, onSignIn, onAddToCrew)
+    val actions = crewActions(vm, dialogs, onSignIn, onAddToCrew, seatBusy)
     val volunteers = rememberVolunteerSection(vm, onSignIn, onOpenCrew)
     // The asks made of the reader, read as each crew load starts rather than after it: a private.changed event is one.
     LaunchedEffect(vm.starts.count, vm.signedOut) { if (vm.starts.count > 0 && !vm.signedOut) privates.loadMine() }
@@ -319,6 +321,8 @@ class CrewActions(
     val onEditSignIn: (CrewSeat) -> Unit = {},
     /** Take back the reader's report of this app, on the night it was sent. */
     val onWithdrawReport: (CrewSeat) -> Unit = {},
+    /** The list of apps that [onTakeSeat] opens is on its way. */
+    val seatBusy: Boolean = false,
 )
 
 /**

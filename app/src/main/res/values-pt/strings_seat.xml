@@ -255,7 +255,6 @@
 
     <!-- Sheet: picking the app. -->
     <string name="seat_sheet_title">Qual app vai entrar?</string>
-    <string name="seat_sheet_getting">Buscando seus apps.</string>
     <string name="seat_sheet_load_failed">Não deu para carregar seus apps.</string>
     <string name="seat_sheet_no_apps">Você ainda não adicionou nenhum app.</string>
     <string name="seat_sheet_in_crew">Pegar uma vaga na %1$s</string>

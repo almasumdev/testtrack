@@ -46,7 +46,7 @@ import com.eazyverse.testtrack.viewmodel.PhoneApp
  */
 @Composable
 internal fun PhoneAppSheet(
-    apps: List<PhoneApp>?,
+    apps: List<PhoneApp>,
     search: String,
     onSearch: (String) -> Unit,
     picked: String?,
@@ -59,7 +59,6 @@ internal fun PhoneAppSheet(
         search = sheetSearch(search, onSearch, tr(R.string.apps_pick_search)),
     ) { close ->
         when {
-            apps == null -> items(LOADING_ROWS) { PhoneAppLoading(it) }
             apps.isEmpty() ->
                 item {
                     NothingFound(
@@ -148,14 +147,6 @@ private fun TestBuildMark(
         )
     }
 }
-
-/** A tile in the shape an app will take, while this phone is asked for them. */
-@Composable
-private fun PhoneAppLoading(i: Int) = AppRowLoading(name = NAMES[i % NAMES.size].dp, note = PACKAGES[i % PACKAGES.size].dp)
-
-private const val LOADING_ROWS = 9
-private val NAMES = listOf(96, 128, 84, 112, 140, 90, 118, 100, 120)
-private val PACKAGES = listOf(170, 150, 186, 140, 160, 176, 132, 160, 150)
 
 /**
  * The app picked from this phone, drawn the way its own page will draw it once added: [AppHero]

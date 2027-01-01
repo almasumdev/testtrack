@@ -297,10 +297,9 @@ private fun SentBack(
                 mine.outReason.ifBlank {
                     if (byTeam) tr(R.string.lobby_it_is_not_in, crewShown(crew.name)) else tr(R.string.lobby_came_back_before_run)
                 },
-            extra = {
-                SeatReports(mine, tr(R.string.lobby_members_wrote), Tone.BAD)
-            },
+            extra = { SeatReports(mine, tr(R.string.lobby_members_wrote), Tone.BAD) },
             action = if (byTeam) tr(R.string.lobby_put_in_again) else tr(R.string.lobby_fix_then_put_in),
+            actionBusy = actions.seatBusy,
             onAction = actions.onTakeSeat,
         )
         QuietNote(

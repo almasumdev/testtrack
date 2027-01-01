@@ -254,7 +254,8 @@ fun GroupSheetBody(
         AnimatedContent(
             targetState = ui to address,
             contentKey = { it.first::class },
-            transitionSpec = { faceSwap() },
+            // The sheet moves to the new height itself.
+            transitionSpec = { faceSwap() using null },
             label = "group",
         ) { (state, about) ->
             // Its own Column: AnimatedContent lays its content out in a Box.

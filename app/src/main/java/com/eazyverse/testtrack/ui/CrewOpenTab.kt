@@ -239,6 +239,7 @@ private fun OpenCrewCard(
                     onClick = actions.onTakeSeat,
                     icon = rememberVectorPainter(Lucide.Plus),
                     gutter = 0.dp,
+                    busy = actions.seatBusy,
                 )
             }
         }

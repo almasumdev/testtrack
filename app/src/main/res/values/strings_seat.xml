@@ -279,7 +279,6 @@
 
     <!-- Sheet where you pick the app that takes the seat. -->
     <string name="seat_sheet_title">Which app goes in?</string>
-    <string name="seat_sheet_getting">Getting your apps.</string>
     <string name="seat_sheet_load_failed">Couldn\'t load your apps.</string>
     <string name="seat_sheet_no_apps">You haven\'t added an app yet.</string>
     <!-- Line under the sheet title. %1$s is the crew\'s name. -->

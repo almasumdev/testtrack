@@ -61,6 +61,8 @@ fun AppAddScreen(
 ) {
     val context = LocalContext.current
     val dismissKeyboard = rememberDismissKeyboard()
+    // Ahead of the tap, so the sheet of them opens with the apps in it.
+    WhileShown(onShow = { vm.warmPhoneApps(context) }, onHide = {})
     // Straight to the gallery: the phone's own icon is already the one shown, so a sheet offering
     // it again only closed. Backing out leaves the icon as it was.
     val chooseIcon = rememberImagePicker { uri -> uri?.let { vm.usePicture(context, it) } }
@@ -139,7 +141,7 @@ fun AppAddScreen(
 
     if (vm.picking) {
         PhoneAppSheet(
-            apps = vm.shownPhoneApps.takeIf { vm.phoneApps != null },
+            apps = vm.shownPhoneApps,
             search = vm.search,
             onSearch = vm::searchFor,
             picked = vm.picked?.pkg,
@@ -172,6 +174,7 @@ private fun AddStart(vm: AppAddViewModel) {
         tr(R.string.apps_add_pick_line),
         onClick = { vm.pickFromPhone(context) },
         pill = tr(R.string.apps_add_pick),
+        pillBusy = vm.opening,
     )
     QuietNote(tr(R.string.apps_add_or), Modifier.padding(top = 10.dp, bottom = 12.dp))
     OutlinedField(

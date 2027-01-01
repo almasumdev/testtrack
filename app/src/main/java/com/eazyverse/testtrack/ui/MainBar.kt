@@ -30,6 +30,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -86,6 +87,8 @@ fun MainBar(
     alerts: Set<MainTab> = emptySet(),
     onAdd: () -> Unit = {},
     addExpanded: Boolean = false,
+    /** What was picked in the Add menu is on its way: a loader in the plus's place. */
+    addBusy: Boolean = false,
 ) {
     val t = Tt.colors
     val haptic = LocalHapticFeedback.current
@@ -178,12 +181,16 @@ fun MainBar(
                                     .background(t.accent),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Icon(
-                                    Lucide.Plus,
-                                    tr(if (addExpanded) R.string.you_add_menu_close else R.string.you_add_menu_title),
-                                    Modifier.size(24.dp).graphicsLayer { rotationZ = rotation },
-                                    tint = t.onAccent,
-                                )
+                                if (addBusy) {
+                                    CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = t.onAccent)
+                                } else {
+                                    Icon(
+                                        Lucide.Plus,
+                                        tr(if (addExpanded) R.string.you_add_menu_close else R.string.you_add_menu_title),
+                                        Modifier.size(24.dp).graphicsLayer { rotationZ = rotation },
+                                        tint = t.onAccent,
+                                    )
+                                }
                             }
                         }
                     } else {

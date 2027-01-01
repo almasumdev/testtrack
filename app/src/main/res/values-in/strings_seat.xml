@@ -208,7 +208,6 @@
 
     <!-- Sheet where you pick the app that takes the seat. -->
     <string name="seat_sheet_title">Aplikasi mana yang masuk?</string>
-    <string name="seat_sheet_getting">Mengambil daftar aplikasi.</string>
     <string name="seat_sheet_load_failed">Aplikasi kamu tidak bisa dimuat.</string>
     <string name="seat_sheet_no_apps">Kamu belum menambah aplikasi.</string>
     <string name="seat_sheet_in_crew">Gabung %1$s</string>

@@ -62,6 +62,7 @@ internal fun withCrewExtras(
         onReport = base.onReport,
         onLeave = base.onLeave,
         onTakeSeat = base.onTakeSeat,
+        seatBusy = base.seatBusy,
         onVote = base.onVote,
         isInstalled = base.isInstalled,
         onMembers = base.onMembers,

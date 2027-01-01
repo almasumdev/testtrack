@@ -59,6 +59,9 @@ import com.eazyverse.testtrack.ui.SeatSignInSheet
 import com.eazyverse.testtrack.ui.SettingsView
 import com.eazyverse.testtrack.ui.SheetKind
 import com.eazyverse.testtrack.ui.SignInSheet
+import com.eazyverse.testtrack.ui.Snack
+import com.eazyverse.testtrack.ui.SnackTone
+import com.eazyverse.testtrack.ui.Snacks
 import com.eazyverse.testtrack.ui.SquaresKey
 import com.eazyverse.testtrack.ui.StartReason
 import com.eazyverse.testtrack.ui.VolunteerJoinSheet
@@ -279,17 +282,17 @@ class SheetShotsTest {
 
     @Test fun languagesArabic() = shot("language-arabic") { Languages() }
 
-    @Test fun appPicker() = shot("app-picker") { AppPickerSheet(mine, loading = false, onPick = {}, onAdd = {}, onDismiss = {}) }
+    @Test fun appPicker() = shot("app-picker") { AppPickerSheet(mine, failed = false, onPick = {}, onAdd = {}, onDismiss = {}) }
 
     @Test fun appPickerDark() =
-        shot("app-picker-dark", dark = true) { AppPickerSheet(mine, loading = false, onPick = {}, onAdd = {}, onDismiss = {}) }
+        shot("app-picker-dark", dark = true) { AppPickerSheet(mine, failed = false, onPick = {}, onAdd = {}, onDismiss = {}) }
 
-    @Test fun appPickerSmall() = shot("app-picker-small") { AppPickerSheet(mine, loading = false, onPick = {}, onAdd = {}, onDismiss = {}) }
+    @Test fun appPickerSmall() = shot("app-picker-small") { AppPickerSheet(mine, failed = false, onPick = {}, onAdd = {}, onDismiss = {}) }
 
     @Test fun appPickerArabic() =
         shot(
             "app-picker-arabic",
-        ) { AppPickerSheet(mine, loading = false, onPick = {}, onAdd = {}, onDismiss = {}) }
+        ) { AppPickerSheet(mine, failed = false, onPick = {}, onAdd = {}, onDismiss = {}) }
 
     @Test fun phoneApps() = shot("phone-apps") { PhoneApps() }
 
@@ -339,6 +342,26 @@ class SheetShotsTest {
                 setState("loading", false)
             }
         shot("seat-picker") { CrewSeatSheet(crews, vm, onPick = {}, onAddApp = {}, onDismiss = {}) }
+    }
+
+    @Test fun appPickerOffline() =
+        shot("app-picker-offline") { AppPickerSheet(emptyList(), failed = true, onPick = {}, onAdd = {}, onDismiss = {}) }
+
+    @Test fun detailsFailed() =
+        shot("app-details-failed") {
+            AppDetailsSheet(tasks, busy = false, error = "No connection. Try again.", onSave = { _, _, _, _ -> }, onDismiss = {})
+        }
+
+    @Test fun rowNotFromPlay() =
+        shot("crew-row-not-play") {
+            val here = CrewActions({}, {}, {}, {}, {}, {}, sideloaded = { true })
+            CrewRowSheet(RowSheet(seat, SheetKind.TONIGHT, app), "Crew 63", here, onDismiss = {})
+        }
+
+    @Test fun snackOverButton() {
+        Snacks.show(Snack("Picture sent", SnackTone.DONE, sticky = true, key = "shot"))
+        shot("snack") { Row() }
+        Snacks.dismiss("shot")
     }
 
     @Test fun group() = shot("group") { Group() }

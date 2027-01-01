@@ -52,6 +52,8 @@ fun RobotState(
     modifier: Modifier = Modifier,
     action: String = "",
     onAction: () -> Unit = {},
+    /** What [onAction] opens is on its way. */
+    actionBusy: Boolean = false,
     failed: Boolean = false,
     /** Something quieter under the way out, such as a card with the details. */
     footer: (@Composable () -> Unit)? = null,
@@ -93,7 +95,7 @@ fun RobotState(
             when {
                 soft -> RowPill(action, PillKind.SOFT, onClick = onAction)
                 failed -> Outlined(action, onClick = onAction)
-                else -> Primary(action, Modifier.widthIn(max = 240.dp), onClick = onAction)
+                else -> Primary(action, Modifier.widthIn(max = 240.dp), busy = actionBusy, busyKeepsFill = true, onClick = onAction)
             }
         }
         if (footer != null) {

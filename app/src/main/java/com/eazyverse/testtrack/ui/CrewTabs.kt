@@ -3,7 +3,6 @@ package com.eazyverse.testtrack.ui
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -173,7 +172,7 @@ fun CrewLobbyTab(
         if (vm.sentBack.isNotEmpty() && vm.blocked == null) {
             item {
                 Box(Modifier.padding(start = Gutter, end = Gutter, top = 16.dp)) {
-                    Primary(tr(R.string.seat_lobby_again), Modifier.fillMaxWidth(), onClick = actions.onTakeSeat)
+                    Primary(tr(R.string.seat_lobby_again), busy = actions.seatBusy, busyKeepsFill = true, onClick = actions.onTakeSeat)
                 }
             }
         }

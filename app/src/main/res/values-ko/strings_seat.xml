@@ -185,7 +185,6 @@
 
     <!-- Sheet where you pick the app. -->
     <string name="seat_sheet_title">어떤 앱을 올릴까요?</string>
-    <string name="seat_sheet_getting">앱 목록을 불러오고 있어요.</string>
     <string name="seat_sheet_load_failed">앱 목록을 불러오지 못했어요.</string>
     <string name="seat_sheet_no_apps">아직 추가한 앱이 없어요.</string>
     <string name="seat_sheet_in_crew">%1$s에 참여하기</string>
