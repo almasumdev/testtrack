@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="night_ask_need">
+        <item quantity="other">앱 %1$d개에 피드백이 필요해요</item>
+    </plurals>
+    <string name="night_ask_need_one">%1$s에 피드백이 필요해요</string>
+    <string name="night_ask_start">피드백 시작</string>
+    <string name="night_ask_write">피드백 작성</string>
+    <string name="night_ask_by">%1$d일째까지</string>
+    <string name="night_ask_by_in">%2$s에서 %1$d일째까지</string>
+    <string name="night_ask_before_end">크루가 끝나기 전까지</string>
+    <string name="night_ask_send_by">테스트가 계속 인정되려면 %1$d일째까지 보내 주세요.</string>
+    <string name="night_ask_send_by_in">테스트가 계속 인정되려면 %2$s에서 %1$d일째까지 보내 주세요.</string>
+    <string name="night_ask_send_tomorrow">테스트가 계속 인정되려면 내일까지 보내 주세요.</string>
+    <string name="night_ask_send_tonight">내일 테스트가 인정되려면 오늘 보내 주세요.</string>
+    <string name="night_ask_send_before_end">크루가 끝나기 전에 보내 주세요.</string>
+    <string name="night_ask_late">보내면 테스트가 다시 인정돼요.</string>
+    <plurals name="night_ask_late_some">
+        <item quantity="other">%1$d개가 늦었어요. 보내면 테스트가 인정돼요.</item>
+    </plurals>
+    <plurals name="night_install_then_run">
+        <item quantity="other">설치하면 %1$d개를 모두 실행할 수 있어요.</item>
+    </plurals>
+    <string name="night_install_then_test">오늘 테스트하려면 설치해 주세요.</string>
+    <plurals name="night_install_then_ask">
+        <item quantity="other">그러면 앱 %1$d개의 피드백을 한 번에 쓸 수 있어요.</item>
+    </plurals>
+    <plurals name="night_install_button">
+        <item quantity="other">앱 %1$d개 설치</item>
+    </plurals>
+    <plurals name="night_update_why">
+        <item quantity="other">이전 버전은 이제 인정되지 않아요.</item>
+    </plurals>
+    <plurals name="night_update_button">
+        <item quantity="other">앱 %1$d개 업데이트</item>
+    </plurals>
+    <string name="night_play_one">%1$s은(는) Google Play 버전이 필요해요</string>
+    <plurals name="night_play">
+        <item quantity="other">앱 %1$d개는 Google Play 버전이 필요해요</item>
+    </plurals>
+    <string name="night_play_why">다른 곳에서 받은 앱은 인정되지 않아요.</string>
+    <string name="night_play_button">Google Play에서 설치</string>
+    <plurals name="night_picture">
+        <item quantity="other">앱 %1$d개의 캡처가 남았어요</item>
+    </plurals>
+    <string name="night_picture_why">사용 시간은 저장됐어요. 캡처만 없어요.</string>
+    <plurals name="night_picture_button">
+        <item quantity="other">캡처 %1$d개 찍기</item>
+    </plurals>
+    <string name="night_sending">거의 다 됐어요</string>
+    <plurals name="night_sending_why">
+        <item quantity="other">캡처가 전송되면 인정돼요.</item>
+    </plurals>
+    <plurals name="night_sending_button">
+        <item quantity="other">캡처 %1$d개 전송 중</item>
+    </plurals>
+    <plurals name="night_unsent">
+        <item quantity="other">캡처 %1$d개가 아직 휴대전화에 있어요</item>
+    </plurals>
+    <plurals name="night_unsent_why">
+        <item quantity="other">인터넷 연결을 확인하고 다시 보내 주세요.</item>
+    </plurals>
+    <string name="night_unsent_button">다시 보내기</string>
+    <string name="night_feedback_going">피드백 보내는 중</string>
+    <string name="night_feedback_going_why">전송이 끝나면 테스트가 열려요.</string>
+    <plurals name="night_row_first">
+        <item quantity="other">%1$d개는 먼저 피드백이 필요해요</item>
+    </plurals>
+    <string name="night_tile_need">피드백 필요</string>
+    <string name="night_tile_need_why">보내면 테스트가 인정돼요.</string>
+    <string name="night_tile_due_tonight">피드백 오늘 마감</string>
+    <string name="night_tile_due_tomorrow">피드백 내일 마감</string>
+    <string name="night_tile_before_end">비공개 의견 [b]크루 종료 전까지[/b]</string>
+    <string name="night_tile_after_install">설치 후에 피드백</string>
+    <string name="night_tile_late">피드백이 늦었어요</string>
+    <string name="night_tile_saved">이 휴대전화에 저장돼 있어요.</string>
+    <string name="night_sheet_no_box">Play에 의견 칸 없음</string>
+</resources>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="night_ask_need">
+        <item quantity="one">%1$d app precisa do seu feedback</item>
+        <item quantity="many">%1$d apps precisam do seu feedback</item>
+        <item quantity="other">%1$d apps precisam do seu feedback</item>
+    </plurals>
+    <string name="night_ask_need_one">%1$s precisa do seu feedback</string>
+    <string name="night_ask_start">Começar feedback</string>
+    <string name="night_ask_write">Escrever feedback</string>
+    <string name="night_ask_by">Até o dia %1$d</string>
+    <string name="night_ask_by_in">Até o dia %1$d em %2$s</string>
+    <string name="night_ask_before_end">Antes de a rodada acabar</string>
+    <string name="night_ask_send_by">Envie até o dia %1$d para os testes continuarem contando.</string>
+    <string name="night_ask_send_by_in">Envie até o dia %1$d em %2$s para os testes continuarem contando.</string>
+    <string name="night_ask_send_tomorrow">Envie até amanhã à noite para os testes continuarem contando.</string>
+    <string name="night_ask_send_tonight">Envie hoje para os testes de amanhã contarem.</string>
+    <string name="night_ask_send_before_end">Envie antes de a rodada acabar.</string>
+    <string name="night_ask_late">Os testes voltam a contar depois do envio.</string>
+    <plurals name="night_ask_late_some">
+        <item quantity="one">%1$d está atrasado. Os testes dele contam depois do envio.</item>
+        <item quantity="many">%1$d estão atrasados. Os testes deles contam depois do envio.</item>
+        <item quantity="other">%1$d estão atrasados. Os testes deles contam depois do envio.</item>
+    </plurals>
+    <plurals name="night_install_then_run">
+        <item quantity="one">Instale para rodar os %1$d.</item>
+        <item quantity="many">Instale para rodar os %1$d.</item>
+        <item quantity="other">Instale para rodar os %1$d.</item>
+    </plurals>
+    <string name="night_install_then_test">Instale para testar hoje.</string>
+    <plurals name="night_install_then_ask">
+        <item quantity="one">Depois você pode escrever o feedback dele.</item>
+        <item quantity="many">Depois você faz o feedback dos %1$d de uma vez.</item>
+        <item quantity="other">Depois você faz o feedback dos %1$d de uma vez.</item>
+    </plurals>
+    <plurals name="night_install_button">
+        <item quantity="one">Instalar %1$d app</item>
+        <item quantity="many">Instalar %1$d apps</item>
+        <item quantity="other">Instalar %1$d apps</item>
+    </plurals>
+    <plurals name="night_update_why">
+        <item quantity="one">A versão antiga não conta mais.</item>
+        <item quantity="many">As versões antigas não contam mais.</item>
+        <item quantity="other">As versões antigas não contam mais.</item>
+    </plurals>
+    <plurals name="night_update_button">
+        <item quantity="one">Atualizar %1$d app</item>
+        <item quantity="many">Atualizar %1$d apps</item>
+        <item quantity="other">Atualizar %1$d apps</item>
+    </plurals>
+    <string name="night_play_one">%1$s precisa da versão do Google Play</string>
+    <plurals name="night_play">
+        <item quantity="one">%1$d app precisa da versão do Google Play</item>
+        <item quantity="many">%1$d apps precisam da versão do Google Play</item>
+        <item quantity="other">%1$d apps precisam da versão do Google Play</item>
+    </plurals>
+    <string name="night_play_why">Cópia de outro lugar não conta.</string>
+    <string name="night_play_button">Instalar pelo Google Play</string>
+    <plurals name="night_picture">
+        <item quantity="one">%1$d app ainda está sem foto</item>
+        <item quantity="many">%1$d apps ainda estão sem foto</item>
+        <item quantity="other">%1$d apps ainda estão sem foto</item>
+    </plurals>
+    <string name="night_picture_why">Seu tempo foi salvo. Só falta a foto.</string>
+    <plurals name="night_picture_button">
+        <item quantity="one">Tirar %1$d foto</item>
+        <item quantity="many">Tirar %1$d fotos</item>
+        <item quantity="other">Tirar %1$d fotos</item>
+    </plurals>
+    <string name="night_sending">Quase pronto</string>
+    <plurals name="night_sending_why">
+        <item quantity="one">Conta assim que a foto chegar.</item>
+        <item quantity="many">Contam assim que as fotos chegarem.</item>
+        <item quantity="other">Contam assim que as fotos chegarem.</item>
+    </plurals>
+    <plurals name="night_sending_button">
+        <item quantity="one">Enviando %1$d foto</item>
+        <item quantity="many">Enviando %1$d fotos</item>
+        <item quantity="other">Enviando %1$d fotos</item>
+    </plurals>
+    <plurals name="night_unsent">
+        <item quantity="one">%1$d foto ainda está no seu celular</item>
+        <item quantity="many">%1$d fotos ainda estão no seu celular</item>
+        <item quantity="other">%1$d fotos ainda estão no seu celular</item>
+    </plurals>
+    <plurals name="night_unsent_why">
+        <item quantity="one">Verifique sua conexão e envie de novo.</item>
+        <item quantity="many">Verifique sua conexão e envie de novo.</item>
+        <item quantity="other">Verifique sua conexão e envie de novo.</item>
+    </plurals>
+    <string name="night_unsent_button">Enviar de novo</string>
+    <string name="night_feedback_going">Enviando seu feedback</string>
+    <string name="night_feedback_going_why">Seus testes abrem assim que ele chegar.</string>
+    <plurals name="night_row_first">
+        <item quantity="one">Antes, %1$d precisa do seu feedback</item>
+        <item quantity="many">Antes, %1$d precisam do seu feedback</item>
+        <item quantity="other">Antes, %1$d precisam do seu feedback</item>
+    </plurals>
+    <string name="night_tile_need">Precisa do seu feedback</string>
+    <string name="night_tile_need_why">Os testes contam após o envio.</string>
+    <string name="night_tile_due_tonight">Feedback para hoje</string>
+    <string name="night_tile_due_tomorrow">Feedback para amanhã</string>
+    <string name="night_tile_before_end">Feedback privado [b]antes de a rodada acabar[/b]</string>
+    <string name="night_tile_after_install">Feedback depois de instalar</string>
+    <string name="night_tile_late">Feedback atrasado</string>
+    <string name="night_tile_saved">Está salva neste celular.</string>
+    <string name="night_sheet_no_box">Sem caixa de feedback no Play</string>
+</resources>

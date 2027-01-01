@@ -18,6 +18,11 @@
     <string name="frun_take_of">Tomar captura de %1$s</string>
     <string name="frun_keep_first">Dejar la primera captura</string>
     <string name="frun_show_buttons">Mostrar Detener</string>
+    <string name="frun_box_title">Sin cuadro de comentarios</string>
+    <string name="frun_box_step_open">Toca Empezar y permite compartir pantalla. La página de la app se abre en Google Play.</string>
+    <string name="frun_box_step_scroll">Desplázate hasta donde debería estar Comentarios privados para el desarrollador.</string>
+    <string name="frun_box_whole">Toma una captura de toda la página de la app. El equipo la revisa.</string>
+    <string name="frun_box_saved">%1$s guardada. El equipo la revisa.</string>
     <string name="frun_end_done">Listo</string>
     <plurals name="frun_end_all">
         <item quantity="one">%1$d captura enviada</item>

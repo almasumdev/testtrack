@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="night_ask_need">
+        <item quantity="other">%1$d aplikasi butuh feedback kamu</item>
+    </plurals>
+    <string name="night_ask_need_one">%1$s butuh feedback kamu</string>
+    <string name="night_ask_start">Mulai feedback</string>
+    <string name="night_ask_write">Tulis feedback</string>
+    <string name="night_ask_by">Maks. hari ke-%1$d</string>
+    <string name="night_ask_by_in">Maks. hari ke-%1$d di %2$s</string>
+    <string name="night_ask_before_end">Sebelum test selesai</string>
+    <string name="night_ask_send_by">Kirim maks. hari ke-%1$d supaya test tetap dihitung.</string>
+    <string name="night_ask_send_by_in">Kirim maks. hari ke-%1$d di %2$s supaya test tetap dihitung.</string>
+    <string name="night_ask_send_tomorrow">Kirim paling lambat besok supaya test tetap dihitung.</string>
+    <string name="night_ask_send_tonight">Kirim hari ini supaya test besok dihitung.</string>
+    <string name="night_ask_send_before_end">Kirim sebelum test selesai.</string>
+    <string name="night_ask_late">Test dihitung lagi setelah terkirim.</string>
+    <plurals name="night_ask_late_some">
+        <item quantity="other">%1$d terlambat. Test-nya dihitung setelah feedback terkirim.</item>
+    </plurals>
+    <plurals name="night_install_then_run">
+        <item quantity="other">Install supaya semua %1$d bisa dijalankan.</item>
+    </plurals>
+    <string name="night_install_then_test">Install untuk di-test hari ini.</string>
+    <plurals name="night_install_then_ask">
+        <item quantity="other">Lalu feedback untuk %1$d aplikasi bisa ditulis sekaligus.</item>
+    </plurals>
+    <plurals name="night_install_button">
+        <item quantity="other">Install %1$d aplikasi</item>
+    </plurals>
+    <plurals name="night_update_why">
+        <item quantity="other">Versi lamanya tidak dihitung lagi.</item>
+    </plurals>
+    <plurals name="night_update_button">
+        <item quantity="other">Update %1$d aplikasi</item>
+    </plurals>
+    <string name="night_play_one">%1$s butuh versi Google Play</string>
+    <plurals name="night_play">
+        <item quantity="other">%1$d aplikasi butuh versi Google Play</item>
+    </plurals>
+    <string name="night_play_why">Dari tempat lain tidak dihitung.</string>
+    <string name="night_play_button">Install dari Google Play</string>
+    <plurals name="night_picture">
+        <item quantity="other">%1$d aplikasi masih butuh screenshot</item>
+    </plurals>
+    <string name="night_picture_why">Waktu kamu tersimpan. Tinggal screenshot-nya.</string>
+    <plurals name="night_picture_button">
+        <item quantity="other">Ambil %1$d screenshot</item>
+    </plurals>
+    <string name="night_sending">Hampir selesai</string>
+    <plurals name="night_sending_why">
+        <item quantity="other">Dihitung begitu screenshot masuk.</item>
+    </plurals>
+    <plurals name="night_sending_button">
+        <item quantity="other">Mengirim %1$d screenshot</item>
+    </plurals>
+    <plurals name="night_unsent">
+        <item quantity="other">%1$d screenshot masih di HP kamu</item>
+    </plurals>
+    <plurals name="night_unsent_why">
+        <item quantity="other">Cek koneksi, lalu kirim lagi.</item>
+    </plurals>
+    <string name="night_unsent_button">Kirim lagi</string>
+    <string name="night_feedback_going">Mengirim feedback kamu</string>
+    <string name="night_feedback_going_why">Test terbuka begitu feedback masuk.</string>
+    <plurals name="night_row_first">
+        <item quantity="other">%1$d butuh feedback kamu dulu</item>
+    </plurals>
+    <string name="night_tile_need">Butuh feedback kamu</string>
+    <string name="night_tile_need_why">Test dihitung setelah terkirim.</string>
+    <string name="night_tile_due_tonight">Feedback untuk hari ini</string>
+    <string name="night_tile_due_tomorrow">Feedback untuk besok</string>
+    <string name="night_tile_before_end">Feedback pribadi [b]sebelum test selesai[/b]</string>
+    <string name="night_tile_after_install">Feedback setelah di-install</string>
+    <string name="night_tile_late">Feedback terlambat</string>
+    <string name="night_tile_saved">Tersimpan di HP ini.</string>
+    <string name="night_sheet_no_box">Tak ada kolom feedback di Play</string>
+</resources>

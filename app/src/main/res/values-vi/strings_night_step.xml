@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="night_ask_need">
+        <item quantity="other">%1$d app cần góp ý của bạn</item>
+    </plurals>
+    <string name="night_ask_need_one">%1$s cần góp ý của bạn</string>
+    <string name="night_ask_start">Bắt đầu góp ý</string>
+    <string name="night_ask_write">Viết góp ý</string>
+    <string name="night_ask_by">Chậm nhất ngày %1$d</string>
+    <string name="night_ask_by_in">Chậm nhất ngày %1$d ở %2$s</string>
+    <string name="night_ask_before_end">Trước khi đợt test kết thúc</string>
+    <string name="night_ask_send_by">Gửi chậm nhất ngày %1$d để lượt test vẫn được tính.</string>
+    <string name="night_ask_send_by_in">Gửi chậm nhất ngày %1$d ở %2$s để lượt test vẫn được tính.</string>
+    <string name="night_ask_send_tomorrow">Gửi trước tối mai để lượt test vẫn được tính.</string>
+    <string name="night_ask_send_tonight">Gửi ngay tối nay để lượt test ngày mai được tính.</string>
+    <string name="night_ask_send_before_end">Gửi trước khi đợt test kết thúc.</string>
+    <string name="night_ask_late">Gửi xong thì lượt test lại được tính.</string>
+    <plurals name="night_ask_late_some">
+        <item quantity="other">%1$d app đã trễ. Gửi xong thì lượt test được tính.</item>
+    </plurals>
+    <plurals name="night_install_then_run">
+        <item quantity="other">Cài để chạy đủ %1$d app.</item>
+    </plurals>
+    <string name="night_install_then_test">Cài để test tối nay.</string>
+    <plurals name="night_install_then_ask">
+        <item quantity="other">Sau đó bạn góp ý cho %1$d app trong một lượt.</item>
+    </plurals>
+    <plurals name="night_install_button">
+        <item quantity="other">Cài %1$d app</item>
+    </plurals>
+    <plurals name="night_update_why">
+        <item quantity="other">Bản cũ không còn được tính.</item>
+    </plurals>
+    <plurals name="night_update_button">
+        <item quantity="other">Cập nhật %1$d app</item>
+    </plurals>
+    <string name="night_play_one">%1$s cần bản trên Google Play</string>
+    <plurals name="night_play">
+        <item quantity="other">%1$d app cần bản trên Google Play</item>
+    </plurals>
+    <string name="night_play_why">Bản cài từ nguồn khác không được tính.</string>
+    <string name="night_play_button">Cài từ Google Play</string>
+    <plurals name="night_picture">
+        <item quantity="other">%1$d app còn thiếu ảnh</item>
+    </plurals>
+    <string name="night_picture_why">Thời gian đã được lưu. Chỉ còn thiếu ảnh.</string>
+    <plurals name="night_picture_button">
+        <item quantity="other">Chụp %1$d ảnh</item>
+    </plurals>
+    <string name="night_sending">Sắp xong rồi</string>
+    <plurals name="night_sending_why">
+        <item quantity="other">Ảnh gửi tới là được tính.</item>
+    </plurals>
+    <plurals name="night_sending_button">
+        <item quantity="other">Đang gửi %1$d ảnh</item>
+    </plurals>
+    <plurals name="night_unsent">
+        <item quantity="other">%1$d ảnh vẫn còn trên máy</item>
+    </plurals>
+    <plurals name="night_unsent_why">
+        <item quantity="other">Kiểm tra mạng rồi gửi lại.</item>
+    </plurals>
+    <string name="night_unsent_button">Gửi lại</string>
+    <string name="night_feedback_going">Đang gửi góp ý của bạn</string>
+    <string name="night_feedback_going_why">Gửi xong là bạn test được ngay.</string>
+    <plurals name="night_row_first">
+        <item quantity="other">%1$d app cần bạn góp ý trước</item>
+    </plurals>
+    <string name="night_tile_need">Cần góp ý của bạn</string>
+    <string name="night_tile_need_why">Gửi xong thì lượt test được tính.</string>
+    <string name="night_tile_due_tonight">Hạn góp ý: tối nay</string>
+    <string name="night_tile_due_tomorrow">Hạn góp ý: ngày mai</string>
+    <string name="night_tile_before_end">Góp ý riêng [b]trước khi hết đợt test[/b]</string>
+    <string name="night_tile_after_install">Cài app rồi góp ý</string>
+    <string name="night_tile_late">Góp ý đã trễ</string>
+    <string name="night_tile_saved">Đã lưu trên máy này.</string>
+    <string name="night_sheet_no_box">Play không có ô góp ý</string>
+</resources>

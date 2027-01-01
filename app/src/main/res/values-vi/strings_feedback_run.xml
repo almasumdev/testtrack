@@ -18,6 +18,11 @@
     <string name="frun_take_of">Chụp ảnh %1$s</string>
     <string name="frun_keep_first">Giữ ảnh đầu tiên</string>
     <string name="frun_show_buttons">Hiện nút Dừng</string>
+    <string name="frun_box_title">Không có ô phản hồi</string>
+    <string name="frun_box_step_open">Nhấn Bắt đầu rồi cho phép chia sẻ màn hình. Trang của app sẽ mở trên Google Play.</string>
+    <string name="frun_box_step_scroll">Cuộn đến chỗ đáng lẽ có mục \"Phản hồi riêng cho nhà phát triển\".</string>
+    <string name="frun_box_whole">Chụp ảnh toàn bộ trang của app. Đội ngũ sẽ kiểm tra.</string>
+    <string name="frun_box_saved">Đã lưu %1$s. Đội ngũ sẽ kiểm tra.</string>
     <string name="frun_end_done">Xong</string>
     <plurals name="frun_end_all">
         <item quantity="other">Đã gửi cả %1$d ảnh</item>

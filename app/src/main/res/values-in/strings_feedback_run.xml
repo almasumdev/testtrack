@@ -18,6 +18,11 @@
     <string name="frun_take_of">Ambil screenshot %1$s</string>
     <string name="frun_keep_first">Pakai screenshot pertama</string>
     <string name="frun_show_buttons">Tampilkan Berhenti</string>
+    <string name="frun_box_title">Tidak ada kolom masukan</string>
+    <string name="frun_box_step_open">Ketuk Mulai dan izinkan berbagi layar. Halaman aplikasi terbuka di Google Play.</string>
+    <string name="frun_box_step_scroll">Gulir ke tempat Masukan pribadi untuk developer seharusnya berada.</string>
+    <string name="frun_box_whole">Ambil screenshot seluruh halaman aplikasi. Tim akan memeriksanya.</string>
+    <string name="frun_box_saved">%1$s tersimpan. Tim akan memeriksanya.</string>
     <string name="frun_end_done">Selesai</string>
     <plurals name="frun_end_all">
         <item quantity="other">Semua %1$d terkirim</item>

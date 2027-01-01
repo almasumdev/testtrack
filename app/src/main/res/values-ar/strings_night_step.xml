@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="night_ask_need">
+        <item quantity="zero">%1$d تطبيق ينتظر ملاحظاتك</item>
+        <item quantity="one">تطبيق واحد ينتظر ملاحظاتك</item>
+        <item quantity="two">تطبيقان ينتظران ملاحظاتك</item>
+        <item quantity="few">%1$d تطبيقات تنتظر ملاحظاتك</item>
+        <item quantity="many">%1$d تطبيقًا ينتظر ملاحظاتك</item>
+        <item quantity="other">%1$d تطبيق ينتظر ملاحظاتك</item>
+    </plurals>
+    <string name="night_ask_need_one">%1$s ينتظر ملاحظاتك</string>
+    <string name="night_ask_start">بدء الملاحظات</string>
+    <string name="night_ask_write">كتابة ملاحظات</string>
+    <string name="night_ask_by">قبل نهاية اليوم %1$d</string>
+    <string name="night_ask_by_in">قبل نهاية اليوم %1$d في %2$s</string>
+    <string name="night_ask_before_end">قبل انتهاء الجولة</string>
+    <string name="night_ask_send_by">أرسلها قبل نهاية اليوم %1$d لتستمر الاختبارات في الاحتساب.</string>
+    <string name="night_ask_send_by_in">أرسلها قبل نهاية اليوم %1$d في %2$s لتستمر الاختبارات في الاحتساب.</string>
+    <string name="night_ask_send_tomorrow">أرسلها قبل نهاية يوم غد لتستمر الاختبارات في الاحتساب.</string>
+    <string name="night_ask_send_tonight">أرسلها اليوم لتُحتسب اختبارات الغد.</string>
+    <string name="night_ask_send_before_end">أرسلها قبل انتهاء الجولة.</string>
+    <string name="night_ask_late">تُحتسب الاختبارات من جديد بعد إرسالها.</string>
+    <plurals name="night_ask_late_some">
+        <item quantity="zero">%1$d متأخرة. تُحتسب اختباراتها بعد الإرسال.</item>
+        <item quantity="one">واحدة متأخرة. تُحتسب اختباراتها بعد الإرسال.</item>
+        <item quantity="two">اثنتان متأخرتان. تُحتسب اختباراتهما بعد الإرسال.</item>
+        <item quantity="few">%1$d متأخرة. تُحتسب اختباراتها بعد الإرسال.</item>
+        <item quantity="many">%1$d متأخرة. تُحتسب اختباراتها بعد الإرسال.</item>
+        <item quantity="other">%1$d متأخرة. تُحتسب اختباراتها بعد الإرسال.</item>
+    </plurals>
+    <plurals name="night_install_then_run">
+        <item quantity="zero">ثبّتها لتشغيل الكل (%1$d).</item>
+        <item quantity="one">ثبّته لتشغيل الكل (%1$d).</item>
+        <item quantity="two">ثبّتهما لتشغيل الكل (%1$d).</item>
+        <item quantity="few">ثبّتها لتشغيل الكل (%1$d).</item>
+        <item quantity="many">ثبّتها لتشغيل الكل (%1$d).</item>
+        <item quantity="other">ثبّتها لتشغيل الكل (%1$d).</item>
+    </plurals>
+    <string name="night_install_then_test">ثبّته لتختبره اليوم.</string>
+    <plurals name="night_install_then_ask">
+        <item quantity="zero">ثم تغطي جلسة ملاحظات واحدة الكل (%1$d).</item>
+        <item quantity="one">ثم يمكنك كتابة ملاحظاته.</item>
+        <item quantity="two">ثم تغطي جلسة ملاحظات واحدة التطبيقين.</item>
+        <item quantity="few">ثم تغطي جلسة ملاحظات واحدة الكل (%1$d).</item>
+        <item quantity="many">ثم تغطي جلسة ملاحظات واحدة الكل (%1$d).</item>
+        <item quantity="other">ثم تغطي جلسة ملاحظات واحدة الكل (%1$d).</item>
+    </plurals>
+    <plurals name="night_install_button">
+        <item quantity="zero">تثبيت %1$d تطبيق</item>
+        <item quantity="one">تثبيت تطبيق واحد</item>
+        <item quantity="two">تثبيت تطبيقين</item>
+        <item quantity="few">تثبيت %1$d تطبيقات</item>
+        <item quantity="many">تثبيت %1$d تطبيقًا</item>
+        <item quantity="other">تثبيت %1$d تطبيق</item>
+    </plurals>
+    <plurals name="night_update_why">
+        <item quantity="zero">إصداراتها القديمة لم تعد تُحتسب.</item>
+        <item quantity="one">إصداره القديم لم يعد يُحتسب.</item>
+        <item quantity="two">إصداراهما القديمان لم يعودا يُحتسبان.</item>
+        <item quantity="few">إصداراتها القديمة لم تعد تُحتسب.</item>
+        <item quantity="many">إصداراتها القديمة لم تعد تُحتسب.</item>
+        <item quantity="other">إصداراتها القديمة لم تعد تُحتسب.</item>
+    </plurals>
+    <plurals name="night_update_button">
+        <item quantity="zero">تحديث %1$d تطبيق</item>
+        <item quantity="one">تحديث تطبيق واحد</item>
+        <item quantity="two">تحديث تطبيقين</item>
+        <item quantity="few">تحديث %1$d تطبيقات</item>
+        <item quantity="many">تحديث %1$d تطبيقًا</item>
+        <item quantity="other">تحديث %1$d تطبيق</item>
+    </plurals>
+    <string name="night_play_one">%1$s يحتاج إلى نسخة Google Play</string>
+    <plurals name="night_play">
+        <item quantity="zero">%1$d تطبيق يحتاج إلى نسخة Google Play</item>
+        <item quantity="one">تطبيق واحد يحتاج إلى نسخة Google Play</item>
+        <item quantity="two">تطبيقان يحتاجان إلى نسخة Google Play</item>
+        <item quantity="few">%1$d تطبيقات تحتاج إلى نسخة Google Play</item>
+        <item quantity="many">%1$d تطبيقًا يحتاج إلى نسخة Google Play</item>
+        <item quantity="other">%1$d تطبيق يحتاج إلى نسخة Google Play</item>
+    </plurals>
+    <string name="night_play_why">النسخة من أي مصدر آخر لا تُحتسب.</string>
+    <string name="night_play_button">التثبيت من Google Play</string>
+    <plurals name="night_picture">
+        <item quantity="zero">%1$d تطبيق تنقصه صورة</item>
+        <item quantity="one">تطبيق واحد تنقصه صورة</item>
+        <item quantity="two">تطبيقان تنقصهما صورة</item>
+        <item quantity="few">%1$d تطبيقات تنقصها صور</item>
+        <item quantity="many">%1$d تطبيقًا تنقصه صورة</item>
+        <item quantity="other">%1$d تطبيق تنقصه صورة</item>
+    </plurals>
+    <string name="night_picture_why">وقتك محفوظ. تنقص الصورة فقط.</string>
+    <plurals name="night_picture_button">
+        <item quantity="zero">التقاط %1$d صورة</item>
+        <item quantity="one">التقاط صورة واحدة</item>
+        <item quantity="two">التقاط صورتين</item>
+        <item quantity="few">التقاط %1$d صور</item>
+        <item quantity="many">التقاط %1$d صورة</item>
+        <item quantity="other">التقاط %1$d صورة</item>
+    </plurals>
+    <string name="night_sending">أوشكنا على الانتهاء</string>
+    <plurals name="night_sending_why">
+        <item quantity="zero">تُحتسب فور وصول الصور.</item>
+        <item quantity="one">يُحتسب فور وصول الصورة.</item>
+        <item quantity="two">يُحتسبان فور وصول الصورتين.</item>
+        <item quantity="few">تُحتسب فور وصول الصور.</item>
+        <item quantity="many">تُحتسب فور وصول الصور.</item>
+        <item quantity="other">تُحتسب فور وصول الصور.</item>
+    </plurals>
+    <plurals name="night_sending_button">
+        <item quantity="zero">جارٍ إرسال %1$d صورة</item>
+        <item quantity="one">جارٍ إرسال صورة واحدة</item>
+        <item quantity="two">جارٍ إرسال صورتين</item>
+        <item quantity="few">جارٍ إرسال %1$d صور</item>
+        <item quantity="many">جارٍ إرسال %1$d صورة</item>
+        <item quantity="other">جارٍ إرسال %1$d صورة</item>
+    </plurals>
+    <plurals name="night_unsent">
+        <item quantity="zero">%1$d صورة ما زالت على هاتفك</item>
+        <item quantity="one">صورة واحدة ما زالت على هاتفك</item>
+        <item quantity="two">صورتان ما زالتا على هاتفك</item>
+        <item quantity="few">%1$d صور ما زالت على هاتفك</item>
+        <item quantity="many">%1$d صورة ما زالت على هاتفك</item>
+        <item quantity="other">%1$d صورة ما زالت على هاتفك</item>
+    </plurals>
+    <plurals name="night_unsent_why">
+        <item quantity="zero">تحقق من الاتصال ثم أرسلها مجددًا.</item>
+        <item quantity="one">تحقق من الاتصال ثم أرسلها مجددًا.</item>
+        <item quantity="two">تحقق من الاتصال ثم أرسلهما مجددًا.</item>
+        <item quantity="few">تحقق من الاتصال ثم أرسلها مجددًا.</item>
+        <item quantity="many">تحقق من الاتصال ثم أرسلها مجددًا.</item>
+        <item quantity="other">تحقق من الاتصال ثم أرسلها مجددًا.</item>
+    </plurals>
+    <string name="night_unsent_button">إرسال مجددًا</string>
+    <string name="night_feedback_going">جارٍ إرسال ملاحظاتك</string>
+    <string name="night_feedback_going_why">تُفتح اختباراتك فور وصولها.</string>
+    <plurals name="night_row_first">
+        <item quantity="zero">%1$d تنتظر ملاحظاتك أولًا</item>
+        <item quantity="one">واحد ينتظر ملاحظاتك أولًا</item>
+        <item quantity="two">اثنان ينتظران ملاحظاتك أولًا</item>
+        <item quantity="few">%1$d تنتظر ملاحظاتك أولًا</item>
+        <item quantity="many">%1$d تنتظر ملاحظاتك أولًا</item>
+        <item quantity="other">%1$d تنتظر ملاحظاتك أولًا</item>
+    </plurals>
+    <string name="night_tile_need">ينتظر ملاحظاتك</string>
+    <string name="night_tile_need_why">تُحتسب الاختبارات بعد الإرسال.</string>
+    <string name="night_tile_due_tonight">الملاحظات مطلوبة اليوم</string>
+    <string name="night_tile_due_tomorrow">الملاحظات مطلوبة غدًا</string>
+    <string name="night_tile_before_end">ملاحظات خاصة [b]قبل انتهاء الجولة[/b]</string>
+    <string name="night_tile_after_install">الملاحظات بعد التثبيت</string>
+    <string name="night_tile_late">الملاحظات متأخرة</string>
+    <string name="night_tile_saved">محفوظة على هذا الهاتف.</string>
+    <string name="night_sheet_no_box">لا مربع ملاحظات في Play</string>
+</resources>

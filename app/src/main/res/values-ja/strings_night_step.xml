@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="night_ask_need">
+        <item quantity="other">%1$d件のアプリにフィードバックが必要です</item>
+    </plurals>
+    <string name="night_ask_need_one">%1$sにフィードバックが必要です</string>
+    <string name="night_ask_start">フィードバックを開始</string>
+    <string name="night_ask_write">フィードバックを書く</string>
+    <string name="night_ask_by">%1$d日目まで</string>
+    <string name="night_ask_by_in">%2$sで%1$d日目まで</string>
+    <string name="night_ask_before_end">期間終了まで</string>
+    <string name="night_ask_send_by">テストがカウントされ続けるよう、%1$d日目までに送ってください。</string>
+    <string name="night_ask_send_by_in">テストがカウントされ続けるよう、%2$sで%1$d日目までに送ってください。</string>
+    <string name="night_ask_send_tomorrow">テストがカウントされ続けるよう、明日中に送ってください。</string>
+    <string name="night_ask_send_tonight">明日のテストがカウントされるよう、今日中に送ってください。</string>
+    <string name="night_ask_send_before_end">期間が終わる前に送ってください。</string>
+    <string name="night_ask_late">送信すると、テストがまたカウントされます。</string>
+    <plurals name="night_ask_late_some">
+        <item quantity="other">%1$d件が期限切れです。送信するとテストがカウントされます。</item>
+    </plurals>
+    <plurals name="night_install_then_run">
+        <item quantity="other">インストールすると%1$d件すべて実行できます。</item>
+    </plurals>
+    <string name="night_install_then_test">今日テストするにはインストールしてください。</string>
+    <plurals name="night_install_then_ask">
+        <item quantity="other">その後、%1$d件分のフィードバックをまとめて書けます。</item>
+    </plurals>
+    <plurals name="night_install_button">
+        <item quantity="other">%1$d件をインストール</item>
+    </plurals>
+    <plurals name="night_update_why">
+        <item quantity="other">古いバージョンはもうカウントされません。</item>
+    </plurals>
+    <plurals name="night_update_button">
+        <item quantity="other">%1$d件を更新</item>
+    </plurals>
+    <string name="night_play_one">%1$sはGoogle Play版が必要です</string>
+    <plurals name="night_play">
+        <item quantity="other">%1$d件のアプリはGoogle Play版が必要です</item>
+    </plurals>
+    <string name="night_play_why">ほかから入れたものは対象外です。</string>
+    <string name="night_play_button">Google Playからインストール</string>
+    <plurals name="night_picture">
+        <item quantity="other">%1$d件のアプリの画像がまだです</item>
+    </plurals>
+    <string name="night_picture_why">利用時間は保存済みです。足りないのは画像だけです。</string>
+    <plurals name="night_picture_button">
+        <item quantity="other">画像を%1$d枚撮る</item>
+    </plurals>
+    <string name="night_sending">あと少しです</string>
+    <plurals name="night_sending_why">
+        <item quantity="other">画像が届くとカウントされます。</item>
+    </plurals>
+    <plurals name="night_sending_button">
+        <item quantity="other">画像%1$d枚を送信中</item>
+    </plurals>
+    <plurals name="night_unsent">
+        <item quantity="other">画像%1$d枚がまだ端末にあります</item>
+    </plurals>
+    <plurals name="night_unsent_why">
+        <item quantity="other">接続を確認して、もう一度送ってください。</item>
+    </plurals>
+    <string name="night_unsent_button">再送信</string>
+    <string name="night_feedback_going">フィードバックを送信中</string>
+    <string name="night_feedback_going_why">届くとテストを始められます。</string>
+    <plurals name="night_row_first">
+        <item quantity="other">先に%1$d件のフィードバックが必要</item>
+    </plurals>
+    <string name="night_tile_need">フィードバックが必要</string>
+    <string name="night_tile_need_why">送信後にテストがカウントされます。</string>
+    <string name="night_tile_due_tonight">フィードバックは今日まで</string>
+    <string name="night_tile_due_tomorrow">フィードバックは明日まで</string>
+    <string name="night_tile_before_end">非公開フィードバックは[b]期間終了まで[/b]</string>
+    <string name="night_tile_after_install">インストール後にフィードバック</string>
+    <string name="night_tile_late">フィードバックが期限切れ</string>
+    <string name="night_tile_saved">この端末に保存されています。</string>
+    <string name="night_sheet_no_box">Playに入力欄がない</string>
+</resources>

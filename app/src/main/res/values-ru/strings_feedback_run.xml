@@ -18,6 +18,11 @@
     <string name="frun_take_of">Сделать скриншот: %1$s</string>
     <string name="frun_keep_first">Оставить первый скриншот</string>
     <string name="frun_show_buttons">Показать «Стоп»</string>
+    <string name="frun_box_title">Нет поля для отзыва</string>
+    <string name="frun_box_step_open">Нажмите «Начать» и разрешите показ экрана. Страница приложения откроется в Google Play.</string>
+    <string name="frun_box_step_scroll">Прокрутите туда, где должен быть раздел «Личный отзыв для разработчика».</string>
+    <string name="frun_box_whole">Сделайте скриншот всей страницы приложения. Команда его проверит.</string>
+    <string name="frun_box_saved">%1$s: сохранено. Команда проверит.</string>
     <string name="frun_end_done">Готово</string>
     <plurals name="frun_end_all">
         <item quantity="one">Отправлен %1$d скриншот</item>

@@ -18,6 +18,11 @@
     <string name="frun_take_of">%1$s 캡처하기</string>
     <string name="frun_keep_first">처음 캡처 그대로 두기</string>
     <string name="frun_show_buttons">\'중지\' 보기</string>
+    <string name="frun_box_title">의견 칸이 없어요</string>
+    <string name="frun_box_step_open">\'시작\'을 누르고 화면 공유를 허용해 주세요. Google Play에서 앱 페이지가 열려요.</string>
+    <string name="frun_box_step_scroll">\'개발자에게 비공개 의견 전달\'이 있어야 할 곳까지 스크롤하세요.</string>
+    <string name="frun_box_whole">앱 페이지 전체를 캡처하세요. 저희 팀이 확인해요.</string>
+    <string name="frun_box_saved">%1$s 저장됨. 저희 팀이 확인해요.</string>
     <string name="frun_end_done">완료</string>
     <plurals name="frun_end_all">
         <item quantity="other">%1$d개 모두 보냈어요</item>

@@ -18,6 +18,11 @@
     <string name="frun_take_of">%1$s görüntüsünü al</string>
     <string name="frun_keep_first">İlk görüntü kalsın</string>
     <string name="frun_show_buttons">Durdur\'u göster</string>
+    <string name="frun_box_title">Geri bildirim kutusu yok</string>
+    <string name="frun_box_step_open">Başla\'ya dokun ve ekran paylaşımına izin ver. Uygulamanın sayfası Google Play\'de açılır.</string>
+    <string name="frun_box_step_scroll">\"Geliştiriciye özel geri bildirim\" bölümünün olması gereken yere kaydır.</string>
+    <string name="frun_box_whole">Uygulama sayfasının tamamının görüntüsünü al. Ekip kontrol eder.</string>
+    <string name="frun_box_saved">%1$s kaydedildi. Ekip kontrol eder.</string>
     <string name="frun_end_done">Bitti</string>
     <plurals name="frun_end_all">
         <item quantity="one">%1$d görüntü gönderildi</item>

@@ -18,6 +18,11 @@
     <string name="frun_take_of">%1$sを撮影</string>
     <string name="frun_keep_first">最初の画像を使う</string>
     <string name="frun_show_buttons">「中止」を表示</string>
+    <string name="frun_box_title">入力欄がない場合</string>
+    <string name="frun_box_step_open">「開始」をタップして画面共有を許可します。Google Playでアプリのページが開きます。</string>
+    <string name="frun_box_step_scroll">「デベロッパーへの非公開のフィードバック」があるはずの場所までスクロールします。</string>
+    <string name="frun_box_whole">アプリのページ全体を撮影してください。運営が確認します。</string>
+    <string name="frun_box_saved">%1$sを保存しました。運営が確認します。</string>
     <string name="frun_end_done">完了</string>
     <plurals name="frun_end_all">
         <item quantity="other">%1$d件すべて送信しました</item>

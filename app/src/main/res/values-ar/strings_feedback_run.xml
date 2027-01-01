@@ -18,6 +18,11 @@
     <string name="frun_take_of">التقاط صورة لتطبيق %1$s</string>
     <string name="frun_keep_first">الإبقاء على الصورة الأولى</string>
     <string name="frun_show_buttons">إظهار «إيقاف»</string>
+    <string name="frun_box_title">لا يوجد مربع ملاحظات</string>
+    <string name="frun_box_step_open">اضغط على «بدء» واسمح بمشاركة الشاشة. تُفتح صفحة التطبيق في Google Play.</string>
+    <string name="frun_box_step_scroll">مرّر إلى موضع «الملاحظات الخاصة إلى المطوّر» المفترض.</string>
+    <string name="frun_box_whole">التقط صورة لصفحة التطبيق كاملة. يتحقق منها فريق TestTrack.</string>
+    <string name="frun_box_saved">تم حفظ %1$s. سيتحقق الفريق منها.</string>
     <string name="frun_end_done">تم</string>
     <plurals name="frun_end_all">
         <item quantity="zero">لم تُرسل أي صورة</item>

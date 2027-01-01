@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="night_ask_need">
+        <item quantity="one">%1$d টা অ্যাপে আপনার ফিডব্যাক লাগবে</item>
+        <item quantity="other">%1$d টা অ্যাপে আপনার ফিডব্যাক লাগবে</item>
+    </plurals>
+    <string name="night_ask_need_one">%1$s-এ আপনার ফিডব্যাক লাগবে</string>
+    <string name="night_ask_start">ফিডব্যাক শুরু করুন</string>
+    <string name="night_ask_write">ফিডব্যাক লিখুন</string>
+    <string name="night_ask_by">%1$d নম্বর রাতের মধ্যে</string>
+    <string name="night_ask_by_in">%2$s-এ %1$d নম্বর রাতের মধ্যে</string>
+    <string name="night_ask_before_end">run শেষের আগে</string>
+    <string name="night_ask_send_by">%1$d নম্বর রাতের মধ্যে পাঠান, তাহলে টেস্ট কাউন্ট হতে থাকবে।</string>
+    <string name="night_ask_send_by_in">%2$s-এ %1$d নম্বর রাতের মধ্যে পাঠান, তাহলে টেস্ট কাউন্ট হতে থাকবে।</string>
+    <string name="night_ask_send_tomorrow">কাল রাতের মধ্যে পাঠান, তাহলে টেস্ট কাউন্ট হতে থাকবে।</string>
+    <string name="night_ask_send_tonight">আজ রাতেই পাঠান, তাহলে কালকের টেস্ট কাউন্ট হবে।</string>
+    <string name="night_ask_send_before_end">run শেষের আগে পাঠান।</string>
+    <string name="night_ask_late">পাঠালেই টেস্ট আবার কাউন্ট হবে।</string>
+    <plurals name="night_ask_late_some">
+        <item quantity="one">%1$d টার দেরি হয়েছে। পাঠালেই টেস্ট কাউন্ট হবে।</item>
+        <item quantity="other">%1$d টার দেরি হয়েছে। পাঠালেই টেস্ট কাউন্ট হবে।</item>
+    </plurals>
+    <plurals name="night_install_then_run">
+        <item quantity="one">ইনস্টল করলে %1$d টাই চালানো যাবে।</item>
+        <item quantity="other">ইনস্টল করলে %1$d টাই চালানো যাবে।</item>
+    </plurals>
+    <string name="night_install_then_test">আজ রাতে টেস্ট করতে ইনস্টল করুন।</string>
+    <plurals name="night_install_then_ask">
+        <item quantity="one">তারপর এর ফিডব্যাক লিখতে পারবেন।</item>
+        <item quantity="other">তারপর এক রাউন্ডেই %1$d টার ফিডব্যাক হয়ে যাবে।</item>
+    </plurals>
+    <plurals name="night_install_button">
+        <item quantity="one">%1$d টা অ্যাপ ইনস্টল করুন</item>
+        <item quantity="other">%1$d টা অ্যাপ ইনস্টল করুন</item>
+    </plurals>
+    <plurals name="night_update_why">
+        <item quantity="one">পুরোনো ভার্সনটা আর কাউন্ট হয় না।</item>
+        <item quantity="other">পুরোনো ভার্সনগুলো আর কাউন্ট হয় না।</item>
+    </plurals>
+    <plurals name="night_update_button">
+        <item quantity="one">%1$d টা অ্যাপ আপডেট করুন</item>
+        <item quantity="other">%1$d টা অ্যাপ আপডেট করুন</item>
+    </plurals>
+    <string name="night_play_one">%1$s-এর Google Play কপি লাগবে</string>
+    <plurals name="night_play">
+        <item quantity="one">%1$d টা অ্যাপের Google Play কপি লাগবে</item>
+        <item quantity="other">%1$d টা অ্যাপের Google Play কপি লাগবে</item>
+    </plurals>
+    <string name="night_play_why">অন্য কোথাও থেকে নেওয়া কপি কাউন্ট হয় না।</string>
+    <string name="night_play_button">Google Play থেকে ইনস্টল করুন</string>
+    <plurals name="night_picture">
+        <item quantity="one">%1$d টা অ্যাপের ছবি বাকি</item>
+        <item quantity="other">%1$d টা অ্যাপের ছবি বাকি</item>
+    </plurals>
+    <string name="night_picture_why">আপনার সময় সেভ আছে। শুধু ছবিটা বাকি।</string>
+    <plurals name="night_picture_button">
+        <item quantity="one">%1$d টা ছবি তুলুন</item>
+        <item quantity="other">%1$d টা ছবি তুলুন</item>
+    </plurals>
+    <string name="night_sending">প্রায় শেষ</string>
+    <plurals name="night_sending_why">
+        <item quantity="one">ছবি পৌঁছালেই কাউন্ট হবে।</item>
+        <item quantity="other">ছবিগুলো পৌঁছালেই কাউন্ট হবে।</item>
+    </plurals>
+    <plurals name="night_sending_button">
+        <item quantity="one">%1$d টা ছবি যাচ্ছে</item>
+        <item quantity="other">%1$d টা ছবি যাচ্ছে</item>
+    </plurals>
+    <plurals name="night_unsent">
+        <item quantity="one">%1$d টা ছবি এখনও ফোনে আছে</item>
+        <item quantity="other">%1$d টা ছবি এখনও ফোনে আছে</item>
+    </plurals>
+    <plurals name="night_unsent_why">
+        <item quantity="one">কানেকশন চেক করে আবার পাঠান।</item>
+        <item quantity="other">কানেকশন চেক করে আবার পাঠান।</item>
+    </plurals>
+    <string name="night_unsent_button">আবার পাঠান</string>
+    <string name="night_feedback_going">ফিডব্যাক পাঠানো হচ্ছে</string>
+    <string name="night_feedback_going_why">পৌঁছালেই আপনার টেস্ট খুলে যাবে।</string>
+    <plurals name="night_row_first">
+        <item quantity="one">আগে %1$d টায় আপনার ফিডব্যাক লাগবে</item>
+        <item quantity="other">আগে %1$d টায় আপনার ফিডব্যাক লাগবে</item>
+    </plurals>
+    <string name="night_tile_need">ফিডব্যাক লাগবে</string>
+    <string name="night_tile_need_why">পাঠালে টেস্ট কাউন্ট হবে।</string>
+    <string name="night_tile_due_tonight">ফিডব্যাক আজ রাতেই</string>
+    <string name="night_tile_due_tomorrow">ফিডব্যাক কালকের মধ্যে</string>
+    <string name="night_tile_before_end">প্রাইভেট ফিডব্যাক [b]run শেষের আগে[/b]</string>
+    <string name="night_tile_after_install">ইনস্টলের পরে ফিডব্যাক</string>
+    <string name="night_tile_late">ফিডব্যাকে দেরি হয়েছে</string>
+    <string name="night_tile_saved">এই ফোনে সেভ আছে।</string>
+    <string name="night_sheet_no_box">Play-তে ফিডব্যাক বক্স নেই</string>
+</resources>

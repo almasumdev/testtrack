@@ -18,6 +18,11 @@
     <string name="frun_take_of">Tirar imagem de %1$s</string>
     <string name="frun_keep_first">Manter a primeira imagem</string>
     <string name="frun_show_buttons">Mostrar Parar</string>
+    <string name="frun_box_title">Sem caixa de feedback</string>
+    <string name="frun_box_step_open">Toque em Começar e permita o compartilhamento de tela. A página do app abre no Google Play.</string>
+    <string name="frun_box_step_scroll">Role até onde deveria estar Feedback privado para o desenvolvedor.</string>
+    <string name="frun_box_whole">Tire uma imagem da página inteira do app. A equipe confere.</string>
+    <string name="frun_box_saved">%1$s salvo. A equipe confere.</string>
     <string name="frun_end_done">Pronto</string>
     <plurals name="frun_end_all">
         <item quantity="one">%1$d imagem enviada</item>

@@ -18,6 +18,11 @@
     <string name="frun_take_of">%1$s-এর ছবি তুলুন</string>
     <string name="frun_keep_first">প্রথম ছবিটাই রাখুন</string>
     <string name="frun_show_buttons">\"থামান\" দেখান</string>
+    <string name="frun_box_title">ফিডব্যাক বক্স নেই</string>
+    <string name="frun_box_step_open">\"শুরু করুন\"-এ ট্যাপ করে স্ক্রিন শেয়ারের অনুমতি দিন। Google Play-তে অ্যাপের পেজ খুলবে।</string>
+    <string name="frun_box_step_scroll">স্ক্রল করে যেখানে \"Private feedback to developer\" থাকার কথা সেখানে যান।</string>
+    <string name="frun_box_whole">অ্যাপের পুরো পেজের ছবি তুলুন। টিম চেক করবে।</string>
+    <string name="frun_box_saved">%1$s সেভ হয়েছে। টিম চেক করবে।</string>
     <string name="frun_end_done">হয়ে গেছে</string>
     <plurals name="frun_end_all">
         <item quantity="one">%1$dটা ছবি পাঠানো হয়েছে</item>
