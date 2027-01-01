@@ -93,6 +93,8 @@ internal fun MeScreen(
     val scope = rememberCoroutineScope()
     val membership = rememberMembership()
     val move = rememberGroupMove()
+    // On the group people are moving to, also before the switch: the row is about that one then.
+    val onTarget = move.target?.let(membership::isOn) == true
     val notify = rememberTurnOnNotifications()
     val signedOut = !signedIn || vm.signedOut
     var editing by rememberSaveable { mutableStateOf(false) }
@@ -118,8 +120,8 @@ internal fun MeScreen(
             SettingsView(
                 mode = ThemeChoice.mode,
                 language = language.chosen,
-                group = membership.member,
-                newGroup = membership.memberOfAny && !membership.member,
+                group = membership.member || onTarget,
+                newGroup = membership.memberOfAny && !membership.member && !onTarget,
                 moveGroup = move.joinNeeded,
                 notifications = notifications,
                 invite = invite.row,
@@ -129,15 +131,15 @@ internal fun MeScreen(
             SettingsActions(
                 onMode = { ThemeChoice.choose(context, it) },
                 onLanguage = { pickingLanguage = true },
-                // On the current group, it opens the group itself; otherwise the way to join it.
+                // On the new group or the current one, it opens the group itself; otherwise the way to join it.
                 onGroup = {
                     val target = move.target
                     if (target != null && move.joinNeeded) {
                         membership.startJoin(listOf(target))
-                    } else if (membership.member) {
+                    } else if (onTarget || membership.member) {
                         scope.launch {
                             GroupAddresses.refresh()
-                            val page = GroupAddresses.urlOf(GroupAddresses.current)
+                            val page = GroupAddresses.urlOf(target?.takeIf { onTarget } ?: GroupAddresses.current)
                             // No address yet: the sheet asks, and says if it could not.
                             if (page.isEmpty()) membership.startJoin() else links.openUri(page)
                         }
