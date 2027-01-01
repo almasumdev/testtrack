@@ -206,9 +206,10 @@ class PlaySyncShotsTest {
     @Test fun testersGroup() = refused("31-testers-group", ApiError(404, "listing_not_visible", ""))
 
     @Test fun howToFix() {
+        val page = page(tasks)
         val frame =
             show(dark = false) {
-                Page(tasks)
+                page()
                 if (sync.howTo) GroupHowToDialog(onDismiss = sync::howToClosed)
             }
         refuse(ApiError(404, "listing_not_visible", ""))
@@ -330,20 +331,20 @@ class PlaySyncShotsTest {
         dark: Boolean = false,
         then: (Frame) -> Unit = {},
     ) {
-        val frame = show(dark) { Page(app) }
+        val frame = show(dark, page = page(app))
         then(frame)
         capture(name, frame)
     }
 
-    @Composable
-    private fun Page(app: AppEntry) {
+    /** The app's page, its view models made here so that a redraw keeps them. */
+    private fun page(app: AppEntry): @Composable () -> Unit {
         val apps =
             AppsViewModel().apply {
                 setState("apps", listOf(app))
                 setState("loading", false)
             }
         val crews = CrewViewModel().apply { preview(emptyList()) }
-        AppPage(apps, app.id, {}, {}, {}, {}, crews = crews, requests = emptyList(), requestsLoading = false, sync = sync)
+        return { AppPage(apps, app.id, {}, {}, {}, {}, crews = crews, requests = emptyList(), requestsLoading = false, sync = sync) }
     }
 
     private fun show(

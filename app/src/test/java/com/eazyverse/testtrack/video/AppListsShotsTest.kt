@@ -131,9 +131,9 @@ abstract class AppListsShots(
     // ------------------------------------------------------------------ the places
 
     @Test
-    fun open() =
+    fun open() {
+        val vm = CrewViewModel().apply { preview(emptyList(), open = Samples.filling, tab = CrewPhase.OPEN) }
         shot("01-open") {
-            val vm = CrewViewModel().apply { preview(emptyList(), open = Samples.filling, tab = CrewPhase.OPEN) }
             TabShell(MainTab.GROUPS) {
                 CrewOpenTab(
                     vm,
@@ -143,6 +143,7 @@ abstract class AppListsShots(
                 )
             }
         }
+    }
 
     @Test
     fun cards() =
@@ -407,24 +408,23 @@ internal object SampleIcons {
     fun answerCoil() {
         val context = androidx.compose.ui.platform.LocalContext.current
         androidx.compose.runtime.remember {
-            Coil.setImageLoader(
-                ImageLoader
-                    .Builder(context)
-                    .components {
-                        add(
-                            Interceptor { chain ->
-                                val name = "${chain.request.data}".substringAfterLast('/')
-                                val bitmap =
-                                    made[name]?.invoke()
-                                        ?: FrameImages.file(chain.request.data)?.let { android.graphics.BitmapFactory.decodeFile(it.path) }
-                                        ?: error("No local image for ${chain.request.data}")
-                                val shaped =
-                                    chain.request.transformations.fold(bitmap) { now, step -> step.transform(now, chain.size) }
-                                SuccessResult(BitmapDrawable(context.resources, shaped), chain.request, DataSource.DISK) as ImageResult
-                            },
-                        )
-                    }.build(),
-            )
+            ImageLoader
+                .Builder(context)
+                .components {
+                    add(
+                        Interceptor { chain ->
+                            val name = "${chain.request.data}".substringAfterLast('/')
+                            val bitmap =
+                                made[name]?.invoke()
+                                    ?: FrameImages.file(chain.request.data)?.let { android.graphics.BitmapFactory.decodeFile(it.path) }
+                                    ?: error("No local image for ${chain.request.data}")
+                            val shaped =
+                                chain.request.transformations.fold(bitmap) { now, step -> step.transform(now, chain.size) }
+                            SuccessResult(BitmapDrawable(context.resources, shaped), chain.request, DataSource.DISK) as ImageResult
+                        },
+                    )
+                }.build()
+                .also { Coil.setImageLoader(it) }
         }
     }
 }

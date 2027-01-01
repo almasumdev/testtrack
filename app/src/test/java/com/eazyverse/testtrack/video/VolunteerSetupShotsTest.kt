@@ -232,21 +232,20 @@ abstract class VolunteerSetupShots(
 
     @Test
     fun openTab() =
-        shot("32-open-tab", main = true) {
-            OpenTab(
-                VolunteerSection(
-                    Setup.spots.map { if (it.crewId == "crew-65") it.copy(state = SpotState.SETTING_UP) else it },
-                    setup = Setup.open,
-                    setupView = Setup.view(9),
-                ),
-            )
-        }
+        openTabShot(
+            "32-open-tab",
+            VolunteerSection(
+                Setup.spots.map { if (it.crewId == "crew-65") it.copy(state = SpotState.SETTING_UP) else it },
+                setup = Setup.open,
+                setupView = Setup.view(9),
+            ),
+            main = true,
+        )
 
-    @Test fun openTabBefore() = shot("33-open-tab-before") { OpenTab(VolunteerSection(Setup.spots)) }
+    @Test fun openTabBefore() = openTabShot("33-open-tab-before", VolunteerSection(Setup.spots))
 
     @Test
-    fun openTabWait() =
-        shot("34-open-tab-wait-all") { OpenTab(VolunteerSection(Setup.waiting, waitUntil = Setup.now + Duration.ofDays(4))) }
+    fun openTabWait() = openTabShot("34-open-tab-wait-all", VolunteerSection(Setup.waiting, waitUntil = Setup.now + Duration.ofDays(4)))
 
     @Test
     fun runTile() =
@@ -295,16 +294,21 @@ abstract class VolunteerSetupShots(
     @Composable
     private fun Refused(why: StartRefusal) = CantStartSheet(why, {}, {}, {})
 
-    @Composable
-    private fun OpenTab(section: VolunteerSection) {
+    private fun openTabShot(
+        name: String,
+        section: VolunteerSection,
+        main: Boolean = false,
+    ) {
         val vm = CrewViewModel().apply { preview(emptyList(), open = Apps.filling.copy(name = "Crew 68"), tab = CrewPhase.OPEN) }
-        TabShell(MainTab.GROUPS) {
-            CrewOpenTab(
-                vm,
-                Apps.actions,
-                CrewGuide(CrewJoinState(member = true, closedApp = true, tix = 150, permissions = true)),
-                section,
-            )
+        shot(name, main) {
+            TabShell(MainTab.GROUPS) {
+                CrewOpenTab(
+                    vm,
+                    Apps.actions,
+                    CrewGuide(CrewJoinState(member = true, closedApp = true, tix = 150, permissions = true)),
+                    section,
+                )
+            }
         }
     }
 

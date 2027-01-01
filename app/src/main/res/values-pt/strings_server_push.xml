@@ -439,8 +439,8 @@
     </plurals>
     <string name="srv_push_setup_finish_body">Abra o TestTrack para terminar sua preparação.</string>
     <string name="srv_push_setup_in_title">Você entrou na %1$s</string>
-    <plurals name="srv_push_setup_in_tonight_body" tools:ignore="ImpliedQuantity">
-        <item quantity="one">Abra o app antes da meia-noite.</item>
+    <plurals name="srv_push_setup_in_tonight_body">
+        <item quantity="one">Abra %1$d app antes da meia-noite.</item>
         <item quantity="many">Abra os %1$d apps antes da meia-noite.</item>
         <item quantity="other">Abra os %1$d apps antes da meia-noite.</item>
     </plurals>

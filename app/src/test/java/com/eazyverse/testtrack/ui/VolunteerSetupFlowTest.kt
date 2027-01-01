@@ -64,7 +64,8 @@ class VolunteerSetupFlowTest {
     private fun starting(): List<String> {
         val opened = mutableListOf<String>()
         port.startHold = CompletableDeferred()
-        compose.setContent { TestTrackTheme { VolunteerJoinHost(CrewViewModel(), volunteers, setups, {}, { opened += it }) } }
+        val crews = CrewViewModel()
+        compose.setContent { TestTrackTheme { VolunteerJoinHost(crews, volunteers, setups, {}, { opened += it }) } }
         compose.runOnIdle { volunteers.pick(VolunteerSetupSamples.spot.copy(crewId = "c")) }
         compose.onNodeWithText("Start setup").performClick()
         compose.waitForIdle()

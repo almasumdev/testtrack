@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Volunteering in a running crew: setting up a spot, and how a setup ends. -->
-<resources>
+<!-- ImpliedQuantity is ignored only where "one" also reads right for this language's other counts of that form. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="vset_a_night">প্রতি রাতে</string>
     <string name="vset_up_to">সর্বোচ্চ %1$d</string>
     <string name="vset_line_group">টেস্টার গ্রুপে জয়েন করুন।</string>
-    <plurals name="vset_line_within">
+    <plurals name="vset_line_within" tools:ignore="ImpliedQuantity">
         <item quantity="one">3 ঘণ্টার মধ্যে অ্যাপটা ইনস্টল করুন।</item>
         <item quantity="other">3 ঘণ্টার মধ্যে %1$dটা অ্যাপ ইনস্টল করুন।</item>
     </plurals>
@@ -77,7 +78,7 @@
     <string name="vset_step_tonight_optional">আজ রাত, অপশনাল</string>
     <string name="vset_step_from_tomorrow">কাল থেকে</string>
     <string name="vset_step_every_night">প্রতি রাতে সবগুলো খুলুন</string>
-    <plurals name="vset_step_open_all">
+    <plurals name="vset_step_open_all" tools:ignore="ImpliedQuantity">
         <item quantity="one">অ্যাপটা খুলুন</item>
         <item quantity="other">%1$dটা অ্যাপই খুলুন</item>
     </plurals>
@@ -138,7 +139,7 @@
     <string name="vset_one_at_a_time">একবারে একটা সেটআপ। আগে %1$s-এরটা শেষ করুন।</string>
     <string name="vset_opens_at">আপনার জন্য খুলবে %1$s</string>
     <string name="vset_wait_all_note">[b]%1$s[/b] থেকে আবার volunteer হতে পারবেন।</string>
-    <plurals name="vset_somebody">
+    <plurals name="vset_somebody" tools:ignore="ImpliedQuantity">
         <item quantity="one">একজন সেটআপ করছেন</item>
         <item quantity="other">%1$d জন সেটআপ করছেন</item>
     </plurals>
