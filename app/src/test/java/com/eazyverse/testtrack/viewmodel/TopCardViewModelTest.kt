@@ -189,13 +189,21 @@ class TopCardViewModelTest {
         assertNull(cards.now())
         cards.hear("n1")
         assertEquals("n1", cards.now().noticeId)
+    }
+
+    @Test
+    fun `closing a volunteer or community card holds back no notice already heard of`() {
+        val cards = open()
+        cards.hear()
+        val volunteer = checkNotNull(cards.arrive())
+        // It arrives while the volunteer card is still on the screen.
+        cards.hear("n1")
+        cards.close(volunteer)
+        assertEquals("n1", cards.now().noticeId)
 
         cards.opened()
         cards.close(TopCard.Community)
-        // Known at this close: it waits.
-        assertNull(cards.now())
-        cards.hear("n2", "n1")
-        assertEquals("n2", cards.now().noticeId)
+        assertEquals("n1", cards.now().noticeId)
     }
 
     @Test

@@ -50,7 +50,7 @@ data class LaunchFacts(
     val groupAnswer: GroupAnswer = GroupAnswer.SETTLED,
     /** By what the phone remembers, that dialog may well come once its answer is in. */
     val groupLikely: Boolean = false,
-    /** A notice may show now: not closed, and not held back for the next open by a card closed in this one. */
+    /** A notice may show now: not closed, and not held back for the next open by a notice closed in this one. */
     val notice: Boolean = false,
     val rating: Boolean = false,
     /** The offer stood back for a card in the open before, so this one is kept for it. */

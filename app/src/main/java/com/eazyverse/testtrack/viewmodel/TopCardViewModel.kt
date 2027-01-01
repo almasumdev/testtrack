@@ -41,8 +41,9 @@ import java.time.Instant
 /**
  * The one card at the top of the lists and the community dialog: what there is to show, what this
  * account has closed, and what this app open has had already. The order is in `domain/LaunchTurn.kt`.
- * A notice closed once never comes back. Closing a card makes the notices known at that moment wait
- * for the next open, and one first heard of afterwards comes in this one.
+ * A notice closed once never comes back. Closing one makes the others known at that moment wait for
+ * the next open, and one first heard of afterwards comes in this one. Closing a volunteer or community
+ * card holds no notice back.
  *
  * One per activity, which tells it of every new open ([opened]). The facts come with the bottom
  * bar's counts ([learn]), and the last ones are kept on the phone.
@@ -79,7 +80,7 @@ class TopCardViewModel(
 
     private var closedState by mutableStateOf(saved.get<Boolean>(CLOSED) == true)
 
-    /** A card was closed in this open: from then on only a notice not known at the time fills its place. */
+    /** A card was closed in this open: from then on only a notice fills its place. */
     var closed: Boolean
         get() = closedState
         private set(value) {
@@ -89,7 +90,7 @@ class TopCardViewModel(
 
     private var waitingState by mutableStateOf(saved.get<ArrayList<String>>(WAITING).orEmpty().toSet())
 
-    /** The notices known when a card was closed in this open: they wait for the next one. */
+    /** The notices known when a notice was closed in this open: they wait for the next one. */
     private var waiting: Set<String>
         get() = waitingState
         set(value) {
@@ -278,10 +279,10 @@ class TopCardViewModel(
     /** The X. */
     fun close(card: TopCard) {
         closed = true
-        // No notice already known jumps into the closed card's place.
-        waiting = waiting + kept.notices.map { it.id }
         when (card) {
             is TopCard.Notice -> {
+                // No other notice already known jumps into its place.
+                waiting = waiting + kept.notices.map { it.id }
                 remember(memory.closeNotice(card.notice.id))
                 tellClosed(card.notice.id)
             }
