@@ -13,7 +13,7 @@
 # your own checkout before running:
 #
 #   TESTTRACK_VPS         ssh host or alias the isolated staging backend runs on
-#   TESTTRACK_REMOTE_DIR  the directory holding its docker-compose.yml
+#   TESTTRACK_REMOTE_COMPOSE  the compose command of that backend's project on the host
 #   TESTTRACK_STAGING_ACK  isolated-staging (required acknowledgment; never use production)
 #   TESTTRACK_REVIEWER_EMAIL  the isolated test account the seeded reviewer is made for
 #
@@ -31,7 +31,7 @@ VPS="${TESTTRACK_VPS:?set TESTTRACK_VPS to the host the backend runs on}"
 # Git Bash ships an OpenSSH that cannot read a modern ed25519 key on this machine, so the
 # Windows one is used when it is there. Override SSH to point at whichever works for you.
 SSH="${SSH:-$( [ -x /c/Windows/System32/OpenSSH/ssh.exe ] && echo /c/Windows/System32/OpenSSH/ssh.exe || echo ssh )}"
-REMOTE_DIR="${TESTTRACK_REMOTE_DIR:?set TESTTRACK_REMOTE_DIR to the backend checkout on that host}"
+REMOTE_COMPOSE="${TESTTRACK_REMOTE_COMPOSE:?set TESTTRACK_REMOTE_COMPOSE to the compose command of the staging project}"
 # Both journeys, since they share one seeded world and seeding is the slow part.
 PACKAGE="com.eazyverse.testtrack.net"
 KEEP="${1:-}"
@@ -44,13 +44,13 @@ if ! adb devices | grep -q "^${SERIAL}[[:space:]]*device$"; then
 fi
 
 seed() {
-  "$SSH" "$VPS" "cd $REMOTE_DIR && docker compose exec -T api python -m scripts.seed_e2e --reviewer-email '$REVIEWER_EMAIL'"
+  "$SSH" "$VPS" "$REMOTE_COMPOSE exec -T api python -m scripts.seed_e2e --reviewer-email '$REVIEWER_EMAIL'"
 }
 
 # Only ever this run's world. Seeding by hand to look at the app is a normal thing to be doing
 # at the same time, and a test suite must not clear somebody's screen out from under them.
 clean() {
-  local cmd="cd $REMOTE_DIR && docker compose exec -T api"
+  local cmd="$REMOTE_COMPOSE exec -T api"
   "$SSH" "$VPS" "$cmd python -m scripts.seed_e2e --clean --run $RUN" >/dev/null
 }
 
