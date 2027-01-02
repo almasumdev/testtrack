@@ -4,7 +4,9 @@ import android.app.Activity
 import android.app.Application
 import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.data.AccountChangeStore
+import com.eazyverse.testtrack.domain.FixedAccount
 import com.eazyverse.testtrack.net.AccountMoved
+import com.eazyverse.testtrack.net.ApiProfile
 import com.eazyverse.testtrack.net.ApiSession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -123,6 +125,50 @@ class AccountChangeFlowTest {
             assertEquals(code, NEW, AccountChangeStore.answered(context, OLD))
         }
     }
+
+    @Test
+    fun `an account that can't be changed says whose it is, as the page opens and when refused`() {
+        val reasons =
+            mapOf(
+                "super_admin" to FixedAccount.SUPER_ADMIN,
+                "staff" to FixedAccount.TEAM,
+                "banned" to FixedAccount.GENERAL,
+                "something_new" to FixedAccount.GENERAL,
+            )
+        for ((reason, whose) in reasons) {
+            val opened = FakeAccount()
+            opened.profile = { fixedProfile(reason) }
+            val page = AccountChangeViewModel(opened, AccountSwitching(opened), scope, scope)
+            page.start(context)
+            assertEquals(reason, AccountChangeUi.NotPossible(whose), page.ui)
+
+            val port = FakeAccount()
+            val vm = AccountChangeViewModel(port, AccountSwitching(port), scope, scope)
+            port.picks += listOf(google(OLD), google(NEW))
+            vm.start(context)
+            repeat(2) { vm.next(activity) {} }
+            port.changes += { throw refused(403, "account_fixed", details = mapOf("reason" to reason)) }
+            vm.next(activity) {}
+            assertEquals(reason, AccountChangeUi.NotPossible(whose), vm.ui)
+        }
+    }
+
+    private fun fixedProfile(reason: String) =
+        ApiProfile(
+            id = "u1",
+            email = OLD,
+            displayName = "Sam",
+            timezone = "Asia/Dhaka",
+            tix = 0,
+            opens = 0,
+            reviews = 0,
+            points = 0,
+            place = 0,
+            crewsRunning = 0,
+            crewsFinished = 0,
+            joinedAt = "2026-09-01T00:00:00Z",
+            accountFixed = reason,
+        )
 
     @Test
     fun `a first try that is refused leaves nothing pending`() {

@@ -60,6 +60,7 @@
     <string name="account_fixed_title">Googleアカウントをここでは変更できません</string>
     <string name="account_fixed_line">ご連絡いただければ、お手伝いします。</string>
     <string name="account_fixed_team">運営のアカウントはスーパー管理者が変更します。</string>
+    <string name="account_fixed_super">メイン管理者のアカウントです。Googleアカウントは常に同じものを使います。</string>
     <string name="account_support">サポートに連絡</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->

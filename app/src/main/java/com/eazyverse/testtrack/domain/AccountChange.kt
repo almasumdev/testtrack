@@ -71,6 +71,29 @@ val NOT_CHANGED_CODES = setOf("account_in_use", "account_change_wait", "account_
 /** The server's reason for an account that can't be changed here because it is a team one. */
 const val FIXED_STAFF = "staff"
 
+/** The same for the main admin account, which nobody can change. */
+const val FIXED_SUPER_ADMIN = "super_admin"
+
+/** Whose account it is that can't be changed here, for what the page says of it. */
+enum class FixedAccount {
+    /** Anyone's, for any other reason: support helps. */
+    GENERAL,
+
+    /** A team account, which a super admin changes. */
+    TEAM,
+
+    /** The main admin account, which always keeps its Google account. */
+    SUPER_ADMIN,
+}
+
+/** The [FixedAccount] behind the server's [reason]. */
+fun fixedAccount(reason: String?): FixedAccount =
+    when (reason) {
+        FIXED_STAFF -> FixedAccount.TEAM
+        FIXED_SUPER_ADMIN -> FixedAccount.SUPER_ADMIN
+        else -> FixedAccount.GENERAL
+    }
+
 /** How long a change can be changed back, as the server counts it. */
 private const val UNDO_DAYS = 14L
 

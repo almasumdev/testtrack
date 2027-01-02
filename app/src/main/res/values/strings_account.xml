@@ -61,6 +61,7 @@
     <string name="account_fixed_title">Your Google account can\'t be changed here</string>
     <string name="account_fixed_line">Write to us and we\'ll help.</string>
     <string name="account_fixed_team">Team accounts are changed by a super admin.</string>
+    <string name="account_fixed_super">This is the main admin account. It always keeps its Google account.</string>
     <string name="account_support">Write to support</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->

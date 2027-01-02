@@ -16,6 +16,7 @@ import com.eazyverse.testtrack.EnglishWords
 import com.eazyverse.testtrack.Inset
 import com.eazyverse.testtrack.R
 import com.eazyverse.testtrack.data.AppWords
+import com.eazyverse.testtrack.domain.FixedAccount
 import com.eazyverse.testtrack.domain.Words
 import com.eazyverse.testtrack.domain.inviteRow
 import com.eazyverse.testtrack.domain.tr
@@ -153,7 +154,9 @@ class AccountChangeShotsTest {
 
     @Test fun notPossible() = page("22-not-possible", AccountChangeUi.NotPossible())
 
-    @Test fun teamAccount() = page("23-team-account", AccountChangeUi.NotPossible(team = true))
+    @Test fun teamAccount() = page("23-team-account", AccountChangeUi.NotPossible(FixedAccount.TEAM))
+
+    @Test fun mainAdminAccount() = page("27-main-admin-account", AccountChangeUi.NotPossible(FixedAccount.SUPER_ADMIN))
 
     @Test fun reviewDark() = page("40-review-dark", AccountChangeUi.Review(old, new, facts), dark = true)
 

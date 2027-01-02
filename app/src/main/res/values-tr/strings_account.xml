@@ -61,6 +61,7 @@
     <string name="account_fixed_title">Google hesabın buradan değiştirilemiyor</string>
     <string name="account_fixed_line">Bize yaz, yardımcı olalım.</string>
     <string name="account_fixed_team">TestTrack yönetimindeki hesapları süper yönetici değiştirir.</string>
+    <string name="account_fixed_super">Bu, ana yönetici hesabı. Google hesabı hep aynı kalır.</string>
     <string name="account_support">Desteğe yaz</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->

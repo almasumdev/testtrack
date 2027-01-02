@@ -16,9 +16,9 @@ import com.eazyverse.testtrack.data.GoogleAccount
 import com.eazyverse.testtrack.data.Session
 import com.eazyverse.testtrack.data.TesterGroups
 import com.eazyverse.testtrack.domain.ChangeRefusal
-import com.eazyverse.testtrack.domain.FIXED_STAFF
 import com.eazyverse.testtrack.domain.NOT_CHANGED_CODES
 import com.eazyverse.testtrack.domain.changeRefusal
+import com.eazyverse.testtrack.domain.fixedAccount
 import com.eazyverse.testtrack.domain.onPhoneMillis
 import com.eazyverse.testtrack.domain.sameEmail
 import com.eazyverse.testtrack.domain.tr
@@ -149,7 +149,7 @@ class AccountChangeViewModel internal constructor(
             // Not reached, or not said: the steps, and the check answers.
             profile == null -> AccountChangeUi.Confirm(me)
             !profile.canChangeAccount || profile.accountFixed != null ->
-                AccountChangeUi.NotPossible(team = profile.accountFixed == FIXED_STAFF)
+                AccountChangeUi.NotPossible(fixedAccount(profile.accountFixed))
             next != null -> AccountChangeUi.TooSoon(next, openUndo)
             else -> AccountChangeUi.Confirm(me)
         }
@@ -459,7 +459,7 @@ class AccountChangeViewModel internal constructor(
         ui =
             when (refusal(e)) {
                 ChangeRefusal.TOO_SOON -> AccountChangeUi.TooSoon(onPhoneMillis(e.details["next_at"]), openUndo)
-                ChangeRefusal.NOT_POSSIBLE -> AccountChangeUi.NotPossible(team = e.details["reason"] == FIXED_STAFF)
+                ChangeRefusal.NOT_POSSIBLE -> AccountChangeUi.NotPossible(fixedAccount(e.details["reason"]))
                 ChangeRefusal.SAME_ACCOUNT -> {
                     chosen = null
                     chosenProof = null

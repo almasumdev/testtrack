@@ -60,6 +60,7 @@
     <string name="account_fixed_title">Không đổi được tài khoản Google của bạn ở đây</string>
     <string name="account_fixed_line">Nhắn cho chúng tôi, chúng tôi sẽ giúp.</string>
     <string name="account_fixed_team">Tài khoản admin TestTrack do super admin đổi.</string>
+    <string name="account_fixed_super">Đây là tài khoản admin chính, luôn gắn với cùng một tài khoản Google.</string>
     <string name="account_support">Nhắn bộ phận hỗ trợ</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->

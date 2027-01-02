@@ -65,6 +65,7 @@
     <string name="account_fixed_title">لا يمكن تغيير حسابك على Google من هنا</string>
     <string name="account_fixed_line">راسلنا وسنساعدك.</string>
     <string name="account_fixed_team">حسابات فريق TestTrack يغيّرها المشرف العام.</string>
+    <string name="account_fixed_super">هذا حساب المشرف الرئيسي، ويبقى مرتبطًا بحساب Google نفسه دائمًا.</string>
     <string name="account_support">مراسلة الدعم</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->

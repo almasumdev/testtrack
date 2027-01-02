@@ -63,6 +63,7 @@
     <string name="account_fixed_title">Ваш аккаунт Google нельзя сменить здесь</string>
     <string name="account_fixed_line">Напишите нам, и мы поможем.</string>
     <string name="account_fixed_team">Аккаунты поддержки TestTrack меняет главный администратор.</string>
+    <string name="account_fixed_super">Это основной аккаунт администратора. Его аккаунт Google всегда остаётся прежним.</string>
     <string name="account_support">Написать в поддержку</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->

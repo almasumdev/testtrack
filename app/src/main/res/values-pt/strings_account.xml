@@ -62,6 +62,7 @@
     <string name="account_fixed_title">Não dá para trocar sua conta do Google aqui</string>
     <string name="account_fixed_line">Fale com a gente que ajudamos.</string>
     <string name="account_fixed_team">As contas da moderação do TestTrack são trocadas por um superadministrador.</string>
+    <string name="account_fixed_super">Esta é a conta do administrador principal. Ela sempre fica com a mesma conta do Google.</string>
     <string name="account_support">Falar com o suporte</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->

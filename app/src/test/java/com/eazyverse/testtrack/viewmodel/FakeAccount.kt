@@ -23,7 +23,8 @@ internal fun refused(
     status: Int,
     code: String,
     key: String = "",
-) = ApiError(status, code, "said: $code", key = key)
+    details: Map<String, String> = emptyMap(),
+) = ApiError(status, code, "said: $code", key = key, details = details)
 
 /** The process ended here. */
 internal class Killed : Error()
@@ -50,6 +51,9 @@ internal class FakeAccount(
 
     /** What /me says: who the session is, or how it fails. */
     var me: () -> WhoAmI = { WhoAmI(userId ?: "u1", email.orEmpty()) }
+
+    /** What the page asks for as it opens. Not reached unless a test says so. */
+    var profile: () -> ApiProfile = { lost() }
 
     /** Which TestTrack account each Google account signs in to, or how it is refused. */
     var signIn: (String?) -> String = { "u1" }
@@ -85,7 +89,7 @@ internal class FakeAccount(
 
     override suspend fun me(): WhoAmI = me.invoke().also { log += "me" }
 
-    override suspend fun profile(): ApiProfile = throw IOException("not asked for here")
+    override suspend fun profile(): ApiProfile = profile.invoke()
 
     override suspend fun check(body: AccountProofsIn): AccountCheck = check.invoke()
 

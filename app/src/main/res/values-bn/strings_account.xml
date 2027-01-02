@@ -61,6 +61,7 @@
     <string name="account_fixed_title">আপনার Google অ্যাকাউন্ট এখান থেকে বদলানো যাবে না</string>
     <string name="account_fixed_line">আমাদের লিখুন, আমরা সাহায্য করব।</string>
     <string name="account_fixed_team">TestTrack টিমের অ্যাকাউন্ট সুপার অ্যাডমিন বদলে দেন।</string>
+    <string name="account_fixed_super">এটা প্রধান অ্যাডমিনের অ্যাকাউন্ট। এর Google অ্যাকাউন্ট সব সময় একই থাকে।</string>
     <string name="account_support">সাপোর্টে লিখুন</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->

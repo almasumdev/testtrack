@@ -62,6 +62,7 @@
     <string name="account_fixed_title">Votre compte Google ne peut pas être changé ici</string>
     <string name="account_fixed_line">Écrivez-nous, nous vous aiderons.</string>
     <string name="account_fixed_team">Les comptes de l\'équipe TestTrack sont changés par un super admin.</string>
+    <string name="account_fixed_super">C\'est le compte de l\'admin principal. Il garde toujours le même compte Google.</string>
     <string name="account_support">Écrire au support</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->

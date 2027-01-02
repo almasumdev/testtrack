@@ -60,6 +60,7 @@
     <string name="account_fixed_title">여기서는 Google 계정을 변경할 수 없어요</string>
     <string name="account_fixed_line">문의해 주시면 도와드릴게요.</string>
     <string name="account_fixed_team">TestTrack 팀 계정은 최고 관리자가 변경해요.</string>
+    <string name="account_fixed_super">메인 관리자 계정이에요. Google 계정은 항상 그대로 유지돼요.</string>
     <string name="account_support">고객지원에 문의</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->

@@ -1,6 +1,7 @@
 package com.eazyverse.testtrack.viewmodel
 
 import com.eazyverse.testtrack.data.Session
+import com.eazyverse.testtrack.domain.FixedAccount
 
 /** A Google account as a row shows it. [name] is empty where the phone does not know it. */
 data class AccountFace(
@@ -116,8 +117,7 @@ sealed interface AccountChangeUi {
     ) : AccountChangeUi
 
     data class NotPossible(
-        /** A team account, which a super admin changes. */
-        val team: Boolean = false,
+        val whose: FixedAccount = FixedAccount.GENERAL,
     ) : AccountChangeUi
 
     /** It was changed, and this phone was signed out with the rest: the sign-in sheet says so, over a page that leaves. */

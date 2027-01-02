@@ -62,6 +62,7 @@
     <string name="account_fixed_title">Tu cuenta de Google no se puede cambiar aquí</string>
     <string name="account_fixed_line">Escríbenos y te ayudamos.</string>
     <string name="account_fixed_team">Las cuentas de quienes trabajan en TestTrack las cambia un superadministrador.</string>
+    <string name="account_fixed_super">Esta es la cuenta del administrador principal. Siempre conserva la misma cuenta de Google.</string>
     <string name="account_support">Escribir a soporte</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->

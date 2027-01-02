@@ -35,6 +35,7 @@ import com.composables.icons.lucide.Undo2
 import com.composables.icons.lucide.UserPlus
 import com.composables.icons.lucide.Users
 import com.eazyverse.testtrack.R
+import com.eazyverse.testtrack.domain.FixedAccount
 import com.eazyverse.testtrack.domain.isolated
 import com.eazyverse.testtrack.domain.tr
 import com.eazyverse.testtrack.findActivity
@@ -143,12 +144,15 @@ internal fun AccountChangeBody(
                         AccountOutcome(
                             Prop.Lock,
                             tr(R.string.account_fixed_title),
-                            listOf(AnnotatedString(tr(if (ui.team) R.string.account_fixed_team else R.string.account_fixed_line))),
+                            listOf(AnnotatedString(tr(fixedLine(ui.whose)))),
                         )
                     },
                     foot = {
-                        Primary(tr(R.string.account_support), onClick = actions.onSupport)
-                        AccountLinkRoom()
+                        // Support can't change the main admin account either.
+                        if (ui.whose != FixedAccount.SUPER_ADMIN) {
+                            Primary(tr(R.string.account_support), onClick = actions.onSupport)
+                            AccountLinkRoom()
+                        }
                     },
                 )
             else -> {
@@ -158,6 +162,13 @@ internal fun AccountChangeBody(
         }
     }
 }
+
+private fun fixedLine(whose: FixedAccount): Int =
+    when (whose) {
+        FixedAccount.GENERAL -> R.string.account_fixed_line
+        FixedAccount.TEAM -> R.string.account_fixed_team
+        FixedAccount.SUPER_ADMIN -> R.string.account_fixed_super
+    }
 
 // ---- the steps -------------------------------------------------------------------------------
 

@@ -60,6 +60,7 @@
     <string name="account_fixed_title">Akun Google kamu tidak bisa diganti di sini</string>
     <string name="account_fixed_line">Hubungi kami, nanti kami bantu.</string>
     <string name="account_fixed_team">Akun tim TestTrack diganti oleh super admin.</string>
+    <string name="account_fixed_super">Ini akun admin utama. Akun Google-nya selalu sama.</string>
     <string name="account_support">Hubungi tim bantuan</string>
 
     <!-- Filled in at the end of the mail to support. The second is for the person to finish. -->
